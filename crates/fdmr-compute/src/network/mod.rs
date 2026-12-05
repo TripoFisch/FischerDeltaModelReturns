@@ -382,14 +382,9 @@ impl NetworkTracer {
     /// # Errors
     /// If the file is not a network channel file for this topology.
     pub fn load_channels(&mut self, bytes: &[u8]) -> Result<(), FormatError> {
-        self.net.invalidate();
         self.channels
-            .load_day(bytes, &["flow_up", "flow_down", "area"])?;
-        if self.channels.elements != self.topo.up.len() {
-            return Err(FormatError::Invalid(
-                "channel file does not match the network".into(),
-            ));
-        }
+            .load_day(bytes, &["flow_up", "flow_down", "area"], self.topo.up.len())?;
+        self.net.invalidate();
         Ok(())
     }
 
@@ -412,14 +407,12 @@ impl NetworkTracer {
     /// # Errors
     /// If the file is not a junction file for this topology.
     pub fn load_nodes(&mut self, bytes: &[u8]) -> Result<(), FormatError> {
+        self.nodes.load_day(
+            bytes,
+            &["export", "withdrawal", "volume"],
+            self.topo.nodes + self.topo.pools,
+        )?;
         self.net.invalidate();
-        self.nodes
-            .load_day(bytes, &["export", "withdrawal", "volume"])?;
-        if self.nodes.elements != self.topo.nodes + self.topo.pools {
-            return Err(FormatError::Invalid(
-                "junction file does not match the network".into(),
-            ));
-        }
         Ok(())
     }
 
@@ -429,12 +422,7 @@ impl NetworkTracer {
     /// # Errors
     /// If the file is not a channel file for this network.
     pub fn load_quality(&mut self, bytes: &[u8]) -> Result<(), FormatError> {
-        self.quality.load_day(bytes, &[])?;
-        if self.quality.elements != self.topo.up.len() {
-            return Err(FormatError::Invalid(
-                "quality file does not match the network".into(),
-            ));
-        }
+        self.quality.load_day(bytes, &[], self.topo.up.len())?;
         Ok(())
     }
 
@@ -504,13 +492,9 @@ impl NetworkTracer {
     /// # Errors
     /// If the file is not a link file for this topology.
     pub fn load_links(&mut self, bytes: &[u8]) -> Result<(), FormatError> {
+        self.links
+            .load_day(bytes, &["flow"], self.topo.link_pool.len())?;
         self.net.invalidate();
-        self.links.load_day(bytes, &["flow"])?;
-        if self.links.elements != self.topo.link_pool.len() {
-            return Err(FormatError::Invalid(
-                "link file does not match the network".into(),
-            ));
-        }
         Ok(())
     }
 
@@ -1088,6 +1072,51 @@ mod tests {
                 ("area", rep(&vec![10.0; q.len()])),
             ],
         )
+    }
+
+    #[test]
+    fn wrong_first_network_files_allow_correct_retries() {
+        type Loader = fn(&mut NetworkTracer, &[u8]) -> Result<(), FormatError>;
+        let topo = Topology {
+            up: vec![0],
+            down: vec![1],
+            length: vec![100.0],
+            nodes: 2,
+            sea: vec![],
+            pools: 1,
+            link_pool: vec![0],
+            link_node: vec![1],
+        };
+        let cases: &[(&[&str], u32, Loader)] = &[
+            (
+                &["flow_up", "flow_down", "area"],
+                1,
+                NetworkTracer::load_channels,
+            ),
+            (
+                &["export", "withdrawal", "volume"],
+                3,
+                NetworkTracer::load_nodes,
+            ),
+            (&["salinity"], 1, NetworkTracer::load_quality),
+            (&["flow"], 1, NetworkTracer::load_links),
+        ];
+        for &(needs, elements, load) in cases {
+            let mut t = NetworkTracer::new(topo.clone(), 0.0, 1, 0.0);
+            let bytes = |n| {
+                file(
+                    0,
+                    1,
+                    n,
+                    needs
+                        .iter()
+                        .map(|&name| (name, vec![1.0; n as usize]))
+                        .collect(),
+                )
+            };
+            assert!(load(&mut t, &bytes(elements + 1)).is_err());
+            load(&mut t, &bytes(elements)).unwrap();
+        }
     }
 
     #[test]

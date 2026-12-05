@@ -22,6 +22,18 @@ from urllib.parse import quote
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from require_main import verify_notebook
 
+MAX_MANIFEST_BYTES = 16_000_000
+# Match the notebook builder's per-evidence-item limit. Pages and other assets
+# share this bound; publication must reject oversized bodies before activation.
+MAX_ASSET_BYTES = 8_000_000
+
+
+def read_bounded(response, limit):
+    data = response.read(limit + 1)
+    if len(data) > limit:
+        raise ValueError(f"Notebook response exceeds {limit} bytes")
+    return data
+
 
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -65,7 +77,7 @@ def edge(stamp, expected_manifest, source_commit, content_only=False):
     # model/viewer builds cannot remove the canonical scientific record.
     base = "http://192.168.5.231:8091/lab-notebook/"
     with urllib.request.urlopen(base + "manifest.json", timeout=30) as response:
-        manifest_bytes = response.read()
+        manifest_bytes = read_bounded(response, MAX_MANIFEST_BYTES)
     if hashlib.sha256(manifest_bytes).hexdigest() != expected_manifest:
         raise ValueError("Reviewed manifest does not match the staged viewer artifact")
     provenance = verify_notebook(source_commit, manifest_bytes)
@@ -78,7 +90,7 @@ def edge(stamp, expected_manifest, source_commit, content_only=False):
         if not path.is_relative_to(release) or ".." in PurePosixPath(name).parts:
             raise ValueError("Unsafe manifest path")
         with urllib.request.urlopen(base + quote(name), timeout=30) as response:
-            data = response.read()
+            data = read_bounded(response, MAX_ASSET_BYTES)
         if hashlib.sha256(data).hexdigest() != expected_sha:
             raise ValueError("Independent web copy hash mismatch")
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -104,7 +116,7 @@ def edge(stamp, expected_manifest, source_commit, content_only=False):
         try:
             request = urllib.request.Request("http://127.0.0.1/sturgeon/lab-notebook/manifest.json", headers={"Host": "tripofisch.com"})
             with urllib.request.urlopen(request, timeout=30) as response:
-                if response.status != 200 or hashlib.sha256(response.read()).hexdigest() != expected_manifest:
+                if response.status != 200 or hashlib.sha256(read_bounded(response, MAX_MANIFEST_BYTES)).hexdigest() != expected_manifest:
                     raise ValueError("Canonical notebook content smoke check failed")
         except Exception:
             pending.symlink_to(old_link)
@@ -154,7 +166,7 @@ def edge(stamp, expected_manifest, source_commit, content_only=False):
                               ("/sturgeon/lab-notebook/manifest.json", b"record_sha256")]:
             request = urllib.request.Request("http://127.0.0.1" + url, headers={"Host": "tripofisch.com"})
             with urllib.request.urlopen(request, timeout=30) as response:
-                data = response.read()
+                data = read_bounded(response, MAX_MANIFEST_BYTES if url.endswith("manifest.json") else MAX_ASSET_BYTES)
                 if response.status != 200 or expected not in data:
                     raise ValueError("Published route verification failed")
                 if url.endswith("manifest.json") and hashlib.sha256(data).hexdigest() != expected_manifest:

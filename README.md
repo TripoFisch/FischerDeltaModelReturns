@@ -10,13 +10,15 @@ Where water goes from Shasta Dam through the Delta and the Bay, out past the Gol
 
 Read these in order:
 
-1. [How it works](docs/how-it-works.md): the data-flow diagram above in words, then diagrams of one cycle, the validation and where it runs, each box naming its code.
-2. [Specification](docs/specification.md), section 4: the architecture and the seams between modules. The rest of the specification says what the app does and why.
-3. [The maths](docs/maths.md), kind of water by kind, each with its sources and the tests that check it.
-4. [Published flow-field format](docs/format.md): what the model runner writes and the viewer reads.
+1. [What this version actually models](docs/current-model.md): current defaults, research switches, particle mathematics, interface limits and what fourteen days does and does not mean. Reviewed 5 December 2026 against code and regional settings.
+2. [How it works](docs/how-it-works.md): the data-flow diagram above in words, then diagrams of one cycle, the validation and where it runs, each box naming its code.
+3. [Specification](docs/specification.md), section 4: the architecture and the seams between modules. The rest of the specification says what the app does and why.
+4. [The maths](docs/maths.md), kind of water by kind, each with its sources and the tests that check it.
+5. [Published flow-field format](docs/format.md): what the model runner writes and the viewer reads.
 
 Then, as needed:
 
+- [December software and documentation audit](docs/quality/release-audit-20261205.md): scope, exact-output performance gains, corrected interfaces and remaining limits.
 - [Quality work and all open issues](docs/quality/open-issue-attack-plan.md): priorities, dependencies and the evidence each improvement must pass.
 - [Public lab notebook](https://tripofisch.com/sturgeon/lab-notebook/): questions, methods, measurements and decisions, one page per experiment, including failures and work in progress. [How to maintain it](docs/lab-notebook/README.md).
 - [Compute experiments](runner/compute/README.md) and [GEFS weather collection](runner/compute/GEFS.md): resource limits, reproducible jobs and the archive-only weather gate.

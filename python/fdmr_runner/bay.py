@@ -697,17 +697,15 @@ def seam_quality(data: dict[int, dict], coarse: mesh.Coarse, delta_dir: Path, jo
 def fetch_radar(cfg: dict, hours: dict, now: int, cache: Path | None = None, cc: dict | None = None):
     """The radar's surface currents for every past hour the mesh has, at most
     [currents_check] hours (or those of `cc`, an entry of [[currents_checks]]).
-    ERDDAP takes about two minutes to answer even for a few new hours (#129),
-    so the cycle starts this as soon as the hours are gathered and the
-    corrections run while it waits."""
+    Fetch through the explicit provider order, keeping each provider's cache
+    and freshness evidence separate. The cycle starts this as soon as the
+    hours are gathered and the corrections run while it waits."""
     from fdmr_adapters import hfradar
 
     cc = cc if cc is not None else cfg["currents_check"]
     past = sorted(tt for tt in hours if tt <= now)
     want = min(int((now - past[0]) // HOUR) + 2, cc.get("hours", 24 * 16))
-    if cache:
-        return hfradar.fetch_cached(cc["server"], cc["dataset"], tuple(cc["box"]), want, cache)
-    return hfradar.fetch(cc["server"], cc["dataset"], tuple(cc["box"]), want)
+    return hfradar.fetch_configured(cc, want, cache)
 
 
 def currents_check(cfg: dict, coarse: mesh.Coarse, hours: dict[int, Path | dict], now: int, radar=None,
@@ -852,7 +850,7 @@ def bed_checks(cfg: dict, coarse: mesh.Coarse, hours: dict[int, Path | dict], no
     sensor. Conductance is turned to salinity by PSS-78. Per station: days,
     the measured and modelled means and their difference, bed layer and depth
     mean alike."""
-    import fdmr_py
+    from fdmr_plugins.salinity import from_conductance
     from fdmr_store import Store
 
     from .delta import pst_midnight
@@ -863,7 +861,7 @@ def bed_checks(cfg: dict, coarse: mesh.Coarse, hours: dict[int, Path | dict], no
         return []
     days = list(range(pst_midnight(int(past[0])) + DAY, pst_midnight(now) - DAY + 1, DAY))
     data = {tt: (hours[tt] if isinstance(hours[tt], dict) else dict(np.load(hours[tt]))) for tt in past}
-    conv = lambda ec: np.asarray(fdmr_py.practical_salinity([float(x) for x in ec]))  # noqa: E731
+    conv = from_conductance
     store = Store(store_path)
     out = []
     for st in sts:
@@ -900,7 +898,7 @@ def correct_quality(cfg: dict, coarse: mesh.Coarse, hours: dict[int, Path | dict
     last three. The summary gives, per station, the mean misfit before and the
     mean miss left when the station itself is left out (an honest check: the
     correction there is made from the other stations alone)."""
-    import fdmr_py
+    from fdmr_plugins.salinity import from_conductance
     from fdmr_plugins.fvcom.correct import station_correction, water_distances
     from fdmr_store import Store
 
@@ -920,7 +918,7 @@ def correct_quality(cfg: dict, coarse: mesh.Coarse, hours: dict[int, Path | dict
     from .delta import pst_midnight
 
     days = list(range(pst_midnight(int(ts[0])), int(ts[-1]) + 1, DAY))
-    conv = {"salinity": lambda ec: np.asarray(fdmr_py.practical_salinity([float(x) for x in ec])), "temperature": lambda x: x}
+    conv = {"salinity": from_conductance, "temperature": lambda x: x}
     summary: dict = {}
     for field, key in (("salinity", "conductance"), ("temperature", "temperature")):
         # A station reporting salinity itself (psu) gives it directly (`salinity`).

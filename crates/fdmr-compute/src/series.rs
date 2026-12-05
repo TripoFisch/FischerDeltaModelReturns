@@ -16,6 +16,46 @@ pub(crate) struct Series {
     means: RefCell<HashMap<String, Vec<f64>>>,
 }
 
+/// Borrowed rows of the compensated transport at one time. Keeping the rows
+/// together lets a three-node particle sample avoid a temporary heap vector.
+enum TransportSample<'a> {
+    Knot {
+        hi: &'a [f32],
+        lo: &'a [f32],
+    },
+    Interval {
+        hi: &'a [f32],
+        lo: &'a [f32],
+        end_hi: &'a [f32],
+        end_lo: &'a [f32],
+        bubble_hi: &'a [f32],
+        bubble_lo: &'a [f32],
+        fraction: f64,
+    },
+}
+
+impl TransportSample<'_> {
+    fn value(&self, n: usize) -> f64 {
+        match self {
+            Self::Knot { hi, lo } => f64::from(hi[n]) + f64::from(lo[n]),
+            Self::Interval {
+                hi,
+                lo,
+                end_hi,
+                end_lo,
+                bubble_hi,
+                bubble_lo,
+                fraction: f,
+            } => {
+                let a = f64::from(hi[n]) + f64::from(lo[n]);
+                let b = f64::from(end_hi[n]) + f64::from(end_lo[n]);
+                let bubble = f64::from(bubble_hi[n]) + f64::from(bubble_lo[n]);
+                a * (1.0 - f) + b * f + 4.0 * f * (1.0 - f) * bubble
+            }
+        }
+    }
+}
+
 /// The name a layer of a layered field goes by once split (`split_layers`):
 /// `<field>@<layer>`, layers counted from 0 at the surface.
 #[must_use]
@@ -78,8 +118,30 @@ impl Series {
         }
         Ok(())
     }
-    pub(crate) fn load_day(&mut self, bytes: &[u8], needs: &[&str]) -> Result<(), FormatError> {
+    pub(crate) fn load_day(
+        &mut self,
+        bytes: &[u8],
+        needs: &[&str],
+        elements: usize,
+    ) -> Result<(), FormatError> {
         let f = FieldFile::read_from(&mut &bytes[..])?;
+        self.insert_checked(f, needs, elements)
+    }
+
+    /// Check the receiving topology and required fields before changing state.
+    /// A rejected first file must not prevent a later valid retry.
+    pub(crate) fn insert_checked(
+        &mut self,
+        f: FieldFile,
+        needs: &[&str],
+        elements: usize,
+    ) -> Result<(), FormatError> {
+        if f.elements as usize != elements {
+            return Err(FormatError::Invalid(format!(
+                "field file has {} elements, expected {elements}",
+                f.elements
+            )));
+        }
         for name in needs {
             if f.field(name).is_none() {
                 return Err(FormatError::Invalid(format!(
@@ -233,6 +295,65 @@ impl Series {
         Some(f64::from(*a) * (1.0 - f) + f64::from(*b) * f)
     }
 
+    /// Several fields at a triangle's nodes, with one time lookup and one row
+    /// pair lookup per field. The interpolation arithmetic matches `value`.
+    pub(crate) fn values_at_nodes<const F: usize>(
+        &self,
+        t: f64,
+        names: [&str; F],
+        nodes: [usize; 3],
+    ) -> Option<[[f64; 3]; F]> {
+        let (d, i, f) = self.locate(t)?;
+        let mut values = [[0.0; 3]; F];
+        for (field, name) in names.into_iter().enumerate() {
+            let (a, b) = (self.row(d, i, name)?, self.row(d, i + 1, name)?);
+            for (j, node) in nodes.into_iter().enumerate() {
+                values[field][j] =
+                    f64::from(*a.get(node)?) * (1.0 - f) + f64::from(*b.get(node)?) * f;
+            }
+        }
+        Some(values)
+    }
+
+    /// The next interpolation knot strictly after `t`, including a new day's
+    /// start. This does not invent field coverage across a missing interval.
+    pub(crate) fn next_knot(&self, t: f64) -> Option<f64> {
+        let (d, i, _) = self.locate(t)?;
+        let day = &self.days[d];
+        #[allow(clippy::cast_precision_loss)]
+        let within = (i < day.steps as usize)
+            .then(|| day.t0 as f64 + (i + 1) as f64 * f64::from(day.step_s));
+        #[allow(clippy::cast_precision_loss)]
+        let next_day = self.days.get(d + 1).map(|day| day.t0 as f64);
+        within
+            .into_iter()
+            .chain(next_day)
+            .filter(|&s| s > t)
+            .min_by(f64::total_cmp)
+    }
+
+    /// Whether `t` has actual adjacent time knots rather than a legacy held
+    /// value or interpolation across an absent day. Legacy callers are unchanged.
+    pub(crate) fn covered(&self, t: f64) -> bool {
+        let Some((d, i, f)) = self.locate(t) else {
+            return false;
+        };
+        let day = &self.days[d];
+        let left = day.t0 as f64 + i as f64 * f64::from(day.step_s);
+        if (t - left - f * f64::from(day.step_s)).abs() > 1e-6 {
+            return false;
+        }
+        f == 0.0
+            || i + 1 < day.steps as usize
+            || self.days.get(d + 1).is_some_and(|next| {
+                i64::try_from(i + 1)
+                    .ok()
+                    .and_then(|index| index.checked_mul(i64::from(day.step_s)))
+                    .and_then(|elapsed| day.t0.checked_add(elapsed))
+                    == Some(next.t0)
+            })
+    }
+
     /// A field at `t` for every element, linear between steps; `None` before the
     /// first day, or where the days hold no field of this name (a layer asking
     /// for a field this reach does not publish). A value missing at either
@@ -252,6 +373,18 @@ impl Series {
     /// All four fields use the same nodes and clock. Unlike ordinary legacy
     /// fields, this transport representation never bridges a missing interval.
     pub(crate) fn transport_at(&self, t: f64) -> Option<Vec<f64>> {
+        let sample = self.transport_sample(t)?;
+        Some((0..self.elements).map(|n| sample.value(n)).collect())
+    }
+
+    /// The same compensated, quadratic-in-time transport representation at
+    /// only the requested nodes. Particle stages need no whole-mesh allocation.
+    pub(crate) fn transport_at_nodes(&self, t: f64, nodes: [usize; 3]) -> Option<[f64; 3]> {
+        let sample = self.transport_sample(t)?;
+        Some(nodes.map(|n| sample.value(n)))
+    }
+
+    fn transport_sample(&self, t: f64) -> Option<TransportSample<'_>> {
         let (d, i, f) = self.locate(t)?;
         let day = &self.days[d];
         let left = day.t0 as f64 + i as f64 * f64::from(day.step_s);
@@ -261,12 +394,7 @@ impl Series {
         let hi = self.row(d, i, "transport_psi_hi")?;
         let lo = self.row(d, i, "transport_psi_lo")?;
         if f == 0.0 {
-            return Some(
-                hi.iter()
-                    .zip(lo)
-                    .map(|(&h, &l)| f64::from(h) + f64::from(l))
-                    .collect(),
-            );
+            return Some(TransportSample::Knot { hi, lo });
         }
         if i + 1 == day.steps as usize {
             let next = self.days.get(d + 1)?;
@@ -282,16 +410,15 @@ impl Series {
         let end_lo = self.row(d, i + 1, "transport_psi_lo")?;
         let bubble_hi = self.row(d, i, "transport_bubble_hi")?;
         let bubble_lo = self.row(d, i, "transport_bubble_lo")?;
-        Some(
-            (0..self.elements)
-                .map(|n| {
-                    let a = f64::from(hi[n]) + f64::from(lo[n]);
-                    let b = f64::from(end_hi[n]) + f64::from(end_lo[n]);
-                    let bubble = f64::from(bubble_hi[n]) + f64::from(bubble_lo[n]);
-                    a * (1.0 - f) + b * f + 4.0 * f * (1.0 - f) * bubble
-                })
-                .collect(),
-        )
+        Some(TransportSample::Interval {
+            hi,
+            lo,
+            end_hi,
+            end_lo,
+            bubble_hi,
+            bubble_lo,
+            fraction: f,
+        })
     }
 
     /// Each element's mean of a field over every step of every day held,
@@ -346,6 +473,47 @@ mod tests {
     use fdmr_format::{Encoding, Field};
 
     #[test]
+    fn node_batches_are_bit_exact_at_knots_gaps_and_missing_values() {
+        let mut s = Series::default();
+        for t0 in [0, 120, 360] {
+            s.insert(FieldFile {
+                reach: "node-batch".into(),
+                dims: 2,
+                elements: 4,
+                layers: 1,
+                steps: 2,
+                t0,
+                step_s: 60,
+                fields: ["u", "v", "level"]
+                    .into_iter()
+                    .map(|name| Field {
+                        name: name.into(),
+                        unit: "test".into(),
+                        encoding: Encoding::F32,
+                        values: vec![0.0, -0.0, 1.25, f32::NAN, 3.5, -8.25, 16.0, 4.5],
+                    })
+                    .collect(),
+            });
+        }
+        let nodes = [3, 0, 2];
+        for t in [
+            -1.0, 0.0, 7.5, 60.0, 90.0, 120.0, 150.0, 240.0, 360.0, 420.0, 900.0,
+        ] {
+            let actual = s.values_at_nodes(t, ["u", "v", "level"], nodes);
+            for (field, name) in ["u", "v", "level"].into_iter().enumerate() {
+                for (j, node) in nodes.into_iter().enumerate() {
+                    assert_eq!(
+                        actual.map(|v| v[field][j].to_bits()),
+                        s.value(t, name, node).map(f64::to_bits)
+                    );
+                }
+            }
+        }
+        assert!(s.values_at_nodes(0.0, ["absent"], nodes).is_none());
+        assert!(s.values_at_nodes(0.0, ["u"], [0, 1, 4]).is_none());
+    }
+
+    #[test]
     fn tidal_mean_filters_across_the_days_as_one_series() {
         // Two elements, five days of 15-minute steps, in five day files.
         let per_day = 96usize;
@@ -378,7 +546,7 @@ mod tests {
             };
             let mut b = Vec::new();
             f.write_to(&mut b).unwrap();
-            s.load_day(&b, &["flow"]).unwrap();
+            s.load_day(&b, &["flow"], 2).unwrap();
         }
         let m = s.tidal_mean();
         for e in 0..2 {
@@ -429,7 +597,7 @@ mod tests {
             };
             let mut b = Vec::new();
             f.write_to(&mut b).unwrap();
-            s.load_day(&b, &[]).unwrap();
+            s.load_day(&b, &[], 1).unwrap();
         }
         // The mean over the three days, kept until a day goes.
         assert_eq!(s.field_at(9000.0, "level", true).unwrap(), vec![0.0]);
@@ -474,7 +642,7 @@ mod tests {
             };
             let mut b = Vec::new();
             f.write_to(&mut b).unwrap();
-            s.load_day(&b, &[]).unwrap();
+            s.load_day(&b, &[], 2).unwrap();
         }
         let got = s.field_at(7200.0, "level", true).unwrap();
         assert!(

@@ -1,7 +1,7 @@
 <script lang="ts">
   // The page: map, timeline and controls. Display only: every number shown
   // comes from the compute engine through the interface (specification 4.2).
-  import { onMount } from "svelte";
+  import { onDestroy, onMount } from "svelte";
   import type { Map } from "maplibre-gl";
   import { connect } from "../compute-interface/connect";
   import type { BackSource, BackTrace, Frame, Layer, MassBalance, Phases, Ready, SubstanceFrame, Words } from "../compute-interface/messages";
@@ -22,6 +22,7 @@
   import WhatIfMenu from "./WhatIfMenu.svelte";
   import { chooseVersion, ownLayers, versionFolder, versionKey, type ModelVersionEntry, type Versions } from "./versions";
   import { certaintyTrack, SPEEDS } from "./timeline";
+  import { FramePainter } from "./framePainter";
 
   const params = new URLSearchParams(location.search);
   const region = params.get("region") ?? "sf-bay-delta";
@@ -60,7 +61,7 @@
   let error = $state<string | null>(null);
   type Mode = "now" | "past" | "next";
   let mode = $state<Mode>("now");
-  let words = $state<Words>("measured");
+  let words = $state<Words>("model_history");
   let playing = $state(false);
   let hoursPerSecond = $state(2);
   let t = $state(0);
@@ -529,6 +530,10 @@
     new Date(s * 1000).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", timeZone: ready?.timezone ?? "UTC", timeZoneName: "short" }); // the region's own clock (#67)
 
   const drawn = new Set<string>();
+  const painter = new FramePainter<Frame>((f) => {
+    if (map && reach) drawFrame(map, reach, f, nets, meshes, lineReaches);
+  });
+  onDestroy(() => painter.close());
   function onFrame(f: Frame) {
     // A frame the engine sent of its own accord, or one answering an older
     // request, is drawn but does not move the clock or free the loop.
@@ -545,7 +550,7 @@
     fickianM = f.fickianM;
     substance = f.substance ?? null;
     words = f.words;
-    if (map && reach) drawFrame(map, reach, f, nets, meshes, lineReaches);
+    painter.set(f);
     if (map && showX2 && x2) drawIsohaline(map, x2, f.t, x2Label);
     if (f.flood && floodLayer) {
       floodLayer.draw(f.flood.categories, f.flood.land);
@@ -628,7 +633,7 @@
   // Every n-th day labelled, so labels keep about 30 px apart.
   const labelEvery = $derived(dayTicks.length && timeW ? Math.max(1, Math.ceil((dayTicks.length * 30) / timeW)) : 1);
 
-  // The slider's track, shaded by certainty: full colour where measured, fading
+  // The slider's track, shaded by certainty: full colour for model history, fading
   // through the forecast (specification 3.4; timeline.ts).
   const track = (r: Ready) => certaintyTrack(r.start, r.end, r.now, r.step, r.certainty);
   const forecastAhead = $derived(ready !== null && ready.end > ready.now);
@@ -752,6 +757,7 @@
             .then((g: LineGeometry) => {
               const r = new Reach(g);
               lineReaches.set(id, r);
+              painter.refresh();
               addBanks(id, riverBank(r));
             });
         }
@@ -763,6 +769,7 @@
             const place = new NetworkPlace(id, g, [...mine.flatMap((h) => h.owned ?? []), ...drawnBy], mine.flatMap((h) => h.cuts ?? []));
             addPoolWater(map, id, g);
             nets.push(place);
+            painter.refresh();
             addBanks(id, networkBank(place));
           });
           // Its residence and exposure times by tide, where it publishes them (#197): shown on request.
@@ -778,6 +785,7 @@
             .then((g: MeshGeometry) => {
               addMesh(map, id, g);
               meshes.push(new MeshPlace(id, g));
+              painter.refresh();
               meshesLoaded++;
               widenView(map, g.lon, g.lat);
               // Its exchange at the mouth, where it publishes one (#110): the flood's catchment, shown on request.
@@ -829,6 +837,10 @@
       const geometry = (await fetch(`${cycle}/geometry/${main}.json`).then((r) => r.json())) as LineGeometry;
       reach = new Reach(geometry);
       map = createMap(mapEl, reach, region, flavor);
+      // Redraw the same model frame at the new zoom, including when paused.
+      // This changes only the existing display thinning, never solver state.
+      map.on("zoomend", () => painter.refresh());
+      map.on("load", () => painter.refresh());
       // Every overlay's popup kept clear of the controls at the foot (#141).
       keepPopupsClear(map, () => document.querySelector(".dock"));
       // The seabed, where the region has one built (basemap/<region>.seabed.*):

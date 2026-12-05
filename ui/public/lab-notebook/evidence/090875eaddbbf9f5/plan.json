@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "frozen_at_utc": "2026-12-05T19:42:41Z",
+  "question": "Can the official NDBC subset service restore fresh, traceable radar coverage without silently mixing provider revisions?",
+  "scope": "Observation ingestion and coverage only; no model forecast or current-skill improvement claim. Dates already inspected are development evidence.",
+  "prior_discovery": "CoastWatch returned unknown dataset and subsequent requests timed out. Upwell metadata remained available but NetCDF requests timed out. An NDBC two-hour small-box probe through December 5 17 UTC succeeded. These are disclosed discovery observations, not held-out outcomes.",
+  "historical_window_utc": ["2026-12-03T00:00:00Z", "2026-12-03T23:00:00Z"],
+  "fresh_window_utc": ["2026-12-05T02:00:00Z", "2026-12-05T19:00:00Z"],
+  "historical_caches": [
+    {"name": "coast", "path": "/srv/fdmr-compute/research/whole-system-hour-20261204f/bay/input/coast/hfradar_ucsdHfrW2.npz", "sha256": "13e18b67ed2e61fa101c9adfbadd70e45bbc9c56be95bf88cf6e63fd2c120cf0", "box": [37.2, 38.3, -123.7, -122.3]},
+    {"name": "bay_offshore", "path": "/srv/fdmr-compute/research/whole-system-hour-20261204f/bay/input/bay/hfradar_ucsdHfrW2.npz", "sha256": "fdcd3fb3d114eb0a1cadd0ca0f5e35be51a3ec54a4b1c3f9476876021d3f36e3", "box": [37.55, 38.05, -123.05, -122.45]}
+  ],
+  "fresh_products": [
+    {"name": "coast", "dataset": "hfradar_uswc_2km", "box": [37.2, 38.3, -123.7, -122.3]},
+    {"name": "bay_offshore", "dataset": "hfradar_uswc_2km", "box": [37.55, 38.05, -123.05, -122.45]},
+    {"name": "central_bay", "dataset": "hfradar_uswc_500m", "box": [37.76, 37.93, -122.52, -122.33]}
+  ],
+  "providers": {"primary": "https://dods.ndbc.noaa.gov/thredds/ncss/grid", "legacy": "https://coastwatch.pfeg.noaa.gov/erddap"},
+  "parity": "Request the frozen historical grid extent expanded by one source cell, then compare exact timestamps and uniquely matching lat/lon coordinates within 0.00001 degrees. Require every frozen coordinate and hour, identical paired finite masks, and maximum u/v absolute error <= 0.000001 m/s for parity. Preserve all mismatch counts/magnitudes. Different-provider cache histories are never merged even if this development overlap passes.",
+  "freshness": {"maximum_age_hours": 6, "maximum_future_skew_seconds": 300, "basis": "Newest timestamp with at least one finite paired u/v vector, evaluated at actual retrieval time; not merely the latest coordinate."},
+  "quality": "Decode CF fill/missing/scale/offset exactly once and verify coordinate/time/current units. Retain HDOP and contributing site/radial arrays where returned. Report coverage and quality distributions without inventing a new post-outcome DOP threshold or claiming full QARTOD compliance.",
+  "controls": "Use bounded legacy-provider attempts and the same fixed fresh boxes/window. A failure remains a failure, not zero observed current. Record actual source/time/bytes/hashes and cache provenance. Unit tests must cover malformed units/coordinates, packed versus decoded values, empty/stale/future data, fallback order, provider isolation and failed-refresh preservation.",
+  "resources": {"cpu": 1, "memory_gib": 3, "swap": 0, "parent_slice": "fdmr-research-hour.slice", "numerical_threads": 1, "max_request_seconds": 45, "max_provider_seconds": 120, "max_hours_per_chunk": 24, "max_public_artifact_bytes": 8000000},
+  "decision": "Restore operational validation only after fresh finite coverage and parser/provenance tests pass. A parity failure blocks historical merging and is reported as a provider/revision difference; it cannot be hidden by a new tolerance, time shift, mask or endpoint. No native solver or production deployment in this experiment."
+}

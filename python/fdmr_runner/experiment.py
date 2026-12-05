@@ -867,9 +867,9 @@ def as_quantity(ec: list[float], quantity: str, exp: dict) -> list[float]:
     if quantity == "ec":
         return list(ec)
     if quantity == "salinity":
-        import fdmr_py
+        from fdmr_plugins.salinity import from_conductance
 
-        return list(fdmr_py.practical_salinity(list(ec)))
+        return from_conductance(ec).tolist()
     if quantity == "chloride":
         c = exp["chloride"]
         return [c["slope"] * x + c["intercept"] for x in ec]

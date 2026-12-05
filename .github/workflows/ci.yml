@@ -30,6 +30,7 @@ jobs:
       - run: python -I tools/review_data.py --check
       # Public experiment pages and their copied, hash-addressed evidence.
       - run: python -I tools/lab_notebook.py --check
+      - run: node --test tools/notebook_assets/test_notebook.mjs
       # The data-flow diagram (docs/data-flow.svg) matches its drawing.
       - run: python -I tools/data_flow.py --check
       # The runner's shell scripts (ShellCheck comes with the runner image).
@@ -58,7 +59,7 @@ jobs:
       - run: python -m pytest -q -rs
       # Conservative coastal representations and their refusal/scoring contracts.
       # Importlib keeps separate experiment modules with the same test filename distinct.
-      - run: python -m pytest -q --import-mode=importlib tools/validation/coastal_flux_e3 tools/validation/coastal_flux_e3_eval tools/validation/coastal_flux_e3_audit tools/validation/coastal_flux_e4 tools/validation/particle_step_isolation tools/validation/particle_timestep_repair
+      - run: python -m pytest -q --import-mode=importlib tools/validation/coastal_flux_e3 tools/validation/coastal_flux_e3_eval tools/validation/coastal_flux_e3_audit tools/validation/coastal_flux_e4 tools/validation/particle_step_isolation tools/validation/particle_timestep_repair tools/validation/coastal_join_followup
         working-directory: .
       # The Rhine dye clouds through the engine's own parcel steps (#127):
       # results.json must be what the engine gives now.
@@ -100,7 +101,7 @@ jobs:
       - run: npx svelte-check --tsconfig ./tsconfig.json
         working-directory: ui
       # The UI's own tests, under Node's runner (the window of days held, #182; the model version shown, #172; the emulator's quick answer, #193).
-      - run: node --experimental-strip-types --test src/compute/days.test.ts src/compute/outfall.test.ts src/ui/versions.test.ts src/ui/reach.test.ts src/ui/editor/quick.test.ts tests/pages.test.js
+      - run: node --experimental-strip-types --test src/compute/days.test.ts src/compute/outfall.test.ts src/ui/versions.test.ts src/ui/reach.test.ts src/ui/layers.test.ts src/ui/framePainter.test.ts src/ui/editor/quick.test.ts tests/pages.test.js
         working-directory: ui
       - run: npx vite build
         working-directory: ui

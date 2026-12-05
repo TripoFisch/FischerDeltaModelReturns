@@ -108,6 +108,23 @@ impl MeshTracer {
     #[allow(clippy::too_many_arguments)]
     pub(super) fn walk_hit(
         &self,
+        t: usize,
+        x: f64,
+        y: f64,
+        dx: f64,
+        dy: f64,
+        time: f64,
+        hit: &mut Option<ShoreHit>,
+    ) -> MeshPlace {
+        self.walk_hit_checked(t, x, y, dx, dy, time, hit, |_| true)
+            .expect("unconditional triangle acceptance")
+    }
+
+    /// The same geometric walk, optionally rejecting a crossed triangle before
+    /// entering it. The ordinary walker supplies an unconditional predicate.
+    #[allow(clippy::too_many_arguments)]
+    pub(super) fn walk_hit_checked(
+        &self,
         mut t: usize,
         mut x: f64,
         mut y: f64,
@@ -115,14 +132,18 @@ impl MeshTracer {
         mut dy: f64,
         time: f64,
         hit: &mut Option<ShoreHit>,
-    ) -> MeshPlace {
+        mut accept: impl FnMut(usize) -> bool,
+    ) -> Result<MeshPlace, ()> {
         // The traversal bound covers both triangle crossings and reflections.
         // A separate small bounce limit would silently discard a legitimate
         // residual move in a narrow channel.
         for _ in 0..10_000 {
+            if !accept(t) {
+                return Err(());
+            }
             let (tx, ty) = (x + dx, y + dy);
             if self.inside(t, tx, ty) {
-                return MeshPlace::In(t, tx, ty);
+                return Ok(MeshPlace::In(t, tx, ty));
             }
             // The edge the move leaves by: the first one the path crosses.
             let tri = self.topo.tri[t];
@@ -152,7 +173,7 @@ impl MeshTracer {
                 }
             }
             let Some((e, s)) = best else {
-                return MeshPlace::In(t, x, y);
+                return Ok(MeshPlace::In(t, x, y));
             };
             let (cx, cy) = (x + dx * s, y + dy * s);
             let (rx, ry) = (dx * (1.0 - s), dy * (1.0 - s));
@@ -165,14 +186,14 @@ impl MeshTracer {
                     dx = rx * (1.0 - 1e-9);
                     dy = ry * (1.0 - 1e-9);
                 }
-                Side::Sea => return MeshPlace::Gone(MeshFate::ToSea),
+                Side::Sea => return Ok(MeshPlace::Gone(MeshFate::ToSea)),
                 Side::Handoff(id) => {
-                    return MeshPlace::Gone(MeshFate::Handoff {
+                    return Ok(MeshPlace::Gone(MeshFate::Handoff {
                         id,
                         x: cx,
                         y: cy,
                         t: time,
-                    })
+                    }))
                 }
                 Side::Land => {
                     let (a, b) = edge(&tri, e);
@@ -199,7 +220,7 @@ impl MeshTracer {
                 }
             }
         }
-        MeshPlace::In(t, x, y)
+        Ok(MeshPlace::In(t, x, y))
     }
 
     /// The point in triangle `t` with barycentric weights `w1`, `w2` for its

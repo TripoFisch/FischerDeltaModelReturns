@@ -9,7 +9,8 @@ export const SPEEDS = [0.5, 1, 2, 6, 12];
 const TRACK_PAST = "var(--phosphor-gridline)";
 const trackAhead = (certainty: number) => `rgba(86, 158, 86, ${(0.15 + 0.85 * certainty).toFixed(2)})`; // Phosphor Gridline, fading
 
-/** The slider's track as a CSS background: full colour where measured, fading through the forecast. */
+/** The slider's track as a CSS background: full colour for model history, fading through the forecast.
+ * This display convention does not imply historical model fields are known without error. */
 export function certaintyTrack(start: number, end: number, now: number, step: number, certainty: number[]): string {
   const span = end - start;
   if (span <= 0) return "";

@@ -1,5 +1,12 @@
 # Published flow-field format, version 1.3
 
+Semantics reviewed 5 December 2026: `certainty` is a hand-set display weight,
+not calibrated probability. Model history is not a measurement. Missing field
+values remain NaN; exact-time samples do not depend on a missing neighboring
+sample, and misaligned or differently sized day grids are rejected. Missing EC
+must remain missing after salinity conversion. These clarify existing field
+meanings and correct readers; no wire-format version change is required.
+
 The model runner writes this format and the compute engine reads it (specification sections 4.2 and 8.3). It names no place: every region and every model kind uses it unchanged.
 
 Only this format carries a version number (specification section 4.3). A reader refuses a file whose major version it does not know, rather than misreading it. The viewer's reader declares the JSON half in `ui/src/compute-interface/format.ts` and checks index.json's `format` and `format_version` there before reading anything else.

@@ -209,7 +209,7 @@
   {@render chip([[PLAIN.light, t("layer_plain")]], true, t("help_light_map"))}
 {/snippet}
 {#snippet sliderVisual()}
-  <div class="chip"><span class="track" style={exampleTrack}><i class="nowmark" style="left: 40%" title={t("mode_now")}></i></span><em>{t("measured")} · {t("forecast")} · {t("rough_guide")}</em></div>
+  <div class="chip"><span class="track" style={exampleTrack}><i class="nowmark" style="left: 40%" title={t("mode_now")}></i></span><em>{t("model_history")} · {t("forecast")} · {t("rough_guide")}</em></div>
 {/snippet}
 {#snippet certaintyVisual()}
   <div class="chip"><span class="track" style={exampleTrack}></span><em>{t("help_sw_past")} | {t("help_sw_ahead")}</em></div>

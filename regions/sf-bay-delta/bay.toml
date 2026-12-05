@@ -479,8 +479,11 @@ lat = 37.806305
 # Central Bay and the Golden Gate, 37.79-37.90 N; San Pablo Bay has none.
 # Box: south, north, west, east (degrees).
 [currents_check]
-server = "https://coastwatch.pfeg.noaa.gov/erddap"
-dataset = "ucsdHfrW500"
+provider = "ndbc_ncss"
+server = "https://dods.ndbc.noaa.gov/thredds/ncss/grid"
+dataset = "hfradar_uswc_500m"
+max_age_hours = 6
+fallbacks = [{provider = "erddap", server = "https://coastwatch.pfeg.noaa.gov/erddap", dataset = "ucsdHfrW500"}]
 box = [37.76, 37.93, -122.52, -122.33]
 near_m = 400.0
 
@@ -498,8 +501,11 @@ near_m = 400.0
 # lies within `near_m`, half the cell.
 [[currents_checks]]
 name = "Offshore, 2 km radar"
-server = "https://coastwatch.pfeg.noaa.gov/erddap"
-dataset = "ucsdHfrW2"
+provider = "ndbc_ncss"
+server = "https://dods.ndbc.noaa.gov/thredds/ncss/grid"
+dataset = "hfradar_uswc_2km"
+max_age_hours = 6
+fallbacks = [{provider = "erddap", server = "https://coastwatch.pfeg.noaa.gov/erddap", dataset = "ucsdHfrW2"}]
 box = [37.55, 38.05, -123.05, -122.45]
 near_m = 1000.0
 regions = [

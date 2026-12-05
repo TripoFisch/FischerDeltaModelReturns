@@ -76,10 +76,15 @@ def _timed_out(e: Exception) -> bool:
 def request(url: str, *, method: str = "GET", data: bytes | None = None, headers: dict[str, str] | None = None,
             accept: str | None = None, bearer: str | None = None, byte_range: tuple[int, int] | None = None,
             timeout: float = 60.0, retries: int = RETRIES, backoff_s: float = BACKOFF_S,
-            max_wait_s: float = MAX_WAIT_S, sleep=time.sleep, reply_headers: dict[str, str] | None = None) -> bytes:
+            max_wait_s: float = MAX_WAIT_S, sleep=time.sleep, reply_headers: dict[str, str] | None = None,
+            max_bytes: int | None = None) -> bytes:
     """The reply's body (empty for "204 No Content"), by the policy above.
     Given a dict as `reply_headers`, the reply's headers are put in it, their
-    names in lower case."""
+    names in lower case. With max_bytes, read at most the limit plus one byte
+    and reject an oversized response without downloading its remaining body.
+    The socket timeout is not a total wall-clock transfer deadline."""
+    if max_bytes is not None and (not isinstance(max_bytes, int) or max_bytes < 0):
+        raise ValueError("HTTP response byte limit must be a nonnegative integer")
     h = {"User-Agent": USER_AGENT, **(headers or {})}
     if accept:
         h["Accept"] = accept
@@ -95,7 +100,12 @@ def request(url: str, *, method: str = "GET", data: bytes | None = None, headers
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 if reply_headers is not None:
                     reply_headers.update({k.lower(): v for k, v in r.headers.items()})
-                return b"" if getattr(r, "status", 200) == 204 else r.read()
+                if getattr(r, "status", 200) == 204:
+                    return b""
+                payload = r.read() if max_bytes is None else r.read(max_bytes+1)
+                if max_bytes is not None and len(payload) > max_bytes:
+                    raise ValueError(f"HTTP response exceeds {max_bytes} byte limit")
+                return payload
         except urllib.error.HTTPError as e:
             if e.code not in RETRIED:
                 raise

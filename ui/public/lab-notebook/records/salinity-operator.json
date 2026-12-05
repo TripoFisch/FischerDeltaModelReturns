@@ -16,11 +16,11 @@
     "Shared-support daily, quarter-hour, regional, lead-time and tidal errors, with all gains and harms."
   ],
   "results": [
-    "Daily MAE in \u00b5S/cm, free \u2192 once at existing 10 km: Sep 03 628.283\u2192468.735; Sep 18 819.750\u2192577.084; Oct 03 827.922\u2192626.952; Oct 18 591.128\u2192581.549; Nov 02 610.151\u2192514.468; storm 523.133\u2192538.757.",
-    "Thirty-seven station-event MAEs improve and eleven worsen. Port Chicago worsens in five cases by approximately 102\u2013354 \u00b5S/cm; October 18 Collinsville worsens by 415.5. Storm harms include Port Chicago, Collinsville, Antioch and Jersey Point. Every local change is retained.",
-    "Days 8\u201314 MAE free \u2192 once:663.251\u2192529.966,917.089\u2192734.499,805.385\u2192639.231,517.532\u2192494.368,677.376\u2192614.278,453.270\u2192488.643 \u00b5S/cm. The last value is the storm regression.",
-    "Output-only endpoint sampling changes free aggregate MAE by roughly 0.17\u20134.47 \u00b5S/cm. Endpoint-cell innovations at fixed 10 km change aggregate MAE by less than 0.5 \u00b5S/cm. Fixed 5 km localization improves two aggregate absolute scores and worsens four relative to 10 km.",
-    "Emmaton once-initialized M2 amplitude remains 2.05\u20136.24 times observed with legacy output; fitted peaks are 0.93\u20132.33 hours early. Cell sampling reduces amplitude but does not eliminate the error or identify its physical cause.",
+    "Daily MAE in µS/cm, free → once at existing 10 km: Sep 03 628.283→468.735; Sep 18 819.750→577.084; Oct 03 827.922→626.952; Oct 18 591.128→581.549; Nov 02 610.151→514.468; storm 523.133→538.757.",
+    "Thirty-seven station-event MAEs improve and eleven worsen. Port Chicago worsens in five cases by approximately 102–354 µS/cm; October 18 Collinsville worsens by 415.5. Storm harms include Port Chicago, Collinsville, Antioch and Jersey Point. Every local change is retained.",
+    "Days 8–14 MAE free → once:663.251→529.966,917.089→734.499,805.385→639.231,517.532→494.368,677.376→614.278,453.270→488.643 µS/cm. The last value is the storm regression.",
+    "Output-only endpoint sampling changes free aggregate MAE by roughly 0.17–4.47 µS/cm. Endpoint-cell innovations at fixed 10 km change aggregate MAE by less than 0.5 µS/cm. Fixed 5 km localization improves two aggregate absolute scores and worsens four relative to 10 km.",
+    "Emmaton once-initialized M2 amplitude remains 2.05–6.24 times observed with legacy output; fitted peaks are 0.93–2.33 hours early. Cell sampling reduces amplitude but does not eliminate the error or identify its physical cause.",
     "All three simple pre-origin controls beat once initialization in the first four cases on their separate common mask; once beats all three in November 2 and the storm.",
     "The independent NumPy audit passes 118,090 checks,1,104 station-branch-panel rows and 15,410 accepted daily branch rows. Frozen histories reproduce prior controls exactly. The later hardening patch passes 134 actual-native focused tests."
   ],
@@ -110,7 +110,14 @@
     {
       "date": "2026-12-04",
       "note": "Completed six frozen cases and independent audit; retained all western and storm harms and the separate causal-baseline mask."
+    },
+    {
+      "date": "2026-12-05",
+      "note": "Reviewed explicit physics, prediction and decision badges during the publication audit. Removed automatic keyword inference, which could mistake negated gains or retention of a control for candidate success. Original measurements, result prose and evidence are unchanged."
     }
   ],
-  "source_commit": "36d350b359a3c3c549ec613bd45c665537447564"
+  "source_commit": "36d350b359a3c3c549ec613bd45c665537447564",
+  "physics_verdict": "supported",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "retain"
 }

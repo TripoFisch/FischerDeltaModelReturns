@@ -102,6 +102,38 @@ def test_a_current_on_the_faces_is_turned_east_and_north():
     assert np.allclose(north[:, 0], 0.3)
 
 
+@pytest.mark.parametrize("missing", [np.nan, np.inf, -np.inf])
+def test_missing_wet_face_is_unknown_but_land_face_does_not_erase_water(missing):
+    g = box_grid(ne=2, nx=3)
+    u = np.full((2, 4), 0.4)
+    v = np.full((3, 3), 0.2)
+    u[0, 1] = missing  # a wet face belongs to both adjoining cells
+    east, north = grid.to_rho(g, u, v)
+    assert np.isnan(east[0, :2]).all() and np.isnan(north[0, :2]).all()
+    np.testing.assert_array_equal(east[1], [0.4] * 3)
+    np.testing.assert_array_equal(north[1], [0.2] * 3)
+    g.mask_u[0, 1] = False
+    east, north = grid.to_rho(g, u, v)
+    np.testing.assert_array_equal(east, np.full((2, 3), 0.4))
+    np.testing.assert_array_equal(north, np.full((2, 3), 0.2))
+
+
+def test_missing_wet_level_does_not_become_datum_or_known_depth_average():
+    g = box_grid(ne=2, nx=3)
+    zeta = np.full((1, 2, 3), 0.5)
+    zeta[0, 0, 1] = 1e37  # ROMS missing-value encoding
+    raw = {"zeta": zeta, "u": np.full((1, 10, 2, 4), 0.4), "v": np.full((1, 10, 3, 3), 0.2),
+           "temp": np.full((1, 10, 2, 3), 12.0), "salt": np.full((1, 10, 2, 3), 30.0)}
+    result = fields.box(g, raw, bounds=np.array([0., 0.5, 1.]), upper_m=20)
+    for name in ["level", "u", "v", "temperature", "salinity"]:
+        assert np.isnan(result[name][0, 1]), name
+        assert np.isfinite(result[name][1]).all(), name
+    assert np.isnan(result["salinity_layers"][:, 0, 1]).all()
+    # A native top-level current needs no assumed water depth and stays valid.
+    assert result["u_top"][0, 1] == np.float32(0.4)
+    np.testing.assert_array_equal(result["level"][1], np.full(3, 0.5, dtype=np.float32))
+
+
 def test_each_water_cell_is_two_triangles():
     g = box_grid(ne=6, nx=7)
     m = mesh.build(g)

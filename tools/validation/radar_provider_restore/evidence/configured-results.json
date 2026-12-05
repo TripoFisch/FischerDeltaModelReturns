@@ -1,0 +1,1375 @@
+{
+  "requested_hours": 384,
+  "cases": [
+    {
+      "name": "coast",
+      "cold": {
+        "success": true,
+        "requested_start": 1795118400,
+        "requested_end": 1796497200,
+        "historical_support_complete": true,
+        "terminal_missing_hours": 1,
+        "coverage": {
+          "window": [
+            1795118400.0,
+            1796493600.0
+          ],
+          "shape": [
+            383,
+            62,
+            68
+          ],
+          "finite_vectors": 380405,
+          "possible_vectors": 1614728,
+          "hours_with_vectors": 383,
+          "cells_with_vectors": 1749,
+          "latest_finite": 1796493600.0,
+          "quality": {
+            "number_of_sites": {
+              "finite": 380405,
+              "quantiles": [
+                2.0,
+                3.0,
+                5.0
+              ]
+            },
+            "number_of_radials": {
+              "finite": 380405,
+              "quantiles": [
+                3.0,
+                10.0,
+                3449.0
+              ]
+            },
+            "hdop": {
+              "finite": 380405,
+              "quantiles": [
+                0.029999999329447746,
+                0.7699999809265137,
+                1.2400000095367432
+              ]
+            }
+          }
+        },
+        "provenance": {
+          "latest_fetch": {
+            "chunks": [
+              {
+                "dataset": "hfradar_uswc_2km",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_2km?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.2&north=38.3&west=-123.7&east=-122.3&horizStride=1&time_start=2026-11-19T20%3A00%3A00Z&time_end=2026-11-20T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500376,
+                "fetched_at": 1796500380,
+                "payload_sha256": "91f85fad08330b70c3a2f0359b10087a3aa2e9c9d90f1dd5c32af32c79545eb0",
+                "payload_bytes": 1526040,
+                "returned_window": [
+                  1795118400.0,
+                  1795201200.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_2km",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_2km?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.2&north=38.3&west=-123.7&east=-122.3&horizStride=1&time_start=2026-11-20T20%3A00%3A00Z&time_end=2026-11-21T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500380,
+                "fetched_at": 1796500383,
+                "payload_sha256": "59d679dd85bc729c91a9a23bbbbb9e0483971182d9b5d9278638fef5380d1c05",
+                "payload_bytes": 1526040,
+                "returned_window": [
+                  1795204800.0,
+                  1795287600.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_2km",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_2km?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.2&north=38.3&west=-123.7&east=-122.3&horizStride=1&time_start=2026-11-21T20%3A00%3A00Z&time_end=2026-11-22T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500383,
+                "fetched_at": 1796500387,
+                "payload_sha256": "2b8cdd9504825840ba26d91e791c905774e8dbfef070f200ede86d826f849097",
+                "payload_bytes": 1526040,
+                "returned_window": [
+                  1795291200.0,
+                  1795374000.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_2km",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_2km?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.2&north=38.3&west=-123.7&east=-122.3&horizStride=1&time_start=2026-11-22T20%3A00%3A00Z&time_end=2026-11-23T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500387,
+                "fetched_at": 1796500390,
+                "payload_sha256": "91cf89776cda50094fe847173876e5a977e4a21b8a16c6f9704b5eeec26bcf8e",
+                "payload_bytes": 1526040,
+                "returned_window": [
+                  1795377600.0,
+                  1795460400.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_2km",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_2km?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.2&north=38.3&west=-123.7&east=-122.3&horizStride=1&time_start=2026-11-23T20%3A00%3A00Z&time_end=2026-11-24T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500390,
+                "fetched_at": 1796500393,
+                "payload_sha256": "985f9b6fca5fad262e31408f326495307f0a5c9057f12fb0ed5f822e48594bdc",
+                "payload_bytes": 1526040,
+                "returned_window": [
+                  1795464000.0,
+                  1795546800.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_2km",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_2km?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.2&north=38.3&west=-123.7&east=-122.3&horizStride=1&time_start=2026-11-24T20%3A00%3A00Z&time_end=2026-11-25T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500393,
+                "fetched_at": 1796500397,
+                "payload_sha256": "10860e7a0592314a11b1838dd28c76dd33c220c6b42df4232e8f60c3a452c841",
+                "payload_bytes": 1526040,
+                "returned_window": [
+                  1795550400.0,
+                  1795633200.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_2km",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_2km?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.2&north=38.3&west=-123.7&east=-122.3&horizStride=1&time_start=2026-11-25T20%3A00%3A00Z&time_end=2026-11-26T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500397,
+                "fetched_at": 1796500400,
+                "payload_sha256": "5298d5be08a1f1f754dec06c8b986767ffa6c5ac8404d53457b5ac38a809a62e",
+                "payload_bytes": 1526040,
+                "returned_window": [
+                  1795636800.0,
+                  1795719600.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_2km",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_2km?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.2&north=38.3&west=-123.7&east=-122.3&horizStride=1&time_start=2026-11-26T20%3A00%3A00Z&time_end=2026-11-27T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500400,
+                "fetched_at": 1796500403,
+                "payload_sha256": "1db1a731ad8ed17c039216d06ca57ede0b484b44faa17e0c94b43cb48f16cb05",
+                "payload_bytes": 1526040,
+                "returned_window": [
+                  1795723200.0,
+                  1795806000.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_2km",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_2km?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.2&north=38.3&west=-123.7&east=-122.3&horizStride=1&time_start=2026-11-27T20%3A00%3A00Z&time_end=2026-11-28T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500403,
+                "fetched_at": 1796500406,
+                "payload_sha256": "9f91837fd46e4b1df494ea55f6c800fec0914d21735ce721c690d07708c57922",
+                "payload_bytes": 1526040,
+                "returned_window": [
+                  1795809600.0,
+                  1795892400.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_2km",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_2km?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.2&north=38.3&west=-123.7&east=-122.3&horizStride=1&time_start=2026-11-28T20%3A00%3A00Z&time_end=2026-11-29T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500406,
+                "fetched_at": 1796500410,
+                "payload_sha256": "44f9cd93a3523271e03abbd645f0b3029e97d6121f70e36d6b3bfe7649cd3e41",
+                "payload_bytes": 1526040,
+                "returned_window": [
+                  1795896000.0,
+                  1795978800.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_2km",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_2km?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.2&north=38.3&west=-123.7&east=-122.3&horizStride=1&time_start=2026-11-29T20%3A00%3A00Z&time_end=2026-11-30T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500410,
+                "fetched_at": 1796500413,
+                "payload_sha256": "fff687c047e686bab8bd13febff1200065a94415f5290d0ffc074da684c5ce0d",
+                "payload_bytes": 1526040,
+                "returned_window": [
+                  1795982400.0,
+                  1796065200.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_2km",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_2km?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.2&north=38.3&west=-123.7&east=-122.3&horizStride=1&time_start=2026-11-30T20%3A00%3A00Z&time_end=2026-12-01T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500413,
+                "fetched_at": 1796500416,
+                "payload_sha256": "7ac77dbc90bf3abaec73854bc0979c01f908376a3c472befab3842fea94b942b",
+                "payload_bytes": 1526040,
+                "returned_window": [
+                  1796068800.0,
+                  1796151600.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_2km",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_2km?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.2&north=38.3&west=-123.7&east=-122.3&horizStride=1&time_start=2026-12-01T20%3A00%3A00Z&time_end=2026-12-02T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500416,
+                "fetched_at": 1796500419,
+                "payload_sha256": "59174ee3e89eb1a62df18ed8c6c2314688cf0774fecaa7b094b14e741ef5ef2a",
+                "payload_bytes": 1526040,
+                "returned_window": [
+                  1796155200.0,
+                  1796238000.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_2km",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_2km?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.2&north=38.3&west=-123.7&east=-122.3&horizStride=1&time_start=2026-12-02T20%3A00%3A00Z&time_end=2026-12-03T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500419,
+                "fetched_at": 1796500422,
+                "payload_sha256": "0d08efd5c8f850f48147f608ef0c7643ca083d06bab8581ba411e8d080c8ec47",
+                "payload_bytes": 1526040,
+                "returned_window": [
+                  1796241600.0,
+                  1796324400.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_2km",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_2km?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.2&north=38.3&west=-123.7&east=-122.3&horizStride=1&time_start=2026-12-03T20%3A00%3A00Z&time_end=2026-12-04T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500422,
+                "fetched_at": 1796500424,
+                "payload_sha256": "a73f2319a8577e444bbd90ec5169ea35ce0ae6f3928c4d4c4f0d4a59a3fabd71",
+                "payload_bytes": 1526040,
+                "returned_window": [
+                  1796328000.0,
+                  1796410800.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_2km",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_2km?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.2&north=38.3&west=-123.7&east=-122.3&horizStride=1&time_start=2026-12-04T20%3A00%3A00Z&time_end=2026-12-05T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500424,
+                "fetched_at": 1796500427,
+                "payload_sha256": "3f2221936612797eec6b82087ed6462ce0c3a3d9bffdb36d0437f5af96b44dbf",
+                "payload_bytes": 1462796,
+                "returned_window": [
+                  1796414400.0,
+                  1796493600.0
+                ]
+              }
+            ],
+            "provider": "ndbc_ncss",
+            "requested_hours": 384,
+            "requested_window": [
+              1795118400,
+              1796497200
+            ],
+            "returned_hours": 383,
+            "terminal_missing_hours": 1
+          },
+          "window": [
+            1795118400.0,
+            1796493600.0
+          ],
+          "source": {
+            "provider": "ndbc_ncss",
+            "server": "https://dods.ndbc.noaa.gov/thredds/ncss/grid",
+            "dataset": "hfradar_uswc_2km"
+          },
+          "freshness": {
+            "checked_at": 1796500428.0257947,
+            "latest_finite_time": 1796493600.0,
+            "age_hours": 1.89667383187347,
+            "maximum_age_hours": 6,
+            "finite_vectors": 380405
+          },
+          "quality_fields": [
+            "hdop",
+            "number_of_radials",
+            "number_of_sites"
+          ],
+          "quality_policy": "Provider masks and finite currents; retained DOP/site counts are not an additional QARTOD certification or threshold.",
+          "cached_hours_retained": 0,
+          "grid_changed": false,
+          "depth": "radar surface currents; depth-averaged model comparisons are not an identical-layer test",
+          "attempts": [
+            {
+              "provider": "ndbc_ncss",
+              "server": "https://dods.ndbc.noaa.gov/thredds/ncss/grid",
+              "dataset": "hfradar_uswc_2km",
+              "attempted_at": 1796500376,
+              "status": "success"
+            }
+          ],
+          "provider_history_merged": false
+        },
+        "requests": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "elapsed_s": 51.48422431945801
+      },
+      "warm": {
+        "success": true,
+        "requested_start": 1795118400,
+        "requested_end": 1796497200,
+        "historical_support_complete": true,
+        "terminal_missing_hours": 1,
+        "coverage": {
+          "window": [
+            1795118400.0,
+            1796493600.0
+          ],
+          "shape": [
+            383,
+            62,
+            68
+          ],
+          "finite_vectors": 380405,
+          "possible_vectors": 1614728,
+          "hours_with_vectors": 383,
+          "cells_with_vectors": 1749,
+          "latest_finite": 1796493600.0,
+          "quality": {
+            "number_of_sites": {
+              "finite": 380405,
+              "quantiles": [
+                2.0,
+                3.0,
+                5.0
+              ]
+            },
+            "number_of_radials": {
+              "finite": 380405,
+              "quantiles": [
+                3.0,
+                10.0,
+                3449.0
+              ]
+            },
+            "hdop": {
+              "finite": 380405,
+              "quantiles": [
+                0.029999999329447746,
+                0.7699999809265137,
+                1.2400000095367432
+              ]
+            }
+          }
+        },
+        "provenance": {
+          "latest_fetch": {
+            "chunks": [
+              {
+                "dataset": "hfradar_uswc_2km",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_2km?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.2&north=38.3&west=-123.7&east=-122.3&horizStride=1&time_start=2026-12-05T13%3A00%3A00Z&time_end=2026-12-05T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500428,
+                "fetched_at": 1796500429,
+                "payload_sha256": "97fab11834a3c0296cd3dec3f3efa1596477fa47c31fa674f3eae360e14aa488",
+                "payload_bytes": 387648,
+                "returned_window": [
+                  1796475600.0,
+                  1796493600.0
+                ]
+              }
+            ],
+            "provider": "ndbc_ncss",
+            "requested_hours": 7,
+            "requested_window": [
+              1796475600,
+              1796497200
+            ],
+            "returned_hours": 6,
+            "terminal_missing_hours": 1
+          },
+          "window": [
+            1795118400.0,
+            1796493600.0
+          ],
+          "source": {
+            "provider": "ndbc_ncss",
+            "server": "https://dods.ndbc.noaa.gov/thredds/ncss/grid",
+            "dataset": "hfradar_uswc_2km"
+          },
+          "freshness": {
+            "checked_at": 1796500432.0174677,
+            "latest_finite_time": 1796493600.0,
+            "age_hours": 1.8977826299269993,
+            "maximum_age_hours": 6,
+            "finite_vectors": 380405
+          },
+          "quality_fields": [
+            "hdop",
+            "number_of_radials",
+            "number_of_sites"
+          ],
+          "quality_policy": "Provider masks and finite currents; retained DOP/site counts are not an additional QARTOD certification or threshold.",
+          "cached_hours_retained": 377,
+          "grid_changed": false,
+          "depth": "radar surface currents; depth-averaged model comparisons are not an identical-layer test",
+          "attempts": [
+            {
+              "provider": "ndbc_ncss",
+              "server": "https://dods.ndbc.noaa.gov/thredds/ncss/grid",
+              "dataset": "hfradar_uswc_2km",
+              "attempted_at": 1796500428,
+              "status": "success"
+            }
+          ],
+          "provider_history_merged": false
+        },
+        "requests": [
+          16
+        ],
+        "elapsed_s": 3.9878742694854736
+      }
+    },
+    {
+      "name": "bay_offshore",
+      "cold": {
+        "success": true,
+        "requested_start": 1795118400,
+        "requested_end": 1796497200,
+        "historical_support_complete": true,
+        "terminal_missing_hours": 1,
+        "coverage": {
+          "window": [
+            1795118400.0,
+            1796493600.0
+          ],
+          "shape": [
+            383,
+            29,
+            30
+          ],
+          "finite_vectors": 150683,
+          "possible_vectors": 333210,
+          "hours_with_vectors": 383,
+          "cells_with_vectors": 530,
+          "latest_finite": 1796493600.0,
+          "quality": {
+            "number_of_sites": {
+              "finite": 150683,
+              "quantiles": [
+                2.0,
+                3.0,
+                5.0
+              ]
+            },
+            "number_of_radials": {
+              "finite": 150683,
+              "quantiles": [
+                3.0,
+                89.0,
+                3449.0
+              ]
+            },
+            "hdop": {
+              "finite": 150683,
+              "quantiles": [
+                0.03999999910593033,
+                0.4599999785423279,
+                1.2400000095367432
+              ]
+            }
+          }
+        },
+        "provenance": {
+          "latest_fetch": {
+            "chunks": [
+              {
+                "dataset": "hfradar_uswc_2km",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_2km?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.55&north=38.05&west=-123.05&east=-122.45&horizStride=1&time_start=2026-11-19T20%3A00%3A00Z&time_end=2026-11-20T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500432,
+                "fetched_at": 1796500434,
+                "payload_sha256": "21299d17a91bb28dc9b2badce9e88c1e2e5947c4d1ca93c610f569ed8daa89ae",
+                "payload_bytes": 321196,
+                "returned_window": [
+                  1795118400.0,
+                  1795201200.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_2km",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_2km?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.55&north=38.05&west=-123.05&east=-122.45&horizStride=1&time_start=2026-11-20T20%3A00%3A00Z&time_end=2026-11-21T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500434,
+                "fetched_at": 1796500437,
+                "payload_sha256": "d5b58c9b8b9ef03f4c0c5ec894592b66bfe00f48df1eddd819d819af45087e7d",
+                "payload_bytes": 321196,
+                "returned_window": [
+                  1795204800.0,
+                  1795287600.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_2km",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_2km?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.55&north=38.05&west=-123.05&east=-122.45&horizStride=1&time_start=2026-11-21T20%3A00%3A00Z&time_end=2026-11-22T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500437,
+                "fetched_at": 1796500440,
+                "payload_sha256": "6e8a191bae1d48f254037df2fbb8b01328270776816eb65aedf179dcab36d853",
+                "payload_bytes": 321196,
+                "returned_window": [
+                  1795291200.0,
+                  1795374000.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_2km",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_2km?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.55&north=38.05&west=-123.05&east=-122.45&horizStride=1&time_start=2026-11-22T20%3A00%3A00Z&time_end=2026-11-23T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500440,
+                "fetched_at": 1796500442,
+                "payload_sha256": "943e207b02ef97541ef5d453cc3b2dab62306d4dfc25da3c52df82973eae5be4",
+                "payload_bytes": 321196,
+                "returned_window": [
+                  1795377600.0,
+                  1795460400.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_2km",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_2km?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.55&north=38.05&west=-123.05&east=-122.45&horizStride=1&time_start=2026-11-23T20%3A00%3A00Z&time_end=2026-11-24T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500442,
+                "fetched_at": 1796500445,
+                "payload_sha256": "a38874f628d8fced8f64c0ae123dfcf269c199fe5d6fa5800c01cc30edfb1dbc",
+                "payload_bytes": 321196,
+                "returned_window": [
+                  1795464000.0,
+                  1795546800.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_2km",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_2km?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.55&north=38.05&west=-123.05&east=-122.45&horizStride=1&time_start=2026-11-24T20%3A00%3A00Z&time_end=2026-11-25T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500445,
+                "fetched_at": 1796500447,
+                "payload_sha256": "91a448596fd1a25a4d9deec0d298379d6f679165601370414cf074310aa31910",
+                "payload_bytes": 321196,
+                "returned_window": [
+                  1795550400.0,
+                  1795633200.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_2km",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_2km?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.55&north=38.05&west=-123.05&east=-122.45&horizStride=1&time_start=2026-11-25T20%3A00%3A00Z&time_end=2026-11-26T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500447,
+                "fetched_at": 1796500450,
+                "payload_sha256": "799fd2cf390d276e43e49d2fafb98d6326ea0a8be0833476d93e2be789c4f2c1",
+                "payload_bytes": 321196,
+                "returned_window": [
+                  1795636800.0,
+                  1795719600.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_2km",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_2km?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.55&north=38.05&west=-123.05&east=-122.45&horizStride=1&time_start=2026-11-26T20%3A00%3A00Z&time_end=2026-11-27T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500450,
+                "fetched_at": 1796500452,
+                "payload_sha256": "d83dd2aa721806383c8fc5676b1178b0dabc82b3e4eb69633d0cc0e9d61fc2e5",
+                "payload_bytes": 321196,
+                "returned_window": [
+                  1795723200.0,
+                  1795806000.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_2km",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_2km?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.55&north=38.05&west=-123.05&east=-122.45&horizStride=1&time_start=2026-11-27T20%3A00%3A00Z&time_end=2026-11-28T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500452,
+                "fetched_at": 1796500455,
+                "payload_sha256": "d6a88b6d0cf7c412cb6df188f2374f4d49dcd4bbc85178ba729e9e2ba5915a41",
+                "payload_bytes": 321196,
+                "returned_window": [
+                  1795809600.0,
+                  1795892400.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_2km",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_2km?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.55&north=38.05&west=-123.05&east=-122.45&horizStride=1&time_start=2026-11-28T20%3A00%3A00Z&time_end=2026-11-29T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500455,
+                "fetched_at": 1796500457,
+                "payload_sha256": "ff4787c1ee68de845b8af9bb962cece325542aa01effcf2dbba5c3157869843f",
+                "payload_bytes": 321196,
+                "returned_window": [
+                  1795896000.0,
+                  1795978800.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_2km",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_2km?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.55&north=38.05&west=-123.05&east=-122.45&horizStride=1&time_start=2026-11-29T20%3A00%3A00Z&time_end=2026-11-30T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500457,
+                "fetched_at": 1796500460,
+                "payload_sha256": "872279e3d3c3bbf814215466db25e45c4bc8107801266db989e42622a0c7601d",
+                "payload_bytes": 321196,
+                "returned_window": [
+                  1795982400.0,
+                  1796065200.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_2km",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_2km?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.55&north=38.05&west=-123.05&east=-122.45&horizStride=1&time_start=2026-11-30T20%3A00%3A00Z&time_end=2026-12-01T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500460,
+                "fetched_at": 1796500463,
+                "payload_sha256": "97e0959fe280a196ca1e090c935b37e2e5ba2ab5dae579e81e0a60bf75101913",
+                "payload_bytes": 321196,
+                "returned_window": [
+                  1796068800.0,
+                  1796151600.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_2km",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_2km?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.55&north=38.05&west=-123.05&east=-122.45&horizStride=1&time_start=2026-12-01T20%3A00%3A00Z&time_end=2026-12-02T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500463,
+                "fetched_at": 1796500465,
+                "payload_sha256": "e3e6aed1ee0af9051ad67367caa97200f50db2305f9a2eeb9cebe863efde855a",
+                "payload_bytes": 321196,
+                "returned_window": [
+                  1796155200.0,
+                  1796238000.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_2km",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_2km?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.55&north=38.05&west=-123.05&east=-122.45&horizStride=1&time_start=2026-12-02T20%3A00%3A00Z&time_end=2026-12-03T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500465,
+                "fetched_at": 1796500467,
+                "payload_sha256": "e1893c22d5a80a5f7600bd822ac4135f4859e6e246b3b583aa9a88540358f561",
+                "payload_bytes": 321196,
+                "returned_window": [
+                  1796241600.0,
+                  1796324400.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_2km",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_2km?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.55&north=38.05&west=-123.05&east=-122.45&horizStride=1&time_start=2026-12-03T20%3A00%3A00Z&time_end=2026-12-04T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500467,
+                "fetched_at": 1796500470,
+                "payload_sha256": "4e48bc601659feff3e5c960ef683c102a989c8199b575de124bb35744d677069",
+                "payload_bytes": 321196,
+                "returned_window": [
+                  1796328000.0,
+                  1796410800.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_2km",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_2km?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.55&north=38.05&west=-123.05&east=-122.45&horizStride=1&time_start=2026-12-04T20%3A00%3A00Z&time_end=2026-12-05T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500470,
+                "fetched_at": 1796500472,
+                "payload_sha256": "56c4d63fed661db3cbf09101158950a2326d29c01121b22b024f68bd8598fe5d",
+                "payload_bytes": 308144,
+                "returned_window": [
+                  1796414400.0,
+                  1796493600.0
+                ]
+              }
+            ],
+            "provider": "ndbc_ncss",
+            "requested_hours": 384,
+            "requested_window": [
+              1795118400,
+              1796497200
+            ],
+            "returned_hours": 383,
+            "terminal_missing_hours": 1
+          },
+          "window": [
+            1795118400.0,
+            1796493600.0
+          ],
+          "source": {
+            "provider": "ndbc_ncss",
+            "server": "https://dods.ndbc.noaa.gov/thredds/ncss/grid",
+            "dataset": "hfradar_uswc_2km"
+          },
+          "freshness": {
+            "checked_at": 1796500472.8335254,
+            "latest_finite_time": 1796493600.0,
+            "age_hours": 1.9091204237275654,
+            "maximum_age_hours": 6,
+            "finite_vectors": 150683
+          },
+          "quality_fields": [
+            "hdop",
+            "number_of_radials",
+            "number_of_sites"
+          ],
+          "quality_policy": "Provider masks and finite currents; retained DOP/site counts are not an additional QARTOD certification or threshold.",
+          "cached_hours_retained": 0,
+          "grid_changed": false,
+          "depth": "radar surface currents; depth-averaged model comparisons are not an identical-layer test",
+          "attempts": [
+            {
+              "provider": "ndbc_ncss",
+              "server": "https://dods.ndbc.noaa.gov/thredds/ncss/grid",
+              "dataset": "hfradar_uswc_2km",
+              "attempted_at": 1796500432,
+              "status": "success"
+            }
+          ],
+          "provider_history_merged": false
+        },
+        "requests": [
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32
+        ],
+        "elapsed_s": 40.80271887779236
+      },
+      "warm": {
+        "success": true,
+        "requested_start": 1795118400,
+        "requested_end": 1796497200,
+        "historical_support_complete": true,
+        "terminal_missing_hours": 1,
+        "coverage": {
+          "window": [
+            1795118400.0,
+            1796493600.0
+          ],
+          "shape": [
+            383,
+            29,
+            30
+          ],
+          "finite_vectors": 150683,
+          "possible_vectors": 333210,
+          "hours_with_vectors": 383,
+          "cells_with_vectors": 530,
+          "latest_finite": 1796493600.0,
+          "quality": {
+            "number_of_sites": {
+              "finite": 150683,
+              "quantiles": [
+                2.0,
+                3.0,
+                5.0
+              ]
+            },
+            "number_of_radials": {
+              "finite": 150683,
+              "quantiles": [
+                3.0,
+                89.0,
+                3449.0
+              ]
+            },
+            "hdop": {
+              "finite": 150683,
+              "quantiles": [
+                0.03999999910593033,
+                0.4599999785423279,
+                1.2400000095367432
+              ]
+            }
+          }
+        },
+        "provenance": {
+          "latest_fetch": {
+            "chunks": [
+              {
+                "dataset": "hfradar_uswc_2km",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_2km?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.55&north=38.05&west=-123.05&east=-122.45&horizStride=1&time_start=2026-12-05T13%3A00%3A00Z&time_end=2026-12-05T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500472,
+                "fetched_at": 1796500474,
+                "payload_sha256": "6912f62d196196c477c21284a50f9beac2d3e5bd5967de0f1d76aa6a9c0d24c9",
+                "payload_bytes": 86224,
+                "returned_window": [
+                  1796475600.0,
+                  1796493600.0
+                ]
+              }
+            ],
+            "provider": "ndbc_ncss",
+            "requested_hours": 7,
+            "requested_window": [
+              1796475600,
+              1796497200
+            ],
+            "returned_hours": 6,
+            "terminal_missing_hours": 1
+          },
+          "window": [
+            1795118400.0,
+            1796493600.0
+          ],
+          "source": {
+            "provider": "ndbc_ncss",
+            "server": "https://dods.ndbc.noaa.gov/thredds/ncss/grid",
+            "dataset": "hfradar_uswc_2km"
+          },
+          "freshness": {
+            "checked_at": 1796500474.6076555,
+            "latest_finite_time": 1796493600.0,
+            "age_hours": 1.909613237645891,
+            "maximum_age_hours": 6,
+            "finite_vectors": 150683
+          },
+          "quality_fields": [
+            "hdop",
+            "number_of_radials",
+            "number_of_sites"
+          ],
+          "quality_policy": "Provider masks and finite currents; retained DOP/site counts are not an additional QARTOD certification or threshold.",
+          "cached_hours_retained": 377,
+          "grid_changed": false,
+          "depth": "radar surface currents; depth-averaged model comparisons are not an identical-layer test",
+          "attempts": [
+            {
+              "provider": "ndbc_ncss",
+              "server": "https://dods.ndbc.noaa.gov/thredds/ncss/grid",
+              "dataset": "hfradar_uswc_2km",
+              "attempted_at": 1796500472,
+              "status": "success"
+            }
+          ],
+          "provider_history_merged": false
+        },
+        "requests": [
+          33
+        ],
+        "elapsed_s": 1.7723219394683838
+      }
+    },
+    {
+      "name": "central_bay",
+      "cold": {
+        "success": true,
+        "requested_start": 1795118400,
+        "requested_end": 1796497200,
+        "historical_support_complete": true,
+        "terminal_missing_hours": 1,
+        "coverage": {
+          "window": [
+            1795118400.0,
+            1796493600.0
+          ],
+          "shape": [
+            383,
+            39,
+            38
+          ],
+          "finite_vectors": 92676,
+          "possible_vectors": 567606,
+          "hours_with_vectors": 383,
+          "cells_with_vectors": 295,
+          "latest_finite": 1796493600.0,
+          "quality": {
+            "number_of_sites": {
+              "finite": 92676,
+              "quantiles": [
+                2.0,
+                3.0,
+                4.0
+              ]
+            },
+            "number_of_radials": {
+              "finite": 92676,
+              "quantiles": [
+                3.0,
+                147.0,
+                388.0
+              ]
+            },
+            "hdop": {
+              "finite": 92676,
+              "quantiles": [
+                0.10999999940395355,
+                0.19999998807907104,
+                1.2400000095367432
+              ]
+            }
+          }
+        },
+        "provenance": {
+          "latest_fetch": {
+            "chunks": [
+              {
+                "dataset": "hfradar_uswc_500m",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_500m?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.76&north=37.93&west=-122.52&east=-122.33&horizStride=1&time_start=2026-11-19T20%3A00%3A00Z&time_end=2026-11-20T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500474,
+                "fetched_at": 1796500476,
+                "payload_sha256": "ec1e0fba33c55d69ff4d4424775cfd1c8c169f46187165942c4a64ea731057cb",
+                "payload_bytes": 540420,
+                "returned_window": [
+                  1795118400.0,
+                  1795201200.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_500m",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_500m?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.76&north=37.93&west=-122.52&east=-122.33&horizStride=1&time_start=2026-11-20T20%3A00%3A00Z&time_end=2026-11-21T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500476,
+                "fetched_at": 1796500478,
+                "payload_sha256": "bf7185d0b4fe5f4d991f57eaa546bd268dd4e197e98e8cf2dd0153cc53b59e0b",
+                "payload_bytes": 540420,
+                "returned_window": [
+                  1795204800.0,
+                  1795287600.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_500m",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_500m?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.76&north=37.93&west=-122.52&east=-122.33&horizStride=1&time_start=2026-11-21T20%3A00%3A00Z&time_end=2026-11-22T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500478,
+                "fetched_at": 1796500480,
+                "payload_sha256": "818767099bd0e208f6f45c8c9349dabae824175ba0087345051fad853a08373e",
+                "payload_bytes": 540420,
+                "returned_window": [
+                  1795291200.0,
+                  1795374000.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_500m",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_500m?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.76&north=37.93&west=-122.52&east=-122.33&horizStride=1&time_start=2026-11-22T20%3A00%3A00Z&time_end=2026-11-23T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500480,
+                "fetched_at": 1796500483,
+                "payload_sha256": "4a4fd9e353dc5090d21cbe426e12ece0066e18609fce26c5f37419c5d73b8dbc",
+                "payload_bytes": 540420,
+                "returned_window": [
+                  1795377600.0,
+                  1795460400.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_500m",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_500m?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.76&north=37.93&west=-122.52&east=-122.33&horizStride=1&time_start=2026-11-23T20%3A00%3A00Z&time_end=2026-11-24T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500483,
+                "fetched_at": 1796500485,
+                "payload_sha256": "9725bffaae9d742c2a04ed53499118ff500dc32c102aca634d5c55cf1f74fb3b",
+                "payload_bytes": 540420,
+                "returned_window": [
+                  1795464000.0,
+                  1795546800.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_500m",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_500m?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.76&north=37.93&west=-122.52&east=-122.33&horizStride=1&time_start=2026-11-24T20%3A00%3A00Z&time_end=2026-11-25T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500485,
+                "fetched_at": 1796500488,
+                "payload_sha256": "994bd7e5b00edd8466fbd0adbfa9a3f852dfe41545df50332e7da7667d06d362",
+                "payload_bytes": 540420,
+                "returned_window": [
+                  1795550400.0,
+                  1795633200.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_500m",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_500m?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.76&north=37.93&west=-122.52&east=-122.33&horizStride=1&time_start=2026-11-25T20%3A00%3A00Z&time_end=2026-11-26T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500488,
+                "fetched_at": 1796500490,
+                "payload_sha256": "f49242655e9f8f1e0803d1ed8ee65de4fc46df22abab7147b871b44aa0022041",
+                "payload_bytes": 540420,
+                "returned_window": [
+                  1795636800.0,
+                  1795719600.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_500m",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_500m?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.76&north=37.93&west=-122.52&east=-122.33&horizStride=1&time_start=2026-11-26T20%3A00%3A00Z&time_end=2026-11-27T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500490,
+                "fetched_at": 1796500492,
+                "payload_sha256": "1e6a222fa0af48c8e60bc6b672128ec3767cc3bb1b01c78693f6cfc32c31681f",
+                "payload_bytes": 540420,
+                "returned_window": [
+                  1795723200.0,
+                  1795806000.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_500m",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_500m?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.76&north=37.93&west=-122.52&east=-122.33&horizStride=1&time_start=2026-11-27T20%3A00%3A00Z&time_end=2026-11-28T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500492,
+                "fetched_at": 1796500494,
+                "payload_sha256": "f67368e38ab4cd9ff8f8b24e2d2c2a62e1c05a60079587c3063a1e323d87cbbc",
+                "payload_bytes": 540420,
+                "returned_window": [
+                  1795809600.0,
+                  1795892400.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_500m",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_500m?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.76&north=37.93&west=-122.52&east=-122.33&horizStride=1&time_start=2026-11-28T20%3A00%3A00Z&time_end=2026-11-29T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500494,
+                "fetched_at": 1796500496,
+                "payload_sha256": "d3e850aa429133008500370eaf0fa093f6746532cf927f9b45a9be4b1183ac4e",
+                "payload_bytes": 540420,
+                "returned_window": [
+                  1795896000.0,
+                  1795978800.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_500m",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_500m?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.76&north=37.93&west=-122.52&east=-122.33&horizStride=1&time_start=2026-11-29T20%3A00%3A00Z&time_end=2026-11-30T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500496,
+                "fetched_at": 1796500498,
+                "payload_sha256": "f78b1a8d712b6206fe46fb821d0da09e433b150298c34fc86718bd0fbce9c430",
+                "payload_bytes": 540420,
+                "returned_window": [
+                  1795982400.0,
+                  1796065200.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_500m",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_500m?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.76&north=37.93&west=-122.52&east=-122.33&horizStride=1&time_start=2026-11-30T20%3A00%3A00Z&time_end=2026-12-01T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500498,
+                "fetched_at": 1796500501,
+                "payload_sha256": "bbf707368c3258221e84c770729f0c39f793d94b812f1b91e586eb80add27f56",
+                "payload_bytes": 540420,
+                "returned_window": [
+                  1796068800.0,
+                  1796151600.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_500m",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_500m?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.76&north=37.93&west=-122.52&east=-122.33&horizStride=1&time_start=2026-12-01T20%3A00%3A00Z&time_end=2026-12-02T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500501,
+                "fetched_at": 1796500503,
+                "payload_sha256": "a49d92166c2f7760631e78fc4a4c2815ae564ff8f016f90f76d8f5ec752983fb",
+                "payload_bytes": 540420,
+                "returned_window": [
+                  1796155200.0,
+                  1796238000.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_500m",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_500m?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.76&north=37.93&west=-122.52&east=-122.33&horizStride=1&time_start=2026-12-02T20%3A00%3A00Z&time_end=2026-12-03T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500503,
+                "fetched_at": 1796500506,
+                "payload_sha256": "00040ba5f702f5612a10385c16b2a526657747708ffcedb02331d608929b73c7",
+                "payload_bytes": 540420,
+                "returned_window": [
+                  1796241600.0,
+                  1796324400.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_500m",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_500m?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.76&north=37.93&west=-122.52&east=-122.33&horizStride=1&time_start=2026-12-03T20%3A00%3A00Z&time_end=2026-12-04T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500506,
+                "fetched_at": 1796500508,
+                "payload_sha256": "698431adbaba2e3e69a488b1a2aef06f56f662c83e1b326e691639883eb8681a",
+                "payload_bytes": 540420,
+                "returned_window": [
+                  1796328000.0,
+                  1796410800.0
+                ]
+              },
+              {
+                "dataset": "hfradar_uswc_500m",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_500m?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.76&north=37.93&west=-122.52&east=-122.33&horizStride=1&time_start=2026-12-04T20%3A00%3A00Z&time_end=2026-12-05T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500508,
+                "fetched_at": 1796500510,
+                "payload_sha256": "ea04f6b2aeea6418e72635324ec994d94135feb30b311fa5e9f42e0f406dabe2",
+                "payload_bytes": 518188,
+                "returned_window": [
+                  1796414400.0,
+                  1796493600.0
+                ]
+              }
+            ],
+            "provider": "ndbc_ncss",
+            "requested_hours": 384,
+            "requested_window": [
+              1795118400,
+              1796497200
+            ],
+            "returned_hours": 383,
+            "terminal_missing_hours": 1
+          },
+          "window": [
+            1795118400.0,
+            1796493600.0
+          ],
+          "source": {
+            "provider": "ndbc_ncss",
+            "server": "https://dods.ndbc.noaa.gov/thredds/ncss/grid",
+            "dataset": "hfradar_uswc_500m"
+          },
+          "freshness": {
+            "checked_at": 1796500510.2214754,
+            "latest_finite_time": 1796493600.0,
+            "age_hours": 1.9195059653785493,
+            "maximum_age_hours": 6,
+            "finite_vectors": 92676
+          },
+          "quality_fields": [
+            "hdop",
+            "number_of_radials",
+            "number_of_sites"
+          ],
+          "quality_policy": "Provider masks and finite currents; retained DOP/site counts are not an additional QARTOD certification or threshold.",
+          "cached_hours_retained": 0,
+          "grid_changed": false,
+          "depth": "radar surface currents; depth-averaged model comparisons are not an identical-layer test",
+          "attempts": [
+            {
+              "provider": "ndbc_ncss",
+              "server": "https://dods.ndbc.noaa.gov/thredds/ncss/grid",
+              "dataset": "hfradar_uswc_500m",
+              "attempted_at": 1796500474,
+              "status": "success"
+            }
+          ],
+          "provider_history_merged": false
+        },
+        "requests": [
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49
+        ],
+        "elapsed_s": 35.61328458786011
+      },
+      "warm": {
+        "success": true,
+        "requested_start": 1795118400,
+        "requested_end": 1796497200,
+        "historical_support_complete": true,
+        "terminal_missing_hours": 1,
+        "coverage": {
+          "window": [
+            1795118400.0,
+            1796493600.0
+          ],
+          "shape": [
+            383,
+            39,
+            38
+          ],
+          "finite_vectors": 92676,
+          "possible_vectors": 567606,
+          "hours_with_vectors": 383,
+          "cells_with_vectors": 295,
+          "latest_finite": 1796493600.0,
+          "quality": {
+            "number_of_sites": {
+              "finite": 92676,
+              "quantiles": [
+                2.0,
+                3.0,
+                4.0
+              ]
+            },
+            "number_of_radials": {
+              "finite": 92676,
+              "quantiles": [
+                3.0,
+                147.0,
+                388.0
+              ]
+            },
+            "hdop": {
+              "finite": 92676,
+              "quantiles": [
+                0.10999999940395355,
+                0.19999998807907104,
+                1.2400000095367432
+              ]
+            }
+          }
+        },
+        "provenance": {
+          "latest_fetch": {
+            "chunks": [
+              {
+                "dataset": "hfradar_uswc_500m",
+                "provider": "ndbc_ncss",
+                "url": "https://dods.ndbc.noaa.gov/thredds/ncss/grid/hfradar_uswc_500m?var=u&var=v&var=hdop&var=number_of_sites&var=number_of_radials&south=37.76&north=37.93&west=-122.52&east=-122.33&horizStride=1&time_start=2026-12-05T13%3A00%3A00Z&time_end=2026-12-05T19%3A00%3A00Z&timeStride=1&accept=netcdf",
+                "attempted_at": 1796500510,
+                "fetched_at": 1796500512,
+                "payload_sha256": "f487021e1b74b41f5d7c4efcc1b5abb5f92e395a81a7308c86dc008a5e0bd718",
+                "payload_bytes": 140208,
+                "returned_window": [
+                  1796475600.0,
+                  1796493600.0
+                ]
+              }
+            ],
+            "provider": "ndbc_ncss",
+            "requested_hours": 7,
+            "requested_window": [
+              1796475600,
+              1796497200
+            ],
+            "returned_hours": 6,
+            "terminal_missing_hours": 1
+          },
+          "window": [
+            1795118400.0,
+            1796493600.0
+          ],
+          "source": {
+            "provider": "ndbc_ncss",
+            "server": "https://dods.ndbc.noaa.gov/thredds/ncss/grid",
+            "dataset": "hfradar_uswc_500m"
+          },
+          "freshness": {
+            "checked_at": 1796500512.3194878,
+            "latest_finite_time": 1796493600.0,
+            "age_hours": 1.9200887466139263,
+            "maximum_age_hours": 6,
+            "finite_vectors": 92676
+          },
+          "quality_fields": [
+            "hdop",
+            "number_of_radials",
+            "number_of_sites"
+          ],
+          "quality_policy": "Provider masks and finite currents; retained DOP/site counts are not an additional QARTOD certification or threshold.",
+          "cached_hours_retained": 377,
+          "grid_changed": false,
+          "depth": "radar surface currents; depth-averaged model comparisons are not an identical-layer test",
+          "attempts": [
+            {
+              "provider": "ndbc_ncss",
+              "server": "https://dods.ndbc.noaa.gov/thredds/ncss/grid",
+              "dataset": "hfradar_uswc_500m",
+              "attempted_at": 1796500510,
+              "status": "success"
+            }
+          ],
+          "provider_history_merged": false
+        },
+        "requests": [
+          50
+        ],
+        "elapsed_s": 2.0982437133789062
+      }
+    }
+  ],
+  "scope": "Operational observation coverage, no model skill claim",
+  "complete": true,
+  "all_cold_and_warm_pass": true,
+  "cache_files": {
+    "bay_offshore.ndbc_ncss-b5555418fecb.npz": {
+      "sha256": "7dc3ec485a24311282c70974047f8c3fa76a7444eaaa669f915097748bcf649e",
+      "bytes": 13335206
+    },
+    "bay_offshore.ndbc_ncss-b5555418fecb.status.json": {
+      "sha256": "0363908e7f684dc5911f660e2e08ba0b6440504b1ccda20400b95c2e7ceea87b",
+      "bytes": 1433
+    },
+    "bay_offshore.status.json": {
+      "sha256": "34885f9887c0ccaf70aef9d3facfdbd84bacbd34d0137d0ea2bd02b2f1135ef5",
+      "bytes": 1687
+    },
+    "central_bay.ndbc_ncss-a25f80d21ae4.npz": {
+      "sha256": "824f81aa65f7269949f133684d3f60c51eeda665a3937befc0c17659ecee72a7",
+      "bytes": 22711194
+    },
+    "central_bay.ndbc_ncss-a25f80d21ae4.status.json": {
+      "sha256": "a631b6e0de19294b8b3719b6cd45d2957c6617bac72310094b6fbc82ef41b8c3",
+      "bytes": 1438
+    },
+    "central_bay.status.json": {
+      "sha256": "2331247063c22fcc3805dcf8040c07086f6089ff66ef28ea74dab165aa6a02e2",
+      "bytes": 1692
+    },
+    "coast.ndbc_ncss-b5555418fecb.npz": {
+      "sha256": "d37bb02bda78ce77bc92f75ba55903795d889f6e1b935b6fda0c259aaf114740",
+      "bytes": 64596494
+    },
+    "coast.ndbc_ncss-b5555418fecb.status.json": {
+      "sha256": "e02440cdc58aeb694bf2800e7a88e90dbb6843a3f2a35b82437db92b33f1ebfa",
+      "bytes": 1431
+    },
+    "coast.status.json": {
+      "sha256": "b1e4421ea667895c2edeba6eaf1677880c230db7a7f641e4399e91f481a66fec",
+      "bytes": 1685
+    }
+  }
+}

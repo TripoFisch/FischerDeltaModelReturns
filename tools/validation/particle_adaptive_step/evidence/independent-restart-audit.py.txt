@@ -1,0 +1,55 @@
+"""Independently recompute restart distances and admission from retained coordinates."""
+import argparse
+import hashlib
+import json
+import math
+from pathlib import Path
+
+parser = argparse.ArgumentParser()
+parser.add_argument("results", type=Path)
+parser.add_argument("output", type=Path)
+args = parser.parse_args()
+raw = args.results.read_bytes()
+data = json.loads(raw)
+rows = []
+checks = 0
+for ref in ("3.75", "7.5"):
+    for candidate in ("adaptive_1cm", "adaptive_1mm"):
+        old_end, new_end = [], []
+        worse = 0
+        per_window = []
+        for panel in data["panels"]:
+            truth = panel["xy"]["legacy3p75"] if ref == "3.75" else panel["legacy7p5_xy"]
+            old = [math.dist(a, b) for a, b in zip(panel["xy"]["legacy60"], truth)]
+            new = [math.dist(a, b) for a, b in zip(panel["xy"][candidate], truth)]
+            for variant, values in (("legacy60", old), (candidate, new)):
+                for calculated, reported in zip(values, panel["errors_m"][ref][variant]):
+                    assert math.isclose(calculated, reported, rel_tol=1e-12, abs_tol=1e-12)
+                    checks += 1
+            old_end.append(old[-1])
+            new_end.append(new[-1])
+            worse += sum(a > b for a, b in zip(new, old))
+            per_window.append({"restart_h": panel["restart_h"], "baseline_endpoint_m": old[-1], "candidate_endpoint_m": new[-1]})
+        rms = lambda values: math.sqrt(sum(x*x for x in values) / len(values))
+        old_rms, new_rms = rms(old_end), rms(new_end)
+        reported = data["comparisons"][candidate]["references"][ref]
+        assert math.isclose(old_rms, reported["baseline_endpoint_rms_m"], rel_tol=1e-12)
+        assert math.isclose(new_rms, reported["candidate_endpoint_rms_m"], rel_tol=1e-12)
+        gate = new_rms * 2 <= old_rms and all(a <= 1.25*b for a, b in zip(new_end, old_end))
+        assert gate == (reported["at_least_twofold_improvement"] and reported["no_window_over_25_percent_worse"])
+        rows.append({"candidate": candidate, "reference_s": ref, "baseline_endpoint_rms_m": old_rms,
+                     "candidate_endpoint_rms_m": new_rms, "endpoint_admission_pass": gate,
+                     "hourly_checkpoints_worse_than_legacy60": worse, "hourly_checkpoints": 18, "windows": per_window})
+fixed = []
+for arm in ("legacy60", "legacy15", "legacy7p5", "adaptive_1cm", "adaptive_1mm"):
+    distances = [math.dist((panel["legacy7p5_xy"] if arm == "legacy7p5" else panel["xy"][arm])[-1],
+                          panel["xy"]["legacy3p75"][-1]) for panel in data["panels"]]
+    fixed.append({"arm": arm, "endpoint_distances_m": distances,
+                  "endpoint_rms_m": math.sqrt(sum(x*x for x in distances)/len(distances))})
+result = {"passed": True, "input_sha256": hashlib.sha256(raw).hexdigest(), "distance_checks": checks,
+          "fixed_step_context": fixed,
+          "fixed_step_context_scope": "Descriptive post-outcome comparison with existing finer fixed-step runs; it does not change the preregistered admission decision.",
+          "rows": rows, "scope": "Arithmetic and endpoint admission independently recomputed from retained coordinates. Raw run/native identities require their separate evidence checks.",
+          "limitation": "Neither reference is truth. Endpoints improve under the declared gates, but improvement need not occur at every intermediate checkpoint."}
+args.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+print(json.dumps(result))

@@ -121,8 +121,19 @@ export const FLOOD_SHORE = ["#9ad1f5", OI.yellow, OI.orange, OI.vermillion, OI.p
 /** Over flood stage: minor flood and above. */
 export const FLOOD_OVER = 2;
 
-const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-const hex = (c: number[]) => "#" + c.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
+const parseRgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+// Only the fixed palette is cached: interpolated particle colours must not
+// accumulate in an unbounded cache as the field changes over time.
+const paletteRgb = new Map(
+  [...Object.values(SCALES).flatMap((s) => s.stops.map(([, h]) => h)), "#9aa7b4"].map((h) => [h, parseRgb(h)]),
+);
+const rgb = (h: string) => paletteRgb.get(h) ?? parseRgb(h);
+const byteHex = Array.from({ length: 256 }, (_, i) => i.toString(16).padStart(2, "0"));
+const channelHex = (v: number) => {
+  const n = Math.round(Math.max(0, Math.min(255, v)));
+  return byteHex[n] ?? n.toString(16).padStart(2, "0");
+};
+const hex = (c: number[]) => "#" + channelHex(c[0]) + channelHex(c[1]) + channelHex(c[2]);
 
 /** `colour` faded toward neutral as certainty falls (spec 8.4). */
 export function fade(colour: string, certainty: number): string {

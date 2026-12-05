@@ -1,0 +1,312 @@
+{
+  "historical": [
+    {
+      "name": "coast",
+      "acquired": true,
+      "request": 0,
+      "coverage": {
+        "window": [
+          1796256000.0,
+          1796338800.0
+        ],
+        "shape": [
+          24,
+          64,
+          70
+        ],
+        "finite_vectors": 27479,
+        "possible_vectors": 107520,
+        "hours_with_vectors": 24,
+        "cells_with_vectors": 1633,
+        "latest_finite": 1796338800.0,
+        "quality": {
+          "hdop": {
+            "finite": 27479,
+            "quantiles": [
+              0.03999999910593033,
+              0.7699999809265137,
+              1.2400000095367432
+            ]
+          },
+          "number_of_sites": {
+            "finite": 27479,
+            "quantiles": [
+              2.0,
+              3.0,
+              4.0
+            ]
+          },
+          "number_of_radials": {
+            "finite": 27479,
+            "quantiles": [
+              3.0,
+              10.0,
+              2979.0
+            ]
+          }
+        }
+      },
+      "parity": {
+        "reference_hours": 24,
+        "reference_cells": 4216,
+        "common_finite_vectors": 26702,
+        "finite_mask_changes": 0,
+        "new_only_finite": 0,
+        "old_only_finite": 0,
+        "max_component_error_ms": 5.960464477539063e-08,
+        "vector_rmse_ms": 1.1355927535058081e-08,
+        "pass": true
+      }
+    },
+    {
+      "name": "bay_offshore",
+      "acquired": true,
+      "request": 1,
+      "coverage": {
+        "window": [
+          1796256000.0,
+          1796338800.0
+        ],
+        "shape": [
+          24,
+          31,
+          32
+        ],
+        "finite_vectors": 10675,
+        "possible_vectors": 23808,
+        "hours_with_vectors": 24,
+        "cells_with_vectors": 554,
+        "latest_finite": 1796338800.0,
+        "quality": {
+          "hdop": {
+            "finite": 10675,
+            "quantiles": [
+              0.03999999910593033,
+              0.5199999809265137,
+              1.2400000095367432
+            ]
+          },
+          "number_of_sites": {
+            "finite": 10675,
+            "quantiles": [
+              2.0,
+              3.0,
+              4.0
+            ]
+          },
+          "number_of_radials": {
+            "finite": 10675,
+            "quantiles": [
+              3.0,
+              74.0,
+              2979.0
+            ]
+          }
+        }
+      },
+      "parity": {
+        "reference_hours": 24,
+        "reference_cells": 870,
+        "common_finite_vectors": 9719,
+        "finite_mask_changes": 0,
+        "new_only_finite": 0,
+        "old_only_finite": 0,
+        "max_component_error_ms": 5.960464477539063e-08,
+        "vector_rmse_ms": 1.084425170728119e-08,
+        "pass": true
+      }
+    }
+  ],
+  "fresh": [
+    {
+      "name": "coast",
+      "dataset": "hfradar_uswc_2km",
+      "acquired": true,
+      "request": 2,
+      "coverage": {
+        "window": [
+          1796436000.0,
+          1796493600.0
+        ],
+        "shape": [
+          17,
+          62,
+          68
+        ],
+        "finite_vectors": 16747,
+        "possible_vectors": 71672,
+        "hours_with_vectors": 17,
+        "cells_with_vectors": 1496,
+        "latest_finite": 1796493600.0,
+        "quality": {
+          "hdop": {
+            "finite": 16747,
+            "quantiles": [
+              0.03999999910593033,
+              0.7999999523162842,
+              1.2400000095367432
+            ]
+          },
+          "number_of_sites": {
+            "finite": 16747,
+            "quantiles": [
+              2.0,
+              3.0,
+              4.0
+            ]
+          },
+          "number_of_radials": {
+            "finite": 16747,
+            "quantiles": [
+              3.0,
+              9.0,
+              3116.0
+            ]
+          }
+        }
+      },
+      "freshness": {
+        "checked_at": 1796500174.3182771,
+        "latest_finite_time": 1796493600.0,
+        "age_hours": 1.826199521422386,
+        "maximum_age_hours": 6,
+        "finite_vectors": 16747
+      }
+    },
+    {
+      "name": "bay_offshore",
+      "dataset": "hfradar_uswc_2km",
+      "acquired": true,
+      "request": 3,
+      "coverage": {
+        "window": [
+          1796436000.0,
+          1796493600.0
+        ],
+        "shape": [
+          17,
+          29,
+          30
+        ],
+        "finite_vectors": 5363,
+        "possible_vectors": 14790,
+        "hours_with_vectors": 17,
+        "cells_with_vectors": 468,
+        "latest_finite": 1796493600.0,
+        "quality": {
+          "hdop": {
+            "finite": 5363,
+            "quantiles": [
+              0.03999999910593033,
+              0.4099999964237213,
+              1.2400000095367432
+            ]
+          },
+          "number_of_sites": {
+            "finite": 5363,
+            "quantiles": [
+              2.0,
+              3.0,
+              4.0
+            ]
+          },
+          "number_of_radials": {
+            "finite": 5363,
+            "quantiles": [
+              3.0,
+              111.0,
+              2783.0
+            ]
+          }
+        }
+      },
+      "freshness": {
+        "checked_at": 1796500176.9204936,
+        "latest_finite_time": 1796493600.0,
+        "age_hours": 1.826922359334098,
+        "maximum_age_hours": 6,
+        "finite_vectors": 5363
+      }
+    },
+    {
+      "name": "central_bay",
+      "dataset": "hfradar_uswc_500m",
+      "acquired": true,
+      "request": 4,
+      "coverage": {
+        "window": [
+          1796436000.0,
+          1796493600.0
+        ],
+        "shape": [
+          17,
+          39,
+          38
+        ],
+        "finite_vectors": 3953,
+        "possible_vectors": 25194,
+        "hours_with_vectors": 17,
+        "cells_with_vectors": 279,
+        "latest_finite": 1796493600.0,
+        "quality": {
+          "hdop": {
+            "finite": 3953,
+            "quantiles": [
+              0.11999999731779099,
+              0.19999998807907104,
+              1.2400000095367432
+            ]
+          },
+          "number_of_sites": {
+            "finite": 3953,
+            "quantiles": [
+              2.0,
+              3.0,
+              4.0
+            ]
+          },
+          "number_of_radials": {
+            "finite": 3953,
+            "quantiles": [
+              3.0,
+              146.0,
+              361.0
+            ]
+          }
+        }
+      },
+      "freshness": {
+        "checked_at": 1796500178.8512409,
+        "latest_finite_time": 1796493600.0,
+        "age_hours": 1.8274586780203714,
+        "maximum_age_hours": 6,
+        "finite_vectors": 3953
+      }
+    }
+  ],
+  "legacy": [
+    {
+      "name": "coast",
+      "dataset": "ucsdHfrW2",
+      "acquired": false,
+      "error": "giving up on https://coastwatch.pfeg.noaa.gov/erddap/griddap/ucsdHfrW2.nc?water_u[(2026-12-05T02:00:00Z):1:(2026-12-05T19:00:00Z)][(37.2):1:(38.3)][(-123.7):1:(-122.3)],water_v[(2026-12-05T02:00:00Z):1:(2026-12-05T19:00:00Z)][(37.2):1:(38.3)][(-123.7):1:(-122.3)]: <urlopen error timed out>"
+    },
+    {
+      "name": "bay_offshore",
+      "dataset": "ucsdHfrW2",
+      "acquired": false,
+      "error": "giving up on https://coastwatch.pfeg.noaa.gov/erddap/griddap/ucsdHfrW2.nc?water_u[(2026-12-05T02:00:00Z):1:(2026-12-05T19:00:00Z)][(37.55):1:(38.05)][(-123.05):1:(-122.45)],water_v[(2026-12-05T02:00:00Z):1:(2026-12-05T19:00:00Z)][(37.55):1:(38.05)][(-123.05):1:(-122.45)]: <urlopen error timed out>"
+    },
+    {
+      "name": "central_bay",
+      "dataset": "ucsdHfrW500",
+      "acquired": false,
+      "error": "giving up on https://coastwatch.pfeg.noaa.gov/erddap/griddap/ucsdHfrW500.nc?water_u[(2026-12-05T02:00:00Z):1:(2026-12-05T19:00:00Z)][(37.76):1:(37.93)][(-122.52):1:(-122.33)],water_v[(2026-12-05T02:00:00Z):1:(2026-12-05T19:00:00Z)][(37.76):1:(37.93)][(-122.52):1:(-122.33)]: <urlopen error _ssl.c:1012: The handshake operation timed out>"
+    }
+  ],
+  "scope": "Observation ingestion and coverage only; no model forecast or current-skill improvement claim. Dates already inspected are development evidence.",
+  "provider_histories_merged": false,
+  "complete": true,
+  "completed_at": "2026-12-05T19:54:10.556220+00:00",
+  "elapsed_s": 285.94785022735596
+}

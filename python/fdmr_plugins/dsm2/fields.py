@@ -36,6 +36,8 @@ from typing import Any
 import fdmr_py
 import numpy as np
 
+from fdmr_plugins.salinity import from_conductance
+
 from .dss import PST
 
 FT = 0.3048
@@ -130,7 +132,7 @@ class _Quality:
         out: list[tuple] = []
         if self.ec is not None:
             flat = self.ec.get(self.ec.names.index("ec"), a, steps, step, n).ravel().tolist()
-            out += [("ec", "uS/cm", True, flat), ("salinity", "psu", True, fdmr_py.practical_salinity(flat))]
+            out += [("ec", "uS/cm", True, flat), ("salinity", "psu", True, from_conductance(flat).tolist())]
         if self.temperature is not None:
             t = self.temperature.get(self.temperature.names.index("temp"), a, steps, step, n)
             out.append(("temperature", "degC", True, t.ravel().tolist()))
@@ -206,7 +208,7 @@ class _Junctions:
             ec_nodes[:, n_j:] = pool_ec
             out.append(("ec", "uS/cm", True, ec_nodes.ravel().tolist()))
             # Each pool's salinity, by the channels' own conversion (PSS-78), for the map's salinity layer.
-            out.append(("salinity", "psu", True, fdmr_py.practical_salinity(ec_nodes.ravel().tolist())))
+            out.append(("salinity", "psu", True, from_conductance(ec_nodes).ravel().tolist()))
         return out
 
 

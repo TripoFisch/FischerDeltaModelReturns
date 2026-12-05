@@ -122,11 +122,10 @@ def _day_fields(net: Network, lay: Layout, water: State, rows: np.ndarray, qext_
 
 
 def _ec_fields(ec):
-    import fdmr_py
+    from fdmr_plugins.salinity import from_conductance
 
     flat = ec.ravel().tolist()
-    salinity = np.asarray(fdmr_py.practical_salinity(flat))
-    salinity[~np.isfinite(ec.ravel())] = np.nan  # junctions carry no concentration of their own
+    salinity = from_conductance(flat)
     return [("ec", "uS/cm", True, flat), ("salinity", "psu", True, salinity.tolist())]
 
 

@@ -4,7 +4,8 @@
 //! is the Practical Salinity Scale of 1978 (PSS-78; UNESCO 1981, ref:unesco1981), applied to
 //! specific conductance, which is conductivity already corrected to 25 °C.
 //! The scale is defined for 2 to 42; below 2, as in most of the Delta, it is
-//! used as it stands, which reads a little low but keeps fresh water near 0.
+//! extrapolated as it stands. Low-salinity accuracy depends on ionic composition
+//! and is not established by the seawater check or conservation of EC-volume.
 
 /// Conductivity of standard seawater (salinity 35) at 25 °C, µS/cm.
 pub const SEAWATER_SC: f64 = 53_087.0;
@@ -14,6 +15,10 @@ const B: [f64; 6] = [0.0005, -0.0056, -0.0066, -0.0375, 0.0636, -0.0144];
 const K: f64 = 0.0162;
 
 /// Practical salinity (psu) from specific conductance (µS/cm at 25 °C).
+///
+/// Legacy scalar behavior maps nonfinite/nonpositive input to zero. Publishers
+/// must preserve missingness separately; Python's `fdmr_plugins.salinity`
+/// converts only finite samples. A missing EC observation is not freshwater.
 #[must_use]
 pub fn practical_salinity(specific_conductance: f64) -> f64 {
     if !specific_conductance.is_finite() || specific_conductance <= 0.0 {

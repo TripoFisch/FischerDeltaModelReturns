@@ -5606,7 +5606,7 @@
   },
   "mesh-join-match": {
    "kind": "coastal-field",
-   "what": "The coastal mesh's flow across its join with the bay mesh, part by part, made the bay's each hour",
+   "what": "The coastal mesh's reported section flow across its join with the bay mesh, part by part, made the bay's each hour; source levels and local continuity remain separate unresolved checks",
    "source": "Continuity across the join (ref:chow1959); the least change that does it, the gradient of a potential (zero at the open sea, no flow through land), as in mass-consistent field adjustment (Sherman 1978, ref:sherman1978)",
    "refs": [
     "chow1959",
@@ -5629,7 +5629,7 @@
   },
   "network-outflow-match": {
    "kind": "2d-field",
-   "what": "The mesh's net flow across its join made to carry the network's",
+   "what": "The mesh's reported section flow across its join made to carry the network's; not a proof of local water continuity or conservative ambient salt/heat coupling",
    "source": "Continuity across the join (ref:chow1959); the least change that does it, the gradient of a potential (zero at the open sea, no flow through land), as in mass-consistent field adjustment (Sherman 1978, ref:sherman1978)",
    "refs": [
     "chow1959",
@@ -6042,7 +6042,7 @@
    "outflow-correction": [
     {
      "name": "network-outflow-match",
-     "what": "The mesh's net flow across its join made to carry the network's",
+     "what": "The mesh's reported section flow across its join made to carry the network's; not a proof of local water continuity or conservative ambient salt/heat coupling",
      "source": "Continuity across the join (ref:chow1959); the least change that does it, the gradient of a potential (zero at the open sea, no flow through land), as in mass-consistent field adjustment (Sherman 1978, ref:sherman1978)",
      "refs": []
     }
@@ -6106,7 +6106,7 @@
    "join-correction": [
     {
      "name": "mesh-join-match",
-     "what": "The coastal mesh's flow across its join with the bay mesh, part by part, made the bay's each hour",
+     "what": "The coastal mesh's reported section flow across its join with the bay mesh, part by part, made the bay's each hour; source levels and local continuity remain separate unresolved checks",
      "source": "Continuity across the join (ref:chow1959); the least change that does it, the gradient of a potential (zero at the open sea, no flow through land), as in mass-consistent field adjustment (Sherman 1978, ref:sherman1978)",
      "refs": []
     }

@@ -46,36 +46,130 @@
     "The flow-marker design document records the separately agreed visualization direction. It is a design specification, not an implemented improvement or additional validation result."
   ],
   "evidence": [
-    {"label": "Complete quality assessment by waterbody, with all comparisons and priorities", "path": "docs/quality/model-quality-by-type-20261204.md"},
-    {"label": "Bay and offshore fields, profiles, currents and horizons", "path": "docs/quality/bay-offshore-status-20261204.md"},
-    {"label": "Bay-Delta and ocean interface architecture and conservation limits", "path": "docs/quality/bay-delta-interface-status-20261204.md"},
-    {"label": "Agreed flow-marker design, separate from scientific validation", "path": "docs/quality/flow-marker-design-20261204.md"},
-    {"label": "Issued contest, source models and strong baselines", "path": "tools/validation/matched_contest/README.md"},
-    {"label": "River measurement, clock and uncertainty audit", "path": "tools/validation/river_measurement_audit/RESULTS.md"},
-    {"label": "River storage and operations comparison", "path": "tools/validation/sacramento_storage_operations/README.md"},
-    {"label": "Independent lower-river timing and all supported controls", "path": "tools/validation/river_independent/RESULTS.md"},
-    {"label": "Upper-river independent selection failed support gates", "path": "tools/validation/river_independent/UPPER_SELECTION.md"},
-    {"label": "Missing-input continuity and uncertainty experiment", "path": "tools/validation/river_support/RESULTS.md"},
-    {"label": "Full observed spill curves and travel failures", "path": "tools/validation/river_hydrograph/FIELD_CURVES.md"},
-    {"label": "Continuous-state spill benchmark and robustness", "path": "tools/validation/river_hydrograph/PERSISTENT_CURVES.md"},
-    {"label": "Rhine tracer calibration and branch holdout", "path": "tools/validation/notebook_source_snapshots/1bc05a7dbeefcd88/README.md.txt"},
-    {"label": "Rhine estuary training and held-out comparisons", "path": "tools/validation/rhine_meuse_tidal/README.md"},
-    {"label": "Columbia transfer test and SSCOFS comparison", "path": "docs/regions/columbia.md"},
-    {"label": "Delta raw QUAL, own solver and strong baselines", "path": "tools/validation/salinity_matched_reference/RESULTS.md"},
-    {"label": "Gauge initialization improvements and storm harms", "path": "tools/validation/assimilation/README.md"},
-    {"label": "Martinez native-cadence candidate, every local harm retained", "path": "tools/validation/martinez_filtering/RESULTS.md"},
-    {"label": "Completed Emmaton refinement, endpoint sampling, costs and retained harms", "path": "tools/validation/emmaton_transport/RESULTS.md"},
-    {"label": "Emmaton independent audit and execution receipt", "path": "tools/validation/emmaton_transport/evidence/execution.json"},
-    {"label": "Bay vertical profiles against USGS cruises", "path": "tools/validation/bay_layers/README.md"},
-    {"label": "HEFS actual support and member identity", "path": "tools/validation/hefs_sacramento/README.md"},
-    {"label": "GEFS weather and runoff comparison", "path": "tools/validation/gefs_weather/README.md"},
-    {"label": "NCC rainfall cadence and losses", "path": "tools/validation/lateral_runoff/README.md"},
-    {"label": "Dated NOAA benchmark references with distinct evaluation purposes", "path": "tools/validation/benchmarks.toml"}
+    {
+      "label": "Complete quality assessment by waterbody, with all comparisons and priorities",
+      "path": "docs/quality/model-quality-by-type-20261204.md"
+    },
+    {
+      "label": "Bay and offshore fields, profiles, currents and horizons",
+      "path": "docs/quality/bay-offshore-status-20261204.md"
+    },
+    {
+      "label": "Bay-Delta and ocean interface architecture and conservation limits",
+      "path": "docs/quality/bay-delta-interface-status-20261204.md"
+    },
+    {
+      "label": "Agreed flow-marker design, separate from scientific validation",
+      "path": "docs/quality/flow-marker-design-20261204.md"
+    },
+    {
+      "label": "Issued contest, source models and strong baselines",
+      "path": "tools/validation/matched_contest/README.md"
+    },
+    {
+      "label": "River measurement, clock and uncertainty audit",
+      "path": "tools/validation/river_measurement_audit/RESULTS.md"
+    },
+    {
+      "label": "River storage and operations comparison",
+      "path": "tools/validation/sacramento_storage_operations/README.md"
+    },
+    {
+      "label": "Independent lower-river timing and all supported controls",
+      "path": "tools/validation/river_independent/RESULTS.md"
+    },
+    {
+      "label": "Upper-river independent selection failed support gates",
+      "path": "tools/validation/river_independent/UPPER_SELECTION.md"
+    },
+    {
+      "label": "Missing-input continuity and uncertainty experiment",
+      "path": "tools/validation/river_support/RESULTS.md"
+    },
+    {
+      "label": "Full observed spill curves and travel failures",
+      "path": "tools/validation/river_hydrograph/FIELD_CURVES.md"
+    },
+    {
+      "label": "Continuous-state spill benchmark and robustness",
+      "path": "tools/validation/river_hydrograph/PERSISTENT_CURVES.md"
+    },
+    {
+      "label": "Rhine tracer calibration and branch holdout",
+      "path": "tools/validation/notebook_source_snapshots/1bc05a7dbeefcd88/README.md.txt"
+    },
+    {
+      "label": "Rhine estuary training and held-out comparisons",
+      "path": "tools/validation/rhine_meuse_tidal/README.md"
+    },
+    {
+      "label": "Columbia transfer test and SSCOFS comparison",
+      "path": "docs/regions/columbia.md"
+    },
+    {
+      "label": "Delta raw QUAL, own solver and strong baselines",
+      "path": "tools/validation/salinity_matched_reference/RESULTS.md"
+    },
+    {
+      "label": "Gauge initialization improvements and storm harms",
+      "path": "tools/validation/assimilation/README.md"
+    },
+    {
+      "label": "Martinez native-cadence candidate, every local harm retained",
+      "path": "tools/validation/martinez_filtering/RESULTS.md"
+    },
+    {
+      "label": "Completed Emmaton refinement, endpoint sampling, costs and retained harms",
+      "path": "tools/validation/emmaton_transport/RESULTS.md"
+    },
+    {
+      "label": "Emmaton independent audit and execution receipt",
+      "path": "tools/validation/emmaton_transport/evidence/execution.json"
+    },
+    {
+      "label": "Bay vertical profiles against USGS cruises",
+      "path": "tools/validation/bay_layers/README.md"
+    },
+    {
+      "label": "HEFS actual support and member identity",
+      "path": "tools/validation/hefs_sacramento/README.md"
+    },
+    {
+      "label": "GEFS weather and runoff comparison",
+      "path": "tools/validation/gefs_weather/README.md"
+    },
+    {
+      "label": "NCC rainfall cadence and losses",
+      "path": "tools/validation/lateral_runoff/README.md"
+    },
+    {
+      "label": "Dated NOAA benchmark references with distinct evaluation purposes",
+      "path": "tools/validation/benchmarks.toml"
+    }
   ],
   "history": [
-    {"date": "2026-12-04", "note": "Retrospective whole-system assessment requested by the user. Synthesized already retained results, preserving original calibration/holdout classifications and separating numerical fixes from environmental and forecast skill. No new experiment, source adjustment, UI change or deployment."},
-    {"date": "2026-12-04", "note": "Included completed Martinez outcomes after 27,428 independent arithmetic checks, including budgets and regional panels. Linked the separate interface audit and agreed visualization design for public notebook readers."},
-    {"date": "2026-12-04", "note": "Added completed Emmaton diagnostic after 571,520 independent numerical checks. Endpoint sampling changes reported error without changing state; finer steps/grid do not repair the oscillation. Original gate failures and their explicit accounting explanation remain visible. No production improvement or independent-event forecast claim."},
-    {"date": "2026-12-04", "note": "Primary-source review corrected the initial interpretation of NOAA temperature tolerances: 7.7 C is valid in the 2003 navigation standard, while the 2020 Cook Inlet assessment uses 3 C. Retained both dated references rather than claiming the older value was erroneous or universally superseded."}
-  ]
+    {
+      "date": "2026-12-04",
+      "note": "Retrospective whole-system assessment requested by the user. Synthesized already retained results, preserving original calibration/holdout classifications and separating numerical fixes from environmental and forecast skill. No new experiment, source adjustment, UI change or deployment."
+    },
+    {
+      "date": "2026-12-04",
+      "note": "Included completed Martinez outcomes after 27,428 independent arithmetic checks, including budgets and regional panels. Linked the separate interface audit and agreed visualization design for public notebook readers."
+    },
+    {
+      "date": "2026-12-04",
+      "note": "Added completed Emmaton diagnostic after 571,520 independent numerical checks. Endpoint sampling changes reported error without changing state; finer steps/grid do not repair the oscillation. Original gate failures and their explicit accounting explanation remain visible. No production improvement or independent-event forecast claim."
+    },
+    {
+      "date": "2026-12-04",
+      "note": "Primary-source review corrected the initial interpretation of NOAA temperature tolerances: 7.7 C is valid in the 2003 navigation standard, while the 2020 Cook Inlet assessment uses 3 C. Retained both dated references rather than claiming the older value was erroneous or universally superseded."
+    },
+    {
+      "date": "2026-12-05",
+      "note": "Reviewed explicit physics, prediction and decision badges during the publication audit. Removed automatic keyword inference, which could mistake negated gains or retention of a control for candidate success. Original measurements, result prose and evidence are unchanged."
+    }
+  ],
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup"
 }

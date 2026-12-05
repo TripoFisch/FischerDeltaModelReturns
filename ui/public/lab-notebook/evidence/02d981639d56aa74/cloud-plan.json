@@ -1,0 +1,15 @@
+{
+  "declared_utc": "2026-12-05T20:11:05Z",
+  "purpose": "Conditional final science stage admitted by both preregistered restart-reference gates. Measure full-cloud effects and tolerance sensitivity, not observed accuracy.",
+  "cases": 18,
+  "sites": ["richmond_deep", "chipps"],
+  "release_phase_hour": 0,
+  "seeds": [2027, 2028, 2029],
+  "arms": [{"name": "legacy", "tolerance": null}, {"name": "adaptive_1cm", "tolerance": 0.01}, {"name": "adaptive_1mm", "tolerance": 0.001}],
+  "fixed": {"parcels": 4096, "duration_h": 336, "outer_step_s": 60, "exchange_s": 300, "storage": true, "forcing_and_diffusivity": "Identical to the original repaired phase-zero dispersed cohort. No coefficients or initial positions are fitted."},
+  "source": "Exact core snapshot from the accepted restart source60. Fresh isolated native target. Research output alone is changed to record one coordinate bit pair per mesh/hour rather than thousands; numerical state and RNG are untouched.",
+  "gates": ["All eighteen cases and 6048 hourly mass/transfer ledgers must complete.", "Six fresh legacy cases must exactly reproduce the corresponding original repaired output after removing only newly added advection/coordinate-bit diagnostics.", "All forcing/specification/native identities verify, mass remains finite and nonnegative, no lost or unsupported handoff mass.", "Every adaptive fallback is reported with attempted/completed outer-step counts. Any exhaustion or timeout is retained and disqualifies production promotion.", "No new physical variant, tolerance or release is added after this stage. Stop science and perform the requested full code/performance audit and final method/documentation reconciliation."],
+  "measured": ["Per-seed and three-seed-mean hourly outside-Gate, Delta, San Pablo, Suisun/Carquinez, export/return and stored-mass curves.", "All pairwise policy differences, with 1cm-versus-1mm sensitivity reported without calling either numerical truth.", "All per-mesh adaptive work, completed/fallback counts and denominators; rejected/accepted trial work includes discarded partial attempts.", "Native execution wall time and CPU cost; hourly x/y quantiles, two-dimensional moments and existing tagged snapshots remain available."],
+  "resources": {"cpu_equivalents_max": 3, "memory_GiB_max": 6, "swap_GiB": 0, "concurrency_max": 3, "native_threads": 1, "case_timeout_s": 1200, "slice": "fdmr-research-hour.slice"},
+  "limitations": ["Two previously exposed sites, one tidal phase and three seeds are a bounded numerical test, not an environmental uncertainty ensemble or an independent forecast contest.", "Changing paths can change later storage/join/RNG branches despite no extra RNG draw inside adaptive substeps.", "Greater flushing is not evidence of improved observed accuracy.", "Production stepping remains legacy regardless of the outcome until separately justified; no default change is included in this stage."]
+}

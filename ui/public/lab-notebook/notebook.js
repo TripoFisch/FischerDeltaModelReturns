@@ -12,6 +12,7 @@
 
   let activeTrack = 'all';
   const cache = new Map();
+  let selectionVersion = 0;
 
   function esc(s) {
     return String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -78,6 +79,7 @@
 
   function renderRecord(item, rec) {
     if (!reader) return;
+    reader.setAttribute('aria-busy', 'false');
     const phyLbl = item.dataset.phyLbl || '';
     const phyCls = item.dataset.phyCls || 'b-muted';
     const prdLbl = item.dataset.prdLbl || '';
@@ -120,20 +122,40 @@
     reader.scrollTop = 0;
   }
 
+  function renderLoadState(item, failed = false) {
+    if (!reader) return;
+    const title = item.querySelector('.nb-item-title')?.textContent || item.dataset.id;
+    const href = `${encodeURIComponent(item.dataset.id)}.html`;
+    reader.setAttribute('aria-busy', String(!failed));
+    reader.innerHTML =
+      `<div class="nb-reader-head"><div><h2>${esc(title)}</h2>` +
+      `<p role="${failed ? 'alert' : 'status'}">${failed
+        ? 'This experiment could not be loaded here. Open its full page to read the record and evidence.'
+        : 'Loading experiment…'}</p></div>` +
+      `<a class="nb-btn" href="${esc(href)}">Full page &amp; evidence →</a></div>`;
+    reader.scrollTop = 0;
+  }
+
   async function selectItem(item) {
+    const version = ++selectionVersion;
     const id = item.dataset.id;
     items.forEach((it) => it.classList.toggle('is-selected', it === item));
     if (cache.has(id)) {
       renderRecord(item, cache.get(id));
       return;
     }
+    renderLoadState(item);
     try {
       const r = await fetch(`records/${encodeURIComponent(id)}.json`);
-      if (!r.ok) return;
+      if (!r.ok) throw new Error(`Record request failed: ${r.status}`);
       const rec = await r.json();
       cache.set(id, rec);
-      renderRecord(item, rec);
-    } catch (_) {}
+      // Older requests may finish after a new selection, including a cached
+      // selection. Keep their result for later, without replacing this reader.
+      if (version === selectionVersion) renderRecord(item, rec);
+    } catch (_) {
+      if (version === selectionVersion) renderLoadState(item, true);
+    }
   }
 
   items.forEach((item) => {
