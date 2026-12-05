@@ -36,9 +36,9 @@ The independent [existing-log diagnosis](../coastal_flux_e3_audit/evidence/conve
 already shows Richmond separating before any handoff:30-versus15-second Bay
 x-position differences grow from0.086m at48h to2.91m at72h and2.01km at168h,
 reaching13.90km before handoff at305h. These are x-coordinate differences, not
-two-dimensional distances. All Richmond parcels remain co-located in that
-comparison; a modest boundary-crossing displacement can therefore move an
-entire point-release cohort across an inventory indicator. Large percentage
+two-dimensional distances. The recorded Richmond x quantiles are identical within each case; full
+two-dimensional co-location was not logged. A boundary-crossing displacement
+can move an entire point-release cohort across an inventory indicator. Large percentage
 differences alone do not quantify an environmental probability error, but the
 long position separation prevents a claim of path convergence.
 
