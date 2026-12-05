@@ -1,0 +1,966 @@
+{
+  "created_utc": "2026-12-05T04:30:40.191405+00:00",
+  "source_sha256": "244a29760f5867d2babb45b76e32951a5aad528a86e8e2d1bfd2fac88f8cf8c3",
+  "parity_sha256": "fe7f00d22a4d003e754d39187fe42ce85b12bea12af5c38086e91f5fbd933c63",
+  "repair_mapping_sha256": "1a811e9648016562f03dc46de4ddb02b19f7d9873e70aff940cd2e82ffb3f0d5",
+  "end": 1796428800,
+  "diffusivity_policy": "Existing archived node coefficients held identically across controls; new nodes use unchanged source diffusivity formula over the same337 source hours. No mixing calibration. Production publication may recompute coefficients over its full horizon.",
+  "symmetric_donor_parity": {
+    "u": {
+      "max_abs": 2.9027462005615234e-05,
+      "pairs": 408781,
+      "worst_time": 1795737600,
+      "rmse": 4.2218402921646564e-06,
+      "gate_1e_4": true
+    },
+    "v": {
+      "max_abs": 2.7641654014587402e-05,
+      "pairs": 408781,
+      "worst_time": 1795932000,
+      "rmse": 4.284281985462002e-06,
+      "gate_1e_4": true
+    },
+    "level": {
+      "max_abs": 1.9848346710205078e-05,
+      "pairs": 408781,
+      "worst_time": 1795564800,
+      "rmse": 9.176381796163866e-06,
+      "gate_1e_4": true
+    }
+  },
+  "bay": {
+    "new_nodes": 4,
+    "existing_node_diffusivity_held": 8166
+  },
+  "coast": {
+    "new_nodes": 4,
+    "existing_node_diffusivity_held": 1213,
+    "max_discharge_miss_m3s": 0.00637924051261507
+  },
+  "files": [
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/archived/geometry/bay.json",
+      "sha256": "2d5b650f3e07f02d07b6c4b9d6f2fc30f792580ecc411d6dcc40e5f900191325"
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/archived/bay/2026-11-21.fdf",
+      "sha256": "d86857825ff163ceee394fc880c50059227c82af8f7cd92e22a04bdc884d970e",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/archived/bay/2026-11-22.fdf",
+      "sha256": "826510592aaa3ca09ef375235fadebe724c07cbe6510f8d3fe9ebd10f3ce63d4",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/archived/bay/2026-11-23.fdf",
+      "sha256": "8fe62bd1e2cd0568a0ec5b8c254b4b0834601830f1e0c59348840d9726477e53",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/archived/bay/2026-11-24.fdf",
+      "sha256": "5c4a5740854f0a107f31ba2c88256083a70da561f230de18fb1c01857580b69a",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/archived/bay/2026-11-25.fdf",
+      "sha256": "f03a53889c1b1da7a52c5897efb3805de30e7d63153d552dca33b9046173b4e1",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/archived/bay/2026-11-26.fdf",
+      "sha256": "9184200f05c0df9808a68c13a05052e43f61378f44f4a6d440ca8cd73fc53255",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/archived/bay/2026-11-27.fdf",
+      "sha256": "11102e08865f370efc0d547f81985ba8a2ba3ecfad8be726db87e4158b6de805",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/archived/bay/2026-11-28.fdf",
+      "sha256": "2eb94b130acd6519d81f3d2d15378d496080df9806ef3fddfbb8433d5975f0a8",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/archived/bay/2026-11-29.fdf",
+      "sha256": "c6c0bb79a6a25394eb4515ef35e0b963b4df3509af079d0f9fb2851421c331f3",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/archived/bay/2026-11-30.fdf",
+      "sha256": "5bdaab1471b0ffe16b7360f110b9a9e2f6f2df9a2e86cf660560f0f75743dd9a",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/archived/bay/2026-12-01.fdf",
+      "sha256": "d067f32cbd30aceef38b7dff84b21b3329dc6381198f6ed9b5d9fea905e4db96",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/archived/bay/2026-12-02.fdf",
+      "sha256": "4bef72bb1699a110db19c7f7424f0da47ae5e3d916d849abc0b02f74c5ce7e61",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/archived/bay/2026-12-03.fdf",
+      "sha256": "1b7b6ead8b91c1f71879fc954797d21213a8dc291caf3933edbe4cdbbe8f7ee9",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/archived/bay/2026-12-04.fdf",
+      "sha256": "0cbcc12d3e17adc8602f1d09e29aca76ee223d9b3586cb2343f95b13801f77b9",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/archived/bay/2026-12-05.fdf",
+      "sha256": "57ed3a42a5371e761e701bae11bad42a0806d0af99ac91d3e08cb6bb143d0f3b",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 1
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/archived/geometry/coast.json",
+      "sha256": "5c2f51863d18335f72645fa4535f20b993c7dfdd9d3ada44d73c8e76d234c6d2"
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/archived/coast/2026-11-21.fdf",
+      "sha256": "3997e8b42b4dec726b554ecc8332c9be68ae7a66cd6cf8367dfca59a91d72da0",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/archived/coast/2026-11-22.fdf",
+      "sha256": "6e64c69db6416d572134059b8d4c21e377fb3619e66c1826a497059e5f5fd33f",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/archived/coast/2026-11-23.fdf",
+      "sha256": "8369515d63fd2cc34b79d3ec3055de0b786be4f22ac67db668bf4f006d1e5755",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/archived/coast/2026-11-24.fdf",
+      "sha256": "ad797eb380348a90b57f368adc71a3d316ccd52ef61f6f7453981a544f4a6666",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/archived/coast/2026-11-25.fdf",
+      "sha256": "3154253ed4a11e1014c5a40b90f08742b629fd8e60278c146e530f876a7f0d7d",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/archived/coast/2026-11-26.fdf",
+      "sha256": "7943234efe7bbff7b3086d75064b7a5d7b016bcbfb1dce3d63ac326a0d12607c",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/archived/coast/2026-11-27.fdf",
+      "sha256": "7591c326c7a64d7b942c87e8af0bb16d12363c3671a623d3c6c07ce107f04dbc",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/archived/coast/2026-11-28.fdf",
+      "sha256": "8c6b93ca811c16b857a8b6b4dba1b3c9d3f723ca1fadc4368a3e4a2b9ffea9e4",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/archived/coast/2026-11-29.fdf",
+      "sha256": "ee4869a54187cacef11f594759b22c46871ecb76c7b8f7469b6a336f352a7b3c",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/archived/coast/2026-11-30.fdf",
+      "sha256": "6c89362c484d108c804c9f97d3279c162314deaf0cc8c6333d6cbd2619ef1aee",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/archived/coast/2026-12-01.fdf",
+      "sha256": "f86685a47e5d7d28d24d400fe2f0dbbdb8d4ff8a2fc0eecd3badce1e450349f5",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/archived/coast/2026-12-02.fdf",
+      "sha256": "7f0d93ca03330dd15209b2304a4a1862ca01df915d188d24ddf00ae379287614",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/archived/coast/2026-12-03.fdf",
+      "sha256": "4b685a49325633a6ac1186d7c71eb3e39fcfca05e4715d0b2c3ae4e1f01f70b2",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/archived/coast/2026-12-04.fdf",
+      "sha256": "501ebea47751767ec66f38a0bb796bdd5126836e3f92cd5e29fdffd239cdc920",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/archived/coast/2026-12-05.fdf",
+      "sha256": "c22aab12529187400f0e47f24986f5ffde119b195e09369527aada2b0e0ada07",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 1
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/reconstructed/geometry/bay.json",
+      "sha256": "2d5b650f3e07f02d07b6c4b9d6f2fc30f792580ecc411d6dcc40e5f900191325"
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/reconstructed/bay/2026-11-21.fdf",
+      "sha256": "2096e021bb2b69ad1c1ba59b668da87eb8e52f9da6f40e86503c7a1929425c1e",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/reconstructed/bay/2026-11-22.fdf",
+      "sha256": "768c83a53a55556e68bcad11aec34f3e77a8306caa7902ff6ece8b9fe7dce4e1",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/reconstructed/bay/2026-11-23.fdf",
+      "sha256": "452b17dd1d4f094507d19d9fcac7ab3716ead922a94f0a9f5d0acf8a7079030a",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/reconstructed/bay/2026-11-24.fdf",
+      "sha256": "9a162940feb17d6b1f6cfd71101caff409ac3ff017199ac851e0483184d6c108",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/reconstructed/bay/2026-11-25.fdf",
+      "sha256": "5fd055b574b4e82db6c72f0c9d43e5d0d136df941f171035bc89e6adf2633da5",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/reconstructed/bay/2026-11-26.fdf",
+      "sha256": "7d26aeb03520aab94e456588fd9bfd8ef680ccc9970fad0395b7bf088c9ef000",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/reconstructed/bay/2026-11-27.fdf",
+      "sha256": "9ca148db56e0e840ea5c485b9c0c3ff538521dd42edcd82c3e975b259c73ef1f",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/reconstructed/bay/2026-11-28.fdf",
+      "sha256": "7f3d655a4a194d70ec67eb0d0b5c29b1d589818d91d84eaa443b7fdb54c2192f",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/reconstructed/bay/2026-11-29.fdf",
+      "sha256": "14c4e42e2d18bff44d97d52c021c6c86ba592f9492e77d87a7f8c606043ab41d",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/reconstructed/bay/2026-11-30.fdf",
+      "sha256": "79f17b350899b99332c25489b4d042a06900d8348433197017fbb6d9fedcb5a5",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/reconstructed/bay/2026-12-01.fdf",
+      "sha256": "ed9324daebb332d9be8150773209e5af494b68f0a787d94e01ed69f39232f485",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/reconstructed/bay/2026-12-02.fdf",
+      "sha256": "b663d202c2243623422debcb71a19071f0abc3eeb77adb13a81c341604d3e39c",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/reconstructed/bay/2026-12-03.fdf",
+      "sha256": "69e0da069d3955912ebca3d69ee32fcb05f3f31720a3971fc80d47e79eba13f8",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/reconstructed/bay/2026-12-04.fdf",
+      "sha256": "3148c0063798d4a99254d322e826c851c6134cabecb5cd860e9295c330b6ffd8",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/reconstructed/bay/2026-12-05.fdf",
+      "sha256": "f37df4d9b5bcb4915799452f1eb12fa9ade7fe6c54489eef44cc4729581aa41c",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 1
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/reconstructed/geometry/coast.json",
+      "sha256": "5c2f51863d18335f72645fa4535f20b993c7dfdd9d3ada44d73c8e76d234c6d2"
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/reconstructed/coast/2026-11-21.fdf",
+      "sha256": "6eee13c94375b933d085354e7fdaf24cd66812db772622b2bcfed03f5ce9ce68",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/reconstructed/coast/2026-11-22.fdf",
+      "sha256": "f82b4228a0255dbe04d27dd9b77bb49d3549eff808136b86baf2e28d2966c66e",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/reconstructed/coast/2026-11-23.fdf",
+      "sha256": "3a3b2612876e2ec3eae330aebc44c840c0b88cccffc4dfae57538b79f013102f",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/reconstructed/coast/2026-11-24.fdf",
+      "sha256": "0cfe010bb37ca21c1096a0f5bcde4bf83bc142dda58e4cc8b8c8e6c79d4f6447",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/reconstructed/coast/2026-11-25.fdf",
+      "sha256": "f33c62ac904b2ee4352507ca4ce1b113b03415c6e84020eaf386aea458bee2b6",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/reconstructed/coast/2026-11-26.fdf",
+      "sha256": "03511d3aa2a5fbaf98656bf28020aabb4941e74a936b560c34fa69b74617733e",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/reconstructed/coast/2026-11-27.fdf",
+      "sha256": "dbfd1fbae8be2ff79907078e46b823f9b0fbada4f9c47a39930a4658ca450119",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/reconstructed/coast/2026-11-28.fdf",
+      "sha256": "53423b3004f9ebe610243a15047f600c15d2f00bef22ef85651c41ffc5c15439",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/reconstructed/coast/2026-11-29.fdf",
+      "sha256": "01d3c5d8b214230ec0ba4d3f537056329f8064be735196312f66019df55e8387",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/reconstructed/coast/2026-11-30.fdf",
+      "sha256": "a230bddf35a7f86d307ed5cb3b9ee7702e11e2f6e8876e2edc24c7d27399f422",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/reconstructed/coast/2026-12-01.fdf",
+      "sha256": "5e9c76af4808f2a154a56a6b6424885354f145fe7296a5b3f0bda4c3cb741583",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/reconstructed/coast/2026-12-02.fdf",
+      "sha256": "6ebf68c2ff5517807139c8c3cd9d346ef562397831ce20abc14f32f95d80371b",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/reconstructed/coast/2026-12-03.fdf",
+      "sha256": "c63a583e5545d03b98ff86708ae77686c67b682ebaeda666145e8f37a4e2fb2c",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/reconstructed/coast/2026-12-04.fdf",
+      "sha256": "73072b89cad9ef522c03eb14f5f2d47c2de9d0ab5a9ecebae40f68583e3fe92c",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/reconstructed/coast/2026-12-05.fdf",
+      "sha256": "a4f1ab15a5933ca5c225a0c71174d7817d3f8747ec8d7f91901a12aaa81a6a27",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 1
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/repaired/geometry/bay.json",
+      "sha256": "d1f129edcc89156c97da6b7adb027f7f223af2f7abd03277205867b693da294b"
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/repaired/bay/2026-11-21.fdf",
+      "sha256": "f3e30d4fb2219a95fc235bec609e4b6449207be19e8c7ba6f9ae1d2ce406cf59",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/repaired/bay/2026-11-22.fdf",
+      "sha256": "2e76b4de63a951c2916c5b9558a226dd30605a53f9db4756c84d5a53ba810d36",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/repaired/bay/2026-11-23.fdf",
+      "sha256": "3ec271a1eb11852263f6ad354e51a3f982fee535cb0d7894d47969694be33be2",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/repaired/bay/2026-11-24.fdf",
+      "sha256": "000f90abb547305a4defee22a548c54e8f3c665674309983c456c4ce5bfa1195",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/repaired/bay/2026-11-25.fdf",
+      "sha256": "ff9ea98cb0eff8da3666ea4cd311761d8a324662d58477366ddab955ff5a1cce",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/repaired/bay/2026-11-26.fdf",
+      "sha256": "d7f6e21fa270cd98b1a62dc9e6e812f4c5c48cf1a1a9910e2527ee92d52b038b",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/repaired/bay/2026-11-27.fdf",
+      "sha256": "f4a57e3565d0d074491a36ccbd55baba6b252a445fb81bd79732a6c21e573c31",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/repaired/bay/2026-11-28.fdf",
+      "sha256": "294f7df115e6f0f75e861b46d950c89cc4db63df97d87e014f45c155c42ec2e7",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/repaired/bay/2026-11-29.fdf",
+      "sha256": "b33eac0a41a7ed91f6b6d8aa5ffaa72a150314c58eac104c3ec3034992d34dfa",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/repaired/bay/2026-11-30.fdf",
+      "sha256": "b486680353a27ef8d708d1cabfb0dfb033b4527d492c8205be60b9b74437e2c9",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/repaired/bay/2026-12-01.fdf",
+      "sha256": "c470a4dad07033ea5e3a5d66a22df0f04dfd65e59480e503c8c696bed45d608c",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/repaired/bay/2026-12-02.fdf",
+      "sha256": "fe3e74036a6b8761e31789a6cee2d765a807b1efae2d237cddfbfb82788e9726",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/repaired/bay/2026-12-03.fdf",
+      "sha256": "2b332010630e65d5b4724f78eef906872c2bb155afdc19982c700d754f81637a",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/repaired/bay/2026-12-04.fdf",
+      "sha256": "b14890a99a4264b89b9d0bbc228b1701a35900fe3fe31f76887925062cdd5779",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/repaired/bay/2026-12-05.fdf",
+      "sha256": "d0158367cd40814cfd399fd9d145dbd911be83a346d4432782892606f19a6e9a",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 1
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/repaired/geometry/coast.json",
+      "sha256": "9a63412a938b98d2af39d0c123d761717e29942084f7961b39c97d3dd769a89d"
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/repaired/coast/2026-11-21.fdf",
+      "sha256": "f7327bdd9ed1131b8f67d847b0e36fa0ece8b6a911404325b1c04e5feed2b889",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/repaired/coast/2026-11-22.fdf",
+      "sha256": "d2118a07c86f7671fd0eabef1ae56474b71350e627ef22f160ed3bf2b26b5988",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/repaired/coast/2026-11-23.fdf",
+      "sha256": "5bae5d57172cb787de795a4cea4f1f6d3639d6bd7203b7d425e945f6a7abcbe1",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/repaired/coast/2026-11-24.fdf",
+      "sha256": "3a370ab3be55dc725e71a561ee1afe054afb21b685954af7e4658116eab36925",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/repaired/coast/2026-11-25.fdf",
+      "sha256": "cad6df594efae0280167024c5dd136348636ea383f86b6a003232c63422e32ed",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/repaired/coast/2026-11-26.fdf",
+      "sha256": "99cee0083b85c3cadfecbb2bcff7b0a242df0ce3debd49f49eb9698a6cf3923e",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/repaired/coast/2026-11-27.fdf",
+      "sha256": "709de568cf5465e56d1bd1ee9e28a57e7b302984bca7ea730912e29fa5004f95",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/repaired/coast/2026-11-28.fdf",
+      "sha256": "10a9ed24fedcb885fb1d86ff42355588f0668ce852044c585d6d67f3567bfe2c",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/repaired/coast/2026-11-29.fdf",
+      "sha256": "2349b3086a28ad9073543307a0e10785805ba6c1f5e91842c5826bccb59add1c",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/repaired/coast/2026-11-30.fdf",
+      "sha256": "0b910e326d55461151896cf02590ddecc4857048c91708fe3e42ff9ad894ccca",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/repaired/coast/2026-12-01.fdf",
+      "sha256": "e6d7c37e797616f7b2ba3cfbade8a12a8a80d5eea7d6e163d1510c26b7e78a3d",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/repaired/coast/2026-12-02.fdf",
+      "sha256": "910d067bd1052cfa4a1d07b1409119ae7e993adf42d8449dfb6cc5071df1a16b",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/repaired/coast/2026-12-03.fdf",
+      "sha256": "3d835765dfa960cf93c4d1aa928ed55d9853611ae7e9c1caaf4bb2a447d80223",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/repaired/coast/2026-12-04.fdf",
+      "sha256": "d7ee59cc10ab94f33b2984a19add1becf97dcccca7228ae779c59b26d518aeaa",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 24
+    },
+    {
+      "file": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/branches-g3/repaired/coast/2026-12-05.fdf",
+      "sha256": "27ff8ce55e5035772eac22fc6814a68dd273a601942d54642728f2c76f0f4989",
+      "roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      },
+      "knots": 1
+    }
+  ]
+}
