@@ -1,0 +1,1419 @@
+{
+  "complete": true,
+  "new_cases": 4,
+  "reused_cases": 8,
+  "hourly_ledgers": 4032,
+  "all_mass_handoff_gates_pass": true,
+  "plan_sha256": "c1db7136ef3c7868a76aae907ac682c97ae1269b097bd75d802e32bfaae11d53",
+  "score_source_sha256": "f8a9999d11db0decb99bfd0ef771c96e6530b9ee7d2d5c62386abbcc1d9f4cbb",
+  "execution_sha256": "a0bbe2f55cbe8ec83b6e372d01d61a5c61acc215387234d7782c816225007187",
+  "cases": [
+    {
+      "site": "chipps",
+      "inner_s": 60,
+      "exchange_s": 300,
+      "name": "chipps-00-advection-2027-control",
+      "output": "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-i2-runs/chipps-00-advection-2027-control.jsonl",
+      "output_sha256": "70ad534f605691e8eb0726be066f608068369af73583165bcd404d9a9e1a81a9",
+      "spec_sha256": "9a7bebf7276da25c7c9ebe7f27d76d92c9114b02eaf8c2e5a6297e411a66f8bf",
+      "binary_sha256": "205039f3e1d73fb657854bdb6260e3a35b538b365509bd139ebab63f5fbd57d4",
+      "first_hourly_gate_exit_h": null,
+      "first_hourly_bay_handoff_h": null
+    },
+    {
+      "site": "chipps",
+      "inner_s": 60,
+      "exchange_s": 60,
+      "name": "chipps-00-advection-2027-control-dt60",
+      "output": "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-i2-convergence-runs/chipps-00-advection-2027-control-dt60.jsonl",
+      "output_sha256": "70ad534f605691e8eb0726be066f608068369af73583165bcd404d9a9e1a81a9",
+      "spec_sha256": "b9fc96b73bb5345a52a0055ea4b05542560e4b20e75ef1dbd1ca3a35c4609486",
+      "binary_sha256": "205039f3e1d73fb657854bdb6260e3a35b538b365509bd139ebab63f5fbd57d4",
+      "first_hourly_gate_exit_h": null,
+      "first_hourly_bay_handoff_h": null
+    },
+    {
+      "site": "chipps",
+      "inner_s": 30,
+      "exchange_s": 30,
+      "name": "chipps-00-advection-2027-control-dt30",
+      "output": "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-i2-convergence-runs/chipps-00-advection-2027-control-dt30.jsonl",
+      "output_sha256": "45aa4706e88361a19ec7f3fdd29d7ff2abcdd21fdd165326328e81d4692c885b",
+      "spec_sha256": "13d0ac2592f35b4eeb7767858f812c30ef76e5f1bcb80b0fc82c9cb573445d20",
+      "binary_sha256": "205039f3e1d73fb657854bdb6260e3a35b538b365509bd139ebab63f5fbd57d4",
+      "first_hourly_gate_exit_h": null,
+      "first_hourly_bay_handoff_h": 142.0
+    },
+    {
+      "site": "chipps",
+      "inner_s": 15,
+      "exchange_s": 15,
+      "name": "chipps-00-advection-2027-control-dt15",
+      "output": "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-i2-convergence-runs/chipps-00-advection-2027-control-dt15.jsonl",
+      "output_sha256": "d405550ae594ca48aaaa060cfc4c570eded7d7df66f824b09f6276b45ba7dabe",
+      "spec_sha256": "02934be52e6355ea02dd8b47fa9fd1610303d3651fd29b2590b220ece74a791e",
+      "binary_sha256": "205039f3e1d73fb657854bdb6260e3a35b538b365509bd139ebab63f5fbd57d4",
+      "first_hourly_gate_exit_h": null,
+      "first_hourly_bay_handoff_h": 192.0
+    },
+    {
+      "site": "chipps",
+      "inner_s": 30,
+      "exchange_s": 300,
+      "name": "chipps-inner30-exchange300",
+      "output": "/srv/fdmr-compute/research/coastal-conservation-20261204i/particle-isolation-i1/results/runs/chipps-inner30-exchange300.jsonl",
+      "output_sha256": "8d40cd73452493ef73d0ddff160916455fc9e5e0da4e55fc4039aff3095c4fed",
+      "spec_sha256": "9a7bebf7276da25c7c9ebe7f27d76d92c9114b02eaf8c2e5a6297e411a66f8bf",
+      "binary_sha256": "38c99ed35518450df846760b8f9cd96a2eff60930893b066a9141eaca67504ba",
+      "first_hourly_gate_exit_h": null,
+      "first_hourly_bay_handoff_h": 142.0
+    },
+    {
+      "site": "chipps",
+      "inner_s": 15,
+      "exchange_s": 300,
+      "name": "chipps-inner15-exchange300",
+      "output": "/srv/fdmr-compute/research/coastal-conservation-20261204i/particle-isolation-i1/results/runs/chipps-inner15-exchange300.jsonl",
+      "output_sha256": "7190998cf5a06681a5c858969507834c9929d9688a17cb996253f7cd5122c368",
+      "spec_sha256": "9a7bebf7276da25c7c9ebe7f27d76d92c9114b02eaf8c2e5a6297e411a66f8bf",
+      "binary_sha256": "4716d319f3d54a4fc9574f8a5c3301e9052d92620a84c0dfacfe952a4b9478a7",
+      "first_hourly_gate_exit_h": null,
+      "first_hourly_bay_handoff_h": 192.0
+    },
+    {
+      "site": "richmond_deep",
+      "inner_s": 60,
+      "exchange_s": 300,
+      "name": "richmond_deep-00-advection-2027-control",
+      "output": "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-i2-runs/richmond_deep-00-advection-2027-control.jsonl",
+      "output_sha256": "feae6f75451fdecf055c9e9c615ac0a20358b5c36b7425ccaf06aa4aa5486cec",
+      "spec_sha256": "dcc34f02319cbcfebc785e6d787364e24bb21cef1593524da3f6c19249e182d9",
+      "binary_sha256": "205039f3e1d73fb657854bdb6260e3a35b538b365509bd139ebab63f5fbd57d4",
+      "first_hourly_gate_exit_h": 73.0,
+      "first_hourly_bay_handoff_h": 335.0
+    },
+    {
+      "site": "richmond_deep",
+      "inner_s": 60,
+      "exchange_s": 60,
+      "name": "richmond_deep-00-advection-2027-control-dt60",
+      "output": "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-i2-convergence-runs/richmond_deep-00-advection-2027-control-dt60.jsonl",
+      "output_sha256": "feae6f75451fdecf055c9e9c615ac0a20358b5c36b7425ccaf06aa4aa5486cec",
+      "spec_sha256": "91751d9aa0f27539b671b45b2ffc057c69aee44569b7a810064da74b140242d9",
+      "binary_sha256": "205039f3e1d73fb657854bdb6260e3a35b538b365509bd139ebab63f5fbd57d4",
+      "first_hourly_gate_exit_h": 73.0,
+      "first_hourly_bay_handoff_h": 335.0
+    },
+    {
+      "site": "richmond_deep",
+      "inner_s": 30,
+      "exchange_s": 30,
+      "name": "richmond_deep-00-advection-2027-control-dt30",
+      "output": "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-i2-convergence-runs/richmond_deep-00-advection-2027-control-dt30.jsonl",
+      "output_sha256": "be72abb533309665ad99af22a7003cd46a41e7a6b4d5128a2ceb07838fc8b42e",
+      "spec_sha256": "f96f4a413d8d0e00157ef8d9ef62066a784007dbd5e9285c76f02ac3823a2b78",
+      "binary_sha256": "205039f3e1d73fb657854bdb6260e3a35b538b365509bd139ebab63f5fbd57d4",
+      "first_hourly_gate_exit_h": 73.0,
+      "first_hourly_bay_handoff_h": null
+    },
+    {
+      "site": "richmond_deep",
+      "inner_s": 15,
+      "exchange_s": 15,
+      "name": "richmond_deep-00-advection-2027-control-dt15",
+      "output": "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-i2-convergence-runs/richmond_deep-00-advection-2027-control-dt15.jsonl",
+      "output_sha256": "870eeaf6ccb0ef51524d68fb0b525219008de8f1e5b639a0738a1cef560bbbc7",
+      "spec_sha256": "a2766119752971addb6e1b31047b98c487447e0c794762215bf2158a0fb68df0",
+      "binary_sha256": "205039f3e1d73fb657854bdb6260e3a35b538b365509bd139ebab63f5fbd57d4",
+      "first_hourly_gate_exit_h": 73.0,
+      "first_hourly_bay_handoff_h": 332.0
+    },
+    {
+      "site": "richmond_deep",
+      "inner_s": 30,
+      "exchange_s": 300,
+      "name": "richmond_deep-inner30-exchange300",
+      "output": "/srv/fdmr-compute/research/coastal-conservation-20261204i/particle-isolation-i1/results/runs/richmond_deep-inner30-exchange300.jsonl",
+      "output_sha256": "be72abb533309665ad99af22a7003cd46a41e7a6b4d5128a2ceb07838fc8b42e",
+      "spec_sha256": "dcc34f02319cbcfebc785e6d787364e24bb21cef1593524da3f6c19249e182d9",
+      "binary_sha256": "38c99ed35518450df846760b8f9cd96a2eff60930893b066a9141eaca67504ba",
+      "first_hourly_gate_exit_h": 73.0,
+      "first_hourly_bay_handoff_h": null
+    },
+    {
+      "site": "richmond_deep",
+      "inner_s": 15,
+      "exchange_s": 300,
+      "name": "richmond_deep-inner15-exchange300",
+      "output": "/srv/fdmr-compute/research/coastal-conservation-20261204i/particle-isolation-i1/results/runs/richmond_deep-inner15-exchange300.jsonl",
+      "output_sha256": "870eeaf6ccb0ef51524d68fb0b525219008de8f1e5b639a0738a1cef560bbbc7",
+      "spec_sha256": "dcc34f02319cbcfebc785e6d787364e24bb21cef1593524da3f6c19249e182d9",
+      "binary_sha256": "4716d319f3d54a4fc9574f8a5c3301e9052d92620a84c0dfacfe952a4b9478a7",
+      "first_hourly_gate_exit_h": 73.0,
+      "first_hourly_bay_handoff_h": 332.0
+    }
+  ],
+  "comparisons": [
+    {
+      "site": "chipps",
+      "comparison": "inner60_minus30_exchange300",
+      "metrics": {
+        "current_outside_gate": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "coast_current": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "delta_current": {
+          "time_mean_absolute": 0.3161657424200149,
+          "maximum_absolute": 0.98095703125,
+          "mean_signed": -0.3161657424200149,
+          "panels_signed": {
+            "72": 0.0,
+            "168": -0.970703125,
+            "336": -0.96728515625
+          }
+        },
+        "san_pablo_current": {
+          "time_mean_absolute": 0.0036991664341517855,
+          "maximum_absolute": 0.020751953125,
+          "mean_signed": 0.0036977132161458335,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.000244140625,
+            "336": 0.02001953125
+          }
+        },
+        "san_pablo_ever": {
+          "time_mean_absolute": 0.006848289853050595,
+          "maximum_absolute": 0.02099609375,
+          "mean_signed": 0.006848289853050595,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0068359375,
+            "336": 0.02099609375
+          }
+        },
+        "suisun_carquinez_current": {
+          "time_mean_absolute": 0.31372288295200895,
+          "maximum_absolute": 0.9775390625,
+          "mean_signed": 0.31314304896763395,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.970458984375,
+            "336": 0.949951171875
+          }
+        },
+        "suisun_carquinez_ever": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "ever_exited": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "ever_returned": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "bay_handed_mass": {
+          "time_mean_absolute": 39525.29761904762,
+          "maximum_absolute": 103673.0,
+          "mean_signed": -39525.29761904762,
+          "panels_signed": {
+            "72": 0.0,
+            "168": -3977.0,
+            "336": -103673.0
+          }
+        },
+        "coast_handed_mass": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "network_handed_mass": {
+          "time_mean_absolute": 38227.51488095238,
+          "maximum_absolute": 99699.0,
+          "mean_signed": -38227.51488095238,
+          "panels_signed": {
+            "72": 0.0,
+            "168": -1.0,
+            "336": -99699.0
+          }
+        }
+      }
+    },
+    {
+      "site": "chipps",
+      "comparison": "inner30_minus15_exchange300",
+      "metrics": {
+        "current_outside_gate": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "coast_current": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "delta_current": {
+          "time_mean_absolute": 0.10244896298363096,
+          "maximum_absolute": 0.970947265625,
+          "mean_signed": 0.04536365327380952,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.970703125,
+            "336": 0.02880859375
+          }
+        },
+        "san_pablo_current": {
+          "time_mean_absolute": 5.5948893229166664e-05,
+          "maximum_absolute": 0.00048828125,
+          "mean_signed": -5.449567522321429e-05,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": -0.000244140625
+          }
+        },
+        "san_pablo_ever": {
+          "time_mean_absolute": 0.0006110781715029762,
+          "maximum_absolute": 0.0009765625,
+          "mean_signed": -0.0006110781715029762,
+          "panels_signed": {
+            "72": 0.0,
+            "168": -0.0009765625,
+            "336": -0.0009765625
+          }
+        },
+        "suisun_carquinez_current": {
+          "time_mean_absolute": 0.10243007114955358,
+          "maximum_absolute": 0.970947265625,
+          "mean_signed": -0.044972737630208336,
+          "panels_signed": {
+            "72": 0.0,
+            "168": -0.970703125,
+            "336": -0.027099609375
+          }
+        },
+        "suisun_carquinez_ever": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "ever_exited": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "ever_returned": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "bay_handed_mass": {
+          "time_mean_absolute": 32254.395833333332,
+          "maximum_absolute": 77540.0,
+          "mean_signed": 32254.395833333332,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 3977.0,
+            "336": 68443.0
+          }
+        },
+        "coast_handed_mass": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "network_handed_mass": {
+          "time_mean_absolute": 32069.964285714286,
+          "maximum_absolute": 76713.0,
+          "mean_signed": 32069.964285714286,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 1.0,
+            "336": 68331.0
+          }
+        }
+      }
+    },
+    {
+      "site": "chipps",
+      "comparison": "exchange300_minus60_inner60",
+      "metrics": {
+        "current_outside_gate": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "coast_current": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "delta_current": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "san_pablo_current": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "san_pablo_ever": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "suisun_carquinez_current": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "suisun_carquinez_ever": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "ever_exited": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "ever_returned": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "bay_handed_mass": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "coast_handed_mass": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "network_handed_mass": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        }
+      }
+    },
+    {
+      "site": "chipps",
+      "comparison": "exchange300_minus30_inner30",
+      "metrics": {
+        "current_outside_gate": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "coast_current": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "delta_current": {
+          "time_mean_absolute": 0.009260631742931548,
+          "maximum_absolute": 0.466796875,
+          "mean_signed": 0.0004178001767113095,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.000244140625,
+            "336": 0.002685546875
+          }
+        },
+        "san_pablo_current": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "san_pablo_ever": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "suisun_carquinez_current": {
+          "time_mean_absolute": 0.009289696103050596,
+          "maximum_absolute": 0.466796875,
+          "mean_signed": -0.0003102620442708333,
+          "panels_signed": {
+            "72": 0.0,
+            "168": -0.000244140625,
+            "336": -0.001953125
+          }
+        },
+        "suisun_carquinez_ever": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "ever_exited": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "ever_returned": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "bay_handed_mass": {
+          "time_mean_absolute": 6654.491071428572,
+          "maximum_absolute": 15672.0,
+          "mean_signed": -6642.610119047619,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 1.0,
+            "336": -14424.0
+          }
+        },
+        "coast_handed_mass": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "network_handed_mass": {
+          "time_mean_absolute": 6643.940476190476,
+          "maximum_absolute": 15672.0,
+          "mean_signed": -6643.880952380952,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": -14432.0
+          }
+        }
+      }
+    },
+    {
+      "site": "chipps",
+      "comparison": "exchange300_minus15_inner15",
+      "metrics": {
+        "current_outside_gate": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "coast_current": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "delta_current": {
+          "time_mean_absolute": 0.0055084228515625,
+          "maximum_absolute": 0.229248046875,
+          "mean_signed": -0.005245390392485119,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": -0.002685546875
+          }
+        },
+        "san_pablo_current": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "san_pablo_ever": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "suisun_carquinez_current": {
+          "time_mean_absolute": 0.005316598074776786,
+          "maximum_absolute": 0.228271484375,
+          "mean_signed": 0.004857381184895833,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.001220703125
+          }
+        },
+        "suisun_carquinez_ever": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "ever_exited": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "ever_returned": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "bay_handed_mass": {
+          "time_mean_absolute": 967.952380952381,
+          "maximum_absolute": 3960.0,
+          "mean_signed": 967.422619047619,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 3960.0
+          }
+        },
+        "coast_handed_mass": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "network_handed_mass": {
+          "time_mean_absolute": 987.9732142857143,
+          "maximum_absolute": 4202.0,
+          "mean_signed": 987.3184523809524,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 3965.0
+          }
+        }
+      }
+    },
+    {
+      "site": "richmond_deep",
+      "comparison": "inner60_minus30_exchange300",
+      "metrics": {
+        "current_outside_gate": {
+          "time_mean_absolute": 0.08035714285714286,
+          "maximum_absolute": 1.0,
+          "mean_signed": 0.06845238095238096,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "coast_current": {
+          "time_mean_absolute": 0.005952380952380952,
+          "maximum_absolute": 1.0,
+          "mean_signed": 0.005952380952380952,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 1.0
+          }
+        },
+        "delta_current": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "san_pablo_current": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "san_pablo_ever": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "suisun_carquinez_current": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "suisun_carquinez_ever": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "ever_exited": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "ever_returned": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "bay_handed_mass": {
+          "time_mean_absolute": 24.38095238095238,
+          "maximum_absolute": 4096.0,
+          "mean_signed": 24.38095238095238,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 4096.0
+          }
+        },
+        "coast_handed_mass": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "network_handed_mass": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        }
+      }
+    },
+    {
+      "site": "richmond_deep",
+      "comparison": "inner30_minus15_exchange300",
+      "metrics": {
+        "current_outside_gate": {
+          "time_mean_absolute": 0.08035714285714286,
+          "maximum_absolute": 1.0,
+          "mean_signed": -0.0625,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "coast_current": {
+          "time_mean_absolute": 0.01488095238095238,
+          "maximum_absolute": 1.0,
+          "mean_signed": -0.01488095238095238,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": -1.0
+          }
+        },
+        "delta_current": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "san_pablo_current": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "san_pablo_ever": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "suisun_carquinez_current": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "suisun_carquinez_ever": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "ever_exited": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "ever_returned": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "bay_handed_mass": {
+          "time_mean_absolute": 60.95238095238095,
+          "maximum_absolute": 4096.0,
+          "mean_signed": -60.95238095238095,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": -4096.0
+          }
+        },
+        "coast_handed_mass": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "network_handed_mass": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        }
+      }
+    },
+    {
+      "site": "richmond_deep",
+      "comparison": "exchange300_minus60_inner60",
+      "metrics": {
+        "current_outside_gate": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "coast_current": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "delta_current": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "san_pablo_current": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "san_pablo_ever": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "suisun_carquinez_current": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "suisun_carquinez_ever": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "ever_exited": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "ever_returned": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "bay_handed_mass": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "coast_handed_mass": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "network_handed_mass": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        }
+      }
+    },
+    {
+      "site": "richmond_deep",
+      "comparison": "exchange300_minus30_inner30",
+      "metrics": {
+        "current_outside_gate": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "coast_current": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "delta_current": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "san_pablo_current": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "san_pablo_ever": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "suisun_carquinez_current": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "suisun_carquinez_ever": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "ever_exited": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "ever_returned": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "bay_handed_mass": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "coast_handed_mass": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "network_handed_mass": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        }
+      }
+    },
+    {
+      "site": "richmond_deep",
+      "comparison": "exchange300_minus15_inner15",
+      "metrics": {
+        "current_outside_gate": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "coast_current": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "delta_current": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "san_pablo_current": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "san_pablo_ever": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "suisun_carquinez_current": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "suisun_carquinez_ever": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "ever_exited": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "ever_returned": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "bay_handed_mass": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "coast_handed_mass": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        },
+        "network_handed_mass": {
+          "time_mean_absolute": 0.0,
+          "maximum_absolute": 0.0,
+          "mean_signed": 0.0,
+          "panels_signed": {
+            "72": 0.0,
+            "168": 0.0,
+            "336": 0.0
+          }
+        }
+      }
+    }
+  ],
+  "interpretation": "Numerical sensitivity only; zero spatial diffusion retains stochastic storage/routing. No timestep selected and no observed accuracy claim."
+}

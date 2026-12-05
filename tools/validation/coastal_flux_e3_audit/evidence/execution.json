@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "service": "fdmr-e3-independent-audit-i1.service",
+  "result": "success",
+  "exit_status": 0,
+  "started_utc": "2026-12-05T08:07:32Z",
+  "finished_utc": "2026-12-05T08:07:40Z",
+  "cpu_usage_ns": 7849317000,
+  "memory_peak_bytes": 337940480,
+  "limits": {
+    "cpu_quota_cores": 1,
+    "memory_max_bytes": 2147483648,
+    "memory_swap_max_bytes": 0,
+    "timeout_start_seconds": 300,
+    "private_network": true,
+    "slice": "fdmr-research-hour.slice",
+    "environment_file": "/etc/fdmr-research.env"
+  },
+  "local_analytic_tests": {"passed": 3, "elapsed_seconds": 0.12},
+  "remote_output": "/srv/fdmr-compute/research/coastal-conservation-20261204i/independent-full-i1/independent-audit.json",
+  "remote_source": "/srv/fdmr-compute/research/coastal-conservation-20261204i/audit-i1-source/audit.py",
+  "worker_or_weather_mutations": false,
+  "orchestration_note": "The oneshot process exited 0 and its success/counters were read before interrupting the local waiting SSH client. RemainAfterExit=yes left the service active/exited; the later client interrupt did not terminate or rerun the completed audit."
+}

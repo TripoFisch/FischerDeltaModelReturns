@@ -59,6 +59,25 @@ pub(crate) fn split_layers(f: &FieldFile) -> FieldFile {
 }
 
 impl Series {
+    /// Corrected fields require one unambiguous clock. Loading out of order is
+    /// allowed; overlapping/duplicate knots and changing step sizes are not.
+    pub(crate) fn check_transport_clock(&self, f: &FieldFile) -> Result<(), FormatError> {
+        let end = |day: &FieldFile| {
+            i64::from(day.steps.saturating_sub(1))
+                .checked_mul(i64::from(day.step_s))
+                .and_then(|duration| day.t0.checked_add(duration))
+                .ok_or_else(|| FormatError::Invalid("transport clock overflow".into()))
+        };
+        let last = end(f)?;
+        for day in &self.days {
+            if day.step_s != f.step_s || (f.t0 <= end(day)? && day.t0 <= last) {
+                return Err(FormatError::Invalid(
+                    "overlapping knots or changing transport clock".into(),
+                ));
+            }
+        }
+        Ok(())
+    }
     pub(crate) fn load_day(&mut self, bytes: &[u8], needs: &[&str]) -> Result<(), FormatError> {
         let f = FieldFile::read_from(&mut &bytes[..])?;
         for name in needs {
@@ -225,6 +244,52 @@ impl Series {
             a.iter()
                 .zip(b)
                 .map(|(x, y)| f64::from(*x) * (1.0 - f) + f64::from(*y) * f)
+                .collect(),
+        )
+    }
+
+    /// A compensated streamfunction with an interval-local quadratic bubble.
+    /// All four fields use the same nodes and clock. Unlike ordinary legacy
+    /// fields, this transport representation never bridges a missing interval.
+    pub(crate) fn transport_at(&self, t: f64) -> Option<Vec<f64>> {
+        let (d, i, f) = self.locate(t)?;
+        let day = &self.days[d];
+        let left = day.t0 as f64 + i as f64 * f64::from(day.step_s);
+        if (t - left - f * f64::from(day.step_s)).abs() > 1e-6 {
+            return None;
+        }
+        let hi = self.row(d, i, "transport_psi_hi")?;
+        let lo = self.row(d, i, "transport_psi_lo")?;
+        if f == 0.0 {
+            return Some(
+                hi.iter()
+                    .zip(lo)
+                    .map(|(&h, &l)| f64::from(h) + f64::from(l))
+                    .collect(),
+            );
+        }
+        if i + 1 == day.steps as usize {
+            let next = self.days.get(d + 1)?;
+            let next_time = i64::try_from(i + 1)
+                .ok()?
+                .checked_mul(i64::from(day.step_s))?
+                .checked_add(day.t0)?;
+            if next.t0 != next_time || next.step_s != day.step_s {
+                return None;
+            }
+        }
+        let end_hi = self.row(d, i + 1, "transport_psi_hi")?;
+        let end_lo = self.row(d, i + 1, "transport_psi_lo")?;
+        let bubble_hi = self.row(d, i, "transport_bubble_hi")?;
+        let bubble_lo = self.row(d, i, "transport_bubble_lo")?;
+        Some(
+            (0..self.elements)
+                .map(|n| {
+                    let a = f64::from(hi[n]) + f64::from(lo[n]);
+                    let b = f64::from(end_hi[n]) + f64::from(end_lo[n]);
+                    let bubble = f64::from(bubble_hi[n]) + f64::from(bubble_lo[n]);
+                    a * (1.0 - f) + b * f + 4.0 * f * (1.0 - f) * bubble
+                })
                 .collect(),
         )
     }

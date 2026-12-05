@@ -34,6 +34,7 @@ use crate::{series::Series, MAX_DT};
 
 mod geometry;
 mod storage;
+mod transport;
 use geometry::{edge, key, random_in_triangle, tri_gradient, Grid};
 pub use geometry::{MeshTopology, Side};
 pub use storage::StorageUnit;
@@ -190,6 +191,8 @@ struct Now {
     v: Vec<f64>,
     /// Total depth, m.
     h: Vec<f64>,
+    /// Divergence-free added depth transport (m²/s), constant per triangle.
+    transport: Option<Vec<[f64; 2]>>,
 }
 
 /// The flow at a point: velocity, total depth and its gradient.
@@ -340,6 +343,8 @@ impl MeshTracer {
     /// # Errors
     /// If the file is not a field file for this mesh.
     pub fn load_day(&mut self, bytes: &[u8]) -> Result<(), FormatError> {
+        let f = FieldFile::read_from(&mut &bytes[..])?;
+        transport::validate(&f, &self.topo, &self.fields)?;
         self.net.invalidate();
         self.fields.load_day(bytes, &["u", "v", "level"])?;
         if self.fields.elements != self.topo.x.len() {
@@ -947,6 +952,35 @@ impl MeshTracer {
             u: nan0(u),
             v: nan0(v),
             h,
+            transport: if fields.has("transport_psi_hi") {
+                let psi = fields.transport_at(t)?;
+                Some(
+                    self.topo
+                        .tri
+                        .iter()
+                        .enumerate()
+                        .map(|(i, &[a, b, c])| {
+                            // Remove the arbitrary streamfunction gauge before forming
+                            // gradients; shared-edge differences carry the transport.
+                            let (pb, pc) = (psi[b] - psi[a], psi[c] - psi[a]);
+                            let (xb, xc) = (
+                                self.topo.x[b] - self.topo.x[a],
+                                self.topo.x[c] - self.topo.x[a],
+                            );
+                            let (yb, yc) = (
+                                self.topo.y[b] - self.topo.y[a],
+                                self.topo.y[c] - self.topo.y[a],
+                            );
+                            [
+                                (xb * pc - xc * pb) / self.area2[i],
+                                (yb * pc - yc * pb) / self.area2[i],
+                            ]
+                        })
+                        .collect(),
+                )
+            } else {
+                None
+            },
         })
     }
 
@@ -971,13 +1005,12 @@ impl MeshTracer {
                 hy: 0.0,
             };
         }
-        Sample {
-            u: at(&now.u),
-            v: at(&now.v),
-            h,
-            hx,
-            hy,
-        }
+        let (u, v) = if let Some(q) = &now.transport {
+            (at(&now.u) + q[t][0] / h, at(&now.v) + q[t][1] / h)
+        } else {
+            (at(&now.u), at(&now.v))
+        };
+        Sample { u, v, h, hx, hy }
     }
 
     /// One step of `dt` s from `place`: midpoint flow step, the K∇H/H drift and
@@ -1292,6 +1325,12 @@ impl MeshTracer {
                 n.map(|mut n| {
                     n.u.iter_mut().for_each(|x| *x = -*x);
                     n.v.iter_mut().for_each(|x| *x = -*x);
+                    if let Some(q) = &mut n.transport {
+                        for v in q {
+                            v[0] = -v[0];
+                            v[1] = -v[1];
+                        }
+                    }
                     n
                 })
             };

@@ -91,8 +91,19 @@ fn main() {
     let mut ever_areas=vec![0u8;parcels];
     let mut now_areas=vec![0u8;parcels];
     let mut t=start;
+    // Optional deterministic timestep study. Keep the 300 s Gate observation
+    // cadence unchanged; only subdivide the physical advance to that time.
+    let integration_step=spec["integration_step_s"].as_f64();
+    if let Some(dt)=integration_step { assert!(dt.is_finite() && dt>0.0 && dt<=60.0,"invalid integration timestep"); }
     while t < end {
-        t=(t+if track {300.0}else{3600.0}).min(end); region.step_to(t);
+        t=(t+if track {300.0}else{3600.0}).min(end);
+        if let Some(dt)=integration_step {
+            while region.time()<t {
+                let next=(region.time()+dt).min(t); let before=region.time();
+                region.step_to(next);
+                assert!(region.time()>before,"field coverage stopped refined engine");
+            }
+        } else { region.step_to(t); }
         assert!((region.time()-t).abs()<0.001,"field coverage stopped engine");
         if track {
             let mut seen=vec![false;parcels]; let mut state=vec![false;parcels];

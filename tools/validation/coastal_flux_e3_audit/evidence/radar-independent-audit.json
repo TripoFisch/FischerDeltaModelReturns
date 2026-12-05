@@ -1,0 +1,51 @@
+{
+  "completed": true,
+  "passed": true,
+  "created_utc": "2026-12-05T08:23:03.096615+00:00",
+  "panels": 2016,
+  "scalar_checks": 24602,
+  "maximum_absolute_discrepancy": 4.263256414560601e-14,
+  "failures": [],
+  "support": {
+    "hour_centered-common-time-pairs.npz": {
+      "pairs": 187678,
+      "hours": 326,
+      "cells": 1450
+    },
+    "instantaneous-common-time-pairs.npz": {
+      "pairs": 187678,
+      "hours": 326,
+      "cells": 1450
+    },
+    "instantaneous-pairs.npz": {
+      "pairs": 258016,
+      "hours": 328,
+      "cells": 1507
+    },
+    "preceding_hour-common-time-pairs.npz": {
+      "pairs": 187678,
+      "hours": 326,
+      "cells": 1450
+    }
+  },
+  "promotion_forbidden": true,
+  "native_candidate_eligible": false,
+  "source_sha256": "3d30d87fc46f2f5041e0dbc03b71558b55c583247936269b2bf9ddac25a83482",
+  "input_hashes": {
+    "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-i3-radar-scores/results.json": "ddec2e42a66d457f5d3b3c97ebdfa487ad222755e7970b7917ba7c8e3617f5d6",
+    "/srv/fdmr-compute/research/coastal-currents-20261204h/results/fields-h2/series.npz": "300054746441f531f7da0dd9a91b52942b61a6e86055198c83be02df9004b86c",
+    "/srv/fdmr-compute/research/coastal-currents-20261204h/results/radar-h2/coast-pairs.npz": "c810c0154cf2fb8ec9b09cd101d69b5559e330ff6353b7689532152f7f5b51e6",
+    "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-i2-source/tools/validation/coastal_currents/plan.json": "9101b4b83e126816a73763b8fb09ebe7906061f9afdd1283133cccc44a188a23",
+    "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-i2-native-probe/receipt.json": "546c6aa8134149c18ceb824d4962603cb8ff2a27e7bf528db48ffb95ceb0ddc3",
+    "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-i2-source/tools/validation/coastal_flux_e3_eval/score_radar.py": "ba230be3bc31aac2b87c034a3e8a9d9af8b19b2d08f397024affddbbdad7e82a",
+    "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-i2-source/tools/validation/coastal_currents/model.py": "ecde4dc9c2d12fd70facb21cbe02d420a2257347fc60ef673b31865006c266b6",
+    "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-i2-source/tools/validation/coastal_flux_e3_eval/sampler.py": "31dd3cabcffe293d3a54a136b7c3853879c4fd4b7da8b1c26e307b912b0e132c",
+    "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-i3-radar-scores/hour_centered-common-time-pairs.npz": "a8e7a4853d15c7661d23dbb1277d13e7888043e745b67070112e6738ea43c64b",
+    "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-i3-radar-scores/instantaneous-common-time-pairs.npz": "37e0eacc603e135d24cae5afa32832784365a8ed72da98490278e3831f94cb58",
+    "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-i3-radar-scores/instantaneous-pairs.npz": "db85a4a579480c871673fcc0a436875e8f0712576d5d13e6daededbe0b3e7437",
+    "/srv/fdmr-compute/research/coastal-conservation-20261204i/eval-i3-radar-scores/preceding_hour-common-time-pairs.npz": "280358da0745cb51d2f908a26110a9b5a791cf8f81d891a057acdd3879b2868e"
+  },
+  "elapsed_s": 6.734686326992232,
+  "peak_rss_KiB": 276672,
+  "scope": "Independent retained-pair arithmetic for every raw/control/E3 layer, block and region, zero/repeat baselines, and all three time-operator sensitivities. Exact original observation arrays and masks retained; no candidate-field rerun or independent forecast claim."
+}

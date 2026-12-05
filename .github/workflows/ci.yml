@@ -56,6 +56,10 @@ jobs:
       - run: ruff check --select F,E9 . ../tools
       # -rs: every skipped test says why, in the log.
       - run: python -m pytest -q -rs
+      # Conservative coastal representations and their refusal/scoring contracts.
+      # Importlib keeps separate experiment modules with the same test filename distinct.
+      - run: python -m pytest -q --import-mode=importlib tools/validation/coastal_flux_e3 tools/validation/coastal_flux_e3_eval tools/validation/coastal_flux_e3_audit tools/validation/coastal_flux_e4 tools/validation/particle_step_isolation
+        working-directory: .
       # The Rhine dye clouds through the engine's own parcel steps (#127):
       # results.json must be what the engine gives now.
       - run: python ../tools/validation/rhine_dye/simulate.py --check
