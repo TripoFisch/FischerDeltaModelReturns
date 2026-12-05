@@ -51,13 +51,13 @@ Run by fdmr_math::parcel::reach_arrivals (fdmr_py), 40,000 parcels, dt 60 s, see
 | --- | --- | --- | --- | --- | --- | --- |
 | Waal, fit | measured | 7.943 | 0.826 | 1.400 | 7.350 | – |
 |  | no storage | 7.562 | 0.475 | 1.010 | 7.290 | 0.094 |
-|  | storage, a = 1e-05 | 7.816 | 0.630 | 1.100 | 7.330 | 0.035 |
+|  | storage, a = 1e-05 | 7.815 | 0.626 | 1.090 | 7.410 | 0.035 |
 | Lek, held out | measured | 8.218 | 0.706 | 1.180 | 7.730 | – |
 |  | no storage | 7.967 | 0.475 | 0.980 | 7.690 | 0.076 |
-|  | storage, a = 1e-05 | 8.198 | 0.565 | 0.880 | 7.850 | 0.049 |
+|  | storage, a = 1e-05 | 8.196 | 0.565 | 0.880 | 7.910 | 0.048 |
 
-- Waal, fit: with storage the centroid is -0.127 d from the measured (without, -0.381 d), the peak -0.02 d, and the shape RMSE 63% lower.
-- Lek, held out: with storage the centroid is -0.020 d from the measured (without, -0.251 d), the peak +0.12 d, and the shape RMSE 36% lower.
+- Waal, fit: with storage the centroid is -0.128 d from the measured (without, -0.381 d), the peak +0.06 d, and the shape RMSE 63% lower.
+- Lek, held out: with storage the centroid is -0.022 d from the measured (without, -0.251 d), the peak +0.18 d, and the shape RMSE 37% lower.
 
 ### rhine-lag-rule
 

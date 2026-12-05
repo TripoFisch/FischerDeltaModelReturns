@@ -61,7 +61,7 @@ pub enum MeshFate {
     },
 }
 
-/// Where a move first met the land: the triangle, the point just inside it,
+/// Where a move first met the land: the triangle, the point on its edge,
 /// and the land edge's nodes.
 #[derive(Debug, Clone, Copy)]
 pub(super) struct ShoreHit {
@@ -2313,7 +2313,7 @@ mod tests {
         // 0.1 m/s east; the triangles east of x = 500 are inside.
         let mut t = tracer(0.1, 0.0, 0.0);
         let inside: Vec<bool> = (0..t.topo.tri.len())
-            .map(|i| t.centroid(i).0 > 500.0)
+            .map(|i| t.triangle_centre(i).0 > 500.0)
             .collect();
         t.set_inside(inside);
         let r = MeshRelease {

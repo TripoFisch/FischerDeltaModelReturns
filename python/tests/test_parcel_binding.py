@@ -35,8 +35,10 @@ def test_dead_zone_switch_rates():
     taken_in = sum(fdmr_py.dead_zone_switch(False, beta, dt, rng) for _ in range(n)) / n
     let_out = sum(not fdmr_py.dead_zone_switch(True, beta, dt, rng) for _ in range(n)) / n
     a = fdmr_py.DEAD_ZONE_EXCHANGE
-    assert taken_in == pytest.approx(1 - math.exp(-a * dt), abs=0.005)
-    assert let_out == pytest.approx(1 - math.exp(-a / beta * dt), abs=0.01)
+    # Exact solution of dS/dt=a(1-S)-aS/beta, including returns within dt.
+    relaxed = -math.expm1(-a * (1 + 1 / beta) * dt)
+    assert taken_in == pytest.approx(beta / (1 + beta) * relaxed, abs=0.005)
+    assert let_out == pytest.approx(1 / (1 + beta) * relaxed, abs=0.01)
 
 
 def test_move_in_reach_and_arrivals():

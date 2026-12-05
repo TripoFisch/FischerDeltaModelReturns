@@ -1,0 +1,42 @@
+
+running 5 tests
+test mesh::geometry::shoreline_tests::narrow_channel_preserves_moves_with_more_than_nine_reflections ... FAILED
+test mesh::geometry::shoreline_tests::partitioned_reflected_path_keeps_its_remaining_distance ... FAILED
+test mesh::geometry::shoreline_tests::reflected_segment_keeps_endpoint_and_first_shore_contact ... FAILED
+test mesh::geometry::shoreline_tests::reflection_matches_closed_form_after_rotation_and_large_translation ... FAILED
+test mesh::geometry::shoreline_tests::shore_advection_has_no_alongshore_drift_from_timestep_refinement ... shore-advection alongshore errors (step seconds, metres): [(60.0, 1.18705102824606), (30.0, 2.3738033790141344), (15.0, 4.746412337291986)]
+FAILED
+
+failures:
+
+failures:
+    mesh::geometry::shoreline_tests::narrow_channel_preserves_moves_with_more_than_nine_reflections
+    mesh::geometry::shoreline_tests::partitioned_reflected_path_keeps_its_remaining_distance
+    mesh::geometry::shoreline_tests::reflected_segment_keeps_endpoint_and_first_shore_contact
+    mesh::geometry::shoreline_tests::reflection_matches_closed_form_after_rotation_and_large_translation
+    mesh::geometry::shoreline_tests::shore_advection_has_no_alongshore_drift_from_timestep_refinement
+
+test result: FAILED. 0 passed; 5 failed; 0 ignored; 0 measured; 94 filtered out; finished in 0.00s
+
+   Compiling fdmr-format v1.2.0 (/srv/fdmr-compute/research/particle-timestep-20261205j/shoreline-public/reproduced/source/crates/fdmr-format)
+   Compiling fdmr-math v1.2.0 (/srv/fdmr-compute/research/particle-timestep-20261205j/shoreline-public/reproduced/source/crates/fdmr-math)
+   Compiling fdmr-compute v1.2.0 (/srv/fdmr-compute/research/particle-timestep-20261205j/shoreline-public/reproduced/source/crates/fdmr-compute)
+    Finished `release` profile [optimized] target(s) in 9.98s
+     Running unittests src/lib.rs (/srv/fdmr-compute/research/particle-timestep-20261205j/shoreline-public/reproduced/target/release/build/fdmr-compute/5b003f09d71d5e93/out/fdmr_compute-5b003f09d71d5e93)
+
+thread 'mesh::geometry::shoreline_tests::narrow_channel_preserves_moves_with_more_than_nine_reflections' (166214) panicked at crates/fdmr-compute/src/mesh/geometry.rs:429:9:
+truncated along-channel move: 23.500235165702534
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'mesh::geometry::shoreline_tests::partitioned_reflected_path_keeps_its_remaining_distance' (166215) panicked at crates/fdmr-compute/src/mesh/geometry.rs:488:13:
+dt 60: 10.496022955005419
+
+thread 'mesh::geometry::shoreline_tests::reflected_segment_keeps_endpoint_and_first_shore_contact' (166216) panicked at crates/fdmr-compute/src/mesh/geometry.rs:415:9:
+alongshore drift: 30.00005
+
+thread 'mesh::geometry::shoreline_tests::reflection_matches_closed_form_after_rotation_and_large_translation' (166217) panicked at crates/fdmr-compute/src/mesh/geometry.rs:455:17:
+angle 0, start 10,2, move 20,-6: 30.00005,4.000006666666667 vs (30.0, 4.0)
+
+thread 'mesh::geometry::shoreline_tests::shore_advection_has_no_alongshore_drift_from_timestep_refinement' (166218) panicked at crates/fdmr-compute/src/mesh/geometry.rs:523:9:
+[(60.0, 1.18705102824606), (30.0, 2.3738033790141344), (15.0, 4.746412337291986)]
+error: test failed, to rerun pass `-p fdmr-compute --lib`

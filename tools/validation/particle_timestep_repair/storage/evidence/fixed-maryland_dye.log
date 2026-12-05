@@ -1,0 +1,25 @@
+| Stream | Release | Shape RMSE, Elder | Shape RMSE, Deng | Spread over measured, Elder | Deng | Skew, measured | Elder | Deng |
+|---|---|---|---|---|---|---|---|---|
+| Monocacy River, subreach D | November 14, 1967, 286 cfs | 0.198 | 0.122 | 1.38 | 0.90 | 1.24 | 0.51 | 0.59 |
+| Monocacy River, subreach D | June 7, 1968, 720 cfs | 0.175 | 0.116 | 1.16 | 0.79 | 1.37 | 0.52 | 0.50 |
+| Monocacy River, subreach D | September 25, 1968, 108 cfs | 0.255 | 0.353 | 0.66 | 0.57 | 1.08 | 1.00 | 1.38 |
+| Conococheague Creek | May 6, 1969, 241 cfs | 0.193 | 0.153 | 1.24 | 0.77 | 1.83 | 0.69 | 0.56 |
+| Conococheague Creek | September 30, 1969, 91 cfs | 0.162 | 0.283 | 0.93 | 0.64 | 0.72 | 0.55 | 0.32 |
+| Conococheague Creek | April 30, 1970, 1040 cfs | 0.228 | 0.148 | 1.37 | 0.96 | 1.23 | 0.44 | 0.58 |
+| Antietam Creek | May 27, 1969, 41 cfs | 0.363 | 0.342 | 0.36 | 0.38 | 1.22 | 0.46 | 0.42 |
+| Antietam Creek | March 24, 1970, 180 cfs | 0.097 | 0.085 | 0.79 | 0.73 | 2.00 | 0.30 | 0.24 |
+| Antietam Creek | August 18, 1970, 85 cfs | 0.230 | 0.210 | 0.50 | 0.53 | 1.56 | 0.85 | 0.71 |
+
+Deng's law against Elder's, no storage: 7 releases better, 2 worse.
+
+| Stream | Held out | beta fitted on the other two | Relative shape RMSE, no storage | With the fitted beta |
+|---|---|---|---|---|
+| Monocacy River, subreach D | November 14, 1967, 286 cfs | 0.1 | 0.122 | 0.102 |
+| Monocacy River, subreach D | June 7, 1968, 720 cfs | 0.2 | 0.116 | 0.309 |
+| Monocacy River, subreach D | September 25, 1968, 108 cfs | 0.1 | 0.353 | 0.193 |
+| Conococheague Creek | May 6, 1969, 241 cfs | 0.1 | 0.153 | 0.133 |
+| Conococheague Creek | September 30, 1969, 91 cfs | 0.0 | 0.283 | 0.283 |
+| Conococheague Creek | April 30, 1970, 1040 cfs | 0.1 | 0.148 | 0.169 |
+| Antietam Creek | May 27, 1969, 41 cfs | 0.0 | 0.342 | 0.342 |
+| Antietam Creek | March 24, 1970, 180 cfs | 0.1 | 0.085 | 0.214 |
+| Antietam Creek | August 18, 1970, 85 cfs | 0.1 | 0.210 | 0.171 |

@@ -15,6 +15,10 @@ fn bytes(v: &Value) -> Vec<u8> { fs::read(name(v)).expect("field file") }
 
 fn main() {
     let args: Vec<_> = std::env::args().collect();
+    if args.get(1).map(String::as_str) == Some("--identity") {
+        println!("{}", json!({"internal_max_dt_s":fdmr_compute::MAX_DT,"source_manifest_sha256":option_env!("FDMR_RESEARCH_SOURCE_SHA256").unwrap_or("unrecorded"),"diagnostic_schema":2}));
+        return;
+    }
     let spec: Value = serde_json::from_slice(&fs::read(&args[1]).unwrap()).unwrap();
     let start = fl(&spec["start"]); let end = fl(&spec["end"]);
     let seed = spec["seed"].as_u64().unwrap();
@@ -121,10 +125,27 @@ fn main() {
         let net: Vec<_>=nets.iter().map(|n| {let b=n.borrow().balance();json!({"in_water":b.in_water,"released":b.released,"handed_on":b.handed_on,"to_sea":b.to_sea,"exported":b.exported,"diverted":b.diverted})}).collect();
         let mesh: Vec<_>=meshes.iter().map(|m| {
             let m=m.borrow(); let b=m.balance();
-            let mut xs: Vec<_>=m.parcel_states().iter().filter(|p| p.2==-1).map(|p| p.0).collect();
+            let states=m.parcel_states();
+            let mut xs: Vec<_>=states.iter().filter(|p| p.2==-1).map(|p| p.0).collect();
             xs.sort_by(f64::total_cmp);
             let xq:Vec<_>=if xs.is_empty(){vec![]}else{[0.0,0.1,0.5,0.9,1.0].iter().map(|q|xs[(q*(xs.len()-1) as f64) as usize]).collect()};
-            json!({"in_water":b.in_water,"inside_mouth":b.inside,"released":b.released,"handed_on":b.handed_on,"to_sea":b.to_sea,"x_quantiles":xq})
+            let mut row=json!({"in_water":b.in_water,"inside_mouth":b.inside,"released":b.released,"handed_on":b.handed_on,"to_sea":b.to_sea,"x_quantiles":xq});
+            // Opt-in research diagnostics: read-only access, no random draws.
+            // parcel_visits is explicitly in parcel_states order; tags survive
+            // transfers, unlike vector positions in a Region after compaction.
+            if spec["particle_diagnostics"] == true {
+                let wet:Vec<_>=states.iter().filter(|p|p.2 == -1).collect();
+                let mut ys:Vec<_>=wet.iter().map(|p|p.1).collect(); ys.sort_by(f64::total_cmp);
+                let yq:Vec<_>=if ys.is_empty(){vec![]}else{[0.0,0.1,0.5,0.9,1.0].iter().map(|q|ys[(q*(ys.len()-1) as f64) as usize]).collect()};
+                let center=if wet.is_empty(){vec![]}else{vec![wet.iter().map(|p|p.0).sum::<f64>()/wet.len() as f64,wet.iter().map(|p|p.1).sum::<f64>()/wet.len() as f64]};
+                let covariance=if wet.is_empty(){vec![]}else{vec![wet.iter().map(|p|(p.0-center[0]).powi(2)).sum::<f64>()/wet.len() as f64,wet.iter().map(|p|(p.0-center[0])*(p.1-center[1])).sum::<f64>()/wet.len() as f64,wet.iter().map(|p|(p.1-center[1]).powi(2)).sum::<f64>()/wet.len() as f64]};
+                let age=(t-start)/3600.0;
+                let save=arr(&spec["snapshot_hours"]).iter().any(|h|fl(h)==age);
+                let max_tag=spec["snapshot_max_tag"].as_u64().unwrap_or(128) as u32;
+                let tagged:Vec<_>=if save {states.iter().zip(m.parcel_visits()).filter(|(p,v)|p.2 == -1 && v.tag<=max_tag).map(|(p,v)|json!([v.tag,p.0,p.1])).collect()}else{Vec::new()};
+                row["diagnostics"]=json!({"wet_count":wet.len(),"y_quantiles":yq,"center_xy":center,"covariance_xy":covariance,"stored_mass":m.stored_mass(),"stored_water":m.storage_water(t),"tagged_xy":tagged,"snapshot":save,"snapshot_max_tag":max_tag});
+            }
+            row
         }).collect();
         let crossings=if track {json!({"sample_s":300,"ever_exited":first_exit.iter().filter(|v|v.is_finite()).count(),"ever_returned":returns.iter().filter(|v|**v>0).count(),"exit_crossings":exits.iter().sum::<u32>(),"return_crossings":returns.iter().sum::<u32>(),"ever_san_pablo":ever_areas.iter().filter(|a|**a&8!=0).count(),"ever_suisun_carquinez":ever_areas.iter().filter(|a|**a&16!=0).count(),"now_san_pablo":now_areas.iter().filter(|a|**a&8!=0).count(),"now_suisun_carquinez":now_areas.iter().filter(|a|**a&16!=0).count()})}else{Value::Null};
         let row=json!({"t":t,"hours":(t-start)/3600.0,"released":b.released,"in_water":b.in_water,"canal_in_water":b.canal_in_water,"canal_exported":b.canal_exported,"network_to_sea":b.to_sea,"mesh_to_sea":b.mesh_to_sea,"exported":b.exported,"diverted":b.diverted,"lost_at_join":b.lost_at_join,"unsupported_at_join":b.unsupported_at_join,"accounted":b.accounted(),"networks":net,"meshes":mesh,"golden_gate":crossings});

@@ -1,0 +1,64 @@
+{
+  "checks": [
+    {
+      "label": "before-five",
+      "command": [
+        "/home/fdmr/.cargo/bin/cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--release",
+        "--jobs",
+        "1",
+        "-p",
+        "fdmr-compute",
+        "--target-dir",
+        "/srv/fdmr-compute/research/particle-timestep-20261205j/shoreline-tests/target",
+        "shoreline_tests",
+        "--",
+        "--nocapture"
+      ],
+      "returncode": 101,
+      "expected_returncode": 101,
+      "elapsed_s": 6.923158908990445,
+      "log_sha256": "ef1436c5c43bbc6c1fb1b31f4486cb562ebfaa8cca3c67cd33186a163a23f21d"
+    },
+    {
+      "label": "format",
+      "command": [
+        "/home/fdmr/.cargo/bin/rustfmt",
+        "--edition",
+        "2021",
+        "/srv/fdmr-compute/research/particle-timestep-20261205j/shoreline-tests/source/crates/fdmr-compute/src/mesh/geometry.rs"
+      ],
+      "returncode": 0,
+      "expected_returncode": 0,
+      "elapsed_s": 0.015576992998830974,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "after-compute",
+      "command": [
+        "/home/fdmr/.cargo/bin/cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--release",
+        "--jobs",
+        "1",
+        "-p",
+        "fdmr-compute",
+        "--target-dir",
+        "/srv/fdmr-compute/research/particle-timestep-20261205j/shoreline-tests/target",
+        "--",
+        "--nocapture"
+      ],
+      "returncode": 101,
+      "expected_returncode": 0,
+      "elapsed_s": 5.522010191023583,
+      "log_sha256": "75750203e1ef3f96f99ab589b9ddc8a75b6254710b88995e209ba98c6b46aa71"
+    }
+  ],
+  "before_sha256": "ac489ecaaa3bc75d8aefa333d123ea9f6c3a342b9a940d3a9dd1ffaabd3a8c2b",
+  "after_sha256": "be43b6c069c1e2006ef775aaf6663d4b55e304d9872e3a4ef24bb2dd5be3efc0"
+}

@@ -1,0 +1,54 @@
+from pathlib import Path
+import hashlib
+import json
+import os
+import subprocess
+import tarfile
+import time
+
+root = Path('/srv/fdmr-compute/research/particle-timestep-20261205j/shoreline-tests')
+source = root / 'source'
+module = source / 'crates/fdmr-compute/src/mesh/mod.rs'
+module.write_bytes(module.read_bytes().replace(b't.centroid(i).0 > 500.0', b't.triangle_centre(i).0 > 500.0'))
+geometry = source / 'crates/fdmr-compute/src/mesh/geometry.rs'
+fixed = geometry.read_bytes()
+with tarfile.open('/tmp/shoreline-source-before-j.tar.gz') as archive:
+    original = archive.extractfile('crates/fdmr-compute/src/mesh/geometry.rs').read()
+separator = b'#[cfg(test)]\nmod shoreline_tests'
+original = original.replace(b'\r\n', b'\n')
+fixed = fixed.replace(b'\r\n', b'\n')
+before = original.split(separator)[0] + separator + fixed.split(separator, 1)[1]
+(root / 'geometry-before.rs').write_bytes(before)
+(root / 'geometry-after.rs').write_bytes(fixed)
+receipt = {'checks': [], 'before_sha256': hashlib.sha256(before).hexdigest(),
+           'after_sha256': hashlib.sha256(fixed).hexdigest()}
+
+def run(label, args, expected=0):
+    started = time.monotonic()
+    with (root / (label + '.log')).open('wb') as log:
+        result = subprocess.run(args, cwd=source, stdout=log, stderr=subprocess.STDOUT, timeout=300)
+    row = {'label': label, 'command': args, 'returncode': result.returncode,
+           'expected_returncode': expected, 'elapsed_s': time.monotonic() - started,
+           'log_sha256': hashlib.sha256((root / (label + '.log')).read_bytes()).hexdigest()}
+    receipt['checks'].append(row)
+    (root / 'execution.json').write_text(json.dumps(receipt, indent=2) + '\n')
+    print(json.dumps(row), flush=True)
+    if result.returncode != expected:
+        raise RuntimeError(label + ' failed unexpectedly')
+
+cargo = '/home/fdmr/.cargo/bin/cargo'
+target = str(root / 'target')
+try:
+    geometry.write_bytes(before)
+    run('before-five', [cargo, 'test', '--offline', '--locked', '--release', '--jobs', '1',
+        '-p', 'fdmr-compute', '--target-dir', target, 'shoreline_tests', '--', '--nocapture'], 101)
+finally:
+    geometry.write_bytes(fixed)
+run('format', ['/home/fdmr/.cargo/bin/rustfmt', '--edition', '2021', str(geometry)])
+run('after-compute', [cargo, 'test', '--offline', '--locked', '--release', '--jobs', '1',
+    '-p', 'fdmr-compute', '--target-dir', target, '--', '--nocapture'])
+run('clippy', [cargo, 'clippy', '--offline', '--locked', '--jobs', '1', '-p', 'fdmr-compute',
+    '--all-targets', '--target-dir', target, '--', '-D', 'warnings'])
+receipt['formatted_after_sha256'] = hashlib.sha256(geometry.read_bytes()).hexdigest()
+receipt['success'] = True
+(root / 'execution.json').write_text(json.dumps(receipt, indent=2) + '\n')

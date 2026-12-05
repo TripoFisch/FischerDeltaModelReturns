@@ -78,23 +78,25 @@ Spread and skew are medians over each release's three downstream sites. **7 rele
 - Thackston and Schnelle (1970) could not be read in the original.
 - It is listed as a candidate (`pool-riffle-storage`, `fdmr_plugins.registry`), with the diagnosis above as its test.
 
-### Storage per stream (#31, 29 Nov 2026; rerun with Deng's law)
+### Storage per stream (#31; refreshed 5 Dec 2026 with exact storage transitions)
 
 β fitted per stream on two releases, judged on the third:
 
 | Stream | Held out | β fitted on the other two | Relative shape RMSE, no storage | With the fitted β |
 |---|---|---|---|---|
-| Monocacy, subreach D | Nov 1967, 286 cfs | 0.1 | 0.122 | 0.114 |
+| Monocacy, subreach D | Nov 1967, 286 cfs | 0.1 | 0.122 | 0.102 |
 | | Jun 1968, 720 cfs | 0.2 | 0.116 | 0.309 |
-| | Sep 1968, 108 cfs | 0.0 | 0.353 | 0.353 |
-| Conococheague Creek | May 1969, 241 cfs | 0.1 | 0.153 | 0.131 |
+| | Sep 1968, 108 cfs | 0.1 | 0.353 | 0.193 |
+| Conococheague Creek | May 1969, 241 cfs | 0.1 | 0.153 | 0.133 |
 | | Sep 1969, 91 cfs | 0.0 | 0.283 | 0.283 |
-| | Apr 1970, 1040 cfs | 0.1 | 0.148 | 0.177 |
+| | Apr 1970, 1040 cfs | 0.1 | 0.148 | 0.169 |
 | Antietam Creek | May 1969, 41 cfs | 0.0 | 0.342 | 0.342 |
-| | Mar 1970, 180 cfs | 0.1 | 0.085 | 0.218 |
-| | Aug 1970, 85 cfs | 0.1 | 0.210 | 0.162 |
+| | Mar 1970, 180 cfs | 0.1 | 0.085 | 0.214 |
+| | Aug 1970, 85 cfs | 0.1 | 0.210 | 0.171 |
 
-One storage ratio per stream still does not carry over: held out, it helps three times, hurts three times and changes nothing three times. The storage that is wanted depends on the flow (above), not only on the stream.
+One storage ratio per stream still does not carry over: against no storage, held out, it helps four times, hurts three times and changes nothing twice. The storage that is wanted depends on the flow (above), not only on the stream.
+
+The 5 Dec transition-law repair gives four better, two worse and three unchanged shape scores when the previously fitted parameters are held fixed. Repeating the existing leave-one-release-out fitting gives five better, two worse and two unchanged scores against the old implementation. Most of that larger mean improvement comes from Monocacy case 9 selecting beta 0.1 instead of zero; it cannot be attributed to the numerical fix alone. Measurements, hydraulics and the fitting protocol are unchanged. These reused releases establish no new independent forecast skill. [Before/after evidence and limitations](../particle_timestep_repair/storage/README.md) preserve both comparisons and the original results.
 
 ### Before #145 (29 Nov 2026, Elder's lateral mixing)
 
