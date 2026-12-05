@@ -37,11 +37,16 @@ with `--bay`, the bay reach as published: its join edges (the bay's mesh cut
 reach's, node for node (fdmr_plugins.meshjoin). The output times are filled
 to every hour (roms.fields.between), carried past the forecast's end by a fit
 of tides and the wind (fdmr_plugins.fvcom.extend), then joined to the bay
-(specification 7.4's promises): the flow across each part of the line made
-the bay's, hour by hour (fdmr_plugins.fvcom.correct.match_crossings), and the
+(specification 7.4's promises): discharge across each configured section
+of the exactly shared edges is made the bay's at actual shared hours,
+using each side's own depth and level (match_bay_sections). Missing donor
+hours or a failed required physical join stop publication; there is no donor
+gap interpolation. The same
+barotropic increment preserves the views' shear but does not impose
+tangential continuity or reconcile level datums. Separately, the
 water's temperature and salinity made to meet the bay's along it
 (correct.seam). What the two models said there before is published as the
-overlap, with the checks against the offshore buoys, the radar and the
+overlap, with optional checks against the offshore buoys, the radar and the
 satellites' sea level.
 """
 
@@ -496,6 +501,115 @@ def bay_flows(p: dict, m: mesh.Mesh, seg: np.ndarray, bay_hours: dict[int, dict]
         h = bay_hours[int(t)]
         q[i] = np.bincount(bseg, weights=edge_flux(bay, en, h["u"], h["v"], h["level"]), minlength=parts)
     return ts, q
+
+
+def bay_edge_flows(p: dict, m: mesh.Mesh, bay_hours: dict[int, dict]) -> tuple[np.ndarray, np.ndarray]:
+    """Bay discharge out of each exactly shared edge, in receiver-edge order.
+
+    No nearest-edge assignment or aggregation is allowed: opposing local
+    transfers must not cancel merely because a larger segment balances.
+    Boundary orientation is the Bay's outward normal, independent of either
+    edge list's winding. Both sides retain their own levels and wet sections;
+    it is discharge, not necessarily equal speed, that must be continuous.
+    """
+    from fdmr_plugins import meshjoin
+    from fdmr_plugins.fvcom.flux import edge_flux, edge_normals
+
+    bay = Plane(p["x"], p["y"], p["triangles"], p["depth_m"])
+    donor = np.asarray(p["join"], dtype=int).reshape(-1, 2)
+    receiver = np.asarray(m.join, dtype=int).reshape(-1, 2)
+
+    def places(x, y, edges):
+        keys = [tuple(sorted(((float(x[a]), float(y[a])), (float(x[b]), float(y[b]))))) for a, b in edges]
+        if len(set(keys)) != len(keys):
+            raise ValueError("Bay/coast discharge join has duplicate edges")
+        return keys
+
+    source_keys = places(bay.x, bay.y, donor)
+    target_keys = places(m.x, m.y, receiver)
+    if not source_keys or set(source_keys) != set(target_keys):
+        raise ValueError("Bay/coast discharge requires exactly reciprocal shared edges")
+    meshjoin.validate_join(bay.x, bay.y, bay.tri, donor, m.x, m.y, m.tri)
+    meshjoin.validate_join(m.x, m.y, m.tri, receiver, bay.x, bay.y, bay.tri)
+    at = {key: i for i, key in enumerate(source_keys)}
+    source_order = [at[key] for key in target_keys]
+    en = edge_normals(bay, donor.tolist())
+    ts = np.array(sorted(bay_hours))
+    if not len(ts) or not np.isfinite(ts).all() or np.any(ts != np.floor(ts)):
+        raise ValueError("Bay/coast discharge requires finite integer donor times and water fields")
+    q = []
+    for t in ts:
+        h = bay_hours[int(t)]
+        if any(k not in h or np.asarray(h[k]).shape != bay.x.shape or not np.isfinite(h[k]).all()
+               for k in ("u", "v", "level")):
+            raise ValueError(f"Bay/coast donor water fields are incomplete at {t}")
+        q.append(edge_flux(bay, en, h["u"], h["v"], h["level"])[source_order])
+    return ts, np.asarray(q)
+
+
+def _shared_donor_support(p: dict, m: mesh.Mesh, data: dict, bay_hours: dict,
+                          ts: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray, dict]:
+    """Validate exact reciprocal geometry and actual fields at every output time."""
+    td, q = bay_edge_flows(p, m, bay_hours)
+    ts = np.asarray(ts)
+    if ts.ndim != 1 or not len(ts) or not np.isfinite(ts).all() or np.any(ts != np.floor(ts)) or np.any(np.diff(ts) <= 0):
+        raise ValueError("Bay/coast correction times must be finite increasing unique integer times")
+    if np.any(ts < td[0]) or np.any(ts > td[-1]):
+        raise ValueError("Bay/coast correction times exceed shared donor support")
+    if not np.isin(ts, td).all():
+        raise ValueError("Bay/coast correction requires an actual donor field at every requested time; no gap interpolation")
+    if set(data) != set(ts.tolist()):
+        raise ValueError("Bay/coast correction times must cover exactly the requested coastal fields")
+    support = {"hours": len(ts), "from": utc(int(ts[0])), "to": utc(int(ts[-1])),
+               "donor_hours": len(td), "interpolated_donor_hours": 0}
+    return ts, td, q, support
+
+
+def match_bay_sections(p: dict, m: mesh.Mesh, data: dict, bay_hours: dict,
+                       ts: np.ndarray, segment_m: float = 5000.0) -> dict:
+    """Production section-discharge correction with complete donor support.
+
+    Preserve the original grouping and aggregation arithmetic after verifying
+    exact reciprocal edges. Section totals balance; opposing edge transfers
+    may cancel within a section. Neither local volume continuity, tangential
+    velocity nor level/datum consistency is enforced by this correction.
+    """
+    from fdmr_plugins.fvcom.correct import match_crossings
+
+    if not np.isfinite(segment_m) or segment_m <= 0:
+        raise ValueError("Bay/coast section length must be finite and positive")
+    ts, _, _, support = _shared_donor_support(p, m, data, bay_hours, ts)
+    seg, centres = join_parts(m, segment_m)
+    td, q = bay_flows(p, m, seg, bay_hours)
+    result = match_crossings(Plane(m.x, m.y, m.tri, m.depth), m.join.tolist(), m.open.tolist(), centres,
+                             data, ts, td, q, seg=seg)
+    result.update(method="section-discharge-v1", support=support, segment_m=float(segment_m),
+                  donor_times=td, donor_section_discharge=q)
+    return result
+
+
+def match_bay_crossings(p: dict, m: mesh.Mesh, data: dict, bay_hours: dict, ts: np.ndarray) -> dict:
+    """Experimental edge-discharge correction; not selected by production main.
+
+    Uses the existing wet-depth potential solve and boundary-normal recovery,
+    including zero added shore flux under the production edge quadrature
+    and its balanced open-sea reaction. Its
+    barotropic correction is also added unchanged to every current view.
+    Exact edge matching alone does not enforce local volume continuity; the
+    December comparison worsened that residual and did not justify promotion.
+    """
+    from fdmr_plugins.fvcom.correct import match_crossings
+
+    ts, td, q, support = _shared_donor_support(p, m, data, bay_hours, ts)
+    e = np.asarray(m.join, dtype=int)
+    centres = np.c_[np.asarray(m.x)[e].mean(axis=1), np.asarray(m.y)[e].mean(axis=1)]
+    result = match_crossings(Plane(m.x, m.y, m.tri, m.depth), e.tolist(), m.open.tolist(), centres,
+                             data, ts, td, q, seg=np.arange(len(e)))
+    result["method"] = "shared-edge-discharge-v1"
+    result["donor_times"] = td
+    result["donor_edge_discharge"] = q
+    result["support"] = support
+    return result
 
 
 def join_nodes(p: dict, m: mesh.Mesh) -> tuple[np.ndarray, np.ndarray]:
@@ -995,7 +1109,12 @@ def main(argv: list[str] | None = None) -> int:
     problems: list[dict] = []
     extras: dict = {}
     p = partner(Path(args.bay).resolve(), cfg["reach"]) if args.bay else None
+    required_partner = cfg.get("join", {}).get("partner")
+    if required_partner and (args.publish or args.bay) and (p is None or p["id"] != required_partner):
+        raise ValueError(f"coastal join requires published partner {required_partner!r} with reciprocal edges")
     m = mesh.build(g, p)
+    if p is not None and not len(m.join):
+        raise ValueError("coastal join requires receiving shared edges")
     upper = cfg.get("upper_m")
     if upper:
         m.depth = np.minimum(m.depth, upper)
@@ -1040,16 +1159,14 @@ def main(argv: list[str] | None = None) -> int:
             problems.append({"step": "extension", "error": str(e)[:300]})
     if p is not None and len(m.join):
         try:
-            from fdmr_plugins.fvcom.correct import match_crossings, seam
-
             bay_hours = partner_fields(p)
             jc = cfg.get("join", {})
-            seg, cxy = join_parts(m, jc.get("segment_m", 5000.0))
-            extras["overlap"] = overlap(m, p, hours, bay_hours, now)
-            td, Q = bay_flows(p, m, seg, bay_hours)
-            tsj = np.array([t for t in sorted(hours) if td[0] <= t <= td[-1]])
-            mc = match_crossings(Plane(m.x, m.y, m.tri, m.depth), m.join.tolist(), m.open.tolist(), cxy,
-                                 {int(t): hours[int(t)] for t in tsj}, tsj, td, Q, seg=seg)
+            try:
+                extras["overlap"] = overlap(m, p, hours, bay_hours, now)
+            except Exception as e:
+                problems.append({"step": "join overlap check", "error": str(e)[:300]})
+            tsj = np.array(sorted(hours))
+            mc = match_bay_sections(p, m, hours, bay_hours, tsj, jc.get("segment_m", 5000.0))
             added = np.stack([np.hypot(mc["data"][int(t)]["u"] - hours[int(t)]["u"], mc["data"][int(t)]["v"] - hours[int(t)]["v"]) for t in tsj])
             hours.update(mc["data"])
             total = mc["compare"](mc["noaa"].sum(axis=1), mc["target"].sum(axis=1))
@@ -1059,7 +1176,12 @@ def main(argv: list[str] | None = None) -> int:
                 c = ren(mc["compare"](mc["noaa"][:, k], mc["target"][:, k]))
                 per.append({**c, "edges": int((mc["seg"] == s_).sum())})
             extras["join_correction"] = {
-                **ren(total), "crossings": per, "largest_miss": round(float(np.abs(mc["after"] - mc["target"]).max()), 2),
+                **ren(total), "method": mc["method"], "edge_count": len(m.join), "crossing_count": len(mc["active"]),
+                "segment_m": mc["segment_m"], "support": mc["support"],
+                "section": "each model's own depth plus water level; discharge matched by sections of exactly shared edges",
+                "limits": "section totals only; local edge transfers may cancel; no local volume, tangential or level-datum constraint",
+                "views": "same barotropic increment in every current view; source shear retained",
+                "crossings": per, "largest_miss": round(float(np.abs(mc["after"] - mc["target"]).max()), 6),
                 "largest_added_speed": round(mc["added_speed"], 3),
                 "added_speed_median": round(float(np.nanmedian(added)), 3), "added_speed_p95": round(float(np.nanpercentile(added, 95)), 3)}
             worst = np.unravel_index(int(np.nanargmax(added)), added.shape)[1]
@@ -1074,6 +1196,13 @@ def main(argv: list[str] | None = None) -> int:
                       f"bay {c['bay_tidal']} m3/s (correlation {c['tidal_correlation']})", flush=True)
             print(f"join correction: {len(mc['active'])} crossings matched hour by hour; before, net coast "
                   f"{total.get('noaa_net')} m3/s, bay {total.get('dsm2_net')}; largest current added {mc['added_speed']:.3f} m/s", flush=True)
+        except Exception as e:
+            # A declared physical join is required. Retain the previous
+            # publication rather than publishing an uncorrected coupled reach.
+            raise RuntimeError(f"required coastal join failed: {e}") from e
+        try:
+            from fdmr_plugins.fvcom.correct import seam
+
             mine, theirs = join_nodes(p, m)
             series = {}
             for fld in ("temperature", "salinity"):
@@ -1084,9 +1213,9 @@ def main(argv: list[str] | None = None) -> int:
             extras["quality_seam"] = {k: {"mean_step_before": round(float(np.nanmean([x for x in v["step_before"] if x is not None] or [np.nan])), 2),
                                           "mean_step_after": round(float(np.nanmean([x for x in v["step_after"] if x is not None] or [np.nan])), 2)}
                                       for k, v in sq.items()}
-        except Exception as e:  # unjoined, the coast keeps the model's own flow
-            print(f"join FAILED {e}", flush=True)
-            problems.append({"step": "join", "error": str(e)[:300]})
+        except Exception as e:
+            print(f"quality seam FAILED {e}", flush=True)
+            problems.append({"step": "quality seam", "error": str(e)[:300]})
     if args.store:
         try:
             extras["buoy_checks"] = buoy_checks(cfg, m, hours, now, args.store)

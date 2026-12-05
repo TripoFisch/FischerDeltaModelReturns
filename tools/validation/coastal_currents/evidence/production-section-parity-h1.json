@@ -1,0 +1,76 @@
+{
+  "passed": true,
+  "hours": 337,
+  "edge_count": 66,
+  "crossing_count": 6,
+  "method": "section-discharge-v1",
+  "segment_m": 15000.0,
+  "fields": {
+    "u": {
+      "shape": [
+        337,
+        1217
+      ],
+      "original_call_exact": true,
+      "scored_control_exact": true,
+      "maximum_difference": 0.0
+    },
+    "v": {
+      "shape": [
+        337,
+        1217
+      ],
+      "original_call_exact": true,
+      "scored_control_exact": true,
+      "maximum_difference": 0.0
+    },
+    "level": {
+      "shape": [
+        337,
+        1217
+      ],
+      "original_call_exact": true,
+      "scored_control_exact": true,
+      "maximum_difference": 0.0
+    },
+    "u_views": {
+      "shape": [
+        337,
+        2,
+        1217
+      ],
+      "original_call_exact": true,
+      "scored_control_exact": true,
+      "maximum_difference": 0.0
+    },
+    "v_views": {
+      "shape": [
+        337,
+        2,
+        1217
+      ],
+      "original_call_exact": true,
+      "scored_control_exact": true,
+      "maximum_difference": 0.0
+    }
+  },
+  "support": {
+    "hours": 337,
+    "from": "2026-11-21T00:00Z",
+    "to": "2026-12-05T00:00Z",
+    "donor_hours": 337,
+    "interpolated_donor_hours": 0
+  },
+  "maximum_section_residual_m3_s": 0.00637924051261507,
+  "sources": {
+    "/srv/fdmr-compute/research/coastal-currents-20261204h/integration-section-h1/source/production_section_parity.py": "f61f8edd15c94a2cc6280cd21e47471b83f923ed733dd40cffee061282631c96",
+    "/srv/fdmr-compute/research/coastal-currents-20261204h/integration-section-h1/source/python/fdmr_runner/coast.py": "96c90889d28e68367be2649d353d487337cc7a6b49c853193bf623983bcff1d5",
+    "/srv/fdmr-compute/research/coastal-currents-20261204h/integration-section-h1/source/regions/sf-bay-delta/coast.toml": "f1244c73427987e004644dc4188c569df31e46fa20b4e26e2f1484d22d5e4b39",
+    "/srv/fdmr-compute/research/coastal-currents-20261204h/results/fields-h2/series.npz": "300054746441f531f7da0dd9a91b52942b61a6e86055198c83be02df9004b86c",
+    "/srv/fdmr-compute/research/coastal-currents-20261204h/integration-section-h1/source/python/fdmr_plugins/fvcom/correct.py": "56b6d3ef5563778439c7314242add5f76846e477444f172c5a54b3fee46d19dd",
+    "/srv/fdmr-compute/research/coastal-currents-20261204h/integration-section-h1/source/python/tests/test_coastal_edge_currents.py": "9b307b72efd2134921eb2a314fe68bb2dc5ed9d6f50c85a5a2ff83425bc25d6b"
+  },
+  "elapsed_s": 2.5689172744750977,
+  "peak_rss_KiB": 574744,
+  "scope": "All 337 frozen hours and five fields exactly retain the original section control. Six section totals, not 66 individual edge fluxes, are constrained. No new physics skill, local volume closure, data refresh or deployment is claimed."
+}

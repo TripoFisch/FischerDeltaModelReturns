@@ -1,0 +1,41 @@
+{
+  "shape": [
+    328,
+    62,
+    68
+  ],
+  "u_different_values_or_masks": 0,
+  "v_different_values_or_masks": 0,
+  "primary_association_gate_passed": true,
+  "primary_finite_pairs": 327706,
+  "primary_with_hdop": 327706,
+  "primary_hdop_lt_1_25": 327706,
+  "primary_hdop_lt_10": 327706,
+  "variable_attributes": {
+    "water_u": {
+      "units": "m s-1",
+      "cell_methods": "depth: mean time: mean"
+    },
+    "water_v": {
+      "units": "m s-1",
+      "cell_methods": "depth: mean time: mean"
+    },
+    "DOPx": {
+      "comment": "The longitudinal dilution of precision (dopx) represents the contribution of radial geometry to uncertainty in the eastward velocity estimate (u)."
+    },
+    "DOPy": {
+      "comment": "The latitudinal dilution of precision (dopy) represents the contribution of radial geometry to uncertainty in the northward velocity estimate (v)."
+    },
+    "hdop": {
+      "comment": "The horizontal dilution of precision (hdop) is the vector length (magnitude) of the eastward (dopx) and northward (dopy) dilution of precision.  It represents the contribution of radial geometry to the overall uncertainty in the total velocity (u and v) estimate."
+    },
+    "number_of_sites": {
+      "units": "count",
+      "comment": "Number of radars contributing radials to the total solution"
+    },
+    "number_of_radials": {
+      "units": "count",
+      "comment": "Number of radials contributing to the total solution"
+    }
+  }
+}
