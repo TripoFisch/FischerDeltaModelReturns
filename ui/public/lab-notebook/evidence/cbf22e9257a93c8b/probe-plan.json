@@ -1,0 +1,22 @@
+{
+  "frozen_utc": "2026-12-05T03:17:33.572260+00:00",
+  "trigger": "User reports live Nov21 Chipps Island release with persistent upstream appearance; no field outcomes scored yet",
+  "publication": "20261205T0115Z",
+  "source_code": "e8b618921458",
+  "window": [
+    "2026-11-21T00:00:00Z",
+    "2026-12-05T00:00:00Z"
+  ],
+  "variants": [
+    "dsm2",
+    "ours"
+  ],
+  "controls": "Same published Bay geometry and common hourly Delta/Bay knots for each version; report incomplete own-version dates rather than extrapolate",
+  "measures": [
+    "per-crossing signed and gross Delta-to-Bay volume",
+    "Bay inward volume on published boundary midpoint quadrature",
+    "maximum crossing mismatch",
+    "positive/negative hourly signs"
+  ],
+  "interpretation": "Reused live historical fields and numerical consistency only. No independent observation or spill forecast skill. Delta positive-downstream transformed with published inside flag; Bay positive inward is minus outward normal flux."
+}

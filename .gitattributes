@@ -31,3 +31,10 @@ tools/validation/emmaton_transport/** -text whitespace=cr-at-eol
 tools/validation/emmaton_transport/source/*.f90 -text whitespace=cr-at-eol,-blank-at-eof
 tools/validation/martinez_filtering/audit_martinez.py -text whitespace=cr-at-eol,-blank-at-eof
 ui/public/lab-notebook/evidence/**/audit_martinez.py.txt -text whitespace=cr-at-eol,-blank-at-eof
+tools/validation/interface_budget/** -text whitespace=cr-at-eol
+tools/validation/sacramento_connected_storage/** -text whitespace=cr-at-eol
+tools/validation/salinity_operator/** -text whitespace=cr-at-eol
+tools/validation/tracer_flush/** -text whitespace=cr-at-eol
+# Exact archived regression source retains the executed trailing blank line.
+tools/validation/tracer_flush/evidence/routing-before-regression.rs.txt -text whitespace=cr-at-eol,-blank-at-eof
+ui/public/lab-notebook/evidence/**/routing-before-regression.rs.txt -text whitespace=cr-at-eol,-blank-at-eof

@@ -85,6 +85,7 @@ def points(entries: list[dict], g, qual_main: Path | None) -> tuple[list, list[d
     """Each gauge's place on the block's grid (`qual_driver.grid`): (name,
     channel index, distance m), the gauges placed, and why any was not."""
     from fdmr_plugins.dsm2 import qual_driver
+    from fdmr_plugins.transport.observation import station
 
     out, kept, missed = [], [], []
     for e in entries:
@@ -95,7 +96,8 @@ def points(entries: list[dict], g, qual_main: Path | None) -> tuple[list, list[d
                 continue
             c = g.channel_ids.index(e["channel"])
             d = g.lengths_ft[c] if str(e.get("distance", 0)).lower() == "length" else float(e.get("distance", 0))
-            out.append((name, c, min(float(d), float(g.lengths_ft[c])) * FT))
+            distance = float(d) if "operator" in e else min(float(d), float(g.lengths_ft[c]))
+            out.append((name, c, distance * FT))
         elif "output" in e and qual_main is not None:
             found = [s for s in qual_driver.stations_from(qual_main, g, [e["output"]]) if s[1] != "pool"]
             if not found:
@@ -105,6 +107,8 @@ def points(entries: list[dict], g, qual_main: Path | None) -> tuple[list, list[d
         else:
             missed.append(f"{name}: no place (channel and distance, or output)")
             continue
+        if "operator" in e:
+            out[-1] = station((*out[-1], e["operator"]), g.net)
         kept.append(e)
     return out, kept, missed
 

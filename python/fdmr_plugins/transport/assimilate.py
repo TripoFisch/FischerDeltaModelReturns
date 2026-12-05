@@ -67,6 +67,7 @@ import math
 import numpy as np
 
 from . import Network, Transport
+from .observation import sample, station
 
 LENGTH = 10_000.0  # m: the correlation length along the channels
 RATIO = 0.25  # a gauge's error variance over the model's: one gauge's correction is 0.8 of its innovation
@@ -236,7 +237,10 @@ class Assimilation:
                  cutoff: float = CUTOFF, gain: Gain | None = None, base: float = 0.0) -> None:
         if space not in SPACES:
             raise ValueError(f"no assimilation space {space!r}")
-        self.points = [(p[0], int(p[1]), float(p[2])) for p in points]
+        if any(p[1] == "pool" for p in points):
+            raise ValueError("assimilation gauges must have channel locations")
+        self.points = [station(p if len(p) != 3 else (p[0], int(p[1]), float(p[2])), net)
+                       for p in points]
         self.observed = np.asarray(observed, dtype=float)
         if self.observed.ndim != 2 or self.observed.shape[1] != len(self.points):
             raise ValueError("the readings need one column per gauge")
@@ -256,7 +260,7 @@ class Assimilation:
         if 0 <= r < len(self.need) and self.need[r]:
             seen = np.isfinite(self.observed[r])
             if seen.any():
-                self.model[r] = np.array([tr.at(c, x) if s else np.nan for (_, c, x), s in zip(self.points, seen)])
+                self.model[r] = np.array([sample(tr, p) if s else np.nan for p, s in zip(self.points, seen)])
         if r in self._at:
             self.analyse(r, tr)
 
@@ -266,7 +270,8 @@ class Assimilation:
         out = np.full(len(self.points), np.nan)
         info = []
         expected = max(1, int(np.isfinite(self.observed[max(0, r - self.window + 1): r + 1]).any(axis=1).sum()))
-        for j, (name, _, _) in enumerate(self.points):
+        for j, point in enumerate(self.points):
+            name = point[0]
             m = np.array([self.model[k][j] for k in rows])
             o = np.array([self.observed[k, j] for k in rows])
             both = np.isfinite(m) & np.isfinite(o)

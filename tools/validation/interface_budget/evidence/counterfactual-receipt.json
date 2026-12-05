@@ -1,0 +1,167 @@
+{
+  "plan": {
+    "frozen_utc": "2026-12-05T03:26:05.600932+00:00",
+    "source_sha256": "f09d07127444af10dc0f418f05d7ac4c30c93af13905a37be447d5350be2b0aa",
+    "question": "Does removing only the Bay current correction change the reported Chipps retention?",
+    "changed": "Only Bay core FDF u,v; raw remapped SFBOFS at exact published node mapping. Published level,geometry,diffusion,network,coast remain unchanged.",
+    "support": "Available raw knots Nov21 00Z throughDec4 21Z inclusive (333h duration). Unsupported final hours/day omitted; no extrapolation. Parent must use common support, e.g3/7days, or stop both controls at333h.",
+    "warning": "This deliberately inconsistent diagnostic breaks corrected Delta/Bay and Bay/coast flux matching; it is not a deployable correction or field-validation win.",
+    "control": "Parent uses same release,particlecount,seed,timestep,simulation duration for published and raw-u/v."
+  },
+  "changed": [
+    {
+      "file": "bay/2026-11-21.fdf",
+      "hours": 24,
+      "original_sha256": "07bf817497263921eda32681b5a38fd42b664d29d0213b6ed8a69a26b728c9d5",
+      "counterfactual_sha256": "83f3feab12198ebac6dcbc86b5ecdee6e36c04eb2b8419b6df49383c7b37a2ac",
+      "maximum_roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      }
+    },
+    {
+      "file": "bay/2026-11-22.fdf",
+      "hours": 24,
+      "original_sha256": "73cf6593ce5e876fd84c2d71b2ddf8a8c4a128b197f9d8d33042c0865de1274a",
+      "counterfactual_sha256": "c9a10c846bfb4dbcfa28ee68437817aa94beee9b45b50285f2abc153006c48a6",
+      "maximum_roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      }
+    },
+    {
+      "file": "bay/2026-11-23.fdf",
+      "hours": 24,
+      "original_sha256": "1d69ee80f974b6fa978cfc739a939694fc8b3d7755029618ecf56f59f7a553e0",
+      "counterfactual_sha256": "1597e87ff4639033399c24ca7ae95c9a4a12e3b27dfce637682b1c9b1baa18d7",
+      "maximum_roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      }
+    },
+    {
+      "file": "bay/2026-11-24.fdf",
+      "hours": 24,
+      "original_sha256": "32118ce168f06aea78da0911294032e329327c383b278c5a33d54eeb32d92436",
+      "counterfactual_sha256": "33c79630ddacc455369fa7b734333b17e878234288fae5057f20f2f2706ba61d",
+      "maximum_roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      }
+    },
+    {
+      "file": "bay/2026-11-25.fdf",
+      "hours": 24,
+      "original_sha256": "1f19f9d9637ae84632164ff1d21f283f1ffbc8d2cf54df4b16dc9ae5e127f936",
+      "counterfactual_sha256": "88a626f981e0b94f7ad8dc42e31621b4d3c89a2cc45e8fc6da6dec7c132b1b70",
+      "maximum_roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      }
+    },
+    {
+      "file": "bay/2026-11-26.fdf",
+      "hours": 24,
+      "original_sha256": "b3324354ea08e4317300623c51af33568536b120759751cf64a3f8a9f767934f",
+      "counterfactual_sha256": "3a2d93e730b95c4d88366b2987132feb797b7f451ea67e346b81f646d9f2f3df",
+      "maximum_roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      }
+    },
+    {
+      "file": "bay/2026-11-27.fdf",
+      "hours": 24,
+      "original_sha256": "16eda13b724b1d0cc8d79e931e1113feb44dbaa312de5277978fc256a4cfe5fd",
+      "counterfactual_sha256": "833898c26deac2ae62721e3887f2a00f5a0a15b448fa5906c457c5a879a14a5e",
+      "maximum_roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      }
+    },
+    {
+      "file": "bay/2026-11-28.fdf",
+      "hours": 24,
+      "original_sha256": "32e96d01d77811a05856f086da98a232fdcb88c85a3c984692b69b3195552e44",
+      "counterfactual_sha256": "e4809142415b288148f17ee6f8fc4c4cbdfb2082e33920312992b41a57b0c38e",
+      "maximum_roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      }
+    },
+    {
+      "file": "bay/2026-11-29.fdf",
+      "hours": 24,
+      "original_sha256": "db721703a5154363b84065af0ac913ca4af7d7a919bf8db1703717f6250b5f2f",
+      "counterfactual_sha256": "0a8bed296dcfac157dc3133ddd1a0f04cf201a9e1ff94a94c88475ce8719989d",
+      "maximum_roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      }
+    },
+    {
+      "file": "bay/2026-11-30.fdf",
+      "hours": 24,
+      "original_sha256": "2e537ebd3551bec0e7d8f0f514ce29ae640b0779db84054681c3ac4e90a9192b",
+      "counterfactual_sha256": "d5b52cde321f72ebb6079393d04543a563bb6b0137a407dda031d4e29eea7b67",
+      "maximum_roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      }
+    },
+    {
+      "file": "bay/2026-12-01.fdf",
+      "hours": 24,
+      "original_sha256": "815f887c1b9752e3c5fa27847404bc39dac8d05800e6ca1888ad53532a8b18bf",
+      "counterfactual_sha256": "02244675bd3c34479dfa1f5e80aaa0b3ed04b54df024042d84cf28408ea2aeb5",
+      "maximum_roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      }
+    },
+    {
+      "file": "bay/2026-12-02.fdf",
+      "hours": 24,
+      "original_sha256": "0f167a82613993806c0c26048f967565e4151ffd60f418f20909b4c2ffbcccde",
+      "counterfactual_sha256": "6b8dbe275a0e527cc034b4c1c1a5a2be0afc13c2f2809fb5203c54b81e847b00",
+      "maximum_roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      }
+    },
+    {
+      "file": "bay/2026-12-03.fdf",
+      "hours": 24,
+      "original_sha256": "1eb32ae9724a8f2496dff6656b60aad5914ac42730aa470595f7440717009aff",
+      "counterfactual_sha256": "49f08020c260b0424efac2c85e03cbee4173a27011c86115f6ff9d8f4acb9ff5",
+      "maximum_roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      }
+    },
+    {
+      "file": "bay/2026-12-04.fdf",
+      "hours": 22,
+      "original_sha256": "d37e52e530506c009a51426a1509ad9bc7f1f72a7dc77890883bca344408d299",
+      "counterfactual_sha256": "dd216ed07a69f6b59043e94bf5206a2c8cd74c82414dd1a6e87620b64d9d7836",
+      "maximum_roundtrip_error": {
+        "u": 0.0,
+        "v": 0.0,
+        "level": 0.0
+      }
+    }
+  ]
+}

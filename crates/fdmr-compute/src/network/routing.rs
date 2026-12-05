@@ -206,14 +206,17 @@ impl NetworkTracer {
                     if let Some((at, down, id)) = self.cut.get(c).copied().flatten() {
                         let s = at * len;
                         let past = |p: f64| if down { p >= s } else { p <= s };
-                        if !past(x) && past(nx) {
+                        let owned = if down { x <= s } else { x >= s };
+                        if owned && past(nx) {
                             // As at a junction, only the flow carries anything across:
                             // a crossing made by the random spreading step alone is
                             // turned back.
-                            if past(x + u * left) {
+                            let outward = if down { u > 0.0 } else { u < 0.0 };
+                            if outward && past(x + u * left) {
                                 return Place::Gone(Fate::Crossed(id));
                             }
-                            return Place::Channel(c, (2.0 * s - nx).clamp(0.0, len));
+                            let (lo, hi) = self.own_part(c);
+                            return Place::Channel(c, reflect_into(2.0 * s - nx, lo, hi));
                         }
                     }
                     if (0.0..=len).contains(&nx) {
@@ -226,7 +229,17 @@ impl NetworkTracer {
                     // their share of the flow (seen on real data, 25 Nov 2026).
                     if (0.0..=len).contains(&(x + u * left)) {
                         let back = if nx < 0.0 { -nx } else { 2.0 * len - nx };
-                        return Place::Channel(c, back.clamp(0.0, len));
+                        // A reflection at the physical end can overshoot an internal
+                        // cut, especially when this reach owns only a short segment.
+                        // Reflect again within that segment rather than placing the
+                        // parcel in the other reach's water without a handoff.
+                        let reflected = if self.cut.get(c).copied().flatten().is_some() {
+                            let (lo, hi) = self.own_part(c);
+                            reflect_into(back, lo, hi)
+                        } else {
+                            back.clamp(0.0, len)
+                        };
+                        return Place::Channel(c, reflected);
                     }
                     // Reached a junction: the time left is the share of the move beyond it.
                     let (node, over) = if nx < 0.0 {
@@ -261,6 +274,141 @@ impl NetworkTracer {
             .zip(&now.u_down)
             .map(|(a, b)| f64::midpoint(*a, *b) as f32)
             .collect()
+    }
+}
+
+/// Repeated reflection in the owned interval, including steps wider than it.
+/// A zero-width owned interval stays at its boundary; a subsequent outward
+/// advective move is still handed off by the cut check above.
+fn reflect_into(x: f64, lo: f64, hi: f64) -> f64 {
+    let width = hi - lo;
+    if width <= 0.0 {
+        return lo;
+    }
+    if (lo..=hi).contains(&x) {
+        return x;
+    }
+    let folded = (x - lo).rem_euclid(2.0 * width);
+    (lo + if folded <= width {
+        folded
+    } else {
+        2.0 * width - folded
+    })
+    .clamp(lo, hi)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn cut_channel(at: f64, down: bool) -> (NetworkTracer, Now) {
+        let topo = Topology {
+            up: vec![0],
+            down: vec![1],
+            length: vec![1000.0],
+            nodes: 2,
+            sea: vec![],
+            pools: 0,
+            link_pool: vec![],
+            link_node: vec![],
+        };
+        let mut tracer = NetworkTracer::new(topo, 0.0, 7, 0.0);
+        tracer.set_cuts(&[(0, at, down)]);
+        let now = Now {
+            u_up: vec![0.0],
+            u_down: vec![0.0],
+            q_up: vec![0.0],
+            q_down: vec![0.0],
+            volume: vec![1000.0],
+            export: vec![0.0; 2],
+            withdrawal: vec![0.0; 2],
+            pool_volume: vec![],
+            link_flow: vec![],
+            inflow: vec![0.0; 2],
+            back: false,
+        };
+        (tracer, now)
+    }
+
+    #[test]
+    fn dispersion_reflections_never_bypass_an_internal_cut() {
+        // Both short owned pieces and both orientations, including a narrow
+        // internal cut. Diffusion alone must never enter unowned water.
+        for (at, down) in [
+            (0.0045, true),
+            (0.9211, false),
+            (0.9211, true),
+            (0.0045, false),
+        ] {
+            let (mut tracer, now) = cut_channel(at, down);
+            let (lo, hi) = tracer.own_part(0);
+            let mut place = Place::Channel(0, f64::midpoint(lo, hi));
+            for _ in 0..10_000 {
+                place = tracer.advance(place, 60.0, &now, 100.0);
+                assert!(
+                    matches!(place, Place::Channel(0, x) if x >= lo && x <= hi),
+                    "{at} {down}: {place:?}"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn advective_cut_handoffs_work_from_inside_and_at_the_cut() {
+        for down in [false, true] {
+            let (mut tracer, mut now) = cut_channel(0.5, down);
+            let velocity = if down { 1.0 } else { -1.0 };
+            now.u_up[0] = velocity;
+            now.u_down[0] = velocity;
+            for x in [500.0 - velocity, 500.0] {
+                assert_eq!(
+                    tracer.advance(Place::Channel(0, x), 2.0, &now, 0.0),
+                    Place::Gone(Fate::Crossed(0))
+                );
+            }
+            now.u_up[0] = 0.0;
+            now.u_down[0] = 0.0;
+            assert_eq!(
+                tracer.advance(Place::Channel(0, 500.0), 2.0, &now, 0.0),
+                Place::Channel(0, 500.0)
+            );
+        }
+    }
+
+    #[test]
+    fn mixed_drift_and_dispersion_preserve_advective_handoffs() {
+        for down in [false, true] {
+            let (mut tracer, mut now) = cut_channel(if down { 0.1 } else { 0.9 }, down);
+            let (lo, hi) = tracer.own_part(0);
+            let x = f64::midpoint(lo, hi);
+            let velocity = if down { 1.0 } else { -1.0 };
+            now.u_up[0] = velocity;
+            now.u_down[0] = velocity;
+            let mut handed = 0;
+            let mut retained = 0;
+            for seed in 0..100 {
+                tracer.rng = Rng::new(seed);
+                let mut probe = tracer.rng.clone();
+                let proposed = parcel::step_along_channel(x, velocity, 100.0, 60.0, &mut probe);
+                let crosses = if down { proposed >= hi } else { proposed <= lo };
+                let result = tracer.advance(Place::Channel(0, x), 60.0, &now, 100.0);
+                if crosses {
+                    assert_eq!(result, Place::Gone(Fate::Crossed(0)));
+                    handed += 1;
+                } else {
+                    assert!(matches!(result, Place::Channel(0, p) if p >= lo && p <= hi));
+                    retained += 1;
+                }
+            }
+            assert!(handed > 0 && retained > 0);
+        }
+    }
+
+    #[test]
+    fn reflection_handles_multiple_widths_without_sticking_at_the_cut() {
+        assert_eq!(reflect_into(-17.0, 0.0, 4.0), 1.0);
+        assert_eq!(reflect_into(23.0, 10.0, 14.0), 13.0);
+        assert_eq!(reflect_into(42.0, 4.0, 4.0), 4.0);
     }
 }
 

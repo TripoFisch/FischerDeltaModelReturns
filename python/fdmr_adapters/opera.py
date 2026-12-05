@@ -4,31 +4,36 @@ sees through cloud, every few days. A global adapter. Finding passes is open
 (NASA's CMR); downloading needs the Earthdata login token
 (~/.config/fdmr/earthdata-token).
 
-Of each pass only its water classification (layer B01_WTR: 0 not water,
-1 open water, 2 partial surface water; 252 and above snow, cloud, ocean mask
-or no data) over the boxes asked for is kept, a tile per pass in a tile cache
-(fdmr_store.tiles): `water` (1 where open or partial water, 0 not, 255 where
-nothing could be seen), the tile's UTM origin, pixel size and zone, the crop's
+Of each pass its original classification (layer B01_WTR: 0 not water,
+1 open water, 3 inundated vegetation; 250 HAND mask, 251 layover/shadow,
+255 no data) over the boxes asked for is kept, a tile per pass in a tile cache
+(fdmr_store.tiles): raw `wtr` and `water` (1 for classes 1 or 3, 0 for class 0,
+255 for masked or unrecognized classes), the tile's UTM origin, pixel size and zone, the crop's
 offset (`row0`, `col0`), the MGRS `tile` and the pass time `t`. When a pass was processed more than once, only the
-latest processing is used.
+latest processing is used. Cache version 2 preserves the source URL, product,
+processing identifier and original GeoTIFF SHA-256. Older binary-only tiles
+cannot recover class 3: readers exclude them and fetch replaces them only after
+a successful download. A failed refresh therefore cannot revive old classifications.
+Class 0 can include land-cover masking; it is not proof of dry ground.
 
 References: ref:opera_dswx_s1 (references.toml).
 """
 
 from __future__ import annotations
 
+import hashlib
 from pathlib import Path
 
 import numpy as np
-
 from fdmr_geo import utm
 from fdmr_store.tiles import TileCache
 
-from .ecostress import TOKEN_FILE, _download, read_tif
 from . import cmr, http
+from .ecostress import TOKEN_FILE, _download, read_tif
 from .units import iso_utc
 
 S1 = "OPERA_L3_DSWX-S1_V1"
+CLASSIFICATION_VERSION = 2
 NOT_SEEN = 255
 PER_RUN = 24  # tiles downloaded per fetch at most, newest first
 
@@ -68,8 +73,28 @@ def classify(wtr: np.ndarray) -> np.ndarray:
     """OPERA's classes to 1 water, 0 not, NOT_SEEN where it could not see."""
     out = np.full(wtr.shape, NOT_SEEN, np.uint8)
     out[wtr == 0] = 0
-    out[(wtr == 1) | (wtr == 2)] = 1
+    out[(wtr == 1) | (wtr == 3)] = 1
     return out
+
+
+def current_tile(tile: dict) -> bool:
+    """Whether a cached tile has recoverable S1 classes and versioned provenance.
+
+    Never infer raw classes from a legacy binary mask. This guard is shared by
+    readers and fetch, so a stale summary cannot outlive a failed migration.
+    """
+    try:
+        wtr = np.asarray(tile["wtr"])
+        return (int(tile["classification_version"]) == CLASSIFICATION_VERSION
+                and str(tile["product"]) == S1
+                and bool(str(tile["source_url"]))
+                and len(str(tile["source_sha256"])) == 64
+                and bool(str(tile["processed"]))
+                and wtr.dtype == np.uint8
+                and wtr.ndim == 2
+                and np.array_equal(tile["water"], classify(wtr)))
+    except (KeyError, ValueError, TypeError):
+        return False
 
 
 class OperaAdapter:
@@ -84,11 +109,13 @@ class OperaAdapter:
         """Keep the water over the box from the passes in any of `windows`
         ((start, end) pairs) not yet kept, newest first, at most `per_run`;
         drop kept passes outside every window. Returns how many tiles were kept."""
-        inside = lambda t: any(a <= t <= b for a, b in windows)  # noqa: E731
+        if short_name != S1:
+            raise ValueError("This adapter classifies only OPERA DSWx-S1 WTR, not HLS or CONF")
+        inside = lambda t: any(a <= t <= b for a, b in windows)
         for old in self.tiles.ids():
             try:
                 t_old = self.tiles.time(old)
-            except Exception:
+            except (OSError, ValueError, KeyError, TypeError):
                 t_old = -1
             if not inside(t_old):
                 self.tiles.drop(old)
@@ -96,9 +123,21 @@ class OperaAdapter:
         todo = sorted({g["id"]: g for g in todo}.values(), key=lambda g: -g["t"])
         kept = 0
         errors: list[str] = []
-        for g in [g for g in todo if not self.tiles.has(g["id"])][:per_run]:
+        def needs_fetch(g):
+            if not self.tiles.has(g["id"]):
+                return True
             try:
-                wtr, where = read_tif(self.download(g["url"], self.token))
+                old = self.tiles.get(g["id"])
+            except (OSError, ValueError, KeyError):
+                return True
+            return not current_tile(old) or str(old["processed"]) != g["processed"]
+
+        for g in [g for g in todo if needs_fetch(g)][:per_run]:
+            try:
+                raw = self.download(g["url"], self.token)
+                wtr, where = read_tif(raw)
+                if wtr.dtype != np.uint8 or wtr.ndim != 2:
+                    raise ValueError("Expected the UInt8 two-dimensional S1 WTR layer")
             except Exception as e:  # noqa: BLE001  one tile's failure does not stop the rest; named, tried again next run (#91)
                 errors.append(f"{g['id']}: {e}")
                 continue
@@ -106,7 +145,12 @@ class OperaAdapter:
             if rc is None:
                 continue
             r0, r1, c0, c1 = rc
-            self.tiles.put(g["id"], water=classify(wtr[r0:r1, c0:c1]), t=g["t"], tile=g["tile"], row0=r0, col0=c0, **where)
+            crop = wtr[r0:r1, c0:c1]
+            self.tiles.put(g["id"], wtr=crop, water=classify(crop),
+                           classification_version=CLASSIFICATION_VERSION, product=S1,
+                           source_url=g["url"], source_sha256=hashlib.sha256(raw).hexdigest(),
+                           processed=g["processed"], granule_id=g["id"],
+                           t=g["t"], tile=g["tile"], row0=r0, col0=c0, **where)
             kept += 1
         if errors:
             raise http.PartialFetch(kept, errors)

@@ -1,0 +1,29 @@
+TimeoutStartUSec=15min
+ExecMainStatus=0
+MemoryPeak=25526272
+CPUUsageNSec=146081000
+CPUQuotaPerSecUSec=1s
+MemoryMax=1610612736
+MemorySwapMax=0
+User=fdmr
+Id=fdmr-sutter-satellite-f1.service
+ActiveState=active
+SubState=exited
+
+TimeoutStartUSec=15min
+ExecMainStatus=0
+MemoryPeak=80498688
+CPUUsageNSec=5277487000
+CPUQuotaPerSecUSec=1s
+MemoryMax=1610612736
+MemorySwapMax=0
+User=fdmr
+Id=fdmr-sutter-satellite-f2.service
+ActiveState=active
+SubState=exited
+Dec 05 03:22:47 fdmr-runner systemd[1]: Starting fdmr-sutter-satellite-f1.service - [systemd-run] /home/fdmr/venv/bin/python /srv/fdmr-data/scratch/connected-storage-hour-opera/tools/validation/sacramento_connected_storage/satellite_probe.py --cache /srv/fdmr-data/scratch/connected-storage-hour-opera/cache --output /srv/fdmr-data/scratch/connected-storage-hour-opera/retrieval...
+Dec 05 03:22:47 fdmr-runner python[232816]: {"count": 76, "downloaded": 0}
+Dec 05 03:22:47 fdmr-runner systemd[1]: Finished fdmr-sutter-satellite-f1.service - [systemd-run] /home/fdmr/venv/bin/python /srv/fdmr-data/scratch/connected-storage-hour-opera/tools/validation/sacramento_connected_storage/satellite_probe.py --cache /srv/fdmr-data/scratch/connected-storage-hour-opera/cache --output /srv/fdmr-data/scratch/connected-storage-hour-opera/retrieval.
+Dec 05 03:24:36 fdmr-runner systemd[1]: Starting fdmr-sutter-satellite-f2.service - [systemd-run] /home/fdmr/venv/bin/python /srv/fdmr-data/scratch/connected-storage-hour-opera-v2/tools/validation/sacramento_connected_storage/satellite_probe.py --cache /srv/fdmr-data/scratch/connected-storage-hour-opera-v2/cache --output /srv/fdmr-data/scratch/connected-storage-hour-opera-v2/retrieval --resource-amendment /srv/fdmr-data/scratch/connected-storage-hour-opera-v2/tools/validation/sacramento_connected_storage/satellite-resource-amendment.json...
+Dec 05 03:26:49 fdmr-runner python[232842]: {"catalogue": 76, "tiles": 76, "complete": true}
+Dec 05 03:26:49 fdmr-runner systemd[1]: Finished fdmr-sutter-satellite-f2.service - [systemd-run] /home/fdmr/venv/bin/python /srv/fdmr-data/scratch/connected-storage-hour-opera-v2/tools/validation/sacramento_connected_storage/satellite_probe.py --cache /srv/fdmr-data/scratch/connected-storage-hour-opera-v2/cache --output /srv/fdmr-data/scratch/connected-storage-hour-opera-v2/retrieval --resource-amendment /srv/fdmr-data/scratch/connected-storage-hour-opera-v2/tools/validation/sacramento_connected_storage/satellite-resource-amendment.json.

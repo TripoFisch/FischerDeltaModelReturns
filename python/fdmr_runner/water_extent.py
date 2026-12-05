@@ -26,7 +26,7 @@ import json
 from pathlib import Path
 
 import numpy as np
-from fdmr_adapters.opera import NOT_SEEN
+from fdmr_adapters.opera import CLASSIFICATION_VERSION, NOT_SEEN, current_tile
 from fdmr_geo import lonlat_from_utm, utm
 from fdmr_store.tiles import TileCache
 
@@ -72,7 +72,7 @@ def mosaics(tiles: list[dict], box, zone: int, dx: float) -> list[tuple[int, np.
                 continue
             tx0 = tl["x0"] + tl["col0"] * dx
             ty0 = tl["y0"] - tl["row0"] * dx
-            dc, dr = int(round((tx0 - x0) / dx)), int(round((y0 - ty0) / dx))
+            dc, dr = round((tx0 - x0) / dx), round((y0 - ty0) / dx)
             w = tl["water"]
             r0, c0 = max(0, dr), max(0, dc)
             r1, c1 = min(rows, dr + w.shape[0]), min(cols, dc + w.shape[1])
@@ -159,7 +159,7 @@ def summary(cfg: dict, cache: Path, now: int) -> dict | None:
     # one window to another: kept beside the tiles until then (#35).
     tc = TileCache(cache)
     ids = tc.ids()
-    key = hashlib.sha256(json.dumps([we, tc.fingerprint(), [role(tc.time(i)) for i in ids]], sort_keys=True).encode()).hexdigest()
+    key = hashlib.sha256(json.dumps([CLASSIFICATION_VERSION, we, tc.fingerprint(), [role(tc.time(i)) for i in ids]], sort_keys=True).encode()).hexdigest()
     kept = cache / "summary.json"
     if kept.exists():
         try:
@@ -169,7 +169,11 @@ def summary(cfg: dict, cache: Path, now: int) -> dict | None:
         except ValueError:
             pass
     tiles, baseline = [], []
-    for _, z in tc.items():
+    excluded_stale = 0
+    for _, z in tc.items():  # noqa: PERF102 TileCache is not a dict
+        if not current_tile(z):
+            excluded_stale += 1
+            continue
         tl = {"t": int(z["t"]), "water": z["water"], "row0": int(z["row0"]), "col0": int(z["col0"]),
               "x0": float(z["x0"]), "y0": float(z["y0"]), "dx": float(z["dx"]), "zone": int(z["zone"])}
         r = role(tl["t"])
@@ -178,7 +182,9 @@ def summary(cfg: dict, cache: Path, now: int) -> dict | None:
     areas = [r for r in (area_record(tiles, a, we, baseline) for a in we.get("areas", [])) if r]
     out = {"source": "NASA JPL OPERA DSWx-S1 (Sentinel-1 radar, 30 m), PO.DAAC", "new_below": we["new_below"],
            "min_prior": we["min_prior"], "min_patch_km2": we["min_patch_km2"],
-           "baseline_years": we["baseline_years"], "baseline_window_days": we["baseline_window_days"], "areas": areas} if areas else None
+           "baseline_years": we["baseline_years"], "baseline_window_days": we["baseline_window_days"],
+           "classification_version": CLASSIFICATION_VERSION, "excluded_stale_tiles": excluded_stale,
+           "areas": areas} if areas else None
     tmp = kept.with_name(kept.name + ".tmp")
     tmp.write_text(json.dumps({"key": key, "summary": out}), encoding="utf-8")
     tmp.replace(kept)

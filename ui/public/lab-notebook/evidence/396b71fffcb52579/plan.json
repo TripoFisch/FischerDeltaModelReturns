@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "classification": "Frozen diagnostic, reused historical windows; not independent forecast validation",
+  "baseline_commit": "36d350b",
+  "windows": [
+    {"name": "storm_nov26", "start": "2026-11-26T00:00:00Z", "end": "2026-11-28T00:00:00Z"},
+    {"name": "recent_dec02", "start": "2026-12-02T00:00:00Z", "end": "2026-12-04T00:00:00Z"}
+  ],
+  "selection": "Fixed complete past 48-hour windows before any new numerical scores: one previously diagnosed storm window and one recent complete window. Retain missing-field gates; do not select substitute dates by errors.",
+  "sources": "Read-only snapshots of existing CT705 Bay/coast source caches, archived publication geometry/fields, current paired Delta issue and HF radar cache. Exact paths, bytes and hashes frozen before scoring. Current cache reconstruction is not automatically the originally issued field; check decoded-publication parity and label any failure.",
+  "branches": ["raw_remapped", "current_corrected", "current_corrected_plus_constituent_seam", "archived_publication"],
+  "inventory": "Integrate piecewise-linear water depth and scalar times depth exactly over clipped wet triangles. Report whole represented mesh and North Bay diagnostic bin. Surface-only or 100m-capped coastal volume is the represented layer, not whole ocean storage.",
+  "flux": "Production outward-positive midpoint edge discharge, paired with local edge-mean scalar as a diagnostic. Report signed net, gross outward and gross inward separately. Temporal quadrature assumes linearly interpolated flux, splits sign reversals, and never bridges a missing hourly interval. Scalar flux is a support proxy, not a solved ambient transport flux.",
+  "constituents": {"salinity": "PSU*m3 inventory and PSU*m3/s flux proxy, not kg salt", "temperature": "degreeC*m3 inventory and degreeC*m3/s flux proxy, not heat energy", "EC": "If present, uS/cm*m3 proxy, not salt mass"},
+  "seam_increment": "At fixed water and velocity isolate before/after concentration blending inventory and flux increments. No counterpart subtraction or density feedback is inferred. Bay station-plus-seam combined publication changes remain combined unless original pre-seam arrays can be reproduced.",
+  "radar": {
+    "dataset": "ucsdHfrW2",
+    "near_m": 2000,
+    "minimum_valid_fraction": 0.5,
+    "minimum_pairs": 24,
+    "operators": ["raw_remapped_surface_2m", "corrected_surface_2m"],
+    "secondary_operators": ["native_top_level", "carried_depth_mean"],
+    "common_support": "One finite mask across compared surface branches; identical time, cell and depth support. Top-level and depth-mean panels are representation diagnostics, not equivalent-depth correction wins.",
+    "regions": [
+      {"name": "Point Reyes to Bodega", "box": [38.0, 38.3, -123.4, -122.8]},
+      {"name": "join water", "box": [37.55, 38.0, -123.1, -122.85]},
+      {"name": "Half Moon Bay to Pescadero", "box": [37.2, 37.55, -122.9, -122.3]},
+      {"name": "shelf break", "box": [37.2, 38.3, -123.7, -123.2]}
+    ],
+    "scores": ["vector_rmse", "component_bias", "complex_correlation_and_veering", "speed_mae", "direction_mae_for_observed_speed_at_least_0.1m/s", "support_counts"],
+    "independence": "WCOFS assimilates radar; historical comparison is not an independent source-model holdout and not an as-issued forecast. Retain every geographic harm."
+  },
+  "profiles": "Only score before/after profiles if both actual stages and matching observed profiles exist. Otherwise retain prior raw cruise evidence and report missing-stage support; do not reconstruct historical correction from invented observations.",
+  "gates": {"complete_window_knots": 49, "max_gap_seconds": 3600, "mesh_finite_nonnegative_depth_after_clipping": true, "same_support_and_source_hashes": true, "no_production_mutations": true},
+  "resources": {"slice": "fdmr-research-hour.slice", "maximum_cpus": 8, "maximum_memory_gib": 32, "blas_threads": 1, "initial_job_cpus": 1, "initial_job_memory_gib": 8, "swap_max": 0},
+  "decision": "Measure whether correct water discharge leaves constituent inventory/flux discontinuities; separate numerical closure from current-field agreement. No score-selected coefficient or production change; propose next physical interface experiment based on retained harms and gaps."
+}

@@ -123,7 +123,7 @@ def build(refs: dict[str, dict], cited: dict[str, list[dict]]) -> tuple[str, str
         md.append("Used in:")
         md.append("")
         for c in cited.get(k, []):
-            md.append(f"- `{c['file']}:{c['line']}`: {c['text']}")
+            md.append(f"- `{c['file']}:{c['line']}`: {c['text']}".rstrip())
         md.append("")
     return js, "\n".join(md)
 

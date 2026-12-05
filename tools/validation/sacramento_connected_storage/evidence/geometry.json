@@ -1,0 +1,82 @@
+{
+  "area_m2_epsg3310": 77468510.39380442,
+  "area_m2_wgs84_geodesic": 77468511.9393673,
+  "reported_attribute_area_m2": 77468499.34850025,
+  "geographic_bounds_lon_lat": [
+    -121.84316681333193,
+    38.75835183039967,
+    -121.61123457742234,
+    39.151372771061084
+  ],
+  "station_coordinates_lon_lat": {
+    "SB1": [
+      -121.63533,
+      38.93232
+    ],
+    "SB2": [
+      -121.72718,
+      39.025681
+    ],
+    "SB3": [
+      -121.779778,
+      39.120064
+    ]
+  },
+  "nearest_station_partition_area_m2": {
+    "SB1": 47592452.50496116,
+    "SB2": 15725033.7692447,
+    "SB3": 14151024.119598625
+  },
+  "station_distance_to_mapped_footprint_m": {
+    "SB1": 0.0,
+    "SB2": 0.0,
+    "SB3": 0.0
+  },
+  "source_polygon_ids": [
+    3,
+    5,
+    6
+  ],
+  "overlap_area_m2": 1.6519047021865845,
+  "partition_area_error_m2": 7.450580596923828e-08,
+  "source_manifest": [
+    {
+      "name": "metadata",
+      "url": "https://utility.arcgis.com/usrsvcs/servers/5d56a0c6d8414b29a4769c0c4fbe8536/rest/services/InlandWaters/i12_Flood_Bypasses_2014/MapServer/0?f=pjson",
+      "retrieved_utc": "2026-12-05T03:08:57.696331+00:00",
+      "content_type": "text/plain;charset=utf-8",
+      "path": "metadata.json",
+      "sha256": "4314607d8a6539fa70419f09e45df58503bee9d1cdbeac55f510982c5a78f218",
+      "bytes": 5983
+    },
+    {
+      "name": "sutter_polygons",
+      "url": "https://utility.arcgis.com/usrsvcs/servers/5d56a0c6d8414b29a4769c0c4fbe8536/rest/services/InlandWaters/i12_Flood_Bypasses_2014/MapServer/0/query?where=Feature_Name%3D%27Sutter+Bypass%27&outFields=%2A&outSR=4326&returnGeometry=true&f=geojson",
+      "retrieved_utc": "2026-12-05T03:08:57.696767+00:00",
+      "content_type": "application/geo+json; charset=UTF-8",
+      "path": "sutter_polygons.json",
+      "sha256": "167c55030219ef4a00acb853f8ae7137ebd8f70acc042c8102c6a5a3965f655d",
+      "bytes": 118657
+    },
+    {
+      "name": "item",
+      "url": "https://www.arcgis.com/sharing/rest/content/items/5d56a0c6d8414b29a4769c0c4fbe8536?f=json",
+      "retrieved_utc": "2026-12-05T03:08:57.697075+00:00",
+      "content_type": "application/json;charset=utf-8",
+      "path": "item.json",
+      "sha256": "d33c85c235df39ab100eaaee0e04d5060d2bc39e502573824aaf0b9c707e4805",
+      "bytes": 5964
+    },
+    {
+      "name": "catalog",
+      "url": "https://catalog.data.gov/dataset/i12-flood-bypasses-2014",
+      "retrieved_utc": "2026-12-05T03:08:57.697308+00:00",
+      "content_type": "text/html; charset=utf-8",
+      "path": "catalog.html",
+      "sha256": "1da80de3e9a2b3e014e8a51fa5751b85054d41801754fa9b297d61804defa249",
+      "bytes": 164539
+    }
+  ],
+  "coordinate_source_sha256": "180df8133c3303faa1f064114a89efcbc62394bfad51d067ea0fbec2ec21bd9d",
+  "meaning": "Historical potential footprint and fixed geographic interpolation regions. Neither area nor partition is an observed connected wet-storage volume."
+}

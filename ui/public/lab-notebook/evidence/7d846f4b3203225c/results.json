@@ -1,0 +1,2951 @@
+{
+  "schema": 1,
+  "plan": {
+    "schema": 1,
+    "classification": "Post-result connected-storage capacity and stage-consistency diagnosis; prior residuals and point-stage totals are already known, not independent validation",
+    "hypothesis": "Mapped bypass footprint and independent temporal stage changes can constrain conditional storage capacity, but a single monitored stage must not be mistaken for a coherent connected water surface or observed wetted area.",
+    "windows": [
+      "pre_origin_72h",
+      "release_pulse",
+      "later_storm",
+      "november_full",
+      "november_transfer"
+    ],
+    "stations": [
+      "SB1",
+      "SB2",
+      "SB3"
+    ],
+    "footprint": {
+      "dataset": "DWR i12 Flood Bypasses 2014",
+      "item": "5d56a0c6d8414b29a4769c0c4fbe8536",
+      "feature_name": "Sutter Bypass",
+      "expected_features": 3,
+      "metadata_limit": "Historical representation polygons, not a current surveyed/legal boundary, connected wet extent or stage-area relation."
+    },
+    "projection": "EPSG:3310 for projected area/partition; independent WGS84 geodesic area as check; never use Web Mercator shape area as physical area",
+    "area_fractions": [
+      0.0,
+      0.01,
+      0.1,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "single_gauge_cases": "For every station with complete ORIGINAL budget-mask support, report deltaS=f*A*sum(delta stage) for all fixed fractions. These are explicitly conditional constant-area uniform-stage proxies, not actual closure or strict whole-bypass bounds. Missing support gates the result rather than selecting smaller support or zero filling. Report resulting upper residual only as a conditional scenario, preserving every gain/harm and all original mainstem width cases.",
+    "regional_case": "Partition the historical footprint by geographic nearest-stage-station Voronoi cells in EPSG3310, from archived CDEC coordinates, independently of residuals. Require area partition closure and all three stage series on the entire original mask. Compute all fixed uniform fractional-area cases only when that full-support gate passes. Unknown absolute datums, actual inundation and connection geometry remain unresolved even if temporal support passes.",
+    "coherence": "Compare paired temporal increments on their joint supported subset of the original mask, reporting exact retained hours and omitted intervals. Constant datum offsets cancel. Report cumulative difference, same-direction fraction and increment correlation; do not use this smaller subset for any apparent budget improvement or fit a clock shift. Large temporal differences challenge the uniform level-pool approximation but do not establish flow direction without a datum tie.",
+    "satellite_followup": "Root owns acquisition of independently observed wet extent for the fixed November17-Dec1 event and pre-event Nov1-16, clipped to this footprint. A later explicit amendment may test measured footprint fractions; clouds/nodata, disconnected fields and single-snapshot versus period-wide support must remain distinct. No synthetic image or bounding-box area substitutes for observed inundation.",
+    "accounting": "Use the original BSL-expanded upper control volume and unchanged mainstem zero/p10/median/p90 storage. Do not add BSL twice, infer a canal release from proposed transfers, inject a residual source, choose a fraction to minimize error, or treat root satellite pixels as automatically connected storage. Unmeasured canal/gate/datum terms remain unknown.",
+    "gates": {
+      "original_mask_required_for_budget": true,
+      "partition_area_relative_tolerance": 1e-09,
+      "prior_stage_delta_absolute_tolerance_m": 1e-10,
+      "negative_area_forbidden": true
+    },
+    "resources": {
+      "cpu_per_job": 1,
+      "memory_per_job_gib": 1.5,
+      "slice": "fdmr-research-hour.slice",
+      "memory_swap_max": 0,
+      "max_job_minutes": 10
+    },
+    "decision": "Keep scientifically sound spatial and stage constraints even if scenarios worsen scores. No production hydraulic coefficient, connected area, storage state or gauge datum is changed. Publish missing gates and all conditional results, not a selected best closure."
+  },
+  "declaration_sha256": "d4c15697424f747db5d2570294f31f94807be296a5444709c10b260a0be3376b",
+  "geometry": {
+    "area_m2_epsg3310": 77468510.39380442,
+    "area_m2_wgs84_geodesic": 77468511.9393673,
+    "reported_attribute_area_m2": 77468499.34850025,
+    "geographic_bounds_lon_lat": [
+      -121.84316681333193,
+      38.75835183039967,
+      -121.61123457742234,
+      39.151372771061084
+    ],
+    "station_coordinates_lon_lat": {
+      "SB1": [
+        -121.63533,
+        38.93232
+      ],
+      "SB2": [
+        -121.72718,
+        39.025681
+      ],
+      "SB3": [
+        -121.779778,
+        39.120064
+      ]
+    },
+    "nearest_station_partition_area_m2": {
+      "SB1": 47592452.50496116,
+      "SB2": 15725033.7692447,
+      "SB3": 14151024.119598625
+    },
+    "station_distance_to_mapped_footprint_m": {
+      "SB1": 0.0,
+      "SB2": 0.0,
+      "SB3": 0.0
+    },
+    "source_polygon_ids": [
+      3,
+      5,
+      6
+    ],
+    "overlap_area_m2": 1.6519047021865845,
+    "partition_area_error_m2": 7.450580596923828e-08,
+    "source_manifest": [
+      {
+        "name": "metadata",
+        "url": "https://utility.arcgis.com/usrsvcs/servers/5d56a0c6d8414b29a4769c0c4fbe8536/rest/services/InlandWaters/i12_Flood_Bypasses_2014/MapServer/0?f=pjson",
+        "retrieved_utc": "2026-12-05T03:08:57.696331+00:00",
+        "content_type": "text/plain;charset=utf-8",
+        "path": "metadata.json",
+        "sha256": "4314607d8a6539fa70419f09e45df58503bee9d1cdbeac55f510982c5a78f218",
+        "bytes": 5983
+      },
+      {
+        "name": "sutter_polygons",
+        "url": "https://utility.arcgis.com/usrsvcs/servers/5d56a0c6d8414b29a4769c0c4fbe8536/rest/services/InlandWaters/i12_Flood_Bypasses_2014/MapServer/0/query?where=Feature_Name%3D%27Sutter+Bypass%27&outFields=%2A&outSR=4326&returnGeometry=true&f=geojson",
+        "retrieved_utc": "2026-12-05T03:08:57.696767+00:00",
+        "content_type": "application/geo+json; charset=UTF-8",
+        "path": "sutter_polygons.json",
+        "sha256": "167c55030219ef4a00acb853f8ae7137ebd8f70acc042c8102c6a5a3965f655d",
+        "bytes": 118657
+      },
+      {
+        "name": "item",
+        "url": "https://www.arcgis.com/sharing/rest/content/items/5d56a0c6d8414b29a4769c0c4fbe8536?f=json",
+        "retrieved_utc": "2026-12-05T03:08:57.697075+00:00",
+        "content_type": "application/json;charset=utf-8",
+        "path": "item.json",
+        "sha256": "d33c85c235df39ab100eaaee0e04d5060d2bc39e502573824aaf0b9c707e4805",
+        "bytes": 5964
+      },
+      {
+        "name": "catalog",
+        "url": "https://catalog.data.gov/dataset/i12-flood-bypasses-2014",
+        "retrieved_utc": "2026-12-05T03:08:57.697308+00:00",
+        "content_type": "text/html; charset=utf-8",
+        "path": "catalog.html",
+        "sha256": "1da80de3e9a2b3e014e8a51fa5751b85054d41801754fa9b297d61804defa249",
+        "bytes": 164539
+      }
+    ],
+    "coordinate_source_sha256": "180df8133c3303faa1f064114a89efcbc62394bfad51d067ea0fbec2ec21bd9d",
+    "meaning": "Historical potential footprint and fixed geographic interpolation regions. Neither area nor partition is an observed connected wet-storage volume."
+  },
+  "windows": {
+    "pre_origin_72h": {
+      "original_covered_hours": 68.25,
+      "original_mask_sha256": "d59c720b076bece9562b4f8a426d23cadae801c3085cc6a2cfed09efdce2e6ec",
+      "point_support": {
+        "SB1": {
+          "covered_hours": 67.25,
+          "original_hours": 68.25,
+          "complete_original_mask": false,
+          "omitted_hours": 1.0,
+          "stage_change_on_supported_subset_m": -0.10972800000000049,
+          "stage_change_on_original_mask_m": null,
+          "full_mask_parity_passed": true
+        },
+        "SB2": {
+          "covered_hours": 68.25,
+          "original_hours": 68.25,
+          "complete_original_mask": true,
+          "omitted_hours": 0.0,
+          "stage_change_on_supported_subset_m": -0.11887200000000142,
+          "stage_change_on_original_mask_m": -0.11887200000000142,
+          "full_mask_parity_passed": true
+        },
+        "SB3": {
+          "covered_hours": 68.25,
+          "original_hours": 68.25,
+          "complete_original_mask": true,
+          "omitted_hours": 0.0,
+          "stage_change_on_supported_subset_m": 0.033527999999996894,
+          "stage_change_on_original_mask_m": 0.033527999999996894,
+          "full_mask_parity_passed": true
+        }
+      },
+      "quality": {
+        "SB1": {
+          "station": "SB1",
+          "rows": 289,
+          "finite_rows": 286,
+          "conflicting_duplicate_times": 0,
+          "flags": {
+            " ": 289
+          },
+          "units": "m, source station datum",
+          "no_discharge_or_storage_inferred": true
+        },
+        "SB2": {
+          "station": "SB2",
+          "rows": 289,
+          "finite_rows": 289,
+          "conflicting_duplicate_times": 0,
+          "flags": {
+            " ": 289
+          },
+          "units": "m, source station datum",
+          "no_discharge_or_storage_inferred": true
+        },
+        "SB3": {
+          "station": "SB3",
+          "rows": 289,
+          "finite_rows": 289,
+          "conflicting_duplicate_times": 0,
+          "flags": {
+            " ": 289
+          },
+          "units": "m, source station datum",
+          "no_discharge_or_storage_inferred": true
+        }
+      },
+      "single_gauge_uniform_footprint": {
+        "SB1": {
+          "status": "missing_original_stage_support",
+          "cases": null
+        },
+        "SB2": {
+          "status": "conditional_not_observed_storage",
+          "cases": [
+            {
+              "fraction": 0.0,
+              "conditional_area_m2": 0.0,
+              "storage_change_m3": -0.0,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": -5570923.875668037,
+                  "upper_residual_mean_m3s": -22.673682847651758,
+                  "absolute_residual_reduction_m3s": 0.0,
+                  "whole_residual_m3": -5768306.454837563,
+                  "lower_residual_unchanged_m3": -197382.5791695267
+                },
+                "width_p10": {
+                  "upper_residual_m3": -3219485.156918743,
+                  "upper_residual_mean_m3s": -13.103317691976976,
+                  "absolute_residual_reduction_m3s": 0.0,
+                  "whole_residual_m3": -2351682.9832620635,
+                  "lower_residual_unchanged_m3": 867802.1736566797
+                },
+                "width_median": {
+                  "upper_residual_m3": -3041551.442139142,
+                  "upper_residual_mean_m3s": -12.379126748633057,
+                  "absolute_residual_reduction_m3s": 0.0,
+                  "whole_residual_m3": -2123064.221052761,
+                  "lower_residual_unchanged_m3": 918487.2210863808
+                },
+                "width_p90": {
+                  "upper_residual_m3": -2609619.5303608207,
+                  "upper_residual_mean_m3s": -10.62116210973065,
+                  "absolute_residual_reduction_m3s": 0.0,
+                  "whole_residual_m3": -1529631.213077281,
+                  "lower_residual_unchanged_m3": 1079988.3172835398
+                }
+              }
+            },
+            {
+              "fraction": 0.01,
+              "conditional_area_m2": 774685.1039380442,
+              "storage_change_m3": -92088.36767532429,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": -5478835.507992713,
+                  "upper_residual_mean_m3s": -22.29888281641316,
+                  "absolute_residual_reduction_m3s": 0.3748000312385998,
+                  "whole_residual_m3": -5676218.0871622395,
+                  "lower_residual_unchanged_m3": -197382.5791695267
+                },
+                "width_p10": {
+                  "upper_residual_m3": -3127396.7892434187,
+                  "upper_residual_mean_m3s": -12.728517660738374,
+                  "absolute_residual_reduction_m3s": 0.37480003123860167,
+                  "whole_residual_m3": -2259594.615586739,
+                  "lower_residual_unchanged_m3": 867802.1736566797
+                },
+                "width_median": {
+                  "upper_residual_m3": -2949463.0744638178,
+                  "upper_residual_mean_m3s": -12.004326717394456,
+                  "absolute_residual_reduction_m3s": 0.37480003123860167,
+                  "whole_residual_m3": -2030975.853377437,
+                  "lower_residual_unchanged_m3": 918487.2210863808
+                },
+                "width_p90": {
+                  "upper_residual_m3": -2517531.1626854963,
+                  "upper_residual_mean_m3s": -10.246362078492048,
+                  "absolute_residual_reduction_m3s": 0.37480003123860167,
+                  "whole_residual_m3": -1437542.8454019565,
+                  "lower_residual_unchanged_m3": 1079988.3172835398
+                }
+              }
+            },
+            {
+              "fraction": 0.1,
+              "conditional_area_m2": 7746851.039380442,
+              "storage_change_m3": -920883.676753243,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": -4650040.198914794,
+                  "upper_residual_mean_m3s": -18.925682535265747,
+                  "absolute_residual_reduction_m3s": 3.7480003123860093,
+                  "whole_residual_m3": -4847422.778084321,
+                  "lower_residual_unchanged_m3": -197382.5791695267
+                },
+                "width_p10": {
+                  "upper_residual_m3": -2298601.4801655,
+                  "upper_residual_mean_m3s": -9.355317379590966,
+                  "absolute_residual_reduction_m3s": 3.748000312386011,
+                  "whole_residual_m3": -1430799.3065088205,
+                  "lower_residual_unchanged_m3": 867802.1736566797
+                },
+                "width_median": {
+                  "upper_residual_m3": -2120667.765385899,
+                  "upper_residual_mean_m3s": -8.631126436247046,
+                  "absolute_residual_reduction_m3s": 3.748000312386011,
+                  "whole_residual_m3": -1202180.5442995185,
+                  "lower_residual_unchanged_m3": 918487.2210863808
+                },
+                "width_p90": {
+                  "upper_residual_m3": -1688735.8536075777,
+                  "upper_residual_mean_m3s": -6.873161797344639,
+                  "absolute_residual_reduction_m3s": 3.748000312386011,
+                  "whole_residual_m3": -608747.5363240379,
+                  "lower_residual_unchanged_m3": 1079988.3172835398
+                }
+              }
+            },
+            {
+              "fraction": 0.25,
+              "conditional_area_m2": 19367127.598451104,
+              "storage_change_m3": -2302209.191883107,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": -3268714.6837849296,
+                  "upper_residual_mean_m3s": -13.30368206668673,
+                  "absolute_residual_reduction_m3s": 9.370000780965027,
+                  "whole_residual_m3": -3466097.2629544563,
+                  "lower_residual_unchanged_m3": -197382.5791695267
+                },
+                "width_p10": {
+                  "upper_residual_m3": -917275.965035636,
+                  "upper_residual_mean_m3s": -3.7333169110119493,
+                  "absolute_residual_reduction_m3s": 9.370000780965027,
+                  "whole_residual_m3": -49473.79137895629,
+                  "lower_residual_unchanged_m3": 867802.1736566797
+                },
+                "width_median": {
+                  "upper_residual_m3": -739342.250256035,
+                  "upper_residual_mean_m3s": -3.00912596766803,
+                  "absolute_residual_reduction_m3s": 9.370000780965027,
+                  "whole_residual_m3": 179144.97083034576,
+                  "lower_residual_unchanged_m3": 918487.2210863808
+                },
+                "width_p90": {
+                  "upper_residual_m3": -307410.3384777135,
+                  "upper_residual_mean_m3s": -1.2511613287656227,
+                  "absolute_residual_reduction_m3s": 9.370000780965027,
+                  "whole_residual_m3": 772577.9788058263,
+                  "lower_residual_unchanged_m3": 1079988.3172835398
+                }
+              }
+            },
+            {
+              "fraction": 0.5,
+              "conditional_area_m2": 38734255.19690221,
+              "storage_change_m3": -4604418.383766214,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": -966505.4919018224,
+                  "upper_residual_mean_m3s": -3.9336812857217027,
+                  "absolute_residual_reduction_m3s": 18.740001561930054,
+                  "whole_residual_m3": -1163888.071071349,
+                  "lower_residual_unchanged_m3": -197382.5791695267
+                },
+                "width_p10": {
+                  "upper_residual_m3": 1384933.2268474712,
+                  "upper_residual_mean_m3s": 5.636683869953078,
+                  "absolute_residual_reduction_m3s": 7.466633822023899,
+                  "whole_residual_m3": 2252735.400504151,
+                  "lower_residual_unchanged_m3": 867802.1736566797
+                },
+                "width_median": {
+                  "upper_residual_m3": 1562866.9416270722,
+                  "upper_residual_mean_m3s": 6.360874813296997,
+                  "absolute_residual_reduction_m3s": 6.01825193533606,
+                  "whole_residual_m3": 2481354.162713453,
+                  "lower_residual_unchanged_m3": 918487.2210863808
+                },
+                "width_p90": {
+                  "upper_residual_m3": 1994798.8534053937,
+                  "upper_residual_mean_m3s": 8.118839452199405,
+                  "absolute_residual_reduction_m3s": 2.5023226575312454,
+                  "whole_residual_m3": 3074787.1706889337,
+                  "lower_residual_unchanged_m3": 1079988.3172835398
+                }
+              }
+            },
+            {
+              "fraction": 1.0,
+              "conditional_area_m2": 77468510.39380442,
+              "storage_change_m3": -9208836.767532429,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": 3637912.891864392,
+                  "upper_residual_mean_m3s": 14.806320276208352,
+                  "absolute_residual_reduction_m3s": 7.8673625714434055,
+                  "whole_residual_m3": 3440530.3126948653,
+                  "lower_residual_unchanged_m3": -197382.5791695267
+                },
+                "width_p10": {
+                  "upper_residual_m3": 5989351.610613685,
+                  "upper_residual_mean_m3s": 24.37668543188313,
+                  "absolute_residual_reduction_m3s": -11.273367739906154,
+                  "whole_residual_m3": 6857153.784270365,
+                  "lower_residual_unchanged_m3": 867802.1736566797
+                },
+                "width_median": {
+                  "upper_residual_m3": 6167285.3253932865,
+                  "upper_residual_mean_m3s": 25.100876375227053,
+                  "absolute_residual_reduction_m3s": -12.721749626593994,
+                  "whole_residual_m3": 7085772.546479668,
+                  "lower_residual_unchanged_m3": 918487.2210863808
+                },
+                "width_p90": {
+                  "upper_residual_m3": 6599217.237171608,
+                  "upper_residual_mean_m3s": 26.85884101412946,
+                  "absolute_residual_reduction_m3s": -16.23767890439881,
+                  "whole_residual_m3": 7679205.554455148,
+                  "lower_residual_unchanged_m3": 1079988.3172835398
+                }
+              }
+            }
+          ]
+        },
+        "SB3": {
+          "status": "conditional_not_observed_storage",
+          "cases": [
+            {
+              "fraction": 0.0,
+              "conditional_area_m2": 0.0,
+              "storage_change_m3": 0.0,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": -5570923.875668037,
+                  "upper_residual_mean_m3s": -22.673682847651758,
+                  "absolute_residual_reduction_m3s": 0.0,
+                  "whole_residual_m3": -5768306.454837563,
+                  "lower_residual_unchanged_m3": -197382.5791695267
+                },
+                "width_p10": {
+                  "upper_residual_m3": -3219485.156918743,
+                  "upper_residual_mean_m3s": -13.103317691976976,
+                  "absolute_residual_reduction_m3s": 0.0,
+                  "whole_residual_m3": -2351682.9832620635,
+                  "lower_residual_unchanged_m3": 867802.1736566797
+                },
+                "width_median": {
+                  "upper_residual_m3": -3041551.442139142,
+                  "upper_residual_mean_m3s": -12.379126748633057,
+                  "absolute_residual_reduction_m3s": 0.0,
+                  "whole_residual_m3": -2123064.221052761,
+                  "lower_residual_unchanged_m3": 918487.2210863808
+                },
+                "width_p90": {
+                  "upper_residual_m3": -2609619.5303608207,
+                  "upper_residual_mean_m3s": -10.62116210973065,
+                  "absolute_residual_reduction_m3s": 0.0,
+                  "whole_residual_m3": -1529631.213077281,
+                  "lower_residual_unchanged_m3": 1079988.3172835398
+                }
+              }
+            },
+            {
+              "fraction": 0.01,
+              "conditional_area_m2": 774685.1039380442,
+              "storage_change_m3": 25973.64216483234,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": -5596897.517832869,
+                  "upper_residual_mean_m3s": -22.779395676975454,
+                  "absolute_residual_reduction_m3s": -0.10571282932369548,
+                  "whole_residual_m3": -5794280.097002395,
+                  "lower_residual_unchanged_m3": -197382.5791695267
+                },
+                "width_p10": {
+                  "upper_residual_m3": -3245458.7990835756,
+                  "upper_residual_mean_m3s": -13.209030521300674,
+                  "absolute_residual_reduction_m3s": -0.10571282932369738,
+                  "whole_residual_m3": -2377656.625426896,
+                  "lower_residual_unchanged_m3": 867802.1736566797
+                },
+                "width_median": {
+                  "upper_residual_m3": -3067525.0843039746,
+                  "upper_residual_mean_m3s": -12.484839577956755,
+                  "absolute_residual_reduction_m3s": -0.10571282932369738,
+                  "whole_residual_m3": -2149037.863217594,
+                  "lower_residual_unchanged_m3": 918487.2210863808
+                },
+                "width_p90": {
+                  "upper_residual_m3": -2635593.172525653,
+                  "upper_residual_mean_m3s": -10.726874939054348,
+                  "absolute_residual_reduction_m3s": -0.10571282932369738,
+                  "whole_residual_m3": -1555604.8552421133,
+                  "lower_residual_unchanged_m3": 1079988.3172835398
+                }
+              }
+            },
+            {
+              "fraction": 0.1,
+              "conditional_area_m2": 7746851.039380442,
+              "storage_change_m3": 259736.42164832342,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": -5830660.29731636,
+                  "upper_residual_mean_m3s": -23.730811140888726,
+                  "absolute_residual_reduction_m3s": -1.05712829323697,
+                  "whole_residual_m3": -6028042.876485887,
+                  "lower_residual_unchanged_m3": -197382.5791695267
+                },
+                "width_p10": {
+                  "upper_residual_m3": -3479221.5785670667,
+                  "upper_residual_mean_m3s": -14.160445985213947,
+                  "absolute_residual_reduction_m3s": -1.05712829323697,
+                  "whole_residual_m3": -2611419.404910387,
+                  "lower_residual_unchanged_m3": 867802.1736566797
+                },
+                "width_median": {
+                  "upper_residual_m3": -3301287.8637874657,
+                  "upper_residual_mean_m3s": -13.436255041870027,
+                  "absolute_residual_reduction_m3s": -1.05712829323697,
+                  "whole_residual_m3": -2382800.6427010847,
+                  "lower_residual_unchanged_m3": 918487.2210863808
+                },
+                "width_p90": {
+                  "upper_residual_m3": -2869355.9520091442,
+                  "upper_residual_mean_m3s": -11.67829040296762,
+                  "absolute_residual_reduction_m3s": -1.05712829323697,
+                  "whole_residual_m3": -1789367.6347256044,
+                  "lower_residual_unchanged_m3": 1079988.3172835398
+                }
+              }
+            },
+            {
+              "fraction": 0.25,
+              "conditional_area_m2": 19367127.598451104,
+              "storage_change_m3": 649341.0541208085,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": -6220264.929788846,
+                  "upper_residual_mean_m3s": -25.316503580744182,
+                  "absolute_residual_reduction_m3s": -2.642820733092425,
+                  "whole_residual_m3": -6417647.508958372,
+                  "lower_residual_unchanged_m3": -197382.5791695267
+                },
+                "width_p10": {
+                  "upper_residual_m3": -3868826.2110395515,
+                  "upper_residual_mean_m3s": -15.7461384250694,
+                  "absolute_residual_reduction_m3s": -2.642820733092423,
+                  "whole_residual_m3": -3001024.037382872,
+                  "lower_residual_unchanged_m3": 867802.1736566797
+                },
+                "width_median": {
+                  "upper_residual_m3": -3690892.4962599506,
+                  "upper_residual_mean_m3s": -15.02194748172548,
+                  "absolute_residual_reduction_m3s": -2.642820733092423,
+                  "whole_residual_m3": -2772405.27517357,
+                  "lower_residual_unchanged_m3": 918487.2210863808
+                },
+                "width_p90": {
+                  "upper_residual_m3": -3258960.584481629,
+                  "upper_residual_mean_m3s": -13.263982842823074,
+                  "absolute_residual_reduction_m3s": -2.642820733092423,
+                  "whole_residual_m3": -2178972.2671980895,
+                  "lower_residual_unchanged_m3": 1079988.3172835398
+                }
+              }
+            },
+            {
+              "fraction": 0.5,
+              "conditional_area_m2": 38734255.19690221,
+              "storage_change_m3": 1298682.108241617,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": -6869605.9839096535,
+                  "upper_residual_mean_m3s": -27.959324313836603,
+                  "absolute_residual_reduction_m3s": -5.285641466184846,
+                  "whole_residual_m3": -7066988.56307918,
+                  "lower_residual_unchanged_m3": -197382.5791695267
+                },
+                "width_p10": {
+                  "upper_residual_m3": -4518167.26516036,
+                  "upper_residual_mean_m3s": -18.388959158161825,
+                  "absolute_residual_reduction_m3s": -5.285641466184848,
+                  "whole_residual_m3": -3650365.0915036807,
+                  "lower_residual_unchanged_m3": 867802.1736566797
+                },
+                "width_median": {
+                  "upper_residual_m3": -4340233.550380759,
+                  "upper_residual_mean_m3s": -17.664768214817904,
+                  "absolute_residual_reduction_m3s": -5.285641466184846,
+                  "whole_residual_m3": -3421746.329294378,
+                  "lower_residual_unchanged_m3": 918487.2210863808
+                },
+                "width_p90": {
+                  "upper_residual_m3": -3908301.6386024375,
+                  "upper_residual_mean_m3s": -15.906803575915497,
+                  "absolute_residual_reduction_m3s": -5.285641466184846,
+                  "whole_residual_m3": -2828313.3213188974,
+                  "lower_residual_unchanged_m3": 1079988.3172835398
+                }
+              }
+            },
+            {
+              "fraction": 1.0,
+              "conditional_area_m2": 77468510.39380442,
+              "storage_change_m3": 2597364.216483234,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": -8168288.092151271,
+                  "upper_residual_mean_m3s": -33.24496578002145,
+                  "absolute_residual_reduction_m3s": -10.571282932369696,
+                  "whole_residual_m3": -8365670.671320798,
+                  "lower_residual_unchanged_m3": -197382.5791695267
+                },
+                "width_p10": {
+                  "upper_residual_m3": -5816849.373401977,
+                  "upper_residual_mean_m3s": -23.67460062434667,
+                  "absolute_residual_reduction_m3s": -10.571282932369694,
+                  "whole_residual_m3": -4949047.199745297,
+                  "lower_residual_unchanged_m3": 867802.1736566797
+                },
+                "width_median": {
+                  "upper_residual_m3": -5638915.658622377,
+                  "upper_residual_mean_m3s": -22.950409681002753,
+                  "absolute_residual_reduction_m3s": -10.571282932369696,
+                  "whole_residual_m3": -4720428.437535996,
+                  "lower_residual_unchanged_m3": 918487.2210863808
+                },
+                "width_p90": {
+                  "upper_residual_m3": -5206983.746844055,
+                  "upper_residual_mean_m3s": -21.192445042100346,
+                  "absolute_residual_reduction_m3s": -10.571282932369696,
+                  "whole_residual_m3": -4126995.429560515,
+                  "lower_residual_unchanged_m3": 1079988.3172835398
+                }
+              }
+            }
+          ]
+        }
+      },
+      "individual_geographic_sectors": {
+        "SB1": {
+          "area_m2": 47592452.50496116,
+          "status": "missing_original_stage_support",
+          "storage_change_by_fraction_m3": null
+        },
+        "SB2": {
+          "area_m2": 15725033.7692447,
+          "status": "conditional_not_observed_storage",
+          "storage_change_by_fraction_m3": {
+            "0.0": -0.0,
+            "0.01": -18692.662142176785,
+            "0.1": -186926.62142176786,
+            "0.25": -467316.5535544196,
+            "0.5": -934633.1071088392,
+            "1.0": -1869266.2142176784
+          }
+        },
+        "SB3": {
+          "area_m2": 14151024.119598625,
+          "status": "conditional_not_observed_storage",
+          "storage_change_by_fraction_m3": {
+            "0.0": 0.0,
+            "0.01": 4744.555366818588,
+            "0.1": 47445.55366818588,
+            "0.25": 118613.88417046469,
+            "0.5": 237227.76834092938,
+            "1.0": 474455.53668185876
+          }
+        }
+      },
+      "regional_proxy": {
+        "status": "missing_original_stage_support",
+        "cases": null
+      },
+      "paired_temporal_coherence": {
+        "SB1_SB2": {
+          "covered_hours": 67.25,
+          "original_hours": 68.25,
+          "complete_original_mask": false,
+          "omitted_hours": 1.0,
+          "increments": 269,
+          "signed_stage_change_a_m": -0.10972800000000049,
+          "signed_stage_change_b_m": -0.11582400000000348,
+          "cumulative_change_difference_m": 0.006096000000002988,
+          "maximum_absolute_cumulative_difference_m": 0.02438399999999774,
+          "same_direction_fraction_all": 0.5241635687732342,
+          "same_direction_fraction_when_either_changes": 0.15789473684210525,
+          "increment_rate_correlation": 0.062255951706810676,
+          "absolute_increment_difference_m": 0.5059680000000171,
+          "meaning": "Constant gauge offsets cancel; these are temporal differences, not an absolute hydraulic gradient or measured inter-gauge flow.",
+          "budget_correction_not_computed_on_subset": true
+        },
+        "SB1_SB3": {
+          "covered_hours": 67.25,
+          "original_hours": 68.25,
+          "complete_original_mask": false,
+          "omitted_hours": 1.0,
+          "increments": 269,
+          "signed_stage_change_a_m": -0.10972800000000049,
+          "signed_stage_change_b_m": 0.0304799999999954,
+          "cumulative_change_difference_m": -0.1402079999999959,
+          "maximum_absolute_cumulative_difference_m": 0.16154399999999924,
+          "same_direction_fraction_all": 0.45353159851301117,
+          "same_direction_fraction_when_either_changes": 0.125,
+          "increment_rate_correlation": -0.17548166233556003,
+          "absolute_increment_difference_m": 0.6035039999999992,
+          "meaning": "Constant gauge offsets cancel; these are temporal differences, not an absolute hydraulic gradient or measured inter-gauge flow.",
+          "budget_correction_not_computed_on_subset": true
+        },
+        "SB2_SB3": {
+          "covered_hours": 68.25,
+          "original_hours": 68.25,
+          "complete_original_mask": true,
+          "omitted_hours": 0.0,
+          "increments": 273,
+          "signed_stage_change_a_m": -0.11887200000000142,
+          "signed_stage_change_b_m": 0.033527999999996894,
+          "cumulative_change_difference_m": -0.15239999999999831,
+          "maximum_absolute_cumulative_difference_m": 0.17068800000000195,
+          "same_direction_fraction_all": 0.4358974358974359,
+          "same_direction_fraction_when_either_changes": 0.07784431137724551,
+          "increment_rate_correlation": -0.3568028790530252,
+          "absolute_increment_difference_m": 0.7071360000000038,
+          "meaning": "Constant gauge offsets cancel; these are temporal differences, not an absolute hydraulic gradient or measured inter-gauge flow.",
+          "budget_correction_not_computed_on_subset": true
+        }
+      },
+      "unresolved_mainstem_reference": {
+        "zero_storage": {
+          "storage_change_m3": {
+            "wilkins_verona": 0.0,
+            "verona_freeport": 0.0,
+            "wilkins_freeport": 0.0
+          },
+          "unresolved_residual_m3": {
+            "wilkins_verona": -5570923.875668037,
+            "verona_freeport": -197382.5791695267,
+            "wilkins_freeport": -5768306.454837563
+          },
+          "unresolved_mean_m3s": {
+            "wilkins_verona": -22.673682847651758,
+            "verona_freeport": -0.8033479005678742,
+            "wilkins_freeport": -23.477030748219633
+          },
+          "absolute_mean_residual_reduction_m3s": {
+            "wilkins_verona": 0.0,
+            "verona_freeport": 0.0,
+            "wilkins_freeport": 0.0
+          },
+          "exterior_cancellation_error_m3": 0.0
+        },
+        "width_p10": {
+          "storage_change_m3": {
+            "wilkins_verona": -2351438.7187492936,
+            "verona_freeport": -1065184.7528262064,
+            "wilkins_freeport": -3416623.4715755
+          },
+          "unresolved_residual_m3": {
+            "wilkins_verona": -3219485.156918743,
+            "verona_freeport": 867802.1736566797,
+            "wilkins_freeport": -2351682.9832620635
+          },
+          "unresolved_mean_m3s": {
+            "wilkins_verona": -13.103317691976976,
+            "verona_freeport": 3.531958378741065,
+            "wilkins_freeport": -9.571359313235911
+          },
+          "absolute_mean_residual_reduction_m3s": {
+            "wilkins_verona": 9.57036515567478,
+            "verona_freeport": -2.728610478173191,
+            "wilkins_freeport": 13.90567143498372
+          },
+          "exterior_cancellation_error_m3": 0.0
+        },
+        "width_median": {
+          "storage_change_m3": {
+            "wilkins_verona": -2529372.4335288946,
+            "verona_freeport": -1115869.8002559075,
+            "wilkins_freeport": -3645242.2337848023
+          },
+          "unresolved_residual_m3": {
+            "wilkins_verona": -3041551.442139142,
+            "verona_freeport": 918487.2210863808,
+            "wilkins_freeport": -2123064.221052761
+          },
+          "unresolved_mean_m3s": {
+            "wilkins_verona": -12.379126748633057,
+            "verona_freeport": 3.738246728068298,
+            "wilkins_freeport": -8.640880020564758
+          },
+          "absolute_mean_residual_reduction_m3s": {
+            "wilkins_verona": 10.294556099018699,
+            "verona_freeport": -2.9348988275004237,
+            "wilkins_freeport": 14.836150727654873
+          },
+          "exterior_cancellation_error_m3": 0.0
+        },
+        "width_p90": {
+          "storage_change_m3": {
+            "wilkins_verona": -2961304.345307216,
+            "verona_freeport": -1277370.8964530665,
+            "wilkins_freeport": -4238675.241760283
+          },
+          "unresolved_residual_m3": {
+            "wilkins_verona": -2609619.5303608207,
+            "verona_freeport": 1079988.3172835398,
+            "wilkins_freeport": -1529631.2130772807
+          },
+          "unresolved_mean_m3s": {
+            "wilkins_verona": -10.62116210973065,
+            "verona_freeport": 4.3955568469008535,
+            "wilkins_freeport": -6.225605262829795
+          },
+          "absolute_mean_residual_reduction_m3s": {
+            "wilkins_verona": 12.052520737921107,
+            "verona_freeport": -3.59220894633298,
+            "wilkins_freeport": 17.251425485389838
+          },
+          "exterior_cancellation_error_m3": -2.3283064365386963e-10
+        }
+      },
+      "physical_gates": {
+        "absolute_stage_datum": "unverified",
+        "connected_wet_area": "unmeasured",
+        "managed_outlet_flows": "unmeasured",
+        "all_regional_stage_support": false
+      }
+    },
+    "release_pulse": {
+      "original_covered_hours": 186.0,
+      "original_mask_sha256": "32725ff036ca8f04d8f5e9153ded5deae9580179b43dd734c2cc993f08ba5b25",
+      "point_support": {
+        "SB1": {
+          "covered_hours": 185.5,
+          "original_hours": 186.0,
+          "complete_original_mask": false,
+          "omitted_hours": 0.5,
+          "stage_change_on_supported_subset_m": 0.10668000000000255,
+          "stage_change_on_original_mask_m": null,
+          "full_mask_parity_passed": true
+        },
+        "SB2": {
+          "covered_hours": 186.0,
+          "original_hours": 186.0,
+          "complete_original_mask": true,
+          "omitted_hours": 0.0,
+          "stage_change_on_supported_subset_m": 0.16763999999999868,
+          "stage_change_on_original_mask_m": 0.16763999999999868,
+          "full_mask_parity_passed": true
+        },
+        "SB3": {
+          "covered_hours": 185.5,
+          "original_hours": 186.0,
+          "complete_original_mask": false,
+          "omitted_hours": 0.5,
+          "stage_change_on_supported_subset_m": 0.006096000000002988,
+          "stage_change_on_original_mask_m": null,
+          "full_mask_parity_passed": true
+        }
+      },
+      "quality": {
+        "SB1": {
+          "station": "SB1",
+          "rows": 961,
+          "finite_rows": 959,
+          "conflicting_duplicate_times": 0,
+          "flags": {
+            " ": 961
+          },
+          "units": "m, source station datum",
+          "no_discharge_or_storage_inferred": true
+        },
+        "SB2": {
+          "station": "SB2",
+          "rows": 961,
+          "finite_rows": 961,
+          "conflicting_duplicate_times": 0,
+          "flags": {
+            " ": 961
+          },
+          "units": "m, source station datum",
+          "no_discharge_or_storage_inferred": true
+        },
+        "SB3": {
+          "station": "SB3",
+          "rows": 960,
+          "finite_rows": 959,
+          "conflicting_duplicate_times": 0,
+          "flags": {
+            " ": 960
+          },
+          "units": "m, source station datum",
+          "no_discharge_or_storage_inferred": true
+        }
+      },
+      "single_gauge_uniform_footprint": {
+        "SB1": {
+          "status": "missing_original_stage_support",
+          "cases": null
+        },
+        "SB2": {
+          "status": "conditional_not_observed_storage",
+          "cases": [
+            {
+              "fraction": 0.0,
+              "conditional_area_m2": 0.0,
+              "storage_change_m3": 0.0,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": 14701528.520559017,
+                  "upper_residual_mean_m3s": 21.95568775471777,
+                  "absolute_residual_reduction_m3s": 0.0,
+                  "whole_residual_m3": 20461684.820610467,
+                  "lower_residual_unchanged_m3": 5760156.300051451
+                },
+                "width_p10": {
+                  "upper_residual_m3": 1602698.1350618526,
+                  "upper_residual_mean_m3s": 2.3935157333659687,
+                  "absolute_residual_reduction_m3s": 0.0,
+                  "whole_residual_m3": -6992946.235627912,
+                  "lower_residual_unchanged_m3": -8595644.370689765
+                },
+                "width_median": {
+                  "upper_residual_m3": 579695.1940886006,
+                  "upper_residual_mean_m3s": 0.8657335634537046,
+                  "absolute_residual_reduction_m3s": 0.0,
+                  "whole_residual_m3": -8666153.581789752,
+                  "lower_residual_unchanged_m3": -9245848.775878353
+                },
+                "width_p90": {
+                  "upper_residual_m3": -1851376.937060643,
+                  "upper_residual_mean_m3s": -2.764899846267388,
+                  "absolute_residual_reduction_m3s": 0.0,
+                  "whole_residual_m3": -12779542.574698541,
+                  "lower_residual_unchanged_m3": -10928165.637637898
+                }
+              }
+            },
+            {
+              "fraction": 0.01,
+              "conditional_area_m2": 774685.1039380442,
+              "storage_change_m3": 129868.21082417271,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": 14571660.309734844,
+                  "upper_residual_mean_m3s": 21.761738813821452,
+                  "absolute_residual_reduction_m3s": 0.19394894089631562,
+                  "whole_residual_m3": 20331816.609786294,
+                  "lower_residual_unchanged_m3": 5760156.300051451
+                },
+                "width_p10": {
+                  "upper_residual_m3": 1472829.92423768,
+                  "upper_residual_mean_m3s": 2.1995667924696534,
+                  "absolute_residual_reduction_m3s": 0.19394894089631529,
+                  "whole_residual_m3": -7122814.446452085,
+                  "lower_residual_unchanged_m3": -8595644.370689765
+                },
+                "width_median": {
+                  "upper_residual_m3": 449826.98326442786,
+                  "upper_residual_mean_m3s": 0.6717846225573892,
+                  "absolute_residual_reduction_m3s": 0.19394894089631529,
+                  "whole_residual_m3": -8796021.792613925,
+                  "lower_residual_unchanged_m3": -9245848.775878353
+                },
+                "width_p90": {
+                  "upper_residual_m3": -1981245.1478848157,
+                  "upper_residual_mean_m3s": -2.9588487871637033,
+                  "absolute_residual_reduction_m3s": -0.19394894089631529,
+                  "whole_residual_m3": -12909410.785522714,
+                  "lower_residual_unchanged_m3": -10928165.637637898
+                }
+              }
+            },
+            {
+              "fraction": 0.1,
+              "conditional_area_m2": 7746851.039380442,
+              "storage_change_m3": 1298682.108241727,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": 13402846.412317289,
+                  "upper_residual_mean_m3s": 20.016198345754614,
+                  "absolute_residual_reduction_m3s": 1.9394894089631536,
+                  "whole_residual_m3": 19163002.71236874,
+                  "lower_residual_unchanged_m3": 5760156.300051451
+                },
+                "width_p10": {
+                  "upper_residual_m3": 304016.0268201255,
+                  "upper_residual_mean_m3s": 0.4540263244028159,
+                  "absolute_residual_reduction_m3s": 1.9394894089631527,
+                  "whole_residual_m3": -8291628.34386964,
+                  "lower_residual_unchanged_m3": -8595644.370689765
+                },
+                "width_median": {
+                  "upper_residual_m3": -718986.9141531265,
+                  "upper_residual_mean_m3s": -1.0737558455094482,
+                  "absolute_residual_reduction_m3s": -0.20802228205574366,
+                  "whole_residual_m3": -9964835.69003148,
+                  "lower_residual_unchanged_m3": -9245848.775878353
+                },
+                "width_p90": {
+                  "upper_residual_m3": -3150059.04530237,
+                  "upper_residual_mean_m3s": -4.704389255230541,
+                  "absolute_residual_reduction_m3s": -1.9394894089631527,
+                  "whole_residual_m3": -14078224.682940269,
+                  "lower_residual_unchanged_m3": -10928165.637637898
+                }
+              }
+            },
+            {
+              "fraction": 0.25,
+              "conditional_area_m2": 19367127.598451104,
+              "storage_change_m3": 3246705.2706043175,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": 11454823.249954699,
+                  "upper_residual_mean_m3s": 17.106964232309885,
+                  "absolute_residual_reduction_m3s": 4.848723522407882,
+                  "whole_residual_m3": 17214979.55000615,
+                  "lower_residual_unchanged_m3": 5760156.300051451
+                },
+                "width_p10": {
+                  "upper_residual_m3": -1644007.135542465,
+                  "upper_residual_mean_m3s": -2.455207789041913,
+                  "absolute_residual_reduction_m3s": -0.061692055675944255,
+                  "whole_residual_m3": -10239651.50623223,
+                  "lower_residual_unchanged_m3": -8595644.370689765
+                },
+                "width_median": {
+                  "upper_residual_m3": -2667010.076515717,
+                  "upper_residual_mean_m3s": -3.9829899589541773,
+                  "absolute_residual_reduction_m3s": -3.1172563955004726,
+                  "whole_residual_m3": -11912858.85239407,
+                  "lower_residual_unchanged_m3": -9245848.775878353
+                },
+                "width_p90": {
+                  "upper_residual_m3": -5098082.207664961,
+                  "upper_residual_mean_m3s": -7.61362336867527,
+                  "absolute_residual_reduction_m3s": -4.848723522407882,
+                  "whole_residual_m3": -16026247.84530286,
+                  "lower_residual_unchanged_m3": -10928165.637637898
+                }
+              }
+            },
+            {
+              "fraction": 0.5,
+              "conditional_area_m2": 38734255.19690221,
+              "storage_change_m3": 6493410.541208635,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": 8208117.9793503815,
+                  "upper_residual_mean_m3s": 12.258240709902003,
+                  "absolute_residual_reduction_m3s": 9.697447044815764,
+                  "whole_residual_m3": 13968274.279401831,
+                  "lower_residual_unchanged_m3": 5760156.300051451
+                },
+                "width_p10": {
+                  "upper_residual_m3": -4890712.406146782,
+                  "upper_residual_mean_m3s": -7.303931311449794,
+                  "absolute_residual_reduction_m3s": -4.910415578083826,
+                  "whole_residual_m3": -13486356.776836548,
+                  "lower_residual_unchanged_m3": -8595644.370689765
+                },
+                "width_median": {
+                  "upper_residual_m3": -5913715.3471200345,
+                  "upper_residual_mean_m3s": -8.831713481362058,
+                  "absolute_residual_reduction_m3s": -7.965979917908355,
+                  "whole_residual_m3": -15159564.122998387,
+                  "lower_residual_unchanged_m3": -9245848.775878353
+                },
+                "width_p90": {
+                  "upper_residual_m3": -8344787.478269278,
+                  "upper_residual_mean_m3s": -12.46234689108315,
+                  "absolute_residual_reduction_m3s": -9.697447044815764,
+                  "whole_residual_m3": -19272953.115907177,
+                  "lower_residual_unchanged_m3": -10928165.637637898
+                }
+              }
+            },
+            {
+              "fraction": 1.0,
+              "conditional_area_m2": 77468510.39380442,
+              "storage_change_m3": 12986821.08241727,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": 1714707.4381417464,
+                  "upper_residual_mean_m3s": 2.56079366508624,
+                  "absolute_residual_reduction_m3s": 19.394894089631528,
+                  "whole_residual_m3": 7474863.738193197,
+                  "lower_residual_unchanged_m3": 5760156.300051451
+                },
+                "width_p10": {
+                  "upper_residual_m3": -11384122.947355418,
+                  "upper_residual_mean_m3s": -17.00137835626556,
+                  "absolute_residual_reduction_m3s": -14.607862622899589,
+                  "whole_residual_m3": -19979767.318045184,
+                  "lower_residual_unchanged_m3": -8595644.370689765
+                },
+                "width_median": {
+                  "upper_residual_m3": -12407125.88832867,
+                  "upper_residual_mean_m3s": -18.529160526177822,
+                  "absolute_residual_reduction_m3s": -17.663426962724117,
+                  "whole_residual_m3": -21652974.664207023,
+                  "lower_residual_unchanged_m3": -9245848.775878353
+                },
+                "width_p90": {
+                  "upper_residual_m3": -14838198.019477913,
+                  "upper_residual_mean_m3s": -22.159793935898914,
+                  "absolute_residual_reduction_m3s": -19.394894089631528,
+                  "whole_residual_m3": -25766363.65711581,
+                  "lower_residual_unchanged_m3": -10928165.637637898
+                }
+              }
+            }
+          ]
+        },
+        "SB3": {
+          "status": "missing_original_stage_support",
+          "cases": null
+        }
+      },
+      "individual_geographic_sectors": {
+        "SB1": {
+          "area_m2": 47592452.50496116,
+          "status": "missing_original_stage_support",
+          "storage_change_by_fraction_m3": null
+        },
+        "SB2": {
+          "area_m2": 15725033.7692447,
+          "status": "conditional_not_observed_storage",
+          "storage_change_by_fraction_m3": {
+            "0.0": 0.0,
+            "0.01": 26361.44661076161,
+            "0.1": 263614.46610761614,
+            "0.25": 659036.1652690403,
+            "0.5": 1318072.3305380805,
+            "1.0": 2636144.661076161
+          }
+        },
+        "SB3": {
+          "area_m2": 14151024.119598625,
+          "status": "missing_original_stage_support",
+          "storage_change_by_fraction_m3": null
+        }
+      },
+      "regional_proxy": {
+        "status": "missing_original_stage_support",
+        "cases": null
+      },
+      "paired_temporal_coherence": {
+        "SB1_SB2": {
+          "covered_hours": 185.5,
+          "original_hours": 186.0,
+          "complete_original_mask": false,
+          "omitted_hours": 0.5,
+          "increments": 742,
+          "signed_stage_change_a_m": 0.10668000000000255,
+          "signed_stage_change_b_m": 0.16763999999999868,
+          "cumulative_change_difference_m": -0.06095999999999613,
+          "maximum_absolute_cumulative_difference_m": 0.07010399999999706,
+          "same_direction_fraction_all": 0.5309973045822103,
+          "same_direction_fraction_when_either_changes": 0.23348017621145375,
+          "increment_rate_correlation": 0.23472793959041854,
+          "absolute_increment_difference_m": 1.3472160000000866,
+          "meaning": "Constant gauge offsets cancel; these are temporal differences, not an absolute hydraulic gradient or measured inter-gauge flow.",
+          "budget_correction_not_computed_on_subset": true
+        },
+        "SB1_SB3": {
+          "covered_hours": 185.0,
+          "original_hours": 186.0,
+          "complete_original_mask": false,
+          "omitted_hours": 1.0,
+          "increments": 740,
+          "signed_stage_change_a_m": 0.10668000000000255,
+          "signed_stage_change_b_m": 0.006096000000002988,
+          "cumulative_change_difference_m": 0.10058399999999956,
+          "maximum_absolute_cumulative_difference_m": 0.14325599999999916,
+          "same_direction_fraction_all": 0.42027027027027025,
+          "same_direction_fraction_when_either_changes": 0.07142857142857142,
+          "increment_rate_correlation": -0.16447487971039707,
+          "absolute_increment_difference_m": 1.7099280000000316,
+          "meaning": "Constant gauge offsets cancel; these are temporal differences, not an absolute hydraulic gradient or measured inter-gauge flow.",
+          "budget_correction_not_computed_on_subset": true
+        },
+        "SB2_SB3": {
+          "covered_hours": 185.5,
+          "original_hours": 186.0,
+          "complete_original_mask": false,
+          "omitted_hours": 0.5,
+          "increments": 742,
+          "signed_stage_change_a_m": 0.16459199999999896,
+          "signed_stage_change_b_m": 0.006096000000002988,
+          "cumulative_change_difference_m": 0.15849599999999597,
+          "maximum_absolute_cumulative_difference_m": 0.17983199999999755,
+          "same_direction_fraction_all": 0.42048517520215634,
+          "same_direction_fraction_when_either_changes": 0.07725321888412018,
+          "increment_rate_correlation": -0.16615629543272817,
+          "absolute_increment_difference_m": 1.8348960000000858,
+          "meaning": "Constant gauge offsets cancel; these are temporal differences, not an absolute hydraulic gradient or measured inter-gauge flow.",
+          "budget_correction_not_computed_on_subset": true
+        }
+      },
+      "unresolved_mainstem_reference": {
+        "zero_storage": {
+          "storage_change_m3": {
+            "wilkins_verona": 0.0,
+            "verona_freeport": 0.0,
+            "wilkins_freeport": 0.0
+          },
+          "unresolved_residual_m3": {
+            "wilkins_verona": 14701528.520559017,
+            "verona_freeport": 5760156.300051451,
+            "wilkins_freeport": 20461684.820610467
+          },
+          "unresolved_mean_m3s": {
+            "wilkins_verona": 21.95568775471777,
+            "verona_freeport": 8.602383960650315,
+            "wilkins_freeport": 30.558071715368083
+          },
+          "absolute_mean_residual_reduction_m3s": {
+            "wilkins_verona": 0.0,
+            "verona_freeport": 0.0,
+            "wilkins_freeport": 0.0
+          },
+          "exterior_cancellation_error_m3": 0.0
+        },
+        "width_p10": {
+          "storage_change_m3": {
+            "wilkins_verona": 13098830.385497164,
+            "verona_freeport": 14355800.670741215,
+            "wilkins_freeport": 27454631.05623838
+          },
+          "unresolved_residual_m3": {
+            "wilkins_verona": 1602698.1350618526,
+            "verona_freeport": -8595644.370689765,
+            "wilkins_freeport": -6992946.235627912
+          },
+          "unresolved_mean_m3s": {
+            "wilkins_verona": 2.3935157333659687,
+            "verona_freeport": -12.836983827194988,
+            "wilkins_freeport": -10.44346809382902
+          },
+          "absolute_mean_residual_reduction_m3s": {
+            "wilkins_verona": 19.5621720213518,
+            "verona_freeport": -4.2345998665446745,
+            "wilkins_freeport": 20.11460362153906
+          },
+          "exterior_cancellation_error_m3": 0.0
+        },
+        "width_median": {
+          "storage_change_m3": {
+            "wilkins_verona": 14121833.326470416,
+            "verona_freeport": 15006005.075929804,
+            "wilkins_freeport": 29127838.402400218
+          },
+          "unresolved_residual_m3": {
+            "wilkins_verona": 579695.1940886006,
+            "verona_freeport": -9245848.775878353,
+            "wilkins_freeport": -8666153.58178975
+          },
+          "unresolved_mean_m3s": {
+            "wilkins_verona": 0.8657335634537046,
+            "verona_freeport": -13.808017885122988,
+            "wilkins_freeport": -12.94228432166928
+          },
+          "absolute_mean_residual_reduction_m3s": {
+            "wilkins_verona": 21.089954191264063,
+            "verona_freeport": -5.205633924472674,
+            "wilkins_freeport": 17.6157873936988
+          },
+          "exterior_cancellation_error_m3": -1.862645149230957e-09
+        },
+        "width_p90": {
+          "storage_change_m3": {
+            "wilkins_verona": 16552905.45761966,
+            "verona_freeport": 16688321.937689349,
+            "wilkins_freeport": 33241227.39530901
+          },
+          "unresolved_residual_m3": {
+            "wilkins_verona": -1851376.937060643,
+            "verona_freeport": -10928165.637637898,
+            "wilkins_freeport": -12779542.574698541
+          },
+          "unresolved_mean_m3s": {
+            "wilkins_verona": -2.764899846267388,
+            "verona_freeport": -16.320438526938318,
+            "wilkins_freeport": -19.08533837320571
+          },
+          "absolute_mean_residual_reduction_m3s": {
+            "wilkins_verona": 19.19078790845038,
+            "verona_freeport": -7.7180545662880045,
+            "wilkins_freeport": 11.472733342162375
+          },
+          "exterior_cancellation_error_m3": 0.0
+        }
+      },
+      "physical_gates": {
+        "absolute_stage_datum": "unverified",
+        "connected_wet_area": "unmeasured",
+        "managed_outlet_flows": "unmeasured",
+        "all_regional_stage_support": false
+      }
+    },
+    "later_storm": {
+      "original_covered_hours": 123.0,
+      "original_mask_sha256": "9ca9a47f76d9d15ec779a9688d43c0280887ce5cd22b0003f3c7e13880b8a6f2",
+      "point_support": {
+        "SB1": {
+          "covered_hours": 123.0,
+          "original_hours": 123.0,
+          "complete_original_mask": true,
+          "omitted_hours": 0.0,
+          "stage_change_on_supported_subset_m": 0.2865120000000001,
+          "stage_change_on_original_mask_m": 0.2865120000000001,
+          "full_mask_parity_passed": true
+        },
+        "SB2": {
+          "covered_hours": 123.0,
+          "original_hours": 123.0,
+          "complete_original_mask": true,
+          "omitted_hours": 0.0,
+          "stage_change_on_supported_subset_m": 0.27736799999999917,
+          "stage_change_on_original_mask_m": 0.27736799999999917,
+          "full_mask_parity_passed": true
+        },
+        "SB3": {
+          "covered_hours": 122.5,
+          "original_hours": 123.0,
+          "complete_original_mask": false,
+          "omitted_hours": 0.5,
+          "stage_change_on_supported_subset_m": -0.024383999999999517,
+          "stage_change_on_original_mask_m": null,
+          "full_mask_parity_passed": true
+        }
+      },
+      "quality": {
+        "SB1": {
+          "station": "SB1",
+          "rows": 577,
+          "finite_rows": 577,
+          "conflicting_duplicate_times": 0,
+          "flags": {
+            " ": 577
+          },
+          "units": "m, source station datum",
+          "no_discharge_or_storage_inferred": true
+        },
+        "SB2": {
+          "station": "SB2",
+          "rows": 577,
+          "finite_rows": 577,
+          "conflicting_duplicate_times": 0,
+          "flags": {
+            " ": 577
+          },
+          "units": "m, source station datum",
+          "no_discharge_or_storage_inferred": true
+        },
+        "SB3": {
+          "station": "SB3",
+          "rows": 577,
+          "finite_rows": 576,
+          "conflicting_duplicate_times": 0,
+          "flags": {
+            " ": 577
+          },
+          "units": "m, source station datum",
+          "no_discharge_or_storage_inferred": true
+        }
+      },
+      "single_gauge_uniform_footprint": {
+        "SB1": {
+          "status": "conditional_not_observed_storage",
+          "cases": [
+            {
+              "fraction": 0.0,
+              "conditional_area_m2": 0.0,
+              "storage_change_m3": 0.0,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": -16185893.937721543,
+                  "upper_residual_mean_m3s": -36.55350934444793,
+                  "absolute_residual_reduction_m3s": 0.0,
+                  "whole_residual_m3": -25170687.77713018,
+                  "lower_residual_unchanged_m3": -8984793.839408636
+                },
+                "width_p10": {
+                  "upper_residual_m3": -19390905.229662903,
+                  "upper_residual_mean_m3s": -43.79156555931098,
+                  "absolute_residual_reduction_m3s": 0.0,
+                  "whole_residual_m3": -30216211.51603926,
+                  "lower_residual_unchanged_m3": -10825306.286376357
+                },
+                "width_median": {
+                  "upper_residual_m3": -19661961.203611806,
+                  "upper_residual_mean_m3s": -44.40370642188755,
+                  "absolute_residual_reduction_m3s": 0.0,
+                  "whole_residual_m3": -30571382.473757856,
+                  "lower_residual_unchanged_m3": -10909421.27014605
+                },
+                "width_p90": {
+                  "upper_residual_m3": -20273079.344890498,
+                  "upper_residual_mean_m3s": -45.783828692164626,
+                  "absolute_residual_reduction_m3s": 0.0,
+                  "whole_residual_m3": -31409520.22899641,
+                  "lower_residual_unchanged_m3": -11136440.884105913
+                }
+              }
+            },
+            {
+              "fraction": 0.01,
+              "conditional_area_m2": 774685.1039380442,
+              "storage_change_m3": 221956.578499497,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": -16407850.51622104,
+                  "upper_residual_mean_m3s": -37.054766296795485,
+                  "absolute_residual_reduction_m3s": -0.5012569523475561,
+                  "whole_residual_m3": -25392644.355629675,
+                  "lower_residual_unchanged_m3": -8984793.839408636
+                },
+                "width_p10": {
+                  "upper_residual_m3": -19612861.8081624,
+                  "upper_residual_mean_m3s": -44.292822511658535,
+                  "absolute_residual_reduction_m3s": -0.5012569523475519,
+                  "whole_residual_m3": -30438168.094538756,
+                  "lower_residual_unchanged_m3": -10825306.286376357
+                },
+                "width_median": {
+                  "upper_residual_m3": -19883917.782111302,
+                  "upper_residual_mean_m3s": -44.9049633742351,
+                  "absolute_residual_reduction_m3s": -0.5012569523475519,
+                  "whole_residual_m3": -30793339.05225735,
+                  "lower_residual_unchanged_m3": -10909421.27014605
+                },
+                "width_p90": {
+                  "upper_residual_m3": -20495035.923389994,
+                  "upper_residual_mean_m3s": -46.28508564451218,
+                  "absolute_residual_reduction_m3s": -0.5012569523475519,
+                  "whole_residual_m3": -31631476.807495907,
+                  "lower_residual_unchanged_m3": -11136440.884105913
+                }
+              }
+            },
+            {
+              "fraction": 0.1,
+              "conditional_area_m2": 7746851.039380442,
+              "storage_change_m3": 2219565.78499497,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": -18405459.722716514,
+                  "upper_residual_mean_m3s": -41.56607886792347,
+                  "absolute_residual_reduction_m3s": -5.012569523475544,
+                  "whole_residual_m3": -27390253.56212515,
+                  "lower_residual_unchanged_m3": -8984793.839408636
+                },
+                "width_p10": {
+                  "upper_residual_m3": -21610471.014657874,
+                  "upper_residual_mean_m3s": -48.80413508278652,
+                  "absolute_residual_reduction_m3s": -5.012569523475544,
+                  "whole_residual_m3": -32435777.30103423,
+                  "lower_residual_unchanged_m3": -10825306.286376357
+                },
+                "width_median": {
+                  "upper_residual_m3": -21881526.988606777,
+                  "upper_residual_mean_m3s": -49.41627594536309,
+                  "absolute_residual_reduction_m3s": -5.012569523475544,
+                  "whole_residual_m3": -32790948.258752827,
+                  "lower_residual_unchanged_m3": -10909421.27014605
+                },
+                "width_p90": {
+                  "upper_residual_m3": -22492645.12988547,
+                  "upper_residual_mean_m3s": -50.796398215640174,
+                  "absolute_residual_reduction_m3s": -5.012569523475544,
+                  "whole_residual_m3": -33629086.013991386,
+                  "lower_residual_unchanged_m3": -11136440.884105913
+                }
+              }
+            },
+            {
+              "fraction": 0.25,
+              "conditional_area_m2": 19367127.598451104,
+              "storage_change_m3": 5548914.462487425,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": -21734808.40020897,
+                  "upper_residual_mean_m3s": -49.08493315313679,
+                  "absolute_residual_reduction_m3s": -12.531423808688857,
+                  "whole_residual_m3": -30719602.239617605,
+                  "lower_residual_unchanged_m3": -8984793.839408636
+                },
+                "width_p10": {
+                  "upper_residual_m3": -24939819.69215033,
+                  "upper_residual_mean_m3s": -56.32298936799984,
+                  "absolute_residual_reduction_m3s": -12.531423808688857,
+                  "whole_residual_m3": -35765125.97852668,
+                  "lower_residual_unchanged_m3": -10825306.286376357
+                },
+                "width_median": {
+                  "upper_residual_m3": -25210875.66609923,
+                  "upper_residual_mean_m3s": -56.935130230576405,
+                  "absolute_residual_reduction_m3s": -12.531423808688857,
+                  "whole_residual_m3": -36120296.93624528,
+                  "lower_residual_unchanged_m3": -10909421.27014605
+                },
+                "width_p90": {
+                  "upper_residual_m3": -25821993.807377923,
+                  "upper_residual_mean_m3s": -58.31525250085348,
+                  "absolute_residual_reduction_m3s": -12.531423808688857,
+                  "whole_residual_m3": -36958434.69148384,
+                  "lower_residual_unchanged_m3": -11136440.884105913
+                }
+              }
+            },
+            {
+              "fraction": 0.5,
+              "conditional_area_m2": 38734255.19690221,
+              "storage_change_m3": 11097828.92497485,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": -27283722.862696394,
+                  "upper_residual_mean_m3s": -61.616356961825645,
+                  "absolute_residual_reduction_m3s": -25.062847617377713,
+                  "whole_residual_m3": -36268516.70210503,
+                  "lower_residual_unchanged_m3": -8984793.839408636
+                },
+                "width_p10": {
+                  "upper_residual_m3": -30488734.154637754,
+                  "upper_residual_mean_m3s": -68.8544131766887,
+                  "absolute_residual_reduction_m3s": -25.062847617377713,
+                  "whole_residual_m3": -41314040.44101411,
+                  "lower_residual_unchanged_m3": -10825306.286376357
+                },
+                "width_median": {
+                  "upper_residual_m3": -30759790.128586657,
+                  "upper_residual_mean_m3s": -69.46655403926526,
+                  "absolute_residual_reduction_m3s": -25.062847617377713,
+                  "whole_residual_m3": -41669211.39873271,
+                  "lower_residual_unchanged_m3": -10909421.27014605
+                },
+                "width_p90": {
+                  "upper_residual_m3": -31370908.26986535,
+                  "upper_residual_mean_m3s": -70.84667630954235,
+                  "absolute_residual_reduction_m3s": -25.062847617377713,
+                  "whole_residual_m3": -42507349.15397126,
+                  "lower_residual_unchanged_m3": -11136440.884105913
+                }
+              }
+            },
+            {
+              "fraction": 1.0,
+              "conditional_area_m2": 77468510.39380442,
+              "storage_change_m3": 22195657.8499497,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": -38381551.78767124,
+                  "upper_residual_mean_m3s": -86.67920457920334,
+                  "absolute_residual_reduction_m3s": -50.12569523475541,
+                  "whole_residual_m3": -47366345.627079874,
+                  "lower_residual_unchanged_m3": -8984793.839408636
+                },
+                "width_p10": {
+                  "upper_residual_m3": -41586563.0796126,
+                  "upper_residual_mean_m3s": -93.9172607940664,
+                  "absolute_residual_reduction_m3s": -50.12569523475541,
+                  "whole_residual_m3": -52411869.365988955,
+                  "lower_residual_unchanged_m3": -10825306.286376357
+                },
+                "width_median": {
+                  "upper_residual_m3": -41857619.05356151,
+                  "upper_residual_mean_m3s": -94.52940165664297,
+                  "absolute_residual_reduction_m3s": -50.125695234755426,
+                  "whole_residual_m3": -52767040.32370756,
+                  "lower_residual_unchanged_m3": -10909421.27014605
+                },
+                "width_p90": {
+                  "upper_residual_m3": -42468737.19484019,
+                  "upper_residual_mean_m3s": -95.90952392692004,
+                  "absolute_residual_reduction_m3s": -50.12569523475541,
+                  "whole_residual_m3": -53605178.078946106,
+                  "lower_residual_unchanged_m3": -11136440.884105913
+                }
+              }
+            }
+          ]
+        },
+        "SB2": {
+          "status": "conditional_not_observed_storage",
+          "cases": [
+            {
+              "fraction": 0.0,
+              "conditional_area_m2": 0.0,
+              "storage_change_m3": 0.0,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": -16185893.937721543,
+                  "upper_residual_mean_m3s": -36.55350934444793,
+                  "absolute_residual_reduction_m3s": 0.0,
+                  "whole_residual_m3": -25170687.77713018,
+                  "lower_residual_unchanged_m3": -8984793.839408636
+                },
+                "width_p10": {
+                  "upper_residual_m3": -19390905.229662903,
+                  "upper_residual_mean_m3s": -43.79156555931098,
+                  "absolute_residual_reduction_m3s": 0.0,
+                  "whole_residual_m3": -30216211.51603926,
+                  "lower_residual_unchanged_m3": -10825306.286376357
+                },
+                "width_median": {
+                  "upper_residual_m3": -19661961.203611806,
+                  "upper_residual_mean_m3s": -44.40370642188755,
+                  "absolute_residual_reduction_m3s": 0.0,
+                  "whole_residual_m3": -30571382.473757856,
+                  "lower_residual_unchanged_m3": -10909421.27014605
+                },
+                "width_p90": {
+                  "upper_residual_m3": -20273079.344890498,
+                  "upper_residual_mean_m3s": -45.783828692164626,
+                  "absolute_residual_reduction_m3s": 0.0,
+                  "whole_residual_m3": -31409520.22899641,
+                  "lower_residual_unchanged_m3": -11136440.884105913
+                }
+              }
+            },
+            {
+              "fraction": 0.01,
+              "conditional_area_m2": 774685.1039380442,
+              "storage_change_m3": 214872.8579090868,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": -16400766.79563063,
+                  "upper_residual_mean_m3s": -37.03876873448652,
+                  "absolute_residual_reduction_m3s": -0.48525939003858876,
+                  "whole_residual_m3": -25385560.635039266,
+                  "lower_residual_unchanged_m3": -8984793.839408636
+                },
+                "width_p10": {
+                  "upper_residual_m3": -19605778.08757199,
+                  "upper_residual_mean_m3s": -44.27682494934957,
+                  "absolute_residual_reduction_m3s": -0.48525939003858876,
+                  "whole_residual_m3": -30431084.373948347,
+                  "lower_residual_unchanged_m3": -10825306.286376357
+                },
+                "width_median": {
+                  "upper_residual_m3": -19876834.061520893,
+                  "upper_residual_mean_m3s": -44.888965811926134,
+                  "absolute_residual_reduction_m3s": -0.48525939003858876,
+                  "whole_residual_m3": -30786255.331666943,
+                  "lower_residual_unchanged_m3": -10909421.27014605
+                },
+                "width_p90": {
+                  "upper_residual_m3": -20487952.202799585,
+                  "upper_residual_mean_m3s": -46.26908808220322,
+                  "absolute_residual_reduction_m3s": -0.48525939003858876,
+                  "whole_residual_m3": -31624393.086905498,
+                  "lower_residual_unchanged_m3": -11136440.884105913
+                }
+              }
+            },
+            {
+              "fraction": 0.1,
+              "conditional_area_m2": 7746851.039380442,
+              "storage_change_m3": 2148728.579090868,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": -18334622.51681241,
+                  "upper_residual_mean_m3s": -41.40610324483381,
+                  "absolute_residual_reduction_m3s": -4.852593900385879,
+                  "whole_residual_m3": -27319416.356221046,
+                  "lower_residual_unchanged_m3": -8984793.839408636
+                },
+                "width_p10": {
+                  "upper_residual_m3": -21539633.80875377,
+                  "upper_residual_mean_m3s": -48.64415945969686,
+                  "absolute_residual_reduction_m3s": -4.852593900385879,
+                  "whole_residual_m3": -32364940.095130127,
+                  "lower_residual_unchanged_m3": -10825306.286376357
+                },
+                "width_median": {
+                  "upper_residual_m3": -21810689.782702673,
+                  "upper_residual_mean_m3s": -49.256300322273425,
+                  "absolute_residual_reduction_m3s": -4.852593900385879,
+                  "whole_residual_m3": -32720111.052848723,
+                  "lower_residual_unchanged_m3": -10909421.27014605
+                },
+                "width_p90": {
+                  "upper_residual_m3": -22421807.923981365,
+                  "upper_residual_mean_m3s": -50.63642259255051,
+                  "absolute_residual_reduction_m3s": -4.852593900385879,
+                  "whole_residual_m3": -33558248.808087274,
+                  "lower_residual_unchanged_m3": -11136440.884105913
+                }
+              }
+            },
+            {
+              "fraction": 0.25,
+              "conditional_area_m2": 19367127.598451104,
+              "storage_change_m3": 5371821.44772717,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": -21557715.385448713,
+                  "upper_residual_mean_m3s": -48.684994095412634,
+                  "absolute_residual_reduction_m3s": -12.131484750964702,
+                  "whole_residual_m3": -30542509.22485735,
+                  "lower_residual_unchanged_m3": -8984793.839408636
+                },
+                "width_p10": {
+                  "upper_residual_m3": -24762726.677390072,
+                  "upper_residual_mean_m3s": -55.923050310275684,
+                  "absolute_residual_reduction_m3s": -12.131484750964702,
+                  "whole_residual_m3": -35588032.963766426,
+                  "lower_residual_unchanged_m3": -10825306.286376357
+                },
+                "width_median": {
+                  "upper_residual_m3": -25033782.651338976,
+                  "upper_residual_mean_m3s": -56.53519117285225,
+                  "absolute_residual_reduction_m3s": -12.131484750964702,
+                  "whole_residual_m3": -35943203.92148502,
+                  "lower_residual_unchanged_m3": -10909421.27014605
+                },
+                "width_p90": {
+                  "upper_residual_m3": -25644900.792617667,
+                  "upper_residual_mean_m3s": -57.91531344312933,
+                  "absolute_residual_reduction_m3s": -12.131484750964702,
+                  "whole_residual_m3": -36781341.676723585,
+                  "lower_residual_unchanged_m3": -11136440.884105913
+                }
+              }
+            },
+            {
+              "fraction": 0.5,
+              "conditional_area_m2": 38734255.19690221,
+              "storage_change_m3": 10743642.89545434,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": -26929536.833175883,
+                  "upper_residual_mean_m3s": -60.81647884637733,
+                  "absolute_residual_reduction_m3s": -24.262969501929405,
+                  "whole_residual_m3": -35914330.67258452,
+                  "lower_residual_unchanged_m3": -8984793.839408636
+                },
+                "width_p10": {
+                  "upper_residual_m3": -30134548.125117242,
+                  "upper_residual_mean_m3s": -68.05453506124039,
+                  "absolute_residual_reduction_m3s": -24.262969501929405,
+                  "whole_residual_m3": -40959854.4114936,
+                  "lower_residual_unchanged_m3": -10825306.286376357
+                },
+                "width_median": {
+                  "upper_residual_m3": -30405604.099066146,
+                  "upper_residual_mean_m3s": -68.66667592381695,
+                  "absolute_residual_reduction_m3s": -24.262969501929405,
+                  "whole_residual_m3": -41315025.369212195,
+                  "lower_residual_unchanged_m3": -10909421.27014605
+                },
+                "width_p90": {
+                  "upper_residual_m3": -31016722.240344837,
+                  "upper_residual_mean_m3s": -70.04679819409404,
+                  "absolute_residual_reduction_m3s": -24.262969501929405,
+                  "whole_residual_m3": -42153163.12445075,
+                  "lower_residual_unchanged_m3": -11136440.884105913
+                }
+              }
+            },
+            {
+              "fraction": 1.0,
+              "conditional_area_m2": 77468510.39380442,
+              "storage_change_m3": 21487285.79090868,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": -37673179.72863022,
+                  "upper_residual_mean_m3s": -85.07944834830674,
+                  "absolute_residual_reduction_m3s": -48.52593900385881,
+                  "whole_residual_m3": -46657973.56803886,
+                  "lower_residual_unchanged_m3": -8984793.839408636
+                },
+                "width_p10": {
+                  "upper_residual_m3": -40878191.02057158,
+                  "upper_residual_mean_m3s": -92.31750456316979,
+                  "absolute_residual_reduction_m3s": -48.52593900385881,
+                  "whole_residual_m3": -51703497.30694794,
+                  "lower_residual_unchanged_m3": -10825306.286376357
+                },
+                "width_median": {
+                  "upper_residual_m3": -41149246.994520485,
+                  "upper_residual_mean_m3s": -92.92964542574636,
+                  "absolute_residual_reduction_m3s": -48.52593900385881,
+                  "whole_residual_m3": -52058668.264666535,
+                  "lower_residual_unchanged_m3": -10909421.27014605
+                },
+                "width_p90": {
+                  "upper_residual_m3": -41760365.13579918,
+                  "upper_residual_mean_m3s": -94.30976769602343,
+                  "absolute_residual_reduction_m3s": -48.52593900385881,
+                  "whole_residual_m3": -52896806.01990509,
+                  "lower_residual_unchanged_m3": -11136440.884105913
+                }
+              }
+            }
+          ]
+        },
+        "SB3": {
+          "status": "missing_original_stage_support",
+          "cases": null
+        }
+      },
+      "individual_geographic_sectors": {
+        "SB1": {
+          "area_m2": 47592452.50496116,
+          "status": "conditional_not_observed_storage",
+          "storage_change_by_fraction_m3": {
+            "0.0": 0.0,
+            "0.01": 136358.0875210144,
+            "0.1": 1363580.8752101439,
+            "0.25": 3408952.1880253595,
+            "0.5": 6817904.376050719,
+            "1.0": 13635808.752101438
+          }
+        },
+        "SB2": {
+          "area_m2": 15725033.7692447,
+          "status": "conditional_not_observed_storage",
+          "storage_change_by_fraction_m3": {
+            "0.0": 0.0,
+            "0.01": 43616.21166507852,
+            "0.1": 436162.11665078514,
+            "0.25": 1090405.2916269628,
+            "0.5": 2180810.5832539257,
+            "1.0": 4361621.166507851
+          }
+        },
+        "SB3": {
+          "area_m2": 14151024.119598625,
+          "status": "missing_original_stage_support",
+          "storage_change_by_fraction_m3": null
+        }
+      },
+      "regional_proxy": {
+        "status": "missing_original_stage_support",
+        "cases": null
+      },
+      "paired_temporal_coherence": {
+        "SB1_SB2": {
+          "covered_hours": 123.0,
+          "original_hours": 123.0,
+          "complete_original_mask": true,
+          "omitted_hours": 0.0,
+          "increments": 492,
+          "signed_stage_change_a_m": 0.2865120000000001,
+          "signed_stage_change_b_m": 0.27736799999999917,
+          "cumulative_change_difference_m": 0.00914400000000093,
+          "maximum_absolute_cumulative_difference_m": 0.08839200000000069,
+          "same_direction_fraction_all": 0.5203252032520326,
+          "same_direction_fraction_when_either_changes": 0.313953488372093,
+          "increment_rate_correlation": 0.15321555762239403,
+          "absolute_increment_difference_m": 1.1064240000000414,
+          "meaning": "Constant gauge offsets cancel; these are temporal differences, not an absolute hydraulic gradient or measured inter-gauge flow.",
+          "budget_correction_not_computed_on_subset": true
+        },
+        "SB1_SB3": {
+          "covered_hours": 122.5,
+          "original_hours": 123.0,
+          "complete_original_mask": false,
+          "omitted_hours": 0.5,
+          "increments": 490,
+          "signed_stage_change_a_m": 0.2865120000000001,
+          "signed_stage_change_b_m": -0.024383999999999517,
+          "cumulative_change_difference_m": 0.3108959999999996,
+          "maximum_absolute_cumulative_difference_m": 0.32308800000000026,
+          "same_direction_fraction_all": 0.3816326530612245,
+          "same_direction_fraction_when_either_changes": 0.0790273556231003,
+          "increment_rate_correlation": -0.1738559342651414,
+          "absolute_increment_difference_m": 1.3411200000000036,
+          "meaning": "Constant gauge offsets cancel; these are temporal differences, not an absolute hydraulic gradient or measured inter-gauge flow.",
+          "budget_correction_not_computed_on_subset": true
+        },
+        "SB2_SB3": {
+          "covered_hours": 122.5,
+          "original_hours": 123.0,
+          "complete_original_mask": false,
+          "omitted_hours": 0.5,
+          "increments": 490,
+          "signed_stage_change_a_m": 0.27736799999999917,
+          "signed_stage_change_b_m": -0.024383999999999517,
+          "cumulative_change_difference_m": 0.3017519999999987,
+          "maximum_absolute_cumulative_difference_m": 0.31699199999999905,
+          "same_direction_fraction_all": 0.37755102040816324,
+          "same_direction_fraction_when_either_changes": 0.07575757575757576,
+          "increment_rate_correlation": -0.17000100671195864,
+          "absolute_increment_difference_m": 1.3014960000000197,
+          "meaning": "Constant gauge offsets cancel; these are temporal differences, not an absolute hydraulic gradient or measured inter-gauge flow.",
+          "budget_correction_not_computed_on_subset": true
+        }
+      },
+      "unresolved_mainstem_reference": {
+        "zero_storage": {
+          "storage_change_m3": {
+            "wilkins_verona": 0.0,
+            "verona_freeport": 0.0,
+            "wilkins_freeport": 0.0
+          },
+          "unresolved_residual_m3": {
+            "wilkins_verona": -16185893.937721543,
+            "verona_freeport": -8984793.839408636,
+            "wilkins_freeport": -25170687.77713018
+          },
+          "unresolved_mean_m3s": {
+            "wilkins_verona": -36.55350934444793,
+            "verona_freeport": -20.290862329287798,
+            "wilkins_freeport": -56.84437167373572
+          },
+          "absolute_mean_residual_reduction_m3s": {
+            "wilkins_verona": 0.0,
+            "verona_freeport": 0.0,
+            "wilkins_freeport": 0.0
+          },
+          "exterior_cancellation_error_m3": 0.0
+        },
+        "width_p10": {
+          "storage_change_m3": {
+            "wilkins_verona": 3205011.2919413606,
+            "verona_freeport": 1840512.446967721,
+            "wilkins_freeport": 5045523.738909082
+          },
+          "unresolved_residual_m3": {
+            "wilkins_verona": -19390905.229662903,
+            "verona_freeport": -10825306.286376357,
+            "wilkins_freeport": -30216211.51603926
+          },
+          "unresolved_mean_m3s": {
+            "wilkins_verona": -43.79156555931098,
+            "verona_freeport": -24.447394504011648,
+            "wilkins_freeport": -68.23896006332262
+          },
+          "absolute_mean_residual_reduction_m3s": {
+            "wilkins_verona": -7.238056214863052,
+            "verona_freeport": -4.156532174723851,
+            "wilkins_freeport": -11.394588389586904
+          },
+          "exterior_cancellation_error_m3": 0.0
+        },
+        "width_median": {
+          "storage_change_m3": {
+            "wilkins_verona": 3476067.265890264,
+            "verona_freeport": 1924627.4307374144,
+            "wilkins_freeport": 5400694.696627678
+          },
+          "unresolved_residual_m3": {
+            "wilkins_verona": -19661961.203611806,
+            "verona_freeport": -10909421.27014605,
+            "wilkins_freeport": -30571382.473757856
+          },
+          "unresolved_mean_m3s": {
+            "wilkins_verona": -44.40370642188755,
+            "verona_freeport": -24.63735607530725,
+            "wilkins_freeport": -69.0410624971948
+          },
+          "absolute_mean_residual_reduction_m3s": {
+            "wilkins_verona": -7.850197077439619,
+            "verona_freeport": -4.346493746019452,
+            "wilkins_freeport": -12.19669082345907
+          },
+          "exterior_cancellation_error_m3": 0.0
+        },
+        "width_p90": {
+          "storage_change_m3": {
+            "wilkins_verona": 4087185.4071689546,
+            "verona_freeport": 2151647.044697277,
+            "wilkins_freeport": 6238832.451866232
+          },
+          "unresolved_residual_m3": {
+            "wilkins_verona": -20273079.344890498,
+            "verona_freeport": -11136440.884105913,
+            "wilkins_freeport": -31409520.22899641
+          },
+          "unresolved_mean_m3s": {
+            "wilkins_verona": -45.783828692164626,
+            "verona_freeport": -25.15004716374416,
+            "wilkins_freeport": -70.93387585590878
+          },
+          "absolute_mean_residual_reduction_m3s": {
+            "wilkins_verona": -9.2303193477167,
+            "verona_freeport": -4.859184834456363,
+            "wilkins_freeport": -14.089504182173062
+          },
+          "exterior_cancellation_error_m3": 0.0
+        }
+      },
+      "physical_gates": {
+        "absolute_stage_datum": "unverified",
+        "connected_wet_area": "unmeasured",
+        "managed_outlet_flows": "unmeasured",
+        "all_regional_stage_support": false
+      }
+    },
+    "november_full": {
+      "original_covered_hours": 303.0,
+      "original_mask_sha256": "d609795ce0c8afe1a5c705a60dcbc3768f3b7ddfe7ce954c8bec50743267298e",
+      "point_support": {
+        "SB1": {
+          "covered_hours": 301.0,
+          "original_hours": 303.0,
+          "complete_original_mask": false,
+          "omitted_hours": 2.0,
+          "stage_change_on_supported_subset_m": -0.9113520000000008,
+          "stage_change_on_original_mask_m": null,
+          "full_mask_parity_passed": true
+        },
+        "SB2": {
+          "covered_hours": 303.0,
+          "original_hours": 303.0,
+          "complete_original_mask": true,
+          "omitted_hours": 0.0,
+          "stage_change_on_supported_subset_m": -0.7437120000000039,
+          "stage_change_on_original_mask_m": -0.7437120000000039,
+          "full_mask_parity_passed": true
+        },
+        "SB3": {
+          "covered_hours": 302.5,
+          "original_hours": 303.0,
+          "complete_original_mask": false,
+          "omitted_hours": 0.5,
+          "stage_change_on_supported_subset_m": -0.027432000000002787,
+          "stage_change_on_original_mask_m": null,
+          "full_mask_parity_passed": true
+        }
+      },
+      "quality": {
+        "SB1": {
+          "station": "SB1",
+          "rows": 1344,
+          "finite_rows": 1341,
+          "conflicting_duplicate_times": 0,
+          "flags": {
+            " ": 1344
+          },
+          "units": "m, source station datum",
+          "no_discharge_or_storage_inferred": true
+        },
+        "SB2": {
+          "station": "SB2",
+          "rows": 1345,
+          "finite_rows": 1345,
+          "conflicting_duplicate_times": 0,
+          "flags": {
+            " ": 1345
+          },
+          "units": "m, source station datum",
+          "no_discharge_or_storage_inferred": true
+        },
+        "SB3": {
+          "station": "SB3",
+          "rows": 1345,
+          "finite_rows": 1343,
+          "conflicting_duplicate_times": 0,
+          "flags": {
+            " ": 1345
+          },
+          "units": "m, source station datum",
+          "no_discharge_or_storage_inferred": true
+        }
+      },
+      "single_gauge_uniform_footprint": {
+        "SB1": {
+          "status": "missing_original_stage_support",
+          "cases": null
+        },
+        "SB2": {
+          "status": "conditional_not_observed_storage",
+          "cases": [
+            {
+              "fraction": 0.0,
+              "conditional_area_m2": 0.0,
+              "storage_change_m3": -0.0,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": -66310412.42632155,
+                  "upper_residual_mean_m3s": -60.79062378650674,
+                  "absolute_residual_reduction_m3s": 0.0,
+                  "whole_residual_m3": -63346997.796775505,
+                  "lower_residual_unchanged_m3": 2963414.6295460463
+                },
+                "width_p10": {
+                  "upper_residual_m3": -59430717.45180353,
+                  "upper_residual_mean_m3s": -54.48360602475571,
+                  "absolute_residual_reduction_m3s": 0.0,
+                  "whole_residual_m3": -54284531.269409284,
+                  "lower_residual_unchanged_m3": 5146186.18239424
+                },
+                "width_median": {
+                  "upper_residual_m3": -58826504.35050312,
+                  "upper_residual_mean_m3s": -53.92968862349021,
+                  "absolute_residual_reduction_m3s": 0.0,
+                  "whole_residual_m3": -53579070.83300395,
+                  "lower_residual_unchanged_m3": 5247433.517499166
+                },
+                "width_p90": {
+                  "upper_residual_m3": -57497147.11483839,
+                  "upper_residual_mean_m3s": -52.71098928753061,
+                  "absolute_residual_reduction_m3s": 0.0,
+                  "whole_residual_m3": -51958080.61420636,
+                  "lower_residual_unchanged_m3": 5539066.5006320365
+                }
+              }
+            },
+            {
+              "fraction": 0.01,
+              "conditional_area_m2": 774685.1039380442,
+              "storage_change_m3": -576142.6080199737,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": -65734269.81830158,
+                  "upper_residual_mean_m3s": -60.2624402441342,
+                  "absolute_residual_reduction_m3s": 0.5281835423725434,
+                  "whole_residual_m3": -62770855.188755535,
+                  "lower_residual_unchanged_m3": 2963414.6295460463
+                },
+                "width_p10": {
+                  "upper_residual_m3": -58854574.84378356,
+                  "upper_residual_mean_m3s": -53.95542248238316,
+                  "absolute_residual_reduction_m3s": 0.5281835423725434,
+                  "whole_residual_m3": -53708388.66138932,
+                  "lower_residual_unchanged_m3": 5146186.18239424
+                },
+                "width_median": {
+                  "upper_residual_m3": -58250361.74248315,
+                  "upper_residual_mean_m3s": -53.40150508111766,
+                  "absolute_residual_reduction_m3s": 0.5281835423725434,
+                  "whole_residual_m3": -53002928.22498398,
+                  "lower_residual_unchanged_m3": 5247433.517499166
+                },
+                "width_p90": {
+                  "upper_residual_m3": -56921004.50681842,
+                  "upper_residual_mean_m3s": -52.18280574515807,
+                  "absolute_residual_reduction_m3s": 0.5281835423725434,
+                  "whole_residual_m3": -51381938.00618638,
+                  "lower_residual_unchanged_m3": 5539066.5006320365
+                }
+              }
+            },
+            {
+              "fraction": 0.1,
+              "conditional_area_m2": 7746851.039380442,
+              "storage_change_m3": -5761426.080199737,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": -60548986.34612182,
+                  "upper_residual_mean_m3s": -55.508788362781274,
+                  "absolute_residual_reduction_m3s": 5.281835423725462,
+                  "whole_residual_m3": -57585571.71657577,
+                  "lower_residual_unchanged_m3": 2963414.6295460463
+                },
+                "width_p10": {
+                  "upper_residual_m3": -53669291.37160379,
+                  "upper_residual_mean_m3s": -49.20177060103024,
+                  "absolute_residual_reduction_m3s": 5.281835423725468,
+                  "whole_residual_m3": -48523105.18920955,
+                  "lower_residual_unchanged_m3": 5146186.18239424
+                },
+                "width_median": {
+                  "upper_residual_m3": -53065078.27030338,
+                  "upper_residual_mean_m3s": -48.64785319976475,
+                  "absolute_residual_reduction_m3s": 5.281835423725462,
+                  "whole_residual_m3": -47817644.75280422,
+                  "lower_residual_unchanged_m3": 5247433.517499166
+                },
+                "width_p90": {
+                  "upper_residual_m3": -51735721.03463866,
+                  "upper_residual_mean_m3s": -47.42915386380515,
+                  "absolute_residual_reduction_m3s": 5.281835423725462,
+                  "whole_residual_m3": -46196654.534006625,
+                  "lower_residual_unchanged_m3": 5539066.5006320365
+                }
+              }
+            },
+            {
+              "fraction": 0.25,
+              "conditional_area_m2": 19367127.598451104,
+              "storage_change_m3": -14403565.200499343,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": -51906847.22582221,
+                  "upper_residual_mean_m3s": -47.58603522719308,
+                  "absolute_residual_reduction_m3s": 13.204588559313661,
+                  "whole_residual_m3": -48943432.596276164,
+                  "lower_residual_unchanged_m3": 2963414.6295460463
+                },
+                "width_p10": {
+                  "upper_residual_m3": -45027152.25130419,
+                  "upper_residual_mean_m3s": -41.279017465442045,
+                  "absolute_residual_reduction_m3s": 13.204588559313661,
+                  "whole_residual_m3": -39880966.06890994,
+                  "lower_residual_unchanged_m3": 5146186.18239424
+                },
+                "width_median": {
+                  "upper_residual_m3": -44422939.150003776,
+                  "upper_residual_mean_m3s": -40.725100064176544,
+                  "absolute_residual_reduction_m3s": 13.204588559313661,
+                  "whole_residual_m3": -39175505.63250461,
+                  "lower_residual_unchanged_m3": 5247433.517499166
+                },
+                "width_p90": {
+                  "upper_residual_m3": -43093581.91433905,
+                  "upper_residual_mean_m3s": -39.50640072821695,
+                  "absolute_residual_reduction_m3s": 13.204588559313661,
+                  "whole_residual_m3": -37554515.41370702,
+                  "lower_residual_unchanged_m3": 5539066.5006320365
+                }
+              }
+            },
+            {
+              "fraction": 0.5,
+              "conditional_area_m2": 38734255.19690221,
+              "storage_change_m3": -28807130.400998686,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": -37503282.02532287,
+                  "upper_residual_mean_m3s": -34.381446667879416,
+                  "absolute_residual_reduction_m3s": 26.409177118627323,
+                  "whole_residual_m3": -34539867.39577682,
+                  "lower_residual_unchanged_m3": 2963414.6295460463
+                },
+                "width_p10": {
+                  "upper_residual_m3": -30623587.050804842,
+                  "upper_residual_mean_m3s": -28.074428906128386,
+                  "absolute_residual_reduction_m3s": 26.409177118627323,
+                  "whole_residual_m3": -25477400.868410602,
+                  "lower_residual_unchanged_m3": 5146186.18239424
+                },
+                "width_median": {
+                  "upper_residual_m3": -30019373.94950443,
+                  "upper_residual_mean_m3s": -27.52051150486288,
+                  "absolute_residual_reduction_m3s": 26.409177118627323,
+                  "whole_residual_m3": -24771940.432005264,
+                  "lower_residual_unchanged_m3": 5247433.517499166
+                },
+                "width_p90": {
+                  "upper_residual_m3": -28690016.713839706,
+                  "upper_residual_mean_m3s": -26.301812168903286,
+                  "absolute_residual_reduction_m3s": 26.409177118627323,
+                  "whole_residual_m3": -23150950.21320767,
+                  "lower_residual_unchanged_m3": 5539066.5006320365
+                }
+              }
+            },
+            {
+              "fraction": 1.0,
+              "conditional_area_m2": 77468510.39380442,
+              "storage_change_m3": -57614260.80199737,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": -8696151.62432418,
+                  "upper_residual_mean_m3s": -7.972269549252091,
+                  "absolute_residual_reduction_m3s": 52.818354237254646,
+                  "whole_residual_m3": -5732736.994778134,
+                  "lower_residual_unchanged_m3": 2963414.6295460463
+                },
+                "width_p10": {
+                  "upper_residual_m3": -1816456.6498061568,
+                  "upper_residual_mean_m3s": -1.6652517875010604,
+                  "absolute_residual_reduction_m3s": 52.818354237254646,
+                  "whole_residual_m3": 3329729.5325880833,
+                  "lower_residual_unchanged_m3": 5146186.18239424
+                },
+                "width_median": {
+                  "upper_residual_m3": -1212243.5485057458,
+                  "upper_residual_mean_m3s": -1.1113343862355571,
+                  "absolute_residual_reduction_m3s": 52.818354237254646,
+                  "whole_residual_m3": 4035189.96899342,
+                  "lower_residual_unchanged_m3": 5247433.517499166
+                },
+                "width_p90": {
+                  "upper_residual_m3": 117113.68715897948,
+                  "upper_residual_mean_m3s": 0.10736494972403693,
+                  "absolute_residual_reduction_m3s": 52.60362433780657,
+                  "whole_residual_m3": 5656180.187791016,
+                  "lower_residual_unchanged_m3": 5539066.5006320365
+                }
+              }
+            }
+          ]
+        },
+        "SB3": {
+          "status": "missing_original_stage_support",
+          "cases": null
+        }
+      },
+      "individual_geographic_sectors": {
+        "SB1": {
+          "area_m2": 47592452.50496116,
+          "status": "missing_original_stage_support",
+          "storage_change_by_fraction_m3": null
+        },
+        "SB2": {
+          "area_m2": 15725033.7692447,
+          "status": "conditional_not_observed_storage",
+          "storage_change_by_fraction_m3": {
+            "0.0": -0.0,
+            "0.01": -116948.96314592577,
+            "0.1": -1169489.6314592576,
+            "0.25": -2923724.078648144,
+            "0.5": -5847448.157296288,
+            "1.0": -11694896.314592576
+          }
+        },
+        "SB3": {
+          "area_m2": 14151024.119598625,
+          "status": "missing_original_stage_support",
+          "storage_change_by_fraction_m3": null
+        }
+      },
+      "regional_proxy": {
+        "status": "missing_original_stage_support",
+        "cases": null
+      },
+      "paired_temporal_coherence": {
+        "SB1_SB2": {
+          "covered_hours": 301.0,
+          "original_hours": 303.0,
+          "complete_original_mask": false,
+          "omitted_hours": 2.0,
+          "increments": 1204,
+          "signed_stage_change_a_m": -0.9113520000000008,
+          "signed_stage_change_b_m": -0.7071360000000055,
+          "cumulative_change_difference_m": -0.2042159999999953,
+          "maximum_absolute_cumulative_difference_m": 0.3352799999999956,
+          "same_direction_fraction_all": 0.4850498338870432,
+          "same_direction_fraction_when_either_changes": 0.3361884368308351,
+          "increment_rate_correlation": 0.21837883471622827,
+          "absolute_increment_difference_m": 3.52044000000015,
+          "meaning": "Constant gauge offsets cancel; these are temporal differences, not an absolute hydraulic gradient or measured inter-gauge flow.",
+          "budget_correction_not_computed_on_subset": true
+        },
+        "SB1_SB3": {
+          "covered_hours": 300.5,
+          "original_hours": 303.0,
+          "complete_original_mask": false,
+          "omitted_hours": 2.5,
+          "increments": 1202,
+          "signed_stage_change_a_m": -0.9144000000000005,
+          "signed_stage_change_b_m": -0.03962400000000521,
+          "cumulative_change_difference_m": -0.8747759999999953,
+          "maximum_absolute_cumulative_difference_m": 1.0027919999999924,
+          "same_direction_fraction_all": 0.3668885191347754,
+          "same_direction_fraction_when_either_changes": 0.15725359911406422,
+          "increment_rate_correlation": -0.057982220973857045,
+          "absolute_increment_difference_m": 3.9654480000001175,
+          "meaning": "Constant gauge offsets cancel; these are temporal differences, not an absolute hydraulic gradient or measured inter-gauge flow.",
+          "budget_correction_not_computed_on_subset": true
+        },
+        "SB2_SB3": {
+          "covered_hours": 302.5,
+          "original_hours": 303.0,
+          "complete_original_mask": false,
+          "omitted_hours": 0.5,
+          "increments": 1210,
+          "signed_stage_change_a_m": -0.7437120000000039,
+          "signed_stage_change_b_m": -0.027432000000002787,
+          "cumulative_change_difference_m": -0.7162800000000011,
+          "maximum_absolute_cumulative_difference_m": 0.8168640000000007,
+          "same_direction_fraction_all": 0.2809917355371901,
+          "same_direction_fraction_when_either_changes": 0.07150480256136606,
+          "increment_rate_correlation": -0.4272037492166558,
+          "absolute_increment_difference_m": 5.007864000000044,
+          "meaning": "Constant gauge offsets cancel; these are temporal differences, not an absolute hydraulic gradient or measured inter-gauge flow.",
+          "budget_correction_not_computed_on_subset": true
+        }
+      },
+      "unresolved_mainstem_reference": {
+        "zero_storage": {
+          "storage_change_m3": {
+            "wilkins_verona": 0.0,
+            "verona_freeport": 0.0,
+            "wilkins_freeport": 0.0
+          },
+          "unresolved_residual_m3": {
+            "wilkins_verona": -66310412.42632155,
+            "verona_freeport": 2963414.6295460463,
+            "wilkins_freeport": -63346997.796775505
+          },
+          "unresolved_mean_m3s": {
+            "wilkins_verona": -60.79062378650674,
+            "verona_freeport": 2.7167350839256015,
+            "wilkins_freeport": -58.07388870258114
+          },
+          "absolute_mean_residual_reduction_m3s": {
+            "wilkins_verona": 0.0,
+            "verona_freeport": 0.0,
+            "wilkins_freeport": 0.0
+          },
+          "exterior_cancellation_error_m3": 0.0
+        },
+        "width_p10": {
+          "storage_change_m3": {
+            "wilkins_verona": -6879694.974518022,
+            "verona_freeport": -2182771.552848194,
+            "wilkins_freeport": -9062466.527366215
+          },
+          "unresolved_residual_m3": {
+            "wilkins_verona": -59430717.45180353,
+            "verona_freeport": 5146186.18239424,
+            "wilkins_freeport": -54284531.26940929
+          },
+          "unresolved_mean_m3s": {
+            "wilkins_verona": -54.48360602475571,
+            "verona_freeport": 4.717809114772864,
+            "wilkins_freeport": -49.765796909982846
+          },
+          "absolute_mean_residual_reduction_m3s": {
+            "wilkins_verona": 6.30701776175103,
+            "verona_freeport": -2.0010740308472625,
+            "wilkins_freeport": 8.308091792598288
+          },
+          "exterior_cancellation_error_m3": 7.450580596923828e-09
+        },
+        "width_median": {
+          "storage_change_m3": {
+            "wilkins_verona": -7483908.075818435,
+            "verona_freeport": -2284018.887953119,
+            "wilkins_freeport": -9767926.963771554
+          },
+          "unresolved_residual_m3": {
+            "wilkins_verona": -58826504.35050312,
+            "verona_freeport": 5247433.517499166,
+            "wilkins_freeport": -53579070.83300395
+          },
+          "unresolved_mean_m3s": {
+            "wilkins_verona": -53.92968862349021,
+            "verona_freeport": 4.810628453886291,
+            "wilkins_freeport": -49.11906016960392
+          },
+          "absolute_mean_residual_reduction_m3s": {
+            "wilkins_verona": 6.860935163016533,
+            "verona_freeport": -2.0938933699606888,
+            "wilkins_freeport": 8.95482853297722
+          },
+          "exterior_cancellation_error_m3": 0.0
+        },
+        "width_p90": {
+          "storage_change_m3": {
+            "wilkins_verona": -8813265.311483163,
+            "verona_freeport": -2575651.87108599,
+            "wilkins_freeport": -11388917.182569154
+          },
+          "unresolved_residual_m3": {
+            "wilkins_verona": -57497147.11483839,
+            "verona_freeport": 5539066.5006320365,
+            "wilkins_freeport": -51958080.61420635
+          },
+          "unresolved_mean_m3s": {
+            "wilkins_verona": -52.71098928753061,
+            "verona_freeport": 5.077985424121779,
+            "wilkins_freeport": -47.63300386340883
+          },
+          "absolute_mean_residual_reduction_m3s": {
+            "wilkins_verona": 8.079634498976127,
+            "verona_freeport": -2.3612503401961775,
+            "wilkins_freeport": 10.440884839172307
+          },
+          "exterior_cancellation_error_m3": -7.450580596923828e-09
+        }
+      },
+      "physical_gates": {
+        "absolute_stage_datum": "unverified",
+        "connected_wet_area": "unmeasured",
+        "managed_outlet_flows": "unmeasured",
+        "all_regional_stage_support": false
+      }
+    },
+    "november_transfer": {
+      "original_covered_hours": 246.0,
+      "original_mask_sha256": "fe0df4b2e6a903cb74cf08cb4d5ce0c99312e46ca568772f3062750a72ce138c",
+      "point_support": {
+        "SB1": {
+          "covered_hours": 244.5,
+          "original_hours": 246.0,
+          "complete_original_mask": false,
+          "omitted_hours": 1.5,
+          "stage_change_on_supported_subset_m": -0.5882640000000041,
+          "stage_change_on_original_mask_m": null,
+          "full_mask_parity_passed": true
+        },
+        "SB2": {
+          "covered_hours": 246.0,
+          "original_hours": 246.0,
+          "complete_original_mask": true,
+          "omitted_hours": 0.0,
+          "stage_change_on_supported_subset_m": -0.6522720000000035,
+          "stage_change_on_original_mask_m": -0.6522720000000035,
+          "full_mask_parity_passed": true
+        },
+        "SB3": {
+          "covered_hours": 245.5,
+          "original_hours": 246.0,
+          "complete_original_mask": false,
+          "omitted_hours": 0.5,
+          "stage_change_on_supported_subset_m": 0.039623999999998105,
+          "stage_change_on_original_mask_m": null,
+          "full_mask_parity_passed": true
+        }
+      },
+      "quality": {
+        "SB1": {
+          "station": "SB1",
+          "rows": 1057,
+          "finite_rows": 1054,
+          "conflicting_duplicate_times": 0,
+          "flags": {
+            " ": 1057
+          },
+          "units": "m, source station datum",
+          "no_discharge_or_storage_inferred": true
+        },
+        "SB2": {
+          "station": "SB2",
+          "rows": 1057,
+          "finite_rows": 1057,
+          "conflicting_duplicate_times": 0,
+          "flags": {
+            " ": 1057
+          },
+          "units": "m, source station datum",
+          "no_discharge_or_storage_inferred": true
+        },
+        "SB3": {
+          "station": "SB3",
+          "rows": 1057,
+          "finite_rows": 1056,
+          "conflicting_duplicate_times": 0,
+          "flags": {
+            " ": 1057
+          },
+          "units": "m, source station datum",
+          "no_discharge_or_storage_inferred": true
+        }
+      },
+      "single_gauge_uniform_footprint": {
+        "SB1": {
+          "status": "missing_original_stage_support",
+          "cases": null
+        },
+        "SB2": {
+          "status": "conditional_not_observed_storage",
+          "cases": [
+            {
+              "fraction": 0.0,
+              "conditional_area_m2": 0.0,
+              "storage_change_m3": -0.0,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": -61588355.96985986,
+                  "upper_residual_mean_m3s": -69.54421405810734,
+                  "absolute_residual_reduction_m3s": 0.0,
+                  "whole_residual_m3": -55547862.88854756,
+                  "lower_residual_unchanged_m3": 6040493.081312299
+                },
+                "width_p10": {
+                  "upper_residual_m3": -51815141.76435833,
+                  "upper_residual_mean_m3s": -58.508515994081215,
+                  "absolute_residual_reduction_m3s": 0.0,
+                  "whole_residual_m3": -41959869.67101929,
+                  "lower_residual_unchanged_m3": 9855272.093339033
+                },
+                "width_median": {
+                  "upper_residual_m3": -50982071.138007425,
+                  "upper_residual_mean_m3s": -57.56783100497677,
+                  "absolute_residual_reduction_m3s": 0.0,
+                  "whole_residual_m3": -40949774.568318054,
+                  "lower_residual_unchanged_m3": 10032296.56968937
+                },
+                "width_p90": {
+                  "upper_residual_m3": -49113434.11126056,
+                  "upper_residual_mean_m3s": -55.457807262037676,
+                  "absolute_residual_reduction_m3s": 0.0,
+                  "whole_residual_m3": -38570302.28564374,
+                  "lower_residual_unchanged_m3": 10543131.825616818
+                }
+              }
+            },
+            {
+              "fraction": 0.01,
+              "conditional_area_m2": 774685.1039380442,
+              "storage_change_m3": -505305.4021158787,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": -61083050.56774398,
+                  "upper_residual_mean_m3s": -68.97363433575427,
+                  "absolute_residual_reduction_m3s": 0.570579722353073,
+                  "whole_residual_m3": -55042557.48643168,
+                  "lower_residual_unchanged_m3": 6040493.081312299
+                },
+                "width_p10": {
+                  "upper_residual_m3": -51309836.362242445,
+                  "upper_residual_mean_m3s": -57.93793627172815,
+                  "absolute_residual_reduction_m3s": 0.570579722353073,
+                  "whole_residual_m3": -41454564.26890341,
+                  "lower_residual_unchanged_m3": 9855272.093339033
+                },
+                "width_median": {
+                  "upper_residual_m3": -50476765.73589154,
+                  "upper_residual_mean_m3s": -56.997251282623694,
+                  "absolute_residual_reduction_m3s": 0.570579722353073,
+                  "whole_residual_m3": -40444469.16620217,
+                  "lower_residual_unchanged_m3": 10032296.56968937
+                },
+                "width_p90": {
+                  "upper_residual_m3": -48608128.70914468,
+                  "upper_residual_mean_m3s": -54.8872275396846,
+                  "absolute_residual_reduction_m3s": 0.570579722353073,
+                  "whole_residual_m3": -38064996.88352786,
+                  "lower_residual_unchanged_m3": 10543131.825616818
+                }
+              }
+            },
+            {
+              "fraction": 0.1,
+              "conditional_area_m2": 7746851.039380442,
+              "storage_change_m3": -5053054.021158787,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": -56535301.948701076,
+                  "upper_residual_mean_m3s": -63.83841683457664,
+                  "absolute_residual_reduction_m3s": 5.705797223530697,
+                  "whole_residual_m3": -50494808.86738878,
+                  "lower_residual_unchanged_m3": 6040493.081312299
+                },
+                "width_p10": {
+                  "upper_residual_m3": -46762087.74319954,
+                  "upper_residual_mean_m3s": -52.80271877055052,
+                  "absolute_residual_reduction_m3s": 5.705797223530697,
+                  "whole_residual_m3": -36906815.64986051,
+                  "lower_residual_unchanged_m3": 9855272.093339033
+                },
+                "width_median": {
+                  "upper_residual_m3": -45929017.11684864,
+                  "upper_residual_mean_m3s": -51.86203378144607,
+                  "absolute_residual_reduction_m3s": 5.705797223530697,
+                  "whole_residual_m3": -35896720.54715927,
+                  "lower_residual_unchanged_m3": 10032296.56968937
+                },
+                "width_p90": {
+                  "upper_residual_m3": -44060380.09010178,
+                  "upper_residual_mean_m3s": -49.752010038506974,
+                  "absolute_residual_reduction_m3s": 5.705797223530697,
+                  "whole_residual_m3": -33517248.26448496,
+                  "lower_residual_unchanged_m3": 10543131.825616818
+                }
+              }
+            },
+            {
+              "fraction": 0.25,
+              "conditional_area_m2": 19367127.598451104,
+              "storage_change_m3": -12632635.052896967,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": -48955720.91696289,
+                  "upper_residual_mean_m3s": -55.27972099928059,
+                  "absolute_residual_reduction_m3s": 14.26449305882675,
+                  "whole_residual_m3": -42915227.83565059,
+                  "lower_residual_unchanged_m3": 6040493.081312299
+                },
+                "width_p10": {
+                  "upper_residual_m3": -39182506.71146136,
+                  "upper_residual_mean_m3s": -44.24402293525447,
+                  "absolute_residual_reduction_m3s": 14.26449305882675,
+                  "whole_residual_m3": -29327234.618122324,
+                  "lower_residual_unchanged_m3": 9855272.093339033
+                },
+                "width_median": {
+                  "upper_residual_m3": -38349436.085110456,
+                  "upper_residual_mean_m3s": -43.303337946150016,
+                  "absolute_residual_reduction_m3s": 14.26449305882675,
+                  "whole_residual_m3": -28317139.515421085,
+                  "lower_residual_unchanged_m3": 10032296.56968937
+                },
+                "width_p90": {
+                  "upper_residual_m3": -36480799.058363594,
+                  "upper_residual_mean_m3s": -41.193314203210925,
+                  "absolute_residual_reduction_m3s": 14.26449305882675,
+                  "whole_residual_m3": -25937667.232746776,
+                  "lower_residual_unchanged_m3": 10543131.825616818
+                }
+              }
+            },
+            {
+              "fraction": 0.5,
+              "conditional_area_m2": 38734255.19690221,
+              "storage_change_m3": -25265270.105793934,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": -36323085.86406593,
+                  "upper_residual_mean_m3s": -41.01522794045385,
+                  "absolute_residual_reduction_m3s": 28.52898611765349,
+                  "whole_residual_m3": -30282592.78275363,
+                  "lower_residual_unchanged_m3": 6040493.081312299
+                },
+                "width_p10": {
+                  "upper_residual_m3": -26549871.658564392,
+                  "upper_residual_mean_m3s": -29.979529876427723,
+                  "absolute_residual_reduction_m3s": 28.528986117653496,
+                  "whole_residual_m3": -16694599.565225359,
+                  "lower_residual_unchanged_m3": 9855272.093339033
+                },
+                "width_median": {
+                  "upper_residual_m3": -25716801.03221349,
+                  "upper_residual_mean_m3s": -29.038844887323272,
+                  "absolute_residual_reduction_m3s": 28.528986117653496,
+                  "whole_residual_m3": -15684504.46252412,
+                  "lower_residual_unchanged_m3": 10032296.56968937
+                },
+                "width_p90": {
+                  "upper_residual_m3": -23848164.00546663,
+                  "upper_residual_mean_m3s": -26.92882114438418,
+                  "absolute_residual_reduction_m3s": 28.528986117653496,
+                  "whole_residual_m3": -13305032.17984981,
+                  "lower_residual_unchanged_m3": 10543131.825616818
+                }
+              }
+            },
+            {
+              "fraction": 1.0,
+              "conditional_area_m2": 77468510.39380442,
+              "storage_change_m3": -50530540.21158787,
+              "mainstem_cases": {
+                "zero_storage": {
+                  "upper_residual_m3": -11057815.758271992,
+                  "upper_residual_mean_m3s": -12.486241822800352,
+                  "absolute_residual_reduction_m3s": 57.05797223530699,
+                  "whole_residual_m3": -5017322.676959693,
+                  "lower_residual_unchanged_m3": 6040493.081312299
+                },
+                "width_p10": {
+                  "upper_residual_m3": -1284601.5527704582,
+                  "upper_residual_mean_m3s": -1.45054375877423,
+                  "absolute_residual_reduction_m3s": 57.05797223530699,
+                  "whole_residual_m3": 8570670.540568575,
+                  "lower_residual_unchanged_m3": 9855272.093339033
+                },
+                "width_median": {
+                  "upper_residual_m3": -451530.92641955614,
+                  "upper_residual_mean_m3s": -0.5098587696697788,
+                  "absolute_residual_reduction_m3s": 57.05797223530699,
+                  "whole_residual_m3": 9580765.643269815,
+                  "lower_residual_unchanged_m3": 10032296.56968937
+                },
+                "width_p90": {
+                  "upper_residual_m3": 1417106.1003273055,
+                  "upper_residual_mean_m3s": 1.600164973269315,
+                  "absolute_residual_reduction_m3s": 53.85764228876836,
+                  "whole_residual_m3": 11960237.925944123,
+                  "lower_residual_unchanged_m3": 10543131.825616818
+                }
+              }
+            }
+          ]
+        },
+        "SB3": {
+          "status": "missing_original_stage_support",
+          "cases": null
+        }
+      },
+      "individual_geographic_sectors": {
+        "SB1": {
+          "area_m2": 47592452.50496116,
+          "status": "missing_original_stage_support",
+          "storage_change_by_fraction_m3": null
+        },
+        "SB2": {
+          "area_m2": 15725033.7692447,
+          "status": "conditional_not_observed_storage",
+          "storage_change_by_fraction_m3": {
+            "0.0": -0.0,
+            "0.01": -102569.99226732836,
+            "0.1": -1025699.9226732836,
+            "0.25": -2564249.806683209,
+            "0.5": -5128499.613366418,
+            "1.0": -10256999.226732835
+          }
+        },
+        "SB3": {
+          "area_m2": 14151024.119598625,
+          "status": "missing_original_stage_support",
+          "storage_change_by_fraction_m3": null
+        }
+      },
+      "regional_proxy": {
+        "status": "missing_original_stage_support",
+        "cases": null
+      },
+      "paired_temporal_coherence": {
+        "SB1_SB2": {
+          "covered_hours": 244.5,
+          "original_hours": 246.0,
+          "complete_original_mask": false,
+          "omitted_hours": 1.5,
+          "increments": 978,
+          "signed_stage_change_a_m": -0.5882640000000041,
+          "signed_stage_change_b_m": -0.6217920000000046,
+          "cumulative_change_difference_m": 0.033528000000000446,
+          "maximum_absolute_cumulative_difference_m": 0.09753599999999985,
+          "same_direction_fraction_all": 0.4601226993865031,
+          "same_direction_fraction_when_either_changes": 0.2717241379310345,
+          "increment_rate_correlation": 0.1234998430890296,
+          "absolute_increment_difference_m": 2.57556000000012,
+          "meaning": "Constant gauge offsets cancel; these are temporal differences, not an absolute hydraulic gradient or measured inter-gauge flow.",
+          "budget_correction_not_computed_on_subset": true
+        },
+        "SB1_SB3": {
+          "covered_hours": 244.0,
+          "original_hours": 246.0,
+          "complete_original_mask": false,
+          "omitted_hours": 2.0,
+          "increments": 976,
+          "signed_stage_change_a_m": -0.5913120000000038,
+          "signed_stage_change_b_m": 0.024383999999995964,
+          "cumulative_change_difference_m": -0.6156959999999998,
+          "maximum_absolute_cumulative_difference_m": 0.7437119999999968,
+          "same_direction_fraction_all": 0.39139344262295084,
+          "same_direction_fraction_when_either_changes": 0.14655172413793102,
+          "increment_rate_correlation": -0.042374647423802106,
+          "absolute_increment_difference_m": 2.6090880000000993,
+          "meaning": "Constant gauge offsets cancel; these are temporal differences, not an absolute hydraulic gradient or measured inter-gauge flow.",
+          "budget_correction_not_computed_on_subset": true
+        },
+        "SB2_SB3": {
+          "covered_hours": 245.5,
+          "original_hours": 246.0,
+          "complete_original_mask": false,
+          "omitted_hours": 0.5,
+          "increments": 982,
+          "signed_stage_change_a_m": -0.6522720000000035,
+          "signed_stage_change_b_m": 0.039623999999998105,
+          "cumulative_change_difference_m": -0.6918960000000016,
+          "maximum_absolute_cumulative_difference_m": 0.7924800000000012,
+          "same_direction_fraction_all": 0.3024439918533605,
+          "same_direction_fraction_when_either_changes": 0.0667574931880109,
+          "increment_rate_correlation": -0.3317840365742402,
+          "absolute_increment_difference_m": 3.5143440000000385,
+          "meaning": "Constant gauge offsets cancel; these are temporal differences, not an absolute hydraulic gradient or measured inter-gauge flow.",
+          "budget_correction_not_computed_on_subset": true
+        }
+      },
+      "unresolved_mainstem_reference": {
+        "zero_storage": {
+          "storage_change_m3": {
+            "wilkins_verona": 0.0,
+            "verona_freeport": 0.0,
+            "wilkins_freeport": 0.0
+          },
+          "unresolved_residual_m3": {
+            "wilkins_verona": -61588355.96985986,
+            "verona_freeport": 6040493.081312299,
+            "wilkins_freeport": -55547862.88854756
+          },
+          "unresolved_mean_m3s": {
+            "wilkins_verona": -69.54421405810734,
+            "verona_freeport": 6.820791645564927,
+            "wilkins_freeport": -62.72342241254241
+          },
+          "absolute_mean_residual_reduction_m3s": {
+            "wilkins_verona": 0.0,
+            "verona_freeport": 0.0,
+            "wilkins_freeport": 0.0
+          },
+          "exterior_cancellation_error_m3": 0.0
+        },
+        "width_p10": {
+          "storage_change_m3": {
+            "wilkins_verona": -9773214.205501536,
+            "verona_freeport": -3814779.0120267337,
+            "wilkins_freeport": -13587993.217528269
+          },
+          "unresolved_residual_m3": {
+            "wilkins_verona": -51815141.76435833,
+            "verona_freeport": 9855272.093339033,
+            "wilkins_freeport": -41959869.67101929
+          },
+          "unresolved_mean_m3s": {
+            "wilkins_verona": -58.508515994081215,
+            "verona_freeport": 11.128356022288882,
+            "wilkins_freeport": -47.38015997179234
+          },
+          "absolute_mean_residual_reduction_m3s": {
+            "wilkins_verona": 11.035698064026123,
+            "verona_freeport": -4.307564376723955,
+            "wilkins_freeport": 15.343262440750078
+          },
+          "exterior_cancellation_error_m3": 0.0
+        },
+        "width_median": {
+          "storage_change_m3": {
+            "wilkins_verona": -10606284.831852436,
+            "verona_freeport": -3991803.488377073,
+            "wilkins_freeport": -14598088.320229508
+          },
+          "unresolved_residual_m3": {
+            "wilkins_verona": -50982071.138007425,
+            "verona_freeport": 10032296.56968937,
+            "wilkins_freeport": -40949774.568318054
+          },
+          "unresolved_mean_m3s": {
+            "wilkins_verona": -57.56783100497677,
+            "verona_freeport": 11.328248159089172,
+            "wilkins_freeport": -46.2395828458876
+          },
+          "absolute_mean_residual_reduction_m3s": {
+            "wilkins_verona": 11.976383053130574,
+            "verona_freeport": -4.507456513524246,
+            "wilkins_freeport": 16.48383956665482
+          },
+          "exterior_cancellation_error_m3": 0.0
+        },
+        "width_p90": {
+          "storage_change_m3": {
+            "wilkins_verona": -12474921.858599298,
+            "verona_freeport": -4502638.744304519,
+            "wilkins_freeport": -16977560.602903817
+          },
+          "unresolved_residual_m3": {
+            "wilkins_verona": -49113434.11126056,
+            "verona_freeport": 10543131.825616818,
+            "wilkins_freeport": -38570302.28564374
+          },
+          "unresolved_mean_m3s": {
+            "wilkins_verona": -55.457807262037676,
+            "verona_freeport": 11.905072070479696,
+            "wilkins_freeport": -43.55273519155797
+          },
+          "absolute_mean_residual_reduction_m3s": {
+            "wilkins_verona": 14.086406796069667,
+            "verona_freeport": -5.084280424914769,
+            "wilkins_freeport": 19.17068722098444
+          },
+          "exterior_cancellation_error_m3": 0.0
+        }
+      },
+      "physical_gates": {
+        "absolute_stage_datum": "unverified",
+        "connected_wet_area": "unmeasured",
+        "managed_outlet_flows": "unmeasured",
+        "all_regional_stage_support": false
+      }
+    }
+  },
+  "arrays_sha256": "f33a1c047bd9a141c2600ab67fd7c5058e41cbcaa48851a88264c76cc212305f",
+  "cpu_s": 0.192560627,
+  "physical_storage_inferred": false,
+  "production_changes": false,
+  "meaning": "All area-fraction scenarios are conditional diagnostics; none is a calibrated source or demonstrated budget closure."
+}

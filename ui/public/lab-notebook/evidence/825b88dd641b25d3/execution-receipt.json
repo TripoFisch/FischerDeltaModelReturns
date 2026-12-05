@@ -1,0 +1,121 @@
+{
+  "date_utc": "2026-12-05T03:34:43.304283+00:00",
+  "canonical_server": "/srv/fdmr-compute/research/whole-system-hour-20261204f/bay",
+  "slice": "fdmr-research-hour.slice",
+  "resources": "Each job1CPU;memory2or8GiB;MemorySwapMax0;TimeoutStartSec300or600 forTypeoneshot;BLAS1. Parent controls sharedslice/worker. No productionwrites.",
+  "successful_jobs": [
+    {
+      "unit": "fdmr-interface-audit-f1",
+      "cpu_seconds": 2.4,
+      "peak_memory_MiB_as_journal": 166
+    },
+    {
+      "unit": "fdmr-interface-coast-f1",
+      "cpu_seconds": 1.948,
+      "peak_memory_MiB_as_journal": 259.6
+    },
+    {
+      "unit": "fdmr-interface-counterfactual-f4",
+      "cpu_seconds": 1.272,
+      "peak_memory_MiB_as_journal": 154
+    },
+    {
+      "unit": "fdmr-interface-connectivity-f1",
+      "cpu_seconds": 1.198,
+      "peak_memory_MiB_as_journal": 199.7
+    },
+    {
+      "unit": "fdmr-interface-constituents-f1",
+      "cpu_seconds": 1.288,
+      "peak_memory_MiB_as_journal": 178.2
+    },
+    {
+      "unit": "fdmr-interface-bayradar-f1",
+      "cpu_seconds": 0.766,
+      "peak_memory_MiB_as_journal": 189.6
+    },
+    {
+      "unit": "fdmr-interface-regions-f1",
+      "cpu_seconds": 1.303,
+      "peak_memory_MiB_as_journal": 171.3
+    }
+  ],
+  "successful_cpu_seconds": 10.175,
+  "retained_builder_failures": [
+    {
+      "unit": "fdmr-interface-counterfactual-f1",
+      "reason": "Research manifest ownership prevented hardlink;sourcefields unchanged."
+    },
+    {
+      "unit": "fdmr-interface-counterfactual-f2",
+      "reason": "I16 writer quantization failed1e-6roundtrip gate; switched output encoding toF32 instead of looseninggate."
+    },
+    {
+      "unit": "fdmr-interface-counterfactual-f3",
+      "reason": "Correctly failed missingrawDec5support; finalcounterfactual limits intervalto333h, no fills."
+    }
+  ],
+  "archives": {
+    "input-snapshot.tar.gz": {
+      "sha256": "32762336f35c6afa441e447389379f9cdbbae82a39c15923e844cb2e1246f8b7",
+      "bytes": 181119061
+    },
+    "chipps-live-snapshot.tar.gz": {
+      "sha256": "a3b79239e219141046db557659a4ecf4bef3910433f978741d071517ba7a4c1f",
+      "bytes": 315844065
+    },
+    "chipps-raw-velocities.tar.gz": {
+      "sha256": "bbd924035fb35b5720a74b6693d3bdcce28812334d95bb9bda2aa81f04234249",
+      "bytes": 70421387
+    },
+    "source.tar.gz": {
+      "sha256": "bf861ac1af2d4c0867b4ec5ba5a9a247cf9f6bbc7a654e34eaeb79cf28c955c7",
+      "bytes": 1152265
+    }
+  },
+  "files": {
+    "results.json": "b0ef9293b9f4be5e2563f8bac43bd6f3216c22f35c2866d12f629915274fc8b0",
+    "coast-results.json": "413a95cea5ef49488702bde961cc0bd9a7f3138a7759a9e8231904fd45668ea4",
+    "bay-radar.json": "f09f01da5ef5b98565fe3cf89e4d03a63a484031eb43f51dc76aaefa0352a95a",
+    "constituent-fluxes.json": "af9f720194ab09aa6eafc88a11a83dac2f8fa4e4fb824d5f19c052a9fbbcb051",
+    "connectivity.json": "605c2b48df0493e54c8b85edd995c1673afa4478328e5f3ed6736fa13ffccf96",
+    "regional-inventories.json": "0da5824bfba0a865ddde0b09e655aba65f36b62336ed57b1730d1319bf87ea0d",
+    "regional-inventory-plan.json": "f27c97d53cf24e5198e044a2d62caca7c559fece6c0d042b15eee3f2f28304b6",
+    "counterfactual-receipt.json": "26f535f4e0d5cde3ead71d684102ab54a5ad84120f441af6b3446dbd6dda9911",
+    "independent-flux-audit.json": "1bd337d32d11efa84a6e03b3e8ae1671ed65b39f1c58834c4c7083ffbb3f522c",
+    "flux-traces.npz": "3c8e4c0655489601c474cf88aeb95902de01fa980f7e4463f0182db90c8c078b",
+    "southern-seam.json": "cfed4b2aea5fadeec95bd30d3309cc9db60f00b4e773302b34ebae6922d7a62f",
+    "southern-seam-geometry.json": "e019989c15d48bf5fda5c14f1cec42d303c9cd72a9ed32685e3ccbd5c90c7f7f",
+    "native-receive-probe.json": "7237ef3e36b303856c5f0b30c59509e5925b91dc0bbfb0b7389cf08375396a8d",
+    "tracer-peer-review.json": "a106da131f348479312c2dca38be9262df4d053e2b84502d5947af8ce1b82d04"
+  },
+  "live_source_parity": {
+    "note": "Read-only CT705 /home/fdmr/fdmr source compared with local current files; no .git. This does not prove browserloadedWASMidentity.",
+    "files": {
+      "crates/fdmr-compute/src/region.rs": "33059006fd3c98980f28804d0d6100cda1b3b749ef094f227ab972ee49263054",
+      "crates/fdmr-compute/src/mesh/mod.rs": "1defea087ee83aad5b20da40982d67618f4e9b27e95b3a9906b197b7c20ddb65",
+      "python/fdmr_runner/bay.py": "4eebe3e3079ba81a0ec6e7bd49f367d9eedfa02b62d2e35dadc410bf69de0988",
+      "python/fdmr_runner/coast.py": "18913dd0b9324c9f581bd1d5e4bd690a219d9c11b769a1390dffea08d1158a7e",
+      "python/fdmr_plugins/fvcom/correct.py": "56b6d3ef5563778439c7314242add5f76846e477444f172c5a54b3fee46d19dd"
+    }
+  },
+  "test": "7 analytical focused tests passed; sibling reviewed arithmetic/signs/masks; independentfluxloopcheck retained.",
+  "post_execution_source_notes": [
+    "coast.py unused import removed after scores solely for F401 lint; executed server file remains retained.",
+    "connectivity.py adds explicit hourly-spacing assertion after peer review; retained raw support is already contiguous333hours, no values changed.",
+    "audit_tracer.py independently reviewed parent controls, not part of Bay experiment runtime total."
+  ],
+  "additional_checks": "ruff F/E9 and compileall pass; independent tracer receipt separately links all65files and176361checks.",
+  "late_screenshot_diagnostics": {
+    "units": [
+      "fdmr-interface-southernseam-f1",
+      "fdmr-interface-seamgeometry-f1",
+      "fdmr-interface-nativegeometry-f1"
+    ],
+    "scope": "Post-report diagnostics prompted by user offshore-edge screenshots; fixed Dec4 12/13/14UTC and three existing southern Bay edges. No physical parameter change.",
+    "native_method": "Actual MeshTracer.locate_near/take_parcel; all9points accepted only after relocation; no time stepping or simulatedshore reflection."
+  },
+  "native_runtime_sha256": "75e02a1a292ddecb9255b5ff3fac766244fd85033defe38ffab73a3af2f42f33",
+  "review_archive_sha256": "8a592dad20261a6dbc3b615fc5d00905e51a273a71106e275f3e9098d6dedbaf",
+  "review_archive_note": "diagnostic-results-f2.tar.gz contains primary7jobs, before late screenshot diagnostics; source input archives remain independently hashed."
+}

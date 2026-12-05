@@ -2028,11 +2028,11 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/transport/__init__.py:91](../python/fdmr_plugins/transport/__init__.py#L91) | `COURANT` | `0.9` | the most of a cell's water the flows and exchanges may take in one substep |
 | [python/fdmr_plugins/transport/__init__.py:92](../python/fdmr_plugins/transport/__init__.py#L92) | `MAX_SUBSTEPS` | `400` |  |
 | [python/fdmr_plugins/transport/__init__.py:93](../python/fdmr_plugins/transport/__init__.py#L93) | `MIN_VOLUME` | `1.0` | m3: a cell or pool with less is not divided by |
-| [python/fdmr_plugins/transport/assimilate.py:71](../python/fdmr_plugins/transport/assimilate.py#L71) | `LENGTH` | `10_000.0` | m: the correlation length along the channels |
-| [python/fdmr_plugins/transport/assimilate.py:72](../python/fdmr_plugins/transport/assimilate.py#L72) | `RATIO` | `0.25` | a gauge's error variance over the model's: one gauge's correction is 0.8 of its innovation |
-| [python/fdmr_plugins/transport/assimilate.py:73](../python/fdmr_plugins/transport/assimilate.py#L73) | `WINDOW_H` | `25.0` | h: a tidal day, over which gauge and model are compared |
-| [python/fdmr_plugins/transport/assimilate.py:74](../python/fdmr_plugins/transport/assimilate.py#L74) | `MIN_SHARE` | `0.5` | the least share of the window's readings a gauge needs |
-| [python/fdmr_plugins/transport/assimilate.py:76](../python/fdmr_plugins/transport/assimilate.py#L76) | `CUTOFF` | `3.0` | correlation lengths beyond which nothing changes (exp(-3), 5%) |
+| [python/fdmr_plugins/transport/assimilate.py:72](../python/fdmr_plugins/transport/assimilate.py#L72) | `LENGTH` | `10_000.0` | m: the correlation length along the channels |
+| [python/fdmr_plugins/transport/assimilate.py:73](../python/fdmr_plugins/transport/assimilate.py#L73) | `RATIO` | `0.25` | a gauge's error variance over the model's: one gauge's correction is 0.8 of its innovation |
+| [python/fdmr_plugins/transport/assimilate.py:74](../python/fdmr_plugins/transport/assimilate.py#L74) | `WINDOW_H` | `25.0` | h: a tidal day, over which gauge and model are compared |
+| [python/fdmr_plugins/transport/assimilate.py:75](../python/fdmr_plugins/transport/assimilate.py#L75) | `MIN_SHARE` | `0.5` | the least share of the window's readings a gauge needs |
+| [python/fdmr_plugins/transport/assimilate.py:77](../python/fdmr_plugins/transport/assimilate.py#L77) | `CUTOFF` | `3.0` | correlation lengths beyond which nothing changes (exp(-3), 5%) |
 | [python/fdmr_plugins/transport/land.py:58](../python/fdmr_plugins/transport/land.py#L58) | `WINDOW_S` | `182.5 * 86_400` | six months, Rath et al.'s window ([rath2025salt](references.md#rath2025salt), section 3.3) |
 | [python/fdmr_plugins/transport/land.py:226](../python/fdmr_plugins/transport/land.py#L226) | `ACRE_M2` | `4046.8564224` |  |
 | [python/fdmr_plugins/transport/land.py:227](../python/fdmr_plugins/transport/land.py#L227) | `YEAR_S` | `365.25 * 86_400.0` |  |
@@ -2080,8 +2080,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_adapters/nws_precip.py:29](../python/fdmr_adapters/nws_precip.py#L29) | `INCH_MM` | `25.4` |  |
 | [python/fdmr_adapters/nws_precip.py:30](../python/fdmr_adapters/nws_precip.py#L30) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_adapters/nws_precip.py:32](../python/fdmr_adapters/nws_precip.py#L32) | `EARTH_R` | `6_371_200.0` | the grid's own sphere (its crs attribute) |
-| [python/fdmr_adapters/opera.py:32](../python/fdmr_adapters/opera.py#L32) | `NOT_SEEN` | `255` |  |
-| [python/fdmr_adapters/opera.py:33](../python/fdmr_adapters/opera.py#L33) | `PER_RUN` | `24` | tiles downloaded per fetch at most, newest first |
+| [python/fdmr_adapters/opera.py:36](../python/fdmr_adapters/opera.py#L36) | `CLASSIFICATION_VERSION` | `2` |  |
+| [python/fdmr_adapters/opera.py:37](../python/fdmr_adapters/opera.py#L37) | `NOT_SEEN` | `255` |  |
+| [python/fdmr_adapters/opera.py:38](../python/fdmr_adapters/opera.py#L38) | `PER_RUN` | `24` | tiles downloaded per fetch at most, newest first |
 | [python/fdmr_adapters/rws.py:53](../python/fdmr_adapters/rws.py#L53) | `BAD_QUALITY` | `50` | codes above this are gaps |
 | [python/fdmr_adapters/rws_bathymetry.py:28](../python/fdmr_adapters/rws_bathymetry.py#L28) | `WORKERS` | `16` | requests at once (FDMR's choice: the service answers in about 1 s, some 10-15 points a second) |
 | [python/fdmr_adapters/smap.py:46](../python/fdmr_adapters/smap.py#L46) | `PER_RUN` | `48` | three-hour periods read per fetch at most (six days) |

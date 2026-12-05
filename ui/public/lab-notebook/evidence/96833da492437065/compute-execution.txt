@@ -1,0 +1,87 @@
+TimeoutStartUSec=10min
+ExecMainStatus=0
+Slice=fdmr-research-hour.slice
+MemoryPeak=74899456
+CPUUsageNSec=387204000
+CPUQuotaPerSecUSec=1s
+MemoryMax=1610612736
+MemorySwapMax=0
+Id=fdmr-connected-storage-f1.service
+ActiveState=active
+SubState=exited
+
+TimeoutStartUSec=10min
+ExecMainStatus=0
+Slice=fdmr-research-hour.slice
+MemoryPeak=75911168
+CPUUsageNSec=732398000
+CPUQuotaPerSecUSec=1s
+MemoryMax=1610612736
+MemorySwapMax=0
+Id=fdmr-sutter-area-f1.service
+ActiveState=active
+SubState=exited
+active
+Dec 05 03:17:37 bay-model systemd[1]: Starting fdmr-connected-storage-f1.service - [systemd-run] /srv/fdmr-compute/research/whole-system-20261204c/lateral-runoff/venv/bin/python /srv/fdmr-compute/research/whole-system-hour-20261204f/rivers/storage-v1/source/tools/validation/sacramento_connected_storage/run.py --attribution /srv/fdmr-compute/research/whole-system-hour-20261204f/rivers/storage-v1/input/attribution-results.json --observations /srv/fdmr-compute/research/river-salinity-20261204b/attribution-observations --geometry /srv/fdmr-compute/research/whole-system-hour-20261204f/rivers/storage-v1/input/geometry --output /srv/fdmr-compute/research/whole-system-hour-20261204f/rivers/storage-v1/results...
+Dec 05 03:17:37 bay-model python[124192]: {
+Dec 05 03:17:37 bay-model python[124192]:   "area_km2": 77.46851039380442,
+Dec 05 03:17:37 bay-model python[124192]:   "sector_km2": {
+Dec 05 03:17:37 bay-model python[124192]:     "SB1": 47.592452504961166,
+Dec 05 03:17:37 bay-model python[124192]:     "SB2": 15.725033769244702,
+Dec 05 03:17:37 bay-model python[124192]:     "SB3": 14.151024119598626
+Dec 05 03:17:37 bay-model python[124192]:   },
+Dec 05 03:17:37 bay-model python[124192]:   "windows": {
+Dec 05 03:17:37 bay-model python[124192]:     "pre_origin_72h": {
+Dec 05 03:17:37 bay-model python[124192]:       "hours": 68.25,
+Dec 05 03:17:37 bay-model python[124192]:       "regional_status": "missing_original_stage_support",
+Dec 05 03:17:37 bay-model python[124192]:       "paired_change_difference_m": {
+Dec 05 03:17:37 bay-model python[124192]:         "SB1_SB2": 0.006096000000002988,
+Dec 05 03:17:37 bay-model python[124192]:         "SB1_SB3": -0.1402079999999959,
+Dec 05 03:17:37 bay-model python[124192]:         "SB2_SB3": -0.15239999999999831
+Dec 05 03:17:37 bay-model python[124192]:       }
+Dec 05 03:17:37 bay-model python[124192]:     },
+Dec 05 03:17:37 bay-model python[124192]:     "release_pulse": {
+Dec 05 03:17:37 bay-model python[124192]:       "hours": 186.0,
+Dec 05 03:17:37 bay-model python[124192]:       "regional_status": "missing_original_stage_support",
+Dec 05 03:17:37 bay-model python[124192]:       "paired_change_difference_m": {
+Dec 05 03:17:37 bay-model python[124192]:         "SB1_SB2": -0.06095999999999613,
+Dec 05 03:17:37 bay-model python[124192]:         "SB1_SB3": 0.10058399999999956,
+Dec 05 03:17:37 bay-model python[124192]:         "SB2_SB3": 0.15849599999999597
+Dec 05 03:17:37 bay-model python[124192]:       }
+Dec 05 03:17:37 bay-model python[124192]:     },
+Dec 05 03:17:37 bay-model python[124192]:     "later_storm": {
+Dec 05 03:17:37 bay-model python[124192]:       "hours": 123.0,
+Dec 05 03:17:37 bay-model python[124192]:       "regional_status": "missing_original_stage_support",
+Dec 05 03:17:37 bay-model python[124192]:       "paired_change_difference_m": {
+Dec 05 03:17:37 bay-model python[124192]:         "SB1_SB2": 0.00914400000000093,
+Dec 05 03:17:37 bay-model python[124192]:         "SB1_SB3": 0.3108959999999996,
+Dec 05 03:17:37 bay-model python[124192]:         "SB2_SB3": 0.3017519999999987
+Dec 05 03:17:37 bay-model python[124192]:       }
+Dec 05 03:17:37 bay-model python[124192]:     },
+Dec 05 03:17:37 bay-model python[124192]:     "november_full": {
+Dec 05 03:17:37 bay-model python[124192]:       "hours": 303.0,
+Dec 05 03:17:37 bay-model python[124192]:       "regional_status": "missing_original_stage_support",
+Dec 05 03:17:37 bay-model python[124192]:       "paired_change_difference_m": {
+Dec 05 03:17:37 bay-model python[124192]:         "SB1_SB2": -0.2042159999999953,
+Dec 05 03:17:37 bay-model python[124192]:         "SB1_SB3": -0.8747759999999953,
+Dec 05 03:17:37 bay-model python[124192]:         "SB2_SB3": -0.7162800000000011
+Dec 05 03:17:37 bay-model python[124192]:       }
+Dec 05 03:17:37 bay-model python[124192]:     },
+Dec 05 03:17:37 bay-model python[124192]:     "november_transfer": {
+Dec 05 03:17:37 bay-model python[124192]:       "hours": 246.0,
+Dec 05 03:17:37 bay-model python[124192]:       "regional_status": "missing_original_stage_support",
+Dec 05 03:17:37 bay-model python[124192]:       "paired_change_difference_m": {
+Dec 05 03:17:37 bay-model python[124192]:         "SB1_SB2": 0.033528000000000446,
+Dec 05 03:17:37 bay-model python[124192]:         "SB1_SB3": -0.6156959999999998,
+Dec 05 03:17:37 bay-model python[124192]:         "SB2_SB3": -0.6918960000000016
+Dec 05 03:17:37 bay-model python[124192]:       }
+Dec 05 03:17:37 bay-model python[124192]:     }
+Dec 05 03:17:37 bay-model python[124192]:   },
+Dec 05 03:17:37 bay-model python[124192]:   "cpu_s": 0.192560627
+Dec 05 03:17:37 bay-model python[124192]: }
+Dec 05 03:17:37 bay-model systemd[1]: Finished fdmr-connected-storage-f1.service - [systemd-run] /srv/fdmr-compute/research/whole-system-20261204c/lateral-runoff/venv/bin/python /srv/fdmr-compute/research/whole-system-hour-20261204f/rivers/storage-v1/source/tools/validation/sacramento_connected_storage/run.py --attribution /srv/fdmr-compute/research/whole-system-hour-20261204f/rivers/storage-v1/input/attribution-results.json --observations /srv/fdmr-compute/research/river-salinity-20261204b/attribution-observations --geometry /srv/fdmr-compute/research/whole-system-hour-20261204f/rivers/storage-v1/input/geometry --output /srv/fdmr-compute/research/whole-system-hour-20261204f/rivers/storage-v1/results.
+Dec 05 03:29:53 bay-model systemd[1]: Starting fdmr-sutter-area-f1.service - [systemd-run] /srv/fdmr-compute/research/whole-system-20261204c/lateral-runoff/venv/bin/python /srv/fdmr-compute/research/whole-system-hour-20261204f/rivers/satellite-v1/source/tools/validation/sacramento_connected_storage/satellite_area.py --cache /srv/fdmr-compute/research/whole-system-hour-20261204f/rivers/satellite-v1/input/cache --catalogue /srv/fdmr-compute/research/whole-system-hour-20261204f/rivers/satellite-v1/input/retrieval/catalogue.json --geometry /srv/fdmr-compute/research/whole-system-hour-20261204f/rivers/storage-v1/input/geometry/sutter_polygons.json --output /srv/fdmr-compute/research/whole-system-hour-20261204f/rivers/satellite-v1/results...
+Dec 05 03:29:53 bay-model python[140411]: /srv/fdmr-compute/research/whole-system-hour-20261204f/rivers/satellite-v1/source/tools/validation/sacramento_connected_storage/satellite_area.py:66: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+Dec 05 03:29:53 bay-model python[140411]:   footprint = transform(project, geographic)
+Dec 05 03:29:53 bay-model python[140411]: {"passes": 17, "ranges_km2": {"wet_class_km2": [3.5703, 8.559], "inundated_vegetation_km2": [0.3924, 1.4526], "conflicting_class_km2": [0.0, 0.1647]}}
+Dec 05 03:29:53 bay-model systemd[1]: Finished fdmr-sutter-area-f1.service - [systemd-run] /srv/fdmr-compute/research/whole-system-20261204c/lateral-runoff/venv/bin/python /srv/fdmr-compute/research/whole-system-hour-20261204f/rivers/satellite-v1/source/tools/validation/sacramento_connected_storage/satellite_area.py --cache /srv/fdmr-compute/research/whole-system-hour-20261204f/rivers/satellite-v1/input/cache --catalogue /srv/fdmr-compute/research/whole-system-hour-20261204f/rivers/satellite-v1/input/retrieval/catalogue.json --geometry /srv/fdmr-compute/research/whole-system-hour-20261204f/rivers/storage-v1/input/geometry/sutter_polygons.json --output /srv/fdmr-compute/research/whole-system-hour-20261204f/rivers/satellite-v1/results.

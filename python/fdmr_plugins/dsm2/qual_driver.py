@@ -351,6 +351,9 @@ def run(water, src: Sources, g: Grid, first: int, last: int, stations: list, con
     (`fdmr_plugins.transport.state.State`, with `solver_grid`), sampling each
     station every `every` records (15 minutes) at the record's time.
     Stations: (name, channel index, distance m) or (name, "pool", pool index).
+    An optional fourth item explicitly selects "legacy", "channel_cell" or
+    endpoint-only "junction" for channels, or "pool_mean" for pools. Existing
+    three-tuples retain their original interpolation and pool sampling.
     `land`: what the land's drains return (fdmr_plugins.transport.land):
     "prescribed", DWR's series, "salt-balance", or "soil-store" with `stores`,
     each land unit's root-zone store in m3 by the DSM2 node it drains to
@@ -389,7 +392,9 @@ def run(water, src: Sources, g: Grid, first: int, last: int, stations: list, con
     (record numbers sampled, (samples, stations) concentrations, the block, a
     mass check)."""
     from fdmr_plugins.transport.land import EXCHANGES, Restart, SaltBalance, SoilStore, parse_law
+    from fdmr_plugins.transport.observation import sample, station
 
+    stations = [station(point, g.net) for point in stations]
     land, own = parse_law(land)
     if land_exchange not in EXCHANGES:
         raise ValueError(f"unknown land exchange {land_exchange!r}")
@@ -542,7 +547,7 @@ def run(water, src: Sources, g: Grid, first: int, last: int, stations: list, con
                     assimilate(r, tr)
                 if (r - first) % every == 0:
                     rec.append(r)
-                    out.append([tr.cp[s[2]] if s[1] == "pool" else tr.at(s[1], s[2]) for s in stations])
+                    out.append([sample(tr, s) for s in stations])
                     if drains is not None:
                         drains.append(cr[all_drains].copy())
                     if fields is not None:

@@ -1,6 +1,5 @@
 import fdmr_geo
 import numpy as np
-
 from fdmr_adapters import opera
 from fdmr_runner import water_extent
 
@@ -9,8 +8,8 @@ CFG = {"min_prior": 3, "new_below": 0.2, "min_patch_km2": 0.5}
 
 
 def test_opera_classes():
-    got = opera.classify(np.array([0, 1, 2, 252, 253, 255], np.uint8))
-    assert got.tolist() == [0, 1, 1, 255, 255, 255]
+    got = opera.classify(np.array([0, 1, 2, 3, 250, 251, 252, 253, 255], np.uint8))
+    assert got.tolist() == [0, 1, 255, 1, 255, 255, 255, 255, 255]
 
 
 def tile(t, water, x0, y0):
@@ -65,7 +64,7 @@ def test_pixel_area_is_the_tiles_own():
     dry = np.zeros((rows, cols), np.uint8)
     flood = dry.copy()
     flood[20:40, 20:40] = 1  # 400 pixels of 60 m: 1.44 km2
-    at = lambda t, w: {**tile(t, w, x0, y0), "dx": 60.0}  # noqa: E731
+    at = lambda t, w: {**tile(t, w, x0, y0), "dx": 60.0}
     rec = water_extent.area_record([at(400 * 86_400, flood)], {"name": "a", "box": box}, CFG,
                                    baseline=[at(k * 86_400 * 6, dry) for k in range(4)])
     assert rec["passes"][-1]["new_water_km2"] == 1.44
@@ -83,7 +82,9 @@ def test_summary_uses_only_the_tiles_in_its_windows(tmp_path):
     # Now is day 1000: the recent window from day 940, last year's season days 605-665.
     days = {"stray": (400, dry), "b1": (610, dry), "b2": (620, dry), "b3": (630, dry), "recent": (990, flood)}
     for k, (d, w) in days.items():
-        tc.put(k, **tile(d * 86_400, w, x0, y0))
+        tc.put(k, **tile(d * 86_400, w, x0, y0), wtr=w,
+               classification_version=opera.CLASSIFICATION_VERSION, product=opera.S1,
+               source_url="https://example.invalid/WTR.tif", source_sha256="0" * 64, processed="fixture")
     cfg = {"water_extent": {**CFG, "days": 60, "baseline_years": 1, "baseline_window_days": 30,
                             "areas": [{"name": "a", "box": list(box)}]}}
     got = water_extent.summary(cfg, tmp_path / "opera", 1000 * 86_400)
