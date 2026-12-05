@@ -1,0 +1,8 @@
+{
+  "declared_utc": "2026-12-05T04:28:32Z",
+  "timing": "Declared after reconstruction parity and during first replay batch, before any repaired-versus-control outcome values were inspected. Job returncodes and resources only had been read.",
+  "reason": "Historical parity correctly used archived quantized Bay donor fields. The causal reconstructed-old/repaired comparison must use rebuilt F32 Bay donor fields on both sides; otherwise encoding differences are confounded with geometry.",
+  "change": "Rebuild only the reconstructed-old coastal fields using reconstructed-old Bay F32 fields with the identical remapping and crossing correction used for repaired geometry. Repeat all64 reconstructed cases. Preserve original64 asymmetric controls as diagnostics. Archived and repaired runs are unchanged and reused after file-byte parity.",
+  "gates": "The symmetric reconstructed coast must still match archived core fields within the original1e-4 tolerance. Existing shared-node diffusivity, releases, seeds, time support, raw sources and model physics settings remain unchanged.",
+  "decision": "Use symmetric reconstructed-old as the primary geometry comparison; report archived comparison and encoding-scale sensitivity separately. No outcome-based selection."
+}

@@ -63,6 +63,10 @@ def reach_steps(ctx: Ctx, mode: str, clock=time.time) -> Iterator[Step]:
         if d.config and not (ctx.rdir / d.config).exists():
             yield Step(d.step_name or r["id"], d.label, None, skip=f"no {d.config} beside region.toml")
             continue
+        for prerequisite in d.before:
+            step = prerequisite(ctx, r, int(clock()))
+            if step is not None:
+                yield step
         yield d.run(ctx, r, int(clock()))
 
 

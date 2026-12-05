@@ -2805,7 +2805,7 @@ Used in:
 
 - `python/fdmr_plugins/fvcom/correct.py:459`: the complex correlation (Kundu 1976, ref:kundu1976): its magnitude (0 to
 - `python/fdmr_runner/bay.py:722`: ref:kundu1976: its magnitude, 0 to 1, and the angle the mesh's currents
-- `python/fdmr_runner/coast.py:714`: vector difference, complex correlation, ref:kundu1976); each one's mean
+- `python/fdmr_runner/coast.py:729`: vector difference, complex correlation, ref:kundu1976); each one's mean
 
 ## kurapov2022
 
@@ -2818,7 +2818,7 @@ Checked: PDF read 29 Nov 2026 (forcing and data assimilation)
 Used in:
 
 - `python/fdmr_plugins/registry.py:301`: "NOAA CO-OPS operational forecast system (ref:wcofs; Kurapov et al. 2022, ref:kurapov2022); ROMS's grid and "
-- `python/fdmr_runner/coast.py:674`: (ref:kurapov2022), so this is a check of how closely it holds to it, not
+- `python/fdmr_runner/coast.py:689`: (ref:kurapov2022), so this is a check of how closely it holds to it, not
 - `regions/sf-bay-delta/coast.toml:3`: ref:kurapov2022), a ROMS model that assimilates satellite sea temperature,
 - `regions/sf-bay-delta/coast.toml:201`: currents (ref:kurapov2022), so this is not independent of the model. A
 - `regions/sf-bay-delta/offshore_sources.toml:34`: 2 and 3. NOAA's West Coast model (WCOFS, ROMS, ref:wcofs; ref:kurapov2022):
@@ -3451,7 +3451,7 @@ Checked: OPeNDAP subset of fields.n003 of 29 Nov 2025 read, 29 Nov 2026 (0.50 MB
 Used in:
 
 - `docs/specification.md:683`: | Coastal currents, temperature and salinity, nowcast and forecast | NOAA's West Coast Operational Forecast System (ROMS; ref:wcofs), the region's box cut on CO-OPS's OPeNDAP server for the last 30 da
-- `python/fdmr_runner/coast.py:66`: ARCHIVE = "https://www.ncei.noaa.gov/thredds/dodsC/model-{ofs}-files"  # NCEI's OPeNDAP archive: YYYY/MM/<file> (ref:wcofs_ncei)
+- `python/fdmr_runner/coast.py:71`: ARCHIVE = "https://www.ncei.noaa.gov/thredds/dodsC/model-{ofs}-files"  # NCEI's OPeNDAP archive: YYYY/MM/<file> (ref:wcofs_ncei)
 - `regions/sf-bay-delta/coast.toml:12`: and before that from NCEI's archive (ref:wcofs_ncei): measured 29 Nov 2026,
 
 ## ncei_cudem

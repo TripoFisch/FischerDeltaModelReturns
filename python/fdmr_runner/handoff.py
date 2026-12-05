@@ -138,12 +138,38 @@ def mesh_to_mesh(a_id: str, a: dict, b_id: str, b: dict) -> dict | None:
     for the record; the compute engine passes what crosses an edge on the
     line to the other mesh at the same point. None where the meshes do not
     meet (neither keys edges by the other)."""
+    import hashlib
+    import json
+
+    from fdmr_plugins import meshjoin
+
     ea, eb = a.get("edges", {}).get(b_id, []), b.get("edges", {}).get(a_id, [])
-    if not ea or not eb:
+    if not ea and not eb:
         return None
+    if not ea or not eb:
+        raise ValueError(f"mesh handoff {a_id} to {b_id}: one-sided declared seam")
 
     def places(g: dict, edges: list) -> set:
-        x, y = g["x"], g["y"]
-        return {tuple(sorted(((round(x[p], 1), round(y[p], 1)), (round(x[q], 1), round(y[q], 1))))) for p, q in edges}
+        x, y = np.asarray(g["x"], float), np.asarray(g["y"], float)
+        if len(x) != len(y) or not np.isfinite(x).all() or not np.isfinite(y).all():
+            raise ValueError("mesh handoff requires finite paired coordinates")
+        out = set()
+        for edge in edges:
+            if len(edge) != 2 or any(not isinstance(i, int) or i < 0 or i >= len(x) for i in edge):
+                raise ValueError("mesh handoff has invalid edge node indices")
+            p, q = edge
+            out.add(tuple(sorted(((float(x[p]), float(y[p])), (float(x[q]), float(y[q]))))))
+        if len(out) != len(edges):
+            raise ValueError("mesh handoff declares duplicate edges")
+        return out
 
-    return {"from": a_id, "to": b_id, "meshes": True, "edges": len(ea), "shared": len(places(a, ea) & places(b, eb))}
+    pa, pb = places(a, ea), places(b, eb)
+    if pa != pb:
+        raise ValueError(f"mesh handoff {a_id} to {b_id}: reciprocal edge coordinates differ ({len(pa & pb)}/{len(pa)} shared)")
+    # These are the serialized geometries that the engine will read. Check
+    # both directions so neither side may hide a disconnected water component.
+    checked = meshjoin.validate_join(a["x"], a["y"], a["triangles"], ea, b["x"], b["y"], b["triangles"])
+    meshjoin.validate_join(b["x"], b["y"], b["triangles"], eb, a["x"], a["y"], a["triangles"])
+    digest = hashlib.sha256(json.dumps(sorted(pa), separators=(",", ":"), allow_nan=False).encode()).hexdigest()
+    return {"from": a_id, "to": b_id, "meshes": True, "edges": len(ea), "shared": len(pa),
+            "seam_sha256": digest, "coverage": checked}

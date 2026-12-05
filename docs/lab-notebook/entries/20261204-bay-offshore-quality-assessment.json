@@ -39,18 +39,55 @@
     "Official source URLs and standards checked on December 4 are linked in the detailed audit. Future experiments must archive their own source receipts, coverage, forecast issue times and immutable controls; this assessment does not replace those plans."
   ],
   "evidence": [
-    {"label": "Detailed Bay and offshore assessment, source links and proposed checks", "path": "docs/quality/bay-offshore-status-20261204.md"},
-    {"label": "Matched prospective contest and limitations", "path": "tools/validation/matched_contest/README.md"},
-    {"label": "Matched station scores and support", "path": "tools/validation/matched_contest/results.json"},
-    {"label": "Actual published offshore radar recovery", "path": "tools/validation/matched_contest/coast-recovery.json"},
-    {"label": "Cruise layer audit before station correction", "path": "tools/validation/bay_layers/README.md"},
-    {"label": "Older station, tide and spatial-holdout snapshot", "path": "tools/validation/snapshots/sf-bay-delta.json"},
-    {"label": "Bay crossing arithmetic repair", "path": "docs/quality/bay-crossings.md"},
-    {"label": "Current Bay publication and forecast extension", "path": "python/fdmr_runner/bay.py"},
-    {"label": "Current coastal publication and forecast extension", "path": "python/fdmr_runner/coast.py"},
-    {"label": "Hand-selected certainty configuration", "path": "regions/sf-bay-delta/region.toml"}
+    {
+      "label": "Detailed Bay and offshore assessment, source links and proposed checks",
+      "path": "docs/quality/bay-offshore-status-20261204.md"
+    },
+    {
+      "label": "Matched prospective contest and limitations",
+      "path": "tools/validation/matched_contest/README.md"
+    },
+    {
+      "label": "Matched station scores and support",
+      "path": "tools/validation/matched_contest/results.json"
+    },
+    {
+      "label": "Actual published offshore radar recovery",
+      "path": "tools/validation/matched_contest/coast-recovery.json"
+    },
+    {
+      "label": "Cruise layer audit before station correction",
+      "path": "tools/validation/bay_layers/README.md"
+    },
+    {
+      "label": "Older station, tide and spatial-holdout snapshot",
+      "path": "tools/validation/snapshots/sf-bay-delta.json"
+    },
+    {
+      "label": "Bay crossing arithmetic repair",
+      "path": "docs/quality/bay-crossings.md"
+    },
+    {
+      "label": "Previously published Bay publication and forecast extension (frozen evidence)",
+      "path": "tools/validation/notebook_source_snapshots/4eebe3e3079ba81a/bay.py.txt"
+    },
+    {
+      "label": "Previously published coastal publication and forecast extension (frozen evidence)",
+      "path": "tools/validation/notebook_source_snapshots/18913dd0b9324c9f/coast.py.txt"
+    },
+    {
+      "label": "Hand-selected certainty configuration",
+      "path": "regions/sf-bay-delta/region.toml"
+    }
   ],
   "history": [
-    {"date": "2026-12-04", "note": "Retrospective assessment requested after the river and Delta experiments. Existing numeric results were already known; this page records a new evidence synthesis and source audit, not a new preregistered run. No UI or production physics changed."}
+    {
+      "date": "2026-12-04",
+      "note": "Retrospective assessment requested after the river and Delta experiments. Existing numeric results were already known; this page records a new evidence synthesis and source audit, not a new preregistered run. No UI or production physics changed."
+    },
+    {
+      "date": "2026-12-04",
+      "note": "Preserved the previously published source evidence byte for byte before the nearshore repair changed the working implementation. This prevents later code edits from replacing the historical evidence; experiment measurements and decisions are unchanged."
+    }
   ]
 }

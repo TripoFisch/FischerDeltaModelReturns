@@ -1,0 +1,39 @@
+{
+  "id": "nearshore-join-20261204g",
+  "declared_utc": "2026-12-05T04:11:05Z",
+  "status": "declared before repaired-geometry outcomes or replay scores",
+  "question": "Does retaining source-supported Bay nearshore water until a complete connected coast interface remove kilometre-scale handoff relocation without introducing mass loss, overlap or unsupported currents?",
+  "baseline_commit": "890bac2",
+  "independence": "All historical dates and release sites are reused development/reproduction cases. This is a controlled numerical repair test, not independent environmental or as-issued forecast validation.",
+  "inputs": {
+    "live_snapshot_sha256": "a3b79239e219141046db557659a4ecf4bef3910433f978741d071517ba7a4c1f",
+    "source_snapshot_sha256": "32762336f35c6afa441e447389379f9cdbbae82a39c15923e844cb2e1246f8b7",
+    "additional": "Read-only capture of full-node SFBOFS hours Nov21 through Dec4 21Z, original SFBOFS forecast cycle20261204T2100Z and WCOFS forecast cycle20261204T0300Z. Preserve raw bytes and per-file hashes. No source retrieval from a different model cycle."
+  },
+  "branches": [
+    "archived publication with fixed network routing, unchanged controls",
+    "old geometry reconstructed from original source caches, mandatory parity control",
+    "repaired ownership geometry rebuilt with identical raw inputs and correction recipe"
+  ],
+  "release_sites": ["Chipps triangle379", "Delta Sacramento channel434 at the existing declared cut plus500m inside", "deep Richmond triangle7168", "Golden Gate inside triangle8101"],
+  "release_definition": "Copy exact coordinates/network location from the prior frozen tracer specs; retain physical location after node renumbering. The approximate withdrawn Richmond eddy release is excluded.",
+  "release_date_utc": "2026-11-21",
+  "phase_hours": [0, 6, 12, 18],
+  "seeds": [2027, 2028, 2029],
+  "parcels": 4096,
+  "duration": "Primary common ages72h and168h; continue each through minimum(origin+336h,last common supported knot). Report shorter late-phase support and do not silently extrapolate.",
+  "dynamics": {"network_dispersion_m2s": 50, "mesh_diffusivity_m2s": 1.1, "node_diffusivity": true, "storage": true, "exchange_and_tag_sample_seconds": 300},
+  "advection_control": "Also seed2027, all four sites and four phases, zero network and mesh diffusion, no node diffusivity, unchanged storage. These isolate advection and handoff, not physical no-mixing truth.",
+  "field_parity_gates": {"node_mapping_m": 1.0, "carried_velocity_max_mps": 0.0001, "level_max_m": 0.0001, "core_fdf_float32_roundtrip_max": 0.000001},
+  "parity_failure": "Retain the failure and diagnose exact donor/time-support differences before repaired replay. If exact published reconstruction remains impossible, retain archived baseline separately and label repaired-versus-reconstructed-old comparison explicitly; no attribution of every archived difference solely to geometry.",
+  "geometry_gates": [
+    "Every requested Bay join edge survives on a single connected recipient water component; no disconnected retained patch.",
+    "Every changed ownership triangle belongs to frozen valid full Bay water; no invented WCOFS land currents or wider snap radius.",
+    "No positive-area Bay/coast interior overlap; retain all changed ownership area and source mappings.",
+    "Native receive tests at every seam midpoint and150m either side: exact target containment or bounded documented numerical displacement, explicitly distinguishing the donor side from the receiver side.",
+    "Record before/after shoreline, source coverage, edge count, snap distance, segment flux residual and shared-point carried velocity jump. Matching total flow alone is not continuity."
+  ],
+  "tracer_metrics": ["hourly mass in each domain and all terminal fates", "lost_at_join and mass closure", "current outside physical Golden Gate", "ever exited and ever returned", "coastal-domain entry and outer-model loss separately", "current and ever Suisun/Carquinez and San Pablo fractions", "first crossing times and whole hourly curves", "phase and Monte Carlo seed ranges; no permanent-export probability"],
+  "acceptance": "No join loss or unaccounted mass; all geometry/source gates pass; original baseline-control discrepancies disclosed. A numerically valid repair need not increase export and will not be selected by faster flushing. Report every case, including harms or negligible change. Environmental skill remains unvalidated without matched observations.",
+  "resources": "Parent manages shared research slice and worker pause; GEFS stays active. Up to24 simultaneous single-thread processes, aggregate64GiB ceiling, BLAS1. Per-job timeout and measured CPU/memory receipts. No deployment by this harness."
+}

@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "selected_cases": 192,
+  "rows_checked": 62784,
+  "scalar_checks": 206016,
+  "maximum_error": 0.0,
+  "score_sha256": "f98e011493e47b0d78eacb1636a3171f05b969826f75214d313a9b66aacffd7c",
+  "all_fate_and_water_totals_closed": true,
+  "paired_day7_current_outside_differences": {"pairs": 64, "zero": 64, "nonzero": 0},
+  "scope": "Source-file hashes, complete hourly support, every hourly mass/fate ledger and component water total, cumulative gate ordering, every reported case panel, paired difference and group statistic were independently recomputed with the standard library.",
+  "inventory_definition": "Aggregate in_water excludes canal_in_water; both together equal the sum of all network and mesh inventories.",
+  "audit_correction": "The first diagnostic incorrectly compared aggregate in_water alone with component totals; the one-particle discrepancy was exactly the explicitly reported canal inventory. Corrected before final audit; no model or scorer changes.",
+  "limitations": "Existing scored-g1 artifact only. Saved replay arithmetic is not independent environmental validation or permanent-export probability. Current outside, ever exited/returned, coast inventory and gross handoffs remain distinct.",
+  "script": "audit_replay_arithmetic.py",
+  "source": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/scored-g1/results.json"
+}

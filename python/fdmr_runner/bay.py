@@ -993,14 +993,39 @@ def coast_join(region_dir: Path) -> dict | None:
     return {**c["join"], "to": c["reach"]} if "join" in c else None
 
 
-def cut_for_coast(coarse: mesh.Coarse, edges: dict, hours: dict[int, Path | dict], join: dict) -> tuple[mesh.Coarse, dict, dict, dict]:
+def cut_for_coast(coarse: mesh.Coarse, edges: dict, hours: dict[int, Path | dict], join: dict,
+                  coastal_grid=None) -> tuple[mesh.Coarse, dict, dict, dict]:
     """The mesh, its edges and its hours cut `join["inside_m"]` inside its open
     boundary (fdmr_plugins.meshjoin.cut_inside): what is left, its edges
     renumbered, and the edges the cut makes keyed by the coastal reach's id,
-    to which they pass what crosses them; with a summary."""
+    to which they pass what crosses them; with a summary. Unsupported coastal
+    seam edges restore adjacent triangles from the original Bay source mesh
+    until the final recipient is connected and covers every declared edge.
+    Fields are only subset from their original source nodes, never invented
+    on the coastal model's land mask."""
     from fdmr_plugins import meshjoin
+    from fdmr_plugins.roms import mesh as coastal_mesh
 
-    keep = meshjoin.cut_inside(coarse.x, coarse.y, coarse.tri, edges["open"], join["inside_m"])
+    if coastal_grid is None:
+        raise ValueError("a verified coastal grid is required before cutting Bay ownership")
+    initial = meshjoin.cut_inside(coarse.x, coarse.y, coarse.tri, edges["open"], join["inside_m"])
+
+    def validate(candidate):
+        inner, used_nodes = mesh.subset(coarse, candidate)
+        old_edges = meshjoin.join_edges(coarse.tri, candidate)
+        mapping = np.full(len(coarse.x), -1)
+        mapping[used_nodes] = np.arange(len(used_nodes))
+        partner = mesh.geometry(inner, join.get("partner", "inner"), {})
+        partner["join"] = mapping[old_edges].tolist()
+        try:
+            outer = coastal_mesh.build(coastal_grid, partner)
+            return meshjoin.validate_join(partner["x"], partner["y"], partner["triangles"], partner["join"],
+                                          outer.x, outer.y, outer.tri)
+        except meshjoin.JoinCoverageError as error:
+            original_edges = [(int(used_nodes[a]), int(used_nodes[b])) for a, b in error.edges]
+            raise meshjoin.JoinCoverageError(original_edges, error.reason) from error
+
+    keep, checked, repair = meshjoin.grow_ownership(coarse.tri, initial, validate)
     line = meshjoin.join_edges(coarse.tri, keep)
     cut, used = mesh.subset(coarse, keep)
     remap = np.full(len(coarse.x), -1)
@@ -1017,7 +1042,11 @@ def cut_for_coast(coarse: mesh.Coarse, edges: dict, hours: dict[int, Path | dict
         h = p if isinstance(p, dict) else dict(np.load(p))
         data[t] = {k: (v[..., used] if isinstance(v, np.ndarray) and v.ndim >= 1 and v.shape[-1] == n else v) for k, v in h.items()}
     summary = {"inside_m": join["inside_m"], "nodes_kept": int(len(used)), "nodes_before": n, "triangles_kept": int(keep.sum()),
-               "triangles_before": int(len(coarse.tri)), "join_edges": int(len(line))}
+               "triangles_before": int(len(coarse.tri)), "join_edges": int(len(line)), "seam_validation": checked,
+               "ownership_repair": {"rounds": len(repair), "history": repair,
+                   "restored_triangles": np.flatnonzero(keep & ~initial).tolist(),
+                   "restored_area_m2": float(mesh.tri_area(coarse.x, coarse.y, coarse.tri[keep & ~initial]).sum()),
+                   "additional_source_nodes": sorted(int(v) for v in set(used)-set(np.unique(coarse.tri[initial])))}}
     print(f"cut for the coast: {join['inside_m']:g} m inside the open boundary; {len(used)} of {n} nodes kept, "
           f"{len(line)} edges on the join", flush=True)
     return cut, out, data, summary
@@ -1172,6 +1201,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--archive", action="store_true", help="also fetch the archive the extension is fitted to (bay.toml [extension])")
     ap.add_argument("--store", help="the local store, for the outflow the extension needs")
     ap.add_argument("--delta", help="the Delta's published reach, for DSM2's outflow forecast")
+    ap.add_argument("--coast-grid", type=Path, help="verified coastal grid.npz, prepared before a joined Bay publication")
     ap.add_argument("--end", type=int, default=14, help="days after today the extension runs to (default 14, as the Delta)")
     args = ap.parse_args(argv)
     region_dir, work = Path(args.region), Path(args.work)
@@ -1179,6 +1209,15 @@ def main(argv: list[str] | None = None) -> int:
     if cfg is None:
         print("no bay.toml in this region")
         return 0
+    coastal_join = coast_join(region_dir)
+    coastal_grid = None
+    if coastal_join:
+        if args.coast_grid is None or args.coast_grid.name != "grid.npz" or not args.coast_grid.is_file():
+            raise ValueError("the coastal join requires --coast-grid from the coastal grid preflight")
+        from . import coast
+        coastal_grid = coast.cached_grid(coast.load(region_dir), args.coast_grid.parent)
+        if coastal_grid is None:
+            raise ValueError("coastal grid settings do not match this region; run the coastal grid preflight")
     now = int(time.time())
     latest = noaa_ofs.latest_cycle(cfg["ofs"], cfg["cycles"], now, cfg["forecast_hours"])
     if latest is None:
@@ -1311,17 +1350,16 @@ def main(argv: list[str] | None = None) -> int:
         except Exception as e:  # a check; the currents are published whatever it says
             print(f"currents check FAILED {e}", flush=True)
             problems.append({"step": "currents check", "error": str(e)[:300]})
-    if hours and coast_join(region_dir):
+    if hours and coastal_join:
         # Past the line where the coastal reach takes over (#113), the water is
         # its: the published mesh ends there, every check above having judged
         # NOAA's whole mesh.
-        try:
-            coarse, edges, hours, extras["coast_cut"] = cut_for_coast(coarse, edges, hours, coast_join(region_dir))
-            assumed.append({"input": "the Bay mesh's ocean edge", "how": f"cut {extras['coast_cut']['inside_m'] / 1000:g} km inside NOAA's open "
-                            f"boundary; the coastal reach carries the water beyond it"})
-        except Exception as e:  # uncut, the Bay keeps NOAA's whole ocean part and its open boundary
-            print(f"cut for the coast FAILED {e}", flush=True)
-            problems.append({"step": "cut for the coast", "error": str(e)[:300]})
+        # A failed cut must not publish a new Bay paired with an incompatible
+        # old coast. The cycle's coupled publication guard checks the final pair.
+        coarse, edges, hours, extras["coast_cut"] = cut_for_coast(coarse, edges, hours, coastal_join, coastal_grid)
+        restored = len(extras["coast_cut"]["ownership_repair"]["restored_triangles"])
+        assumed.append({"input": "the Bay mesh's ocean edge", "how": f"initial cut {extras['coast_cut']['inside_m'] / 1000:g} km inside NOAA's open "
+                        f"boundary; retained {restored} source Bay triangles so every shared edge has connected coastal water"})
     extras["assumptions"] = assumed
     if problems:
         extras["problems"] = problems

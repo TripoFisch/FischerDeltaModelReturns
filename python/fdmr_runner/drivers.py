@@ -93,6 +93,7 @@ class Driver:
     folder_name: str | None = None     # its folder under the data root (default: the reach's id)
     one_per_region: bool = False       # one step for every reach it drives (the open network's)
     publish_when_held: bool = False    # linked into the publish only once it has published once
+    before: tuple[Callable[[Ctx, dict, int], Step | None], ...] = ()  # prerequisites before this reach
     after: tuple[Callable[[Ctx, dict, str, int], Step | None], ...] = ()  # steps after every reach's, before publish
     late: tuple[Callable[[Ctx, dict, str, int], Step | None], ...] = ()   # steps after publish and the nightly regime
 
@@ -158,12 +159,36 @@ def _canals(ctx: Ctx, reach: dict, now: int) -> Step:
                 dirs=(f / "published",))
 
 
+def _coast_partner(ctx: Ctx, reach: dict) -> tuple[Driver, dict] | None:
+    partners = [(d, r) for d, r in _downstream(ctx, reach)
+                if d.name == "ofs-coast" and (ctx.rdir / d.config).exists()]
+    if len(partners) > 1:
+        raise ValueError("a field's ownership cut supports only one coastal receiving grid")
+    return partners[0] if partners else None
+
+
+def _coast_grid(ctx: Ctx, reach: dict, now: int) -> Step | None:
+    partner = _coast_partner(ctx, reach)
+    if partner is None:
+        return None
+    d, r = partner
+    # Usually a local read. Bootstrap must finish before Bay cuts ownership;
+    # a missing or mismatched grid is independently rejected by Bay as well.
+    return Step(r["id"] + "-grid", "coastal grid preflight",
+                ["timeout", "300", *ctx.m("fdmr_runner.coast", ctx.rdir, d.folder(ctx, r),
+                                          "--grid-only", "--stop-by", now + 240)])
+
+
 def _ofs_field(ctx: Ctx, reach: dict, now: int) -> Step:
     d = DRIVER["ofs-field"]
     f = d.folder(ctx, reach)
     cmd = ctx.m("fdmr_runner.bay", ctx.rdir, f, "--publish", f / "published", "--archive", "--store", ctx.store)
     for u, r in _upstream(ctx, reach)[:1]:  # the network that hands it its outflow forecast
         cmd += ["--delta", str(u.published(ctx, r))]
+    partner = _coast_partner(ctx, reach)
+    if partner is not None:
+        c, r = partner
+        cmd += ["--coast-grid", str(c.folder(ctx, r) / "grid.npz")]
     return Step(reach["id"], d.label, cmd, dirs=(f / "published",))
 
 
@@ -288,7 +313,7 @@ DRIVERS: tuple[Driver, ...] = (
     Driver("cmems-sea", "coastal-field", _source("cmems:"), "sea (Copernicus Marine)", "sea.toml", ("nightly",), 3,
            _cmems_sea, publish_when_held=True),
     Driver("ofs-field", "2d-field", _source("noaa-ofs:"), "field (NOAA)", "bay.toml", ("full",), 4, _ofs_field,
-           after=(_exchange,)),
+           before=(_coast_grid,), after=(_exchange,)),
     Driver("ofs-coast", "coastal-field", _source("noaa-ofs:"), "coast (NOAA)", "coast.toml", ("full",), 4, _ofs_coast,
            late=(_coast_levels,)),
     Driver("dsm2", "1d-tidal-network", lambda r: r.get("flow_source") == "dsm2", "DSM2", "dsm2.toml", ("full",), 5,

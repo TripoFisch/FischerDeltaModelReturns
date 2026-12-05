@@ -37,6 +37,119 @@ from __future__ import annotations
 import numpy as np
 
 
+class JoinCoverageError(ValueError):
+    """Requested donor edges without a valid connected receiving wet cell."""
+
+    def __init__(self, edges, reason: str):
+        self.edges = [tuple(int(v) for v in edge) for edge in edges]
+        self.reason = reason
+        super().__init__(f"{len(self.edges)} join edges fail final coverage: {reason}")
+
+
+def edge_owners(tri: np.ndarray) -> dict[tuple[int, int], list[int]]:
+    """Each undirected edge's triangle indices."""
+    owners: dict[tuple[int, int], list[int]] = {}
+    for i, row in enumerate(tri):
+        for a, b in zip(row, np.roll(row, -1)):
+            owners.setdefault(tuple(sorted((int(a), int(b)))), []).append(i)
+    return owners
+
+
+def validate_join(ix, iy, itri, join, ox, oy, otri, probe_m: float = 1.0) -> dict:
+    """Check the final meshes, not the intermediate triangulation.
+
+    Every requested donor edge must have one receiver triangle on its other
+    side in a single connected component. Interior probes use at most one
+    metre, reduced for small cells; no nearest-node or nearest-cell snapping.
+    Returned offending edges retain the donor's node indices.
+    """
+    from .fvcom.mesh import Locator
+
+    ix, iy, ox, oy = (np.asarray(a, float) for a in (ix, iy, ox, oy))
+    itri, otri, join = (np.asarray(a, int).reshape(-1, width) for a, width in ((itri, 3), (otri, 3), (join, 2)))
+    if not len(join):
+        raise JoinCoverageError([], "no shared boundary was declared")
+    if not len(otri) or not largest_piece(otri).all():
+        raise JoinCoverageError(join, "recipient water is empty or disconnected")
+    if not np.isfinite(probe_m) or probe_m <= 0:
+        raise ValueError("join probe distance must be finite and positive")
+    inner, outer = edge_owners(itri), edge_owners(otri)
+    coordinates = {}
+    for i, xy in enumerate(zip(ox, oy)):
+        coordinates.setdefault(xy, []).append(i)
+    missing, matched = [], []
+    for a, b in join:
+        aa, bb = coordinates.get((ix[a], iy[a]), []), coordinates.get((ix[b], iy[b]), [])
+        owner = inner.get(tuple(sorted((int(a), int(b)))), [])
+        if len(aa) != 1 or len(bb) != 1 or len(owner) != 1:
+            missing.append((a, b))
+            continue
+        receiver = outer.get(tuple(sorted((aa[0], bb[0]))), [])
+        if len(receiver) != 1:
+            missing.append((a, b))
+            continue
+        matched.append((int(a), int(b), owner[0], receiver[0]))
+    if missing:
+        raise JoinCoverageError(missing, "edge is not a boundary of both final meshes")
+    donor_points, receiver_points, distances, bad = [], [], [], []
+    for a, b, donor, receiver in matched:
+        middle = np.array([(ix[a]+ix[b])/2, (iy[a]+iy[b])/2])
+        tangent = np.array([ix[b]-ix[a], iy[b]-iy[a]])
+        length = float(np.linalg.norm(tangent))
+        if length <= 0:
+            bad.append((a, b))
+            continue
+        normal = np.array([-tangent[1], tangent[0]])/length
+        own_centre = np.array([ix[itri[donor]].mean(), iy[itri[donor]].mean()])
+        other_centre = np.array([ox[otri[receiver]].mean(), oy[otri[receiver]].mean()])
+        signed = float(np.dot(normal, own_centre-middle))
+        if signed < 0:
+            normal = -normal
+        own_distance = abs(signed)
+        other_distance = -float(np.dot(normal, other_centre-middle))
+        epsilon = min(float(probe_m), length*.01, own_distance*.1, other_distance*.1)
+        if epsilon <= 1e-7:
+            bad.append((a, b))
+            continue
+        donor_points.append(middle+epsilon*normal)
+        receiver_points.append(middle-epsilon*normal)
+        distances.append(epsilon)
+    if bad:
+        raise JoinCoverageError(bad, "degenerate cells or receiver on the donor side")
+    donor_points, receiver_points = np.asarray(donor_points), np.asarray(receiver_points)
+    donor_locator, receiver_locator = Locator(ix, iy, itri), Locator(ox, oy, otri)
+    locate = lambda locator, points: locator.find(points[:, 0], points[:, 1]) >= 0  # noqa: E731
+    good = (locate(donor_locator, donor_points) & locate(receiver_locator, receiver_points)
+            & ~locate(receiver_locator, donor_points) & ~locate(donor_locator, receiver_points))
+    if not good.all():
+        raise JoinCoverageError(join[~good], "side probes reveal a gap or overlapping ownership")
+    return {"requested_edges": len(join), "shared_edges": len(join), "connected_receiver": True,
+            "minimum_probe_m": float(min(distances)), "maximum_probe_m": float(max(distances)), "relocation_m": 0.0}
+
+
+def grow_ownership(tri: np.ndarray, keep: np.ndarray, validate, max_rounds: int = 64):
+    """Restore only original donor triangles adjoining unsupported seam edges.
+
+    ``validate(keep)`` returns a successful receipt or raises JoinCoverageError
+    with edges in the original donor numbering. Ownership only grows. A failed
+    attempt leaves the caller's mask untouched and never returns a partial cut.
+    """
+    keep = np.asarray(keep, bool).copy()
+    owners = edge_owners(tri)
+    history = []
+    for iteration in range(max_rounds+1):
+        try:
+            receipt = validate(keep)
+            return keep, receipt, history
+        except JoinCoverageError as error:
+            add = sorted({i for edge in error.edges for i in owners.get(tuple(sorted(edge)), []) if not keep[i]})
+            if not add or iteration == max_rounds:
+                raise ValueError(f"no valid coastal seam after {iteration} source-triangle restoration rounds: {error}") from error
+            history.append({"missing_edges": [list(e) for e in error.edges], "restored_triangles": add,
+                            "reason": error.reason})
+            keep[add] = True
+
+
 def segment_distance(px: np.ndarray, py: np.ndarray, ax, ay, bx, by) -> np.ndarray:
     """Distance from each point (n,) to the nearest of the segments (m,): (n,)."""
     px, py = np.asarray(px, float)[:, None], np.asarray(py, float)[:, None]
