@@ -13,3 +13,10 @@ tools/validation/river_hydrograph/persistent_plan.json -text whitespace=cr-at-eo
 tools/validation/river_budget_attribution/*.json -text whitespace=cr-at-eol
 tools/validation/river_independent/*.json -text whitespace=cr-at-eol
 tools/validation/salinity_exchange/*.json -text whitespace=cr-at-eol
+# Public copies must retain the exact bytes of the hash-addressed evidence.
+ui/public/lab-notebook/evidence/** -text whitespace=cr-at-eol
+ui/public/lab-notebook/records/** -text whitespace=cr-at-eol
+docs/lab-notebook/entries/*.json -text whitespace=cr-at-eol
+# Fixed declarations and executed sensitivity source preserve their byte hashes.
+tools/validation/salinity_attribution/* -text whitespace=cr-at-eol
+tools/validation/river_support/* -text whitespace=cr-at-eol

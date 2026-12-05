@@ -28,6 +28,8 @@ jobs:
       - run: python -I tools/substances.py --check
       # The review page's catalogue of checks (ui/public/validation.json, #131).
       - run: python -I tools/review_data.py --check
+      # Public experiment pages and their copied, hash-addressed evidence.
+      - run: python -I tools/lab_notebook.py --check
       # The data-flow diagram (docs/data-flow.svg) matches its drawing.
       - run: python -I tools/data_flow.py --check
       # The runner's shell scripts (ShellCheck comes with the runner image).

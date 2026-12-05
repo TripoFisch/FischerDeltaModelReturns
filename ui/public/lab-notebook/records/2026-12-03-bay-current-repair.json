@@ -1,0 +1,48 @@
+{
+  "id": "2026-12-03-bay-current-repair",
+  "title": "Repairing unrealistic Bay currents at Delta crossings",
+  "date": "2026-12-03",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "The correction removes an extreme current artifact while retaining crossing flow budgets. Independent current accuracy at the affected slough remains unverified.",
+  "question": "Were enormous published currents caused by the physical flow, or by how Delta discharge was imposed on the Bay mesh?",
+  "method": [
+    "Replayed archived November 19 and 26 fields with the original and corrected crossing assignments and flow correction.",
+    "Changed the shoreline-face search and drove the potential solve with the physical discharge residual; recovered normal face velocities after interpolation. Tested wet connectivity and decoded published files.",
+    "Ran the actual compiled parcel engine in three triangles at the problematic crossing and exercised the coastal consumer at eight archived source times."
+  ],
+  "measured": [
+    "Depth-mean node and particle velocities, all crossing discharge budgets before and after file packing, sea and land-face residuals, and one timed 24-hour correction call."
+  ],
+  "results": [
+    "At November 26 08:00 UTC the problematic published node speed fell from 24.865 to 0.461 m/s. The three parcel probe speeds fell from 19.416–23.101 to 0.347–0.391 m/s.",
+    "Across 600 crossing-hours the largest pre-packing discharge mismatch was 0.000531 m³/s. The largest decoded mismatch was 1.8105 m³/s on a 5,287.131 m³/s target.",
+    "The coastal consumer's largest crossing mismatch before packing was 0.00455 m³/s. One in-memory correction call took 3.93 seconds before and 1.33 seconds after; this is not a whole-cycle speed benchmark."
+  ],
+  "physics": "Improved: the numerical amplification and wrong shoreline assignment were repaired, and the crossing budgets remain checked.",
+  "prediction": "Not established: these are replay and conservation checks, not an independently measured current-skill comparison.",
+  "decision": "Retain the correction. Verify affected currents against observations and continue checking the Bay–ocean interface.",
+  "limitations": [
+    "The local particle probes do not validate a full spill track, re-entry probability or dispersion.",
+    "Depth-mean model currents and surface radar observations have different vertical support."
+  ],
+  "reproduction": [
+    "Run tools/validation/bay_crossings.py with the frozen region, Bay fields, Delta publication and replay day described in the supporting report. The report gives the exact command and input paths."
+  ],
+  "evidence": [
+    {
+      "label": "Detailed replay method and results",
+      "path": "docs/quality/bay-crossings.md"
+    },
+    {
+      "label": "Replay program",
+      "path": "tools/validation/bay_crossings.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-04",
+      "note": "Retrospective notebook write-up from the existing report and retained evidence. The experiment date and any original frozen declarations are separate from this write-up; no new run is claimed."
+    }
+  ]
+}

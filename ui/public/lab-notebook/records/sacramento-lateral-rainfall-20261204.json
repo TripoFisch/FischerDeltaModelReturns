@@ -1,0 +1,55 @@
+{
+  "id": "sacramento-lateral-rainfall-20261204",
+  "title": "Testing whether independent Natomas rainfall can explain missing November water",
+  "date": "2026-12-04",
+  "phase": "Weather and runoff",
+  "status": "running",
+  "summary": "We are building a rainfall-volume and loss comparison over actual DWR Natomas Cross Canal subbasins. This will test how much independent rain could contribute without generating an inflow from the downstream budget residual.",
+  "question": "How much November water is independently supported by basin rainfall, infiltration assumptions and antecedent state, and how much remains unexplained?",
+  "physics": "Use mapped drainage polygons and published loss parameters; distinguish new rainfall from previously stored or imported irrigation water. Do not count upstream Sutter drainage twice through both rainfall and the measured Butte Slough boundary.",
+  "prediction": "No runoff or forecast improvement has yet been measured in this experiment. The first test is a water-supply and infiltration diagnostic; it cannot establish a measured outlet hydrograph or 14-day forecast skill.",
+  "decision": "Freeze the rainfall integration, independently specified losses, initial-state cases and comparison windows before computing scores. Keep unsupported Sutter drainage and missing routing information explicit.",
+  "method": [
+    "Acquire primary DWR CVHS subbasin geometry and field metadata, retain raw bytes and hashes, and validate basin topology and equal-area geometry before integrating rain.",
+    "Prepare fractional-cell areal precipitation from existing public rainfall archives. Native hourly intensity is needed to test constant infiltration fairly; spreading daily rain uniformly is a separate sensitivity case.",
+    "Use published initial-plus-constant losses as historical external parameters, with explicit antecedent-state cases. Do not fit coefficients to Verona or turn its residual into a source.",
+    "Keep new-rainfall supply separate from unknown release of stored water and managed transfers. Freeze a runnable plan and provenance before outcome analysis."
+  ],
+  "measured": [
+    "Planned: basin rainfall volume, rainfall support, independently parameterized runoff excess, initial-state sensitivity, temporal aggregation sensitivity and the remaining unexplained water volume."
+  ],
+  "results": [
+    "Source discovery identified 26 actual DWR Natomas/Pleasant Grove subbasins with loss-method, infiltration, imperviousness and lag metadata. No rainfall-volume or runoff result has been scored yet.",
+    "The retrieved DWR polygon union is approximately 812.40 km2, or 313.67 square miles, compared with 292 square miles in an older Placer report. This delineation/vintage difference will remain explicit rather than scaling the polygons to match.",
+    "A separate Wadsworth layer contains many zero-valued parameter placeholders and includes upstream drainage already represented at Butte Slough. Its full area cannot safely be added as a new downstream rain source."
+  ],
+  "limitations": [
+    "Historical CVHS parameters and drainage geometry are not proof of current land cover, as-built connections or independent outlet calibration.",
+    "The published transform is a user-specified S-graph whose actual ordinates have not been acquired; a replacement hydrograph must not be described as an exact CVHS reproduction.",
+    "Daily precipitation cannot resolve infiltration under intense hourly storms. Antecedent soil/storage state and managed water may remain material even if new rainfall is too small.",
+    "A frozen executable plan, compute results and source manifest will be added before this entry is marked completed."
+  ],
+  "reproduction": [
+    "Acquisition and runnable experiment are being prepared under tools/validation/lateral_runoff. No completed run or tested commit is claimed yet."
+  ],
+  "evidence": [
+    {
+      "label": "Prior deficit, topology and public source context",
+      "path": "tools/validation/river_budget_attribution/README.md"
+    },
+    {
+      "label": "Existing public Stage IV precipitation adapter",
+      "path": "python/fdmr_adapters/nws_precip.py"
+    },
+    {
+      "label": "Existing public hourly radar precipitation adapter",
+      "path": "python/fdmr_adapters/mrms.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-04",
+      "note": "Running experiment record created during source discovery, before rainfall integration or runoff results. This is not a claim that the unfinished detailed plan was already preregistered."
+    }
+  ]
+}

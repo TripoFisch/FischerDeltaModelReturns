@@ -1,0 +1,63 @@
+{
+  "id": "salinity-boundary-state-attribution",
+  "title": "Separating salinity boundary, initial-state and tidal errors",
+  "date": "2026-12-04",
+  "phase": "Delta salinity",
+  "status": "running",
+  "summary": "The fixed boundary and initial-state sensitivities are running on the compute server. The experiment examines mean offsets, tidal timing/amplitude and memory of starting salinity; no new intervention outcome is claimed yet.",
+  "question": "Where do the remaining salinity errors occur, and can fixed changes in incoming Martinez EC or starting inventory materially affect them without fitting a correction to validation targets?",
+  "method": [
+    "Retain all four reused cases and eight fixed stations. Decompose mean bias and centered error, evaluate a declared semidiurnal diagnostic, fixed day groups and common channel-flow sign regimes.",
+    "Compare the archived-HYDRO prescribed trace with the six existing own-water EC/kappa free/initialized traces on identical timestamps and observations.",
+    "Run fixed plus/minus 10% Martinez-boundary EC and plus/minus 10% origin-inventory pairs on the same own-water path. No target determines the perturbation, and no winning factor will be adopted as validation.",
+    "Require exact previous own-water hashes and EC-free trace parity, unchanged source/code/native hashes and numerical inventory gates before interpreting results. All harms and confounding between boundary and initial-state responses remain visible."
+  ],
+  "measured": [
+    "Planned: mean bias, centered RMSE, daily MAE, observed/model variability, semidiurnal amplitude and wrapped phase, common-support coverage and day/regime-specific harms.",
+    "Planned: fixed perturbation response magnitudes, decay/persistence and boundary/initial response collinearity, with experimental inventory additions separated from numerical residuals."
+  ],
+  "results": [
+    "The full paired comparison is not yet complete. Preparation verified that the stage-boundary input is mtz at node 361, the Martinez RSAC054 EC series sourced from CDEC MRZ in the frozen archive.",
+    "Existing traces and primary gauge records are available for all four cases. The prior exact-transfer correction had negligible observed effect, motivating this larger-error diagnosis."
+  ],
+  "physics": "Pending. Controlled sensitivities can establish response to specified changes; they cannot uniquely identify the cause of an observed error. EC remains a conductance-volume proxy.",
+  "prediction": "Pending. No fitted boundary or initial correction will be described as independent forecast improvement.",
+  "decision": "Run the fixed comparison in the reserved compute slot, audit parity and masks, then record every result and decide which independently constrained intervention deserves the next experiment.",
+  "limitations": [
+    "Archived versus own-water paths also differ in expanded geometry, state transfer and preceding history; this is not a pure hydraulic-solver contrast.",
+    "A 14-day semidiurnal fit is a descriptive diagnostic, not a fully resolved tidal-constituent analysis.",
+    "All cases are reused and conditional on known archived forcing. No operational 14-day, full soil-water, layer or ocean re-entry validation is claimed."
+  ],
+  "reproduction": [
+    "Use tools/validation/salinity_attribution/plan.json and run.py with frozen inputs, consistent-initialization references and the completed salinity-exchange archive.",
+    "The run will write source/code/native hashes and an experiment signature before scores. One CPU, 8 GiB, no concurrent heavy research job; no outside messages or production settings changed."
+  ],
+  "evidence": [
+    {
+      "label": "Fixed attribution plan",
+      "path": "tools/validation/salinity_attribution/plan.json"
+    },
+    {
+      "label": "Replay harness",
+      "path": "tools/validation/salinity_attribution/run.py"
+    },
+    {
+      "label": "Preceding exact-transfer result",
+      "path": "tools/validation/salinity_exchange/RESULTS.md"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-04",
+      "note": "Notebook opened during preparation, before the new diagnostic scores and paired sensitivity results."
+    },
+    {
+      "date": "2026-12-04",
+      "note": "Fixed four-case replay launched on compute with one CPU and 8 GiB. Running status verified; complete results await all parity, support and inventory gates."
+    },
+    {
+      "date": "2026-12-04",
+      "note": "Frozen replay launched on the compute server with one CPU and an 8 GiB limit. Results remain pending; reference-only decompositions are not intervention scores."
+    }
+  ]
+}

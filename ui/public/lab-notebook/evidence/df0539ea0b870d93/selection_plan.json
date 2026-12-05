@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "declared_at_utc": "2026-12-04T23:50:35Z",
+  "classification": "Independent calendar cohort relative to April/November river development events; conditional observed-boundary hindcasts, not as-issued forecasts",
+  "download_start_utc": "2026-05-01T00:00:00Z",
+  "download_end_utc": "2026-11-01T00:00:00Z",
+  "usgs_sites": ["11390500", "11425500", "11447650", "11424000", "11446500"],
+  "cdec_sites": ["FSB"],
+  "step_s": 900,
+  "score_days": 14,
+  "history_days": 14,
+  "filter_padding_days": 2,
+  "minimum_primary_coverage": 0.98,
+  "pulse_minimum_m3s": 20,
+  "pulse_minimum_fraction": 0.10,
+  "timing_eligibility": "Selection uses a complete14-day upstream daily-mean curve with a unique interior maximum on days1..10 (zero-based), excess over pre-origin72h baseline >=max(20m3/s,10%baseline), and first post-crest crossing below half-excess by day13. Equal separated maxima or maxima touching either window edge are not eligible pulses. Prediction timing searches the fixed14-day score window only, using the same35hour-centered Godin support; any missing hourly point or boundary crest censors peak and recession rather than searching a different lag/window. No target peak or cross-correlation enters event selection or model parameters.",
+  "strata": [
+    {"name": "late_spring", "first_origin_utc": "2026-05-15T00:00:00Z", "last_origin_utc": "2026-06-15T00:00:00Z"},
+    {"name": "summer", "first_origin_utc": "2026-07-15T00:00:00Z", "last_origin_utc": "2026-08-15T00:00:00Z"},
+    {"name": "autumn", "first_origin_utc": "2026-09-15T00:00:00Z", "last_origin_utc": "2026-10-15T00:00:00Z"}
+  ],
+  "selection": "Enumerate every UTC-day origin in each stratum. Use only upstream Verona hydrograph and finite-support counts for Verona, American and Freeport; never candidate scores or target amplitudes. First prefer completely continuous primary input/target windows, then coverage >=98%. Within the highest available support class choose the largest closed Verona pulse: daily-mean maximum in days1..10, excess >=max(20m3/s,10% pre-origin72h mean), with a half-excess recession before day14. Ties use earlier origin. If no closed pulse exists, retain the best-coverage earliest window as a non-pulse control. Below98% is an explicit no-support stratum. Publish every considered window and selected dates before candidate scoring.",
+  "coverage": "Primary forcing Verona/American over origin-7days through origin+16days, Freeport target over origin-2days through origin+16days. Exact900s knots; no gap filling or quality relaxation. Download14days prehistory; model spinup and shifted-source gaps still apply and are reported. Selection does not certify model-derived common support.",
+  "alternatives": ["persistence", "old_zero_transit_anchored", "old_central_transit_anchored", "old_central_transit_absolute", "new_translation_anchored", "new_translation_absolute", "new_storage_anchored", "new_storage_absolute"],
+  "fixed_model": "Reuse frozen pre-April2026 geometry and causal model functions. Pre-origin72h means only. Preserve original central tributary delays; no coefficient or lag fitting. Orthogonal anchored/absolute and translation/storage cases separate constant bias, geometry/timing and attenuation. Primary local Verona-Freeport; secondary through Wilkins-Verona/Freeport uses no post-origin target discharge as input. Local Verona pulse selection is not independent selection for through-Verona timing.",
+  "timing": "Score native discharge and retrospective Godin-filtered hourly discharge (24h,24h,25h running means,71-hour kernel), applied identically to observations/predictions with complete finite support. Require whole-window support and interior peaks/recessions; otherwise timing is null. Centered filter is a diagnostic using35hours of later support, not an as-issued forecast. Hydrograph wave timing is not water-particle or contaminant travel time.",
+  "independence": "April and November2026 are excluded. No candidate scores are inspected during event selection. New retrievals may contain revised observations, so archive raw bytes/approval status/qualifiers. Independent from named development events, not guaranteed unseen by all historical model development. Old historical geometry, missing laterals, non-forecast boundaries and site-specific filtering remain limitations.",
+  "decision": "Retain failures, no-support and non-pulse controls. Compare on identical samples within target/window, report availability, bias/MAE/RMSE/NSE, signed volume, filtered peak and recession errors, and exact cascade budgets. No promotion from a selected metric; no coefficient tuning or claim that budget residual identifies missing flow. Preserve all source/plan/code hashes before scoring."
+}
