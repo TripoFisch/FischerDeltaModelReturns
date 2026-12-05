@@ -279,13 +279,24 @@ def version_layers(entry: dict) -> list[str]:
 
 
 def version_handoffs(region, folder: Path, index: dict, replaced: set[str]) -> None:
-    """Recompute geometry-dependent joins for a version's own network ordering."""
-    from .handoff import network_to_mesh
+    """Recompute joins and validate the actual geometry pair in every version."""
+    from .handoff import mesh_to_mesh, network_to_mesh
 
     entries = {r["id"]: r for r in index["reaches"]}
 
     def geometry(reach):
         return json.loads((folder / "geometry" / f"{reach}.json").read_text(encoding="utf-8"))
+
+    for declaration in region.handoffs:
+        a, b = declaration["from"], declaration["to"]
+        if entries.get(a, {}).get("dims") != 2 or entries.get(b, {}).get("dims") != 2:
+            continue
+        checked = mesh_to_mesh(a, geometry(a), b, geometry(b))
+        if checked is None:
+            raise ValueError(f"declared mesh handoff {a} to {b} has no reciprocal seam edges")
+        joins = [j for j in index.get("handoffs", []) if not (j["from"] == a and j["to"] == b)]
+        joins.append(checked)
+        index["handoffs"] = joins
 
     for k, join in enumerate(index.get("handoffs", [])):
         a, b = join["from"], join["to"]
@@ -1145,8 +1156,9 @@ def publish(
 
             geo = lambda r: json.loads((cdir / "geometry" / f"{r}.json").read_text(encoding="utf-8"))  # noqa: E731
             j = mesh_to_mesh(h["from"], geo(h["from"]), h["to"], geo(h["to"]))
-            if j:
-                joins.append(j)
+            if j is None:
+                raise ValueError(f"declared mesh handoff {h['from']} to {h['to']} has no reciprocal seam edges")
+            joins.append(j)
         elif a and b and a.get("network") and b.get("kind") == "canal-network":
             # A network's exports carrying on into the canals (fdmr_runner.canals):
             # each named export enters its canal's first junction.

@@ -41,8 +41,9 @@ def test_the_bay_deltas_full_cycle_is_as_before(tmp_path):
         ("fetch", _m("fdmr_runner.fetch", rdir, store, "--days", 16, "--no-measurements", "--pause", 1)),
         ("dsm2", _m("fdmr_runner.delta", rdir, store, delta / "runs", "--publish", delta / "published")),
         ("canals", _m("fdmr_runner.canals", "publish", rdir, delta / "published" / "latest", canals / "published")),
+        ("coast-grid", ["timeout", "300", *_m("fdmr_runner.coast", rdir, coast, "--grid-only", "--stop-by", ASKED + 240)]),
         ("bay", _m("fdmr_runner.bay", rdir, bay, "--publish", bay / "published", "--archive", "--store", store,
-                   "--delta", delta / "published" / "latest")),
+                   "--delta", delta / "published" / "latest", "--coast-grid", coast / "grid.npz")),
         ("coast", ["timeout", "2100", *_m("fdmr_runner.coast", rdir, coast, "--publish", coast / "published", "--archive",
                                           "--archive-limit", 64, "--store", store, "--bay", bay / "published" / "latest",
                                           "--stop-by", ASKED + 28 * 60)]),
@@ -62,7 +63,7 @@ def test_delta_is_read_as_full_and_steps_wait_on_what_they_need(tmp_path):
     than 5 minutes of the first 35 left, the coast is not started."""
     plan = _plan("delta", "sf-bay-delta", tmp_path, now=ASKED + 31 * 60)
     names = [(n, c is not None) for n, c in plan]
-    assert names == [("fetch", True), ("dsm2", True), ("canals", False), ("bay", True), ("coast", False), ("publish", True)]
+    assert names == [("fetch", True), ("dsm2", True), ("canals", False), ("coast-grid", True), ("bay", True), ("coast", False), ("publish", True)]
 
 
 def test_the_bay_deltas_nightly_and_hourly_cycles_are_as_before(tmp_path):
@@ -157,7 +158,10 @@ to = "harbour"
 ''', files=("bay.toml", "coast.toml"))
     data = tmp_path / "data"
     plan = dict(_plan("full", "elsewhere", data, rdir=rdir))
-    assert list(plan) == ["fetch", "network", "harbour", "outer", "publish"]
+    assert list(plan) == ["fetch", "network", "outer-grid", "harbour", "outer", "publish"]
+    assert plan["outer-grid"] == ["timeout", "300", *_m("fdmr_runner.coast", rdir, data / "outer" / "elsewhere",
+                                                        "--grid-only", "--stop-by", ASKED + 240)]
+    assert plan["harbour"][plan["harbour"].index("--coast-grid") + 1] == str(data / "outer" / "elsewhere" / "grid.npz")
     assert plan["harbour"][plan["harbour"].index("--delta") + 1] == str(data / "network" / "elsewhere" / "published" / "latest")
     assert plan["outer"][plan["outer"].index("--bay") + 1] == str(data / "harbour" / "elsewhere" / "published" / "latest")
 

@@ -2,6 +2,7 @@
 #149, #150)."""
 
 from calendar import timegm
+import json
 from types import SimpleNamespace
 
 import numpy as np
@@ -12,6 +13,45 @@ from fdmr_runner import coast
 HOUR = 3600
 DAY = 86_400
 T0 = timegm((2026, 11, 24, 0, 0, 0))
+
+
+def test_grid_preflight_accepts_only_matching_cache_without_network(tmp_path, monkeypatch):
+    cfg = {"ofs": "wcofs", "box": [37, 39, -124, -122]}
+    (tmp_path / "grid.npz").write_bytes(b"grid-fixture")
+    settings = tmp_path / "grid.settings.json"
+    settings.write_text(json.dumps(cfg, sort_keys=True))
+    held = object()
+    monkeypatch.setattr(coast.grid.Grid, "load", lambda p: held)
+    monkeypatch.setattr(coast, "load", lambda p: cfg)
+    monkeypatch.setattr(coast.noaa_ofs, "latest_cycle", lambda *a: pytest.fail("matching cached grid must not fetch"))
+    assert coast.cached_grid(cfg, tmp_path) is held
+    assert coast.main([str(tmp_path), str(tmp_path), "--grid-only"]) == 0
+    settings.write_text(json.dumps({**cfg, "ofs": "other"}, sort_keys=True))
+    assert coast.cached_grid(cfg, tmp_path) is None
+    settings.write_text(json.dumps({**cfg, "box": [0, 1, 2, 3]}, sort_keys=True))
+    assert coast.cached_grid(cfg, tmp_path) is None
+
+
+def test_grid_preflight_bootstraps_with_deadline_then_stops(tmp_path, monkeypatch):
+    cfg = {"ofs": "wcofs", "box": [37, 39, -124, -122], "cycles": [3], "forecast_hours": 72,
+           "budget": {"request_s": 30, "retries": 1}}
+    monkeypatch.setattr(coast, "load", lambda p: cfg)
+    monkeypatch.setattr(coast.time, "time", lambda: T0)
+    seen = []
+    def latest(*args):
+        seen.append(args[-1])
+        return T0
+    def prepare(cfg_, work, cycle, lim):
+        assert cfg_ == cfg and work == tmp_path and cycle == T0
+        seen.append(lim)
+        return object()
+    monkeypatch.setattr(coast.noaa_ofs, "latest_cycle", latest)
+    monkeypatch.setattr(coast, "prepare_grid", prepare)
+    monkeypatch.setattr(coast.mesh, "build", lambda *a: pytest.fail("grid preflight must not construct or publish fields"))
+    assert coast.main([str(tmp_path), str(tmp_path), "--grid-only", "--stop-by", str(T0 + 240)]) == 0
+    assert seen == [{"deadline": T0 + 240, "timeout": 30, "retries": 1}] * 2
+    monkeypatch.setattr(coast.noaa_ofs, "latest_cycle", lambda *a: None)
+    assert coast.main([str(tmp_path), str(tmp_path), "--grid-only", "--stop-by", str(T0 + 240)]) == 1
 
 
 def test_the_wind_is_kept_for_what_floats_and_only_the_checks_own_field_dropped():

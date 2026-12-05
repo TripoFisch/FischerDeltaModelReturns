@@ -1,7 +1,10 @@
 """Replay an archived Bay day against its paired Delta issue in an empty output directory.
 
 Example: python tools/validation/bay_crossings.py REGION BAY_WORK DELTA_ISSUE REGIONAL_ISSUE OUTPUT
-             --at 2026-11-26T08:00:00+00:00 --node 1873
+             --at 2026-11-26T08:00:00+00:00 --node 1873 --coast-grid COAST_WORK/grid.npz
+
+The archive must use the same verified coastal ownership geometry. For an
+older, incomplete seam use its frozen historical source, not this repaired cut.
 """
 
 from __future__ import annotations
@@ -62,7 +65,7 @@ def crossing_budget(coarse, edges, points, data, times, q):
     return largest
 
 
-def replay(region, work, delta, publication, output, at, node):
+def replay(region, work, delta, publication, output, at, node, coast_grid):
     if at.tzinfo is None or at.minute or at.second or at.microsecond:
         raise ValueError("choose a whole hour and an explicit time zone")
     output.mkdir(parents=True, exist_ok=False)
@@ -100,7 +103,8 @@ def replay(region, work, delta, publication, output, at, node):
         closure = max(closure, abs(float(change[ocean].sum() + change[ports].sum())))
         land_leak = max(land_leak, float(np.abs(change[land]).max(initial=0)))
 
-    cut, new_edges, data, _ = bay.cut_for_coast(c, edges, corrected, bay.coast_join(region))
+    from fdmr_plugins.roms.grid import Grid
+    cut, new_edges, data, _ = bay.cut_for_coast(c, edges, corrected, bay.coast_join(region), Grid.load(coast_grid))
     fields.write_days(data, cfg["reach"], output, start, end, depth=cut.depth)
     geo = mesh.geometry(cut, cfg["reach"], new_edges)
     original = json.loads((publication / "geometry" / f"{cfg['reach']}.json").read_text())
@@ -136,4 +140,5 @@ if __name__ == "__main__":
         parser.add_argument(key, type=Path)
     parser.add_argument("--at", type=datetime.fromisoformat, required=True)
     parser.add_argument("--node", type=int, required=True)
+    parser.add_argument("--coast-grid", type=Path, required=True)
     print(json.dumps(replay(**vars(parser.parse_args())), indent=2))

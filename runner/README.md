@@ -51,7 +51,8 @@ keeps publishing live forecasts, use the [compute-worker setup](compute/README.m
    sh ~fdmr/fdmr/runner/web/install.sh
    ```
 
-6. The viewer, built and put live: `sh ~/fdmr/runner/update.sh`.
+6. The viewer, built and put live from the checked-out main commit:
+   `FDMR_DEPLOY_COMMIT=$(git -C ~/fdmr rev-parse HEAD) sh ~/fdmr/runner/update.sh`.
 
 7. The public route: the site's edge proxy (on this project CT 703, shared
    with other sites) sends `/sturgeon/<region>/` to the runner's port 8091.
@@ -113,6 +114,11 @@ What each kind of cycle does (`full` was named `delta` before #180;
   fit starts once 28 days are in): `nice ~/venv/bin/python -m fdmr_runner.coast ~/fdmr/regions/<id>
   /srv/fdmr-data/coast/<id> --archive` (no `--publish`). Then the shadow: our own
   solver beside HYDRO, with our own EC transport on its water (`fdmr_runner.shadow`, #227).
+  Before cutting Bay ownership, the cycle prepares the coastal grid with
+  `fdmr_runner.coast --grid-only` and passes its validated `grid.npz` to
+  `fdmr_runner.bay --coast-grid`. A source/window mismatch stops the Bay cut.
+  Regional publication rejects incomplete or stale Bay/coast geometry pairs;
+  the previous regional publication stays current if the new pair fails.
   HYDRO stays the published model: the reach's `flows = "external"` in
   region.toml (#180; before it `dsm2.toml`'s `flows = "hydro"`). Setting it
   to `"ours"` publishes our solver's flows from DWR's own inputs, through the
@@ -415,16 +421,80 @@ cd ~/fdmr/python && FDMR_DATA=/srv/fdmr-data nice ~/venv/bin/python -m fdmr_runn
 
 ## Every update
 
-Change the code only between cycles, holding the cycle lock, so a running
-cycle never imports a mix of old and new: `flock /srv/fdmr-data/.cycle.lock
-git pull` in `~/fdmr`. Then `sh ~/fdmr/runner/update.sh`. It reinstalls the
+**Every deployed commit must already be in `main`.** Land and test the exact
+commit first. Set `FDMR_DEPLOY_COMMIT` to its full lowercase 40-character SHA;
+branch names, a patch-equivalent squash head, and `.deployed` are not identity
+proof. An ancestor of current main is allowed for a deliberate rollback.
+Active work may use branches. Merge completed work into main, then delete its
+completed branch after checking that no unique work remains. Keep experiment
+branches only while the experiments are active; their evidence remains in main.
+
+Change the code only between cycles, holding `/srv/fdmr-data/.cycle.lock`, so a
+running cycle never imports a mix of old and new. Stage a clean checkout or
+`git archive` of that exact commit through the official deployment workflow.
+Do not overlay modified tracked files. For example, after staging:
+
+```sh
+export FDMR_DEPLOY_COMMIT=FULL_COMMIT_ALREADY_IN_MAIN
+sh ~/fdmr/runner/update.sh
+```
+
+`runner/require_main.py` first reads public GitHub main, pins its SHA, verifies
+exact commit ancestry, and checks every tracked local file against that
+commit's Git blob hashes (including executable modes and symlinks). It uses
+three bounded metadata requests, no credentials or per-file downloads. Missing,
+changed or off-main source, truncated metadata and network failures stop the
+update before installation; there is no bypass flag. Extra files outside explicit
+build/cache locations are rejected, including untracked Python modules and
+`ui/public` assets. The allowlist covers the virtual environment, Cargo target
+and generated lockfile, UI dependencies/dist/WASM package, Python build metadata
+and caches; it does not allow arbitrary untracked source. `.deployed`, when written by the release workflow, remains
+a receipt only. Keep the JSON guard output in the deployment log.
+
+The update holds the cycle/source-staging lock from its first identity check
+through the completed build and viewer publication. A Linux staging wrapper may
+hold that lock through inherited file descriptor 9 while swapping a clean
+archive into place: the update reuses FD 9 only when `/proc/self/fd/9` names the
+same inode, and still calls `flock` on it. Otherwise it opens its own lock.
+If installation succeeded before a later build failure, rollback must restore
+both the old source and its native/Python installation while retaining the lock;
+restoring source alone does not restore the compiled binding. The app symlink
+is unchanged until the final publication step.
+The official staging wrapper can retain the lock without nested-lock deadlock:
+
+```sh
+(
+    exec 9>/srv/fdmr-data/.cycle.lock
+    flock -w 3000 9
+    # Official workflow activates its verified clean archive and retains rollback here.
+    FDMR_DEPLOY_COMMIT=FULL_COMMIT_ALREADY_IN_MAIN sh ~/fdmr/runner/update.sh
+)
+```
+
+It reinstalls the
 project's own Python packages and the binding under the same lock (so a
 package added since the first install is importable everywhere), then
 rebuilds the engine's WebAssembly and
-the viewer, and puts the viewer live (`runner/web/deploy_app.sh`). It stops at
-the first step that fails, before anything is put live. The cycles pick up the
+the viewer, and puts the viewer live (`runner/web/deploy_app.sh`). The app step
+rechecks source identity and every artifact byte against the build's
+`.release.json` SHA-256 manifest, which also records its verified source commit.
+It stops at the first failure; a later UI build failure does not undo an already
+installed Python/native update. The cycles pick up the
 new Python code on their next run. After a change to the schedule or the web
 server, run their install script again as root.
+
+Notebook publication uses the full guarded update above, followed by the
+official website release workflow's `runner/web/deploy_notebook.py edge`
+with `--source-commit FULL_COMMIT_ALREADY_IN_MAIN`. The old notebook-only
+`app` role is disabled: cloning a viewer could copy unproven code and invalidate
+its build manifest. Keep `runner/require_main.py` alongside the edge helper in
+the repository's directory layout when staging them. Before creating
+a release or changing any live link, the edge role checks ancestry and verifies that
+the notebook manifest is the exact tracked
+`ui/public/lab-notebook/manifest.json` blob at that commit; its existing SHA-256
+file manifest binds every page and evidence asset. The receipt includes the
+source commit and pinned main. This does not change website routing or replace
+the official release workflow.
 
 Credentials (never in this repository): NASA Earthdata's token in
 `~/.config/fdmr/earthdata-token`, OpenET's key and USGS's key where their

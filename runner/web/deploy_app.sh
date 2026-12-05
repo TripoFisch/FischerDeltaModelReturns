@@ -7,6 +7,8 @@
 set -eu
 ROOT=${FDMR_ROOT:-$HOME/fdmr}
 APP=${FDMR_APP:-/srv/fdmr-data/app}
+PY=${FDMR_PYTHON:-$HOME/venv/bin/python}
+"$PY" "$ROOT/runner/require_main.py" --root "$ROOT" --commit "${FDMR_DEPLOY_COMMIT:?set the full commit already merged into main}" --verify-viewer-manifest "$ROOT/ui/dist"
 stamp=$(date -u +%Y%m%dT%H%M%SZ)
 mkdir -p "$APP"
 cp -r "$ROOT/ui/dist" "$APP/$stamp"

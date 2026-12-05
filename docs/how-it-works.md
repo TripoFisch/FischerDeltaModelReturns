@@ -89,7 +89,7 @@ flowchart TD
   nw -- no --> d1{full cycle,<br/>with a DSM2 reach?}
   d1 -- yes --> h["DSM2 HYDRO: flows and levels<br/>fdmr_runner.delta on DWR's study, live inputs"]
   h --> q1["QUAL: salinity (EC)"] --> q3["QUAL: water temperature on live weather"] --> gt["GTM: suspended sediment<br/>fdmr_plugins.dsm2.sediment"]
-  gt --> cn["export canals<br/>fdmr_runner.canals"] --> by["Bay: NOAA SFBOFS, net flow made the Delta's,<br/>carried past 48 h by tides, outflow and wind, quality corrected;<br/>depth layers, surface and bed views, wind and waves;<br/>HF radar check beside it<br/>fdmr_runner.bay"]
+  gt --> cn["export canals<br/>fdmr_runner.canals"] --> cg["verify coastal source grid and window<br/>fdmr_runner.coast --grid-only"] --> by["Bay: NOAA SFBOFS, net flow made the Delta's,<br/>carried past 48 h by tides, outflow and wind, quality corrected;<br/>depth layers, surface and bed views, wind and waves;<br/>HF radar check beside it<br/>fdmr_runner.bay"]
   by --> co["coast: NOAA WCOFS cut by OPeNDAP, joined to the Bay<br/>mesh to mesh 7.5 km inside its open boundary,<br/>carried past 72 h by tides and wind<br/>fdmr_runner.coast (#113)"]
   co --> sh["shadow: our solver beside HYDRO, 21 days<br/>gates and operating rules, tidefile, QUAL on it,<br/>compared in shadow.json; never stops the cycle<br/>fdmr_runner.shadow"]
   d1 -- no --> n3{nightly?}
@@ -107,6 +107,14 @@ The chart follows the Bay-Delta. Each step runs only where the region has
 the reach it drives: the coast where it has a coastal-field reach from NOAA's
 models (and `coast.toml`), the exchange where it has `exchange.toml` and a Bay
 already published.
+
+The coastal grid preflight precedes the Bay ownership cut. Where the coastal
+land mask cannot receive a proposed shared edge, the cut retains adjacent
+triangles from the original Bay water mesh until the final coastal mesh is
+connected and every edge has a receiver. It does not invent coastal currents
+over land. Regional publication checks the actual serialized pair, including
+model variants; a missing or incompatible seam leaves the previous regional
+publication current.
 
 **What-ifs** run outside the cycles (#130). The owner sends one from the
 model editor to `fdmr_runner.whatif serve`. A timer runs the oldest waiting

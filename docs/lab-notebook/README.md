@@ -49,29 +49,28 @@ The notebook is static HTML. Its own pages and evidence require no model runner
 or database query. The Sturgeon landing page links to /sturgeon/lab-notebook/;
 viewer builds also include /sturgeon/bay-delta/lab-notebook/.
 
-**Release policy from 2026-12-04:** publish through the official website release
-workflow. The website agent owns rollout while that workflow is being repaired.
-Push reviewed source and generated pages for inclusion in that release; do not
-run a separate direct deployment or edit live symlinks/Caddy as an alternative.
-The last direct notebook release was commit `90b67c0`, with 27 records. Later
-navigation and research changes require the official release path.
+**Release policy from 2026-12-04:** merge reviewed source and generated pages
+into `main` before deployment. The Sturgeon deployment owner uses
+`runner/update.sh` for CT 705 (model, engine and viewer) and
+`runner/web/deploy_notebook.py edge --content-only --source-commit FULL_SHA`
+for CT 703's canonical notebook. These are the official Sturgeon entry points;
+they verify the source commit belongs to `main`. The separate
+`tripofischwebpage/scripts/deploy.py` deploys the static website, not Sturgeon.
+Do not replace either workflow with manual live-file or symlink edits.
 
 Verify the public route, experiment pages and evidence hashes after the official
 release. Preserve existing map controls. Research outcomes being committed does
 not authorize promoting their candidate model settings.
 
-The retained helper runner/web/deploy_notebook.py records the earlier mechanism
-and can be integrated into the official workflow: its app
-step clones the currently live viewer assets, adds the reviewed notebook archive,
-verifies record/evidence hashes and swaps the app symlink atomically. Its edge
-step verifies and copies the same manifest to a separately retained static release
-on the web edge, installs /sturgeon/lab-notebook/ and a landing-page link, validates
-Caddy and verifies responses, with backups and rollback on error.
-It does not install Python/Rust model code or restart model cycles. Later ordinary
-viewer builds can include a notebook mirror; the canonical web notebook remains
-available independently of model/viewer updates. The official workflow must
-publish the reviewed artifact consistently to the canonical route and any mirror
-it maintains, using the recorded artifact and manifest hashes.
+The helper runner/web/deploy_notebook.py supports the canonical edge publication.
+Its former notebook-only `app` role is disabled: the viewer and its notebook
+mirror must be rebuilt together by `runner/update.sh`, preserving one verified
+source and artifact manifest. The edge step verifies and copies that notebook
+to a separately retained static release with response checks and rollback on
+error. It does not install Python/Rust model code or restart model cycles.
+The canonical web notebook remains available independently of model/viewer
+updates. Publish the same reviewed artifact to both routes using its recorded
+manifest and file hashes.
 
 The helper's edge step has a `--content-only` option: it checks
 the existing route, swaps only the notebook release and verifies its manifest,

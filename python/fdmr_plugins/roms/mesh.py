@@ -189,6 +189,11 @@ def build(g: Grid, partner: dict | None = None) -> Mesh:
         if len(pd):
             m.depth[~own] = pd[jn][used[~own] - len(kept)]
     m.open = classify_open(m, g)
+    if partner is not None:
+        # Land and connectivity screening can remove an edge that Delaunay
+        # originally kept. Never publish a silently incomplete join.
+        meshjoin.validate_join(partner["x"], partner["y"], partner["triangles"], partner["join"],
+                               m.x, m.y, m.tri)
     return m
 
 

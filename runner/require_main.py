@@ -1,0 +1,194 @@
+"""Fail closed unless release source bytes belong to a commit already on main.
+
+Uses public GitHub metadata only: a pinned main ref, one ancestry comparison,
+and one recursive tree. No credentials, per-file requests, or bypass switch.
+Archive deployments and Git checkouts are checked against the same blob hashes.
+"""
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timezone
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import urllib.request
+
+REPOSITORY = "TripoFisch/FischerDeltaModelReturns"
+API = "https://api.github.com/repos/" + REPOSITORY
+MAX_RESPONSE = 16_000_000
+SHA = re.compile(r"[0-9a-f]{40}\Z")
+
+
+def get_json(endpoint):
+    request = urllib.request.Request(API + endpoint, headers={
+        "User-Agent": "fdmr-main-deployment-guard",
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+    })
+    with urllib.request.urlopen(request, timeout=20) as response:
+        data = response.read(MAX_RESPONSE + 1)
+    if len(data) > MAX_RESPONSE:
+        raise ValueError("GitHub release metadata exceeds the bounded response size")
+    return json.loads(data)
+
+
+def release_tree(commit, fetch=None):
+    """Pin remote main, establish exact ancestry, and return the complete tree."""
+    if not isinstance(commit, str) or not SHA.fullmatch(commit):
+        raise ValueError("An explicit full lowercase source commit SHA is required")
+    fetch = get_json if fetch is None else fetch
+    ref = fetch("/git/ref/heads/main")
+    main = ref["object"]["sha"]
+    if ref.get("ref") != "refs/heads/main" or ref["object"].get("type") != "commit" or not SHA.fullmatch(main):
+        raise ValueError("Cannot establish the authoritative main commit")
+    comparison = fetch(f"/compare/{commit}...{main}?per_page=1")
+    if (comparison.get("status") not in {"ahead", "identical"}
+            or comparison.get("base_commit", {}).get("sha") != commit
+            or comparison.get("merge_base_commit", {}).get("sha") != commit):
+        raise ValueError("Source commit is not an exact ancestor of pinned GitHub main")
+    tree = fetch(f"/git/trees/{commit}?recursive=1")
+    if tree.get("truncated") is not False or not tree.get("tree"):
+        raise ValueError("A complete, nonempty source tree is required")
+    blobs = {}
+    for item in tree["tree"]:
+        name = item["path"]
+        path = PurePosixPath(name)
+        if (not name or path.is_absolute() or ".." in path.parts or "\\" in name
+                or path.as_posix() != name or ":" in name):
+            raise ValueError("Unsafe path in source tree")
+        if item["type"] == "tree":
+            continue
+        if item["type"] != "blob" or item["mode"] not in {"100644", "100755", "120000"}:
+            raise ValueError("Unsupported source tree entry: " + name)
+        if name in blobs or not SHA.fullmatch(item["sha"]):
+            raise ValueError("Duplicate or invalid source blob: " + name)
+        blobs[name] = item
+    if not blobs:
+        raise ValueError("Source tree contains no files")
+    return blobs, {"repository": REPOSITORY, "source_commit": commit,
+                   "verified_main": main, "verified_at": datetime.now(timezone.utc).isoformat(),
+                   "policy": "exact-main-ancestry-and-source-bytes"}
+
+
+def blob_sha(data):
+    return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+
+
+def generated_path(name):
+    """Only known build/cache locations may add files to a staged Git archive."""
+    path = PurePosixPath(name)
+    prefixes = (".git", "venv", ".venv", "target", "ui/node_modules", "ui/dist",
+                "ui/src/compute/pkg", "python/build", ".pytest_cache", ".ruff_cache",
+                "python/.pytest_cache", "python/.ruff_cache")
+    return (name in {".deployed", "Cargo.lock"}
+            or any(name == prefix or name.startswith(prefix + "/") for prefix in prefixes)
+            or (path.parts[0] in {"python", "runner", "tools"} and "__pycache__" in path.parts)
+            or (len(path.parts) >= 2 and path.parts[0] == "python" and path.parts[1].endswith(".egg-info")))
+
+
+def reject_extra_source(root, tracked):
+    for directory, directories, files in os.walk(root, followlinks=False):
+        current = Path(directory)
+        for name in list(directories):
+            path = current / name
+            relative = path.relative_to(root).as_posix()
+            if generated_path(relative):
+                directories.remove(name)
+            elif path.is_symlink():
+                directories.remove(name)
+                if relative not in tracked:
+                    raise ValueError("Untracked source symlink: " + relative)
+        for name in files:
+            relative = (current / name).relative_to(root).as_posix()
+            if relative not in tracked and not generated_path(relative):
+                raise ValueError("Untracked source file: " + relative)
+
+
+def verify_source(root, commit, fetch=None):
+    """Check tracked files and reject extras outside specific build/cache paths."""
+    blobs, receipt = release_tree(commit, fetch)
+    root = Path(root).resolve(strict=True)
+    total = 0
+    for name, item in blobs.items():
+        path = root / name
+        # A symlinked parent must not substitute another tree or escape the root.
+        if any(parent.is_symlink() for parent in path.parents if parent != root and root in parent.parents):
+            raise ValueError("Symlinked source directory: " + name)
+        if item["mode"] == "120000":
+            if not path.is_symlink():
+                raise ValueError("Missing source symlink: " + name)
+            data = os.fsencode(os.readlink(path))
+        else:
+            if path.is_symlink() or not path.is_file():
+                raise ValueError("Missing or substituted tracked source: " + name)
+            data = path.read_bytes()
+            if os.name == "posix" and bool(path.stat().st_mode & 0o111) != (item["mode"] == "100755"):
+                raise ValueError("Tracked source executable mode differs: " + name)
+        if blob_sha(data) != item["sha"]:
+            raise ValueError("Tracked source differs from the main commit: " + name)
+        total += len(data)
+    reject_extra_source(root, blobs)
+    receipt.update(checked_files=len(blobs), checked_bytes=total)
+    return receipt
+
+
+def viewer_files(dist):
+    dist = Path(dist)
+    if not (dist / "index.html").is_file():
+        raise ValueError("Viewer build is missing index.html")
+    files = {}
+    for path in sorted(dist.rglob("*")):
+        if path.is_symlink():
+            raise ValueError("Viewer build contains a symlink")
+        if path.is_file() and path != dist / ".release.json":
+            files[path.relative_to(dist).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
+    return files
+
+
+def write_viewer_manifest(dist, provenance):
+    manifest = {"schema": 1, "main_verification": provenance, "files": viewer_files(dist)}
+    (Path(dist) / ".release.json").write_text(json.dumps(manifest, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+
+
+def verify_viewer_manifest(dist, commit):
+    manifest = json.loads((Path(dist) / ".release.json").read_bytes())
+    if (manifest.get("schema") != 1
+            or manifest.get("main_verification", {}).get("source_commit") != commit
+            or manifest.get("files") != viewer_files(dist)):
+        raise ValueError("Viewer artifact bytes do not match the verified build manifest")
+    return hashlib.sha256((Path(dist) / ".release.json").read_bytes()).hexdigest()
+
+
+def verify_notebook(commit, manifest_bytes, fetch=None):
+    """Bind the existing SHA-256 file manifest to its exact committed Git blob."""
+    blobs, receipt = release_tree(commit, fetch)
+    entry = blobs.get("ui/public/lab-notebook/manifest.json")
+    if entry is None or entry["mode"] != "100644" or blob_sha(manifest_bytes) != entry["sha"]:
+        raise ValueError("Notebook manifest is not the exact tracked blob at the main commit")
+    receipt["manifest_sha256"] = hashlib.sha256(manifest_bytes).hexdigest()
+    return receipt
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, required=True)
+    parser.add_argument("--commit", required=True)
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--write-viewer-manifest", type=Path)
+    action.add_argument("--verify-viewer-manifest", type=Path)
+    args = parser.parse_args()
+    try:
+        receipt = verify_source(args.root, args.commit)
+        if args.write_viewer_manifest:
+            write_viewer_manifest(args.write_viewer_manifest, receipt)
+        if args.verify_viewer_manifest:
+            receipt["viewer_manifest_sha256"] = verify_viewer_manifest(args.verify_viewer_manifest, args.commit)
+        print(json.dumps(receipt, sort_keys=True))
+    except (ValueError, OSError, KeyError, TypeError) as error:
+        parser.exit(1, f"Main-only deployment refused: {error}\n")
+
+
+if __name__ == "__main__":
+    main()

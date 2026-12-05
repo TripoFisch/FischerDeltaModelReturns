@@ -1,9 +1,9 @@
 """Publish a reviewed static notebook without deploying research model code.
 
-On the runner: python deploy_notebook.py app ARCHIVE --sha256 HASH
-On the web edge: python deploy_notebook.py edge --manifest-sha256 HASH
+On the runner: use the full guarded runner/update.sh (the app role is disabled).
+On the web edge: python deploy_notebook.py edge --manifest-sha256 HASH --source-commit SHA
 For an existing route: add --content-only to preserve website/config edits.
-The app archive contains only lab-notebook/. Both steps retain prior versions.
+The edge copies the exact committed notebook from the verified viewer build.
 """
 from __future__ import annotations
 
@@ -13,13 +13,14 @@ import hashlib
 import json
 import os
 from pathlib import Path, PurePosixPath
-import re
-import shutil
 import subprocess
-import tarfile
+import sys
 import tempfile
 import urllib.request
 from urllib.parse import quote
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from require_main import verify_notebook
 
 
 def sha(path):
@@ -34,71 +35,11 @@ def atomic(path, data):
     temporary.replace(path)
 
 
-def app(archive, expected, stamp):
-    if sha(archive) != expected:
-        raise ValueError("Artifact SHA-256 mismatch")
-    root = Path("/srv/fdmr-data/app")
-    old = (root / "current").resolve(strict=True)
-    if old.parent != root or not (old / "index.html").is_file():
-        raise ValueError("Unexpected live app path")
-    stage = root / f"{stamp}-notebook"
-    # The previous release preserves the previous notebook. Do not overlay old
-    # pages which no longer belong to the reviewed artifact.
-    shutil.copytree(old, stage, ignore=lambda directory, names: {"lab-notebook"} if Path(directory) == old else set())
-    notebook = stage / "lab-notebook"
-    with tarfile.open(archive) as bundle:
-        for member in bundle.getmembers():
-            if not (member.isfile() or member.isdir()) or not member.name.startswith("lab-notebook/"):
-                raise ValueError("Artifact must contain only regular notebook files")
-            parts = PurePosixPath(member.name).parts
-            if ".." in parts or "\\" in member.name or not (stage / member.name).resolve().is_relative_to(notebook):
-                raise ValueError("Unsafe artifact path")
-        # Supported on the runner's Python; explicitly rejects links/traversal.
-        bundle.extractall(stage, filter="data")
-    manifest = json.loads((notebook / "manifest.json").read_text())
-    required = {"index.html", "notebook.css", "palette.css", "coverage.html", "coverage.json"}
-    for entry in manifest["entries"]:
-        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", entry["id"]):
-            raise ValueError("Invalid entry ID")
-        required.add(entry["id"] + ".html")
-    if not required <= manifest["files"].keys():
-        raise ValueError("Notebook is missing required pages")
-    actual = {p.relative_to(notebook).as_posix() for p in notebook.rglob("*") if p.is_file()}
-    if actual != set(manifest["files"]) | {"manifest.json"}:
-        raise ValueError("Notebook contains unmanifested or missing files")
-    for name, expected_file_sha in manifest["files"].items():
-        path = (notebook / name).resolve()
-        if not path.is_relative_to(notebook) or sha(path) != expected_file_sha:
-            raise ValueError("Published file hash mismatch")
-    if sha(notebook / "coverage.json") != manifest["coverage_sha256"]:
-        raise ValueError("Coverage hash mismatch")
-    for entry in manifest["entries"]:
-        if sha(notebook / "records" / (entry["id"] + ".json")) != entry["record_sha256"]:
-            raise ValueError("Experiment record hash mismatch")
-        for evidence in entry["evidence"]:
-            path = (notebook / evidence["url"]).resolve()
-            if not path.is_relative_to(notebook) or sha(path) != evidence["sha256"]:
-                raise ValueError("Evidence hash mismatch")
-    for path in notebook.rglob("*"):
-        path.chmod(0o755 if path.is_dir() else 0o644)
-    notebook.chmod(0o755)
-    if (root / "current").resolve(strict=True) != old:
-        raise ValueError("Live viewer changed during preparation; retry from its new release")
-    pending = root / f".notebook-{stamp}"
-    pending.symlink_to(stage.name)
-    pending.replace(root / "current")
-    try:
-        with urllib.request.urlopen("http://127.0.0.1:8091/lab-notebook/manifest.json", timeout=30) as response:
-            if response.status != 200 or hashlib.sha256(response.read()).hexdigest() != sha(notebook / "manifest.json"):
-                raise ValueError("Live app notebook smoke check failed")
-    except Exception:
-        pending.symlink_to(old.name)
-        pending.replace(root / "current")
-        raise
-    receipt = {"previous": str(old), "current": str(stage), "artifact_sha256": expected,
-               "manifest_sha256": sha(notebook / "manifest.json"), "entries": len(manifest["entries"])}
-    (root / f"notebook-{stamp}.json").write_text(json.dumps(receipt, indent=2) + "\n")
-    print(json.dumps(receipt))
+def app(archive, expected, stamp, source_commit):
+    # Cloning an existing viewer could republish unproven code or invalidate its
+    # build manifest. A full guarded build establishes one committed artifact.
+    raise ValueError("Notebook-only app publication is disabled; use runner/update.sh "
+                     "from a commit on main, then the verified edge role")
 
 
 LEGACY_ROUTE = '''    # Sturgeon lab notebook: static pages shipped with the viewer.
@@ -119,7 +60,7 @@ ROUTE = '''    # Sturgeon lab notebook: independently retained static science re
 LINK = '<a class="curiosity" data-sturgeon-notebook="1" href="/sturgeon/lab-notebook/">Lab notebook <span aria-hidden="true">→</span></a>'
 
 
-def edge(stamp, expected_manifest, content_only=False):
+def edge(stamp, expected_manifest, source_commit, content_only=False):
     # Copy the already verified artifact to an independent web release. Future
     # model/viewer builds cannot remove the canonical scientific record.
     base = "http://192.168.5.231:8091/lab-notebook/"
@@ -127,6 +68,7 @@ def edge(stamp, expected_manifest, content_only=False):
         manifest_bytes = response.read()
     if hashlib.sha256(manifest_bytes).hexdigest() != expected_manifest:
         raise ValueError("Reviewed manifest does not match the staged viewer artifact")
+    provenance = verify_notebook(source_commit, manifest_bytes)
     manifest = json.loads(manifest_bytes)
     notebook_root = Path("/srv/sturgeon-notebook")
     release = notebook_root / "releases" / stamp
@@ -170,7 +112,8 @@ def edge(stamp, expected_manifest, content_only=False):
             raise
         receipt = {"url": "https://tripofisch.com/sturgeon/lab-notebook/", "release": str(release),
                    "previous_release": old_link, "manifest_sha256": expected_manifest,
-                   "content_only": True, "website_and_config_edited": False}
+                   "content_only": True, "website_and_config_edited": False,
+                   "main_verification": provenance}
         (notebook_root / (stamp + ".receipt.json")).write_text(json.dumps(receipt, indent=2) + "\n")
         print(json.dumps(receipt))
         return
@@ -230,7 +173,7 @@ def edge(stamp, expected_manifest, content_only=False):
     receipt = {"backup": str(backup), "config_sha256": sha(config), "landing_sha256": sha(landing),
                "url": "https://tripofisch.com/sturgeon/lab-notebook/",
                "release": str(release), "previous_release": old_link,
-               "manifest_sha256": expected_manifest}
+               "manifest_sha256": expected_manifest, "main_verification": provenance}
     (backup / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
     print(json.dumps(receipt))
 
@@ -241,19 +184,21 @@ def main():
     parser.add_argument("archive", nargs="?")
     parser.add_argument("--sha256")
     parser.add_argument("--manifest-sha256")
+    parser.add_argument("--source-commit", required=True,
+                        help="full commit already in main containing the exact generated notebook")
     parser.add_argument("--content-only", action="store_true")
     args = parser.parse_args()
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     if args.role == "app":
         if not args.archive or not args.sha256:
             parser.error("app requires an archive and --sha256")
-        app(args.archive, args.sha256, stamp)
+        app(args.archive, args.sha256, stamp, args.source_commit)
     else:
         if os.geteuid() != 0:
             parser.error("edge requires root for Caddy reload")
         if not args.manifest_sha256:
             parser.error("edge requires the reviewed --manifest-sha256")
-        edge(stamp, args.manifest_sha256, args.content_only)
+        edge(stamp, args.manifest_sha256, args.source_commit, args.content_only)
 
 
 if __name__ == "__main__":

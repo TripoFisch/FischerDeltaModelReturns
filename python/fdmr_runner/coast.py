@@ -4,6 +4,7 @@ bay's mesh inside the bay model's own open boundary (issue #113).
     python -m fdmr_runner.coast REGION_DIR WORK_DIR [--publish OUT_DIR] [--bay BAY_PUBLISHED]
                                 [--store STORE] [--archive] [--days 14] [--end 14] [--stop-by T]
     python -m fdmr_runner.coast REGION_DIR WORK_DIR --levels [--stop-by T]
+    python -m fdmr_runner.coast REGION_DIR WORK_DIR --grid-only [--stop-by T]
 
 Reads REGION_DIR/coast.toml. The model's grid is cut to the region's box once
 (fdmr_plugins.roms.grid, kept in WORK_DIR); every run then makes sure WORK_DIR
@@ -25,6 +26,10 @@ the model's own 3D fields, as it wrote them, over `[model_levels] days`
 (the forecast's in its folder) and grid.npz, what places them in depth;
 the newest first, for at most `[model_levels] budget_min` minutes a run,
 until all are held.
+
+With `--grid-only`, validate the cached grid's source and box or fetch it
+within the deadline, then stop before building fields. The full cycle runs
+this before the Bay ownership cut so both sides use the same receiving grid.
 
 The mesh (fdmr_plugins.roms.mesh) is made each run from the box's water and,
 with `--bay`, the bay reach as published: its join edges (the bay's mesh cut
@@ -104,13 +109,23 @@ def deadline_in(minutes: float | None, stop_by: float | None = None) -> float | 
     return min(ends) if ends else None
 
 
+def cached_grid(cfg: dict, work: Path) -> grid.Grid | None:
+    """Read a grid only when its recorded source and window match this region."""
+    path, made_with = work / "grid.npz", work / "grid.settings.json"
+    settings = json.dumps({"ofs": cfg["ofs"], "box": cfg["box"]}, sort_keys=True)
+    if path.exists() and made_with.exists() and made_with.read_text(encoding="utf-8") == settings:
+        return grid.Grid.load(path)
+    return None
+
+
 def prepare_grid(cfg: dict, work: Path, cycle: int, lim: dict | None = None) -> grid.Grid:
     """The box's grid, read once from the model's files (again if the box changes)."""
     work.mkdir(parents=True, exist_ok=True)
     path, made_with = work / "grid.npz", work / "grid.settings.json"
     settings = json.dumps({"ofs": cfg["ofs"], "box": cfg["box"]}, sort_keys=True)
-    if path.exists() and made_with.exists() and made_with.read_text(encoding="utf-8") == settings:
-        return grid.Grid.load(path)
+    held = cached_grid(cfg, work)
+    if held is not None:
+        return held
     url = noaa_ofs.dap_url(cfg["ofs"], cycle, "f", cfg["output_every_h"])
     lim = lim or {}
     dds = noaa_ofs.dap_shapes(url, **lim)
@@ -932,8 +947,6 @@ def levels_only(cfg: dict, work: Path, now: int, deadline: float | None) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    import resource
-
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("region")
     ap.add_argument("work")
@@ -944,7 +957,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--archive-limit", type=int, help="fetch at most this many of the archive's output times in this run")
     ap.add_argument("--days", type=int, help="days of the past (default: days_back in coast.toml)")
     ap.add_argument("--end", type=int, default=14, help="days after today the reach runs to (default 14)")
-    ap.add_argument("--levels", action="store_true",
+    only = ap.add_mutually_exclusive_group()
+    only.add_argument("--grid-only", action="store_true",
+                      help="prepare the verified coastal grid before the Bay ownership cut, then stop")
+    only.add_argument("--levels", action="store_true",
                     help="only fetch the model's own 3D fields ([model_levels]), within [model_levels] budget_min, then stop")
     ap.add_argument("--stop-by", type=float,
                     help="start no fetch after this time (s since 1970 UTC): the cycle's own limit, beside [budget]'s")
@@ -958,6 +974,9 @@ def main(argv: list[str] | None = None) -> int:
     budget = cfg.get("budget", {})
     if args.levels:
         return levels_only(cfg, work, now, deadline_in((model_levels(cfg) or {}).get("budget_min"), args.stop_by))
+    if args.grid_only and cached_grid(cfg, work) is not None:
+        print("coastal grid preflight: matching cached source and window", flush=True)
+        return 0
     # Fetching from NOAA in all (the latest cycle, the grid, the archive's
     # share and the output times) stops after `[budget] fetch_min`: the Delta
     # cycle of 1 Dec 2026 12:20 UTC ran past its 50 minutes waiting on CO-OPS.
@@ -969,6 +988,9 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     print(f"latest cycle {stamp(latest)}", flush=True)
     g = prepare_grid(cfg, work, latest, lim)
+    if args.grid_only:
+        print("coastal grid preflight: ready", flush=True)
+        return 0
     bounds = np.asarray(cfg["layers"]["bounds"], dtype=float) if cfg.get("layers") else None
     problems: list[dict] = []
     extras: dict = {}
@@ -1102,6 +1124,7 @@ def main(argv: list[str] | None = None) -> int:
         pub = publish(cfg, region_dir, m, edge_sets, hours, now, latest, Path(args.publish), extras=extras, store_path=args.store)
         size = sum(q.stat().st_size for q in pub.rglob("*") if q.is_file())
         print(f"published {pub} ({size / 1e6:.1f} MB)")
+    import resource
     print(f"peak memory {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e3:.0f} MB", flush=True)
     return 0
 
