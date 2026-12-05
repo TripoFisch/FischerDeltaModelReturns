@@ -1,0 +1,249 @@
+{
+  "byte_checks": 40,
+  "only_changed_build_sources": [
+    "crates/fdmr-math/src/parcel.rs",
+    "crates/fdmr-math/src/tidal_storage.rs",
+    "python/tests/test_parcel_binding.py"
+  ],
+  "native_behavior": {
+    "baseline2": {
+      "observed": 0.6315,
+      "expected": 0.6321205588285577
+    },
+    "fixed": {
+      "observed": 0.1958,
+      "expected": 0.1986524106001829
+    }
+  },
+  "rhine": [
+    {
+      "reach": "Waal, fit",
+      "old": {
+        "run": "storage, a = 1e-05",
+        "centroid_d": 7.816,
+        "spread_d": 0.63,
+        "skew": 1.1,
+        "peak_d": 7.33,
+        "shape_rmse_per_d": 0.035
+      },
+      "fixed": {
+        "run": "storage, a = 1e-05",
+        "centroid_d": 7.815,
+        "spread_d": 0.626,
+        "skew": 1.09,
+        "peak_d": 7.41,
+        "shape_rmse_per_d": 0.035
+      },
+      "shape_rmse_change": 0.0,
+      "centroid_error_old_d": 0.12699999999999978,
+      "centroid_error_fixed_d": 0.12799999999999923
+    },
+    {
+      "reach": "Lek, held out",
+      "old": {
+        "run": "storage, a = 1e-05",
+        "centroid_d": 8.198,
+        "spread_d": 0.565,
+        "skew": 0.88,
+        "peak_d": 7.85,
+        "shape_rmse_per_d": 0.049
+      },
+      "fixed": {
+        "run": "storage, a = 1e-05",
+        "centroid_d": 8.196,
+        "spread_d": 0.565,
+        "skew": 0.88,
+        "peak_d": 7.91,
+        "shape_rmse_per_d": 0.048
+      },
+      "shape_rmse_change": -0.0010000000000000009,
+      "centroid_error_old_d": 0.019999999999999574,
+      "centroid_error_fixed_d": 0.02200000000000024
+    }
+  ],
+  "maryland": [
+    {
+      "stream": "Monocacy River, subreach D",
+      "held_out": 6,
+      "old_beta": 0.1,
+      "fixed_refitted_beta": 0.1,
+      "old_score": 0.1137,
+      "fixed_at_old_beta": 0.1019,
+      "fixed_refitted_score": 0.1019,
+      "unchanged_no_storage_score": 0.1218,
+      "change_at_old_beta": -0.011799999999999991,
+      "change_after_refit": -0.011799999999999991
+    },
+    {
+      "stream": "Monocacy River, subreach D",
+      "held_out": 8,
+      "old_beta": 0.2,
+      "fixed_refitted_beta": 0.2,
+      "old_score": 0.3092,
+      "fixed_at_old_beta": 0.309,
+      "fixed_refitted_score": 0.309,
+      "unchanged_no_storage_score": 0.1157,
+      "change_at_old_beta": -0.00019999999999997797,
+      "change_after_refit": -0.00019999999999997797
+    },
+    {
+      "stream": "Monocacy River, subreach D",
+      "held_out": 9,
+      "old_beta": 0.0,
+      "fixed_refitted_beta": 0.1,
+      "old_score": 0.3533,
+      "fixed_at_old_beta": 0.3533,
+      "fixed_refitted_score": 0.1934,
+      "unchanged_no_storage_score": 0.3533,
+      "change_at_old_beta": 0.0,
+      "change_after_refit": -0.15990000000000001
+    },
+    {
+      "stream": "Conococheague Creek",
+      "held_out": 10,
+      "old_beta": 0.1,
+      "fixed_refitted_beta": 0.1,
+      "old_score": 0.1312,
+      "fixed_at_old_beta": 0.1327,
+      "fixed_refitted_score": 0.1327,
+      "unchanged_no_storage_score": 0.1534,
+      "change_at_old_beta": 0.0015000000000000013,
+      "change_after_refit": 0.0015000000000000013
+    },
+    {
+      "stream": "Conococheague Creek",
+      "held_out": 11,
+      "old_beta": 0.0,
+      "fixed_refitted_beta": 0.0,
+      "old_score": 0.2835,
+      "fixed_at_old_beta": 0.2835,
+      "fixed_refitted_score": 0.2835,
+      "unchanged_no_storage_score": 0.2835,
+      "change_at_old_beta": 0.0,
+      "change_after_refit": 0.0
+    },
+    {
+      "stream": "Conococheague Creek",
+      "held_out": 12,
+      "old_beta": 0.1,
+      "fixed_refitted_beta": 0.1,
+      "old_score": 0.1772,
+      "fixed_at_old_beta": 0.1691,
+      "fixed_refitted_score": 0.1691,
+      "unchanged_no_storage_score": 0.1481,
+      "change_at_old_beta": -0.008099999999999996,
+      "change_after_refit": -0.008099999999999996
+    },
+    {
+      "stream": "Antietam Creek",
+      "held_out": 1,
+      "old_beta": 0.0,
+      "fixed_refitted_beta": 0.0,
+      "old_score": 0.3417,
+      "fixed_at_old_beta": 0.3417,
+      "fixed_refitted_score": 0.3417,
+      "unchanged_no_storage_score": 0.3417,
+      "change_at_old_beta": 0.0,
+      "change_after_refit": 0.0
+    },
+    {
+      "stream": "Antietam Creek",
+      "held_out": 2,
+      "old_beta": 0.1,
+      "fixed_refitted_beta": 0.1,
+      "old_score": 0.2181,
+      "fixed_at_old_beta": 0.2145,
+      "fixed_refitted_score": 0.2145,
+      "unchanged_no_storage_score": 0.0853,
+      "change_at_old_beta": -0.003599999999999992,
+      "change_after_refit": -0.003599999999999992
+    },
+    {
+      "stream": "Antietam Creek",
+      "held_out": 3,
+      "old_beta": 0.1,
+      "fixed_refitted_beta": 0.1,
+      "old_score": 0.1623,
+      "fixed_at_old_beta": 0.1706,
+      "fixed_refitted_score": 0.1706,
+      "unchanged_no_storage_score": 0.2099,
+      "change_at_old_beta": 0.008300000000000002,
+      "change_after_refit": 0.008300000000000002
+    }
+  ],
+  "maryland_at_fixed_old_beta": {
+    "better": 4,
+    "worse": 2,
+    "unchanged": 3,
+    "mean_change": -0.0015444444444444394
+  },
+  "maryland_refitted": {
+    "better": 5,
+    "worse": 2,
+    "unchanged": 2,
+    "mean_change": -0.019311111111111105
+  },
+  "analytic_fixed_volume_uptake": [
+    {
+      "dt_s": 100,
+      "old_capture_probability_after_100s": 1.0,
+      "exact_capture_probability_after_100s": 0.6321205588285577
+    },
+    {
+      "dt_s": 25,
+      "old_capture_probability_after_100s": 0.68359375,
+      "exact_capture_probability_after_100s": 0.6321205588285577
+    },
+    {
+      "dt_s": 5,
+      "old_capture_probability_after_100s": 0.6415140775914581,
+      "exact_capture_probability_after_100s": 0.6321205588285577
+    }
+  ],
+  "analytic_two_state_storage": [
+    {
+      "steps": 1,
+      "initial_stored_share": 0.0,
+      "old_end_stored_probability": 0.6321205588285577,
+      "exact_end_stored_probability": 0.1986524106001829
+    },
+    {
+      "steps": 1,
+      "initial_stored_share": 1.0,
+      "old_end_stored_probability": 0.01831563888873422,
+      "exact_end_stored_probability": 0.20539035759926838
+    },
+    {
+      "steps": 4,
+      "initial_stored_share": 0.0,
+      "old_end_stored_probability": 0.25910195721383716,
+      "exact_end_stored_probability": 0.1986524106001829
+    },
+    {
+      "steps": 4,
+      "initial_stored_share": 1.0,
+      "old_end_stored_probability": 0.25956485623339953,
+      "exact_end_stored_probability": 0.20539035759926838
+    },
+    {
+      "steps": 20,
+      "initial_stored_share": 0.0,
+      "old_end_stored_probability": 0.21087237851772234,
+      "exact_end_stored_probability": 0.1986524106001829
+    },
+    {
+      "steps": 20,
+      "initial_stored_share": 1.0,
+      "old_end_stored_probability": 0.21623485351076308,
+      "exact_end_stored_probability": 0.20539035759926838
+    }
+  ],
+  "limitations": [
+    "The river benchmark dates and random seeds are reused development evidence.",
+    "Same seeds do not keep stochastic paths paired after transition decisions change.",
+    "Maryland uses dye-derived velocities; this is a shape comparison, not independent travel-time validation.",
+    "Exact state probabilities do not give exact within-step residence or moving time.",
+    "Shrinking marsh drainage remains linear in lost volume and is not replaced by a constant-volume hazard.",
+    "This fixes storage probability laws, not the unresolved Richmond trajectory mechanism."
+  ]
+}

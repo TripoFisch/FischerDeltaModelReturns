@@ -1,0 +1,19 @@
+{
+  "declared_utc": "2026-12-05T18:08:20Z",
+  "purpose": "After the declared repair isolation retained Richmond timestep sensitivity, separate short-window local integration differences from accumulated trajectory divergence. This is supplementary development diagnosis, not a new prediction contest.",
+  "existing_evidence": "Read-only hourly positions showed initially near-fourfold refinement ratios and gradual separation before handoff, with zero stored mass. This motivated the test but does not prove the cause.",
+  "source": "Frozen component-sources-v2/repair, verified against repair-builds input source manifest. No production edits or forcing changes.",
+  "restarts_h": [48, 72, 120],
+  "duration_h": 6,
+  "initial_state": "Exact minimum/maximum-equal x and y coordinates in the prior storage-off 15-second Richmond run at each restart time. One unit-mass parcel because the original 4096 parcels are coordinate-identical; require new unperturbed15-second hourly positions to reproduce the original continuation exactly.",
+  "steps_s": [60, 30, 15, 7.5],
+  "perturbations_at_finest_m": [[0.01, 0], [-0.01, 0], [0, 0.01], [0, -0.01]],
+  "cases": 24,
+  "fixed": {"exchange_s": 300, "ledger_s": 3600, "storage": false, "mesh_diffusivity": 0, "network_dispersion": 0, "node_diffusivity": false, "seed": 2027},
+  "instrumentation": "Four fresh isolated Cargo targets. MAX_DT is the only core source difference. The identical research harness also prints a read-only native coordinate/time record immediately after release; compile-time source manifest and timestep identities must match. No RNG draws or state writes are added by diagnostics.",
+  "measurements": ["All six hourly native two-dimensional positions and complete mass/handoff ledgers per case.", "Unperturbed60/30/15 positions relative to7.5, adjacent-step ratios and observed local order estimates without asserting asymptotic convergence.", "All four signed coordinate perturbations relative to the unperturbed7.5 path, normalized by0.01m.", "Containing triangles at hourly checkpoints, with distinct cells retained; not a complete count of crossed edges."],
+  "gates": ["All24 cases and exact source/forcing/build identities must verify.", "Native initial coordinate/time must equal the specified restart; no snapping or silent relocation.", "One-parcel15-second continuation must exactly match the original4096-parcel point trajectory at all18 hourly checkpoints.", "Mass closes within1e-10; no loss, unsupported transfer or unexpected handoff. Preserve all failed gates.", "No timestep or physics coefficient is selected by greater flushing."],
+  "limitations": ["Only three reused Richmond development windows; no independent event, observed spill or forecast-skill inference.", "The7.5-second path is a finer numerical reference, not truth.", "Centimetre perturbation growth over six hours is not a Lyapunov exponent or a calibrated uncertainty distribution."],
+  "resources": {"cpu_equivalents": 1, "memory_GiB": 2, "swap_GiB": 0, "concurrency": 1, "cargo_jobs": 1, "slice": "fdmr-research-hour.slice"},
+  "counting": "24 supplementary cases, separate from the primary168 plus8 component cases and6 integrity repeats. No additional controls requested."
+}

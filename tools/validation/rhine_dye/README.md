@@ -35,12 +35,14 @@ This is the signature of storage in the groyne fields (van Mazijk Table 4.4.10, 
 |---|---|---|---|---|---|---|
 | Waal, fit | measured | 7.943 | 0.826 | +1.40 | 7.35 | |
 | | no storage | 7.562 | 0.475 | +1.01 | 7.29 | 0.094 |
-| | storage, a = 1e-5 | 7.816 | 0.630 | +1.10 | 7.33 | 0.035 |
+| | storage, a = 1e-5 | 7.815 | 0.626 | +1.09 | 7.41 | 0.035 |
 | Lek, held out | measured | 8.218 | 0.706 | +1.18 | 7.73 | |
 | | no storage | 7.967 | 0.475 | +0.98 | 7.69 | 0.076 |
-| | storage, a = 1e-5 | 8.198 | 0.565 | +0.88 | 7.85 | 0.049 |
+| | storage, a = 1e-5 | 8.196 | 0.565 | +0.88 | 7.91 | 0.048 |
 
-**With Deng et al.'s lateral mixing (#145, 1 Dec 2026).** The table above is the engine since #145, whose lateral mixing is Deng et al.'s law (ref:deng2001) rather than Elder's 0.23 d u*: 4.5 times Elder's on the Waal and 5.2 on the Lek. Before it:
+**Storage transition correction (5 Dec 2026).** The table above includes the exact two-state endpoint probabilities. The unchanged measurements, coefficients and seeds give Waal shape RMSE 0.035 → 0.035 and Lek 0.049 → 0.048; centroid errors increase by 0.001 and 0.002 days. These small mixed changes establish no new forecast skill. The [paired evidence and limitations](../particle_timestep_repair/storage/README.md) retain both implementations and all outcomes. Within-step moving time remains approximate.
+
+**Historical comparison with Deng et al.'s lateral mixing (#145, 1 Dec 2026, before the storage transition correction).** Its lateral mixing is Deng et al.'s law (ref:deng2001) rather than Elder's 0.23 d u*: 4.5 times Elder's on the Waal and 5.2 on the Lek. At that stage:
 - With storage (as the model runs these branches): Waal 0.039, Lek 0.049, peaks 7.43 and 7.91 d. Now 0.035 and 0.049, peaks 7.33 and 7.85 d, nearer the measured 7.35 and 7.73.
 - Without storage: Waal 0.077, Lek 0.054. Now 0.094 and 0.076. Stronger mixing across the river shrinks the shear spreading, and here the spreading is the groyne fields'.
 - Judged with the Maryland streams (`../maryland_dye`), where it is better on 7 of 9 releases.

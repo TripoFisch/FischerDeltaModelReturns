@@ -1,0 +1,10 @@
+{
+  "declared_utc": "2026-12-05T17:46:40Z",
+  "reason": "A separate storage benchmark encountered a stale native build in a shared Cargo target. Existing replay baseline60 matches legacy metrics exactly and30/15 reproduce earlier numerical sensitivity, but candidate builds require stronger executable provenance.",
+  "change": "Every branch and inner timestep now compiles in a fresh distinct Cargo target. A read-only --identity command reports compiled MAX_DT, diagnostic schema2 and the source-manifest SHA supplied as a compile-time environment value. The manifest hashes source files only, so has no self-reference.",
+  "unchanged": "Scientific plan, physics sources, fields, release specifications, diagnostics, gates and primary168 plus conditional8 cohort counts.",
+  "additional_integrity_cases": {"branch": "baseline", "sites": ["chipps", "richmond_deep"], "internal_steps_s": [60,30,15], "storage": true, "mode": "advection", "phase_h": 0, "seed": 2027, "count": 6},
+  "integrity_gate": "The six newly isolated-build cases must reproduce all336 hourly parsed rows from the just-completed baseline isolation, including optional diagnostics. Record hashes and any discrepancy; stop candidate interpretation on failure.",
+  "provenance": "Original v1 runner, harness, source and execution remain immutable on compute. v2 tools and native source directories have new names. These six repeats establish instrumentation/build integrity and are not independent physical experiments or new observations.",
+  "compute": {"experiment_CPU_max": 4, "memory_GiB_max": 10, "swap_GiB": 0}
+}

@@ -1,0 +1,79 @@
+{
+  "phase": "baseline",
+  "source_sha256": {
+    "crates/fdmr-math/src/tidal_storage.rs": "2658f87527bc33b948f8bec5006d0f1313ab68a7dc64ce25dd84a4e96f290341",
+    "crates/fdmr-math/src/parcel.rs": "bce6a61ebb7b77bb34139334d54852c312893c23f19568b2d9fd3c66a72233b2"
+  },
+  "tests": [
+    {
+      "test": "fixed_near_water_uptake_matches_the_continuous_mass_balance",
+      "returncode": 101,
+      "expected_pass": false,
+      "expectation_met": true,
+      "command": [
+        "/home/fdmr/.cargo/bin/cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--jobs",
+        "1",
+        "--release",
+        "-p",
+        "fdmr-math",
+        "fixed_near_water_uptake_matches_the_continuous_mass_balance",
+        "--target-dir",
+        "/srv/fdmr-compute/research/particle-timestep-20261205j/storage-tests/target",
+        "--",
+        "--nocapture"
+      ],
+      "elapsed_s": 0.4140741879818961
+    },
+    {
+      "test": "dead_zone_end_states_follow_the_two_state_mass_balance",
+      "returncode": 101,
+      "expected_pass": false,
+      "expectation_met": true,
+      "command": [
+        "/home/fdmr/.cargo/bin/cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--jobs",
+        "1",
+        "--release",
+        "-p",
+        "fdmr-math",
+        "dead_zone_end_states_follow_the_two_state_mass_balance",
+        "--target-dir",
+        "/srv/fdmr-compute/research/particle-timestep-20261205j/storage-tests/target",
+        "--",
+        "--nocapture"
+      ],
+      "elapsed_s": 0.41434367300826125
+    },
+    {
+      "test": "a_draining_store_releases_its_volume_fraction_without_exponential_bias",
+      "returncode": 101,
+      "expected_pass": true,
+      "expectation_met": false,
+      "command": [
+        "/home/fdmr/.cargo/bin/cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--jobs",
+        "1",
+        "--release",
+        "-p",
+        "fdmr-math",
+        "a_draining_store_releases_its_volume_fraction_without_exponential_bias",
+        "--target-dir",
+        "/srv/fdmr-compute/research/particle-timestep-20261205j/storage-tests/target",
+        "--",
+        "--nocapture"
+      ],
+      "elapsed_s": 0.4143219729885459
+    }
+  ],
+  "expectations_met": false
+}

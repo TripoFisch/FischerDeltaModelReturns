@@ -1,0 +1,114 @@
+
+running 99 tests
+test mesh::geometry::shoreline_tests::narrow_channel_preserves_moves_with_more_than_nine_reflections ... ok
+test mesh::geometry::shoreline_tests::partitioned_reflected_path_keeps_its_remaining_distance ... ok
+test mesh::geometry::shoreline_tests::reflected_segment_keeps_endpoint_and_first_shore_contact ... ok
+test mesh::geometry::shoreline_tests::reflection_matches_closed_form_after_rotation_and_large_translation ... ok
+test mesh::geometry::shoreline_tests::shore_advection_has_no_alongshore_drift_from_timestep_refinement ... shore-advection alongshore errors (step seconds, metres): [(60.0, 0.0), (30.0, 0.0), (15.0, 0.0)]
+ok
+test mesh::tests::a_wall_reflects_and_the_sea_takes_parcels_out ... ok
+test mesh::tests::an_even_start_stays_even_where_the_diffusivity_varies ... ok
+test mesh::tests::backward_runs_retrace_the_flow_and_say_where_the_water_came_from ... ok
+test mesh::tests::each_layer_of_a_layered_file_is_shown_as_its_own_field ... ok
+test mesh::tests::each_parcel_moves_in_its_view_and_on_the_depth_mean_past_the_views ... ok
+test mesh::tests::flow_particles_live_a_while_then_start_again_on_the_water ... ok
+test mesh::tests::handoff_edges_pass_parcels_on_with_where_they_crossed ... ok
+test mesh::tests::layers_give_each_particle_the_field_where_it_is ... ok
+test mesh::tests::letting_go_of_parcels_that_left_keeps_where_they_stranded ... ok
+test mesh::tests::locates_points ... ok
+test mesh::tests::mass_is_conserved_under_spreading ... ok
+test mesh::tests::net_flow_moves_particles_on_the_tidal_mean_and_parcels_on_the_tide ... ok
+test mesh::tests::nothing_moves_past_the_end_of_the_fields ... ok
+test mesh::tests::parcels_go_into_a_marsh_beside_the_mesh_on_the_flood_and_come_back_on_the_ebb ... ok
+test mesh::tests::spreading_matches_diffusion_and_stays_even_over_a_sloping_bed ... ok
+test mesh::tests::uniform_flow_carries_a_parcel_exactly ... ok
+test mesh::tests::what_comes_inside_the_mouth_is_counted_and_where_it_strands_first_is_kept ... ok
+test mesh::tests::what_floats_keeps_its_own_windage_when_handed_on ... ok
+test mesh::tests::what_floats_moves_with_the_wind_and_the_waves_and_strands_on_a_typed_shore ... ok
+test mesh::transport::tests::adjacent_days_keep_the_left_bubble_in_either_load_order ... ok
+test mesh::transport::tests::compensated_streamfunction_retains_small_transport_and_normal_continuity ... ok
+test mesh::transport::tests::corrected_advection_retraces_in_backward_mode ... ok
+test mesh::transport::tests::correction_does_not_bridge_an_unpublished_time_gap ... ok
+test mesh::transport::tests::malformed_or_missing_transport_is_rejected_without_replacing_loaded_fields ... ok
+test mesh::transport::tests::quadratic_transport_matches_time_varying_depth_and_velocity ... ok
+test mesh::transport::tests::variable_depth_particle_motion_converges_without_mass_loss ... ok
+test network::backward::tests::forward_then_back_finds_the_release ... ok
+test network::backward::tests::water_traced_back_through_a_confluence_splits_by_the_rivers_flows ... ok
+test network::banks::tests::a_rougher_bank_mixes_faster_by_its_share_of_the_wetted_perimeter ... ok
+test network::banks::tests::floating_parcels_strand_at_the_meeting_rate ... ok
+test network::banks::tests::rates_follow_the_channels_temperature ... ok
+test network::banks::tests::refloating_balances_stranding ... ok
+test network::banks::tests::what_does_not_float_or_has_no_typed_bank_never_strands ... ok
+test network::places::tests::a_boom_holds_until_the_current_beats_it ... ok
+test network::places::tests::a_place_takes_up_at_its_areal_rate_over_the_depth ... ok
+test network::places::tests::bound_parcels_settle_in_a_pool_and_are_buried ... ok
+test network::places::tests::element_concentration_is_mass_over_volume ... ok
+test network::places::tests::skimmers_take_what_floats ... ok
+test network::routing::tests::advective_cut_handoffs_work_from_inside_and_at_the_cut ... ok
+test network::routing::tests::dispersion_reflections_never_bypass_an_internal_cut ... ok
+test network::routing::tests::mixed_drift_and_dispersion_preserve_advective_handoffs ... ok
+test network::routing::tests::reflection_handles_multiple_widths_without_sticking_at_the_cut ... ok
+test network::tests::a_bound_handoff_keeps_its_phase_at_a_cut ... ok
+test network::tests::a_bound_release_splits_by_the_partition_coefficient ... ok
+test network::tests::a_cut_passes_things_on_where_the_other_reach_begins ... ok
+test network::tests::a_flow_particle_from_another_reach_replaces_the_oldest ... ok
+test network::tests::a_junction_shares_parcels_in_proportion_to_flow ... ok
+test network::tests::a_parcel_handed_back_enters_the_networks_own_channel ... ok
+test network::tests::a_pool_holds_water_and_lets_it_out_at_the_flow_rate ... ok
+test network::tests::an_export_with_an_outlet_passes_things_on_instead_of_removing_them ... ok
+test network::tests::bed_material_cannot_cross_a_join_when_scour_inputs_are_missing ... ok
+test network::tests::bound_parcels_settle_at_ws_over_depth ... ok
+test network::tests::channels_another_reach_tracks_take_their_share_as_handed_on ... ok
+test network::tests::exports_and_the_sea_take_parcels_and_the_mass_balance_holds ... ok
+test network::tests::flow_particles_keep_their_number ... ok
+test network::tests::flow_particles_live_a_while_then_start_again ... ok
+test network::tests::flow_particles_live_in_pools_by_their_surface_and_take_the_pools_value ... ok
+test network::tests::pool_particles_drift_over_its_water_and_never_onto_land ... ok
+test network::tests::settling_and_scouring_at_equal_rates_leave_half_on_the_bed ... ok
+test network::tests::the_seeding_floor_spreads_particles_but_settling_keeps_the_true_width ... ok
+test network::tests::unsupported_bound_handoffs_do_not_mutate_the_receiver ... ok
+test network::tests::velocity_is_flow_over_area_and_days_join_across_midnight ... ok
+test network::tests::water_that_leaves_an_area_on_the_ebb_and_comes_back_on_the_flood_returns_to_it ... ok
+test network::tests::with_widths_flow_particles_start_evenly_over_the_surface ... ok
+test network::tests::without_pool_areas_no_flow_particle_starts_in_a_pool ... ok
+test region::tests::a_cloud_traced_back_from_a_station_finds_its_release_point_and_time ... ok
+test region::tests::a_join_with_nowhere_to_go_keeps_its_mass_as_lost_and_counts_it_once ... ok
+test region::tests::a_parcel_crosses_from_one_mesh_to_the_other_and_back ... ok
+test region::tests::a_parcel_that_leaves_for_the_coast_and_comes_back_is_counted_in_once ... ok
+test region::tests::a_river_divides_by_its_measured_share ... ok
+test region::tests::mass_is_conserved_from_the_river_through_the_delta_to_the_bay_and_the_canal ... ok
+test region::tests::missing_receiver_sediment_inputs_are_censored_without_relabelling ... ok
+test region::tests::one_river_hands_on_part_way_along_another ... ok
+test region::tests::parcels_crossing_a_join_to_and_fro_do_not_pile_up_records ... ok
+test region::tests::repeated_network_handoffs_preserve_bound_and_dissolved_mass ... ok
+test region::tests::unsupported_bound_material_is_censored_once_at_the_mesh_join ... ok
+test region::tests::water_in_the_bay_is_traced_back_through_the_delta_to_its_river ... ok
+test region::tests::what_the_bay_hands_back_enters_the_delta_at_the_nearest_crossing ... ok
+test river::tests::a_parcel_handed_in_moves_exactly_as_a_one_parcel_release_did ... ok
+test river::tests::a_well_mixed_tracer_stays_mixed_where_k_and_the_section_step ... ok
+test river::tests::across_a_missing_day_the_last_value_is_held_as_on_every_reach ... ok
+test river::tests::concentration_is_mass_over_volume ... ok
+test river::tests::continuous_release_emits_over_its_duration ... ok
+test river::tests::dead_zone_storage_delays_a_cloud_by_beta ... ok
+test river::tests::flow_particles_keep_a_steady_count_and_move_downstream ... ok
+test river::tests::mass_balances_with_decay_and_outflow ... ok
+test river::tests::now_mode_moves_particles_without_moving_time ... ok
+test river::tests::plume_moves_at_u_and_spreads_as_2kt ... ok
+test river::tests::shear_and_lateral_mixing_spread_a_release_at_taylors_k ... ok
+test river::tests::velocity_is_linear_in_time_across_midnight ... ok
+test river::tests::wrong_reach_is_refused ... ok
+test series::tests::forgetting_lets_go_of_the_days_ended_and_keeps_the_rest ... ok
+test series::tests::level_less_mean_is_each_elements_own_over_the_days_held ... ok
+test series::tests::tidal_mean_filters_across_the_days_as_one_series ... ok
+
+test result: ok. 99 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 42.71s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Compiling fdmr-compute v1.2.0 (/srv/fdmr-compute/research/particle-timestep-20261205j/shoreline-public/reproduced/source/crates/fdmr-compute)
+    Finished `release` profile [optimized] target(s) in 12.04s
+     Running unittests src/lib.rs (/srv/fdmr-compute/research/particle-timestep-20261205j/shoreline-public/reproduced/target/release/build/fdmr-compute/5b003f09d71d5e93/out/fdmr_compute-5b003f09d71d5e93)
+   Doc-tests fdmr_compute

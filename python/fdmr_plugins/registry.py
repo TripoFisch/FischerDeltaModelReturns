@@ -95,7 +95,8 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
         "dead-zone-storage": [Maths("groyne-field-storage",
                                     "Where the region gives a reach groyne fields: parcels are held in the water between the groynes, "
                                     "into it at a fixed exchange rate and out at that rate over the dead-zone ratio beta, so a cloud lags "
-                                    "the water by beta; beta and the velocity head follow the discharge at the place's gauge, and the "
+                                    "the water by beta. State probabilities use the exact two-state solution for constant rates; "
+                                    "within-step mobile residence remains approximate. Beta and the velocity head follow the discharge at the place's gauge, and the "
                                     "exchange is switched off below a velocity head of 0.01 m, fully on above 0.02 m. Does nothing elsewhere",
                                     "van Mazijk 1996, section 4.4, Figs 4.4.10-4.4.15, p. 217 (ref:vanmazijk1996); the exchange rate "
                                     "1e-5/s empirical, FDMR (fitted on one measured cloud, judged on another branch's: tools/validation/rhine_dye)",
@@ -249,7 +250,8 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                                 "over its own ground, at the mesh's level at its mouth, so it takes in its tidal prism over a "
                                 "rising tide and gives it back as the tide falls; its water well mixed; a parcel within reach "
                                 "of the mouth goes in at the rate the water there does, a stored one comes back at the rate "
-                                "its water leaves. Its creeks' lag behind the mouth is not taken",
+                                "its water leaves. Capture uses exponential turnover of the fixed near-mouth volume; drainage uses "
+                                "the fraction of the shrinking store that leaves. Its creeks' lag behind the mouth is not taken",
                                 "A marsh basin's discharge from its hypsometry and the creek's level, Boon 1975 (ref:boon1975); "
                                 "the ground, USGS 3DEP (ref:usgs3dep_image); the areas, OpenStreetMap (ref:osm); the tide's "
                                 "datums, NOAA CO-OPS (ref:noaa_coops_mdapi)",
@@ -549,6 +551,7 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "crates/fdmr-math/src/parcel.rs::moment_method_recovers_k_from_parcels",
     ),
     "groyne-field-storage": (
+        "crates/fdmr-math/src/parcel.rs::dead_zone_end_states_follow_the_two_state_mass_balance",
         "crates/fdmr-compute/src/river.rs::dead_zone_storage_delays_a_cloud_by_beta",
         "crates/fdmr-math/src/parcel.rs::dead_zone_storage_delays_a_cloud_by_beta",
         "python/tests/test_storage.py::test_the_switch_follows_the_velocity_head",
@@ -624,6 +627,8 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "check: salinity and parcels with the ground and without, 2024 (tools/validation/flooded_ground/transport.py)",
     ),
     "tidal-storage": (
+        "crates/fdmr-math/src/tidal_storage.rs::fixed_near_water_uptake_matches_the_continuous_mass_balance",
+        "crates/fdmr-math/src/tidal_storage.rs::a_draining_store_releases_its_volume_fraction_without_exponential_bias",
         "crates/fdmr-math/src/tidal_storage.rs::a_plain_holds_its_area_times_the_depth_over_it",
         "crates/fdmr-math/src/tidal_storage.rs::water_in_is_the_mouths_and_water_out_leaves_its_own",
         "crates/fdmr-math/src/tidal_storage.rs::parcels_go_in_and_come_out_as_the_water_does",
@@ -709,6 +714,11 @@ CHECKS: dict[str, tuple[str, ...]] = {
     "export-carried": ("python/tests/test_canals.py::test_sections_area_and_width",),
     "intake-lagged": ("python/tests/test_canals.py::test_water_reaches_a_place_after_the_canal_upstream_of_it_has_filled",),
     "advection-random-walk": (
+        "crates/fdmr-compute/src/mesh/geometry.rs::reflected_segment_keeps_endpoint_and_first_shore_contact",
+        "crates/fdmr-compute/src/mesh/geometry.rs::narrow_channel_preserves_moves_with_more_than_nine_reflections",
+        "crates/fdmr-compute/src/mesh/geometry.rs::reflection_matches_closed_form_after_rotation_and_large_translation",
+        "crates/fdmr-compute/src/mesh/geometry.rs::partitioned_reflected_path_keeps_its_remaining_distance",
+        "crates/fdmr-compute/src/mesh/geometry.rs::shore_advection_has_no_alongshore_drift_from_timestep_refinement",
         "crates/fdmr-math/src/parcel.rs::no_dispersion_means_pure_advection",
         "crates/fdmr-math/src/parcel.rs::moment_method_recovers_k_from_parcels",
         "crates/fdmr-compute/src/mesh/mod.rs::uniform_flow_carries_a_parcel_exactly",

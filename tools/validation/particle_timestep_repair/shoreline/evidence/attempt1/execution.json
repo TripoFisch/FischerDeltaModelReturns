@@ -1,0 +1,87 @@
+{
+  "checks": [
+    {
+      "label": "before-five",
+      "command": [
+        "/home/fdmr/.cargo/bin/cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--release",
+        "--jobs",
+        "1",
+        "-p",
+        "fdmr-compute",
+        "--target-dir",
+        "/srv/fdmr-compute/research/particle-timestep-20261205j/shoreline-tests/target",
+        "shoreline_tests",
+        "--",
+        "--nocapture"
+      ],
+      "returncode": 101,
+      "expected_returncode": 101,
+      "elapsed_s": 6.1215992019861005,
+      "log_sha256": "e13c62d15afbe40a25075e734a6b7e6eafc946ef7fb1812bd8ede83dcb343aab"
+    },
+    {
+      "label": "format",
+      "command": [
+        "/home/fdmr/.cargo/bin/rustfmt",
+        "--edition",
+        "2021",
+        "/srv/fdmr-compute/research/particle-timestep-20261205j/shoreline-tests/source/crates/fdmr-compute/src/mesh/geometry.rs"
+      ],
+      "returncode": 0,
+      "expected_returncode": 0,
+      "elapsed_s": 0.015457437984878197,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "after-compute",
+      "command": [
+        "/home/fdmr/.cargo/bin/cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--release",
+        "--jobs",
+        "1",
+        "-p",
+        "fdmr-compute",
+        "--target-dir",
+        "/srv/fdmr-compute/research/particle-timestep-20261205j/shoreline-tests/target",
+        "--",
+        "--nocapture"
+      ],
+      "returncode": 0,
+      "expected_returncode": 0,
+      "elapsed_s": 47.514498167001875,
+      "log_sha256": "64c0d10039d23ed3ed51c6f84731d051f792f5d0108708f59d2f67bd3267e3ad"
+    },
+    {
+      "label": "clippy",
+      "command": [
+        "/home/fdmr/.cargo/bin/cargo",
+        "clippy",
+        "--offline",
+        "--locked",
+        "--jobs",
+        "1",
+        "-p",
+        "fdmr-compute",
+        "--all-targets",
+        "--target-dir",
+        "/srv/fdmr-compute/research/particle-timestep-20261205j/shoreline-tests/target",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "returncode": 101,
+      "expected_returncode": 0,
+      "elapsed_s": 0.7148547300021164,
+      "log_sha256": "8dd8890deeae92aaa6d068b2a5c29a786e8334fde7951e2b13aafee79be3f79f"
+    }
+  ],
+  "before_sha256": "00cd608a74bb19a8f620a3469905a315bdb59a5fa4c18bb9da20acc608266919",
+  "after_sha256": "6c6ba394bc4fe08b354f5bdc13f95b91d66cc9a2ed2704e3c6aaf504bc08464e"
+}

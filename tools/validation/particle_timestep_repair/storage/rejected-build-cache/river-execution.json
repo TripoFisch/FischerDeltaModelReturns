@@ -1,0 +1,342 @@
+{
+  "base_commit": "2dc34bb2fc28093448d2b067b0e14636956432ee",
+  "builds": [
+    {
+      "phase": "baseline2",
+      "source_sha256": {
+        "Cargo.lock": "2a42e0761d1e010670a6e002fe205ac135b7f849b6a97355235780a7d646b7d8",
+        "Cargo.toml": "6a136dffa9503a84c2836e2065349a05b782defd4f990f74c412427d5fc2a79d",
+        "crates/fdmr-compute/Cargo.toml": "1703bf2b852e06e06f6cd2081d91bd8782f97e104b0f3417a7f78770bf927a2e",
+        "crates/fdmr-compute/examples/bay_release.rs": "688c05750a6d665dc6fbb66c9098d9be584eaba56672f0110072bbcd155e2ac9",
+        "crates/fdmr-compute/examples/delta_pulse.rs": "7292500e929b6aae0a7db961d6463589ec0bb0fe3a0a879c99bf68a6c48ab7ce",
+        "crates/fdmr-compute/examples/delta_release.rs": "07abee8e0f4385062ad38ff244066a21caf5f97f33f781d8bdab9282bd6f57c6",
+        "crates/fdmr-compute/examples/topology/mod.rs": "d21262316273bdda615c2566d604bf7973e1b61e336bb9e523f7468e31c1f18d",
+        "crates/fdmr-compute/src/backtrace.rs": "771a9c28f0e6c24b2e1c2b9483b20cdffd8f9d54da171aa2de1a4886b6850120",
+        "crates/fdmr-compute/src/lib.rs": "3af9380911244f3d9f4539a48b8683e0b115e10558d36f610f27dd47fcdbdc1f",
+        "crates/fdmr-compute/src/mesh/geometry.rs": "78412c25716b24569f481f7cb6d970363ad3549a21bace43eecbeb4f2f496454",
+        "crates/fdmr-compute/src/mesh/mod.rs": "7e7d7d595d884328dd2ac65fd71773d2599e13453ff2249559283aa6eaed83d1",
+        "crates/fdmr-compute/src/mesh/storage.rs": "dbca7c10bd00226d7c59a8be0f2497936c70cb247f2311e3f775f88de1d88bba",
+        "crates/fdmr-compute/src/mesh/transport.rs": "31ad89b95655e44603c8df2ff9d5545d93d7694c0fed37d8930b0bf468a0f64f",
+        "crates/fdmr-compute/src/network/backward.rs": "efb79fc6840f3ee6ac74227e176185af94b5fbf03778c0a8867133fcb67eaa4f",
+        "crates/fdmr-compute/src/network/banks.rs": "d29af48045fd173285c15bcb0dcf5ffcf1ca97532dab2d53d3cbf182af86c525",
+        "crates/fdmr-compute/src/network/joins.rs": "1f9b4dd69dbeed43ae7d70eb22048c3445b1b3401b9f08a0e18efe709fca45a3",
+        "crates/fdmr-compute/src/network/mod.rs": "84afa5108599cbc9dc60eed0f8c4cb72cb42f4a192e8b254fdd0b5d16dc054de",
+        "crates/fdmr-compute/src/network/places.rs": "7443850781f7f881c6b800f16353059f48af663fa53a55084fbe33cb809f8006",
+        "crates/fdmr-compute/src/network/pools.rs": "b3674b5d35735cb014141ad7448b9588bd1a5cb93c3d41681153d71b320c8026",
+        "crates/fdmr-compute/src/network/routing.rs": "6b45290488961740c81e76fdc614f838ee7496b77ccd5373a6a22e69b7e2659e",
+        "crates/fdmr-compute/src/network/sediment.rs": "6dff7ea05e4e77284aafea99dd5a7c55256811911e61b97f2cbb40083fbbb6c2",
+        "crates/fdmr-compute/src/particles.rs": "0a1639bb0a28cd35c373a304ccb3699ab723acb63317429be270b4fd56ce37f7",
+        "crates/fdmr-compute/src/region.rs": "33059006fd3c98980f28804d0d6100cda1b3b749ef094f227ab972ee49263054",
+        "crates/fdmr-compute/src/river.rs": "7b544117e0d668077753f6464ba67ce1c34c71faf542097fb9e1e1b0076d4710",
+        "crates/fdmr-compute/src/series.rs": "1655ba463c752305950bd1fb1861451c48d590217342280918a2a7a820ecf4d0",
+        "crates/fdmr-format/Cargo.toml": "9e0f5ac32a4f4bf494c6bad4573b2ed83c61beefd78ff839242c73a1521e2f09",
+        "crates/fdmr-format/src/lib.rs": "a41b55e5e48b27c34432f2e2d21e3ad5f95436931fe581340760588ddc7fff57",
+        "crates/fdmr-math/Cargo.toml": "7793e791293de1f7991270ff552c7dc9a9a517d551ebd36ec97a7596e53137fb",
+        "crates/fdmr-math/src/certainty.rs": "d8365f401253f671543118159c93a63d132da221b34e3379dc7a196d3b7bcb22",
+        "crates/fdmr-math/src/decay.rs": "db8433ed7be9e48c5d1135b65dd9596227fdb06129ffa74f1e90b68a37e902ce",
+        "crates/fdmr-math/src/dispersion.rs": "bc8d234320efba2ab36ee2ecaf1c1d69eb23a708737c4ffd665e9a0b090afd19",
+        "crates/fdmr-math/src/fate.rs": "999b1c5f7305ad96c6f27d583cdc61bf37ea034ad59626fc680f7062d3943b43",
+        "crates/fdmr-math/src/geometry.rs": "5de76e3d675deeac9526d08244089b929fa9c91e13ef2ed0f9d346194a7dcdcc",
+        "crates/fdmr-math/src/layered/tests.rs": "38fae41491e3caaa7fb88045a5f28ef47270a021ca4ed790e4f981428bf4bc93",
+        "crates/fdmr-math/src/layered.rs": "8167c3327a64c8d73c90aa38f6e9813cd71caf037a956b2db5f8b7d66cd2fc12",
+        "crates/fdmr-math/src/lib.rs": "9cbf963da5758376a9f43b538616ad802a1740ca07207acebf088092722fc9c8",
+        "crates/fdmr-math/src/parcel.rs": "bce6a61ebb7b77bb34139334d54852c312893c23f19568b2d9fd3c66a72233b2",
+        "crates/fdmr-math/src/rng.rs": "ebead9fbcddd83d8d95c39a19f1fe558a0ceb3fc8920aa41ac03624bd888b3da",
+        "crates/fdmr-math/src/routing.rs": "8684fbee73c37c450fb908ff7e5306947f23541224c952a494f655dbce69f56a",
+        "crates/fdmr-math/src/saint_venant/banded.rs": "7a292a99f04e73bec3583dd5da3179d1aabebb18f47425875a905b7dd5cf21df",
+        "crates/fdmr-math/src/saint_venant/flooded.rs": "7f626d62dbb625082286ba4c8964fb7ebfc84f38ae24a26170994e3be3960fb9",
+        "crates/fdmr-math/src/saint_venant/gate.rs": "c531e6794930907131208c2f1cb1848e70fa1bd1cebede26c905db7e5c47c7de",
+        "crates/fdmr-math/src/saint_venant/mod.rs": "b744350e332eb52c1cafdf59b224560316eb6698b93f1ad7f68ab902b998c687",
+        "crates/fdmr-math/src/saint_venant/section.rs": "d3d232bc70c463aa8ec0cd2f3148f5ae116db36b0d80673afd22a0d34368ed5b",
+        "crates/fdmr-math/src/saint_venant/tests.rs": "15167469e3d6ef92a24d327befd0f6c05bfe316d24b468a46430b0398dc0d12b",
+        "crates/fdmr-math/src/salinity.rs": "f79a2fcd2112529b5939d3a57674447b7ec896936b58b1b498d0a0d100f965db",
+        "crates/fdmr-math/src/shallow2d.rs": "56b8b13896ddc5b40bf8c04afe7a7e73bbb8ba1b2eb50340e4116275023292ae",
+        "crates/fdmr-math/src/signal.rs": "ad05d697105afd97739262fdf5afbd008bf022a79e524b08034bb3a27f1db7f3",
+        "crates/fdmr-math/src/tidal_storage.rs": "c6172b466df706291327175b87aef4b5019f25769619a13f3605b12d8795d334",
+        "crates/fdmr-math/src/visits.rs": "0a1d7fbc6a5ccebc8413249a2957cf5b1e9301a4517f249355695b5986b6f4cb",
+        "crates/fdmr-py/Cargo.toml": "550b14c02d28062dceadd9cf24f90c4d64294bf998ca6be11fd3210a58bfe627",
+        "crates/fdmr-py/pyproject.toml": "357ca67d6c7a4c204d1dc5bec2a0f43cfd7556cd94828747ae10897ef35e6290",
+        "crates/fdmr-py/src/lib.rs": "399ad003a2e4e0828852c41df7f9bf3f13727524221789642a8437b757af4bd1",
+        "crates/fdmr-wasm/Cargo.toml": "5e2ed050b8d9a4ff048070b09312f9eb9db7ffcd58b7a2a098848220e5aa1a1e",
+        "crates/fdmr-wasm/src/lib.rs": "2163e518ab26d08d21e47a6ff5462e6b9b0ac5e6e6b6e19fdd03bf20c7ca19e6",
+        "python/tests/test_parcel_binding.py": "fb2ce5f910fb025a3cefe91b900e51b80b2f5b01d434422c25d8059b4192613b",
+        "tools/validation/maryland_dye/README.md": "d907eec7b550ae5b8b34365062024f1db152d1973f5feaaaf31fbbb6a7de2875",
+        "tools/validation/maryland_dye/check_curves.py": "bb84a0d53907a2cec9472a7621827bdfb56a5cdbab541a8b6b6f11736f88cfaa",
+        "tools/validation/maryland_dye/curves.json": "096a2efc1016c257fb14d4a3f5ada06c8fb4d9b6dfcfb05a30bc8dbbb5c27923",
+        "tools/validation/maryland_dye/hydraulics.toml": "949cc1569306ac1edb6de499cbeaba308a6e8e73c901b02d88bf4e1887b3faba",
+        "tools/validation/maryland_dye/results.json": "6fd70d9d2f8f9161ef7889f22e7c40b4ad5968a8d1bc606c59ec6d7ef6bf422d",
+        "tools/validation/maryland_dye/simulate.py": "e95074780e4b8330edaaa480b479e02859577e4960e84b573ee1aebba3340355",
+        "tools/validation/rhine_dye/README.md": "1bc05a7dbeefcd880a64938f5a38f2b60f1cc7be1c1b170c66c11d4f4afc3a5d",
+        "tools/validation/rhine_dye/digitize.py": "bb3a3a01ec6df15b9df19bd91b5415a026eecc15691aa03477cec97e94182e1c",
+        "tools/validation/rhine_dye/fig_4_4_20_bimmen_vuren.json": "d9ffe0c064ad03907eb5a786f7a22427500b91f264ae44981e45e164b22da748",
+        "tools/validation/rhine_dye/fig_4_4_21_bimmen_hagestein.json": "1867425890db4b19c5da5056786660d77eda1a0978e2cfebf3ca2352937e0bcc",
+        "tools/validation/rhine_dye/lag_rule.py": "4835badff806c93193b7c2bd168290c2bf05df1f8a18a368c643b109add6881a",
+        "tools/validation/rhine_dye/results.json": "8d6058f906f2590c30ff39b158e3d79d5d1623ea9966ed1d91ebc20ed1222ce1",
+        "tools/validation/rhine_dye/simulate.py": "ca2a6006599aa6f464c6956761c4712a32c41dce209c1a9d84d253cfee9e570e"
+      },
+      "build": {
+        "command": [
+          "/home/fdmr/venv/bin/python",
+          "-m",
+          "pip",
+          "wheel",
+          "--no-deps",
+          "crates/fdmr-py",
+          "-w",
+          "/srv/fdmr-compute/research/particle-timestep-20261205j/storage-tests/river-benchmarks/baseline2/wheels"
+        ],
+        "returncode": 0,
+        "elapsed_s": 21.091408882988617,
+        "log": "build.log",
+        "log_sha256": "8f147cdae443486addb842db16c5ba44ceb1cc970dc2e5e3871ef718268b2d04"
+      },
+      "wheel": {
+        "path": "/srv/fdmr-compute/research/particle-timestep-20261205j/storage-tests/river-benchmarks/baseline2/wheels/fdmr_py-1.2.0-cp311-abi3-linux_x86_64.whl",
+        "sha256": "8ef409f1ab6b2b3fc7a92f44c951741d5853c135374de985d00e833646b33a29"
+      },
+      "install": {
+        "command": [
+          "/home/fdmr/venv/bin/python",
+          "-m",
+          "pip",
+          "install",
+          "--no-deps",
+          "--no-index",
+          "--target",
+          "/srv/fdmr-compute/research/particle-timestep-20261205j/storage-tests/river-benchmarks/baseline2/python-native",
+          "/srv/fdmr-compute/research/particle-timestep-20261205j/storage-tests/river-benchmarks/baseline2/wheels/fdmr_py-1.2.0-cp311-abi3-linux_x86_64.whl"
+        ],
+        "returncode": 0,
+        "elapsed_s": 0.2144233860017266,
+        "log": "install.log",
+        "log_sha256": "7a2b3f83fa2d64d961ff9af16faac8aac1b9eed160af2740294a9cf3b56eda22"
+      },
+      "import": {
+        "command": [
+          "/home/fdmr/venv/bin/python",
+          "-c",
+          "import fdmr_py; print(fdmr_py.__file__)"
+        ],
+        "returncode": 0,
+        "elapsed_s": 0.016057825996540487,
+        "log": "import.log",
+        "log_sha256": "e009c9e98da1dec5eb1505432bdbeef28adba404deba2e83274165acbcd2be49"
+      }
+    },
+    {
+      "phase": "fixed",
+      "source_sha256": {
+        "Cargo.lock": "2a42e0761d1e010670a6e002fe205ac135b7f849b6a97355235780a7d646b7d8",
+        "Cargo.toml": "6a136dffa9503a84c2836e2065349a05b782defd4f990f74c412427d5fc2a79d",
+        "crates/fdmr-compute/Cargo.toml": "1703bf2b852e06e06f6cd2081d91bd8782f97e104b0f3417a7f78770bf927a2e",
+        "crates/fdmr-compute/examples/bay_release.rs": "688c05750a6d665dc6fbb66c9098d9be584eaba56672f0110072bbcd155e2ac9",
+        "crates/fdmr-compute/examples/delta_pulse.rs": "7292500e929b6aae0a7db961d6463589ec0bb0fe3a0a879c99bf68a6c48ab7ce",
+        "crates/fdmr-compute/examples/delta_release.rs": "07abee8e0f4385062ad38ff244066a21caf5f97f33f781d8bdab9282bd6f57c6",
+        "crates/fdmr-compute/examples/topology/mod.rs": "d21262316273bdda615c2566d604bf7973e1b61e336bb9e523f7468e31c1f18d",
+        "crates/fdmr-compute/src/backtrace.rs": "771a9c28f0e6c24b2e1c2b9483b20cdffd8f9d54da171aa2de1a4886b6850120",
+        "crates/fdmr-compute/src/lib.rs": "3af9380911244f3d9f4539a48b8683e0b115e10558d36f610f27dd47fcdbdc1f",
+        "crates/fdmr-compute/src/mesh/geometry.rs": "78412c25716b24569f481f7cb6d970363ad3549a21bace43eecbeb4f2f496454",
+        "crates/fdmr-compute/src/mesh/mod.rs": "7e7d7d595d884328dd2ac65fd71773d2599e13453ff2249559283aa6eaed83d1",
+        "crates/fdmr-compute/src/mesh/storage.rs": "dbca7c10bd00226d7c59a8be0f2497936c70cb247f2311e3f775f88de1d88bba",
+        "crates/fdmr-compute/src/mesh/transport.rs": "31ad89b95655e44603c8df2ff9d5545d93d7694c0fed37d8930b0bf468a0f64f",
+        "crates/fdmr-compute/src/network/backward.rs": "efb79fc6840f3ee6ac74227e176185af94b5fbf03778c0a8867133fcb67eaa4f",
+        "crates/fdmr-compute/src/network/banks.rs": "d29af48045fd173285c15bcb0dcf5ffcf1ca97532dab2d53d3cbf182af86c525",
+        "crates/fdmr-compute/src/network/joins.rs": "1f9b4dd69dbeed43ae7d70eb22048c3445b1b3401b9f08a0e18efe709fca45a3",
+        "crates/fdmr-compute/src/network/mod.rs": "84afa5108599cbc9dc60eed0f8c4cb72cb42f4a192e8b254fdd0b5d16dc054de",
+        "crates/fdmr-compute/src/network/places.rs": "7443850781f7f881c6b800f16353059f48af663fa53a55084fbe33cb809f8006",
+        "crates/fdmr-compute/src/network/pools.rs": "b3674b5d35735cb014141ad7448b9588bd1a5cb93c3d41681153d71b320c8026",
+        "crates/fdmr-compute/src/network/routing.rs": "6b45290488961740c81e76fdc614f838ee7496b77ccd5373a6a22e69b7e2659e",
+        "crates/fdmr-compute/src/network/sediment.rs": "6dff7ea05e4e77284aafea99dd5a7c55256811911e61b97f2cbb40083fbbb6c2",
+        "crates/fdmr-compute/src/particles.rs": "0a1639bb0a28cd35c373a304ccb3699ab723acb63317429be270b4fd56ce37f7",
+        "crates/fdmr-compute/src/region.rs": "33059006fd3c98980f28804d0d6100cda1b3b749ef094f227ab972ee49263054",
+        "crates/fdmr-compute/src/river.rs": "7b544117e0d668077753f6464ba67ce1c34c71faf542097fb9e1e1b0076d4710",
+        "crates/fdmr-compute/src/series.rs": "1655ba463c752305950bd1fb1861451c48d590217342280918a2a7a820ecf4d0",
+        "crates/fdmr-format/Cargo.toml": "9e0f5ac32a4f4bf494c6bad4573b2ed83c61beefd78ff839242c73a1521e2f09",
+        "crates/fdmr-format/src/lib.rs": "a41b55e5e48b27c34432f2e2d21e3ad5f95436931fe581340760588ddc7fff57",
+        "crates/fdmr-math/Cargo.toml": "7793e791293de1f7991270ff552c7dc9a9a517d551ebd36ec97a7596e53137fb",
+        "crates/fdmr-math/src/certainty.rs": "d8365f401253f671543118159c93a63d132da221b34e3379dc7a196d3b7bcb22",
+        "crates/fdmr-math/src/decay.rs": "db8433ed7be9e48c5d1135b65dd9596227fdb06129ffa74f1e90b68a37e902ce",
+        "crates/fdmr-math/src/dispersion.rs": "bc8d234320efba2ab36ee2ecaf1c1d69eb23a708737c4ffd665e9a0b090afd19",
+        "crates/fdmr-math/src/fate.rs": "999b1c5f7305ad96c6f27d583cdc61bf37ea034ad59626fc680f7062d3943b43",
+        "crates/fdmr-math/src/geometry.rs": "5de76e3d675deeac9526d08244089b929fa9c91e13ef2ed0f9d346194a7dcdcc",
+        "crates/fdmr-math/src/layered/tests.rs": "38fae41491e3caaa7fb88045a5f28ef47270a021ca4ed790e4f981428bf4bc93",
+        "crates/fdmr-math/src/layered.rs": "8167c3327a64c8d73c90aa38f6e9813cd71caf037a956b2db5f8b7d66cd2fc12",
+        "crates/fdmr-math/src/lib.rs": "9cbf963da5758376a9f43b538616ad802a1740ca07207acebf088092722fc9c8",
+        "crates/fdmr-math/src/parcel.rs": "06aa211db9b44ba7c7f2f566fa6cee91caf5e87f1ca7beca564fa04bc74bb672",
+        "crates/fdmr-math/src/rng.rs": "ebead9fbcddd83d8d95c39a19f1fe558a0ceb3fc8920aa41ac03624bd888b3da",
+        "crates/fdmr-math/src/routing.rs": "8684fbee73c37c450fb908ff7e5306947f23541224c952a494f655dbce69f56a",
+        "crates/fdmr-math/src/saint_venant/banded.rs": "7a292a99f04e73bec3583dd5da3179d1aabebb18f47425875a905b7dd5cf21df",
+        "crates/fdmr-math/src/saint_venant/flooded.rs": "7f626d62dbb625082286ba4c8964fb7ebfc84f38ae24a26170994e3be3960fb9",
+        "crates/fdmr-math/src/saint_venant/gate.rs": "c531e6794930907131208c2f1cb1848e70fa1bd1cebede26c905db7e5c47c7de",
+        "crates/fdmr-math/src/saint_venant/mod.rs": "b744350e332eb52c1cafdf59b224560316eb6698b93f1ad7f68ab902b998c687",
+        "crates/fdmr-math/src/saint_venant/section.rs": "d3d232bc70c463aa8ec0cd2f3148f5ae116db36b0d80673afd22a0d34368ed5b",
+        "crates/fdmr-math/src/saint_venant/tests.rs": "15167469e3d6ef92a24d327befd0f6c05bfe316d24b468a46430b0398dc0d12b",
+        "crates/fdmr-math/src/salinity.rs": "f79a2fcd2112529b5939d3a57674447b7ec896936b58b1b498d0a0d100f965db",
+        "crates/fdmr-math/src/shallow2d.rs": "56b8b13896ddc5b40bf8c04afe7a7e73bbb8ba1b2eb50340e4116275023292ae",
+        "crates/fdmr-math/src/signal.rs": "ad05d697105afd97739262fdf5afbd008bf022a79e524b08034bb3a27f1db7f3",
+        "crates/fdmr-math/src/tidal_storage.rs": "64a94c1b12fc56bba767359b64f48f27afd44e734d56d292eaf2ffe716356ae5",
+        "crates/fdmr-math/src/visits.rs": "0a1d7fbc6a5ccebc8413249a2957cf5b1e9301a4517f249355695b5986b6f4cb",
+        "crates/fdmr-py/Cargo.toml": "550b14c02d28062dceadd9cf24f90c4d64294bf998ca6be11fd3210a58bfe627",
+        "crates/fdmr-py/pyproject.toml": "357ca67d6c7a4c204d1dc5bec2a0f43cfd7556cd94828747ae10897ef35e6290",
+        "crates/fdmr-py/src/lib.rs": "399ad003a2e4e0828852c41df7f9bf3f13727524221789642a8437b757af4bd1",
+        "crates/fdmr-wasm/Cargo.toml": "5e2ed050b8d9a4ff048070b09312f9eb9db7ffcd58b7a2a098848220e5aa1a1e",
+        "crates/fdmr-wasm/src/lib.rs": "2163e518ab26d08d21e47a6ff5462e6b9b0ac5e6e6b6e19fdd03bf20c7ca19e6",
+        "python/tests/test_parcel_binding.py": "f62ab68e4e8096fe08bd3cc316a293f2fcfd76bc4e0eeb23fd1594f28b74530a",
+        "tools/validation/maryland_dye/README.md": "d907eec7b550ae5b8b34365062024f1db152d1973f5feaaaf31fbbb6a7de2875",
+        "tools/validation/maryland_dye/check_curves.py": "bb84a0d53907a2cec9472a7621827bdfb56a5cdbab541a8b6b6f11736f88cfaa",
+        "tools/validation/maryland_dye/curves.json": "096a2efc1016c257fb14d4a3f5ada06c8fb4d9b6dfcfb05a30bc8dbbb5c27923",
+        "tools/validation/maryland_dye/hydraulics.toml": "949cc1569306ac1edb6de499cbeaba308a6e8e73c901b02d88bf4e1887b3faba",
+        "tools/validation/maryland_dye/results.json": "6fd70d9d2f8f9161ef7889f22e7c40b4ad5968a8d1bc606c59ec6d7ef6bf422d",
+        "tools/validation/maryland_dye/simulate.py": "e95074780e4b8330edaaa480b479e02859577e4960e84b573ee1aebba3340355",
+        "tools/validation/rhine_dye/README.md": "1bc05a7dbeefcd880a64938f5a38f2b60f1cc7be1c1b170c66c11d4f4afc3a5d",
+        "tools/validation/rhine_dye/digitize.py": "bb3a3a01ec6df15b9df19bd91b5415a026eecc15691aa03477cec97e94182e1c",
+        "tools/validation/rhine_dye/fig_4_4_20_bimmen_vuren.json": "d9ffe0c064ad03907eb5a786f7a22427500b91f264ae44981e45e164b22da748",
+        "tools/validation/rhine_dye/fig_4_4_21_bimmen_hagestein.json": "1867425890db4b19c5da5056786660d77eda1a0978e2cfebf3ca2352937e0bcc",
+        "tools/validation/rhine_dye/lag_rule.py": "4835badff806c93193b7c2bd168290c2bf05df1f8a18a368c643b109add6881a",
+        "tools/validation/rhine_dye/results.json": "8d6058f906f2590c30ff39b158e3d79d5d1623ea9966ed1d91ebc20ed1222ce1",
+        "tools/validation/rhine_dye/simulate.py": "ca2a6006599aa6f464c6956761c4712a32c41dce209c1a9d84d253cfee9e570e"
+      },
+      "build": {
+        "command": [
+          "/home/fdmr/venv/bin/python",
+          "-m",
+          "pip",
+          "wheel",
+          "--no-deps",
+          "crates/fdmr-py",
+          "-w",
+          "/srv/fdmr-compute/research/particle-timestep-20261205j/storage-tests/river-benchmarks/fixed/wheels"
+        ],
+        "returncode": 0,
+        "elapsed_s": 0.8650280779984314,
+        "log": "build.log",
+        "log_sha256": "7dd2346098cac2fba600b4848cd51765abe249e3dc661304ba38b70b49883f0c"
+      },
+      "wheel": {
+        "path": "/srv/fdmr-compute/research/particle-timestep-20261205j/storage-tests/river-benchmarks/fixed/wheels/fdmr_py-1.2.0-cp311-abi3-linux_x86_64.whl",
+        "sha256": "25437d7864daaec0008df9cd8641e211f9e56eaad6ab2b63bf81281e84a21fba"
+      },
+      "install": {
+        "command": [
+          "/home/fdmr/venv/bin/python",
+          "-m",
+          "pip",
+          "install",
+          "--no-deps",
+          "--no-index",
+          "--target",
+          "/srv/fdmr-compute/research/particle-timestep-20261205j/storage-tests/river-benchmarks/fixed/python-native",
+          "/srv/fdmr-compute/research/particle-timestep-20261205j/storage-tests/river-benchmarks/fixed/wheels/fdmr_py-1.2.0-cp311-abi3-linux_x86_64.whl"
+        ],
+        "returncode": 0,
+        "elapsed_s": 0.21423345900257118,
+        "log": "install.log",
+        "log_sha256": "6b14605f69620f922b20b873eace38a2a641748d1d40be8c130b08a858925f43"
+      },
+      "import": {
+        "command": [
+          "/home/fdmr/venv/bin/python",
+          "-c",
+          "import fdmr_py; print(fdmr_py.__file__)"
+        ],
+        "returncode": 0,
+        "elapsed_s": 0.01552529601030983,
+        "log": "import.log",
+        "log_sha256": "f8272431daa2e72ec3e8e924b675764355e8a631a0d93d87503730c17b997de9"
+      }
+    }
+  ],
+  "runs": [
+    {
+      "command": [
+        "/home/fdmr/venv/bin/python",
+        "/srv/fdmr-compute/research/particle-timestep-20261205j/storage-tests/baseline2/tools/validation/rhine_dye/simulate.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_s": 4.769784357020399,
+      "log": "rhine_dye.log",
+      "log_sha256": "fd3a749739f9cf10a2aeacbc04ce956bcdb889ec16c492a1793860eb83331ba8",
+      "phase": "baseline2",
+      "benchmark": "rhine_dye",
+      "inputs_sha256": {
+        "README.md": "1bc05a7dbeefcd880a64938f5a38f2b60f1cc7be1c1b170c66c11d4f4afc3a5d",
+        "digitize.py": "bb3a3a01ec6df15b9df19bd91b5415a026eecc15691aa03477cec97e94182e1c",
+        "fig_4_4_20_bimmen_vuren.json": "d9ffe0c064ad03907eb5a786f7a22427500b91f264ae44981e45e164b22da748",
+        "fig_4_4_21_bimmen_hagestein.json": "1867425890db4b19c5da5056786660d77eda1a0978e2cfebf3ca2352937e0bcc",
+        "lag_rule.py": "4835badff806c93193b7c2bd168290c2bf05df1f8a18a368c643b109add6881a",
+        "simulate.py": "ca2a6006599aa6f464c6956761c4712a32c41dce209c1a9d84d253cfee9e570e"
+      },
+      "original_result_sha256": "8d6058f906f2590c30ff39b158e3d79d5d1623ea9966ed1d91ebc20ed1222ce1",
+      "result_sha256": "8d6058f906f2590c30ff39b158e3d79d5d1623ea9966ed1d91ebc20ed1222ce1"
+    },
+    {
+      "command": [
+        "/home/fdmr/venv/bin/python",
+        "/srv/fdmr-compute/research/particle-timestep-20261205j/storage-tests/baseline2/tools/validation/maryland_dye/simulate.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_s": 3.343114371993579,
+      "log": "maryland_dye.log",
+      "log_sha256": "10b449e50aa5ec3494a277991d4618f09301cd220fd02afa431d8513298e9573",
+      "phase": "baseline2",
+      "benchmark": "maryland_dye",
+      "inputs_sha256": {
+        "README.md": "d907eec7b550ae5b8b34365062024f1db152d1973f5feaaaf31fbbb6a7de2875",
+        "check_curves.py": "bb84a0d53907a2cec9472a7621827bdfb56a5cdbab541a8b6b6f11736f88cfaa",
+        "curves.json": "096a2efc1016c257fb14d4a3f5ada06c8fb4d9b6dfcfb05a30bc8dbbb5c27923",
+        "hydraulics.toml": "949cc1569306ac1edb6de499cbeaba308a6e8e73c901b02d88bf4e1887b3faba",
+        "simulate.py": "e95074780e4b8330edaaa480b479e02859577e4960e84b573ee1aebba3340355"
+      },
+      "original_result_sha256": "6fd70d9d2f8f9161ef7889f22e7c40b4ad5968a8d1bc606c59ec6d7ef6bf422d",
+      "result_sha256": "6fd70d9d2f8f9161ef7889f22e7c40b4ad5968a8d1bc606c59ec6d7ef6bf422d"
+    },
+    {
+      "command": [
+        "/home/fdmr/venv/bin/python",
+        "/srv/fdmr-compute/research/particle-timestep-20261205j/storage-tests/fixed/tools/validation/rhine_dye/simulate.py",
+        "--write"
+      ],
+      "returncode": 0,
+      "elapsed_s": 4.700922674994217,
+      "log": "rhine_dye.log",
+      "log_sha256": "fd3a749739f9cf10a2aeacbc04ce956bcdb889ec16c492a1793860eb83331ba8",
+      "phase": "fixed",
+      "benchmark": "rhine_dye",
+      "inputs_sha256": {
+        "README.md": "1bc05a7dbeefcd880a64938f5a38f2b60f1cc7be1c1b170c66c11d4f4afc3a5d",
+        "digitize.py": "bb3a3a01ec6df15b9df19bd91b5415a026eecc15691aa03477cec97e94182e1c",
+        "fig_4_4_20_bimmen_vuren.json": "d9ffe0c064ad03907eb5a786f7a22427500b91f264ae44981e45e164b22da748",
+        "fig_4_4_21_bimmen_hagestein.json": "1867425890db4b19c5da5056786660d77eda1a0978e2cfebf3ca2352937e0bcc",
+        "lag_rule.py": "4835badff806c93193b7c2bd168290c2bf05df1f8a18a368c643b109add6881a",
+        "simulate.py": "ca2a6006599aa6f464c6956761c4712a32c41dce209c1a9d84d253cfee9e570e"
+      },
+      "original_result_sha256": "8d6058f906f2590c30ff39b158e3d79d5d1623ea9966ed1d91ebc20ed1222ce1",
+      "result_sha256": "8d6058f906f2590c30ff39b158e3d79d5d1623ea9966ed1d91ebc20ed1222ce1"
+    },
+    {
+      "command": [
+        "/home/fdmr/venv/bin/python",
+        "/srv/fdmr-compute/research/particle-timestep-20261205j/storage-tests/fixed/tools/validation/maryland_dye/simulate.py",
+        "--write"
+      ],
+      "returncode": 0,
+      "elapsed_s": 3.2677971759985667,
+      "log": "maryland_dye.log",
+      "log_sha256": "10b449e50aa5ec3494a277991d4618f09301cd220fd02afa431d8513298e9573",
+      "phase": "fixed",
+      "benchmark": "maryland_dye",
+      "inputs_sha256": {
+        "README.md": "d907eec7b550ae5b8b34365062024f1db152d1973f5feaaaf31fbbb6a7de2875",
+        "check_curves.py": "bb84a0d53907a2cec9472a7621827bdfb56a5cdbab541a8b6b6f11736f88cfaa",
+        "curves.json": "096a2efc1016c257fb14d4a3f5ada06c8fb4d9b6dfcfb05a30bc8dbbb5c27923",
+        "hydraulics.toml": "949cc1569306ac1edb6de499cbeaba308a6e8e73c901b02d88bf4e1887b3faba",
+        "simulate.py": "e95074780e4b8330edaaa480b479e02859577e4960e84b573ee1aebba3340355"
+      },
+      "original_result_sha256": "6fd70d9d2f8f9161ef7889f22e7c40b4ad5968a8d1bc606c59ec6d7ef6bf422d",
+      "result_sha256": "6fd70d9d2f8f9161ef7889f22e7c40b4ad5968a8d1bc606c59ec6d7ef6bf422d"
+    }
+  ],
+  "success": true
+}

@@ -122,9 +122,13 @@ pub fn mixed(c: f64, v0: f64, v1: f64, c_mouth: f64) -> f64 {
 
 /// Whether a parcel is in a unit's storage after a step of `dt` s with a mean
 /// flow `q` m³/s into the unit: a stored parcel leaves with the share of the
-/// unit's water `v_store` m³ that leaves, `-q dt / v_store`; one in the water
-/// at the mouth goes in with the share of that water `v_near` m³ that goes
-/// in, `q dt / v_near`. One uniform draw.
+/// unit's starting water `v_store` m³ that drains, `-q dt / v_store`.
+/// A parcel in the fixed, well-mixed neighborhood of `v_near` m³ at the mouth
+/// is captured with probability `1 - exp(-q dt / v_near)`. These differ:
+/// drainage shrinks the store, whereas the near-mouth volume is held fixed
+/// over the step and its tracer inventory decreases as water is captured.
+/// One uniform draw. Rates and the near-mouth volume are constant over the
+/// step; movement into or out of that neighborhood is resolved by the caller.
 #[must_use]
 pub fn switch(stored: bool, q: f64, v_near: f64, v_store: f64, dt: f64, rng: &mut Rng) -> bool {
     let share = |flow: f64, of: f64| {
@@ -139,7 +143,14 @@ pub fn switch(stored: bool, q: f64, v_near: f64, v_store: f64, dt: f64, rng: &mu
     if stored {
         rng.uniform() >= share(-q, v_store)
     } else {
-        rng.uniform() < share(q, v_near)
+        let capture = if q > 0.0 && v_near > 0.0 {
+            -(-q * dt / v_near).exp_m1()
+        } else if q > 0.0 {
+            1.0
+        } else {
+            0.0
+        };
+        rng.uniform() < capture
     }
 }
 
@@ -169,6 +180,62 @@ mod tests {
         assert!((c - (10.0 * 100.0 + 40.0 * 200.0) / 300.0).abs() < 1e-12);
         assert!((mixed(c, 300.0, 50.0, 0.0) - c).abs() < 1e-12);
         assert!((mixed(5.0, 0.0, 10.0, 7.0) - 7.0).abs() < 1e-12);
+    }
+
+    #[test]
+    fn fixed_near_water_uptake_matches_the_continuous_mass_balance() {
+        // A fixed, well-mixed 1,000 m³ neighborhood supplies 10 m³/s of
+        // unlabelled replacement water while a filling marsh takes its water.
+        // Its original dye mass solves dM/dt = -Q M/V: after 100 s, the
+        // marsh has captured 1-exp(-1), regardless of how that time is split.
+        let (n, q, near, total) = (50_000, 10.0_f64, 1_000.0, 100.0);
+        let expected = 1.0 - (-q * total / near).exp();
+        for steps in [1, 4, 20] {
+            let dt = total / f64::from(steps);
+            let mut rng = Rng::new(13_401);
+            let mut stored = vec![false; n];
+            for _ in 0..steps {
+                for parcel in &mut stored {
+                    *parcel = switch(*parcel, q, near, 1_000.0, dt, &mut rng);
+                }
+            }
+            let captured = stored.iter().filter(|&&p| p).count() as f64 / n as f64;
+            assert!(
+                (captured - expected).abs() < 0.008,
+                "{steps} steps: captured {captured}, mass balance {expected}"
+            );
+        }
+    }
+
+    #[test]
+    fn a_draining_store_releases_its_volume_fraction_without_exponential_bias() {
+        // A shrinking, well-mixed pool differs from a fixed-volume turnover:
+        // concentration stays constant, so retained mass is V(t)/V(0).
+        let (n, q, initial, total) = (50_000, -10.0, 1_000.0, 80.0);
+        for steps in [1, 4, 16] {
+            let dt = total / f64::from(steps);
+            let mut rng = Rng::new(13_402);
+            let mut stored = vec![true; n];
+            for k in 0..steps {
+                let held = initial + q * dt * f64::from(k);
+                for parcel in &mut stored {
+                    *parcel = switch(*parcel, q, 1_000.0, held, dt, &mut rng);
+                }
+            }
+            let retained = stored.iter().filter(|&&p| p).count() as f64 / n as f64;
+            assert!(
+                (retained - 0.2).abs() < 0.008,
+                "{steps} steps: retained {retained}, volume fraction 0.2"
+            );
+            let held = initial + q * total;
+            for parcel in &mut stored {
+                *parcel = switch(*parcel, q, 1_000.0, held, held / -q, &mut rng);
+            }
+            assert!(
+                stored.iter().all(|&p| !p),
+                "an empty pool retains no parcels"
+            );
+        }
     }
 
     #[test]

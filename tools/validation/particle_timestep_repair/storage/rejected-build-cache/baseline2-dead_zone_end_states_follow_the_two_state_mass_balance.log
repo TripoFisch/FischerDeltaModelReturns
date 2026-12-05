@@ -1,0 +1,18 @@
+    Finished `release` profile [optimized] target(s) in 0.00s
+     Running unittests src/lib.rs (/srv/fdmr-compute/research/particle-timestep-20261205j/storage-tests/target/release/build/fdmr-math/7ded150ff538e4c5/out/fdmr_math-7ded150ff538e4c5)
+
+running 1 test
+test parcel::tests::dead_zone_end_states_follow_the_two_state_mass_balance ... 
+thread 'parcel::tests::dead_zone_end_states_follow_the_two_state_mass_balance' (159252) panicked at crates/fdmr-math/src/parcel.rs:399:17:
+initial false, 1 steps: stored 0.6315, mass balance 0.1986524106001829
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    parcel::tests::dead_zone_end_states_follow_the_two_state_mass_balance
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p fdmr-math --lib`

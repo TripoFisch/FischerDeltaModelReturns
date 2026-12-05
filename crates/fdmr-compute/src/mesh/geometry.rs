@@ -104,7 +104,7 @@ impl MeshTracer {
     }
 
     /// `walk`, also giving where it first met the land, if it did: the
-    /// triangle, the point just inside it, and the land edge's two nodes.
+    /// triangle, the point on its edge, and the land edge's two nodes.
     #[allow(clippy::too_many_arguments)]
     pub(super) fn walk_hit(
         &self,
@@ -116,7 +116,9 @@ impl MeshTracer {
         time: f64,
         hit: &mut Option<ShoreHit>,
     ) -> MeshPlace {
-        let mut bounces = 0;
+        // The traversal bound covers both triangle crossings and reflections.
+        // A separate small bounce limit would silently discard a legitimate
+        // residual move in a narrow channel.
         for _ in 0..10_000 {
             let (tx, ty) = (x + dx, y + dy);
             if self.inside(t, tx, ty) {
@@ -173,7 +175,6 @@ impl MeshTracer {
                     })
                 }
                 Side::Land => {
-                    bounces += 1;
                     let (a, b) = edge(&tri, e);
                     let (ex, ey) = (
                         self.topo.x[b] - self.topo.x[a],
@@ -185,28 +186,20 @@ impl MeshTracer {
                     let (px, py) = (along * ex, along * ey);
                     dx = 2.0 * px - rx;
                     dy = 2.0 * py - ry;
-                    // Back off the edge a hair, toward the triangle's inside.
-                    let c = self.centroid(t);
-                    x = cx + (c.0 - cx) * 1e-6;
-                    y = cy + (c.1 - cy) * 1e-6;
+                    // Continue from the actual contact. Moving toward the
+                    // triangle's centroid would add a mesh-size-dependent
+                    // displacement, including a spurious alongshore drift.
+                    // A point on the edge is inside; its reflected residual
+                    // points inward, or meets a second edge at a corner.
+                    x = cx;
+                    y = cy;
                     if hit.is_none() {
                         *hit = Some(ShoreHit { t, x, y, a, b });
-                    }
-                    if bounces > 8 {
-                        return MeshPlace::In(t, x, y);
                     }
                 }
             }
         }
         MeshPlace::In(t, x, y)
-    }
-
-    pub(super) fn centroid(&self, t: usize) -> (f64, f64) {
-        let n = self.topo.tri[t];
-        (
-            (self.topo.x[n[0]] + self.topo.x[n[1]] + self.topo.x[n[2]]) / 3.0,
-            (self.topo.y[n[0]] + self.topo.y[n[1]] + self.topo.y[n[2]]) / 3.0,
-        )
     }
 
     /// The point in triangle `t` with barycentric weights `w1`, `w2` for its
@@ -369,5 +362,160 @@ impl Grid {
             return &[];
         }
         &self.cells[cy * self.nx + cx]
+    }
+}
+
+#[cfg(test)]
+mod shoreline_tests {
+    use super::*;
+
+    fn rectangle(width: f64, height: f64, angle: f64, offset: (f64, f64)) -> MeshTracer {
+        let (s, c) = angle.sin_cos();
+        let local = [(0.0, 0.0), (width, 0.0), (width, height), (0.0, height)];
+        let xy: Vec<_> = local
+            .iter()
+            .map(|&(x, y)| (offset.0 + c * x - s * y, offset.1 + s * x + c * y))
+            .collect();
+        MeshTracer::new(
+            MeshTopology {
+                x: xy.iter().map(|p| p.0).collect(),
+                y: xy.iter().map(|p| p.1).collect(),
+                depth: vec![5.0; 4],
+                tri: vec![[0, 1, 2], [0, 2, 3]],
+                open: Vec::new(),
+                handoff: Vec::new(),
+            },
+            0.0,
+            1,
+            0.0,
+        )
+    }
+
+    fn reflected(x: f64, width: f64) -> f64 {
+        let r = x.rem_euclid(2.0 * width);
+        r.min(2.0 * width - r)
+    }
+
+    #[test]
+    fn reflected_segment_keeps_endpoint_and_first_shore_contact() {
+        let t = rectangle(100.0, 20.0, 0.0, (0.0, 0.0));
+        let (x, y, dx, dy) = (10.0, 2.0, 20.0, -6.0);
+        let tri = t.locate(x, y).unwrap();
+        let mut hit = None;
+        let MeshPlace::In(_, end_x, end_y) = t.walk_hit(tri, x, y, dx, dy, 60.0, &mut hit) else {
+            panic!("a reflecting rectangle cannot lose its parcel");
+        };
+        assert!((end_x - 30.0).abs() < 1e-9, "alongshore drift: {end_x}");
+        assert!((end_y - 4.0).abs() < 1e-9, "normal shift: {end_y}");
+        let hit = hit.unwrap();
+        assert!((hit.x - (10.0 + 20.0 / 3.0)).abs() < 1e-9);
+        assert!(hit.y.abs() < 1e-9);
+    }
+
+    #[test]
+    fn narrow_channel_preserves_moves_with_more_than_nine_reflections() {
+        let t = rectangle(100.0, 1.0, 0.0, (0.0, 0.0));
+        let tri = t.locate(20.0, 0.25).unwrap();
+        let MeshPlace::In(_, x, y) = t.walk(tri, 20.0, 0.25, 10.0, 25.0, 60.0) else {
+            panic!("a reflecting rectangle cannot lose its parcel");
+        };
+        assert!((x - 30.0).abs() < 1e-9, "truncated along-channel move: {x}");
+        assert!((y - 0.75).abs() < 1e-9, "truncated reflected move: {y}");
+    }
+
+    #[test]
+    fn reflection_matches_closed_form_after_rotation_and_large_translation() {
+        for (angle, offset) in [(0.0_f64, (0.0, 0.0)), (0.37, (2_000_000.0, -3_000_000.0))] {
+            let t = rectangle(100.0, 20.0, angle, offset);
+            let (s, c) = angle.sin_cos();
+            let point = |x: f64, y: f64| (offset.0 + c * x - s * y, offset.1 + s * x + c * y);
+            for (x0, y0, dx, dy) in [
+                (10.0, 2.0, 20.0, -6.0),
+                (10.0, 2.0, 350.0, 245.0),
+                (10.0, 10.0, 10.0, -10.0),
+                (10.0, 10.0, -20.0, -20.0),
+                (20.0, 0.0, 50.0, 0.0),
+                (0.0, 0.0, -20.0, -5.0),
+            ] {
+                let (x, y) = point(x0, y0);
+                let tri = t.locate(x, y).unwrap();
+                let MeshPlace::In(out_tri, out_x, out_y) =
+                    t.walk(tri, x, y, c * dx - s * dy, s * dx + c * dy, 60.0)
+                else {
+                    panic!("a reflecting rectangle cannot lose its parcel");
+                };
+                let expected = point(reflected(x0 + dx, 100.0), reflected(y0 + dy, 20.0));
+                assert!(
+                    (out_x - expected.0).hypot(out_y - expected.1) < 2e-7,
+                    "angle {angle}, start {x0},{y0}, move {dx},{dy}: {out_x},{out_y} vs {expected:?}"
+                );
+                assert!(t.inside(out_tri, out_x, out_y));
+            }
+        }
+    }
+
+    #[test]
+    fn partitioned_reflected_path_keeps_its_remaining_distance() {
+        // A physical billiard path retains its reflected direction between
+        // partitions; restarting the incident normal velocity would instead
+        // describe a different forcing. This oracle is an unfolded rectangle.
+        for dt in [60.0, 30.0, 15.0] {
+            let t = rectangle(100.0, 1.0, 0.0, (0.0, 0.0));
+            let mut place = MeshPlace::In(t.locate(10.0, 0.25).unwrap(), 10.0, 0.25);
+            let mut time = 0.0;
+            while time < 180.0 {
+                let direction = if (0.25_f64 + 1.5 * time).rem_euclid(2.0) < 1.0 {
+                    1.0
+                } else {
+                    -1.0
+                };
+                let MeshPlace::In(tri, x, y) = place else {
+                    panic!("a reflecting rectangle cannot lose its parcel");
+                };
+                place = t.walk(tri, x, y, 0.03 * dt, direction * 1.5 * dt, time + dt);
+                time += dt;
+            }
+            let MeshPlace::In(_, x, y) = place else {
+                panic!("a reflecting rectangle cannot lose its parcel");
+            };
+            assert!((x - 15.4).abs() < 1e-8, "dt {dt}: {x}");
+            assert!((y - 0.25).abs() < 1e-8, "dt {dt}: {y}");
+        }
+    }
+
+    #[test]
+    fn shore_advection_has_no_alongshore_drift_from_timestep_refinement() {
+        let mut errors = Vec::new();
+        for dt in [60.0, 30.0, 15.0] {
+            // Constant forcing into a reflecting shore remains sensitive in
+            // the normal direction at finite dt. Its tangential displacement
+            // is nevertheless exactly u*T, independent of mesh size or dt.
+            let mut t = rectangle(10_000.0, 5_000.0, 0.0, (2_000_000.0, -3_000_000.0));
+            let now = Now {
+                u: vec![0.1; 4],
+                v: vec![-0.1; 4],
+                h: vec![5.0; 4],
+                transport: None,
+            };
+            let mut place = MeshPlace::In(
+                t.locate(2_001_000.0, -2_999_999.5).unwrap(),
+                2_001_000.0,
+                -2_999_999.5,
+            );
+            let mut time = 0.0;
+            while time < 14_400.0 {
+                place = t.advance(place, dt, &now, 0.0, time + dt);
+                time += dt;
+            }
+            let MeshPlace::In(_, x, _) = place else {
+                panic!("the test path is well inside the rectangle ends");
+            };
+            errors.push((dt, x - 2_002_440.0));
+        }
+        println!("shore-advection alongshore errors (step seconds, metres): {errors:?}");
+        assert!(
+            errors.iter().all(|(_, error)| error.abs() < 2e-7),
+            "{errors:?}"
+        );
     }
 }

@@ -1,0 +1,8 @@
+{
+  "declared_utc": "2026-12-05T18:16:39Z",
+  "reason": "The strict native initial-coordinate gate rejected restart120-case0: decimal JSON parsing moved x by one IEEE754 ULP,2.3283064365386963e-10m. The48h and72h windows completed16 cases, including exact15s continuation, before this17th trial failed. No result from that incomplete attempt is accepted as the declared complete cohort.",
+  "exact_rejected_x": {"specified": 1957624.7988541718, "native": 1957624.798854172, "specified_bits": "4701158746208974078", "native_bits": "4701158746208974079"},
+  "change": "In the isolated diagnostic harness only, restart x/y are supplied as decimal strings encoding u64 IEEE754 bit patterns, parsed asu64 then f64::from_bits. Geometry and all other input parsing remain unchanged. Initial and hourly native coordinate bits are also recorded as strings, so their identity does not depend on downstream JSON numeric precision.",
+  "unchanged": "Frozen repair core except the declared research MAX_DT overrides, all field bytes, original24-case design, source-state selection, acceptance tolerances,1CPU/2GiB caps and all scientific metrics. No production parser or solver change.",
+  "provenance": "Preserve the zero-case permissions failurej1 and the incomplete17-trial decimal-coordinate attemptj2. Compile four new isolated source/target variants forj3. Its24 accepted cases remain separate from primary/component/integrity totals. No tolerance is relaxed."
+}

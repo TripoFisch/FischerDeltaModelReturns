@@ -1,0 +1,94 @@
+--- main/crates/fdmr-math/src/parcel.rs
++++ snapshot/crates/fdmr-math/src/parcel.rs
+@@ -376,6 +376,33 @@
+     }
+ 
+     #[test]
++    fn dead_zone_end_states_follow_the_two_state_mass_balance() {
++        // Solving dS/dt = a(1-S) - aS/beta gives
++        // S(t) = beta/(1+beta) + (S(0)-beta/(1+beta))*exp(-a(1+1/beta)t).
++        // This includes exits followed by re-entry within a long step.
++        let (n, beta, total) = (40_000, 0.25, 100_000.0);
++        let equilibrium = beta / (1.0 + beta);
++        for initial in [false, true] {
++            let initial_share = if initial { 1.0 } else { 0.0 };
++            let expected = equilibrium + (initial_share - equilibrium)
++                * (-DEAD_ZONE_EXCHANGE * (1.0 + 1.0 / beta) * total).exp();
++            for steps in [1, 4, 20] {
++                let mut rng = Rng::new(12_705);
++                let mut stored = vec![initial; n];
++                let dt = total / f64::from(steps);
++                for _ in 0..steps {
++                    for parcel in &mut stored {
++                        *parcel = dead_zone_switch(*parcel, beta, dt, &mut rng);
++                    }
++                }
++                let share = stored.iter().filter(|&&p| p).count() as f64 / n as f64;
++                assert!((share - expected).abs() < 0.008,
++                    "initial {initial}, {steps} steps: stored {share}, mass balance {expected}");
++            }
++        }
++    }
++
++    #[test]
+     fn storage_step_is_the_switch_then_a_new_place_across() {
+         // No storage where β ≤ 0, and no draw taken.
+         let mut rng = Rng::new(5);
+--- main/crates/fdmr-math/src/tidal_storage.rs
++++ snapshot/crates/fdmr-math/src/tidal_storage.rs
+@@ -172,6 +172,55 @@
+     }
+ 
+     #[test]
++    fn fixed_near_water_uptake_matches_the_continuous_mass_balance() {
++        // A fixed, well-mixed 1,000 m³ neighborhood supplies 10 m³/s of
++        // unlabelled replacement water while a filling marsh takes its water.
++        // Its original dye mass solves dM/dt = -Q M/V: after 100 s, the
++        // marsh has captured 1-exp(-1), regardless of how that time is split.
++        let (n, q, near, total) = (50_000, 10.0, 1_000.0, 100.0);
++        let expected = 1.0 - (-q * total / near).exp();
++        for steps in [1, 4, 20] {
++            let dt = total / f64::from(steps);
++            let mut rng = Rng::new(13_401);
++            let mut stored = vec![false; n];
++            for _ in 0..steps {
++                for parcel in &mut stored {
++                    *parcel = switch(*parcel, q, near, 1_000.0, dt, &mut rng);
++                }
++            }
++            let captured = stored.iter().filter(|&&p| p).count() as f64 / n as f64;
++            assert!((captured - expected).abs() < 0.008,
++                "{steps} steps: captured {captured}, mass balance {expected}");
++        }
++    }
++
++    #[test]
++    fn a_draining_store_releases_its_volume_fraction_without_exponential_bias() {
++        // A shrinking, well-mixed pool differs from a fixed-volume turnover:
++        // concentration stays constant, so retained mass is V(t)/V(0).
++        let (n, q, initial, total) = (50_000, -10.0, 1_000.0, 80.0);
++        for steps in [1, 4, 16] {
++            let dt = total / f64::from(steps);
++            let mut rng = Rng::new(13_402);
++            let mut stored = vec![true; n];
++            for k in 0..steps {
++                let held = initial + q * dt * f64::from(k);
++                for parcel in &mut stored {
++                    *parcel = switch(*parcel, q, 1_000.0, held, dt, &mut rng);
++                }
++            }
++            let retained = stored.iter().filter(|&&p| p).count() as f64 / n as f64;
++            assert!((retained - 0.2).abs() < 0.008,
++                "{steps} steps: retained {retained}, volume fraction 0.2");
++            let held = initial + q * total;
++            for parcel in &mut stored {
++                *parcel = switch(*parcel, q, 1_000.0, held, held / -q, &mut rng);
++            }
++            assert!(stored.iter().all(|&p| !p), "an empty pool retains no parcels");
++        }
++    }
++
++    #[test]
+     fn parcels_go_in_and_come_out_as_the_water_does() {
+         // A marsh of 1e5 m³ beside 1e6 m³ of water at its mouth, filled over 6 h and drained over the next 6.
+         let s = Storage {
