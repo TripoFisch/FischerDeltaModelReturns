@@ -727,6 +727,8 @@
     <h1>{t("editor_title")}</h1>
     <p>{t("editor_intro")}</p>
     <nav>
+      <a href="/sturgeon/">{t("sturgeon_nav")}</a>
+      <a href="/sturgeon/lab-notebook/">{t("notebook_nav")}</a>
       <a href={page("")}>{t("editor_to_map")}</a>
       <a href={page("validation/")}>{t("review_nav")}</a>
       {#each Object.entries(blocks?.regions ?? {}) as [id, r]}

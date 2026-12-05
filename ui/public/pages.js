@@ -1,13 +1,15 @@
-// What every reading page shares (#89): the region it shows (?region=, or the
-// deployment's default), where that region's published files are, escaping,
+// What every reading page shares (#89): the region it shows (?region=, the
+// deployment's URL, or the default), where that region's published files are, escaping,
 // number formatting and tables. Links between the pages keep the region, and
 // a link written with {region} in it points at that region's own files.
 (() => {
-  // The region a page opens on when its address names none: this
-  // deployment's first region (as ui/src/ui/App.svelte's default).
+  // Reading pages live directly under /sturgeon/<region>/. Match the route
+  // synchronously, before the page starts requesting data. The Bay's public
+  // route is shortened to bay-delta, as supported by site.ts's settleRegion.
   const DEFAULT_REGION = "sf-bay-delta";
   const q = new URLSearchParams(location.search);
-  const region = q.get("region") || DEFAULT_REGION;
+  const pathRegion = location.pathname.match(/^\/sturgeon\/([a-z0-9-]+)\/[^/]+\.html$/)?.[1];
+  const region = q.get("region") || (pathRegion === "bay-delta" ? "sf-bay-delta" : pathRegion) || DEFAULT_REGION;
   /** The URL of a folder of the region's published files ("current", "nightly", "experiments", or ""). */
   const data = (sub) => new URL(`data/${region}/${sub ? sub + "/" : ""}`, location.href).href;
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -35,7 +37,7 @@
     for (const a of document.querySelectorAll("a[href]")) {
       const h = a.getAttribute("href");
       if (h.includes("{region}")) a.setAttribute("href", h.replaceAll("{region}", region));
-      else if (/^[a-z]+\.html(#.*)?$/.test(h) && q.get("region")) {
+      else if (/^[a-z]+\.html(#.*)?$/.test(h) && (q.get("region") || pathRegion)) {
         const [page, hash] = h.split("#");
         a.setAttribute("href", `${page}?region=${encodeURIComponent(region)}${hash ? "#" + hash : ""}`);
       }

@@ -959,7 +959,7 @@
     <div>
       <h1>{text.title}</h1>
       <p class="disclaimer">{text.disclaimer}</p>
-      <p class="pages"><a href={`validation/?region=${region}`}>{text.review_nav}</a> <a href={`editor/?region=${region}`}>{text.editor_nav}</a></p>
+      <p class="pages"><a href="/sturgeon/">{text.sturgeon_nav}</a> <a href="/sturgeon/lab-notebook/">{text.notebook_nav}</a> <a href={`validation/?region=${region}`}>{text.review_nav}</a> <a href={`editor/?region=${region}`}>{text.editor_nav}</a></p>
       {#if releaseName || modelVersion}<p class="release-line"><Version release={releaseName} version={modelVersion} model={versions && versions.list.length > 1 ? versionShown : null} /></p>{/if}
       {#if versionMissing && versionShown}<p class="release-line version-missing">{text.version_missing.replace("{asked}", versionMissing).replace("{shown}", versionShown.name)}</p>{/if}
       {#if whatifId}

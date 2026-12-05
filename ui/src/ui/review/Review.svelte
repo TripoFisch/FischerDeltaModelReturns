@@ -158,6 +158,7 @@
 
 <div class="shell">
   <nav class="top">
+    <a href="/sturgeon/">{t("sturgeon_nav")}</a>
     <a class="home" href={page("")}>{t("title")}</a>
     <span class="here">{t("review_nav")}</span>
     <a href={page("editor/")}>{t("editor_nav")}</a>
