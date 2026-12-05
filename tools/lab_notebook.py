@@ -604,8 +604,9 @@ def build(root: Path = ROOT) -> dict[str, bytes]:
             prd_lbl, prd_cls = m["prd"]
             dec_lbl, dec_cls, _ = m["dec"]
 
+            here_class = ' class="is-here"'
             sib_links = "".join(
-                f'<li><a href="{e["id"]}.html"{" class=\"is-here\"" if e["id"] == entry["id"] else ""}>{esc(e["title"])}</a></li>'
+                f'<li><a href="{e["id"]}.html"{here_class if e["id"] == entry["id"] else ""}>{esc(e["title"])}</a></li>'
                 for e in track_items
             )
             page_links = "".join(
