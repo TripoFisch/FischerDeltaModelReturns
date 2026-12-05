@@ -1,0 +1,137 @@
+{
+  "recorded_at_utc": "2026-12-05T06:02:38.975999+00:00",
+  "radar": [
+    {
+      "path": "/srv/fdmr-compute/research/whole-system-hour-20261204f/bay/input/coast/hfradar_ucsdHfrW2.npz",
+      "bytes": 22806024,
+      "sha256": "13e18b67ed2e61fa101c9adfbadd70e45bbc9c56be95bf88cf6e63fd2c120cf0",
+      "keys": [
+        "t",
+        "lat",
+        "lon",
+        "u",
+        "v",
+        "box",
+        "dataset",
+        "server"
+      ],
+      "shape": [
+        338,
+        62,
+        68
+      ],
+      "utc_range": [
+        "2026-11-20T14:00:00+00:00",
+        "2026-12-04T15:00:00+00:00"
+      ],
+      "off_hour_times": 0,
+      "missing_hour_stamps": 0,
+      "finite_vector_pairs": 337225,
+      "possible_pairs": 1425008,
+      "cells_with_any": 1749,
+      "cells_with_half_or_more": 980,
+      "speed_max_m_s": 0.9974467220036646,
+      "velocity_nonfinite_disagreement": 0,
+      "cadence_seconds": {
+        "3600.0": 337
+      },
+      "fetch_receipt": {
+        "path": "/srv/fdmr-compute/research/whole-system-hour-20261204f/bay/input/coast/hfradar_ucsdHfrW2.status.json",
+        "bytes": 705,
+        "sha256": "1709f976c99b4c8fbb9ddbc2a825d277aa9639d18718bb432a5a1a81341a6ddb",
+        "contents": {
+          "status": "success",
+          "last_success": {
+            "completed_at": 1796431052,
+            "latest_fetch": {
+              "dataset": "ucsdHfrW2",
+              "url": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/ucsdHfrW2.nc?water_u[last-20:1:last][(37.2):1:(38.3)][(-123.7):1:(-122.3)],water_v[last-20:1:last][(37.2):1:(38.3)][(-123.7):1:(-122.3)]",
+              "requested_hours": 21,
+              "attempted_at": 1796430915,
+              "fetched_at": 1796431052,
+              "payload_sha256": "0d47ed152772b64c10653fe248b65321bd7e3a7d0bb5dc2ab464cd21808003c1",
+              "payload_bytes": 716864,
+              "returned_window": [
+                1796324400.0,
+                1796396400.0
+              ]
+            },
+            "window": [
+              1795183200.0,
+              1796396400.0
+            ],
+            "cached_hours_retained": 317,
+            "grid_changed": false,
+            "depth": "radar surface currents; depth-averaged model comparisons are not an identical-layer test"
+          }
+        }
+      }
+    },
+    {
+      "path": "/srv/fdmr-compute/research/whole-system-hour-20261204f/bay/input/bay/hfradar_ucsdHfrW2.npz",
+      "bytes": 4710288,
+      "sha256": "fdcd3fb3d114eb0a1cadd0ca0f5e35be51a3ec54a4b1c3f9476876021d3f36e3",
+      "keys": [
+        "t",
+        "lat",
+        "lon",
+        "u",
+        "v",
+        "box",
+        "dataset",
+        "server"
+      ],
+      "shape": [
+        338,
+        29,
+        30
+      ],
+      "utc_range": [
+        "2026-11-20T14:00:00+00:00",
+        "2026-12-04T15:00:00+00:00"
+      ],
+      "off_hour_times": 0,
+      "missing_hour_stamps": 0,
+      "finite_vector_pairs": 135176,
+      "possible_pairs": 294060,
+      "cells_with_any": 530,
+      "cells_with_half_or_more": 424,
+      "speed_max_m_s": 0.9974467220036646,
+      "velocity_nonfinite_disagreement": 0,
+      "cadence_seconds": {
+        "3600.0": 337
+      },
+      "fetch_receipt": {
+        "path": "/srv/fdmr-compute/research/whole-system-hour-20261204f/bay/input/bay/hfradar_ucsdHfrW2.status.json",
+        "bytes": 713,
+        "sha256": "345b95a749fd10664b4a392c377d0cc07451d48248bd53d8cf321de4191ae8ff",
+        "contents": {
+          "status": "success",
+          "last_success": {
+            "completed_at": 1796430896,
+            "latest_fetch": {
+              "dataset": "ucsdHfrW2",
+              "url": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/ucsdHfrW2.nc?water_u[last-20:1:last][(37.55):1:(38.05)][(-123.05):1:(-122.45)],water_v[last-20:1:last][(37.55):1:(38.05)][(-123.05):1:(-122.45)]",
+              "requested_hours": 21,
+              "attempted_at": 1796430759,
+              "fetched_at": 1796430896,
+              "payload_sha256": "2bc456d3bf78d884545e065f393fd541c49f725378991a63d46b4e95a122beaf",
+              "payload_bytes": 154460,
+              "returned_window": [
+                1796324400.0,
+                1796396400.0
+              ]
+            },
+            "window": [
+              1795183200.0,
+              1796396400.0
+            ],
+            "cached_hours_retained": 317,
+            "grid_changed": false,
+            "depth": "radar surface currents; depth-averaged model comparisons are not an identical-layer test"
+          }
+        }
+      }
+    }
+  ]
+}

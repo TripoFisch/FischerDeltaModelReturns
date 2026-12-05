@@ -1,0 +1,38 @@
+{
+  "compute_root": "/srv/fdmr-compute/research/coastal-currents-20261204h",
+  "quality_fetch": {
+    "unit": "fdmr-coastal-qc-h1.service",
+    "started_utc": "2026-12-05T06:04:47Z",
+    "completed_utc": "2026-12-05T06:10:03Z",
+    "result": "success",
+    "cpu_seconds_journal": 0.700,
+    "memory_peak_journal": "240M",
+    "requested_limits": {"cpu_quota": "100%", "memory_max": "1G", "memory_swap_max": 0, "timeout_start_seconds": 900, "slice": "fdmr-research-hour.slice"},
+    "exact_source_sha256": "dbd46d3f3edffe69604f642cfa5bad7ed8dc23cd96b7e738c3ee41c494a95e7d",
+    "original_plan_sha256": "7bb9ae0f142a7b4a78d646ec95d9155fa5e91b0c9af671cc2bcd074bfd91b05d",
+    "metadata_note": "Original copied plan typed06:10; actual prelaunch toolclock06:04:45. Localtimestamp corrected before outcomes; originalplan retained. Scientificsettings unchanged."
+  },
+  "independent_audit_attempts": [
+    {
+      "unit": "fdmr-coastal-independent-audit-h1.service",
+      "result": "failed",
+      "runtime_seconds": 4.139,
+      "cpu_seconds": 4.126,
+      "memory_peak": "973.3M",
+      "swap_bytes": 0,
+      "requested_memory_max": "1G",
+      "failure": "Auditor float32 component arithmetic versus scorer explicit complex128: raw_surface2m nearest pooled correlation0.5017081414909363 versus0.5017081552170736. Explicit float64 auditor inputs corrected this;1e-10 comparison tolerance unchanged. No scientific arrays, scoring definitions or gates changed."
+    },
+    {
+      "unit": "fdmr-coastal-independent-audit-h2.service",
+      "result": "success",
+      "runtime_seconds": 10.325,
+      "cpu_seconds": 10.302,
+      "memory_peak": "992M",
+      "swap_bytes": 0,
+      "requested_limits": {"cpu_quota": "100%", "memory_max": "2G", "memory_swap_max": 0, "timeout_start_seconds": 300, "slice": "fdmr-research-hour.slice"},
+      "exact_source_sha256": "7e84c0487f02ec31c135647c7d0c5f871120f9c1c2e9b401a2b58868d349b880"
+    }
+  ],
+  "provenance": "Resource values from systemd-run --wait --pipe output or journal completion record. Transient units unloaded after completion; later systemctl show default limit values were not treated as measurements. No production service or timer was altered by this lane."
+}

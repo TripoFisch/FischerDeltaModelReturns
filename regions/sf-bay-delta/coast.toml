@@ -53,20 +53,25 @@ upper_m = 100.0
 # [mesh.open_sea]), where NOAA's model is weakest: no current is imposed at
 # that boundary, only the level (#105, ref:sfbofs_ctl). The issue asked for
 # 5-10 km; 7.5 km, the middle, measured on NOAA's mesh of 28 Nov 2026: 512 of
-# the bay mesh's 13,163 triangles go to this reach, and the join is 65 of its
-# edges, 62 of them shared node for node with this reach's mesh (the other
-# three, by the shore off Pacifica, lie where WCOFS's coarser coast is land).
+# the bay mesh's 13,163 triangles initially went to this reach. The final
+# ownership cut restores source-supported Bay triangles where the coarse
+# coast cannot receive them. Every final edge must be shared exactly with
+# connected receiving water; the December repair produced 66 shared edges.
 # The water between the line and NOAA's boundary is this reach's; both models
 # cover it, and their difference along the line is published every cycle
-# (`overlap`). The flow across the line is matched each hour in parts, one
-# per `segment_m` of the line, each an equal share of its cross-section (the
-# bay's flow by its own edges). Tried on 29 Nov 2026: parts of 5 km of line
-# (19 parts, some of one or two edges) made the solve for each hour's added
-# flows ill-conditioned (up to 0.93 m/s added); 15 km (6 parts) added 2
-# mm/s at the median node and hour, 7 cm/s at the 95th percentile, most
-# along the line's shallow south leg off Pacifica, where NOAA's Bay model
-# carries the alongshore current toward the Gate that WCOFS's coarse coast
-# barely has. The water's temperature and salinity meet the bay's along the
+# (`overlap`, sampled before correction). Production matches discharge by
+# approximately 15 km sections at each actual shared output hour
+# (section-discharge-v1), using each side's own depth and level. The geometry
+# has 66 exactly shared edges; section totals, not individual edge flows,
+# are constrained. Opposite local transfers can cancel within a section.
+# Missing donor hours or failed physical joins stop publication. The same
+# barotropic increment is applied to each current view, preserving shear;
+# this does not impose tangential continuity or reconcile level datums.
+# The December experimental edge-by-edge correction remains research-only:
+# it reduced normal mismatch but increased the local volume-continuity
+# residual, and modest radar gains did not beat strong baselines. Neither
+# correction reconciles local volume changes with the prescribed levels.
+# The water's temperature and salinity meet the bay's along the
 # line, the difference fading out over `seam_m` through the water (2 km at
 # the Delta's join; 5 km here, a bit more than one of WCOFS's cells).
 [join]

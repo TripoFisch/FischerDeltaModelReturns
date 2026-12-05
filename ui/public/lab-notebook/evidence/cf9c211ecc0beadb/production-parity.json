@@ -1,0 +1,69 @@
+{
+  "passed": true,
+  "hours": 337,
+  "edge_count": 66,
+  "fields": {
+    "u": {
+      "shape": [
+        337,
+        1217
+      ],
+      "frozen_wrapper_exact": true,
+      "scored_arrays_exact": true,
+      "maximum_difference": 0.0
+    },
+    "v": {
+      "shape": [
+        337,
+        1217
+      ],
+      "frozen_wrapper_exact": true,
+      "scored_arrays_exact": true,
+      "maximum_difference": 0.0
+    },
+    "level": {
+      "shape": [
+        337,
+        1217
+      ],
+      "frozen_wrapper_exact": true,
+      "scored_arrays_exact": true,
+      "maximum_difference": 0.0
+    },
+    "u_views": {
+      "shape": [
+        337,
+        2,
+        1217
+      ],
+      "frozen_wrapper_exact": true,
+      "scored_arrays_exact": true,
+      "maximum_difference": 0.0
+    },
+    "v_views": {
+      "shape": [
+        337,
+        2,
+        1217
+      ],
+      "frozen_wrapper_exact": true,
+      "scored_arrays_exact": true,
+      "maximum_difference": 0.0
+    }
+  },
+  "support": {
+    "hours": 337,
+    "from": "2026-11-21T00:00Z",
+    "to": "2026-12-05T00:00Z",
+    "donor_hours": 337,
+    "interpolated_donor_hours": 0
+  },
+  "method": "shared-edge-discharge-v1",
+  "sources": {
+    "/srv/fdmr-compute/research/coastal-currents-20261204h/integration-h2/source/production_parity.py": "bb6b6e77d14d9e5789de73a47ae838e8539fa743612c5662103910066e4c44de",
+    "/srv/fdmr-compute/research/coastal-currents-20261204h/edge-native-h1/source/python/fdmr_runner/coast.py": "e988c820601c742e1c03dc256571bccc242b3e8fc4f7cc2325dc148cdf946428",
+    "/srv/fdmr-compute/research/coastal-currents-20261204h/integration-h2/source/python/fdmr_runner/coast.py": "d4c8c1830d32c0a18aa68af561140bf91829fa6cbfe7cb14a7b55ff9501f12e0",
+    "/srv/fdmr-compute/research/coastal-currents-20261204h/results/fields-h2/series.npz": "300054746441f531f7da0dd9a91b52942b61a6e86055198c83be02df9004b86c"
+  },
+  "scope": "Same frozen inputs through the production wrapper; exact E1 arrays and ledgers retained. Production main separately exercises this function in tests. Not a new forcing or deployment replay."
+}

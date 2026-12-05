@@ -1,0 +1,17 @@
+{
+  "id": "coastal-observation-operator-audit-20261204",
+  "frozen_at_utc": "2026-12-05T06:10:00Z",
+  "purpose": "Independent input/operator audit and fixed radar quality sensitivity, not candidate tuning.",
+  "window": ["2026-11-21T00:00:00Z", "2026-12-05T00:00:00Z"],
+  "reused_events": true,
+  "dataset": "ucsdHfrW2",
+  "box": [37.2, 38.3, -123.7, -122.3],
+  "variables": ["water_u", "water_v", "DOPx", "DOPy", "hdop", "number_of_sites", "number_of_radials"],
+  "retrieval": "Exact fixed scientific window intersected with original frozen radar timestamp coverage; no moving latest query. Preserve raw netCDF, metadata, hashes and all failure receipts.",
+  "qc_sensitivities": ["original finite vector support", "finite hdop >= 0 and hdop < 1.25", "finite hdop >= 0 and hdop < 10"],
+  "qc_interpretation": "Two preselected geometry screens documented by QARTOD; neither proves full QARTOD compliance. No residual-based threshold choice, no speed clipping or radial-count threshold added.",
+  "association_gate": "All exact UTC/location u/v values and finite masks must match frozen arrays before claiming QC is attached to the primary archive. Revisions are counted and a failed global parity is a separate reread sensitivity.",
+  "comparison": "Keep candidate-common finite masks within each screen, report original, QC-available and screen-retained counts for every fixed block and region. Retain original unfiltered primary results.",
+  "independence": "All dates have been exposed in previous experiments; WCOFS assimilates related HFR data. Historical 2022 nearshore <40m assimilation exclusion is provisional context, not evidence of independent present-day records.",
+  "resources": "Lightweight acquisition under parent research slice, one CPU, <=1GiB, 900s timeout, no production writes or services altered."
+}

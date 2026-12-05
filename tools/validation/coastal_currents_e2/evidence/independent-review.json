@@ -1,0 +1,28 @@
+{
+  "reviewed_utc": "2026-12-05T06:39:04.917967+00:00",
+  "scope": "Read-only equation/source/plan/receipt review. One algebraic triangle fixture verifies matrix assembly against independent Simpson integration and local-coordinate affine derivatives; no E2 solution or model replay rerun. Actual four-hour field metrics are read from retained receipt, not independently recomputed from raw solutions.",
+  "source_sha256": "acd0b4ec6e9be4153e1b4a7ac6efda7fdd1fa8cb9f4c637217932d9b04ad6eed",
+  "plan_sha256": "531058ca7455e7f1493d8072e57723f9b28f1f454aeb3d5fd75b6c40bfc5680f",
+  "receipt_sha256": "321a6c1d254eb5e10db8c432daa1c57bd4ff3f1f9b7bd372fd829202b54ecfed",
+  "algebraic_controls": {
+    "edge_simpson_error_m3s": 2.2737367544323206e-13,
+    "cell_affine_error_m3s": 2.268620846734848e-10,
+    "independent_divergence_theorem_error_m3s": 5.115907697472721e-13,
+    "gradient_frobenius_error_per_s": 1.491862189340054e-16
+  },
+  "gate_checks": 16,
+  "gate_failures": {
+    "float64": 0,
+    "float32": 1,
+    "speed": 3,
+    "gradient": 4
+  },
+  "findings": [
+    "Exact P1 edge weights include edge-length outward normal exactly once; sorted endpoint order and donor sign are consistent.",
+    "Cell equation equals exact triangle integrated divergence of P1 thickness times P1 velocity; integrated added zero does not imply pointwise zero or repair baseline residual.",
+    "Whitening y=sqrt(M)*du and row-normalization implement stated lumped mass-weighted minimum-increment norm for consistent constraints. This is not an exact consistent-mass kinetic-energy integral.",
+    "Frobenius velocity-gradient norm and nodal maximum-speed ratios match definitions. Fixed constraint thresholds are hardcoded identically to this frozen plan; no current-result discrepancy.",
+    "All four gradient gates, three speed gates and one float32 closure gate fail; development rejection is supported. No observation or full-dye claim follows."
+  ],
+  "material_blocker_to_rejection": false
+}

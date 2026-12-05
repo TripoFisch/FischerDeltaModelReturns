@@ -1,0 +1,38 @@
+{
+  "id": "coastal-currents-e2-feasibility-20261204",
+  "declared_utc": "2026-12-05T06:33:59Z",
+  "status": "fixed before E2 solutions; development only after E1 radar/dye outcomes",
+  "question": "Can a nodal correction match exact per-edge Bay discharge while adding zero integrated depth-transport divergence to every coastal triangle, without an unstable or excessive correction?",
+  "baseline": "Frozen section-corrected control from coastal-currents-20261204h/results/fields-h2. No target-observation correction or coefficient fitting.",
+  "input_series_sha256": "300054746441f531f7da0dd9a91b52942b61a6e86055198c83be02df9004b86c",
+  "hours_indices": [0, 72, 168, 336],
+  "support": "Four fixed hours from an already exposed retrospective337-hour cohort. No untouched-event, radar-skill, spill-skill, or as-issued forecast claim.",
+  "representation": "Each triangle uses linear nodal H=published depth+level and linear nodal velocity. Thus H*u is quadratic and its divergence is linear. Constraint is the exact triangle-integrated divergence, not pointwise zero divergence.",
+  "objective": "Minimize sum_i M_i*(du_i^2+dv_i^2), M_i=sum_{triangles touching i}(area_T*mean(H_T)/3). H is positive on this frozen mesh.",
+  "triangle_equation": "Integral_T div(H*delta_u) = area_T*[mean(H)*div(delta_u)+grad(H).mean(delta_u)] = 0. This preserves the section-control triangle residual; it does not repair its existing continuity error or adjust eta.",
+  "edge_equation": "Exact outward edge transport is length*n dot [(2*Ha+Hb)*ua+(Ha+2*Hb)*ub]/6. Every receiver join edge equals negative donor Bay outward exact-product flux, with exact coordinate bijection and each model's own H. Every land edge has zero ADDED exact-product flow. Outer open edges are unconstrained; local cell constraints impose their globally compensating flow.",
+  "solver": {
+    "name": "scipy.sparse.linalg.lsmr",
+    "whitening": "y=sqrt(M)*delta_u; scale each constraint row by inverse Euclidean norm of A/sqrt(M)",
+    "atol": 1e-12,
+    "btol": 1e-12,
+    "conlim": 1e12,
+    "maxiter": 20000,
+    "initial": "zero; minimum-norm whitened solution; no damping or fitted weights"
+  },
+  "fixed_checks": {
+    "float64_max_constraint_error_m3s": 0.01,
+    "float32_serialized_max_constraint_error_m3s": 0.01,
+    "max_speed_ratio_to_control": 2.0,
+    "max_triangle_velocity_gradient_ratio_to_control": 2.0,
+    "finite_positive_H": true,
+    "zero_observation_tuning": true
+  },
+  "measurements": [
+    "Report each of four hours, including all failures: iterations, solver termination, norm/condition estimates, exact edge/cell/shore residuals in float64 and after float32 serialization.",
+    "Report kinetic increment, maximum/RMS increment, maximum speed and triangle velocity-gradient norm versus control, local divergence_Hu changes, globally integrated exact-product balance.",
+    "Report matrix dimensions and nonzeros; minimum96 algebraic free dimensions from2434 unknowns and2338 rows is not a rank or conditioning proof. No automatic model promotion or full cohort replay."
+  ],
+  "stopping": "Do not relax tolerances, change hours, adjust weights, tune to observations, or conceal failed solutions. Send feasibility results for review before any full replay or changed scientific plan.",
+  "resources": "One CPU, at most3GiB RAM, BLAS1, at most10minutes wall time in shared research slice; no production/service/deployment changes."
+}
