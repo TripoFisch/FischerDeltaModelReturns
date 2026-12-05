@@ -26,30 +26,109 @@ live inputs and publisher are not a distributed execution interface.
 
 ## Proxmox container and storage
 
-**Temporary operating allocation, December 4, 2026:** the owner authorized up
-to 80% of this host's CPU capacity until further notice and stated no other work
-would be submitted. CT 100 now exposes 32 logical CPUs with `cpulimit: 25.6`
-and `memory: 65536` (64 GiB); its 2 GiB swap allowance and disks are unchanged.
-This is a CPU-time ceiling, not 25.6 dedicated physical cores. The host has
-16 physical cores / 32 threads and about 124 GiB usable RAM. Other containers
-have not been resized. Restore the shared-host budget when the owner changes
-this temporary authorization.
+**Reviewed shared-host profile, December 4, 2026:** Bay CT 100 receives 36 GiB,
+32 visible logical CPUs, a 10-CPU-time ceiling and `cpuunits: 25`. CFD CT 101
+retains its existing 80 GiB, 24 visible CPUs and `cpuunits: 100`. On the measured
+124.94 GiB host this leaves about 8.94 GiB outside the containers' memory
+ceilings. CPU weights favor CFD under contention; they do not reserve physical
+cores. The intended Bay workload is up to eight numerical processes plus its
+one-CPU queue and one-CPU weather support. The 10-CPU ceiling allows bounded
+borrowing when CFD is quieter. This replaces the temporary 64 GiB / 25.6-CPU
+Bay allocation and 56 GiB / 24-CPU research slice; it does not resize CFD.
 
-For the frozen Martinez/Emmaton research batch, keep each numerical variant
-at one CPU, 8 GiB and one BLAS thread. Independent Emmaton refinements may run
-in parallel after the exact baseline and analytic gates pass (three variants,
-24 GiB combined ceilings). Keep GEFS collection active and restore the normal
-research worker after all children finish or stop. This supersedes the earlier
-serialized research restriction for this batch; it does not automatically
-increase queue-worker slots or change numerical controls. Record measured
-runtime and memory before expanding subsequent batches. For `Type=oneshot`,
-use `TimeoutStartSec` as the execution timeout; `RuntimeMaxSec` does not bound
-that start operation. This allocation change does not deploy a model release.
+The durable application profile is [resource-profile.json](resource-profile.json),
+installed by [resource_profile.py](resource_profile.py). These are aggregate
+limits, not independent budgets that may be added again:
+
+| Group | CPU ceiling | Memory high / maximum | Concurrency |
+|---|---:|---:|---|
+| Managed Bay workloads, `fdmr.slice` | 10 | 30 / 32 GiB | Shared ancestor of every group below |
+| Research, `fdmr-research.slice` | 8 | 20 / 22 GiB | At most eight one-thread numerical processes; memory may require fewer |
+| Queue, `fdmr-queue.slice` | 1 | 7 / 8 GiB | Keep only worker `@1` enabled |
+| GEFS, `fdmr-weather.slice` | 1 | 1.5 / 2 GiB | One collector; its four bounded HTTP/decode workers remain |
+
+The remaining 4 GiB inside CT 100 is for the container's services and other
+overhead. All workload groups have zero swap. Worker and GEFS drop-ins place
+them under the common parent; the historical `fdmr-research-hour.slice` also
+gets the 8-CPU / 22-GiB cap. The installer clamps its old transient override,
+so an old 56-GiB setting cannot escape the new parent budget after installation
+or reboot. Existing model code, native bindings, queue inputs and caches are
+not replaced by this resource-profile change.
+Arbitrary commands started directly over SSH are not automatically placed in
+these slices; only the enclosing container cap protects them. Launch research
+through the prescribed slice instead of treating SSH as another compute slot.
+
+Every numerical process must use one OpenMP/BLAS/MKL/NumExpr/BLIS/Accelerate/Rayon
+thread. The installer writes these settings into both services and into
+`/etc/fdmr-research.env` for research launches. Limit process count explicitly:
+historical replay launchers default to 24 workers, so pass `--workers 8` or less
+without editing their frozen scientific source. Sum **declared memory ceilings**
+before launch: eight 1.5-GiB jobs fit; two 8-GiB jobs fit; three 8-GiB jobs do not.
+A 32-GiB research job does not fit this allocation, even when currently idle.
+Chunk or reduce its working set, or obtain a revised shared-host budget.
+The cgroups enforce aggregate ceilings; they are not a memory-aware queue
+scheduler. The profile's `job_budget` helper checks this arithmetic, but operators
+must reserve the budget across simultaneous launches. Keep GEFS active and do
+not borrow its reserved memory for an experiment.
+
+For a bounded research service, use `Slice=fdmr-research-hour.slice`, a per-job
+`CPUQuota` and `MemoryMax` within the remaining research budget,
+`MemorySwapMax=0`, and `EnvironmentFile=/etc/fdmr-research.env`. For
+`Type=oneshot`, use `TimeoutStartSec`; `RuntimeMaxSec` does not bound that
+start operation. Record source hashes, runtime and peak memory for each batch.
+
+### Apply the profile without interrupting work
+
+Stage a complete source archive from a commit already merged into main in a
+separate deployment directory; do not overwrite `/home/fdmr/fdmr`, whose source
+and native runtime are tied to queue bundles. The default command only prints
+the intended files and limits:
+
+```sh
+/home/fdmr/venv/bin/python "$PROFILE_SOURCE/runner/compute/resource_profile.py"
+```
+
+Stop new queue submissions, let queued/running jobs finish, then stop the idle
+worker. Wait for research processes to finish; retained `active (exited)` units
+with zero tasks do not block installation. The installer refuses to stop a
+worker or research job itself. Once those preconditions hold, as container root:
+
+```sh
+systemctl stop fdmr-compute@1.service
+/home/fdmr/venv/bin/python "$PROFILE_SOURCE/runner/compute/resource_profile.py" \
+  --apply --commit "$FDMR_DEPLOY_COMMIT"
+```
+
+The installer verifies all staged source bytes and exact main ancestry using
+`runner/require_main.py` before changing anything. It pauses the GEFS timer,
+waits up to 30 minutes for an existing collection to finish, and restores the
+timer's prior active state even if installation fails. It never kills the
+collector. A timeout requires retrying after the collection completes. It
+backs up replaced configuration, checks effective systemd limits and records
+`/var/lib/fdmr/resource-profile/applied.json`. Workers remain stopped.
+
+**Order matters:** apply these application caps first. Then use the reviewed
+host-only [apply_proxmox_budget.py](apply_proxmox_budget.py) on `private` to
+verify the actual cgroups, reclaim idle cache if needed and lower CT 100's
+memory/CPU allocation. Only after that verification, restart worker `@1` and
+check the GEFS timer. Do not stop CFD or alter its allocation.
+
+```sh
+systemctl enable --now fdmr-compute@1.service
+systemctl is-active fdmr-gefs-collect.timer
+systemctl show fdmr-compute@1.service fdmr-gefs-collect.service \
+  -p Slice -p ControlGroup -p CPUQuotaPerSecUSec -p MemoryHigh -p MemoryMax
+```
+
+Require the worker under `/fdmr.slice/fdmr-queue.slice` and each new GEFS
+collection under `/fdmr.slice/fdmr-weather.slice`, with all four group limits
+matching the receipt. Check live work and journals before enabling any more
+slots. No model or website deployment is part of this change.
 
 On the shared A9 Mega with 128 **GB** RAM, use an unprivileged Debian 13 LXC
 system container dedicated to Bay–Delta compute. The Bay model receives the
 following original shared-host limits, retained here as the commissioning
-baseline; the dated allocation above is the current authorized exception:
+baseline; the dated shared-host profile above supersedes it:
 
 | Resource | Initial allocation |
 |---|---|
@@ -76,15 +155,11 @@ For that alternative, start with 8 vCPUs using CPU type `host` and 32 GiB
 fixed guest memory, then follow the same worker and storage checks below.
 
 The research-only commissioning used two worker slots, each capped at one CPU
-and 8 GiB. With the standing [GEFS collector](GEFS.md), keep research worker
-`@1` enabled and reserve slot 2 for weather collection (one CPU, 2 GiB ceiling);
-stop and disable research worker `@2`. Pause the collector timer and verify it
-is inactive before temporarily using a second research worker. More slots
-need measured CPU and memory headroom within the Bay model's allocation.
-Four slots at their 8 GiB ceilings would exhaust the 32 GiB container before
-its other processes have memory, so four slots are not a safe default.
-Benchmark one and two slots first. A larger single job or higher concurrency
-needs an explicit slot budget and measurements using the same frozen inputs.
+and 8 GiB. The standing [GEFS collector](GEFS.md) and current shared-host profile
+supersede that arrangement: keep research worker `@1` enabled and `@2` disabled.
+Additional queue workers would share the same one-CPU / 8-GiB queue cap; they
+do not add capacity. Use the separately budgeted research group for parallel
+experiments. More slots or a larger single job need a revised explicit budget.
 Do not automatically expand the container's CPU, RAM or swap limits: any
 increase requires agreement on the shared host's resource budget.
 Identical bundles deduplicate within one queue. For repeated benchmark runs,
@@ -267,10 +342,10 @@ See systemd 257's [execution isolation](https://www.freedesktop.org/software/sys
 and [resource controls](https://www.freedesktop.org/software/systemd/man/257/systemd.resource-control.html).
 
 After these checks, the first-case scientific comparison and the
-interruption/retry check below pass, enable the initial two slots:
+interruption/retry check below pass, enable the single queue slot:
 
 ```sh
-systemctl enable --now fdmr-compute@1.service fdmr-compute@2.service
+systemctl enable --now fdmr-compute@1.service
 ```
 
 The worker polls every five seconds when idle. Its job deadline defaults to

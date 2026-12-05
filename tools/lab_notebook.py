@@ -20,6 +20,9 @@ REPO = "https://github.com/TripoFisch/FischerDeltaModelReturns"
 TEXT = ("id", "title", "date", "phase", "status", "summary", "question",
         "physics", "prediction", "decision")
 LISTS = ("method", "measured", "results", "limitations", "reproduction")
+# Explicit negative verdicts take precedence over legacy prose classification.
+# Existing records without this optional field retain their original labels.
+PHYSICS_VERDICTS = {"withheld": ("Withheld", "b-warn"), "rejected": ("Rejected", "b-bad")}
 SECTIONS = (("question", "Question"), ("method", "What we did"),
             ("measured", "What we measured"), ("results", "What happened"),
             ("physics", "Physical assessment"), ("prediction", "Predictive assessment"),
@@ -428,6 +431,10 @@ def validate(entry: dict, path: Path, root: Path) -> None:
     date.fromisoformat(entry["date"])
     if entry["status"] not in {"completed", "running", "blocked"}:
         raise ValueError(f"{path}: unknown status")
+    if "physics_verdict" in entry and (
+        not isinstance(entry["physics_verdict"], str) or entry["physics_verdict"] not in PHYSICS_VERDICTS
+    ):
+        raise ValueError(f"{path}: physics_verdict must be withheld or rejected")
     for key in LISTS:
         if not isinstance(entry.get(key), list) or not entry[key] or not all(isinstance(x, str) and x.strip() for x in entry[key]):
             raise ValueError(f"{path}: {key} must contain nonempty paragraphs")
@@ -468,6 +475,12 @@ def classify_prediction(txt: str) -> tuple[str, str]:
     if any(k in t for k in ("local improvements", "useful short-lead", "materially improve", "improved", "modest gain")):
         return ("Local / Mixed", "b-warn")
     return ("Diagnostic", "b-info")
+
+
+def physics_badge(entry: dict) -> tuple[str, str]:
+    if "physics_verdict" in entry:
+        return PHYSICS_VERDICTS[entry["physics_verdict"]]
+    return classify_physics(entry["physics"])
 
 
 def classify_decision(txt: str) -> tuple[str, str, str]:
@@ -561,7 +574,7 @@ def build(root: Path = ROOT) -> dict[str, bytes]:
             "figures": figures,
             "evidence_count": len(entry["evidence"]),
             "track": track_for_phase(entry["phase"]),
-            "phy": classify_physics(entry["physics"]),
+            "phy": physics_badge(entry),
             "prd": classify_prediction(entry["prediction"]),
             "dec": classify_decision(entry["decision"]),
         }

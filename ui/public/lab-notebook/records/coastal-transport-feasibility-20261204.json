@@ -24,9 +24,10 @@
     "All four solves terminate normally after 3,730–3,795 iterations. The bounded job used 1.063 CPU seconds and 231.9 MiB peak memory. No full-cohort radar or dye test followed these failures.",
     "The reason E1 adoption was reconsidered is material: area-weighted RMS depth-transport divergence increased 9.91%, and RMS in the 83 seam triangles increased 47.25%. Its midpoint edge budget was nearly balanced, but exact depth-times-velocity integration exposed an added boundary-flow RMS of 1,210.69 cubic metres per second, predominantly from land-edge covariance. That is approximately 0.176% of the large pre-existing net-boundary RMS, not an observed water-level drift or lost tracer mass."
   ],
+  "physics_verdict": "rejected",
   "physics": "The equalities are feasible in double precision. Minimizing the declared lumped-mass-weighted increment norm in the current continuous nodal representation allows unacceptable sharp gradients. This is not an exact consistent-mass kinetic-energy integral. Exact edge bookkeeping alone is insufficient evidence of a locally consistent water field. Neither E1 nor this E2 construction is promoted.",
   "prediction": "No new predictive skill was tested. These four reused, retrospective hours provide numerical feasibility evidence only; they do not establish radar accuracy, spill timing, habitat accuracy or 14-day forecast ability.",
-  "decision": "Reject this fixed E2 construction and retain the stable production correction with strict support guards. Next design work should examine compatible face-flux or H(div) reconstruction and seam resolution, with a declared particle-transport interface. Do not fit a roughness parameter or relax these thresholds from the four outcomes.",
+  "decision": "Do not promote E2. Reject this fixed construction and retain the stable production correction with strict support guards. Next design work should examine compatible face-flux or H(div) reconstruction and seam resolution, with a declared particle-transport interface. Do not fit a roughness parameter or relax these thresholds from the four outcomes.",
   "limitations": [
     "Zero triangle-integrated added divergence is a cell budget constraint, not pointwise zero divergence. The baseline's existing residuals and water levels are retained.",
     "The count of free unknowns and iterative condition estimates do not certify matrix rank or guarantee an acceptable velocity field. This failure does not prove that every possible continuous nodal reconstruction must fail.",
@@ -48,6 +49,7 @@
     {"label": "Related E1 current and dye experiment", "path": "tools/validation/coastal_currents/RESULTS.md"}
   ],
   "history": [
-    {"date": "2026-12-04", "note": "Fixed a separate four-hour development plan after E1 outcomes exposed a local continuity regression. Executed once without settings changes; all four gradient checks failed. Recorded the rejection and complete evidence without proceeding to a full replay or promotion."}
+    {"date": "2026-12-04", "note": "Fixed a separate four-hour development plan after E1 outcomes exposed a local continuity regression. Executed once without settings changes; all four gradient checks failed. Recorded the rejection and complete evidence without proceeding to a full replay or promotion."},
+    {"date": "2026-12-04", "note": "Presentation correction: explicitly labeled the physical verdict Rejected and clarified Do not promote E2 so references to retaining stable production cannot imply acceptance of the candidate. No numerical result, scientific decision or historical evidence changed."}
   ]
 }

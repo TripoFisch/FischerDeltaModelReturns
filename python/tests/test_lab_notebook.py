@@ -38,6 +38,21 @@ def test_every_public_page_and_evidence_resolves_without_github():
         for url in parser.urls:
             if not url.startswith(("/", "#", "https://")):
                 assert url.split("#")[0] in files, (name, url)
+    # Explicit decisions must reach static pages and the reader's metadata.
+    index = files["index.html"].decode("utf-8")
+    for entry_id, label, css in (
+        ("coastal-currents-20261204", "Withheld", "b-warn"),
+        ("coastal-transport-feasibility-20261204", "Rejected", "b-bad"),
+    ):
+        page = files[f"{entry_id}.html"].decode("utf-8")
+        assert f'<span class="b {css}">{label}</span>' in page
+        assert 'Sound / Kept</span>' not in page
+        assert '<span class="b b-bad">Do not promote</span>' in page
+        assert 'Retain / Keep</span>' not in page
+        row = index.split(f'data-id="{entry_id}"', 1)[1].split('>', 1)[0]
+        assert f'data-phy-lbl="{label}" data-phy-cls="{css}"' in row
+        assert 'data-outcome="no-promote"' in row
+        assert 'data-dec-lbl="Do not promote" data-dec-cls="b-bad"' in row
 
 
 def test_evidence_cannot_escape_repo():
@@ -49,3 +64,21 @@ def test_prose_is_escaped():
     rendered = notebook.shell('<script>alert("x")</script>', "<p>Trusted generated content</p>")
     assert "<script>" not in rendered
     assert "&lt;script&gt;" in rendered
+
+
+@pytest.mark.parametrize("verdict,label", [("withheld", "Withheld"), ("rejected", "Rejected")])
+def test_explicit_physics_verdict_overrides_negated_favorable_words(verdict, label):
+    text = "Not a consistent reconstruction; do not promote despite improved seam alignment."
+    # Preserve legacy inference, but never let it override a recorded decision.
+    assert notebook.classify_physics(text) == ("Sound / Kept", "b-good")
+    assert notebook.physics_badge({"physics": text}) == notebook.classify_physics(text)
+    assert notebook.physics_badge({"physics": text, "physics_verdict": verdict})[0] == label
+
+
+@pytest.mark.parametrize("verdict", [None, [], {}, 1, "Withheld", "unknown"])
+def test_physics_verdict_rejects_unknown_values_and_non_strings(verdict):
+    path = ROOT / notebook.ENTRIES / "coastal-currents-20261204.json"
+    entry = json.loads(path.read_text(encoding="utf-8"))
+    entry["physics_verdict"] = verdict
+    with pytest.raises(ValueError, match="physics_verdict must be withheld or rejected"):
+        notebook.validate(entry, path, ROOT)
