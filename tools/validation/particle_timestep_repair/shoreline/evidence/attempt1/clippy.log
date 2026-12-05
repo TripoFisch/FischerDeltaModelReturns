@@ -1,0 +1,16 @@
+    Checking fdmr-math v1.2.0 (/srv/fdmr-compute/research/particle-timestep-20261205j/shoreline-tests/source/crates/fdmr-math)
+    Checking fdmr-format v1.2.0 (/srv/fdmr-compute/research/particle-timestep-20261205j/shoreline-tests/source/crates/fdmr-format)
+    Checking fdmr-compute v1.2.0 (/srv/fdmr-compute/research/particle-timestep-20261205j/shoreline-tests/source/crates/fdmr-compute)
+error: method `centroid` is never used
+   --> crates/fdmr-compute/src/mesh/geometry.rs:205:19
+    |
+  9 | impl MeshTracer {
+    | --------------- method in this implementation
+...
+205 |     pub(super) fn centroid(&self, t: usize) -> (f64, f64) {
+    |                   ^^^^^^^^
+    |
+    = note: `-D dead-code` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[expect(dead_code)]` or `#[allow(dead_code)]`
+
+error: could not compile `fdmr-compute` (lib) due to 1 previous error

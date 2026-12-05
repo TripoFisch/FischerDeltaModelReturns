@@ -1,0 +1,67 @@
+{
+  "success": true,
+  "checks": [
+    {
+      "variant": "before",
+      "command": [
+        "/home/fdmr/.cargo/bin/cargo",
+        "test",
+        "--release",
+        "--locked",
+        "--jobs",
+        "1",
+        "-p",
+        "fdmr-compute",
+        "--target-dir",
+        "/srv/fdmr-compute/research/particle-timestep-20261205j/shoreline-public/reproduced/target",
+        "--offline",
+        "shoreline_tests",
+        "--",
+        "--nocapture"
+      ],
+      "returncode": 101,
+      "log_sha256": "ad54e599272532a0ccb5ce1df4222ae343d557884bb806dc8818a28a5599f3ba"
+    },
+    {
+      "variant": "after",
+      "command": [
+        "/home/fdmr/.cargo/bin/cargo",
+        "test",
+        "--release",
+        "--locked",
+        "--jobs",
+        "1",
+        "-p",
+        "fdmr-compute",
+        "--target-dir",
+        "/srv/fdmr-compute/research/particle-timestep-20261205j/shoreline-public/reproduced/target",
+        "--offline",
+        "--",
+        "--nocapture"
+      ],
+      "returncode": 0,
+      "log_sha256": "ca6c0e00b3452dcae1399bfc548578cea27afa1abcb0cee52be66d0e4ace2cbe"
+    },
+    {
+      "variant": "clippy",
+      "command": [
+        "/home/fdmr/.cargo/bin/cargo",
+        "clippy",
+        "--locked",
+        "--jobs",
+        "1",
+        "-p",
+        "fdmr-compute",
+        "--target-dir",
+        "/srv/fdmr-compute/research/particle-timestep-20261205j/shoreline-public/reproduced/target",
+        "--offline",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "returncode": 0,
+      "log_sha256": "7020b5670f57fafa1f033d5494ed2fa993e2de508d7009e49a3aa38b482eb3e3"
+    }
+  ]
+}

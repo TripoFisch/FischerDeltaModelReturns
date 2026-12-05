@@ -5545,7 +5545,7 @@
   },
   "groyne-field-storage": {
    "kind": "river-routing",
-   "what": "Where the region gives a reach groyne fields: parcels are held in the water between the groynes, into it at a fixed exchange rate and out at that rate over the dead-zone ratio beta, so a cloud lags the water by beta; beta and the velocity head follow the discharge at the place's gauge, and the exchange is switched off below a velocity head of 0.01 m, fully on above 0.02 m. Does nothing elsewhere",
+   "what": "Where the region gives a reach groyne fields: parcels are held in the water between the groynes, into it at a fixed exchange rate and out at that rate over the dead-zone ratio beta, so a cloud lags the water by beta. State probabilities use the exact two-state solution for constant rates; within-step mobile residence remains approximate. Beta and the velocity head follow the discharge at the place's gauge, and the exchange is switched off below a velocity head of 0.01 m, fully on above 0.02 m. Does nothing elsewhere",
    "source": "van Mazijk 1996, section 4.4, Figs 4.4.10-4.4.15, p. 217 (ref:vanmazijk1996); the exchange rate 1e-5/s empirical, FDMR (fitted on one measured cloud, judged on another branch's: tools/validation/rhine_dye)",
    "refs": [
     "vanmazijk1996"
@@ -5886,7 +5886,7 @@
    "dead-zone-storage": [
     {
      "name": "groyne-field-storage",
-     "what": "Where the region gives a reach groyne fields: parcels are held in the water between the groynes, into it at a fixed exchange rate and out at that rate over the dead-zone ratio beta, so a cloud lags the water by beta; beta and the velocity head follow the discharge at the place's gauge, and the exchange is switched off below a velocity head of 0.01 m, fully on above 0.02 m. Does nothing elsewhere",
+     "what": "Where the region gives a reach groyne fields: parcels are held in the water between the groynes, into it at a fixed exchange rate and out at that rate over the dead-zone ratio beta, so a cloud lags the water by beta. State probabilities use the exact two-state solution for constant rates; within-step mobile residence remains approximate. Beta and the velocity head follow the discharge at the place's gauge, and the exchange is switched off below a velocity head of 0.01 m, fully on above 0.02 m. Does nothing elsewhere",
      "source": "van Mazijk 1996, section 4.4, Figs 4.4.10-4.4.15, p. 217 (ref:vanmazijk1996); the exchange rate 1e-5/s empirical, FDMR (fitted on one measured cloud, judged on another branch's: tools/validation/rhine_dye)",
      "refs": []
     }
@@ -6026,7 +6026,7 @@
    "marsh-storage": [
     {
      "name": "tidal-storage",
-     "what": "Tidal marsh and flats beside the mesh that its triangles leave out (#134): each unit a level pool over its own ground, at the mesh's level at its mouth, so it takes in its tidal prism over a rising tide and gives it back as the tide falls; its water well mixed; a parcel within reach of the mouth goes in at the rate the water there does, a stored one comes back at the rate its water leaves. Its creeks' lag behind the mouth is not taken",
+     "what": "Tidal marsh and flats beside the mesh that its triangles leave out (#134): each unit a level pool over its own ground, at the mesh's level at its mouth, so it takes in its tidal prism over a rising tide and gives it back as the tide falls; its water well mixed; a parcel within reach of the mouth goes in at the rate the water there does, a stored one comes back at the rate its water leaves. Capture uses exponential turnover of the fixed near-mouth volume; drainage uses the fraction of the shrinking store that leaves. Its creeks' lag behind the mouth is not taken",
      "source": "A marsh basin's discharge from its hypsometry and the creek's level, Boon 1975 (ref:boon1975); the ground, USGS 3DEP (ref:usgs3dep_image); the areas, OpenStreetMap (ref:osm); the tide's datums, NOAA CO-OPS (ref:noaa_coops_mdapi)",
      "refs": []
     }

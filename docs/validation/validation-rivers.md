@@ -59,15 +59,15 @@ Storage, one ratio per stream, with the engine's lateral mixing:
 
 | Stream | Held out | Storage ratio fitted on the other two | No storage | With it |
 | --- | --- | --- | --- | --- |
-| Monocacy River, subreach D | November 14, 1967, 286 cfs | 0.1 | 0.122 | 0.114 |
+| Monocacy River, subreach D | November 14, 1967, 286 cfs | 0.1 | 0.122 | 0.102 |
 | Monocacy River, subreach D | June 7, 1968, 720 cfs | 0.2 | 0.116 | 0.309 |
-| Monocacy River, subreach D | September 25, 1968, 108 cfs | 0.0 | 0.353 | 0.353 |
-| Conococheague Creek | May 6, 1969, 241 cfs | 0.1 | 0.153 | 0.131 |
+| Monocacy River, subreach D | September 25, 1968, 108 cfs | 0.1 | 0.353 | 0.193 |
+| Conococheague Creek | May 6, 1969, 241 cfs | 0.1 | 0.153 | 0.133 |
 | Conococheague Creek | September 30, 1969, 91 cfs | 0.0 | 0.283 | 0.283 |
-| Conococheague Creek | April 30, 1970, 1040 cfs | 0.1 | 0.148 | 0.177 |
+| Conococheague Creek | April 30, 1970, 1040 cfs | 0.1 | 0.148 | 0.169 |
 | Antietam Creek | May 27, 1969, 41 cfs | 0.0 | 0.342 | 0.342 |
-| Antietam Creek | March 24, 1970, 180 cfs | 0.1 | 0.085 | 0.218 |
-| Antietam Creek | August 18, 1970, 85 cfs | 0.1 | 0.210 | 0.162 |
+| Antietam Creek | March 24, 1970, 180 cfs | 0.1 | 0.085 | 0.214 |
+| Antietam Creek | August 18, 1970, 85 cfs | 0.1 | 0.210 | 0.171 |
 
 Without storage, the predicted cloud against the measured, at every later site:
 

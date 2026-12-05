@@ -78,16 +78,20 @@ pub fn step_shear(
 /// taken in at the rate `DEAD_ZONE_EXCHANGE`, a stored one let out at that rate
 /// over β, so in the long run a share β/(1 + β) is stored and a cloud is
 /// delayed by β (van Mazijk 1996, ref:vanmazijk1996, section 4.4). One uniform
-/// draw. A parcel let out takes a new place across the channel (the caller's
-/// next draw).
+/// draw from the exact two-state end-of-step distribution, including possible
+/// returns within the step. A parcel let out takes a new place across the
+/// channel (the caller's next draw). This gives exact state probabilities for
+/// constant rates, not the within-step time spent moving or stored.
 #[must_use]
 pub fn dead_zone_switch(stored: bool, beta: f64, dt: f64, rng: &mut Rng) -> bool {
-    let rate = if stored {
-        DEAD_ZONE_EXCHANGE / beta
+    let equilibrium_stored = beta / (1.0 + beta);
+    let relaxed = -(-DEAD_ZONE_EXCHANGE * (1.0 + 1.0 / beta) * dt).exp_m1();
+    let switch_probability = if stored {
+        (1.0 - equilibrium_stored) * relaxed
     } else {
-        DEAD_ZONE_EXCHANGE
+        equilibrium_stored * relaxed
     };
-    if rng.uniform() < 1.0 - (-rate * dt).exp() {
+    if rng.uniform() < switch_probability {
         !stored
     } else {
         stored
@@ -373,6 +377,36 @@ mod tests {
             (stored - share).abs() < 0.02,
             "stored share {stored} against {share}"
         );
+    }
+
+    #[test]
+    fn dead_zone_end_states_follow_the_two_state_mass_balance() {
+        // Solving dS/dt = a(1-S) - aS/beta gives
+        // S(t) = beta/(1+beta) + (S(0)-beta/(1+beta))*exp(-a(1+1/beta)t).
+        // This includes exits followed by re-entry within a long step.
+        let (n, beta, total) = (40_000, 0.25, 100_000.0);
+        let equilibrium = beta / (1.0 + beta);
+        for initial in [false, true] {
+            let initial_share = if initial { 1.0 } else { 0.0 };
+            let expected = equilibrium
+                + (initial_share - equilibrium)
+                    * (-DEAD_ZONE_EXCHANGE * (1.0 + 1.0 / beta) * total).exp();
+            for steps in [1, 4, 20] {
+                let mut rng = Rng::new(12_705);
+                let mut stored = vec![initial; n];
+                let dt = total / f64::from(steps);
+                for _ in 0..steps {
+                    for parcel in &mut stored {
+                        *parcel = dead_zone_switch(*parcel, beta, dt, &mut rng);
+                    }
+                }
+                let share = stored.iter().filter(|&&p| p).count() as f64 / n as f64;
+                assert!(
+                    (share - expected).abs() < 0.008,
+                    "initial {initial}, {steps} steps: stored {share}, mass balance {expected}"
+                );
+            }
+        }
     }
 
     #[test]

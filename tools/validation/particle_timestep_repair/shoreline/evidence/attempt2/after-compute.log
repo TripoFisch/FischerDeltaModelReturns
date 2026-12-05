@@ -1,0 +1,12 @@
+   Compiling fdmr-compute v1.2.0 (/srv/fdmr-compute/research/particle-timestep-20261205j/shoreline-tests/source/crates/fdmr-compute)
+error[E0599]: no method named `centroid` found for struct `mesh::MeshTracer` in the current scope
+    --> crates/fdmr-compute/src/mesh/mod.rs:2316:24
+     |
+ 208 | pub struct MeshTracer {
+     | --------------------- method `centroid` not found for this struct
+...
+2316 |             .map(|i| t.centroid(i).0 > 500.0)
+     |                        ^^^^^^^^ method not found in `mesh::MeshTracer`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `fdmr-compute` (lib test) due to 1 previous error

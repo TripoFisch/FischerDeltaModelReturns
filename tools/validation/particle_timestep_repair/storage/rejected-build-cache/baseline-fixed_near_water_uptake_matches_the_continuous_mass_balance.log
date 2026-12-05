@@ -1,0 +1,9 @@
+   Compiling fdmr-math v1.2.0 (/srv/fdmr-compute/research/particle-timestep-20261205j/storage-tests/baseline/crates/fdmr-math)
+error[E0689]: can't call method `exp` on ambiguous numeric type `{float}`
+   --> crates/fdmr-math/src/tidal_storage.rs:181:50
+    |
+181 |         let expected = 1.0 - (-q * total / near).exp();
+    |                                                  ^^^
+
+For more information about this error, try `rustc --explain E0689`.
+error: could not compile `fdmr-math` (lib test) due to 1 previous error
