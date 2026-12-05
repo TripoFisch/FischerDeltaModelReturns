@@ -1673,6 +1673,7 @@ Used in:
 
 - `python/fdmr_plugins/registry.py:318`: "Cubic spline interpolation (de Boor 1978, ref:deboor1978); checked against the model's own hourly level "
 - `python/fdmr_plugins/roms/fields.py:33`: ref:deboor1978, ch. IV), which follows a 12.4-hour tide sampled every 3
+- `tools/validation/python_pipeline_audit/baseline/roms/fields.py:33`: ref:deboor1978, ch. IV), which follows a 12.4-hour tide sampled every 3
 
 ## debrauwere2011
 
@@ -4473,6 +4474,9 @@ Used in:
 - `python/fdmr_plugins/roms/fields.py:53`: What places the model's s-levels in depth (ROMS's names, ref:roms_set_depth):
 - `python/fdmr_plugins/roms/fields.py:180`: names, ref:roms_set_depth); and the names kept with their levels."""
 - `python/fdmr_plugins/roms/grid.py:15`: own code computes it, ref:roms_set_depth):
+- `tools/validation/python_pipeline_audit/baseline/roms/fields.py:53`: What places the model's s-levels in depth (ROMS's names, ref:roms_set_depth):
+- `tools/validation/python_pipeline_audit/baseline/roms/fields.py:178`: names, ref:roms_set_depth); and the names kept with their levels."""
+- `tools/validation/python_pipeline_audit/baseline/roms/grid.py:15`: own code computes it, ref:roms_set_depth):
 
 ## roos_floods
 
@@ -4692,6 +4696,7 @@ Used in:
 
 - `python/fdmr_plugins/registry.py:305`: "s-coordinates (Shchepetkin and McWilliams 2005, ref:shchepetkin2005; ROMS's set_depth, ref:roms_set_depth)",
 - `python/fdmr_plugins/roms/grid.py:3`: ROMS (Shchepetkin and McWilliams 2005, ref:shchepetkin2005) works on an
+- `tools/validation/python_pipeline_audit/baseline/roms/grid.py:3`: ROMS (Shchepetkin and McWilliams 2005, ref:shchepetkin2005) works on an
 
 ## shepard1968
 

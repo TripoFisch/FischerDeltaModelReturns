@@ -2097,6 +2097,8 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_adapters/usgs3dep.py:33](../python/fdmr_adapters/usgs3dep.py#L33) | `TILE` | `1000` | cells a side asked for at once: an image of 4481 x 3000 failed (HTTP 500, 30 Nov 2026), and so did some of 1500 x 1500 |
 | [python/fdmr_adapters/usgs3dep.py:34](../python/fdmr_adapters/usgs3dep.py#L34) | `NO_DATA` | `-9999.0` |  |
 | [crates/fdmr-compute/src/lib.rs:32](../crates/fdmr-compute/src/lib.rs#L32) | `MAX_DT` | `60.0` | Largest time step the engine takes, s. |
+| [crates/fdmr-compute/src/mesh/adaptive.rs:6](../crates/fdmr-compute/src/mesh/adaptive.rs#L6) | `MAX_LEVEL` | `12` |  |
+| [crates/fdmr-compute/src/mesh/adaptive.rs:7](../crates/fdmr-compute/src/mesh/adaptive.rs#L7) | `MAX_TRIALS` | `4096` |  |
 | [crates/fdmr-compute/src/mesh/mod.rs:45](../crates/fdmr-compute/src/mesh/mod.rs#L45) | `MIN_DEPTH` | `0.1` | Water shallower than this, m, does not move parcels (dry or drying). |
 | [crates/fdmr-compute/src/network/pools.rs:98](../crates/fdmr-compute/src/network/pools.rs#L98) | `M_PER_DEG` | `111_195.0` | Metres per degree of latitude (mean Earth radius 6371 km). |
 | [crates/fdmr-compute/src/region.rs:66](../crates/fdmr-compute/src/region.rs#L66) | `EXCHANGE_S` | `300.0` | Reaches pass parcels to each other this often, s of model time. A parcel handed back waits at most this long at the join. |
