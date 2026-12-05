@@ -498,6 +498,74 @@ def bay_flows(p: dict, m: mesh.Mesh, seg: np.ndarray, bay_hours: dict[int, dict]
     return ts, q
 
 
+def bay_edge_flows(p: dict, m: mesh.Mesh, bay_hours: dict[int, dict]) -> tuple[np.ndarray, np.ndarray]:
+    """Bay discharge out of each exactly shared edge, in receiver-edge order.
+
+    No nearest-edge assignment or aggregation is allowed: opposing local
+    transfers must not cancel merely because a larger segment balances.
+    Boundary orientation is the Bay's outward normal, independent of either
+    edge list's winding. Both sides retain their own levels and wet sections;
+    it is discharge, not necessarily equal speed, that must be continuous.
+    """
+    from fdmr_plugins import meshjoin
+    from fdmr_plugins.fvcom.flux import edge_flux, edge_normals
+
+    bay = Plane(p["x"], p["y"], p["triangles"], p["depth_m"])
+    donor = np.asarray(p["join"], dtype=int).reshape(-1, 2)
+    receiver = np.asarray(m.join, dtype=int).reshape(-1, 2)
+
+    def places(x, y, edges):
+        keys = [tuple(sorted(((float(x[a]), float(y[a])), (float(x[b]), float(y[b]))))) for a, b in edges]
+        if len(set(keys)) != len(keys):
+            raise ValueError("Bay/coast discharge join has duplicate edges")
+        return keys
+
+    source_keys = places(bay.x, bay.y, donor)
+    target_keys = places(m.x, m.y, receiver)
+    if not source_keys or set(source_keys) != set(target_keys):
+        raise ValueError("Bay/coast discharge requires exactly reciprocal shared edges")
+    meshjoin.validate_join(bay.x, bay.y, bay.tri, donor, m.x, m.y, m.tri)
+    meshjoin.validate_join(m.x, m.y, m.tri, receiver, bay.x, bay.y, bay.tri)
+    at = {key: i for i, key in enumerate(source_keys)}
+    source_order = [at[key] for key in target_keys]
+    en = edge_normals(bay, donor.tolist())
+    ts = np.array(sorted(bay_hours))
+    if not len(ts):
+        raise ValueError("Bay/coast discharge requires donor water fields")
+    q = []
+    for t in ts:
+        h = bay_hours[int(t)]
+        if any(k not in h or np.asarray(h[k]).shape != bay.x.shape or not np.isfinite(h[k]).all()
+               for k in ("u", "v", "level")):
+            raise ValueError(f"Bay/coast donor water fields are incomplete at {t}")
+        q.append(edge_flux(bay, en, h["u"], h["v"], h["level"])[source_order])
+    return ts, np.asarray(q)
+
+
+def match_bay_crossings(p: dict, m: mesh.Mesh, data: dict, bay_hours: dict, ts: np.ndarray) -> dict:
+    """Conservative coastal candidate: resolve every shared-edge transfer.
+
+    Uses the existing wet-depth potential solve and boundary-normal recovery,
+    including zero added shore flux and its balanced open-sea reaction. Its
+    barotropic correction is also added unchanged to every current view.
+    Tangential continuity and source level/datum reconciliation are not imposed.
+    """
+    from fdmr_plugins.fvcom.correct import match_crossings
+
+    td, q = bay_edge_flows(p, m, bay_hours)
+    ts = np.asarray(ts)
+    if not len(ts) or np.any(ts < td[0]) or np.any(ts > td[-1]):
+        raise ValueError("Bay/coast correction times exceed shared donor support")
+    e = np.asarray(m.join, dtype=int)
+    centres = np.c_[np.asarray(m.x)[e].mean(axis=1), np.asarray(m.y)[e].mean(axis=1)]
+    result = match_crossings(Plane(m.x, m.y, m.tri, m.depth), e.tolist(), m.open.tolist(), centres,
+                             data, ts, td, q, seg=np.arange(len(e)))
+    result["method"] = "shared-edge-discharge-v1"
+    result["donor_times"] = td
+    result["donor_edge_discharge"] = q
+    return result
+
+
 def join_nodes(p: dict, m: mesh.Mesh) -> tuple[np.ndarray, np.ndarray]:
     """This reach's join nodes and the bay's same nodes (matched by place)."""
     mine = np.unique(m.join)
