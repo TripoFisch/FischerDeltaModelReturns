@@ -26,9 +26,30 @@ live inputs and publisher are not a distributed execution interface.
 
 ## Proxmox container and storage
 
+**Temporary operating allocation, December 4, 2026:** the owner authorized up
+to 80% of this host's CPU capacity until further notice and stated no other work
+would be submitted. CT 100 now exposes 32 logical CPUs with `cpulimit: 25.6`
+and `memory: 65536` (64 GiB); its 2 GiB swap allowance and disks are unchanged.
+This is a CPU-time ceiling, not 25.6 dedicated physical cores. The host has
+16 physical cores / 32 threads and about 124 GiB usable RAM. Other containers
+have not been resized. Restore the shared-host budget when the owner changes
+this temporary authorization.
+
+For the frozen Martinez/Emmaton research batch, keep each numerical variant
+at one CPU, 8 GiB and one BLAS thread. Independent Emmaton refinements may run
+in parallel after the exact baseline and analytic gates pass (three variants,
+24 GiB combined ceilings). Keep GEFS collection active and restore the normal
+research worker after all children finish or stop. This supersedes the earlier
+serialized research restriction for this batch; it does not automatically
+increase queue-worker slots or change numerical controls. Record measured
+runtime and memory before expanding subsequent batches. For `Type=oneshot`,
+use `TimeoutStartSec` as the execution timeout; `RuntimeMaxSec` does not bound
+that start operation. This allocation change does not deploy a model release.
+
 On the shared A9 Mega with 128 **GB** RAM, use an unprivileged Debian 13 LXC
 system container dedicated to Bay–Delta compute. The Bay model receives the
-following initial limits; the remaining host resources serve other workloads:
+following original shared-host limits, retained here as the commissioning
+baseline; the dated allocation above is the current authorized exception:
 
 | Resource | Initial allocation |
 |---|---|

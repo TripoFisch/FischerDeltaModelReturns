@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "classification": "Numerical-resolution and observation-operator diagnostics on four reused known-forcing windows; no as-issued forecast claim",
+  "initial_time": "2026-08-04T08:00:00Z",
+  "initial_ec": 0.0,
+  "end": "2026-12-01T08:00:00Z",
+  "branches": {
+    "baseline": {"cell_m": 200.0, "courant": 0.9},
+    "time_half": {"cell_m": 200.0, "courant": 0.45},
+    "time_quarter": {"cell_m": 200.0, "courant": 0.225},
+    "space_half": {"cell_m": 100.0, "courant": 0.9}
+  },
+  "scheme": "tvd-van-leer",
+  "land": "prescribed",
+  "events": [
+    {"name":"oct03", "origin":"2026-10-03T08:00:00Z", "end":"2026-10-17T08:00:00Z"},
+    {"name":"reserved_oct18", "origin":"2026-10-18T08:00:00Z", "end":"2026-11-01T08:00:00Z"},
+    {"name":"nov02", "origin":"2026-11-02T08:00:00Z", "end":"2026-11-16T08:00:00Z"},
+    {"name":"storm_nov17", "origin":"2026-11-17T08:00:00Z", "end":"2026-12-01T08:00:00Z"}
+  ],
+  "stations": ["Old R at Bacon Island", "Middle R at Middle River", "San Joaquin R at Prisoners Point", "Sacramento R at Port Chicago", "Sacramento R at Collinsville", "Sacramento R at Emmaton", "San Joaquin R at Antioch", "San Joaquin R at Jersey Point"],
+  "analytic": {
+    "reversal": {"length_m":40000.0, "area_m2":500.0, "gaussian_center_m":20000.0, "gaussian_sigma_m":800.0, "velocity_amplitude_m3s_per_m2":0.6, "period_s":44712.0, "outer_step_max_s":300.0, "cases":[{"channels":1,"lambda_m":0.0},{"channels":10,"lambda_m":0.0},{"channels":1,"lambda_m":100.0}]},
+    "uniform": {"concentration":7.0, "same_reversing_water":true},
+    "linear_junction": {"channels":2,"length_each_m":2000.0,"area_m2":100.0,"velocity_mps_cases":[-0.5,0.5],"initial_intercept":10.0,"slope_per_m":0.001,"duration_s":300.0,"lambda_m":0.0},
+    "meaning": "Smooth Gaussian initialized as exact cell averages; exact integrated sinusoidal water flux with knots at reversals and no mean drift. The analytic variance uses 2*lambda*integral(abs(u)dt). Uniform concentration and interior linear-profile junction sampling isolate conservation and output-time semantics. Compare every declared branch; no analytic coefficient inferred from field observations."
+  },
+  "endpoint_diagnostic": "Save normal Transport.at values and adjacent channel-end cell values at existing endpoint targets only. Interior targets retain their ordinary interpolation. These are different spatial/output operators, not interchangeable truths. Raw QUAL channel output samples a parcel; our current channel endpoint samples a mixed junction. Record actual substeps and their duration; a node value computed from old cells can also include TVD time-centering. Do not label it simply one-substep delayed, shift observations, alter solver state or choose a coefficient from a target score.",
+  "invariants": "Identical original HYDRO records, per-channel lambda, external concentration series, zero initial concentration and continuous full history. Only cell length or Courant substep limit changes. No own hydraulics, assimilation, source filtering, land-law change or new geometry. Baseline samples must match previous prescribed archive trace exactly at every available reference sample before any scores are interpreted.",
+  "gates": {"negative_tolerance":1e-8, "normalized_interval_inventory_error":1e-8, "normalized_chunk_inventory_error":1e-6, "substep_ceiling_must_not_be_reached":400, "minimum_daily_common_samples":48},
+  "scoring": "Every branch and raw QUAL use the same finite nonnegative observation support at all eight stations, same 15-minute clocks and all four reused windows. Model missingness/negativity is fatal rather than censoring. Save masks, all station/day/regime gains and harms, raw and centered RMSE, bias, daily MAE, fixed harmonic amplitude/phase diagnostic and model-versus-QUAL differences. Report node and channel-end-cell panels separately; no across-panel support differences are allowed here. Refinement convergence is not automatically closer to reality or QUAL.",
+  "decision": "Retain numerical gains and harms. No production change from this diagnostic. If resolution matters, quantify error/cost before proposing a default; if endpoint semantics matter, require an explicit observation-operator design and independent test. Shared QUAL phase/amplitude error remains a separate physical/forcing/representation problem.",
+  "resources": {"cpu":1,"memory_gib":8,"maximum_batch_minutes":45,"serialized_after_martinez":true,"estimated_prior_baseline_cpu_seconds":142.7044},
+  "limitations": "Old depth-averaged geometry, finite cells versus moving parcels, known forcing, revised observations and reused events. EC-volume is a transported conductivity proxy, not kilograms of salt. Two resolution levels do not establish asymptotic spatial convergence; time refinement does not recover unresolved sub-300-second forcing."
+}

@@ -1,0 +1,35 @@
+{
+  "signature": "3e26693bb1dd1d7b8b4d6928fc65692290a10940153c8fb193c7abd103121388",
+  "station_branch_panels": 544,
+  "accepted_daily_branch_rows": 7582,
+  "numeric_checks": 27428,
+  "discrepancies": 0,
+  "aggregate_region_branch_panels": 204,
+  "budget_rows": 20,
+  "water_integral_precision": {
+    "note": "Executed water-only integral accumulates float32 Q; independently summing saved Q in float64 reveals the rounding below. Accepted within explicit 5*float32 epsilon relative tolerance; no model or score changes. All other equal checks use rtol=1e-11, atol=1e-8.",
+    "events": {
+      "oct03": {
+        "saved_Q_float64_integral_m3": 5573090452.661133,
+        "reported_float32_integral_m3": 5573090304.0,
+        "relative_rounding": 2.6674810695296502e-08
+      },
+      "reserved_oct18": {
+        "saved_Q_float64_integral_m3": 5534683613.529968,
+        "reported_float32_integral_m3": 5534683136.0,
+        "relative_rounding": 8.627954217552007e-08
+      },
+      "nov02": {
+        "saved_Q_float64_integral_m3": 5461095025.494146,
+        "reported_float32_integral_m3": 5461095424.0,
+        "relative_rounding": 7.297178529078889e-08
+      },
+      "storm_nov17": {
+        "saved_Q_float64_integral_m3": 5677623826.361275,
+        "reported_float32_integral_m3": 5677623808.0,
+        "relative_rounding": 3.2339716897034752e-09
+      }
+    }
+  },
+  "scope": "Independent NumPy recomputation of shared masks, sample counts, quarter-hour MAE/RMSE/bias/centered RMSE, daily means/MAE, overall/regional daily metrics and relative MAE, all contrast harm counts, saved Martinez incoming EC-volume integrals and raw inventory residuals; no research metric imports."
+}

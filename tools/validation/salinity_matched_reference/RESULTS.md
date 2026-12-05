@@ -1,5 +1,16 @@
 # Matched raw QUAL, primary conductivity and Emmaton representation
 
+**December 4 follow-up qualification:** the subsequent primary-source audit
+found different endpoint observation operators. QUAL's downstream channel
+output returns its final channel parcel; our `Transport.at(channel, length)`
+returns the mixed junction value. The scores below remain valid comparisons
+of the published output paths, but matching channel/distance and timestamps
+does not isolate numerical transport error. Do not assign the full extra
+Emmaton amplitude error to advection or dispersion. The separately frozen
+[Emmaton experiment](../emmaton_transport/README.md) tests resolution and
+endpoint sampling without moving observations or changing model state.
+This qualification changes no score, raw evidence or original experiment.
+
 Our transport is close to this recovered DSM2 QUAL run, but it has not surpassed
 it broadly. Raw QUAL has lower aggregate daily-mean error in the first three
 cases. Our own-water path has a small absolute-error advantage in the storm,
@@ -123,12 +134,14 @@ with our transport in these cases. Source processing, boundary representation,
 common geometry and initialization remain relevant; this is not a unique causal
 partition.
 
-At Emmaton, raw QUAL is also too strongly oscillatory and early, but our
-transport amplifies the defect further. Its M2-like amplitude ratio is
+At Emmaton, raw QUAL is also too strongly oscillatory and early, while our
+published output has a larger discrepancy. Raw QUAL's M2-like amplitude ratio is
 1.82–2.28 versus 2.27–2.86 on our own-water path; raw QUAL is 1.50–2.17 hours early
 versus 1.58–2.31 hours early on our path. Raw QUAL's centered RMSE is lower in
 all four cases: 762/919/1,021/629 versus 887/1,087/1,218/723 uS/cm. Thus there is
-both a shared problem and an implementation-specific transport discrepancy.
+both a shared problem and an additional output-path discrepancy. The later
+endpoint audit shows that transport and sampling effects must be separated
+before attributing this additional error to numerical transport.
 The 14-day harmonic fit is descriptive, not an independently measured travel
 time or a resolved constituent analysis. No series was shifted to improve skill.
 

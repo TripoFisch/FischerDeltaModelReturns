@@ -2422,7 +2422,7 @@ Used in:
 
 - `python/fdmr_plugins/measures.py:30`: standard for its forecast systems, CF; Hess et al. 2003, ref:hess2003);
 - `python/fdmr_plugins/measures.py:149`: """The share of pairs whose error is within +-tolerance (ref:hess2003)."""
-- `tools/validation/benchmarks.toml:137`: source = "ref:hess2003, sections 2.7, 3.2 and 5"
+- `tools/validation/benchmarks.toml:137`: source = "ref:hess2003, sections 2.7, 3.2 and 5.1, and Table A.7"
 - `tools/validation_doc.py:49`: ("CF", "central frequency, the share of errors within ±X (NOAA's criterion: at least 90%)", "ref:hess2003"),
 
 ## heublein2017
