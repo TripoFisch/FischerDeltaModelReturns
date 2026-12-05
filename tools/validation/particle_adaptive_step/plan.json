@@ -1,0 +1,27 @@
+{
+  "declared_utc": "2026-12-05T19:46:33Z",
+  "baseline_commit": "c5dd86a",
+  "purpose": "Test whether local deterministic advection refinement improves the previously exposed Richmond restart paths while preserving the outer stochastic clocks. Development numerical research, not forecast validation.",
+  "production_default": "Legacy. No MAX_DT, current field, geometry, coefficient, diffusion or storage clock change.",
+  "variants": [
+    {"name": "adaptive_1cm", "outer_step_s": 60, "local_budget_m_per_60s": 0.01},
+    {"name": "adaptive_1mm", "outer_step_s": 60, "local_budget_m_per_60s": 0.001}
+  ],
+  "controller": "Midpoint step doubling: compare a full deterministic step with two half steps; estimate local error by endpoint difference/3 and accept the two-half path. Allocate the declared displacement budget proportionally to interval duration. Split at published field time knots; internal triangle changes are sampled through the existing walker. Limit refinements to 12 levels and 4096 trial attempts per outer step. Exhaustion is an explicit unresolved fallback, never a convergence success.",
+  "scope": "Opt-in forward mean-view nonfloating dye only. Deterministic trial paths and their net chord must remain wet and inside physical boundaries. Physical shore/sea/handoff events and unsupported depth/field states retain the legacy outer step, with explicit counters. Floating/view/backtrace/display paths remain legacy and are not claimed improved.",
+  "stochastic_contract": "Adaptive trials consume no RNG. The existing original-position diffusivity/depth drift and one random increment are combined with the new deterministic displacement in the existing final walk. Storage, weathering and visit updates remain on the original outer clock. Changed positions can change later state-dependent random branches; globally coupled stochastic paths are not promised.",
+  "manufactured_cases": ["constant flow", "linear spatial strain", "solid-body rotation with large coordinate translation", "continuous spatial-gradient kink across internal triangles", "piecewise-linear forcing across a time knot", "quadratic compensated transport bubble", "shore/dry/handoff fallback", "RNG and outer storage-clock parity", "late birth inside an outer step uses end minus parcel step as advection start"],
+  "restart_cases": {"count": 15, "hours": [48, 72, 120], "duration_h": 6, "arms": ["fresh legacy60", "fresh legacy15 exact prior continuation", "fresh legacy3.75 numerical reference", "adaptive_1cm outer60", "adaptive_1mm outer60"], "secondary_reference": "The previously archived legacy7.5 paths; neither reference is truth.", "initial_state": "Prior exact native IEEE754 coordinate bit strings. One unit-mass parcel; no diffusion or storage. Identical forcing, seed and 300-second Region exchange."},
+  "pooled_error_definition_before_restart_outcomes": "Root mean square of the three six-hour Euclidean endpoint errors. The preregistered tighter (1 mm) candidate must satisfy admission against each reference independently; both candidates are reported regardless.",
+  "gates": [
+    "Default-off source and fresh legacy15 restarts retain the exact original continuation; every native initial state matches its declared bits/time.",
+    "Manufactured comparisons use exact analytical solutions or exact piecewise integrals, with all directions of error retained. RNG and outer-clock parity tests must pass.",
+    "All native builds have fresh isolated targets, compiled source identities and manifest hashes. All fifteen restart cases and ninety hourly mass ledgers must complete.",
+    "No adaptive exhaustion is accepted as evidence of convergence. Preserve every unsupported-event fallback count and its exposure denominator.",
+    "Admission to a larger dispersed-cloud experiment requires all previous gates, at least twofold reduction in pooled six-hour endpoint error against BOTH the 3.75-second and 7.5-second references compared with legacy60, and no individual window worsening by more than 25 percent. This is not a production-promotion rule.",
+    "Declare any larger replay design before its outcomes. Never select a tolerance by flushing speed. Do not tune the two declared tolerances after seeing results."
+  ],
+  "resources": {"cpu_equivalents_max": 3, "memory_GiB_max": 6, "swap_GiB": 0, "slice": "fdmr-research-hour.slice", "cargo_jobs_per_build": 1, "numerical_threads": 1},
+  "publication": "Retain raw runs, exact sources/specifications, rejected attempts and arithmetic reproduction. Each public asset must be below 8,000,000 bytes.",
+  "limitations": ["An endpoint error estimator is not a bound on the full trajectory error.", "Three reused development windows cannot establish forecast skill or environmental uncertainty.", "Physical shoreline, wet/dry and handoff event timing is explicitly unsupported in this first candidate; fallback must remain visible.", "A new deterministic displacement can change later diffusion/storage trajectories despite preserving per-step RNG cadence.", "Full code audit and code/public method reconciliation are required after science and before any deployment."]
+}

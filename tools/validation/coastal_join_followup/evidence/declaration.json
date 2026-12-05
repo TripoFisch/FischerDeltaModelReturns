@@ -1,0 +1,85 @@
+{
+  "plan": {
+    "id": "coastal-join-followup-local-compatibility",
+    "declared_utc": "2026-12-05T19:43:34Z",
+    "status": "frozen before new diagnostic outcomes",
+    "source_main": "c5dd86a",
+    "scope": "Feasibility diagnosis, not a new field candidate. Prior E3/E4 failures and radar results are known. Retained dates are development support, not a holdout.",
+    "input": {
+      "relative_path": "results/fields-h2/series.npz",
+      "sha256": "300054746441f531f7da0dd9a91b52942b61a6e86055198c83be02df9004b86c"
+    },
+    "support": {
+      "hours": [
+        0,
+        72,
+        168,
+        336
+      ],
+      "intervals": [
+        0,
+        72,
+        168,
+        335
+      ],
+      "fractions": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "triangles": "Every original coastal triangle incident to at least two constrained join/land edges, selected from topology before field outcomes."
+    },
+    "question": "Do fixed one-sided Bay normal-transport moments force unacceptable velocity gradients in the existing P2 representation, or can its chosen energy objective be responsible?",
+    "constraints": [
+      "Linear nodal transport increment q has zero divergence in each investigated triangle.",
+      "Each incident seam edge retains exact original zeroth and centered first transport moments; land edges retain pointwise zero added normal transport.",
+      "No endpoint geometry, bathymetry, water level, forcing, moment, speed, gradient or tangent tolerance is altered."
+    ],
+    "method": "Construct an independently derived linear constraint system for six nodal transport components. For nullity zero or one, minimize the largest squared Frobenius norm of velocity gradients at the three triangle vertices. Each is a convex scalar quadratic in the remaining degree of freedom. Evaluate all individual stationary points and all pairwise quadratic intersections. Verify the minimizer has zero in its active subgradient convex hull. This is a necessary local lower bound on the continuous gradient maximum and relaxes all neighboring-cell constraints; passing it cannot establish a feasible global field.",
+    "manufactured_tests": [
+      "Known divergence-free affine transport satisfies moment constraints and reconstruction.",
+      "Closed-form minimax quadratic intersections and stationary-point optimum.",
+      "Constant-depth rotation forces an exact nonzero gradient lower bound.",
+      "Sloping-depth constant velocity tangent to the depth gradient is compatible with zero added gradient.",
+      "Incompatible nonzero-divergence boundary data are rejected."
+    ],
+    "diagnostics": [
+      "Complete 66-edge Bay/coast bed, level, depth and velocity mismatch ledger at all 16 retained times.",
+      "Local constrained rank/nullity, conditioning, exact moment/divergence residuals, gradient lower bound and active-subgradient certificate.",
+      "Retained E4 gradients and analytic speed/gradient extrema at the local minimizer for context only; independently selected per-cell minima are not a globally assembled field."
+    ],
+    "gates": {
+      "flux_m3_s": 0.01,
+      "gradient_over_same_time_control_max": 2.0,
+      "speed_over_same_time_control_max": 2.0,
+      "interior_tangent_jump_over_control_max_speed": 1.0,
+      "promotion": "Forbidden for this local diagnostic. Any future candidate needs unchanged complete physical gates, native parity, exact-mask raw/control/simple-baseline current comparison and only then dye tests."
+    },
+    "resources": {
+      "cpu": 2,
+      "memory_gib": 6,
+      "swap_bytes": 0,
+      "slice": "research-hour.slice",
+      "numerical_threads": 1,
+      "maximum_seconds": 300
+    },
+    "publication": {
+      "artifact_max_bytes": 8000000,
+      "retain_all_failures": true,
+      "no_production_changes": true
+    }
+  },
+  "plan_sha256": "a196a601a23600e0fb4e980a2a17f865bf78b0237842d71202b7be1189871732",
+  "sources": {
+    "local_bound.py": "bf5bd38136cf70942c596f1d06c6c65ae8f08b46bebf7be1b4db9b781e7bf189",
+    "operational-amendment.json": "aaf04450ecccf9d5fd1ad83146b0dab0570506d335462b8b38562366201361ec",
+    "plan.json": "a196a601a23600e0fb4e980a2a17f865bf78b0237842d71202b7be1189871732",
+    "probe.py": "27806f34c6950db2989c9ef2725a9c3203731c02a853cc244e2ffc42dac42a10",
+    "test_local_bound.py": "9c69426072eeeb6aaaaac1acc4acc88ca962b7e7d0d055c970fb35eef9f03d19"
+  },
+  "retained_E4": {
+    "solutions.npz": "3d21e1e9cb09ea371167db81356fe8121ba1e48abca745565c4aa0977589be13",
+    "results.json": "8e277faca9a2a1971948f405d72b9c76cdf3fa654b0c640ac3185400063f64f8"
+  },
+  "execution_note": "Use actual configured fdmr-research-hour.slice; plan shorthand research-hour.slice was not the host slice name. No physical/test change."
+}

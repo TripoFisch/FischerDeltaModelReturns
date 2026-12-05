@@ -39,17 +39,53 @@
     "The source archive SHA256 is 0530e618f0341e2043d52f44b78c99f75e8791e3e817447ca37eaa1e68ddee50. The bounded evidence archive contains the exact plan/source, equation tests, complete receipt and saved four-hour solutions, plus the preceding divergence diagnostic; full forcing provenance remains in the E1 experiment."
   ],
   "evidence": [
-    {"label": "Complete results, equations, failures and decision", "path": "tools/validation/coastal_currents_e2/RESULTS.md"},
-    {"label": "Frozen four-hour development plan", "path": "tools/validation/coastal_currents_e2/plan.json"},
-    {"label": "Executed feasibility implementation", "path": "tools/validation/coastal_currents_e2/feasibility.py"},
-    {"label": "Frozen exact-product mathematical regression tests", "path": "tools/validation/coastal_currents_e2/evidence/test_coastal_e2_feasibility.py"},
-    {"label": "Complete bounded development evidence", "path": "tools/validation/coastal_currents_e2/evidence/development-evidence.tar.gz"},
-    {"label": "Evidence file and archive hashes", "path": "tools/validation/coastal_currents_e2/evidence/manifest.json"},
-    {"label": "Independent equation and all-gates review", "path": "tools/validation/coastal_currents_e2/evidence/independent-review.json"},
-    {"label": "Related E1 current and dye experiment", "path": "tools/validation/coastal_currents/RESULTS.md"}
+    {
+      "label": "Complete results, equations, failures and decision",
+      "path": "tools/validation/coastal_currents_e2/RESULTS.md"
+    },
+    {
+      "label": "Frozen four-hour development plan",
+      "path": "tools/validation/coastal_currents_e2/plan.json"
+    },
+    {
+      "label": "Executed feasibility implementation",
+      "path": "tools/validation/coastal_currents_e2/feasibility.py"
+    },
+    {
+      "label": "Frozen exact-product mathematical regression tests",
+      "path": "tools/validation/coastal_currents_e2/evidence/test_coastal_e2_feasibility.py"
+    },
+    {
+      "label": "Complete bounded development evidence",
+      "path": "tools/validation/coastal_currents_e2/evidence/development-evidence.tar.gz"
+    },
+    {
+      "label": "Evidence file and archive hashes",
+      "path": "tools/validation/coastal_currents_e2/evidence/manifest.json"
+    },
+    {
+      "label": "Independent equation and all-gates review",
+      "path": "tools/validation/coastal_currents_e2/evidence/independent-review.json"
+    },
+    {
+      "label": "Related E1 current and dye experiment",
+      "path": "tools/validation/coastal_currents/RESULTS.md"
+    }
   ],
   "history": [
-    {"date": "2026-12-04", "note": "Fixed a separate four-hour development plan after E1 outcomes exposed a local continuity regression. Executed once without settings changes; all four gradient checks failed. Recorded the rejection and complete evidence without proceeding to a full replay or promotion."},
-    {"date": "2026-12-04", "note": "Presentation correction: explicitly labeled the physical verdict Rejected and clarified Do not promote E2 so references to retaining stable production cannot imply acceptance of the candidate. No numerical result, scientific decision or historical evidence changed."}
-  ]
+    {
+      "date": "2026-12-04",
+      "note": "Fixed a separate four-hour development plan after E1 outcomes exposed a local continuity regression. Executed once without settings changes; all four gradient checks failed. Recorded the rejection and complete evidence without proceeding to a full replay or promotion."
+    },
+    {
+      "date": "2026-12-04",
+      "note": "Presentation correction: explicitly labeled the physical verdict Rejected and clarified Do not promote E2 so references to retaining stable production cannot imply acceptance of the candidate. No numerical result, scientific decision or historical evidence changed."
+    },
+    {
+      "date": "2026-12-05",
+      "note": "Reviewed explicit physics, prediction and decision badges during the publication audit. Removed automatic keyword inference, which could mistake negated gains or retention of a control for candidate success. Original measurements, result prose and evidence are unchanged."
+    }
+  ],
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "reject"
 }

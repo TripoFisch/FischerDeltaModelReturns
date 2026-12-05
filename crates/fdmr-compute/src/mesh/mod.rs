@@ -32,9 +32,11 @@ use fdmr_math::{parcel, rng::Rng};
 use crate::particles::{FlowParticles, NetFlow};
 use crate::{series::Series, MAX_DT};
 
+mod adaptive;
 mod geometry;
 mod storage;
 mod transport;
+pub use adaptive::AdvectionDiagnostics;
 use geometry::{edge, key, random_in_triangle, tri_gradient, Grid};
 pub use geometry::{MeshTopology, Side};
 pub use storage::StorageUnit;
@@ -236,6 +238,9 @@ pub struct MeshTracer {
     diffusivity: f64,
     /// K at each node, m²/s, where it varies over the mesh (`set_node_diffusivity`).
     node_k: Option<Vec<f64>>,
+    /// Research-only deterministic refinement; the production default is legacy.
+    advection_tolerance: Option<f64>,
+    advection_diagnostics: AdvectionDiagnostics,
     time: f64,
     rng: Rng,
     parcels: Vec<Parcel>,
@@ -322,6 +327,8 @@ impl MeshTracer {
             areas: Vec::new(),
             diffusivity,
             node_k: None,
+            advection_tolerance: None,
+            advection_diagnostics: AdvectionDiagnostics::default(),
             time: start_time,
             rng: Rng::new(seed),
             parcels: Vec::new(),
@@ -345,13 +352,9 @@ impl MeshTracer {
     pub fn load_day(&mut self, bytes: &[u8]) -> Result<(), FormatError> {
         let f = FieldFile::read_from(&mut &bytes[..])?;
         transport::validate(&f, &self.topo, &self.fields)?;
+        self.fields
+            .insert_checked(f, &["u", "v", "level"], self.topo.x.len())?;
         self.net.invalidate();
-        self.fields.load_day(bytes, &["u", "v", "level"])?;
-        if self.fields.elements != self.topo.x.len() {
-            return Err(FormatError::Invalid(
-                "day file does not match the mesh".into(),
-            ));
-        }
         Ok(())
     }
 
@@ -784,12 +787,9 @@ impl MeshTracer {
     /// # Errors
     /// If the file is not a node file for this mesh with the wind.
     pub fn load_wind(&mut self, bytes: &[u8]) -> Result<(), FormatError> {
-        self.wind.load_day(bytes, &["wind_u", "wind_v"])?;
-        if self.wind.elements != self.topo.x.len() {
-            return Err(FormatError::Invalid(
-                "wind file does not match the mesh".into(),
-            ));
-        }
+        self.wind
+            .load_day(bytes, &["wind_u", "wind_v"], self.topo.x.len())?;
+
         Ok(())
     }
 
@@ -1016,7 +1016,7 @@ impl MeshTracer {
     /// One step of `dt` s from `place`: midpoint flow step, the K∇H/H drift and
     /// the random step (none when `k` is 0).
     fn advance(&mut self, place: MeshPlace, dt: f64, now: &Now, k: f64, time: f64) -> MeshPlace {
-        self.advance_floating(place, dt, now, k, time, None, &mut None)
+        self.advance_floating(place, dt, now, k, time, None, &mut None, None)
     }
 
     /// `advance`, for a floating parcel moving with `windage` of the wind and
@@ -1032,6 +1032,7 @@ impl MeshTracer {
         time: f64,
         drift: Option<(&Drift, f64, bool)>,
         hit: &mut Option<ShoreHit>,
+        advection: Option<(f64, f64)>,
     ) -> MeshPlace {
         let extra = |s: &Self, t: usize, x: f64, y: f64| -> (f64, f64) {
             let Some((d, windage, waves)) = drift else {
@@ -1056,16 +1057,20 @@ impl MeshTracer {
         let (e1u, e1v) = extra(self, t, x, y);
         s1.u += e1u;
         s1.v += e1v;
-        let half = self.walk(t, x, y, s1.u * dt / 2.0, s1.v * dt / 2.0, time);
-        let (u, v) = match half {
-            MeshPlace::In(t2, x2, y2) => {
-                let s2 = self.sample(now, t2, x2, y2);
-                let (e2u, e2v) = extra(self, t2, x2, y2);
-                (s2.u + e2u, s2.v + e2v)
-            }
-            MeshPlace::Gone(_) => (s1.u, s1.v),
+        let (mut dx, mut dy) = if let Some(displacement) = advection {
+            displacement
+        } else {
+            let half = self.walk(t, x, y, s1.u * dt / 2.0, s1.v * dt / 2.0, time);
+            let (u, v) = match half {
+                MeshPlace::In(t2, x2, y2) => {
+                    let s2 = self.sample(now, t2, x2, y2);
+                    let (e2u, e2v) = extra(self, t2, x2, y2);
+                    (s2.u + e2u, s2.v + e2v)
+                }
+                MeshPlace::Gone(_) => (s1.u, s1.v),
+            };
+            (u * dt, v * dt)
         };
-        let (mut dx, mut dy) = (u * dt, v * dt);
         let (k, kx, ky) = if self.node_k.is_some() {
             self.diffusivity_at(t, x, y)
         } else {
@@ -1279,7 +1284,11 @@ impl MeshTracer {
                         self.time + dt,
                         Some((d, f64::from(p.windage), !p.weathering.leeway)),
                         &mut hit,
+                        None,
                     ),
+                    (false, _) if p.view == View::Mean && self.advection_tolerance.is_some() => {
+                        self.advance_adaptive(p.place, step, here, k, self.time + dt)
+                    }
                     _ => self.advance(p.place, step, here, k, self.time + dt),
                 };
                 // Meeting a typed shore, what floats strands there (#114).
@@ -1637,12 +1646,8 @@ impl MeshTracer {
     /// # Errors
     /// If the file is not a node file for this mesh.
     pub fn load_quality(&mut self, bytes: &[u8]) -> Result<(), FormatError> {
-        self.quality.load_day(bytes, &[])?;
-        if self.quality.elements != self.topo.x.len() {
-            return Err(FormatError::Invalid(
-                "quality file does not match the mesh".into(),
-            ));
-        }
+        self.quality.load_day(bytes, &[], self.topo.x.len())?;
+
         Ok(())
     }
 
@@ -1873,6 +1878,25 @@ mod tests {
         let mut t = MeshTracer::new(topo, 0.0, 1, k);
         t.load_day(&day(n, u, v, 25)).unwrap();
         t
+    }
+
+    #[test]
+    fn rejected_first_field_preserves_a_valid_mesh_retry() {
+        let topo = channel(5.0);
+        let n = topo.x.len();
+        let mut t = MeshTracer::new(topo, 0.0, 1, 0.0);
+        assert!(t.load_day(&day(n + 1, 0.0, 0.0, 2)).is_err());
+        assert!(t.fields.is_empty());
+        t.load_day(&day(n, 0.25, 0.0, 2)).unwrap();
+        let before = t.water_at(100.0, 50.0, 0.0);
+        assert!(t.load_day(&day(n + 1, 0.0, 0.0, 2)).is_err());
+        assert_eq!(
+            before.map(f64::to_bits),
+            t.water_at(100.0, 50.0, 0.0).map(f64::to_bits)
+        );
+        assert!(t.load_quality(&day(n + 1, 0.0, 0.0, 2)).is_err());
+        assert!(t.quality.is_empty());
+        t.load_quality(&day(n, 0.0, 0.0, 2)).unwrap();
     }
 
     #[test]

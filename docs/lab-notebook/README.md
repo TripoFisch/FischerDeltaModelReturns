@@ -26,6 +26,23 @@ path; and dated history entries with date and note. Status is running, completed
 or blocked. source_commit is optional, and must be the full actually tested
 commit, never the later documentation commit. Do not invent missing provenance.
 
+Every record also requires explicit `physics_verdict`, `prediction_verdict` and
+`decision_verdict`. Badges are never guessed from words in the prose:
+
+| Field | Accepted values |
+| --- | --- |
+| `physics_verdict` | `supported` (a checked mechanism), `limited`, `diagnostic`, `withheld`, `rejected` |
+| `prediction_verdict` | `not-evaluated`, `no-gain`, `mixed`, `regression` |
+| `decision_verdict` | `retain` (repair), `research`, `reject` (do not promote), `followup` |
+
+“Not evaluated” is different from an evaluated comparison showing no gain.
+Retaining a control does not make a rejected candidate a retained repair.
+The December 2026 migration adds a dated review note to each existing record;
+it preserves the original results and evidence. New vocabulary needs a reviewed
+schema change in `tools/lab_notebook.py`, not an unrecognized string.
+Notebook presentation sources are in `tools/notebook_assets/`; the builder owns
+record validation, escaping, evidence hashing and page assembly.
+
 Start the page before a new experiment's results are examined. Record the frozen
 plan, hypothesis, controls, selection rules, metrics, model/data versions,
 availability cutoff and hash receipts. Distinguish forecast/reconstruction/oracle,

@@ -1,5 +1,9 @@
 # How it works
 
+For the default/research split, actual particle equations and unresolved interfaces,
+read [current model status](current-model.md), reconciled on 5 December 2026.
+Diagrams describe responsibilities and data paths; they do not certify forecast skill.
+
 How the model gets its data, runs, publishes and checks itself: in block
 diagrams first, then in words. Each box names the code that does it, so every
 step can be followed to its source. The maths in each kind of water, with its
@@ -43,12 +47,12 @@ current). Read left to right:
    - the flood stages.
 
    In the Delta our own Saint-Venant solver runs beside DSM2's HYDRO, as a
-   shadow. It is compared every cycle and not published (#120). DWR's own
-   inputs now reach our solver through a driver of ours (#126), and
-   publishing its flows is one setting (the reach's `flows` in region.toml), left off: one
-   check of 24, Old River's net flow at Bacon Island, is 5.6% worse than
-   HYDRO's (#143). Publish joins every reach at its hand-offs and writes the
-   cycle.
+   shadow and a selectable model version. DSM2 remains the default. DWR's inputs
+   reach our solver through our driver; the alternative publishes its own water,
+   EC transport and represented flooded cells. Its transport is warmed on HYDRO
+   before transfer to the expanded solver grid. Publishing the alternative is not
+   evidence of superiority: inspect current matched results, not a historical
+   single-station gate. Publish joins the reaches and writes the cycle.
 4. **Published.** One folder per cycle, with `current` pointing at the
    newest. Every prediction is also kept in the prediction ledger and scored
    when its measurement arrives. Nightly, the model is rerun as of five days
@@ -91,7 +95,7 @@ flowchart TD
   h --> q1["QUAL: salinity (EC)"] --> q3["QUAL: water temperature on live weather"] --> gt["GTM: suspended sediment<br/>fdmr_plugins.dsm2.sediment"]
   gt --> cn["export canals<br/>fdmr_runner.canals"] --> cg["verify coastal source grid and window<br/>fdmr_runner.coast --grid-only"] --> by["Bay: NOAA SFBOFS, net flow made the Delta's,<br/>carried past 48 h by tides, outflow and wind, quality corrected;<br/>depth layers, surface and bed views, wind and waves;<br/>HF radar check beside it<br/>fdmr_runner.bay"]
   by --> co["coast: NOAA WCOFS cut by OPeNDAP, joined to the Bay<br/>mesh to mesh 7.5 km inside its open boundary,<br/>carried past 72 h by tides and wind<br/>fdmr_runner.coast (#113)"]
-  co --> sh["shadow: our solver beside HYDRO, 21 days<br/>gates and operating rules, tidefile, QUAL on it,<br/>compared in shadow.json; never stops the cycle<br/>fdmr_runner.shadow"]
+  co --> sh["shadow: our solver beside HYDRO, 21 days<br/>gates and operating rules, own EC transport,<br/>compared in shadow.json; never stops the cycle<br/>fdmr_runner.shadow"]
   d1 -- no --> n3{nightly?}
   n3 -- yes --> xg["exchange at the Golden Gate: parcels on the Bay's<br/>published fields, return fraction, the flood's catchment,<br/>water age; the Bay's next publish carries it<br/>fdmr_runner.exchange (#110)"] --> pu
   n3 -- no --> pu

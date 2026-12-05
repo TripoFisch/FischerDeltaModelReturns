@@ -18,6 +18,19 @@ fn shared<T>(v: T) -> Shared<T> {
     Rc::new(RefCell::new(v))
 }
 
+fn check_mesh_arity(
+    triangles: usize,
+    open: usize,
+    handoff: usize,
+    ids: usize,
+) -> Result<(), &'static str> {
+    if !triangles.is_multiple_of(3) || !open.is_multiple_of(2) || handoff != 2 * ids {
+        Err("triangles in threes, edges in twos, one id per handoff edge")
+    } else {
+        Ok(())
+    }
+}
+
 #[wasm_bindgen]
 pub struct Engine {
     core: Shared<Core>,
@@ -545,8 +558,10 @@ impl MeshEngine {
     /// counter-clockwise triangles as node triples (flat), open-sea edges and
     /// handoff edges as node pairs (flat), each handoff edge's id, and the
     /// horizontal diffusivity, m²/s.
+    ///
+    /// # Errors
+    /// If flat triangles or edges are incomplete, or handoff ids do not match.
     #[wasm_bindgen(constructor)]
-    #[must_use]
     #[allow(clippy::too_many_arguments)]
     pub fn new(
         x: &[f64],
@@ -559,7 +574,9 @@ impl MeshEngine {
         start_time: f64,
         seed: u32,
         diffusivity: f64,
-    ) -> Self {
+    ) -> Result<Self, JsError> {
+        check_mesh_arity(triangles.len(), open.len(), handoff.len(), handoff_id.len())
+            .map_err(JsError::new)?;
         let topo = MeshTopology {
             x: x.to_vec(),
             y: y.to_vec(),
@@ -584,14 +601,14 @@ impl MeshEngine {
                 .map(|(e, &id)| (e[0] as usize, e[1] as usize, id))
                 .collect(),
         };
-        Self {
+        Ok(Self {
             core: shared(MeshTracer::new(
                 topo,
                 start_time,
                 u64::from(seed),
                 diffusivity,
             )),
-        }
+        })
     }
 
     /// Let go of the day files that end at or before `t`, s, the flow's too
@@ -1546,5 +1563,19 @@ pub fn bacteria_die_off(t_c: f64, seawater_pct: f64, light_w_m2: f64, ke: f64, h
 impl Default for Region {
     fn default() -> Self {
         Self::new()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::check_mesh_arity;
+
+    #[test]
+    fn flat_mesh_inputs_reject_incomplete_entries() {
+        assert!(check_mesh_arity(3, 2, 2, 1).is_ok());
+        assert!(check_mesh_arity(4, 2, 2, 1).is_err());
+        assert!(check_mesh_arity(3, 1, 2, 1).is_err());
+        assert!(check_mesh_arity(3, 2, 1, 1).is_err());
+        assert!(check_mesh_arity(3, 2, 2, 0).is_err());
     }
 }

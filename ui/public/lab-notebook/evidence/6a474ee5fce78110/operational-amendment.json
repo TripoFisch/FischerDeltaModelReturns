@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "declared_at_utc": "2026-12-05T19:50:12Z",
+  "reason": "Production can request the full 384-hour configured maximum. A short fixed-window success does not prove that chronological chunks finish within the provider budget or that a cold cache has the requested support.",
+  "prior_results_seen": "Initial declared overlap checks passed; all three fixed fresh subsets had finite data through 18 UTC. No full-window configured cold-cache acquisition has been attempted.",
+  "cases": ["coast", "bay_offshore", "central_bay"],
+  "path": "Actual hfradar.fetch_configured from committed candidate configuration, each with a new empty provider-specific cache directory, requesting 384 hours at execution time.",
+  "gates": "Report requested start/end, returned hourly support, oldest/newest and finite-vector coverage separately; no 18-hour substitution. Require all hourly coordinates from requested start through returned end, all requested history except the explicitly reported terminal provider latency, latest finite age <=6h, no future timestamp >300s, and no provider-history merging. Preserve all attempts, raw responses, timeout/failure receipts and original results.",
+  "followup": "After a cold success, call the same configured cache path again to verify incremental refresh, quality retention and traceable retained history. Any changed source must use its own cache.",
+  "resources": {"cpu": 1, "memory_gib": 3, "swap": 0, "numerical_threads": 1, "parent_slice": "fdmr-research-hour.slice"},
+  "interpretation": "Operational coverage/freshness and numerical decoding only. No model score or forecast skill improvement claim."
+}

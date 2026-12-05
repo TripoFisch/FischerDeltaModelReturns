@@ -66,19 +66,45 @@ def test_prose_is_escaped():
     assert "&lt;script&gt;" in rendered
 
 
-@pytest.mark.parametrize("verdict,label", [("withheld", "Withheld"), ("rejected", "Rejected")])
-def test_explicit_physics_verdict_overrides_negated_favorable_words(verdict, label):
-    text = "Not a consistent reconstruction; do not promote despite improved seam alignment."
-    # Preserve legacy inference, but never let it override a recorded decision.
-    assert notebook.classify_physics(text) == ("Sound / Kept", "b-good")
-    assert notebook.physics_badge({"physics": text}) == notebook.classify_physics(text)
-    assert notebook.physics_badge({"physics": text, "physics_verdict": verdict})[0] == label
+def test_negated_gains_and_retained_controls_cannot_reverse_verdicts():
+    entry = {
+        "physics": "Conservation is preserved, but the candidate is rejected.",
+        "physics_verdict": "rejected",
+        "prediction": "No improved current or forecast score is established.",
+        "prediction_verdict": "not-evaluated",
+        "decision": "Reject the candidate and retain the production carrier.",
+        "decision_verdict": "reject",
+    }
+    assert notebook.verdict_badge(entry, "physics") == ("Rejected", "b-bad")
+    assert notebook.verdict_badge(entry, "prediction") == ("Not evaluated", "b-muted")
+    assert notebook.verdict_badge(entry, "decision") == ("Do not promote", "b-bad", "no-promote")
 
 
 @pytest.mark.parametrize("verdict", [None, [], {}, 1, "Withheld", "unknown"])
-def test_physics_verdict_rejects_unknown_values_and_non_strings(verdict):
+@pytest.mark.parametrize("subject", ["physics", "prediction", "decision"])
+def test_verdict_rejects_unknown_values_and_non_strings(subject, verdict):
     path = ROOT / notebook.ENTRIES / "coastal-currents-20261204.json"
     entry = json.loads(path.read_text(encoding="utf-8"))
-    entry["physics_verdict"] = verdict
-    with pytest.raises(ValueError, match="physics_verdict must be withheld or rejected"):
+    entry[f"{subject}_verdict"] = verdict
+    with pytest.raises(ValueError, match=f"{subject}_verdict must be one of"):
         notebook.validate(entry, path, ROOT)
+
+
+@pytest.mark.parametrize("subject", ["physics", "prediction", "decision"])
+def test_missing_verdict_is_not_inferred_from_prose(subject):
+    path = ROOT / notebook.ENTRIES / "coastal-currents-20261204.json"
+    entry = json.loads(path.read_text(encoding="utf-8"))
+    del entry[f"{subject}_verdict"]
+    with pytest.raises(ValueError, match=f"{subject}_verdict must be one of"):
+        notebook.validate(entry, path, ROOT)
+
+
+def test_restored_observations_and_rejected_candidate_have_honest_public_badges():
+    files = notebook.build()
+    for name, label in (
+        ("radar-validation-restoration-20261205", "Not evaluated"),
+        ("coastal-join-compatibility-20261205", "Do not promote"),
+    ):
+        page = files[f"{name}.html"].decode("utf-8")
+        assert f'>{label}</span>' in page
+        assert '>Local / Mixed</span>' not in page

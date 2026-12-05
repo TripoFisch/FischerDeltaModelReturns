@@ -1314,9 +1314,10 @@ function reachCertainty(id: string, t: number): number {
   return r.certainty[i] ?? 1;
 }
 
-/** The three tiers of the specification's section 3.4: measured, then forecast or rough guide by certainty. */
+/** Model history before the cycle cutoff, then forecast or rough guide by certainty.
+ * Historical model fields are not observations, even when their inputs are measured. */
 function words(c: number, t: number): Words {
-  if (t <= now) return "measured";
+  if (t <= now) return "model_history";
   return c >= 0.5 ? "forecast" : "rough_guide";
 }
 

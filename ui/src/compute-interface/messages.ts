@@ -164,9 +164,12 @@ export interface MassBalance {
   buried: number;
   /** Skimmed off the surface. */
   recovered: number;
-  /** Inside a mesh's mouth (#114): its name, what is in the water there now, and what has come in. */
+  /** Inside a mesh's mouth (#114): its name and current in-water mass. */
   mouth: string | null;
   inside: number;
+  /** Accumulated mass at each parcel's first recorded presence inside, including
+   * releases there. Re-entry is not counted again; subsequent decay does not
+   * subtract from this historical total. This is not current mass or gross inflow. */
   entered: number;
   /** Where the first oil reached each named beach (#114): when, and how much has stranded within reach of it. */
   arrivals: { beach: string; t: number; kg: number }[];
@@ -300,7 +303,7 @@ export interface Frame {
   substance?: SubstanceFrame;
 }
 
-export type Words = "measured" | "forecast" | "rough_guide";
+export type Words = "model_history" | "forecast" | "rough_guide";
 
 /** The substance library (ui/public/substances.json, written by tools/substances.py
  * from substances/*.toml, #32). Every number there carries its source. */

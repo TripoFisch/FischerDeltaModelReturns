@@ -26,6 +26,27 @@ def fake_urlopen(responses, seen):
     return urlopen
 
 
+@pytest.mark.parametrize("body,limit,oversized", [(b"abc", 3, False), (b"abcde", 3, True), (b"", 0, False)])
+def test_optional_response_cap_bounds_read_and_rejects_oversize_without_retry(monkeypatch, body, limit, oversized):
+    from fdmr_adapters import http
+
+    reads, opened = [], []
+    class Response(io.BytesIO):
+        def read(self, size=-1):
+            reads.append(size)
+            return super().read(size)
+    def urlopen(req, timeout):
+        opened.append(req)
+        return Response(body)
+    monkeypatch.setattr(urllib.request, "urlopen", urlopen)
+    if oversized:
+        with pytest.raises(ValueError, match="byte limit"):
+            http.request("https://example.test", max_bytes=limit)
+    else:
+        assert http.request("https://example.test", max_bytes=limit) == body
+    assert reads == [limit+1] and len(opened) == 1
+
+
 def test_rate_limit_waits_as_the_server_asks(monkeypatch):
     seen, waits = [], []
     monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen([http_error(429, "7"), {"ok": 1}], seen))

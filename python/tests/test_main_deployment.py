@@ -165,6 +165,30 @@ def test_notebook_edge_refusal_precedes_directory_creation(monkeypatch):
         deploy.edge("stamp", hashlib.sha256(data).hexdigest(), COMMIT, content_only=True)
 
 
+@pytest.mark.parametrize("oversize", [False, True])
+def test_notebook_response_limit_bounds_the_read_and_accepts_exact_limit(oversize):
+    class Response(io.BytesIO):
+        def read(self, count=-1):
+            assert count == 33, "must not request an unbounded body"
+            return super().read(count)
+
+    response = Response(b"x" * (33 if oversize else 32))
+    if oversize:
+        with pytest.raises(ValueError, match="exceeds 32 bytes"):
+            deploy.read_bounded(response, 32)
+    else:
+        assert deploy.read_bounded(response, 32) == b"x" * 32
+
+
+def test_oversized_notebook_manifest_is_rejected_before_identity_or_live_writes(monkeypatch):
+    monkeypatch.setattr(deploy, "MAX_MANIFEST_BYTES", 32)
+    monkeypatch.setattr(deploy.urllib.request, "urlopen", lambda *_a, **_kw: io.BytesIO(b"x" * 33))
+    monkeypatch.setattr(deploy, "verify_notebook", lambda *_: pytest.fail("oversized manifest must be rejected first"))
+    monkeypatch.setattr(Path, "mkdir", lambda *_a, **_kw: pytest.fail("must not write an oversized manifest"))
+    with pytest.raises(ValueError, match="exceeds 32 bytes"):
+        deploy.edge("stamp", "unused", COMMIT, content_only=True)
+
+
 @pytest.mark.skipif(sys.platform != "linux", reason="production lock uses Linux /proc descriptor identity")
 @pytest.mark.parametrize("case", ["same", "other", "none"])
 def test_update_inherited_lock_reaches_guard_without_releasing_parent(tmp_path, case):

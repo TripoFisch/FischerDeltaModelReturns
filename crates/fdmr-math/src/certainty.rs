@@ -1,10 +1,12 @@
-//! Certainty about the flow (specification section 8.2).
+//! Lead-time display weight (legacy name "certainty", specification 8.2).
 //!
 //! Inside a reach's solid forecast, certainty is 1. Past it, certainty falls
 //! steadily to a floor at the end of the forecast.
+//! These hand-set weights are not calibrated probabilities or error bounds.
+//! A value of one does not certify accurate flow or a measured historical path.
 
 /// One reach's certainty settings. Times are seconds after "now"; the past is
-/// built from measurements and always has certainty 1.
+/// reconstructed from model/input fields and assigned display weight 1.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct ReachCertainty {
     /// End of the solid forecast, s after now.

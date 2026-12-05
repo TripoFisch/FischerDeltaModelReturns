@@ -39,7 +39,8 @@ box = [37.2, 38.3, -123.7, -122.3]
 # deeper than 500 m, the whole depth at 0.07 m/s; temperature 15.2 against 4.7
 # degC. On the shelf, shallower than 100 m, it is the depth mean (ROMS's own
 # ubar, vbar: 0.6 mm/s apart on the mean over 234 nodes). FDMR's choice: deeper
-# than the water at the join (55-80 m, so both meshes carry depth means there)
+# than the seam bed depths in the frozen December 2026 study (7.66-68.2 m,
+# so the 100 m cap is inactive there; matching depth does not match levels)
 # and than the surface mixed layer offshore; a region setting, so the surface
 # view's check against radar (#111) can move it. Against the 2 km radar over
 # 24-29 Nov 2026 (118 hours), the complex correlation was 0.36 for the top
@@ -214,8 +215,11 @@ lat = 38.235
 # WCOFS set the score (#150).
 [currents_check]
 name = "Coastal reach, 2 km radar"
-server = "https://coastwatch.pfeg.noaa.gov/erddap"
-dataset = "ucsdHfrW2"
+provider = "ndbc_ncss"
+server = "https://dods.ndbc.noaa.gov/thredds/ncss/grid"
+dataset = "hfradar_uswc_2km"
+max_age_hours = 6
+fallbacks = [{provider = "erddap", server = "https://coastwatch.pfeg.noaa.gov/erddap", dataset = "ucsdHfrW2"}]
 box = [37.2, 38.3, -123.7, -122.3]
 near_m = 2000.0
 regions = [

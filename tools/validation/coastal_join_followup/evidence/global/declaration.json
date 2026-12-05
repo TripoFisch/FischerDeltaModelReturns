@@ -1,0 +1,81 @@
+{
+  "plan": {
+    "id": "coastal-join-single-global-gradient-regularization",
+    "declared_utc": "2026-12-05T19:52:35Z",
+    "status": "frozen before global regularized candidate outcomes",
+    "context": "The local compatibility study passed necessary bounds but proves no global feasibility. E3/E4 outcomes and earlier radar scores are known; this is retained development support.",
+    "input_sha256": "300054746441f531f7da0dd9a91b52942b61a6e86055198c83be02df9004b86c",
+    "representation": "Original globally continuous P2 streamfunction and direct linear divergence-free transport q=rot(grad psi); actual velocity is unchanged base plus q/H at the query point. Exact original seam zeroth/first moments, shore no-added-flow and free external balancing remain unchanged.",
+    "one_objective": "Integral [|q|^2/Href + ell_K^2*Href*||grad(q/Href)||_F^2] dA, where Href is unchanged published still-water bed depth and ell_K^2 is the mean of the triangle's three squared edge lengths. Relative weight exactly 1. Fixed 16x16 Duffy-Gauss quadrature; 8x8 comparison retained diagnostically. No sweep or observation-selected coefficient.",
+    "meaning": "Numerical regularization of the correction on the existing mesh scale, not a new physical viscosity or momentum solution. Correction-only gradient penalty preserves exactly zero correction for zero mismatch. True-depth/level carrier remains unchanged in every physical gate.",
+    "time": "Fixed geometry/depth matrix and quadratic source boundary moments preserve exact quadratic coefficient interpolation using endpoints and midpoint bubble. Both float64 and decoded float32 high/low coefficients tested.",
+    "support": {
+      "development_hours": [
+        0,
+        72,
+        168,
+        336
+      ],
+      "development_intervals": [
+        0,
+        72,
+        168,
+        335
+      ],
+      "fractions": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "full_points_if_development_passes": 1345
+    },
+    "gates": {
+      "flux_m3_s": 0.01,
+      "first_moment_m3_s": 0.01,
+      "maximum_speed_over_control": 2.0,
+      "maximum_continuous_gradient_over_control": 2.0,
+      "maximum_interior_tangent_jump_over_control_speed": 1.0,
+      "admission": "Every old E4 development gate must pass before full cohort. Every full-cohort gate then required before native/current work. Actual native parity and frozen identical observation masks versus raw/control/zero/repeat required before dye. No automatic production promotion."
+    },
+    "manufactured": [
+      "Uniform transport over constant depth retains the analytic field.",
+      "Zero boundary mismatch yields exactly zero correction.",
+      "Depth-tangent constant velocity has zero correction-gradient penalty.",
+      "Positive semidefinite added energy, quadrature and exact quadratic-time interpolation are checked."
+    ],
+    "resources": {
+      "slice": "fdmr-research-hour.slice",
+      "cpu": 2,
+      "memory_gib": 6,
+      "swap_bytes": 0,
+      "numerical_threads": 1,
+      "development_timeout_seconds": 300,
+      "full_timeout_seconds": 600
+    },
+    "stop": "One declared objective experiment only, then science stops for code and documentation audit. Failure is retained; no revised weight or hidden relaxation. All public files under 8000000 bytes."
+  },
+  "plan_sha256": "654c2eb9c9e65f4e7a61e1752fd0a8ee937a722a11b4ff0b683e31b5f023f382",
+  "support": "development",
+  "development_receipt_sha256": null,
+  "sources": {
+    "global-plan.json": "654c2eb9c9e65f4e7a61e1752fd0a8ee937a722a11b4ff0b683e31b5f023f382",
+    "global_method.py": "2f87362097f7eec8f4338ff6bb351565e5d7ab90752365470f4cdecc2ff07964",
+    "global_probe.py": "0f32d91cfcc18703e120801055ca78fe9cd8771ea4ba46e8297ce2dd7ecf911a",
+    "local_bound.py": "bf5bd38136cf70942c596f1d06c6c65ae8f08b46bebf7be1b4db9b781e7bf189",
+    "operational-amendment.json": "aaf04450ecccf9d5fd1ad83146b0dab0570506d335462b8b38562366201361ec",
+    "plan.json": "a196a601a23600e0fb4e980a2a17f865bf78b0237842d71202b7be1189871732",
+    "probe.py": "27806f34c6950db2989c9ef2725a9c3203731c02a853cc244e2ffc42dac42a10",
+    "test_global_method.py": "dba8e903a0e9f90f0ba054d9e148163b11e9eed135b21e7038e981a2c019e2e1",
+    "test_local_bound.py": "9c69426072eeeb6aaaaac1acc4acc88ca962b7e7d0d055c970fb35eef9f03d19"
+  },
+  "inherited": {
+    "coastal_flux_e3/method.py": "9fff935bb8aef32c0fc95b2f6cb54a54c1100a0ce9dd39ee9711196bc13b47a8",
+    "coastal_flux_e3/plan.json": "c3fa93d4753a12c5b5ac8603023126c9bf43d17cc6ebca13dd46942d616930f8",
+    "coastal_flux_e3/probe.py": "68c4c1f8c7b87029b1ddb612c3867db0722712791933c6ab1f34ba4997d486fa",
+    "coastal_flux_e3/test_method.py": "f3cff5418dcca6ced1623e72eab95ce15652bedfd2ba0380679d4af07c612329",
+    "coastal_flux_e4/extrema.py": "803f27ea3583a7c6346799daa48a9c20b42a65ea25e877841fa4bf42fbc08a44",
+    "coastal_flux_e4/method.py": "212e4eac504173da75ab34a540ae6e561aab80ab968681e6c24ce0847e52cd81",
+    "coastal_flux_e4/plan.json": "b5c8a6764115aaa43789dd2095708b646ce4db8f941aa53f850276c4d5d58936",
+    "coastal_flux_e4/probe.py": "ce1e5cec7cbe74b35da22543d3407e495c7bab40990d895dc066ddc8b5a259d0"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "scope": "Compute service hierarchy correction before any field diagnostic outcomes",
+  "original_plan_retained": "plan.json",
+  "original_slice": "research-hour.slice",
+  "actual_bounded_slice": "fdmr-research-hour.slice",
+  "reason": "The configured shared research hierarchy includes the fdmr- prefix. Root verified aggregate 8 CPUs, 22 GiB and zero swap. The initial shorthand names a separate unbounded hierarchy and is not used.",
+  "per_unit_limits_unchanged": {"cpu": 2, "memory_gib": 6, "swap_bytes": 0, "numerical_threads": 1, "maximum_seconds": 300},
+  "physics_support_constraints_and_acceptance_changes": false
+}

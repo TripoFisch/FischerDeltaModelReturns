@@ -1,0 +1,2685 @@
+{
+  "completed": true,
+  "support": "development",
+  "plan_sha256": "654c2eb9c9e65f4e7a61e1752fd0a8ee937a722a11b4ff0b683e31b5f023f382",
+  "all_gates_pass": false,
+  "promotion_forbidden": true,
+  "native_candidate_eligible": false,
+  "decision": "Rejected; do not run later stages",
+  "rows": [
+    {
+      "label": "hour_0",
+      "hour_index": 0,
+      "fraction": 0.0,
+      "time": 1795219200.0,
+      "float64": {
+        "cell_added_flux_m3_s": {
+          "max_abs": 1.4551915228366852e-11,
+          "rms": 3.8486528950538364e-13
+        },
+        "join_flux_residual_m3_s": {
+          "max_abs": 5.4569682106375694e-12,
+          "rms": 1.1708121986531234e-12
+        },
+        "join_first_moment_residual_m3_s": {
+          "max_abs": 4.547473508864641e-12,
+          "rms": 1.0238393547929099e-12
+        },
+        "shore_added_flux_m3_s": {
+          "max_abs": 3.268496584496461e-13,
+          "rms": 7.336500158993989e-14
+        },
+        "shore_added_normal_trace_m3_s": {
+          "max_abs": 5.400124791776761e-13,
+          "rms": 8.880894059798908e-14
+        },
+        "interior_normal_jump_m3_s": {
+          "max_abs": 1.8189894035458565e-11,
+          "rms": 5.562789979530642e-13
+        },
+        "cell_added_divergence_volume_m3_s": {
+          "max_abs": 1.2268875340583127e-11,
+          "rms": 3.399368218504298e-13
+        },
+        "boundary_added_net_m3_s": 7.048583938740194e-12,
+        "open_added_m3_s": -58.88916411988823,
+        "join_added_m3_s": 58.88916411988703,
+        "minimum_H_m": 7.628655496835709,
+        "control_max_speed_m_s": 0.8779727727843704,
+        "sampled_max_speed_m_s": 0.8779019425818648,
+        "analytic_max_speed_m_s": 0.8779019425818648,
+        "max_speed_ratio": 0.9999193252858162,
+        "control_max_gradient_s_inv": 0.0003324738753335459,
+        "analytic_max_interior_gradient_s_inv": 0.0006467377103741302,
+        "max_gradient_ratio": 1.9452286581172946,
+        "max_tangent_jump_m_s": 0.3630085136264946,
+        "max_tangent_jump_over_control_max_speed": 0.4134621538151609,
+        "worst_speed_triangle": 2053,
+        "worst_gradient_triangle": 1996,
+        "spatial_trace": {
+          "control": {
+            "difference_m2_s": {
+              "max_abs": 14.874756004773067,
+              "rms": 3.323642841113134
+            },
+            "counterflow_points_on_bay_strong_mask": 39,
+            "strong_counterflow_points": 25,
+            "branch_weak_points_on_bay_strong_mask": 38,
+            "strong_points": 189,
+            "threshold_m2_s": 1.2334255173137993,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          },
+          "gradient_regularized": {
+            "difference_m2_s": {
+              "max_abs": 0.0630781722404663,
+              "rms": 0.014324518539000946
+            },
+            "counterflow_points_on_bay_strong_mask": 0,
+            "strong_counterflow_points": 0,
+            "branch_weak_points_on_bay_strong_mask": 0,
+            "strong_points": 189,
+            "threshold_m2_s": 1.2334255173137993,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          }
+        },
+        "gates": {
+          "flux": true,
+          "first_moment": true,
+          "speed": true,
+          "gradient": true,
+          "tangent_jump": true
+        }
+      },
+      "serialized_hi_lo": {
+        "cell_added_flux_m3_s": {
+          "max_abs": 5.4569682106375694e-12,
+          "rms": 2.467783379165874e-13
+        },
+        "join_flux_residual_m3_s": {
+          "max_abs": 2.1827872842550278e-11,
+          "rms": 5.1373751154414495e-12
+        },
+        "join_first_moment_residual_m3_s": {
+          "max_abs": 1.4665602066088468e-11,
+          "rms": 4.230056430334988e-12
+        },
+        "shore_added_flux_m3_s": {
+          "max_abs": 1.5631940186722204e-13,
+          "rms": 3.0783672028822224e-14
+        },
+        "shore_added_normal_trace_m3_s": {
+          "max_abs": 3.410605131648481e-13,
+          "rms": 5.69077168095081e-14
+        },
+        "interior_normal_jump_m3_s": {
+          "max_abs": 1.0913936421275139e-11,
+          "rms": 4.300952999119078e-13
+        },
+        "cell_added_divergence_volume_m3_s": {
+          "max_abs": 5.4725651728359736e-12,
+          "rms": 2.319498815255006e-13
+        },
+        "boundary_added_net_m3_s": 8.86757334228605e-12,
+        "open_added_m3_s": -58.88916411988806,
+        "join_added_m3_s": 58.889164119889756,
+        "minimum_H_m": 7.628655496835709,
+        "control_max_speed_m_s": 0.8779727727843704,
+        "sampled_max_speed_m_s": 0.8779019425818648,
+        "analytic_max_speed_m_s": 0.8779019425818648,
+        "max_speed_ratio": 0.9999193252858162,
+        "control_max_gradient_s_inv": 0.0003324738753335459,
+        "analytic_max_interior_gradient_s_inv": 0.0006467377103741243,
+        "max_gradient_ratio": 1.9452286581172769,
+        "max_tangent_jump_m_s": 0.36300851362649456,
+        "max_tangent_jump_over_control_max_speed": 0.41346215381516077,
+        "worst_speed_triangle": 2053,
+        "worst_gradient_triangle": 1996,
+        "spatial_trace": {
+          "control": {
+            "difference_m2_s": {
+              "max_abs": 14.874756004773067,
+              "rms": 3.323642841113134
+            },
+            "counterflow_points_on_bay_strong_mask": 39,
+            "strong_counterflow_points": 25,
+            "branch_weak_points_on_bay_strong_mask": 38,
+            "strong_points": 189,
+            "threshold_m2_s": 1.2334255173137993,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          },
+          "gradient_regularized": {
+            "difference_m2_s": {
+              "max_abs": 0.0630781722404663,
+              "rms": 0.01432451853900121
+            },
+            "counterflow_points_on_bay_strong_mask": 0,
+            "strong_counterflow_points": 0,
+            "branch_weak_points_on_bay_strong_mask": 0,
+            "strong_points": 189,
+            "threshold_m2_s": 1.2334255173137993,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          }
+        },
+        "gates": {
+          "flux": true,
+          "first_moment": true,
+          "speed": true,
+          "gradient": true,
+          "tangent_jump": true
+        }
+      }
+    },
+    {
+      "label": "hour_72",
+      "hour_index": 72,
+      "fraction": 0.0,
+      "time": 1795478400.0,
+      "float64": {
+        "cell_added_flux_m3_s": {
+          "max_abs": 7.275957614183426e-12,
+          "rms": 2.9425012746485747e-13
+        },
+        "join_flux_residual_m3_s": {
+          "max_abs": 4.092726157978177e-12,
+          "rms": 1.0127271726398167e-12
+        },
+        "join_first_moment_residual_m3_s": {
+          "max_abs": 2.5011104298755527e-12,
+          "rms": 8.132522189226877e-13
+        },
+        "shore_added_flux_m3_s": {
+          "max_abs": 3.410605131648481e-13,
+          "rms": 8.069229213980356e-14
+        },
+        "shore_added_normal_trace_m3_s": {
+          "max_abs": 4.547473508864641e-13,
+          "rms": 8.711265172543611e-14
+        },
+        "interior_normal_jump_m3_s": {
+          "max_abs": 1.2732925824820995e-11,
+          "rms": 4.3072360180455097e-13
+        },
+        "cell_added_divergence_volume_m3_s": {
+          "max_abs": 4.726306285631068e-12,
+          "rms": 2.257197966990004e-13
+        },
+        "boundary_added_net_m3_s": 4.661160346586257e-12,
+        "open_added_m3_s": 35.41065848919447,
+        "join_added_m3_s": -35.41065848919061,
+        "minimum_H_m": 6.734223279953003,
+        "control_max_speed_m_s": 0.5570839861425799,
+        "sampled_max_speed_m_s": 0.5571555021190085,
+        "analytic_max_speed_m_s": 0.5571555021190085,
+        "max_speed_ratio": 1.0001283755738948,
+        "control_max_gradient_s_inv": 0.0003341513159644047,
+        "analytic_max_interior_gradient_s_inv": 0.0002663740351867467,
+        "max_gradient_ratio": 0.7971659019745475,
+        "max_tangent_jump_m_s": 0.3556594835516502,
+        "max_tangent_jump_over_control_max_speed": 0.6384306359519422,
+        "worst_speed_triangle": 1880,
+        "worst_gradient_triangle": 1586,
+        "spatial_trace": {
+          "control": {
+            "difference_m2_s": {
+              "max_abs": 9.911036668493102,
+              "rms": 2.6883483208873207
+            },
+            "counterflow_points_on_bay_strong_mask": 43,
+            "strong_counterflow_points": 32,
+            "branch_weak_points_on_bay_strong_mask": 34,
+            "strong_points": 254,
+            "threshold_m2_s": 0.8519533851418615,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          },
+          "gradient_regularized": {
+            "difference_m2_s": {
+              "max_abs": 0.07316674376330673,
+              "rms": 0.017135954661485667
+            },
+            "counterflow_points_on_bay_strong_mask": 0,
+            "strong_counterflow_points": 0,
+            "branch_weak_points_on_bay_strong_mask": 0,
+            "strong_points": 254,
+            "threshold_m2_s": 0.8519533851418615,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          }
+        },
+        "gates": {
+          "flux": true,
+          "first_moment": true,
+          "speed": true,
+          "gradient": true,
+          "tangent_jump": true
+        }
+      },
+      "serialized_hi_lo": {
+        "cell_added_flux_m3_s": {
+          "max_abs": 4.547473508864641e-12,
+          "rms": 2.3960177853604553e-13
+        },
+        "join_flux_residual_m3_s": {
+          "max_abs": 9.322320693172514e-12,
+          "rms": 3.2232098941400707e-12
+        },
+        "join_first_moment_residual_m3_s": {
+          "max_abs": 1.659827830735594e-11,
+          "rms": 4.045579466161991e-12
+        },
+        "shore_added_flux_m3_s": {
+          "max_abs": 8.526512829121202e-14,
+          "rms": 2.6106648974295427e-14
+        },
+        "shore_added_normal_trace_m3_s": {
+          "max_abs": 3.410605131648481e-13,
+          "rms": 5.878656491928942e-14
+        },
+        "interior_normal_jump_m3_s": {
+          "max_abs": 7.275957614183426e-12,
+          "rms": 4.0754434729900265e-13
+        },
+        "cell_added_divergence_volume_m3_s": {
+          "max_abs": 5.246497474746355e-12,
+          "rms": 2.3750887592420745e-13
+        },
+        "boundary_added_net_m3_s": -9.43600753089413e-12,
+        "open_added_m3_s": 35.41065848919421,
+        "join_added_m3_s": -35.41065848919925,
+        "minimum_H_m": 6.734223279953003,
+        "control_max_speed_m_s": 0.5570839861425799,
+        "sampled_max_speed_m_s": 0.5571555021190085,
+        "analytic_max_speed_m_s": 0.5571555021190085,
+        "max_speed_ratio": 1.0001283755738948,
+        "control_max_gradient_s_inv": 0.0003341513159644047,
+        "analytic_max_interior_gradient_s_inv": 0.00026637403518674723,
+        "max_gradient_ratio": 0.7971659019745492,
+        "max_tangent_jump_m_s": 0.3556594835516512,
+        "max_tangent_jump_over_control_max_speed": 0.6384306359519439,
+        "worst_speed_triangle": 1880,
+        "worst_gradient_triangle": 1586,
+        "spatial_trace": {
+          "control": {
+            "difference_m2_s": {
+              "max_abs": 9.911036668493102,
+              "rms": 2.6883483208873207
+            },
+            "counterflow_points_on_bay_strong_mask": 43,
+            "strong_counterflow_points": 32,
+            "branch_weak_points_on_bay_strong_mask": 34,
+            "strong_points": 254,
+            "threshold_m2_s": 0.8519533851418615,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          },
+          "gradient_regularized": {
+            "difference_m2_s": {
+              "max_abs": 0.0731667437633261,
+              "rms": 0.01713595466148563
+            },
+            "counterflow_points_on_bay_strong_mask": 0,
+            "strong_counterflow_points": 0,
+            "branch_weak_points_on_bay_strong_mask": 0,
+            "strong_points": 254,
+            "threshold_m2_s": 0.8519533851418615,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          }
+        },
+        "gates": {
+          "flux": true,
+          "first_moment": true,
+          "speed": true,
+          "gradient": true,
+          "tangent_jump": true
+        }
+      }
+    },
+    {
+      "label": "hour_168",
+      "hour_index": 168,
+      "fraction": 0.0,
+      "time": 1795824000.0,
+      "float64": {
+        "cell_added_flux_m3_s": {
+          "max_abs": 9.094947017729282e-12,
+          "rms": 3.1303086242329235e-13
+        },
+        "join_flux_residual_m3_s": {
+          "max_abs": 5.4569682106375694e-12,
+          "rms": 1.311457884035038e-12
+        },
+        "join_first_moment_residual_m3_s": {
+          "max_abs": 2.2026824808563106e-12,
+          "rms": 7.972621876246729e-13
+        },
+        "shore_added_flux_m3_s": {
+          "max_abs": 4.547473508864641e-13,
+          "rms": 8.515448096209433e-14
+        },
+        "shore_added_normal_trace_m3_s": {
+          "max_abs": 7.958078640513122e-13,
+          "rms": 1.0718892678079149e-13
+        },
+        "interior_normal_jump_m3_s": {
+          "max_abs": 1.0913936421275139e-11,
+          "rms": 4.741794965006796e-13
+        },
+        "cell_added_divergence_volume_m3_s": {
+          "max_abs": 7.9154034455375e-12,
+          "rms": 2.8247136691869184e-13
+        },
+        "boundary_added_net_m3_s": 3.865352482534945e-12,
+        "open_added_m3_s": -226.01962259301888,
+        "join_added_m3_s": 226.01962259302672,
+        "minimum_H_m": 7.671828837916255,
+        "control_max_speed_m_s": 0.4778268987391227,
+        "sampled_max_speed_m_s": 0.47779495609939904,
+        "analytic_max_speed_m_s": 0.47779495609939904,
+        "max_speed_ratio": 0.9999331501851236,
+        "control_max_gradient_s_inv": 0.0007278235001408527,
+        "analytic_max_interior_gradient_s_inv": 0.0013121636125942044,
+        "max_gradient_ratio": 1.802859638827637,
+        "max_tangent_jump_m_s": 0.3684621841159677,
+        "max_tangent_jump_over_control_max_speed": 0.7711206403160982,
+        "worst_speed_triangle": 760,
+        "worst_gradient_triangle": 1996,
+        "spatial_trace": {
+          "control": {
+            "difference_m2_s": {
+              "max_abs": 11.159762143530521,
+              "rms": 3.1085274461068897
+            },
+            "counterflow_points_on_bay_strong_mask": 12,
+            "strong_counterflow_points": 6,
+            "branch_weak_points_on_bay_strong_mask": 13,
+            "strong_points": 239,
+            "threshold_m2_s": 1.1936250172588878,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          },
+          "gradient_regularized": {
+            "difference_m2_s": {
+              "max_abs": 0.13523765408366034,
+              "rms": 0.018596944264235027
+            },
+            "counterflow_points_on_bay_strong_mask": 0,
+            "strong_counterflow_points": 0,
+            "branch_weak_points_on_bay_strong_mask": 0,
+            "strong_points": 239,
+            "threshold_m2_s": 1.1936250172588878,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          }
+        },
+        "gates": {
+          "flux": true,
+          "first_moment": true,
+          "speed": true,
+          "gradient": true,
+          "tangent_jump": true
+        }
+      },
+      "serialized_hi_lo": {
+        "cell_added_flux_m3_s": {
+          "max_abs": 7.275957614183426e-12,
+          "rms": 3.232936403803503e-13
+        },
+        "join_flux_residual_m3_s": {
+          "max_abs": 1.6370904631912708e-11,
+          "rms": 5.922323812849712e-12
+        },
+        "join_first_moment_residual_m3_s": {
+          "max_abs": 2.425792899884982e-11,
+          "rms": 5.396885229360376e-12
+        },
+        "shore_added_flux_m3_s": {
+          "max_abs": 2.2737367544323206e-13,
+          "rms": 4.568666245176618e-14
+        },
+        "shore_added_normal_trace_m3_s": {
+          "max_abs": 5.684341886080801e-13,
+          "rms": 1.1117603656549466e-13
+        },
+        "interior_normal_jump_m3_s": {
+          "max_abs": 9.094947017729282e-12,
+          "rms": 3.973997347076976e-13
+        },
+        "cell_added_divergence_volume_m3_s": {
+          "max_abs": 4.726480925393273e-12,
+          "rms": 2.502866724009035e-13
+        },
+        "boundary_added_net_m3_s": 9.322320693172514e-12,
+        "open_added_m3_s": -226.01962259301882,
+        "join_added_m3_s": 226.0196225930249,
+        "minimum_H_m": 7.671828837916255,
+        "control_max_speed_m_s": 0.4778268987391227,
+        "sampled_max_speed_m_s": 0.47779495609939904,
+        "analytic_max_speed_m_s": 0.47779495609939904,
+        "max_speed_ratio": 0.9999331501851236,
+        "control_max_gradient_s_inv": 0.0007278235001408527,
+        "analytic_max_interior_gradient_s_inv": 0.0013121636125941992,
+        "max_gradient_ratio": 1.80285963882763,
+        "max_tangent_jump_m_s": 0.3684621841159663,
+        "max_tangent_jump_over_control_max_speed": 0.7711206403160953,
+        "worst_speed_triangle": 760,
+        "worst_gradient_triangle": 1996,
+        "spatial_trace": {
+          "control": {
+            "difference_m2_s": {
+              "max_abs": 11.159762143530521,
+              "rms": 3.1085274461068897
+            },
+            "counterflow_points_on_bay_strong_mask": 12,
+            "strong_counterflow_points": 6,
+            "branch_weak_points_on_bay_strong_mask": 13,
+            "strong_points": 239,
+            "threshold_m2_s": 1.1936250172588878,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          },
+          "gradient_regularized": {
+            "difference_m2_s": {
+              "max_abs": 0.1352376540836624,
+              "rms": 0.018596944264234812
+            },
+            "counterflow_points_on_bay_strong_mask": 0,
+            "strong_counterflow_points": 0,
+            "branch_weak_points_on_bay_strong_mask": 0,
+            "strong_points": 239,
+            "threshold_m2_s": 1.1936250172588878,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          }
+        },
+        "gates": {
+          "flux": true,
+          "first_moment": true,
+          "speed": true,
+          "gradient": true,
+          "tangent_jump": true
+        }
+      }
+    },
+    {
+      "label": "hour_336",
+      "hour_index": 336,
+      "fraction": 0.0,
+      "time": 1796428800.0,
+      "float64": {
+        "cell_added_flux_m3_s": {
+          "max_abs": 2.0463630789890885e-12,
+          "rms": 1.4019755769059959e-13
+        },
+        "join_flux_residual_m3_s": {
+          "max_abs": 1.0913936421275139e-11,
+          "rms": 1.6630496511584223e-12
+        },
+        "join_first_moment_residual_m3_s": {
+          "max_abs": 4.774847184307873e-12,
+          "rms": 8.283190640512964e-13
+        },
+        "shore_added_flux_m3_s": {
+          "max_abs": 3.197442310920451e-14,
+          "rms": 6.11563887416811e-15
+        },
+        "shore_added_normal_trace_m3_s": {
+          "max_abs": 1.7053025658242404e-13,
+          "rms": 3.883167732574289e-14
+        },
+        "interior_normal_jump_m3_s": {
+          "max_abs": 1.921307557495311e-11,
+          "rms": 3.647955801066228e-13
+        },
+        "cell_added_divergence_volume_m3_s": {
+          "max_abs": 2.0871921812410427e-12,
+          "rms": 1.376766660921701e-13
+        },
+        "boundary_added_net_m3_s": 2.190603254348389e-11,
+        "open_added_m3_s": 127.57116827066056,
+        "join_added_m3_s": -127.57116827064056,
+        "minimum_H_m": 7.3372751808166505,
+        "control_max_speed_m_s": 0.4740718034583851,
+        "sampled_max_speed_m_s": 0.4740779050267198,
+        "analytic_max_speed_m_s": 0.4740779050267198,
+        "max_speed_ratio": 1.0000128705573506,
+        "control_max_gradient_s_inv": 0.0006247782537706019,
+        "analytic_max_interior_gradient_s_inv": 0.001522695507954121,
+        "max_gradient_ratio": 2.437177508603244,
+        "max_tangent_jump_m_s": 0.4333926567123678,
+        "max_tangent_jump_over_control_max_speed": 0.9141920138484081,
+        "worst_speed_triangle": 847,
+        "worst_gradient_triangle": 1996,
+        "spatial_trace": {
+          "control": {
+            "difference_m2_s": {
+              "max_abs": 10.86497959878957,
+              "rms": 2.9760120314725773
+            },
+            "counterflow_points_on_bay_strong_mask": 7,
+            "strong_counterflow_points": 0,
+            "branch_weak_points_on_bay_strong_mask": 15,
+            "strong_points": 191,
+            "threshold_m2_s": 2.214813254651252,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          },
+          "gradient_regularized": {
+            "difference_m2_s": {
+              "max_abs": 0.1489464393502339,
+              "rms": 0.022266005277452903
+            },
+            "counterflow_points_on_bay_strong_mask": 0,
+            "strong_counterflow_points": 0,
+            "branch_weak_points_on_bay_strong_mask": 0,
+            "strong_points": 191,
+            "threshold_m2_s": 2.214813254651252,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          }
+        },
+        "gates": {
+          "flux": true,
+          "first_moment": true,
+          "speed": true,
+          "gradient": false,
+          "tangent_jump": true
+        }
+      },
+      "serialized_hi_lo": {
+        "cell_added_flux_m3_s": {
+          "max_abs": 4.774847184307873e-12,
+          "rms": 2.1976681219447807e-13
+        },
+        "join_flux_residual_m3_s": {
+          "max_abs": 9.094947017729282e-12,
+          "rms": 3.1852310994780583e-12
+        },
+        "join_first_moment_residual_m3_s": {
+          "max_abs": 1.1596057447604835e-11,
+          "rms": 3.0914174864771596e-12
+        },
+        "shore_added_flux_m3_s": {
+          "max_abs": 1.7763568394002505e-13,
+          "rms": 3.486378459398509e-14
+        },
+        "shore_added_normal_trace_m3_s": {
+          "max_abs": 2.2737367544323206e-13,
+          "rms": 4.855444019537781e-14
+        },
+        "interior_normal_jump_m3_s": {
+          "max_abs": 1.5347723092418164e-11,
+          "rms": 3.5093457879436483e-13
+        },
+        "cell_added_divergence_volume_m3_s": {
+          "max_abs": 3.6438982040087414e-12,
+          "rms": 1.7799826052668096e-13
+        },
+        "boundary_added_net_m3_s": 1.383426706524915e-11,
+        "open_added_m3_s": 127.57116827066052,
+        "join_added_m3_s": -127.57116827065238,
+        "minimum_H_m": 7.3372751808166505,
+        "control_max_speed_m_s": 0.4740718034583851,
+        "sampled_max_speed_m_s": 0.4740779050267198,
+        "analytic_max_speed_m_s": 0.4740779050267198,
+        "max_speed_ratio": 1.0000128705573506,
+        "control_max_gradient_s_inv": 0.0006247782537706019,
+        "analytic_max_interior_gradient_s_inv": 0.0015226955079541626,
+        "max_gradient_ratio": 2.4371775086033107,
+        "max_tangent_jump_m_s": 0.43339265671237076,
+        "max_tangent_jump_over_control_max_speed": 0.9141920138484143,
+        "worst_speed_triangle": 847,
+        "worst_gradient_triangle": 1996,
+        "spatial_trace": {
+          "control": {
+            "difference_m2_s": {
+              "max_abs": 10.86497959878957,
+              "rms": 2.9760120314725773
+            },
+            "counterflow_points_on_bay_strong_mask": 7,
+            "strong_counterflow_points": 0,
+            "branch_weak_points_on_bay_strong_mask": 15,
+            "strong_points": 191,
+            "threshold_m2_s": 2.214813254651252,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          },
+          "gradient_regularized": {
+            "difference_m2_s": {
+              "max_abs": 0.14894643935024887,
+              "rms": 0.022266005277452892
+            },
+            "counterflow_points_on_bay_strong_mask": 0,
+            "strong_counterflow_points": 0,
+            "branch_weak_points_on_bay_strong_mask": 0,
+            "strong_points": 191,
+            "threshold_m2_s": 2.214813254651252,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          }
+        },
+        "gates": {
+          "flux": true,
+          "first_moment": true,
+          "speed": true,
+          "gradient": false,
+          "tangent_jump": true
+        }
+      }
+    },
+    {
+      "label": "interval_0_0.25",
+      "hour_index": 0,
+      "fraction": 0.25,
+      "time": 1795220100.0,
+      "float64": {
+        "cell_added_flux_m3_s": {
+          "max_abs": 1.4551915228366852e-11,
+          "rms": 4.0692504365018133e-13
+        },
+        "join_flux_residual_m3_s": {
+          "max_abs": 7.275957614183426e-12,
+          "rms": 2.2147869655738395e-12
+        },
+        "join_first_moment_residual_m3_s": {
+          "max_abs": 5.002220859751105e-12,
+          "rms": 1.2667178493052336e-12
+        },
+        "shore_added_flux_m3_s": {
+          "max_abs": 1.5631940186722204e-13,
+          "rms": 3.759585518983167e-14
+        },
+        "shore_added_normal_trace_m3_s": {
+          "max_abs": 3.410605131648481e-13,
+          "rms": 6.000136628613046e-14
+        },
+        "interior_normal_jump_m3_s": {
+          "max_abs": 1.6370904631912708e-11,
+          "rms": 4.599708991991588e-13
+        },
+        "cell_added_divergence_volume_m3_s": {
+          "max_abs": 1.4643496374244377e-11,
+          "rms": 3.805671317692086e-13
+        },
+        "boundary_added_net_m3_s": -5.115907697472721e-12,
+        "open_added_m3_s": -79.59919171353795,
+        "join_added_m3_s": 79.59919171353249,
+        "minimum_H_m": 7.691866617500782,
+        "control_max_speed_m_s": 0.8766873347425168,
+        "sampled_max_speed_m_s": 0.8766550702170993,
+        "analytic_max_speed_m_s": 0.8766550702170993,
+        "max_speed_ratio": 0.9999631972264924,
+        "control_max_gradient_s_inv": 0.00034595791773482155,
+        "analytic_max_interior_gradient_s_inv": 0.0005976391510316846,
+        "max_gradient_ratio": 1.727490889483784,
+        "max_tangent_jump_m_s": 0.3694099149163942,
+        "max_tangent_jump_over_control_max_speed": 0.42137019696410916,
+        "worst_speed_triangle": 2155,
+        "worst_gradient_triangle": 1996,
+        "spatial_trace": {
+          "control": {
+            "difference_m2_s": {
+              "max_abs": 15.010879056552653,
+              "rms": 3.318183458061539
+            },
+            "counterflow_points_on_bay_strong_mask": 36,
+            "strong_counterflow_points": 24,
+            "branch_weak_points_on_bay_strong_mask": 36,
+            "strong_points": 190,
+            "threshold_m2_s": 1.2427799456239685,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          },
+          "gradient_regularized": {
+            "difference_m2_s": {
+              "max_abs": 0.06543203636169359,
+              "rms": 0.01447947694650421
+            },
+            "counterflow_points_on_bay_strong_mask": 0,
+            "strong_counterflow_points": 0,
+            "branch_weak_points_on_bay_strong_mask": 0,
+            "strong_points": 190,
+            "threshold_m2_s": 1.2427799456239685,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          }
+        },
+        "gates": {
+          "flux": true,
+          "first_moment": true,
+          "speed": true,
+          "gradient": true,
+          "tangent_jump": true
+        }
+      },
+      "serialized_hi_lo": {
+        "cell_added_flux_m3_s": {
+          "max_abs": 1.4551915228366852e-11,
+          "rms": 4.510350660037607e-13
+        },
+        "join_flux_residual_m3_s": {
+          "max_abs": 1.8189894035458565e-11,
+          "rms": 4.958301862562855e-12
+        },
+        "join_first_moment_residual_m3_s": {
+          "max_abs": 1.517719283583574e-11,
+          "rms": 3.932911329535151e-12
+        },
+        "shore_added_flux_m3_s": {
+          "max_abs": 2.7000623958883807e-13,
+          "rms": 5.389359468345544e-14
+        },
+        "shore_added_normal_trace_m3_s": {
+          "max_abs": 3.126388037344441e-13,
+          "rms": 5.5188170386373965e-14
+        },
+        "interior_normal_jump_m3_s": {
+          "max_abs": 1.8189894035458565e-11,
+          "rms": 5.470317024079923e-13
+        },
+        "cell_added_divergence_volume_m3_s": {
+          "max_abs": 9.894254306921876e-12,
+          "rms": 3.430854003860377e-13
+        },
+        "boundary_added_net_m3_s": 1.432454155292362e-11,
+        "open_added_m3_s": -79.59919171353842,
+        "join_added_m3_s": 79.59919171354704,
+        "minimum_H_m": 7.691866617500782,
+        "control_max_speed_m_s": 0.8766873347425168,
+        "sampled_max_speed_m_s": 0.8766550702170993,
+        "analytic_max_speed_m_s": 0.8766550702170993,
+        "max_speed_ratio": 0.9999631972264924,
+        "control_max_gradient_s_inv": 0.00034595791773482155,
+        "analytic_max_interior_gradient_s_inv": 0.0005976391510316841,
+        "max_gradient_ratio": 1.7274908894837824,
+        "max_tangent_jump_m_s": 0.3694099149163942,
+        "max_tangent_jump_over_control_max_speed": 0.42137019696410916,
+        "worst_speed_triangle": 2155,
+        "worst_gradient_triangle": 1996,
+        "spatial_trace": {
+          "control": {
+            "difference_m2_s": {
+              "max_abs": 15.010879056552653,
+              "rms": 3.318183458061539
+            },
+            "counterflow_points_on_bay_strong_mask": 36,
+            "strong_counterflow_points": 24,
+            "branch_weak_points_on_bay_strong_mask": 36,
+            "strong_points": 190,
+            "threshold_m2_s": 1.2427799456239685,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          },
+          "gradient_regularized": {
+            "difference_m2_s": {
+              "max_abs": 0.06543203636169004,
+              "rms": 0.014479476946504328
+            },
+            "counterflow_points_on_bay_strong_mask": 0,
+            "strong_counterflow_points": 0,
+            "branch_weak_points_on_bay_strong_mask": 0,
+            "strong_points": 190,
+            "threshold_m2_s": 1.2427799456239685,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          }
+        },
+        "gates": {
+          "flux": true,
+          "first_moment": true,
+          "speed": true,
+          "gradient": true,
+          "tangent_jump": true
+        }
+      }
+    },
+    {
+      "label": "interval_0_0.5",
+      "hour_index": 0,
+      "fraction": 0.5,
+      "time": 1795221000.0,
+      "float64": {
+        "cell_added_flux_m3_s": {
+          "max_abs": 9.094947017729282e-12,
+          "rms": 2.9851053410208554e-13
+        },
+        "join_flux_residual_m3_s": {
+          "max_abs": 7.275957614183426e-12,
+          "rms": 1.9366906440345183e-12
+        },
+        "join_first_moment_residual_m3_s": {
+          "max_abs": 3.751665644813329e-12,
+          "rms": 9.478547699580712e-13
+        },
+        "shore_added_flux_m3_s": {
+          "max_abs": 1.6342482922482304e-13,
+          "rms": 3.2467640614857446e-14
+        },
+        "shore_added_normal_trace_m3_s": {
+          "max_abs": 4.263256414560601e-13,
+          "rms": 8.219231700544606e-14
+        },
+        "interior_normal_jump_m3_s": {
+          "max_abs": 4.001776687800884e-11,
+          "rms": 7.114519847448043e-13
+        },
+        "cell_added_divergence_volume_m3_s": {
+          "max_abs": 1.0738020108507077e-11,
+          "rms": 3.302941176783011e-13
+        },
+        "boundary_added_net_m3_s": -1.4665602066088468e-11,
+        "open_added_m3_s": -93.19899878238728,
+        "join_added_m3_s": 93.1989987823763,
+        "minimum_H_m": 7.7550777381658555,
+        "control_max_speed_m_s": 0.880331263789894,
+        "sampled_max_speed_m_s": 0.8802977864284597,
+        "analytic_max_speed_m_s": 0.8802977864284597,
+        "max_speed_ratio": 0.9999619718589907,
+        "control_max_gradient_s_inv": 0.00035945647398490425,
+        "analytic_max_interior_gradient_s_inv": 0.0005489225707530466,
+        "max_gradient_ratio": 1.5270905115930646,
+        "max_tangent_jump_m_s": 0.3758186969252569,
+        "max_tangent_jump_over_control_max_speed": 0.4269059982117736,
+        "worst_speed_triangle": 2155,
+        "worst_gradient_triangle": 1996,
+        "spatial_trace": {
+          "control": {
+            "difference_m2_s": {
+              "max_abs": 15.147239020098503,
+              "rms": 3.3166104189626244
+            },
+            "counterflow_points_on_bay_strong_mask": 34,
+            "strong_counterflow_points": 20,
+            "branch_weak_points_on_bay_strong_mask": 40,
+            "strong_points": 191,
+            "threshold_m2_s": 1.2521495882628102,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          },
+          "gradient_regularized": {
+            "difference_m2_s": {
+              "max_abs": 0.06778580015943003,
+              "rms": 0.014683230333261268
+            },
+            "counterflow_points_on_bay_strong_mask": 0,
+            "strong_counterflow_points": 0,
+            "branch_weak_points_on_bay_strong_mask": 0,
+            "strong_points": 191,
+            "threshold_m2_s": 1.2521495882628102,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          }
+        },
+        "gates": {
+          "flux": true,
+          "first_moment": true,
+          "speed": true,
+          "gradient": true,
+          "tangent_jump": true
+        }
+      },
+      "serialized_hi_lo": {
+        "cell_added_flux_m3_s": {
+          "max_abs": 9.094947017729282e-12,
+          "rms": 3.306301851032041e-13
+        },
+        "join_flux_residual_m3_s": {
+          "max_abs": 2.546585164964199e-11,
+          "rms": 5.266292485896934e-12
+        },
+        "join_first_moment_residual_m3_s": {
+          "max_abs": 1.8189894035458565e-11,
+          "rms": 4.287823553709101e-12
+        },
+        "shore_added_flux_m3_s": {
+          "max_abs": 2.7000623958883807e-13,
+          "rms": 5.4531622834140266e-14
+        },
+        "shore_added_normal_trace_m3_s": {
+          "max_abs": 3.410605131648481e-13,
+          "rms": 5.687334991514296e-14
+        },
+        "interior_normal_jump_m3_s": {
+          "max_abs": 2.000888343900442e-11,
+          "rms": 4.676149175825346e-13
+        },
+        "cell_added_divergence_volume_m3_s": {
+          "max_abs": 7.9154034455375e-12,
+          "rms": 2.875650835827591e-13
+        },
+        "boundary_added_net_m3_s": 2.2737367544323206e-11,
+        "open_added_m3_s": -93.1989987823881,
+        "join_added_m3_s": 93.1989987824054,
+        "minimum_H_m": 7.7550777381658555,
+        "control_max_speed_m_s": 0.880331263789894,
+        "sampled_max_speed_m_s": 0.8802977864284597,
+        "analytic_max_speed_m_s": 0.8802977864284597,
+        "max_speed_ratio": 0.9999619718589907,
+        "control_max_gradient_s_inv": 0.00035945647398490425,
+        "analytic_max_interior_gradient_s_inv": 0.0005489225707530558,
+        "max_gradient_ratio": 1.5270905115930904,
+        "max_tangent_jump_m_s": 0.3758186969252566,
+        "max_tangent_jump_over_control_max_speed": 0.4269059982117733,
+        "worst_speed_triangle": 2155,
+        "worst_gradient_triangle": 1996,
+        "spatial_trace": {
+          "control": {
+            "difference_m2_s": {
+              "max_abs": 15.147239020098503,
+              "rms": 3.3166104189626244
+            },
+            "counterflow_points_on_bay_strong_mask": 34,
+            "strong_counterflow_points": 20,
+            "branch_weak_points_on_bay_strong_mask": 40,
+            "strong_points": 191,
+            "threshold_m2_s": 1.2521495882628102,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          },
+          "gradient_regularized": {
+            "difference_m2_s": {
+              "max_abs": 0.0677858001594327,
+              "rms": 0.014683230333261398
+            },
+            "counterflow_points_on_bay_strong_mask": 0,
+            "strong_counterflow_points": 0,
+            "branch_weak_points_on_bay_strong_mask": 0,
+            "strong_points": 191,
+            "threshold_m2_s": 1.2521495882628102,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          }
+        },
+        "gates": {
+          "flux": true,
+          "first_moment": true,
+          "speed": true,
+          "gradient": true,
+          "tangent_jump": true
+        }
+      }
+    },
+    {
+      "label": "interval_0_0.75",
+      "hour_index": 0,
+      "fraction": 0.75,
+      "time": 1795221900.0,
+      "float64": {
+        "cell_added_flux_m3_s": {
+          "max_abs": 7.275957614183426e-12,
+          "rms": 2.990238226781901e-13
+        },
+        "join_flux_residual_m3_s": {
+          "max_abs": 5.4569682106375694e-12,
+          "rms": 1.7613677342382502e-12
+        },
+        "join_first_moment_residual_m3_s": {
+          "max_abs": 4.433786671143025e-12,
+          "rms": 1.225250068215339e-12
+        },
+        "shore_added_flux_m3_s": {
+          "max_abs": 1.2789769243681803e-13,
+          "rms": 3.2903808115140736e-14
+        },
+        "shore_added_normal_trace_m3_s": {
+          "max_abs": 2.6290081223123707e-13,
+          "rms": 4.9894775325693955e-14
+        },
+        "interior_normal_jump_m3_s": {
+          "max_abs": 2.000888343900442e-11,
+          "rms": 5.012057452227754e-13
+        },
+        "cell_added_divergence_volume_m3_s": {
+          "max_abs": 6.645563468012049e-12,
+          "rms": 2.6312430959751745e-13
+        },
+        "boundary_added_net_m3_s": 6.139089236967266e-12,
+        "open_added_m3_s": -99.68858532643632,
+        "join_added_m3_s": 99.68858532644572,
+        "minimum_H_m": 7.818288858830929,
+        "control_max_speed_m_s": 0.9082005844144704,
+        "sampled_max_speed_m_s": 0.9083817789012152,
+        "analytic_max_speed_m_s": 0.9083817789012152,
+        "max_speed_ratio": 1.0001995093263034,
+        "control_max_gradient_s_inv": 0.00037296796821985383,
+        "analytic_max_interior_gradient_s_inv": 0.0005005819466991529,
+        "max_gradient_ratio": 1.34215801182174,
+        "max_tangent_jump_m_s": 0.382234806292299,
+        "max_tangent_jump_over_control_max_speed": 0.42087046942249123,
+        "worst_speed_triangle": 2160,
+        "worst_gradient_triangle": 1996,
+        "spatial_trace": {
+          "control": {
+            "difference_m2_s": {
+              "max_abs": 15.283835895410615,
+              "rms": 3.3189680808666866
+            },
+            "counterflow_points_on_bay_strong_mask": 32,
+            "strong_counterflow_points": 19,
+            "branch_weak_points_on_bay_strong_mask": 32,
+            "strong_points": 189,
+            "threshold_m2_s": 1.2615344452303239,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          },
+          "gradient_regularized": {
+            "difference_m2_s": {
+              "max_abs": 0.07013946363367296,
+              "rms": 0.014933785108051703
+            },
+            "counterflow_points_on_bay_strong_mask": 0,
+            "strong_counterflow_points": 0,
+            "branch_weak_points_on_bay_strong_mask": 0,
+            "strong_points": 189,
+            "threshold_m2_s": 1.2615344452303239,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          }
+        },
+        "gates": {
+          "flux": true,
+          "first_moment": true,
+          "speed": true,
+          "gradient": true,
+          "tangent_jump": true
+        }
+      },
+      "serialized_hi_lo": {
+        "cell_added_flux_m3_s": {
+          "max_abs": 2.3646862246096134e-11,
+          "rms": 5.696814853222853e-13
+        },
+        "join_flux_residual_m3_s": {
+          "max_abs": 2.1827872842550278e-11,
+          "rms": 4.889599297569369e-12
+        },
+        "join_first_moment_residual_m3_s": {
+          "max_abs": 2.134470378223341e-11,
+          "rms": 5.026141086994931e-12
+        },
+        "shore_added_flux_m3_s": {
+          "max_abs": 1.4210854715202004e-13,
+          "rms": 3.393865243307853e-14
+        },
+        "shore_added_normal_trace_m3_s": {
+          "max_abs": 4.547473508864641e-13,
+          "rms": 6.873911554564449e-14
+        },
+        "interior_normal_jump_m3_s": {
+          "max_abs": 2.000888343900442e-11,
+          "rms": 6.149537105567823e-13
+        },
+        "cell_added_divergence_volume_m3_s": {
+          "max_abs": 2.2558899819781878e-11,
+          "rms": 5.393469026724232e-13
+        },
+        "boundary_added_net_m3_s": 6.59383658785373e-12,
+        "open_added_m3_s": -99.68858532643782,
+        "join_added_m3_s": 99.6885853264439,
+        "minimum_H_m": 7.818288858830929,
+        "control_max_speed_m_s": 0.9082005844144704,
+        "sampled_max_speed_m_s": 0.9083817789012152,
+        "analytic_max_speed_m_s": 0.9083817789012152,
+        "max_speed_ratio": 1.0001995093263034,
+        "control_max_gradient_s_inv": 0.00037296796821985383,
+        "analytic_max_interior_gradient_s_inv": 0.0005005819466991629,
+        "max_gradient_ratio": 1.3421580118217669,
+        "max_tangent_jump_m_s": 0.38223480629229895,
+        "max_tangent_jump_over_control_max_speed": 0.4208704694224911,
+        "worst_speed_triangle": 2160,
+        "worst_gradient_triangle": 1996,
+        "spatial_trace": {
+          "control": {
+            "difference_m2_s": {
+              "max_abs": 15.283835895410615,
+              "rms": 3.3189680808666866
+            },
+            "counterflow_points_on_bay_strong_mask": 32,
+            "strong_counterflow_points": 19,
+            "branch_weak_points_on_bay_strong_mask": 32,
+            "strong_points": 189,
+            "threshold_m2_s": 1.2615344452303239,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          },
+          "gradient_regularized": {
+            "difference_m2_s": {
+              "max_abs": 0.07013946363367651,
+              "rms": 0.014933785108051769
+            },
+            "counterflow_points_on_bay_strong_mask": 0,
+            "strong_counterflow_points": 0,
+            "branch_weak_points_on_bay_strong_mask": 0,
+            "strong_points": 189,
+            "threshold_m2_s": 1.2615344452303239,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          }
+        },
+        "gates": {
+          "flux": true,
+          "first_moment": true,
+          "speed": true,
+          "gradient": true,
+          "tangent_jump": true
+        }
+      }
+    },
+    {
+      "label": "interval_72_0.25",
+      "hour_index": 72,
+      "fraction": 0.25,
+      "time": 1795479300.0,
+      "float64": {
+        "cell_added_flux_m3_s": {
+          "max_abs": 5.4569682106375694e-12,
+          "rms": 2.7292140083964937e-13
+        },
+        "join_flux_residual_m3_s": {
+          "max_abs": 5.002220859751105e-12,
+          "rms": 1.6321743258980429e-12
+        },
+        "join_first_moment_residual_m3_s": {
+          "max_abs": 4.931166586175095e-12,
+          "rms": 1.2176844136371335e-12
+        },
+        "shore_added_flux_m3_s": {
+          "max_abs": 2.2737367544323206e-13,
+          "rms": 5.106206912480569e-14
+        },
+        "shore_added_normal_trace_m3_s": {
+          "max_abs": 2.2737367544323206e-13,
+          "rms": 6.38613190356e-14
+        },
+        "interior_normal_jump_m3_s": {
+          "max_abs": 7.275957614183426e-12,
+          "rms": 3.7821833617025984e-13
+        },
+        "cell_added_divergence_volume_m3_s": {
+          "max_abs": 6.728092928706876e-12,
+          "rms": 2.4545436095840193e-13
+        },
+        "boundary_added_net_m3_s": 4.547473508864641e-12,
+        "open_added_m3_s": 45.95431394640627,
+        "join_added_m3_s": -45.95431394640059,
+        "minimum_H_m": 6.756630156040192,
+        "control_max_speed_m_s": 0.5662166782118696,
+        "sampled_max_speed_m_s": 0.5662787447544569,
+        "analytic_max_speed_m_s": 0.5662787447544569,
+        "max_speed_ratio": 1.0001096162387575,
+        "control_max_gradient_s_inv": 0.0003574277260547733,
+        "analytic_max_interior_gradient_s_inv": 0.0002902760139887034,
+        "max_gradient_ratio": 0.8121250614570976,
+        "max_tangent_jump_m_s": 0.3802142371855163,
+        "max_tangent_jump_over_control_max_speed": 0.6714995368667787,
+        "worst_speed_triangle": 1880,
+        "worst_gradient_triangle": 1586,
+        "spatial_trace": {
+          "control": {
+            "difference_m2_s": {
+              "max_abs": 9.309326119130613,
+              "rms": 2.6754449980354007
+            },
+            "counterflow_points_on_bay_strong_mask": 49,
+            "strong_counterflow_points": 35,
+            "branch_weak_points_on_bay_strong_mask": 44,
+            "strong_points": 254,
+            "threshold_m2_s": 0.9180188764784696,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          },
+          "gradient_regularized": {
+            "difference_m2_s": {
+              "max_abs": 0.07322761362392116,
+              "rms": 0.017020854621984115
+            },
+            "counterflow_points_on_bay_strong_mask": 0,
+            "strong_counterflow_points": 0,
+            "branch_weak_points_on_bay_strong_mask": 1,
+            "strong_points": 254,
+            "threshold_m2_s": 0.9180188764784696,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          }
+        },
+        "gates": {
+          "flux": true,
+          "first_moment": true,
+          "speed": true,
+          "gradient": true,
+          "tangent_jump": true
+        }
+      },
+      "serialized_hi_lo": {
+        "cell_added_flux_m3_s": {
+          "max_abs": 1.0913936421275139e-11,
+          "rms": 3.4927292420162567e-13
+        },
+        "join_flux_residual_m3_s": {
+          "max_abs": 9.094947017729282e-12,
+          "rms": 2.7683868849920727e-12
+        },
+        "join_first_moment_residual_m3_s": {
+          "max_abs": 1.3699263945454732e-11,
+          "rms": 3.9612446903135475e-12
+        },
+        "shore_added_flux_m3_s": {
+          "max_abs": 3.979039320256561e-13,
+          "rms": 7.627497150252735e-14
+        },
+        "shore_added_normal_trace_m3_s": {
+          "max_abs": 4.547473508864641e-13,
+          "rms": 8.104683669389063e-14
+        },
+        "interior_normal_jump_m3_s": {
+          "max_abs": 1.0913936421275139e-11,
+          "rms": 4.306181288911746e-13
+        },
+        "cell_added_divergence_volume_m3_s": {
+          "max_abs": 1.0092139393060315e-11,
+          "rms": 3.152196683764513e-13
+        },
+        "boundary_added_net_m3_s": 1.1368683772161603e-12,
+        "open_added_m3_s": 45.95431394640615,
+        "join_added_m3_s": -45.954313946407865,
+        "minimum_H_m": 6.756630156040192,
+        "control_max_speed_m_s": 0.5662166782118696,
+        "sampled_max_speed_m_s": 0.5662787447544569,
+        "analytic_max_speed_m_s": 0.5662787447544569,
+        "max_speed_ratio": 1.0001096162387575,
+        "control_max_gradient_s_inv": 0.0003574277260547733,
+        "analytic_max_interior_gradient_s_inv": 0.0002902760139887037,
+        "max_gradient_ratio": 0.8121250614570985,
+        "max_tangent_jump_m_s": 0.3802142371855166,
+        "max_tangent_jump_over_control_max_speed": 0.6714995368667792,
+        "worst_speed_triangle": 1880,
+        "worst_gradient_triangle": 1586,
+        "spatial_trace": {
+          "control": {
+            "difference_m2_s": {
+              "max_abs": 9.309326119130613,
+              "rms": 2.6754449980354007
+            },
+            "counterflow_points_on_bay_strong_mask": 49,
+            "strong_counterflow_points": 35,
+            "branch_weak_points_on_bay_strong_mask": 44,
+            "strong_points": 254,
+            "threshold_m2_s": 0.9180188764784696,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          },
+          "gradient_regularized": {
+            "difference_m2_s": {
+              "max_abs": 0.07322761362393759,
+              "rms": 0.017020854621984167
+            },
+            "counterflow_points_on_bay_strong_mask": 0,
+            "strong_counterflow_points": 0,
+            "branch_weak_points_on_bay_strong_mask": 1,
+            "strong_points": 254,
+            "threshold_m2_s": 0.9180188764784696,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          }
+        },
+        "gates": {
+          "flux": true,
+          "first_moment": true,
+          "speed": true,
+          "gradient": true,
+          "tangent_jump": true
+        }
+      }
+    },
+    {
+      "label": "interval_72_0.5",
+      "hour_index": 72,
+      "fraction": 0.5,
+      "time": 1795480200.0,
+      "float64": {
+        "cell_added_flux_m3_s": {
+          "max_abs": 4.547473508864641e-12,
+          "rms": 2.595528511097412e-13
+        },
+        "join_flux_residual_m3_s": {
+          "max_abs": 4.092726157978177e-12,
+          "rms": 1.1177575894850504e-12
+        },
+        "join_first_moment_residual_m3_s": {
+          "max_abs": 2.76578759894619e-12,
+          "rms": 7.869999393687727e-13
+        },
+        "shore_added_flux_m3_s": {
+          "max_abs": 3.979039320256561e-13,
+          "rms": 8.201757225921969e-14
+        },
+        "shore_added_normal_trace_m3_s": {
+          "max_abs": 5.684341886080801e-13,
+          "rms": 9.438534103138473e-14
+        },
+        "interior_normal_jump_m3_s": {
+          "max_abs": 9.094947017729282e-12,
+          "rms": 3.94672864274951e-13
+        },
+        "cell_added_divergence_volume_m3_s": {
+          "max_abs": 3.5471926394455206e-12,
+          "rms": 2.2170960693576082e-13
+        },
+        "boundary_added_net_m3_s": 1.8189894035458565e-12,
+        "open_added_m3_s": 45.26207717569305,
+        "join_added_m3_s": -45.26207717569048,
+        "minimum_H_m": 6.7790370321273805,
+        "control_max_speed_m_s": 0.5755244254943447,
+        "sampled_max_speed_m_s": 0.5755761404771855,
+        "analytic_max_speed_m_s": 0.5755761404771855,
+        "max_speed_ratio": 1.0000898571468908,
+        "control_max_gradient_s_inv": 0.0003807226564226227,
+        "analytic_max_interior_gradient_s_inv": 0.0003142413246010132,
+        "max_gradient_ratio": 0.8253812041387639,
+        "max_tangent_jump_m_s": 0.40476750843781856,
+        "max_tangent_jump_over_control_max_speed": 0.7033020502824792,
+        "worst_speed_triangle": 1880,
+        "worst_gradient_triangle": 1586,
+        "spatial_trace": {
+          "control": {
+            "difference_m2_s": {
+              "max_abs": 8.907178952227106,
+              "rms": 2.699168512090252
+            },
+            "counterflow_points_on_bay_strong_mask": 46,
+            "strong_counterflow_points": 31,
+            "branch_weak_points_on_bay_strong_mask": 55,
+            "strong_points": 254,
+            "threshold_m2_s": 0.9841501547148592,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          },
+          "gradient_regularized": {
+            "difference_m2_s": {
+              "max_abs": 0.07328847226535551,
+              "rms": 0.017047367118703232
+            },
+            "counterflow_points_on_bay_strong_mask": 0,
+            "strong_counterflow_points": 0,
+            "branch_weak_points_on_bay_strong_mask": 0,
+            "strong_points": 254,
+            "threshold_m2_s": 0.9841501547148592,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          }
+        },
+        "gates": {
+          "flux": true,
+          "first_moment": true,
+          "speed": true,
+          "gradient": true,
+          "tangent_jump": true
+        }
+      },
+      "serialized_hi_lo": {
+        "cell_added_flux_m3_s": {
+          "max_abs": 5.4569682106375694e-12,
+          "rms": 2.565673218305775e-13
+        },
+        "join_flux_residual_m3_s": {
+          "max_abs": 7.503331289626658e-12,
+          "rms": 2.8659501447616126e-12
+        },
+        "join_first_moment_residual_m3_s": {
+          "max_abs": 2.029310053330846e-11,
+          "rms": 4.4990776195215154e-12
+        },
+        "shore_added_flux_m3_s": {
+          "max_abs": 2.8421709430404007e-13,
+          "rms": 6.780407767090761e-14
+        },
+        "shore_added_normal_trace_m3_s": {
+          "max_abs": 3.410605131648481e-13,
+          "rms": 8.185801207272422e-14
+        },
+        "interior_normal_jump_m3_s": {
+          "max_abs": 1.2732925824820995e-11,
+          "rms": 4.752769119778478e-13
+        },
+        "cell_added_divergence_volume_m3_s": {
+          "max_abs": 4.7492420673225006e-12,
+          "rms": 2.1911173084230119e-13
+        },
+        "boundary_added_net_m3_s": 4.547473508864641e-13,
+        "open_added_m3_s": 45.262077175693065,
+        "join_added_m3_s": -45.26207717569264,
+        "minimum_H_m": 6.7790370321273805,
+        "control_max_speed_m_s": 0.5755244254943447,
+        "sampled_max_speed_m_s": 0.5755761404771855,
+        "analytic_max_speed_m_s": 0.5755761404771855,
+        "max_speed_ratio": 1.0000898571468908,
+        "control_max_gradient_s_inv": 0.0003807226564226227,
+        "analytic_max_interior_gradient_s_inv": 0.00031424132460101294,
+        "max_gradient_ratio": 0.8253812041387631,
+        "max_tangent_jump_m_s": 0.40476750843781906,
+        "max_tangent_jump_over_control_max_speed": 0.70330205028248,
+        "worst_speed_triangle": 1880,
+        "worst_gradient_triangle": 1586,
+        "spatial_trace": {
+          "control": {
+            "difference_m2_s": {
+              "max_abs": 8.907178952227106,
+              "rms": 2.699168512090252
+            },
+            "counterflow_points_on_bay_strong_mask": 46,
+            "strong_counterflow_points": 31,
+            "branch_weak_points_on_bay_strong_mask": 55,
+            "strong_points": 254,
+            "threshold_m2_s": 0.9841501547148592,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          },
+          "gradient_regularized": {
+            "difference_m2_s": {
+              "max_abs": 0.0732884722653715,
+              "rms": 0.017047367118703437
+            },
+            "counterflow_points_on_bay_strong_mask": 0,
+            "strong_counterflow_points": 0,
+            "branch_weak_points_on_bay_strong_mask": 0,
+            "strong_points": 254,
+            "threshold_m2_s": 0.9841501547148592,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          }
+        },
+        "gates": {
+          "flux": true,
+          "first_moment": true,
+          "speed": true,
+          "gradient": true,
+          "tangent_jump": true
+        }
+      }
+    },
+    {
+      "label": "interval_72_0.75",
+      "hour_index": 72,
+      "fraction": 0.75,
+      "time": 1795481100.0,
+      "float64": {
+        "cell_added_flux_m3_s": {
+          "max_abs": 9.094947017729282e-12,
+          "rms": 3.1117702105743293e-13
+        },
+        "join_flux_residual_m3_s": {
+          "max_abs": 5.4569682106375694e-12,
+          "rms": 1.6423484390070918e-12
+        },
+        "join_first_moment_residual_m3_s": {
+          "max_abs": 3.296918293926865e-12,
+          "rms": 1.0542929694587698e-12
+        },
+        "shore_added_flux_m3_s": {
+          "max_abs": 2.2737367544323206e-13,
+          "rms": 6.153458493368325e-14
+        },
+        "shore_added_normal_trace_m3_s": {
+          "max_abs": 4.547473508864641e-13,
+          "rms": 9.388245678471662e-14
+        },
+        "interior_normal_jump_m3_s": {
+          "max_abs": 1.0913936421275139e-11,
+          "rms": 4.0186442019901035e-13
+        },
+        "cell_added_divergence_volume_m3_s": {
+          "max_abs": 8.509058703952814e-12,
+          "rms": 2.7133034353214813e-13
+        },
+        "boundary_added_net_m3_s": 3.410605131648481e-12,
+        "open_added_m3_s": 33.33394817705482,
+        "join_added_m3_s": -33.333948177044704,
+        "minimum_H_m": 6.801443908214569,
+        "control_max_speed_m_s": 0.5874705759831461,
+        "sampled_max_speed_m_s": 0.5874507783694413,
+        "analytic_max_speed_m_s": 0.5874507783694413,
+        "max_speed_ratio": 0.99996630024632,
+        "control_max_gradient_s_inv": 0.0004040329036640214,
+        "analytic_max_interior_gradient_s_inv": 0.00035261882738273455,
+        "max_gradient_ratio": 0.872747798966292,
+        "max_tangent_jump_m_s": 0.429319300902352,
+        "max_tangent_jump_over_control_max_speed": 0.7307928574701393,
+        "worst_speed_triangle": 1323,
+        "worst_gradient_triangle": 1996,
+        "spatial_trace": {
+          "control": {
+            "difference_m2_s": {
+              "max_abs": 8.795867976962363,
+              "rms": 2.7586871840324663
+            },
+            "counterflow_points_on_bay_strong_mask": 50,
+            "strong_counterflow_points": 32,
+            "branch_weak_points_on_bay_strong_mask": 58,
+            "strong_points": 234,
+            "threshold_m2_s": 1.0503472198510309,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          },
+          "gradient_regularized": {
+            "difference_m2_s": {
+              "max_abs": 0.07334931968760805,
+              "rms": 0.01721487915752313
+            },
+            "counterflow_points_on_bay_strong_mask": 0,
+            "strong_counterflow_points": 0,
+            "branch_weak_points_on_bay_strong_mask": 0,
+            "strong_points": 234,
+            "threshold_m2_s": 1.0503472198510309,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          }
+        },
+        "gates": {
+          "flux": true,
+          "first_moment": true,
+          "speed": true,
+          "gradient": true,
+          "tangent_jump": true
+        }
+      },
+      "serialized_hi_lo": {
+        "cell_added_flux_m3_s": {
+          "max_abs": 5.4569682106375694e-12,
+          "rms": 2.769590779117391e-13
+        },
+        "join_flux_residual_m3_s": {
+          "max_abs": 1.1823431123048067e-11,
+          "rms": 3.986253555541745e-12
+        },
+        "join_first_moment_residual_m3_s": {
+          "max_abs": 2.616218353068689e-11,
+          "rms": 5.4825216224054075e-12
+        },
+        "shore_added_flux_m3_s": {
+          "max_abs": 2.2737367544323206e-13,
+          "rms": 5.697086788619485e-14
+        },
+        "shore_added_normal_trace_m3_s": {
+          "max_abs": 2.2737367544323206e-13,
+          "rms": 7.222462973234478e-14
+        },
+        "interior_normal_jump_m3_s": {
+          "max_abs": 1.0913936421275139e-11,
+          "rms": 4.197602212964826e-13
+        },
+        "cell_added_divergence_volume_m3_s": {
+          "max_abs": 3.710012941391614e-12,
+          "rms": 2.2420041174176122e-13
+        },
+        "boundary_added_net_m3_s": -1.0459189070388675e-11,
+        "open_added_m3_s": 33.33394817705456,
+        "join_added_m3_s": -33.33394817707085,
+        "minimum_H_m": 6.801443908214569,
+        "control_max_speed_m_s": 0.5874705759831461,
+        "sampled_max_speed_m_s": 0.5874507783694413,
+        "analytic_max_speed_m_s": 0.5874507783694413,
+        "max_speed_ratio": 0.99996630024632,
+        "control_max_gradient_s_inv": 0.0004040329036640214,
+        "analytic_max_interior_gradient_s_inv": 0.0003526188273827266,
+        "max_gradient_ratio": 0.8727477989662722,
+        "max_tangent_jump_m_s": 0.42931930090235226,
+        "max_tangent_jump_over_control_max_speed": 0.7307928574701399,
+        "worst_speed_triangle": 1323,
+        "worst_gradient_triangle": 1996,
+        "spatial_trace": {
+          "control": {
+            "difference_m2_s": {
+              "max_abs": 8.795867976962363,
+              "rms": 2.7586871840324663
+            },
+            "counterflow_points_on_bay_strong_mask": 50,
+            "strong_counterflow_points": 32,
+            "branch_weak_points_on_bay_strong_mask": 58,
+            "strong_points": 234,
+            "threshold_m2_s": 1.0503472198510309,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          },
+          "gradient_regularized": {
+            "difference_m2_s": {
+              "max_abs": 0.07334931968762781,
+              "rms": 0.017214879157523424
+            },
+            "counterflow_points_on_bay_strong_mask": 0,
+            "strong_counterflow_points": 0,
+            "branch_weak_points_on_bay_strong_mask": 0,
+            "strong_points": 234,
+            "threshold_m2_s": 1.0503472198510309,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          }
+        },
+        "gates": {
+          "flux": true,
+          "first_moment": true,
+          "speed": true,
+          "gradient": true,
+          "tangent_jump": true
+        }
+      }
+    },
+    {
+      "label": "interval_168_0.25",
+      "hour_index": 168,
+      "fraction": 0.25,
+      "time": 1795824900.0,
+      "float64": {
+        "cell_added_flux_m3_s": {
+          "max_abs": 7.275957614183426e-12,
+          "rms": 2.9851369718171237e-13
+        },
+        "join_flux_residual_m3_s": {
+          "max_abs": 6.366462912410498e-12,
+          "rms": 2.148582408890352e-12
+        },
+        "join_first_moment_residual_m3_s": {
+          "max_abs": 4.888534022029489e-12,
+          "rms": 1.3511141750177384e-12
+        },
+        "shore_added_flux_m3_s": {
+          "max_abs": 1.4210854715202004e-13,
+          "rms": 2.7667644487641426e-14
+        },
+        "shore_added_normal_trace_m3_s": {
+          "max_abs": 9.094947017729282e-13,
+          "rms": 1.6343050924016563e-13
+        },
+        "interior_normal_jump_m3_s": {
+          "max_abs": 1.2732925824820995e-11,
+          "rms": 4.3423656229100746e-13
+        },
+        "cell_added_divergence_volume_m3_s": {
+          "max_abs": 7.123863100983751e-12,
+          "rms": 2.5778314858381286e-13
+        },
+        "boundary_added_net_m3_s": 4.092726157978177e-12,
+        "open_added_m3_s": -216.69958496579017,
+        "join_added_m3_s": 216.6995849657842,
+        "minimum_H_m": 7.554152200315148,
+        "control_max_speed_m_s": 0.47690925324150496,
+        "sampled_max_speed_m_s": 0.47724054133079086,
+        "analytic_max_speed_m_s": 0.47724054133079086,
+        "max_speed_ratio": 1.0006946564509582,
+        "control_max_gradient_s_inv": 0.0006653094683397035,
+        "analytic_max_interior_gradient_s_inv": 0.0011653708969367397,
+        "max_gradient_ratio": 1.7516222936747798,
+        "max_tangent_jump_m_s": 0.3420625056857972,
+        "max_tangent_jump_over_control_max_speed": 0.717248624053386,
+        "worst_speed_triangle": 887,
+        "worst_gradient_triangle": 1996,
+        "spatial_trace": {
+          "control": {
+            "difference_m2_s": {
+              "max_abs": 10.325794745159266,
+              "rms": 2.929504770041309
+            },
+            "counterflow_points_on_bay_strong_mask": 14,
+            "strong_counterflow_points": 6,
+            "branch_weak_points_on_bay_strong_mask": 18,
+            "strong_points": 242,
+            "threshold_m2_s": 1.1739719770802948,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          },
+          "gradient_regularized": {
+            "difference_m2_s": {
+              "max_abs": 0.12235456441519749,
+              "rms": 0.017573095636160534
+            },
+            "counterflow_points_on_bay_strong_mask": 0,
+            "strong_counterflow_points": 0,
+            "branch_weak_points_on_bay_strong_mask": 1,
+            "strong_points": 242,
+            "threshold_m2_s": 1.1739719770802948,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          }
+        },
+        "gates": {
+          "flux": true,
+          "first_moment": true,
+          "speed": true,
+          "gradient": true,
+          "tangent_jump": true
+        }
+      },
+      "serialized_hi_lo": {
+        "cell_added_flux_m3_s": {
+          "max_abs": 5.4569682106375694e-12,
+          "rms": 2.887878488214871e-13
+        },
+        "join_flux_residual_m3_s": {
+          "max_abs": 1.2732925824820995e-11,
+          "rms": 4.571483815961351e-12
+        },
+        "join_first_moment_residual_m3_s": {
+          "max_abs": 2.034994395216927e-11,
+          "rms": 4.366191427987299e-12
+        },
+        "shore_added_flux_m3_s": {
+          "max_abs": 4.121147867408581e-13,
+          "rms": 8.305268212109265e-14
+        },
+        "shore_added_normal_trace_m3_s": {
+          "max_abs": 6.821210263296962e-13,
+          "rms": 9.892508968449511e-14
+        },
+        "interior_normal_jump_m3_s": {
+          "max_abs": 9.094947017729282e-12,
+          "rms": 4.1872914321062506e-13
+        },
+        "cell_added_divergence_volume_m3_s": {
+          "max_abs": 4.247243735097314e-12,
+          "rms": 2.40561067494472e-13
+        },
+        "boundary_added_net_m3_s": 1.1596057447604835e-11,
+        "open_added_m3_s": -216.69958496579017,
+        "join_added_m3_s": 216.6995849657951,
+        "minimum_H_m": 7.554152200315148,
+        "control_max_speed_m_s": 0.47690925324150496,
+        "sampled_max_speed_m_s": 0.4772405413307909,
+        "analytic_max_speed_m_s": 0.4772405413307909,
+        "max_speed_ratio": 1.0006946564509585,
+        "control_max_gradient_s_inv": 0.0006653094683397035,
+        "analytic_max_interior_gradient_s_inv": 0.0011653708969367345,
+        "max_gradient_ratio": 1.751622293674772,
+        "max_tangent_jump_m_s": 0.3420625056857958,
+        "max_tangent_jump_over_control_max_speed": 0.717248624053383,
+        "worst_speed_triangle": 887,
+        "worst_gradient_triangle": 1996,
+        "spatial_trace": {
+          "control": {
+            "difference_m2_s": {
+              "max_abs": 10.325794745159266,
+              "rms": 2.929504770041309
+            },
+            "counterflow_points_on_bay_strong_mask": 14,
+            "strong_counterflow_points": 6,
+            "branch_weak_points_on_bay_strong_mask": 18,
+            "strong_points": 242,
+            "threshold_m2_s": 1.1739719770802948,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          },
+          "gradient_regularized": {
+            "difference_m2_s": {
+              "max_abs": 0.12235456441519793,
+              "rms": 0.01757309563616041
+            },
+            "counterflow_points_on_bay_strong_mask": 0,
+            "strong_counterflow_points": 0,
+            "branch_weak_points_on_bay_strong_mask": 1,
+            "strong_points": 242,
+            "threshold_m2_s": 1.1739719770802948,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          }
+        },
+        "gates": {
+          "flux": true,
+          "first_moment": true,
+          "speed": true,
+          "gradient": true,
+          "tangent_jump": true
+        }
+      }
+    },
+    {
+      "label": "interval_168_0.5",
+      "hour_index": 168,
+      "fraction": 0.5,
+      "time": 1795825800.0,
+      "float64": {
+        "cell_added_flux_m3_s": {
+          "max_abs": 5.002220859751105e-12,
+          "rms": 2.4765021232444836e-13
+        },
+        "join_flux_residual_m3_s": {
+          "max_abs": 3.637978807091713e-12,
+          "rms": 9.9462611369803e-13
+        },
+        "join_first_moment_residual_m3_s": {
+          "max_abs": 2.7284841053187847e-12,
+          "rms": 7.047848032490893e-13
+        },
+        "shore_added_flux_m3_s": {
+          "max_abs": 4.831690603168681e-13,
+          "rms": 9.237942900039557e-14
+        },
+        "shore_added_normal_trace_m3_s": {
+          "max_abs": 1.1368683772161603e-12,
+          "rms": 1.5284826657485864e-13
+        },
+        "interior_normal_jump_m3_s": {
+          "max_abs": 8.640199666842818e-12,
+          "rms": 3.724189640326969e-13
+        },
+        "cell_added_divergence_volume_m3_s": {
+          "max_abs": 5.426699671226711e-12,
+          "rms": 2.329093930939637e-13
+        },
+        "boundary_added_net_m3_s": -6.195932655828074e-12,
+        "open_added_m3_s": -208.55306315536012,
+        "join_added_m3_s": 208.55306315535654,
+        "minimum_H_m": 7.43647556271404,
+        "control_max_speed_m_s": 0.4766686430319523,
+        "sampled_max_speed_m_s": 0.47700670229701064,
+        "analytic_max_speed_m_s": 0.47700670229701064,
+        "max_speed_ratio": 1.0007092123008303,
+        "control_max_gradient_s_inv": 0.0006029204272582776,
+        "analytic_max_interior_gradient_s_inv": 0.0010169024685797211,
+        "max_gradient_ratio": 1.686627990370117,
+        "max_tangent_jump_m_s": 0.3158118877481202,
+        "max_tangent_jump_over_control_max_speed": 0.6625396748133704,
+        "worst_speed_triangle": 887,
+        "worst_gradient_triangle": 1996,
+        "spatial_trace": {
+          "control": {
+            "difference_m2_s": {
+              "max_abs": 9.494956962795062,
+              "rms": 2.7696532040361097
+            },
+            "counterflow_points_on_bay_strong_mask": 13,
+            "strong_counterflow_points": 6,
+            "branch_weak_points_on_bay_strong_mask": 20,
+            "strong_points": 244,
+            "threshold_m2_s": 1.1543817084671462,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          },
+          "gradient_regularized": {
+            "difference_m2_s": {
+              "max_abs": 0.10947048058355885,
+              "rms": 0.016627251477230643
+            },
+            "counterflow_points_on_bay_strong_mask": 0,
+            "strong_counterflow_points": 0,
+            "branch_weak_points_on_bay_strong_mask": 0,
+            "strong_points": 244,
+            "threshold_m2_s": 1.1543817084671462,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          }
+        },
+        "gates": {
+          "flux": true,
+          "first_moment": true,
+          "speed": true,
+          "gradient": true,
+          "tangent_jump": true
+        }
+      },
+      "serialized_hi_lo": {
+        "cell_added_flux_m3_s": {
+          "max_abs": 3.637978807091713e-12,
+          "rms": 2.49632872824659e-13
+        },
+        "join_flux_residual_m3_s": {
+          "max_abs": 1.1027623258996755e-11,
+          "rms": 3.1135491816157806e-12
+        },
+        "join_first_moment_residual_m3_s": {
+          "max_abs": 1.6484591469634324e-11,
+          "rms": 3.4485486938583224e-12
+        },
+        "shore_added_flux_m3_s": {
+          "max_abs": 6.110667527536862e-13,
+          "rms": 1.135164360655628e-13
+        },
+        "shore_added_normal_trace_m3_s": {
+          "max_abs": 1.1368683772161603e-12,
+          "rms": 1.5161340827191287e-13
+        },
+        "interior_normal_jump_m3_s": {
+          "max_abs": 1.6370904631912708e-11,
+          "rms": 4.1011424691323053e-13
+        },
+        "cell_added_divergence_volume_m3_s": {
+          "max_abs": 3.2832960525710196e-12,
+          "rms": 2.1702992531706583e-13
+        },
+        "boundary_added_net_m3_s": 1.3983481039758772e-11,
+        "open_added_m3_s": -208.5530631553603,
+        "join_added_m3_s": 208.5530631553729,
+        "minimum_H_m": 7.43647556271404,
+        "control_max_speed_m_s": 0.4766686430319523,
+        "sampled_max_speed_m_s": 0.47700670229701064,
+        "analytic_max_speed_m_s": 0.47700670229701064,
+        "max_speed_ratio": 1.0007092123008303,
+        "control_max_gradient_s_inv": 0.0006029204272582776,
+        "analytic_max_interior_gradient_s_inv": 0.001016902468579711,
+        "max_gradient_ratio": 1.6866279903701,
+        "max_tangent_jump_m_s": 0.3158118877481187,
+        "max_tangent_jump_over_control_max_speed": 0.6625396748133673,
+        "worst_speed_triangle": 887,
+        "worst_gradient_triangle": 1996,
+        "spatial_trace": {
+          "control": {
+            "difference_m2_s": {
+              "max_abs": 9.494956962795062,
+              "rms": 2.7696532040361097
+            },
+            "counterflow_points_on_bay_strong_mask": 13,
+            "strong_counterflow_points": 6,
+            "branch_weak_points_on_bay_strong_mask": 20,
+            "strong_points": 244,
+            "threshold_m2_s": 1.1543817084671462,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          },
+          "gradient_regularized": {
+            "difference_m2_s": {
+              "max_abs": 0.10947048058356335,
+              "rms": 0.016627251477230695
+            },
+            "counterflow_points_on_bay_strong_mask": 0,
+            "strong_counterflow_points": 0,
+            "branch_weak_points_on_bay_strong_mask": 0,
+            "strong_points": 244,
+            "threshold_m2_s": 1.1543817084671462,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          }
+        },
+        "gates": {
+          "flux": true,
+          "first_moment": true,
+          "speed": true,
+          "gradient": true,
+          "tangent_jump": true
+        }
+      }
+    },
+    {
+      "label": "interval_168_0.75",
+      "hour_index": 168,
+      "fraction": 0.75,
+      "time": 1795826700.0,
+      "float64": {
+        "cell_added_flux_m3_s": {
+          "max_abs": 3.637978807091713e-12,
+          "rms": 2.1597468461496446e-13
+        },
+        "join_flux_residual_m3_s": {
+          "max_abs": 1.1368683772161603e-11,
+          "rms": 2.2940552333324424e-12
+        },
+        "join_first_moment_residual_m3_s": {
+          "max_abs": 5.229594535194337e-12,
+          "rms": 1.4901201795665633e-12
+        },
+        "shore_added_flux_m3_s": {
+          "max_abs": 2.7000623958883807e-13,
+          "rms": 5.079022534522264e-14
+        },
+        "shore_added_normal_trace_m3_s": {
+          "max_abs": 5.684341886080801e-13,
+          "rms": 7.59645631476046e-14
+        },
+        "interior_normal_jump_m3_s": {
+          "max_abs": 1.0913936421275139e-11,
+          "rms": 3.5739463594489576e-13
+        },
+        "cell_added_divergence_volume_m3_s": {
+          "max_abs": 3.731294436024527e-12,
+          "rms": 1.8590692791438712e-13
+        },
+        "boundary_added_net_m3_s": 8.640199666842818e-12,
+        "open_added_m3_s": -201.58005716172897,
+        "join_added_m3_s": 201.58005716173147,
+        "minimum_H_m": 7.318798925112933,
+        "control_max_speed_m_s": 0.4764921534694526,
+        "sampled_max_speed_m_s": 0.47683787623610685,
+        "analytic_max_speed_m_s": 0.47683787623610685,
+        "max_speed_ratio": 1.0007255581527144,
+        "control_max_gradient_s_inv": 0.0005406996450764669,
+        "analytic_max_interior_gradient_s_inv": 0.0008666871064622111,
+        "max_gradient_ratio": 1.6028993441259654,
+        "max_tangent_jump_m_s": 0.28971387300485407,
+        "max_tangent_jump_over_control_max_speed": 0.6080139429272413,
+        "worst_speed_triangle": 887,
+        "worst_gradient_triangle": 1996,
+        "spatial_trace": {
+          "control": {
+            "difference_m2_s": {
+              "max_abs": 9.38234272622154,
+              "rms": 2.6320734604180993
+            },
+            "counterflow_points_on_bay_strong_mask": 15,
+            "strong_counterflow_points": 8,
+            "branch_weak_points_on_bay_strong_mask": 21,
+            "strong_points": 248,
+            "threshold_m2_s": 1.1348542114194415,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          },
+          "gradient_regularized": {
+            "difference_m2_s": {
+              "max_abs": 0.0965854025887514,
+              "rms": 0.01577347582789845
+            },
+            "counterflow_points_on_bay_strong_mask": 0,
+            "strong_counterflow_points": 0,
+            "branch_weak_points_on_bay_strong_mask": 0,
+            "strong_points": 248,
+            "threshold_m2_s": 1.1348542114194415,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          }
+        },
+        "gates": {
+          "flux": true,
+          "first_moment": true,
+          "speed": true,
+          "gradient": true,
+          "tangent_jump": true
+        }
+      },
+      "serialized_hi_lo": {
+        "cell_added_flux_m3_s": {
+          "max_abs": 7.275957614183426e-12,
+          "rms": 2.5423591418530355e-13
+        },
+        "join_flux_residual_m3_s": {
+          "max_abs": 1.2050804798491299e-11,
+          "rms": 3.920442166327509e-12
+        },
+        "join_first_moment_residual_m3_s": {
+          "max_abs": 1.3564260825660313e-11,
+          "rms": 3.599698924736157e-12
+        },
+        "shore_added_flux_m3_s": {
+          "max_abs": 3.836930773104541e-13,
+          "rms": 7.455870202336792e-14
+        },
+        "shore_added_normal_trace_m3_s": {
+          "max_abs": 4.547473508864641e-13,
+          "rms": 7.889871100798031e-14
+        },
+        "interior_normal_jump_m3_s": {
+          "max_abs": 9.094947017729282e-12,
+          "rms": 3.822259920408566e-13
+        },
+        "cell_added_divergence_volume_m3_s": {
+          "max_abs": 6.728092928706876e-12,
+          "rms": 2.372724976676474e-13
+        },
+        "boundary_added_net_m3_s": -1.2505552149377763e-12,
+        "open_added_m3_s": -201.5800571617291,
+        "join_added_m3_s": 201.58005716172556,
+        "minimum_H_m": 7.318798925112933,
+        "control_max_speed_m_s": 0.4764921534694526,
+        "sampled_max_speed_m_s": 0.47683787623610685,
+        "analytic_max_speed_m_s": 0.47683787623610685,
+        "max_speed_ratio": 1.0007255581527144,
+        "control_max_gradient_s_inv": 0.0005406996450764669,
+        "analytic_max_interior_gradient_s_inv": 0.0008666871064622075,
+        "max_gradient_ratio": 1.602899344125959,
+        "max_tangent_jump_m_s": 0.2897138730048527,
+        "max_tangent_jump_over_control_max_speed": 0.6080139429272384,
+        "worst_speed_triangle": 887,
+        "worst_gradient_triangle": 1996,
+        "spatial_trace": {
+          "control": {
+            "difference_m2_s": {
+              "max_abs": 9.38234272622154,
+              "rms": 2.6320734604180993
+            },
+            "counterflow_points_on_bay_strong_mask": 15,
+            "strong_counterflow_points": 8,
+            "branch_weak_points_on_bay_strong_mask": 21,
+            "strong_points": 248,
+            "threshold_m2_s": 1.1348542114194415,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          },
+          "gradient_regularized": {
+            "difference_m2_s": {
+              "max_abs": 0.09658540258875326,
+              "rms": 0.015773475827898634
+            },
+            "counterflow_points_on_bay_strong_mask": 0,
+            "strong_counterflow_points": 0,
+            "branch_weak_points_on_bay_strong_mask": 0,
+            "strong_points": 248,
+            "threshold_m2_s": 1.1348542114194415,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          }
+        },
+        "gates": {
+          "flux": true,
+          "first_moment": true,
+          "speed": true,
+          "gradient": true,
+          "tangent_jump": true
+        }
+      }
+    },
+    {
+      "label": "interval_335_0.25",
+      "hour_index": 335,
+      "fraction": 0.25,
+      "time": 1796426100.0,
+      "float64": {
+        "cell_added_flux_m3_s": {
+          "max_abs": 2.7284841053187847e-12,
+          "rms": 1.9668847806145939e-13
+        },
+        "join_flux_residual_m3_s": {
+          "max_abs": 1.0913936421275139e-11,
+          "rms": 2.555976962607813e-12
+        },
+        "join_first_moment_residual_m3_s": {
+          "max_abs": 4.547473508864641e-12,
+          "rms": 1.4348160454830808e-12
+        },
+        "shore_added_flux_m3_s": {
+          "max_abs": 1.1368683772161603e-13,
+          "rms": 2.4387922543747025e-14
+        },
+        "shore_added_normal_trace_m3_s": {
+          "max_abs": 1.1368683772161603e-13,
+          "rms": 3.2645339235995046e-14
+        },
+        "interior_normal_jump_m3_s": {
+          "max_abs": 1.2505552149377763e-11,
+          "rms": 3.1921189390122127e-13
+        },
+        "cell_added_divergence_volume_m3_s": {
+          "max_abs": 2.8377541115564164e-12,
+          "rms": 1.8013985871753797e-13
+        },
+        "boundary_added_net_m3_s": -6.679101716144942e-12,
+        "open_added_m3_s": 165.4585273679984,
+        "join_added_m3_s": -165.45852736800225,
+        "minimum_H_m": 7.179347876310349,
+        "control_max_speed_m_s": 0.4784122165131661,
+        "sampled_max_speed_m_s": 0.4784303315519629,
+        "analytic_max_speed_m_s": 0.4784303315519629,
+        "max_speed_ratio": 1.0000378649168469,
+        "control_max_gradient_s_inv": 0.0006830670947323246,
+        "analytic_max_interior_gradient_s_inv": 0.0016778217567291053,
+        "max_gradient_ratio": 2.4563059319767087,
+        "max_tangent_jump_m_s": 0.46263978971577757,
+        "max_tangent_jump_over_control_max_speed": 0.967031722324435,
+        "worst_speed_triangle": 848,
+        "worst_gradient_triangle": 1996,
+        "spatial_trace": {
+          "control": {
+            "difference_m2_s": {
+              "max_abs": 11.296817186975101,
+              "rms": 3.1454958264189536
+            },
+            "counterflow_points_on_bay_strong_mask": 2,
+            "strong_counterflow_points": 1,
+            "branch_weak_points_on_bay_strong_mask": 21,
+            "strong_points": 197,
+            "threshold_m2_s": 2.1613321056943873,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          },
+          "gradient_regularized": {
+            "difference_m2_s": {
+              "max_abs": 0.16320733546366867,
+              "rms": 0.023068553448687523
+            },
+            "counterflow_points_on_bay_strong_mask": 0,
+            "strong_counterflow_points": 0,
+            "branch_weak_points_on_bay_strong_mask": 0,
+            "strong_points": 197,
+            "threshold_m2_s": 2.1613321056943873,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          }
+        },
+        "gates": {
+          "flux": true,
+          "first_moment": true,
+          "speed": true,
+          "gradient": false,
+          "tangent_jump": true
+        }
+      },
+      "serialized_hi_lo": {
+        "cell_added_flux_m3_s": {
+          "max_abs": 1.2732925824820995e-11,
+          "rms": 3.3078404051139347e-13
+        },
+        "join_flux_residual_m3_s": {
+          "max_abs": 2.1827872842550278e-11,
+          "rms": 4.576506688198528e-12
+        },
+        "join_first_moment_residual_m3_s": {
+          "max_abs": 1.0913936421275139e-11,
+          "rms": 3.8348478682687175e-12
+        },
+        "shore_added_flux_m3_s": {
+          "max_abs": 1.7053025658242404e-13,
+          "rms": 3.253483783045684e-14
+        },
+        "shore_added_normal_trace_m3_s": {
+          "max_abs": 2.2737367544323206e-13,
+          "rms": 4.031272106800816e-14
+        },
+        "interior_normal_jump_m3_s": {
+          "max_abs": 1.2278178473934531e-11,
+          "rms": 3.3072729547901634e-13
+        },
+        "cell_added_divergence_volume_m3_s": {
+          "max_abs": 1.12960844324271e-11,
+          "rms": 3.0427038462335345e-13
+        },
+        "boundary_added_net_m3_s": 3.495870259939693e-12,
+        "open_added_m3_s": 165.4585273679985,
+        "join_added_m3_s": -165.45852736799588,
+        "minimum_H_m": 7.179347876310349,
+        "control_max_speed_m_s": 0.4784122165131661,
+        "sampled_max_speed_m_s": 0.4784303315519629,
+        "analytic_max_speed_m_s": 0.4784303315519629,
+        "max_speed_ratio": 1.0000378649168469,
+        "control_max_gradient_s_inv": 0.0006830670947323246,
+        "analytic_max_interior_gradient_s_inv": 0.0016778217567290773,
+        "max_gradient_ratio": 2.456305931976668,
+        "max_tangent_jump_m_s": 0.46263978971577496,
+        "max_tangent_jump_over_control_max_speed": 0.9670317223244296,
+        "worst_speed_triangle": 848,
+        "worst_gradient_triangle": 1996,
+        "spatial_trace": {
+          "control": {
+            "difference_m2_s": {
+              "max_abs": 11.296817186975101,
+              "rms": 3.1454958264189536
+            },
+            "counterflow_points_on_bay_strong_mask": 2,
+            "strong_counterflow_points": 1,
+            "branch_weak_points_on_bay_strong_mask": 21,
+            "strong_points": 197,
+            "threshold_m2_s": 2.1613321056943873,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          },
+          "gradient_regularized": {
+            "difference_m2_s": {
+              "max_abs": 0.16320733546367672,
+              "rms": 0.023068553448687634
+            },
+            "counterflow_points_on_bay_strong_mask": 0,
+            "strong_counterflow_points": 0,
+            "branch_weak_points_on_bay_strong_mask": 0,
+            "strong_points": 197,
+            "threshold_m2_s": 2.1613321056943873,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          }
+        },
+        "gates": {
+          "flux": true,
+          "first_moment": true,
+          "speed": true,
+          "gradient": false,
+          "tangent_jump": true
+        }
+      }
+    },
+    {
+      "label": "interval_335_0.5",
+      "hour_index": 335,
+      "fraction": 0.5,
+      "time": 1796427000.0,
+      "float64": {
+        "cell_added_flux_m3_s": {
+          "max_abs": 4.092726157978177e-12,
+          "rms": 2.025738276254444e-13
+        },
+        "join_flux_residual_m3_s": {
+          "max_abs": 1.4551915228366852e-11,
+          "rms": 2.4124916439148136e-12
+        },
+        "join_first_moment_residual_m3_s": {
+          "max_abs": 1.3642420526593924e-12,
+          "rms": 5.239640364148552e-13
+        },
+        "shore_added_flux_m3_s": {
+          "max_abs": 5.684341886080802e-14,
+          "rms": 1.2474250987589622e-14
+        },
+        "shore_added_normal_trace_m3_s": {
+          "max_abs": 1.1368683772161603e-13,
+          "rms": 1.9155475042365227e-14
+        },
+        "interior_normal_jump_m3_s": {
+          "max_abs": 7.275957614183426e-12,
+          "rms": 3.031919714069052e-13
+        },
+        "cell_added_divergence_volume_m3_s": {
+          "max_abs": 4.1743843624820855e-12,
+          "rms": 1.7331806651200435e-13
+        },
+        "boundary_added_net_m3_s": 1.1965539670200087e-11,
+        "open_added_m3_s": 164.17300144780347,
+        "join_added_m3_s": -164.17300144779074,
+        "minimum_H_m": 7.231990311145783,
+        "control_max_speed_m_s": 0.47660075011464165,
+        "sampled_max_speed_m_s": 0.4766145503100031,
+        "analytic_max_speed_m_s": 0.4766145503100031,
+        "max_speed_ratio": 1.0000289554629491,
+        "control_max_gradient_s_inv": 0.0006636299676418775,
+        "analytic_max_interior_gradient_s_inv": 0.001626059194440288,
+        "max_gradient_ratio": 2.450249798420462,
+        "max_tangent_jump_m_s": 0.4529515102278521,
+        "max_tangent_jump_over_control_max_speed": 0.9503793481627947,
+        "worst_speed_triangle": 848,
+        "worst_gradient_triangle": 1996,
+        "spatial_trace": {
+          "control": {
+            "difference_m2_s": {
+              "max_abs": 11.153073404576585,
+              "rms": 3.0841526341859637
+            },
+            "counterflow_points_on_bay_strong_mask": 3,
+            "strong_counterflow_points": 0,
+            "branch_weak_points_on_bay_strong_mask": 22,
+            "strong_points": 198,
+            "threshold_m2_s": 2.179133574115737,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          },
+          "gradient_regularized": {
+            "difference_m2_s": {
+              "max_abs": 0.15845361518726012,
+              "rms": 0.022774726798105247
+            },
+            "counterflow_points_on_bay_strong_mask": 0,
+            "strong_counterflow_points": 0,
+            "branch_weak_points_on_bay_strong_mask": 0,
+            "strong_points": 198,
+            "threshold_m2_s": 2.179133574115737,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          }
+        },
+        "gates": {
+          "flux": true,
+          "first_moment": true,
+          "speed": true,
+          "gradient": false,
+          "tangent_jump": true
+        }
+      },
+      "serialized_hi_lo": {
+        "cell_added_flux_m3_s": {
+          "max_abs": 3.637978807091713e-12,
+          "rms": 2.0093785127482737e-13
+        },
+        "join_flux_residual_m3_s": {
+          "max_abs": 1.4551915228366852e-11,
+          "rms": 3.0510862072281262e-12
+        },
+        "join_first_moment_residual_m3_s": {
+          "max_abs": 9.322320693172514e-12,
+          "rms": 2.956299035296164e-12
+        },
+        "shore_added_flux_m3_s": {
+          "max_abs": 1.1368683772161603e-13,
+          "rms": 2.4105066130140734e-14
+        },
+        "shore_added_normal_trace_m3_s": {
+          "max_abs": 1.7053025658242404e-13,
+          "rms": 3.901476538105966e-14
+        },
+        "interior_normal_jump_m3_s": {
+          "max_abs": 1.1823431123048067e-11,
+          "rms": 3.580479244302234e-13
+        },
+        "cell_added_divergence_volume_m3_s": {
+          "max_abs": 2.326571023509867e-12,
+          "rms": 1.5642955324519985e-13
+        },
+        "boundary_added_net_m3_s": 2.1316282072803006e-11,
+        "open_added_m3_s": 164.1730014478035,
+        "join_added_m3_s": -164.17300144778528,
+        "minimum_H_m": 7.231990311145783,
+        "control_max_speed_m_s": 0.47660075011464165,
+        "sampled_max_speed_m_s": 0.4766145503100031,
+        "analytic_max_speed_m_s": 0.4766145503100031,
+        "max_speed_ratio": 1.0000289554629491,
+        "control_max_gradient_s_inv": 0.0006636299676418775,
+        "analytic_max_interior_gradient_s_inv": 0.001626059194440295,
+        "max_gradient_ratio": 2.4502497984204723,
+        "max_tangent_jump_m_s": 0.4529515102278521,
+        "max_tangent_jump_over_control_max_speed": 0.9503793481627947,
+        "worst_speed_triangle": 848,
+        "worst_gradient_triangle": 1996,
+        "spatial_trace": {
+          "control": {
+            "difference_m2_s": {
+              "max_abs": 11.153073404576585,
+              "rms": 3.0841526341859637
+            },
+            "counterflow_points_on_bay_strong_mask": 3,
+            "strong_counterflow_points": 0,
+            "branch_weak_points_on_bay_strong_mask": 22,
+            "strong_points": 198,
+            "threshold_m2_s": 2.179133574115737,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          },
+          "gradient_regularized": {
+            "difference_m2_s": {
+              "max_abs": 0.15845361518726012,
+              "rms": 0.02277472679810528
+            },
+            "counterflow_points_on_bay_strong_mask": 0,
+            "strong_counterflow_points": 0,
+            "branch_weak_points_on_bay_strong_mask": 0,
+            "strong_points": 198,
+            "threshold_m2_s": 2.179133574115737,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          }
+        },
+        "gates": {
+          "flux": true,
+          "first_moment": true,
+          "speed": true,
+          "gradient": false,
+          "tangent_jump": true
+        }
+      }
+    },
+    {
+      "label": "interval_335_0.75",
+      "hour_index": 335,
+      "fraction": 0.75,
+      "time": 1796427900.0,
+      "float64": {
+        "cell_added_flux_m3_s": {
+          "max_abs": 3.637978807091713e-12,
+          "rms": 2.213825838519885e-13
+        },
+        "join_flux_residual_m3_s": {
+          "max_abs": 7.275957614183426e-12,
+          "rms": 2.155144136601292e-12
+        },
+        "join_first_moment_residual_m3_s": {
+          "max_abs": 3.865352482534945e-12,
+          "rms": 1.2078629405053852e-12
+        },
+        "shore_added_flux_m3_s": {
+          "max_abs": 6.394884621840902e-14,
+          "rms": 1.7171324224521466e-14
+        },
+        "shore_added_normal_trace_m3_s": {
+          "max_abs": 1.7053025658242404e-13,
+          "rms": 2.938914745465068e-14
+        },
+        "interior_normal_jump_m3_s": {
+          "max_abs": 9.777068044058979e-12,
+          "rms": 3.312403151058135e-13
+        },
+        "cell_added_divergence_volume_m3_s": {
+          "max_abs": 2.5046306174892513e-12,
+          "rms": 1.681068201966006e-13
+        },
+        "boundary_added_net_m3_s": -1.1084466677857563e-12,
+        "open_added_m3_s": 151.5438817486908,
+        "join_added_m3_s": -151.543881748682,
+        "minimum_H_m": 7.284632745981217,
+        "control_max_speed_m_s": 0.4751389318257388,
+        "sampled_max_speed_m_s": 0.47514809000597635,
+        "analytic_max_speed_m_s": 0.47514809000597635,
+        "max_speed_ratio": 1.0000192747418157,
+        "control_max_gradient_s_inv": 0.0006442001273764912,
+        "analytic_max_interior_gradient_s_inv": 0.001574351263132499,
+        "max_gradient_ratio": 2.443885364543552,
+        "max_tangent_jump_m_s": 0.44320227831697234,
+        "max_tangent_jump_over_control_max_speed": 0.9327845996831944,
+        "worst_speed_triangle": 848,
+        "worst_gradient_triangle": 1996,
+        "spatial_trace": {
+          "control": {
+            "difference_m2_s": {
+              "max_abs": 11.009127541848073,
+              "rms": 3.027551108054615
+            },
+            "counterflow_points_on_bay_strong_mask": 4,
+            "strong_counterflow_points": 0,
+            "branch_weak_points_on_bay_strong_mask": 16,
+            "strong_points": 192,
+            "threshold_m2_s": 2.1969606237680255,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          },
+          "gradient_regularized": {
+            "difference_m2_s": {
+              "max_abs": 0.15369998314944885,
+              "rms": 0.022506898001979414
+            },
+            "counterflow_points_on_bay_strong_mask": 0,
+            "strong_counterflow_points": 0,
+            "branch_weak_points_on_bay_strong_mask": 0,
+            "strong_points": 192,
+            "threshold_m2_s": 2.1969606237680255,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          }
+        },
+        "gates": {
+          "flux": true,
+          "first_moment": true,
+          "speed": true,
+          "gradient": false,
+          "tangent_jump": true
+        }
+      },
+      "serialized_hi_lo": {
+        "cell_added_flux_m3_s": {
+          "max_abs": 6.366462912410498e-12,
+          "rms": 2.1977084687037676e-13
+        },
+        "join_flux_residual_m3_s": {
+          "max_abs": 1.0913936421275139e-11,
+          "rms": 3.293945337758199e-12
+        },
+        "join_first_moment_residual_m3_s": {
+          "max_abs": 8.86757334228605e-12,
+          "rms": 2.841589035269606e-12
+        },
+        "shore_added_flux_m3_s": {
+          "max_abs": 2.842170943040401e-14,
+          "rms": 5.99309537574357e-15
+        },
+        "shore_added_normal_trace_m3_s": {
+          "max_abs": 1.1368683772161603e-13,
+          "rms": 1.776097845745456e-14
+        },
+        "interior_normal_jump_m3_s": {
+          "max_abs": 9.549694368615746e-12,
+          "rms": 3.033397502865519e-13
+        },
+        "cell_added_divergence_volume_m3_s": {
+          "max_abs": 7.773649501885315e-12,
+          "rms": 2.1205273401227136e-13
+        },
+        "boundary_added_net_m3_s": 1.3415046851150692e-11,
+        "open_added_m3_s": 151.54388174869084,
+        "join_added_m3_s": -151.543881748682,
+        "minimum_H_m": 7.284632745981217,
+        "control_max_speed_m_s": 0.4751389318257388,
+        "sampled_max_speed_m_s": 0.47514809000597635,
+        "analytic_max_speed_m_s": 0.47514809000597635,
+        "max_speed_ratio": 1.0000192747418157,
+        "control_max_gradient_s_inv": 0.0006442001273764912,
+        "analytic_max_interior_gradient_s_inv": 0.00157435126313252,
+        "max_gradient_ratio": 2.4438853645435845,
+        "max_tangent_jump_m_s": 0.4432022783169738,
+        "max_tangent_jump_over_control_max_speed": 0.9327845996831974,
+        "worst_speed_triangle": 848,
+        "worst_gradient_triangle": 1996,
+        "spatial_trace": {
+          "control": {
+            "difference_m2_s": {
+              "max_abs": 11.009127541848073,
+              "rms": 3.027551108054615
+            },
+            "counterflow_points_on_bay_strong_mask": 4,
+            "strong_counterflow_points": 0,
+            "branch_weak_points_on_bay_strong_mask": 16,
+            "strong_points": 192,
+            "threshold_m2_s": 2.1969606237680255,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          },
+          "gradient_regularized": {
+            "difference_m2_s": {
+              "max_abs": 0.1536999831494573,
+              "rms": 0.022506898001979286
+            },
+            "counterflow_points_on_bay_strong_mask": 0,
+            "strong_counterflow_points": 0,
+            "branch_weak_points_on_bay_strong_mask": 0,
+            "strong_points": 192,
+            "threshold_m2_s": 2.1969606237680255,
+            "points": 330,
+            "mask": "same fixed Bay-strong mask for both branches"
+          }
+        },
+        "gates": {
+          "flux": true,
+          "first_moment": true,
+          "speed": true,
+          "gradient": false,
+          "tangent_jump": true
+        }
+      }
+    }
+  ],
+  "points": 16,
+  "gate_failures": {
+    "flux": 0,
+    "first_moment": 0,
+    "speed": 0,
+    "gradient": 4,
+    "tangent_jump": 0
+  },
+  "maximum_gradient_ratio": 2.456305931976668,
+  "maximum_speed_ratio": 1.0007255581527144,
+  "maximum_tangent_ratio": 0.9670317223244296,
+  "input_sha256": "300054746441f531f7da0dd9a91b52942b61a6e86055198c83be02df9004b86c",
+  "geometry_sha256": {
+    "bay": "d1f129edcc89156c97da6b7adb027f7f223af2f7abd03277205867b693da294b",
+    "coast": "9a63412a938b98d2af39d0c123d761717e29942084f7961b39c97d3dd769a89d"
+  },
+  "quadrature_relative_norm_8_to_16": 1.1983380569972951e-08,
+  "elapsed_seconds": 3.600755959021626
+}

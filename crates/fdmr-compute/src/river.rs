@@ -181,17 +181,10 @@ impl RiverTracer {
     /// # Errors
     /// If the file is not a quality file for this reach.
     pub fn load_quality(&mut self, bytes: &[u8]) -> Result<(), EngineError> {
+        let elements = self.elements();
         self.quality
-            .load_day(bytes, &[])
-            .map_err(EngineError::Format)?;
-        if self.quality.elements != self.elements() {
-            return Err(EngineError::WrongReach(format!(
-                "quality file has {} elements, expected {}",
-                self.quality.elements,
-                self.elements()
-            )));
-        }
-        Ok(())
+            .load_day(bytes, &[], elements)
+            .map_err(EngineError::Format)
     }
 
     /// A water-quality field's value now where each flow particle is, in the

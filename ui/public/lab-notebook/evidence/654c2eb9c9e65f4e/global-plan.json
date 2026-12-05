@@ -1,0 +1,16 @@
+{
+  "id": "coastal-join-single-global-gradient-regularization",
+  "declared_utc": "2026-12-05T19:52:35Z",
+  "status": "frozen before global regularized candidate outcomes",
+  "context": "The local compatibility study passed necessary bounds but proves no global feasibility. E3/E4 outcomes and earlier radar scores are known; this is retained development support.",
+  "input_sha256": "300054746441f531f7da0dd9a91b52942b61a6e86055198c83be02df9004b86c",
+  "representation": "Original globally continuous P2 streamfunction and direct linear divergence-free transport q=rot(grad psi); actual velocity is unchanged base plus q/H at the query point. Exact original seam zeroth/first moments, shore no-added-flow and free external balancing remain unchanged.",
+  "one_objective": "Integral [|q|^2/Href + ell_K^2*Href*||grad(q/Href)||_F^2] dA, where Href is unchanged published still-water bed depth and ell_K^2 is the mean of the triangle's three squared edge lengths. Relative weight exactly 1. Fixed 16x16 Duffy-Gauss quadrature; 8x8 comparison retained diagnostically. No sweep or observation-selected coefficient.",
+  "meaning": "Numerical regularization of the correction on the existing mesh scale, not a new physical viscosity or momentum solution. Correction-only gradient penalty preserves exactly zero correction for zero mismatch. True-depth/level carrier remains unchanged in every physical gate.",
+  "time": "Fixed geometry/depth matrix and quadratic source boundary moments preserve exact quadratic coefficient interpolation using endpoints and midpoint bubble. Both float64 and decoded float32 high/low coefficients tested.",
+  "support": {"development_hours": [0,72,168,336], "development_intervals": [0,72,168,335], "fractions": [0.25,0.5,0.75], "full_points_if_development_passes": 1345},
+  "gates": {"flux_m3_s": 0.01, "first_moment_m3_s": 0.01, "maximum_speed_over_control": 2.0, "maximum_continuous_gradient_over_control": 2.0, "maximum_interior_tangent_jump_over_control_speed": 1.0, "admission": "Every old E4 development gate must pass before full cohort. Every full-cohort gate then required before native/current work. Actual native parity and frozen identical observation masks versus raw/control/zero/repeat required before dye. No automatic production promotion."},
+  "manufactured": ["Uniform transport over constant depth retains the analytic field.", "Zero boundary mismatch yields exactly zero correction.", "Depth-tangent constant velocity has zero correction-gradient penalty.", "Positive semidefinite added energy, quadrature and exact quadratic-time interpolation are checked."],
+  "resources": {"slice": "fdmr-research-hour.slice", "cpu": 2, "memory_gib": 6, "swap_bytes": 0, "numerical_threads": 1, "development_timeout_seconds": 300, "full_timeout_seconds": 600},
+  "stop": "One declared objective experiment only, then science stops for code and documentation audit. Failure is retained; no revised weight or hidden relaxation. All public files under 8000000 bytes."
+}

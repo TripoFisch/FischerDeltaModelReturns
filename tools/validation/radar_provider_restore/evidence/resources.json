@@ -1,0 +1,14 @@
+{
+  "limits": {
+    "cpu": 1,
+    "memory_gib": 3,
+    "swap": 0,
+    "slice": "fdmr-research-hour.slice",
+    "numerical_threads": 1
+  },
+  "reproduction": {
+    "cpu_seconds": 0.528473,
+    "memory_peak_bytes": 395132928
+  },
+  "resource_note": "During the brief overlap with I/O-bound legacy controls, quotas were reduced to 1%+99%; no model or native solver ran. Initial acquisition/cold units were garbage-collected after successful exit; final CPU totals were not retained. Their actual request and case wall times remain in raw receipts."
+}

@@ -145,10 +145,11 @@ def to_rho(g: Grid, u: np.ndarray, v: np.ndarray) -> tuple[np.ndarray, np.ndarra
     """A current on the faces (u: ... x eta x (xi + 1), v: ... x (eta + 1) x
     xi, as the window's faces; any leading levels) at the rho points, eastward and northward: each component
     the mean of its two faces that are water (none: still), then turned from
-    the grid's axes by its angle."""
+    the grid's axes by its angle. A missing wet face makes that current
+    unknown; a land face is excluded, not mistaken for a missing reading."""
     def mean2(a, b, ma, mb):
-        a = np.where(ma & np.isfinite(a), a, 0.0)
-        b = np.where(mb & np.isfinite(b), b, 0.0)
+        a = np.where(ma, np.where(np.isfinite(a), a, np.nan), 0.0)
+        b = np.where(mb, np.where(np.isfinite(b), b, np.nan), 0.0)
         n = ma.astype(float) + mb.astype(float)
         return np.where(n > 0, (a + b) / np.where(n > 0, n, 1.0), 0.0)
 

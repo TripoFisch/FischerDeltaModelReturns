@@ -260,7 +260,8 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
         "flow": [Maths("noaa-fvcom-forecast", "NOAA's operational FVCOM forecast for the bay, coarsened: currents depth-averaged; "
                        "temperature and salinity depth-averaged and in the region's layers (from NOAA's sigma layers, layer-remap)",
                        "NOAA CO-OPS operational forecast system (ref:noaa_ofs; FVCOM: Chen, Liu and Beardsley 2003, ref:chen2003fvcom)", "fdmr_plugins.fvcom")],
-        "outflow-correction": [Maths("network-outflow-match", "The mesh's net flow across its join made to carry the network's",
+        "outflow-correction": [Maths("network-outflow-match", "The mesh's reported section flow across its join made to carry the network's; "
+                                     "not a proof of local water continuity or conservative ambient salt/heat coupling",
                                      "Continuity across the join (ref:chow1959); the least change that does it, the gradient of a potential "
                                      "(zero at the open sea, no flow through land), as in mass-consistent field adjustment (Sherman 1978, ref:sherman1978)",
                                      "fdmr_plugins.fvcom.correct")],
@@ -318,7 +319,8 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                              "(2.2 cm mean miss against a tide of 0.59 m, 29 Nov 2026)",
                              "fdmr_plugins.roms.fields between")],
         "join-correction": [Maths("mesh-join-match",
-                                  "The coastal mesh's flow across its join with the bay mesh, part by part, made the bay's each hour",
+                                  "The coastal mesh's reported section flow across its join with the bay mesh, part by part, made the bay's each hour; "
+                                  "source levels and local continuity remain separate unresolved checks",
                                   "Continuity across the join (ref:chow1959); the least change that does it, the gradient of a potential "
                                   "(zero at the open sea, no flow through land), as in mass-consistent field adjustment (Sherman 1978, ref:sherman1978)",
                                   "fdmr_plugins.meshjoin, fdmr_plugins.fvcom.correct match_crossings")],

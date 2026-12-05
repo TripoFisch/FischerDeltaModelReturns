@@ -101,8 +101,22 @@ export function linePart(line: [number, number][], from = 0, to = 1): [number, n
  * sideways by `lateral` (-1..1) x `halfWidthM`. */
 export function pointOnLine(line: [number, number][], cum: Float64Array, f: number, lateral = 0, halfWidthM = 0): [number, number] {
   if (line.length < 2) return line[0] ?? [0, 0];
+  // First segment whose end reaches f. A lower bound keeps the original
+  // choice at a bend or repeated vertex, without scanning every earlier bend
+  // for every particle in every frame.
   let i = 1;
-  while (i < cum.length - 1 && cum[i] < f) i++;
+  if (cum.length < 64) {
+    // Most published channels have only a few vertices: the short scan is
+    // cheaper there. Use the lower bound only for detailed mapped shapes.
+    while (i < cum.length - 1 && cum[i] < f) i++;
+  } else {
+    let end = cum.length - 1;
+    while (i < end) {
+      const mid = (i + end) >> 1;
+      if (cum[mid] < f) i = mid + 1;
+      else end = mid;
+    }
+  }
   const seg = cum[i] - cum[i - 1] || 1;
   const g = Math.min(1, Math.max(0, (f - cum[i - 1]) / seg));
   const [x0, y0] = line[i - 1];

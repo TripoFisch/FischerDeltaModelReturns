@@ -160,8 +160,6 @@ export function createMap(container: HTMLElement, reach: Reach, region: string, 
   return map;
 }
 
-/** Draw a channel network's channels (docs/format.md, network reaches), each
- * coloured later by its current speed (drawNetworks). */
 // The first view: the river, widened to each reach as it loads, unless the
 // address held a view or the visitor has moved the map since.
 let viewBounds: [number, number, number, number] | null = null;

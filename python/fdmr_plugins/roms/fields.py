@@ -89,7 +89,9 @@ def box(g: Grid, raw: Mapping[str, np.ndarray], bounds: np.ndarray | None = None
         a = np.where(np.abs(a) > 1e30, np.nan, a)
         return a if mask is None else np.where(mask, a, np.nan)
 
-    zeta = np.nan_to_num(clean(raw["zeta"], g.mask))
+    # A missing wet-cell level is unknown, not zero at the vertical datum.
+    # Thickness-weighted fields that require this level also remain unknown.
+    zeta = clean(raw["zeta"], g.mask)
     frac = interfaces(g, zeta, upper_m)
     land = lambda a: np.where(g.mask, a, np.nan)  # noqa: E731
     views = {}

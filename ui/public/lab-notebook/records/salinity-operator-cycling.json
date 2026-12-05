@@ -16,10 +16,10 @@
     "Shared-support daily, quarter-hour, regional, lead-time and tidal errors, with all gains and harms."
   ],
   "results": [
-    "Daily MAE once \u2192 three analyses, \u00b5S/cm: Sep 03 468.735\u2192455.264; Sep 18 577.084\u2192555.933; Oct 03 626.952\u2192614.781; Oct 18 581.549\u2192593.837; Nov 02 514.468\u2192543.782; storm 538.757\u2192547.715.",
-    "Twenty-seven station-event MAEs improve and twenty-one worsen relative to once. November 2 harms include Collinsville +150.4, Emmaton +54.9 and Antioch +100.5 \u00b5S/cm. All station and daily harms remain archived.",
-    "Storm days 8\u201314 MAE rises from 488.643 with once initialization to 497.558 with cycling; free is 453.270. Changing the endpoint innovation operator does not remove the qualitative regression.",
-    "The three September 3 analysis increments sum to \u2212655.784 billion EC\u00b7m\u00b3, whereas net inventory at origin differs from free by \u2212666.356 billion after physical exchange. November 2 gives +312.312 and +227.748 billion respectively. These are accounting quantities, not physical kilograms of salt.",
+    "Daily MAE once → three analyses, µS/cm: Sep 03 468.735→455.264; Sep 18 577.084→555.933; Oct 03 626.952→614.781; Oct 18 581.549→593.837; Nov 02 514.468→543.782; storm 538.757→547.715.",
+    "Twenty-seven station-event MAEs improve and twenty-one worsen relative to once. November 2 harms include Collinsville +150.4, Emmaton +54.9 and Antioch +100.5 µS/cm. All station and daily harms remain archived.",
+    "Storm days 8–14 MAE rises from 488.643 with once initialization to 497.558 with cycling; free is 453.270. Changing the endpoint innovation operator does not remove the qualitative regression.",
+    "The three September 3 analysis increments sum to −655.784 billion EC·m³, whereas net inventory at origin differs from free by −666.356 billion after physical exchange. November 2 gives +312.312 and +227.748 billion respectively. These are accounting quantities, not physical kilograms of salt.",
     "On common causal-baseline support, all three simple controls beat cycling in the first four cases. Cycling loses the once-initialized November advantage over the 25-hour mean and prior-day repeat, and narrowly loses to prior-day repeat in the storm.",
     "The independent NumPy audit passes 109,498 checks,1,104 station-branch-panel rows and 15,410 accepted daily branch rows. Maximum normalized inventory residual across the retained controls and cycling branches is 1.6434e-9."
   ],
@@ -106,7 +106,14 @@
     {
       "date": "2026-12-04",
       "note": "Completed all six declared cycling cases with exact once-control parity; retained the three aggregate regressions and every local harm."
+    },
+    {
+      "date": "2026-12-05",
+      "note": "Reviewed explicit physics, prediction and decision badges during the publication audit. Removed automatic keyword inference, which could mistake negated gains or retention of a control for candidate success. Original measurements, result prose and evidence are unchanged."
     }
   ],
-  "source_commit": "36d350b359a3c3c549ec613bd45c665537447564"
+  "source_commit": "36d350b359a3c3c549ec613bd45c665537447564",
+  "physics_verdict": "supported",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject"
 }
