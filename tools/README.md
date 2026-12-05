@@ -9,6 +9,8 @@ Scripts that check the repository, write its generated documents, serve the view
 
 Most validation scripts are run by hand, and most need data that are not in the repository (each folder's README says where to get it). CI runs the few whose results are kept in the repository and need no outside data: the dye clouds (Rhine and Maryland) and the validation reports.
 
+Every new scientific experiment also needs a [lab notebook record](../docs/lab-notebook/README.md), opened before its outcomes are examined and completed with results, limitations and a decision. Preserve unsuccessful and inconclusive results. State physical and predictive improvements separately. Run `python tools/lab_notebook.py` to publish its browser-readable page and supporting evidence; CI checks that these files stay current. Retrospective backfills must say so.
+
 ## Checks and generated documents
 
 | Script | Purpose | When it runs | Dependencies |
@@ -21,6 +23,7 @@ Most validation scripts are run by hand, and most need data that are not in the 
 | `check_contract.py` | Checks the block descriptors (`regions/*/blocks/`) against the block contract (`docs/contract.md`); writes `ui/public/blocks.json` | CI (`--check`); rerun after changing a descriptor | standard library |
 | `substances.py` | Checks the substance library (`substances/*.toml`, #32): every number a substance's processes use carries a source, every bank type named is described; writes the viewer's copy, `ui/public/substances.json` | CI (`--check`); rerun after changing the library | standard library |
 | `review_data.py` | Writes `ui/public/validation.json`, the validation page's catalogue of checks (#131), from `validation/checks.toml`, the dye clouds' results and each region's committed snapshot | CI (`--check`); rerun after changing a check or a snapshot | standard library |
+| `lab_notebook.py` | Builds public experiment pages, evidence copies and hash manifest from `docs/lab-notebook/entries/*.json` | CI (`--check`); rerun after changing records or supporting files | standard library |
 | `validation_doc.py` | Writes the validation reports, `docs/validation/<region>.md`, from `validation/checks.toml`, `validation/benchmarks.toml` and each check's results (#103) | CI (`--check`) | numpy, the model's package |
 
 ## Development

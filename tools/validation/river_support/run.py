@@ -122,8 +122,8 @@ def run(april, observations, output, plan_path=HERE / 'plan.json'):
         arrays[kind + '_strict_storage'] = truth[:, -1]
         if kind == 'artificial':
             in_window = (grid >= origin) & (grid < end)
-            if not all(np.isfinite(v[in_window]).all() for v in original.values()):
-                raise ValueError('Declared numerical control has missing forcing inside its score window')
+            if not all(np.isfinite(v).all() for v in original.values()):
+                raise ValueError('Numerical control needs identical complete history, score and padding support')
             for hours in plan['artificial_control']['gap_durations_hours']:
                 gap_start = origin + plan['artificial_control']['gap_start_hours_after_origin'] * 3600
                 gap_end = gap_start + hours * 3600

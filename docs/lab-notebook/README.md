@@ -55,7 +55,13 @@ pages and evidence hashes after publishing. Preserve existing map controls.
 The separate notebook deployment uses runner/web/deploy_notebook.py: its app
 step clones the currently live viewer assets, adds the reviewed notebook archive,
 verifies record/evidence hashes and swaps the app symlink atomically. Its edge
-step installs the persistent /sturgeon/lab-notebook/ proxy route and a landing-page
-link, validates Caddy and verifies responses, with backups and rollback on error.
+step verifies and copies the same manifest to a separately retained static release
+on the web edge, installs /sturgeon/lab-notebook/ and a landing-page link, validates
+Caddy and verifies responses, with backups and rollback on error.
 It does not install Python/Rust model code or restart model cycles. Later ordinary
-viewer builds include the notebook at the same proxied location.
+viewer builds can include a notebook mirror; the canonical web notebook remains
+available independently of model/viewer updates. Each new notebook publication
+must run both steps with its reviewed artifact and manifest hashes. Future full
+TripoFisch website deployments must retain the landing-page link (the edge step
+is idempotent); its current canonical website source was not present in this
+workspace. The notebook route and independent release do not depend on that link.

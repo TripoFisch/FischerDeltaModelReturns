@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "classification": "Prespecified independent-rainfall supply and event-loss diagnostic after known Sacramento deficit; not held-out forecast validation",
+  "frozen_before": "No basin rainfall totals or runoff outcomes have been inspected; geometry and field metadata have been inspected",
+  "geometry_sha256": "85df3cd37e6841997e1583a3ea5bf7f2adf0f44b49f50763b8650fcdaee38329",
+  "metadata_sha256": "abb2796675572cfe221429a533046186cc14627ffe37e36bc684a776594b4788",
+  "basin": "DWR CVHS layer18 Natomas Pleasant Grove, all26 named subbasins",
+  "area_crs": "EPSG:3310",
+  "geometry_repair_max_relative_area_change": 0.000001,
+  "geometry_max_overlap_fraction": 0.000001,
+  "grid_partition_max_relative_area_error": 0.00001,
+  "cell_edge_segments": 4,
+  "geometry_refinement_max_l1_fraction": 0.0001,
+  "minimum_valid_area_fraction": 0.999999,
+  "stage_iv_first_end": "2026-11-08T12:00:00Z",
+  "stage_iv_last_end": "2026-12-03T12:00:00Z",
+  "budget_windows": [
+    {"name": "november_full", "start": "2026-11-17T08:00:00Z", "end": "2026-12-01T08:00:00Z"},
+    {"name": "november_transfer", "start": "2026-11-20T08:00:00Z", "end": "2026-12-01T08:00:00Z"}
+  ],
+  "hourly_windows": [
+    {"name": "nov18", "start": "2026-11-18T12:00:00Z", "end": "2026-11-23T12:00:00Z"},
+    {"name": "nov29", "start": "2026-11-29T12:00:00Z", "end": "2026-12-03T12:00:00Z"}
+  ],
+  "cases": {
+    "new_rain_supply": "All observed basin rainfall is the maximum newly available water, excluding preexisting storage and imports; not an outlet-flow prediction",
+    "cvhs_dry": "Published per-subbasin initial loss and constant loss, published impervious fraction; event initialization independently reset at each declared start",
+    "cvhs_wet": "Zero initial loss, same published constant loss and impervious fraction; wetter-event sensitivity, not observed soil saturation",
+    "cvhs_antecedent_no_recovery": "For Stage IV only, start published initial loss at first available declared day and carry depletion without recovery; an event-memory diagnostic, not continuous soil physics"
+  },
+  "temporal_comparisons": ["native hourly MRMS", "same MRMS totals uniformly spread over their native noon-to-noon day", "Stage IV uniformly spread over native noon-to-noon day"],
+  "gates": [
+    "Never replace missing rain by zero or renormalize spatially missing rain into full-basin volume",
+    "No target gauge values or budget residual enter forcing, loss coefficients, imperviousness, geometry or case selection",
+    "All time-boundary rainfall bounds are nonnegative allocation bounds from full daily amounts; uniform spreading is explicitly an assumption",
+    "No actual outlet hydrograph, routing skill, continuous groundwater storage or operational forecast claim",
+    "Do not add whole Wadsworth/Sutter rainfall to the measured BSL boundary; its independent downstream contributing area remains unresolved",
+    "Retain all declared cases including no improvement; no production change"
+  ],
+  "sources": [
+    "https://ferix.water.ca.gov/arcgis/rest/services/ferix/cvhs/MapServer/18",
+    "https://www.placer.ca.gov/DocumentCenter/View/1253/Cross-Canal-Watershed-Flood-Control-Plan-Volume1-Archived-PDF?bidId=",
+    "https://api.water.noaa.gov/about/precipitation-data-access",
+    "https://www.hec.usace.army.mil/confluence/hmsdocs/hmstrm/canopy-surface-infiltration-and-runoff-volume/infiltration/initial-and-constant-loss-model"
+  ]
+}

@@ -118,7 +118,7 @@ def build(root: Path = ROOT) -> dict[str, bytes]:
             public = f"evidence/{sha[:16]}/{source.name}{suffix}"
             if len(data) > 8_000_000:
                 raise ValueError(f"Use a compact public receipt, not a large archive: {source}")
-            if source.suffix not in {".md", ".json", ".toml", ".py", ".sh", ".rs", ".png", ".csv", ".txt"}:
+            if source.suffix not in {".md", ".json", ".toml", ".py", ".sh", ".rs", ".png", ".csv", ".txt", ".gz"}:
                 raise ValueError(f"Unsupported public evidence type: {source}")
             files[public] = data
             record["evidence"].append({"source": item["path"], "url": public, "sha256": sha})

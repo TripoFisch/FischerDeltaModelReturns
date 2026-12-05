@@ -42,6 +42,9 @@ reported because different causes can yield similar salinity signals. The MRZ
 source comparison is only an ingestion consistency check against reused input
 observations. Known forcing, latest-revised gauges, old geometry, depth averaging
 and EC as a linear proxy remain explicit limitations.
+The fixed 10% probes are not observed uncertainty bounds or a calibrated
+probabilistic forecast ensemble. The archived-water reference also runs our
+transport; the frozen closure contains no raw DSM2 QUAL concentration output.
 
 The public notebook source is
 `docs/lab-notebook/entries/salinity-boundary-state-attribution.json`; the page

@@ -1,41 +1,40 @@
 {
   "id": "20261204-river-source-gap-audit",
-  "title": "Tracing river data gaps before deciding how to carry uncertain state",
+  "title": "Upper-river data gaps: missing records and rejected quality, not an obvious download fault",
   "date": "2026-12-04",
   "phase": "River budgets and transport",
-  "status": "running",
-  "summary": "The first raw-record audit finds explicit provider missing-value markers, absent records and estimated-data flags, rather than obvious timestamp-grid or pagination failures. A new bounded state-propagation experiment is being designed; no improved prediction has yet been measured.",
-  "question": "Are the upper-river gaps acquisition defects that can be repaired, or genuinely unsupported inputs whose uncertainty must propagate through the river state?",
+  "status": "completed",
+  "summary": "The retained source records contain real support gaps: explicit missing values, absent timestamps and estimated-data flags. Pagination, station identities, duplicate consistency and native timestamp alignment passed the audit. We found no verified modern substitute for the missing lower-Feather measurements.",
+  "question": "Did the strict upper-river timing screen fail because our acquisition lost data, or because the retained provider records do not support a continuous measured comparison?",
   "method": [
-    "Retain the completed strict upper-selection result. This diagnostic is a new study, not a retroactive relaxation of that gate.",
-    "Inspect immutable USGS and CDEC raw pages, pagination, station/sensor identity, quality flags, timestamp grid, duplicate rows and missing-value sentinels.",
-    "Separate an absent provider record from an explicitly missing value and a value rejected because it is estimated. None proves a physical sensor outage by itself.",
-    "Check alternate station identities before treating another product as independent measured forcing. A routed or retired gauge is not automatically an independent modern substitute.",
-    "Before evaluating any new routing candidate, freeze its missing-forcing bounds, withheld-gap controls and decisions. Preserve uncertainty and actual target gaps rather than claiming a completed timing validation."
+    "Keep the completed strict upper-event screen and its exclusions unchanged. This is a source audit, not a relaxation of the validation gate.",
+    "Verify immutable USGS and CDEC raw hashes, complete retained USGS pagination, station and sensor identities, units, timestamp grids and duplicate consistency.",
+    "Classify each unsupported native timestamp separately as an absent provider record, an explicit missing-value sentinel or a rejected quality flag. Inspect every contiguous run.",
+    "Check alternate source identities before treating a routed or retired gauge as independent modern measured forcing. No alternate flux was injected."
   ],
   "measured": [
-    "Raw missing/flagged knot counts and contiguous runs, timestamp alignment, duplicate consistency and source pagination.",
-    "Planned: prediction availability, state-uncertainty width, conditional containment under declared forcing bounds and exact numerical water budgets.",
-    "Planned: comparison with the unchanged strict-reset treatment on fixed synthetic omissions and a separately declared real-data diagnostic."
+    "Missing and flagged native knots and runs for warm-season and winter Wilkins, lower Feather and Verona.",
+    "Pagination closure, source identity, timestamp alignment and duplicate agreement."
   ],
   "results": [
-    "Initial raw inspection: warm-season FSB has 68 explicit −9999 knots and 36 absent knots, grouped into nine runs; winter has 56 sentinel and 44 absent knots in 12 runs.",
-    "The June support failure includes a 12-hour explicit FSB sentinel run on June 23, rather than an interpolated or silently zero-filled release.",
-    "Warm Verona has 820 ESTIMATED knots in two long runs, plus 122 absent knots; winter Verona is complete. The strict parser correctly retains rejected support as unknown.",
-    "No off-grid timestamps or conflicting chunk-boundary duplicates have been found in the inspected records. This is an initial diagnostic, not proof that every possible acquisition fault is excluded.",
-    "No missing-forcing or active-volume candidate has been scored yet. The experiment's outcome remains open."
+    "Warm lower-Feather FSB has 68 explicit −9999 knots and 36 absent knots in nine runs. Winter has 56 sentinel knots and 44 absent knots in 12 runs.",
+    "The June 23 FSB sentinel run contains 48 quarter-hour knots: a 12-hour gap. A June 9 absent-record run lasts six hours.",
+    "Warm Verona has 820 ESTIMATED knots in two long runs and 122 absent knots. Winter Verona has all 10,272 expected finite knots.",
+    "Warm Wilkins has five absent knots and winter has one. No off-grid timestamps or conflicting duplicates were found; all retained pagination chains close.",
+    "USGS Nicolaus 11425000 supplies historical daily discharge rather than a modern continuous replacement; 11425001 is named routed flow. FSB and retired FBL are colocated. None supplies a verified independent modern replacement in this study.",
+    "The failed strict upper-timing eligibility gate therefore remains valid. The separate conditional-state experiment records what happens when missing inputs are represented explicitly rather than invented as observations."
   ],
-  "physics": "River storage should retain memory through uncertain forcing, but that requires explicit uncertainty and water accounting. Inventing a precise missing inflow or restarting with unacknowledged certainty would not be a physical repair.",
-  "prediction": "No new forecast skill or upper travel validation is claimed. Any future interval will be conditional on declared input bounds, not automatically a calibrated probability forecast.",
-  "decision": "Finish source classification and freeze a bounded experiment before candidate scoring. Keep strict results unchanged and publish bound violations, missing target support and failed gates.",
+  "physics": "Unsupported forcing does not justify erasing river storage or claiming an exact replacement inflow. It requires explicit assumptions and continued water accounting; the companion state experiment tests that treatment.",
+  "prediction": "This audit demonstrates source support and quality limitations, not improved forecast accuracy or validated upper-river travel time.",
+  "decision": "Retain the strict exclusions. Preserve the raw gap classifications and treat uncertain forcing explicitly in a separate declared experiment; do not substitute a routed or retired series as independent truth.",
   "limitations": [
-    "An absent API record is a provider-record gap, not established evidence of instrument failure.",
-    "Estimated target values require a separately declared uncertainty treatment; they will not silently become measured truth.",
-    "Historical observations may be revised, and a forcing envelope inferred from recent data is an assumption rather than a guaranteed physical bound."
+    "An absent API record does not establish a physical sensor outage, and providers may later revise historical records.",
+    "Agreement with the existing fixed-PST native grid is not an independent validation of absolute clock semantics.",
+    "Estimated target values were not silently promoted to measured truth. No exhaustive search of every historical alternative was claimed."
   ],
   "reproduction": [
-    "Start from the immutable independent and independent-winter raw manifests recorded in the upper-selection receipt.",
-    "The forthcoming river_support plan and executable audit will retain every source hash and the distinction between raw records and modeled uncertainty."
+    "Run tools/validation/river_support/audit_sources.py against the immutable independent and independent-winter observation roots.",
+    "The source_gap_audit.json receipt records the checked page hashes, source identities and every classified run. Its SHA256 is ec7be7b33e2dc9e2b4f60041ed437019bbb04190c0e01a63d1b767797f0df199."
   ],
   "evidence": [
     {
@@ -49,12 +48,28 @@
     {
       "label": "Original bounded acquisition and pagination",
       "path": "tools/validation/river_independent/fetch.py"
+    },
+    {
+      "label": "Raw-knot classification and verified source pages",
+      "path": "tools/validation/river_support/source_gap_audit.json"
+    },
+    {
+      "label": "Declared conditional missing-forcing experiment",
+      "path": "tools/validation/river_support/plan.json"
     }
   ],
   "history": [
     {
       "date": "2026-12-04",
       "note": "Running-study notebook opened after initial raw-source inspection. Initial counts are diagnostic observations; no candidate score, frozen experiment outcome or success claim has been added."
+    },
+    {
+      "date": "2026-12-04",
+      "note": "Raw audit is now reproducible and retained; conditional-state plan frozen at2026-12-05T00:47:15Z (December4 local) before any candidate scores. Study remains running."
+    },
+    {
+      "date": "2026-12-04",
+      "note": "Completed raw-record audit and separated its final source findings from the companion missing-forcing state experiment. This final write-up follows the audit; it is not a new preregistration."
     }
   ]
 }
