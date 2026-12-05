@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "shared-bay-cfd-20261204",
+  "container_memory_gib": 36,
+  "container_reserve_gib": 4,
+  "parent": {"unit": "fdmr.slice", "cpus": 10, "memory_high_gib": 30, "memory_max_gib": 32},
+  "groups": {
+    "research": {"unit": "fdmr-research.slice", "cpus": 8, "memory_high_gib": 20, "memory_max_gib": 22, "max_workers": 8},
+    "queue": {"unit": "fdmr-queue.slice", "cpus": 1, "memory_high_gib": 7, "memory_max_gib": 8, "max_workers": 1},
+    "weather": {"unit": "fdmr-weather.slice", "cpus": 1, "memory_high_gib": 1.5, "memory_max_gib": 2, "max_workers": 1}
+  },
+  "numerical_threads": {
+    "OMP_NUM_THREADS": 1,
+    "OMP_THREAD_LIMIT": 1,
+    "OPENBLAS_NUM_THREADS": 1,
+    "MKL_NUM_THREADS": 1,
+    "NUMEXPR_NUM_THREADS": 1,
+    "VECLIB_MAXIMUM_THREADS": 1,
+    "BLIS_NUM_THREADS": 1,
+    "RAYON_NUM_THREADS": 1
+  }
+}
