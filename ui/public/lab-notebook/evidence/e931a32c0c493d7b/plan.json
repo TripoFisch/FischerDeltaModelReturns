@@ -1,0 +1,15 @@
+{
+  "id": "coastal-interval-water-budget",
+  "declared_utc": "2026-12-05T22:21:50Z",
+  "status": "frozen before new interval-ledger outcomes",
+  "context": "Prior centered-tendency continuity diagnostic is known. This extends it to exact interval-integrated storage/transport and boundary accounting; not an independent event or observation-based water budget.",
+  "input_sha256": "300054746441f531f7da0dd9a91b52942b61a6e86055198c83be02df9004b86c",
+  "support": "All336 consecutive one-hour intervals, all2243 serialized coastal triangles, unchanged Bay/coast geometry. Both raw remapped WCOFS and existing corrected control; no new candidate.",
+  "method": "Integrate the exact edge flux of spatial P1 H times P1 velocity. Both fields interpolate linearly in time, so Simpson endpoints/midpoint exactly integrate the quadratic flux over each hour. Storage change is triangle area times nodal mean H change. Residual is storage change plus outward integrated flux, with no inferred source or correction. Report cell and global identities, join/open/land totals, absolute land leakage, and Bay/coast seam mismatch separately.",
+  "masks": "Topology-only seam incident cells; all nodes strictly below100m reference depth (uncapped); remaining cap-touching cells; all cells. These masks are fixed before values. No cell removed for large error.",
+  "checks": "Manufactured constant and time-varying fields; triangle orientation invariance; balanced storage; exact Simpson product; independent Cartesian product-rule divergence equals edge-integrated flux. Interior cancellation and global sum identities. Numerical consistency checks only, not physical acceptance thresholds.",
+  "interpretation": "Published coastal H uses a100m cap in deeper water. There it describes an upper-water carrier, so absent vertical exchange prevents full-column continuity inference. Uncapped shelf/seam cells still test the consistency of projected carrier/level fields, not measured real ocean volume or literal water-level drift. Curl-streamfunction additions cannot change any cell residual because their added divergence is zero. Neither a good global cancellation nor matching seam moments establishes local closure.",
+  "promotion": "No native/production change; no observational predictive claim. Use findings to select a subsequent physically justified study, never subtract residual as an unvalidated source.",
+  "resources": {"cpu": 1, "memory_GiB": 3, "maximum_seconds": 180, "slice": "fdmr-research-hour.slice", "swap_bytes": 0},
+  "publication": "Complete interval summaries, all per-cell residuals split into artifacts below8MB, source/plan/input/geometry hashes; preserve all failures."
+}

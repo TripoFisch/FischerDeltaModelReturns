@@ -1,0 +1,15 @@
+{
+  "id": "original-rejected-P3-additive-interval-budget",
+  "declared_utc": "2026-12-05T23:26:41Z",
+  "admitted": false,
+  "cohort": "All 336 intervals and 2243 triangles of the original scaled P3 returned field. Use the complete full-postmortem1 coefficients, including original failed interval returns, never tighter-refinement replacements.",
+  "source_sha256": "300054746441f531f7da0dd9a91b52942b61a6e86055198c83be02df9004b86c",
+  "original_results_sha256": "fbfba9767ec777aa6cdc25bafed3aa975095d2e31546b402d7a2bd5d87c8bb0b",
+  "compact_input_manifest_sha256": "955d21c7c20b63ce1f23ce0e0335fe93415468fd94b802f6eefa4ed807751077",
+  "budget_results_sha256": "df8cc802194267d08b94a6ddf30d83f2362adfb95b64c11cd97a6635a210cb67",
+  "budget_geometry_sha256": "ded578afaa4816fe483358c07f07960f27fbc64712835d8c215635a041396e03",
+  "method": "q is linear in psi and psi(t) is quadratic. Its exact interval mean is q((psiL+psiR)/2 + 2*bubble/3). Reconstruct q independently in Cartesian coordinates and integrate each owner's quadratic edge trace with 3-point Gauss quadrature. Sum each cell's signed outward transports and multiply by the exact 3600-second interval. Evaluate float64 and separately decoded endpoint/bubble coefficients, with unchanged geometry.",
+  "outputs": "All per-cell additive volumes, maximum absolute added volume and area/time-normalized rate, plus area-weighted RMS of added rate for every frozen ledger mask. The triangle inequality bounds any change in raw residual RMS by that added-rate RMS. Retain exact raw/control reference scores and all identities; no subset selection.",
+  "interpretation": "A divergence-free addition preserves the raw carrier continuity residual, including its existing deficiencies; it does not close the raw water budget, repair raw land leakage, supply omitted vertical exchange, validate forecast skill, or override failed solver statuses. This is a non-admitting physical postmortem only.",
+  "resources": {"cpu_max": 1, "memory_GiB": 3, "slice": "fdmr-research-hour.slice", "swap_bytes": 0, "numerical_threads": 1, "timeout_s": 300}
+}

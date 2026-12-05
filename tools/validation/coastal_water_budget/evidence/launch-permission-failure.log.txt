@@ -1,0 +1,17 @@
+Dec 05 22:25:13 bay-model systemd[1]: Starting fdmr-coastal-budget-q1.service - [systemd-run] /home/fdmr/venv/bin/python -m tools.validation.coastal_water_budget.run /srv/fdmr-compute/research/coastal-currents-20261204h /srv/fdmr-compute/research/coastal-budget-20261205q/results-q1...
+Dec 05 22:25:13 bay-model python[188236]: Traceback (most recent call last):
+Dec 05 22:25:13 bay-model python[188236]:   File "<frozen runpy>", line 198, in _run_module_as_main
+Dec 05 22:25:13 bay-model python[188236]:   File "<frozen runpy>", line 88, in _run_code
+Dec 05 22:25:13 bay-model python[188236]:   File "/srv/fdmr-compute/research/coastal-budget-20261205q/source/tools/validation/coastal_water_budget/run.py", line 138, in <module>
+Dec 05 22:25:13 bay-model python[188236]:     main()
+Dec 05 22:25:13 bay-model python[188236]:     ~~~~^^
+Dec 05 22:25:13 bay-model python[188236]:   File "/srv/fdmr-compute/research/coastal-budget-20261205q/source/tools/validation/coastal_water_budget/run.py", line 41, in main
+Dec 05 22:25:13 bay-model python[188236]:     args.output.mkdir(parents=True, exist_ok=False)
+Dec 05 22:25:13 bay-model python[188236]:     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 05 22:25:13 bay-model python[188236]:   File "/usr/lib/python3.13/pathlib/_local.py", line 724, in mkdir
+Dec 05 22:25:13 bay-model python[188236]:     os.mkdir(self, mode)
+Dec 05 22:25:13 bay-model python[188236]:     ~~~~~~~~^^^^^^^^^^^^
+Dec 05 22:25:13 bay-model python[188236]: PermissionError: [Errno 13] Permission denied: '/srv/fdmr-compute/research/coastal-budget-20261205q/results-q1'
+Dec 05 22:25:13 bay-model systemd[1]: fdmr-coastal-budget-q1.service: Main process exited, code=exited, status=1/FAILURE
+Dec 05 22:25:13 bay-model systemd[1]: fdmr-coastal-budget-q1.service: Failed with result 'exit-code'.
+Dec 05 22:25:13 bay-model systemd[1]: Failed to start fdmr-coastal-budget-q1.service - [systemd-run] /home/fdmr/venv/bin/python -m tools.validation.coastal_water_budget.run /srv/fdmr-compute/research/coastal-currents-20261204h /srv/fdmr-compute/research/coastal-budget-20261205q/results-q1.

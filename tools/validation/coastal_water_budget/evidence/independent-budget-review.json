@@ -1,0 +1,43 @@
+{
+  "pass": true,
+  "source_sha256": "cdd4d0dea149a4d4e9f521c5535fd84a32a2beff505f126e7cd71ccb63053a31",
+  "producer_results_sha256": "df8cc802194267d08b94a6ddf30d83f2362adfb95b64c11cd97a6635a210cb67",
+  "series_sha256": "300054746441f531f7da0dd9a91b52942b61a6e86055198c83be02df9004b86c",
+  "intervals": 336,
+  "cells": 2243,
+  "seam_cells": 43,
+  "branches": {
+    "raw": {
+      "maximum_errors": {
+        "residual_m_s": 2.1927988938519327e-17,
+        "storage_m3": 1.5133991837501526e-07,
+        "outward_flux_m3": 6.109476089477539e-07
+      },
+      "maximum_boundary_aggregate_error_m3": 1.1444091796875e-05,
+      "area_weighted_rms_m_s": {
+        "all": 0.0005532880884063753,
+        "seam": 0.0003525900749284709,
+        "uncapped": 0.00023743988014483284,
+        "cap_touching": 0.0005970843980846953
+      },
+      "cell_interval_comparisons": 753648
+    },
+    "control": {
+      "maximum_errors": {
+        "residual_m_s": 2.3418766925686896e-17,
+        "storage_m3": 1.5133991837501526e-07,
+        "outward_flux_m3": 6.332993507385254e-07
+      },
+      "maximum_boundary_aggregate_error_m3": 1.1444091796875e-05,
+      "area_weighted_rms_m_s": {
+        "all": 0.0005999169770029061,
+        "seam": 0.0029344075104160883,
+        "uncapped": 0.0006137862378756068,
+        "cap_touching": 0.0005970800822627903
+      },
+      "cell_interval_comparisons": 753648
+    }
+  },
+  "interpretation": "Mathematical consistency of the retained P1 carrier and level, not observed ocean continuity. The100m cap requires unmodeled vertical exchange to infer a full-column budget. Divergence-free curl increments preserve these existing cell residuals.",
+  "same_raw_control_levels": true
+}

@@ -1,0 +1,51 @@
+{
+  "started_utc": "2026-12-05T22:48:49.143073+00:00",
+  "plan_sha256": "24af054a4f1ea57502da1aae0d3272f552d115d854ef20db5cd5bae8de7a8505",
+  "evaluator_sha256": "368be3b857a0db0d896685d1e8d7e6e16ecd9ffa218f5bc016deffd35f15a100",
+  "inputs": {
+    "series": {
+      "path": "/srv/fdmr-compute/research/coastal-currents-20261204h/results/fields-h2/series.npz",
+      "sha256": "300054746441f531f7da0dd9a91b52942b61a6e86055198c83be02df9004b86c",
+      "actual_sha256": "300054746441f531f7da0dd9a91b52942b61a6e86055198c83be02df9004b86c"
+    },
+    "bay_geometry": {
+      "path": "/srv/fdmr-compute/research/coastal-currents-20261204h/results/fields-h2/branches/control/geometry/bay.json",
+      "sha256": "d1f129edcc89156c97da6b7adb027f7f223af2f7abd03277205867b693da294b",
+      "actual_sha256": "d1f129edcc89156c97da6b7adb027f7f223af2f7abd03277205867b693da294b"
+    },
+    "coast_geometry": {
+      "path": "/srv/fdmr-compute/research/coastal-currents-20261204h/results/fields-h2/branches/control/geometry/coast.json",
+      "sha256": "9a63412a938b98d2af39d0c123d761717e29942084f7961b39c97d3dd769a89d",
+      "actual_sha256": "9a63412a938b98d2af39d0c123d761717e29942084f7961b39c97d3dd769a89d"
+    },
+    "radar": {
+      "path": "/srv/fdmr-compute/research/coastal-current-contest-20261205n/acquire-n1/normalized.npz",
+      "sha256": "d3c81623307f79794210dab24985aa6ad41c583ca8ba03bc6b68c2911e51d6c5",
+      "actual_sha256": "d3c81623307f79794210dab24985aa6ad41c583ca8ba03bc6b68c2911e51d6c5"
+    },
+    "radar_receipt": {
+      "path": "/srv/fdmr-compute/research/coastal-current-contest-20261205n/acquire-n1/results.json",
+      "sha256": "2e087dc25366cce18b493d745ff9e0cc2cedc9ebf139f2e600acd992741abafb",
+      "actual_sha256": "2e087dc25366cce18b493d745ff9e0cc2cedc9ebf139f2e600acd992741abafb"
+    },
+    "radar_requests": {
+      "path": "/srv/fdmr-compute/research/coastal-current-contest-20261205n/acquire-n1/requests.json",
+      "sha256": "feb0b33adf8f4511fad944ae7e78c0439e3959a49dfd62f38ef38acc190ed905",
+      "actual_sha256": "feb0b33adf8f4511fad944ae7e78c0439e3959a49dfd62f38ef38acc190ed905"
+    },
+    "source_receipt": {
+      "path": "/srv/fdmr-compute/research/coastal-currents-20261204h/results/fields-h2/receipt.json",
+      "sha256": "3b46f179620bd68d6acf4d7e82f5e8db43f060284106cc63034a849939ddc0e3",
+      "actual_sha256": "3b46f179620bd68d6acf4d7e82f5e8db43f060284106cc63034a849939ddc0e3"
+    }
+  },
+  "methods": {
+    "tools/validation/coastal_flux_e3_eval/write_candidate.py": "4b6a56815a8fccb052827b088bf1edc22152116eee52c5633373f7ea8ced047c",
+    "tools/validation/coastal_flux_e3_eval/sampler.py": "31dd3cabcffe293d3a54a136b7c3853879c4fd4b7da8b1c26e307b912b0e132c",
+    "tools/validation/coastal_flux_e3_eval/score_radar.py": "ba230be3bc31aac2b87c034a3e8a9d9af8b19b2d08f397024affddbbdad7e82a",
+    "tools/validation/coastal_flux_e3_eval/probe_native.py": "a98f448ec8b555dd3065f4bf3ba72a51ef27150f806ae63aba3c95e1fe5e6e2f",
+    "tools/validation/coastal_currents/model.py": "ecde4dc9c2d12fd70facb21cbe02d420a2257347fc60ef673b31865006c266b6",
+    "tools/validation/coastal_currents/plan.json": "9101b4b83e126816a73763b8fb09ebe7906061f9afdd1283133cccc44a188a23",
+    "tools/validation/coastal_current_contest/controls.py": "1cb25b6ef74e73678f819da46d1e899daae27c4d66fef69924860b8d7f638c87"
+  }
+}

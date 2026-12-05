@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "plan_sha256": "2766074907746275362d3f62cd5360df2f3f43b37fdef45c07072a4a29fa79b7",
+  "purpose": "Repair producer support bookkeeping to implement the frozen exact-24-hour observation control correctly; no model or observation selection change.",
+  "preserved_attempt": "controls-n1",
+  "problem": "The first restored-provider scorer computed persistence after cropping radar to the model window, dropping valid prior-day observations outside that model window. The original archived controls correctly retain them. Its primary instantaneous raw/control/zero panels and legacy parity are unaffected; its restored repeat-common panels are superseded.",
+  "correction": "Compute exact observed24h persistence on the full acquired radar clock before selecting the frozen model hours. No nearest-hour fill, future input or provider-history merge. Regression explicitly checks the first model hour uses an available exact previous-day observation.",
+  "replay": "controls-n2 uses the same frozen fields, geometry, old observation pairs and unchanged acquire-n1 normalized bytes. No new data request, candidate fit or outcome-based threshold. Preserve the prior source, output and logs.",
+  "arithmetic_note": "For existing P1 controls, fixed Gaussian integration of barycentrically sampled knots commutes with spatial sampling up to floating-point roundoff. All16848 original scalar/support values were reproduced with maximum2.84e-14 difference. A P2 q/H candidate must integrate its actual rational point field instead."
+}

@@ -1,0 +1,25 @@
+Dec 05 22:25:57 bay-model systemd[1]: Starting fdmr-coastal-budget-q2.service - [systemd-run] /home/fdmr/venv/bin/python -m tools.validation.coastal_water_budget.run /srv/fdmr-compute/research/coastal-currents-20261204h /srv/fdmr-compute/research/coastal-budget-20261205q/results-q2...
+Dec 05 22:25:57 bay-model python[188320]: Traceback (most recent call last):
+Dec 05 22:25:57 bay-model python[188320]:   File "<frozen runpy>", line 198, in _run_module_as_main
+Dec 05 22:25:57 bay-model python[188320]:   File "<frozen runpy>", line 88, in _run_code
+Dec 05 22:25:57 bay-model python[188320]:   File "/srv/fdmr-compute/research/coastal-budget-20261205q/source/tools/validation/coastal_water_budget/run.py", line 138, in <module>
+Dec 05 22:25:57 bay-model python[188320]:     main()
+Dec 05 22:25:57 bay-model python[188320]:     ~~~~^^
+Dec 05 22:25:57 bay-model python[188320]:   File "/srv/fdmr-compute/research/coastal-budget-20261205q/source/tools/validation/coastal_water_budget/run.py", line 47, in main
+Dec 05 22:25:57 bay-model python[188320]:     inputs = Inputs(args.root)
+Dec 05 22:25:57 bay-model python[188320]:   File "/srv/fdmr-compute/research/coastal-budget-20261205q/source/tools/validation/coastal_flux_e3/probe.py", line 34, in __init__
+Dec 05 22:25:57 bay-model python[188320]:     if sha(self.path) != self.plan["input"]["sha256"]:
+Dec 05 22:25:57 bay-model python[188320]:        ~~~^^^^^^^^^^^
+Dec 05 22:25:57 bay-model python[188320]:   File "/srv/fdmr-compute/research/coastal-budget-20261205q/source/tools/validation/coastal_flux_e3/probe.py", line 27, in sha
+Dec 05 22:25:57 bay-model python[188320]:     return hashlib.sha256(path.read_bytes()).hexdigest()
+Dec 05 22:25:57 bay-model python[188320]:                           ~~~~~~~~~~~~~~~^^
+Dec 05 22:25:57 bay-model python[188320]:   File "/usr/lib/python3.13/pathlib/_abc.py", line 625, in read_bytes
+Dec 05 22:25:57 bay-model python[188320]:     with self.open(mode='rb') as f:
+Dec 05 22:25:57 bay-model python[188320]:          ~~~~~~~~~^^^^^^^^^^^
+Dec 05 22:25:57 bay-model python[188320]:   File "/usr/lib/python3.13/pathlib/_local.py", line 539, in open
+Dec 05 22:25:57 bay-model python[188320]:     return io.open(self, mode, buffering, encoding, errors, newline)
+Dec 05 22:25:57 bay-model python[188320]:            ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 05 22:25:57 bay-model python[188320]: PermissionError: [Errno 13] Permission denied: '/srv/fdmr-compute/research/coastal-currents-20261204h/results/fields-h2/series.npz'
+Dec 05 22:25:57 bay-model systemd[1]: fdmr-coastal-budget-q2.service: Main process exited, code=exited, status=1/FAILURE
+Dec 05 22:25:57 bay-model systemd[1]: fdmr-coastal-budget-q2.service: Failed with result 'exit-code'.
+Dec 05 22:25:57 bay-model systemd[1]: Failed to start fdmr-coastal-budget-q2.service - [systemd-run] /home/fdmr/venv/bin/python -m tools.validation.coastal_water_budget.run /srv/fdmr-compute/research/coastal-currents-20261204h /srv/fdmr-compute/research/coastal-budget-20261205q/results-q2.

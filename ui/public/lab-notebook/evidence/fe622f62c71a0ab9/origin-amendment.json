@@ -1,0 +1,7 @@
+{
+  "stage": "Preparation only, before any native run or new dye outcome",
+  "failure": "Initial origin proof assumed the archived release.triangle annotation described the serialized Bay topology. Richmond annotation7168 has barycentric weights[4.053288088299651,1.7623651453945581,-4.81565323369421] at the unchanged release XY, so the containment assertion failed. No experiment ran.",
+  "finding": "Direct containment on the exact serialized geometry locates the same Richmond XY in triangle7173, with weights[0.3333333333333332,0.33333333333349985,0.3333333333331669] and mouth.inside=1. Chipps annotation379 matches its actual containing triangle.",
+  "repair": "Locate exact release XY on serialized triangles as native add_release does; require unique finite nonnegative containment and inside-mouth flag. Preserve both old annotation and actual containment in the origin receipt.",
+  "invariants": "No coordinate, geometry, mask, interpolation, forcing, timestep, coefficient or legacy counter change. Native uses XY and ignores release.triangle. The old annotation is retained, not silently rewritten."
+}

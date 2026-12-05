@@ -1,0 +1,291 @@
+{
+  "file": "/srv/fdmr-data/bay/sf-bay-delta/template.nc",
+  "sha256": "135accdc4e8543882c4ebc2dd41f0081b66775dfaa12424178d079f4d146b89c",
+  "bytes": 56605561,
+  "global_attrs": {
+    "title": "SFBOFS",
+    "institution": "School for Marine Science and Technology",
+    "source": "FVCOM_4.4.7",
+    "history": "model started at: 25/11/2026   15:33",
+    "references": "http://fvcom.smast.umassd.edu, https://github.com/FVCOM-GitHub/FVCOM",
+    "Conventions": "CF-1.0",
+    "CoordinateSystem": "GeoReferenced",
+    "CoordinateProjection": "init=nad83:402",
+    "Tidal_Forcing": "Tidal Forcing Time Series Title: sfbofs lateral open boundary netCDF file",
+    "River_Forcing": "THERE ARE 9 RIVERS IN THIS MODEL.\nRIVER INFLOW IS ON THE nodes WHERE TEMPERATURE AND SALINITY ARE calculated IN THE MODEL.\nTHE FOLLOWING RIVER NAMES ARE USED:\n11459150\n11180700\n11458000\n11458000\n11458000\n11458000\n11458000\n11172175\n11169025",
+    "GroundWater_Forcing": "GROUND WATER FORCING IS OFF!",
+    "Surface_Heat_Forcing": "FVCOM variable surface heat forcing file:\nFILE NAME:sfbofs.t15z.20261125.hflux.forecast.nc\nSOURCE:FVCOM grid (unstructured) surface forcing\nUnknown start date meta data format",
+    "Surface_Wind_Forcing": "FVCOM variable surface Wind forcing:\nFILE NAME:sfbofs.t15z.20261125.met.forecast.nc\nSOURCE:FVCOM grid (unstructured) surface forcing\nUnknown start date meta data format",
+    "Surface_PrecipEvap_Forcing": "SURFACE PRECIPITATION FORCING IS OFF"
+  },
+  "variables": {
+    "time": {
+      "shape": [
+        1
+      ],
+      "dtype": "float64",
+      "attrs": {
+        "CLASS": "DIMENSION_SCALE",
+        "NAME": "time",
+        "long_name": "time",
+        "units": "seconds since 2013-01-01 00:00:00",
+        "format": "defined reference date",
+        "time_zone": "UTC"
+      },
+      "values": [
+        438620400.0
+      ]
+    },
+    "Times": {
+      "shape": [
+        1,
+        26
+      ],
+      "dtype": "|S1",
+      "attrs": {
+        "time_zone": "UTC"
+      },
+      "values": [
+        [
+          "2",
+          "0",
+          "2",
+          "6",
+          "-",
+          "1",
+          "1",
+          "-",
+          "2",
+          "5",
+          "T",
+          "1",
+          "5",
+          ":",
+          "0",
+          "0",
+          ":",
+          "0",
+          "0",
+          ".",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ]
+    },
+    "x": {
+      "shape": [
+        54120
+      ],
+      "dtype": "float32",
+      "attrs": {
+        "long_name": "nodal x-coordinate",
+        "units": "meters"
+      }
+    },
+    "y": {
+      "shape": [
+        54120
+      ],
+      "dtype": "float32",
+      "attrs": {
+        "long_name": "nodal y-coordinate",
+        "units": "meters"
+      }
+    },
+    "xc": {
+      "shape": [
+        102264
+      ],
+      "dtype": "float32",
+      "attrs": {
+        "long_name": "zonal x-coordinate",
+        "units": "meters"
+      }
+    },
+    "yc": {
+      "shape": [
+        102264
+      ],
+      "dtype": "float32",
+      "attrs": {
+        "long_name": "zonal y-coordinate",
+        "units": "meters"
+      }
+    },
+    "lon": {
+      "shape": [
+        54120
+      ],
+      "dtype": "float32",
+      "attrs": {
+        "long_name": "nodal longitude",
+        "standard_name": "longitude",
+        "units": "degrees_east"
+      }
+    },
+    "lat": {
+      "shape": [
+        54120
+      ],
+      "dtype": "float32",
+      "attrs": {
+        "long_name": "nodal latitude",
+        "standard_name": "latitude",
+        "units": "degrees_north"
+      }
+    },
+    "u": {
+      "shape": [
+        1,
+        20,
+        102264
+      ],
+      "dtype": "float32",
+      "attrs": {
+        "long_name": "Eastward Water Velocity",
+        "standard_name": "eastward_sea_water_velocity",
+        "units": "meters s-1",
+        "grid": "fvcom_grid",
+        "type": "data",
+        "coordinates": "time siglay latc lonc",
+        "mesh": "fvcom_mesh",
+        "location": "face"
+      }
+    },
+    "v": {
+      "shape": [
+        1,
+        20,
+        102264
+      ],
+      "dtype": "float32",
+      "attrs": {
+        "long_name": "Northward Water Velocity",
+        "standard_name": "Northward_sea_water_velocity",
+        "units": "meters s-1",
+        "grid": "fvcom_grid",
+        "type": "data",
+        "coordinates": "time siglay latc lonc",
+        "mesh": "fvcom_mesh",
+        "location": "face"
+      }
+    },
+    "h": {
+      "shape": [
+        54120
+      ],
+      "dtype": "float32",
+      "attrs": {
+        "long_name": "Bathymetry",
+        "standard_name": "sea_floor_depth_below_geoid",
+        "units": "m",
+        "positive": "down",
+        "grid": "Bathymetry_Mesh",
+        "coordinates": "lat lon",
+        "type": "data"
+      }
+    },
+    "siglev": {
+      "shape": [
+        21,
+        54120
+      ],
+      "dtype": "float32",
+      "attrs": {
+        "CLASS": "DIMENSION_SCALE",
+        "NAME": "siglev",
+        "long_name": "Sigma Levels",
+        "standard_name": "ocean_sigma/general_coordinate",
+        "positive": "up",
+        "valid_min": [
+          -1.0
+        ],
+        "valid_max": [
+          0.0
+        ],
+        "formula_terms": "sigma:siglay eta: zeta depth: h"
+      }
+    },
+    "siglay": {
+      "shape": [
+        20,
+        54120
+      ],
+      "dtype": "float32",
+      "attrs": {
+        "CLASS": "DIMENSION_SCALE",
+        "NAME": "siglay",
+        "long_name": "Sigma Layers",
+        "standard_name": "ocean_sigma/general_coordinate",
+        "positive": "up",
+        "valid_min": [
+          -1.0
+        ],
+        "valid_max": [
+          0.0
+        ],
+        "formula_terms": "sigma: siglay eta: zeta depth: h"
+      }
+    }
+  },
+  "sigma": {
+    "interfaces": [
+      0.0,
+      0.05000000074505806,
+      0.10000000149011612,
+      0.15000000596046448,
+      0.20000000298023224,
+      0.25,
+      0.30000001192092896,
+      0.3499999940395355,
+      0.4000000059604645,
+      0.44999998807907104,
+      0.5,
+      0.550000011920929,
+      0.6000000238418579,
+      0.6499999761581421,
+      0.699999988079071,
+      0.75,
+      0.800000011920929,
+      0.8500000238418579,
+      0.8999999761581421,
+      0.949999988079071,
+      1.0
+    ],
+    "spatial_max_deviation": 0.0,
+    "thickness_min": 0.04999995231628418,
+    "thickness_max": 0.050000011920928955
+  },
+  "decoded_unix_time": 1795618800,
+  "layout_exact_comparison": {
+    "time": true,
+    "zeta": true,
+    "u": true,
+    "v": true,
+    "temp": true,
+    "salinity": true
+  },
+  "near_gate_coordinate_basis": {
+    "nodes": 6508,
+    "origin_lon_lat": [
+      -122.42900141720106,
+      37.81972382328008
+    ],
+    "x_y_per_metre_approx_east_north": [
+      [
+        1.001703843688866,
+        -0.004881945346632222
+      ],
+      [
+        0.004651574674240377,
+        0.9970877434012042
+      ]
+    ],
+    "affine_max_residual_m": 14.641102045726601,
+    "east_vector_angle_degrees": -0.2792368735910364
+  }
+}

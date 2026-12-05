@@ -1,0 +1,33 @@
+{
+  "success": true,
+  "payload_hashes_verified": 825,
+  "full_hours_per_branch": 337,
+  "necessary_bounds": [
+    {
+      "branch": "full1",
+      "necessary_gradient_ratio": 2.582622154260726,
+      "original_cap": 2,
+      "dual": {
+        "b_dot_z_guarded": -41.780042534039694,
+        "b_dot_z_original_limits": -41.68456958413208,
+        "At_z_infinity": 1.5277491407457864e-06,
+        "max_dual_cone_violation": -0.14206454769948906,
+        "max_abs_z": 73923.01708424617
+      }
+    },
+    {
+      "branch": "raw-full1",
+      "necessary_gradient_ratio": 2.449118630725024,
+      "original_cap": 2,
+      "dual": {
+        "b_dot_z_guarded": -87.49519706528781,
+        "b_dot_z_original_limits": -87.35864618974938,
+        "At_z_infinity": 3.1717540488040075e-06,
+        "max_dual_cone_violation": -0.15881834700150635,
+        "max_abs_z": 111506.9794616367
+      }
+    }
+  ],
+  "claim": "Both P2 families fail the retained engineering gradient screen. No claim of physically impossible ocean flow or complete continuity closure.",
+  "public_manifest_sha256": "422765d25aa49704473ed52ad5178ffefb066303af9aef776906a43344c885d5"
+}
