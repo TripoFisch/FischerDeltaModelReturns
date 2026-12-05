@@ -106,3 +106,23 @@ def test_per_reach_inventory_and_unit_count_must_match_mass():
     bad["meshes"][0]["diagnostics"]["wet_count"] -= 1
     with pytest.raises(ValueError, match="unit wet parcel"):
         score.checked([bad], {"start": 0, "end": 3600, "snapshot_hours": []})
+
+
+def test_copied_field_aliases_require_mesh_day_bijection_and_exact_bytes():
+    score = load("score")
+    spec = {"meshes": [{"id": "bay", "days": ["/original/bay/01.fdf"]},
+                       {"id": "coast", "days": ["/original/coast/01.fdf"]}]}
+    declared = [{"mesh": "bay", "path": "/copied/bay/01.fdf", "sha256": "a"},
+                {"mesh": "coast", "path": "/copied/coast/01.fdf", "sha256": "b"}]
+    current = {"/original/bay/01.fdf": "a", "/original/coast/01.fdf": "b"}
+    copied = {d["path"]: d["sha256"] for d in declared}
+    proof = score.mesh_forcing_bijection(spec, declared, current, copied.__getitem__)
+    assert len(proof) == 2 and all(row["paths_differ"] for row in proof)
+    with pytest.raises(ValueError, match="Duplicate mesh/day"):
+        score.mesh_forcing_bijection(spec, declared+declared[:1], current, copied.__getitem__)
+    with pytest.raises(ValueError, match="Missing or extra"):
+        score.mesh_forcing_bijection(spec, declared[:1], current, copied.__getitem__)
+    with pytest.raises(ValueError, match="bytes differ"):
+        score.mesh_forcing_bijection(spec, declared, {**current, "/original/bay/01.fdf": "changed"}, copied.__getitem__)
+    with pytest.raises(ValueError, match="bytes differ"):
+        score.mesh_forcing_bijection(spec, declared, current, lambda path: "changed")

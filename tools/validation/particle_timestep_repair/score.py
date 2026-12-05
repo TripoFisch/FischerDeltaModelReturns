@@ -39,6 +39,34 @@ def same_forcing(reference, current):
         raise ValueError("Compared cohorts do not use identical complete forcing mappings")
 
 
+def mesh_forcing_bijection(spec, declared, current, reference_hash):
+    """Bind copied manifests to actual spec files by exact mesh/day and bytes."""
+    actual = {}
+    for mesh in spec["meshes"]:
+        for path in mesh["days"]:
+            key = (mesh["id"], Path(path).name)
+            if key in actual:
+                raise ValueError("Duplicate mesh/day in runtime specification")
+            actual[key] = path
+    expected = {}
+    for field in declared:
+        key = (field["mesh"], Path(field["path"]).name)
+        if key in expected:
+            raise ValueError("Duplicate mesh/day in prior frozen manifest")
+        expected[key] = field
+    if expected.keys() != actual.keys():
+        raise ValueError("Missing or extra mesh/day in prior/runtime forcing support")
+    proof = []
+    for key, field in expected.items():
+        path = actual[key]
+        if current.get(path) != field["sha256"] or reference_hash(field["path"]) != field["sha256"]:
+            raise ValueError("Prior copied forcing and runtime forcing bytes differ")
+        proof.append({"mesh": key[0], "day": key[1], "reference_path": field["path"], "runtime_path": path,
+                      "reference_actual_sha256": field["sha256"], "runtime_actual_sha256": current[path],
+                      "paths_differ": field["path"] != path})
+    return proof
+
+
 def checked(rows, spec):
     duration = int((spec["end"]-spec["start"])/3600)
     if [r["hours"] for r in rows] != list(range(1, duration+1)):
@@ -172,6 +200,12 @@ def main():
     prior_cases = {c["name"]: c for c in prior_receipt["cases"]}
     checked_builds = {}
     common_fields = None
+    reference_hashes = {}
+    aliases = None
+    def reference_hash(path):
+        if path not in reference_hashes:
+            reference_hashes[path] = sha(path)
+        return reference_hashes[path]
     # Import only frozen cohort enumeration, never a producer's score arithmetic.
     from run import cases as declared_cases
     for specs, runs in args.cohort:
@@ -209,8 +243,11 @@ def main():
             if case["prior_name"] != expected_name or spec["seed"] != case["seed"] or spec["storage"] != case["storage"]:
                 raise ValueError("Case metadata differs from source or runtime specification")
             prior_case = prior_cases[expected_name]
-            if any(common_fields.get(field["path"]) != field["sha256"] for field in prior_case["field_identity"]):
-                raise ValueError("Forcing differs from the pre-existing frozen mesh field manifest")
+            proof = mesh_forcing_bijection(spec, prior_case["field_identity"], common_fields, reference_hash)
+            if aliases is None:
+                aliases = proof
+            elif proof != aliases:
+                raise ValueError("Prior mesh/day identity mapping differs between compared cases")
             if case["prior_spec_sha256"] != prior_case["sha256"] or sha(prior_case["file"]) != prior_case["sha256"]:
                 raise ValueError("Original release specification identity differs")
             expected_spec = json.loads(Path(prior_case["file"]).read_text())
@@ -301,6 +338,7 @@ def main():
               "cases": allcases, "case_count": len(allcases), "hourly_ledgers": sum(len(v) for v in raw.values()),
               "mass_handoff_gates_pass": True, "legacy_parity": parity, "source_sha256": sha(__file__), "plan_sha256": plan_sha,
               "native_builds": checked_builds,
+              "prior_mesh_field_bijection": aliases,
               "receipts": receipts, "timestep_comparisons": sensitivity, "paired_repair_comparisons": paired,
               "storage_on_off_comparisons": storage, "three_seed_mean_timestep_comparisons": ensemble,
               "interpretation": "Physical repair and numerical sensitivity, not observed accuracy. Preserve all failures; faster flushing is not improvement."}

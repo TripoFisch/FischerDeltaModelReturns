@@ -60,13 +60,13 @@ def sensitivity(results, destination):
                 if r['steps_s'] == [30, 15] and r['branch'] in COLORS}
     sites = ['chipps', 'delta', 'richmond_deep', 'gate_inside']
     labels = ['Chipps', 'Delta', 'Richmond channel', 'Inside Golden Gate']
-    fig, axes = plt.subplots(1, 2, figsize=(11, 5), layout='constrained')
+    fig, axes = plt.subplots(1, 2, figsize=(11, 5.4), layout='constrained')
     for ax, metric, title in zip(axes, ['current_outside_gate', 'delta_current'],
                                 ['Currently outside Golden Gate', 'Currently in the Delta network'], strict=True):
         for branch, shift, name in [('baseline', -.18, 'Original'), ('repair', .18, 'Repaired')]:
             values = [100*selected[(branch, site)]['fractions'][metric]['time_mean_absolute'] for site in sites]
             bars = ax.bar(np.arange(4)+shift, values, width=.36, color=COLORS[branch], label=name)
-            ax.bar_label(bars, fmt='%.2f', padding=3, fontsize=8)
+            ax.bar_label(bars, fmt='%.3f', padding=3, fontsize=8)
         ax.axhline(.5, color='#5d6470', ls='--', lw=1, label='Existing 0.5-point screen')
         ax.set(xticks=np.arange(4), xticklabels=labels, ylabel='Mean absolute difference (percentage points)', title=title)
         ax.tick_params(axis='x', rotation=18)
@@ -75,8 +75,38 @@ def sensitivity(results, destination):
         ax.set_axisbelow(True)
     axes[0].legend(frameon=False, fontsize=8)
     fig.suptitle('30 s versus 15 s: three-seed mean dispersed clouds over 14 days', fontsize=13)
-    fig.supxlabel('Same development event, phase 0 and fixed 300 s model exchange. Lower = less timestep sensitivity; not greater observed accuracy.', fontsize=9)
+    fig.supxlabel('Same development event, phase 0, fixed 300 s exchange. Lower means less sensitivity, not greater observed accuracy.\nSelected inventories shown; three of 80 averaged checks still fail in each version across all metrics and both step comparisons.', fontsize=9)
     fig.savefig(destination/'dye-timestep-sensitivity.png', dpi=160)
+    plt.close(fig)
+
+
+def restarts(results, destination):
+    data = json.loads(Path(results).read_text())
+    if not data['success'] or data['cases'] != 24 or data['one_parcel_continuation_exact_points'] != 18:
+        raise ValueError('Complete, exact-state restart diagnostic required')
+    panels = data['panels']
+    fig, axes = plt.subplots(1, 2, figsize=(11, 5), layout='constrained')
+    for p, color in zip(panels, ['#167b75', '#be7633', '#694b9a'], strict=True):
+        label = f"Restart at {p['restart_h']} h"
+        axes[0].plot([0, 1, 2], [p['error_vs_7p5_m'][s][-1] for s in ['60', '30', '15']],
+                     marker='o', lw=2, color=color, label=label)
+        for i, perturbation in enumerate(p['perturbations']):
+            axes[1].plot([0, *p['hours_after_restart']], [1, *perturbation['gain']],
+                         color=color, lw=1.8, alpha=.75,
+                         ls='-' if i < 2 else '--', label=label if i == 0 else None)
+    axes[0].set(xticks=[0, 1, 2], xticklabels=['60 s', '30 s', '15 s'], yscale='log',
+                xlabel='Internal timestep', ylabel='Six-hour endpoint distance from 7.5 s path (m)',
+                title='Local refinement is not consistently monotonic')
+    axes[1].set(xlabel='Hours after identical-time restart', ylabel='Separation / initial 1 cm offset',
+                title='Small position differences grow in the tidal field')
+    axes[1].axhline(1, color='#777777', lw=.8)
+    for ax in axes:
+        ax.spines[['top', 'right']].set_visible(False)
+        ax.grid(axis='y', alpha=.18)
+        ax.legend(frameon=False, fontsize=8)
+    fig.suptitle('Richmond: short numerical errors and path stretching both remain', fontsize=13)
+    fig.supxlabel('24 supplemental runs. The 7.5 s path is a numerical reference, not truth. Solid/dashed perturbation lines: ±x / ±y; no forecast confidence claim.', fontsize=9)
+    fig.savefig(destination/'richmond-restart-diagnostic.png', dpi=160)
     plt.close(fig)
 
 
@@ -84,11 +114,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--results', type=Path)
+    parser.add_argument('--restart', type=Path)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     manufactured(args.output)
     if args.results:
         sensitivity(args.results, args.output)
+    if args.restart:
+        restarts(args.restart, args.output)
 
 
 if __name__ == '__main__':

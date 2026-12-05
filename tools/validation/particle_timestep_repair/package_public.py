@@ -88,20 +88,24 @@ def main():
         target = stage/"launch"/source.name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source, target)
-    for name in ("inputs.sha256", "inputs-v2.sha256", "baseline-j1-failure.log"):
+    for name in ("inputs.sha256", "inputs-v2.sha256", "baseline-j1-failure.log", "repair-j4-scoring-failure.log", "forcing-identity-diagnostic.json", "forcing-identity-amendment.json", "public-j7-packaging-failure.log"):
         shutil.copy2(root/name, stage/name)
     shutil.copy2(root/"component-sources-v2/receipt.json", stage/"component-sources.json")
     shutil.copy2(root/"integrity-check/results.json", out/"integrity-check.json")
+    shutil.copy2(root/"execution-resources.json", out/"execution-resources.json")
     shutil.copy2(root/"all-scores/results.json", out/"results.json")
-    with (root/"all-scores/curves.json").open("rb") as source, gzip.open(out/"curves.json.gz", "wb", compresslevel=9) as target:
-        shutil.copyfileobj(source, target)
+    full_curves = json.loads((root/"all-scores/curves.json").read_text())
+    compact_curves = {name: {"hours": item["hours"], "values": item["values"]} for name, item in full_curves.items()}
+    with gzip.open(out/"curves.json.gz", "wt", encoding="utf-8", compresslevel=9) as target:
+        json.dump(compact_curves, target, separators=(",", ":"), allow_nan=False)
+        target.write("\n")
     for name in ("plan.json", "integrity-amendment.json", "package_public.py", "reproduce_public.py"):
         shutil.copy2(HERE/name, out/name)
     files = {p.relative_to(stage).as_posix(): {"sha256": sha(p), "bytes": p.stat().st_size}
              for p in sorted(stage.rglob("*")) if p.is_file()}
     chunks, current, size = [], [], 0
     for name, item in files.items():
-        if current and size+item["bytes"] > 32*1024*1024:
+        if current and size+item["bytes"] > 20*1024*1024:
             chunks.append(current)
             current, size = [], 0
         current.append(name)
@@ -114,15 +118,17 @@ def main():
         with tarfile.open(target, "w:gz", compresslevel=9) as archive:
             for name in names:
                 archive.add(stage/name, arcname=name, recursive=False)
-        if target.stat().st_size > 15_000_000:
-            raise ValueError("Public evidence archive exceeds15MB; split without changing payload")
+        if target.stat().st_size > 8_000_000:
+            raise ValueError("Public evidence archive exceeds8MB; split without changing payload")
         archives.append({"file": target.name, "sha256": sha(target), "bytes": target.stat().st_size, "files": names})
     for p in out.iterdir():
-        if p.is_file() and p.stat().st_size > 15_000_000:
-            raise ValueError("Public artifact exceeds15MB")
+        if p.is_file() and p.stat().st_size > 8_000_000:
+            raise ValueError("Public artifact exceeds8MB")
     manifest = {"complete": True, "primary_cases": 168, "component_cases": 8, "integrity_repeats": 6,
                 "files": files, "archives": archives,
                 "artifacts": {p.name: {"sha256": sha(p), "bytes": p.stat().st_size} for p in sorted(out.iterdir()) if p.is_file()},
+                "curves_scope": "Every case/hour and all fraction/handoff curves. Full2D and per-unit storage arrays remain in complete raw replay archives; they are not duplicated in compact curves.",
+                "full_compute_curves_sha256": sha(root/"all-scores/curves.json"),
                 "reproduction_limit": "Scores and full specifications reconstruct publicly; forcing and native binaries remain on compute with hashes. Native reruns require those inputs or equivalent retrieval."}
     write(out/"manifest.json", manifest)
     print(json.dumps({"archives": len(archives), "archived_files": len(files), "public_bytes": sum(p.stat().st_size for p in out.iterdir() if p.is_file())}), flush=True)

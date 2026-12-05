@@ -1,0 +1,716 @@
+{
+  "recorded_utc": "2026-12-05T18:27:07.512888+00:00",
+  "units": [
+    {
+      "unit": "fdmr-particle-baseline-j1.service",
+      "properties": {
+        "Result": "exit-code",
+        "ExecMainStartTimestamp": "Sat 2026-12-05 17:38:38 UTC",
+        "ExecMainStartTimestampMonotonic": "133414742355",
+        "ExecMainExitTimestamp": "Sat 2026-12-05 17:39:02 UTC",
+        "ExecMainExitTimestampMonotonic": "133438259916",
+        "ExecMainStatus": "1",
+        "Slice": "fdmr-research-hour.slice",
+        "MemoryPeak": "187977728",
+        "CPUUsageNSec": "23619389000",
+        "CPUQuotaPerSecUSec": "4s",
+        "MemoryHigh": "9663676416",
+        "MemoryMax": "10737418240",
+        "MemorySwapMax": "0",
+        "ActiveState": "failed",
+        "SubState": "failed"
+      },
+      "wall_elapsed_s": 23.517561
+    },
+    {
+      "unit": "fdmr-particle-baseline-j2.service",
+      "properties": {
+        "Result": "success",
+        "ExecMainStartTimestamp": "Sat 2026-12-05 17:39:45 UTC",
+        "ExecMainStartTimestampMonotonic": "133482078099",
+        "ExecMainExitTimestamp": "Sat 2026-12-05 17:42:05 UTC",
+        "ExecMainExitTimestampMonotonic": "133621639530",
+        "ExecMainStatus": "0",
+        "Slice": "fdmr-research-hour.slice",
+        "MemoryPeak": "378740736",
+        "CPUUsageNSec": "419264829000",
+        "CPUQuotaPerSecUSec": "4s",
+        "MemoryHigh": "9663676416",
+        "MemoryMax": "10737418240",
+        "MemorySwapMax": "0",
+        "ActiveState": "active",
+        "SubState": "exited"
+      },
+      "wall_elapsed_s": 139.561431
+    },
+    {
+      "unit": "fdmr-particle-baseline-rest-j3.service",
+      "properties": {
+        "Result": "success",
+        "ExecMainStartTimestamp": "Sat 2026-12-05 17:43:18 UTC",
+        "ExecMainStartTimestampMonotonic": "133694818138",
+        "ExecMainExitTimestamp": "Sat 2026-12-05 17:57:18 UTC",
+        "ExecMainExitTimestampMonotonic": "134534694718",
+        "ExecMainStatus": "0",
+        "Slice": "fdmr-research-hour.slice",
+        "MemoryPeak": "885424128",
+        "CPUUsageNSec": "3092332082000",
+        "CPUQuotaPerSecUSec": "4s",
+        "MemoryHigh": "9663676416",
+        "MemoryMax": "10737418240",
+        "MemorySwapMax": "0",
+        "ActiveState": "active",
+        "SubState": "exited"
+      },
+      "wall_elapsed_s": 839.87658
+    },
+    {
+      "unit": "fdmr-particle-repair-j4.service",
+      "properties": {
+        "Result": "exit-code",
+        "ExecMainStartTimestamp": "Sat 2026-12-05 17:57:18 UTC",
+        "ExecMainStartTimestampMonotonic": "134534696232",
+        "ExecMainExitTimestamp": "Sat 2026-12-05 18:20:28 UTC",
+        "ExecMainExitTimestampMonotonic": "135925006349",
+        "ExecMainStatus": "1",
+        "Slice": "fdmr-research-hour.slice",
+        "MemoryPeak": "913977344",
+        "CPUUsageNSec": "4454999617000",
+        "CPUQuotaPerSecUSec": "4s",
+        "MemoryHigh": "9663676416",
+        "MemoryMax": "10737418240",
+        "MemorySwapMax": "0",
+        "ActiveState": "failed",
+        "SubState": "failed"
+      },
+      "wall_elapsed_s": 1390.310117
+    },
+    {
+      "unit": "fdmr-particle-score-j6.service",
+      "properties": {
+        "Result": "success",
+        "ExecMainStartTimestamp": "Sat 2026-12-05 18:24:39 UTC",
+        "ExecMainStartTimestampMonotonic": "136175766009",
+        "ExecMainExitTimestamp": "Sat 2026-12-05 18:24:53 UTC",
+        "ExecMainExitTimestampMonotonic": "136189383481",
+        "ExecMainStatus": "0",
+        "Slice": "fdmr-research-hour.slice",
+        "MemoryPeak": "1522380800",
+        "CPUUsageNSec": "13601083000",
+        "CPUQuotaPerSecUSec": "2s",
+        "MemoryHigh": "5368709120",
+        "MemoryMax": "6442450944",
+        "MemorySwapMax": "0",
+        "ActiveState": "active",
+        "SubState": "exited"
+      },
+      "wall_elapsed_s": 13.617472
+    }
+  ],
+  "total_CPU_seconds": 8003.817,
+  "sum_unit_wall_seconds": 2406.883161,
+  "research_elapsed_span_seconds": 2774.641126,
+  "largest_unit_memory_peak_bytes": 1522380800,
+  "runtime_pairs": [
+    {
+      "baseline": "chipps-00-advection-2027-inner60-storage1-baseline",
+      "repair": "chipps-00-advection-2027-inner60-storage1-repair",
+      "baseline_wall_s": 21.698863976984285,
+      "repair_wall_s": 22.3304148229945,
+      "repair_over_baseline": 1.0291052493199686
+    },
+    {
+      "baseline": "chipps-00-advection-2027-inner60-storage0-baseline",
+      "repair": "chipps-00-advection-2027-inner60-storage0-repair",
+      "baseline_wall_s": 10.152068194001913,
+      "repair_wall_s": 10.625865401001647,
+      "repair_over_baseline": 1.0466700181623745
+    },
+    {
+      "baseline": "chipps-00-advection-2027-inner30-storage1-baseline",
+      "repair": "chipps-00-advection-2027-inner30-storage1-repair",
+      "baseline_wall_s": 36.252440759999445,
+      "repair_wall_s": 37.351139155973215,
+      "repair_over_baseline": 1.0303068806662548
+    },
+    {
+      "baseline": "chipps-00-advection-2027-inner30-storage0-baseline",
+      "repair": "chipps-00-advection-2027-inner30-storage0-repair",
+      "baseline_wall_s": 17.59467245999258,
+      "repair_wall_s": 17.43569884999306,
+      "repair_over_baseline": 0.9909646735191575
+    },
+    {
+      "baseline": "chipps-00-advection-2027-inner15-storage1-baseline",
+      "repair": "chipps-00-advection-2027-inner15-storage1-repair",
+      "baseline_wall_s": 75.66013078700053,
+      "repair_wall_s": 82.09000199998263,
+      "repair_over_baseline": 1.0849836121891405
+    },
+    {
+      "baseline": "chipps-00-advection-2027-inner15-storage0-baseline",
+      "repair": "chipps-00-advection-2027-inner15-storage0-repair",
+      "baseline_wall_s": 34.306417912011966,
+      "repair_wall_s": 36.407229809003184,
+      "repair_over_baseline": 1.0612367021931381
+    },
+    {
+      "baseline": "richmond_deep-00-advection-2027-inner60-storage1-baseline",
+      "repair": "richmond_deep-00-advection-2027-inner60-storage1-repair",
+      "baseline_wall_s": 22.799576580990106,
+      "repair_wall_s": 23.690130352973938,
+      "repair_over_baseline": 1.039060101349705
+    },
+    {
+      "baseline": "richmond_deep-00-advection-2027-inner60-storage0-baseline",
+      "repair": "richmond_deep-00-advection-2027-inner60-storage0-repair",
+      "baseline_wall_s": 9.777579966990743,
+      "repair_wall_s": 10.123565643996699,
+      "repair_over_baseline": 1.0353856146586382
+    },
+    {
+      "baseline": "richmond_deep-00-advection-2027-inner30-storage1-baseline",
+      "repair": "richmond_deep-00-advection-2027-inner30-storage1-repair",
+      "baseline_wall_s": 47.17321234100382,
+      "repair_wall_s": 48.458707370009506,
+      "repair_over_baseline": 1.0272505298073227
+    },
+    {
+      "baseline": "richmond_deep-00-advection-2027-inner30-storage0-baseline",
+      "repair": "richmond_deep-00-advection-2027-inner30-storage0-repair",
+      "baseline_wall_s": 19.23509556200588,
+      "repair_wall_s": 20.38205135599128,
+      "repair_over_baseline": 1.0596282867578222
+    },
+    {
+      "baseline": "richmond_deep-00-advection-2027-inner15-storage1-baseline",
+      "repair": "richmond_deep-00-advection-2027-inner15-storage1-repair",
+      "baseline_wall_s": 87.3092107870034,
+      "repair_wall_s": 90.99678067100467,
+      "repair_over_baseline": 1.0422357486771625
+    },
+    {
+      "baseline": "richmond_deep-00-advection-2027-inner15-storage0-baseline",
+      "repair": "richmond_deep-00-advection-2027-inner15-storage0-repair",
+      "baseline_wall_s": 37.352257752994774,
+      "repair_wall_s": 37.811860773013905,
+      "repair_over_baseline": 1.0123045579482348
+    },
+    {
+      "baseline": "chipps-00-diffusive-2027-inner60-storage1-baseline",
+      "repair": "chipps-00-diffusive-2027-inner60-storage1-repair",
+      "baseline_wall_s": 28.563673663011286,
+      "repair_wall_s": 28.942114120000042,
+      "repair_over_baseline": 1.013249012065238
+    },
+    {
+      "baseline": "chipps-00-diffusive-2028-inner60-storage1-baseline",
+      "repair": "chipps-00-diffusive-2028-inner60-storage1-repair",
+      "baseline_wall_s": 28.713636075000977,
+      "repair_wall_s": 29.32104950697976,
+      "repair_over_baseline": 1.0211541802087412
+    },
+    {
+      "baseline": "chipps-00-diffusive-2029-inner60-storage1-baseline",
+      "repair": "chipps-00-diffusive-2029-inner60-storage1-repair",
+      "baseline_wall_s": 28.915099148987792,
+      "repair_wall_s": 28.999771536997287,
+      "repair_over_baseline": 1.0029283104848858
+    },
+    {
+      "baseline": "chipps-06-diffusive-2027-inner60-storage1-baseline",
+      "repair": "chipps-06-diffusive-2027-inner60-storage1-repair",
+      "baseline_wall_s": 22.71835856998223,
+      "repair_wall_s": 23.386960458999965,
+      "repair_over_baseline": 1.029430026247634
+    },
+    {
+      "baseline": "chipps-06-diffusive-2028-inner60-storage1-baseline",
+      "repair": "chipps-06-diffusive-2028-inner60-storage1-repair",
+      "baseline_wall_s": 23.322178011003416,
+      "repair_wall_s": 23.685383603995433,
+      "repair_over_baseline": 1.0155733993978031
+    },
+    {
+      "baseline": "chipps-06-diffusive-2029-inner60-storage1-baseline",
+      "repair": "chipps-06-diffusive-2029-inner60-storage1-repair",
+      "baseline_wall_s": 23.015748709003674,
+      "repair_wall_s": 23.535963182977866,
+      "repair_over_baseline": 1.0226025440471849
+    },
+    {
+      "baseline": "chipps-12-diffusive-2027-inner60-storage1-baseline",
+      "repair": "chipps-12-diffusive-2027-inner60-storage1-repair",
+      "baseline_wall_s": 27.76670820801519,
+      "repair_wall_s": 28.29112937100581,
+      "repair_over_baseline": 1.0188866882981555
+    },
+    {
+      "baseline": "chipps-12-diffusive-2028-inner60-storage1-baseline",
+      "repair": "chipps-12-diffusive-2028-inner60-storage1-repair",
+      "baseline_wall_s": 28.046489729982568,
+      "repair_wall_s": 27.961537127994234,
+      "repair_over_baseline": 0.9969710076802404
+    },
+    {
+      "baseline": "chipps-12-diffusive-2029-inner60-storage1-baseline",
+      "repair": "chipps-12-diffusive-2029-inner60-storage1-repair",
+      "baseline_wall_s": 27.83654489001492,
+      "repair_wall_s": 28.49361818601028,
+      "repair_over_baseline": 1.0236047001735138
+    },
+    {
+      "baseline": "chipps-18-diffusive-2027-inner60-storage1-baseline",
+      "repair": "chipps-18-diffusive-2027-inner60-storage1-repair",
+      "baseline_wall_s": 26.78102462698007,
+      "repair_wall_s": 26.388476358988555,
+      "repair_over_baseline": 0.9853422983825627
+    },
+    {
+      "baseline": "chipps-18-diffusive-2028-inner60-storage1-baseline",
+      "repair": "chipps-18-diffusive-2028-inner60-storage1-repair",
+      "baseline_wall_s": 26.350416980014415,
+      "repair_wall_s": 26.44046303399955,
+      "repair_over_baseline": 1.0034172534747146
+    },
+    {
+      "baseline": "chipps-18-diffusive-2029-inner60-storage1-baseline",
+      "repair": "chipps-18-diffusive-2029-inner60-storage1-repair",
+      "baseline_wall_s": 26.219444256013958,
+      "repair_wall_s": 26.542341992026195,
+      "repair_over_baseline": 1.012315201377244
+    },
+    {
+      "baseline": "delta-00-diffusive-2027-inner60-storage1-baseline",
+      "repair": "delta-00-diffusive-2027-inner60-storage1-repair",
+      "baseline_wall_s": 16.02704381098738,
+      "repair_wall_s": 15.83156988499104,
+      "repair_over_baseline": 0.9878034946243591
+    },
+    {
+      "baseline": "delta-00-diffusive-2028-inner60-storage1-baseline",
+      "repair": "delta-00-diffusive-2028-inner60-storage1-repair",
+      "baseline_wall_s": 16.371200304973172,
+      "repair_wall_s": 16.031814107001992,
+      "repair_over_baseline": 0.9792693149158964
+    },
+    {
+      "baseline": "delta-00-diffusive-2029-inner60-storage1-baseline",
+      "repair": "delta-00-diffusive-2029-inner60-storage1-repair",
+      "baseline_wall_s": 16.338307294005062,
+      "repair_wall_s": 15.627752565982519,
+      "repair_over_baseline": 0.9565098932688538
+    },
+    {
+      "baseline": "delta-06-diffusive-2027-inner60-storage1-baseline",
+      "repair": "delta-06-diffusive-2027-inner60-storage1-repair",
+      "baseline_wall_s": 17.94008076400496,
+      "repair_wall_s": 17.484976359002758,
+      "repair_over_baseline": 0.9746319756867915
+    },
+    {
+      "baseline": "delta-06-diffusive-2028-inner60-storage1-baseline",
+      "repair": "delta-06-diffusive-2028-inner60-storage1-repair",
+      "baseline_wall_s": 18.294105758017395,
+      "repair_wall_s": 17.58477358199889,
+      "repair_over_baseline": 0.9612261902603443
+    },
+    {
+      "baseline": "delta-06-diffusive-2029-inner60-storage1-baseline",
+      "repair": "delta-06-diffusive-2029-inner60-storage1-repair",
+      "baseline_wall_s": 18.44335707600112,
+      "repair_wall_s": 17.430923997977516,
+      "repair_over_baseline": 0.9451058137706934
+    },
+    {
+      "baseline": "delta-12-diffusive-2027-inner60-storage1-baseline",
+      "repair": "delta-12-diffusive-2027-inner60-storage1-repair",
+      "baseline_wall_s": 19.79434671200579,
+      "repair_wall_s": 18.93211519799661,
+      "repair_over_baseline": 0.9564405167518757
+    },
+    {
+      "baseline": "delta-12-diffusive-2028-inner60-storage1-baseline",
+      "repair": "delta-12-diffusive-2028-inner60-storage1-repair",
+      "baseline_wall_s": 19.894952859001933,
+      "repair_wall_s": 18.63805154201691,
+      "repair_over_baseline": 0.9368231065490408
+    },
+    {
+      "baseline": "delta-12-diffusive-2029-inner60-storage1-baseline",
+      "repair": "delta-12-diffusive-2029-inner60-storage1-repair",
+      "baseline_wall_s": 19.492038403986953,
+      "repair_wall_s": 18.738411660015117,
+      "repair_over_baseline": 0.9613366889417945
+    },
+    {
+      "baseline": "delta-18-diffusive-2027-inner60-storage1-baseline",
+      "repair": "delta-18-diffusive-2027-inner60-storage1-repair",
+      "baseline_wall_s": 16.617909690976376,
+      "repair_wall_s": 16.281466104992433,
+      "repair_over_baseline": 0.9797541572772758
+    },
+    {
+      "baseline": "delta-18-diffusive-2028-inner60-storage1-baseline",
+      "repair": "delta-18-diffusive-2028-inner60-storage1-repair",
+      "baseline_wall_s": 16.687023806996876,
+      "repair_wall_s": 16.179256095027085,
+      "repair_over_baseline": 0.9695711040001702
+    },
+    {
+      "baseline": "delta-18-diffusive-2029-inner60-storage1-baseline",
+      "repair": "delta-18-diffusive-2029-inner60-storage1-repair",
+      "baseline_wall_s": 16.286849665018963,
+      "repair_wall_s": 16.08513402400422,
+      "repair_over_baseline": 0.9876148153164335
+    },
+    {
+      "baseline": "richmond_deep-00-diffusive-2027-inner60-storage1-baseline",
+      "repair": "richmond_deep-00-diffusive-2027-inner60-storage1-repair",
+      "baseline_wall_s": 31.051451495994115,
+      "repair_wall_s": 31.00208208701224,
+      "repair_over_baseline": 0.9984100772555433
+    },
+    {
+      "baseline": "richmond_deep-00-diffusive-2028-inner60-storage1-baseline",
+      "repair": "richmond_deep-00-diffusive-2028-inner60-storage1-repair",
+      "baseline_wall_s": 31.047563950007316,
+      "repair_wall_s": 30.401005382998846,
+      "repair_over_baseline": 0.979175223922574
+    },
+    {
+      "baseline": "richmond_deep-00-diffusive-2029-inner60-storage1-baseline",
+      "repair": "richmond_deep-00-diffusive-2029-inner60-storage1-repair",
+      "baseline_wall_s": 30.897848841006635,
+      "repair_wall_s": 30.69946771400282,
+      "repair_over_baseline": 0.9935794518244737
+    },
+    {
+      "baseline": "richmond_deep-06-diffusive-2027-inner60-storage1-baseline",
+      "repair": "richmond_deep-06-diffusive-2027-inner60-storage1-repair",
+      "baseline_wall_s": 29.690812310989713,
+      "repair_wall_s": 30.202507125999546,
+      "repair_over_baseline": 1.0172341130195497
+    },
+    {
+      "baseline": "richmond_deep-06-diffusive-2028-inner60-storage1-baseline",
+      "repair": "richmond_deep-06-diffusive-2028-inner60-storage1-repair",
+      "baseline_wall_s": 29.642426364996936,
+      "repair_wall_s": 30.202785990026314,
+      "repair_over_baseline": 1.0189039729113092
+    },
+    {
+      "baseline": "richmond_deep-06-diffusive-2029-inner60-storage1-baseline",
+      "repair": "richmond_deep-06-diffusive-2029-inner60-storage1-repair",
+      "baseline_wall_s": 29.24937640299322,
+      "repair_wall_s": 29.99848610602203,
+      "repair_over_baseline": 1.0256111341557403
+    },
+    {
+      "baseline": "richmond_deep-12-diffusive-2027-inner60-storage1-baseline",
+      "repair": "richmond_deep-12-diffusive-2027-inner60-storage1-repair",
+      "baseline_wall_s": 29.04243791400222,
+      "repair_wall_s": 29.193643409991637,
+      "repair_over_baseline": 1.0052063637507689
+    },
+    {
+      "baseline": "richmond_deep-12-diffusive-2028-inner60-storage1-baseline",
+      "repair": "richmond_deep-12-diffusive-2028-inner60-storage1-repair",
+      "baseline_wall_s": 29.14172653798596,
+      "repair_wall_s": 29.201332058990374,
+      "repair_over_baseline": 1.0020453668359943
+    },
+    {
+      "baseline": "richmond_deep-12-diffusive-2029-inner60-storage1-baseline",
+      "repair": "richmond_deep-12-diffusive-2029-inner60-storage1-repair",
+      "baseline_wall_s": 28.739346606016625,
+      "repair_wall_s": 29.250574873993173,
+      "repair_over_baseline": 1.017788444357657
+    },
+    {
+      "baseline": "richmond_deep-18-diffusive-2027-inner60-storage1-baseline",
+      "repair": "richmond_deep-18-diffusive-2027-inner60-storage1-repair",
+      "baseline_wall_s": 28.490089898987208,
+      "repair_wall_s": 28.748509646975435,
+      "repair_over_baseline": 1.0090705136033078
+    },
+    {
+      "baseline": "richmond_deep-18-diffusive-2028-inner60-storage1-baseline",
+      "repair": "richmond_deep-18-diffusive-2028-inner60-storage1-repair",
+      "baseline_wall_s": 28.100238059007097,
+      "repair_wall_s": 28.64159586900496,
+      "repair_over_baseline": 1.0192652392787946
+    },
+    {
+      "baseline": "richmond_deep-18-diffusive-2029-inner60-storage1-baseline",
+      "repair": "richmond_deep-18-diffusive-2029-inner60-storage1-repair",
+      "baseline_wall_s": 28.042159203003393,
+      "repair_wall_s": 28.600500775006367,
+      "repair_over_baseline": 1.0199107910329235
+    },
+    {
+      "baseline": "gate_inside-00-diffusive-2027-inner60-storage1-baseline",
+      "repair": "gate_inside-00-diffusive-2027-inner60-storage1-repair",
+      "baseline_wall_s": 30.35088372800965,
+      "repair_wall_s": 29.99634445598349,
+      "repair_over_baseline": 0.9883186507779025
+    },
+    {
+      "baseline": "gate_inside-00-diffusive-2028-inner60-storage1-baseline",
+      "repair": "gate_inside-00-diffusive-2028-inner60-storage1-repair",
+      "baseline_wall_s": 30.2548089469783,
+      "repair_wall_s": 30.299350063985912,
+      "repair_over_baseline": 1.0014721995794345
+    },
+    {
+      "baseline": "gate_inside-00-diffusive-2029-inner60-storage1-baseline",
+      "repair": "gate_inside-00-diffusive-2029-inner60-storage1-repair",
+      "baseline_wall_s": 30.605164734995924,
+      "repair_wall_s": 30.14350341298268,
+      "repair_over_baseline": 0.9849155746747101
+    },
+    {
+      "baseline": "gate_inside-06-diffusive-2027-inner60-storage1-baseline",
+      "repair": "gate_inside-06-diffusive-2027-inner60-storage1-repair",
+      "baseline_wall_s": 29.55752803699579,
+      "repair_wall_s": 29.643661809008336,
+      "repair_over_baseline": 1.0029141060749307
+    },
+    {
+      "baseline": "gate_inside-06-diffusive-2028-inner60-storage1-baseline",
+      "repair": "gate_inside-06-diffusive-2028-inner60-storage1-repair",
+      "baseline_wall_s": 29.502928000001702,
+      "repair_wall_s": 29.699114978982834,
+      "repair_over_baseline": 1.0066497460516841
+    },
+    {
+      "baseline": "gate_inside-06-diffusive-2029-inner60-storage1-baseline",
+      "repair": "gate_inside-06-diffusive-2029-inner60-storage1-repair",
+      "baseline_wall_s": 29.251816542993765,
+      "repair_wall_s": 29.497262899007183,
+      "repair_over_baseline": 1.008390807307733
+    },
+    {
+      "baseline": "gate_inside-12-diffusive-2027-inner60-storage1-baseline",
+      "repair": "gate_inside-12-diffusive-2027-inner60-storage1-repair",
+      "baseline_wall_s": 29.200865001999773,
+      "repair_wall_s": 29.503191915981006,
+      "repair_over_baseline": 1.0103533547365986
+    },
+    {
+      "baseline": "gate_inside-12-diffusive-2028-inner60-storage1-baseline",
+      "repair": "gate_inside-12-diffusive-2028-inner60-storage1-repair",
+      "baseline_wall_s": 29.505633035994833,
+      "repair_wall_s": 28.947141643991927,
+      "repair_over_baseline": 0.9810717027720915
+    },
+    {
+      "baseline": "gate_inside-12-diffusive-2029-inner60-storage1-baseline",
+      "repair": "gate_inside-12-diffusive-2029-inner60-storage1-repair",
+      "baseline_wall_s": 29.34684544202173,
+      "repair_wall_s": 29.499630532984156,
+      "repair_over_baseline": 1.0052061844692735
+    },
+    {
+      "baseline": "gate_inside-18-diffusive-2027-inner60-storage1-baseline",
+      "repair": "gate_inside-18-diffusive-2027-inner60-storage1-repair",
+      "baseline_wall_s": 29.198452193988487,
+      "repair_wall_s": 28.842226798995398,
+      "repair_over_baseline": 0.9877998534776296
+    },
+    {
+      "baseline": "gate_inside-18-diffusive-2028-inner60-storage1-baseline",
+      "repair": "gate_inside-18-diffusive-2028-inner60-storage1-repair",
+      "baseline_wall_s": 28.650418206001632,
+      "repair_wall_s": 27.99343312799465,
+      "repair_over_baseline": 0.977068918391238
+    },
+    {
+      "baseline": "gate_inside-18-diffusive-2029-inner60-storage1-baseline",
+      "repair": "gate_inside-18-diffusive-2029-inner60-storage1-repair",
+      "baseline_wall_s": 28.248043895000592,
+      "repair_wall_s": 28.243495125003392,
+      "repair_over_baseline": 0.9998389704429054
+    },
+    {
+      "baseline": "chipps-00-diffusive-2027-inner30-storage1-baseline",
+      "repair": "chipps-00-diffusive-2027-inner30-storage1-repair",
+      "baseline_wall_s": 57.72296180902049,
+      "repair_wall_s": 58.613760107022244,
+      "repair_over_baseline": 1.0154323040620994
+    },
+    {
+      "baseline": "chipps-00-diffusive-2027-inner15-storage1-baseline",
+      "repair": "chipps-00-diffusive-2027-inner15-storage1-repair",
+      "baseline_wall_s": 115.16671555000357,
+      "repair_wall_s": 115.76156847801758,
+      "repair_over_baseline": 1.0051651462418907
+    },
+    {
+      "baseline": "chipps-00-diffusive-2028-inner30-storage1-baseline",
+      "repair": "chipps-00-diffusive-2028-inner30-storage1-repair",
+      "baseline_wall_s": 58.376989254000364,
+      "repair_wall_s": 58.922582480008714,
+      "repair_over_baseline": 1.0093460322805352
+    },
+    {
+      "baseline": "chipps-00-diffusive-2028-inner15-storage1-baseline",
+      "repair": "chipps-00-diffusive-2028-inner15-storage1-repair",
+      "baseline_wall_s": 114.61606538199703,
+      "repair_wall_s": 115.85454177399515,
+      "repair_over_baseline": 1.0108054345424482
+    },
+    {
+      "baseline": "chipps-00-diffusive-2029-inner30-storage1-baseline",
+      "repair": "chipps-00-diffusive-2029-inner30-storage1-repair",
+      "baseline_wall_s": 57.61787527400884,
+      "repair_wall_s": 58.17245853599161,
+      "repair_over_baseline": 1.0096251946005537
+    },
+    {
+      "baseline": "chipps-00-diffusive-2029-inner15-storage1-baseline",
+      "repair": "chipps-00-diffusive-2029-inner15-storage1-repair",
+      "baseline_wall_s": 115.15780462799012,
+      "repair_wall_s": 115.12264682899695,
+      "repair_over_baseline": 0.9996946989471817
+    },
+    {
+      "baseline": "delta-00-diffusive-2027-inner30-storage1-baseline",
+      "repair": "delta-00-diffusive-2027-inner30-storage1-repair",
+      "baseline_wall_s": 31.245485477003967,
+      "repair_wall_s": 31.992887303989846,
+      "repair_over_baseline": 1.0239203141054074
+    },
+    {
+      "baseline": "delta-00-diffusive-2027-inner15-storage1-baseline",
+      "repair": "delta-00-diffusive-2027-inner15-storage1-repair",
+      "baseline_wall_s": 61.5166931389831,
+      "repair_wall_s": 62.86973558200407,
+      "repair_over_baseline": 1.0219947200341877
+    },
+    {
+      "baseline": "delta-00-diffusive-2028-inner30-storage1-baseline",
+      "repair": "delta-00-diffusive-2028-inner30-storage1-repair",
+      "baseline_wall_s": 31.148341277992586,
+      "repair_wall_s": 31.443383667006856,
+      "repair_over_baseline": 1.0094721701672997
+    },
+    {
+      "baseline": "delta-00-diffusive-2028-inner15-storage1-baseline",
+      "repair": "delta-00-diffusive-2028-inner15-storage1-repair",
+      "baseline_wall_s": 61.518522911996115,
+      "repair_wall_s": 62.12327573398943,
+      "repair_over_baseline": 1.0098304184393119
+    },
+    {
+      "baseline": "delta-00-diffusive-2029-inner30-storage1-baseline",
+      "repair": "delta-00-diffusive-2029-inner30-storage1-repair",
+      "baseline_wall_s": 31.178643465973437,
+      "repair_wall_s": 31.147014435002347,
+      "repair_over_baseline": 0.9989855546151132
+    },
+    {
+      "baseline": "delta-00-diffusive-2029-inner15-storage1-baseline",
+      "repair": "delta-00-diffusive-2029-inner15-storage1-repair",
+      "baseline_wall_s": 60.4885861230141,
+      "repair_wall_s": 62.17460788998869,
+      "repair_over_baseline": 1.0278733869485026
+    },
+    {
+      "baseline": "richmond_deep-00-diffusive-2027-inner30-storage1-baseline",
+      "repair": "richmond_deep-00-diffusive-2027-inner30-storage1-repair",
+      "baseline_wall_s": 59.62466075399425,
+      "repair_wall_s": 61.8148886289855,
+      "repair_over_baseline": 1.0367335905528743
+    },
+    {
+      "baseline": "richmond_deep-00-diffusive-2027-inner15-storage1-baseline",
+      "repair": "richmond_deep-00-diffusive-2027-inner15-storage1-repair",
+      "baseline_wall_s": 120.67758512299042,
+      "repair_wall_s": 123.33587805199204,
+      "repair_over_baseline": 1.0220280587011448
+    },
+    {
+      "baseline": "richmond_deep-00-diffusive-2028-inner30-storage1-baseline",
+      "repair": "richmond_deep-00-diffusive-2028-inner30-storage1-repair",
+      "baseline_wall_s": 60.418039618001785,
+      "repair_wall_s": 60.77173024098738,
+      "repair_over_baseline": 1.005854056590082
+    },
+    {
+      "baseline": "richmond_deep-00-diffusive-2028-inner15-storage1-baseline",
+      "repair": "richmond_deep-00-diffusive-2028-inner15-storage1-repair",
+      "baseline_wall_s": 117.74796253099339,
+      "repair_wall_s": 123.15762141800951,
+      "repair_over_baseline": 1.0459426963383098
+    },
+    {
+      "baseline": "richmond_deep-00-diffusive-2029-inner30-storage1-baseline",
+      "repair": "richmond_deep-00-diffusive-2029-inner30-storage1-repair",
+      "baseline_wall_s": 59.27445956598967,
+      "repair_wall_s": 60.531362393987365,
+      "repair_over_baseline": 1.0212047960825084
+    },
+    {
+      "baseline": "richmond_deep-00-diffusive-2029-inner15-storage1-baseline",
+      "repair": "richmond_deep-00-diffusive-2029-inner15-storage1-repair",
+      "baseline_wall_s": 119.37430217801011,
+      "repair_wall_s": 121.88315828199848,
+      "repair_over_baseline": 1.0210167184914487
+    },
+    {
+      "baseline": "gate_inside-00-diffusive-2027-inner30-storage1-baseline",
+      "repair": "gate_inside-00-diffusive-2027-inner30-storage1-repair",
+      "baseline_wall_s": 58.57379681800376,
+      "repair_wall_s": 60.580402528023114,
+      "repair_over_baseline": 1.0342577367189314
+    },
+    {
+      "baseline": "gate_inside-00-diffusive-2027-inner15-storage1-baseline",
+      "repair": "gate_inside-00-diffusive-2027-inner15-storage1-repair",
+      "baseline_wall_s": 118.23042150799301,
+      "repair_wall_s": 122.75500962100341,
+      "repair_over_baseline": 1.0382692377756981
+    },
+    {
+      "baseline": "gate_inside-00-diffusive-2028-inner30-storage1-baseline",
+      "repair": "gate_inside-00-diffusive-2028-inner30-storage1-repair",
+      "baseline_wall_s": 59.56973118899623,
+      "repair_wall_s": 61.12105063800118,
+      "repair_over_baseline": 1.026042075699202
+    },
+    {
+      "baseline": "gate_inside-00-diffusive-2028-inner15-storage1-baseline",
+      "repair": "gate_inside-00-diffusive-2028-inner15-storage1-repair",
+      "baseline_wall_s": 115.81607859799988,
+      "repair_wall_s": 116.42962207001983,
+      "repair_over_baseline": 1.0052975673105768
+    },
+    {
+      "baseline": "gate_inside-00-diffusive-2029-inner30-storage1-baseline",
+      "repair": "gate_inside-00-diffusive-2029-inner30-storage1-repair",
+      "baseline_wall_s": 57.163583616988035,
+      "repair_wall_s": 58.81114620901644,
+      "repair_over_baseline": 1.0288218912772777
+    },
+    {
+      "baseline": "gate_inside-00-diffusive-2029-inner15-storage1-baseline",
+      "repair": "gate_inside-00-diffusive-2029-inner15-storage1-repair",
+      "baseline_wall_s": 109.30409374798182,
+      "repair_wall_s": 108.55406160699204,
+      "repair_over_baseline": 0.9931381148201173
+    }
+  ],
+  "runtime_ratio_summary": {
+    "pairs": 84,
+    "median": 1.0095486823839268,
+    "mean": 1.0081148374344981,
+    "minimum": 0.9368231065490408,
+    "maximum": 1.0849836121891405,
+    "maximum_case_wall_seconds": 123.33587805199204,
+    "interpretation": "Matched case wall times under4-worker bounded jobs, not a controlled performance benchmark. Host load, cache and scheduling differ."
+  },
+  "retained_failure": "j1 built all baseline binaries but could not read a root-owned frozen input as fdmr. No replay ran. j2 used the same bounds as root, leaving source permissions unchanged.",
+  "retained_scoring_failure": "j4 completed every model replay, then its score guard rejected literal path differences between frozen copied fields and byte-identical original fields. j6 requires a strict mesh/day bijection and both actual SHA256 values, while retaining cross-cohort full forcing-map equality. No model replay or input was changed.",
+  "limits": "Replay jobs sequential, each at most4 CPU equivalents/10GiB/zero swap, inside the shared8CPU/22GiB research slice. Other independently assigned audit/manufactured-test jobs are not counted here."
+}

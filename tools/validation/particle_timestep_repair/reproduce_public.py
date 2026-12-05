@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -120,6 +121,8 @@ def main():
     template = json.loads((work/"common-spec-template.json").read_text())
     cases = json.loads((work/"public-cases.json").read_text())
     result = json.loads((evidence/"results.json").read_text())
+    with gzip.open(evidence/"curves.json.gz", "rt", encoding="utf-8") as stream:
+        compact_curves = json.load(stream)
     integrity = json.loads((evidence/"integrity-check.json").read_text())
     values, positions, raw_hashes, configs, metadata = {}, {}, {}, {}, {}
     hours = 0
@@ -156,6 +159,10 @@ def main():
             positions[name] = spatial_rows
             metadata[name] = case
     compare(len(values), 176, "full-primary-and-component-cohort")
+    compare(sorted(compact_curves), sorted(values), "complete-public-curve-cohort")
+    for name, rows in values.items():
+        compare(compact_curves[name]["hours"], list(range(1, len(rows)+1)), "compact-curve-support")
+        compare(compact_curves[name]["values"], rows, "compact-curves-against-raw-logs")
     for case in result["cases"]:
         vv = values[case["name"]]
         compare({str(h): vv[h-1] for h in (72, 168, len(vv))}, case["panels"], "case-panels")
