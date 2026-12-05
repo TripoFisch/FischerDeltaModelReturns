@@ -1,0 +1,177 @@
+{
+  "id": "coastal-interval-water-budget-20261205",
+  "title": "Coastal water budget: the current correction damages local continuity",
+  "date": "2026-12-05",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "Exact hourly budgets show that the current coastal correction raises the local continuity-residual RMS near the join 8.32 times over the remapped source. Matching a signed interface total can conceal local errors. This diagnostic identifies what a replacement must improve; it does not infer real ocean-volume loss.",
+  "question": "Does the coastal carrier conserve its represented water over complete hourly intervals, and what does the existing current correction change?",
+  "method": [
+    "Freeze all 336 hourly intervals and 2,243 serialized coastal triangles from the existing November 21\u2013December 5 reconstruction. Compare raw remapped WCOFS with the current corrected carrier, keeping geometry and water levels identical.",
+    "Integrate each edge H*u product exactly in space with two-point Gauss quadrature and in time with Simpson endpoints/midpoint. Add the exact triangle storage change. No finite-difference tendency approximation or outcome-selected mask is used.",
+    "Report topology-selected join cells, uncapped shelf cells, cap-touching cells and the entire carrier. Join and uncapped masks overlap. Keep signed boundary sums, absolute hourly edge throughput and cell residuals distinct.",
+    "Check the Cartesian product-rule divergence independently of the edge quadrature and verify interior-edge cancellation. Keep every triangle-hour residual and both failed permission launches."
+  ],
+  "measured": [
+    "Area-weighted RMS and mean absolute interval continuity residuals; complete signed and absolute boundary budgets.",
+    "Every triangle-hour storage change and outward flux, plus mathematical identity errors and exact input/geometry hashes."
+  ],
+  "results": [
+    "Across 43 join cells, residual RMS rises from 0.000352590 to 0.002934408 m/s (8.32 times). Across 418 uncapped cells it rises from 0.000237440 to 0.000613786 m/s (2.59 times). These numbers describe the represented field, not measured water loss or literal water-level drift.",
+    "Across 1,825 cap-touching cells, the two residuals are almost identical (0.000597084 and 0.000597080 m/s). Whole-carrier RMS rises 8.43%, from 0.000553288 to 0.000599917 m/s. The nearshore change is therefore concentrated where the correction acts.",
+    "Signed cumulative seam mismatch decreases from 4.605e9 to 6.570e7 m\u00b3, but the sum of absolute hourly edge mismatches remains 3.978e11 m\u00b3. Signed cancellation is not local conservation. Land-boundary absolute edge throughput is approximately 1.08e11 m\u00b3 in either branch; reflecting particles at the shore does not close that field budget.",
+    "Cartesian and edge calculations agree within 6.58e-7 m\u00b3 per triangle-hour; global interior cancellation within 4.30e-6 m\u00b3 per hour. All 672 branch-hour ledgers and 1,507,296 branch-triangle-hour records are retained.",
+    "A separate full-cohort auditor, using local Cartesian fits and analytic time coefficients without importing the producer, agrees within 2.35e-17 m/s for every cell-interval residual and reproduces the complete boundary ledgers and fixed masks."
+  ],
+  "physics_verdict": "diagnostic",
+  "physics": "The audit isolates a correction-induced nearshore continuity problem. A divergence-free increment cannot repair existing cell residuals. The offshore 100m cap omits vertical exchange, so the whole-domain ledger is not a complete ocean water budget; that cap does not explain the shallower join-cell regression.",
+  "prediction_verdict": "not-evaluated",
+  "prediction": "No observed current or spill improvement is claimed by this diagnostic. It uses a known retrospective reconstruction, not an independent event or as-issued forecast.",
+  "decision_verdict": "followup",
+  "decision": "Test replacing the legacy coastal correction rather than stacking another correction on top. Keep exact budgets separate from matched radar and dye scores; do not invent a compensating source or treat zero added divergence as full continuity.",
+  "limitations": [
+    "The carrier is remapped and coarsened; the uncapped calculation tests that representation, not the source model on its native grid.",
+    "Deeper vertical transport, atmospheric/lateral sources and full ocean state are not reconstructed. The audit must not be read as an observed ocean-volume deficit.",
+    "The raw remapped branch is also imperfect and does not match the Bay interface. Its smaller residual alone does not make it a deployable replacement.",
+    "Absolute boundary-transfer statistics take absolute values after integrating each edge over an hour. They are not continuous gross fluxes and may conceal reversals within an hour.",
+    "The old current correction and public particle dynamics are unchanged by this diagnostic."
+  ],
+  "reproduction": [
+    "Use the frozen plan, source archive and README. New solves require the identified full source-series archive on compute; the compact public evidence is not that archive.",
+    "Every NPZ chunk contains 48 consecutive intervals, with columns matching geometry.json. Multiply residual_m_s by triangle area and 3600 to compare with storage_m\u00b3 plus outward_flux_m\u00b3.",
+    "The original manifest verifies executed results; the later public manifest adds source, permission-failure logs and download verification. No original outcome is overwritten.",
+    "Run plot.py with Matplotlib against evidence/results.json to reproduce the figure."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen interval-budget plan",
+      "path": "tools/validation/coastal_water_budget/plan.json"
+    },
+    {
+      "label": "Results and interpretation",
+      "path": "tools/validation/coastal_water_budget/RESULTS.md"
+    },
+    {
+      "label": "Reproduction instructions",
+      "path": "tools/validation/coastal_water_budget/README.md"
+    },
+    {
+      "label": "Complete numerical summary",
+      "path": "tools/validation/coastal_water_budget/evidence/results.json"
+    },
+    {
+      "label": "All control boundary ledgers",
+      "path": "tools/validation/coastal_water_budget/evidence/control-intervals.json"
+    },
+    {
+      "label": "All raw boundary ledgers",
+      "path": "tools/validation/coastal_water_budget/evidence/raw-intervals.json"
+    },
+    {
+      "label": "Geometry, area and fixed masks",
+      "path": "tools/validation/coastal_water_budget/evidence/geometry.json"
+    },
+    {
+      "label": "Original executed evidence manifest",
+      "path": "tools/validation/coastal_water_budget/evidence/manifest.json"
+    },
+    {
+      "label": "Complete public evidence manifest",
+      "path": "tools/validation/coastal_water_budget/evidence/public-manifest.json"
+    },
+    {
+      "label": "Executed source archive",
+      "path": "tools/validation/coastal_water_budget/evidence/source.tar.gz"
+    },
+    {
+      "label": "Downloaded evidence verification",
+      "path": "tools/validation/coastal_water_budget/evidence/download-verification.json"
+    },
+    {
+      "label": "Continuity comparison figure",
+      "path": "tools/validation/coastal_water_budget/figures/continuity-comparison.png"
+    },
+    {
+      "label": "Independent full-cohort audit",
+      "path": "tools/validation/coastal_water_budget/evidence/independent-budget-review.json"
+    },
+    {
+      "label": "Independent audit source",
+      "path": "tools/validation/coastal_water_budget/evidence/independent-budget-review.py"
+    },
+    {
+      "label": "Initial output-permission failure",
+      "path": "tools/validation/coastal_water_budget/evidence/launch-permission-failure.log.txt"
+    },
+    {
+      "label": "Frozen-input permission failure",
+      "path": "tools/validation/coastal_water_budget/evidence/input-permission-failure.log.txt"
+    },
+    {
+      "label": "Figure reproduction source",
+      "path": "tools/validation/coastal_water_budget/plot.py"
+    },
+    {
+      "label": "Complete cell ledger: control-cells-000",
+      "path": "tools/validation/coastal_water_budget/evidence/control-cells-000.npz"
+    },
+    {
+      "label": "Complete cell ledger: control-cells-048",
+      "path": "tools/validation/coastal_water_budget/evidence/control-cells-048.npz"
+    },
+    {
+      "label": "Complete cell ledger: control-cells-096",
+      "path": "tools/validation/coastal_water_budget/evidence/control-cells-096.npz"
+    },
+    {
+      "label": "Complete cell ledger: control-cells-144",
+      "path": "tools/validation/coastal_water_budget/evidence/control-cells-144.npz"
+    },
+    {
+      "label": "Complete cell ledger: control-cells-192",
+      "path": "tools/validation/coastal_water_budget/evidence/control-cells-192.npz"
+    },
+    {
+      "label": "Complete cell ledger: control-cells-240",
+      "path": "tools/validation/coastal_water_budget/evidence/control-cells-240.npz"
+    },
+    {
+      "label": "Complete cell ledger: control-cells-288",
+      "path": "tools/validation/coastal_water_budget/evidence/control-cells-288.npz"
+    },
+    {
+      "label": "Complete cell ledger: raw-cells-000",
+      "path": "tools/validation/coastal_water_budget/evidence/raw-cells-000.npz"
+    },
+    {
+      "label": "Complete cell ledger: raw-cells-048",
+      "path": "tools/validation/coastal_water_budget/evidence/raw-cells-048.npz"
+    },
+    {
+      "label": "Complete cell ledger: raw-cells-096",
+      "path": "tools/validation/coastal_water_budget/evidence/raw-cells-096.npz"
+    },
+    {
+      "label": "Complete cell ledger: raw-cells-144",
+      "path": "tools/validation/coastal_water_budget/evidence/raw-cells-144.npz"
+    },
+    {
+      "label": "Complete cell ledger: raw-cells-192",
+      "path": "tools/validation/coastal_water_budget/evidence/raw-cells-192.npz"
+    },
+    {
+      "label": "Complete cell ledger: raw-cells-240",
+      "path": "tools/validation/coastal_water_budget/evidence/raw-cells-240.npz"
+    },
+    {
+      "label": "Complete cell ledger: raw-cells-288",
+      "path": "tools/validation/coastal_water_budget/evidence/raw-cells-288.npz"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-05",
+      "note": "Completed the frozen exact interval diagnostic and retained both pre-calculation operational permission failures. Production unchanged."
+    }
+  ]
+}

@@ -72,10 +72,39 @@ presence; it is not cumulative inflow across the Gate or current undecayed mass.
 The production Bay/coast correction matches its reported section discharge.
 That does **not** establish exact local `dH/dt + div(Hu) = 0`, identical levels,
 conservative ambient constituent fluxes or valid density-driven circulation.
-The new conservative coastal candidates remain rejected: the latest global
-regularization still fails four of 16 declared gradient screens. Its seam bed
-depths match exactly (7.66–68.2 m in the frozen study), but levels differ by up to
-0.292 m. The 100 m cap does not explain those seam errors.
+The seam bed depths match exactly (7.66–68.2 m in the frozen study), but levels
+differ by up to 0.292 m. The 100 m cap does not explain those seam errors.
+Exact hourly ledgers now show that the existing correction raises the join-cell
+continuity-residual RMS about 8.3 times over the remapped source. This is a
+consistency diagnostic of the represented carrier, not measured ocean-volume
+loss or literal water-level drift. A divergence-free addition preserves an
+existing residual; replacing the old correction is a separate experiment.
+The [complete interval budget](https://tripofisch.com/sturgeon/lab-notebook/coastal-interval-water-budget-20261205.html)
+retains every cell, boundary ledger and independent check.
+
+Passing a small development screen is insufficient. The hard-constrained P2
+variants pass 16 development cases but fail the complete hourly stage. At one
+time and join triangle, the independent necessary gradient bounds are 2.583
+times the original control maximum when adding to that control, and 2.449 when
+replacing it from raw fields, both above the retained limit of two. That rejects
+these representations under the engineering screen; it does not prove that
+the real ocean flow is impossible. Neither variant is deployed.
+
+The richer cubic (P3) research construction resolves all 337 hourly endpoints,
+but 17 of its 336 between-hour solves return an unresolved numerical status.
+A separately declared, tighter internal linear-solve refinement resolves only
+four of those 17; it does not pass admission. A separately declared postmortem
+independently checks the complete returned field at all 1,345 times, in float64
+and decoded hi/lo form: its physical bounds pass and join-flow residual stays
+below 4.3e-10 m³/s. This is a continuous spatial certificate at the declared
+times, not a continuous-time proof, and does not override the numerical
+convergence requirement. No candidate radar comparison, native dye integration
+or production promotion is admitted. An exact interval certificate leaves only
+floating-point added cell-volume residuals of about 1e-7 m³ per hour: the replacement removes the
+legacy correction's extra continuity error while preserving the raw residual.
+It is not a complete coupled water-budget repair. The
+[cubic study](https://tripofisch.com/sturgeon/lab-notebook/coastal-join-cubic-20261205.html)
+retains both the physical progress and unresolved numerical construction.
 
 Our own transport conserves its selected EC-volume proxy on represented water.
 Electrical conductance is not kilograms of dissolved salt. PSS-78 conversion
@@ -110,6 +139,33 @@ socket timeouts alone are not total-transfer deadlines. Radar samples near-surfa
 currents; comparing it with depth-mean transport is a different observation
 operator. WCOFS may assimilate related radar, so agreement is not automatically
 independent validation.
+
+The physical Golden Gate is not the Bay/coast ownership boundary. Much water
+outside the Gate still uses SFBOFS-derived Bay fields. The restored radar has
+17,755 finite near-Gate vectors over 336 hours, all inside the Bay mesh and
+outside the coast-owned scoring mask. A coast-only score must not be described
+as a lack of observations there or as validation of that water. The separate
+[Bay-owned comparison](https://tripofisch.com/sturgeon/lab-notebook/bay-nearshore-current-contest-20261205.html)
+now covers 66,760 pairs. Just inside the Gate, surface-current vector RMSE is
+0.495 m/s for the corrected carrier, 0.492 for remapped raw SFBOFS and 0.329
+for zero current; the corrected carrier loses to zero in every declared time
+block. On the separate persistence-common mask, observed 24-hour repeat is
+0.192 m/s versus 0.495 for the carrier. Near-identical raw and corrected errors
+mean removing the correction alone does not repair that source/operator gap.
+Outside the Gate, results differ: Bay-owned Pacifica/Half Moon Bay currents
+beat zero and persistence, while the small northern panel performs poorly.
+These are retrospective surface-current comparisons, not observed dye transport
+or independent forecast validation.
+
+The eight repeated dye controls close all 2,688 hourly mass ledgers and match
+the prior trajectories exactly. Richmond's diffusive controls have 35–36%
+outside the Gate after 14 days, but only 3.49–4.08% of the released mass is in
+the coastal mesh at its maximum hourly inventory. Detected exits and returns
+are sampled every five minutes; current outside mass is not permanent removal.
+Known terminal withdrawals are separate from ocean export and unknown support.
+These surrogate releases do not reconstruct the user's exact browser click,
+and no observed dye curve validates them. See the
+[complete controls and support ledger](https://tripofisch.com/sturgeon/lab-notebook/coastal-dye-support-20261205.html).
 
 The recent particle study improves some short numerical endpoints, but fixed
 7.5-second stepping is closer to the 3.75-second reference than adaptive stepping

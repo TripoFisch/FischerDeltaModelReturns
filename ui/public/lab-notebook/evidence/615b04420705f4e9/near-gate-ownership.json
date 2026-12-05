@@ -1,0 +1,53 @@
+{
+  "source_sha256": "c3d32aedff55259d3e7dca0bbc7e3f790aa36d8ed79d2288c89f6c4a7085f2bb",
+  "series_sha256": "300054746441f531f7da0dd9a91b52942b61a6e86055198c83be02df9004b86c",
+  "radar_sha256": "d3c81623307f79794210dab24985aa6ad41c583ca8ba03bc6b68c2911e51d6c5",
+  "window_unix": [
+    1795219200.0,
+    1796428800.0
+  ],
+  "hours": 336,
+  "near_Gate_box_south_north_west_east": [
+    37.72,
+    37.9,
+    -122.65,
+    -122.4
+  ],
+  "raw_before_any_mesh_mask": {
+    "geographic_cells": 120,
+    "finite_pairs": 17755,
+    "observed_cells": 59,
+    "observed_hours": 336
+  },
+  "meshes": {
+    "coast": {
+      "geographic_cells": 0,
+      "finite_pairs": 0,
+      "observed_cells": 0,
+      "observed_hours": 0,
+      "geometry_sha256": "9a63412a938b98d2af39d0c123d761717e29942084f7961b39c97d3dd769a89d",
+      "projection_max_node_miss_m": 0.7022486009358444
+    },
+    "bay": {
+      "geographic_cells": 71,
+      "finite_pairs": 17755,
+      "observed_cells": 59,
+      "observed_hours": 336,
+      "geometry_sha256": "d1f129edcc89156c97da6b7adb027f7f223af2f7abd03277205867b693da294b",
+      "projection_max_node_miss_m": 0.07057822864789484
+    }
+  },
+  "both_meshes": {
+    "geographic_cells": 0,
+    "finite_pairs": 0,
+    "observed_cells": 0,
+    "observed_hours": 0
+  },
+  "neither_mesh": {
+    "geographic_cells": 49,
+    "finite_pairs": 0,
+    "observed_cells": 0,
+    "observed_hours": 0
+  },
+  "interpretation": "Raw geographical radar availability and mesh ownership are separate. Zero coast-only pairs does not imply unavailable Golden Gate observations. This receipt measures support, not current skill or dye accuracy."
+}

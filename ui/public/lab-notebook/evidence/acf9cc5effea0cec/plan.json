@@ -1,0 +1,52 @@
+{
+  "id": "coastal-join-dye-20261205l",
+  "declared_utc": "2026-12-05T22:19:13Z",
+  "baseline_commit": "4ec64d7db977c97c61fd9f1361a93d142b040ba1",
+  "purpose": "Prepare an auditable matched dye comparison for a physically and observationally eligible conservative coastal representation; first reproduce and audit the existing control. Numerical dye is not an observed spill.",
+  "candidate_status": "DISABLED pending all 1345 frozen physical gates, the separately frozen radar screen and explicit coordinator approval. No candidate native implementation or dye execution is authorized by this plan alone.",
+  "baseline_cohort": {
+    "sites": ["richmond_deep", "chipps"],
+    "phase_hours": [0],
+    "modes_seeds": {"diffusive": [2027, 2028, 2029], "advection": [2027]},
+    "cases": 8,
+    "release_start_utc": "2026-11-21T00:00:00Z",
+    "end_utc": "2026-12-05T00:00:00Z",
+    "duration_hours": 336,
+    "release": "The exact archived pulse coordinates/reach/element and forcing in particle-timestep-20261205j repair-dye-specs and repair-isolation-specs. Original specifications and SHA-256 are frozen before execution; no coordinate or boundary remapping to improve scores.",
+    "original_click_limit": "The user's browser release was a Nov21 pulse in the Richmond main channel or at Chipps. Exact click coordinates and local start time were unavailable. These already-declared surrogate controls are not an exact browser-click reconstruction. Nov21 00:00 UTC is Nov20 16:00 PST.",
+    "parcels_and_mass": "4096 tagged conservative parcels, one kg each. Percentages are normalized by fixed 4096 kg; particles carry no ecological/weather uncertainty interpretation.",
+    "outer_step_s": 60,
+    "region_exchange_s": 300,
+    "gate_observation_s": 300,
+    "ledger_s": 3600,
+    "mesh_storage": true,
+    "adaptive_policy": "off (legacy production policy)",
+    "advection_limit": "Zero explicit diffusion does not remove network routing/pool randomness. Same seed across altered trajectories does not guarantee paired stochastic histories."
+  },
+  "baseline_gates": [
+    "All eight cases and 2688 hourly records complete, with exact epoch/age ordering, finite nonnegative disjoint mass ledgers, absolute accounting error <=1e-6 kg, and zero lost/unsupported handoff mass.",
+    "Freshly frozen source/native/spec/forcing identities are explicit. The same immutable 105 environmental input bytes must match the archived repair receipts; aliases require exact declared mesh/day association and byte hash equality, never basename-only matching.",
+    "Fresh baseline default60 results must equal their original repaired rows exactly after removing only explicitly listed new read-only diagnostics. No parity failure may be hidden by aggregate summaries or loose tolerances.",
+    "A research-only diagnostic extension must be frozen before launch, preserve legacy fields verbatim, use no RNG or changed integration cadence, and pass the same exact historical-row parity gate.",
+    "Any failure is retained and blocks candidate comparison until its cause is resolved explicitly. No failed or slow case is silently discarded."
+  ],
+  "diagnostics_before_candidate": [
+    "Audit original metric semantics, including whether terminal/model-exterior parcels were classified as outside and whether inactive network tags were treated as inside. Preserve old counters for parity; never relabel unsupported states as observed Gate crossings.",
+    "Separate currently supported inside/outside Gate inventory, supported coastal inventory, current network/pool/storage inventory and terminal/censored/unknown mass. Map each to named mesh/network identities rather than relying on list positions alone.",
+    "Separate first supported exit, first supported return after exit, unique-ever fractions and gross repeated crossings. At 300-second observation cadence, event times are sampled brackets and short excursions may be missed. Unknown-state gaps cannot generate supported transitions.",
+    "Retain residence/inside exposure with explicit censoring and supported-time denominator. Hourly aggregate counts alone cannot reconstruct individual first-exit distributions or exact residence times. No invented quantiles from those aggregates.",
+    "Audit absolute dH/dt+div(Hu), baseline boundary/shore flux and interval time conventions from prior full-cohort evidence, distinct from zero added correction divergence. Check exact serialized geometry/depth/level support and seam level differences without assuming a datum error.",
+    "Keep all full hourly curves, per-seed values, mass and visit support, 72h/168h/final336h panels and first arrival intervals. Avoid conclusions based solely on near-zero Chipps coast occupancy."
+  ],
+  "conditional_candidate_contract": {
+    "representation": "Coordinator-reviewed direct native P2 streamfunction carrier, never nodal velocity reprojection: unchanged control velocity plus curl(psi)/actual depth; vertex and canonical edge-midpoint coefficients; exact declared quadratic time bubble with F32 high/low encoding.",
+    "admission": "Full physical gates and radar admission must pass on all declared retained support before coordinator permission. The prior physical and observational gates are not weakened by this dye protocol.",
+    "paired_cases": "After approval, repeat the same eight cases for both unchanged control and eligible candidate on the same freshly verified native binary. Original archived output is context and parity evidence, not a substitute for the same-binary paired control.",
+    "numerical_screen": "Before interpretation, retain previous 60/30/15-second checks at phase0 for both sites, advection seed2027, storage true, fixed300-second exchange. Report all nine old fraction metrics and the supported diagnostics. Preserve original engineering criterion: mean absolute30-15 fraction <=0.005 and <=mean absolute60-30 +1/4096. This is numerical consistency, not observed accuracy. A dated execution amendment must bind actual candidate hashes and complete case count before any candidate run.",
+    "native_oracle": "Actual native point sampling must reproduce the exact serialized Python carrier at frozen nodes/centroids, all current views and time knots/fractions under the prior <=1e-9 u/v/H discrepancy gate; manufactured variable-depth/crossing/time checks remain mandatory.",
+    "no_promotion": "More dye export or faster flushing is not improved prediction. No production/default promotion, coefficient fitting, tolerance selection or observation-selected geometry follows automatically."
+  },
+  "resources": {"slice": "fdmr-research-hour.slice", "cpu_max": 2, "memory_GiB_max": 5, "swap_GiB": 0, "workers_max": 2, "cargo_jobs": 1, "numerical_threads": 1, "case_timeout_s": 1200, "global_cpu_max": 8, "global_memory_GiB_max": 22},
+  "publication": "Original archives remain immutable. Preserve source/spec/output/forcing hashes, all failures and resource receipts; public artifacts <8000000 bytes. Frozen source and evidence live only in this new study/research copies. No commits or deployments by this agent.",
+  "limitations": ["All dates/sites are reused development evidence, not independent observation holdouts.", "Radar evaluates supported surface currents; it is not a dye concentration validation and source models may assimilate radar.", "Prescribed carrier continuity residuals and offshore capped-layer meaning limit claims about complete water-volume budgets.", "Display dot density is not concentration; physical mass and supported inventories determine results."]
+}

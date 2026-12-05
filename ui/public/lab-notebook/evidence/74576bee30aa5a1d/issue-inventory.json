@@ -1,0 +1,65 @@
+{
+  "checked": [
+    {
+      "path": "/srv/fdmr-compute/research/nearshore-join-20261204g/additional/coast/forecast",
+      "files": 24,
+      "first": "20261204T0600Z.npz",
+      "last": "20261207T0300Z.npz",
+      "last_sha256": "43efb3f0a16179bed21879246d8a007919e804b176054cb6fb7cb510e2ed7b3f",
+      "last_array_keys": [
+        "u",
+        "v",
+        "level",
+        "u_views",
+        "v_views",
+        "u_top",
+        "v_top",
+        "wind_u",
+        "wind_v",
+        "temperature",
+        "temperature_layers",
+        "temperature_top",
+        "salinity",
+        "salinity_layers",
+        "layer_bounds"
+      ],
+      "explicit_issue_time_field_present": false
+    },
+    {
+      "path": "/srv/fdmr-compute/research/nearshore-join-20261204g/additional/bay/forecast",
+      "files": 48,
+      "first": "20261204T2200Z.npz",
+      "last": "20261206T2100Z.npz",
+      "last_sha256": "4f963091ce1cd4a7913f6ee2366c8cb65f7adc500f2ebbeef42fd1a8b9e7cbb2",
+      "last_array_keys": [
+        "u",
+        "v",
+        "level",
+        "u_views",
+        "v_views",
+        "temperature",
+        "salinity",
+        "layer_bounds",
+        "temperature_layers",
+        "salinity_layers",
+        "wind_u",
+        "wind_v"
+      ],
+      "explicit_issue_time_field_present": false
+    },
+    {
+      "path": "/srv/fdmr-compute/research/nearshore-join-20261204g/results/parity-g2/bay-full-corrected",
+      "files": 337,
+      "first": "20261121T0000Z.npz",
+      "last": "20261205T0000Z.npz",
+      "last_sha256": "83b96d911484353c5658e9b927e36b1a5da01b0cb433fdd6dfe5e2d2ac2448c7",
+      "last_array_keys": [
+        "u",
+        "v",
+        "level"
+      ],
+      "explicit_issue_time_field_present": false
+    }
+  ],
+  "interpretation": "Limited inventory of known frozen archives, not an exhaustive assertion that no other cycles exist. Valid-time cache filenames alone do not prove issue-time availability; transformed corrected Bay source ends Dec5 00UTC. Later matched independent event is not established for this study."
+}
