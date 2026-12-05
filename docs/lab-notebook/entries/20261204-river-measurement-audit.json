@@ -1,0 +1,19 @@
+{
+  "id": "20261204-river-measurement-audit",
+  "title": "Before assigning missing river water: audit measurements, ratings and clocks",
+  "date": "2026-12-04",
+  "phase": "River budgets and transport",
+  "status": "running",
+  "summary": "The upper Sacramento ledger still has unresolved inflow, storage and measurement uncertainty. This declared experiment examines field measurements and station references, then quantifies fixed error and clock scenarios on the original covered intervals. No correction will be fitted to erase the residual.",
+  "question": "How much of the unresolved upper-river budget could be a measurement or timing problem, and what public evidence can distinguish that from unmeasured water and storage?",
+  "method": ["Retain the five already examined April and November attribution windows and their exact covered interval masks.", "Retrieve all 2026 public field and channel visits for Colusa, Wilkins and Verona, retaining method, quality, visit identity, units and flags. Such visits underpin ratings and are corroboration, not independent withheld truth.", "Audit existing paired stage references and Sutter station datum metadata. Do not convert stage into flow or assume a common level pool.", "Freeze 2%, 5%, 8%, 10% and 15% deterministic boundary-error cases plus fixed ±15-minute and ±1-hour mainstem clock shifts. Keep signed flows and source-specific effects; never select a correction to close the ledger."],
+  "measured": ["Planned: source identity, field-versus-continuous discrepancies where clocks and support permit, measurement quality and datum consistency.", "Planned: exact-mask signed and absolute boundary volumes, deterministic uncertainty envelopes and required-error scales, plus clock sensitivity on unchanged or explicitly intersected support."],
+  "results": ["Plan declared before acquiring new field-visit values or evaluating new sensitivities. No outcome yet.", "Earlier pagination/source-gap findings and failed independent upper-timing gates remain unchanged; they are not new results of this study."],
+  "physics": "Measured inflow minus outflow includes storage, missing boundaries and measurement error. A residual alone cannot determine which explanation is correct.",
+  "prediction": "No new forecast skill or upper travel-time claim. Sparse rating visits and reused accounting windows do not validate an issued forecast or pollutant travel.",
+  "decision": "Complete the fixed audit and publish successful comparisons and failed gates. Keep measurement uncertainty separate from physical source terms and do not promote a residual-closing bias.",
+  "limitations": ["USGS and CDEC copies of the same sensor are an ingestion check, not independent truth.", "Field visits often calibrate the continuous record, while percentage scenarios are not established station-specific confidence bounds.", "Current datum and rating metadata may not establish historical transitions; unsupported comparisons must remain missing."],
+  "reproduction": ["Use tools/validation/river_measurement_audit/plan.json and fetch.py with a new evidence directory, preserving raw responses and hashes.", "The fixed prior attribution result SHA256 is 1e9c66a1adfd2a7d6f8c22e9d27eb3c5f34a847be23dc24d90a2f3c1f1ac8855; the run will verify exact masks and source closure before analysis."],
+  "evidence": [{"label":"Frozen measurement audit plan","path":"tools/validation/river_measurement_audit/plan.json"},{"label":"Bounded public field and metadata acquisition","path":"tools/validation/river_measurement_audit/fetch.py"},{"label":"Prior attribution results and limitations","path":"tools/validation/river_budget_attribution/README.md"}],
+  "history": [{"date":"2026-12-04","note":"Opened before new field retrieval and sensitivity outcomes. Declaration timestamp 2026-12-05T01:18:29Z is December 4 locally; earlier budget windows are reused diagnostics, not new holdouts."}]
+}

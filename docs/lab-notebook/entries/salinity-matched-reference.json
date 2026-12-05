@@ -1,0 +1,19 @@
+{
+  "id":"salinity-matched-reference",
+  "title":"Matching raw DSM2 QUAL and auditing Martinez–Emmaton observations",
+  "date":"2026-12-04",
+  "phase":"Delta salinity",
+  "status":"running",
+  "summary":"The recovered original QUAL output now permits a direct control, provided its inputs, history, output locations and time conventions match. This experiment is in preparation; no new comparison scores have been examined.",
+  "question":"How does raw DSM2 QUAL compare with our transport on archived and own water, and can independently documented sensor or output conventions explain the remaining regional discrepancies?",
+  "method":["Freeze the same four reused windows and eight stations before reading new scores.","Verify recovered QUAL identity, run echoes, portable input closure, channel locations, time stamps, EC units and DSS status before interpreting a matched model comparison.","Use separate model-only and causal-baseline panels with identical station/time masks within each panel. Baselines use only pre-origin observations: latest value, preceding25-hour mean and repeated previous24hours.","Recover primary Martinez and Emmaton readings and metadata. Audit observation operators before introducing storage or mixing parameters. No blanket boundary scaling is proposed."],
+  "measured":["All station, day and regional errors and harms; mean bias, centered error, daily mean errors and fixed semidiurnal amplitude/timing diagnostics.","DSS and input compatibility, exact shared support, sensor depth/unit/time/quality evidence, frozen-versus-primary ingestion differences and unresolved metadata."],
+  "results":["Pending compatibility audit and matched extraction. The original raw QUAL file is recovered and hashed; recovery alone does not establish comparable model settings."],
+  "physics":"Pending. Shared errors between our two water paths are not evidence of shared errors in DSM2 QUAL. Sensor representation must be checked separately from transport physics.",
+  "prediction":"Pending. These reused known-forcing comparisons cannot establish operational14-day forecast skill; causal baselines also use latest-revised historical readings.",
+  "decision":"Complete the declared control and metadata audit, retain all harms, and advance an independently justified observation-operator or transport intervention only when the evidence supports it.",
+  "limitations":["All four cases are reused, including the historically named reserved_oct18 case.","Primary MRZ agreement would test ingestion consistency, not independent depth-averaged boundary representativeness.","Raw QUAL compatibility may remain partly unproven; any material missing link blocks an independent-model contest claim."],
+  "reproduction":["The frozen plan is linked below. Root coordinates one CPU and8GiB on the compute server; weather collection remains active. No production setting or interface is changed."],
+  "evidence":[{"label":"Fixed matched-reference plan","path":"tools/validation/salinity_matched_reference/plan.json"}],
+  "history":[{"date":"2026-12-04","note":"Notebook and plan opened during preparation before new raw QUAL scores or primary-observation comparisons."}]
+}

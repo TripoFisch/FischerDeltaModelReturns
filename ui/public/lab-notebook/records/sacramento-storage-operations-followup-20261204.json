@@ -1,0 +1,32 @@
+{
+  "id": "sacramento-storage-operations-followup-20261204",
+  "title": "Testing stored and managed water behind the remaining Sacramento deficit",
+  "date": "2026-12-04",
+  "phase": "Rivers: connected storage and managed transfers",
+  "status": "running",
+  "summary": "The prior experiment found that contemporaneous Natomas rainfall alone cannot supply the November transfer deficit under the observed rainfall product and basin delineation. This follow-up seeks independent storage geometry, stage datums and operation records before attributing that water.",
+  "question": "Can independently measured stage changes, connected storage geometry and public managed-transfer records explain the remaining Sacramento-to-Delta water gap?",
+  "physics": "Use explicit control volumes and two-way backwater exchange. Pair internal withdrawals and returns, avoid counting upstream releases already measured at a boundary, and keep unknown geometry, datums and operations distinct from measured zero.",
+  "prediction": "No new storage or operation outcome has been scored. The first goal is physically supported attribution on the original matched masks; forecast improvement requires separate validation.",
+  "decision": "Verify connected areas, elevation datums and source independence, then freeze a finite comparison plan before scoring. Retain failed gates and all declared outcomes; do not fit storage or a lateral inflow to erase the residual.",
+  "method": [
+    "Start from the frozen April and November boundary ledgers and the prior rainfall capacity screen; preserve their original covered intervals.",
+    "Audit public Sutter and Natomas storage geometry and current stage datum metadata, distinguishing historical design geometry from as-built observations.",
+    "Seek public transfer and operating histories without outside outreach. Unknown records remain unknown and nominal capacity does not become observed flow.",
+    "Prepare a bounded, reproducible experiment with source receipts and independent parameters before examining its new result."
+  ],
+  "measured": ["Planned: exact-mask storage changes, observation and geometry support, remaining unresolved volume, transfer cancellation, stage/area sensitivity and conservation checks."],
+  "results": ["Source discovery has begun. No new experiment result or preregistration is claimed at this stage."],
+  "limitations": [
+    "Prior river-budget windows have already been examined; a new diagnostic on them is not untouched forecast validation.",
+    "A falling point stage does not establish storage volume or connectivity. Historical maps and nominal plant capacity do not provide current operation histories.",
+    "Rainfall bounds exclude uncertainty in the rainfall product and delineation and do not constrain earlier stored or imported water."
+  ],
+  "reproduction": ["Runnable source and frozen plan will be placed under tools/validation/sacramento_storage_operations before scoring."],
+  "evidence": [
+    {"label": "Prior measured boundary attribution", "path": "tools/validation/river_budget_attribution/README.md"},
+    {"label": "Prior independent rainfall experiment", "path": "tools/validation/lateral_runoff/README.md"},
+    {"label": "Prior mainstem storage sensitivity", "path": "tools/validation/river_storage/README.md"}
+  ],
+  "history": [{"date": "2026-12-04", "note": "Opened before new storage/operation calculations. Prior rainfall and river deficits were already known; detailed cases are not yet frozen."}]
+}

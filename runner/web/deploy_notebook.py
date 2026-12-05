@@ -2,6 +2,7 @@
 
 On the runner: python deploy_notebook.py app ARCHIVE --sha256 HASH
 On the web edge: python deploy_notebook.py edge --manifest-sha256 HASH
+For an existing route: add --content-only to preserve website/config edits.
 The app archive contains only lab-notebook/. Both steps retain prior versions.
 """
 from __future__ import annotations
@@ -81,6 +82,8 @@ def app(archive, expected, stamp):
     for path in notebook.rglob("*"):
         path.chmod(0o755 if path.is_dir() else 0o644)
     notebook.chmod(0o755)
+    if (root / "current").resolve(strict=True) != old:
+        raise ValueError("Live viewer changed during preparation; retry from its new release")
     pending = root / f".notebook-{stamp}"
     pending.symlink_to(stage.name)
     pending.replace(root / "current")
@@ -116,7 +119,7 @@ ROUTE = '''    # Sturgeon lab notebook: independently retained static science re
 LINK = '<a class="curiosity" data-sturgeon-notebook="1" href="/sturgeon/lab-notebook/">Lab notebook <span aria-hidden="true">→</span></a>'
 
 
-def edge(stamp, expected_manifest):
+def edge(stamp, expected_manifest, content_only=False):
     # Copy the already verified artifact to an independent web release. Future
     # model/viewer builds cannot remove the canonical scientific record.
     base = "http://192.168.5.231:8091/lab-notebook/"
@@ -148,6 +151,29 @@ def edge(stamp, expected_manifest):
     if current.exists() and not current.is_symlink():
         raise ValueError("Unexpected canonical notebook current path")
     config = Path("/etc/caddy/Caddyfile")
+    if content_only:
+        if config.read_text().count(ROUTE) != 1:
+            raise ValueError("Content-only publication requires the existing canonical route")
+        if old_link is None or os.readlink(current) != old_link:
+            raise ValueError("Canonical notebook release changed during preparation")
+        pending = notebook_root / (".current-" + stamp)
+        pending.symlink_to(release.relative_to(notebook_root))
+        pending.replace(current)
+        try:
+            request = urllib.request.Request("http://127.0.0.1/sturgeon/lab-notebook/manifest.json", headers={"Host": "tripofisch.com"})
+            with urllib.request.urlopen(request, timeout=30) as response:
+                if response.status != 200 or hashlib.sha256(response.read()).hexdigest() != expected_manifest:
+                    raise ValueError("Canonical notebook content smoke check failed")
+        except Exception:
+            pending.symlink_to(old_link)
+            pending.replace(current)
+            raise
+        receipt = {"url": "https://tripofisch.com/sturgeon/lab-notebook/", "release": str(release),
+                   "previous_release": old_link, "manifest_sha256": expected_manifest,
+                   "content_only": True, "website_and_config_edited": False}
+        (notebook_root / (stamp + ".receipt.json")).write_text(json.dumps(receipt, indent=2) + "\n")
+        print(json.dumps(receipt))
+        return
     landing = Path("/srv/tripofisch/current/sturgeon/index.html")
     before_config, before_page = config.read_bytes(), landing.read_bytes()
     text = before_config.decode()
@@ -215,6 +241,7 @@ def main():
     parser.add_argument("archive", nargs="?")
     parser.add_argument("--sha256")
     parser.add_argument("--manifest-sha256")
+    parser.add_argument("--content-only", action="store_true")
     args = parser.parse_args()
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     if args.role == "app":
@@ -226,7 +253,7 @@ def main():
             parser.error("edge requires root for Caddy reload")
         if not args.manifest_sha256:
             parser.error("edge requires the reviewed --manifest-sha256")
-        edge(stamp, args.manifest_sha256)
+        edge(stamp, args.manifest_sha256, args.content_only)
 
 
 if __name__ == "__main__":

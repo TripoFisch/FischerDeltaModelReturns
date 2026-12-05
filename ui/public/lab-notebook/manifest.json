@@ -263,6 +263,27 @@
       ]
     },
     {
+      "id": "20261204-river-measurement-audit",
+      "record_sha256": "a71bb23bd595d5533dae94805c457b4e2da5cb9f3b7543efb57ff68f4cf3b4af",
+      "evidence": [
+        {
+          "source": "tools/validation/river_measurement_audit/plan.json",
+          "url": "evidence/fa788686582a8f77/plan.json",
+          "sha256": "fa788686582a8f77df7661141a0b5defe9db769d87eb5dae6f4e65b10ad61142"
+        },
+        {
+          "source": "tools/validation/river_measurement_audit/fetch.py",
+          "url": "evidence/7a96247c619f2165/fetch.py.txt",
+          "sha256": "7a96247c619f21654414121885b5e696b09bd410061b992f5b53c1cd30e3cdf0"
+        },
+        {
+          "source": "tools/validation/river_budget_attribution/README.md",
+          "url": "evidence/41db2b01d5ebb6f2/README.md.txt",
+          "sha256": "41db2b01d5ebb6f280544ee027f85b0b1da3cddec57edae3417be2abbcef7a9b"
+        }
+      ]
+    },
+    {
       "id": "20261204-river-source-gap-audit",
       "record_sha256": "6cb4f4f2a58c670d91e473d7a99e8fcbe72fbfa73937ffb5c9ff352ea6bce62c",
       "evidence": [
@@ -536,6 +557,27 @@
       ]
     },
     {
+      "id": "sacramento-storage-operations-followup-20261204",
+      "record_sha256": "9ae79851e6565e7c66830e8ee136be81d04a8e931df09fbd6792524800632b2c",
+      "evidence": [
+        {
+          "source": "tools/validation/river_budget_attribution/README.md",
+          "url": "evidence/41db2b01d5ebb6f2/README.md.txt",
+          "sha256": "41db2b01d5ebb6f280544ee027f85b0b1da3cddec57edae3417be2abbcef7a9b"
+        },
+        {
+          "source": "tools/validation/lateral_runoff/README.md",
+          "url": "evidence/81e144297f6ca6e2/README.md.txt",
+          "sha256": "81e144297f6ca6e2f5d5b1d483e6b3d02628fd8fa4a4b8e660081704ede50e99"
+        },
+        {
+          "source": "tools/validation/river_storage/README.md",
+          "url": "evidence/784afcc61b3e82bb/README.md.txt",
+          "sha256": "784afcc61b3e82bbff34479de613618d244c75688fa0d646d27b247589b87ae2"
+        }
+      ]
+    },
+    {
       "id": "salinity-boundary-state-attribution",
       "record_sha256": "4949b5cb2001559e41b3743986303981d2e1dc17bd401db7ee6071416f1fdede",
       "evidence": [
@@ -679,6 +721,17 @@
           "sha256": "2945d3acfd29a346f9fe2a254eac1db2ea167eacdca2d8da711ce4dbc8b4d31b"
         }
       ]
+    },
+    {
+      "id": "salinity-matched-reference",
+      "record_sha256": "dd8e39fff6b0b778ed37b77d8c9c6f02b94c725650e04038b68330d320794443",
+      "evidence": [
+        {
+          "source": "tools/validation/salinity_matched_reference/plan.json",
+          "url": "evidence/f8431e201de7e400/plan.json",
+          "sha256": "f8431e201de7e400577217f0ef404fa6fefd10d16d12967dd669db34e12ada86"
+        }
+      ]
     }
   ],
   "coverage_sha256": "3a39dbff82a634f25677fe40b6e4dbafb522c03782955c9f3dc57af855cd62b4",
@@ -694,6 +747,7 @@
     "20261204-land-state-restart.html": "6b664b8733a65332968eed9b25b60656cfeb69e0a59b006bbd10470e2bd274da",
     "20261204-material-phase-joins.html": "22fd5cd96b498a15a116c15992e3515eff1b70cd63b6330ff00f85495abeb9fe",
     "20261204-river-gap-state-uncertainty.html": "a3de564a5bb64a785bafaac04b1b8782f3f394c29d57343e8d924548b79b13f0",
+    "20261204-river-measurement-audit.html": "6afef66c1b4b90fe8f389aa3837e6b91b6f5828445c5aad9ccaa0367d74d78c4",
     "20261204-river-source-gap-audit.html": "22651c7058caddec690b97ca8db942e3b048e94ed1879812f0b4d1ee9178d7aa",
     "20261204-upper-support-screen.html": "e3c46db69d2207763681214a8b8d54669749711988e7018a41bb6633b57388cf",
     "coverage.html": "f6854b2b1803553a99a7bacfcdf7d38a75bb4c8b5551777ab1e3534c3b0cd695",
@@ -745,6 +799,8 @@
     "evidence/6957b8c776001204/receipt.json": "6957b8c77600120488ccfda72b908fe03d405161a1b9a369606bf68a1e992913",
     "evidence/719675147d88733f/PERSISTENT_CURVES.md.txt": "719675147d88733fcaa163a92fefb41bfd76192a06e84e11aa1014b5843e86c6",
     "evidence/77fc62a7b1e3e702/upper_plan.json": "77fc62a7b1e3e7020037956d112dd0fb636918af4dafe6b6a0b75661a6372596",
+    "evidence/784afcc61b3e82bb/README.md.txt": "784afcc61b3e82bbff34479de613618d244c75688fa0d646d27b247589b87ae2",
+    "evidence/7a96247c619f2165/fetch.py.txt": "7a96247c619f21654414121885b5e696b09bd410061b992f5b53c1cd30e3cdf0",
     "evidence/7c495016ae91a8f1/antecedent-results.json": "7c495016ae91a8f19434724e13d9086005fad045c4932a3234c46c92f28e03b1",
     "evidence/7fb73688f6adc8a8/plan.json": "7fb73688f6adc8a8f035839db588e966065ddf7ae93db2c4774a009de27b9c62",
     "evidence/808e76ad6ef3d2f8/plan.json": "808e76ad6ef3d2f8ba40bec05683bc4d7fa1b165277a092e852c9ef658ecd0de",
@@ -797,10 +853,12 @@
     "evidence/ec7be7b33e2dc9e2/source_gap_audit.json": "ec7be7b33e2dc9e2b4f60041ed437019bbb04190c0e01a63d1b767797f0df199",
     "evidence/eff7a8be173a716a/independent-score-review.json": "eff7a8be173a716a59df50e6cea405a2b1e60dad3945c12932edb52b881571fa",
     "evidence/f7bf7e18c3b386b1/plan.json": "f7bf7e18c3b386b1445c27d7a7910a1352dc7bbb2f2eb526df3d191543986d4b",
+    "evidence/f8431e201de7e400/plan.json": "f8431e201de7e400577217f0ef404fa6fefd10d16d12967dd669db34e12ada86",
     "evidence/f84d7c90debb807d/interface-restart-river-results.md.txt": "f84d7c90debb807d8f2a092d2ce94dd1aaacf89e5d9cf6164e25450a416eef26",
+    "evidence/fa788686582a8f77/plan.json": "fa788686582a8f77df7661141a0b5defe9db769d87eb5dae6f4e65b10ad61142",
     "evidence/fdbec612b140a0f9/20261204-summary.json": "fdbec612b140a0f9e994f03e15220f28351acae0a3536379cd14f4e182410b49",
     "evidence/fed01bd23263b385/test_river_attribution_diagnostics.py.txt": "fed01bd23263b385c2d2748d5767716a68bc0b6682eacb0933b08d11363fd7f9",
-    "index.html": "2d1ab3168e49f295776754545c19b79136ae3b9a63fe6b7eb24efc64910b299d",
+    "index.html": "a677762f74bc824c636d4db9a507205b2b510a6c821059f9a844c90133f903dd",
     "notebook.css": "f75bebb7408675ed780f16181888f4bf07c35889bb09c062b164270e180e2ae2",
     "palette.css": "030d352429cfc7d527c9bc07d591d7b5a10cccd3d2bba669bbc92b8301b1c334",
     "records/2026-12-03-bay-current-repair.json": "16ee7cb37650587df4b8cdbd136a86170b03f188cc722691ca8ea573d1073e6b",
@@ -814,6 +872,7 @@
     "records/20261204-land-state-restart.json": "ea5f3701aed6c792995af68bca532e667581456d1f5166c82ba189ecea101460",
     "records/20261204-material-phase-joins.json": "416c70bdbf5e35b032267861cddad779a30e24859e4314df2356c1ac34152c2f",
     "records/20261204-river-gap-state-uncertainty.json": "a17c5a35605c1292b5ab260b484d8eb61e2d31223b4ec1410818402fc01fff2e",
+    "records/20261204-river-measurement-audit.json": "a71bb23bd595d5533dae94805c457b4e2da5cb9f3b7543efb57ff68f4cf3b4af",
     "records/20261204-river-source-gap-audit.json": "6cb4f4f2a58c670d91e473d7a99e8fcbe72fbfa73937ffb5c9ff352ea6bce62c",
     "records/20261204-upper-support-screen.json": "954cc487bc551e63b030e573652b2e4b87956379cfa6ddf8d74d10231514fe44",
     "records/runoff-continuous-operations-20261204.json": "34fb4c577eeab449d011293cb62a599ba9562f3c49d1a43bdea71525ee776b22",
@@ -822,21 +881,25 @@
     "records/sacramento-boundary-attribution-20261204.json": "fbeb5897c57e95ea96295e3e582c4fc39f823b676dda899dc3c09cd7e3d0636e",
     "records/sacramento-lateral-rainfall-20261204.json": "6794839124c087a89e109cc255551a42e0da231ba4bda247419435e8ebc4a8df",
     "records/sacramento-storage-combination-20261204.json": "8e9c88c9e8b9d11bfe868cb7d058a7843d6ae61b28e4c4d0a75eeb8bac5f87f5",
+    "records/sacramento-storage-operations-followup-20261204.json": "9ae79851e6565e7c66830e8ee136be81d04a8e931df09fbd6792524800632b2c",
     "records/salinity-boundary-state-attribution.json": "4949b5cb2001559e41b3743986303981d2e1dc17bd401db7ee6071416f1fdede",
     "records/salinity-conductance-mixing.json": "c67858f7e1f94d23aa8d75db01e0fa2bae455f908c27b8b5df163d58d5d9d64d",
     "records/salinity-consistent-warmup.json": "90da1d5e017970490faae3b4a389e1a5cbfefa5679dbb76b9e18640659d882a3",
     "records/salinity-exact-land-exchange.json": "878a029bf77ef40ebe7ca9e70ea8b8b378b07cb296b72cba466c13aa95908f2e",
     "records/salinity-gauge-initialization.json": "717bef769a0bc3421f118e6f0ee30b4e88c0962e0a52cef32c07c11e93679b6f",
+    "records/salinity-matched-reference.json": "dd8e39fff6b0b778ed37b77d8c9c6f02b94c725650e04038b68330d320794443",
     "runoff-continuous-operations-20261204.html": "0885aaaa47e71038d82c94b4d112be78841fddae35263189a44120c4077b1059",
     "runoff-soil-drainage-20261204.html": "06be7ede71fc2b8c32f79ace793801dfe6337690d975f3a5fddf1530c506c707",
     "runoff-soil-storage-20261204.html": "a278d0b8238383f585195dca286bf36ccb2ece908dbe9cc0158f139205db02ff",
     "sacramento-boundary-attribution-20261204.html": "a4f3f4992411e3e1296d4de2ea45af4d3e4be81805e82427f04f18275060530b",
     "sacramento-lateral-rainfall-20261204.html": "7e22179c2051ceb3e4f2a42981ac1c57bc141438a521d7274d2945f07a95dbdc",
     "sacramento-storage-combination-20261204.html": "81487efaa747fdd160d308453eeedab0728b1efc50d5367a76bb2c4e2ccd68eb",
+    "sacramento-storage-operations-followup-20261204.html": "dd15a4d60b8d8811eee97c9f6da5870ffc0dcc8f19eb1de3b621d5016f17026a",
     "salinity-boundary-state-attribution.html": "59a54c5b893c480a4361fdf4434248ba714ddc2c4bd4f11393b776bc1756a0b5",
     "salinity-conductance-mixing.html": "0590e1c6c78d4270126cc894b2a0cf85c894edbaf0207f712dfd3bdba9dae75d",
     "salinity-consistent-warmup.html": "8b0fbf7d7d7c6398ace37c8f354d1a7859bc12f4e6bbcb51bf97696ece7dff67",
     "salinity-exact-land-exchange.html": "7d983cd8ebd987a96d2e7b26f813b8dddc56fb8438e83b79931f1c62a53e143a",
-    "salinity-gauge-initialization.html": "3a5915ca4682b84d35b3ce65bb35c8357a02678fde3d23310c4b134e2f596753"
+    "salinity-gauge-initialization.html": "3a5915ca4682b84d35b3ce65bb35c8357a02678fde3d23310c4b134e2f596753",
+    "salinity-matched-reference.html": "e68985cdfdd908a169992d6da27ba212939c6bf21d3c027d17ff249278856559"
   }
 }

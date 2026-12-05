@@ -61,7 +61,14 @@ Caddy and verifies responses, with backups and rollback on error.
 It does not install Python/Rust model code or restart model cycles. Later ordinary
 viewer builds can include a notebook mirror; the canonical web notebook remains
 available independently of model/viewer updates. Each new notebook publication
-must run both steps with its reviewed artifact and manifest hashes. Future full
-TripoFisch website deployments must retain the landing-page link (the edge step
+must run both steps with its reviewed artifact and manifest hashes.
+
+For later content updates, use the edge step's `--content-only` option: it checks
+the existing route, swaps only the notebook release and verifies its manifest,
+without editing the website landing page or Caddy configuration. Use this while
+another website editor is active. The initial edge setup remains available for
+explicit route/navigation installation.
+
+Future full TripoFisch website deployments must retain the landing-page link (the edge step
 is idempotent); its current canonical website source was not present in this
 workspace. The notebook route and independent release do not depend on that link.
