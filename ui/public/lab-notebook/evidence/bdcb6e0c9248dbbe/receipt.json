@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "classification": "Research experiment; no live model or dependency changes",
+  "plan_sha256": "c9c90b400139c3fef9cab253aade3866119f9c481984195f38d46ecad3968180",
+  "code_and_data_bundle": {
+    "archive_sha256": "4bab0dca0cbb0e2fc38c3250548f9a8bf7aee52f087b2ad0852199103b2df075",
+    "files": {
+      "python/fdmr_plugins/__init__.py": "41e4d401806f0325bca8a79f3e8a0d066da9ba5c98972050b9467ea630787721",
+      "python/fdmr_plugins/river_routing/__init__.py": "d352022ff55d9c8827d54b2468324f386a07ad1d28e40bf35a69371934382f26",
+      "python/fdmr_plugins/river_routing/runoff.py": "ee162f0d49d951035610c8c1adad28aecc09eda44d3bef9c7122b8459a6f7d71",
+      "tools/validation/storm_runoff/run.py": "066ad9c19d505191b67b3b2d701cdede2122e52938b563607d8b46141f9002a1",
+      "tools/validation/runoff_storage/run.py": "2ef8495113e752eef616483dcc0de8798869b717b9da8eb2c75179ccb68adc2b",
+      "tools/validation/runoff_storage/model.py": "98b76a9e0dca56efa989ad3958e2c3592aafc791fc3ea94361a70171ce603078",
+      "tools/validation/runoff_storage/prepare.py": "9437aaf3f987fefca3ad3f5bb8898d0af24d1e1f78506bae0f08bd0745550b4a",
+      "tools/validation/runoff_storage/fetch_soils.py": "803dff2eb01072e089150c7a3f920204110afa3831456fe123886956b4e985c7",
+      "tools/validation/runoff_storage/plan.json": "c9c90b400139c3fef9cab253aade3866119f9c481984195f38d46ecad3968180",
+      "data.json": "06efb2f9ff8acb0edb8dc2d9f0b4fa5ca51885231f79a26deae7e30c9af3159c"
+    }
+  },
+  "results_sha256": "84f840b6f3072637d79405351ce73f6f7d53992301d1e8f49e9e58a7067acb03",
+  "trajectories_sha256": "5b804f1f711735c55793c82c28acff32f99aa6991a679a416c400e7a78ce9f88",
+  "prepared_data_sha256": "06efb2f9ff8acb0edb8dc2d9f0b4fa5ca51885231f79a26deae7e30c9af3159c",
+  "compressed_inputs_sha256": "6f985053c6bb3a7a729f8182ef6056401b57f747f7f5472cdcb9ea04f1be7072",
+  "compute": {
+    "host": "bay-model CT100",
+    "directory": "/srv/fdmr-compute/research/runoff-storage-20261204",
+    "unit": "fdmr-runoff-storage-20261204",
+    "invocation_id": "960cb24454944910a6b607b51ae7fa16",
+    "journal_start_utc": "2026-12-04T16:58:38Z",
+    "journal_end_utc": "2026-12-04T16:58:39Z",
+    "result": "success",
+    "cpu_limit": 1,
+    "memory_limit_bytes": 8589934592,
+    "runtime_limit_seconds": 600,
+    "actual_cpu_seconds": null,
+    "actual_memory_peak_bytes": null,
+    "accounting_note": "Transient unit disappeared before accounting retrieval; journal verifies success, not precise resource use.",
+    "standard_worker1_after": "active",
+    "standard_worker2_after": "inactive; weather reservation unchanged"
+  },
+  "validation": {
+    "unit_tests": 8,
+    "independently_recomputed_model_cohort_scores": 163,
+    "independent_second_review_metric_values": 978,
+    "production_gate": "failed"
+  },
+  "artifacts": {
+    "primary.json": "Exact original compute result bytes",
+    "inputs.json.gz": "Deterministic gzip of exact prepared inputs; decompress before run.py",
+    "analysis.json": "163 score sets independently recomputed from retained trajectories and raw-quarter-hour input",
+    "independent-review.json": "Separate reviewer checked all978 individual metrics and physical limitations",
+    "trajectories.npz": "Retained at compute/result and local outputs; omitted from Git"
+  }
+}

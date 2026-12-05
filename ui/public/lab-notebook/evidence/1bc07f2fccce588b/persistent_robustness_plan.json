@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "declared_at": "2026-12-04T20:54:07Z",
+  "classification": "Declared AFTER examining primary results: bounded Monte Carlo and timestep robustness diagnostic on previously used Maryland curves; not preregistration of the original hypothesis, calibration, a new holdout, or a significance test.",
+  "primary_results_sha256": "ad8192796491452bcdbcd93e8c34294e4ad3d11d308618b7213b8e36fcd296fc",
+  "reason": "Primary shape-only final-site CDF distances improved in all nine cases, but first-site null controls exposed RNG/integration differences. Check whether the direction and magnitude persist under fixed additional seeds and finer steps without changing physics or selecting cases from new outcomes.",
+  "cases": [1, 2, 3, 6, 8, 9, 10, 11, 12],
+  "sites": [1, 2, 3, 4],
+  "variants": ["dye_centroid_velocity_shape_only"],
+  "parcels": 4000,
+  "dt_seconds": 60,
+  "seed": 20261205,
+  "horizon_days_after_last_input": 50,
+  "engines": ["segmented_lateral_reset", "persistent_river_tracer"],
+  "geometry": "Unchanged sparse measured width/depth proxies, endpoint slopes, and observed-centroid segment velocities from the primary shape-only comparison; beta=0. No geometry, storage, bend, mixing or dispersion coefficient changes or fitting.",
+  "release": "Within each comparison both engines receive identical first-site inverse-CDF samples, rounded up onto their common clock. Alternative seeds change release sampling and transport RNG; the finer-step cases also change rounding by less than one step. Every original parcel remains in the mass denominator, including censoring.",
+  "checks": [
+    {"case": 1, "parcels": 4000, "dt_seconds": 60, "seed": 20261206},
+    {"case": 2, "parcels": 4000, "dt_seconds": 60, "seed": 20261206},
+    {"case": 3, "parcels": 4000, "dt_seconds": 60, "seed": 20261206},
+    {"case": 6, "parcels": 4000, "dt_seconds": 60, "seed": 20261206},
+    {"case": 8, "parcels": 4000, "dt_seconds": 60, "seed": 20261206},
+    {"case": 9, "parcels": 4000, "dt_seconds": 60, "seed": 20261206},
+    {"case": 10, "parcels": 4000, "dt_seconds": 60, "seed": 20261206},
+    {"case": 11, "parcels": 4000, "dt_seconds": 60, "seed": 20261206},
+    {"case": 12, "parcels": 4000, "dt_seconds": 60, "seed": 20261206},
+    {"case": 1, "parcels": 4000, "dt_seconds": 30, "seed": 20261204},
+    {"case": 9, "parcels": 4000, "dt_seconds": 30, "seed": 20261204},
+    {"case": 12, "parcels": 4000, "dt_seconds": 30, "seed": 20261204}
+  ],
+  "expected_rows": 126,
+  "decision": "Retain and report every case, station, seed, timestep, mass budget, improvement and regression alongside unchanged primary results. Report first downstream station as a numerical null control. Compare aggregate distributions, never paired parcel identities. These few reruns assess Monte Carlo/timestep robustness only: no statistical significance claim, no isolated causal attribution to lateral persistence, no tuning or production selection, and no independent field or Sacramento forecast-skill claim. Observed-centroid velocity conditions on travel time and tests shape only. Original plan and results remain unchanged."
+}

@@ -133,10 +133,20 @@ note = "25 March to 31 July 2021, on MSL, bias and RMSE only. Bias near nought a
 
 [[benchmark]]
 region = "all"
-model = "NOAA's criteria for an operational forecast system"
-source = "ref:hess2003, sections 2.7, 3.2 and 5"
+model = "NOAA NOS CS 17 (2003): operational forecast criteria, tidal-region navigation"
+source = "ref:hess2003, sections 2.7, 3.2 and 5.1, and Table A.7"
 quantity = "water level, currents, salinity, temperature"
 station = "every station"
 filtered = false
 stats = { cf_target_pct = 90.0, water_level_x_cm = 15.0, current_speed_x_cm_s = 26.0, salinity_x = 3.5, temperature_x_c = 7.7 }
-note = "The central frequency CF(X), the share of errors within +-X, should be at least 90%; and a model must beat both the tide alone and the tide with persistence."
+note = "The central frequency CF(X), the share of errors within +-X, should be at least 90%; and a model must beat both the tide alone and the tide with persistence. The 7.7 C temperature and 3.5 salinity tolerances in section 5.1 are derived from depth-averaged density and a 7.5 cm draft-error allowance for a 15.25 m-draft vessel. This dated navigation criterion is not an ecological temperature limit or an RMSE threshold."
+
+[[benchmark]]
+region = "all"
+model = "NOAA NOS CS 40 (2020): criteria used for the Cook Inlet assessment"
+source = "[NOS CS 40 (2020), section 3.1, Table 3, pp. 13-14](https://tidesandcurrents.noaa.gov/ofs/publications/CS_Techrpt_040_SA_CIOFS_2020.pdf)"
+quantity = "water level, currents, salinity, temperature"
+station = "assessment stations; depth and range definitions apply"
+filtered = false
+stats = { cf_target_pct = 90.0, water_level_x_cm = 15.0, current_speed_x_cm_s = 26.0, current_direction_x_deg = 22.5, salinity_x = 3.5, temperature_x_c = 3.0 }
+note = "Table 3 uses 3 C for temperature; water-level and current-speed tolerances are max(default X0, 10 percent of the defined observed range). Section 3.1 also requires outlier-frequency checks. These are error-frequency tolerances, not RMSE pass marks. Listed separately from the 2003 navigation criterion: no universal supersession or fitness for ecological/spill decisions is claimed."

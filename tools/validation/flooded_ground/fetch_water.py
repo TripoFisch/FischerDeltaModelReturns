@@ -24,17 +24,17 @@ from __future__ import annotations
 
 import argparse
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "python"))  # this checkout's code first
 
-from fdmr_adapters import http  # noqa: E402
-from fdmr_adapters.opera import OperaAdapter  # noqa: E402
-from fdmr_runner import water_extent  # noqa: E402
-from fdmr_store.tiles import TileCache  # noqa: E402
+from fdmr_adapters import http
+from fdmr_adapters.opera import CLASSIFICATION_VERSION, OperaAdapter, current_tile
+from fdmr_runner import water_extent
+from fdmr_store.tiles import TileCache
 
 # The north Delta from Lisbon to Rio Vista's latitude, the Mokelumne's forks,
 # McCormack-Williamson Tract and the Cosumnes' join (west, south, east, north).
@@ -42,7 +42,7 @@ BOX = (-121.72, 38.14, -121.36, 38.50)
 
 
 def utc(s: str) -> int:
-    return int(datetime.fromisoformat(s).replace(tzinfo=timezone.utc).timestamp())
+    return int(datetime.fromisoformat(s).replace(tzinfo=UTC).timestamp())
 
 
 WINDOWS = [(utc("2025-01-15"), utc("2025-04-01")), (utc("2025-12-15"), utc("2026-02-16")), (utc("2024-09-01"), utc("2024-11-16"))]
@@ -64,14 +64,16 @@ def main() -> int:
         if kept == 0:
             break
     tiles = []
-    for _, z in TileCache(a.cache).items():
+    for _, z in TileCache(a.cache).items():  # noqa: PERF102 TileCache is not a dict
+        if not current_tile(z):
+            raise ValueError("Stale OPERA classification: complete the version-2 refetch before making a mosaic")
         tiles.append({"t": int(z["t"]), "water": z["water"], "row0": int(z["row0"]), "col0": int(z["col0"]),
                       "x0": float(z["x0"]), "y0": float(z["y0"]), "dx": float(z["dx"]), "zone": int(z["zone"])})
     zone, dx = tiles[0]["zone"], tiles[0]["dx"]
     x0, y0, rows, cols = water_extent._grid(BOX, zone, dx)
     passes = water_extent.mosaics(tiles, BOX, zone, dx)
     np.savez_compressed(a.out, t=np.array([t for t, _ in passes], np.int64), water=np.stack([g for _, g in passes]),
-                        zone=zone, x0=x0, y0=y0, dx=dx, box=np.array(BOX))
+                        zone=zone, x0=x0, y0=y0, dx=dx, box=np.array(BOX), classification_version=CLASSIFICATION_VERSION)
     print(f"{len(passes)} passes, {rows} x {cols} cells, written to {a.out}")
     return 0
 

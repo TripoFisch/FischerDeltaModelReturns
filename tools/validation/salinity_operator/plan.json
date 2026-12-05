@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "baseline_commit": "36d350b",
+  "classification": "Six fixed-calendar nonoverlapping 14-day windows; reused or previously exposed historical conditional comparisons, not independent untouched validation or as-issued forecast skill.",
+  "question": "How much of station error is output sampling, and how do endpoint-aware innovations and fixed shorter localization change once-at-origin initialization?",
+  "events": [
+    {
+      "name": "sep03",
+      "origin": "2026-09-03T08:00:00Z",
+      "end": "2026-09-17T08:00:00Z",
+      "reuse": "Earlier conditional-study launch exists; not untouched."
+    },
+    {
+      "name": "sep18",
+      "origin": "2026-09-18T08:00:00Z",
+      "end": "2026-10-02T08:00:00Z",
+      "reuse": "Overlaps prior reserved_sep17 and possible rolling assimilation; not untouched."
+    },
+    {
+      "name": "oct03",
+      "origin": "2026-10-03T08:00:00Z",
+      "end": "2026-10-17T08:00:00Z",
+      "reuse": "Repeated in prior conditional, boundary and numerical studies."
+    },
+    {
+      "name": "reserved_oct18",
+      "origin": "2026-10-18T08:00:00Z",
+      "end": "2026-11-01T08:00:00Z",
+      "reuse": "Repeated in prior conditional, boundary and numerical studies."
+    },
+    {
+      "name": "nov02",
+      "origin": "2026-11-02T08:00:00Z",
+      "end": "2026-11-16T08:00:00Z",
+      "reuse": "Repeated in prior conditional, boundary and numerical studies."
+    },
+    {
+      "name": "storm_nov17",
+      "origin": "2026-11-17T08:00:00Z",
+      "end": "2026-12-01T08:00:00Z",
+      "reuse": "Repeated in prior conditional, boundary and numerical studies."
+    }
+  ],
+  "stations": [
+    "Old R at Bacon Island",
+    "Middle R at Middle River",
+    "San Joaquin R at Prisoners Point",
+    "Sacramento R at Port Chicago",
+    "Sacramento R at Collinsville",
+    "Sacramento R at Emmaton",
+    "San Joaquin R at Antioch",
+    "San Joaquin R at Jersey Point"
+  ],
+  "fixed_groups": {
+    "western": [
+      "Sacramento R at Port Chicago",
+      "Sacramento R at Collinsville",
+      "Sacramento R at Emmaton"
+    ],
+    "interior": [
+      "Old R at Bacon Island",
+      "Middle R at Middle River",
+      "San Joaquin R at Prisoners Point",
+      "San Joaquin R at Antioch",
+      "San Joaquin R at Jersey Point"
+    ]
+  },
+  "states": [
+    {
+      "name": "free",
+      "analysis_operator": null,
+      "length_m": null
+    },
+    {
+      "name": "once_legacy_10km",
+      "analysis_operator": "legacy",
+      "length_m": 10000.0
+    },
+    {
+      "name": "once_legacy_5km",
+      "analysis_operator": "legacy",
+      "length_m": 5000.0
+    },
+    {
+      "name": "once_channel_end_10km",
+      "analysis_operator": "channel_end",
+      "length_m": 10000.0
+    },
+    {
+      "name": "once_channel_end_5km",
+      "analysis_operator": "channel_end",
+      "length_m": 5000.0
+    }
+  ],
+  "outputs": [
+    "legacy",
+    "channel_end"
+  ],
+  "sampling": "Only existing exact endpoint stations switch to the adjacent channel cell; interior points keep original interpolation. This is an explicitly different output operator, not proof a moving QUAL parcel or physical instrument measures the cell mean. Junction and channel-cell semantics are separate. No station moved.",
+  "initialization": {
+    "window_h": 25.0,
+    "base": 100.0,
+    "space": "log",
+    "error_ratio": 0.25,
+    "max_factor": 3.0,
+    "min_share": 0.5,
+    "cutoff_lengths": 3.0,
+    "rationale": "10km is the existing setting. 5km is a fixed half-length mechanistic sensitivity to localize cross-region corrections, not target-selected. Same gauge locations and covariance construction; only modeled observation values at endpoints change.",
+    "cutoff": "Given gauges only, observations timestamped at or before origin; held stations excluded by series and location. Latest revisions do not establish historical availability.",
+    "flooded_cells": "No direct basin update; basin concentrations change through physical exchange. Preserve and report this limitation."
+  },
+  "controls": "Identical existing own hydraulics, seven-day own-water warmup, old frozen boundary and prescribed land for every branch. No Martinez filtering, geometry, cell-size, Courant, dispersion or source chemistry change. Exact prior free and once-legacy10km traces on the four established events where available. Same free pre-analysis state for all analyses, no sampler-induced mutation.",
+  "metrics": "All 8 stations and both operators use one common finite nonnegative observation mask across all physical branches; model missingness fatal. Daily MAE and relative MAE require48/96 common readings; quarter-hour RMSE,bias,centered error, fixed tidal amplitude/phase, days1-3/4-7/8-14 and own-channel flow signs. Preserve every local/regional/daily harm.",
+  "baselines": "Pre-origin persistence, preceding25h mean and previous24h repeat; separate common-mask panel if baseline support differs. No future target used in analysis or baseline construction.",
+  "physical_gates": "Exact unchanged initial state/forcing and prior baseline parity; finite nonnegative output/state; residual normalized by initial inventory+gross in/out+analysis increment<=1e-6; analysis inventory increment reported explicitly in EC*m3 proxy, not kg. Source/native hashes unchanged.",
+  "decision": "No production promotion or setting selection from these scores. Report factorial contrasts on common support: output-only effect with same physical state, initialization effect within each output operator, innovation operator effect at fixed length, and fixed localization effect. A score gain without mechanistic/observational justification remains sensitivity evidence.",
+  "stopping": "Preserve failure and stop interpretation for any failed provenance/parity/physical gate. Freeze declaration before scores. No post-score tuning or dropping harmful stations. A later declared independent experiment may follow within the authorized hour.",
+  "resources": {
+    "cpu_per_job": 1,
+    "memory_GiB_per_job": 1.5,
+    "maximum_jobs": 6,
+    "total_memory_GiB": 9,
+    "slice": "fdmr-research-hour.slice",
+    "timeout_minutes": 15,
+    "weather": "GEFS unchanged; root controls worker"
+  }
+}

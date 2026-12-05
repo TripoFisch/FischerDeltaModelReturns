@@ -217,6 +217,8 @@
 
 <div class="shell">
   <nav class="top">
+    <a href="/sturgeon/">{t("sturgeon_nav")}</a>
+    <a href="/sturgeon/lab-notebook/">{t("notebook_nav")}</a>
     <a class="home" href={page("")}>{t("title")}</a>
     <span class="here">{t("help_title")}</span>
     <a href={page("validation/")}>{t("review_nav")}</a>

@@ -131,7 +131,8 @@ def full_mass_summary(arrivals_h, observed_t, observed_c):
             'observed_tail_limitation': 'Observed unit-area shape is conditional on sampled concentration support; no zero unobserved tail or complete field recovery is claimed.'}, (edges, model_density, obs_bin)
 
 
-def route(case, hydraulics, sites, variant, *, parcels, dt_seconds, seed, horizon_days, engine):
+def route(case, hydraulics, sites, variant, *, parcels, dt_seconds, seed, horizon_days, engine,
+          release_times_seconds=None):
     rows = [r for r in hydraulics if r['case'] == case['case']]
     measured = [r['measured'] for r in rows if 'measured' in r]
     width, depth, measured_u = (float(np.mean([m[key] for m in measured])) * FT for key in ('B', 'D', 'V'))
@@ -139,6 +140,11 @@ def route(case, hydraulics, sites, variant, *, parcels, dt_seconds, seed, horizo
     lookup = {s['site']: s for s in case['sites']}
     first = lookup[sites[0]]
     times = sample_curve(first['time_hours'], first['conservative_ppb'], parcels, seed) * 3600
+    if release_times_seconds is not None:
+        times = np.asarray(release_times_seconds, dtype=float).copy()
+        if (times.shape != (parcels,) or not np.isfinite(times).all()
+                or np.any(np.diff(times) < 0) or np.any(times < 0)):
+            raise ValueError('Ordered finite release times, one per parcel, required')
     end = max(first['time_hours']) * 3600 + horizon_days * 86400
     out, geometry = {}, []
     for a, b in pairwise(sites):

@@ -1,0 +1,31 @@
+{
+  "cases": 100,
+  "method": "independent scipy solve_ivp integration of bounded storage + ET/drainage/runoff fluxes",
+  "seed": 4703,
+  "maximum_absolute_difference_mm": 2.588356551314064e-08,
+  "worst_case": {
+    "case": 80,
+    "parameters": [
+      46.88363430754613,
+      17.13167895460139,
+      161.77454941438054,
+      0.0,
+      25.050131730794792,
+      4.368235427046946,
+      8.971831488511677
+    ],
+    "analytic": [
+      161.77454941438054,
+      39.19107215361204,
+      0.0,
+      70.6635733932638
+    ],
+    "adaptive_numerical": [
+      161.7745494402641,
+      39.191072153612076,
+      0.0,
+      70.66357336738047
+    ]
+  },
+  "status": "pass"
+}

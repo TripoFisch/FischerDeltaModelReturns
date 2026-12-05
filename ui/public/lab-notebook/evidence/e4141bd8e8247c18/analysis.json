@@ -1,0 +1,899 @@
+{
+  "schema": 1,
+  "source_results_sha256": "0233991da570238f9d2c968c9c2af204c299fa5ba003887a77a26faaf7e8d7f1",
+  "trajectories_sha256": "d4d3559b7f315fec373c4817702d7918d8ec6f0dbe7993aa5eed6868fc5dbd29",
+  "previous_trajectories_sha256": "f9174810a8ebca4bf42cada45bfd8c9ee486a8e181345fdc10ef04dea853e9ac",
+  "plan_sha256": "4fe02ecf39d9cc20cff5266abcec28a135045bc1f9c8f2dccceffb6ad465c5a9",
+  "verified_metric_values": 508,
+  "pointwise_identical_old_arrays": 36,
+  "windows": {
+    "nov18_stage_iv": {
+      "matched_hours": 73,
+      "matched_days": 2,
+      "observed_covered_volume_m3": 371563.4669154509,
+      "hourly_models": {
+        "current_cn": {
+          "rmse_m3s": 62.63495935394587,
+          "mae_m3s": 44.03384113442959,
+          "bias_m3s": 43.3725041732153,
+          "covered_total_volume_m3": 11769857.56363643,
+          "covered_storm_excess_volume_m3": 11769857.56363643,
+          "covered_peak_m3s": 112.0572384988993,
+          "timing": {
+            "status": "gapped_window",
+            "peak_hour": null,
+            "half_recession_hour": null
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        },
+        "static_storage": {
+          "rmse_m3s": 13.396262886782914,
+          "mae_m3s": 9.585521404567553,
+          "bias_m3s": 8.875293830100217,
+          "covered_total_volume_m3": 2703990.6854657875,
+          "covered_storm_excess_volume_m3": 2703990.6854657875,
+          "covered_peak_m3s": 25.739545836071656,
+          "timing": {
+            "status": "gapped_window",
+            "peak_hour": null,
+            "half_recession_hour": null
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        },
+        "drain_representative_return_k095_cn": {
+          "rmse_m3s": 30.00713037828326,
+          "mae_m3s": 28.237678275580997,
+          "bias_m3s": 28.237678275580997,
+          "covered_total_volume_m3": 7792425.317738137,
+          "covered_storm_excess_volume_m3": 7792425.317738137,
+          "covered_peak_m3s": 43.048522253434506,
+          "timing": {
+            "status": "gapped_window",
+            "peak_hour": null,
+            "half_recession_hour": null
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        },
+        "persistence": {
+          "rmse_m3s": 1.583295247367996,
+          "mae_m3s": 1.413864029358641,
+          "bias_m3s": -1.413864029358641,
+          "covered_total_volume_m3": 0.0,
+          "covered_storm_excess_volume_m3": 0,
+          "covered_peak_m3s": 0.0,
+          "timing": {
+            "status": "gapped_window",
+            "peak_hour": null,
+            "half_recession_hour": null
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        },
+        "continuous_return_first_origin": {
+          "rmse_m3s": 30.00713037828326,
+          "mae_m3s": 28.237678275580997,
+          "bias_m3s": 28.237678275580997,
+          "covered_total_volume_m3": 7792425.317738137,
+          "covered_storm_excess_volume_m3": 7792425.317738137,
+          "covered_peak_m3s": 43.048522253434506,
+          "timing": {
+            "status": "gapped_window",
+            "peak_hour": null,
+            "half_recession_hour": null
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        },
+        "continuous_return_zero_spin": {
+          "rmse_m3s": 39.64858311238873,
+          "mae_m3s": 38.261153904804786,
+          "bias_m3s": 38.261153904804786,
+          "covered_total_volume_m3": 10426594.71309815,
+          "covered_storm_excess_volume_m3": 10426594.71309815,
+          "covered_peak_m3s": 53.70777454178007,
+          "timing": {
+            "status": "gapped_window",
+            "peak_hour": null,
+            "half_recession_hour": null
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        }
+      },
+      "daily_models": {
+        "current_cn": {
+          "rmse_m3s": 26.26436187279492,
+          "mae_m3s": 18.98727938192492,
+          "bias_m3s": 18.146622998724922,
+          "covered_volume_m3": 3352918.455654795,
+          "covered_daily_peak_m3s": 38.806926570078645
+        },
+        "static_storage": {
+          "rmse_m3s": 5.17889996759388,
+          "mae_m3s": 4.05816087721354,
+          "bias_m3s": 3.2175044940135398,
+          "covered_volume_m3": 773166.778040668,
+          "covered_daily_peak_m3s": 8.948689560655879
+        },
+        "drain_representative_return_k095_cn": {
+          "rmse_m3s": 24.220083387261027,
+          "mae_m3s": 23.826899389408553,
+          "bias_m3s": 23.826899389408553,
+          "covered_volume_m3": 4334470.215964926,
+          "covered_daily_peak_m3s": 29.846336441518485
+        },
+        "persistence": {
+          "rmse_m3s": 1.3239548883985433,
+          "mae_m3s": 1.2568402863144,
+          "bias_m3s": -1.2568402863144,
+          "covered_volume_m3": 0.0,
+          "covered_daily_peak_m3s": 0.0
+        },
+        "continuous_return_first_origin": {
+          "rmse_m3s": 24.220083387261027,
+          "mae_m3s": 23.826899389408553,
+          "bias_m3s": 23.826899389408553,
+          "covered_volume_m3": 4334470.215964926,
+          "covered_daily_peak_m3s": 29.846336441518485
+        },
+        "continuous_return_zero_spin": {
+          "rmse_m3s": 33.85415219734521,
+          "mae_m3s": 33.5407978224415,
+          "bias_m3s": 33.5407978224415,
+          "covered_volume_m3": 6013031.865193019,
+          "covered_daily_peak_m3s": 39.80930919334701
+        }
+      },
+      "timing_limitation": "gapped_window"
+    },
+    "nov18_mrms_hourly": {
+      "matched_hours": 73,
+      "matched_days": 2,
+      "observed_covered_volume_m3": 371563.4669154509,
+      "hourly_models": {
+        "current_cn": {
+          "rmse_m3s": 68.1515485756054,
+          "mae_m3s": 34.91484359044385,
+          "bias_m3s": 33.462809506446725,
+          "covered_total_volume_m3": 9165589.80520965,
+          "covered_storm_excess_volume_m3": 9165589.80520965,
+          "covered_peak_m3s": 193.57336725711536,
+          "timing": {
+            "status": "gapped_window",
+            "peak_hour": null,
+            "half_recession_hour": null
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        },
+        "static_storage": {
+          "rmse_m3s": 16.941620763680586,
+          "mae_m3s": 9.078831190770815,
+          "bias_m3s": 7.541608812935891,
+          "covered_total_volume_m3": 2353498.262955003,
+          "covered_storm_excess_volume_m3": 2353498.262955003,
+          "covered_peak_m3s": 50.16243022976501,
+          "timing": {
+            "status": "gapped_window",
+            "peak_hour": null,
+            "half_recession_hour": null
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        },
+        "drain_representative_return_k095_cn": {
+          "rmse_m3s": 31.122009753719688,
+          "mae_m3s": 27.71423419430408,
+          "bias_m3s": 27.71423419430408,
+          "covered_total_volume_m3": 7654864.213178562,
+          "covered_storm_excess_volume_m3": 7654864.213178562,
+          "covered_peak_m3s": 66.81158260368797,
+          "timing": {
+            "status": "gapped_window",
+            "peak_hour": null,
+            "half_recession_hour": null
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        },
+        "persistence": {
+          "rmse_m3s": 1.583295247367996,
+          "mae_m3s": 1.413864029358641,
+          "bias_m3s": -1.413864029358641,
+          "covered_total_volume_m3": 0.0,
+          "covered_storm_excess_volume_m3": 0,
+          "covered_peak_m3s": 0.0,
+          "timing": {
+            "status": "gapped_window",
+            "peak_hour": null,
+            "half_recession_hour": null
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        }
+      },
+      "daily_models": {
+        "current_cn": {
+          "rmse_m3s": 0.8834180451961632,
+          "mae_m3s": 0.8824298391142442,
+          "bias_m3s": -0.8824298391142442,
+          "covered_volume_m3": 64698.12527618692,
+          "covered_daily_peak_m3s": 0.7488208944003115
+        },
+        "static_storage": {
+          "rmse_m3s": 1.2099064888732105,
+          "mae_m3s": 1.1654866091563099,
+          "bias_m3s": -1.1654866091563099,
+          "covered_volume_m3": 15785.915412917966,
+          "covered_daily_peak_m3s": 0.18270735431618015
+        },
+        "drain_representative_return_k095_cn": {
+          "rmse_m3s": 20.754472096202377,
+          "mae_m3s": 20.754196871843625,
+          "bias_m3s": 20.754196871843625,
+          "covered_volume_m3": 3803507.2209297074,
+          "covered_daily_peak_m3s": 22.534105095623904
+        },
+        "persistence": {
+          "rmse_m3s": 1.3239548883985433,
+          "mae_m3s": 1.2568402863144,
+          "bias_m3s": -1.2568402863144,
+          "covered_volume_m3": 0.0,
+          "covered_daily_peak_m3s": 0.0
+        }
+      },
+      "timing_limitation": "gapped_window"
+    },
+    "nov29_stage_iv": {
+      "matched_hours": 91,
+      "matched_days": 3,
+      "observed_covered_volume_m3": 21352.74292539648,
+      "hourly_models": {
+        "current_cn": {
+          "rmse_m3s": 3.168399704030426,
+          "mae_m3s": 1.9050967068675897,
+          "bias_m3s": 1.8896246560711585,
+          "covered_total_volume_m3": 640393.780254308,
+          "covered_storm_excess_volume_m3": 634433.565433084,
+          "covered_peak_m3s": 7.665986136840183,
+          "timing": {
+            "status": "identified",
+            "peak_hour": 74,
+            "half_recession_hour": 82
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        },
+        "static_storage": {
+          "rmse_m3s": 0.6496177231188529,
+          "mae_m3s": 0.3895840406399064,
+          "bias_m3s": 0.3685555200380623,
+          "covered_total_volume_m3": 142091.5312898657,
+          "covered_storm_excess_volume_m3": 136131.31646864174,
+          "covered_peak_m3s": 1.659191349575795,
+          "timing": {
+            "status": "identified",
+            "peak_hour": 74,
+            "half_recession_hour": 82
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        },
+        "drain_representative_return_k095_cn": {
+          "rmse_m3s": 3.366556443079718,
+          "mae_m3s": 2.7112755749354323,
+          "bias_m3s": 2.711260829603772,
+          "covered_total_volume_m3": 909561.7907035922,
+          "covered_storm_excess_volume_m3": 903601.5758823684,
+          "covered_peak_m3s": 5.960291835369528,
+          "timing": {
+            "status": "tail_censored",
+            "peak_hour": 74,
+            "half_recession_hour": null
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        },
+        "persistence": {
+          "rmse_m3s": 0.08597036207361052,
+          "mae_m3s": 0.04970695686380308,
+          "bias_m3s": -0.046985739023725714,
+          "covered_total_volume_m3": 5960.214821223935,
+          "covered_storm_excess_volume_m3": 0,
+          "covered_peak_m3s": 0.01819357393536,
+          "timing": {
+            "status": "flat_or_tied_peak",
+            "peak_hour": null,
+            "half_recession_hour": null
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        },
+        "continuous_return_first_origin": {
+          "rmse_m3s": 16.189617059738456,
+          "mae_m3s": 16.136697001012852,
+          "bias_m3s": 16.136697001012852,
+          "covered_total_volume_m3": 5307734.680457207,
+          "covered_storm_excess_volume_m3": 5301774.465635983,
+          "covered_peak_m3s": 18.58116704653837,
+          "timing": {
+            "status": "tail_censored",
+            "peak_hour": 73,
+            "half_recession_hour": null
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        },
+        "continuous_return_zero_spin": {
+          "rmse_m3s": 22.321577142401907,
+          "mae_m3s": 22.298677174918023,
+          "bias_m3s": 22.298677174918023,
+          "covered_total_volume_m3": 7326399.385428541,
+          "covered_storm_excess_volume_m3": 7320439.170607317,
+          "covered_peak_m3s": 24.376081078361807,
+          "timing": {
+            "status": "tail_censored",
+            "peak_hour": 73,
+            "half_recession_hour": null
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        }
+      },
+      "daily_models": {
+        "current_cn": {
+          "rmse_m3s": 2.1647088509632995,
+          "mae_m3s": 1.2859951791533641,
+          "bias_m3s": 1.281165583651284,
+          "covered_volume_m3": 340560.85543174535,
+          "covered_daily_peak_m3s": 3.7730244712237613
+        },
+        "static_storage": {
+          "rmse_m3s": 0.46121748557297426,
+          "mae_m3s": 0.2690587911909084,
+          "bias_m3s": 0.26348687128895243,
+          "covered_volume_m3": 76778.53318742894,
+          "covered_daily_peak_m3s": 0.8238730036106713
+        },
+        "drain_representative_return_k095_cn": {
+          "rmse_m3s": 2.6520206602910434,
+          "mae_m3s": 2.086315575004965,
+          "bias_m3s": 2.086315575004965,
+          "covered_volume_m3": 549255.7331906194,
+          "covered_daily_peak_m3s": 4.185967653882348
+        },
+        "persistence": {
+          "rmse_m3s": 0.01797624247760131,
+          "mae_m3s": 0.01453303157904,
+          "bias_m3s": -0.01453303157904,
+          "covered_volume_m3": 4715.774364045312,
+          "covered_daily_peak_m3s": 0.01819357393536
+        },
+        "continuous_return_first_origin": {
+          "rmse_m3s": 15.81104349893089,
+          "mae_m3s": 15.774204794646737,
+          "bias_m3s": 15.774204794646737,
+          "covered_volume_m3": 4097156.618921767,
+          "covered_daily_peak_m3s": 17.19206201807522
+        },
+        "continuous_return_zero_spin": {
+          "rmse_m3s": 22.074031715892275,
+          "mae_m3s": 22.0588705236559,
+          "bias_m3s": 22.0588705236559,
+          "covered_volume_m3": 5726141.975880942,
+          "covered_daily_peak_m3s": 23.15726182922063
+        }
+      },
+      "timing_limitation": "flat_or_tied_peak"
+    },
+    "nov29_mrms_hourly": {
+      "matched_hours": 91,
+      "matched_days": 3,
+      "observed_covered_volume_m3": 21352.74292539648,
+      "hourly_models": {
+        "current_cn": {
+          "rmse_m3s": 4.7096477480328645,
+          "mae_m3s": 2.339547666848248,
+          "bias_m3s": 2.2763274983476616,
+          "covered_total_volume_m3": 767077.6313840904,
+          "covered_storm_excess_volume_m3": 761117.4165628664,
+          "covered_peak_m3s": 14.146240035335797,
+          "timing": {
+            "status": "identified",
+            "peak_hour": 62,
+            "half_recession_hour": 69
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        },
+        "static_storage": {
+          "rmse_m3s": 1.0141854319734318,
+          "mae_m3s": 0.5483140935598902,
+          "bias_m3s": 0.4818737174279695,
+          "covered_total_volume_m3": 179214.57275479927,
+          "covered_storm_excess_volume_m3": 173254.35793357535,
+          "covered_peak_m3s": 3.049668686081568,
+          "timing": {
+            "status": "identified",
+            "peak_hour": 62,
+            "half_recession_hour": 69
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        },
+        "drain_representative_return_k095_cn": {
+          "rmse_m3s": 4.0060384528969735,
+          "mae_m3s": 3.2201152549860783,
+          "bias_m3s": 3.218549553292154,
+          "covered_total_volume_m3": 1075749.576583906,
+          "covered_storm_excess_volume_m3": 1069789.3617626824,
+          "covered_peak_m3s": 7.7311284214071305,
+          "timing": {
+            "status": "tail_censored",
+            "peak_hour": 62,
+            "half_recession_hour": null
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        },
+        "persistence": {
+          "rmse_m3s": 0.08597036207361052,
+          "mae_m3s": 0.04970695686380308,
+          "bias_m3s": -0.046985739023725714,
+          "covered_total_volume_m3": 5960.214821223935,
+          "covered_storm_excess_volume_m3": 0,
+          "covered_peak_m3s": 0.01819357393536,
+          "timing": {
+            "status": "flat_or_tied_peak",
+            "peak_hour": null,
+            "half_recession_hour": null
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        }
+      },
+      "daily_models": {
+        "current_cn": {
+          "rmse_m3s": 4.710822489310579,
+          "mae_m3s": 2.7957887639487193,
+          "bias_m3s": 2.7925654730804332,
+          "covered_volume_m3": 732315.7067717809,
+          "covered_daily_peak_m3s": 8.181298512788686
+        },
+        "static_storage": {
+          "rmse_m3s": 1.0101610591698573,
+          "mae_m3s": 0.6261400528202219,
+          "bias_m3s": 0.6261400528202219,
+          "covered_volume_m3": 170778.237840334,
+          "covered_daily_peak_m3s": 1.7697626622436022
+        },
+        "drain_representative_return_k095_cn": {
+          "rmse_m3s": 3.7122858723137395,
+          "mae_m3s": 2.8362506521599546,
+          "bias_m3s": 2.8362506521599546,
+          "covered_volume_m3": 743638.9051891927,
+          "covered_daily_peak_m3s": 6.008964521661947
+        },
+        "persistence": {
+          "rmse_m3s": 0.01797624247760131,
+          "mae_m3s": 0.01453303157904,
+          "bias_m3s": -0.01453303157904,
+          "covered_volume_m3": 4715.774364045312,
+          "covered_daily_peak_m3s": 0.01819357393536
+        }
+      },
+      "timing_limitation": "flat_or_tied_peak"
+    },
+    "january2026": {
+      "matched_hours": 743,
+      "matched_days": 30,
+      "observed_covered_volume_m3": 23056390.321377456,
+      "hourly_models": {
+        "current_cn": {
+          "rmse_m3s": 29.255579472341783,
+          "mae_m3s": 10.981398381833175,
+          "bias_m3s": 7.7352658336098115,
+          "covered_total_volume_m3": 43746679.37311698,
+          "covered_storm_excess_volume_m3": 37972306.175481305,
+          "covered_peak_m3s": 230.34796953937848,
+          "timing": {
+            "status": "gapped_window",
+            "peak_hour": null,
+            "half_recession_hour": null
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        },
+        "static_storage": {
+          "rmse_m3s": 10.872633817622036,
+          "mae_m3s": 4.528299123561832,
+          "bias_m3s": -3.056068220418487,
+          "covered_total_volume_m3": 14882019.045402085,
+          "covered_storm_excess_volume_m3": 9107645.84776642,
+          "covered_peak_m3s": 55.81157750207604,
+          "timing": {
+            "status": "gapped_window",
+            "peak_hour": null,
+            "half_recession_hour": null
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        },
+        "drain_representative_return_k095_cn": {
+          "rmse_m3s": 13.121009683432925,
+          "mae_m3s": 11.976791086186358,
+          "bias_m3s": 10.010627551725001,
+          "covered_total_volume_m3": 49832816.89673149,
+          "covered_storm_excess_volume_m3": 44058443.69909582,
+          "covered_peak_m3s": 79.75955082010422,
+          "timing": {
+            "status": "gapped_window",
+            "peak_hour": null,
+            "half_recession_hour": null
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        },
+        "persistence": {
+          "rmse_m3s": 18.21258019250666,
+          "mae_m3s": 6.650583485677438,
+          "bias_m3s": -6.4610502182375456,
+          "covered_total_volume_m3": 5774373.197635668,
+          "covered_storm_excess_volume_m3": 0,
+          "covered_peak_m3s": 2.1588055920576,
+          "timing": {
+            "status": "gapped_window",
+            "peak_hour": null,
+            "half_recession_hour": null
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        },
+        "continuous_return_first_origin": {
+          "rmse_m3s": 13.121009683432925,
+          "mae_m3s": 11.976791086186358,
+          "bias_m3s": 10.010627551725001,
+          "covered_total_volume_m3": 49832816.89673149,
+          "covered_storm_excess_volume_m3": 44058443.69909582,
+          "covered_peak_m3s": 79.75955082010422,
+          "timing": {
+            "status": "gapped_window",
+            "peak_hour": null,
+            "half_recession_hour": null
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        },
+        "continuous_return_zero_spin": {
+          "rmse_m3s": 27.089772211380136,
+          "mae_m3s": 25.137212187442177,
+          "bias_m3s": 24.87397462757046,
+          "covered_total_volume_m3": 89589297.65520291,
+          "covered_storm_excess_volume_m3": 83814924.45756724,
+          "covered_peak_m3s": 103.90353276619544,
+          "timing": {
+            "status": "gapped_window",
+            "peak_hour": null,
+            "half_recession_hour": null
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        }
+      },
+      "daily_models": {
+        "current_cn": {
+          "rmse_m3s": 26.73903311298959,
+          "mae_m3s": 10.852469942993979,
+          "bias_m3s": 7.9948697357036105,
+          "covered_volume_m3": 43567930.27009461,
+          "covered_daily_peak_m3s": 168.1452060577245
+        },
+        "static_storage": {
+          "rmse_m3s": 10.424266438986443,
+          "mae_m3s": 4.550662704298233,
+          "bias_m3s": -3.141187489495038,
+          "covered_volume_m3": 14703269.94237972,
+          "covered_daily_peak_m3s": 41.29832801410145
+        },
+        "drain_representative_return_k095_cn": {
+          "rmse_m3s": 12.708608602903244,
+          "mae_m3s": 11.667173512010587,
+          "bias_m3s": 10.029626515055895,
+          "covered_volume_m3": 48842019.842175744,
+          "covered_daily_peak_m3s": 59.97699564719691
+        },
+        "persistence": {
+          "rmse_m3s": 17.59953107423314,
+          "mae_m3s": 6.844198536091681,
+          "bias_m3s": -6.65493974557776,
+          "covered_volume_m3": 5595624.094613297,
+          "covered_daily_peak_m3s": 2.1588055920576
+        },
+        "continuous_return_first_origin": {
+          "rmse_m3s": 12.708608602903244,
+          "mae_m3s": 11.667173512010587,
+          "bias_m3s": 10.029626515055895,
+          "covered_volume_m3": 48842019.842175744,
+          "covered_daily_peak_m3s": 59.97699564719691
+        },
+        "continuous_return_zero_spin": {
+          "rmse_m3s": 27.06252299922905,
+          "mae_m3s": 25.11995588002838,
+          "bias_m3s": 25.053100980529756,
+          "covered_volume_m3": 87782865.65668397,
+          "covered_daily_peak_m3s": 84.7773971859769
+        }
+      },
+      "timing_limitation": "gapped_window"
+    },
+    "february2026": {
+      "matched_hours": 672,
+      "matched_days": 28,
+      "observed_covered_volume_m3": 29519412.096438378,
+      "hourly_models": {
+        "current_cn": {
+          "rmse_m3s": 47.87729390446775,
+          "mae_m3s": 16.1171112205892,
+          "bias_m3s": 11.302890672994389,
+          "covered_total_volume_m3": 56863365.2125464,
+          "covered_storm_excess_volume_m3": 53713888.51276143,
+          "covered_peak_m3s": 291.6520531559712,
+          "timing": {
+            "status": "identified",
+            "peak_hour": 390,
+            "half_recession_hour": 419
+          },
+          "peak_error_hours": -25,
+          "half_recession_error_hours": -7
+        },
+        "static_storage": {
+          "rmse_m3s": 16.5243714197291,
+          "mae_m3s": 7.167691534384782,
+          "bias_m3s": -5.6500589167500905,
+          "covered_total_volume_m3": 15850789.565036556,
+          "covered_storm_excess_volume_m3": 12701312.865251586,
+          "covered_peak_m3s": 73.89861645954144,
+          "timing": {
+            "status": "identified",
+            "peak_hour": 390,
+            "half_recession_hour": 418
+          },
+          "peak_error_hours": -25,
+          "half_recession_error_hours": -8
+        },
+        "drain_representative_return_k095_cn": {
+          "rmse_m3s": 13.826762568925105,
+          "mae_m3s": 7.399423879299972,
+          "bias_m3s": 3.175517423483019,
+          "covered_total_volume_m3": 37201623.8473285,
+          "covered_storm_excess_volume_m3": 34559362.82084327,
+          "covered_peak_m3s": 86.04463827579488,
+          "timing": {
+            "status": "identified",
+            "peak_hour": 408,
+            "half_recession_hour": 423
+          },
+          "peak_error_hours": -7,
+          "half_recession_error_hours": -3
+        },
+        "persistence": {
+          "rmse_m3s": 26.799212361164358,
+          "mae_m3s": 11.122290583024116,
+          "bias_m3s": -10.900270914621943,
+          "covered_total_volume_m3": 3149476.6997849704,
+          "covered_storm_excess_volume_m3": 0,
+          "covered_peak_m3s": 1.3018670220672,
+          "timing": {
+            "status": "flat_or_tied_peak",
+            "peak_hour": null,
+            "half_recession_hour": null
+          },
+          "peak_error_hours": null,
+          "half_recession_error_hours": null
+        },
+        "continuous_return_first_origin": {
+          "rmse_m3s": 14.605946778643224,
+          "mae_m3s": 9.995541010826484,
+          "bias_m3s": 6.398171206243442,
+          "covered_total_volume_m3": 44997867.87858251,
+          "covered_storm_excess_volume_m3": 41848391.17879754,
+          "covered_peak_m3s": 88.58102768477332,
+          "timing": {
+            "status": "identified",
+            "peak_hour": 408,
+            "half_recession_hour": 424
+          },
+          "peak_error_hours": -7,
+          "half_recession_error_hours": -2
+        },
+        "continuous_return_zero_spin": {
+          "rmse_m3s": 16.10905492653399,
+          "mae_m3s": 12.95194183651753,
+          "bias_m3s": 9.609207764155004,
+          "covered_total_volume_m3": 52766007.51948216,
+          "covered_storm_excess_volume_m3": 49616530.81969719,
+          "covered_peak_m3s": 91.10827375783686,
+          "timing": {
+            "status": "identified",
+            "peak_hour": 408,
+            "half_recession_hour": 425
+          },
+          "peak_error_hours": -7,
+          "half_recession_error_hours": -1
+        }
+      },
+      "daily_models": {
+        "current_cn": {
+          "rmse_m3s": 44.49790266532601,
+          "mae_m3s": 15.265672259801411,
+          "bias_m3s": 11.302890672994389,
+          "covered_volume_m3": 56863365.2125464,
+          "covered_daily_peak_m3s": 277.0318998021669
+        },
+        "static_storage": {
+          "rmse_m3s": 15.649581945681314,
+          "mae_m3s": 6.8122128626981135,
+          "bias_m3s": -5.65005891675009,
+          "covered_volume_m3": 15850789.565036556,
+          "covered_daily_peak_m3s": 68.62215557681509
+        },
+        "drain_representative_return_k095_cn": {
+          "rmse_m3s": 12.665831011243721,
+          "mae_m3s": 7.083628397930579,
+          "bias_m3s": 3.175517423483019,
+          "covered_volume_m3": 37201623.84732849,
+          "covered_daily_peak_m3s": 77.1955424616638
+        },
+        "persistence": {
+          "rmse_m3s": 25.481181119570522,
+          "mae_m3s": 11.11646919558857,
+          "bias_m3s": -10.900270914621942,
+          "covered_volume_m3": 3149476.69978497,
+          "covered_daily_peak_m3s": 1.3018670220672
+        },
+        "continuous_return_first_origin": {
+          "rmse_m3s": 13.514542319847456,
+          "mae_m3s": 9.795601298423804,
+          "bias_m3s": 6.398171206243441,
+          "covered_volume_m3": 44997867.878582515,
+          "covered_daily_peak_m3s": 79.8008904917359
+        },
+        "continuous_return_zero_spin": {
+          "rmse_m3s": 15.128469089177077,
+          "mae_m3s": 12.830483691878277,
+          "bias_m3s": 9.609207764155002,
+          "covered_volume_m3": 52766007.51948216,
+          "covered_daily_peak_m3s": 82.39684659952437
+        }
+      },
+      "timing_limitation": "identified"
+    }
+  },
+  "continuous_water_budgets": {
+    "winter2026": {
+      "continuous_return_first_origin": {
+        "start": 1767250800,
+        "end": 1772348400,
+        "initial_soil_mm": 60.49595138390634,
+        "final_soil_mm": 47.62919840661786,
+        "initial_groundwater_mm": 4.314104192966426,
+        "final_groundwater_mm": 39.397540367844215,
+        "initial_routing_mm": 0.18721370591525854,
+        "final_routing_mm": -7.105427357601002e-15,
+        "rain_mm": 225.73518518518523,
+        "soil_et_mm": 65.94605320442676,
+        "unresolved_unknown_area_retention_or_loss_mm": 25.20324331848928,
+        "outlet_mm": 112.55641917059518,
+        "groundwater": {
+          "initial_stored_mm": 4.314104192966426,
+          "final_stored_mm": 39.397540367844215,
+          "recharge_mm": 122.73081663845193,
+          "returned_mm": 87.6473804635741,
+          "tau_hours": 467.89741790936813,
+          "residual_mm": 4.263256414560601e-14
+        },
+        "scope": "Algebraic modeled-domain closure including an explicitly unresolved unknown-area sink; not an observed whole-watershed budget.",
+        "residual_mm": -5.684341886080802e-14
+      },
+      "continuous_return_zero_spin": {
+        "start": 1761980400,
+        "end": 1772348400,
+        "initial_soil_mm": 56.335685238095245,
+        "final_soil_mm": 47.62919840661786,
+        "initial_groundwater_mm": 0.0,
+        "final_groundwater_mm": 42.27327159208593,
+        "initial_routing_mm": 0.0,
+        "final_routing_mm": -7.105427357601002e-15,
+        "rain_mm": 513.6222222222223,
+        "soil_et_mm": 118.10124712698317,
+        "unresolved_unknown_area_retention_or_loss_mm": 59.40962159262003,
+        "outlet_mm": 302.54456874201094,
+        "groundwater": {
+          "initial_stored_mm": 0.0,
+          "final_stored_mm": 42.27327159208593,
+          "recharge_mm": 291.264916926301,
+          "returned_mm": 248.9916453342152,
+          "tau_hours": 467.89741790936813,
+          "residual_mm": -1.4210854715202004e-13
+        },
+        "scope": "Algebraic modeled-domain closure including an explicitly unresolved unknown-area sink; not an observed whole-watershed budget.",
+        "residual_mm": -4.547473508864641e-13
+      }
+    },
+    "november2026_stage_iv": {
+      "continuous_return_first_origin": {
+        "start": 1795003200,
+        "end": 1796281200,
+        "initial_soil_mm": 56.83320061084285,
+        "final_soil_mm": 57.06689310403929,
+        "initial_groundwater_mm": 0.0,
+        "final_groundwater_mm": 32.96111375244138,
+        "initial_routing_mm": 0.0015256060811242866,
+        "final_routing_mm": 0.00023507658043087076,
+        "rain_mm": 89.32263916149243,
+        "soil_et_mm": 11.891258754519924,
+        "unresolved_unknown_area_retention_or_loss_mm": 11.105670060439323,
+        "outlet_mm": 33.13219463039627,
+        "groundwater": {
+          "initial_stored_mm": 0.0,
+          "final_stored_mm": 32.96111375244138,
+          "recharge_mm": 57.753933282448095,
+          "returned_mm": 24.792819530006735,
+          "tau_hours": 467.89741790936813,
+          "residual_mm": -1.7763568394002505e-14
+        },
+        "scope": "Algebraic modeled-domain closure including an explicitly unresolved unknown-area sink; not an observed whole-watershed budget.",
+        "residual_mm": -1.9184653865522705e-13
+      },
+      "continuous_return_zero_spin": {
+        "start": 1794139200,
+        "end": 1796281200,
+        "initial_soil_mm": 56.335685238095245,
+        "final_soil_mm": 57.06689310403929,
+        "initial_groundwater_mm": 0.0,
+        "final_groundwater_mm": 44.11640223501789,
+        "initial_routing_mm": 0.0,
+        "final_routing_mm": 0.00023507658043087076,
+        "rain_mm": 141.15471335149738,
+        "soil_et_mm": 24.877815941468775,
+        "unresolved_unknown_area_retention_or_loss_mm": 21.655604453789003,
+        "outlet_mm": 49.77344777869751,
+        "groundwater": {
+          "initial_stored_mm": 0.0,
+          "final_stored_mm": 44.11640223501789,
+          "recharge_mm": 84.98025270798702,
+          "returned_mm": 40.86385047296913,
+          "tau_hours": 467.89741790936813,
+          "residual_mm": 0.0
+        },
+        "scope": "Algebraic modeled-domain closure including an explicitly unresolved unknown-area sink; not an observed whole-watershed budget.",
+        "residual_mm": -2.7000623958883807e-13
+      }
+    }
+  },
+  "february_initialization_difference": {
+    "carried_groundwater_mm": 14.737065250622956,
+    "prior_independent_initialization_mm": 2.6016191542434033,
+    "storage_difference_m3": 10228967.514638325,
+    "additional_february_outflow_m3": 7796244.031254008,
+    "remaining_march1_storage_difference_m3": 2432723.4833844095,
+    "rmse_change_percent": 5.635333693147326,
+    "carried_volume_error_percent": 52.4348375624041,
+    "interpretation": "The old January/February experiments explicitly initialized independently. Joining them as if continuous would discard this modeled water; this finding is not evidence of a production state-reset bug."
+  },
+  "operations": {
+    "period_control_volumes": 18,
+    "complete_observed_budgets": 0,
+    "interpretation": "Unavailable event storage, inflow, import, release, diversion, return and exchange data prevent observed closure. No missing term is inferred from outlet residuals."
+  },
+  "recommendation": [
+    "Retain conservative continuous storage and routing accounting as reusable research behavior.",
+    "Do not promote all-return k=.95 or zero-initial-state scenarios: volume/November errors worsen despite exact water bookkeeping.",
+    "Obtain operator records and independently partition upstream/residual catchment inputs before applying a reservoir correction.",
+    "Daily cohorts contain only2 or3 full November days; smaller daily errors cannot validate missed storm peaks.",
+    "Only February has identified complete-window peak/recession timing; its uniformly daily weather does not establish subdaily forecast skill."
+  ]
+}

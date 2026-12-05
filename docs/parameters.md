@@ -2028,14 +2028,14 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/transport/__init__.py:91](../python/fdmr_plugins/transport/__init__.py#L91) | `COURANT` | `0.9` | the most of a cell's water the flows and exchanges may take in one substep |
 | [python/fdmr_plugins/transport/__init__.py:92](../python/fdmr_plugins/transport/__init__.py#L92) | `MAX_SUBSTEPS` | `400` |  |
 | [python/fdmr_plugins/transport/__init__.py:93](../python/fdmr_plugins/transport/__init__.py#L93) | `MIN_VOLUME` | `1.0` | m3: a cell or pool with less is not divided by |
-| [python/fdmr_plugins/transport/assimilate.py:71](../python/fdmr_plugins/transport/assimilate.py#L71) | `LENGTH` | `10_000.0` | m: the correlation length along the channels |
-| [python/fdmr_plugins/transport/assimilate.py:72](../python/fdmr_plugins/transport/assimilate.py#L72) | `RATIO` | `0.25` | a gauge's error variance over the model's: one gauge's correction is 0.8 of its innovation |
-| [python/fdmr_plugins/transport/assimilate.py:73](../python/fdmr_plugins/transport/assimilate.py#L73) | `WINDOW_H` | `25.0` | h: a tidal day, over which gauge and model are compared |
-| [python/fdmr_plugins/transport/assimilate.py:74](../python/fdmr_plugins/transport/assimilate.py#L74) | `MIN_SHARE` | `0.5` | the least share of the window's readings a gauge needs |
-| [python/fdmr_plugins/transport/assimilate.py:76](../python/fdmr_plugins/transport/assimilate.py#L76) | `CUTOFF` | `3.0` | correlation lengths beyond which nothing changes (exp(-3), 5%) |
-| [python/fdmr_plugins/transport/land.py:57](../python/fdmr_plugins/transport/land.py#L57) | `WINDOW_S` | `182.5 * 86_400` | six months, Rath et al.'s window ([rath2025salt](references.md#rath2025salt), section 3.3) |
-| [python/fdmr_plugins/transport/land.py:134](../python/fdmr_plugins/transport/land.py#L134) | `ACRE_M2` | `4046.8564224` |  |
-| [python/fdmr_plugins/transport/land.py:135](../python/fdmr_plugins/transport/land.py#L135) | `YEAR_S` | `365.25 * 86_400.0` |  |
+| [python/fdmr_plugins/transport/assimilate.py:72](../python/fdmr_plugins/transport/assimilate.py#L72) | `LENGTH` | `10_000.0` | m: the correlation length along the channels |
+| [python/fdmr_plugins/transport/assimilate.py:73](../python/fdmr_plugins/transport/assimilate.py#L73) | `RATIO` | `0.25` | a gauge's error variance over the model's: one gauge's correction is 0.8 of its innovation |
+| [python/fdmr_plugins/transport/assimilate.py:74](../python/fdmr_plugins/transport/assimilate.py#L74) | `WINDOW_H` | `25.0` | h: a tidal day, over which gauge and model are compared |
+| [python/fdmr_plugins/transport/assimilate.py:75](../python/fdmr_plugins/transport/assimilate.py#L75) | `MIN_SHARE` | `0.5` | the least share of the window's readings a gauge needs |
+| [python/fdmr_plugins/transport/assimilate.py:77](../python/fdmr_plugins/transport/assimilate.py#L77) | `CUTOFF` | `3.0` | correlation lengths beyond which nothing changes (exp(-3), 5%) |
+| [python/fdmr_plugins/transport/land.py:58](../python/fdmr_plugins/transport/land.py#L58) | `WINDOW_S` | `182.5 * 86_400` | six months, Rath et al.'s window ([rath2025salt](references.md#rath2025salt), section 3.3) |
+| [python/fdmr_plugins/transport/land.py:226](../python/fdmr_plugins/transport/land.py#L226) | `ACRE_M2` | `4046.8564224` |  |
+| [python/fdmr_plugins/transport/land.py:227](../python/fdmr_plugins/transport/land.py#L227) | `YEAR_S` | `365.25 * 86_400.0` |  |
 | [python/fdmr_plugins/transport/reach.py:38](../python/fdmr_plugins/transport/reach.py#L38) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_plugins/transport/state.py:71](../python/fdmr_plugins/transport/state.py#L71) | `CHUNK` | `4096` | records blended at a time, so no whole-run temporaries are made |
 | [python/fdmr_adapters/cdec.py:32](../python/fdmr_adapters/cdec.py#L32) | `CHUNK_DAYS` | `90` | one request per 90 days keeps each answer small |
@@ -2080,8 +2080,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_adapters/nws_precip.py:29](../python/fdmr_adapters/nws_precip.py#L29) | `INCH_MM` | `25.4` |  |
 | [python/fdmr_adapters/nws_precip.py:30](../python/fdmr_adapters/nws_precip.py#L30) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_adapters/nws_precip.py:32](../python/fdmr_adapters/nws_precip.py#L32) | `EARTH_R` | `6_371_200.0` | the grid's own sphere (its crs attribute) |
-| [python/fdmr_adapters/opera.py:32](../python/fdmr_adapters/opera.py#L32) | `NOT_SEEN` | `255` |  |
-| [python/fdmr_adapters/opera.py:33](../python/fdmr_adapters/opera.py#L33) | `PER_RUN` | `24` | tiles downloaded per fetch at most, newest first |
+| [python/fdmr_adapters/opera.py:36](../python/fdmr_adapters/opera.py#L36) | `CLASSIFICATION_VERSION` | `2` |  |
+| [python/fdmr_adapters/opera.py:37](../python/fdmr_adapters/opera.py#L37) | `NOT_SEEN` | `255` |  |
+| [python/fdmr_adapters/opera.py:38](../python/fdmr_adapters/opera.py#L38) | `PER_RUN` | `24` | tiles downloaded per fetch at most, newest first |
 | [python/fdmr_adapters/rws.py:53](../python/fdmr_adapters/rws.py#L53) | `BAD_QUALITY` | `50` | codes above this are gaps |
 | [python/fdmr_adapters/rws_bathymetry.py:28](../python/fdmr_adapters/rws_bathymetry.py#L28) | `WORKERS` | `16` | requests at once (FDMR's choice: the service answers in about 1 s, some 10-15 points a second) |
 | [python/fdmr_adapters/smap.py:46](../python/fdmr_adapters/smap.py#L46) | `PER_RUN` | `48` | three-hour periods read per fetch at most (six days) |
@@ -2095,8 +2096,8 @@ Every number the model is set with: in each region's settings and among the mode
 | [crates/fdmr-compute/src/lib.rs:32](../crates/fdmr-compute/src/lib.rs#L32) | `MAX_DT` | `60.0` | Largest time step the engine takes, s. |
 | [crates/fdmr-compute/src/mesh/mod.rs:42](../crates/fdmr-compute/src/mesh/mod.rs#L42) | `MIN_DEPTH` | `0.1` | Water shallower than this, m, does not move parcels (dry or drying). |
 | [crates/fdmr-compute/src/network/pools.rs:98](../crates/fdmr-compute/src/network/pools.rs#L98) | `M_PER_DEG` | `111_195.0` | Metres per degree of latitude (mean Earth radius 6371 km). |
-| [crates/fdmr-compute/src/region.rs:62](../crates/fdmr-compute/src/region.rs#L62) | `EXCHANGE_S` | `300.0` | Reaches pass parcels to each other this often, s of model time. A parcel handed back waits at most this long at the join. |
-| [crates/fdmr-compute/src/region.rs:69](../crates/fdmr-compute/src/region.rs#L69) | `JOIN_NEAR_M` | `5000.0` | may enter it, m: the meshes meet node for node along their line, so only at its ends, where each draws its own coastline, is the crossing point off the other mesh (by up to a cell of the coarser one, under 4 km where a 3.9 km coastal grid meets a bay mesh). |
+| [crates/fdmr-compute/src/region.rs:66](../crates/fdmr-compute/src/region.rs#L66) | `EXCHANGE_S` | `300.0` | Reaches pass parcels to each other this often, s of model time. A parcel handed back waits at most this long at the join. |
+| [crates/fdmr-compute/src/region.rs:73](../crates/fdmr-compute/src/region.rs#L73) | `JOIN_NEAR_M` | `5000.0` | may enter it, m: the meshes meet node for node along their line, so only at its ends, where each draws its own coastline, is the crossing point off the other mesh (by up to a cell of the coarser one, under 4 km where a 3.9 km coastal grid meets a bay mesh). |
 | [crates/fdmr-format/src/lib.rs:11](../crates/fdmr-format/src/lib.rs#L11) | `VERSION_MAJOR` | `1` |  |
 | [crates/fdmr-format/src/lib.rs:12](../crates/fdmr-format/src/lib.rs#L12) | `VERSION_MINOR` | `0` |  |
 | [crates/fdmr-math/src/dispersion.rs:50](../crates/fdmr-math/src/dispersion.rs#L50) | `ELDER_LATERAL` | `0.23` | Elder's lateral mixing coefficient as Fischer adopts it for rivers, ε = 0.23 d u* (Fischer 1966, [fischer1966](references.md#fischer1966), section II-F, eq. 23). |

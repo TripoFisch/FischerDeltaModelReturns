@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "baseline_commit": "36d350b",
+  "classification": "Six fixed-calendar nonoverlapping 14-day windows; reused or previously exposed historical conditional comparisons, not independent untouched validation or as-issued forecast skill.",
+  "question": "Does three-day pre-origin cycling improve persistence once output and innovation operators are explicit, at the existing10km covariance?",
+  "events": [
+    {
+      "name": "sep03",
+      "origin": "2026-09-03T08:00:00Z",
+      "end": "2026-09-17T08:00:00Z",
+      "reuse": "Earlier conditional-study launch exists; not untouched."
+    },
+    {
+      "name": "sep18",
+      "origin": "2026-09-18T08:00:00Z",
+      "end": "2026-10-02T08:00:00Z",
+      "reuse": "Overlaps prior reserved_sep17 and possible rolling assimilation; not untouched."
+    },
+    {
+      "name": "oct03",
+      "origin": "2026-10-03T08:00:00Z",
+      "end": "2026-10-17T08:00:00Z",
+      "reuse": "Repeated in prior conditional, boundary and numerical studies."
+    },
+    {
+      "name": "reserved_oct18",
+      "origin": "2026-10-18T08:00:00Z",
+      "end": "2026-11-01T08:00:00Z",
+      "reuse": "Repeated in prior conditional, boundary and numerical studies."
+    },
+    {
+      "name": "nov02",
+      "origin": "2026-11-02T08:00:00Z",
+      "end": "2026-11-16T08:00:00Z",
+      "reuse": "Repeated in prior conditional, boundary and numerical studies."
+    },
+    {
+      "name": "storm_nov17",
+      "origin": "2026-11-17T08:00:00Z",
+      "end": "2026-12-01T08:00:00Z",
+      "reuse": "Repeated in prior conditional, boundary and numerical studies."
+    }
+  ],
+  "stations": [
+    "Old R at Bacon Island",
+    "Middle R at Middle River",
+    "San Joaquin R at Prisoners Point",
+    "Sacramento R at Port Chicago",
+    "Sacramento R at Collinsville",
+    "Sacramento R at Emmaton",
+    "San Joaquin R at Antioch",
+    "San Joaquin R at Jersey Point"
+  ],
+  "fixed_groups": {
+    "western": [
+      "Sacramento R at Port Chicago",
+      "Sacramento R at Collinsville",
+      "Sacramento R at Emmaton"
+    ],
+    "interior": [
+      "Old R at Bacon Island",
+      "Middle R at Middle River",
+      "San Joaquin R at Prisoners Point",
+      "San Joaquin R at Antioch",
+      "San Joaquin R at Jersey Point"
+    ]
+  },
+  "states": [
+    {
+      "name": "free",
+      "analysis_operator": null,
+      "length_m": null
+    },
+    {
+      "name": "once_legacy_10km",
+      "analysis_operator": "legacy",
+      "length_m": 10000.0
+    },
+    {
+      "name": "once_channel_end_10km",
+      "analysis_operator": "channel_end",
+      "length_m": 10000.0
+    },
+    {
+      "name": "cycled_legacy_10km",
+      "analysis_operator": "legacy",
+      "length_m": 10000.0
+    },
+    {
+      "name": "cycled_channel_end_10km",
+      "analysis_operator": "channel_end",
+      "length_m": 10000.0
+    }
+  ],
+  "outputs": [
+    "legacy",
+    "channel_end"
+  ],
+  "sampling": "Only existing exact endpoint stations switch to the adjacent channel cell; interior points keep original interpolation. This is an explicitly different output operator, not proof a moving QUAL parcel or physical instrument measures the cell mean. Junction and channel-cell semantics are separate. No station moved.",
+  "initialization": {
+    "window_h": 25.0,
+    "base": 100.0,
+    "space": "log",
+    "error_ratio": 0.25,
+    "max_factor": 3.0,
+    "min_share": 0.5,
+    "cutoff_lengths": 3.0,
+    "rationale": "10km is the existing setting. 5km is a fixed half-length mechanistic sensitivity to localize cross-region corrections, not target-selected. Same gauge locations and covariance construction; only modeled observation values at endpoints change.",
+    "cutoff": "Given gauges only, observations timestamped at or before origin; held stations excluded by series and location. Latest revisions do not establish historical availability.",
+    "flooded_cells": "No direct basin update; basin concentrations change through physical exchange. Preserve and report this limitation."
+  },
+  "controls": "Same frozen own-water and old-source history. Reuse only first-factorial controls with exact trace hashes; rebuild own water and require exact water/free-origin hashes, then rerun once-legacy10km for exact control parity. No localization selection:10km is the original configured value. Same pre-origin only observations. Two additional cycled states; no target-derived settings.",
+  "metrics": "All 8 stations and both operators use one common finite nonnegative observation mask across all physical branches; model missingness fatal. Daily MAE and relative MAE require48/96 common readings; quarter-hour RMSE,bias,centered error, fixed tidal amplitude/phase, days1-3/4-7/8-14 and own-channel flow signs. Preserve every local/regional/daily harm.",
+  "baselines": "Pre-origin persistence, preceding25h mean and previous24h repeat; separate common-mask panel if baseline support differs. No future target used in analysis or baseline construction.",
+  "physical_gates": "Exact unchanged initial state/forcing and prior baseline parity; finite nonnegative output/state; residual normalized by initial inventory+gross in/out+analysis increment<=1e-6; analysis inventory increment reported explicitly in EC*m3 proxy, not kg. Source/native hashes unchanged.",
+  "decision": "Compare cycling versus once at fixed innovation and output operator, and versus free. Record each analysis increment and full forecast budget. No promotion from reused known-forcing cases; preserve all harms.",
+  "stopping": "Same gates as first factorial. This cycling plan was declared before reading the first-factorial scores. No post-score branches or settings added.",
+  "resources": {
+    "cpu_per_job": 1,
+    "memory_GiB_per_job": 1.5,
+    "maximum_jobs": 6,
+    "total_memory_GiB": 9,
+    "slice": "fdmr-research-hour.slice",
+    "timeout_minutes": 15,
+    "weather": "GEFS unchanged; root controls worker"
+  },
+  "analysis_offsets_hours": [
+    -48,
+    -24,
+    0
+  ]
+}

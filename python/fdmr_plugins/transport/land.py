@@ -50,12 +50,43 @@ from __future__ import annotations
 
 import json
 import tomllib
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
 
 WINDOW_S = 182.5 * 86_400  # six months, Rath et al.'s window (ref:rath2025salt, section 3.3)
 LAWS = ("prescribed", "salt-balance", "soil-store")
+EXCHANGES = ("integrated-ports", "legacy-lagged")
+
+
+def _vector(value, size: int, name: str, *, positive: bool = False) -> None:
+    """Reject incomplete/corrupt restart arrays before advancing either block."""
+    a = np.asarray(value)
+    if a.shape != (size,) or not np.isfinite(a).all() or (a <= 0 if positive else a < 0).any():
+        raise ValueError(f"invalid land restart {name}: expected {size} finite {'positive' if positive else 'nonnegative'} values")
+
+
+@dataclass
+class Restart:
+    """Driver-owned land state attached to a Transport snapshot.
+
+    Geometry/unit/configuration metadata are immutable tuples. The law's arrays
+    remain mutable while running; `assimilate.snapshot` must call `copy` so a
+    forecast branch never shares them. This is in-memory restart state, like the
+    Python transport snapshot, not a new persistent file format.
+    """
+
+    version: int
+    at: int  # UTC seconds of the transport state
+    origin: int  # original land-law start, including SaltBalance's window clock
+    configuration: tuple
+    model: SaltBalance | SoilStore | None
+
+    def copy(self) -> Restart:
+        import copy
+
+        return Restart(self.version, self.at, self.origin, self.configuration, copy.deepcopy(self.model))
 
 
 class SaltBalance:
@@ -67,22 +98,45 @@ class SaltBalance:
         self.ratio = np.ones(units)  # the last whole window's ratio
         self.t = 0.0
         self.dt = dt
+        self.window_s = WINDOW_S
         self.ratios: list[np.ndarray] = []  # each window's, for the record
+
+    def validate(self, units: int, dt: float, elapsed: float) -> None:
+        if self.dt != dt or self.window_s != WINDOW_S or not np.isfinite(self.t) or self.t != elapsed:
+            raise ValueError("incompatible land restart salt-balance timestep/window clock")
+        for name in ("taken", "given", "ratio"):
+            _vector(getattr(self, name), units, name)
+        for ratio in self.ratios:
+            _vector(ratio, units, "window ratio")
 
     def conc(self, given_conc: np.ndarray, taken_flow: np.ndarray, node_conc: np.ndarray,
              returned_flow: np.ndarray) -> np.ndarray:
         """This step's drain concentration per unit: flows in m3/s (taken and
-        returned both positive), concentrations in the network's unit."""
-        if self.t > 0 and int(self.t // WINDOW_S) != int((self.t - self.dt) // WINDOW_S):
+        returned both positive), concentrations in the network's unit.
+
+        Legacy convenience interface. A coupled driver uses `begin` then
+        `accept` with the actual mass removed by its transport substeps.
+        """
+        ratio = self.begin()
+        self.accept(np.maximum(taken_flow, 0.0) * node_conc * self.dt,
+                    np.maximum(returned_flow, 0.0) * given_conc * self.dt)
+        return given_conc * ratio
+
+    def begin(self) -> np.ndarray:
+        """Hold this interval's ratio fixed, rolling its completed window first."""
+        if self.t > 0 and int(self.t // self.window_s) != int((self.t - self.dt) // self.window_s):
             ok = (self.taken > 0) & (self.given > 0)
             self.ratio = np.where(ok, self.taken / np.where(ok, self.given, 1.0), 1.0)
             self.ratios.append(self.ratio.copy())
             self.taken[:] = 0.0
             self.given[:] = 0.0
-        self.taken += np.maximum(taken_flow, 0.0) * node_conc * self.dt
-        self.given += np.maximum(returned_flow, 0.0) * given_conc * self.dt
+        return self.ratio
+
+    def accept(self, taken_mass: np.ndarray, given_return_mass: np.ndarray) -> None:
+        """Actual channel withdrawal; return mass at the unscaled given concentration."""
+        self.taken += taken_mass
+        self.given += given_return_mass
         self.t += self.dt
-        return given_conc * self.ratio
 
 
 class SoilStore:
@@ -105,25 +159,63 @@ class SoilStore:
         self.returned = np.zeros(self.w.size)
         self.added = np.zeros(self.w.size)  # the land's own salt, for the record
 
+    def validate(self, expected: SoilStore) -> None:
+        if self.dt != expected.dt or not np.array_equal(self.w, expected.w) or not np.array_equal(self.source, expected.source):
+            raise ValueError("incompatible land restart soil-store volume, source rate or timestep")
+        n = expected.w.size
+        _vector(self.w, n, "water volume", positive=True)
+        for name in ("source", "taken", "returned", "added"):
+            _vector(getattr(self, name), n, name)
+        if self.s is not None:
+            _vector(self.s, n, "salt inventory")
+        elif any(np.any(getattr(self, name)) for name in ("taken", "returned", "added")):
+            raise ValueError("invalid land restart: missing soil salt inventory after transfers")
+        if self.start is not None:
+            if self.start.shape != (n,) or np.isinf(self.start).any() or (self.start < 0).any():
+                raise ValueError("invalid land restart initial soil concentration")
+
+    def initialize(self, given_conc: np.ndarray) -> None:
+        """Establish the initial inventory only at the first actual transfer.
+
+        A zero-step checkpoint leaves this deferred, preserving the original
+        first-step boundary concentration when it is eventually continued.
+        """
+        if self.s is None:
+            c0 = np.asarray(given_conc, dtype=float)
+            if self.start is not None:
+                c0 = np.where(np.isnan(self.start), c0, self.start)
+            self.s = self.w * c0
+
     def conc(self, given_conc: np.ndarray, taken_flow: np.ndarray, node_conc: np.ndarray,
              returned_flow: np.ndarray) -> np.ndarray:
         """This step's drain concentration per unit (as SaltBalance.conc): the
         store's, which then takes in the step's salt and the land's own, and
         gives up the drain's."""
-        if self.s is None:
-            c0 = np.asarray(given_conc, dtype=float)  # from the drain's given salinity
-            if self.start is not None:
-                c0 = np.where(np.isnan(self.start), c0, self.start)
-            self.s = self.w * c0
-        r = np.maximum(returned_flow, 0.0) * self.dt
-        c = self.s / np.maximum(self.w, r)  # a drain larger than its store in one step empties it, no more
+        c = self.return_conc(given_conc, returned_flow)
         into = np.maximum(taken_flow, 0.0) * node_conc * self.dt
+        self.accept(into, np.maximum(returned_flow, 0.0) * self.dt * c)
+        return c
+
+    def return_conc(self, given_conc: np.ndarray, returned_flow: np.ndarray) -> np.ndarray:
+        """Prescribe this interval's returns from the existing inventory.
+
+        Sum all outward ports before limiting; their combined return cannot
+        remove more than the initial store. Newly received salt is available
+        next interval, as in the original explicit soil-store law.
+        """
+        self.initialize(given_conc)
+        r = np.maximum(returned_flow, 0.0) * self.dt
+        return self.s / np.maximum(self.w, r)
+
+    def accept(self, taken_mass: np.ndarray, returned_mass: np.ndarray) -> None:
+        """Complete the interval with the same transfers used by the channel block."""
+        into = np.asarray(taken_mass, dtype=float)
+        returned = np.asarray(returned_mass, dtype=float)
         own = self.source * self.dt
-        self.s = np.maximum(self.s + into + own - r * c, 0.0)
+        self.s = np.maximum(self.s + into + own - returned, 0.0)
         self.taken += into
         self.added += own
-        self.returned += r * c
-        return c
+        self.returned += returned
 
     def holding_days(self, mean_returned_flow: np.ndarray) -> np.ndarray:
         """How long each unit holds its water: the store over its mean drain flow, in days."""

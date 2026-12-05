@@ -1,0 +1,735 @@
+{
+  "cutoff": 1796402857,
+  "source_sha256": {
+    "contest.py": "3dc1bc9fb0bbc11ed7f989778d148ad032ec41852f1cc0aefc4f7b7a01878695",
+    "ledger.py": "a694760b91f41e5c0182e96272f40185a54358ae390284d2f5514ca1e35171f8",
+    "baseline_archive.py": "38d96a541605800873934e340a84ad4b1c1939b902bb41608ef8420775b4f8ed"
+  },
+  "regions": {
+    "sf-bay-delta": {
+      "elapsed_s": 5.4779808960011,
+      "groups": 16423,
+      "horizon_readiness": [
+        {
+          "kind": "live",
+          "maximum_elapsed_hours": 17.468888888888888,
+          "pairs_at_least_336_elapsed_hours": 0,
+          "days": [
+            {
+              "day": 1,
+              "elapsed_hours": [
+                0,
+                24
+              ],
+              "pairs": 3116,
+              "issue_cycles": 3,
+              "issue_days": 2,
+              "raw_source_pairs": 557,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 2,
+              "elapsed_hours": [
+                24,
+                48
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 3,
+              "elapsed_hours": [
+                48,
+                72
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 4,
+              "elapsed_hours": [
+                72,
+                96
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 5,
+              "elapsed_hours": [
+                96,
+                120
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 6,
+              "elapsed_hours": [
+                120,
+                144
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 7,
+              "elapsed_hours": [
+                144,
+                168
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 8,
+              "elapsed_hours": [
+                168,
+                192
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 9,
+              "elapsed_hours": [
+                192,
+                216
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 10,
+              "elapsed_hours": [
+                216,
+                240
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 11,
+              "elapsed_hours": [
+                240,
+                264
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 12,
+              "elapsed_hours": [
+                264,
+                288
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 13,
+              "elapsed_hours": [
+                288,
+                312
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 14,
+              "elapsed_hours": [
+                312,
+                336
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            }
+          ],
+          "interpretation": "Coverage only; station and event independence and forecast skill require separate assessment."
+        },
+        {
+          "kind": "live:ours",
+          "maximum_elapsed_hours": 17.468888888888888,
+          "pairs_at_least_336_elapsed_hours": 0,
+          "days": [
+            {
+              "day": 1,
+              "elapsed_hours": [
+                0,
+                24
+              ],
+              "pairs": 1026,
+              "issue_cycles": 3,
+              "issue_days": 2,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 2,
+              "elapsed_hours": [
+                24,
+                48
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 3,
+              "elapsed_hours": [
+                48,
+                72
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 4,
+              "elapsed_hours": [
+                72,
+                96
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 5,
+              "elapsed_hours": [
+                96,
+                120
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 6,
+              "elapsed_hours": [
+                120,
+                144
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 7,
+              "elapsed_hours": [
+                144,
+                168
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 8,
+              "elapsed_hours": [
+                168,
+                192
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 9,
+              "elapsed_hours": [
+                192,
+                216
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 10,
+              "elapsed_hours": [
+                216,
+                240
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 11,
+              "elapsed_hours": [
+                240,
+                264
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 12,
+              "elapsed_hours": [
+                264,
+                288
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 13,
+              "elapsed_hours": [
+                288,
+                312
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 14,
+              "elapsed_hours": [
+                312,
+                336
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            }
+          ],
+          "interpretation": "Coverage only; station and event independence and forecast skill require separate assessment."
+        }
+      ],
+      "sha256": "4fc83d48d5c9876010ca7f6358054f6e150e7b8e82dded7728fbcb52bbc4f259"
+    },
+    "rhine-meuse": {
+      "elapsed_s": 0.49152227400190895,
+      "groups": 700,
+      "horizon_readiness": [
+        {
+          "kind": "live",
+          "maximum_elapsed_hours": 12.367222222222223,
+          "pairs_at_least_336_elapsed_hours": 0,
+          "days": [
+            {
+              "day": 1,
+              "elapsed_hours": [
+                0,
+                24
+              ],
+              "pairs": 126,
+              "issue_cycles": 3,
+              "issue_days": 1,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 2,
+              "elapsed_hours": [
+                24,
+                48
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 3,
+              "elapsed_hours": [
+                48,
+                72
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 4,
+              "elapsed_hours": [
+                72,
+                96
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 5,
+              "elapsed_hours": [
+                96,
+                120
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 6,
+              "elapsed_hours": [
+                120,
+                144
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 7,
+              "elapsed_hours": [
+                144,
+                168
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 8,
+              "elapsed_hours": [
+                168,
+                192
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 9,
+              "elapsed_hours": [
+                192,
+                216
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 10,
+              "elapsed_hours": [
+                216,
+                240
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 11,
+              "elapsed_hours": [
+                240,
+                264
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 12,
+              "elapsed_hours": [
+                264,
+                288
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 13,
+              "elapsed_hours": [
+                288,
+                312
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 14,
+              "elapsed_hours": [
+                312,
+                336
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            }
+          ],
+          "interpretation": "Coverage only; station and event independence and forecast skill require separate assessment."
+        }
+      ],
+      "sha256": "973fb324b75088a7d07f1f45c7f98f62567535be66d34b3fab1e8913b8397d60"
+    },
+    "columbia": {
+      "elapsed_s": 0.017380026998580433,
+      "groups": 43,
+      "horizon_readiness": [
+        {
+          "kind": "live",
+          "maximum_elapsed_hours": 13.388055555555555,
+          "pairs_at_least_336_elapsed_hours": 0,
+          "days": [
+            {
+              "day": 1,
+              "elapsed_hours": [
+                0,
+                24
+              ],
+              "pairs": 23,
+              "issue_cycles": 3,
+              "issue_days": 1,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 2,
+              "elapsed_hours": [
+                24,
+                48
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 3,
+              "elapsed_hours": [
+                48,
+                72
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 4,
+              "elapsed_hours": [
+                72,
+                96
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 5,
+              "elapsed_hours": [
+                96,
+                120
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 6,
+              "elapsed_hours": [
+                120,
+                144
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 7,
+              "elapsed_hours": [
+                144,
+                168
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 8,
+              "elapsed_hours": [
+                168,
+                192
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 9,
+              "elapsed_hours": [
+                192,
+                216
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 10,
+              "elapsed_hours": [
+                216,
+                240
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 11,
+              "elapsed_hours": [
+                240,
+                264
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 12,
+              "elapsed_hours": [
+                264,
+                288
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 13,
+              "elapsed_hours": [
+                288,
+                312
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            },
+            {
+              "day": 14,
+              "elapsed_hours": [
+                312,
+                336
+              ],
+              "pairs": 0,
+              "issue_cycles": 0,
+              "issue_days": 0,
+              "raw_source_pairs": 0,
+              "captured_baseline_pairs": 0
+            }
+          ],
+          "interpretation": "Coverage only; station and event independence and forecast skill require separate assessment."
+        }
+      ],
+      "sha256": "2997cd3d27b589e435889203cd8451f4450fb063b3a3637e16f7833a68fd26a3"
+    }
+  }
+}

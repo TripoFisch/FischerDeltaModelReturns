@@ -18,6 +18,7 @@ Read these in order:
 Then, as needed:
 
 - [Quality work and all open issues](docs/quality/open-issue-attack-plan.md): priorities, dependencies and the evidence each improvement must pass.
+- [Public lab notebook](https://tripofisch.com/sturgeon/lab-notebook/): questions, methods, measurements and decisions, one page per experiment, including failures and work in progress. [How to maintain it](docs/lab-notebook/README.md).
 - [Compute experiments](runner/compute/README.md) and [GEFS weather collection](runner/compute/GEFS.md): resource limits, reproducible jobs and the archive-only weather gate.
 - [Parameters](docs/parameters.md): every number the model is set with, where it is set, and its source.
 - [References](docs/references.md): every source, in full, and where it is used.

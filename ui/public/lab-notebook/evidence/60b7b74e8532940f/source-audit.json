@@ -1,0 +1,215 @@
+{
+  "schema": 1,
+  "written_at_utc": "2026-12-05T01:36:34.652242+00:00",
+  "classification": "Public-source availability/topology audit; absence of a retrieved record does not prove no operation",
+  "canal_metadata": {
+    "SBC": {
+      "name": "Sutter Butte Canal at Thermalito Afterbay",
+      "operator": "Joint Water Districts",
+      "sensor": 41,
+      "duration": "D",
+      "units": "CFS",
+      "metadata_period": "2018-10-01 to present"
+    },
+    "RCO": {
+      "name": "Richvale Canal Outlet at Thermalito Afterbay",
+      "operator": "Joint Water Districts",
+      "sensor": 41,
+      "duration": "D",
+      "units": "CFS",
+      "metadata_period": "2018-10-01 to present"
+    }
+  },
+  "canal_response_manifest": [
+    {
+      "logical_name": "april:SBC",
+      "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=SBC&SensorNums=41&dur_code=D&Start=2026-03-01&End=2026-05-01",
+      "fetched_at_utc": "2026-12-05T01:30:28.350243+00:00",
+      "path": "04903ee4b22c3270ea3a7a22a30fdf2b75074381d2c46aa69ed1a7093a8726b4.json",
+      "sha256": "f5477c738ba99cf32939c57a2cf928d63bf959e121825d15b65ae3d766129449",
+      "bytes": 10503,
+      "last_modified": null,
+      "rows": 62
+    },
+    {
+      "logical_name": "april:RCO",
+      "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=RCO&SensorNums=41&dur_code=D&Start=2026-03-01&End=2026-05-01",
+      "fetched_at_utc": "2026-12-05T01:30:28.440540+00:00",
+      "path": "ead0b1970e486dd98edd694811528a7f271326298b7fe9d2f7f97e1cf85b6fd8.json",
+      "sha256": "87fe782be7979ad600656ad15124a4abbfd8aceb573cad09acdb5d8a0280def3",
+      "bytes": 10503,
+      "last_modified": null,
+      "rows": 62
+    },
+    {
+      "logical_name": "november:SBC",
+      "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=SBC&SensorNums=41&dur_code=D&Start=2026-10-01&End=2026-12-04",
+      "fetched_at_utc": "2026-12-05T01:30:28.507570+00:00",
+      "path": "e8bcf5ea4f7798f1ba596a2619bc06618715848973637c2826a01a26a2169410.json",
+      "sha256": "75288c6e5030cf835c68c13d7b62c590217688f5e6840d994ab58a75b97e3972",
+      "bytes": 11137,
+      "last_modified": null,
+      "rows": 65
+    },
+    {
+      "logical_name": "november:RCO",
+      "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=RCO&SensorNums=41&dur_code=D&Start=2026-10-01&End=2026-12-04",
+      "fetched_at_utc": "2026-12-05T01:30:28.560262+00:00",
+      "path": "1473661d30121b8035be27cf145c3517f381fb98708560948b7a1b32c078f600.json",
+      "sha256": "42bf5f231d5206dc448b8a00bd3457ae531bd7b02f6e4a28b1abd6819d4eded5",
+      "bytes": 11137,
+      "last_modified": null,
+      "rows": 65
+    },
+    {
+      "logical_name": "metadata:SBC",
+      "url": "https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=SBC",
+      "fetched_at_utc": "2026-12-05T01:30:28.631236+00:00",
+      "path": "f9dc6bd33d5d1a2b44fdea9d3d73c82e34995a4e8495163fa12680211bab12ee.html",
+      "sha256": "4b6a97602b502ea4a7a9c0403f44f68f4bc0adb3144c907e111491fdf332ed99",
+      "bytes": 71814,
+      "last_modified": null
+    },
+    {
+      "logical_name": "metadata:RCO",
+      "url": "https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=RCO",
+      "fetched_at_utc": "2026-12-05T01:30:28.753146+00:00",
+      "path": "a21fa83e214644184b23d1537e93dd1f282ff1e471bbc3ec526ca255fde2f8db.html",
+      "sha256": "f1bc2e3701c805fe1bb58fe911bc869523d33d03d903899c39d9d45968aa46d0",
+      "bytes": 71818,
+      "last_modified": null
+    }
+  ],
+  "observed_availability": {
+    "successful_flow_responses": 4,
+    "rows": 254,
+    "valid_nonnegative_flow_values": 0,
+    "missing_sentinel": -9999,
+    "gate": "failed; no daily or antecedent managed-volume estimate"
+  },
+  "usgs_alternatives": [
+    {
+      "site": "11406880",
+      "receipt": {
+        "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/time-series-metadata/items?f=json&limit=1000&parameter_code=00060&monitoring_location_id=USGS-11406880",
+        "sha256": "5c298467619d87bc4fcf059e7cdc38027a7472b1275e452e5d07a16b3f83dc15",
+        "fetched_at": "2026-12-05T01:19:13.496420+00:00"
+      },
+      "series": [
+        {
+          "parameter": "00060",
+          "statistic": "00003",
+          "begin": "1967-11-01T00:00:00.000001",
+          "end": "2025-09-30T00:00:00.000001"
+        }
+      ],
+      "gate": "Daily series ends2025-09-30, before2026 events"
+    },
+    {
+      "site": "11406890",
+      "receipt": {
+        "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/time-series-metadata/items?f=json&limit=1000&parameter_code=00060&monitoring_location_id=USGS-11406890",
+        "sha256": "f6f834e8d7c5776ed4e6b7ba30ae17f6df5cc0c2a6d12ba63f32f67d3d29d235",
+        "fetched_at": "2026-12-05T01:19:13.500521+00:00"
+      },
+      "series": [
+        {
+          "parameter": "00060",
+          "statistic": "00003",
+          "begin": "1968-05-01T00:00:00.000001",
+          "end": "2025-09-30T00:00:00.000001"
+        }
+      ],
+      "gate": "Daily series ends2025-09-30, before2026 events"
+    },
+    {
+      "site": "11406900",
+      "receipt": {
+        "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/time-series-metadata/items?f=json&limit=1000&parameter_code=00060&monitoring_location_id=USGS-11406900",
+        "sha256": "53b7c8cac8c8fd4fc0ba3f2d40a38fe08d2c6586bf0accb1f76e33f73dcd6676",
+        "fetched_at": "2026-12-05T01:19:13.505295+00:00"
+      },
+      "series": [
+        {
+          "parameter": "00060",
+          "statistic": "00003",
+          "begin": "1968-05-01T00:00:00.000001",
+          "end": "2025-09-30T00:00:00.000001"
+        }
+      ],
+      "gate": "Daily series ends2025-09-30, before2026 events"
+    },
+    {
+      "site": "11406910",
+      "receipt": {
+        "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/time-series-metadata/items?f=json&limit=1000&parameter_code=00060&monitoring_location_id=USGS-11406910",
+        "sha256": "e0c2a7bc73182606832dedaf6323fca4ab94ceba53d915ea5fa4824984341853",
+        "fetched_at": "2026-12-05T01:19:13.491682+00:00"
+      },
+      "series": [
+        {
+          "parameter": "00060",
+          "statistic": "00003",
+          "begin": "1967-12-01T00:00:00.000001",
+          "end": "2025-09-30T00:00:00.000001"
+        }
+      ],
+      "gate": "Daily series ends2025-09-30, before2026 events"
+    }
+  ],
+  "datum_gate": {
+    "receipt_path": "tools/validation/river_measurement_audit/source-audit.json",
+    "result": "BSL NAVD88 from2019; SB1/SB2/SB3 lack independently verified gauge-zero ties. Station elevation is not gauge datum. Absolute Sutter hypsometry blocked."
+  },
+  "geometry_gate": {
+    "result": "No verified current connected wet-storage geometry/area curve acquired. CVHS storage-area polygons can be leveed polders, not bypass wet area. Historical mainstem widths remain sensitivity cases; Sutter storage is excluded.",
+    "public_survey_service": "https://gis.water.ca.gov/arcgis/rest/services/Elevation/i06_SingleBeam_Bathymetry/MapServer/47",
+    "attempt": "Direct endpoint timed out; official ArcGIS proxy returned error500; metadata references ESA2019 bathymetry but actual survey point set not acquired."
+  },
+  "additional_sources": [
+    {
+      "url": "https://www.usbr.gov/mp/nepa/includes/documentShow.php?Doc_ID=23668",
+      "evidence": "Oroville/Thermalito canals include transfers toward the Butte Creek watershed. Some return may therefore already pass BSL. Intake total cannot be inserted as below-BSL return; upstream river release remains inside FSB."
+    },
+    {
+      "url": "https://sutterewd.com/",
+      "evidence": "Official district page links a public SB88 daily diversion archive; warns that raw diversion data are provisional."
+    },
+    {
+      "url": "https://www.dropbox.com/scl/fo/t47nahj4x1ox84c38wnc4/AIiMZFyAjwAybgppCnw9w8g?rlkey=4nme0yyjd0tlesre47gv5f2eq&dl=1",
+      "evidence": "Successfully acquired45 ZIP entries: directory plus2020,2021,2023,2024 data. No2026 telemetry supplied; cannot substitute historical operating patterns for this event."
+    },
+    {
+      "url": "https://www.water.ca.gov/-/media/DWR-Website/Web-Pages/Programs/State-Water-Project/Operations-And-Maintenance/Files/Operations-Control-Office/Project-Wide-Operations/Dispatchers-Friday-Water-Report.html",
+      "evidence": "Current rolling weekday report includes actual lake diversion totals; complete target-date historical archive not verified. Not extrapolated to whole event."
+    },
+    {
+      "url": "https://info.water.ca.gov/wtims/proposalservice/statusreport",
+      "evidence": "Transfer proposal volumes/statuses are not delivered-flow histories; no proposed amount enters the ledger."
+    }
+  ],
+  "failed_requests_preserved": [
+    {
+      "url": "https://utility.arcgis.com/usrsvcs/servers/8e350b44bc8b449b82b8260dccc770a7/rest/services/Elevation/i06_SingleBeam_Bathymetry/MapServer/47?f=pjson",
+      "sha256": "328e9db92ce16c1e3cc1e60540ce0f85a4401af72650fba7638069bc65d4fda3",
+      "fetched_at": "2026-12-05T01:22:45.055234+00:00"
+    },
+    {
+      "url": "https://www.water.ca.gov/-/media/DWR-Website/Web-Pages/Programs/State-Water-Project/Operations-And-Maintenance/Files/Operations-Control-Office/Project-Wide-Operations/Dispatchers-Tuesday-Water-Report.html",
+      "retrieved_at_utc": "2026-12-05T01:33:11.191122+00:00",
+      "error": "HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://water.ca.gov/Programs/State-Water-Project/SWP-Facilities",
+      "retrieved_at_utc": "2026-12-05T01:33:11.286137+00:00",
+      "error": "HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://sutterewd.com/",
+      "retrieved_at_utc": "2026-12-05T01:33:21.834088+00:00",
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ],
+  "archive_sha256": "a60e74ac8d00085f55d161fdfa45007f3b55a9807925a281c4bf5dc7a3fedafb",
+  "archive_bytes": 3004213
+}

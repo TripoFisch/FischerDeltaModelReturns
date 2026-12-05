@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "classification": "Reconstructed historical forecasts; observational initialization caveat retained and independently declared antecedent sensitivity reported separately",
+  "files": {
+    "plan.json": {
+      "sha256": "7fb73688f6adc8a8f035839db588e966065ddf7ae93db2c4774a009de27b9c62",
+      "bytes": 3149
+    },
+    "antecedent-plan.json": {
+      "sha256": "b02609eba0f58766f3640e65e4b651434776036f0b2684215d57c85cb26ebd05",
+      "bytes": 1805
+    },
+    "retrospective-results.json": {
+      "sha256": "5565958c94ab4e2ac231b6581c3c5f1ba13646ed7abd172247507061dc28c547",
+      "bytes": 70401
+    },
+    "retrospective-trajectories.npz": {
+      "sha256": "99f86e515483c43cc82b84f222f7838d82422b54638b3cb42423e09bf62ceeae",
+      "bytes": 84085
+    },
+    "antecedent-results.json": {
+      "sha256": "7c495016ae91a8f19434724e13d9086005fad045c4932a3234c46c92f28e03b1",
+      "bytes": 70980
+    },
+    "antecedent-trajectories.npz": {
+      "sha256": "d66594adedbd3ed8c8ec8b13581c06f4ca2e37f5c701c2d0161228fe677eb558",
+      "bytes": 84421
+    },
+    "inputs/observations.json": {
+      "sha256": "d9863afd02b68c11fbd15f5cfd5dc8888d44d811d293dafb87bc955d70223a37",
+      "bytes": 419267
+    },
+    "inputs/forecast/manifest.json": {
+      "sha256": "f9cf105ddce2efd8d0a0ab30f23cbaa875bd70782eab73a428be2b7b075cc17b",
+      "bytes": 1580177
+    },
+    "inputs/forecast/precipitation.npz": {
+      "sha256": "f43b6c8f7933a406126c8ae812d2e8c11cc8076c2baced5a38e22b5c09780cd4",
+      "bytes": 9439
+    },
+    "inputs/antecedent/manifest.json": {
+      "sha256": "8734f8f761665ed6d19f8e8fd38ee3a403fc3c5498092012e2ddbebe3e81f40e",
+      "bytes": 115678
+    },
+    "inputs/antecedent/precipitation.npz": {
+      "sha256": "d379811089f7e643c918ab1bb99a4cc21118489c838564a9180ca12823a413de",
+      "bytes": 1551
+    },
+    "independent-review.json": {
+      "sha256": "7ea4042ad06e20b12bc844cecc448e5ceb55c79150664e05e5f67fd264a37184",
+      "bytes": 8794
+    }
+  },
+  "raw_archive": "bay-model:/srv/fdmr-compute/gefs/archive (immutable per-record NOAA indexes, GRIB2 messages, receipts)",
+  "observation_archive": "bay-model:/srv/fdmr-compute/gefs/observation-raw (StageIV native grids and frozen USGS response)",
+  "original_initialization_issue": {
+    "bucket_end_utc": "2026-11-17T12:00:00Z",
+    "origin_utc": "2026-11-17T08:00:00Z",
+    "antecedent_hours_using_incomplete_bucket": 20,
+    "bucket_includes_postorigin_hours": 4,
+    "assigned_antecedent_rain_mm": 9.492138153117782
+  },
+  "sensitivity_correction": "Same20h initialized from Nov16 12Z GEFS31-member mean,5.6365591397849455mm; allcases share this same state; removes future-valid observation use, not archivalreceipt/revision limitations",
+  "production_gate": "failed; keep GEFS as archived research/shadow input, do not enable raw GEFS-to-CN forcing based on coverage alone",
+  "independent_review_original_sha256": "865a973c7d332454c32661118738a322039fd2a7ef64d8d45906076e4a67531e",
+  "independent_review_packaging": "Only CRLF converted to LF; JSON values unchanged."
+}

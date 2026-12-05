@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "declared_at_utc": "2026-12-05T01:18:29Z",
+  "classification": "Prespecified measurement and support sensitivity on previously examined river budgets; no forecast calibration or new independent event",
+  "prior_attribution_results_sha256": "1e9c66a1adfd2a7d6f8c22e9d27eb3c5f34a847be23dc24d90a2f3c1f1ac8855",
+  "windows": ["pre_origin_72h", "release_pulse", "later_storm", "november_full", "november_transfer"],
+  "support": "Use every exact original expanded-attribution interval, preserving its seconds, signed volumes and hash. Do not pair full-window endpoints with gapped fluxes. Report any extra intersection explicitly; never label changed support as original support.",
+  "upper_coefficients": {"11390500": 1, "feather_below_yuba": 1, "bear": 1, "CDR": 1, "RCS": -1, "FWB": -1, "BSL": 1, "11425500": -1},
+  "measurement_sites": ["11389500", "11390500", "11425500"],
+  "field_period_utc": ["2026-01-01T00:00:00Z", "2026-12-05T00:00:00Z"],
+  "field_protocol": "Retrieve every public USGS field/channel measurement in the fixed period, retaining visit ID, reading type, method, quality, units and flags. Join channel metadata by visit ID, never by guessed nearest date. Compare supported discharge visits with the existing April/November instantaneous series at the stated measurement time using the old interpolation gap ceiling. Compare paired field mean stage only if visit identity and datum permit. Missing clock/units/ambiguous multiple measurements are retained as failed gates. Field measurements underpin the published rating and are corroboration, not held-out independent truth. Do not infer ADCP from generic measurement method text. Annual visit coverage is metadata, not an additional scored event.",
+  "colusa_role": "Upstream contextual station only; no Colusa term is silently added to the Wilkins control volume. Existing Colusa April values may support visit comparison; missing November values remain missing in this bounded experiment.",
+  "datum_audit": "Reuse prior USGS 00065/63160 stage cache and compare same-time NAVD88-minus-gauge-height offsets within each station. Audit SB1/SB2/SB3 and BSL station metadata for reference/datum transitions. Constant offsets cancel in temporal changes, but unknown cross-station absolute references do not permit a common level pool. No rating is reconstructed from stage alone and no current shift-adjusted rating is applied retrospectively.",
+  "fractional_error_cases": [0.02, 0.05, 0.08, 0.10, 0.15],
+  "sensitivity_protocol": "For each fixed ledger, compute plus/minus p times the sum of absolute integrated boundary flow, preserving reversals by exact piecewise-linear zero crossings. Also report each source's effect separately, the relative single-source multiplicative correction that would close the residual, and the smallest common adverse fractional envelope that includes zero. These are deterministic scenarios and diagnostic required-error scales, not fitted corrections, confidence intervals or documented station accuracies. Never add the required correction to any source. Measurement-category percentages for individual visits are distinct from daily-record accuracy and do not justify assigning a continuous error bound.",
+  "clock_shift_seconds": [-3600, -900, 0, 900, 3600],
+  "clock_sites": ["11390500", "11425500"],
+  "clock_protocol": "Translate one mainstem source timestamp at a time by each declared shift; positive means the recorded source is moved later. Evaluate on exact old intervals only if all endpoints remain supported. Also retain the intersection supported by every declared shift, with zero-shift recomputed on that identical subset. No best shift is selected and no physical travel correction is inferred. Prior CDEC/USGS same-sensor clock agreement is accepted rather than rerun as independent evidence.",
+  "timing_gate": "Do not claim independent upper flood-wave timing from these reused attribution windows or sparse visits. Keep the prior strict upper-screen failure and particle-versus-wave distinction. Any newly encountered unsupported field comparison remains missing; no adaptive replacement event.",
+  "sources": [
+    "https://api.waterdata.usgs.gov/ogcapi/v0/collections/field-measurements/schema?f=json",
+    "https://api.waterdata.usgs.gov/ogcapi/v0/collections/channel-measurements/schema?f=json",
+    "https://pubs.usgs.gov/tm/tm3-a8/tm3a8.pdf",
+    "https://pubs.usgs.gov/wdr/2004/wdr-il-04/misc/cdextion.htm"
+  ],
+  "decision": "Distinguish measured flux mismatch, uncertain rating/clock/support, unmodeled storage and genuinely unmeasured boundary terms. Retain every result; no residual-closing bias, parameter change, production promotion or new travel-time claim. New evidence can constrain the next study but does not rewrite this declaration.",
+  "resources": {"cpu_quota_percent": 100, "memory_gib": 8, "parallel_heavy_jobs": 1, "weather_collection_retained": true}
+}

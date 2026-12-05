@@ -1,0 +1,11 @@
+[package]
+name = "fdmr-interface-geometry-probe"
+version = "0.0.0"
+edition = "2021"
+
+[workspace]
+
+[dependencies]
+fdmr-compute = { path = "../../../../crates/fdmr-compute" }
+fdmr-math = { path = "../../../../crates/fdmr-math" }
+serde_json = "1"

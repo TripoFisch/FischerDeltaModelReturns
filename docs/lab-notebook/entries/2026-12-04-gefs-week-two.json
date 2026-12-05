@@ -1,0 +1,66 @@
+{
+  "id": "2026-12-04-gefs-week-two",
+  "title": "Filling missing week-two weather with GEFS",
+  "date": "2026-12-04",
+  "phase": "Weather and runoff",
+  "status": "completed",
+  "summary": "The 31-member weather archive reaches beyond day 14, but full GEFS rain worsened this runoff forecast. The observed-rain oracle also failed, exposing a runoff-physics problem.",
+  "question": "Does supplying actual week-two forecast rain improve the fixed runoff model compared with its missing-weather tail?",
+  "method": [
+    "Froze the November 17 00:00 UTC GEFS issue, an 08:00 UTC origin, 336-hour evaluation, five catchments and unchanged runoff physics.",
+    "Compared full GEFS against the same first week followed by missing weather explicitly substituted with zero; also ran observed-future-rain as a diagnostic oracle and pre-origin flow persistence.",
+    "Retained the original retrospective initialization result. A separately declared sensitivity replaced the incomplete Stage IV antecedent day with earlier-issued GEFS rain, removing the identified four-hour look-ahead."
+  ],
+  "measured": [
+    "Matched Dry Creek hourly flow errors, native daily rainfall RMSE and CRPS, full routed water budgets, member interval coverage and width, and source availability evidence."
+  ],
+  "results": [
+    "After correcting the antecedent leak, full-window flow RMSE was 16.619 m³/s with full GEFS, 5.687 with the zero tail, 30.816 with observed-future rain and 0.818 with persistence (285 of 336 hours).",
+    "Week-two flow RMSE was 20.586, 0.117, 0.127 and 0.124 m³/s respectively on 164 of 168 hours.",
+    "Week-two ensemble mean rainfall was too wet in all five catchments. Daily rainfall RMSE worsened in all five and daily CRPS in four.",
+    "The nominal central 80% flow range covered about 85.4% of supported week-two observations, but its mean width was 37.37 m³/s against a roughly 0.375 m³/s observed peak. Coverage alone was not useful calibration."
+  ],
+  "physics": "Improved weather availability and missing-data accounting. Runoff response remains physically suspect; the oracle's failure is evidence that weather alone cannot fix it.",
+  "prediction": "Failed this quality gate. More complete weather did not improve the tested flow prediction.",
+  "decision": "Keep collecting GEFS and retain it as a research/shadow input. Do not promote the failed raw-weather/runoff combination.",
+  "limitations": [
+    "This is a reconstructed forecast, captured later, not proof of an operationally issued November forecast.",
+    "Five areas are correlated and two select the same GEFS cell. Missing gauge hours limit whole-storm peak and recession claims.",
+    "The original retrospective run remains in the record; it must not be relabelled causal."
+  ],
+  "reproduction": [
+    "Use tools/validation/gefs_weather/README.md and the two frozen plans. Preserve original and corrected-antecedent result files separately; use retained input hashes and native source receipts."
+  ],
+  "evidence": [
+    {
+      "label": "Methods and complete comparison",
+      "path": "tools/validation/gefs_weather/README.md"
+    },
+    {
+      "label": "Original declaration",
+      "path": "tools/validation/gefs_weather/plan.json"
+    },
+    {
+      "label": "Antecedent correction declaration",
+      "path": "tools/validation/gefs_weather/antecedent-plan.json"
+    },
+    {
+      "label": "Corrected-antecedent results",
+      "path": "tools/validation/gefs_weather/antecedent-results.json"
+    },
+    {
+      "label": "Original retrospective results",
+      "path": "tools/validation/gefs_weather/retrospective-results.json"
+    },
+    {
+      "label": "Execution receipt",
+      "path": "tools/validation/gefs_weather/receipt.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-04",
+      "note": "Retrospective notebook write-up from the existing report and retained evidence. The experiment date and any original frozen declarations are separate from this write-up; no new run is claimed."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "classification": "Primary-source and observation-operator audit on four previously examined historical cases; no forecast correction or independently issued forecast claim",
+  "question": "Do primary sensor identity, sampling, flags, vertical contrasts or source revisions explain part of the salinity comparison before changing transport physics?",
+  "periods_cdec_pst": [["2026-08-04", "2026-10-01"], ["2026-10-01", "2026-12-02"]],
+  "series": [["MRZ", 100, "H"], ["MRZ", 100, "E"], ["MRZ", 102, "E"], ["EMM", 100, "E"], ["EMM", 102, "E"], ["EMM", 100, "H"], ["EMM", 102, "H"]],
+  "metadata_basis": "CDEC station metadata inspected before numeric acquisition: MRZ100H is derived from15minute data; MRZ100E/102E are current listed products. MRZ102H ended2008-08-20 and is not requested as a current bottom series. EMM100/102 E/H are listed through present. A product listing does not guarantee actual coverage. Sensor102 is labelled bottom; exact depth and temperature compensation are not established by this listing.",
+  "quality": "Retain raw values, date/obsDate, units, duration, flags, source request and receipt time. Count missing and flagged values separately. Keep boundary duplicates and test agreement before any merge. No interpolation, missing-as-zero or relaxed acceptance to create skill.",
+  "panels": ["Primary MRZ100H versus frozen source input on identical timestamps, classified as ingestion consistency with later revisions", "Sensor100 versus102 paired native observations where available, a vertical-representation diagnostic, not independent forecast truth", "Hourly product versus declared same-time event and previous-hour event mean, all fixed comparisons retained without choosing a score-improving shift", "Fresh EMM observations versus frozen verification values and existing ingestion screening, preserving revisions and rejected support"],
+  "reproduction": "Run fetch.py NEW_OUTPUT; preserve all raw responses and receipts. Scoring is part of the separately frozen salinity_matched_reference experiment. Metadata/source differences must not be interpreted as proven physical corrections.",
+  "decision": "Use only supported source/operator distinctions to propose a subsequent intervention. Do not select a boundary multiplier, time shift or vertical blend from these verification outcomes."
+}

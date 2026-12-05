@@ -6,3 +6,35 @@ tools/validation/river_budget/inputs/tributary_measurements.json -text whitespac
 tools/validation/gefs_weather/inputs/** -text
 tools/validation/gefs_weather/*.json -text
 tools/validation/storm_runoff/results/*.json -text whitespace=cr-at-eol
+# Preserve the exact pre-experiment declaration bytes recorded on compute.
+tools/validation/river_hydrograph/persistent_plan.json -text whitespace=cr-at-eol
+
+# Keep the exact audited bytes of research declarations and result receipts.
+tools/validation/river_budget_attribution/*.json -text whitespace=cr-at-eol
+tools/validation/river_independent/*.json -text whitespace=cr-at-eol
+tools/validation/salinity_exchange/*.json -text whitespace=cr-at-eol
+# Public copies must retain the exact bytes of the hash-addressed evidence.
+ui/public/lab-notebook/evidence/** -text whitespace=cr-at-eol
+ui/public/lab-notebook/records/** -text whitespace=cr-at-eol
+docs/lab-notebook/entries/*.json -text whitespace=cr-at-eol
+# Fixed declarations and executed sensitivity source preserve their byte hashes.
+tools/validation/salinity_attribution/* -text whitespace=cr-at-eol
+tools/validation/river_support/* -text whitespace=cr-at-eol
+tools/validation/lateral_runoff/** -text whitespace=cr-at-eol
+tools/validation/river_measurement_audit/* -text whitespace=cr-at-eol
+tools/validation/salinity_matched_reference/* -text whitespace=cr-at-eol
+tools/validation/salinity_boundary_observations/* -text whitespace=cr-at-eol
+tools/validation/sacramento_storage_operations/** -text whitespace=cr-at-eol
+tools/validation/martinez_filtering/** -text whitespace=cr-at-eol
+tools/validation/emmaton_transport/** -text whitespace=cr-at-eol
+# Preserve trailing blank lines in exact upstream and independently audited bytes.
+tools/validation/emmaton_transport/source/*.f90 -text whitespace=cr-at-eol,-blank-at-eof
+tools/validation/martinez_filtering/audit_martinez.py -text whitespace=cr-at-eol,-blank-at-eof
+ui/public/lab-notebook/evidence/**/audit_martinez.py.txt -text whitespace=cr-at-eol,-blank-at-eof
+tools/validation/interface_budget/** -text whitespace=cr-at-eol
+tools/validation/sacramento_connected_storage/** -text whitespace=cr-at-eol
+tools/validation/salinity_operator/** -text whitespace=cr-at-eol
+tools/validation/tracer_flush/** -text whitespace=cr-at-eol
+# Exact archived regression source retains the executed trailing blank line.
+tools/validation/tracer_flush/evidence/routing-before-regression.rs.txt -text whitespace=cr-at-eol,-blank-at-eof
+ui/public/lab-notebook/evidence/**/routing-before-regression.rs.txt -text whitespace=cr-at-eol,-blank-at-eof

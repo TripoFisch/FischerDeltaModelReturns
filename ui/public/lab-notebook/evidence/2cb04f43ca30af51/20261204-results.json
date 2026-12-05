@@ -1,0 +1,462 @@
+{
+  "schema": 1,
+  "classification": "Prespecified independent-rainfall supply and event-loss diagnostic after known Sacramento deficit; not held-out forecast validation",
+  "plan_sha256": "d3d436d22013a355bec41d18f19e6e21792a8cbaadcd682d9386ff82e0e73122",
+  "input_sha256": "7bd2e16965ad165cf80572663c6dc8eb9f86ba9ca5394c8f9c4743f7006f8033",
+  "geometry": {
+    "area_m2": 812403234.1504414,
+    "repairs": [
+      {
+        "name": "Sub_CoonCk_6",
+        "relative_area_change": 2.869717134404203e-15
+      },
+      {
+        "name": "Sub_MarkRav_1",
+        "relative_area_change": 2.724215073022757e-15
+      },
+      {
+        "name": "Sub_CoonCk_5",
+        "relative_area_change": 5.331707618997275e-15
+      },
+      {
+        "name": "Sub_MarkRav_2",
+        "relative_area_change": 8.204745010894395e-15
+      },
+      {
+        "name": "Sub_CoonCk_7",
+        "relative_area_change": 1.2323231974663875e-15
+      },
+      {
+        "name": "Sub_CoonCk_8",
+        "relative_area_change": 7.489519400570662e-15
+      },
+      {
+        "name": "Sub_CoonCk_9",
+        "relative_area_change": 3.65223641015111e-15
+      },
+      {
+        "name": "Sub_AuburnRav_1",
+        "relative_area_change": 1.55464428300608e-15
+      },
+      {
+        "name": "Sub_KingSlough_2",
+        "relative_area_change": 7.075258673975858e-16
+      },
+      {
+        "name": "Sub_AuburnRav_3",
+        "relative_area_change": 9.237526140223326e-15
+      },
+      {
+        "name": "Sub_PGC_3",
+        "relative_area_change": 2.3729822176375404e-15
+      },
+      {
+        "name": "Sub_PGC_2",
+        "relative_area_change": 2.496929776155947e-15
+      },
+      {
+        "name": "Sub_PGC_4",
+        "relative_area_change": 6.2812560068423765e-15
+      },
+      {
+        "name": "Sub_CurryCk_2",
+        "relative_area_change": 1.1819276128320998e-16
+      },
+      {
+        "name": "Sub_CoonCk_1",
+        "relative_area_change": 1.0344053860519946e-15
+      }
+    ],
+    "overlap_fraction": 2.6788380689348774e-11,
+    "legacy_placer_area_mi2": 292,
+    "polygon_area_mi2": 313.67064231234946
+  },
+  "stage_grid": {
+    "selected_cells": 75,
+    "max_partition_relative_error": 5.967087280650518e-15,
+    "max_refinement_l1_fraction": 1.678255704228799e-05
+  },
+  "mrms_grid": {
+    "selected_cells": 968,
+    "max_partition_relative_error": 6.153558758170846e-15,
+    "max_refinement_l1_fraction": 4.985759681057175e-07
+  },
+  "budget_windows": [
+    {
+      "name": "november_full",
+      "start": "2026-11-17T08:00:00Z",
+      "end": "2026-12-01T08:00:00Z",
+      "rainfall_supply_bounds": {
+        "minimum_m3": 63138664.59959864,
+        "maximum_m3": 66888466.628121026,
+        "uniform_within_day_m3": 64732052.56940281,
+        "partial_days": 2
+      },
+      "antecedent_rainfall_supply_bounds": {
+        "minimum_m3": 41890351.56040061,
+        "maximum_m3": 44187522.14134735,
+        "uniform_within_day_m3": 43804660.37785623,
+        "partial_days": 1
+      },
+      "uniform_stage_iv_event_loss_cases": {
+        "cvhs_dry": {
+          "status": "complete",
+          "rain_volume_m3": 64732052.5694028,
+          "excess_volume_m3": 21027696.09836743,
+          "initial_loss_volume_m3": 14608981.365817329,
+          "constant_loss_volume_m3": 29095375.105218045,
+          "ending_initial_deficit_volume_m3": 0.0,
+          "maximum_water_balance_error_mm": 2.498001805406602e-16
+        },
+        "cvhs_wet": {
+          "status": "complete",
+          "rain_volume_m3": 64732052.5694028,
+          "excess_volume_m3": 28751356.514388528,
+          "initial_loss_volume_m3": 0.0,
+          "constant_loss_volume_m3": 35980696.05501428,
+          "ending_initial_deficit_volume_m3": 0.0,
+          "maximum_water_balance_error_mm": 2.220446049250313e-16
+        },
+        "cvhs_antecedent_no_recovery": {
+          "status": "complete",
+          "rain_volume_m3": 64732052.5694028,
+          "excess_volume_m3": 28751356.514388528,
+          "initial_loss_volume_m3": 0.0,
+          "constant_loss_volume_m3": 35980696.05501428,
+          "ending_initial_deficit_volume_m3": 0.0,
+          "maximum_water_balance_error_mm": 2.220446049250313e-16
+        }
+      }
+    },
+    {
+      "name": "november_transfer",
+      "start": "2026-11-20T08:00:00Z",
+      "end": "2026-12-01T08:00:00Z",
+      "rainfall_supply_bounds": {
+        "minimum_m3": 14220587.264993472,
+        "maximum_m3": 30502484.84956676,
+        "uniform_within_day_m3": 17902657.827472787,
+        "partial_days": 2
+      },
+      "antecedent_rainfall_supply_bounds": {
+        "minimum_m3": 78276333.33895488,
+        "maximum_m3": 93105599.47595252,
+        "uniform_within_day_m3": 90634055.11978625,
+        "partial_days": 1
+      },
+      "uniform_stage_iv_event_loss_cases": {
+        "cvhs_dry": {
+          "status": "complete",
+          "rain_volume_m3": 17902657.827472787,
+          "excess_volume_m3": 1875281.4314691606,
+          "initial_loss_volume_m3": 14471272.139192594,
+          "constant_loss_volume_m3": 1556104.256811031,
+          "ending_initial_deficit_volume_m3": 137709.22662473147,
+          "maximum_water_balance_error_mm": 1.214306433183765e-16
+        },
+        "cvhs_wet": {
+          "status": "complete",
+          "rain_volume_m3": 17902657.827472787,
+          "excess_volume_m3": 4870508.1781493565,
+          "initial_loss_volume_m3": 0.0,
+          "constant_loss_volume_m3": 13032149.64932343,
+          "ending_initial_deficit_volume_m3": 0.0,
+          "maximum_water_balance_error_mm": 1.1102230246251565e-16
+        },
+        "cvhs_antecedent_no_recovery": {
+          "status": "complete",
+          "rain_volume_m3": 17902657.827472787,
+          "excess_volume_m3": 4870508.1781493565,
+          "initial_loss_volume_m3": 0.0,
+          "constant_loss_volume_m3": 13032149.64932343,
+          "ending_initial_deficit_volume_m3": 0.0,
+          "maximum_water_balance_error_mm": 1.1102230246251565e-16
+        }
+      }
+    }
+  ],
+  "hourly_intensity_experiments": [
+    {
+      "name": "nov18",
+      "start": "2026-11-18T12:00:00Z",
+      "end": "2026-11-23T12:00:00Z",
+      "cases": {
+        "mrms_hourly": {
+          "cvhs_dry": {
+            "status": "complete",
+            "rain_volume_m3": 52446581.42230414,
+            "excess_volume_m3": 24854065.65467186,
+            "initial_loss_volume_m3": 14608981.365817329,
+            "constant_loss_volume_m3": 12983534.401814952,
+            "ending_initial_deficit_volume_m3": 0.0,
+            "maximum_water_balance_error_mm": 1.3322676295501878e-15
+          },
+          "cvhs_wet": {
+            "status": "complete",
+            "rain_volume_m3": 52446581.42230414,
+            "excess_volume_m3": 36074653.91336161,
+            "initial_loss_volume_m3": 0.0,
+            "constant_loss_volume_m3": 16371927.508942528,
+            "ending_initial_deficit_volume_m3": 0.0,
+            "maximum_water_balance_error_mm": 1.7763568394002505e-15
+          }
+        },
+        "mrms_daily_spread": {
+          "cvhs_dry": {
+            "status": "complete",
+            "rain_volume_m3": 52446581.422304146,
+            "excess_volume_m3": 15269177.438257301,
+            "initial_loss_volume_m3": 14608981.365817333,
+            "constant_loss_volume_m3": 22568422.618229516,
+            "ending_initial_deficit_volume_m3": 0.0,
+            "maximum_water_balance_error_mm": 3.0184188481996443e-16
+          },
+          "cvhs_wet": {
+            "status": "complete",
+            "rain_volume_m3": 52446581.422304146,
+            "excess_volume_m3": 22991750.556955703,
+            "initial_loss_volume_m3": 0.0,
+            "constant_loss_volume_m3": 29454830.865348447,
+            "ending_initial_deficit_volume_m3": 0.0,
+            "maximum_water_balance_error_mm": 2.220446049250313e-16
+          }
+        },
+        "stage_iv_daily_spread": {
+          "cvhs_dry": {
+            "status": "complete",
+            "rain_volume_m3": 52316286.9892233,
+            "excess_volume_m3": 17023540.306543227,
+            "initial_loss_volume_m3": 14608981.365817329,
+            "constant_loss_volume_m3": 20683765.316862755,
+            "ending_initial_deficit_volume_m3": 0.0,
+            "maximum_water_balance_error_mm": 2.220446049250313e-16
+          },
+          "cvhs_wet": {
+            "status": "complete",
+            "rain_volume_m3": 52316286.9892233,
+            "excess_volume_m3": 24977238.442805007,
+            "initial_loss_volume_m3": 0.0,
+            "constant_loss_volume_m3": 27339048.54641831,
+            "ending_initial_deficit_volume_m3": 0.0,
+            "maximum_water_balance_error_mm": 2.220446049250313e-16
+          }
+        }
+      }
+    },
+    {
+      "name": "nov29",
+      "start": "2026-11-29T12:00:00Z",
+      "end": "2026-12-03T12:00:00Z",
+      "cases": {
+        "mrms_hourly": {
+          "cvhs_dry": {
+            "status": "complete",
+            "rain_volume_m3": 13455302.958487274,
+            "excess_volume_m3": 795817.491601475,
+            "initial_loss_volume_m3": 12569875.298984976,
+            "constant_loss_volume_m3": 89610.16790082348,
+            "ending_initial_deficit_volume_m3": 2039106.066832356,
+            "maximum_water_balance_error_mm": 8.881784197001252e-16
+          },
+          "cvhs_wet": {
+            "status": "complete",
+            "rain_volume_m3": 13455302.958487274,
+            "excess_volume_m3": 6784147.492555822,
+            "initial_loss_volume_m3": 0.0,
+            "constant_loss_volume_m3": 6671155.465931452,
+            "ending_initial_deficit_volume_m3": 0.0,
+            "maximum_water_balance_error_mm": 8.881784197001252e-16
+          }
+        },
+        "mrms_daily_spread": {
+          "cvhs_dry": {
+            "status": "complete",
+            "rain_volume_m3": 13455302.958487272,
+            "excess_volume_m3": 666841.0034321924,
+            "initial_loss_volume_m3": 12569875.298984975,
+            "constant_loss_volume_m3": 218586.65607010567,
+            "ending_initial_deficit_volume_m3": 2039106.0668323543,
+            "maximum_water_balance_error_mm": 1.1102230246251565e-16
+          },
+          "cvhs_wet": {
+            "status": "complete",
+            "rain_volume_m3": 13455302.958487272,
+            "excess_volume_m3": 4022097.897165409,
+            "initial_loss_volume_m3": 0.0,
+            "constant_loss_volume_m3": 9433205.061321864,
+            "ending_initial_deficit_volume_m3": 0.0,
+            "maximum_water_balance_error_mm": 5.551115123125783e-17
+          }
+        },
+        "stage_iv_daily_spread": {
+          "cvhs_dry": {
+            "status": "complete",
+            "rain_volume_m3": 12224531.8548181,
+            "excess_volume_m3": 754165.4261211096,
+            "initial_loss_volume_m3": 11166978.750783633,
+            "constant_loss_volume_m3": 303387.67791335797,
+            "ending_initial_deficit_volume_m3": 3442002.615033694,
+            "maximum_water_balance_error_mm": 1.1102230246251565e-16
+          },
+          "cvhs_wet": {
+            "status": "complete",
+            "rain_volume_m3": 12224531.8548181,
+            "excess_volume_m3": 3760970.2214510636,
+            "initial_loss_volume_m3": 0.0,
+            "constant_loss_volume_m3": 8463561.633367037,
+            "ending_initial_deficit_volume_m3": 0.0,
+            "maximum_water_balance_error_mm": 1.1102230246251565e-16
+          }
+        }
+      }
+    }
+  ],
+  "daily_basin_rainfall_mm": [
+    {
+      "end": 1794139200,
+      "mean_mm": 0.0,
+      "volume_m3": 0.0
+    },
+    {
+      "end": 1794225600,
+      "mean_mm": 0.0,
+      "volume_m3": 0.0
+    },
+    {
+      "end": 1794312000,
+      "mean_mm": 0.0,
+      "volume_m3": 0.0
+    },
+    {
+      "end": 1794398400,
+      "mean_mm": 0.0,
+      "volume_m3": 0.0
+    },
+    {
+      "end": 1794484800,
+      "mean_mm": 0.0,
+      "volume_m3": 0.0
+    },
+    {
+      "end": 1794571200,
+      "mean_mm": 0.0,
+      "volume_m3": 0.0
+    },
+    {
+      "end": 1794657600,
+      "mean_mm": 28.515656873984817,
+      "volume_m3": 23166211.868970115
+    },
+    {
+      "end": 1794744000,
+      "mean_mm": 0.0,
+      "volume_m3": 0.0
+    },
+    {
+      "end": 1794830400,
+      "mean_mm": 23.04783991967905,
+      "volume_m3": 18724139.691430498
+    },
+    {
+      "end": 1794916800,
+      "mean_mm": 2.827623628661984,
+      "volume_m3": 2297170.5809467398
+    },
+    {
+      "end": 1795003200,
+      "mean_mm": 0.0026588306990731675,
+      "volume_m3": 2160.0426590433844
+    },
+    {
+      "end": 1795089600,
+      "mean_mm": 41.95779844436608,
+      "volume_m3": 34086651.15494849
+    },
+    {
+      "end": 1795176000,
+      "mean_mm": 18.253578411843556,
+      "volume_m3": 14829266.136997635
+    },
+    {
+      "end": 1795262400,
+      "mean_mm": 2.6336041345265278,
+      "volume_m3": 2139548.5164186405
+    },
+    {
+      "end": 1795348800,
+      "mean_mm": 0.17278710084240428,
+      "volume_m3": 140372.79954760807
+    },
+    {
+      "end": 1795435200,
+      "mean_mm": 1.3791776474802182,
+      "volume_m3": 1120448.3813109417
+    },
+    {
+      "end": 1795521600,
+      "mean_mm": 0.0,
+      "volume_m3": 0.0
+    },
+    {
+      "end": 1795608000,
+      "mean_mm": 0.061044443452065736,
+      "volume_m3": 49592.703288700446
+    },
+    {
+      "end": 1795694400,
+      "mean_mm": 0.0,
+      "volume_m3": 0.0
+    },
+    {
+      "end": 1795780800,
+      "mean_mm": 0.0,
+      "volume_m3": 0.0
+    },
+    {
+      "end": 1795867200,
+      "mean_mm": 0.0,
+      "volume_m3": 0.0
+    },
+    {
+      "end": 1795953600,
+      "mean_mm": 0.0,
+      "volume_m3": 0.0
+    },
+    {
+      "end": 1796040000,
+      "mean_mm": 13.257732627569208,
+      "volume_m3": 10770624.864427581
+    },
+    {
+      "end": 1796126400,
+      "mean_mm": 1.7880670416776558,
+      "volume_m3": 1452631.4475756534
+    },
+    {
+      "end": 1796212800,
+      "mean_mm": 0.0015700858406461655,
+      "volume_m3": 1275.542814868929
+    },
+    {
+      "end": 1796299200,
+      "mean_mm": 0.0,
+      "volume_m3": 0.0
+    }
+  ],
+  "code_sha256": {
+    "fetch_stage.py": "2bb6848d89c9fbadba97f237fd11c58ad988293e3421a1e3ab9ee6bf9b8810f7",
+    "model.py": "5e5623a94621f89a00999e7cddc5691c8f0826e7025f3d6ead63e1ef9caa8a77",
+    "prepare.py": "f20851085cee7cecd974e8783c777e308a26ba9e65b09449c87535bcf74e8882",
+    "clocks.py": "5682577e32c7972f2493d8b0ffb192cd206bc14bf52d53ae73d4e50084fcb119",
+    "run.py": "0712a814360aa94bb34c3b46b25011a00a8f664d783e1352af94de5d39db000b",
+    "geometry.py": "945349ce953c8c5973d4299afc290a8ac4d88ce053188a6b95c3e417a1b9d94b"
+  },
+  "limitations": [
+    "Never replace missing rain by zero or renormalize spatially missing rain into full-basin volume",
+    "No target gauge values or budget residual enter forcing, loss coefficients, imperviousness, geometry or case selection",
+    "All time-boundary rainfall bounds are nonnegative allocation bounds from full daily amounts; uniform spreading is explicitly an assumption",
+    "No actual outlet hydrograph, routing skill, continuous groundwater storage or operational forecast claim",
+    "Do not add whole Wadsworth/Sutter rainfall to the measured BSL boundary; its independent downstream contributing area remains unresolved",
+    "Retain all declared cases including no improvement; no production change"
+  ]
+}

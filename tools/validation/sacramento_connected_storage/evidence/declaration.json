@@ -1,0 +1,266 @@
+{
+  "schema": 1,
+  "started_utc": "2026-12-05T03:17:37.503901+00:00",
+  "plan": {
+    "schema": 1,
+    "classification": "Post-result connected-storage capacity and stage-consistency diagnosis; prior residuals and point-stage totals are already known, not independent validation",
+    "hypothesis": "Mapped bypass footprint and independent temporal stage changes can constrain conditional storage capacity, but a single monitored stage must not be mistaken for a coherent connected water surface or observed wetted area.",
+    "windows": [
+      "pre_origin_72h",
+      "release_pulse",
+      "later_storm",
+      "november_full",
+      "november_transfer"
+    ],
+    "stations": [
+      "SB1",
+      "SB2",
+      "SB3"
+    ],
+    "footprint": {
+      "dataset": "DWR i12 Flood Bypasses 2014",
+      "item": "5d56a0c6d8414b29a4769c0c4fbe8536",
+      "feature_name": "Sutter Bypass",
+      "expected_features": 3,
+      "metadata_limit": "Historical representation polygons, not a current surveyed/legal boundary, connected wet extent or stage-area relation."
+    },
+    "projection": "EPSG:3310 for projected area/partition; independent WGS84 geodesic area as check; never use Web Mercator shape area as physical area",
+    "area_fractions": [
+      0.0,
+      0.01,
+      0.1,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "single_gauge_cases": "For every station with complete ORIGINAL budget-mask support, report deltaS=f*A*sum(delta stage) for all fixed fractions. These are explicitly conditional constant-area uniform-stage proxies, not actual closure or strict whole-bypass bounds. Missing support gates the result rather than selecting smaller support or zero filling. Report resulting upper residual only as a conditional scenario, preserving every gain/harm and all original mainstem width cases.",
+    "regional_case": "Partition the historical footprint by geographic nearest-stage-station Voronoi cells in EPSG3310, from archived CDEC coordinates, independently of residuals. Require area partition closure and all three stage series on the entire original mask. Compute all fixed uniform fractional-area cases only when that full-support gate passes. Unknown absolute datums, actual inundation and connection geometry remain unresolved even if temporal support passes.",
+    "coherence": "Compare paired temporal increments on their joint supported subset of the original mask, reporting exact retained hours and omitted intervals. Constant datum offsets cancel. Report cumulative difference, same-direction fraction and increment correlation; do not use this smaller subset for any apparent budget improvement or fit a clock shift. Large temporal differences challenge the uniform level-pool approximation but do not establish flow direction without a datum tie.",
+    "satellite_followup": "Root owns acquisition of independently observed wet extent for the fixed November17-Dec1 event and pre-event Nov1-16, clipped to this footprint. A later explicit amendment may test measured footprint fractions; clouds/nodata, disconnected fields and single-snapshot versus period-wide support must remain distinct. No synthetic image or bounding-box area substitutes for observed inundation.",
+    "accounting": "Use the original BSL-expanded upper control volume and unchanged mainstem zero/p10/median/p90 storage. Do not add BSL twice, infer a canal release from proposed transfers, inject a residual source, choose a fraction to minimize error, or treat root satellite pixels as automatically connected storage. Unmeasured canal/gate/datum terms remain unknown.",
+    "gates": {
+      "original_mask_required_for_budget": true,
+      "partition_area_relative_tolerance": 1e-09,
+      "prior_stage_delta_absolute_tolerance_m": 1e-10,
+      "negative_area_forbidden": true
+    },
+    "resources": {
+      "cpu_per_job": 1,
+      "memory_per_job_gib": 1.5,
+      "slice": "fdmr-research-hour.slice",
+      "memory_swap_max": 0,
+      "max_job_minutes": 10
+    },
+    "decision": "Keep scientifically sound spatial and stage constraints even if scenarios worsen scores. No production hydraulic coefficient, connected area, storage state or gauge datum is changed. Publish missing gates and all conditional results, not a selected best closure."
+  },
+  "freeze": {
+    "plan_sha256": "d0fd0e643f776ca51f7d7470784b2be2d0a38d30d7e9d0e976a0083304bc07b2",
+    "frozen_at_utc": "2026-12-05T03:08:57.561041+00:00",
+    "before": "new geometry-dependent capacity and stage-coherence calculations; prior point-stage totals and residuals already known"
+  },
+  "input_code_sha256": {
+    "/srv/fdmr-compute/research/whole-system-hour-20261204f/rivers/storage-v1/input/attribution-results.json": "1e9c66a1adfd2a7d6f8c22e9d27eb3c5f34a847be23dc24d90a2f3c1f1ac8855",
+    "/srv/fdmr-compute/research/whole-system-hour-20261204f/rivers/storage-v1/source/tools/validation/sacramento_storage_operations/results/20261204-full-results.json.gz": "71866c050176c1aa53bd69be33c42159d4cfa83fa14ea2c1e3c88888c0b07e2c",
+    "/srv/fdmr-compute/research/whole-system-hour-20261204f/rivers/storage-v1/source/tools/validation/river_budget_attribution/20261204-diagnostics.json": "6214478eaf63e324075d104ef057c321d7cea307d5ddf18a6fb7b5a0c60adf9d",
+    "/srv/fdmr-compute/research/whole-system-hour-20261204f/rivers/storage-v1/source/tools/validation/river_measurement_audit/source-audit.json": "a5f8598dd09f7c51e80345348412129e7edfd61f072af4540ca360f7b2f15d88",
+    "/srv/fdmr-compute/research/whole-system-hour-20261204f/rivers/storage-v1/source/tools/validation/river_measurement_audit/source-evidence.tar.gz": "180df8133c3303faa1f064114a89efcbc62394bfad51d067ea0fbec2ec21bd9d",
+    "/srv/fdmr-compute/research/river-salinity-20261204b/attribution-observations/manifest.json": "57578892d04bf55cddb8017e18d9ed53b9e433eace8ff3ee3f36688217860943",
+    "/srv/fdmr-compute/research/whole-system-hour-20261204f/rivers/storage-v1/input/geometry/metadata.json": "4314607d8a6539fa70419f09e45df58503bee9d1cdbeac55f510982c5a78f218",
+    "/srv/fdmr-compute/research/whole-system-hour-20261204f/rivers/storage-v1/input/geometry/item.json": "d33c85c235df39ab100eaaee0e04d5060d2bc39e502573824aaf0b9c707e4805",
+    "/srv/fdmr-compute/research/whole-system-hour-20261204f/rivers/storage-v1/input/geometry/catalog.html": "1da80de3e9a2b3e014e8a51fa5751b85054d41801754fa9b297d61804defa249",
+    "/srv/fdmr-compute/research/whole-system-hour-20261204f/rivers/storage-v1/input/geometry/manifest.json": "7577620019004806b90aba85466b6a2dc5c096b5a8d481fe561b33b9596ebd6b",
+    "/srv/fdmr-compute/research/whole-system-hour-20261204f/rivers/storage-v1/input/geometry/sutter_polygons.json": "167c55030219ef4a00acb853f8ae7137ebd8f70acc042c8102c6a5a3965f655d",
+    "/srv/fdmr-compute/research/river-salinity-20261204b/attribution-observations/6f3912baa56644558a65691328154f2004e573a3aaf5df2b272d3c3704017512.json": "f1f90350de0b4d5255bc421673bc59b42789b5be143e4caa13df13aad7a26652",
+    "/srv/fdmr-compute/research/river-salinity-20261204b/attribution-observations/40475d95e350fbdc5e08bf330322833f9800b42a9050f38b015e30ecc41e615c.json": "37c8cb6fadaaad272a2240cd77d70c42031af769f3e2a50104607c03c6b635fe",
+    "/srv/fdmr-compute/research/river-salinity-20261204b/attribution-observations/725a45c06c652a0c8203911f05e082105c28cd7d6a7653ba97c2549baeb09006.json": "c064b267c4e4674defe77eb659ef927ade0dfc1fa10e76a3c48f554a757a57f4",
+    "/srv/fdmr-compute/research/river-salinity-20261204b/attribution-observations/27cbc948ef4c3b65c1f09c85f128bdfaa6ba277a6e4ea924315f551e58aa8af8.json": "8a4c6f6e34e2fb9c7be198630b205736753e7c8a1f191ef1f3c83b1c76035a83",
+    "/srv/fdmr-compute/research/river-salinity-20261204b/attribution-observations/7f908d972689cb5b2186aec836b006fc9781bda8c0aa2812504a4bf34d6a15db.json": "ac52736eecc844e2c78f5c28b74908ac9a5013a2a99ce3ca5501952c88fb85e9",
+    "/srv/fdmr-compute/research/river-salinity-20261204b/attribution-observations/97c9c70f74dd7f5715a9c91c6055f6ce11e8e80cd7d319344d9bdbc312acb7fa.json": "dc362ad20b1c3a7deb85fbe0f603e7939e39ccdce1b552d5d3f8710006acc6f2",
+    "/srv/fdmr-compute/research/river-salinity-20261204b/attribution-observations/b021cec06ad9e06d9892091549b8fc114ff7b9ab24b755cc8ae051220d752527.json": "03e174084bfbe0cad4d7956d622993065bf2c3f7ee03b83135143ebc7620beb2",
+    "/srv/fdmr-compute/research/river-salinity-20261204b/attribution-observations/06884959efe1a3a7e40e7d0f5b033cef3e84e4f63cf72955f1e5c926f82a2c4c.json": "33917bf4c312f21730a27cdd8c6e8f6db8bcea3d4dbf8ee86c942386f8f0f613",
+    "/srv/fdmr-compute/research/river-salinity-20261204b/attribution-observations/4a72280d16fd0ffb6c0e4d8e562451d083dea1a81da276ed379996fee2a26ccb.json": "b3dc1117824a12683bbd7e16be451331e00bab9106b70810bce733e58eb14830",
+    "/srv/fdmr-compute/research/river-salinity-20261204b/attribution-observations/8e60cf4b78b505ca139b292b735264c886231f32c8c99c555553b8fd60c6babc.json": "183031979499176808e4f350b4b161db27fddd5d126c2d1addf58f509de5d1b0",
+    "/srv/fdmr-compute/research/river-salinity-20261204b/attribution-observations/4b07828f5e53cbeacdadfb9eb29294f0f0407ef4863eee9129902b3a29e7cbb6.json": "76148548c9518bab3f554c89a8c3fedae8e80bc90cf67b2c842e649cbf19fe9b",
+    "/srv/fdmr-compute/research/river-salinity-20261204b/attribution-observations/39f8b4be1ab786a026c62c01fa036f4499275d1539e1e5f822b0d5226d130bc5.json": "32d48bed5f7f17e88f895804f35a381a681df58634a0fb38442a29e5a5914775",
+    "/srv/fdmr-compute/research/river-salinity-20261204b/attribution-observations/d0b847cb5d28b026943c365a48cb10e30d88da32808986cc5153d6029250047d.json": "168e402ffa96e0b4fcbbc01ec332bfb22bf5568f0ebf8c45c3ae36aa549a93e8",
+    "/srv/fdmr-compute/research/river-salinity-20261204b/attribution-observations/2cd0ab574d66e540c842af2ac1d25eccade9dac2469df51a9f48151fe3ee72c0.json": "7ccc962b24a4c67f154a010d22cf067fe235cf765d629d12a5cc275a0d30f208",
+    "/srv/fdmr-compute/research/river-salinity-20261204b/attribution-observations/18e191b890dc1abba21f83376e7541fa5a89e2f735cf561abc8ad07d89ca0989.json": "977e3738cba90969f4b7497d0ab2463180684f248fc83b7bdf2fc675ab3cd3ef",
+    "/srv/fdmr-compute/research/river-salinity-20261204b/attribution-observations/a917ae81127d90ba66b34cce51708d043ab739a367b7cced3779a33590647f19.json": "329210e8e57472ffd87e9c206df970b753e17e02e9625def7a0d77a0764e1be0",
+    "/srv/fdmr-compute/research/whole-system-hour-20261204f/rivers/storage-v1/source/tools/validation/sacramento_connected_storage/model.py": "a07710413ec9063e94fe93d2bfaa1da4dc97acd71d2cb421d4c89bb715a8491f",
+    "/srv/fdmr-compute/research/whole-system-hour-20261204f/rivers/storage-v1/source/tools/validation/sacramento_connected_storage/run.py": "196e9aae3024fe9cded9c5b342f8ab11c7cde27ecd21ff97c4df9019bda82da3",
+    "/srv/fdmr-compute/research/whole-system-hour-20261204f/rivers/storage-v1/source/tools/validation/sacramento_connected_storage/fetch.py": "2055cfac9fdcdde842ede53036fbd54b8175b6a7f9f3a4f964dbb790adbbbbaf",
+    "/srv/fdmr-compute/research/whole-system-hour-20261204f/rivers/storage-v1/source/tools/validation/sacramento_connected_storage/geometry.py": "20068f1441a71bba38284a8d641afeaa232c50d59b3a7ab3b10fe7590b5f31fb",
+    "/srv/fdmr-compute/research/whole-system-hour-20261204f/rivers/storage-v1/source/tools/validation/sacramento_connected_storage/plan.json": "d0fd0e643f776ca51f7d7470784b2be2d0a38d30d7e9d0e976a0083304bc07b2",
+    "/srv/fdmr-compute/research/whole-system-hour-20261204f/rivers/storage-v1/source/tools/validation/sacramento_connected_storage/freeze.json": "d1307566c44deee5feef86b0a58843427973057242873c678e9d1ac28facb043",
+    "/srv/fdmr-compute/research/whole-system-hour-20261204f/rivers/storage-v1/source/tools/validation/river_budget_attribution/run.py": "21056bec5ef36132a8956dde89855da6e3e457749c32558dc711208dc74c1882",
+    "/srv/fdmr-compute/research/whole-system-hour-20261204f/rivers/storage-v1/source/tools/validation/river_operations/bypass.py": "4f8566f5a42cb348f6b5e139a0ebb82be2c5bb9ad2f168096a27626b5f700297",
+    "/srv/fdmr-compute/research/whole-system-hour-20261204f/rivers/storage-v1/source/tools/validation/river_storage/model.py": "63d41b3c99004329878a0dd47d6434c31c784db8cd90df63b037c6b5596b6820",
+    "/srv/fdmr-compute/research/whole-system-hour-20261204f/rivers/storage-v1/source/tools/validation/river_budget/ledger.py": "49d286c5a1448d7e5b02f66f020fff45609612a005b0ad4b3bb88f4646ddc21f",
+    "/srv/fdmr-compute/research/whole-system-hour-20261204f/rivers/storage-v1/source/python/fdmr_adapters/cdec.py": "728779a0d690d99be7dfba1903a107a76550b58b3fe1f90c433f1d09eab034c6"
+  },
+  "source_stage_manifest": [
+    {
+      "logical_name": "april:BSL:20",
+      "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=BSL&SensorNums=20&dur_code=E&Start=2026-04-01&End=2026-04-29",
+      "fetched_at_utc": "2026-12-04T23:53:21.582138+00:00",
+      "path": "6f3912baa56644558a65691328154f2004e573a3aaf5df2b272d3c3704017512.json",
+      "sha256": "f1f90350de0b4d5255bc421673bc59b42789b5be143e4caa13df13aad7a26652",
+      "bytes": 442506,
+      "rows": 2689,
+      "last_modified": null
+    },
+    {
+      "logical_name": "april:TIS:20",
+      "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=TIS&SensorNums=20&dur_code=E&Start=2026-04-01&End=2026-04-29",
+      "fetched_at_utc": "2026-12-04T23:53:21.965646+00:00",
+      "path": "40475d95e350fbdc5e08bf330322833f9800b42a9050f38b015e30ecc41e615c.json",
+      "sha256": "37c8cb6fadaaad272a2240cd77d70c42031af769f3e2a50104607c03c6b635fe",
+      "bytes": 431905,
+      "rows": 2594,
+      "last_modified": null
+    },
+    {
+      "logical_name": "april:BSL:1",
+      "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=BSL&SensorNums=1&dur_code=E&Start=2026-04-01&End=2026-04-29",
+      "fetched_at_utc": "2026-12-04T23:53:22.118658+00:00",
+      "path": "725a45c06c652a0c8203911f05e082105c28cd7d6a7653ba97c2549baeb09006.json",
+      "sha256": "c064b267c4e4674defe77eb659ef927ade0dfc1fa10e76a3c48f554a757a57f4",
+      "bytes": 455852,
+      "rows": 2689,
+      "last_modified": null
+    },
+    {
+      "logical_name": "april:TIS:1",
+      "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=TIS&SensorNums=1&dur_code=E&Start=2026-04-01&End=2026-04-29",
+      "fetched_at_utc": "2026-12-04T23:53:22.291163+00:00",
+      "path": "27cbc948ef4c3b65c1f09c85f128bdfaa6ba277a6e4ea924315f551e58aa8af8.json",
+      "sha256": "8a4c6f6e34e2fb9c7be198630b205736753e7c8a1f191ef1f3c83b1c76035a83",
+      "bytes": 439687,
+      "rows": 2594,
+      "last_modified": null
+    },
+    {
+      "logical_name": "april:LNB:1",
+      "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=LNB&SensorNums=1&dur_code=E&Start=2026-04-01&End=2026-04-29",
+      "fetched_at_utc": "2026-12-04T23:53:22.437199+00:00",
+      "path": "7f908d972689cb5b2186aec836b006fc9781bda8c0aa2812504a4bf34d6a15db.json",
+      "sha256": "ac52736eecc844e2c78f5c28b74908ac9a5013a2a99ce3ca5501952c88fb85e9",
+      "bytes": 455852,
+      "rows": 2689,
+      "last_modified": null
+    },
+    {
+      "logical_name": "april:SB1:1",
+      "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=SB1&SensorNums=1&dur_code=E&Start=2026-04-01&End=2026-04-29",
+      "fetched_at_utc": "2026-12-04T23:53:22.803740+00:00",
+      "path": "97c9c70f74dd7f5715a9c91c6055f6ce11e8e80cd7d319344d9bdbc312acb7fa.json",
+      "sha256": "dc362ad20b1c3a7deb85fbe0f603e7939e39ccdce1b552d5d3f8710006acc6f2",
+      "bytes": 455685,
+      "rows": 2688,
+      "last_modified": null
+    },
+    {
+      "logical_name": "april:SB2:1",
+      "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=SB2&SensorNums=1&dur_code=E&Start=2026-04-01&End=2026-04-29",
+      "fetched_at_utc": "2026-12-04T23:53:23.308199+00:00",
+      "path": "b021cec06ad9e06d9892091549b8fc114ff7b9ab24b755cc8ae051220d752527.json",
+      "sha256": "03e174084bfbe0cad4d7956d622993065bf2c3f7ee03b83135143ebc7620beb2",
+      "bytes": 455852,
+      "rows": 2689,
+      "last_modified": null
+    },
+    {
+      "logical_name": "april:SB3:1",
+      "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=SB3&SensorNums=1&dur_code=E&Start=2026-04-01&End=2026-04-29",
+      "fetched_at_utc": "2026-12-04T23:53:23.477985+00:00",
+      "path": "06884959efe1a3a7e40e7d0f5b033cef3e84e4f63cf72955f1e5c926f82a2c4c.json",
+      "sha256": "33917bf4c312f21730a27cdd8c6e8f6db8bcea3d4dbf8ee86c942386f8f0f613",
+      "bytes": 455681,
+      "rows": 2688,
+      "last_modified": null
+    },
+    {
+      "logical_name": "november:BSL:20",
+      "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=BSL&SensorNums=20&dur_code=E&Start=2026-11-13&End=2026-12-04",
+      "fetched_at_utc": "2026-12-04T23:53:23.748734+00:00",
+      "path": "4a72280d16fd0ffb6c0e4d8e562451d083dea1a81da276ed379996fee2a26ccb.json",
+      "sha256": "b3dc1117824a12683bbd7e16be451331e00bab9106b70810bce733e58eb14830",
+      "bytes": 336597,
+      "rows": 2017,
+      "last_modified": null
+    },
+    {
+      "logical_name": "november:TIS:20",
+      "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=TIS&SensorNums=20&dur_code=E&Start=2026-11-13&End=2026-12-04",
+      "fetched_at_utc": "2026-12-04T23:53:23.920971+00:00",
+      "path": "8e60cf4b78b505ca139b292b735264c886231f32c8c99c555553b8fd60c6babc.json",
+      "sha256": "183031979499176808e4f350b4b161db27fddd5d126c2d1addf58f509de5d1b0",
+      "bytes": 292415,
+      "rows": 1732,
+      "last_modified": null
+    },
+    {
+      "logical_name": "november:BSL:1",
+      "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=BSL&SensorNums=1&dur_code=E&Start=2026-11-13&End=2026-12-04",
+      "fetched_at_utc": "2026-12-04T23:53:24.035398+00:00",
+      "path": "4b07828f5e53cbeacdadfb9eb29294f0f0407ef4863eee9129902b3a29e7cbb6.json",
+      "sha256": "76148548c9518bab3f554c89a8c3fedae8e80bc90cf67b2c842e649cbf19fe9b",
+      "bytes": 346682,
+      "rows": 2017,
+      "last_modified": null
+    },
+    {
+      "logical_name": "november:TIS:1",
+      "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=TIS&SensorNums=1&dur_code=E&Start=2026-11-13&End=2026-12-04",
+      "fetched_at_utc": "2026-12-04T23:53:24.162874+00:00",
+      "path": "39f8b4be1ab786a026c62c01fa036f4499275d1539e1e5f822b0d5226d130bc5.json",
+      "sha256": "32d48bed5f7f17e88f895804f35a381a681df58634a0fb38442a29e5a5914775",
+      "bytes": 297611,
+      "rows": 1732,
+      "last_modified": null
+    },
+    {
+      "logical_name": "november:LNB:1",
+      "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=LNB&SensorNums=1&dur_code=E&Start=2026-11-13&End=2026-12-04",
+      "fetched_at_utc": "2026-12-04T23:53:24.301427+00:00",
+      "path": "d0b847cb5d28b026943c365a48cb10e30d88da32808986cc5153d6029250047d.json",
+      "sha256": "168e402ffa96e0b4fcbbc01ec332bfb22bf5568f0ebf8c45c3ae36aa549a93e8",
+      "bytes": 297611,
+      "rows": 1732,
+      "last_modified": null
+    },
+    {
+      "logical_name": "november:SB1:1",
+      "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=SB1&SensorNums=1&dur_code=E&Start=2026-11-13&End=2026-12-04",
+      "fetched_at_utc": "2026-12-04T23:53:24.415720+00:00",
+      "path": "2cd0ab574d66e540c842af2ac1d25eccade9dac2469df51a9f48151fe3ee72c0.json",
+      "sha256": "7ccc962b24a4c67f154a010d22cf067fe235cf765d629d12a5cc275a0d30f208",
+      "bytes": 346511,
+      "rows": 2016,
+      "last_modified": null
+    },
+    {
+      "logical_name": "november:SB2:1",
+      "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=SB2&SensorNums=1&dur_code=E&Start=2026-11-13&End=2026-12-04",
+      "fetched_at_utc": "2026-12-04T23:53:24.731387+00:00",
+      "path": "18e191b890dc1abba21f83376e7541fa5a89e2f735cf561abc8ad07d89ca0989.json",
+      "sha256": "977e3738cba90969f4b7497d0ab2463180684f248fc83b7bdf2fc675ab3cd3ef",
+      "bytes": 346682,
+      "rows": 2017,
+      "last_modified": null
+    },
+    {
+      "logical_name": "november:SB3:1",
+      "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=SB3&SensorNums=1&dur_code=E&Start=2026-11-13&End=2026-12-04",
+      "fetched_at_utc": "2026-12-04T23:53:24.941235+00:00",
+      "path": "a917ae81127d90ba66b34cce51708d043ab739a367b7cced3779a33590647f19.json",
+      "sha256": "329210e8e57472ffd87e9c206df970b753e17e02e9625def7a0d77a0764e1be0",
+      "bytes": 346682,
+      "rows": 2017,
+      "last_modified": null
+    }
+  ],
+  "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+  "numpy": "2.5.5",
+  "geometric_assumption": "Historical footprint only; actual wet area and datum ties unresolved"
+}

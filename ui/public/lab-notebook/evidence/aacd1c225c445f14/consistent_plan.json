@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "question": "Does a constituent-consistent historical warmup plus causal EC-coordinate initialization improve the fixed four-event comparisons?",
+  "classification": "All four historical windows have now been scored in earlier phases, including formerly reserved Oct18. Reused conditional comparisons, not untouched validation or as-issued forecast skill.",
+  "expected_qual_start": "2026-08-04T08:00:00Z",
+  "expected_qual_initial_ec": 0.0,
+  "frozen_conversion_sha256": "3ed4196c2d285c1cb4698321cc70a899ea13f8190e3fc20b4b6236e7c1d3c64e",
+  "conversion": "Reuse previous fixed kappa Eq.7, dilute-limit quadratic bridge, domain and same-function inverse without any source-chemistry retuning.",
+  "events": [
+    {
+      "name": "storm_nov17",
+      "origin": "2026-11-17T08:00:00Z",
+      "end": "2026-12-01T08:00:00Z",
+      "role": "reused fixed comparison; no score-based selection"
+    },
+    {
+      "name": "oct03",
+      "origin": "2026-10-03T08:00:00Z",
+      "end": "2026-10-17T08:00:00Z",
+      "role": "reused fixed comparison; no score-based selection"
+    },
+    {
+      "name": "nov02",
+      "origin": "2026-11-02T08:00:00Z",
+      "end": "2026-11-16T08:00:00Z",
+      "role": "reused fixed comparison; no score-based selection"
+    },
+    {
+      "name": "reserved_oct18",
+      "origin": "2026-10-18T08:00:00Z",
+      "end": "2026-11-01T08:00:00Z",
+      "role": "reused fixed comparison; no score-based selection"
+    }
+  ],
+  "held_out": [
+    "Old R at Bacon Island",
+    "Middle R at Middle River",
+    "San Joaquin R at Prisoners Point",
+    "Sacramento R at Port Chicago",
+    "Sacramento R at Collinsville",
+    "Sacramento R at Emmaton",
+    "San Joaquin R at Antioch",
+    "San Joaquin R at Jersey Point"
+  ],
+  "source_run": "20261202T0023Z",
+  "historical_warmup": "Independently start each case at the actual QUAL date, zero initial EC converted to kappa, on the archived HYDRO water. Carry kappa through that complete historical warmup. This is not our own hydraulics from August. Convert every prescribed incoming river/drain/coastal concentration separately before combining loads.",
+  "grid_transfer": "Reuse the existing conservative overlap transfer with kappa as its carried quantity. Preserve each common channel and pool inventory under reordered/remeshed cells and changed initial volumes. Added river and initially wet ground inventories are explicitly accounted additions; dry ground has zero inventory. Report transfer residual and preserve the original warm state.",
+  "own_warmup": "Seven days on exactly the previous expanded own-water trajectories, same geometry, dispersion, operations, sources and native binary. No pre-origin assimilation except the single declared origin analysis. Old EC own-window seed and origin states must reproduce prior hashes exactly.",
+  "new_branches": [
+    "consistent_free",
+    "consistent_once"
+  ],
+  "references": [
+    "ec_free",
+    "ec_once",
+    "kappa_free",
+    "kappa_once"
+  ],
+  "observation_operator": "H(kappa)=inverse_kappa(interpolate_kappa at the gauge); convert EACH modeled reading to EC before the matched pre-origin 25h arithmetic mean. Do not inverse-transform a mean kappa value or interpolate inverse-transformed cells for analysis. Verification stays in measured EC.",
+  "analysis": "The existing heuristic OI remains in EC coordinates: log of the ratio of matched mean excess EC above100uS/cm; covariance length10km, error ratio0.25, factor3 limit, min_share0.5. Keep observations, screening and error ratio in that existing coordinate system. Apply the spatial correction to inverse-converted cell/node/pool excess EC, then forward-map the updated state back into kappa. No direct ground increment. This is an EC-coordinate heuristic OI, not a derived optimal kappa-space likelihood; no transformed EC noise/base.",
+  "analysis_inventory": "Record actual after-minus-before kappa-volume, independently from EC-equivalent inventory change; add only the former to the carried-quantity analysis counter. Account separately for historical transport, grid transfer, own warmup, origin analysis and forecast. Missing/no-op analysis preserves exact state bytes.",
+  "contrasts": {
+    "warmup": "consistent_free versus previous late-conversion kappa_free isolates replacing EC warmup with full kappa warmup/transfer; same post-origin water and kappa transport.",
+    "analysis": "consistent_once versus consistent_free measures the effect of causal EC-coordinate initialization on the same fully warmed kappa background.",
+    "total": "Show both new branches against all four preserved references. Comparing the two initialized kappa branches includes warmup and background-dependent innovation changes; do not call that an isolated gain experiment."
+  },
+  "verification": "All eight fixed holdouts, all four cases regardless of score. Same quarter-hour timestamps and observed EC arrays as prior. Report matched daily absolute/relative MAE, per-station/per-lead and quarter-hour errors, given/held coverage, analysis increments and all harms. No parameter choice after new scores.",
+  "physical_gates": "Exact original water/origin-state/reference input hashes, unchanged frozen conversion, carried inventory residual/throughput <=1e-6, conservative transfer within its existing tolerance, finite conversion domain without clipping, same observed EC masks and no future analysis input. Save a failed case with full error evidence, stop interpreting that case, continue other predeclared cases without retuning.",
+  "limits": "Latest-revised gauge observations and known archived mixed measured/estimated/reference boundary forcing. Old geometry, one-dimensional depth-averaged transport, prescribed drainage and original EC-calibrated dispersion remain. Dry modeled ground cannot validate observed inundation or flood salt exchange.",
+  "resources": {
+    "CPU_percent": 100,
+    "memory_GiB": 8,
+    "parallel_research_jobs": 1,
+    "sequence": "after soil/drainage and Sacramento storage; weather slot untouched"
+  },
+  "production": "No native/package, production assimilation/forcing, branch, commit or deployment changes. Physical consistency and predictive skill are separate outcomes."
+}

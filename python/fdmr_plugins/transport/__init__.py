@@ -240,6 +240,10 @@ class Transport:
         self.vp = np.zeros(net.pools) if pool_volume is None else np.asarray(pool_volume, dtype=float).copy()
         self.cp = np.full(net.pools, float(conc))
         self.cn = np.full(net.nodes, float(conc))
+        # Integral of the actual mixed node concentration over the last step.
+        # Drivers multiply this by individual constant withdrawal flows to give
+        # each connected store exactly what the transport substeps removed.
+        self.node_concentration_time = np.zeros(net.nodes)
         self.substeps = 0  # the most substeps a step has needed
         self.out = 0.0  # mass that has left: through level boundaries and outflows to outside
         self.inn = 0.0  # mass that has come in
@@ -260,9 +264,27 @@ class Transport:
         f = self.net.first[c]
         return self.c[f: f + self.net.n[c]]
 
-    def at(self, c: int, x: float) -> float:
+    def at(self, c: int, x: float, *, operator: str = "legacy") -> float:
         """The concentration a distance x (m) along channel c: linear between
-        its cell centres, its end nodes' mix beyond the first and last."""
+        its cell centres, its end nodes' mix beyond the first and last.
+
+        The default ``legacy`` preserves the original interpolation exactly.
+        Explicit ``channel_cell`` returns the finite-volume cell containing x
+        (the adjacent cell at either endpoint); it is a cell mean, not a point
+        reconstruction or a moving QUAL parcel. ``junction`` returns the mixed
+        node value and requires an exact channel endpoint. These operators only
+        read state; they never change the transport or its inventory.
+        """
+        if operator != "legacy":
+            from .observation import channel_location
+
+            c, x = channel_location(self.net, c, x, operator)
+            if operator == "junction":
+                node = self.net.up[c] if x == 0 else self.net.down[c]
+                return float(self.cn[node])
+            n, length = int(self.net.n[c]), float(self.net.length[c])
+            cell = min(int(x * n / length), n - 1)
+            return float(self.c[self.net.first[c] + cell])
         net = self.net
         n, ln = net.n[c], net.length[c]
         xs = (np.arange(n) + 0.5) * ln / n
@@ -332,8 +354,14 @@ class Transport:
                 "scheme_share": np.where(total > 0, scheme / np.where(total > 0, total, 1.0), 0.0)}
 
     def step(self, w: Water) -> int:
-        """Carry the substance over one step; returns the substeps used."""
+        """Carry the substance over one step; returns the substeps used.
+
+        `node_concentration_time` records integral(C_node dt) using precisely
+        the node mixture consumed by outflows at each numerical substep. It is
+        a diagnostic of this step, not an additional water or substance store.
+        """
         net = self.net
+        self.node_concentration_time = np.zeros(net.nodes)
         nch = len(net.n)
         qu, qd = w.q_end[:, 0].astype(float), w.q_end[:, 1].astype(float)
         qf = qu[net.face_channel] + (qd - qu)[net.face_channel] * net.face_fraction  # interior faces
@@ -442,6 +470,7 @@ class Transport:
             # Node mixes, from this substep's faces.
             load = np.bincount(end_node, np.maximum(q_into_node, 0.0) * face_end, net.nodes) + ext
             self.cn = np.where(mixed, load / np.where(mixed, w_in_all, 1.0), self.cn)
+            self.node_concentration_time += h * self.cn
 
             # Interior faces: limited advection and exchange.
             pos = qf >= 0
@@ -481,7 +510,8 @@ class Transport:
             # Pools.
             if net.pools:
                 vp_a = np.maximum(vp0 + (vp1 - vp0) * (k / s), MIN_VOLUME)
-                dp = np.bincount(net.open_pool, o_pool * self.cn[net.open_node] - o_node * self.cp[net.open_pool], net.pools)
+                dp = np.bincount(net.open_pool, o_pool * self.cn[net.open_node] - o_node * self.cp[net.open_pool],
+                                 net.pools).astype(float, copy=False)
                 dp += np.where(p_in > 0, p_load, p_in * self.cp) - p_out * self.cp
                 self.inn += h * float(np.where(p_in > 0, p_load, 0.0).sum())
                 self.out += h * float((np.where(p_in < 0, -p_in * self.cp, 0.0) + p_out * self.cp).sum())

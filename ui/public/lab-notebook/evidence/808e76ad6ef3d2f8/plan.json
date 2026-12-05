@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "question": "Does using the exact signed channel-port transfers close the combined channel/soil constituent inventory, and what does it change at the eight fixed observed EC stations?",
+  "classification": "Reused historical conditional-transport comparisons on archived DSM2 HYDRO water; neither untouched validation, our own hydraulics, nor an as-issued forecast.",
+  "expected_start": "2026-08-04T08:00:00Z",
+  "expected_initial_ec": 0.0,
+  "end": "2026-12-01T08:00:00Z",
+  "baseline_commit": "ad62864b9125abad10e9b688838bfd8d6e2c539f",
+  "baseline_sha256": {
+    "python/fdmr_plugins/dsm2/qual_driver.py": "9aa8112f4bf2e37a806337521c79fb9991f6c2d9442de400117d3869ab550f67",
+    "python/fdmr_plugins/transport/land.py": "6d6be1a7eb8e7177215d0e2163d64f6dbb39db73620d61cb9dc6ea64bd71157e",
+    "python/fdmr_plugins/transport/__init__.py": "e903d34dfddf4d8927c26a9c136903e4f97e4e056a9b302a41be409384586438"
+  },
+  "land_sha256": {
+    "land_units.json": "780ba302f71478e404bddf9eb48f5301121ffa0939808ad71e72e7c9936cf150",
+    "land.toml": "01bb1a13872b815810ba0cc5532b3cf6513bc20730485595c402cec238152c6e"
+  },
+  "branches": ["baseline_soil", "legacy_soil", "integrated_soil", "prescribed"],
+  "events": [
+    {"name": "storm_nov17", "origin": "2026-11-17T08:00:00Z", "end": "2026-12-01T08:00:00Z"},
+    {"name": "oct03", "origin": "2026-10-03T08:00:00Z", "end": "2026-10-17T08:00:00Z"},
+    {"name": "nov02", "origin": "2026-11-02T08:00:00Z", "end": "2026-11-16T08:00:00Z"},
+    {"name": "reserved_oct18", "origin": "2026-10-18T08:00:00Z", "end": "2026-11-01T08:00:00Z"}
+  ],
+  "stations": ["Old R at Bacon Island", "Middle R at Middle River", "San Joaquin R at Prisoners Point", "Sacramento R at Port Chicago", "Sacramento R at Collinsville", "Sacramento R at Emmaton", "San Joaquin R at Antioch", "San Joaquin R at Jersey Point"],
+  "interventions": "All branches use identical old geometry, EC transport, dispersion, archived water and prescribed exterior sources. Start channel EC at actual QUAL initial value. Soil starts at first-step given drain EC with fixed water stores; no own source or assimilation. Current legacy must reproduce baseline station trajectories and final inventories exactly before any corrected scores are interpreted. Prescribed is a context reference, not an isolated flux-correction contrast.",
+  "units": "uS/cm * m3 is a conductance-volume proxy, not kg salt. No EC/kappa conversion, no dynamic soil-water closure claim.",
+  "verification": "Fixed four reused 14-day windows and all eight stations; historical reserved_oct18 has already been examined. Common finite nonnegative observation and all-candidate mask. Quarter-hour MAE/RMSE/bias, matched daily means with minimum48of96 samples, daily absolute and relative mean errors (relative only for positive observed mean), per-station/per-day and aggregated event results; save support masks and report every harm. These are window days, not issued forecast leads. No parameter tuning after scores.",
+  "gates": "Baseline/current-legacy trajectories and final channel/node/pool/land arrays exactly equal. Corrected network, land and combined segment residual / max(1, absolute gross throughput plus initial inventories) <=1e-6. No nonfinite state or materially negative inventory; no input/source/code hash changes; branch timestamps exactly equal. Legacy combined imbalance is measured, not a gate. Any gate failure preserves evidence and blocks skill interpretation.",
+  "limitations": "Latest-revised observations; archived mixed measured/estimated/reference boundary forcing; approval-status qualifier is incomplete measurement-quality metadata. Unspecified external concentrations retain existing zero rule and are audited. Fixed root-zone water and assumed initial soil EC are not observed soil chemistry or equilibrated storage. Old one-dimensional depth-averaged geometry. No flooded-ground or ocean re-entry validation.",
+  "resources": {"cpu": 1, "memory_GiB": 8, "parallel_jobs": 1, "initial_timeout_minutes": 60, "checkpoint_days": 7}
+}

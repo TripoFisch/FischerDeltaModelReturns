@@ -1,0 +1,1123 @@
+{
+  "schema": 1,
+  "classification": "Prespecified conditional causal routing comparison on already examined events; not issued forecast skill or an untouched holdout",
+  "decision": "Do not promote. Local lower-reach geometry/timing is promising, but the through-route remains worse on storm/November, common support is limited, and full timing is censored. Storage adds only small local RMSE gains and worsens two local MAE/bias results.",
+  "provenance": {
+    "compute_result_directory": "/srv/fdmr-compute/research/interface-river-20261204a/river-causal",
+    "plan_sha256": "2a61aa37ad8e141407feb50e88a1621b8431719f44b10cc47b93bb2a3a01c09d",
+    "results_sha256": "9d5704c13176dc636420526a82629fba880939f52d1b4bb5faa72b28a0ba490e",
+    "declaration_sha256": "b8aeb0d5cef2de8149e96b89b6baaf7195e53dde787b3516f16b7a2efc8c23bf",
+    "trajectory_sha256": "ae0ca9c9d8a5f7f77c10a96f1fbcf620a1d80189ba4c0395b7ebfa0c25f46f3d",
+    "compute_return_archive_sha256_reported_by_coordinator": "06eeb9d5ca602fcd40bba834c46a253bf4b33a5a2d9c763fb314383f36879cc2",
+    "all_declared_code_hashes_verified_locally": true,
+    "code_sha256": {
+      "tools/validation/river_causal/model.py": "921c905e51e6bda33c9313a1024c9d3cc1348c63a3f992ed38b595e977de5af1",
+      "tools/validation/river_causal/run.py": "fc7baea1ae5d2432d87b04a43cfb631f686084a1e6a84ce4fb9f75e5fb69d861",
+      "tools/validation/river_budget/run.py": "f212f2fa6f9cea5813d37256df2fb417f8199461e2a4fd205305e379c9b9d735",
+      "tools/validation/river_budget/transit.py": "5e67e20f610c996551f637b7e71bd1f054144c852c43a343a282ec1377f5832d",
+      "tools/validation/river_budget/ledger.py": "49d286c5a1448d7e5b02f66f020fff45609612a005b0ad4b3bb88f4646ddc21f",
+      "tools/validation/river_operations/run.py": "a48f3c78d600d046f9687a3d98f7672a8b156b621adcf5748ce1ee57a6962aa3",
+      "tools/validation/river_operations/bypass.py": "4f8566f5a42cb348f6b5e139a0ebb82be2c5bb9ad2f168096a27626b5f700297",
+      "python/fdmr_plugins/river_routing/causal.py": "0b0a71aca95e8f6eb5e7148498c331990d49bfbcda1fa812ac20fdf74b2ab45e",
+      "python/fdmr_plugins/river_routing/model.py": "7999544bdd7ae4710ee7f9f7f5d9bebb1e498e96f5d70399ea9f65bcf2e5465b",
+      "python/fdmr_plugins/river_routing/channel.py": "37f7c8212a71cdb2e1adb6742ee51c0c9d31ae9093e30cf51bc4792ba97d5cdb"
+    },
+    "april_source_sha256": {
+      "observations.sqlite": "ded2a928cace6ec6f509b9bcd736806555d858137e113bc04a1d5ac3af02d1e7",
+      "discharge.csv": "bd6e8de0e08a90f41aa8637f3081ddbe011cae33db8aebb9be4dfeb386e67577",
+      "cdec_observations.sqlite": "67b9c37c9cbb23d0b70db7a5fcb55e12d128efd0fff3719218bbfe5590aa597b",
+      "bear/observations.sqlite": "54bd03123b24d376ad23b6ce4daf144f8afecefe215c3a708801e5ef374a28af",
+      "bear/discharge.csv": "111037037802a50fc11baac92388127393442591c166cb5180b9d9809494a56d",
+      "freeport_net/observations.sqlite": "b039fda635ffd852cecbaaab07c76374c9d6d91a2528bab167cd1d0cfe55c749",
+      "freeport_net/discharge.csv": "6b1bc4aa4cd063a7e8f05bf0394b21087c25bfaa0e4501fa89350c7e0bc2513c",
+      "river_geometry.json": "a5ab6ed857ea34aa53e268bd576b9d422f6989e92502ac40fe39dcaf5471d1bf",
+      "input_gaps.json": "7bdc0f7bbd68bce6a206c598d353aa97d3b7929cb75797334e3604e459c847a0",
+      "tributary_measurements.json": "90d756c6b352b153ba79cc72ae54e32fc67361ecb780c6400a0713c69ae205b4"
+    },
+    "bypass_manifest_sha256": "c7904c1f75e6529c367d9375b6eaaadb0b2eb18216340b81ad80953ac414c892",
+    "execution_receipt": "ExecMainStatus=0\nMemoryPeak=142503936\nCPUUsageNSec=2368287000\nCPUQuotaPerSecUSec=1s\nMemoryMax=8589934592\nActiveState=active\nSubState=exited\n",
+    "validation": {
+      "focused_causal_tests_local": 12,
+      "coordinator_reported_compute_tests_causal_plus_land": 50
+    }
+  },
+  "all_matched_results": [
+    {
+      "period": "april",
+      "target": "verona",
+      "window": "release_pulse",
+      "start_utc": "2026-04-08T07:00:00Z",
+      "end_utc": "2026-04-18T07:00:00Z",
+      "available_target_samples": 871,
+      "common_samples": 518,
+      "common_covered_hours": 129.0,
+      "candidate_available_samples": {
+        "persistence": 871,
+        "existing_zero_transit_anchored": 869,
+        "existing_central_transit_anchored": 869,
+        "upstream_translation_absolute": 869,
+        "upstream_storage_absolute": 518
+      },
+      "common_time_sha256": "4d65bb27fa68b32823d6f8f4a0981ffc684a326ef981303b21b38a8884267655",
+      "metrics": {
+        "persistence": {
+          "pairs": 518,
+          "rmse_m3s": 221.9179176830683,
+          "mae_m3s": 153.16888753382554,
+          "bias_m3s": -110.15922220197687,
+          "nse": -0.32698017206567664,
+          "signed_volume_error_covered_m3": -50962784.50519492,
+          "observed_excess_volume_covered_m3": 60972971.18026538,
+          "predicted_excess_volume_covered_m3": 0.0,
+          "volume_covered_hours": 129.0,
+          "observed_peak_status": "gapped_window",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        },
+        "existing_zero_transit_anchored": {
+          "pairs": 518,
+          "rmse_m3s": 46.84159430203197,
+          "mae_m3s": 35.70653233243464,
+          "bias_m3s": 21.285983138884436,
+          "nse": 0.9408788282496062,
+          "signed_volume_error_covered_m3": 9886367.876521382,
+          "observed_excess_volume_covered_m3": 60972971.18026538,
+          "predicted_excess_volume_covered_m3": 65821680.19320282,
+          "volume_covered_hours": 129.0,
+          "observed_peak_status": "gapped_window",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        },
+        "existing_central_transit_anchored": {
+          "pairs": 518,
+          "rmse_m3s": 19.237048383229315,
+          "mae_m3s": 17.099112406195108,
+          "bias_m3s": 11.655944923229434,
+          "nse": 0.9900285900653519,
+          "signed_volume_error_covered_m3": 5434118.281342936,
+          "observed_excess_volume_covered_m3": 60972971.18026538,
+          "predicted_excess_volume_covered_m3": 60785015.1619696,
+          "volume_covered_hours": 129.0,
+          "observed_peak_status": "gapped_window",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        },
+        "upstream_translation_absolute": {
+          "pairs": 518,
+          "rmse_m3s": 32.63018634172046,
+          "mae_m3s": 29.37762123368089,
+          "bias_m3s": -29.37762123368089,
+          "nse": 0.9713107758156901,
+          "signed_volume_error_covered_m3": -13623055.872064868,
+          "observed_excess_volume_covered_m3": 60972971.18026538,
+          "predicted_excess_volume_covered_m3": 51888350.11773232,
+          "volume_covered_hours": 129.0,
+          "observed_peak_status": "gapped_window",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        },
+        "upstream_storage_absolute": {
+          "pairs": 518,
+          "rmse_m3s": 34.9765588247956,
+          "mae_m3s": 28.835930323794596,
+          "bias_m3s": -28.812376885999154,
+          "nse": 0.9670364592771421,
+          "signed_volume_error_covered_m3": -13347897.132757228,
+          "observed_excess_volume_covered_m3": 60972971.18026538,
+          "predicted_excess_volume_covered_m3": 50724738.96630226,
+          "volume_covered_hours": 129.0,
+          "observed_peak_status": "gapped_window",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        }
+      }
+    },
+    {
+      "period": "april",
+      "target": "verona",
+      "window": "later_storm",
+      "start_utc": "2026-04-20T07:00:00Z",
+      "end_utc": "2026-04-26T07:00:00Z",
+      "available_target_samples": 529,
+      "common_samples": 236,
+      "common_covered_hours": 58.5,
+      "candidate_available_samples": {
+        "persistence": 529,
+        "existing_zero_transit_anchored": 510,
+        "existing_central_transit_anchored": 510,
+        "upstream_translation_absolute": 510,
+        "upstream_storage_absolute": 255
+      },
+      "common_time_sha256": "998d4224fdcc64bfea123ed68d1fea018b70d66a263bc37a26ae730915a72aeb",
+      "metrics": {
+        "persistence": {
+          "pairs": 236,
+          "rmse_m3s": 236.19339058537867,
+          "mae_m3s": 230.77113430153227,
+          "bias_m3s": -230.77113430153227,
+          "nse": -21.032894338726834,
+          "signed_volume_error_covered_m3": -48534420.23161058,
+          "observed_excess_volume_covered_m3": 48534420.23161058,
+          "predicted_excess_volume_covered_m3": 0.0,
+          "volume_covered_hours": 58.5,
+          "observed_peak_status": "gapped_window",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        },
+        "existing_zero_transit_anchored": {
+          "pairs": 236,
+          "rmse_m3s": 25.5822203568286,
+          "mae_m3s": 15.932422833415647,
+          "bias_m3s": -8.10886030856976,
+          "nse": 0.7415285723645126,
+          "signed_volume_error_covered_m3": -1682482.2992091922,
+          "observed_excess_volume_covered_m3": 48534420.23161058,
+          "predicted_excess_volume_covered_m3": 46851937.932401374,
+          "volume_covered_hours": 58.5,
+          "observed_peak_status": "gapped_window",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        },
+        "existing_central_transit_anchored": {
+          "pairs": 236,
+          "rmse_m3s": 38.150768513524255,
+          "mae_m3s": 27.236675171258387,
+          "bias_m3s": -24.79073307655203,
+          "nse": 0.4251657290730564,
+          "signed_volume_error_covered_m3": -5188727.491444469,
+          "observed_excess_volume_covered_m3": 48534420.23161058,
+          "predicted_excess_volume_covered_m3": 43345692.740166105,
+          "volume_covered_hours": 58.5,
+          "observed_peak_status": "gapped_window",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        },
+        "upstream_translation_absolute": {
+          "pairs": 236,
+          "rmse_m3s": 72.71655982851621,
+          "mae_m3s": 66.17809266868815,
+          "bias_m3s": -66.17809266868815,
+          "nse": -1.0883472737134112,
+          "signed_volume_error_covered_m3": -13903215.080585014,
+          "observed_excess_volume_covered_m3": 48534420.23161058,
+          "predicted_excess_volume_covered_m3": 34631205.15102556,
+          "volume_covered_hours": 58.5,
+          "observed_peak_status": "gapped_window",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        },
+        "upstream_storage_absolute": {
+          "pairs": 236,
+          "rmse_m3s": 62.75238198691056,
+          "mae_m3s": 58.46006960479051,
+          "bias_m3s": -58.46006960479051,
+          "nse": -0.555236720970474,
+          "signed_volume_error_covered_m3": -12286996.192059008,
+          "observed_excess_volume_covered_m3": 48534420.23161058,
+          "predicted_excess_volume_covered_m3": 36247424.03955156,
+          "volume_covered_hours": 58.5,
+          "observed_peak_status": "gapped_window",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        }
+      }
+    },
+    {
+      "period": "april",
+      "target": "freeport",
+      "window": "release_pulse",
+      "start_utc": "2026-04-08T07:00:00Z",
+      "end_utc": "2026-04-18T07:00:00Z",
+      "available_target_samples": 960,
+      "common_samples": 374,
+      "common_covered_hours": 93.0,
+      "candidate_available_samples": {
+        "persistence": 960,
+        "existing_zero_transit_anchored": 958,
+        "existing_central_transit_anchored": 958,
+        "upstream_translation_absolute": 958,
+        "upstream_storage_absolute": 374
+      },
+      "common_time_sha256": "e70e0fe0c0076d9f2f73154c869ef0739baf647925c5476136a98e365dc557ab",
+      "metrics": {
+        "persistence": {
+          "pairs": 374,
+          "rmse_m3s": 157.52913483681638,
+          "mae_m3s": 107.39895967120428,
+          "bias_m3s": -12.75551535488342,
+          "nse": -0.006599804726479919,
+          "signed_volume_error_covered_m3": -3809394.579905277,
+          "observed_excess_volume_covered_m3": 19724480.00128368,
+          "predicted_excess_volume_covered_m3": 0.0,
+          "volume_covered_hours": 93.0,
+          "observed_peak_status": "gapped_window",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        },
+        "existing_zero_transit_anchored": {
+          "pairs": 374,
+          "rmse_m3s": 75.61534425363054,
+          "mae_m3s": 63.23835505661224,
+          "bias_m3s": 20.89527233702994,
+          "nse": 0.7680710650973733,
+          "signed_volume_error_covered_m3": 7072378.988365022,
+          "observed_excess_volume_covered_m3": 19724480.00128368,
+          "predicted_excess_volume_covered_m3": 14677872.107198883,
+          "volume_covered_hours": 93.0,
+          "observed_peak_status": "gapped_window",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        },
+        "existing_central_transit_anchored": {
+          "pairs": 374,
+          "rmse_m3s": 78.23847179965757,
+          "mae_m3s": 65.83964388297554,
+          "bias_m3s": 18.713529242397716,
+          "nse": 0.7517005348420962,
+          "signed_volume_error_covered_m3": 6341410.748329775,
+          "observed_excess_volume_covered_m3": 19724480.00128368,
+          "predicted_excess_volume_covered_m3": 14242384.04137744,
+          "volume_covered_hours": 93.0,
+          "observed_peak_status": "gapped_window",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        },
+        "upstream_translation_absolute": {
+          "pairs": 374,
+          "rmse_m3s": 76.13621640552259,
+          "mae_m3s": 63.58249167524474,
+          "bias_m3s": -25.34472410913435,
+          "nse": 0.7648648004158393,
+          "signed_volume_error_covered_m3": -8404261.090781333,
+          "observed_excess_volume_covered_m3": 19724480.00128368,
+          "predicted_excess_volume_covered_m3": 12132580.714934465,
+          "volume_covered_hours": 93.0,
+          "observed_peak_status": "gapped_window",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        },
+        "upstream_storage_absolute": {
+          "pairs": 374,
+          "rmse_m3s": 73.48970823415515,
+          "mae_m3s": 61.77564616821941,
+          "bias_m3s": -19.97752530319229,
+          "nse": 0.7809273748286243,
+          "signed_volume_error_covered_m3": -6595968.546353899,
+          "observed_excess_volume_covered_m3": 19724480.00128368,
+          "predicted_excess_volume_covered_m3": 12141261.270940261,
+          "volume_covered_hours": 93.0,
+          "observed_peak_status": "gapped_window",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        }
+      }
+    },
+    {
+      "period": "april",
+      "target": "freeport",
+      "window": "later_storm",
+      "start_utc": "2026-04-20T07:00:00Z",
+      "end_utc": "2026-04-26T07:00:00Z",
+      "available_target_samples": 576,
+      "common_samples": 302,
+      "common_covered_hours": 75.25,
+      "candidate_available_samples": {
+        "persistence": 576,
+        "existing_zero_transit_anchored": 557,
+        "existing_central_transit_anchored": 557,
+        "upstream_translation_absolute": 557,
+        "upstream_storage_absolute": 302
+      },
+      "common_time_sha256": "cdc5c57faa89b97a6ffaaf496aeb21a7cf34727bd60088cc0241c59f0ac3ec5f",
+      "metrics": {
+        "persistence": {
+          "pairs": 302,
+          "rmse_m3s": 395.43207850309585,
+          "mae_m3s": 388.0036985904954,
+          "bias_m3s": -388.0036985904954,
+          "nse": -25.868677312921832,
+          "signed_volume_error_covered_m3": -105082277.97437856,
+          "observed_excess_volume_covered_m3": 105082277.97437856,
+          "predicted_excess_volume_covered_m3": 0.0,
+          "volume_covered_hours": 75.25,
+          "observed_peak_status": "window_censored",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        },
+        "existing_zero_transit_anchored": {
+          "pairs": 302,
+          "rmse_m3s": 70.99846979256778,
+          "mae_m3s": 59.06717244405922,
+          "bias_m3s": -25.628496632790785,
+          "nse": 0.13383532118369412,
+          "signed_volume_error_covered_m3": -6940952.2046436705,
+          "observed_excess_volume_covered_m3": 105082277.97437856,
+          "predicted_excess_volume_covered_m3": 98141325.7697349,
+          "volume_covered_hours": 75.25,
+          "observed_peak_status": "window_censored",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        },
+        "existing_central_transit_anchored": {
+          "pairs": 302,
+          "rmse_m3s": 90.89671157731412,
+          "mae_m3s": 76.30201661577321,
+          "bias_m3s": -43.22713528478593,
+          "nse": -0.4197073674827705,
+          "signed_volume_error_covered_m3": -11708325.884792788,
+          "observed_excess_volume_covered_m3": 105082277.97437856,
+          "predicted_excess_volume_covered_m3": 93373952.08958578,
+          "volume_covered_hours": 75.25,
+          "observed_peak_status": "window_censored",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        },
+        "upstream_translation_absolute": {
+          "pairs": 302,
+          "rmse_m3s": 113.6363151920675,
+          "mae_m3s": 97.85634063635658,
+          "bias_m3s": -88.76935063940783,
+          "nse": -1.2188951348465142,
+          "signed_volume_error_covered_m3": -24044535.4946711,
+          "observed_excess_volume_covered_m3": 105082277.97437856,
+          "predicted_excess_volume_covered_m3": 81037742.47970748,
+          "volume_covered_hours": 75.25,
+          "observed_peak_status": "window_censored",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        },
+        "upstream_storage_absolute": {
+          "pairs": 302,
+          "rmse_m3s": 108.68927646411836,
+          "mae_m3s": 94.10140823116842,
+          "bias_m3s": -83.86099346437571,
+          "nse": -1.029905816101004,
+          "signed_volume_error_covered_m3": -22723368.98161157,
+          "observed_excess_volume_covered_m3": 105082277.97437856,
+          "predicted_excess_volume_covered_m3": 82358908.992767,
+          "volume_covered_hours": 75.25,
+          "observed_peak_status": "window_censored",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        }
+      }
+    },
+    {
+      "period": "april",
+      "target": "freeport_local",
+      "window": "release_pulse",
+      "start_utc": "2026-04-08T07:00:00Z",
+      "end_utc": "2026-04-18T07:00:00Z",
+      "available_target_samples": 960,
+      "common_samples": 871,
+      "common_covered_hours": 217.5,
+      "candidate_available_samples": {
+        "persistence": 960,
+        "existing_zero_transit_anchored": 954,
+        "existing_central_transit_anchored": 954,
+        "upstream_translation_absolute": 912,
+        "upstream_storage_absolute": 871
+      },
+      "common_time_sha256": "93af1761575499ca8db9554cae594d68744618b61a5284cb12bbabf77520f523",
+      "metrics": {
+        "persistence": {
+          "pairs": 871,
+          "rmse_m3s": 458.388431305202,
+          "mae_m3s": 371.6292028546962,
+          "bias_m3s": -328.78022211528975,
+          "nse": -1.0595246565072554,
+          "signed_volume_error_covered_m3": -257548905.1540627,
+          "observed_excess_volume_covered_m3": 274285303.012813,
+          "predicted_excess_volume_covered_m3": 0.0,
+          "volume_covered_hours": 217.5,
+          "observed_peak_status": "window_censored",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        },
+        "existing_zero_transit_anchored": {
+          "pairs": 871,
+          "rmse_m3s": 92.46449621398872,
+          "mae_m3s": 73.52552697259397,
+          "bias_m3s": -38.08133622887102,
+          "nse": 0.9161989009790575,
+          "signed_volume_error_covered_m3": -29896789.065615825,
+          "observed_excess_volume_covered_m3": 274285303.012813,
+          "predicted_excess_volume_covered_m3": 237124365.0649962,
+          "volume_covered_hours": 217.5,
+          "observed_peak_status": "window_censored",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        },
+        "existing_central_transit_anchored": {
+          "pairs": 871,
+          "rmse_m3s": 130.91238223261618,
+          "mae_m3s": 95.26605007219372,
+          "bias_m3s": -56.5993715036585,
+          "nse": 0.8320186178072975,
+          "signed_volume_error_covered_m3": -44413983.78885993,
+          "observed_excess_volume_covered_m3": 274285303.012813,
+          "predicted_excess_volume_covered_m3": 224082617.4875296,
+          "volume_covered_hours": 217.5,
+          "observed_peak_status": "window_censored",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        },
+        "upstream_translation_absolute": {
+          "pairs": 871,
+          "rmse_m3s": 86.63364184448285,
+          "mae_m3s": 67.14443229262257,
+          "bias_m3s": -39.52970272678869,
+          "nse": 0.9264347286194272,
+          "signed_volume_error_covered_m3": -31014934.275282767,
+          "observed_excess_volume_covered_m3": 274285303.012813,
+          "predicted_excess_volume_covered_m3": 238655640.148601,
+          "volume_covered_hours": 217.5,
+          "observed_peak_status": "window_censored",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        },
+        "upstream_storage_absolute": {
+          "pairs": 871,
+          "rmse_m3s": 85.23756266210235,
+          "mae_m3s": 67.38211407292899,
+          "bias_m3s": -39.86022057160102,
+          "nse": 0.9287865962264027,
+          "signed_volume_error_covered_m3": -31272565.508011058,
+          "observed_excess_volume_covered_m3": 274285303.012813,
+          "predicted_excess_volume_covered_m3": 237980384.93636408,
+          "volume_covered_hours": 217.5,
+          "observed_peak_status": "window_censored",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        }
+      }
+    },
+    {
+      "period": "april",
+      "target": "freeport_local",
+      "window": "later_storm",
+      "start_utc": "2026-04-20T07:00:00Z",
+      "end_utc": "2026-04-26T07:00:00Z",
+      "available_target_samples": 576,
+      "common_samples": 322,
+      "common_covered_hours": 80.25,
+      "candidate_available_samples": {
+        "persistence": 576,
+        "existing_zero_transit_anchored": 445,
+        "existing_central_transit_anchored": 445,
+        "upstream_translation_absolute": 487,
+        "upstream_storage_absolute": 322
+      },
+      "common_time_sha256": "1921e4d28c272c2f4a058c4804920fe48967bcf2cf482dd40e39444aa3b6dfb7",
+      "metrics": {
+        "persistence": {
+          "pairs": 322,
+          "rmse_m3s": 541.1460233149686,
+          "mae_m3s": 539.6671378545093,
+          "bias_m3s": -539.6671378545093,
+          "nse": -182.20772376194222,
+          "signed_volume_error_covered_m3": -155957244.85908002,
+          "observed_excess_volume_covered_m3": 155957244.85908002,
+          "predicted_excess_volume_covered_m3": 0.0,
+          "volume_covered_hours": 80.25,
+          "observed_peak_status": "window_censored",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        },
+        "existing_zero_transit_anchored": {
+          "pairs": 322,
+          "rmse_m3s": 65.65690035170798,
+          "mae_m3s": 54.483198978778354,
+          "bias_m3s": -34.444038557045225,
+          "nse": -1.6969667246268956,
+          "signed_volume_error_covered_m3": -9941314.710051287,
+          "observed_excess_volume_covered_m3": 155957244.85908002,
+          "predicted_excess_volume_covered_m3": 146015930.14902872,
+          "volume_covered_hours": 80.25,
+          "observed_peak_status": "window_censored",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        },
+        "existing_central_transit_anchored": {
+          "pairs": 322,
+          "rmse_m3s": 71.98541772430866,
+          "mae_m3s": 58.683187882054234,
+          "bias_m3s": -29.209112081040217,
+          "nse": -2.2419319506140503,
+          "signed_volume_error_covered_m3": -8417810.643968944,
+          "observed_excess_volume_covered_m3": 155957244.85908002,
+          "predicted_excess_volume_covered_m3": 147539434.21511108,
+          "volume_covered_hours": 80.25,
+          "observed_peak_status": "window_censored",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        },
+        "upstream_translation_absolute": {
+          "pairs": 322,
+          "rmse_m3s": 39.69967737910661,
+          "mae_m3s": 30.456280757761395,
+          "bias_m3s": -18.494789817584802,
+          "nse": 0.013973036359771762,
+          "signed_volume_error_covered_m3": -5306112.122646403,
+          "observed_excess_volume_covered_m3": 155957244.85908002,
+          "predicted_excess_volume_covered_m3": 150651132.73643363,
+          "volume_covered_hours": 80.25,
+          "observed_peak_status": "window_censored",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        },
+        "upstream_storage_absolute": {
+          "pairs": 322,
+          "rmse_m3s": 39.24870698670889,
+          "mae_m3s": 30.51815156841695,
+          "bias_m3s": -20.983313150900443,
+          "nse": 0.03624744142561487,
+          "signed_volume_error_covered_m3": -6037708.994434364,
+          "observed_excess_volume_covered_m3": 155957244.85908002,
+          "predicted_excess_volume_covered_m3": 149919535.86464566,
+          "volume_covered_hours": 80.25,
+          "observed_peak_status": "window_censored",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        }
+      }
+    },
+    {
+      "period": "november",
+      "target": "verona",
+      "window": "november_transfer",
+      "start_utc": "2026-11-20T08:00:00Z",
+      "end_utc": "2026-12-01T08:00:00Z",
+      "available_target_samples": 1056,
+      "common_samples": 605,
+      "common_covered_hours": 150.75,
+      "candidate_available_samples": {
+        "persistence": 1056,
+        "existing_zero_transit_anchored": 1051,
+        "existing_central_transit_anchored": 1051,
+        "upstream_translation_absolute": 1051,
+        "upstream_storage_absolute": 610
+      },
+      "common_time_sha256": "22592e08968a392ccaa8dd54ecf338d5cef8be1cbdbbd98bdcc2b5bf346d6443",
+      "metrics": {
+        "persistence": {
+          "pairs": 605,
+          "rmse_m3s": 73.99842130525154,
+          "mae_m3s": 54.705418966442586,
+          "bias_m3s": -37.17288998358347,
+          "nse": -0.33752885243857245,
+          "signed_volume_error_covered_m3": -20199690.666086253,
+          "observed_excess_volume_covered_m3": 24937689.77264974,
+          "predicted_excess_volume_covered_m3": 0.0,
+          "volume_covered_hours": 150.75,
+          "observed_peak_status": "gapped_window",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        },
+        "existing_zero_transit_anchored": {
+          "pairs": 605,
+          "rmse_m3s": 47.51702211302691,
+          "mae_m3s": 45.88235653376007,
+          "bias_m3s": -45.88235653376007,
+          "nse": 0.44848582214732335,
+          "signed_volume_error_covered_m3": -24899167.340883553,
+          "observed_excess_volume_covered_m3": 24937689.77264974,
+          "predicted_excess_volume_covered_m3": 10764022.325612722,
+          "volume_covered_hours": 150.75,
+          "observed_peak_status": "gapped_window",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        },
+        "existing_central_transit_anchored": {
+          "pairs": 605,
+          "rmse_m3s": 41.94700220666616,
+          "mae_m3s": 41.09659974758292,
+          "bias_m3s": -41.09659974758292,
+          "nse": 0.570206237973639,
+          "signed_volume_error_covered_m3": -22303365.461407237,
+          "observed_excess_volume_covered_m3": 24937689.77264974,
+          "predicted_excess_volume_covered_m3": 12393300.05209748,
+          "volume_covered_hours": 150.75,
+          "observed_peak_status": "gapped_window",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        },
+        "upstream_translation_absolute": {
+          "pairs": 605,
+          "rmse_m3s": 91.91016433827663,
+          "mae_m3s": 91.56992195936137,
+          "bias_m3s": -91.56992195936137,
+          "nse": -1.0634090708640347,
+          "signed_volume_error_covered_m3": -49695706.98383172,
+          "observed_excess_volume_covered_m3": 24937689.77264974,
+          "predicted_excess_volume_covered_m3": 4294568.5204971265,
+          "volume_covered_hours": 150.75,
+          "observed_peak_status": "gapped_window",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        },
+        "upstream_storage_absolute": {
+          "pairs": 605,
+          "rmse_m3s": 92.32680375088631,
+          "mae_m3s": 91.71212239136433,
+          "bias_m3s": -91.71212239136433,
+          "nse": -1.0821588164159932,
+          "signed_volume_error_covered_m3": -49768629.829160765,
+          "observed_excess_volume_covered_m3": 24937689.77264974,
+          "predicted_excess_volume_covered_m3": 3573264.6230828417,
+          "volume_covered_hours": 150.75,
+          "observed_peak_status": "gapped_window",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        }
+      }
+    },
+    {
+      "period": "november",
+      "target": "freeport",
+      "window": "november_transfer",
+      "start_utc": "2026-11-20T08:00:00Z",
+      "end_utc": "2026-12-01T08:00:00Z",
+      "available_target_samples": 1056,
+      "common_samples": 344,
+      "common_covered_hours": 85.5,
+      "candidate_available_samples": {
+        "persistence": 1056,
+        "existing_zero_transit_anchored": 1051,
+        "existing_central_transit_anchored": 1051,
+        "upstream_translation_absolute": 1051,
+        "upstream_storage_absolute": 349
+      },
+      "common_time_sha256": "d868ff7bd3d324651cf72f5e1ab14cb5f4569e563912de0946f0b7795e57f646",
+      "metrics": {
+        "persistence": {
+          "pairs": 344,
+          "rmse_m3s": 117.970141703083,
+          "mae_m3s": 91.1674869819907,
+          "bias_m3s": 46.86140857256929,
+          "nse": -0.18735590803054203,
+          "signed_volume_error_covered_m3": 14597422.908321595,
+          "observed_excess_volume_covered_m3": 6769450.1235242905,
+          "predicted_excess_volume_covered_m3": 0.0,
+          "volume_covered_hours": 85.5,
+          "observed_peak_status": "gapped_window",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        },
+        "existing_zero_transit_anchored": {
+          "pairs": 344,
+          "rmse_m3s": 108.33332116155246,
+          "mae_m3s": 89.29921347727428,
+          "bias_m3s": 13.77099489294799,
+          "nse": -0.0012921936715966087,
+          "signed_volume_error_covered_m3": 4426839.401422162,
+          "observed_excess_volume_covered_m3": 6769450.1235242905,
+          "predicted_excess_volume_covered_m3": 435393.9023862591,
+          "volume_covered_hours": 85.5,
+          "observed_peak_status": "gapped_window",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        },
+        "existing_central_transit_anchored": {
+          "pairs": 344,
+          "rmse_m3s": 109.06836529854424,
+          "mae_m3s": 89.28356715339437,
+          "bias_m3s": 17.26762712312211,
+          "nse": -0.014925871964199144,
+          "signed_volume_error_covered_m3": 5506369.933156532,
+          "observed_excess_volume_covered_m3": 6769450.1235242905,
+          "predicted_excess_volume_covered_m3": 694056.9115438377,
+          "volume_covered_hours": 85.5,
+          "observed_peak_status": "gapped_window",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        },
+        "upstream_translation_absolute": {
+          "pairs": 344,
+          "rmse_m3s": 123.79770300381536,
+          "mae_m3s": 108.23341470277684,
+          "bias_m3s": -61.51428783912122,
+          "nse": -0.30756078959427713,
+          "signed_volume_error_covered_m3": -18748041.25266497,
+          "observed_excess_volume_covered_m3": 6769450.1235242905,
+          "predicted_excess_volume_covered_m3": 0.0,
+          "volume_covered_hours": 85.5,
+          "observed_peak_status": "gapped_window",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        },
+        "upstream_storage_absolute": {
+          "pairs": 344,
+          "rmse_m3s": 122.25021634588005,
+          "mae_m3s": 106.9641642949669,
+          "bias_m3s": -58.42987523056025,
+          "nse": -0.2750757555999801,
+          "signed_volume_error_covered_m3": -17796718.61374311,
+          "observed_excess_volume_covered_m3": 6769450.1235242905,
+          "predicted_excess_volume_covered_m3": 0.0,
+          "volume_covered_hours": 85.5,
+          "observed_peak_status": "gapped_window",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        }
+      }
+    },
+    {
+      "period": "november",
+      "target": "freeport_local",
+      "window": "november_transfer",
+      "start_utc": "2026-11-20T08:00:00Z",
+      "end_utc": "2026-12-01T08:00:00Z",
+      "available_target_samples": 1056,
+      "common_samples": 1001,
+      "common_covered_hours": 250.0,
+      "candidate_available_samples": {
+        "persistence": 1056,
+        "existing_zero_transit_anchored": 1056,
+        "existing_central_transit_anchored": 1056,
+        "upstream_translation_absolute": 1056,
+        "upstream_storage_absolute": 1001
+      },
+      "common_time_sha256": "9b555b9d7d2be2e788548f58d06aa4fac2227780012369c2a2448520c05aeb2a",
+      "metrics": {
+        "persistence": {
+          "pairs": 1001,
+          "rmse_m3s": 132.55380319612044,
+          "mae_m3s": 108.46510307580516,
+          "bias_m3s": -5.253446503172678,
+          "nse": -0.001573210884045606,
+          "signed_volume_error_covered_m3": -4750703.194316555,
+          "observed_excess_volume_covered_m3": 51203512.212383665,
+          "predicted_excess_volume_covered_m3": 0.0,
+          "volume_covered_hours": 250.0,
+          "observed_peak_status": "window_censored",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        },
+        "existing_zero_transit_anchored": {
+          "pairs": 1001,
+          "rmse_m3s": 104.92868945593057,
+          "mae_m3s": 80.37723376892495,
+          "bias_m3s": 38.18665445635562,
+          "nse": 0.3723943981002469,
+          "signed_volume_error_covered_m3": 34379236.41240515,
+          "observed_excess_volume_covered_m3": 51203512.212383665,
+          "predicted_excess_volume_covered_m3": 51871834.21081773,
+          "volume_covered_hours": 250.0,
+          "observed_peak_status": "window_censored",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        },
+        "existing_central_transit_anchored": {
+          "pairs": 1001,
+          "rmse_m3s": 105.19337605541874,
+          "mae_m3s": 80.66902679576941,
+          "bias_m3s": 38.13131663478382,
+          "nse": 0.3692240866453548,
+          "signed_volume_error_covered_m3": 34328352.54881422,
+          "observed_excess_volume_covered_m3": 51203512.212383665,
+          "predicted_excess_volume_covered_m3": 51914486.20083926,
+          "volume_covered_hours": 250.0,
+          "observed_peak_status": "window_censored",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        },
+        "upstream_translation_absolute": {
+          "pairs": 1001,
+          "rmse_m3s": 94.48915356530478,
+          "mae_m3s": 74.83244665355187,
+          "bias_m3s": 14.128276676611625,
+          "nse": 0.49106510251439217,
+          "signed_volume_error_covered_m3": 12705011.784182535,
+          "observed_excess_volume_covered_m3": 51203512.212383665,
+          "predicted_excess_volume_covered_m3": 40813843.07111594,
+          "volume_covered_hours": 250.0,
+          "observed_peak_status": "window_censored",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        },
+        "upstream_storage_absolute": {
+          "pairs": 1001,
+          "rmse_m3s": 94.16727058622556,
+          "mae_m3s": 74.7900151203994,
+          "bias_m3s": 13.54665546102248,
+          "nse": 0.49452663111832895,
+          "signed_volume_error_covered_m3": 12177062.110788494,
+          "observed_excess_volume_covered_m3": 51203512.212383665,
+          "predicted_excess_volume_covered_m3": 40169242.92169024,
+          "volume_covered_hours": 250.0,
+          "observed_peak_status": "window_censored",
+          "peak_error_hours": null,
+          "recession_half_error_hours": null
+        }
+      }
+    }
+  ],
+  "simultaneous_budget_diagnostics": {
+    "april": {
+      "release_pulse": {
+        "covered_hours": 186.0,
+        "window_hours": 240.0,
+        "original_mean_residual_m3s": {
+          "wilkins_verona": 5.143435477104345,
+          "verona_freeport": 8.602383960650315,
+          "wilkins_freeport": 13.74581943775466
+        },
+        "changed_mean_residual_m3s": {
+          "wilkins_verona": 8.650499763690151,
+          "verona_freeport": 8.602383960650315,
+          "wilkins_freeport": 17.252883724340464
+        },
+        "internal_boundary_cancellation_error_m3": 0.0
+      },
+      "later_storm": {
+        "covered_hours": 123.0,
+        "window_hours": 144.0,
+        "original_mean_residual_m3s": {
+          "wilkins_verona": -59.64817114559057,
+          "verona_freeport": -20.290862329287798,
+          "wilkins_freeport": -79.93903347487837
+        },
+        "changed_mean_residual_m3s": {
+          "wilkins_verona": -56.12304029500091,
+          "verona_freeport": -20.290862329287798,
+          "wilkins_freeport": -76.41390262428871
+        },
+        "internal_boundary_cancellation_error_m3": -2.2351741790771484e-08
+      }
+    },
+    "november": {
+      "november_transfer": {
+        "covered_hours": 246.0,
+        "window_hours": 264.0,
+        "original_mean_residual_m3s": {
+          "wilkins_verona": -104.2960064835731,
+          "verona_freeport": 6.820791645564927,
+          "wilkins_freeport": -97.47521483800817
+        },
+        "changed_mean_residual_m3s": {
+          "wilkins_verona": -87.68998892620179,
+          "verona_freeport": 6.820791645564927,
+          "wilkins_freeport": -80.86919728063687
+        },
+        "internal_boundary_cancellation_error_m3": 0.0
+      }
+    }
+  },
+  "conservation_and_warmup": {
+    "april": {
+      "through": {
+        "upper_chain": {
+          "stage_k_s": [
+            60812.7568928734,
+            2447.955685430697
+          ],
+          "contiguous_blocks": 3,
+          "warmup_s": 316303.5628915205,
+          "finite_outlet_samples": 1342,
+          "stage_max_interval_conservation_error_m3": [
+            5.042238626629114e-09,
+            5.187530405237339e-10
+          ],
+          "stage_summed_conservation_error_m3": [
+            2.483837306499481e-06,
+            8.709612302482128e-07
+          ],
+          "max_exterior_interval_conservation_error_m3": 5.082256393507123e-09,
+          "internal_flux_rule": "The same exact integrated outflow enters the adjacent stage; no endpoint-quadrature substitution."
+        },
+        "full_chain": {
+          "stage_k_s": [
+            60812.7568928734,
+            2447.955685430697,
+            26104.586539870535,
+            13496.684057824099
+          ],
+          "contiguous_blocks": 3,
+          "warmup_s": 514309.91587999364,
+          "finite_outlet_samples": 868,
+          "stage_max_interval_conservation_error_m3": [
+            4.267349140718579e-09,
+            5.338733899407089e-10,
+            4.71482053399086e-09,
+            2.8076101443730295e-09
+          ],
+          "stage_summed_conservation_error_m3": [
+            2.0767911337316036e-06,
+            5.057663656771183e-07,
+            1.773238182067871e-06,
+            3.064516931772232e-06
+          ],
+          "max_exterior_interval_conservation_error_m3": 7.392372936010361e-09,
+          "internal_flux_rule": "The same exact integrated outflow enters the adjacent stage; no endpoint-quadrature substitution."
+        }
+      },
+      "local": {
+        "local_lower_chain": {
+          "stage_k_s": [
+            24716.30467457434,
+            12521.305388010762
+          ],
+          "contiguous_blocks": 2,
+          "warmup_s": 186188.0503129255,
+          "finite_outlet_samples": 1545,
+          "stage_max_interval_conservation_error_m3": [
+            4.474713932722807e-09,
+            2.864908310584724e-09
+          ],
+          "stage_summed_conservation_error_m3": [
+            -3.2223761081695557e-07,
+            4.1909515857696533e-07
+          ],
+          "max_exterior_interval_conservation_error_m3": 5.282345227897167e-09,
+          "internal_flux_rule": "The same exact integrated outflow enters the adjacent stage; no endpoint-quadrature substitution."
+        }
+      }
+    },
+    "november": {
+      "through": {
+        "upper_chain": {
+          "stage_k_s": [
+            61571.56856063013,
+            2548.926257634385
+          ],
+          "contiguous_blocks": 2,
+          "warmup_s": 320602.47409132257,
+          "finite_outlet_samples": 610,
+          "stage_max_interval_conservation_error_m3": [
+            3.87626641895622e-09,
+            2.2947688194108196e-10
+          ],
+          "stage_summed_conservation_error_m3": [
+            -8.57282429933548e-07,
+            -3.852182999253273e-07
+          ],
+          "max_exterior_interval_conservation_error_m3": 3.768946044147015e-09,
+          "internal_flux_rule": "The same exact integrated outflow enters the adjacent stage; no endpoint-quadrature substitution."
+        },
+        "full_chain": {
+          "stage_k_s": [
+            61571.56856063013,
+            2548.926257634385,
+            27457.41521826496,
+            14675.779279968254
+          ],
+          "contiguous_blocks": 2,
+          "warmup_s": 531268.4465824886,
+          "finite_outlet_samples": 349,
+          "stage_max_interval_conservation_error_m3": [
+            3.747118171304464e-09,
+            2.7046098693972453e-10,
+            2.1136656869202852e-09,
+            1.9954313756898046e-09
+          ],
+          "stage_summed_conservation_error_m3": [
+            -1.212581992149353e-06,
+            -1.2034433893859386e-07,
+            2.896413207054138e-07,
+            3.4924596548080444e-10
+          ],
+          "max_exterior_interval_conservation_error_m3": 5.092715582577512e-09,
+          "internal_flux_rule": "The same exact integrated outflow enters the adjacent stage; no endpoint-quadrature substitution."
+        }
+      },
+      "local": {
+        "local_lower_chain": {
+          "stage_k_s": [
+            25438.400175565697,
+            13199.020661581302
+          ],
+          "contiguous_blocks": 1,
+          "warmup_s": 193187.104185735,
+          "finite_outlet_samples": 1001,
+          "stage_max_interval_conservation_error_m3": [
+            2.3028405848890543e-09,
+            1.8962964531965554e-09
+          ],
+          "stage_summed_conservation_error_m3": [
+            -8.146744221448898e-07,
+            -1.157168298959732e-07
+          ],
+          "max_exterior_interval_conservation_error_m3": 3.155946615152061e-09,
+          "internal_flux_rule": "The same exact integrated outflow enters the adjacent stage; no endpoint-quadrature substitution."
+        }
+      }
+    }
+  },
+  "half_step_convergence": {
+    "april": {
+      "verona": {
+        "compared_original_grid_samples": 1101,
+        "max_absolute_change_m3s": 0.03907552618181853,
+        "rms_change_m3s": 0.007020379318254103,
+        "coarse_finite_samples_after_origin": 1101,
+        "fine_finite_original_grid_samples_after_origin": 1101
+      },
+      "freeport": {
+        "compared_original_grid_samples": 868,
+        "max_absolute_change_m3s": 0.060127783782377264,
+        "rms_change_m3s": 0.005526305632049734,
+        "coarse_finite_samples_after_origin": 868,
+        "fine_finite_original_grid_samples_after_origin": 869
+      },
+      "freeport_local": {
+        "compared_original_grid_samples": 1193,
+        "max_absolute_change_m3s": 0.11865998635812502,
+        "rms_change_m3s": 0.008847275841776378,
+        "coarse_finite_samples_after_origin": 1193,
+        "fine_finite_original_grid_samples_after_origin": 1193
+      }
+    },
+    "november": {
+      "verona": {
+        "compared_original_grid_samples": 610,
+        "max_absolute_change_m3s": 0.012372369373963465,
+        "rms_change_m3s": 0.0017627138144362116,
+        "coarse_finite_samples_after_origin": 610,
+        "fine_finite_original_grid_samples_after_origin": 611
+      },
+      "freeport": {
+        "compared_original_grid_samples": 349,
+        "max_absolute_change_m3s": 0.01613984769136323,
+        "rms_change_m3s": 0.001919338069817509,
+        "coarse_finite_samples_after_origin": 349,
+        "fine_finite_original_grid_samples_after_origin": 350
+      },
+      "freeport_local": {
+        "compared_original_grid_samples": 1001,
+        "max_absolute_change_m3s": 0.01781474483857437,
+        "rms_change_m3s": 0.0019009971399442213,
+        "coarse_finite_samples_after_origin": 1001,
+        "fine_finite_original_grid_samples_after_origin": 1001
+      }
+    }
+  },
+  "initialization": {
+    "april": {
+      "11390500": 196.52481469152002,
+      "11425500": 339.9693071568,
+      "11447650": 389.4156340704001,
+      "american": 42.90002258688,
+      "feather_below_yuba": 91.02607652812802,
+      "bear": 11.610064418534401
+    },
+    "november": {
+      "11390500": 189.78088237296,
+      "11425500": 317.76123028272,
+      "11447650": 372.40389519072,
+      "bear": 13.194863932799999,
+      "american": 35.91028430832,
+      "feather_below_yuba": 63.155711881871994
+    }
+  },
+  "limits": [
+    "All forcing after origin is observed future upstream/tributary flow, not an as-issued forecast.",
+    "Reused events are diagnostic; November transfer was previously inspected for water-budget behavior.",
+    "Local Freeport uses observed future Verona as its upstream boundary, so it does not establish whole-river skill.",
+    "Common supports differ between targets/modes. Never subtract their RMSEs to attribute error by reach.",
+    "All peak/recession timing is gapped or censored; no travel-time validation is established.",
+    "Geometry uses sparse pre-April gauge sections, historical Gridley proxy and post-event geographic lines; no modern bank-complete storage geometry.",
+    "Native source cadence is900s with maxgap1350s. The fine-grid causality claim is scoped to these hashed inputs, not arbitrary hourly sources.",
+    "Independent historical storage parameters may improve physical consistency without improving hydrograph errors; no parameter was selected from these scores."
+  ]
+}

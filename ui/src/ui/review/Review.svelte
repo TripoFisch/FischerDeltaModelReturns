@@ -158,9 +158,11 @@
 
 <div class="shell">
   <nav class="top">
+    <a href="/sturgeon/">{t("sturgeon_nav")}</a>
     <a class="home" href={page("")}>{t("title")}</a>
     <span class="here">{t("review_nav")}</span>
     <a href={page("editor/")}>{t("editor_nav")}</a>
+    <a href="/sturgeon/lab-notebook/">{t("notebook_nav")}</a>
     <span class="regions">
       {#each regions as [id, name]}
         <a href={regionLink(id)} class:on={id === region} title={name}>{name.split(",")[0]}</a>

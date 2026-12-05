@@ -135,8 +135,12 @@ def radar_cells(block, water_file: Path) -> list[dict]:
     """Each radar pass over the block's cells: per cell, the share of its seen
     pixels that were water (NaN where none was seen)."""
     from fdmr_geo import lonlat_from_utm
+    from fdmr_adapters.opera import CLASSIFICATION_VERSION
 
     d = np.load(water_file)
+    if "classification_version" not in d or int(d["classification_version"]) != CLASSIFICATION_VERSION:
+        d.close()
+        raise ValueError("Stale OPERA mosaic: refetch raw S1 WTR with fetch_water.py; legacy binary masks cannot recover inundated vegetation")
     rows, cols = d["water"].shape[1:]
     xs = float(d["x0"]) + (np.arange(cols) + 0.5) * float(d["dx"])
     ys = float(d["y0"]) - (np.arange(rows) + 0.5) * float(d["dx"])

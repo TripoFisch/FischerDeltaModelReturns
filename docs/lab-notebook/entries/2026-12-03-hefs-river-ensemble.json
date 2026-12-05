@@ -1,0 +1,48 @@
+{
+  "id": "2026-12-03-hefs-river-ensemble",
+  "title": "How far does the archived river ensemble really reach?",
+  "date": "2026-12-03",
+  "phase": "Forecast verification",
+  "status": "completed",
+  "summary": "The archived HEFS traces provide useful uncertainty experiments, but lower-river support ends before day 14 and river/weather member identities are not jointly established.",
+  "question": "Can archived HEFS members drive and verify a coherent fourteen-day Sacramento forecast?",
+  "method": [
+    "Replayed the November 19 12:00 UTC HEFS issue with 44 positional members, raw forecasts, free routing and a 24-hour initial-offset routing case.",
+    "Kept the same member roster and matched observations across comparisons. Truncated handoff support where required downstream boundaries were unavailable.",
+    "Audited native CSV identity against provider documentation; retained conflicting historical-year documentation instead of assigning invented years or matching member numbers to GEFS."
+  ],
+  "measured": [
+    "Native and routed support horizons, matched CRPS, interval coverage, threshold Brier scores and deterministic summaries. Separated source Last-Modified evidence from actual local receipt."
+  ],
+  "results": [
+    "Upper Sacramento gauges reached nominal hour 336, but the Lower Sacramento archive stopped at hour 264. After routing and support checks the coupled handoff reached hour 252.",
+    "At nominal day 14, raw upper HEFS beat persistence in CRPS at Bend Bridge and Colusa and lost at Wilkins Slough. Intervals were broad and the initial-offset routing barely changed scores."
+  ],
+  "physics": "Preserves coherent river-member ordering and makes missing support explicit. It does not establish joint river/weather consistency.",
+  "prediction": "Partial and mixed evidence only; the coupled fourteen-day river forecast is not validated.",
+  "decision": "Retain the ensemble experiment and provenance safeguards. Resolve lower-boundary duration and documented weather/river dependence before claiming a coupled fourteen-day outlook.",
+  "limitations": [
+    "No measured particle/spill arrival validation is implied by discharge ensemble scores.",
+    "Member positions do not prove historical-year identity or correspond to GEFS member numbers.",
+    "Archive retrieval after the event does not prove contemporary local availability."
+  ],
+  "reproduction": [
+    "Run tools/validation/hefs_sacramento/run.py with the retained selected-archives.json and observation snapshot; choose availability policy explicitly as documented."
+  ],
+  "evidence": [
+    {
+      "label": "Archive, identity and reproduction methods",
+      "path": "tools/validation/hefs_sacramento/README.md"
+    },
+    {
+      "label": "Original quality summary",
+      "path": "docs/quality/quality-program.md"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-04",
+      "note": "Retrospective notebook write-up from the existing report and retained evidence. The experiment date and any original frozen declarations are separate from this write-up; no new run is claimed."
+    }
+  ]
+}

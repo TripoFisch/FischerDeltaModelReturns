@@ -331,6 +331,8 @@ def test_water_on_the_coast_is_traced_back_across_the_join_into_the_bay(tmp_path
     assert len(bay) == 100 and not [s for s in r.states(1) if s[3] == -1]
     assert abs(np.mean([s[1] for s in bay]) - 1560.0) < 60.0
     assert r.mass_in_water() + sum(c[3] for c in r.came_from()) + r.lost_at_join() == pytest.approx(100.0)
+    assert r.unsupported_at_join() == 0.0
+    assert r.transport_complete()
 
 
 def test_water_in_the_bay_is_traced_back_out_to_the_sea(tmp_path):

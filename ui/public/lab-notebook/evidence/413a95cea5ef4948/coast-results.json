@@ -1,0 +1,2944 @@
+{
+  "created_utc": "2026-12-05T03:22:45.929952+00:00",
+  "scope": "Reused historical raw WCOFS remapped upper100m and2m surface vs archived corrected publication. HF radar may be assimilated into WCOFS; these pairs are not independent validation. Reconstructed seam uses latest frozen Bay donor, with parity explicitly checked against older coast publication. Inventories are proxies, not mass salt/heat. No density feedback.",
+  "windows": {
+    "storm_nov26": {
+      "knots": 49,
+      "reconstruction_max_velocity_difference_mps": 1.145917704115636e-05,
+      "reconstructed_current_matches_archive_at_1e_4mps": true,
+      "maximum_reconstructed_crossing_discharge_error_m3s": 0.0066520073742140085,
+      "maximum_added_current_mps": 0.650004469870144,
+      "quality_seam": {
+        "salinity": {
+          "step_before": [
+            5.1,
+            5.06,
+            5.08,
+            5.09,
+            5.07,
+            5.05,
+            4.11,
+            5.04,
+            5.06,
+            4.19,
+            5.05,
+            4.09,
+            5.04,
+            4.09,
+            4.14,
+            4.11,
+            5.03,
+            5.05,
+            4.2,
+            5.04,
+            4.26,
+            4.24,
+            4.35,
+            4.31,
+            4.28,
+            5.06,
+            5.06,
+            4.26,
+            5.05,
+            4.32,
+            4.32,
+            5.03,
+            5.01,
+            4.35,
+            4.93,
+            4.39,
+            5.0,
+            5.05,
+            4.96,
+            4.41,
+            4.95,
+            4.4,
+            4.77,
+            5.01,
+            4.43,
+            4.61,
+            4.9,
+            4.76,
+            4.85,
+            4.84,
+            4.46,
+            4.82,
+            4.59,
+            4.7,
+            4.51,
+            4.68,
+            4.53,
+            4.66,
+            4.75,
+            4.63,
+            4.58,
+            4.72,
+            4.66
+          ],
+          "step_after": [
+            0.01,
+            0.0,
+            0.0,
+            0.01,
+            0.01,
+            0.0,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.02,
+            0.0,
+            0.02,
+            0.01,
+            0.03,
+            0.01,
+            0.01,
+            0.02,
+            0.01,
+            0.03,
+            0.02,
+            0.04,
+            0.04,
+            0.01,
+            0.02,
+            0.01,
+            0.04,
+            0.0,
+            0.01,
+            0.01,
+            0.01,
+            0.02,
+            0.02,
+            0.01,
+            0.02,
+            0.01,
+            0.02,
+            0.01,
+            0.02,
+            0.01,
+            0.01,
+            0.01,
+            0.02,
+            0.0,
+            0.02,
+            0.01,
+            0.01,
+            0.01,
+            0.03,
+            0.0,
+            0.01,
+            0.0,
+            0.02,
+            0.01,
+            0.01,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.01,
+            0.01,
+            0.01
+          ]
+        },
+        "temperature": {
+          "step_before": [
+            0.32,
+            0.13,
+            0.21,
+            0.29,
+            0.16,
+            0.09,
+            0.73,
+            0.1,
+            0.14,
+            0.48,
+            0.14,
+            0.66,
+            0.08,
+            0.6,
+            0.59,
+            0.55,
+            0.11,
+            0.1,
+            0.44,
+            0.12,
+            0.45,
+            0.4,
+            0.35,
+            0.41,
+            0.37,
+            0.09,
+            0.11,
+            0.32,
+            0.09,
+            0.31,
+            0.23,
+            0.12,
+            0.21,
+            0.11,
+            0.42,
+            0.15,
+            0.28,
+            0.19,
+            0.32,
+            0.1,
+            0.36,
+            0.11,
+            0.59,
+            0.33,
+            0.19,
+            0.52,
+            0.45,
+            0.63,
+            0.56,
+            0.56,
+            0.29,
+            0.57,
+            0.47,
+            0.63,
+            0.35,
+            0.62,
+            0.4,
+            0.62,
+            0.71,
+            0.51,
+            0.45,
+            0.72,
+            0.59
+          ],
+          "step_after": [
+            0.08,
+            0.02,
+            0.02,
+            0.06,
+            0.02,
+            0.01,
+            0.08,
+            0.02,
+            0.02,
+            0.01,
+            0.03,
+            0.03,
+            0.03,
+            0.03,
+            0.01,
+            0.03,
+            0.02,
+            0.04,
+            0.02,
+            0.02,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.04,
+            0.02,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.05,
+            0.01,
+            0.02,
+            0.01,
+            0.04,
+            0.04,
+            0.04,
+            0.02,
+            0.02,
+            0.02,
+            0.03,
+            0.03,
+            0.01,
+            0.03,
+            0.03,
+            0.02,
+            0.03,
+            0.03,
+            0.02,
+            0.02,
+            0.01,
+            0.03,
+            0.01,
+            0.02,
+            0.01,
+            0.02,
+            0.04,
+            0.01,
+            0.01,
+            0.04,
+            0.02
+          ]
+        }
+      },
+      "inventories": [
+        {
+          "time": 1795651200,
+          "raw_remapped": {
+            "volume_m3": 1516604329702.5474,
+            "salinity_psu_m3": 51001958178350.09,
+            "temperature_c_m3": 24174962035137.355
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1516604329702.5474,
+            "salinity_psu_m3": 50952819000735.45,
+            "temperature_c_m3": 24174596193422.875
+          },
+          "archived_publication": {
+            "volume_m3": 1516604332906.706,
+            "salinity_psu_m3": 50952820850393.1,
+            "temperature_c_m3": 24174595703465.9
+          }
+        },
+        {
+          "time": 1795654800,
+          "raw_remapped": {
+            "volume_m3": 1513079985879.966,
+            "salinity_psu_m3": 50883468315060.36,
+            "temperature_c_m3": 24133920351826.94
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1513079985879.966,
+            "salinity_psu_m3": 50834836784072.55,
+            "temperature_c_m3": 24133671311452.19
+          },
+          "archived_publication": {
+            "volume_m3": 1513079991082.7222,
+            "salinity_psu_m3": 50834837869659.33,
+            "temperature_c_m3": 24133672101690.145
+          }
+        },
+        {
+          "time": 1795658400,
+          "raw_remapped": {
+            "volume_m3": 1512601606437.019,
+            "salinity_psu_m3": 50867417227448.38,
+            "temperature_c_m3": 24141792994533.016
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1512601606437.019,
+            "salinity_psu_m3": 50819087796970.7,
+            "temperature_c_m3": 24141638992788.82
+          },
+          "archived_publication": {
+            "volume_m3": 1512601603669.7112,
+            "salinity_psu_m3": 50819091852164.586,
+            "temperature_c_m3": 24141640917038.06
+          }
+        },
+        {
+          "time": 1795662000,
+          "raw_remapped": {
+            "volume_m3": 1514935922235.1858,
+            "salinity_psu_m3": 50945960006994.72,
+            "temperature_c_m3": 24194916521201.97
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1514935922235.1858,
+            "salinity_psu_m3": 50897745671677.82,
+            "temperature_c_m3": 24194842387199.617
+          },
+          "archived_publication": {
+            "volume_m3": 1514935915916.6772,
+            "salinity_psu_m3": 50897745969700.445,
+            "temperature_c_m3": 24194842138081.492
+          }
+        },
+        {
+          "time": 1795665600,
+          "raw_remapped": {
+            "volume_m3": 1519653251856.208,
+            "salinity_psu_m3": 51103697165404.17,
+            "temperature_c_m3": 24167063098666.082
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1519653251856.208,
+            "salinity_psu_m3": 51055432087556.06,
+            "temperature_c_m3": 24167549957782.086
+          },
+          "archived_publication": {
+            "volume_m3": 1519653245394.0513,
+            "salinity_psu_m3": 51055432670303.445,
+            "temperature_c_m3": 24167550373319.98
+          }
+        },
+        {
+          "time": 1795669200,
+          "raw_remapped": {
+            "volume_m3": 1525538265130.544,
+            "salinity_psu_m3": 51300697560102.56,
+            "temperature_c_m3": 24157229407515.383
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1525538265130.544,
+            "salinity_psu_m3": 51252309985905.55,
+            "temperature_c_m3": 24158286886721.094
+          },
+          "archived_publication": {
+            "volume_m3": 1525538269447.5176,
+            "salinity_psu_m3": 51252309323735.55,
+            "temperature_c_m3": 24158286395257.48
+          }
+        },
+        {
+          "time": 1795672800,
+          "raw_remapped": {
+            "volume_m3": 1531179219619.1362,
+            "salinity_psu_m3": 51489483787629.55,
+            "temperature_c_m3": 24142738837902.89
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1531179219619.1362,
+            "salinity_psu_m3": 51440997631831.234,
+            "temperature_c_m3": 24144379688051.414
+          },
+          "archived_publication": {
+            "volume_m3": 1531179220103.9482,
+            "salinity_psu_m3": 51440996840778.5,
+            "temperature_c_m3": 24144377126253.047
+          }
+        },
+        {
+          "time": 1795676400,
+          "raw_remapped": {
+            "volume_m3": 1535381472054.8506,
+            "salinity_psu_m3": 51631082535575.91,
+            "temperature_c_m3": 24185479644517.64
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1535381472054.8506,
+            "salinity_psu_m3": 51582602153587.78,
+            "temperature_c_m3": 24187049463454.04
+          },
+          "archived_publication": {
+            "volume_m3": 1535381473898.2734,
+            "salinity_psu_m3": 51582601645543.82,
+            "temperature_c_m3": 24187047700263.35
+          }
+        },
+        {
+          "time": 1795680000,
+          "raw_remapped": {
+            "volume_m3": 1537818775673.0266,
+            "salinity_psu_m3": 51713327828018.234,
+            "temperature_c_m3": 24200082939099.664
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1537818775673.0266,
+            "salinity_psu_m3": 51664969469487.8,
+            "temperature_c_m3": 24201574977629.25
+          },
+          "archived_publication": {
+            "volume_m3": 1537818768608.116,
+            "salinity_psu_m3": 51664968006706.83,
+            "temperature_c_m3": 24201573723094.758
+          }
+        },
+        {
+          "time": 1795683600,
+          "raw_remapped": {
+            "volume_m3": 1538381982884.3274,
+            "salinity_psu_m3": 51732547139651.06,
+            "temperature_c_m3": 24184899850528.766
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1538381982884.3274,
+            "salinity_psu_m3": 51684433390849.3,
+            "temperature_c_m3": 24186314996936.11
+          },
+          "archived_publication": {
+            "volume_m3": 1538381981601.3892,
+            "salinity_psu_m3": 51684434376890.45,
+            "temperature_c_m3": 24186315052557.855
+          }
+        },
+        {
+          "time": 1795687200,
+          "raw_remapped": {
+            "volume_m3": 1537185072064.9648,
+            "salinity_psu_m3": 51693009903679.18,
+            "temperature_c_m3": 24148551149943.836
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1537185072064.9648,
+            "salinity_psu_m3": 51645252771612.16,
+            "temperature_c_m3": 24149927532540.707
+          },
+          "archived_publication": {
+            "volume_m3": 1537185066145.2368,
+            "salinity_psu_m3": 51645251245866.66,
+            "temperature_c_m3": 24149929160423.89
+          }
+        },
+        {
+          "time": 1795690800,
+          "raw_remapped": {
+            "volume_m3": 1535234525528.3542,
+            "salinity_psu_m3": 51628125240660.14,
+            "temperature_c_m3": 24100303383823.227
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1535234525528.3542,
+            "salinity_psu_m3": 51580763894862.59,
+            "temperature_c_m3": 24101675702956.004
+          },
+          "archived_publication": {
+            "volume_m3": 1535234532372.0537,
+            "salinity_psu_m3": 51580763319367.49,
+            "temperature_c_m3": 24101677739122.977
+          }
+        },
+        {
+          "time": 1795694400,
+          "raw_remapped": {
+            "volume_m3": 1533759951570.5623,
+            "salinity_psu_m3": 51579246353239.15,
+            "temperature_c_m3": 24059636229351.508
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1533759951570.5623,
+            "salinity_psu_m3": 51532263063220.53,
+            "temperature_c_m3": 24061049722886.23
+          },
+          "archived_publication": {
+            "volume_m3": 1533759958397.8286,
+            "salinity_psu_m3": 51532263739274.836,
+            "temperature_c_m3": 24061048769592.566
+          }
+        },
+        {
+          "time": 1795698000,
+          "raw_remapped": {
+            "volume_m3": 1533770287509.0664,
+            "salinity_psu_m3": 51579851718432.305,
+            "temperature_c_m3": 24056874976625.1
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1533770287509.0664,
+            "salinity_psu_m3": 51533171173070.03,
+            "temperature_c_m3": 24058493962767.875
+          },
+          "archived_publication": {
+            "volume_m3": 1533770290950.6416,
+            "salinity_psu_m3": 51533172726461.95,
+            "temperature_c_m3": 24058494433619.023
+          }
+        },
+        {
+          "time": 1795701600,
+          "raw_remapped": {
+            "volume_m3": 1535391786715.4922,
+            "salinity_psu_m3": 51634644221813.68,
+            "temperature_c_m3": 24079592513350.28
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1535391786715.4922,
+            "salinity_psu_m3": 51588178613610.09,
+            "temperature_c_m3": 24081438962692.742
+          },
+          "archived_publication": {
+            "volume_m3": 1535391785764.7344,
+            "salinity_psu_m3": 51588179863721.555,
+            "temperature_c_m3": 24081440474023.656
+          }
+        },
+        {
+          "time": 1795705200,
+          "raw_remapped": {
+            "volume_m3": 1538530031507.27,
+            "salinity_psu_m3": 51740449150703.125,
+            "temperature_c_m3": 24126290983691.918
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1538530031507.27,
+            "salinity_psu_m3": 51694113584499.6,
+            "temperature_c_m3": 24128393576438.52
+          },
+          "archived_publication": {
+            "volume_m3": 1538530037897.1484,
+            "salinity_psu_m3": 51694113156232.99,
+            "temperature_c_m3": 24128393225819.203
+          }
+        },
+        {
+          "time": 1795708800,
+          "raw_remapped": {
+            "volume_m3": 1542876275415.875,
+            "salinity_psu_m3": 51886233973588.32,
+            "temperature_c_m3": 24194309160755.164
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1542876275415.875,
+            "salinity_psu_m3": 51839961999381.59,
+            "temperature_c_m3": 24196855285367.504
+          },
+          "archived_publication": {
+            "volume_m3": 1542876278867.6448,
+            "salinity_psu_m3": 51839962375488.22,
+            "temperature_c_m3": 24196858068970.17
+          }
+        },
+        {
+          "time": 1795712400,
+          "raw_remapped": {
+            "volume_m3": 1547264456405.8096,
+            "salinity_psu_m3": 52033428585812.555,
+            "temperature_c_m3": 24263008958708.57
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1547264456405.8096,
+            "salinity_psu_m3": 51987217984757.78,
+            "temperature_c_m3": 24266005429454.58
+          },
+          "archived_publication": {
+            "volume_m3": 1547264460150.1802,
+            "salinity_psu_m3": 51987217824855.59,
+            "temperature_c_m3": 24266007024168.996
+          }
+        },
+        {
+          "time": 1795716000,
+          "raw_remapped": {
+            "volume_m3": 1550314183569.0024,
+            "salinity_psu_m3": 52135608624148.83,
+            "temperature_c_m3": 24310579352834.812
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1550314183569.0024,
+            "salinity_psu_m3": 52089534272076.71,
+            "temperature_c_m3": 24314003963554.17
+          },
+          "archived_publication": {
+            "volume_m3": 1550314178521.0352,
+            "salinity_psu_m3": 52089534959975.76,
+            "temperature_c_m3": 24314005255447.734
+          }
+        },
+        {
+          "time": 1795719600,
+          "raw_remapped": {
+            "volume_m3": 1550878330153.192,
+            "salinity_psu_m3": 52154145683158.375,
+            "temperature_c_m3": 24329979194737.09
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1550878330153.192,
+            "salinity_psu_m3": 52108349897804.5,
+            "temperature_c_m3": 24333738195908.836
+          },
+          "archived_publication": {
+            "volume_m3": 1550878335199.6904,
+            "salinity_psu_m3": 52108351167441.85,
+            "temperature_c_m3": 24333739319831.926
+          }
+        },
+        {
+          "time": 1795723200,
+          "raw_remapped": {
+            "volume_m3": 1548742825897.2964,
+            "salinity_psu_m3": 52081891535978.45,
+            "temperature_c_m3": 24306695954057.254
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1548742825897.2964,
+            "salinity_psu_m3": 52036525539112.88,
+            "temperature_c_m3": 24310761395587.45
+          },
+          "archived_publication": {
+            "volume_m3": 1548742839478.1306,
+            "salinity_psu_m3": 52036525360971.24,
+            "temperature_c_m3": 24310760383684.625
+          }
+        },
+        {
+          "time": 1795726800,
+          "raw_remapped": {
+            "volume_m3": 1543926864739.275,
+            "salinity_psu_m3": 51919492490236.31,
+            "temperature_c_m3": 24240966772852.06
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1543926864739.275,
+            "salinity_psu_m3": 51874559928617.64,
+            "temperature_c_m3": 24245304234840.47
+          },
+          "archived_publication": {
+            "volume_m3": 1543926867456.6245,
+            "salinity_psu_m3": 51874558403908.48,
+            "temperature_c_m3": 24245302801442.78
+          }
+        },
+        {
+          "time": 1795730400,
+          "raw_remapped": {
+            "volume_m3": 1536714382552.2478,
+            "salinity_psu_m3": 51677073382945.94,
+            "temperature_c_m3": 24148862750105.46
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1536714382552.2478,
+            "salinity_psu_m3": 51632708549110.875,
+            "temperature_c_m3": 24153219619677.5
+          },
+          "archived_publication": {
+            "volume_m3": 1536714382791.147,
+            "salinity_psu_m3": 51632708098214.22,
+            "temperature_c_m3": 24153216689429.332
+          }
+        },
+        {
+          "time": 1795734000,
+          "raw_remapped": {
+            "volume_m3": 1528448283087.656,
+            "salinity_psu_m3": 51399218591504.07,
+            "temperature_c_m3": 24039837913750.344
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1528448283087.656,
+            "salinity_psu_m3": 51355471728327.36,
+            "temperature_c_m3": 24044168430100.617
+          },
+          "archived_publication": {
+            "volume_m3": 1528448288499.954,
+            "salinity_psu_m3": 51355471148030.19,
+            "temperature_c_m3": 24044168084099.266
+          }
+        },
+        {
+          "time": 1795737600,
+          "raw_remapped": {
+            "volume_m3": 1520736212036.411,
+            "salinity_psu_m3": 51139994440969.62,
+            "temperature_c_m3": 23939364453444.89
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1520736212036.411,
+            "salinity_psu_m3": 51096824275598.875,
+            "temperature_c_m3": 23943626299982.625
+          },
+          "archived_publication": {
+            "volume_m3": 1520736219752.97,
+            "salinity_psu_m3": 51096825398827.09,
+            "temperature_c_m3": 23943627247072.29
+          }
+        },
+        {
+          "time": 1795741200,
+          "raw_remapped": {
+            "volume_m3": 1514992133300.6243,
+            "salinity_psu_m3": 50947481099567.36,
+            "temperature_c_m3": 23844889376522.695
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1514992133300.6243,
+            "salinity_psu_m3": 50904763890652.2,
+            "temperature_c_m3": 23849048121632.984
+          },
+          "archived_publication": {
+            "volume_m3": 1514992133956.805,
+            "salinity_psu_m3": 50904764562120.83,
+            "temperature_c_m3": 23849047401464.984
+          }
+        },
+        {
+          "time": 1795744800,
+          "raw_remapped": {
+            "volume_m3": 1511855283403.024,
+            "salinity_psu_m3": 50842648221141.914,
+            "temperature_c_m3": 23791793611737.07
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1511855283403.024,
+            "salinity_psu_m3": 50800226885994.23,
+            "temperature_c_m3": 23795835575425.707
+          },
+          "archived_publication": {
+            "volume_m3": 1511855290227.6948,
+            "salinity_psu_m3": 50800226866313.76,
+            "temperature_c_m3": 23795835680235.242
+          }
+        },
+        {
+          "time": 1795748400,
+          "raw_remapped": {
+            "volume_m3": 1511771217093.9111,
+            "salinity_psu_m3": 50840483843496.59,
+            "temperature_c_m3": 23787123438428.67
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1511771217093.9111,
+            "salinity_psu_m3": 50798176790815.31,
+            "temperature_c_m3": 23791041767335.04
+          },
+          "archived_publication": {
+            "volume_m3": 1511771211368.9414,
+            "salinity_psu_m3": 50798176871281.4,
+            "temperature_c_m3": 23791043281071.055
+          }
+        },
+        {
+          "time": 1795752000,
+          "raw_remapped": {
+            "volume_m3": 1514880763773.7827,
+            "salinity_psu_m3": 50943198919799.93,
+            "temperature_c_m3": 23767256396097.414
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1514880763773.7827,
+            "salinity_psu_m3": 50900806303558.57,
+            "temperature_c_m3": 23770575412593.53
+          },
+          "archived_publication": {
+            "volume_m3": 1514880764578.3184,
+            "salinity_psu_m3": 50900807239109.336,
+            "temperature_c_m3": 23770574903718.547
+          }
+        },
+        {
+          "time": 1795755600,
+          "raw_remapped": {
+            "volume_m3": 1520105851419.6326,
+            "salinity_psu_m3": 51117052804865.89,
+            "temperature_c_m3": 23780507761094.76
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1520105851419.6326,
+            "salinity_psu_m3": 51074452111984.06,
+            "temperature_c_m3": 23783245848759.14
+          },
+          "archived_publication": {
+            "volume_m3": 1520105854010.268,
+            "salinity_psu_m3": 51074451337843.63,
+            "temperature_c_m3": 23783246170610.47
+          }
+        },
+        {
+          "time": 1795759200,
+          "raw_remapped": {
+            "volume_m3": 1526063682709.107,
+            "salinity_psu_m3": 51315537500430.23,
+            "temperature_c_m3": 23804845478252.49
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1526063682709.107,
+            "salinity_psu_m3": 51272689272223.58,
+            "temperature_c_m3": 23807014782138.406
+          },
+          "archived_publication": {
+            "volume_m3": 1526063677657.2852,
+            "salinity_psu_m3": 51272687387779.375,
+            "temperature_c_m3": 23807017293842.086
+          }
+        },
+        {
+          "time": 1795762800,
+          "raw_remapped": {
+            "volume_m3": 1531501261716.891,
+            "salinity_psu_m3": 51498387585272.64,
+            "temperature_c_m3": 23872708911395.508
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1531501261716.891,
+            "salinity_psu_m3": 51455317201571.47,
+            "temperature_c_m3": 23874890699136.156
+          },
+          "archived_publication": {
+            "volume_m3": 1531501258797.0698,
+            "salinity_psu_m3": 51455316119848.31,
+            "temperature_c_m3": 23874889940954.742
+          }
+        },
+        {
+          "time": 1795766400,
+          "raw_remapped": {
+            "volume_m3": 1535684798101.564,
+            "salinity_psu_m3": 51639066038091.234,
+            "temperature_c_m3": 23920729711576.996
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1535684798101.564,
+            "salinity_psu_m3": 51595840573294.555,
+            "temperature_c_m3": 23922914587098.65
+          },
+          "archived_publication": {
+            "volume_m3": 1535684782994.9146,
+            "salinity_psu_m3": 51595840446251.875,
+            "temperature_c_m3": 23922913628302.9
+          }
+        },
+        {
+          "time": 1795770000,
+          "raw_remapped": {
+            "volume_m3": 1538010302951.5356,
+            "salinity_psu_m3": 51717260674911.945,
+            "temperature_c_m3": 23939483715710.49
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1538010302951.5356,
+            "salinity_psu_m3": 51673992913718.92,
+            "temperature_c_m3": 23941652394980.64
+          },
+          "archived_publication": {
+            "volume_m3": 1538010298021.7695,
+            "salinity_psu_m3": 51673993392936.375,
+            "temperature_c_m3": 23941653049320.36
+          }
+        },
+        {
+          "time": 1795773600,
+          "raw_remapped": {
+            "volume_m3": 1538148128345.395,
+            "salinity_psu_m3": 51721680659574.516,
+            "temperature_c_m3": 23946179882621.85
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1538148128345.395,
+            "salinity_psu_m3": 51678507567816.69,
+            "temperature_c_m3": 23948320563911.527
+          },
+          "archived_publication": {
+            "volume_m3": 1538148129559.513,
+            "salinity_psu_m3": 51678506589653.22,
+            "temperature_c_m3": 23948320659707.66
+          }
+        },
+        {
+          "time": 1795777200,
+          "raw_remapped": {
+            "volume_m3": 1536865990394.4546,
+            "salinity_psu_m3": 51678347583778.78,
+            "temperature_c_m3": 23930598270852.617
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1536865990394.4546,
+            "salinity_psu_m3": 51635356553203.0,
+            "temperature_c_m3": 23932723785438.113
+          },
+          "archived_publication": {
+            "volume_m3": 1536865992084.0095,
+            "salinity_psu_m3": 51635356208239.375,
+            "temperature_c_m3": 23932720599862.508
+          }
+        },
+        {
+          "time": 1795780800,
+          "raw_remapped": {
+            "volume_m3": 1535205946228.645,
+            "salinity_psu_m3": 51622305352618.1,
+            "temperature_c_m3": 23909094457119.08
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1535205946228.645,
+            "salinity_psu_m3": 51579511447005.42,
+            "temperature_c_m3": 23911217265392.133
+          },
+          "archived_publication": {
+            "volume_m3": 1535205944712.0686,
+            "salinity_psu_m3": 51579510482147.95,
+            "temperature_c_m3": 23911217808463.914
+          }
+        },
+        {
+          "time": 1795784400,
+          "raw_remapped": {
+            "volume_m3": 1534111858215.2542,
+            "salinity_psu_m3": 51585523540336.94,
+            "temperature_c_m3": 23904101530190.152
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1534111858215.2542,
+            "salinity_psu_m3": 51542913805725.234,
+            "temperature_c_m3": 23906275597885.555
+          },
+          "archived_publication": {
+            "volume_m3": 1534111856214.8657,
+            "salinity_psu_m3": 51542915237647.45,
+            "temperature_c_m3": 23906276610195.14
+          }
+        },
+        {
+          "time": 1795788000,
+          "raw_remapped": {
+            "volume_m3": 1534134809942.1494,
+            "salinity_psu_m3": 51586305952858.85,
+            "temperature_c_m3": 23916643823323.727
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1534134809942.1494,
+            "salinity_psu_m3": 51543836599660.19,
+            "temperature_c_m3": 23918911241258.812
+          },
+          "archived_publication": {
+            "volume_m3": 1534134804179.8425,
+            "salinity_psu_m3": 51543834015787.92,
+            "temperature_c_m3": 23918912413450.0
+          }
+        },
+        {
+          "time": 1795791600,
+          "raw_remapped": {
+            "volume_m3": 1535727690239.21,
+            "salinity_psu_m3": 51639883969940.5,
+            "temperature_c_m3": 23953862462956.92
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1535727690239.21,
+            "salinity_psu_m3": 51597476669698.2,
+            "temperature_c_m3": 23956248577958.004
+          },
+          "archived_publication": {
+            "volume_m3": 1535727685961.2505,
+            "salinity_psu_m3": 51597476072345.66,
+            "temperature_c_m3": 23956248581403.17
+          }
+        },
+        {
+          "time": 1795795200,
+          "raw_remapped": {
+            "volume_m3": 1539068929872.5732,
+            "salinity_psu_m3": 51752081806654.81,
+            "temperature_c_m3": 24010701171990.746
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1539068929872.5732,
+            "salinity_psu_m3": 51709652021627.305,
+            "temperature_c_m3": 24013286689154.36
+          },
+          "archived_publication": {
+            "volume_m3": 1539068929324.242,
+            "salinity_psu_m3": 51709653522947.5,
+            "temperature_c_m3": 24013285707460.094
+          }
+        },
+        {
+          "time": 1795798800,
+          "raw_remapped": {
+            "volume_m3": 1543239127228.4966,
+            "salinity_psu_m3": 51892157075484.45,
+            "temperature_c_m3": 24080605921236.17
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1543239127228.4966,
+            "salinity_psu_m3": 51849662989212.22,
+            "temperature_c_m3": 24083431403911.555
+          },
+          "archived_publication": {
+            "volume_m3": 1543239120064.4465,
+            "salinity_psu_m3": 51849662806363.54,
+            "temperature_c_m3": 24083428012120.4
+          }
+        },
+        {
+          "time": 1795802400,
+          "raw_remapped": {
+            "volume_m3": 1547044422662.1133,
+            "salinity_psu_m3": 52019962010279.68,
+            "temperature_c_m3": 24144821202581.4
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1547044422662.1133,
+            "salinity_psu_m3": 51977427747960.984,
+            "temperature_c_m3": 24147924469510.047
+          },
+          "archived_publication": {
+            "volume_m3": 1547044425394.0557,
+            "salinity_psu_m3": 51977428377798.69,
+            "temperature_c_m3": 24147926030350.758
+          }
+        },
+        {
+          "time": 1795806000,
+          "raw_remapped": {
+            "volume_m3": 1549400994402.3745,
+            "salinity_psu_m3": 52099026704425.516,
+            "temperature_c_m3": 24174078359084.42
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1549400994402.3745,
+            "salinity_psu_m3": 52056532772998.734,
+            "temperature_c_m3": 24177384744948.188
+          },
+          "archived_publication": {
+            "volume_m3": 1549401004642.745,
+            "salinity_psu_m3": 52056531577838.92,
+            "temperature_c_m3": 24177386062705.46
+          }
+        },
+        {
+          "time": 1795809600,
+          "raw_remapped": {
+            "volume_m3": 1549665172778.2368,
+            "salinity_psu_m3": 52107728365242.0,
+            "temperature_c_m3": 24170448860659.5
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1549665172778.2368,
+            "salinity_psu_m3": 52065389073882.59,
+            "temperature_c_m3": 24173954556675.984
+          },
+          "archived_publication": {
+            "volume_m3": 1549665179194.0854,
+            "salinity_psu_m3": 52065389503633.25,
+            "temperature_c_m3": 24173953096367.05
+          }
+        },
+        {
+          "time": 1795813200,
+          "raw_remapped": {
+            "volume_m3": 1547303326102.5596,
+            "salinity_psu_m3": 52028121869306.13,
+            "temperature_c_m3": 24125556659240.617
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1547303326102.5596,
+            "salinity_psu_m3": 51986022501897.336,
+            "temperature_c_m3": 24129203865784.152
+          },
+          "archived_publication": {
+            "volume_m3": 1547303328805.9858,
+            "salinity_psu_m3": 51986022282638.45,
+            "temperature_c_m3": 24129205596741.22
+          }
+        },
+        {
+          "time": 1795816800,
+          "raw_remapped": {
+            "volume_m3": 1542085469346.8013,
+            "salinity_psu_m3": 51853039525421.875,
+            "temperature_c_m3": 24036655806565.27
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1542085469346.8013,
+            "salinity_psu_m3": 51811326788765.016,
+            "temperature_c_m3": 24040269188811.78
+          },
+          "archived_publication": {
+            "volume_m3": 1542085465399.6855,
+            "salinity_psu_m3": 51811327443960.44,
+            "temperature_c_m3": 24040267939107.438
+          }
+        },
+        {
+          "time": 1795820400,
+          "raw_remapped": {
+            "volume_m3": 1534996204366.234,
+            "salinity_psu_m3": 51615021745682.47,
+            "temperature_c_m3": 23918374952566.97
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1534996204366.234,
+            "salinity_psu_m3": 51573788424208.8,
+            "temperature_c_m3": 23921895063155.34
+          },
+          "archived_publication": {
+            "volume_m3": 1534996206765.982,
+            "salinity_psu_m3": 51573787189246.05,
+            "temperature_c_m3": 23921894067821.164
+          }
+        },
+        {
+          "time": 1795824000,
+          "raw_remapped": {
+            "volume_m3": 1527323779712.618,
+            "salinity_psu_m3": 51357388831228.47,
+            "temperature_c_m3": 23790970699829.816
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1527323779712.618,
+            "salinity_psu_m3": 51316655293761.016,
+            "temperature_c_m3": 23794342610617.527
+          },
+          "archived_publication": {
+            "volume_m3": 1527323774506.6987,
+            "salinity_psu_m3": 51316656382223.5,
+            "temperature_c_m3": 23794345349952.516
+          }
+        }
+      ],
+      "radar": {
+        "all": {
+          "pairs": 23312,
+          "hours": 49,
+          "scores": {
+            "raw_surface2m": {
+              "pairs": 23312,
+              "vector_rmse_m_s": 0.25969760510191897,
+              "east_bias_m_s": 0.07028092539858322,
+              "north_bias_m_s": -0.013021647839115854,
+              "speed_mae_m_s": 0.1217609764180355,
+              "complex_correlation": 0.2822471512250031,
+              "veering_degrees": -2.435452365694522,
+              "direction_pairs": 18134,
+              "direction_mae_degrees": 68.7459823977487
+            },
+            "published_surface2m": {
+              "pairs": 23312,
+              "vector_rmse_m_s": 0.25743562319564767,
+              "east_bias_m_s": 0.0684539276450578,
+              "north_bias_m_s": -0.01433659711525507,
+              "speed_mae_m_s": 0.12066953074970045,
+              "complex_correlation": 0.297249589728628,
+              "veering_degrees": 0.6141149625331602,
+              "direction_pairs": 18134,
+              "direction_mae_degrees": 67.9487802945904
+            },
+            "raw_upper100m": {
+              "pairs": 23312,
+              "vector_rmse_m_s": 0.23000430708082442,
+              "east_bias_m_s": 0.07304648726890565,
+              "north_bias_m_s": 0.016446302730936807,
+              "speed_mae_m_s": 0.10698051879768626,
+              "complex_correlation": 0.2936052165449238,
+              "veering_degrees": -13.543736419687438,
+              "direction_pairs": 18134,
+              "direction_mae_degrees": 68.48613515434859
+            },
+            "published_upper100m": {
+              "pairs": 23312,
+              "vector_rmse_m_s": 0.22808719223941035,
+              "east_bias_m_s": 0.07121952213028444,
+              "north_bias_m_s": 0.015131300989138253,
+              "speed_mae_m_s": 0.10619093395196443,
+              "complex_correlation": 0.3072506376015825,
+              "veering_degrees": -9.028534786873818,
+              "direction_pairs": 18134,
+              "direction_mae_degrees": 67.30238995258321
+            },
+            "raw_top_level": {
+              "pairs": 23312,
+              "vector_rmse_m_s": 0.26001115204705877,
+              "east_bias_m_s": 0.06779644244760648,
+              "north_bias_m_s": -0.019118200689828137,
+              "speed_mae_m_s": 0.12211110810501527,
+              "complex_correlation": 0.2908282220651355,
+              "veering_degrees": -0.4604788904319827,
+              "direction_pairs": 18134,
+              "direction_mae_degrees": 68.16617399954187
+            }
+          },
+          "gate": "pass"
+        },
+        "Reyes_Bodega": {
+          "pairs": 6473,
+          "hours": 49,
+          "scores": {
+            "raw_surface2m": {
+              "pairs": 6473,
+              "vector_rmse_m_s": 0.23192024884693183,
+              "east_bias_m_s": 0.09992983809918607,
+              "north_bias_m_s": -0.014603336823607595,
+              "speed_mae_m_s": 0.12189327144444814,
+              "complex_correlation": 0.4254073875655422,
+              "veering_degrees": 27.371978880481347,
+              "direction_pairs": 4169,
+              "direction_mae_degrees": 58.697670139023124
+            },
+            "published_surface2m": {
+              "pairs": 6473,
+              "vector_rmse_m_s": 0.2333971300258433,
+              "east_bias_m_s": 0.09874019711461104,
+              "north_bias_m_s": -0.013321510157061673,
+              "speed_mae_m_s": 0.12270164561768046,
+              "complex_correlation": 0.4236093281892925,
+              "veering_degrees": 27.417980243145344,
+              "direction_pairs": 4169,
+              "direction_mae_degrees": 58.78740323084603
+            },
+            "raw_upper100m": {
+              "pairs": 6473,
+              "vector_rmse_m_s": 0.15772412871781674,
+              "east_bias_m_s": 0.06811301788564096,
+              "north_bias_m_s": 0.006533468184690837,
+              "speed_mae_m_s": 0.06840283966238189,
+              "complex_correlation": 0.4338865427389227,
+              "veering_degrees": 37.93660525802095,
+              "direction_pairs": 4169,
+              "direction_mae_degrees": 65.3090170342328
+            },
+            "published_upper100m": {
+              "pairs": 6473,
+              "vector_rmse_m_s": 0.15793848360807947,
+              "east_bias_m_s": 0.06692366714559547,
+              "north_bias_m_s": 0.007815360850925034,
+              "speed_mae_m_s": 0.06757448513442554,
+              "complex_correlation": 0.4340518712429065,
+              "veering_degrees": 37.9848733638874,
+              "direction_pairs": 4169,
+              "direction_mae_degrees": 65.48152072340807
+            },
+            "raw_top_level": {
+              "pairs": 6473,
+              "vector_rmse_m_s": 0.23277808111635576,
+              "east_bias_m_s": 0.09916509761803051,
+              "north_bias_m_s": -0.017701362359595806,
+              "speed_mae_m_s": 0.1231827918644232,
+              "complex_correlation": 0.43506049158336735,
+              "veering_degrees": 27.58044869366792,
+              "direction_pairs": 4169,
+              "direction_mae_degrees": 58.38150470034102
+            }
+          },
+          "gate": "pass"
+        },
+        "join": {
+          "pairs": 3663,
+          "hours": 49,
+          "scores": {
+            "raw_surface2m": {
+              "pairs": 3663,
+              "vector_rmse_m_s": 0.2838662667187034,
+              "east_bias_m_s": 0.029106978043677775,
+              "north_bias_m_s": -0.17788681832335637,
+              "speed_mae_m_s": 0.10751117984823286,
+              "complex_correlation": 0.11584990673736208,
+              "veering_degrees": -77.95555340319888,
+              "direction_pairs": 2832,
+              "direction_mae_degrees": 90.20246814733105
+            },
+            "published_surface2m": {
+              "pairs": 3663,
+              "vector_rmse_m_s": 0.28380122097923005,
+              "east_bias_m_s": 0.036388542423271684,
+              "north_bias_m_s": -0.17103944952769012,
+              "speed_mae_m_s": 0.10743289324643449,
+              "complex_correlation": 0.13915459397737345,
+              "veering_degrees": -69.93782696633629,
+              "direction_pairs": 2832,
+              "direction_mae_degrees": 86.26261134988329
+            },
+            "raw_upper100m": {
+              "pairs": 3663,
+              "vector_rmse_m_s": 0.22527909982173216,
+              "east_bias_m_s": 0.0447753433380958,
+              "north_bias_m_s": -0.1364349204428831,
+              "speed_mae_m_s": 0.11404376516506934,
+              "complex_correlation": 0.30432555009699724,
+              "veering_degrees": -25.174403767325856,
+              "direction_pairs": 2832,
+              "direction_mae_degrees": 64.21716196192187
+            },
+            "published_upper100m": {
+              "pairs": 3663,
+              "vector_rmse_m_s": 0.22724574993294683,
+              "east_bias_m_s": 0.0520570447451827,
+              "north_bias_m_s": -0.12958750837863509,
+              "speed_mae_m_s": 0.11545090281923714,
+              "complex_correlation": 0.3249547975131189,
+              "veering_degrees": -26.868645092372933,
+              "direction_pairs": 2832,
+              "direction_mae_degrees": 59.958955518912425
+            },
+            "raw_top_level": {
+              "pairs": 3663,
+              "vector_rmse_m_s": 0.28717106059248876,
+              "east_bias_m_s": 0.02869692138506755,
+              "north_bias_m_s": -0.18299113066079137,
+              "speed_mae_m_s": 0.10963281562729955,
+              "complex_correlation": 0.10951856311874342,
+              "veering_degrees": -78.46921956513077,
+              "direction_pairs": 2832,
+              "direction_mae_degrees": 90.35345409586134
+            }
+          },
+          "gate": "pass"
+        },
+        "Half_Moon": {
+          "pairs": 2856,
+          "hours": 49,
+          "scores": {
+            "raw_surface2m": {
+              "pairs": 2856,
+              "vector_rmse_m_s": 0.283092107398007,
+              "east_bias_m_s": 0.05805078865949889,
+              "north_bias_m_s": -0.02104141538116326,
+              "speed_mae_m_s": 0.13612641100342932,
+              "complex_correlation": 0.2628139611511057,
+              "veering_degrees": 37.78232867926671,
+              "direction_pairs": 2479,
+              "direction_mae_degrees": 83.01800772394846
+            },
+            "published_surface2m": {
+              "pairs": 2856,
+              "vector_rmse_m_s": 0.2787097276588468,
+              "east_bias_m_s": 0.05367808264364709,
+              "north_bias_m_s": -0.027615069007517597,
+              "speed_mae_m_s": 0.13223465353530311,
+              "complex_correlation": 0.2855024252846336,
+              "veering_degrees": 39.66048123578342,
+              "direction_pairs": 2479,
+              "direction_mae_degrees": 82.18726255570336
+            },
+            "raw_upper100m": {
+              "pairs": 2856,
+              "vector_rmse_m_s": 0.2777425592415955,
+              "east_bias_m_s": 0.10113488546122332,
+              "north_bias_m_s": 0.011705888703736568,
+              "speed_mae_m_s": 0.15175356992219688,
+              "complex_correlation": 0.19485510399709866,
+              "veering_degrees": 53.0989527249967,
+              "direction_pairs": 2479,
+              "direction_mae_degrees": 84.49476462718009
+            },
+            "published_upper100m": {
+              "pairs": 2856,
+              "vector_rmse_m_s": 0.27253200455721,
+              "east_bias_m_s": 0.09676210473873782,
+              "north_bias_m_s": 0.005132037789531669,
+              "speed_mae_m_s": 0.15367600050566646,
+              "complex_correlation": 0.23350460722034244,
+              "veering_degrees": 55.05052031075186,
+              "direction_pairs": 2479,
+              "direction_mae_degrees": 83.48180960426733
+            },
+            "raw_top_level": {
+              "pairs": 2856,
+              "vector_rmse_m_s": 0.2850783455456194,
+              "east_bias_m_s": 0.05327117338364936,
+              "north_bias_m_s": -0.03186147573796916,
+              "speed_mae_m_s": 0.13517574741703553,
+              "complex_correlation": 0.2733110634385732,
+              "veering_degrees": 38.65660148914119,
+              "direction_pairs": 2479,
+              "direction_mae_degrees": 82.47005817877209
+            }
+          },
+          "gate": "pass"
+        },
+        "shelf": {
+          "pairs": 5480,
+          "hours": 49,
+          "scores": {
+            "raw_surface2m": {
+              "pairs": 5480,
+              "vector_rmse_m_s": 0.2683651513468694,
+              "east_bias_m_s": 0.05583175554359374,
+              "north_bias_m_s": 0.08225247894665351,
+              "speed_mae_m_s": 0.14233898281612362,
+              "complex_correlation": 0.34686334155983994,
+              "veering_degrees": -2.118593655440988,
+              "direction_pairs": 3730,
+              "direction_mae_degrees": 61.502338906805434
+            },
+            "published_surface2m": {
+              "pairs": 5480,
+              "vector_rmse_m_s": 0.2690516486735178,
+              "east_bias_m_s": 0.055232839858764655,
+              "north_bias_m_s": 0.08240406445000067,
+              "speed_mae_m_s": 0.14325396307857943,
+              "complex_correlation": 0.34735375244604993,
+              "veering_degrees": -1.9069020375739738,
+              "direction_pairs": 3730,
+              "direction_mae_degrees": 61.347382537504686
+            },
+            "raw_upper100m": {
+              "pairs": 5480,
+              "vector_rmse_m_s": 0.2356209271506564,
+              "east_bias_m_s": 0.03412833245083891,
+              "north_bias_m_s": 0.11521261496539693,
+              "speed_mae_m_s": 0.10129892373894384,
+              "complex_correlation": 0.310245631181121,
+              "veering_degrees": -22.79629790508122,
+              "direction_pairs": 3730,
+              "direction_mae_degrees": 73.66348673973013
+            },
+            "published_upper100m": {
+              "pairs": 5480,
+              "vector_rmse_m_s": 0.23533485701326068,
+              "east_bias_m_s": 0.03352939886075825,
+              "north_bias_m_s": 0.11536424425123624,
+              "speed_mae_m_s": 0.10124313944866956,
+              "complex_correlation": 0.3116795091116014,
+              "veering_degrees": -22.358249958354648,
+              "direction_pairs": 3730,
+              "direction_mae_degrees": 73.39345948780966
+            },
+            "raw_top_level": {
+              "pairs": 5480,
+              "vector_rmse_m_s": 0.2678645837453511,
+              "east_bias_m_s": 0.055715335958076886,
+              "north_bias_m_s": 0.07929704468588568,
+              "speed_mae_m_s": 0.14266331486315786,
+              "complex_correlation": 0.3514798380313285,
+              "veering_degrees": -1.199086447500139,
+              "direction_pairs": 3730,
+              "direction_mae_degrees": 61.15509700133696
+            }
+          },
+          "gate": "pass"
+        }
+      }
+    },
+    "recent_dec02": {
+      "knots": 49,
+      "reconstruction_max_velocity_difference_mps": 0.012622166503680953,
+      "reconstructed_current_matches_archive_at_1e_4mps": false,
+      "maximum_reconstructed_crossing_discharge_error_m3s": 0.0054364130410249345,
+      "maximum_added_current_mps": 0.4936904484081203,
+      "quality_seam": {
+        "salinity": {
+          "step_before": [
+            5.7,
+            5.71,
+            5.71,
+            5.7,
+            5.72,
+            5.68,
+            4.66,
+            5.64,
+            5.71,
+            4.71,
+            5.62,
+            4.66,
+            5.66,
+            4.67,
+            4.69,
+            4.68,
+            5.6,
+            5.7,
+            4.71,
+            5.6,
+            4.72,
+            4.73,
+            4.73,
+            4.74,
+            4.72,
+            5.62,
+            5.62,
+            4.71,
+            5.6,
+            4.71,
+            4.71,
+            5.59,
+            5.57,
+            4.73,
+            5.45,
+            4.76,
+            5.56,
+            5.61,
+            5.5,
+            4.78,
+            5.49,
+            4.78,
+            5.18,
+            5.56,
+            4.81,
+            4.99,
+            5.41,
+            5.17,
+            5.31,
+            5.28,
+            4.84,
+            5.24,
+            4.97,
+            5.11,
+            4.89,
+            5.09,
+            4.9,
+            5.06,
+            5.16,
+            5.01,
+            4.95,
+            5.14,
+            5.06
+          ],
+          "step_after": [
+            0.02,
+            0.01,
+            0.01,
+            0.01,
+            0.02,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.0,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.03,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.02,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.01,
+            0.02,
+            0.01,
+            0.02,
+            0.02,
+            0.01,
+            0.01,
+            0.01,
+            0.02,
+            0.0,
+            0.02,
+            0.01,
+            0.01,
+            0.02,
+            0.03,
+            0.0,
+            0.02,
+            0.01,
+            0.01,
+            0.01,
+            0.04,
+            0.0,
+            0.02,
+            0.0,
+            0.02,
+            0.01,
+            0.01,
+            0.01,
+            0.0,
+            0.01,
+            0.0,
+            0.01,
+            0.01,
+            0.02
+          ]
+        },
+        "temperature": {
+          "step_before": [
+            0.56,
+            0.58,
+            0.62,
+            0.6,
+            0.64,
+            0.44,
+            0.9,
+            0.41,
+            0.74,
+            0.53,
+            0.47,
+            0.86,
+            0.47,
+            0.8,
+            0.76,
+            0.71,
+            0.42,
+            0.59,
+            0.44,
+            0.47,
+            0.4,
+            0.38,
+            0.31,
+            0.35,
+            0.32,
+            0.54,
+            0.53,
+            0.28,
+            0.54,
+            0.29,
+            0.26,
+            0.49,
+            0.41,
+            0.32,
+            0.2,
+            0.34,
+            0.33,
+            0.44,
+            0.27,
+            0.36,
+            0.25,
+            0.36,
+            0.66,
+            0.3,
+            0.38,
+            0.45,
+            0.24,
+            0.7,
+            0.52,
+            0.64,
+            0.39,
+            0.61,
+            0.5,
+            0.59,
+            0.44,
+            0.54,
+            0.47,
+            0.57,
+            0.71,
+            0.51,
+            0.56,
+            0.66,
+            0.61
+          ],
+          "step_after": [
+            0.04,
+            0.03,
+            0.02,
+            0.02,
+            0.04,
+            0.05,
+            0.08,
+            0.07,
+            0.12,
+            0.01,
+            0.04,
+            0.06,
+            0.03,
+            0.03,
+            0.03,
+            0.04,
+            0.09,
+            0.04,
+            0.02,
+            0.02,
+            0.02,
+            0.02,
+            0.05,
+            0.03,
+            0.01,
+            0.04,
+            0.04,
+            0.07,
+            0.03,
+            0.02,
+            0.03,
+            0.02,
+            0.05,
+            0.02,
+            0.03,
+            0.05,
+            0.04,
+            0.04,
+            0.04,
+            0.03,
+            0.04,
+            0.01,
+            0.04,
+            0.04,
+            0.01,
+            0.05,
+            0.04,
+            0.02,
+            0.04,
+            0.07,
+            0.01,
+            0.05,
+            0.02,
+            0.04,
+            0.01,
+            0.03,
+            0.01,
+            0.01,
+            0.03,
+            0.02,
+            0.03,
+            0.03,
+            0.04
+          ]
+        }
+      },
+      "inventories": [
+        {
+          "time": 1796169600,
+          "raw_remapped": {
+            "volume_m3": 1540186642205.1406,
+            "salinity_psu_m3": 51811520601683.56,
+            "temperature_c_m3": 24028169810740.055
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1540186642205.1406,
+            "salinity_psu_m3": 51766005643500.53,
+            "temperature_c_m3": 24027401044725.734
+          },
+          "archived_publication": {
+            "volume_m3": 1540186644365.8945,
+            "salinity_psu_m3": 51766005216838.08,
+            "temperature_c_m3": 24027400422273.258
+          }
+        },
+        {
+          "time": 1796173200,
+          "raw_remapped": {
+            "volume_m3": 1539264748406.5894,
+            "salinity_psu_m3": 51781697204591.09,
+            "temperature_c_m3": 23978520712944.664
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1539264748406.5894,
+            "salinity_psu_m3": 51736089315871.23,
+            "temperature_c_m3": 23977649108328.89
+          },
+          "archived_publication": {
+            "volume_m3": 1539264749840.8772,
+            "salinity_psu_m3": 51736091198739.5,
+            "temperature_c_m3": 23977650986813.79
+          }
+        },
+        {
+          "time": 1796176800,
+          "raw_remapped": {
+            "volume_m3": 1536680695836.9836,
+            "salinity_psu_m3": 51695949464627.09,
+            "temperature_c_m3": 23902831043561.812
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1536680695836.9836,
+            "salinity_psu_m3": 51650343552674.625,
+            "temperature_c_m3": 23901847860896.773
+          },
+          "archived_publication": {
+            "volume_m3": 1536680699893.1008,
+            "salinity_psu_m3": 51650342798656.32,
+            "temperature_c_m3": 23901850503992.695
+          }
+        },
+        {
+          "time": 1796180400,
+          "raw_remapped": {
+            "volume_m3": 1532917913367.1357,
+            "salinity_psu_m3": 51570538884581.41,
+            "temperature_c_m3": 23808784497042.58
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1532917913367.1357,
+            "salinity_psu_m3": 51525002894204.45,
+            "temperature_c_m3": 23807680900357.477
+          },
+          "archived_publication": {
+            "volume_m3": 1532917912157.0725,
+            "salinity_psu_m3": 51525002835185.31,
+            "temperature_c_m3": 23807681620470.633
+          }
+        },
+        {
+          "time": 1796184000,
+          "raw_remapped": {
+            "volume_m3": 1528557413946.9436,
+            "salinity_psu_m3": 51423404169966.28,
+            "temperature_c_m3": 23621650559176.773
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1528557413946.9436,
+            "salinity_psu_m3": 51377975799044.32,
+            "temperature_c_m3": 23620475703114.74
+          },
+          "archived_publication": {
+            "volume_m3": 1528557418462.9207,
+            "salinity_psu_m3": 51377974595320.74,
+            "temperature_c_m3": 23620475171768.3
+          }
+        },
+        {
+          "time": 1796187600,
+          "raw_remapped": {
+            "volume_m3": 1524570546775.1335,
+            "salinity_psu_m3": 51288843100278.89,
+            "temperature_c_m3": 23440973240141.99
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1524570546775.1335,
+            "salinity_psu_m3": 51243496408945.37,
+            "temperature_c_m3": 23439703738881.598
+          },
+          "archived_publication": {
+            "volume_m3": 1524570547470.6294,
+            "salinity_psu_m3": 51243495718739.44,
+            "temperature_c_m3": 23439704486976.633
+          }
+        },
+        {
+          "time": 1796191200,
+          "raw_remapped": {
+            "volume_m3": 1522026245123.4514,
+            "salinity_psu_m3": 51202818699670.34,
+            "temperature_c_m3": 23283174953244.82
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1522026245123.4514,
+            "salinity_psu_m3": 51157459005475.25,
+            "temperature_c_m3": 23281778733176.72
+          },
+          "archived_publication": {
+            "volume_m3": 1522026248000.3408,
+            "salinity_psu_m3": 51157458125688.5,
+            "temperature_c_m3": 23281775333326.727
+          }
+        },
+        {
+          "time": 1796194800,
+          "raw_remapped": {
+            "volume_m3": 1521750006475.371,
+            "salinity_psu_m3": 51194556665447.7,
+            "temperature_c_m3": 23256859912791.57
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1521750006475.371,
+            "salinity_psu_m3": 51149030547522.055,
+            "temperature_c_m3": 23255422297788.39
+          },
+          "archived_publication": {
+            "volume_m3": 1521750004468.4062,
+            "salinity_psu_m3": 51149030876199.19,
+            "temperature_c_m3": 23255424618237.36
+          }
+        },
+        {
+          "time": 1796198400,
+          "raw_remapped": {
+            "volume_m3": 1523593585202.116,
+            "salinity_psu_m3": 51257617540692.37,
+            "temperature_c_m3": 23263223331288.008
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1523593585202.116,
+            "salinity_psu_m3": 51211784339356.734,
+            "temperature_c_m3": 23261705999824.68
+          },
+          "archived_publication": {
+            "volume_m3": 1523593585597.939,
+            "salinity_psu_m3": 51211785929317.6,
+            "temperature_c_m3": 23261707862961.23
+          }
+        },
+        {
+          "time": 1796202000,
+          "raw_remapped": {
+            "volume_m3": 1527165299912.6953,
+            "salinity_psu_m3": 51378826002669.22,
+            "temperature_c_m3": 23296132863986.617
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1527165299912.6953,
+            "salinity_psu_m3": 51332564189065.86,
+            "temperature_c_m3": 23294478462379.617
+          },
+          "archived_publication": {
+            "volume_m3": 1527165301898.1501,
+            "salinity_psu_m3": 51332567027375.36,
+            "temperature_c_m3": 23294480133144.57
+          }
+        },
+        {
+          "time": 1796205600,
+          "raw_remapped": {
+            "volume_m3": 1531945939969.8535,
+            "salinity_psu_m3": 51540701743394.6,
+            "temperature_c_m3": 23334335684820.977
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1531945939969.8535,
+            "salinity_psu_m3": 51493922078693.75,
+            "temperature_c_m3": 23332755101632.332
+          },
+          "archived_publication": {
+            "volume_m3": 1531945942438.4722,
+            "salinity_psu_m3": 51493921703506.0,
+            "temperature_c_m3": 23332755041808.68
+          }
+        },
+        {
+          "time": 1796209200,
+          "raw_remapped": {
+            "volume_m3": 1536906177889.273,
+            "salinity_psu_m3": 51708626458217.42,
+            "temperature_c_m3": 23375059363681.36
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1536906177889.273,
+            "salinity_psu_m3": 51661312376861.266,
+            "temperature_c_m3": 23373544641369.367
+          },
+          "archived_publication": {
+            "volume_m3": 1536906175145.8857,
+            "salinity_psu_m3": 51661310931678.61,
+            "temperature_c_m3": 23373547928325.51
+          }
+        },
+        {
+          "time": 1796212800,
+          "raw_remapped": {
+            "volume_m3": 1540889156958.9324,
+            "salinity_psu_m3": 51843673403553.7,
+            "temperature_c_m3": 23400568289677.652
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1540889156958.9324,
+            "salinity_psu_m3": 51795897610253.484,
+            "temperature_c_m3": 23399167159458.344
+          },
+          "archived_publication": {
+            "volume_m3": 1540889160299.131,
+            "salinity_psu_m3": 51795896326820.97,
+            "temperature_c_m3": 23399167284093.625
+          }
+        },
+        {
+          "time": 1796216400,
+          "raw_remapped": {
+            "volume_m3": 1542951021179.1836,
+            "salinity_psu_m3": 51914011008950.42,
+            "temperature_c_m3": 23395847591766.56
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1542951021179.1836,
+            "salinity_psu_m3": 51865911487712.086,
+            "temperature_c_m3": 23394663462549.598
+          },
+          "archived_publication": {
+            "volume_m3": 1542951016269.4976,
+            "salinity_psu_m3": 51865910916131.8,
+            "temperature_c_m3": 23394664236486.93
+          }
+        },
+        {
+          "time": 1796220000,
+          "raw_remapped": {
+            "volume_m3": 1542999917310.8062,
+            "salinity_psu_m3": 51916615240917.805,
+            "temperature_c_m3": 23360289345741.582
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1542999917310.8062,
+            "salinity_psu_m3": 51868333040019.83,
+            "temperature_c_m3": 23359343051152.33
+          },
+          "archived_publication": {
+            "volume_m3": 1542999913156.4014,
+            "salinity_psu_m3": 51868331496784.09,
+            "temperature_c_m3": 23359343882055.35
+          }
+        },
+        {
+          "time": 1796223600,
+          "raw_remapped": {
+            "volume_m3": 1541156992953.1895,
+            "salinity_psu_m3": 51855559116522.92,
+            "temperature_c_m3": 23295893893743.477
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1541156992953.1895,
+            "salinity_psu_m3": 51807220450277.92,
+            "temperature_c_m3": 23295177137770.188
+          },
+          "archived_publication": {
+            "volume_m3": 1541156995803.582,
+            "salinity_psu_m3": 51807220196420.95,
+            "temperature_c_m3": 23295176264551.82
+          }
+        },
+        {
+          "time": 1796227200,
+          "raw_remapped": {
+            "volume_m3": 1537706063078.6035,
+            "salinity_psu_m3": 51740619741936.59,
+            "temperature_c_m3": 23215915644223.53
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1537706063078.6035,
+            "salinity_psu_m3": 51692327823954.76,
+            "temperature_c_m3": 23215338974793.51
+          },
+          "archived_publication": {
+            "volume_m3": 1537706068956.6025,
+            "salinity_psu_m3": 51692328035707.63,
+            "temperature_c_m3": 23215336871426.188
+          }
+        },
+        {
+          "time": 1796230800,
+          "raw_remapped": {
+            "volume_m3": 1533581612754.6567,
+            "salinity_psu_m3": 51603010884246.0,
+            "temperature_c_m3": 23125830549924.105
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1533581612754.6567,
+            "salinity_psu_m3": 51554811833151.84,
+            "temperature_c_m3": 23125446977865.492
+          },
+          "archived_publication": {
+            "volume_m3": 1533581611972.7134,
+            "salinity_psu_m3": 51554813085974.59,
+            "temperature_c_m3": 23125446909316.652
+          }
+        },
+        {
+          "time": 1796234400,
+          "raw_remapped": {
+            "volume_m3": 1529880794543.0085,
+            "salinity_psu_m3": 51479652831572.49,
+            "temperature_c_m3": 23042338550353.84
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1529880794543.0085,
+            "salinity_psu_m3": 51431519795891.625,
+            "temperature_c_m3": 23042192099137.523
+          },
+          "archived_publication": {
+            "volume_m3": 1529880793177.6956,
+            "salinity_psu_m3": 51431519257123.08,
+            "temperature_c_m3": 23042193657369.684
+          }
+        },
+        {
+          "time": 1796238000,
+          "raw_remapped": {
+            "volume_m3": 1527527522389.3877,
+            "salinity_psu_m3": 51401720865882.99,
+            "temperature_c_m3": 22993584947929.125
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1527527522389.3877,
+            "salinity_psu_m3": 51353565175213.75,
+            "temperature_c_m3": 22993682044830.543
+          },
+          "archived_publication": {
+            "volume_m3": 1527527519546.9414,
+            "salinity_psu_m3": 51353564648333.02,
+            "temperature_c_m3": 22993682672958.715
+          }
+        },
+        {
+          "time": 1796241600,
+          "raw_remapped": {
+            "volume_m3": 1526752755844.0596,
+            "salinity_psu_m3": 51376908989209.11,
+            "temperature_c_m3": 22968829059400.33
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1526752755844.0596,
+            "salinity_psu_m3": 51328630841608.2,
+            "temperature_c_m3": 22969173777187.926
+          },
+          "archived_publication": {
+            "volume_m3": 1526752752295.8252,
+            "salinity_psu_m3": 51328633028855.055,
+            "temperature_c_m3": 22969171470035.36
+          }
+        },
+        {
+          "time": 1796245200,
+          "raw_remapped": {
+            "volume_m3": 1527614215846.4375,
+            "salinity_psu_m3": 51407162985680.31,
+            "temperature_c_m3": 22968900587405.992
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1527614215846.4375,
+            "salinity_psu_m3": 51358651461626.36,
+            "temperature_c_m3": 22969468510855.523
+          },
+          "archived_publication": {
+            "volume_m3": 1527614211225.5728,
+            "salinity_psu_m3": 51358653541953.414,
+            "temperature_c_m3": 22969469789299.53
+          }
+        },
+        {
+          "time": 1796248800,
+          "raw_remapped": {
+            "volume_m3": 1529989324755.2595,
+            "salinity_psu_m3": 51488179057355.414,
+            "temperature_c_m3": 22990965028493.656
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1529989324755.2595,
+            "salinity_psu_m3": 51439342311773.516,
+            "temperature_c_m3": 22991768974412.582
+          },
+          "archived_publication": {
+            "volume_m3": 1529989329415.3452,
+            "salinity_psu_m3": 51439344347265.875,
+            "temperature_c_m3": 22991768248463.156
+          }
+        },
+        {
+          "time": 1796252400,
+          "raw_remapped": {
+            "volume_m3": 1533034310579.9192,
+            "salinity_psu_m3": 51591744008860.266,
+            "temperature_c_m3": 23023122019159.82
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1533034310579.9192,
+            "salinity_psu_m3": 51542543909368.61,
+            "temperature_c_m3": 23024147744591.145
+          },
+          "archived_publication": {
+            "volume_m3": 1533034311787.2163,
+            "salinity_psu_m3": 51542544271957.03,
+            "temperature_c_m3": 23024148162298.668
+          }
+        },
+        {
+          "time": 1796256000,
+          "raw_remapped": {
+            "volume_m3": 1535725102784.4429,
+            "salinity_psu_m3": 51683391567536.77,
+            "temperature_c_m3": 23049858918609.438
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1535725102784.4429,
+            "salinity_psu_m3": 51633851340508.61,
+            "temperature_c_m3": 23051087315812.94
+          },
+          "archived_publication": {
+            "volume_m3": 1535725102055.0757,
+            "salinity_psu_m3": 51633850662181.58,
+            "temperature_c_m3": 23051086150752.824
+          }
+        },
+        {
+          "time": 1796259600,
+          "raw_remapped": {
+            "volume_m3": 1537193758267.323,
+            "salinity_psu_m3": 51733560654239.9,
+            "temperature_c_m3": 23053757948841.336
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1537193758267.323,
+            "salinity_psu_m3": 51683760683544.875,
+            "temperature_c_m3": 23055026560328.484
+          },
+          "archived_publication": {
+            "volume_m3": 1537193757955.9102,
+            "salinity_psu_m3": 51683761400564.82,
+            "temperature_c_m3": 23055027618912.727
+          }
+        },
+        {
+          "time": 1796263200,
+          "raw_remapped": {
+            "volume_m3": 1537196843939.1704,
+            "salinity_psu_m3": 51734402654143.57,
+            "temperature_c_m3": 23035494017312.758
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1537196843939.1704,
+            "salinity_psu_m3": 51684438541446.4,
+            "temperature_c_m3": 23036821315946.07
+          },
+          "archived_publication": {
+            "volume_m3": 1537196837455.2305,
+            "salinity_psu_m3": 51684436356725.305,
+            "temperature_c_m3": 23036822164923.96
+          }
+        },
+        {
+          "time": 1796266800,
+          "raw_remapped": {
+            "volume_m3": 1535647054164.7886,
+            "salinity_psu_m3": 51682976995153.16,
+            "temperature_c_m3": 22993807698080.78
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1535647054164.7886,
+            "salinity_psu_m3": 51632953848736.34,
+            "temperature_c_m3": 22995241904829.414
+          },
+          "archived_publication": {
+            "volume_m3": 1535647055445.9116,
+            "salinity_psu_m3": 51632953437104.24,
+            "temperature_c_m3": 22995239693650.14
+          }
+        },
+        {
+          "time": 1796270400,
+          "raw_remapped": {
+            "volume_m3": 1532648247743.6187,
+            "salinity_psu_m3": 51580612511568.516,
+            "temperature_c_m3": 22961644495621.633
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1532648247743.6187,
+            "salinity_psu_m3": 51530632640326.89,
+            "temperature_c_m3": 22963079296953.72
+          },
+          "archived_publication": {
+            "volume_m3": 1532648262450.3257,
+            "salinity_psu_m3": 51530635152258.06,
+            "temperature_c_m3": 22963078927841.055
+          }
+        },
+        {
+          "time": 1796274000,
+          "raw_remapped": {
+            "volume_m3": 1529068941020.0557,
+            "salinity_psu_m3": 51458715626337.43,
+            "temperature_c_m3": 22920686882075.016
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1529068941020.0557,
+            "salinity_psu_m3": 51408824994101.92,
+            "temperature_c_m3": 22922175076011.844
+          },
+          "archived_publication": {
+            "volume_m3": 1529068962012.415,
+            "salinity_psu_m3": 51408823628742.52,
+            "temperature_c_m3": 22922175415281.32
+          }
+        },
+        {
+          "time": 1796277600,
+          "raw_remapped": {
+            "volume_m3": 1525968814725.6646,
+            "salinity_psu_m3": 51352951658872.97,
+            "temperature_c_m3": 22886930042136.03
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1525968814725.6646,
+            "salinity_psu_m3": 51303122959095.8,
+            "temperature_c_m3": 22888509410386.29
+          },
+          "archived_publication": {
+            "volume_m3": 1525968819001.5576,
+            "salinity_psu_m3": 51303123723551.484,
+            "temperature_c_m3": 22888508291947.117
+          }
+        },
+        {
+          "time": 1796281200,
+          "raw_remapped": {
+            "volume_m3": 1524263897432.4424,
+            "salinity_psu_m3": 51296354168986.11,
+            "temperature_c_m3": 22851191069222.777
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1524263897432.4424,
+            "salinity_psu_m3": 51246492942002.12,
+            "temperature_c_m3": 22852954158209.633
+          },
+          "archived_publication": {
+            "volume_m3": 1524263840824.2617,
+            "salinity_psu_m3": 51246491911254.47,
+            "temperature_c_m3": 22852953943383.46
+          }
+        },
+        {
+          "time": 1796284800,
+          "raw_remapped": {
+            "volume_m3": 1524295609038.6914,
+            "salinity_psu_m3": 51298204777821.97,
+            "temperature_c_m3": 22841676659774.992
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1524295609038.6914,
+            "salinity_psu_m3": 51248196224617.23,
+            "temperature_c_m3": 22843622387534.867
+          },
+          "archived_publication": {
+            "volume_m3": 1524295531137.3076,
+            "salinity_psu_m3": 51248191680418.06,
+            "temperature_c_m3": 22843622173251.934
+          }
+        },
+        {
+          "time": 1796288400,
+          "raw_remapped": {
+            "volume_m3": 1526261717257.3706,
+            "salinity_psu_m3": 51365162825261.09,
+            "temperature_c_m3": 22861316545816.066
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1526261717257.3706,
+            "salinity_psu_m3": 51314876353765.86,
+            "temperature_c_m3": 22863435533359.664
+          },
+          "archived_publication": {
+            "volume_m3": 1526261713602.6562,
+            "salinity_psu_m3": 51314876078813.445,
+            "temperature_c_m3": 22863435191889.816
+          }
+        },
+        {
+          "time": 1796292000,
+          "raw_remapped": {
+            "volume_m3": 1530134434754.1274,
+            "salinity_psu_m3": 51496247982001.67,
+            "temperature_c_m3": 22905654668602.836
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1530134434754.1274,
+            "salinity_psu_m3": 51445551255125.914,
+            "temperature_c_m3": 22908147378970.883
+          },
+          "archived_publication": {
+            "volume_m3": 1530134646520.1362,
+            "salinity_psu_m3": 51445560424607.47,
+            "temperature_c_m3": 22908153103131.68
+          }
+        },
+        {
+          "time": 1796295600,
+          "raw_remapped": {
+            "volume_m3": 1534983754012.616,
+            "salinity_psu_m3": 51660208091055.45,
+            "temperature_c_m3": 22964594395567.15
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1534983754012.616,
+            "salinity_psu_m3": 51609032216699.375,
+            "temperature_c_m3": 22967451485805.53
+          },
+          "archived_publication": {
+            "volume_m3": 1534984056191.2212,
+            "salinity_psu_m3": 51609040690698.39,
+            "temperature_c_m3": 22967455398690.21
+          }
+        },
+        {
+          "time": 1796299200,
+          "raw_remapped": {
+            "volume_m3": 1539654112398.4775,
+            "salinity_psu_m3": 51818148842302.27,
+            "temperature_c_m3": 23020729259399.656
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1539654112398.4775,
+            "salinity_psu_m3": 51766503972950.016,
+            "temperature_c_m3": 23023955318956.875
+          },
+          "archived_publication": {
+            "volume_m3": 1539654111691.7754,
+            "salinity_psu_m3": 51766504372493.5,
+            "temperature_c_m3": 23023955075913.78
+          }
+        },
+        {
+          "time": 1796302800,
+          "raw_remapped": {
+            "volume_m3": 1543112279005.204,
+            "salinity_psu_m3": 51934914109255.22,
+            "temperature_c_m3": 23060074745082.58
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1543112279005.204,
+            "salinity_psu_m3": 51882885299738.44,
+            "temperature_c_m3": 23063700202276.242
+          },
+          "archived_publication": {
+            "volume_m3": 1543111515206.2227,
+            "salinity_psu_m3": 51882856275663.19,
+            "temperature_c_m3": 23063689510357.777
+          }
+        },
+        {
+          "time": 1796306400,
+          "raw_remapped": {
+            "volume_m3": 1544814349666.2393,
+            "salinity_psu_m3": 51992570467557.375,
+            "temperature_c_m3": 23072983448074.87
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1544814349666.2393,
+            "salinity_psu_m3": 51940278936322.89,
+            "temperature_c_m3": 23077018331719.797
+          },
+          "archived_publication": {
+            "volume_m3": 1544813214487.8264,
+            "salinity_psu_m3": 51940242597957.66,
+            "temperature_c_m3": 23077001094807.47
+          }
+        },
+        {
+          "time": 1796310000,
+          "raw_remapped": {
+            "volume_m3": 1544338751809.0464,
+            "salinity_psu_m3": 51976927014092.95,
+            "temperature_c_m3": 23053178612810.39
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1544338751809.0464,
+            "salinity_psu_m3": 51924523067200.55,
+            "temperature_c_m3": 23057618200041.312
+          },
+          "archived_publication": {
+            "volume_m3": 1544338753080.881,
+            "salinity_psu_m3": 51924522100115.47,
+            "temperature_c_m3": 23057617065182.766
+          }
+        },
+        {
+          "time": 1796313600,
+          "raw_remapped": {
+            "volume_m3": 1541511680116.0635,
+            "salinity_psu_m3": 51881958048490.89,
+            "temperature_c_m3": 23013503122797.96
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1541511680116.0635,
+            "salinity_psu_m3": 51829621834430.55,
+            "temperature_c_m3": 23018116784147.98
+          },
+          "archived_publication": {
+            "volume_m3": 1541514549826.3555,
+            "salinity_psu_m3": 51829718375463.32,
+            "temperature_c_m3": 23018160819839.297
+          }
+        },
+        {
+          "time": 1796317200,
+          "raw_remapped": {
+            "volume_m3": 1537150398284.8445,
+            "salinity_psu_m3": 51735348008984.58,
+            "temperature_c_m3": 22950791443515.914
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1537150398284.8445,
+            "salinity_psu_m3": 51683183737562.016,
+            "temperature_c_m3": 22955557381930.25
+          },
+          "archived_publication": {
+            "volume_m3": 1537154632382.0542,
+            "salinity_psu_m3": 51683328558927.91,
+            "temperature_c_m3": 22955621424036.566
+          }
+        },
+        {
+          "time": 1796320800,
+          "raw_remapped": {
+            "volume_m3": 1532319937194.107,
+            "salinity_psu_m3": 51572946734327.75,
+            "temperature_c_m3": 22881032438099.836
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1532319937194.107,
+            "salinity_psu_m3": 51520982820702.65,
+            "temperature_c_m3": 22885935088762.63
+          },
+          "archived_publication": {
+            "volume_m3": 1532319934582.7273,
+            "salinity_psu_m3": 51520983202229.35,
+            "temperature_c_m3": 22885935898191.97
+          }
+        },
+        {
+          "time": 1796324400,
+          "raw_remapped": {
+            "volume_m3": 1528010410704.701,
+            "salinity_psu_m3": 51428266699375.766,
+            "temperature_c_m3": 22828441216731.254
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1528010410704.701,
+            "salinity_psu_m3": 51376451541959.3,
+            "temperature_c_m3": 22833398219417.39
+          },
+          "archived_publication": {
+            "volume_m3": 1527999709255.5054,
+            "salinity_psu_m3": 51376089430367.14,
+            "temperature_c_m3": 22833237969747.438
+          }
+        },
+        {
+          "time": 1796328000,
+          "raw_remapped": {
+            "volume_m3": 1524912264609.877,
+            "salinity_psu_m3": 51324361364319.266,
+            "temperature_c_m3": 22794002281299.383
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1524912264609.877,
+            "salinity_psu_m3": 51272609340136.69,
+            "temperature_c_m3": 22799000516891.246
+          },
+          "archived_publication": {
+            "volume_m3": 1524896460014.8354,
+            "salinity_psu_m3": 51272075872409.734,
+            "temperature_c_m3": 22798764100543.402
+          }
+        },
+        {
+          "time": 1796331600,
+          "raw_remapped": {
+            "volume_m3": 1523641027674.663,
+            "salinity_psu_m3": 51281949499356.99,
+            "temperature_c_m3": 22786991811248.18
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1523641027674.663,
+            "salinity_psu_m3": 51230420224610.64,
+            "temperature_c_m3": 22792041973412.87
+          },
+          "archived_publication": {
+            "volume_m3": 1523641030663.5645,
+            "salinity_psu_m3": 51230419051757.25,
+            "temperature_c_m3": 22792040598838.07
+          }
+        },
+        {
+          "time": 1796335200,
+          "raw_remapped": {
+            "volume_m3": 1524569945688.5857,
+            "salinity_psu_m3": 51313927063575.8,
+            "temperature_c_m3": 22800252594887.445
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1524569945688.5857,
+            "salinity_psu_m3": 51262463974769.86,
+            "temperature_c_m3": 22805523875924.68
+          },
+          "archived_publication": {
+            "volume_m3": 1524609889306.9685,
+            "salinity_psu_m3": 51263804430129.53,
+            "temperature_c_m3": 22806126252370.3
+          }
+        },
+        {
+          "time": 1796338800,
+          "raw_remapped": {
+            "volume_m3": 1527103132590.935,
+            "salinity_psu_m3": 51399906463466.984,
+            "temperature_c_m3": 22837622163421.43
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1527103132590.935,
+            "salinity_psu_m3": 51348400855300.82,
+            "temperature_c_m3": 22843114298995.664
+          },
+          "archived_publication": {
+            "volume_m3": 1527162112756.0374,
+            "salinity_psu_m3": 51350382377827.33,
+            "temperature_c_m3": 22844001732318.94
+          }
+        },
+        {
+          "time": 1796342400,
+          "raw_remapped": {
+            "volume_m3": 1530402419342.5303,
+            "salinity_psu_m3": 51511675468354.13,
+            "temperature_c_m3": 22886494021103.945
+          },
+          "reconstructed_seam": {
+            "volume_m3": 1530402419342.5303,
+            "salinity_psu_m3": 51460072456866.25,
+            "temperature_c_m3": 22892187701576.574
+          },
+          "archived_publication": {
+            "volume_m3": 1530402416924.2722,
+            "salinity_psu_m3": 51460072108991.914,
+            "temperature_c_m3": 22892188458182.047
+          }
+        }
+      ],
+      "radar": {
+        "all": {
+          "pairs": 33601,
+          "hours": 49,
+          "scores": {
+            "raw_surface2m": {
+              "pairs": 33601,
+              "vector_rmse_m_s": 0.2161078517103406,
+              "east_bias_m_s": -0.03263001814057128,
+              "north_bias_m_s": 0.005873138346352503,
+              "speed_mae_m_s": 0.10589961950585186,
+              "complex_correlation": 0.6923804799008733,
+              "veering_degrees": -9.987061731224301,
+              "direction_pairs": 31480,
+              "direction_mae_degrees": 34.058091683363
+            },
+            "published_surface2m": {
+              "pairs": 33601,
+              "vector_rmse_m_s": 0.21413980826801324,
+              "east_bias_m_s": -0.031245428233181608,
+              "north_bias_m_s": 0.012606981489382192,
+              "speed_mae_m_s": 0.10218396235516487,
+              "complex_correlation": 0.6914932767232738,
+              "veering_degrees": -10.271350587532806,
+              "direction_pairs": 31480,
+              "direction_mae_degrees": 34.24316012127395
+            },
+            "raw_upper100m": {
+              "pairs": 33601,
+              "vector_rmse_m_s": 0.2652771015091175,
+              "east_bias_m_s": -0.034312168071639185,
+              "north_bias_m_s": 0.1602739060563797,
+              "speed_mae_m_s": 0.13169574631850728,
+              "complex_correlation": 0.32547655089162464,
+              "veering_degrees": 3.1056895332089995,
+              "direction_pairs": 31480,
+              "direction_mae_degrees": 63.00814905691532
+            },
+            "published_upper100m": {
+              "pairs": 33601,
+              "vector_rmse_m_s": 0.26703978761287606,
+              "east_bias_m_s": -0.03292869469909092,
+              "north_bias_m_s": 0.16704267993887703,
+              "speed_mae_m_s": 0.13330256152001319,
+              "complex_correlation": 0.30609391735665703,
+              "veering_degrees": 3.28134204806513,
+              "direction_pairs": 31480,
+              "direction_mae_degrees": 64.31753251257219
+            },
+            "raw_top_level": {
+              "pairs": 33601,
+              "vector_rmse_m_s": 0.2180494459335467,
+              "east_bias_m_s": -0.01941501469802599,
+              "north_bias_m_s": -0.011414995719695108,
+              "speed_mae_m_s": 0.11042210839033077,
+              "complex_correlation": 0.7033447801848628,
+              "veering_degrees": -7.283570290362567,
+              "direction_pairs": 31480,
+              "direction_mae_degrees": 32.6552239236759
+            }
+          },
+          "gate": "pass"
+        },
+        "Reyes_Bodega": {
+          "pairs": 10343,
+          "hours": 49,
+          "scores": {
+            "raw_surface2m": {
+              "pairs": 10343,
+              "vector_rmse_m_s": 0.16650136877913985,
+              "east_bias_m_s": 0.04594561767735156,
+              "north_bias_m_s": -0.040974366435108316,
+              "speed_mae_m_s": 0.09352606056577152,
+              "complex_correlation": 0.841527768432306,
+              "veering_degrees": 9.89591529494501,
+              "direction_pairs": 9692,
+              "direction_mae_degrees": 22.62045125227791
+            },
+            "published_surface2m": {
+              "pairs": 10343,
+              "vector_rmse_m_s": 0.16260084290905144,
+              "east_bias_m_s": 0.04115741736891024,
+              "north_bias_m_s": -0.03575657277500846,
+              "speed_mae_m_s": 0.09070602442870067,
+              "complex_correlation": 0.840487613595911,
+              "veering_degrees": 8.962354923322113,
+              "direction_pairs": 9692,
+              "direction_mae_degrees": 22.370248878425105
+            },
+            "raw_upper100m": {
+              "pairs": 10343,
+              "vector_rmse_m_s": 0.19105129932346204,
+              "east_bias_m_s": 0.0393289925413012,
+              "north_bias_m_s": 0.11000545511394937,
+              "speed_mae_m_s": 0.103996837420106,
+              "complex_correlation": 0.7006001658911181,
+              "veering_degrees": 24.253447367789075,
+              "direction_pairs": 9692,
+              "direction_mae_degrees": 43.73702033895997
+            },
+            "published_upper100m": {
+              "pairs": 10343,
+              "vector_rmse_m_s": 0.19255257913771517,
+              "east_bias_m_s": 0.03455871960018286,
+              "north_bias_m_s": 0.1152631616304902,
+              "speed_mae_m_s": 0.1078638094504646,
+              "complex_correlation": 0.6856757032392174,
+              "veering_degrees": 22.919575451812598,
+              "direction_pairs": 9692,
+              "direction_mae_degrees": 43.84136813322895
+            },
+            "raw_top_level": {
+              "pairs": 10343,
+              "vector_rmse_m_s": 0.17741750246862686,
+              "east_bias_m_s": 0.059239621779998634,
+              "north_bias_m_s": -0.05812615486155654,
+              "speed_mae_m_s": 0.10243027096660998,
+              "complex_correlation": 0.8469034200723027,
+              "veering_degrees": 11.697705338443672,
+              "direction_pairs": 9692,
+              "direction_mae_degrees": 23.00186207906114
+            }
+          },
+          "gate": "pass"
+        },
+        "join": {
+          "pairs": 3587,
+          "hours": 49,
+          "scores": {
+            "raw_surface2m": {
+              "pairs": 3587,
+              "vector_rmse_m_s": 0.2553781633172027,
+              "east_bias_m_s": -0.16579958558433935,
+              "north_bias_m_s": 0.07251057071486322,
+              "speed_mae_m_s": 0.11395398547498978,
+              "complex_correlation": 0.7365144791433015,
+              "veering_degrees": -41.80788518455563,
+              "direction_pairs": 3400,
+              "direction_mae_degrees": 50.45225584000803
+            },
+            "published_surface2m": {
+              "pairs": 3587,
+              "vector_rmse_m_s": 0.2527894843487111,
+              "east_bias_m_s": -0.15948969348875408,
+              "north_bias_m_s": 0.06483787442286347,
+              "speed_mae_m_s": 0.11211599093006998,
+              "complex_correlation": 0.7473628513785215,
+              "veering_degrees": -40.96580811487946,
+              "direction_pairs": 3400,
+              "direction_mae_degrees": 48.94239847183002
+            },
+            "raw_upper100m": {
+              "pairs": 3587,
+              "vector_rmse_m_s": 0.3276172133389838,
+              "east_bias_m_s": -0.14722979313003123,
+              "north_bias_m_s": 0.22871175946576291,
+              "speed_mae_m_s": 0.1637758147825353,
+              "complex_correlation": 0.2516591174841013,
+              "veering_degrees": -73.68392551949395,
+              "direction_pairs": 3400,
+              "direction_mae_degrees": 88.32366144790936
+            },
+            "published_upper100m": {
+              "pairs": 3587,
+              "vector_rmse_m_s": 0.3223549108287576,
+              "east_bias_m_s": -0.14093232239560183,
+              "north_bias_m_s": 0.22104962410978485,
+              "speed_mae_m_s": 0.1652926381077622,
+              "complex_correlation": 0.2776250109161553,
+              "veering_degrees": -66.53087820249627,
+              "direction_pairs": 3400,
+              "direction_mae_degrees": 86.0152146080131
+            },
+            "raw_top_level": {
+              "pairs": 3587,
+              "vector_rmse_m_s": 0.2445202889290714,
+              "east_bias_m_s": -0.15339409729971523,
+              "north_bias_m_s": 0.05657482901537605,
+              "speed_mae_m_s": 0.10933663370888222,
+              "complex_correlation": 0.7531921912467734,
+              "veering_degrees": -37.42148093324135,
+              "direction_pairs": 3400,
+              "direction_mae_degrees": 46.6952498085007
+            }
+          },
+          "gate": "pass"
+        },
+        "Half_Moon": {
+          "pairs": 2848,
+          "hours": 49,
+          "scores": {
+            "raw_surface2m": {
+              "pairs": 2848,
+              "vector_rmse_m_s": 0.21958762533858694,
+              "east_bias_m_s": -0.042849557548236314,
+              "north_bias_m_s": -0.055714582083658495,
+              "speed_mae_m_s": 0.12622291091468674,
+              "complex_correlation": 0.7015559187511774,
+              "veering_degrees": -20.4993253079991,
+              "direction_pairs": 2575,
+              "direction_mae_degrees": 36.49544864532326
+            },
+            "published_surface2m": {
+              "pairs": 2848,
+              "vector_rmse_m_s": 0.21042245590949404,
+              "east_bias_m_s": -0.03889513599999569,
+              "north_bias_m_s": -0.042964139431982344,
+              "speed_mae_m_s": 0.11750352150871488,
+              "complex_correlation": 0.6962507093644235,
+              "veering_degrees": -19.226944234038662,
+              "direction_pairs": 2575,
+              "direction_mae_degrees": 36.25215375675722
+            },
+            "raw_upper100m": {
+              "pairs": 2848,
+              "vector_rmse_m_s": 0.21163482395019745,
+              "east_bias_m_s": -0.029140615214202442,
+              "north_bias_m_s": 0.08779886287820875,
+              "speed_mae_m_s": 0.11100386157623923,
+              "complex_correlation": 0.4484546286436622,
+              "veering_degrees": -4.781875468137305,
+              "direction_pairs": 2575,
+              "direction_mae_degrees": 48.80395685239685
+            },
+            "published_upper100m": {
+              "pairs": 2848,
+              "vector_rmse_m_s": 0.21226761383582093,
+              "east_bias_m_s": -0.025261425283100363,
+              "north_bias_m_s": 0.1005622498196336,
+              "speed_mae_m_s": 0.11215034572681126,
+              "complex_correlation": 0.4212131479752214,
+              "veering_degrees": 1.5509575530891193,
+              "direction_pairs": 2575,
+              "direction_mae_degrees": 49.53592712458309
+            },
+            "raw_top_level": {
+              "pairs": 2848,
+              "vector_rmse_m_s": 0.22920912472827057,
+              "east_bias_m_s": -0.026168873073872286,
+              "north_bias_m_s": -0.076515366038508,
+              "speed_mae_m_s": 0.13952924271658193,
+              "complex_correlation": 0.7060314571778677,
+              "veering_degrees": -17.14855564070625,
+              "direction_pairs": 2575,
+              "direction_mae_degrees": 33.650217264270935
+            }
+          },
+          "gate": "pass"
+        },
+        "shelf": {
+          "pairs": 13218,
+          "hours": 49,
+          "scores": {
+            "raw_surface2m": {
+              "pairs": 13218,
+              "vector_rmse_m_s": 0.23532289335800768,
+              "east_bias_m_s": -0.022951809999874402,
+              "north_bias_m_s": 0.034227190711525475,
+              "speed_mae_m_s": 0.11264120003039782,
+              "complex_correlation": 0.6393008909065319,
+              "veering_degrees": -7.988786654850464,
+              "direction_pairs": 12413,
+              "direction_mae_degrees": 35.611385442947544
+            },
+            "published_surface2m": {
+              "pairs": 13218,
+              "vector_rmse_m_s": 0.23552273681329133,
+              "east_bias_m_s": -0.026259417497824403,
+              "north_bias_m_s": 0.036073421600808474,
+              "speed_mae_m_s": 0.11205525299859848,
+              "complex_correlation": 0.6382797057892439,
+              "veering_degrees": -9.056663636349878,
+              "direction_pairs": 12413,
+              "direction_mae_degrees": 35.679845942558806
+            },
+            "raw_upper100m": {
+              "pairs": 13218,
+              "vector_rmse_m_s": 0.31597704866728615,
+              "east_bias_m_s": -0.02926614886403127,
+              "north_bias_m_s": 0.22175190012752607,
+              "speed_mae_m_s": 0.15359466595357035,
+              "complex_correlation": 0.09747221800295643,
+              "veering_degrees": 81.65330614375273,
+              "direction_pairs": 12413,
+              "direction_mae_degrees": 84.99836643452448
+            },
+            "published_upper100m": {
+              "pairs": 13218,
+              "vector_rmse_m_s": 0.3174172704714481,
+              "east_bias_m_s": -0.03253421498784914,
+              "north_bias_m_s": 0.2236291614943009,
+              "speed_mae_m_s": 0.15454426520729664,
+              "complex_correlation": 0.07670512536356319,
+              "veering_degrees": 90.63185746695986,
+              "direction_pairs": 12413,
+              "direction_mae_degrees": 85.99975782619266
+            },
+            "raw_top_level": {
+              "pairs": 13218,
+              "vector_rmse_m_s": 0.2340180361234661,
+              "east_bias_m_s": -0.013476370787637368,
+              "north_bias_m_s": 0.019977991483498728,
+              "speed_mae_m_s": 0.11304228584902364,
+              "complex_correlation": 0.6548083976097238,
+              "veering_degrees": -5.904793941982406,
+              "direction_pairs": 12413,
+              "direction_mae_degrees": 34.52910799262158
+            }
+          },
+          "gate": "pass"
+        }
+      }
+    }
+  }
+}

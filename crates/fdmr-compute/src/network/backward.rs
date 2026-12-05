@@ -64,6 +64,7 @@ impl NetworkTracer {
                             t: end,
                             mass: p.mass,
                             weathering: p.weathering,
+                            bound: p.bound,
                         });
                     } else {
                         // Reversed, nothing is exported or withdrawn: only

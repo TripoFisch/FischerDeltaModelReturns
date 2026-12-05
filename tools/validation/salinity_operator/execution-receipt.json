@@ -1,0 +1,277 @@
+{
+  "status": "completed",
+  "baseline_commit": "36d350b359a3c3c549ec613bd45c665537447564",
+  "classification": "Reused or previously exposed conditional historical experiments. No production configuration or deployment change. Not as-issued or probabilistic14-day validation.",
+  "factorial": {
+    "source_archive": {
+      "baseline_commit": "36d350b359a3c3c549ec613bd45c665537447564",
+      "source_archive_sha256": "61845909584ce2e2a5d85ccae627edf0835bfebcb648116fbc7dc818aeb15457",
+      "bytes": 75847585,
+      "plan_sha256": "d0b1164ea117999a3a39ba747d85478838f1b5f68c11d19574a4b194138bd435",
+      "freeze_utc": "2026-12-05T03:12:02.218514+00:00",
+      "note": "Overlay source, test and plan frozen before any new model outcome; exact archive SHA identifies executed bytes.",
+      "time_provenance": "Local source archive completion mtime in UTC",
+      "revision": "f2: explicit-index validation before coercion; pool-free API driver fixture. No model outcomes from f1."
+    },
+    "declaration_signature": "06997ead4938240741f891eb89b2ee497a1758f86db0c8c7a60191daf3d38ae6",
+    "event_cpu_s": 944.593958722,
+    "audit": {
+      "passed": true,
+      "checks": 118090,
+      "station_branch_panel_rows": 1104,
+      "accepted_daily_branch_rows": 15410,
+      "max_normalized_inventory_residual": 1.6433558395718452e-09,
+      "case_support": {
+        "sep03": {
+          "physical_common_samples": 10679,
+          "causal_baseline_common_samples": 10614,
+          "physical_expected_samples": 10752
+        },
+        "sep18": {
+          "physical_common_samples": 10669,
+          "causal_baseline_common_samples": 10643,
+          "physical_expected_samples": 10752
+        },
+        "oct03": {
+          "physical_common_samples": 10661,
+          "causal_baseline_common_samples": 10596,
+          "physical_expected_samples": 10752
+        },
+        "reserved_oct18": {
+          "physical_common_samples": 10646,
+          "causal_baseline_common_samples": 10512,
+          "physical_expected_samples": 10752
+        },
+        "nov02": {
+          "physical_common_samples": 10629,
+          "causal_baseline_common_samples": 10203,
+          "physical_expected_samples": 10752
+        },
+        "storm_nov17": {
+          "physical_common_samples": 10519,
+          "causal_baseline_common_samples": 10492,
+          "physical_expected_samples": 10752
+        }
+      },
+      "scope": "No research metric imports. Exact saved masks, all daily and quarter-hour errors, regimes, regional aggregates, harms and analysis ledgers. Tidal least-squares implementation is reviewed separately, not independently reimplemented here.",
+      "sha256": {
+        "common-support.npz": "61bd8e14809cf7b7829d4aa5f2266021068506a159ad665c48f51215e0165de6",
+        "cycle-overlay-f3.json": "231dd4b541aac2dc9e95fd5818d4fcea070a4769485d8b968cf05c774756c66d",
+        "declaration.json": "d4e367f159fb40046698c749145251965175c19969ea46249fc6876c1cb9d1e2",
+        "hardening-v4.json": "29d990cf86762b75284458617ae5c90a3206db1cc3da380429a7339a8a255673",
+        "nov02.json": "98fe0e8dcc7ff6814be0b5c9e7a5814c3186c60e437342c9d61006cc70c2aad8",
+        "nov02.npz": "fb5202b1d3cbed5f0ced6dcf718310d0523258ab18dcf85e7d5946b278259066",
+        "oct03.json": "bfabd2abe548fc60c3a8a353904cee51f4015413d1752ade4c28a786c854c08d",
+        "oct03.npz": "fef64ca382676eab326713c4f6ee6dbcf21f715b2929d3429956f695cb2a8800",
+        "postprocess-delta-p1.json": "d8d72545f6ca12b453915f4caae5347c0ca408efb2bed7ca7b183bbdf2c52bf3",
+        "reserved_oct18.json": "26b310d705f057f0561acc7e45243bbbc864c89f5423ddc72a49564e3f73f888",
+        "reserved_oct18.npz": "a74d6cb3a52c246507d41bec1a6522c2624f2e839a67bec7424318fd01218977",
+        "results.json": "a8d19fdda2e8c1e1aeec58bfb9d600ffe65c05ad1ae6a0c0f7586003e8a4fb45",
+        "sep03.json": "3ea63f755245bfe1c6ba58fd9e26f09fe550f4a715602df5d203d232a31e44dd",
+        "sep03.npz": "363604466c07c6b1f8cd9859c07d5c8cf41a4ff57c35e7cb1059173eb44b6c11",
+        "sep18.json": "c7a0862e47dd37b902b71fd7fa4b0f4bb583f25e8de0e7c1f5afad7650531c12",
+        "sep18.npz": "a6e29b9f11ee13e6c7272b2e4a6199a95eec66022f6d29a61ac2e3515966c2ac",
+        "source-delta-f1.json": "53901c571a3e4caa91eedb0e01def99d0ece6af175dbd13451a346ff7c43c3b2",
+        "source-delta-f2.json": "acd868af492c1afa90f2e1f5b58b778ffd1a08e0eb141362621b633204f89926",
+        "storm_nov17.json": "6ea55d987c11e7a110649195d92d6e6bf01b733ee0dc7689e06fa2bd0c4ab8cd",
+        "storm_nov17.npz": "b6a2ae7a6826147d122d441db6aa2de4c79cb4d11b7b1baab2908ee6b5320a2a"
+      },
+      "auditor_sha256": "9d781e39efb93a7934b81aefe3ed2b0786c28c846e1fa27111c689526c402084"
+    }
+  },
+  "cycling": {
+    "overlay": {
+      "sha256": "2d5a1a827b8b1cb4b7f6d0f8d3dde83f61ae935ef14a3a95add70a8ddad0b727",
+      "base_source_archive_sha256": "61845909584ce2e2a5d85ccae627edf0835bfebcb648116fbc7dc818aeb15457",
+      "files": {
+        "tools/validation/salinity_operator/cycle.py": "c0363ef26d3829681b597d95229a84c4eb50159cf8cf77d4b0b452ca1bba2fdb",
+        "tools/validation/salinity_operator/cycle-plan.json": "eb4e65a9d3ff3b3bcf163b56bcc2298f74df533f936911b2f1dc09a6fa453dc3",
+        "tools/validation/salinity_operator/cycle_score.py": "b541cd431e5565edbd1f92cd2b9c86b03ccd7c606494f3a1f69ba5af522df05d",
+        "tools/validation/salinity_operator/score.py": "568954880bea4fab853c1d8c373672d9e8533f4007a693d9ec58b4c1dda36351",
+        "tools/validation/salinity_operator/README.md": "7144075150900c4b3fa0831f003704e14b682a8a3b43de612c81895972077de6",
+        "docs/lab-notebook/entries/salinity-operator-cycling.json": "b3f0717bce92bdf11a59b3ad7de4491e900f326838e6f29a8df3a588bffdb8c4"
+      },
+      "frozen_utc": "2026-12-05T03:20:45.824811+00:00",
+      "note": "Cycling schedule and10km setting declared before first-factorial score inspection."
+    },
+    "declaration_signature": "880ef7c015bb5eeff1c344146f67197f08369fedac566bf8190c36759b031aed",
+    "event_cpu_s": 984.372538706,
+    "audit": {
+      "passed": true,
+      "checks": 109498,
+      "station_branch_panel_rows": 1104,
+      "accepted_daily_branch_rows": 15410,
+      "max_normalized_inventory_residual": 1.6433558395718452e-09,
+      "case_support": {
+        "sep03": {
+          "physical_common_samples": 10679,
+          "causal_baseline_common_samples": 10614,
+          "physical_expected_samples": 10752
+        },
+        "sep18": {
+          "physical_common_samples": 10669,
+          "causal_baseline_common_samples": 10643,
+          "physical_expected_samples": 10752
+        },
+        "oct03": {
+          "physical_common_samples": 10661,
+          "causal_baseline_common_samples": 10596,
+          "physical_expected_samples": 10752
+        },
+        "reserved_oct18": {
+          "physical_common_samples": 10646,
+          "causal_baseline_common_samples": 10512,
+          "physical_expected_samples": 10752
+        },
+        "nov02": {
+          "physical_common_samples": 10629,
+          "causal_baseline_common_samples": 10203,
+          "physical_expected_samples": 10752
+        },
+        "storm_nov17": {
+          "physical_common_samples": 10519,
+          "causal_baseline_common_samples": 10492,
+          "physical_expected_samples": 10752
+        }
+      },
+      "scope": "No research metric imports. Exact saved masks, all daily and quarter-hour errors, regimes, regional aggregates, harms and analysis ledgers. Tidal least-squares implementation is reviewed separately, not independently reimplemented here.",
+      "sha256": {
+        "common-support.npz": "61bd8e14809cf7b7829d4aa5f2266021068506a159ad665c48f51215e0165de6",
+        "declaration.json": "ef549e86ef296c0cbd75090aa804394762f2d6c9cbc23e803c488f95ac79f2f7",
+        "nov02.json": "8ed2f10be82c8c65878da4bda4330e454d59664645a9be8853ff58510c2fec6a",
+        "nov02.npz": "523a3e8c949a284475fe2926a6057a3dc325abccbdb8c5567c1b9277884daa54",
+        "oct03.json": "224125bdb287a50e47b857da32d9dfb04025af875ad90b4321e78c86be510162",
+        "oct03.npz": "0278a5f577f6a057fdf0f2a0d88997d3c9debd15e2fabea3dd8108acedd0e394",
+        "reserved_oct18.json": "2cded61cf9eb6c52570f9fae364d784a145863910465f98343e9ea115b3fcba5",
+        "reserved_oct18.npz": "c84c2614618dcde4323ad1f74140f1057d6f36a4c02b948d57c3051c317e1231",
+        "results.json": "d85a5ca6cc9bc83c04f7c2f4ff35726a2d374f071d8451705c221d23b98f0ccf",
+        "sep03.json": "6b1ae5ec40bf611505cad867bec54a72dd19a5782f3474d1378956d3e0d25780",
+        "sep03.npz": "8c7d33cf245fdd03218404160ed1f593ad4c85eeca1cb494cc6553ee0277031e",
+        "sep18.json": "c9ffd39561235a6a77ea4ffa8957271ef9ac1eaf943eb10abdc760b68a965f74",
+        "sep18.npz": "1ca522af9ae61ac9e69580d4d40899387f2743f8747e451f602e423699b85343",
+        "storm_nov17.json": "0b9f605834e8100e4e011cfb08f6f66cec7ad713855be39fe8680c55515ae0c2",
+        "storm_nov17.npz": "1eba845c284fb05c44fa7a7ad85d3f295eaed6725b6d7ff8a8accae615677dd6"
+      },
+      "auditor_sha256": "9d781e39efb93a7934b81aefe3ed2b0786c28c846e1fa27111c689526c402084"
+    }
+  },
+  "postprocessor": {
+    "sha256": "406f243bc865bf7f8ade3b38314efb130a5ba2b60d212a044242ef060b56f882",
+    "files": {
+      "tools/validation/salinity_operator/score.py": "568954880bea4fab853c1d8c373672d9e8533f4007a693d9ec58b4c1dda36351",
+      "tools/validation/salinity_operator/run.py": "f60c0ee5d02026900b4c563f578372304d02f0c9d01bbc69f08dc05e23aa877d",
+      "tools/validation/salinity_attribution/run.py": "a3d1af04f37863761da208fb43e476e8dec97a7c1b31a9b8f49b7b57b31112db",
+      "tools/validation/salinity_attribution/metrics.py": "d3132e49a2ecf7f204068c6cd364890f03be02985154a2ce32fd30e1bc99e13b",
+      "tools/validation/salinity_matched_reference/score.py": "a4233e4b7418e0670229c0131fb1d294cd801f1d0cb6c179ddb683251d459b8f",
+      "tools/validation/salinity_matched_reference/run.py": "4d95b981feb33e7d24baae954008e5b76e838b17eeb0cd82b9df1e72184f2e78"
+    },
+    "frozen_utc": "2026-12-05T03:17:12.086417+00:00"
+  },
+  "hardening": {
+    "overlay": {
+      "classification": "Post-experiment hardening; not the frozen f2/f3 runtime. Explicit configured location validation and isolated pool numerical dtype fix.",
+      "base_archive_sha256": "61845909584ce2e2a5d85ccae627edf0835bfebcb648116fbc7dc818aeb15457",
+      "archive_sha256": "112422657d5f6b462683faf28ae2b50612f022788e12a19590bbfbd1c1e7f0d3",
+      "files": {
+        "python/fdmr_plugins/transport/__init__.py": "9f7bbfe624fd6ab5dc59e627ccf91e1fdebb9652e0a098f364aa9db49ec906d7",
+        "python/fdmr_plugins/transport/observation.py": "cdae968c6a8cbcf70a4830dd82bd99b7e34a2e28e720b0476573fce8b9650265",
+        "python/fdmr_plugins/transport/assimilate.py": "9f30238249e4aef0d0e175d549db5ca89634d1dfd34546e29aafd60d70dc8201",
+        "python/fdmr_plugins/dsm2/qual_driver.py": "506543c22aedea5569c7bacd7370fb7e1104a2c251ef4a9d8fcbf71aa89bf6ce",
+        "python/fdmr_runner/assimilation.py": "3b3b97745c9a769f7f69aa2d1070168f21c890d6be67fcbf286b1ec17de369c5",
+        "python/tests/test_observation_operator.py": "4dd8578ce01772b67ef9b3a347aa14ae47c05a306908812c30e8d1296070e12d"
+      }
+    },
+    "native_tests_passed": 134,
+    "native_test_cpu_s": 5.271,
+    "scope": "Post-scoring source: configured explicit coordinates validated before legacy clamping; isolated pools with no channel openings accumulate external fluxes in floating point. Scored source histories remain f2/f3."
+  },
+  "resources": {
+    "slice": "fdmr-research-hour.slice",
+    "per_event_cpu_quota": "100%",
+    "per_event_memory": "1.5GiB",
+    "swap": 0,
+    "max_concurrent_event_jobs": 6,
+    "peak_per_event_journal": "1.1G (rounded systemd journal report)",
+    "timeout_start_sec": 900,
+    "blas_threads": 1,
+    "normal_worker": "Root coordinator owns pause/restoration; child did not toggle it.",
+    "weather": "GEFS unchanged."
+  },
+  "failed_preflights": [
+    {
+      "unit": "fdmr-delta-operator-oct03-f1",
+      "outcome": "27 passed,1 failed before replay. Isolated pool fixture uncovered existing integer accumulation bug. f2 isolates sampling fixture; later v4 fixes actual bug with analytical mass tests."
+    },
+    {
+      "unit": "fdmr-delta-hardening-v4",
+      "outcome": "Broad collection failed on missing optional pyproj in unrelated test_lateral_runoff; no full-suite claim."
+    },
+    {
+      "unit": "fdmr-delta-hardening-focused-v4",
+      "outcome": "Test filename typo test_assimilate.py; corrected to existing test_assimilation.py in successful134-test v4b invocation."
+    }
+  ],
+  "evidence_archive": {
+    "public_archives": {
+      "event-sep03.tar.gz": {
+        "bytes": 5305717,
+        "sha256": "90762fbc1e0c9c0e38881656c4bedaad67f8ad741ba6deb30faf8873f22810dc"
+      },
+      "event-sep18.tar.gz": {
+        "bytes": 5310505,
+        "sha256": "7eedf059a9a5aac2760e66af5e0cc7f0901adc9adb1703251425c9f8e7bb8c5c"
+      },
+      "event-oct03.tar.gz": {
+        "bytes": 5316542,
+        "sha256": "d6b953a0964a3ce4db3184b4462f21c659477331ab1f0ee82f4bb49ae34fa52f"
+      },
+      "event-reserved_oct18.tar.gz": {
+        "bytes": 5318160,
+        "sha256": "923399816eba6a7594caa063517ff99bc0abf1bdf15b5a801289f1dcd875bbb0"
+      },
+      "event-nov02.tar.gz": {
+        "bytes": 5309811,
+        "sha256": "66db4b2c64c474620daf4678bcc5a07f60efecf30516583b3d58b0868c871b81"
+      },
+      "event-storm_nov17.tar.gz": {
+        "bytes": 5310618,
+        "sha256": "c6ccfbc2763efdbd0a3c9bcc99995066b4a16feaab415a6599b2f9deab9fa874"
+      },
+      "scores-support.tar.gz": {
+        "bytes": 2384319,
+        "sha256": "299fd6763cba789fc083441210aef08fc28d70f38cae14f7311f731de631499d"
+      },
+      "frozen-source.tar.gz": {
+        "bytes": 5779563,
+        "sha256": "29eeb426096687f60ea2827e666000e5286b4b029215fa04fc0df91197e1ce2e"
+      }
+    },
+    "private_master_sha256": "f30c45629b134e5a1fb7e2bb62908db17c7d29dfba5a2edb235bba303dc75938",
+    "member_count": 821,
+    "scope": "Eight bounded public archives reproduce every member of the private master. Six events each include both factorial and cycling trajectories/receipts; shared score/support and frozen-source files are separate."
+  },
+  "limitations": [
+    "All six events reused or previously exposed, eight target gauges excluded from assimilation. Latest revisions do not establish historical availability.",
+    "Same known own-water and old Martinez forcing; prescribed land, depth-averaged old geometry, no direct flooded-basin analysis.",
+    "Models and causal controls have explicitly separate saved shared masks. Site-specific controls may use pre-origin target observations; assimilation never uses targets.",
+    "Tidal fits reviewed, not independently reimplemented by audit.py.",
+    "Complete forcing/native binary are hash-addressed inputs on compute rather than embedded in public archive."
+  ],
+  "report_files_sha256": {
+    "RESULTS.md": "0125a2879dcd10b448e3cf9149cc4b07d7ed9d21e1d53349555469fe634f58dd",
+    "summary.json": "b6f169aacc27dac8b34176f29b31ce98b7fa642bb33194c25a97424233d3ad49",
+    "audit.py": "9d781e39efb93a7934b81aefe3ed2b0786c28c846e1fa27111c689526c402084",
+    "summarize.py": "92526d19ba8bcbaadbd76bf8e4208d8e26d0389c99a658a03c2e644d8ef60ac6"
+  },
+  "byte_audit": {
+    "passed": true,
+    "archive_member_checks": 821,
+    "executed_source_declaration_checks": {
+      "delta": 208,
+      "delta-cycle": 209
+    },
+    "public_archives": 8,
+    "max_public_archive_bytes": 5779563,
+    "scope": "All public archive members and declared executed source files match their hashes; f3 overlay source/ prefix resolved explicitly. External inputs remain hash-addressed separately."
+  }
+}

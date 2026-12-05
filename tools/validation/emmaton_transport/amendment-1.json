@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "recorded_at_utc": "2026-12-05T02:25:44Z",
+  "original_plan_sha256": "6239097909961963501a25cb3a64f0369e3079f3c53f0e4d74505b62131a3530",
+  "original_source_archive_sha256": "fc9031bb5c8505c9ca2ee3f10b9189e19a57816df2b94a3d31870e00f92a04f5",
+  "status_when_amended": "Original analytic controls completed; first baseline interval failed before any field scores or numerical refinement histories. Failure retained.",
+  "original_failure": {"record":289,"raw_inventory_residual":-0.6176505184266716,"raw_normalized_residual":1.4804545440357702e-8,"independently_reconstructed_junction_term":-0.6176505241238157,"volume_floor_term":0.0,"unexplained_absolute_residual":5.697144089822359e-9,"maximum_nonboundary_water_imbalance_m3s":0.0004934362605126807},
+  "accounting_amendment": "Keep and report every raw residual and original-threshold failure. Independently reconstruct prescribed nonboundary water imbalance B=sum((Qout-Qin)*integral(Cnode dt)), with signed external node flows and reservoir openings. Reconstruct existing channel/pool floor term F=sum(C*(max(V,MIN_VOLUME)-V)) at start minus end. Apply unchanged normalized 1e-8 tolerance to raw-B-F. No state, source, concentration, flow or parameter is corrected. The weekly raw normalized 1e-6 gate is unchanged.",
+  "scope_guard": "This archived-HYDRO diagnostic rejects flooded-basin networks. Tiny unresolved nonmixed-node loads remain in the unexplained residual and can still fail the gate. Explained water imbalance is not raw conservation.",
+  "regression_controls": ["Imposed nonboundary water imbalance is fully reported and ordinary transport state remains exactly unchanged.","A changing subminimum channel volume has an explicit signed floor contribution.","An artificially injected unrecorded cell concentration change still fails the unchanged unexplained-error tolerance."],
+  "review": "Coordinator approved the narrow accounting explanation subject to code review; an independent agent confirmed formula/signs against Transport.step. Fresh source bytes and declaration are required before rerun.",
+  "resource_amendment": "User increased server allowance to 80 percent of the box. Prepare, analytic and exact-baseline gates remain serial at one CPU/eight GiB. Only after baseline parity passes, the three disjoint immutable-source variants may run concurrently at one CPU/eight GiB each (24 GiB total scientific limits). Supervisor restores normal worker after every child completes or is stopped; GEFS remains enabled. TimeoutStartSec remains 45 minutes. Scientific cases, observations and tolerances are unchanged.",
+  "launcher_correction": "A completed RemainAfterExit oneshot is still active, so systemd-run --wait does not finish merely when its main process exits. Poll process/substate, capture receipts, then stop completed child units; do not infer active means computing. Preserve the completed diagnostic attempt and runtime receipts."
+}

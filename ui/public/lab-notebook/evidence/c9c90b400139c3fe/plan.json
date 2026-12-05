@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "classification": "Research loss/storage experiment with independent mapped parameters; no production promotion",
+  "frozen_before_new_model_scores": true,
+  "catchment": "dry-creek-mokelumne",
+  "gauge": "USGS-11329500",
+  "area_km2": 842.9,
+  "routing_lag_hours": 7.9,
+  "baseline_curve_number": 77.0,
+  "soil_geometry": "USDA SSURGO mapunits intersecting all210 existing production2km catchment sample points; equal point weighting and official component percentages; do not use StreamCat's2332.97km2 upstream watershed",
+  "soil_profile": "Upper100cm, capped at reported lithic/paralithic/densic bedrock or first unparameterized horizon; horizons must begin at surface and be contiguous. Depth-weighted measured/reported saturation,33kPa and1500kPa water fractions; harmonic mean vertical conductivity, using NRCS low/representative/high values without fitting.",
+  "soil_method": "HEC deficit-and-constant structure: rain fills the available soil-water deficit first; at saturation the remaining rain infiltrates/percolates at the profile constant rate; remaining rain is direct runoff. ReferenceET removes only stored water above wilting. Storage persists through dry periods; no24h reset.",
+  "unknown_soils": "Retain explicit unsupported area fraction. Primary hybrid leaves currentCN on that fraction; separately report lower unknown-runoff bound0 and upper boundallrain. Neither bound is asserted as reality. Its unresolved abstraction is not renamed measured deep loss.",
+  "primary_case": "representative conductivity, initialfieldcapacity, unchangedCN on unsupported fraction",
+  "uncertainty": "Report all27 combinations of conductivity low/representative/high, initialwilting/fieldcapacity/saturation and unknownfraction runoff zero/CN/allrain. No outcome-based parameter selection; these are sensitivity bounds, not a calibrated probability distribution.",
+  "land_cover": "Mapped soil components identify rock/water/urban or missing profiles explicitly. Any NLCD fraction acquired must use actual catchment geometry and be reported, not silently treated as directly connected impervious area.",
+  "ET": "Catchment gridMET short-grass referencePET, uniformly allocated over documented07Z-to07Z days; modelET limited by available soil water. This is an atmospheric-demand proxy, not measured catchment actualET; no fitted crop coefficient.",
+  "existing_windows": [
+    {"name": "known_nov18", "start": "2026-11-18T12:00:00Z", "end": "2026-11-23T12:00:00Z", "forcing": "frozen StageIV and separate nativeMRMS", "initialization_hours": 240},
+    {"name": "known_nov29", "start": "2026-11-29T12:00:00Z", "end": "2026-12-03T12:00:00Z", "forcing": "frozen StageIV and separate nativeMRMS", "initialization_hours": 240}
+  ],
+  "separate_validation": {"name": "january2026", "start": "2026-01-01T07:00:00Z", "end": "2026-02-01T07:00:00Z", "initialization_start": "2025-11-01T07:00:00Z", "forcing": "gridMET native daily catchment rain andPET", "interpretation": "Calendar window fixed before storage scores; separate wet-season temporal transfer, not an unseen catchment. EarlierCN benchmarks may include these historical dates; no parameters fitted to them."},
+  "matched_support": "Four distinct unflagged valid15minute USGS samples per hour; no bridging. Cases share identical supported hours and forcing. MissingPET/rain truncate contiguous simulation support and are reported, never silently zero-filled.",
+  "comparators": "CurrentCN with identical rain/routing plus pre-origin24-hour median persistence (atleast18supportedhours), rawNWM and strict72h-history NWMstorm where frozen archive supports. Report NWM on separate common cohort; do not manufacture JanuaryNWM data.",
+  "scores": "RMSE,MAE,bias,coveredtotal/excessvolume on sameclock; peak/recession only for complete ungapped nonedge untied observations; full-tail routing conservation and every-hour soil water balance; supported area and unresolvedflux reported explicitly.",
+  "source_availability": "Retrospective observed-forcing diagnostic, not an as-issued forecast. Later-revised soil/meteorology/gauge data explicitly archived. Initialization and parameters do not use post-origin gauge truth.",
+  "promotion_gate": "No promotion from a better fit to knownNovemberstorms. Require improvement overCN and strong baselines on separate validation without unacceptable volume/timing/storage failures; incomplete parameter support and unvalidated uncertainty prevent operationalprobabilistic claims."
+}

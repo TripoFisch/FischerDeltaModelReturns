@@ -1209,6 +1209,31 @@ impl RiverParcels {
         Ok(())
     }
 
+    /// A discrete upstream mass-time hydrograph, retained without replacing it
+    /// by a mean travel time or uniform-duration release. Entries enter at the
+    /// first engine step at or after their timestamp, as regional handoffs do.
+    fn add_hydrograph(&mut self, x: f64, times: Vec<f64>, masses: Vec<f64>) -> PyResult<()> {
+        if !x.is_finite()
+            || x < 0.0
+            || x >= self.t.length()
+            || times.is_empty()
+            || times.len() != masses.len()
+            || times.iter().any(|t| !t.is_finite() || *t < self.t.time())
+            || times.windows(2).any(|w| w[1] < w[0])
+            || masses.iter().any(|m| !m.is_finite() || *m <= 0.0)
+            || !masses.iter().sum::<f64>().is_finite()
+        {
+            return Err(PyValueError::new_err(
+                "finite ordered non-past times and aligned positive masses inside the river required",
+            ));
+        }
+        for (t, mass) in times.into_iter().zip(masses) {
+            self.t
+                .take_parcel(x, t, mass, fdmr_compute::Weathering::default());
+        }
+        Ok(())
+    }
+
     fn step_to(&mut self, t: f64) -> PyResult<()> {
         if !t.is_finite() || t < self.t.time() {
             return Err(PyValueError::new_err(
@@ -1562,9 +1587,17 @@ impl RegionParcels {
         self.region.time()
     }
 
-    /// Run every mesh on to `t` together, passing parcels across the joins.
-    fn step_to(&mut self, t: f64) {
+    /// Run every mesh on to `t` together. Unsupported phase transfers are
+    /// censored in the ledger and fail explicitly instead of relabelling mass.
+    fn step_to(&mut self, t: f64) -> PyResult<()> {
         self.region.step_to(t);
+        let unsupported = self.region.balance().unsupported_at_join;
+        if unsupported > 0.0 {
+            return Err(PyValueError::new_err(format!(
+                "Incomplete transport: {unsupported} kg censored at a join without sediment-bound transport"
+            )));
+        }
+        Ok(())
     }
 
     /// The parcels on mesh `i` now: (tag, x, y, fate, areas): fate -1 in the
@@ -1601,6 +1634,17 @@ impl RegionParcels {
         self.region.balance().lost_at_join
     }
 
+    /// Censored mass whose phase the receiving reach cannot transport, kg.
+    /// Not a prediction of physical removal; positive means an incomplete run.
+    fn unsupported_at_join(&self) -> f64 {
+        self.region.balance().unsupported_at_join
+    }
+
+    /// Whether all handoffs were represented, not a claim of forecast accuracy.
+    fn transport_complete(&self) -> bool {
+        self.region.balance().transport_complete()
+    }
+
     /// Set every mesh's clock (no parcel moves): to start a backward run from
     /// a later time, before adding the parcels to trace (#196).
     fn set_time(&mut self, t: f64) {
@@ -1611,8 +1655,15 @@ impl RegionParcels {
 
     /// Run every mesh back in time to `t` together, passing parcels back
     /// across the joins (#196, `fdmr_compute::Region::step_back_to`).
-    fn step_back_to(&mut self, t: f64) {
+    fn step_back_to(&mut self, t: f64) -> PyResult<()> {
         self.region.step_back_to(t);
+        let unsupported = self.region.balance().unsupported_at_join;
+        if unsupported > 0.0 {
+            return Err(PyValueError::new_err(format!(
+                "Incomplete transport: {unsupported} kg censored at a join without sediment-bound transport"
+            )));
+        }
+        Ok(())
     }
 
     /// The water traced back out by the open sea so far (#196): (mesh, tag,

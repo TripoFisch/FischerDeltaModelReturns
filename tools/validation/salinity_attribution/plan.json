@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "question": "Are the larger salinity errors primarily mean offsets, misplaced tidal variability, or persistent initial-state memory, and which fixed source/state perturbations can materially affect them?",
+  "classification": "Four reused historical conditional transport cases. No untouched holdouts, as-issued forecast, target-calibrated correction, independent-model contest or uniquely identified causal error partition.",
+  "events": [
+    {"name": "oct03", "origin": "2026-10-03T08:00:00Z", "end": "2026-10-17T08:00:00Z"},
+    {"name": "reserved_oct18", "origin": "2026-10-18T08:00:00Z", "end": "2026-11-01T08:00:00Z"},
+    {"name": "nov02", "origin": "2026-11-02T08:00:00Z", "end": "2026-11-16T08:00:00Z"},
+    {"name": "storm_nov17", "origin": "2026-11-17T08:00:00Z", "end": "2026-12-01T08:00:00Z"}
+  ],
+  "stations": ["Old R at Bacon Island", "Middle R at Middle River", "San Joaquin R at Prisoners Point", "Sacramento R at Port Chicago", "Sacramento R at Collinsville", "Sacramento R at Emmaton", "San Joaquin R at Antioch", "San Joaquin R at Jersey Point"],
+  "fixed_groups": {"western": ["Sacramento R at Port Chicago", "Sacramento R at Collinsville", "Sacramento R at Emmaton"], "interior": ["Old R at Bacon Island", "Middle R at Middle River", "San Joaquin R at Prisoners Point", "San Joaquin R at Antioch", "San Joaquin R at Jersey Point"]},
+  "hypotheses": [
+    "A boundary/inventory offset would appear mainly in mean bias; a transport/tidal mismatch would retain large centered error, amplitude distortion or phase difference.",
+    "A continuing Martinez input error and initial inventory error have distinguishable response histories only if their fixed paired sensitivities differ; report collinearity rather than claiming unique attribution.",
+    "The existing archived-versus-own path contrast may reveal where errors arise, but includes expanded geometry/state transfer and seven days of different history, so is not a pure hydraulic-solver contrast."
+  ],
+  "reference_variants": ["archive_prescribed", "ec_free", "ec_once", "kappa_free", "kappa_once", "consistent_free", "consistent_once"],
+  "sensitivity_variants": ["boundary_low", "boundary_high", "initial_low", "initial_high"],
+  "perturbation": {"factors": [0.9, 1.1], "boundary_node": 361, "boundary_name": "mtz", "boundary_path_contains": "/RSAC054/EC/", "boundary_source": "CDEC MRZ as represented by the frozen input; perturb only incoming stage-boundary EC after origin, all other forcing/state unchanged", "initial": "Scale c, cn, cp and cb at the origin by the fixed factor, volumes/forcing unchanged; separately record actual inventory increment. No analysis observations or target-derived factor.", "hydraulics": "Reproduce previous expanded own-water 7-day warmup and 14-day interval; current EC-free baseline must exactly equal the archived EC-free trace and water hashes."},
+  "diagnostics": {
+    "support": "Same timestamps and finite nonnegative observed EC with every variant finite; retain exact station masks. No gap interpolation. Report all eight stations, four cases and all harms.",
+    "errors": "MAE, RMSE, bias, centered RMSE and exact MSE=bias^2+centered_MSE; observed/model means, standard deviations and centered correlation. Matched daily means require48of96 readings.",
+    "regimes": "All days and fixed window days1-3,4-7,8-14. Channel-flow signs use the archived-HYDRO gauge-location flow for every variant: positive>1m3/s, negative<-1m3/s, slack otherwise. These are channel orientation signs, not a declared universal flood/ebb direction.",
+    "tidal": "OLS diagnostic basis intercept, linear trend, sin/cos at M2 speed28.9841042deg/hour and a24h nuisance oscillation on identical matched timestamps. Report M2-like amplitude ratio and wrapped peak-time difference (positive model late), not a resolved multi-constituent harmonic analysis. Require672samples and observed/model reference amplitudes>=max(5uS/cm,0.1observedSD) before interpreting phase. Record rank/conditioning and residual; do not fit/shift the forecast to improve its score.",
+    "sensitivity": "Central fixed half-difference(high-low)/2 gives response to a10%perturbation; report RMS response, daily profile, cosine alignment with baseline model-minus-observed error and response-to-error RMS ratio. Report boundary/initial response collinearity; no fitted correction or winning-factor selection. Perturbation comparisons retain separate inventory and through-boundary budgets.",
+    "boundary_check": "Compare frozen Martinez source against the primary MRZ series already in the frozen store as an ingestion consistency check, explicitly not independent source validation. Report measured availability and reused-data provenance."
+  },
+  "primary_method_source": "https://tidesandcurrents.noaa.gov/ofs/publications/CS_Techrpt_024_SkillAss_WLsCUs_2006.pdf (Appendix C M2 speed; no NOAA compliance claim)",
+  "gates": "Exact previous own-water array hashes and ec_free station trajectory parity; same observation arrays and shared masks; finite nonnegative physical state; no model/source/native hash change; network inventory residual/gross throughput+initialinventory<=1e-6. Save failed evidence and stop score interpretation; no retuning. Source/state perturbation increments are explicit experimental inputs, not mass errors.",
+  "limitations": "Latest-revised observations, incomplete measurement-quality flags, known archived boundary forcing, old depth-averaged geometry and EC as linear conductance-volume proxy; no kg salt, independently observed soil chemistry, rain/ET closure, layer structure or offshore re-entry claim. Phase and sensitivity diagnoses do not uniquely prove the cause of actual errors.",
+  "resources": {"cpu": 1, "memory_GiB": 8, "parallel_jobs": 1, "initial_timeout_minutes": 60, "reuse": "Only complete event artifacts with all code/input/config/native hashes equal"},
+  "notebook": "Record hypothesis, plan/hash, controls, reused evidence, all measured gains/harms, physical and predictive verdicts separately, decision and reproduction/artifact references."
+}

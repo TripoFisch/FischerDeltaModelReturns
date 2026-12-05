@@ -1,0 +1,1275 @@
+{
+  "schema": 1,
+  "audited_at_utc": "2026-12-05T00:48:57.610652+00:00",
+  "code_sha256": "e1cda6171c936ca1d596d8a3a6ffee1024400ba245bf249a214d9ff204701529",
+  "cohorts": {
+    "independent": {
+      "source_index_sha256": "8703835ea13158af8db2ba222189803918da8c705f898d398adb39855be8f717",
+      "source_manifest_sha256": "7e74911bbfb04efc462dd9ca1d6a9b01f414e7ca28466577e3d9d18fc1cb7275",
+      "source_plan_sha256": "df0539ea0b870d93eae3e36cb0bfac09a037fccd4153ff27ed4dd9dc96a0cc06",
+      "start_utc": "2026-05-01T00:00:00Z",
+      "end_exclusive_utc": "2026-11-01T00:00:00Z",
+      "step_s": 900,
+      "stations": {
+        "FSB": {
+          "native_knot_counts": {
+            "finite": 17560,
+            "provider_sentinel:-9999": 68,
+            "absent_provider_record": 36
+          },
+          "missing_runs": [
+            {
+              "reason": "provider_sentinel:-9999",
+              "knots": 8,
+              "start_utc": "2026-05-19T10:00:00Z",
+              "last_missing_knot_utc": "2026-05-19T11:45:00Z",
+              "unknown_native_knot_hours": 2.0
+            },
+            {
+              "reason": "provider_sentinel:-9999",
+              "knots": 4,
+              "start_utc": "2026-05-24T11:00:00Z",
+              "last_missing_knot_utc": "2026-05-24T11:45:00Z",
+              "unknown_native_knot_hours": 1.0
+            },
+            {
+              "reason": "provider_sentinel:-9999",
+              "knots": 4,
+              "start_utc": "2026-05-30T07:00:00Z",
+              "last_missing_knot_utc": "2026-05-30T07:45:00Z",
+              "unknown_native_knot_hours": 1.0
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 24,
+              "start_utc": "2026-06-09T13:00:00Z",
+              "last_missing_knot_utc": "2026-06-09T18:45:00Z",
+              "unknown_native_knot_hours": 6.0
+            },
+            {
+              "reason": "provider_sentinel:-9999",
+              "knots": 48,
+              "start_utc": "2026-06-23T06:00:00Z",
+              "last_missing_knot_utc": "2026-06-23T17:45:00Z",
+              "unknown_native_knot_hours": 12.0
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 4,
+              "start_utc": "2026-07-03T10:00:00Z",
+              "last_missing_knot_utc": "2026-07-03T10:45:00Z",
+              "unknown_native_knot_hours": 1.0
+            },
+            {
+              "reason": "provider_sentinel:-9999",
+              "knots": 4,
+              "start_utc": "2026-08-25T07:00:00Z",
+              "last_missing_knot_utc": "2026-08-25T07:45:00Z",
+              "unknown_native_knot_hours": 1.0
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 4,
+              "start_utc": "2026-09-19T09:00:00Z",
+              "last_missing_knot_utc": "2026-09-19T09:45:00Z",
+              "unknown_native_knot_hours": 1.0
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 4,
+              "start_utc": "2026-10-08T04:00:00Z",
+              "last_missing_knot_utc": "2026-10-08T04:45:00Z",
+              "unknown_native_knot_hours": 1.0
+            }
+          ],
+          "off_grid_raw_timestamps": 0,
+          "raw_duplicates": 13,
+          "conflicting_duplicates": 0,
+          "usgs_time_series_ids": [],
+          "raw_chunks": [
+            {
+              "raw_path": "raw/22df44955e8629e5a7a81b1aa22a1a878c9b0f047165e29b8a5c6abaafcd34be.json",
+              "sha256": "1ecc099b2efb73a1d06d09142950ae6f22dd563ee6976e7d2b7e67e16f09ce68",
+              "rows": 1345,
+              "minimum_utc": "2026-04-30T07:00:00Z",
+              "maximum_utc": "2026-05-14T07:00:00Z",
+              "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=FSB&SensorNums=20&dur_code=E&Start=2026-04-30&End=2026-05-14"
+            },
+            {
+              "raw_path": "raw/666d287069d0fd0eb0d5c7593522ffefbe410ad47d285657034795d01bcc2f42.json",
+              "sha256": "d15aaa865da603e1f4954361d1ae24a4b2ec95fd5db0d7af4b45b1a87854d5c5",
+              "rows": 1345,
+              "minimum_utc": "2026-05-14T07:00:00Z",
+              "maximum_utc": "2026-05-28T07:00:00Z",
+              "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=FSB&SensorNums=20&dur_code=E&Start=2026-05-14&End=2026-05-28"
+            },
+            {
+              "raw_path": "raw/100ed584ef23856edecddb3d5dafcb846e08cf69165df490180df0ccbf1db63f.json",
+              "sha256": "c8d270f96efea47b207100bb2d898bd9743edf3da8c8fb6dfa162c7ecdd84131",
+              "rows": 1321,
+              "minimum_utc": "2026-05-28T07:00:00Z",
+              "maximum_utc": "2026-06-11T07:00:00Z",
+              "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=FSB&SensorNums=20&dur_code=E&Start=2026-05-28&End=2026-06-11"
+            },
+            {
+              "raw_path": "raw/90d038cc22bf8fb02f2bccfc3c3efd13ae54ff3fe9f0b5783ea112c7192c0e7c.json",
+              "sha256": "58c6003b50854a069df5f18c6cc08418f18ac5be425708b9bdfca7a03edf6f9e",
+              "rows": 1345,
+              "minimum_utc": "2026-06-11T07:00:00Z",
+              "maximum_utc": "2026-06-25T07:00:00Z",
+              "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=FSB&SensorNums=20&dur_code=E&Start=2026-06-11&End=2026-06-25"
+            },
+            {
+              "raw_path": "raw/a0107c11e236227118e31f1d88416ced32508b8791dbb24a5347c55c32b608d2.json",
+              "sha256": "36538563c8dd8d8eca8415457eef8ae88582a3324c7dbf2a3914df759fa8d3ee",
+              "rows": 1341,
+              "minimum_utc": "2026-06-25T07:00:00Z",
+              "maximum_utc": "2026-07-09T07:00:00Z",
+              "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=FSB&SensorNums=20&dur_code=E&Start=2026-06-25&End=2026-07-09"
+            },
+            {
+              "raw_path": "raw/a9bf4bb7224e0a5e4645229e77be7acf9a344de2af5dbd02906d81df717899ba.json",
+              "sha256": "04109f076ea78f50418997559746dac209a9a5a81c4ffe1c09657941af38f355",
+              "rows": 1345,
+              "minimum_utc": "2026-07-09T07:00:00Z",
+              "maximum_utc": "2026-07-23T07:00:00Z",
+              "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=FSB&SensorNums=20&dur_code=E&Start=2026-07-09&End=2026-07-23"
+            },
+            {
+              "raw_path": "raw/29402221e84127827b6c6e5ea81d0ff871acc80e3f801b2b6a3c40e1606fa6c4.json",
+              "sha256": "bfc638e0c70197fd480e68a27fae718e8eef12bc9031db49caf1dca276d9819f",
+              "rows": 1345,
+              "minimum_utc": "2026-07-23T07:00:00Z",
+              "maximum_utc": "2026-08-06T07:00:00Z",
+              "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=FSB&SensorNums=20&dur_code=E&Start=2026-07-23&End=2026-08-06"
+            },
+            {
+              "raw_path": "raw/2b8880a6d4e7b16b02eae1f0a70a5b1f216f2e193dc0921a278548ef62852340.json",
+              "sha256": "08bafc0513cab4b097ff5d5affac51bebabf8d6118e81bfff0003a9bd11c5c63",
+              "rows": 1345,
+              "minimum_utc": "2026-08-06T07:00:00Z",
+              "maximum_utc": "2026-08-20T07:00:00Z",
+              "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=FSB&SensorNums=20&dur_code=E&Start=2026-08-06&End=2026-08-20"
+            },
+            {
+              "raw_path": "raw/46ffc3964292a4956d83835b1ff5be280fdbf2774e00044332c1a27890f07e69.json",
+              "sha256": "c90bf9838f17c8a20313f5a873d4fc35af79c4579c194852dc5cc05edc06efe1",
+              "rows": 1345,
+              "minimum_utc": "2026-08-20T07:00:00Z",
+              "maximum_utc": "2026-09-03T07:00:00Z",
+              "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=FSB&SensorNums=20&dur_code=E&Start=2026-08-20&End=2026-09-03"
+            },
+            {
+              "raw_path": "raw/213c90363edf30174db3c8e409dcee15ff4e56aad3ac37c5049831a82a78bf5c.json",
+              "sha256": "5df33b347d176d4055cb7de5ff3822f0843e52533b3046b2332e99eab4f7274b",
+              "rows": 1345,
+              "minimum_utc": "2026-09-03T07:00:00Z",
+              "maximum_utc": "2026-09-17T07:00:00Z",
+              "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=FSB&SensorNums=20&dur_code=E&Start=2026-09-03&End=2026-09-17"
+            },
+            {
+              "raw_path": "raw/30eab075b734d41bb2657f5b5da0c325210690f9f3b9c0f1b552608f8f97f9fa.json",
+              "sha256": "c56e2391993a9796e548810071079656c6b65d80b8f0f1606dffd02369e7601d",
+              "rows": 1341,
+              "minimum_utc": "2026-09-17T07:00:00Z",
+              "maximum_utc": "2026-10-01T07:00:00Z",
+              "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=FSB&SensorNums=20&dur_code=E&Start=2026-09-17&End=2026-10-01"
+            },
+            {
+              "raw_path": "raw/2e1ae59cab224fecee7572d015fef545a0a94c9d3861f4a59d5155650441a980.json",
+              "sha256": "1ea4ecd10f63b48adf3d22dd95cf24370bedf3dfe2afb2da6846dc537bb86fbd",
+              "rows": 1341,
+              "minimum_utc": "2026-10-01T07:00:00Z",
+              "maximum_utc": "2026-10-15T07:00:00Z",
+              "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=FSB&SensorNums=20&dur_code=E&Start=2026-10-01&End=2026-10-15"
+            },
+            {
+              "raw_path": "raw/59258981c7eb678800035d556f8d89ad67c33fe95ccbd45f8a2eee82958e2a9b.json",
+              "sha256": "a3c52d516b70ff3d7da202472b9090aba31303994dc18bd96245ec4137fa11c0",
+              "rows": 1345,
+              "minimum_utc": "2026-10-15T07:00:00Z",
+              "maximum_utc": "2026-10-29T07:00:00Z",
+              "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=FSB&SensorNums=20&dur_code=E&Start=2026-10-15&End=2026-10-29"
+            },
+            {
+              "raw_path": "raw/99da8686be499f36458e41b9ef2e21ccc386a83821946402ea2c4deab5b32a88.json",
+              "sha256": "49ddad03ae1a2feec5dfc5eb1bc53313799a8f573bc44f97b2ba1999e21bb97b",
+              "rows": 385,
+              "minimum_utc": "2026-10-29T07:00:00Z",
+              "maximum_utc": "2026-11-02T08:00:00Z",
+              "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=FSB&SensorNums=20&dur_code=E&Start=2026-10-29&End=2026-11-02"
+            }
+          ],
+          "pagination_verified": false,
+          "meaning": "Exact raw-knot support under the unchanged strict quality rule; absence is not proof of a physical sensor outage."
+        },
+        "11425500": {
+          "native_knot_counts": {
+            "finite": 16722,
+            "absent_provider_record": 122,
+            "rejected_flag:['ESTIMATED']": 820
+          },
+          "missing_runs": [
+            {
+              "reason": "absent_provider_record",
+              "knots": 3,
+              "start_utc": "2026-05-30T02:15:00Z",
+              "last_missing_knot_utc": "2026-05-30T02:45:00Z",
+              "unknown_native_knot_hours": 0.75
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-05-30T03:30:00Z",
+              "last_missing_knot_utc": "2026-05-30T03:30:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-05-30T04:45:00Z",
+              "last_missing_knot_utc": "2026-05-30T04:45:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-05-30T05:30:00Z",
+              "last_missing_knot_utc": "2026-05-30T05:30:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-06-01T14:45:00Z",
+              "last_missing_knot_utc": "2026-06-01T14:45:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 2,
+              "start_utc": "2026-06-03T16:30:00Z",
+              "last_missing_knot_utc": "2026-06-03T16:45:00Z",
+              "unknown_native_knot_hours": 0.5
+            },
+            {
+              "reason": "rejected_flag:['ESTIMATED']",
+              "knots": 506,
+              "start_utc": "2026-06-03T17:00:00Z",
+              "last_missing_knot_utc": "2026-06-08T23:15:00Z",
+              "unknown_native_knot_hours": 126.5
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 2,
+              "start_utc": "2026-06-08T23:30:00Z",
+              "last_missing_knot_utc": "2026-06-08T23:45:00Z",
+              "unknown_native_knot_hours": 0.5
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-07-01T17:00:00Z",
+              "last_missing_knot_utc": "2026-07-01T17:00:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-07-03T17:45:00Z",
+              "last_missing_knot_utc": "2026-07-03T17:45:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-07-04T16:45:00Z",
+              "last_missing_knot_utc": "2026-07-04T16:45:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 2,
+              "start_utc": "2026-07-04T20:30:00Z",
+              "last_missing_knot_utc": "2026-07-04T20:45:00Z",
+              "unknown_native_knot_hours": 0.5
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-07-04T23:00:00Z",
+              "last_missing_knot_utc": "2026-07-04T23:00:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 4,
+              "start_utc": "2026-07-17T16:15:00Z",
+              "last_missing_knot_utc": "2026-07-17T17:00:00Z",
+              "unknown_native_knot_hours": 1.0
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-08-09T23:45:00Z",
+              "last_missing_knot_utc": "2026-08-09T23:45:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-08-13T19:00:00Z",
+              "last_missing_knot_utc": "2026-08-13T19:00:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-08-15T15:15:00Z",
+              "last_missing_knot_utc": "2026-08-15T15:15:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-08-19T16:30:00Z",
+              "last_missing_knot_utc": "2026-08-19T16:30:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-08-19T17:30:00Z",
+              "last_missing_knot_utc": "2026-08-19T17:30:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-08-20T00:30:00Z",
+              "last_missing_knot_utc": "2026-08-20T00:30:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-08-20T23:30:00Z",
+              "last_missing_knot_utc": "2026-08-20T23:30:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-08-23T02:00:00Z",
+              "last_missing_knot_utc": "2026-08-23T02:00:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-08-24T00:15:00Z",
+              "last_missing_knot_utc": "2026-08-24T00:15:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-08-25T02:00:00Z",
+              "last_missing_knot_utc": "2026-08-25T02:00:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-08-29T16:15:00Z",
+              "last_missing_knot_utc": "2026-08-29T16:15:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-08-29T22:15:00Z",
+              "last_missing_knot_utc": "2026-08-29T22:15:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-08-30T17:45:00Z",
+              "last_missing_knot_utc": "2026-08-30T17:45:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-08-30T18:45:00Z",
+              "last_missing_knot_utc": "2026-08-30T18:45:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-08-30T21:15:00Z",
+              "last_missing_knot_utc": "2026-08-30T21:15:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-09-01T16:15:00Z",
+              "last_missing_knot_utc": "2026-09-01T16:15:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-09-01T17:30:00Z",
+              "last_missing_knot_utc": "2026-09-01T17:30:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-09-03T00:45:00Z",
+              "last_missing_knot_utc": "2026-09-03T00:45:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-09-11T09:45:00Z",
+              "last_missing_knot_utc": "2026-09-11T09:45:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-09-11T16:00:00Z",
+              "last_missing_knot_utc": "2026-09-11T16:00:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-09-11T17:45:00Z",
+              "last_missing_knot_utc": "2026-09-11T17:45:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-09-11T19:15:00Z",
+              "last_missing_knot_utc": "2026-09-11T19:15:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-09-11T22:15:00Z",
+              "last_missing_knot_utc": "2026-09-11T22:15:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-09-12T16:15:00Z",
+              "last_missing_knot_utc": "2026-09-12T16:15:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-09-13T15:15:00Z",
+              "last_missing_knot_utc": "2026-09-13T15:15:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-09-13T16:00:00Z",
+              "last_missing_knot_utc": "2026-09-13T16:00:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-09-14T16:45:00Z",
+              "last_missing_knot_utc": "2026-09-14T16:45:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-09-15T16:45:00Z",
+              "last_missing_knot_utc": "2026-09-15T16:45:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-09-15T18:00:00Z",
+              "last_missing_knot_utc": "2026-09-15T18:00:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-09-16T16:15:00Z",
+              "last_missing_knot_utc": "2026-09-16T16:15:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-09-16T18:15:00Z",
+              "last_missing_knot_utc": "2026-09-16T18:15:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-09-16T23:30:00Z",
+              "last_missing_knot_utc": "2026-09-16T23:30:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-09-17T15:15:00Z",
+              "last_missing_knot_utc": "2026-09-17T15:15:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-09-17T16:45:00Z",
+              "last_missing_knot_utc": "2026-09-17T16:45:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-09-17T18:15:00Z",
+              "last_missing_knot_utc": "2026-09-17T18:15:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-09-19T12:00:00Z",
+              "last_missing_knot_utc": "2026-09-19T12:00:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-09-19T14:15:00Z",
+              "last_missing_knot_utc": "2026-09-19T14:15:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 2,
+              "start_utc": "2026-09-19T16:45:00Z",
+              "last_missing_knot_utc": "2026-09-19T17:00:00Z",
+              "unknown_native_knot_hours": 0.5
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-09-19T19:00:00Z",
+              "last_missing_knot_utc": "2026-09-19T19:00:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-09-19T20:00:00Z",
+              "last_missing_knot_utc": "2026-09-19T20:00:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-09-20T01:15:00Z",
+              "last_missing_knot_utc": "2026-09-20T01:15:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-09-20T14:00:00Z",
+              "last_missing_knot_utc": "2026-09-20T14:00:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-09-20T16:45:00Z",
+              "last_missing_knot_utc": "2026-09-20T16:45:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-09-22T16:15:00Z",
+              "last_missing_knot_utc": "2026-09-22T16:15:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-09-22T22:00:00Z",
+              "last_missing_knot_utc": "2026-09-22T22:00:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-09-29T12:00:00Z",
+              "last_missing_knot_utc": "2026-09-29T12:00:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-10-01T15:00:00Z",
+              "last_missing_knot_utc": "2026-10-01T15:00:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-10-01T20:15:00Z",
+              "last_missing_knot_utc": "2026-10-01T20:15:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 2,
+              "start_utc": "2026-10-02T14:00:00Z",
+              "last_missing_knot_utc": "2026-10-02T14:15:00Z",
+              "unknown_native_knot_hours": 0.5
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-10-02T22:15:00Z",
+              "last_missing_knot_utc": "2026-10-02T22:15:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-10-04T02:00:00Z",
+              "last_missing_knot_utc": "2026-10-04T02:00:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-10-06T22:15:00Z",
+              "last_missing_knot_utc": "2026-10-06T22:15:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-10-06T22:45:00Z",
+              "last_missing_knot_utc": "2026-10-06T22:45:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-10-07T15:15:00Z",
+              "last_missing_knot_utc": "2026-10-07T15:15:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-10-07T16:00:00Z",
+              "last_missing_knot_utc": "2026-10-07T16:00:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-10-07T16:45:00Z",
+              "last_missing_knot_utc": "2026-10-07T16:45:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-10-08T07:30:00Z",
+              "last_missing_knot_utc": "2026-10-08T07:30:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-10-08T14:45:00Z",
+              "last_missing_knot_utc": "2026-10-08T14:45:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-10-08T16:15:00Z",
+              "last_missing_knot_utc": "2026-10-08T16:15:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-10-09T15:00:00Z",
+              "last_missing_knot_utc": "2026-10-09T15:00:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-10-09T17:15:00Z",
+              "last_missing_knot_utc": "2026-10-09T17:15:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-10-09T18:15:00Z",
+              "last_missing_knot_utc": "2026-10-09T18:15:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-10-09T22:45:00Z",
+              "last_missing_knot_utc": "2026-10-09T22:45:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-10-11T11:45:00Z",
+              "last_missing_knot_utc": "2026-10-11T11:45:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "rejected_flag:['ESTIMATED']",
+              "knots": 314,
+              "start_utc": "2026-10-11T12:00:00Z",
+              "last_missing_knot_utc": "2026-10-14T18:15:00Z",
+              "unknown_native_knot_hours": 78.5
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 2,
+              "start_utc": "2026-10-14T18:30:00Z",
+              "last_missing_knot_utc": "2026-10-14T18:45:00Z",
+              "unknown_native_knot_hours": 0.5
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-10-14T20:30:00Z",
+              "last_missing_knot_utc": "2026-10-14T20:30:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 4,
+              "start_utc": "2026-10-17T03:00:00Z",
+              "last_missing_knot_utc": "2026-10-17T03:45:00Z",
+              "unknown_native_knot_hours": 1.0
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-10-17T07:45:00Z",
+              "last_missing_knot_utc": "2026-10-17T07:45:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-10-17T17:30:00Z",
+              "last_missing_knot_utc": "2026-10-17T17:30:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-10-22T20:30:00Z",
+              "last_missing_knot_utc": "2026-10-22T20:30:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 3,
+              "start_utc": "2026-10-24T14:00:00Z",
+              "last_missing_knot_utc": "2026-10-24T14:30:00Z",
+              "unknown_native_knot_hours": 0.75
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 2,
+              "start_utc": "2026-10-24T17:00:00Z",
+              "last_missing_knot_utc": "2026-10-24T17:15:00Z",
+              "unknown_native_knot_hours": 0.5
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-10-28T23:00:00Z",
+              "last_missing_knot_utc": "2026-10-28T23:00:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 2,
+              "start_utc": "2026-10-29T16:00:00Z",
+              "last_missing_knot_utc": "2026-10-29T16:15:00Z",
+              "unknown_native_knot_hours": 0.5
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-10-29T18:00:00Z",
+              "last_missing_knot_utc": "2026-10-29T18:00:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 4,
+              "start_utc": "2026-10-29T22:00:00Z",
+              "last_missing_knot_utc": "2026-10-29T22:45:00Z",
+              "unknown_native_knot_hours": 1.0
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 4,
+              "start_utc": "2026-10-30T05:00:00Z",
+              "last_missing_knot_utc": "2026-10-30T05:45:00Z",
+              "unknown_native_knot_hours": 1.0
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-10-30T19:45:00Z",
+              "last_missing_knot_utc": "2026-10-30T19:45:00Z",
+              "unknown_native_knot_hours": 0.25
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 4,
+              "start_utc": "2026-10-31T18:00:00Z",
+              "last_missing_knot_utc": "2026-10-31T18:45:00Z",
+              "unknown_native_knot_hours": 1.0
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 3,
+              "start_utc": "2026-10-31T20:00:00Z",
+              "last_missing_knot_utc": "2026-10-31T20:30:00Z",
+              "unknown_native_knot_hours": 0.75
+            }
+          ],
+          "off_grid_raw_timestamps": 0,
+          "raw_duplicates": 0,
+          "conflicting_duplicates": 0,
+          "usgs_time_series_ids": [
+            "4a06fb222971485e8859fbc836a24847"
+          ],
+          "raw_chunks": [
+            {
+              "raw_path": "raw/fcc7b05e6560ba7a76b52297320435d3c27084a260ccb60c4b2db2c54269ac83.json",
+              "sha256": "036ca7dfa3a4bd050d3b9167698cc9d807c46fbf055628e977565dc940b56b69",
+              "rows": 10000,
+              "minimum_utc": "2026-05-01T00:00:00Z",
+              "maximum_utc": "2026-08-13T09:15:00Z",
+              "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?f=json&limit=10000&monitoring_location_id=USGS-11425500&parameter_code=00060&time=2026-05-01T00%3A00%3A00Z%2F2026-11-01T00%3A00%3A00Z"
+            },
+            {
+              "raw_path": "raw/a24aba4f3365c5095eb3914c9973d4550b6a52065728da9d6174e4668bb54a21.json",
+              "sha256": "58e17458e155906fd31da8719cc86c734a99611bd464db423db9e3328a0f1d82",
+              "rows": 7543,
+              "minimum_utc": "2026-08-13T09:30:00Z",
+              "maximum_utc": "2026-11-01T00:00:00Z",
+              "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?cursor=NGEwNmZiMjIyOTcxNDg1ZTg4NTlmYmM4MzZhMjQ4NDd8MjAyNi0wOC0xMyAwOToxNTowMCswMDowMA&limit=10000&monitoring_location_id=USGS-11425500&parameter_code=00060&time=2026-05-01T00%3A00%3A00Z%2F2026-11-01T00%3A00%3A00Z&f=json"
+            }
+          ],
+          "pagination_verified": true,
+          "meaning": "Exact raw-knot support under the unchanged strict quality rule; absence is not proof of a physical sensor outage."
+        },
+        "11390500": {
+          "native_knot_counts": {
+            "finite": 17659,
+            "absent_provider_record": 5
+          },
+          "missing_runs": [
+            {
+              "reason": "absent_provider_record",
+              "knots": 3,
+              "start_utc": "2026-05-27T18:30:00Z",
+              "last_missing_knot_utc": "2026-05-27T19:00:00Z",
+              "unknown_native_knot_hours": 0.75
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 2,
+              "start_utc": "2026-10-28T03:00:00Z",
+              "last_missing_knot_utc": "2026-10-28T03:15:00Z",
+              "unknown_native_knot_hours": 0.5
+            }
+          ],
+          "off_grid_raw_timestamps": 0,
+          "raw_duplicates": 0,
+          "conflicting_duplicates": 0,
+          "usgs_time_series_ids": [
+            "155a8a4882be4dbd8cd0739f9614f3ca"
+          ],
+          "raw_chunks": [
+            {
+              "raw_path": "raw/3a82190ed6e58fb32e34fdc32924f5ed0b4312cbaadc81f3df3c412d900a2de8.json",
+              "sha256": "da91e2ea7642c7d95d7451a17030810653b07cd262756c1ba027cd3bc9a18359",
+              "rows": 10000,
+              "minimum_utc": "2026-05-01T00:00:00Z",
+              "maximum_utc": "2026-08-13T04:30:00Z",
+              "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?f=json&limit=10000&monitoring_location_id=USGS-11390500&parameter_code=00060&time=2026-05-01T00%3A00%3A00Z%2F2026-11-01T00%3A00%3A00Z"
+            },
+            {
+              "raw_path": "raw/e5e7917cfeb5d544a70015118317c17df6c70c175e09c62218952dee46444882.json",
+              "sha256": "75c6da220549368ac51cd3272f879af63cb65cc7be745539481cd08f26739e00",
+              "rows": 7660,
+              "minimum_utc": "2026-08-13T04:45:00Z",
+              "maximum_utc": "2026-11-01T00:00:00Z",
+              "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?cursor=MTU1YThhNDg4MmJlNGRiZDhjZDA3MzlmOTYxNGYzY2F8MjAyNi0wOC0xMyAwNDozMDowMCswMDowMA&limit=10000&monitoring_location_id=USGS-11390500&parameter_code=00060&time=2026-05-01T00%3A00%3A00Z%2F2026-11-01T00%3A00%3A00Z&f=json"
+            }
+          ],
+          "pagination_verified": true,
+          "meaning": "Exact raw-knot support under the unchanged strict quality rule; absence is not proof of a physical sensor outage."
+        },
+        "11424000": {
+          "native_knot_counts": {
+            "finite": 17664
+          },
+          "missing_runs": [],
+          "off_grid_raw_timestamps": 0,
+          "raw_duplicates": 0,
+          "conflicting_duplicates": 0,
+          "usgs_time_series_ids": [
+            "30e5d82e9ffd4d96abba565fe936e4bb"
+          ],
+          "raw_chunks": [
+            {
+              "raw_path": "raw/3699c501ba769005a3ff8d2854157be60d9e4f9be204195d531f9771a29ad9af.json",
+              "sha256": "210cfbcb9a855343b4ab7f866293ab65906b36825b71252c051b5df620a22473",
+              "rows": 10000,
+              "minimum_utc": "2026-05-01T00:00:00Z",
+              "maximum_utc": "2026-08-13T03:45:00Z",
+              "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?f=json&limit=10000&monitoring_location_id=USGS-11424000&parameter_code=00060&time=2026-05-01T00%3A00%3A00Z%2F2026-11-01T00%3A00%3A00Z"
+            },
+            {
+              "raw_path": "raw/988ce3ca8799ad71172ede024e6acf05a85e8989f9e174ace1165be1dcb384c8.json",
+              "sha256": "274ca8eafe5269ce6ddf8adb68bb4540d26c69043b3ce6b5d2fd7ed8da1e33f8",
+              "rows": 7665,
+              "minimum_utc": "2026-08-13T04:00:00Z",
+              "maximum_utc": "2026-11-01T00:00:00Z",
+              "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?cursor=MzBlNWQ4MmU5ZmZkNGQ5NmFiYmE1NjVmZTkzNmU0YmJ8MjAyNi0wOC0xMyAwMzo0NTowMCswMDowMA&limit=10000&monitoring_location_id=USGS-11424000&parameter_code=00060&time=2026-05-01T00%3A00%3A00Z%2F2026-11-01T00%3A00%3A00Z&f=json"
+            }
+          ],
+          "pagination_verified": true,
+          "meaning": "Exact raw-knot support under the unchanged strict quality rule; absence is not proof of a physical sensor outage."
+        }
+      }
+    },
+    "independent-winter": {
+      "source_index_sha256": "70c4204ac0ba96f79beec079b7ce1f7a91bf669c311f8dd46a97dffe76bf893d",
+      "source_manifest_sha256": "cd3b85a124dc7e8c3282e408ffefe2bfd596d35926ac411b4fff0b28e841e3b9",
+      "source_plan_sha256": "81ec3d8846facf0fce5ae68e5a7294a55a3701963239aa35a3940fb46b33cf19",
+      "start_utc": "2025-12-15T00:00:00Z",
+      "end_exclusive_utc": "2026-04-01T00:00:00Z",
+      "step_s": 900,
+      "stations": {
+        "FSB": {
+          "native_knot_counts": {
+            "finite": 10172,
+            "provider_sentinel:-9999": 56,
+            "absent_provider_record": 44
+          },
+          "missing_runs": [
+            {
+              "reason": "provider_sentinel:-9999",
+              "knots": 4,
+              "start_utc": "2026-01-01T23:00:00Z",
+              "last_missing_knot_utc": "2026-01-01T23:45:00Z",
+              "unknown_native_knot_hours": 1.0
+            },
+            {
+              "reason": "absent_provider_record",
+              "knots": 44,
+              "start_utc": "2026-01-10T21:00:00Z",
+              "last_missing_knot_utc": "2026-01-11T07:45:00Z",
+              "unknown_native_knot_hours": 11.0
+            },
+            {
+              "reason": "provider_sentinel:-9999",
+              "knots": 12,
+              "start_utc": "2026-01-11T08:00:00Z",
+              "last_missing_knot_utc": "2026-01-11T10:45:00Z",
+              "unknown_native_knot_hours": 3.0
+            },
+            {
+              "reason": "provider_sentinel:-9999",
+              "knots": 4,
+              "start_utc": "2026-01-13T16:00:00Z",
+              "last_missing_knot_utc": "2026-01-13T16:45:00Z",
+              "unknown_native_knot_hours": 1.0
+            },
+            {
+              "reason": "provider_sentinel:-9999",
+              "knots": 4,
+              "start_utc": "2026-01-21T09:00:00Z",
+              "last_missing_knot_utc": "2026-01-21T09:45:00Z",
+              "unknown_native_knot_hours": 1.0
+            },
+            {
+              "reason": "provider_sentinel:-9999",
+              "knots": 4,
+              "start_utc": "2026-01-21T19:00:00Z",
+              "last_missing_knot_utc": "2026-01-21T19:45:00Z",
+              "unknown_native_knot_hours": 1.0
+            },
+            {
+              "reason": "provider_sentinel:-9999",
+              "knots": 4,
+              "start_utc": "2026-01-24T16:00:00Z",
+              "last_missing_knot_utc": "2026-01-24T16:45:00Z",
+              "unknown_native_knot_hours": 1.0
+            },
+            {
+              "reason": "provider_sentinel:-9999",
+              "knots": 8,
+              "start_utc": "2026-01-30T17:00:00Z",
+              "last_missing_knot_utc": "2026-01-30T18:45:00Z",
+              "unknown_native_knot_hours": 2.0
+            },
+            {
+              "reason": "provider_sentinel:-9999",
+              "knots": 4,
+              "start_utc": "2026-02-16T11:00:00Z",
+              "last_missing_knot_utc": "2026-02-16T11:45:00Z",
+              "unknown_native_knot_hours": 1.0
+            },
+            {
+              "reason": "provider_sentinel:-9999",
+              "knots": 4,
+              "start_utc": "2026-02-17T17:00:00Z",
+              "last_missing_knot_utc": "2026-02-17T17:45:00Z",
+              "unknown_native_knot_hours": 1.0
+            },
+            {
+              "reason": "provider_sentinel:-9999",
+              "knots": 4,
+              "start_utc": "2026-03-02T17:00:00Z",
+              "last_missing_knot_utc": "2026-03-02T17:45:00Z",
+              "unknown_native_knot_hours": 1.0
+            },
+            {
+              "reason": "provider_sentinel:-9999",
+              "knots": 4,
+              "start_utc": "2026-03-08T09:00:00Z",
+              "last_missing_knot_utc": "2026-03-08T09:45:00Z",
+              "unknown_native_knot_hours": 1.0
+            }
+          ],
+          "off_grid_raw_timestamps": 0,
+          "raw_duplicates": 7,
+          "conflicting_duplicates": 0,
+          "usgs_time_series_ids": [],
+          "raw_chunks": [
+            {
+              "raw_path": "raw/1759e97952f8aff19c8ad425778ca4c62ae18168bc01f3f48dff041eccec4831.json",
+              "sha256": "c7fc75c28ada78392b5f8a6a6c6689ef4b382eef7038903f4777a182a79d676f",
+              "rows": 1345,
+              "minimum_utc": "2025-12-14T08:00:00Z",
+              "maximum_utc": "2025-12-28T08:00:00Z",
+              "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=FSB&SensorNums=20&dur_code=E&Start=2025-12-14&End=2025-12-28"
+            },
+            {
+              "raw_path": "raw/22445935e8b1eb66e4d16286ef8d9e320bcac65e05a85ce425751d1b8cdcba11.json",
+              "sha256": "6c05cdcf975b3a36df51eb642f9ecbe50fbb8d57ab1b1dae79038390c25de179",
+              "rows": 1301,
+              "minimum_utc": "2025-12-28T08:00:00Z",
+              "maximum_utc": "2026-01-11T08:00:00Z",
+              "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=FSB&SensorNums=20&dur_code=E&Start=2025-12-28&End=2026-01-11"
+            },
+            {
+              "raw_path": "raw/48c0493cd412be19a27de3fc4289b99e4bcece965427614d50ac4fd957023858.json",
+              "sha256": "fe6bc9a370e3dc1aea6bc78359978dc9261fc80da3bb63db38653f6d4eb6c8c5",
+              "rows": 1345,
+              "minimum_utc": "2026-01-11T08:00:00Z",
+              "maximum_utc": "2026-01-25T08:00:00Z",
+              "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=FSB&SensorNums=20&dur_code=E&Start=2026-01-11&End=2026-01-25"
+            },
+            {
+              "raw_path": "raw/8f9e4380203e8a6271bc82ac8cf74b25edb6e2c920e439eb40f11188aca71ac9.json",
+              "sha256": "fbcd982485a7263139351c3931cc9c41ce3c68326b4e44ab0656c5fbd210b30b",
+              "rows": 1345,
+              "minimum_utc": "2026-01-25T08:00:00Z",
+              "maximum_utc": "2026-02-08T08:00:00Z",
+              "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=FSB&SensorNums=20&dur_code=E&Start=2026-01-25&End=2026-02-08"
+            },
+            {
+              "raw_path": "raw/ad9a89669f5fed880923855a0851070220097d59608097069721de1f2b526887.json",
+              "sha256": "d9bd6584eb1b4e56224199627e7b5983acae35bd0efa15f865ac8ed9fdc63476",
+              "rows": 1345,
+              "minimum_utc": "2026-02-08T08:00:00Z",
+              "maximum_utc": "2026-02-22T08:00:00Z",
+              "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=FSB&SensorNums=20&dur_code=E&Start=2026-02-08&End=2026-02-22"
+            },
+            {
+              "raw_path": "raw/c70f1e1d402d41645734c544d2a9193032f601f60e5ad1b7793edc52f68402b1.json",
+              "sha256": "b2e73b00859de999d05e4bac962889bfeaa3ec9486961a511fcca90b428f4180",
+              "rows": 1345,
+              "minimum_utc": "2026-02-22T08:00:00Z",
+              "maximum_utc": "2026-03-08T08:00:00Z",
+              "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=FSB&SensorNums=20&dur_code=E&Start=2026-02-22&End=2026-03-08"
+            },
+            {
+              "raw_path": "raw/6cfb8db83e4d2c5c6cc8f2b5d57d20f44969400a52b54aa845afed3831f008f1.json",
+              "sha256": "055367c40715dd8f37540b073fe1fa796ac53d30d6fbf54fe64830cc20d53b4d",
+              "rows": 1341,
+              "minimum_utc": "2026-03-08T08:00:00Z",
+              "maximum_utc": "2026-03-22T07:00:00Z",
+              "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=FSB&SensorNums=20&dur_code=E&Start=2026-03-08&End=2026-03-22"
+            },
+            {
+              "raw_path": "raw/6e0f99306d67f7ed736a541ed2b0b334a21effba5bca6f3cc5380879af681ed8.json",
+              "sha256": "1372701137fbb4f9207ac49c5274dfec81a3498e49638d075ae9a98d5e8f1211",
+              "rows": 1057,
+              "minimum_utc": "2026-03-22T07:00:00Z",
+              "maximum_utc": "2026-04-02T07:00:00Z",
+              "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=FSB&SensorNums=20&dur_code=E&Start=2026-03-22&End=2026-04-02"
+            }
+          ],
+          "pagination_verified": false,
+          "meaning": "Exact raw-knot support under the unchanged strict quality rule; absence is not proof of a physical sensor outage."
+        },
+        "11425500": {
+          "native_knot_counts": {
+            "finite": 10272
+          },
+          "missing_runs": [],
+          "off_grid_raw_timestamps": 0,
+          "raw_duplicates": 0,
+          "conflicting_duplicates": 0,
+          "usgs_time_series_ids": [
+            "4a06fb222971485e8859fbc836a24847"
+          ],
+          "raw_chunks": [
+            {
+              "raw_path": "raw/15e7cc3f0438d9f064ffe3d34500aebd393f2625e5261580ee02eb3a0e839290.json",
+              "sha256": "742501a14aef492a09a366c01aa973fa23bec0f7d6994b4789d61730c024588b",
+              "rows": 10000,
+              "minimum_utc": "2025-12-15T00:00:00Z",
+              "maximum_utc": "2026-03-29T03:45:00Z",
+              "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?f=json&limit=10000&monitoring_location_id=USGS-11425500&parameter_code=00060&time=2025-12-15T00%3A00%3A00Z%2F2026-04-01T00%3A00%3A00Z"
+            },
+            {
+              "raw_path": "raw/3879ae24ea86851b4915cc614fc7f208fc15f580b20e617861dc9af1ccef8a40.json",
+              "sha256": "85820c25833f7f9a7402856e00d6af57a94d5b0aa824a9f556e51f451d95d68a",
+              "rows": 273,
+              "minimum_utc": "2026-03-29T04:00:00Z",
+              "maximum_utc": "2026-04-01T00:00:00Z",
+              "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?cursor=NGEwNmZiMjIyOTcxNDg1ZTg4NTlmYmM4MzZhMjQ4NDd8MjAyNi0wMy0yOSAwMzo0NTowMCswMDowMA&limit=10000&monitoring_location_id=USGS-11425500&parameter_code=00060&time=2025-12-15T00%3A00%3A00Z%2F2026-04-01T00%3A00%3A00Z&f=json"
+            }
+          ],
+          "pagination_verified": true,
+          "meaning": "Exact raw-knot support under the unchanged strict quality rule; absence is not proof of a physical sensor outage."
+        },
+        "11390500": {
+          "native_knot_counts": {
+            "finite": 10271,
+            "absent_provider_record": 1
+          },
+          "missing_runs": [
+            {
+              "reason": "absent_provider_record",
+              "knots": 1,
+              "start_utc": "2026-01-13T00:00:00Z",
+              "last_missing_knot_utc": "2026-01-13T00:00:00Z",
+              "unknown_native_knot_hours": 0.25
+            }
+          ],
+          "off_grid_raw_timestamps": 0,
+          "raw_duplicates": 0,
+          "conflicting_duplicates": 0,
+          "usgs_time_series_ids": [
+            "155a8a4882be4dbd8cd0739f9614f3ca"
+          ],
+          "raw_chunks": [
+            {
+              "raw_path": "raw/b75f7a8b0e2c1b2134f4f7534e7e6a21edd61298dd568ae947ee900293933a4e.json",
+              "sha256": "789ade7ec4dc47495f009c9f6123190590aaf48c7fb60233e2154212e5161ebf",
+              "rows": 10000,
+              "minimum_utc": "2025-12-15T00:00:00Z",
+              "maximum_utc": "2026-03-29T04:00:00Z",
+              "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?f=json&limit=10000&monitoring_location_id=USGS-11390500&parameter_code=00060&time=2025-12-15T00%3A00%3A00Z%2F2026-04-01T00%3A00%3A00Z"
+            },
+            {
+              "raw_path": "raw/387ac323e5a9507edf79a0b8851f1d496a9822d2bf0705db3f914f8e8ad3df7b.json",
+              "sha256": "97d8cc70d4a2071fca809a8dda359157f663e2b5e7497044c74a488dad97874c",
+              "rows": 272,
+              "minimum_utc": "2026-03-29T04:15:00Z",
+              "maximum_utc": "2026-04-01T00:00:00Z",
+              "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?cursor=MTU1YThhNDg4MmJlNGRiZDhjZDA3MzlmOTYxNGYzY2F8MjAyNi0wMy0yOSAwNDowMDowMCswMDowMA&limit=10000&monitoring_location_id=USGS-11390500&parameter_code=00060&time=2025-12-15T00%3A00%3A00Z%2F2026-04-01T00%3A00%3A00Z&f=json"
+            }
+          ],
+          "pagination_verified": true,
+          "meaning": "Exact raw-knot support under the unchanged strict quality rule; absence is not proof of a physical sensor outage."
+        },
+        "11424000": {
+          "native_knot_counts": {
+            "finite": 10272
+          },
+          "missing_runs": [],
+          "off_grid_raw_timestamps": 0,
+          "raw_duplicates": 0,
+          "conflicting_duplicates": 0,
+          "usgs_time_series_ids": [
+            "30e5d82e9ffd4d96abba565fe936e4bb"
+          ],
+          "raw_chunks": [
+            {
+              "raw_path": "raw/ae1f0b33cd852e92717add02d38d315edd22609b9f6904eaf8c47a9113efde36.json",
+              "sha256": "3a31e8fd39a1f2b3edc38d834eb98f873820b79b6d265b3ce9de6e5ef267889f",
+              "rows": 10000,
+              "minimum_utc": "2025-12-15T00:00:00Z",
+              "maximum_utc": "2026-03-29T03:45:00Z",
+              "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?f=json&limit=10000&monitoring_location_id=USGS-11424000&parameter_code=00060&time=2025-12-15T00%3A00%3A00Z%2F2026-04-01T00%3A00%3A00Z"
+            },
+            {
+              "raw_path": "raw/53faad6a33867a3e82db6da798e8737cb1250a29e63e2a0e356e0476204af573.json",
+              "sha256": "614297dddcf01227f3010dda2106dbd855dada5c4c2510caf1ff2f418966c7f8",
+              "rows": 273,
+              "minimum_utc": "2026-03-29T04:00:00Z",
+              "maximum_utc": "2026-04-01T00:00:00Z",
+              "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?cursor=MzBlNWQ4MmU5ZmZkNGQ5NmFiYmE1NjVmZTkzNmU0YmJ8MjAyNi0wMy0yOSAwMzo0NTowMCswMDowMA&limit=10000&monitoring_location_id=USGS-11424000&parameter_code=00060&time=2025-12-15T00%3A00%3A00Z%2F2026-04-01T00%3A00%3A00Z&f=json"
+            }
+          ],
+          "pagination_verified": true,
+          "meaning": "Exact raw-knot support under the unchanged strict quality rule; absence is not proof of a physical sensor outage."
+        }
+      }
+    }
+  },
+  "limitations": [
+    "No source values changed, imputed or promoted from estimated to measured.",
+    "API records are a retrospective provider snapshot; an absent record is not a proven instrument outage.",
+    "CDEC clock follows the existing fixed-PST adapter; exact grid checks do not independently verify the absolute clock.",
+    "Native raw support is distinct from interpolated/delayed forcing and filtered model support."
+  ]
+}

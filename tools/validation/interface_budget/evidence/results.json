@@ -1,0 +1,3147 @@
+{
+  "created_utc": "2026-12-05T03:17:58.762954+00:00",
+  "source_sha256": "6a9e3c401421fbe6d5902ec270baec58c9a33c0ddd1bf0d10bc59b089c880124",
+  "probe": {
+    "dsm2": {
+      "version": "dsm2",
+      "model_version": {
+        "code": "e8b618921458",
+        "region": "c88ad66f5b14",
+        "calibration": "b464a1a97acf"
+      },
+      "knots": 337,
+      "start": 1795219200,
+      "end": 1796428800,
+      "positive_direction": "Delta to Bay; signed_integrals outward refers to this diagnostic sign, not mesh outward",
+      "total_across_individual_crossings": {
+        "outward": 4438677160.84791,
+        "inward": 4166097699.955155,
+        "net_outward": 272579460.89275503,
+        "covered_seconds": 1209600.0,
+        "intervals": 336,
+        "excluded_intervals": 0
+      },
+      "net_total_then_split": {
+        "outward": 3925361747.0057583,
+        "inward": 3652782286.1130037,
+        "net_outward": 272579460.89275455,
+        "covered_seconds": 1209600.0,
+        "intervals": 336,
+        "excluded_intervals": 0
+      },
+      "crossings": [
+        {
+          "element": 50,
+          "channel": 51,
+          "at": 0.8092,
+          "inside": "down",
+          "lon": -121.80029,
+          "lat": 38.01906,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 941765030.1496843,
+            "inward": 962058787.5841236,
+            "net_outward": -20293757.4344393,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 941756480.1906,
+            "inward": 961921619.9632798,
+            "net_outward": -20165139.772679806,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 0.3619765551625278,
+          "inland_hour_fraction": 0.4896142433234421,
+          "minimum_q_m3s": -2717.021439355469,
+          "maximum_q_m3s": 2534.6028343750004
+        },
+        {
+          "element": 263,
+          "channel": 281,
+          "at": 0.3192,
+          "inside": "up",
+          "lon": -121.7913,
+          "lat": 38.0555,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 40308464.50451957,
+            "inward": 46531777.078329876,
+            "net_outward": -6223312.573810309,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 40253079.22725621,
+            "inward": 46431651.417949125,
+            "net_outward": -6178572.1906929165,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 0.3413895346981235,
+          "inland_hour_fraction": 0.49258160237388726,
+          "minimum_q_m3s": -139.88309439697267,
+          "maximum_q_m3s": 116.47716787109376
+        },
+        {
+          "element": 277,
+          "channel": 295,
+          "at": 0.8864,
+          "inside": "down",
+          "lon": -121.83229,
+          "lat": 38.04178,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 33107435.186610006,
+            "inward": 36780822.97546197,
+            "net_outward": -3673387.7888519615,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 33117060.273824297,
+            "inward": 36788086.10108002,
+            "net_outward": -3671025.827255726,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 0.06606564481309363,
+          "inland_hour_fraction": 0.4688427299703264,
+          "minimum_q_m3s": -108.5380736328125,
+          "maximum_q_m3s": 101.70484622802735
+        },
+        {
+          "element": 278,
+          "channel": 296,
+          "at": 0.2312,
+          "inside": "up",
+          "lon": -121.81136,
+          "lat": 38.04208,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 20782039.88265371,
+            "inward": 17364935.507487267,
+            "net_outward": 3417104.3751664422,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 20758126.35409054,
+            "inward": 17349412.106008604,
+            "net_outward": 3408714.2480819374,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 0.0806875118082715,
+          "inland_hour_fraction": 0.5192878338278932,
+          "minimum_q_m3s": -53.604080386352535,
+          "maximum_q_m3s": 68.41378811645508
+        },
+        {
+          "element": 279,
+          "channel": 297,
+          "at": 0.1164,
+          "inside": "down",
+          "lon": -121.79146,
+          "lat": 38.0434,
+          "edges": 8,
+          "delta_to_bay": {
+            "outward": 39737183.839648396,
+            "inward": 43514456.925505094,
+            "net_outward": -3777273.0858566985,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 39689541.88295682,
+            "inward": 43507532.72147222,
+            "net_outward": -3817990.838515401,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 0.24048922803241624,
+          "inland_hour_fraction": 0.5548961424332344,
+          "minimum_q_m3s": -142.02713554382325,
+          "maximum_q_m3s": 220.21231463470457
+        },
+        {
+          "element": 281,
+          "channel": 300,
+          "at": 0.5787,
+          "inside": "down",
+          "lon": -121.80042,
+          "lat": 38.02282,
+          "edges": 3,
+          "delta_to_bay": {
+            "outward": 902707944.7053474,
+            "inward": 841662043.905282,
+            "net_outward": 61045900.8000654,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 902017388.9420743,
+            "inward": 841620205.7703806,
+            "net_outward": 60397183.17169368,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 1.6170584522074023,
+          "inland_hour_fraction": 0.49554896142433236,
+          "minimum_q_m3s": -2347.0715337890624,
+          "maximum_q_m3s": 2451.7463989746093
+        },
+        {
+          "element": 282,
+          "channel": 301,
+          "at": 0.2738,
+          "inside": "up",
+          "lon": -121.81025,
+          "lat": 38.03864,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 8087592.8977747075,
+            "inward": 7766508.724219341,
+            "net_outward": 321084.1735553667,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 8108366.818161934,
+            "inward": 7765172.108723863,
+            "net_outward": 343194.70943807065,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 0.07421763385415403,
+          "inland_hour_fraction": 0.5311572700296736,
+          "minimum_q_m3s": -20.72032678070068,
+          "maximum_q_m3s": 24.58750896606445
+        },
+        {
+          "element": 409,
+          "channel": 434,
+          "at": 0.8292,
+          "inside": "down",
+          "lon": -121.79109,
+          "lat": 38.06208,
+          "edges": 3,
+          "delta_to_bay": {
+            "outward": 1986623555.9020634,
+            "inward": 1752922706.3020315,
+            "net_outward": 233700849.60003185,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 1985840152.2240176,
+            "inward": 1752807403.5461762,
+            "net_outward": 233032748.67784142,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 1.788274193701909,
+          "inland_hour_fraction": 0.4807121661721068,
+          "minimum_q_m3s": -5087.886688867187,
+          "maximum_q_m3s": 5341.06529296875
+        },
+        {
+          "element": 433,
+          "channel": 459,
+          "at": 0.89,
+          "inside": "down",
+          "lon": -122.03523,
+          "lat": 38.2123,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 35177132.830733076,
+            "inward": 34453206.39844854,
+            "net_outward": 723926.432284534,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 35173514.354009345,
+            "inward": 34449576.867160395,
+            "net_outward": 723937.4868489504,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 0.02045131083851004,
+          "inland_hour_fraction": 0.4391691394658754,
+          "minimum_q_m3s": -113.08242301940918,
+          "maximum_q_m3s": 109.41512641906738
+        },
+        {
+          "element": 435,
+          "channel": 461,
+          "at": 0.5464,
+          "inside": "up",
+          "lon": -122.05426,
+          "lat": 38.18733,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 74068190.44622177,
+            "inward": 78052787.41803393,
+            "net_outward": -3984596.971812159,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 74081138.97800243,
+            "inward": 78066958.86591548,
+            "net_outward": -3985819.8879130483,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 0.06740282136544806,
+          "inland_hour_fraction": 0.5608308605341247,
+          "minimum_q_m3s": -246.4049833618164,
+          "maximum_q_m3s": 235.93042677001952
+        },
+        {
+          "element": 436,
+          "channel": 462,
+          "at": 0.0045,
+          "inside": "down",
+          "lon": -122.04787,
+          "lat": 38.17823,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 85577078.52016962,
+            "inward": 81425817.66424963,
+            "net_outward": 4151260.855919987,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 85467585.56112921,
+            "inward": 81322176.80233124,
+            "net_outward": 4145408.7587979734,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 0.3603683918191791,
+          "inland_hour_fraction": 0.4391691394658754,
+          "minimum_q_m3s": -260.8998236236572,
+          "maximum_q_m3s": 269.8500266571045
+        },
+        {
+          "element": 444,
+          "channel": 470,
+          "at": 0.9834,
+          "inside": "down",
+          "lon": -122.08297,
+          "lat": 38.13607,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 22448676.16174011,
+            "inward": 20870668.0825527,
+            "net_outward": 1578008.079187408,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 22502824.94742432,
+            "inward": 20925856.143936373,
+            "net_outward": 1576968.8034879453,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 0.21042341279528642,
+          "inland_hour_fraction": 0.456973293768546,
+          "minimum_q_m3s": -65.54187678222657,
+          "maximum_q_m3s": 71.73484694747926
+        },
+        {
+          "element": 445,
+          "channel": 471,
+          "at": 0.9777,
+          "inside": "down",
+          "lon": -122.08293,
+          "lat": 38.13593,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 6352040.041942741,
+            "inward": 9406962.602387244,
+            "net_outward": -3054922.560444503,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 6334622.715438068,
+            "inward": 9391736.409865662,
+            "net_outward": -3057113.6944275945,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 0.07401148193698504,
+          "inland_hour_fraction": 0.47477744807121663,
+          "minimum_q_m3s": -30.26518084564209,
+          "maximum_q_m3s": 23.58305918903351
+        },
+        {
+          "element": 447,
+          "channel": 473,
+          "at": 0.4471,
+          "inside": "up",
+          "lon": -122.1007,
+          "lat": 38.07954,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 2073362.086964057,
+            "inward": 2846.2858360025243,
+            "net_outward": 2070515.8011280545,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 2089515.3567203416,
+            "inward": 1582.5023259734057,
+            "net_outward": 2087932.8543943681,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 0.20789474488893633,
+          "inland_hour_fraction": 0.0712166172106825,
+          "minimum_q_m3s": -0.29263833263516426,
+          "maximum_q_m3s": 3.5969222112894053
+        },
+        {
+          "element": 452,
+          "channel": 478,
+          "at": 0.9211,
+          "inside": "down",
+          "lon": -122.06399,
+          "lat": 38.17276,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 11422677.730394771,
+            "inward": 10710037.517992597,
+            "net_outward": 712640.2124021742,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 11433208.342189264,
+            "inward": 10720218.399600096,
+            "net_outward": 712989.9425891675,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 0.049291066868924815,
+          "inland_hour_fraction": 0.44807121661721067,
+          "minimum_q_m3s": -34.45538082942963,
+          "maximum_q_m3s": 40.69133892288208
+        },
+        {
+          "element": 458,
+          "channel": 484,
+          "at": 0.9845,
+          "inside": "down",
+          "lon": -122.03554,
+          "lat": 38.21139,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 6987172.168696713,
+            "inward": 6823026.466779382,
+            "net_outward": 164145.70191733073,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 6996108.556308342,
+            "inward": 6831105.195348651,
+            "net_outward": 165003.360959691,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 0.04255011216276472,
+          "inland_hour_fraction": 0.4391691394658754,
+          "minimum_q_m3s": -22.35333205318451,
+          "maximum_q_m3s": 23.009773200035095
+        },
+        {
+          "element": 459,
+          "channel": 485,
+          "at": 0.7415,
+          "inside": "down",
+          "lon": -122.0448,
+          "lat": 38.19622,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 2005218.7708679042,
+            "inward": 1918304.8418207709,
+            "net_outward": 86913.92904713331,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 2010023.1294185151,
+            "inward": 1923525.5957263634,
+            "net_outward": 86497.53369215177,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 0.03921180588614881,
+          "inland_hour_fraction": 0.44510385756676557,
+          "minimum_q_m3s": -6.425470534220339,
+          "maximum_q_m3s": 6.966504284352064
+        },
+        {
+          "element": 463,
+          "channel": 489,
+          "at": 0.0532,
+          "inside": "up",
+          "lon": -122.03815,
+          "lat": 38.1932,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 6016162.630079363,
+            "inward": 3377128.977349137,
+            "net_outward": 2639033.6527302256,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 6017713.276799661,
+            "inward": 3375826.684627805,
+            "net_outward": 2641886.592171856,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 0.047350623365591815,
+          "inland_hour_fraction": 0.4124629080118694,
+          "minimum_q_m3s": -12.333510276412964,
+          "maximum_q_m3s": 18.507019341278077
+        },
+        {
+          "element": 465,
+          "channel": 491,
+          "at": 0.9441,
+          "inside": "down",
+          "lon": -121.98875,
+          "lat": 38.18486,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 6264806.49799183,
+            "inward": 8630536.530125154,
+            "net_outward": -2365730.032133324,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 6211546.268966144,
+            "inward": 8594891.886236925,
+            "net_outward": -2383345.6172707807,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 0.17187428444499986,
+          "inland_hour_fraction": 0.4688427299703264,
+          "minimum_q_m3s": -31.60313303985596,
+          "maximum_q_m3s": 23.257940173578262
+        },
+        {
+          "element": 482,
+          "channel": 511,
+          "at": 0.004,
+          "inside": "up",
+          "lon": -121.85388,
+          "lat": 38.06774,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 17812931.660409883,
+            "inward": 93707860.0675481,
+            "net_outward": -75894928.40713821,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 17815215.32011402,
+            "inward": 93777819.46394345,
+            "net_outward": -75962604.14382944,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 0.21967792775188855,
+          "inland_hour_fraction": 0.5667655786350149,
+          "minimum_q_m3s": -282.23010229492183,
+          "maximum_q_m3s": 61.105105224609375
+        },
+        {
+          "element": 486,
+          "channel": 516,
+          "at": 0.3589,
+          "inside": "down",
+          "lon": -121.94524,
+          "lat": 38.16828,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 181786498.32203376,
+            "inward": 102984004.71130686,
+            "net_outward": 78802493.61072691,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 181838033.37489897,
+            "inward": 103011745.21467799,
+            "net_outward": 78826288.16022098,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 0.12565294743131972,
+          "inland_hour_fraction": 0.4035608308605341,
+          "minimum_q_m3s": -334.00822933044435,
+          "maximum_q_m3s": 418.6522598815918
+        },
+        {
+          "element": 490,
+          "channel": 527,
+          "at": 0.9698,
+          "inside": "down",
+          "lon": -121.99027,
+          "lat": 38.18273,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 3243366.0099514984,
+            "inward": 2668755.305417156,
+            "net_outward": 574610.7045343425,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 3189037.8783566337,
+            "inward": 2633638.310399227,
+            "net_outward": 555399.5679574069,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 0.15009180710605108,
+          "inland_hour_fraction": 0.4332344213649852,
+          "minimum_q_m3s": -10.28206934723258,
+          "maximum_q_m3s": 11.312445687794686
+        },
+        {
+          "element": 497,
+          "channel": 539,
+          "at": 0.9741,
+          "inside": "down",
+          "lon": -122.07741,
+          "lat": 38.12166,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 1161619.3621148283,
+            "inward": 16.994822529676014,
+            "net_outward": 1161602.3672922987,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 1184336.4759487286,
+            "inward": 21998.549274097488,
+            "net_outward": 1162337.9266746312,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 0.11554858378890032,
+          "inland_hour_fraction": 0.020771513353115726,
+          "minimum_q_m3s": -0.007860100334882747,
+          "maximum_q_m3s": 4.457439016890526
+        },
+        {
+          "element": 498,
+          "channel": 542,
+          "at": 0.6569,
+          "inside": "down",
+          "lon": -122.06534,
+          "lat": 38.11274,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 549347.0377970781,
+            "inward": 2757.1768868583313,
+            "net_outward": 546589.8609102198,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 551430.227786241,
+            "inward": 3027.9592200718707,
+            "net_outward": 548402.2685661691,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 0.06892593584516438,
+          "inland_hour_fraction": 0.04747774480712166,
+          "minimum_q_m3s": -0.2800499646544456,
+          "maximum_q_m3s": 1.0885834587991239
+        },
+        {
+          "element": 500,
+          "channel": 544,
+          "at": 0.9663,
+          "inside": "down",
+          "lon": -122.07166,
+          "lat": 38.15715,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 2611633.501499502,
+            "inward": 2460943.9111578967,
+            "net_outward": 150689.59034160525,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 2658575.3196419273,
+            "inward": 2508186.6882335404,
+            "net_outward": 150388.63140838686,
+            "covered_seconds": 1209600.0,
+            "intervals": 336,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 0.18365299078978126,
+          "inland_hour_fraction": 0.44807121661721067,
+          "minimum_q_m3s": -8.995912080994248,
+          "maximum_q_m3s": 9.136074331361055
+        }
+      ],
+      "note": "One-hour common knots, linear diagnostic flux between knots; shoreline-rounded published geometry can differ slightly from prepublication geometry. No parcel trajectory or observation skill inferred."
+    },
+    "ours": {
+      "version": "ours",
+      "model_version": {
+        "code": "e8b618921458",
+        "region": "c88ad66f5b14",
+        "calibration": "b464a1a97acf"
+      },
+      "knots": 185,
+      "start": 1795766400,
+      "end": 1796428800,
+      "positive_direction": "Delta to Bay; signed_integrals outward refers to this diagnostic sign, not mesh outward",
+      "total_across_individual_crossings": {
+        "outward": 2273075929.251217,
+        "inward": 2289530546.566539,
+        "net_outward": -16454617.315321922,
+        "covered_seconds": 662400.0,
+        "intervals": 184,
+        "excluded_intervals": 0
+      },
+      "net_total_then_split": {
+        "outward": 1999045456.8081565,
+        "inward": 2015500074.1234787,
+        "net_outward": -16454617.31532216,
+        "covered_seconds": 662400.0,
+        "intervals": 184,
+        "excluded_intervals": 0
+      },
+      "crossings": [
+        {
+          "element": 50,
+          "channel": 51,
+          "at": 0.8092,
+          "inside": "down",
+          "lon": -121.80029,
+          "lat": 38.01906,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 481880153.3411628,
+            "inward": 528036416.28109276,
+            "net_outward": -46156262.93992996,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 482045569.7231671,
+            "inward": 527984173.96964276,
+            "net_outward": -45938604.24647564,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 16.244905400335256,
+          "inland_hour_fraction": 0.5027027027027027,
+          "minimum_q_m3s": -2577.3689573242186,
+          "maximum_q_m3s": 2483.952783300781
+        },
+        {
+          "element": 263,
+          "channel": 281,
+          "at": 0.3192,
+          "inside": "up",
+          "lon": -121.7913,
+          "lat": 38.0555,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 20773940.880717933,
+            "inward": 25311470.10003628,
+            "net_outward": -4537529.219318345,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 20753946.838690624,
+            "inward": 25260075.908496857,
+            "net_outward": -4506129.069806233,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 0.6397100756763905,
+          "inland_hour_fraction": 0.4972972972972973,
+          "minimum_q_m3s": -127.00329583129883,
+          "maximum_q_m3s": 109.42750927124024
+        },
+        {
+          "element": 277,
+          "channel": 295,
+          "at": 0.8864,
+          "inside": "down",
+          "lon": -121.83229,
+          "lat": 38.04178,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 17209333.864101283,
+            "inward": 20001784.52620987,
+            "net_outward": -2792450.6621085852,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 17217451.321806297,
+            "inward": 20004550.913337793,
+            "net_outward": -2787099.5915314965,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 0.835831056649198,
+          "inland_hour_fraction": 0.4756756756756757,
+          "minimum_q_m3s": -97.22293271484375,
+          "maximum_q_m3s": 97.77678900146485
+        },
+        {
+          "element": 278,
+          "channel": 296,
+          "at": 0.2312,
+          "inside": "up",
+          "lon": -121.81136,
+          "lat": 38.04208,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 11289080.692357782,
+            "inward": 9055145.61469191,
+            "net_outward": 2233935.077665873,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 11276650.514562093,
+            "inward": 9048975.406172087,
+            "net_outward": 2227675.1083900053,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 0.0876762388786041,
+          "inland_hour_fraction": 0.5135135135135135,
+          "minimum_q_m3s": -51.656489627075196,
+          "maximum_q_m3s": 61.676586633300786
+        },
+        {
+          "element": 279,
+          "channel": 297,
+          "at": 0.1164,
+          "inside": "down",
+          "lon": -121.79146,
+          "lat": 38.0434,
+          "edges": 8,
+          "delta_to_bay": {
+            "outward": 21636551.676060863,
+            "inward": 22550574.27002605,
+            "net_outward": -914022.5939651877,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 21601401.707179174,
+            "inward": 22539315.887098145,
+            "net_outward": -937914.1799189709,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 2.5100992112102176,
+          "inland_hour_fraction": 0.5567567567567567,
+          "minimum_q_m3s": -139.43973137054442,
+          "maximum_q_m3s": 220.26387874298095
+        },
+        {
+          "element": 281,
+          "channel": 300,
+          "at": 0.5787,
+          "inside": "down",
+          "lon": -121.80042,
+          "lat": 38.02282,
+          "edges": 3,
+          "delta_to_bay": {
+            "outward": 461151174.1198316,
+            "inward": 463065034.22876304,
+            "net_outward": -1913860.1089314222,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 460952564.4118676,
+            "inward": 463078176.26999754,
+            "net_outward": -2125611.8581299186,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 14.136603297901956,
+          "inland_hour_fraction": 0.5081081081081081,
+          "minimum_q_m3s": -2306.9447617187498,
+          "maximum_q_m3s": 2389.1491708496096
+        },
+        {
+          "element": 282,
+          "channel": 301,
+          "at": 0.2738,
+          "inside": "up",
+          "lon": -121.81025,
+          "lat": 38.03864,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 4436988.226022796,
+            "inward": 4039424.6960113347,
+            "net_outward": 397563.5300114611,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 4449156.857466386,
+            "inward": 4040129.395074798,
+            "net_outward": 409027.4623915879,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 0.07233554859873337,
+          "inland_hour_fraction": 0.5135135135135135,
+          "minimum_q_m3s": -19.241751431274412,
+          "maximum_q_m3s": 22.55680147514343
+        },
+        {
+          "element": 409,
+          "channel": 434,
+          "at": 0.8292,
+          "inside": "down",
+          "lon": -121.79109,
+          "lat": 38.06208,
+          "edges": 3,
+          "delta_to_bay": {
+            "outward": 1012313916.8140894,
+            "inward": 971880833.8593372,
+            "net_outward": 40433082.95475221,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 1012110084.9582434,
+            "inward": 971816471.1815908,
+            "net_outward": 40293613.776652575,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 34.01079674377843,
+          "inland_hour_fraction": 0.4972972972972973,
+          "minimum_q_m3s": -4927.635619726563,
+          "maximum_q_m3s": 5194.8080398437505
+        },
+        {
+          "element": 433,
+          "channel": 459,
+          "at": 0.89,
+          "inside": "down",
+          "lon": -122.03523,
+          "lat": 38.2123,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 18208902.28540775,
+            "inward": 18585764.65591976,
+            "net_outward": -376862.37051200867,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 18206023.764709465,
+            "inward": 18578152.718164787,
+            "net_outward": -372128.9534553215,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 2.5848225082703564,
+          "inland_hour_fraction": 0.44324324324324327,
+          "minimum_q_m3s": -112.22325393676758,
+          "maximum_q_m3s": 102.41419525146485
+        },
+        {
+          "element": 435,
+          "channel": 461,
+          "at": 0.5464,
+          "inside": "up",
+          "lon": -122.05426,
+          "lat": 38.18733,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 39949201.16901307,
+            "inward": 40468689.90182316,
+            "net_outward": -519488.73281009495,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 39937278.447808966,
+            "inward": 40473592.79182196,
+            "net_outward": -536314.3440129906,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 8.498742883284763,
+          "inland_hour_fraction": 0.5567567567567567,
+          "minimum_q_m3s": -226.53330997314453,
+          "maximum_q_m3s": 232.9024037475586
+        },
+        {
+          "element": 436,
+          "channel": 462,
+          "at": 0.0045,
+          "inside": "down",
+          "lon": -122.04787,
+          "lat": 38.17823,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 44354466.4274903,
+            "inward": 43935678.038940564,
+            "net_outward": 418788.38854973763,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 44294692.0987656,
+            "inward": 43857947.472398564,
+            "net_outward": 436744.6263670325,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 10.233542518694179,
+          "inland_hour_fraction": 0.44324324324324327,
+          "minimum_q_m3s": -255.92223623657227,
+          "maximum_q_m3s": 248.21351572418214
+        },
+        {
+          "element": 444,
+          "channel": 470,
+          "at": 0.9834,
+          "inside": "down",
+          "lon": -122.08297,
+          "lat": 38.13607,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 11432224.298700098,
+            "inward": 11368813.432910524,
+            "net_outward": 63410.86578957364,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 11459811.087353421,
+            "inward": 11394787.365252946,
+            "net_outward": 65023.7221004758,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 1.8925522394842424,
+          "inland_hour_fraction": 0.4648648648648649,
+          "minimum_q_m3s": -65.46092153396607,
+          "maximum_q_m3s": 64.81132412643433
+        },
+        {
+          "element": 445,
+          "channel": 471,
+          "at": 0.9777,
+          "inside": "down",
+          "lon": -122.08293,
+          "lat": 38.13593,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 3189555.8501088796,
+            "inward": 5175517.726303091,
+            "net_outward": -1985961.8761942117,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 3180098.1831144486,
+            "inward": 5167016.257491525,
+            "net_outward": -1986918.0743770767,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 0.4681848539030682,
+          "inland_hour_fraction": 0.4918918918918919,
+          "minimum_q_m3s": -30.065891234779357,
+          "maximum_q_m3s": 20.376909636783598
+        },
+        {
+          "element": 447,
+          "channel": 473,
+          "at": 0.4471,
+          "inside": "up",
+          "lon": -122.1007,
+          "lat": 38.07954,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 1083523.6347006138,
+            "inward": 1452.0747135885351,
+            "net_outward": 1082071.5599870253,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 1090855.1194380438,
+            "inward": 762.2514332384901,
+            "net_outward": 1090092.8680048054,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 0.2084570052544228,
+          "inland_hour_fraction": 0.07027027027027027,
+          "minimum_q_m3s": -0.2758487805426121,
+          "maximum_q_m3s": 3.524813525509834
+        },
+        {
+          "element": 452,
+          "channel": 478,
+          "at": 0.9211,
+          "inside": "down",
+          "lon": -122.06399,
+          "lat": 38.17276,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 5666268.410875555,
+            "inward": 5931814.530613631,
+            "net_outward": -265546.1197380759,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 5671288.690577073,
+            "inward": 5935252.361422982,
+            "net_outward": -263963.67084590904,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 1.0377328135608437,
+          "inland_hour_fraction": 0.4648648648648649,
+          "minimum_q_m3s": -34.2066948720932,
+          "maximum_q_m3s": 35.354614834976196
+        },
+        {
+          "element": 458,
+          "channel": 484,
+          "at": 0.9845,
+          "inside": "down",
+          "lon": -122.03554,
+          "lat": 38.21139,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 3597062.922860925,
+            "inward": 3680474.6116541903,
+            "net_outward": -83411.68879326526,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 3601125.275112545,
+            "inward": 3683603.9583662306,
+            "net_outward": -82478.68325368548,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 0.5655609153452099,
+          "inland_hour_fraction": 0.44324324324324327,
+          "minimum_q_m3s": -21.82964362215996,
+          "maximum_q_m3s": 20.651881291627884
+        },
+        {
+          "element": 459,
+          "channel": 485,
+          "at": 0.7415,
+          "inside": "down",
+          "lon": -122.0448,
+          "lat": 38.19622,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 1026960.5191435069,
+            "inward": 1046733.5594743215,
+            "net_outward": -19773.040330814663,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 1030005.707796924,
+            "inward": 1049638.1673346339,
+            "net_outward": -19632.45953770983,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 0.12635442289403553,
+          "inland_hour_fraction": 0.4486486486486487,
+          "minimum_q_m3s": -6.4256635860353715,
+          "maximum_q_m3s": 6.211981769764796
+        },
+        {
+          "element": 463,
+          "channel": 489,
+          "at": 0.0532,
+          "inside": "up",
+          "lon": -122.03815,
+          "lat": 38.1932,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 3178760.058950507,
+            "inward": 1842245.3107626713,
+            "net_outward": 1336514.7481878358,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 3179282.0385010396,
+            "inward": 1838757.7660287954,
+            "net_outward": 1340524.2724722442,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 0.527601373641269,
+          "inland_hour_fraction": 0.41621621621621624,
+          "minimum_q_m3s": -12.336566948318481,
+          "maximum_q_m3s": 17.313931269454958
+        },
+        {
+          "element": 465,
+          "channel": 491,
+          "at": 0.9441,
+          "inside": "down",
+          "lon": -121.98875,
+          "lat": 38.18486,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 3212765.1200651545,
+            "inward": 4603292.631715661,
+            "net_outward": -1390527.5116505064,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 3185676.8636511983,
+            "inward": 4583339.076765011,
+            "net_outward": -1397662.2131138127,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 1.2443708210586806,
+          "inland_hour_fraction": 0.4918918918918919,
+          "minimum_q_m3s": -31.59710391292572,
+          "maximum_q_m3s": 21.308352104854585
+        },
+        {
+          "element": 482,
+          "channel": 511,
+          "at": 0.004,
+          "inside": "up",
+          "lon": -121.85388,
+          "lat": 38.06774,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 9586203.365575816,
+            "inward": 50428933.130961105,
+            "net_outward": -40842729.765385285,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 9590271.392404374,
+            "inward": 50466426.861337736,
+            "net_outward": -40876155.46893336,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 2.242679223940968,
+          "inland_hour_fraction": 0.5675675675675675,
+          "minimum_q_m3s": -282.21271191406254,
+          "maximum_q_m3s": 57.37097398376465
+        },
+        {
+          "element": 486,
+          "channel": 516,
+          "at": 0.3589,
+          "inside": "down",
+          "lon": -121.94524,
+          "lat": 38.16828,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 94105379.32491675,
+            "inward": 55673452.556175455,
+            "net_outward": 38431926.768741295,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 94140582.70125821,
+            "inward": 55679086.454601124,
+            "net_outward": 38461496.24665709,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 8.357732372413523,
+          "inland_hour_fraction": 0.41621621621621624,
+          "minimum_q_m3s": -333.9410812988281,
+          "maximum_q_m3s": 395.3034362091064
+        },
+        {
+          "element": 490,
+          "channel": 527,
+          "at": 0.9698,
+          "inside": "down",
+          "lon": -121.99027,
+          "lat": 38.18273,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 1580857.2169342241,
+            "inward": 1511500.494658065,
+            "net_outward": 69356.7222761591,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 1552982.2643233193,
+            "inward": 1492217.042640664,
+            "net_outward": 60765.22168265539,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 0.3073599727524088,
+          "inland_hour_fraction": 0.4486486486486487,
+          "minimum_q_m3s": -9.860722624745964,
+          "maximum_q_m3s": 9.28037303069532
+        },
+        {
+          "element": 497,
+          "channel": 539,
+          "at": 0.9741,
+          "inside": "down",
+          "lon": -122.07741,
+          "lat": 38.12166,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 571237.8734847731,
+            "inward": 7.516198311673499,
+            "net_outward": 571230.3572864614,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 582891.1375426366,
+            "inward": 11681.940949680018,
+            "net_outward": 571209.1965929565,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 0.10574498714544302,
+          "inland_hour_fraction": 0.016216216216216217,
+          "minimum_q_m3s": -0.0045140631794929565,
+          "maximum_q_m3s": 4.232129394388199
+        },
+        {
+          "element": 498,
+          "channel": 542,
+          "at": 0.6569,
+          "inside": "down",
+          "lon": -122.06534,
+          "lat": 38.11274,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 283906.8189206219,
+            "inward": 1531.8579481940096,
+            "net_outward": 282374.96097242786,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 284515.82339199237,
+            "inward": 1769.5718132898005,
+            "net_outward": 282746.2515787026,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 0.052957112843182386,
+          "inland_hour_fraction": 0.05405405405405406,
+          "minimum_q_m3s": -0.28030485786199566,
+          "maximum_q_m3s": 0.9866786209344864
+        },
+        {
+          "element": 500,
+          "channel": 544,
+          "at": 0.9663,
+          "inside": "down",
+          "lon": -122.07166,
+          "lat": 38.15715,
+          "edges": 1,
+          "delta_to_bay": {
+            "outward": 1357514.339723441,
+            "inward": 1333960.959597725,
+            "net_outward": 23553.380125716096,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "bay_inward": {
+            "outward": 1381902.4604800812,
+            "inward": 1358922.1431382922,
+            "net_outward": 22980.317341788905,
+            "covered_seconds": 662400.0,
+            "intervals": 184,
+            "excluded_intervals": 0
+          },
+          "maximum_discharge_mismatch_m3s": 0.20418747153830408,
+          "inland_hour_fraction": 0.4540540540540541,
+          "minimum_q_m3s": -8.934717961588131,
+          "maximum_q_m3s": 7.605098269805685
+        }
+      ],
+      "note": "One-hour common knots, linear diagnostic flux between knots; shoreline-rounded published geometry can differ slightly from prepublication geometry. No parcel trajectory or observation skill inferred."
+    }
+  },
+  "windows": {
+    "storm_nov26": {
+      "knots": 49,
+      "node_identity_max_m": 0.0707106781845092,
+      "rows": [
+        {
+          "time": 1795651200,
+          "raw_remapped": {
+            "water_m3": 36617593668.017426,
+            "salinity_psu_m3": 1191378254104.0317,
+            "temperature_c_m3": 628233638587.1392
+          },
+          "published": {
+            "water_m3": 36617594003.04833,
+            "salinity_psu_m3": 1021285703916.7653,
+            "temperature_c_m3": 617291052849.354,
+            "salinity_source_proxy": 1191378268723.3308,
+            "temperature_source_proxy": 628233617150.1051
+          },
+          "current_increment_rms_mps": 0.10839323961890106
+        },
+        {
+          "time": 1795654800,
+          "raw_remapped": {
+            "water_m3": 35822785851.003334,
+            "salinity_psu_m3": 1164590751453.9778,
+            "temperature_c_m3": 614011005014.6768
+          },
+          "published": {
+            "water_m3": 35822785699.19072,
+            "salinity_psu_m3": 998915875556.5049,
+            "temperature_c_m3": 603353726055.0193,
+            "salinity_source_proxy": 1164590677146.8796,
+            "temperature_source_proxy": 614011072830.8071
+          },
+          "current_increment_rms_mps": 0.10184174725601827
+        },
+        {
+          "time": 1795658400,
+          "raw_remapped": {
+            "water_m3": 35410325758.15542,
+            "salinity_psu_m3": 1150029370430.4854,
+            "temperature_c_m3": 606454352737.1754
+          },
+          "published": {
+            "water_m3": 35410325824.873474,
+            "salinity_psu_m3": 987118498046.6476,
+            "temperature_c_m3": 595973570761.3135,
+            "salinity_source_proxy": 1150029004619.1,
+            "temperature_source_proxy": 606454405168.0275
+          },
+          "current_increment_rms_mps": 0.0641117374972711
+        },
+        {
+          "time": 1795662000,
+          "raw_remapped": {
+            "water_m3": 35325337580.16492,
+            "salinity_psu_m3": 1145977743054.5247,
+            "temperature_c_m3": 604662054086.1853
+          },
+          "published": {
+            "water_m3": 35325336795.33243,
+            "salinity_psu_m3": 984413783792.4337,
+            "temperature_c_m3": 594266956864.1086,
+            "salinity_source_proxy": 1145977955274.9995,
+            "temperature_source_proxy": 604661995209.4609
+          },
+          "current_increment_rms_mps": 0.052284811421368003
+        },
+        {
+          "time": 1795665600,
+          "raw_remapped": {
+            "water_m3": 35564884084.886154,
+            "salinity_psu_m3": 1152639397058.25,
+            "temperature_c_m3": 608651267665.396
+          },
+          "published": {
+            "water_m3": 35564884014.31978,
+            "salinity_psu_m3": 991165838456.5277,
+            "temperature_c_m3": 598260798618.2898,
+            "salinity_source_proxy": 1152639542568.3376,
+            "temperature_source_proxy": 608651206387.6296
+          },
+          "current_increment_rms_mps": 0.05319921542784707
+        },
+        {
+          "time": 1795669200,
+          "raw_remapped": {
+            "water_m3": 36152043876.148674,
+            "salinity_psu_m3": 1171002515965.8928,
+            "temperature_c_m3": 618832994547.9159
+          },
+          "published": {
+            "water_m3": 36152044437.9424,
+            "salinity_psu_m3": 1008454377070.7701,
+            "temperature_c_m3": 608375139861.0785,
+            "salinity_source_proxy": 1171002483877.4526,
+            "temperature_source_proxy": 618833027467.1461
+          },
+          "current_increment_rms_mps": 0.05945284733782915
+        },
+        {
+          "time": 1795672800,
+          "raw_remapped": {
+            "water_m3": 36937757448.620094,
+            "salinity_psu_m3": 1196143115384.951,
+            "temperature_c_m3": 632556273779.261
+          },
+          "published": {
+            "water_m3": 36937756440.81279,
+            "salinity_psu_m3": 1031911113590.577,
+            "temperature_c_m3": 621991976621.2023,
+            "salinity_source_proxy": 1196143444127.3289,
+            "temperature_source_proxy": 632556299562.1027
+          },
+          "current_increment_rms_mps": 0.06304583204169563
+        },
+        {
+          "time": 1795676400,
+          "raw_remapped": {
+            "water_m3": 37713024706.013626,
+            "salinity_psu_m3": 1221081844348.8481,
+            "temperature_c_m3": 646092229357.8838
+          },
+          "published": {
+            "water_m3": 37713025497.16266,
+            "salinity_psu_m3": 1055092770332.5469,
+            "temperature_c_m3": 635426605313.6051,
+            "salinity_source_proxy": 1221081746527.817,
+            "temperature_source_proxy": 646092146230.085
+          },
+          "current_increment_rms_mps": 0.04149427717079424
+        },
+        {
+          "time": 1795680000,
+          "raw_remapped": {
+            "water_m3": 38375739145.51009,
+            "salinity_psu_m3": 1242300277644.3455,
+            "temperature_c_m3": 657606876676.5665
+          },
+          "published": {
+            "water_m3": 38375739657.787834,
+            "salinity_psu_m3": 1074816230774.632,
+            "temperature_c_m3": 646876817225.1213,
+            "salinity_source_proxy": 1242300043965.854,
+            "temperature_source_proxy": 657606906356.934
+          },
+          "current_increment_rms_mps": 0.0606866358617379
+        },
+        {
+          "time": 1795683600,
+          "raw_remapped": {
+            "water_m3": 38779146985.80511,
+            "salinity_psu_m3": 1255340088614.296,
+            "temperature_c_m3": 664543161148.3708
+          },
+          "published": {
+            "water_m3": 38779146995.86293,
+            "salinity_psu_m3": 1087165740060.5835,
+            "temperature_c_m3": 653817576470.4696,
+            "salinity_source_proxy": 1255340027855.6365,
+            "temperature_source_proxy": 664543096726.2667
+          },
+          "current_increment_rms_mps": 0.07799331290153981
+        },
+        {
+          "time": 1795687200,
+          "raw_remapped": {
+            "water_m3": 38890283053.735466,
+            "salinity_psu_m3": 1259379489457.536,
+            "temperature_c_m3": 666383617683.8279
+          },
+          "published": {
+            "water_m3": 38890283390.70674,
+            "salinity_psu_m3": 1091421041071.4058,
+            "temperature_c_m3": 655731557428.4724,
+            "salinity_source_proxy": 1259379246999.755,
+            "temperature_source_proxy": 666383546998.5792
+          },
+          "current_increment_rms_mps": 0.08564161427131688
+        },
+        {
+          "time": 1795690800,
+          "raw_remapped": {
+            "water_m3": 38773271594.900894,
+            "salinity_psu_m3": 1256090276770.2407,
+            "temperature_c_m3": 664219684362.3596
+          },
+          "published": {
+            "water_m3": 38773271454.50937,
+            "salinity_psu_m3": 1089069610355.7328,
+            "temperature_c_m3": 653680751552.732,
+            "salinity_source_proxy": 1256090278100.7654,
+            "temperature_source_proxy": 664219761050.7821
+          },
+          "current_increment_rms_mps": 0.07965278008845368
+        },
+        {
+          "time": 1795694400,
+          "raw_remapped": {
+            "water_m3": 38487688876.66088,
+            "salinity_psu_m3": 1247393386494.994,
+            "temperature_c_m3": 659072619352.7197
+          },
+          "published": {
+            "water_m3": 38487687852.81213,
+            "salinity_psu_m3": 1082063718601.5107,
+            "temperature_c_m3": 648673418984.8815,
+            "salinity_source_proxy": 1247392846383.3237,
+            "temperature_source_proxy": 659072608181.0728
+          },
+          "current_increment_rms_mps": 0.06772333530992729
+        },
+        {
+          "time": 1795698000,
+          "raw_remapped": {
+            "water_m3": 38101506737.04352,
+            "salinity_psu_m3": 1235367876566.5884,
+            "temperature_c_m3": 652146979462.2058
+          },
+          "published": {
+            "water_m3": 38101506685.58026,
+            "salinity_psu_m3": 1072236552530.8904,
+            "temperature_c_m3": 641910843552.6497,
+            "salinity_source_proxy": 1235367751658.9995,
+            "temperature_source_proxy": 652147043352.4847
+          },
+          "current_increment_rms_mps": 0.0703008027527336
+        },
+        {
+          "time": 1795701600,
+          "raw_remapped": {
+            "water_m3": 37896231719.9804,
+            "salinity_psu_m3": 1229230625727.2417,
+            "temperature_c_m3": 648463124999.8629
+          },
+          "published": {
+            "water_m3": 37896231474.003494,
+            "salinity_psu_m3": 1067788270051.5026,
+            "temperature_c_m3": 638350573223.4949,
+            "salinity_source_proxy": 1229230648265.8335,
+            "temperature_source_proxy": 648463138521.681
+          },
+          "current_increment_rms_mps": 0.08064721759265009
+        },
+        {
+          "time": 1795705200,
+          "raw_remapped": {
+            "water_m3": 37923767514.340614,
+            "salinity_psu_m3": 1230580830751.9695,
+            "temperature_c_m3": 648944229447.6508
+          },
+          "published": {
+            "water_m3": 37923767288.99861,
+            "salinity_psu_m3": 1070119653248.3696,
+            "temperature_c_m3": 638906514043.8198,
+            "salinity_source_proxy": 1230580900561.3484,
+            "temperature_source_proxy": 648944269691.9086
+          },
+          "current_increment_rms_mps": 0.09004545024828599
+        },
+        {
+          "time": 1795708800,
+          "raw_remapped": {
+            "water_m3": 38259271595.31721,
+            "salinity_psu_m3": 1241827498993.5708,
+            "temperature_c_m3": 654979376411.5736
+          },
+          "published": {
+            "water_m3": 38259270929.84242,
+            "salinity_psu_m3": 1081285912215.374,
+            "temperature_c_m3": 644952751071.3536,
+            "salinity_source_proxy": 1241827355635.9443,
+            "temperature_source_proxy": 654979354712.5135
+          },
+          "current_increment_rms_mps": 0.08724877501234597
+        },
+        {
+          "time": 1795712400,
+          "raw_remapped": {
+            "water_m3": 38821651198.01909,
+            "salinity_psu_m3": 1260289925969.1455,
+            "temperature_c_m3": 665190666749.4957
+          },
+          "published": {
+            "water_m3": 38821651586.713394,
+            "salinity_psu_m3": 1098840148158.3811,
+            "temperature_c_m3": 655135552183.5238,
+            "salinity_source_proxy": 1260289660000.0518,
+            "temperature_source_proxy": 665190648968.431
+          },
+          "current_increment_rms_mps": 0.05493599216261005
+        },
+        {
+          "time": 1795716000,
+          "raw_remapped": {
+            "water_m3": 39422982098.683044,
+            "salinity_psu_m3": 1279897863781.2046,
+            "temperature_c_m3": 676273182966.959
+          },
+          "published": {
+            "water_m3": 39422982904.06499,
+            "salinity_psu_m3": 1117288442590.1426,
+            "temperature_c_m3": 666182612951.0427,
+            "salinity_source_proxy": 1279898044540.633,
+            "temperature_source_proxy": 676273182307.8665
+          },
+          "current_increment_rms_mps": 0.055765797251372456
+        },
+        {
+          "time": 1795719600,
+          "raw_remapped": {
+            "water_m3": 39908180360.50326,
+            "salinity_psu_m3": 1295937309521.771,
+            "temperature_c_m3": 685457720404.3148
+          },
+          "published": {
+            "water_m3": 39908179667.517624,
+            "salinity_psu_m3": 1132517560676.0547,
+            "temperature_c_m3": 675356939571.2323,
+            "salinity_source_proxy": 1295937534493.834,
+            "temperature_source_proxy": 685457701927.0375
+          },
+          "current_increment_rms_mps": 0.07468216011307487
+        },
+        {
+          "time": 1795723200,
+          "raw_remapped": {
+            "water_m3": 40100118892.370346,
+            "salinity_psu_m3": 1302769903838.6736,
+            "temperature_c_m3": 689530793355.8992
+          },
+          "published": {
+            "water_m3": 40100118001.74518,
+            "salinity_psu_m3": 1139613849579.1636,
+            "temperature_c_m3": 679484443319.2607,
+            "salinity_source_proxy": 1302770264442.3074,
+            "temperature_source_proxy": 689530771667.0995
+          },
+          "current_increment_rms_mps": 0.07969558525337608
+        },
+        {
+          "time": 1795726800,
+          "raw_remapped": {
+            "water_m3": 39928507703.37373,
+            "salinity_psu_m3": 1297907381203.5872,
+            "temperature_c_m3": 687160980821.7615
+          },
+          "published": {
+            "water_m3": 39928507352.63274,
+            "salinity_psu_m3": 1135718072382.1396,
+            "temperature_c_m3": 677270179368.9053,
+            "salinity_source_proxy": 1297907302632.0562,
+            "temperature_source_proxy": 687160978533.4685
+          },
+          "current_increment_rms_mps": 0.07801801088370727
+        },
+        {
+          "time": 1795730400,
+          "raw_remapped": {
+            "water_m3": 39308604981.61747,
+            "salinity_psu_m3": 1278260055393.9778,
+            "temperature_c_m3": 676673422513.3044
+          },
+          "published": {
+            "water_m3": 39308605802.17993,
+            "salinity_psu_m3": 1118523700713.9846,
+            "temperature_c_m3": 667029036784.4219,
+            "salinity_source_proxy": 1278259904391.6636,
+            "temperature_source_proxy": 676673344653.7888
+          },
+          "current_increment_rms_mps": 0.06919845397933114
+        },
+        {
+          "time": 1795734000,
+          "raw_remapped": {
+            "water_m3": 38347816037.75618,
+            "salinity_psu_m3": 1247119922232.0027,
+            "temperature_c_m3": 659870144914.2821
+          },
+          "published": {
+            "water_m3": 38347815760.38106,
+            "salinity_psu_m3": 1091180972911.925,
+            "temperature_c_m3": 650542730602.0319,
+            "salinity_source_proxy": 1247120072630.4512,
+            "temperature_source_proxy": 659870241413.2142
+          },
+          "current_increment_rms_mps": 0.06706910124481749
+        },
+        {
+          "time": 1795737600,
+          "raw_remapped": {
+            "water_m3": 37282941915.81844,
+            "salinity_psu_m3": 1212229021203.5413,
+            "temperature_c_m3": 640947369960.2236
+          },
+          "published": {
+            "water_m3": 37282941900.474495,
+            "salinity_psu_m3": 1060654631574.6362,
+            "temperature_c_m3": 631959239092.1976,
+            "salinity_source_proxy": 1212229136502.1748,
+            "temperature_source_proxy": 640947349546.912
+          },
+          "current_increment_rms_mps": 0.0873040328481868
+        },
+        {
+          "time": 1795741200,
+          "raw_remapped": {
+            "water_m3": 36368524467.65282,
+            "salinity_psu_m3": 1181914051861.5469,
+            "temperature_c_m3": 624487754970.667
+          },
+          "published": {
+            "water_m3": 36368523993.850006,
+            "salinity_psu_m3": 1034231382013.3505,
+            "temperature_c_m3": 615803749786.3784,
+            "salinity_source_proxy": 1181914238511.112,
+            "temperature_source_proxy": 624487767993.0234
+          },
+          "current_increment_rms_mps": 0.10199038369236167
+        },
+        {
+          "time": 1795744800,
+          "raw_remapped": {
+            "water_m3": 35664213829.72676,
+            "salinity_psu_m3": 1158049831793.2847,
+            "temperature_c_m3": 611652668246.2009
+          },
+          "published": {
+            "water_m3": 35664213758.89406,
+            "salinity_psu_m3": 1013493675769.5162,
+            "temperature_c_m3": 603221579066.4899,
+            "salinity_source_proxy": 1158049799946.7185,
+            "temperature_source_proxy": 611652672741.9393
+          },
+          "current_increment_rms_mps": 0.08862629598334822
+        },
+        {
+          "time": 1795748400,
+          "raw_remapped": {
+            "water_m3": 35298450853.171326,
+            "salinity_psu_m3": 1144952809682.107,
+            "temperature_c_m3": 604793916914.405
+          },
+          "published": {
+            "water_m3": 35298450004.564224,
+            "salinity_psu_m3": 1002287711673.562,
+            "temperature_c_m3": 596538462848.7134,
+            "salinity_source_proxy": 1144952941271.7378,
+            "temperature_source_proxy": 604793960357.28
+          },
+          "current_increment_rms_mps": 0.05830790776135672
+        },
+        {
+          "time": 1795752000,
+          "raw_remapped": {
+            "water_m3": 35305177354.64295,
+            "salinity_psu_m3": 1143890496485.3965,
+            "temperature_c_m3": 604543625135.1746
+          },
+          "published": {
+            "water_m3": 35305177927.48978,
+            "salinity_psu_m3": 1001703939001.4111,
+            "temperature_c_m3": 596378688590.8804,
+            "salinity_source_proxy": 1143890954642.0742,
+            "temperature_source_proxy": 604543531645.1393
+          },
+          "current_increment_rms_mps": 0.05182468403445366
+        },
+        {
+          "time": 1795755600,
+          "raw_remapped": {
+            "water_m3": 35651549898.20957,
+            "salinity_psu_m3": 1154095667611.1458,
+            "temperature_c_m3": 610352405221.8147
+          },
+          "published": {
+            "water_m3": 35651550579.91896,
+            "salinity_psu_m3": 1011305092623.4293,
+            "temperature_c_m3": 602214659899.2819,
+            "salinity_source_proxy": 1154095547936.3398,
+            "temperature_source_proxy": 610352431872.287
+          },
+          "current_increment_rms_mps": 0.051454323020173595
+        },
+        {
+          "time": 1795759200,
+          "raw_remapped": {
+            "water_m3": 36261464246.73012,
+            "salinity_psu_m3": 1173266693439.215,
+            "temperature_c_m3": 620868546551.8467
+          },
+          "published": {
+            "water_m3": 36261463784.136314,
+            "salinity_psu_m3": 1029205710588.5017,
+            "temperature_c_m3": 612719542990.6035,
+            "salinity_source_proxy": 1173266342894.9897,
+            "temperature_source_proxy": 620868530287.3542
+          },
+          "current_increment_rms_mps": 0.05899269246055478
+        },
+        {
+          "time": 1795762800,
+          "raw_remapped": {
+            "water_m3": 37038793575.57436,
+            "salinity_psu_m3": 1198153129016.42,
+            "temperature_c_m3": 634348554618.9783
+          },
+          "published": {
+            "water_m3": 37038794634.186104,
+            "salinity_psu_m3": 1052315873834.1462,
+            "temperature_c_m3": 626165220262.9888,
+            "salinity_source_proxy": 1198153362123.8835,
+            "temperature_source_proxy": 634348530428.0468
+          },
+          "current_increment_rms_mps": 0.05963762347432749
+        },
+        {
+          "time": 1795766400,
+          "raw_remapped": {
+            "water_m3": 37802806636.38463,
+            "salinity_psu_m3": 1222704209624.5093,
+            "temperature_c_m3": 647558418396.1365
+          },
+          "published": {
+            "water_m3": 37802805515.25611,
+            "salinity_psu_m3": 1074967541980.8801,
+            "temperature_c_m3": 639342859442.4181,
+            "salinity_source_proxy": 1222704211910.6287,
+            "temperature_source_proxy": 647558418663.4099
+          },
+          "current_increment_rms_mps": 0.031792248598339505
+        },
+        {
+          "time": 1795770000,
+          "raw_remapped": {
+            "water_m3": 38412990275.67931,
+            "salinity_psu_m3": 1242184647233.203,
+            "temperature_c_m3": 657996791190.4779
+          },
+          "published": {
+            "water_m3": 38412991085.34849,
+            "salinity_psu_m3": 1092927187978.8213,
+            "temperature_c_m3": 649778419998.1907,
+            "salinity_source_proxy": 1242184255225.3774,
+            "temperature_source_proxy": 657996851609.0492
+          },
+          "current_increment_rms_mps": 0.06529120811503303
+        },
+        {
+          "time": 1795773600,
+          "raw_remapped": {
+            "water_m3": 38785377253.04198,
+            "salinity_psu_m3": 1254331586647.1353,
+            "temperature_c_m3": 664240180817.187
+          },
+          "published": {
+            "water_m3": 38785377864.512436,
+            "salinity_psu_m3": 1104168262741.3088,
+            "temperature_c_m3": 656068572743.4496,
+            "salinity_source_proxy": 1254331920088.4744,
+            "temperature_source_proxy": 664240143632.8389
+          },
+          "current_increment_rms_mps": 0.08051578324331124
+        },
+        {
+          "time": 1795777200,
+          "raw_remapped": {
+            "water_m3": 38874934651.25866,
+            "salinity_psu_m3": 1257730223736.0662,
+            "temperature_c_m3": 665521501462.5419
+          },
+          "published": {
+            "water_m3": 38874933927.357216,
+            "salinity_psu_m3": 1107444443219.4165,
+            "temperature_c_m3": 657446185178.2572,
+            "salinity_source_proxy": 1257730317789.1914,
+            "temperature_source_proxy": 665521444334.0176
+          },
+          "current_increment_rms_mps": 0.08498476241664264
+        },
+        {
+          "time": 1795780800,
+          "raw_remapped": {
+            "water_m3": 38734175586.66072,
+            "salinity_psu_m3": 1253682713979.3647,
+            "temperature_c_m3": 662747600959.7184
+          },
+          "published": {
+            "water_m3": 38734175256.655945,
+            "salinity_psu_m3": 1103956621061.2063,
+            "temperature_c_m3": 654802168289.3693,
+            "salinity_source_proxy": 1253682737259.9277,
+            "temperature_source_proxy": 662747641581.0736
+          },
+          "current_increment_rms_mps": 0.07929481005810782
+        },
+        {
+          "time": 1795784400,
+          "raw_remapped": {
+            "water_m3": 38422166539.2545,
+            "salinity_psu_m3": 1244099390376.9077,
+            "temperature_c_m3": 656953771003.4242
+          },
+          "published": {
+            "water_m3": 38422166195.80387,
+            "salinity_psu_m3": 1095619563176.1692,
+            "temperature_c_m3": 649161283782.1824,
+            "salinity_source_proxy": 1244099247521.4333,
+            "temperature_source_proxy": 656953791355.7683
+          },
+          "current_increment_rms_mps": 0.06755968067594409
+        },
+        {
+          "time": 1795788000,
+          "raw_remapped": {
+            "water_m3": 38063929494.195694,
+            "salinity_psu_m3": 1232958394656.4973,
+            "temperature_c_m3": 650357967605.6178
+          },
+          "published": {
+            "water_m3": 38063929183.002625,
+            "salinity_psu_m3": 1085996676945.2053,
+            "temperature_c_m3": 642726766968.1492,
+            "salinity_source_proxy": 1232958194083.9375,
+            "temperature_source_proxy": 650357958090.5305
+          },
+          "current_increment_rms_mps": 0.06879296143181254
+        },
+        {
+          "time": 1795791600,
+          "raw_remapped": {
+            "water_m3": 37935582121.4772,
+            "salinity_psu_m3": 1229319506048.088,
+            "temperature_c_m3": 647863247410.4363
+          },
+          "published": {
+            "water_m3": 37935582734.12606,
+            "salinity_psu_m3": 1083238379871.684,
+            "temperature_c_m3": 640359215046.9512,
+            "salinity_source_proxy": 1229319826125.7935,
+            "temperature_source_proxy": 647863203713.734
+          },
+          "current_increment_rms_mps": 0.07659313651948914
+        },
+        {
+          "time": 1795795200,
+          "raw_remapped": {
+            "water_m3": 37940012574.68744,
+            "salinity_psu_m3": 1229817655941.709,
+            "temperature_c_m3": 647812337137.6683
+          },
+          "published": {
+            "water_m3": 37940013662.0714,
+            "salinity_psu_m3": 1084344681535.017,
+            "temperature_c_m3": 640420775973.4158,
+            "salinity_source_proxy": 1229817657118.4727,
+            "temperature_source_proxy": 647812370722.9304
+          },
+          "current_increment_rms_mps": 0.08033925310893651
+        },
+        {
+          "time": 1795798800,
+          "raw_remapped": {
+            "water_m3": 38294938217.79959,
+            "salinity_psu_m3": 1241601662217.081,
+            "temperature_c_m3": 654163757771.9921
+          },
+          "published": {
+            "water_m3": 38294938611.91706,
+            "salinity_psu_m3": 1095596398719.3337,
+            "temperature_c_m3": 646831244499.8528,
+            "salinity_source_proxy": 1241601513823.331,
+            "temperature_source_proxy": 654163782259.8197
+          },
+          "current_increment_rms_mps": 0.07375656015196923
+        },
+        {
+          "time": 1795802400,
+          "raw_remapped": {
+            "water_m3": 38907293628.64566,
+            "salinity_psu_m3": 1261628212265.2827,
+            "temperature_c_m3": 665281997548.2708
+          },
+          "published": {
+            "water_m3": 38907293251.31483,
+            "salinity_psu_m3": 1114230989768.6802,
+            "temperature_c_m3": 657975248719.5283,
+            "salinity_source_proxy": 1261628286240.4602,
+            "temperature_source_proxy": 665282040330.2991
+          },
+          "current_increment_rms_mps": 0.04524450819142601
+        },
+        {
+          "time": 1795806000,
+          "raw_remapped": {
+            "water_m3": 39512284918.04664,
+            "salinity_psu_m3": 1281324034229.3616,
+            "temperature_c_m3": 676460945521.9275
+          },
+          "published": {
+            "water_m3": 39512284142.840195,
+            "salinity_psu_m3": 1132470456468.0095,
+            "temperature_c_m3": 669177428507.0609,
+            "salinity_source_proxy": 1281324329776.9246,
+            "temperature_source_proxy": 676460990840.5002
+          },
+          "current_increment_rms_mps": 0.05434627356095376
+        },
+        {
+          "time": 1795809600,
+          "raw_remapped": {
+            "water_m3": 39938540997.96215,
+            "salinity_psu_m3": 1295414411157.6133,
+            "temperature_c_m3": 684623688130.4978
+          },
+          "published": {
+            "water_m3": 39938541519.40857,
+            "salinity_psu_m3": 1145646138752.5005,
+            "temperature_c_m3": 677388898334.6462,
+            "salinity_source_proxy": 1295414615841.8298,
+            "temperature_source_proxy": 684623703377.1515
+          },
+          "current_increment_rms_mps": 0.07259815307780651
+        },
+        {
+          "time": 1795813200,
+          "raw_remapped": {
+            "water_m3": 40033680760.349434,
+            "salinity_psu_m3": 1299049780697.403,
+            "temperature_c_m3": 686979921525.654
+          },
+          "published": {
+            "water_m3": 40033680564.59876,
+            "salinity_psu_m3": 1149248390008.1375,
+            "temperature_c_m3": 679729043913.8429,
+            "salinity_source_proxy": 1299049735909.517,
+            "temperature_source_proxy": 686979859695.5045
+          },
+          "current_increment_rms_mps": 0.07755899440998039
+        },
+        {
+          "time": 1795816800,
+          "raw_remapped": {
+            "water_m3": 39805269938.287575,
+            "salinity_psu_m3": 1292319919424.4585,
+            "temperature_c_m3": 683537627540.492
+          },
+          "published": {
+            "water_m3": 39805270672.41008,
+            "salinity_psu_m3": 1143410561365.335,
+            "temperature_c_m3": 676314665255.1777,
+            "salinity_source_proxy": 1292319932134.119,
+            "temperature_source_proxy": 683537581990.4216
+          },
+          "current_increment_rms_mps": 0.07585424428211786
+        },
+        {
+          "time": 1795820400,
+          "raw_remapped": {
+            "water_m3": 39147987264.19444,
+            "salinity_psu_m3": 1271456364992.315,
+            "temperature_c_m3": 672260987966.3242
+          },
+          "published": {
+            "water_m3": 39147987484.35229,
+            "salinity_psu_m3": 1124765902815.1917,
+            "temperature_c_m3": 665128845325.2521,
+            "salinity_source_proxy": 1271456225010.561,
+            "temperature_source_proxy": 672261039904.814
+          },
+          "current_increment_rms_mps": 0.0677208568232134
+        },
+        {
+          "time": 1795824000,
+          "raw_remapped": {
+            "water_m3": 38204810518.159225,
+            "salinity_psu_m3": 1240944446888.7708,
+            "temperature_c_m3": 655623224498.4509
+          },
+          "published": {
+            "water_m3": 38204810267.66348,
+            "salinity_psu_m3": 1097569917254.6387,
+            "temperature_c_m3": 648630751347.2567,
+            "salinity_source_proxy": 1240944502754.3965,
+            "temperature_source_proxy": 655623147628.0276
+          },
+          "current_increment_rms_mps": 0.06830617786794665
+        }
+      ],
+      "boundary": {
+        "raw_remapped": {
+          "outward": 45602116353.3163,
+          "inward": 47097728601.32601,
+          "net_outward": -1495612248.0097122,
+          "covered_seconds": 172800.0,
+          "intervals": 48,
+          "excluded_intervals": 0,
+          "storage_change_m3": 1587216850.1418,
+          "storage_plus_outward_flux_m3": 91604602.13208771
+        },
+        "published": {
+          "outward": 45367479501.51692,
+          "inward": 46863796497.94946,
+          "net_outward": -1496316996.432541,
+          "covered_seconds": 172800.0,
+          "intervals": 48,
+          "excluded_intervals": 0,
+          "storage_change_m3": 1587216264.6151505,
+          "storage_plus_outward_flux_m3": 90899268.18260956
+        }
+      },
+      "scope": "Represented fixed triangulation. Raw/remapped and published use identical rounded geometry. Full mesh boundary flux includes shore segments; not an FVCOM finite-volume budget. Storage compartments and exchange, precipitation/evaporation, density, sediment and external river source terms absent; residual diagnoses this published representation, not source-model mass closure."
+    },
+    "recent_dec02": {
+      "knots": 49,
+      "node_identity_max_m": 0.0707106781845092,
+      "rows": [
+        {
+          "time": 1796169600,
+          "raw_remapped": {
+            "water_m3": 38863969421.00028,
+            "salinity_psu_m3": 1260296234322.681,
+            "temperature_c_m3": 670348516000.5837
+          },
+          "published": {
+            "water_m3": 38863969766.24572,
+            "salinity_psu_m3": 1099798657767.3545,
+            "temperature_c_m3": 659487379446.2043,
+            "salinity_source_proxy": 1260296406566.2456,
+            "temperature_source_proxy": 670348547490.0393
+          },
+          "current_increment_rms_mps": 0.0630894040492488
+        },
+        {
+          "time": 1796173200,
+          "raw_remapped": {
+            "water_m3": 39124039954.33672,
+            "salinity_psu_m3": 1268891226828.769,
+            "temperature_c_m3": 674922527204.478
+          },
+          "published": {
+            "water_m3": 39124039634.96414,
+            "salinity_psu_m3": 1106906548902.765,
+            "temperature_c_m3": 663952901464.6302,
+            "salinity_source_proxy": 1268891265947.3718,
+            "temperature_source_proxy": 674922536365.665
+          },
+          "current_increment_rms_mps": 0.08554049499535013
+        },
+        {
+          "time": 1796176800,
+          "raw_remapped": {
+            "water_m3": 39091291928.25454,
+            "salinity_psu_m3": 1268175231910.0278,
+            "temperature_c_m3": 674217730749.2498
+          },
+          "published": {
+            "water_m3": 39091292780.68804,
+            "salinity_psu_m3": 1105758852482.4414,
+            "temperature_c_m3": 663208205822.2322,
+            "salinity_source_proxy": 1268175016811.973,
+            "temperature_source_proxy": 674217700357.8479
+          },
+          "current_increment_rms_mps": 0.07589245788153728
+        },
+        {
+          "time": 1796180400,
+          "raw_remapped": {
+            "water_m3": 38793413174.93772,
+            "salinity_psu_m3": 1258921130550.117,
+            "temperature_c_m3": 668762754328.7766
+          },
+          "published": {
+            "water_m3": 38793413043.084816,
+            "salinity_psu_m3": 1096879141236.8413,
+            "temperature_c_m3": 657768945245.5874,
+            "salinity_source_proxy": 1258921146842.5908,
+            "temperature_source_proxy": 668762687206.9194
+          },
+          "current_increment_rms_mps": 0.07074539766794204
+        },
+        {
+          "time": 1796184000,
+          "raw_remapped": {
+            "water_m3": 38241569437.80071,
+            "salinity_psu_m3": 1241344844675.2292,
+            "temperature_c_m3": 658728153548.0605
+          },
+          "published": {
+            "water_m3": 38241568719.550995,
+            "salinity_psu_m3": 1080574064419.3691,
+            "temperature_c_m3": 647812561944.4114,
+            "salinity_source_proxy": 1241344724319.5085,
+            "temperature_source_proxy": 658728181350.8594
+          },
+          "current_increment_rms_mps": 0.06748686739064488
+        },
+        {
+          "time": 1796187600,
+          "raw_remapped": {
+            "water_m3": 37597948134.18762,
+            "salinity_psu_m3": 1220663623390.773,
+            "temperature_c_m3": 647011430403.9716
+          },
+          "published": {
+            "water_m3": 37597948486.670685,
+            "salinity_psu_m3": 1061678769708.1055,
+            "temperature_c_m3": 636208004334.9089,
+            "salinity_source_proxy": 1220663467971.7305,
+            "temperature_source_proxy": 647011484279.1827
+          },
+          "current_increment_rms_mps": 0.07578529155560637
+        },
+        {
+          "time": 1796191200,
+          "raw_remapped": {
+            "water_m3": 37047707415.51955,
+            "salinity_psu_m3": 1202802837323.007,
+            "temperature_c_m3": 636895801430.6272
+          },
+          "published": {
+            "water_m3": 37047707067.17014,
+            "salinity_psu_m3": 1045425855036.8972,
+            "temperature_c_m3": 626193545297.7947,
+            "salinity_source_proxy": 1202802572477.8833,
+            "temperature_source_proxy": 636895762412.1671
+          },
+          "current_increment_rms_mps": 0.08559957080443135
+        },
+        {
+          "time": 1796194800,
+          "raw_remapped": {
+            "water_m3": 36714302275.24759,
+            "salinity_psu_m3": 1191696684764.7844,
+            "temperature_c_m3": 630572673718.7621
+          },
+          "published": {
+            "water_m3": 36714302100.89415,
+            "salinity_psu_m3": 1035157804005.6709,
+            "temperature_c_m3": 619919144510.7147,
+            "salinity_source_proxy": 1191696404934.2346,
+            "temperature_source_proxy": 630572780242.3678
+          },
+          "current_increment_rms_mps": 0.08823066004808264
+        },
+        {
+          "time": 1796198400,
+          "raw_remapped": {
+            "water_m3": 36625619528.99582,
+            "salinity_psu_m3": 1188288393055.7168,
+            "temperature_c_m3": 628542383519.6123
+          },
+          "published": {
+            "water_m3": 36625619535.728065,
+            "salinity_psu_m3": 1031702350544.1202,
+            "temperature_c_m3": 617876510233.896,
+            "salinity_source_proxy": 1188288333051.4844,
+            "temperature_source_proxy": 628542360771.6704
+          },
+          "current_increment_rms_mps": 0.06936886989372903
+        },
+        {
+          "time": 1796202000,
+          "raw_remapped": {
+            "water_m3": 36858489406.505806,
+            "salinity_psu_m3": 1195284011053.6074,
+            "temperature_c_m3": 632181147158.5367
+          },
+          "published": {
+            "water_m3": 36858489603.303696,
+            "salinity_psu_m3": 1037473153138.5338,
+            "temperature_c_m3": 621423928543.1958,
+            "salinity_source_proxy": 1195283929669.0166,
+            "temperature_source_proxy": 632181213053.6595
+          },
+          "current_increment_rms_mps": 0.05421222872771466
+        },
+        {
+          "time": 1796205600,
+          "raw_remapped": {
+            "water_m3": 37355553747.78774,
+            "salinity_psu_m3": 1210947814915.3423,
+            "temperature_c_m3": 640485701804.3683
+          },
+          "published": {
+            "water_m3": 37355553668.400345,
+            "salinity_psu_m3": 1050918816170.036,
+            "temperature_c_m3": 629570170840.8573,
+            "salinity_source_proxy": 1210947698211.8967,
+            "temperature_source_proxy": 640485667393.0637
+          },
+          "current_increment_rms_mps": 0.04893376683930341
+        },
+        {
+          "time": 1796209200,
+          "raw_remapped": {
+            "water_m3": 38035096506.68078,
+            "salinity_psu_m3": 1232695794558.4497,
+            "temperature_c_m3": 652000566027.0848
+          },
+          "published": {
+            "water_m3": 38035095879.65553,
+            "salinity_psu_m3": 1069688778346.0541,
+            "temperature_c_m3": 640874925992.4766,
+            "salinity_source_proxy": 1232695859067.7163,
+            "temperature_source_proxy": 652000584766.3899
+          },
+          "current_increment_rms_mps": 0.03841341531887565
+        },
+        {
+          "time": 1796212800,
+          "raw_remapped": {
+            "water_m3": 38700050177.704155,
+            "salinity_psu_m3": 1254053250852.6995,
+            "temperature_c_m3": 663216169562.1637
+          },
+          "published": {
+            "water_m3": 38700050191.17818,
+            "salinity_psu_m3": 1088078508751.8541,
+            "temperature_c_m3": 651876429621.4585,
+            "salinity_source_proxy": 1254053619282.2148,
+            "temperature_source_proxy": 663216146954.5624
+          },
+          "current_increment_rms_mps": 0.043772553067236326
+        },
+        {
+          "time": 1796216400,
+          "raw_remapped": {
+            "water_m3": 39225808769.63806,
+            "salinity_psu_m3": 1271255460436.961,
+            "temperature_c_m3": 671987133652.5776
+          },
+          "published": {
+            "water_m3": 39225807859.33391,
+            "salinity_psu_m3": 1102683999478.2197,
+            "temperature_c_m3": 660464176731.8387,
+            "salinity_source_proxy": 1271255167580.2114,
+            "temperature_source_proxy": 671987089967.9978
+          },
+          "current_increment_rms_mps": 0.07772189029960737
+        },
+        {
+          "time": 1796220000,
+          "raw_remapped": {
+            "water_m3": 39556256763.89949,
+            "salinity_psu_m3": 1282590713956.9268,
+            "temperature_c_m3": 677369057524.365
+          },
+          "published": {
+            "water_m3": 39556257140.66467,
+            "salinity_psu_m3": 1112064221499.8323,
+            "temperature_c_m3": 665713722567.0953,
+            "salinity_source_proxy": 1282590643848.489,
+            "temperature_source_proxy": 677369095468.4005
+          },
+          "current_increment_rms_mps": 0.08123267017423404
+        },
+        {
+          "time": 1796223600,
+          "raw_remapped": {
+            "water_m3": 39594030689.88469,
+            "salinity_psu_m3": 1284565993553.4683,
+            "temperature_c_m3": 677601516581.0631
+          },
+          "published": {
+            "water_m3": 39594030293.42267,
+            "salinity_psu_m3": 1113245993961.6042,
+            "temperature_c_m3": 665884039523.3558,
+            "salinity_source_proxy": 1284565874256.4854,
+            "temperature_source_proxy": 677601459081.5541
+          },
+          "current_increment_rms_mps": 0.08021072006501884
+        },
+        {
+          "time": 1796227200,
+          "raw_remapped": {
+            "water_m3": 39291487517.15436,
+            "salinity_psu_m3": 1275460083711.0945,
+            "temperature_c_m3": 671912401656.8021
+          },
+          "published": {
+            "water_m3": 39291487322.946266,
+            "salinity_psu_m3": 1104476919254.093,
+            "temperature_c_m3": 660213698629.3304,
+            "salinity_source_proxy": 1275459938167.3977,
+            "temperature_source_proxy": 671912434422.9794
+          },
+          "current_increment_rms_mps": 0.07596998630227086
+        },
+        {
+          "time": 1796230800,
+          "raw_remapped": {
+            "water_m3": 38717067082.94261,
+            "salinity_psu_m3": 1257419335563.418,
+            "temperature_c_m3": 661657227969.794
+          },
+          "published": {
+            "water_m3": 38717067696.53603,
+            "salinity_psu_m3": 1087747106019.6298,
+            "temperature_c_m3": 650047467344.0049,
+            "salinity_source_proxy": 1257419708295.608,
+            "temperature_source_proxy": 661657330699.0996
+          },
+          "current_increment_rms_mps": 0.06649139822509186
+        },
+        {
+          "time": 1796234400,
+          "raw_remapped": {
+            "water_m3": 38075501471.072556,
+            "salinity_psu_m3": 1236998221879.7341,
+            "temperature_c_m3": 650468435482.1257
+          },
+          "published": {
+            "water_m3": 38075500829.716225,
+            "salinity_psu_m3": 1069152078562.8865,
+            "temperature_c_m3": 638976983697.3765,
+            "salinity_source_proxy": 1236998172583.8696,
+            "temperature_source_proxy": 650468375126.1516
+          },
+          "current_increment_rms_mps": 0.06983802625144511
+        },
+        {
+          "time": 1796238000,
+          "raw_remapped": {
+            "water_m3": 37468179417.0428,
+            "salinity_psu_m3": 1217366516238.2449,
+            "temperature_c_m3": 640005473453.311
+          },
+          "published": {
+            "water_m3": 37468179463.02675,
+            "salinity_psu_m3": 1051431517634.0791,
+            "temperature_c_m3": 628639801760.8677,
+            "salinity_source_proxy": 1217366321396.7422,
+            "temperature_source_proxy": 640005447745.3552
+          },
+          "current_increment_rms_mps": 0.07813321658470583
+        },
+        {
+          "time": 1796241600,
+          "raw_remapped": {
+            "water_m3": 37063942926.66545,
+            "salinity_psu_m3": 1204009946048.4404,
+            "temperature_c_m3": 633129047414.2681
+          },
+          "published": {
+            "water_m3": 37063943149.93806,
+            "salinity_psu_m3": 1039248329907.6484,
+            "temperature_c_m3": 621843470070.6808,
+            "salinity_source_proxy": 1204009872463.9978,
+            "temperature_source_proxy": 633129039016.8932
+          },
+          "current_increment_rms_mps": 0.08269865185139133
+        },
+        {
+          "time": 1796245200,
+          "raw_remapped": {
+            "water_m3": 36932694904.194336,
+            "salinity_psu_m3": 1199239028464.282,
+            "temperature_c_m3": 630961726355.1095
+          },
+          "published": {
+            "water_m3": 36932694787.94737,
+            "salinity_psu_m3": 1034601339763.1693,
+            "temperature_c_m3": 619682298598.0286,
+            "salinity_source_proxy": 1199239205705.9028,
+            "temperature_source_proxy": 630961733420.2351
+          },
+          "current_increment_rms_mps": 0.07064979138432749
+        },
+        {
+          "time": 1796248800,
+          "raw_remapped": {
+            "water_m3": 37024195164.344124,
+            "salinity_psu_m3": 1201518502410.1738,
+            "temperature_c_m3": 632607317648.1539
+          },
+          "published": {
+            "water_m3": 37024195936.36411,
+            "salinity_psu_m3": 1036237789491.0654,
+            "temperature_c_m3": 621277285012.1521,
+            "salinity_source_proxy": 1201518549973.6006,
+            "temperature_source_proxy": 632607218371.9265
+          },
+          "current_increment_rms_mps": 0.05601580430440147
+        },
+        {
+          "time": 1796252400,
+          "raw_remapped": {
+            "water_m3": 37393344055.43939,
+            "salinity_psu_m3": 1212852755246.0884,
+            "temperature_c_m3": 638974402904.9043
+          },
+          "published": {
+            "water_m3": 37393343877.8656,
+            "salinity_psu_m3": 1045826582698.8931,
+            "temperature_c_m3": 627517674351.3967,
+            "salinity_source_proxy": 1212852689789.2651,
+            "temperature_source_proxy": 638974349410.963
+          },
+          "current_increment_rms_mps": 0.047353431401562666
+        },
+        {
+          "time": 1796256000,
+          "raw_remapped": {
+            "water_m3": 37871369954.99018,
+            "salinity_psu_m3": 1227838365656.8867,
+            "temperature_c_m3": 647028902699.1664
+          },
+          "published": {
+            "water_m3": 37871369852.63949,
+            "salinity_psu_m3": 1058577381078.3262,
+            "temperature_c_m3": 635414771109.7393,
+            "salinity_source_proxy": 1227838169231.5386,
+            "temperature_source_proxy": 647028842959.2793
+          },
+          "current_increment_rms_mps": 0.05420439182771846
+        },
+        {
+          "time": 1796259600,
+          "raw_remapped": {
+            "water_m3": 38306739869.69067,
+            "salinity_psu_m3": 1241652398798.7124,
+            "temperature_c_m3": 654202069311.3478
+          },
+          "published": {
+            "water_m3": 38306739524.66206,
+            "salinity_psu_m3": 1070294966521.0094,
+            "temperature_c_m3": 642436438912.5219,
+            "salinity_source_proxy": 1241652300257.5742,
+            "temperature_source_proxy": 654202066345.0197
+          },
+          "current_increment_rms_mps": 0.0671143507183058
+        },
+        {
+          "time": 1796263200,
+          "raw_remapped": {
+            "water_m3": 38639553598.0795,
+            "salinity_psu_m3": 1252475659683.2996,
+            "temperature_c_m3": 659582092220.9564
+          },
+          "published": {
+            "water_m3": 38639553709.69184,
+            "salinity_psu_m3": 1079285479887.7659,
+            "temperature_c_m3": 647685422910.5469,
+            "salinity_source_proxy": 1252475999250.4475,
+            "temperature_source_proxy": 659582098442.4437
+          },
+          "current_increment_rms_mps": 0.09975045589990474
+        },
+        {
+          "time": 1796266800,
+          "raw_remapped": {
+            "water_m3": 38735302044.11226,
+            "salinity_psu_m3": 1255874945990.5796,
+            "temperature_c_m3": 660904589448.414
+          },
+          "published": {
+            "water_m3": 38735302359.863304,
+            "salinity_psu_m3": 1081740283682.9797,
+            "temperature_c_m3": 648935825754.75,
+            "salinity_source_proxy": 1255875045008.0312,
+            "temperature_source_proxy": 660904679014.703
+          },
+          "current_increment_rms_mps": 0.092291136436284
+        },
+        {
+          "time": 1796270400,
+          "raw_remapped": {
+            "water_m3": 38567072357.49185,
+            "salinity_psu_m3": 1250815888257.373,
+            "temperature_c_m3": 657716088472.1594
+          },
+          "published": {
+            "water_m3": 38567072185.5116,
+            "salinity_psu_m3": 1076694293692.0963,
+            "temperature_c_m3": 645736693933.287,
+            "salinity_source_proxy": 1250816337544.0127,
+            "temperature_source_proxy": 657716085403.0438
+          },
+          "current_increment_rms_mps": 0.07449745847356859
+        },
+        {
+          "time": 1796274000,
+          "raw_remapped": {
+            "water_m3": 38186578022.00626,
+            "salinity_psu_m3": 1238886440813.8733,
+            "temperature_c_m3": 650879501396.2279
+          },
+          "published": {
+            "water_m3": 38186578017.311516,
+            "salinity_psu_m3": 1065487755327.4922,
+            "temperature_c_m3": 638940720055.604,
+            "salinity_source_proxy": 1238886365184.0886,
+            "temperature_source_proxy": 650879459519.6584
+          },
+          "current_increment_rms_mps": 0.06768027271105607
+        },
+        {
+          "time": 1796277600,
+          "raw_remapped": {
+            "water_m3": 37641347841.00569,
+            "salinity_psu_m3": 1221504444501.58,
+            "temperature_c_m3": 641210742863.4622
+          },
+          "published": {
+            "water_m3": 37641347935.09664,
+            "salinity_psu_m3": 1049558878120.2755,
+            "temperature_c_m3": 629365088275.2102,
+            "salinity_source_proxy": 1221504670226.1274,
+            "temperature_source_proxy": 641210660416.2615
+          },
+          "current_increment_rms_mps": 0.0654554909417955
+        },
+        {
+          "time": 1796281200,
+          "raw_remapped": {
+            "water_m3": 37182430915.27577,
+            "salinity_psu_m3": 1206825900421.9294,
+            "temperature_c_m3": 633074816130.7603
+          },
+          "published": {
+            "water_m3": 37182430615.079956,
+            "salinity_psu_m3": 1036175383686.103,
+            "temperature_c_m3": 621310165722.3816,
+            "salinity_source_proxy": 1206825686605.8186,
+            "temperature_source_proxy": 633074792067.7529
+          },
+          "current_increment_rms_mps": 0.07406658617263127
+        },
+        {
+          "time": 1796284800,
+          "raw_remapped": {
+            "water_m3": 36889700649.71246,
+            "salinity_psu_m3": 1197324701074.6392,
+            "temperature_c_m3": 627842166617.6367
+          },
+          "published": {
+            "water_m3": 36889700655.88106,
+            "salinity_psu_m3": 1027414920618.6759,
+            "temperature_c_m3": 616122965162.2614,
+            "salinity_source_proxy": 1197324533663.7937,
+            "temperature_source_proxy": 627842134472.189
+          },
+          "current_increment_rms_mps": 0.07971439626114499
+        },
+        {
+          "time": 1796288400,
+          "raw_remapped": {
+            "water_m3": 36832806236.10036,
+            "salinity_psu_m3": 1195259676841.2922,
+            "temperature_c_m3": 626728094210.0017
+          },
+          "published": {
+            "water_m3": 36832806224.68549,
+            "salinity_psu_m3": 1025191179863.345,
+            "temperature_c_m3": 614992995317.0239,
+            "salinity_source_proxy": 1195259835750.0002,
+            "temperature_source_proxy": 626728116876.1101
+          },
+          "current_increment_rms_mps": 0.07844761403952726
+        },
+        {
+          "time": 1796292000,
+          "raw_remapped": {
+            "water_m3": 37045329464.64594,
+            "salinity_psu_m3": 1201831003566.1594,
+            "temperature_c_m3": 630290822553.9763
+          },
+          "published": {
+            "water_m3": 37045329710.28189,
+            "salinity_psu_m3": 1030615532412.6819,
+            "temperature_c_m3": 618469683371.8691,
+            "salinity_source_proxy": 1201831052153.0425,
+            "temperature_source_proxy": 630290838488.4523
+          },
+          "current_increment_rms_mps": 0.06319166781797318
+        },
+        {
+          "time": 1796295600,
+          "raw_remapped": {
+            "water_m3": 37538736188.27319,
+            "salinity_psu_m3": 1217570156425.8748,
+            "temperature_c_m3": 638723403996.731
+          },
+          "published": {
+            "water_m3": 37538736613.47667,
+            "salinity_psu_m3": 1044046690797.4849,
+            "temperature_c_m3": 626740148591.3353,
+            "salinity_source_proxy": 1217570725019.0964,
+            "temperature_source_proxy": 638723434431.9055
+          },
+          "current_increment_rms_mps": 0.0523777374806312
+        },
+        {
+          "time": 1796299200,
+          "raw_remapped": {
+            "water_m3": 38172501642.96079,
+            "salinity_psu_m3": 1237947989115.2754,
+            "temperature_c_m3": 649633270144.7518
+          },
+          "published": {
+            "water_m3": 38172501808.43835,
+            "salinity_psu_m3": 1061451524455.3569,
+            "temperature_c_m3": 637439757741.7391,
+            "salinity_source_proxy": 1237947952107.166,
+            "temperature_source_proxy": 649633227739.5898
+          },
+          "current_increment_rms_mps": 0.040668980196466795
+        },
+        {
+          "time": 1796302800,
+          "raw_remapped": {
+            "water_m3": 38832920320.41833,
+            "salinity_psu_m3": 1259391970004.0579,
+            "temperature_c_m3": 661070992031.9496
+          },
+          "published": {
+            "water_m3": 38832919680.11461,
+            "salinity_psu_m3": 1079686271062.0911,
+            "temperature_c_m3": 648645402328.5597,
+            "salinity_source_proxy": 1259392074230.6274,
+            "temperature_source_proxy": 661071001656.4889
+          },
+          "current_increment_rms_mps": 0.06206513996876228
+        },
+        {
+          "time": 1796306400,
+          "raw_remapped": {
+            "water_m3": 39319915019.616135,
+            "salinity_psu_m3": 1275594388152.34,
+            "temperature_c_m3": 669583853128.8978
+          },
+          "published": {
+            "water_m3": 39319915260.58152,
+            "salinity_psu_m3": 1093298865712.402,
+            "temperature_c_m3": 656977873270.1484,
+            "salinity_source_proxy": 1275594743712.866,
+            "temperature_source_proxy": 669583827942.8492
+          },
+          "current_increment_rms_mps": 0.08350208019404595
+        },
+        {
+          "time": 1796310000,
+          "raw_remapped": {
+            "water_m3": 39579551616.338486,
+            "salinity_psu_m3": 1284757628790.9836,
+            "temperature_c_m3": 674205298421.6721
+          },
+          "published": {
+            "water_m3": 39579551540.04041,
+            "salinity_psu_m3": 1100811152034.8809,
+            "temperature_c_m3": 661478066284.5444,
+            "salinity_source_proxy": 1284757567257.477,
+            "temperature_source_proxy": 674205281348.354
+          },
+          "current_increment_rms_mps": 0.08026770816708295
+        },
+        {
+          "time": 1796313600,
+          "raw_remapped": {
+            "water_m3": 39526554872.31952,
+            "salinity_psu_m3": 1283878199061.3008,
+            "temperature_c_m3": 673425106312.1334
+          },
+          "published": {
+            "water_m3": 39526555197.60354,
+            "salinity_psu_m3": 1099475037486.3102,
+            "temperature_c_m3": 660660165997.8866,
+            "salinity_source_proxy": 1283877961735.2625,
+            "temperature_source_proxy": 673425130735.655
+          },
+          "current_increment_rms_mps": 0.08070265870003102
+        },
+        {
+          "time": 1796317200,
+          "raw_remapped": {
+            "water_m3": 39128111711.101746,
+            "salinity_psu_m3": 1271707136202.5996,
+            "temperature_c_m3": 666639971174.2883
+          },
+          "published": {
+            "water_m3": 39128113030.16284,
+            "salinity_psu_m3": 1088012096264.4121,
+            "temperature_c_m3": 653923616494.2161,
+            "salinity_source_proxy": 1271706989589.2964,
+            "temperature_source_proxy": 666639995945.868
+          },
+          "current_increment_rms_mps": 0.07342919357683016
+        },
+        {
+          "time": 1796320800,
+          "raw_remapped": {
+            "water_m3": 38487097010.71059,
+            "salinity_psu_m3": 1251442117094.9517,
+            "temperature_c_m3": 655607953274.6311
+          },
+          "published": {
+            "water_m3": 38487096476.85121,
+            "salinity_psu_m3": 1069527262869.4646,
+            "temperature_c_m3": 643010936815.1627,
+            "salinity_source_proxy": 1251442258639.4907,
+            "temperature_source_proxy": 655607932529.957
+          },
+          "current_increment_rms_mps": 0.06634743721253879
+        },
+        {
+          "time": 1796324400,
+          "raw_remapped": {
+            "water_m3": 37725453174.78729,
+            "salinity_psu_m3": 1226934202061.0535,
+            "temperature_c_m3": 642542738577.1315
+          },
+          "published": {
+            "water_m3": 37725453076.52356,
+            "salinity_psu_m3": 1047601825220.239,
+            "temperature_c_m3": 630118907573.818,
+            "salinity_source_proxy": 1226934081765.9844,
+            "temperature_source_proxy": 642542819194.6223
+          },
+          "current_increment_rms_mps": 0.07153174581453377
+        },
+        {
+          "time": 1796328000,
+          "raw_remapped": {
+            "water_m3": 37090500991.74483,
+            "salinity_psu_m3": 1206266210281.919,
+            "temperature_c_m3": 631664580851.5208
+          },
+          "published": {
+            "water_m3": 37090500818.41089,
+            "salinity_psu_m3": 1029170275860.6477,
+            "temperature_c_m3": 619393661709.3074,
+            "salinity_source_proxy": 1206266420889.7961,
+            "temperature_source_proxy": 631664587392.9213
+          },
+          "current_increment_rms_mps": 0.0869769139405653
+        },
+        {
+          "time": 1796331600,
+          "raw_remapped": {
+            "water_m3": 36673726372.31611,
+            "salinity_psu_m3": 1192357372256.1814,
+            "temperature_c_m3": 624435627319.0204
+          },
+          "published": {
+            "water_m3": 36673726076.860725,
+            "salinity_psu_m3": 1017660861008.7498,
+            "temperature_c_m3": 612341670087.2179,
+            "salinity_source_proxy": 1192357183012.4768,
+            "temperature_source_proxy": 624435551836.0703
+          },
+          "current_increment_rms_mps": 0.0815176106497604
+        },
+        {
+          "time": 1796335200,
+          "raw_remapped": {
+            "water_m3": 36530030945.066414,
+            "salinity_psu_m3": 1187052074844.2227,
+            "temperature_c_m3": 621913923341.3193
+          },
+          "published": {
+            "water_m3": 36530030817.97624,
+            "salinity_psu_m3": 1013600807310.074,
+            "temperature_c_m3": 609911257587.3867,
+            "salinity_source_proxy": 1187052136357.5989,
+            "temperature_source_proxy": 621913900772.9744
+          },
+          "current_increment_rms_mps": 0.06815483835885706
+        },
+        {
+          "time": 1796338800,
+          "raw_remapped": {
+            "water_m3": 36619714761.66775,
+            "salinity_psu_m3": 1189193844918.519,
+            "temperature_c_m3": 623327333122.7911
+          },
+          "published": {
+            "water_m3": 36619714506.27833,
+            "salinity_psu_m3": 1016078211615.9839,
+            "temperature_c_m3": 611351187824.8613,
+            "salinity_source_proxy": 1189194029513.2527,
+            "temperature_source_proxy": 623327297124.7881
+          },
+          "current_increment_rms_mps": 0.056644105770961795
+        },
+        {
+          "time": 1796342400,
+          "raw_remapped": {
+            "water_m3": 37004566558.942696,
+            "salinity_psu_m3": 1201003717410.4573,
+            "temperature_c_m3": 629665993548.0353
+          },
+          "published": {
+            "water_m3": 37004566983.298256,
+            "salinity_psu_m3": 1027015239281.3425,
+            "temperature_c_m3": 617633556191.2972,
+            "salinity_source_proxy": 1201003728327.57,
+            "temperature_source_proxy": 629666008387.9548
+          },
+          "current_increment_rms_mps": 0.04637810255545567
+        }
+      ],
+      "boundary": {
+        "raw_remapped": {
+          "outward": 37493968250.8644,
+          "inward": 35362741356.27755,
+          "net_outward": 2131226894.586853,
+          "covered_seconds": 172800.0,
+          "intervals": 48,
+          "excluded_intervals": 0,
+          "storage_change_m3": -1859402862.0575867,
+          "storage_plus_outward_flux_m3": 271824032.52926636
+        },
+        "published": {
+          "outward": 37241242883.24378,
+          "inward": 35111624093.15865,
+          "net_outward": 2129618790.0851288,
+          "covered_seconds": 172800.0,
+          "intervals": 48,
+          "excluded_intervals": 0,
+          "storage_change_m3": -1859402782.947464,
+          "storage_plus_outward_flux_m3": 270216007.1376648
+        }
+      },
+      "scope": "Represented fixed triangulation. Raw/remapped and published use identical rounded geometry. Full mesh boundary flux includes shore segments; not an FVCOM finite-volume budget. Storage compartments and exchange, precipitation/evaporation, density, sediment and external river source terms absent; residual diagnoses this published representation, not source-model mass closure."
+    }
+  },
+  "units": "water m3, discharge m3/s, practical-salinity-volume PSU*m3 and Celsius-volume degreeC*m3; never kg salt or heat"
+}

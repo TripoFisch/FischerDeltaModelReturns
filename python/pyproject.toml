@@ -11,7 +11,8 @@ radar = ["eccodes>=2.50.1"]  # opt-in MRMS GRIB2 collection and ablation
 weather = ["eccodes>=2.50.1"]  # opt-in GEFS collection on compute; compact consumers do not need it
 # pandas, pyreadr and openpyxl: the fish importers' tests (tools/validation/fish_history, #183), which read
 # R data files and spreadsheets; the importers themselves are tools, not part of the package.
-test = ["pytest>=8", "pandas>=2.2", "pyreadr>=0.5", "openpyxl>=3.1", "eccodes>=2.50.1"]
+# shapely/pyproj exercise fractional basin-cell overlap; research-only at runtime.
+test = ["pytest>=8", "pandas>=2.2", "pyreadr>=0.5", "openpyxl>=3.1", "eccodes>=2.50.1", "shapely>=2.0,<3", "pyproj>=3.5,<4"]
 
 [build-system]
 requires = ["setuptools>=68"]

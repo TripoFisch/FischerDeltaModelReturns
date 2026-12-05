@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "declared_at_utc": "2026-12-04T20:38:14Z",
+  "numerical_review_amendment_utc": "2026-12-04T20:50:39Z",
+  "numerical_review_amendment": "Before the experiment author examined any event scores, independent review identified that endpoint-only handoff between exact individual reservoirs could change interface volume. Integrate coupled chains and their flux integrals simultaneously with a matrix exponential, and assert native grid alignment for fine quadrature. Geometry, cases, origins and forcing choices are unchanged; gap warmup is conservatively defined per coupled chain below. Any earlier execution is preliminary and must be retained separately, not promoted.",
+  "classification": "Prespecified conditional causal routing comparison on already examined events; not issued forecast skill or an untouched holdout",
+  "primary_result_sha256": "f786c4f8944b11843c3d19b9636cf2c77e080b726f33c516d5da668fe016bb89",
+  "transit_plan_sha256": "c0b25a1c55dca6a818fa8463717b42646308ecbb7ca4821431df5fcc5b285e48",
+  "bypass_manifest_sha256": "c7904c1f75e6529c367d9375b6eaaadb0b2eb18216340b81ad80953ac414c892",
+  "geometry_measurement_start_utc": "2016-04-01T07:00:00Z",
+  "geometry_measurement_cutoff_utc": "2026-04-01T07:00:00Z",
+  "periods": {
+    "april": {
+      "start_utc": "2026-04-01T07:00:00Z",
+      "origin_utc": "2026-04-08T07:00:00Z",
+      "end_utc": "2026-04-26T07:00:00Z",
+      "windows": {
+        "release_pulse": ["2026-04-08T07:00:00Z", "2026-04-18T07:00:00Z"],
+        "later_storm": ["2026-04-20T07:00:00Z", "2026-04-26T07:00:00Z"]
+      }
+    },
+    "november": {
+      "start_utc": "2026-11-17T08:00:00Z",
+      "origin_utc": "2026-11-20T08:00:00Z",
+      "end_utc": "2026-12-01T08:00:00Z",
+      "windows": {"november_transfer": ["2026-11-20T08:00:00Z", "2026-12-01T08:00:00Z"]}
+    }
+  },
+  "step_s": 900,
+  "cases": ["persistence", "existing_zero_transit_anchored", "existing_central_transit_anchored", "upstream_translation_absolute", "upstream_storage_absolute"],
+  "initialization": "Every reference discharge is an unflagged pre-origin72h mean with at least80% native coverage. Existing anchored comparators and persistence use target pre-origin means; absolute upstream candidates do not. No target post-origin discharge, stage or fitted residual enters a candidate.",
+  "existing_route": "Recompute the production _waves rule (1.5*water speed, archived pre-April hinged shapes, unit calibration scales, 1km elements) on the three-station Wilkins-Verona-Freeport subnetwork. This preserves the existing routing assumption, not bit-identical archived six-station discretization or production all-gauge reconstruction. Zero and central tributary-transit versions are retained.",
+  "new_geometry": "Fit log(area)=log(a)+b*log(Q) to every positive complete flow/area/width/velocity measurement in the fixed ten-year pre-April window. Mainstem sections at Wilkins, Verona and Freeport are interpolated in chainage; no bank/floodplain or backwater geometry is invented. November2026 line geography postdates April. Report fit counts, ages, ranges and extrapolation.",
+  "storage": "At each of four segments split at Feather/American confluences, K=integral(dA/dQ dx), dA/dQ=b*a*Q^(b-1). Reference Q is the upstream pre-origin mean plus already-joined tributary pre-origin means. Candidate translation uses the same K as a pure delay; candidate storage uses K*dQout/dt=Qin-Qout. Integrate each coupled chain and all interface flux integrals simultaneously with a matrix exponential for linear external input. A single exact interval interface volume enters both adjacent ledgers. Separate two-stage Verona, four-stage through-Freeport and two-stage local-Freeport solves keep upper predictions independent of American input. Do not add an extra mainstem translation delay to storage. This is a lumped channel-rating hypothesis, especially questionable in tidal/backwater conditions, not independently validated reach storage.",
+  "tributaries": "Both new candidates use the existing central historical-proxy tributary delays, recomputed from each period's pre-origin means and the same frozen measurement fits. Gridley1987-1998 geometry remains an upstream proxy for the lower Feather. FSB already includes Yuba/Oroville/Thermalito; Bear enters separately. No source is counted twice.",
+  "warmup_and_gaps": "Each continuous coupled chain initializes its stage flows to the cumulative external input and discards5*sum(K). Every missing boundary input or missing900s grid interval ends that chain's block. This is a prespecified spinup heuristic, not a measured initial-state error bound. Do not zero-fill, interpolate long gaps or relax coverage after seeing scores.",
+  "convergence": "Repeat only the numerical integration at450s using the same piecewise-linear native input curves and identical fixed parameters; compare storage outputs at original900s timestamps on common finite support. Require every source knot to align with the exposed900s grid or reject refinement. Fine intermediate boundary samples use retrospective interpolation within valid native brackets; they are quadrature values, not newly issued450s forecasts. Never use observations after an exposed900s output time. Report RMS/max differences and changed support; do not select a better score or retune K.",
+  "ledger": "Simultaneous original and expanded CDR-RCS-FWB budgets on one common support; report all boundary volumes and internal cancellation. CDR-RCS is an expanded-control-volume boundary difference, not observed KnightsLanding flow, so it is not injected into the routing. Missing Sutter/Natomas, withdrawals/returns, weir exchange and tributary/flood/bank storage stay explicit. Budget residual is not forecast error.",
+  "scoring": "All five alternatives on the same observation timestamps per target/window, with individual availability also reported. Report native RMSE, MAE, bias, NSE, signed/excess covered volumes and censored peak/recession timing. Never infer peak/travel timing through gaps. Through-route Verona and Freeport targets are withheld after origin. Separate local Freeport diagnostics use observed Verona as their upstream boundary and cannot be called whole-river forecasts.",
+  "decision": "Freeze all cases before their new scores. Retain failures/no-common-support. No coefficient selection, production change or forecast claim from these reused events. A promising mechanism requires an independently chosen new event and later an as-issued forcing contest. No effect here validates Shasta-Keswick operations upstream of the tested boundary.",
+  "resources": {"cpus": 1, "memory_gib": 8, "timeout_s": 180, "network_required": false}
+}

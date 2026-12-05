@@ -1,0 +1,58 @@
+{
+  "classification": "Independent metric review; no source code or scenarios changed",
+  "verified_metric_values": 978,
+  "raw_hourly_gauge_matches": true,
+  "matched_cohorts_and_preorigin_baselines_match": true,
+  "windows": {
+    "nov18_stage_iv": {
+      "common_hours": 73,
+      "total_hours": 120,
+      "primary_rmse": 13.396262886782914,
+      "cn_rmse": 62.63495935394587,
+      "persistence_rmse": 1.583295247367996
+    },
+    "nov18_mrms_hourly": {
+      "common_hours": 73,
+      "total_hours": 120,
+      "primary_rmse": 16.941620763680586,
+      "cn_rmse": 68.1515485756054,
+      "persistence_rmse": 1.583295247367996
+    },
+    "nov29_stage_iv": {
+      "common_hours": 91,
+      "total_hours": 91,
+      "primary_rmse": 0.6496177231188529,
+      "cn_rmse": 3.168399704030426,
+      "persistence_rmse": 0.08597036207361052
+    },
+    "nov29_mrms_hourly": {
+      "common_hours": 91,
+      "total_hours": 91,
+      "primary_rmse": 1.0141854319734318,
+      "cn_rmse": 4.7096477480328645,
+      "persistence_rmse": 0.08597036207361052
+    },
+    "january2026": {
+      "common_hours": 743,
+      "total_hours": 744,
+      "primary_rmse": 10.872633817622036,
+      "cn_rmse": 29.255579472341783,
+      "persistence_rmse": 18.21258019250666
+    }
+  },
+  "soil": {
+    "unsupported_fraction": 0.21457142857142858,
+    "parameterized_but_depth_truncated_fraction": 0.04180952380952381,
+    "depth_mm_range": [
+      150.0,
+      1000.0
+    ],
+    "stored_maximum_mm_area_weighted": 113.26333952380953
+  },
+  "findings": [
+    "No metric, cohort, area-weight or unit-conversion error found.",
+    "Model has no gravity drainage during dry hours; deep loss only passes incoming rain after saturation. Constant base flow does not predict groundwater response.",
+    "January is separate temporal-transfer evidence, not an untouched catchment or verified historical issuance replay.",
+    "Supported profiles may be truncated before the nominal depth limit; retained truncated fraction is reported in this review."
+  ]
+}

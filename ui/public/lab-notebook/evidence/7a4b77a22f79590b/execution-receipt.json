@@ -1,0 +1,137 @@
+{
+  "unit": "fdmr-martinez-filtering-e1",
+  "invocation_id": "914dbf2aa9f14ada9ed1a0cd7275ff9f",
+  "started_utc": "2026-12-05T02:07:34Z",
+  "finished_utc": "2026-12-05T02:16:27Z",
+  "result": "success",
+  "exec_main_status": 0,
+  "journal_cpu_seconds": 533.112,
+  "journal_memory_peak": "1.1G (journal rounded; exact peak not retained by transient unit)",
+  "cpu_quota_percent": 100,
+  "memory_limit_bytes": 8589934592,
+  "timeout_start_seconds": 1800,
+  "worker_before": "active",
+  "weather_before": "active",
+  "worker_after": "active",
+  "weather_after": "active",
+  "native_tests": {
+    "passed": 9,
+    "failed": 0
+  },
+  "source_archive_sha256": "907338c163d4c165dbc2c0ced4ff3a23980ba3ca9ba27a1115d28ec918567431",
+  "baseline_commit": "b0f8f6534899b89f166c0e2260b6be4eb5fc0246",
+  "declaration_signature": "3e26693bb1dd1d7b8b4d6928fc65692290a10940153c8fb193c7abd103121388",
+  "note": "Execution source and fixed plan were frozen before any new scores; no production adapter or deployment changed.",
+  "artifacts": {
+    "audit_martinez.py": {
+      "bytes": 7617,
+      "sha256": "8387d92c92f5b7392f1d193bf1bb555473ba82bde19a22ac5bc8e1a285ed1113"
+    },
+    "complete.json": {
+      "bytes": 181,
+      "sha256": "4bf4d75a98f35d51cec78685b15a3a57c1fc3829534a077614aa135d4edc8a5c"
+    },
+    "declaration.json": {
+      "bytes": 65388,
+      "sha256": "5cac167c6927fdff55869ad5a424a69e40a347fd2627b77a9694e7770a6c30a2"
+    },
+    "independent-audit.json": {
+      "bytes": 1722,
+      "sha256": "ea8e1a8d1fce2ee782fa2cd9a8d17c59b59942e8c8e41e66ed61ca3473762023"
+    },
+    "job.sh": {
+      "bytes": 1278,
+      "sha256": "53dead7e4c4ad07f412b2d17d6de2e730745730551767f31c482739728a3f561"
+    },
+    "nov02.json": {
+      "bytes": 191169,
+      "sha256": "1719e776ba836ae3428dbf2a2b0f9f04420a5cb76b3b93238f1b5a11554fd79a"
+    },
+    "nov02.npz": {
+      "bytes": 688513,
+      "sha256": "3646385ce286ae7d2eaee519d8b12a985c262459175c2428ff0bec7e25c78d28"
+    },
+    "oct03.json": {
+      "bytes": 191167,
+      "sha256": "c84ce903417a67dbbcecd6bf79a4522885caf27376ef96c6c0069e7c00dd7c0d"
+    },
+    "oct03.npz": {
+      "bytes": 690062,
+      "sha256": "23d249e4d20071672398ae1c8ec4ae49368ac8a3d4ff69e62d26e39a4a9abba1"
+    },
+    "prepared-boundaries.npz": {
+      "bytes": 153558,
+      "sha256": "17568e3778ee8e22a80521c5670aca45fc6d42eb481077c4d8813abbce867088"
+    },
+    "quality-decisions.json": {
+      "bytes": 18117630,
+      "sha256": "e659cb30627805b65b9c76be0ffc3b2cbb579736c236dc2e078d55c5ae418136"
+    },
+    "reserved_oct18.json": {
+      "bytes": 191160,
+      "sha256": "6fc7088a3021201301d66baace9aff03e89193945c1868e957a39b4364f50970"
+    },
+    "reserved_oct18.npz": {
+      "bytes": 689412,
+      "sha256": "d4808b3e541187262c6d3095102aa64020c9fc7e17c8dd29143404a5cdc6a898"
+    },
+    "results.json": {
+      "bytes": 6341585,
+      "sha256": "3afb1419a2ae29f2b7db6771e991882aef7c1d4e7baf5cd8de0cdf7a5681b45a"
+    },
+    "run.log": {
+      "bytes": 45057,
+      "sha256": "9bd6198aea29348dd06b70df7149bee84b167381461a0c2649716c04aa638b56"
+    },
+    "shared-support.npz": {
+      "bytes": 19290,
+      "sha256": "86d6ac29a8ef89febb7dcabe52ad4ddcaa28528089b57cbd1d974b8492f81ff4"
+    },
+    "storm_nov17.json": {
+      "bytes": 191156,
+      "sha256": "a03fc9d916f11c7120d811baf4c82c0146fbdb7939fa8200764e6e021a2529a4"
+    },
+    "storm_nov17.npz": {
+      "bytes": 687507,
+      "sha256": "e08fe00f47a87ad5b3380bec4174eb0f7e78b895bc68442dec1fedbcbef5b638"
+    }
+  },
+  "independent_audit": {
+    "signature": "3e26693bb1dd1d7b8b4d6928fc65692290a10940153c8fb193c7abd103121388",
+    "station_branch_panels": 544,
+    "accepted_daily_branch_rows": 7582,
+    "numeric_checks": 27428,
+    "discrepancies": 0,
+    "aggregate_region_branch_panels": 204,
+    "budget_rows": 20,
+    "scope": "Independent NumPy recomputation of shared masks, sample counts, quarter-hour MAE/RMSE/bias/centered RMSE, daily means/MAE, overall/regional daily metrics and relative MAE, all contrast harm counts, saved Martinez incoming EC-volume integrals and raw inventory residuals; no research metric imports.",
+    "script_sha256": "8387d92c92f5b7392f1d193bf1bb555473ba82bde19a22ac5bc8e1a285ed1113",
+    "receipt_sha256": "ea8e1a8d1fce2ee782fa2cd9a8d17c59b59942e8c8e41e66ed61ca3473762023"
+  },
+  "water_integral_precision": {
+    "note": "Executed water-only integral accumulates float32 Q; independently summing saved Q in float64 reveals the rounding below. Accepted within explicit 5*float32 epsilon relative tolerance; no model or score changes. All other equal checks use rtol=1e-11, atol=1e-8.",
+    "events": {
+      "oct03": {
+        "saved_Q_float64_integral_m3": 5573090452.661133,
+        "reported_float32_integral_m3": 5573090304.0,
+        "relative_rounding": 2.6674810695296502e-08
+      },
+      "reserved_oct18": {
+        "saved_Q_float64_integral_m3": 5534683613.529968,
+        "reported_float32_integral_m3": 5534683136.0,
+        "relative_rounding": 8.627954217552007e-08
+      },
+      "nov02": {
+        "saved_Q_float64_integral_m3": 5461095025.494146,
+        "reported_float32_integral_m3": 5461095424.0,
+        "relative_rounding": 7.297178529078889e-08
+      },
+      "storm_nov17": {
+        "saved_Q_float64_integral_m3": 5677623826.361275,
+        "reported_float32_integral_m3": 5677623808.0,
+        "relative_rounding": 3.2339716897034752e-09
+      }
+    },
+    "future_improvement": "Accumulate water-only diagnostic sums explicitly in float64 in a separately versioned future change. Preserve executed source and all original reported values for this experiment."
+  }
+}

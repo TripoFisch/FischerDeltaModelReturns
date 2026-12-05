@@ -1,0 +1,306 @@
+{
+  "schema": 1,
+  "status": "pass_all_four_fixed_cases",
+  "reviewer": "Independent river_ledger agent; local NumPy arithmetic, no native replay",
+  "plan_sha256": "aacd1c225c445f14365bd5b08445e05bfc7d50b521d7bc1b85c85dc8207db028",
+  "checker_sha256": "c66795f67f8aa3d7825c0651b9385d6d8dd7492fd371d0e3a00eef53979f9849",
+  "checker_retained_path": "outputs/check-consistent-independent.py",
+  "suite_receipt_sha256": "c1119e9ff67f2ab7c8f679d8703445bc1f09cc96c738845e290e12ea8566ff8f",
+  "compute_outputs": "/srv/fdmr-compute/salinity/consistent-20261204",
+  "compute_references": "/srv/fdmr-compute/salinity/kappa-20261204",
+  "recomputed_scalar_metric_values": 49056,
+  "unique_held_out_station_days_across_events": 446,
+  "reference_arrays_byte_identical": 28,
+  "maximum_absolute_metric_difference": 1.1368683772161603e-13,
+  "method": [
+    "Reconstructed exact UTC quarter-hour times and (origin+day,origin+day+1] windows; require at least 48 of 96 finite same-mask observations/free/candidate per station-day.",
+    "Independently recomputed all six branches' daily measured/free/candidate means, sample counts, held-out absolute and relative MAE, per-lead summaries, and quarter-hour MAE/RMSE/bias.",
+    "Confirmed identical held-out station-day masks across all six branches within each event; missing station-days remain excluded. Aggregation weights station-days equally, not an unconditional equal-station mean.",
+    "Compared frozen reference arrays byte-for-byte; checked own-water hashes, exact reference/result/trace hashes and all suite gates.",
+    "Recomputed recorded historical/own/forecast inventory equations, common+river+ground transfer accounting, and actual kappa analysis addition; checked its equality to initialized minus free origin inventory."
+  ],
+  "events": [
+    {
+      "event": "storm_nov17",
+      "result_sha256": "318136c18950307b82bc886dab5a0ebcd17fa6e0e66e7b43e62960dfa67fea0b",
+      "trace_sha256": "3334fa32d6995bf8b620dfa4a44f47255f6ac73d7c21cac420cb8f6b29f66007",
+      "reference_result_sha256": "b02878f0d873deb592f2b16134fce508348289f1786552325729fa18d21d5f1c",
+      "reference_trace_sha256": "2a6ed4b93374ece1f1a50138ea6613e97165b5f92cadf35f453667c7479cd6b5",
+      "plan_sha256": "aacd1c225c445f14365bd5b08445e05bfc7d50b521d7bc1b85c85dc8207db028",
+      "reference_arrays_pointwise_identical": [
+        "records",
+        "station_names",
+        "verification",
+        "ec_free",
+        "ec_once",
+        "kappa_free",
+        "kappa_once"
+      ],
+      "recomputed_metric_values": 12174,
+      "maximum_absolute_metric_difference": 1.1368683772161603e-13,
+      "held_out_station_days": 110,
+      "held_out_station_count": 8,
+      "same_station_day_masks_all_six_branches": true,
+      "aggregate": {
+        "ec_free": {
+          "absolute_mae": 523.132978889105,
+          "relative_mae": 0.18062223316623063
+        },
+        "ec_once": {
+          "absolute_mae": 538.7565391162804,
+          "relative_mae": 0.12847665393341492
+        },
+        "kappa_free": {
+          "absolute_mae": 511.42165308645787,
+          "relative_mae": 0.185936037461257
+        },
+        "kappa_once": {
+          "absolute_mae": 509.40052632336557,
+          "relative_mae": 0.12448487167488438
+        },
+        "consistent_free": {
+          "absolute_mae": 531.2147609820469,
+          "relative_mae": 0.2449650723216155
+        },
+        "consistent_once": {
+          "absolute_mae": 501.7377124696601,
+          "relative_mae": 0.12608399381171911
+        }
+      },
+      "budget_residual_over_throughput": {
+        "archive": 1.659746422234069e-11,
+        "own_warmup": -1.2563936583513227e-08,
+        "consistent_free": 1.7963732299842153e-10,
+        "consistent_once": 1.6320059712630047e-10
+      },
+      "transfer_residual": -0.0028720200061798096,
+      "analysis_kappa_inventory_added": -799720900674.459,
+      "analysis_ec_equivalent_inventory_added": -629106394496.3086,
+      "status": "pass",
+      "limits": "Arithmetic and recorded counters verified, not independent reintegration of native face fluxes or rechecking raw gauge acquisition. EC-equivalent inventory is not conserved mass; kappa is a conductance proxy, not kg salt. Earlier code review verified observation cutoff and nonlinear EC observation operator.",
+      "reference_arrays_byte_identical": true,
+      "suite_physical_gates": {
+        "legacy_origin_state_parity": true,
+        "archive_warmup_budget": true,
+        "own_warmup_analysis_budget": true,
+        "analysis_inventory_counter": true,
+        "consistent_free_independent_budget": true,
+        "consistent_once_independent_budget": true
+      }
+    },
+    {
+      "event": "oct03",
+      "result_sha256": "f6f0a28fcdb51cd0e1d046d15d9f0a588be577bf56245b3eea1b489f3e643132",
+      "trace_sha256": "58832a7540dbfda1e1ae93c83f052bf7caffca2b2ec7fb73412d63c1ac671fba",
+      "reference_result_sha256": "cc689935c1c96833a031652ca0dbf55939739160713fa196fdfaac5a4622a327",
+      "reference_trace_sha256": "42b8881aa157f2f3462106ac10af00ecf01b8c5017531cc43b3072b7a18ce666",
+      "plan_sha256": "aacd1c225c445f14365bd5b08445e05bfc7d50b521d7bc1b85c85dc8207db028",
+      "reference_arrays_pointwise_identical": [
+        "records",
+        "station_names",
+        "verification",
+        "ec_free",
+        "ec_once",
+        "kappa_free",
+        "kappa_once"
+      ],
+      "recomputed_metric_values": 12084,
+      "maximum_absolute_metric_difference": 1.1368683772161603e-13,
+      "held_out_station_days": 112,
+      "held_out_station_count": 8,
+      "same_station_day_masks_all_six_branches": true,
+      "aggregate": {
+        "ec_free": {
+          "absolute_mae": 827.9222551030571,
+          "relative_mae": 0.3095604230110141
+        },
+        "ec_once": {
+          "absolute_mae": 626.9523928741825,
+          "relative_mae": 0.1523010068717691
+        },
+        "kappa_free": {
+          "absolute_mae": 868.6174923056276,
+          "relative_mae": 0.341921252213493
+        },
+        "kappa_once": {
+          "absolute_mae": 638.8514803696524,
+          "relative_mae": 0.16948999771035486
+        },
+        "consistent_free": {
+          "absolute_mae": 979.8609516536814,
+          "relative_mae": 0.440119571685351
+        },
+        "consistent_once": {
+          "absolute_mae": 642.1909856461521,
+          "relative_mae": 0.17584496389351556
+        }
+      },
+      "budget_residual_over_throughput": {
+        "archive": 5.467491917436435e-10,
+        "own_warmup": 1.75612656172125e-08,
+        "consistent_free": 1.3693270932895496e-09,
+        "consistent_once": 1.3641776793299983e-09
+      },
+      "transfer_residual": -0.0012992322444915771,
+      "analysis_kappa_inventory_added": -992988579367.1973,
+      "analysis_ec_equivalent_inventory_added": -798999379704.4258,
+      "status": "pass",
+      "limits": "Arithmetic and recorded counters verified, not independent reintegration of native face fluxes or rechecking raw gauge acquisition. EC-equivalent inventory is not conserved mass; kappa is a conductance proxy, not kg salt. Earlier code review verified observation cutoff and nonlinear EC observation operator.",
+      "reference_arrays_byte_identical": true,
+      "suite_physical_gates": {
+        "legacy_origin_state_parity": true,
+        "archive_warmup_budget": true,
+        "own_warmup_analysis_budget": true,
+        "analysis_inventory_counter": true,
+        "consistent_free_independent_budget": true,
+        "consistent_once_independent_budget": true
+      }
+    },
+    {
+      "event": "nov02",
+      "result_sha256": "63a965a6bb4c82d463c392693d37f213137319aeaaf20380314e078873cdb4cf",
+      "trace_sha256": "5877ecab49a14fd3dd191c1930df9fb9b068041c6c510c6f7cc2d551fb7a8f7f",
+      "reference_result_sha256": "ce9c7e974d2bc3e778ed3b10047a73465182c79311f62697cb00f944721a3823",
+      "reference_trace_sha256": "df0a3a2f46efe211c88fb7f29cae79e04313e476dc801e40187f85d56190b975",
+      "plan_sha256": "aacd1c225c445f14365bd5b08445e05bfc7d50b521d7bc1b85c85dc8207db028",
+      "reference_arrays_pointwise_identical": [
+        "records",
+        "station_names",
+        "verification",
+        "ec_free",
+        "ec_once",
+        "kappa_free",
+        "kappa_once"
+      ],
+      "recomputed_metric_values": 12462,
+      "maximum_absolute_metric_difference": 1.1368683772161603e-13,
+      "held_out_station_days": 112,
+      "held_out_station_count": 8,
+      "same_station_day_masks_all_six_branches": true,
+      "aggregate": {
+        "ec_free": {
+          "absolute_mae": 610.1508934166477,
+          "relative_mae": 0.23059311420315112
+        },
+        "ec_once": {
+          "absolute_mae": 514.4683605657419,
+          "relative_mae": 0.13738423955080983
+        },
+        "kappa_free": {
+          "absolute_mae": 668.0371950081474,
+          "relative_mae": 0.2562192714666736
+        },
+        "kappa_once": {
+          "absolute_mae": 574.7326353552555,
+          "relative_mae": 0.16272686976802334
+        },
+        "consistent_free": {
+          "absolute_mae": 791.9413262955641,
+          "relative_mae": 0.3596411732051938
+        },
+        "consistent_once": {
+          "absolute_mae": 585.837727890084,
+          "relative_mae": 0.17926707576758802
+        }
+      },
+      "budget_residual_over_throughput": {
+        "archive": 1.9504687211776386e-10,
+        "own_warmup": -1.6916229178466177e-08,
+        "consistent_free": 2.998744693800271e-10,
+        "consistent_once": 3.237386522602072e-10
+      },
+      "transfer_residual": -0.001991480588912964,
+      "analysis_kappa_inventory_added": -224864651237.23828,
+      "analysis_ec_equivalent_inventory_added": -208945192758.41406,
+      "status": "pass",
+      "limits": "Arithmetic and recorded counters verified, not independent reintegration of native face fluxes or rechecking raw gauge acquisition. EC-equivalent inventory is not conserved mass; kappa is a conductance proxy, not kg salt. Earlier code review verified observation cutoff and nonlinear EC observation operator.",
+      "reference_arrays_byte_identical": true,
+      "suite_physical_gates": {
+        "legacy_origin_state_parity": true,
+        "archive_warmup_budget": true,
+        "own_warmup_analysis_budget": true,
+        "analysis_inventory_counter": true,
+        "consistent_free_independent_budget": true,
+        "consistent_once_independent_budget": true
+      }
+    },
+    {
+      "event": "reserved_oct18",
+      "result_sha256": "43c9ca66c452026aa4ead546a6311511723dd35b0f7e4fcadb61d016a87a463d",
+      "trace_sha256": "7ff334c16db913e9029fa37f059b6bedd2949891eee9c0d7bc77a3f336f0d76c",
+      "reference_result_sha256": "dcff397e9f4c46fe6fab272061fa3bc54efeed0111bcc8a0a46153861b62d4d1",
+      "reference_trace_sha256": "f2a6be0ae5086b803cd29bc79990032240e90c5d878543952a40328a7cda2258",
+      "plan_sha256": "aacd1c225c445f14365bd5b08445e05bfc7d50b521d7bc1b85c85dc8207db028",
+      "reference_arrays_pointwise_identical": [
+        "records",
+        "station_names",
+        "verification",
+        "ec_free",
+        "ec_once",
+        "kappa_free",
+        "kappa_once"
+      ],
+      "recomputed_metric_values": 12336,
+      "maximum_absolute_metric_difference": 1.1368683772161603e-13,
+      "held_out_station_days": 112,
+      "held_out_station_count": 8,
+      "same_station_day_masks_all_six_branches": true,
+      "aggregate": {
+        "ec_free": {
+          "absolute_mae": 591.1283453956304,
+          "relative_mae": 0.151915839182015
+        },
+        "ec_once": {
+          "absolute_mae": 581.5488541370725,
+          "relative_mae": 0.10936132707894022
+        },
+        "kappa_free": {
+          "absolute_mae": 604.8360674183315,
+          "relative_mae": 0.16887285068837646
+        },
+        "kappa_once": {
+          "absolute_mae": 559.980584948971,
+          "relative_mae": 0.11438380112122577
+        },
+        "consistent_free": {
+          "absolute_mae": 693.0407339929624,
+          "relative_mae": 0.26173008731311964
+        },
+        "consistent_once": {
+          "absolute_mae": 557.8245896496904,
+          "relative_mae": 0.12791868211217905
+        }
+      },
+      "budget_residual_over_throughput": {
+        "archive": 4.397777609329105e-11,
+        "own_warmup": -2.4011661740755986e-08,
+        "consistent_free": 1.697255346324531e-09,
+        "consistent_once": 1.6874208293460923e-09
+      },
+      "transfer_residual": 0.0002326369285583496,
+      "analysis_kappa_inventory_added": -857875508990.1445,
+      "analysis_ec_equivalent_inventory_added": -676409519256.1582,
+      "status": "pass",
+      "limits": "Arithmetic and recorded counters verified, not independent reintegration of native face fluxes or rechecking raw gauge acquisition. EC-equivalent inventory is not conserved mass; kappa is a conductance proxy, not kg salt. Earlier code review verified observation cutoff and nonlinear EC observation operator.",
+      "reference_arrays_byte_identical": true,
+      "suite_physical_gates": {
+        "legacy_origin_state_parity": true,
+        "archive_warmup_budget": true,
+        "own_warmup_analysis_budget": true,
+        "analysis_inventory_counter": true,
+        "consistent_free_independent_budget": true,
+        "consistent_once_independent_budget": true
+      }
+    }
+  ],
+  "scope_limits": [
+    "These are 49,056 scalar arithmetic checks across repeated branch/metric combinations, not 49,056 independent observations. There are 446 distinct held-out station-days across the four reused windows.",
+    "Recorded flux totals and inventories were checked algebraically; no native face-flux reintegration or raw gauge reacquisition was performed.",
+    "The unchanged EC-coordinate analysis base/noise and nonlinear observation operator were separately reviewed in source code; only pre-origin analysis timestamps are used.",
+    "Kappa is a conservative conductance proxy, not kg salt; EC-equivalent inventory differences are separately reported and not claimed conserved.",
+    "Physical gates and numerical correctness do not establish forecast improvement; all four windows have been reused and use conditional historical boundaries."
+  ],
+  "scientific_summary": "Full historical kappa warmup worsens both free-state metrics in every event relative to conversion at origin. Once initialized, absolute error improves slightly in storm and October 18 but worsens in October 3/November 2; relative error worsens in all four versus the prior initialized kappa reference. No evidence supports automatic production promotion.",
+  "checker_compute_path": "/srv/fdmr-compute/salinity/consistent-20261204/independent-checker.py",
+  "checker_compute_sha256_verified": "c66795f67f8aa3d7825c0651b9385d6d8dd7492fd371d0e3a00eef53979f9849"
+}

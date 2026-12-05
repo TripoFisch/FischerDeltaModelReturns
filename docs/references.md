@@ -78,7 +78,7 @@ Checked: Crossref record of the DOI, 29 Nov 2026
 Used in:
 
 - `crates/fdmr-compute/src/backtrace.rs:9`: are (Anderson 1982, ref:anderson1982; Thomson 1987, ref:thomson1987;
-- `crates/fdmr-compute/src/mesh/mod.rs:1280`: ref:anderson1982; the well-mixed condition, Thomson 1987,
+- `crates/fdmr-compute/src/mesh/mod.rs:1282`: ref:anderson1982; the well-mixed condition, Thomson 1987,
 - `python/fdmr_plugins/registry.py:286`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
 - `python/fdmr_plugins/registry.py:373`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
 
@@ -123,7 +123,7 @@ Used in:
 - `python/fdmr_plugins/registry.py:226`: "type's n by its material and vegetation, Arcement and Schneider 1989 Tables 1 and 2 (ref:arcement1989); "
 - `substances/banks.toml:17`: from USGS's guide (ref:arcement1989): Table 1's base value for the material
 - `substances/banks.toml:31`: manning = { value = 0.040, range = [0.030, 0.050], source = "ref:arcement1989", note = "Table 1, cobble (64-256 mm); boulder-sized stone (over 256 mm) is 0.040-0.070" }
-- `substances/banks.toml:38`: manning = { value = 0.104, range = [0.075, 0.132], source = "ref:arcement1989", note = "Table 1, firm soil (0.025-0.032), plus Table 2's 'very large' amount of vegetation (0.050-0.100: dense cattails 
+- `substances/banks.toml:38`: manning = { value = 0.104, range = [0.075, 0.132], source = "ref:arcement1989", note = "Table 1, firm soil (0.025-0.032), plus Table 2's 'very large' amount of vegetation (0.050-0.100: dense cattails
 - `substances/banks.toml:45`: manning = { value = 0.029, range = [0.025, 0.032], source = "ref:arcement1989", note = "Table 1, firm soil" }
 - `substances/banks.toml:52`: manning = { value = 0.031, range = [0.026, 0.035], source = "ref:arcement1989", note = "Table 1, coarse sand (1-2 mm), a stable bank; its sand rows (0.012-0.026) hold only for upper-regime flow over a
 - `substances/banks.toml:59`: manning = { value = 0.032, range = [0.028, 0.035], source = "ref:arcement1989", note = "Table 1, gravel (2-64 mm)" }
@@ -401,7 +401,7 @@ Used in:
 
 - `python/fdmr_plugins/registry.py:158`: "scheme's own mixing from dispersion's, Burchard and Rennau 2008 (ref:burchard2008), online as "
 - `python/fdmr_plugins/transport/__init__.py:67`: to mixing its waters (Burchard and Rennau 2008, ref:burchard2008; online,
-- `python/fdmr_plugins/transport/__init__.py:275`: """One substep of the variance budget (Burchard and Rennau 2008, ref:burchard2008; as
+- `python/fdmr_plugins/transport/__init__.py:297`: """One substep of the variance budget (Burchard and Rennau 2008, ref:burchard2008; as
 - `tools/validation/transport/README.md:331`: ref:burchard2008; online, as Schlichting et al. 2023 found more reliable than offline residuals, ref:schlichting2023):
 
 ## cdfg2001stripedbass
@@ -427,7 +427,7 @@ Checked: Downloaded from the portal and its tables and metadata worksheet read, 
 Used in:
 
 - `tools/validation/checks.toml:275`: data = "IEP's fish surveys through LTMRdata (ref:ltmrdata), each sample's catch, temperature and salinity; the Central Valley Angler Survey (ref:cdfw_cvas), scored but kept out of the repository until
-- `tools/validation/fish_history/README.md:13`: | `cdfw-cvas` (ref:cdfw_cvas) | The Central Valley Angler Survey, July 2009 to December 2016: monthly angler-hours and fish kept and released by river section | Its metadata asks users to contact the 
+- `tools/validation/fish_history/README.md:13`: | `cdfw-cvas` (ref:cdfw_cvas) | The Central Valley Angler Survey, July 2009 to December 2016: monthly angler-hours and fish kept and released by river section | Its metadata asks users to contact the
 - `tools/validation/fish_history/areas.toml:80`: its data, ref:cdfw_cvas), each with the areas and reaches it spans. Section 1
 - `tools/validation/fish_history/cvas.py:1`: """Import CDFW's Central Valley Angler Survey (#183; ref:cdfw_cvas): monthly
 - `tools/validation/fish_history/fish.py:52`: "cdfw-cvas": {"ref": "ref:cdfw_cvas", "publish": False,
@@ -493,7 +493,7 @@ Checked: The matrices and their metadata sheets read, 30 Nov 2026
 Used in:
 
 - `tools/validation/checks.toml:287`: data = "the surveys' own readings: the Bay Study's tows (ref:cdfw_baystudy) and FMWT, STN, SKT, SLS, 20-mm, EDSM, DJFMP and Suisun Marsh through LTMRdata (ref:ltmrdata)"
-- `tools/validation/fish_history/README.md:12`: | `cdfw-bay-study` (ref:cdfw_baystudy) | The Bay Study's catch matrices, 1980-2025: every tow, with the midwater trawl's surface and column-average water and the otter trawl's bottom water, and catch 
+- `tools/validation/fish_history/README.md:12`: | `cdfw-bay-study` (ref:cdfw_baystudy) | The Bay Study's catch matrices, 1980-2025: every tow, with the midwater trawl's surface and column-average water and the otter trawl's bottom water, and catch
 - `tools/validation/fish_history/baystudy.py:2`: ref:cdfw_baystudy): every midwater (MWT) and otter trawl (OT) tow,
 - `tools/validation/fish_history/fish.py:56`: "cdfw-bay-study": {"ref": "ref:cdfw_baystudy", "publish": True,
 - `tools/validation/survey_wq/README.md:9`: The Bay Study** (ref:cdfw_baystudy), from CDFW's own matrices: the midwater trawl's surface and column-average readings, and the otter trawl's bottom readings (LTMRdata keeps only the surface).
@@ -510,7 +510,7 @@ Checked: Feature service queried for the Bay and the Delta, 29 Nov 2026
 
 Used in:
 
-- `docs/specification.md:686`: | Shore types and charts | NOAA's Environmental Sensitivity Index shoreline classes, CDFW's statewide layer (ref:cdfw_ds3115); NOAA's electronic navigational charts (ref:noaa_enc) | Stranding (#114); 
+- `docs/specification.md:686`: | Shore types and charts | NOAA's Environmental Sensitivity Index shoreline classes, CDFW's statewide layer (ref:cdfw_ds3115); NOAA's electronic navigational charts (ref:noaa_enc) | Stranding (#114);
 - `python/fdmr_plugins/registry.py:278`: "(Kenyon 1969, ref:kenyon1969); shores from NOAA's ESI classes (ref:cdfw_ds3115) and the substances' stranding "
 - `regions/sf-bay-delta/assumptions.html:116`: <tr><td>6.1</td><td>Every reach</td><td>Bank types (riprap levee, marsh edge, mudflat, sandy beach, gravel bar)</td><td>On the Bay's and the coast's meshes, each land edge takes its type from NOAA's E
 - `regions/sf-bay-delta/banks.toml:11`: them (ref:cdfw_ds3115). Each class maps to a bank type directly
@@ -677,7 +677,7 @@ Used in:
 
 - `regions/sf-bay-delta/dsm2.toml:27`: update (1990 to 2021, ref:dwr2023dsm2input), as the historical experiments
 - `regions/sf-bay-delta/hindcasts.toml:11`: 2023.01 historical update (1990 to 2021, ref:dwr2023dsm2input), as the
-- `tools/validation/backtrace/README.md:26`: The flows:** DWR's historical DSM2 study, the 2023.01 update for 1990-2021 (ref:dwr2023dsm2input), run by HYDRO as the #169 experiments run it. It includes the barrier, the exports and the pulse flow 
+- `tools/validation/backtrace/README.md:26`: The flows:** DWR's historical DSM2 study, the 2023.01 update for 1990-2021 (ref:dwr2023dsm2input), run by HYDRO as the #169 experiments run it. It includes the barrier, the exports and the pulse flow
 - `tools/validation/backtrace/oltmann_1997.py:6`: historical update, ref:dwr2023dsm2input, as the #169 experiments run it),
 - `tools/validation/checks.toml:187`: data = "USGS rhodamine WT released at Mossdale at noon on 28 April 1997 and sampled hourly at Stockton, Turner Cut and Middle River (ref:oltmann1998dye); DWR's historical DSM2 inputs for 1997 (ref:dwr
 - `tools/validation/hindcasts/README.md:16`: Its inputs.** DWR's 2026 input set (ref:dwr2026dsm2input) holds the boundary flows only from October 2006, and a 2004 run on it stopped in HYDRO's first hour (1 Dec 2026): it has no gate settings (Tom
@@ -891,15 +891,15 @@ Used in:
 - `regions/sf-bay-delta/islands.toml:165`: ref:dwr2026dsm2input), opening over an hour: FDMR's choices, one breach
 - `regions/sf-bay-delta/islands.toml:191`: coef = { value = 0.4, source = "ref:dwr2026dsm2input" }
 - `regions/sf-bay-delta/islands.toml:192`: open_min = { value = 60, source = "ref:dwr2026dsm2input", note = "FDMR's choice, as Jones Tract's" }
-- `regions/sf-bay-delta/land.toml:49`: water = { lowland = { value = 0.46, unit = "m/yr", source = ["ref:dwr_deltacd", "ref:dwr2026dsm2input"] }, upland = { value = 0.38, unit = "m/yr", source = ["ref:dwr_deltacd", "ref:dwr2026dsm2input"] 
-- `regions/sf-bay-delta/land.toml:49`: water = { lowland = { value = 0.46, unit = "m/yr", source = ["ref:dwr_deltacd", "ref:dwr2026dsm2input"] }, upland = { value = 0.38, unit = "m/yr", source = ["ref:dwr_deltacd", "ref:dwr2026dsm2input"] 
+- `regions/sf-bay-delta/land.toml:49`: water = { lowland = { value = 0.46, unit = "m/yr", source = ["ref:dwr_deltacd", "ref:dwr2026dsm2input"] }, upland = { value = 0.38, unit = "m/yr", source = ["ref:dwr_deltacd", "ref:dwr2026dsm2input"]
+- `regions/sf-bay-delta/land.toml:49`: water = { lowland = { value = 0.46, unit = "m/yr", source = ["ref:dwr_deltacd", "ref:dwr2026dsm2input"] }, upland = { value = 0.38, unit = "m/yr", source = ["ref:dwr_deltacd", "ref:dwr2026dsm2input"]
 - `regions/sf-bay-delta/river_breaches.toml:25`: coef = { value = 0.4, source = "ref:dwr2026dsm2input", note = "DWR's coefficient for its own breached-levee weirs, as the Delta's breaches take it" }
 - `regions/sf-bay-delta/river_breaches.toml:26`: open_min = { value = 60, source = "ref:dwr2026dsm2input", note = "FDMR's choice, as the islands' breaches" }
 - `regions/sf-bay-delta/tidal_pools.toml:2`: year that the grid (ref:dwr2026dsm2input, the 2026-04-16 historical update)
 - `regions/sf-bay-delta/tidal_pools.toml:54`: gate_std_delta_grid.inp (ref:dwr2026dsm2input). Not fitted here.
 - `tools/validation/checks.toml:175`: data = "DWR's historical DSM2 inputs (ref:dwr2026dsm2input); USGS and CDEC gauges (ref:usgs_waterdata, ref:cdec); water-year classes from ref:dwr_wsihist"
-- `tools/validation/flooded_ground/README.md:56`: It runs 15 January to 21 March 2024, not February 2025.** DWR's historical inputs end in December 2024 (ref:dwr2026dsm2input). A run for 2025 stopped at once on a daily island diversion that held no v
-- `tools/validation/flooded_ground/README.md:262`: The network run** (`network.py`, `network.json`): our solver on DWR's historical inputs for 15 January to 21 March 2024, 5-minute steps. Run in WSL fdmr-dev on DWR's published inputs (ref:dwr2026dsm2i
+- `tools/validation/flooded_ground/README.md:58`: It runs 15 January to 21 March 2024, not February 2025.** DWR's historical inputs end in December 2024 (ref:dwr2026dsm2input). A run for 2025 stopped at once on a daily island diversion that held no v
+- `tools/validation/flooded_ground/README.md:264`: The network run** (`network.py`, `network.json`): our solver on DWR's historical inputs for 15 January to 21 March 2024, 5-minute steps. Run in WSL fdmr-dev on DWR's published inputs (ref:dwr2026dsm2i
 - `tools/validation/flooded_ground/network.py:6`: The period. DWR's historical inputs (ref:dwr2026dsm2input) run from September
 - `tools/validation/flooded_ground/network.py:74`: INPUTS_END = "2025-01-01"  # DWR's historical inputs run to the end of 2024 (ref:dwr2026dsm2input)
 - `tools/validation/hindcasts/README.md:16`: Its inputs.** DWR's 2026 input set (ref:dwr2026dsm2input) holds the boundary flows only from October 2006, and a 2004 run on it stopped in HYDRO's first hour (1 Dec 2026): it has no gate settings (Tom
@@ -1012,8 +1012,8 @@ Used in:
 - `regions/sf-bay-delta/land.toml:39`: available_water = { lowland = { value = 0.22, unit = "1", source = ["ref:dwr_deltacd"] }, upland = { value = 0.16, unit = "1", source = ["ref:dwr_deltacd"] } }
 - `regions/sf-bay-delta/land.toml:42`: root_depth = { lowland = { value = 1.219, unit = "m", source = ["ref:dwr_deltacd"] }, upland = { value = 1.524, unit = "m", source = ["ref:dwr_deltacd"] } }
 - `regions/sf-bay-delta/land.toml:42`: root_depth = { lowland = { value = 1.219, unit = "m", source = ["ref:dwr_deltacd"] }, upland = { value = 1.524, unit = "m", source = ["ref:dwr_deltacd"] } }
-- `regions/sf-bay-delta/land.toml:49`: water = { lowland = { value = 0.46, unit = "m/yr", source = ["ref:dwr_deltacd", "ref:dwr2026dsm2input"] }, upland = { value = 0.38, unit = "m/yr", source = ["ref:dwr_deltacd", "ref:dwr2026dsm2input"] 
-- `regions/sf-bay-delta/land.toml:49`: water = { lowland = { value = 0.46, unit = "m/yr", source = ["ref:dwr_deltacd", "ref:dwr2026dsm2input"] }, upland = { value = 0.38, unit = "m/yr", source = ["ref:dwr_deltacd", "ref:dwr2026dsm2input"] 
+- `regions/sf-bay-delta/land.toml:49`: water = { lowland = { value = 0.46, unit = "m/yr", source = ["ref:dwr_deltacd", "ref:dwr2026dsm2input"] }, upland = { value = 0.38, unit = "m/yr", source = ["ref:dwr_deltacd", "ref:dwr2026dsm2input"]
+- `regions/sf-bay-delta/land.toml:49`: water = { lowland = { value = 0.46, unit = "m/yr", source = ["ref:dwr_deltacd", "ref:dwr2026dsm2input"] }, upland = { value = 0.38, unit = "m/yr", source = ["ref:dwr_deltacd", "ref:dwr2026dsm2input"]
 - `regions/sf-bay-delta/land.toml:77`: available_water = { lowland = { value = 0.22, unit = "1", source = ["ref:dwr_deltacd"] }, upland = { value = 0.16, unit = "1", source = ["ref:dwr_deltacd"] } }
 - `regions/sf-bay-delta/land.toml:77`: available_water = { lowland = { value = 0.22, unit = "1", source = ["ref:dwr_deltacd"] }, upland = { value = 0.16, unit = "1", source = ["ref:dwr_deltacd"] } }
 - `regions/sf-bay-delta/land.toml:79`: root_depth = { lowland = { value = 1.524, unit = "m", source = ["ref:dwr_deltacd"] }, upland = { value = 1.524, unit = "m", source = ["ref:dwr_deltacd"] } }
@@ -1106,7 +1106,7 @@ Checked: Read 28 Nov 2026: the layer's description (survey dates, method, datums
 Used in:
 
 - `tools/validation/experiments/results.md:225`: Franks Tract, April 2018: 714,639 soundings (ref:dwr2018franks).
-- `tools/validation/solver/README.md:74`: Its bed.** DWR NCRO's 2018 single-beam survey of the tract (ref:dwr2018franks), 714,639 soundings in 50 m bins (`bathymetry.py`). A cell is water where it was sounded: 1,359 cells of 100 m, 13.6 km², 
+- `tools/validation/solver/README.md:74`: Its bed.** DWR NCRO's 2018 single-beam survey of the tract (ref:dwr2018franks), 714,639 soundings in 50 m bins (`bathymetry.py`). A cell is water where it was sounded: 1,359 cells of 100 m, 13.6 km²,
 - `tools/validation/solver/bathymetry.py:2`: (ref:dwr2018franks): the soundings averaged in square bins on DWR's server,
 
 ## dwr2018mildred
@@ -1256,7 +1256,7 @@ Used in:
 - `crates/fdmr-math/src/shallow2d.rs:77`: Semi-implicit (Casulli 1990, ref:casulli1990): the step is held by
 - `crates/fdmr-math/src/shallow2d.rs:705`: ref:casulli1990) takes it. Each interior face's velocity is its
 - `python/fdmr_plugins/registry.py:139`: "(ref:vreugdenhil1994); semi-implicit, Casulli 1990 (ref:casulli1990) with theta as Casulli and "
-- `tools/validation/flooded_ground/README.md:319`: The step** (`fdmr_math::shallow2d`, `Scheme::SemiImplicit`, now the default). The free surface is taken implicitly, weighted 0.55 at the step's end (Casulli 1990, ref:casulli1990; theta as Casulli and
+- `tools/validation/flooded_ground/README.md:321`: The step** (`fdmr_math::shallow2d`, `Scheme::SemiImplicit`, now the default). The free surface is taken implicitly, weighted 0.55 at the step's end (Casulli 1990, ref:casulli1990; theta as Casulli and
 
 ## casulli1994
 
@@ -1270,7 +1270,7 @@ Used in:
 
 - `crates/fdmr-math/src/shallow2d.rs:67`: step's end (Casulli and Cattani 1994, ref:casulli1994, take 0.5 to 1;
 - `python/fdmr_plugins/registry.py:140`: "Cattani 1994 (ref:casulli1994); the weir, Henderson 1966 (ref:henderson1966); the ground, USGS 3DEP "
-- `tools/validation/flooded_ground/README.md:319`: The step** (`fdmr_math::shallow2d`, `Scheme::SemiImplicit`, now the default). The free surface is taken implicitly, weighted 0.55 at the step's end (Casulli 1990, ref:casulli1990; theta as Casulli and
+- `tools/validation/flooded_ground/README.md:321`: The step** (`fdmr_math::shallow2d`, `Scheme::SemiImplicit`, now the default). The free surface is taken implicitly, weighted 0.55 at the step's end (Casulli 1990, ref:casulli1990; theta as Casulli and
 
 ## caudill2019
 
@@ -1295,7 +1295,7 @@ Checked: Crossref record of the DOI, 1 Dec 2026
 
 Used in:
 
-- `docs/design/salt-wedge.md:208`: Cenedese and Adduce's law (2010, ref:cenedese2010; quoted as Krvavica et al.'s eq. 31, p. 18) is a candidate once its C(Re) is read. The Ellison-Turner form is not used until an open source states it 
+- `docs/design/salt-wedge.md:208`: Cenedese and Adduce's law (2010, ref:cenedese2010; quoted as Krvavica et al.'s eq. 31, p. 18) is a candidate once its C(Re) is read. The Ellison-Turner form is not used until an open source states it
 - `docs/design/salt-wedge.md:642`: ref:grubert1990, ref:cenedese2010: entrainment laws, used as quoted (not read).
 
 ## cencoos
@@ -1356,10 +1356,10 @@ Used in:
 - `regions/sf-bay-delta/ground.toml:123`: source = "500 ft to 16 ft NAVD88, ref:rwqcb2023mwtphaseb; done in 2024, ref:sercal2025mwt"
 - `regions/sf-bay-delta/tidal_pools.toml:47`: ref:rwqcb2023mwtphaseb), and beside it the 2017 breach's rock, 3.87 m in
 - `regions/sf-bay-delta/tidal_pools.toml:50`: ref:rwqcb2023mwtphaseb): three faces to nodes 258 and 449.
-- `tools/validation/flooded_ground/README.md:207`: | 11 Nov 2023 | the Mokelumne River breach as designed, 300 ft | 1, node 258 | 2.13 m (4.04) | ref:rwqcb2023mwtphaseb, ref:dwr2023mwtaddendum |
-- `tools/validation/flooded_ground/README.md:210`: | 1 Nov 2024 | the east levee weir, 900 ft | 3, nodes 258, 449 | 3.38 m (5.99 to 6.09) | ref:rwqcb2023mwtphaseb, ref:sercal2025mwt |
-- `tools/validation/flooded_ground/README.md:211`: | 1 Nov 2024 | the west levee repair, 500 ft | 2, node 255 | 4.88 m (3.41, 3.42) | ref:rwqcb2023mwtphaseb, ref:sercal2025mwt |
-- `tools/validation/flooded_ground/README.md:213`: Phase B's dates are its in-water season's end (1 August to 31 October; ref:rwqcb2023mwtphaseb): the documents say only "in 2024".
+- `tools/validation/flooded_ground/README.md:209`: | 11 Nov 2023 | the Mokelumne River breach as designed, 300 ft | 1, node 258 | 2.13 m (4.04) | ref:rwqcb2023mwtphaseb, ref:dwr2023mwtaddendum |
+- `tools/validation/flooded_ground/README.md:212`: | 1 Nov 2024 | the east levee weir, 900 ft | 3, nodes 258, 449 | 3.38 m (5.99 to 6.09) | ref:rwqcb2023mwtphaseb, ref:sercal2025mwt |
+- `tools/validation/flooded_ground/README.md:213`: | 1 Nov 2024 | the west levee repair, 500 ft | 2, node 255 | 4.88 m (3.41, 3.42) | ref:rwqcb2023mwtphaseb, ref:sercal2025mwt |
+- `tools/validation/flooded_ground/README.md:215`: Phase B's dates are its in-water season's end (1 August to 31 October; ref:rwqcb2023mwtphaseb): the documents say only "in 2024".
 
 ## rwqcb2023mwtrepairs
 
@@ -1373,8 +1373,8 @@ Used in:
 
 - `regions/sf-bay-delta/ground.toml:36`: left the tract flooded (ref:rwqcb2023mwtrepairs, ref:dwr2023mwtaddendum).
 - `regions/sf-bay-delta/ground.toml:84`: source = "350 ft, ref:rwqcb2023mwtrepairs; the tract's mean lower low water after the repairs, 4.9 ft, ref:dwr2023mwtaddendum"
-- `tools/validation/flooded_ground/README.md:196`: In January 2023 the Mokelumne overtopped the tract's levee and breached it, then the levees on Dead Horse Cut and Snodgrass Slough breached too, and the tract filled. Reclamation District 2110 stabili
-- `tools/validation/flooded_ground/README.md:208`: | 11 Nov 2023 | the Dead Horse Cut breach as stabilised, 350 ft | 1, node 260 | 1.49 m (3.42): the tract's low water after the repairs, an upper bound | ref:rwqcb2023mwtrepairs, ref:dwr2023mwtaddendum
+- `tools/validation/flooded_ground/README.md:198`: In January 2023 the Mokelumne overtopped the tract's levee and breached it, then the levees on Dead Horse Cut and Snodgrass Slough breached too, and the tract filled. Reclamation District 2110 stabili
+- `tools/validation/flooded_ground/README.md:210`: | 11 Nov 2023 | the Dead Horse Cut breach as stabilised, 350 ft | 1, node 260 | 1.49 m (3.42): the tract's low water after the repairs, an upper bound | ref:rwqcb2023mwtrepairs, ref:dwr2023mwtaddendum
 
 ## cvrwqcb_r5_2022_0006_009
 
@@ -1490,12 +1490,12 @@ Used in:
 - `regions/rhine-meuse/tidal.toml:471`: ref:chow1959).
 - `regions/sf-bay-delta/blocks/canals.toml:21`: cvp_sections = { file = "canals.toml", at = "canal[id=cvp].section", source = ["ref:jrp2022dmc", "ref:chow1959"] }
 - `regions/sf-bay-delta/canals.toml:80`: 1959, Open-Channel Hydraulics, Table 5-6, ref:chow1959), and the canal's grade of 3 inches
-- `regions/sf-bay-delta/ground.toml:55`: manning_source = "Chow 1959 (ref:chow1959), flood plains: pasture with high grass, or mature row crops, normal value (range 0.025 to 0.050), as the HEC-RAS manual reproduces it (ref:usace2025hecras). 
+- `regions/sf-bay-delta/ground.toml:55`: manning_source = "Chow 1959 (ref:chow1959), flood plains: pasture with high grass, or mature row crops, normal value (range 0.025 to 0.050), as the HEC-RAS manual reproduces it (ref:usace2025hecras).
 - `regions/sf-bay-delta/ground.toml:143`: manning_source = "As McCormack-Williamson Tract: Chow 1959 (ref:chow1959), flood plains, pasture or mature row crops, normal value (range 0.025 to 0.050)."
 - `regions/sf-bay-delta/ground.toml:171`: manning_source = "As McCormack-Williamson Tract: Chow 1959 (ref:chow1959), flood plains, pasture or mature row crops, normal value (range 0.025 to 0.050)."
-- `regions/sf-bay-delta/river_channels.toml:34`: manning_source = "Chow 1959 (ref:chow1959), flood plains, light brush and trees in winter, normal value (range 0.035 to 0.060): the Cosumnes below Michigan Bar runs through riparian woodland, pasture 
-- `tools/validation/flooded_ground/README.md:26`: Manning's n:** 0.035, Chow's normal value for floodplain pasture with high grass and for mature row crops (range 0.025 to 0.050; ref:chow1959, as the HEC-RAS manual reproduces it, ref:usace2025hecras)
-- `tools/validation/flooded_ground/README.md:260`: Manning's n 0.05**, Chow's normal value for floodplains with light brush and trees in winter (range 0.035 to 0.060; ref:chow1959), over channel and floodplain alike.
+- `regions/sf-bay-delta/river_channels.toml:34`: manning_source = "Chow 1959 (ref:chow1959), flood plains, light brush and trees in winter, normal value (range 0.035 to 0.060): the Cosumnes below Michigan Bar runs through riparian woodland, pasture
+- `tools/validation/flooded_ground/README.md:28`: Manning's n:** 0.035, Chow's normal value for floodplain pasture with high grass and for mature row crops (range 0.025 to 0.050; ref:chow1959, as the HEC-RAS manual reproduces it, ref:usace2025hecras)
+- `tools/validation/flooded_ground/README.md:262`: Manning's n 0.05**, Chow's normal value for floodplains with light brush and trees in winter (range 0.035 to 0.060; ref:chow1959), over channel and floodplain alike.
 
 ## chow1988
 
@@ -1948,7 +1948,7 @@ Checked: Images exported and the citation layer read, 1 Dec 2026
 Used in:
 
 - `regions/sf-bay-delta/ground.toml:42`: (ref:esri_world_imagery). The radar (OPERA DSWx-S1) sees 3.4 to 4.3 km2 of
-- `tools/validation/flooded_ground/README.md:199`: Vantor's WorldView-3 image of 13 September 2025 (ref:esri_world_imagery) shows each one: open water over the whole tract, the south-west levee gone for about 330 m, the rock-faced east weir (about 275
+- `tools/validation/flooded_ground/README.md:201`: Vantor's WorldView-3 image of 13 September 2025 (ref:esri_world_imagery) shows each one: open water over the whole tract, the south-west levee gone for about 330 m, the rock-faced east weir (about 275
 
 ## etkin2007
 
@@ -2110,7 +2110,7 @@ Checked: Crossref record of the DOI, 29 Nov 2026
 Used in:
 
 - `crates/fdmr-compute/src/backtrace.rs:10`: Flesch, Wilson and Yee 1995, ref:flesch1995). At a junction, water traced
-- `crates/fdmr-compute/src/mesh/mod.rs:1282`: Yee 1995, ref:flesch1995). A parcel that leaves by the open sea came
+- `crates/fdmr-compute/src/mesh/mod.rs:1284`: Yee 1995, ref:flesch1995). A parcel that leaves by the open sea came
 - `python/fdmr_plugins/registry.py:286`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
 - `python/fdmr_plugins/registry.py:373`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
 
@@ -2186,12 +2186,12 @@ Used in:
 - `regions/sf-bay-delta/tidal_pools.toml:18`: in its east levee (ground.toml `works`; ref:dwr2023mwtaddendum,
 - `regions/sf-bay-delta/tidal_pools.toml:31`: survey of 2022 (ref:dwr2023mwtaddendum); the cells give 5.70 km2 there.
 - `regions/sf-bay-delta/tidal_pools.toml:45`: about 1,000 ft; ref:dwr2023mwtaddendum): three faces to node 260.
-- `tools/validation/flooded_ground/README.md:197`: After those repairs the tract's mean lower low water was about 4.9 ft and its mean higher high water about 5.1 ft, NAVD88: a tidal range of about 0.2 ft, through the south-west levee's breach. The Mok
-- `tools/validation/flooded_ground/README.md:198`: In 2024 DWR's restoration (Phase B) lowered the south-west levee on Dead Horse Cut to about 2.5 ft over about 1,000 ft, built a weir in the east levee and mended the west levee. Its builders report 2,
-- `tools/validation/flooded_ground/README.md:207`: | 11 Nov 2023 | the Mokelumne River breach as designed, 300 ft | 1, node 258 | 2.13 m (4.04) | ref:rwqcb2023mwtphaseb, ref:dwr2023mwtaddendum |
-- `tools/validation/flooded_ground/README.md:208`: | 11 Nov 2023 | the Dead Horse Cut breach as stabilised, 350 ft | 1, node 260 | 1.49 m (3.42): the tract's low water after the repairs, an upper bound | ref:rwqcb2023mwtrepairs, ref:dwr2023mwtaddendum
-- `tools/validation/flooded_ground/README.md:209`: | 1 Nov 2024 | the south-west levee degrade, 1,000 ft | 3, node 260 | 0.76 m (3.42 to 5.09) | ref:dwr2023mwtaddendum, ref:sercal2025mwt |
-- `tools/validation/flooded_ground/README.md:372`: McCormack-Williamson Tract's works are placed from documents and one image, not surveyed.** The crests are the designs' (the 2024 as-built heights were not found); the Dead Horse Cut breach's sill of 
+- `tools/validation/flooded_ground/README.md:199`: After those repairs the tract's mean lower low water was about 4.9 ft and its mean higher high water about 5.1 ft, NAVD88: a tidal range of about 0.2 ft, through the south-west levee's breach. The Mok
+- `tools/validation/flooded_ground/README.md:200`: In 2024 DWR's restoration (Phase B) lowered the south-west levee on Dead Horse Cut to about 2.5 ft over about 1,000 ft, built a weir in the east levee and mended the west levee. Its builders report 2,
+- `tools/validation/flooded_ground/README.md:209`: | 11 Nov 2023 | the Mokelumne River breach as designed, 300 ft | 1, node 258 | 2.13 m (4.04) | ref:rwqcb2023mwtphaseb, ref:dwr2023mwtaddendum |
+- `tools/validation/flooded_ground/README.md:210`: | 11 Nov 2023 | the Dead Horse Cut breach as stabilised, 350 ft | 1, node 260 | 1.49 m (3.42): the tract's low water after the repairs, an upper bound | ref:rwqcb2023mwtrepairs, ref:dwr2023mwtaddendum
+- `tools/validation/flooded_ground/README.md:211`: | 1 Nov 2024 | the south-west levee degrade, 1,000 ft | 3, node 260 | 0.76 m (3.42 to 5.09) | ref:dwr2023mwtaddendum, ref:sercal2025mwt |
+- `tools/validation/flooded_ground/README.md:374`: McCormack-Williamson Tract's works are placed from documents and one image, not surveyed.** The crests are the designs' (the 2024 as-built heights were not found); the Dead Horse Cut breach's sill of
 
 ## gensen2022
 
@@ -2263,10 +2263,10 @@ Used in:
 - `regions/sf-bay-delta/ground.toml:115`: done in 2024 (ref:sercal2025mwt). Here: the lidar's lowest stretch of the west
 - `regions/sf-bay-delta/ground.toml:123`: source = "500 ft to 16 ft NAVD88, ref:rwqcb2023mwtphaseb; done in 2024, ref:sercal2025mwt"
 - `regions/sf-bay-delta/tidal_pools.toml:19`: ref:sercal2025mwt). NASA's OPERA DSWx-S1 radar water maps show 3.4 to 4.3
-- `tools/validation/flooded_ground/README.md:198`: In 2024 DWR's restoration (Phase B) lowered the south-west levee on Dead Horse Cut to about 2.5 ft over about 1,000 ft, built a weir in the east levee and mended the west levee. Its builders report 2,
-- `tools/validation/flooded_ground/README.md:209`: | 1 Nov 2024 | the south-west levee degrade, 1,000 ft | 3, node 260 | 0.76 m (3.42 to 5.09) | ref:dwr2023mwtaddendum, ref:sercal2025mwt |
-- `tools/validation/flooded_ground/README.md:210`: | 1 Nov 2024 | the east levee weir, 900 ft | 3, nodes 258, 449 | 3.38 m (5.99 to 6.09) | ref:rwqcb2023mwtphaseb, ref:sercal2025mwt |
-- `tools/validation/flooded_ground/README.md:211`: | 1 Nov 2024 | the west levee repair, 500 ft | 2, node 255 | 4.88 m (3.41, 3.42) | ref:rwqcb2023mwtphaseb, ref:sercal2025mwt |
+- `tools/validation/flooded_ground/README.md:200`: In 2024 DWR's restoration (Phase B) lowered the south-west levee on Dead Horse Cut to about 2.5 ft over about 1,000 ft, built a weir in the east levee and mended the west levee. Its builders report 2,
+- `tools/validation/flooded_ground/README.md:211`: | 1 Nov 2024 | the south-west levee degrade, 1,000 ft | 3, node 260 | 0.76 m (3.42 to 5.09) | ref:dwr2023mwtaddendum, ref:sercal2025mwt |
+- `tools/validation/flooded_ground/README.md:212`: | 1 Nov 2024 | the east levee weir, 900 ft | 3, nodes 258, 449 | 3.38 m (5.99 to 6.09) | ref:rwqcb2023mwtphaseb, ref:sercal2025mwt |
+- `tools/validation/flooded_ground/README.md:213`: | 1 Nov 2024 | the west levee repair, 500 ft | 2, node 255 | 4.88 m (3.41, 3.42) | ref:rwqcb2023mwtphaseb, ref:sercal2025mwt |
 
 ## grubert1990
 
@@ -2350,7 +2350,7 @@ Used in:
 
 - `substances/substances.toml:143`: California and Florida (Harwood et al. 2005, ref:harwood2005), the low end
 - `substances/substances.toml:200`: sources = ["ref:rossman2016", "ref:metcalf2003", "ref:bowie1985", "ref:chapra1997", "ref:chapra2008qual2k", "ref:mancini1978", "ref:parker2012nh4", "ref:harwood2005"]
-- `substances/substances.toml:222`: per_100ml = { value = 1.0e6, source = "ref:harwood2005", note = "measured in untreated wastewater at six plants in Arizona, California and Florida; the low end of EPA's 10^6 to 10^9 (ref:epa2004cso)" 
+- `substances/substances.toml:222`: per_100ml = { value = 1.0e6, source = "ref:harwood2005", note = "measured in untreated wastewater at six plants in Arizona, California and Florida; the low end of EPA's 10^6 to 10^9 (ref:epa2004cso)"
 
 ## hassler1988
 
@@ -2408,7 +2408,7 @@ Used in:
 - `crates/fdmr-math/src/shallow2d.rs:39`: broad-crested weir (Henderson 1966, ref:henderson1966): with `h1` and
 - `crates/fdmr-math/src/shallow2d.rs:178`: drowned above (Henderson 1966, ref:henderson1966).
 - `python/fdmr_plugins/registry.py:140`: "Cattani 1994 (ref:casulli1994); the weir, Henderson 1966 (ref:henderson1966); the ground, USGS 3DEP "
-- `tools/validation/flooded_ground/README.md:7`: Banks.** A block's breach may stand on a bank: each face has a crest, and its sill is the higher of the crest and the cell's bed. Water crosses as a broad-crested weir (Henderson 1966, ref:henderson19
+- `tools/validation/flooded_ground/README.md:9`: Banks.** A block's breach may stand on a bank: each face has a crest, and its sill is the higher of the crest and the cell's bed. Water crosses as a broad-crested weir (Henderson 1966, ref:henderson19
 
 ## hess2003
 
@@ -2422,7 +2422,7 @@ Used in:
 
 - `python/fdmr_plugins/measures.py:30`: standard for its forecast systems, CF; Hess et al. 2003, ref:hess2003);
 - `python/fdmr_plugins/measures.py:149`: """The share of pairs whose error is within +-tolerance (ref:hess2003)."""
-- `tools/validation/benchmarks.toml:137`: source = "ref:hess2003, sections 2.7, 3.2 and 5"
+- `tools/validation/benchmarks.toml:137`: source = "ref:hess2003, sections 2.7, 3.2 and 5.1, and Table A.7"
 - `tools/validation_doc.py:49`: ("CF", "central frequency, the share of errors within ±X (NOAA's criterion: at least 90%)", "ref:hess2003"),
 
 ## heublein2017
@@ -2615,7 +2615,7 @@ Used in:
 
 - `regions/sf-bay-delta/land.toml:32`: (ref:jung2000dicu, Figures 8c and 9c). A source given by mass is this much conductance.
 - `regions/sf-bay-delta/land.toml:33`: tds_per_ec = { value = 0.60, unit = "mg/L per uS/cm", source = ["ref:jung2000dicu"] }
-- `tools/validation/land_drains/land_salt_191.md:96`: Each source is sized from its own data, never from the drain samples. Values are in `regions/sf-bay-delta/land.toml`, each with its source. It is conductance x water depth per year (uS/cm m/yr); salt 
+- `tools/validation/land_drains/land_salt_191.md:96`: Each source is sized from its own data, never from the drain samples. Values are in `regions/sf-bay-delta/land.toml`, each with its source. It is conductance x water depth per year (uS/cm m/yr); salt
 
 ## pdok_top10nl
 
@@ -2628,7 +2628,7 @@ Used in:
 - `python/fdmr_adapters/top10nl.py:16`: References: ref:pdok_top10nl (references.toml).
 - `python/fdmr_runner/ground_build.py:52`: "top10nl": (_top10nl, "Kadaster's TOP10NL water (ref:pdok_top10nl)")}
 - `regions/rhine-meuse/blocks/maas.toml:24`: channel = { file = "region.toml", at = "gauges[reach=maas].channel", source = ["ref:pdok_top10nl", "ref:rws_ddapi", "ref:vanmierlo2008jamm"] }
-- `regions/rhine-meuse/blocks/tidal.toml:23`: pools = { file = "tidal.json", source = "ref:pdok_top10nl", note = "the storage beside the channels (#153): each pool's area, the map's water polygons in its bbox, built by fdmr_runner.network_build" 
+- `regions/rhine-meuse/blocks/tidal.toml:23`: pools = { file = "tidal.json", source = "ref:pdok_top10nl", note = "the storage beside the channels (#153): each pool's area, the map's water polygons in its bbox, built by fdmr_runner.network_build"
 - `regions/rhine-meuse/region.toml:189`: polygons (ref:pdok_top10nl) every 250 m, the median within 5 km of each
 - `regions/rhine-meuse/tidal.toml:44`: basins = "top10nl"  # the pools' water: Kadaster's TOP10NL water polygons (ref:pdok_top10nl)
 - `regions/rhine-meuse/tidal.toml:400`: Kadaster's TOP10NL water polygons (ref:pdok_top10nl) with their centre in
@@ -2661,7 +2661,7 @@ Used in:
 
 - `crates/fdmr-math/src/fate.rs:184`: 2009, ref:kadlec2009). 0 where it is not taken up.
 - `python/fdmr_plugins/registry.py:236`: "(ref:kadlec2009); each substance's rate and theta in substances/substances.toml",
-- `regions/sf-bay-delta/assumptions.html:120`: <tr><td>6.4</td><td>Delta</td><td>Uptake by place</td><td>Each pool is a kind of place (<code>places.toml</code>): Liberty Island, Tule Red, Yolo Flyway Farms and Decker Island tidal wetlands; Franks 
+- `regions/sf-bay-delta/assumptions.html:120`: <tr><td>6.4</td><td>Delta</td><td>Uptake by place</td><td>Each pool is a kind of place (<code>places.toml</code>): Liberty Island, Tule Red, Yolo Flyway Farms and Decker Island tidal wetlands; Franks
 - `substances/places.toml:4`: of treatment wetlands (Kadlec and Wallace 2009, ref:kadlec2009). A kind
 - `substances/substances.toml:246`: treatment wetlands (Kadlec and Wallace 2009, ref:kadlec2009), applied here
 - `substances/substances.toml:261`: sources = ["ref:kadlec2009"]
@@ -2774,7 +2774,7 @@ Checked: Crossref record of the DOI, 1 Dec 2026; read from the paper's pages as 
 
 Used in:
 
-- `docs/design/salt-wedge.md:158`: Entrainment's momentum.** Krvavica et al. (2016, eqs. 17-18, p. 9-10, ref:krvavica2016efm) print +w_e u1 B_i in the upper layer's momentum and −w_e u2 B_i in the lower's, so the pair is not conserved 
+- `docs/design/salt-wedge.md:158`: Entrainment's momentum.** Krvavica et al. (2016, eqs. 17-18, p. 9-10, ref:krvavica2016efm) print +w_e u1 B_i in the upper layer's momentum and −w_e u2 B_i in the lower's, so the pair is not conserved
 - `docs/design/salt-wedge.md:170`: What the analytic and laboratory checks can and cannot show.** Krvavica et al. (2016, ref:krvavica2016efm) studied the Rječina's wedge in 22 steady surveys:
 - `docs/design/salt-wedge.md:641`: ref:krvavica2016efm: Krvavica, Travaš and Ožanić, 2016, the Rječina's friction and entrainment, and the laws quoted from it.
 - `tools/validation/salt_wedge/README.md:55`: `rjecina.py` refits and scores the candidate interfacial-friction and entrainment laws (the design's section 4a) against Krvavica, Travaš and Ožanić's 22 steady surveys of the Rječina's wedge (2016, r
@@ -3136,11 +3136,11 @@ Used in:
 - `regions/sf-bay-delta/region.toml:13`: bed_slope = 3.56e-4   # NHDPlus V2 slope, length-weighted over 257 flowlines, 411.5 km down from COMID 2495224 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give
 - `regions/sf-bay-delta/region.toml:73`: bed_slope = 7.70e-4   # NHDPlus V2 slope, length-weighted over 31 flowlines, 36.5 km down from COMID 948021150 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give
 - `regions/sf-bay-delta/region.toml:83`: bed_slope = 2.66e-4   # NHDPlus V2 slope, length-weighted over 98 flowlines, 95.3 km down from COMID 7972411 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give n
-- `regions/sf-bay-delta/region.toml:95`: bed_slope = 1.97e-3   # NHDPlus V2 slope, length-weighted over 112 flowlines, 37.7 km down from COMID 8062589 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give 
+- `regions/sf-bay-delta/region.toml:95`: bed_slope = 1.97e-3   # NHDPlus V2 slope, length-weighted over 112 flowlines, 37.7 km down from COMID 8062589 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give
 - `regions/sf-bay-delta/region.toml:103`: bed_slope = 9.29e-4   # NHDPlus V2 slope, length-weighted over 10 flowlines, 19.3 km down from COMID 948020363 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give
 - `regions/sf-bay-delta/region.toml:111`: bed_slope = 5.04e-4   # NHDPlus V2 slope, length-weighted over 16 flowlines, 61.7 km down from COMID 3953347 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give n
-- `regions/sf-bay-delta/region.toml:119`: bed_slope = 9.95e-4   # NHDPlus V2 slope, length-weighted over 31 flowlines, 56.4 km down from COMID 20192498 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give 
-- `regions/sf-bay-delta/region.toml:128`: bed_slope = 2.28e-3   # NHDPlus V2 slope, length-weighted over 44 flowlines, 69.2 km down from COMID 17067102 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give 
+- `regions/sf-bay-delta/region.toml:119`: bed_slope = 9.95e-4   # NHDPlus V2 slope, length-weighted over 31 flowlines, 56.4 km down from COMID 20192498 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give
+- `regions/sf-bay-delta/region.toml:128`: bed_slope = 2.28e-3   # NHDPlus V2 slope, length-weighted over 44 flowlines, 69.2 km down from COMID 17067102 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give
 - `regions/sf-bay-delta/region.toml:137`: bed_slope = 1.49e-4   # NHDPlus V2 slope, length-weighted over 58 flowlines, 76.8 km down from COMID 2829236 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give n
 - `regions/sf-bay-delta/region.toml:151`: bed_slope = 8.60e-4   # NHDPlus V2 slope, length-weighted over 60 flowlines, 85.4 km down from COMID 2823750 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give n
 - `regions/sf-bay-delta/region.toml:160`: bed_slope = 7.99e-4   # NHDPlus V2 slope, length-weighted over 56 flowlines, 92.4 km down from COMID 348551 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give no
@@ -3605,7 +3605,7 @@ Used in:
 - `regions/sf-bay-delta/flood_stages.toml:95`: nos_major 13.79 ft above the station datum; ref:noaa_coops_mdapi), made by
 - `regions/sf-bay-delta/marsh.toml:45`: Tidal Datum Epoch 1983-2001, ref:noaa_coops_mdapi, read 1 Dec 2026: each
 - `tools/validation/checks.toml:99`: data = "NOAA's tide stations on NAVD88, 6-minute (ref:noaa_coops_mdapi); SSCOFS's nowcast levels at its own stations (ref:noaa_sscofs); the network from open data (ref:ncei_cudem)"
-- `tools/validation/marsh_storage/README.md:23`: The tide's datums are NOAA's at the nearest of nine stations with NAVD88 (CO-OPS, epoch 1983-2001, ref:noaa_coops_mdapi; `marsh.toml` [[station]]). The Bay's publish (`fdmr_runner.bay.storage_units`) 
+- `tools/validation/marsh_storage/README.md:23`: The tide's datums are NOAA's at the nearest of nine stations with NAVD88 (CO-OPS, epoch 1983-2001, ref:noaa_coops_mdapi; `marsh.toml` [[station]]). The Bay's publish (`fdmr_runner.bay.storage_units`)
 
 ## noaa_ofs
 
@@ -3724,7 +3724,7 @@ Used in:
 - `regions/columbia/flood_stages.toml:4`: The Weather Service's stages (NWPS, ref:nwps; read 30 Nov 2026), in feet on
 - `regions/columbia/flood_stages.toml:28`: Read from the Weather Service's NWPS API (ref:nwps) on 2026-12-01; each gauge's `url` is where.
 - `regions/columbia/flood_stages.toml:30`: Columbia River at Longview: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-12-01. The checks against the model: flood_build'
-- `regions/columbia/flood_stages.toml:47`: Willamette River above Falls at Oregon City: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 
+- `regions/columbia/flood_stages.toml:47`: Willamette River above Falls at Oregon City: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read
 - `regions/columbia/flood_stages.toml:65`: Willamette River below Falls at Oregon City: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-12-01. The checks against the mo
 - `regions/columbia/flood_stages.toml:82`: Willamette River at Portland: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-12-01. The checks against the model: flood_buil
 - `regions/columbia/flood_stages.toml:99`: Columbia River at St. Helens: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-12-01. The checks against the model: flood_buil
@@ -3735,26 +3735,26 @@ Used in:
 - `regions/sf-bay-delta/flood_stages.toml:117`: Sacramento River above Bend Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-2
 - `regions/sf-bay-delta/flood_stages.toml:135`: Bear River near Wheatland: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The ch
 - `regions/sf-bay-delta/flood_stages.toml:153`: Sacramento River at Butte City: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. T
-- `regions/sf-bay-delta/flood_stages.toml:171`: Sacramento River at Colusa Weir: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. 
+- `regions/sf-bay-delta/flood_stages.toml:171`: Sacramento River at Colusa Weir: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29.
 - `regions/sf-bay-delta/flood_stages.toml:189`: Sacramento River at Moulton Weir: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29.
 - `regions/sf-bay-delta/flood_stages.toml:207`: Sacramento River at Colusa Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29
-- `regions/sf-bay-delta/flood_stages.toml:222`: Feather River at Boyd's Landing: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. 
+- `regions/sf-bay-delta/flood_stages.toml:222`: Feather River at Boyd's Landing: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29.
 - `regions/sf-bay-delta/flood_stages.toml:240`: Sacramento River at Fremont Weir: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29.
 - `regions/sf-bay-delta/flood_stages.toml:258`: Feather River at Gridley: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The che
 - `regions/sf-bay-delta/flood_stages.toml:276`: Sacramento River at Hamilton City: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29
 - `regions/sf-bay-delta/flood_stages.toml:294`: Yolo Bypass at Lisbon: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks
-- `regions/sf-bay-delta/flood_stages.toml:313`: Cosumnes River at McConnell: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The 
+- `regions/sf-bay-delta/flood_stages.toml:313`: Cosumnes River at McConnell: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The
 - `regions/sf-bay-delta/flood_stages.toml:331`: Tuolumne River at Modesto: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The ch
 - `regions/sf-bay-delta/flood_stages.toml:349`: Cosumnes River at Michigan Bar: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. T
 - `regions/sf-bay-delta/flood_stages.toml:367`: San Joaquin River at Mossdale Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: fl
-- `regions/sf-bay-delta/flood_stages.toml:384`: Yuba River above Marysville: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The 
+- `regions/sf-bay-delta/flood_stages.toml:384`: Yuba River above Marysville: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The
 - `regions/sf-bay-delta/flood_stages.toml:402`: Mormon Slough at Bellota: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The che
 - `regions/sf-bay-delta/flood_stages.toml:420`: Feather River at Nicolaus: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The ch
-- `regions/sf-bay-delta/flood_stages.toml:438`: San Joaquin River at Newman: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The 
+- `regions/sf-bay-delta/flood_stages.toml:438`: San Joaquin River at Newman: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The
 - `regions/sf-bay-delta/flood_stages.toml:456`: Stanislaus River at Orange Blossom Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 20
 - `regions/sf-bay-delta/flood_stages.toml:471`: Sacramento River at Ord Ferry: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. Th
 - `regions/sf-bay-delta/flood_stages.toml:489`: San Joaquin River at Patterson: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. T
-- `regions/sf-bay-delta/flood_stages.toml:507`: Sacramento River at Red Bluff Diversion Dam: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 
+- `regions/sf-bay-delta/flood_stages.toml:507`: Sacramento River at Red Bluff Diversion Dam: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read
 - `regions/sf-bay-delta/flood_stages.toml:525`: Stanislaus River at Ripon: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The ch
 - `regions/sf-bay-delta/flood_stages.toml:542`: Cache Creek at Rumsey Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The
 - `regions/sf-bay-delta/flood_stages.toml:560`: Sacramento River at Rio Vista Bridge: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-11-29. The checks against the model: fl
@@ -3855,7 +3855,7 @@ Checked: Catalogue (28 Nov 2026 edition) read and each cell's zip fetched and re
 
 Used in:
 
-- `docs/specification.md:686`: | Shore types and charts | NOAA's Environmental Sensitivity Index shoreline classes, CDFW's statewide layer (ref:cdfw_ds3115); NOAA's electronic navigational charts (ref:noaa_enc) | Stranding (#114); 
+- `docs/specification.md:686`: | Shore types and charts | NOAA's Environmental Sensitivity Index shoreline classes, CDFW's statewide layer (ref:cdfw_ds3115); NOAA's electronic navigational charts (ref:noaa_enc) | Stranding (#114);
 - `regions/sf-bay-delta/charts.toml:6`: NOAA's electronic navigational charts (S-57), public domain, ref:noaa_enc.
 - `tools/enc.py:23`: domain (references.toml, ref:noaa_enc); not for navigation. Needs pyogrio
 
@@ -4110,7 +4110,7 @@ Checked: DataCite record of the DOI and NASA CMR collection OPERA_L3_DSWX-S1_V1,
 
 Used in:
 
-- `python/fdmr_adapters/opera.py:15`: References: ref:opera_dswx_s1 (references.toml).
+- `python/fdmr_adapters/opera.py:19`: References: ref:opera_dswx_s1 (references.toml).
 - `python/fdmr_runner/water_extent.py:95`: px_km2 = dx * dx / 1e6  # one pixel, km2, at the tiles' own size (30 m for OPERA DSWx-S1, ref:opera_dswx_s1)
 - `regions/sf-bay-delta/tidal_pools.toml:21`: (ref:opera_dswx_s1, tools/validation/flooded_ground/README.md). DWR's grid
 - `tools/validation/flooded_ground/check.py:16`: (ref:opera_dswx_s1; fetch_water.py, run where the Earthdata token is), each
@@ -4183,7 +4183,7 @@ Used in:
 
 - `python/fdmr_plugins/registry.py:156`: "(ref:patankar1980); QUAL's dispersion law and DWR's channel "
 - `python/fdmr_plugins/transport/__init__.py:52`: concentration, taken implicitly (Patankar 1980, ref:patankar1980): the
-- `tools/validation/flooded_ground/README.md:321`: Salt** (`fdmr_plugins.transport`, `Basin`). Each cell is a place salt goes through, well mixed. Between cells, upwind and implicit (Patankar 1980, ref:patankar1980): one sparse system per substep, so 
+- `tools/validation/flooded_ground/README.md:323`: Salt** (`fdmr_plugins.transport`, `Basin`). Each cell is a place salt goes through, well mixed. Between cells, upwind and implicit (Patankar 1980, ref:patankar1980): one sparse system per substep, so
 
 ## patton2020
 
@@ -4282,7 +4282,7 @@ Checked: Crossref record of the DOI; the abstract read through OpenAlex, 1 Dec 2
 Used in:
 
 - `crates/fdmr-math/src/layered/tests.rs:316`: ref:ralston2017mixing): with entrainment and exchange off, a tide
-- `docs/design/salt-wedge.md:224`: Numerical mixing.** In a 3D model of the Connecticut River's wedge, numerical mixing was half to two thirds of the total (Ralston et al. 2017, ref:ralston2017mixing, abstract). The block carries salt 
+- `docs/design/salt-wedge.md:224`: Numerical mixing.** In a 3D model of the Connecticut River's wedge, numerical mixing was half to two thirds of the total (Ralston et al. 2017, ref:ralston2017mixing, abstract). The block carries salt
 - `docs/design/salt-wedge.md:644`: ref:yang2019wedge, ref:holleman2016, ref:ralston2017mixing: the shear layer above the interface, marginal stability, and numerical mixing.
 
 ## rath2025salt
@@ -4299,7 +4299,7 @@ Used in:
 - `python/fdmr_plugins/registry.py:169`: "Rath, Hutton and Roy 2025, section 3.3 (ref:rath2025salt), in one pass and node by node",
 - `python/fdmr_plugins/registry.py:180`: "(ref:rath2025salt), here in the step; the land's own salt as land.toml sources it",
 - `python/fdmr_plugins/transport/land.py:14`: (2025, section 3.3, ref:rath2025salt) scale each drain's given salinity so
-- `python/fdmr_plugins/transport/land.py:57`: WINDOW_S = 182.5 * 86_400  # six months, Rath et al.'s window (ref:rath2025salt, section 3.3)
+- `python/fdmr_plugins/transport/land.py:58`: WINDOW_S = 182.5 * 86_400  # six months, Rath et al.'s window (ref:rath2025salt, section 3.3)
 - `tools/validation/experiments/results.md:257`: What was tried.** Rath, Hutton and Roy's method (2025, section 3.3, ref:rath2025salt), in `fdmr_plugins.dsm2.drains`:
 
 ## smap_l4
@@ -4612,7 +4612,7 @@ Used in:
 
 - `python/fdmr_plugins/registry.py:159`: "Schlichting et al. 2023 (ref:schlichting2023)",
 - `python/fdmr_plugins/transport/__init__.py:68`: as Schlichting et al. 2023, ref:schlichting2023). It closes to rounding. A
-- `python/fdmr_plugins/transport/__init__.py:276`: Schlichting et al. 2023 do it online, ref:schlichting2023). The scheme's own mixing in a cell
+- `python/fdmr_plugins/transport/__init__.py:298`: Schlichting et al. 2023 do it online, ref:schlichting2023). The scheme's own mixing in a cell
 - `tools/validation/transport/README.md:331`: ref:burchard2008; online, as Schlichting et al. 2023 found more reliable than offline residuals, ref:schlichting2023):
 
 ## schmalz2014
@@ -4790,7 +4790,7 @@ Used in:
 - `regions/sf-bay-delta/experiments.toml:245`: what = "In the 2015 drought DWR first closed West False River with a rock barrier, in May 2015, and took it out that autumn, to keep salt water from being drawn up the San Joaquin side into Franks Tra
 - `regions/sf-bay-delta/experiments.toml:250`: effect_from = "2015-05-28"  # closed (ref:swrcb2016edb); DWR's input has it in from 14 May
 - `regions/sf-bay-delta/experiments.toml:251`: effect_to = "2015-10-01"  # the breach (ref:swrcb2016edb), not DWR's 1 November (#46)
-- `tools/validation/experiments/results.md:58`: What was done.** In the 2015 drought DWR first closed West False River with a rock barrier, and took it out that autumn. DWR's input set has it in from 14 May to 1 November 2015. In fact it closed on 
+- `tools/validation/experiments/results.md:58`: What was done.** In the 2015 drought DWR first closed West False River with a rock barrier, and took it out that autumn. DWR's input set has it in from 14 May to 1 November 2015. In fact it closed on
 
 ## stevens1987
 
@@ -4931,7 +4931,7 @@ Checked: Crossref record of the DOI, 29 Nov 2026
 Used in:
 
 - `crates/fdmr-compute/src/backtrace.rs:9`: are (Anderson 1982, ref:anderson1982; Thomson 1987, ref:thomson1987;
-- `crates/fdmr-compute/src/mesh/mod.rs:1281`: ref:thomson1987; backward-time dispersion models, Flesch, Wilson and
+- `crates/fdmr-compute/src/mesh/mod.rs:1283`: ref:thomson1987; backward-time dispersion models, Flesch, Wilson and
 - `python/fdmr_plugins/registry.py:286`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
 - `python/fdmr_plugins/registry.py:373`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
 
@@ -5059,7 +5059,7 @@ Used in:
 - `regions/sf-bay-delta/dsm2.toml:625`: or the NHD waterbody holding a point (ref:nhd). The tool prints each one's
 - `tools/validation/breach_sites/README.md:10`: The network's water:** USGS NHD High Resolution's open water (ref:nhd), the pieces within 50 m of DWR's channel lines (ref:dwr2026dsm2grid; `fdmr_plugins.flooded.network_water`), as the flooded ground
 - `tools/validation/breach_sites/hypsometry.py:5`: 3.3 m), the network's water from USGS NHD High Resolution (ref:nhd), the
-- `tools/validation/flooded_ground/README.md:22`: The network's water (#164):** the open water USGS NHD High Resolution draws as outlines (ref:nhd; rivers, canals, bays, lakes, reservoirs; not its inundation areas or marshes), the pieces of it lying 
+- `tools/validation/flooded_ground/README.md:24`: The network's water (#164):** the open water USGS NHD High Resolution draws as outlines (ref:nhd; rivers, canals, bays, lakes, reservoirs; not its inundation areas or marshes), the pieces of it lying
 
 ## nldi
 
@@ -5148,7 +5148,7 @@ Used in:
 - `regions/sf-bay-delta/tidal_pools.toml:26`: (ref:usgs3dep_image, lidar flown January 2018, when the tract was dry
 - `tools/validation/breach_sites/README.md:9`: The ground:** USGS 3DEP's bare earth (ref:usgs3dep_image), on cells of about 3.3 m (`fdmr_runner.ground_build.ground_grid`). Metres on NAVD88.
 - `tools/validation/breach_sites/hypsometry.py:4`: (ref:usgs3dep_image, fdmr_runner.ground_build.ground_grid, cells of about
-- `tools/validation/flooded_ground/README.md:21`: The ground:** USGS 3DEP's bare earth (ref:usgs3dep_image) on cells of about 3.3 m (`ground_build.CELL_DEG`). A levee's crest is a few metres wide: on 11 m cells four of New Hope Tract's crests read 0.
+- `tools/validation/flooded_ground/README.md:23`: The ground:** USGS 3DEP's bare earth (ref:usgs3dep_image) on cells of about 3.3 m (`ground_build.CELL_DEG`). A levee's crest is a few metres wide: on 11 m cells four of New Hope Tract's crests read 0.
 - `tools/validation/marsh_storage/README.md:18`: 2. USGS 3DEP's bare earth (ref:usgs3dep_image) over it and 600 m about it, on 3.3 m cells, and the Bay mesh's triangles over it, each cell its nearest node's;
 
 ## usgs_nwis
@@ -5202,7 +5202,7 @@ Used in:
 - `tools/validation/checks.toml:199`: data = "USGS field measurements (ref:usgs_waterdata)"
 - `tools/validation/flooded_ground/network.py:99`: + datetime.now(timezone.utc).strftime("%d %b %Y") + " from the USGS water data API (ref:usgs_waterdata).",
 - `tools/validation/long_reruns/observed.py:2`: over every chunk's days, from USGS (ref:usgs_waterdata) and CDEC (ref:cdec),
-- `tools/validation/maryland_dye/README.md:36`: NWIS** (ref:usgs_waterdata) daily discharge agrees with the printed discharges at the gauges, for example the Monocacy at Jug Bridge (01643000): 724 cfs against 728 cfs on 7 Jun 1968, and 110 against 
+- `tools/validation/maryland_dye/README.md:36`: NWIS** (ref:usgs_waterdata) daily discharge agrees with the printed discharges at the gauges, for example the Monocacy at Jug Bridge (01643000): 724 cfs against 728 cfs on 7 Jun 1968, and 110 against
 - `tools/validation/storm_inflow/README.md:19`: 1. **Length and travel time.** L from the reach's geometry. Travel time T = L / (1.5 v): the model's own wave speed (`WAVE_TO_WATER`), with v the water's speed at the stretch's median storm flow, from
 - `tools/validation/storm_inflow/rank.py:15`: (ref:usgs_waterdata), CDEC's daily, hourly or event values (ref:cdec);
 - `tools/validation/virtual_gauges/forecast.py:15`: the measured storm water: the gauge's 15-minute flow (ref:usgs_waterdata)
@@ -5318,8 +5318,8 @@ Checked: Read 29 Nov 2026: flood plains, pasture with high grass 0.030 / 0.035 /
 
 Used in:
 
-- `regions/sf-bay-delta/ground.toml:55`: manning_source = "Chow 1959 (ref:chow1959), flood plains: pasture with high grass, or mature row crops, normal value (range 0.025 to 0.050), as the HEC-RAS manual reproduces it (ref:usace2025hecras). 
-- `tools/validation/flooded_ground/README.md:26`: Manning's n:** 0.035, Chow's normal value for floodplain pasture with high grass and for mature row crops (range 0.025 to 0.050; ref:chow1959, as the HEC-RAS manual reproduces it, ref:usace2025hecras)
+- `regions/sf-bay-delta/ground.toml:55`: manning_source = "Chow 1959 (ref:chow1959), flood plains: pasture with high grass, or mature row crops, normal value (range 0.025 to 0.050), as the HEC-RAS manual reproduces it (ref:usace2025hecras).
+- `tools/validation/flooded_ground/README.md:28`: Manning's n:** 0.035, Chow's normal value for floodplain pasture with high grass and for mature row crops (range 0.025 to 0.050; ref:chow1959, as the HEC-RAS manual reproduces it, ref:usace2025hecras)
 
 ## cfr33part154
 
@@ -5380,7 +5380,7 @@ Checked: Chapter 4 read, 1 Dec 2026
 Used in:
 
 - `substances/substances.toml:144`: of EPA's 10^6 to 10^9 for untreated wastewater (ref:epa2004cso, Table
-- `substances/substances.toml:222`: per_100ml = { value = 1.0e6, source = "ref:harwood2005", note = "measured in untreated wastewater at six plants in Arizona, California and Florida; the low end of EPA's 10^6 to 10^9 (ref:epa2004cso)" 
+- `substances/substances.toml:222`: per_100ml = { value = 1.0e6, source = "ref:harwood2005", note = "measured in untreated wastewater at six plants in Arizona, California and Florida; the low end of EPA's 10^6 to 10^9 (ref:epa2004cso)"
 
 ## epa2016cd
 

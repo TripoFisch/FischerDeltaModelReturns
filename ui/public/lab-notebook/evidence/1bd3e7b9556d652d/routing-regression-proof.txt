@@ -1,0 +1,169 @@
+2026-12-05T03:33:08+00:00 bay-model systemd[1]: Starting fdmr-delta-routing-tests-b.service - [systemd-run] /home/fdmr/.cargo/bin/cargo test -p fdmr-compute network...
+2026-12-05T03:33:08+00:00 bay-model cargo[140777]:    Compiling fdmr-format v1.2.0 (/srv/fdmr-compute/research/whole-system-hour-20261204f/delta-routing-test/crates/fdmr-format)
+2026-12-05T03:33:08+00:00 bay-model cargo[140777]:    Compiling fdmr-math v1.2.0 (/srv/fdmr-compute/research/whole-system-hour-20261204f/delta-routing-test/crates/fdmr-math)
+2026-12-05T03:33:09+00:00 bay-model cargo[140777]:    Compiling fdmr-compute v1.2.0 (/srv/fdmr-compute/research/whole-system-hour-20261204f/delta-routing-test/crates/fdmr-compute)
+2026-12-05T03:33:11+00:00 bay-model cargo[140777]:     Finished `test` profile [unoptimized + debuginfo] target(s) in 3.00s
+2026-12-05T03:33:11+00:00 bay-model cargo[140777]:      Running unittests src/lib.rs (/srv/fdmr-compute/research/whole-system-hour-20261204f/delta-routing-target/debug/build/fdmr-compute/11d76b05371bce50/out/fdmr_compute-11d76b05371bce50)
+2026-12-05T03:33:11+00:00 bay-model cargo[141167]: running 40 tests
+2026-12-05T03:33:11+00:00 bay-model cargo[141167]: test network::backward::tests::forward_then_back_finds_the_release ... ok
+2026-12-05T03:33:11+00:00 bay-model cargo[141167]: test network::backward::tests::water_traced_back_through_a_confluence_splits_by_the_rivers_flows ... ok
+2026-12-05T03:33:11+00:00 bay-model cargo[141167]: test network::banks::tests::a_rougher_bank_mixes_faster_by_its_share_of_the_wetted_perimeter ... ok
+2026-12-05T03:33:11+00:00 bay-model cargo[141167]: test network::banks::tests::floating_parcels_strand_at_the_meeting_rate ... ok
+2026-12-05T03:33:11+00:00 bay-model cargo[141167]: test network::banks::tests::rates_follow_the_channels_temperature ... ok
+2026-12-05T03:33:12+00:00 bay-model cargo[141167]: test network::banks::tests::refloating_balances_stranding ... ok
+2026-12-05T03:33:12+00:00 bay-model cargo[141167]: test network::banks::tests::what_does_not_float_or_has_no_typed_bank_never_strands ... ok
+2026-12-05T03:33:12+00:00 bay-model cargo[141167]: test network::places::tests::a_boom_holds_until_the_current_beats_it ... ok
+2026-12-05T03:33:12+00:00 bay-model cargo[141167]: test network::places::tests::a_place_takes_up_at_its_areal_rate_over_the_depth ... ok
+2026-12-05T03:33:12+00:00 bay-model cargo[141167]: test network::places::tests::bound_parcels_settle_in_a_pool_and_are_buried ... ok
+2026-12-05T03:33:12+00:00 bay-model cargo[141167]: test network::places::tests::element_concentration_is_mass_over_volume ... ok
+2026-12-05T03:33:12+00:00 bay-model cargo[141167]: test network::places::tests::skimmers_take_what_floats ... ok
+2026-12-05T03:33:12+00:00 bay-model cargo[141167]: test network::routing::tests::advective_cut_handoffs_work_from_inside_and_at_the_cut ... ok
+2026-12-05T03:33:12+00:00 bay-model cargo[141167]: test network::routing::tests::dispersion_reflections_never_bypass_an_internal_cut ... ok
+2026-12-05T03:33:12+00:00 bay-model cargo[141167]: test network::routing::tests::mixed_drift_and_dispersion_preserve_advective_handoffs ... ok
+2026-12-05T03:33:12+00:00 bay-model cargo[141167]: test network::routing::tests::reflection_handles_multiple_widths_without_sticking_at_the_cut ... ok
+2026-12-05T03:33:12+00:00 bay-model cargo[141167]: test network::tests::a_bound_handoff_keeps_its_phase_at_a_cut ... ok
+2026-12-05T03:33:12+00:00 bay-model cargo[141167]: test network::tests::a_bound_release_splits_by_the_partition_coefficient ... ok
+2026-12-05T03:33:12+00:00 bay-model cargo[141167]: test network::tests::a_cut_passes_things_on_where_the_other_reach_begins ... ok
+2026-12-05T03:33:12+00:00 bay-model cargo[141167]: test network::tests::a_flow_particle_from_another_reach_replaces_the_oldest ... ok
+2026-12-05T03:33:12+00:00 bay-model cargo[141167]: test network::tests::a_junction_shares_parcels_in_proportion_to_flow ... ok
+2026-12-05T03:33:12+00:00 bay-model cargo[141167]: test network::tests::a_parcel_handed_back_enters_the_networks_own_channel ... ok
+2026-12-05T03:33:12+00:00 bay-model cargo[141167]: test network::tests::a_pool_holds_water_and_lets_it_out_at_the_flow_rate ... ok
+2026-12-05T03:33:12+00:00 bay-model cargo[141167]: test network::tests::an_export_with_an_outlet_passes_things_on_instead_of_removing_them ... ok
+2026-12-05T03:33:12+00:00 bay-model cargo[141167]: test network::tests::bed_material_cannot_cross_a_join_when_scour_inputs_are_missing ... ok
+2026-12-05T03:33:12+00:00 bay-model cargo[141167]: test network::tests::bound_parcels_settle_at_ws_over_depth ... ok
+2026-12-05T03:33:12+00:00 bay-model cargo[141167]: test network::tests::channels_another_reach_tracks_take_their_share_as_handed_on ... ok
+2026-12-05T03:33:12+00:00 bay-model cargo[141167]: test network::tests::exports_and_the_sea_take_parcels_and_the_mass_balance_holds ... ok
+2026-12-05T03:33:12+00:00 bay-model cargo[141167]: test network::tests::flow_particles_keep_their_number ... ok
+2026-12-05T03:33:12+00:00 bay-model cargo[141167]: test network::tests::flow_particles_live_a_while_then_start_again ... ok
+2026-12-05T03:33:12+00:00 bay-model cargo[141167]: test network::tests::flow_particles_live_in_pools_by_their_surface_and_take_the_pools_value ... ok
+2026-12-05T03:33:12+00:00 bay-model cargo[141167]: test network::tests::pool_particles_drift_over_its_water_and_never_onto_land ... ok
+2026-12-05T03:33:12+00:00 bay-model cargo[141167]: test network::tests::settling_and_scouring_at_equal_rates_leave_half_on_the_bed ... ok
+2026-12-05T03:33:12+00:00 bay-model cargo[141167]: test network::tests::the_seeding_floor_spreads_particles_but_settling_keeps_the_true_width ... ok
+2026-12-05T03:33:12+00:00 bay-model cargo[141167]: test network::tests::unsupported_bound_handoffs_do_not_mutate_the_receiver ... ok
+2026-12-05T03:33:12+00:00 bay-model cargo[141167]: test network::tests::velocity_is_flow_over_area_and_days_join_across_midnight ... ok
+2026-12-05T03:33:12+00:00 bay-model cargo[141167]: test network::tests::water_that_leaves_an_area_on_the_ebb_and_comes_back_on_the_flood_returns_to_it ... ok
+2026-12-05T03:33:12+00:00 bay-model cargo[141167]: test network::tests::with_widths_flow_particles_start_evenly_over_the_surface ... ok
+2026-12-05T03:33:12+00:00 bay-model cargo[141167]: test network::tests::without_pool_areas_no_flow_particle_starts_in_a_pool ... ok
+2026-12-05T03:33:12+00:00 bay-model cargo[141167]: test region::tests::repeated_network_handoffs_preserve_bound_and_dissolved_mass ... ok
+2026-12-05T03:33:12+00:00 bay-model cargo[141167]: test result: ok. 40 passed; 0 failed; 0 ignored; 0 measured; 47 filtered out; finished in 1.46s
+2026-12-05T03:33:12+00:00 bay-model systemd[1]: fdmr-delta-routing-tests-b.service: Deactivated successfully.
+2026-12-05T03:33:12+00:00 bay-model systemd[1]: Finished fdmr-delta-routing-tests-b.service - [systemd-run] /home/fdmr/.cargo/bin/cargo test -p fdmr-compute network.
+2026-12-05T03:33:12+00:00 bay-model systemd[1]: fdmr-delta-routing-tests-b.service: Consumed 4.451s CPU time, 277.6M memory peak.
+2026-12-05T03:33:43+00:00 bay-model systemd[1]: Starting fdmr-delta-routing-final.service - [systemd-run] /home/fdmr/.cargo/bin/cargo test -p fdmr-compute...
+2026-12-05T03:33:43+00:00 bay-model cargo[141318]:    Compiling fdmr-compute v1.2.0 (/srv/fdmr-compute/research/whole-system-hour-20261204f/delta-routing-test/crates/fdmr-compute)
+2026-12-05T03:33:45+00:00 bay-model cargo[141318]:     Finished `test` profile [unoptimized + debuginfo] target(s) in 2.41s
+2026-12-05T03:33:45+00:00 bay-model cargo[141318]:      Running unittests src/lib.rs (/srv/fdmr-compute/research/whole-system-hour-20261204f/delta-routing-target/debug/build/fdmr-compute/11d76b05371bce50/out/fdmr_compute-11d76b05371bce50)
+2026-12-05T03:33:45+00:00 bay-model cargo[141966]: running 87 tests
+2026-12-05T03:33:45+00:00 bay-model cargo[141966]: test mesh::tests::a_wall_reflects_and_the_sea_takes_parcels_out ... ok
+2026-12-05T03:33:50+00:00 bay-model cargo[141966]: test mesh::tests::an_even_start_stays_even_where_the_diffusivity_varies ... ok
+2026-12-05T03:33:50+00:00 bay-model cargo[141966]: test mesh::tests::backward_runs_retrace_the_flow_and_say_where_the_water_came_from ... ok
+2026-12-05T03:33:50+00:00 bay-model cargo[141966]: test mesh::tests::each_layer_of_a_layered_file_is_shown_as_its_own_field ... ok
+2026-12-05T03:33:50+00:00 bay-model cargo[141966]: test mesh::tests::each_parcel_moves_in_its_view_and_on_the_depth_mean_past_the_views ... ok
+2026-12-05T03:33:50+00:00 bay-model cargo[141966]: test mesh::tests::flow_particles_live_a_while_then_start_again_on_the_water ... ok
+2026-12-05T03:33:50+00:00 bay-model cargo[141966]: test mesh::tests::handoff_edges_pass_parcels_on_with_where_they_crossed ... ok
+2026-12-05T03:33:50+00:00 bay-model cargo[141966]: test mesh::tests::layers_give_each_particle_the_field_where_it_is ... ok
+2026-12-05T03:33:50+00:00 bay-model cargo[141966]: test mesh::tests::letting_go_of_parcels_that_left_keeps_where_they_stranded ... ok
+2026-12-05T03:33:50+00:00 bay-model cargo[141966]: test mesh::tests::locates_points ... ok
+2026-12-05T03:33:50+00:00 bay-model cargo[141966]: test mesh::tests::mass_is_conserved_under_spreading ... ok
+2026-12-05T03:33:50+00:00 bay-model cargo[141966]: test mesh::tests::net_flow_moves_particles_on_the_tidal_mean_and_parcels_on_the_tide ... ok
+2026-12-05T03:33:50+00:00 bay-model cargo[141966]: test mesh::tests::nothing_moves_past_the_end_of_the_fields ... ok
+2026-12-05T03:33:53+00:00 bay-model cargo[141966]: test mesh::tests::parcels_go_into_a_marsh_beside_the_mesh_on_the_flood_and_come_back_on_the_ebb ... ok
+2026-12-05T03:33:58+00:00 bay-model cargo[141966]: test mesh::tests::spreading_matches_diffusion_and_stays_even_over_a_sloping_bed ... ok
+2026-12-05T03:33:58+00:00 bay-model cargo[141966]: test mesh::tests::uniform_flow_carries_a_parcel_exactly ... ok
+2026-12-05T03:33:58+00:00 bay-model cargo[141966]: test mesh::tests::what_comes_inside_the_mouth_is_counted_and_where_it_strands_first_is_kept ... ok
+2026-12-05T03:33:58+00:00 bay-model cargo[141966]: test mesh::tests::what_floats_keeps_its_own_windage_when_handed_on ... ok
+2026-12-05T03:33:58+00:00 bay-model cargo[141966]: test mesh::tests::what_floats_moves_with_the_wind_and_the_waves_and_strands_on_a_typed_shore ... ok
+2026-12-05T03:33:59+00:00 bay-model cargo[141966]: test network::backward::tests::forward_then_back_finds_the_release ... ok
+2026-12-05T03:33:59+00:00 bay-model cargo[141966]: test network::backward::tests::water_traced_back_through_a_confluence_splits_by_the_rivers_flows ... ok
+2026-12-05T03:33:59+00:00 bay-model cargo[141966]: test network::banks::tests::a_rougher_bank_mixes_faster_by_its_share_of_the_wetted_perimeter ... ok
+2026-12-05T03:33:59+00:00 bay-model cargo[141966]: test network::banks::tests::floating_parcels_strand_at_the_meeting_rate ... ok
+2026-12-05T03:33:59+00:00 bay-model cargo[141966]: test network::banks::tests::rates_follow_the_channels_temperature ... ok
+2026-12-05T03:33:59+00:00 bay-model cargo[141966]: test network::banks::tests::refloating_balances_stranding ... ok
+2026-12-05T03:33:59+00:00 bay-model cargo[141966]: test network::banks::tests::what_does_not_float_or_has_no_typed_bank_never_strands ... ok
+2026-12-05T03:33:59+00:00 bay-model cargo[141966]: test network::places::tests::a_boom_holds_until_the_current_beats_it ... ok
+2026-12-05T03:33:59+00:00 bay-model cargo[141966]: test network::places::tests::a_place_takes_up_at_its_areal_rate_over_the_depth ... ok
+2026-12-05T03:33:59+00:00 bay-model cargo[141966]: test network::places::tests::bound_parcels_settle_in_a_pool_and_are_buried ... ok
+2026-12-05T03:33:59+00:00 bay-model cargo[141966]: test network::places::tests::element_concentration_is_mass_over_volume ... ok
+2026-12-05T03:33:59+00:00 bay-model cargo[141966]: test network::places::tests::skimmers_take_what_floats ... ok
+2026-12-05T03:33:59+00:00 bay-model cargo[141966]: test network::routing::tests::advective_cut_handoffs_work_from_inside_and_at_the_cut ... ok
+2026-12-05T03:33:59+00:00 bay-model cargo[141966]: test network::routing::tests::dispersion_reflections_never_bypass_an_internal_cut ... ok
+2026-12-05T03:33:59+00:00 bay-model cargo[141966]: test network::routing::tests::mixed_drift_and_dispersion_preserve_advective_handoffs ... ok
+2026-12-05T03:33:59+00:00 bay-model cargo[141966]: test network::routing::tests::reflection_handles_multiple_widths_without_sticking_at_the_cut ... ok
+2026-12-05T03:33:59+00:00 bay-model cargo[141966]: test network::tests::a_bound_handoff_keeps_its_phase_at_a_cut ... ok
+2026-12-05T03:33:59+00:00 bay-model cargo[141966]: test network::tests::a_bound_release_splits_by_the_partition_coefficient ... ok
+2026-12-05T03:33:59+00:00 bay-model cargo[141966]: test network::tests::a_cut_passes_things_on_where_the_other_reach_begins ... ok
+2026-12-05T03:33:59+00:00 bay-model cargo[141966]: test network::tests::a_flow_particle_from_another_reach_replaces_the_oldest ... ok
+2026-12-05T03:33:59+00:00 bay-model cargo[141966]: test network::tests::a_junction_shares_parcels_in_proportion_to_flow ... ok
+2026-12-05T03:33:59+00:00 bay-model cargo[141966]: test network::tests::a_parcel_handed_back_enters_the_networks_own_channel ... ok
+2026-12-05T03:33:59+00:00 bay-model cargo[141966]: test network::tests::a_pool_holds_water_and_lets_it_out_at_the_flow_rate ... ok
+2026-12-05T03:33:59+00:00 bay-model cargo[141966]: test network::tests::an_export_with_an_outlet_passes_things_on_instead_of_removing_them ... ok
+2026-12-05T03:33:59+00:00 bay-model cargo[141966]: test network::tests::bed_material_cannot_cross_a_join_when_scour_inputs_are_missing ... ok
+2026-12-05T03:33:59+00:00 bay-model cargo[141966]: test network::tests::bound_parcels_settle_at_ws_over_depth ... ok
+2026-12-05T03:33:59+00:00 bay-model cargo[141966]: test network::tests::channels_another_reach_tracks_take_their_share_as_handed_on ... ok
+2026-12-05T03:33:59+00:00 bay-model cargo[141966]: test network::tests::exports_and_the_sea_take_parcels_and_the_mass_balance_holds ... ok
+2026-12-05T03:33:59+00:00 bay-model cargo[141966]: test network::tests::flow_particles_keep_their_number ... ok
+2026-12-05T03:33:59+00:00 bay-model cargo[141966]: test network::tests::flow_particles_live_a_while_then_start_again ... ok
+2026-12-05T03:33:59+00:00 bay-model cargo[141966]: test network::tests::flow_particles_live_in_pools_by_their_surface_and_take_the_pools_value ... ok
+2026-12-05T03:34:00+00:00 bay-model cargo[141966]: test network::tests::pool_particles_drift_over_its_water_and_never_onto_land ... ok
+2026-12-05T03:34:00+00:00 bay-model cargo[141966]: test network::tests::settling_and_scouring_at_equal_rates_leave_half_on_the_bed ... ok
+2026-12-05T03:34:00+00:00 bay-model cargo[141966]: test network::tests::the_seeding_floor_spreads_particles_but_settling_keeps_the_true_width ... ok
+2026-12-05T03:34:00+00:00 bay-model cargo[141966]: test network::tests::unsupported_bound_handoffs_do_not_mutate_the_receiver ... ok
+2026-12-05T03:34:00+00:00 bay-model cargo[141966]: test network::tests::velocity_is_flow_over_area_and_days_join_across_midnight ... ok
+2026-12-05T03:34:00+00:00 bay-model cargo[141966]: test network::tests::water_that_leaves_an_area_on_the_ebb_and_comes_back_on_the_flood_returns_to_it ... ok
+2026-12-05T03:34:00+00:00 bay-model cargo[141966]: test network::tests::with_widths_flow_particles_start_evenly_over_the_surface ... ok
+2026-12-05T03:34:00+00:00 bay-model cargo[141966]: test network::tests::without_pool_areas_no_flow_particle_starts_in_a_pool ... ok
+2026-12-05T03:34:00+00:00 bay-model cargo[141966]: test region::tests::a_cloud_traced_back_from_a_station_finds_its_release_point_and_time ... ok
+2026-12-05T03:34:00+00:00 bay-model cargo[141966]: test region::tests::a_join_with_nowhere_to_go_keeps_its_mass_as_lost_and_counts_it_once ... ok
+2026-12-05T03:34:00+00:00 bay-model cargo[141966]: test region::tests::a_parcel_crosses_from_one_mesh_to_the_other_and_back ... ok
+2026-12-05T03:34:00+00:00 bay-model cargo[141966]: test region::tests::a_parcel_that_leaves_for_the_coast_and_comes_back_is_counted_in_once ... ok
+2026-12-05T03:34:00+00:00 bay-model cargo[141966]: test region::tests::a_river_divides_by_its_measured_share ... ok
+2026-12-05T03:34:00+00:00 bay-model cargo[141966]: test region::tests::mass_is_conserved_from_the_river_through_the_delta_to_the_bay_and_the_canal ... ok
+2026-12-05T03:34:00+00:00 bay-model cargo[141966]: test region::tests::missing_receiver_sediment_inputs_are_censored_without_relabelling ... ok
+2026-12-05T03:34:00+00:00 bay-model cargo[141966]: test region::tests::one_river_hands_on_part_way_along_another ... ok
+2026-12-05T03:34:01+00:00 bay-model cargo[141966]: test region::tests::parcels_crossing_a_join_to_and_fro_do_not_pile_up_records ... ok
+2026-12-05T03:34:01+00:00 bay-model cargo[141966]: test region::tests::repeated_network_handoffs_preserve_bound_and_dissolved_mass ... ok
+2026-12-05T03:34:01+00:00 bay-model cargo[141966]: test region::tests::unsupported_bound_material_is_censored_once_at_the_mesh_join ... ok
+2026-12-05T03:34:01+00:00 bay-model cargo[141966]: test region::tests::water_in_the_bay_is_traced_back_through_the_delta_to_its_river ... ok
+2026-12-05T03:34:01+00:00 bay-model cargo[141966]: test region::tests::what_the_bay_hands_back_enters_the_delta_at_the_nearest_crossing ... ok
+2026-12-05T03:34:01+00:00 bay-model cargo[141966]: test river::tests::a_parcel_handed_in_moves_exactly_as_a_one_parcel_release_did ... ok
+2026-12-05T03:35:02+00:00 bay-model cargo[141966]: test river::tests::a_well_mixed_tracer_stays_mixed_where_k_and_the_section_step ... ok
+2026-12-05T03:35:02+00:00 bay-model cargo[141966]: test river::tests::across_a_missing_day_the_last_value_is_held_as_on_every_reach ... ok
+2026-12-05T03:35:02+00:00 bay-model cargo[141966]: test river::tests::concentration_is_mass_over_volume ... ok
+2026-12-05T03:35:02+00:00 bay-model cargo[141966]: test river::tests::continuous_release_emits_over_its_duration ... ok
+2026-12-05T03:36:12+00:00 bay-model cargo[141966]: test river::tests::dead_zone_storage_delays_a_cloud_by_beta ... ok
+2026-12-05T03:36:12+00:00 bay-model cargo[141966]: test river::tests::flow_particles_keep_a_steady_count_and_move_downstream ... ok
+2026-12-05T03:36:12+00:00 bay-model cargo[141966]: test river::tests::mass_balances_with_decay_and_outflow ... ok
+2026-12-05T03:36:12+00:00 bay-model cargo[141966]: test river::tests::now_mode_moves_particles_without_moving_time ... ok
+2026-12-05T03:36:22+00:00 bay-model cargo[141966]: test river::tests::plume_moves_at_u_and_spreads_as_2kt ... ok
+2026-12-05T03:36:54+00:00 bay-model cargo[141966]: test river::tests::shear_and_lateral_mixing_spread_a_release_at_taylors_k ... ok
+2026-12-05T03:36:54+00:00 bay-model cargo[141966]: test river::tests::velocity_is_linear_in_time_across_midnight ... ok
+2026-12-05T03:36:54+00:00 bay-model cargo[141966]: test river::tests::wrong_reach_is_refused ... ok
+2026-12-05T03:36:54+00:00 bay-model cargo[141966]: test series::tests::forgetting_lets_go_of_the_days_ended_and_keeps_the_rest ... ok
+2026-12-05T03:36:54+00:00 bay-model cargo[141966]: test series::tests::level_less_mean_is_each_elements_own_over_the_days_held ... ok
+2026-12-05T03:36:54+00:00 bay-model cargo[141966]: test series::tests::tidal_mean_filters_across_the_days_as_one_series ... ok
+2026-12-05T03:36:54+00:00 bay-model cargo[141966]: test result: ok. 87 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 189.03s
+2026-12-05T03:36:54+00:00 bay-model cargo[141318]:    Doc-tests fdmr_compute
+2026-12-05T03:36:54+00:00 bay-model cargo[142349]: running 0 tests
+2026-12-05T03:36:54+00:00 bay-model cargo[142349]: test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-05T03:36:54+00:00 bay-model systemd[1]: fdmr-delta-routing-final.service: Deactivated successfully.
+2026-12-05T03:36:54+00:00 bay-model systemd[1]: Finished fdmr-delta-routing-final.service - [systemd-run] /home/fdmr/.cargo/bin/cargo test -p fdmr-compute.
+2026-12-05T03:36:54+00:00 bay-model systemd[1]: fdmr-delta-routing-final.service: Consumed 3min 11.414s CPU time, 259.8M memory peak.
+2026-12-05T03:44:49+00:00 bay-model systemd[1]: Starting fdmr-delta-routing-beforeproof.service - [systemd-run] /home/fdmr/.cargo/bin/cargo test -p fdmr-compute network::routing::tests::dispersion_reflections_never_bypass_an_internal_cut -- --exact...
+2026-12-05T03:44:49+00:00 bay-model cargo[142828]:    Compiling fdmr-compute v1.2.0 (/srv/fdmr-compute/research/whole-system-hour-20261204f/delta-routing-beforetest/crates/fdmr-compute)
+2026-12-05T03:44:51+00:00 bay-model cargo[142828]:     Finished `test` profile [unoptimized + debuginfo] target(s) in 2.10s
+2026-12-05T03:44:51+00:00 bay-model cargo[142828]:      Running unittests src/lib.rs (/srv/fdmr-compute/research/whole-system-hour-20261204f/delta-routing-target/debug/build/fdmr-compute/11d76b05371bce50/out/fdmr_compute-11d76b05371bce50)
+2026-12-05T03:44:51+00:00 bay-model cargo[143028]: running 1 test
+2026-12-05T03:44:51+00:00 bay-model cargo[143028]: test network::routing::tests::dispersion_reflections_never_bypass_an_internal_cut ... FAILED
+2026-12-05T03:44:51+00:00 bay-model cargo[143028]: failures:
+2026-12-05T03:44:51+00:00 bay-model cargo[143028]: ---- network::routing::tests::dispersion_reflections_never_bypass_an_internal_cut stdout ----
+2026-12-05T03:44:51+00:00 bay-model cargo[143028]: thread 'network::routing::tests::dispersion_reflections_never_bypass_an_internal_cut' (143029) panicked at crates/fdmr-compute/src/network/routing.rs:359:17:
+2026-12-05T03:44:51+00:00 bay-model cargo[143028]: 0.0045 true: Channel(0, 156.2929884917594)
+2026-12-05T03:44:51+00:00 bay-model cargo[143028]: note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-05T03:44:51+00:00 bay-model cargo[143028]: failures:
+2026-12-05T03:44:51+00:00 bay-model cargo[143028]:     network::routing::tests::dispersion_reflections_never_bypass_an_internal_cut
+2026-12-05T03:44:51+00:00 bay-model cargo[143028]: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 86 filtered out; finished in 0.00s
+2026-12-05T03:44:51+00:00 bay-model cargo[142828]: error: test failed, to rerun pass `-p fdmr-compute --lib`
+2026-12-05T03:44:51+00:00 bay-model systemd[1]: fdmr-delta-routing-beforeproof.service: Main process exited, code=exited, status=101/n/a
+2026-12-05T03:44:51+00:00 bay-model systemd[1]: fdmr-delta-routing-beforeproof.service: Failed with result 'exit-code'.
+2026-12-05T03:44:51+00:00 bay-model systemd[1]: Failed to start fdmr-delta-routing-beforeproof.service - [systemd-run] /home/fdmr/.cargo/bin/cargo test -p fdmr-compute network::routing::tests::dispersion_reflections_never_bypass_an_internal_cut -- --exact.
+2026-12-05T03:44:51+00:00 bay-model systemd[1]: fdmr-delta-routing-beforeproof.service: Consumed 2.065s CPU time, 238M memory peak.
