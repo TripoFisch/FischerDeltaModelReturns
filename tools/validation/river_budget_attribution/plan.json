@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "declared_at_utc": "2026-12-04T23:50:57Z",
+  "classification": "Metadata-led observed boundary attribution on previously examined events; no inferred missing source or forecast calibration",
+  "prior_causal_plan_sha256": "2a61aa37ad8e141407feb50e88a1621b8431719f44b10cc47b93bb2a3a01c09d",
+  "prior_bypass_manifest_sha256": "c7904c1f75e6529c367d9375b6eaaadb0b2eb18216340b81ad80953ac414c892",
+  "fetch_periods_cdec_pst": {
+    "april": ["2026-04-01", "2026-04-29"],
+    "november": ["2026-11-13", "2026-12-04"]
+  },
+  "windows_utc": {
+    "pre_origin_72h": ["2026-04-05T07:00:00Z", "2026-04-08T07:00:00Z"],
+    "release_pulse": ["2026-04-08T07:00:00Z", "2026-04-18T07:00:00Z"],
+    "later_storm": ["2026-04-20T07:00:00Z", "2026-04-26T07:00:00Z"],
+    "november_full": ["2026-11-17T08:00:00Z", "2026-12-01T08:00:00Z"],
+    "november_transfer": ["2026-11-20T08:00:00Z", "2026-12-01T08:00:00Z"]
+  },
+  "primary_cases": {
+    "original": {},
+    "colusa_big_notch": {"CDR": 1, "RCS": -1, "FWB": -1},
+    "sutter_upstream_boundary": {"CDR": 1, "RCS": -1, "FWB": -1, "BSL": 1}
+  },
+  "topology": {
+    "BSL": "Butte Slough near Meridian is an independent upstream boundary of an expanded Sutter control volume, not measured Sacramento Slough/Sutter outlet discharge. BSL includes Butte drainage and upper Sacramento bypass inputs already inside its upstream catchment. Do not separately add Moulton/Colusa weir flows or Butte Creek above BSL.",
+    "TIS": "Tisdale Weir is upstream of Wilkins on the Sacramento and enters the Sutter system below BSL. It is an additional exterior boundary of the expanded volume, not already included in Wilkins. Keep unknown: CDEC reports temporary weir removal in May2025; DWR announced rehabilitation completion November17,2026. Retrieve stage/flow for diagnosis but do not presume a valid current rating, crest zero or commissioning date.",
+    "Sutter_outlets": "Sacramento Slough and connections to lower Feather are internal once the Sutter volume is included. They are not added again. Sutter storage, local runoff, pumps/returns, withdrawals and unmeasured Tisdale inputs remain unresolved.",
+    "FSB": "DWR renamed Feather above Star Bend to Boyd's Landing in2018. FBL is a retired colocated county gauge and must not be added as another tributary. Yuba/Oroville/Thermalito are already contained in FSB. Bear enters below FSB.",
+    "BPG": "Lower Bear at Pleasant Grove flow was discontinued August25,2025 because its rating is not maintained. Stage alone supplies no2026 discharge. Keep upstream Wheatland boundary and missing gauge-to-mouth laterals/storage explicit.",
+    "Natomas": "Natomas Cross Canal enters about1mile below Feather, above the Verona gauge1.5miles below Feather. It is an unknown upper-volume input. Natomas Main Drain is a different lower-volume drainage system; do not substitute one for the other.",
+    "CDR_RCS": "Retain existing expanded Colusa control volume. CDR-RCS is not directly measured Knights Landing gate flow. Drain storage, additional laterals and withdrawals remain unresolved."
+  },
+  "quality": "Use explicit source identity, CDEC sensor20 event flow inCFS, all-year PST UTC+8, exact SI factor0.028316846592. Preserve signed values. Reject sentinels/nonfinite values, nonempty flags and conflicting duplicate timestamps without dropping support knots. Native gap ceiling1.5*median spacing capped3600s. Empty coverage is missing, not zero.",
+  "support": "Retain prior original/Colusa support and recompute them on the exact new BSL common interval mask. Report both masks and boundary totals; differences on different supports are not improvement. No travel shift in the simultaneous expanded-volume ledger. Internal Verona cancellation must remain at roundoff.",
+  "travel_and_edges": {
+    "bsl_coordinates_lon_lat": [-121.901649, 39.171474],
+    "sacramento_slough_outlet_gauge_lon_lat": [-121.63857192541, 38.7790682731462],
+    "distance_rule": "Great-circle chord is a minimum spatial displacement, not channel length. No independent current maximum velocity or hydraulic celerity is established, so no measured minimum arrival time can be asserted.",
+    "declared_delay_sensitivities_hours": [0, 6, 12, 24, 48, 72],
+    "meaning": "Report delayed-input coverage and window-edge volume exposure separately using every declared delay, without fitting against downstream targets. These are deterministic support sensitivities, not physical bounds, outlet forecasts or changes to the simultaneous ledger. BSL can contribute to the expanded budget without assuming it instantly reaches the river."
+  },
+  "stage_diagnostics": "Fetch BSL,TIS,LNB,SB1,SB2,SB3 event stages in feet. Report finite coverage/flags and temporal changes within each station. Do not combine absolute datums or turn stage into discharge or storage without independent geometry/rating. No pumping capacity is treated as actual pumping history.",
+  "decision": "Retain gains and worsening results. No fitted residual flow, no new travel coefficient, no production promotion. Adding BSL changes the control volume and can improve accounting while leaving storage, local inflow, Tisdale and irrigation unresolved."
+}

@@ -204,6 +204,8 @@ def snapshot(tr: Transport) -> Transport:
         setattr(out, name, getattr(tr, name).copy())
     for name in ("vb", "cb"):
         setattr(out, name, [values.copy() for values in getattr(tr, name)])
+    if hasattr(tr, "node_concentration_time"):
+        out.node_concentration_time = tr.node_concentration_time.copy()
     if getattr(tr, "_land_restart", None) is not None:
         out._land_restart = tr._land_restart.copy()
     return out

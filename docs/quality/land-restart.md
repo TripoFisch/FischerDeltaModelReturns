@@ -36,6 +36,12 @@ without land state remains usable for prescribed drainage, but cannot invent
 the history required by either stateful law. `store_start` applies only to a
 new stateful run and cannot overwrite restart inventory.
 
+Land checkpoints are now **version 2**, including the exchange convention.
+Version 1 checkpoints are rejected because their transfers were computed by a
+different rule; reconstruct history with the intended code and exchange mode.
+The research-only `land_exchange="legacy-lagged"` argument preserves that former
+rule for comparison. A new version 2 checkpoint cannot switch exchange modes.
+
 `concentration_unit` defaults to `uS/cm` for the existing QUAL EC interface.
 For a different transported quantity, explicitly name its unit and supply all
 concentrations and land source rates consistently; source rates are that unit
@@ -50,13 +56,19 @@ meaning. A zero-step fresh checkpoint leaves soil concentration uninitialized;
 its held inventory/balance are `None` and its `land_store_end` is empty until
 the first actual step, which preserves the original initialization convention.
 
+The default stateful exchange now integrates each withdrawal using the actual
+transport substep's mixture at that port's attached node. Diversion, seepage
+and drain signs are handled separately, including reversals and simultaneous
+inflow/outflow. Soil returns share the existing inventory limit across all
+positive ports; new incoming salt becomes available next interval. The combined
+channel/land ledger removes internal transfers from the exterior budget and
+keeps analysis increments and land sources separate. It exposes the mismatch
+in the old rule even when its separate channel and soil ledgers close.
+
 The root-zone water volume is still fixed. Prescribed rainfall/ET/groundwater
 and drainage flows are not reconciled into a new dynamic water balance here.
-Also unchanged: the land law samples the node concentration before the
-transport step. Its internal inventory ledger is not proof that this lagged
-exchange exactly matches every substep's channel withdrawal. Global physical
-exchange closure needs a separate flux audit. For EC, inventory is a
-conductance-times-water proxy, not kilograms of salt.
+For EC, inventory is a conductance-times-water proxy, not kilograms of salt.
+Prescribed drainage remains the driver default and keeps its original results.
 
 ## Reproducible checks
 
@@ -64,7 +76,7 @@ From the repository root, with test dependencies and the normal `fdmr_py`
 import available:
 
 ```sh
-python -m pytest python/tests/test_land_restart.py python/tests/test_transport.py python/tests/test_assimilation.py -q -p no:cacheprovider
+python -m pytest python/tests/test_land_restart.py python/tests/test_land_exchange.py python/tests/test_transport.py python/tests/test_assimilation.py -q -p no:cacheprovider
 python tools/validation/transport/land_restart.py --out /path/to/results/land-restart.json
 ```
 
@@ -82,3 +94,10 @@ These checks run Python transport on supplied water. They do not validate a
 native hydraulic solve, drying/rewetting behavior, real flooded geometry or
 forecast accuracy. The attached versioned state is an in-memory Python
 checkpoint, not a newly specified portable checkpoint file format.
+
+The predeclared historical comparison is in
+`tools/validation/salinity_exchange/plan.json`. Its replay first verifies exact
+baseline/current-legacy parity, then compares corrected exchange and prescribed
+drainage at all eight fixed stations in all four reused windows. It uses archived
+HYDRO water and fixed EC transport, with no assimilation or chemical retuning.
+Observed error changes are separate from conservation and restart validity.

@@ -284,10 +284,11 @@ def _network_configuration(net: Network) -> tuple:
 
 
 def _land_configuration(g: Grid, land: str, own: tuple, units: list, law,
-                        scheme: str, variance: bool, concentration_unit: str) -> tuple:
+                        scheme: str, variance: bool, concentration_unit: str, exchange: str) -> tuple:
     from fdmr_plugins.transport.land import SaltBalance, SoilStore
 
     return (("law", (land, tuple(sorted(set(own))))), ("concentration_unit", concentration_unit),
+            ("exchange", exchange),
             ("timestep", float(g.dt)), ("scheme", scheme), ("variance", variance),
             ("grid", (_network_configuration(g.net),
                       tuple((name, _frozen(getattr(g, name))) for name in
@@ -305,7 +306,7 @@ def _restore_land(start: Transport, configuration: tuple, g: Grid, first: int, e
     if saved is None:
         raise ValueError("a legacy transport snapshot supports only prescribed land; "
                          "stateful land needs a complete land restart from qual_driver.run")
-    if not isinstance(saved, Restart) or saved.version != 1:
+    if not isinstance(saved, Restart) or saved.version != 2:
         raise ValueError("unsupported land restart version or payload")
     if saved.configuration != configuration:
         old = dict(saved.configuration)
@@ -344,7 +345,7 @@ def run(water, src: Sources, g: Grid, first: int, last: int, stations: list, con
         stores: dict[int, float] | None = None, drains: list | None = None,
         sources: dict[int, float] | None = None, store_start: dict[int, float] | None = None,
         fields: list | None = None, variance: bool = False, tally=None, start: Transport | None = None,
-        assimilate=None, concentration_unit: str = "uS/cm"):
+        assimilate=None, concentration_unit: str = "uS/cm", land_exchange: str = "integrated-ports"):
     """Carry the substance from record `first` to `last` of `water`, a
     tidefile (HYDRO's or our solver's) or our solver's own water
     (`fdmr_plugins.transport.state.State`, with `solver_grid`), sampling each
@@ -376,15 +377,22 @@ def run(water, src: Sources, g: Grid, first: int, last: int, stations: list, con
     replace a checkpoint's inventory. `concentration_unit` names the unit of
     all concentrations and land source rates (unit x m3/s); default "uS/cm"
     for QUAL EC. Callers transporting another quantity must name it explicitly.
+    `land_exchange`: "integrated-ports" exchanges the actual substep-integrated
+    channel withdrawals with each land store, treating all its node ports by
+    their signs. "legacy-lagged" is an explicit research comparator preserving
+    the former pre-step node concentration, diversion/seepage netting and
+    drain-only return rule. It is not a production configuration switch.
     `assimilate`: called after each record's step, and its tally, as
     assimilate(record, block), before the record is sampled
     (`fdmr_plugins.transport.assimilate.Assimilation`, #192); what its
     analyses add is counted apart in the mass check (`assimilated`). Returns
     (record numbers sampled, (samples, stations) concentrations, the block, a
     mass check)."""
-    from fdmr_plugins.transport.land import Restart, SaltBalance, SoilStore, parse_law
+    from fdmr_plugins.transport.land import EXCHANGES, Restart, SaltBalance, SoilStore, parse_law
 
     land, own = parse_law(land)
+    if land_exchange not in EXCHANGES:
+        raise ValueError(f"unknown land exchange {land_exchange!r}")
     if own and sources is None:
         raise ValueError("the land's own salt needs each land unit's sources (fdmr_plugins.transport.land.load_sources)")
     if start is not None and land != "prescribed" and store_start is not None:
@@ -410,14 +418,14 @@ def run(water, src: Sources, g: Grid, first: int, last: int, stations: list, con
             raise ValueError("stateful land needs an ordered nonnegative water-record interval")
         if not isinstance(concentration_unit, str) or not concentration_unit.strip() or not np.isfinite(g.dt) or g.dt <= 0:
             raise ValueError("stateful land needs a named concentration unit and a positive finite timestep")
-        configuration = _land_configuration(g, land, own, units, law, scheme, variance, concentration_unit)
+        configuration = _land_configuration(g, land, own, units, law, scheme, variance, concentration_unit, land_exchange)
         if start is not None:
             restart = _restore_land(start, configuration, g, first, law)
             law = restart.model
         else:
             if isinstance(law, SoilStore):
                 law.validate(law)
-            restart = Restart(1, g.t0 + first * g.dt, g.t0 + first * g.dt, configuration, law)
+            restart = Restart(2, g.t0 + first * g.dt, g.t0 + first * g.dt, configuration, law)
     land_start = float(law.s.sum()) if isinstance(law, SoilStore) and law.s is not None else None
     land_counts = (np.array([law.taken.sum(), law.returned.sum(), law.added.sum()])
                    if isinstance(law, SoilStore) else None)
@@ -427,6 +435,16 @@ def run(water, src: Sources, g: Grid, first: int, last: int, stations: list, con
     take = np.zeros((len(units), nq))  # each unit's diversion and seepage columns
     for k_u, (_, _, t) in enumerate(units):
         take[k_u, t] = 1.0
+    # Each DICU-named unit owns its drain, diversion and seepage node ports.
+    # Their signs, rather than names, decide direction. The actual attachment
+    # node supplies concentration, even when it differs from the drain's node.
+    ports = [([j] + takes) for _, j, takes in units]
+    port_col = np.array([j for group in ports for j in group], dtype=int)
+    port_unit = np.repeat(np.arange(len(units)), [len(group) for group in ports])
+    port_node = g.qext_at[port_col]
+    if len(set(port_col)) != len(port_col):
+        raise ValueError("land units cannot count an external-flow port more than once")
+    network_taken = network_returned = 0.0
     all_drains = np.array([j for j, n in enumerate(g.qext_names) if n.startswith("dicu_drain_")], dtype=int)
     node_q = g.qext_at[~g.qext_pool]
     pool_q = g.qext_at[g.qext_pool]
@@ -472,12 +490,17 @@ def run(water, src: Sources, g: Grid, first: int, last: int, stations: list, con
                 r = k + i
                 cr = conc[r]
                 if law is not None:
-                    taken = -(take @ qx[i])
                     cr = cr.copy()
                     if isinstance(law, SoilStore) and land_start is None:
                         law.initialize(cr[u_drain])
                         land_start = float(law.s.sum())
-                    cr[u_drain] = law.conc(cr[u_drain], taken, tr.cn[u_node], qx[i, u_drain])
+                    if land_exchange == "legacy-lagged":
+                        cr[u_drain] = law.conc(cr[u_drain], -(take @ qx[i]), tr.cn[u_node], qx[i, u_drain])
+                    elif isinstance(law, SoilStore):
+                        returning = np.bincount(port_unit, np.maximum(qx[i, port_col], 0.), len(units))
+                        cr[port_col] = law.return_conc(cr[u_drain], returning)[port_unit]
+                    else:
+                        cr[port_col] *= law.begin()[port_unit]
                 qn, qp = qx[i, ~g.qext_pool], qx[i, g.qext_pool]
                 cn, cp = cr[~g.qext_pool], cr[g.qext_pool]
                 # Inflows and outflows from outside apart, not netted at their node (#128).
@@ -495,6 +518,22 @@ def run(water, src: Sources, g: Grid, first: int, last: int, stations: list, con
                           basin_volume=[bv[i] for bv, _ in bas] or None,
                           basin_flow=[bf[i] for _, bf in bas] or None)
                 tr.step(w)
+                if law is not None:
+                    # Same mixture and substep integration as Transport.out;
+                    # never substitute the old or final node concentration.
+                    taken_mass = np.bincount(port_unit,
+                        np.maximum(-qx[i, port_col], 0.) * tr.node_concentration_time[port_node], len(units))
+                    returned_mass = np.bincount(port_unit,
+                        np.maximum(qx[i, port_col], 0.) * cr[port_col] * g.dt, len(units))
+                    network_taken += float(taken_mass.sum())
+                    network_returned += float(returned_mass.sum())
+                    if land_exchange == "integrated-ports":
+                        if isinstance(law, SoilStore):
+                            law.accept(taken_mass, returned_mass)
+                        else:
+                            given_mass = np.bincount(port_unit,
+                                np.maximum(qx[i, port_col], 0.) * conc[r, port_col] * g.dt, len(units))
+                            law.accept(taken_mass, given_mass)
                 if restart is not None:
                     restart.at = g.t0 + r * g.dt  # snapshot callbacks see channel and land at the same instant
                 if tally is not None:
@@ -531,6 +570,17 @@ def run(water, src: Sources, g: Grid, first: int, last: int, stations: list, con
                       # each store's concentration at the end, by node: a next pass's start (#191)
                       "land_store_end": {} if law.s is None else
                       {int(number[j]): float(s / w) for (_, j, _), s, w in zip(units, law.s, law.w)}})
+        # Network in/out include these internal land transfers. Remove each
+        # direction separately to form the combined channel+land control volume.
+        # Analysis increments and the land's own source are independent terms.
+        check.update({"land_exchange": land_exchange, "concentration_unit": concentration_unit,
+                      "land_network_taken": network_taken, "land_network_returned": network_returned,
+                      "land_exchange_mismatch": float(taken - network_taken + network_returned - returned),
+                      "external_in_excluding_land": inn - network_returned,
+                      "external_out_excluding_land": out_ - network_taken,
+                      "combined_unaccounted": None if held is None else
+                      float(tr.mass() + held - m_start - land_start - (inn - network_returned)
+                            + (out_ - network_taken) - added - own_added)})
     return np.array(rec), np.array(out), tr, check
 
 

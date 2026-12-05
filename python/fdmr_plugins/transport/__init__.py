@@ -240,6 +240,10 @@ class Transport:
         self.vp = np.zeros(net.pools) if pool_volume is None else np.asarray(pool_volume, dtype=float).copy()
         self.cp = np.full(net.pools, float(conc))
         self.cn = np.full(net.nodes, float(conc))
+        # Integral of the actual mixed node concentration over the last step.
+        # Drivers multiply this by individual constant withdrawal flows to give
+        # each connected store exactly what the transport substeps removed.
+        self.node_concentration_time = np.zeros(net.nodes)
         self.substeps = 0  # the most substeps a step has needed
         self.out = 0.0  # mass that has left: through level boundaries and outflows to outside
         self.inn = 0.0  # mass that has come in
@@ -332,8 +336,14 @@ class Transport:
                 "scheme_share": np.where(total > 0, scheme / np.where(total > 0, total, 1.0), 0.0)}
 
     def step(self, w: Water) -> int:
-        """Carry the substance over one step; returns the substeps used."""
+        """Carry the substance over one step; returns the substeps used.
+
+        `node_concentration_time` records integral(C_node dt) using precisely
+        the node mixture consumed by outflows at each numerical substep. It is
+        a diagnostic of this step, not an additional water or substance store.
+        """
         net = self.net
+        self.node_concentration_time = np.zeros(net.nodes)
         nch = len(net.n)
         qu, qd = w.q_end[:, 0].astype(float), w.q_end[:, 1].astype(float)
         qf = qu[net.face_channel] + (qd - qu)[net.face_channel] * net.face_fraction  # interior faces
@@ -442,6 +452,7 @@ class Transport:
             # Node mixes, from this substep's faces.
             load = np.bincount(end_node, np.maximum(q_into_node, 0.0) * face_end, net.nodes) + ext
             self.cn = np.where(mixed, load / np.where(mixed, w_in_all, 1.0), self.cn)
+            self.node_concentration_time += h * self.cn
 
             # Interior faces: limited advection and exchange.
             pos = qf >= 0

@@ -8,3 +8,8 @@ tools/validation/gefs_weather/*.json -text
 tools/validation/storm_runoff/results/*.json -text whitespace=cr-at-eol
 # Preserve the exact pre-experiment declaration bytes recorded on compute.
 tools/validation/river_hydrograph/persistent_plan.json -text whitespace=cr-at-eol
+
+# Keep the exact audited bytes of research declarations and result receipts.
+tools/validation/river_budget_attribution/*.json -text whitespace=cr-at-eol
+tools/validation/river_independent/*.json -text whitespace=cr-at-eol
+tools/validation/salinity_exchange/*.json -text whitespace=cr-at-eol

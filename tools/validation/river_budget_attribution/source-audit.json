@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "scope": "Primary-source identity/topology audit before interpreting newly downloaded flow values; no outreach.",
+  "stations": {
+    "BSL": {
+      "finding": "Current computed event/hourly discharge. Use as upstream Butte Slough/Sutter boundary, not outlet flow. October2019 stage datum transition to NAVD88 is separate from discharge units.",
+      "receipt": {
+        "url": "https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=BSL",
+        "sha256": "3845353262af5226a8dbd0e27e0b7592db53e9b93d3f19e6fd1f85ca5184d03d",
+        "bytes": 74702,
+        "fetched_at_utc": "2026-12-04T23:48:11.093643+00:00"
+      }
+    },
+    "FSB": {
+      "finding": "Renamed from Feather above Star Bend to Boyd's Landing in2018. CNRFC FBLC1 uses FSB. Includes Yuba, excludes downstream Bear/Sutter connections.",
+      "receipt": {
+        "url": "https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=FSB",
+        "sha256": "595839e01ba347605d84b23b42e7071eee0c80d836bdf3ee41ddbc5d684c8678",
+        "bytes": 77185,
+        "fetched_at_utc": "2026-12-04T23:48:10.762292+00:00"
+      }
+    },
+    "FBL": {
+      "finding": "Retired colocated Sutter County Boyd's Landing sensor; discharge and stage records end February7,2019. Do not add it alongside FSB.",
+      "receipt": {
+        "url": "https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=FBL",
+        "sha256": "8609d0d5436b384ed24333eff89f46cff200550cb9d76369c1c7ce267f1af532",
+        "bytes": 77291,
+        "fetched_at_utc": "2026-12-04T23:48:10.915097+00:00"
+      }
+    },
+    "BSO": {
+      "finding": "Butte Slough outfall gates have stage but discharge records ended2012. Do not infer2026 gate flow or add upstream Butte drainage twice.",
+      "receipt": {
+        "url": "https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=BSO",
+        "sha256": "42a488eda998f33cc7c6bf7435fdd79d86d09f957e047567c2da87e58e904b33",
+        "bytes": 76475,
+        "fetched_at_utc": "2026-12-04T23:48:11.286770+00:00"
+      }
+    },
+    "BPG": {
+      "finding": "Lower Bear flow discontinued August25,2025 because the rating is not maintained. Stage below44.02feet cannot currently be measured. No2026 discharge inferred.",
+      "receipt": {
+        "url": "https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=BPG",
+        "sha256": "d44412f549d799b4ce93d0ce127c5a9e9cf687d6a867e8f8263f55978080b257",
+        "bytes": 74698,
+        "fetched_at_utc": "2026-12-04T23:48:11.731583+00:00"
+      }
+    },
+    "SB2": {
+      "finding": "Current Sutter pumping-plant-location stage only; no measured pumping discharge or canal-flow sensor established.",
+      "receipt": {
+        "url": "https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=SB2",
+        "sha256": "c2ae716e42086a7ab1eb3432f45c39164db789f438a47475940b7d1ee78190ec",
+        "bytes": 72308,
+        "fetched_at_utc": "2026-12-04T23:48:11.424668+00:00"
+      }
+    },
+    "SB3": {
+      "finding": "Current Sutter pumping-plant-location stage only; no measured pumping discharge or canal-flow sensor established.",
+      "receipt": {
+        "url": "https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=SB3",
+        "sha256": "383fc03543d1eb3be6ea7e28f6c2ce213677d4d6607f7a93ce190c963aa93250",
+        "bytes": 72308,
+        "fetched_at_utc": "2026-12-04T23:48:11.578865+00:00"
+      }
+    },
+    "TIS": {
+      "finding": "May 15, 2025 metadata says temporarily removed and unknown return time; this may refer to the monitoring installation, not demolition of the physical weir. Stages below 43 feet are censored. DWR completion announcement November 17, 2026 does not validate the historical rating or actual operation times. Excluded from numeric ledger.",
+      "receipt": {
+        "url": "https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=TIS",
+        "sha256": "44dad08e489e3cd67f76ef4240a1d36408bffa017d527fec2d164b0964183de6",
+        "bytes": 78926,
+        "fetched_at_utc": "2026-12-04T23:49:37.360961+00:00"
+      }
+    },
+    "KNL": {
+      "finding": "Knights Landing mainstem stage only; not Knights Landing outfall gates, and no intermediate discharge supplied.",
+      "receipt": {
+        "url": "https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=KNL",
+        "sha256": "4c35b48e5b7b09994bc52790104ad38619e8bd4fd06fab188453823f2e560979",
+        "bytes": 73798,
+        "fetched_at_utc": "2026-12-04T23:49:37.497137+00:00"
+      }
+    },
+    "MPS": {
+      "finding": "Meridian Pumps is a Sacramento mainstem gauge location per NOAA HADS, not a standalone pumping flux. Do not add its sensor20 as independent drainage.",
+      "receipt": {
+        "url": "https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=MPS",
+        "sha256": "fe545d6caa585179678b12c65d58f32690bb0cf60b12cc9406f9a84b3b45e957",
+        "bytes": 75073,
+        "fetched_at_utc": "2026-12-04T23:49:37.609620+00:00"
+      }
+    },
+    "RDC": {
+      "finding": "Rejected identifier: Red Creek snow station in Kings basin, not RD108 drainage.",
+      "receipt": {
+        "url": "https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=RDC",
+        "sha256": "fe902803cae1a57dd34a3dac9dd862c0e901a95ce92229294df0e0699bcb5f76",
+        "bytes": 73063,
+        "fetched_at_utc": "2026-12-04T23:48:11.880036+00:00"
+      }
+    }
+  },
+  "primary_topology_evidence": [
+    {
+      "claim": "BSL catchment includes Butte drainage and upper Moulton/Colusa bypass inflows but not Tisdale and downstream additions; Sacramento Slough becomes diffuse during floods.",
+      "url": "https://waterboards.ca.gov/waterrights/water_issues/programs/bay_delta/california_waterfix/exhibits/docs/swrcb_44.pdf",
+      "location": "Delta Methylmercury TMDL Report, April2010, p140; historical hydrograph availability is not reused as current flow."
+    },
+    {
+      "claim": "Wilkins gauge is just downstream of Tisdale Weir; historical bridges and ratings changed.",
+      "url": "https://files.ceqanet.lci.ca.gov/250364-3/attachment/9D60FEobWJoh9wtd-Cy8SJDsPWeHB8bO3jw7OjvUbXdBuWnJ95rVCTlklAXVMqTEdwQjXRZ2N-145jUO0",
+      "location": "Tisdale Weir One-dimensional HEC-RAS Modeling, p2, PDF p168."
+    },
+    {
+      "claim": "DWR announced completed rehabilitation/fish passage on November17,2026; construction date is not a verified sensor-rating commissioning date.",
+      "url": "https://www.water.ca.gov/News/News-Releases/2026/Nov-2026/Sacramento-Valley-Flood-Infrastructure-Project-Completed"
+    },
+    {
+      "claim": "Natomas Cross Canal mouth is about1mile below Feather; Verona gauge is1.5miles below Feather, so Cross Canal is an upper-volume input.",
+      "urls": [
+        "https://files.ceqanet.lci.ca.gov/275536-1/attachment/o_YV-v0kMmUjtDJnZO3csFZZjFAqJeZQBNYxqXXAFBp8pP1ljkqRNIvhE1mgMOWOblEJG6OCjH4PxPUn0",
+        "https://water.usgs.gov/nwc/NWC/sw/man/S11425500.html"
+      ]
+    },
+    {
+      "claim": "Natomas Cross Canal collects Coon, Bunkham, Markham, Auburn, King, Pleasant Grove and Curry systems via East Side/Pleasant Grove canals; Natomas Main Drain is different.",
+      "url": "https://www.placer.ca.gov/DocumentCenter/View/1253/Cross-Canal-Watershed-Flood-Control-Plan-Volume1-Archived-PDF?bidId=",
+      "location": "Archived watershed flood-control plan, p2-3. Historical lack of gauges does not establish2026 data availability."
+    },
+    {
+      "claim": "Karnak RD1500 discharge reaches Sacramento Slough.2026 project description gives PP1 capacity about1200cfs; capacity is not pumping history and not used as a source term.",
+      "url": "https://ceqanet.lci.ca.gov/2026060908/2"
+    },
+    {
+      "claim": "Meridian Pumps station is on the Sacramento River; the name does not identify measured pump discharge.",
+      "url": "https://hads.ncep.noaa.gov/states/CA_dcps.shtml",
+      "location": "MDPC1 row: Sacramento River at Meridian Pumps (MPS)."
+    }
+  ],
+  "metadata_archive_sha256": "3b77ffee5fb587bcd148282cc589eb9c28c4fd4924b8498323257726b1751c4b",
+  "no_rating_assumed_from_stage": true,
+  "no_pumping_capacity_used_as_observed_flow": true
+}

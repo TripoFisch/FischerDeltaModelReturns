@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "declared_at_utc": "2026-12-05T00:14:18Z",
+  "classification": "Secondary follow-up declared after the six local-cohort scores; select genuinely new upper-reach windows using Wilkins input values and source/Verona availability only, before any new-window model score",
+  "step_s": 900,
+  "score_days": 14,
+  "history_days": 14,
+  "coverage_history_days": 7,
+  "filter_padding_days": 2,
+  "minimum_primary_coverage": 1.0,
+  "pulse_minimum_m3s": 20,
+  "pulse_minimum_fraction": 0.1,
+  "upstream": "11390500",
+  "coverage_stations": [
+    "11390500",
+    "feather_below_yuba",
+    "bear",
+    "11425500"
+  ],
+  "cohorts": [
+    {
+      "name": "upper_winter",
+      "source_directory": "independent-winter",
+      "source_plan": "winter_plan.json",
+      "source_plan_sha256": "81ec3d8846facf0fce5ae68e5a7294a55a3701963239aa35a3940fb46b33cf19",
+      "first_origin_utc": "2026-01-01T00:00:00Z",
+      "last_origin_utc": "2026-03-15T00:00:00Z",
+      "geometry": "Both legacy and new mainstem/tributary fits strictly before January1,2026, as frozen in winter_plan.json; historical Gridley proxy and November2026 line geography retained"
+    },
+    {
+      "name": "upper_warm",
+      "source_directory": "independent",
+      "source_plan": "selection_plan.json",
+      "source_plan_sha256": "df0539ea0b870d93eae3e36cb0bfac09a037fccd4153ff27ed4dd9dc96a0cc06",
+      "first_origin_utc": "2026-05-15T00:00:00Z",
+      "last_origin_utc": "2026-10-15T00:00:00Z",
+      "geometry": "Unchanged frozen pre-April2026 geometry as declared in selection_plan.json"
+    }
+  ],
+  "excluded_score_intervals_utc": [
+    [
+      "2026-01-04T00:00:00Z",
+      "2026-01-18T00:00:00Z"
+    ],
+    [
+      "2026-02-21T00:00:00Z",
+      "2026-03-07T00:00:00Z"
+    ],
+    [
+      "2026-03-01T00:00:00Z",
+      "2026-03-15T00:00:00Z"
+    ],
+    [
+      "2026-04-01T00:00:00Z",
+      "2026-05-01T00:00:00Z"
+    ],
+    [
+      "2026-05-15T00:00:00Z",
+      "2026-05-29T00:00:00Z"
+    ],
+    [
+      "2026-07-25T00:00:00Z",
+      "2026-08-08T00:00:00Z"
+    ],
+    [
+      "2026-09-15T00:00:00Z",
+      "2026-09-29T00:00:00Z"
+    ],
+    [
+      "2026-11-01T00:00:00Z",
+      "2026-12-05T00:00:00Z"
+    ]
+  ],
+  "exclusion_rule": "Reject any half-open candidate14-day score interval that intersects a listed already-scored interval; touching at an endpoint is allowed. Entire April and November are excluded conservatively. History and diagnostic filter padding may overlap earlier dates, but no scored knot may overlap. Do not call the March control another event.",
+  "selection": "Enumerate all daily origins in each cohort. Require100% unflagged native900s support at Wilkins, FSB, Bear and Verona from origin-7days to end+2days. Use only Wilkins values to identify the same closed14-day daily-mean pulse: contiguous highest plateau wholly within days1..10, excess >=max(20m3/s,10%previous72h baseline), subsequent half-excess recession byday13. Among nonoverlapping fully supported pulses choose greatest upstream excess; tie earliest. If none, return no_eligible_closed_pulse with separate gap/exclusion/no-excitation diagnostics. No nonpulse fallback, target-amplitude inspection, gap relaxation, retuning or model-score selection.",
+  "scoring_if_eligible": "Freeze selected dates and source/code hashes before scoring. Reuse all eight fixed controls, exact conservative storage, original pre-origin72h means and original source-plan geometry cutoff. Primary target Verona from Wilkins plus Feather/Bear only; no post-origin Verona target input. Any Freeport/local diagnostics are secondary. Native and identical Godin filters, common-support MAE/RMSE/bias/NSE, signed/excess volume, peak and recession, availability, exact storage budget. Recheck model support after shifted sources/warmup; complete raw support is not automatic complete predicted support.",
+  "limits": "No new model physics or coefficient fit. Frozen raw downloads may be revised and provisional. Independence is from named scored windows, not a guarantee that the method was never influenced by these months. Observed inputs diagnose routing rather than forecast14-day skill; flood-wave crests do not measure water-particle or spill travel time. Preserve all candidates, no-support and source closure. New selection cannot repair missing real boundary fluxes."
+}

@@ -43,6 +43,26 @@ def test_nonlinear_mixing_conserves_proxy_not_ec_and_bridge_is_explicit():
     assert deviation.max() == pytest.approx(followup.GAP)
 
 
+@pytest.mark.parametrize("law", ["soil-store", "salt-balance"])
+def test_channel_only_conversion_rejects_stateful_land_without_mutation(law):
+    from fdmr_plugins.transport import Network, Transport
+    from fdmr_plugins.transport.land import Restart, SaltBalance, SoilStore
+
+    initial = Transport(Network(2, [0], [1], [100.], [0.]), np.array([1000.]), conc=2000.)
+    model = SoilStore(np.array([100.]), 300.) if law == "soil-store" else SaltBalance(1, 300.)
+    if isinstance(model, SoilStore):
+        model.initialize(np.array([2000.]))
+    initial._land_restart = Restart(2, 0, 0, (("concentration_unit", "uS/cm"),), model)
+    channel = initial.c.copy()
+    taken = model.taken.copy()
+    with pytest.raises(ValueError, match="consistent constituent warmup"):
+        followup.converted_state(initial)
+    np.testing.assert_array_equal(initial.c, channel)
+    np.testing.assert_array_equal(model.taken, taken)
+    if isinstance(model, SoilStore):
+        np.testing.assert_array_equal(model.s, [200000.])
+
+
 def test_independent_audit_matches_unmodified_transport_with_pool_and_wet_ground():
     from fdmr_plugins.dsm2 import qual_driver as qd
     from fdmr_plugins.transport.assimilate import snapshot

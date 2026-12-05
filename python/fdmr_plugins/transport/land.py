@@ -57,6 +57,7 @@ import numpy as np
 
 WINDOW_S = 182.5 * 86_400  # six months, Rath et al.'s window (ref:rath2025salt, section 3.3)
 LAWS = ("prescribed", "salt-balance", "soil-store")
+EXCHANGES = ("integrated-ports", "legacy-lagged")
 
 
 def _vector(value, size: int, name: str, *, positive: bool = False) -> None:
@@ -111,17 +112,31 @@ class SaltBalance:
     def conc(self, given_conc: np.ndarray, taken_flow: np.ndarray, node_conc: np.ndarray,
              returned_flow: np.ndarray) -> np.ndarray:
         """This step's drain concentration per unit: flows in m3/s (taken and
-        returned both positive), concentrations in the network's unit."""
+        returned both positive), concentrations in the network's unit.
+
+        Legacy convenience interface. A coupled driver uses `begin` then
+        `accept` with the actual mass removed by its transport substeps.
+        """
+        ratio = self.begin()
+        self.accept(np.maximum(taken_flow, 0.0) * node_conc * self.dt,
+                    np.maximum(returned_flow, 0.0) * given_conc * self.dt)
+        return given_conc * ratio
+
+    def begin(self) -> np.ndarray:
+        """Hold this interval's ratio fixed, rolling its completed window first."""
         if self.t > 0 and int(self.t // self.window_s) != int((self.t - self.dt) // self.window_s):
             ok = (self.taken > 0) & (self.given > 0)
             self.ratio = np.where(ok, self.taken / np.where(ok, self.given, 1.0), 1.0)
             self.ratios.append(self.ratio.copy())
             self.taken[:] = 0.0
             self.given[:] = 0.0
-        self.taken += np.maximum(taken_flow, 0.0) * node_conc * self.dt
-        self.given += np.maximum(returned_flow, 0.0) * given_conc * self.dt
+        return self.ratio
+
+    def accept(self, taken_mass: np.ndarray, given_return_mass: np.ndarray) -> None:
+        """Actual channel withdrawal; return mass at the unscaled given concentration."""
+        self.taken += taken_mass
+        self.given += given_return_mass
         self.t += self.dt
-        return given_conc * self.ratio
 
 
 class SoilStore:
@@ -176,16 +191,31 @@ class SoilStore:
         """This step's drain concentration per unit (as SaltBalance.conc): the
         store's, which then takes in the step's salt and the land's own, and
         gives up the drain's."""
+        c = self.return_conc(given_conc, returned_flow)
+        into = np.maximum(taken_flow, 0.0) * node_conc * self.dt
+        self.accept(into, np.maximum(returned_flow, 0.0) * self.dt * c)
+        return c
+
+    def return_conc(self, given_conc: np.ndarray, returned_flow: np.ndarray) -> np.ndarray:
+        """Prescribe this interval's returns from the existing inventory.
+
+        Sum all outward ports before limiting; their combined return cannot
+        remove more than the initial store. Newly received salt is available
+        next interval, as in the original explicit soil-store law.
+        """
         self.initialize(given_conc)
         r = np.maximum(returned_flow, 0.0) * self.dt
-        c = self.s / np.maximum(self.w, r)  # a drain larger than its store in one step empties it, no more
-        into = np.maximum(taken_flow, 0.0) * node_conc * self.dt
+        return self.s / np.maximum(self.w, r)
+
+    def accept(self, taken_mass: np.ndarray, returned_mass: np.ndarray) -> None:
+        """Complete the interval with the same transfers used by the channel block."""
+        into = np.asarray(taken_mass, dtype=float)
+        returned = np.asarray(returned_mass, dtype=float)
         own = self.source * self.dt
-        self.s = np.maximum(self.s + into + own - r * c, 0.0)
+        self.s = np.maximum(self.s + into + own - returned, 0.0)
         self.taken += into
         self.added += own
-        self.returned += r * c
-        return c
+        self.returned += returned
 
     def holding_days(self, mean_returned_flow: np.ndarray) -> np.ndarray:
         """How long each unit holds its water: the store over its mean drain flow, in days."""

@@ -93,6 +93,12 @@ def volume(state):
 
 
 def converted_state(state):
+    # A nonlinear EC-to-kappa map of channel concentrations does not convert
+    # a land store's mixed inventory, source rates or historical transfers.
+    # Stateful land needs a consistently specified constituent from warmup.
+    if getattr(state, "_land_restart", None) is not None:
+        raise ValueError("stateful land requires consistent constituent warmup; "
+                         "channel-only EC-to-kappa conversion is unsupported")
     from fdmr_plugins.transport.assimilate import snapshot
     result = snapshot(state)
     for key in ("c", "cn", "cp"):

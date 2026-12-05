@@ -2034,8 +2034,8 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/transport/assimilate.py:74](../python/fdmr_plugins/transport/assimilate.py#L74) | `MIN_SHARE` | `0.5` | the least share of the window's readings a gauge needs |
 | [python/fdmr_plugins/transport/assimilate.py:76](../python/fdmr_plugins/transport/assimilate.py#L76) | `CUTOFF` | `3.0` | correlation lengths beyond which nothing changes (exp(-3), 5%) |
 | [python/fdmr_plugins/transport/land.py:58](../python/fdmr_plugins/transport/land.py#L58) | `WINDOW_S` | `182.5 * 86_400` | six months, Rath et al.'s window ([rath2025salt](references.md#rath2025salt), section 3.3) |
-| [python/fdmr_plugins/transport/land.py:196](../python/fdmr_plugins/transport/land.py#L196) | `ACRE_M2` | `4046.8564224` |  |
-| [python/fdmr_plugins/transport/land.py:197](../python/fdmr_plugins/transport/land.py#L197) | `YEAR_S` | `365.25 * 86_400.0` |  |
+| [python/fdmr_plugins/transport/land.py:226](../python/fdmr_plugins/transport/land.py#L226) | `ACRE_M2` | `4046.8564224` |  |
+| [python/fdmr_plugins/transport/land.py:227](../python/fdmr_plugins/transport/land.py#L227) | `YEAR_S` | `365.25 * 86_400.0` |  |
 | [python/fdmr_plugins/transport/reach.py:38](../python/fdmr_plugins/transport/reach.py#L38) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_plugins/transport/state.py:71](../python/fdmr_plugins/transport/state.py#L71) | `CHUNK` | `4096` | records blended at a time, so no whole-run temporaries are made |
 | [python/fdmr_adapters/cdec.py:32](../python/fdmr_adapters/cdec.py#L32) | `CHUNK_DAYS` | `90` | one request per 90 days keeps each answer small |
