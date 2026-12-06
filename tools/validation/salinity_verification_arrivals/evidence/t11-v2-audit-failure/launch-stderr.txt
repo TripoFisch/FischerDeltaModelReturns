@@ -1,0 +1,23 @@
+Running as unit: fdmr-salinity-arrivals-t11-v2-20261206.service
+Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+Service runtime: 209ms
+CPU time consumed: 193ms
+Memory peak: 20.7M (swap: 0B)
+Traceback (most recent call last):
+  File "<stdin>", line 21, in <module>
+  File "/usr/lib/python3.13/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['systemd-run', '--unit=fdmr-salinity-arrivals-t11-v2-20261206', '--wait', '--collect', '--uid=fdmr', '--gid=fdmr', '--property=Slice=fdmr-research-hour.slice', '--property=CPUQuota=100%', '--property=MemoryMax=2G', '--property=MemorySwapMax=0', '--property=RuntimeMaxSec=1800', '--property=EnvironmentFile=/etc/fdmr-research.env', '--setenv=OPENBLAS_NUM_THREADS=1', '--setenv=OMP_NUM_THREADS=1', '--setenv=MKL_NUM_THREADS=1', '--setenv=NUMEXPR_NUM_THREADS=1', '/home/fdmr/venv/bin/python', '/srv/fdmr-compute/research/salinity-arrivals-20261206-t11-v2/tools/validation/salinity_verification_arrivals/run_batch_v2.py', '--root', '/srv/fdmr-compute/research/salinity-arrivals-20261206-t11-v2/tools/validation/salinity_verification_arrivals', '--frozen', '/srv/fdmr-compute/research/salinity-contest-20261206v', '--freeze', '/srv/fdmr-compute/research/salinity-arrivals-20261206-t11-v2/tools/validation/salinity_verification_arrivals/freezes/batch-t11-v2.json', '--out', '/srv/fdmr-compute/research/salinity-arrivals-20261206-t11-v2/results/batch-t11']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "C:\Users\gavin\Documents\Codex\2026-12-02\implement-github-issue-225-in-tripofisch\outputs\salinity-arrivals-20261206\launch_t11_v2.py", line 55, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\gavin\Documents\Codex\2026-12-02\implement-github-issue-225-in-tripofisch\outputs\salinity-arrivals-20261206\launch_t11_v2.py", line 51, in main
+    subprocess.run(["ssh", "bay-model", "python3 -"], input=("ROOT=" + repr(remote) + "\nMETA=" + repr(meta) + "\n" + code).encode(), check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python314\Lib\subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['ssh', 'bay-model', 'python3 -']' returned non-zero exit status 1.

@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "scalar_checks": 5320,
+  "panels": 220,
+  "harm_checks": 1018,
+  "capture_member_hashes": 18,
+  "max_absolute_difference": 2.9103830456733704e-11,
+  "versions": {
+    "original_store_capture": {
+      "old": 23,
+      "new": 27,
+      "kept": 23,
+      "lost": 0,
+      "added": 4,
+      "revised_accepted": 0
+    },
+    "supplemental_preorigin_primary_s6": {
+      "old": 197,
+      "new": 223,
+      "kept": 197,
+      "lost": 0,
+      "added": 26,
+      "revised_accepted": 0
+    }
+  },
+  "numerical_decision_ties": [
+    {
+      "group": "all",
+      "lead": "new_full",
+      "branch": "native_cadence",
+      "control": "free",
+      "independent_increase": 0.0,
+      "published_increase": 2.2737367544323206e-13,
+      "version": "original_store_capture"
+    },
+    {
+      "group": "interior",
+      "lead": "new_full",
+      "branch": "native_cadence",
+      "control": "free",
+      "independent_increase": 0.0,
+      "published_increase": 2.2737367544323206e-13,
+      "version": "original_store_capture"
+    },
+    {
+      "group": "station:ANH",
+      "lead": "new_full",
+      "branch": "native_cadence",
+      "control": "free",
+      "independent_increase": 0.0,
+      "published_increase": 2.2737367544323206e-13,
+      "version": "original_store_capture"
+    },
+    {
+      "group": "interior",
+      "lead": "additions",
+      "branch": "native_cadence",
+      "control": "free",
+      "independent_increase": 3.410605131648481e-13,
+      "published_increase": 0.0,
+      "version": "supplemental_preorigin_primary_s6"
+    }
+  ],
+  "normalization_ast_unchanged": true,
+  "source_sha256": "0e2140c65b62690bfdb25a50696a85a04e4c93f7836923a7073d5d5e895aa1f9"
+}
