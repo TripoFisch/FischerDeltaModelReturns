@@ -505,3 +505,8 @@ charts (#107, #108), whose large files go beside the basemap in
 `/srv/fdmr-data/basemap/`; the shore types (`tools/esi_shoreline.py`), the
 virtual gauges' catchments (`tools/catchments.py`) and the Delta's land units
 (`tools/land_units.py`), which go into region data.
+
+Basemap replacements use the [coverage and activation workflow](../docs/basemap.md):
+`fdmr_runner.basemap` requires `--geometry`, stages a verified archive and source
+manifest, and `runner/web/deploy_basemap.py` activates it only from exact main
+source after checking current geometry. The previous archive is retained.

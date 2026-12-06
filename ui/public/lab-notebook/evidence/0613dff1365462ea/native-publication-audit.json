@@ -1,0 +1,269 @@
+{
+  "schema": 1,
+  "classification": "source-domain correction, not observed forecast skill",
+  "static_source_sha256": "b5a753d3c0d2c2894ac03262ab2ba54467a3b93691108a0cadc155ecae911350",
+  "original_grid_sha256": "123eb0778d8b259e8b4eac31752e2fa5f067d6c95f4bab6fa83b02bccf5ae826",
+  "dynamic_sources": {
+    "currents": {
+      "file": "currents_20261205T00_20261212T00_1796512040.nc",
+      "sha256": "86c889162c1fc3e25e3798780a08f9a87d11d2120d4548f57048573ac7ed2987"
+    },
+    "salinity": {
+      "file": "salinity_20261205T00_20261212T00_1796512064.nc",
+      "sha256": "700cf549ac62f0527f55d79ad27001d9cf3955f40e89627d1551bea6564a109d"
+    },
+    "temperature": {
+      "file": "temperature_20261205T00_20261212T00_1796512080.nc",
+      "sha256": "052e4f7769a8a60386b6378caa0317756313ffefd9f58bbb4562b9d231ff6d23"
+    },
+    "level": {
+      "file": "level_20261205T00_20261212T00_1796512096.nc",
+      "sha256": "b6bf31392dc18e0196b06bdfb7a6b970663845a00edd607781ec76e07d4c69ef"
+    }
+  },
+  "bathymetry_unchanged": true,
+  "before": {
+    "nodes": 2770,
+    "triangles": 5246,
+    "area_km2": 8203.86649193262
+  },
+  "after": {
+    "nodes": 2013,
+    "triangles": 3748,
+    "area_km2": 5861.2586428701115
+  },
+  "point_checks": [
+    {
+      "name": "Zierikzee",
+      "lon": 3.92,
+      "lat": 51.651,
+      "before_in_mesh": true,
+      "after_in_mesh": false,
+      "expected_provider_support": false
+    },
+    {
+      "name": "Kerkwerve",
+      "lon": 3.9,
+      "lat": 51.685,
+      "before_in_mesh": true,
+      "after_in_mesh": false,
+      "expected_provider_support": false
+    },
+    {
+      "name": "Steenbergen",
+      "lon": 4.319,
+      "lat": 51.584,
+      "before_in_mesh": true,
+      "after_in_mesh": false,
+      "expected_provider_support": false
+    },
+    {
+      "name": "Roosendaal",
+      "lon": 4.458,
+      "lat": 51.532,
+      "before_in_mesh": true,
+      "after_in_mesh": false,
+      "expected_provider_support": false
+    },
+    {
+      "name": "Grevelingen unsupported enclosed water",
+      "lon": 3.935,
+      "lat": 51.735,
+      "before_in_mesh": true,
+      "after_in_mesh": false,
+      "expected_provider_support": false
+    },
+    {
+      "name": "North Sea",
+      "lon": 3.5,
+      "lat": 51.85,
+      "before_in_mesh": true,
+      "after_in_mesh": true,
+      "expected_provider_support": true
+    },
+    {
+      "name": "North Sea west of Schouwen",
+      "lon": 3.5,
+      "lat": 51.7,
+      "before_in_mesh": true,
+      "after_in_mesh": true,
+      "expected_provider_support": true
+    }
+  ],
+  "hours": 169,
+  "start_s": 1796428800,
+  "end_s": 1797033600,
+  "before_nonfinite_node_hours": {
+    "u": 127933,
+    "v": 127933,
+    "level": 115089,
+    "temperature": 127933,
+    "salinity": 127933,
+    "temperature_top": 127933,
+    "u_top": 127933,
+    "v_top": 127933
+  },
+  "after_nonfinite_node_hours": {
+    "u": 0,
+    "v": 0,
+    "level": 0,
+    "temperature": 0,
+    "salinity": 0,
+    "temperature_top": 0,
+    "u_top": 0,
+    "v_top": 0
+  },
+  "common_supported_node_fields_bitwise_equal": {
+    "u": true,
+    "v": true,
+    "level": true,
+    "temperature": true,
+    "salinity": true,
+    "temperature_top": true,
+    "u_top": true,
+    "v_top": true
+  },
+  "connected_components": 1,
+  "masked_provider_centres_inside_mesh": 0,
+  "mesh_indices_rebuilt": true,
+  "published": {
+    "elements": 2013,
+    "geometry_sha256": "cf0e1653b7820cb506191de1dfbdd3f259c0a3c509147c47ef8b1d88a924ab61",
+    "binary_files": [
+      {
+        "file": "2026-12-05.fdf",
+        "elements": 2013,
+        "steps": 24,
+        "fields": 3,
+        "bytes": 289989,
+        "sha256": "822b0b5cc88deef7d952e71a7afd7e3ac4f1aa2ebe83c3567d17d780a446f636"
+      },
+      {
+        "file": "2026-12-05.quality.fdf",
+        "elements": 2013,
+        "steps": 24,
+        "fields": 3,
+        "bytes": 290015,
+        "sha256": "bc77e2ce44471c262cdcd4be9deb5f4e5c903611a02a13685c7b919e24f80668"
+      },
+      {
+        "file": "2026-12-06.fdf",
+        "elements": 2013,
+        "steps": 24,
+        "fields": 3,
+        "bytes": 289989,
+        "sha256": "d54b3a0ccd89854a5203c1aa80dca54e7e96f234ee49d5f9687bf3d70b661b9f"
+      },
+      {
+        "file": "2026-12-06.quality.fdf",
+        "elements": 2013,
+        "steps": 24,
+        "fields": 3,
+        "bytes": 290015,
+        "sha256": "f1ddf51f116d68d8eca10d93384967ec63dd7bde936cd914c5b82fc93999144a"
+      },
+      {
+        "file": "2026-12-07.fdf",
+        "elements": 2013,
+        "steps": 24,
+        "fields": 3,
+        "bytes": 289989,
+        "sha256": "2a1fc55381bc3c1fbead3f5e9e6b11f9912db21e57146d3711356db880ad2041"
+      },
+      {
+        "file": "2026-12-07.quality.fdf",
+        "elements": 2013,
+        "steps": 24,
+        "fields": 3,
+        "bytes": 290015,
+        "sha256": "d0829e987b8a203290c6662dc1ff176b6a5f1e391d9696e1be6e5cc4839bedb5"
+      },
+      {
+        "file": "2026-12-08.fdf",
+        "elements": 2013,
+        "steps": 24,
+        "fields": 3,
+        "bytes": 289989,
+        "sha256": "772d84c67537c5abd7a786cb3ef7b7ab5d2824b57c40f8d83f6cd354a3d8b13c"
+      },
+      {
+        "file": "2026-12-08.quality.fdf",
+        "elements": 2013,
+        "steps": 24,
+        "fields": 3,
+        "bytes": 290015,
+        "sha256": "33a78f03514ed8ce7c1807b91a9bfd11b6e514b5f2562f6c679e671668d8cbee"
+      },
+      {
+        "file": "2026-12-09.fdf",
+        "elements": 2013,
+        "steps": 24,
+        "fields": 3,
+        "bytes": 289989,
+        "sha256": "8a7b0029787c8028e3a9240c4bdc81cd52235ab7cfcb4d24801c0d88a1e25582"
+      },
+      {
+        "file": "2026-12-09.quality.fdf",
+        "elements": 2013,
+        "steps": 24,
+        "fields": 3,
+        "bytes": 290015,
+        "sha256": "86de0c006e81f672fbcec3556ff023863a40c29c07bb7575165af69ea9df982e"
+      },
+      {
+        "file": "2026-12-10.fdf",
+        "elements": 2013,
+        "steps": 24,
+        "fields": 3,
+        "bytes": 289989,
+        "sha256": "f14cb9fd299b9e1977d7801c6cf306b759eb56c89e91596cb226813e7bb44824"
+      },
+      {
+        "file": "2026-12-10.quality.fdf",
+        "elements": 2013,
+        "steps": 24,
+        "fields": 3,
+        "bytes": 290015,
+        "sha256": "acfb02870381831a7007c23b03b34f94ab9e62cb98d98830825895569b6c2237"
+      },
+      {
+        "file": "2026-12-11.fdf",
+        "elements": 2013,
+        "steps": 24,
+        "fields": 3,
+        "bytes": 289989,
+        "sha256": "2ac3d386a7857d27ffd6fbe477faf6e843078d0bafbce2953df805fc78474dd0"
+      },
+      {
+        "file": "2026-12-11.quality.fdf",
+        "elements": 2013,
+        "steps": 24,
+        "fields": 3,
+        "bytes": 290015,
+        "sha256": "2b8e168a704a6bac53cdfddaea1c79b116640cb97fa7035ed1e46afa6d0758da"
+      },
+      {
+        "file": "2026-12-12.fdf",
+        "elements": 2013,
+        "steps": 1,
+        "fields": 3,
+        "bytes": 12195,
+        "sha256": "7bf4d6692490b539d50294ac02937d50b2edf9333891c6b60aeb6681d93eef62"
+      },
+      {
+        "file": "2026-12-12.quality.fdf",
+        "elements": 2013,
+        "steps": 1,
+        "fields": 3,
+        "bytes": 12221,
+        "sha256": "897abcb5a09d17856aefc7c1755d8b2ae745284c9bff1aa2cb2147c1020b0fcd"
+      }
+    ]
+  },
+  "limitations": [
+    "Provider mask resolves approximately 1.5\u00c3\u0192\u00c6\u2019\u00c3\u201a\u00c2\u00a2\u00c3\u0192\u00c2\u00a2\u00c3\u00a2\u00e2\u201a\u00ac\u00c5\u00a1\u00c3\u201a\u00c2\u00ac\u00c3\u0192\u00c2\u00a2\u00c3\u00a2\u00e2\u20ac\u0161\u00c2\u00ac\u00c3\u2026\u00e2\u20ac\u01532 km support, not narrow waterways or exact banks.",
+    "Grevelingen is real water but unsupported by this sea product; removing false support does not add a model for it.",
+    "No closed salt budget is claimed for a prescribed ocean field. All common supported node values remain identical.",
+    "Basemap nonwater area is a cartographic overlap diagnostic, not surveyed coastline error."
+  ]
+}

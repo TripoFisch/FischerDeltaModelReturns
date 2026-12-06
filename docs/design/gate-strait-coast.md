@@ -61,6 +61,17 @@ The [source intake](../../tools/validation/gate_coastal_intake/README.md) identi
 
 ## Reuse and candidate resolution
 
+The next [frozen transport controls](../../tools/validation/gate_transport_controls/RESULTS.md)
+isolate the actual scalar kernel with prescribed carriers and zero physical
+mixing. All 24 cases match the independent discrete donor-cell solution and
+conserve dye, yet show substantial artificial spreading. Finer cells improve
+shape errors; smaller fixed-grid transport steps increase this scheme's
+diffusion. The private extraction leaves three coupled replays byte-identical.
+A [bounded reconstruction proposal](../../tools/validation/gate_transport_controls/evidence/next-transport-candidate.md)
+defines the next comparison; it has not been implemented. The separate
+alternating hydraulic error remains an unresolved investigation, not something
+to mask by tuning scalar mixing.
+
 Reuse [`fdmr_math::layered`](../../crates/fdmr-math/src/layered.rs): it evolves N-layer area, face momentum, salinity and a passive dissolved tracer with density pressure, interfacial stress, entrainment, bed/bank friction, wind and reversing level ports. Its temperature is currently one block parameter, and its along-channel momentum is scalar. The [`Layered` Python binding](../../crates/fdmr-py/src/lib.rs) exposes this research solver. The older [`layered.Coupled`](../../python/fdmr_plugins/layered.py) targets a Saint-Venant network and carries residual water to the next step; it is distinct from the finite-column prototype above. Complete regional mesh-side momentum/heat and scalar exchange contracts still need design and tests.
 
 Freeze **1, 2, 4 and 8 vertical layers** as a resolution comparison, with declared interface initialization, mixing laws, identical geometry/boundary evidence and comparable time/space accuracy. Four is a candidate, not an assumed optimum. More layers do not supply a missing mixing law or guarantee better predictions.

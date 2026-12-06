@@ -1,0 +1,1004 @@
+{
+  "schema": 1,
+  "status": "staged-only",
+  "regions": [
+    {
+      "region": "columbia",
+      "archive_sha256": "37d151dbf942cb2b1debcc0da55607d5c16c29b63500c0ba078fcc9807ef04c3",
+      "archive_bytes": 160707564,
+      "manifest_sha256": "4e45d24649809f69bf05008dd7971eaa7927137dca7a757684ac0554335772f2",
+      "bounds": [
+        -124.4,
+        44.8,
+        -121.85,
+        46.45
+      ],
+      "coverage": {
+        "status": "pass",
+        "model_bbox": [
+          -124.083,
+          44.944893,
+          -121.9608,
+          46.271644
+        ],
+        "basemap_bbox": [
+          -124.4,
+          44.8,
+          -121.85,
+          46.45
+        ],
+        "minimum_margin_km": 5.0,
+        "clearance_km": {
+          "west": 24.365412935225027,
+          "south": 16.111388760277645,
+          "east": 8.516365152123527,
+          "north": 19.83230973013209
+        },
+        "distance_method": "spherical degree distances; longitude uses most poleward model latitude",
+        "geometry": [
+          {
+            "file": "tidal.json",
+            "sha256": "e4b61a31240ddb0d87c453f41e4bc8be9ad5d14969c984f99eb04cad874ffbbc",
+            "points": 1338,
+            "bbox": [
+              -124.083,
+              45.3576,
+              -121.9608,
+              46.271644
+            ]
+          },
+          {
+            "file": "willamette.json",
+            "sha256": "f54d52853c3826391459d5859353541f9dd0eccc903e523f4a3d505833f43704",
+            "points": 435,
+            "bbox": [
+              -123.07555,
+              44.944893,
+              -122.611501,
+              45.358268
+            ]
+          }
+        ]
+      },
+      "tiles": [
+        {
+          "label": "west",
+          "point": [
+            -124.083,
+            46.25
+          ],
+          "zxy": [
+            8,
+            39,
+            90
+          ],
+          "bytes": 20836,
+          "sha256": "e19b759c1c93c527a52a5736195b30ee734313a9dc4730cb4b5c19995849e6bb"
+        },
+        {
+          "label": "west",
+          "point": [
+            -124.083,
+            46.25
+          ],
+          "zxy": [
+            12,
+            636,
+            1453
+          ],
+          "bytes": 1307,
+          "sha256": "e39dcf3e0a8414730a4314dea1ce6712ec2343d1a59a541263caa248852bc7be"
+        },
+        {
+          "label": "west",
+          "point": [
+            -124.083,
+            46.25
+          ],
+          "zxy": [
+            15,
+            5089,
+            11624
+          ],
+          "bytes": 224,
+          "sha256": "b2c0fc32ed79bce084673a984778b3b705dc4347be5b3b7e09a9a46f27b57362"
+        },
+        {
+          "label": "south",
+          "point": [
+            -123.043334,
+            44.944893
+          ],
+          "zxy": [
+            8,
+            40,
+            92
+          ],
+          "bytes": 102494,
+          "sha256": "293d73045b40d58e0627fee60ab9cfcf93719c471793ef9bc1e271f8b3ef0962"
+        },
+        {
+          "label": "south",
+          "point": [
+            -123.043334,
+            44.944893
+          ],
+          "zxy": [
+            12,
+            648,
+            1474
+          ],
+          "bytes": 47246,
+          "sha256": "1d27e1d3a27797b89be19f63c6b3efe587d66b58d82a01b89a3546a380498a2d"
+        },
+        {
+          "label": "south",
+          "point": [
+            -123.043334,
+            44.944893
+          ],
+          "zxy": [
+            15,
+            5184,
+            11794
+          ],
+          "bytes": 23267,
+          "sha256": "1b149206f9090ce98bebe71fb698dc7a18045fa2b33c717c7296ceb67556dd0f"
+        },
+        {
+          "label": "east",
+          "point": [
+            -121.9608,
+            45.6331
+          ],
+          "zxy": [
+            8,
+            41,
+            91
+          ],
+          "bytes": 53291,
+          "sha256": "e54e7e8e4e90b0bacb7b4b7552c01787c034f628fb1a4d048c4e13f5c94b1f45"
+        },
+        {
+          "label": "east",
+          "point": [
+            -121.9608,
+            45.6331
+          ],
+          "zxy": [
+            12,
+            660,
+            1463
+          ],
+          "bytes": 8940,
+          "sha256": "fa680f0e1d7919163246d6646d19436102dc95a2146d243cf58d6f994a759105"
+        },
+        {
+          "label": "east",
+          "point": [
+            -121.9608,
+            45.6331
+          ],
+          "zxy": [
+            15,
+            5282,
+            11705
+          ],
+          "bytes": 3877,
+          "sha256": "4cc126239f16f6ca06bb1c893a20029449f0c69db80133633b9c9958ed91ff7e"
+        },
+        {
+          "label": "north",
+          "point": [
+            -123.738686,
+            46.271644
+          ],
+          "zxy": [
+            8,
+            40,
+            90
+          ],
+          "bytes": 59885,
+          "sha256": "a29a31d66c0f8b3abe3081f37ba0e48a9aa1d990d2d16a98de7c18195cb4fd6b"
+        },
+        {
+          "label": "north",
+          "point": [
+            -123.738686,
+            46.271644
+          ],
+          "zxy": [
+            12,
+            640,
+            1452
+          ],
+          "bytes": 3981,
+          "sha256": "cf13640b8e62fbb080fc65496b87c1031a95974fbcffd8df8c118a0d0ae0ba6d"
+        },
+        {
+          "label": "north",
+          "point": [
+            -123.738686,
+            46.271644
+          ],
+          "zxy": [
+            15,
+            5121,
+            11621
+          ],
+          "bytes": 244,
+          "sha256": "8b842e92948287c404d0086efe1fc390d63df924df57fcae0ebe4cbf8beca803"
+        },
+        {
+          "label": "salem",
+          "point": [
+            -123.04,
+            44.945
+          ],
+          "zxy": [
+            8,
+            40,
+            92
+          ],
+          "bytes": 102494,
+          "sha256": "293d73045b40d58e0627fee60ab9cfcf93719c471793ef9bc1e271f8b3ef0962"
+        },
+        {
+          "label": "salem",
+          "point": [
+            -123.04,
+            44.945
+          ],
+          "zxy": [
+            12,
+            648,
+            1474
+          ],
+          "bytes": 47246,
+          "sha256": "1d27e1d3a27797b89be19f63c6b3efe587d66b58d82a01b89a3546a380498a2d"
+        },
+        {
+          "label": "salem",
+          "point": [
+            -123.04,
+            44.945
+          ],
+          "zxy": [
+            15,
+            5184,
+            11794
+          ],
+          "bytes": 23267,
+          "sha256": "1b149206f9090ce98bebe71fb698dc7a18045fa2b33c717c7296ceb67556dd0f"
+        }
+      ]
+    },
+    {
+      "region": "rhine-meuse",
+      "archive_sha256": "e962742b59114c9c2bcfea03400b54af9bb57418380dafe26b3fe3685cbbf633",
+      "archive_bytes": 1366748363,
+      "manifest_sha256": "c4091c8012b3ab56894a49909b26e6c2e16835da11769d1371ee65d89d0b2521",
+      "bounds": [
+        3.15,
+        50.65,
+        6.35,
+        52.75
+      ],
+      "coverage": {
+        "status": "pass",
+        "model_bbox": [
+          3.30303,
+          50.762322,
+          6.218439,
+          52.583344
+        ],
+        "basemap_bbox": [
+          3.15,
+          50.65,
+          6.35,
+          52.75
+        ],
+        "minimum_margin_km": 5.0,
+        "clearance_km": {
+          "west": 10.339147762044625,
+          "south": 12.489653801990764,
+          "east": 8.888640258265353,
+          "north": 18.53132729140002
+        },
+        "distance_method": "spherical degree distances; longitude uses most poleward model latitude",
+        "geometry": [
+          {
+            "file": "bovenrijn.json",
+            "sha256": "52625b7bd099d7b0c216ad707aca08e114b17f2bd294e5fb8bae7fe99c793432",
+            "points": 25,
+            "bbox": [
+              6.049727,
+              51.848931,
+              6.103068,
+              51.869879
+            ]
+          },
+          {
+            "file": "ijssel.json",
+            "sha256": "1d8feac5a2a5155b1967467870e533ca2721565c754c0498871ef1a0f9f2e9fc",
+            "points": 1417,
+            "bbox": [
+              5.835395,
+              51.952351,
+              6.218439,
+              52.583344
+            ]
+          },
+          {
+            "file": "maas.json",
+            "sha256": "d76aaad9083dca57f4b2c05074653cb7128cbb48c37efbd093e63009cfdef98d",
+            "points": 1912,
+            "bbox": [
+              5.057395,
+              50.762322,
+              6.179139,
+              51.83066
+            ]
+          },
+          {
+            "file": "nederrijn.json",
+            "sha256": "a8335cf40ab64a45c8d25359c8d3f07b359415d1e61574b70df3e8b0373663f3",
+            "points": 404,
+            "bbox": [
+              5.086465,
+              51.94135,
+              5.95347,
+              52.002978
+            ]
+          },
+          {
+            "file": "pannerdensch.json",
+            "sha256": "e7d0ee1634f58d2918ff1bcd32cbfbfb486a715aa502bc7d42097ae2cfb808f5",
+            "points": 92,
+            "bbox": [
+              5.952847,
+              51.874517,
+              6.038247,
+              51.950179
+            ]
+          },
+          {
+            "file": "sea.json",
+            "sha256": "3835b674df084180575ac43171ae1add583dae87888d5932dff15f758001a59e",
+            "points": 2770,
+            "bbox": [
+              3.30303,
+              51.25676,
+              4.57576,
+              52.44595
+            ]
+          },
+          {
+            "file": "tidal.json",
+            "sha256": "25ee5c3c26d1b259d59b6bf42b7c7826c11ced24bf6a41f71bebc8fa9b773cde",
+            "points": 1358,
+            "bbox": [
+              3.613,
+              51.367873,
+              5.091,
+              52.009015
+            ]
+          },
+          {
+            "file": "waal.json",
+            "sha256": "20815a0a5ecffec30b0c70be93c4410e2d199e140ce53294c36f9cc6bc0268e3",
+            "points": 897,
+            "bbox": [
+              5.001848,
+              51.804023,
+              6.035356,
+              51.901792
+            ]
+          }
+        ]
+      },
+      "tiles": [
+        {
+          "label": "west",
+          "point": [
+            3.30303,
+            51.25676
+          ],
+          "zxy": [
+            8,
+            130,
+            85
+          ],
+          "bytes": 99465,
+          "sha256": "132cc26844593176645179686ccee1c092e9e2ef56e82e4e46ea70f8cfbc94d3"
+        },
+        {
+          "label": "west",
+          "point": [
+            3.30303,
+            51.25676
+          ],
+          "zxy": [
+            12,
+            2085,
+            1366
+          ],
+          "bytes": 44426,
+          "sha256": "e25e4331136773e29ad38f824f97f8fb1764b5be52333ba18ea124de8236a660"
+        },
+        {
+          "label": "west",
+          "point": [
+            3.30303,
+            51.25676
+          ],
+          "zxy": [
+            15,
+            16684,
+            10932
+          ],
+          "bytes": 2343,
+          "sha256": "61851aafe761ada9150f7ecf6933910be33a1c804b83d3eca42641616204f0cc"
+        },
+        {
+          "label": "south",
+          "point": [
+            5.683899,
+            50.762322
+          ],
+          "zxy": [
+            8,
+            132,
+            85
+          ],
+          "bytes": 183389,
+          "sha256": "7b6c0835f8593c26e14a859a7f37b72234958b5cf245f626ad9f284c03a106a4"
+        },
+        {
+          "label": "south",
+          "point": [
+            5.683899,
+            50.762322
+          ],
+          "zxy": [
+            12,
+            2112,
+            1375
+          ],
+          "bytes": 70683,
+          "sha256": "d0fe317db32c9d4a13f44235204b2cd2a89c525a628f7153d74933adbef2d9bb"
+        },
+        {
+          "label": "south",
+          "point": [
+            5.683899,
+            50.762322
+          ],
+          "zxy": [
+            15,
+            16901,
+            11004
+          ],
+          "bytes": 10636,
+          "sha256": "d967bc2cc938498b4812abc537fba14e67f052a2139de47b233c90a8a7efab24"
+        },
+        {
+          "label": "east",
+          "point": [
+            6.218439,
+            52.099668
+          ],
+          "zxy": [
+            8,
+            132,
+            84
+          ],
+          "bytes": 113656,
+          "sha256": "d8d8a3a2d7829e90f2d6c98c8c427ebc9807544a7d47bcab4c0cbc2725a3fb86"
+        },
+        {
+          "label": "east",
+          "point": [
+            6.218439,
+            52.099668
+          ],
+          "zxy": [
+            12,
+            2118,
+            1351
+          ],
+          "bytes": 46121,
+          "sha256": "6ac83295655867e33e91df23aa40469b33b7bdc0219b3d24e72de3d5bcce58cc"
+        },
+        {
+          "label": "east",
+          "point": [
+            6.218439,
+            52.099668
+          ],
+          "zxy": [
+            15,
+            16950,
+            10809
+          ],
+          "bytes": 5119,
+          "sha256": "3fed63d501f1493d6ba786bb1136fa9e3889ba578a1e30a0bdfe4f80524ddb67"
+        },
+        {
+          "label": "north",
+          "point": [
+            5.860111,
+            52.583344
+          ],
+          "zxy": [
+            8,
+            132,
+            83
+          ],
+          "bytes": 88640,
+          "sha256": "b15e47f677e056594d6458568b29db6d09252287e82c96b40d908a0aef0abe59"
+        },
+        {
+          "label": "north",
+          "point": [
+            5.860111,
+            52.583344
+          ],
+          "zxy": [
+            12,
+            2114,
+            1342
+          ],
+          "bytes": 54750,
+          "sha256": "34ef34fa631d527d0670ebbff4919a995d2029e9bc6693b1e790a5e1f783663c"
+        },
+        {
+          "label": "north",
+          "point": [
+            5.860111,
+            52.583344
+          ],
+          "zxy": [
+            15,
+            16917,
+            10736
+          ],
+          "bytes": 2907,
+          "sha256": "ecdd385374def9f6574abd97fa8350454e7f5e7e74fb822d211de8cd06545b77"
+        }
+      ]
+    },
+    {
+      "region": "sf-bay-delta",
+      "archive_sha256": "32e3dec36f94b3db2e34374aacf4a44efb6667008fe654cd1beb7c63ec61ac4c",
+      "archive_bytes": 482305979,
+      "manifest_sha256": "3e215344b25af2bdb765caa81ffd139744cec960d5f304cc6519ba52c9372bd0",
+      "bounds": [
+        -124.35,
+        36.65,
+        -120.25,
+        40.98
+      ],
+      "coverage": {
+        "status": "pass",
+        "model_bbox": [
+          -124.19344,
+          36.81242,
+          -120.380171,
+          40.602648
+        ],
+        "basemap_bbox": [
+          -124.35,
+          36.65,
+          -120.25,
+          40.98
+        ],
+        "minimum_margin_km": 5.0,
+        "clearance_km": {
+          "west": 13.21740414035754,
+          "south": 18.060304931530908,
+          "east": 10.989542120302437,
+          "north": 41.95968591628353
+        },
+        "distance_method": "spherical degree distances; longitude uses most poleward model latitude",
+        "geometry": [
+          {
+            "file": "american.json",
+            "sha256": "d14cfc337ab641c6d5c9b2e3c9b557de63c3e38d669892829b56be2028447ed3",
+            "points": 335,
+            "bbox": [
+              -121.50816,
+              38.559208,
+              -121.220595,
+              38.637874
+            ]
+          },
+          {
+            "file": "bay.json",
+            "sha256": "2432178af37f0af10168f3a4e9a1354dbcc00153b67792b2564d6a54c42e4082",
+            "points": 8170,
+            "bbox": [
+              -122.95009,
+              37.42752,
+              -121.79059,
+              38.21253
+            ]
+          },
+          {
+            "file": "bear.json",
+            "sha256": "9060d481aecf21afd49d956ce6404b19494be3cc07357c277b633807deed53a6",
+            "points": 157,
+            "bbox": [
+              -121.578014,
+              38.93926,
+              -121.399206,
+              39.005485
+            ]
+          },
+          {
+            "file": "cache.json",
+            "sha256": "50c677196506a1b407ebaad7b312c309b171a887d26c43a0824a154ff9b20228",
+            "points": 1665,
+            "bbox": [
+              -122.569418,
+              38.67623,
+              -121.644339,
+              38.989065
+            ]
+          },
+          {
+            "file": "calaveras.json",
+            "sha256": "3efd3293d3f134b95a0f6ee52e7b206461ec08465a99c1860f0fb9f76b86f54a",
+            "points": 830,
+            "bbox": [
+              -121.370481,
+              37.966309,
+              -120.824959,
+              38.150287
+            ]
+          },
+          {
+            "file": "canals.json",
+            "sha256": "f7f598e66d28a1ac547e2ccbc5a7f625066493f70d3710ddd07462116bf13e5d",
+            "points": 9886,
+            "bbox": [
+              -122.225048,
+              37.099951,
+              -121.033908,
+              38.301405
+            ]
+          },
+          {
+            "file": "coast.json",
+            "sha256": "ff37190b2f02ec639e1e06e79b666fa9169570639990e49e64e2dab129817a4b",
+            "points": 1217,
+            "bbox": [
+              -124.19344,
+              36.81242,
+              -122.37777,
+              38.47873
+            ]
+          },
+          {
+            "file": "cosumnes.json",
+            "sha256": "05d0a75e549cc34defaa00f2a968259f6df1980396d8ec8bf2a1450d86a67a42",
+            "points": 617,
+            "bbox": [
+              -121.43167,
+              38.253498,
+              -121.045599,
+              38.504907
+            ]
+          },
+          {
+            "file": "delta.json",
+            "sha256": "a940d5ec46f0015a8ca9e6184b6b1b2843cf3251c2526d65edb23eea9cabbae8",
+            "points": 15845,
+            "bbox": [
+              -122.14043,
+              37.66744,
+              -121.25398,
+              38.64934
+            ]
+          },
+          {
+            "file": "feather.json",
+            "sha256": "5b4054ad38dc814dbfee80ceb069cbbd095f4098cc47869194349fab66f117a4",
+            "points": 826,
+            "bbox": [
+              -121.64907,
+              38.785986,
+              -121.576871,
+              39.449112
+            ]
+          },
+          {
+            "file": "merced.json",
+            "sha256": "45d954d8d06fe373e06158b7771d89de9e21d05f3e8f0b47b58b8b6df76a9a0a",
+            "points": 1112,
+            "bbox": [
+              -120.973679,
+              37.345198,
+              -120.380171,
+              37.52176
+            ]
+          },
+          {
+            "file": "mokelumne.json",
+            "sha256": "704d500272e93bf2ac67c7883c66a0e2464c47909f0a62b9371d35d085c58967",
+            "points": 834,
+            "bbox": [
+              -121.431241,
+              38.142937,
+              -121.023344,
+              38.255
+            ]
+          },
+          {
+            "file": "putah.json",
+            "sha256": "3727cda66d21782c08f705634f7098e404d1239ca8e4f7c5c027a24a8f6abf44",
+            "points": 400,
+            "bbox": [
+              -122.005567,
+              38.493546,
+              -121.588467,
+              38.539006
+            ]
+          },
+          {
+            "file": "river.json",
+            "sha256": "3067a449ef3ceda00668d213431352ae91ad288305b03544120a3dffc9ae9cec",
+            "points": 4433,
+            "bbox": [
+              -122.44449,
+              38.593423,
+              -121.507955,
+              40.602648
+            ]
+          },
+          {
+            "file": "san_joaquin.json",
+            "sha256": "383f7c920bcdc92b1fa4805b05a66aefaec65adfec88852b4f9cf444845ac531",
+            "points": 1090,
+            "bbox": [
+              -121.254085,
+              37.346513,
+              -120.973122,
+              37.672732
+            ]
+          },
+          {
+            "file": "stanislaus.json",
+            "sha256": "e51e45c20503ac9fa6f736772c76c77f50c393c42383b7d9006af7c25d256ec3",
+            "points": 1279,
+            "bbox": [
+              -121.24,
+              37.662512,
+              -120.637424,
+              37.851478
+            ]
+          },
+          {
+            "file": "tuolumne.json",
+            "sha256": "9ed9a0fde0fbb90a2490b5d3a31b46e27741ff634048c9a785ec09de011daac4",
+            "points": 1169,
+            "bbox": [
+              -121.173775,
+              37.575857,
+              -120.442399,
+              37.668047
+            ]
+          },
+          {
+            "file": "yolo.json",
+            "sha256": "588b66874c91fe2b54296ceeab2a4ee6b531ffa632e27579b854d7489db49b78",
+            "points": 192,
+            "bbox": [
+              -121.644339,
+              38.474886,
+              -121.582515,
+              38.677487
+            ]
+          },
+          {
+            "file": "yuba.json",
+            "sha256": "b33a13c9f739471dbb9d1e30b7bb6afd5d0a904ac21b1f0c59d51c07c7599d0b",
+            "points": 485,
+            "bbox": [
+              -121.597543,
+              39.127718,
+              -121.274195,
+              39.234761
+            ]
+          }
+        ]
+      },
+      "tiles": [
+        {
+          "label": "west",
+          "point": [
+            -124.19344,
+            38.18097
+          ],
+          "zxy": [
+            8,
+            39,
+            98
+          ],
+          "bytes": 180,
+          "sha256": "4d0737739a0725749dd870afd63f9db43f3a80369cd39278e225c09cf628c691"
+        },
+        {
+          "label": "west",
+          "point": [
+            -124.19344,
+            38.18097
+          ],
+          "zxy": [
+            12,
+            634,
+            1577
+          ],
+          "bytes": 95,
+          "sha256": "ab16ac5b5438aae8f9ad514f2d82537de1bedd000410f3a93fdd456212eb06e4"
+        },
+        {
+          "label": "west",
+          "point": [
+            -124.19344,
+            38.18097
+          ],
+          "zxy": [
+            15,
+            5079,
+            12618
+          ],
+          "bytes": 95,
+          "sha256": "ab16ac5b5438aae8f9ad514f2d82537de1bedd000410f3a93fdd456212eb06e4"
+        },
+        {
+          "label": "south",
+          "point": [
+            -123.51223,
+            36.81242
+          ],
+          "zxy": [
+            8,
+            40,
+            99
+          ],
+          "bytes": 15878,
+          "sha256": "9470545bf5629b76b8491c5f6fa5359f9b89b501457d17aa41393961078befcd"
+        },
+        {
+          "label": "south",
+          "point": [
+            -123.51223,
+            36.81242
+          ],
+          "zxy": [
+            12,
+            642,
+            1596
+          ],
+          "bytes": 95,
+          "sha256": "ab16ac5b5438aae8f9ad514f2d82537de1bedd000410f3a93fdd456212eb06e4"
+        },
+        {
+          "label": "south",
+          "point": [
+            -123.51223,
+            36.81242
+          ],
+          "zxy": [
+            15,
+            5141,
+            12775
+          ],
+          "bytes": 95,
+          "sha256": "ab16ac5b5438aae8f9ad514f2d82537de1bedd000410f3a93fdd456212eb06e4"
+        },
+        {
+          "label": "east",
+          "point": [
+            -120.380171,
+            37.517411
+          ],
+          "zxy": [
+            8,
+            42,
+            99
+          ],
+          "bytes": 67741,
+          "sha256": "0fabcfe7ff6213d7547bba4fd78f6a0f0a72c2c6cb782ea81ab46a88fc24e8bf"
+        },
+        {
+          "label": "east",
+          "point": [
+            -120.380171,
+            37.517411
+          ],
+          "zxy": [
+            12,
+            678,
+            1586
+          ],
+          "bytes": 6822,
+          "sha256": "b5dd79ffc9f298b32a9558632426362de7f32c8090bb9e5b4d6c0102ac5a1a12"
+        },
+        {
+          "label": "east",
+          "point": [
+            -120.380171,
+            37.517411
+          ],
+          "zxy": [
+            15,
+            5426,
+            12695
+          ],
+          "bytes": 1539,
+          "sha256": "37919aea6143c9c7baf6e59b97621755af37382c49dd47f690497a323db5351d"
+        },
+        {
+          "label": "north",
+          "point": [
+            -122.44449,
+            40.602648
+          ],
+          "zxy": [
+            8,
+            40,
+            96
+          ],
+          "bytes": 24086,
+          "sha256": "9b2f131c856b7b88ed34557fac3a6461048b268685a02a748042e0efb6880731"
+        },
+        {
+          "label": "north",
+          "point": [
+            -122.44449,
+            40.602648
+          ],
+          "zxy": [
+            12,
+            654,
+            1541
+          ],
+          "bytes": 9512,
+          "sha256": "f6da1e66a5656812db12e290814814198e1f8ce88a1f4c9b7944f2ac66a5c1d6"
+        },
+        {
+          "label": "north",
+          "point": [
+            -122.44449,
+            40.602648
+          ],
+          "zxy": [
+            15,
+            5238,
+            12333
+          ],
+          "bytes": 2315,
+          "sha256": "334518f36eb6152f0a576228656b25cad7369ea9190e91aa20ffc55aa95c53d7"
+        }
+      ]
+    }
+  ],
+  "retained_archive_bytes": 2009761906,
+  "download_reported_approx_bytes": 2074000000.0,
+  "download_conservative_rounding_upper_bytes": 2176000000.0,
+  "transfer_log": [
+    "2026/12/06 07:22:13 extract.go:612: Extract transferred 168 MB (overfetch 0.05) for an archive size of 161 MB",
+    "2026/12/06 07:36:41 extract.go:612: Extract transferred 1.4 GB (overfetch 0.05) for an archive size of 1.4 GB",
+    "2026/12/06 07:38:57 extract.go:612: Extract transferred 506 MB (overfetch 0.05) for an archive size of 482 MB"
+  ],
+  "download_budget_bytes": 3000000000,
+  "pmtiles_sha256": "a7e9ae10184d109c83f456ccdf6df4f3e2a64ba6cf69d9ed0f9f1840305055c1",
+  "source": {
+    "source_url": "https://build.protomaps.com/20261205.pmtiles",
+    "public_download_budget_bytes": 3000000000,
+    "archive_allowance_bytes": 2700000000,
+    "note": "Allowance reserves 300MB for overfetch/directories; stop before further extraction if reached"
+  }
+}

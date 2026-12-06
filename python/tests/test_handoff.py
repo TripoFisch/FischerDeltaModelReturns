@@ -35,3 +35,25 @@ def test_channels_are_owned_cut_where_they_enter_or_left_alone():
     assert cut["lon"] < -121.99 and cut["x"] < -121.99e5
     # The cut channel meets the owned one at node 2, inside the mesh: no junction is needed there.
     assert jn["junctions"] == []
+
+
+def test_declared_network_mesh_support_reports_total_and_partial_gaps():
+    from fdmr_runner.handoff import network_problem
+
+    nodes = [{"id": 1, "lon": -121.998, "lat": 38.005},
+             {"id": 2, "lon": -121.985, "lat": 38.005},
+             {"id": 3, "lon": -121.980, "lat": 38.005}]
+    net = {"nodes": nodes, "elements": [{"id": 1, "name": "mouth", "up": 1, "down": 2},
+                                       {"id": 2, "name": "gap", "up": 2, "down": 3}],
+           "lines": [[[-121.998, 38.005], [-121.985, 38.005]], [[-121.985, 38.005], [-121.980, 38.005]]]}
+    joined = network_to_mesh("tidal", net, "sea", square_mesh(), ["mouth", "gap"])
+    assert joined["support"] == "partial" and joined["unsupported"][0]["channel"] == "gap"
+    assert [x["element"] for x in joined["cuts"]] == [0]
+    assert "gap" in network_problem(joined)["error"]
+    supported = network_to_mesh("tidal", net, "sea", square_mesh(), ["mouth"])
+    assert supported["support"] == "supported" and network_problem(supported) is None
+    far = {**square_mesh(), "lon": [-125., -124.99, -124.99, -125.]}
+    missing = network_to_mesh("tidal", net, "sea", far, ["mouth", "gap"])
+    assert missing["support"] == "unsupported" and len(missing["unsupported"]) == 2
+    assert not missing["cuts"] and not missing["owned"] and not missing["junctions"]
+    assert "Cross-reach parcel transport is unavailable" in network_problem(missing)["error"]

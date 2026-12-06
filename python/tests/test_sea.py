@@ -61,7 +61,7 @@ class Toolbox:
         vs = [cmd[i + 1] for i in range(len(cmd)) if cmd[i] == "--variable"]
         land = np.isnan(bed())
         if "deptho" in vs:
-            write(out, {"deptho": bed()}, None, False)
+            write(out, {"deptho": np.where(land, 21.202, bed()), "mask": (~land).astype(float)}, None, False)
         else:
             from datetime import datetime
 
@@ -147,3 +147,90 @@ def test_a_run_fetches_and_publishes_the_sea_as_a_coastal_reach(tmp_path, monkey
     u = got[T0 + 3600]["u"]
     assert np.allclose(u, 1.0 + 0.1 * (1.5 * 0 + 2.5 * 3 + 3.5 * 5) / 7.5, atol=1e-5)  # the 10 m level holds nothing
     assert np.allclose(got[T0 + 3600]["salinity"], 30.0) and np.allclose(got[T0 + 3600]["u_top"], 1.0)
+
+
+def test_positive_land_bathymetry_is_not_water_and_surface_mask_is_used():
+    cfg = sea.load(REGION)
+    land = np.isnan(bed())
+    raw = {"lon": LON, "lat": LAT, "deptho": np.full(land.shape, 21.202),
+           "mask": np.stack([~land, np.zeros_like(land)]), "depth": np.array([0., 30.])}
+    g = sea.make_grid(cfg, raw)
+    assert np.array_equal(g.mask, ~land)
+    m = sea.mesh.build(g)
+    assert np.all(g.mask.ravel()[m.rho])
+    assert len(np.unique(m.tri)) == len(m.lon)
+    for bad in [np.full(land.shape, 2.), np.full(land.shape, np.nan), np.ones((2, 2))]:
+        with pytest.raises(ValueError):
+            sea.make_grid(cfg, {**raw, "mask": bad})
+    with pytest.raises(ValueError, match="surface"):
+        sea.make_grid(cfg, {**raw, "depth": np.array([3., 30.])})
+    with pytest.raises(KeyError):
+        sea.make_grid(cfg, {k: v for k, v in raw.items() if k != "mask"})
+
+
+def test_legacy_grid_and_changed_exclusions_are_rebuilt_with_source_receipt(tmp_path):
+    cfg = sea.load(REGION)
+    tb = Toolbox(T0 + DAY)
+    # The old cache admitted positive bathymetry everywhere, including filled land.
+    old = sea.make_grid(cfg, {"lon": LON, "lat": LAT, "deptho": np.full(bed().shape, 21.202), "mask": np.ones(bed().shape)})
+    old.save(tmp_path / "grid.npz")
+    g = sea.prepare_grid(cfg, tmp_path, "cm", tb)
+    assert not g.mask[:, :2].any()
+    receipt = json.loads((tmp_path / "grid.settings.json").read_text())
+    assert receipt["settings"]["schema"] == 2
+    assert len(receipt["static_sha256"]) == len(receipt["grid_sha256"]) == 64
+    n = len(tb.calls)
+    assert np.array_equal(sea.prepare_grid(cfg, tmp_path, "cm", tb).mask, g.mask)
+    assert len(tb.calls) == n
+    cfg = {**cfg, "exclude": [{"box": [3.1, 51.6, 3.2, 51.8]}]}
+    changed = sea.prepare_grid(cfg, tmp_path, "cm", tb)
+    assert changed.mask.sum() < g.mask.sum()
+    assert len(tb.calls) == n + 1
+    before = {name: (tmp_path / name).read_bytes() for name in ["grid.npz", "grid.settings.json", "static-wet-v2.nc"]}
+    def failed(*args, **kwargs):
+        raise sea.cmems.Failed("retained provider failure")
+    with pytest.raises(sea.cmems.Failed):
+        sea.prepare_grid({**cfg, "box": [3., 51.6, 3.4, 51.8]}, tmp_path, "cm", failed)
+    assert all((tmp_path / name).read_bytes() == data for name, data in before.items())
+    # An interrupted promotion leaves a mismatched source/grid receipt: rebuild.
+    (tmp_path / "grid.npz").write_bytes(b"interrupted write")
+    assert np.array_equal(sea.prepare_grid(cfg, tmp_path, "cm", tb).mask, changed.mask)
+    # A corrupt receipt is a clear refusal, never permission to reuse a stale grid.
+    (tmp_path / "grid.settings.json").write_text("{broken")
+    with pytest.raises(json.JSONDecodeError):
+        sea.prepare_grid(cfg, tmp_path, "cm", tb)
+
+
+@pytest.mark.parametrize("corruption", ["coordinates", "missing", "salinity_depth", "temperature_depth", "current_depth"])
+def test_dynamic_fields_cannot_misindex_or_fill_missing_water_with_zero(tmp_path, corruption):
+    cfg = sea.load(REGION)
+    tb = Toolbox(T0)
+    g = sea.prepare_grid(cfg, tmp_path, "cm", tb)
+    m = sea.mesh.build(g)
+    sea.fetch(cfg, tmp_path, "cm", [(k, T0, T0) for k in sea.KINDS], None, tb, T0)
+    kind = "salinity" if corruption == "salinity_depth" else "temperature" if corruption == "temperature_depth" else "currents"
+    f = next((tmp_path / "files").glob(kind+"*"))
+    with h5py.File(f, "r+") as h:
+        if corruption == "coordinates":
+            h["longitude"][3] += .001
+        elif corruption == "missing":
+            h["uo"][:, :, 4, 5] = -999.
+        else:
+            h["depth"][1] = -1. if corruption == "current_depth" else 3.1
+    with pytest.raises(ValueError, match="coordinates differ|missing fields|depth coordinates"):
+        sea.assemble(cfg, tmp_path, g, m, np.array([T0]), T0)
+
+
+def test_successive_file_depth_change_cannot_reuse_cached_column_weights(tmp_path):
+    cfg = sea.load(REGION)
+    tb = Toolbox(T0 + 3600)
+    g = sea.prepare_grid(cfg, tmp_path, "cm", tb)
+    m = sea.mesh.build(g)
+    for t in (T0, T0 + 3600):
+        sea.fetch(cfg, tmp_path, "cm", [(k, t, t) for k in sea.KINDS], None, tb, T0)
+    for entry in sea.ledger(tmp_path):
+        if entry['t0'] == T0 + 3600 and entry['kind'] != 'level':
+            with h5py.File(tmp_path / 'files' / entry['file'], 'r+') as h:
+                h['depth'][1] = 3.1
+    with pytest.raises(ValueError, match="changed between sea hours"):
+        sea.assemble(cfg, tmp_path, g, m, np.array([T0, T0 + 3600]), T0)

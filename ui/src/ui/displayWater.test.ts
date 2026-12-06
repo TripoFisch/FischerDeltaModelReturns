@@ -1,0 +1,99 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { stripTypeScriptTypes } from "node:module";
+import { DisplayWater, type DisplayWaterFile } from "./displayWater.ts";
+import { cumulative, pointOnLine } from "./reach.ts";
+
+type Point = [number, number];
+const rect = (w: number, s: number, e: number, n: number): Point[] => [[w, s], [e, s], [e, n], [w, n], [w, s]];
+function water(polygons: Point[][][], bounds: [number, number, number, number] = [-2, -2, 2, 2]) {
+  const file: DisplayWaterFile = { schema: 1, scope: "display-only", reaches: ["tidal", "sea"], coverage_bbox: bounds, provenance: {},
+    geojson: { type: "FeatureCollection", features: polygons.map((coordinates) => ({ type: "Feature", geometry: { type: "Polygon", coordinates } })) } };
+  return new DisplayWater(file);
+}
+
+test("islands, disconnected water, coverage and unrecognised schema are not silently treated as supported", () => {
+  const mask = water([[rect(-1, -1, 1, 1), rect(-0.2, -0.2, 0.2, 0.2)]], [-0.8, -0.8, 0.8, 0.8]);
+  assert.equal(mask.contains([0, 0]), false);
+  assert.equal(mask.contains([0.5, 0]), true);
+  assert.equal(mask.contains([0.9, 0]), false);
+  assert.equal(mask.channel([0, 0], [-1, 0], [1, 0], 0), null);
+  assert.throws(() => new DisplayWater({ ...mask.file, schema: 2 } as unknown as DisplayWaterFile));
+});
+
+test("lateral ranks span only the centreline's connected wet interval without bank pile-ups", () => {
+  const mask = water([[rect(-1, -0.2, 1, 0.4)], [rect(-1, 0.6, 1, 0.9)]]);
+  const ys = Array.from({ length: 101 }, (_, i) => mask.channel([0, 0], [0, -1], [0, 1], i / 50 - 1)![1]);
+  assert.ok(ys[0] > -0.2 && ys.at(-1)! < 0.4);
+  assert.equal(new Set(ys).size, 101);
+  for (let i = 1; i < ys.length; i++) assert.ok(Math.abs(ys[i] - ys[i - 1] - 0.006) < 1e-9);
+});
+
+test("overlapping tiled water is a union, and island holes stop lateral placement", () => {
+  const union = water([[rect(-1, -1, 1, 0.2)], [rect(-1, -0.2, 1, 1)]]);
+  assert.ok(union.channel([0, 0], [0, -1], [0, 1], 0.8)![1] > 0.79);
+  const island = water([[rect(-1, -1, 1, 1), rect(-0.1, 0.2, 0.1, 0.4)]]);
+  assert.ok(island.channel([0, 0], [0, -1], [0, 1], 1)![1] < 0.2);
+});
+
+test("northern-latitude projections are symmetric, metre-scaled, and keep longitudinal fraction", () => {
+  for (const [lon, lat, width] of [[3.9, 51.6, 1600], [-123.45, 46.26, 4360.8]]) {
+    const line: Point[] = [[lon - 0.02, lat], [lon + 0.02, lat]];
+    const c = cumulative(line), f = 0.37;
+    const centre = pointOnLine(line, c, f), left = pointOnLine(line, c, f, -1, width / 2), right = pointOnLine(line, c, f, 1, width / 2);
+    assert.ok(Math.abs((right[1] - centre[1]) * 111195 - width / 2) < 1e-6);
+    assert.ok(Math.abs(left[1] + right[1] - 2 * centre[1]) < 1e-12);
+    const mask = water([[rect(lon - 0.03, lat - 0.001, lon + 0.03, lat + 0.002)]], [lon - 0.04, lat - 0.04, lon + 0.04, lat + 0.04]);
+    for (const rank of [-1, -0.3, 0, 0.7, 1]) {
+      const p = mask.channel(centre, left, right, rank)!;
+      assert.ok(mask.contains(p));
+      assert.equal(p[0], centre[0]);
+    }
+  }
+});
+
+// Exercise the production drawing function with a fake map sink. No browser,
+// WebGL, screenshot or physics claim is made by this data-level regression.
+function drawFunction() {
+  const source = readFileSync(new URL("./map.ts", import.meta.url), "utf8");
+  const body = stripTypeScriptTypes(source.slice(source.indexOf("export function drawFrame("))).replace("export function", "function");
+  return new Function(`const MAX_DRAWN_PARCELS=4000, PX_PER_MESH_PARTICLE=64, FLOOD_OVER=1, FLOOD_WATER='', RING='';
+    let drawnCertainty=1, drawnRings=true; const fade=(c)=>c, colour=()=>undefined, pollutantColour=()=>'';
+    ${body}; return drawFrame;`)();
+}
+
+test("unsupported mesh ambient symbols are omitted while actual tracer positions and frame arrays remain unchanged", () => {
+  const draw = drawFunction(), output: Record<string, any> = {};
+  const map = { getSource: (id: string) => ({ setData: (v: unknown) => { output[id] = v; } }), getZoom: () => 18, setPaintProperty: () => {} };
+  const empty = { particleX: [], particleLateral: [], particleSpeed: [], parcelX: [], parcelConcentration: [] };
+  const mesh = { id: "sea", area: () => ({ m2: 1e8, lat: 51.6 }), place: (_: number, x: number, y: number): Point => [x, y] };
+  const frame = { ...empty, layer: "plain", certainty: 1, lines: [], networks: [], meshes: [{ id: "sea", certainty: 1,
+    particleTriangle: [0, 0], particleWeights: [0, 0, 0.8, 0.8], particleSpeed: [1, 2],
+    parcelTriangle: [0, 0], parcelWeights: [0, 0, 0.8, 0.8], parcelConcentration: [0.1, 0.2] }] };
+  const before = structuredClone(frame), mask = water([[rect(-0.2, -0.2, 0.2, 0.2)]]);
+  assert.deepEqual(draw(map, {}, frame, [], [mesh], new Map(), mask), { omitted: 1, unmatchedParcels: 1 });
+  assert.equal(output.flow.features.length, 1);
+  assert.deepEqual(output.pollutant.features.map((x: any) => x.geometry.coordinates), [[0, 0], [0.8, 0.8]]);
+  assert.deepEqual(frame, before);
+  draw(map, {}, frame, [], [mesh]);
+  assert.equal(output.flow.features.length, 2); // older assets without a mask keep their established behaviour
+  draw(map, {}, frame, [], [mesh], new Map(), undefined, true);
+  assert.equal(output.flow.features.length, 0);
+  assert.equal(output.pollutant.features.length, 2);
+});
+
+test("network bank placement preserves particle counts, fractions and concentration; unsupported centres do not teleport", () => {
+  const draw = drawFunction(), output: Record<string, any> = {};
+  const map = { getSource: (id: string) => ({ setData: (v: unknown) => { output[id] = v; } }), getZoom: () => 18, setPaintProperty: () => {} };
+  const net = { id: "tidal", channels: 1, hidden: new Set(), halfWidth: () => 1, place: (_: number, f: number, lateral = 0): Point => [f, lateral] };
+  const n = { id: "tidal", particleElement: [0, 0, 0], particleFraction: [0.1, 0.2, 0.8], particlePool: [NaN, NaN, NaN, NaN, NaN, NaN], velocity: [1],
+    parcelElement: [0, 0], parcelFraction: [0.1, 0.8], parcelConcentration: [0.03, 0.07] };
+  const frame = { layer: "plain", certainty: 1, lines: [], meshes: [], networks: [n], particleX: [], parcelX: [] };
+  const before = structuredClone(frame), mask = water([[rect(0, -0.1, 0.5, 0.2)]]);
+  assert.deepEqual(draw(map, {}, frame, [net], [], new Map(), mask), { omitted: 1, unmatchedParcels: 1 });
+  assert.deepEqual(output.flow.features.map((x: any) => x.geometry.coordinates[0]), [0.1, 0.2]);
+  assert.deepEqual(output.pollutant.features.map((x: any) => x.geometry.coordinates[0]), [0.1, 0.8]);
+  assert.equal(output.pollutant.features[1].properties.c, Math.log10(70));
+  assert.deepEqual(frame, before);
+});

@@ -267,6 +267,41 @@ No real-geometry replacement, production Gate/coast capability or
 observed-current improvement follows from this prototype; vertical and lateral
 resolution remain separate questions.
 
+The [transport controls](../tools/validation/gate_transport_controls/RESULTS.md)
+now isolate the actual production scalar update with prescribed currents and
+zero physical mixing. All 24 cases conserve water and dye and match an
+independently calculated donor-cell recurrence. They also expose substantial
+artificial spreading: after one reversing cycle, 48.31% of dye lies outside its
+original 1 km support on the 125 m / Courant 0.002 grid, although the exact
+solution returns to its starting shape. Refinement helps; smaller transport
+steps at a fixed grid worsen this scheme's spreading. Three coupled replays
+are byte-identical after the private kernel extraction. A bounded higher-order
+candidate is proposed, not implemented or promoted. Separately, the retained
+hydraulic anomaly has alternating face/time errors; its cause remains unresolved.
+
+The [Columbia coast, bar-wave and habitat plan](design/columbia-coast-waves-habitat.md)
+extends the same conservation contracts to estuary outflow, plume return and a
+wave–current experiment, using SSCOFS as a model comparator. Regional fish
+habitat and catch-effort validation will reuse the existing fishing interface.
+These are scoped workstreams, not new published wave or fishing forecasts.
+
+## Regional water support
+
+The [regional domain repair](../tools/validation/regional_domain_repair/RESULTS.md)
+corrects Rhine sea wetness using the provider's explicit binary mask. It removes
+757 unsupported nodes while preserving all fields at common supported nodes
+over 169 retained hours. Columbia and Rhine ambient-symbol placement separately
+use reviewed cartographic water polygons; hydraulic widths and tracer state
+remain unchanged.
+
+The correct Rhine domain exposes missing Nieuwe Waterweg, Hartelkanaal and
+Western Scheldt handoffs. These now carry unsupported-interface metadata and
+degraded status; outward parcels are counted as leaving the network, not arriving
+in the sea mesh. [Issue #148](https://github.com/tripofisch/FischerDeltaModelReturns/issues/148)
+tracks the remaining interface geometry and validation. The Cowlitz already
+supplies measured inflow at its mouth, but this display correction adds no
+upstream routing or backwater physics. No regional forecast skill is claimed.
+
 ## Navigation
 
 The model editor keeps its map, forecast-results, Sturgeon home and help links

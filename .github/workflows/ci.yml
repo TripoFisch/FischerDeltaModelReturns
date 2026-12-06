@@ -82,9 +82,13 @@ jobs:
       # The research Gate coupler must use this build, never silently skip on
       # an older wheel. Offline evidence checks include failed trials.
       - run: python -c "import fdmr_py; assert hasattr(fdmr_py.Layered, 'advance_transport')"
-      - run: python -m pytest -q -rs --import-mode=importlib tools/validation/gate_coupling_prototype tools/validation/gate_coastal_intake
+      - run: python -m pytest -q -rs --import-mode=importlib tools/validation/gate_coupling_prototype tools/validation/gate_coastal_intake tools/validation/gate_transport_controls
         working-directory: .
       - run: python tools/validation/gate_coupling_prototype/reproduce.py
+        working-directory: .
+      - run: python tools/validation/gate_transport_controls/reproduce.py --hydraulics
+        working-directory: .
+      - run: python tools/validation/regional_domain_repair/reproduce.py
         working-directory: .
       - run: python tools/validation/gate_coastal_intake/inventory.py --check
         working-directory: .
@@ -152,7 +156,7 @@ jobs:
       - run: npx svelte-check --tsconfig ./tsconfig.json
         working-directory: ui
       # The UI's own tests, under Node's runner (the window of days held, #182; the model version shown, #172; the emulator's quick answer, #193).
-      - run: node --experimental-strip-types --test src/compute/days.test.ts src/compute/outfall.test.ts src/ui/versions.test.ts src/ui/reach.test.ts src/ui/layers.test.ts src/ui/framePainter.test.ts src/ui/editor/quick.test.ts tests/pages.test.js tests/navigation.test.js
+      - run: node --experimental-strip-types --test src/compute/days.test.ts src/compute/outfall.test.ts src/ui/versions.test.ts src/ui/reach.test.ts src/ui/layers.test.ts src/ui/framePainter.test.ts src/ui/displayWater.test.ts src/ui/basemap.test.ts src/ui/interfaceSupport.test.ts src/ui/editor/quick.test.ts tests/pages.test.js tests/navigation.test.js
         working-directory: ui
       - run: npx vite build
         working-directory: ui

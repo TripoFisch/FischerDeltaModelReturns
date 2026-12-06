@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "status": "frozen before numerical outcomes",
+  "baseline_commit": "a73aa097d48638a247a95ce3c27a9c4bb7ff8df9",
+  "classification": "synthetic prescribed-carrier transport verification; no observed skill",
+  "purpose": "Separate scalar spatial spreading from carrier integration and active physical mixing, using the actual shared native scalar kernel before any scheme improvement.",
+  "geometry": {"topology": "periodic uniform rectangular ring", "length_m": 4000.0, "width_m": 500.0, "layer_depth_m": 20.0, "layers": 2, "salinity_psu": 30.0},
+  "matrix": {
+    "dx_m": [500.0, 250.0, 125.0],
+    "target_advection_courant": [0.002, 0.2],
+    "carrier": ["constant_same", "constant_opposed", "reversing_same", "reversing_opposed"],
+    "profiles_per_case": ["smooth", "hat"],
+    "cases": 24,
+    "profile_runs": 48
+  },
+  "carrier": {
+    "u_max_ms": 0.12,
+    "period_s": 44712.0,
+    "duration_s": 44712.0,
+    "constant": "u_0(t)=U; layer 1 equals layer 0 for same, minus layer 0 for opposed",
+    "reversing": "u_0(t)=U*cos(2*pi*t/T); layer 1 equals layer 0 for same, minus layer 0 for opposed",
+    "integration": "Exact analytic signed displacement over each native transport step; divide by dt for imposed average q. Split at every snapshot and sign change.",
+    "snapshot_times": "t=j*T/8, j=0,...,8; identical complete support for every case/profile/layer",
+    "scope": "Prescribed divergence-free carrier, not a hydraulic or finite-basin convergence test. No port Flow boundary is used to pretend to impose opposing layers."
+  },
+  "initialization": {
+    "mass_kg_per_profile": 100.0,
+    "mass_kg_per_layer": 50.0,
+    "smooth": "Exact finite-volume cell mean: Cbar=(50/(500*20*4000))*(1+0.5*sinc(pi*dx/4000)*cos(2*pi*(xc-2000)/4000)); sinc(z)=sin(z)/z",
+    "hat": "Exact overlap with [1500,2500), C=50/(500*20*1000), separately in each layer",
+    "depth_scope": "These are uniform-depth two-layer controls, not the earlier physical top-10m release. A separate analytical projection regression covers the original 100kg, central-1000m, top-10m slab on 1/2/4/8 layers."
+  },
+  "closures": {"dispersion_m": 0.0, "exchange_ms": 0.0, "entrainment": 0.0, "instability_exchange_ms": 0.0},
+  "required_evidence": {
+    "metadata_file": "metadata.json",
+    "steps_file": "steps.csv",
+    "snapshots_file": "snapshots.csv",
+    "steps_columns": ["step", "t0_s", "dt_s", "requested_q0_m3s", "requested_q1_m3s", "accepted_q0_m3s", "accepted_q1_m3s", "max_q_spatial_deviation_m3s", "water_cap_count", "min_q_ratio", "max_donor_fraction", "min_volume_m3", "max_volume_deviation_m3", "dispersion_exchange_m3"],
+    "snapshots_columns": ["time_s", "profile", "cell", "layer", "x_left_m", "x_right_m", "volume_m3", "salt_psu_m3", "dye_kg"],
+    "source": "Retain native source/binary hashes, shared-kernel provenance, plan hash, build/test receipts and failures. Profile-block carrier uniformity is producer-certified by step diagnostics; complete face arrays are not independently reconstructed."
+  },
+  "hard_checks": [
+    "Complete declared matrix, profiles, layers, all nine times, cells and clocks; no mask trimming or hidden failure omission",
+    "Finite nonnegative raw inventories; unchanged cell water and uniform salinity; per-layer dye mass conservation",
+    "Analytic requested step-average carrier agrees with logged requested and accepted q; uniformity, no cap activation, min_q_ratio=1, dispersion=0",
+    "Exact initial cell-average inventories and mass, independent of producer initialization",
+    "Exact periodic donor-cell Fourier recurrence from accepted q agrees with all raw snapshots within inventory roundoff tolerance"
+  ],
+  "inventory_tolerance": {"absolute": 1e-7, "relative": 1e-10, "scale": "relevant expected or observed inventory"},
+  "scores": [
+    "Continuum exact periodic cell-average L1 mass-relative, concentration RMSE and maximum error for every snapshot/profile/layer",
+    "Discrete exact recurrence errors separately from continuum errors; use signed accepted q*dt/V and every actual step",
+    "Mass, circular centroid error, circular variance, moving-chart centroid and variance against projected continuum and discrete references",
+    "Hat mass outside exact advected support and outside a fixed 250m padded support, including the projection-only tail floor; fixed 500m seam band retained",
+    "Requested/accepted average velocity error and integrated displacement error, separately from scalar error",
+    "All three spatial errors and successive log2 error ratios; both timestep/Courant variants without selection"
+  ],
+  "interpretation_gates": [
+    "Accounting/discrete-identity pass is not continuum accuracy or physical mixing validation",
+    "Periodicity can wrap both advected support and numerical tails; linear moments are explicitly chart-dependent. No unbounded variance identity is silently applied to a wrapped distribution.",
+    "For the unbounded inactive-limit donor-cell scheme, each step adds variance nu*(1-nu)*dx^2; this explains why smaller timestep may increase artificial spread at fixed grid. It is a diagnostic formula, not a fitted physical diffusivity.",
+    "If later dispersion is activated, its parameter is a length ell and the uniform-carrier analogue is K(t)=ell*abs(u(t)); diffusion integrates abs(u) and does not reverse. This baseline does not test that extension.",
+    "Two timestep levels establish sensitivity only, not temporal order. Three grids support observed spatial difference/error ratios but not unconditional stability.",
+    "The retained 125m/30s coupled hydraulic anomaly remains unresolved by prescribed-carrier controls. Do not claim this experiment repaired or replicated that instability.",
+    "Opposing-layer aggregate broadening includes between-layer shear displacement. Report each layer separately; do not infer mixing from net-section flow or aggregate variance."
+  ],
+  "decision": "Retain all baseline outcomes. Any advection improvement requires a separately frozen comparison, unchanged budget/positivity/passivity controls, and all-case continuum error reporting; no solver improvement is part of this baseline."
+}

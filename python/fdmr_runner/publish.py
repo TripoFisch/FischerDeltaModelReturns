@@ -303,7 +303,14 @@ def version_handoffs(region, folder: Path, index: dict, replaced: set[str]) -> N
         if not ({a, b} & replaced):
             continue
         if entries[a].get("network") and entries[b].get("dims") == 2:
-            index["handoffs"][k] = network_to_mesh(a, geometry(a), b, geometry(b))
+            from .handoff import network_problem
+
+            declaration = next(h for h in region.handoffs if h["from"] == a and h["to"] == b)
+            checked = network_to_mesh(a, geometry(a), b, geometry(b), declaration.get("expected_channels"))
+            index["handoffs"][k] = checked
+            if problem := network_problem(checked):
+                index.setdefault("problems", []).append(problem)
+                index["status"] = "degraded"
         elif b in replaced and "node" in join:
             decl = next(h for h in region.handoffs if h["from"] == a and h["to"] == b and h.get("node") == join["node"])
             geo = geometry(b)
@@ -1017,6 +1024,11 @@ def publish(
     region's other model versions are published beside the default
     (publish_versions)."""
     region = load_region(region_dir)
+    from . import display_water
+
+    # Refuse a broken configured mask before doing work or promoting a cycle.
+    # Omitting its index key would silently restore unmasked ambient symbols.
+    display_water.read(Path(region_dir))
     if whatif and whatif.get("maths"):
         trial_maths = whatif["maths"]
     else:
@@ -1164,10 +1176,13 @@ def publish(
     for h in region.handoffs:
         a, b = kinds.get(h["from"]), kinds.get(h["to"])
         if a and b and a.get("network") and b.get("dims") == 2:
-            from .handoff import network_to_mesh
+            from .handoff import network_problem, network_to_mesh
 
             geo = lambda r: json.loads((cdir / "geometry" / f"{r}.json").read_text(encoding="utf-8"))  # noqa: E731
-            joins.append(network_to_mesh(h["from"], geo(h["from"]), h["to"], geo(h["to"])))
+            join = network_to_mesh(h["from"], geo(h["from"]), h["to"], geo(h["to"]), h.get("expected_channels"))
+            joins.append(join)
+            if problem := network_problem(join):
+                problems.append(problem)
         elif a and b and a.get("dims") == 2 and b.get("dims") == 2:
             # Two meshes meeting along a line (a bay and its coast, #113): each
             # mesh's edges keyed by the other's id pass parcels to it.
@@ -1217,6 +1232,8 @@ def publish(
         (cdir / "spills.json").write_text(json.dumps({"sites": spc.get("site", []), "beaches": spc.get("beach", []),
                                                       "near_m": spc.get("near_m", 1000.0)}, separators=(",", ":")), encoding="utf-8")
         index["spills"] = "spills.json"
+    # Cartographic support for ambient symbols only; hydraulic state is untouched.
+    display_water.publish(Path(region_dir), cdir, index)
     # Water no reach carries, as grey dots (fdmr_runner.water_audit, issue #117).
     uw = Path(region_dir) / "uncovered_water.json"
     if not hindcast and uw.exists():

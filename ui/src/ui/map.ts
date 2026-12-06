@@ -5,6 +5,8 @@
 import {
   AttributionControl,
   Map,
+  Marker,
+  Popup,
   NavigationControl,
   addProtocol,
   setWorkerUrl,
@@ -27,7 +29,9 @@ import type { Catchment, MeshGeometry, NetworkGeometry, TimeScaleMaps, Unmodelle
 import type { MeshPlace } from "./mesh";
 import type { NetworkPlace } from "./network";
 import type { Reach } from "./reach";
+import type { DisplayWater } from "./displayWater";
 import { paletteColour } from "./palette";
+import { basemapUrl } from "./basemap";
 
 const MAX_DRAWN_PARCELS = 4000;
 // Screen pixels of a mesh's water per flow particle drawn (about one per 8 x 8 px):
@@ -67,7 +71,7 @@ function basemapStyle(region: string, flavor: Flavor): StyleSpecification {
     sources: {
       protomaps: {
         type: "vector",
-        url: `pmtiles://${BASE}basemap/${region}.pmtiles`,
+        url: basemapUrl(BASE, region),
         attribution: '<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>',
       },
     },
@@ -381,14 +385,48 @@ export function showTimeScales(map: Map, maps: TimeScaleMaps[], tide: string | n
   whenLoaded(map, add);
 }
 
+/** A boundary connection is not an upstream modelled reach. Keyboard-accessible
+ * markers say that explicitly without suggesting the real river is dry. */
+export function addUnmodelledConnections(map: Map, water: DisplayWater): void {
+  for (const c of water.file.unmodelled_connections ?? []) {
+    if (![c.lon, c.lat].every(Number.isFinite)) continue;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "unmodelled-connection";
+    button.textContent = c.name;
+    button.title = c.detail;
+    button.setAttribute("aria-label", `${c.name}: ${c.detail}`);
+    const content = document.createElement("p");
+    content.textContent = `${c.name}: ${c.detail}`;
+    const popup = new Popup({ offset: 12 }).setLngLat([c.lon, c.lat]).setDOMContent(content);
+    // A native button supplies Enter/Space clicks. Handle the popup here so
+    // opening coverage information cannot also place a pollutant on the map.
+    button.addEventListener("click", (event) => {
+      event.stopPropagation();
+      if (popup.isOpen()) popup.remove(); else popup.addTo(map);
+    });
+    new Marker({ element: button }).setLngLat([c.lon, c.lat]).addTo(map);
+  }
+}
+
 /** Draw a frame from the compute engine. Drawing only: placing positions on the lines. */
 export function drawFrame(
   map: Map, reach: Reach, f: Frame, nets: NetworkPlace[] = [], meshes: MeshPlace[] = [],
   lines: ReadonlyMap<string, Reach> = new globalThis.Map(),
-): void {
+  displayWater?: DisplayWater,
+  supportUnavailable = false,
+): { omitted: number; unmatchedParcels: number } {
+  const support = { omitted: 0, unmatchedParcels: 0 };
   const flow = map.getSource("flow") as GeoJSONSource | undefined;
   const pollutant = map.getSource("pollutant") as GeoJSONSource | undefined;
-  if (!flow || !pollutant) return;
+  if (!flow || !pollutant) return support;
+  const supported = (id: string, p: [number, number]) => !displayWater?.reaches.has(id) || displayWater.contains(p);
+  const networkPoint = (net: NetworkPlace, e: number, fraction: number, lateral: number, seed: number): [number, number] | null => {
+    const p = net.place(e, fraction, lateral, net.halfWidth(e), seed);
+    if (!displayWater?.reaches.has(net.id)) return p;
+    if (e >= net.channels) return displayWater.contains(p) ? p : null;
+    return displayWater.channel(net.place(e, fraction), net.place(e, fraction, -1, net.halfWidth(e)), net.place(e, fraction, 1, net.halfWidth(e)), lateral);
+  };
   const pts: GeoJSON.Feature[] = [];
   // Each flow particle's colour from the layer (layers.ts), faded with certainty.
   const coloured = f.layer !== "plain" && f.layer !== "contaminant";
@@ -424,15 +462,19 @@ export function drawFrame(
       const e = nf.particleElement[i];
       if (net.hidden.has(e)) continue; // another reach shows that water
       const lateral = ((i * 2654435761) % 1000) / 500 - 1;
+      // Pool coordinates are physical positions: only omit unsupported ambient
+      // symbols. A channel's lateral rank is drawing-only, so fit it to its banks.
+      const coordinates: [number, number] | null = Number.isFinite(nf.particlePool[2 * i])
+        ? [nf.particlePool[2 * i], nf.particlePool[2 * i + 1]]
+        : networkPoint(net, e, nf.particleFraction[i], lateral, i);
+      if (supportUnavailable || !coordinates || !supported(net.id, coordinates)) { support.omitted++; continue; }
       pts.push({
         type: "Feature",
         properties: { s: Math.abs(nf.velocity[e] ?? 0), col: netCol(i) },
         geometry: {
           type: "Point",
           // In a pool, where the engine has it drifting on the pool's water.
-          coordinates: Number.isFinite(nf.particlePool[2 * i])
-            ? [nf.particlePool[2 * i], nf.particlePool[2 * i + 1]]
-            : net.place(e, nf.particleFraction[i], lateral, net.halfWidth(e), i),
+          coordinates,
         },
       });
     }
@@ -449,10 +491,12 @@ export function drawFrame(
     const room = m2 / (mpp * mpp) / PX_PER_MESH_PARTICLE;
     const keepEvery = Math.max(1, Math.ceil(mf.particleTriangle.length / Math.max(1, room)));
     for (let i = 0; i < mf.particleTriangle.length; i += keepEvery) {
+      const coordinates = mesh.place(mf.particleTriangle[i], mf.particleWeights[2 * i], mf.particleWeights[2 * i + 1]);
+      if (supportUnavailable || !supported(mesh.id, coordinates)) { support.omitted++; continue; }
       pts.push({
         type: "Feature",
         properties: { s: mf.particleSpeed[i], col: meshCol(i) },
-        geometry: { type: "Point", coordinates: mesh.place(mf.particleTriangle[i], mf.particleWeights[2 * i], mf.particleWeights[2 * i + 1]) },
+        geometry: { type: "Point", coordinates },
       });
     }
   }
@@ -477,10 +521,15 @@ export function drawFrame(
     const each = Math.max(1, Math.ceil(m / MAX_DRAWN_PARCELS));
     for (let i = 0; i < m; i += each) {
       const lateral = ((i * 2654435761) % 1000) / 500 - 1;
+      const e = nf.parcelElement[i], fraction = nf.parcelFraction[i];
+      const bankPoint = networkPoint(net, e, fraction, lateral, i);
+      // Never hide a modelled tracer just because its carrier is unsupported.
+      if (!bankPoint) support.unmatchedParcels++;
+      const coordinates = bankPoint ?? net.place(e, fraction, lateral, net.halfWidth(e), i);
       ps.push({
         type: "Feature",
         properties: { c: Math.log10(Math.max(1e-9, nf.parcelConcentration[i] * 1000)) }, // mg/L
-        geometry: { type: "Point", coordinates: net.place(nf.parcelElement[i], nf.parcelFraction[i], lateral, net.halfWidth(nf.parcelElement[i]), i) },
+        geometry: { type: "Point", coordinates },
       });
     }
   }
@@ -490,10 +539,12 @@ export function drawFrame(
     const m = mf.parcelTriangle.length;
     const each = Math.max(1, Math.ceil(m / MAX_DRAWN_PARCELS));
     for (let i = 0; i < m; i += each) {
+      const coordinates = mesh.place(mf.parcelTriangle[i], mf.parcelWeights[2 * i], mf.parcelWeights[2 * i + 1]);
+      if (!supported(mesh.id, coordinates)) support.unmatchedParcels++;
       ps.push({
         type: "Feature",
         properties: { c: Math.log10(Math.max(1e-9, mf.parcelConcentration[i] * 1000)) }, // mg/L
-        geometry: { type: "Point", coordinates: mesh.place(mf.parcelTriangle[i], mf.parcelWeights[2 * i], mf.parcelWeights[2 * i + 1]) },
+        geometry: { type: "Point", coordinates },
       });
     }
   }
@@ -509,4 +560,5 @@ export function drawFrame(
     map.setPaintProperty("pollutant", "circle-stroke-color", fade(RING, c));
     map.setPaintProperty("pollutant", "circle-stroke-width", rings ? 1.4 : 0);
   }
+  return support;
 }

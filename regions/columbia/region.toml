@@ -39,9 +39,9 @@ gauge_source = "usgs"
 
 # The map: a Protomaps extract (fdmr_runner.basemap), from the bar and the near
 # plume (the jetties at about 124.07 W) to Bonneville Dam (121.96 W), and from
-# Willamette Falls (45.36 N) to Grays Bay (46.3 N).
+# south of Salem (the model starts at 44.945 N) to Grays Bay (46.3 N).
 [basemap]
-bbox = [-124.40, 45.30, -121.85, 46.45]   # west, south, east, north
+bbox = [-124.40, 44.80, -121.85, 46.45]   # west, south, east, north; margin beyond the complete published model
 maxzoom = 15
 
 # ---- The river reach. The Willamette from Salem (USGS 14191000) to Willamette

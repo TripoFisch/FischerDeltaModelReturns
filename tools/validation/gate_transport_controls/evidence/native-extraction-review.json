@@ -1,0 +1,48 @@
+{
+  "status": "pass",
+  "reviewed_at_utc": "2026-12-06T06:55:04.663802+00:00",
+  "observed_HEAD_baseline": "a73aa097d48638a247a95ce3c27a9c4bb7ff8df9",
+  "observed_branch": "science/gate-transport-controls-20261206",
+  "classification": "Independent read-only source review; no new compiled execution or numerical skill claim",
+  "files": [
+    {
+      "path": "crates/fdmr-math/src/layered.rs",
+      "current_sha256": "5c9d14f715833eb4aa82335d23d3c46a8c0e5d2dea97361aac146b6fb061a3e3",
+      "baseline_sha256": "b16aaa33b0353528cc5011ff79793d1aac31c775724762bfe19ca2dbb908a2e3"
+    },
+    {
+      "path": "crates/fdmr-py/src/lib.rs",
+      "current_sha256": "1bd4fa76b8e18f0eea09ef6000fe9f858088239c83cc7d615dd202d0482b8811",
+      "equals_baseline_bytes": true
+    },
+    {
+      "path": "crates/fdmr-math/src/layered/transport_controls.rs",
+      "current_sha256": "f220b603e6d7c364fef9c0a3dd3aa41dcfe6231808805d2f0506dbb8c4f74fa9",
+      "scope": "Control source inspection; exporter not run by reviewer"
+    }
+  ],
+  "extraction_check": {
+    "status": "exact",
+    "method": "Extract both bodies beginning with the outgoing-water limiter through the end of their function, normalize source text line endings, remove the original trailing return h and the corresponding closing function braces, and compare every remaining character.",
+    "body_sha256": "de6b490b6fbc891e64b47568464f71912cabf860ad2e3e44afa745909528f9f4",
+    "body_utf8_bytes": 10011,
+    "start_marker": "        for c in 0..self.cells.len() {\n            for k in 0..n {\n                let held = self.area[c][k] * self.cells[c].length;",
+    "end_marker": "\n    /// Each cell's level (m) and its interfaces, top first, then the bed."
+  },
+  "findings": [],
+  "reviewed_invariants": [
+    "Original substep passes the same h, hydraulic boundaries, boundary tracer, pre-step columns, native q and report after momentum.",
+    "The new private function re-reads layer count and clones params after no intervening mutation of params.",
+    "Outgoing water limiting, donor-budgeted dispersion, self.q assignment, retained/incoming scalar arithmetic, port and layer ledger accumulation retain their original order.",
+    "Entrainment and vertical scalar exchange remain in the same kernel and order.",
+    "No binding or public API change; the extra control module is cfg(test).",
+    "Prescribed controls set both u and q, use zero dispersion/entrainment/exchange/instability-exchange closures, and declare periodic no-port carrier support.",
+    "Force-free one-substep comparison checks direct-kernel state against native advance; finite-column port budgets require separate coupled replay evidence."
+  ],
+  "scope_caveats": [
+    "This is a review of the recorded file hashes, not future edits.",
+    "Source identity of the moved body is not proof of compiled floating-point bitwise equivalence; parent is running three previously retained coupled cases separately.",
+    "No Rust toolchain or fdmr_py extension was available in the local review environment; no compiled test results are attributed to this reviewer.",
+    "Prescribed periodic carrier controls do not establish momentum prediction, coupled Bay/coast hydraulics, vertical mixing accuracy, or observed skill."
+  ]
+}
