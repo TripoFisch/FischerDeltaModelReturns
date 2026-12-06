@@ -21,6 +21,7 @@ pyo3 = { version = "0.30.1", features = ["extension-module", "abi3-py311"] }
 # The layered salt-wedge block (#179), through fdmr-math's feature.
 default = ["layered"]
 layered = ["fdmr-math/layered"]
+hydraulic-diagnostics = ["layered", "fdmr-math/hydraulic-diagnostics"]
 
 [lints]
 workspace = true

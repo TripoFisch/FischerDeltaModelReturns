@@ -1,0 +1,36 @@
+{
+  "classification": "local offline reproduction of exact frozen native outputs; no new simulation",
+  "archive_sha256": "0ab61e48198edcc61495551a50b0458e5b262482525e63d4cb2d637e0a0bd5c2",
+  "fragments": 76,
+  "raw_members": 197,
+  "all_fragment_archive_member_hashes": "pass",
+  "numerical_audits": [
+    {
+      "receipt": "score-b.json",
+      "status": "pass"
+    },
+    {
+      "receipt": "modal-b.json",
+      "status": "pass"
+    },
+    {
+      "receipt": "trace-checks.json",
+      "status": "pass"
+    },
+    {
+      "receipt": "heldout-native-score-e.json",
+      "status": "pass"
+    },
+    {
+      "receipt": "heldout-coupled-score-e.json",
+      "status": "pass"
+    },
+    {
+      "receipt": "result-summary.json",
+      "status": "pass"
+    }
+  ],
+  "tamper_tests": "three passing finite-value/tamper tests, eight Python tests total",
+  "raw_local_receipt_sha256": "9acf32f98ac07b7d96c7a8ff856aac430ac79bbdb39c72fa393984a4c132c354",
+  "note": "Scientific package verified before adding this publication summary; frozen source/data/archive bytes unchanged."
+}

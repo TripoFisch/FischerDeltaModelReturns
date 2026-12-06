@@ -2152,6 +2152,17 @@ impl PyLayered {
         self.block.velocities().to_vec()
     }
 
+    #[cfg(feature = "hydraulic-diagnostics")]
+    fn set_hydraulic_diagnostic(&mut self, enabled: bool, equal_partition: bool) {
+        self.block
+            .set_hydraulic_diagnostic(enabled, equal_partition);
+    }
+
+    #[cfg(feature = "hydraulic-diagnostics")]
+    fn hydraulic_trace(&self) -> Vec<Vec<f64>> {
+        self.block.hydraulic_trace().to_vec()
+    }
+
     /// The water (m3) and salt the block holds.
     fn totals(&self) -> (f64, f64) {
         (self.block.volume(), self.block.salt())

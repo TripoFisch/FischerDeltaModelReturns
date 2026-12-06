@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "frozen_before_new_native_outcomes": true,
+  "baseline_commit": "48d8caff",
+  "classification": "retrospective synthetic numerical mechanism diagnosis; no observed or forecast skill",
+  "objective": "Explain the retained dx125/dt30 hydraulic oscillation separately from scalar reconstruction",
+  "hypotheses": [
+    {"id": "schedule", "statement": "Clipping the last native CFL step at each exchange endpoint creates a repeating nonuniform-step pressure/continuity map that amplifies a short spatial gravity-wave mode", "discriminant": "actual step schedule, linearized pressure/continuity amplification, unchanged-physics equal-partition scheduling control"},
+    {"id": "layer_water", "statement": "Centered layer-water flux can amplify a neutral advected internal-interface perturbation even with homogeneous density", "discriminant": "surface versus internal-interface mode growth; homogeneous two-layer periodic exact advection control at prescribed velocity through the actual water kernel"},
+    {"id": "boundary", "statement": "Finite-column iteration or endpoint interpolation is necessary for the oscillation", "discriminant": "open-loop native replay of independently retained fine-run boundary states at fixed common endpoints"},
+    {"id": "orientation", "statement": "A face orientation, half-cell distance, or prev/next mismatch explains the anomaly", "discriminant": "exact incidence/coordinate audit and decomposed native pressure/advection terms"},
+    {"id": "terminal", "statement": "The final shortened interval alone creates the anomaly", "discriminant": "onset at retained common times and separate final-interval trace; earlier retained differences already make this an unlikely sole explanation"}
+  ],
+  "cases": [
+    {"id": "coupled30", "exchange_dt_s": 30, "courant": 0.7, "duration_s": 89424, "schedule": "baseline"},
+    {"id": "coupled60", "exchange_dt_s": 60, "courant": 0.7, "duration_s": 12000, "schedule": "baseline"},
+    {"id": "coupled15", "exchange_dt_s": 15, "courant": 0.7, "duration_s": 12000, "schedule": "baseline"},
+    {"id": "coupled30_halfcfl", "exchange_dt_s": 30, "courant": 0.35, "duration_s": 12000, "schedule": "baseline"},
+    {"id": "coupled30_equal", "exchange_dt_s": 30, "courant": 0.7, "duration_s": 12000, "schedule": "research-only h=left/ceil(left/native_CFL_limit), recomputed each step; never exceeds native limit"},
+    {"id": "replay30", "exchange_dt_s": 30, "courant": 0.7, "duration_s": 12000, "schedule": "baseline", "boundary": "fixed retained f7.5 basin states sampled at exact 30s endpoints, prescribed open loop; native port ledgers retained, no responsive-basin closure claim"},
+    {"id": "replay30_equal", "exchange_dt_s": 30, "courant": 0.7, "duration_s": 12000, "schedule": "research-only equal partition", "boundary": "same fixed retained f7.5 endpoint support as replay30"}
+  ],
+  "unchanged_inputs": "4000m length, 500m width, 40m depth, 32 cells, four layers; original finite columns, forcing, salt/dye initialization, closures, coupling tolerances and relaxation from tide_dx125-l4-dt30 declaration",
+  "trace": {
+    "accepted_only": true,
+    "windows_s": [[0, 12000], [89100, 89424]],
+    "fields": ["native elapsed time and accepted h", "CFL limiting face and bound", "face incidence and prev/next", "old/new velocity", "pressure acceleration", "momentum advection acceleration", "tridiagonal friction/coupling coefficients", "requested/accepted water flux", "old/new cell-layer area", "port and cell levels"],
+    "parity": "disabled/default and trace-enabled baseline native outputs must match bitwise; replay coupled30 scientific endpoints against frozen witness, retaining every mismatch"
+  },
+  "isolated_control": {"geometry": "32-cell periodic rectangle, dx125m, two 20m layers, homogeneous salt30", "initial_interface": "1e-3m single Fourier mode index8, equal opposite layer-area perturbations, constant total depth", "velocity_ms": 0.12, "dt_s": 2, "steps": 2000, "closures": "all zero", "known_answer": "interface perturbation translates without growth; actual centered area transport is compared with its discrete Fourier amplification and exact translation; imposed velocity bypasses momentum and is explicitly diagnostic"},
+  "scoring": ["all fixed cases and failures retained", "exact shared timestamps, no phase alignment or trimming", "velocity, surface, and internal-interface errors separately", "short-wave spatial modal energy and adjacent-error signs", "native step distribution and exchange-terminal remainder", "pressure/momentum/water identities reconstructed from trace", "all relevant inventory and port ledgers", "linearized one-cycle amplification is mechanistic support, not a fitted model or sufficient nonlinear proof"],
+  "resource_limits": {"cpu": 2, "memory_gib": 6, "swap": 0, "numerical_threads": 1, "unit_wall_seconds": 1800, "slice": "fdmr-research-hour.slice", "stop_new_long_jobs_utc": "2026-12-06T11:45:00Z"},
+  "gates": ["root review before compute", "source/scorer hashes frozen before runs", "no scalar candidate code", "no production install/deploy/push", "any repair requires separate root review and tests", "public artifacts at most8MB per file, compressed or split with full hashes"]
+}

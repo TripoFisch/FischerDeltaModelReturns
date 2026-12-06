@@ -1,0 +1,176 @@
+   Compiling target-lexicon v0.13.6
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling pyo3-build-config v0.30.1
+   Compiling libc v0.2.191
+   Compiling pyo3-macros-backend v0.30.1
+   Compiling syn v3.0.10
+   Compiling pyo3-ffi v0.30.1
+   Compiling heck v0.5.0
+   Compiling pyo3 v0.30.1
+   Compiling fdmr-format v1.2.0 (/srv/fdmr-compute/research/gate-hydraulic-diagnostic-20261206a/baseline/crates/fdmr-format)
+   Compiling fdmr-math v1.2.0 (/srv/fdmr-compute/research/gate-hydraulic-diagnostic-20261206a/baseline/crates/fdmr-math)
+   Compiling pyo3-macros v0.30.1
+   Compiling once_cell v1.21.4
+   Compiling fdmr-compute v1.2.0 (/srv/fdmr-compute/research/gate-hydraulic-diagnostic-20261206a/baseline/crates/fdmr-compute)
+   Compiling fdmr-py v1.2.0 (/srv/fdmr-compute/research/gate-hydraulic-diagnostic-20261206a/baseline/crates/fdmr-py)
+    Finished `release` profile [optimized] target(s) in 22.50s
+   Compiling fdmr-math v1.2.0 (/srv/fdmr-compute/research/gate-hydraulic-diagnostic-20261206a/source-b/crates/fdmr-math)
+   Compiling fdmr-compute v1.2.0 (/srv/fdmr-compute/research/gate-hydraulic-diagnostic-20261206a/source-b/crates/fdmr-compute)
+   Compiling fdmr-py v1.2.0 (/srv/fdmr-compute/research/gate-hydraulic-diagnostic-20261206a/source-b/crates/fdmr-py)
+    Finished `release` profile [optimized] target(s) in 12.45s
+   Compiling fdmr-math v1.2.0 (/srv/fdmr-compute/research/gate-hydraulic-diagnostic-20261206a/source-b/crates/fdmr-math)
+    Finished `release` profile [optimized] target(s) in 7.47s
+     Running unittests src/lib.rs (/srv/fdmr-compute/research/gate-hydraulic-diagnostic-20261206a/target/release/build/fdmr-math/ff627a7ed202f528/out/fdmr_math-ff627a7ed202f528)
+
+running 130 tests
+test decay::tests::half_left_after_one_half_life ... ok
+test certainty::tests::solid_then_linear_to_floor ... ok
+test decay::tests::no_half_life_means_no_decay ... ok
+test dispersion::tests::change_of_moment_recovers_known_k ... ok
+test decay::tests::steps_compose ... ok
+test dispersion::tests::fickian_distance_fischer_example ... ok
+test dispersion::tests::fischer_k_scales_as_u_squared_w_squared ... ok
+test dispersion::tests::fischer_k_textbook ... ok
+test dispersion::tests::shear_velocity_textbook ... ok
+test dispersion::tests::transverse_mixing_is_dengs ... ok
+test dispersion::tests::the_shear_profile_gives_fischers_k_by_taylors_integral ... ok
+test fate::tests::a_boom_holds_below_its_speed ... ok
+test fate::tests::a_channels_n_is_its_bed_and_banks_by_wetted_perimeter ... ok
+test fate::tests::a_companion_follows_its_own_rate ... ok
+test fate::tests::age_is_kept_from_the_first_release ... ok
+test fate::tests::an_oil_takes_up_water_by_mackays_law_after_its_onset ... ok
+test fate::tests::bacteria_die_faster_in_salt_warmth_and_light ... ok
+test fate::tests::bacteria_die_faster_in_the_sun_along_the_path ... ok
+test fate::tests::banks_are_met_by_lateral_mixing ... ok
+test fate::tests::breakdown_by_half_life_is_unchanged ... ok
+test fate::tests::carried_step_by_step_with_held_rates_is_the_closed_form ... ok
+test fate::tests::evaporation_follows_fingas_logarithmic_law ... ok
+test fate::tests::evaporation_in_steps_adds_up_to_fingas ... ok
+test fate::tests::clear_sky_sunlight_by_fao56 ... ok
+test fate::tests::oxygen_saturation_textbook_values ... ok
+test fate::tests::rates_follow_the_water_along_the_path ... ok
+test fate::tests::rates_with_temperature ... ok
+test fate::tests::skimmers_take_their_capacity ... ok
+test fate::tests::the_sag_is_streeter_phelps ... ok
+test fate::tests::uptake_is_the_areal_rate_over_the_depth ... ok
+test geometry::tests::recovers_an_exact_power_law ... ok
+test geometry::tests::skips_bad_pairs_and_refuses_too_few ... ok
+test layered::hydraulic_diagnostic::tests::diagnostic_observer_is_bitwise_passive ... ok
+test layered::hydraulic_diagnostic::tests::export_neutral_interface_control ... ignored, bounded frozen hydraulic diagnosis export
+test fate::tests::first_passage_matches_a_simulated_walk ... ok
+test layered::tests::combined_donor_budget_repairs_full_drain_and_multi_face_salt_creation ... ok
+test layered::tests::constant_dye_is_preserved_with_active_aggregate_dispersion_limiter ... ok
+test layered::tests::constructor_and_profile_validation_reject_nonfinite_and_unordered_values ... ok
+test layered::tests::density_gives_the_equations_check_values ... ok
+test layered::tests::dye_shares_vertical_exchanges_without_affecting_hydraulics_and_clone_restarts ... ok
+test layered::tests::inactive_limiter_agrees_with_the_original_face_formula ... ok
+test layered::tests::invalid_transport_inputs_are_refused_without_mutation_and_zero_step_is_noop ... ok
+test layered::tests::layer_port_ledgers_keep_counterflows_and_their_reversal ... ok
+test layered::tests::nearly_dry_layers_expose_and_conservatively_export_their_raw_inventories ... ok
+test layered::tests::no_salt_crosses_an_interface_unless_a_law_moves_it ... ok
+test layered::tests::still_layers_over_an_uneven_bed_stay_still ... ok
+test layered::tests::the_wind_pushes_only_the_top_layer_and_tilts_the_interface_against_it ... ok
+test layered::tests::the_wind_sets_up_a_single_layer_as_its_stress_over_the_depth_says ... ok
+test layered::tests::water_and_salt_crossing_the_ports_balance_what_the_block_holds ... ok
+test layered::transport_controls::export_transport_controls ... ignored, research exporter; set FDMR_TRANSPORT_CONTROLS_OUT to a new directory
+test layered::transport_controls::periodic_counterflow_preserves_constant_concentration_and_layer_inventories ... ok
+test layered::transport_controls::shared_kernel_matches_a_force_free_native_substep_bitwise ... ok
+test parcel::tests::a_2d_step_spreads_as_2kt_and_drifts_up_the_gradients ... ok
+test parcel::tests::cloud_moves_at_u_and_spreads_as_2kt ... ok
+test parcel::tests::dead_zone_end_states_follow_the_two_state_mass_balance ... ok
+test parcel::tests::dead_zone_storage_delays_a_cloud_by_beta ... ok
+test parcel::tests::moment_method_recovers_k_from_parcels ... ok
+test parcel::tests::no_dispersion_means_pure_advection ... ok
+test parcel::tests::reach_arrivals_lag_by_beta ... ok
+test parcel::tests::shear_and_lateral_mixing_spread_at_taylors_k ... ok
+test parcel::tests::storage_step_is_the_switch_then_a_new_place_across ... ok
+test rng::tests::normal_has_mean_zero_and_variance_one ... ok
+test rng::tests::same_seed_same_sequence ... ok
+test rng::tests::uniform_stays_in_range ... ok
+test routing::tests::attenuation_smooths_but_conserves_volume ... ok
+test routing::tests::empty_inflow_routes_to_nothing ... ok
+test routing::tests::higher_flow_travels_faster_when_b_is_negative ... ok
+test routing::tests::pure_lag_delays_a_step_by_the_travel_time ... ok
+test routing::tests::steady_flow_passes_unchanged ... ok
+test saint_venant::banded::tests::a_banded_solve_matches_the_dense_answer_with_pivoting ... ok
+test saint_venant::banded::tests::rcm_narrows_a_scrambled_chain ... ok
+test saint_venant::section::tests::a_basin_volume_integrates_its_area ... ok
+test saint_venant::section::tests::a_trapezoid_has_the_textbook_area_and_perimeter ... ok
+test saint_venant::tests::a_backwater_profile_matches_the_gradually_varied_flow_equation ... ok
+test saint_venant::tests::a_basin_behind_a_wide_breach_follows_a_slow_tide ... ok
+test saint_venant::tests::a_gate_between_two_held_levels_carries_its_devices_flows ... ok
+test saint_venant::tests::a_gates_settings_come_from_its_parameters_and_taken_out_it_joins_its_nodes_at_one_level ... ok
+test saint_venant::tests::a_link_carries_its_given_flow_between_two_channels ... ok
+test saint_venant::tests::a_middle_section_for_every_reach_or_none ... ok
+test saint_venant::tests::a_network_with_a_flooded_basin_keeps_its_water_budget ... ok
+test saint_venant::tests::a_network_with_a_pool_keeps_its_water_budget ... ok
+test saint_venant::tests::a_pipe_runs_half_full_and_full_by_the_circle_it_is ... ok
+test saint_venant::tests::a_pool_drains_through_its_gate_by_the_devices_law_and_keeps_its_water ... ok
+test saint_venant::tests::a_pool_drains_through_its_opening_as_the_orifice_law_says ... ok
+test saint_venant::tests::a_pool_whose_opening_faces_the_current_stands_one_velocity_head_above_the_node ... ok
+test saint_venant::tests::a_prescribed_opening_fills_its_pool_by_exactly_what_it_is_given ... ok
+test saint_venant::tests::a_river_over_its_bank_floods_the_ground_and_the_flood_downstream_is_lower ... ok
+test saint_venant::tests::a_steady_reach_balances_fourpts_three_point_momentum ... ok
+test saint_venant::tests::a_step_taken_in_parts_matches_its_halves_and_a_whole_step_that_works ... ok
+test saint_venant::tests::a_tide_in_a_closed_channel_stands_as_linear_theory_says ... ok
+test saint_venant::tests::a_weir_passes_its_law_in_free_fall_drowned_and_under_its_gate ... ok
+test saint_venant::tests::a_wide_gate_opened_from_no_flow_settles_in_a_few_iterations ... ok
+test saint_venant::tests::an_opening_that_passes_the_flood_more_easily_than_the_ebb_lifts_its_pool ... ok
+test saint_venant::tests::each_channels_water_changes_by_its_time_weighted_end_flows ... ok
+test saint_venant::tests::ground_in_a_network_records_each_cells_water_and_what_its_faces_passed ... ok
+test saint_venant::tests::the_device_laws_slopes_are_their_derivatives ... ok
+test saint_venant::tests::uniform_flow_settles_at_mannings_normal_depth ... ok
+test saint_venant::tests::with_middle_sections_each_channels_water_changes_by_its_time_weighted_end_flows ... ok
+test salinity::tests::delta_waters_read_sensibly ... ok
+test salinity::tests::seawater_reads_35 ... ok
+test shallow2d::tests::a_breach_given_a_flow_fills_the_basin_by_exactly_that ... ok
+test shallow2d::tests::a_breach_given_a_level_fills_the_basin_to_it ... ok
+test shallow2d::tests::a_flow_given_over_a_bank_reaches_dry_ground_whole ... ok
+test shallow2d::tests::a_seiche_keeps_its_period_on_long_semi_implicit_steps ... ok
+test shallow2d::tests::a_seiche_sloshes_at_its_textbook_period ... ok
+test shallow2d::tests::a_steady_wind_tilts_the_water_as_the_stress_balance_says ... ok
+test shallow2d::tests::an_overtopped_bank_floods_the_ground_by_the_water_it_passes ... ok
+test shallow2d::tests::each_cell_changes_by_exactly_the_water_its_faces_passed ... ok
+test shallow2d::tests::ground_behind_a_bank_starts_dry_and_stays_dry_below_its_crest ... ok
+test shallow2d::tests::still_water_over_an_uneven_bed_stays_still ... ok
+test shallow2d::tests::the_semi_implicit_step_floods_ground_as_the_explicit_one_does_in_a_tenth_of_the_steps ... ok
+test shallow2d::tests::the_weir_is_critical_until_drowned_and_continuous_between ... ok
+test signal::tests::a_gap_makes_only_its_own_windows_missing ... ok
+test signal::tests::beyond_the_edge_a_series_filters_as_if_it_went_on ... ok
+test signal::tests::finds_a_lag_between_samples ... ok
+test signal::tests::flat_series_has_no_lag ... ok
+test signal::tests::flat_signal_has_no_moments ... ok
+test signal::tests::godin_takes_out_the_tides_and_keeps_the_mean_flow ... ok
+test signal::tests::moments_of_a_gaussian_pulse ... ok
+test signal::tests::running_mean_matches_a_direct_sum_and_holds_the_ends ... ok
+test signal::tests::weak_match_has_a_low_peak ... ok
+test tidal_storage::tests::a_draining_store_releases_its_volume_fraction_without_exponential_bias ... ok
+test tidal_storage::tests::a_plain_holds_its_area_times_the_depth_over_it ... ok
+test tidal_storage::tests::fixed_near_water_uptake_matches_the_continuous_mass_balance ... ok
+test tidal_storage::tests::parcels_go_in_and_come_out_as_the_water_does ... ok
+test tidal_storage::tests::water_in_is_the_mouths_and_water_out_leaves_its_own ... ok
+test visits::tests::a_parcel_that_leaves_and_comes_back_is_one_parcel_coming_back ... ok
+test visits::tests::nested_areas_are_kept_apart ... ok
+test visits::tests::tally_quantiles_and_return_coefficient ... ok
+test layered::tests::an_arrested_wedge_is_as_long_as_schijf_and_schonfeld_say ... ok
+
+test result: ok. 128 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 47.37s
+
+   Doc-tests fdmr_math
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `release` profile [optimized] target(s) in 0.01s
+     Running unittests src/lib.rs (/srv/fdmr-compute/research/gate-hydraulic-diagnostic-20261206a/target/release/build/fdmr-math/ff627a7ed202f528/out/fdmr_math-ff627a7ed202f528)
+
+running 1 test
+test layered::hydraulic_diagnostic::tests::export_neutral_interface_control ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 129 filtered out; finished in 0.09s
+
+f4bb6c86896b287cdcbaa76a579983dd75f607c68e8d80e4e2245a124251e968  /srv/fdmr-compute/research/gate-hydraulic-diagnostic-20261206a/baseline-python/fdmr_py.so
+3c5a0feb5ac1d53e07cf165cd81cc1753420e5d3b242f924feb412bbf936867f  /srv/fdmr-compute/research/gate-hydraulic-diagnostic-20261206a/diagnostic-python/fdmr_py.so

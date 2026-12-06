@@ -69,6 +69,9 @@
 use crate::saint_venant::Section;
 use crate::G;
 
+#[cfg(feature = "hydraulic-diagnostics")]
+mod hydraulic_diagnostic;
+
 /// Air density, kg/m³, for the wind's stress (as `shallow2d`).
 const RHO_AIR: f64 = 1.2;
 /// The least thickness, m, at which a layer carries flow on a face.
@@ -291,6 +294,8 @@ pub struct Block {
     q: Vec<Vec<f64>>,
     /// Per cell, its levels from the last substep (a start for the next).
     guess: Vec<Vec<f64>>,
+    #[cfg(feature = "hydraulic-diagnostics")]
+    diagnostic: hydraulic_diagnostic::Diagnostic,
 }
 
 /// A block that cannot be built.
@@ -426,6 +431,8 @@ impl Block {
             u: vec![vec![0.0; n]; nf],
             q: vec![vec![0.0; n]; nf],
             guess,
+            #[cfg(feature = "hydraulic-diagnostics")]
+            diagnostic: hydraulic_diagnostic::Diagnostic::default(),
         })
     }
 
@@ -771,6 +778,8 @@ impl Block {
             ..Report::default()
         };
         let mut t = 0.0;
+        #[cfg(feature = "hydraulic-diagnostics")]
+        self.diagnostic.reset();
         while t < dt - 1e-9 {
             let f = t / dt;
             let bounds: Vec<Boundary> =
@@ -818,6 +827,8 @@ impl Block {
         }
         // The step: the fastest external wave plus the flow.
         let mut h = left;
+        #[cfg(feature = "hydraulic-diagnostics")]
+        let mut diagnostic_limit = (f64::INFINITY, 0usize);
         for (fi, face) in self.faces.iter().enumerate() {
             let depth = [face.from, face.to]
                 .iter()
@@ -830,8 +841,28 @@ impl Block {
             let speed = (G * depth).sqrt() + umax;
             if speed > 0.0 {
                 h = h.min(p.courant * face.dx / speed);
+                #[cfg(feature = "hydraulic-diagnostics")]
+                if p.courant * face.dx / speed < diagnostic_limit.0 {
+                    diagnostic_limit = (p.courant * face.dx / speed, fi);
+                }
             }
         }
+        #[cfg(feature = "hydraulic-diagnostics")]
+        if self.diagnostic.equal_partition {
+            h = left / (left / h).ceil();
+        }
+        #[cfg(feature = "hydraulic-diagnostics")]
+        let mut diagnostic_faces = if self.diagnostic.enabled {
+            vec![vec![0.0; n * 9]; self.faces.len()]
+        } else {
+            Vec::new()
+        };
+        #[cfg(feature = "hydraulic-diagnostics")]
+        let diagnostic_old_area = if self.diagnostic.enabled {
+            self.area.clone()
+        } else {
+            Vec::new()
+        };
         let side = |e: End| -> Option<&Column> {
             match e {
                 End::Cell(c) => Some(&cols[c]),
@@ -942,6 +973,11 @@ impl Block {
                 if p.manning > 0.0 && per > 0.0 {
                     diag[k] += h * G * p.manning.powi(2) * u.abs() * (per / a).powf(4.0 / 3.0);
                 }
+                #[cfg(feature = "hydraulic-diagnostics")]
+                if self.diagnostic.enabled {
+                    diagnostic_faces[fi][9 * k + 1] = -dp / (rho * face.dx);
+                    diagnostic_faces[fi][9 * k + 2] = adv;
+                }
             }
             for k in 0..n.saturating_sub(1) {
                 if !(wet[k] && wet[k + 1]) {
@@ -962,8 +998,25 @@ impl Block {
             }
             // Solve the tridiagonal system across the wet layers.
             let sol = tridiagonal(&lower, &diag, &upper, &rhs, &wet);
+            #[cfg(feature = "hydraulic-diagnostics")]
+            if self.diagnostic.enabled {
+                for k in 0..n {
+                    diagnostic_faces[fi][9 * k + 3] = diag[k];
+                    diagnostic_faces[fi][9 * k + 4] = lower[k];
+                    diagnostic_faces[fi][9 * k + 5] = upper[k];
+                }
+            }
             for k in 0..n {
                 unew[fi][k] = if wet[k] { sol[k] } else { 0.0 };
+            }
+        }
+        #[cfg(feature = "hydraulic-diagnostics")]
+        if self.diagnostic.enabled {
+            for (fi, row) in diagnostic_faces.iter_mut().enumerate() {
+                for k in 0..n {
+                    row[9 * k] = self.u[fi][k];
+                    row[9 * k + 6] = unew[fi][k];
+                }
             }
         }
         self.u = unew;
@@ -1012,7 +1065,42 @@ impl Block {
                 q[fi][0] = inward * qin;
             }
         }
+        #[cfg(feature = "hydraulic-diagnostics")]
+        if self.diagnostic.enabled {
+            for (fi, row) in diagnostic_faces.iter_mut().enumerate() {
+                for k in 0..n {
+                    row[9 * k + 7] = q[fi][k];
+                }
+            }
+        }
         self.transport(h, bounds, boundary_tracer, &cols, &pcols, q, rep);
+        #[cfg(feature = "hydraulic-diagnostics")]
+        if self.diagnostic.enabled {
+            for (fi, row) in diagnostic_faces.iter_mut().enumerate() {
+                for k in 0..n {
+                    row[9 * k + 8] = self.q[fi][k];
+                }
+            }
+            let mut row = vec![
+                self.diagnostic.elapsed,
+                h,
+                left,
+                diagnostic_limit.0,
+                diagnostic_limit.1 as f64,
+            ];
+            row.extend(diagnostic_faces.into_iter().flatten());
+            row.extend(diagnostic_old_area.into_iter().flatten());
+            row.extend(self.area.iter().flatten().copied());
+            row.extend(cols.iter().flat_map(|c| c.levels.iter().copied()));
+            for col in &pcols {
+                row.extend(
+                    col.as_ref()
+                        .map_or_else(|| vec![0.0; n + 1], |c| c.levels.clone()),
+                );
+            }
+            self.diagnostic.trace.push(row);
+            self.diagnostic.elapsed += h;
+        }
         h
     }
 
@@ -1419,3 +1507,6 @@ mod tests;
 
 #[cfg(test)]
 mod transport_controls;
+
+#[cfg(all(test, feature = "hydraulic-diagnostics"))]
+mod hydraulic_validation;
