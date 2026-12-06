@@ -63,6 +63,9 @@ Refresh them from the region's documented basemap source, retain tile/archive
 hashes, preserve holes, and repeat representative land/water and full target
 coverage checks. They are not authoritative model wet masks. A malformed
 configured asset aborts cycle publication; the prior complete cycle remains.
+A river-only hindcast omits this asset when none of its target reaches is in
+that replay. The asset is still validated, and live cycles or partially
+represented masks still reject missing target reaches.
 
 The Rhine sea uses the provider's separate static binary sea mask at depth
 0 m, intersected with finite positive bathymetry and explicit ownership

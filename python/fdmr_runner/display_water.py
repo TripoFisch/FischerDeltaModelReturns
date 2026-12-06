@@ -62,13 +62,19 @@ def read(region_dir: Path) -> dict | None:
 
 
 def publish(region_dir: Path, cycle_dir: Path, index: dict) -> None:
-    """Copy exact reviewed bytes and add only an optional index reference."""
+    """Copy reviewed bytes when applicable; river-only hindcasts need no tidal mask."""
     source = Path(region_dir) / "display_water.json"
     data = read(region_dir)
     if data is None:
         return
     declared = {r["id"] for r in index["reaches"]}
-    if not set(data["reaches"]) <= declared:
+    masked = set(data["reaches"])
+    # Nightly river replays deliberately omit tidal/sea reaches. Their region's
+    # mask has no ambient symbols to constrain in that cycle. Still validate
+    # the asset above, and refuse a missing mask target in live or mixed cycles.
+    if index.get("hindcast") and masked.isdisjoint(declared):
+        return
+    if not masked <= declared:
         raise ValueError("display water names a reach absent from this cycle")
     shutil.copyfile(source, Path(cycle_dir) / "display_water.json")
     index["display_water"] = "display_water.json"
