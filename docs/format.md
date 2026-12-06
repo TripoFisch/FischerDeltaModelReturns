@@ -113,6 +113,27 @@ not arrival in an unconnected receiving mesh.
 
 `certainty` has one value per published time step, from 1 down toward 0 (specification section 8.2).
 
+A new Delta reach may carry schema-1 `forecast_coverage` (#267). Its
+`request` declares UTC `origin_utc_s`, `duration_s`, `target_step_s` and the
+closed future target set `(origin, origin + duration]`. The origin is the
+reach's existing `now`, not an invented publication, fetch or provider issue
+clock. `fields.flow` and `fields.ec` separately report native inclusive axes,
+written FDF axes, their intersection, missing target intervals and missing-tail
+seconds. A right-open FDF window can omit the final requested native record;
+an EC header padded past its native output does not supply those EC targets.
+Overlapping published target records are ambiguous and counted as missing.
+
+This metadata has `scope: "record-extent-only"` and covers channel fields,
+not reservoir/node fields. `finite_values: "not_assessed"`,
+`source_validity: "unknown"` and `input_available_by: null` remain explicit:
+shape/header extent does not establish usable values, provider coverage or
+causal availability. `record_extent_status` is `complete`, `partial` or
+`unknown` when inspection fails. Ordinary partial products add an existing
+`problems` entry and retain their numerical bounds and field bytes; the pure
+assessor's explicit strict mode refuses missing record extents only. It is
+not a complete prospective-issuance gate. Longer carriers and per-source
+validity remain open work in [issue 267](https://github.com/TripoFisch/FischerDeltaModelReturns/issues/267).
+
 `data_age_s`: for each source of measurements (keyed by the gauges' own
 sources: `usgs`, `rws`, ...), seconds from the newest reading the cycle used
 to when the index was written. `forecast_fetch_age_s`: for each source of

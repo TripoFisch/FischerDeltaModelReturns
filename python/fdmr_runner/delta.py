@@ -388,7 +388,7 @@ def publish_run(run_dir: Path, cfg: dict, region_dir: Path, now: int, end: int, 
                 net_checks: list[dict] | None = None, assumptions: list[dict] | None = None,
                 sediment_checks: list[dict] | None = None, problems: list[dict] | None = None,
                 files: dict[str, Path | None] | None = None, flow_source: str | None = None,
-                maths_chosen: dict | None = None) -> Path:
+                maths_chosen: dict | None = None, requested_duration_s: int | None = None) -> Path:
     """Publish a finished run as a network reach (docs/format.md): geometry,
     daily field files from 14 days before now to the end of the forecast, and
     the reach's entry for index.json. Points out_root/latest at it. `files`
@@ -477,6 +477,18 @@ def publish_run(run_dir: Path, cfg: dict, region_dir: Path, now: int, end: int, 
         # What failed in this run (#55): the cycle that links it in reports it.
         **({"problems": problems} if problems else {}),
     }
+    if requested_duration_s is not None:
+        from .dsm2_coverage import publication
+        from .forecast_coverage import Window
+
+        coverage = publication(Window(now, requested_duration_s, STEP), tidefile, qual_file, pub, reach, days)
+        entry["forecast_coverage"] = coverage
+        if coverage["record_extent_status"] != "complete":
+            # Report a partial ordinary product; do not extend or newly reject it.
+            entry["problems"] = [*entry.get("problems", []), {
+                "step": "forecast record extent (#267)",
+                "error": "Requested future targets exceed or cannot be established from native/published flow or EC records; source validity unknown.",
+            }]
     # The residence and exposure times by tide (fdmr_runner.network_timescales,
     # #197), worked out each night into the work dir, carried by each publish after it.
     from .network_timescales import carry
@@ -813,7 +825,7 @@ def main(argv: list[str] | None = None) -> int:
     store.close()
     if args.publish:  # a hindcast publishes too, wherever it is told (fdmr_runner.nightly)
         pub = publish_run(run_dir, cfg, region_dir, now // STEP * STEP, end, Path(args.publish), net_checks=nets, assumptions=assumed,
-                          sediment_checks=sediment_checks, problems=problems)
+                          sediment_checks=sediment_checks, problems=problems, requested_duration_s=args.ahead * DAY)
         size = sum(p.stat().st_size for p in pub.rglob("*") if p.is_file())
         print(f"published {pub} ({size / 1e6:.1f} MB)")
         prune_runs(Path(args.work))
