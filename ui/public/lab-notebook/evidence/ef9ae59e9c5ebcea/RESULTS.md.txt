@@ -170,3 +170,50 @@ post-outcome decomposition reports every Bay/coast/channel inventory and every
 port's water/salt/dye inflow/outflow independently, with units, signed final and
 mean changes, RMS and maximum change. It includes all 78 pairs and introduces
 no new acceptance rule. The original reports and raw witnesses are unchanged.
+
+
+## Warmed runtime audit
+
+A separate frozen efficiency check compares the already built untouched binary,
+candidate default and opt-in candidate on a homogeneous channel, stratified
+channel and stratified four-arm junction. Every variant runs the same warmed
+100-advance trajectory batches, with initialization/reset/state access and I/O
+outside timing. Six balanced order permutations give 54 samples; every timed
+wall and process-CPU interval exceeds 1.07 s. Default final-state and last-port
+report hashes agree exactly, as do native substep counts in all three variants.
+
+| Fixture | Default / untouched median wall | Opt-in / untouched median wall |
+| --- | ---: | ---: |
+| Homogeneous channel | 1.0188 | 1.4425 |
+| Stratified channel | 1.0112 | 1.3923 |
+| Stratified junction | 0.9876 | 1.8158 |
+
+The channel fixtures show about 1–2% default overhead and 39–44% opt-in cost
+in this public API workload. Junction timings vary strongly: untouched samples
+span 1.08–1.96 s and opt-in samples 1.43–2.61 s. No junction speed claim is
+made from that noisy ratio. All CPU/wall samples and min/median/max values are
+retained. These measurements include Python/native conversion and report
+construction and are not Rust-kernel-only or production throughput estimates.
+
+The homogeneous fixture reports shear-instability diagnostic counts because
+its stratification threshold is zero; configured instability exchange is zero.
+These are not refused steps or a numerical failure indicator. Stratified
+fixtures report zero such counts. All default counts match the untouched
+binary; opt-in counters and state remain separately retained.
+
+The benchmark uses rustc 1.100.1 release builds on the recorded AMD Ryzen AI
+MAX+ 395 machine, with source/compiler/binary/machine hashes. It consumed
+122.73 CPU seconds and peaked at 70.1 MB under a 2 CPU, 6 GiB, zero-swap,
+600 s cap. No optimization or numeric parameter changed after timing. These
+measurements concern the isolated scalar-source binaries; any combined release
+still requires its separate exact-default parity and build checks.
+
+
+The earlier clean-folder checks assembled original package files directly;
+they did not test the notebook generator. A later check used only the actual
+generated notebook manifest and its evidence URLs (including text-renamed
+Python, log and SHA receipts). It verified and restored 165 downloaded files
+into a fresh directory, then passed the complete manufactured, coupled and
+unit-separated sensitivity reproductions. The receipt records the exact
+generated manifest and entry hashes; no source-checkout files supplied that
+closure. Runtime additions are separate from this tested scientific closure.

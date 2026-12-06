@@ -74,3 +74,11 @@ For the additional post-outcome unit-separated report, also download
 the same coupled tree. Run `python decompose_coupled.py --check
 evidence/coupled-a/component-sensitivity.json --temporary-parent PATH`.
 This read-only check keeps owners, port directions and physical units separate.
+
+
+The actual generated notebook closure was tested separately from the earlier
+manually assembled package tree. `evidence/generated-download-reproduction.json`
+records the exact generated manifest hash, all 165 URLs/hashes and the three
+successful read-only commands. `verify_generated_download.py NOTEBOOK_DIRECTORY
+NEW_DOWNLOAD_DIRECTORY --receipt NEW_RECEIPT` repeats that check against a local
+copy of the generated public notebook without consulting source-checkout files.

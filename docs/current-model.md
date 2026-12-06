@@ -246,11 +246,12 @@ fixed support and revised observations instead of treating a changing aggregate
 as an improvement to the forecast.
 
 The [scheduled observation arrivals](https://tripofisch.com/sturgeon/lab-notebook/salinity-arrivals-20261206.html)
-now include the actual 09:05 UTC capture: 172 supplemental-baseline pairs across
-all eight sites, with accepted target times 03:15–08:45 UTC. All 123 T08 and 39
-T05 pairs remain unchanged; added station/time support changes the aggregate.
-MAE is 332.06 µS/cm for the free run, 349.44 for once-initialized, 336.86 for
-native cadence and 228.28 for 24-hour repeat. Initialization's small early
+now include the actual 10:05 UTC capture: 197 supplemental-baseline pairs across
+all eight sites. All 172 T09 and 39 T05 pairs remain unchanged; added station/time
+support changes the aggregate. MAE is 356.90 µS/cm for the free run, 377.37 for
+once-initialized, 381.13 for native cadence and 229.07 for 24-hour repeat. The
+native-versus-free penalty is concentrated at PCT; it is not a broad interior
+change. Initialization's small early
 aggregate advantage has disappeared. The original stored-baseline ANH cohort
 is scored separately, and repeat also wins there. These correlated early hours
 do not establish later-lead skill. Empty horizons and all harms remain visible.
@@ -312,6 +313,14 @@ dye retention changes markedly, but the known hydraulic timestep anomaly remains
 changed salt reconstruction also changes density-driven velocities. These are
 numerical behavior comparisons, not observed accuracy gains. The scalar and
 hydraulic questions remain separate tests.
+
+Warmed public-API timing tests retain 54 balanced samples with identical
+default state/port hashes and native step counts. In the two channel fixtures,
+the default costs about 1–2% more and opt-in reconstruction about 39–44% more
+than the untouched implementation. Junction timings are noisy and do not
+support a speed claim. These are specific fixture costs, not a forecast of
+whole-system throughput. The unchanged default also matches its 7,795-record
+native witness with diagnostic support both excluded and compiled in.
 
 The [hydraulic timing diagnosis](../tools/validation/gate_hydraulic_diagnostic/RESULTS.md)
 identifies amplification from the sequence of pressure/continuity steps. A

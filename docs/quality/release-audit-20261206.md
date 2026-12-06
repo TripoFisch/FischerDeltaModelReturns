@@ -35,6 +35,13 @@ hydraulic diagnosis similarly retained all 197 raw files and six audits.
 Download-only checks use the actual notebook generator's outputs, without a
 private checkout or server path.
 
+The generator now serves retained logs, checksum files and the exact
+`SHA256SUMS` basename as plain-text downloads, preserving their original bytes.
+The 8 MB evidence cap and repository-path checks remain unchanged. Regression
+fixtures check byte/hash identity and ensure raw content is not embedded as
+HTML. The actual generated runtime downloads reproduce the 54-sample audit;
+the scientific transport downloads reproduce both full experiment reports.
+
 The transport package retains all 94 coupled runs, all 78 numerical sensitivity
 comparisons and the exact baseline array comparisons. A frozen aggregate port
 diagnostic mixed units and is not treated as a physical error norm; a separate
@@ -55,6 +62,9 @@ requesting strict record coverage receives a refusal. The integration regression
 compares native input hashes, geometry and FDF bytes with and without the metadata
 path, including absent EC. Local pure/header checks pass; the native publication
 test is exercised by the existing CI environment, which installs `fdmr_py`.
+That native publication test passed in CI. The combined Rust source also
+reproduces the unchanged default witness with and without the hydraulic
+diagnostic feature, including both exact file comparisons.
 
 Historical salinity forecasts and baselines remain frozen. Each observation
 arrival is scored on its own actual received vintage. Expanded support, changed
@@ -94,3 +104,9 @@ website working changes are left to their owner.
 Final source/deployment commits and CI/public verification receipts are retained
 with the release handoff. An integrated source receipt does not replace the
 individual experiments' exact source and binary hashes.
+
+The warmed runtime audit measures roughly 1–2% default overhead and 39–44%
+opt-in overhead in its two channel fixtures. Six balanced variant orderings
+retain every timing, warmup rule, binary hash and identical default state.
+The junction timings are too variable for a speed conclusion. No algorithmic
+speedup or browser performance gain is claimed from this overnight change.

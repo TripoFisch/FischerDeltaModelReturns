@@ -107,3 +107,10 @@ After combining this source with any separately developed hydraulic changes,
 repeat the default public-state bitwise witness, all native invariant tests,
 feature-gated hydraulic tests and Python selector/legacy API tests. These frozen
 receipts establish only the exact isolated source and binaries named in them.
+
+
+`python tools/validation/gate_transport_candidate/audit_runtime.py
+ tools/validation/gate_transport_candidate/evidence/runtime-a` independently
+checks the 54 warmed timing samples, default identity, declared workload and
+reported min/median/max ratios. See RESULTS.md for scope and noisy junction
+ranges; this audit does not declare a performance threshold or production rate.
