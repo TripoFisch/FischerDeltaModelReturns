@@ -1,0 +1,581 @@
+{
+  "id": "gate-midpoint-accuracy-20261206",
+  "title": "Midpoint time accuracy: bounded error control on fixed manufactured physics",
+  "date": "2026-12-06",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "All 22 adaptive controls stay below the frozen 2.5% error target, with a worst error of 1.60466% against the exact semidiscrete solution. Cost rises; spatial dispersion and native Layered Gate remain unchanged.",
+  "question": "Can the unchanged energy-preserving midpoint step also control time error on the full original manufactured cohort, while rejected trials book no water or work?",
+  "method": [
+    "Freeze fixed maximum steps 0.125/0.0625 seconds and a step-doubling controller with a 2% estimated energy-norm budget and 2.5% actual accuracy target before outcomes. Accept two actual half steps without extrapolation.",
+    "Map all 30 original source IDs to 21 exact graph inputs using geometry, initial state, forcing and output-clock hashes. Keep the normalized oscillator separate; retain all original timestamps and every failure.",
+    "Use independent normal-mode references for autonomous equations and an augmented sine/cosine matrix exponential for prescribed forcing. Do not use these references in controller decisions.",
+    "Run three batches sequentially under one 2 CPU/6 GiB/0 swap reservation, finite wall limits, a 2 GB raw-array bound and an 11:00 UTC cutoff. Retain all attempted steps and original-output fields."
+  ],
+  "measured": [
+    "All 66 ordinary runs complete. The separate intentional cap control refuses after two trials/six solves with bitwise unchanged state and zero committed water/source/work. No unexpected failure, timeout or unexecuted case occurs.",
+    "The frozen scorer passes all 67 records and fixed-refinement checks. Eight pre-execution analytic/refusal/tamper tests and three public-integrity tests pass.",
+    "All 303 retained raw/scored/compact-prior files restore from one lossless archive in 74 public fragments below 8 MB. Original source, input mapping, resource receipts and prior independent review are public."
+  ],
+  "results": [
+    "All 22 adaptive controls meet the 2.5% maximum common-time weighted state-error target. The worst is 1.60465956%, on the retained coupled 60 clock. This is exact semidiscrete manufactured accuracy, not continuum or observed Gate skill.",
+    "Finer fixed steps reduce error, but the worst errors remain 42.8816% at 0.125 seconds and 10.9206% at 0.0625 seconds. Their respective integration costs are 59.17 and 117.65 CPU seconds; adaptive costs 378.44 CPU seconds and 4,938,942 solves.",
+    "A post-run full-support comparison of unchanged Stage 1 midpoint states finds errors approaching 200% during retained-clock trajectories despite smaller endpoint errors. Adaptive maxima on the same support are 1.539–1.605%. Finite-column error falls from 34.1384% to 1.5978%; prescribed-work error from 4.4985% to 0.8921%.",
+    "Maximum water residual is 3.92e-8 m³, momentum residual 9.87e-16 m/s, and energy/work residual 4.59e-11 m⁵/s². All frozen tolerances pass. Nineteen ordinary rejected trials and the two intentional rejects book nothing.",
+    "The three numerical batches consume 568.88 CPU seconds and peak at 531.75 MB; scoring adds 16.78 CPU seconds. Raw and signed-error arrays total 844.88 MB before compression, below the 2 GB cap."
+  ],
+  "physics": "A composition of actual midpoint half steps preserves the same fixed quadratic energy metric. Step doubling supplies a local error estimate; exact-reference tests separately verify the global target on this finite cohort.",
+  "prediction": "No native Gate solver, regional forecast, physical mixing or observed-current prediction was changed or scored.",
+  "decision": "Retain a standalone numerical accuracy-control component. Do not promote it to a nonlinear layered/native solver without separate geometry, stratification, wet/dry and coupling work.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "limitations": [
+    "The 2.5% target is a global physically weighted state norm, not a 2.5% pointwise velocity or level bound. Signed component errors and maxima remain available.",
+    "Fixed positive coefficients are essential to the energy proof. Nonlinear changing geometry, stratification, wet/dry limiting, momentum advection, friction/wind and real basin coupling remain unvalidated.",
+    "Spatial dispersion is unchanged. Unwrapped phase is claimed only on sufficiently resolved periodic control clocks; other families report wrapped phase and signed state/amplitude errors.",
+    "Full fields are retained at original timestamps. Fine-substep residual extrema are producer summaries; the independent audit does not claim unretained full-substep fields.",
+    "The first Windows reproduction stopped on a ratio of null-mode errors below the frozen 1e-10 floor. The packaging comparator now records those ratios separately while enforcing error values, floor membership and all decisions. Both reports and the failed helper remain retained; scientific code and thresholds are unchanged."
+  ],
+  "reproduction": [
+    "Download every linked package file preserving paths from manifest.json, including all 74 gzip fragments. Save browser-served Python text downloads under their original .py names.",
+    "Run python tools/validation/gate_midpoint_accuracy/reproduce.py --output NEW_DIRECTORY. It checks all bytes, restores 303 files, reruns the independent audit, compares signed errors and reproduces the Stage 1 comparison. NumPy/SciPy are required; network/native bindings are not.",
+    "Run python -m unittest discover -s tools/validation/gate_midpoint_accuracy -p test*.py -v. Exact run commands, clock bounds and source hashes are retained."
+  ],
+  "evidence": [
+    {
+      "label": "audit.py",
+      "path": "tools/validation/gate_midpoint_accuracy/audit.py"
+    },
+    {
+      "label": "build_public.py",
+      "path": "tools/validation/gate_midpoint_accuracy/build_public.py"
+    },
+    {
+      "label": "compare_stage1.py",
+      "path": "tools/validation/gate_midpoint_accuracy/compare_stage1.py"
+    },
+    {
+      "label": "controlled.py",
+      "path": "tools/validation/gate_midpoint_accuracy/controlled.py"
+    },
+    {
+      "label": "evidence/archive.json",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/archive.json"
+    },
+    {
+      "label": "evidence/other-c.txt",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/other-c.txt"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part000.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part000.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part001.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part001.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part002.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part002.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part003.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part003.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part004.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part004.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part005.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part005.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part006.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part006.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part007.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part007.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part008.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part008.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part009.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part009.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part010.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part010.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part011.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part011.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part012.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part012.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part013.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part013.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part014.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part014.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part015.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part015.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part016.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part016.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part017.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part017.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part018.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part018.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part019.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part019.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part020.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part020.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part021.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part021.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part022.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part022.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part023.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part023.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part024.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part024.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part025.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part025.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part026.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part026.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part027.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part027.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part028.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part028.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part029.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part029.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part030.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part030.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part031.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part031.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part032.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part032.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part033.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part033.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part034.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part034.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part035.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part035.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part036.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part036.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part037.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part037.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part038.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part038.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part039.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part039.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part040.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part040.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part041.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part041.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part042.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part042.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part043.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part043.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part044.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part044.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part045.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part045.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part046.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part046.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part047.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part047.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part048.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part048.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part049.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part049.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part050.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part050.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part051.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part051.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part052.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part052.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part053.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part053.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part054.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part054.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part055.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part055.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part056.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part056.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part057.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part057.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part058.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part058.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part059.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part059.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part060.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part060.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part061.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part061.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part062.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part062.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part063.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part063.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part064.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part064.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part065.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part065.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part066.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part066.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part067.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part067.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part068.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part068.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part069.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part069.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part070.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part070.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part071.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part071.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part072.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part072.gz"
+    },
+    {
+      "label": "evidence/parts/complete-evidence.part073.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/parts/complete-evidence.part073.gz"
+    },
+    {
+      "label": "evidence/phase-b.txt",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/phase-b.txt"
+    },
+    {
+      "label": "evidence/preexecution-a.json",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/preexecution-a.json"
+    },
+    {
+      "label": "evidence/prior-stage-independent-subset-review.json",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/prior-stage-independent-subset-review.json"
+    },
+    {
+      "label": "evidence/prior-stage-independent-subset-review.py",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/prior-stage-independent-subset-review.py"
+    },
+    {
+      "label": "evidence/raw-source-manifest.json",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/raw-source-manifest.json"
+    },
+    {
+      "label": "evidence/report.json",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/report.json"
+    },
+    {
+      "label": "evidence/reproduce-before-floor-fix.py.txt",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/reproduce-before-floor-fix.py.txt"
+    },
+    {
+      "label": "evidence/reproduction-roundoff-note.json",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/reproduction-roundoff-note.json"
+    },
+    {
+      "label": "evidence/resources.txt",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/resources.txt"
+    },
+    {
+      "label": "evidence/retained-a.txt",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/retained-a.txt"
+    },
+    {
+      "label": "evidence/run-retained.sh.txt",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/run-retained.sh.txt"
+    },
+    {
+      "label": "evidence/score-d.txt",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/score-d.txt"
+    },
+    {
+      "label": "evidence/source-a.tar.gz",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/source-a.tar.gz"
+    },
+    {
+      "label": "evidence/stage1-comparison.json",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/stage1-comparison.json"
+    },
+    {
+      "label": "evidence/summary.png",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/summary.png"
+    },
+    {
+      "label": "evidence/windows-audit-first.json",
+      "path": "tools/validation/gate_midpoint_accuracy/evidence/windows-audit-first.json"
+    },
+    {
+      "label": "frozen_midpoint.py",
+      "path": "tools/validation/gate_midpoint_accuracy/frozen_midpoint.py"
+    },
+    {
+      "label": "inputs/case-03bea43092fa154a.npz",
+      "path": "tools/validation/gate_midpoint_accuracy/inputs/case-03bea43092fa154a.npz"
+    },
+    {
+      "label": "inputs/case-0bd99db9e7ab881f.npz",
+      "path": "tools/validation/gate_midpoint_accuracy/inputs/case-0bd99db9e7ab881f.npz"
+    },
+    {
+      "label": "inputs/case-10daff97e7a0eb31.npz",
+      "path": "tools/validation/gate_midpoint_accuracy/inputs/case-10daff97e7a0eb31.npz"
+    },
+    {
+      "label": "inputs/case-23b31fde82db8487.npz",
+      "path": "tools/validation/gate_midpoint_accuracy/inputs/case-23b31fde82db8487.npz"
+    },
+    {
+      "label": "inputs/case-2c0c7c81418e656d.npz",
+      "path": "tools/validation/gate_midpoint_accuracy/inputs/case-2c0c7c81418e656d.npz"
+    },
+    {
+      "label": "inputs/case-3640fc17a9bf91f3.npz",
+      "path": "tools/validation/gate_midpoint_accuracy/inputs/case-3640fc17a9bf91f3.npz"
+    },
+    {
+      "label": "inputs/case-3cdb94943b438245.npz",
+      "path": "tools/validation/gate_midpoint_accuracy/inputs/case-3cdb94943b438245.npz"
+    },
+    {
+      "label": "inputs/case-3f9a73aec71db847.npz",
+      "path": "tools/validation/gate_midpoint_accuracy/inputs/case-3f9a73aec71db847.npz"
+    },
+    {
+      "label": "inputs/case-43064e19e4d68f5d.npz",
+      "path": "tools/validation/gate_midpoint_accuracy/inputs/case-43064e19e4d68f5d.npz"
+    },
+    {
+      "label": "inputs/case-442fcad943af9159.npz",
+      "path": "tools/validation/gate_midpoint_accuracy/inputs/case-442fcad943af9159.npz"
+    },
+    {
+      "label": "inputs/case-49352b95c44ec123.npz",
+      "path": "tools/validation/gate_midpoint_accuracy/inputs/case-49352b95c44ec123.npz"
+    },
+    {
+      "label": "inputs/case-5b412c70e6fa82c9.npz",
+      "path": "tools/validation/gate_midpoint_accuracy/inputs/case-5b412c70e6fa82c9.npz"
+    },
+    {
+      "label": "inputs/case-a0bcb81d26a2a7d2.npz",
+      "path": "tools/validation/gate_midpoint_accuracy/inputs/case-a0bcb81d26a2a7d2.npz"
+    },
+    {
+      "label": "inputs/case-b5d954a7526819c3.npz",
+      "path": "tools/validation/gate_midpoint_accuracy/inputs/case-b5d954a7526819c3.npz"
+    },
+    {
+      "label": "inputs/case-ba318fd553772265.npz",
+      "path": "tools/validation/gate_midpoint_accuracy/inputs/case-ba318fd553772265.npz"
+    },
+    {
+      "label": "inputs/case-be21380fb40048c3.npz",
+      "path": "tools/validation/gate_midpoint_accuracy/inputs/case-be21380fb40048c3.npz"
+    },
+    {
+      "label": "inputs/case-c28f5df05e1a1554.npz",
+      "path": "tools/validation/gate_midpoint_accuracy/inputs/case-c28f5df05e1a1554.npz"
+    },
+    {
+      "label": "inputs/case-c5e00d4cbb864235.npz",
+      "path": "tools/validation/gate_midpoint_accuracy/inputs/case-c5e00d4cbb864235.npz"
+    },
+    {
+      "label": "inputs/case-cff9bdf4ea48fc57.npz",
+      "path": "tools/validation/gate_midpoint_accuracy/inputs/case-cff9bdf4ea48fc57.npz"
+    },
+    {
+      "label": "inputs/case-e5572d4b4179419f.npz",
+      "path": "tools/validation/gate_midpoint_accuracy/inputs/case-e5572d4b4179419f.npz"
+    },
+    {
+      "label": "inputs/case-ef937d86f6beef7f.npz",
+      "path": "tools/validation/gate_midpoint_accuracy/inputs/case-ef937d86f6beef7f.npz"
+    },
+    {
+      "label": "inputs/mapping.json",
+      "path": "tools/validation/gate_midpoint_accuracy/inputs/mapping.json"
+    },
+    {
+      "label": "manifest.json",
+      "path": "tools/validation/gate_midpoint_accuracy/manifest.json"
+    },
+    {
+      "label": "MECHANISM.md",
+      "path": "tools/validation/gate_midpoint_accuracy/MECHANISM.md"
+    },
+    {
+      "label": "PLAN.md",
+      "path": "tools/validation/gate_midpoint_accuracy/PLAN.md"
+    },
+    {
+      "label": "plot_results.py",
+      "path": "tools/validation/gate_midpoint_accuracy/plot_results.py"
+    },
+    {
+      "label": "prepare_inputs.py",
+      "path": "tools/validation/gate_midpoint_accuracy/prepare_inputs.py"
+    },
+    {
+      "label": "prepare_stage1.py",
+      "path": "tools/validation/gate_midpoint_accuracy/prepare_stage1.py"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/gate_midpoint_accuracy/README.md"
+    },
+    {
+      "label": "reference.py",
+      "path": "tools/validation/gate_midpoint_accuracy/reference.py"
+    },
+    {
+      "label": "reproduce.py",
+      "path": "tools/validation/gate_midpoint_accuracy/reproduce.py"
+    },
+    {
+      "label": "RESULTS.md",
+      "path": "tools/validation/gate_midpoint_accuracy/RESULTS.md"
+    },
+    {
+      "label": "run.py",
+      "path": "tools/validation/gate_midpoint_accuracy/run.py"
+    },
+    {
+      "label": "test_accuracy.py",
+      "path": "tools/validation/gate_midpoint_accuracy/test_accuracy.py"
+    },
+    {
+      "label": "test_public.py",
+      "path": "tools/validation/gate_midpoint_accuracy/test_public.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-06",
+      "note": "Source/reference/scorer and full-input mapping frozen at 10:08:37 UTC before outcomes. Root and Gate reviewers checked signs, rejection booking and reference scope. All numerical batches finished before 10:21 UTC. Later public-packaging changes do not modify the frozen scientific source."
+    }
+  ]
+}
