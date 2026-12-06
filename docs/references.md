@@ -2220,7 +2220,7 @@ Used in:
 - `crates/fdmr-compute/src/series.rs:232`: A copy with every field tidally filtered (Godin's filter, ref:godin1972), element by
 - `crates/fdmr-math/src/signal.rs:149`: Godin's three running means, h (Godin 1972, ref:godin1972).
 - `crates/fdmr-math/src/signal.rs:161`: (Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press). The
-- `crates/fdmr-py/src/lib.rs:110`: Godin's tidal filter (`fdmr_math::signal::godin`, ref:godin1972): the subtidal
+- `crates/fdmr-py/src/lib.rs:113`: Godin's tidal filter (`fdmr_math::signal::godin`, ref:godin1972): the subtidal
 - `docs/format.md:173`: `sediment_checks` (a network reach with a sediment run): for each station, the model's SSC at the station's channel against the station's turbidity turned into SSC through its part of the region's rel
 - `docs/format.md:236`: The cycle's `shadow.json` (beside index.json, published with a network reach whose region's `dsm2.toml` has `[shadow] days`; `fdmr_runner.shadow`, issue #120) is our own solver run beside DSM2's HYDRO
 - `python/fdmr_plugins/fvcom/correct.py:238`: (Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press).
@@ -5311,7 +5311,7 @@ Checked: UNESDOC's record of the report (series 36, 1981), 26 Nov 2026; the full
 Used in:
 
 - `crates/fdmr-math/src/layered.rs:22`: ref:unesco1981). A layer is pushed by the difference in pressure between
-- `crates/fdmr-math/src/layered.rs:87`: Seawater 1980 at zero pressure (UNESCO 1981, ref:unesco1981). It gives
+- `crates/fdmr-math/src/layered.rs:96`: Seawater 1980 at zero pressure (UNESCO 1981, ref:unesco1981). It gives
 - `crates/fdmr-math/src/salinity.rs:4`: is the Practical Salinity Scale of 1978 (PSS-78; UNESCO 1981, ref:unesco1981), applied to
 - `docs/design/salt-wedge.md:131`: ρ_k: its density, from S_k by UNESCO's equation of state (ref:unesco1981).
 - `docs/design/salt-wedge.md:675`: ref:unesco1981: the equation of state.

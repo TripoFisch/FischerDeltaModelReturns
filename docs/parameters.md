@@ -2118,9 +2118,14 @@ Every number the model is set with: in each region's settings and among the mode
 | [crates/fdmr-math/src/fate.rs:740](../crates/fdmr-math/src/fate.rs#L740) | `MANCINI_LIGHT` | `0.042` | Mancini's light term for faecal coliform, `k_l`, cm²/cal ([bowie1985](references.md#bowie1985), Table 8-7). |
 | [crates/fdmr-math/src/fate.rs:761](../crates/fdmr-math/src/fate.rs#L761) | `LY_PER_H_PER_W_M2` | `3_600.0 / 41_840.0` | Langleys an hour in one W/m² (1 ly = 41,840 J/m²). |
 | [crates/fdmr-math/src/fate.rs:764](../crates/fdmr-math/src/fate.rs#L764) | `SOLAR_CONSTANT` | `1_367.0` | The solar constant, W/m² (FAO-56, [allen1998fao56](references.md#allen1998fao56)). |
-| [crates/fdmr-math/src/layered.rs:79](../crates/fdmr-math/src/layered.rs#L79) | `RHO_AIR` | `1.2` | Air density, kg/m³, for the wind's stress (as `shallow2d`). |
-| [crates/fdmr-math/src/layered.rs:81](../crates/fdmr-math/src/layered.rs#L81) | `H_MIN` | `0.01` | The least thickness, m, at which a layer carries flow on a face. |
-| [crates/fdmr-math/src/layered.rs:84](../crates/fdmr-math/src/layered.rs#L84) | `MAX_SHARE` | `0.5` | The largest share of a cell-layer's water that entrainment or exchange may move in one step: they cannot overshoot (FDMR's choice). |
+| [crates/fdmr-math/src/layered.rs:88](../crates/fdmr-math/src/layered.rs#L88) | `RHO_AIR` | `1.2` | Air density, kg/m³, for the wind's stress (as `shallow2d`). |
+| [crates/fdmr-math/src/layered.rs:90](../crates/fdmr-math/src/layered.rs#L90) | `H_MIN` | `0.01` | The least thickness, m, at which a layer carries flow on a face. |
+| [crates/fdmr-math/src/layered.rs:93](../crates/fdmr-math/src/layered.rs#L93) | `MAX_SHARE` | `0.5` | The largest share of a cell-layer's water that entrainment or exchange may move in one step: they cannot overshoot (FDMR's choice). |
+| [crates/fdmr-math/src/layered/barotropic_midpoint.rs:18](../crates/fdmr-math/src/layered/barotropic_midpoint.rs#L18) | `MAX_INTERNAL_NODES` | `4096` | Hard allocation bound for internal storage owners. |
+| [crates/fdmr-math/src/layered/barotropic_midpoint.rs:20](../crates/fdmr-math/src/layered/barotropic_midpoint.rs#L20) | `MAX_EXTERNAL_NODES` | `4096` | Hard allocation bound for external prescribed-head owners. |
+| [crates/fdmr-math/src/layered/barotropic_midpoint.rs:22](../crates/fdmr-math/src/layered/barotropic_midpoint.rs#L22) | `MAX_FACES` | `32768` | Hard allocation bound for oriented faces. |
+| [crates/fdmr-math/src/layered/barotropic_midpoint.rs:24](../crates/fdmr-math/src/layered/barotropic_midpoint.rs#L24) | `MAX_SOLVER_ITERATIONS` | `4096` | Hard iteration bound, independent of a caller's requested accuracy. |
+| [crates/fdmr-math/src/layered/midpoint_adapter.rs:7](../crates/fdmr-math/src/layered/midpoint_adapter.rs#L7) | `SALINITY_TOLERANCE` | `1e-10` |  |
 | [crates/fdmr-math/src/saint_venant/flooded.rs:32](../crates/fdmr-math/src/saint_venant/flooded.rs#L32) | `PROBE_M` | `0.01` | The rise, m, by which the predictor's level is raised to measure how the basin's step answers its node's level. |
 | [crates/fdmr-math/src/saint_venant/gate.rs:60](../crates/fdmr-math/src/saint_venant/gate.rs#L60) | `DEVICE_SETTINGS` | `8` | How many parameters each device takes when its settings are given. |
 | [crates/fdmr-math/src/saint_venant/mod.rs:235](../crates/fdmr-math/src/saint_venant/mod.rs#L235) | `OPENING_Q_FLOOR` | `1e-3` | The least flow, m³/s, at which an opening's law is linearised: the law's slope is 0 at no flow, which would stall Newton's method there. |
@@ -2140,7 +2145,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [crates/fdmr-math/src/visits.rs:27](../crates/fdmr-math/src/visits.rs#L27) | `AREAS` | `8` | How many areas a region can name. |
 | [crates/fdmr-math/src/visits.rs:139](../crates/fdmr-math/src/visits.rs#L139) | `PER_DECADE` | `24` | Log-spaced bins for the time scales' quantiles: `PER_DECADE` to a factor of ten from `BIN_FROM_S`, over six factors of ten (a minute to about two years), so each is placed to within about 10% (FDMR's). |
 | [crates/fdmr-math/src/visits.rs:141](../crates/fdmr-math/src/visits.rs#L141) | `BIN_FROM_S` | `60.0` |  |
-| [crates/fdmr-py/src/lib.rs:840](../crates/fdmr-py/src/lib.rs#L840) | `HALVINGS` | `4` | How many times a failing step is halved before the run gives up (#120): up to 16 parts. |
+| [crates/fdmr-py/src/lib.rs:843](../crates/fdmr-py/src/lib.rs#L843) | `HALVINGS` | `4` | How many times a failing step is halved before the run gives up (#120): up to 16 parts. |
 | [ui/src/compute/days.ts:23](../ui/src/compute/days.ts#L23) | `DAY` | `86_400` |  |
 | [ui/src/compute/days.ts:24](../ui/src/compute/days.ts#L24) | `SHOWN_S` | `6 * 3600` | s: the days fetched before the time shown is drawn reach this far past it (FDMR's choice) |
 | [ui/src/compute/days.ts:25](../ui/src/compute/days.ts#L25) | `BEHIND_S` | `3 * 3600` | s: days fetched ahead of need from this far before the time shown (FDMR's choice) |

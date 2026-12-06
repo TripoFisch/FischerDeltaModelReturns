@@ -42,6 +42,8 @@ reproduces the existing observed-current mismatch; the new single-layer
 method cannot represent those vertical profiles. Numerical improvement and
 observed Gate skill remain separate measurements.
 
-Results must be collected and independently audited before writing a completed
-Gate result or selecting the method in a regional run. The desktop handoff
-does not authorize treating unfinished server jobs as successful experiments.
+The matrix finished before desktop shutdown. Read [HANDOFF-RESULTS.md](HANDOFF-RESULTS.md):
+all 28 block audits pass, while one of 21 adaptive graph audits fails the
+frozen energy/work gate. The research method remains unpromoted. Diagnose the
+retained failure before changing the implementation; do not relax a threshold
+after inspecting the outcome.

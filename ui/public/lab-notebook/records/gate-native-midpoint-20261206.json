@@ -4,7 +4,7 @@
   "date": "2026-12-06",
   "phase": "Bay, Gate and coast",
   "status": "running",
-  "summary": "A feature-gated native pressure/continuity operator and conservative one-layer adapter are implemented. The current comparison reproduced; the numerical and dye matrix is queued on compute.",
+  "summary": "The native research method passes all 105 individual graph trials and 28 independently audited mode/dye cases. One of 21 adaptive graph audits fails its frozen energy/work gate; the method remains unpromoted.",
   "question": "Does the stable fixed-coefficient method retain its accuracy and shared water/scalar accounting inside the actual native block and finite-owner coupler?",
   "method": [
     "Keep the pure fixed-reference graph solve separate from native state mutation; require a bounded original-matrix residual check.",
@@ -15,35 +15,79 @@
     "The full existing 32-transect ADCP operator ladder reproduced on compute, including all result fields and independent checks.",
     "The first combined build passed the newly added numerical unit tests; broad debug testing was interrupted and its partial prefix is retained.",
     "The final research build passes Clippy, 13 Python binding tests, 23 targeted Rust tests and both exact 7,795-record default witnesses.",
-    "All 105 individual native graph trials pass independent dense-reference, transfer, work and original-matrix residual checks. Longer adaptive and dye results are being collected separately."
+    "All 105 individual graph trials pass. All 21 adaptive simulations completed, but finite-columns fails its frozen energy/work gate: maximum residual 2.7314133177469557e-9. The other 20 audits pass."
   ],
   "results": [
-    "No new observed-current or dye improvement is reported at this handoff.",
+    "All 28 mode/dye cases pass independent reconstruction. Controlled homogeneous mode error falls from 113.77–200.38% to 1.56–1.62%; this is not an observed Gate-current improvement.",
     "An independent analytic and deliberately corrupted-evidence audit suite passes 31 tests.",
-    "The new branch is not deployed. Production remains the prior merged main baseline."
+    "The new branch is not deployed. Production remains the prior merged main baseline.",
+    "Dye bookkeeping passes, but channel retention remains strongly grid dependent: midpoint retains about 71.0, 87.2 and 96.6 kg on 500, 250 and 125 m grids. The hydraulic method does not resolve donor-cell spreading."
   ],
   "physics": "Fixed-coefficient, homogeneous one-layer pressure and continuity with conservative native passive-scalar bookkeeping; unsupported layered/nonlinear physics is refused.",
   "prediction": "Not evaluated for a real Gate forecast; existing ADCP mismatch remains.",
-  "decision": "Keep this as an explicit research method, finish and audit the complete matrix, then review for merge before deployment.",
+  "decision": "Retain the completed matrix and diagnose the finite-columns energy/work miss without relaxing the frozen tolerance. Keep the feature off and the PR draft; review full CI before merge or deployment.",
   "physics_verdict": "withheld",
   "prediction_verdict": "not-evaluated",
   "decision_verdict": "research",
   "limitations": [
     "No nonlinear advection, stratified density feedback, wetting/drying, offshore circulation or full-profile Gate current skill is established.",
     "The controller estimates pressure-state error, not scalar error. More dye export alone is not an improvement.",
-    "This is a running record at the desktop shutdown handoff; server completion must be checked rather than inferred."
+    "The matrix finished before shutdown; the research investigation remains open because one invariant gate fails. Raw output remains on compute and compact receipts are committed."
   ],
   "reproduction": [
     "Read the repository laptop handoff and inspect the retained compute receipts before launching another attempt.",
     "Use the frozen producers and the independent audit on all declared cases. Each failed attempt uses a new directory and retains its accepted prefix."
   ],
   "evidence": [
-    {"label": "Frozen experiment plan", "path": "tools/validation/gate_native_midpoint/PLAN.md"},
-    {"label": "Independent audit plan", "path": "tools/validation/gate_native_midpoint/AUDIT-BLOCK-PLAN.md"},
-    {"label": "Research method and commands", "path": "tools/validation/gate_native_midpoint/README.md"},
-    {"label": "Passed native build and exact default witness receipt", "path": "tools/validation/gate_native_midpoint/evidence/desktop-handoff/build-final.json"},
-    {"label": "All 105 individual graph trials", "path": "tools/validation/gate_native_midpoint/evidence/desktop-handoff/pure-trial-results.json"},
-    {"label": "Laptop handoff and exact next steps", "path": "docs/operations/HANDOFF-2026-12-06.md"}
+    {
+      "label": "Frozen experiment plan",
+      "path": "tools/validation/gate_native_midpoint/PLAN.md"
+    },
+    {
+      "label": "Independent audit plan",
+      "path": "tools/validation/gate_native_midpoint/AUDIT-BLOCK-PLAN.md"
+    },
+    {
+      "label": "Research method and commands",
+      "path": "tools/validation/gate_native_midpoint/README.md"
+    },
+    {
+      "label": "Passed native build and exact default witness receipt",
+      "path": "tools/validation/gate_native_midpoint/evidence/desktop-handoff/build-final.json"
+    },
+    {
+      "label": "All 105 individual graph trials",
+      "path": "tools/validation/gate_native_midpoint/evidence/desktop-handoff/pure-trial-results.json"
+    },
+    {
+      "label": "Laptop handoff and exact next steps",
+      "path": "docs/operations/HANDOFF-2026-12-06.md"
+    },
+    {
+      "label": "Completed numerical outcomes and remaining failure",
+      "path": "tools/validation/gate_native_midpoint/HANDOFF-RESULTS.md"
+    },
+    {
+      "label": "Exact independent audit of all 28 native mode and dye cases",
+      "path": "tools/validation/gate_native_midpoint/evidence/desktop-handoff/block-independent-audit.json"
+    },
+    {
+      "label": "All 21 adaptive graph outcomes including failed gate",
+      "path": "tools/validation/gate_native_midpoint/evidence/desktop-handoff/pure-adaptive-results.json"
+    },
+    {
+      "label": "Completed server queue return codes",
+      "path": "tools/validation/gate_native_midpoint/evidence/desktop-handoff/experiment-queue.json"
+    }
   ],
-  "history": [{"date": "2026-12-06", "note": "Native integration and frozen verification prepared; shutdown handoff preserves running work without an untested deployment."}]
+  "history": [
+    {
+      "date": "2026-12-06",
+      "note": "Native integration and frozen verification prepared; shutdown handoff preserves running work without an untested deployment."
+    },
+    {
+      "date": "2026-12-06",
+      "note": "Queue completed before desktop shutdown. All block audits pass; finite-columns energy/work gate remains failed, with unchanged thresholds and no deployment."
+    }
+  ]
 }
