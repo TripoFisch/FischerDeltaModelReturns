@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "frozen_at": "2026-12-06T08:21:13.109696+00:00",
+  "source_main": "48d8caff4752a5bdccb03a6e1ed72ba873e3e92b",
+  "classification": "Verification of already-issued unchanged forecasts; not a new forecast or fitted improvement",
+  "origin": 1796526000,
+  "forecast_end": 1797667200,
+  "fixed_anchor": "20261206T05",
+  "included_scheduled_hours": [
+    "20261206T06",
+    "20261206T07",
+    "20261206T08",
+    "20261206T09",
+    "20261206T10",
+    "20261206T11"
+  ],
+  "excluded_later_hours": "T12 and later remain outside this round, including any automatic capture that occurs before reporting.",
+  "selection_rule": "Retain every completed installed scheduled vintage T06 through T11. Report missing/failed captures. No provider requests, forced clocks, same-hour alternatives or rerun captures.",
+  "comparison_rule": "For each completed vintage compare against fixed T05 and its preceding completed scheduled vintage; deduplicate identical pairs. A missing intermediate hour is retained as unavailable, never imputed.",
+  "partition_rule": "Unchanged exact station/time masks: old full, fixed intersection, lost, new full, additions split by previously represented/new sites and already/newly elapsed targets. Retain revisions on fixed support and all harms.",
+  "baseline_versions": [
+    "original_store_capture",
+    "supplemental_preorigin_primary_s6"
+  ],
+  "qa_version": "cdec_exact_blank_flag_range_v1",
+  "qa_rule": "Sensor 100, duration E, uS/cm; exact target UTC timestamps; blank dataFlag, finite 0..60000; conflicting duplicate observations rejected; no interpolation, spike filter, imputation or fitting. CDEC dates use fixed PST UTC+8h. Receipt availability is actual HTTP completion.",
+  "storm_rule": "No observed storm classification was frozen for this prospective window. Keep storm status unclassified; do not select a storm subset after seeing errors.",
+  "stations": [
+    "OBI",
+    "MDM",
+    "PPT",
+    "PCT",
+    "CSE",
+    "EMM",
+    "ANH",
+    "JER"
+  ],
+  "prediction_sha256": "ecc85b3998c408212a811301c0065efac1f691ec21ec98b63bfe0d3b35924e19",
+  "baseline_sha256": "f7f406362e4d92b5faf03e3d9ebf6053995707eb5192faa42a8a9c2d10a22af8",
+  "methods_sha256": "643a5987460342ee28ce9d3404ab5e11ecbc2eb7799c8e1d873ca338588ba090",
+  "forecast_receipt_sha256": "a627558dfa5dbce85e14d172c58047c7e5be205cbea1c7d36e2f41c1b06c0441",
+  "baseline_receipt_sha256": "0c413e067ced159e9a475341985c06fc6ea46ff8c6d43669ecbeff298716d7b2",
+  "source_sha256": {
+    "tools/validation/salinity_live_verification/verify.py": "4859829f91ccbefb2d0c2e589901fa5eac23005e07b38dc451d639fcbbbaa8d9",
+    "tools/validation/salinity_live_verification/plan.json": "9f59153ba75c34fb8138047959925783dab11854c6033e53e08774dca297d4fb",
+    "tools/validation/salinity_live_verification/audit.py": "ef3ceea1ee0871f97b2a1e6f3393e1273914b550b7f2844638e27fd1c17a0fcb",
+    "tools/validation/salinity_verification_update/compare.py": "581e0fb03cedd8cf7219cac1166cdfcdeeaea2ac85f3bbf2eb191ed5813663d6",
+    "tools/validation/salinity_verification_update/audit.py": "56c664a8d95beba1d1e1e219b80fad154f00e38d964c3fa8d6abd2086530bec8",
+    "tools/validation/salinity_prospective_contest/methods.py": "643a5987460342ee28ce9d3404ab5e11ecbc2eb7799c8e1d873ca338588ba090"
+  },
+  "capture_host": "bay-model compute",
+  "installed_timer": {
+    "source_commit": "0947a50229c36e3c7305c8599eb53cc81212a7bb",
+    "cpu": 1,
+    "memory_gib": 2,
+    "swap_bytes": 0
+  },
+  "manual_audit_limits": {
+    "cpu": 1,
+    "memory_gib": 2,
+    "swap_bytes": 0,
+    "numerical_threads": 1,
+    "slice": "fdmr-research-hour.slice",
+    "batch_wall_limit_seconds": 1800
+  },
+  "stop_new_jobs_by": "2026-12-06T11:45:00Z",
+  "publication_rule": "Every capture, plan, execution and result is immutable. Freeze each new input batch and pair-plan hashes before analysis. Append later predeclared vintages with new files; never revise earlier scientific receipts.",
+  "limitations": "At most eight elapsed forecast hours in this round; keep all eight stations, empty long leads, daily eligibility and missing observations explicit. Do not infer general forecast skill from expanding support. No reinitialization, refit, retuning or new physical run."
+}

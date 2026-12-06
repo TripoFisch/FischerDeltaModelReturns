@@ -1,0 +1,183 @@
+{
+  "capture": "20261206T06",
+  "cutoff": 1796536800,
+  "cutoff_utc": "2026-12-06T06:00:00+00:00",
+  "received_at": 1796537100,
+  "prediction_sha256": "ecc85b3998c408212a811301c0065efac1f691ec21ec98b63bfe0d3b35924e19",
+  "qa_version": "cdec_exact_blank_flag_range_v1",
+  "elapsed_target_times": 12,
+  "pending_target_times": 1256,
+  "accepted_observations": 63,
+  "versions": {
+    "original_store_capture": {
+      "common_pairs": 8,
+      "station_support": {
+        "OBI": {
+          "n": 0,
+          "first": null,
+          "last": null
+        },
+        "MDM": {
+          "n": 0,
+          "first": null,
+          "last": null
+        },
+        "PPT": {
+          "n": 0,
+          "first": null,
+          "last": null
+        },
+        "PCT": {
+          "n": 0,
+          "first": null,
+          "last": null
+        },
+        "CSE": {
+          "n": 0,
+          "first": null,
+          "last": null
+        },
+        "EMM": {
+          "n": 0,
+          "first": null,
+          "last": null
+        },
+        "ANH": {
+          "n": 8,
+          "first": 1796526900,
+          "last": 1796533200
+        },
+        "JER": {
+          "n": 0,
+          "first": null,
+          "last": null
+        }
+      },
+      "all": {
+        "free": {
+          "n": 8,
+          "mae": 177.78734265408917,
+          "rmse": 178.2663946819061,
+          "bias": 177.78734265408917
+        },
+        "once_initialized": {
+          "n": 8,
+          "mae": 300.68576025301064,
+          "rmse": 300.96911427949505,
+          "bias": 300.68576025301064
+        },
+        "native_cadence": {
+          "n": 8,
+          "mae": 177.78734265408917,
+          "rmse": 178.2663946819061,
+          "bias": 177.78734265408917
+        },
+        "persistence": {
+          "n": 8,
+          "mae": 972.5,
+          "rmse": 993.3743000500868,
+          "bias": 972.5
+        },
+        "previous_24h_repeat": {
+          "n": 8,
+          "mae": 258.125,
+          "rmse": 279.28905277507744,
+          "bias": -258.125
+        },
+        "preceding_25h_mean": {
+          "n": 8,
+          "mae": 605.0925925925926,
+          "rmse": 638.1013208029154,
+          "bias": 605.0925925925926
+        }
+      },
+      "harms": 72,
+      "daily_means": 0
+    },
+    "supplemental_preorigin_primary_s6": {
+      "common_pairs": 63,
+      "station_support": {
+        "OBI": {
+          "n": 11,
+          "first": 1796526900,
+          "last": 1796535900
+        },
+        "MDM": {
+          "n": 5,
+          "first": 1796526900,
+          "last": 1796530500
+        },
+        "PPT": {
+          "n": 0,
+          "first": null,
+          "last": null
+        },
+        "PCT": {
+          "n": 8,
+          "first": 1796526900,
+          "last": 1796533200
+        },
+        "CSE": {
+          "n": 11,
+          "first": 1796526900,
+          "last": 1796535900
+        },
+        "EMM": {
+          "n": 9,
+          "first": 1796526900,
+          "last": 1796534100
+        },
+        "ANH": {
+          "n": 10,
+          "first": 1796526900,
+          "last": 1796535000
+        },
+        "JER": {
+          "n": 9,
+          "first": 1796526900,
+          "last": 1796534100
+        }
+      },
+      "all": {
+        "free": {
+          "n": 63,
+          "mae": 276.15301839879464,
+          "rmse": 397.3425301072563,
+          "bias": 7.390879198280532
+        },
+        "once_initialized": {
+          "n": 63,
+          "mae": 292.41039350448614,
+          "rmse": 423.4864538820556,
+          "bias": 79.57379853699774
+        },
+        "native_cadence": {
+          "n": 63,
+          "mae": 276.15301839879464,
+          "rmse": 397.3425301072563,
+          "bias": 7.390879198280532
+        },
+        "persistence": {
+          "n": 63,
+          "mae": 1196.015873015873,
+          "rmse": 2065.87325399873,
+          "bias": 1196.015873015873
+        },
+        "previous_24h_repeat": {
+          "n": 63,
+          "mae": 242.3015873015873,
+          "rmse": 367.71885827376155,
+          "bias": -130.96825396825398
+        },
+        "preceding_25h_mean": {
+          "n": 63,
+          "mae": 1163.0213802588614,
+          "rmse": 2235.4799110235153,
+          "bias": 1117.3629623507068
+        }
+      },
+      "harms": 285,
+      "daily_means": 0
+    }
+  }
+}

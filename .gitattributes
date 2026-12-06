@@ -107,3 +107,7 @@ tools/validation/regional_release_verification/** -text whitespace=cr-at-eol
 regions/*/display_water.json -text whitespace=cr-at-eol
 # Public copy of the exact executed refinement declaration.
 ui/public/lab-notebook/evidence/**/plan-refinement.json -text whitespace=cr-at-eol,-blank-at-eof
+tools/validation/salinity_verification_arrivals/** -text whitespace=cr-at-eol
+# Raw retained DSM2 configuration and installed unit whitespace remains verbatim.
+tools/validation/salinity_verification_arrivals/evidence/coverage-provenance/*.inp.txt -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+tools/validation/salinity_verification_arrivals/evidence/installed-source/service.txt -text whitespace=cr-at-eol,-blank-at-eof

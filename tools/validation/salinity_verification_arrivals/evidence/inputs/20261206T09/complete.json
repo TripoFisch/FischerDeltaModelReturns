@@ -1,0 +1,203 @@
+{
+  "identity": {
+    "plan_sha256": "9f59153ba75c34fb8138047959925783dab11854c6033e53e08774dca297d4fb",
+    "code_sha256": "4859829f91ccbefb2d0c2e589901fa5eac23005e07b38dc451d639fcbbbaa8d9",
+    "methods_sha256": "643a5987460342ee28ce9d3404ab5e11ecbc2eb7799c8e1d873ca338588ba090",
+    "qa_version": "cdec_exact_blank_flag_range_v1"
+  },
+  "attempt": "attempt-001",
+  "manifest": {
+    "normalized.json": "2fcecc67ca50d4a0fb3b11567c9ae86f3a0f3858879df093958c25f613065ce5",
+    "original_store_capture.json": "14c605aa63b480e1dff3bc694edc259e5c858d0ee3eac05a672a57818ca50ec5",
+    "raw.json": "043d8bcb7e704e4762cedc71a31e3905afe95ba53448eeccc294c1c9096a93ff",
+    "receipt.json": "81fe9e9345dec24e2fba655e7ed842faccdd74098d1ce4f15f4b9e64fd3397fc",
+    "request.json": "bd98a1b59780070407a380ebe417b888a62766c5a0bcfa22c053cfff2a46d8db",
+    "revisions.json": "40e9869206a7420609ea19055b9c6c79f1030b43b1058e88b99ff3a15490a76e",
+    "summary.json": "1a3557ea93708bdc036caf6d3f075f8b9caedc1ddd3cbea0f869b311eb9feec2",
+    "supplemental_preorigin_primary_s6.json": "7abef3230630e2529b689b59e6aa12ea030b1c789db7b0c6c29ad61369151bc6",
+    "support.npz": "50db2f120d8f1360dee816b535d837fb0f1eff605822282d49cbd6c262bb6fb0"
+  },
+  "summary": {
+    "capture": "20261206T09",
+    "cutoff": 1796547600,
+    "cutoff_utc": "2026-12-06T09:00:00+00:00",
+    "received_at": 1796547900,
+    "prediction_sha256": "ecc85b3998c408212a811301c0065efac1f691ec21ec98b63bfe0d3b35924e19",
+    "qa_version": "cdec_exact_blank_flag_range_v1",
+    "elapsed_target_times": 24,
+    "pending_target_times": 1244,
+    "accepted_observations": 172,
+    "versions": {
+      "original_store_capture": {
+        "common_pairs": 20,
+        "station_support": {
+          "OBI": {
+            "n": 0,
+            "first": null,
+            "last": null
+          },
+          "MDM": {
+            "n": 0,
+            "first": null,
+            "last": null
+          },
+          "PPT": {
+            "n": 0,
+            "first": null,
+            "last": null
+          },
+          "PCT": {
+            "n": 0,
+            "first": null,
+            "last": null
+          },
+          "CSE": {
+            "n": 0,
+            "first": null,
+            "last": null
+          },
+          "EMM": {
+            "n": 0,
+            "first": null,
+            "last": null
+          },
+          "ANH": {
+            "n": 20,
+            "first": 1796526900,
+            "last": 1796546700
+          },
+          "JER": {
+            "n": 0,
+            "first": null,
+            "last": null
+          }
+        },
+        "all": {
+          "free": {
+            "n": 20,
+            "mae": 512.2166279318437,
+            "rmse": 632.7131259396767,
+            "bias": 512.2166279318437
+          },
+          "once_initialized": {
+            "n": 20,
+            "mae": 635.6950937583958,
+            "rmse": 737.1793170778453,
+            "bias": 635.6950937583958
+          },
+          "native_cadence": {
+            "n": 20,
+            "mae": 512.2166279318437,
+            "rmse": 632.7131259396767,
+            "bias": 512.2166279318437
+          },
+          "persistence": {
+            "n": 20,
+            "mae": 1164.95,
+            "rmse": 1185.8557880282071,
+            "bias": 1164.95
+          },
+          "previous_24h_repeat": {
+            "n": 20,
+            "mae": 198.8,
+            "rmse": 229.70459290140457,
+            "bias": -7.7
+          },
+          "preceding_25h_mean": {
+            "n": 20,
+            "mae": 797.5425925925927,
+            "rmse": 827.7799432816153,
+            "bias": 797.5425925925927
+          }
+        },
+        "harms": 81,
+        "daily_means": 0
+      },
+      "supplemental_preorigin_primary_s6": {
+        "common_pairs": 172,
+        "station_support": {
+          "OBI": {
+            "n": 23,
+            "first": 1796526900,
+            "last": 1796546700
+          },
+          "MDM": {
+            "n": 21,
+            "first": 1796526900,
+            "last": 1796544900
+          },
+          "PPT": {
+            "n": 20,
+            "first": 1796526900,
+            "last": 1796544000
+          },
+          "PCT": {
+            "n": 20,
+            "first": 1796526900,
+            "last": 1796544000
+          },
+          "CSE": {
+            "n": 23,
+            "first": 1796526900,
+            "last": 1796546700
+          },
+          "EMM": {
+            "n": 21,
+            "first": 1796526900,
+            "last": 1796544900
+          },
+          "ANH": {
+            "n": 23,
+            "first": 1796526900,
+            "last": 1796546700
+          },
+          "JER": {
+            "n": 21,
+            "first": 1796526900,
+            "last": 1796544900
+          }
+        },
+        "all": {
+          "free": {
+            "n": 172,
+            "mae": 332.0625604791563,
+            "rmse": 553.6552182244445,
+            "bias": 134.591648027847
+          },
+          "once_initialized": {
+            "n": 172,
+            "mae": 349.43504314507146,
+            "rmse": 594.5685987054027,
+            "bias": 197.8943366846131
+          },
+          "native_cadence": {
+            "n": 172,
+            "mae": 336.85836416944295,
+            "rmse": 560.6607163884553,
+            "bias": 129.7729119416183
+          },
+          "persistence": {
+            "n": 172,
+            "mae": 995.0,
+            "rmse": 1766.195467730726,
+            "bias": 992.546511627907
+          },
+          "previous_24h_repeat": {
+            "n": 172,
+            "mae": 228.27906976744185,
+            "rmse": 432.7894514684081,
+            "bias": 59.24418604651163
+          },
+          "preceding_25h_mean": {
+            "n": 172,
+            "mae": 969.9216852228782,
+            "rmse": 1881.2103481306124,
+            "bias": 944.1733879418465
+          }
+        },
+        "harms": 315,
+        "daily_means": 0
+      }
+    }
+  }
+}

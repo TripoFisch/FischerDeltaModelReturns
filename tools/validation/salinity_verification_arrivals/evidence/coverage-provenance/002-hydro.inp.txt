@@ -1,0 +1,88 @@
+# Description
+# Historical study
+# 202307
+CONFIGURATION
+config.inp
+END
+
+SCALAR
+NAME             VALUE
+title            "Hydro simulation: ${DSM2MODIFIER}"
+checkdata        false
+cont_bad         false
+cont_missing     true
+cont_question    true
+cont_unchecked   true
+display_intvl    1day
+gravity          32.2
+hydro_time_step  5min
+levee_slope      0.33
+maxiter          20
+printlevel       1
+theta            0.6
+toleranceq       0.001
+tolerancez       0.0008
+warn_missing     true
+warn_question    true
+warn_unchecked   false
+run_start_date   ${START_DATE}
+run_end_date     ${END_DATE}
+run_start_time   ${START_TIME}
+run_end_time     ${END_TIME}
+temp_dir         c:/temp
+binary_output    false
+dss_direct       true
+flush_output     20day
+output_inst      true
+END
+
+IO_FILE
+MODEL TYPE    IO   INTERVAL  FILE
+hydro hdf5    out     5min   ${HYDROTIDEFILE}               #Flow data to be passed to qual and ptm
+hydro restart out     1mon   ${HYDRORSTFILE}                #Initial condition a restart is required
+hydro output  out     none   ${HYDROOUTFILE}                #Echoed run status
+hydro echo    out     none   ${DSM2OUTPUTDIR}/hydro_echo_${DSM2MODIFIER}.inp #Echoed input
+END
+
+GRID
+${DSM2INPUTDIR}/channel_std_delta_grid.inp               #20221213 new channels and cross-sections for FC.2023.01. Adds Lindsey Slough restoration area, Yolo Toe Drain
+/srv/fdmr-data/delta/sf-bay-delta/runs/20261206T0022Z/reservoir_std_delta_grid.inp             #20220114 includes reservoir profile data. Adds Yolo Flyway, Decker Island, and Tule Red restoration areas
+${DSM2INPUTDIR}/gate_std_delta_grid.inp                  #20220114 add 2015 drought barrier, adds gates for restoration areas.
+/srv/fdmr-data/delta/sf-bay-delta/runs/20261206T0022Z/tidal_pools_grid.inp    # tidal pools missing from DWR's grid (#163)
+END
+
+INITIAL_CONDITION
+${DSM2INPUTDIR}/channel_ic_std_delta_grid.inp            #20200116 modified for FC.2023.01
+${DSM2INPUTDIR}/reservoir_ic_std_delta_grid.inp          #20220113
+/srv/fdmr-data/delta/sf-bay-delta/runs/20261206T0022Z/tidal_pools_ic.inp    # tidal pools missing from DWR's grid (#163)
+END
+
+HYDRO_TIME_SERIES
+${DSM2INPUTDIR}/boundary_flow_delta_historical.inp       #202402
+${DSM2INPUTDIR}/source_flow_delta_historical.inp         #202402
+${DSM2INPUTDIR}/boundary_stage_delta_historical.inp      #202402
+${DSM2INPUTDIR}/source_flow_deltacd.inp                  #2024 Delta CD
+${DSM2INPUTDIR}/source_flow_scd_historical_daily.inp     #202402 Suisun Marsh CD
+${DSM2INPUTDIR}/source_flow_jones_hydro.inp              # needs to be extended to 2024
+${DSM2INPUTDIR}/source_flow_potws.inp                    # Wasterwater Treatment Plant
+${DSM2INPUTDIR}/source_flow_null_zone_old.inp            #20240220 - Null Zones in Old River Adjustment
+END
+
+OPERATION
+${DSM2INPUTDIR}/oprule_historical_gate.inp               #20200118 SMBoatlock
+${DSM2INPUTDIR}/oprule_hist_temp_barriers.inp            #20200803 FALSERiver
+${DSM2INPUTDIR}/oprule_hist_restoration.inp              # includes Yolo Flyway, Lindsey Slough, Decker Island, & Tule Red restoration areas
+/srv/fdmr-data/delta/sf-bay-delta/runs/20261206T0022Z/forebay_guard.inp    # the forebay guard (fdmr, #184)
+END
+
+OUTPUT_TIME_SERIES
+${DSM2INPUTDIR}/output_mid_r_flow.inp                    #20220907
+${DSM2INPUTDIR}/output_flow_calib.inp                    #20220907
+${DSM2INPUTDIR}/output_flow_calib_rki.inp                #20220526
+${DSM2INPUTDIR}/output_stage_calib.inp                   #20220420
+${DSM2INPUTDIR}/output_stage_calib_rki.inp               #20220120
+${DSM2INPUTDIR}/output_stations_hydro.inp                #202402 for MSS
+${DSM2INPUTDIR}/output_flow_calib_mss.inp               
+${DSM2INPUTDIR}/output_stage_calib_mss.inp               
+END
+

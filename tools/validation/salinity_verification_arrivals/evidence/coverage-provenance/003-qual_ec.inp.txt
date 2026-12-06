@@ -1,0 +1,83 @@
+# Description
+# Historical study EC
+# 202307
+CONFIGURATION
+config.inp
+END
+
+ENVVAR
+NAME		VALUE
+QUALOUTDSSFILE           ${DSM2OUTPUTDIR}/${QUALMODIFIER}.dss
+QUALOUTDSSFILE_EC        ${DSM2OUTPUTDIR}/${QUALMODIFIER}_EC.dss
+QUALOUTDSSFILE_ECX2      ${DSM2OUTPUTDIR}/${QUALMODIFIER}_EC_X2.dss
+QUAL_OUTDSS_EC_FP        ${DSM2OUTPUTDIR}/${QUALMODIFIER}_EC_FP.dss
+QUALOUTFILE_EC           ${DSM2OUTPUTDIR}/${QUALMODIFIER}_EC.qof
+QUALRSTFILE_EC           ${DSM2OUTPUTDIR}/${QUALMODIFIER}_EC.qrf
+QUALOUTFILE              ${DSM2OUTPUTDIR}/${QUALMODIFIER}.qof
+QUALRSTFILE              ${DSM2OUTPUTDIR}/${QUALMODIFIER}.qrf
+QUALTIDEFILE_EC          ${DSM2OUTPUTDIR}/${QUALMODIFIER}_EC.h5
+END
+
+SCALAR
+NAME             VALUE
+checkdata        false
+cont_bad         false
+cont_missing     false
+cont_question    false
+cont_unchecked   true
+dispersion       true
+display_intvl    1day
+init_conc        0.0
+printlevel       1
+qual_time_step   5min
+warn_missing     false
+warn_question    false
+warn_unchecked   false
+run_start_date   ${QUAL_START_DATE}
+run_end_date     ${END_DATE}
+run_start_time   ${START_TIME}
+run_end_time     ${END_TIME}
+temp_dir         /srv/fdmr-data/qt/r0
+binary_output    false
+dss_direct       true
+flush_output     20day
+END
+
+IO_FILE
+MODEL      TYPE     IO               INTERVAL FILE
+qual       restart  out              1mon     ${QUALRSTFILE_EC}                #Initial condition a restart is required
+#qual       restart  in              1mon     ${QUALRSTFILE_EC}                #Initial condition a restart is required
+qual       output   out              none     ${QUALOUTFILE_EC}                #Echoed run status
+# qual       hdf5     out              1hour    ${QUALTIDEFILE_EC}               #h5 record all info, can be used on animation
+qual       echo     out              none     ${DSM2OUTPUTDIR}/qual_ec_echo_${DSM2MODIFIER}.inp #Echoed input
+qual       hdf5     out              15min    ${DSM2OUTPUTDIR}/qual_ec.h5
+END
+
+TIDEFILE
+START_DATE    END_DATE    FILE
+runtime       length      ${HYDROTIDEFILE}
+END
+
+PARAMETER
+${DSM2INPUTDIR}/scalar_qual_std.inp                           #20090715
+END
+
+GROUPS
+${DSM2INPUTDIR}/group_sourcetracking.inp                      #20110131
+END
+
+QUAL_TIME_SERIES
+${DSM2INPUTDIR}/node_concentration_delta_historical_qual.inp  #20121214
+${DSM2INPUTDIR}/node_concentration_dicu_ec.inp                #20200722 CS3 changes and Banta Carbona div
+${DSM2INPUTDIR}/reservoir_concentration_dicu_ec.inp           #20090715
+${DSM2INPUTDIR}/node_concentration_jones_qual.inp             #20090715
+${DSM2INPUTDIR}/node_concentration_SMCD_ec.inp                #20200110 Suisun Marsh drainage ec daily
+${DSM2INPUTDIR}/node_concentration_potws.inp
+END
+
+OUTPUT_TIME_SERIES
+${DSM2INPUTDIR}/output_ec_calib.inp                           #20220120
+${DSM2INPUTDIR}/output_ec_calib_rki.inp                       #20220120
+${DSM2INPUTDIR}/output_ec_calib_mss.inp
+END
+

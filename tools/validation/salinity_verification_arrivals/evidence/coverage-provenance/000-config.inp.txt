@@ -1,0 +1,64 @@
+# Description
+# Historical study - MSS Study 202402
+ENVVAR
+NAME                     VALUE
+DSM2MODIFIER             hist_fc_mss                              #Study name used for DSM2 output
+DSM2INPUTDIR             /srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/common_input
+VERSIONDATE              202312
+QUALMODIFIER		 ${DSM2MODIFIER}_qual
+HISTFLOWVERSION          FDMR-LIVE
+HISTSTAGEVERSION         FDMR-LIVE
+HISTQUALVERSION          FDMR-LIVE
+# GTM
+GTMMODIFIER              ${DSM2MODIFIER}_gtm
+
+#runtime
+START_DATE               07AUG2026
+QUAL_START_DATE          08AUG2026
+PTM_START_DATE           ${QUAL_START_DATE}
+GTM_END_DATE             19DEC2026
+GTM_START_DATE           08AUG2026
+END_DATE                 19DEC2026
+START_TIME               0000
+END_TIME                 0000
+TEMPDIR                  /srv/fdmr-data/qt
+
+#Input envvars
+STUDYDIR                 /srv/fdmr-data/delta/sf-bay-delta/runs/20261206T0022Z
+TSINPUTDIR               /srv/fdmr-data/dsm2/inputs/input-2026-04-16/dsm2_studies/timeseries
+BNDRYINPUT               /srv/fdmr-data/delta/sf-bay-delta/runs/20261206T0022Z/bndryinput.dss
+GATEFILE                 /srv/fdmr-data/delta/sf-bay-delta/runs/20261206T0022Z/gatefile.dss
+DICUFILE                 /srv/fdmr-data/delta/sf-bay-delta/runs/20261206T0022Z/dicufile.dss
+SSCDFILE                 /srv/fdmr-data/delta/sf-bay-delta/runs/20261206T0022Z/sscdfile.dss
+QUALBNDINP               ${BNDRYINPUT}
+DICUFILE_ECE             /srv/fdmr-data/delta/sf-bay-delta/runs/20261206T0022Z/dicufile_ece.dss
+DICUFILE-ECS             ${TSINPUTDIR}/dicuwq_20240130_greenfunction.dss         #seasonal DICU file for EC
+SMCDFILEEC               /srv/fdmr-data/delta/sf-bay-delta/runs/20261206T0022Z/smcdfileec.dss
+NULLZONEINPUT            /srv/fdmr-data/delta/sf-bay-delta/runs/20261206T0022Z/nullzoneinput.dss
+POTWSINPUT               /srv/fdmr-data/delta/sf-bay-delta/runs/20261206T0022Z/potwsinput.dss
+STOCKTON_FLOW_FILE       constant
+STOCKTON_EFF_FLOW        0.0                                    #needed for DO runs, if not available use 0.0
+
+#Output
+DSM2OUTPUTDIR            ${STUDYDIR}/output
+OUTPUTFILE               ${DSM2MODIFIER}.dss
+#Hydro
+FLOWPATTERN              ${DSM2OUTPUTDIR}/FLOWPATTERN.dss
+HYDROOUTDSSFILE          ${DSM2OUTPUTDIR}/${DSM2MODIFIER}_hydro.dss
+HYDROOUTFILE             ${DSM2OUTPUTDIR}/${DSM2MODIFIER}.hof
+HYDRORSTFILE             ${DSM2OUTPUTDIR}/${DSM2MODIFIER}.hrf
+HYDROTIDEFILE            ${DSM2OUTPUTDIR}/${DSM2MODIFIER}.h5
+GATEOUTPUTFILE           ${DSM2OUTPUTDIR}/${DSM2MODIFIER}_GATE.dss
+HYDROOUTDSSFILE_FLOW     ${DSM2OUTPUTDIR}/${DSM2MODIFIER}_FLOW.dss
+HYDROOUTDSSFILE_STAGE    ${DSM2OUTPUTDIR}/${DSM2MODIFIER}_STAGE.dss
+HYDROOUTDSSFILE_VEL      ${DSM2OUTPUTDIR}/${DSM2MODIFIER}_VEL.dss
+FINE_OUT                 15MIN
+FINE_OUT_DAY             1DAY
+#Jones Tract Levee Break
+EVENTSINPUT              /srv/fdmr-data/delta/sf-bay-delta/runs/20261206T0022Z/eventsinput.dss
+#PTM
+PTMOUTFILE               ${DSM2OUTPUTDIR}/${DSM2MODIFIER}.pof
+PTMOUTPUTFILE            ${DSM2OUTPUTDIR}/ptmout.dss
+END
+
+
