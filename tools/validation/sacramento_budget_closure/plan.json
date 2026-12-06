@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "classification": "Retrospective joint accounting diagnostic on five previously seen events; source-availability follow-up; no forecast validation",
+  "baseline": "49bf5bc",
+  "known_before_freeze": "November transfer upper residual after median old-mainstem storage is -57.567831 m3/s, -50.982071 million m3; 254 canal daily rows were missing; all lower median cases and April storm worsen.",
+  "windows": ["pre_origin_72h", "release_pulse", "later_storm", "november_full", "november_transfer"],
+  "storage_cases": ["zero_storage", "width_p10", "width_median", "width_p90"],
+  "measurement_fractions": [0.02, 0.05, 0.08, 0.10, 0.15],
+  "protocol": "First verify source hashes, exact interval arrays, mask hashes, covered seconds and old signed upper ledger. For each unchanged storage case, subtract its storage gain from the measured residual. Propagate each previously declared deterministic fractional boundary envelope by translating its limits by the identical storage change. Keep all cases; no coefficient selection, tuned return, inferred flow or total-uncertainty claim. These envelopes do not bound unknown geometry, lateral storage, QPE or actual gauge errors.",
+  "controls": "Preserve zero storage, all four geometry cases, all five windows, lower and exterior residuals, and original worsening outcomes. Verify upper+lower=exterior for every case. Numerical differences are retrospective attribution, never independent skill.",
+  "units_sign_clock_support": "Use existing exact SI conversion 0.028316846592 m3/s per cfs, UTC seconds, unchanged signed boundary coefficients, fixed PST for CDEC event records and existing USGS clocks. Daily labels cannot create intraday return hydrographs. Do not fill missing values or change support to improve the result. Read source names and station identities before any use.",
+  "source_search": {
+    "primary_providers": ["CDEC/DWR", "USGS", "RD1000", "Natomas Central Mutual Water Company", "Sutter Mutual Water Company", "Sutter Extension Water District", "Sutter Butte Flood Control Agency"],
+    "operations": "Inspect official public pages and directly linked telemetry/archives for actual diversion, pump, return and gate histories. Recheck CDEC SBC/RCO daily availability on the two previous fixed periods; inspect station metadata for alternative durations and distinct return stations. Retain response bytes, URLs, times, hashes and failures. Do not access private controls or contact humans.",
+    "geometry": "Inspect primary survey/design documentation for connected current wet-storage geometry and station-to-survey datum ties. Model NAVD88 labels and historical peak tables do not establish a current gauge-zero tie. Do not convert a leveed polder polygon or station elevation into connected storage.",
+    "new_input_gate": "Only actual observed fluxes with established exterior-boundary role, sign, units, clock and complete original-mask support may enter a new ledger. Intake is not return; capacity/proposal is not actual flow; FSB/BSL-contained water is not added twice. A geometry term requires a surveyed connected stage-volume curve plus event datum tie and gate connectivity. Otherwise retain null/unknown and report source availability.",
+    "independent_event": "Candidate fixed unseen window is 2026-10-15T08:00:00Z through 2026-10-22T08:00:00Z. Before downloading its numerical outcome, require a newly eligible managed-return or connected-storage package, every existing exterior boundary and stage source, and confirmation this window has not already been analyzed. If these inputs are ineligible or exposure cannot be excluded, do not score, replace, or call it independent. Never treat an already-seen November extension or revised forcing as new validation."
+  },
+  "fix_policy": "Only evidence-backed ingestion/accounting bug fixes with focused regressions; coordinate shared elevation production metadata with root first. Otherwise no production changes.",
+  "resources": {"host": "bay-model", "root": "/srv/fdmr-compute/research/sacramento-budget-20261206u", "slice": "fdmr-research-hour.slice", "environment_file": "/etc/fdmr-research.env", "cpu_quota_percent": 100, "memory_max_gib": 5, "memory_swap_max": 0, "threads": 1, "timeout_start_seconds": 600},
+  "publication": "Public compact evidence each file below 8 MB; preserve failed requests and all negative results. No production overwrite, deploy, commit or push."
+}

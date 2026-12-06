@@ -1,0 +1,1159 @@
+# Region package: San Francisco Bay-Delta, Shasta Dam to the Golden Gate (the launch region).
+# Data only (specification section 4.1). Reaches are added in detail as each
+# phase builds them: the river in Phase 1, the Delta in Phase 2, the Bay in Phase 3.
+
+id = "sf-bay-delta"
+name = "San Francisco Bay-Delta, Shasta Dam to the Golden Gate"
+timezone = "America/Los_Angeles"
+# Every gauge's source unless it names its own (fdmr_adapters.usgs): no source is assumed in the engine (#66).
+gauge_source = "usgs"
+
+[[reaches]]
+id = "river"
+bed_slope = 3.56e-4   # NHDPlus V2 slope, length-weighted over 257 flowlines, 411.5 km down from COMID 2495224 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give none (#79)
+name = "Sacramento River, Keswick Dam to Sacramento"
+kind = "river-routing"
+release_temperature = { source = "cdec", site = "KWK", duration = "H" }   # Keswick's release (CDEC KWK, hourly)
+certainty = { solid_days = 5, floor = 0.2 }   # certainty 1 for 5 days, about as far as the river flow forecasts reach (never past what they actually cover), then falling to 0.2 at day 14, every reach's starting floor, set by hand (specification 8.2)
+# Routed on to Freeport, its last gauge, but published and drawn only to DSM2's
+# node 330 (#187). DWR's grid (dsm2.toml `grid`, its nodes shapefile) begins the
+# Sacramento there, in Sacramento 0.24 km below the American's mouth, and puts
+# the Freeport gauge's flow in there (its boundary flow "sac", DSS path RSAC155);
+# Freeport itself lies 19 km down DWR's channels, in channel 414. Below node 330
+# the Delta's own channels carry the water, so the river's line and parcels stop
+# at the element holding node 330, and its parcels are handed over there.
+drawn_to = [-121.50844, 38.59572]   # DSM2 node 330
+
+[[reaches]]
+id = "delta"
+name = "Sacramento-San Joaquin Delta, to Chipps Island, with Suisun Marsh"
+kind = "1d-tidal-network"
+flow_source = "dsm2"
+# Whose flows the cycle publishes (#126; a reach's own switch since #180, before
+# it dsm2.toml's `flows`): "external", the flow source's (HYDRO's), with ours
+# run beside it (the shadow, dsm2.toml [shadow]); or "ours", our own solver
+# (fdmr_math::saint_venant) from DWR's inputs through the DSM2 driver, DWR's
+# gates operated by DWR's rules, HYDRO writing only the tidefile's layout that
+# QUAL and GTM read (fdmr_plugins.dsm2.ours). A failure of ours falls back to
+# HYDRO's whole run. Not switched: on the whole-run check (20261129T1825Z) 22 of
+# the cycle's 24 checks are the same as HYDRO's, Middle River's net flow 7%
+# better, but Old River at Bacon Island's 5.6% worse, beyond the 5% the switch
+# allows: #120's Old/Middle River split (tools/validation/solver/README.md).
+flows = "external"
+certainty = { solid_days = 5, floor = 0.2 }
+
+[[reaches]]
+id = "bay"
+name = "Suisun Bay to the Golden Gate"
+kind = "2d-field"
+flow_source = "noaa-ofs:sfbofs"
+certainty = { solid_days = 2, floor = 0.2 }   # certainty 1 to the end of NOAA's 48-hour SFBOFS forecast (bay.toml forecast_hours), then falling to 0.2 at day 14, every reach's starting floor, set by hand (specification 8.2)
+
+[[reaches]]
+id = "coast"
+name = "The coast, Pescadero to Bodega Bay, out past the shelf break"
+kind = "coastal-field"   # coast.toml; fdmr_runner.coast
+flow_source = "noaa-ofs:wcofs"
+# Certainty 1 to the end of WCOFS's 72-hour forecast, then falling to 0.2 by
+# day 7, sooner than the Bay's (day 14): past the forecast the open coast's
+# current that is not tide follows the wind, and past the Weather Service's
+# week of wind forecast the extension has only the year's mean wind. Set by
+# hand, as every reach's (specification 8.2; issue #113).
+certainty = { solid_days = 3, floor = 0.2, floor_days = 7 }
+
+[[reaches]]
+id = "canals"
+name = "Export canals, from the Delta's pumps"
+kind = "canal-network"   # canals.toml; fdmr_runner.canals
+certainty = { solid_days = 5, floor = 0.2 }
+
+# The Delta's other rivers, from their dams (issue #4; gauges below).
+[[reaches]]
+id = "american"
+bed_slope = 7.70e-4   # NHDPlus V2 slope, length-weighted over 31 flowlines, 36.5 km down from COMID 948021150 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give none (#79)
+name = "American River, Nimbus Dam to the Sacramento"
+kind = "river-routing"
+dam = [-121.220039, 38.636145]   # Nimbus Dam (CDEC NAT), re-regulating Folsom's release
+joins = "river"
+release_temperature = { source = "usgs", site = "11446500" }   # Nimbus's release, at Fair Oaks (USGS 11446500, 0.3 km below the dam's old Hazel Ave station)
+certainty = { solid_days = 5, floor = 0.2 }
+
+[[reaches]]
+id = "feather"
+bed_slope = 2.66e-4   # NHDPlus V2 slope, length-weighted over 98 flowlines, 95.3 km down from COMID 7972411 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give none (#79)
+name = "Feather River, Thermalito to the Sacramento"
+kind = "river-routing"
+# Starts where Oroville's water returns to the river below the Thermalito
+# complex (CDEC THA, total release). Above it the river carries only the
+# low-flow channel's share, which is not reported live.
+joins = "river"
+release_temperature = { source = "cdec", site = "FTA", duration = "E" }   # below Thermalito Afterbay (CDEC FTA)
+certainty = { solid_days = 5, floor = 0.2 }
+
+[[reaches]]
+id = "yuba"
+bed_slope = 1.97e-3   # NHDPlus V2 slope, length-weighted over 112 flowlines, 37.7 km down from COMID 8062589 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give none (#79)
+name = "Yuba River, Englebright Dam to the Feather"
+kind = "river-routing"
+joins = "feather"
+certainty = { solid_days = 5, floor = 0.2 }
+
+[[reaches]]
+id = "bear"
+bed_slope = 9.29e-4   # NHDPlus V2 slope, length-weighted over 10 flowlines, 19.3 km down from COMID 948020363 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give none (#79)
+name = "Bear River, below Camp Far West Dam to the Feather"
+kind = "river-routing"
+joins = "feather"
+certainty = { solid_days = 5, floor = 0.2 }
+
+[[reaches]]
+id = "mokelumne"
+bed_slope = 5.04e-4   # NHDPlus V2 slope, length-weighted over 16 flowlines, 61.7 km down from COMID 3953347 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give none (#79)
+name = "Mokelumne River, Camanche Dam to the Delta"
+kind = "river-routing"
+mouth = [-121.43101, 38.25478]   # DSM2 node 447, its inflow "moke"
+certainty = { solid_days = 5, floor = 0.2 }
+
+[[reaches]]
+id = "cosumnes"
+bed_slope = 9.95e-4   # NHDPlus V2 slope, length-weighted over 31 flowlines, 56.4 km down from COMID 20192498 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give none (#79)
+name = "Cosumnes River, Michigan Bar to the Delta"
+kind = "river-routing"
+# The Cosumnes has no large dam: it starts at its first gauge, Michigan Bar.
+mouth = [-121.43203, 38.25788]   # DSM2 node 446, its inflow "cosumnes"
+certainty = { solid_days = 5, floor = 0.2 }
+
+[[reaches]]
+id = "calaveras"
+bed_slope = 2.28e-3   # NHDPlus V2 slope, length-weighted over 44 flowlines, 69.2 km down from COMID 17067102 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give none (#79)
+name = "Calaveras River, New Hogan Dam to the Delta"
+kind = "river-routing"
+mouth = [-121.36938, 37.9668]    # DSM2 node 21, its inflow "calaveras"
+release_temperature = { source = "cdec", site = "NGQ", duration = "E" }   # below New Hogan Dam (CDEC NGQ)
+certainty = { solid_days = 5, floor = 0.2 }
+
+[[reaches]]
+id = "san_joaquin"
+bed_slope = 1.49e-4   # NHDPlus V2 slope, length-weighted over 58 flowlines, 76.8 km down from COMID 2829236 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give none (#79)
+name = "San Joaquin River, above the Merced to Vernalis"
+kind = "river-routing"
+# Not from Friant: below it the river is diverted at Mendota Pool and Sack Dam
+# and runs dry or nearly so in stretches, and the water reaching the Merced is
+# not Friant's (on 25 Nov 2026: 238 cfs at Gravelly Ford, 12 below the
+# Chowchilla Bifurcation). It starts at its first gauge with Friant's
+# successor water, above the Merced.
+mouth = [-121.25406, 37.66753]   # DSM2 node 17, its inflow "vernalis"
+release_temperature = { source = "usgs", site = "11273400" }   # above the Merced (USGS 11273400)
+certainty = { solid_days = 5, floor = 0.2 }
+
+[[reaches]]
+id = "tuolumne"
+bed_slope = 8.60e-4   # NHDPlus V2 slope, length-weighted over 60 flowlines, 85.4 km down from COMID 2823750 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give none (#79)
+name = "Tuolumne River, La Grange Dam to the San Joaquin"
+kind = "river-routing"
+joins = "san_joaquin"
+release_temperature = { source = "usgs", site = "11289650" }   # below La Grange Dam (USGS 11289650)
+certainty = { solid_days = 5, floor = 0.2 }
+
+[[reaches]]
+id = "stanislaus"
+bed_slope = 7.99e-4   # NHDPlus V2 slope, length-weighted over 56 flowlines, 92.4 km down from COMID 348551 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give none (#79)
+name = "Stanislaus River, Goodwin Dam to the San Joaquin"
+kind = "river-routing"
+joins = "san_joaquin"
+release_temperature = { source = "usgs", site = "11302000" }   # below Goodwin Dam (USGS 11302000)
+certainty = { solid_days = 5, floor = 0.2 }
+
+[[reaches]]
+id = "merced"
+bed_slope = 8.96e-4   # NHDPlus V2 slope, length-weighted over 35 flowlines, 82.7 km down from COMID 2824488 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give none (#79)
+name = "Merced River, Crocker-Huffman Dam to the San Joaquin"
+kind = "river-routing"
+dam = [-120.380196, 37.518223]   # just below Crocker-Huffman Dam (CDEC MBH)
+joins = "san_joaquin"
+certainty = { solid_days = 5, floor = 0.2 }
+
+[[reaches]]
+id = "cache"
+bed_slope = 3.15e-3   # NHDPlus V2 slope, length-weighted over 110 flowlines, 123.3 km down from COMID 8009269 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give none (#79)
+name = "Cache Creek, Clear Lake to the Yolo Bypass"
+kind = "river-routing"
+# Runs on past the Yolo gauge through the Cache Creek Settling Basin to the
+# Yolo Bypass reach's top, the Woodland gauge on the Tule Canal, where its
+# water is handed on (issues #15, #187). NLDI's main stem leaves the basin's
+# outlet and turns south down the bypass's west side; the last 2.4 km east
+# across the bypass to the Tule Canal, where NHD maps an unnamed stream from
+# the outlet, is drawn straight (`mouth_bridge_m`). Below the Yolo gauge the
+# creek is routed on the gauge's flow, the basin as channel: its storage, which
+# holds a flood back, is not represented.
+mouth = [-121.644339, 38.677487]   # the Yolo reach's top, the Woodland gauge (USGS 11453000)
+mouth_bridge_m = 3000
+certainty = { solid_days = 5, floor = 0.2 }
+
+[[reaches]]
+id = "yolo"
+bed_slope = 1.1e-4   # the Toe Drain's water surface from 3.89 m at its top to 1.23 m at its foot over 23.4 km, USGS 3DEP elevations along the reach's line (ref:usgs3dep, read 28 Nov 2026). The DEM is hydro-flattened, so this fall is mostly Lisbon Weir's step, not a friction slope: weakly known. NHDPlus V2 barely holds the Toe Drain (#79)
+name = "Yolo Bypass, Woodland to Lisbon"
+kind = "river-routing"
+# The bypass's low channel, Tule Canal into the toe drain, as NHD maps them
+# (NLDI's network does not follow the bypass: issue #15), from the USGS gauge
+# near Woodland, just below Cache Creek's settling basin, to Lisbon, DSM2 node
+# 710, where DSM2's own toe drain channel begins (DWR's grid, FC.2023.01).
+# Its flow is the Woodland gauge's, all of the bypass's flow at that point,
+# Fremont Weir's spill and Cache Creek's among it. No gauge below measures
+# the whole bypass (Lisbon's is the toe drain alone), so the reach has one
+# gauge, and the Sacramento Weir's spill, which joins below Woodland in
+# large floods, is not added. In a flood most of the water crosses the
+# floodplain to Liberty Island, where DSM2 takes it (its inflow "yolo", node
+# 316); handed to DSM2 here at Lisbon, a flood's water follows the toe drain
+# instead and reaches Cache Slough later than the real flood. The channel's
+# shape is fitted from Woodland's field measurements, the floodplain as its
+# hinged regime (fdmr_plugins.river_routing.channel).
+line = { source = "nhd", names = ["Tule Canal", "Toe Drain"], end = [-121.58872, 38.47485], bbox = [-121.75, 38.40, -121.55, 38.80] }
+mouth = [-121.58872, 38.47485]   # DSM2 node 710, the toe drain at Lisbon
+certainty = { solid_days = 5, floor = 0.2 }
+
+[[reaches]]
+id = "putah"
+bed_slope = 8.34e-4   # NHDPlus V2 slope, length-weighted over 31 flowlines, 42.9 km down from COMID 948020626 (fdmr_runner.reach_slope, ref:nhdplus, read 28 Nov 2026): the slope where the gauges give none (#79)
+name = "Putah Creek, Putah Diversion Dam to the Yolo Bypass"
+kind = "river-routing"
+# From the Putah Diversion Dam near Winters, its release measured by the Solano
+# County Water Agency (CDEC PTF, "Total release to Lower Putah Creek from the
+# Putah Diversion Dam"), to the bypass's toe drain east of Davis (issue #30).
+# USGS has no field measurements on lower Putah Creek, so the channel is the
+# published description of it (gauge `channel`, below). Below about river mile
+# 4 the creek is held back by seasonal dams (Road 106A, Los Rios) from about
+# April to December, where uniform flow does not hold (SCWA, Draft PEIR, 2016,
+# section 3.1).
+dam = [-122.00564, 38.4921]   # the Putah Diversion Dam (CDEC PTF)
+joins = "yolo"
+certainty = { solid_days = 5, floor = 0.2 }
+maths = { channel = "wide-channel-uniform-flow" }   # no field measurements here (the registered alternative)
+
+[[handoffs]]
+from = "river"
+to = "delta"
+at = "Sacramento River inflow to DSM2, in Sacramento below the American's mouth"
+node = 330   # DSM2's junction where the Sacramento enters, in Sacramento (its boundary flow "sac", the Freeport gauge's flow); the river is drawn to here (its `drawn_to`)
+# DWR's channels 700-703 run on up the Sacramento from node 330, 12.6 km to a
+# dead end at node 703 (-121.594, 38.644), each within 0.37 km of the river's
+# own drawn line along its last 13 km (its elements 373 to 385): DWR's grid
+# (dsm2.toml `grid`), read in the published geometry of 30 Nov 2026 (#189).
+# They are the Sacramento itself above the American's mouth, not the ship
+# channel, which leaves West Sacramento to the south-west. No boundary flow
+# enters them (only node 330 has one), so they carry only the tide's backwater. The river draws that water:
+# the network does not draw flow particles in them, offer them for releases,
+# or draw their banks. It still carries their flow, and any parcel the tide
+# takes up them is drawn there.
+drawn_by_from = [700, 701, 702, 703]
+
+[[handoffs]]
+from = "yolo"
+to = "delta"
+at = "the toe drain at Lisbon, where DSM2's toe drain channel begins"
+node = 710
+
+[[handoffs]]
+from = "putah"
+to = "yolo"
+at = "Putah Creek's end in the toe drain, east of Davis"
+
+[[handoffs]]
+from = "cache"
+to = "yolo"
+at = "the Yolo Bypass at Woodland, across the bypass from the Cache Creek Settling Basin's outlet"
+
+[[handoffs]]
+from = "delta"
+to = "bay"
+at = "Chipps Island line"
+
+[[handoffs]]
+from = "bay"
+to = "coast"
+at = "a line 7.5 km inside NOAA's Bay model's open boundary (coast.toml [join])"
+
+[[handoffs]]
+from = "delta"
+to = "canals"
+at = "the Delta model's exports that feed a canal (canals.toml)"
+
+[[handoffs]]
+from = "american"
+to = "river"
+at = "the American's mouth, at Sacramento"
+
+[[handoffs]]
+from = "feather"
+to = "river"
+at = "the Feather's mouth, above Verona"
+
+[[handoffs]]
+from = "yuba"
+to = "feather"
+at = "the Yuba's mouth, at Marysville"
+
+[[handoffs]]
+from = "bear"
+to = "feather"
+at = "the Bear's mouth"
+
+[[handoffs]]
+from = "mokelumne"
+to = "delta"
+at = "DSM2's inflow moke"
+node = 447
+
+[[handoffs]]
+from = "cosumnes"
+to = "delta"
+at = "DSM2's inflow cosumnes"
+node = 446
+
+[[handoffs]]
+from = "calaveras"
+to = "delta"
+at = "DSM2's inflow calaveras"
+node = 21
+
+[[handoffs]]
+from = "san_joaquin"
+to = "delta"
+at = "DSM2's inflow vernalis"
+node = 17
+
+[[handoffs]]
+from = "tuolumne"
+to = "san_joaquin"
+at = "the Tuolumne's mouth"
+
+[[handoffs]]
+from = "stanislaus"
+to = "san_joaquin"
+at = "the Stanislaus's mouth"
+
+[[handoffs]]
+from = "merced"
+to = "san_joaquin"
+at = "the Merced's mouth"
+
+
+# River gauges, upstream to downstream (USGS site numbers, confirmed 25 Nov 2026).
+# forecast: the River Forecast Center point whose flow forecast continues the gauge
+# (CNRFC QINE columns match the USGS gauges at the issue time). The release has
+# no forecast: it is held at its last measured value (specification 8.2).
+# role: "release" is the upstream boundary; "main" are main-stem calibration and
+# routing points; "tributary" are inflows added where they join. Ungauged
+# inflows and diversions between main-stem gauges are carried as each
+# segment's measured gain or loss.
+# A release's forecast where no schedule is published for the gauge below
+# (issue #21; fdmr_runner.releases): `release_forecast` follows the River
+# Forecast Center's release forecast for a dam upstream (New Bullards Bar,
+# NBBC1R: its first day matched the dam's measured release, 621 against
+# 619-632 cfs, 26 Nov 2026); otherwise the flood-control rule from the
+# reservoir's storage (CDEC), its top of conservation (the Corps' daily Flood
+# Control Requirements report, `report` its name there) and its inflow
+# forecast (the River Forecast Center's point for the reservoir: SHDC1, ORDC1,
+# FOLC1 and NHGC1 matched CDEC's daily inflows in size, 26 Nov 2026). Any
+# rise in the dam's release is added to the gauge below it.
+[[gauges]]
+reach = "river"
+site = "11370500"
+name = "Sacramento R at Keswick"
+role = "release"
+release_rule = { reservoir_source = "cdec", flood_pool_source = "usace-spk", reservoir = "SHA", report = "Shasta", inflow = { group = "UpperSacramento", point = "SHDC1" } }
+
+[[gauges]]
+reach = "river"
+site = "11372000"
+name = "Clear Creek near Igo"
+role = "tributary"
+
+[[gauges]]
+reach = "river"
+site = "11374000"
+name = "Cow Creek near Millville"
+role = "tributary"
+
+[[gauges]]
+reach = "river"
+site = "11376000"
+name = "Cottonwood Creek near Cottonwood"
+role = "tributary"
+
+[[gauges]]
+reach = "river"
+site = "11376550"
+name = "Battle Creek below Coleman Fish Hatchery"
+role = "tributary"
+
+[[gauges]]
+reach = "river"
+site = "11377100"
+name = "Sacramento R above Bend Bridge near Red Bluff"
+role = "main"
+forecast = { source = "cnrfc", group = "UpperSacramento", point = "BDBC1" }
+
+[[gauges]]
+reach = "river"
+site = "11383500"
+name = "Deer Creek near Vina"
+role = "tributary"
+
+[[gauges]]
+reach = "river"
+site = "11389500"
+name = "Sacramento R at Colusa"
+role = "main"
+forecast = { source = "cnrfc", group = "UpperSacramento", point = "CLUC1" }
+
+[[gauges]]
+reach = "river"
+site = "11390500"
+name = "Sacramento R below Wilkins Slough near Grimes"
+role = "main"
+forecast = { source = "cnrfc", group = "UpperSacramento", point = "WLKC1" }
+
+[[gauges]]
+reach = "river"
+site = "11407000"
+name = "Feather R at Oroville"
+role = "tributary"
+
+[[gauges]]
+reach = "river"
+site = "11421000"
+name = "Yuba R near Marysville"
+role = "tributary"
+
+[[gauges]]
+reach = "river"
+site = "11425500"
+name = "Sacramento R at Verona"
+role = "main"
+forecast = { source = "cnrfc", group = "LowerSacramento", point = "VONC1" }
+
+[[gauges]]
+reach = "river"
+site = "11446500"
+name = "American R at Fair Oaks"
+role = "tributary"
+
+[[gauges]]
+reach = "river"
+site = "11447650"
+name = "Sacramento R at Freeport"
+role = "main"
+forecast = { source = "cnrfc", group = "LowerSacramento", point = "FPOC1" }
+
+# ---------------------------------------------------------------------------
+# The Delta's other rivers, each from its first dam (specification 3.13; issue
+# #4), each a river-routing reach like the Sacramento's from Keswick. Stations
+# checked 25-26 Nov 2026 on USGS's NWIS site pages and CDEC's station pages;
+# River Forecast Center points against the groups' QINE columns that day.
+# Where USGS has no live gauge, the dam operator's or DWR's CDEC station
+# serves, placed by the USGS site at the same place where there is one (whose
+# field measurements give the channel's shape), else by CDEC's coordinates,
+# which the geometry build checks lie on the river.
+#   joins: the reach it flows into, met where its main stem reaches that
+#   reach's centreline. mouth: where it enters the Delta model, DSM2's inflow
+#   junction (node numbers from HYDRO's node_flow_connections).
+#   dam: where the reach starts, above its release gauge.
+
+[[gauges]]
+reach = "american"
+site = "11446500"
+name = "American R at Fair Oaks (Nimbus Dam's release)"
+role = "release"
+release_rule = { reservoir_source = "cdec", flood_pool_source = "usace-spk", reservoir = "FOL", report = "Folsom", inflow = { group = "american", point = "FOLC1" } }
+
+[[gauges]]
+reach = "feather"
+site = "THA"
+name = "Feather R, total release below Thermalito (DWR)"
+role = "release"
+source = "cdec"
+parameter = "regulated_release"
+duration = "H"
+lon = -121.633
+lat = 39.450
+release_rule = { reservoir_source = "cdec", flood_pool_source = "usace-spk", reservoir = "ORO", report = "Oroville", inflow = { group = "FeatherYuba", point = "ORDC1" } }
+
+[[gauges]]
+reach = "feather"
+site = "GRL"
+name = "Feather R near Gridley (DWR)"
+role = "main"
+source = "cdec"
+duration = "E"
+usgs_site = "11407150"
+forecast = { source = "cnrfc", group = "FeatherYuba", point = "GRIC1" }
+
+[[gauges]]
+reach = "feather"
+site = "11421000"
+name = "Yuba R near Marysville"
+role = "tributary"
+
+[[gauges]]
+reach = "feather"
+site = "11424000"
+name = "Bear R near Wheatland"
+role = "tributary"
+
+[[gauges]]
+reach = "feather"
+site = "FSB"
+name = "Feather R at Boyd's Landing above Star Bend (DWR)"
+role = "main"
+source = "cdec"
+duration = "E"
+lon = -121.610435
+lat = 39.045498
+
+[[gauges]]
+reach = "yuba"
+site = "YRE"
+name = "Yuba R below Englebright Dam (Yuba Water Agency)"
+role = "release"
+source = "cdec"
+duration = "E"
+usgs_site = "11418000"
+release_rule = { release_forecast = { group = "FeatherYuba", point = "NBBC1R" } }
+
+[[gauges]]
+reach = "yuba"
+site = "11421000"
+name = "Yuba R near Marysville"
+role = "main"
+forecast = { source = "cnrfc", group = "FeatherYuba", point = "MRYC1" }
+
+[[gauges]]
+reach = "bear"
+site = "11424000"
+name = "Bear R near Wheatland (below Camp Far West Dam)"
+role = "release"
+
+[[gauges]]
+reach = "mokelumne"
+site = "CMN"
+name = "Camanche Reservoir outflow (EBMUD)"
+role = "release"
+source = "cdec"
+parameter = "reservoir_outflow"
+duration = "E"
+usgs_site = "11323500"
+
+[[gauges]]
+reach = "cosumnes"
+site = "11335000"
+name = "Cosumnes R at Michigan Bar"
+role = "release"
+forecast = { source = "cnrfc", group = "N_SanJoaquin", point = "MHBC1" }
+
+[[gauges]]
+reach = "cosumnes"
+site = "MCC"
+name = "Cosumnes R at McConnell (DWR)"
+role = "main"
+source = "cdec"
+duration = "E"
+usgs_site = "11336000"
+forecast = { source = "cnrfc", group = "N_SanJoaquin", point = "MCNC1" }
+
+[[gauges]]
+reach = "calaveras"
+site = "NHG"
+name = "New Hogan Reservoir outflow (USACE)"
+role = "release"
+source = "cdec"
+parameter = "reservoir_outflow"
+duration = "H"
+usgs_site = "11308900"
+release_rule = { reservoir_source = "cdec", flood_pool_source = "usace-spk", reservoir = "NHG", report = "New Hogan", inflow = { group = "N_SanJoaquin", point = "NHGC1" } }
+
+[[gauges]]
+reach = "san_joaquin"
+site = "11273400"
+name = "San Joaquin R above Merced R near Newman"
+role = "release"
+
+[[gauges]]
+reach = "san_joaquin"
+site = "11272500"
+name = "Merced R near Stevinson"
+role = "tributary"
+
+[[gauges]]
+reach = "san_joaquin"
+site = "11274000"
+name = "San Joaquin R near Newman"
+role = "main"
+forecast = { source = "cnrfc", group = "SanJoaquin", point = "NWMC1" }
+
+[[gauges]]
+reach = "san_joaquin"
+site = "11274550"
+name = "San Joaquin R near Crows Landing"
+role = "main"
+forecast = { source = "cnrfc", group = "SanJoaquin", point = "CRDC1" }
+
+[[gauges]]
+reach = "san_joaquin"
+site = "11290000"
+name = "Tuolumne R at Modesto"
+role = "tributary"
+
+[[gauges]]
+reach = "san_joaquin"
+site = "11303000"
+name = "Stanislaus R at Ripon"
+role = "tributary"
+
+[[gauges]]
+reach = "san_joaquin"
+site = "11303500"
+name = "San Joaquin R near Vernalis"
+role = "main"
+forecast = { source = "cnrfc", group = "SanJoaquin", point = "VNSC1" }
+
+[[gauges]]
+reach = "tuolumne"
+site = "11289650"
+name = "Tuolumne R below La Grange Dam"
+role = "release"
+
+[[gauges]]
+reach = "tuolumne"
+site = "11290000"
+name = "Tuolumne R at Modesto"
+role = "main"
+forecast = { source = "cnrfc", group = "SanJoaquin", point = "MDSC1" }
+
+# Goodwin Dam's release is measured live only at Orange Blossom Bridge (CDEC
+# OBB, DWR; USGS 11302000 below the dam reports daily, ending Sep 2025). CDEC's
+# coordinates for OBB lie in the Delta, so the station is placed at the USGS
+# gauge below the dam: the flow between is Goodwin's release.
+[[gauges]]
+reach = "stanislaus"
+site = "OBB"
+name = "Stanislaus R at Orange Blossom Bridge (DWR)"
+role = "release"
+source = "cdec"
+duration = "E"
+usgs_site = "11302000"
+forecast = { source = "cnrfc", group = "SanJoaquin", point = "OBBC1" }
+
+[[gauges]]
+reach = "stanislaus"
+site = "11303000"
+name = "Stanislaus R at Ripon"
+role = "main"
+forecast = { source = "cnrfc", group = "SanJoaquin", point = "RIPC1" }
+
+[[gauges]]
+reach = "merced"
+site = "MSN"
+name = "Merced R near Snelling (DWR)"
+role = "release"
+source = "cdec"
+duration = "E"
+lon = -120.451
+lat = 37.502
+
+[[gauges]]
+reach = "merced"
+site = "MST"
+name = "Merced R near Stevinson (DWR)"
+role = "main"
+source = "cdec"
+duration = "E"
+usgs_site = "11272500"
+forecast = { source = "cnrfc", group = "SanJoaquin", point = "STVC1" }
+
+[[gauges]]
+reach = "cache"
+site = "11451000"
+name = "Cache C near Lower Lake (Clear Lake's release)"
+role = "release"
+
+[[gauges]]
+reach = "cache"
+site = "11451300"
+name = "NF Cache C near Clearlake Oaks (Indian Valley's release)"
+role = "tributary"
+
+[[gauges]]
+reach = "cache"
+site = "11451800"
+name = "Cache C at Rumsey"
+role = "main"
+forecast = { source = "cnrfc", group = "CachePutah", point = "RMSC1" }
+
+[[gauges]]
+reach = "cache"
+site = "11452500"
+name = "Cache C at Yolo"
+role = "main"
+forecast = { source = "cnrfc", group = "CachePutah", point = "YLOC1" }
+
+[[gauges]]
+reach = "putah"
+site = "PTF"
+name = "Putah Creek, release from the Putah Diversion Dam (SCWA)"
+role = "release"
+source = "cdec"
+duration = "E"
+lon = -122.00564
+lat = 38.4921
+# Lower Putah Creek's channel (McConnell 2023, ref:mcconnell2023, UC Davis):
+# baseflow (20 cfs) water-surface width 54.8 ft in 2005 LiDAR (p. 31); average
+# channel slope 0.083% (p. 24); Manning's n 0.035, "a winding channel with
+# rocks and some aquatic and riparian plants" (p. 24, assigned after England
+# et al. 2019, not calibrated). The width is held: above baseflow it is too narrow.
+channel = { width_m = 16.7, slope = 0.00083, manning_n = 0.035 }
+
+[[gauges]]
+reach = "yolo"
+site = "11453000"
+name = "Yolo Bypass near Woodland"
+role = "release"   # the reach's top: no dam, no forecast (River Forecast Center forecasts Fremont Weir and Lisbon, not Woodland)
+lon = -121.6440924   # USGS's position, 27 m from NHD's Tule Canal
+lat = 38.6776572
+
+# Tracer stations: sensors that record a natural tracer but not flow, used to
+# calibrate how fast the water moves (specification 9.1). CDEC station ids and
+# coordinates from CDEC's station pages, checked 25 Nov 2026: hourly water
+# temperature for the past year at each. Jellys Ferry (JLF) reports none, and
+# Wilkins Slough's sensor is the USGS one already above.
+[[stations]]
+reach = "river"
+source = "cdec"
+site = "KWK"
+name = "Sacramento R at Keswick"
+lat = 40.600983
+lon = -122.444458
+quantities = ["water_temperature"]
+
+[[stations]]
+reach = "river"
+source = "cdec"
+site = "CCR"
+name = "Sacramento R above Clear Creek"
+lat = 40.538
+lon = -122.356
+quantities = ["water_temperature"]
+
+[[stations]]
+reach = "river"
+source = "cdec"
+site = "BSF"
+name = "Sacramento R at Balls Ferry Bridge"
+lat = 40.417
+lon = -122.193
+quantities = ["water_temperature"]
+
+[[stations]]
+reach = "river"
+source = "cdec"
+site = "BND"
+name = "Sacramento R at Bend Bridge"
+lat = 40.288486
+lon = -122.186661
+quantities = ["water_temperature"]
+
+[[stations]]
+reach = "river"
+source = "cdec"
+site = "RDB"
+name = "Sacramento R at Red Bluff Diversion Dam"
+lat = 40.154362
+lon = -122.20195
+quantities = ["water_temperature"]
+
+# Water temperature along the rivers (specification 7.5; fdmr_plugins.river_routing.heat):
+# stations measuring it live, checked 25-26 Nov 2026 against their own data
+# (CDEC's JSON service, USGS's instantaneous values); names and coordinates as
+# the agencies give them. Each reach's model is corrected toward these. CDEC
+# stations whose data proved dead though listed (Anderson AND, Mahon MHN, San
+# Joaquin near Stevinson SJS reading 0 degF) are left out; nothing live
+# measures the Yuba, Bear, Mokelumne, Cosumnes, Merced or Cache Creek below
+# their releases, so their temperature is not modelled.
+
+[[stations]]
+reach = "river"
+source = "cdec"
+site = "SAC"
+name = "Sacramento R upstream of Hwy 44"
+lat = 40.59258
+lon = -122.36983
+quantities = ["water_temperature"]
+duration = "H"
+
+[[stations]]
+reach = "river"
+source = "usgs"
+site = "11390500"
+name = "Sacramento R below Wilkins Slough"
+lat = 39.00987205
+lon = -121.8246576
+quantities = ["water_temperature"]
+
+[[stations]]
+reach = "river"
+source = "usgs"
+site = "11447650"
+name = "Sacramento R at Freeport"
+lat = 38.45566389
+lon = -121.5016167
+quantities = ["water_temperature"]
+
+[[stations]]
+reach = "american"
+source = "usgs"
+site = "11446500"
+name = "American R at Fair Oaks"
+lat = 38.6354394
+lon = -121.227692
+quantities = ["water_temperature"]
+
+[[stations]]
+reach = "american"
+source = "usgs"
+site = "11446700"
+name = "American R at William B Pond Park"
+lat = 38.59129436
+lon = -121.3327288
+quantities = ["water_temperature"]
+
+[[stations]]
+reach = "american"
+source = "usgs"
+site = "11446980"
+name = "American R below Watt Ave Bridge"
+lat = 38.5671281
+lon = -121.3882857
+quantities = ["water_temperature"]
+
+[[stations]]
+reach = "feather"
+source = "cdec"
+site = "FTA"
+name = "Feather R below Thermalito Afterbay"
+lat = 39.452924
+lon = -121.639539
+quantities = ["water_temperature"]
+duration = "E"
+
+[[stations]]
+reach = "feather"
+source = "cdec"
+site = "FOW"
+name = "Feather R (CDEC FOW)"
+lat = 39.4025
+lon = -121.6194
+quantities = ["water_temperature"]
+duration = "E"
+
+[[stations]]
+reach = "feather"
+source = "cdec"
+site = "GRL"
+name = "Feather R near Gridley"
+lat = 39.366577
+lon = -121.647369
+quantities = ["water_temperature"]
+duration = "E"
+
+[[stations]]
+reach = "calaveras"
+source = "cdec"
+site = "NGQ"
+name = "Calaveras R below New Hogan Dam"
+lat = 38.1481
+lon = -120.8239
+quantities = ["water_temperature"]
+duration = "E"
+
+[[stations]]
+reach = "san_joaquin"
+source = "usgs"
+site = "11273400"
+name = "San Joaquin R above Merced R"
+lat = 37.34718815
+lon = -120.9761399
+quantities = ["water_temperature"]
+
+[[stations]]
+reach = "san_joaquin"
+source = "usgs"
+site = "11274550"
+name = "San Joaquin R near Crows Landing"
+lat = 37.43218889
+lon = -121.0133444
+quantities = ["water_temperature"]
+
+[[stations]]
+reach = "san_joaquin"
+source = "cdec"
+site = "SJP"
+name = "San Joaquin R at Patterson"
+lat = 37.494
+lon = -121.081
+quantities = ["water_temperature"]
+duration = "E"
+
+[[stations]]
+reach = "san_joaquin"
+source = "cdec"
+site = "MRB"
+name = "San Joaquin R at Maze Rd"
+lat = 37.6414
+lon = -121.2276
+quantities = ["water_temperature"]
+duration = "E"
+
+[[stations]]
+reach = "san_joaquin"
+source = "cdec"
+site = "VER"
+name = "San Joaquin R at Vernalis (USBR)"
+lat = 37.679376
+lon = -121.265002
+quantities = ["water_temperature"]
+duration = "H"
+
+[[stations]]
+reach = "tuolumne"
+source = "usgs"
+site = "11289650"
+name = "Tuolumne R below La Grange Dam"
+lat = 37.66629746
+lon = -120.4421023
+quantities = ["water_temperature"]
+
+[[stations]]
+reach = "tuolumne"
+source = "usgs"
+site = "11290000"
+name = "Tuolumne R at Modesto"
+lat = 37.627153
+lon = -120.9843777
+quantities = ["water_temperature"]
+
+[[stations]]
+reach = "stanislaus"
+source = "usgs"
+site = "11302000"
+name = "Stanislaus R below Goodwin Dam"
+lat = 37.85159385
+lon = -120.6379816
+quantities = ["water_temperature"]
+
+[[stations]]
+reach = "stanislaus"
+source = "usgs"
+site = "11302500"
+name = "Stanislaus R at Oakdale"
+lat = 37.77715006
+lon = -120.852988
+quantities = ["water_temperature"]
+
+[[stations]]
+reach = "stanislaus"
+source = "usgs"
+site = "11303000"
+name = "Stanislaus R at Ripon"
+lat = 37.72962389
+lon = -121.110454
+quantities = ["water_temperature"]
+
+# The weather each river element warms and cools with: its nearest airport's
+# (NOAA GHCNh archive and the Weather Service's observations; ids checked in
+# NCEI's GHCNh station list, 26 Nov 2026), then the Weather Service's forecast
+# for the airport's 2.5 km grid cell (api.weather.gov/points). Clear-sky
+# sunlight is reckoned at sea level: Redding's 150 m would add 0.3 %.
+
+# How wet the land is where rain runs off into the water unmeasured (issue
+# #12; fdmr_runner.soil): NASA SMAP Level 4 soil moisture (9 km, three-hourly)
+# over the land within `corridor_m` of each river below its dam, and over two
+# boxes (west, south, east, north): the Delta's lowlands, drawn round the
+# DSM2 grid's islands from Freeport and Vernalis to Chipps Island, and the land
+# draining straight to the Bay, from the Golden Gate's headlands to Suisun
+# Bay's shores. Boxes, not catchment boundaries: a record for the validation
+# work (#9) before any use as an input.
+[soil_moisture]
+corridor_m = 10000.0
+# OpenET's measured evapotranspiration for these areas (needs its key): the
+# Delta's lowlands, whose island water use DSM2 takes from DWR's averages.
+openet = ["delta"]
+
+[[soil_moisture.areas]]
+name = "delta"
+box = [-121.95, 37.65, -121.20, 38.55]  # Freeport 38.46 N, Vernalis 37.68 N 121.27 W, Chipps Island 121.92 W
+
+[[soil_moisture.areas]]
+name = "bay"
+box = [-122.75, 37.30, -121.80, 38.35]
+
+# The land along each river against the land at its weather zone's airport,
+# seen from orbit (issue #11; fdmr_runner.land): ECOSTRESS land surface
+# temperature over the land within `band_m` of the river and within
+# `airport_m` of the airport, at every pass, kept in the store; each cycle
+# summarises the last `days`, day and night apart. A lead for tuning the heat
+# model's air temperature (#9), not an input to it.
+[river_temperature.land]
+band_m = 1000.0
+airport_m = 2000.0
+days = 14
+
+[[river_temperature.weather]]
+name = "Redding"
+lat = 40.5147
+lon = -122.2978
+stations = [{ ghcnh = "USW00024257", nws = "KRDD", name = "Redding airport" }]
+forecast = { office = "STO", x = 31, y = 160 }
+
+[[river_temperature.weather]]
+name = "Red Bluff"
+lat = 40.1519
+lon = -122.2547
+stations = [{ ghcnh = "USW00024216", nws = "KRBL", name = "Red Bluff airport" }]
+forecast = { office = "STO", x = 29, y = 143 }
+
+[[river_temperature.weather]]
+name = "Oroville"
+lat = 39.4942
+lon = -121.6222
+stations = [{ ghcnh = "USW00093210", nws = "KOVE", name = "Oroville airport" }]
+forecast = { office = "STO", x = 45, y = 110 }
+
+[[river_temperature.weather]]
+name = "Marysville"
+lat = 39.1019
+lon = -121.5689
+stations = [{ ghcnh = "USW00093205", nws = "KMYV", name = "Marysville airport" }]
+forecast = { office = "STO", x = 43, y = 92 }
+
+[[river_temperature.weather]]
+name = "Sacramento"
+lat = 38.5067
+lon = -121.4961
+stations = [{ ghcnh = "USW00023232", nws = "KSAC", name = "Sacramento airport" }]
+forecast = { office = "STO", x = 40, y = 65 }
+
+[[river_temperature.weather]]
+name = "Stockton"
+lat = 37.89
+lon = -121.2264
+stations = [{ ghcnh = "USW00023237", nws = "KSCK", name = "Stockton airport" }]
+forecast = { office = "STO", x = 44, y = 36 }
+
+[[river_temperature.weather]]
+name = "Modesto"
+lat = 37.6256
+lon = -120.955
+stations = [{ ghcnh = "USW00023258", nws = "KMOD", name = "Modesto airport" }]
+forecast = { office = "STO", x = 51, y = 22 }
+
+[[river_temperature.weather]]
+name = "Merced"
+lat = 37.2858
+lon = -120.5178
+stations = [{ ghcnh = "USW00023257", nws = "KMCE", name = "Merced airport" }]
+forecast = { office = "HNX", x = 31, y = 128 }
+
+# The river's width checked against what the SWOT satellite sees (issue #8):
+# SWORD v17b river reaches (about 10 km each) along the main stem from
+# Keswick to Freeport, ids and centres from SWORD's attribute table for basin
+# 77 (Zenodo record 23870877), observed through PO.DAAC's Hydrocron. Only
+# passes flagged good or suspect are used, with their distinction retained;
+# older values without QC remain unknown. Product D is explicitly requested.
+# Actual pass SWORD version is retained (the Dec 2026 replies say17c; the
+# configured centres above came from17b). This is a representative median-width
+# check, not pass-time validation. WSE and signed slope are stored with source
+# uncertainty and provenance; WSE is not assimilated or compared to national
+# gauge datums without a verified transformation and matching spatial support.
+[[river_swot]]
+reach = "river"
+reaches = [
+  { id = "77449500064", lon = -122.44534, lat = 40.61209 },
+  { id = "77449500051", lon = -122.41017, lat = 40.59464 },
+  { id = "77449500043", lon = -122.36629, lat = 40.58561 },
+  { id = "77449500031", lon = -122.36326, lat = 40.53867 },
+  { id = "77449500021", lon = -122.29756, lat = 40.47189 },
+  { id = "77449500011", lon = -122.20433, lat = 40.42743 },
+  { id = "77449300121", lon = -122.19530, lat = 40.34917 },
+  { id = "77449300111", lon = -122.16259, lat = 40.31682 },
+  { id = "77449300101", lon = -122.20546, lat = 40.26872 },
+  { id = "77449300091", lon = -122.18856, lat = 40.24292 },
+  { id = "77449300081", lon = -122.21954, lat = 40.18264 },
+  { id = "77449300071", lon = -122.14347, lat = 40.13971 },
+  { id = "77449300061", lon = -122.11667, lat = 40.05136 },
+  { id = "77449300051", lon = -122.09247, lat = 39.96606 },
+  { id = "77449300041", lon = -122.06748, lat = 39.89708 },
+  { id = "77449300031", lon = -122.05952, lat = 39.83925 },
+  { id = "77449300021", lon = -122.02742, lat = 39.77040 },
+  { id = "77449300011", lon = -121.95223, lat = 39.71766 },
+  { id = "77449100131", lon = -121.97488, lat = 39.66688 },
+  { id = "77449100121", lon = -121.98701, lat = 39.62001 },
+  { id = "77449100111", lon = -121.99697, lat = 39.55692 },
+  { id = "77449100101", lon = -121.99516, lat = 39.49163 },
+  { id = "77449100091", lon = -122.00441, lat = 39.41531 },
+  { id = "77449100081", lon = -122.02212, lat = 39.33168 },
+  { id = "77449100071", lon = -122.01288, lat = 39.26849 },
+  { id = "77449100061", lon = -121.98719, lat = 39.20836 },
+  { id = "77449100051", lon = -121.93396, lat = 39.16362 },
+  { id = "77449100041", lon = -121.87803, lat = 39.08173 },
+  { id = "77449100031", lon = -121.82163, lat = 38.97362 },
+  { id = "77449100021", lon = -121.78635, lat = 38.88024 },
+  { id = "77449100011", lon = -121.71595, lat = 38.81755 },
+  { id = "77447000011", lon = -121.66227, lat = 38.76704 },
+  { id = "77445000021", lon = -121.60754, lat = 38.72577 },
+  { id = "77445000011", lon = -121.56151, lat = 38.62604 },
+  { id = "77443000113", lon = -121.50718, lat = 38.58616 },
+  { id = "77443000103", lon = -121.51828, lat = 38.56756 },
+  { id = "77443000223", lon = -121.52434, lat = 38.53074 },
+  { id = "77443000213", lon = -121.52347, lat = 38.47361 },
+]
+
+# The basemap extract: west, south, east, north (degrees), and the deepest zoom.
+[basemap]
+bbox = [-123.75, 37.0, -120.25, 40.98]   # widened 26 Nov 2026 to the tributaries' dams (Crocker-Huffman, -120.38) and the canals' ends (O'Neill, 37.10); west to -123.75 on 29 Nov 2026 for the seabed past the shelf break (#107)
+maxzoom = 15
+
+# The model versions each cycle publishes side by side (#172; docs/format.md,
+# "Model versions"), in the order the viewer lists them. `default` is the one
+# at the cycle's own paths, which a visitor sees unless they choose another.
+# Our solver becomes the default once it is no worse than DSM2 at the gauges
+# for flow and salinity, within 5% (the owner's rule, 1 Dec 2026, #179).
+[versions]
+default = "dsm2"
+
+[versions.dsm2]
+name = "DSM2"
+about = "The Delta's water from the Department of Water Resources' DSM2: HYDRO's flows and levels, QUAL's salinity and temperature, GTM's sediment."
+
+[versions.ours]
+name = "Our solver (trial)"
+about = "The Delta's water and EC from Sturgeon's own solver and transport over the last week and the forecast, including carried rivers and flooded ground. No temperature or sediment yet. Every other reach is the same as DSM2's version."
+
+# Words that must never appear in engine code (tools/check_seams.py).
+[guard]
+words = [
+  "Sacramento", "San Joaquin", "Shasta", "Keswick", "Suisun", "Martinez",
+  "Chipps", "Golden Gate", "Vernalis", "Rio Vista", "Freeport", "Mallard",
+  "Montezuma", "Jones Tract", "Grizzly Bay", "Honker Bay", "sfbofs",
+]
+
+# This region's own cycle times, in UTC (fdmr_runner.schedule; staggered from
+# the other regions' since 1 Dec 2026). The 6-hourly `full` cycle (named `delta`
+# before #180) runs DSM2, the Bay and the coast as well (about 22 minutes); in
+# its hours the hourly one is
+# skipped (one fetch, not two, #86). The nightly runs at 00:05 Pacific
+# Standard Time (#9).
+[schedule]
+hourly = { minute = 20, skip_hours = [0, 6, 12, 18] }
+full = { minute = 20, hours = [0, 6, 12, 18] }
+nightly = { minute = 5, hours = [8] }

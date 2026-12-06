@@ -63,6 +63,14 @@ jobs:
         working-directory: .
       - run: python -I tools/validation/gate_acoustic_currents/reproduce.py
         working-directory: .
+      - run: python tools/validation/elevation_checks/run.py --check
+        working-directory: .
+      - run: python -m pytest -q --import-mode=importlib tools/validation/gate_adcp_benchmark
+        working-directory: .
+      - run: python tools/validation/gate_adcp_benchmark/reproduce.py
+        working-directory: .
+      - run: python tools/validation/salinity_prospective_contest/audit.py tools/validation/salinity_prospective_contest/evidence/results-s2 --check
+        working-directory: .
       # The Rhine dye clouds through the engine's own parcel steps (#127):
       # results.json must be what the engine gives now.
       - run: python ../tools/validation/rhine_dye/simulate.py --check

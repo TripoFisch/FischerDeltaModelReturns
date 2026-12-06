@@ -1,0 +1,10 @@
+{
+  "classification":"Supplemental baseline version frozen before03UTC origin; original model/store baseline traces unchanged",
+  "origin":"2026-12-06T03:00:00Z",
+  "stations":["OBI","MDM","PPT","PCT","CSE","EMM","ANH","JER"],
+  "source":"CDEC sensor100 event15minute primary response captured beforeorigin",
+  "rule":"Same finite/range/blank-flag checks,30minute event latency,1hour persistence age,50readings for25h mean and exact24h repeat. No future observations. Baseline source capture may be later than the model capture but must precede the common nominal origin.",
+  "deadline":"If response completes at/after03UTC, mark supplemental version ineligible and preserve original baseline cohort.",
+  "reason":"Store capture is sparse/stale at several held stations; test actual public preorigin availability without backfilling an as-issued past issue.",
+  "model_predictions":"Unchanged s5 prediction SHA; new baseline NPZ and receipt kept separately. No tuning, new physical branch or origin."
+}

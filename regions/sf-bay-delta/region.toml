@@ -1068,9 +1068,13 @@ forecast = { office = "HNX", x = 31, y = 128 }
 # SWORD v17b river reaches (about 10 km each) along the main stem from
 # Keswick to Freeport, ids and centres from SWORD's attribute table for basin
 # 77 (Zenodo record 23870877), observed through PO.DAAC's Hydrocron. Only
-# passes flagged good or suspect are used. SWOT's water level is not compared:
-# the river model carries none, and on a river this narrow it scatters by
-# metres from pass to pass.
+# passes flagged good or suspect are used, with their distinction retained;
+# older values without QC remain unknown. Product D is explicitly requested.
+# Actual pass SWORD version is retained (the Dec 2026 replies say17c; the
+# configured centres above came from17b). This is a representative median-width
+# check, not pass-time validation. WSE and signed slope are stored with source
+# uncertainty and provenance; WSE is not assimilated or compared to national
+# gauge datums without a verified transformation and matching spatial support.
 [[river_swot]]
 reach = "river"
 reaches = [

@@ -1,0 +1,62 @@
+{
+  "compute_root": "/srv/fdmr-compute/research/elevation-checks-20261206w",
+  "successful_final_unit": "fdmr-elevation-run3-20261206w.service",
+  "python": "/home/fdmr/venv/bin/python",
+  "slice": "fdmr-research-hour.slice",
+  "cpu_quota_percent": 100,
+  "memory_max_gib": 3,
+  "swap_bytes": 0,
+  "environment_file": "/etc/fdmr-research.env",
+  "production_state_changed": false,
+  "files": {
+    "tools/validation/elevation_checks/plan.json": {
+      "sha256": "e43d802e44f2b65366d1b04b3e6fa7c328408862643f4453c06c717433f2cc99",
+      "bytes": 2323
+    },
+    "tools/validation/elevation_checks/snapshot.json": {
+      "sha256": "731ac38096c9b339ae8fcb05f0a50beaa360932b701b74dc3cbdc56655ecd395",
+      "bytes": 707064
+    },
+    "tools/validation/elevation_checks/source-evidence.tar.gz": {
+      "sha256": "db16e74c02a22e06beb8ee6aa297316b3994a0e22013147135612a68dfdbafc8",
+      "bytes": 82968
+    },
+    "tools/validation/elevation_checks/run.py": {
+      "sha256": "c06405493e2c3d8ef313aa0c115633a0fb297bfd72e9fa1595b3627e97f26edd",
+      "bytes": 12452
+    },
+    "tools/validation/elevation_checks/results.json": {
+      "sha256": "b2c12f3f26b5921e061b81d7e501fa3434990f0a0b30e48ccc0dde3db69dee75",
+      "bytes": 1215147
+    },
+    "python/fdmr_geo/elevation.py": {
+      "sha256": "0193d3ea2774e602146ac2150ebc9bdb8dd62a4492689e5f849698f48d947e48",
+      "bytes": 6805
+    },
+    "python/fdmr_adapters/swot.py": {
+      "sha256": "4fa511df963a8e89da31171940415a91cb61a0dfb889ec771f5f6c1df0d4eccc",
+      "bytes": 6344
+    }
+  },
+  "earlier_attempts": [
+    "System python lackedNumPy; no results written.",
+    "Initial capture omittedgage_height dueparameter spelling; originalhash7926be771948c3c280df3dabdef68043fac96762705f6d49c2a97be131baf490 retained in private outputs.",
+    "Report2 retained nominal mapped endpoint distance; review rejected clipped/unsupported path beforefinal report3."
+  ],
+  "review": "Independent review found stale good values after bad SWOT revisions and invalid UTC support. Both fixed and independently reproduced;35 focused tests including9 Sacramento tests passed. Full native publisher tests require Linux/CI; local Windows lacked fdmr_py.",
+  "final_verification_unit": "fdmr-elevation-check4-20261206w.service",
+  "executed_source_archive": {
+    "path": "tools/validation/elevation_checks/executed-source.tar.gz",
+    "sha256": "ff14adba415f003a73ba21eab9f393f8eec707bcf4db08d1e19a43b3bfa1a2db"
+  },
+  "native_publisher_verification": {
+    "initial_unit": "fdmr-elevation-publish-tests5-20261206w.service",
+    "initial_result": "43passed;1test blocked by omitted version metadata in research package",
+    "followup_unit": "fdmr-elevation-publish-test6-20261206w.service",
+    "followup_result": "1passed after copying unchanged package version metadata",
+    "meaning": "All44 targeted elevation/SWOT/publisher tests passed; no test was skipped or disabled."
+  },
+  "final_production_swot_sha256": "e7f86227008669af19b707c014b117181ee51a6de433a0c1632e3c1c9ee1879e",
+  "final_production_swot_note": "Atomic raw-cache publication/corruption refusal and unknown-QC retractions were added after passive check4; datum transformation validity now also requires ordered integer UTC bounds. The retained passive result reproduces unchanged. Exact prior calculation source remains in executed-source archive; final source hashes and all 64 successful native elevation/SWOT/publisher tests are in final-native-verification.json. The service exit was successful at 03:12:09 UTC; launcher runtime includes waiting for its retained active state to be released.",
+  "final_production_elevation_sha256": "b0b248f29aae1a11e98ac20e28948ead5c065f6dc02af51401fd4f55d8d7d013"
+}

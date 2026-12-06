@@ -1,0 +1,8 @@
+{
+  "stage":"Peer review before prospective origin and before any new target outcomes",
+  "finding":"s4 template incorrectly consulted the dense historical prepared grid. Its interior fills could use linear bridges, and age measured from filled slots could conceal a long underlying gap even when the last raw observation is fresh.",
+  "repair":"Construct the prospective preceding24h template directly from QA-retained original raw timestamps. At every template slot require an earlier retained row no older than6h; reject first-value backfill and all rows after origin-minus30min. Carry the earlier raw value, matching the original launch plan.",
+  "regression":"Fresh final data following a >6h interior gap must still fail; missing native slot must use earlier raw value; future or backfilled rows fail.",
+  "preservation":"Retain s3 and s4 code, declarations, original raw response, native arrays, prediction traces if completed and journals. New s5 result is separately frozen; no target-score tuning.",
+  "origin":"2026-12-06T03:00:00Z"
+}

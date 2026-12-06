@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "classification": "Public availability and eligibility audit, not proof that unobserved operations did not occur",
+  "source_manifest": "source-evidence.tar.gz:raw/manifest.json and raw-followup/manifest.json",
+  "source_catalogue": "evidence/source-catalogue.json",
+  "cdec_recheck": {"requests": 4, "rows": 254, "missing_sentinel_rows": 254, "usable_rows": 0, "result": "All four daily response hashes equal the prior storage-operations audit. No new daily canal information."},
+  "new_natomas_observations": {
+    "official_page": "https://natomaswater.com/sb-88-compliance/",
+    "provider_warning": "Raw diversion records are supplied without provider QA/QC; reviewed annual monthly reports are separate.",
+    "stations": {
+      "Riverside": {"pdf": "raw/natomas_riverside.pdf", "meter_count": 1, "rows": 7884, "first_label": "2026-01-01T00:00:00", "last_label": "2026-11-25T10:00:00", "source_river_mile": 6.1},
+      "Pritchard": {"pdf": "raw/natomas_pritchard.pdf", "meter_count": 3, "rows": 7874, "first_label": "2026-01-01T00:00:00", "last_label": "2026-11-25T10:00:00", "source_river_mile": 16},
+      "Sankey": {"pdf": "raw/natomas_sankey.pdf", "meter_count": 5, "rows": 7879, "first_label": "2026-01-01T00:00:00", "last_label": "2026-11-25T07:00:00", "source_river_mile": 19.6},
+      "Elkhorn": {"pdf": "raw/natomas_elkhorn.pdf", "year": 2023, "source_river_mile": 14.1, "result": "Not a 2026 record"}
+    },
+    "units": "Alternating CFS instantaneous/unspecified-average rate and AC/FT accumulated-volume columns for each meter. They are not additive quantities. SI conversion, if qualified later, is 0.028316846592 m3/s per CFS; no conversion is needed for this inventory.",
+    "clock": "No explicit timezone or averaging/interval-label semantics was found in extracted PDF text. All three 2026 files skip March 8 02:00 and repeat November 1 01:00, consistent with civil daylight-saving labels. This is an inference, not documented PST/PDT metadata. Treating the labels as the CDEC fixed-PST clock would be unjustified.",
+    "quality": "Riverside totalizer is 1142.46 acre-feet in every parsed row despite varying CFS. Additional duplicate labels occur at Riverside October 20 10:00 and Pritchard June 29 13:00/July 10 14:00. Pritchard jumps from October 20 11:00 to 23:00. Sankey misses March 20 10:00. These anomalies remain explicit; no duplicate averaging or zero filling.",
+    "support": "All three 2026 files end before both original November masks end on December 1. Do not truncate the flux ledger to November 25 and report an apparent improvement.",
+    "topology": "Provider calls these diversions. The Sankey project describes a Sacramento River intake feeding irrigation canals. They are not measured Natomas Cross Canal or Sutter returns. Listed river-mile origins and exact intake-to-Verona mapping require reconciliation before assignment to a reach; the retrieved field map labels agricultural fields, not a verified meter-to-gauge topology.",
+    "name_collision": "RD1000 Plant 2 is also called Pritchard Lake and is described as handling inflows and outflows. Do not equate its drainage return with Natomas Mutual's SB88 diversion meter just because both use Pritchard Lake.",
+    "eligibility": false,
+    "added_flux_m3": null
+  },
+  "other_operations": {
+    "rd1000": "Official pages describe actual drainage system and nominal pump capacities, but the retrieved pages supply no 2026 time-resolved pump/return/gate observations. Capacity and construction dates are not operating history.",
+    "sutter_mutual": "Official Water Storage & Flows page links regional CDEC/CNRFC reservoir and river records, not distinct managed-return series. Compliance page describes enterprise systems. These do not establish an independently observed below-BSL return.",
+    "sutter_extension": "Fresh official page retrieved; prior preserved public archive has 2020/2021/2023/2024. No new 2026 return-flow package established in this bounded search.",
+    "double_counting": "Upstream Oroville/Thermalito river releases already pass FSB. Some canal water drains through BSL. Do not add those releases or assumed canal returns again; internal Sutter outlets stay internal to the expanded control volume. Natomas Cross Canal and Main Drain are distinct systems."
+  },
+  "connected_geometry": {
+    "dwr_bathymetry47": "Direct official endpoint again timed out; failed request retained.",
+    "dwr_highwater2006": "Retrieved official layer metadata and all 135 features, no exceeded-transfer flag. Layer has NAVD88 elevations and historical high-water/levee locations. They are not a connected stage-volume curve, current bottom surface, or a documented current SB1/SB2/SB3 gauge-zero tie. No volume inferred.",
+    "sbfca_historical_report": "Initial PDF retrieval was stopped after 7,900,001 bytes at the declared public-package ceiling. Partial raw bytes and SHA are retained on compute/private local storage; incomplete report is ineligible and not used as datum evidence.",
+    "natomas_map": "Full official 2024 field map retrieved (12,132,641 bytes), SHA in fullmap-manifest. Visually inspected complete page and retained compact preview. It maps fields/county boundaries; it does not provide gate connectivity, surveyed wet-storage hypsometry or gauge datum ties.",
+    "eligibility": false,
+    "new_storage_m3": null
+  },
+  "independent_event": {
+    "candidate_utc": ["2026-10-15T08:00:00Z", "2026-10-22T08:00:00Z"],
+    "status": "not_scored",
+    "reason": "No newly eligible complete managed-return or connected-storage package. No event substitution. Natomas yearly PDFs expose dates in this period, so any future study must disclose this source exposure and establish a genuinely unexamined event before claiming independence."
+  },
+  "production_fix": "No evidence-backed production accounting or shared elevation correction justified; none made. New research parser explicitly separates rate/totalizer fields and retains ambiguous clocks."
+}

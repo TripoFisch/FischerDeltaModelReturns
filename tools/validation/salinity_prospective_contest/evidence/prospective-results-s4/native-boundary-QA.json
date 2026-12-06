@@ -1,0 +1,3554 @@
+{
+  "capture_completed": 1796525211,
+  "latest_input_time": 1796523300,
+  "filled_slots": [
+    {
+      "utc": 1796525100,
+      "method": "carry_forward",
+      "age_s": 900,
+      "source_time": 1796524200
+    },
+    {
+      "utc": 1796526000,
+      "method": "carry_forward",
+      "age_s": 1800,
+      "source_time": 1796524200
+    }
+  ],
+  "primary_receipts": {
+    "MRZ": {
+      "url": "https://cdec.water.ca.gov/dynamicapp/req/JSONDataServlet?Stations=MRZ&SensorNums=100&dur_code=E&Start=2026-12-04&End=2026-12-06",
+      "status": 200,
+      "capture_started": 1796525211,
+      "capture_completed": 1796525211,
+      "sha256": "760f17bb5d03af13d37ec6da95d2d9444082a933aaf894683d1489d92dbd404b",
+      "bytes": 33421
+    }
+  },
+  "native_QA": {
+    "cadence_s": 900,
+    "mode": "gap-aware",
+    "threshold_uScm": 500.0,
+    "native_slots": 171,
+    "raw_rows": 171,
+    "hard_valid_rows": 170,
+    "retained_rows": 158,
+    "rows": [
+      {
+        "utc": 1796371200,
+        "date": "2026-12-4 0:00",
+        "obsDate": "2026-12-4 0:00",
+        "source_value": 23898.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "not_evaluated_endpoint",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval"
+      },
+      {
+        "utc": 1796372100,
+        "date": "2026-12-4 0:15",
+        "obsDate": "2026-12-4 0:15",
+        "source_value": 24826.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "suspect_inherited_threshold",
+        "retained": false,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796371200,
+          1796373000
+        ],
+        "neighbor_values": [
+          23898.0,
+          23622.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796373000,
+        "date": "2026-12-4 0:30",
+        "obsDate": "2026-12-4 0:30",
+        "source_value": 23622.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796372100,
+          1796373900
+        ],
+        "neighbor_values": [
+          24826.0,
+          24022.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796373900,
+        "date": "2026-12-4 0:45",
+        "obsDate": "2026-12-4 0:45",
+        "source_value": 24022.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796373000,
+          1796374800
+        ],
+        "neighbor_values": [
+          23622.0,
+          23006.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796374800,
+        "date": "2026-12-4 1:00",
+        "obsDate": "2026-12-4 1:00",
+        "source_value": 23006.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796373900,
+          1796375700
+        ],
+        "neighbor_values": [
+          24022.0,
+          23087.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796375700,
+        "date": "2026-12-4 1:15",
+        "obsDate": "2026-12-4 1:15",
+        "source_value": 23087.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796374800,
+          1796376600
+        ],
+        "neighbor_values": [
+          23006.0,
+          24640.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796376600,
+        "date": "2026-12-4 1:30",
+        "obsDate": "2026-12-4 1:30",
+        "source_value": 24640.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "suspect_inherited_threshold",
+        "retained": false,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796375700,
+          1796377500
+        ],
+        "neighbor_values": [
+          23087.0,
+          23484.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796377500,
+        "date": "2026-12-4 1:45",
+        "obsDate": "2026-12-4 1:45",
+        "source_value": 23484.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796376600,
+          1796378400
+        ],
+        "neighbor_values": [
+          24640.0,
+          22990.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796378400,
+        "date": "2026-12-4 2:00",
+        "obsDate": "2026-12-4 2:00",
+        "source_value": 22990.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796377500,
+          1796379300
+        ],
+        "neighbor_values": [
+          23484.0,
+          22824.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796379300,
+        "date": "2026-12-4 2:15",
+        "obsDate": "2026-12-4 2:15",
+        "source_value": 22824.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796378400,
+          1796380200
+        ],
+        "neighbor_values": [
+          22990.0,
+          22467.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796380200,
+        "date": "2026-12-4 2:30",
+        "obsDate": "2026-12-4 2:30",
+        "source_value": 22467.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796379300,
+          1796381100
+        ],
+        "neighbor_values": [
+          22824.0,
+          21567.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796381100,
+        "date": "2026-12-4 2:45",
+        "obsDate": "2026-12-4 2:45",
+        "source_value": 21567.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796380200,
+          1796382000
+        ],
+        "neighbor_values": [
+          22467.0,
+          20900.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796382000,
+        "date": "2026-12-4 3:00",
+        "obsDate": "2026-12-4 3:00",
+        "source_value": 20900.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796381100,
+          1796382900
+        ],
+        "neighbor_values": [
+          21567.0,
+          20515.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796382900,
+        "date": "2026-12-4 3:15",
+        "obsDate": "2026-12-4 3:15",
+        "source_value": 20515.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796382000,
+          1796383800
+        ],
+        "neighbor_values": [
+          20900.0,
+          20216.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796383800,
+        "date": "2026-12-4 3:30",
+        "obsDate": "2026-12-4 3:30",
+        "source_value": 20216.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796382900,
+          1796384700
+        ],
+        "neighbor_values": [
+          20515.0,
+          19806.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796384700,
+        "date": "2026-12-4 3:45",
+        "obsDate": "2026-12-4 3:45",
+        "source_value": 19806.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796383800,
+          1796385600
+        ],
+        "neighbor_values": [
+          20216.0,
+          19854.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796385600,
+        "date": "2026-12-4 4:00",
+        "obsDate": "2026-12-4 4:00",
+        "source_value": 19854.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796384700,
+          1796386500
+        ],
+        "neighbor_values": [
+          19806.0,
+          19853.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796386500,
+        "date": "2026-12-4 4:15",
+        "obsDate": "2026-12-4 4:15",
+        "source_value": 19853.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796385600,
+          1796387400
+        ],
+        "neighbor_values": [
+          19854.0,
+          19691.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796387400,
+        "date": "2026-12-4 4:30",
+        "obsDate": "2026-12-4 4:30",
+        "source_value": 19691.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796386500,
+          1796388300
+        ],
+        "neighbor_values": [
+          19853.0,
+          19755.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796388300,
+        "date": "2026-12-4 4:45",
+        "obsDate": "2026-12-4 4:45",
+        "source_value": 19755.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796387400,
+          1796389200
+        ],
+        "neighbor_values": [
+          19691.0,
+          19606.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796389200,
+        "date": "2026-12-4 5:00",
+        "obsDate": "2026-12-4 5:00",
+        "source_value": 19606.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796388300,
+          1796390100
+        ],
+        "neighbor_values": [
+          19755.0,
+          19393.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796390100,
+        "date": "2026-12-4 5:15",
+        "obsDate": "2026-12-4 5:15",
+        "source_value": 19393.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796389200,
+          1796391000
+        ],
+        "neighbor_values": [
+          19606.0,
+          19004.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796391000,
+        "date": "2026-12-4 5:30",
+        "obsDate": "2026-12-4 5:30",
+        "source_value": 19004.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796390100,
+          1796391900
+        ],
+        "neighbor_values": [
+          19393.0,
+          19076.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796391900,
+        "date": "2026-12-4 5:45",
+        "obsDate": "2026-12-4 5:45",
+        "source_value": 19076.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796391000,
+          1796392800
+        ],
+        "neighbor_values": [
+          19004.0,
+          19200.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796392800,
+        "date": "2026-12-4 6:00",
+        "obsDate": "2026-12-4 6:00",
+        "source_value": 19200.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796391900,
+          1796393700
+        ],
+        "neighbor_values": [
+          19076.0,
+          19115.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796393700,
+        "date": "2026-12-4 6:15",
+        "obsDate": "2026-12-4 6:15",
+        "source_value": 19115.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796392800,
+          1796394600
+        ],
+        "neighbor_values": [
+          19200.0,
+          20935.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796394600,
+        "date": "2026-12-4 6:30",
+        "obsDate": "2026-12-4 6:30",
+        "source_value": 20935.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "suspect_inherited_threshold",
+        "retained": false,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796393700,
+          1796395500
+        ],
+        "neighbor_values": [
+          19115.0,
+          19441.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796395500,
+        "date": "2026-12-4 6:45",
+        "obsDate": "2026-12-4 6:45",
+        "source_value": 19441.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796394600,
+          1796396400
+        ],
+        "neighbor_values": [
+          20935.0,
+          19482.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796396400,
+        "date": "2026-12-4 7:00",
+        "obsDate": "2026-12-4 7:00",
+        "source_value": 19482.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796395500,
+          1796397300
+        ],
+        "neighbor_values": [
+          19441.0,
+          19781.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796397300,
+        "date": "2026-12-4 7:15",
+        "obsDate": "2026-12-4 7:15",
+        "source_value": 19781.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796396400,
+          1796398200
+        ],
+        "neighbor_values": [
+          19482.0,
+          19483.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796398200,
+        "date": "2026-12-4 7:30",
+        "obsDate": "2026-12-4 7:30",
+        "source_value": 19483.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796397300,
+          1796399100
+        ],
+        "neighbor_values": [
+          19781.0,
+          19755.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796399100,
+        "date": "2026-12-4 7:45",
+        "obsDate": "2026-12-4 7:45",
+        "source_value": 19755.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796398200,
+          1796400000
+        ],
+        "neighbor_values": [
+          19483.0,
+          20700.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796400000,
+        "date": "2026-12-4 8:00",
+        "obsDate": "2026-12-4 8:00",
+        "source_value": 20700.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796399100,
+          1796400900
+        ],
+        "neighbor_values": [
+          19755.0,
+          21529.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796400900,
+        "date": "2026-12-4 8:15",
+        "obsDate": "2026-12-4 8:15",
+        "source_value": 21529.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796400000,
+          1796401800
+        ],
+        "neighbor_values": [
+          20700.0,
+          21729.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796401800,
+        "date": "2026-12-4 8:30",
+        "obsDate": "2026-12-4 8:30",
+        "source_value": 21729.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796400900,
+          1796402700
+        ],
+        "neighbor_values": [
+          21529.0,
+          22131.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796402700,
+        "date": "2026-12-4 8:45",
+        "obsDate": "2026-12-4 8:45",
+        "source_value": 22131.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796401800,
+          1796403600
+        ],
+        "neighbor_values": [
+          21729.0,
+          22329.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796403600,
+        "date": "2026-12-4 9:00",
+        "obsDate": "2026-12-4 9:00",
+        "source_value": 22329.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796402700,
+          1796404500
+        ],
+        "neighbor_values": [
+          22131.0,
+          22191.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796404500,
+        "date": "2026-12-4 9:15",
+        "obsDate": "2026-12-4 9:15",
+        "source_value": 22191.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796403600,
+          1796405400
+        ],
+        "neighbor_values": [
+          22329.0,
+          23629.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796405400,
+        "date": "2026-12-4 9:30",
+        "obsDate": "2026-12-4 9:30",
+        "source_value": 23629.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796404500,
+          1796406300
+        ],
+        "neighbor_values": [
+          22191.0,
+          24704.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796406300,
+        "date": "2026-12-4 9:45",
+        "obsDate": "2026-12-4 9:45",
+        "source_value": 24704.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796405400,
+          1796407200
+        ],
+        "neighbor_values": [
+          23629.0,
+          25546.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796407200,
+        "date": "2026-12-4 10:00",
+        "obsDate": "2026-12-4 10:00",
+        "source_value": 25546.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796406300,
+          1796408100
+        ],
+        "neighbor_values": [
+          24704.0,
+          26481.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796408100,
+        "date": "2026-12-4 10:15",
+        "obsDate": "2026-12-4 10:15",
+        "source_value": 26481.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796407200,
+          1796409000
+        ],
+        "neighbor_values": [
+          25546.0,
+          29588.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796409000,
+        "date": "2026-12-4 10:30",
+        "obsDate": "2026-12-4 10:30",
+        "source_value": 29588.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796408100,
+          1796409900
+        ],
+        "neighbor_values": [
+          26481.0,
+          30406.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796409900,
+        "date": "2026-12-4 10:45",
+        "obsDate": "2026-12-4 10:45",
+        "source_value": 30406.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796409000,
+          1796410800
+        ],
+        "neighbor_values": [
+          29588.0,
+          30325.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796410800,
+        "date": "2026-12-4 11:00",
+        "obsDate": "2026-12-4 11:00",
+        "source_value": 30325.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796409900,
+          1796411700
+        ],
+        "neighbor_values": [
+          30406.0,
+          30792.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796411700,
+        "date": "2026-12-4 11:15",
+        "obsDate": "2026-12-4 11:15",
+        "source_value": 30792.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796410800,
+          1796412600
+        ],
+        "neighbor_values": [
+          30325.0,
+          31348.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796412600,
+        "date": "2026-12-4 11:30",
+        "obsDate": "2026-12-4 11:30",
+        "source_value": 31348.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796411700,
+          1796413500
+        ],
+        "neighbor_values": [
+          30792.0,
+          31918.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796413500,
+        "date": "2026-12-4 11:45",
+        "obsDate": "2026-12-4 11:45",
+        "source_value": 31918.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796412600,
+          1796414400
+        ],
+        "neighbor_values": [
+          31348.0,
+          31478.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796414400,
+        "date": "2026-12-4 12:00",
+        "obsDate": "2026-12-4 12:00",
+        "source_value": 31478.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796413500,
+          1796415300
+        ],
+        "neighbor_values": [
+          31918.0,
+          27369.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796415300,
+        "date": "2026-12-4 12:15",
+        "obsDate": "2026-12-4 12:15",
+        "source_value": 27369.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "suspect_inherited_threshold",
+        "retained": false,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796414400,
+          1796416200
+        ],
+        "neighbor_values": [
+          31478.0,
+          30005.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796416200,
+        "date": "2026-12-4 12:30",
+        "obsDate": "2026-12-4 12:30",
+        "source_value": 30005.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "suspect_inherited_threshold",
+        "retained": false,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796415300,
+          1796417100
+        ],
+        "neighbor_values": [
+          27369.0,
+          24805.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796417100,
+        "date": "2026-12-4 12:45",
+        "obsDate": "2026-12-4 12:45",
+        "source_value": 24805.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "suspect_inherited_threshold",
+        "retained": false,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796416200,
+          1796418000
+        ],
+        "neighbor_values": [
+          30005.0,
+          27541.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796418000,
+        "date": "2026-12-4 13:00",
+        "obsDate": "2026-12-4 13:00",
+        "source_value": 27541.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796417100,
+          1796418900
+        ],
+        "neighbor_values": [
+          24805.0,
+          28230.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796418900,
+        "date": "2026-12-4 13:15",
+        "obsDate": "2026-12-4 13:15",
+        "source_value": 28230.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796418000,
+          1796419800
+        ],
+        "neighbor_values": [
+          27541.0,
+          29298.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796419800,
+        "date": "2026-12-4 13:30",
+        "obsDate": "2026-12-4 13:30",
+        "source_value": 29298.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "suspect_inherited_threshold",
+        "retained": false,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796418900,
+          1796420700
+        ],
+        "neighbor_values": [
+          28230.0,
+          27711.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796420700,
+        "date": "2026-12-4 13:45",
+        "obsDate": "2026-12-4 13:45",
+        "source_value": 27711.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796419800,
+          1796421600
+        ],
+        "neighbor_values": [
+          29298.0,
+          27658.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796421600,
+        "date": "2026-12-4 14:00",
+        "obsDate": "2026-12-4 14:00",
+        "source_value": 27658.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796420700,
+          1796422500
+        ],
+        "neighbor_values": [
+          27711.0,
+          28209.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796422500,
+        "date": "2026-12-4 14:15",
+        "obsDate": "2026-12-4 14:15",
+        "source_value": 28209.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "suspect_inherited_threshold",
+        "retained": false,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796421600,
+          1796423400
+        ],
+        "neighbor_values": [
+          27658.0,
+          27483.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796423400,
+        "date": "2026-12-4 14:30",
+        "obsDate": "2026-12-4 14:30",
+        "source_value": 27483.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796422500,
+          1796424300
+        ],
+        "neighbor_values": [
+          28209.0,
+          26611.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796424300,
+        "date": "2026-12-4 14:45",
+        "obsDate": "2026-12-4 14:45",
+        "source_value": 26611.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796423400,
+          1796425200
+        ],
+        "neighbor_values": [
+          27483.0,
+          26171.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796425200,
+        "date": "2026-12-4 15:00",
+        "obsDate": "2026-12-4 15:00",
+        "source_value": 26171.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796424300,
+          1796426100
+        ],
+        "neighbor_values": [
+          26611.0,
+          26018.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796426100,
+        "date": "2026-12-4 15:15",
+        "obsDate": "2026-12-4 15:15",
+        "source_value": 26018.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796425200,
+          1796427000
+        ],
+        "neighbor_values": [
+          26171.0,
+          25906.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796427000,
+        "date": "2026-12-4 15:30",
+        "obsDate": "2026-12-4 15:30",
+        "source_value": 25906.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796426100,
+          1796427900
+        ],
+        "neighbor_values": [
+          26018.0,
+          25302.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796427900,
+        "date": "2026-12-4 15:45",
+        "obsDate": "2026-12-4 15:45",
+        "source_value": 25302.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796427000,
+          1796428800
+        ],
+        "neighbor_values": [
+          25906.0,
+          24116.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796428800,
+        "date": "2026-12-4 16:00",
+        "obsDate": "2026-12-4 16:00",
+        "source_value": 24116.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796427900,
+          1796429700
+        ],
+        "neighbor_values": [
+          25302.0,
+          23333.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796429700,
+        "date": "2026-12-4 16:15",
+        "obsDate": "2026-12-4 16:15",
+        "source_value": 23333.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796428800,
+          1796430600
+        ],
+        "neighbor_values": [
+          24116.0,
+          23263.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796430600,
+        "date": "2026-12-4 16:30",
+        "obsDate": "2026-12-4 16:30",
+        "source_value": 23263.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796429700,
+          1796431500
+        ],
+        "neighbor_values": [
+          23333.0,
+          22491.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796431500,
+        "date": "2026-12-4 16:45",
+        "obsDate": "2026-12-4 16:45",
+        "source_value": 22491.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796430600,
+          1796432400
+        ],
+        "neighbor_values": [
+          23263.0,
+          22038.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796432400,
+        "date": "2026-12-4 17:00",
+        "obsDate": "2026-12-4 17:00",
+        "source_value": 22038.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796431500,
+          1796433300
+        ],
+        "neighbor_values": [
+          22491.0,
+          21692.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796433300,
+        "date": "2026-12-4 17:15",
+        "obsDate": "2026-12-4 17:15",
+        "source_value": 21692.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796432400,
+          1796434200
+        ],
+        "neighbor_values": [
+          22038.0,
+          21448.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796434200,
+        "date": "2026-12-4 17:30",
+        "obsDate": "2026-12-4 17:30",
+        "source_value": 21448.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796433300,
+          1796435100
+        ],
+        "neighbor_values": [
+          21692.0,
+          20850.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796435100,
+        "date": "2026-12-4 17:45",
+        "obsDate": "2026-12-4 17:45",
+        "source_value": 20850.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796434200,
+          1796436000
+        ],
+        "neighbor_values": [
+          21448.0,
+          19961.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796436000,
+        "date": "2026-12-4 18:00",
+        "obsDate": "2026-12-4 18:00",
+        "source_value": 19961.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796435100,
+          1796436900
+        ],
+        "neighbor_values": [
+          20850.0,
+          19236.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796436900,
+        "date": "2026-12-4 18:15",
+        "obsDate": "2026-12-4 18:15",
+        "source_value": 19236.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796436000,
+          1796437800
+        ],
+        "neighbor_values": [
+          19961.0,
+          18902.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796437800,
+        "date": "2026-12-4 18:30",
+        "obsDate": "2026-12-4 18:30",
+        "source_value": 18902.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796436900,
+          1796438700
+        ],
+        "neighbor_values": [
+          19236.0,
+          18480.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796438700,
+        "date": "2026-12-4 18:45",
+        "obsDate": "2026-12-4 18:45",
+        "source_value": 18480.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796437800,
+          1796439600
+        ],
+        "neighbor_values": [
+          18902.0,
+          18246.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796439600,
+        "date": "2026-12-4 19:00",
+        "obsDate": "2026-12-4 19:00",
+        "source_value": 18246.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796438700,
+          1796440500
+        ],
+        "neighbor_values": [
+          18480.0,
+          17894.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796440500,
+        "date": "2026-12-4 19:15",
+        "obsDate": "2026-12-4 19:15",
+        "source_value": 17894.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796439600,
+          1796441400
+        ],
+        "neighbor_values": [
+          18246.0,
+          17701.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796441400,
+        "date": "2026-12-4 19:30",
+        "obsDate": "2026-12-4 19:30",
+        "source_value": 17701.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796440500,
+          1796442300
+        ],
+        "neighbor_values": [
+          17894.0,
+          17543.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796442300,
+        "date": "2026-12-4 19:45",
+        "obsDate": "2026-12-4 19:45",
+        "source_value": 17543.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796441400,
+          1796443200
+        ],
+        "neighbor_values": [
+          17701.0,
+          17664.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796443200,
+        "date": "2026-12-4 20:00",
+        "obsDate": "2026-12-4 20:00",
+        "source_value": 17664.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796442300,
+          1796444100
+        ],
+        "neighbor_values": [
+          17543.0,
+          18002.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796444100,
+        "date": "2026-12-4 20:15",
+        "obsDate": "2026-12-4 20:15",
+        "source_value": 18002.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796443200,
+          1796445000
+        ],
+        "neighbor_values": [
+          17664.0,
+          18098.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796445000,
+        "date": "2026-12-4 20:30",
+        "obsDate": "2026-12-4 20:30",
+        "source_value": 18098.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796444100,
+          1796445900
+        ],
+        "neighbor_values": [
+          18002.0,
+          18205.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796445900,
+        "date": "2026-12-4 20:45",
+        "obsDate": "2026-12-4 20:45",
+        "source_value": 18205.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796445000,
+          1796446800
+        ],
+        "neighbor_values": [
+          18098.0,
+          18623.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796446800,
+        "date": "2026-12-4 21:00",
+        "obsDate": "2026-12-4 21:00",
+        "source_value": 18623.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796445900,
+          1796447700
+        ],
+        "neighbor_values": [
+          18205.0,
+          19893.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796447700,
+        "date": "2026-12-4 21:15",
+        "obsDate": "2026-12-4 21:15",
+        "source_value": 19893.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796446800,
+          1796448600
+        ],
+        "neighbor_values": [
+          18623.0,
+          19477.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796448600,
+        "date": "2026-12-4 21:30",
+        "obsDate": "2026-12-4 21:30",
+        "source_value": 19477.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796447700,
+          1796449500
+        ],
+        "neighbor_values": [
+          19893.0,
+          18662.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796449500,
+        "date": "2026-12-4 21:45",
+        "obsDate": "2026-12-4 21:45",
+        "source_value": 18662.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796448600,
+          1796450400
+        ],
+        "neighbor_values": [
+          19477.0,
+          18247.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796450400,
+        "date": "2026-12-4 22:00",
+        "obsDate": "2026-12-4 22:00",
+        "source_value": 18247.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796449500,
+          1796451300
+        ],
+        "neighbor_values": [
+          18662.0,
+          18277.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796451300,
+        "date": "2026-12-4 22:15",
+        "obsDate": "2026-12-4 22:15",
+        "source_value": 18277.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796450400,
+          1796452200
+        ],
+        "neighbor_values": [
+          18247.0,
+          18325.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796452200,
+        "date": "2026-12-4 22:30",
+        "obsDate": "2026-12-4 22:30",
+        "source_value": 18325.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796451300,
+          1796453100
+        ],
+        "neighbor_values": [
+          18277.0,
+          20474.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796453100,
+        "date": "2026-12-4 22:45",
+        "obsDate": "2026-12-4 22:45",
+        "source_value": 20474.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "suspect_inherited_threshold",
+        "retained": false,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796452200,
+          1796454000
+        ],
+        "neighbor_values": [
+          18325.0,
+          19874.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796454000,
+        "date": "2026-12-4 23:00",
+        "obsDate": "2026-12-4 23:00",
+        "source_value": 19874.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "suspect_inherited_threshold",
+        "retained": false,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796453100,
+          1796454900
+        ],
+        "neighbor_values": [
+          20474.0,
+          20949.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796454900,
+        "date": "2026-12-4 23:15",
+        "obsDate": "2026-12-4 23:15",
+        "source_value": 20949.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796454000,
+          1796455800
+        ],
+        "neighbor_values": [
+          19874.0,
+          23232.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796455800,
+        "date": "2026-12-4 23:30",
+        "obsDate": "2026-12-4 23:30",
+        "source_value": 23232.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796454900,
+          1796456700
+        ],
+        "neighbor_values": [
+          20949.0,
+          23186.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796456700,
+        "date": "2026-12-4 23:45",
+        "obsDate": "2026-12-4 23:45",
+        "source_value": 23186.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796455800,
+          1796457600
+        ],
+        "neighbor_values": [
+          23232.0,
+          24230.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796457600,
+        "date": "2026-12-5 0:00",
+        "obsDate": "2026-12-5 0:00",
+        "source_value": 24230.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796456700,
+          1796458500
+        ],
+        "neighbor_values": [
+          23186.0,
+          25122.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796458500,
+        "date": "2026-12-5 0:15",
+        "obsDate": "2026-12-5 0:15",
+        "source_value": 25122.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796457600,
+          1796459400
+        ],
+        "neighbor_values": [
+          24230.0,
+          25286.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796459400,
+        "date": "2026-12-5 0:30",
+        "obsDate": "2026-12-5 0:30",
+        "source_value": 25286.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796458500,
+          1796460300
+        ],
+        "neighbor_values": [
+          25122.0,
+          25497.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796460300,
+        "date": "2026-12-5 0:45",
+        "obsDate": "2026-12-5 0:45",
+        "source_value": 25497.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796459400,
+          1796461200
+        ],
+        "neighbor_values": [
+          25286.0,
+          26191.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796461200,
+        "date": "2026-12-5 1:00",
+        "obsDate": "2026-12-5 1:00",
+        "source_value": 26191.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796460300,
+          1796462100
+        ],
+        "neighbor_values": [
+          25497.0,
+          26428.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796462100,
+        "date": "2026-12-5 1:15",
+        "obsDate": "2026-12-5 1:15",
+        "source_value": 26428.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796461200,
+          1796463000
+        ],
+        "neighbor_values": [
+          26191.0,
+          26283.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796463000,
+        "date": "2026-12-5 1:30",
+        "obsDate": "2026-12-5 1:30",
+        "source_value": 26283.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796462100,
+          1796463900
+        ],
+        "neighbor_values": [
+          26428.0,
+          24296.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796463900,
+        "date": "2026-12-5 1:45",
+        "obsDate": "2026-12-5 1:45",
+        "source_value": 24296.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796463000,
+          1796464800
+        ],
+        "neighbor_values": [
+          26283.0,
+          22766.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796464800,
+        "date": "2026-12-5 2:00",
+        "obsDate": "2026-12-5 2:00",
+        "source_value": 22766.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796463900,
+          1796465700
+        ],
+        "neighbor_values": [
+          24296.0,
+          22946.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796465700,
+        "date": "2026-12-5 2:15",
+        "obsDate": "2026-12-5 2:15",
+        "source_value": 22946.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796464800,
+          1796466600
+        ],
+        "neighbor_values": [
+          22766.0,
+          22597.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796466600,
+        "date": "2026-12-5 2:30",
+        "obsDate": "2026-12-5 2:30",
+        "source_value": 22597.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796465700,
+          1796467500
+        ],
+        "neighbor_values": [
+          22946.0,
+          23110.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796467500,
+        "date": "2026-12-5 2:45",
+        "obsDate": "2026-12-5 2:45",
+        "source_value": 23110.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796466600,
+          1796468400
+        ],
+        "neighbor_values": [
+          22597.0,
+          22925.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796468400,
+        "date": "2026-12-5 3:00",
+        "obsDate": "2026-12-5 3:00",
+        "source_value": 22925.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796467500,
+          1796469300
+        ],
+        "neighbor_values": [
+          23110.0,
+          22846.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796469300,
+        "date": "2026-12-5 3:15",
+        "obsDate": "2026-12-5 3:15",
+        "source_value": 22846.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796468400,
+          1796470200
+        ],
+        "neighbor_values": [
+          22925.0,
+          22582.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796470200,
+        "date": "2026-12-5 3:30",
+        "obsDate": "2026-12-5 3:30",
+        "source_value": 22582.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796469300,
+          1796471100
+        ],
+        "neighbor_values": [
+          22846.0,
+          22374.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796471100,
+        "date": "2026-12-5 3:45",
+        "obsDate": "2026-12-5 3:45",
+        "source_value": 22374.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796470200,
+          1796472000
+        ],
+        "neighbor_values": [
+          22582.0,
+          22367.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796472000,
+        "date": "2026-12-5 4:00",
+        "obsDate": "2026-12-5 4:00",
+        "source_value": 22367.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796471100,
+          1796472900
+        ],
+        "neighbor_values": [
+          22374.0,
+          21951.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796472900,
+        "date": "2026-12-5 4:15",
+        "obsDate": "2026-12-5 4:15",
+        "source_value": 21951.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796472000,
+          1796473800
+        ],
+        "neighbor_values": [
+          22367.0,
+          21379.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796473800,
+        "date": "2026-12-5 4:30",
+        "obsDate": "2026-12-5 4:30",
+        "source_value": 21379.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796472900,
+          1796474700
+        ],
+        "neighbor_values": [
+          21951.0,
+          21069.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796474700,
+        "date": "2026-12-5 4:45",
+        "obsDate": "2026-12-5 4:45",
+        "source_value": 21069.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796473800,
+          1796475600
+        ],
+        "neighbor_values": [
+          21379.0,
+          21476.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796475600,
+        "date": "2026-12-5 5:00",
+        "obsDate": "2026-12-5 5:00",
+        "source_value": 21476.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796474700,
+          1796476500
+        ],
+        "neighbor_values": [
+          21069.0,
+          19726.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796476500,
+        "date": "2026-12-5 5:15",
+        "obsDate": "2026-12-5 5:15",
+        "source_value": 19726.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796475600,
+          1796477400
+        ],
+        "neighbor_values": [
+          21476.0,
+          19520.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796477400,
+        "date": "2026-12-5 5:30",
+        "obsDate": "2026-12-5 5:30",
+        "source_value": 19520.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796476500,
+          1796478300
+        ],
+        "neighbor_values": [
+          19726.0,
+          19289.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796478300,
+        "date": "2026-12-5 5:45",
+        "obsDate": "2026-12-5 5:45",
+        "source_value": 19289.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796477400,
+          1796479200
+        ],
+        "neighbor_values": [
+          19520.0,
+          19240.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796479200,
+        "date": "2026-12-5 6:00",
+        "obsDate": "2026-12-5 6:00",
+        "source_value": 19240.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796478300,
+          1796480100
+        ],
+        "neighbor_values": [
+          19289.0,
+          18988.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796480100,
+        "date": "2026-12-5 6:15",
+        "obsDate": "2026-12-5 6:15",
+        "source_value": 18988.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796479200,
+          1796481000
+        ],
+        "neighbor_values": [
+          19240.0,
+          19659.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796481000,
+        "date": "2026-12-5 6:30",
+        "obsDate": "2026-12-5 6:30",
+        "source_value": 19659.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796480100,
+          1796481900
+        ],
+        "neighbor_values": [
+          18988.0,
+          19291.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796481900,
+        "date": "2026-12-5 6:45",
+        "obsDate": "2026-12-5 6:45",
+        "source_value": 19291.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796481000,
+          1796482800
+        ],
+        "neighbor_values": [
+          19659.0,
+          19099.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796482800,
+        "date": "2026-12-5 7:00",
+        "obsDate": "2026-12-5 7:00",
+        "source_value": 19099.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796481900,
+          1796483700
+        ],
+        "neighbor_values": [
+          19291.0,
+          18726.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796483700,
+        "date": "2026-12-5 7:15",
+        "obsDate": "2026-12-5 7:15",
+        "source_value": 18726.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796482800,
+          1796484600
+        ],
+        "neighbor_values": [
+          19099.0,
+          19185.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796484600,
+        "date": "2026-12-5 7:30",
+        "obsDate": "2026-12-5 7:30",
+        "source_value": 19185.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796483700,
+          1796485500
+        ],
+        "neighbor_values": [
+          18726.0,
+          19853.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796485500,
+        "date": "2026-12-5 7:45",
+        "obsDate": "2026-12-5 7:45",
+        "source_value": 19853.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796484600,
+          1796486400
+        ],
+        "neighbor_values": [
+          19185.0,
+          19734.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796486400,
+        "date": "2026-12-5 8:00",
+        "obsDate": "2026-12-5 8:00",
+        "source_value": 19734.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796485500,
+          1796487300
+        ],
+        "neighbor_values": [
+          19853.0,
+          19457.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796487300,
+        "date": "2026-12-5 8:15",
+        "obsDate": "2026-12-5 8:15",
+        "source_value": 19457.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796486400,
+          1796488200
+        ],
+        "neighbor_values": [
+          19734.0,
+          19848.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796488200,
+        "date": "2026-12-5 8:30",
+        "obsDate": "2026-12-5 8:30",
+        "source_value": 19848.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796487300,
+          1796489100
+        ],
+        "neighbor_values": [
+          19457.0,
+          20181.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796489100,
+        "date": "2026-12-5 8:45",
+        "obsDate": "2026-12-5 8:45",
+        "source_value": 20181.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796488200,
+          1796490000
+        ],
+        "neighbor_values": [
+          19848.0,
+          23041.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796490000,
+        "date": "2026-12-5 9:00",
+        "obsDate": "2026-12-5 9:00",
+        "source_value": 23041.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796489100,
+          1796490900
+        ],
+        "neighbor_values": [
+          20181.0,
+          23182.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796490900,
+        "date": "2026-12-5 9:15",
+        "obsDate": "2026-12-5 9:15",
+        "source_value": 23182.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796490000,
+          1796491800
+        ],
+        "neighbor_values": [
+          23041.0,
+          23323.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796491800,
+        "date": "2026-12-5 9:30",
+        "obsDate": "2026-12-5 9:30",
+        "source_value": 23323.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796490900,
+          1796492700
+        ],
+        "neighbor_values": [
+          23182.0,
+          23229.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796492700,
+        "date": "2026-12-5 9:45",
+        "obsDate": "2026-12-5 9:45",
+        "source_value": 23229.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796491800,
+          1796493600
+        ],
+        "neighbor_values": [
+          23323.0,
+          23169.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796493600,
+        "date": "2026-12-5 10:00",
+        "obsDate": "2026-12-5 10:00",
+        "source_value": 23169.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796492700,
+          1796494500
+        ],
+        "neighbor_values": [
+          23229.0,
+          23335.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796494500,
+        "date": "2026-12-5 10:15",
+        "obsDate": "2026-12-5 10:15",
+        "source_value": 23335.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796493600,
+          1796495400
+        ],
+        "neighbor_values": [
+          23169.0,
+          23457.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796495400,
+        "date": "2026-12-5 10:30",
+        "obsDate": "2026-12-5 10:30",
+        "source_value": 23457.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796494500,
+          1796496300
+        ],
+        "neighbor_values": [
+          23335.0,
+          29005.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796496300,
+        "date": "2026-12-5 10:45",
+        "obsDate": "2026-12-5 10:45",
+        "source_value": 29005.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796495400,
+          1796497200
+        ],
+        "neighbor_values": [
+          23457.0,
+          28658.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796497200,
+        "date": "2026-12-5 11:00",
+        "obsDate": "2026-12-5 11:00",
+        "source_value": 28658.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796496300,
+          1796498100
+        ],
+        "neighbor_values": [
+          29005.0,
+          31441.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796498100,
+        "date": "2026-12-5 11:15",
+        "obsDate": "2026-12-5 11:15",
+        "source_value": 31441.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796497200,
+          1796499000
+        ],
+        "neighbor_values": [
+          28658.0,
+          32147.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796499000,
+        "date": "2026-12-5 11:30",
+        "obsDate": "2026-12-5 11:30",
+        "source_value": 32147.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796498100,
+          1796499900
+        ],
+        "neighbor_values": [
+          31441.0,
+          32544.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796499900,
+        "date": "2026-12-5 11:45",
+        "obsDate": "2026-12-5 11:45",
+        "source_value": 32544.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796499000,
+          1796500800
+        ],
+        "neighbor_values": [
+          32147.0,
+          32870.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796500800,
+        "date": "2026-12-5 12:00",
+        "obsDate": "2026-12-5 12:00",
+        "source_value": 32870.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796499900,
+          1796501700
+        ],
+        "neighbor_values": [
+          32544.0,
+          33102.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796501700,
+        "date": "2026-12-5 12:15",
+        "obsDate": "2026-12-5 12:15",
+        "source_value": 33102.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796500800,
+          1796502600
+        ],
+        "neighbor_values": [
+          32870.0,
+          32650.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796502600,
+        "date": "2026-12-5 12:30",
+        "obsDate": "2026-12-5 12:30",
+        "source_value": 32650.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796501700,
+          1796503500
+        ],
+        "neighbor_values": [
+          33102.0,
+          31038.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796503500,
+        "date": "2026-12-5 12:45",
+        "obsDate": "2026-12-5 12:45",
+        "source_value": 31038.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796502600,
+          1796504400
+        ],
+        "neighbor_values": [
+          32650.0,
+          30469.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796504400,
+        "date": "2026-12-5 13:00",
+        "obsDate": "2026-12-5 13:00",
+        "source_value": 30469.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796503500,
+          1796505300
+        ],
+        "neighbor_values": [
+          31038.0,
+          29971.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796505300,
+        "date": "2026-12-5 13:15",
+        "obsDate": "2026-12-5 13:15",
+        "source_value": 29971.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796504400,
+          1796506200
+        ],
+        "neighbor_values": [
+          30469.0,
+          30196.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796506200,
+        "date": "2026-12-5 13:30",
+        "obsDate": "2026-12-5 13:30",
+        "source_value": 30196.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796505300,
+          1796507100
+        ],
+        "neighbor_values": [
+          29971.0,
+          30211.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796507100,
+        "date": "2026-12-5 13:45",
+        "obsDate": "2026-12-5 13:45",
+        "source_value": 30211.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796506200,
+          1796508000
+        ],
+        "neighbor_values": [
+          30196.0,
+          28849.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796508000,
+        "date": "2026-12-5 14:00",
+        "obsDate": "2026-12-5 14:00",
+        "source_value": 28849.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796507100,
+          1796508900
+        ],
+        "neighbor_values": [
+          30211.0,
+          28251.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796508900,
+        "date": "2026-12-5 14:15",
+        "obsDate": "2026-12-5 14:15",
+        "source_value": 28251.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "suspect_inherited_threshold",
+        "retained": false,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796508000,
+          1796509800
+        ],
+        "neighbor_values": [
+          28849.0,
+          29608.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796509800,
+        "date": "2026-12-5 14:30",
+        "obsDate": "2026-12-5 14:30",
+        "source_value": 29608.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "suspect_inherited_threshold",
+        "retained": false,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796508900,
+          1796510700
+        ],
+        "neighbor_values": [
+          28251.0,
+          27853.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796510700,
+        "date": "2026-12-5 14:45",
+        "obsDate": "2026-12-5 14:45",
+        "source_value": 27853.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796509800,
+          1796511600
+        ],
+        "neighbor_values": [
+          29608.0,
+          27707.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796511600,
+        "date": "2026-12-5 15:00",
+        "obsDate": "2026-12-5 15:00",
+        "source_value": 27707.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796510700,
+          1796512500
+        ],
+        "neighbor_values": [
+          27853.0,
+          26908.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796512500,
+        "date": "2026-12-5 15:15",
+        "obsDate": "2026-12-5 15:15",
+        "source_value": 26908.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796511600,
+          1796513400
+        ],
+        "neighbor_values": [
+          27707.0,
+          26477.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796513400,
+        "date": "2026-12-5 15:30",
+        "obsDate": "2026-12-5 15:30",
+        "source_value": 26477.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796512500,
+          1796514300
+        ],
+        "neighbor_values": [
+          26908.0,
+          26072.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796514300,
+        "date": "2026-12-5 15:45",
+        "obsDate": "2026-12-5 15:45",
+        "source_value": 26072.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796513400,
+          1796515200
+        ],
+        "neighbor_values": [
+          26477.0,
+          25900.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796515200,
+        "date": "2026-12-5 16:00",
+        "obsDate": "2026-12-5 16:00",
+        "source_value": 25900.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796514300,
+          1796516100
+        ],
+        "neighbor_values": [
+          26072.0,
+          25434.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796516100,
+        "date": "2026-12-5 16:15",
+        "obsDate": "2026-12-5 16:15",
+        "source_value": 25434.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796515200,
+          1796517000
+        ],
+        "neighbor_values": [
+          25900.0,
+          25281.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796517000,
+        "date": "2026-12-5 16:30",
+        "obsDate": "2026-12-5 16:30",
+        "source_value": 25281.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796516100,
+          1796517900
+        ],
+        "neighbor_values": [
+          25434.0,
+          24910.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796517900,
+        "date": "2026-12-5 16:45",
+        "obsDate": "2026-12-5 16:45",
+        "source_value": 24910.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796517000,
+          1796518800
+        ],
+        "neighbor_values": [
+          25281.0,
+          23837.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796518800,
+        "date": "2026-12-5 17:00",
+        "obsDate": "2026-12-5 17:00",
+        "source_value": 23837.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796517900,
+          1796519700
+        ],
+        "neighbor_values": [
+          24910.0,
+          23636.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796519700,
+        "date": "2026-12-5 17:15",
+        "obsDate": "2026-12-5 17:15",
+        "source_value": 23636.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796518800,
+          1796520600
+        ],
+        "neighbor_values": [
+          23837.0,
+          23181.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796520600,
+        "date": "2026-12-5 17:30",
+        "obsDate": "2026-12-5 17:30",
+        "source_value": 23181.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796519700,
+          1796521500
+        ],
+        "neighbor_values": [
+          23636.0,
+          22643.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796521500,
+        "date": "2026-12-5 17:45",
+        "obsDate": "2026-12-5 17:45",
+        "source_value": 22643.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796520600,
+          1796522400
+        ],
+        "neighbor_values": [
+          23181.0,
+          21752.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796522400,
+        "date": "2026-12-5 18:00",
+        "obsDate": "2026-12-5 18:00",
+        "source_value": 21752.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "threshold_not_exceeded",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval",
+        "neighbor_times": [
+          1796521500,
+          1796523300
+        ],
+        "neighbor_values": [
+          22643.0,
+          21833.0
+        ],
+        "native_neighbors_exact": true
+      },
+      {
+        "utc": 1796523300,
+        "date": "2026-12-5 18:15",
+        "obsDate": "2026-12-5 18:15",
+        "source_value": 21833.0,
+        "source_flag": " ",
+        "hard_check": "range_pass",
+        "spike_check": "not_evaluated_endpoint",
+        "retained": true,
+        "scientific_status": "preliminary; blank provider flag is not QA approval"
+      },
+      {
+        "utc": 1796524200,
+        "date": "2026-12-5 18:30",
+        "obsDate": "2026-12-5 18:30",
+        "source_value": -9999.0,
+        "source_flag": " ",
+        "hard_check": "missing",
+        "spike_check": "not_evaluated_hard_failure",
+        "retained": false,
+        "scientific_status": "preliminary; blank provider flag is not QA approval"
+      }
+    ],
+    "filled_slots": [
+      {
+        "utc": 1796372100,
+        "reason": "spike_rejected",
+        "method": "linear_bridge",
+        "left_observation": 1796371200,
+        "right_observation": 1796373000,
+        "age_s": 900,
+        "value": 23760.0
+      },
+      {
+        "utc": 1796376600,
+        "reason": "spike_rejected",
+        "method": "linear_bridge",
+        "left_observation": 1796375700,
+        "right_observation": 1796377500,
+        "age_s": 900,
+        "value": 23285.5
+      },
+      {
+        "utc": 1796394600,
+        "reason": "spike_rejected",
+        "method": "linear_bridge",
+        "left_observation": 1796393700,
+        "right_observation": 1796395500,
+        "age_s": 900,
+        "value": 19278.0
+      },
+      {
+        "utc": 1796415300,
+        "reason": "spike_rejected",
+        "method": "linear_bridge",
+        "left_observation": 1796414400,
+        "right_observation": 1796418000,
+        "age_s": 900,
+        "value": 30493.75
+      },
+      {
+        "utc": 1796416200,
+        "reason": "spike_rejected",
+        "method": "linear_bridge",
+        "left_observation": 1796414400,
+        "right_observation": 1796418000,
+        "age_s": 1800,
+        "value": 29509.5
+      },
+      {
+        "utc": 1796417100,
+        "reason": "spike_rejected",
+        "method": "linear_bridge",
+        "left_observation": 1796414400,
+        "right_observation": 1796418000,
+        "age_s": 2700,
+        "value": 28525.25
+      },
+      {
+        "utc": 1796419800,
+        "reason": "spike_rejected",
+        "method": "linear_bridge",
+        "left_observation": 1796418900,
+        "right_observation": 1796420700,
+        "age_s": 900,
+        "value": 27970.5
+      },
+      {
+        "utc": 1796422500,
+        "reason": "spike_rejected",
+        "method": "linear_bridge",
+        "left_observation": 1796421600,
+        "right_observation": 1796423400,
+        "age_s": 900,
+        "value": 27570.5
+      },
+      {
+        "utc": 1796453100,
+        "reason": "spike_rejected",
+        "method": "linear_bridge",
+        "left_observation": 1796452200,
+        "right_observation": 1796454900,
+        "age_s": 900,
+        "value": 19199.666666666668
+      },
+      {
+        "utc": 1796454000,
+        "reason": "spike_rejected",
+        "method": "linear_bridge",
+        "left_observation": 1796452200,
+        "right_observation": 1796454900,
+        "age_s": 1800,
+        "value": 20074.333333333332
+      },
+      {
+        "utc": 1796508900,
+        "reason": "spike_rejected",
+        "method": "linear_bridge",
+        "left_observation": 1796508000,
+        "right_observation": 1796510700,
+        "age_s": 900,
+        "value": 28517.0
+      },
+      {
+        "utc": 1796509800,
+        "reason": "spike_rejected",
+        "method": "linear_bridge",
+        "left_observation": 1796508000,
+        "right_observation": 1796510700,
+        "age_s": 1800,
+        "value": 28185.0
+      },
+      {
+        "utc": 1796524200,
+        "reason": "missing",
+        "method": "carry_forward",
+        "left_observation": 1796523300,
+        "right_observation": null,
+        "age_s": 900,
+        "value": 21833.0
+      }
+    ],
+    "max_fill_age_s": 2700
+  },
+  "forecast_rule": "repeat exact previous UTC24h; missing tail carries previous accepted value <=6h; no post-origin observations",
+  "forecast_sha256": "f5e83a1844e3b5652bc2248a8d5af2c8467e1ef53bd4428a99f44fd089090069"
+}

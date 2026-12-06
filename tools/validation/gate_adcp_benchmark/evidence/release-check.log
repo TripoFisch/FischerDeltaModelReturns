@@ -1,0 +1,301 @@
+{
+  "scope": "Conditional nominal-time single-snapshot diagnostic; not strict averaged-support skill or forecast validation.",
+  "model_time_utc": "2017-02-27T18:00:00+00:00",
+  "observation_member": "2017_February/374906122281801_0_000_17-02-27_092302_ASC.TXT",
+  "model_attributes": {
+    "time": {
+      "long_name": "time",
+      "units": "days since 2013-01-01 00:00:00",
+      "format": "defined reference date",
+      "time_zone": "UTC"
+    },
+    "u": {
+      "long_name": "Eastward Water Velocity",
+      "standard_name": "eastward_sea_water_velocity",
+      "units": "meters s-1",
+      "grid": "fvcom_grid",
+      "type": "data",
+      "coordinates": "time siglay latc lonc",
+      "mesh": "fvcom_mesh",
+      "location": "face"
+    },
+    "v": {
+      "long_name": "Northward Water Velocity",
+      "standard_name": "Northward_sea_water_velocity",
+      "units": "meters s-1",
+      "grid": "fvcom_grid",
+      "type": "data",
+      "coordinates": "time siglay latc lonc",
+      "mesh": "fvcom_mesh",
+      "location": "face"
+    },
+    "siglev": {
+      "long_name": "Sigma Levels",
+      "standard_name": "ocean_sigma/general_coordinate",
+      "positive": "up",
+      "valid_min": "-1.0",
+      "valid_max": "0.0",
+      "formula_terms": "sigma:siglay eta: zeta depth: h"
+    },
+    "h": {
+      "long_name": "Bathymetry",
+      "standard_name": "sea_floor_depth_below_geoid",
+      "units": "m",
+      "positive": "down",
+      "grid": "Bathymetry_Mesh",
+      "coordinates": "lat lon",
+      "type": "data"
+    },
+    "zeta": {
+      "long_name": "Water Surface Elevation",
+      "units": "meters",
+      "positive": "up",
+      "standard_name": "sea_surface_height_above_geoid",
+      "grid": "Bathymetry_Mesh",
+      "coordinates": "time lat lon",
+      "type": "data",
+      "location": "node"
+    }
+  },
+  "counts": {
+    "transect_ensembles": 390,
+    "nominal_time_window_ensembles": 122,
+    "window_exported_bins": 20496,
+    "finite_measured_bins_before_model_support": 9989,
+    "missing_observed_vector_bins": 10507,
+    "unsupported_model_depth_or_layer_bins": 131
+  },
+  "profile_count": 122,
+  "source_native_faces": 12,
+  "min_observation_offset_s": -298.45,
+  "max_observation_offset_s": 295.52,
+  "panels": {
+    "all_finite_measured": {
+      "all_depths": {
+        "pairs": 9858,
+        "ensembles": 122,
+        "raw_native_sfbofs": {
+          "vector_rmse_m_s": 0.6842238640242203,
+          "east_bias_m_s": -0.022599910442313582,
+          "north_bias_m_s": 0.13980498749593795,
+          "speed_bias_m_s": 0.02160380253499866,
+          "ensemble_balanced_vector_rmse_m_s": 0.6405262724290552
+        },
+        "zero": {
+          "vector_rmse_m_s": 1.1966343121071503,
+          "east_bias_m_s": -0.7195180564008927,
+          "north_bias_m_s": -0.5633562588760398,
+          "speed_bias_m_s": -1.0256248112932131,
+          "ensemble_balanced_vector_rmse_m_s": 1.1024468028706416
+        },
+        "raw_rmse_minus_zero_m_s": -0.51241044808293
+      },
+      "depths": {
+        "0-2m": {
+          "pairs": 122,
+          "ensembles": 122,
+          "raw_native_sfbofs": {
+            "vector_rmse_m_s": 0.7473999839359775,
+            "east_bias_m_s": -0.515264184236806,
+            "north_bias_m_s": -0.16270038268199952,
+            "speed_bias_m_s": -0.5097074105018197,
+            "ensemble_balanced_vector_rmse_m_s": 0.7473999839359775
+          },
+          "zero": {
+            "vector_rmse_m_s": 1.6241945797184787,
+            "east_bias_m_s": -1.0701803278688526,
+            "north_bias_m_s": -0.8374918032786886,
+            "speed_bias_m_s": -1.4505906927718775,
+            "ensemble_balanced_vector_rmse_m_s": 1.6241945797184787
+          },
+          "raw_rmse_minus_zero_m_s": -0.8767945957825012
+        },
+        "2-10m": {
+          "pairs": 1952,
+          "ensembles": 122,
+          "raw_native_sfbofs": {
+            "vector_rmse_m_s": 0.671302700361853,
+            "east_bias_m_s": -0.465445757032048,
+            "north_bias_m_s": -0.2051185451236709,
+            "speed_bias_m_s": -0.5049892231569578,
+            "ensemble_balanced_vector_rmse_m_s": 0.6713027003618529
+          },
+          "zero": {
+            "vector_rmse_m_s": 1.5518804106354118,
+            "east_bias_m_s": -0.9857535860655738,
+            "north_bias_m_s": -0.8765645491803279,
+            "speed_bias_m_s": -1.4129424940272304,
+            "ensemble_balanced_vector_rmse_m_s": 1.5518804106354118
+          },
+          "raw_rmse_minus_zero_m_s": -0.8805777102735588
+        },
+        "10-30m": {
+          "pairs": 4483,
+          "ensembles": 122,
+          "raw_native_sfbofs": {
+            "vector_rmse_m_s": 0.5015978985205154,
+            "east_bias_m_s": -0.14272241192488633,
+            "north_bias_m_s": 0.018840840583204416,
+            "speed_bias_m_s": -0.1073445685865765,
+            "ensemble_balanced_vector_rmse_m_s": 0.4871461238096667
+          },
+          "zero": {
+            "vector_rmse_m_s": 1.198317072090827,
+            "east_bias_m_s": -0.7183296899397724,
+            "north_bias_m_s": -0.6262482712469328,
+            "speed_bias_m_s": -1.055780325108099,
+            "ensemble_balanced_vector_rmse_m_s": 1.1578739613375768
+          },
+          "raw_rmse_minus_zero_m_s": -0.6967191735703115
+        },
+        "30-60m": {
+          "pairs": 3301,
+          "ensembles": 81,
+          "raw_native_sfbofs": {
+            "vector_rmse_m_s": 0.8770881964151303,
+            "east_bias_m_s": 0.42061405747421576,
+            "north_bias_m_s": 0.5192289988394609,
+            "speed_bias_m_s": 0.5277549997113732,
+            "ensemble_balanced_vector_rmse_m_s": 0.8993559349627673
+          },
+          "zero": {
+            "vector_rmse_m_s": 0.8969425033337309,
+            "east_bias_m_s": -0.5507373523174796,
+            "north_bias_m_s": -0.2826013329294153,
+            "speed_bias_m_s": -0.7399304390819642,
+            "ensemble_balanced_vector_rmse_m_s": 0.8098330016031571
+          },
+          "raw_rmse_minus_zero_m_s": -0.019854306918600684
+        },
+        "60m+": {
+          "pairs": 0,
+          "ensembles": 0
+        }
+      }
+    },
+    "percent_good_100": {
+      "all_depths": {
+        "pairs": 9653,
+        "ensembles": 122,
+        "raw_native_sfbofs": {
+          "vector_rmse_m_s": 0.6811507403163374,
+          "east_bias_m_s": -0.030294296779591102,
+          "north_bias_m_s": 0.13472192911786418,
+          "speed_bias_m_s": 0.01621928571308481,
+          "ensemble_balanced_vector_rmse_m_s": 0.6373592410032997
+        },
+        "zero": {
+          "vector_rmse_m_s": 1.205108841344287,
+          "east_bias_m_s": -0.7304448358023413,
+          "north_bias_m_s": -0.5714860665078214,
+          "speed_bias_m_s": -1.0352752369417382,
+          "ensemble_balanced_vector_rmse_m_s": 1.1112407775956243
+        },
+        "raw_rmse_minus_zero_m_s": -0.5239581010279496
+      },
+      "depths": {
+        "0-2m": {
+          "pairs": 122,
+          "ensembles": 122,
+          "raw_native_sfbofs": {
+            "vector_rmse_m_s": 0.7473999839359775,
+            "east_bias_m_s": -0.515264184236806,
+            "north_bias_m_s": -0.16270038268199952,
+            "speed_bias_m_s": -0.5097074105018197,
+            "ensemble_balanced_vector_rmse_m_s": 0.7473999839359775
+          },
+          "zero": {
+            "vector_rmse_m_s": 1.6241945797184787,
+            "east_bias_m_s": -1.0701803278688526,
+            "north_bias_m_s": -0.8374918032786886,
+            "speed_bias_m_s": -1.4505906927718775,
+            "ensemble_balanced_vector_rmse_m_s": 1.6241945797184787
+          },
+          "raw_rmse_minus_zero_m_s": -0.8767945957825012
+        },
+        "2-10m": {
+          "pairs": 1948,
+          "ensembles": 122,
+          "raw_native_sfbofs": {
+            "vector_rmse_m_s": 0.6709305795094985,
+            "east_bias_m_s": -0.4651679049685483,
+            "north_bias_m_s": -0.20522430912092612,
+            "speed_bias_m_s": -0.5046085107588494,
+            "ensemble_balanced_vector_rmse_m_s": 0.6709491403588624
+          },
+          "zero": {
+            "vector_rmse_m_s": 1.551248418054779,
+            "east_bias_m_s": -0.9853767967145791,
+            "north_bias_m_s": -0.8766545174537989,
+            "speed_bias_m_s": -1.4123860613306316,
+            "ensemble_balanced_vector_rmse_m_s": 1.5515153436488693
+          },
+          "raw_rmse_minus_zero_m_s": -0.8803178385452805
+        },
+        "10-30m": {
+          "pairs": 4440,
+          "ensembles": 122,
+          "raw_native_sfbofs": {
+            "vector_rmse_m_s": 0.5025434687985525,
+            "east_bias_m_s": -0.14578472412168228,
+            "north_bias_m_s": 0.01919806240776137,
+            "speed_bias_m_s": -0.10798088549943292,
+            "ensemble_balanced_vector_rmse_m_s": 0.4869885705871705
+          },
+          "zero": {
+            "vector_rmse_m_s": 1.2032178960626398,
+            "east_bias_m_s": -0.7267990990990991,
+            "north_bias_m_s": -0.6309554054054054,
+            "speed_bias_m_s": -1.0620666566173997,
+            "ensemble_balanced_vector_rmse_m_s": 1.1588589661127182
+          },
+          "raw_rmse_minus_zero_m_s": -0.7006744272640874
+        },
+        "30-60m": {
+          "pairs": 3143,
+          "ensembles": 80,
+          "raw_native_sfbofs": {
+            "vector_rmse_m_s": 0.876080715191207,
+            "east_bias_m_s": 0.42120987516465114,
+            "north_bias_m_s": 0.5201583791088292,
+            "speed_bias_m_s": 0.5348907348537545,
+            "ensemble_balanced_vector_rmse_m_s": 0.8999370443654532
+          },
+          "zero": {
+            "vector_rmse_m_s": 0.9062909233083022,
+            "east_bias_m_s": -0.5644034362074452,
+            "north_bias_m_s": -0.2880101813553929,
+            "speed_bias_m_s": -0.747577408471875,
+            "ensemble_balanced_vector_rmse_m_s": 0.8223383879235049
+          },
+          "raw_rmse_minus_zero_m_s": -0.030210208117095183
+        },
+        "60m+": {
+          "pairs": 0,
+          "ensembles": 0
+        }
+      }
+    }
+  },
+  "assumptions": [
+    "Native and observation geographic coordinates share conventional GPS geographic basis; USGS realization is undocumented.",
+    "Ensemble start used as nominal time; actual five-ping averaging interval remains unspecified.",
+    "Single instantaneous model snapshot stands for samples within +/-5min; no temporal interpolation or phase fitting."
+  ]
+}
+Independent traversal passed for 59 files
+{
+  "passed": true,
+  "scalar_checks": 32602,
+  "maximum_absolute_difference": 1.4210854715202004e-14,
+  "pairs": 9858,
+  "profiles": 122,
+  "scope": "No producer imports: scalar barycentric reconstruction, node-dependent depth interfaces, layer overlap and all panels/score branches. Full native source-file extraction is not reimplemented by this public check."
+}
+{
+  "passed": true,
+  "scalar_checks": 43848,
+  "pairs": 9858,
+  "profiles": 122,
+  "scope": "Direct original native connectivity, node geometry, water level, sigma interfaces, layer vectors, original navigation, observed components and percent-good; no producer module imports."
+}

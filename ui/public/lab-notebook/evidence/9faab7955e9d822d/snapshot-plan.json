@@ -1,0 +1,15 @@
+{
+  "id": "gate-adcp-nominal-snapshot-20261206t",
+  "declared_before": "Retrieving model current values or computing any model-observation score. Parser/clock/metadata results already exposed.",
+  "purpose": "Bounded conditional historical current diagnostic; strict averaging-support benchmark stays gated.",
+  "observation": "2017_February/374906122281801_0_000_17-02-27_092302_ASC.TXT, first published February transect, all original ensembles whose verified fixed-PST header start is within2017-02-27T17:55:00Z through18:05:00Z inclusive. No other transect or best-time selection.",
+  "source": "Single NCEI native SFBOFS nowcast at2017-02-27T18:00:00Z: nos.sfbofs.fields.n003.20170227.t21z.nc, catalog-discovered monthly archive. Fetch <=60MB once,45s network idle timeout; original retained privately with hash and headers.",
+  "time_operator": "Compare source snapshot with original ensemble start timestamps within +/-5min. Preserve exact time separations. Do NOT invent5-ping averaging bounds or time-interpolate this single snapshot. This is a nominal-time sensitivity diagnostic, not strict same-interval skill.",
+  "horizontal_operator": "Use actual historical native containing triangular face, piecewise-constant native face east/north velocities. Determine barycentric support using native geographic lon/lat. No nearest-water relocation. Navigation horizontal realization absent in USGS release: comparison conditional on both geographic coordinates sharing the conventional GPS geographic basis; no precision positional accuracy claimed.",
+  "vertical_operator": "For each historical node, depth of layer interface below modeled moving surface = -(h+zeta)*siglev; interpolate interface depths at observed location with containing-face barycentric weights. Integrate piecewise-constant native layer velocity over ADCP0.5m cell interval centered on exported depth; require full interval coverage within water column. No surface/bed extrapolation.",
+  "eligibility": "Valid original navigation, finite east/north components, observed center within source measured-middle bounds, native containing face, wet cell and nodes where provided, finite source layers and full observed-depth interval coverage. Primary all such finite bins, secondary percent-good100 explicitly labeled; no speed/error cutoff or model-error filter. Retain every mask count.",
+  "comparators": ["raw native historical SFBOFS", "zero current on identical support"],
+  "metrics": ["bin-weighted vector RMSE m/s", "east/north bias m/s", "speed bias m/s", "ensemble-balanced vector RMSE", "same-support counts by fixed depth groups0-2,2-10,10-30,30-60,60+m", "all model harms versus zero"],
+  "constraints": "No fitting, current corrections, causal forecast claim or production change. All times/observations are exposed retrospective development evidence. A ten-minute segment of one spring-tide transect cannot establish campaign, tide-cycle or forecast skill.",
+  "resources": {"slice":"fdmr-research-hour.slice","cpu":2,"memory_GiB":4,"swap":0,"numeric_threads":1}
+}

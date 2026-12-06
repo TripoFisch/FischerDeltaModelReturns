@@ -1,0 +1,17 @@
+{
+  "schema":1,
+  "classification":"New prospective research forecasts produced from an operational forcing bundle copied before origin; separate from already activated production predictions and from August known-forcing hindcast.",
+  "origin":"2026-12-06T03:00:00Z",
+  "requested_end":"2026-12-20T03:00:00Z",
+  "available_forcing_end":"2026-12-19T08:00:00Z",
+  "unavailable_tail":"19 hours; do not extrapolate or fabricate",
+  "source_run":"20261206T0022Z",
+  "branches":["free","once_initialized","native_cadence"],
+  "native_boundary_forecast":"Use only pre-origin MRZ native15min data captured before origin, ending no later than origin-minus30min; hard range and blank-flag QA plus existing gap-aware500 filter. Repeat preceding24h in exact UTC phase. At missing template slots carry last accepted earlier value for at most6h. Preserve original boundary/state through origin. This changes future boundary time pattern as well as cadence relative to hourly operational forecast, so it is not a pure cadence attribution.",
+  "once_initialized":"Unchanged station coordinates/operator and fixed10km/25h settings. Exclude any given station whose newest accepted pre-origin record is older than1h; enforce event-time cutoff origin-minus30min and fetched_at<=actual capture. No target-station assimilation.",
+  "deadline":"Forecast traces must be complete and hashed before03:00UTC. If completion misses origin, classify targets through completion as retrospective and only later targets prospective; retain actual completion.",
+  "verification":"No target labels captured before origin; all prospective verification pending. Re-score exact timestamps only as they elapse; retain all gaps and unavailable tail.",
+  "frozen_before_outcomes":true,
+  "parent_protocol":"plan.json; unchanged physical and scoring gates",
+  "resource_limits":{"cpu":1,"memory_GiB":8,"swap":0,"threads":1,"slice":"fdmr-research-hour.slice","EnvironmentFile":"/etc/fdmr-research.env"}
+}

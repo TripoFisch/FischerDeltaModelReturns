@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "baseline_commit": "49bf5bc",
+  "frozen_no_later_than_utc": "2026-12-06T02:31:06Z",
+  "prospective": {
+    "origin": "2026-12-06T04:00:00Z",
+    "origin_meaning": "Future cohort gate; actual issued forecasts retain their original nominal issue, recording and activation times. This does not relabel an older issued run as a new 04 UTC model run.",
+    "end": "2026-12-20T04:00:00Z",
+    "selection": "First explicitly preregistered future 04 UTC origin. Capture currently activated ledger predictions and pre-origin observation versions before this origin; archive every available physical branch separately. Never represent an uncomputed branch as present. Only score targets later than prediction capture and successful activation, and no later than verification capture.",
+    "branches": ["issued_default", "issued_ours", "free", "once_initialized", "native_cadence"],
+    "missing_branch_rule": "Retain unavailable branches with reasons; no substitution, retrospective reconstruction, or winner selection."
+  },
+  "retrospective": {
+    "selection": "Earliest complete UTC 08 origin on or after 2026-08-18, before 2026-09-03, with seven days own-water warmup, fourteen days hydraulic coverage and held-gauge observations. Select by file/time coverage only; never by model error. Previously scored September-December events are ineligible. If broad rolling validation exposed this period, label new-window conditional diagnostic rather than independent holdout.",
+    "branches": ["free", "once_initialized", "native_cadence"],
+    "classification": "Known future hydraulic and chemical forcing; revised historical observations; conditional hindcast, never issued forecast skill."
+  },
+  "initialization": {"window_h":25,"length_m":10000,"error_ratio":0.25,"space":"log","base":100,"max_factor":3,"min_share":0.5,"operator":"unchanged production station operator","schedule":"once at origin; no post-origin assimilation"},
+  "native_cadence": "Separate free-state branch using Martinez 15-minute observations where available; same hard range/blank flag gates and existing gap-aware 500 uS/cm neighbor check. No localization, lag, source multiplier or cadence rule selected from outcomes. Prospective extension must use pre-origin data only; historical future observations remain labeled known forcing.",
+  "observations": {"latency_seconds":1800,"persistence_max_age_seconds":3600,"boundary_max_age_seconds":21600,"minimum_25h_samples":50,"qa":"finite, 0<=EC<=60000 uS/cm; accept only blank qualifier, retain every rejected row; no future event-time or availability-time rows for forecast inputs","historical_availability":"If original fetched_at exceeds origin, cannot reconstruct as-issued versions; report this rather than silently backdating.","verification":"exact timestamps only; never fill missing target observations"},
+  "baselines": ["persistence","previous_24h_repeat","preceding_25h_mean"],
+  "support": "All compared physical branches and all three baselines use exactly the same station/time mask. Publish counts, hashes and missingness. No scores on unelapsed targets; no zero-filling empty panels.",
+  "panels": ["all","western","interior","days1-3","days4-7","days8-14","every_station","every_day","storm_separate_or_pending"],
+  "western_sites": ["PCT","CSE","EMM"],
+  "held_sites": ["OBI","MDM","PPT","PCT","CSE","EMM","ANH","JER"],
+  "metrics": ["mae","rmse","bias","daily_mean_absolute_error"],
+  "decision": "Report every station/day/lead harm versus each baseline and free control. No tuning or production change from these outcomes. No claim of fourteen-day forecast skill before fourteen days elapse.",
+  "resources": {"slice":"fdmr-research-hour.slice","environment_file":"/etc/fdmr-research.env","cpu":3,"memory_GiB":10,"swap":0,"numerical_threads":1,"max_concurrent_jobs":3},
+  "public_file_max_bytes":8000000
+}

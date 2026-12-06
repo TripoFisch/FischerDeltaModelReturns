@@ -6,6 +6,13 @@ This is the coordinator for three focused issues, not a new solver or a claim
 that their acceptance tests have passed. No runtime law, threshold or default is
 changed by this document.
 
+Implementation update, 6 December 2026 UTC: the first
+[shared passive checks and SWOT provenance repair](passive-elevation-checks.md)
+now have an executable three-region experiment. This addresses part of #254;
+historical datum ties, full pass-time model operators, geometry/storage and
+balanced state adjustment remain open. The capability table below records the
+original audit baseline rather than claiming those later changes already existed.
+
 The next useful work is to make **water level, geometry, storage and transport
 agree with one another and with independent observations**. Better elevations
 can expose a wrong bank, missing pool or incorrect pressure gradient; they cannot
