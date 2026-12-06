@@ -1,0 +1,2782 @@
+{
+  "schema": 1,
+  "classification": "retrospective independent analysis of frozen synthetic verification results; no observed skill",
+  "protocol_sha256": "db36904efa8b3c427d9da255031d78463756b67620a24868d8b20923de955120",
+  "analysis_sha256": "355075545d35621f38ab9e1b87221f0a5512f53a0874e4080d2f09eab9a9c591",
+  "audit_sha256": "b4f7840437eb9696f067f37e36e5126aaa44e1d4b5686ffaf39fd5cde50a3147",
+  "evidence_audit_status": "pass",
+  "audit_scalar_checks": 1499296,
+  "case_count": 31,
+  "completed_cases": 30,
+  "accepted_steps": 37766,
+  "failed_cases": [
+    {
+      "case": "density_exchange-l2-dt60",
+      "elapsed_s": 4380.0,
+      "duration_s": 44712,
+      "records": [
+        {
+          "state_before_sha256": "2f2696408cfa8c3323b3c237b0766633f26e4e341a722e3b09542f70617a8fd6",
+          "state_after_sha256": "2f2696408cfa8c3323b3c237b0766633f26e4e341a722e3b09542f70617a8fd6",
+          "error": "ValueError: finite columns require wet layers and nonnegative inventories",
+          "start_s": 4380.0,
+          "dt_s": 60
+        }
+      ]
+    }
+  ],
+  "maximum_step_inventory_residuals": {
+    "native_total_volume_m3": {
+      "case": "tide_top-l1-dt120",
+      "comparisons": 747,
+      "max_abs_residual": 2.9802322387695312e-08,
+      "allowed_at_max": 0.0079254753090538,
+      "max_excess": 0.0,
+      "index_at_max": [
+        293
+      ]
+    },
+    "gate_volume_m3": {
+      "case": "tide_top-l2-dt30",
+      "comparisons": 2981,
+      "max_abs_residual": 3.81478457711637e-08,
+      "allowed_at_max": 0.008050848999453493,
+      "max_excess": 0.0,
+      "index_at_max": [
+        2065
+      ]
+    },
+    "basin_layer_volume_m3": {
+      "case": "tide_top-l1-dt30",
+      "comparisons": 5962,
+      "max_abs_residual": 2.384185791015625e-07,
+      "allowed_at_max": 0.31738870671636604,
+      "max_excess": 0.0,
+      "index_at_max": [
+        1248,
+        1,
+        0
+      ]
+    },
+    "global_volume_m3": {
+      "case": "tide_top-l4-dt30",
+      "comparisons": 2981,
+      "max_abs_residual": 1.5246332623064518e-06,
+      "allowed_at_max": 0.41061490557997526,
+      "max_excess": 0.0,
+      "index_at_max": [
+        168
+      ]
+    },
+    "native_total_salt_psum3": {
+      "case": "tide_top-l8-dt60",
+      "comparisons": 1492,
+      "max_abs_residual": 2.384185791015625e-06,
+      "allowed_at_max": 0.24161680071511976,
+      "max_excess": 0.0,
+      "index_at_max": [
+        90
+      ]
+    },
+    "gate_salt_psum3": {
+      "case": "tide_top-l1-dt120",
+      "comparisons": 746,
+      "max_abs_residual": 1.3094395399093628e-06,
+      "allowed_at_max": 0.23870523974962474,
+      "max_excess": 0.0,
+      "index_at_max": [
+        710
+      ]
+    },
+    "basin_layer_salt_psum3": {
+      "case": "tide_top-l1-dt30",
+      "comparisons": 5962,
+      "max_abs_residual": 7.628928869962692e-06,
+      "allowed_at_max": 9.551930292542197,
+      "max_excess": 0.0,
+      "index_at_max": [
+        2856,
+        1,
+        0
+      ]
+    },
+    "global_salt_psum3": {
+      "case": "tide_top-l4-dt30",
+      "comparisons": 2981,
+      "max_abs_residual": 4.622386768460274e-05,
+      "allowed_at_max": 12.124643120412273,
+      "max_excess": 0.0,
+      "index_at_max": [
+        2542
+      ]
+    },
+    "native_total_dye_kg": {
+      "case": "still_homogeneous-l1-dt60",
+      "comparisons": 61,
+      "max_abs_residual": 0.0,
+      "allowed_at_max": 1.1599999999999999e-07,
+      "max_excess": 0.0,
+      "index_at_max": [
+        0
+      ]
+    },
+    "gate_dye_kg": {
+      "case": "tide_constant-l4-dt60",
+      "comparisons": 1491,
+      "max_abs_residual": 6.550315845288424e-14,
+      "allowed_at_max": 1.1606219166306586e-07,
+      "max_excess": 0.0,
+      "index_at_max": [
+        1073
+      ]
+    },
+    "basin_layer_dye_kg": {
+      "case": "tide_constant-l4-dt60",
+      "comparisons": 11928,
+      "max_abs_residual": 1.1368683772161603e-13,
+      "allowed_at_max": 2.643054139586993e-07,
+      "max_excess": 0.0,
+      "index_at_max": [
+        1046,
+        1,
+        0
+      ]
+    },
+    "global_dye_kg": {
+      "case": "tide_constant-l4-dt60",
+      "comparisons": 1491,
+      "max_abs_residual": 3.524347480521328e-12,
+      "allowed_at_max": 9.216877715438881e-07,
+      "max_excess": 0.0,
+      "index_at_max": [
+        838
+      ]
+    },
+    "constant_dye_gate": {
+      "case": "tide_constant-l4-dt60",
+      "comparisons": 47744,
+      "max_abs_residual": 5.417888360170764e-14,
+      "allowed_at_max": 1.0049856509867769e-07,
+      "max_excess": 0.0,
+      "index_at_max": [
+        715,
+        0,
+        2
+      ]
+    },
+    "constant_dye_basin": {
+      "case": "tide_constant-l4-dt60",
+      "comparisons": 11936,
+      "max_abs_residual": 7.275957614183426e-12,
+      "allowed_at_max": 2.5999866239383524e-07,
+      "max_excess": 0.0,
+      "index_at_max": [
+        1489,
+        1,
+        2
+      ]
+    },
+    "constant_dye_port_in": {
+      "case": "tide_constant-l4-dt60",
+      "comparisons": 11928,
+      "max_abs_residual": 3.0531133177191805e-16,
+      "allowed_at_max": 1.0000599339912324e-07,
+      "max_excess": 0.0,
+      "index_at_max": [
+        1087,
+        0,
+        1
+      ]
+    },
+    "constant_dye_port_out": {
+      "case": "tide_constant-l4-dt60",
+      "comparisons": 11928,
+      "max_abs_residual": 6.106226635438361e-16,
+      "allowed_at_max": 1.000062524714247e-07,
+      "max_excess": 0.0,
+      "index_at_max": [
+        754,
+        0,
+        2
+      ]
+    },
+    "constant_dye_external": {
+      "case": "tide_constant-l4-dt60",
+      "comparisons": 11928,
+      "max_abs_residual": 1.1102230246251565e-15,
+      "allowed_at_max": 1.0006517578999391e-07,
+      "max_excess": 0.0,
+      "index_at_max": [
+        403,
+        1,
+        0
+      ]
+    }
+  },
+  "case_metrics": {
+    "still_homogeneous-l1-dt60": {
+      "status": "completed",
+      "elapsed_s": 3600.0,
+      "duration_s": 3600,
+      "accepted_steps": 60,
+      "final_dye_kg": {
+        "bay": 1600.0,
+        "gate": 160.0,
+        "coast": 6400.0
+      },
+      "initial_total_dye_kg": 8160.0,
+      "final_total_dye_kg": 8160.0,
+      "net_external_water_m3": 0.0,
+      "net_external_salt_psum3": 0.0,
+      "net_external_dye_kg": 0.0,
+      "gross_gate_to_coast_dye_kg": 0.0,
+      "gross_coast_to_gate_dye_kg": 0.0,
+      "gross_port_water_in_m3": [
+        0.0,
+        0.0
+      ],
+      "gross_port_water_out_m3": [
+        0.0,
+        0.0
+      ],
+      "counterflow": {
+        "sample_count": 61,
+        "any_same_face_samples": 0,
+        "bay_face_samples": 0,
+        "coast_face_samples": 0,
+        "maximum_same_face_cancellation_fraction": 0.0
+      },
+      "maximum_abs_velocity_ms": 0.0,
+      "constant_dye_max_concentration_error_kgm3": 0.0,
+      "global_cumulative_budget": {
+        "volume_m3": {
+          "max_cumulative_residual": 0.0,
+          "terminal_residual": 0.0
+        },
+        "salt_psum3": {
+          "max_cumulative_residual": 0.0,
+          "terminal_residual": 0.0
+        },
+        "dye_kg": {
+          "max_cumulative_residual": 0.0,
+          "terminal_residual": 0.0
+        }
+      }
+    },
+    "still_homogeneous-l2-dt60": {
+      "status": "completed",
+      "elapsed_s": 3600.0,
+      "duration_s": 3600,
+      "accepted_steps": 60,
+      "final_dye_kg": {
+        "bay": 1600.0,
+        "gate": 160.0,
+        "coast": 6400.0
+      },
+      "initial_total_dye_kg": 8160.0,
+      "final_total_dye_kg": 8160.0,
+      "net_external_water_m3": 0.0,
+      "net_external_salt_psum3": 0.0,
+      "net_external_dye_kg": 0.0,
+      "gross_gate_to_coast_dye_kg": 0.0,
+      "gross_coast_to_gate_dye_kg": 0.0,
+      "gross_port_water_in_m3": [
+        0.0,
+        0.0
+      ],
+      "gross_port_water_out_m3": [
+        0.0,
+        0.0
+      ],
+      "counterflow": {
+        "sample_count": 61,
+        "any_same_face_samples": 0,
+        "bay_face_samples": 0,
+        "coast_face_samples": 0,
+        "maximum_same_face_cancellation_fraction": 0.0
+      },
+      "maximum_abs_velocity_ms": 0.0,
+      "constant_dye_max_concentration_error_kgm3": 0.0,
+      "global_cumulative_budget": {
+        "volume_m3": {
+          "max_cumulative_residual": 0.0,
+          "terminal_residual": 0.0
+        },
+        "salt_psum3": {
+          "max_cumulative_residual": 0.0,
+          "terminal_residual": 0.0
+        },
+        "dye_kg": {
+          "max_cumulative_residual": 0.0,
+          "terminal_residual": 0.0
+        }
+      }
+    },
+    "still_homogeneous-l4-dt60": {
+      "status": "completed",
+      "elapsed_s": 3600.0,
+      "duration_s": 3600,
+      "accepted_steps": 60,
+      "final_dye_kg": {
+        "bay": 1600.0,
+        "gate": 160.0,
+        "coast": 6400.0
+      },
+      "initial_total_dye_kg": 8160.0,
+      "final_total_dye_kg": 8160.0,
+      "net_external_water_m3": 0.0,
+      "net_external_salt_psum3": 0.0,
+      "net_external_dye_kg": 0.0,
+      "gross_gate_to_coast_dye_kg": 0.0,
+      "gross_coast_to_gate_dye_kg": 0.0,
+      "gross_port_water_in_m3": [
+        0.0,
+        0.0
+      ],
+      "gross_port_water_out_m3": [
+        0.0,
+        0.0
+      ],
+      "counterflow": {
+        "sample_count": 61,
+        "any_same_face_samples": 0,
+        "bay_face_samples": 0,
+        "coast_face_samples": 0,
+        "maximum_same_face_cancellation_fraction": 0.0
+      },
+      "maximum_abs_velocity_ms": 0.0,
+      "constant_dye_max_concentration_error_kgm3": 0.0,
+      "global_cumulative_budget": {
+        "volume_m3": {
+          "max_cumulative_residual": 0.0,
+          "terminal_residual": 0.0
+        },
+        "salt_psum3": {
+          "max_cumulative_residual": 0.0,
+          "terminal_residual": 0.0
+        },
+        "dye_kg": {
+          "max_cumulative_residual": 0.0,
+          "terminal_residual": 0.0
+        }
+      }
+    },
+    "still_homogeneous-l8-dt60": {
+      "status": "completed",
+      "elapsed_s": 3600.0,
+      "duration_s": 3600,
+      "accepted_steps": 60,
+      "final_dye_kg": {
+        "bay": 1600.0,
+        "gate": 160.0,
+        "coast": 6400.0
+      },
+      "initial_total_dye_kg": 8160.0,
+      "final_total_dye_kg": 8160.0,
+      "net_external_water_m3": 0.0,
+      "net_external_salt_psum3": 0.0,
+      "net_external_dye_kg": 0.0,
+      "gross_gate_to_coast_dye_kg": 0.0,
+      "gross_coast_to_gate_dye_kg": 0.0,
+      "gross_port_water_in_m3": [
+        0.0,
+        0.0
+      ],
+      "gross_port_water_out_m3": [
+        0.0,
+        0.0
+      ],
+      "counterflow": {
+        "sample_count": 61,
+        "any_same_face_samples": 0,
+        "bay_face_samples": 0,
+        "coast_face_samples": 0,
+        "maximum_same_face_cancellation_fraction": 0.0
+      },
+      "maximum_abs_velocity_ms": 0.0,
+      "constant_dye_max_concentration_error_kgm3": 0.0,
+      "global_cumulative_budget": {
+        "volume_m3": {
+          "max_cumulative_residual": 0.0,
+          "terminal_residual": 0.0
+        },
+        "salt_psum3": {
+          "max_cumulative_residual": 0.0,
+          "terminal_residual": 0.0
+        },
+        "dye_kg": {
+          "max_cumulative_residual": 0.0,
+          "terminal_residual": 0.0
+        }
+      }
+    },
+    "still_stratified-l2-dt60": {
+      "status": "completed",
+      "elapsed_s": 3600.0,
+      "duration_s": 3600,
+      "accepted_steps": 60,
+      "final_dye_kg": {
+        "bay": 1600.0,
+        "gate": 160.0,
+        "coast": 6400.0
+      },
+      "initial_total_dye_kg": 8160.0,
+      "final_total_dye_kg": 8160.0,
+      "net_external_water_m3": 0.0,
+      "net_external_salt_psum3": 0.0,
+      "net_external_dye_kg": 0.0,
+      "gross_gate_to_coast_dye_kg": 0.0,
+      "gross_coast_to_gate_dye_kg": 0.0,
+      "gross_port_water_in_m3": [
+        0.0,
+        0.0
+      ],
+      "gross_port_water_out_m3": [
+        0.0,
+        0.0
+      ],
+      "counterflow": {
+        "sample_count": 61,
+        "any_same_face_samples": 0,
+        "bay_face_samples": 0,
+        "coast_face_samples": 0,
+        "maximum_same_face_cancellation_fraction": 0.0
+      },
+      "maximum_abs_velocity_ms": 0.0,
+      "constant_dye_max_concentration_error_kgm3": 0.0,
+      "global_cumulative_budget": {
+        "volume_m3": {
+          "max_cumulative_residual": 0.0,
+          "terminal_residual": 0.0
+        },
+        "salt_psum3": {
+          "max_cumulative_residual": 0.0,
+          "terminal_residual": 0.0
+        },
+        "dye_kg": {
+          "max_cumulative_residual": 0.0,
+          "terminal_residual": 0.0
+        }
+      }
+    },
+    "still_stratified-l4-dt60": {
+      "status": "completed",
+      "elapsed_s": 3600.0,
+      "duration_s": 3600,
+      "accepted_steps": 60,
+      "final_dye_kg": {
+        "bay": 1600.0,
+        "gate": 160.0,
+        "coast": 6400.0
+      },
+      "initial_total_dye_kg": 8160.0,
+      "final_total_dye_kg": 8160.0,
+      "net_external_water_m3": 0.0,
+      "net_external_salt_psum3": 0.0,
+      "net_external_dye_kg": 0.0,
+      "gross_gate_to_coast_dye_kg": 0.0,
+      "gross_coast_to_gate_dye_kg": 0.0,
+      "gross_port_water_in_m3": [
+        0.0,
+        0.0
+      ],
+      "gross_port_water_out_m3": [
+        0.0,
+        0.0
+      ],
+      "counterflow": {
+        "sample_count": 61,
+        "any_same_face_samples": 0,
+        "bay_face_samples": 0,
+        "coast_face_samples": 0,
+        "maximum_same_face_cancellation_fraction": 0.0
+      },
+      "maximum_abs_velocity_ms": 0.0,
+      "constant_dye_max_concentration_error_kgm3": 0.0,
+      "global_cumulative_budget": {
+        "volume_m3": {
+          "max_cumulative_residual": 0.0,
+          "terminal_residual": 0.0
+        },
+        "salt_psum3": {
+          "max_cumulative_residual": 0.0,
+          "terminal_residual": 0.0
+        },
+        "dye_kg": {
+          "max_cumulative_residual": 0.0,
+          "terminal_residual": 0.0
+        }
+      }
+    },
+    "still_stratified-l8-dt60": {
+      "status": "completed",
+      "elapsed_s": 3600.0,
+      "duration_s": 3600,
+      "accepted_steps": 60,
+      "final_dye_kg": {
+        "bay": 1600.0,
+        "gate": 160.0,
+        "coast": 6400.0
+      },
+      "initial_total_dye_kg": 8160.0,
+      "final_total_dye_kg": 8160.0,
+      "net_external_water_m3": 0.0,
+      "net_external_salt_psum3": 0.0,
+      "net_external_dye_kg": 0.0,
+      "gross_gate_to_coast_dye_kg": 0.0,
+      "gross_coast_to_gate_dye_kg": 0.0,
+      "gross_port_water_in_m3": [
+        0.0,
+        0.0
+      ],
+      "gross_port_water_out_m3": [
+        0.0,
+        0.0
+      ],
+      "counterflow": {
+        "sample_count": 61,
+        "any_same_face_samples": 0,
+        "bay_face_samples": 0,
+        "coast_face_samples": 0,
+        "maximum_same_face_cancellation_fraction": 0.0
+      },
+      "maximum_abs_velocity_ms": 0.0,
+      "constant_dye_max_concentration_error_kgm3": 0.0,
+      "global_cumulative_budget": {
+        "volume_m3": {
+          "max_cumulative_residual": 0.0,
+          "terminal_residual": 0.0
+        },
+        "salt_psum3": {
+          "max_cumulative_residual": 0.0,
+          "terminal_residual": 0.0
+        },
+        "dye_kg": {
+          "max_cumulative_residual": 0.0,
+          "terminal_residual": 0.0
+        }
+      }
+    },
+    "tide_top-l1-dt120": {
+      "status": "completed",
+      "elapsed_s": 89424.0,
+      "duration_s": 89424,
+      "accepted_steps": 746,
+      "final_dye_kg": {
+        "bay": 12.175390546979699,
+        "gate": 72.70816785796708,
+        "coast": 14.866381948567089
+      },
+      "initial_total_dye_kg": 100.0,
+      "final_total_dye_kg": 99.74994035351386,
+      "net_external_water_m3": -1.3780663721263409e-07,
+      "net_external_salt_psum3": -2.7958303689956665e-06,
+      "net_external_dye_kg": -0.25005964648575935,
+      "gross_gate_to_coast_dye_kg": 15.200804811503767,
+      "gross_coast_to_gate_dye_kg": 0.0843632164509214,
+      "gross_port_water_in_m3": [
+        38872172.9193705,
+        42157371.75092078
+      ],
+      "gross_port_water_out_m3": [
+        39222568.10417065,
+        41796072.75542865
+      ],
+      "counterflow": {
+        "sample_count": 747,
+        "any_same_face_samples": 0,
+        "bay_face_samples": 0,
+        "coast_face_samples": 0,
+        "maximum_same_face_cancellation_fraction": 0.0
+      },
+      "maximum_abs_velocity_ms": 0.11883156791060143,
+      "constant_dye_max_concentration_error_kgm3": null,
+      "global_cumulative_budget": {
+        "volume_m3": {
+          "max_cumulative_residual": 3.337860107421875e-06,
+          "terminal_residual": 0.0
+        },
+        "salt_psum3": {
+          "max_cumulative_residual": 0.0001678466796875,
+          "terminal_residual": 1.52587890625e-05
+        },
+        "dye_kg": {
+          "max_cumulative_residual": 5.258016244624741e-13,
+          "terminal_residual": -3.836930773104541e-13
+        }
+      }
+    },
+    "tide_top-l1-dt60": {
+      "status": "completed",
+      "elapsed_s": 89424.0,
+      "duration_s": 89424,
+      "accepted_steps": 1491,
+      "final_dye_kg": {
+        "bay": 12.209829690986192,
+        "gate": 72.67484688014123,
+        "coast": 14.864727154101612
+      },
+      "initial_total_dye_kg": 100.0,
+      "final_total_dye_kg": 99.74940372522904,
+      "net_external_water_m3": -7.54662323743105e-08,
+      "net_external_salt_psum3": -1.4331191778182983e-05,
+      "net_external_dye_kg": -0.25059627477098945,
+      "gross_gate_to_coast_dye_kg": 15.200048664494918,
+      "gross_coast_to_gate_dye_kg": 0.08472523562231464,
+      "gross_port_water_in_m3": [
+        38868240.88900345,
+        42234062.33617634
+      ],
+      "gross_port_water_out_m3": [
+        39291148.601832025,
+        41793246.75613219
+      ],
+      "counterflow": {
+        "sample_count": 1492,
+        "any_same_face_samples": 0,
+        "bay_face_samples": 0,
+        "coast_face_samples": 0,
+        "maximum_same_face_cancellation_fraction": 0.0
+      },
+      "maximum_abs_velocity_ms": 0.11884300904339855,
+      "constant_dye_max_concentration_error_kgm3": null,
+      "global_cumulative_budget": {
+        "volume_m3": {
+          "max_cumulative_residual": 6.198883056640625e-06,
+          "terminal_residual": -1.9073486328125e-06
+        },
+        "salt_psum3": {
+          "max_cumulative_residual": 0.0002899169921875,
+          "terminal_residual": 0.000213623046875
+        },
+        "dye_kg": {
+          "max_cumulative_residual": 1.5631940186722204e-13,
+          "terminal_residual": 1.4210854715202004e-14
+        }
+      }
+    },
+    "tide_top-l1-dt30": {
+      "status": "completed",
+      "elapsed_s": 89424.0,
+      "duration_s": 89424,
+      "accepted_steps": 2981,
+      "final_dye_kg": {
+        "bay": 12.21751917276249,
+        "gate": 72.66827587358416,
+        "coast": 14.863329753035739
+      },
+      "initial_total_dye_kg": 100.0,
+      "final_total_dye_kg": 99.7491247993824,
+      "net_external_water_m3": -8.352799341082573e-09,
+      "net_external_salt_psum3": -3.7758611142635345e-05,
+      "net_external_dye_kg": -0.250875200617889,
+      "gross_gate_to_coast_dye_kg": 15.198991190769704,
+      "gross_coast_to_gate_dye_kg": 0.08478623711606983,
+      "gross_port_water_in_m3": [
+        38866131.54381713,
+        42246276.09092581
+      ],
+      "gross_port_water_out_m3": [
+        39305421.06157606,
+        41789656.86377507
+      ],
+      "counterflow": {
+        "sample_count": 2982,
+        "any_same_face_samples": 0,
+        "bay_face_samples": 0,
+        "coast_face_samples": 0,
+        "maximum_same_face_cancellation_fraction": 0.0
+      },
+      "maximum_abs_velocity_ms": 0.11883750349308755,
+      "constant_dye_max_concentration_error_kgm3": null,
+      "global_cumulative_budget": {
+        "volume_m3": {
+          "max_cumulative_residual": 1.9073486328125e-05,
+          "terminal_residual": -1.5735626220703125e-05
+        },
+        "salt_psum3": {
+          "max_cumulative_residual": 0.0007476806640625,
+          "terminal_residual": 0.0005950927734375
+        },
+        "dye_kg": {
+          "max_cumulative_residual": 2.8421709430404007e-13,
+          "terminal_residual": 2.8421709430404007e-13
+        }
+      }
+    },
+    "tide_top-l2-dt120": {
+      "status": "completed",
+      "elapsed_s": 89424.0,
+      "duration_s": 89424,
+      "accepted_steps": 746,
+      "final_dye_kg": {
+        "bay": 12.231346970985127,
+        "gate": 72.9517306350325,
+        "coast": 14.339622052306945
+      },
+      "initial_total_dye_kg": 100.0,
+      "final_total_dye_kg": 99.52269965832458,
+      "net_external_water_m3": -1.3780663721263409e-07,
+      "net_external_salt_psum3": -1.1855736374855042e-05,
+      "net_external_dye_kg": -0.47730034167533975,
+      "gross_gate_to_coast_dye_kg": 14.896873585526205,
+      "gross_coast_to_gate_dye_kg": 0.07995119154392549,
+      "gross_port_water_in_m3": [
+        38636080.277172215,
+        41919873.65291893
+      ],
+      "gross_port_water_out_m3": [
+        38973515.404140376,
+        41571940.90549419
+      ],
+      "counterflow": {
+        "sample_count": 747,
+        "any_same_face_samples": 27,
+        "bay_face_samples": 19,
+        "coast_face_samples": 13,
+        "maximum_same_face_cancellation_fraction": 0.9986914467246337
+      },
+      "maximum_abs_velocity_ms": 0.1193351487208838,
+      "constant_dye_max_concentration_error_kgm3": null,
+      "global_cumulative_budget": {
+        "volume_m3": {
+          "max_cumulative_residual": 4.76837158203125e-06,
+          "terminal_residual": -4.291534423828125e-06
+        },
+        "salt_psum3": {
+          "max_cumulative_residual": 0.0001983642578125,
+          "terminal_residual": 0.0001678466796875
+        },
+        "dye_kg": {
+          "max_cumulative_residual": 2.1316282072803006e-13,
+          "terminal_residual": -8.526512829121202e-14
+        }
+      }
+    },
+    "tide_top-l2-dt60": {
+      "status": "completed",
+      "elapsed_s": 89424.0,
+      "duration_s": 89424,
+      "accepted_steps": 1491,
+      "final_dye_kg": {
+        "bay": 12.264121133618511,
+        "gate": 72.9217219957179,
+        "coast": 14.335862128746122
+      },
+      "initial_total_dye_kg": 100.0,
+      "final_total_dye_kg": 99.52170525808253,
+      "net_external_water_m3": -7.54662323743105e-08,
+      "net_external_salt_psum3": 3.7886202335357666e-06,
+      "net_external_dye_kg": -0.47829474191757304,
+      "gross_gate_to_coast_dye_kg": 14.894431620923797,
+      "gross_coast_to_gate_dye_kg": 0.08027475026008131,
+      "gross_port_water_in_m3": [
+        38632936.87147832,
+        41992409.29038223
+      ],
+      "gross_port_water_out_m3": [
+        39040416.139966376,
+        41567675.227017246
+      ],
+      "counterflow": {
+        "sample_count": 1492,
+        "any_same_face_samples": 55,
+        "bay_face_samples": 32,
+        "coast_face_samples": 31,
+        "maximum_same_face_cancellation_fraction": 0.9951952173662434
+      },
+      "maximum_abs_velocity_ms": 0.11934781846560122,
+      "constant_dye_max_concentration_error_kgm3": null,
+      "global_cumulative_budget": {
+        "volume_m3": {
+          "max_cumulative_residual": 6.67572021484375e-06,
+          "terminal_residual": 6.67572021484375e-06
+        },
+        "salt_psum3": {
+          "max_cumulative_residual": 0.0001220703125,
+          "terminal_residual": -3.0517578125e-05
+        },
+        "dye_kg": {
+          "max_cumulative_residual": 2.5579538487363607e-13,
+          "terminal_residual": 1.1368683772161603e-13
+        }
+      }
+    },
+    "tide_top-l2-dt30": {
+      "status": "completed",
+      "elapsed_s": 89424.0,
+      "duration_s": 89424,
+      "accepted_steps": 2981,
+      "final_dye_kg": {
+        "bay": 12.27148519950528,
+        "gate": 72.91567796358225,
+        "coast": 14.334019607319263
+      },
+      "initial_total_dye_kg": 100.0,
+      "final_total_dye_kg": 99.5211827704068,
+      "net_external_water_m3": -8.352799341082573e-09,
+      "net_external_salt_psum3": -2.4407170712947845e-05,
+      "net_external_dye_kg": -0.4788172295932904,
+      "gross_gate_to_coast_dye_kg": 14.893166341679356,
+      "gross_coast_to_gate_dye_kg": 0.08032950476681143,
+      "gross_port_water_in_m3": [
+        38631316.07918995,
+        42004062.80744366
+      ],
+      "gross_port_water_out_m3": [
+        39054622.9042898,
+        41564056.767329805
+      ],
+      "counterflow": {
+        "sample_count": 2982,
+        "any_same_face_samples": 106,
+        "bay_face_samples": 59,
+        "coast_face_samples": 58,
+        "maximum_same_face_cancellation_fraction": 0.9999408323966563
+      },
+      "maximum_abs_velocity_ms": 0.11934278499589686,
+      "constant_dye_max_concentration_error_kgm3": null,
+      "global_cumulative_budget": {
+        "volume_m3": {
+          "max_cumulative_residual": 2.384185791015625e-06,
+          "terminal_residual": 4.76837158203125e-07
+        },
+        "salt_psum3": {
+          "max_cumulative_residual": 0.0002899169921875,
+          "terminal_residual": 0.000274658203125
+        },
+        "dye_kg": {
+          "max_cumulative_residual": 3.979039320256561e-13,
+          "terminal_residual": 8.526512829121202e-14
+        }
+      }
+    },
+    "tide_top-l4-dt120": {
+      "status": "completed",
+      "elapsed_s": 89424.0,
+      "duration_s": 89424,
+      "accepted_steps": 746,
+      "final_dye_kg": {
+        "bay": 12.046506826912596,
+        "gate": 73.1892685439114,
+        "coast": 13.82879099955012
+      },
+      "initial_total_dye_kg": 100.0,
+      "final_total_dye_kg": 99.06456637037411,
+      "net_external_water_m3": -1.3780663721263409e-07,
+      "net_external_salt_psum3": -8.756294846534729e-06,
+      "net_external_dye_kg": -0.9354336296259826,
+      "gross_gate_to_coast_dye_kg": 14.841777424900247,
+      "gross_coast_to_gate_dye_kg": 0.07755279572415023,
+      "gross_port_water_in_m3": [
+        38379226.84235668,
+        41666124.470995195
+      ],
+      "gross_port_water_out_m3": [
+        38699872.29366922,
+        41335509.33118975
+      ],
+      "counterflow": {
+        "sample_count": 747,
+        "any_same_face_samples": 51,
+        "bay_face_samples": 35,
+        "coast_face_samples": 40,
+        "maximum_same_face_cancellation_fraction": 0.9971928735187895
+      },
+      "maximum_abs_velocity_ms": 0.11937612752938859,
+      "constant_dye_max_concentration_error_kgm3": null,
+      "global_cumulative_budget": {
+        "volume_m3": {
+          "max_cumulative_residual": 2.384185791015625e-06,
+          "terminal_residual": -9.5367431640625e-07
+        },
+        "salt_psum3": {
+          "max_cumulative_residual": 4.57763671875e-05,
+          "terminal_residual": 3.0517578125e-05
+        },
+        "dye_kg": {
+          "max_cumulative_residual": 2.7000623958883807e-13,
+          "terminal_residual": 8.526512829121202e-14
+        }
+      }
+    },
+    "tide_top-l4-dt60": {
+      "status": "completed",
+      "elapsed_s": 89424.0,
+      "duration_s": 89424,
+      "accepted_steps": 1491,
+      "final_dye_kg": {
+        "bay": 12.077741462378636,
+        "gate": 73.16198880651473,
+        "coast": 13.822952134570919
+      },
+      "initial_total_dye_kg": 100.0,
+      "final_total_dye_kg": 99.0626824034643,
+      "net_external_water_m3": -7.54662323743105e-08,
+      "net_external_salt_psum3": -1.218169927597046e-06,
+      "net_external_dye_kg": -0.9373175965361721,
+      "gross_gate_to_coast_dye_kg": 14.83810323346893,
+      "gross_coast_to_gate_dye_kg": 0.07783350236182938,
+      "gross_port_water_in_m3": [
+        38375538.51877795,
+        41733254.651191086
+      ],
+      "gross_port_water_out_m3": [
+        38763250.51829897,
+        41329123.1230166
+      ],
+      "counterflow": {
+        "sample_count": 1492,
+        "any_same_face_samples": 96,
+        "bay_face_samples": 67,
+        "coast_face_samples": 71,
+        "maximum_same_face_cancellation_fraction": 0.992180099972913
+      },
+      "maximum_abs_velocity_ms": 0.11938884468015856,
+      "constant_dye_max_concentration_error_kgm3": null,
+      "global_cumulative_budget": {
+        "volume_m3": {
+          "max_cumulative_residual": 2.384185791015625e-06,
+          "terminal_residual": -1.430511474609375e-06
+        },
+        "salt_psum3": {
+          "max_cumulative_residual": 0.0001373291015625,
+          "terminal_residual": 7.62939453125e-05
+        },
+        "dye_kg": {
+          "max_cumulative_residual": 5.542233338928781e-13,
+          "terminal_residual": 4.547473508864641e-13
+        }
+      }
+    },
+    "tide_top-l4-dt30": {
+      "status": "completed",
+      "elapsed_s": 89424.0,
+      "duration_s": 89424,
+      "accepted_steps": 2981,
+      "final_dye_kg": {
+        "bay": 12.084968761616373,
+        "gate": 73.15626056566884,
+        "coast": 13.820439668854712
+      },
+      "initial_total_dye_kg": 100.0,
+      "final_total_dye_kg": 99.06166899613994,
+      "net_external_water_m3": -8.352799341082573e-09,
+      "net_external_salt_psum3": -4.141591489315033e-06,
+      "net_external_dye_kg": -0.9383310038605656,
+      "gross_gate_to_coast_dye_kg": 14.83664959280839,
+      "gross_coast_to_gate_dye_kg": 0.07787892009312271,
+      "gross_port_water_in_m3": [
+        38374130.38791369,
+        41743819.196220756
+      ],
+      "gross_port_water_out_m3": [
+        38777005.82628079,
+        41325050.27505143
+      ],
+      "counterflow": {
+        "sample_count": 2982,
+        "any_same_face_samples": 191,
+        "bay_face_samples": 134,
+        "coast_face_samples": 147,
+        "maximum_same_face_cancellation_fraction": 0.9998850545793326
+      },
+      "maximum_abs_velocity_ms": 0.11938385462375461,
+      "constant_dye_max_concentration_error_kgm3": null,
+      "global_cumulative_budget": {
+        "volume_m3": {
+          "max_cumulative_residual": 6.67572021484375e-06,
+          "terminal_residual": 3.337860107421875e-06
+        },
+        "salt_psum3": {
+          "max_cumulative_residual": 0.0001373291015625,
+          "terminal_residual": -1.52587890625e-05
+        },
+        "dye_kg": {
+          "max_cumulative_residual": 5.542233338928781e-13,
+          "terminal_residual": 4.973799150320701e-13
+        }
+      }
+    },
+    "tide_top-l8-dt120": {
+      "status": "completed",
+      "elapsed_s": 89424.0,
+      "duration_s": 89424,
+      "accepted_steps": 746,
+      "final_dye_kg": {
+        "bay": 11.936476960307914,
+        "gate": 73.20683418591338,
+        "coast": 13.94821884634338
+      },
+      "initial_total_dye_kg": 100.0,
+      "final_total_dye_kg": 99.09152999256467,
+      "net_external_water_m3": -1.3780663721263409e-07,
+      "net_external_salt_psum3": 4.8335641622543335e-06,
+      "net_external_dye_kg": -0.9084700074352514,
+      "gross_gate_to_coast_dye_kg": 14.934954715571621,
+      "gross_coast_to_gate_dye_kg": 0.0782658617929866,
+      "gross_port_water_in_m3": [
+        38209579.276392646,
+        41496722.41986458
+      ],
+      "gross_port_water_out_m3": [
+        38511849.149051316,
+        41185060.55837076
+      ],
+      "counterflow": {
+        "sample_count": 747,
+        "any_same_face_samples": 98,
+        "bay_face_samples": 86,
+        "coast_face_samples": 86,
+        "maximum_same_face_cancellation_fraction": 0.9951018066574848
+      },
+      "maximum_abs_velocity_ms": 0.11942541471104826,
+      "constant_dye_max_concentration_error_kgm3": null,
+      "global_cumulative_budget": {
+        "volume_m3": {
+          "max_cumulative_residual": 2.384185791015625e-06,
+          "terminal_residual": 1.9073486328125e-06
+        },
+        "salt_psum3": {
+          "max_cumulative_residual": 4.57763671875e-05,
+          "terminal_residual": -3.0517578125e-05
+        },
+        "dye_kg": {
+          "max_cumulative_residual": 2.2737367544323206e-13,
+          "terminal_residual": -7.105427357601002e-14
+        }
+      }
+    },
+    "tide_top-l8-dt60": {
+      "status": "completed",
+      "elapsed_s": 89424.0,
+      "duration_s": 89424,
+      "accepted_steps": 1491,
+      "final_dye_kg": {
+        "bay": 11.966893612905805,
+        "gate": 73.18144957171006,
+        "coast": 13.941456806240321
+      },
+      "initial_total_dye_kg": 100.0,
+      "final_total_dye_kg": 99.08979999085619,
+      "net_external_water_m3": -7.54662323743105e-08,
+      "net_external_salt_psum3": 5.934387445449829e-06,
+      "net_external_dye_kg": -0.9102000091440774,
+      "gross_gate_to_coast_dye_kg": 14.93017977624157,
+      "gross_coast_to_gate_dye_kg": 0.07852296085717117,
+      "gross_port_water_in_m3": [
+        38207475.85011723,
+        41557342.349684425
+      ],
+      "gross_port_water_out_m3": [
+        38574142.071157694,
+        41175148.65789342
+      ],
+      "counterflow": {
+        "sample_count": 1492,
+        "any_same_face_samples": 187,
+        "bay_face_samples": 165,
+        "coast_face_samples": 167,
+        "maximum_same_face_cancellation_fraction": 0.9965904755795743
+      },
+      "maximum_abs_velocity_ms": 0.11943819434459484,
+      "constant_dye_max_concentration_error_kgm3": null,
+      "global_cumulative_budget": {
+        "volume_m3": {
+          "max_cumulative_residual": 5.245208740234375e-06,
+          "terminal_residual": 4.291534423828125e-06
+        },
+        "salt_psum3": {
+          "max_cumulative_residual": 0.0001678466796875,
+          "terminal_residual": -0.0001373291015625
+        },
+        "dye_kg": {
+          "max_cumulative_residual": 2.8421709430404007e-13,
+          "terminal_residual": 2.7000623958883807e-13
+        }
+      }
+    },
+    "tide_top-l8-dt30": {
+      "status": "completed",
+      "elapsed_s": 89424.0,
+      "duration_s": 89424,
+      "accepted_steps": 2981,
+      "final_dye_kg": {
+        "bay": 11.974049819460703,
+        "gate": 73.17579470576388,
+        "coast": 13.93899698631827
+      },
+      "initial_total_dye_kg": 100.0,
+      "final_total_dye_kg": 99.08884151154285,
+      "net_external_water_m3": -8.352799341082573e-09,
+      "net_external_salt_psum3": -7.479451596736908e-06,
+      "net_external_dye_kg": -0.9111584884568028,
+      "gross_gate_to_coast_dye_kg": 14.92872186695077,
+      "gross_coast_to_gate_dye_kg": 0.07856639217569816,
+      "gross_port_water_in_m3": [
+        38206409.83540945,
+        41567333.96233454
+      ],
+      "gross_port_water_out_m3": [
+        38587654.225417085,
+        41171048.69096667
+      ],
+      "counterflow": {
+        "sample_count": 2982,
+        "any_same_face_samples": 374,
+        "bay_face_samples": 327,
+        "coast_face_samples": 334,
+        "maximum_same_face_cancellation_fraction": 0.9996771958499834
+      },
+      "maximum_abs_velocity_ms": 0.11943326045475458,
+      "constant_dye_max_concentration_error_kgm3": null,
+      "global_cumulative_budget": {
+        "volume_m3": {
+          "max_cumulative_residual": 5.245208740234375e-06,
+          "terminal_residual": -4.76837158203125e-06
+        },
+        "salt_psum3": {
+          "max_cumulative_residual": 0.0001678466796875,
+          "terminal_residual": 7.62939453125e-05
+        },
+        "dye_kg": {
+          "max_cumulative_residual": 3.694822225952521e-13,
+          "terminal_residual": -3.410605131648481e-13
+        }
+      }
+    },
+    "tide_bottom-l1-dt60": {
+      "status": "completed",
+      "elapsed_s": 89424.0,
+      "duration_s": 89424,
+      "accepted_steps": 1491,
+      "final_dye_kg": {
+        "bay": 12.209829690986192,
+        "gate": 72.67484688014123,
+        "coast": 14.864727154101612
+      },
+      "initial_total_dye_kg": 100.0,
+      "final_total_dye_kg": 99.74940372522904,
+      "net_external_water_m3": -7.54662323743105e-08,
+      "net_external_salt_psum3": -1.4331191778182983e-05,
+      "net_external_dye_kg": -0.25059627477098945,
+      "gross_gate_to_coast_dye_kg": 15.200048664494918,
+      "gross_coast_to_gate_dye_kg": 0.08472523562231464,
+      "gross_port_water_in_m3": [
+        38868240.88900345,
+        42234062.33617634
+      ],
+      "gross_port_water_out_m3": [
+        39291148.601832025,
+        41793246.75613219
+      ],
+      "counterflow": {
+        "sample_count": 1492,
+        "any_same_face_samples": 0,
+        "bay_face_samples": 0,
+        "coast_face_samples": 0,
+        "maximum_same_face_cancellation_fraction": 0.0
+      },
+      "maximum_abs_velocity_ms": 0.11884300904339855,
+      "constant_dye_max_concentration_error_kgm3": null,
+      "global_cumulative_budget": {
+        "volume_m3": {
+          "max_cumulative_residual": 6.198883056640625e-06,
+          "terminal_residual": -1.9073486328125e-06
+        },
+        "salt_psum3": {
+          "max_cumulative_residual": 0.0002899169921875,
+          "terminal_residual": 0.000213623046875
+        },
+        "dye_kg": {
+          "max_cumulative_residual": 1.5631940186722204e-13,
+          "terminal_residual": 1.4210854715202004e-14
+        }
+      }
+    },
+    "tide_bottom-l2-dt60": {
+      "status": "completed",
+      "elapsed_s": 89424.0,
+      "duration_s": 89424,
+      "accepted_steps": 1491,
+      "final_dye_kg": {
+        "bay": 11.943029235824179,
+        "gate": 72.87887076504977,
+        "coast": 15.178099999126113
+      },
+      "initial_total_dye_kg": 100.0,
+      "final_total_dye_kg": 100.00000000000007,
+      "net_external_water_m3": -7.54662323743105e-08,
+      "net_external_salt_psum3": 3.7886202335357666e-06,
+      "net_external_dye_kg": 0.0,
+      "gross_gate_to_coast_dye_kg": 15.264866536188906,
+      "gross_coast_to_gate_dye_kg": 0.08676653706278978,
+      "gross_port_water_in_m3": [
+        38632936.87147832,
+        41992409.29038223
+      ],
+      "gross_port_water_out_m3": [
+        39040416.139966376,
+        41567675.227017246
+      ],
+      "counterflow": {
+        "sample_count": 1492,
+        "any_same_face_samples": 55,
+        "bay_face_samples": 32,
+        "coast_face_samples": 31,
+        "maximum_same_face_cancellation_fraction": 0.9951952173662434
+      },
+      "maximum_abs_velocity_ms": 0.11934781846560122,
+      "constant_dye_max_concentration_error_kgm3": null,
+      "global_cumulative_budget": {
+        "volume_m3": {
+          "max_cumulative_residual": 6.67572021484375e-06,
+          "terminal_residual": 6.67572021484375e-06
+        },
+        "salt_psum3": {
+          "max_cumulative_residual": 0.0001220703125,
+          "terminal_residual": -3.0517578125e-05
+        },
+        "dye_kg": {
+          "max_cumulative_residual": 2.4158453015843406e-13,
+          "terminal_residual": 5.684341886080802e-14
+        }
+      }
+    },
+    "tide_bottom-l4-dt60": {
+      "status": "completed",
+      "elapsed_s": 89424.0,
+      "duration_s": 89424,
+      "accepted_steps": 1491,
+      "final_dye_kg": {
+        "bay": 11.736672206842846,
+        "gate": 73.31045491278593,
+        "coast": 14.952872880370954
+      },
+      "initial_total_dye_kg": 100.0,
+      "final_total_dye_kg": 99.99999999999972,
+      "net_external_water_m3": -7.54662323743105e-08,
+      "net_external_salt_psum3": -1.218169927597046e-06,
+      "net_external_dye_kg": 0.0,
+      "gross_gate_to_coast_dye_kg": 15.040870157221075,
+      "gross_coast_to_gate_dye_kg": 0.08799727685010003,
+      "gross_port_water_in_m3": [
+        38375538.51877795,
+        41733254.651191086
+      ],
+      "gross_port_water_out_m3": [
+        38763250.51829897,
+        41329123.1230166
+      ],
+      "counterflow": {
+        "sample_count": 1492,
+        "any_same_face_samples": 96,
+        "bay_face_samples": 67,
+        "coast_face_samples": 71,
+        "maximum_same_face_cancellation_fraction": 0.992180099972913
+      },
+      "maximum_abs_velocity_ms": 0.11938884468015856,
+      "constant_dye_max_concentration_error_kgm3": null,
+      "global_cumulative_budget": {
+        "volume_m3": {
+          "max_cumulative_residual": 2.384185791015625e-06,
+          "terminal_residual": -1.430511474609375e-06
+        },
+        "salt_psum3": {
+          "max_cumulative_residual": 0.0001373291015625,
+          "terminal_residual": 7.62939453125e-05
+        },
+        "dye_kg": {
+          "max_cumulative_residual": 4.547473508864641e-13,
+          "terminal_residual": -2.7000623958883807e-13
+        }
+      }
+    },
+    "tide_bottom-l8-dt60": {
+      "status": "completed",
+      "elapsed_s": 89424.0,
+      "duration_s": 89424,
+      "accepted_steps": 1491,
+      "final_dye_kg": {
+        "bay": 11.79296657559522,
+        "gate": 73.82339160513466,
+        "coast": 14.383641819270219
+      },
+      "initial_total_dye_kg": 100.0,
+      "final_total_dye_kg": 100.0000000000001,
+      "net_external_water_m3": -7.54662323743105e-08,
+      "net_external_salt_psum3": 5.934387445449829e-06,
+      "net_external_dye_kg": 0.0,
+      "gross_gate_to_coast_dye_kg": 14.46639651559196,
+      "gross_coast_to_gate_dye_kg": 0.08275469632172171,
+      "gross_port_water_in_m3": [
+        38207475.85011723,
+        41557342.349684425
+      ],
+      "gross_port_water_out_m3": [
+        38574142.071157694,
+        41175148.65789342
+      ],
+      "counterflow": {
+        "sample_count": 1492,
+        "any_same_face_samples": 187,
+        "bay_face_samples": 165,
+        "coast_face_samples": 167,
+        "maximum_same_face_cancellation_fraction": 0.9965904755795743
+      },
+      "maximum_abs_velocity_ms": 0.11943819434459484,
+      "constant_dye_max_concentration_error_kgm3": null,
+      "global_cumulative_budget": {
+        "volume_m3": {
+          "max_cumulative_residual": 5.245208740234375e-06,
+          "terminal_residual": 4.291534423828125e-06
+        },
+        "salt_psum3": {
+          "max_cumulative_residual": 0.0001678466796875,
+          "terminal_residual": -0.0001373291015625
+        },
+        "dye_kg": {
+          "max_cumulative_residual": 2.1316282072803006e-13,
+          "terminal_residual": 9.947598300641403e-14
+        }
+      }
+    },
+    "tide_constant-l4-dt60": {
+      "status": "completed",
+      "elapsed_s": 89424.0,
+      "duration_s": 89424,
+      "accepted_steps": 1491,
+      "final_dye_kg": {
+        "bay": 1600.775423999045,
+        "gate": 160.03283905730723,
+        "coast": 6399.191736943658
+      },
+      "initial_total_dye_kg": 8160.0,
+      "final_total_dye_kg": 8160.00000000001,
+      "net_external_water_m3": -7.54662323743105e-08,
+      "net_external_salt_psum3": -1.218169927597046e-06,
+      "net_external_dye_kg": -1.3761214390228815e-13,
+      "gross_gate_to_coast_dye_kg": 82.6582462460331,
+      "gross_coast_to_gate_dye_kg": 83.4665093023822,
+      "gross_port_water_in_m3": [
+        38375538.51877795,
+        41733254.651191086
+      ],
+      "gross_port_water_out_m3": [
+        38763250.51829897,
+        41329123.1230166
+      ],
+      "counterflow": {
+        "sample_count": 1492,
+        "any_same_face_samples": 96,
+        "bay_face_samples": 67,
+        "coast_face_samples": 71,
+        "maximum_same_face_cancellation_fraction": 0.992180099972913
+      },
+      "maximum_abs_velocity_ms": 0.11938884468015856,
+      "constant_dye_max_concentration_error_kgm3": 2.202285662861181e-20,
+      "global_cumulative_budget": {
+        "volume_m3": {
+          "max_cumulative_residual": 2.384185791015625e-06,
+          "terminal_residual": -1.430511474609375e-06
+        },
+        "salt_psum3": {
+          "max_cumulative_residual": 0.0001373291015625,
+          "terminal_residual": 7.62939453125e-05
+        },
+        "dye_kg": {
+          "max_cumulative_residual": 1.1823431123048067e-11,
+          "terminal_residual": 9.094947017729282e-12
+        }
+      }
+    },
+    "tide_mixing-l4-dt60": {
+      "status": "completed",
+      "elapsed_s": 89424.0,
+      "duration_s": 89424,
+      "accepted_steps": 1491,
+      "final_dye_kg": {
+        "bay": 12.09226335375243,
+        "gate": 73.12417352101144,
+        "coast": 14.10002659272241
+      },
+      "initial_total_dye_kg": 100.0,
+      "final_total_dye_kg": 99.31646346748629,
+      "net_external_water_m3": -7.54662323743105e-08,
+      "net_external_salt_psum3": -1.218169927597046e-06,
+      "net_external_dye_kg": -0.6835365325143993,
+      "gross_gate_to_coast_dye_kg": 14.8622766967875,
+      "gross_coast_to_gate_dye_kg": 0.07871357155068161,
+      "gross_port_water_in_m3": [
+        38375538.51877795,
+        41733254.651191086
+      ],
+      "gross_port_water_out_m3": [
+        38763250.51829897,
+        41329123.1230166
+      ],
+      "counterflow": {
+        "sample_count": 1492,
+        "any_same_face_samples": 96,
+        "bay_face_samples": 67,
+        "coast_face_samples": 71,
+        "maximum_same_face_cancellation_fraction": 0.992180099972913
+      },
+      "maximum_abs_velocity_ms": 0.11938884468015856,
+      "constant_dye_max_concentration_error_kgm3": null,
+      "global_cumulative_budget": {
+        "volume_m3": {
+          "max_cumulative_residual": 2.384185791015625e-06,
+          "terminal_residual": -1.430511474609375e-06
+        },
+        "salt_psum3": {
+          "max_cumulative_residual": 0.0001373291015625,
+          "terminal_residual": 7.62939453125e-05
+        },
+        "dye_kg": {
+          "max_cumulative_residual": 7.105427357601002e-13,
+          "terminal_residual": 6.821210263296962e-13
+        }
+      }
+    },
+    "tide_mixing-l4-dt30": {
+      "status": "completed",
+      "elapsed_s": 89424.0,
+      "duration_s": 89424,
+      "accepted_steps": 2981,
+      "final_dye_kg": {
+        "bay": 12.09950553453663,
+        "gate": 73.11841563446987,
+        "coast": 14.097858676343062
+      },
+      "initial_total_dye_kg": 100.0,
+      "final_total_dye_kg": 99.31577984534957,
+      "net_external_water_m3": -8.352799341082573e-09,
+      "net_external_salt_psum3": -4.141591489315033e-06,
+      "net_external_dye_kg": -0.6842201546503289,
+      "gross_gate_to_coast_dye_kg": 14.860840411926203,
+      "gross_coast_to_gate_dye_kg": 0.0787615809328246,
+      "gross_port_water_in_m3": [
+        38374130.38791369,
+        41743819.196220756
+      ],
+      "gross_port_water_out_m3": [
+        38777005.82628079,
+        41325050.27505143
+      ],
+      "counterflow": {
+        "sample_count": 2982,
+        "any_same_face_samples": 191,
+        "bay_face_samples": 134,
+        "coast_face_samples": 147,
+        "maximum_same_face_cancellation_fraction": 0.9998850545793326
+      },
+      "maximum_abs_velocity_ms": 0.11938385462375461,
+      "constant_dye_max_concentration_error_kgm3": null,
+      "global_cumulative_budget": {
+        "volume_m3": {
+          "max_cumulative_residual": 6.67572021484375e-06,
+          "terminal_residual": 3.337860107421875e-06
+        },
+        "salt_psum3": {
+          "max_cumulative_residual": 0.0001373291015625,
+          "terminal_residual": -1.52587890625e-05
+        },
+        "dye_kg": {
+          "max_cumulative_residual": 4.973799150320701e-13,
+          "terminal_residual": -9.947598300641403e-14
+        }
+      }
+    },
+    "density_exchange-l2-dt60": {
+      "status": "failed",
+      "elapsed_s": 4380.0,
+      "duration_s": 44712,
+      "accepted_steps": 73,
+      "final_dye_kg": {
+        "bay": 0.0,
+        "gate": 88.38891573547052,
+        "coast": 11.611084264529415
+      },
+      "initial_total_dye_kg": 100.0,
+      "final_total_dye_kg": 99.99999999999993,
+      "net_external_water_m3": 0.0,
+      "net_external_salt_psum3": 0.0,
+      "net_external_dye_kg": 0.0,
+      "gross_gate_to_coast_dye_kg": 11.611084264529415,
+      "gross_coast_to_gate_dye_kg": 0.0,
+      "gross_port_water_in_m3": [
+        9543407.9097966,
+        14574908.860013345
+      ],
+      "gross_port_water_out_m3": [
+        10943196.49972756,
+        13142857.163959406
+      ],
+      "counterflow": {
+        "sample_count": 74,
+        "any_same_face_samples": 73,
+        "bay_face_samples": 66,
+        "coast_face_samples": 69,
+        "maximum_same_face_cancellation_fraction": 0.9964845392209114
+      },
+      "maximum_abs_velocity_ms": 0.9534841329158709,
+      "constant_dye_max_concentration_error_kgm3": null,
+      "global_cumulative_budget": {
+        "volume_m3": {
+          "max_cumulative_residual": 9.5367431640625e-07,
+          "terminal_residual": 0.0
+        },
+        "salt_psum3": {
+          "max_cumulative_residual": 4.57763671875e-05,
+          "terminal_residual": -3.0517578125e-05
+        },
+        "dye_kg": {
+          "max_cumulative_residual": 1.2789769243681803e-13,
+          "terminal_residual": -7.105427357601002e-14
+        }
+      }
+    },
+    "density_exchange-l4-dt60": {
+      "status": "completed",
+      "elapsed_s": 44712.0,
+      "duration_s": 44712,
+      "accepted_steps": 746,
+      "final_dye_kg": {
+        "bay": 0.0,
+        "gate": 1.683141725222726e-20,
+        "coast": 99.99999999999997
+      },
+      "initial_total_dye_kg": 100.0,
+      "final_total_dye_kg": 99.99999999999997,
+      "net_external_water_m3": 0.0,
+      "net_external_salt_psum3": 0.0,
+      "net_external_dye_kg": 0.0,
+      "gross_gate_to_coast_dye_kg": 100.00000000000004,
+      "gross_coast_to_gate_dye_kg": 0.0,
+      "gross_port_water_in_m3": [
+        209762024.85585946,
+        220564994.4697549
+      ],
+      "gross_port_water_out_m3": [
+        210721763.63600245,
+        219513815.9844528
+      ],
+      "counterflow": {
+        "sample_count": 747,
+        "any_same_face_samples": 746,
+        "bay_face_samples": 746,
+        "coast_face_samples": 746,
+        "maximum_same_face_cancellation_fraction": 0.9998194125398862
+      },
+      "maximum_abs_velocity_ms": 1.7117956034563966,
+      "constant_dye_max_concentration_error_kgm3": null,
+      "global_cumulative_budget": {
+        "volume_m3": {
+          "max_cumulative_residual": 1.9073486328125e-06,
+          "terminal_residual": 0.0
+        },
+        "salt_psum3": {
+          "max_cumulative_residual": 7.62939453125e-05,
+          "terminal_residual": 3.0517578125e-05
+        },
+        "dye_kg": {
+          "max_cumulative_residual": 8.526512829121202e-14,
+          "terminal_residual": -2.842170943040401e-14
+        }
+      }
+    },
+    "density_exchange-l8-dt60": {
+      "status": "completed",
+      "elapsed_s": 44712.0,
+      "duration_s": 44712,
+      "accepted_steps": 746,
+      "final_dye_kg": {
+        "bay": 0.0,
+        "gate": 1.6775977349475395e-18,
+        "coast": 100.0
+      },
+      "initial_total_dye_kg": 100.0,
+      "final_total_dye_kg": 100.0,
+      "net_external_water_m3": 0.0,
+      "net_external_salt_psum3": 0.0,
+      "net_external_dye_kg": 0.0,
+      "gross_gate_to_coast_dye_kg": 100.00000000000001,
+      "gross_coast_to_gate_dye_kg": 0.0,
+      "gross_port_water_in_m3": [
+        227985609.2632217,
+        240188131.65370962
+      ],
+      "gross_port_water_out_m3": [
+        230447873.9108935,
+        237590836.38449556
+      ],
+      "counterflow": {
+        "sample_count": 747,
+        "any_same_face_samples": 746,
+        "bay_face_samples": 746,
+        "coast_face_samples": 746,
+        "maximum_same_face_cancellation_fraction": 0.9999158784760092
+      },
+      "maximum_abs_velocity_ms": 2.031120771671532,
+      "constant_dye_max_concentration_error_kgm3": null,
+      "global_cumulative_budget": {
+        "volume_m3": {
+          "max_cumulative_residual": 1.9073486328125e-06,
+          "terminal_residual": 4.76837158203125e-07
+        },
+        "salt_psum3": {
+          "max_cumulative_residual": 4.57763671875e-05,
+          "terminal_residual": 3.0517578125e-05
+        },
+        "dye_kg": {
+          "max_cumulative_residual": 7.105427357601002e-14,
+          "terminal_residual": 0.0
+        }
+      }
+    },
+    "tide_dx-l4-dt60": {
+      "status": "completed",
+      "elapsed_s": 89424.0,
+      "duration_s": 89424,
+      "accepted_steps": 1491,
+      "final_dye_kg": {
+        "bay": 4.612180787613271,
+        "gate": 88.60937991954455,
+        "coast": 6.477051984442178
+      },
+      "initial_total_dye_kg": 100.0,
+      "final_total_dye_kg": 99.6986126916,
+      "net_external_water_m3": -7.54662323743105e-08,
+      "net_external_salt_psum3": -1.1708587408065796e-05,
+      "net_external_dye_kg": -0.301387308399633,
+      "gross_gate_to_coast_dye_kg": 6.809156425901751,
+      "gross_coast_to_gate_dye_kg": 0.03071713305993518,
+      "gross_port_water_in_m3": [
+        38376811.52668287,
+        41731299.60463024
+      ],
+      "gross_port_water_out_m3": [
+        38760823.57240692,
+        41330829.65274372
+      ],
+      "counterflow": {
+        "sample_count": 1492,
+        "any_same_face_samples": 95,
+        "bay_face_samples": 67,
+        "coast_face_samples": 71,
+        "maximum_same_face_cancellation_fraction": 0.9974771163131758
+      },
+      "maximum_abs_velocity_ms": 0.11920066382220758,
+      "constant_dye_max_concentration_error_kgm3": null,
+      "global_cumulative_budget": {
+        "volume_m3": {
+          "max_cumulative_residual": 5.245208740234375e-06,
+          "terminal_residual": -4.76837158203125e-07
+        },
+        "salt_psum3": {
+          "max_cumulative_residual": 0.0001220703125,
+          "terminal_residual": -7.62939453125e-05
+        },
+        "dye_kg": {
+          "max_cumulative_residual": 4.831690603168681e-13,
+          "terminal_residual": -3.694822225952521e-13
+        }
+      }
+    },
+    "tide_tolerance-l4-dt60": {
+      "status": "completed",
+      "elapsed_s": 89424.0,
+      "duration_s": 89424,
+      "accepted_steps": 1491,
+      "final_dye_kg": {
+        "bay": 12.077729486213457,
+        "gate": 73.16201548065752,
+        "coast": 13.822938217132622
+      },
+      "initial_total_dye_kg": 100.0,
+      "final_total_dye_kg": 99.06268318400359,
+      "net_external_water_m3": -7.54662323743105e-08,
+      "net_external_salt_psum3": 1.3325363397598267e-05,
+      "net_external_dye_kg": -0.9373168159958829,
+      "gross_gate_to_coast_dye_kg": 14.838088392444316,
+      "gross_coast_to_gate_dye_kg": 0.07783335931581503,
+      "gross_port_water_in_m3": [
+        38375512.31855183,
+        41733227.65371192
+      ],
+      "gross_port_water_out_m3": [
+        38763222.79952379,
+        41329097.74989413
+      ],
+      "counterflow": {
+        "sample_count": 1492,
+        "any_same_face_samples": 96,
+        "bay_face_samples": 67,
+        "coast_face_samples": 71,
+        "maximum_same_face_cancellation_fraction": 0.9921497706965826
+      },
+      "maximum_abs_velocity_ms": 0.11938883918163434,
+      "constant_dye_max_concentration_error_kgm3": null,
+      "global_cumulative_budget": {
+        "volume_m3": {
+          "max_cumulative_residual": 1.9073486328125e-06,
+          "terminal_residual": 0.0
+        },
+        "salt_psum3": {
+          "max_cumulative_residual": 0.00018310546875,
+          "terminal_residual": -0.0001220703125
+        },
+        "dye_kg": {
+          "max_cumulative_residual": 6.679101716144942e-13,
+          "terminal_residual": -5.258016244624741e-13
+        }
+      }
+    }
+  },
+  "manufactured_baseline_vs_candidate": {
+    "full_drain": {
+      "baseline": {
+        "initial_water_salt": [
+          100.0,
+          100.0
+        ],
+        "final_water_salt": [
+          0.0,
+          0.0
+        ],
+        "total_salt_export_psum3": 125.0,
+        "water_residual_m3": 0.0,
+        "salt_residual_psum3": 25.0
+      },
+      "candidate": {
+        "initial_water_salt": [
+          100.0,
+          100.0
+        ],
+        "final_water_salt": [
+          0.0,
+          0.0
+        ],
+        "total_salt_export_psum3": 100.0,
+        "water_residual_m3": 0.0,
+        "salt_residual_psum3": 0.0
+      }
+    },
+    "fan_out": {
+      "baseline": {
+        "initial_water_salt": [
+          100.0,
+          100.0
+        ],
+        "final_water_salt": [
+          60.0,
+          0.0
+        ],
+        "total_salt_export_psum3": 140.0,
+        "water_residual_m3": 0.0,
+        "salt_residual_psum3": 40.0
+      },
+      "candidate": {
+        "initial_water_salt": [
+          100.0,
+          100.0
+        ],
+        "final_water_salt": [
+          60.0,
+          0.0
+        ],
+        "total_salt_export_psum3": 100.0,
+        "water_residual_m3": 0.0,
+        "salt_residual_psum3": 0.0
+      }
+    }
+  },
+  "native_identity": {
+    "baseline": {
+      "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+      "module": "/home/fdmr/venv/lib/python3.13/site-packages/fdmr_py/__init__.py",
+      "native": [
+        {
+          "name": "fdmr_py.abi3.so",
+          "sha256": "dbe71c56a9cd2c1e6e3ef23aa22bc17c1e9c3c35967582cb53c08d1d7f71323b"
+        }
+      ]
+    },
+    "candidate": {
+      "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+      "module": "/srv/fdmr-compute/research/gate-coupling-native-20261206a/python/fdmr_py.so",
+      "native": [
+        {
+          "name": "fdmr_py.so",
+          "sha256": "513fed44287ee9e23e8de6267c55fdc5c28605e5bf2515255b7e7c564f2c9cfc"
+        }
+      ]
+    }
+  },
+  "timestep_refinement": [
+    {
+      "layers": 1,
+      "common_samples": 747,
+      "last_s": 89424.0,
+      "metrics": {
+        "owner_dye_kg": {
+          "120_to_60": {
+            "rms": 0.017345875217259873,
+            "max_abs": 0.06746021715897399,
+            "final_difference": [
+              0.03443914400649284,
+              -0.03332097782585208,
+              -0.0016547944654767832
+            ]
+          },
+          "60_to_30": {
+            "rms": 0.004369748736146689,
+            "max_abs": 0.017529958239762777,
+            "final_difference": [
+              0.007689481776298024,
+              -0.006571006557066994,
+              -0.0013974010658728275
+            ]
+          },
+          "successive_difference_ratio": 3.969536068235294,
+          "log2_ratio_diagnostic_only": 1.9889704050591657
+        },
+        "basin_level_m": {
+          "120_to_60": {
+            "rms": 0.0017306549220145314,
+            "max_abs": 0.005433583092035121,
+            "final_difference": [
+              0.0036256264014440376,
+              -0.0009939573069246421
+            ]
+          },
+          "60_to_30": {
+            "rms": 0.0004339407691625811,
+            "max_abs": 0.0013501035962946162,
+            "final_difference": [
+              0.0008190902465798899,
+              -0.00019754558902462804
+            ]
+          },
+          "successive_difference_ratio": 3.9882284519022018,
+          "log2_ratio_diagnostic_only": 1.9957480519092778
+        },
+        "coast_section_q_m3s": {
+          "120_to_60": {
+            "rms": 86.47720493600023,
+            "max_abs": 224.22152619658027,
+            "final_difference": 146.20325994109794
+          },
+          "60_to_30": {
+            "rms": 22.8146805556732,
+            "max_abs": 63.66969064691693,
+            "final_difference": 50.78605585760579
+          },
+          "successive_difference_ratio": 3.7904192752107777,
+          "log2_ratio_diagnostic_only": 1.922357440167221
+        }
+      },
+      "common_time_counterflow": {
+        "120": {
+          "sample_count": 747,
+          "any_same_face_samples": 0,
+          "bay_face_samples": 0,
+          "coast_face_samples": 0,
+          "maximum_same_face_cancellation_fraction": 0.0
+        },
+        "60": {
+          "sample_count": 747,
+          "any_same_face_samples": 0,
+          "bay_face_samples": 0,
+          "coast_face_samples": 0,
+          "maximum_same_face_cancellation_fraction": 0.0
+        },
+        "30": {
+          "sample_count": 747,
+          "any_same_face_samples": 0,
+          "bay_face_samples": 0,
+          "coast_face_samples": 0,
+          "maximum_same_face_cancellation_fraction": 0.0
+        }
+      }
+    },
+    {
+      "layers": 2,
+      "common_samples": 747,
+      "last_s": 89424.0,
+      "metrics": {
+        "owner_dye_kg": {
+          "120_to_60": {
+            "rms": 0.016928549527551302,
+            "max_abs": 0.06390135695863108,
+            "final_difference": [
+              0.03277416263338395,
+              -0.030008639314601737,
+              -0.0037599235608229975
+            ]
+          },
+          "60_to_30": {
+            "rms": 0.004270513395436801,
+            "max_abs": 0.016563535726847434,
+            "final_difference": [
+              0.007364065886768856,
+              -0.006044032135648081,
+              -0.001842521426858923
+            ]
+          },
+          "successive_difference_ratio": 3.96405489458014,
+          "log2_ratio_diagnostic_only": 1.986976941230299
+        },
+        "basin_level_m": {
+          "120_to_60": {
+            "rms": 0.001686441722118481,
+            "max_abs": 0.005245708614189937,
+            "final_difference": [
+              0.0035022070759822554,
+              -0.0009600164491132546
+            ]
+          },
+          "60_to_30": {
+            "rms": 0.00042285252280540605,
+            "max_abs": 0.0013035519838240361,
+            "final_difference": [
+              0.0007913778304953212,
+              -0.00019089970940910916
+            ]
+          },
+          "successive_difference_ratio": 3.988250350097995,
+          "log2_ratio_diagnostic_only": 1.9957559733039831
+        },
+        "coast_section_q_m3s": {
+          "120_to_60": {
+            "rms": 84.28954479009525,
+            "max_abs": 216.5970285294277,
+            "final_difference": 141.05115585520957
+          },
+          "60_to_30": {
+            "rms": 22.23620379314235,
+            "max_abs": 61.665007357545846,
+            "final_difference": 48.97005011844817
+          },
+          "successive_difference_ratio": 3.7906445530999386,
+          "log2_ratio_diagnostic_only": 1.922443182036956
+        }
+      },
+      "common_time_counterflow": {
+        "120": {
+          "sample_count": 747,
+          "any_same_face_samples": 27,
+          "bay_face_samples": 19,
+          "coast_face_samples": 13,
+          "maximum_same_face_cancellation_fraction": 0.9986914467246337
+        },
+        "60": {
+          "sample_count": 747,
+          "any_same_face_samples": 24,
+          "bay_face_samples": 14,
+          "coast_face_samples": 12,
+          "maximum_same_face_cancellation_fraction": 0.9936134237887073
+        },
+        "30": {
+          "sample_count": 747,
+          "any_same_face_samples": 25,
+          "bay_face_samples": 13,
+          "coast_face_samples": 14,
+          "maximum_same_face_cancellation_fraction": 0.9957087008594353
+        }
+      }
+    },
+    {
+      "layers": 4,
+      "common_samples": 747,
+      "last_s": 89424.0,
+      "metrics": {
+        "owner_dye_kg": {
+          "120_to_60": {
+            "rms": 0.016460701501620954,
+            "max_abs": 0.05991801335811431,
+            "final_difference": [
+              0.031234635466040217,
+              -0.027279737396668224,
+              -0.00583886497920183
+            ]
+          },
+          "60_to_30": {
+            "rms": 0.004158805848738455,
+            "max_abs": 0.015432153679384442,
+            "final_difference": [
+              0.007227299237737128,
+              -0.005728240845883192,
+              -0.0025124657162063357
+            ]
+          },
+          "successive_difference_ratio": 3.9580355756723278,
+          "log2_ratio_diagnostic_only": 1.9847845796960324
+        },
+        "basin_level_m": {
+          "120_to_60": {
+            "rms": 0.0016314822546469603,
+            "max_abs": 0.005009751935851625,
+            "final_difference": [
+              0.0033533274103803024,
+              -0.0009189548546046922
+            ]
+          },
+          "60_to_30": {
+            "rms": 0.00040904608759257635,
+            "max_abs": 0.001245654512722183,
+            "final_difference": [
+              0.0007581719423228606,
+              -0.00018296741237833203
+            ]
+          },
+          "successive_difference_ratio": 3.988504728767804,
+          "log2_ratio_diagnostic_only": 1.9958479883757605
+        },
+        "coast_section_q_m3s": {
+          "120_to_60": {
+            "rms": 81.56600341536424,
+            "max_abs": 207.02594565423374,
+            "final_difference": 134.3945494455088
+          },
+          "60_to_30": {
+            "rms": 21.51436262170738,
+            "max_abs": 59.1690054064627,
+            "final_difference": 46.65220206999629
+          },
+          "successive_difference_ratio": 3.791234946140884,
+          "log2_ratio_diagnostic_only": 1.9226678643506632
+        }
+      },
+      "common_time_counterflow": {
+        "120": {
+          "sample_count": 747,
+          "any_same_face_samples": 51,
+          "bay_face_samples": 35,
+          "coast_face_samples": 40,
+          "maximum_same_face_cancellation_fraction": 0.9971928735187895
+        },
+        "60": {
+          "sample_count": 747,
+          "any_same_face_samples": 46,
+          "bay_face_samples": 34,
+          "coast_face_samples": 33,
+          "maximum_same_face_cancellation_fraction": 0.992180099972913
+        },
+        "30": {
+          "sample_count": 747,
+          "any_same_face_samples": 45,
+          "bay_face_samples": 35,
+          "coast_face_samples": 35,
+          "maximum_same_face_cancellation_fraction": 0.989623734557947
+        }
+      }
+    },
+    {
+      "layers": 8,
+      "common_samples": 747,
+      "last_s": 89424.0,
+      "metrics": {
+        "owner_dye_kg": {
+          "120_to_60": {
+            "rms": 0.016082291939528853,
+            "max_abs": 0.05802378207894776,
+            "final_difference": [
+              0.03041665259789106,
+              -0.02538461420331828,
+              -0.006762040103058808
+            ]
+          },
+          "60_to_30": {
+            "rms": 0.00405509034902222,
+            "max_abs": 0.015102978443749748,
+            "final_difference": [
+              0.007156206554897793,
+              -0.005654865946183918,
+              -0.00245981992205202
+            ]
+          },
+          "successive_difference_ratio": 3.965951570821765,
+          "log2_ratio_diagnostic_only": 1.987667060581924
+        },
+        "basin_level_m": {
+          "120_to_60": {
+            "rms": 0.0015774950454055432,
+            "max_abs": 0.004770204290473146,
+            "final_difference": [
+              0.003219817419093829,
+              -0.0008816478786641824
+            ]
+          },
+          "60_to_30": {
+            "rms": 0.0003954584986838689,
+            "max_abs": 0.0011883755241726135,
+            "final_difference": [
+              0.0007289084483161901,
+              -0.00017614474482030573
+            ]
+          },
+          "successive_difference_ratio": 3.9890280539061043,
+          "log2_ratio_diagnostic_only": 1.996037269599279
+        },
+        "coast_section_q_m3s": {
+          "120_to_60": {
+            "rms": 78.87147966414042,
+            "max_abs": 197.207036260839,
+            "final_difference": 127.02659266527667
+          },
+          "60_to_30": {
+            "rms": 20.793436253871064,
+            "max_abs": 56.61596726773939,
+            "final_difference": 44.15977257974305
+          },
+          "successive_difference_ratio": 3.7930950277377606,
+          "log2_ratio_diagnostic_only": 1.9233755156681847
+        }
+      },
+      "common_time_counterflow": {
+        "120": {
+          "sample_count": 747,
+          "any_same_face_samples": 98,
+          "bay_face_samples": 86,
+          "coast_face_samples": 86,
+          "maximum_same_face_cancellation_fraction": 0.9951018066574848
+        },
+        "60": {
+          "sample_count": 747,
+          "any_same_face_samples": 93,
+          "bay_face_samples": 83,
+          "coast_face_samples": 85,
+          "maximum_same_face_cancellation_fraction": 0.9965904755795743
+        },
+        "30": {
+          "sample_count": 747,
+          "any_same_face_samples": 90,
+          "bay_face_samples": 78,
+          "coast_face_samples": 84,
+          "maximum_same_face_cancellation_fraction": 0.9992279534054486
+        }
+      }
+    }
+  ],
+  "layer_refinement_dt60": [
+    {
+      "a": "tide_top-l1-dt60",
+      "b": "tide_top-l2-dt60",
+      "direction": "b minus a",
+      "common_samples": 1492,
+      "first_s": 0.0,
+      "last_s": 89424.0,
+      "common_time_sha256": "ef9268904a4bad3567bff9cbb926e70541a8d3116dda4a5efd4829d17d3a6c6e",
+      "metrics": {
+        "owner_dye_kg": {
+          "rms": 0.19470217255101396,
+          "max_abs": 0.5585753430850424,
+          "final_difference": [
+            0.05429144263231933,
+            0.24687511557667108,
+            -0.5288650253554898
+          ]
+        },
+        "basin_level_m": {
+          "rms": 0.0002913343761258433,
+          "max_abs": 0.0009006258564880909,
+          "final_difference": [
+            -0.0007714222169710183,
+            0.0002010189585774924
+          ]
+        },
+        "coast_section_q_m3s": {
+          "rms": 14.424119156188278,
+          "max_abs": 33.8413525786018,
+          "final_difference": 19.80003473727811
+        }
+      }
+    },
+    {
+      "a": "tide_top-l2-dt60",
+      "b": "tide_top-l4-dt60",
+      "direction": "b minus a",
+      "common_samples": 1492,
+      "first_s": 0.0,
+      "last_s": 89424.0,
+      "common_time_sha256": "ef9268904a4bad3567bff9cbb926e70541a8d3116dda4a5efd4829d17d3a6c6e",
+      "metrics": {
+        "owner_dye_kg": {
+          "rms": 0.15153953130632394,
+          "max_abs": 0.5139831642114334,
+          "final_difference": [
+            -0.18637967123987487,
+            0.24026681079682533,
+            -0.5129099941752031
+          ]
+        },
+        "basin_level_m": {
+          "rms": 0.0003638739447240201,
+          "max_abs": 0.001132443407797723,
+          "final_difference": [
+            -0.0009883634484495474,
+            0.00025753168980457986
+          ]
+        },
+        "coast_section_q_m3s": {
+          "rms": 18.009704820654953,
+          "max_abs": 42.37185561589013,
+          "final_difference": 23.70063797939497
+        }
+      }
+    },
+    {
+      "a": "tide_top-l4-dt60",
+      "b": "tide_top-l8-dt60",
+      "direction": "b minus a",
+      "common_samples": 1492,
+      "first_s": 0.0,
+      "last_s": 89424.0,
+      "common_time_sha256": "ef9268904a4bad3567bff9cbb926e70541a8d3116dda4a5efd4829d17d3a6c6e",
+      "metrics": {
+        "owner_dye_kg": {
+          "rms": 0.06795886358569653,
+          "max_abs": 0.1672765804865346,
+          "final_difference": [
+            -0.11084784947283133,
+            0.01946076519533335,
+            0.11850467166940248
+          ]
+        },
+        "basin_level_m": {
+          "rms": 0.00036332111929118983,
+          "max_abs": 0.0011642838706364955,
+          "final_difference": [
+            -0.00105228892396525,
+            0.0002742229548644559
+          ]
+        },
+        "coast_section_q_m3s": {
+          "rms": 17.95788263563974,
+          "max_abs": 42.87757509932999,
+          "final_difference": 20.649942145892055
+        }
+      }
+    }
+  ],
+  "top_to_bottom_release_dt60": [
+    {
+      "a": "tide_top-l1-dt60",
+      "b": "tide_bottom-l1-dt60",
+      "direction": "b minus a",
+      "common_samples": 1492,
+      "first_s": 0.0,
+      "last_s": 89424.0,
+      "common_time_sha256": "ef9268904a4bad3567bff9cbb926e70541a8d3116dda4a5efd4829d17d3a6c6e",
+      "metrics": {
+        "owner_dye_kg": {
+          "rms": 0.0,
+          "max_abs": 0.0,
+          "final_difference": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "basin_level_m": {
+          "rms": 0.0,
+          "max_abs": 0.0,
+          "final_difference": [
+            0.0,
+            0.0
+          ]
+        },
+        "coast_section_q_m3s": {
+          "rms": 0.0,
+          "max_abs": 0.0,
+          "final_difference": 0.0
+        }
+      }
+    },
+    {
+      "a": "tide_top-l2-dt60",
+      "b": "tide_bottom-l2-dt60",
+      "direction": "b minus a",
+      "common_samples": 1492,
+      "first_s": 0.0,
+      "last_s": 89424.0,
+      "common_time_sha256": "ef9268904a4bad3567bff9cbb926e70541a8d3116dda4a5efd4829d17d3a6c6e",
+      "metrics": {
+        "owner_dye_kg": {
+          "rms": 0.35381927587633016,
+          "max_abs": 1.0053371174786978,
+          "final_difference": [
+            -0.3210918977943322,
+            -0.04285123066813412,
+            0.8422378703799911
+          ]
+        },
+        "basin_level_m": {
+          "rms": 0.0,
+          "max_abs": 0.0,
+          "final_difference": [
+            0.0,
+            0.0
+          ]
+        },
+        "coast_section_q_m3s": {
+          "rms": 0.0,
+          "max_abs": 0.0,
+          "final_difference": 0.0
+        }
+      }
+    },
+    {
+      "a": "tide_top-l4-dt60",
+      "b": "tide_bottom-l4-dt60",
+      "direction": "b minus a",
+      "common_samples": 1492,
+      "first_s": 0.0,
+      "last_s": 89424.0,
+      "common_time_sha256": "ef9268904a4bad3567bff9cbb926e70541a8d3116dda4a5efd4829d17d3a6c6e",
+      "metrics": {
+        "owner_dye_kg": {
+          "rms": 0.5562463662056963,
+          "max_abs": 1.5507464465103276,
+          "final_difference": [
+            -0.3410692555357908,
+            0.14846610627120072,
+            1.1299207458000353
+          ]
+        },
+        "basin_level_m": {
+          "rms": 0.0,
+          "max_abs": 0.0,
+          "final_difference": [
+            0.0,
+            0.0
+          ]
+        },
+        "coast_section_q_m3s": {
+          "rms": 0.0,
+          "max_abs": 0.0,
+          "final_difference": 0.0
+        }
+      }
+    },
+    {
+      "a": "tide_top-l8-dt60",
+      "b": "tide_bottom-l8-dt60",
+      "direction": "b minus a",
+      "common_samples": 1492,
+      "first_s": 0.0,
+      "last_s": 89424.0,
+      "common_time_sha256": "ef9268904a4bad3567bff9cbb926e70541a8d3116dda4a5efd4829d17d3a6c6e",
+      "metrics": {
+        "owner_dye_kg": {
+          "rms": 0.48436249347365296,
+          "max_abs": 1.1334885453934334,
+          "final_difference": [
+            -0.17392703731058567,
+            0.6419420334245984,
+            0.44218501302989743
+          ]
+        },
+        "basin_level_m": {
+          "rms": 0.0,
+          "max_abs": 0.0,
+          "final_difference": [
+            0.0,
+            0.0
+          ]
+        },
+        "coast_section_q_m3s": {
+          "rms": 0.0,
+          "max_abs": 0.0,
+          "final_difference": 0.0
+        }
+      }
+    }
+  ],
+  "grid_500_to_250m": {
+    "a": "tide_top-l4-dt60",
+    "b": "tide_dx-l4-dt60",
+    "direction": "b minus a",
+    "common_samples": 1492,
+    "first_s": 0.0,
+    "last_s": 89424.0,
+    "common_time_sha256": "ef9268904a4bad3567bff9cbb926e70541a8d3116dda4a5efd4829d17d3a6c6e",
+    "metrics": {
+      "owner_dye_kg": {
+        "rms": 6.01792576475293,
+        "max_abs": 15.447391113029823,
+        "final_difference": [
+          -7.465560674765365,
+          15.447391113029823,
+          -7.345900150128741
+        ]
+      },
+      "basin_level_m": {
+        "rms": 0.00010650588220172713,
+        "max_abs": 0.0003372447203275897,
+        "final_difference": [
+          -0.00018499768978585962,
+          4.576970359693178e-05
+        ]
+      },
+      "coast_section_q_m3s": {
+        "rms": 22.672227233186565,
+        "max_abs": 50.327008357503416,
+        "final_difference": -18.34036424465785
+      }
+    },
+    "physical_500m_cell_dye_kg": {
+      "rms": 2.9278218461785097,
+      "max_abs": 6.463234714218601,
+      "final_difference": [
+        -1.0692933074552613,
+        0.48009017351898464,
+        3.114762512920354,
+        5.164241894368859,
+        5.118621782520728,
+        3.1021481435607168,
+        0.5588771393871399,
+        -1.022057225791695
+      ]
+    },
+    "method": "Exact common time and owner totals; fine-cell inventories sum over exact pairs occupying each coarse500m cell. No spatial interpolation."
+  },
+  "coupling_tolerance_tenth": {
+    "a": "tide_top-l4-dt60",
+    "b": "tide_tolerance-l4-dt60",
+    "direction": "b minus a",
+    "common_samples": 1492,
+    "first_s": 0.0,
+    "last_s": 89424.0,
+    "common_time_sha256": "ef9268904a4bad3567bff9cbb926e70541a8d3116dda4a5efd4829d17d3a6c6e",
+    "metrics": {
+      "owner_dye_kg": {
+        "rms": 9.100217278637849e-06,
+        "max_abs": 2.6709532448876416e-05,
+        "final_difference": [
+          -1.1976165179561349e-05,
+          2.6674142787896926e-05,
+          -1.3917438296928708e-05
+        ]
+      },
+      "basin_level_m": {
+        "rms": 3.1372124509526824e-08,
+        "max_abs": 9.694878855270872e-08,
+        "final_difference": [
+          -7.592745987494709e-08,
+          2.0304483427935338e-08
+        ]
+      },
+      "coast_section_q_m3s": {
+        "rms": 0.0015692279385967492,
+        "max_abs": 0.003887330890620433,
+        "final_difference": 0.0020322034715718473
+      }
+    }
+  },
+  "mixing_on_minus_off": [
+    {
+      "a": "tide_top-l4-dt60",
+      "b": "tide_mixing-l4-dt60",
+      "direction": "b minus a",
+      "common_samples": 1492,
+      "first_s": 0.0,
+      "last_s": 89424.0,
+      "common_time_sha256": "ef9268904a4bad3567bff9cbb926e70541a8d3116dda4a5efd4829d17d3a6c6e",
+      "metrics": {
+        "owner_dye_kg": {
+          "rms": 0.07427624923168166,
+          "max_abs": 0.28077602036810845,
+          "final_difference": [
+            0.01452189137379456,
+            -0.03781528550328517,
+            0.2770744581514908
+          ]
+        },
+        "basin_level_m": {
+          "rms": 0.0,
+          "max_abs": 0.0,
+          "final_difference": [
+            0.0,
+            0.0
+          ]
+        },
+        "coast_section_q_m3s": {
+          "rms": 0.0,
+          "max_abs": 0.0,
+          "final_difference": 0.0
+        }
+      }
+    },
+    {
+      "a": "tide_top-l4-dt30",
+      "b": "tide_mixing-l4-dt30",
+      "direction": "b minus a",
+      "common_samples": 2982,
+      "first_s": 0.0,
+      "last_s": 89424.0,
+      "common_time_sha256": "bca5087cba969c96bd7c7c2e1b61e62fce50f0e98178c4fe7d5af19f72d26667",
+      "metrics": {
+        "owner_dye_kg": {
+          "rms": 0.07430776649285602,
+          "max_abs": 0.28112310818914565,
+          "final_difference": [
+            0.014536772920257235,
+            -0.03784493119897547,
+            0.2774190074883496
+          ]
+        },
+        "basin_level_m": {
+          "rms": 0.0,
+          "max_abs": 0.0,
+          "final_difference": [
+            0.0,
+            0.0
+          ]
+        },
+        "coast_section_q_m3s": {
+          "rms": 0.0,
+          "max_abs": 0.0,
+          "final_difference": 0.0
+        }
+      }
+    }
+  ],
+  "density_common_support": [
+    {
+      "a": "density_exchange-l2-dt60",
+      "b": "density_exchange-l4-dt60",
+      "direction": "b minus a",
+      "common_samples": 74,
+      "first_s": 0.0,
+      "last_s": 4380.0,
+      "common_time_sha256": "acccb3deabb1c7da57bd251a63196d38c1eb9bfc018415dab1bd81e7dd2d2921",
+      "metrics": {
+        "owner_dye_kg": {
+          "rms": 0.797635331685394,
+          "max_abs": 3.2841198929623854,
+          "final_difference": [
+            0.0,
+            -3.2841198929623374,
+            3.2841198929623854
+          ]
+        },
+        "basin_level_m": {
+          "rms": 0.003145922380088645,
+          "max_abs": 0.008977508773369891,
+          "final_difference": [
+            0.003977241977175083,
+            -0.0013422523172295087
+          ]
+        },
+        "coast_section_q_m3s": {
+          "rms": 899.077260087962,
+          "max_abs": 2624.5719161492543,
+          "final_difference": 1478.8869546836618
+        }
+      }
+    },
+    {
+      "a": "density_exchange-l2-dt60",
+      "b": "density_exchange-l8-dt60",
+      "direction": "b minus a",
+      "common_samples": 74,
+      "first_s": 0.0,
+      "last_s": 4380.0,
+      "common_time_sha256": "acccb3deabb1c7da57bd251a63196d38c1eb9bfc018415dab1bd81e7dd2d2921",
+      "metrics": {
+        "owner_dye_kg": {
+          "rms": 0.8098648770874864,
+          "max_abs": 3.4338454161247025,
+          "final_difference": [
+            0.0,
+            -3.4338454161245835,
+            3.4338454161247025
+          ]
+        },
+        "basin_level_m": {
+          "rms": 0.0021213109922077118,
+          "max_abs": 0.006763730122500533,
+          "final_difference": [
+            -0.0039784450126063575,
+            0.0001414225810307812
+          ]
+        },
+        "coast_section_q_m3s": {
+          "rms": 894.5084811330047,
+          "max_abs": 2024.2844342541061,
+          "final_difference": 1650.8116324999319
+        }
+      }
+    },
+    {
+      "a": "density_exchange-l4-dt60",
+      "b": "density_exchange-l8-dt60",
+      "direction": "b minus a",
+      "common_samples": 747,
+      "first_s": 0.0,
+      "last_s": 44712.0,
+      "common_time_sha256": "cc2aefe785908f8c5d8058e1a34353151ccb0cb8174d704ec87dba6097fd3434",
+      "metrics": {
+        "owner_dye_kg": {
+          "rms": 2.139494218785184,
+          "max_abs": 11.08516205748597,
+          "final_difference": [
+            0.0,
+            1.6607663176953124e-18,
+            2.842170943040401e-14
+          ]
+        },
+        "basin_level_m": {
+          "rms": 0.032553999849421665,
+          "max_abs": 0.10363001963572316,
+          "final_difference": [
+            0.07512629337652044,
+            -0.019326459798897133
+          ]
+        },
+        "coast_section_q_m3s": {
+          "rms": 1789.1074885422358,
+          "max_abs": 5036.32298869926,
+          "final_difference": -322.69420208046586
+        }
+      }
+    }
+  ],
+  "checkpoint": {
+    "expected": [
+      "moving",
+      "reversal"
+    ],
+    "records": [
+      {
+        "name": "reversal",
+        "time_s": 3480.0,
+        "velocity_norm": 0.009742433893864533,
+        "net_q_before": -22.75056938369307,
+        "net_q_after": 39.71712624130868
+      },
+      {
+        "name": "moving",
+        "time_s": 22380.0,
+        "velocity_norm": 0.08437715389008371,
+        "net_q_before": 1748.8082351185235,
+        "net_q_after": 1669.5945982853345
+      }
+    ]
+  },
+  "limitations": [
+    "Evidence audit passing does not turn failed/truncated cases into completed simulations.",
+    "Differences compare numerical solutions, not observation errors; log2 difference ratios do not establish an asymptotic convergence order.",
+    "No interpolation or masks trimmed to improve differences. Owner inventories and section-integrated Q have the same physical meaning across layer counts.",
+    "Only two along-channel grids are available; grid convergence is not established. Vertical refinement is not a lateral circulation model.",
+    "Top/bottom dye is passive dissolved material, not surface windage, settling or sediment-bound transport.",
+    "Counterflow counts refer to instantaneous recorded end-substep samples with opposite layer signs at one face, not independent events or durations.",
+    "Gross interface crossings can count recrossing material repeatedly and are not unique return fractions or spill probabilities.",
+    "Missing current/section/trajectory observations prohibit any observed Gate or real Bay/coast forecast skill claim."
+  ],
+  "input_sha256": {
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\results.json": "5c0892eb7738615d4b2393032f52eb838baca17adeffea27294f2a8c7a6da3d0",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\density_exchange-l2-dt60\\declaration.json": "7ec284741149ded15b81b41d6b8cd38a944260fae9ae3365bfef9bdda7109187",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\density_exchange-l2-dt60\\results.json": "0e4b58694f49beb8ec637250df5af211f563ee6bb94b24623bc026d066aca093",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\density_exchange-l2-dt60\\witness.npz": "772c7d9e8474c2117060d6a3de898e67f88d65786b6cef6d528293330c7262d3",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\density_exchange-l4-dt60\\declaration.json": "0783a04f2a724af22ba33d7b9706436e04334020f199a46fabf3b516347c87f8",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\density_exchange-l4-dt60\\results.json": "6e4c694949d60d8f263d88dff9fe0b9d4b96d00c9631edf8d977792fcce5d6f2",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\density_exchange-l4-dt60\\witness.npz": "6ce7c3f57cc216f75599e353aa52cabeb8c2aecbbe471ce15d603316985669bd",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\density_exchange-l8-dt60\\declaration.json": "2acbfbf6a1ca94c6c0ea87155568d9dfe466abc5cff77e81e4b0e286de510e09",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\density_exchange-l8-dt60\\results.json": "4cb4e48e58bc3cbb2fcf89b52a358867a5511532f9f001d24b62cdcc6ed2e544",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\density_exchange-l8-dt60\\witness.npz": "44ad2c62d7dbe6313653bb0dc260559be9b1fba35050d787a0d589144c11175a",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_homogeneous-l1-dt60\\declaration.json": "2bef38c6e9b40c33bd2513e976bb9ca8b2d3215cde465eb36181bcefe8bb1ef4",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_homogeneous-l1-dt60\\results.json": "363c671f66a58bb5f14139115a41ac92a144d5c2a824b1edda1a3b5289b7168d",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_homogeneous-l1-dt60\\witness.npz": "fe1358551858912877e1358eb3aa529596af61f72c5c3b1580f5e7e5b6b7d4fa",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_homogeneous-l2-dt60\\declaration.json": "e0ade47502d5de99135d138fe852dd5bebb451a378e5879c172265e0b056e99d",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_homogeneous-l2-dt60\\results.json": "46b4aa1c8b448435789172f6a79c6abb6724948c731c0aceee12ae6106aa11a7",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_homogeneous-l2-dt60\\witness.npz": "7145d5d3ff19a2bad2ad8d3d0be23c38acd0159720d95be75e965c2fb979963d",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_homogeneous-l4-dt60\\declaration.json": "71583ba784a0ce9f618f955445839aa1bb577c9b972cc405dbc1f57b68380139",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_homogeneous-l4-dt60\\results.json": "e43391e39be6a98fda75f23d6dddd14c0a89504e54f7aed1dc9c6c295cfa65ea",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_homogeneous-l4-dt60\\witness.npz": "6f66d0b6a524e09dbf2490345d8a5cbabe65845af6c13f18f890dbc24c4f7e74",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_homogeneous-l8-dt60\\declaration.json": "a458576a87914859793a185183ddbd2537f6be30ab9e8c42b9d88aba3147a439",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_homogeneous-l8-dt60\\results.json": "f90664be30241ac570461c2a9dca3df591765f747c971eca09f802384d3f5ce8",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_homogeneous-l8-dt60\\witness.npz": "8f4510a346822f8c649bbe611c68b552aa029479ef0943bc9fb925f289551758",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_stratified-l2-dt60\\declaration.json": "c8f75c4a1c82f921d0dae0ca40a27ab7b977dfc576ac6ce01665f634efcd6143",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_stratified-l2-dt60\\results.json": "3e450dcdeab1e5fac896138b6d182948c3a68280f1ae25cecd7265c058cc3fee",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_stratified-l2-dt60\\witness.npz": "41b7f858e90f4d404ea7308e5881edc78bc216ae11c2d211d04bfec7afcb08d9",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_stratified-l4-dt60\\declaration.json": "b74bc7cb11d5c988137dcd04b64da2b1ebe648cf88d95df295fe8cc010505e4b",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_stratified-l4-dt60\\results.json": "d646e3f19cf3b048ecb8f3f770d8c713156ff9c492d8366b9f8dc8c9e1e53b93",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_stratified-l4-dt60\\witness.npz": "ed765f3198b26f03c8574b2c2e9e034ece6309599c5c7619f60f85402580565c",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_stratified-l8-dt60\\declaration.json": "5005c08e79d9226e9e45ea5043e3b4ef4072e1a667beb3bd52e3b14049eff03e",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_stratified-l8-dt60\\results.json": "e3f79ba01a1d35b44432927ae1fc567e2cf3188485cdb868822ccff260818293",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_stratified-l8-dt60\\witness.npz": "bb029041f38eb1f3ca98aee3855048eb96d92107b5ba9130cdc2098ad0c82586",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_bottom-l1-dt60\\declaration.json": "81132f7b8a5572d3f837af47ce1a7a8641ed18c8ca0efdef831e6f29a80713cc",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_bottom-l1-dt60\\results.json": "dbd5cd2dc5ebe89073b0c2f0476a8805fce89691f0e85b3e33d09d529786719d",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_bottom-l1-dt60\\witness.npz": "24174e24d7173068e0acdcb2c7c9d802038ce308cbd5eb6850ebe445854b655b",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_bottom-l2-dt60\\declaration.json": "d7fdca2782e93c8f025ec997d0a28e83b40e744d965b6cf78b5f72cf0e978b92",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_bottom-l2-dt60\\results.json": "4fa0209a373b1407b3c4fa5f545bf054be984aba96167684e282c4dbb4b5c048",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_bottom-l2-dt60\\witness.npz": "d0d373e29d1a9193f9f19fac2730758c19a76541934ec2dad4e091f57950496b",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_bottom-l4-dt60\\declaration.json": "894b11275947300369258f885eef22c7e2f4b6f68409c0d92fb7583b768e18e4",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_bottom-l4-dt60\\results.json": "6f26d1c370ed692c916d0836c6db65660facb8a46c5a97b0603201f243daae82",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_bottom-l4-dt60\\witness.npz": "2f0da2b3c4b502aab4d16f21b733699af6c28b378d40a1fa6f9d66cfdf8d5ba4",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_bottom-l8-dt60\\declaration.json": "ec2de011c6386b61c4f0da874c371e7145be225730103c43d9daa81b4305d47a",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_bottom-l8-dt60\\results.json": "98322e746e02a2a90b3dc265f2a2c6c5842e42115fa40a14e9ed1959b45d364e",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_bottom-l8-dt60\\witness.npz": "da528fba763d7e005f572c260d58af8842a5a23a5ef1ff9c2477b8b9ed629797",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_constant-l4-dt60\\declaration.json": "af45c342f14f4d6f56bc9287eac6c34c848a5a39cdb87ba50306b09554676309",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_constant-l4-dt60\\results.json": "c6b1c0c7cf9a47690d581ce36b29606b7aef2170869a1e659667b9b359efb0c0",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_constant-l4-dt60\\witness.npz": "38cb2085ecafbf193381e825e6a5791e7d3d3c437234b880bdeeb31b6bee8266",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_dx-l4-dt60\\declaration.json": "67ee3c7541f5f59304960d7e7af9ab7bf2ac8e8681e097227a70785a3f088555",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_dx-l4-dt60\\results.json": "05999fea4d8b80ece0e7c50447dfac6d3c8c5480a6924ba763b45f279f40c24d",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_dx-l4-dt60\\witness.npz": "ff438b4f479ed7acea750209dab230361bae6e063a3820b844365e3646ef6110",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_mixing-l4-dt30\\declaration.json": "6c221aded3dacee37884000bb08753777cfe0e307054e3d9eb8ef01947c0e9b4",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_mixing-l4-dt30\\results.json": "4d69e03e8a6055b51c4d9235a69e93d074339d1442da3acb0bd9ac2cf1184cb8",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_mixing-l4-dt30\\witness.npz": "5bcb2ea3c831ee2bd91a8df558dea2b140d200637bf129fb9525902815bc0da7",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_mixing-l4-dt60\\declaration.json": "909b71928244c67567226615fa3c80710b70c086e995131f81d18f2a3f4f2f6a",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_mixing-l4-dt60\\results.json": "6010a1e8d4f94c7f13c24b33a3480169d6b442667e8e4ae9c2691f8d6fe8b419",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_mixing-l4-dt60\\witness.npz": "42ac813c365ad2fef75950b471181d04ffb08fb58e3df3efae767bcf43f365a3",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_tolerance-l4-dt60\\declaration.json": "7c9c2486d97056d8754a692cadcf4019d9fe79f399ca440503461622c59e153b",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_tolerance-l4-dt60\\results.json": "9c7fdb6c8506c8cb56021a53ff97f0670b92ef48a1da9fbf80901a71146b5fd9",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_tolerance-l4-dt60\\witness.npz": "a1fffaaff889cba30eba2a28aa2e63aaf91cc79aa438dfbf6f1ae77f96c3a61e",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l1-dt120\\declaration.json": "0dad3ed54c31c8a056c5c293920212a488ac560a6204ef7da742e117d16b111f",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l1-dt120\\results.json": "f1503819c91c1a08e842745c6324fa440009611b64b211f8278ce43196ab61a1",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l1-dt120\\witness.npz": "bfd7046d086da9dc771e712c3185ba456339334b166e59060a6df7752768ffc0",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l1-dt30\\declaration.json": "3d04a75f0dc881c036a3c25e90d84d2b63143c74db246226164f3fecf846b11f",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l1-dt30\\results.json": "2b412d357907565ec940c8c3dd298a6165678d2da8eceb08b2db01e2c4c28a8d",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l1-dt30\\witness.npz": "9470655c17e29dec84f60abd51e6b243b4e78149bfc8b6f39e221f48284ef490",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l1-dt60\\declaration.json": "a031e340cdf3c27c80056bd5a62d75ade873814f8b3a83b44d2bd3b0587cf2e3",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l1-dt60\\results.json": "7665472f4315e63c1fdf811cec1b75bb05ce228f60b9a11f4d653b7e49872b8b",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l1-dt60\\witness.npz": "24174e24d7173068e0acdcb2c7c9d802038ce308cbd5eb6850ebe445854b655b",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l2-dt120\\declaration.json": "0942158d621f0bbba48b3db1e16cff048456c9f7d2c540f28584d0e61d37ce17",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l2-dt120\\results.json": "de1e364bc1d18fbb0db3e53a11394b14a98e8ec2faae9375eb4945645cc7fef5",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l2-dt120\\witness.npz": "cacbed854d7b41cf89b30d670b9c535a5c3ce67208cb5e9a80a72c192cd84d7b",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l2-dt30\\declaration.json": "e14d847e876d65a557b09c60fb9e5419f5f896eeaa63e54a990571d536f35e3c",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l2-dt30\\results.json": "49eaaac3b444e8da5f8e494efdcdb56ca571751cf551ca360fc47edcf7b511d9",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l2-dt30\\witness.npz": "856e1fbaa9d7596661166dd873738767c955efc49abae1d85431213de7e1b7f2",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l2-dt60\\declaration.json": "cd4b2e411e7e62fb8fb328bb1b3c24dd8a68fcbf9506589e4afe776e7f1afa10",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l2-dt60\\results.json": "27c67b71451bcdcff20e042ddaff38d225010da3a95a31fc66ff3a73e9ac62ba",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l2-dt60\\witness.npz": "3b56d9db0181facc26dd2c75860c82c4d34dc1f26ae1d430e220b1cb01e984cd",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l4-dt120\\declaration.json": "589885efedf25254395c147ffc5281522116dea41c8642476e768ef4b59c3547",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l4-dt120\\results.json": "892a328f11b0ff5a138c8658b799bd0245d71d1f8578b67cebe522b789d5365b",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l4-dt120\\witness.npz": "d2e958d84fbdd723cea5b9075711e58fe5d9b21ba976350afa973678bd448e13",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l4-dt30\\declaration.json": "5d9910bf978467870f6ccd79dbe8d9c8f3681b3de29eb2272eae673e8a72e8fc",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l4-dt30\\results.json": "9f84d88281f912539f1109ebcd31242a2187ee8bf87e4797a4905b4688ce9d36",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l4-dt30\\witness.npz": "cf54193d3afcfd4cd23bf456bf28ea310ff976e4b6ec9fbedcdfbdd430a6b33a",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l4-dt60\\checkpoint-continuous.npz": "8019960ad099a8328a8e4ee6e273e9c7d5e056e59a6bde4eac1e33ed09a64348",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l4-dt60\\checkpoint-resumed.npz": "8019960ad099a8328a8e4ee6e273e9c7d5e056e59a6bde4eac1e33ed09a64348",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l4-dt60\\checkpoints.json": "1683f718a8ec1afba465157a18ae71753a9c244633b3c780723e1a02c0c8949b",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l4-dt60\\declaration.json": "ae64e95c7f3b308f877a661dab2e2bbb8c52fb9552c48fd2abda0a1c023e2341",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l4-dt60\\results.json": "e2d68f5358130a1b66c22a63982b39e40d9e894fce78ad0805230c3c20e3c212",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l4-dt60\\witness.npz": "c9e48a52aeea141027eeccc65240e6650859ead04c1b832a700cba443b463ce5",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l8-dt120\\declaration.json": "f6d8eeec538fd9979403f754c62aa5c952feb3fe830c2705edc3537f93152e70",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l8-dt120\\results.json": "26715646420eee6c5661be0cedb91ec5298ae912aeb67e9fe8a4766e325160cf",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l8-dt120\\witness.npz": "529a593423e05ffdd617adf1ab069e88a6465f621fcfea8a56005373c01da479",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l8-dt30\\declaration.json": "41e03e6d227dfb5d245f242023ede6277e2dc8543c6ca700ed7ce40dab5cd564",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l8-dt30\\results.json": "098fb559a47b70d6f6cc04f899ef95e1c9fbd88ff8373be7aca6bce12bd045ff",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l8-dt30\\witness.npz": "8e905f42e478ae3cb2e5e8ae50b59195151b103eedb6178f04c6309d80e47ad3",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l8-dt60\\declaration.json": "7f7d2bb4eebaa5aba1f7886db3b04dc0bef5aaa1e0a41cb817837d182d918802",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l8-dt60\\results.json": "e909774bfc9d58167e6b2551a07c1daba939134a9675f0186eddda69aa63d1f8",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l8-dt60\\witness.npz": "0861cbbc76de42bf3394117812c1a2b742b63dd6ab41cb151319d104fc4dce50",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\work\\FischerDeltaModelReturns\\tools\\validation\\gate_coupling_prototype\\audit.py": "b4f7840437eb9696f067f37e36e5126aaa44e1d4b5686ffaf39fd5cde50a3147",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\work\\FischerDeltaModelReturns\\tools\\validation\\gate_coupling_prototype\\evidence\\baseline-output.txt": "f1a2422ab3ebf1817fa66e6ab8dd4fa826593484e88b2e58e0814f710065c2c1",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\candidate-baseline.txt": "1d691cf99d4b74a2ffdee632d5485ac3ce3e11e968bba241ae55464b3d2d5816"
+  }
+}

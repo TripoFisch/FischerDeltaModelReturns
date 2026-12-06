@@ -10,6 +10,35 @@ Status, 1 Dec 2026:
 
 It is not part of the published model.
 
+## Update, 6 December 2026: scalar transport and bounded Gate coupling
+
+The native `layered` solver now carries one passive dissolved tracer using the
+same accepted water fluxes, dispersion and vertical exchange coefficients as
+salt. The tracer does not affect density or momentum. A salt donor-budget repair
+limits the combined outgoing advection and dispersion across all faces to the
+available donor inventory, using pre-transport concentrations. It removes the
+salt creation that a nonnegative inventory floor could previously conceal.
+
+The Python `Layered.advance` arguments and return shape are preserved, but the
+shared salt numerics are corrected. The additional `advance_transport` method
+exposes water, salt and tracer inflow/outflow amounts by port and layer. Existing
+callers therefore retain their interface, not numerical equivalence with the
+defective implementation. The dated experiments below describe their original
+executions; their field scores have not been rerun or revalidated by this repair.
+
+The [bounded Gate prototype](gate-strait-coast.md#bounded-prototype-6-december-2026)
+uses this solver between two finite storage columns. Accepted layer transfers
+have opposite signs at their two owners, and rejected coupling steps restore
+all owners without residual carry. Those columns are Bay/coast test doubles,
+not regional momentum models. Matching layer identities are not a general
+vertical overlap remap. The prototype is isothermal, carries only a dissolved
+passive scalar, and tests in-memory checkpoints rather than disk restarts.
+Its original matrix retains a failed density case; the bounded scalar-guess
+safeguard lets the replay complete while leaving previous successful cases unchanged.
+Grid and timestep sensitivity remain unresolved. It establishes no
+real-geometry replacement or observed Gate skill. The older network coupler
+described in section 7 retains its separate residual-carry contract.
+
 ## 0. Decisions, 1 Dec 2026
 
 The owner's, through the 2.0 planning session:

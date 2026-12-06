@@ -375,17 +375,17 @@
    "used": [
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 156,
+     "line": 185,
      "text": "Laws that depend on the layers' Richardson, Froude or Reynolds numbers are candidates, scored beside the constants (section 4a). Ellison and Turner (1959, ref:ellison1959) and Arita and Jirka (1987, r"
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 200,
+     "line": 229,
      "text": "| Arita and Jirka 1987 (ref:arita1987), as quoted in Krvavica et al. 2016, eqs. 29-30, p. 15 | λi = 0.076 (1 − Ri/√(Ri² + 0.25²)) + (2/Re)(z1/δu), with δu/z1 = (500/Re)^½ + 0.25/√(Ri² + 0.25²) [1 − (5"
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 640,
+     "line": 669,
      "text": "ref:arita1987, ref:sargent1987, ref:ellison1959: entrainment and friction laws and laboratory wedges (not obtainable)."
     },
     {
@@ -3263,12 +3263,12 @@
    "used": [
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 90,
+     "line": 119,
      "text": "Krvavica, Kožar, Travaš and Ožanić (2017, ref:krvavica2017) solve the two-layer equations in channels of irregular section by a finite-volume Q-scheme after Castro et al. (2004, ref:castro2004twolayer"
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 637,
+     "line": 666,
      "text": "ref:castro2004twolayer: Castro et al., 2004, the two-layer Q-scheme in irregular channels (through Krvavica et al.)."
     }
    ]
@@ -3374,12 +3374,12 @@
    "used": [
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 208,
+     "line": 237,
      "text": "Cenedese and Adduce's law (2010, ref:cenedese2010; quoted as Krvavica et al.'s eq. 31, p. 18) is a candidate once its C(Re) is read. The Ellison-Turner form is not used until an open source states it "
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 642,
+     "line": 671,
      "text": "ref:grubert1990, ref:cenedese2010: entrainment laws, used as quoted (not read)."
     }
    ]
@@ -4050,6 +4050,11 @@
      "file": "regions/sf-bay-delta/offshore_sources.toml",
      "line": 75,
      "text": "5. Waves. The San Francisco Bar buoy (CDIP 142, NDBC 46237, ref:cdip142):"
+    },
+    {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/bay.toml",
+     "line": 174,
+     "text": "Francisco Bar buoy (CDIP 142, NDBC 46237, ref:cdip142: significant height,"
     }
    ]
   },
@@ -4273,6 +4278,11 @@
      "file": "regions/sf-bay-delta/seabed.toml",
      "line": 102,
      "text": "ref = \"dartnell2014\"  # ref:dartnell2014"
+    },
+    {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/coast.toml",
+     "line": 28,
+     "text": "of the Farallones (#105; the slope's bathymetry, ref:dartnell2014). On WCOFS's"
     }
    ]
   },
@@ -4406,12 +4416,12 @@
    "used": [
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 54,
+     "line": 83,
      "text": "It moves with the tide.** On 11 Apr 2006, with the Rhine at about 4000 m³/s, the 2 psu salt reached 11 km from Hoek van Holland near the bed and 2 km near the surface at low-water slack, and 20 km and"
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 639,
+     "line": 668,
      "text": "ref:denijs2011: de Nijs, Pietrzak and Winterwerp, 2011, the Rotterdam Waterway's wedge surveyed."
     }
    ]
@@ -4877,12 +4887,12 @@
    "used": [
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 156,
+     "line": 185,
      "text": "Laws that depend on the layers' Richardson, Froude or Reynolds numbers are candidates, scored beside the constants (section 4a). Ellison and Turner (1959, ref:ellison1959) and Arita and Jirka (1987, r"
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 640,
+     "line": 669,
      "text": "ref:arita1987, ref:sargent1987, ref:ellison1959: entrainment and friction laws and laboratory wedges (not obtainable)."
     }
    ]
@@ -5243,17 +5253,17 @@
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 63,
+     "line": 92,
      "text": "Hugo B. Fischer's model of the Duwamish estuary (USGS Professional Paper 917, Part I, ref:fischer1975pp917) is a transport model on an assumed flow. In his words, \"no attempt has been made to solve th"
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 153,
+     "line": 182,
      "text": "| `entrainment-velocity` | w_e = E \\|Δu\\| | E fitted; the Duwamish's w_e was 9e-6 to 3e-5 m/s (Part II, p. 17) | ref:fischer1975pp917 |"
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 634,
+     "line": 663,
      "text": "ref:fischer1975pp917: Fischer (Part I) and Stoner, Haushild and McConnell (Part II), 1975, USGS Professional Paper 917."
     }
    ]
@@ -5824,12 +5834,12 @@
    "used": [
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 197,
+     "line": 226,
      "text": "| Grubert 1990 (ref:grubert1990), as quoted in Krvavica et al. 2016, p. 19 | E = 2.4 λ^(3/2)/Ri, λ = (2λi + λb)/2, valid 3.5 < Ri < 20 | half the observed E (median ratio 0.51); no skill in log E |"
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 642,
+     "line": 671,
      "text": "ref:grubert1990, ref:cenedese2010: entrainment laws, used as quoted (not read)."
     },
     {
@@ -6211,12 +6221,12 @@
    "used": [
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 220,
+     "line": 249,
      "text": "a marginal-stability closure, setting δ so that g' δ/Δu² ≈ 0.25 while mixing is active. In the Connecticut River's ebb mixing layer, the median gradient Richardson number was 0.25 (Holleman, Geyer and"
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 644,
+     "line": 673,
      "text": "ref:yang2019wedge, ref:holleman2016, ref:ralston2017mixing: the shear layer above the interface, marginal stability, and numerical mixing."
     }
    ]
@@ -6849,6 +6859,16 @@
      "file": "regions/sf-bay-delta/coast.toml",
      "line": 89,
      "text": "1969, ref:kenyon1969), the same at every node: measured at the San"
+    },
+    {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/bay.toml",
+     "line": 172,
+     "text": "(fdmr_runner.waves; Kenyon 1969, ref:kenyon1969) on the sea's side of the"
+    },
+    {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/coast.toml",
+     "line": 89,
+     "text": "1969, ref:kenyon1969), the same at every node: measured at the San"
     }
    ]
   },
@@ -6895,12 +6915,12 @@
    "used": [
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 145,
+     "line": 174,
      "text": "The wind** pushes the top layer: τ_w = ρ_air C_D |W| W along the channel, with Wu's drag coefficient, C_D = (0.8 + 0.065 W) × 10⁻³ (1982, ref:wu1982wind), as the flooded-area block takes it (`fdmr_mat"
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 645,
+     "line": 674,
      "text": "ref:knmi_uurgegevens, ref:wu1982wind: the wind and its drag."
     },
     {
@@ -6934,17 +6954,17 @@
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 90,
+     "line": 119,
      "text": "Krvavica, Kožar, Travaš and Ožanić (2017, ref:krvavica2017) solve the two-layer equations in channels of irregular section by a finite-volume Q-scheme after Castro et al. (2004, ref:castro2004twolayer"
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 152,
+     "line": 181,
      "text": "| `interfacial-quadratic-stress` | τ_i = ρ1 c_i \\|Δu\\| Δu | c_i fitted; Krvavica et al. found 2.5e-4 to 1.3e-3 in the Rječina (p. 57) | ref:schijf1953, ref:krvavica2017 |"
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 636,
+     "line": 665,
      "text": "ref:krvavica2017: Krvavica, Kožar, Travaš and Ožanić, 2017, the two-layer finite-volume solver and the Rječina."
     }
    ]
@@ -6963,17 +6983,17 @@
    "used": [
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 158,
+     "line": 187,
      "text": "Entrainment's momentum.** Krvavica et al. (2016, eqs. 17-18, p. 9-10, ref:krvavica2016efm) print +w_e u1 B_i in the upper layer's momentum and −w_e u2 B_i in the lower's, so the pair is not conserved "
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 170,
+     "line": 199,
      "text": "What the analytic and laboratory checks can and cannot show.** Krvavica et al. (2016, ref:krvavica2016efm) studied the Rječina's wedge in 22 steady surveys:"
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 641,
+     "line": 670,
      "text": "ref:krvavica2016efm: Krvavica, Travaš and Ožanić, 2016, the Rječina's friction and entrainment, and the laws quoted from it."
     },
     {
@@ -7007,7 +7027,7 @@
    "used": [
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 638,
+     "line": 667,
      "text": "ref:krvavica2018roe: Krvavica, Tuhtan and Jelenić, 2018, a closed-form Roe matrix (not read)."
     }
    ]
@@ -7077,6 +7097,16 @@
      "file": "regions/sf-bay-delta/offshore_sources.toml",
      "line": 34,
      "text": "2 and 3. NOAA's West Coast model (WCOFS, ROMS, ref:wcofs; ref:kurapov2022):"
+    },
+    {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/coast.toml",
+     "line": 3,
+     "text": "ref:kurapov2022), a ROMS model that assimilates satellite sea temperature,"
+    },
+    {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/coast.toml",
+     "line": 207,
+     "text": "currents (ref:kurapov2022), so this is not independent of the model. A"
     }
    ]
   },
@@ -7256,6 +7286,16 @@
     },
     {
      "file": "regions/sf-bay-delta/coast.toml",
+     "line": 169,
+     "text": "Memory 12 hours as the bay's (ref:largier1993); every run scores it on the"
+    },
+    {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/bay.toml",
+     "line": 34,
+     "text": "off northern California (ref:largier1993); every refit scores it, and the"
+    },
+    {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/coast.toml",
      "line": 169,
      "text": "Memory 12 hours as the bay's (ref:largier1993); every run scores it on the"
     }
@@ -7475,12 +7515,12 @@
    "used": [
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 184,
+     "line": 213,
      "text": "| Fraser (macrotidal) | 5e-4 | MacDonald and Geyer 2004 (ref:macdonald2004), as quoted in Krvavica et al. 2016, p. 22 |"
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 643,
+     "line": 672,
      "text": "ref:sorgard1990, ref:sorgard1991, ref:macdonald2004: field friction at stationary and tidal wedges, and the three-layer model."
     }
    ]
@@ -8596,6 +8636,11 @@
      "file": "regions/sf-bay-delta/coast.toml",
      "line": 12,
      "text": "and before that from NCEI's archive (ref:wcofs_ncei): measured 29 Nov 2026,"
+    },
+    {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/coast.toml",
+     "line": 12,
+     "text": "and before that from NCEI's archive (ref:wcofs_ncei): measured 29 Nov 2026,"
     }
    ]
   },
@@ -8831,6 +8876,26 @@
      "file": "regions/sf-bay-delta/offshore_sources.toml",
      "line": 18,
      "text": "Sources: the operational code's control files (ref:sfbofs_ctl), NOAA's model"
+    },
+    {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/bay.toml",
+     "line": 26,
+     "text": "the boundary's tilt (#105, ref:sfbofs_ctl; regions/sf-bay-delta/offshore_sources.toml). Regressed on the pseudo-stress of"
+    },
+    {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/bay.toml",
+     "line": 457,
+     "text": "offset (#105, ref:sfbofs_ctl), so there the check of the slow level is not"
+    },
+    {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/bay.toml",
+     "line": 498,
+     "text": "ref:sfbofs_ctl): this check is what judges them. Scored as a whole and in"
+    },
+    {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/coast.toml",
+     "line": 55,
+     "text": "that boundary, only the level (#105, ref:sfbofs_ctl). The issue asked for"
     }
    ]
   },
@@ -9147,6 +9212,11 @@
      "file": "regions/sf-bay-delta/offshore_sources.toml",
      "line": 34,
      "text": "2 and 3. NOAA's West Coast model (WCOFS, ROMS, ref:wcofs; ref:kurapov2022):"
+    },
+    {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/coast.toml",
+     "line": 2,
+     "text": "Operational Forecast System (WCOFS, ref:wcofs; Kurapov et al. 2022,"
     }
    ]
   },
@@ -9179,6 +9249,11 @@
      "file": "regions/sf-bay-delta/offshore_sources.toml",
      "line": 42,
      "text": "OPeNDAP from CO-OPS's THREDDS (ref:wcofs_thredds; about the last 30 days,"
+    },
+    {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/coast.toml",
+     "line": 11,
+     "text": "OPeNDAP, from CO-OPS's THREDDS (ref:wcofs_thredds, about the last 30 days)"
     }
    ]
   },
@@ -10301,6 +10376,11 @@
      "text": "Which pixels are water comes from the basemap's own OpenStreetMap water (ref:osm; the"
     },
     {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/bay.toml",
+     "line": 112,
+     "text": "OpenStreetMap (ref:osm; © OpenStreetMap contributors, ODbL), simplified to"
+    },
+    {
      "file": "tools/validation/marsh_storage/README.md",
      "line": 17,
      "text": "1. its outline, OpenStreetMap's (ref:osm);"
@@ -10408,6 +10488,11 @@
      "file": "regions/sf-bay-delta/offshore_sources.toml",
      "line": 82,
      "text": "384 h; the global 0.5 degree WW3 on ERDDAP (ref:ww3_global_erddap) only as an"
+    },
+    {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/bay.toml",
+     "line": 178,
+     "text": "(ref:ww3_global_erddap, PacIOOS's ERDDAP; about six days ahead), 37.5 N,"
     }
    ]
   },
@@ -10722,17 +10807,17 @@
    "used": [
     {
      "file": "crates/fdmr-math/src/layered/tests.rs",
-     "line": 316,
+     "line": 644,
      "text": "ref:ralston2017mixing): with entrainment and exchange off, a tide"
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 224,
+     "line": 253,
      "text": "Numerical mixing.** In a 3D model of the Connecticut River's wedge, numerical mixing was half to two thirds of the total (Ralston et al. 2017, ref:ralston2017mixing, abstract). The block carries salt "
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 644,
+     "line": 673,
      "text": "ref:yang2019wedge, ref:holleman2016, ref:ralston2017mixing: the shear layer above the interface, marginal stability, and numerical mixing."
     }
    ]
@@ -10928,12 +11013,12 @@
    "used": [
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 50,
+     "line": 79,
      "text": "The Nieuwe Waterweg runs 16.9 km from Hoek van Holland to Botlek, where the Oude Maas leaves it; the Nieuwe Maas runs on 23.5 km to Kinderdijk. In our network (`regions/rhine-meuse/tidal.json`, Rijksw"
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 648,
+     "line": 677,
      "text": "ref:rws_ddapi, ref:rws_bodemhoogte: Rijkswaterstaat's measurements and bed."
     },
     {
@@ -10976,12 +11061,12 @@
    "used": [
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 563,
+     "line": 592,
      "text": "All of it is Rijkswaterstaat's, public and keyless, through the WaterWebservices API (DDAPI 2.0, ref:rws_ddapi), the same service the model reads live."
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 648,
+     "line": 677,
      "text": "ref:rws_ddapi, ref:rws_bodemhoogte: Rijkswaterstaat's measurements and bed."
     },
     {
@@ -11413,7 +11498,7 @@
    "used": [
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 640,
+     "line": 669,
      "text": "ref:arita1987, ref:sargent1987, ref:ellison1959: entrainment and friction laws and laboratory wedges (not obtainable)."
     }
    ]
@@ -11501,22 +11586,22 @@
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 55,
+     "line": 84,
      "text": "It is not always a sharp wedge.** Schijf and Schönfeld, writing at Rijkswaterstaat, found Dutch tidal rivers' wedges to have \"inclined isohalinic surfaces, but without the sharp separation of salt and"
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 80,
+     "line": 109,
      "text": "Rijkswaterstaat's theory of two sharply separated layers (ref:schijf1953):"
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 152,
+     "line": 181,
      "text": "| `interfacial-quadratic-stress` | τ_i = ρ1 c_i \\|Δu\\| Δu | c_i fitted; Krvavica et al. found 2.5e-4 to 1.3e-3 in the Rječina (p. 57) | ref:schijf1953, ref:krvavica2017 |"
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 635,
+     "line": 664,
      "text": "ref:schijf1953: Schijf and Schönfeld, 1953, Rijkswaterstaat's two-layer theory."
     }
    ]
@@ -12020,7 +12105,7 @@
    "used": [
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 647,
+     "line": 676,
      "text": "ref:vanleer1974, ref:sweby1984: the flux limiter."
     },
     {
@@ -12130,12 +12215,12 @@
    "used": [
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 212,
+     "line": 241,
      "text": "That three-layer model is Sørgård's (1991, ref:sorgard1991): a fresh upper layer, a homogeneous saline lower layer and a mixing layer between them that thickens seaward, with wind, interfacial, bed an"
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 643,
+     "line": 672,
      "text": "ref:sorgard1990, ref:sorgard1991, ref:macdonald2004: field friction at stationary and tidal wedges, and the three-layer model."
     }
    ]
@@ -12154,12 +12239,12 @@
    "used": [
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 183,
+     "line": 212,
      "text": "| Glomma | 1.1e-4 to 2.7e-4 (profile fits); (4.2 ± 1.4)e-4 (Reynolds stress) | Sørgård, Martinsen and Aas 1990, abstract (ref:sorgard1990) |"
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 643,
+     "line": 672,
      "text": "ref:sorgard1990, ref:sorgard1991, ref:macdonald2004: field friction at stationary and tidal wedges, and the three-layer model."
     }
    ]
@@ -12206,6 +12291,11 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/bay.toml",
+     "line": 478,
+     "text": "ref:terrill2006). It covers the"
+    },
+    {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/bay.toml",
      "line": 478,
      "text": "ref:terrill2006). It covers the"
     }
@@ -13174,6 +13264,11 @@
      "file": "regions/sf-bay-delta/offshore_sources.toml",
      "line": 63,
      "text": "three months. The 500 m product (ref:hfradar) covers only the Bay and the"
+    },
+    {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/bay.toml",
+     "line": 477,
+     "text": "for legal use\"; ref:hfradar; Terrill et al. 2006, Proc. MTS/IEEE Oceans,"
     }
    ]
   },
@@ -13202,6 +13297,16 @@
      "file": "regions/sf-bay-delta/offshore_sources.toml",
      "line": 62,
      "text": "ref:hfradar_w2): hourly total vectors, each product a rolling window of about"
+    },
+    {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/bay.toml",
+     "line": 491,
+     "text": "ocean edge: the network's 2 km West Coast product (ref:hfradar_w2; the top"
+    },
+    {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/coast.toml",
+     "line": 204,
+     "text": "The currents against HF radar's 2 km West Coast product (ref:hfradar_w2; the"
     }
    ]
   },
@@ -13223,7 +13328,7 @@
     },
     {
      "file": "crates/fdmr-math/src/layered.rs",
-     "line": 71,
+     "line": 81,
      "text": "Seawater 1980 at zero pressure (UNESCO 1981, ref:unesco1981). It gives"
     },
     {
@@ -13233,12 +13338,12 @@
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 102,
+     "line": 131,
      "text": "ρ_k: its density, from S_k by UNESCO's equation of state (ref:unesco1981)."
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 646,
+     "line": 675,
      "text": "ref:unesco1981: the equation of state."
     },
     {
@@ -13874,7 +13979,7 @@
    "used": [
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 647,
+     "line": 676,
      "text": "ref:vanleer1974, ref:sweby1984: the flux limiter."
     },
     {
@@ -14443,12 +14548,12 @@
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 145,
+     "line": 174,
      "text": "The wind** pushes the top layer: τ_w = ρ_air C_D |W| W along the channel, with Wu's drag coefficient, C_D = (0.8 + 0.065 W) × 10⁻³ (1982, ref:wu1982wind), as the flooded-area block takes it (`fdmr_mat"
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 645,
+     "line": 674,
      "text": "ref:knmi_uurgegevens, ref:wu1982wind: the wind and its drag."
     },
     {
@@ -14472,12 +14577,12 @@
    "used": [
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 213,
+     "line": 242,
      "text": "In the laboratory, the centre of the shear layer lies above the density interface, the offset shrinking downstream (Yang, Tedford and Lawrence 2019, ref:yang2019wedge, abstract)."
     },
     {
      "file": "docs/design/salt-wedge.md",
-     "line": 644,
+     "line": 673,
      "text": "ref:yang2019wedge, ref:holleman2016, ref:ralston2017mixing: the shear layer above the interface, marginal stability, and numerical mixing."
     }
    ]

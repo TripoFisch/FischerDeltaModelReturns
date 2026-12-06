@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "frozen_at_utc": "2026-12-06T05:41:50Z",
+  "baseline_commit": "b300e3f4365d42664f6d6871988441b05890669d",
+  "classification": "synthetic interface and transport verification; no observed Gate skill",
+  "geometry": {"length_m": 4000, "width_m": 500, "depth_m": 40, "default_dx_m": 500, "basin_area_m2": [20000000, 80000000]},
+  "forcing": {"period_s": 44712, "tidal_amplitude_m": 0.5, "cycles": 2, "location": "external signed volume addition to coastal test column top layer", "boundary_density": "same homogeneous 30 psu unless case declares stratification", "temperature_c": 10},
+  "tol": {"level_m": 1e-8, "interface_m": 1e-8, "salinity_psu": 1e-8, "dye_kgm3": 1e-13},
+  "iteration": {"max_iter": 40, "relax": 0.7, "carry": 0, "failure": "restore all owners; retain failed case; no hidden retry"},
+  "laws": {"manning": 0.025, "interfacial": 0.001, "entrainment": 0.0, "exchange": 0.0, "instability_exchange": 0.0, "dispersion": 0.0, "courant": 0.7},
+  "cases": [
+    {"family": "still_homogeneous", "layers": [1, 2, 4, 8], "dt_s": [60], "duration_s": 3600, "constant_tracer_kgm3": 0.000002},
+    {"family": "still_stratified", "layers": [2, 4, 8], "dt_s": [60], "duration_s": 3600, "profile": "linear physical-depth salinity 20 to 32 psu, same every column", "constant_tracer_kgm3": 0.000002},
+    {"family": "tide_top", "layers": [1, 2, 4, 8], "dt_s": [120, 60, 30], "duration_s": 89424, "release_kg": 100, "release": "central quarter of Gate; physical top 10m projected conservatively into layers"},
+    {"family": "tide_bottom", "layers": [1, 2, 4, 8], "dt_s": [60], "duration_s": 89424, "release_kg": 100, "release": "central quarter of Gate; physical bottom 10m projected conservatively into layers"},
+    {"family": "tide_constant", "layers": [4], "dt_s": [60], "duration_s": 89424, "constant_tracer_kgm3": 0.000002},
+    {"family": "tide_mixing", "layers": [4], "dt_s": [60, 30], "duration_s": 89424, "release_kg": 100, "release": "same as tide_top", "exchange_ms": 0.0001},
+    {"family": "density_exchange", "layers": [2, 4, 8], "dt_s": [60], "duration_s": 44712, "bay_profile_psu": [18, 30], "coast_profile_psu": [30, 33], "release_kg": 100, "release": "same as tide_top"},
+    {"family": "tide_dx", "layers": [4], "dt_s": [60], "dx_m": 250, "duration_s": 89424, "release_kg": 100, "release": "same as tide_top"},
+    {"family": "tide_tolerance", "layers": [4], "dt_s": [60], "duration_s": 89424, "tolerance_multiplier": 0.1, "release_kg": 100, "release": "same as tide_top"}
+  ],
+  "checks": ["native old/new drainage and fanout salt defect", "per-step water/salt/dye closure and port reciprocity", "positivity and constant tracer", "ebb/flood gross exchanges and simultaneous layer counterflow", "dt/dx/layer/tolerance differences retained on common physical times", "in-memory checkpoint parity at moving and near-reversing states", "invalid inputs and forced nonconvergence leave state unchanged"],
+  "scope_limits": ["finite columns are storage test doubles, not Bay/coast momentum models", "one stack has no lateral momentum or headland circulation", "isothermal; no heat ledger", "one passive dissolved scalar only; settling, surface windage and bed inventories remain next-stage requirements", "matched layer index ports only; unrelated vertical meshes need conservative physical overlap mapping", "no measured current or spill skill; no new production Gate/coast model"]
+}
