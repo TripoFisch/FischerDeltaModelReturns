@@ -1,0 +1,32 @@
+binding-f.sh: OK
+binding-f-source.tar.gz: OK
+   Compiling target-lexicon v0.13.6
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling pyo3-build-config v0.30.1
+   Compiling libc v0.2.191
+   Compiling pyo3-ffi v0.30.1
+   Compiling pyo3-macros-backend v0.30.1
+   Compiling syn v3.0.10
+   Compiling heck v0.5.0
+   Compiling pyo3 v0.30.1
+    Checking once_cell v1.21.4
+    Checking fdmr-format v1.2.0 (/srv/fdmr-compute/research/gate-transport-candidate-20261206a/candidate-binding-f/crates/fdmr-format)
+    Checking fdmr-math v1.2.0 (/srv/fdmr-compute/research/gate-transport-candidate-20261206a/candidate-binding-f/crates/fdmr-math)
+    Checking fdmr-compute v1.2.0 (/srv/fdmr-compute/research/gate-transport-candidate-20261206a/candidate-binding-f/crates/fdmr-compute)
+   Compiling pyo3-macros v0.30.1
+    Checking fdmr-py v1.2.0 (/srv/fdmr-compute/research/gate-transport-candidate-20261206a/candidate-binding-f/crates/fdmr-py)
+error: calling `TransportAudit::default()` is more clear than this expression
+    --> crates/fdmr-py/src/lib.rs:2018:30
+     |
+2018 |             transport_audit: Default::default(),
+     |                              ^^^^^^^^^^^^^^^^^^ help: try: `TransportAudit::default()`
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#default_trait_access
+     = note: `-D clippy::default-trait-access` implied by `-D warnings`
+     = help: to override `-D warnings` add `#[allow(clippy::default_trait_access)]`
+
+error: could not compile `fdmr-py` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `fdmr-py` (lib test) due to 1 previous error

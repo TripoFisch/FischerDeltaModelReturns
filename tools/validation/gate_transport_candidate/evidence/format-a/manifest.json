@@ -1,0 +1,19 @@
+{
+  "created_utc": "2026-12-06T08:21:36.852126+00:00",
+  "purpose": "Formatting only; no candidate or baseline numerical execution",
+  "baseline": "48d8caff4752a5bdccb03a6e1ed72ba873e3e92b",
+  "files": {
+    "baseline.tar.gz": "b97da6a3faf4f6da632b76052f4f35943a86f1d4d1c72b0fef1a661424b04fff",
+    "candidate.tar.gz": "a403d63a8d35bdd57a0b15432d1312e7e616cdc0e3f4e8dfb17f8f96620cbce7",
+    "format.sh": "fbb2fe28aedc8c725c69ad8108bc41a3db25402951b46e390488dcf965f65abf"
+  },
+  "scope": "root-approved fixed minmod implementation; independent review before execution",
+  "caps": {
+    "cpu": 2,
+    "memory_bytes": 6442450944,
+    "swap_bytes": 0,
+    "seconds": 120,
+    "slice": "fdmr-research-hour.slice"
+  },
+  "next": "Return formatted source; freeze exact source and commands again before native tests"
+}

@@ -1,0 +1,2284 @@
+//! Python bindings to the math library and the published format
+//! (specification section 4.2).
+//!
+//! Thin wrappers only: every calculation lives in `fdmr-math` and every byte
+//! of the format in `fdmr-format`, so the model runner (Python) and the compute
+//! engine (Rust, in the browser) share the same code. The mesh tracer is the
+//! compute engine's own (`fdmr-compute`), for the runner's parcel runs (#110).
+//! Arguments and results are plain numbers, strings and lists.
+
+#![allow(clippy::needless_pass_by_value)] // PyO3 hands over owned lists
+
+use std::fs::File;
+use std::io::{BufReader, BufWriter};
+
+use fdmr_format::{Encoding, Field, FieldFile};
+use fdmr_math::saint_venant::{
+    Basin, Channel, Device, Element, Facing, Flooded, Forcing, Gate, Link, Network, Opening, Pool,
+    Section, Settings, Shape, State, Structure,
+};
+use fdmr_math::shallow2d::{Breach, Grid, Scheme, Side, Vegetation};
+use fdmr_math::{certainty, dispersion, geometry, parcel, routing, salinity, signal};
+use pyo3::exceptions::PyValueError;
+use pyo3::prelude::*;
+
+/// One field to write: (name, unit, quantised, values).
+type FieldSpec = (String, String, bool, Vec<f32>);
+
+/// Write a field file (`docs/format.md`). Values are `steps x layers x elements`,
+/// element index fastest; `NaN` means no value.
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+fn write_field_file(
+    path: String,
+    reach: String,
+    dims: u8,
+    elements: u32,
+    layers: u32,
+    steps: u32,
+    t0: i64,
+    step_s: u32,
+    fields: Vec<FieldSpec>,
+) -> PyResult<()> {
+    let file = FieldFile {
+        reach,
+        dims,
+        elements,
+        layers,
+        steps,
+        t0,
+        step_s,
+        fields: fields
+            .into_iter()
+            .map(|(name, unit, quantised, values)| Field {
+                name,
+                unit,
+                encoding: if quantised {
+                    Encoding::QuantisedI16
+                } else {
+                    Encoding::F32
+                },
+                values,
+            })
+            .collect(),
+    };
+    let mut w = BufWriter::new(File::create(&path)?);
+    file.write_to(&mut w)
+        .map_err(|e| PyValueError::new_err(e.to_string()))
+}
+
+/// Read a field file. Returns `(reach, dims, elements, layers, steps, t0, step_s,
+/// [(name, unit, values)])`.
+#[pyfunction]
+#[allow(clippy::type_complexity)]
+fn read_field_file(
+    path: String,
+) -> PyResult<(
+    String,
+    u8,
+    u32,
+    u32,
+    u32,
+    i64,
+    u32,
+    Vec<(String, String, Vec<f32>)>,
+)> {
+    let mut r = BufReader::new(File::open(&path)?);
+    let f = FieldFile::read_from(&mut r).map_err(|e| PyValueError::new_err(e.to_string()))?;
+    let fields = f
+        .fields
+        .into_iter()
+        .map(|x| (x.name, x.unit, x.values))
+        .collect();
+    Ok((
+        f.reach, f.dims, f.elements, f.layers, f.steps, f.t0, f.step_s, fields,
+    ))
+}
+
+/// Shear velocity √(g d S), m/s.
+#[pyfunction]
+fn shear_velocity(depth: f64, slope: f64) -> f64 {
+    dispersion::shear_velocity(depth, slope)
+}
+
+/// Fischer's longitudinal dispersion estimate, m²/s.
+#[pyfunction]
+fn fischer_k(velocity: f64, width: f64, depth: f64, shear_velocity: f64) -> f64 {
+    dispersion::fischer_k(velocity, width, depth, shear_velocity)
+}
+
+/// Godin's tidal filter (`fdmr_math::signal::godin`, ref:godin1972): the subtidal
+/// part of a series sampled `per_hour` times an hour; a NaN makes only the
+/// windows it falls in missing.
+#[pyfunction]
+fn godin(x: Vec<f64>, per_hour: f64) -> Vec<f64> {
+    fdmr_math::signal::godin(&x, per_hour)
+}
+
+/// How many samples at each end `godin` cannot fully average (`fdmr_math::signal::godin_edge`).
+#[pyfunction]
+fn godin_edge(per_hour: f64) -> usize {
+    fdmr_math::signal::godin_edge(per_hour)
+}
+
+/// `shear_velocity` for every depth at once (one slope), m/s.
+#[pyfunction]
+fn shear_velocities(depths: Vec<f64>, slope: f64) -> Vec<f64> {
+    depths
+        .iter()
+        .map(|&d| dispersion::shear_velocity(d, slope))
+        .collect()
+}
+
+/// `fischer_k` for every step at once, m²/s: the four lists the same length.
+#[pyfunction]
+fn fischer_ks(
+    velocity: Vec<f64>,
+    width: Vec<f64>,
+    depth: Vec<f64>,
+    shear_velocity: Vec<f64>,
+) -> PyResult<Vec<f64>> {
+    let n = velocity.len();
+    if width.len() != n || depth.len() != n || shear_velocity.len() != n {
+        return Err(pyo3::exceptions::PyValueError::new_err(
+            "velocity, width, depth and shear_velocity must be the same length",
+        ));
+    }
+    Ok((0..n)
+        .map(|i| dispersion::fischer_k(velocity[i], width[i], depth[i], shear_velocity[i]))
+        .collect())
+}
+
+/// `dispersion::transverse_mixing` (Deng et al.'s lateral mixing) for every
+/// step at once, m²/s: the four lists the same length.
+#[pyfunction]
+fn transverse_mixings(
+    velocity: Vec<f64>,
+    width: Vec<f64>,
+    depth: Vec<f64>,
+    shear_velocity: Vec<f64>,
+) -> PyResult<Vec<f64>> {
+    let n = velocity.len();
+    if width.len() != n || depth.len() != n || shear_velocity.len() != n {
+        return Err(pyo3::exceptions::PyValueError::new_err(
+            "velocity, width, depth and shear_velocity must be the same length",
+        ));
+    }
+    Ok((0..n)
+        .map(|i| dispersion::transverse_mixing(velocity[i], width[i], depth[i], shear_velocity[i]))
+        .collect())
+}
+
+/// How far below a release Fischer's dispersion holds, m (Fischer 1966, eq. 57, t/T > 6).
+#[pyfunction]
+fn fickian_distance(velocity: f64, length: f64, hydraulic_radius: f64, shear_velocity: f64) -> f64 {
+    dispersion::fickian_distance(velocity, length, hydraulic_radius, shear_velocity)
+}
+
+/// The engine's seeded random number generator (`fdmr_math::rng`), for the
+/// parcel steps below: the same seed gives the same draws as in Rust.
+#[pyclass(name = "Rng")]
+struct PyRng(fdmr_math::rng::Rng);
+
+#[pymethods]
+impl PyRng {
+    #[new]
+    fn new(seed: u64) -> Self {
+        Self(fdmr_math::rng::Rng::new(seed))
+    }
+
+    /// Uniform in [0, 1).
+    fn uniform(&mut self) -> f64 {
+        self.0.uniform()
+    }
+
+    /// Standard normal.
+    fn normal(&mut self) -> f64 {
+        self.0.normal()
+    }
+}
+
+/// The strength c of the cross-channel velocity profile (`dispersion::shear_profile_c`).
+#[pyfunction]
+fn shear_profile_c() -> f64 {
+    dispersion::shear_profile_c()
+}
+
+/// One step by the shear across a channel (`parcel::step_shear`): returns
+/// (chainage m, place across −1 to 1).
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+fn step_shear(
+    x: f64,
+    lat: f64,
+    u: f64,
+    c: f64,
+    eps: f64,
+    width: f64,
+    dt: f64,
+    mut rng: PyRefMut<'_, PyRng>,
+) -> (f64, f64) {
+    parcel::step_shear(x, lat, u, c, eps, width, dt, &mut rng.0)
+}
+
+/// Whether a parcel is in dead-zone storage after a step (`parcel::dead_zone_switch`).
+#[pyfunction]
+fn dead_zone_switch(stored: bool, beta: f64, dt: f64, mut rng: PyRefMut<'_, PyRng>) -> bool {
+    parcel::dead_zone_switch(stored, beta, dt, &mut rng.0)
+}
+
+/// N parcels moved `steps` steps through a uniform reach in the engine's
+/// order (`parcel::move_in_reach`): returns their (chainages, places across,
+/// stored), the three lists the same length.
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+fn move_in_reach(
+    mut x: Vec<f64>,
+    mut lat: Vec<f64>,
+    mut stored: Vec<bool>,
+    u: f64,
+    width: f64,
+    eps: f64,
+    beta: f64,
+    dt: f64,
+    steps: u32,
+    seed: u64,
+) -> PyResult<(Vec<f64>, Vec<f64>, Vec<bool>)> {
+    if lat.len() != x.len() || stored.len() != x.len() {
+        return Err(PyValueError::new_err(
+            "x, lat and stored must be the same length",
+        ));
+    }
+    parcel::move_in_reach(
+        &mut x,
+        &mut lat,
+        &mut stored,
+        u,
+        width,
+        eps,
+        beta,
+        dt,
+        steps,
+        seed,
+    );
+    Ok((x, lat, stored))
+}
+
+/// When parcels released at the top of a uniform reach at the times
+/// `release`, s, reach its end (`parcel::reach_arrivals`), s; NaN if not by
+/// `t_end`.
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+fn reach_arrivals(
+    release: Vec<f64>,
+    length: f64,
+    u: f64,
+    width: f64,
+    eps: f64,
+    beta: f64,
+    dt: f64,
+    t_end: f64,
+    seed: u64,
+) -> Vec<f64> {
+    parcel::reach_arrivals(&release, length, u, width, eps, beta, dt, t_end, seed)
+}
+
+/// Fit y = a·Qᵇ. Returns (a, b, r², n) or None.
+#[pyfunction]
+fn fit_power_law(q: Vec<f64>, y: Vec<f64>) -> Option<(f64, f64, f64, usize)> {
+    geometry::fit_power_law(&q, &y).map(|f| (f.law.a, f.law.b, f.r2, f.n))
+}
+
+/// Lag (s) by which `downstream` follows `upstream`, or None.
+#[pyfunction]
+fn lag_by_cross_correlation(
+    upstream: Vec<f64>,
+    downstream: Vec<f64>,
+    step: f64,
+    max_lag_steps: usize,
+) -> Option<f64> {
+    signal::lag_by_cross_correlation(&upstream, &downstream, step, max_lag_steps)
+}
+
+/// (lag s, correlation at the peak) by which `downstream` follows `upstream`, or None.
+#[pyfunction]
+fn cross_correlation_peak(
+    upstream: Vec<f64>,
+    downstream: Vec<f64>,
+    step: f64,
+    max_lag_steps: usize,
+) -> Option<(f64, f64)> {
+    signal::cross_correlation_peak(&upstream, &downstream, step, max_lag_steps)
+}
+
+/// Route an inflow series down one segment (variable lag-and-route).
+#[pyfunction]
+fn route(
+    inflow: Vec<f64>,
+    step: f64,
+    travel_a: f64,
+    travel_b: f64,
+    atten_a: f64,
+    atten_b: f64,
+) -> Vec<f64> {
+    let seg = routing::SegmentRouting {
+        travel_a,
+        travel_b,
+        atten_a,
+        atten_b,
+    };
+    routing::route(&inflow, step, &seg)
+}
+
+/// Certainty of a reach's flow `t` s after now (negative for the past): 1 to the
+/// end of the solid forecast, then falling linearly to `floor` at `forecast_end`.
+#[pyfunction]
+fn certainty_at(t: f64, solid_until: f64, forecast_end: f64, floor: f64) -> f64 {
+    certainty::ReachCertainty {
+        solid_until,
+        forecast_end,
+        floor,
+    }
+    .at(t)
+}
+
+/// Practical salinity (psu) for each specific conductance (µS/cm at 25 °C).
+#[pyfunction]
+fn practical_salinity(specific_conductance: Vec<f64>) -> Vec<f64> {
+    specific_conductance
+        .into_iter()
+        .map(salinity::practical_salinity)
+        .collect()
+}
+
+/// A cross-section: levels, top widths and wetted perimeters (m).
+type SectionSpec = (Vec<f64>, Vec<f64>, Vec<f64>);
+/// A channel: up node, down node, length (m), Manning's n, its sections.
+type ChannelSpec = (usize, usize, f64, f64, Vec<SectionSpec>);
+/// An opening: node, `coef_in`, `coef_out` (m²), its prescribed parameter (-1
+/// for the orifice law), and the channel ends facing it: (channel, end 0/1, cosine).
+type OpeningSpec = (usize, f64, f64, i64, Vec<(usize, usize, f64)>);
+/// A pool: its basin (levels, areas), its openings, and the parameter giving
+/// a flow straight into it (-1 for none).
+type PoolSpec = ((Vec<f64>, Vec<f64>), Vec<OpeningSpec>, i64);
+/// A flooded area (`fdmr_math::shallow2d`): nx, ny, cell size (m), each cell's
+/// bed (m; NaN for land), each cell's Manning's n, its breaches (node,
+/// faces: cell and side, 0 west, 1 east, 2 south, 3 north, and each face's
+/// crest, m, where the breach stands on a bank, empty where it does not), the
+/// parameters giving the wind east and north (-1 for none), and its
+/// vegetation: each cell's type (an index into the types, -1 for none) and
+/// cover (0 to 1), and the types, each a name and its drag per unit depth at
+/// full cover (1/m). Empty lists for no vegetation.
+type FloodedSpec = (
+    usize,
+    usize,
+    f64,
+    Vec<f64>,
+    Vec<f64>,
+    Vec<(usize, Vec<(usize, u8)>, Vec<f64>)>,
+    (i64, i64),
+    (Vec<i64>, Vec<f64>, Vec<(String, f64)>),
+);
+/// A gate's device (`fdmr_math::saint_venant::Device`): shape (0 weir, 1
+/// pipe), width or radius (m), crest or invert (m), height (m), count,
+/// coefficients from -> to and to -> from, operating fractions the same.
+type DeviceSpec = (u8, f64, f64, f64, f64, f64, f64, f64, f64);
+/// A gate between two nodes: from node, to node, its devices, and its first
+/// parameter giving its settings (-1: they stand as given).
+type GateSpec = (usize, usize, Vec<DeviceSpec>, i64);
+/// A pool's opening made a gate: pool, opening, its devices, and its first
+/// parameter giving its settings (-1: they stand as given).
+type PoolGateSpec = (usize, usize, Vec<DeviceSpec>, i64);
+/// The start: node levels, each channel's point levels and flows, each element's unknowns.
+type Initial = (Vec<f64>, Vec<(Vec<f64>, Vec<f64>)>, Vec<Vec<f64>>);
+/// A node and its series, one value per step.
+type NodeSeries = Vec<(usize, Vec<f64>)>;
+/// Every `every` steps: node levels, each channel's end flows (up, down),
+/// each element's unknowns followed by the water it holds (m³), and, with
+/// `points`, each channel's state (`channel_state`), the start's first.
+type RunOutput = (Vec<Vec<f64>>, Vec<Vec<f64>>, Vec<Vec<f64>>, Vec<Vec<f64>>);
+
+/// Every channel's state, one after another: each point's level, then each
+/// point's flow, then the area at its two ends and the water it holds
+/// (`Network::channel_volumes`), for a transport model to be handed (#120).
+fn channel_state(net: &Network, s: &State) -> Vec<f64> {
+    let volumes = net.channel_volumes(s);
+    let mut out = Vec::new();
+    for (c, ch) in net.channels().iter().enumerate() {
+        let m = ch.sections.len();
+        out.extend_from_slice(&s.z[c]);
+        out.extend_from_slice(&s.q[c]);
+        out.push(ch.sections[0].props(s.z[c][0]).area);
+        out.push(ch.sections[m - 1].props(s.z[c][m - 1]).area);
+        out.push(volumes[c]);
+    }
+    out
+}
+
+fn structure(devices: Vec<DeviceSpec>, settings: i64) -> Structure {
+    Structure {
+        devices: devices
+            .into_iter()
+            .map(
+                |(shape, width, base, height, count, cf, cb, of, ob)| Device {
+                    shape: if shape == 1 { Shape::Pipe } else { Shape::Weir },
+                    width,
+                    base,
+                    height,
+                    count,
+                    coef: [cf, cb],
+                    op: [of, ob],
+                },
+            )
+            .collect(),
+        settings: usize::try_from(settings).ok(),
+    }
+}
+
+/// A network built from its specs, its state, and its forcing's series,
+/// stepped one step at a time.
+struct Run {
+    net: Network,
+    state: State,
+    forcing: Forcing,
+    set: Settings,
+    dt: f64,
+    steps: usize,
+    stage: NodeSeries,
+    inflow: NodeSeries,
+    params: Vec<(usize, usize, Vec<f64>)>,
+    next: usize,
+    /// The forcing at the last step's end: the next step's start, for a step
+    /// taken in parts (`Network::step_adaptive`).
+    before: Option<Forcing>,
+    /// Steps that needed parts.
+    in_parts: usize,
+}
+
+impl Run {
+    #[allow(clippy::too_many_arguments, clippy::too_many_lines)]
+    fn build(
+        nodes: usize,
+        channels: Vec<ChannelSpec>,
+        pools: Vec<PoolSpec>,
+        links: Vec<(usize, usize)>,
+        flooded: Vec<FloodedSpec>,
+        initial: Initial,
+        dt: f64,
+        steps: usize,
+        theta: f64,
+        tolerance: f64,
+        stage: NodeSeries,
+        inflow: NodeSeries,
+        params: Vec<(usize, usize, Vec<f64>)>,
+        gates: Vec<GateSpec>,
+        pool_gates: Vec<PoolGateSpec>,
+        midpoints: Vec<Vec<SectionSpec>>,
+        flooded_scheme: &str,
+    ) -> PyResult<Self> {
+        let err = PyValueError::new_err;
+        let flooded_scheme = flooded_scheme_of(flooded_scheme)?;
+        if !midpoints.is_empty() && midpoints.len() != channels.len() {
+            return Err(PyValueError::new_err(
+                "midpoints: one list per channel, or none",
+            ));
+        }
+        let mut mids = midpoints.into_iter();
+        let mut chans = Vec::with_capacity(channels.len());
+        for (i, (up, down, length, manning, secs)) in channels.into_iter().enumerate() {
+            let build = |secs: Vec<SectionSpec>| {
+                secs.into_iter()
+                    .map(|(z, w, p)| Section::new(z, w, p))
+                    .collect::<Result<Vec<_>, _>>()
+                    .map_err(|e| err(format!("channel {i}: {e}")))
+            };
+            let sections = build(secs)?;
+            let midpoints = build(mids.next().unwrap_or_default())?;
+            chans.push(Channel {
+                up,
+                down,
+                length,
+                manning,
+                sections,
+                midpoints,
+            });
+        }
+        let mut pool_list = Vec::with_capacity(pools.len());
+        for (i, ((z, a), ops, inflow)) in pools.into_iter().enumerate() {
+            let basin = Basin::new(z, a).map_err(|e| err(format!("pool {i}: {e}")))?;
+            let openings = ops
+                .into_iter()
+                .map(|(node, cin, cout, p, facing)| {
+                    let mut o = match usize::try_from(p) {
+                        Ok(k) => Opening::prescribed(node, k),
+                        Err(_) => Opening::orifice(node, cin, cout),
+                    };
+                    o.facing = facing
+                        .into_iter()
+                        .map(|(channel, end, cos)| Facing { channel, end, cos })
+                        .collect();
+                    o
+                })
+                .collect();
+            pool_list.push(Pool {
+                basin,
+                openings,
+                inflow: usize::try_from(inflow).ok(),
+            });
+        }
+        for (p, k, devices, settings) in pool_gates {
+            let o = pool_list
+                .get_mut(p)
+                .and_then(|pool| pool.openings.get_mut(k))
+                .ok_or_else(|| err(format!("pool {p} has no opening {k} to gate")))?;
+            *o = Opening::gated(o.node, structure(devices, settings));
+        }
+        let mut elements: Vec<Box<dyn Element>> = Vec::new();
+        for pool in pool_list {
+            elements.push(Box::new(pool));
+        }
+        for (from, to) in links {
+            elements.push(Box::new(Link { from, to, param: 0 }));
+        }
+        for (from, to, devices, settings) in gates {
+            elements.push(Box::new(Gate {
+                from,
+                to,
+                structure: structure(devices, settings),
+            }));
+        }
+        let first_flooded = elements.len();
+        for (nx, ny, dx, bed, manning, breaches, (wx, wy), (kinds, cover, types)) in flooded {
+            let cells = nx * ny;
+            if bed.len() != cells || manning.len() != cells {
+                return Err(err(
+                    "a flooded area needs a bed and a Manning's n per cell".to_string()
+                ));
+            }
+            let (kind, cover) = if kinds.is_empty() {
+                (vec![None; cells], vec![0.0; cells])
+            } else {
+                let bad = |k: &i64| usize::try_from(*k).is_ok_and(|k| k >= types.len());
+                if kinds.len() != cells || cover.len() != cells || kinds.iter().any(bad) {
+                    return Err(err(
+                        "a flooded area's vegetation needs a type and a cover per cell".to_string(),
+                    ));
+                }
+                let kind = kinds.iter().map(|&k| usize::try_from(k).ok()).collect();
+                (kind, cover)
+            };
+            let side = |s: u8| match s {
+                0 => Side::West,
+                1 => Side::East,
+                2 => Side::South,
+                _ => Side::North,
+            };
+            let grid = Grid {
+                nx,
+                ny,
+                dx,
+                bed: bed
+                    .into_iter()
+                    .map(|b| b.is_finite().then_some(b))
+                    .collect(),
+                manning,
+                kind,
+                cover,
+                vegetation: types
+                    .into_iter()
+                    .map(|(name, drag)| Vegetation { name, drag })
+                    .collect(),
+                scheme: flooded_scheme,
+            };
+            let breaches = breaches
+                .into_iter()
+                .map(|(node, faces, crest)| {
+                    if !crest.is_empty() && crest.len() != faces.len() {
+                        return Err(err("a breach on a bank needs a crest per face".to_string()));
+                    }
+                    Ok(Breach {
+                        node,
+                        faces: faces.into_iter().map(|(c, s)| (c, side(s))).collect(),
+                        crest,
+                    })
+                })
+                .collect::<PyResult<Vec<_>>>()?;
+            let wind = match (usize::try_from(wx), usize::try_from(wy)) {
+                (Ok(a), Ok(b)) => Some((a, b)),
+                _ => None,
+            };
+            elements.push(Box::new(Flooded {
+                grid,
+                breaches,
+                wind,
+            }));
+        }
+        let n_el = elements.len();
+        let net = Network::new(nodes, chans, elements).map_err(|e| err(e.to_string()))?;
+        let mut s = net.at_rest(0.0);
+        let (node_z, chan, el) = initial;
+        if node_z.len() != nodes || chan.len() != s.z.len() || el.len() != n_el {
+            return Err(err(
+                "the initial state does not match the network".to_string()
+            ));
+        }
+        s.node_z = node_z;
+        for (c, (z, q)) in chan.into_iter().enumerate() {
+            if z.len() != s.z[c].len() || q.len() != s.q[c].len() {
+                return Err(err(format!(
+                    "channel {c}: initial levels and flows need one per point"
+                )));
+            }
+            s.z[c] = z;
+            s.q[c] = q;
+        }
+        for (e, u) in el.into_iter().enumerate() {
+            if e >= first_flooded && u.len() == 1 {
+                // A flooded area starts from still water at the level given.
+                s.elements[e] = net.element_at_rest(e, u[0]);
+                continue;
+            }
+            if u.len() != s.elements[e].len() {
+                return Err(err(format!(
+                    "element {e}: initial unknowns of the wrong length"
+                )));
+            }
+            s.elements[e] = u;
+        }
+        let short = |v: &Vec<f64>| v.len() < steps;
+        if stage
+            .iter()
+            .chain(&inflow)
+            .any(|(n, v)| *n >= nodes || short(v))
+            || params.iter().any(|(e, _, v)| *e >= n_el || short(v))
+        {
+            return Err(err(
+                "a series names a node or element that is not there, or is shorter than the run"
+                    .to_string(),
+            ));
+        }
+        let mut forcing = Forcing::none(nodes);
+        forcing.params = vec![Vec::new(); n_el];
+        for (e, k, _) in &params {
+            if forcing.params[*e].len() <= *k {
+                forcing.params[*e].resize(k + 1, 0.0);
+            }
+        }
+        Ok(Self {
+            net,
+            state: s,
+            forcing,
+            set: Settings {
+                theta,
+                tolerance,
+                max_iterations: 40,
+            },
+            dt,
+            steps,
+            stage,
+            inflow,
+            params,
+            next: 0,
+            before: None,
+            in_parts: 0,
+        })
+    }
+
+    /// The next step: its series' values, with `params` (element, parameter,
+    /// value) replacing theirs and `inflow` (node, m³/s) added. Returns
+    /// how many parts the step took (1 unless it failed whole).
+    fn step(&mut self, params: &[(usize, usize, f64)], inflow: &[(usize, f64)]) -> PyResult<usize> {
+        let err = PyValueError::new_err;
+        let i = self.next;
+        if i >= self.steps {
+            return Err(err(format!("the run has only {} steps", self.steps)));
+        }
+        let f = &mut self.forcing;
+        f.stage.iter_mut().for_each(|x| *x = None);
+        for (n, v) in &self.stage {
+            f.stage[*n] = Some(v[i]);
+        }
+        f.inflow.iter_mut().for_each(|x| *x = 0.0);
+        for (n, v) in &self.inflow {
+            f.inflow[*n] += v[i];
+        }
+        for (e, k, v) in &self.params {
+            f.params[*e][*k] = v[i];
+        }
+        for &(e, k, v) in params {
+            let p = f
+                .params
+                .get_mut(e)
+                .ok_or_else(|| err(format!("no element {e}")))?;
+            if p.len() <= k {
+                p.resize(k + 1, 0.0);
+            }
+            p[k] = v;
+        }
+        for &(n, v) in inflow {
+            *f.inflow
+                .get_mut(n)
+                .ok_or_else(|| err(format!("no node {n}")))? += v;
+        }
+        let before = self.before.take().unwrap_or_else(|| f.clone());
+        let taken = self
+            .net
+            .step_adaptive(&mut self.state, self.dt, &before, f, &self.set, HALVINGS)
+            .map_err(|e| err(format!("step {i}: {e}")))?;
+        if taken > 1 {
+            self.in_parts += 1;
+        }
+        self.before = Some(f.clone());
+        self.next += 1;
+        Ok(taken)
+    }
+
+    fn end_flows(&self) -> Vec<f64> {
+        self.state
+            .q
+            .iter()
+            .flat_map(|q| [q[0], q[q.len() - 1]])
+            .collect()
+    }
+}
+
+/// Run a channel network (`fdmr_math::saint_venant`) for `steps` steps of `dt`
+/// s. Elements are the pools, then one link per `links` entry (from node, to
+/// node; its flow is its parameter 0), then one gate per `gates` entry, then
+/// the flooded areas. `stage` sets nodes' levels, `inflow` brings flow to
+/// nodes (several entries for one node add), `params` gives (element,
+/// parameter, series). All series hold a value per step. `pool_gates` makes
+/// pools' openings gates. With `points`, every channel's state is returned
+/// too, at the start and every `every` steps; without, that list is empty.
+/// `midpoints` gives each channel a section at the middle of each reach
+/// between its points (`Channel::midpoints`), or none (empty), for every
+/// channel or for none.
+#[pyfunction]
+#[pyo3(signature = (nodes, channels, pools, links, flooded, initial, dt, steps, every, theta, tolerance,
+                    stage, inflow, params, points = false, gates = Vec::new(), pool_gates = Vec::new(),
+                    midpoints = Vec::new(), flooded_scheme = "semi-implicit"))]
+#[allow(clippy::too_many_arguments, clippy::type_complexity)]
+fn saint_venant_run(
+    nodes: usize,
+    channels: Vec<ChannelSpec>,
+    pools: Vec<PoolSpec>,
+    links: Vec<(usize, usize)>,
+    flooded: Vec<FloodedSpec>,
+    initial: Initial,
+    dt: f64,
+    steps: usize,
+    every: usize,
+    theta: f64,
+    tolerance: f64,
+    stage: NodeSeries,
+    inflow: NodeSeries,
+    params: Vec<(usize, usize, Vec<f64>)>,
+    points: bool,
+    gates: Vec<GateSpec>,
+    pool_gates: Vec<PoolGateSpec>,
+    midpoints: Vec<Vec<SectionSpec>>,
+    flooded_scheme: &str,
+) -> PyResult<RunOutput> {
+    let mut run = Run::build(
+        nodes,
+        channels,
+        pools,
+        links,
+        flooded,
+        initial,
+        dt,
+        steps,
+        theta,
+        tolerance,
+        stage,
+        inflow,
+        params,
+        gates,
+        pool_gates,
+        midpoints,
+        flooded_scheme,
+    )?;
+    let every = every.max(1);
+    let (mut out_z, mut out_q, mut out_e) = (Vec::new(), Vec::new(), Vec::new());
+    let mut out_p = Vec::new();
+    if points {
+        out_p.push(channel_state(&run.net, &run.state));
+    }
+    for i in 0..steps {
+        run.step(&[], &[])?;
+        if (i + 1) % every == 0 {
+            out_z.push(run.state.node_z.clone());
+            out_q.push(run.end_flows());
+            out_e.push(run.net.element_summary(&run.state));
+            if points {
+                out_p.push(channel_state(&run.net, &run.state));
+            }
+        }
+    }
+    if run.in_parts > 0 {
+        eprintln!(
+            "saint_venant_run: {} of {steps} steps taken in parts",
+            run.in_parts
+        );
+    }
+    Ok((out_z, out_q, out_e, out_p))
+}
+
+/// A flooded area's scheme by its name (#174).
+fn flooded_scheme_of(name: &str) -> PyResult<Scheme> {
+    match name {
+        "semi-implicit" => Ok(Scheme::SemiImplicit),
+        "explicit" => Ok(Scheme::Explicit),
+        _ => Err(PyValueError::new_err(format!(
+            "no flooded-area scheme {name:?}: semi-implicit or explicit"
+        ))),
+    }
+}
+
+/// How many times a failing step is halved before the run gives up (#120):
+/// up to 16 parts.
+const HALVINGS: u32 = 4;
+
+/// The flow (m³/s) a gate's device passes from its `from` side to its `to`
+/// side with the water at `z_from` and `z_to` (m): DSM2's device laws
+/// (`fdmr_math::saint_venant::Device`).
+#[pyfunction]
+fn gate_device_flow(device: DeviceSpec, z_from: f64, z_to: f64) -> f64 {
+    structure(vec![device], -1).devices[0].flow(z_from, z_to)
+}
+
+/// Parcels on a mesh reach, moved by the compute engine's own tracer
+/// (`fdmr_compute::mesh::MeshTracer`), forward or back in time, for the
+/// runner's parcel runs (issue #110). Built like the browser's: node
+/// coordinates (m, planar), still depths (m), counter-clockwise triangles and
+/// open-sea and handoff edges as node lists (flat), each handoff edge's id.
+#[pyclass(unsendable)]
+struct MeshParcels {
+    t: fdmr_compute::mesh::MeshTracer,
+}
+
+#[pymethods]
+impl MeshParcels {
+    #[new]
+    #[allow(clippy::too_many_arguments)]
+    fn new(
+        x: Vec<f64>,
+        y: Vec<f64>,
+        depth: Vec<f64>,
+        triangles: Vec<usize>,
+        open: Vec<usize>,
+        handoff: Vec<usize>,
+        handoff_id: Vec<u32>,
+        start_time: f64,
+        seed: u64,
+        diffusivity: f64,
+    ) -> PyResult<Self> {
+        let topo = mesh_topology(x, y, depth, &triangles, &open, &handoff, &handoff_id)?;
+        Ok(Self {
+            t: fdmr_compute::mesh::MeshTracer::new(topo, start_time, seed, diffusivity),
+        })
+    }
+
+    /// Which triangles lie inside the mouth (area 0), one flag per triangle (#162, #197).
+    fn set_inside(&mut self, flags: Vec<bool>) {
+        self.t.set_inside(flags);
+    }
+
+    /// Tidal marsh and flats beside the mesh (#134): per unit, its mouth's
+    /// node, its reach about the mouth (m), and its table of levels (m, on
+    /// the mesh's datum) and the water it holds at each (m³).
+    fn set_storage(&mut self, units: Vec<(usize, f64, Vec<f64>, Vec<f64>)>) -> PyResult<()> {
+        let n = self.t.node_count();
+        if units
+            .iter()
+            .any(|(node, _, l, v)| *node >= n || l.len() != v.len() || l.len() < 2)
+        {
+            return Err(PyValueError::new_err(
+                "a storage unit needs a node of the mesh and a table of two rows or more",
+            ));
+        }
+        self.t.set_storage(&units);
+        Ok(())
+    }
+
+    /// The parcels' mass in each unit of storage, kg (#134).
+    fn stored_mass(&self) -> Vec<f64> {
+        self.t.stored_mass()
+    }
+
+    /// The water each unit of storage holds at `t`, m³ (#134).
+    fn storage_water(&self, t: f64) -> Vec<f64> {
+        self.t.storage_water(t)
+    }
+
+    /// The other areas each triangle lies in, a bit mask per triangle (#197).
+    fn set_areas(&mut self, masks: Vec<u8>) {
+        self.t.set_areas(&masks);
+    }
+
+    /// Each parcel's visits to area `k` (`fdmr_math::visits`), in the order of
+    /// `states`: (tag, first in, first out, time inside s, returns, in it now);
+    /// times NaN where not reached.
+    fn visits(&self, k: usize) -> PyResult<Vec<VisitRow>> {
+        check_area(k)?;
+        Ok(self
+            .t
+            .parcel_visits()
+            .iter()
+            .map(|v| visit_row(v, k))
+            .collect())
+    }
+
+    /// Each node's horizontal diffusivity, m²/s.
+    fn set_node_diffusivity(&mut self, k: Vec<f64>) -> PyResult<()> {
+        if k.len() != self.t.node_count() {
+            return Err(PyValueError::new_err("one diffusivity per node"));
+        }
+        self.t.set_node_diffusivity(k);
+        Ok(())
+    }
+
+    /// Load one day file (u, v, level at the nodes), from its path.
+    fn load_day(&mut self, path: &str) -> PyResult<()> {
+        let b = std::fs::read(path).map_err(|e| PyValueError::new_err(e.to_string()))?;
+        self.t
+            .load_day(&b)
+            .map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
+    /// Load one views file (`<day>.views.fdf`), from its path.
+    fn load_views(&mut self, path: &str) -> PyResult<()> {
+        let b = std::fs::read(path).map_err(|e| PyValueError::new_err(e.to_string()))?;
+        self.t
+            .load_views(&b)
+            .map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
+    /// One parcel at (x, y), moving from `start` (s) in `view` (0 the depth
+    /// mean, 1 the surface, 2 near the bed), labelled `tag` (kept in its
+    /// visits). False if the point is off the mesh.
+    #[pyo3(signature = (x, y, start, view, tag = 0))]
+    fn add_parcel(&mut self, x: f64, y: f64, start: f64, view: u8, tag: u32) -> bool {
+        add_one(&mut self.t, x, y, start, view, tag)
+    }
+
+    /// Load one wind file (`<day>.wind.fdf`), from its path (#114).
+    fn load_wind(&mut self, path: &str) -> PyResult<()> {
+        let b = std::fs::read(path).map_err(|e| PyValueError::new_err(e.to_string()))?;
+        self.t
+            .load_wind(&b)
+            .map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
+    /// The waves' surface Stokes drift at times `t`, the same at the nodes flagged (#114).
+    fn set_stokes(&mut self, t: Vec<f64>, u: Vec<f64>, v: Vec<f64>, nodes: Vec<bool>) {
+        self.t.set_stokes(t, u, v, nodes);
+    }
+
+    /// One floating parcel at (x, y) from `start`, in the surface view, with a
+    /// windage drawn between `low` and `high`; `leeway`: no Stokes drift added (#114).
+    #[allow(clippy::cast_possible_truncation)]
+    fn add_floating(
+        &mut self,
+        x: f64,
+        y: f64,
+        start: f64,
+        low: f64,
+        high: f64,
+        leeway: bool,
+    ) -> bool {
+        use fdmr_compute::mesh::{MeshRelease, View};
+        let w = fdmr_compute::Weathering {
+            floats: true,
+            windage: [low as f32, high as f32],
+            leeway,
+            ..fdmr_compute::Weathering::default()
+        };
+        let r = MeshRelease {
+            x,
+            y,
+            start,
+            duration: 0.0,
+            mass: 1.0,
+            weathering: w,
+            parcels: 1,
+        };
+        self.t.add_release_in(r, View::Surface)
+    }
+
+    fn set_time(&mut self, t: f64) {
+        self.t.set_time(t);
+    }
+
+    fn time(&self) -> f64 {
+        self.t.time()
+    }
+
+    /// Run forward to `t`.
+    fn step_to(&mut self, t: f64) {
+        self.t.step_to(t);
+    }
+
+    /// Run back in time to `t`.
+    fn step_back_to(&mut self, t: f64) {
+        self.t.step_back_to(t);
+    }
+
+    /// Each parcel: (x, y, fate, left): fate -1 in the water, 0 out to sea,
+    /// 1 + id handed on; `left` when it left (NaN while in).
+    fn states(&self) -> Vec<(f64, f64, i64, f64)> {
+        self.t.parcel_states()
+    }
+}
+
+/// (tag, first in, first out, time inside s, returns, in it now).
+type VisitRow = (u32, f64, f64, f64, u16, bool);
+/// (tag, x, y, fate, areas): `RegionParcels::states`.
+type StateRow = (u32, f64, f64, i64, u8);
+/// A `VisitRow` and whether the parcel is still in the water.
+type RegionVisitRow = (u32, f64, f64, f64, u16, bool, bool);
+
+fn visit_row(v: &fdmr_math::visits::Visits, k: usize) -> VisitRow {
+    (
+        v.tag,
+        v.first_in[k],
+        v.first_out[k],
+        v.inside_s[k],
+        v.returns[k],
+        v.now & (1 << k) != 0,
+    )
+}
+
+fn check_area(k: usize) -> PyResult<()> {
+    if k < fdmr_math::visits::AREAS {
+        Ok(())
+    } else {
+        Err(PyValueError::new_err("no such area"))
+    }
+}
+
+/// A mesh's topology from flat lists (`MeshParcels`).
+fn mesh_topology(
+    x: Vec<f64>,
+    y: Vec<f64>,
+    depth: Vec<f64>,
+    triangles: &[usize],
+    open: &[usize],
+    handoff: &[usize],
+    handoff_id: &[u32],
+) -> PyResult<fdmr_compute::mesh::MeshTopology> {
+    if !triangles.len().is_multiple_of(3)
+        || !open.len().is_multiple_of(2)
+        || handoff.len() != 2 * handoff_id.len()
+    {
+        return Err(PyValueError::new_err(
+            "triangles in threes, edges in twos, one id per handoff edge",
+        ));
+    }
+    Ok(fdmr_compute::mesh::MeshTopology {
+        x,
+        y,
+        depth,
+        tri: triangles.as_chunks::<3>().0.to_vec(),
+        open: open
+            .as_chunks::<2>()
+            .0
+            .iter()
+            .map(|e| (e[0], e[1]))
+            .collect(),
+        handoff: handoff
+            .as_chunks::<2>()
+            .0
+            .iter()
+            .zip(handoff_id)
+            .map(|(e, &id)| (e[0], e[1], id))
+            .collect(),
+    })
+}
+
+/// One unit parcel of water at (x, y) from `start`, in `view`, labelled `tag`.
+fn add_one(
+    t: &mut fdmr_compute::mesh::MeshTracer,
+    x: f64,
+    y: f64,
+    start: f64,
+    view: u8,
+    tag: u32,
+) -> bool {
+    use fdmr_compute::mesh::{MeshRelease, View};
+    let mut weathering = fdmr_compute::Weathering::default();
+    weathering.visits.tag = tag;
+    let r = MeshRelease {
+        x,
+        y,
+        start,
+        duration: 0.0,
+        mass: 1.0,
+        weathering,
+        parcels: 1,
+    };
+    let v = match view {
+        1 => View::Surface,
+        2 => View::Bed,
+        _ => View::Mean,
+    };
+    t.add_release_in(r, v)
+}
+
+/// Conservative parcels through the browser's river engine, on its published
+/// daily fields. The exported (time, mass) pairs are the complete downstream
+/// boundary hydrograph, including the tail, rather than just a mean travel time.
+#[pyclass(unsendable)]
+struct RiverParcels {
+    t: fdmr_compute::river::RiverTracer,
+}
+
+#[pymethods]
+impl RiverParcels {
+    #[new]
+    fn new(
+        starts: Vec<f64>,
+        ends: Vec<f64>,
+        widths: Vec<f64>,
+        start_time: f64,
+        seed: u64,
+    ) -> PyResult<Self> {
+        if starts.is_empty()
+            || starts.len() != ends.len()
+            || starts.len() != widths.len()
+            || !start_time.is_finite()
+            || starts[0] != 0.0
+            || starts
+                .iter()
+                .zip(&ends)
+                .any(|(&a, &b)| !a.is_finite() || !b.is_finite() || b <= a)
+            || widths.iter().any(|w| !w.is_finite() || *w <= 0.0)
+            || starts
+                .iter()
+                .skip(1)
+                .zip(&ends)
+                .any(|(&a, &b)| (a - b).abs() > 1e-6)
+        {
+            return Err(PyValueError::new_err(
+                "finite contiguous river elements from zero, with positive widths, required",
+            ));
+        }
+        let elements: Vec<_> = starts.into_iter().zip(ends).collect();
+        let mut t = fdmr_compute::river::RiverTracer::new(&elements, start_time, seed);
+        t.set_widths(&widths);
+        Ok(Self { t })
+    }
+
+    fn load_day(&mut self, path: &str) -> PyResult<()> {
+        let bytes = std::fs::read(path).map_err(|e| PyValueError::new_err(e.to_string()))?;
+        self.t
+            .load_day(&bytes)
+            .map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
+    #[pyo3(signature = (x, start, mass, parcels, duration = 0.0))]
+    fn add_release(
+        &mut self,
+        x: f64,
+        start: f64,
+        mass: f64,
+        parcels: u32,
+        duration: f64,
+    ) -> PyResult<()> {
+        if !x.is_finite()
+            || x < 0.0
+            || x >= self.t.length()
+            || !start.is_finite()
+            || start < self.t.time()
+            || !mass.is_finite()
+            || mass <= 0.0
+            || parcels == 0
+            || !duration.is_finite()
+            || duration < 0.0
+        {
+            return Err(PyValueError::new_err("finite positive mass and parcel count, a point inside the river and a non-past release required"));
+        }
+        self.t.add_release(fdmr_compute::river::Release {
+            x,
+            start,
+            duration,
+            mass,
+            parcels,
+            weathering: fdmr_compute::Weathering::default(),
+        });
+        Ok(())
+    }
+
+    /// A discrete upstream mass-time hydrograph, retained without replacing it
+    /// by a mean travel time or uniform-duration release. Entries enter at the
+    /// first engine step at or after their timestamp, as regional handoffs do.
+    fn add_hydrograph(&mut self, x: f64, times: Vec<f64>, masses: Vec<f64>) -> PyResult<()> {
+        if !x.is_finite()
+            || x < 0.0
+            || x >= self.t.length()
+            || times.is_empty()
+            || times.len() != masses.len()
+            || times.iter().any(|t| !t.is_finite() || *t < self.t.time())
+            || times.windows(2).any(|w| w[1] < w[0])
+            || masses.iter().any(|m| !m.is_finite() || *m <= 0.0)
+            || !masses.iter().sum::<f64>().is_finite()
+        {
+            return Err(PyValueError::new_err(
+                "finite ordered non-past times and aligned positive masses inside the river required",
+            ));
+        }
+        for (t, mass) in times.into_iter().zip(masses) {
+            self.t
+                .take_parcel(x, t, mass, fdmr_compute::Weathering::default());
+        }
+        Ok(())
+    }
+
+    fn step_to(&mut self, t: f64) -> PyResult<()> {
+        if !t.is_finite() || t < self.t.time() {
+            return Err(PyValueError::new_err(
+                "a finite nondecreasing time required",
+            ));
+        }
+        self.t.step_to(t);
+        Ok(())
+    }
+
+    fn time(&self) -> f64 {
+        self.t.time()
+    }
+
+    fn parcels(&self) -> (Vec<f64>, Vec<f64>) {
+        self.t.parcel_snapshot()
+    }
+
+    fn take_outflow(&mut self) -> Vec<(f64, f64)> {
+        self.t
+            .take_outflow()
+            .into_iter()
+            .map(|(t, mass, _)| (t, mass))
+            .collect()
+    }
+
+    fn mass_balance(&self) -> std::collections::HashMap<&'static str, f64> {
+        let b = self.t.mass_balance();
+        std::collections::HashMap::from([
+            ("released", b.released),
+            ("in_water", b.in_water),
+            ("past_end", b.past_end),
+            ("decayed", b.decayed),
+            ("to_air", b.to_air),
+            ("recovered", b.recovered),
+        ])
+    }
+}
+
+/// Parcels in a channel network (`fdmr_compute::network::NetworkTracer`), the
+/// browser's network engine, forward or back in time, for runs on the runner
+/// (a documented release traced back from the stations that saw it, #196).
+/// Built as the browser builds it from a network reach's geometry: each
+/// channel's upstream and downstream junction (indices) and length (m), the
+/// junction count, the sea junctions, the pool count, and each link's pool
+/// and junction. `dispersion` in m²/s. A conservative tracer: no weathering.
+#[pyclass(unsendable)]
+struct NetworkParcels {
+    t: fdmr_compute::network::NetworkTracer,
+    length: Vec<f64>,
+    pools: usize,
+}
+
+#[pymethods]
+impl NetworkParcels {
+    #[new]
+    #[allow(clippy::too_many_arguments)]
+    fn new(
+        up: Vec<usize>,
+        down: Vec<usize>,
+        length: Vec<f64>,
+        nodes: usize,
+        sea: Vec<usize>,
+        pools: usize,
+        link_pool: Vec<usize>,
+        link_node: Vec<usize>,
+        start_time: f64,
+        seed: u64,
+        dispersion: f64,
+    ) -> PyResult<Self> {
+        if up.len() != down.len() || up.len() != length.len() || link_pool.len() != link_node.len()
+        {
+            return Err(PyValueError::new_err(
+                "one up, down and length per channel; one pool and junction per link",
+            ));
+        }
+        if up
+            .iter()
+            .chain(&down)
+            .chain(&sea)
+            .chain(&link_node)
+            .any(|&n| n >= nodes)
+            || link_pool.iter().any(|&q| q >= pools)
+        {
+            return Err(PyValueError::new_err("a junction or pool out of range"));
+        }
+        let topo = fdmr_compute::network::Topology {
+            up,
+            down,
+            length: length.clone(),
+            nodes,
+            sea,
+            pools,
+            link_pool,
+            link_node,
+        };
+        Ok(Self {
+            t: fdmr_compute::network::NetworkTracer::new(topo, start_time, seed, dispersion),
+            length,
+            pools,
+        })
+    }
+
+    /// Load one day's channel file (`<day>.fdf`), from its path.
+    fn load_channels(&mut self, path: &str) -> PyResult<()> {
+        let b = std::fs::read(path).map_err(|e| PyValueError::new_err(e.to_string()))?;
+        self.t
+            .load_channels(&b)
+            .map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
+    /// Load one day's junction and pool file (`<day>.nodes.fdf`), from its path.
+    fn load_nodes(&mut self, path: &str) -> PyResult<()> {
+        let b = std::fs::read(path).map_err(|e| PyValueError::new_err(e.to_string()))?;
+        self.t
+            .load_nodes(&b)
+            .map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
+    /// Load one day's link file (`<day>.links.fdf`), from its path.
+    fn load_links(&mut self, path: &str) -> PyResult<()> {
+        let b = std::fs::read(path).map_err(|e| PyValueError::new_err(e.to_string()))?;
+        self.t
+            .load_links(&b)
+            .map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
+    /// Release `mass` as `parcels` parcels in channel `channel` at `fraction`
+    /// along it (0 its upstream junction), all at `start` (s), unless
+    /// `duration` (s) spreads them; each labelled `tag` (kept in its visits).
+    #[pyo3(signature = (channel, fraction, start, mass, parcels, duration = 0.0, tag = 0))]
+    #[allow(clippy::too_many_arguments)]
+    fn add_release(
+        &mut self,
+        channel: usize,
+        fraction: f64,
+        start: f64,
+        mass: f64,
+        parcels: usize,
+        duration: f64,
+        tag: u32,
+    ) -> PyResult<()> {
+        let Some(&length) = self.length.get(channel) else {
+            return Err(PyValueError::new_err("no such channel"));
+        };
+        let mut weathering = fdmr_compute::Weathering::default();
+        weathering.visits.tag = tag;
+        self.t.add_release(fdmr_compute::network::NetRelease {
+            at: fdmr_compute::network::Place::Channel(channel, fraction.clamp(0.0, 1.0) * length),
+            start,
+            duration,
+            mass,
+            weathering,
+            parcels,
+        });
+        Ok(())
+    }
+
+    /// The areas the whole network lies in, a bit mask (#197).
+    fn set_area(&mut self, mask: u8) {
+        self.t.set_area(mask);
+    }
+
+    /// The areas each channel, then each pool, lies in besides, a bit mask each (#197).
+    fn set_place_areas(&mut self, masks: Vec<u8>) -> PyResult<()> {
+        if masks.len() > self.length.len() + self.pools {
+            return Err(PyValueError::new_err(
+                "at most one mask per channel and pool",
+            ));
+        }
+        self.t.set_place_areas(&masks);
+        Ok(())
+    }
+
+    /// Every parcel's visits to area `k` that came into it, each once, in
+    /// the water or gone from the network (not those handed on):
+    /// (tag, first in, first out, time inside s, returns, in it now, still in the water).
+    fn visits(&self, k: usize) -> PyResult<Vec<RegionVisitRow>> {
+        check_area(k)?;
+        Ok(self
+            .t
+            .visits()
+            .filter(|(v, _)| v.ever & (1 << k) != 0)
+            .map(|(v, open)| {
+                let r = visit_row(v, k);
+                (r.0, r.1, r.2, r.3, r.4, r.5, open)
+            })
+            .collect())
+    }
+
+    fn set_time(&mut self, t: f64) {
+        self.t.set_time(t);
+    }
+
+    fn time(&self) -> f64 {
+        self.t.time()
+    }
+
+    /// Run forward to `t`.
+    fn step_to(&mut self, t: f64) {
+        self.t.step_to(t);
+    }
+
+    /// Run back in time to `t` (`fdmr_compute::backtrace`).
+    fn step_back_to(&mut self, t: f64) {
+        self.t.step_back_to(t);
+    }
+
+    /// The parcels in the water: each one's channel (pools follow the
+    /// channels: channels + pool) and fraction along it.
+    fn parcels(&self) -> (Vec<u32>, Vec<f32>) {
+        self.t.parcels()
+    }
+
+    /// The parcels traced back to a source since the last call, each as
+    /// (junction or pool, the number of junctions plus the pool's index; -1
+    /// the sea), the time it got there (s), and its mass. Forward, the
+    /// parcels that left by an export or the sea are not listed here.
+    fn came_from(&mut self) -> Vec<(i64, f64, f64)> {
+        use fdmr_compute::backtrace::Source;
+        self.t
+            .take_came_from()
+            .into_iter()
+            .map(|a| {
+                let at = match a.source {
+                    Source::Inflow(i) => i64::try_from(i).unwrap_or(i64::MAX),
+                    Source::Sea => -1,
+                };
+                (at, a.t, a.mass)
+            })
+            .collect()
+    }
+
+    /// The mass of the parcels in the water.
+    fn mass_in_water(&self) -> f64 {
+        self.t.mass_in_water()
+    }
+}
+
+/// Parcels on several mesh reaches joined edge to edge, run together as the
+/// browser runs them (`fdmr_compute::Region`): water that crosses a join
+/// carries on in the next mesh and can come back (issue #161). Each mesh is
+/// added as `MeshParcels` is built, and named by the index `add_mesh` gives.
+#[pyclass(unsendable)]
+struct RegionParcels {
+    meshes: Vec<fdmr_compute::region::Shared<fdmr_compute::mesh::MeshTracer>>,
+    region: fdmr_compute::region::Region,
+}
+
+impl RegionParcels {
+    fn mesh(&self, i: usize) -> PyResult<std::cell::RefMut<'_, fdmr_compute::mesh::MeshTracer>> {
+        self.meshes
+            .get(i)
+            .map(|m| m.borrow_mut())
+            .ok_or_else(|| PyValueError::new_err("no such mesh"))
+    }
+}
+
+#[pymethods]
+impl RegionParcels {
+    #[new]
+    fn new() -> Self {
+        Self {
+            meshes: Vec::new(),
+            region: fdmr_compute::region::Region::new(),
+        }
+    }
+
+    /// Add a mesh (as `MeshParcels`); returns its index.
+    #[allow(clippy::too_many_arguments)]
+    fn add_mesh(
+        &mut self,
+        x: Vec<f64>,
+        y: Vec<f64>,
+        depth: Vec<f64>,
+        triangles: Vec<usize>,
+        open: Vec<usize>,
+        handoff: Vec<usize>,
+        handoff_id: Vec<u32>,
+        start_time: f64,
+        seed: u64,
+        diffusivity: f64,
+    ) -> PyResult<usize> {
+        let topo = mesh_topology(x, y, depth, &triangles, &open, &handoff, &handoff_id)?;
+        let m = std::rc::Rc::new(std::cell::RefCell::new(
+            fdmr_compute::mesh::MeshTracer::new(topo, start_time, seed, diffusivity),
+        ));
+        self.meshes.push(m.clone());
+        Ok(self.region.add_mesh(m))
+    }
+
+    /// Mesh `i`'s handoff edge `edge` passes to mesh `to`, at the same point.
+    fn set_mesh_edge(&mut self, i: usize, edge: u32, to: usize) -> PyResult<()> {
+        if i >= self.meshes.len() || to >= self.meshes.len() {
+            return Err(PyValueError::new_err("no such mesh"));
+        }
+        self.region.set_mesh_edge(i, edge, to);
+        Ok(())
+    }
+
+    fn set_node_diffusivity(&mut self, i: usize, k: Vec<f64>) -> PyResult<()> {
+        let mut m = self.mesh(i)?;
+        if k.len() != m.node_count() {
+            return Err(PyValueError::new_err("one diffusivity per node"));
+        }
+        m.set_node_diffusivity(k);
+        Ok(())
+    }
+
+    /// Load one day file into mesh `i`, from its path.
+    fn load_day(&mut self, i: usize, path: &str) -> PyResult<()> {
+        let b = std::fs::read(path).map_err(|e| PyValueError::new_err(e.to_string()))?;
+        self.mesh(i)?
+            .load_day(&b)
+            .map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
+    /// Load one day file into mesh `i`, from its bytes.
+    fn load_day_bytes(&mut self, i: usize, b: Vec<u8>) -> PyResult<()> {
+        self.mesh(i)?
+            .load_day(&b)
+            .map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
+    fn set_inside(&mut self, i: usize, flags: Vec<bool>) -> PyResult<()> {
+        self.mesh(i)?.set_inside(flags);
+        Ok(())
+    }
+
+    fn set_areas(&mut self, i: usize, masks: Vec<u8>) -> PyResult<()> {
+        self.mesh(i)?.set_areas(&masks);
+        Ok(())
+    }
+
+    /// One parcel on mesh `i` (as `MeshParcels.add_parcel`).
+    #[pyo3(signature = (i, x, y, start, view, tag = 0))]
+    fn add_parcel(
+        &mut self,
+        i: usize,
+        x: f64,
+        y: f64,
+        start: f64,
+        view: u8,
+        tag: u32,
+    ) -> PyResult<bool> {
+        let mut m = self.mesh(i)?;
+        Ok(add_one(&mut m, x, y, start, view, tag))
+    }
+
+    fn time(&self) -> f64 {
+        self.region.time()
+    }
+
+    /// Run every mesh on to `t` together. Unsupported phase transfers are
+    /// censored in the ledger and fail explicitly instead of relabelling mass.
+    fn step_to(&mut self, t: f64) -> PyResult<()> {
+        self.region.step_to(t);
+        let unsupported = self.region.balance().unsupported_at_join;
+        if unsupported > 0.0 {
+            return Err(PyValueError::new_err(format!(
+                "Incomplete transport: {unsupported} kg censored at a join without sediment-bound transport"
+            )));
+        }
+        Ok(())
+    }
+
+    /// The parcels on mesh `i` now: (tag, x, y, fate, areas): fate -1 in the
+    /// water, 0 out to sea (until its record is let go), 1 + id handed on;
+    /// `areas` the bit mask of the areas it is in.
+    fn states(&self, i: usize) -> PyResult<Vec<StateRow>> {
+        let m = self.mesh(i)?;
+        Ok(m.parcel_states()
+            .into_iter()
+            .zip(m.parcel_visits())
+            .map(|((x, y, fate, _), v)| (v.tag, x, y, fate, v.now))
+            .collect())
+    }
+
+    /// Every parcel's visits to area `k`, each once, in whichever mesh holds
+    /// it or let it go out to sea (`fdmr_compute::Region::visits`):
+    /// (tag, first in, first out, time inside s, returns, in it now, still in the water).
+    fn visits(&self, k: usize) -> PyResult<Vec<RegionVisitRow>> {
+        check_area(k)?;
+        let mut out = Vec::new();
+        for m in &self.meshes {
+            for (v, open) in m.borrow().visits() {
+                if v.ever & (1 << k) != 0 {
+                    let r = visit_row(v, k);
+                    out.push((r.0, r.1, r.2, r.3, r.4, r.5, open));
+                }
+            }
+        }
+        Ok(out)
+    }
+
+    /// Mass that crossed a join with nowhere to go on it, kg (each parcel 1).
+    fn lost_at_join(&self) -> f64 {
+        self.region.balance().lost_at_join
+    }
+
+    /// Censored mass whose phase the receiving reach cannot transport, kg.
+    /// Not a prediction of physical removal; positive means an incomplete run.
+    fn unsupported_at_join(&self) -> f64 {
+        self.region.balance().unsupported_at_join
+    }
+
+    /// Whether all handoffs were represented, not a claim of forecast accuracy.
+    fn transport_complete(&self) -> bool {
+        self.region.balance().transport_complete()
+    }
+
+    /// Set every mesh's clock (no parcel moves): to start a backward run from
+    /// a later time, before adding the parcels to trace (#196).
+    fn set_time(&mut self, t: f64) {
+        for m in &self.meshes {
+            m.borrow_mut().set_time(t);
+        }
+    }
+
+    /// Run every mesh back in time to `t` together, passing parcels back
+    /// across the joins (#196, `fdmr_compute::Region::step_back_to`).
+    fn step_back_to(&mut self, t: f64) -> PyResult<()> {
+        self.region.step_back_to(t);
+        let unsupported = self.region.balance().unsupported_at_join;
+        if unsupported > 0.0 {
+            return Err(PyValueError::new_err(format!(
+                "Incomplete transport: {unsupported} kg censored at a join without sediment-bound transport"
+            )));
+        }
+        Ok(())
+    }
+
+    /// The water traced back out by the open sea so far (#196): (mesh, tag,
+    /// when it came in s, mass).
+    fn came_from(&self) -> Vec<(usize, u32, f64, f64)> {
+        use fdmr_compute::region::Reach;
+        self.region
+            .came_from()
+            .iter()
+            .filter_map(|(r, a)| match *r {
+                Reach::Mesh(i) => Some((i, a.tag, a.t, a.mass)),
+                Reach::Network(_) => None,
+            })
+            .collect()
+    }
+
+    /// The mass of the parcels in the meshes' water, whenever released (each parcel 1).
+    fn mass_in_water(&self) -> f64 {
+        self.region.mass_in_water_back()
+    }
+}
+
+/// The same network as `saint_venant_run`, stepped one step at a time from
+/// Python, so that something outside the solver (an operating rule) can
+/// look at the water between steps and change what the next step is given.
+#[pyclass(unsendable)]
+struct SaintVenant {
+    run: Run,
+    /// A saved state, forcing and step count: a step to be taken again
+    /// (a block coupled at a port and iterated, #179).
+    saved: Option<(State, Option<Forcing>, usize, usize)>,
+}
+
+impl SaintVenant {
+    /// Flooded area `k` (in the order they were given) and its element index.
+    fn flooded(&self, k: usize) -> PyResult<(usize, &Flooded)> {
+        self.run
+            .net
+            .flooded_areas()
+            .get(k)
+            .copied()
+            .ok_or_else(|| PyValueError::new_err(format!("no flooded area {k}")))
+    }
+}
+
+#[pymethods]
+impl SaintVenant {
+    #[new]
+    #[pyo3(signature = (nodes, channels, pools, links, flooded, initial, dt, steps, theta, tolerance,
+                        stage, inflow, params, gates = Vec::new(), pool_gates = Vec::new(),
+                        midpoints = Vec::new(), flooded_scheme = "semi-implicit"))]
+    #[allow(clippy::too_many_arguments)]
+    fn new(
+        nodes: usize,
+        channels: Vec<ChannelSpec>,
+        pools: Vec<PoolSpec>,
+        links: Vec<(usize, usize)>,
+        flooded: Vec<FloodedSpec>,
+        initial: Initial,
+        dt: f64,
+        steps: usize,
+        theta: f64,
+        tolerance: f64,
+        stage: NodeSeries,
+        inflow: NodeSeries,
+        params: Vec<(usize, usize, Vec<f64>)>,
+        gates: Vec<GateSpec>,
+        pool_gates: Vec<PoolGateSpec>,
+        midpoints: Vec<Vec<SectionSpec>>,
+        flooded_scheme: &str,
+    ) -> PyResult<Self> {
+        Ok(Self {
+            run: Run::build(
+                nodes,
+                channels,
+                pools,
+                links,
+                flooded,
+                initial,
+                dt,
+                steps,
+                theta,
+                tolerance,
+                stage,
+                inflow,
+                params,
+                gates,
+                pool_gates,
+                midpoints,
+                flooded_scheme,
+            )?,
+            saved: None,
+        })
+    }
+
+    /// Keep the state now, to come back to with `restore`.
+    fn save(&mut self) {
+        self.saved = Some((
+            self.run.state.clone(),
+            self.run.before.clone(),
+            self.run.next,
+            self.run.in_parts,
+        ));
+    }
+
+    /// Go back to the state `save` kept (it stays kept).
+    fn restore(&mut self) -> PyResult<()> {
+        let (s, b, n, p) = self
+            .saved
+            .clone()
+            .ok_or_else(|| PyValueError::new_err("nothing saved"))?;
+        self.run.state = s;
+        self.run.before = b;
+        self.run.next = n;
+        self.run.in_parts = p;
+        Ok(())
+    }
+
+    /// Take the next step. `params` (element, parameter, value) replace that
+    /// step's values, `inflow` (node, m³/s) adds to its flows. Returns how
+    /// many parts the step took (1 unless it failed whole and was halved).
+    fn step(
+        &mut self,
+        params: Vec<(usize, usize, f64)>,
+        inflow: Vec<(usize, f64)>,
+    ) -> PyResult<usize> {
+        self.run.step(&params, &inflow)
+    }
+
+    /// Steps taken so far.
+    fn taken(&self) -> usize {
+        self.run.next
+    }
+
+    /// Each node's level, m.
+    fn node_levels(&self) -> Vec<f64> {
+        self.run.state.node_z.clone()
+    }
+
+    /// Each channel's end flows (upstream, downstream), m³/s, flattened.
+    fn end_flows(&self) -> Vec<f64> {
+        self.run.end_flows()
+    }
+
+    /// Each element's unknowns followed by the water it holds (m³), flattened.
+    fn elements(&self) -> Vec<f64> {
+        self.run.net.element_summary(&self.run.state)
+    }
+
+    /// Every channel's state now, as `saint_venant_run` gives it with
+    /// `points` (`channel_state`): for a tidefile written from a stepped
+    /// run (#120).
+    fn points(&self) -> Vec<f64> {
+        channel_state(&self.run.net, &self.run.state)
+    }
+
+    /// Flooded area `k`'s layout (#174): its cells with a bed (grid
+    /// numbers), its faces between two of them (west or south cell, east or
+    /// north cell, as indices into the cells), and its breaches' faces
+    /// (breach, cell, sign into the area). `block_water` counts them in that
+    /// order, the faces then the breaches' faces.
+    #[allow(clippy::type_complexity)]
+    fn block_layout(
+        &self,
+        k: usize,
+    ) -> PyResult<(Vec<usize>, Vec<(usize, usize)>, Vec<(usize, usize, f64)>)> {
+        let (_, f) = self.flooded(k)?;
+        let l = f.layout();
+        Ok((
+            l.cells,
+            l.faces.iter().map(|&(_, a, b)| (a, b)).collect(),
+            l.breach_faces
+                .iter()
+                .map(|&(_, b, c, s)| (b, c, s))
+                .collect(),
+        ))
+    }
+
+    /// Flooded area `k`'s water now, cell by cell (m³), and the water each
+    /// face has passed since the run's start (m³, east or north), in
+    /// `block_layout`'s order (#174).
+    fn block_water(&self, k: usize) -> PyResult<(Vec<f64>, Vec<f64>)> {
+        let (e, f) = self.flooded(k)?;
+        let l = f.layout();
+        Ok(f.cell_water(&self.run.state.elements[e], &l))
+    }
+
+    /// Channel `c`'s points: levels (m), flows (m³/s) and areas (m²).
+    fn channel(&self, c: usize) -> PyResult<(Vec<f64>, Vec<f64>, Vec<f64>)> {
+        let ch = self
+            .run
+            .net
+            .channels()
+            .get(c)
+            .ok_or_else(|| PyValueError::new_err(format!("no channel {c}")))?;
+        let z = self.run.state.z[c].clone();
+        let areas = ch
+            .sections
+            .iter()
+            .zip(&z)
+            .map(|(s, &zz)| s.props(zz).area)
+            .collect();
+        Ok((z, self.run.state.q[c].clone(), areas))
+    }
+
+    /// The area (m²) of channel `c`'s section at point `j` when the water
+    /// stands at `level` (m).
+    fn area(&self, c: usize, j: usize, level: f64) -> PyResult<f64> {
+        self.run
+            .net
+            .channels()
+            .get(c)
+            .and_then(|ch| ch.sections.get(j))
+            .map(|s| s.props(level).area)
+            .ok_or_else(|| PyValueError::new_err(format!("no point {j} in channel {c}")))
+    }
+}
+
+/// A boundary as Python gives it: (kind, value, interfaces, salinities), kind
+/// "level" (value the level), "flow" (value the inflow, the first salinity its
+/// salinity) or "closed".
+#[cfg(feature = "layered")]
+type BoundarySpec = (String, f64, Vec<f64>, Vec<f64>);
+
+/// A layered block's cell: (levels, widths, perimeters, length).
+#[cfg(feature = "layered")]
+type LayeredCell = (Vec<f64>, Vec<f64>, Vec<f64>, f64);
+
+/// What an advance gives back: substeps, unstable cell-steps, and per port
+/// (water in, water out, salt in, salt out).
+#[cfg(feature = "layered")]
+type Advanced = (usize, usize, Vec<(f64, f64, f64, f64)>);
+
+#[cfg(feature = "layered")]
+type PortTransport = (f64, f64, f64, f64, f64, f64);
+
+#[cfg(feature = "layered")]
+type AdvancedTransport = (usize, usize, Vec<PortTransport>, Vec<Vec<PortTransport>>);
+
+#[cfg(feature = "layered")]
+fn transport_totals(t: &fdmr_math::layered::Totals) -> PortTransport {
+    (
+        t.volume_in,
+        t.volume_out,
+        t.salt_in,
+        t.salt_out,
+        t.tracer_in,
+        t.tracer_out,
+    )
+}
+
+#[cfg(feature = "layered")]
+fn boundary(b: BoundarySpec) -> PyResult<fdmr_math::layered::Boundary> {
+    use fdmr_math::layered::Boundary;
+    let (kind, v, interfaces, salinity) = b;
+    match kind.as_str() {
+        "level" => Ok(Boundary::Level {
+            level: v,
+            interfaces,
+            salinity,
+        }),
+        "flow" if interfaces.is_empty() && salinity.len() == 1 => Ok(Boundary::Flow {
+            q: v,
+            salinity: salinity[0],
+        }),
+        "closed" if v.is_finite() && interfaces.is_empty() && salinity.is_empty() => Ok(Boundary::Closed),
+        "flow" | "closed" => Err(PyValueError::new_err("flow needs one salinity and no interfaces; closed needs empty profiles and a finite value")),
+        _ => Err(PyValueError::new_err(format!("no boundary kind {kind}"))),
+    }
+}
+
+/// The layered salt-wedge block (`fdmr_math::layered`, #179). Cells are
+/// (levels, widths, perimeters, length); faces are (from, to, dx, azimuth,
+/// prev, next), a side a cell's number or, negative, a port's (-1 the first),
+/// prev and next -1 for none.
+#[cfg(feature = "layered")]
+#[pyclass(unsendable, name = "Layered")]
+struct PyLayered {
+    block: fdmr_math::layered::Block,
+    transport_audit: fdmr_math::layered::TransportAudit,
+    saved: Option<(
+        fdmr_math::layered::Block,
+        fdmr_math::layered::TransportAudit,
+    )>,
+}
+
+#[cfg(feature = "layered")]
+#[pymethods]
+impl PyLayered {
+    #[new]
+    #[pyo3(signature = (cells, faces, ports, layers = 2, manning = 0.025, interfacial = 1e-3,
+                        entrainment = 0.0, exchange = 0.0, instability_exchange = 0.0,
+                        dispersion = 0.0, temperature = 10.0, courant = 0.7))]
+    #[allow(clippy::too_many_arguments)]
+    fn new(
+        cells: Vec<LayeredCell>,
+        faces: Vec<(i64, i64, f64, f64, i64, i64)>,
+        ports: usize,
+        layers: usize,
+        manning: f64,
+        interfacial: f64,
+        entrainment: f64,
+        exchange: f64,
+        instability_exchange: f64,
+        dispersion: f64,
+        temperature: f64,
+        courant: f64,
+    ) -> PyResult<Self> {
+        use fdmr_math::layered::{Block, Cell, End, Face, Params};
+        let end = |v: i64| -> End {
+            if v < 0 {
+                End::Port(usize::try_from(-v - 1).unwrap_or(usize::MAX))
+            } else {
+                End::Cell(usize::try_from(v).unwrap_or(usize::MAX))
+            }
+        };
+        let opt = |v: i64| usize::try_from(v).ok();
+        let cells = cells
+            .into_iter()
+            .map(|(z, w, p, length)| {
+                Section::new(z, w, p)
+                    .map(|section| Cell { section, length })
+                    .map_err(|e| PyValueError::new_err(e.to_string()))
+            })
+            .collect::<PyResult<Vec<_>>>()?;
+        let faces = faces
+            .into_iter()
+            .map(|(a, b, dx, azimuth, prev, next)| Face {
+                from: end(a),
+                to: end(b),
+                dx,
+                azimuth,
+                prev: opt(prev),
+                next: opt(next),
+            })
+            .collect();
+        let params = Params {
+            layers,
+            manning,
+            interfacial,
+            entrainment,
+            exchange,
+            instability_exchange,
+            dispersion,
+            temperature,
+            courant,
+        };
+        let block = Block::new(params, cells, faces, ports)
+            .map_err(|e| PyValueError::new_err(e.to_string()))?;
+        Ok(Self {
+            block,
+            transport_audit: Default::default(),
+            saved: None,
+        })
+    }
+
+    /// Every cell still at `level`, its interfaces (top first) and salinities.
+    fn set_still(&mut self, level: f64, interfaces: Vec<f64>, salinity: Vec<f64>) -> PyResult<()> {
+        let n = self.block.params.layers;
+        if interfaces.len() + 1 != n || salinity.len() != n {
+            return Err(PyValueError::new_err(
+                "one interface between layers, one salinity each",
+            ));
+        }
+        self.block
+            .set_still(level, &interfaces, &salinity)
+            .map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
+    /// Advance by `dt` s, the ports' boundaries going from `start` to `end`
+    /// and the wind (east, north, m/s) from `wind0` to `wind1`. Returns the
+    /// substeps, the unstable cell-steps, and per port (water in, water
+    /// out, salt in, salt out).
+    fn advance(
+        &mut self,
+        dt: f64,
+        start: Vec<BoundarySpec>,
+        end: Vec<BoundarySpec>,
+        wind0: (f64, f64),
+        wind1: (f64, f64),
+    ) -> PyResult<Advanced> {
+        let a = start
+            .into_iter()
+            .map(boundary)
+            .collect::<PyResult<Vec<_>>>()?;
+        let b = end
+            .into_iter()
+            .map(boundary)
+            .collect::<PyResult<Vec<_>>>()?;
+        if a.len() != b.len() {
+            return Err(PyValueError::new_err("one boundary per port at each end"));
+        }
+        let rep = self
+            .block
+            .try_advance(dt, &a, &b, wind0, wind1)
+            .map_err(|e| PyValueError::new_err(e.to_string()))?;
+        self.transport_audit = rep.transport.clone();
+        let ports = rep
+            .ports
+            .iter()
+            .map(|p| (p.volume_in, p.volume_out, p.salt_in, p.salt_out))
+            .collect();
+        Ok((rep.substeps, rep.unstable, ports))
+    }
+
+    /// The shared conservative water/salt step with passive dye. Boundary
+    /// tracer is port x layer, finite and nonnegative. Returns substeps,
+    /// unstable steps, port totals, and port x layer totals; each total is
+    /// (water in, water out, salt in, salt out, dye in, dye out).
+    #[allow(clippy::too_many_arguments)]
+    fn advance_transport(
+        &mut self,
+        dt: f64,
+        start: Vec<BoundarySpec>,
+        end: Vec<BoundarySpec>,
+        wind0: (f64, f64),
+        wind1: (f64, f64),
+        tracer_start: Vec<Vec<f64>>,
+        tracer_end: Vec<Vec<f64>>,
+    ) -> PyResult<AdvancedTransport> {
+        let a = start
+            .into_iter()
+            .map(boundary)
+            .collect::<PyResult<Vec<_>>>()?;
+        let b = end
+            .into_iter()
+            .map(boundary)
+            .collect::<PyResult<Vec<_>>>()?;
+        let rep = self
+            .block
+            .advance_transport(dt, &a, &b, wind0, wind1, &tracer_start, &tracer_end)
+            .map_err(|e| PyValueError::new_err(e.to_string()))?;
+        self.transport_audit = rep.transport.clone();
+        Ok((
+            rep.substeps,
+            rep.unstable,
+            rep.ports.iter().map(transport_totals).collect(),
+            rep.port_layers
+                .iter()
+                .map(|row| row.iter().map(transport_totals).collect())
+                .collect(),
+        ))
+    }
+
+    /// Set cell x layer passive concentration; dry layers hold no mass.
+    fn set_tracer(&mut self, values: Vec<Vec<f64>>) -> PyResult<()> {
+        self.block
+            .set_tracer(&values)
+            .map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
+    fn tracer(&self) -> Vec<Vec<f64>> {
+        self.block.tracer()
+    }
+
+    /// Raw passive inventories, including nearly dry layers.
+    fn tracer_mass(&self) -> Vec<Vec<f64>> {
+        self.block.tracer_mass().to_vec()
+    }
+
+    /// Raw salt-content inventories, including nearly dry layers.
+    fn salt_mass(&self) -> Vec<Vec<f64>> {
+        self.block.salt_mass().to_vec()
+    }
+
+    /// Explicit opt-in scalar reconstruction. Momentum and accepted-water laws
+    /// are unchanged; altered salt may change subsequent density forcing.
+    /// Unsupported donors use the donor-cell path.
+    fn set_transport_scheme(&mut self, scheme: &str) -> PyResult<()> {
+        use fdmr_math::layered::TransportScheme;
+        let scheme = match scheme {
+            "DonorCell" => TransportScheme::DonorCell,
+            "LimitedLinearMinmod" => TransportScheme::LimitedLinearMinmod,
+            _ => {
+                return Err(PyValueError::new_err(
+                    "expected DonorCell or LimitedLinearMinmod",
+                ))
+            }
+        };
+        self.block.set_transport_scheme(scheme);
+        Ok(())
+    }
+
+    fn transport_scheme(&self) -> &'static str {
+        use fdmr_math::layered::TransportScheme;
+        match self.block.transport_scheme() {
+            TransportScheme::DonorCell => "DonorCell",
+            TransportScheme::LimitedLinearMinmod => "LimitedLinearMinmod",
+        }
+    }
+
+    /// Decision counts from the last successful advance, before any subsequent
+    /// selector change. Zero before the first advance. Failed calls retain the
+    /// previous audit; this does not add transactional native error semantics.
+    fn transport_audit(
+        &self,
+    ) -> std::collections::BTreeMap<String, std::collections::BTreeMap<String, usize>> {
+        let counts = |a: &fdmr_math::layered::ScalarTransportAudit| {
+            [
+                ("reconstructed", a.reconstructed),
+                ("zero_slope", a.zero_slope),
+                ("no_outflow", a.no_outflow),
+                ("dispersion_fallback", a.dispersion_fallback),
+                ("port_fallback", a.port_fallback),
+                ("topology_fallback", a.topology_fallback),
+                ("junction_buffer_fallback", a.junction_buffer_fallback),
+                ("dry_fallback", a.dry_fallback),
+                ("donor_budget_fallback", a.donor_budget_fallback),
+                ("invalid_partition_fallback", a.invalid_partition_fallback),
+            ]
+            .into_iter()
+            .map(|(name, value)| (name.to_owned(), value))
+            .collect()
+        };
+        [
+            ("salt".to_owned(), counts(&self.transport_audit.salt)),
+            ("dye".to_owned(), counts(&self.transport_audit.tracer)),
+        ]
+        .into_iter()
+        .collect()
+    }
+
+    /// Independent in-memory continuation with no saved rollback state.
+    fn fork(&self) -> Self {
+        Self {
+            block: self.block.clone(),
+            transport_audit: self.transport_audit.clone(),
+            saved: None,
+        }
+    }
+
+    /// Each cell's level and interfaces (top first), then its bed.
+    fn levels(&self) -> Vec<Vec<f64>> {
+        self.block.levels()
+    }
+
+    /// Each cell's layers' areas, m2.
+    fn areas(&self) -> Vec<Vec<f64>> {
+        self.block.areas().to_vec()
+    }
+
+    /// Each cell's layers' salinities.
+    fn salinities(&self) -> Vec<Vec<f64>> {
+        self.block.salinities()
+    }
+
+    /// Each face's layers' flows over the last substep, m3/s.
+    fn flows(&self) -> Vec<Vec<f64>> {
+        self.block.flows().to_vec()
+    }
+
+    /// Each face's per-layer velocity, m/s.
+    fn velocities(&self) -> Vec<Vec<f64>> {
+        self.block.velocities().to_vec()
+    }
+
+    /// The water (m3) and salt the block holds.
+    fn totals(&self) -> (f64, f64) {
+        (self.block.volume(), self.block.salt())
+    }
+
+    /// Keep the state now, to come back to with `restore`.
+    fn save(&mut self) {
+        self.saved = Some((self.block.clone(), self.transport_audit.clone()));
+    }
+
+    /// Go back to the state `save` kept (it stays kept).
+    fn restore(&mut self) -> PyResult<()> {
+        let (block, audit) = self
+            .saved
+            .clone()
+            .ok_or_else(|| PyValueError::new_err("nothing saved"))?;
+        self.block = block;
+        self.transport_audit = audit;
+        Ok(())
+    }
+}
+
+#[pymodule]
+fn fdmr_py(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    m.add_function(wrap_pyfunction!(shear_velocity, m)?)?;
+    m.add_function(wrap_pyfunction!(fischer_k, m)?)?;
+    m.add_function(wrap_pyfunction!(shear_velocities, m)?)?;
+    m.add_function(wrap_pyfunction!(fischer_ks, m)?)?;
+    m.add_function(wrap_pyfunction!(transverse_mixings, m)?)?;
+    m.add_function(wrap_pyfunction!(godin, m)?)?;
+    m.add_function(wrap_pyfunction!(godin_edge, m)?)?;
+    // Elder's lateral mixing coefficient, as the engine uses it: written once (#70).
+    m.add("ELDER_LATERAL", dispersion::ELDER_LATERAL)?;
+    m.add("DENG_STRAIGHT", dispersion::DENG_STRAIGHT)?;
+    m.add_function(wrap_pyfunction!(fickian_distance, m)?)?;
+    // The parcel physics the river tracer runs, so checks drive the engine (#127).
+    m.add_class::<PyRng>()?;
+    m.add("DEAD_ZONE_EXCHANGE", dispersion::DEAD_ZONE_EXCHANGE)?;
+    m.add_function(wrap_pyfunction!(shear_profile_c, m)?)?;
+    m.add_function(wrap_pyfunction!(step_shear, m)?)?;
+    m.add_function(wrap_pyfunction!(dead_zone_switch, m)?)?;
+    m.add_function(wrap_pyfunction!(move_in_reach, m)?)?;
+    m.add_function(wrap_pyfunction!(reach_arrivals, m)?)?;
+    m.add_function(wrap_pyfunction!(fit_power_law, m)?)?;
+    m.add_function(wrap_pyfunction!(lag_by_cross_correlation, m)?)?;
+    m.add_function(wrap_pyfunction!(cross_correlation_peak, m)?)?;
+    m.add_function(wrap_pyfunction!(route, m)?)?;
+    m.add_function(wrap_pyfunction!(certainty_at, m)?)?;
+    m.add_function(wrap_pyfunction!(practical_salinity, m)?)?;
+    m.add_function(wrap_pyfunction!(write_field_file, m)?)?;
+    m.add_function(wrap_pyfunction!(read_field_file, m)?)?;
+    m.add_function(wrap_pyfunction!(saint_venant_run, m)?)?;
+    m.add_class::<SaintVenant>()?;
+    m.add_class::<MeshParcels>()?;
+    m.add_class::<RegionParcels>()?;
+    m.add_class::<NetworkParcels>()?;
+    m.add_class::<RiverParcels>()?;
+    m.add_function(wrap_pyfunction!(gate_device_flow, m)?)?;
+    #[cfg(feature = "layered")]
+    m.add_class::<PyLayered>()?;
+    Ok(())
+}

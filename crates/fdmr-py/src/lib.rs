@@ -1943,7 +1943,11 @@ fn boundary(b: BoundarySpec) -> PyResult<fdmr_math::layered::Boundary> {
 #[pyclass(unsendable, name = "Layered")]
 struct PyLayered {
     block: fdmr_math::layered::Block,
-    saved: Option<fdmr_math::layered::Block>,
+    transport_audit: fdmr_math::layered::TransportAudit,
+    saved: Option<(
+        fdmr_math::layered::Block,
+        fdmr_math::layered::TransportAudit,
+    )>,
 }
 
 #[cfg(feature = "layered")]
@@ -1968,7 +1972,7 @@ impl PyLayered {
         temperature: f64,
         courant: f64,
     ) -> PyResult<Self> {
-        use fdmr_math::layered::{Block, Cell, End, Face, Params};
+        use fdmr_math::layered::{Block, Cell, End, Face, Params, TransportAudit};
         let end = |v: i64| -> End {
             if v < 0 {
                 End::Port(usize::try_from(-v - 1).unwrap_or(usize::MAX))
@@ -2009,7 +2013,11 @@ impl PyLayered {
         };
         let block = Block::new(params, cells, faces, ports)
             .map_err(|e| PyValueError::new_err(e.to_string()))?;
-        Ok(Self { block, saved: None })
+        Ok(Self {
+            block,
+            transport_audit: TransportAudit::default(),
+            saved: None,
+        })
     }
 
     /// Every cell still at `level`, its interfaces (top first) and salinities.
@@ -2052,6 +2060,7 @@ impl PyLayered {
             .block
             .try_advance(dt, &a, &b, wind0, wind1)
             .map_err(|e| PyValueError::new_err(e.to_string()))?;
+        self.transport_audit = rep.transport.clone();
         let ports = rep
             .ports
             .iter()
@@ -2087,6 +2096,7 @@ impl PyLayered {
             .block
             .advance_transport(dt, &a, &b, wind0, wind1, &tracer_start, &tracer_end)
             .map_err(|e| PyValueError::new_err(e.to_string()))?;
+        self.transport_audit = rep.transport.clone();
         Ok((
             rep.substeps,
             rep.unstable,
@@ -2119,10 +2129,68 @@ impl PyLayered {
         self.block.salt_mass().to_vec()
     }
 
+    /// Explicit opt-in scalar reconstruction. Momentum and accepted-water laws
+    /// are unchanged; altered salt may change subsequent density forcing.
+    /// Unsupported donors use the donor-cell path.
+    fn set_transport_scheme(&mut self, scheme: &str) -> PyResult<()> {
+        use fdmr_math::layered::TransportScheme;
+        let scheme = match scheme {
+            "DonorCell" => TransportScheme::DonorCell,
+            "LimitedLinearMinmod" => TransportScheme::LimitedLinearMinmod,
+            _ => {
+                return Err(PyValueError::new_err(
+                    "expected DonorCell or LimitedLinearMinmod",
+                ))
+            }
+        };
+        self.block.set_transport_scheme(scheme);
+        Ok(())
+    }
+
+    fn transport_scheme(&self) -> &'static str {
+        use fdmr_math::layered::TransportScheme;
+        match self.block.transport_scheme() {
+            TransportScheme::DonorCell => "DonorCell",
+            TransportScheme::LimitedLinearMinmod => "LimitedLinearMinmod",
+        }
+    }
+
+    /// Decision counts from the last successful advance, before any subsequent
+    /// selector change. Zero before the first advance. Failed calls retain the
+    /// previous audit; this does not add transactional native error semantics.
+    fn transport_audit(
+        &self,
+    ) -> std::collections::BTreeMap<String, std::collections::BTreeMap<String, usize>> {
+        let counts = |a: &fdmr_math::layered::ScalarTransportAudit| {
+            [
+                ("reconstructed", a.reconstructed),
+                ("zero_slope", a.zero_slope),
+                ("no_outflow", a.no_outflow),
+                ("dispersion_fallback", a.dispersion_fallback),
+                ("port_fallback", a.port_fallback),
+                ("topology_fallback", a.topology_fallback),
+                ("junction_buffer_fallback", a.junction_buffer_fallback),
+                ("dry_fallback", a.dry_fallback),
+                ("donor_budget_fallback", a.donor_budget_fallback),
+                ("invalid_partition_fallback", a.invalid_partition_fallback),
+            ]
+            .into_iter()
+            .map(|(name, value)| (name.to_owned(), value))
+            .collect()
+        };
+        [
+            ("salt".to_owned(), counts(&self.transport_audit.salt)),
+            ("dye".to_owned(), counts(&self.transport_audit.tracer)),
+        ]
+        .into_iter()
+        .collect()
+    }
+
     /// Independent in-memory continuation with no saved rollback state.
     fn fork(&self) -> Self {
         Self {
             block: self.block.clone(),
+            transport_audit: self.transport_audit.clone(),
             saved: None,
         }
     }
@@ -2170,15 +2238,17 @@ impl PyLayered {
 
     /// Keep the state now, to come back to with `restore`.
     fn save(&mut self) {
-        self.saved = Some(self.block.clone());
+        self.saved = Some((self.block.clone(), self.transport_audit.clone()));
     }
 
     /// Go back to the state `save` kept (it stays kept).
     fn restore(&mut self) -> PyResult<()> {
-        self.block = self
+        let (block, audit) = self
             .saved
             .clone()
             .ok_or_else(|| PyValueError::new_err("nothing saved"))?;
+        self.block = block;
+        self.transport_audit = audit;
         Ok(())
     }
 }

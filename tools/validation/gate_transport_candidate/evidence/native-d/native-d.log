@@ -1,0 +1,81 @@
+native-d.sh: OK
+timed-native-d.py: OK
+   Compiling fdmr-math v1.2.0 (/srv/fdmr-compute/research/gate-transport-candidate-20261206a/baseline-c/crates/fdmr-math)
+    Finished `release` profile [optimized] target(s) in 4.10s
+     Running tests/transport_baseline_identity.rs (target-baseline-c/release/build/fdmr-math/c9f72a4d68eb3569/out/transport_baseline_identity-c9f72a4d68eb3569)
+
+running 1 test
+test default_transport_identity ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `release` profile [optimized] target(s) in 0.01s
+     Running tests/transport_baseline_identity.rs (target-baseline-c/release/build/fdmr-math/c9f72a4d68eb3569/out/transport_baseline_identity-c9f72a4d68eb3569)
+
+running 1 test
+test default_transport_identity ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `release` profile [optimized] target(s) in 0.00s
+     Running tests/transport_baseline_identity.rs (target-baseline-c/release/build/fdmr-math/c9f72a4d68eb3569/out/transport_baseline_identity-c9f72a4d68eb3569)
+
+running 1 test
+test default_transport_identity ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `release` profile [optimized] target(s) in 0.00s
+     Running tests/transport_baseline_identity.rs (target-baseline-c/release/build/fdmr-math/c9f72a4d68eb3569/out/transport_baseline_identity-c9f72a4d68eb3569)
+
+running 1 test
+test default_transport_identity ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Compiling fdmr-math v1.2.0 (/srv/fdmr-compute/research/gate-transport-candidate-20261206a/candidate-native-c/crates/fdmr-math)
+    Finished `release` profile [optimized] target(s) in 4.30s
+     Running tests/transport_baseline_identity.rs (target-candidate-c/release/build/fdmr-math/c9f72a4d68eb3569/out/transport_baseline_identity-c9f72a4d68eb3569)
+
+running 1 test
+test default_transport_identity ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `release` profile [optimized] target(s) in 0.01s
+     Running tests/transport_baseline_identity.rs (target-candidate-c/release/build/fdmr-math/c9f72a4d68eb3569/out/transport_baseline_identity-c9f72a4d68eb3569)
+
+running 1 test
+test default_transport_identity ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `release` profile [optimized] target(s) in 0.01s
+     Running tests/transport_baseline_identity.rs (target-candidate-c/release/build/fdmr-math/c9f72a4d68eb3569/out/transport_baseline_identity-c9f72a4d68eb3569)
+
+running 1 test
+test default_transport_identity ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+    Finished `release` profile [optimized] target(s) in 0.01s
+     Running tests/transport_baseline_identity.rs (target-candidate-c/release/build/fdmr-math/c9f72a4d68eb3569/out/transport_baseline_identity-c9f72a4d68eb3569)
+
+running 1 test
+test default_transport_identity ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+{"equal": true, "records": 7795, "bytes": 360802, "sha256": "69cc592efb8db04325b0bcb8efd763100fd6d1d7000b92869a32e62ed2071bf4", "files": {"baseline-identity-d-0.csv": "69cc592efb8db04325b0bcb8efd763100fd6d1d7000b92869a32e62ed2071bf4", "baseline-identity-d-1.csv": "69cc592efb8db04325b0bcb8efd763100fd6d1d7000b92869a32e62ed2071bf4", "baseline-identity-d-2.csv": "69cc592efb8db04325b0bcb8efd763100fd6d1d7000b92869a32e62ed2071bf4", "baseline-identity-d-3.csv": "69cc592efb8db04325b0bcb8efd763100fd6d1d7000b92869a32e62ed2071bf4", "candidate-default-identity-d-0.csv": "69cc592efb8db04325b0bcb8efd763100fd6d1d7000b92869a32e62ed2071bf4", "candidate-default-identity-d-1.csv": "69cc592efb8db04325b0bcb8efd763100fd6d1d7000b92869a32e62ed2071bf4", "candidate-default-identity-d-2.csv": "69cc592efb8db04325b0bcb8efd763100fd6d1d7000b92869a32e62ed2071bf4", "candidate-default-identity-d-3.csv": "69cc592efb8db04325b0bcb8efd763100fd6d1d7000b92869a32e62ed2071bf4"}}
+    Checking fdmr-math v1.2.0 (/srv/fdmr-compute/research/gate-transport-candidate-20261206a/candidate-native-c/crates/fdmr-math)
+error: this function has too many lines (123/100)
+   --> crates/fdmr-math/src/layered/limited_transport_tests.rs:477:1
+    |
+477 | fn observer_on_off_preserves_every_state_bit_and_actual_booked_ledgers() {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#too_many_lines
+    = note: `-D clippy::too-many-lines` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::too_many_lines)]`
+
+error: could not compile `fdmr-math` (lib test) due to 1 previous error

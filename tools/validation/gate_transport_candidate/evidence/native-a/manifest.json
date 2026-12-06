@@ -1,0 +1,41 @@
+{
+  "created_utc": "2026-12-06T08:23:30.783151+00:00",
+  "baseline": "48d8caff4752a5bdccb03a6e1ed72ba873e3e92b",
+  "scheme": "fixed LimitedLinearMinmod; default unchanged DonorCell",
+  "files": {
+    "candidate-native-a.tar.gz": "873b08fef3913297fd20d28aa8ea39690bdc5e91deec89beedb0cdef966b060b",
+    "compare-native-a.py": "e20497e383a595d62362b717473f3985e7a9840c81defa07ae9992a9f4af79c5",
+    "native-a.sh": "0f011f2e19a389ecd83803a8273cfe479712d8c16f015e77fff2e0232cc5b721",
+    "baseline.tar.gz": "b97da6a3faf4f6da632b76052f4f35943a86f1d4d1c72b0fef1a661424b04fff"
+  },
+  "source_hashes": {
+    "crates/fdmr-math/src/layered.rs": "b3585f1b95371fbd4c49e8658903c77445f3692cb79fdfa691e62d95c37f2065",
+    "crates/fdmr-math/src/layered/scalar_transport.rs": "d6ecea8ead5f51098ff114f8d3a78719b7c5cd726f063b95d3959cf0368eeaad",
+    "crates/fdmr-math/src/layered/limited_transport_tests.rs": "1fe2b6f52768fa8d29e9b7d7d5ba6c5c3d2ff0fbba5bc24daf5d7544e639233a",
+    "tools/validation/gate_transport_candidate/baseline_identity.rs": "8c1dbbdcda6684f7283497b20986508d690689012927b2b9fae5176b5f31565d"
+  },
+  "preparation_note_sha256": "77af37e38f316506efa002122d970565b88ed35341026e70ea4c161d4e00f84d",
+  "fixed_proposal_sha256": "e3ab3200b36cc88b1519a4d145b132a10e5e001f978c941770bbeea2f0d9c5cf",
+  "independent_review": "root and sacramento review complete before execution; rational strip oracle, local orientation, one-cell junction buffer, whole-donor fallback; tiny-mass closure uses absolute roundoff scale",
+  "tests": [
+    "all existing layered unit tests",
+    "eight candidate invariant tests",
+    "same untouched public-API witness on baseline and candidate default",
+    "strict Clippy",
+    "format check"
+  ],
+  "caps": {
+    "cpu": 2,
+    "memory_bytes": 6442450944,
+    "swap_bytes": 0,
+    "seconds": 900,
+    "cargo_jobs": 2,
+    "numeric_threads": 1,
+    "slice": "fdmr-research-hour.slice"
+  },
+  "not_executed": [
+    "24-control score sweep",
+    "coupled historical matrices",
+    "production installation"
+  ]
+}

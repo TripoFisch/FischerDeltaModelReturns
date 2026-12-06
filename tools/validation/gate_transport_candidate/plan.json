@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "status": "frozen before candidate accuracy outcomes",
+  "classification": "synthetic prescribed-carrier scalar reconstruction; no field skill",
+  "baseline_commit": "48d8caff4752a5bdccb03a6e1ed72ba873e3e92b",
+  "prior_control_plan_sha256": "3b074e25b7e111ff907de10cdf25dce0ab5be590be6d20dd4e159e93854b6157",
+  "fixed_candidate_proposal_sha256": "e3ab3200b36cc88b1519a4d145b132a10e5e001f978c941770bbeea2f0d9c5cf",
+  "candidate": "LimitedLinearMinmod",
+  "baseline": "DonorCell",
+  "limiter": "One fixed minmod slope in local water-volume coordinates; no fitted or swept parameters",
+  "scope": "Same actual accepted-water scalar kernel used by real native advances. These carriers bypass momentum and cannot establish hydraulic temporal order or repair the separate 125m/30s anomaly.",
+  "matrix": {
+    "cases_per_scheme": 24,
+    "dx_m": [500.0, 250.0, 125.0],
+    "target_advection_courant": [0.002, 0.2],
+    "carrier": ["constant_same", "constant_opposed", "reversing_same", "reversing_opposed"],
+    "profiles": ["smooth", "hat"],
+    "layers": [0, 1],
+    "snapshot_times_s": [0, 5589, 11178, 16767, 22356, 27945, 33534, 39123, 44712],
+    "paired_profile_layer_groups": 96,
+    "paired_noninitial_snapshot_panels": 768,
+    "geometry_initialization_carriers_and_zero_closures": "Exactly the retained prior control plan; no mask, fit, lag, phase or support change"
+  },
+  "prerequisites": [
+    "All focused production-kernel invariants pass; keep the corrected6-zero-slope+4-no-outflow test expectation and its original failure",
+    "Same public-API witness on untouched baseline and candidate default agrees bitwise",
+    "Test observer records actual booking values only; observer on/off produces bitwise identical state and report apart from its trace",
+    "Strict Clippy and formatting checks pass on the actual final source"
+  ],
+  "evidence": {
+    "existing_files": "Keep steps.csv and snapshots.csv layout/arithmetic exactly unchanged; baseline files must match all retained prior raw step and snapshot bytes",
+    "metadata": "Original plan hash plus this comparison-plan hash, explicit scheme, fixed witness schedule and source manifest",
+    "scalar_audit": "Every step/profile: all salt/dye reconstruction and fallback counters, per-layer water/salt/dye totals, global min/max salt/dye concentrations, observer-parity flag",
+    "witness_steps": "First and last native transport step in each of the eight T/8 intervals, for every case/profile and the whole grid. Includes both sides of each reversal and the final shortened step. Deduplicate if first equals last.",
+    "witness_faces": "Actual requested and accepted signed water volumes and final signed salt/dye face amounts at the production booking point, with face/layer identity",
+    "witness_cells": "Actual initial water/salt/dye, retained salt/dye, incoming salt/dye, post-horizontal and final inventories, and per-scalar nonzero-reconstruction flags",
+    "preservation": "No overwrite; keep source, binary, commands, source/plan/scorer hashes, every failed attempt and every harm; compress numeric public files into pieces below8MB"
+  },
+  "hard_checks_both_schemes": [
+    "Complete24cases, bothprofiles/layers and allnine common times; no duplicate or missing rows",
+    "Unchanged requested/accepted carrier, native clocks, physical cell volumes, zero closures, no water cap, same integrated displacement",
+    "Finite nonnegative raw inventories at every retained cell and in every step summary; fixed global concentration bounds from initial discrete cell means",
+    "Per-layer water/salt/dye conservation at every step, with existing inventory tolerances",
+    "Witness requested/accepted identities, one scalar amount shared by both face owners, independent donor-strip integration and retained-plus-incoming reconstruction",
+    "All unsupported-reason counters are retained; candidate control stencils should be wet paths with zero dispersion and no ports",
+    "All baseline steps/snapshot files reproduce retained donor-cell bytes exactly"
+  ],
+  "baseline_only_hard_check": "Keep exact periodic donor-cell Fourier recurrence equality as a hard requirement for DonorCell. For LimitedLinearMinmod it remains a named different-method reference and is not required to agree.",
+  "references": "Unchanged prior scorer analytic periodic cell-average smooth/hat truth, chart/circular moments, projection tails and donor-cell Fourier functions; no producer imports",
+  "inventory_tolerance": {"absolute": 1e-7, "relative": 1e-10},
+  "tiny_partition_scope": "Native partition guard uses64*EPS*max(M,1); tiny inventories therefore use an absolute roundoff scale. Report actual witness mass residuals rather than asserting relative precision.",
+  "decision": {
+    "primary": "Every one of96case/profile/layer groups must have candidate common-time RMS relative-L1 error and common-time RMS concentration error improved or unchanged within the propagated inventory tolerance; no new hard-gate failure",
+    "common_times": "All eight noninitial common times, equal weighting; initial data are checked separately",
+    "l1_arithmetic_tolerance": "2*(number_of_cells*absolute_inventory_tolerance/50 + relative_inventory_tolerance)",
+    "concentration_arithmetic_tolerance": "2*(absolute_inventory_tolerance/cell_volume + relative_inventory_tolerance*initial_max_concentration)",
+    "report": "Every raw signed change remains visible, including increases smaller than the accounting envelope; retain all768individual-time harms and both spatial/Courant comparisons",
+    "failure": "Keep candidate opt-in and do not alter limiter or select cases after results. Write a new hypothesis before another numerical variant.",
+    "next": "Only after these gates pass may the unchanged31-case coupled matrix, six refinements and five retained fine-step/Courant controls be considered with a separately reviewed selector binding. Differences are synthetic behavior, not measured improvement."
+  },
+  "resources": {"cpu": 2, "memory_bytes": 6442450944, "swap_bytes": 0, "numeric_threads": 1, "cargo_jobs": 2, "slice": "fdmr-research-hour.slice", "run_wall_seconds": 1200, "maximum_output_bytes": 1000000000},
+  "deployment": "No production install, runtime default change, push, merge or deployment in this experiment"
+}

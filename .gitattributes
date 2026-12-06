@@ -113,3 +113,9 @@ tools/validation/salinity_verification_arrivals/evidence/coverage-provenance/*.i
 tools/validation/salinity_verification_arrivals/evidence/installed-source/service.txt -text whitespace=cr-at-eol,-blank-at-eof
 tools/validation/gate_hydraulic_diagnostic/** -text whitespace=cr-at-eol
 tools/validation/gate_barotropic_midpoint/** -text whitespace=cr-at-eol
+# Preserve exact frozen source, scorer and scientific evidence bytes.
+tools/validation/gate_transport_candidate/** -text whitespace=cr-at-eol
+# Exact failed/run stdout bytes retain their original terminal whitespace.
+tools/validation/gate_transport_candidate/evidence/native-a/native-a.log whitespace=cr-at-eol,-blank-at-eol
+tools/validation/gate_transport_candidate/evidence/native-e/native-e.log whitespace=cr-at-eol,-blank-at-eof
+tools/validation/gate_transport_candidate/evidence/matrix-a/*.stdout whitespace=cr-at-eol,-blank-at-eof

@@ -1,0 +1,39 @@
+binding-g.sh: OK
+binding-g-source.tar.gz: OK
+tar: crates/fdmr-py/src/lib.rs: time stamp 2026-12-06 09:06:42.0120208 is 3.592001339 s in the future
+    Checking fdmr-py v1.2.0 (/srv/fdmr-compute/research/gate-transport-candidate-20261206a/candidate-binding-g/crates/fdmr-py)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.31s
+   Compiling target-lexicon v0.13.6
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling pyo3-build-config v0.30.1
+   Compiling pyo3-ffi v0.30.1
+   Compiling pyo3-macros-backend v0.30.1
+   Compiling libc v0.2.191
+   Compiling syn v3.0.10
+   Compiling heck v0.5.0
+   Compiling pyo3 v0.30.1
+   Compiling fdmr-format v1.2.0 (/srv/fdmr-compute/research/gate-transport-candidate-20261206a/candidate-binding-g/crates/fdmr-format)
+   Compiling fdmr-math v1.2.0 (/srv/fdmr-compute/research/gate-transport-candidate-20261206a/candidate-binding-g/crates/fdmr-math)
+   Compiling pyo3-macros v0.30.1
+   Compiling once_cell v1.21.4
+   Compiling fdmr-compute v1.2.0 (/srv/fdmr-compute/research/gate-transport-candidate-20261206a/candidate-binding-g/crates/fdmr-compute)
+   Compiling fdmr-py v1.2.0 (/srv/fdmr-compute/research/gate-transport-candidate-20261206a/candidate-binding-g/crates/fdmr-py)
+    Finished `release` profile [optimized] target(s) in 16.10s
+
+==================================== ERRORS ====================================
+_ ERROR collecting candidate-binding-g/tools/validation/gate_coupling_prototype/test_coupling.py _
+candidate-binding-g/tools/validation/gate_coupling_prototype/test_coupling.py:21: in <module>
+    SPEC.loader.exec_module(RUN)
+<frozen importlib._bootstrap_external>:1022: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1159: in get_code
+    ???
+<frozen importlib._bootstrap_external>:1217: in get_data
+    ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/srv/fdmr-compute/research/gate-transport-candidate-20261206a/candidate-binding-g/tools/validation/gate_coupling_prototype/run.py'
+=========================== short test summary info ============================
+ERROR candidate-binding-g/tools/validation/gate_coupling_prototype/test_coupling.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.10s
