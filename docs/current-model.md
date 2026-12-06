@@ -177,6 +177,23 @@ and [radar restoration](https://tripofisch.com/sturgeon/lab-notebook/radar-valid
 
 ## Gate profiles, river accounting and elapsed salinity verification
 
+River-to-river discharge now includes the routed tributary mouth flow where the
+join lies below the receiving river's last gauge. The Bear-to-Feather join was
+previously missing from the hydraulic field although it was available for heat
+mixing. Tributaries already represented by a downstream gauge are not added
+again; scenarios contribute their changed mouth flow once. Missing required
+mouth flow or a join beyond the final flow sample fails the receiving reach and
+is reported in the cycle ledger. The [controlled replay](https://tripofisch.com/sturgeon/lab-notebook/river-handoff-repair-20261206.html)
+restores 22.04 m³/s in its main April block and 7.07 m³/s in its main November
+block. These are omitted-flow corrections using explicitly old geometry,
+not independent Feather-mouth skill scores. The observed Sacramento budget
+already included Bear and its deficit is unchanged by this repair.
+The same rule also includes modelled Putah mouth flow in the Yolo field below
+Woodland; Cache's contribution is already in the Woodland gauge. Putah's
+seasonal impoundments and losses remain unresolved. The Delta solver's separate
+boundary forcing is unchanged; this repair does not establish river/Delta
+water-budget closure.
+
 The [full February Gate comparison](https://tripofisch.com/sturgeon/lab-notebook/gate-current-followup-20261206.html)
 extends the earlier single snapshot to 32 transects and 670,138 supported cells.
 Native vector RMSE is 0.573 m/s versus 0.920 for zero current and 0.531 for a
@@ -186,6 +203,18 @@ not the mean over the observed subset; separate profile decomposition is needed
 to diagnose vertical structure. These comparisons do not promote a uniform
 velocity override or change the published carrier.
 
+The [publication-operator ladder](https://tripofisch.com/sturgeon/lab-notebook/gate-operator-ladder-20261206.html)
+then separates spatial coarsening from vertical sampling. On 660,682 common
+cells, sigma-first mapping changes vector RMSE from 0.57309 to 0.55555 m/s,
+but equal-profile RMSE worsens from 0.60034 to 0.60739 m/s. Requiring every
+weighted donor to cover the same physical depth retains only 297,755 cells;
+that smaller sample has its own matched comparisons. No complete observed
+profile covers the full published mean, surface or bed kernel. The source's
+2017 metric coordinates are degenerate; the experiment's explicit bridge uses
+a retained grid with identical geographic nodes, connectivity and bathymetry.
+Historical crossing-hour forcing was unavailable, so the published barotropic
+correction is not scored here. No new Gate correction is promoted.
+
 The [Sacramento follow-up](https://tripofisch.com/sturgeon/lab-notebook/sacramento-budget-followup-20261206.html)
 retains the same five masks and old geometry. Native timestamp integration
 choices barely change the November transfer deficit (about 57.57 m³/s).
@@ -194,12 +223,40 @@ incomplete gate states, unresolved slide/flap mapping and vertical reference
 prevent converting it into a qualified discharge boundary. No guessed missing
 flow or storage correction is added.
 
+The [boundary-attribution follow-up](https://tripofisch.com/sturgeon/lab-notebook/sacramento-boundary-attribution-20261206.html)
+also shows that changing the shared Verona flow cannot close both adjacent
+reaches: the November combined residual remains −46.240 m³/s under the old
+median-storage assumption. Current primary Ridge Cut products are listed, but
+their exported observations and clock/QC metadata were not obtained. This is
+an unresolved acquisition task, not evidence that no measurements exist.
+
 The [elapsed salinity verification](https://tripofisch.com/sturgeon/lab-notebook/salinity-live-verification-20261206.html)
 scores unchanged pre-origin forecasts against versioned CDEC observations and
 both separately frozen baseline sets. The first capture has seven common
 pairs with the supplemental baselines: initialization has mixed effects and
 the prior 25-hour mean wins overall. Later observations are captured separately;
 the finite compute job never refits or reinitializes the forecasts.
+
+The [observation-vintage comparison](https://tripofisch.com/sturgeon/lab-notebook/salinity-verification-update-20261206.html)
+preserves that first sample and each later capture. The first expansion from
+seven to nineteen pairs reverses the overall baseline ranking through twelve
+new station/time pairs, with zero accepted-value revisions. Its fixed original
+seven-pair score is unchanged. Subsequent reports separate expanded support,
+fixed support and revised observations instead of treating a changing aggregate
+as an improvement to the forecast.
+
+The actual 05:05 UTC capture now verifies 39 supplemental-baseline pairs at
+seven sites over 15–105 minutes of lead. All earlier seven and nineteen accepted
+values are unchanged. Expanded MAE is 223.358 µS/cm for once-initialized versus
+226.738 for free/native forecasts. Initialization still harms both fixed earlier
+samples and the interior, where 24-hour repeat is best. The changed aggregate
+does not justify promotion; 1,260 target timestamps remain pending.
+
+The proposed [Bay–Gate–coast experiment](design/gate-strait-coast.md) would
+replace a bounded strait section with the existing research multilayer momentum
+solver and connect it to a regional coastal domain. It is a design, not a
+published capability. Prescribed-boundary diagnostics come before genuine
+two-way coupling; vertical and lateral resolution are separate comparisons.
 
 ## Navigation
 

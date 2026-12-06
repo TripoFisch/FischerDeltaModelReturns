@@ -1,0 +1,109 @@
+"""Read-only independent review of every Gate ladder metric/support panel."""
+import os
+for key in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS'):os.environ[key]='1'
+from pathlib import Path
+import argparse,hashlib,json,sys,time
+import numpy as np
+
+parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('root',type=Path);parser.add_argument('--pairs-dir',type=Path);parser.add_argument('--receipt',type=Path);args=parser.parse_args()
+root=args.root;pairs=args.pairs_dir or root/'review-work';out=args.receipt;start=time.process_time();checks=0;panels=0
+result=json.loads((root/'evidence/results.json').read_text());inventory=json.loads((root/'evidence/inventory.json').read_text())
+blocks=[];vblocks=[];hashes={}
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+for t in inventory['transects']:
+    p=pairs/t['pair_file'];hashes[p.name]=sha(p)
+    with np.load(p,allow_pickle=False) as z:
+        c={k:z[k] for k in ('profile','depth','interval','obs','percent_good','predictions')}
+        v={k:z[k] for k in z.files if k.startswith('view_')}
+    c['tid']=np.full(len(c['profile']),t['transect']);v['tid']=np.full(len(v['view_profile']),t['transect'])
+    assert np.isfinite(c['obs']).all()
+    assert np.all(c['interval'][:,1]>c['interval'][:,0])
+    same=c['profile'][1:]==c['profile'][:-1]
+    assert np.all(c['interval'][1:,0][same]>=c['interval'][:-1,1][same]-1e-10)
+    blocks.append(c);vblocks.append(v)
+c={k:np.concatenate([b[k] for b in blocks]) for k in blocks[0]}
+v={k:np.concatenate([b[k] for b in vblocks]) for k in vblocks[0]}
+def check(a,b,path):
+    global checks
+    checks+=1
+    assert np.isfinite(a) and np.isfinite(b) and abs(a-b)<1e-9*max(1,abs(b)),(path,a,b)
+def event(key,ids):
+    if key=='campaign':return np.ones(len(ids),bool)
+    if key.startswith('third_'):
+        j=int(key[-1])-1;return (ids>=j*11)&(ids<(j+1)*11)
+    return ids==int(key.split('_')[1])
+def balanced_square(errors,ids):
+    _,inv=np.unique(ids,return_inverse=True)
+    return np.sqrt(np.mean(np.bincount(inv,weights=errors)/np.bincount(inv)))
+def metric(obs,pred,pid,tid):
+    err=pred-obs;sq=np.einsum('ij,ij->i',err,err)
+    return {'vector_rmse_m_s':np.sqrt(sq.mean()),'east_bias_m_s':err[:,0].mean(),'north_bias_m_s':err[:,1].mean(),
+            'speed_bias_m_s':(np.sqrt((pred*pred).sum(1))-np.sqrt((obs*obs).sum(1))).mean(),
+            'equal_profile_rmse_m_s':balanced_square(sq,pid),'equal_transect_rmse_m_s':balanced_square(sq,tid)}
+def panel(saved,obs,preds,pid,tid,mask,label):
+    global panels
+    panels+=1
+    check(saved['pairs'],mask.sum(),label+':pairs');check(saved['profiles'],len(np.unique(pid[mask])),label+':profiles');check(saved['transects'],len(np.unique(tid[mask])),label+':transects')
+    if not mask.any():assert 'methods' not in saved;return
+    observed=obs[mask];values={'zero':np.zeros_like(observed),**{k:a[mask] for k,a in preds.items()}}
+    assert set(values)==set(saved['methods'])
+    for name,pred in values.items():
+        assert np.isfinite(pred).all()
+        got=metric(observed,pred,pid[mask],tid[mask])
+        for k,x in got.items():check(saved['methods'][name][k],x,label+':'+name+':'+k)
+        if name!='zero':check(saved['vector_rmse_difference_from_zero_m_s'][name],got['vector_rmse_m_s']-saved['methods']['zero']['vector_rmse_m_s'],label+':difference')
+methods=('native','uniform_native','physical_first_patch','sigma_first_patch')
+sets={'prior_native_uniform':(0,1),'physical_common':(0,1,2),'sigma_common':(0,1,3),'all_common':(0,1,2,3)}
+bands={'0-2 m':(0,2),'2-10 m':(2,10),'10-30 m':(10,30),'30-60 m':(30,60),'60+ m':(60,np.inf)}
+mask_receipts={}
+for quality,cases in result['cell_panels'].items():
+    q=np.ones(len(c['profile']),bool) if quality=='all_finite' else c['percent_good']==100
+    for case,scores in cases.items():
+        selected=sets[case];mask=q.copy()
+        for j in selected:mask&=np.isfinite(c['predictions'][:,j]).all(1)
+        mask_receipts[quality+':'+case]={'pairs':int(mask.sum()),'mask_sha256':hashlib.sha256(np.packbits(mask).tobytes()).hexdigest()}
+        preds={methods[j]:c['predictions'][:,j] for j in selected}
+        for name,saved in scores.items():
+            subset=mask&event(name,c['tid']);label=quality+':'+case+':'+name
+            panel(saved['all_depths'],c['obs'],preds,c['profile'],c['tid'],subset,label)
+            for band,(lo,hi) in bands.items():panel(saved['depths'][band],c['obs'],preds,c['profile'],c['tid'],subset&(c['depth']>=lo)&(c['depth']<hi),label+':'+band)
+for quality,views in result['view_panels'].items():
+    suffix='' if quality=='all_finite' else '100'
+    for j,(name,detail) in enumerate(views.items()):
+        # JSON insertion order is checked explicitly against the documented view axis.
+        assert name==('mean','surface','bed')[j]
+        obs=v['view_obs'+suffix][:,j];pred=v['view_model'+suffix][:,j];native=v['view_native'+suffix][:,j]
+        coverage=v['view_coverage'+suffix][:,j];cov=np.minimum(coverage[:,0],coverage[:,1])
+        assert np.all((coverage>=0)&(coverage<=1+1e-7))
+        valid=np.isfinite(obs).all(1)&np.isfinite(pred).all(1)&(cov>1e-12)
+        full=valid&(coverage[:,0]>=1-1e-7)&(coverage[:,1]>=1-1e-7)
+        common=valid&np.isfinite(native).all(1)
+        for k,x in {'profile_rows_with_finite_observations':len(cov),'positive_mass_profiles':valid.sum(),'full_vertical_support_profiles':full.sum(),'zero_mass_or_invalid_profiles':(~valid).sum(),'native_on_same_measured_kernel_profiles':common.sum()}.items():check(detail[k],x,quality+':'+name+':'+k)
+        for k,x in zip(('min','p25','median','p75','max'),np.quantile(cov[valid],[0,.25,.5,.75,1])):check(detail['minimum_bracket_mass_quantiles_positive'][k],x,quality+':'+name+':coverage')
+        for ev,pan in detail['events'].items():
+            base=event(ev,v['tid'])
+            masks={'measured_part':valid,'full_vertical_support':full,'native_common':common,
+                   'mass_0_to_25pct':valid&(cov<=.25),'mass_25_to_50pct':valid&(cov>.25)&(cov<=.5),
+                   'mass_50_to_75pct':valid&(cov>.5)&(cov<=.75),'mass_75_to_100pct':valid&(cov>.75)}
+            for kind,mask in masks.items():
+                preds={'coarsened_measured_part':pred}
+                if kind=='native_common':preds['native_on_same_kernel']=native
+                panel(pan[kind],obs,preds,v['view_profile'],v['tid'],base&mask,quality+':'+name+':'+ev+':'+kind)
+# Decompose errors independently by grouped sums, not the producer's profile slices.
+common=np.isfinite(c['predictions']).all((1,2));pid=c['profile'][common];dep=c['depth'][common]
+ids,inv,counts=np.unique(pid,return_inverse=True,return_counts=True)
+diag=result['all_common_profile_diagnostics'];check(diag['common_cells'],common.sum(),'decomp cells');check(diag['common_profiles'],len(ids),'decomp profiles')
+shallow=(dep>=2)&(dep<10);deep=(dep>=30)&(dep<60)
+sc=np.bincount(inv[shallow],minlength=len(ids));dc=np.bincount(inv[deep],minlength=len(ids));both=(sc>0)&(dc>0)
+check(diag['deep_shallow_profiles'],both.sum(),'decomp contrasts')
+for j,name in enumerate(methods):
+    err=c['predictions'][common,j]-c['obs'][common];sq=(err*err).sum(1)
+    mean=np.column_stack([np.bincount(inv,weights=err[:,i])/counts for i in range(2)])
+    mse=np.bincount(inv,weights=sq)/counts;bulk=(mean*mean).sum(1);shape=mse-bulk
+    for tag,weight in [('equal_profile',np.ones(len(ids))),('cell_weighted',counts)]:
+        for term,x in [('mse',mse),('bulk_mse',bulk),('shape_mse',shape)]:check(diag['methods'][name][tag+'_'+term],np.average(x,weights=weight),name+':'+tag+':'+term)
+    contrast=np.column_stack([np.bincount(inv[deep],weights=err[deep,i],minlength=len(ids))[both]/dc[both]-np.bincount(inv[shallow],weights=err[shallow,i],minlength=len(ids))[both]/sc[both] for i in range(2)])
+    check(diag['methods'][name]['contrast_vector_rmse_m_s'],np.sqrt((contrast*contrast).sum(1).mean()),name+':contrast')
+receipt={'status':'pass','scope':'Every cell/view mask and metric panel, coverage groups, all-common profile decomposition and deep-shallow contrast; no producer imports or repo writes. Donor witness review is separate.','scalar_checks':checks,'panels':panels,'source_result_sha256':sha(root/'evidence/results.json'),'pair_sha256':hashes,'mask_receipts':mask_receipts,'cpu_s':time.process_time()-start,'review_script_sha256':sha(Path(__file__)),'limitations':'Reads retained paired vectors; does not independently re-download native fields or certify geographic datum compatibility. Metric bridge reviewed from code/receipt; conditional historical bridge, not production loader success.'}
+if out is not None:out.write_text(json.dumps(receipt,indent=2)+'\n')
+print(json.dumps({k:v for k,v in receipt.items() if k not in ('pair_sha256','mask_receipts')},indent=2))

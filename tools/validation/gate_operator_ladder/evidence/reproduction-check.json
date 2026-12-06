@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "unit": "fdmr-gate-ladder-reproduce-v2-20261206y",
+  "substate": "exited",
+  "exit_status": 0,
+  "cpu_seconds": 34.110102,
+  "memory_peak_bytes": 352624640,
+  "cpu_limit": 2,
+  "memory_limit_bytes": 5368709120,
+  "swap_limit_bytes": 0,
+  "manifest_sha256": "5a3f3bff96ed5b5b3b08eb04f043a22de33ca290e126887b98f15caebdf7635d",
+  "log_sha256": "168716b3490a921f082cc4517d09353fbc1ee9498e8464526f9d3a9db934c0b1",
+  "result": {
+    "passed": true,
+    "manifest_files": 61,
+    "paired_blocks": 32,
+    "all_result_fields_reproduced": true,
+    "independent_witness_audit": true,
+    "independent_scoring_audit": true,
+    "production_invariant_cases": 4,
+    "scope": "Fresh temporary directory; offline public hashes, independently reconstructed witnesses and metrics, all producer result fields, and baseline manufactured correction invariants. Does not fetch source files or invent historical forcing."
+  },
+  "focused_tests": 10,
+  "ruff": "pass",
+  "scope": "Final standalone download, fresh temporary directories, offline independent and producer replay. Supplemental receipt excluded from the frozen content manifest to avoid circular hashes."
+}

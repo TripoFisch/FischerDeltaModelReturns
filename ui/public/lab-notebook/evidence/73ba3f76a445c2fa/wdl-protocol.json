@@ -1,0 +1,8 @@
+{
+  "declared_utc": "2026-12-06T04:41:00Z",
+  "metadata_basis": "Retrieved WDL A02939Q identifies CDEC RCS, Stream Flow Rate Raw Point Data, Combined source, through 2026-12-02. Exact station-table control ctl06 selects this trace.",
+  "request": "Use public station form controls to select that raw trace and request April 1-29 and November 13-December 3, 2026, preserving original files and failed requests. At most eight service requests including quality-code documentation.",
+  "before_values": "No WDL flow values have been inspected. If form selection or output identity fails, retain failure and stop; do not guess trace identifiers.",
+  "comparison": "Only compare to original RCS on complete original intervals after independently confirming flow units, signed direction, clock and raw-point support. Exclude documented invalid/questionable/missing codes, keep invalid knots and conflicting duplicates, interpolate at most 1350 seconds. CDEC and WDL share the same physical gauge; this is a retrospective product-version/QC comparison, not independent truth. Do not replace a whole-mask case using daily means or trim missing support. Keep all storage controls and downstream invariance.",
+  "unknown_metadata": "If units, clock or flag meaning cannot be established from primary metadata, report unavailable and do not assume PST or zero error. No data product is selected to close the residual."
+}

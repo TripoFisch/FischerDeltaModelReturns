@@ -1,0 +1,48 @@
+"""Read-only scalar CSV reconstruction of Gate ladder decomposition summaries."""
+import argparse
+import csv
+import gzip
+import hashlib
+import json
+import math
+from pathlib import Path
+
+
+def audit(folder):
+    result=json.loads((folder/'results.json').read_text())['all_common_profile_diagnostics']
+    def rows(name):
+        with gzip.open(folder/name,'rt') as stream:
+            return list(csv.DictReader(stream))
+    profiles=rows('profile-decomposition.csv.gz')
+    contrasts=rows('deep-shallow-contrasts.csv.gz')
+    n=sum(int(row['pairs']) for row in profiles)
+    assert len(profiles)==result['common_profiles'] and n==result['common_cells']
+    assert len(contrasts)==result['deep_shallow_profiles']
+    checks=0
+    maximum=0.
+    def close(a,b):
+        nonlocal checks,maximum
+        d=abs(a-b); maximum=max(maximum,d);checks+=1
+        assert d<1e-10
+    for name,summary in result['methods'].items():
+        for row in profiles:
+            close(float(row[name+'_mse']),float(row[name+'_bulk_mse'])+float(row[name+'_shape_mse']))
+        for suffix in ('mse','bulk_mse','shape_mse'):
+            values=[float(row[name+'_'+suffix]) for row in profiles]
+            close(summary['equal_profile_'+suffix],math.fsum(values)/len(values))
+            close(summary['cell_weighted_'+suffix],math.fsum(v*int(row['pairs']) for v,row in zip(values,profiles))/n)
+        error=math.fsum(sum((float(row[name+'_'+k])-float(row['observed_'+k]))**2 for k in ('east','north')) for row in contrasts)
+        close(summary['contrast_vector_rmse_m_s'],math.sqrt(error/len(contrasts)))
+    return {'passed':True,'scalar_checks':checks,'max_absolute_difference':maximum,'profiles':len(profiles),'cells':n,'contrasts':len(contrasts),
+            'scope':'Independent aggregation and total/bulk/residual-shape identities from retained per-profile CSV witnesses; not an independent reconstruction of all source current cells.',
+            'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+            'input_sha256':{name:hashlib.sha256((folder/name).read_bytes()).hexdigest() for name in ('results.json','profile-decomposition.csv.gz','deep-shallow-contrasts.csv.gz')}}
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('folder',type=Path);p.add_argument('--receipt',type=Path)
+    args=p.parse_args();result=audit(args.folder)
+    if args.receipt:
+        with args.receipt.open('x',encoding='utf-8') as stream:
+            json.dump(result,stream,indent=2);stream.write('\n')
+    print(json.dumps(result))

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "frozen_at_utc": "2026-12-06T04:42:50Z",
+  "baseline_commit": "0947a50229c36e3c7305c8599eb53cc81212a7bb",
+  "classification": "Implementation conservation repair; retrospective input-driven sensitivity, not forecast validation",
+  "known_before_scores": "Bear joins Feather at 75.2945km, below FSB at61.0086km. publish_river previously used routed tributary discharge only for heat; hydraulic build received only virtual runoff. Existing Sacramento observed-budget ledger already includes Bear, so this repair cannot close its observed residual.",
+  "repair": "Add full routed mouth discharge once for river-to-river tributaries strictly below the last receiving gauge. Exclude upstream/coincident tributaries, split shares and network-node handoffs. Refuse missing/invalid required mouth flow. Preserve scenario changes exactly once.",
+  "inputs": "Immutable Sacramento follow-up prepared.json.gz SHA256 b9eef0f02166b34dbbaf1ed11366af16edabf737c4f8c625b5496b355e4fa36b; old river_budget/inputs/tributary_measurements.json; current unchanged Feather/Bear geography.",
+  "replay": "Both April and November prepared periods, strict finite bracketing interpolation on900s grid within each source max_gap_s; no extrapolation. Keep all contiguous jointly supported blocks at least72h; score after a fixed48h spinup. Preserve omitted blocks and counts. Model only Feather tail from FSB to mouth and full Bear gauge-to-mouth, using existing model.build and fixed historical area power-law fits. Width is unused in Q/A/U and is set1 solely to construct ChannelShape. No contemporary local geometry claim.",
+  "controls": "Before: FSB tail without Bear. After: identical tail plus routed Bear at its existing nearest-vertex confluence. No gauge fitting, time shift, slope/datum fitting, forecast forcing changes or selection by gain. All full-period valid input coverage and block exclusions reported.",
+  "metrics": ["Mean and integrated additional flow at Feather mouth", "Relative flow and mean velocity change", "Unchanged upstream elements", "Q equals A times U to floating-point tolerance", "No downstream observational skill score without an independent Feather mouth measurement"],
+  "regressions": "Steady mixing, delayed finite pulse with preserved volume, upstream and coincident no-double-counting, split exclusion, invalid/missing/duplicate failures, actual Bear/Yuba topology, scenario change exactly once, full publish integration with native engine on compute.",
+  "resources": {"slice": "fdmr-research-hour.slice", "cpu_quota_percent": 200, "memory_max_gib": 7, "swap_bytes": 0, "numerical_threads": 1, "timeout_seconds": 900},
+  "limits": "Old Gridley geometry transferred to lower Feather; Bear gauge geometry transferred to its mouth; unresolved intervening storage/withdrawals/laterals. Unchanged routing wave speed uses receiving gauges, not recomputed after tributary addition. Gauge-to-mouth water/solute travel remains unvalidated. This is not proof of whole-reach unsteady continuity or better forecasts."
+}

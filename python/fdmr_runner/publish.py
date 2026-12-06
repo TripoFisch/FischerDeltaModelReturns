@@ -567,6 +567,20 @@ def publish_river(region_dir: Path, region, store: Store, cdir: Path, reach: str
             joined.setdefault(nxt, []).append(scenario.Joined(nxt, centreline_join(region_dir, reach, nxt), t0, STEP, mouth, reach))
     if changes_only:
         return {}, []
+    # A downstream main gauge already holds a tributary's water. Past the
+    # last gauge there is no such observation: include the routed mouth flow
+    # explicitly (including its what-if change, which reached no gauge here).
+    from .river_handoffs import tributary_inflows
+
+    routed_length = geo.get("model_length_m", max(chainage.values()))
+    routed, routing_assumptions = tributary_inflows(
+        region, reach, max(r.chainage for r in records),
+        routed_length, n, done or {},
+        lambda source, target: centreline_join(region_dir, source, target),
+        last_field_mid_m=model.elements_for(routed_length)[-1].mid,
+    )
+    inflows.extend(routed)
+    assumed.extend(routing_assumptions)
     field = model.build(geo.get("model_length_m", max(chainage.values())), records, t0, STEP,
                         wave_scale=wave_scale, water_factor=water_factor, inflows=inflows)
     bed = next((r.get("bed_slope") for r in region.reaches if r["id"] == reach), None)  # NHDPlus, for one-gauge reaches (#79)

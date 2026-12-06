@@ -1,0 +1,7 @@
+{
+  "parent_plan_sha256": "a3e00fb3709bf7061c951e4668363d44c5a018d22ea680123e0d36db0f909898",
+  "declared_before": "Inspecting any new cell/view operator scores. Extraction implementation is already running; this note makes its existing time normalization explicit after independent source review.",
+  "operator": "At each actual time bracket, separately restrict the model and observation integrals to finite measured cells and divide both by that bracket's retained view-kernel mass. Then linearly interpolate the two separately normalized observed means and the two separately normalized model means to the ensemble start.",
+  "distinct_alternative_not_used": "This is not the interpolated unnormalized numerator divided by the interpolated retained mass. Changing bracket coverage can make that alternative differ.",
+  "retention": "Publish both bracket masses, their minimum for coverage panels, full unscored production views and all normalization rules. No change to source, cohort, numerical implementation or score selection."
+}

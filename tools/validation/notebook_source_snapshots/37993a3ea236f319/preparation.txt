@@ -1,0 +1,26 @@
+/srv/fdmr-compute/research/gate-operator-ladder-20261206y/source/production/python/fdmr_plugins/fvcom/mesh.py:196: RuntimeWarning: invalid value encountered in divide
+  a = ((y2 - y3) * (px - x3) + (x3 - x2) * (py - y3)) / d
+/srv/fdmr-compute/research/gate-operator-ladder-20261206y/source/production/python/fdmr_plugins/fvcom/mesh.py:197: RuntimeWarning: invalid value encountered in divide
+  b = ((y3 - y1) * (px - x3) + (x1 - x3) * (py - y3)) / d
+Traceback (most recent call last):
+  File "/srv/fdmr-compute/research/gate-operator-ladder-20261206y/source/prepare.py", line 81, in <module>
+    run(Path(sys.argv[1]))
+    ~~~^^^^^^^^^^^^^^^^^^^
+  File "/srv/fdmr-compute/research/gate-operator-ladder-20261206y/source/prepare.py", line 55, in run
+    coarse = mesh.coarsen(fine, keep, m['k'], m['min_m'], m['max_m'], m.get('native_m2'), repairs)
+  File "/srv/fdmr-compute/research/gate-operator-ladder-20261206y/source/production/python/fdmr_plugins/fvcom/mesh.py", line 304, in coarsen
+    pick, tri = triangulate(fine, el, order, spacing, min_m, land)
+                ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/fdmr-compute/research/gate-operator-ladder-20261206y/source/production/python/fdmr_plugins/fvcom/mesh.py", line 267, in triangulate
+    tri = Delaunay(np.c_[fine.x[pick], fine.y[pick]]).simplices
+          ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "scipy/spatial/_qhull.pyx", line 1889, in scipy.spatial._qhull.Delaunay.__init__
+  File "scipy/spatial/_qhull.pyx", line 357, in scipy.spatial._qhull._Qhull.__init__
+scipy.spatial._qhull.QhullError: QH6019 qhull input error (qh_scalelast): can not scale last coordinate to [   0,    0].  Input is cocircular or cospherical.   Use option 'Qz' to add a point at infinity.
+
+While executing:  | qhull d Qbb Qc Qt Q12 Qz
+Options selected for Qhull 2020.2.r 2020/08/31:
+  run-id 693112724  delaunay  Qbbound-last  Qcoplanar-keep  Qtriangulate
+  Q12-allow-wide  Qz-infinity-point  _pre-merge  _zero-centrum  Qinterior-keep
+  Pgood  _maxoutside  0
+

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "scope": "Observation-vintage and support-expansion diagnostic for unchanged s5 forecasts; no refitting, retrieval, alternative same-hour capture or operational change.",
+  "older_capture": "20261206T03",
+  "newer_capture": "20261206T04",
+  "older_complete_sha256": "0cb0b4597118f31b59734fc3466527ae4143212610e176449de399dee19dccf0",
+  "newer_complete_sha256": "d042b7f951458110e9014e12dc9badc49650ea0043d3ac759c176966d771ce93",
+  "deployment_sha256": "ed765750a7b7ce151aed62efe0e570698739c577b24603ec5abe1cd74a60bf9d",
+  "prediction_sha256": "ecc85b3998c408212a811301c0065efac1f691ec21ec98b63bfe0d3b35924e19",
+  "baseline_sha256": "f7f406362e4d92b5faf03e3d9ebf6053995707eb5192faa42a8a9c2d10a22af8",
+  "installed_source_sha256": "4859829f91ccbefb2d0c2e589901fa5eac23005e07b38dc451d639fcbbbaa8d9",
+  "installed_source_commit": "0947a50229c36e3c7305c8599eb53cc81212a7bb",
+  "qa_version": "cdec_exact_blank_flag_range_v1",
+  "baseline_versions": ["original_store_capture", "supplemental_preorigin_primary_s6"],
+  "partition_rule": "For each named baseline version retain the old common mask, its intersection with the new mask, lost cells and new cells. Partition additions into previously represented versus new sites, crossed with timestamps already elapsed at the older cutoff versus newly elapsed timestamps. All partitions are exact station/time masks; no error-dependent selection.",
+  "revision_rule": "Compare both observation vintages on the fixed intersection. Retain every normalized value/flag/source-date/QA decision change and every accepted-value change. Do not call the first v2 capture's empty revision chain proof of no changes relative to v1.",
+  "attribution_rule": "For each predictor, express MAE change as old-full to old-on-intersection (support losses), old-to-new observations on the intersection (revisions), then new-intersection to new-full (support expansion). This is an explicitly ordered descriptive decomposition, not a causal model-improvement claim.",
+  "later_capture_rule": "The installed 05:05 UTC timer remains authoritative. Do not fabricate its clock, trigger an extra capture or overwrite same-hour results. Any later completed scheduled capture needs a new explicit receipt pair and separately versioned comparison; this package initially analyzes only the retained T03/T04 pair."
+}

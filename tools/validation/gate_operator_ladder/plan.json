@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "gate-operator-ladder-20261206y",
+  "baseline_commit": "0947a50229c36e3c7305c8599eb53cc81212a7bb",
+  "declared_before": "Any new coarsened/view/corrected ADCP score. All prior February native/uniform results and one sigma witness are already exposed. Production source/configuration have been inspected; no new operator outcome is inspected.",
+  "question": "Does production spatial averaging or vertical-view support add to the observed native vertical-profile mismatch, and can an actual historically forced barotropic correction be tested without inventing forcing?",
+  "scope": "Retrospective conditional operator diagnostics on the same already exposed 32 February transects. No new holdout, forecast gain, fitted correction or unique attribution of source physics.",
+  "inputs": {
+    "prior": "Immutable gate_current_followup evidence and originals under /srv/fdmr-compute/research/gate-current-followup-20261206x",
+    "cohort": "All 32 original February transects, 9843 ensembles and 683208 finite measured observed cells, preserving all other exported-bin counts and support failures from the preceding audit.",
+    "source_hours": "The same 20 actual hourly native files, 2017-02-27 17 UTC through 2017-02-28 12 UTC; verify original hashes, valid times, EN units and geometry. No additional model current fields selected.",
+    "time": "Original offset-aware ensemble-start timestamp under the authors' fixed PST UTC-08. Both actual hourly brackets required. No inferred five-acquisition integration endpoints, lag or interpolation of missing observed vectors.",
+    "depth": "Observed 0.5 m cells below the water surface, including source ADCP depth/blanking; native depth = -(h+zeta)*siglev. Preserve partial/missing cells; no bed/surface extrapolation.",
+    "geography": "Same explicit conditional conventional geographic compatibility as prior diagnostic. Native containing face and geographic barycentric sampling of coarse triangles. No nearest-water relocation of an unsupported observation.",
+    "excluded": "Previously documented March/June clock/section problems are outside this cohort. Contemporary provider-bad CDIP currents remain excluded. Prior observations, sources and failures stay immutable."
+  },
+  "production_trace": {
+    "mesh": "Use baseline regions/sf-bay-delta/bay.toml mesh configuration and baseline fdmr_plugins.fvcom.mesh.coarsen/classify, on the original 2017 native geometry: k=2, min=80 m, max=2500 m, native repair threshold=50000 m2, original land cuts/eastern boundary. Record exact production source/config hashes, patch donors, empty-patch fallback and footprint distances.",
+    "historical_bridge": "Original 2017 files are netCDF classic with time in days since 2013-01-01; current production binary reader assumes its contemporary format/time contract. Decode historical CF metadata explicitly to physical arrays and pass arrays into unchanged production numerical functions. Do not pretend historical files passed the current binary loader or label unsupported old-format behavior a demonstrated current production defect.",
+    "views": "Run unchanged production element_mean, node_mean, element_depth and views_of. Surface = top max(2 m, native first-layer thickness); bed = native bottom layer; mean = whole source column. Validate the shared sigma/equal-width assumptions on all retained sources before using them. EN components remain EN; no component swap/rotation or datum tie is invented.",
+    "depth_trace": "Coarse bathymetry and level are production node-patch means; their sum defines the coarse depth. Native donor-face physical edges use the mean of the three node physical interfaces. Quantify native-point/donor-face/coarse depth differences separately."
+  },
+  "cell_operator_ladder": {
+    "native": "Retained native 3D physical-depth/time operator and retained full-column uniform control, checked against prior paired blocks.",
+    "physical_first_patch": "For each actual time bracket integrate each donor native face over the observation's same physical 0.5 m interval, then apply the exact production area-patch donor weights and coarse-triangle interpolation. Every positively weighted donor must be finite/wet/fully covering the cell. Record unsupported donors; do not renormalize away missing shallow contributors.",
+    "sigma_first_patch": "Apply the unchanged production area-patch operator to each of the 20 native sigma layers, interpolate coarse nodal layer vectors and production coarse depth to the point, then integrate the observed physical cell. This layer-retaining diagnostic isolates the production spatial/sigma ordering; it is not an actually published 20-layer current product.",
+    "controls": "Same-mask zero and previously frozen uniform-native control. Report native, physical-first and sigma-first on exact common support, plus each operator's counts. No chosen gain or preferred mask based on outcome."
+  },
+  "view_support": {
+    "kernel": "At a coarse point represent each full production view as the sum of native donor-face vertical averaging kernels weighted by its production patch-area coefficient and coarse barycentric coefficient, separately at the two time brackets. Mean, surface and bed kernels retain their actual heterogeneous physical support.",
+    "strict": "A full published view is scoreable only when the profile's finite measured cells cover the entire vertical kernel at both brackets, with no surface/bed/interior gaps. Report full-support counts even when zero. Never equate a partially measured column or arbitrary deep cell to the full published view.",
+    "partial_diagnostic": "Where supported mass is positive, restrict BOTH observed and donor-model integrals to exactly the union of finite measured cells and renormalize by the retained kernel mass. Interpolate bracket-wise observed/model integrals to nominal time. Publish retained mass at both brackets and the full unscored view. This measured-part diagnostic is not validation of the missing portion or full published view.",
+    "panels": "For each view report full-support/partial/zero-support counts, retained mass distribution, common measured-part native-donor and coarsened-view comparisons where defined, and fixed retained-mass groups (0,0.25], (0.25,0.5], (0.5,0.75], (0.75,1]. No fitted coverage cutoff."
+  },
+  "historical_correction": {
+    "availability": "Bounded audit of retained/published DSM2 crossing-flow forcing and exact 2017-02-27/28 temporal support. Require actual crossing identities, directions, units, timestamps and all bracketing targets needed by baseline correct_outflow/match_crossings. No modern flow substitution, daily DTO allocation or endpoint holding across an unobserved historical gap.",
+    "if_available": "Apply the unchanged published barotropic correction to the same historically mapped source fields and preserve all masks. Record the actual target-minus-source crossing residual, resulting common node increment and all observation harms. No fitting to ADCP.",
+    "if_unavailable": "Publish precise missing forcing/support evidence and leave historical corrected scores absent. Still execute manufactured production-function invariants, explicitly separated from historical evidence; do not synthesize a historical correction.",
+    "invariants": "A common depth-uniform vector increment changes profile bulk error but preserves depth contrasts and residual-shape error, within float32 publication tolerance. Trace surface/bed/mean increments and EN signs. Manufactured signed crossing forcing must reproduce section targets and preserve source-view differences."
+  },
+  "metrics": {
+    "panels": "All 32 individual transects, fixed chronological thirds (11/11/10), campaign, fixed 0-2/2-10/10-30/30-60/60+ m bands for cell comparisons, percent-good 100 secondary panels. Retain all prior native/uniform harms and all new harms.",
+    "values": "Vector RMSE, EN/speed biases, equal-profile and equal-transect RMSE, counts/support reasons; profile total/bulk/residual-shape MSE and within-profile deep 30-60 minus shallow 2-10 m contrast where both exist. Correlated bins are not independent samples; no significance claim.",
+    "admission": "No production edit without demonstrated implementation defect, focused regression and root review. An upstream/profile mismatch, representativeness limitation or a lower diagnostic score alone does not authorize a correction."
+  },
+  "verification": "Manufactured support/kernel/order and common-increment tests; production-function source hash receipt; independently reconstruct deterministic donor/operator witnesses and reported metric arithmetic; reproduce public results offline without mutating first receipts. Every public artifact under 8 MB. Preserve failed runs and exact source versions.",
+  "resources": {"host":"bay-model","root":"/srv/fdmr-compute/research/gate-operator-ladder-20261206y","slice":"fdmr-research-hour.slice","environment_file":"/etc/fdmr-research.env","cpu_max":2,"memory_GiB_max":5,"swap":0,"numerical_threads":1,"max_new_original_download_bytes":100000000,"max_new_source_requests":8,"request_idle_timeout_s":45}
+}

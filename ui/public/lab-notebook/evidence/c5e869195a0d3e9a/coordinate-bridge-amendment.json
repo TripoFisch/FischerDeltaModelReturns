@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "parent_plan_sha256": "a3e00fb3709bf7061c951e4668363d44c5a018d22ea680123e0d36db0f909898",
+  "declared_before": "Any new operator score; unchanged coarsening failed before producing a mesh or score.",
+  "finding": "All 54120 original 2017 x and y values are zero. Source global metadata states CoordinateSystem=GeoReferenced and CoordinateProjection=none. Production metric coarsening consequently fails with degenerate coordinates; the failed source and log are retained.",
+  "primary_geometry_evidence": "evidence/geometry-preflight.json",
+  "retained_metric_template": "/srv/fdmr-compute/research/bay-current-diagnosis-20261206r/template.nc",
+  "retained_metric_template_sha256": "135accdc4e8543882c4ebc2dd41f0081b66775dfaa12424178d079f4d146b89c",
+  "identity_requirement": "Original and retained template longitude, latitude, node order, complete triangle connectivity and bathymetry must be array-exact equal. This has been observed in the preflight and is asserted again before the bridge.",
+  "bridge": "Borrow only the retained template's finite nondegenerate metric x/y coordinates, in meters, for exactly identical geographic nodes. Keep original 2017 art1 node areas, bathymetry, wet flags, time, currents, sigma interfaces and all observation values. No projection fit to observation/model errors, source-current substitution, added flow or geographic relocation.",
+  "claim_limit": "A documented research compatibility bridge for a historical format, not proof that unchanged production ingestion accepted 2017 files and not a demonstrated current production defect. The numerical coarsening and view functions remain baseline production code.",
+  "coordinate_trace": "Report local metric-axis versus geographic east/north Jacobian as a geometry diagnostic only; do not rotate or tune vectors. Source u/v attributes continue to define east/north components."
+}

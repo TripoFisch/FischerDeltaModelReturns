@@ -1,0 +1,183 @@
+{
+  "historical_file": "/srv/fdmr-compute/research/gate-current-followup-20261206x/originals/nos.sfbofs.fields.n002.20170227.t21z.nc",
+  "historical_sha256": "2e3218203098e67989912e75c44ef666587fd11ff9ab3dec1079e84805f50e02",
+  "historical_attributes": {
+    "lon": {
+      "long_name": "nodal longitude",
+      "standard_name": "longitude",
+      "units": "degrees_east"
+    },
+    "lat": {
+      "long_name": "nodal latitude",
+      "standard_name": "latitude",
+      "units": "degrees_north"
+    },
+    "nv": {
+      "long_name": "nodes surrounding element"
+    },
+    "x": {
+      "long_name": "nodal x-coordinate",
+      "units": "meters"
+    },
+    "y": {
+      "long_name": "nodal y-coordinate",
+      "units": "meters"
+    },
+    "art1": {
+      "long_name": "Area of Node-Base Control volume"
+    },
+    "h": {
+      "long_name": "Bathymetry",
+      "standard_name": "sea_floor_depth_below_geoid",
+      "units": "m",
+      "positive": "down",
+      "grid": "Bathymetry_Mesh",
+      "coordinates": "lat lon",
+      "type": "data"
+    }
+  },
+  "historical_global_attributes": {
+    "title": "SFBOFS",
+    "institution": "School for Marine Science and Technology",
+    "source": "FVCOM_3.0",
+    "history": "model started at: 27/02/2017   21:38",
+    "references": "http://fvcom.smast.umassd.edu, http://codfish.smast.umassd.edu",
+    "Conventions": "CF-1.0",
+    "CoordinateSystem": "GeoReferenced",
+    "CoordinateProjection": "none",
+    "Tidal_Forcing": "Tidal Forcing Time Series Title: sfbofs lateral open boundary netCDF file",
+    "River_Forcing": "THERE ARE 9 RIVERS IN THIS MODEL.\nRIVER INFLOW IS ON THE nodes WHERE TEMPERATURE AND SALINITY ARE calculated IN THE MODEL.\nTHE FOLLOWING RIVER NAMES ARE USED:\n11459150\n11180700\n11458000\n11458000\n11458000\n11458000\n11458000\n11172175\n11169025",
+    "GroundWater_Forcing": "GROUND WATER FORCING IS OFF!",
+    "Surface_Heat_Forcing": "FVCOM variable surface heat forcing file:\nFILE NAME:nos.sfbofs.hflux.nowcast.20170227.t21z.nc\nSOURCE:FVCOM grid (unstructured) surface forcing\nUnknown start date meta data format",
+    "Surface_Wind_Forcing": "FVCOM variable surface Wind forcing:\nFILE NAME:nos.sfbofs.met.nowcast.20170227.t21z.nc\nSOURCE:FVCOM grid (unstructured) surface forcing\nUnknown start date meta data format",
+    "Surface_PrecipEvap_Forcing": "SURFACE PRECIPITATION FORCING IS OFF"
+  },
+  "historical_ranges": {
+    "lon": {
+      "min": 236.9771728515625,
+      "max": 238.32093811035156,
+      "unique": 32317
+    },
+    "lat": {
+      "min": 37.42752456665039,
+      "max": 38.21253204345703,
+      "unique": 46167
+    },
+    "nv": {
+      "min": 1.0,
+      "max": 54120.0,
+      "unique": 54120
+    },
+    "x": {
+      "min": 0.0,
+      "max": 0.0,
+      "unique": 1
+    },
+    "y": {
+      "min": 0.0,
+      "max": 0.0,
+      "unique": 1
+    },
+    "art1": {
+      "min": 129.0642547607422,
+      "max": 2162262.25,
+      "unique": 53986
+    },
+    "h": {
+      "min": 1.0,
+      "max": 110.23999786376953,
+      "unique": 21210
+    }
+  },
+  "recent_file": "/srv/fdmr-compute/research/bay-current-diagnosis-20261206r/template.nc",
+  "recent_sha256": "135accdc4e8543882c4ebc2dd41f0081b66775dfaa12424178d079f4d146b89c",
+  "recent_attributes": {
+    "lon": {
+      "long_name": "nodal longitude",
+      "standard_name": "longitude",
+      "units": "degrees_east",
+      "DIMENSION_LIST": "[array([<HDF5 object reference>], dtype=object)]",
+      "_Netcdf4Dimid": "1"
+    },
+    "lat": {
+      "long_name": "nodal latitude",
+      "standard_name": "latitude",
+      "units": "degrees_north",
+      "DIMENSION_LIST": "[array([<HDF5 object reference>], dtype=object)]",
+      "_Netcdf4Dimid": "1"
+    },
+    "nv": {
+      "_Netcdf4Coordinates": "[4 0]",
+      "long_name": "nodes surrounding element",
+      "DIMENSION_LIST": "[array([<HDF5 object reference>], dtype=object)\n array([<HDF5 object reference>], dtype=object)]",
+      "_Netcdf4Dimid": "4"
+    },
+    "x": {
+      "long_name": "nodal x-coordinate",
+      "units": "meters",
+      "DIMENSION_LIST": "[array([<HDF5 object reference>], dtype=object)]",
+      "_Netcdf4Dimid": "1"
+    },
+    "y": {
+      "long_name": "nodal y-coordinate",
+      "units": "meters",
+      "DIMENSION_LIST": "[array([<HDF5 object reference>], dtype=object)]",
+      "_Netcdf4Dimid": "1"
+    },
+    "art1": {
+      "long_name": "Area of Node-Base Control volume",
+      "DIMENSION_LIST": "[array([<HDF5 object reference>], dtype=object)]",
+      "_Netcdf4Dimid": "1"
+    },
+    "h": {
+      "long_name": "Bathymetry",
+      "standard_name": "sea_floor_depth_below_geoid",
+      "units": "m",
+      "positive": "down",
+      "grid": "Bathymetry_Mesh",
+      "coordinates": "lat lon",
+      "type": "data",
+      "DIMENSION_LIST": "[array([<HDF5 object reference>], dtype=object)]",
+      "_Netcdf4Dimid": "1"
+    }
+  },
+  "recent_ranges": {
+    "lon": {
+      "min": 236.9771728515625,
+      "max": 238.32093811035156
+    },
+    "lat": {
+      "min": 37.42752456665039,
+      "max": 38.21253204345703
+    },
+    "nv": {
+      "min": 1.0,
+      "max": 54120.0
+    },
+    "x": {
+      "min": 1910095.75,
+      "max": 2028129.875
+    },
+    "y": {
+      "min": 473450.90625,
+      "max": 560640.125
+    },
+    "art1": {
+      "min": 129.0642547607422,
+      "max": 2162262.25
+    },
+    "h": {
+      "min": 1.0,
+      "max": 110.23999786376953
+    }
+  },
+  "exact_array_equality": {
+    "lon": true,
+    "lat": true,
+    "nv": true,
+    "x": false,
+    "y": false,
+    "art1": false,
+    "h": true
+  }
+}

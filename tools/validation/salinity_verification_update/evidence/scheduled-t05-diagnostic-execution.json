@@ -1,0 +1,86 @@
+{
+  "host": "local Windows review workspace",
+  "started_utc_s": 1796533557.9467897,
+  "finished_utc_s": 1796533558.097329,
+  "purpose": "Read-only comparison and independent audits of actual compute service capture. No provider request or model run.",
+  "comparison_source_sha256": "581e0fb03cedd8cf7219cac1166cdfcdeeaea2ac85f3bbf2eb191ed5813663d6",
+  "audit_source_sha256": "56c664a8d95beba1d1e1e219b80fad154f00e38d964c3fa8d6abd2086530bec8",
+  "new_complete_sha256": "43155577f108bce77363649a6ebd4246bcd3f726501fd56677e398f75e0c932c",
+  "results": {
+    "03": {
+      "passed": true,
+      "scalar_checks": 3752,
+      "panels": 220,
+      "harm_checks": 770,
+      "capture_member_hashes": 18,
+      "max_absolute_difference": 7.275957614183426e-12,
+      "versions": {
+        "original_store_capture": {
+          "old": 2,
+          "new": 6,
+          "kept": 2,
+          "lost": 0,
+          "added": 4,
+          "revised_accepted": 0
+        },
+        "supplemental_preorigin_primary_s6": {
+          "old": 7,
+          "new": 39,
+          "kept": 7,
+          "lost": 0,
+          "added": 32,
+          "revised_accepted": 0
+        }
+      },
+      "normalization_ast_unchanged": true,
+      "source_sha256": "56c664a8d95beba1d1e1e219b80fad154f00e38d964c3fa8d6abd2086530bec8"
+    },
+    "04": {
+      "passed": true,
+      "scalar_checks": 3607,
+      "panels": 220,
+      "harm_checks": 715,
+      "capture_member_hashes": 18,
+      "max_absolute_difference": 7.275957614183426e-12,
+      "versions": {
+        "original_store_capture": {
+          "old": 4,
+          "new": 6,
+          "kept": 4,
+          "lost": 0,
+          "added": 2,
+          "revised_accepted": 0
+        },
+        "supplemental_preorigin_primary_s6": {
+          "old": 19,
+          "new": 39,
+          "kept": 19,
+          "lost": 0,
+          "added": 20,
+          "revised_accepted": 0
+        }
+      },
+      "normalization_ast_unchanged": true,
+      "source_sha256": "56c664a8d95beba1d1e1e219b80fad154f00e38d964c3fa8d6abd2086530bec8"
+    },
+    "full": {
+      "passed": true,
+      "scalar_checks": 32103,
+      "accepted_raw_observations": 39,
+      "versions": {
+        "original_store_capture": {
+          "pairs": 6,
+          "harms": 72,
+          "panels": 198
+        },
+        "supplemental_preorigin_primary_s6": {
+          "pairs": 39,
+          "harms": 267,
+          "panels": 198
+        }
+      },
+      "elapsed_seconds": 0.013937799725681543,
+      "audit_sha256": "ef3ceea1ee0871f97b2a1e6f3393e1273914b550b7f2844638e27fd1c17a0fcb"
+    }
+  }
+}
