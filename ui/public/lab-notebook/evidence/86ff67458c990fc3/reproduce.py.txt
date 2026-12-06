@@ -85,6 +85,7 @@ def main():
                 archive.extractall(root,filter='data')
             captures[name]=integrity(root/name)
         receipt=captures['full-live-02']
+        require(manifest['source_commit']==receipt['source_commit'],'manifest and captured release differ')
         require(receipt['passed'] is True and receipt['helper_sha256']==sha(source.read_bytes()),'wrong verifier source')
         refs_raw=(evidence/'http-range-references.json').read_bytes()
         require(sha(refs_raw)==receipt['reference_sha256'],'changed map reference')
