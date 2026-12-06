@@ -68,9 +68,15 @@ conserve dye, yet show substantial artificial spreading. Finer cells improve
 shape errors; smaller fixed-grid transport steps increase this scheme's
 diffusion. The private extraction leaves three coupled replays byte-identical.
 A [bounded reconstruction proposal](../../tools/validation/gate_transport_controls/evidence/next-transport-candidate.md)
-defines the next comparison; it has not been implemented. The separate
-alternating hydraulic error remains an unresolved investigation, not something
-to mask by tuning scalar mixing.
+defines the separate scalar comparison. The
+[hydraulic diagnosis](../../tools/validation/gate_hydraulic_diagnostic/RESULTS.md)
+now predicts and reproduces a growing grid mode from repeating unequal native
+steps. Equal partition suppresses the exposed oscillation but fails a broader
+changing-clock stability test. It remains a feature-gated diagnostic, with
+unchanged production defaults. The proposed next pressure/continuity method
+must preserve a common energy balance in its declared fixed-coefficient scope;
+nonlinear depth, moving layers, density and wet/dry transitions require further
+work. Scalar mixing must not be tuned to hide an unstable current field.
 
 Reuse [`fdmr_math::layered`](../../crates/fdmr-math/src/layered.rs): it evolves N-layer area, face momentum, salinity and a passive dissolved tracer with density pressure, interfacial stress, entrainment, bed/bank friction, wind and reversing level ports. Its temperature is currently one block parameter, and its along-channel momentum is scalar. The [`Layered` Python binding](../../crates/fdmr-py/src/lib.rs) exposes this research solver. The older [`layered.Coupled`](../../python/fdmr_plugins/layered.py) targets a Saint-Venant network and carries residual water to the next step; it is distinct from the finite-column prototype above. Complete regional mesh-side momentum/heat and scalar exchange contracts still need design and tests.
 

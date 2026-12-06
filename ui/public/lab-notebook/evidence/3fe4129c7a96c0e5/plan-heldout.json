@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "status": "approved after pre-outcome Fourier-alias review; source freeze still required",
+  "classification": "held-out synthetic schedule validation after exposed seven-case diagnosis; no observation skill",
+  "candidate": "existing research-only equal partition; production defaults unchanged",
+  "hypothesis": "equal partition removes the diagnosed exchange-periodic step pattern, but may remain vulnerable to varying exchange intervals or CFL limits",
+  "standalone_shared": {"cells": 32, "dx_m": 125, "width_m": 500, "depth_m": 40, "salt_psu": 30, "closures": "zero unless stated", "duration_s": 12000, "schemes": ["baseline", "equal"], "periodic_wave_amplitude_m": 0.0001, "layers": 1},
+  "standalone_cases": [
+    {"id": "wave_mode3_dt17", "mode": 3, "exchange_s": [17], "courant": [0.4], "answer": "linear homogeneous C-grid and continuum traveling wave"},
+    {"id": "wave_mode11_dt37", "mode": 11, "exchange_s": [37], "courant": [0.7], "answer": "linear homogeneous C-grid and continuum traveling wave"},
+    {"id": "wave_mode15_dt53", "mode": 15, "exchange_s": [53], "courant": [0.9], "answer": "linear homogeneous C-grid and continuum traveling wave"},
+    {"id": "wave_variable_exchange", "mode": 11, "exchange_s": [17, 37, 53, 11], "courant": [0.7], "answer": "all repeated exchange clocks retained; ordered step-matrix product prediction before native outcomes"},
+    {"id": "wave_variable_cfl", "mode": 11, "exchange_s": [37], "courant": [0.4, 0.9, 0.55, 0.7], "courant_changes_s": [0, 3000, 6000, 9000], "clock_rule": "split exchange exactly at declared CFL transitions; preserve both resulting pieces", "answer": "ordered step-matrix product, no general stability assumption"},
+    {"id": "wave_varying_depth", "exchange_s": [37], "courant": [0.7], "bed_m": "-(12+4*cos(2*pi*x/4000))", "surface_m": "0.5*cos(4*pi*x/4000)", "velocity_ms": "0.5*sqrt(g/12)*cos(4*pi*x_face/4000)", "reference": "same actual native baseline with native maximum h0.25s; identical outer endpoints"},
+    {"id": "stratified_lake", "exchange_s": [53], "courant": [0.9], "layers": 2, "bed_m": "-(12+4*cos(2*pi*x/4000))", "surface_m": 0, "interface_m": -4, "salt_psu": [20, 30], "velocity_ms": 0, "answer": "zero motion and unchanged inventories over uneven bed"},
+    {"id": "wet_dry_release", "exchange_s": [23], "courant": [0.7], "duration_s": 1000, "bed_m": 0, "initial_depth_m": "1 in cells0..7, zero elsewhere, periodic ring", "velocity_ms": 0, "reference": "baseline native maximum h0.05s; exact common outer endpoints", "answer": "nonnegative water/scalars, closed budgets, front sensitivity; no exact dam-break geometry claim"},
+    {"id": "reversing_ports", "exchange_s": [37], "courant": [0.9], "duration_s": 3600, "cells": 16, "depth_m": 4, "width_m": 100, "ports": "left level0; right0.2*sin(2*pi*t/600); same linear boundary segment for both schemes/reference", "constant_dye_kgm3": 0.000002, "reference": "baseline maximum native h0.1s within identical outer boundary segment", "answer": "gross signed port reciprocity, uniform salinity/dye, positivity, amplitude and phase versus numerical reference"}
+  ],
+  "coupled_cases": [
+    {"id": "exposed_equal_full", "parent": "original dx125/dt30", "schemes": ["equal"], "duration_s": 89424, "role": "explicitly exposed continuation through terminal interval, not held out"},
+    {"id": "heldout_shallow", "depth_m": 12, "dx_m": 250, "layers": 4, "tidal_amplitude_m": 0.5, "exchange_dt_s": 53, "courant": 0.7, "duration_s": 12000, "schemes": ["baseline", "equal", "fine"], "fine_exchange_dt_s": 6.625, "fine_courant": 0.35},
+    {"id": "heldout_stronger_tide", "depth_m": 40, "dx_m": 125, "layers": 4, "tidal_amplitude_m": 1.5, "exchange_dt_s": 37, "courant": 0.9, "duration_s": 12000, "schemes": ["baseline", "equal", "fine"], "fine_exchange_dt_s": 4.625, "fine_courant": 0.35}
+  ],
+  "scoring": ["all cases and failures, no parameter retuning", "compare schemes only on exact shared predeclared outer times; no interpolation or cross-case pooled score", "wave amplitude, circular phase error and complex modal error against continuum and semidiscrete reference separately", "all discrete native step times and ordered cycle amplification; small-amplitude nonlinear departures labeled", "maximum absolute and relative water/salt/dye inventory and reciprocal port residuals", "native limit compliance and active CFL transitions", "wet/dry nonnegativity and front position against numerical reference", "constant concentration preservation and still-water errors", "candidate fallback or failure is a result, not a reason to trim support"],
+  "acceptance_limits": {"inventories": "1e-7 +1e-10*max(inventory,throughput)", "nonnegative": "strict for admitted water/salt/dye inventories", "still_water_velocity_ms": 1e-10, "still_water_level_m": 1e-9, "linear_growth": "report actual radius and long-run envelope; any sustained growth without physical forcing blocks a general stability claim", "amplitude_phase": "report all harms; no chosen improvement threshold authorizes a production default"},
+  "resource_limits": {"cpu": 2, "memory_gib": 6, "swap": 0, "threads": 1, "unit_wall_seconds": 1800, "stop_new_long_jobs_utc": "2026-12-06T11:45:00Z"},
+  "implementation_scope": "new research controls and scorer only; no alternative integrator or default change; all source/scorer/predictions frozen before new native outcomes"
+}

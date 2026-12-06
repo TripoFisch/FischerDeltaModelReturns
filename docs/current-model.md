@@ -289,8 +289,19 @@ original 1 km support on the 125 m / Courant 0.002 grid, although the exact
 solution returns to its starting shape. Refinement helps; smaller transport
 steps at a fixed grid worsen this scheme's spreading. Three coupled replays
 are byte-identical after the private kernel extraction. A bounded higher-order
-candidate is proposed, not implemented or promoted. Separately, the retained
-hydraulic anomaly has alternating face/time errors; its cause remains unresolved.
+candidate is proposed separately. The scalar and hydraulic questions are tested
+independently rather than hiding an unstable current field with extra mixing.
+
+The [hydraulic timing diagnosis](../tools/validation/gate_hydraulic_diagnostic/RESULTS.md)
+identifies amplification from the sequence of pressure/continuity steps. A
+predicted grid mode grows in both the coupled case and a prescribed-boundary
+replay, despite individual CFL compliance and closed inventories. Equal step
+partition greatly reduces the exposed error, but a predeclared changing-clock
+control still grows, and substantial phase/amplitude error remains. The native
+trace and retiming switch are confined to the `hydraulic-diagnostics` build
+feature; production defaults are unchanged. A separate fixed-coefficient
+energy-stable prototype is the next proposed test, not a validated replacement
+for nonlinear layered hydraulics.
 
 The [Columbia coast, bar-wave and habitat plan](design/columbia-coast-waves-habitat.md)
 extends the same conservation contracts to estuary outflow, plume return and a
