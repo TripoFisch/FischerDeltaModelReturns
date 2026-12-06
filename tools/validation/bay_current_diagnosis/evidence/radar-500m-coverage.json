@@ -1,0 +1,1510 @@
+{
+  "geometry": {
+    "bay_projection": {
+      "origin_lon_lat": [
+        -122.30728248798037,
+        37.80561741855959
+      ],
+      "powers": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "x_coefficients": [
+        1972935.2233093164,
+        375.358162789315,
+        -0.04604522828455831,
+        0.05984398836256876,
+        88077.49748800855,
+        -1221.5344789711746,
+        0.21030425790345803,
+        1.6367838390152318,
+        -0.062316695245186265,
+        -1.7895418447112685
+      ],
+      "y_coefficients": [
+        515471.02343577694,
+        111010.07709071423,
+        -11.903397101906252,
+        5.5508041108732336,
+        -297.8155510074393,
+        4.1243473247076965,
+        0.023594949132465695,
+        484.5871647385696,
+        -6.693444500195609,
+        0.009310871887616744
+      ],
+      "max_source_node_residual_m": 0.07057822947244226
+    },
+    "coast_projection": {
+      "origin_lon_lat": [
+        -123.28282787037087,
+        37.64901070047608
+      ],
+      "powers": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "x_coefficients": [
+        1886769.5061909838,
+        1566.3514558520906,
+        0.752331616682425,
+        -0.6856162740589495,
+        88260.46144744543,
+        -1220.579835169545,
+        -0.22029666384778496,
+        6.754982404999174,
+        -0.29173058648983824,
+        -1.665300085399287
+      ],
+      "y_coefficients": [
+        498839.3059082966,
+        111003.24332055783,
+        -13.757667395749936,
+        5.1411467895131455,
+        -1246.4173984341742,
+        18.195942960763173,
+        -0.6400536012324244,
+        485.89198171197035,
+        -7.262031054791518,
+        -0.0943399643932852
+      ],
+      "max_source_node_residual_m": 0.7022486000162631
+    },
+    "bay_used_count": 8170,
+    "bay_used_unique": 8170,
+    "max_source_to_serialized_node_distance_m": 0.0707106781845092,
+    "max_source_to_serialized_bed_difference_m": 0.005000000000000782,
+    "bay_source_keys": [
+      "bay_control_level",
+      "bay_control_u",
+      "bay_control_u_views",
+      "bay_control_v",
+      "bay_control_v_views",
+      "bay_raw_level",
+      "bay_raw_u",
+      "bay_raw_u_views",
+      "bay_raw_v",
+      "bay_raw_v_views",
+      "bay_used"
+    ],
+    "top_level_available": false,
+    "radar_grid_cells": 1558,
+    "bay_contained_cells": 809,
+    "inside_gate_cells": 308,
+    "outside_gate_cells": 501,
+    "bay_contained_finite_pairs_before_wet": 51601,
+    "common_pairs": 51601,
+    "pairs_removed_by_wet": 0,
+    "pairs_removed_by_field_nonfinite": 0
+  },
+  "stages": {
+    "all": {
+      "all": {
+        "raw": {
+          "grid_cells": 1558,
+          "pairs": 51601,
+          "hours": 336,
+          "observed_cells": 179
+        },
+        "bay": {
+          "grid_cells": 809,
+          "pairs": 51601,
+          "hours": 336,
+          "observed_cells": 179
+        },
+        "coast": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "both": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "neither": {
+          "grid_cells": 749,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_common": {
+          "grid_cells": 809,
+          "pairs": 51601,
+          "hours": 336,
+          "observed_cells": 179
+        },
+        "bay_repeat_common": {
+          "grid_cells": 809,
+          "pairs": 48363,
+          "hours": 336,
+          "observed_cells": 179
+        }
+      },
+      "near_Gate": {
+        "raw": {
+          "grid_cells": 1520,
+          "pairs": 51385,
+          "hours": 336,
+          "observed_cells": 177
+        },
+        "bay": {
+          "grid_cells": 795,
+          "pairs": 51385,
+          "hours": 336,
+          "observed_cells": 177
+        },
+        "coast": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "both": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "neither": {
+          "grid_cells": 725,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_common": {
+          "grid_cells": 795,
+          "pairs": 51385,
+          "hours": 336,
+          "observed_cells": 177
+        },
+        "bay_repeat_common": {
+          "grid_cells": 795,
+          "pairs": 48274,
+          "hours": 336,
+          "observed_cells": 177
+        }
+      },
+      "Pacifica_HalfMoon": {
+        "raw": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "coast": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "both": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "neither": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_common": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_repeat_common": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        }
+      },
+      "north_coast": {
+        "raw": {
+          "grid_cells": 38,
+          "pairs": 216,
+          "hours": 136,
+          "observed_cells": 2
+        },
+        "bay": {
+          "grid_cells": 14,
+          "pairs": 216,
+          "hours": 136,
+          "observed_cells": 2
+        },
+        "coast": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "both": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "neither": {
+          "grid_cells": 24,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_common": {
+          "grid_cells": 14,
+          "pairs": 216,
+          "hours": 136,
+          "observed_cells": 2
+        },
+        "bay_repeat_common": {
+          "grid_cells": 14,
+          "pairs": 89,
+          "hours": 60,
+          "observed_cells": 2
+        }
+      },
+      "outer_shelf": {
+        "raw": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "coast": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "both": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "neither": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_common": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_repeat_common": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        }
+      }
+    },
+    "B1": {
+      "all": {
+        "raw": {
+          "grid_cells": 1558,
+          "pairs": 11088,
+          "hours": 72,
+          "observed_cells": 179
+        },
+        "bay": {
+          "grid_cells": 809,
+          "pairs": 11088,
+          "hours": 72,
+          "observed_cells": 179
+        },
+        "coast": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "both": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "neither": {
+          "grid_cells": 749,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_common": {
+          "grid_cells": 809,
+          "pairs": 11088,
+          "hours": 72,
+          "observed_cells": 179
+        },
+        "bay_repeat_common": {
+          "grid_cells": 809,
+          "pairs": 10427,
+          "hours": 72,
+          "observed_cells": 177
+        }
+      },
+      "near_Gate": {
+        "raw": {
+          "grid_cells": 1520,
+          "pairs": 11034,
+          "hours": 72,
+          "observed_cells": 177
+        },
+        "bay": {
+          "grid_cells": 795,
+          "pairs": 11034,
+          "hours": 72,
+          "observed_cells": 177
+        },
+        "coast": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "both": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "neither": {
+          "grid_cells": 725,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_common": {
+          "grid_cells": 795,
+          "pairs": 11034,
+          "hours": 72,
+          "observed_cells": 177
+        },
+        "bay_repeat_common": {
+          "grid_cells": 795,
+          "pairs": 10409,
+          "hours": 72,
+          "observed_cells": 175
+        }
+      },
+      "Pacifica_HalfMoon": {
+        "raw": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "coast": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "both": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "neither": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_common": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_repeat_common": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        }
+      },
+      "north_coast": {
+        "raw": {
+          "grid_cells": 38,
+          "pairs": 54,
+          "hours": 33,
+          "observed_cells": 2
+        },
+        "bay": {
+          "grid_cells": 14,
+          "pairs": 54,
+          "hours": 33,
+          "observed_cells": 2
+        },
+        "coast": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "both": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "neither": {
+          "grid_cells": 24,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_common": {
+          "grid_cells": 14,
+          "pairs": 54,
+          "hours": 33,
+          "observed_cells": 2
+        },
+        "bay_repeat_common": {
+          "grid_cells": 14,
+          "pairs": 18,
+          "hours": 14,
+          "observed_cells": 2
+        }
+      },
+      "outer_shelf": {
+        "raw": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "coast": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "both": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "neither": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_common": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_repeat_common": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        }
+      }
+    },
+    "B2": {
+      "all": {
+        "raw": {
+          "grid_cells": 1558,
+          "pairs": 11047,
+          "hours": 72,
+          "observed_cells": 179
+        },
+        "bay": {
+          "grid_cells": 809,
+          "pairs": 11047,
+          "hours": 72,
+          "observed_cells": 179
+        },
+        "coast": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "both": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "neither": {
+          "grid_cells": 749,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_common": {
+          "grid_cells": 809,
+          "pairs": 11047,
+          "hours": 72,
+          "observed_cells": 179
+        },
+        "bay_repeat_common": {
+          "grid_cells": 809,
+          "pairs": 10341,
+          "hours": 72,
+          "observed_cells": 177
+        }
+      },
+      "near_Gate": {
+        "raw": {
+          "grid_cells": 1520,
+          "pairs": 10994,
+          "hours": 72,
+          "observed_cells": 177
+        },
+        "bay": {
+          "grid_cells": 795,
+          "pairs": 10994,
+          "hours": 72,
+          "observed_cells": 177
+        },
+        "coast": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "both": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "neither": {
+          "grid_cells": 725,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_common": {
+          "grid_cells": 795,
+          "pairs": 10994,
+          "hours": 72,
+          "observed_cells": 177
+        },
+        "bay_repeat_common": {
+          "grid_cells": 795,
+          "pairs": 10312,
+          "hours": 72,
+          "observed_cells": 175
+        }
+      },
+      "Pacifica_HalfMoon": {
+        "raw": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "coast": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "both": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "neither": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_common": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_repeat_common": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        }
+      },
+      "north_coast": {
+        "raw": {
+          "grid_cells": 38,
+          "pairs": 53,
+          "hours": 33,
+          "observed_cells": 2
+        },
+        "bay": {
+          "grid_cells": 14,
+          "pairs": 53,
+          "hours": 33,
+          "observed_cells": 2
+        },
+        "coast": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "both": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "neither": {
+          "grid_cells": 24,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_common": {
+          "grid_cells": 14,
+          "pairs": 53,
+          "hours": 33,
+          "observed_cells": 2
+        },
+        "bay_repeat_common": {
+          "grid_cells": 14,
+          "pairs": 29,
+          "hours": 18,
+          "observed_cells": 2
+        }
+      },
+      "outer_shelf": {
+        "raw": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "coast": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "both": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "neither": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_common": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_repeat_common": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        }
+      }
+    },
+    "B3": {
+      "all": {
+        "raw": {
+          "grid_cells": 1558,
+          "pairs": 11189,
+          "hours": 72,
+          "observed_cells": 179
+        },
+        "bay": {
+          "grid_cells": 809,
+          "pairs": 11189,
+          "hours": 72,
+          "observed_cells": 179
+        },
+        "coast": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "both": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "neither": {
+          "grid_cells": 749,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_common": {
+          "grid_cells": 809,
+          "pairs": 11189,
+          "hours": 72,
+          "observed_cells": 179
+        },
+        "bay_repeat_common": {
+          "grid_cells": 809,
+          "pairs": 10551,
+          "hours": 72,
+          "observed_cells": 178
+        }
+      },
+      "near_Gate": {
+        "raw": {
+          "grid_cells": 1520,
+          "pairs": 11130,
+          "hours": 72,
+          "observed_cells": 177
+        },
+        "bay": {
+          "grid_cells": 795,
+          "pairs": 11130,
+          "hours": 72,
+          "observed_cells": 177
+        },
+        "coast": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "both": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "neither": {
+          "grid_cells": 725,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_common": {
+          "grid_cells": 795,
+          "pairs": 11130,
+          "hours": 72,
+          "observed_cells": 177
+        },
+        "bay_repeat_common": {
+          "grid_cells": 795,
+          "pairs": 10522,
+          "hours": 72,
+          "observed_cells": 176
+        }
+      },
+      "Pacifica_HalfMoon": {
+        "raw": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "coast": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "both": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "neither": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_common": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_repeat_common": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        }
+      },
+      "north_coast": {
+        "raw": {
+          "grid_cells": 38,
+          "pairs": 59,
+          "hours": 34,
+          "observed_cells": 2
+        },
+        "bay": {
+          "grid_cells": 14,
+          "pairs": 59,
+          "hours": 34,
+          "observed_cells": 2
+        },
+        "coast": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "both": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "neither": {
+          "grid_cells": 24,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_common": {
+          "grid_cells": 14,
+          "pairs": 59,
+          "hours": 34,
+          "observed_cells": 2
+        },
+        "bay_repeat_common": {
+          "grid_cells": 14,
+          "pairs": 29,
+          "hours": 17,
+          "observed_cells": 2
+        }
+      },
+      "outer_shelf": {
+        "raw": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "coast": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "both": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "neither": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_common": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_repeat_common": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        }
+      }
+    },
+    "B4_held": {
+      "all": {
+        "raw": {
+          "grid_cells": 1558,
+          "pairs": 11013,
+          "hours": 72,
+          "observed_cells": 178
+        },
+        "bay": {
+          "grid_cells": 809,
+          "pairs": 11013,
+          "hours": 72,
+          "observed_cells": 178
+        },
+        "coast": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "both": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "neither": {
+          "grid_cells": 749,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_common": {
+          "grid_cells": 809,
+          "pairs": 11013,
+          "hours": 72,
+          "observed_cells": 178
+        },
+        "bay_repeat_common": {
+          "grid_cells": 809,
+          "pairs": 10386,
+          "hours": 72,
+          "observed_cells": 177
+        }
+      },
+      "near_Gate": {
+        "raw": {
+          "grid_cells": 1520,
+          "pairs": 10985,
+          "hours": 72,
+          "observed_cells": 176
+        },
+        "bay": {
+          "grid_cells": 795,
+          "pairs": 10985,
+          "hours": 72,
+          "observed_cells": 176
+        },
+        "coast": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "both": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "neither": {
+          "grid_cells": 725,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_common": {
+          "grid_cells": 795,
+          "pairs": 10985,
+          "hours": 72,
+          "observed_cells": 176
+        },
+        "bay_repeat_common": {
+          "grid_cells": 795,
+          "pairs": 10375,
+          "hours": 72,
+          "observed_cells": 175
+        }
+      },
+      "Pacifica_HalfMoon": {
+        "raw": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "coast": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "both": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "neither": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_common": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_repeat_common": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        }
+      },
+      "north_coast": {
+        "raw": {
+          "grid_cells": 38,
+          "pairs": 28,
+          "hours": 20,
+          "observed_cells": 2
+        },
+        "bay": {
+          "grid_cells": 14,
+          "pairs": 28,
+          "hours": 20,
+          "observed_cells": 2
+        },
+        "coast": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "both": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "neither": {
+          "grid_cells": 24,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_common": {
+          "grid_cells": 14,
+          "pairs": 28,
+          "hours": 20,
+          "observed_cells": 2
+        },
+        "bay_repeat_common": {
+          "grid_cells": 14,
+          "pairs": 11,
+          "hours": 9,
+          "observed_cells": 2
+        }
+      },
+      "outer_shelf": {
+        "raw": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "coast": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "both": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "neither": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_common": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_repeat_common": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        }
+      }
+    },
+    "B5_held": {
+      "all": {
+        "raw": {
+          "grid_cells": 1558,
+          "pairs": 7264,
+          "hours": 48,
+          "observed_cells": 178
+        },
+        "bay": {
+          "grid_cells": 809,
+          "pairs": 7264,
+          "hours": 48,
+          "observed_cells": 178
+        },
+        "coast": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "both": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "neither": {
+          "grid_cells": 749,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_common": {
+          "grid_cells": 809,
+          "pairs": 7264,
+          "hours": 48,
+          "observed_cells": 178
+        },
+        "bay_repeat_common": {
+          "grid_cells": 809,
+          "pairs": 6658,
+          "hours": 48,
+          "observed_cells": 172
+        }
+      },
+      "near_Gate": {
+        "raw": {
+          "grid_cells": 1520,
+          "pairs": 7242,
+          "hours": 48,
+          "observed_cells": 176
+        },
+        "bay": {
+          "grid_cells": 795,
+          "pairs": 7242,
+          "hours": 48,
+          "observed_cells": 176
+        },
+        "coast": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "both": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "neither": {
+          "grid_cells": 725,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_common": {
+          "grid_cells": 795,
+          "pairs": 7242,
+          "hours": 48,
+          "observed_cells": 176
+        },
+        "bay_repeat_common": {
+          "grid_cells": 795,
+          "pairs": 6656,
+          "hours": 48,
+          "observed_cells": 171
+        }
+      },
+      "Pacifica_HalfMoon": {
+        "raw": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "coast": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "both": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "neither": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_common": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_repeat_common": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        }
+      },
+      "north_coast": {
+        "raw": {
+          "grid_cells": 38,
+          "pairs": 22,
+          "hours": 16,
+          "observed_cells": 2
+        },
+        "bay": {
+          "grid_cells": 14,
+          "pairs": 22,
+          "hours": 16,
+          "observed_cells": 2
+        },
+        "coast": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "both": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "neither": {
+          "grid_cells": 24,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_common": {
+          "grid_cells": 14,
+          "pairs": 22,
+          "hours": 16,
+          "observed_cells": 2
+        },
+        "bay_repeat_common": {
+          "grid_cells": 14,
+          "pairs": 2,
+          "hours": 2,
+          "observed_cells": 1
+        }
+      },
+      "outer_shelf": {
+        "raw": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "coast": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "both": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "neither": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_common": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        },
+        "bay_repeat_common": {
+          "grid_cells": 0,
+          "pairs": 0,
+          "hours": 0,
+          "observed_cells": 0
+        }
+      }
+    }
+  }
+}

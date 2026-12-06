@@ -66,10 +66,13 @@ def main():
     parser.add_argument("candidate", type=Path)
     parser.add_argument("independent", type=Path)
     parser.add_argument("out", type=Path)
+    parser.add_argument("--contract", type=Path, help="Separately frozen numerical-repair contract; the original declaration remains unchanged")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=False)
     here = Path(__file__).resolve().parent
-    plan, contract = (json.loads((here/name).read_text()) for name in ["plan.json", "candidate-contract.json"])
+    contract_path = args.contract or here/"candidate-contract.json"
+    plan = json.loads((here/"plan.json").read_text())
+    contract = json.loads(contract_path.read_text())
     control_results = json.loads((args.controls/"results.json").read_text())
     if c.sha(args.controls/"results.json") != contract["controls_results_sha256"] or c.sha(here/"plan.json") != contract["parent_plan_sha256"]:
         raise ValueError("Declared control cohort changed")
@@ -108,10 +111,10 @@ def main():
             start, end = (t-1800, t+1800) if kind == "hour_centered" else (t-3600, t)
             values[i] = sampler.mean(start, end, ids, weights)
         correction[kind] = values
-    c.write(args.out/"preparation.json", {"plan_sha256": c.sha(here/"plan.json"), "contract_sha256": c.sha(here/"candidate-contract.json"),
+    c.write(args.out/"preparation.json", {"plan_sha256": c.sha(here/"plan.json"), "contract_sha256": c.sha(contract_path),
                                          "binding": binding, "sources": {str(p): c.sha(p) for p in [Path(__file__), here/"cubic_sampler.py", here/"sampler.py", here/"controls.py"]}})
     comparison = json.loads((here.parent/"coastal_currents/plan.json").read_text())
-    result = {"binding": binding, "plan_sha256": c.sha(here/"plan.json"), "contract_sha256": c.sha(here/"candidate-contract.json"),
+    result = {"binding": binding, "plan_sha256": c.sha(here/"plan.json"), "contract_sha256": c.sha(contract_path),
               "scope": "Retrospective exposed control comparison; independent decoded cubic point oracle, not verified native particle transport or forecast skill", "cohorts": {}}
     for name, folder in [("legacy", "legacy-pairs"), ("restored_provider", "restored-pairs")]:
         original = pairs(args.controls/folder)

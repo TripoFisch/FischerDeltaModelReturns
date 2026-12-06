@@ -233,7 +233,7 @@ def build(root: Path = ROOT) -> dict[str, bytes]:
     completed_n = sum(1 for e in entries if e["status"] == "completed")
     running_n = sum(1 for e in entries if e["status"] == "running")
     blocked_n = sum(1 for e in entries if e["status"] == "blocked")
-    status_bits = f'<strong>{len(entries)}</strong> experiments · <strong>{completed_n}</strong> completed'
+    status_bits = f'<strong>{len(entries)}</strong> research records · <strong>{completed_n}</strong> completed'
     if running_n:
         status_bits += f' · <strong>{running_n}</strong> running'
     if blocked_n:
@@ -336,7 +336,7 @@ def build(root: Path = ROOT) -> dict[str, bytes]:
 
     controls = (
         f'<div class="nb-list-controls" role="search">'
-        f'<input class="nb-search" id="nb-search" type="search" placeholder="Search {len(entries)} experiments (Martinez, GEFS, Sutter…)" aria-label="Search experiments">'
+        f'<input class="nb-search" id="nb-search" type="search" placeholder="Search {len(entries)} research records (Martinez, GEFS, Sutter…)" aria-label="Search research records">'
         f'<select class="nb-select" id="nb-outcome" aria-label="Filter by decision">'
         f'<option value="all">All decisions</option>'
         f'<option value="retain">Retained / kept</option>'
@@ -384,7 +384,7 @@ def build(root: Path = ROOT) -> dict[str, bytes]:
         f'<section class="nb-list-pane" aria-label="Experiment index">'
         f'{controls}'
         f'<div class="nb-groups">{"".join(groups_html)}</div>'
-        f'<div class="nb-empty" id="nb-empty">No experiments match your filter.</div>'
+        f'<div class="nb-empty" id="nb-empty">No research records match your filter.</div>'
         f'</section>'
     )
 

@@ -59,7 +59,9 @@ jobs:
       - run: python -m pytest -q -rs
       # Conservative coastal representations and their refusal/scoring contracts.
       # Importlib keeps separate experiment modules with the same test filename distinct.
-      - run: python -m pytest -q --import-mode=importlib tools/validation/coastal_flux_e3 tools/validation/coastal_flux_e3_eval tools/validation/coastal_flux_e3_audit tools/validation/coastal_flux_e4 tools/validation/particle_step_isolation tools/validation/particle_timestep_repair tools/validation/coastal_join_followup tools/validation/coastal_join_constraints tools/validation/coastal_join_cubic tools/validation/coastal_current_contest tools/validation/bay_nearshore_current_contest tools/validation/coastal_join_dye tools/validation/coastal_water_budget
+      - run: python -m pytest -q --import-mode=importlib tools/validation/coastal_flux_e3 tools/validation/coastal_flux_e3_eval tools/validation/coastal_flux_e3_audit tools/validation/coastal_flux_e4 tools/validation/particle_step_isolation tools/validation/particle_timestep_repair tools/validation/coastal_join_followup tools/validation/coastal_join_constraints tools/validation/coastal_join_cubic tools/validation/coastal_current_contest tools/validation/bay_nearshore_current_contest tools/validation/coastal_join_dye tools/validation/coastal_water_budget tools/validation/bay_current_diagnosis tools/validation/radar_gate_resolution
+        working-directory: .
+      - run: python -I tools/validation/gate_acoustic_currents/reproduce.py
         working-directory: .
       # The Rhine dye clouds through the engine's own parcel steps (#127):
       # results.json must be what the engine gives now.

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "radar-gate-resolution-20261205p",
+  "declared_before": "Any new 500m observation acquisition or model score in this study",
+  "source_commit": "a707da24fa7cec14acabc842773dbdf1073cc95e",
+  "question": "Does the restored 2km radar product adequately resolve the Bay current comparison near the Gate, and does the official Bay-specific 500m product provide a useful additional observation operator?",
+  "prior_exposure": "All previous 2km primary scores and one retained raw reply's metadata have been inspected. No 500m vector values or model comparisons have been inspected. The model window is retrospective development, not a new forecast holdout.",
+  "preservation": "Keep the existing 2km scores and finite masks unchanged. Additional resolution, depth and time-operator panels are diagnostics, never a score-selected replacement for the primary contest.",
+  "metadata": {
+    "retained": "Inspect all original 2km NCSS replies for coordinate bounds, units, quality variables and temporal cell methods. Global aggregation attributes can describe the latest source file rather than the subset window; use actual coordinate arrays.",
+    "provider": "Retain current official NDBC DDS/DAS/time bounds for both products. Existing NCSS reply refers to time_bnds and depth_bnds but omits those arrays. Do not infer missing bounds from variable names.",
+    "historical_qc": "Historical IOOS processing documentation gives spatial search radii and QC thresholds; treat those as historical until supported by current product metadata. No claim that old speed caps remain active."
+  },
+  "acquisition": {
+    "provider": "ndbc_ncss",
+    "dataset": "hfradar_uswc_500m",
+    "server": "https://dods.ndbc.noaa.gov/thredds/ncss/grid",
+    "box_south_north_west_east": [37.72, 37.90, -122.65, -122.40],
+    "start_utc": "2026-11-20T00:00:00Z",
+    "end_exclusive_utc": "2026-12-05T00:00:00Z",
+    "maximum_chunk_hours": 24,
+    "maximum_response_bytes": 32000000,
+    "socket_timeout_seconds": 45,
+    "attempts_per_chunk": 1,
+    "parallel_requests": 1,
+    "raw_variables": ["u", "v", "hdop", "number_of_sites", "number_of_radials"],
+    "failure": "Keep errors and missing hours. No provider merge, gap fill, forced zero or nearest-water expansion. Metadata and a fixed first-day request may determine unsupported availability; no outcome-selected day selection."
+  },
+  "evaluation": {
+    "window": "The existing 336 hours from 2026-11-21T00:00:00Z through 2026-12-05T00:00:00Z exclusive; preceding day supports exact observed 24h repeat.",
+    "models": ["raw_remapped_SFBOFS", "existing_corrected_Bay", "zero_current", "exact_observed_24h_repeat_on_separate_common_support"],
+    "geometry": "Actual serialized Bay ownership, unchanged source bay_used mapping, unique contained triangle and barycentric weights at native radar coordinates. Report separate inside/outside physical Gate masks, every cell and all five inherited chronological blocks.",
+    "operators": "Existing top2m view primary for cross-product comparability, with depth mismatch disclosed. Report actual radar nominal depth/bounds. Instantaneous, fixed centered-hour and preceding-hour panels remain diagnostics under original adjacent-hour masks; use independently verified exact source time bounds as a separately labelled operator if supplied.",
+    "metrics": ["paired vector RMSE", "east/north bias", "speed bias", "demeaned complex correlation", "distinct cells and hours", "quality distributions", "every regional and block harm"],
+    "resolution_comparison": "Different grids are not identical paired samples. Compare model skill within each product's own common support, then only fixed contained interpolation or exact coincident radar positions for a separately declared cross-product panel. Do not interpret resolution score changes as software improvement.",
+    "eligibility": "At least 24 paired hours and pairs per panel; all insufficient and missing coverage remains visible. No new HDOP or current-speed cutoff."
+  },
+  "runtime": "No production radar adapter or current field change is authorized by this diagnostic alone. Data acquisition and small metadata checks run locally; compute comparison, if needed, shares the existing 8 CPU / 22 GiB / zero swap research slice and the Bay lane allocation.",
+  "references": [
+    "https://www.cencoos.org/hf-radar-data-access/",
+    "https://dods.ndbc.noaa.gov/thredds/catalog/hfradar.html",
+    "https://upwell.pfeg.noaa.gov/erddap/info/ucsdHfrW2/index.html",
+    "https://cdn.ioos.noaa.gov/media/2017/12/HFRNet_QC-RTVproc.pdf"
+  ]
+}

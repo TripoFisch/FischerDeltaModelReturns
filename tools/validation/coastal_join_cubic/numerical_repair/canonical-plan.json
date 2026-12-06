@@ -1,0 +1,142 @@
+{
+  "id": "coastal-join-raw-P3-analytic-tangent-intersection-full-KKT",
+  "declared_utc": "2026-12-06T00:19:57.014759+00:00",
+  "status": "Frozen before analytic tangent canonicalization outcomes",
+  "context": "Raw P2 also rejected: hour268 necessary local gradient ratio2.4491186307 exceeds unchanged2.0 cap. This separately declared richer representation retains the original input and gate references.",
+  "input_sha256": "300054746441f531f7da0dd9a91b52942b61a6e86055198c83be02df9004b86c",
+  "geometry": "Exact serialized E4 original Bay/coast, 1217 coast nodes, 3459 edges, 2243 triangles. No depth changes or topology masks.",
+  "representation": "Globally C0 cubic Bernstein streamfunction; q=rot grad psi quadratic per triangle. N+2E+T global coefficients, canonical edge low-ID then high-ID, local 300,030,003,210,120,021,012,102,201,111. Join M0/M1 exact; land trace constant; external balancing free.",
+  "objective": "Original E4 integral |grad psi|^2/H_bed dA, fixed16x16 quadrature. Hard convex constraints replace weight tuning; no regularization coefficient sweep.",
+  "spatial_constraints": "Sufficient whole-triangle rational Bernstein SOC bounds. Quadratic velocity numerator uH+q over elevated positive H; quadratic gradient numerator grad(u)H^2+H grad(q)-q tensor grad(H) over positive H^2 coefficients. Shared-edge tangent numerator quadratic over elevated H. Each normalized coefficient vector obeys original bound. These sufficient constraints can fail even when actual field is admissible; no global infeasibility claim from solver status.",
+  "numerical_margin_relative": 1e-06,
+  "numerical_margin_meaning": "Only an inward solver guard. Original gates remain unchanged. Infeasibility of guarded or sequential construction does not prove infeasibility of every original-gate field.",
+  "time_policy": "Constrained endpoint solves independently at each required integer hour; reuse the same endpoint across adjacent intervals. At each interval optimize only the free midpoint/bubble coefficients with endpoints fixed, jointly enforcing .25,.5,.75 constraints and exact quadratic boundary lift. A nonlinear constrained optimum is not claimed to interpolate. All requested fractional times independently evaluated from actual interpolated/hi-lo serialized coefficients. Spatial certificate is continuous; time remains the identical1345-point screen, not a continuous-time certificate.",
+  "development": {
+    "hour_indices": [
+      0,
+      72,
+      168,
+      336
+    ],
+    "interval_indices": [
+      0,
+      72,
+      168,
+      335
+    ],
+    "fractions": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "points": 16
+  },
+  "full": {
+    "integer_hours": 337,
+    "intervals": 336,
+    "fractions": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "points": 1345,
+    "admission": "Only if all16 original development gates pass in float64 and decoded hi-lo, no unresolved solver status, and independent continuous spatial audit passes."
+  },
+  "gates": {
+    "flux_m3_s": 0.01,
+    "first_moment_m3_s": 0.01,
+    "speed_ratio": 2.0,
+    "gradient_ratio": 2.0,
+    "tangent_ratio": 1.0,
+    "stop": "Any failed or unresolved development gate stops full/native/radar/dye candidate evaluation. No threshold widening, observational fitting, parameter revision, or outcome-selected masks."
+  },
+  "solver": {
+    "package": "clarabel",
+    "version": "0.11.1",
+    "maximum_iterations": 200,
+    "tol_gap_abs": 1e-09,
+    "tol_gap_rel": 1e-09,
+    "tol_feas": 1e-09,
+    "maximum_threads": 1,
+    "per_solve_seconds": 120,
+    "infeasibility": "Retain status, primal/dual residuals and cone certificate. Numerical infeasibility is not an exact symbolic proof. Sequential endpoint construction may fail despite another globally feasible time field."
+  },
+  "manufactured": [
+    "Partition of unity and derivative consistency; Cartesian independent dense reconstruction.",
+    "Reversed local edge orientation on adjacent triangles preserves continuous normal flux.",
+    "Exact join M0/M1 and zero land flux for affine lift plus arbitrary free coefficients.",
+    "Zero mismatch preserves zero correction; impossible imposed speed rejected.",
+    "Bernstein normalized operators reconstruct direct actual-H fields and bound dense interior samples.",
+    "Quadratic temporal bubble preserves exact boundary moments at all declared fractions."
+  ],
+  "resources": {
+    "slice": "fdmr-research-hour.slice",
+    "cpu_max": 4,
+    "memory_GiB": 10,
+    "swap_bytes": 0,
+    "threads_per_process": 1,
+    "development_timeout_s": 900,
+    "full_timeout_s": 7200
+  },
+  "output_contract": "results.json uses bernstein_speed_bound_m_s, bernstein_gradient_bound_s_inv, bernstein_tangent_jump_bound_m_s (upper bounds, not exact maxima); float64 and decodedhi-lo. Coefficient NPZ parts carry canonical edges, hour_indices/psi, interval_indices/bubble. ndof10378. No native promotion.",
+  "publication": "Retain exact sources/plans, all attempts, solver logs/certificates, coefficient arrays, independent validation and source/forcing/geometry hashes. Public artifacts each <8000000 bytes.",
+  "baseline": "coast_raw_u/v/level from exact frozen series. Bay donor remains bay_control, serialized geometry unchanged. No legacy coastal correction is retained beneath q/H.",
+  "gate_reference": "All absolute caps use SAME-TIME ORIGINAL coast_control maximum speed and gradient, exactly as prior experiment. Raw-reference ratios are additional descriptive outputs, not substitute relaxed gates.",
+  "conservation_claim": "rot-grad q adds zero divergence to RAW transport and so preserves raw absolute continuity residual; it does not solve the complete continuity/storage/level mismatch.",
+  "implementation": "Separate P3 model/solver; same frozen raw fields, original control-reference caps, min correction energy, solver tolerances and inward guard. No production changes.",
+  "prior_statuses": "Original scaledfull17intervalAlmostSolved retained; tighterIR4Solved+13AlmostSolved retained. Complete originalreturned1345physicalpostmortem passed but permanentlyunadmitted.",
+  "scope": "New bounded numerical reformulation. Scientific representation/source/geometry/caps/supportunchanged; no production edits.",
+  "numerical_repair": {
+    "original_plan_sha256": "e3806d37eb04ef66c1fe786281d0a59682d059f04451838daed1f76fc826049f",
+    "definition": "For each constrained solve, E is original unconstrained minimum-energy objective lift integral |grad psi|^2/H_bed dA using same16x16quadrature, local gauge subtraction, positive summation. s=sqrt(E), exactE=0 uses1; invalid/nonfinite values reject. x=s*y, objective divided s^2; A->sA, q->q/s, P and b unchanged. Return original free coordinates s*y.",
+    "prior_result": "Original development1 rejected AlmostSolved at1,72,169; allthree returnedpointphysicalgates pass with1e-6margin, actualguardedcone violation<=3.4e-16; solver slack-equation residuals2.36..3.52e-6. No prior rejected status admitted.",
+    "interpretation": "Exact physical feasible set and exact minimizer unchanged. Solver tolerances retain numericvalues in new dimensionlessunits; unscaled primal/dual objectives/gaps are reported explicitly. No claim of identical physical objective-gap tolerance.",
+    "no_sweep": true
+  },
+  "constraint_generation": {
+    "maximum_rounds": 32,
+    "hypothesis": "The many inactive SOC barriers force aggregate gap convergence while active cones approach singular scaling. A small monotone working set can reduce that burden without changing the full feasible set, objective or original numerical tolerances.",
+    "initialization": "Compute x0=-P^-1 q from unchanged dimensionless energy system. Include every original cone for which ||(b-Ax0)_vector|| > (b-Ax0)_scalar, with no tolerance in omitted-constraint selection.",
+    "iteration": "Solve current whole SOC blocks in original order with original Clarabel0.11.1 defaults and original1e-9 outer tolerances. No tighter-IR hypothesis is retained. Evaluate every original cone; add all omitted positive violations, never remove a cone. Stop on any non-Solved status, full KKT failure or32solve limit.",
+    "full_certificate": "Pad omitted duals with zero; use actual reduced solver slack for selected rows and b-Ax for omitted rows. Recompute full original primal and dual costs, gap, Euclidean equation/stationarity residuals, explicit cone violations and complementarity. Original-row residual denominators match Clarabel0.11.1 info.rs: max(1,||b||+||x||+||s||) and max(1,||q||+||x||+||z||). Require these residuals below originaltol_feas and gapabs OR gaprel below originaltolerance, plus each actual primal/dual cone violation normalized by max(1,blocknorm) below originaltol_feas. Full physical constraints retain originalcaps and1e-6inwardguard.",
+    "normalization_caveat": "Reduced solver status uses reduced-row norms. It is necessary but insufficient: separately recomputed full original KKT and explicit cone inclusions are mandatory. Changed intermediate barrier path does not imply changed exact feasible set or objective. Original energy-scaling precision caveat remains.",
+    "sequence": "Manufactured analytic tests, then all17originalfailedintervals with exactoriginalacceptedendpoints. Any unresolved case stops this hypothesis. Only if all17resolve and independentchecks pass, rerun uniform original16development then all337+336fullconstruction with freshendpoints and full independent1345physical/serialization audit. No scores until complete admission.",
+    "reduced_optimum_theorem": "A reduced optimum feasible for every omitted originalconstraint, with zero-padded dual satisfying fullKKT, is a fullproblem optimum in exactarithmetic; numerical receipt records finite residuals and gaps rather than asserting exact optimality.",
+    "manufactured": [
+      "coupledquadratic makes reducedopt violate initiallyomittedcone; add and recover analyticfulloptimum",
+      "boundedseparationfailure rejects despite reducedSolved",
+      "fullKKT detects omittedviolation and invaliddual",
+      "infeasiblecase remainsrejected",
+      "inactivecones retain zeros in dual and exactactualslack",
+      "unconstrainedcase actualsolverstatus preserved"
+    ],
+    "no_physical_mask_change": true,
+    "no_threshold_widening": true,
+    "no_setting_sweep": true,
+    "primary_sources": [
+      "https://raw.githubusercontent.com/oxfordcontrol/Clarabel.rs/v0.11.1/src/solver/implementations/default/info.rs",
+      "https://raw.githubusercontent.com/oxfordcontrol/Clarabel.rs/v0.11.1/src/algebra/vecmath.rs"
+    ]
+  },
+  "canonical_tangents": {
+    "previous_plan_sha256": "4b702f4a4fe4c98b320a52594cd7fd0dcc204bbd6635e737a40b1ef791e867f5",
+    "prior_outcome": "Monotone working-set method resolved 13 of 17 original failures; intervals 130, 140, 207 and 330 remain AlmostSolved. That hypothesis stopped. Its complete history is retained.",
+    "mechanism": "All four remaining failed reduced problems contain tangent SOC2 blocks. For each edge Bernstein coefficient the spatial numerator T is geometry-only; quarter, half and three-quarter states supply analytically parallel scalar slabs with positive depth and time scaling.",
+    "algebra": "Let B=T free scale, w_j=limit_j H_j/f_j>0, and original SOC slack be (g,v_j) where v_j=(B x+d_j)/w_j. Each state is Bx<=w_j(g-v_j(0)) and -Bx<=w_j(g+v_j(0)). Intersect all times using the minimum upper bound and minimum negative-lower bound, separately. First argmin wins exact ties. No approximate duplicate search, coefficient threshold, mask selection or changed bound.",
+    "representation": "Retain all speed and gradient SOCs exactly. Replace analytically parallel tangent SOC2 blocks with two scalar NonnegativeCone constraints per original edge coefficient, using common geometry-derived B. Run the same monotone working-set algorithm on that equivalent full system.",
+    "identity_check": "Check every original tangent vector row A_j obeys w_j A_j+B=0 to a predeclared floating roundoff bound 128*machine_epsilon*max(1,maxabs(B)). This checks the analytic assembly identity; it never determines which rows are merged. A violation rejects the method.",
+    "dual_map": "At the selected upper-bound time, multiplier mu maps to original SOC dual (w*mu,-w*mu). Lower multiplier maps to (w*mu,+w*mu). Sum contributions when they share a time. All other original tangent duals are zero; retained speed/gradient duals are copied.",
+    "slack_map": "For each original SOC form its actual plus/minus scalar slacks. Replace the selected upper minus-slack and selected lower plus-slack with canonical solver slack/w; reconstruct s0=(plus+minus)/2, s1=(plus-minus)/2. This retains solver equation error rather than hiding it by replacing all slack with b-Ax.",
+    "authoritative_certificate": "Recompute full ORIGINAL SOC equation, stationarity, objective gap, complementarity, actual primal cone, solver slack cone and dual cone inclusions. Use unchanged original tolerances and full original row norms. Canonical or reduced solver success alone cannot admit. Include normalized solver-slack cone inclusion explicitly as an additional stricter check following independent review.",
+    "sequence": "Five additional analytic mapping/geometry tests plus existing 14 tests; then all 17 original failed intervals with exact original systems/endpoints. Any unresolved case stops this hypothesis. Only if all pass and independent full KKT/physical checks pass, run fresh uniform 16 development and then full 337 endpoints plus 336 intervals. No observational or native dye scoring before complete physical admission.",
+    "manufactured": [
+      "different upper/lower minimizing times preserve feasibility",
+      "mapped dual preserves stationarity, objective and complementarity",
+      "ties select first and two multipliers sum into one SOC",
+      "sloping-depth geometry identity with reversed local orientation",
+      "wrong topology or nonparallel assembly rejects"
+    ],
+    "no_settings_sweep": true,
+    "no_threshold_widening": true
+  }
+}

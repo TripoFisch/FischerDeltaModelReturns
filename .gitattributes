@@ -58,6 +58,14 @@ tools/validation/coastal_current_contest/** -text whitespace=cr-at-eol
 tools/validation/coastal_join_dye/** -text whitespace=cr-at-eol
 tools/validation/coastal_join_cubic/** -text whitespace=cr-at-eol
 tools/validation/bay_nearshore_current_contest/** -text whitespace=cr-at-eol
+tools/validation/bay_current_diagnosis/** -text whitespace=cr-at-eol
+tools/validation/radar_gate_resolution/** -text whitespace=cr-at-eol
+tools/validation/gate_acoustic_currents/** -text whitespace=cr-at-eol
+# Retain provider whitespace and the original acoustic reproduction receipt.
+tools/validation/gate_acoustic_currents/evidence/usgs-README.txt -text whitespace=cr-at-eol,-blank-at-eol
+ui/public/lab-notebook/evidence/**/usgs-README.txt -text whitespace=cr-at-eol,-blank-at-eol
+tools/validation/gate_acoustic_currents/evidence/reproduction.json -text whitespace=cr-at-eol,-blank-at-eof
+ui/public/lab-notebook/evidence/7a467c31e4c79661/reproduction.json -text whitespace=cr-at-eol,-blank-at-eof
 # Executed logs and captured diffs retain their original whitespace verbatim.
 tools/validation/particle_timestep_repair/**/*.log -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
 tools/validation/particle_timestep_repair/shoreline/evidence/snapshot-test-additions.patch -text whitespace=cr-at-eol,-blank-at-eol

@@ -1,0 +1,24 @@
+{
+  "id": "certified-canonical-P3-additive-interval-budget",
+  "declared_utc": "2026-12-06T00:42:05.634660+00:00",
+  "cohort": "All336intervals and2243triangles of new independently certified canonical full-r1; exactendpoint/bubble parts bound to full independent receipt.",
+  "source_sha256": "300054746441f531f7da0dd9a91b52942b61a6e86055198c83be02df9004b86c",
+  "compact_input_manifest_sha256": "955d21c7c20b63ce1f23ce0e0335fe93415468fd94b802f6eefa4ed807751077",
+  "budget_results_sha256": "df8cc802194267d08b94a6ddf30d83f2362adfb95b64c11cd97a6635a210cb67",
+  "budget_geometry_sha256": "ded578afaa4816fe483358c07f07960f27fbc64712835d8c215635a041396e03",
+  "method": "q is linear in psi and psi(t) is quadratic. Its exact interval mean is q((psiL+psiR)/2 + 2*bubble/3). Reconstruct q independently in Cartesian coordinates and integrate each owner's quadratic edge trace with 3-point Gauss quadrature. Sum each cell's signed outward transports and multiply by the exact 3600-second interval. Evaluate float64 and separately decoded endpoint/bubble coefficients, with unchanged geometry.",
+  "outputs": "All per-cell additive volumes, maximum absolute added volume and area/time-normalized rate, plus area-weighted RMS of added rate for every frozen ledger mask. The triangle inequality bounds any change in raw residual RMS by that added-rate RMS. Retain exact raw/control reference scores and all identities; no subset selection.",
+  "interpretation": "This certifies the additive contribution of the actual new coefficients over every whole interval, retaining the raw absolute continuity residual. It does not close the complete water budget or repair raw land leakage/deep vertical exchange. The matched radar late-block aggregate gates failed; a conservation result cannot override those failures or establish predictive improvement. No dye/deployment admission follows.",
+  "resources": {
+    "cpu_max": 1,
+    "memory_GiB": 3,
+    "slice": "fdmr-research-hour.slice",
+    "swap_bytes": 0,
+    "numerical_threads": 1,
+    "timeout_s": 300
+  },
+  "candidate_results_sha256": "a20b29a85e7c32afd43ce2149decaa743921b5ede1ca4b2e14a3acbc4491a6e4",
+  "independent_audit_sha256": "1d933651ff68de7d36d5ded01f533eda4fc9ee431f92167b8c7992ee6e25c2ab",
+  "candidate_plan_sha256": "1d534a734cf287eb0937ec07ed9a705094fc371f980d8b55c8b139ad13083066",
+  "radar_result_status_before_calculation": "Known late aggregate RMSE gates failed; no tuning or parameter alteration follows."
+}

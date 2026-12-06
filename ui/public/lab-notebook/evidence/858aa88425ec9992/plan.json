@@ -1,0 +1,22 @@
+{
+  "id": "bay-current-diagnosis-20261206r",
+  "status": "Frozen before new decomposition outcomes; existing 14-day scores are exposed development evidence",
+  "source_commit": "a707da24fa7cec14acabc842773dbdf1073cc95e",
+  "question": "Does near-Gate current error chiefly occur in the mean, astronomical tidal variation, remaining variability, the surface operator or spatial remapping? No empirical correction is fitted or applied.",
+  "inputs": {
+    "pairs_root": "/srv/fdmr-compute/research/bay-nearshore-current-20261205o/controls-o1",
+    "results_sha256": "d2058bf2f045daa41f85899479298a9682da3ce6439c13e91d1835f9d6b0d87a"
+  },
+  "support": "All original 420 Bay-owned grid locations, original 336 hourly timestamps and declared mask. Preserve all 66760 paired vectors, original source vectors, physical Gate flags and coordinates. No quality filtering, clock shift, new provider cohort or candidate-specific censoring. Exact per-block and whole-window masks retained.",
+  "panels": ["all_Bay", "near_Gate", "near_Gate_inside", "near_Gate_outside", "Pacifica_HalfMoon", "north_coast"],
+  "boxes": {"near_Gate": [37.72,37.90,-122.65,-122.40], "Pacifica_HalfMoon": [37.30,37.72,-122.80,-122.35], "north_coast": [37.90,38.30,-123.40,-122.40]},
+  "branches": ["raw_surface2m", "control_surface2m", "raw_carrier", "control_carrier"],
+  "decomposition": "At each cell use identical finite observed/model times; separate mean vector error, orthogonal least-squares projection of demeaned error onto fixed M2/S2/K1/O1 cosine/sine columns centered on this mask, and remaining error. Report squared-error identity, amplitudes and descriptive phasor differences. This projection diagnoses error, never supplies corrected predictions or a fit-to-test score.",
+  "period_hours": {"M2":12.4206012,"S2":12.0,"K1":23.93447213,"O1":25.81933871},
+  "harmonic_support": "Require at least 168 retained hours for whole-window descriptive harmonic fit and full rank; retain counts and condition numbers. No harmonic fit by short block. Mean/error statistics use all paired points and all original blocks regardless of harmonic eligibility. Aggregate orthogonal components by number of actual paired samples, not equal cell weighting.",
+  "metrics": ["per-cell and panel raw/control/zero vector MSE and bias", "model and observation RMS speed/variance", "MSE from per-cell mean bias, fixed astronomical component and residual", "per-constituent east/north phasors, amplitude ratio and cross-phase, reported only as descriptive diagnostics", "surface-minus-carrier differences and exact error identity"],
+  "blocks": [[0,72],[72,144],[144,216],[216,288],[288,336]],
+  "next_native_stage": "If needed, declare raw-source hours, original source archive URLs and exact operator masks in a separate amendment before acquisition/velocity comparisons. Retain original hour metadata and byte hashes; no choosing a lag, rotation, gain or depth that minimizes this cohort's error. A production fix requires a demonstrated implementation or physical inconsistency plus root review.",
+  "limits": "Exposed retrospective diagnostic, not independent forecast validation, source truth or observed dye evidence. Depth-mean is mismatched to surface radar. Short windows do not reliably separate every astronomical constituent. Product footprint/quality metadata is an independent root-owned audit; primary masks remain unchanged.",
+  "resources": {"slice":"fdmr-research-hour.slice","cpu":2,"memory_GiB":6,"swap_GiB":0,"numeric_threads":1,"aggregate_cpu":8,"aggregate_memory_GiB":22}
+}
