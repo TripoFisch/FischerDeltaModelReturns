@@ -135,6 +135,10 @@ jobs:
         working-directory: .
       - run: python tools/validation/salinity_verification_arrivals/reproduce.py
         working-directory: .
+      - run: python tools/validation/salinity_verification_arrivals/test_full_audit_v2.py
+        working-directory: .
+      - run: python tools/validation/salinity_verification_arrivals/reproduce_final.py
+        working-directory: .
       # The Rhine dye clouds through the engine's own parcel steps (#127):
       # results.json must be what the engine gives now.
       - run: python ../tools/validation/rhine_dye/simulate.py --check

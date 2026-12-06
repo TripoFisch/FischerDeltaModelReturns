@@ -127,6 +127,17 @@ Final source/deployment commits and CI/public verification receipts are retained
 with the release handoff. An integrated source receipt does not replace the
 individual experiments' exact source and binary hashes.
 
+The T11 salinity round exposed strict-positive harm membership at floating-point
+ties in both independent auditors. Their failed executions and exact sources
+remain retained. Separate final auditors leave the old replay path intact,
+independently check the same scores, and verify exact published harm membership,
+order and values. Sign disagreements have an explicit numerical bound and remain
+in the reports. Six adversarial tests cover missing/invented harms, incorrect
+identities and magnitudes, nonfinite values and material disagreements; independent
+review also checks duplicate rows. Final offline reconstruction covers all six
+scheduled arrivals and 245,831 scalar checks. Forecasts and observations are
+unchanged.
+
 The warmed runtime audit measures roughly 1–2% default overhead and 39–44%
 opt-in overhead in its two channel fixtures. Six balanced variant orderings
 retain every timing, warmup rule, binary hash and identical default state.

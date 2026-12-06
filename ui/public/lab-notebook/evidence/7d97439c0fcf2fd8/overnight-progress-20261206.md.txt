@@ -21,6 +21,9 @@ arrays and every numerical sensitivity comparison. Their water, salt and dye
 ledgers close. Coupled retention changes are not automatically accuracy gains:
 salt changes feed back on density, and the existing hydraulic timing anomaly
 remains. Boundary and junction fallback cells still use the donor-cell update.
+The [scalar follow-up review](../design/gate-scalar-next.md) specifies moving-water
+and open-port accuracy controls before testing density feedback or selecting a
+regional default.
 
 The warmed API experiment measures about 1–2% default overhead and 39–44%
 opt-in overhead in its channel fixtures. Junction timings are noisy. All
@@ -67,15 +70,28 @@ hydraulic changes need separate controls before combining them. Then replay
 real Gate geometry and forcing against the archived ADCP transects, with
 matching clocks, measured depth support and north/south structure.
 
+The [native integration review](../design/gate-midpoint-native-next.md) identifies
+the next small implementation: a pressure/continuity trial returning identical
+accepted face amounts to the hydraulic and scalar ledgers. Replacing only the
+pressure update is insufficient. Recomputing flow from endpoint velocity, or
+clipping it afterward in transport, would break the midpoint identity. The
+proposal therefore rejects unsupported donor budgets before committing state
+and keeps the existing default path intact. It is a proposed next experiment,
+with no new native result claimed.
+
 ## What has not improved against reality
 
-**Delta salinity:** the actual 10:05 UTC capture supplies 197 matched pairs
-across eight sites. Free-run MAE is 356.90 µS/cm, initialized 377.37, native
-cadence 381.13, and 24-hour repeat 229.07. Every earlier accepted pair remains
+**Delta salinity:** the actual 11:05 UTC capture supplies 223 matched pairs
+across eight sites. Free-run MAE is 441.50 µS/cm, initialized 472.37, native
+cadence 486.14, and 24-hour repeat 229.75. Every earlier accepted pair remains
 unchanged. The expanding support changes these aggregate scores; the forecasts
 are frozen. The native-versus-free penalty is concentrated at Port Chicago.
+All six scheduled T06–T11 captures completed. Two independent audit failures
+exposed roundoff-sized sign differences in harm counts; their sources and
+failures are retained. Separate amended auditors preserve every published score
+and harm row, record the numerical ties, and pass 245,831 independent checks.
 This is still early day-one support, with no newly established day-two or
-fourteen-day skill. See the [arrival results](../../tools/validation/salinity_verification_arrivals/RESULTS-T10.md).
+fourteen-day skill. See the [arrival results](../../tools/validation/salinity_verification_arrivals/RESULTS-T11.md).
 
 **Sacramento:** no new budget closure is claimed. The old median-storage
 November transfer case retains an upper residual of −57.568 m³/s and lower
@@ -104,7 +120,7 @@ The bounded salinity observation timer runs under systemd on `bay-model`,
 independently of this chat and laptop. It retains actual receipt times and
 frozen forecast hashes; it does not refit the model. Its finite schedule and
 read-only inspection commands are in
-[timer readiness](../../tools/validation/salinity_verification_arrivals/TIMER-READINESS.md).
+[final round status](../../tools/validation/salinity_verification_arrivals/STATUS-T11.md).
 Public notebook updates remain a reviewed publication step.
 
 The operational Delta publisher now reports requested, native and written

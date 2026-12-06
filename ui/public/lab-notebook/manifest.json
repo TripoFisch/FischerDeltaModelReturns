@@ -284,7 +284,7 @@
     },
     {
       "id": "20261204-model-quality-by-type",
-      "record_sha256": "93777fab92d607b7550368719649e97472b43cb22c50e36ad5984dd84a9ff3b7",
+      "record_sha256": "b960ee64cf5e41e3e8d3cf8de334c3b60163d7e571dd637928bc73410b081399",
       "evidence": [
         {
           "source": "docs/quality/model-quality-by-type-20261204.md",
@@ -413,8 +413,8 @@
         },
         {
           "source": "docs/quality/overnight-progress-20261206.md",
-          "url": "evidence/82b90edf2cb7d1de/overnight-progress-20261206.md.txt",
-          "sha256": "82b90edf2cb7d1de9e7a0a35387297bbb4bfbde00d5c7a01f4424053ca173b23"
+          "url": "evidence/7d97439c0fcf2fd8/overnight-progress-20261206.md.txt",
+          "sha256": "7d97439c0fcf2fd8edc8a2b5b73f597612e3ed0f2f10a1b35a4cd96ecaf90c88"
         }
       ]
     },
@@ -4354,7 +4354,7 @@
     },
     {
       "id": "gate-midpoint-accuracy-20261206",
-      "record_sha256": "817d715e901fa2aa9a15f4d3d6c4ac02d76af8b97ef1b1e20bab936e76d089c7",
+      "record_sha256": "7ba1175d13f416b5825baedf9c22a75f39cd82f2803c8a0d6e7cd0828c50741f",
       "evidence": [
         {
           "source": "tools/validation/gate_midpoint_accuracy/audit.py",
@@ -5015,6 +5015,11 @@
           "source": "tools/validation/gate_midpoint_accuracy/test_public.py",
           "url": "evidence/f5ce36ecb3e1aae0/test_public.py.txt",
           "sha256": "f5ce36ecb3e1aae0ca37c78d5bc462e24c21540a8bc16520d11fdfab9f32adfa"
+        },
+        {
+          "source": "docs/design/gate-midpoint-native-next.md",
+          "url": "evidence/e68884756d12d999/gate-midpoint-native-next.md.txt",
+          "sha256": "e68884756d12d9995040e60eba09409c3004d06d63af3903c0e4c29dbbf582e4"
         }
       ]
     },
@@ -5216,7 +5221,7 @@
     },
     {
       "id": "gate-transport-candidate-20261206",
-      "record_sha256": "21041c0820ea9f7457f1af01d64f5449c393c4f974cce9bc02decf20318c7caf",
+      "record_sha256": "64fc6302f2edc9757190e1ddf9742a78be68b45960d7751ec5cad15020597999",
       "evidence": [
         {
           "source": "tools/validation/gate_transport_candidate/README.md",
@@ -6137,6 +6142,11 @@
           "source": "tools/validation/gate_transport_candidate/evidence/runtime-a/independent-audit-final.json",
           "url": "evidence/3590cacd081c0bac/independent-audit-final.json",
           "sha256": "3590cacd081c0bacdce84f4e06697c38aa51f672d4114f4697b622de4bf1674a"
+        },
+        {
+          "source": "docs/design/gate-scalar-next.md",
+          "url": "evidence/d1e81e1b185a29a9/gate-scalar-next.md.txt",
+          "sha256": "d1e81e1b185a29a9fd16ff408e1430286cede4729ec95b6b6ef2ad621e3c2d81"
         }
       ]
     },
@@ -8370,8 +8380,83 @@
     },
     {
       "id": "salinity-arrivals-20261206",
-      "record_sha256": "38754e729bb40d54ec0c5f99aefed0897d2eae8588370d0c661d7327d26ff499",
+      "record_sha256": "0c88caf68b9b9d468ccbc974065f4453e19484467f20109eb83b13d699845420",
       "evidence": [
+        {
+          "source": "tools/validation/salinity_verification_arrivals/FINAL-REPRODUCTION.md",
+          "url": "evidence/ddb1d54777f60d07/FINAL-REPRODUCTION.md.txt",
+          "sha256": "ddb1d54777f60d07b19e1b445d9dfca517796ba9f164560f13639da76ce3d835"
+        },
+        {
+          "source": "tools/validation/salinity_verification_arrivals/AUDITOR-V2.md",
+          "url": "evidence/5dac5b778c5eaeb0/AUDITOR-V2.md.txt",
+          "sha256": "5dac5b778c5eaeb05aa501fefbe1dcd6966921f9d83edc9d7b34f5d127cccdb8"
+        },
+        {
+          "source": "tools/validation/salinity_verification_arrivals/download_reproduce_final.py",
+          "url": "evidence/49bae3e3668ebce2/download_reproduce_final.py.txt",
+          "sha256": "49bae3e3668ebce249dd56892978734d3a10529622884a3d2656ad8678330661"
+        },
+        {
+          "source": "tools/validation/salinity_verification_arrivals/STATUS-T11.md",
+          "url": "evidence/74841c284a29570b/STATUS-T11.md.txt",
+          "sha256": "74841c284a29570bb8420e523b7652a99478ade61bf39f11151aa5873017f9b2"
+        },
+        {
+          "source": "tools/validation/salinity_verification_arrivals/RESULTS-T11.md",
+          "url": "evidence/cea182b4248e03a0/RESULTS-T11.md.txt",
+          "sha256": "cea182b4248e03a078451c12d9211cdfe38617fd1b96ea6f9710c2aa3916e758"
+        },
+        {
+          "source": "tools/validation/salinity_verification_arrivals/evidence/t11-interpretation/fixed-and-expanded-support.png",
+          "url": "evidence/81413aaa35ed8e20/fixed-and-expanded-support.png",
+          "sha256": "81413aaa35ed8e2003108ad7cd67bda6f827d4a8d35706a1104bce4dea404a45"
+        },
+        {
+          "source": "tools/validation/salinity_verification_arrivals/evidence/t11-interpretation/support-and-revision-panels.json",
+          "url": "evidence/2a4e328c37b3481f/support-and-revision-panels.json",
+          "sha256": "2a4e328c37b3481f19b7916b8a27e8a44ef3dc8f42206b8107e0f715b6bd470c"
+        },
+        {
+          "source": "tools/validation/salinity_verification_arrivals/evidence/inputs/20261206T11/attempt-001/supplemental_preorigin_primary_s6.json",
+          "url": "evidence/cb395337fae4f1ad/supplemental_preorigin_primary_s6.json",
+          "sha256": "cb395337fae4f1ad4a7fd3713d27e202052c37fa79156c7d9b191254ddd7cd43"
+        },
+        {
+          "source": "tools/validation/salinity_verification_arrivals/evidence/inputs/20261206T11/attempt-001/original_store_capture.json",
+          "url": "evidence/be280e77c4bab5d4/original_store_capture.json",
+          "sha256": "be280e77c4bab5d4b2909f856f4c4e5c88268fa2d381926e268d59a06702c3ce"
+        },
+        {
+          "source": "tools/validation/salinity_verification_arrivals/evidence/inputs/20261206T11/attempt-001/raw.json",
+          "url": "evidence/1f2b046f0df8620c/raw.json",
+          "sha256": "1f2b046f0df8620c49482658d9f8b673d27340fda2c44c556167fed3b33ebd55"
+        },
+        {
+          "source": "tools/validation/salinity_verification_arrivals/evidence/round-completion-T11.json",
+          "url": "evidence/19fc9dcf7be23891/round-completion-T11.json",
+          "sha256": "19fc9dcf7be2389162fbe4670b96b9f802932ec191bef5823617a7313c015a56"
+        },
+        {
+          "source": "tools/validation/salinity_verification_arrivals/evidence/timer-readiness/inspection-final-T11.json",
+          "url": "evidence/b3fab570ba782758/inspection-final-T11.json",
+          "sha256": "b3fab570ba782758ad1a9f726f011161eadac8191e6c18a7f88ff2f9c03fd68e"
+        },
+        {
+          "source": "tools/validation/salinity_verification_arrivals/freezes/batch-t11-final.json",
+          "url": "evidence/dfa1d93423c5a793/batch-t11-final.json",
+          "sha256": "dfa1d93423c5a793ff18c9a8c35163505c48b89ddf9f55759ada1c4ca2b17ba5"
+        },
+        {
+          "source": "tools/validation/salinity_verification_arrivals/evidence/results-t11/execution.json",
+          "url": "evidence/04c256b09ea7b55b/execution.json",
+          "sha256": "04c256b09ea7b55bcbbff2b5b0e228cb0709eff0985028b305ee618084e09c51"
+        },
+        {
+          "source": "tools/validation/salinity_verification_arrivals/final-manifests/batch-t11.json",
+          "url": "evidence/eb1920a3bd787727/batch-t11.json",
+          "sha256": "eb1920a3bd7877270d165ad6a11316592aaa4ce6f684b9f32be6d87349e80600"
+        },
         {
           "source": "tools/validation/salinity_verification_arrivals/RESULTS-T10.md",
           "url": "evidence/8a9b52f7ea677df9/RESULTS-T10.md.txt",
@@ -8586,6 +8671,21 @@
           "source": "tools/validation/salinity_verification_arrivals/evidence/downloads/candidate-reconstruction-T10.json",
           "url": "evidence/c91d22f04eb6589a/candidate-reconstruction-T10.json",
           "sha256": "c91d22f04eb6589a3e1e4548cadad260484a1929dfa4c65410bc9efa94242f21"
+        },
+        {
+          "source": "tools/validation/salinity_verification_arrivals/evidence/downloads/reproduction-T11.tar.gz",
+          "url": "evidence/4ba63bb74b7b8aed/reproduction-T11.tar.gz",
+          "sha256": "4ba63bb74b7b8aede9eb667669c26a82e8ac6a17019f407ab4053f73af3212ef"
+        },
+        {
+          "source": "tools/validation/salinity_verification_arrivals/evidence/downloads/reproduction-T11.json",
+          "url": "evidence/fe5e1e7d8dda70b6/reproduction-T11.json",
+          "sha256": "fe5e1e7d8dda70b60074bcf720529a739e1ede7bf04b90a4c231f273040e005f"
+        },
+        {
+          "source": "tools/validation/salinity_verification_arrivals/evidence/downloads/candidate-reconstruction-T11.json",
+          "url": "evidence/2d7276b10dbeb664/candidate-reconstruction-T11.json",
+          "sha256": "2d7276b10dbeb6640325ba730da2ad23acf0946937b0f675f46e7e6855ce8c27"
         }
       ]
     },
@@ -9456,7 +9556,7 @@
     "20261204-independent-sacramento-timing.html": "48637e74a02e13f072f948c546e4b9b49544e511c77e2b2a535a5e9eb95f6245",
     "20261204-land-state-restart.html": "49c293a81f016e405dc500a5d6df554753d4aabb63dcdb99aeb7c16df16c35b5",
     "20261204-material-phase-joins.html": "6fadd137bd95ad6185806a1aaa3ceb43ab0c099d5df3a030488359d58b69542d",
-    "20261204-model-quality-by-type.html": "2fd3f67d035e180d45ffefd937687d6576e36289e9a3d38f4d873cd2fd92cdb6",
+    "20261204-model-quality-by-type.html": "a17a5c04888532f687db394b8f4477261d1e1483bbfc8b16ddadb908c48bdfb7",
     "20261204-river-gap-state-uncertainty.html": "953942826a162734b72563c19ae23386cba38e45835313a4df94ea681b54b472",
     "20261204-river-measurement-audit.html": "3a937cd2945a53886ae8fd54c3092d5f5edbef696a9da4dc64db79d9eeb14b85",
     "20261204-river-source-gap-audit.html": "affc9c20e1dc932a45a0b34fbd00ed284e9e586dc8c108ef952170f61d436c13",
@@ -9508,6 +9608,7 @@
     "evidence/043d8bcb7e704e47/raw.json": "043d8bcb7e704e4762cedc71a31e3905afe95ba53448eeccc294c1c9096a93ff",
     "evidence/048ad3c50192abc3/satellite-area-source-v2.tar.gz": "048ad3c50192abc3dbb9fc43169b8526041dd726f3eea43e646d192cf677ce16",
     "evidence/048f1a978f7901bb/reproduce_public.py.txt": "048f1a978f7901bb557605453548d90a97cf25997a5fb51b5a04c8bc212e0a04",
+    "evidence/04c256b09ea7b55b/execution.json": "04c256b09ea7b55bcbbff2b5b0e228cb0709eff0985028b305ee618084e09c51",
     "evidence/0511576d932b4a8e/first-failed-interval.json": "0511576d932b4a8ed255780f3607ea51a01735847ef86d39372f7b61f1b73958",
     "evidence/05774546db7b0f30/original_store_capture.json": "05774546db7b0f301e63141adaf59c8f6cfb207355efec5ba946f7989bd21eee",
     "evidence/059f3fc4204c1f19/complete-evidence.part056.gz": "059f3fc4204c1f1926b1ebec9b178f4e49cef0e12c2712ed2fef6711aa8e4d39",
@@ -9659,6 +9760,7 @@
     "evidence/19b61fe8289d9bff/original_store_capture.json": "19b61fe8289d9bfffbd99c48d845d96ff537a87880294910654c4146d51197de",
     "evidence/19e6391ac5395b6a/results.json": "19e6391ac5395b6ad10d90e7e338297430e0ac99f44947ebb5282ac0a587d765",
     "evidence/19fb751664417451/published-coverage-before.json": "19fb75166441745174f0ff318e44f34c26fea2f9adaa9c1c10c7dd3a3340c9d3",
+    "evidence/19fc9dcf7be23891/round-completion-T11.json": "19fc9dcf7be2389162fbe4670b96b9f802932ec191bef5823617a7313c015a56",
     "evidence/1a3ce5e036ecf5b6/benchmark.json": "1a3ce5e036ecf5b69d471f862f4a171cc896d996bcc20844ec372a8469a83e00",
     "evidence/1a9cf03e0baf2d29/completion-independent-audit.json": "1a9cf03e0baf2d2943ef054b896cb3af52c5a3fe7d14a8a141459c25dfc971e3",
     "evidence/1a9ddf354250aa2f/archive.json": "1a9ddf354250aa2f2a4ab9ef15568584d58cd42fee953dd58effd3143bc0f683",
@@ -9694,6 +9796,7 @@
     "evidence/1e7d59d479c8cf3e/raw-results.part001.gz": "1e7d59d479c8cf3eb2cb814cc4db70b96692bce8904aefbbae468312102c7990",
     "evidence/1ea5e8ba098e6e90/test_midpoint.py.txt": "1ea5e8ba098e6e9048be0a859ebcc189a9f84e0f8ee874756bb21c1ff63b06e3",
     "evidence/1ef08a63bc4ae60c/controls-03.tar.gz": "1ef08a63bc4ae60c53ddf3a401bfc3e37fabc4ed7d5a1ce4261b8ad539d46c7a",
+    "evidence/1f2b046f0df8620c/raw.json": "1f2b046f0df8620c49482658d9f8b673d27340fda2c44c556167fed3b33ebd55",
     "evidence/1f476b9b983f444f/benchmark-all-binary-attempt.json": "1f476b9b983f444f222be709985b80979d7a29d724b409266660f7cce9a127aa",
     "evidence/1f49a8154585262c/returned.tar.xz.part037.gz": "1f49a8154585262c42097af7a29cd982958d6504d71dbce681e8f1622db798a2",
     "evidence/1f6d6288a29a7b76/compare.py.txt": "1f6d6288a29a7b76a169f75656de5da13f28de12cbc3c19209304044b9b9e804",
@@ -9761,6 +9864,7 @@
     "evidence/29eeb426096687f6/frozen-source.tar.gz": "29eeb426096687f60ea2827e666000e5286b4b029215fa04fc0df91197e1ce2e",
     "evidence/29f0230ff0f819e3/reproduce.py.txt": "29f0230ff0f819e3b31252d48745d9874f041cb437caf4d3058f1164699fe83a",
     "evidence/29f17a83d0c22fec/returned.tar.xz.part032.gz": "29f17a83d0c22fec70e830341fcb2d9333d053ee475c8c4438d2a792dc6bc286",
+    "evidence/2a4e328c37b3481f/support-and-revision-panels.json": "2a4e328c37b3481f19b7916b8a27e8a44ef3dc8f42206b8107e0f715b6bd470c",
     "evidence/2a61aa37ad8e1414/plan.json": "2a61aa37ad8e141407feb50e88a1621b8431719f44b10cc47b93bb2a3a01c09d",
     "evidence/2a7bd28bc7fc7ff0/refactor-parity.json": "2a7bd28bc7fc7ff08d9163219fe0c9c15c22f5959a21c456e6ddfecd4dbeb171",
     "evidence/2b75044a108d2044/delivery-manifest.json": "2b75044a108d2044093a88a59866c7f4b38a6a36a1e6c0e4867d8be249fd35a8",
@@ -9776,6 +9880,7 @@
     "evidence/2cd4c324adc1465c/python-integration-evidence.tar.gz": "2cd4c324adc1465c3f93cca010a9cf5001fd827fc83c8bf297963e50119483a5",
     "evidence/2cd89360fe922aa0/score.py.txt": "2cd89360fe922aa027e9f80d01fabb7c0bbf5d2e935391196b57f5af3d465315",
     "evidence/2d32cf29bad822d4/manifest.json": "2d32cf29bad822d411da8c250548b01a6bc00f6ab7bfc43523be8d2e39279490",
+    "evidence/2d7276b10dbeb664/candidate-reconstruction-T11.json": "2d7276b10dbeb6640325ba730da2ad23acf0946937b0f675f46e7e6855ce8c27",
     "evidence/2dc0d6681081029c/returned.tar.xz.part080.gz": "2dc0d6681081029cf06befeddd4c48d650937d7842404c4137a0134448261896",
     "evidence/2de2b30692467ad4/returned.tar.xz.part027.gz": "2de2b30692467ad4ff2ff2afa1aeeb3c6d91d0403520065a1bd836c28958ce54",
     "evidence/2de8a32d14c52c36/RESULTS.md.txt": "2de8a32d14c52c362077fa085934db6234a4fed384eb192e1d0d889fbaae1147",
@@ -9948,6 +10053,7 @@
     "evidence/493ea63b17f05aff/evidence-manifest.json": "493ea63b17f05affe88f8e0585a5a7d56501373cd98be9e388755a3d27094248",
     "evidence/496d33a413cff2b2/candidate-evidence-02.tar.gz": "496d33a413cff2b2265f6954817b3d6a6e598d7244533662fc633c9bca74f220",
     "evidence/498e7d4fa5cff209/returned.tar.xz.part089.gz": "498e7d4fa5cff2098df832332063b4c032a5e4906ce9627086af17d63a121129",
+    "evidence/49bae3e3668ebce2/download_reproduce_final.py.txt": "49bae3e3668ebce249dd56892978734d3a10529622884a3d2656ad8678330661",
     "evidence/49cb140124da61e7/complete-evidence.part008.gz": "49cb140124da61e7e82c542676c86f672f161ff1f220517298ad9154b3f62451",
     "evidence/49d3d3b63418c4dd/README.md.txt": "49d3d3b63418c4ddd97f7155e5b73da218d9b3511825cf85f3ccb6dd1dddca50",
     "evidence/4a4cd706aa67ab13/complete-evidence.part075.gz": "4a4cd706aa67ab1329e3a1f6624c782c7a5ec6117df7b5b9e3d455ea00548676",
@@ -9962,6 +10068,7 @@
     "evidence/4b5e5051dd824ebc/results.json": "4b5e5051dd824ebc286aca6181914ed1495dddecf5de8ae2445936e361435b3d",
     "evidence/4b5f79e0cf74ca6b/test_sacramento_boundary_attribution.py.txt": "4b5f79e0cf74ca6bb56c10862593233e074040d6150d678f0fad489f87b9c49f",
     "evidence/4b702f4a4fe4c98b/plan.json": "4b702f4a4fe4c98b320a52594cd7fd0dcc204bbd6635e737a40b1ef791e867f5",
+    "evidence/4ba63bb74b7b8aed/reproduction-T11.tar.gz": "4ba63bb74b7b8aede9eb667669c26a82e8ac6a17019f407ab4053f73af3212ef",
     "evidence/4bcfed7d71df0ae1/manifest.json": "4bcfed7d71df0ae1a11fd0bc01b1d2be16be3b4a43337f9d47c349658493b734",
     "evidence/4bd8ed962a3d8b1e/cubic-numerics-06.tar.gz": "4bd8ed962a3d8b1eb54ff0496e926f47285ce2521f19e58ee796a2d457d869ba",
     "evidence/4be23cedc3ffd9ef/transport_followup_receipt.json": "4be23cedc3ffd9eff24c3aa9278723969967d9ecead61bb60d2b0050e14d61c8",
@@ -10093,6 +10200,7 @@
     "evidence/5d887c199aa427f5/retained_context.py.txt": "5d887c199aa427f59d45227d61ec81bc602a573406278963019b61d1a9e27b1d",
     "evidence/5d937b8bec102044/complete-evidence.part019.gz": "5d937b8bec10204441b51b7c5d8bf2c69bb0a5954648eabc441ef932ea0481e6",
     "evidence/5d9a744232d1f14f/score.py.txt": "5d9a744232d1f14f88584f4430b2282146c23d9e98e46c3dc9076c6ca43dbec1",
+    "evidence/5dac5b778c5eaeb0/AUDITOR-V2.md.txt": "5dac5b778c5eaeb05aa501fefbe1dcd6966921f9d83edc9d7b34f5d127cccdb8",
     "evidence/5dbaa10cc652fc52/independent-gradient-audit.py.txt": "5dbaa10cc652fc5259872db3462a5d1f0e0b942fa78c3bd0a9e2b3fe81f349bc",
     "evidence/5de0d2e104005eda/wasm-arity-after.json": "5de0d2e104005edadb86ee2569435cd7d7b0fe1ab90b00f498ea247e8a885dc4",
     "evidence/5df977c6c30ff637/primary-results.json": "5df977c6c30ff63781a61b4b0d2cbb297f29fcdc6d3667458c00875c711c4a57",
@@ -10252,6 +10360,7 @@
     "evidence/7441eb78b47dff03/RESULTS.md.txt": "7441eb78b47dff039c26a918d383f8486128f5301a39c79226755a168bc46538",
     "evidence/74576bee30aa5a1d/issue-inventory.json": "74576bee30aa5a1d41066adcd2541cfa5db179834325fd3f100627b9502d91da",
     "evidence/74654324492540be/complete-evidence.part015.gz": "74654324492540be5ba03d403a3bad22ecf9114dba17326fd5133f6c1a8bcace",
+    "evidence/74841c284a29570b/STATUS-T11.md.txt": "74841c284a29570bb8420e523b7652a99478ade61bf39f11151aa5873017f9b2",
     "evidence/7496f06b0718d30b/paired-cells-00-03.tar.gz": "7496f06b0718d30bebbb06db8a7eb7442becca0cdecf8b8b92d82470a21e9f80",
     "evidence/74e0cb628d75e7f3/test_reproduce_coupled.py.txt": "74e0cb628d75e7f358a00de26cc1f4af3e2e9a17a9112891f768d2ac8e6ad787",
     "evidence/74e479894bc1c483/results.json": "74e479894bc1c48333d3ac75c2a368512243b73ccc00f467a0bf2ab842090019",
@@ -10318,6 +10427,7 @@
     "evidence/7d644dd2f112fd17/complete-evidence.part049.gz": "7d644dd2f112fd17827dd22b5e77228d74c93c0059536c5bc8e22043341b7dcf",
     "evidence/7d846f4b3203225c/results.json": "7d846f4b3203225cc6c11c29bc0db6d854acd0e8fe6ed9ec31d9f20bdb067849",
     "evidence/7d883fc656052b3a/reviewer-witness.json": "7d883fc656052b3aca87f9c9e3cb2da1bbb62db954bfb213e923e9bf9cc80395",
+    "evidence/7d97439c0fcf2fd8/overnight-progress-20261206.md.txt": "7d97439c0fcf2fd8edc8a2b5b73f597612e3ed0f2f10a1b35a4cd96ecaf90c88",
     "evidence/7db4169e153217f3/flow-marker-design-20261204.md.txt": "7db4169e153217f3f909c6b5dcec76cb38c424d54c297ddab5fd39c83c9d1c76",
     "evidence/7dd5678105a6ef30/reproduction.json": "7dd5678105a6ef3009116403c804a5841c3bcad91b050d77b3d939a028eaba04",
     "evidence/7df2995658ff29a2/official-update-receipt.json": "7df2995658ff29a254650312004456ad32c71c0a7ca1da251e65d1990c35441b",
@@ -10336,6 +10446,7 @@
     "evidence/80a854ad57b21263/README.md.txt": "80a854ad57b21263fa1ad519e36f5a6dccc7f8dab7067153e56992cf2a7e8d9d",
     "evidence/80ad2dc2746aaf2c/run-status.json": "80ad2dc2746aaf2c3949b2a8e0bc0403d808c9bd02b5a06d16bab93a6d0671ab",
     "evidence/811dde6479dc6cd0/mrms.py.txt": "811dde6479dc6cd078bb27a649e76486d09e63bc9ef2bd63b898f876f80c8124",
+    "evidence/81413aaa35ed8e20/fixed-and-expanded-support.png": "81413aaa35ed8e2003108ad7cd67bda6f827d4a8d35706a1104bce4dea404a45",
     "evidence/817a0aa2cbfeb5cc/independent-local-audit.py.txt": "817a0aa2cbfeb5cc794bffb9d0088ea68b3258a57f0e087ad7e9d3d77135f698",
     "evidence/817e13f72f9de3c3/returned.tar.gz.part002.gz": "817e13f72f9de3c3834ace0ed635dd15adbd8e3543f3f06647661689c33219f6",
     "evidence/819445bc21adf6e4/bay-delta-interface-status-20261204.md.txt": "819445bc21adf6e4f95c8e56ce59fe8cfbaa8a160c2a687b7c37f1b590a76e79",
@@ -10352,7 +10463,6 @@
     "evidence/828fd02e6faec7a8/audit-c.json": "828fd02e6faec7a82505560519957d9c36620c233468fddde5d6249711a647e1",
     "evidence/8295c4873094f7fe/quality-program.md.txt": "8295c4873094f7fed63280695dd8e8af936bf9d61a3f71b4741f7b27a45c6f6d",
     "evidence/82b4a07aa9ec88b0/complete-evidence.part024.gz": "82b4a07aa9ec88b00b38419a0ccc501a137dfc939eea95c0a05d35b61ce02f85",
-    "evidence/82b90edf2cb7d1de/overnight-progress-20261206.md.txt": "82b90edf2cb7d1de9e7a0a35387297bbb4bfbde00d5c7a01f4424053ca173b23",
     "evidence/82d6055fc22621a6/complete-evidence.part009.gz": "82d6055fc22621a64713fe48041d62da143ffb31231a203fbc0bdf54ac240e31",
     "evidence/830a29709f7643f3/run-a.txt": "830a29709f7643f3c064c633f74b3893e2941a9a0ddec75d409b3f84b2bb4007",
     "evidence/833004a5cdb7e94d/verification.json": "833004a5cdb7e94d7d7d5527a8f76f50b8945e9b0f3130b52b6d5151fd455b5f",
@@ -10660,6 +10770,7 @@
     "evidence/b3a1c0c9350b6234/hour_centered-common-time-pairs-vectors-005.npz": "b3a1c0c9350b6234a957c4b2547d6fe1c5106cb0e109a60d4756ef6e049c24d1",
     "evidence/b3b9f2a184814398/README.md.txt": "b3b9f2a1848143985312abca701b4ed5b71caafe6a0bc6b0f56fa4ef101b5edf",
     "evidence/b3dce08ab06d26c9/compute-execution.txt": "b3dce08ab06d26c9b27102fe7c9db8bd73a2975f7f8e75be69b9d70846e18c9c",
+    "evidence/b3fab570ba782758/inspection-final-T11.json": "b3fab570ba782758ad1a9f726f011161eadac8191e6c18a7f88ff2f9c03fd68e",
     "evidence/b40fc5a3a6cb59cc/reach.ts.before-interface.txt": "b40fc5a3a6cb59ccbab6f7fc5b0a13f4c214a1cffb7b10fbe74e71eafc13a929",
     "evidence/b4605dd395bbe664/seam-ledger.json": "b4605dd395bbe664f2f43496c5144310bf79b2bf7786882f97b717dc4f39ec91",
     "evidence/b48d3f6dd425504c/plot.py.txt": "b48d3f6dd425504cf7492223d4f8397d9eec5ab8735aa2a1821157c48eb3b47f",
@@ -10740,6 +10851,7 @@
     "evidence/bdcb6e0c9248dbbe/receipt.json": "bdcb6e0c9248dbbe5b91745c36c0942acc53e53274b11ef70533760f4c0a5eb8",
     "evidence/bddede5e9570b933/README.md.txt": "bddede5e9570b9335391745778e8d4c36882d5603c479776feb24a19f8121901",
     "evidence/be1d9f837fef8b09/geometry-audit.json": "be1d9f837fef8b09294fa26566e92b34091636432b13ae2158041915a294d652",
+    "evidence/be280e77c4bab5d4/original_store_capture.json": "be280e77c4bab5d4b2909f856f4c4e5c88268fa2d381926e268d59a06702c3ce",
     "evidence/be4e437b3576253a/hour_centered-common-time-pairs-vectors-003.npz": "be4e437b3576253aebf97f2150afe59d1c75ec65a2b02297747d427c1fedd816",
     "evidence/bec18d2d45e8dd42/columbia-placement-comparison.png": "bec18d2d45e8dd425f41677dd816edbde4c97e8514350f5cca0b6f1588e4a709",
     "evidence/beecf0a2acb8ac3b/predict_heldout.py.txt": "beecf0a2acb8ac3bf593a5364cd631164b907c6e011b59c77d0d0b63134a4a24",
@@ -10823,6 +10935,7 @@
     "evidence/cac15187acc4ea67/replay-independent-audit.json": "cac15187acc4ea67521ea6ffb2d540288487a3729253d1172574967fb68b19ce",
     "evidence/cb0c15ff8097877b/coupled15-early.npz": "cb0c15ff8097877b6ca3596d569eede87e6f05726e68f8a70f7594397df5e82a",
     "evidence/cb2805145af119eb/manifest.json": "cb2805145af119ebc48045ab64a17527c72118367acac51d291cf26b8d839998",
+    "evidence/cb395337fae4f1ad/supplemental_preorigin_primary_s6.json": "cb395337fae4f1ad4a7fd3713d27e202052c37fa79156c7d9b191254ddd7cd43",
     "evidence/cb3f35ac4d1eb9e3/reference.py.txt": "cb3f35ac4d1eb9e346a1ffc29607fc502a3533f64d721e7d349e3264b70a6d1c",
     "evidence/cb7028c6162e56de/transport-veto.png": "cb7028c6162e56de9c0356fdc1c7b93af4132f6fd24b2aba0ada97f34ca7eb25",
     "evidence/cb72915647687aaa/compute-records-02.tar.gz": "cb72915647687aaae4588ee4751fb882c1186793b17776e5f0360c6d24dc8e10",
@@ -10847,6 +10960,7 @@
     "evidence/ce810fe631992f81/ownership.png": "ce810fe631992f817cad98575a750190de0affb6a5c49891686bf6c7fd42ac5a",
     "evidence/ce812aec55a4dc10/satellite-plan.json": "ce812aec55a4dc10bce7d34794f3a61f759445e5c719ce801f03c08d998b6e08",
     "evidence/ce999020a0c14673/receipt.json": "ce999020a0c14673e6870f2131af3ac9d3000af44b49ef47c7e34f6eff445fab",
+    "evidence/cea182b4248e03a0/RESULTS-T11.md.txt": "cea182b4248e03a078451c12d9211cdfe38617fd1b96ea6f9710c2aa3916e758",
     "evidence/ceb524ecb32a3338/execution-receipt.json": "ceb524ecb32a333838291792086f7fec5644fbd95bf38301a2771851bb2b2d80",
     "evidence/cecfae61ebcccab4/deep-shallow-contrasts.csv.gz": "cecfae61ebcccab4b4f4fb02b479551b739f51e4172d696fc4f25f04fb9d9604",
     "evidence/cee9f065d62152f3/cubic-numerics-16.tar.gz": "cee9f065d62152f3ec9252d787073a62a71892ef3e75d0ea99d99db1c1cda396",
@@ -10872,6 +10986,7 @@
     "evidence/d0fd0e643f776ca5/plan.json": "d0fd0e643f776ca51f7d7470784b2be2d0a38d30d7e9d0e976a0083304bc07b2",
     "evidence/d1b75336994d5df4/complete-evidence.part020.gz": "d1b75336994d5df4f9d3b516d92478a995de03f8b7f513a66c3139a828b3f3e4",
     "evidence/d1e61df1559abad2/returned.tar.xz.part036.gz": "d1e61df1559abad288dcd06d70abb2e291db8cee9a8598b5796fbd26d7424f90",
+    "evidence/d1e81e1b185a29a9/gate-scalar-next.md.txt": "d1e81e1b185a29a9fd16ff408e1430286cede4729ec95b6b6ef2ad621e3c2d81",
     "evidence/d1ef5e3e67e2d892/review.py.txt": "d1ef5e3e67e2d892140300523915d039c5d213a02d96edc6230734b50ee0c5b8",
     "evidence/d1fc5949abae79de/reviewer-witness.py.txt": "d1fc5949abae79de6cac5bb072a7be418a0e0ba6d3a9833d7af0c6cca8e629d8",
     "evidence/d2058bf2f045daa4/results.json": "d2058bf2f045daa41f85899479298a9682da3ce6439c13e91d1835f9d6b0d87a",
@@ -10954,6 +11069,7 @@
     "evidence/dd6c30c78be4c499/replay-core.tar.gz": "dd6c30c78be4c4995185a536cf8ce1a5be0d57883fc0ade6dac63743f622240f",
     "evidence/dd7e79c89981d391/complete-evidence.part068.gz": "dd7e79c89981d391d0f3bc7ef3d6112b8e287a468f1ac1684d20cd3f10400dea",
     "evidence/dd85e873afd9da53/audit.py.txt": "dd85e873afd9da53028575c2a504f60a68d41e4931ae67a22edbe312740be5a5",
+    "evidence/ddb1d54777f60d07/FINAL-REPRODUCTION.md.txt": "ddb1d54777f60d07b19e1b445d9dfca517796ba9f164560f13639da76ce3d835",
     "evidence/ddc332c28f0dff80/test_swot.py.txt": "ddc332c28f0dff80fb4093cbaeef1d6d57803dc48a7ba73c07fb7dcf40bb50dd",
     "evidence/ddcf9b9e138d8252/returned.tar.xz.part070.gz": "ddcf9b9e138d825226157d2c2c207a8e38da2df50f76054a35b922682e412cc2",
     "evidence/dddfd3afeb8f7dee/case-49352b95c44ec123.npz": "dddfd3afeb8f7dee63f5190057c88a74a9be9ae3a01550a6b6845a1e5b1fa99a",
@@ -10975,6 +11091,7 @@
     "evidence/df71749f0be1856b/reproduce_public.py.txt": "df71749f0be1856b34b5ca8fcee133631afbffcf1bb2e4eec8ce4dc312690721",
     "evidence/df756147da940eeb/returned.tar.xz.part083.gz": "df756147da940eebbaa762561d2ba16f28dbe2d6bb8059bd8c529dc5e4f23903",
     "evidence/df8cc802194267d0/results.json": "df8cc802194267d08b94a6ddf30d83f2362adfb95b64c11cd97a6635a210cb67",
+    "evidence/dfa1d93423c5a793/batch-t11-final.json": "dfa1d93423c5a793ff18c9a8c35163505c48b89ddf9f55759ada1c4ca2b17ba5",
     "evidence/dfddcc2b5b9c283c/complete-evidence.part042.gz": "dfddcc2b5b9c283c7a29eb2cfbec1ea5e1aa7691fad4cc08f1c24f52b8df6af1",
     "evidence/e019989c15d48bf5/southern-seam-geometry.json": "e019989c15d48bf5fda5c14f1cec42d303c9cd72a9ed32685e3ccbd5c90c7f7f",
     "evidence/e02aa8292b5aa48f/returned.tar.xz.part018.gz": "e02aa8292b5aa48faaad1e90ba9b3159dcfe5e31c5b0423d70ef11ec232dcef0",
@@ -11032,6 +11149,7 @@
     "evidence/e5b89cd0829c1c36/public-reproduction.json": "e5b89cd0829c1c366af91c74f49ad9c92d81c5b440fb37edfca2360898da2023",
     "evidence/e6045aed11a3d4ba/paired-cells-16-19.tar.gz": "e6045aed11a3d4baf9533ae7a6062ff5673b2c132877a54028c060945d8d436e",
     "evidence/e623d8d6941854dd/check_forcing.py.txt": "e623d8d6941854ddc366801d8e8e490294f5c6cb180039926a7d0d16ffe31c9f",
+    "evidence/e68884756d12d999/gate-midpoint-native-next.md.txt": "e68884756d12d9995040e60eba09409c3004d06d63af3903c0e4c29dbbf582e4",
     "evidence/e6bcf097d6b5ff34/freeze.json": "e6bcf097d6b5ff3499cfa7b0465bed98171ac43a4d3c5a70322770ff5cd89d5f",
     "evidence/e6ce5388c8e4f2eb/manifest.json": "e6ce5388c8e4f2ebd99c402b0554277da45b7b2faa76e003234afc243a072385",
     "evidence/e7127f38bd8f37af/returned.tar.xz.part069.gz": "e7127f38bd8f37af89c45f7ad776412f64749f8dce60d67ae9f00710528559a2",
@@ -11059,6 +11177,7 @@
     "evidence/ea8e1a8d1fce2ee7/independent-audit.json": "ea8e1a8d1fce2ee782fa2cd9a8d17c59b59942e8c8e41e66ed61ca3473762023",
     "evidence/eab616730b41b52a/refinement-plan.json": "eab616730b41b52a661017dc945846cf7811657ec821be1a57b7022dfecd2c8b",
     "evidence/eaf0a684f3f75543/complete-evidence.part018.gz": "eaf0a684f3f755432bd5037d572b972ede65a1975f2bcae7b95011b3350fba8c",
+    "evidence/eb1920a3bd787727/batch-t11.json": "eb1920a3bd7877270d165ad6a11316592aaa4ce6f684b9f32be6d87349e80600",
     "evidence/eb4baeda1ef5de6c/preceding_hour-common-time-pairs-vectors-005.npz": "eb4baeda1ef5de6c5d7068e2047c32d643658aa76e38859f7d82e18773955aa6",
     "evidence/eb4e65a9d3ff3b3b/cycle-plan.json": "eb4e65a9d3ff3b3bcf163b56bcc2298f74df533f936911b2f1dc09a6fa453dc3",
     "evidence/eb7ad3a8e21fc464/manifest.json": "eb7ad3a8e21fc464657c992eaa02b415dc1a81a8bbf71e50e3e3b7a68df1a474",
@@ -11203,6 +11322,7 @@
     "evidence/fe21d2ab96ab40ea/basemap-sf-bay-delta-activate.json": "fe21d2ab96ab40eab6b1fbfc1fcc7b5f3bb595f7a67c3c280af9be9371172cb1",
     "evidence/fe38d8c0fd5832a8/gate-agent-logical-review.json": "fe38d8c0fd5832a80f817b4b334af59a87136cc89eb132b3092febf21273f356",
     "evidence/fe42589528a60ccc/compiler.txt": "fe42589528a60ccc76afa988855ba06100ffea2da4b0ca92661d100f42268b1d",
+    "evidence/fe5e1e7d8dda70b6/reproduction-T11.json": "fe5e1e7d8dda70b60074bcf720529a739e1ede7bf04b90a4c231f273040e005f",
     "evidence/fe622f62c71a0ab9/origin-amendment.json": "fe622f62c71a0ab9da2d87d564c3d9754173a044eaa8b26f31c1379aa57f7f65",
     "evidence/fe7f00d22a4d003e/reconstruction-parity.json": "fe7f00d22a4d003e754d39187fe42ce85b12bea12af5c38086e91f5fbd933c63",
     "evidence/fe84a3207b295f9a/complete-evidence.part017.gz": "fe84a3207b295f9a148fe4f928ec0c4497984b8213b32554d619933a7b02d5bd",
@@ -11217,11 +11337,11 @@
     "gate-coupling-prototype-20261206.html": "e6fb4a6fe89389e756b8667760929c60e320d4b982927b36c9e742fa2bbb656a",
     "gate-current-followup-20261206.html": "0384223f7ad8ebb01ef5eaa0c37514b9973c4f1861a444edd7d44864b55c62a4",
     "gate-hydraulic-diagnostic-20261206.html": "098579bd5dbabd5e74a51da5d9d1abced76c961e0eb02c44b9a3589bdc6af8ef",
-    "gate-midpoint-accuracy-20261206.html": "deeb2522b260737fafa7437886bd8ecb8cb2ab8d807c4fb86b27a743e8ee08ea",
+    "gate-midpoint-accuracy-20261206.html": "3143a7e56f3211a0d51ca0bddd30552444bb910218471d74d0606ab67a04f923",
     "gate-operator-ladder-20261206.html": "5032add23126a91296a114441bdd01eee664541365376aa5d67582d987026089",
-    "gate-transport-candidate-20261206.html": "1e569f5e33e975b92f04cdc9022cd39500ff074163811e98a5166256ba40bc1f",
+    "gate-transport-candidate-20261206.html": "48a6df738d58f6d63c19d2af290a9d91a1ca7e3aeb79fb9fcd885ef27dde376c",
     "gate-transport-controls-20261206.html": "e1c4076de8d1e5ee40724d45561c9eebb2c4825dae11b3b64c39a290cf72b47e",
-    "index.html": "ed3f59802028006db7f80707f93f7271a374f066329da51fc404b90875b2062a",
+    "index.html": "8a66ca843a429fb180273b9eaaa94d8203f48133d487a129a8ae84611715556b",
     "interface-budget-20261204.html": "2a5fd73df31aa1de58c3b95b894956c740e6cdaa6a4c4f3cde0b23a07d2bf2e7",
     "martinez-filtering.html": "9e10fa975ab0c5998fd37232693e8049d3bfd680c5332c5892c955a7684dd6fd",
     "nearshore-join-20261204.html": "04b5240944df975b49ed4e896841f3b200afdf8d5ab3ab3eec881cf73aa40e29",
@@ -11244,7 +11364,7 @@
     "records/20261204-independent-sacramento-timing.json": "98d1853aae6577e4b816000d3f8ef5be76969ea67de7f92de3c1ffe597f9def1",
     "records/20261204-land-state-restart.json": "23131dbb9f581cfc742a597609499df37b26dfd3ae2e17cd1d611c8e77632a46",
     "records/20261204-material-phase-joins.json": "dcd60ce613bff9d5976f9d5b2dec653fa5411d1c5cbc1447d0c91d9848726c21",
-    "records/20261204-model-quality-by-type.json": "93777fab92d607b7550368719649e97472b43cb22c50e36ad5984dd84a9ff3b7",
+    "records/20261204-model-quality-by-type.json": "b960ee64cf5e41e3e8d3cf8de334c3b60163d7e571dd637928bc73410b081399",
     "records/20261204-river-gap-state-uncertainty.json": "fb974f526b8d4e8026e8f5e897a88f5b028c51688318e228b9bb8dd1e6d62483",
     "records/20261204-river-measurement-audit.json": "c800b96204fb2195e4638a02c2a2cbbae7922bd4f8e2c978489b4b37fe06b6e9",
     "records/20261204-river-source-gap-audit.json": "9395f2127f5b298cc6b7e591531f180e2c727962c85b112e056312e9587014c7",
@@ -11274,9 +11394,9 @@
     "records/gate-coupling-prototype-20261206.json": "aea8fd0cc73ae860261ec98ca4ccf9c18889a222f4d05c6b450adae82b7b8ded",
     "records/gate-current-followup-20261206.json": "ae88f245e78a4a674e33df13ac1a480c708110953bef894ed5f4ec9585e4d21d",
     "records/gate-hydraulic-diagnostic-20261206.json": "b0c2e2854970db30b67786eecbde27750ab58c41444779145db97c720a03fa38",
-    "records/gate-midpoint-accuracy-20261206.json": "817d715e901fa2aa9a15f4d3d6c4ac02d76af8b97ef1b1e20bab936e76d089c7",
+    "records/gate-midpoint-accuracy-20261206.json": "7ba1175d13f416b5825baedf9c22a75f39cd82f2803c8a0d6e7cd0828c50741f",
     "records/gate-operator-ladder-20261206.json": "d114ab3fdfca4ad14b92aaa104ca1ec6eb3af0018d1f5b2ce7b208197799092a",
-    "records/gate-transport-candidate-20261206.json": "21041c0820ea9f7457f1af01d64f5449c393c4f974cce9bc02decf20318c7caf",
+    "records/gate-transport-candidate-20261206.json": "64fc6302f2edc9757190e1ddf9742a78be68b45960d7751ec5cad15020597999",
     "records/gate-transport-controls-20261206.json": "1250cbe73a362af0f8534f4df592879007093b9d274191eec153ffb0aeca6eb1",
     "records/interface-budget-20261204.json": "c59b9b3e4935d61384eb3e37824a6af7fbe08f39ae30dd2668dce206ba8b1a23",
     "records/martinez-filtering.json": "13252b2e8745d9b78bd8b3e4afceff39a829c9a3dc7e271993b59032298f188c",
@@ -11300,7 +11420,7 @@
     "records/sacramento-lateral-rainfall-20261204.json": "3a6e330b17888eb37baf06aaf8bc9ae9c2c417c1b97bf8555fd18aeffc220f5e",
     "records/sacramento-storage-combination-20261204.json": "301e3d5fd1eb8b3ab3fd6768047ffff560c5ba86e2ae43d986fd5147fb37c618",
     "records/sacramento-storage-operations-followup-20261204.json": "9e29bab69891e95d56fccce9e779949a26b3e3f344656079ed59f61b7bc40cfb",
-    "records/salinity-arrivals-20261206.json": "38754e729bb40d54ec0c5f99aefed0897d2eae8588370d0c661d7327d26ff499",
+    "records/salinity-arrivals-20261206.json": "0c88caf68b9b9d468ccbc974065f4453e19484467f20109eb83b13d699845420",
     "records/salinity-boundary-state-attribution.json": "3e59548e9bff8f5745ba010753b5f53beaecb6266ccb7153e9af317e258a2309",
     "records/salinity-conductance-mixing.json": "a09a748de1333f6662ff1f31bd9a4caa5f16240ecd017dfdf42a35e425e1ff19",
     "records/salinity-consistent-warmup.json": "eea43bb674be5a55f4fee563c780fffa5fe57e0a9be89b165c0672e06819764a",
@@ -11328,7 +11448,7 @@
     "sacramento-lateral-rainfall-20261204.html": "e5863b3425f830e4998ba8c438e40b990dea6eb5f514da3753ad152c8f6f478f",
     "sacramento-storage-combination-20261204.html": "d9cd9f50990e671bc57008ea078de4aaa07a682aec15b4d2dcfe22fe11f2ac7c",
     "sacramento-storage-operations-followup-20261204.html": "538b01ce73e6aae2010f48e85d83f54d64909422114a91dcad11dbcab3f93096",
-    "salinity-arrivals-20261206.html": "3a5178b8187fa783cd331308fd28d7caabef45d6ec0615c966cfaef9e33ef76f",
+    "salinity-arrivals-20261206.html": "afde9b6dfac13196c0b67b0d57001ec23f6fbb4712c51d40d39f8fc746e901fc",
     "salinity-boundary-state-attribution.html": "e6819526fecacde7d1b588bfad355260891a4cacd12c518d9d5d570f47550d63",
     "salinity-conductance-mixing.html": "18b973b1e6a8c6c70ac296b4a931882291f984ad14c279ff58351578dfed1553",
     "salinity-consistent-warmup.html": "ad485c17e9618fa7bc5bdc7ffcf8a270ec5b7b191d576e890295e5f31866d526",
