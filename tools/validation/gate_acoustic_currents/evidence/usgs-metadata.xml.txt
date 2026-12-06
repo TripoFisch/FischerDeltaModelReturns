@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata>
+  <idinfo>
+    <citation>
+      <citeinfo>
+        <origin>Maureen Downing-Kunz</origin>
+        <origin>David Schoellhamer</origin>
+        <origin>Paul Work</origin>
+        <origin>USGS</origin>
+        <pubdate>2018</pubdate>
+        <title>ADCP Data in Support of Water and Suspended-Sediment Flux Measurements at the Golden Gate, 2016-2017</title>
+        <geoform>vector digital data</geoform>
+        <onlink>https://doi.org/10.5066/F7639P1N</onlink>
+      </citeinfo>
+    </citation>
+    <descript>
+      <abstract>Field observations of water and suspended-sediment fluxes at the Golden Gate were made over one ebb tide and one flood tide on three occasions: 1) 21-22 March 2016, following a large storm event that triggered the first flow into Yolo Bypass flood control structure since 2011; 2) 23 June of 2016, during a period of low freshwater inflow and 3) 27-28 February 2017, following several large storms of the wettest winter in northern California in recorded history. On each occasion, flux of water and suspended sediment were estimated using data from a boat-mounted acoustic Doppler current profiler. This instrument provided high-resolution velocity and acoustic backscatter (ABS) data at a cross-section (“transect”) near the estuary-ocean boundary, approximately 1 km landward (east) of the Golden Gate Bridge. Discrete water samples collected in situ were analyzed for suspended-sediment concentration (SSC) and related to ABS to allow quantification of sediment concentrations and fluxes.</abstract>
+      <purpose>Acoustic measurements of discharge and acoustic backscatter were made at a location east of the Golden Gate Bridge. Acoustic backscatter data were used as a surrogate for suspended sediment concentrations. With flow and suspended sediment concentration an estimate of suspended sediment flux over a range of conditions can be obtained.</purpose>
+    </descript>
+    <timeperd>
+      <timeinfo>
+        <rngdates>
+          <begdate>20160321</begdate>
+          <enddate>20170228</enddate>
+        </rngdates>
+      </timeinfo>
+      <current>ground condition</current>
+    </timeperd>
+    <status>
+      <progress>Complete</progress>
+      <update>None planned</update>
+    </status>
+    <spdom>
+      <bounding>
+        <westbc>-122.51060485839845</westbc>
+        <eastbc>-122.43164062500001</eastbc>
+        <northbc>37.85452536051841</northbc>
+        <southbc>37.78672476186115</southbc>
+      </bounding>
+      <descgeog>World</descgeog>
+    </spdom>
+    <keywords>
+      <theme>
+        <themekt>ISO 19115 Topic Category</themekt>
+        <themekey>environment</themekey>
+      </theme>
+      <theme>
+        <themekt>None</themekt>
+        <themekey>Hydroacoustics</themekey>
+        <themekey>Acoustic Doppler Current Profiler</themekey>
+      </theme>
+      <theme>
+        <themekt>USGS Metadata Identifier</themekt>
+        <themekey>USGS:5a99b84fe4b06990606f6b7f</themekey>
+      </theme>
+      <place>
+        <placekt>None</placekt>
+        <placekey>California</placekey>
+        <placekey>San Francisco</placekey>
+        <placekey>Golden Gate</placekey>
+      </place>
+      <place>
+        <placekt>Common geographic areas</placekt>
+        <placekey>California</placekey>
+      </place>
+    </keywords>
+    <accconst>None.  Please see 'Distribution Info' for details.</accconst>
+    <useconst>None.  Users are advised to read the data set's metadata thoroughly to understand appropriate use and data limitations.</useconst>
+    <ptcontac>
+      <cntinfo>
+        <cntperp>
+          <cntper>Maureen Downing-Kunz</cntper>
+          <cntorg>USGS</cntorg>
+        </cntperp>
+        <cntpos>Research Hydrologist</cntpos>
+        <cntaddr>
+          <addrtype>Mailing and Physical</addrtype>
+          <address>Placer Hall</address>
+          <city>Sacramento</city>
+          <state>CA</state>
+          <postal>95819</postal>
+          <country>USA</country>
+        </cntaddr>
+        <cntvoice>916-278-3051</cntvoice>
+        <cntemail>mdowning-kunz@usgs.gov</cntemail>
+      </cntinfo>
+    </ptcontac>
+    <datacred>Funding for this work was provided by the San Francisco Bay Water Quality Improvement Fund
+through EPA Region 9, the San Francisco Estuary Partnership, and the Regional Monitoring
+Program for Water Quality in San Francisco Bay. This work was partially funded as a result of
+settlement of San Francisco Bay Water Board enforcement actions. The authors wish to
+acknowledge members of the Estuarine Sediment Transport Project and others at the USGS for
+their support in data collection, including Paul Buchanan, Gwen Davies, Brian Downing, Darin
+Einhell, Daniel Livsey, Scott Nagel, and Kurt Weidich, as well as Mark Stacey of UC-Berkeley
+and David Stevens of Utah State University.</datacred>
+  </idinfo>
+  <dataqual>
+    <attracc>
+      <attraccr>No formal attribute accuracy tests were conducted.</attraccr>
+    </attracc>
+    <logic>No formal logical accuracy tests were conducted.</logic>
+    <complete>Data set is considered complete for the information presented, as described in the abstract.  Users are advised to read the rest of the metadata record carefully for additional details.</complete>
+    <posacc>
+      <horizpa>
+        <horizpar>A formal accuracy assessment of the horizontal positional information in the data set has not been conducted.</horizpar>
+      </horizpa>
+      <vertacc>
+        <vertaccr>A formal accuracy assessment of the vertical positional information in the data set has either not been conducted, or is not applicable.</vertaccr>
+      </vertacc>
+    </posacc>
+    <lineage>
+      <procstep>
+        <procdesc>Raw ADCP data was collected using a 600 kHz acoustic Doppler current profiler and Teledyine RD Instruments WinRiver 2.18. Ascii output was enabled to generate machine readable files of acoustic data.</procdesc>
+        <procdate>20180423</procdate>
+      </procstep>
+    </lineage>
+  </dataqual>
+  <eainfo>
+    <overview>
+      <eaover>ASCII data within this release is not stored in a normal tabular format. Header information is present for each ensenble collected by the ADCP along with data at varying depths and for multiple acoustic beams. Please refer to the included README.txt file for specific data format instructions.</eaover>
+      <eadetcit>The entity and attribute information was generated by the individual and/or agency identified as the originator of the data set. Please review the rest of the metadata record for additional details and information.</eadetcit>
+    </overview>
+  </eainfo>
+  <distinfo>
+    <distrib>
+      <cntinfo>
+        <cntperp>
+          <cntper>GS ScienceBase</cntper>
+          <cntorg>U.S. Geological Survey</cntorg>
+        </cntperp>
+        <cntaddr>
+          <addrtype>mailing address</addrtype>
+          <address>Denver Federal Center, Building 810, Mail Stop 302</address>
+          <city>Denver</city>
+          <state>CO</state>
+          <postal>80225</postal>
+          <country>United States</country>
+        </cntaddr>
+        <cntvoice>1-888-275-8747</cntvoice>
+        <cntemail>sciencebase@usgs.gov</cntemail>
+      </cntinfo>
+    </distrib>
+    <distliab>Unless otherwise stated, all data, metadata and related materials are considered to satisfy the quality standards relative to the purpose for which the data were collected. Although these data and associated metadata have been reviewed for accuracy and completeness and approved for release by the U.S. Geological Survey (USGS), no warranty expressed or implied is made regarding the display or utility of the data on any other system or for general or scientific purposes, nor shall the act of distribution constitute any such warranty.</distliab>
+    <stdorder>
+      <digform>
+        <digtinfo>
+          <formname>Digital Data</formname>
+        </digtinfo>
+        <digtopt>
+          <onlinopt>
+            <computer>
+              <networka>
+                <networkr>https://doi.org/10.5066/F7639P1N</networkr>
+              </networka>
+            </computer>
+          </onlinopt>
+        </digtopt>
+      </digform>
+      <fees>None</fees>
+    </stdorder>
+  </distinfo>
+  <metainfo>
+    <metd>20200812</metd>
+    <metc>
+      <cntinfo>
+        <cntperp>
+          <cntper>Stephen Huddleston</cntper>
+          <cntorg>USGS</cntorg>
+        </cntperp>
+        <cntpos>Hydrologic Technician</cntpos>
+        <cntaddr>
+          <addrtype>Mailing and Physical</addrtype>
+          <address>Placer Hall</address>
+          <city>Sacramento</city>
+          <state>CA</state>
+          <postal>95819</postal>
+          <country>USA</country>
+        </cntaddr>
+        <cntvoice>916-278-3165</cntvoice>
+        <cntemail>shuddle@usgs.gov</cntemail>
+      </cntinfo>
+    </metc>
+    <metstdn>FGDC Biological Data Profile of the CDGSM</metstdn>
+    <metstdv>FGDC-STD-001.1-1999</metstdv>
+    <metuc>Record created using USGS Metadata Wizard tool. (https://github.com/usgs/fort-pymdwizard)</metuc>
+  </metainfo>
+</metadata>

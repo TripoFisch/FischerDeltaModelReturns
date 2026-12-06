@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "gate-acoustic-currents-20261206",
+  "source_commit": "a707da24fa7cec14acabc842773dbdf1073cc95e",
+  "declared_before": "Reading CDIP current values or scoring any acoustic observations against the model; USGS archives downloaded but not parsed",
+  "question": "Can independent acoustic observations distinguish source-model error from radar support and observation-operator limitations at and outside the Golden Gate?",
+  "prior_exposure": "Previous 2km/500m radar scores, radar QC metadata, CDIP real-time DDS/DAS and USGS README/paper were inspected. This is retrospective development, not a forecast holdout.",
+  "cdip": {
+    "station": "142p1 / NDBC 46237 San Francisco Bar",
+    "dataset": "https://thredds.cdip.ucsd.edu/thredds/dodsC/cdip/realtime/142p1_rt.nc",
+    "window_start_utc": "2026-11-21T00:00:00Z",
+    "window_end_exclusive_utc": "2026-12-05T00:00:00Z",
+    "baseline_history_start_utc": "2026-11-20T00:00:00Z",
+    "depth": "Use declared acoustic depth 0.75m below surface, not 16/17m seabed depth. Primary depth-matched source/model sampling requires actual vertical support; existing top2m view is a separate diagnostic.",
+    "time": "Preserve acmTimeBounds and UTC sample timestamps. Integrate the model's piecewise-linear hourly velocity over each observed interval, requiring bracketing source hours and full bounds inside the declared window. No time/phase fitting. Preserve partial/missing support counts.",
+    "vectors": "Directions are towards, degrees true: east=speed*sin(direction), north=speed*cos(direction). This reconstructed vector from reported mean speed and mean direction is not guaranteed identical to an instrument vector mean; preserve standard deviations and disclose this limitation. Do not add magnetic declination twice.",
+    "quality": "Primary support uses acmFlagPrimary=1 (good), finite valid-range speed/direction and valid times. Secondary panel uses flags1or2 (not evaluated) labelled explicitly. Retain all flags, rejected counts and missing data. No model-error-based filtering, gap fill or new speed cutoff.",
+    "location": "Retain deployment and GPS coordinates, GPS clocks and excursions. Use deployment location for initial fixed-station comparison and disclose movement. Determine actual serialized Bay/coastal ownership; no nearest-water relocation.",
+    "models": ["raw source", "existing corrected current", "zero current", "exact observed 24h repeat on separately reported common support"],
+    "metrics": ["vector RMSE m/s", "east/north bias m/s", "speed bias m/s", "complex correlation", "count and hours", "five inherited chronological blocks", "all harms"],
+    "candidate": "Only add an unrevised conservative coastal candidate after its independent numerical/physical/runtime admission; retain the same observation support and control vectors.",
+    "acquisition": "One bounded metadata/data request per resource, <=8MB each, <=45s, preserve bytes/hashes/failures. Windows curl with system TLS verification may replace Python urllib after a certificate-chain failure; never disable verification. No huge whole-deployment archive downloads."
+  },
+  "usgs": {
+    "doi": "10.5066/F7639P1N",
+    "campaigns": ["2016-03-21/22", "2016-06-23", "2017-02-27/28"],
+    "intake": "Preserve individual ensemble time fields, units, velocity reference, east/north/vertical/error components, navigation, depths and percent-good. Inspect timezone evidence before UTC conversion; never assume local clock is UTC. Separate measured bins and discharge from software-estimated top/bed/bank contributions and the paper's processed fields.",
+    "geometry": "Cell depth is below the instantaneous surface and includes instrument depth/blanking; bottom depth is not a fixed-datum bed elevation without a water-level and datum conversion. Preserve beam depths and missing-value sentinels.",
+    "coverage": "All three campaigns, including incomplete/rejected transects, before selecting matched historical model runs. Raw release and paper's processed transect counts may differ; report this explicitly. These spring-tide surveys cannot establish spring-neap skill alone.",
+    "matching": "Require date-matched forcing/current archives and explicit historical-geometry assumptions before observational scoring. Never compare 2026 currents with 2016/17 observations as if matched. Intake and source availability are separate from model skill."
+  },
+  "runtime": "Research tools only, no production ingestion/current changes or deployment. Heavy model comparison shares existing 8CPU/22GiB/zero-swap research slice."
+}

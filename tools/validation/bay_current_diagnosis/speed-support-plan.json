@@ -1,0 +1,12 @@
+{
+  "id":"bay-radar-speed-support-20261206r",
+  "status":"Declared after native and 500m score outcomes, before this diagnostic; descriptive and cannot admit a candidate",
+  "question":"How often does unchanged raw2m model speed exceed1m/s, and how does observation availability differ between those times and slower times at the same cells?",
+  "motivation":"Root independently retrieved historical provider processing metadata for both products showing100cm/s radial/total limits. This can create representation and sampling limitations, but model speed is not truth and this diagnostic does not establish which missing vectors were rejected by QC.",
+  "cohorts":["original2km Bay-owned420points","separately declared500m Bay-ownedgrid"],
+  "clock":"Original336 hourly UTC knots, all selected before results. All cells remain listed; summarize allBay, nearGate, inside/outsideGate. A second predeclared eligible-location summary restricts to cells with>=168 original paired observations, to avoid empty-land grid cells dominating availability.",
+  "support":"Recompute exact raw/control triangle-node wet support H>=0.1m from frozen series, source bay_used and serialized geometry. Each original observed mask must be a subset. Compare model>1 versus model<=1 only within fixed wet support. Keep counts of all cells/hours and observed/missing pairs. No quality or amplitude filtering of original score masks.",
+  "bins":"Fixed model magnitude<=1m/s or>1m/s. On original observed pairs also report observation>1m/s counts and observed max; these are descriptive product values, not proof of cap enforcement for every hour.",
+  "interpretation":"No model amplitude scaling, no selected lag, no replacement score, no attribution of all missing observations to speed QC, no inference that model values over1m/s are accurate. Same-cell conditioning is descriptive and does not isolate tidal phase, range or geometry effects.",
+  "resources":{"slice":"fdmr-research-hour.slice","cpu":2,"memory_GiB":6,"swap_GiB":0,"numerical_threads":1}
+}

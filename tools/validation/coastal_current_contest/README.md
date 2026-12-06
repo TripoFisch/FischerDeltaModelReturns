@@ -21,13 +21,23 @@ source, clock and geometry identities. No candidate may improve a score by dropp
 observations. Candidate parameters must not be fitted to this radar cohort. Every
 failed physical or observation gate stays visible, and no result here deploys code.
 
-The later P3 candidate remains unadmitted because its interval construction did
-not meet the declared optimizer-status rule. The conditional radar reader has
-not run. Its coefficient inventory must match the independent physical audit
+In the retained December 5 attempt, the P3 candidate remained unadmitted because
+its interval construction did not meet the declared optimizer-status rule, so
+that attempt's conditional radar reader did not run. The coefficient inventory
+must match the independent physical audit
 exactly, including relocated copies; substituted, extra or missing parts reject.
 The compact physical-audit adapter and additive-budget reader support a separate
 public postmortem of returned fields, without overriding failed statuses or
 claiming better observations or dye transport.
+
+The separately frozen December 6 canonical construction now passes all solver
+and independent physical checks. Its unchanged matched-radar contest nevertheless
+fails both late aggregate screens: restored-cohort RMSE rises 0.370252% in B4
+and 0.119055% in B5. No candidate dye run or production promotion is permitted.
+See [the completed candidate comparison](CANDIDATE_RESULTS.md) and
+[its evidence manifest](candidate-evidence/manifest.json). The isolated native
+implementation oracle and eight exact baseline replays establish implementation
+correctness only; they do not overturn those observational failures.
 
 The compute root is a fresh directory under
 `/srv/fdmr-compute/research/coastal-current-contest-20261205n`. Jobs use at most

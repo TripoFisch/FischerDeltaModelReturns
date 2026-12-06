@@ -1,0 +1,68 @@
+{
+  "pass": true,
+  "results_sha256": "30ff19b34f000817dfce4487927c94ab42584b0f3daf2dc68ef5bc5c34bc2802",
+  "control_results_sha256": "640370899f6b9ad965780f88c0f28f77cfe38e65f8700ce11e034168454929c2",
+  "audit_source_sha256": "2fa1837f75b523f6c9c21773fb774833412511c4dd34f54975a461f30b176669",
+  "comparison_sha256": "9101b4b83e126816a73763b8fb09ebe7906061f9afdd1283133cccc44a188a23",
+  "contract_sha256": "173cd326878d99d8c6bd1660c086255c1d28280227b35c607949fd407c25d86d",
+  "direct_scalar_checks": 25696,
+  "maximum_absolute_metric_difference": 5.551115123125783e-17,
+  "unchanged_control_scalar_checks": 33696,
+  "maximum_control_parity_difference": 1.4210854715202004e-14,
+  "added_vector_inventory_sha256": "7ea6f4e4f76b97d098ad8b5de313e4b0d9220a8a1b8b4dc4f4b3f8cfd07f73f6",
+  "cohorts": {
+    "legacy": {
+      "primary_pairs": 258016,
+      "primary_hours": 328,
+      "failed_screens": [
+        {
+          "block": "B4_held",
+          "region": "all",
+          "existing_rmse": 0.23900356136876186,
+          "candidate_rmse": 0.23988847678032205,
+          "relative_change": 0.003702519772058377,
+          "maximum_increase": 0,
+          "gate": "fail"
+        },
+        {
+          "block": "B5_held",
+          "region": "all",
+          "existing_rmse": 0.19883730092432744,
+          "candidate_rmse": 0.1993683298022386,
+          "relative_change": 0.0026706703191130554,
+          "maximum_increase": 0,
+          "gate": "fail"
+        }
+      ],
+      "near_Gate_primary_pairs": 0
+    },
+    "restored_provider": {
+      "primary_pairs": 264431,
+      "primary_hours": 336,
+      "failed_screens": [
+        {
+          "block": "B4_held",
+          "region": "all",
+          "existing_rmse": 0.2390035575424993,
+          "candidate_rmse": 0.23988847296702925,
+          "relative_change": 0.003702519885598665,
+          "maximum_increase": 0,
+          "gate": "fail"
+        },
+        {
+          "block": "B5_held",
+          "region": "all",
+          "existing_rmse": 0.20993074269232273,
+          "candidate_rmse": 0.2101806749557335,
+          "relative_change": 0.00119054627352555,
+          "maximum_increase": 0,
+          "gate": "fail"
+        }
+      ],
+      "near_Gate_primary_pairs": 0
+    }
+  },
+  "producer_imports": false,
+  "candidate_dye_admitted": false,
+  "scope": "Independent arithmetic for both cohorts, every region/block/support group and all four time panels; exact existing masks, no candidate censoring, vector RMSE, east/north and speed bias, speed MAE, counts and declared screens. All pre-existing control scalars retain parity. Candidate added vectors are hash-bound retained inputs; q/H evaluation, native transport, correlation and direction arithmetic are not independently rederived by this audit."
+}

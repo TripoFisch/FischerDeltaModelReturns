@@ -1,0 +1,96 @@
+import collections
+import hashlib
+import json
+from pathlib import Path
+
+import numpy as np
+
+here = Path(__file__).resolve().parent
+workspace = here.parents[1]
+repo = workspace/'work/FischerDeltaModelReturns'
+study = repo/'tools/validation/coastal_join_cubic/numerical_repair'
+evidence = study/'evidence'
+public = here/'public-reproduce-r1'
+
+def read(path):
+    return json.loads(path.read_text())
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+manifest = read(evidence/'manifest.json')
+for name, item in manifest['archives'].items():
+    assert sha(evidence/name) == item['sha256']
+    assert (evidence/name).stat().st_size == item['bytes'] < 8_000_000
+for name, item in {**manifest['files'], **manifest['reassembled']}.items():
+    assert sha(public/name) == item['sha256']
+
+full = read(here/'full-r1.json')
+old = read(workspace/'outputs/coastal-join-cubic-o/public-reproduce3/records/scaled-full1/results.json')
+objective = read(here/'objective-full-r1.json')
+physical = read(public/'reproduced-full-physical-audit.json')
+original_budget = read(public/'independent/candidate-budget-s1/results.json')
+portable_budget = read(public/'reproduced-additive-budget/results.json')
+comparisons = {}
+for path in sorted((public/'independent/candidate-budget-s1').glob('*.npz')):
+    a, b = np.load(path), np.load(public/'reproduced-additive-budget'/path.name)
+    assert a.files == b.files
+    for key in a.files:
+        assert a[key].shape == b[key].shape
+        record = comparisons.setdefault(key, {'scalars': 0, 'max_abs_difference': 0., 'bit_exact': True})
+        record['scalars'] += int(a[key].size)
+        record['max_abs_difference'] = max(record['max_abs_difference'], float(np.max(np.abs(a[key]-b[key]))))
+        record['bit_exact'] &= bool(np.array_equal(a[key], b[key]))
+reproduction = {
+    'exit_code': 0, 'manifest_sha256': sha(evidence/'manifest.json'),
+    'archives': len(manifest['archives']), 'archive_bytes': sum(v['bytes'] for v in manifest['archives'].values()),
+    'payload_hashes_verified': len(manifest['files']), 'original_files_reassembled_exactly': len(manifest['reassembled']),
+    'command': 'python source/reproduce.py .', 'physical_times': physical['physical_times'],
+    'physical_pass': physical['pass'], 'numeric_forms': physical['forms'],
+    'physical_maximum_reference_difference': physical['maximum_reference_difference'],
+    'physical_report_sha256': sha(public/'reproduced-full-physical-audit.json'),
+    'original_compute_budget_report_sha256': sha(public/'independent/candidate-budget-s1/results.json'),
+    'portable_budget_report_sha256': sha(public/'reproduced-additive-budget/results.json'),
+    'original_compute_budget_summaries': original_budget['summaries'],
+    'portable_budget_summaries': portable_budget['summaries'],
+    'per_cell_volume_comparison': comparisons,
+    'scope': 'Offline Windows reproduction from the final public archives; exact source/input/coefficient bytes, complete physical arithmetic and new candidate additive budget. Floating derived diagnostics are not bit-exact across platforms. Original and portable roundoff summaries are both retained. It does not rerun the optimizer or independently repeat compact extraction from the original large source archive.',
+    'production_promotion': False,
+}
+(evidence/'reproduction.json').write_text(json.dumps(reproduction, indent=2)+'\n')
+
+iterations = [it for t in full['tasks'] for it in t['iterations']]
+certificates = [it['constraint_generation']['original_full_certificate'] for it in iterations]
+cpu_old = sum(t['resources']['cpu_s'] for t in old['tasks'])
+cpu_new = sum(t['resources']['cpu_s'] for t in full['tasks'])
+summary = {
+    'entry_id': 'coastal-cubic-numerics-20261206', 'physical_screen_pass': True, 'production_promotion': False,
+    'plan_sha256': full['plan_sha256'], 'executed_uniform_source_archive_sha256': 'bc7ba93cd76e977a130be2ce8a216888435acaf6066f69fab9e9793e2b888713',
+    'full_result_sha256': sha(here/'full-r1.json'),
+    'independent_admission_sha256': '4b4d8502218b70d76189a7022d38e35e6754ef38caee69103849a2b0bd5074f0',
+    'history': {'original_full_failed_intervals': 17, 'previous_tighter_refinement_unresolved': 13,
+        'new_working_set_only': {'solved': 13, 'unresolved': 4, 'failed_indices': [130, 140, 207, 330]},
+        'analytic_canonical_replay': {'solved': 17, 'unresolved': 0, 'independent_KKT_and_field_binding_pass': True},
+        'manufactured_tests_passed': 19, 'development_physical_times': 16, 'full_physical_times': 1345},
+    'fresh_full_tasks': {kind: dict(collections.Counter(t['status'] for t in full['tasks'] if t['kind']==kind)) for kind in ['hour', 'interval']},
+    'full_KKT_maxima': {key: max(c[key] for c in certificates) for key in ['primal_residual', 'dual_residual', 'gap_abs',
+        'actual_guarded_cone_violation', 'normalized_solver_slack_cone_violation']},
+    'physical_maxima': {key: max(row[mode][key] for row in full['rows'] for mode in ['float64', 'serialized_hi_lo'])
+        for key in ['max_speed_ratio', 'max_gradient_ratio', 'max_tangent_jump_over_control_max_speed']},
+    'boundary_residual_maxima': {key: max(row[mode][key]['max_abs'] for row in full['rows'] for mode in ['float64', 'serialized_hi_lo'])
+        for key in ['join_flux_residual_m3_s', 'join_first_moment_residual_m3_s', 'cell_added_flux_m3_s', 'interior_normal_jump_m3_s']},
+    'round_counts': dict(collections.Counter(len(it['constraint_generation']['rounds']) for it in iterations)),
+    'construction_performance': {'original_tasks': len(old['tasks']), 'new_tasks': len(full['tasks']),
+        'original_task_cpu_s': cpu_old, 'new_task_cpu_s': cpu_new, 'CPU_reduction_factor': cpu_old/cpu_new,
+        'scope': 'Same original support, geometry and source; task CPU excludes initialization and producer physical audit. Numerical convergence and cost, not predictive accuracy.'},
+    'complete_producer': {'elapsed_s': full['elapsed_s'], 'cpu_s': 1020.711996, 'peak_memory_bytes': 1971617792},
+    'objective_precision': {key: objective[key] for key in ['max_unscaled_absolute_gap', 'max_unscaled_relative_gap', 'max_energy_gap_over_total_energy']},
+    'objective_caveat': objective['interpretation'],
+    'new_candidate_additive_budget': original_budget['summaries'],
+    'subsequent_observational_gate': 'The independently frozen matched-radar comparison fails its late aggregate RMSE requirements. Numerical/physical success does not establish predictive improvement or admit candidate dye/deployment. See the separate matched-radar record.',
+    'public_manifest_sha256': sha(evidence/'manifest.json'),
+}
+(evidence/'results.json').write_text(json.dumps(summary, indent=2)+'\n')
+(evidence/'summary-source.py.txt').write_bytes(Path(__file__).read_bytes())
+print(json.dumps({'manifest': reproduction['manifest_sha256'], 'reproduction_sha256': sha(evidence/'reproduction.json'),
+    'physical_pass': physical['pass'], 'volume_comparisons': comparisons}, indent=2))

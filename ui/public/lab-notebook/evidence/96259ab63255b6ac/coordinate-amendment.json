@@ -1,0 +1,10 @@
+{
+  "id": "radar-gate-resolution-20261205p-coordinate-amendment",
+  "trigger": "All first-acquisition chunks fail the existing coordinate contract. NCSS returns 39 longitudes from 237.350006 to 237.547806 for a box extending west of the native grid. A direct DAP axis query shows native longitude starts at -122.59347: wrapping alone would assign points to incorrect locations.",
+  "prior_exposure": "Only coordinates, metadata and parser failures inspected; no 500m velocity values or model scores viewed.",
+  "action": "One corrected acquisition clips the requested near-Gate rectangle to the native product extent before querying. All original failures and raw replies are retained. Check every returned coordinate against the independently retained native DAP axes within 1e-5 degrees; reject mismatches rather than repair their positions. No change to the scientific region or model masks.",
+  "native_axis_url": "https://dods.ndbc.noaa.gov/thredds/dodsC/hfradar_uswc_500m.ascii?lat,lon",
+  "box_south_north_west_east": [37.72, 37.90, -122.59346, -122.40],
+  "bounds_choice": "Western edge is the native minimum rounded inward by less than 1 m, ensuring the subset service does not extrapolate its coordinate origin. This does not shift data or select on currents.",
+  "first_day": "Test the original first day, 2026-11-20, before completing all remaining fixed days. If coordinate identity still fails, stop this provider path and retain the failure."
+}

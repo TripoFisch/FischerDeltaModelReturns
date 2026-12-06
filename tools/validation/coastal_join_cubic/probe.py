@@ -109,6 +109,9 @@ def main(plan_filename="plan.json", inputs_factory=Inputs, controller_factory=Co
         "solver_version": clarabel.__version__, "sources": {p.name: sha(p) for p in HERE.glob("*") if p.is_file()},
         "inherited": {str(p.relative_to(HERE.parent)): sha(p) for name in ("coastal_flux_e3", "coastal_flux_e4", "coastal_join_constraints")
                       for p in (HERE.parent/name).glob("*") if p.is_file()}}
+    if plan.get("constraint_generation"):
+        declaration["numerical_repair_sources"] = {
+            p.name: sha(p) for p in (HERE/"numerical_repair").iterdir() if p.is_file()}
     write(out/"declaration.json", declaration)
     started = time.monotonic()
     result = {"completed": False, "support": support, "plan_sha256": declaration["plan_sha256"],
@@ -157,8 +160,8 @@ def main(plan_filename="plan.json", inputs_factory=Inputs, controller_factory=Co
             packed = [decoded(part) for part in parts]
             for fraction in (.25, .5, .75):
                 record(index, fraction, interpolate_psi(*parts, fraction), interpolate_psi(*packed, fraction), f"interval_{index}_{fraction}")
-        for first in range(0, len(needed), 84):
-            selected = needed[first:first+84]
+        for first in range(0, len(needed), 42):
+            selected = needed[first:first+42]
             np.savez_compressed(out/f"coefficients-{first:03d}.npz", edges=model.edges, triangles=model.tri, representation="P3-Bernstein", vertex_count=model.n, local_order="300,030,003,210,120,021,012,102,201,111", hour_indices=selected,
                 psi=np.array([cache[index] for index in selected]), interval_indices=[k for k in selected if k in bubbles],
                 bubble=np.array([bubbles[k] for k in selected if k in bubbles]))

@@ -120,8 +120,18 @@ class Constrained(RawConstrained):
             settings.iterative_refinement_reltol = 64*np.finfo(float).eps
             settings.iterative_refinement_max_iter = 30
             settings.iterative_refinement_stop_ratio = 1.1
-        solver = clarabel.DefaultSolver(sparse.triu(self.energy, format='csc'), linear_energy, matrix, b, cones, settings)
-        result = solver.solve()
+        if self.plan.get('constraint_generation'):
+            if self.plan.get('canonical_tangents'):
+                from .numerical_repair.canonical import solve_canonical
+                result = solve_canonical(self.energy, linear_energy, matrix, b, cones, settings,
+                    self, states, scale, maximum_rounds=self.plan['constraint_generation']['maximum_rounds'])
+            else:
+                from .numerical_repair.working_set import solve
+                result = solve(self.energy, linear_energy, matrix, b, cones, settings,
+                    maximum_rounds=self.plan['constraint_generation']['maximum_rounds'])
+        else:
+            solver = clarabel.DefaultSolver(sparse.triu(self.energy, format='csc'), linear_energy, matrix, b, cones, settings)
+            result = solver.solve()
         receipt = {'status': str(result.status), 'iterations': result.iterations, 'solve_time_s': result.solve_time,
             'primal_residual': result.r_prim, 'dual_residual': result.r_dual, 'objective': result.obj_val,
             'dual_objective': result.obj_val_dual, 'variables': self.count, 'rows': len(b), 'cones': len(cones),
@@ -129,6 +139,9 @@ class Constrained(RawConstrained):
             'unscaled_objective': result.obj_val*scale**2, 'unscaled_dual_objective': result.obj_val_dual*scale**2}
         returned = scale*np.asarray(result.x)
         success = str(result.status) == 'Solved'
+        if self.plan.get('constraint_generation'):
+            receipt['constraint_generation'] = result.working_set
+            success = success and result.working_set['accepted']
         after = []
         if success:
             for operators, limits, lift, factor in data:
