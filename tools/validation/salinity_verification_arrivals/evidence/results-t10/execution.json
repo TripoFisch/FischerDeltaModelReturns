@@ -1,0 +1,87 @@
+{
+  "started_at": "2026-12-06T10:06:05.888695+00:00",
+  "freeze_sha256": "ae01fcc2abbcb9902672b43703cfbc54e23f1d9cf258e8b835884dc92fbc9e21",
+  "run_source_sha256": "487750d71ae0774983e963246c7e8524dd93742dd3dbe3f783648c0d05f1e9d1",
+  "captures": {
+    "20261206T10": {
+      "passed": true,
+      "scalar_checks": 32247,
+      "accepted_raw_observations": 197,
+      "versions": {
+        "original_store_capture": {
+          "pairs": 23,
+          "harms": 90,
+          "panels": 198
+        },
+        "supplemental_preorigin_primary_s6": {
+          "pairs": 197,
+          "harms": 321,
+          "panels": 198
+        }
+      },
+      "elapsed_seconds": 0.03443541200249456,
+      "audit_sha256": "ef3ceea1ee0871f97b2a1e6f3393e1273914b550b7f2844638e27fd1c17a0fcb"
+    }
+  },
+  "comparisons": {
+    "plan-t05-t10": {
+      "passed": true,
+      "scalar_checks": 5277,
+      "panels": 220,
+      "harm_checks": 915,
+      "capture_member_hashes": 18,
+      "max_absolute_difference": 2.9103830456733704e-11,
+      "versions": {
+        "original_store_capture": {
+          "old": 6,
+          "new": 23,
+          "kept": 6,
+          "lost": 0,
+          "added": 17,
+          "revised_accepted": 0
+        },
+        "supplemental_preorigin_primary_s6": {
+          "old": 39,
+          "new": 197,
+          "kept": 39,
+          "lost": 0,
+          "added": 158,
+          "revised_accepted": 0
+        }
+      },
+      "normalization_ast_unchanged": true,
+      "source_sha256": "56c664a8d95beba1d1e1e219b80fad154f00e38d964c3fa8d6abd2086530bec8"
+    },
+    "plan-t09-t10": {
+      "passed": true,
+      "scalar_checks": 5217,
+      "panels": 220,
+      "harm_checks": 1005,
+      "capture_member_hashes": 18,
+      "max_absolute_difference": 2.9103830456733704e-11,
+      "versions": {
+        "original_store_capture": {
+          "old": 20,
+          "new": 23,
+          "kept": 20,
+          "lost": 0,
+          "added": 3,
+          "revised_accepted": 0
+        },
+        "supplemental_preorigin_primary_s6": {
+          "old": 172,
+          "new": 197,
+          "kept": 172,
+          "lost": 0,
+          "added": 25,
+          "revised_accepted": 0
+        }
+      },
+      "normalization_ast_unchanged": true,
+      "source_sha256": "56c664a8d95beba1d1e1e219b80fad154f00e38d964c3fa8d6abd2086530bec8"
+    }
+  },
+  "passed": true,
+  "finished_at": "2026-12-06T10:06:06.059231+00:00",
+  "checked_package_members": 167
+}
