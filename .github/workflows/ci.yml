@@ -90,6 +90,8 @@ jobs:
         working-directory: .
       - run: python tools/validation/regional_domain_repair/reproduce.py
         working-directory: .
+      - run: python tools/validation/regional_release_verification/reproduce.py
+        working-directory: .
       - run: python tools/validation/gate_coastal_intake/inventory.py --check
         working-directory: .
       - run: python tools/validation/sacramento_budget_followup/audit.py tools/validation/sacramento_budget_followup/evidence

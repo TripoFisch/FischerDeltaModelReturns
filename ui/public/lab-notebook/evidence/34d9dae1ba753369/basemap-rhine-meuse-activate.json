@@ -1,0 +1,156 @@
+{
+  "activated": true,
+  "activated_at": "2026-12-06T08:03:30.365294+00:00",
+  "active_config_sha256": "783bf0c6dc2a9dc348d9acd847cbbbf9bbabd8900ebf4458bc1d550c01f831ca",
+  "archive_bytes": 1366748363,
+  "archive_header": {
+    "bounds": [
+      3.15,
+      50.65,
+      6.35,
+      52.75
+    ],
+    "center": [
+      4.75,
+      51.7,
+      0
+    ],
+    "maxzoom": 15,
+    "minzoom": 0,
+    "tile_compression": "gzip",
+    "tile_type": "mvt"
+  },
+  "archive_sha256": "e962742b59114c9c2bcfea03400b54af9bb57418380dafe26b3fe3685cbbf633",
+  "build_config_sha256": "31d4dbf3af36e5a5510105835b308cc66b1755f635a0ad9ef4688d3bac44c817",
+  "build_manifest_sha256": "c4091c8012b3ab56894a49909b26e6c2e16835da11769d1371ee65d89d0b2521",
+  "configuration_bytes_changed": true,
+  "coverage": {
+    "basemap_bbox": [
+      3.15,
+      50.65,
+      6.35,
+      52.75
+    ],
+    "clearance_km": {
+      "east": 8.888640258265353,
+      "north": 18.53132729140002,
+      "south": 12.489653801990764,
+      "west": 10.339147762044625
+    },
+    "distance_method": "spherical degree distances; longitude uses most poleward model latitude",
+    "geometry": [
+      {
+        "bbox": [
+          6.049727,
+          51.848931,
+          6.103068,
+          51.869879
+        ],
+        "file": "bovenrijn.json",
+        "points": 25,
+        "sha256": "7eaec9a9adb83c460826a40ec031c55836868ceb732ae2416f6450cddbbcdf55"
+      },
+      {
+        "bbox": [
+          5.835395,
+          51.952351,
+          6.218439,
+          52.583344
+        ],
+        "file": "ijssel.json",
+        "points": 1417,
+        "sha256": "f3b7cc0c58dcddf25a94e859fc18e3ee478a0b68cf02e84f86b1565b6e2e89b8"
+      },
+      {
+        "bbox": [
+          5.057395,
+          50.762322,
+          6.179139,
+          51.83066
+        ],
+        "file": "maas.json",
+        "points": 1912,
+        "sha256": "4fe4f4973faf8e69a671399106ce53786913e0fd754e7d9bd32232f88e189984"
+      },
+      {
+        "bbox": [
+          5.086465,
+          51.94135,
+          5.95347,
+          52.002978
+        ],
+        "file": "nederrijn.json",
+        "points": 404,
+        "sha256": "3f603377aeaf248f2cd8421b182b5ca1bc9cc9801ee0baadbb134e85cbad6608"
+      },
+      {
+        "bbox": [
+          5.952847,
+          51.874517,
+          6.038247,
+          51.950179
+        ],
+        "file": "pannerdensch.json",
+        "points": 92,
+        "sha256": "cc5f9c2b3d631d59df5702461766ff74a5882f10ac0a04e8da8c8ff61e69e9b1"
+      },
+      {
+        "bbox": [
+          3.30303,
+          51.25676,
+          4.57576,
+          52.44595
+        ],
+        "file": "sea.json",
+        "points": 2770,
+        "sha256": "3835b674df084180575ac43171ae1add583dae87888d5932dff15f758001a59e"
+      },
+      {
+        "bbox": [
+          3.613,
+          51.367873,
+          5.091,
+          52.009015
+        ],
+        "file": "tidal.json",
+        "points": 1358,
+        "sha256": "6e724d714c1a3b11f8b5921c683ad6bfb715364279d61140e050d2de73801dcf"
+      },
+      {
+        "bbox": [
+          5.001848,
+          51.804023,
+          6.035356,
+          51.901792
+        ],
+        "file": "waal.json",
+        "points": 897,
+        "sha256": "c1ea3d39d6df492ef8785b216d5b302a635615bd1fb059bf4e187c55be173885"
+      }
+    ],
+    "minimum_margin_km": 5.0,
+    "model_bbox": [
+      3.30303,
+      50.762322,
+      6.218439,
+      52.583344
+    ],
+    "status": "pass"
+  },
+  "main_verification": {
+    "checked_bytes": 2660245908,
+    "checked_files": 4578,
+    "policy": "exact-main-ancestry-and-source-bytes",
+    "repository": "TripoFisch/FischerDeltaModelReturns",
+    "source_commit": "48d8caff4752a5bdccb03a6e1ed72ba873e3e92b",
+    "verified_at": "2026-12-06T08:03:25.079705+00:00",
+    "verified_main": "48d8caff4752a5bdccb03a6e1ed72ba873e3e92b"
+  },
+  "prepared_at": "20261206T080330.364916Z",
+  "previous_archive": "/srv/fdmr-data/basemap/previous/rhine-meuse-20261206T080330.364916Z.pmtiles",
+  "published_geometry": "/srv/fdmr-data/publish/rhine-meuse/20261206T0715Z/geometry",
+  "recipe_policy": "exact region, bounds, maxzoom and generator source; unrelated configuration may change",
+  "region": "rhine-meuse",
+  "schema": 1,
+  "status": "activated"
+}
