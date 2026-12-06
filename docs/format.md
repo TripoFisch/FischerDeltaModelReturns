@@ -32,6 +32,7 @@ For one region and one model cycle:
   places.json                 the kind of place each network's channels and pools are (fdmr_runner.publish places_json)
   spills.json                 the region's places to start a spill at sea and its named beaches (spills.toml)
   unmodelled_water.json       water no reach carries, for grey dots (fdmr_runner.water_audit)
+  display_water.json          optional cartographic water support for ambient symbols; not model geometry
   skill.json                  the prediction ledger's scores (fdmr_runner.ledger)
   shadow.json                 our own solver beside DSM2's HYDRO (fdmr_runner.shadow)
   versions/<id>/              another model version of the same cycle, itself laid out as a whole cycle (Model versions, below)
@@ -42,6 +43,44 @@ Each is described below. Every file but index.json, the geometry and the field f
 A what-if is a full set of forecast days under `whatif/<name>/`, sharing the main cycle's past days.
 
 ## index.json
+
+An optional `display_water` path names a schema-1 JSON asset with
+`scope: "display-only"`, target `reaches`, `coverage_bbox: [west,south,east,north]`,
+a GeoJSON `FeatureCollection` of Polygon/MultiPolygon water (including holes),
+and a `provenance` object. Non-target reaches retain their existing display.
+Target positions outside coverage or outside supported water are unsupported;
+the viewer omits only ambient symbols and reports the count. A failed required
+asset load also suppresses ambient symbols visibly. Network symbols retain
+their along-channel fraction and use the wet interval containing the original
+centreline, capped by the existing width; an unsupported centreline is never
+moved to nearby water. Mesh parcel state and actual tracer positions are not
+relocated or hidden. Hydraulic widths, volumes, currents and mass are unchanged.
+Optional `unmodelled_connections` contain `{reach,lon,lat,name,detail}` labels;
+they describe a boundary input without creating an upstream channel.
+
+Region assets are reviewed snapshots in `regions/<region>/display_water.json`.
+Refresh them from the region's documented basemap source, retain tile/archive
+hashes, preserve holes, and repeat representative land/water and full target
+coverage checks. They are not authoritative model wet masks. A malformed
+configured asset aborts cycle publication; the prior complete cycle remains.
+
+The Rhine sea uses the provider's separate static binary sea mask at depth
+0 m, intersected with finite positive bathymetry and explicit ownership
+exclusions. Positive bathymetry alone does not establish sea support. Its grid
+cache records settings and exact source/grid hashes; legacy caches are rebuilt.
+Every cycle rebuilds mesh indices and field arrays together. Horizontal and
+vertical coordinate mismatches, or nonfinite fields on retained mesh nodes,
+refuse publication. This approximately 1.5–2 km provider domain does not resolve
+narrow waterways or establish that every enclosed water body is modeled.
+
+Network-to-mesh handoffs also report `support` (`supported`, `partial` or
+`unsupported`), `unsupported` records `{channel, element?, reason}`, and
+`support_provenance`. A region may name `expected_channels` in its handoff
+declaration so losing one mouth is detected even when another still connects.
+Missing interfaces add an index problem and degraded status; metadata never
+creates a cut or moves an endpoint. At an unconnected external outlet, the
+network accounts outward parcels in `to_sea`, meaning out of that network,
+not arrival in an unconnected receiving mesh.
 
 ```json
 {

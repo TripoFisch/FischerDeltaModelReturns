@@ -204,7 +204,7 @@ def lang_rows(path: Path, const: re.Pattern, comment: tuple[str, ...]) -> list[d
     rows = []
     lines = path.read_text(encoding="utf-8").splitlines()
     for i, raw in enumerate(lines, 1):
-        if raw.strip().startswith("#[cfg(test)]"):  # a Rust file's tests: not the model's settings
+        if raw.strip().startswith(("#[cfg(test)]", "#![cfg(test)]")):  # test settings are not model settings
             break
         m = const.match(raw)
         if not m or not NUMERIC.match(m.group(2).strip()) or not re.search(r"\d", m.group(2)):

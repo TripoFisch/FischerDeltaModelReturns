@@ -1,0 +1,178 @@
+{
+  "created_utc": "2026-12-06T07:24:29.317Z",
+  "node": "v24.19.0",
+  "cpu": "AMD Ryzen 7 9800X3D 8-Core Processor           ",
+  "inputs": {
+    "ui/src/ui/displayWater.ts": "429b2a40d110750c1c9f83cfd5a315766c04cb36ea28cf4df1a5fffb038a077b",
+    "ui/src/ui/displayWater.test.ts": "a202fc9431c63e50d0daec5282eb25968bc0ed155c098f97c396552ad0078cf4",
+    "ui/src/ui/map.ts": "17e41bf15cda110464359a6e05d3681d1c4696fc3b6ac058fb02d0f791b84009",
+    "ui/src/ui/App.svelte": "6cc7352e93bbaa8a2c8c83d256ca6916e71e349c45d9e1781ea4e1ac136facb9",
+    "ui/src/ui/reach.ts": "b40fc5a3a6cb59ccbab6f7fc5b0a13f4c214a1cffb7b10fbe74e71eafc13a929",
+    "regions/rhine-meuse/display_water.json": "093ac8cfb262867dc9ca733dd7f77bfd4745cdab200cb759b534cfd3ea427bec",
+    "rhine-meuse-geometry-tidal.json": "25ee5c3c26d1b259d59b6bf42b7c7826c11ced24bf6a41f71bebc8fa9b773cde",
+    "rhine-meuse-geometry-sea.json": "3835b674df084180575ac43171ae1add583dae87888d5932dff15f758001a59e",
+    "regions/columbia/display_water.json": "8c3de27092b2792a79ccd1c9365c8f0cdb9df6ae58fc8d9092811f8bf91cb3fb",
+    "columbia-geometry-tidal.json": "e4b61a31240ddb0d87c453f41e4bc8be9ad5d14969c984f99eb04cad874ffbbc",
+    "verify-placement.mjs": "7ae4c58192369578a70113875f38bbb5091c085c2568e3555c8fbb06a2bdca70"
+  },
+  "scope": "Deterministic geometry probes. Published pre-repair geometry and final display masks. No current/forecast particle population, hydraulic correction, browser screenshot or FPS claim.",
+  "regions": {
+    "rhine-meuse": {
+      "asset_bytes": 4302224,
+      "geometry_channels": 29,
+      "network_probes": 14500,
+      "original_network_off_mask": 2069,
+      "retained_network": 14350,
+      "omitted_unsupported_centrelines": 150,
+      "retained_off_mask": 0,
+      "mesh_plot_probes": 11122,
+      "mesh_plot_omitted": 7447,
+      "diagnostic_points": [
+        {
+          "label": "Zierikzee",
+          "lon": 3.92,
+          "lat": 51.651,
+          "basemap_water": false,
+          "display_supported": false
+        },
+        {
+          "label": "Kerkwerve",
+          "lon": 3.9,
+          "lat": 51.685,
+          "basemap_water": false,
+          "display_supported": false
+        },
+        {
+          "label": "Steenbergen",
+          "lon": 4.319,
+          "lat": 51.584,
+          "basemap_water": false,
+          "display_supported": false
+        },
+        {
+          "label": "Roosendaal",
+          "lon": 4.458,
+          "lat": 51.532,
+          "basemap_water": false,
+          "display_supported": false
+        },
+        {
+          "label": "Oosterschelde",
+          "lon": 3.85,
+          "lat": 51.6,
+          "basemap_water": false,
+          "display_supported": false
+        },
+        {
+          "label": "Grevelingen",
+          "lon": 3.935,
+          "lat": 51.735,
+          "basemap_water": true,
+          "display_supported": true
+        },
+        {
+          "label": "North Sea",
+          "lon": 3.5,
+          "lat": 51.85,
+          "basemap_water": true,
+          "display_supported": true
+        }
+      ],
+      "timings": {
+        "contains_3000_ms": [
+          6.167899999999975,
+          4.5043999999999755,
+          3.3968999999999596,
+          4.551799999999957,
+          3.540999999999997,
+          3.9027000000000385,
+          3.9510999999999967
+        ],
+        "channel_3000_ms": [
+          22.6336,
+          18.808299999999974,
+          19.837699999999984,
+          19.392800000000022,
+          18.47679999999997,
+          24.336499999999944,
+          21.65980000000002
+        ]
+      }
+    },
+    "columbia": {
+      "asset_bytes": 474665,
+      "geometry_channels": 10,
+      "network_probes": 5000,
+      "original_network_off_mask": 1353,
+      "retained_network": 4998,
+      "omitted_unsupported_centrelines": 2,
+      "retained_off_mask": 0,
+      "mesh_plot_probes": 0,
+      "mesh_plot_omitted": 0,
+      "diagnostic_points": [
+        {
+          "label": "Longview town",
+          "lon": -122.938,
+          "lat": 46.138,
+          "basemap_water": false,
+          "display_supported": false
+        },
+        {
+          "label": "Cathlamet town",
+          "lon": -123.383,
+          "lat": 46.204,
+          "basemap_water": false,
+          "display_supported": false
+        },
+        {
+          "label": "Skamokawa",
+          "lon": -123.45,
+          "lat": 46.27,
+          "basemap_water": false,
+          "display_supported": false
+        },
+        {
+          "label": "Astoria channel",
+          "lon": -123.83,
+          "lat": 46.23,
+          "basemap_water": true,
+          "display_supported": true
+        },
+        {
+          "label": "Longview channel",
+          "lon": -122.96,
+          "lat": 46.1,
+          "basemap_water": true,
+          "display_supported": true
+        },
+        {
+          "label": "Cowlitz near Kelso",
+          "lon": -122.902,
+          "lat": 46.15,
+          "basemap_water": false,
+          "display_supported": false
+        }
+      ],
+      "timings": {
+        "contains_3000_ms": [
+          1.9931000000000267,
+          2.7748000000000275,
+          2.817800000000034,
+          1.4110999999999194,
+          1.5978000000000065,
+          1.551499999999919,
+          1.6123000000000047
+        ],
+        "channel_3000_ms": [
+          20.049999999999955,
+          11.230500000000006,
+          11.973700000000008,
+          14.22580000000005,
+          14.963700000000017,
+          12.352700000000027,
+          11.341000000000008
+        ]
+      }
+    }
+  }
+}

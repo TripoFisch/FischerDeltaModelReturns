@@ -27,8 +27,9 @@ timezone = "Europe/Amsterdam"
 
 # The map: a Protomaps extract (fdmr_runner.basemap), from the North Sea off
 # the delta to Lobith, and from Eijsden to the IJssel's mouth at Kampen.
+# The western margin also covers the coastal mesh, whose edge is near 3.303 E.
 [basemap]
-bbox = [3.3, 50.65, 6.35, 52.75]   # west, south, east, north
+bbox = [3.15, 50.65, 6.35, 52.75]   # west, south, east, north
 maxzoom = 15
 
 # Each: site (Rijkswaterstaat's code), what it is, and the quantities read
@@ -692,6 +693,9 @@ node = 6
 from = "tidal"
 to = "sea"
 at = "where the tidal network's channels enter the sea reach's water (fdmr_runner.handoff): the Nieuwe Waterweg off Hoek van Holland, and the Western Scheldt off Vlissingen once it is in the network (#195)"
+# Existing mouths are checked individually. The corrected provider wet domain
+# exposes gaps here; report unsupported interfaces, never invent extensions.
+expected_channels = ["nieuwe-waterweg-mouth", "hartelkanaal", "ws-vlissingen-terneuzen"]
 
 [[handoffs]]
 from = "maas"

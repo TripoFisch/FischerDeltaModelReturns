@@ -885,7 +885,7 @@ impl Block {
             let mut wet = vec![false; n];
             // A layer's area on the face for its stresses: the two sides'
             // mean, or the side that holds it (the toe's face). The flux
-            // below takes the upwind side's.
+            // below uses that same wet/wet mean and the wet side at a front.
             let a_face: Vec<f64> = (0..n)
                 .map(|k| {
                     let (al, ar) = (l.area[k], r.area[k]);
@@ -1012,6 +1012,25 @@ impl Block {
                 q[fi][0] = inward * qin;
             }
         }
+        self.transport(h, bounds, boundary_tracer, &cols, &pcols, q, rep);
+        h
+    }
+
+    // Shared accepted-water and scalar update. The research controls call
+    // this same kernel with a declared carrier, bypassing momentum only.
+    #[allow(clippy::too_many_arguments, clippy::too_many_lines)]
+    fn transport(
+        &mut self,
+        h: f64,
+        bounds: &[Boundary],
+        boundary_tracer: &[Vec<f64>],
+        cols: &[Column],
+        pcols: &[Option<Column>],
+        mut q: Vec<Vec<f64>>,
+        rep: &mut Report,
+    ) {
+        let n = self.params.layers;
+        let p = self.params.clone();
         for c in 0..self.cells.len() {
             for k in 0..n {
                 let held = self.area[c][k] * self.cells[c].length;
@@ -1232,7 +1251,6 @@ impl Block {
                 }
             }
         }
-        h
     }
 
     /// Each cell's level (m) and its interfaces, top first, then the bed.
@@ -1398,3 +1416,6 @@ fn tridiagonal(lower: &[f64], diag: &[f64], upper: &[f64], rhs: &[f64], wet: &[b
 
 #[cfg(test)]
 mod tests;
+
+#[cfg(test)]
+mod transport_controls;

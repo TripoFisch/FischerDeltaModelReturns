@@ -104,6 +104,9 @@ export interface Handoff {
   owned?: number[];
   cuts?: Cut[];
   junctions?: MeshJunction[];
+  /** Declared interface coverage; missing crossings are not invented by the viewer. */
+  support?: "supported" | "partial" | "unsupported";
+  unsupported?: { channel: string; element?: number | null; name?: string; reason: string }[];
   /** A network's exports that carry on into the canals: each enters this junction (id) of the `to` network. */
   outlets?: { export: string; node: number }[];
 }
@@ -134,6 +137,8 @@ export interface Index {
   seabed?: boolean;
   /** Water no reach carries (unmodelled_water.json, #117): points to show as grey dots. */
   unmodelled_water?: string;
+  /** Cartographic water support for particle placement only; never hydraulic geometry. */
+  display_water?: string;
   /** Places to start a spill at sea (spills.json, #114). */
   spills?: string;
   /** A what-if's file set (#130): what was changed, and how each edit went. */

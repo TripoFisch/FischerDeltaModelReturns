@@ -1,0 +1,39 @@
+{
+  "scope": "Read-only source assessment followed by the authorized shared-kernel refactor and manufactured exporter; no production numerical change and no experiment run by this agent",
+  "baseline_commit": "a73aa097d48638a247a95ce3c27a9c4bb7ff8df9",
+  "source_locations_at_baseline": {
+    "boundary_sampling": "crates/fdmr-math/src/layered.rs:773; from/to boundaries and dye sampled at t/dt at the start of each native substep",
+    "native_time_step": "crates/fdmr-math/src/layered.rs:819; min of remaining exchange interval and courant*face.dx/(sqrt(g*depth)+max(abs(old_u)))",
+    "momentum": "crates/fdmr-math/src/layered.rs:848; old columns, old velocity advection, hydrostatic pressure, implicit drag, then new face velocity",
+    "water_flux": "crates/fdmr-math/src/layered.rs:974; new velocity times old face area, then joint outward donor-water limit",
+    "scalar_update": "crates/fdmr-math/src/layered.rs:1045; donor concentration on accepted water, shared symmetric dispersion budget, retained inventory plus inflows",
+    "vertical_exchange": "crates/fdmr-math/src/layered.rs:1179; post-horizontal inventories and same salt/dye coefficients",
+    "binding": "crates/fdmr-py/src/lib.rs:1951; no setter for interior velocity or layerwise prescribed flux; Flow boundary forces only layer zero"
+  },
+  "established_from_source": [
+    "A normal Level-boundary native run solves momentum; it is not a prescribed-velocity advection test.",
+    "The anomalous matrix has dispersion, entrainment, vertical exchange and instability exchange all zero. Numerical donor-cell spreading and hydraulic differences remain distinct possibilities.",
+    "A zero-port periodic graph is valid in the existing native constructor.",
+    "Salt/dye use the same accepted water and exchange coefficients; dye does not enter the momentum calculation.",
+    "The native Courant parameter controls fast gravity waves. The manufactured control's advective Courant |u|*dt/dx is a different quantity. With half-length end faces, H=40m and |u| near0.12m/s, native Courant0.7 permits an advective Courant near0.0021.",
+    "Params.dispersion is a length; on uniform support with inactive caps its exchange corresponds to K=dispersion*abs(u). It is zero in the first controls."
+  ],
+  "implemented_first_stage": {
+    "plan_sha256": "3b074e25b7e111ff907de10cdf25dce0ab5be590be6d20dd4e159e93854b6157",
+    "change": "Extract the existing water donor limit and scalar/vertical update into one private transport function; native substep and test-only prescribed carrier call the same function. No duplicated advection implementation.",
+    "matrix": "24 periodic cases: dx500/250/125m x advectiveCourant0.002/0.2 x constant/reversing with same/opposed layer directions; two independent smooth/hat tracer realizations per case",
+    "truth": "Exact periodic cell averages shifted by integral u dt; reversing carrier uses exact signed substep displacement and splits at sign changes. Independent scorer also reconstructs the exact discrete Fourier multiplier from actual accepted q and dt.",
+    "observables": "Nine common snapshots per case with raw volume/salt/dye; all imposed carrier substeps, accepted q, uniformity/cap/volume certificates and zero dispersion exchange",
+    "invariants": "Positive inventories, constant concentration, per-layer totals, actual accepted carrier equality and zero donor clipping; separate force-free native-versus-kernel bitwise identity",
+    "limits": "No port exchange, hydraulic prediction, arbitrary layer geometry, physical mixing validation or equivalence to the original top-10m release. Periodicity precludes naive unwrapped centroid/variance claims after wrapping."
+  },
+  "next_hydraulic_stage_not_implemented_or_run": {
+    "localization": "Retained independent analysis first exceeds0.001/0.01m/s at5130/7110s, with a temporal and spatial alternating error; largest0.316m/s is the shortened final24s interval, not the maximum regular30s endpoint. Source counts alone do not resolve the anomaly.",
+    "bounded_replay": "Freeze exact accepted native start/end boundary guesses from the coupled driver. Reproduce the 4-9ks window and final shortened interval for dx125/C0.7/dt30, dx125/C0.7/dt15 and dx125/C0.35/dt30. Keep their complete preceding state trajectories.",
+    "needed_observer": "A test-only observer on the actual advance/substep path should retain each native h, boundary sample fraction, pressure/advective/drag contributions and pre/post velocity plus area and accepted q. Last-substep flow and substep counts in the public API are insufficient. Avoid a separate rewritten momentum integrator.",
+    "passive_check": "Replay identical frozen hydraulic boundaries with zero, constant and pulse dye. Compare native area/salt/velocity bitwise; do not confuse differing finite-column Picard stopping iterations with a direct dye force.",
+    "wave_controls": "Separate periodic force-free barotropic and two-layer baroclinic modes on flat geometry. Use small-amplitude traveling-wave linear solutions, label them linearized rather than exact nonlinear solutions, and repeat amplitude to distinguish nonlinear truncation. Compare phase/amplitude and alternating-mode growth under dx/dt/Courant refinement.",
+    "wave_formula": "For layer depths H1,H2 and density ratio r=rho1/rho2, c^2=g/2*(H1+H2 +/- sqrt((H1-H2)^2+4*r*H1*H2)); thickness eigenvector deltaH2/deltaH1=c^2/(g*H1)-1 and u_k=c*deltaH_k/H_k for a traveling linear mode.",
+    "decision": "Do not alter coupling step, CFL, transport reconstruction or dispersion based solely on the original plume. Require a demonstrated discrete defect or controlled improvement with preserved invariants, plus all old case harms and failures retained."
+  }
+}

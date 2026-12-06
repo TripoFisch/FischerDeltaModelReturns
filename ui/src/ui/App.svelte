@@ -9,7 +9,9 @@
   import text from "../../../text/en.json";
   import type { Catchment, TimeScaleMaps, FloodFile, FloodGauge, FloodLand, Handoff, Index, LineGeometry, MeshGeometry, NetworkGeometry, UnmodelledWater, WhatIfAbout } from "../compute-interface/format";
   import { Reach, linePart } from "./reach";
-  import { addMesh, addPoolWater, addUnmodelledWater, showCatchment, showTimeScales, type TimeScaleField, BASE, createMap, drawFrame, keepPopupsClear, setFlavor, widenView, type Flavor } from "./map";
+  import { addMesh, addPoolWater, addUnmodelledWater, addUnmodelledConnections, showCatchment, showTimeScales, type TimeScaleField, BASE, createMap, drawFrame, keepPopupsClear, setFlavor, widenView, type Flavor } from "./map";
+  import { DisplayWater } from "./displayWater";
+  import { interfaceGaps, type InterfaceGap } from "./interfaceSupport";
   import { addSeabed, depthAt, MODEL_BED_COLOUR, restyleSeabed, seabedLegend, showSeabed, type DepthHere, type SeabedInfo, type SeabedPart } from "./seabed";
   import { addCharts, chartParts, restyleCharts, showCharts, type ChartCell, type ChartPart, type Charts } from "./charts";
   import { MeshPlace } from "./mesh";
@@ -49,6 +51,10 @@
   /** The release and build that made this cycle (index.json, #171). */
   let releaseName = $state<string | null>(null);
   let modelVersion = $state<Index["model_version"] | null>(null);
+  let displayWater: DisplayWater | undefined;
+  let waterSupportState = $state<"loading" | "ready" | "unavailable" | null>(null);
+  let supportMismatch = $state(false);
+  let missingInterfaces = $state<InterfaceGap[]>([]);
   const FLOW_PARTICLES = 3000;
   const NOW_SPEEDUP = 900; // in "Now", 1 s on screen shows 15 min of the water's motion
 
@@ -531,7 +537,10 @@
 
   const drawn = new Set<string>();
   const painter = new FramePainter<Frame>((f) => {
-    if (map && reach) drawFrame(map, reach, f, nets, meshes, lineReaches);
+    if (map && reach) {
+      const s = drawFrame(map, reach, f, nets, meshes, lineReaches, displayWater, waterSupportState === "unavailable");
+      supportMismatch = s.omitted > 0 || s.unmatchedParcels > 0;
+    }
   });
   onDestroy(() => painter.close());
   function onFrame(f: Frame) {
@@ -705,6 +714,23 @@
         // Channels a mesh reach tracks (index.json handoffs) are left to it.
         const ix = fetch(`${cycle}/index.json`).then((x) => x.json() as Promise<Index>);
         const joins = ix.then((x) => x.handoffs ?? []);
+        // A declared shoreline must load before affected ambient symbols are
+        // drawn. Failure is visible; it cannot silently restore land particles.
+        const waterSupport = ix.then(async (x) => {
+          if (!x.display_water) return;
+          waterSupportState = "loading";
+          try {
+            const response = await fetch(`${cycle}/${x.display_water}`);
+            if (!response.ok) throw new Error(`Display water HTTP ${response.status}`);
+            displayWater = new DisplayWater(await response.json());
+            addUnmodelledConnections(map, displayWater);
+            waterSupportState = "ready";
+          } catch (e) {
+            waterSupportState = "unavailable";
+            console.warn("display water unavailable:", e);
+          }
+          painter.refresh();
+        });
         // What is drawn over the water: X2 and the stations (overlays.json).
         ix.then((x) => (x.overlays ? fetch(`${cycle}/${x.overlays}`).then((o) => o.json()) : null))
           .then((o: Overlays | null) => {
@@ -762,7 +788,7 @@
             });
         }
         for (const id of r.networks) {
-          Promise.all([fetch(`${cycle}/geometry/${id}.json`).then((x) => x.json()), joins]).then(([g, hs]: [NetworkGeometry, Handoff[]]) => {
+          Promise.all([fetch(`${cycle}/geometry/${id}.json`).then((x) => x.json()), joins, waterSupport]).then(([g, hs]: [NetworkGeometry, Handoff[], void]) => {
             const mine = hs.filter((h) => h.from === id && r.meshes.length);
             // Not drawn: channels a mesh tracks, and channels whose water the river handing over draws (#189).
             const drawnBy = hs.filter((h) => h.to === id).flatMap((h) => h.hidden ?? []);
@@ -780,9 +806,8 @@
         }
         meshesWanted = r.meshes.length;
         for (const id of r.meshes) {
-          fetch(`${cycle}/geometry/${id}.json`)
-            .then((x) => x.json())
-            .then((g: MeshGeometry) => {
+          Promise.all([fetch(`${cycle}/geometry/${id}.json`).then((x) => x.json()), waterSupport])
+            .then(([g]: [MeshGeometry, void]) => {
               addMesh(map, id, g);
               meshes.push(new MeshPlace(id, g));
               painter.refresh();
@@ -833,6 +858,7 @@
       whatif = index.whatif ?? null;
       releaseName = index.release ?? null;
       modelVersion = index.model_version ?? null;
+      missingInterfaces = interfaceGaps(index);
       const main = (index.reaches.find((x) => x.kind === "river-routing") ?? index.reaches[0]).id;
       const geometry = (await fetch(`${cycle}/geometry/${main}.json`).then((r) => r.json())) as LineGeometry;
       reach = new Reach(geometry);
@@ -966,6 +992,9 @@
       <p class="disclaimer">{text.disclaimer}</p>
       <p class="pages"><a href="/sturgeon/">{text.sturgeon_nav}</a> <a href="/sturgeon/lab-notebook/">{text.notebook_nav}</a> <a href={`validation/?region=${region}`}>{text.review_nav}</a> <a href={`editor/?region=${region}`}>{text.editor_nav}</a></p>
       {#if releaseName || modelVersion}<p class="release-line"><Version release={releaseName} version={modelVersion} model={versions && versions.list.length > 1 ? versionShown : null} /></p>{/if}
+      {#if waterSupportState === "unavailable"}<p class="release-line" role="status">{text.display_water_unavailable}</p>
+      {:else if supportMismatch}<p class="release-line" title={text.display_water_detail}>{text.display_water_mismatch}</p>{/if}
+      {#if missingInterfaces.length}<p class="release-line" title={text.interface_support_detail}>{text.interface_support_missing}</p>{/if}
       {#if versionMissing && versionShown}<p class="release-line version-missing">{text.version_missing.replace("{asked}", versionMissing).replace("{shown}", versionShown.name)}</p>{/if}
       {#if whatifId}
         <div class="whatif">
@@ -1283,6 +1312,13 @@
       <details open={groupOpen.water} ontoggle={(e) => setGroup("water", e.currentTarget.open)}>
         <summary title={text.tip_group_water}>{text.group_water}</summary>
         <div class="group">
+          {#if waterSupportState === "ready"}<span class="note">{text.display_water_detail}</span>{/if}
+          {#if missingInterfaces.length}
+            <span class="note">{text.interface_support_detail}</span>
+            {#each missingInterfaces as gap}
+              <span class="note">{regionWord(region, `reach_${gap.from}`) ?? gap.from} → {regionWord(region, `reach_${gap.to}`) ?? gap.to}{gap.channels.length ? `: ${gap.channels.join(", ")}` : ""}</span>
+            {/each}
+          {/if}
           <label class="field" title={text.tip_colour_by}>{text.colour_by}
             <select value={layer} title={tip(`tip_layer_${layer}`)} onchange={(e) => setLayer((e.target as HTMLSelectElement).value as Layer)}>
               {#each LAYERS as l}<option value={l} title={tip(`tip_layer_${l}`)}>{key(`layer_${l}`)}</option>{/each}
@@ -1551,6 +1587,7 @@
   button:disabled { opacity: 0.45; cursor: default; }
   input[type="number"] { width: 5rem; }
   .balance, .note { font-size: 0.75rem; opacity: 0.85; }
+  :global(.unmodelled-connection) { background: var(--ground); color: var(--ink); border: 1px dashed var(--control); border-radius: 4px; padding: 2px 5px; font: 11px system-ui; cursor: pointer; }
   .legend { display: grid; gap: 2px; min-width: 0; }
   .legend .bar { height: 8px; border-radius: 4px; }
   .legend .ticks { position: relative; height: 1em; font-size: 0.7rem; margin: 0 0.8rem; }

@@ -1,0 +1,46 @@
+{
+  "all_identical": true,
+  "cases": [
+    "tide_top-l4-dt60",
+    "density_exchange-l2-dt60",
+    "tide_mixing-l4-dt60"
+  ],
+  "arrays": [
+    {
+      "case": "tide_top-l4-dt60",
+      "file": "witness.npz",
+      "identical_array_bytes": 3281768,
+      "baseline_sha256": "1d5ed5a154700ae47c6bc9491d8f9610e5c1295c654996919fe059759cb76afd",
+      "candidate_sha256": "1d5ed5a154700ae47c6bc9491d8f9610e5c1295c654996919fe059759cb76afd"
+    },
+    {
+      "case": "tide_top-l4-dt60",
+      "file": "checkpoint-continuous.npz",
+      "identical_array_bytes": 3136,
+      "baseline_sha256": "8019960ad099a8328a8e4ee6e273e9c7d5e056e59a6bde4eac1e33ed09a64348",
+      "candidate_sha256": "8019960ad099a8328a8e4ee6e273e9c7d5e056e59a6bde4eac1e33ed09a64348"
+    },
+    {
+      "case": "tide_top-l4-dt60",
+      "file": "checkpoint-resumed.npz",
+      "identical_array_bytes": 3136,
+      "baseline_sha256": "8019960ad099a8328a8e4ee6e273e9c7d5e056e59a6bde4eac1e33ed09a64348",
+      "candidate_sha256": "8019960ad099a8328a8e4ee6e273e9c7d5e056e59a6bde4eac1e33ed09a64348"
+    },
+    {
+      "case": "density_exchange-l2-dt60",
+      "file": "witness.npz",
+      "identical_array_bytes": 854224,
+      "baseline_sha256": "f3c97a9fe9fd63f71206198ceaf0b89fd1e45d2f6bf2a34c06d3c4f22f797910",
+      "candidate_sha256": "f3c97a9fe9fd63f71206198ceaf0b89fd1e45d2f6bf2a34c06d3c4f22f797910"
+    },
+    {
+      "case": "tide_mixing-l4-dt60",
+      "file": "witness.npz",
+      "identical_array_bytes": 3281768,
+      "baseline_sha256": "9bebbb63070dc344e0ba84604fe7965b72504277b4e64affda7cb6922a8c9b7e",
+      "candidate_sha256": "9bebbb63070dc344e0ba84604fe7965b72504277b4e64affda7cb6922a8c9b7e"
+    }
+  ],
+  "total_identical_array_bytes": 7424032
+}

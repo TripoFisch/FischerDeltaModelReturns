@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "reviewed_utc": "2026-12-06T07:40:19.472002+00:00",
+  "classification": "Read-only source review and UI regression; no native execution, browser verification, or parcel dynamics change",
+  "finding": "With owned/cuts/junctions empty, no network-to-mesh crossing is registered. Residual outward flow at a sea boundary routes Fate::ToSea and is counted in to_sea, not lost_at_join or the receiving mesh inventory.",
+  "scope": "This establishes the existing routing path. It does not claim how much dye reaches each outlet in a particular run, or validate current/forecast skill.",
+  "consumer": "Declared support/unsupported metadata controls compact status and named missing connections only. Legacy empty joins do not imply a new warning. The mass label is Out of the network.",
+  "tests": {
+    "node": "9 passed: 2 interface metadata, 1 cache URL, 6 drawing/placement",
+    "svelte_check": "0 errors, 0 warnings"
+  },
+  "exact_initial_placement_source_snapshots": [
+    {
+      "file": "displayWater.ts.before-interface.txt",
+      "source": "ui/src/ui/displayWater.ts",
+      "sha256": "429b2a40d110750c1c9f83cfd5a315766c04cb36ea28cf4df1a5fffb038a077b"
+    },
+    {
+      "file": "displayWater.test.ts.before-interface.txt",
+      "source": "ui/src/ui/displayWater.test.ts",
+      "sha256": "a202fc9431c63e50d0daec5282eb25968bc0ed155c098f97c396552ad0078cf4"
+    },
+    {
+      "file": "App.svelte.before-interface.txt",
+      "source": "ui/src/ui/App.svelte",
+      "sha256": "6cc7352e93bbaa8a2c8c83d256ca6916e71e349c45d9e1781ea4e1ac136facb9"
+    },
+    {
+      "file": "reach.ts.before-interface.txt",
+      "source": "ui/src/ui/reach.ts",
+      "sha256": "b40fc5a3a6cb59ccbab6f7fc5b0a13f4c214a1cffb7b10fbe74e71eafc13a929"
+    }
+  ],
+  "native_path": [
+    {
+      "file": "ui/src/compute/worker.ts",
+      "sha256": "ff7075caef8eedbd304abd069b58b6bfbd06e44584f03cd0087ec4773f206c71",
+      "line": 1042,
+      "excerpt": "function joinNetwork(net: Net, ne: NetworkEngine): { owned: number[]; cuts: NonNullable<NonNullable<Index[\"handoffs\"]>[number][\"cuts\"]> } {\n  const owned = index?.handoffs?.filter((h) => h.from === net.id && h.owned && meshes.some((m) => m.id === h.to)).flatMap((h) => h.owned!) ?? [];\n  ne.set_handoff(Uint32Array.from(owned));\n  const cuts = index?.handoffs?.filter((h) => h.from === net.id && h.cuts && meshes.some((m) => m.id === h.to)).flatMap((h) => h.cuts!) ?? [];\n  ne.set_cuts(Uint32Array.from(cuts.map((c) => c.element)), Float64Array.from(cuts.map((c) => c.at)), Uint8Array.from(cuts.map((c) => (c.inside === \"down\" ? 1 : 0))));\n  // Exports feeding a canal that is loaded carry on into it; the rest leave the model."
+    },
+    {
+      "file": "ui/src/compute/worker.ts",
+      "sha256": "ff7075caef8eedbd304abd069b58b6bfbd06e44584f03cd0087ec4773f206c71",
+      "line": 1262,
+      "excerpt": "      const cuts = h.cuts ?? [];\n      cuts.forEach((c, k) => {\n        r.cut_out(ni, base + k, mi, c.x, c.y);\n        r.crossing_back(mi, ni, true, base + k, c.x, c.y);\n      });\n      for (const j of h.junctions ?? []) {\n        r.junction_out(ni, j.node, mi, j.x, j.y);\n        r.crossing_back(mi, ni, false, j.node, j.x, j.y);\n      }\n      base += cuts.length;\n    }\n  }\n  // Each mesh's handoff edges, by id, to the network or the mesh each hands to."
+    },
+    {
+      "file": "crates/fdmr-compute/src/network/joins.rs",
+      "sha256": "1f9b4dd69dbeed43ae7d70eb22048c3445b1b3401b9f08a0e18efe709fca45a3",
+      "line": 52,
+      "excerpt": "    pub fn set_cuts(&mut self, cuts: &[(usize, f64, bool)]) {\n        self.cut = vec![None; self.topo.up.len()];\n        self.cuts = Vec::new();\n        for &(c, at, down) in cuts {\n            if c < self.cut.len() {\n                self.cut[c] = Some((at.clamp(0.0, 1.0), down, self.cuts.len()));\n                self.cuts.push((c, at.clamp(0.0, 1.0), down));\n            }\n        }\n    }\n\n    /// The network's own part of a channel, m from its upstream end: (from, to)."
+    },
+    {
+      "file": "crates/fdmr-compute/src/network/routing.rs",
+      "sha256": "6b45290488961740c81e76fdc614f838ee7496b77ccd5373a6a22e69b7e2659e",
+      "line": 137,
+      "excerpt": "        if self.is_sea[n] {\n            // At the sea boundary, whatever arrives and is not carried on goes out.\n            let leaving: f64 = ways.iter().map(|w| w.1).sum();\n            let out = into_node - leaving;\n            if out > 0.0 {\n                ways.push((Place::Gone(Fate::ToSea), out));\n            }\n        }\n        match pick(u, &ways) {"
+    },
+    {
+      "file": "crates/fdmr-compute/src/network/mod.rs",
+      "sha256": "5c093a3eaca57021dff52408d990db2e24e2d2963d02fc83be7aa0b7bd68efc4",
+      "line": 816,
+      "excerpt": "                        Fate::ToSea => self.balance.to_sea += mass,\n                        Fate::Inflow(_) => {}\n                        Fate::HandedOn(_) | Fate::Crossed(_) | Fate::Outlet(_) => {\n                            self.balance.handed_on += mass;\n                            if let Some(via) = fate.via() {\n                                self.handed.push(Handed {\n                                    via,\n                                    t: self.time + dt,\n                                    mass,\n                                    weathering: p.weathering,\n                                    bound: p.bound,\n                                });"
+    },
+    {
+      "file": "crates/fdmr-compute/src/region.rs",
+      "sha256": "33059006fd3c98980f28804d0d6100cda1b3b749ef094f227ab972ee49263054",
+      "line": 841,
+      "excerpt": "            b.to_sea += r.to_sea;\n        }\n        for m in &self.meshes {\n            let r = m.tracer.borrow().balance();\n            b.released += r.released;\n            b.in_water += r.in_water;\n            b.decayed += r.decayed;"
+    },
+    {
+      "file": "ui/src/compute/worker.ts",
+      "sha256": "ff7075caef8eedbd304abd069b58b6bfbd06e44584f03cd0087ec4773f206c71",
+      "line": 1414,
+      "excerpt": "    toSea: b.to_sea,\n    toOcean: b.mesh_to_sea,\n    inCanals: b.canal_in_water,\n    downCanals: b.canal_exported,\n    onBed: b.on_bed,\n    lostAtJoin: b.lost_at_join,\n    toAir: b.to_air,"
+    }
+  ],
+  "current_source_sha256": {
+    "ui/src/ui/App.svelte": "e3499430f52a621b73270770916e30600acb50ac374ee0247c0b3666fe47d572",
+    "ui/src/ui/interfaceSupport.ts": "6133557fdf70f86e5c12febe9cb9d17275280297d6cdff961b5928673610a843",
+    "ui/src/ui/interfaceSupport.test.ts": "5f5e546c813db1a01d6dba97dca84f0758e81b1fd4aa655db3257af680b15ab2",
+    "ui/src/compute-interface/format.ts": "102e548d177ce3bdbc0e88417d9e01a74e88610fa61871beb3a95723c6636fce",
+    "text/en.json": "73effa4caba380a8fe0141068ad101c77a940bac0d0a3d76bb7a7139a1a2a054"
+  }
+}

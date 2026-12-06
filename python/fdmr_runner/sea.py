@@ -19,8 +19,8 @@ of at most `window_days` days a call, each kind in its own file
 call starts after `[budget] fetch_min` minutes or `--stop-by`; what is left
 is fetched by the next run, and this one publishes with what it holds.
 
-**The grid** is the model's own, cut to the box: its points with a bed
-(`deptho`) are water, less the `[[exclude]]` boxes (water another reach of
+**The grid** is the model's own, cut to the box: its explicit static
+sea mask at the surface defines water, with a finite positive bed, less the `[[exclude]]` boxes (water another reach of
 the region carries, so that the two do not hold it twice). It is made a
 `fdmr_plugins.roms.grid.Grid` (regular, its axes east and north), and its
 water a triangle mesh (`roms.mesh.build`), each node a grid point.
@@ -42,6 +42,7 @@ the mesh's geometry with its open-sea edges, and its certainty.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -83,11 +84,23 @@ def excluded(cfg: dict, lon: np.ndarray, lat: np.ndarray) -> np.ndarray:
 
 
 def make_grid(cfg: dict, raw: dict) -> grid.Grid:
-    """The box's grid from the static file's bed (module docstring)."""
+    """Use the provider's binary wet mask: bathymetry alone can be filled on land."""
     lon, lat = np.meshgrid(raw["lon"], raw["lat"])
     bed = np.asarray(raw["deptho"], dtype=float)
-    bed = bed.reshape(bed.shape[-2:]) if bed.ndim > 2 else bed
-    water = np.isfinite(bed) & (bed > 0) & ~excluded(cfg, lon, lat)
+    name = cfg["datasets"]["static"]["wet_mask"]
+    wet = np.asarray(raw[name], dtype=float)
+    if wet.ndim == 3:
+        depths = np.asarray(raw.get("depth", []), dtype=float)
+        if depths.shape != (wet.shape[0],) or not np.isfinite(depths).all() or not (np.diff(depths) > 0).all() or depths[0] != 0:
+            raise ValueError("static wet mask requires ordered depths starting at the surface (0 m)")
+        wet = wet[0]
+    if bed.shape != lon.shape or wet.shape != lon.shape:
+        raise ValueError("static bed/mask shape differs from longitude/latitude grid")
+    if not np.isin(wet, [0, 1]).all():
+        raise ValueError("static wet mask must be binary (1 sea, 0 land)")
+    water = (wet == 1) & np.isfinite(bed) & (bed > 0) & ~excluded(cfg, lon, lat)
+    if not water.any():
+        raise ValueError("static wet mask has no supported water in this box")
     ny, nx = lon.shape
     return grid.Grid(eta=(0, ny), xi=(0, nx), lon=lon, lat=lat, h=np.where(np.isfinite(bed), bed, 0.0), mask=water,
                      angle=np.zeros_like(lon), mask_u=np.zeros((ny, nx + 1), bool), mask_v=np.zeros((ny + 1, nx), bool),
@@ -95,15 +108,34 @@ def make_grid(cfg: dict, raw: dict) -> grid.Grid:
 
 
 def prepare_grid(cfg: dict, work: Path, cmd: str, run=None) -> grid.Grid:
-    """The grid, made once and kept (WORK_DIR/grid.npz)."""
+    """Cache only a grid tied to current settings and exact static source bytes.
+
+    Legacy depth-only caches have no receipt and are rebuilt. A failed fetch
+    or validation never promotes a partially rebuilt grid.
+    """
     path = work / "grid.npz"
-    if path.exists():
-        return grid.Grid.load(path)
     st = cfg["datasets"]["static"]
-    f = cmems.subset(cmd, st["id"], st["variables"], box(cfg), work / "static.nc", part=st.get("part"),
+    if st.get("wet_mask") not in st["variables"]:
+        raise ValueError("static dataset must explicitly request its wet_mask variable")
+    settings = {"schema": 2, "box": list(box(cfg)), "static": st, "exclude": cfg.get("exclude", [])}
+    receipt = work / "grid.settings.json"
+    static = work / "static-wet-v2.nc"
+    digest = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()  # noqa: E731
+    if path.exists() and static.exists() and receipt.exists():
+        saved = json.loads(receipt.read_text(encoding="utf-8"))
+        if saved.get("settings") == settings and saved.get("static_sha256") == digest(static) and saved.get("grid_sha256") == digest(path):
+            return grid.Grid.load(path)
+    f = cmems.subset(cmd, st["id"], st["variables"], box(cfg), work / "static-wet-download.nc", part=st.get("part"),
                      **({"run": run} if run else {}))
     g = make_grid(cfg, cmems.read(f, st["variables"]))
-    g.save(path)
+    candidate = work / "grid-candidate.npz"
+    g.save(candidate)
+    saved = {"settings": settings, "static_sha256": digest(f), "grid_sha256": digest(candidate)}
+    os.replace(f, static)
+    os.replace(candidate, path)
+    pending = work / "grid.settings.pending.json"
+    pending.write_text(json.dumps(saved, sort_keys=True, indent=2), encoding="utf-8")
+    os.replace(pending, receipt)
     return g
 
 
@@ -238,6 +270,8 @@ def assemble(cfg: dict, work: Path, g: grid.Grid, m: mesh.Mesh, hours: np.ndarra
                 cache.clear()
             cache[e["file"]] = cmems.read(work / "files" / e["file"], cfg["datasets"][kind]["variables"])
         f = cache[e["file"]]
+        if not np.array_equal(f["lon"], g.lon[0]) or not np.array_equal(f["lat"], g.lat[:, 0]):
+            raise ValueError(f"{kind} coordinates differ from static grid; refusing field/node misalignment")
         k = np.flatnonzero(f["time"] == t)
         if not len(k):
             return None
@@ -245,14 +279,31 @@ def assemble(cfg: dict, work: Path, g: grid.Grid, m: mesh.Mesh, hours: np.ndarra
 
     out: dict[int, dict] = {}
     w = None
+    reference_depth = None
     for t in hours:
         parts = [at(kind, int(t)) for kind in KINDS]
         if any(p is None for p in parts):
             continue
         cur, sal, tem, lev = parts
+        depths = np.asarray(cur["depth"], dtype=float)
+        if depths.ndim != 1 or not len(depths) or not np.isfinite(depths).all() or depths[0] < 0 or not (np.diff(depths) > 0).all():
+            raise ValueError("current depth coordinates must be finite, nonnegative and strictly increasing")
+        if any(not np.array_equal(depths, p["depth"]) for p in (sal, tem)):
+            raise ValueError("salinity/temperature depth coordinates differ from current grid")
+        if reference_depth is not None and not np.array_equal(depths, reference_depth):
+            raise ValueError("depth coordinates changed between sea hours; refusing cached weights")
+        reference_depth = depths.copy()
+        for p, names in ((cur, ("uo", "vo")), (sal, ("so",)), (tem, ("thetao",))):
+            if any(p[v].shape != (len(depths), *g.shape) for v in names):
+                raise ValueError("3D field shape differs from declared depth/latitude/longitude")
+        if lev["zos"].shape != g.shape:
+            raise ValueError("level field shape differs from static grid")
         if w is None:
-            w = level_weights(cur["depth"], g.h, float(cfg.get("upper_m", 100.0)))
-        out[int(t)] = fields.on_mesh(m, hour_fields(g, w, cur, sal, tem, lev))
+            w = level_weights(depths, g.h, float(cfg.get("upper_m", 100.0)))
+        h = fields.on_mesh(m, hour_fields(g, w, cur, sal, tem, lev))
+        if any(not np.isfinite(a).all() for a in h.values()):
+            raise ValueError(f"sea hour {int(t)} has missing fields on supported mesh nodes; refusing zero-filled flow")
+        out[int(t)] = h
     return out
 
 

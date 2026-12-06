@@ -1,0 +1,268 @@
+{
+  "classification": "synthetic known-answer scalar transport; no field skill",
+  "summary_source_sha256": "b2480aa85aa5fad5c446ba3c6f01338d4e1c27b91d30dba5b4c364fa5eb7ad9f",
+  "scores_sha256": "fa370215f14df0c5d72d7ebc501527804700287b6d8d6f8ee0794909f3fcafa7",
+  "score_source_sha256": "6ac84dddcce664f6c20d7337a8e8a788e70142ebf28aab0f201869cf878d2a7c",
+  "plan_sha256": "3b074e25b7e111ff907de10cdf25dce0ab5be590be6d20dd4e159e93854b6157",
+  "cases": 24,
+  "profile_runs": 48,
+  "scalar_checks": 2038904,
+  "reversing_same_layer0": [
+    {
+      "case": "reversing_same-dx500-c0.002",
+      "dx_m": 500.0,
+      "advection_courant": 0.002,
+      "final_hat_outside_support_fraction": 0.6918949200250044,
+      "final_hat_outside_padded_250m_fraction": 0.555052632786121,
+      "final_hat_projection_tail_floor": 2.273736754432319e-16,
+      "smooth_common_time_rms_relative_l1": 0.20616467166044253,
+      "hat_common_time_rms_relative_l1": 1.0125602861431189,
+      "final_chart_variance_m2": 1136142.9651005622,
+      "final_chart_reference_variance_m2": 83333.33333333344,
+      "final_seam_band_fraction": 0.19243455080499058,
+      "final_circular_centroid_error_m": -1.985014964185154e-12
+    },
+    {
+      "case": "reversing_same-dx250-c0.002",
+      "dx_m": 250.0,
+      "advection_courant": 0.002,
+      "final_hat_outside_support_fraction": 0.6007507576644746,
+      "final_hat_outside_padded_250m_fraction": 0.4323660027307117,
+      "final_hat_projection_tail_floor": 2.273736754432318e-16,
+      "smooth_common_time_rms_relative_l1": 0.1419214171818237,
+      "hat_common_time_rms_relative_l1": 0.8360702906714613,
+      "final_chart_variance_m2": 821460.7994515141,
+      "final_chart_reference_variance_m2": 83333.33333333342,
+      "final_seam_band_fraction": 0.10858822424579563,
+      "final_circular_centroid_error_m": 9.084859737220499e-14
+    },
+    {
+      "case": "reversing_same-dx125-c0.002",
+      "dx_m": 125.0,
+      "advection_courant": 0.002,
+      "final_hat_outside_support_fraction": 0.48311356197809757,
+      "final_hat_outside_padded_250m_fraction": 0.29257574096076305,
+      "final_hat_projection_tail_floor": 2.273736754432316e-16,
+      "smooth_common_time_rms_relative_l1": 0.08605514920290586,
+      "hat_common_time_rms_relative_l1": 0.7196538389336093,
+      "final_chart_variance_m2": 501077.2195346198,
+      "final_chart_reference_variance_m2": 83333.33333333339,
+      "final_seam_band_fraction": 0.03455334035367823,
+      "final_circular_centroid_error_m": 1.5671338863025545e-13
+    },
+    {
+      "case": "reversing_same-dx500-c0.2",
+      "dx_m": 500.0,
+      "advection_courant": 0.2,
+      "final_hat_outside_support_fraction": 0.6764276656051715,
+      "final_hat_outside_padded_250m_fraction": 0.5364119457961662,
+      "final_hat_projection_tail_floor": 2.273736754432319e-16,
+      "smooth_common_time_rms_relative_l1": 0.19366902822699686,
+      "hat_common_time_rms_relative_l1": 0.9739095613302968,
+      "final_chart_variance_m2": 1083524.1448461828,
+      "final_chart_reference_variance_m2": 83333.33333333344,
+      "final_seam_band_fraction": 0.17705383514873455,
+      "final_circular_centroid_error_m": -1.1800519846822534e-12
+    },
+    {
+      "case": "reversing_same-dx250-c0.2",
+      "dx_m": 250.0,
+      "advection_courant": 0.2,
+      "final_hat_outside_support_fraction": 0.574758892675056,
+      "final_hat_outside_padded_250m_fraction": 0.3998736486347682,
+      "final_hat_projection_tail_floor": 2.273736754432318e-16,
+      "smooth_common_time_rms_relative_l1": 0.1274493654200083,
+      "hat_common_time_rms_relative_l1": 0.784134412128183,
+      "final_chart_variance_m2": 740594.2347346935,
+      "final_chart_reference_variance_m2": 83333.33333333342,
+      "final_seam_band_fraction": 0.08742832571145408,
+      "final_circular_centroid_error_m": -7.309188527525008e-13
+    },
+    {
+      "case": "reversing_same-dx125-c0.2",
+      "dx_m": 125.0,
+      "advection_courant": 0.2,
+      "final_hat_outside_support_fraction": 0.45346784697479936,
+      "final_hat_outside_padded_250m_fraction": 0.26008316730921405,
+      "final_hat_projection_tail_floor": 2.273736754432316e-16,
+      "smooth_common_time_rms_relative_l1": 0.07503061118783294,
+      "hat_common_time_rms_relative_l1": 0.6680741643857907,
+      "final_chart_variance_m2": 440031.0648642504,
+      "final_chart_reference_variance_m2": 83333.33333333339,
+      "final_seam_band_fraction": 0.02322433153244653,
+      "final_circular_centroid_error_m": -7.211471347686121e-13
+    }
+  ],
+  "max_checks": {
+    "cell_water": 0.0,
+    "cell_salt": 1.9371509552001953e-06,
+    "layer_dye_mass": 1.9753088054130785e-12,
+    "exact_discrete_dye": 5.568878691519785e-13,
+    "analytic_requested_q": 2.6391262508695945e-09,
+    "accepted_requested_q": 0.0,
+    "spatial_q_deviation": 0.0
+  },
+  "max_velocity_rmse_ms": 9.479788907962004e-14,
+  "max_integrated_displacement_error_m": 9.163159120362252e-10,
+  "spatial_monotone_count": 32,
+  "spatial_comparison_count": 32,
+  "smaller_timestep_larger_error_count": 48,
+  "timestep_comparison_count": 48,
+  "observed_spatial_log2_ratio_range": [
+    0.12555020156345115,
+    0.7643729747179789
+  ],
+  "separate_hydraulic_diagnostic": {
+    "receipt_sha256": "6a60c77d5daf3329e7e2d33df62afdeb5de529c42dc514c1936546c78c044537",
+    "classification": "post hoc hydraulic diagnostics of exposed synthetic runs; no new simulation or causal/observational skill claim",
+    "runs": {
+      "c30": {
+        "dt_s": 30.0,
+        "courant": 0.7,
+        "velocity_peak_all_retained_endpoints": {
+          "time_s": 89424.0,
+          "indices": [
+            0,
+            1
+          ],
+          "signed_value": -0.3160300117546646,
+          "absolute_value": 0.3160300117546646
+        },
+        "velocity_peak_common_regular_60s_grid": {
+          "time_s": 49500.0,
+          "indices": [
+            0,
+            0
+          ],
+          "signed_value": -0.1435789577980677,
+          "absolute_value": 0.1435789577980677
+        },
+        "final_interval_s": 24.0
+      },
+      "c60": {
+        "dt_s": 60.0,
+        "courant": 0.7,
+        "velocity_peak_all_retained_endpoints": {
+          "time_s": 1800.0,
+          "indices": [
+            32,
+            1
+          ],
+          "signed_value": -0.11903734822053381,
+          "absolute_value": 0.11903734822053381
+        },
+        "velocity_peak_common_regular_60s_grid": {
+          "time_s": 1800.0,
+          "indices": [
+            32,
+            1
+          ],
+          "signed_value": -0.11903734822053381,
+          "absolute_value": 0.11903734822053381
+        },
+        "final_interval_s": 24.0
+      },
+      "f15": {
+        "dt_s": 15.0,
+        "courant": 0.7,
+        "velocity_peak_all_retained_endpoints": {
+          "time_s": 1785.0,
+          "indices": [
+            32,
+            1
+          ],
+          "signed_value": -0.1191052748142362,
+          "absolute_value": 0.1191052748142362
+        },
+        "velocity_peak_common_regular_60s_grid": {
+          "time_s": 1800.0,
+          "indices": [
+            32,
+            1
+          ],
+          "signed_value": -0.1190295775214254,
+          "absolute_value": 0.1190295775214254
+        },
+        "final_interval_s": 9.0
+      },
+      "f7.5": {
+        "dt_s": 7.5,
+        "courant": 0.7,
+        "velocity_peak_all_retained_endpoints": {
+          "time_s": 1785.0,
+          "indices": [
+            32,
+            1
+          ],
+          "signed_value": -0.11910417315897705,
+          "absolute_value": 0.11910417315897705
+        },
+        "velocity_peak_common_regular_60s_grid": {
+          "time_s": 1800.0,
+          "indices": [
+            32,
+            1
+          ],
+          "signed_value": -0.11902339086569229,
+          "absolute_value": 0.11902339086569229
+        },
+        "final_interval_s": 1.5
+      },
+      "g30": {
+        "dt_s": 30.0,
+        "courant": 0.35,
+        "velocity_peak_all_retained_endpoints": {
+          "time_s": 1800.0,
+          "indices": [
+            32,
+            1
+          ],
+          "signed_value": -0.11907628540104075,
+          "absolute_value": 0.11907628540104075
+        },
+        "velocity_peak_common_regular_60s_grid": {
+          "time_s": 1800.0,
+          "indices": [
+            32,
+            1
+          ],
+          "signed_value": -0.11907628540104075,
+          "absolute_value": 0.11907628540104075
+        },
+        "final_interval_s": 24.0
+      },
+      "g15": {
+        "dt_s": 15.0,
+        "courant": 0.35,
+        "velocity_peak_all_retained_endpoints": {
+          "time_s": 1785.0,
+          "indices": [
+            32,
+            1
+          ],
+          "signed_value": -0.1190998726251888,
+          "absolute_value": 0.1190998726251888
+        },
+        "velocity_peak_common_regular_60s_grid": {
+          "time_s": 1800.0,
+          "indices": [
+            32,
+            1
+          ],
+          "signed_value": -0.11907294399577259,
+          "absolute_value": 0.11907294399577259
+        },
+        "final_interval_s": 9.0
+      }
+    },
+    "limits": [
+      "All velocities are accepted coupling-endpoint snapshots, not native substep maxima.",
+      "A native substep count cannot reveal substep durations or phase; equal counts need not imply identical forcing or state trajectories.",
+      "First numerical difference is expected between different timesteps; all stated thresholds are descriptive, not physical instability criteria.",
+      "The final shortened interval is retained separately; regular-grid and full endpoint maxima are different supports.",
+      "Alternation at a fixed face/layer and spatial structure do not prove a particular CFL, interface, pressure, friction, or advection mechanism.",
+      "Interfaces are reconstructed exactly for the declared rectangular cells/finite columns only; no general bathymetric inversion is used.",
+      "No internal wave, momentum, or energy budget is reconstructed from these witnesses."
+    ]
+  }
+}

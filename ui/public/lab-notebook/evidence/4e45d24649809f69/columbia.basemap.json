@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "region": "columbia",
+  "built_at": "2026-12-06T07:22:13.322548+00:00",
+  "source_url": "https://build.protomaps.com/20261205.pmtiles",
+  "config_sha256": "0e9017b00994e5d68a577fe7c5a7beb8b58bec6c24ec4c01714b6878f3bde701",
+  "generator_sha256": {
+    "basemap.py": "fb68f61fab3c39da8a52b0eed00bf28a5f889d7583527b1d80a50d5f394f8b7d",
+    "region.py": "4b33db0408390065577dee9fbf30a32ff42ddf96ee67c97234fb2aec1dfca283"
+  },
+  "archive_sha256": "37d151dbf942cb2b1debcc0da55607d5c16c29b63500c0ba078fcc9807ef04c3",
+  "archive_bytes": 160707564,
+  "bounds": [
+    -124.4,
+    44.8,
+    -121.85,
+    46.45
+  ],
+  "maxzoom": 15,
+  "archive_header": {
+    "tile_compression": "gzip",
+    "tile_type": "mvt",
+    "minzoom": 0,
+    "maxzoom": 15,
+    "bounds": [
+      -124.4,
+      44.8,
+      -121.85,
+      46.45
+    ],
+    "center": [
+      -123.125,
+      45.625,
+      0
+    ]
+  },
+  "download_threads": 2,
+  "overfetch": 0.05,
+  "coverage": {
+    "status": "pass",
+    "model_bbox": [
+      -124.083,
+      44.944893,
+      -121.9608,
+      46.271644
+    ],
+    "basemap_bbox": [
+      -124.4,
+      44.8,
+      -121.85,
+      46.45
+    ],
+    "minimum_margin_km": 5.0,
+    "clearance_km": {
+      "west": 24.365412935225027,
+      "south": 16.111388760277645,
+      "east": 8.516365152123527,
+      "north": 19.83230973013209
+    },
+    "distance_method": "spherical degree distances; longitude uses most poleward model latitude",
+    "geometry": [
+      {
+        "file": "tidal.json",
+        "sha256": "e4b61a31240ddb0d87c453f41e4bc8be9ad5d14969c984f99eb04cad874ffbbc",
+        "points": 1338,
+        "bbox": [
+          -124.083,
+          45.3576,
+          -121.9608,
+          46.271644
+        ]
+      },
+      {
+        "file": "willamette.json",
+        "sha256": "f54d52853c3826391459d5859353541f9dd0eccc903e523f4a3d505833f43704",
+        "points": 435,
+        "bbox": [
+          -123.07555,
+          44.944893,
+          -122.611501,
+          45.358268
+        ]
+      }
+    ]
+  }
+}

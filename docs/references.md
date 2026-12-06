@@ -1574,6 +1574,7 @@ Checked: Read 30 Nov 2026, with NANOOS ERDDAP (erddap.nanoos.org)
 Used in:
 
 - `docs/regions/columbia.md:126`: CMOP** is now a program of the Columbia River Inter-Tribal Fish Commission (CRITFC took it on in 2020; ref:cmop_critfc). The old hosts (stccmop.org) do not connect.
+- `tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md:126`: CMOP** is now a program of the Columbia River Inter-Tribal Fish Commission (CRITFC took it on in 2020; ref:cmop_critfc). The old hosts (stccmop.org) do not connect.
 
 ## rd800
 
@@ -2206,7 +2207,7 @@ Checked: Crossref record of the DOI; section 2.1 read, 26 Nov 2026
 
 Used in:
 
-- `regions/rhine-meuse/region.toml:55`: Gensen et al. 2022, ref:gensen2022) is not represented; the groyne fields'
+- `regions/rhine-meuse/region.toml:56`: Gensen et al. 2022, ref:gensen2022) is not represented; the groyne fields'
 
 ## godin1972
 
@@ -2220,8 +2221,8 @@ Used in:
 - `crates/fdmr-math/src/signal.rs:149`: Godin's three running means, h (Godin 1972, ref:godin1972).
 - `crates/fdmr-math/src/signal.rs:161`: (Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press). The
 - `crates/fdmr-py/src/lib.rs:110`: Godin's tidal filter (`fdmr_math::signal::godin`, ref:godin1972): the subtidal
-- `docs/format.md:110`: `sediment_checks` (a network reach with a sediment run): for each station, the model's SSC at the station's channel against the station's turbidity turned into SSC through its part of the region's rel
-- `docs/format.md:173`: The cycle's `shadow.json` (beside index.json, published with a network reach whose region's `dsm2.toml` has `[shadow] days`; `fdmr_runner.shadow`, issue #120) is our own solver run beside DSM2's HYDRO
+- `docs/format.md:149`: `sediment_checks` (a network reach with a sediment run): for each station, the model's SSC at the station's channel against the station's turbidity turned into SSC through its part of the region's rel
+- `docs/format.md:212`: The cycle's `shadow.json` (beside index.json, published with a network reach whose region's `dsm2.toml` has `[shadow] days`; `fdmr_runner.shadow`, issue #120) is our own solver run beside DSM2's HYDRO
 - `python/fdmr_plugins/fvcom/correct.py:238`: (Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press).
 - `python/fdmr_plugins/fvcom/extend.py:78`: ref:godin1972), so of two closer than that the smaller (later in `names`)
 - `python/fdmr_plugins/measures.py:43`: ref:godin1972, the engine's own: fdmr_math::signal::godin through fdmr_py),
@@ -2506,8 +2507,8 @@ Used in:
 - `regions/rhine-meuse/blocks/nederrijn.toml:25`: channel = { file = "region.toml", at = "gauges[reach=nederrijn].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
 - `regions/rhine-meuse/blocks/pannerdensch.toml:24`: channel = { file = "region.toml", at = "gauges[reach=pannerdensch].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
 - `regions/rhine-meuse/blocks/waal.toml:25`: channel = { file = "region.toml", at = "gauges[reach=waal].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
-- `regions/rhine-meuse/region.toml:59`: Huyskens and Barneveld's 1994 calibration (ref:huyskens1994), before Room
-- `regions/rhine-meuse/region.toml:294`: ref:huyskens1994: table 3.24; tables 3.18 and 3.22).
+- `regions/rhine-meuse/region.toml:60`: Huyskens and Barneveld's 1994 calibration (ref:huyskens1994), before Room
+- `regions/rhine-meuse/region.toml:295`: ref:huyskens1994: table 3.24; tables 3.18 and 3.22).
 
 ## iho_s57
 
@@ -2601,7 +2602,7 @@ Checked: Crossref record of the DOI, 28 Nov 2026
 
 Used in:
 
-- `docs/format.md:94`: `bounds` are the layers' interfaces as fractions of the local water depth, the surface 0 to the bed 1, so each layer's place at a node is its fraction of `depth_m` plus that hour's `level`. `names` na
+- `docs/format.md:133`: `bounds` are the layers' interfaces as fractions of the local water depth, the surface 0 to the bed 1, so each layer's place at a node is its fraction of `depth_m` plus that hour's `level`. `names` na
 - `python/fdmr_plugins/layers.py:11`: (1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide, chapter
 - `python/fdmr_plugins/registry.py:471`: "First-order conservative remapping (Jones 1999, ref:jones1999; the SCRIP user's guide, ref:scrip_guide), "
 - `tools/validation/bay_layers/README.md:3`: The Bay publishes its temperature and salinity in three layers, the top, middle and bottom thirds of the depth (`regions/sf-bay-delta/bay.toml` [layers], which gives the reason for the scheme), as wel
@@ -2632,7 +2633,7 @@ Used in:
 - `python/fdmr_runner/ground_build.py:52`: "top10nl": (_top10nl, "Kadaster's TOP10NL water (ref:pdok_top10nl)")}
 - `regions/rhine-meuse/blocks/maas.toml:24`: channel = { file = "region.toml", at = "gauges[reach=maas].channel", source = ["ref:pdok_top10nl", "ref:rws_ddapi", "ref:vanmierlo2008jamm"] }
 - `regions/rhine-meuse/blocks/tidal.toml:23`: pools = { file = "tidal.json", source = "ref:pdok_top10nl", note = "the storage beside the channels (#153): each pool's area, the map's water polygons in its bbox, built by fdmr_runner.network_build"
-- `regions/rhine-meuse/region.toml:189`: polygons (ref:pdok_top10nl) every 250 m, the median within 5 km of each
+- `regions/rhine-meuse/region.toml:190`: polygons (ref:pdok_top10nl) every 250 m, the median within 5 km of each
 - `regions/rhine-meuse/tidal.toml:44`: basins = "top10nl"  # the pools' water: Kadaster's TOP10NL water polygons (ref:pdok_top10nl)
 - `regions/rhine-meuse/tidal.toml:400`: Kadaster's TOP10NL water polygons (ref:pdok_top10nl) with their centre in
 - `regions/rhine-meuse/tidal.toml:616`: Places: the waters' own, from Kadaster's TOP10NL (ref:pdok_top10nl).
@@ -2859,6 +2860,8 @@ Used in:
 - `docs/regions/columbia.md:143`: The paper is Kärnä et al. 2015, Ocean Modelling 88, 54-71 (ref:karna2015).
 - `docs/regions/columbia.md:299`: At Astoria** the level is as good as Kärnä et al.'s best SELFE run there (RMSE 0.23 m, ref:karna2015).
 - `regions/columbia/tidal.toml:45`: estuary, z0 = 1e-4 m (ref:karna2015, Table 2), gives about 0.018 by the log
+- `tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md:143`: The paper is Kärnä et al. 2015, Ocean Modelling 88, 54-71 (ref:karna2015).
+- `tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md:299`: At Astoria** the level is as good as Kärnä et al.'s best SELFE run there (RMSE 0.23 m, ref:karna2015).
 
 ## lacy2023
 
@@ -3483,6 +3486,7 @@ Used in:
 - `regions/columbia/tidal.toml:8`: arc-second topobathymetry (ref:ncei_cudem; NAVD88), sampled across each
 - `regions/sf-bay-delta/seabed.toml:144`: NCEI CUDEM 1/9 arc-second (ref:ncei_cudem): 3 m, NAVD88, but 130-220 MB a
 - `tools/validation/checks.toml:99`: data = "NOAA's tide stations on NAVD88, 6-minute (ref:noaa_coops_mdapi); SSCOFS's nowcast levels at its own stations (ref:noaa_sscofs); the network from open data (ref:ncei_cudem)"
+- `tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md:117`: | **NOAA NCEI CUDEM 1/9″** (ref:ncei_cudem) | Topobathymetry, about 3 m cells, NAVD88. 17 Columbia tiles (`ncei19_*_2024v1`), mouth to Bonneville. Not subject to copyright in the US | **used**: the ne
 
 ## gfswave
 
@@ -3525,6 +3529,7 @@ Used in:
 - `regions/sf-bay-delta/islands.toml:7`: (VERTCON, ref:ngs_ncat) at the island.
 - `regions/sf-bay-delta/islands.toml:35`: tract's middle (37.939 N, 121.496 W) is +0.674 m (ref:ngs_ncat, 29 Nov 2026).
 - `regions/sf-bay-delta/islands.toml:36`: floor_m = { value = -3.593, source = "ref:mierzwa2005jones", note = "-14.0 ft NGVD29, shifted to NAVD88 by ref:ngs_ncat" }
+- `tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md:111`: NGVD29 to NAVD88:** NOAA's NCAT (ref:ngs_ncat) adds 1.054 m at Vancouver, 1.057 m at Portland, 0.999 m at St Helens, 0.969 m at Longview and 1.017 m at Bonneville.
 
 ## ncei_central_california_dem
 
@@ -3584,6 +3589,7 @@ Used in:
 - `tools/validation/history/README.md:84`: | Martinez's tide | NOAA's hourly heights at the Golden Gate (ref:noaa_coops), their gaps filled with NOAA's harmonic prediction, carried to Martinez by a 13-hour linear filter, then each day fitted t
 - `tools/validation/history/prepare_1977.py:20`: ref:noaa_coops; their gaps, all of January and February 1978 among them,
 - `tools/validation/history/prepare_1977.py:376`: f.write("# Golden Gate hourly height (NOAA 9414290, ref:noaa_coops), m NAVD88; Martinez's tide from it "
+- `tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md:37`: Nine are live in the box from 45.4 to 46.4 N and 124.2 to 121.9 W (ref:noaa_coops; datums from ref:noaa_coops_mdapi). All report water level every 6 minutes, all have harmonic predictions (37 constitu
 
 ## noaa_coops_datums
 
@@ -3620,6 +3626,7 @@ Used in:
 - `regions/sf-bay-delta/marsh.toml:45`: Tidal Datum Epoch 1983-2001, ref:noaa_coops_mdapi, read 1 Dec 2026: each
 - `tools/validation/checks.toml:99`: data = "NOAA's tide stations on NAVD88, 6-minute (ref:noaa_coops_mdapi); SSCOFS's nowcast levels at its own stations (ref:noaa_sscofs); the network from open data (ref:ncei_cudem)"
 - `tools/validation/marsh_storage/README.md:23`: The tide's datums are NOAA's at the nearest of nine stations with NAVD88 (CO-OPS, epoch 1983-2001, ref:noaa_coops_mdapi; `marsh.toml` [[station]]). The Bay's publish (`fdmr_runner.bay.storage_units`)
+- `tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md:37`: Nine are live in the box from 45.4 to 46.4 N and 124.2 to 121.9 W (ref:noaa_coops; datums from ref:noaa_coops_mdapi). All report water level every 6 minutes, all have harmonic predictions (37 constitu
 
 ## noaa_ofs
 
@@ -3652,6 +3659,7 @@ Used in:
 - `regions/columbia/region.toml:151`: NOAA's own model of the estuary, SSCOFS (ref:noaa_sscofs; it replaced
 - `regions/columbia/region.toml:280`: 3 h 25 min later (ref:noaa_sscofs), and after the Bay-Delta's 6-hourly cycle
 - `tools/validation/checks.toml:99`: data = "NOAA's tide stations on NAVD88, 6-minute (ref:noaa_coops_mdapi); SSCOFS's nowcast levels at its own stations (ref:noaa_sscofs); the network from open data (ref:ncei_cudem)"
+- `tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md:16`: SSCOFS**, the Salish Sea and Columbia River Operational Forecast System (ref:noaa_sscofs), is live.
 
 ## sfbofs_info
 
@@ -3719,6 +3727,7 @@ Used in:
 - `docs/regions/columbia.md:11`: CREOFS** is gone. NOAA's Service Change Notice 24-77 (ref:noaa_scn24_77) started SSCOFS on or about 9 Sep 2024 and decommissioned the SELFE-based CREOFS.
 - `regions/columbia/region.toml:11`: CREOFS was retired in Sep 2024, ref:noaa_scn24_77), runs beside it in the
 - `regions/columbia/region.toml:152`: CREOFS in September 2024, ref:noaa_scn24_77), at its stations beside the
+- `tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md:11`: CREOFS** is gone. NOAA's Service Change Notice 24-77 (ref:noaa_scn24_77) started SSCOFS on or about 9 Sep 2024 and decommissioned the SELFE-based CREOFS.
 
 ## nwps
 
@@ -3786,6 +3795,7 @@ Used in:
 - `regions/sf-bay-delta/flood_stages.toml:740`: Sacramento River below Wilkins Slough: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-1
 - `regions/sf-bay-delta/flood_stages.toml:757`: Cache Creek at Yolo: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks a
 - `regions/sf-bay-delta/flood_stages.toml:775`: Feather River at Yuba City Water Treatment Plant: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-11-29.
+- `tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md:94`: From NWPS (ref:nwps):
 
 ## nws_api
 
@@ -4110,8 +4120,8 @@ Used in:
 - `python/fdmr_runner/water_audit.py:468`: f"(ref:osm; {a['attribution']}), in the box {', '.join(f'{x:.3f}' for x in a['bbox'])} (west, south, east, north).",
 - `regions/rhine-meuse/blocks/maas.toml:22`: line = { file = "maas.json", source = ["ref:osm", "ref:pdok_nwb_vaarwegen"] }
 - `regions/rhine-meuse/blocks/nederrijn.toml:23`: line = { file = "nederrijn.json", source = ["ref:osm", "ref:pdok_nwb_vaarwegen"] }
-- `regions/rhine-meuse/region.toml:82`: gauge): this reach's line is OpenStreetMap's main stream instead (ref:osm;
-- `regions/rhine-meuse/region.toml:175`: weirs, so this line is OpenStreetMap's main stream (ref:osm; ODbL, so its .json
+- `regions/rhine-meuse/region.toml:83`: gauge): this reach's line is OpenStreetMap's main stream instead (ref:osm;
+- `regions/rhine-meuse/region.toml:176`: weirs, so this line is OpenStreetMap's main stream (ref:osm; ODbL, so its .json
 - `regions/sf-bay-delta/bay.toml:112`: OpenStreetMap (ref:osm; © OpenStreetMap contributors, ODbL), simplified to
 - `regions/sf-bay-delta/dsm2.toml:627`: hand from the map sources there, 28 Nov 2026: OpenStreetMap elements (ref:osm)
 - `regions/sf-bay-delta/marsh.toml:12`: ref:osm), each of at least `min_km2`. Within each, its tidal ground: the
@@ -4364,7 +4374,7 @@ Used in:
 - `regions/rhine-meuse/blocks/pannerdensch.toml:22`: line = { file = "pannerdensch.json", source = "ref:pdok_nwb_vaarwegen" }
 - `regions/rhine-meuse/blocks/tidal.toml:21`: network = { file = "tidal.toml", at = "network", source = ["ref:pdok_nwb_vaarwegen", "ref:rws_bodemhoogte"] }
 - `regions/rhine-meuse/blocks/waal.toml:23`: line = { file = "waal.json", source = "ref:pdok_nwb_vaarwegen" }
-- `regions/rhine-meuse/region.toml:45`: national waterway network (NWB Vaarwegen on PDOK, CC0; ref:pdok_nwb_vaarwegen;
+- `regions/rhine-meuse/region.toml:46`: national waterway network (NWB Vaarwegen on PDOK, CC0; ref:pdok_nwb_vaarwegen;
 - `regions/rhine-meuse/tidal.toml:9`: ref:pdok_nwb_vaarwegen), each channel walked from junction to junction.
 - `tools/validation/checks.toml:73`: data = "Rijkswaterstaat's measured levels, 10-minute (ref:rws_ddapi); the network from open data (ref:pdok_nwb_vaarwegen, ref:rws_bodemhoogte, ref:pdok_top10nl)"
 
@@ -4417,7 +4427,7 @@ Used in:
 - `regions/rhine-meuse/blocks/tidal.toml:26`: salt = { file = "tidal.toml", at = "salt", source = ["ref:rws_ddapi", "tools/validation/rhine_meuse_tidal"], note = "the dispersion length empirical, as Manning's n" }
 - `regions/rhine-meuse/blocks/waal.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=waal]", source = "ref:rws_ddapi" }
 - `regions/rhine-meuse/region.toml:5`: from Rijkswaterstaat's open data (ref:rws_ddapi; fdmr_adapters.rws).
-- `regions/rhine-meuse/region.toml:191`: stations about the gauge with no weir between (ref:rws_ddapi), the median
+- `regions/rhine-meuse/region.toml:192`: stations about the gauge with no weir between (ref:rws_ddapi), the median
 - `tools/validation/checks.toml:61`: data = "Rijkswaterstaat's gauges (the region's store, ref:rws_ddapi)"
 - `tools/validation/checks.toml:73`: data = "Rijkswaterstaat's measured levels, 10-minute (ref:rws_ddapi); the network from open data (ref:pdok_nwb_vaarwegen, ref:rws_bodemhoogte, ref:pdok_top10nl)"
 - `tools/validation/checks.toml:85`: data = "Rijkswaterstaat's measured chloride, 10-minute (ref:rws_ddapi)"
@@ -4549,6 +4559,7 @@ Checked: Zenodo record 13782 read (title, creators, licence), 30 Nov 2026
 Used in:
 
 - `docs/regions/columbia.md:153`: Data:** Zenodo (ref:karna2015data), CC BY-NC-SA 4.0. Usable for the model's validation with attribution; not for commercial use.
+- `tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md:153`: Data:** Zenodo (ref:karna2015data), CC BY-NC-SA 4.0. Usable for the model's validation with attribution; not for commercial use.
 
 ## sargent1987
 
@@ -4997,6 +5008,7 @@ Used in:
 - `python/fdmr_adapters/cwms.py:14`: References: ref:usace_cwms (references.toml).
 - `regions/columbia/region.toml:187`: Bonneville Dam's hourly mean outflow, the Corps' (ref:usace_cwms): USGS's
 - `regions/columbia/tidal.toml:94`: inflow = { source = "usace-cwms", site = "NWDP:BON.Flow-Out.Ave.1Hour.1Hour.CBT-REV" }   # the dam's hourly mean outflow (ref:usace_cwms)
+- `tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md:84`: Outflow, hourly:** CWMS Data API (ref:usace_cwms), series `NWDP:BON.Flow-Out.Ave.1Hour.1Hour.CBT-REV`.
 
 ## usace_fcr
 
@@ -5226,6 +5238,7 @@ Used in:
 - `tools/validation/flooded_ground/network.py:99`: + datetime.now(timezone.utc).strftime("%d %b %Y") + " from the USGS water data API (ref:usgs_waterdata).",
 - `tools/validation/long_reruns/observed.py:2`: over every chunk's days, from USGS (ref:usgs_waterdata) and CDEC (ref:cdec),
 - `tools/validation/maryland_dye/README.md:36`: NWIS** (ref:usgs_waterdata) daily discharge agrees with the printed discharges at the gauges, for example the Monocacy at Jug Bridge (01643000): 724 cfs against 728 cfs on 7 Jun 1968, and 110 against
+- `tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md:59`: All from the USGS Water Data APIs (ref:usgs_waterdata): 15-minute values, provisional, public domain. **No active site in the area reports salinity (00480) or a water-surface elevation on NAVD88 (6262
 - `tools/validation/storm_inflow/README.md:19`: 1. **Length and travel time.** L from the reach's geometry. Travel time T = L / (1.5 v): the model's own wave speed (`WAVE_TO_WATER`), with v the water's speed at the stretch's median storm flow, from
 - `tools/validation/storm_inflow/rank.py:15`: (ref:usgs_waterdata), CDEC's daily, hourly or event values (ref:cdec);
 - `tools/validation/virtual_gauges/forecast.py:15`: the measured storm water: the gauge's 15-minute flow (ref:usgs_waterdata)
@@ -5580,9 +5593,9 @@ Used in:
 - `regions/rhine-meuse/blocks/ijssel.toml:26`: groyne_fields = { file = "region.toml", at = "reaches[id=ijssel].groyne_fields", source = "ref:vanmazijk1996" }
 - `regions/rhine-meuse/blocks/nederrijn.toml:26`: groyne_fields = { file = "region.toml", at = "reaches[id=nederrijn].groyne_fields", source = "ref:vanmazijk1996" }
 - `regions/rhine-meuse/blocks/waal.toml:26`: groyne_fields = { file = "region.toml", at = "reaches[id=waal].groyne_fields", source = "ref:vanmazijk1996" }
-- `regions/rhine-meuse/region.toml:71`: velocity head u^2/2g, m, against the discharge at Lobith, read from van Mazijk 1996 (ref:vanmazijk1996), Figs
-- `regions/rhine-meuse/region.toml:96`: velocity head u^2/2g, m, against the discharge at Lobith, read from van Mazijk 1996 (ref:vanmazijk1996), Figs
-- `regions/rhine-meuse/region.toml:112`: velocity head u^2/2g, m, against the discharge at Lobith, read from van Mazijk 1996 (ref:vanmazijk1996), Figs
+- `regions/rhine-meuse/region.toml:72`: velocity head u^2/2g, m, against the discharge at Lobith, read from van Mazijk 1996 (ref:vanmazijk1996), Figs
+- `regions/rhine-meuse/region.toml:97`: velocity head u^2/2g, m, against the discharge at Lobith, read from van Mazijk 1996 (ref:vanmazijk1996), Figs
+- `regions/rhine-meuse/region.toml:113`: velocity head u^2/2g, m, against the discharge at Lobith, read from van Mazijk 1996 (ref:vanmazijk1996), Figs
 - `tools/validation/checks.toml:37`: data = "June 1991 rhodamine release, Bimmen to Vuren (Waal) and Hagestein (Lek), digitized from ref:vanmazijk1996 Figs 4.4.20-4.4.21"
 - `tools/validation/checks.toml:49`: data = "15 reach-releases on the Waal, Nederrijn-Lek and IJssel, 1986-1991, ref:vanmazijk1996 Tables 4.4.6-4.4.7"
 - `tools/validation/rhine_dye/README.md:71`: Data** (van Mazijk 1996, ref:vanmazijk1996, read from the scan):
@@ -5600,7 +5613,7 @@ Checked: The report read: section 3.4 and table 3.5, 29 Nov 2026
 Used in:
 
 - `regions/rhine-meuse/blocks/maas.toml:24`: channel = { file = "region.toml", at = "gauges[reach=maas].channel", source = ["ref:pdok_top10nl", "ref:rws_ddapi", "ref:vanmierlo2008jamm"] }
-- `regions/rhine-meuse/region.toml:318`: ref:vanmierlo2008jamm, table 3.5, pp. 64-71): the median of the synthesis
+- `regions/rhine-meuse/region.toml:319`: ref:vanmierlo2008jamm, table 3.5, pp. 64-71): the median of the synthesis
 
 ## vanrijn1984
 
@@ -5653,10 +5666,10 @@ Used in:
 - `regions/rhine-meuse/blocks/nederrijn.toml:25`: channel = { file = "region.toml", at = "gauges[reach=nederrijn].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
 - `regions/rhine-meuse/blocks/pannerdensch.toml:24`: channel = { file = "region.toml", at = "gauges[reach=pannerdensch].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
 - `regions/rhine-meuse/blocks/waal.toml:25`: channel = { file = "region.toml", at = "gauges[reach=waal].channel", source = ["ref:visser2000", "ref:huyskens1994"] }
-- `regions/rhine-meuse/region.toml:127`: bed_slope = 0.88e-4   # the Boven-Rijn's bed slope (Visser 2000, ref:visser2000, p. 51, citing Rijkswaterstaat 2000): one gauge only, so the slope its gauges cannot give (#79)
-- `regions/rhine-meuse/region.toml:137`: bed_slope = 0.73e-4   # the Pannerdensch Kanaal's bed slope (Visser 2000, ref:visser2000, p. 47): one gauge only (#79)
-- `regions/rhine-meuse/region.toml:214`: with its channel: width (Visser 2000, ref:visser2000, table 2.1 and pp. 42-49),
-- `regions/rhine-meuse/region.toml:291`: The Boven-Rijn and the Pannerdensch Kanaal: width (Visser 2000, ref:visser2000,
+- `regions/rhine-meuse/region.toml:128`: bed_slope = 0.88e-4   # the Boven-Rijn's bed slope (Visser 2000, ref:visser2000, p. 51, citing Rijkswaterstaat 2000): one gauge only, so the slope its gauges cannot give (#79)
+- `regions/rhine-meuse/region.toml:138`: bed_slope = 0.73e-4   # the Pannerdensch Kanaal's bed slope (Visser 2000, ref:visser2000, p. 47): one gauge only (#79)
+- `regions/rhine-meuse/region.toml:215`: with its channel: width (Visser 2000, ref:visser2000, table 2.1 and pp. 42-49),
+- `regions/rhine-meuse/region.toml:292`: The Boven-Rijn and the Pannerdensch Kanaal: width (Visser 2000, ref:visser2000,
 
 ## vreugdenhil1994
 

@@ -330,3 +330,37 @@ def test_version_handoffs_use_replaced_geometry_indices_and_hide_carried_rivers(
     publish.version_handoffs(region, tmp_path, index, {"delta"})
     assert index["handoffs"][0]["hidden"] == [0, 2]
     assert index["handoffs"][1]["junctions"] == [{"node": 3}]
+
+
+@pytest.mark.parametrize("declared, expected_channels", [(False, None), (True, None), (True, ["mouth", "gap"])])
+def test_version_network_handoffs_keep_declared_channel_support_checks(tmp_path, declared, expected_channels):
+    from types import SimpleNamespace
+
+    (tmp_path / "geometry").mkdir()
+    network = {
+        "nodes": [{"id": 1, "lon": .5, "lat": .5}, {"id": 2, "lon": 2., "lat": .5},
+                  {"id": 3, "lon": 3., "lat": .5}],
+        "elements": [{"id": 1, "name": "mouth", "up": 1, "down": 2},
+                     {"id": 2, "name": "gap", "up": 2, "down": 3}],
+        "lines": [[[.5, .5], [2., .5]], [[2., .5], [3., .5]]]}
+    receiving = {"lon": [0., 1., 1., 0.], "lat": [0., 0., 1., 1.],
+                 "x": [0., 100000., 100000., 0.], "y": [0., 0., 100000., 100000.],
+                 "triangles": [[0, 1, 2], [0, 2, 3]]}
+    for name, geometry in (("delta", network), ("bay", receiving)):
+        (tmp_path / "geometry" / f"{name}.json").write_text(json.dumps(geometry))
+    declaration = {"from": "delta", "to": "bay"}
+    if expected_channels is not None:
+        declaration["expected_channels"] = expected_channels
+    region = SimpleNamespace(handoffs=[declaration] if declared else [])
+    index = {"status": "ok", "reaches": [{"id": "delta", "network": True}, {"id": "bay", "dims": 2}],
+             "handoffs": [{"from": "delta", "to": "bay", "cuts": [{"element": 99}]}]}
+    publish.version_handoffs(region, tmp_path, index, {"delta"})
+    [join] = index["handoffs"]
+    assert [cut["element"] for cut in join["cuts"]] == [0]
+    if expected_channels is None:
+        assert join["support"] == "supported" and index["status"] == "ok"
+        assert "problems" not in index
+    else:
+        assert join["support"] == "partial" and index["status"] == "degraded"
+        assert [item["channel"] for item in join["unsupported"]] == ["gap"]
+        assert any(p["step"] == "handoff delta to bay" and "gap" in p["error"] for p in index["problems"])

@@ -236,7 +236,7 @@ Built on 1 Dec 2026 from a cycle run by hand in the development box (the cycle o
 
 ### The map
 
-A Protomaps extract over (-124.40, 45.30, -121.85, 46.45): the bar and the near plume to Bonneville, Willamette Falls to Grays Bay (`region.toml` [basemap]). Cut on the runner on 2 Dec 2026 (`fdmr_runner.basemap`): 128 MB, 7 s.
+A Protomaps extract over (-124.40, 44.80, -121.85, 46.45), including the modeled Willamette near Salem (`region.toml` [basemap]). The earlier 2 Dec 2026 extract was 128 MB and stopped at 45.30° N, north of the model's 44.944893° N endpoint. The revised extract must pass a full published-geometry coverage check and the [main-only basemap activation workflow](../basemap.md); changing the display box does not extend the physical model.
 
 ### Its cost on CT 705
 

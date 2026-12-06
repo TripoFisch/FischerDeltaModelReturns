@@ -76,7 +76,7 @@ def _mesh_xy(loc: Locator, lon, lat, x, y, tri, lon0: float, lat0: float) -> tup
     return float(x[tri[t]].mean()), float(y[tri[t]].mean())
 
 
-def network_to_mesh(net_id: str, net: dict, mesh_id: str, mesh: dict) -> dict:
+def network_to_mesh(net_id: str, net: dict, mesh_id: str, mesh: dict, expected_channels: list[str] | None = None) -> dict:
     """The join between a network reach's geometry and a mesh reach's (see above)."""
     lon, lat = np.asarray(mesh["lon"]), np.asarray(mesh["lat"])
     x, y = np.asarray(mesh["x"]), np.asarray(mesh["y"])
@@ -123,7 +123,31 @@ def network_to_mesh(net_id: str, net: dict, mesh_id: str, mesh: dict) -> dict:
                 "node": i, "id": n["id"], "element": c, "fraction": 0 if node_ix.get(e["up"]) == i else 1,
                 "x": round(px, 1), "y": round(py, 1),
             })
-    return {"from": net_id, "to": mesh_id, "owned": owned, "cuts": cuts, "junctions": junctions}
+    connected = set(owned) | {c["element"] for c in cuts} | {j["element"] for j in junctions}
+    unsupported = []
+    for name in expected_channels or []:
+        indices = [i for i, e in enumerate(elements) if e.get("name") == name]
+        if not indices:
+            unsupported.append({"channel": name, "reason": "declared channel is absent from network geometry"})
+        for i in indices:
+            if i not in connected:
+                unsupported.append({"channel": name, "element": i,
+                                    "reason": "channel does not connect to provider-supported receiving mesh"})
+    if not connected and not unsupported:
+        unsupported.append({"channel": "declared connection", "reason": "no network channel connects to receiving mesh"})
+    return {"from": net_id, "to": mesh_id, "owned": owned, "cuts": cuts, "junctions": junctions,
+            "support": "unsupported" if not connected else "partial" if unsupported else "supported",
+            "unsupported": unsupported,
+            "support_provenance": "Intersection of serialized network and receiving mesh geometry; no endpoint snapping or extension."}
+
+
+def network_problem(join: dict) -> dict | None:
+    """Expose missing declared interfaces through the existing degraded status."""
+    if not join.get("unsupported"):
+        return None
+    names = ", ".join(x["channel"] for x in join["unsupported"])
+    return {"step": f"handoff {join['from']} to {join['to']}",
+            "error": f"Unsupported receiving interface: {names}. Cross-reach parcel transport is unavailable there."}
 
 
 def mesh_to_mesh(a_id: str, a: dict, b_id: str, b: dict) -> dict | None:
