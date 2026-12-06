@@ -159,9 +159,10 @@
 <div class="shell">
   <nav class="top">
     <a href="/sturgeon/">{t("sturgeon_nav")}</a>
-    <a class="home" href={page("")}>{t("title")}</a>
+    <a class="home" href={page("")}>{t("editor_to_map")}</a>
     <span class="here">{t("review_nav")}</span>
     <a href={page("editor/")}>{t("editor_nav")}</a>
+    <a href={page("help/")}>{t("help_title")}</a>
     <a href="/sturgeon/lab-notebook/">{t("notebook_nav")}</a>
     <span class="regions">
       {#each regions as [id, name]}

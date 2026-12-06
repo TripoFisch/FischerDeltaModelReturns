@@ -1,0 +1,30 @@
+2026-12-06T03:52:34+00:00 bay-model systemd[1]: Starting fdmr-sac-followup-inventory-x.service - [systemd-run] /usr/bin/find /srv/fdmr-compute/research/budget-salinity-20261204d -maxdepth 2 -type d...
+2026-12-06T03:52:34+00:00 bay-model systemd[1]: fdmr-sac-followup-inventory-x.service: Deactivated successfully.
+2026-12-06T03:52:34+00:00 bay-model systemd[1]: Finished fdmr-sac-followup-inventory-x.service - [systemd-run] /usr/bin/find /srv/fdmr-compute/research/budget-salinity-20261204d -maxdepth 2 -type d.
+2026-12-06T03:53:21+00:00 bay-model systemd[1]: Starting fdmr-sac-followup-fetch-x.service - [systemd-run] /bin/bash /tmp/fdmr-sac-followup-launch-x.sh...
+2026-12-06T03:53:37+00:00 bay-model systemd[1]: fdmr-sac-followup-fetch-x.service: Deactivated successfully.
+2026-12-06T03:53:37+00:00 bay-model systemd[1]: Finished fdmr-sac-followup-fetch-x.service - [systemd-run] /bin/bash /tmp/fdmr-sac-followup-launch-x.sh.
+2026-12-06T03:54:56+00:00 bay-model systemd[1]: Starting fdmr-sac-followup-cache-x.service - [systemd-run] /usr/bin/find /srv/fdmr-compute -maxdepth 6 -type f -name observations.sqlite...
+2026-12-06T03:54:56+00:00 bay-model systemd[1]: fdmr-sac-followup-cache-x.service: Main process exited, code=exited, status=1/FAILURE
+2026-12-06T03:54:56+00:00 bay-model systemd[1]: fdmr-sac-followup-cache-x.service: Failed with result 'exit-code'.
+2026-12-06T03:54:56+00:00 bay-model systemd[1]: Failed to start fdmr-sac-followup-cache-x.service - [systemd-run] /usr/bin/find /srv/fdmr-compute -maxdepth 6 -type f -name observations.sqlite.
+2026-12-06T03:55:14+00:00 bay-model systemd[1]: Starting fdmr-sac-followup-paths-x.service - [systemd-run] /usr/bin/journalctl -u fdmr-measurement-analysis-d.service --no-pager -n 8...
+2026-12-06T03:55:14+00:00 bay-model systemd[1]: fdmr-sac-followup-paths-x.service: Deactivated successfully.
+2026-12-06T03:55:14+00:00 bay-model systemd[1]: Finished fdmr-sac-followup-paths-x.service - [systemd-run] /usr/bin/journalctl -u fdmr-measurement-analysis-d.service --no-pager -n 8.
+2026-12-06T03:55:52+00:00 bay-model systemd[1]: Starting fdmr-sac-followup-read-x.service - [systemd-run] /bin/cat /srv/fdmr-compute/research/budget-salinity-20261204d/measurement-source/run-analysis.sh...
+2026-12-06T03:55:52+00:00 bay-model systemd[1]: fdmr-sac-followup-read-x.service: Deactivated successfully.
+2026-12-06T03:55:52+00:00 bay-model systemd[1]: Finished fdmr-sac-followup-read-x.service - [systemd-run] /bin/cat /srv/fdmr-compute/research/budget-salinity-20261204d/measurement-source/run-analysis.sh.
+2026-12-06T03:57:51+00:00 bay-model systemd[1]: Starting fdmr-sac-followup-gates-x.service - [systemd-run] /usr/bin/python3 /srv/fdmr-compute/research/sacramento-followup-20261206x/source/fetch_extra.py /srv/fdmr-compute/research/sacramento-followup-20261206x...
+2026-12-06T03:57:57+00:00 bay-model systemd[1]: fdmr-sac-followup-gates-x.service: Deactivated successfully.
+2026-12-06T03:57:57+00:00 bay-model systemd[1]: Finished fdmr-sac-followup-gates-x.service - [systemd-run] /usr/bin/python3 /srv/fdmr-compute/research/sacramento-followup-20261206x/source/fetch_extra.py /srv/fdmr-compute/research/sacramento-followup-20261206x.
+2026-12-06T03:58:27+00:00 bay-model systemd[1]: Starting fdmr-sac-followup-prepare-x.service - [systemd-run] /home/fdmr/venv/bin/python /srv/fdmr-compute/research/sacramento-followup-20261206x/source/prepare.py...
+2026-12-06T03:58:27+00:00 bay-model systemd[1]: fdmr-sac-followup-prepare-x.service: Deactivated successfully.
+2026-12-06T03:58:27+00:00 bay-model systemd[1]: Finished fdmr-sac-followup-prepare-x.service - [systemd-run] /home/fdmr/venv/bin/python /srv/fdmr-compute/research/sacramento-followup-20261206x/source/prepare.py.
+2026-12-06T03:58:27+00:00 bay-model systemd[1]: fdmr-sac-followup-prepare-x.service: Consumed 429ms CPU time, 137.2M memory peak.
+2026-12-06T04:00:48+00:00 bay-model systemd[1]: Starting fdmr-sac-followup-run-x.service - [systemd-run] /bin/bash /tmp/fdmr-sac-followup-analysis-launch-x.sh...
+2026-12-06T04:00:50+00:00 bay-model systemd[1]: fdmr-sac-followup-run-x.service: Deactivated successfully.
+2026-12-06T04:00:50+00:00 bay-model systemd[1]: Finished fdmr-sac-followup-run-x.service - [systemd-run] /bin/bash /tmp/fdmr-sac-followup-analysis-launch-x.sh.
+2026-12-06T04:00:50+00:00 bay-model systemd[1]: fdmr-sac-followup-run-x.service: Consumed 1.255s CPU time, 51.4M memory peak.
+2026-12-06T04:05:20+00:00 bay-model systemd[1]: Starting fdmr-sac-followup-check-x.service - [systemd-run] /bin/bash /tmp/fdmr-sac-followup-checks-x.sh...
+2026-12-06T04:05:41+00:00 bay-model systemd[1]: fdmr-sac-followup-check-x.service: Deactivated successfully.
+2026-12-06T04:05:41+00:00 bay-model systemd[1]: Finished fdmr-sac-followup-check-x.service - [systemd-run] /bin/bash /tmp/fdmr-sac-followup-checks-x.sh.

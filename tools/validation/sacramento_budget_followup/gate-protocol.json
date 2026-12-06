@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "scope": "Metadata-led operational support check declared before retrieving any KLG gate values",
+  "evidence_before_values": "Fresh official CDEC KLG metadata lists ten event gate-opening sensors211-220, inpercent, with0fully closed and100fully open. WDL KLG direct-flow records end2018daily/2012raw; Sacramento Slough ends2011. The primary2015KLOG technical memo states historical discharge was calculated from gate settings and upstream/downstream head, not independent measured discharge, and distinguishes riverside slide and active flap gates. CDEC channel-to-gate-side mapping is not verified.",
+  "periods": {"april": ["2026-04-01", "2026-04-29"], "november": ["2026-11-13", "2026-12-04"]},
+  "gate_sensors": [211,212,213,214,215,216,217,218,219,220],
+  "qa": "RequireKLG,event,percent,finite0..100,blank quality. Preserve invalid/conflicting knots and missing sensors. No source values rounded to0or100. Exact native timestamps and fully supported original masks only; maxgap1350s. No assumed continuous operation between recorded changes beyond native interpolation support.",
+  "analysis": "Describe all ten sensor values, transitions, missingness and on-mask endpoint classifications: allten0,atleastonepositive,unknown. Split original intervals at native knots. A classification requires both endpoint states agree; otherwise retain transition state. Preserve hours for all states and all original masks. No subset residual scoring or gate-to-discharge conversion.",
+  "stage_support": "Retrieve KLG and KNL event stages on declared periods and current KNL/SSKmetadata to audit current head-reference eligibility. Unknown KLGvertical reference or unknown gate-side mapping blocks hydraulic head/flow inference. Historical2015offsets/inverts/rating calibration are not applied to2026.",
+  "limits": "Gate telemetry is operating evidence, not a flow measurement, assurance of watertight closure or actual flap position. It may constrain future physically measured head/gate models but cannot close the residual. No production change."
+}

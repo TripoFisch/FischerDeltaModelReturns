@@ -71,6 +71,14 @@ jobs:
         working-directory: .
       - run: python tools/validation/salinity_prospective_contest/audit.py tools/validation/salinity_prospective_contest/evidence/results-s2 --check
         working-directory: .
+      - run: python -m pytest -q --import-mode=importlib tools/validation/gate_current_followup tools/validation/salinity_live_verification
+        working-directory: .
+      - run: python tools/validation/gate_current_followup/reproduce.py
+        working-directory: .
+      - run: python tools/validation/sacramento_budget_followup/audit.py tools/validation/sacramento_budget_followup/evidence
+        working-directory: .
+      - run: python tools/validation/salinity_live_verification/audit.py tools/validation/salinity_live_verification/evidence/captures/20261206T03 tools/validation/salinity_prospective_contest/evidence
+        working-directory: .
       # The Rhine dye clouds through the engine's own parcel steps (#127):
       # results.json must be what the engine gives now.
       - run: python ../tools/validation/rhine_dye/simulate.py --check
@@ -111,7 +119,7 @@ jobs:
       - run: npx svelte-check --tsconfig ./tsconfig.json
         working-directory: ui
       # The UI's own tests, under Node's runner (the window of days held, #182; the model version shown, #172; the emulator's quick answer, #193).
-      - run: node --experimental-strip-types --test src/compute/days.test.ts src/compute/outfall.test.ts src/ui/versions.test.ts src/ui/reach.test.ts src/ui/layers.test.ts src/ui/framePainter.test.ts src/ui/editor/quick.test.ts tests/pages.test.js
+      - run: node --experimental-strip-types --test src/compute/days.test.ts src/compute/outfall.test.ts src/ui/versions.test.ts src/ui/reach.test.ts src/ui/layers.test.ts src/ui/framePainter.test.ts src/ui/editor/quick.test.ts tests/pages.test.js tests/navigation.test.js
         working-directory: ui
       - run: npx vite build
         working-directory: ui

@@ -1,0 +1,63 @@
+import csv,gzip,hashlib,io,json,math,pathlib,tarfile,time
+import numpy as np
+p=pathlib.Path('tools/validation/gate_current_followup/evidence')
+with gzip.open(p/'profile-decomposition.csv.gz','rt') as f: expected={int(r['profile']):r for r in csv.DictReader(f)}
+with gzip.open(p/'deep-shallow-contrasts.csv.gz','rt') as f: contrasts={int(r['profile']):r for r in csv.DictReader(f)}
+with gzip.open(p/'operator-witnesses.json.gz','rt') as f: witnesses={r['profile']:r for r in json.load(f)}
+manifest={r['member']:r for r in json.loads((p/'pair-block-manifest.json').read_text())}
+checks=0;maximum=0.;total_pairs=0;seen=set();seen_contrasts=set();uniform_checks=0;records=[]
+def close(a,b):
+ global checks,maximum
+ difference=abs(float(a)-float(b));maximum=max(maximum,difference);checks+=1
+ assert difference<1e-10,(a,b,difference)
+def mean(a):return math.fsum(map(float,a))/len(a)
+def uniform(w):
+ out=[];x,y=w['point']
+ for which in ('low','high'):
+  q=w[which]
+  if q is None:return None
+  (ax,ay),(bx,by),(cx,cy)=q['triangle'];d=(by-cy)*(ax-cx)+(cx-bx)*(ay-cy)
+  a=((by-cy)*(x-cx)+(cx-bx)*(y-cy))/d;b=((cy-ay)*(x-cx)+(ax-cx)*(y-cy))/d;ws=(a,b,1-a-b)
+  edges=[-math.fsum((q['h'][j]+q['zeta'][j])*s[j]*ws[j] for j in range(3)) for s in q['sigma']]
+  widths=[r-l for l,r in zip(edges,edges[1:])]
+  out.append([math.fsum(z*v[k] for z,v in zip(widths,q['velocity']))/math.fsum(widths) for k in (0,1)])
+ f=(w['timestamp']-w['low']['timestamp'])/(w['high']['timestamp']-w['low']['timestamp'])
+ return [(1-f)*out[0][k]+f*out[1][k] for k in (0,1)]
+started=time.perf_counter()
+for archive in sorted(p.glob('paired-cells-*.tar.gz')):
+ with tarfile.open(archive) as tf:
+  for member in tf:
+   body=tf.extractfile(member).read();meta=manifest[member.name]
+   assert len(body)==meta['bytes'] and hashlib.sha256(body).hexdigest()==meta['sha256']
+   with np.load(io.BytesIO(body),allow_pickle=False) as z:a={k:z[k] for k in ('profile','obs','predictions','depth')}
+   mask=np.isfinite(a['predictions'][:,:2,:]).all(axis=(1,2));total_pairs+=int(mask.sum())
+   ids=a['profile'][mask];ob=a['obs'][mask];pr=a['predictions'][mask];dep=a['depth'][mask]
+   unique,starts,counts=np.unique(ids,return_index=True,return_counts=True)
+   for pid,start,count in zip(unique,starts,counts):
+    pid=int(pid);seen.add(pid);s=slice(start,start+count);obs=ob[s];pred=pr[s];depth=dep[s];r=expected[pid]
+    assert int(r['pairs'])==count;row={'pairs':int(count)}
+    for b,name in ((0,'native'),(1,'uniform')):
+     errors=[[float(v[k])-float(o[k]) for k in (0,1)] for v,o in zip(pred[:,b],obs)]
+     bulk=[mean([e[k] for e in errors]) for k in (0,1)]
+     vals={'mse':mean([e[0]**2+e[1]**2 for e in errors]),'bulk_mse':sum(x*x for x in bulk),'shape_mse':mean([(e[0]-bulk[0])**2+(e[1]-bulk[1])**2 for e in errors])}
+     for key,value in vals.items():close(value,r[name+'_'+key]);row[name+'_'+key]=value
+    for label,values in (('observed',obs),('model',pred[:,0])):
+     means=[mean(values[:,k]) for k in (0,1)]
+     sd=math.sqrt(mean([(float(v[0])-means[0])**2+(float(v[1])-means[1])**2 for v in values]));close(sd,r[label+'_depth_sd_m_s']);row[label+'_depth_sd_m_s']=sd
+    shallow=(depth>=2)&(depth<10);deep=(depth>=30)&(depth<60)
+    if shallow.any() and deep.any():
+     seen_contrasts.add(pid);c=contrasts[pid]
+     for label,values in (('obs',obs),('model',pred[:,0])):
+      for k,component in enumerate(('east','north')):close(mean(values[deep,k])-mean(values[shallow,k]),c[label+'_'+component])
+    if pid in witnesses:
+     control=uniform(witnesses[pid]['branches']['native']);assert control is not None
+     for values in pred[:,1]:
+      for k in (0,1):close(control[k],values[k]);uniform_checks+=1
+    records.append(row)
+assert seen==set(expected) and seen_contrasts==set(contrasts)
+result=json.loads((p/'results.json').read_text())['vertical_diagnostics']['campaign']
+for key in records[0]:
+ if key=='pairs':continue
+ close(mean([r[key] for r in records]),result['equal_profile_'+key])
+ close(math.fsum(r[key]*r['pairs'] for r in records)/total_pairs,result['bin_weighted_'+key])
+print(json.dumps({'passed':True,'checks':checks,'pairs':total_pairs,'profiles':len(seen),'contrast_profiles':len(seen_contrasts),'uniform_witness_components':uniform_checks,'max_difference':maximum,'seconds':time.perf_counter()-started}))

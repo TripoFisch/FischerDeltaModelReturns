@@ -175,6 +175,42 @@ established. See the complete
 [coastal rejection](https://tripofisch.com/sturgeon/lab-notebook/coastal-join-compatibility-20261205.html)
 and [radar restoration](https://tripofisch.com/sturgeon/lab-notebook/radar-validation-restoration-20261205.html).
 
+## Gate profiles, river accounting and elapsed salinity verification
+
+The [full February Gate comparison](https://tripofisch.com/sturgeon/lab-notebook/gate-current-followup-20261206.html)
+extends the earlier single snapshot to 32 transects and 670,138 supported cells.
+Native vector RMSE is 0.573 m/s versus 0.920 for zero current and 0.531 for a
+predeclared depth-uniform control. Both fixed half-hour timing shifts worsen the
+aggregate error. The uniform control preserves the modeled full-column mean,
+not the mean over the observed subset; separate profile decomposition is needed
+to diagnose vertical structure. These comparisons do not promote a uniform
+velocity override or change the published carrier.
+
+The [Sacramento follow-up](https://tripofisch.com/sturgeon/lab-notebook/sacramento-budget-followup-20261206.html)
+retains the same five masks and old geometry. Native timestamp integration
+choices barely change the November transfer deficit (about 57.57 m³/s).
+Current Knights Landing gate telemetry improves the operations evidence, but
+incomplete gate states, unresolved slide/flap mapping and vertical reference
+prevent converting it into a qualified discharge boundary. No guessed missing
+flow or storage correction is added.
+
+The [elapsed salinity verification](https://tripofisch.com/sturgeon/lab-notebook/salinity-live-verification-20261206.html)
+scores unchanged pre-origin forecasts against versioned CDEC observations and
+both separately frozen baseline sets. The first capture has seven common
+pairs with the supplemental baselines: initialization has mixed effects and
+the prior 25-hour mean wins overall. Later observations are captured separately;
+the finite compute job never refits or reinitializes the forecasts.
+
+## Navigation
+
+The model editor keeps its map, forecast-results, Sturgeon home and help links
+outside the map and editing panes, so opening a block or switching to a schematic
+does not hide the way back. Regional reading pages, editor, help and results
+preserve the deployment region, including explicit `index.html` addresses.
+The website's architecture levels switch in place with keyboard controls and
+deep links; its Status box summarizes each water regime. Detailed experimental
+results remain in the lab notebook linked from Sturgeon home.
+
 ## Maintaining the description
 
 The mathematical register and generated pages name implementations and checks;

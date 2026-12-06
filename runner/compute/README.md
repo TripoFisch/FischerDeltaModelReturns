@@ -439,3 +439,23 @@ before any deliberate operator cleanup.
 This setup increases the number of independent events and ensemble cases we
 can test. It does not extend missing forecast inputs, validate flood behavior
 by itself, or establish that a longer displayed forecast has useful skill.
+
+## Finite salinity verification experiment
+
+The December 2026 frozen salinity contest has a bounded hourly observation
+verification job, separate from forecast production. After merging source to
+`main`, `install_salinity_verification.py --source-commit FULL_SHA` installs it on
+the Bay compute container. Run the installer as root from that commit's source.
+It verifies fresh GitHub main ancestry and exact script/template bytes, checks
+the shared 8-CPU/22-GiB/zero-swap ceiling, refuses existing experiment directories
+or units, and requires a successful first capture before enabling the timer.
+
+The service has a one-CPU/2-GiB/zero-swap cap inside the shared research slice.
+Only its capture directory is writable; frozen forecasts and source remain
+read-only. The calendar ends on December 21, 2026 at 07:05 UTC and the capture
+code refuses network work from 08:00 UTC onward. Source identity, raw observations,
+revisions, matched scores and the deployment receipt stay under
+`/srv/fdmr-compute/research/salinity-live-verification-20261206w-v2/`.
+The original manually captured evidence remains in its separate v1 directory.
+See `tools/validation/salinity_live_verification/README.md` for the observation
+contract and reproducible first-capture results.

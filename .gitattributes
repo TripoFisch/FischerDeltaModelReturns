@@ -82,3 +82,9 @@ tools/validation/particle_timestep_repair/shoreline/evidence/snapshot-test-addit
 # Exact archived regression source retains the executed trailing blank line.
 tools/validation/tracer_flush/evidence/routing-before-regression.rs.txt -text whitespace=cr-at-eol,-blank-at-eof
 ui/public/lab-notebook/evidence/**/routing-before-regression.rs.txt -text whitespace=cr-at-eol,-blank-at-eof
+# Frozen follow-up inputs, executed source and receipts retain their exact bytes.
+tools/validation/gate_current_followup/** -text whitespace=cr-at-eol
+tools/validation/sacramento_budget_followup/** -text whitespace=cr-at-eol
+tools/validation/salinity_live_verification/** -text whitespace=cr-at-eol
+# Retain the reviewed template bytes referenced by the experiment manifest.
+tools/validation/salinity_live_verification/*.service.example -text whitespace=cr-at-eol,-blank-at-eof
