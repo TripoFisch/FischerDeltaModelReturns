@@ -6,6 +6,7 @@ import json
 import math
 import os
 import re
+import shutil
 import time
 import tomllib
 from pathlib import Path
@@ -78,6 +79,24 @@ def test_a_cycle_is_published_whole(cycle):
         assert all(v > 0 for v in got["flow"][1]) and all(v > 0 for v in got["dispersion"][1])
         steps += k
     assert steps == n
+
+
+def test_river_hindcast_publishes_without_regions_tidal_display_mask(tmp_path):
+    """Nightly's river-only replay omits tidal reaches, including their mask."""
+    region_dir = tmp_path / "region"
+    shutil.copytree(REGION, region_dir)
+    shutil.copyfile(REGION.parent / "rhine-meuse" / "display_water.json",
+                    region_dir / "display_water.json")
+    now = int(time.time()) // STEP * STEP - 2 * STEP
+    store = seeded(tmp_path / "store" / "fdmr.sqlite", now)
+    out = tmp_path / "publish"
+    cdir = publish.publish(region_dir, store, out, days=2, datums={}, ahead=2, as_of=now - 3600)
+    index = json.loads((cdir / "index.json").read_text(encoding="utf-8"))
+    assert index["hindcast"]["as_of"] == publish.utc(now - 3600)
+    assert [r["id"] for r in index["reaches"]] == ["river"]
+    assert "display_water" not in index and not (cdir / "display_water.json").exists()
+    assert os.readlink(out / "current") == cdir.name
+    assert not list(out.glob(".building-*"))
 
 
 def test_the_release_published_is_the_package_version(cycle):
