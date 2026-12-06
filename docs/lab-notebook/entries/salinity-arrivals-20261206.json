@@ -42,7 +42,8 @@
   ],
   "reproduction": [
     "Run python tools/validation/salinity_verification_arrivals/reproduce.py for read-only independent audit replay. The prior frozen forecast/baseline package remains unchanged.",
-    "Use each immutable batch freeze and run_batch.py to regenerate comparison outputs in a new directory; existing results refuse overwrite. No network is needed."
+    "Use each immutable batch freeze and run_batch.py to regenerate comparison outputs in a new directory; existing results refuse overwrite. No network is needed.",
+    "For notebook-only reconstruction, download the T09 archive, its matching receipt and download_reproduce.py; follow DOWNLOAD-REPRODUCTION.md. A clean-directory test reconstructs all 161 bundled files and reproduces 159,979 checks with Python and NumPy only, without checkout source/data files or network."
   ],
   "history": [
     {
@@ -158,6 +159,26 @@
     {
       "label": "Future coverage contract tracked in issue 267",
       "path": "tools/validation/salinity_verification_arrivals/FOLLOWUP-267.md"
+    },
+    {
+      "label": "Notebook-only reconstruction instructions",
+      "path": "tools/validation/salinity_verification_arrivals/DOWNLOAD-REPRODUCTION.md"
+    },
+    {
+      "label": "Portable download verifier and offline runner",
+      "path": "tools/validation/salinity_verification_arrivals/download_reproduce.py"
+    },
+    {
+      "label": "Complete T09 package and frozen prerequisites",
+      "path": "tools/validation/salinity_verification_arrivals/evidence/downloads/reproduction-T09.tar.gz"
+    },
+    {
+      "label": "T09 reconstruction archive hash and scope",
+      "path": "tools/validation/salinity_verification_arrivals/evidence/downloads/reproduction-T09.json"
+    },
+    {
+      "label": "Clean-directory reconstruction test receipt",
+      "path": "tools/validation/salinity_verification_arrivals/evidence/downloads/candidate-reconstruction-T09.json"
     }
   ]
 }
