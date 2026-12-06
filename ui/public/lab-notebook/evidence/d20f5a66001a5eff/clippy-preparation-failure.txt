@@ -1,0 +1,20 @@
+    Checking fdmr-math v1.2.0 (/srv/fdmr-compute/research/gate-hydraulic-diagnostic-20261206a/source-c/crates/fdmr-math)
+error: long literal lacking separators
+   --> crates/fdmr-math/src/layered/hydraulic_validation.rs:200:33
+    |
+200 |     block.set_tracer(&vec![vec![0.000002; n]; nc]).unwrap();
+    |                                 ^^^^^^^^ help: consider: `0.000_002`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#unreadable_literal
+    = note: `-D clippy::unreadable-literal` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::unreadable_literal)]`
+
+error: long literal lacking separators
+   --> crates/fdmr-math/src/layered/hydraulic_validation.rs:290:29
+    |
+290 |         let dye = vec![vec![0.000002; block.params.layers]; block.ports];
+    |                             ^^^^^^^^ help: consider: `0.000_002`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#unreadable_literal
+
+error: could not compile `fdmr-math` (lib test) due to 2 previous errors

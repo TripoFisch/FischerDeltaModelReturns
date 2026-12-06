@@ -1,0 +1,5925 @@
+{
+  "status": "pass",
+  "counts": {
+    "cases": 94,
+    "completed": 94,
+    "budget_checks": 7703520,
+    "paired_cases": 47,
+    "zero_dye_pairs": 10,
+    "baseline_arrays": 707
+  },
+  "errors": [],
+  "paired_outcomes": [
+    {
+      "identity": "fine_cfl/tide_dx125-l4-dt15",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 0.9320497769977032,
+          "gate": 97.13577247895213,
+          "coast": 1.8811581145088259
+        },
+        "candidate": {
+          "bay": 0.01598938085481176,
+          "gate": 99.93514079772574,
+          "coast": 0.04818035445273302
+        },
+        "candidate_minus_baseline": {
+          "bay": -0.9160603961428915,
+          "gate": 2.7993683187736025,
+          "coast": -1.8329777600560928
+        }
+      },
+      "max_velocity_difference_ms": 4.007457560240013e-12,
+      "rms_velocity_difference_ms": 8.428828425414678e-13,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 9.237055564881302e-14,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 9.237055564881302e-06
+        },
+        "interface_m": {
+          "max_absolute": 2.3064217202772852e-11,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.002306421720277285
+        },
+        "salinity_psu": {
+          "max_absolute": 3.552713678800501e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 3.552713678800501e-05
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 1.939531141319917,
+          "candidate": 0.04903903079407119,
+          "candidate_minus_baseline": -1.8904921105258459
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.0073533972698195315,
+          "candidate": 0.0001692093759877537,
+          "candidate_minus_baseline": -0.0071841878938317776
+        }
+      },
+      "iterations": {
+        "baseline_max": 11,
+        "candidate_max": 11,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "fine_cfl/tide_dx125-l4-dt30",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 0.931693947138597,
+          "gate": 97.13600309173917,
+          "coast": 1.8813373537947338
+        },
+        "candidate": {
+          "bay": 0.015984669101525503,
+          "gate": 99.93513978113333,
+          "coast": 0.04818712448561866
+        },
+        "candidate_minus_baseline": {
+          "bay": -0.9157092780370715,
+          "gate": 2.7991366893941603,
+          "coast": -1.833150229309115
+        }
+      },
+      "max_velocity_difference_ms": 4.462097358270967e-12,
+      "rms_velocity_difference_ms": 7.758798795357397e-13,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 9.947598300641403e-14,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 9.947598300641403e-06
+        },
+        "interface_m": {
+          "max_absolute": 3.821654104285699e-11,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.003821654104285699
+        },
+        "salinity_psu": {
+          "max_absolute": 2.1316282072803006e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 2.1316282072803006e-05
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 1.9396550759857276,
+          "candidate": 0.04904473147619462,
+          "candidate_minus_baseline": -1.890610344509533
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.0073521148635659955,
+          "candidate": 0.00016918171071689313,
+          "candidate_minus_baseline": -0.007182933152849102
+        }
+      },
+      "iterations": {
+        "baseline_max": 12,
+        "candidate_max": 12,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "fine_grid/tide_dx125-l4-dt15",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 0.9304459432950459,
+          "gate": 97.14008633967848,
+          "coast": 1.8785551977170452
+        },
+        "candidate": {
+          "bay": 0.015961779334766127,
+          "gate": 99.93523736085203,
+          "coast": 0.048112718885464915
+        },
+        "candidate_minus_baseline": {
+          "bay": -0.9144841639602798,
+          "gate": 2.7951510211735524,
+          "coast": -1.8304424788315803
+        }
+      },
+      "max_velocity_difference_ms": 2.388290953891925e-12,
+      "rms_velocity_difference_ms": 4.564437732234702e-13,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 1.2789769243681803e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 1.2789769243681803e-05
+        },
+        "interface_m": {
+          "max_absolute": 1.4942713733034907e-11,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0014942713733034907
+        },
+        "salinity_psu": {
+          "max_absolute": 2.6290081223123707e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 2.6290081223123707e-05
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 1.9368091508196805,
+          "candidate": 0.04896981411727025,
+          "candidate_minus_baseline": -1.8878393367024102
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.007341433792982379,
+          "candidate": 0.00016895430304157363,
+          "candidate_minus_baseline": -0.007172479489940806
+        }
+      },
+      "iterations": {
+        "baseline_max": 11,
+        "candidate_max": 11,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "fine_grid/tide_dx125-l4-dt7.5",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 0.9306774901247263,
+          "gate": 97.13966978397661,
+          "coast": 1.8787033256538257
+        },
+        "candidate": {
+          "bay": 0.015965323605137315,
+          "gate": 99.9352305675479,
+          "coast": 0.048115331064078275
+        },
+        "candidate_minus_baseline": {
+          "bay": -0.914712166519589,
+          "gate": 2.7955607835712897,
+          "coast": -1.8305879945897474
+        }
+      },
+      "max_velocity_difference_ms": 4.1074973283761196e-12,
+      "rms_velocity_difference_ms": 6.074884596236084e-13,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 2.2026824808563106e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 2.2026824808563106e-05
+        },
+        "interface_m": {
+          "max_absolute": 3.311662055693887e-11,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.003311662055693887
+        },
+        "salinity_psu": {
+          "max_absolute": 6.004086117172847e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 6.0040861171728466e-05
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 1.9369953371320243,
+          "candidate": 0.048973085408349104,
+          "candidate_minus_baseline": -1.888022251723675
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.007342611233743057,
+          "candidate": 0.0001689765613193335,
+          "candidate_minus_baseline": -0.007173634672423723
+        }
+      },
+      "iterations": {
+        "baseline_max": 11,
+        "candidate_max": 11,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "fine_grid/tide_dx250-l4-dt15",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 4.617661610756641,
+          "gate": 88.60488184550152,
+          "coast": 6.475431921524036
+        },
+        "candidate": {
+          "bay": 0.5681498126156445,
+          "gate": 98.42308900780395,
+          "coast": 0.9770425993240559
+        },
+        "candidate_minus_baseline": {
+          "bay": -4.049511798140997,
+          "gate": 9.818207162302429,
+          "coast": -5.49838932219998
+        }
+      },
+      "max_velocity_difference_ms": 1.252973419463288e-12,
+      "rms_velocity_difference_ms": 2.564044755989913e-13,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 1.0658141036401503e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 1.0658141036401503e-05
+        },
+        "interface_m": {
+          "max_absolute": 9.208633855450898e-12,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0009208633855450898
+        },
+        "salinity_psu": {
+          "max_absolute": 3.410605131648481e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 3.410605131648481e-05
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 6.808202964044675,
+          "candidate": 1.0129110179025225,
+          "candidate_minus_baseline": -5.795291946142152
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.03074642030252863,
+          "candidate": 0.00414983832278288,
+          "candidate_minus_baseline": -0.02659658197974575
+        }
+      },
+      "iterations": {
+        "baseline_max": 11,
+        "candidate_max": 11,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "primary/density_exchange-l2-dt60",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 9.839082193462228e-05,
+          "gate": 1.260841026911282e-05,
+          "coast": 99.99988900076777
+        },
+        "candidate": {
+          "bay": 3.151853957687188e-05,
+          "gate": 4.037890790546785e-06,
+          "coast": 99.99996444356954
+        },
+        "candidate_minus_baseline": {
+          "bay": -6.68722823577504e-05,
+          "gate": -8.570519478566035e-06,
+          "coast": 7.544280177285145e-05
+        }
+      },
+      "max_velocity_difference_ms": 0.08994963664777628,
+      "rms_velocity_difference_ms": 0.016718220972340925,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 0.012054545149446483,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 1205454.5149446484
+        },
+        "interface_m": {
+          "max_absolute": 0.036322708658726555,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 3632270.8658726555
+        },
+        "salinity_psu": {
+          "max_absolute": 0.013079136056855845,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 1307913.6056855845
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 99.99988900076781,
+          "candidate": 99.99996444356957,
+          "candidate_minus_baseline": 7.54428017586406e-05
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "candidate_minus_baseline": 0.0
+        }
+      },
+      "iterations": {
+        "baseline_max": 14,
+        "candidate_max": 14,
+        "baseline_retractions": 1,
+        "candidate_retractions": 2
+      }
+    },
+    {
+      "identity": "primary/density_exchange-l2-dt60-zero-dye",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 0.0,
+          "gate": 0.0,
+          "coast": 0.0
+        },
+        "candidate": {
+          "bay": 0.0,
+          "gate": 0.0,
+          "coast": 0.0
+        },
+        "candidate_minus_baseline": {
+          "bay": 0.0,
+          "gate": 0.0,
+          "coast": 0.0
+        }
+      },
+      "max_velocity_difference_ms": 0.08994963664777628,
+      "rms_velocity_difference_ms": 0.016718220972340925,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 0.012054545149446483,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 1205454.5149446484
+        },
+        "interface_m": {
+          "max_absolute": 0.036322708658726555,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 3632270.8658726555
+        },
+        "salinity_psu": {
+          "max_absolute": 0.013079136056855845,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 1307913.6056855845
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "candidate_minus_baseline": 0.0
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "candidate_minus_baseline": 0.0
+        }
+      },
+      "iterations": {
+        "baseline_max": 14,
+        "candidate_max": 14,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "primary/density_exchange-l4-dt60",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 0.0,
+          "gate": 1.683141725222726e-20,
+          "coast": 99.99999999999997
+        },
+        "candidate": {
+          "bay": 0.0,
+          "gate": 1.5369312079524278e-25,
+          "coast": 99.99999999999996
+        },
+        "candidate_minus_baseline": {
+          "bay": 0.0,
+          "gate": -1.6831263559106465e-20,
+          "coast": -1.4210854715202004e-14
+        }
+      },
+      "max_velocity_difference_ms": 0.13103716033297874,
+      "rms_velocity_difference_ms": 0.021875187744167506,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 0.01717606695348195,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 1717606.695348195
+        },
+        "interface_m": {
+          "max_absolute": 0.1257939723856909,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 12579397.23856909
+        },
+        "salinity_psu": {
+          "max_absolute": 0.02882698510442694,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 2882698.5104426937
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 100.00000000000004,
+          "candidate": 99.99999999999996,
+          "candidate_minus_baseline": -8.526512829121202e-14
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "candidate_minus_baseline": 0.0
+        }
+      },
+      "iterations": {
+        "baseline_max": 14,
+        "candidate_max": 14,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "primary/density_exchange-l4-dt60-zero-dye",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 0.0,
+          "gate": 0.0,
+          "coast": 0.0
+        },
+        "candidate": {
+          "bay": 0.0,
+          "gate": 0.0,
+          "coast": 0.0
+        },
+        "candidate_minus_baseline": {
+          "bay": 0.0,
+          "gate": 0.0,
+          "coast": 0.0
+        }
+      },
+      "max_velocity_difference_ms": 0.13103716033297874,
+      "rms_velocity_difference_ms": 0.021875187744167506,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 0.01717606695348195,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 1717606.695348195
+        },
+        "interface_m": {
+          "max_absolute": 0.1257939723856909,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 12579397.23856909
+        },
+        "salinity_psu": {
+          "max_absolute": 0.02882698510442694,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 2882698.5104426937
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "candidate_minus_baseline": 0.0
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "candidate_minus_baseline": 0.0
+        }
+      },
+      "iterations": {
+        "baseline_max": 14,
+        "candidate_max": 14,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "primary/density_exchange-l8-dt60",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 0.0,
+          "gate": 1.6775977349475395e-18,
+          "coast": 100.0
+        },
+        "candidate": {
+          "bay": 0.0,
+          "gate": 9.084976124633844e-31,
+          "coast": 99.99999999999989
+        },
+        "candidate_minus_baseline": {
+          "bay": 0.0,
+          "gate": -1.677597734946631e-18,
+          "coast": -1.1368683772161603e-13
+        }
+      },
+      "max_velocity_difference_ms": 0.3697354230219849,
+      "rms_velocity_difference_ms": 0.05079048552829253,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 0.039700204845487974,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 3970020.4845487974
+        },
+        "interface_m": {
+          "max_absolute": 0.16285830029317427,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 16285830.029317427
+        },
+        "salinity_psu": {
+          "max_absolute": 0.04946503171631633,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 4946503.171631633
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 100.00000000000001,
+          "candidate": 99.99999999999996,
+          "candidate_minus_baseline": -5.684341886080802e-14
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "candidate_minus_baseline": 0.0
+        }
+      },
+      "iterations": {
+        "baseline_max": 14,
+        "candidate_max": 14,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "primary/density_exchange-l8-dt60-zero-dye",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 0.0,
+          "gate": 0.0,
+          "coast": 0.0
+        },
+        "candidate": {
+          "bay": 0.0,
+          "gate": 0.0,
+          "coast": 0.0
+        },
+        "candidate_minus_baseline": {
+          "bay": 0.0,
+          "gate": 0.0,
+          "coast": 0.0
+        }
+      },
+      "max_velocity_difference_ms": 0.3697354230219849,
+      "rms_velocity_difference_ms": 0.05079048552829253,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 0.039700204845487974,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 3970020.4845487974
+        },
+        "interface_m": {
+          "max_absolute": 0.16285830029317427,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 16285830.029317427
+        },
+        "salinity_psu": {
+          "max_absolute": 0.04946503171631633,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 4946503.171631633
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "candidate_minus_baseline": 0.0
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "candidate_minus_baseline": 0.0
+        }
+      },
+      "iterations": {
+        "baseline_max": 14,
+        "candidate_max": 14,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "primary/still_homogeneous-l1-dt60",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 1600.0,
+          "gate": 160.0,
+          "coast": 6400.0
+        },
+        "candidate": {
+          "bay": 1600.0,
+          "gate": 160.0,
+          "coast": 6400.0
+        },
+        "candidate_minus_baseline": {
+          "bay": 0.0,
+          "gate": 0.0,
+          "coast": 0.0
+        }
+      },
+      "max_velocity_difference_ms": 0.0,
+      "rms_velocity_difference_ms": 0.0,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        },
+        "interface_m": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        },
+        "salinity_psu": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "candidate_minus_baseline": 0.0
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "candidate_minus_baseline": 0.0
+        }
+      },
+      "iterations": {
+        "baseline_max": 1,
+        "candidate_max": 1,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "primary/still_homogeneous-l2-dt60",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 1600.0,
+          "gate": 160.0,
+          "coast": 6400.0
+        },
+        "candidate": {
+          "bay": 1600.0,
+          "gate": 160.0,
+          "coast": 6400.0
+        },
+        "candidate_minus_baseline": {
+          "bay": 0.0,
+          "gate": 0.0,
+          "coast": 0.0
+        }
+      },
+      "max_velocity_difference_ms": 0.0,
+      "rms_velocity_difference_ms": 0.0,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        },
+        "interface_m": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        },
+        "salinity_psu": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "candidate_minus_baseline": 0.0
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "candidate_minus_baseline": 0.0
+        }
+      },
+      "iterations": {
+        "baseline_max": 1,
+        "candidate_max": 1,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "primary/still_homogeneous-l4-dt60",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 1600.0,
+          "gate": 160.0,
+          "coast": 6400.0
+        },
+        "candidate": {
+          "bay": 1600.0,
+          "gate": 160.0,
+          "coast": 6400.0
+        },
+        "candidate_minus_baseline": {
+          "bay": 0.0,
+          "gate": 0.0,
+          "coast": 0.0
+        }
+      },
+      "max_velocity_difference_ms": 0.0,
+      "rms_velocity_difference_ms": 0.0,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        },
+        "interface_m": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        },
+        "salinity_psu": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "candidate_minus_baseline": 0.0
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "candidate_minus_baseline": 0.0
+        }
+      },
+      "iterations": {
+        "baseline_max": 1,
+        "candidate_max": 1,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "primary/still_homogeneous-l8-dt60",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 1600.0,
+          "gate": 160.0,
+          "coast": 6400.0
+        },
+        "candidate": {
+          "bay": 1600.0,
+          "gate": 160.0,
+          "coast": 6400.0
+        },
+        "candidate_minus_baseline": {
+          "bay": 0.0,
+          "gate": 0.0,
+          "coast": 0.0
+        }
+      },
+      "max_velocity_difference_ms": 0.0,
+      "rms_velocity_difference_ms": 0.0,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        },
+        "interface_m": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        },
+        "salinity_psu": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "candidate_minus_baseline": 0.0
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "candidate_minus_baseline": 0.0
+        }
+      },
+      "iterations": {
+        "baseline_max": 1,
+        "candidate_max": 1,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "primary/still_stratified-l2-dt60",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 1600.0,
+          "gate": 160.0,
+          "coast": 6400.0
+        },
+        "candidate": {
+          "bay": 1600.0,
+          "gate": 160.0,
+          "coast": 6400.0
+        },
+        "candidate_minus_baseline": {
+          "bay": 0.0,
+          "gate": 0.0,
+          "coast": 0.0
+        }
+      },
+      "max_velocity_difference_ms": 0.0,
+      "rms_velocity_difference_ms": 0.0,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        },
+        "interface_m": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        },
+        "salinity_psu": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "candidate_minus_baseline": 0.0
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "candidate_minus_baseline": 0.0
+        }
+      },
+      "iterations": {
+        "baseline_max": 1,
+        "candidate_max": 1,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "primary/still_stratified-l4-dt60",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 1600.0,
+          "gate": 160.0,
+          "coast": 6400.0
+        },
+        "candidate": {
+          "bay": 1600.0,
+          "gate": 160.0,
+          "coast": 6400.0
+        },
+        "candidate_minus_baseline": {
+          "bay": 0.0,
+          "gate": 0.0,
+          "coast": 0.0
+        }
+      },
+      "max_velocity_difference_ms": 0.0,
+      "rms_velocity_difference_ms": 0.0,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        },
+        "interface_m": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        },
+        "salinity_psu": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "candidate_minus_baseline": 0.0
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "candidate_minus_baseline": 0.0
+        }
+      },
+      "iterations": {
+        "baseline_max": 1,
+        "candidate_max": 1,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "primary/still_stratified-l8-dt60",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 1600.0,
+          "gate": 160.0,
+          "coast": 6400.0
+        },
+        "candidate": {
+          "bay": 1600.0,
+          "gate": 160.0,
+          "coast": 6400.0
+        },
+        "candidate_minus_baseline": {
+          "bay": 0.0,
+          "gate": 0.0,
+          "coast": 0.0
+        }
+      },
+      "max_velocity_difference_ms": 0.0,
+      "rms_velocity_difference_ms": 0.0,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        },
+        "interface_m": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        },
+        "salinity_psu": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "candidate_minus_baseline": 0.0
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "candidate_minus_baseline": 0.0
+        }
+      },
+      "iterations": {
+        "baseline_max": 1,
+        "candidate_max": 1,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "primary/tide_bottom-l1-dt60",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 12.209829690986192,
+          "gate": 72.67484688014123,
+          "coast": 14.864727154101612
+        },
+        "candidate": {
+          "bay": 5.548432596501626,
+          "gate": 86.96530969786706,
+          "coast": 7.38580715783608
+        },
+        "candidate_minus_baseline": {
+          "bay": -6.661397094484566,
+          "gate": 14.290462817725825,
+          "coast": -7.478919996265532
+        }
+      },
+      "max_velocity_difference_ms": 3.0331293032759277e-13,
+      "rms_velocity_difference_ms": 8.068547728538762e-14,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 1.0658141036401503e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 1.0658141036401503e-05
+        },
+        "interface_m": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        },
+        "salinity_psu": {
+          "max_absolute": 9.237055564881302e-14,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 9.237055564881302e-06
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 15.200048664494918,
+          "candidate": 7.524264099776412,
+          "candidate_minus_baseline": -7.675784564718507
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.08472523562231464,
+          "candidate": 0.03800639414515971,
+          "candidate_minus_baseline": -0.04671884147715493
+        }
+      },
+      "iterations": {
+        "baseline_max": 12,
+        "candidate_max": 12,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "primary/tide_bottom-l2-dt60",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 11.943029235824179,
+          "gate": 72.87887076504977,
+          "coast": 15.178099999126113
+        },
+        "candidate": {
+          "bay": 5.3319084181336915,
+          "gate": 87.11192502143754,
+          "coast": 7.5561665604275925
+        },
+        "candidate_minus_baseline": {
+          "bay": -6.611120817690487,
+          "gate": 14.233054256387774,
+          "coast": -7.6219334386985205
+        }
+      },
+      "max_velocity_difference_ms": 1.3369860774048448e-12,
+      "rms_velocity_difference_ms": 2.2980409106128843e-13,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 1.5631940186722204e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 1.5631940186722204e-05
+        },
+        "interface_m": {
+          "max_absolute": 1.0928147275990341e-11,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.001092814727599034
+        },
+        "salinity_psu": {
+          "max_absolute": 1.7408297026122455e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 1.7408297026122455e-05
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 15.264866536188906,
+          "candidate": 7.595316149596892,
+          "candidate_minus_baseline": -7.6695503865920145
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.08676653706278978,
+          "candidate": 0.03914958916931308,
+          "candidate_minus_baseline": -0.047616947893476695
+        }
+      },
+      "iterations": {
+        "baseline_max": 12,
+        "candidate_max": 12,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "primary/tide_bottom-l4-dt60",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 11.736672206842846,
+          "gate": 73.31045491278593,
+          "coast": 14.952872880370954
+        },
+        "candidate": {
+          "bay": 5.14052210571874,
+          "gate": 87.43993866978781,
+          "coast": 7.419539224492961
+        },
+        "candidate_minus_baseline": {
+          "bay": -6.596150101124105,
+          "gate": 14.129483757001879,
+          "coast": -7.533333655877993
+        }
+      },
+      "max_velocity_difference_ms": 1.2904156909687714e-12,
+      "rms_velocity_difference_ms": 2.288062416298074e-13,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 6.394884621840902e-14,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 6.394884621840902e-06
+        },
+        "interface_m": {
+          "max_absolute": 8.927969474825659e-12,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0008927969474825659
+        },
+        "salinity_psu": {
+          "max_absolute": 1.8118839761882555e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 1.8118839761882555e-05
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 15.040870157221075,
+          "candidate": 7.459429635471179,
+          "candidate_minus_baseline": -7.581440521749896
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.08799727685010003,
+          "candidate": 0.039890410978213504,
+          "candidate_minus_baseline": -0.04810686587188653
+        }
+      },
+      "iterations": {
+        "baseline_max": 12,
+        "candidate_max": 12,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "primary/tide_bottom-l8-dt60",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 11.79296657559522,
+          "gate": 73.82339160513466,
+          "coast": 14.383641819270219
+        },
+        "candidate": {
+          "bay": 5.234987759177272,
+          "gate": 87.72753691045914,
+          "coast": 7.037475330363213
+        },
+        "candidate_minus_baseline": {
+          "bay": -6.557978816417947,
+          "gate": 13.904145305324477,
+          "coast": -7.346166488907006
+        }
+      },
+      "max_velocity_difference_ms": 8.630283987454135e-13,
+      "rms_velocity_difference_ms": 1.4971825435810977e-13,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 7.815970093361102e-14,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 7.815970093361102e-06
+        },
+        "interface_m": {
+          "max_absolute": 3.8262726320681395e-12,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.00038262726320681395
+        },
+        "salinity_psu": {
+          "max_absolute": 2.4868995751603507e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 2.4868995751603507e-05
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 14.46639651559196,
+          "candidate": 7.0745530455233485,
+          "candidate_minus_baseline": -7.391843470068611
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.08275469632172171,
+          "candidate": 0.03707771516014466,
+          "candidate_minus_baseline": -0.04567698116157705
+        }
+      },
+      "iterations": {
+        "baseline_max": 12,
+        "candidate_max": 12,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "primary/tide_constant-l4-dt60",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 1600.775423999045,
+          "gate": 160.03283905730723,
+          "coast": 6399.191736943658
+        },
+        "candidate": {
+          "bay": 1600.7754239990431,
+          "gate": 160.03283905730711,
+          "coast": 6399.19173694365
+        },
+        "candidate_minus_baseline": {
+          "bay": -1.8189894035458565e-12,
+          "gate": -1.1368683772161603e-13,
+          "coast": -8.185452315956354e-12
+        }
+      },
+      "max_velocity_difference_ms": 1.2904156909687714e-12,
+      "rms_velocity_difference_ms": 2.288062416298074e-13,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 6.394884621840902e-14,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 6.394884621840902e-06
+        },
+        "interface_m": {
+          "max_absolute": 8.927969474825659e-12,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0008927969474825659
+        },
+        "salinity_psu": {
+          "max_absolute": 1.8118839761882555e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 1.8118839761882555e-05
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 82.6582462460331,
+          "candidate": 82.65824624602955,
+          "candidate_minus_baseline": -3.552713678800501e-12
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 83.4665093023822,
+          "candidate": 83.46650930238089,
+          "candidate_minus_baseline": -1.3216094885137863e-12
+        }
+      },
+      "iterations": {
+        "baseline_max": 12,
+        "candidate_max": 12,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "primary/tide_dx-l4-dt60",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 4.612180787613271,
+          "gate": 88.60937991954455,
+          "coast": 6.477051984442178
+        },
+        "candidate": {
+          "bay": 0.5674822425369579,
+          "gate": 98.42348341897693,
+          "coast": 0.9773965325041739
+        },
+        "candidate_minus_baseline": {
+          "bay": -4.044698545076313,
+          "gate": 9.814103499432377,
+          "coast": -5.499655451938004
+        }
+      },
+      "max_velocity_difference_ms": 3.0062133338226715e-12,
+      "rms_velocity_difference_ms": 4.5406803848187816e-13,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 1.0658141036401503e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 1.0658141036401503e-05
+        },
+        "interface_m": {
+          "max_absolute": 7.8017592386459e-12,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.00078017592386459
+        },
+        "salinity_psu": {
+          "max_absolute": 2.4868995751603507e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 2.4868995751603507e-05
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 6.809156425901751,
+          "candidate": 1.013180044058137,
+          "candidate_minus_baseline": -5.795976381843614
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.03071713305993518,
+          "candidate": 0.004145705571885914,
+          "candidate_minus_baseline": -0.026571427488049266
+        }
+      },
+      "iterations": {
+        "baseline_max": 12,
+        "candidate_max": 12,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "primary/tide_mixing-l4-dt30",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 12.09950553453663,
+          "gate": 73.11841563446987,
+          "coast": 14.097858676343062
+        },
+        "candidate": {
+          "bay": 5.53198663513338,
+          "gate": 87.22321015515115,
+          "coast": 6.977514672847417
+        },
+        "candidate_minus_baseline": {
+          "bay": -6.56751889940325,
+          "gate": 14.104794520681281,
+          "coast": -7.120344003495645
+        }
+      },
+      "max_velocity_difference_ms": 1.3173611507211191e-12,
+      "rms_velocity_difference_ms": 2.2322903875219938e-13,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 2.1316282072803006e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 2.1316282072803006e-05
+        },
+        "interface_m": {
+          "max_absolute": 3.0340174816956278e-12,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0003034017481695628
+        },
+        "salinity_psu": {
+          "max_absolute": 3.055333763768431e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 3.055333763768431e-05
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 14.860840411926203,
+          "candidate": 7.279866902863098,
+          "candidate_minus_baseline": -7.580973509063105
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.0787615809328246,
+          "candidate": 0.03506369314811664,
+          "candidate_minus_baseline": -0.04369788778470797
+        }
+      },
+      "iterations": {
+        "baseline_max": 12,
+        "candidate_max": 12,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "primary/tide_mixing-l4-dt60",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 12.09226335375243,
+          "gate": 73.12417352101144,
+          "coast": 14.10002659272241
+        },
+        "candidate": {
+          "bay": 5.528151791730116,
+          "gate": 87.22588811551458,
+          "coast": 6.978975515305155
+        },
+        "candidate_minus_baseline": {
+          "bay": -6.5641115620223145,
+          "gate": 14.101714594503136,
+          "coast": -7.121051077417254
+        }
+      },
+      "max_velocity_difference_ms": 1.2904156909687714e-12,
+      "rms_velocity_difference_ms": 2.288062416298074e-13,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 6.394884621840902e-14,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 6.394884621840902e-06
+        },
+        "interface_m": {
+          "max_absolute": 8.927969474825659e-12,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0008927969474825659
+        },
+        "salinity_psu": {
+          "max_absolute": 1.8118839761882555e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 1.8118839761882555e-05
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 14.8622766967875,
+          "candidate": 7.281000558947804,
+          "candidate_minus_baseline": -7.581276137839696
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.07871357155068161,
+          "candidate": 0.035040466192458375,
+          "candidate_minus_baseline": -0.04367310535822323
+        }
+      },
+      "iterations": {
+        "baseline_max": 12,
+        "candidate_max": 12,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "primary/tide_tolerance-l4-dt60",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 12.077729486213457,
+          "gate": 73.16201548065752,
+          "coast": 13.822938217132622
+        },
+        "candidate": {
+          "bay": 5.520313216463219,
+          "gate": 87.2442295300556,
+          "coast": 6.861850429691883
+        },
+        "candidate_minus_baseline": {
+          "bay": -6.557416269750238,
+          "gate": 14.08221404939809,
+          "coast": -6.961087787440738
+        }
+      },
+      "max_velocity_difference_ms": 9.996795058420105e-13,
+      "rms_velocity_difference_ms": 1.5662919703923806e-13,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 5.684341886080802e-14,
+          "original_tolerance": 1e-09,
+          "maximum_tolerance_units": 5.684341886080801e-05
+        },
+        "interface_m": {
+          "max_absolute": 4.320099833421409e-12,
+          "original_tolerance": 1e-09,
+          "maximum_tolerance_units": 0.004320099833421409
+        },
+        "salinity_psu": {
+          "max_absolute": 1.5276668818842154e-13,
+          "original_tolerance": 1e-09,
+          "maximum_tolerance_units": 0.00015276668818842154
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 14.838088392444316,
+          "candidate": 7.270162061084777,
+          "candidate_minus_baseline": -7.567926331359539
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.07783335931581503,
+          "candidate": 0.03470480760291722,
+          "candidate_minus_baseline": -0.04312855171289781
+        }
+      },
+      "iterations": {
+        "baseline_max": 14,
+        "candidate_max": 14,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "primary/tide_top-l1-dt120",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 12.175390546979699,
+          "gate": 72.70816785796708,
+          "coast": 14.866381948567089
+        },
+        "candidate": {
+          "bay": 5.52986518321489,
+          "gate": 86.98322007901187,
+          "coast": 7.386715979304802
+        },
+        "candidate_minus_baseline": {
+          "bay": -6.645525363764809,
+          "gate": 14.275052221044788,
+          "coast": -7.479665969262286
+        }
+      },
+      "max_velocity_difference_ms": 6.103173522120642e-13,
+      "rms_velocity_difference_ms": 1.0985497719010095e-13,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 1.3500311979441904e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 1.3500311979441904e-05
+        },
+        "interface_m": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        },
+        "salinity_psu": {
+          "max_absolute": 1.1368683772161603e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 1.1368683772161603e-05
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 15.200804811503767,
+          "candidate": 7.524740640577395,
+          "candidate_minus_baseline": -7.676064170926372
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.0843632164509214,
+          "candidate": 0.03782590280481766,
+          "candidate_minus_baseline": -0.046537313646103744
+        }
+      },
+      "iterations": {
+        "baseline_max": 13,
+        "candidate_max": 13,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "primary/tide_top-l1-dt30",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 12.21751917276249,
+          "gate": 72.66827587358416,
+          "coast": 14.863329753035739
+        },
+        "candidate": {
+          "bay": 5.552503166220649,
+          "gate": 86.9621973573359,
+          "coast": 7.38472106921102
+        },
+        "candidate_minus_baseline": {
+          "bay": -6.6650160065418405,
+          "gate": 14.293921483751731,
+          "coast": -7.478608683824719
+        }
+      },
+      "max_velocity_difference_ms": 5.256142743270686e-13,
+      "rms_velocity_difference_ms": 1.4759081070890653e-13,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 2.4868995751603507e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 2.4868995751603507e-05
+        },
+        "interface_m": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        },
+        "salinity_psu": {
+          "max_absolute": 2.1316282072803006e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 2.1316282072803006e-05
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 15.198991190769704,
+          "candidate": 7.5233352181605575,
+          "candidate_minus_baseline": -7.675655972609146
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.08478623711606983,
+          "candidate": 0.03803574171638052,
+          "candidate_minus_baseline": -0.04675049539968931
+        }
+      },
+      "iterations": {
+        "baseline_max": 12,
+        "candidate_max": 12,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "primary/tide_top-l1-dt60",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 12.209829690986192,
+          "gate": 72.67484688014123,
+          "coast": 14.864727154101612
+        },
+        "candidate": {
+          "bay": 5.548432596501626,
+          "gate": 86.96530969786706,
+          "coast": 7.38580715783608
+        },
+        "candidate_minus_baseline": {
+          "bay": -6.661397094484566,
+          "gate": 14.290462817725825,
+          "coast": -7.478919996265532
+        }
+      },
+      "max_velocity_difference_ms": 3.0331293032759277e-13,
+      "rms_velocity_difference_ms": 8.068547728538762e-14,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 1.0658141036401503e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 1.0658141036401503e-05
+        },
+        "interface_m": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        },
+        "salinity_psu": {
+          "max_absolute": 9.237055564881302e-14,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 9.237055564881302e-06
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 15.200048664494918,
+          "candidate": 7.524264099776412,
+          "candidate_minus_baseline": -7.675784564718507
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.08472523562231464,
+          "candidate": 0.03800639414515971,
+          "candidate_minus_baseline": -0.04671884147715493
+        }
+      },
+      "iterations": {
+        "baseline_max": 12,
+        "candidate_max": 12,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "primary/tide_top-l2-dt120",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 12.231346970985127,
+          "gate": 72.9517306350325,
+          "coast": 14.339622052306945
+        },
+        "candidate": {
+          "bay": 5.624339515866734,
+          "gate": 87.12600091652052,
+          "coast": 7.060676269884477
+        },
+        "candidate_minus_baseline": {
+          "bay": -6.607007455118393,
+          "gate": 14.17427028148802,
+          "coast": -7.2789457824224675
+        }
+      },
+      "max_velocity_difference_ms": 6.257494522543539e-13,
+      "rms_velocity_difference_ms": 1.583525893264983e-13,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 1.5631940186722204e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 1.5631940186722204e-05
+        },
+        "interface_m": {
+          "max_absolute": 3.5775826745521044e-12,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.00035775826745521044
+        },
+        "salinity_psu": {
+          "max_absolute": 2.1316282072803006e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 2.1316282072803006e-05
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 14.896873585526205,
+          "candidate": 7.285086138159301,
+          "candidate_minus_baseline": -7.611787447366904
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.07995119154392549,
+          "candidate": 0.035426570545776415,
+          "candidate_minus_baseline": -0.04452462099814908
+        }
+      },
+      "iterations": {
+        "baseline_max": 13,
+        "candidate_max": 13,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "primary/tide_top-l2-dt30",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 12.27148519950528,
+          "gate": 72.91567796358225,
+          "coast": 14.334019607319263
+        },
+        "candidate": {
+          "bay": 5.646020672998862,
+          "gate": 87.10725664426656,
+          "coast": 7.057044208339706
+        },
+        "candidate_minus_baseline": {
+          "bay": -6.625464526506418,
+          "gate": 14.191578680684302,
+          "coast": -7.276975398979557
+        }
+      },
+      "max_velocity_difference_ms": 1.1781322445392206e-12,
+      "rms_velocity_difference_ms": 2.1570312574167762e-13,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 1.2789769243681803e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 1.2789769243681803e-05
+        },
+        "interface_m": {
+          "max_absolute": 3.2933655802480644e-12,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.00032933655802480644
+        },
+        "salinity_psu": {
+          "max_absolute": 2.0250467969162855e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 2.0250467969162855e-05
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 14.893166341679356,
+          "candidate": 7.282334538588062,
+          "candidate_minus_baseline": -7.610831803091294
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.08032950476681143,
+          "candidate": 0.03561185585449547,
+          "candidate_minus_baseline": -0.04471764891231596
+        }
+      },
+      "iterations": {
+        "baseline_max": 12,
+        "candidate_max": 12,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "primary/tide_top-l2-dt60",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 12.264121133618511,
+          "gate": 72.9217219957179,
+          "coast": 14.335862128746122
+        },
+        "candidate": {
+          "bay": 5.64210044508804,
+          "gate": 87.11012813862948,
+          "coast": 7.058329701049954
+        },
+        "candidate_minus_baseline": {
+          "bay": -6.622020688530471,
+          "gate": 14.188406142911575,
+          "coast": -7.277532427696168
+        }
+      },
+      "max_velocity_difference_ms": 1.3369860774048448e-12,
+      "rms_velocity_difference_ms": 2.2980409106128843e-13,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 1.5631940186722204e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 1.5631940186722204e-05
+        },
+        "interface_m": {
+          "max_absolute": 1.0928147275990341e-11,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.001092814727599034
+        },
+        "salinity_psu": {
+          "max_absolute": 1.7408297026122455e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 1.7408297026122455e-05
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 14.894431620923797,
+          "candidate": 7.283357011144945,
+          "candidate_minus_baseline": -7.611074609778852
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.08027475026008131,
+          "candidate": 0.035585594861741336,
+          "candidate_minus_baseline": -0.04468915539833997
+        }
+      },
+      "iterations": {
+        "baseline_max": 12,
+        "candidate_max": 12,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "primary/tide_top-l4-dt120",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 12.046506826912596,
+          "gate": 73.1892685439114,
+          "coast": 13.82879099955012
+        },
+        "candidate": {
+          "bay": 5.503608031633194,
+          "gate": 87.25820294273302,
+          "coast": 6.86545691859981
+        },
+        "candidate_minus_baseline": {
+          "bay": -6.542898795279402,
+          "gate": 14.068934398821625,
+          "coast": -6.96333408095031
+        }
+      },
+      "max_velocity_difference_ms": 2.2475701855206864e-12,
+      "rms_velocity_difference_ms": 3.330444532422294e-13,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 9.237055564881302e-14,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 9.237055564881302e-06
+        },
+        "interface_m": {
+          "max_absolute": 1.2004619520666893e-11,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0012004619520666893
+        },
+        "salinity_psu": {
+          "max_absolute": 1.4921397450962104e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 1.4921397450962104e-05
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 14.841777424900247,
+          "candidate": 7.272754748975158,
+          "candidate_minus_baseline": -7.569022675925089
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.07755279572415023,
+          "candidate": 0.034565723341147166,
+          "candidate_minus_baseline": -0.04298707238300307
+        }
+      },
+      "iterations": {
+        "baseline_max": 13,
+        "candidate_max": 13,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "primary/tide_top-l4-dt30",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 12.084968761616373,
+          "gate": 73.15626056566884,
+          "coast": 13.820439668854712
+        },
+        "candidate": {
+          "bay": 5.52414109896468,
+          "gate": 87.2415563409211,
+          "coast": 6.860230414332902
+        },
+        "candidate_minus_baseline": {
+          "bay": -6.560827662651693,
+          "gate": 14.085295775252249,
+          "coast": -6.960209254521811
+        }
+      },
+      "max_velocity_difference_ms": 1.3173611507211191e-12,
+      "rms_velocity_difference_ms": 2.2322903875219938e-13,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 2.1316282072803006e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 2.1316282072803006e-05
+        },
+        "interface_m": {
+          "max_absolute": 3.0340174816956278e-12,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0003034017481695628
+        },
+        "salinity_psu": {
+          "max_absolute": 3.055333763768431e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 3.055333763768431e-05
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 14.83664959280839,
+          "candidate": 7.26902953896697,
+          "candidate_minus_baseline": -7.56762005384142
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.07787892009312271,
+          "candidate": 0.03472697885211303,
+          "candidate_minus_baseline": -0.04315194124100968
+        }
+      },
+      "iterations": {
+        "baseline_max": 12,
+        "candidate_max": 12,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "primary/tide_top-l4-dt60",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 12.077741462378636,
+          "gate": 73.16198880651473,
+          "coast": 13.822952134570919
+        },
+        "candidate": {
+          "bay": 5.520320369467865,
+          "gate": 87.24421187432887,
+          "coast": 6.861860529363364
+        },
+        "candidate_minus_baseline": {
+          "bay": -6.557421092910771,
+          "gate": 14.082223067814141,
+          "coast": -6.961091605207555
+        }
+      },
+      "max_velocity_difference_ms": 1.2904156909687714e-12,
+      "rms_velocity_difference_ms": 2.288062416298074e-13,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 6.394884621840902e-14,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 6.394884621840902e-06
+        },
+        "interface_m": {
+          "max_absolute": 8.927969474825659e-12,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0008927969474825659
+        },
+        "salinity_psu": {
+          "max_absolute": 1.8118839761882555e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 1.8118839761882555e-05
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 14.83810323346893,
+          "candidate": 7.2701726413809915,
+          "candidate_minus_baseline": -7.567930592087938
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.07783350236182938,
+          "candidate": 0.03470488517751894,
+          "candidate_minus_baseline": -0.04312861718431044
+        }
+      },
+      "iterations": {
+        "baseline_max": 12,
+        "candidate_max": 12,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "primary/tide_top-l8-dt120",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 11.936476960307914,
+          "gate": 73.20683418591338,
+          "coast": 13.94821884634338
+        },
+        "candidate": {
+          "bay": 5.426763570858263,
+          "gate": 87.25298657547773,
+          "coast": 6.9531844169886465
+        },
+        "candidate_minus_baseline": {
+          "bay": -6.509713389449651,
+          "gate": 14.046152389564355,
+          "coast": -6.9950344293547335
+        }
+      },
+      "max_velocity_difference_ms": 7.418250042023899e-13,
+      "rms_velocity_difference_ms": 1.5004163178344856e-13,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 4.263256414560601e-14,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 4.263256414560601e-06
+        },
+        "interface_m": {
+          "max_absolute": 3.105071755271638e-12,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0003105071755271638
+        },
+        "salinity_psu": {
+          "max_absolute": 2.1316282072803006e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 2.1316282072803006e-05
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 14.934954715571621,
+          "candidate": 7.355319430309994,
+          "candidate_minus_baseline": -7.579635285261627
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.0782658617929866,
+          "candidate": 0.03506957664642856,
+          "candidate_minus_baseline": -0.04319628514655804
+        }
+      },
+      "iterations": {
+        "baseline_max": 13,
+        "candidate_max": 13,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "primary/tide_top-l8-dt30",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 11.974049819460703,
+          "gate": 73.17579470576388,
+          "coast": 13.93899698631827
+        },
+        "candidate": {
+          "bay": 5.446759883361474,
+          "gate": 87.23760044452504,
+          "coast": 6.947307260908582
+        },
+        "candidate_minus_baseline": {
+          "bay": -6.527289936099229,
+          "gate": 14.061805738761166,
+          "coast": -6.991689725409687
+        }
+      },
+      "max_velocity_difference_ms": 7.091133236158953e-13,
+      "rms_velocity_difference_ms": 1.2194056553829594e-13,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 5.684341886080802e-14,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 5.6843418860808015e-06
+        },
+        "interface_m": {
+          "max_absolute": 6.192379942149273e-12,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0006192379942149273
+        },
+        "salinity_psu": {
+          "max_absolute": 2.2382096176443156e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 2.2382096176443156e-05
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 14.92872186695077,
+          "candidate": 7.350858245504968,
+          "candidate_minus_baseline": -7.577863621445802
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.07856639217569816,
+          "candidate": 0.03521857339169296,
+          "candidate_minus_baseline": -0.043347818784005204
+        }
+      },
+      "iterations": {
+        "baseline_max": 12,
+        "candidate_max": 12,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "primary/tide_top-l8-dt60",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 11.966893612905805,
+          "gate": 73.18144957171006,
+          "coast": 13.941456806240321
+        },
+        "candidate": {
+          "bay": 5.442983157254483,
+          "gate": 87.24021781024763,
+          "coast": 6.948915408824463
+        },
+        "candidate_minus_baseline": {
+          "bay": -6.523910455651322,
+          "gate": 14.058768238537567,
+          "coast": -6.992541397415859
+        }
+      },
+      "max_velocity_difference_ms": 8.630283987454135e-13,
+      "rms_velocity_difference_ms": 1.4971825435810977e-13,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 7.815970093361102e-14,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 7.815970093361102e-06
+        },
+        "interface_m": {
+          "max_absolute": 3.8262726320681395e-12,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.00038262726320681395
+        },
+        "salinity_psu": {
+          "max_absolute": 2.4868995751603507e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 2.4868995751603507e-05
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 14.93017977624157,
+          "candidate": 7.351996430677878,
+          "candidate_minus_baseline": -7.5781833455636916
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.07852296085717117,
+          "candidate": 0.0351973981800173,
+          "candidate_minus_baseline": -0.04332556267715387
+        }
+      },
+      "iterations": {
+        "baseline_max": 12,
+        "candidate_max": 12,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "refinement/density_exchange-l2-dt15",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 8.281170192606556e-05,
+          "gate": 1.0611587783061498e-05,
+          "coast": 99.99990657671033
+        },
+        "candidate": {
+          "bay": 2.864563665136629e-05,
+          "gate": 3.669598624874527e-06,
+          "coast": 99.99996768476477
+        },
+        "candidate_minus_baseline": {
+          "bay": -5.416606527469927e-05,
+          "gate": -6.941989158186971e-06,
+          "coast": 6.110805443881873e-05
+        }
+      },
+      "max_velocity_difference_ms": 0.09924577914797855,
+      "rms_velocity_difference_ms": 0.01655416573127672,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 0.012067926619785396,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 1206792.6619785395
+        },
+        "interface_m": {
+          "max_absolute": 0.036356638242644124,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 3635663.8242644123
+        },
+        "salinity_psu": {
+          "max_absolute": 0.013091138198426222,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 1309113.8198426221
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 99.99990657671029,
+          "candidate": 99.99996768476454,
+          "candidate_minus_baseline": 6.110805425407762e-05
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "candidate_minus_baseline": 0.0
+        }
+      },
+      "iterations": {
+        "baseline_max": 12,
+        "candidate_max": 12,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "refinement/density_exchange-l2-dt15-zero-dye",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 0.0,
+          "gate": 0.0,
+          "coast": 0.0
+        },
+        "candidate": {
+          "bay": 0.0,
+          "gate": 0.0,
+          "coast": 0.0
+        },
+        "candidate_minus_baseline": {
+          "bay": 0.0,
+          "gate": 0.0,
+          "coast": 0.0
+        }
+      },
+      "max_velocity_difference_ms": 0.09924577914797855,
+      "rms_velocity_difference_ms": 0.01655416573127672,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 0.012067926619785396,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 1206792.6619785395
+        },
+        "interface_m": {
+          "max_absolute": 0.036356638242644124,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 3635663.8242644123
+        },
+        "salinity_psu": {
+          "max_absolute": 0.013091138198426222,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 1309113.8198426221
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "candidate_minus_baseline": 0.0
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "candidate_minus_baseline": 0.0
+        }
+      },
+      "iterations": {
+        "baseline_max": 12,
+        "candidate_max": 12,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "refinement/density_exchange-l2-dt30",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 8.522148226575128e-05,
+          "gate": 1.092050658389411e-05,
+          "coast": 99.99990385801102
+        },
+        "candidate": {
+          "bay": 2.9042901950005268e-05,
+          "gate": 3.7205979018803386e-06,
+          "coast": 99.99996723650004
+        },
+        "candidate_minus_baseline": {
+          "bay": -5.617858031574601e-05,
+          "gate": -7.199908682013771e-06,
+          "coast": 6.337848901694088e-05
+        }
+      },
+      "max_velocity_difference_ms": 0.09430703687174449,
+      "rms_velocity_difference_ms": 0.01660965139959582,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 0.012051553187887976,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 1205155.3187887976
+        },
+        "interface_m": {
+          "max_absolute": 0.03633205159112407,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 3633205.159112407
+        },
+        "salinity_psu": {
+          "max_absolute": 0.013085853071423514,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 1308585.3071423515
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 99.99990385801095,
+          "candidate": 99.99996723650032,
+          "candidate_minus_baseline": 6.337848937221224e-05
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "candidate_minus_baseline": 0.0
+        }
+      },
+      "iterations": {
+        "baseline_max": 13,
+        "candidate_max": 13,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "refinement/density_exchange-l2-dt30-zero-dye",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 0.0,
+          "gate": 0.0,
+          "coast": 0.0
+        },
+        "candidate": {
+          "bay": 0.0,
+          "gate": 0.0,
+          "coast": 0.0
+        },
+        "candidate_minus_baseline": {
+          "bay": 0.0,
+          "gate": 0.0,
+          "coast": 0.0
+        }
+      },
+      "max_velocity_difference_ms": 0.09430703687174449,
+      "rms_velocity_difference_ms": 0.01660965139959582,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 0.012051553187887976,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 1205155.3187887976
+        },
+        "interface_m": {
+          "max_absolute": 0.03633205159112407,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 3633205.159112407
+        },
+        "salinity_psu": {
+          "max_absolute": 0.013085853071423514,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 1308585.3071423515
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "candidate_minus_baseline": 0.0
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "candidate_minus_baseline": 0.0
+        }
+      },
+      "iterations": {
+        "baseline_max": 13,
+        "candidate_max": 13,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "refinement/tide_dt15-l4-dt15",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 12.087696551451643,
+          "gate": 73.15258744631714,
+          "coast": 13.820816027694008
+        },
+        "candidate": {
+          "bay": 5.525661860261432,
+          "gate": 87.23939482673886,
+          "coast": 6.860613630911147
+        },
+        "candidate_minus_baseline": {
+          "bay": -6.5620346911902105,
+          "gate": 14.086807380421718,
+          "coast": -6.960202396782861
+        }
+      },
+      "max_velocity_difference_ms": 1.1827483437087949e-12,
+      "rms_velocity_difference_ms": 2.0716587041395966e-13,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 1.2789769243681803e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 1.2789769243681803e-05
+        },
+        "interface_m": {
+          "max_absolute": 9.187317573378095e-12,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0009187317573378095
+        },
+        "salinity_psu": {
+          "max_absolute": 3.694822225952521e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 3.694822225952521e-05
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 14.837613904410755,
+          "candidate": 7.269680183289508,
+          "candidate_minus_baseline": -7.567933721121247
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.07789790217965073,
+          "candidate": 0.0347368702903239,
+          "candidate_minus_baseline": -0.04316103188932683
+        }
+      },
+      "iterations": {
+        "baseline_max": 11,
+        "candidate_max": 11,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "refinement/tide_dx125-l4-dt30",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 4.406744514102886,
+          "gate": 88.14865002598508,
+          "coast": 7.191438901632695
+        },
+        "candidate": {
+          "bay": 0.1641078274726442,
+          "gate": 99.40866720034268,
+          "coast": 0.4200421396770957
+        },
+        "candidate_minus_baseline": {
+          "bay": -4.242636686630242,
+          "gate": 11.2600171743576,
+          "coast": -6.7713967619556
+        }
+      },
+      "max_velocity_difference_ms": 3.8337936991705845e-11,
+      "rms_velocity_difference_ms": 2.8141914082232248e-12,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 6.0680349633912556e-12,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0006068034963391256
+        },
+        "interface_m": {
+          "max_absolute": 4.098055228496378e-12,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0004098055228496378
+        },
+        "salinity_psu": {
+          "max_absolute": 3.161915174132446e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 3.161915174132446e-05
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 7.52826722927721,
+          "candidate": 0.43092626694016917,
+          "candidate_minus_baseline": -7.097340962337041
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.08366176936506682,
+          "candidate": 0.003701294754635828,
+          "candidate_minus_baseline": -0.07996047461043099
+        }
+      },
+      "iterations": {
+        "baseline_max": 12,
+        "candidate_max": 12,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "refinement/tide_dx125-l4-dt60",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 0.9285791200137088,
+          "gate": 97.14138936861724,
+          "coast": 1.8792777689638214
+        },
+        "candidate": {
+          "bay": 0.015936718368278265,
+          "gate": 99.9352368428703,
+          "coast": 0.04814137351789422
+        },
+        "candidate_minus_baseline": {
+          "bay": -0.9126424016454305,
+          "gate": 2.793847474253056,
+          "coast": -1.8311363954459272
+        }
+      },
+      "max_velocity_difference_ms": 3.5564329259329952e-12,
+      "rms_velocity_difference_ms": 5.0383563687554e-13,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 8.526512829121202e-14,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 8.526512829121202e-06
+        },
+        "interface_m": {
+          "max_absolute": 3.956301952712238e-11,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.003956301952712238
+        },
+        "salinity_psu": {
+          "max_absolute": 2.1671553440683056e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 2.1671553440683056e-05
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 1.9373652654197828,
+          "candidate": 0.04899522142833809,
+          "candidate_minus_baseline": -1.8883700439914448
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.00733375404960431,
+          "candidate": 0.00016878266666280935,
+          "candidate_minus_baseline": -0.007164971382941501
+        }
+      },
+      "iterations": {
+        "baseline_max": 12,
+        "candidate_max": 12,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    },
+    {
+      "identity": "refinement/tide_dx250-l4-dt30",
+      "baseline_status": "completed",
+      "candidate_status": "completed",
+      "final_dye_kg": {
+        "baseline": {
+          "bay": 4.616263487766511,
+          "gate": 88.6062946150602,
+          "coast": 6.475655388441521
+        },
+        "candidate": {
+          "bay": 0.5679789497732938,
+          "gate": 98.42321743649563,
+          "coast": 0.977114385706484
+        },
+        "candidate_minus_baseline": {
+          "bay": -4.048284537993217,
+          "gate": 9.81692282143544,
+          "coast": -5.498541002735037
+        }
+      },
+      "max_velocity_difference_ms": 2.6372575998023784e-12,
+      "rms_velocity_difference_ms": 4.251025136644921e-13,
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 1.2079226507921703e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 1.2079226507921703e-05
+        },
+        "interface_m": {
+          "max_absolute": 1.745092959026806e-11,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.001745092959026806
+        },
+        "salinity_psu": {
+          "max_absolute": 2.984279490192421e-13,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 2.9842794901924208e-05
+        }
+      },
+      "gross_coast_dye": {
+        "gross_coast_dye_out_kg": {
+          "baseline": 6.808182419516165,
+          "candidate": 1.012952722479885,
+          "candidate_minus_baseline": -5.79522969703628
+        },
+        "gross_coast_dye_in_kg": {
+          "baseline": 0.030740522342788464,
+          "candidate": 0.0041491087499930844,
+          "candidate_minus_baseline": -0.02659141359279538
+        }
+      },
+      "iterations": {
+        "baseline_max": 12,
+        "candidate_max": 12,
+        "baseline_retractions": 0,
+        "candidate_retractions": 0
+      }
+    }
+  ],
+  "zero_dye_diagnostics": [
+    {
+      "label": "DonorCell/primary/density_exchange-l2-dt60-zero-dye",
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        },
+        "interface_m": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        },
+        "salinity_psu": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        }
+      },
+      "max_velocity_difference_ms": 0.0,
+      "actual_accepted_boundary_residuals": {
+        "old_max": [
+          9.652197263676499e-09,
+          9.95847670992589e-09,
+          1.945455352370118e-09,
+          4.797044844197836e-16
+        ],
+        "new_max": [
+          9.652197263676499e-09,
+          9.95847670992589e-09,
+          1.945455352370118e-09,
+          0.0
+        ]
+      },
+      "max_iteration_difference": 1.0
+    },
+    {
+      "label": "LimitedLinearMinmod/primary/density_exchange-l2-dt60-zero-dye",
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        },
+        "interface_m": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        },
+        "salinity_psu": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        }
+      },
+      "max_velocity_difference_ms": 0.0,
+      "actual_accepted_boundary_residuals": {
+        "old_max": [
+          9.02037555761126e-09,
+          9.996146133062211e-09,
+          2.0034995884543605e-09,
+          5.255065494444604e-16
+        ],
+        "new_max": [
+          9.02037555761126e-09,
+          9.996146133062211e-09,
+          2.0034995884543605e-09,
+          0.0
+        ]
+      },
+      "max_iteration_difference": 1.0
+    },
+    {
+      "label": "DonorCell/primary/density_exchange-l4-dt60-zero-dye",
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        },
+        "interface_m": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        },
+        "salinity_psu": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        }
+      },
+      "max_velocity_difference_ms": 0.0,
+      "actual_accepted_boundary_residuals": {
+        "old_max": [
+          4.1580747733860335e-09,
+          9.986795390659609e-09,
+          2.915641061917995e-09,
+          9.401991996186543e-16
+        ],
+        "new_max": [
+          4.1580747733860335e-09,
+          9.986795390659609e-09,
+          2.915641061917995e-09,
+          0.0
+        ]
+      },
+      "max_iteration_difference": 0.0
+    },
+    {
+      "label": "LimitedLinearMinmod/primary/density_exchange-l4-dt60-zero-dye",
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        },
+        "interface_m": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        },
+        "salinity_psu": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        }
+      },
+      "max_velocity_difference_ms": 0.0,
+      "actual_accepted_boundary_residuals": {
+        "old_max": [
+          4.155282340434496e-09,
+          9.998718297765663e-09,
+          3.015919958215818e-09,
+          1.2631918147689138e-15
+        ],
+        "new_max": [
+          4.155282340434496e-09,
+          9.998718297765663e-09,
+          3.015919958215818e-09,
+          0.0
+        ]
+      },
+      "max_iteration_difference": 0.0
+    },
+    {
+      "label": "DonorCell/primary/density_exchange-l8-dt60-zero-dye",
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        },
+        "interface_m": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        },
+        "salinity_psu": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        }
+      },
+      "max_velocity_difference_ms": 0.0,
+      "actual_accepted_boundary_residuals": {
+        "old_max": [
+          4.798678787665267e-09,
+          9.991062199787848e-09,
+          5.732790242518604e-09,
+          1.2429504007772758e-15
+        ],
+        "new_max": [
+          4.798678787665267e-09,
+          9.991062199787848e-09,
+          5.732790242518604e-09,
+          0.0
+        ]
+      },
+      "max_iteration_difference": 0.0
+    },
+    {
+      "label": "LimitedLinearMinmod/primary/density_exchange-l8-dt60-zero-dye",
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        },
+        "interface_m": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        },
+        "salinity_psu": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        }
+      },
+      "max_velocity_difference_ms": 0.0,
+      "actual_accepted_boundary_residuals": {
+        "old_max": [
+          4.029310218811588e-09,
+          9.974137071822042e-09,
+          5.4434856622265215e-09,
+          1.541170835935924e-15
+        ],
+        "new_max": [
+          4.029310218811588e-09,
+          9.974137071822042e-09,
+          5.4434856622265215e-09,
+          0.0
+        ]
+      },
+      "max_iteration_difference": 0.0
+    },
+    {
+      "label": "DonorCell/refinement/density_exchange-l2-dt15-zero-dye",
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        },
+        "interface_m": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        },
+        "salinity_psu": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        }
+      },
+      "max_velocity_difference_ms": 0.0,
+      "actual_accepted_boundary_residuals": {
+        "old_max": [
+          9.848434956438723e-09,
+          9.979803650139729e-09,
+          1.7780656946797535e-09,
+          9.925353934309172e-16
+        ],
+        "new_max": [
+          9.848434956438723e-09,
+          9.979803650139729e-09,
+          1.7780656946797535e-09,
+          0.0
+        ]
+      },
+      "max_iteration_difference": 0.0
+    },
+    {
+      "label": "LimitedLinearMinmod/refinement/density_exchange-l2-dt15-zero-dye",
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        },
+        "interface_m": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        },
+        "salinity_psu": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        }
+      },
+      "max_velocity_difference_ms": 0.0,
+      "actual_accepted_boundary_residuals": {
+        "old_max": [
+          9.985505755594204e-09,
+          9.977259907145708e-09,
+          1.8188863748491713e-09,
+          1.1877374415393985e-15
+        ],
+        "new_max": [
+          9.985505755594204e-09,
+          9.977259907145708e-09,
+          1.8188863748491713e-09,
+          0.0
+        ]
+      },
+      "max_iteration_difference": 0.0
+    },
+    {
+      "label": "DonorCell/refinement/density_exchange-l2-dt30-zero-dye",
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        },
+        "interface_m": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        },
+        "salinity_psu": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        }
+      },
+      "max_velocity_difference_ms": 0.0,
+      "actual_accepted_boundary_residuals": {
+        "old_max": [
+          9.548784873913974e-09,
+          9.988587734710563e-09,
+          1.776434999101184e-09,
+          7.109261214008732e-16
+        ],
+        "new_max": [
+          9.548784873913974e-09,
+          9.988587734710563e-09,
+          1.776434999101184e-09,
+          0.0
+        ]
+      },
+      "max_iteration_difference": 0.0
+    },
+    {
+      "label": "LimitedLinearMinmod/refinement/density_exchange-l2-dt30-zero-dye",
+      "boundary_differences_in_original_tolerance_units": {
+        "level_m": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        },
+        "interface_m": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        },
+        "salinity_psu": {
+          "max_absolute": 0.0,
+          "original_tolerance": 1e-08,
+          "maximum_tolerance_units": 0.0
+        }
+      },
+      "max_velocity_difference_ms": 0.0,
+      "actual_accepted_boundary_residuals": {
+        "old_max": [
+          9.532904243769735e-09,
+          9.983926574363977e-09,
+          1.8361205889050325e-09,
+          8.885736631404153e-16
+        ],
+        "new_max": [
+          9.532904243769735e-09,
+          9.983926574363977e-09,
+          1.8361205889050325e-09,
+          0.0
+        ]
+      },
+      "max_iteration_difference": 0.0
+    }
+  ],
+  "candidate_decisions": [
+    {
+      "identity": "fine_cfl/tide_dx125-l4-dt15",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 4801510,
+          "zero_slope": 5205517,
+          "no_outflow": 8533,
+          "dispersion_fallback": 0,
+          "port_fallback": 667704,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 2383129,
+          "zero_slope": 7623898,
+          "no_outflow": 8533,
+          "dispersion_fallback": 0,
+          "port_fallback": 667704,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.4494422303895139,
+          "zero_slope": 0.48725904367803696,
+          "no_outflow": 0.0007987259324491092,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.0625,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.9375
+        },
+        "dye": {
+          "reconstructed": 0.22307124489294658,
+          "zero_slope": 0.7136300291746043,
+          "no_outflow": 0.0007987259324491092,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.0625,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.9375
+        }
+      }
+    },
+    {
+      "identity": "fine_cfl/tide_dx125-l4-dt30",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 4651708,
+          "zero_slope": 5355230,
+          "no_outflow": 8502,
+          "dispersion_fallback": 0,
+          "port_fallback": 667696,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 2382797,
+          "zero_slope": 7624141,
+          "no_outflow": 8502,
+          "dispersion_fallback": 0,
+          "port_fallback": 667696,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.4354253282931154,
+          "zero_slope": 0.5012788379741678,
+          "no_outflow": 0.0007958337327166854,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.0625,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.9375
+        },
+        "dye": {
+          "reconstructed": 0.22304284060410726,
+          "zero_slope": 0.7136613256631761,
+          "no_outflow": 0.0007958337327166854,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.0625,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.9375
+        }
+      }
+    },
+    {
+      "identity": "fine_grid/tide_dx125-l4-dt15",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 2326783,
+          "zero_slope": 2676512,
+          "no_outflow": 4545,
+          "dispersion_fallback": 0,
+          "port_fallback": 333856,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 1191319,
+          "zero_slope": 3811976,
+          "no_outflow": 4545,
+          "dispersion_fallback": 0,
+          "port_fallback": 333856,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.43558880924710053,
+          "zero_slope": 0.501060337390971,
+          "no_outflow": 0.0008508533619284961,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.0625,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.9375
+        },
+        "dye": {
+          "reconstructed": 0.22302261304274898,
+          "zero_slope": 0.7136265335953226,
+          "no_outflow": 0.0008508533619284961,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.0625,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.9375
+        }
+      }
+    },
+    {
+      "identity": "fine_grid/tide_dx125-l4-dt7.5",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 2535551,
+          "zero_slope": 3182469,
+          "no_outflow": 5140,
+          "dispersion_fallback": 0,
+          "port_fallback": 381544,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 1361450,
+          "zero_slope": 4356570,
+          "no_outflow": 5140,
+          "dispersion_fallback": 0,
+          "port_fallback": 381544,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.4153438070052209,
+          "zero_slope": 0.5213142193298806,
+          "no_outflow": 0.0008419736648984128,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.0625,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.9375
+        },
+        "dye": {
+          "reconstructed": 0.223016545929172,
+          "zero_slope": 0.7136414804059296,
+          "no_outflow": 0.0008419736648984128,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.0625,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.9375
+        }
+      }
+    },
+    {
+      "identity": "fine_grid/tide_dx250-l4-dt15",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 554938,
+          "zero_slope": 779075,
+          "no_outflow": 1419,
+          "dispersion_fallback": 0,
+          "port_fallback": 190776,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 305140,
+          "zero_slope": 1028873,
+          "no_outflow": 1419,
+          "dispersion_fallback": 0,
+          "port_fallback": 190776,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.3636057470541368,
+          "zero_slope": 0.5104644976307292,
+          "no_outflow": 0.0009297553151339791,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.125,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.875
+        },
+        "dye": {
+          "reconstructed": 0.19993342978152387,
+          "zero_slope": 0.6741368149033421,
+          "no_outflow": 0.0009297553151339791,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.125,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.875
+        }
+      }
+    },
+    {
+      "identity": "primary/density_exchange-l2-dt60",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 69603,
+          "zero_slope": 98,
+          "no_outflow": 187,
+          "dispersion_fallback": 0,
+          "port_fallback": 23296,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 33738,
+          "zero_slope": 35963,
+          "no_outflow": 187,
+          "dispersion_fallback": 0,
+          "port_fallback": 23296,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.7469415350274725,
+          "zero_slope": 0.0010516826923076923,
+          "no_outflow": 0.00200678228021978,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        },
+        "dye": {
+          "reconstructed": 0.362057864010989,
+          "zero_slope": 0.38593535370879123,
+          "no_outflow": 0.00200678228021978,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        }
+      }
+    },
+    {
+      "identity": "primary/density_exchange-l2-dt60-zero-dye",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 69603,
+          "zero_slope": 98,
+          "no_outflow": 187,
+          "dispersion_fallback": 0,
+          "port_fallback": 23296,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 0,
+          "zero_slope": 69701,
+          "no_outflow": 187,
+          "dispersion_fallback": 0,
+          "port_fallback": 23296,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.7469415350274725,
+          "zero_slope": 0.0010516826923076923,
+          "no_outflow": 0.00200678228021978,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        },
+        "dye": {
+          "reconstructed": 0.0,
+          "zero_slope": 0.7479932177197802,
+          "no_outflow": 0.00200678228021978,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        }
+      }
+    },
+    {
+      "identity": "primary/density_exchange-l4-dt60",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 133556,
+          "zero_slope": 8532,
+          "no_outflow": 770,
+          "dispersion_fallback": 0,
+          "port_fallback": 47640,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 51,
+          "donor_budget_fallback": 11,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 34533,
+          "zero_slope": 107555,
+          "no_outflow": 770,
+          "dispersion_fallback": 0,
+          "port_fallback": 47640,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 51,
+          "donor_budget_fallback": 11,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.7008606213266163,
+          "zero_slope": 0.04477329974811083,
+          "no_outflow": 0.004040722082283795,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.00026763224181360204,
+          "donor_budget_fallback": 5.7724601175482786e-05,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.7496746431570109
+        },
+        "dye": {
+          "reconstructed": 0.18121851385390428,
+          "zero_slope": 0.5644154072208228,
+          "no_outflow": 0.004040722082283795,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.00026763224181360204,
+          "donor_budget_fallback": 5.7724601175482786e-05,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.7496746431570109
+        }
+      }
+    },
+    {
+      "identity": "primary/density_exchange-l4-dt60-zero-dye",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 133556,
+          "zero_slope": 8532,
+          "no_outflow": 770,
+          "dispersion_fallback": 0,
+          "port_fallback": 47640,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 51,
+          "donor_budget_fallback": 11,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 0,
+          "zero_slope": 142088,
+          "no_outflow": 770,
+          "dispersion_fallback": 0,
+          "port_fallback": 47640,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 51,
+          "donor_budget_fallback": 11,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.7008606213266163,
+          "zero_slope": 0.04477329974811083,
+          "no_outflow": 0.004040722082283795,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.00026763224181360204,
+          "donor_budget_fallback": 5.7724601175482786e-05,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.7496746431570109
+        },
+        "dye": {
+          "reconstructed": 0.0,
+          "zero_slope": 0.7456339210747271,
+          "no_outflow": 0.004040722082283795,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.00026763224181360204,
+          "donor_budget_fallback": 5.7724601175482786e-05,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.7496746431570109
+        }
+      }
+    },
+    {
+      "identity": "primary/density_exchange-l8-dt60",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 227201,
+          "zero_slope": 47493,
+          "no_outflow": 1701,
+          "dispersion_fallback": 0,
+          "port_fallback": 95296,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 9180,
+          "donor_budget_fallback": 313,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 68395,
+          "zero_slope": 206299,
+          "no_outflow": 1701,
+          "dispersion_fallback": 0,
+          "port_fallback": 95296,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 9180,
+          "donor_budget_fallback": 313,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.5960402325386165,
+          "zero_slope": 0.12459337222968435,
+          "no_outflow": 0.004462411853593015,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.02408285762256548,
+          "donor_budget_fallback": 0.0008211257555406313,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.7250960166218939
+        },
+        "dye": {
+          "reconstructed": 0.17942778290799194,
+          "zero_slope": 0.541205821860309,
+          "no_outflow": 0.004462411853593015,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.02408285762256548,
+          "donor_budget_fallback": 0.0008211257555406313,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.7250960166218939
+        }
+      }
+    },
+    {
+      "identity": "primary/density_exchange-l8-dt60-zero-dye",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 227201,
+          "zero_slope": 47493,
+          "no_outflow": 1701,
+          "dispersion_fallback": 0,
+          "port_fallback": 95296,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 9180,
+          "donor_budget_fallback": 313,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 0,
+          "zero_slope": 274694,
+          "no_outflow": 1701,
+          "dispersion_fallback": 0,
+          "port_fallback": 95296,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 9180,
+          "donor_budget_fallback": 313,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.5960402325386165,
+          "zero_slope": 0.12459337222968435,
+          "no_outflow": 0.004462411853593015,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.02408285762256548,
+          "donor_budget_fallback": 0.0008211257555406313,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.7250960166218939
+        },
+        "dye": {
+          "reconstructed": 0.0,
+          "zero_slope": 0.7206336047683009,
+          "no_outflow": 0.004462411853593015,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.02408285762256548,
+          "donor_budget_fallback": 0.0008211257555406313,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.7250960166218939
+        }
+      }
+    },
+    {
+      "identity": "primary/still_homogeneous-l1-dt60",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 0,
+          "zero_slope": 0,
+          "no_outflow": 2520,
+          "dispersion_fallback": 0,
+          "port_fallback": 840,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 0,
+          "zero_slope": 0,
+          "no_outflow": 2520,
+          "dispersion_fallback": 0,
+          "port_fallback": 840,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.0,
+          "zero_slope": 0.0,
+          "no_outflow": 0.75,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        },
+        "dye": {
+          "reconstructed": 0.0,
+          "zero_slope": 0.0,
+          "no_outflow": 0.75,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        }
+      }
+    },
+    {
+      "identity": "primary/still_homogeneous-l2-dt60",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 0,
+          "zero_slope": 0,
+          "no_outflow": 5040,
+          "dispersion_fallback": 0,
+          "port_fallback": 1680,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 0,
+          "zero_slope": 0,
+          "no_outflow": 5040,
+          "dispersion_fallback": 0,
+          "port_fallback": 1680,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.0,
+          "zero_slope": 0.0,
+          "no_outflow": 0.75,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        },
+        "dye": {
+          "reconstructed": 0.0,
+          "zero_slope": 0.0,
+          "no_outflow": 0.75,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        }
+      }
+    },
+    {
+      "identity": "primary/still_homogeneous-l4-dt60",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 0,
+          "zero_slope": 0,
+          "no_outflow": 10080,
+          "dispersion_fallback": 0,
+          "port_fallback": 3360,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 0,
+          "zero_slope": 0,
+          "no_outflow": 10080,
+          "dispersion_fallback": 0,
+          "port_fallback": 3360,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.0,
+          "zero_slope": 0.0,
+          "no_outflow": 0.75,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        },
+        "dye": {
+          "reconstructed": 0.0,
+          "zero_slope": 0.0,
+          "no_outflow": 0.75,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        }
+      }
+    },
+    {
+      "identity": "primary/still_homogeneous-l8-dt60",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 0,
+          "zero_slope": 0,
+          "no_outflow": 20160,
+          "dispersion_fallback": 0,
+          "port_fallback": 6720,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 0,
+          "zero_slope": 0,
+          "no_outflow": 20160,
+          "dispersion_fallback": 0,
+          "port_fallback": 6720,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.0,
+          "zero_slope": 0.0,
+          "no_outflow": 0.75,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        },
+        "dye": {
+          "reconstructed": 0.0,
+          "zero_slope": 0.0,
+          "no_outflow": 0.75,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        }
+      }
+    },
+    {
+      "identity": "primary/still_stratified-l2-dt60",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 0,
+          "zero_slope": 0,
+          "no_outflow": 5040,
+          "dispersion_fallback": 0,
+          "port_fallback": 1680,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 0,
+          "zero_slope": 0,
+          "no_outflow": 5040,
+          "dispersion_fallback": 0,
+          "port_fallback": 1680,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.0,
+          "zero_slope": 0.0,
+          "no_outflow": 0.75,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        },
+        "dye": {
+          "reconstructed": 0.0,
+          "zero_slope": 0.0,
+          "no_outflow": 0.75,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        }
+      }
+    },
+    {
+      "identity": "primary/still_stratified-l4-dt60",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 0,
+          "zero_slope": 0,
+          "no_outflow": 10080,
+          "dispersion_fallback": 0,
+          "port_fallback": 3360,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 0,
+          "zero_slope": 0,
+          "no_outflow": 10080,
+          "dispersion_fallback": 0,
+          "port_fallback": 3360,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.0,
+          "zero_slope": 0.0,
+          "no_outflow": 0.75,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        },
+        "dye": {
+          "reconstructed": 0.0,
+          "zero_slope": 0.0,
+          "no_outflow": 0.75,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        }
+      }
+    },
+    {
+      "identity": "primary/still_stratified-l8-dt60",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 0,
+          "zero_slope": 0,
+          "no_outflow": 20160,
+          "dispersion_fallback": 0,
+          "port_fallback": 6720,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 0,
+          "zero_slope": 0,
+          "no_outflow": 20160,
+          "dispersion_fallback": 0,
+          "port_fallback": 6720,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.0,
+          "zero_slope": 0.0,
+          "no_outflow": 0.75,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        },
+        "dye": {
+          "reconstructed": 0.0,
+          "zero_slope": 0.0,
+          "no_outflow": 0.75,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        }
+      }
+    },
+    {
+      "identity": "primary/tide_bottom-l1-dt60",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 23906,
+          "zero_slope": 38591,
+          "no_outflow": 101,
+          "dispersion_fallback": 0,
+          "port_fallback": 20866,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 51295,
+          "zero_slope": 11202,
+          "no_outflow": 101,
+          "dispersion_fallback": 0,
+          "port_fallback": 20866,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.2864228889101888,
+          "zero_slope": 0.46236700853062396,
+          "no_outflow": 0.0012101025591871944,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        },
+        "dye": {
+          "reconstructed": 0.6145763442921499,
+          "zero_slope": 0.1342135531486629,
+          "no_outflow": 0.0012101025591871944,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        }
+      }
+    },
+    {
+      "identity": "primary/tide_bottom-l2-dt60",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 48056,
+          "zero_slope": 76931,
+          "no_outflow": 209,
+          "dispersion_fallback": 0,
+          "port_fallback": 41732,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 51307,
+          "zero_slope": 73680,
+          "no_outflow": 209,
+          "dispersion_fallback": 0,
+          "port_fallback": 41732,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.2878845969519793,
+          "zero_slope": 0.46086336624173296,
+          "no_outflow": 0.0012520368062877408,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        },
+        "dye": {
+          "reconstructed": 0.30736005942681877,
+          "zero_slope": 0.4413879037668935,
+          "no_outflow": 0.0012520368062877408,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        }
+      }
+    },
+    {
+      "identity": "primary/tide_bottom-l4-dt60",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 108735,
+          "zero_slope": 141181,
+          "no_outflow": 476,
+          "dispersion_fallback": 0,
+          "port_fallback": 83464,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 51298,
+          "zero_slope": 198618,
+          "no_outflow": 476,
+          "dispersion_fallback": 0,
+          "port_fallback": 83464,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.3256943113198505,
+          "zero_slope": 0.42287992427873095,
+          "no_outflow": 0.0014257644014185756,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        },
+        "dye": {
+          "reconstructed": 0.15365307198313044,
+          "zero_slope": 0.594921163615451,
+          "no_outflow": 0.0014257644014185756,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        }
+      }
+    },
+    {
+      "identity": "primary/tide_bottom-l8-dt60",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 208736,
+          "zero_slope": 291174,
+          "no_outflow": 874,
+          "dispersion_fallback": 0,
+          "port_fallback": 166928,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 102633,
+          "zero_slope": 397277,
+          "no_outflow": 874,
+          "dispersion_fallback": 0,
+          "port_fallback": 166928,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.31261382152784434,
+          "zero_slope": 0.4360772309019457,
+          "no_outflow": 0.001308947570209911,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        },
+        "dye": {
+          "reconstructed": 0.15370848509537047,
+          "zero_slope": 0.5949825673344197,
+          "no_outflow": 0.001308947570209911,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        }
+      }
+    },
+    {
+      "identity": "primary/tide_constant-l4-dt60",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 108735,
+          "zero_slope": 141181,
+          "no_outflow": 476,
+          "dispersion_fallback": 0,
+          "port_fallback": 83464,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 105771,
+          "zero_slope": 144145,
+          "no_outflow": 476,
+          "dispersion_fallback": 0,
+          "port_fallback": 83464,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.3256943113198505,
+          "zero_slope": 0.42287992427873095,
+          "no_outflow": 0.0014257644014185756,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        },
+        "dye": {
+          "reconstructed": 0.3168162321479919,
+          "zero_slope": 0.43175800345058946,
+          "no_outflow": 0.0014257644014185756,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        }
+      }
+    },
+    {
+      "identity": "primary/tide_dx-l4-dt60",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 512480,
+          "zero_slope": 654731,
+          "no_outflow": 1285,
+          "dispersion_fallback": 0,
+          "port_fallback": 166928,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 266988,
+          "zero_slope": 900223,
+          "no_outflow": 1285,
+          "dispersion_fallback": 0,
+          "port_fallback": 166928,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.38375826703728555,
+          "zero_slope": 0.49027949175692515,
+          "no_outflow": 0.0009622412057893224,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.125,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.875
+        },
+        "dye": {
+          "reconstructed": 0.19992751365858333,
+          "zero_slope": 0.6741102451356273,
+          "no_outflow": 0.0009622412057893224,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.125,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.875
+        }
+      }
+    },
+    {
+      "identity": "primary/tide_mixing-l4-dt30",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 115988,
+          "zero_slope": 169657,
+          "no_outflow": 507,
+          "dispersion_fallback": 0,
+          "port_fallback": 95384,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 234542,
+          "zero_slope": 51103,
+          "no_outflow": 507,
+          "dispersion_fallback": 0,
+          "port_fallback": 95384,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.304002767759792,
+          "zero_slope": 0.4446683930218905,
+          "no_outflow": 0.0013288392183175375,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        },
+        "dye": {
+          "reconstructed": 0.6147309821353686,
+          "zero_slope": 0.13394017864631386,
+          "no_outflow": 0.0013288392183175375,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        }
+      }
+    },
+    {
+      "identity": "primary/tide_mixing-l4-dt60",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 108735,
+          "zero_slope": 141181,
+          "no_outflow": 476,
+          "dispersion_fallback": 0,
+          "port_fallback": 83464,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 205206,
+          "zero_slope": 44710,
+          "no_outflow": 476,
+          "dispersion_fallback": 0,
+          "port_fallback": 83464,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.3256943113198505,
+          "zero_slope": 0.42287992427873095,
+          "no_outflow": 0.0014257644014185756,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        },
+        "dye": {
+          "reconstructed": 0.6146542221796224,
+          "zero_slope": 0.13392001341895907,
+          "no_outflow": 0.0014257644014185756,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        }
+      }
+    },
+    {
+      "identity": "primary/tide_tolerance-l4-dt60",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 106462,
+          "zero_slope": 143454,
+          "no_outflow": 476,
+          "dispersion_fallback": 0,
+          "port_fallback": 83464,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 51278,
+          "zero_slope": 198638,
+          "no_outflow": 476,
+          "dispersion_fallback": 0,
+          "port_fallback": 83464,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.3188859867727403,
+          "zero_slope": 0.42968824882584106,
+          "no_outflow": 0.0014257644014185756,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        },
+        "dye": {
+          "reconstructed": 0.15359316591584396,
+          "zero_slope": 0.5949810696827375,
+          "no_outflow": 0.0014257644014185756,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        }
+      }
+    },
+    {
+      "identity": "primary/tide_top-l1-dt120",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 23493,
+          "zero_slope": 38994,
+          "no_outflow": 111,
+          "dispersion_fallback": 0,
+          "port_fallback": 20866,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 51292,
+          "zero_slope": 11195,
+          "no_outflow": 111,
+          "dispersion_fallback": 0,
+          "port_fallback": 20866,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.28147464775232434,
+          "zero_slope": 0.46719543755391546,
+          "no_outflow": 0.001329914693760184,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        },
+        "dye": {
+          "reconstructed": 0.6145404006517781,
+          "zero_slope": 0.13412968465446182,
+          "no_outflow": 0.001329914693760184,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        }
+      }
+    },
+    {
+      "identity": "primary/tide_top-l1-dt30",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 28925,
+          "zero_slope": 42509,
+          "no_outflow": 104,
+          "dispersion_fallback": 0,
+          "port_fallback": 23846,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 58632,
+          "zero_slope": 12802,
+          "no_outflow": 104,
+          "dispersion_fallback": 0,
+          "port_fallback": 23846,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.303247924180156,
+          "zero_slope": 0.44566174620481425,
+          "no_outflow": 0.0010903296150297744,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        },
+        "dye": {
+          "reconstructed": 0.6146942883502474,
+          "zero_slope": 0.1342153820347228,
+          "no_outflow": 0.0010903296150297744,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        }
+      }
+    },
+    {
+      "identity": "primary/tide_top-l1-dt60",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 23906,
+          "zero_slope": 38591,
+          "no_outflow": 101,
+          "dispersion_fallback": 0,
+          "port_fallback": 20866,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 51295,
+          "zero_slope": 11202,
+          "no_outflow": 101,
+          "dispersion_fallback": 0,
+          "port_fallback": 20866,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.2864228889101888,
+          "zero_slope": 0.46236700853062396,
+          "no_outflow": 0.0012101025591871944,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        },
+        "dye": {
+          "reconstructed": 0.6145763442921499,
+          "zero_slope": 0.1342135531486629,
+          "no_outflow": 0.0012101025591871944,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        }
+      }
+    },
+    {
+      "identity": "primary/tide_top-l2-dt120",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 51406,
+          "zero_slope": 73574,
+          "no_outflow": 216,
+          "dispersion_fallback": 0,
+          "port_fallback": 41732,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 51288,
+          "zero_slope": 73692,
+          "no_outflow": 216,
+          "dispersion_fallback": 0,
+          "port_fallback": 41732,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.30795312949295506,
+          "zero_slope": 0.44075289945365664,
+          "no_outflow": 0.0012939710533882872,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        },
+        "dye": {
+          "reconstructed": 0.30724623789897443,
+          "zero_slope": 0.44145979104763733,
+          "no_outflow": 0.0012939710533882872,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        }
+      }
+    },
+    {
+      "identity": "primary/tide_top-l2-dt30",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 57327,
+          "zero_slope": 85535,
+          "no_outflow": 214,
+          "dispersion_fallback": 0,
+          "port_fallback": 47692,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 58622,
+          "zero_slope": 84240,
+          "no_outflow": 214,
+          "dispersion_fallback": 0,
+          "port_fallback": 47692,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.30050637423467247,
+          "zero_slope": 0.4483718443344796,
+          "no_outflow": 0.001121781430847941,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        },
+        "dye": {
+          "reconstructed": 0.30729472448209344,
+          "zero_slope": 0.4415834940870586,
+          "no_outflow": 0.001121781430847941,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        }
+      }
+    },
+    {
+      "identity": "primary/tide_top-l2-dt60",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 48056,
+          "zero_slope": 76931,
+          "no_outflow": 209,
+          "dispersion_fallback": 0,
+          "port_fallback": 41732,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 51286,
+          "zero_slope": 73701,
+          "no_outflow": 209,
+          "dispersion_fallback": 0,
+          "port_fallback": 41732,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.2878845969519793,
+          "zero_slope": 0.46086336624173296,
+          "no_outflow": 0.0012520368062877408,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        },
+        "dye": {
+          "reconstructed": 0.3072342566855171,
+          "zero_slope": 0.44151370650819516,
+          "no_outflow": 0.0012520368062877408,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        }
+      }
+    },
+    {
+      "identity": "primary/tide_top-l4-dt120",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 108581,
+          "zero_slope": 141327,
+          "no_outflow": 484,
+          "dispersion_fallback": 0,
+          "port_fallback": 83464,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 51277,
+          "zero_slope": 198631,
+          "no_outflow": 484,
+          "dispersion_fallback": 0,
+          "port_fallback": 83464,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.32523303460174446,
+          "zero_slope": 0.42331723856992237,
+          "no_outflow": 0.0014497268283331737,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        },
+        "dye": {
+          "reconstructed": 0.15359017061247962,
+          "zero_slope": 0.5949601025591872,
+          "no_outflow": 0.0014497268283331737,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        }
+      }
+    },
+    {
+      "identity": "primary/tide_top-l4-dt30",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 115988,
+          "zero_slope": 169657,
+          "no_outflow": 507,
+          "dispersion_fallback": 0,
+          "port_fallback": 95384,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 58612,
+          "zero_slope": 227033,
+          "no_outflow": 507,
+          "dispersion_fallback": 0,
+          "port_fallback": 95384,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.304002767759792,
+          "zero_slope": 0.4446683930218905,
+          "no_outflow": 0.0013288392183175375,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        },
+        "dye": {
+          "reconstructed": 0.15362115239453158,
+          "zero_slope": 0.5950500083871508,
+          "no_outflow": 0.0013288392183175375,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        }
+      }
+    },
+    {
+      "identity": "primary/tide_top-l4-dt60",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 108735,
+          "zero_slope": 141181,
+          "no_outflow": 476,
+          "dispersion_fallback": 0,
+          "port_fallback": 83464,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 51278,
+          "zero_slope": 198638,
+          "no_outflow": 476,
+          "dispersion_fallback": 0,
+          "port_fallback": 83464,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.3256943113198505,
+          "zero_slope": 0.42287992427873095,
+          "no_outflow": 0.0014257644014185756,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        },
+        "dye": {
+          "reconstructed": 0.15359316591584396,
+          "zero_slope": 0.5949810696827375,
+          "no_outflow": 0.0014257644014185756,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        }
+      }
+    },
+    {
+      "identity": "primary/tide_top-l8-dt120",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 220215,
+          "zero_slope": 279709,
+          "no_outflow": 860,
+          "dispersion_fallback": 0,
+          "port_fallback": 166928,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 102560,
+          "zero_slope": 397364,
+          "no_outflow": 860,
+          "dispersion_fallback": 0,
+          "port_fallback": 166928,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.3298053651873862,
+          "zero_slope": 0.4189066543659542,
+          "no_outflow": 0.0012879804466596376,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        },
+        "dye": {
+          "reconstructed": 0.1535991565225726,
+          "zero_slope": 0.5951128630307677,
+          "no_outflow": 0.0012879804466596376,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        }
+      }
+    },
+    {
+      "identity": "primary/tide_top-l8-dt30",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 224051,
+          "zero_slope": 347302,
+          "no_outflow": 951,
+          "dispersion_fallback": 0,
+          "port_fallback": 190768,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 117210,
+          "zero_slope": 454143,
+          "no_outflow": 951,
+          "dispersion_fallback": 0,
+          "port_fallback": 190768,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.29361711607816826,
+          "zero_slope": 0.4551366057200369,
+          "no_outflow": 0.0012462782017948503,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        },
+        "dye": {
+          "reconstructed": 0.15360280550197097,
+          "zero_slope": 0.5951509162962342,
+          "no_outflow": 0.0012462782017948503,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        }
+      }
+    },
+    {
+      "identity": "primary/tide_top-l8-dt60",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 208736,
+          "zero_slope": 291174,
+          "no_outflow": 874,
+          "dispersion_fallback": 0,
+          "port_fallback": 166928,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 102564,
+          "zero_slope": 397346,
+          "no_outflow": 874,
+          "dispersion_fallback": 0,
+          "port_fallback": 166928,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.31261382152784434,
+          "zero_slope": 0.4360772309019457,
+          "no_outflow": 0.001308947570209911,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        },
+        "dye": {
+          "reconstructed": 0.15360514712930126,
+          "zero_slope": 0.5950859053004889,
+          "no_outflow": 0.001308947570209911,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        }
+      }
+    },
+    {
+      "identity": "refinement/density_exchange-l2-dt15",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 71201,
+          "zero_slope": 144,
+          "no_outflow": 199,
+          "dispersion_fallback": 0,
+          "port_fallback": 23848,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 34465,
+          "zero_slope": 36880,
+          "no_outflow": 199,
+          "dispersion_fallback": 0,
+          "port_fallback": 23848,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.7464043106340155,
+          "zero_slope": 0.0015095605501509561,
+          "no_outflow": 0.002086128815833613,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        },
+        "dye": {
+          "reconstructed": 0.3612986413955049,
+          "zero_slope": 0.38661522978866153,
+          "no_outflow": 0.002086128815833613,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        }
+      }
+    },
+    {
+      "identity": "refinement/density_exchange-l2-dt15-zero-dye",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 71201,
+          "zero_slope": 144,
+          "no_outflow": 199,
+          "dispersion_fallback": 0,
+          "port_fallback": 23848,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 0,
+          "zero_slope": 71345,
+          "no_outflow": 199,
+          "dispersion_fallback": 0,
+          "port_fallback": 23848,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.7464043106340155,
+          "zero_slope": 0.0015095605501509561,
+          "no_outflow": 0.002086128815833613,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        },
+        "dye": {
+          "reconstructed": 0.0,
+          "zero_slope": 0.7479138711841664,
+          "no_outflow": 0.002086128815833613,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        }
+      }
+    },
+    {
+      "identity": "refinement/density_exchange-l2-dt30",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 70989,
+          "zero_slope": 354,
+          "no_outflow": 201,
+          "dispersion_fallback": 0,
+          "port_fallback": 23848,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 34465,
+          "zero_slope": 36878,
+          "no_outflow": 201,
+          "dispersion_fallback": 0,
+          "port_fallback": 23848,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.7441819020462932,
+          "zero_slope": 0.0037110030191211,
+          "no_outflow": 0.0021070949345857095,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        },
+        "dye": {
+          "reconstructed": 0.3612986413955049,
+          "zero_slope": 0.3865942636699094,
+          "no_outflow": 0.0021070949345857095,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        }
+      }
+    },
+    {
+      "identity": "refinement/density_exchange-l2-dt30-zero-dye",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 70989,
+          "zero_slope": 354,
+          "no_outflow": 201,
+          "dispersion_fallback": 0,
+          "port_fallback": 23848,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 0,
+          "zero_slope": 71343,
+          "no_outflow": 201,
+          "dispersion_fallback": 0,
+          "port_fallback": 23848,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.7441819020462932,
+          "zero_slope": 0.0037110030191211,
+          "no_outflow": 0.0021070949345857095,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        },
+        "dye": {
+          "reconstructed": 0.0,
+          "zero_slope": 0.7478929050654143,
+          "no_outflow": 0.0021070949345857095,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        }
+      }
+    },
+    {
+      "identity": "refinement/tide_dt15-l4-dt15",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 110329,
+          "zero_slope": 175333,
+          "no_outflow": 514,
+          "dispersion_fallback": 0,
+          "port_fallback": 95392,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 58618,
+          "zero_slope": 227044,
+          "no_outflow": 514,
+          "dispersion_fallback": 0,
+          "port_fallback": 95392,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.2891463644750084,
+          "zero_slope": 0.4595065623951694,
+          "no_outflow": 0.0013470731298222073,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        },
+        "dye": {
+          "reconstructed": 0.1536239936262999,
+          "zero_slope": 0.5950289332438778,
+          "no_outflow": 0.0013470731298222073,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.25,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.75
+        }
+      }
+    },
+    {
+      "identity": "refinement/tide_dx125-l4-dt30",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 1599466,
+          "zero_slope": 1823576,
+          "no_outflow": 1584678,
+          "dispersion_fallback": 0,
+          "port_fallback": 333848,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 811215,
+          "zero_slope": 2611827,
+          "no_outflow": 1584678,
+          "dispersion_fallback": 0,
+          "port_fallback": 333848,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.29943754343293955,
+          "zero_slope": 0.3413933886079893,
+          "no_outflow": 0.2966690679590712,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.0625,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.9375
+        },
+        "dye": {
+          "reconstructed": 0.1518683278018739,
+          "zero_slope": 0.4889626042390549,
+          "no_outflow": 0.2966690679590712,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.0625,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.9375
+        }
+      }
+    },
+    {
+      "identity": "refinement/tide_dx125-l4-dt60",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 2168928,
+          "zero_slope": 2834140,
+          "no_outflow": 4652,
+          "dispersion_fallback": 0,
+          "port_fallback": 333848,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 1191423,
+          "zero_slope": 3811645,
+          "no_outflow": 4652,
+          "dispersion_fallback": 0,
+          "port_fallback": 333848,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.406047063334212,
+          "zero_slope": 0.5305820313436055,
+          "no_outflow": 0.0008709053221825501,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.0625,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.9375
+        },
+        "dye": {
+          "reconstructed": 0.22304742727229157,
+          "zero_slope": 0.7135816674055259,
+          "no_outflow": 0.0008709053221825501,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.0625,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.9375
+        }
+      }
+    },
+    {
+      "identity": "refinement/tide_dx250-l4-dt30",
+      "available": true,
+      "scope": "Last accepted native advance only; rejected Picard trials excluded",
+      "counts": {
+        "salt": {
+          "reconstructed": 539518,
+          "zero_slope": 627697,
+          "no_outflow": 1281,
+          "dispersion_fallback": 0,
+          "port_fallback": 166928,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        },
+        "dye": {
+          "reconstructed": 266997,
+          "zero_slope": 900218,
+          "no_outflow": 1281,
+          "dispersion_fallback": 0,
+          "port_fallback": 166928,
+          "topology_fallback": 0,
+          "junction_buffer_fallback": 0,
+          "dry_fallback": 0,
+          "donor_budget_fallback": 0,
+          "invalid_partition_fallback": 0
+        }
+      },
+      "fractions": {
+        "salt": {
+          "reconstructed": 0.4040050201284386,
+          "zero_slope": 0.4700357339691364,
+          "no_outflow": 0.0009592459024249976,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.125,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.875
+        },
+        "dye": {
+          "reconstructed": 0.19993425309115306,
+          "zero_slope": 0.6741065010064219,
+          "no_outflow": 0.0009592459024249976,
+          "dispersion_fallback": 0.0,
+          "port_fallback": 0.125,
+          "topology_fallback": 0.0,
+          "junction_buffer_fallback": 0.0,
+          "dry_fallback": 0.0,
+          "donor_budget_fallback": 0.0,
+          "invalid_partition_fallback": 0.0,
+          "eligible": 0.875
+        }
+      }
+    }
+  ],
+  "comparison_sha256": "24b1226cc6a24e6b5a760c51506f9054687879b999c89fba8355ec471d9b7457"
+}

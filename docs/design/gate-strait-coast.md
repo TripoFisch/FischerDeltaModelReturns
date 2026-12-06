@@ -67,10 +67,38 @@ mixing. All 24 cases match the independent discrete donor-cell solution and
 conserve dye, yet show substantial artificial spreading. Finer cells improve
 shape errors; smaller fixed-grid transport steps increase this scheme's
 diffusion. The private extraction leaves three coupled replays byte-identical.
-A [bounded reconstruction proposal](../../tools/validation/gate_transport_controls/evidence/next-transport-candidate.md)
-defines the next comparison; it has not been implemented. The separate
-alternating hydraulic error remains an unresolved investigation, not something
-to mask by tuning scalar mixing.
+The separate [opt-in reconstruction comparison](../../tools/validation/gate_transport_candidate/RESULTS.md)
+improves all 96 prescribed-carrier groups, with donor cell still the default.
+Its 94 coupled controls close their budgets while retaining the hydraulic
+anomaly; changed coupled retention is not a demonstrated accuracy improvement. The
+[hydraulic diagnosis](../../tools/validation/gate_hydraulic_diagnostic/RESULTS.md)
+now predicts and reproduces a growing grid mode from repeating unequal native
+steps. Equal partition suppresses the exposed oscillation but fails a broader
+changing-clock stability test. It remains a feature-gated diagnostic, with
+unchanged production defaults. The separate
+[barotropic midpoint study](../../tools/validation/gate_barotropic_midpoint/RESULTS.md)
+now preserves a common energy balance on fixed positive geometry, including an
+explicit prescribed-boundary work ledger. Its 30 manufactured graph cases pass
+the frozen checks and time refinement gives second-order convergence, while
+coarse retained clocks still produce large phase/state errors. Accurate timing,
+nonlinear depth, moving layers, density and wet/dry transitions require further
+work. Scalar mixing must not be tuned to hide an unstable current field.
+
+The subsequent [time-accuracy controls](../../tools/validation/gate_midpoint_accuracy/RESULTS.md)
+address timing within that same fixed-coefficient manufactured model. All 30
+source IDs remain represented by 21 exact graph inputs plus a separate
+oscillator. Step doubling accepts two actual midpoint half steps, with rejected
+trials contributing no transfers or work. All 22 adaptive controls meet the
+predeclared 2.5% maximum common-time energy-weighted state-error target; the
+worst error is 1.60466% against the exact semidiscrete solution. Integration
+cost is 378.44 CPU seconds across the cohort, 3.22 times the finer fixed-step
+control. All 66 ordinary runs finish; a separate intentional cap control
+refuses with unchanged state and zero committed exchanges. The target is a
+global norm, not a pointwise bound or a continuum/field-skill claim. Fixed
+positive geometry remains essential; nonlinear geometry, density feedback,
+wet/dry transitions and real parent coupling still require their own numerical
+contracts and tests. Neither this standalone controller nor its midpoint
+operator is selected by the native layered solver.
 
 Reuse [`fdmr_math::layered`](../../crates/fdmr-math/src/layered.rs): it evolves N-layer area, face momentum, salinity and a passive dissolved tracer with density pressure, interfacial stress, entrainment, bed/bank friction, wind and reversing level ports. Its temperature is currently one block parameter, and its along-channel momentum is scalar. The [`Layered` Python binding](../../crates/fdmr-py/src/lib.rs) exposes this research solver. The older [`layered.Coupled`](../../python/fdmr_plugins/layered.py) targets a Saint-Venant network and carries residual water to the next step; it is distinct from the finite-column prototype above. Complete regional mesh-side momentum/heat and scalar exchange contracts still need design and tests.
 

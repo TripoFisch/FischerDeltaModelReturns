@@ -1,0 +1,24 @@
+candidate-native-a.tar.gz: OK
+compare-native-a.py: OK
+native-a.sh: OK
+baseline.tar.gz: OK
+   Compiling fdmr-math v1.2.0 (/srv/fdmr-compute/research/gate-transport-candidate-20261206a/candidate-native-a/crates/fdmr-math)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.73s
+     Running unittests src/lib.rs (target-candidate-a/debug/build/fdmr-math/dfbbd8ed870fed39/out/fdmr_math-dfbbd8ed870fed39)
+
+running 26 tests
+test layered::limited_transport_tests::constant_concentration_tracks_divergent_and_convergent_nonuniform_water ... 
+thread 'layered::limited_transport_tests::constant_concentration_tracks_divergent_and_convergent_nonuniform_water' (218577) panicked at crates/fdmr-math/src/layered/limited_transport_tests.rs:199:13:
+assertion `left == right` failed
+  left: 6
+ right: 10
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test layered::limited_transport_tests::dry_duplicate_self_loop_and_junction_buffer_stencils_are_explicit_fallbacks ... ok
+test layered::limited_transport_tests::exhaustion_roundoff_refuses_whole_partition_without_changing_water ... ok
+test layered::limited_transport_tests::invalid_scalar_slope_falls_back_independently_before_any_face_is_booked ... ok
+test layered::limited_transport_tests::nonzero_dispersion_and_zero_slopes_preserve_original_arithmetic_bitwise ... ok
+test layered::limited_transport_tests::port_fanout_drain_and_reversal_keep_exact_gross_ledgers ... ok
+test layered::limited_transport_tests::rational_nonuniform_two_outgoing_strips_and_exhaustion_use_accepted_water ... ok
+test layered::limited_transport_tests::salt_and_dye_independence_vertical_exchange_and_clone_continuation ... ok
+test layered::tests::an_arrested_wedge_is_as_long_as_schijf_and_schonfeld_say ... 

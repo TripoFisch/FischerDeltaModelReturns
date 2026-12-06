@@ -1,0 +1,204 @@
+{
+  "declared_utc": "2026-12-06T09:32:44.478259+00:00",
+  "scope": "Read-only reporting of original predeclared dt/dx/layer/tolerance comparisons; no new model cases, parameters or score selection",
+  "source_sha256": "a9ea36d3576ab75958ef937cb65bb4e230f0debd3bc52f750e2bb8624d64e355",
+  "pair_count": 39,
+  "pairs": [
+    {
+      "kind": "exchange_step",
+      "coarse": "primary/tide_top-l1-dt120",
+      "fine": "primary/tide_top-l1-dt60"
+    },
+    {
+      "kind": "exchange_step",
+      "coarse": "primary/tide_top-l1-dt60",
+      "fine": "primary/tide_top-l1-dt30"
+    },
+    {
+      "kind": "exchange_step",
+      "coarse": "primary/tide_top-l2-dt120",
+      "fine": "primary/tide_top-l2-dt60"
+    },
+    {
+      "kind": "exchange_step",
+      "coarse": "primary/tide_top-l2-dt60",
+      "fine": "primary/tide_top-l2-dt30"
+    },
+    {
+      "kind": "exchange_step",
+      "coarse": "primary/tide_top-l4-dt120",
+      "fine": "primary/tide_top-l4-dt60"
+    },
+    {
+      "kind": "exchange_step",
+      "coarse": "primary/tide_top-l4-dt60",
+      "fine": "primary/tide_top-l4-dt30"
+    },
+    {
+      "kind": "exchange_step",
+      "coarse": "primary/tide_top-l8-dt120",
+      "fine": "primary/tide_top-l8-dt60"
+    },
+    {
+      "kind": "exchange_step",
+      "coarse": "primary/tide_top-l8-dt60",
+      "fine": "primary/tide_top-l8-dt30"
+    },
+    {
+      "kind": "layer_count",
+      "coarse": "primary/tide_top-l1-dt60",
+      "fine": "primary/tide_top-l2-dt60"
+    },
+    {
+      "kind": "layer_count",
+      "coarse": "primary/tide_top-l2-dt60",
+      "fine": "primary/tide_top-l4-dt60"
+    },
+    {
+      "kind": "layer_count",
+      "coarse": "primary/tide_top-l4-dt60",
+      "fine": "primary/tide_top-l8-dt60"
+    },
+    {
+      "kind": "layer_count",
+      "coarse": "primary/tide_bottom-l1-dt60",
+      "fine": "primary/tide_bottom-l2-dt60"
+    },
+    {
+      "kind": "layer_count",
+      "coarse": "primary/tide_bottom-l2-dt60",
+      "fine": "primary/tide_bottom-l4-dt60"
+    },
+    {
+      "kind": "layer_count",
+      "coarse": "primary/tide_bottom-l4-dt60",
+      "fine": "primary/tide_bottom-l8-dt60"
+    },
+    {
+      "kind": "layer_count",
+      "coarse": "primary/still_homogeneous-l1-dt60",
+      "fine": "primary/still_homogeneous-l2-dt60"
+    },
+    {
+      "kind": "layer_count",
+      "coarse": "primary/still_homogeneous-l2-dt60",
+      "fine": "primary/still_homogeneous-l4-dt60"
+    },
+    {
+      "kind": "layer_count",
+      "coarse": "primary/still_homogeneous-l4-dt60",
+      "fine": "primary/still_homogeneous-l8-dt60"
+    },
+    {
+      "kind": "layer_count",
+      "coarse": "primary/still_stratified-l2-dt60",
+      "fine": "primary/still_stratified-l4-dt60"
+    },
+    {
+      "kind": "layer_count",
+      "coarse": "primary/still_stratified-l4-dt60",
+      "fine": "primary/still_stratified-l8-dt60"
+    },
+    {
+      "kind": "layer_count",
+      "coarse": "primary/density_exchange-l2-dt60",
+      "fine": "primary/density_exchange-l4-dt60"
+    },
+    {
+      "kind": "layer_count",
+      "coarse": "primary/density_exchange-l4-dt60",
+      "fine": "primary/density_exchange-l8-dt60"
+    },
+    {
+      "kind": "exchange_step",
+      "coarse": "primary/tide_mixing-l4-dt60",
+      "fine": "primary/tide_mixing-l4-dt30"
+    },
+    {
+      "kind": "exchange_step",
+      "coarse": "primary/tide_top-l4-dt30",
+      "fine": "refinement/tide_dt15-l4-dt15"
+    },
+    {
+      "kind": "exchange_step",
+      "coarse": "primary/tide_dx-l4-dt60",
+      "fine": "refinement/tide_dx250-l4-dt30"
+    },
+    {
+      "kind": "exchange_step",
+      "coarse": "refinement/tide_dx250-l4-dt30",
+      "fine": "fine_grid/tide_dx250-l4-dt15"
+    },
+    {
+      "kind": "exchange_step",
+      "coarse": "refinement/tide_dx125-l4-dt60",
+      "fine": "refinement/tide_dx125-l4-dt30"
+    },
+    {
+      "kind": "exchange_step",
+      "coarse": "refinement/tide_dx125-l4-dt30",
+      "fine": "fine_grid/tide_dx125-l4-dt15"
+    },
+    {
+      "kind": "exchange_step",
+      "coarse": "fine_grid/tide_dx125-l4-dt15",
+      "fine": "fine_grid/tide_dx125-l4-dt7.5"
+    },
+    {
+      "kind": "exchange_step",
+      "coarse": "primary/density_exchange-l2-dt60",
+      "fine": "refinement/density_exchange-l2-dt30"
+    },
+    {
+      "kind": "exchange_step",
+      "coarse": "refinement/density_exchange-l2-dt30",
+      "fine": "refinement/density_exchange-l2-dt15"
+    },
+    {
+      "kind": "native_courant",
+      "coarse": "refinement/tide_dx125-l4-dt30",
+      "fine": "fine_cfl/tide_dx125-l4-dt30"
+    },
+    {
+      "kind": "native_courant",
+      "coarse": "fine_grid/tide_dx125-l4-dt15",
+      "fine": "fine_cfl/tide_dx125-l4-dt15"
+    },
+    {
+      "kind": "cell_length",
+      "coarse": "primary/tide_top-l4-dt60",
+      "fine": "primary/tide_dx-l4-dt60"
+    },
+    {
+      "kind": "cell_length",
+      "coarse": "primary/tide_dx-l4-dt60",
+      "fine": "refinement/tide_dx125-l4-dt60"
+    },
+    {
+      "kind": "cell_length",
+      "coarse": "primary/tide_top-l4-dt30",
+      "fine": "refinement/tide_dx250-l4-dt30"
+    },
+    {
+      "kind": "cell_length",
+      "coarse": "refinement/tide_dx250-l4-dt30",
+      "fine": "refinement/tide_dx125-l4-dt30"
+    },
+    {
+      "kind": "cell_length",
+      "coarse": "refinement/tide_dt15-l4-dt15",
+      "fine": "fine_grid/tide_dx250-l4-dt15"
+    },
+    {
+      "kind": "cell_length",
+      "coarse": "fine_grid/tide_dx250-l4-dt15",
+      "fine": "fine_grid/tide_dx125-l4-dt15"
+    },
+    {
+      "kind": "boundary_tolerance",
+      "coarse": "primary/tide_top-l4-dt60",
+      "fine": "primary/tide_tolerance-l4-dt60"
+    }
+  ],
+  "outcome_inspection": "Cohort completion status observed; no coupled numeric outcomes inspected before this list"
+}

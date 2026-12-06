@@ -1,6 +1,6 @@
 # What this version actually models
 
-Reviewed against the source and regional settings on **5 December 2026**. This
+Reviewed against the source and regional settings on **6 December 2026**. This
 page separates the default model, selectable alternatives and research. A feature
 being present in the repository is not proof that a published cycle used it:
 inspect that cycle's `index.json`, model-version selection and input provenance.
@@ -245,12 +245,34 @@ seven-pair score is unchanged. Subsequent reports separate expanded support,
 fixed support and revised observations instead of treating a changing aggregate
 as an improvement to the forecast.
 
-The actual 05:05 UTC capture now verifies 39 supplemental-baseline pairs at
-seven sites over 15–105 minutes of lead. All earlier seven and nineteen accepted
-values are unchanged. Expanded MAE is 223.358 µS/cm for once-initialized versus
-226.738 for free/native forecasts. Initialization still harms both fixed earlier
-samples and the interior, where 24-hour repeat is best. The changed aggregate
-does not justify promotion; 1,260 target timestamps remain pending.
+The [scheduled observation arrivals](https://tripofisch.com/sturgeon/lab-notebook/salinity-arrivals-20261206.html)
+now include the actual 10:05 UTC capture: 197 supplemental-baseline pairs across
+all eight sites. All 172 T09 and 39 T05 pairs remain unchanged; added station/time
+support changes the aggregate. MAE is 356.90 µS/cm for the free run, 377.37 for
+once-initialized, 381.13 for native cadence and 229.07 for 24-hour repeat. The
+native-versus-free penalty is concentrated at PCT; it is not a broad interior
+change. Initialization's small early
+aggregate advantage has disappeared. The original stored-baseline ANH cohort
+is scored separately, and repeat also wins there. These correlated early hours
+do not establish later-lead skill. Empty horizons and all harms remain visible.
+
+The frozen hydraulic carrier ends December 19 at 08:00 UTC, supplying 317 of
+the requested 336 hours from this experiment's December 6 03:00 UTC origin.
+Its operational driver used Pacific midnight plus fourteen days; a later
+research origin exposes the 19-hour gap. This is a carrier-clock limit, not a
+finding about an external provider's forecast horizon. The frozen contest is
+unchanged; [issue #267](https://github.com/TripoFisch/FischerDeltaModelReturns/issues/267)
+tracks origin-relative coverage and explicit per-source validity for future
+issuances. The bounded remote observation timer continues independently of
+the laptop and retains actual acquisition times and revisions.
+
+New publications from the operational Delta driver report `forecast_coverage`: the requested UTC targets,
+native channel-flow and EC record axes, and actual written field-file axes.
+This exposes short tails, missing intervals and padded EC without extending the
+model run. The check reads shapes and headers; finite values and provider
+validity remain separate, unassessed properties. Ordinary partial publications
+carry a compact problem instead of failing the whole cycle. See the
+[format contract](format.md) for the scope and explicit strict-call behavior.
 
 The [Bay–Gate–coast experiment](design/gate-strait-coast.md) now has a bounded
 synthetic coupling prototype. The native layered solver carries one passive
@@ -275,9 +297,64 @@ artificial spreading: after one reversing cycle, 48.31% of dye lies outside its
 original 1 km support on the 125 m / Courant 0.002 grid, although the exact
 solution returns to its starting shape. Refinement helps; smaller transport
 steps at a fixed grid worsen this scheme's spreading. Three coupled replays
-are byte-identical after the private kernel extraction. A bounded higher-order
-candidate is proposed, not implemented or promoted. Separately, the retained
-hydraulic anomaly has alternating face/time errors; its cause remains unresolved.
+are byte-identical after the private kernel extraction.
+
+The [opt-in minmod reconstruction](../tools/validation/gate_transport_candidate/RESULTS.md)
+reduces that outside-support fraction from 48.31% to 25.84%, and the fraction
+beyond a further 250 m buffer from 29.26% to 8.36%. All 96 prescribed-carrier
+case/profile/layer groups improve against their exact transport solution.
+The default remains donor cell. Unsupported ports, junction stencils, dry
+layers and configured horizontal dispersion retain the complete donor update;
+the two scalars choose slopes independently and use the same accepted water.
+
+All 94 frozen coupled runs complete with closed water/salt/dye ledgers. The 42
+untouched baseline runs retain 707 bitwise-identical scientific arrays. Coupled
+dye retention changes markedly, but the known hydraulic timestep anomaly remains;
+changed salt reconstruction also changes density-driven velocities. These are
+numerical behavior comparisons, not observed accuracy gains. The scalar and
+hydraulic questions remain separate tests.
+
+Warmed public-API timing tests retain 54 balanced samples with identical
+default state/port hashes and native step counts. In the two channel fixtures,
+the default costs about 1–2% more and opt-in reconstruction about 39–44% more
+than the untouched implementation. Junction timings are noisy and do not
+support a speed claim. These are specific fixture costs, not a forecast of
+whole-system throughput. The unchanged default also matches its 7,795-record
+native witness with diagnostic support both excluded and compiled in.
+
+The [hydraulic timing diagnosis](../tools/validation/gate_hydraulic_diagnostic/RESULTS.md)
+identifies amplification from the sequence of pressure/continuity steps. A
+predicted grid mode grows in both the coupled case and a prescribed-boundary
+replay, despite individual CFL compliance and closed inventories. Equal step
+partition greatly reduces the exposed error, but a predeclared changing-clock
+control still grows, and substantial phase/amplitude error remains. The native
+trace and retiming switch are confined to the `hydraulic-diagnostics` build
+feature; production defaults are unchanged.
+
+The separate [barotropic midpoint prototype](../tools/validation/gate_barotropic_midpoint/RESULTS.md)
+preserves a common discrete energy across changing steps on fixed positive
+geometry. All 30 manufactured graph cases and the oscillator pass their frozen
+accounting checks; a prescribed boundary/source test closes its explicit work
+ledger. Time refinement gives the expected second-order error reduction.
+However, the retained coarse clocks still have final relative state errors of
+0.286–1.979. Stable energy does not establish correct timing. This standalone
+linear prototype changes neither native hydraulics nor production defaults;
+nonlinear geometry, layered density, wetting/drying and tracer transport are
+outside this experiment.
+
+The [separate time-accuracy controls](../tools/validation/gate_midpoint_accuracy/RESULTS.md)
+retain all 30 original source IDs, deduplicated by complete input identity into
+21 graph experiments plus a separate oscillator. All 22 adaptive controls meet
+the frozen 2.5% maximum common-time weighted state-error target; the worst is
+1.60466% against the exact solution of the same spatial discretization. The
+controller accepts two actual midpoint half steps and books no water or work
+from rejected trials. Its integration CPU cost is 3.22 times the finer fixed
+control's cost across this cohort. This global error norm is not a pointwise
+velocity/level guarantee, and the single-run cost is not a system benchmark.
+Spatial dispersion, nonlinear changing geometry, stratification, wet/dry
+limiting and real Bay/coast coupling remain unvalidated. The result advances
+the standalone numerical prototype; it does not change native hydraulics or
+establish observed Gate skill.
 
 The [Columbia coast, bar-wave and habitat plan](design/columbia-coast-waves-habitat.md)
 extends the same conservation contracts to estuary outflow, plume return and a

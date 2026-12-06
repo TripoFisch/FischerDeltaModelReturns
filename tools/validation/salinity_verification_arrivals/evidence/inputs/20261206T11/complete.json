@@ -1,0 +1,203 @@
+{
+  "identity": {
+    "plan_sha256": "9f59153ba75c34fb8138047959925783dab11854c6033e53e08774dca297d4fb",
+    "code_sha256": "4859829f91ccbefb2d0c2e589901fa5eac23005e07b38dc451d639fcbbbaa8d9",
+    "methods_sha256": "643a5987460342ee28ce9d3404ab5e11ecbc2eb7799c8e1d873ca338588ba090",
+    "qa_version": "cdec_exact_blank_flag_range_v1"
+  },
+  "attempt": "attempt-001",
+  "manifest": {
+    "normalized.json": "5d9bfc48a2ede1f98976461aa79bfc36efb9b7badab1331239cc35d076180221",
+    "original_store_capture.json": "be280e77c4bab5d4b2909f856f4c4e5c88268fa2d381926e268d59a06702c3ce",
+    "raw.json": "1f2b046f0df8620c49482658d9f8b673d27340fda2c44c556167fed3b33ebd55",
+    "receipt.json": "934f75f8613a16fa278b612235e6746fbe95f8464c2cbc5b609b085bb3068d60",
+    "request.json": "ad5f0174d894b36e9aba89f33db78c79b2a47e50554f6e925c3ffc1efb71104c",
+    "revisions.json": "bfaed714d3572690e41819e14ebd6b00e12ad52ca7be227fbe1074700225f5d7",
+    "summary.json": "da2e0e948193a8a3d9928921052af4d9f4128ae2152ecd480117121b20b5da60",
+    "supplemental_preorigin_primary_s6.json": "cb395337fae4f1ad4a7fd3713d27e202052c37fa79156c7d9b191254ddd7cd43",
+    "support.npz": "45ac7addafd3d5cab1d85108bce45111eb3d2cb94bd2c1c6438a2bd278ebd593"
+  },
+  "summary": {
+    "capture": "20261206T11",
+    "cutoff": 1796554800,
+    "cutoff_utc": "2026-12-06T11:00:00+00:00",
+    "received_at": 1796555100,
+    "prediction_sha256": "ecc85b3998c408212a811301c0065efac1f691ec21ec98b63bfe0d3b35924e19",
+    "qa_version": "cdec_exact_blank_flag_range_v1",
+    "elapsed_target_times": 32,
+    "pending_target_times": 1236,
+    "accepted_observations": 223,
+    "versions": {
+      "original_store_capture": {
+        "common_pairs": 27,
+        "station_support": {
+          "OBI": {
+            "n": 0,
+            "first": null,
+            "last": null
+          },
+          "MDM": {
+            "n": 0,
+            "first": null,
+            "last": null
+          },
+          "PPT": {
+            "n": 0,
+            "first": null,
+            "last": null
+          },
+          "PCT": {
+            "n": 0,
+            "first": null,
+            "last": null
+          },
+          "CSE": {
+            "n": 0,
+            "first": null,
+            "last": null
+          },
+          "EMM": {
+            "n": 0,
+            "first": null,
+            "last": null
+          },
+          "ANH": {
+            "n": 27,
+            "first": 1796526900,
+            "last": 1796553000
+          },
+          "JER": {
+            "n": 0,
+            "first": null,
+            "last": null
+          }
+        },
+        "all": {
+          "free": {
+            "n": 27,
+            "mae": 867.2315903581198,
+            "rmse": 1110.8643872283412,
+            "bias": 867.2315903581198
+          },
+          "once_initialized": {
+            "n": 27,
+            "mae": 995.1770421836477,
+            "rmse": 1217.7882177878953,
+            "bias": 995.1770421836477
+          },
+          "native_cadence": {
+            "n": 27,
+            "mae": 867.23159035812,
+            "rmse": 1110.8643872283415,
+            "bias": 867.23159035812
+          },
+          "persistence": {
+            "n": 27,
+            "mae": 1078.4814814814815,
+            "rmse": 1106.4043698529167,
+            "bias": 1078.4814814814815
+          },
+          "previous_24h_repeat": {
+            "n": 27,
+            "mae": 182.5185185185185,
+            "rmse": 212.6792054819757,
+            "bias": 29.555555555555557
+          },
+          "preceding_25h_mean": {
+            "n": 27,
+            "mae": 711.0740740740739,
+            "rmse": 752.751394918296,
+            "bias": 711.0740740740739
+          }
+        },
+        "harms": 108,
+        "daily_means": 0
+      },
+      "supplemental_preorigin_primary_s6": {
+        "common_pairs": 223,
+        "station_support": {
+          "OBI": {
+            "n": 31,
+            "first": 1796526900,
+            "last": 1796553900
+          },
+          "MDM": {
+            "n": 25,
+            "first": 1796526900,
+            "last": 1796548500
+          },
+          "PPT": {
+            "n": 20,
+            "first": 1796526900,
+            "last": 1796544000
+          },
+          "PCT": {
+            "n": 28,
+            "first": 1796526900,
+            "last": 1796551200
+          },
+          "CSE": {
+            "n": 31,
+            "first": 1796526900,
+            "last": 1796553900
+          },
+          "EMM": {
+            "n": 29,
+            "first": 1796526900,
+            "last": 1796552100
+          },
+          "ANH": {
+            "n": 30,
+            "first": 1796526900,
+            "last": 1796553000
+          },
+          "JER": {
+            "n": 29,
+            "first": 1796526900,
+            "last": 1796552100
+          }
+        },
+        "all": {
+          "free": {
+            "n": 223,
+            "mae": 441.5028638335568,
+            "rmse": 742.4248393029441,
+            "bias": 281.31141634123804
+          },
+          "once_initialized": {
+            "n": 223,
+            "mae": 472.3708845007093,
+            "rmse": 799.6030720616787,
+            "bias": 351.6052623592122
+          },
+          "native_cadence": {
+            "n": 223,
+            "mae": 486.1380612161359,
+            "rmse": 794.386076490111,
+            "bias": 222.54262441960873
+          },
+          "persistence": {
+            "n": 223,
+            "mae": 913.713004484305,
+            "rmse": 1615.6712553552366,
+            "bias": 811.8654708520179
+          },
+          "previous_24h_repeat": {
+            "n": 223,
+            "mae": 229.75336322869956,
+            "rmse": 433.1525223559461,
+            "bias": 62.66816143497758
+          },
+          "preceding_25h_mean": {
+            "n": 223,
+            "mae": 837.3446335482554,
+            "rmse": 1676.5700327604509,
+            "bias": 765.0136444388675
+          }
+        },
+        "harms": 339,
+        "daily_means": 0
+      }
+    }
+  }
+}

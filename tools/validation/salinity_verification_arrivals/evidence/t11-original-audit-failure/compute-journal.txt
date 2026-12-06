@@ -1,0 +1,13 @@
+2026-12-06T11:05:41+00:00 bay-model systemd[1]: Started fdmr-salinity-arrivals-t11-20261206.service - [systemd-run] /home/fdmr/venv/bin/python /srv/fdmr-compute/research/salinity-arrivals-20261206-t11/tools/validation/salinity_verification_arrivals/run_batch.py --root /srv/fdmr-compute/research/salinity-arrivals-20261206-t11/tools/validation/salinity_verification_arrivals --frozen /srv/fdmr-compute/research/salinity-contest-20261206v --freeze /srv/fdmr-compute/research/salinity-arrivals-20261206-t11/tools/validation/salinity_verification_arrivals/freezes/batch-t11.json --out /srv/fdmr-compute/research/salinity-arrivals-20261206-t11/results/batch-t11.
+2026-12-06T11:05:41+00:00 bay-model python[225166]: Traceback (most recent call last):
+2026-12-06T11:05:41+00:00 bay-model python[225166]:   File "/srv/fdmr-compute/research/salinity-arrivals-20261206-t11/tools/validation/salinity_verification_arrivals/run_batch.py", line 68, in <module>
+2026-12-06T11:05:41+00:00 bay-model python[225166]:     main()
+2026-12-06T11:05:41+00:00 bay-model python[225166]:     ~~~~^^
+2026-12-06T11:05:41+00:00 bay-model python[225166]:   File "/srv/fdmr-compute/research/salinity-arrivals-20261206-t11/tools/validation/salinity_verification_arrivals/run_batch.py", line 51, in main
+2026-12-06T11:05:41+00:00 bay-model python[225166]:     answer = full.audit(args.root / "evidence/inputs" / capture, args.frozen)
+2026-12-06T11:05:41+00:00 bay-model python[225166]:   File "/srv/fdmr-compute/research/salinity-arrivals-20261206-t11/tools/validation/salinity_verification_arrivals/full_audit.py", line 101, in audit
+2026-12-06T11:05:41+00:00 bay-model python[225166]:     assert len(harms) == len(result['harms'])
+2026-12-06T11:05:41+00:00 bay-model python[225166]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-06T11:05:41+00:00 bay-model python[225166]: AssertionError
+2026-12-06T11:05:41+00:00 bay-model systemd[1]: fdmr-salinity-arrivals-t11-20261206.service: Main process exited, code=exited, status=1/FAILURE
+2026-12-06T11:05:41+00:00 bay-model systemd[1]: fdmr-salinity-arrivals-t11-20261206.service: Failed with result 'exit-code'.

@@ -1,0 +1,256 @@
+{
+  "id": "gate-barotropic-midpoint-20261206",
+  "title": "Fixed-coefficient midpoint: stable energy, persistent phase error",
+  "date": "2026-12-06",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "A separate manufactured midpoint graph preserves one energy metric on changing clocks and closes explicit boundary work. Time error refines at second order, while coarse-clock state errors remain large. No native solver or forecast changes.",
+  "question": "Can a common-energy pressure/continuity update remove the linear changing-step growth mechanism while retaining honest accuracy and boundary-work checks?",
+  "method": [
+    "Freeze fixed positive storage, face area and distance; derive the weighted-skew operator and SPD midpoint solve before outcomes. Keep the prototype separate from native Layered Gate.",
+    "Reuse all seven prior early native step sequences and one separate terminal segment with fresh linear mode-27 states. Compare exact common-clock mathematical kick/drift and midpoint.",
+    "Freeze nine phase-refinement cases, nonuniform geometry and its orientation reversal, finite storage columns, a null mode, prescribed boundary/source work and the independent hω=[1,1.9] oscillator.",
+    "Audit raw per-step water, momentum, solve and energy/work identities independently from edge endpoints. Compare the implementation with an unchanged pre-outcome reviewer oracle."
+  ],
+  "measured": [
+    "All 30 graph cases and the separate oscillator complete and pass the declared accounting, algebra and refinement checks. These checks do not certify nonlinear or field accuracy.",
+    "Nine analytic/refusal/tamper tests pass. A pre-execution ownership failure and both JSON serialization failures are retained; numerical cases ran once.",
+    "All 92 raw result files retain compute-source hashes. Public fragments restore the full archive and rerun the independent audit offline."
+  ],
+  "results": [
+    "Across 22 midpoint graph cases, maximum local/global water residuals are 3.50e-12/2.59e-10 m³, momentum residual 1.36e-17 m/s, and cumulative energy/work discrepancy 1.58e-13 m⁵/s². Energy metric units are physical energy divided by constant density.",
+    "On the retained coupled30 clock, the mathematical kick/drift baseline reaches 2.22e16 times initial energy and first reaches nonpositive physical depth at 7538.772 s. Later baseline states remain recorded as nonphysical. Midpoint has no accepted nonpositive-depth state.",
+    "Midpoint retained-clock final relative weighted state errors remain 0.286–1.979 against the exact semidiscrete reference. Stable energy does not establish an accurate trajectory.",
+    "All six frozen phase-refinement ratios lie between 3.965 and 3.9998. At the finest step, mode 3/11/15 semidiscrete phase errors are 0.000608/0.017059/0.024511 radians; substantial continuum spatial-dispersion errors remain.",
+    "The prescribed-work control closes its signed external water ledger and discrete quadrature work identity. Independent pre-outcome modal and one-port formulas agree with implementation to rounding error."
+  ],
+  "physics": "With fixed positive coefficients, midpoint preserves the same quadratic energy metric for every positive timestep. Composing different steps therefore avoids the linear amplification caused by products of individually stable kick/drift maps.",
+  "prediction": "No observations, regional forecasts, native coupled trajectories or real basin parameters were scored.",
+  "decision": "Retain a standalone manufactured stability component and its accuracy limits. Do not promote it to native Layered Gate; no passive tracer extension was run.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "limitations": [
+    "The proof assumes fixed positive storage, cross sections and face distances. It does not extend automatically to depth-dependent geometry, nonlinear momentum, stratification, wind, friction, entrainment or wet/dry limiting.",
+    "The coarse retained-clock trajectory errors are large despite conserved energy. A larger stability region does not remove phase or spatial-dispersion error.",
+    "Prescribed forcing work is a discrete midpoint quadrature identity, not proof of exact continuous forcing response. Finite columns are manufactured internal graph nodes, not real Bay/coast basins.",
+    "Candidate nonpositive depth is refused without clipping; no general positivity theorem is asserted. Native solver defaults and scalar transport are unchanged."
+  ],
+  "reproduction": [
+    "Download every linked package file with the relative path listed in manifest.json; browser-served Python text copies must be restored to their original .py names.",
+    "Run python tools/validation/gate_barotropic_midpoint/reproduce.py --output NEW_DIRECTORY to verify every byte, restore all 92 raw results, rerun the independent audit and reproduce the oracle comparison.",
+    "Run python -m unittest discover -s tools/validation/gate_barotropic_midpoint -p test*.py -v. NumPy and SciPy are required; no native binding or network is used."
+  ],
+  "evidence": [
+    {
+      "label": "audit.py",
+      "path": "tools/validation/gate_barotropic_midpoint/audit.py"
+    },
+    {
+      "label": "build_public.py",
+      "path": "tools/validation/gate_barotropic_midpoint/build_public.py"
+    },
+    {
+      "label": "clocks/clocks.json",
+      "path": "tools/validation/gate_barotropic_midpoint/clocks/clocks.json"
+    },
+    {
+      "label": "clocks/coupled15-early.npz",
+      "path": "tools/validation/gate_barotropic_midpoint/clocks/coupled15-early.npz"
+    },
+    {
+      "label": "clocks/coupled30-early.npz",
+      "path": "tools/validation/gate_barotropic_midpoint/clocks/coupled30-early.npz"
+    },
+    {
+      "label": "clocks/coupled30-terminal.npz",
+      "path": "tools/validation/gate_barotropic_midpoint/clocks/coupled30-terminal.npz"
+    },
+    {
+      "label": "clocks/coupled30_equal-early.npz",
+      "path": "tools/validation/gate_barotropic_midpoint/clocks/coupled30_equal-early.npz"
+    },
+    {
+      "label": "clocks/coupled30_halfcfl-early.npz",
+      "path": "tools/validation/gate_barotropic_midpoint/clocks/coupled30_halfcfl-early.npz"
+    },
+    {
+      "label": "clocks/coupled60-early.npz",
+      "path": "tools/validation/gate_barotropic_midpoint/clocks/coupled60-early.npz"
+    },
+    {
+      "label": "clocks/replay30-early.npz",
+      "path": "tools/validation/gate_barotropic_midpoint/clocks/replay30-early.npz"
+    },
+    {
+      "label": "clocks/replay30_equal-early.npz",
+      "path": "tools/validation/gate_barotropic_midpoint/clocks/replay30_equal-early.npz"
+    },
+    {
+      "label": "compare_oracle.py",
+      "path": "tools/validation/gate_barotropic_midpoint/compare_oracle.py"
+    },
+    {
+      "label": "evidence/archive.json",
+      "path": "tools/validation/gate_barotropic_midpoint/evidence/archive.json"
+    },
+    {
+      "label": "evidence/audit-after-first-json-fix.py.txt",
+      "path": "tools/validation/gate_barotropic_midpoint/evidence/audit-after-first-json-fix.py.txt"
+    },
+    {
+      "label": "evidence/audit-before-json-fix.py.txt",
+      "path": "tools/validation/gate_barotropic_midpoint/evidence/audit-before-json-fix.py.txt"
+    },
+    {
+      "label": "evidence/audit-c.json",
+      "path": "tools/validation/gate_barotropic_midpoint/evidence/audit-c.json"
+    },
+    {
+      "label": "evidence/independent-midpoint-oracle.json",
+      "path": "tools/validation/gate_barotropic_midpoint/evidence/independent-midpoint-oracle.json"
+    },
+    {
+      "label": "evidence/independent_midpoint_oracle.py",
+      "path": "tools/validation/gate_barotropic_midpoint/evidence/independent_midpoint_oracle.py"
+    },
+    {
+      "label": "evidence/launch-a-failure.txt",
+      "path": "tools/validation/gate_barotropic_midpoint/evidence/launch-a-failure.txt"
+    },
+    {
+      "label": "evidence/lineage.json",
+      "path": "tools/validation/gate_barotropic_midpoint/evidence/lineage.json"
+    },
+    {
+      "label": "evidence/oracle-comparison.json",
+      "path": "tools/validation/gate_barotropic_midpoint/evidence/oracle-comparison.json"
+    },
+    {
+      "label": "evidence/parts/raw-results.part000.gz",
+      "path": "tools/validation/gate_barotropic_midpoint/evidence/parts/raw-results.part000.gz"
+    },
+    {
+      "label": "evidence/parts/raw-results.part001.gz",
+      "path": "tools/validation/gate_barotropic_midpoint/evidence/parts/raw-results.part001.gz"
+    },
+    {
+      "label": "evidence/parts/raw-results.part002.gz",
+      "path": "tools/validation/gate_barotropic_midpoint/evidence/parts/raw-results.part002.gz"
+    },
+    {
+      "label": "evidence/parts/raw-results.part003.gz",
+      "path": "tools/validation/gate_barotropic_midpoint/evidence/parts/raw-results.part003.gz"
+    },
+    {
+      "label": "evidence/parts/raw-results.part004.gz",
+      "path": "tools/validation/gate_barotropic_midpoint/evidence/parts/raw-results.part004.gz"
+    },
+    {
+      "label": "evidence/parts/raw-results.part005.gz",
+      "path": "tools/validation/gate_barotropic_midpoint/evidence/parts/raw-results.part005.gz"
+    },
+    {
+      "label": "evidence/parts/raw-results.part006.gz",
+      "path": "tools/validation/gate_barotropic_midpoint/evidence/parts/raw-results.part006.gz"
+    },
+    {
+      "label": "evidence/parts/raw-results.part007.gz",
+      "path": "tools/validation/gate_barotropic_midpoint/evidence/parts/raw-results.part007.gz"
+    },
+    {
+      "label": "evidence/parts/raw-results.part008.gz",
+      "path": "tools/validation/gate_barotropic_midpoint/evidence/parts/raw-results.part008.gz"
+    },
+    {
+      "label": "evidence/parts/raw-results.part009.gz",
+      "path": "tools/validation/gate_barotropic_midpoint/evidence/parts/raw-results.part009.gz"
+    },
+    {
+      "label": "evidence/parts/raw-results.part010.gz",
+      "path": "tools/validation/gate_barotropic_midpoint/evidence/parts/raw-results.part010.gz"
+    },
+    {
+      "label": "evidence/preexecution-a.json",
+      "path": "tools/validation/gate_barotropic_midpoint/evidence/preexecution-a.json"
+    },
+    {
+      "label": "evidence/raw-source-manifest.json",
+      "path": "tools/validation/gate_barotropic_midpoint/evidence/raw-source-manifest.json"
+    },
+    {
+      "label": "evidence/resources.txt",
+      "path": "tools/validation/gate_barotropic_midpoint/evidence/resources.txt"
+    },
+    {
+      "label": "evidence/run-a.sh.txt",
+      "path": "tools/validation/gate_barotropic_midpoint/evidence/run-a.sh.txt"
+    },
+    {
+      "label": "evidence/run-a.txt",
+      "path": "tools/validation/gate_barotropic_midpoint/evidence/run-a.txt"
+    },
+    {
+      "label": "evidence/score-c.txt",
+      "path": "tools/validation/gate_barotropic_midpoint/evidence/score-c.txt"
+    },
+    {
+      "label": "evidence/score-d.txt",
+      "path": "tools/validation/gate_barotropic_midpoint/evidence/score-d.txt"
+    },
+    {
+      "label": "evidence/source-a.tar.gz",
+      "path": "tools/validation/gate_barotropic_midpoint/evidence/source-a.tar.gz"
+    },
+    {
+      "label": "evidence/summary.png",
+      "path": "tools/validation/gate_barotropic_midpoint/evidence/summary.png"
+    },
+    {
+      "label": "extract_clocks.py",
+      "path": "tools/validation/gate_barotropic_midpoint/extract_clocks.py"
+    },
+    {
+      "label": "manifest.json",
+      "path": "tools/validation/gate_barotropic_midpoint/manifest.json"
+    },
+    {
+      "label": "midpoint.py",
+      "path": "tools/validation/gate_barotropic_midpoint/midpoint.py"
+    },
+    {
+      "label": "PLAN.md",
+      "path": "tools/validation/gate_barotropic_midpoint/PLAN.md"
+    },
+    {
+      "label": "plot_results.py",
+      "path": "tools/validation/gate_barotropic_midpoint/plot_results.py"
+    },
+    {
+      "label": "README.md",
+      "path": "tools/validation/gate_barotropic_midpoint/README.md"
+    },
+    {
+      "label": "reproduce.py",
+      "path": "tools/validation/gate_barotropic_midpoint/reproduce.py"
+    },
+    {
+      "label": "RESULTS.md",
+      "path": "tools/validation/gate_barotropic_midpoint/RESULTS.md"
+    },
+    {
+      "label": "run.py",
+      "path": "tools/validation/gate_barotropic_midpoint/run.py"
+    },
+    {
+      "label": "test_midpoint.py",
+      "path": "tools/validation/gate_barotropic_midpoint/test_midpoint.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-06",
+      "note": "Root approved the exact stage-1 plan before outcomes. The executed source and clock inputs were frozen at 09:34:47 UTC. Later auditor edits converted NumPy boolean flags for JSON only; all original source, raw results and failed attempts are retained."
+    }
+  ]
+}

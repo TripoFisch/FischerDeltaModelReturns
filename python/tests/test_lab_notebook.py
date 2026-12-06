@@ -60,6 +60,30 @@ def test_evidence_cannot_escape_repo():
         notebook.evidence_file(ROOT, "docs/../../private.json")
 
 
+@pytest.mark.parametrize("filename", ["retained.log", "retained.sha256", "SHA256SUMS"])
+def test_retained_logs_and_checksums_download_as_exact_plain_text(tmp_path, filename):
+    entries = tmp_path / notebook.ENTRIES
+    entries.mkdir(parents=True)
+    (entries.parent / "coverage.json").write_text("[]", encoding="utf-8")
+    palette = tmp_path / "ui/public/palette.css"
+    palette.parent.mkdir(parents=True)
+    palette.write_bytes(b"/* fixture */")
+    source = Path("tools/validation/fixture") / filename
+    target = tmp_path / source
+    target.parent.mkdir(parents=True)
+    payload = b"Retained output\r\n<script>literal evidence only</script>\r\n"
+    target.write_bytes(payload)
+    entry = json.loads((ROOT / notebook.ENTRIES / "coastal-currents-20261204.json").read_text(encoding="utf-8"))
+    entry["evidence"] = [{"label": "Retained original bytes", "path": source.as_posix()}]
+    (entries / (entry["id"] + ".json")).write_text(json.dumps(entry), encoding="utf-8")
+    files = notebook.build(tmp_path)
+    record = json.loads(files["manifest.json"])["entries"][0]["evidence"][0]
+    assert record["url"].endswith(filename + ".txt")
+    assert files[record["url"]] == payload
+    assert record["sha256"] == hashlib.sha256(payload).hexdigest()
+    assert payload.decode() not in files[entry["id"] + ".html"].decode()
+
+
 def test_prose_is_escaped():
     rendered = notebook.shell('<script>alert("x")</script>', "<p>Trusted generated content</p>")
     assert "<script>" not in rendered

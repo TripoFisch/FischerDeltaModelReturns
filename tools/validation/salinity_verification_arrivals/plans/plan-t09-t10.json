@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "scope": "Predeclared read-only scheduled observation-vintage comparison; no forecast change or skill gain inferred from support expansion.",
+  "older_capture": "20261206T09",
+  "newer_capture": "20261206T10",
+  "older_complete_sha256": "cc0288eb30b559fe2fb6bdf1473b949fde900b5df2f2d1e69ee11bdb08916ba5",
+  "newer_complete_sha256": "27fd4289a789464b031ca48da1e92254a8ba50e6e1dc34001f0100cef0811794",
+  "deployment_sha256": "ed765750a7b7ce151aed62efe0e570698739c577b24603ec5abe1cd74a60bf9d",
+  "prediction_sha256": "ecc85b3998c408212a811301c0065efac1f691ec21ec98b63bfe0d3b35924e19",
+  "baseline_sha256": "f7f406362e4d92b5faf03e3d9ebf6053995707eb5192faa42a8a9c2d10a22af8",
+  "installed_source_sha256": "4859829f91ccbefb2d0c2e589901fa5eac23005e07b38dc451d639fcbbbaa8d9",
+  "installed_source_commit": "0947a50229c36e3c7305c8599eb53cc81212a7bb",
+  "qa_version": "cdec_exact_blank_flag_range_v1",
+  "baseline_versions": [
+    "original_store_capture",
+    "supplemental_preorigin_primary_s6"
+  ],
+  "partition_rule": "For each named baseline version retain the old common mask, its intersection with the new mask, lost cells and new cells. Partition additions into previously represented versus new sites, crossed with timestamps already elapsed at the older cutoff versus newly elapsed timestamps. All partitions are exact station/time masks; no error-dependent selection.",
+  "revision_rule": "Compare both observation vintages on the fixed intersection. Retain every normalized value/flag/source-date/QA decision change and every accepted-value change. Do not call the first v2 capture's empty revision chain proof of no changes relative to v1.",
+  "attribution_rule": "For each predictor, express MAE change as old-full to old-on-intersection (support losses), old-to-new observations on the intersection (revisions), then new-intersection to new-full (support expansion). This is an explicitly ordered descriptive decomposition, not a causal model-improvement claim.",
+  "later_capture_rule": "Only protocol T06 through T11; every new batch frozen before analysis; T12 excluded."
+}

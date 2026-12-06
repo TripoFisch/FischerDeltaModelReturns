@@ -1,0 +1,19 @@
+#!/bin/bash
+set -euo pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 CARGO_BUILD_JOBS=2
+export PATH=/home/fdmr/.cargo/bin:$PATH
+ROOT=/srv/fdmr-compute/research/gate-hydraulic-diagnostic-20261206a
+cd "$ROOT"
+mkdir source-e
+tar -xzf source-e.tar.gz -C source-e
+cd source-e
+export CARGO_TARGET_DIR="$ROOT/target"
+cargo fmt --all -- --check
+cargo clippy --offline --release -p fdmr-math --features hydraulic-diagnostics --tests -- -D warnings
+cargo clippy --offline --release -p fdmr-py --features hydraulic-diagnostics -- -D warnings
+export FDMR_HYDRAULIC_VALIDATION="$ROOT/heldout-native-e"
+cargo test --offline --release -p fdmr-math --features hydraulic-diagnostics export_heldout_schedule_controls -- --ignored --nocapture
+export PYTHONPATH="$ROOT/diagnostic-python:$ROOT/source-e/tools/validation/gate_hydraulic_diagnostic"
+/home/fdmr/venv/bin/python tools/validation/gate_hydraulic_diagnostic/heldout_coupled.py "$ROOT/inputs" "$ROOT/heldout-coupled-e"
+/home/fdmr/venv/bin/python tools/validation/gate_hydraulic_diagnostic/heldout_score.py "$ROOT/heldout-native-e" "$ROOT/heldout-native-score-e.json"
+/home/fdmr/venv/bin/python tools/validation/gate_hydraulic_diagnostic/heldout_coupled_score.py "$ROOT/heldout-coupled-e" "$ROOT/inputs/fine-witness.npz" "$ROOT/heldout-coupled-score-e.json"

@@ -1,0 +1,827 @@
+{
+  "id": "gate-transport-candidate-20261206",
+  "title": "Gate scalar transport: a conservative limited-linear candidate",
+  "date": "2026-12-06",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "A fixed opt-in minmod candidate reduces error in all 96 manufactured groups. All 94 coupled runs pass accounting gates and preserve original baseline arrays; altered density feedback and hydraulic sensitivity remain. Production donor-cell defaults are unchanged.",
+  "question": "Can one bounded scalar reconstruction reduce the artificial spreading exposed by the donor-cell controls without altering accepted water, losing scalar mass, or changing the default solver?",
+  "method": [
+    "Freeze one minmod swept-water-volume partition, source and independent scorer before outcomes. Use the actual scalar kernel with independent salt and dye slopes, preserving the accepted-water and vertical-exchange laws.",
+    "Run all 24 prescribed-carrier cases for both schemes: three grid spacings, two advective Courant numbers, constant and reversing currents, same and opposing layers, smooth and discontinuous profiles, and nine common times.",
+    "Retain all-step inventory and decision summaries plus whole-grid actual booking witnesses on the first and last step of each T/8 interval. Independently reconstruct outgoing and retained scalar amounts using trapezoidal integration.",
+    "Keep the donor-cell Fourier recurrence as a strict baseline gate; score both schemes against identical analytic periodic cell averages. Preserve all 96 group and 768 individual-time signed comparisons.",
+    "After those gates pass, run the unchanged 42-case coupled cohort per scheme plus five zero-dye density copies each. Retain all 94 histories and report 39 refinement comparisons per scheme without mixing the independent hydraulic scheduling diagnostic."
+  ],
+  "measured": [
+    "All 48 manufactured cases pass 4,126,192 accuracy/support/carrier checks and 8,895,488 booking checks. All 288 raw files are retained and hash-verified.",
+    "Every baseline step and snapshot CSV matches the preceding donor-cell experiment byte-for-byte. A separate public native API witness matches 7,795 float records over 85 dynamic steps against untouched baseline source.",
+    "The full layered suite passed 26 tests; final focused candidate/observer checks, strict Clippy and formatting pass. Twenty-four independent Python scorer/audit tests pass. Later binding and legacy API/coupling tests pass all 30 checks.",
+    "Clean download-only reproduction reran every manufactured check and compared 113,849 retained report values, with maximum floating difference 4.66e-10 within the declared reproduction tolerance.",
+    "All 94 coupled runs complete and pass 7,703,520 independent budget checks. All 707 original baseline scientific arrays agree bitwise.",
+    "Clean download-only coupled reproduction verifies 393 raw/source-result files and 44 original reference files, then reproduces all 94 audits and all 78 descriptive sensitivity comparisons. All 5,287,712 compared report values agree exactly.",
+    "A separately frozen warmed runtime audit retains 54 samples with every timed interval above 1.07 s. All default final-state/port hashes and workload substep counts agree; source/compiler/binary/machine hashes are retained.",
+    "The actual notebook-generated download closure also passes: 165 URL/hash-verified files assembled into a fresh directory reproduce all manufactured, coupled and unit-separated sensitivity reports. This is distinct from earlier clean folders assembled directly from original package files."
+  ],
+  "results": [
+    "All 96 grouped common-time RMS relative-L1 errors fall 17.99–80.67% (median 45.74%); concentration errors fall 15.56–78.73% (median 37.98%). No individual-time L1, concentration RMS or maximum-concentration-error harm occurs across all 768 panels.",
+    "After a reversing cycle at Courant 0.002, dye outside the original 1 km patch falls from 69.19% to 59.49% at 500 m, 60.08% to 42.01% at 250 m, and 48.31% to 25.84% at 125 m. These remaining errors are substantial.",
+    "At 125 m, dye beyond a further 250 m buffer falls from 29.26% to 8.36%. Reversing smooth-profile common-time RMS relative L1 falls from 0.0860551 to 0.0166315.",
+    "Maximum per-layer dye drift is 2.00e-12 kg and water drift is zero. Salt drift is at most 1.55e-5 psu m³ against layer inventories up to 1.2e9 psu m³.",
+    "Dye has 13,350,556 nonzero reconstructions and 1,220,964 zero-slope decisions. All 14,571,520 salt decisions are zero slope. No unsupported fallback occurs in the wet periodic controls; separate native tests exercise those paths.",
+    "Coupled retention changes are not accuracy measurements. At 125 m and 7.5 s, final channel dye changes from 97.140 to 99.935 kg; the anomalous 30 s case changes from 88.149 to 99.409 kg. The hydraulic scheduler and its anomaly remain unchanged.",
+    "Non-density candidate/baseline velocity differs by at most 3.84e-11 m/s; stratified salt-density feedback changes velocity by up to 0.370 m/s. No improvement is inferred from this material behavior change.",
+    "All 10 zero-dye pairs have exactly zero velocity and basin level/interface/salinity differences. Two-layer 60 s cases change Picard iteration counts by at most one; actual residuals remain public.",
+    "Coupled accepted steps record 5,433,172 port, 18,462 dry-stencil and 648 floating-budget fallbacks per scalar. Counts/fractions for all 47 candidate runs are retained, including density cases with nearly dry donors.",
+    "At 125 m, exchange-step changes 60→30 s and 30→15 s still change velocity by about 0.277 and 0.275 m/s under both selectors. All 78 signed sensitivity comparisons remain available; unlike manufactured controls these have no exact truth reference.",
+    "Median default/untouched wall ratios are 1.0188 and 1.0112 in homogeneous and stratified channels; opt-in ratios are 1.4425 and 1.3923. Junction ratios are noisy (untouched 1.08–1.96 s; opt-in 1.43–2.61 s), so no junction speed claim is made. No default optimization or numerical parameter changed."
+  ],
+  "physics": "Joint donor partitions use the same accepted water and identical booked face amount for both owners. Limited slopes reduce artificial spreading without changing the carrier in these controls. Real geometry, moving layers, ports and density feedback require separate validation.",
+  "prediction": "No observations or forecasts were scored. Reduced error against manufactured exact solutions is not measured spill, salinity or current skill.",
+  "decision": "Keep donor cell as production default. Retain the candidate as explicit opt-in research: exact manufactured accuracy improves, coupled accounting passes, but observed skill, physical mixing and hydraulic accuracy are not established.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "limitations": [
+    "Prescribed carriers bypass momentum and cannot establish hydraulic time order or repair the separate clipped-step instability.",
+    "Port-adjacent, dry, ambiguous and junction-buffer donors fall back; configured nonzero dispersion selects the original horizontal update. Their higher-order accuracy is unsupported.",
+    "Full intermediate fields are retained only on the fixed witness schedule. Other steps have producer summaries; the independent audit does not claim otherwise.",
+    "Altered salt can change subsequent density forcing. Dye is physically passive, but its tolerance can affect coupled Picard termination; zero-dye copies must report iteration and boundary-residual effects.",
+    "Clone/save/restore continuation is supported; disk restart is not claimed. No real Gate lateral structure, physical mixing or observed skill is established.",
+    "Original mixed-unit aggregate RMS is not a physical norm, and a mean across owners can cancel redistribution. The separate post-outcome decomposition retains each owner and each water/salt/dye port direction with its own units for all 78 sensitivity comparisons.",
+    "Runtime includes Python/native conversion and return construction. It is not kernel-only or production throughput, and the benchmark binaries predate any combined hydraulic-source integration."
+  ],
+  "reproduction": [
+    "Follow DOWNLOAD.md for two self-contained file trees: python reproduce.py verifies all manufactured controls; python reproduce_coupled.py verifies all coupled histories, baseline identity and sensitivity reports. No checkout, native extension or network is needed.",
+    "Run python -m pytest --import-mode=importlib tools/validation/gate_transport_candidate in a checkout. Native binding tests explicitly skip unless the isolated candidate extension is selected.",
+    "Each failed preparation, exact source archive, compiled binary identity and capped execution command is retained. Failed test expectations and lint/environment failures are distinguished from numerical outcomes."
+  ],
+  "evidence": [
+    {
+      "label": "README.md",
+      "path": "tools/validation/gate_transport_candidate/README.md"
+    },
+    {
+      "label": "RESULTS.md",
+      "path": "tools/validation/gate_transport_candidate/RESULTS.md"
+    },
+    {
+      "label": "DOWNLOAD.md",
+      "path": "tools/validation/gate_transport_candidate/DOWNLOAD.md"
+    },
+    {
+      "label": "plan.json",
+      "path": "tools/validation/gate_transport_candidate/plan.json"
+    },
+    {
+      "label": "reproduce.py",
+      "path": "tools/validation/gate_transport_candidate/reproduce.py"
+    },
+    {
+      "label": "compare.py",
+      "path": "tools/validation/gate_transport_candidate/compare.py"
+    },
+    {
+      "label": "score.py",
+      "path": "tools/validation/gate_transport_candidate/score.py"
+    },
+    {
+      "label": "audit.py",
+      "path": "tools/validation/gate_transport_candidate/audit.py"
+    },
+    {
+      "label": "test_score.py",
+      "path": "tools/validation/gate_transport_candidate/test_score.py"
+    },
+    {
+      "label": "test_audit.py",
+      "path": "tools/validation/gate_transport_candidate/test_audit.py"
+    },
+    {
+      "label": "test_compare.py",
+      "path": "tools/validation/gate_transport_candidate/test_compare.py"
+    },
+    {
+      "label": "plot_results.py",
+      "path": "tools/validation/gate_transport_candidate/plot_results.py"
+    },
+    {
+      "label": "evidence/summary.png",
+      "path": "tools/validation/gate_transport_candidate/evidence/summary.png"
+    },
+    {
+      "label": "evidence/result-summary.json",
+      "path": "tools/validation/gate_transport_candidate/evidence/result-summary.json"
+    },
+    {
+      "label": "evidence/matrix-a/manifest.json",
+      "path": "tools/validation/gate_transport_candidate/evidence/matrix-a/manifest.json"
+    },
+    {
+      "label": "evidence/matrix-a/archive.json",
+      "path": "tools/validation/gate_transport_candidate/evidence/matrix-a/archive.json"
+    },
+    {
+      "label": "evidence/matrix-a/raw-manifest.json",
+      "path": "tools/validation/gate_transport_candidate/evidence/matrix-a/raw-manifest.json"
+    },
+    {
+      "label": "evidence/matrix-a/comparison.json",
+      "path": "tools/validation/gate_transport_candidate/evidence/matrix-a/comparison.json"
+    },
+    {
+      "label": "evidence/matrix-a/prior-returned-manifest.json",
+      "path": "tools/validation/gate_transport_candidate/evidence/matrix-a/prior-returned-manifest.json"
+    },
+    {
+      "label": "evidence/matrix-a/local-reproduction.json",
+      "path": "tools/validation/gate_transport_candidate/evidence/matrix-a/local-reproduction.json"
+    },
+    {
+      "label": "evidence/matrix-a/download-only-reproduction.json",
+      "path": "tools/validation/gate_transport_candidate/evidence/matrix-a/download-only-reproduction.json"
+    },
+    {
+      "label": "evidence/matrix-a/binary-before-execution.json",
+      "path": "tools/validation/gate_transport_candidate/evidence/matrix-a/binary-before-execution.json"
+    },
+    {
+      "label": "evidence/matrix-a/runtimes.json",
+      "path": "tools/validation/gate_transport_candidate/evidence/matrix-a/runtimes.json"
+    },
+    {
+      "label": "evidence/matrix-a/run.log",
+      "path": "tools/validation/gate_transport_candidate/evidence/matrix-a/run.log"
+    },
+    {
+      "label": "evidence/matrix-a/returned.tar.gz.part001.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/matrix-a/returned.tar.gz.part001.gz"
+    },
+    {
+      "label": "evidence/matrix-a/returned.tar.gz.part002.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/matrix-a/returned.tar.gz.part002.gz"
+    },
+    {
+      "label": "evidence/matrix-a/returned.tar.gz.part003.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/matrix-a/returned.tar.gz.part003.gz"
+    },
+    {
+      "label": "evidence/matrix-a/returned.tar.gz.part004.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/matrix-a/returned.tar.gz.part004.gz"
+    },
+    {
+      "label": "evidence/matrix-a/returned.tar.gz.part005.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/matrix-a/returned.tar.gz.part005.gz"
+    },
+    {
+      "label": "evidence/native-e/candidate-native-e.tar.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/native-e/candidate-native-e.tar.gz"
+    },
+    {
+      "label": "evidence/native-e/manifest.json",
+      "path": "tools/validation/gate_transport_candidate/evidence/native-e/manifest.json"
+    },
+    {
+      "label": "evidence/native-e/native-e.log",
+      "path": "tools/validation/gate_transport_candidate/evidence/native-e/native-e.log"
+    },
+    {
+      "label": "evidence/native-d/identity-receipt-d.json",
+      "path": "tools/validation/gate_transport_candidate/evidence/native-d/identity-receipt-d.json"
+    },
+    {
+      "label": "evidence/native-d/runtime-receipt-d.json",
+      "path": "tools/validation/gate_transport_candidate/evidence/native-d/runtime-receipt-d.json"
+    },
+    {
+      "label": "evidence/native-a/failure.json",
+      "path": "tools/validation/gate_transport_candidate/evidence/native-a/failure.json"
+    },
+    {
+      "label": "evidence/native-a/native-a.log",
+      "path": "tools/validation/gate_transport_candidate/evidence/native-a/native-a.log"
+    },
+    {
+      "label": "evidence/native-b/native-b.log",
+      "path": "tools/validation/gate_transport_candidate/evidence/native-b/native-b.log"
+    },
+    {
+      "label": "evidence/native-c/native-c.log",
+      "path": "tools/validation/gate_transport_candidate/evidence/native-c/native-c.log"
+    },
+    {
+      "label": "evidence/native-d/native-d.log",
+      "path": "tools/validation/gate_transport_candidate/evidence/native-d/native-d.log"
+    },
+    {
+      "label": "plan-coupled.json",
+      "path": "tools/validation/gate_transport_candidate/plan-coupled.json"
+    },
+    {
+      "label": "evidence/phase1-provenance.tar.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/phase1-provenance.tar.gz"
+    },
+    {
+      "label": "evidence/phase1-provenance.json",
+      "path": "tools/validation/gate_transport_candidate/evidence/phase1-provenance.json"
+    },
+    {
+      "label": "evidence/matrix-a/resources.txt",
+      "path": "tools/validation/gate_transport_candidate/evidence/matrix-a/resources.txt"
+    },
+    {
+      "label": "evidence/binding-g/binding-g-source.tar.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/binding-g/binding-g-source.tar.gz"
+    },
+    {
+      "label": "evidence/binding-g/manifest.json",
+      "path": "tools/validation/gate_transport_candidate/evidence/binding-g/manifest.json"
+    },
+    {
+      "label": "evidence/binding-h/binding-h.log",
+      "path": "tools/validation/gate_transport_candidate/evidence/binding-h/binding-h.log"
+    },
+    {
+      "label": "evidence/binding-h/binding-h-candidate-extension.sha256",
+      "path": "tools/validation/gate_transport_candidate/evidence/binding-h/binding-h-candidate-extension.sha256"
+    },
+    {
+      "label": "evidence/binding-h/binding-h-baseline-extension.sha256",
+      "path": "tools/validation/gate_transport_candidate/evidence/binding-h/binding-h-baseline-extension.sha256"
+    },
+    {
+      "label": "coupled_run.py",
+      "path": "tools/validation/gate_transport_candidate/coupled_run.py"
+    },
+    {
+      "label": "coupled_score.py",
+      "path": "tools/validation/gate_transport_candidate/coupled_score.py"
+    },
+    {
+      "label": "evidence/coupled-a/manifest.json",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/manifest.json"
+    },
+    {
+      "label": "reproduce_coupled.py",
+      "path": "tools/validation/gate_transport_candidate/reproduce_coupled.py"
+    },
+    {
+      "label": "test_reproduce_coupled.py",
+      "path": "tools/validation/gate_transport_candidate/test_reproduce_coupled.py"
+    },
+    {
+      "label": "coupled_sensitivity.py",
+      "path": "tools/validation/gate_transport_candidate/coupled_sensitivity.py"
+    },
+    {
+      "label": "summarize_sensitivity.py",
+      "path": "tools/validation/gate_transport_candidate/summarize_sensitivity.py"
+    },
+    {
+      "label": "evidence/coupled-a/archive.json",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/archive.json"
+    },
+    {
+      "label": "evidence/coupled-a/result-summary.json",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/result-summary.json"
+    },
+    {
+      "label": "evidence/coupled-a/sensitivity-summary.json",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/sensitivity-summary.json"
+    },
+    {
+      "label": "evidence/coupled-a/download-only-reproduction.json",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/download-only-reproduction.json"
+    },
+    {
+      "label": "evidence/coupled-a/download-only-reproduction.log",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/download-only-reproduction.log"
+    },
+    {
+      "label": "evidence/coupled-a/analysis/manifest.json",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/analysis/manifest.json"
+    },
+    {
+      "label": "evidence/coupled-a/analysis/coupled_sensitivity.py",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/analysis/coupled_sensitivity.py"
+    },
+    {
+      "label": "evidence/coupled-a/coupled-a-source.tar.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/coupled-a-source.tar.gz"
+    },
+    {
+      "label": "evidence/coupled-a/reference-extras.json",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/reference-extras.json"
+    },
+    {
+      "label": "evidence/coupled-a/runtimes.json",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/runtimes.json"
+    },
+    {
+      "label": "evidence/coupled-a/analysis.log",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/analysis.log"
+    },
+    {
+      "label": "evidence/coupled-a/resources.json",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/resources.json"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part001.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part001.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part002.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part002.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part003.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part003.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part004.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part004.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part005.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part005.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part006.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part006.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part007.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part007.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part008.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part008.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part009.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part009.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part010.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part010.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part011.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part011.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part012.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part012.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part013.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part013.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part014.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part014.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part015.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part015.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part016.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part016.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part017.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part017.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part018.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part018.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part019.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part019.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part020.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part020.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part021.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part021.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part022.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part022.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part023.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part023.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part024.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part024.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part025.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part025.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part026.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part026.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part027.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part027.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part028.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part028.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part029.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part029.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part030.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part030.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part031.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part031.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part032.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part032.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part033.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part033.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part034.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part034.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part035.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part035.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part036.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part036.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part037.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part037.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part038.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part038.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part039.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part039.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part040.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part040.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part041.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part041.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part042.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part042.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part043.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part043.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part044.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part044.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part045.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part045.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part046.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part046.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part047.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part047.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part048.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part048.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part049.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part049.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part050.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part050.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part051.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part051.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part052.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part052.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part053.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part053.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part054.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part054.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part055.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part055.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part056.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part056.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part057.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part057.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part058.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part058.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part059.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part059.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part060.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part060.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part061.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part061.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part062.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part062.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part063.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part063.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part064.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part064.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part065.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part065.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part066.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part066.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part067.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part067.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part068.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part068.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part069.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part069.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part070.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part070.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part071.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part071.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part072.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part072.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part073.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part073.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part074.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part074.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part075.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part075.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part076.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part076.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part077.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part077.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part078.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part078.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part079.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part079.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part080.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part080.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part081.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part081.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part082.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part082.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part083.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part083.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part084.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part084.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part085.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part085.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part086.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part086.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part087.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part087.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part088.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part088.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part089.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part089.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part090.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part090.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part091.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part091.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part092.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part092.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part093.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part093.gz"
+    },
+    {
+      "label": "evidence/coupled-a/returned.tar.xz.part094.gz",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/returned.tar.xz.part094.gz"
+    },
+    {
+      "label": "decompose_coupled.py",
+      "path": "tools/validation/gate_transport_candidate/decompose_coupled.py"
+    },
+    {
+      "label": "test_decompose_coupled.py",
+      "path": "tools/validation/gate_transport_candidate/test_decompose_coupled.py"
+    },
+    {
+      "label": "evidence/coupled-a/component-sensitivity.json",
+      "path": "tools/validation/gate_transport_candidate/evidence/coupled-a/component-sensitivity.json"
+    },
+    {
+      "label": "evidence/package-manifest.json",
+      "path": "tools/validation/gate_transport_candidate/evidence/package-manifest.json"
+    },
+    {
+      "label": "runtime_benchmark.py",
+      "path": "tools/validation/gate_transport_candidate/runtime_benchmark.py"
+    },
+    {
+      "label": "audit_runtime.py",
+      "path": "tools/validation/gate_transport_candidate/audit_runtime.py"
+    },
+    {
+      "label": "test_runtime.py",
+      "path": "tools/validation/gate_transport_candidate/test_runtime.py"
+    },
+    {
+      "label": "verify_generated_download.py",
+      "path": "tools/validation/gate_transport_candidate/verify_generated_download.py"
+    },
+    {
+      "label": "evidence/runtime-a/binaries.sha256",
+      "path": "tools/validation/gate_transport_candidate/evidence/runtime-a/binaries.sha256"
+    },
+    {
+      "label": "evidence/runtime-a/compiler.txt",
+      "path": "tools/validation/gate_transport_candidate/evidence/runtime-a/compiler.txt"
+    },
+    {
+      "label": "evidence/runtime-a/expected-binaries.sha256",
+      "path": "tools/validation/gate_transport_candidate/evidence/runtime-a/expected-binaries.sha256"
+    },
+    {
+      "label": "evidence/runtime-a/independent-audit.json",
+      "path": "tools/validation/gate_transport_candidate/evidence/runtime-a/independent-audit.json"
+    },
+    {
+      "label": "evidence/runtime-a/kernel.txt",
+      "path": "tools/validation/gate_transport_candidate/evidence/runtime-a/kernel.txt"
+    },
+    {
+      "label": "evidence/runtime-a/machine.json",
+      "path": "tools/validation/gate_transport_candidate/evidence/runtime-a/machine.json"
+    },
+    {
+      "label": "evidence/runtime-a/plan.json",
+      "path": "tools/validation/gate_transport_candidate/evidence/runtime-a/plan.json"
+    },
+    {
+      "label": "evidence/runtime-a/resources.json",
+      "path": "tools/validation/gate_transport_candidate/evidence/runtime-a/resources.json"
+    },
+    {
+      "label": "evidence/runtime-a/results.json",
+      "path": "tools/validation/gate_transport_candidate/evidence/runtime-a/results.json"
+    },
+    {
+      "label": "evidence/runtime-a/run.log",
+      "path": "tools/validation/gate_transport_candidate/evidence/runtime-a/run.log"
+    },
+    {
+      "label": "evidence/runtime-a/run.sh",
+      "path": "tools/validation/gate_transport_candidate/evidence/runtime-a/run.sh"
+    },
+    {
+      "label": "evidence/runtime-a/runtime_benchmark.py",
+      "path": "tools/validation/gate_transport_candidate/evidence/runtime-a/runtime_benchmark.py"
+    },
+    {
+      "label": "evidence/runtime-a/SHA256SUMS",
+      "path": "tools/validation/gate_transport_candidate/evidence/runtime-a/SHA256SUMS"
+    },
+    {
+      "label": "Actual generated notebook download reproduction",
+      "path": "tools/validation/gate_transport_candidate/evidence/generated-download-reproduction.json"
+    },
+    {
+      "label": "Final runtime audit with finite-value checks",
+      "path": "tools/validation/gate_transport_candidate/evidence/runtime-a/independent-audit-final.json"
+    },
+    {
+      "label": "Operational-selection risks and proposed moving-water/port accuracy controls",
+      "path": "docs/design/gate-scalar-next.md"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-06",
+      "note": "Frozen native candidate and invariant protocol before the first build; retained initial counter-expectation, lint and environment failures without changing the fixed numerical limiter."
+    },
+    {
+      "date": "2026-12-06",
+      "note": "Completed all 48 fixed-carrier cases and local plus clean download-only reproduction. Began a separately frozen 94-run coupled comparison using untouched baseline and candidate private extensions, with unchanged hydraulics and defaults."
+    },
+    {
+      "date": "2026-12-06",
+      "note": "Completed all 94 separately frozen coupled runs, preserved every case and fallback, then reproduced all budgets, 707 original baseline arrays and 78 numerical sensitivity reports in a clean download-only directory. Default remains donor cell."
+    },
+    {
+      "date": "2026-12-06",
+      "note": "Added the separately frozen warmed default/opt-in runtime audit, preserving all 54 samples and noisy junction ranges. No production numerical changes or default promotion."
+    },
+    {
+      "date": "2026-12-06",
+      "note": "Verified the actual generated notebook manifest/download names after the generator added plain-text log/SHA support. All three scientific reproduction commands pass in a fresh download-only directory."
+    },
+    {
+      "date": "2026-12-06",
+      "note": "Added a read-only review of remaining moving-geometry, open-port, density-feedback and runtime questions. Proposed controls remain future work; frozen experiments and production defaults are unchanged."
+    }
+  ]
+}

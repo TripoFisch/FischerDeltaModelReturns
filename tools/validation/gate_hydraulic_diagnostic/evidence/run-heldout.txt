@@ -1,0 +1,48 @@
+    Checking fdmr-math v1.2.0 (/srv/fdmr-compute/research/gate-hydraulic-diagnostic-20261206a/source-e/crates/fdmr-math)
+    Finished `release` profile [optimized] target(s) in 1.74s
+    Checking libc v0.2.191
+    Checking once_cell v1.21.4
+    Checking fdmr-format v1.2.0 (/srv/fdmr-compute/research/gate-hydraulic-diagnostic-20261206a/source-e/crates/fdmr-format)
+    Checking fdmr-math v1.2.0 (/srv/fdmr-compute/research/gate-hydraulic-diagnostic-20261206a/source-e/crates/fdmr-math)
+    Checking pyo3-ffi v0.30.1
+    Checking fdmr-compute v1.2.0 (/srv/fdmr-compute/research/gate-hydraulic-diagnostic-20261206a/source-e/crates/fdmr-compute)
+    Checking pyo3 v0.30.1
+    Checking fdmr-py v1.2.0 (/srv/fdmr-compute/research/gate-hydraulic-diagnostic-20261206a/source-e/crates/fdmr-py)
+    Finished `release` profile [optimized] target(s) in 4.96s
+   Compiling fdmr-math v1.2.0 (/srv/fdmr-compute/research/gate-hydraulic-diagnostic-20261206a/source-e/crates/fdmr-math)
+    Finished `release` profile [optimized] target(s) in 8.36s
+     Running unittests src/lib.rs (/srv/fdmr-compute/research/gate-hydraulic-diagnostic-20261206a/target/release/build/fdmr-math/ff627a7ed202f528/out/fdmr_math-ff627a7ed202f528)
+
+running 1 test
+completed wave_mode3_dt17 baseline
+completed wave_mode3_dt17 equal
+completed wave_mode11_dt37 baseline
+completed wave_mode11_dt37 equal
+completed wave_mode15_dt53 baseline
+completed wave_mode15_dt53 equal
+completed wave_variable_exchange baseline
+completed wave_variable_exchange equal
+completed wave_variable_cfl baseline
+completed wave_variable_cfl equal
+completed wave_varying_depth baseline
+completed wave_varying_depth equal
+completed wave_varying_depth fine
+completed stratified_lake baseline
+completed stratified_lake equal
+completed wet_dry_release baseline
+completed wet_dry_release equal
+completed wet_dry_release fine
+completed reversing_ports baseline
+completed reversing_ports equal
+completed reversing_ports fine
+test layered::hydraulic_validation::export_heldout_schedule_controls ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 130 filtered out; finished in 4.21s
+
+{"id": "exposed_equal_full-equal", "scheme": "equal", "status": "completed"}
+{"id": "heldout_shallow-baseline", "scheme": "baseline", "status": "completed"}
+{"id": "heldout_shallow-equal", "scheme": "equal", "status": "completed"}
+{"id": "heldout_shallow-fine", "scheme": "fine", "status": "completed"}
+{"id": "heldout_stronger_tide-baseline", "scheme": "baseline", "status": "completed"}
+{"id": "heldout_stronger_tide-equal", "scheme": "equal", "status": "completed"}
+{"id": "heldout_stronger_tide-fine", "scheme": "fine", "status": "completed"}

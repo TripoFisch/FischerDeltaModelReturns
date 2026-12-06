@@ -1,0 +1,24 @@
+{
+  "created_utc": "2026-12-06T09:09:18.783151+00:00",
+  "purpose": "Complete binding-g API tests after staged fixture omitted run.py/plan.json; g fmt/Clippy/build passed. Also build untouched 48d8 baseline privately for next phase; no coupled outcomes",
+  "source_files": {
+    "tools/validation/gate_transport_candidate/test_binding.py": "304a760a65b8bab24085edd435f60b1765d36e69a5b6865bcb2cd5f52f20723d",
+    "tools/validation/gate_coupling_prototype/test_native_audit.py": "129b5fa0a06e8faf1ff073ea170bc5c07891a5575dfa73fffdcab26f425c4789",
+    "tools/validation/gate_coupling_prototype/test_coupling.py": "a5fc79e41a3c27de6aebc2f89247682494e5cf86295c5cd39257a558c1645f0e",
+    "tools/validation/gate_coupling_prototype/coupling.py": "ea37647567c537643f7aee8ee3870399c5a48ddc8e52cf8c48505121f9c50555",
+    "tools/validation/gate_coupling_prototype/run.py": "e645c34463f3c29f4e01787c1c4610f0127d178acbc3168335199af672d935e0",
+    "tools/validation/gate_coupling_prototype/plan.json": "db36904efa8b3c427d9da255031d78463756b67620a24868d8b20923de955120"
+  },
+  "native_binding_manifest_sha256": "5622d00615c31eca576720b25284bf42a6e96e108ece032ef1757c6d7a7f41d8",
+  "untouched_baseline_archive_sha256": "b97da6a3faf4f6da632b76052f4f35943a86f1d4d1c72b0fef1a661424b04fff",
+  "resources": {
+    "cpu": 2,
+    "memory_gib": 6,
+    "swap": 0,
+    "wall_seconds": 600
+  },
+  "inputs": {
+    "binding-h-tests.tar.gz": "543c91ca31f5463dd33b211b87f3c6c9d05aab216b87d780e5776e51367fa902",
+    "binding-h.sh": "84dbd9e621918bf5a83791695e1297d843eb7782a6ef7fd732e124231a0d3fb1"
+  }
+}

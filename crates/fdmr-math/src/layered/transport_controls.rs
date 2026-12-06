@@ -169,11 +169,22 @@ fn snapshots(writer: &mut impl Write, time: f64, blocks: &[Block; 2]) -> io::Res
 }
 
 #[allow(clippy::too_many_lines)]
-fn export_case(destination: &Path, carrier: &str, dx: f64, courant: f64) -> io::Result<()> {
+fn export_case(
+    destination: &Path,
+    carrier: &str,
+    dx: f64,
+    courant: f64,
+    scheme: TransportScheme,
+) -> io::Result<()> {
     fs::create_dir(destination)?;
     let reversing = carrier.starts_with("reversing");
     let opposed = carrier.ends_with("opposed");
     let mut blocks = [ring(dx, false), ring(dx, true)];
+    for block in &mut blocks {
+        block.set_transport_scheme(scheme);
+    }
+    let mut scalar_audit = super::transport_control_audit::AuditWriter::new(destination)?;
+    let mut witness_steps = Vec::new();
     let mut state = BufWriter::new(File::create(destination.join("snapshots.csv"))?);
     writeln!(
         state,
@@ -199,8 +210,33 @@ fn export_case(destination: &Path, carrier: &str, dx: f64, courant: f64) -> io::
                 UMAX
             };
             let velocity = [mean_u, if opposed { -mean_u } else { mean_u }];
-            let (_, audit) = imposed_step(&mut blocks[0], h, velocity);
-            let (_, other) = imposed_step(&mut blocks[1], h, velocity);
+            let witness = t == PERIOD * f64::from(snapshot - 1) / 8.0 || t + h == stop;
+            if witness {
+                witness_steps.push(step);
+            }
+            let mut audits = Vec::new();
+            for (profile, block) in ["smooth", "hat"].into_iter().zip(&mut blocks) {
+                block.record_transport_trace = witness;
+                let mirror = if witness {
+                    let mut off = block.clone();
+                    off.record_transport_trace = false;
+                    let (report, audit) = imposed_step(&mut off, h, velocity);
+                    Some((off, report, audit))
+                } else {
+                    None
+                };
+                let (report, audit) = imposed_step(block, h, velocity);
+                if let Some((off, other_report, other_audit)) = mirror {
+                    super::transport_control_audit::assert_state_bits(block, &off);
+                    let mut without_trace = report.clone();
+                    without_trace.transport_traces.clear();
+                    assert_eq!(without_trace, other_report);
+                    assert_eq!(audit, other_audit);
+                }
+                scalar_audit.record(step, t, h, profile, block, &report, witness)?;
+                audits.push(audit);
+            }
+            let (audit, other) = (audits[0], audits[1]);
             assert_eq!(audit, other, "dye must not change any carrier coefficients");
             let requested = velocity.map(|u| u * WIDTH * LAYER_DEPTH);
             writeln!(steps, "{step},{t:.17e},{h:.17e},{:.17e},{:.17e},{:.17e},{:.17e},{:.17e},{},{:.17e},{:.17e},{:.17e},{:.17e},0",
@@ -215,6 +251,7 @@ fn export_case(destination: &Path, carrier: &str, dx: f64, courant: f64) -> io::
     }
     state.flush()?;
     steps.flush()?;
+    scalar_audit.flush()?;
     let metadata = format!(
         concat!(
             "{{\n  \"schema\": 1,\n  \"plan_sha256\": \"{}\",\n  \"carrier\": \"{}\",\n",
@@ -232,6 +269,9 @@ fn export_case(destination: &Path, carrier: &str, dx: f64, courant: f64) -> io::
         ),
         PLAN_SHA256, carrier, dx, UMAX, PERIOD, PERIOD, courant, LENGTH, WIDTH, LAYER_DEPTH, LAYERS, step
     );
+    let metadata = metadata.replacen("  \"schema\": 1,", &format!(
+        "  \"schema\": 1,\n  \"scheme\": \"{scheme:?}\",\n  \"comparison_plan_sha256\": \"{}\",\n  \"witness_steps\": {witness_steps:?},",
+        super::transport_control_audit::PLAN), 1);
     fs::write(destination.join("metadata.json"), metadata)?;
     println!("transport control {carrier} dx={dx} advective_courant={courant}: {step} steps");
     Ok(())
@@ -284,6 +324,11 @@ fn export_transport_controls() {
         .expect("FDMR_TRANSPORT_CONTROLS_OUT is required");
     let destination = Path::new(&destination);
     fs::create_dir(destination).expect("new output directory with an existing parent required");
+    let scheme = match std::env::var("FDMR_TRANSPORT_SCHEME").as_deref() {
+        Ok("LimitedLinearMinmod") => TransportScheme::LimitedLinearMinmod,
+        Ok("DonorCell") | Err(_) => TransportScheme::DonorCell,
+        _ => panic!("FDMR_TRANSPORT_SCHEME must be DonorCell or LimitedLinearMinmod"),
+    };
     for carrier in [
         "constant_same",
         "constant_opposed",
@@ -293,7 +338,8 @@ fn export_transport_controls() {
         for dx in [500.0, 250.0, 125.0] {
             for courant in [0.002, 0.2] {
                 let id = format!("{carrier}-dx{dx}-c{courant}");
-                export_case(&destination.join(id), carrier, dx, courant).expect("exported control");
+                export_case(&destination.join(id), carrier, dx, courant, scheme)
+                    .expect("exported control");
             }
         }
     }

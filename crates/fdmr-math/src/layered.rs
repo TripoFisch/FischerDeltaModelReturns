@@ -69,6 +69,12 @@
 use crate::saint_venant::Section;
 use crate::G;
 
+#[cfg(feature = "hydraulic-diagnostics")]
+mod hydraulic_diagnostic;
+
+mod scalar_transport;
+pub use scalar_transport::{ScalarTransportAudit, TransportAudit, TransportScheme};
+
 /// Air density, kg/m³, for the wind's stress (as `shallow2d`).
 const RHO_AIR: f64 = 1.2;
 /// The least thickness, m, at which a layer carries flow on a face.
@@ -222,6 +228,11 @@ pub struct Report {
     pub port_layers: Vec<Vec<Totals>>,
     /// Cell-steps where the layers' shear passed the long-wave limit.
     pub unstable: usize,
+    /// Opt-in reconstruction decisions, by scalar and donor cell-layer-step.
+    /// All counters remain zero for the unchanged donor-cell selector.
+    pub transport: TransportAudit,
+    #[cfg(test)]
+    transport_traces: Vec<transport_trace::TransportTrace>,
 }
 
 /// A column: its level, its interfaces, its layers' areas and densities and
@@ -271,6 +282,9 @@ impl Column {
 #[derive(Debug, Clone)]
 pub struct Block {
     pub params: Params,
+    transport_scheme: TransportScheme,
+    #[cfg(test)]
+    record_transport_trace: bool,
     cells: Vec<Cell>,
     faces: Vec<Face>,
     /// How many ports.
@@ -291,6 +305,8 @@ pub struct Block {
     q: Vec<Vec<f64>>,
     /// Per cell, its levels from the last substep (a start for the next).
     guess: Vec<Vec<f64>>,
+    #[cfg(feature = "hydraulic-diagnostics")]
+    diagnostic: hydraulic_diagnostic::Diagnostic,
 }
 
 /// A block that cannot be built.
@@ -415,6 +431,9 @@ impl Block {
         let guess = cells.iter().map(|c| vec![c.section.bed(); n + 1]).collect();
         Ok(Self {
             params,
+            transport_scheme: TransportScheme::DonorCell,
+            #[cfg(test)]
+            record_transport_trace: false,
             cells,
             faces,
             ports,
@@ -426,7 +445,21 @@ impl Block {
             u: vec![vec![0.0; n]; nf],
             q: vec![vec![0.0; n]; nf],
             guess,
+            #[cfg(feature = "hydraulic-diagnostics")]
+            diagnostic: hydraulic_diagnostic::Diagnostic::default(),
         })
+    }
+
+    /// Select scalar reconstruction without changing water or momentum laws.
+    /// The default is donor-cell. The selector is retained by `Clone`; there
+    /// is no disk-restart format implied by this API.
+    pub fn set_transport_scheme(&mut self, scheme: TransportScheme) {
+        self.transport_scheme = scheme;
+    }
+
+    #[must_use]
+    pub fn transport_scheme(&self) -> TransportScheme {
+        self.transport_scheme
     }
 
     /// Set every cell still, at `level`, its interfaces at `interfaces` (top
@@ -771,6 +804,8 @@ impl Block {
             ..Report::default()
         };
         let mut t = 0.0;
+        #[cfg(feature = "hydraulic-diagnostics")]
+        self.diagnostic.reset();
         while t < dt - 1e-9 {
             let f = t / dt;
             let bounds: Vec<Boundary> =
@@ -818,6 +853,8 @@ impl Block {
         }
         // The step: the fastest external wave plus the flow.
         let mut h = left;
+        #[cfg(feature = "hydraulic-diagnostics")]
+        let mut diagnostic_limit = (f64::INFINITY, 0usize);
         for (fi, face) in self.faces.iter().enumerate() {
             let depth = [face.from, face.to]
                 .iter()
@@ -830,8 +867,28 @@ impl Block {
             let speed = (G * depth).sqrt() + umax;
             if speed > 0.0 {
                 h = h.min(p.courant * face.dx / speed);
+                #[cfg(feature = "hydraulic-diagnostics")]
+                if p.courant * face.dx / speed < diagnostic_limit.0 {
+                    diagnostic_limit = (p.courant * face.dx / speed, fi);
+                }
             }
         }
+        #[cfg(feature = "hydraulic-diagnostics")]
+        if self.diagnostic.equal_partition {
+            h = left / (left / h).ceil();
+        }
+        #[cfg(feature = "hydraulic-diagnostics")]
+        let mut diagnostic_faces = if self.diagnostic.enabled {
+            vec![vec![0.0; n * 9]; self.faces.len()]
+        } else {
+            Vec::new()
+        };
+        #[cfg(feature = "hydraulic-diagnostics")]
+        let diagnostic_old_area = if self.diagnostic.enabled {
+            self.area.clone()
+        } else {
+            Vec::new()
+        };
         let side = |e: End| -> Option<&Column> {
             match e {
                 End::Cell(c) => Some(&cols[c]),
@@ -942,6 +999,11 @@ impl Block {
                 if p.manning > 0.0 && per > 0.0 {
                     diag[k] += h * G * p.manning.powi(2) * u.abs() * (per / a).powf(4.0 / 3.0);
                 }
+                #[cfg(feature = "hydraulic-diagnostics")]
+                if self.diagnostic.enabled {
+                    diagnostic_faces[fi][9 * k + 1] = -dp / (rho * face.dx);
+                    diagnostic_faces[fi][9 * k + 2] = adv;
+                }
             }
             for k in 0..n.saturating_sub(1) {
                 if !(wet[k] && wet[k + 1]) {
@@ -962,8 +1024,25 @@ impl Block {
             }
             // Solve the tridiagonal system across the wet layers.
             let sol = tridiagonal(&lower, &diag, &upper, &rhs, &wet);
+            #[cfg(feature = "hydraulic-diagnostics")]
+            if self.diagnostic.enabled {
+                for k in 0..n {
+                    diagnostic_faces[fi][9 * k + 3] = diag[k];
+                    diagnostic_faces[fi][9 * k + 4] = lower[k];
+                    diagnostic_faces[fi][9 * k + 5] = upper[k];
+                }
+            }
             for k in 0..n {
                 unew[fi][k] = if wet[k] { sol[k] } else { 0.0 };
+            }
+        }
+        #[cfg(feature = "hydraulic-diagnostics")]
+        if self.diagnostic.enabled {
+            for (fi, row) in diagnostic_faces.iter_mut().enumerate() {
+                for k in 0..n {
+                    row[9 * k] = self.u[fi][k];
+                    row[9 * k + 6] = unew[fi][k];
+                }
             }
         }
         self.u = unew;
@@ -1012,7 +1091,42 @@ impl Block {
                 q[fi][0] = inward * qin;
             }
         }
+        #[cfg(feature = "hydraulic-diagnostics")]
+        if self.diagnostic.enabled {
+            for (fi, row) in diagnostic_faces.iter_mut().enumerate() {
+                for k in 0..n {
+                    row[9 * k + 7] = q[fi][k];
+                }
+            }
+        }
         self.transport(h, bounds, boundary_tracer, &cols, &pcols, q, rep);
+        #[cfg(feature = "hydraulic-diagnostics")]
+        if self.diagnostic.enabled {
+            for (fi, row) in diagnostic_faces.iter_mut().enumerate() {
+                for k in 0..n {
+                    row[9 * k + 8] = self.q[fi][k];
+                }
+            }
+            let mut row = vec![
+                self.diagnostic.elapsed,
+                h,
+                left,
+                diagnostic_limit.0,
+                diagnostic_limit.1 as f64,
+            ];
+            row.extend(diagnostic_faces.into_iter().flatten());
+            row.extend(diagnostic_old_area.into_iter().flatten());
+            row.extend(self.area.iter().flatten().copied());
+            row.extend(cols.iter().flat_map(|c| c.levels.iter().copied()));
+            for col in &pcols {
+                row.extend(
+                    col.as_ref()
+                        .map_or_else(|| vec![0.0; n + 1], |c| c.levels.clone()),
+                );
+            }
+            self.diagnostic.trace.push(row);
+            self.diagnostic.elapsed += h;
+        }
         h
     }
 
@@ -1031,6 +1145,17 @@ impl Block {
     ) {
         let n = self.params.layers;
         let p = self.params.clone();
+        #[cfg(test)]
+        let mut trace = self
+            .record_transport_trace
+            .then(|| transport_trace::TransportTrace {
+                h,
+                requested_volume: q
+                    .iter()
+                    .map(|row| row.iter().map(|v| v * h).collect())
+                    .collect(),
+                ..transport_trace::TransportTrace::default()
+            });
         for c in 0..self.cells.len() {
             for k in 0..n {
                 let held = self.area[c][k] * self.cells[c].length;
@@ -1122,6 +1247,14 @@ impl Block {
                 }
             }
         }
+        // Form whole-donor partitions before any face is booked. Salt and dye
+        // share the routine and accepted water, but never choose each other's
+        // nonlinear slopes or fallback. None takes the original arithmetic.
+        let reconstruction = if self.transport_scheme == TransportScheme::LimitedLinearMinmod {
+            Some(self.scalar_reconstruction(h, &q, cols, &mut rep.transport))
+        } else {
+            None
+        };
         // Both scalars use the exact same pre-step concentrations, accepted
         // q and exchange volumes. Store retained inventory plus nonnegative
         // incoming amounts, avoiding a negative-inventory floor entirely.
@@ -1157,16 +1290,65 @@ impl Block {
                 let src = if qq >= 0.0 { face.from } else { face.to };
                 let vol = qq * h; // from -> to
                 let e = exchange[fi][k];
-                let mass = vol * sal_of(src, k) + e * (sal_of(face.from, k) - sal_of(face.to, k));
-                let dye = vol * dye_of(src, k) + e * (dye_of(face.from, k) - dye_of(face.to, k));
+                let salt_partition = reconstruction.as_ref().and_then(|r| match src {
+                    End::Cell(c) => r.salt[c][k],
+                    End::Port(_) => None,
+                });
+                let dye_partition = reconstruction.as_ref().and_then(|r| match src {
+                    End::Cell(c) => r.tracer[c][k],
+                    End::Port(_) => None,
+                });
+                let mass = if let Some(partition) = salt_partition {
+                    if qq >= 0.0 {
+                        partition.outgoing(fi)
+                    } else {
+                        -partition.outgoing(fi)
+                    }
+                } else {
+                    vol * sal_of(src, k) + e * (sal_of(face.from, k) - sal_of(face.to, k))
+                };
+                let dye = if let Some(partition) = dye_partition {
+                    if qq >= 0.0 {
+                        partition.outgoing(fi)
+                    } else {
+                        -partition.outgoing(fi)
+                    }
+                } else {
+                    vol * dye_of(src, k) + e * (dye_of(face.from, k) - dye_of(face.to, k))
+                };
+                #[cfg(test)]
+                if let Some(trace) = &mut trace {
+                    trace.faces.push(transport_trace::FaceTrace {
+                        face: fi,
+                        layer: k,
+                        requested_volume: trace.requested_volume[fi][k],
+                        volume: vol,
+                        salt: mass,
+                        tracer: dye,
+                    });
+                }
                 for (end, other, sign) in [(face.from, face.to, -1.0), (face.to, face.from, 1.0)] {
                     match end {
                         End::Cell(c) => {
                             dvol[c][k] += sign * vol;
-                            salt_in[c][k] +=
-                                (sign * vol).max(0.0) * sal_of(src, k) + e * sal_of(other, k);
-                            tracer_in[c][k] +=
-                                (sign * vol).max(0.0) * dye_of(src, k) + e * dye_of(other, k);
+                            salt_in[c][k] += if let Some(partition) = salt_partition {
+                                if sign * vol > 0.0 {
+                                    partition.outgoing(fi)
+                                } else {
+                                    0.0
+                                }
+                            } else {
+                                (sign * vol).max(0.0) * sal_of(src, k) + e * sal_of(other, k)
+                            };
+                            tracer_in[c][k] += if let Some(partition) = dye_partition {
+                                if sign * vol > 0.0 {
+                                    partition.outgoing(fi)
+                                } else {
+                                    0.0
+                                }
+                            } else {
+                                (sign * vol).max(0.0) * dye_of(src, k) + e * dye_of(other, k)
+                            };
                         }
                         End::Port(pi) => {
                             // sign is the change to the port's side: +1 means into the port (out of the block).
@@ -1190,9 +1372,42 @@ impl Block {
                 } else {
                     0.0
                 };
+                let retained_salt =
+                    if let Some(partition) = reconstruction.as_ref().and_then(|r| r.salt[c][k]) {
+                        partition.retained
+                    } else {
+                        self.salt[c][k] * keep
+                    };
+                let retained_tracer =
+                    if let Some(partition) = reconstruction.as_ref().and_then(|r| r.tracer[c][k]) {
+                        partition.retained
+                    } else {
+                        self.tracer[c][k] * keep
+                    };
+                #[cfg(test)]
+                let initial = [held, self.salt[c][k], self.tracer[c][k]];
                 self.area[c][k] = (self.area[c][k] + dvol[c][k] / len).max(0.0);
-                self.salt[c][k] = self.salt[c][k] * keep + salt_in[c][k];
-                self.tracer[c][k] = self.tracer[c][k] * keep + tracer_in[c][k];
+                self.salt[c][k] = retained_salt + salt_in[c][k];
+                self.tracer[c][k] = retained_tracer + tracer_in[c][k];
+                #[cfg(test)]
+                if let Some(trace) = &mut trace {
+                    let horizontal = [self.area[c][k] * len, self.salt[c][k], self.tracer[c][k]];
+                    trace.cells.push(transport_trace::CellTrace {
+                        cell: c,
+                        layer: k,
+                        initial,
+                        retained: [retained_salt, retained_tracer],
+                        incoming: [salt_in[c][k], tracer_in[c][k]],
+                        horizontal,
+                        final_inventory: horizontal,
+                        salt_reconstructed: reconstruction
+                            .as_ref()
+                            .is_some_and(|r| r.salt[c][k].is_some()),
+                        tracer_reconstructed: reconstruction
+                            .as_ref()
+                            .is_some_and(|r| r.tracer[c][k].is_some()),
+                    });
+                }
             }
         }
         // Between layers: entrainment, exchange, and mixing where unstable.
@@ -1250,6 +1465,18 @@ impl Block {
                     self.tracer[c][k + 1] -= dye;
                 }
             }
+        }
+        #[cfg(test)]
+        if let Some(mut trace) = trace {
+            for cell in &mut trace.cells {
+                let (c, k) = (cell.cell, cell.layer);
+                cell.final_inventory = [
+                    self.area[c][k] * self.cells[c].length,
+                    self.salt[c][k],
+                    self.tracer[c][k],
+                ];
+            }
+            rep.transport_traces.push(trace);
         }
     }
 
@@ -1419,3 +1646,15 @@ mod tests;
 
 #[cfg(test)]
 mod transport_controls;
+
+#[cfg(all(test, feature = "hydraulic-diagnostics"))]
+mod hydraulic_validation;
+
+#[cfg(test)]
+mod transport_control_audit;
+
+#[cfg(test)]
+mod limited_transport_tests;
+
+#[cfg(test)]
+mod transport_trace;

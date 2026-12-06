@@ -2118,9 +2118,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [crates/fdmr-math/src/fate.rs:740](../crates/fdmr-math/src/fate.rs#L740) | `MANCINI_LIGHT` | `0.042` | Mancini's light term for faecal coliform, `k_l`, cm²/cal ([bowie1985](references.md#bowie1985), Table 8-7). |
 | [crates/fdmr-math/src/fate.rs:761](../crates/fdmr-math/src/fate.rs#L761) | `LY_PER_H_PER_W_M2` | `3_600.0 / 41_840.0` | Langleys an hour in one W/m² (1 ly = 41,840 J/m²). |
 | [crates/fdmr-math/src/fate.rs:764](../crates/fdmr-math/src/fate.rs#L764) | `SOLAR_CONSTANT` | `1_367.0` | The solar constant, W/m² (FAO-56, [allen1998fao56](references.md#allen1998fao56)). |
-| [crates/fdmr-math/src/layered.rs:73](../crates/fdmr-math/src/layered.rs#L73) | `RHO_AIR` | `1.2` | Air density, kg/m³, for the wind's stress (as `shallow2d`). |
-| [crates/fdmr-math/src/layered.rs:75](../crates/fdmr-math/src/layered.rs#L75) | `H_MIN` | `0.01` | The least thickness, m, at which a layer carries flow on a face. |
-| [crates/fdmr-math/src/layered.rs:78](../crates/fdmr-math/src/layered.rs#L78) | `MAX_SHARE` | `0.5` | The largest share of a cell-layer's water that entrainment or exchange may move in one step: they cannot overshoot (FDMR's choice). |
+| [crates/fdmr-math/src/layered.rs:79](../crates/fdmr-math/src/layered.rs#L79) | `RHO_AIR` | `1.2` | Air density, kg/m³, for the wind's stress (as `shallow2d`). |
+| [crates/fdmr-math/src/layered.rs:81](../crates/fdmr-math/src/layered.rs#L81) | `H_MIN` | `0.01` | The least thickness, m, at which a layer carries flow on a face. |
+| [crates/fdmr-math/src/layered.rs:84](../crates/fdmr-math/src/layered.rs#L84) | `MAX_SHARE` | `0.5` | The largest share of a cell-layer's water that entrainment or exchange may move in one step: they cannot overshoot (FDMR's choice). |
 | [crates/fdmr-math/src/saint_venant/flooded.rs:32](../crates/fdmr-math/src/saint_venant/flooded.rs#L32) | `PROBE_M` | `0.01` | The rise, m, by which the predictor's level is raised to measure how the basin's step answers its node's level. |
 | [crates/fdmr-math/src/saint_venant/gate.rs:60](../crates/fdmr-math/src/saint_venant/gate.rs#L60) | `DEVICE_SETTINGS` | `8` | How many parameters each device takes when its settings are given. |
 | [crates/fdmr-math/src/saint_venant/mod.rs:235](../crates/fdmr-math/src/saint_venant/mod.rs#L235) | `OPENING_Q_FLOOR` | `1e-3` | The least flow, m³/s, at which an opening's law is linearised: the law's slope is 0 at no flow, which would stall Newton's method there. |

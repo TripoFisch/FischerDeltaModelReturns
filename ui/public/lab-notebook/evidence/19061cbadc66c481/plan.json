@@ -1,0 +1,35 @@
+{
+  "created_utc": "2026-12-06T09:57:25.365498+00:00",
+  "purpose": "Warmed default-path and opt-in runtime on actual native advances; no algorithm changes or accuracy claims",
+  "implementation_commit": "80f7ea4ba32f9ce6ede5f5ba290a0fd73c34ca49",
+  "source_sha256": "7286b20ff741f7809872afcfc54e36758be07eaeb77fac22c5946e4f779985d5",
+  "cases": [
+    "homogeneous_channel",
+    "stratified_channel",
+    "stratified_junction"
+  ],
+  "geometry": "32 cells in channel or 33 cells/four arms around junction; four layers; fixed physical fixture in script",
+  "timed_work": "Batches of 100 real advance_transport(1s) calls; native substeps/unstable counts accumulated; Python/native conversion included; no CSV/state access/I/O inside timing",
+  "reset": "Warm 100 advances; save seed; restore seed outside every timed batch so all variants perform identical declared trajectory length",
+  "calibration": "Untouched baseline only: double batch count from1 until measured wall and process CPU both>=1s, bounded16384batches. Same resulting count for all variants/repeats in that case. Every retained sample must>=0.5s wall andCPU. Calibration only sizes timing workload.",
+  "repeats": "Six permutations of three variants, each occupies each order position twice; 54 measured samples total",
+  "variants": [
+    "untouched baseline",
+    "candidate default DonorCell",
+    "candidate opt-in LimitedLinearMinmod"
+  ],
+  "checks": "All default final state+last-port-report hashes identical across baseline/default repeats. No fitted performance threshold; retain every sample min/median/max wall+CPU and counts.",
+  "extensions": {
+    "baseline": "f4bb6c86896b287cdcbaa76a579983dd75f607c68e8d80e4e2245a124251e968",
+    "candidate": "193105a8b27e344d8a58346317018201c9eecf3e97e7b41b76e02a2bdabb530f"
+  },
+  "resources": {
+    "cpu": 2,
+    "memory_gib": 6,
+    "swap": 0,
+    "wall_seconds": 600,
+    "numeric_threads": 1,
+    "slice": "fdmr-research-hour.slice"
+  },
+  "limitations": "Public Python API timing includes call conversion and report construction; not Rust-kernel-only or production throughput. No dry accuracy claim. Existing focused invariants cover dry rejection/fallback."
+}
