@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "scope": "Manufactured signed forcing through unchanged baseline production match_crossings; no historical forcing or ADCP score.",
+  "cases": [
+    {
+      "level_m": -0.25,
+      "target_inflow_m3_s": -3.0,
+      "actual_inflow_m3_s": -3.000000071525574,
+      "largest_target_residual_m3_s": 7.152557390810443e-08,
+      "largest_common_increment_error_m_s": 3.576278695405222e-08,
+      "largest_view_contrast_change_m_s": 5.960464477539063e-08,
+      "largest_added_speed_m_s": 1.0501874052983133
+    },
+    {
+      "level_m": -0.25,
+      "target_inflow_m3_s": 3.0,
+      "actual_inflow_m3_s": 2.999999880790711,
+      "largest_target_residual_m3_s": 1.1920928910669204e-07,
+      "largest_common_increment_error_m_s": 3.5762786843029915e-08,
+      "largest_view_contrast_change_m_s": 5.960464477539063e-08,
+      "largest_added_speed_m_s": 0.5854062174894555
+    },
+    {
+      "level_m": 0.75,
+      "target_inflow_m3_s": -3.0,
+      "actual_inflow_m3_s": -2.9999999165534974,
+      "largest_target_residual_m3_s": 8.344650259672903e-08,
+      "largest_common_increment_error_m_s": 3.5762786843029915e-08,
+      "largest_view_contrast_change_m_s": 5.960464477539063e-08,
+      "largest_added_speed_m_s": 0.7608210007759663
+    },
+    {
+      "level_m": 0.75,
+      "target_inflow_m3_s": 3.0,
+      "actual_inflow_m3_s": 2.999999958276749,
+      "largest_target_residual_m3_s": 4.172325107631991e-08,
+      "largest_common_increment_error_m_s": 3.5762786843029915e-08,
+      "largest_view_contrast_change_m_s": 1.7881393421514957e-08,
+      "largest_added_speed_m_s": 0.29771256552103037
+    }
+  ],
+  "interpretation": "The depth-uniform increment changes bulk current and preserves surface-minus-bed contrast within float32 rounding. It cannot remove a residual vertical-shape error by itself."
+}

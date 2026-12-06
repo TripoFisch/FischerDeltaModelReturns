@@ -47,9 +47,11 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
     "river-routing": {
         "flow": [Maths("gauge-blend-lag-route",
                        "Flow between two gauges as a blend of their records, each shifted by the flood wave's travel time; "
-                       "beyond the last gauge, variable-parameter lag-and-route (a delay set by flow, then a linear reservoir)",
-                       "Lag-and-route as in standard hydrological routing texts (Chow, Maidment and Mays 1988, Applied Hydrology, ch. 8; ref:chow1988)",
-                       "fdmr_plugins.river_routing.model, crates/fdmr-math routing.rs")],
+                       "below the last gauge, its delayed record plus explicit routed tributary and configured virtual-gauge inflows. "
+                       "Upstream tributaries are already included in downstream gauges. The live field uses translation without reservoir attenuation; "
+                       "the separate lag-and-route library includes a linear reservoir",
+                       "Hydrological routing (Chow, Maidment and Mays 1988, Applied Hydrology, ch. 8; ref:chow1988); gauge blending and handoff accounting are FDMR's implementation",
+                       "fdmr_plugins.river_routing.model, fdmr_runner.river_handoffs; separate library: crates/fdmr-math routing.rs")],
         "channel": [Maths("power-law-hydraulic-geometry",
                           "Cross-section area and top width as power laws of flow, fitted to each gauge's recent USGS channel measurements; "
                           "a hinged power law (two regimes joined at a break flow) where the measurements show one by more than 10 in BIC",

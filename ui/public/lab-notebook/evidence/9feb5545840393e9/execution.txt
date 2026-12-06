@@ -1,0 +1,16 @@
+2026-12-06T04:36:59+00:00 bay-model systemd[1]: Starting fdmr-sac-boundary-fetch-z.service - [systemd-run] /bin/bash /tmp/fdmr-sac-boundary-fetch-z.sh...
+2026-12-06T04:36:59+00:00 bay-model systemd[1]: fdmr-sac-boundary-fetch-z.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
+2026-12-06T04:36:59+00:00 bay-model systemd[1]: fdmr-sac-boundary-fetch-z.service: Failed with result 'exit-code'.
+2026-12-06T04:36:59+00:00 bay-model systemd[1]: Failed to start fdmr-sac-boundary-fetch-z.service - [systemd-run] /bin/bash /tmp/fdmr-sac-boundary-fetch-z.sh.
+2026-12-06T04:37:26+00:00 bay-model systemd[1]: Starting fdmr-sac-boundary-fetch-z2.service - [systemd-run] /bin/bash /tmp/fdmr-sac-boundary-fetch-z2.sh...
+2026-12-06T04:38:21+00:00 bay-model systemd[1]: fdmr-sac-boundary-fetch-z2.service: Deactivated successfully.
+2026-12-06T04:38:21+00:00 bay-model systemd[1]: Finished fdmr-sac-boundary-fetch-z2.service - [systemd-run] /bin/bash /tmp/fdmr-sac-boundary-fetch-z2.sh.
+2026-12-06T04:40:20+00:00 bay-model systemd[1]: Starting fdmr-sac-boundary-wdl-z.service - [systemd-run] /home/fdmr/venv/bin/python /srv/fdmr-compute/research/sacramento-boundary-20261206z/source/fetch_wdl.py /srv/fdmr-compute/research/sacramento-boundary-20261206z...
+2026-12-06T04:40:42+00:00 bay-model systemd[1]: fdmr-sac-boundary-wdl-z.service: Deactivated successfully.
+2026-12-06T04:40:42+00:00 bay-model systemd[1]: Finished fdmr-sac-boundary-wdl-z.service - [systemd-run] /home/fdmr/venv/bin/python /srv/fdmr-compute/research/sacramento-boundary-20261206z/source/fetch_wdl.py /srv/fdmr-compute/research/sacramento-boundary-20261206z.
+2026-12-06T04:42:20+00:00 bay-model systemd[1]: Starting fdmr-sac-boundary-wdl-z2.service - [systemd-run] /home/fdmr/venv/bin/python /srv/fdmr-compute/research/sacramento-boundary-20261206z/source/fetch_wdl_final_state.py /srv/fdmr-compute/research/sacramento-boundary-20261206z...
+2026-12-06T04:42:43+00:00 bay-model systemd[1]: fdmr-sac-boundary-wdl-z2.service: Deactivated successfully.
+2026-12-06T04:42:43+00:00 bay-model systemd[1]: Finished fdmr-sac-boundary-wdl-z2.service - [systemd-run] /home/fdmr/venv/bin/python /srv/fdmr-compute/research/sacramento-boundary-20261206z/source/fetch_wdl_final_state.py /srv/fdmr-compute/research/sacramento-boundary-20261206z.
+2026-12-06T04:45:57+00:00 bay-model systemd[1]: Starting fdmr-sac-boundary-analysis-z.service - [systemd-run] /bin/bash /tmp/fdmr-sac-boundary-analysis-z.sh...
+2026-12-06T04:45:57+00:00 bay-model systemd[1]: fdmr-sac-boundary-analysis-z.service: Deactivated successfully.
+2026-12-06T04:45:57+00:00 bay-model systemd[1]: Finished fdmr-sac-boundary-analysis-z.service - [systemd-run] /bin/bash /tmp/fdmr-sac-boundary-analysis-z.sh.

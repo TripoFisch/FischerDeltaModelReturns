@@ -1,0 +1,434 @@
+{
+  "plan_sha256": "a3e00fb3709bf7061c951e4668363d44c5a018d22ea680123e0d36db0f909898",
+  "source_file": "nos.sfbofs.fields.n002.20170227.t21z.nc",
+  "source_sha256": "2e3218203098e67989912e75c44ef666587fd11ff9ab3dec1079e84805f50e02",
+  "source_format": "netCDF classic, explicitly decoded historical bridge",
+  "source_attributes": {
+    "lon": {
+      "long_name": "nodal longitude",
+      "standard_name": "longitude",
+      "units": "degrees_east"
+    },
+    "lat": {
+      "long_name": "nodal latitude",
+      "standard_name": "latitude",
+      "units": "degrees_north"
+    },
+    "x": {
+      "long_name": "nodal x-coordinate",
+      "units": "meters"
+    },
+    "y": {
+      "long_name": "nodal y-coordinate",
+      "units": "meters"
+    },
+    "nv": {
+      "long_name": "nodes surrounding element"
+    },
+    "h": {
+      "long_name": "Bathymetry",
+      "standard_name": "sea_floor_depth_below_geoid",
+      "units": "m",
+      "positive": "down",
+      "grid": "Bathymetry_Mesh",
+      "coordinates": "lat lon",
+      "type": "data"
+    },
+    "art1": {
+      "long_name": "Area of Node-Base Control volume"
+    },
+    "siglev": {
+      "long_name": "Sigma Levels",
+      "standard_name": "ocean_sigma/general_coordinate",
+      "positive": "up",
+      "valid_min": "-1.0",
+      "valid_max": "0.0",
+      "formula_terms": "sigma:siglay eta: zeta depth: h"
+    },
+    "time": {
+      "long_name": "time",
+      "units": "days since 2013-01-01 00:00:00",
+      "format": "defined reference date",
+      "time_zone": "UTC"
+    },
+    "u": {
+      "long_name": "Eastward Water Velocity",
+      "standard_name": "eastward_sea_water_velocity",
+      "units": "meters s-1",
+      "grid": "fvcom_grid",
+      "type": "data",
+      "coordinates": "time siglay latc lonc",
+      "mesh": "fvcom_mesh",
+      "location": "face"
+    },
+    "v": {
+      "long_name": "Northward Water Velocity",
+      "standard_name": "Northward_sea_water_velocity",
+      "units": "meters s-1",
+      "grid": "fvcom_grid",
+      "type": "data",
+      "coordinates": "time siglay latc lonc",
+      "mesh": "fvcom_mesh",
+      "location": "face"
+    },
+    "zeta": {
+      "long_name": "Water Surface Elevation",
+      "units": "meters",
+      "positive": "up",
+      "standard_name": "sea_surface_height_above_geoid",
+      "grid": "Bathymetry_Mesh",
+      "coordinates": "time lat lon",
+      "type": "data",
+      "location": "node"
+    }
+  },
+  "global_attributes": {
+    "title": "SFBOFS",
+    "institution": "School for Marine Science and Technology",
+    "source": "FVCOM_3.0",
+    "history": "model started at: 27/02/2017   21:38",
+    "references": "http://fvcom.smast.umassd.edu, http://codfish.smast.umassd.edu",
+    "Conventions": "CF-1.0",
+    "CoordinateSystem": "GeoReferenced",
+    "CoordinateProjection": "none",
+    "Tidal_Forcing": "Tidal Forcing Time Series Title: sfbofs lateral open boundary netCDF file",
+    "River_Forcing": "THERE ARE 9 RIVERS IN THIS MODEL.\nRIVER INFLOW IS ON THE nodes WHERE TEMPERATURE AND SALINITY ARE calculated IN THE MODEL.\nTHE FOLLOWING RIVER NAMES ARE USED:\n11459150\n11180700\n11458000\n11458000\n11458000\n11458000\n11458000\n11172175\n11169025",
+    "GroundWater_Forcing": "GROUND WATER FORCING IS OFF!",
+    "Surface_Heat_Forcing": "FVCOM variable surface heat forcing file:\nFILE NAME:nos.sfbofs.hflux.nowcast.20170227.t21z.nc\nSOURCE:FVCOM grid (unstructured) surface forcing\nUnknown start date meta data format",
+    "Surface_Wind_Forcing": "FVCOM variable surface Wind forcing:\nFILE NAME:nos.sfbofs.met.nowcast.20170227.t21z.nc\nSOURCE:FVCOM grid (unstructured) surface forcing\nUnknown start date meta data format",
+    "Surface_PrecipEvap_Forcing": "SURFACE PRECIPITATION FORCING IS OFF"
+  },
+  "coordinate_bridge_amendment_sha256": "c5e869195a0d3e9ae294da774426ee37d30749624d0bbc8e798728b3f2fb829a",
+  "metric_template_sha256": "135accdc4e8543882c4ebc2dd41f0081b66775dfaa12424178d079f4d146b89c",
+  "metric_xy_from_geographic_EN_jacobian": [
+    [
+      1.0026038326345292,
+      0.005199766745434522
+    ],
+    [
+      -0.00519797370630728,
+      0.9982557340564715
+    ]
+  ],
+  "metric_axis_fit_max_residual_m": 2.7232722186374163,
+  "fine_nodes": 54120,
+  "fine_faces": 102264,
+  "coarse_nodes": 8429,
+  "coarse_faces": 13163,
+  "fine_faces_retained": 101404,
+  "fine_faces_assigned": 101240,
+  "land_cut_faces": 40,
+  "empty_patches_with_nearest_face_fallback": 403,
+  "patch_centroid_distance_m": {
+    "min": 13.008077084810548,
+    "median": 232.69794719681744,
+    "p95": 499.2324786671291,
+    "max": 2373.786760313882
+  },
+  "sigma_shared_all_nodes": true,
+  "sigma_even_width": true,
+  "sigma_max_node_range": 0.0,
+  "sigma_width_range": [
+    0.04999995231628418,
+    0.050000011920928955
+  ],
+  "production_rounded_sigma": [
+    0.0,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    1.0
+  ],
+  "repair_round_records": [
+    [
+      -122.24868111445986,
+      37.77092988902125,
+      6171211.00390625,
+      290
+    ],
+    [
+      -122.0024914863782,
+      38.171222637861206,
+      3280305.34375,
+      156
+    ],
+    [
+      -122.53592893538936,
+      38.1640749777517,
+      3137736.2109375,
+      155
+    ],
+    [
+      -122.05861177549258,
+      38.16895922985706,
+      2882011.9765625,
+      182
+    ],
+    [
+      -121.97398832977795,
+      37.460596850660984,
+      2191268.7578125,
+      244
+    ],
+    [
+      -122.23127181441696,
+      37.51572040275291,
+      1852035.697265625,
+      108
+    ],
+    [
+      -122.18539491763785,
+      37.50475992250048,
+      991743.2734375,
+      121
+    ],
+    [
+      -122.07523882830584,
+      38.024106131659615,
+      759924.4609375,
+      54
+    ],
+    [
+      -122.02399764101729,
+      37.43789366371611,
+      604967.740234375,
+      117
+    ],
+    [
+      -122.1113534322599,
+      37.567368391083505,
+      570360.2890625,
+      41
+    ],
+    [
+      -122.02158327751759,
+      37.48609177354743,
+      463932.72265625,
+      191
+    ],
+    [
+      -122.53000627484238,
+      37.9452372768469,
+      453243.15234375,
+      57
+    ],
+    [
+      -121.99798152757728,
+      37.437817656475566,
+      423553.9609375,
+      92
+    ],
+    [
+      -122.08408687425697,
+      37.52418974171514,
+      333652.4609375,
+      138
+    ],
+    [
+      -122.38333772358142,
+      37.74811192562706,
+      165825.58984375,
+      19
+    ],
+    [
+      -122.0744713231137,
+      37.50847234224018,
+      126742.060546875,
+      38
+    ],
+    [
+      -122.15338134765625,
+      37.49505054249483,
+      117682.94921875,
+      17
+    ],
+    [
+      -122.39430236816406,
+      37.64102130466037,
+      117257.87890625,
+      9
+    ],
+    [
+      -122.25848897298177,
+      37.53821420669556,
+      100731.923828125,
+      24
+    ],
+    [
+      -122.23180050320096,
+      37.549494637383354,
+      100051.552734375,
+      18
+    ],
+    [
+      -122.13118163151528,
+      37.592553096031075,
+      89879.162109375,
+      67
+    ],
+    [
+      -122.37284660339355,
+      37.92323064804077,
+      88593.15625,
+      8
+    ],
+    [
+      -122.13160383197624,
+      37.59319660025583,
+      88207.908203125,
+      71
+    ],
+    [
+      -122.97184753417969,
+      37.989997227986656,
+      85528.9921875,
+      6
+    ],
+    [
+      -122.36310958862305,
+      37.81571960449219,
+      75306.76953125,
+      8
+    ],
+    [
+      -122.4869598388672,
+      38.09825820922852,
+      73480.359375,
+      10
+    ],
+    [
+      -123.02082061767578,
+      37.99401569366455,
+      73125.03515625,
+      4
+    ],
+    [
+      -121.79207720075335,
+      38.03549248831613,
+      70519.28515625,
+      7
+    ],
+    [
+      -122.31479099818638,
+      37.86735643659319,
+      70261.2578125,
+      7
+    ],
+    [
+      -122.53651428222656,
+      37.826935577392575,
+      64430.052734375,
+      5
+    ],
+    [
+      -122.37546648297992,
+      37.6553110395159,
+      60743.888671875,
+      7
+    ],
+    [
+      -122.32670593261719,
+      37.80572636922201,
+      59666.109375,
+      6
+    ],
+    [
+      -121.93276977539062,
+      38.052375248500276,
+      59368.63671875,
+      7
+    ],
+    [
+      -121.80238087972005,
+      38.02437210083008,
+      59328.22265625,
+      6
+    ],
+    [
+      -122.37594604492188,
+      37.71542104085287,
+      58856.625,
+      6
+    ],
+    [
+      -122.313720703125,
+      37.58610280354818,
+      57590.21875,
+      6
+    ],
+    [
+      -122.19130198160808,
+      37.697374979654946,
+      54982.220703125,
+      6
+    ],
+    [
+      -122.30774536132813,
+      37.83653945922852,
+      51593.451171875,
+      5
+    ],
+    [
+      -121.8392094203404,
+      38.07531247820173,
+      51060.61328125,
+      7
+    ],
+    [
+      -122.11266604336825,
+      37.56707338853316,
+      620056.572265625,
+      44
+    ],
+    [
+      -122.08215141296387,
+      37.520081022511356,
+      578910.541015625,
+      184
+    ],
+    [
+      -121.99969818115234,
+      37.43920082092285,
+      544198.908203125,
+      100
+    ],
+    [
+      -122.15484364827473,
+      37.50284512837728,
+      55235.3671875,
+      6
+    ],
+    [
+      -121.84407043457031,
+      38.072478485107425,
+      52170.3671875,
+      5
+    ],
+    [
+      -121.83978843688965,
+      38.07548379898071,
+      68096.5859375,
+      8
+    ]
+  ],
+  "edges": {
+    "open": 46,
+    "delta": 16
+  }
+}

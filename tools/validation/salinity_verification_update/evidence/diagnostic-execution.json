@@ -1,0 +1,13 @@
+{
+  "host": "bay-model",
+  "root": "/srv/fdmr-compute/research/salinity-verification-update-20261206y",
+  "unit": "fdmr-salinity-vintage-comparison-20261206y.service",
+  "started_utc": "2026-12-06T04:38:54.992887+00:00",
+  "finished_utc": "2026-12-06T04:38:55.095899+00:00",
+  "result": "success",
+  "exit_status": 0,
+  "requested_limits": {"slice": "fdmr-research-hour.slice", "cpu_quota_percent": 100, "memory_max": "1G", "memory_swap_max": 0, "numeric_threads": 1, "timeout_seconds": 120},
+  "scope": "Reads retained T03/T04 capture copies and frozen forecast/baseline arrays; writes only a new comparison result; no provider retrieval or installed-service mutation.",
+  "source_hash_location": "results-t03-t04/comparison.json:analysis_source_sha256",
+  "journal": "compute-comparison-journal.txt"
+}

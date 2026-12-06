@@ -1,0 +1,226 @@
+# What this version actually models
+
+Reviewed against the source and regional settings on **5 December 2026**. This
+page separates the default model, selectable alternatives and research. A feature
+being present in the repository is not proof that a published cycle used it:
+inspect that cycle's `index.json`, model-version selection and input provenance.
+Historical experiments and their original source snapshots remain in the
+[public lab notebook](https://tripofisch.com/sturgeon/lab-notebook/).
+
+## Defaults and alternatives
+
+| Area | Default or implemented behavior | Limits and research status |
+| --- | --- | --- |
+| Rivers | Gauge-constrained flow interpolation with wave travel adjustments; velocity from flow/area; shear dispersion and configured transient storage | Matching the gauges is not an independent prediction. Gauge sections are not surveyed reach volumes. Causal routing, managed-water accounting and additional storage remain experiments; upper Sacramento closure and spill travel are unresolved. |
+| Rain and runoff | Measured flow first, then the configured NWM storm contribution, then curve-number runoff and a triangular hydrograph where applicable | Missing rain can contribute zero with missing-hours metadata; this is an availability assumption, not an observation of no rain. GEFS collection is available, but the Bay–Delta virtual-gauge GEFS switch remains off. Soil/drainage alternatives have event-dependent regressions. |
+| Delta | DSM2 HYDRO/QUAL remains the default (`flows = "external"`) | Our selectable solver version publishes its own hydraulics and transport, including represented flooded cells. Its transport warms up on HYDRO water, then transfers to the solver's expanded grid. Research salinity assimilation is off. This does not establish better forecasts than raw QUAL or simple baselines. |
+| Bay | Coarsened SFBOFS fields, regional discharge/quality corrections, depth means plus published layers and current views | This is a source-model-based carrier, not our own coupled 3D Bay solver. Layered display/particle views do not create density feedback in our 1D hydraulics. |
+| Coast | WCOFS-derived triangular carrier, upper 100 m or full depth where shallower, source layers/views and harmonic/wind extension | The capped offshore carrier is not a full-depth ocean water budget. Source-current error, level mismatch and local continuity at the join remain unresolved. |
+| Habitat and floods | Sourced habitat rules, stage categories, terrain/connected-water diagnostics and satellite comparisons where supported | Habitat scores are not catch probabilities. Gauge stage and a terrain mask are not a validated inundation forecast or surveyed levee crest. Missing depth/stage and unknown water must remain distinguishable from dry ground. |
+
+## Particle mathematics and clocks
+
+The default internal maximum step is **60 seconds**. On a mesh, deterministic
+velocity uses a spatial midpoint step with the fields held at the outer step's
+midpoint. The diffusion increment is
+
+`(grad K + K grad H / H) dt + sqrt(2 K dt) (Nx, Ny)`.
+
+Here `H` is total wet depth and the two normal draws are independent. The drift
+terms enforce the represented well-mixed condition; omitting them would give a
+different model. This is still a discretization, not exact integration of a
+time-varying flow. See `crates/fdmr-compute/src/mesh/mod.rs`.
+
+The **opt-in native adaptive research path** refines only forward, nonfloating,
+mean-view deterministic motion. It samples actual stage times and splits at
+field knots. One midpoint step and two half steps give the local estimate
+`|fine - coarse| / 3`; acceptance uses `tolerance_m * dt / 60`. The accepted
+position is the two-half result. Finite/time/wet support must hold along the
+walk. A physical boundary, unsupported interval or controller limit falls back
+to the legacy outer step, with separate counters. Limits are 12 refinement
+levels and 4,096 trials. Diffusion, storage, weathering and visits retain their
+outer clocks and random draws. Display particles, floating substances and
+backtraces do not use this policy. A local tolerance is not a 14-day path bound.
+
+Shore reflection now starts at the actual contact and reflects the remaining
+displacement, without the former centroid nudge. A traversal guard still limits
+work; legacy traversal does not expose its own exhaustion counter. The release
+does not silently increase seaward drift or change diffusivity to make dye flush.
+
+For marsh storage, `Q = (V1 - V0) / dt`. Capture from the fixed near-mouth
+volume uses `1 - exp(-Q dt / Vnear)` when filling. Drainage from the shrinking
+well-mixed store uses `min(-Q dt / Vstore, 1)`, not an exponential replacement.
+The pool follows prescribed mouth level, without creek momentum or lag feedback.
+A released particle waits for the next outer step to move. These limits matter
+when interpreting residence and timestep sensitivity.
+
+River dead-zone switching uses the exact constant-rate **endpoint** probabilities:
+with entry rate `a`, exit rate `b = a / beta` and `R = 1 - exp(-(a+b)dt)`, the
+flowing-to-stored probability is `beta/(1+beta) * R`, and the reverse probability
+is `1/(1+beta) * R`. This does not integrate the time spent moving within that
+step. It is not a general validation of a river's actual storage coefficient.
+
+## What crosses an interface
+
+Parcel ownership and mass bookkeeping, numerical water-flux matching and physical
+water/salt/heat coupling are different tests. Supported parcels have one owner;
+unsupported phase transfers are explicitly accounted as unknown fate, not safe
+export. The Gate ledger distinguishes current presence, first exit and return.
+“Has been inside” includes releases initially inside and records mass at first
+presence; it is not cumulative inflow across the Gate or current undecayed mass.
+
+The production Bay/coast correction matches its reported section discharge.
+That does **not** establish exact local `dH/dt + div(Hu) = 0`, identical levels,
+conservative ambient constituent fluxes or valid density-driven circulation.
+The seam bed depths match exactly (7.66–68.2 m in the frozen study), but levels
+differ by up to 0.292 m. The 100 m cap does not explain those seam errors.
+Exact hourly ledgers now show that the existing correction raises the join-cell
+continuity-residual RMS about 8.3 times over the remapped source. This is a
+consistency diagnostic of the represented carrier, not measured ocean-volume
+loss or literal water-level drift. A divergence-free addition preserves an
+existing residual; replacing the old correction is a separate experiment.
+The [complete interval budget](https://tripofisch.com/sturgeon/lab-notebook/coastal-interval-water-budget-20261205.html)
+retains every cell, boundary ledger and independent check.
+
+Passing a small development screen is insufficient. The hard-constrained P2
+variants pass 16 development cases but fail the complete hourly stage. At one
+time and join triangle, the independent necessary gradient bounds are 2.583
+times the original control maximum when adding to that control, and 2.449 when
+replacing it from raw fields, both above the retained limit of two. That rejects
+these representations under the engineering screen; it does not prove that
+the real ocean flow is impossible. Neither variant is deployed.
+
+The richer cubic (P3) research construction resolves all 337 hourly endpoints,
+but 17 of its 336 between-hour solves return an unresolved numerical status.
+A separately declared, tighter internal linear-solve refinement resolves only
+four of those 17; it does not pass admission. A separately declared postmortem
+independently checks the complete returned field at all 1,345 times, in float64
+and decoded hi/lo form: its physical bounds pass and join-flow residual stays
+below 4.3e-10 m³/s. This is a continuous spatial certificate at the declared
+times, not a continuous-time proof, and does not override the numerical
+convergence requirement. No candidate radar comparison, native dye integration
+or production promotion is admitted. An exact interval certificate leaves only
+floating-point added cell-volume residuals of about 1e-7 m³ per hour: the replacement removes the
+legacy correction's extra continuity error while preserving the raw residual.
+It is not a complete coupled water-budget repair. The
+[cubic study](https://tripofisch.com/sturgeon/lab-notebook/coastal-join-cubic-20261205.html)
+retains both the physical progress and unresolved numerical construction.
+
+Our own transport conserves its selected EC-volume proxy on represented water.
+Electrical conductance is not kilograms of dissolved salt. PSS-78 conversion
+below its nominal 2–42 range is an extrapolation used by this implementation;
+chemistry and observation-operator errors remain. Missing EC must stay missing
+through publication, including unassigned junctions. Layer remapping preserves
+its stated column integral on finite, fully supported columns; partial ROMS
+columns currently renormalize finite support and can conceal missing coverage.
+Neither operation certifies a fully coupled salt budget. Already transformed
+caches may have lost the original missing mask; new conversion fixes do not
+retroactively repair those historical records.
+
+## Observations, history and fourteen days
+
+Past model fields are labelled **model history**, not measured water movement.
+Individual station measurements remain observations. A retrospective replay can
+use revised measurements and known future boundary forcing; it is not an
+as-issued forecast unless issue time and data-availability cutoffs are enforced.
+
+The variable named `certainty` is a **hand-set display weight**. A value of one
+does not mean certain or measured; 0.2 does not mean a 20% chance of being right.
+The fading and parcel minimum-memory rule are retained, but are not calibrated
+uncertainty intervals. A 14-day animation is a conditional outlook, not verified
+14-day skill. River/weather/operation/state ensembles and independent matched
+verification are still required for a probabilistic claim.
+
+HF radar now uses bounded NDBC NCSS chunks, with an explicit ERDDAP fallback and
+separate caches. Packing, units, masks and quality metadata are preserved.
+Freshness means at least one finite paired vector is recent, not that the whole
+map is current. The 120-second acceptance budget applies to the NDBC chunk path;
+socket timeouts alone are not total-transfer deadlines. Radar samples near-surface
+currents; comparing it with depth-mean transport is a different observation
+operator. WCOFS may assimilate related radar, so agreement is not automatically
+independent validation.
+
+The physical Golden Gate is not the Bay/coast ownership boundary. Much water
+outside the Gate still uses SFBOFS-derived Bay fields. The restored radar has
+17,755 finite near-Gate vectors over 336 hours, all inside the Bay mesh and
+outside the coast-owned scoring mask. A coast-only score must not be described
+as a lack of observations there or as validation of that water. The separate
+[Bay-owned comparison](https://tripofisch.com/sturgeon/lab-notebook/bay-nearshore-current-contest-20261205.html)
+now covers 66,760 pairs. Just inside the Gate, surface-current vector RMSE is
+0.495 m/s for the corrected carrier, 0.492 for remapped raw SFBOFS and 0.329
+for zero current; the corrected carrier loses to zero in every declared time
+block. On the separate persistence-common mask, observed 24-hour repeat is
+0.192 m/s versus 0.495 for the carrier. Near-identical raw and corrected errors
+mean removing the correction alone does not repair that source/operator gap.
+Outside the Gate, results differ: Bay-owned Pacifica/Half Moon Bay currents
+beat zero and persistence, while the small northern panel performs poorly.
+These are retrospective surface-current comparisons, not observed dye transport
+or independent forecast validation.
+
+The eight repeated dye controls close all 2,688 hourly mass ledgers and match
+the prior trajectories exactly. Richmond's diffusive controls have 35–36%
+outside the Gate after 14 days, but only 3.49–4.08% of the released mass is in
+the coastal mesh at its maximum hourly inventory. Detected exits and returns
+are sampled every five minutes; current outside mass is not permanent removal.
+Known terminal withdrawals are separate from ocean export and unknown support.
+These surrogate releases do not reconstruct the user's exact browser click,
+and no observed dye curve validates them. See the
+[complete controls and support ledger](https://tripofisch.com/sturgeon/lab-notebook/coastal-dye-support-20261205.html).
+
+The recent particle study improves some short numerical endpoints, but fixed
+7.5-second stepping is closer to the 3.75-second reference than adaptive stepping
+in that comparison. Long-cloud changes are small and no observed spill gain is
+established. See the complete
+[adaptive study](https://tripofisch.com/sturgeon/lab-notebook/particle-adaptive-stepping-20261205.html),
+[coastal rejection](https://tripofisch.com/sturgeon/lab-notebook/coastal-join-compatibility-20261205.html)
+and [radar restoration](https://tripofisch.com/sturgeon/lab-notebook/radar-validation-restoration-20261205.html).
+
+## Gate profiles, river accounting and elapsed salinity verification
+
+The [full February Gate comparison](https://tripofisch.com/sturgeon/lab-notebook/gate-current-followup-20261206.html)
+extends the earlier single snapshot to 32 transects and 670,138 supported cells.
+Native vector RMSE is 0.573 m/s versus 0.920 for zero current and 0.531 for a
+predeclared depth-uniform control. Both fixed half-hour timing shifts worsen the
+aggregate error. The uniform control preserves the modeled full-column mean,
+not the mean over the observed subset; separate profile decomposition is needed
+to diagnose vertical structure. These comparisons do not promote a uniform
+velocity override or change the published carrier.
+
+The [Sacramento follow-up](https://tripofisch.com/sturgeon/lab-notebook/sacramento-budget-followup-20261206.html)
+retains the same five masks and old geometry. Native timestamp integration
+choices barely change the November transfer deficit (about 57.57 m³/s).
+Current Knights Landing gate telemetry improves the operations evidence, but
+incomplete gate states, unresolved slide/flap mapping and vertical reference
+prevent converting it into a qualified discharge boundary. No guessed missing
+flow or storage correction is added.
+
+The [elapsed salinity verification](https://tripofisch.com/sturgeon/lab-notebook/salinity-live-verification-20261206.html)
+scores unchanged pre-origin forecasts against versioned CDEC observations and
+both separately frozen baseline sets. The first capture has seven common
+pairs with the supplemental baselines: initialization has mixed effects and
+the prior 25-hour mean wins overall. Later observations are captured separately;
+the finite compute job never refits or reinitializes the forecasts.
+
+## Navigation
+
+The model editor keeps its map, forecast-results, Sturgeon home and help links
+outside the map and editing panes, so opening a block or switching to a schematic
+does not hide the way back. Regional reading pages, editor, help and results
+preserve the deployment region, including explicit `index.html` addresses.
+The website's architecture levels switch in place with keyboard controls and
+deep links; its Status box summarizes each water regime. Detailed experimental
+results remain in the lab notebook linked from Sturgeon home.
+
+## Maintaining the description
+
+The mathematical register and generated pages name implementations and checks;
+they do not assert every named observational check passed. Update registry prose
+when behavior changes, regenerate the relevant `tools/*_doc.py` outputs, and
+review the assumptions, help, format and contract pages. The static website's
+math and architecture prose lives separately in
+`TripoFisch/tripofischwebpage/site/sturgeon-content.mjs`; review it against these
+same interfaces. Preserve dated experimental failures rather than rewriting them.
+Merge both repositories to `main` before their respective official deployments.
+
+The [December release audit](quality/release-audit-20261205.md) records software
+correctness, measured performance, documentation changes and remaining audit limits.

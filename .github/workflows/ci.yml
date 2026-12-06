@@ -75,9 +75,29 @@ jobs:
         working-directory: .
       - run: python tools/validation/gate_current_followup/reproduce.py
         working-directory: .
+      - run: python -m pytest -q --import-mode=importlib tools/validation/gate_operator_ladder
+        working-directory: .
+      - run: python tools/validation/gate_operator_ladder/reproduce.py
+        working-directory: .
       - run: python tools/validation/sacramento_budget_followup/audit.py tools/validation/sacramento_budget_followup/evidence
         working-directory: .
       - run: python tools/validation/salinity_live_verification/audit.py tools/validation/salinity_live_verification/evidence/captures/20261206T03 tools/validation/salinity_prospective_contest/evidence
+        working-directory: .
+      - run: python tools/validation/river_handoff_repair/audit.py .
+        working-directory: .
+      - run: python tools/validation/river_handoff_repair/reproduce.py
+        working-directory: .
+      - run: python tools/validation/sacramento_boundary_attribution/audit.py tools/validation/sacramento_boundary_attribution
+        working-directory: .
+      - run: python -m pytest -q --import-mode=importlib tools/validation/salinity_verification_update
+        working-directory: .
+      - run: python tools/validation/salinity_verification_update/audit.py --frozen tools/validation/salinity_prospective_contest/evidence
+        working-directory: .
+      - run: python tools/validation/salinity_live_verification/audit.py tools/validation/salinity_verification_update/evidence/inputs/20261206T05 tools/validation/salinity_prospective_contest/evidence
+        working-directory: .
+      - run: python tools/validation/salinity_verification_update/audit.py --frozen tools/validation/salinity_prospective_contest/evidence --plan tools/validation/salinity_verification_update/plan-t03-t05.json --comparison tools/validation/salinity_verification_update/evidence/results-t03-t05/comparison.json
+        working-directory: .
+      - run: python tools/validation/salinity_verification_update/audit.py --frozen tools/validation/salinity_prospective_contest/evidence --plan tools/validation/salinity_verification_update/plan-t04-t05.json --comparison tools/validation/salinity_verification_update/evidence/results-t04-t05/comparison.json
         working-directory: .
       # The Rhine dye clouds through the engine's own parcel steps (#127):
       # results.json must be what the engine gives now.

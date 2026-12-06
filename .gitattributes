@@ -88,3 +88,8 @@ tools/validation/sacramento_budget_followup/** -text whitespace=cr-at-eol
 tools/validation/salinity_live_verification/** -text whitespace=cr-at-eol
 # Retain the reviewed template bytes referenced by the experiment manifest.
 tools/validation/salinity_live_verification/*.service.example -text whitespace=cr-at-eol,-blank-at-eof
+# New frozen experiment replies, source snapshots and receipts retain exact bytes.
+tools/validation/river_handoff_repair/** -text whitespace=cr-at-eol
+tools/validation/sacramento_boundary_attribution/** -text whitespace=cr-at-eol
+tools/validation/salinity_verification_update/** -text whitespace=cr-at-eol
+tools/validation/gate_operator_ladder/** -text whitespace=cr-at-eol

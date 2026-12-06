@@ -1,0 +1,190 @@
+..................FF                                                     [100%]
+=================================== FAILURES ===================================
+___ test_publisher_writes_full_tributary_flow_into_native_field_files[False] ___
+
+tmp_path = PosixPath('/srv/fdmr-compute/research/river-handoff-20261206aa/pytest/test_publisher_writes_full_tri0')
+changed = False
+
+    @pytest.mark.parametrize("changed", [False, True])
+    def test_publisher_writes_full_tributary_flow_into_native_field_files(tmp_path, changed):
+        import json
+        import time
+    
+        import fdmr_py
+        from fdmr_runner import publish
+        from fdmr_runner.region import load_region
+        from fdmr_store import ChannelMeasurement, Store, Value
+    
+        (tmp_path / "region.toml").write_text('''
+    id = "test-handoff"
+    name = "Synthetic river join"
+    timezone = "UTC"
+    gauge_source = "usgs"
+    [[reaches]]
+    id = "main"
+    kind = "river-routing"
+    bed_slope = 0.001
+    [[reaches]]
+    id = "side"
+    kind = "river-routing"
+    bed_slope = 0.001
+    [[gauges]]
+    reach = "main"
+    site = "A"
+    name = "A"
+    role = "release"
+    [[gauges]]
+    reach = "main"
+    site = "B"
+    name = "B"
+    role = "main"
+    [[gauges]]
+    reach = "side"
+    site = "C"
+    name = "C"
+    role = "release"
+    [[handoffs]]
+    from = "side"
+    to = "main"
+    ''')
+        main = {"coords": [[0, 0], [0.04, 0], [0.065, 0], [0.1, 0]],
+                "chainage_m": [0, 4000, 6500, 10000], "gauges_m": {"B": 4000}, "model_length_m": 10000}
+        side = {"coords": [[0.065, 0.02], [0.065, 0]],
+                "chainage_m": [0, 2000], "gauges_m": {}, "model_length_m": 2000}
+        for name, geo in (("main", main), ("side", side)):
+            (tmp_path / f"{name}.json").write_text(json.dumps(geo))
+        store = Store(tmp_path / "observations.sqlite")
+        now = int(time.time()) // 86400 * 86400
+        t0, end = now - 86400, now + 86400
+        for site, q in (("A", 100.), ("B", 100.), ("C", 20.)):
+            store.put_values("usgs", site, "discharge", "m3/s",
+                             [Value(t, q) for t in range(t0, now + 1, 900)])
+            store.put_channel_measurements("usgs", site,
+                                           [ChannelMeasurement(now - i * 86400, float(x), SHAPE.area(x),
+                                                               SHAPE.width(x), SHAPE.velocity(x))
+                                            for i, x in enumerate(range(10, 210, 10))])
+        out = tmp_path / "published"
+        (out / "geometry").mkdir(parents=True)
+        done, joined = {}, {}
+        loaded = load_region(tmp_path)
+        releases = [scenario.Release("side", 25., t0)] if changed else []
+        for reach in ("side", "main"):
+>           entry, _, _ = publish.publish_river(tmp_path, loaded, store, out, reach, t0, now, end, 1,
+                                                {}, None, {}, done, hindcast=True, releases=releases, joined=joined)
+
+python/tests/test_river_handoffs.py:192: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+python/fdmr_runner/publish.py:613: in publish_river
+    set_solid, floor = writer.certainty_for(region.reaches, reach)  # region.toml only (#77)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reaches = [{'id': 'main', 'kind': 'river-routing', 'bed_slope': 0.001}, {'id': 'side', 'kind': 'river-routing', 'bed_slope': 0.001}]
+reach = 'side'
+
+    def certainty_for(reaches: list[dict], reach: str) -> tuple[float, float]:
+        """A reach's certainty settings from region.toml: how long its forecast
+        stays solid, s, and the floor certainty falls to (specification 8.2)."""
+        rc = next((r for r in reaches if r["id"] == reach), None)
+        c = (rc or {}).get("certainty")
+        if not c or "solid_days" not in c or "floor" not in c:
+>           raise ValueError(f"reach {reach}: region.toml gives no certainty = {{ solid_days, floor }}")
+E           ValueError: reach side: region.toml gives no certainty = { solid_days, floor }
+
+python/fdmr_runner/writer.py:62: ValueError
+___ test_publisher_writes_full_tributary_flow_into_native_field_files[True] ____
+
+tmp_path = PosixPath('/srv/fdmr-compute/research/river-handoff-20261206aa/pytest/test_publisher_writes_full_tri1')
+changed = True
+
+    @pytest.mark.parametrize("changed", [False, True])
+    def test_publisher_writes_full_tributary_flow_into_native_field_files(tmp_path, changed):
+        import json
+        import time
+    
+        import fdmr_py
+        from fdmr_runner import publish
+        from fdmr_runner.region import load_region
+        from fdmr_store import ChannelMeasurement, Store, Value
+    
+        (tmp_path / "region.toml").write_text('''
+    id = "test-handoff"
+    name = "Synthetic river join"
+    timezone = "UTC"
+    gauge_source = "usgs"
+    [[reaches]]
+    id = "main"
+    kind = "river-routing"
+    bed_slope = 0.001
+    [[reaches]]
+    id = "side"
+    kind = "river-routing"
+    bed_slope = 0.001
+    [[gauges]]
+    reach = "main"
+    site = "A"
+    name = "A"
+    role = "release"
+    [[gauges]]
+    reach = "main"
+    site = "B"
+    name = "B"
+    role = "main"
+    [[gauges]]
+    reach = "side"
+    site = "C"
+    name = "C"
+    role = "release"
+    [[handoffs]]
+    from = "side"
+    to = "main"
+    ''')
+        main = {"coords": [[0, 0], [0.04, 0], [0.065, 0], [0.1, 0]],
+                "chainage_m": [0, 4000, 6500, 10000], "gauges_m": {"B": 4000}, "model_length_m": 10000}
+        side = {"coords": [[0.065, 0.02], [0.065, 0]],
+                "chainage_m": [0, 2000], "gauges_m": {}, "model_length_m": 2000}
+        for name, geo in (("main", main), ("side", side)):
+            (tmp_path / f"{name}.json").write_text(json.dumps(geo))
+        store = Store(tmp_path / "observations.sqlite")
+        now = int(time.time()) // 86400 * 86400
+        t0, end = now - 86400, now + 86400
+        for site, q in (("A", 100.), ("B", 100.), ("C", 20.)):
+            store.put_values("usgs", site, "discharge", "m3/s",
+                             [Value(t, q) for t in range(t0, now + 1, 900)])
+            store.put_channel_measurements("usgs", site,
+                                           [ChannelMeasurement(now - i * 86400, float(x), SHAPE.area(x),
+                                                               SHAPE.width(x), SHAPE.velocity(x))
+                                            for i, x in enumerate(range(10, 210, 10))])
+        out = tmp_path / "published"
+        (out / "geometry").mkdir(parents=True)
+        done, joined = {}, {}
+        loaded = load_region(tmp_path)
+        releases = [scenario.Release("side", 25., t0)] if changed else []
+        for reach in ("side", "main"):
+>           entry, _, _ = publish.publish_river(tmp_path, loaded, store, out, reach, t0, now, end, 1,
+                                                {}, None, {}, done, hindcast=True, releases=releases, joined=joined)
+
+python/tests/test_river_handoffs.py:192: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+python/fdmr_runner/publish.py:613: in publish_river
+    set_solid, floor = writer.certainty_for(region.reaches, reach)  # region.toml only (#77)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reaches = [{'id': 'main', 'kind': 'river-routing', 'bed_slope': 0.001}, {'id': 'side', 'kind': 'river-routing', 'bed_slope': 0.001}]
+reach = 'side'
+
+    def certainty_for(reaches: list[dict], reach: str) -> tuple[float, float]:
+        """A reach's certainty settings from region.toml: how long its forecast
+        stays solid, s, and the floor certainty falls to (specification 8.2)."""
+        rc = next((r for r in reaches if r["id"] == reach), None)
+        c = (rc or {}).get("certainty")
+        if not c or "solid_days" not in c or "floor" not in c:
+>           raise ValueError(f"reach {reach}: region.toml gives no certainty = {{ solid_days, floor }}")
+E           ValueError: reach side: region.toml gives no certainty = { solid_days, floor }
+
+python/fdmr_runner/writer.py:62: ValueError
+=========================== short test summary info ============================
+FAILED python/tests/test_river_handoffs.py::test_publisher_writes_full_tributary_flow_into_native_field_files[False]
+FAILED python/tests/test_river_handoffs.py::test_publisher_writes_full_tributary_flow_into_native_field_files[True]
+2 failed, 18 passed in 0.42s

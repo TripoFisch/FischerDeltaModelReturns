@@ -199,8 +199,10 @@ kind = "river-routing"
 # (NLDI's network does not follow the bypass: issue #15), from the USGS gauge
 # near Woodland, just below Cache Creek's settling basin, to Lisbon, DSM2 node
 # 710, where DSM2's own toe drain channel begins (DWR's grid, FC.2023.01).
-# Its flow is the Woodland gauge's, all of the bypass's flow at that point,
-# Fremont Weir's spill and Cache Creek's among it. No gauge below measures
+# Its top flow is the Woodland gauge's, all of the bypass's flow at that point,
+# Fremont Weir's spill and Cache Creek's among it. Routed Putah mouth flow is
+# added below Woodland at its toe-drain join; that mouth flow is modelled, with
+# seasonal impoundments and intervening losses still unresolved. No gauge below measures
 # the whole bypass (Lisbon's is the toe drain alone), so the reach has one
 # gauge, and the Sacramento Weir's spill, which joins below Woodland in
 # large floods, is not added. In a flood most of the water crosses the

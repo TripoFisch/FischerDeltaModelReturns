@@ -5537,8 +5537,8 @@
   },
   "gauge-blend-lag-route": {
    "kind": "river-routing",
-   "what": "Flow between two gauges as a blend of their records, each shifted by the flood wave's travel time; beyond the last gauge, variable-parameter lag-and-route (a delay set by flow, then a linear reservoir)",
-   "source": "Lag-and-route as in standard hydrological routing texts (Chow, Maidment and Mays 1988, Applied Hydrology, ch. 8; ref:chow1988)",
+   "what": "Flow between two gauges as a blend of their records, each shifted by the flood wave's travel time; below the last gauge, its delayed record plus explicit routed tributary and configured virtual-gauge inflows. Upstream tributaries are already included in downstream gauges. The live field uses translation without reservoir attenuation; the separate lag-and-route library includes a linear reservoir",
+   "source": "Hydrological routing (Chow, Maidment and Mays 1988, Applied Hydrology, ch. 8; ref:chow1988); gauge blending and handoff accounting are FDMR's implementation",
    "refs": [
     "chow1988"
    ]
@@ -5834,8 +5834,8 @@
    "flow": [
     {
      "name": "gauge-blend-lag-route",
-     "what": "Flow between two gauges as a blend of their records, each shifted by the flood wave's travel time; beyond the last gauge, variable-parameter lag-and-route (a delay set by flow, then a linear reservoir)",
-     "source": "Lag-and-route as in standard hydrological routing texts (Chow, Maidment and Mays 1988, Applied Hydrology, ch. 8; ref:chow1988)",
+     "what": "Flow between two gauges as a blend of their records, each shifted by the flood wave's travel time; below the last gauge, its delayed record plus explicit routed tributary and configured virtual-gauge inflows. Upstream tributaries are already included in downstream gauges. The live field uses translation without reservoir attenuation; the separate lag-and-route library includes a linear reservoir",
+     "source": "Hydrological routing (Chow, Maidment and Mays 1988, Applied Hydrology, ch. 8; ref:chow1988); gauge blending and handoff accounting are FDMR's implementation",
      "refs": []
     }
    ],

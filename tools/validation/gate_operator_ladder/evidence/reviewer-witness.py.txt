@@ -1,0 +1,82 @@
+"""Independent scalar reconstruction of retained Gate donor/kernel witnesses."""
+import argparse
+import gzip
+import hashlib
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+
+
+def audit(folder):
+    source = folder / 'operator-witnesses.json.gz'
+    witnesses = json.loads(gzip.decompress(source.read_bytes()))
+    sigma = json.loads((folder/'mesh-source-audit.json').read_text())['production_rounded_sigma']
+    counts, maxima = {}, {}
+
+    def close(group, a, b, tolerance):
+        a, b = np.asarray(a), np.asarray(b)
+        difference = float(np.max(abs(a-b)))
+        assert difference <= tolerance, (group, difference)
+        counts[group] = counts.get(group, 0)+int(a.size)
+        maxima[group] = max(maxima.get(group, 0.), difference)
+
+    for profile in witnesses:
+        close('time_fraction', profile['fraction'], (profile['timestamp']-profile['low']['timestamp'])/3600., 1e-12)
+        assert profile['high']['timestamp']-profile['low']['timestamp'] == 3600
+        for key in ('low','high'):
+            w = profile[key]
+            triangle = np.asarray(w['coarse_triangle_lonlat'])
+            # Shift the coordinate system before solving, independently of the
+            # producer's determinant formula and without a geographic relocation.
+            matrix = np.vstack(((triangle-triangle[0]).T, np.ones(3)))
+            target = np.r_[np.asarray(profile['point'])-triangle[0], 1.]
+            bary = np.linalg.solve(matrix, target)
+            close('barycentric', w['coarse_barycentric'], bary, 1e-8)
+            coefficients = []
+            owners = w['donor_owner_nodes']
+            for owner, area in zip(owners,w['donor_areas_m2']):
+                if owner in w['coarse_vertices']:
+                    total = math.fsum(a for a,o in zip(w['donor_areas_m2'],owners) if o==owner)
+                    coefficients.append(area/total*w['coarse_barycentric'][w['coarse_vertices'].index(owner)])
+                else:
+                    raise AssertionError('Empty-patch fallback needs its own ownership witness')
+            close('patch_coefficients', w['donor_coefficients'], coefficients, 1e-12)
+            close('coefficient_mass', sum(coefficients), 1., 1e-12)
+            depths = w['donor_node_water_depths_m']
+            raw = [[[ -depths[d][n]*w['donor_sigma'][l][d][n] for n in range(3)] for l in range(len(sigma))] for d in range(len(depths))]
+            raw_edges = [[math.fsum(nodes)/3. for nodes in donor] for donor in raw]
+            close('physical_edges', w['donor_edges_raw_m'], raw_edges, 1e-10)
+            view_edges = [[math.fsum(nodes)/3.*s for s in sigma] for nodes in depths]
+            close('view_edges', w['donor_edges_views_m'], view_edges, 1e-10)
+            velocities = w['donor_velocity_EN']
+            layer_vectors = [[math.fsum(c*velocities[d][l][k] for d,c in enumerate(coefficients)) for k in range(2)] for l in range(len(sigma)-1)]
+            close('sigma_layer_vectors', w['sigma_first_velocity_EN'], layer_vectors, 1e-12)
+            full = [[0.,0.] for _ in range(3)]
+            for d,edges in enumerate(view_edges):
+                bounds = [[0.,edges[-1]], [0.,min(edges[-1], max(2.,edges[1]))], [edges[-2],edges[-1]]]
+                close('view_bounds', w['view_bounds_m'][d], bounds, 1e-10)
+                for view,(lo,hi) in enumerate(bounds):
+                    for component in range(2):
+                        total=math.fsum(max(0.,min(b,hi)-max(a,lo))*velocities[d][l][component] for l,(a,b) in enumerate(zip(edges[:-1],edges[1:])))
+                        full[view][component] += coefficients[d]*total/(hi-lo)
+            close('full_production_views_float32',w['full_published_views_EN'],full,3e-7)
+    return {'passed':True, 'profiles':len(witnesses), 'brackets':2*len(witnesses),
+            'scalar_checks':sum(counts.values()),'checks_by_category':counts,'max_difference_by_category':maxima,
+            'scope':'Retained donor geometry, area/barycentric weights, physical interfaces, sigma vectors, view bounds and full production views. No new observation score; no claim that incomplete ADCP support verifies a full view.',
+            'witness_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),
+            'review_source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('folder',type=Path)
+    parser.add_argument('--receipt',type=Path)
+    args=parser.parse_args()
+    result=audit(args.folder)
+    if args.receipt:
+        with args.receipt.open('x',encoding='utf-8') as stream:
+            json.dump(result,stream,indent=2)
+            stream.write('\n')
+    print(json.dumps(result))

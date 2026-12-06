@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "compute_root": "/srv/fdmr-compute/research/sacramento-boundary-20261206z",
+  "source_freeze": {
+    "frozen_at_utc": "2026-12-06T04:35:43.134072+00:00",
+    "plan_sha256": "4db527ffeba9e858740732c2dee712bf7e98484c4b0e29658918e325315bcb82",
+    "prior_files": {
+      "tools/validation/sacramento_budget_followup/evidence/prepared.json.gz": "b9eef0f02166b34dbbaf1ed11366af16edabf737c4f8c625b5496b355e4fa36b",
+      "tools/validation/sacramento_budget_followup/evidence/run1/results.json": "ec9055d0b1ce04de1ad3bad7754f157c15fd98db9075ef27df3d4b04537d425a",
+      "tools/validation/sacramento_storage_operations/results/20261204-full-results.json.gz": "71866c050176c1aa53bd69be33c42159d4cfa83fa14ea2c1e3c88888c0b07e2c",
+      "tools/validation/river_measurement_audit/results_summary.json": "5e25aa46fa7ce6a16f5a3323c8df5e0da75172f9d65b663b26a78181eeb806d7",
+      "tools/validation/sacramento_budget_followup/source-evidence.tar.gz": "fb9f2a2274a485b4f1960432ad0e85605cb28f21b2bb80281167867a9b342a16"
+    }
+  },
+  "result_sha256": "19e6391ac5395b6ad10d90e7e338297430e0ac99f44947ebb5282ac0a587d765",
+  "source_hashes": {
+    "plan.json": "4db527ffeba9e858740732c2dee712bf7e98484c4b0e29658918e325315bcb82",
+    "freeze.json": "90699acf950b73e83241536d907f676084a804acb68c51424cde355e30cb7382",
+    "model.py": "fd65cb05963fd7db47577aac1b611a0e7c607f08fdc9bc02ecef2544e7d9a0e3",
+    "run.py": "180575f61ba43f08160d925516b804f6147a24955fc8beb9c4434973cfa51377"
+  },
+  "analysis_archive_sha256": "69064f0989206eb657b96cac35b84543d7d49f2ed39e1d7702e2e940fb767731",
+  "source_archive_sha256": "5539a48fcfddcbae1df9ae057b46937789f4bcc28a159257be4042ecf0cbdafc",
+  "configured_limits": {
+    "Slice": "fdmr-research-hour.slice",
+    "EnvironmentFile": "/etc/fdmr-research.env",
+    "CPUQuota": "100%",
+    "MemoryMax": "5G",
+    "MemorySwapMax": 0,
+    "numerical_threads": 1,
+    "Type": "oneshot",
+    "TimeoutStartSec": 900
+  },
+  "units": [
+    "fdmr-sac-boundary-fetch-z",
+    "fdmr-sac-boundary-fetch-z2",
+    "fdmr-sac-boundary-wdl-z",
+    "fdmr-sac-boundary-wdl-z2",
+    "fdmr-sac-boundary-analysis-z",
+    "fdmr-sac-boundary-checks-z"
+  ],
+  "process_resources": {
+    "cpu_s": 0.0020047110000000028,
+    "wall_s": 0.002003908157348633,
+    "max_rss_kib": 20712
+  },
+  "launcher_resources": {
+    "numerical_unit_runtime_ms": 85,
+    "numerical_unit_cpu_ms": 64,
+    "numerical_unit_peak_memory_display": "12.8M",
+    "audit_unit_runtime_ms": 52,
+    "audit_unit_cpu_ms": 39,
+    "audit_unit_peak_memory_display": "14.3M",
+    "scope": "Cgroup counters differ from Python process maxRSS and process CPU."
+  },
+  "verification": {
+    "local_tests": 10,
+    "compute_tests": 10,
+    "independent_scalar_checks": 2589,
+    "local_python": "C:/Program Files/Python314/python.exe",
+    "compute_python": "/home/fdmr/venv/bin/python",
+    "pdf_extract_python": "C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1203-760-0_26.1203.760.0_x64__3k8sg7r9htsxt/dependencies/python/python.exe"
+  },
+  "failures_retained": [
+    "Initial CRLF launcher failed before creating the compute directory; original archive and launcher preserved. LF retry succeeded.",
+    "DWR bathymetry metadata endpoint timed out.",
+    "Both RCS form replays returned empty output pages despite HTTP 200; no observations were manufactured.",
+    "Browser fallback unavailable in this chat.",
+    "Supplemental WDL protocol contains a hand-entered future-minute timestamp typo; exact actual file timestamp and pre-request hash receipt are retained separately.",
+    "Optional PyMuPDF renderer absent; bundled Poppler rendered the relevant PDF pages successfully with font warnings. Visual inspection established the DRAFT watermark.",
+    "Web screenshot of Sites PDF failed; original primary PDF retained and local Poppler rendering used."
+  ],
+  "raw_retention": {
+    "remote": "/srv/fdmr-compute/research/sacramento-boundary-20261206z",
+    "private_local": "C:/Users/gavin/Documents/Codex/sacramento-boundary-20261206z-private-evidence",
+    "public": "Every provider reply, request body and manifest is in source-evidence.tar.gz. Prior inputs and exact executed numerical source are in analysis-source.tar.gz."
+  },
+  "production_changed": false,
+  "executed_acquisition_archive_sha256": "92bbfd8781f1658aeb0e6c20e7edf932d8586fbf15005d92483c2d7145bece25",
+  "post_execution_cleanup": {
+    "reason": "Remove unused re import for repository F401 check; no execution or scientific behavior changed. Original acquisition used the preserved source, not the current lint-clean file.",
+    "file": "fetch_wdl.py",
+    "executed_sha256": "82bddae684094a657e00d1a4e5d0d14bc99068b2c15e7fbe981e2e4aed59f961",
+    "current_sha256": "02ed8c7616f7e01a6be04a0b368f34cc61f07d6229fb02d2323fee8131eda27b",
+    "executed_archive": "executed-acquisition-source.tar.gz"
+  }
+}

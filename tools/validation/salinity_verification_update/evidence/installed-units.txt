@@ -1,0 +1,40 @@
+# /etc/systemd/system/fdmr-salinity-verification.service
+# REVIEW ONLY: install only after source is merged to main and reviewed.
+[Unit]
+Description=Verify frozen December salinity forecasts against elapsed CDEC observations
+
+[Service]
+Type=oneshot
+User=fdmr
+Group=fdmr
+Slice=fdmr-research-hour.slice
+EnvironmentFile=/etc/fdmr-research.env
+Environment=OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+CPUQuota=100%
+MemoryMax=2G
+MemorySwapMax=0
+TimeoutStartSec=180
+WorkingDirectory=/srv/fdmr-compute/research/salinity-live-verification-20261206w-v2
+# Replace /srv/fdmr-compute/research/salinity-live-verification-20261206w-v2/source-0947a50229c36e3c7305c8599eb53cc81212a7bb with a read-only checkout of the reviewed merged commit.
+ExecStart=/home/fdmr/venv/bin/python /srv/fdmr-compute/research/salinity-live-verification-20261206w-v2/source-0947a50229c36e3c7305c8599eb53cc81212a7bb/tools/validation/salinity_live_verification/verify.py --out /srv/fdmr-compute/research/salinity-live-verification-20261206w-v2/captures --frozen-root /srv/fdmr-compute/research/salinity-contest-20261206v --methods /srv/fdmr-compute/research/salinity-contest-20261206v/methods.py
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/srv/fdmr-compute/research/salinity-live-verification-20261206w-v2/captures
+
+
+# /etc/systemd/system/fdmr-salinity-verification.timer
+# REVIEW ONLY. Expiry in plan.json prevents requests at/after Dec 21 08:00 UTC.
+# Calendar bounds also prevent perpetual execution; final eligible run is 07:05 UTC.
+[Unit]
+Description=Finite hourly frozen salinity observation verification
+
+[Timer]
+OnCalendar=2026-12-06..20 *:05:00 UTC
+OnCalendar=2026-12-21 00..07:05:00 UTC
+AccuracySec=1s
+Persistent=true
+Unit=fdmr-salinity-verification.service
+
+[Install]
+WantedBy=timers.target
