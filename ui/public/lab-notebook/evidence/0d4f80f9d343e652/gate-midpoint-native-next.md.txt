@@ -1,5 +1,10 @@
 # Proposed next native hydraulic experiment
 
+Follow-up: this original review is retained as the design record. The
+[native integration experiment](../../tools/validation/gate_native_midpoint/README.md)
+now implements the bounded one-layer research entrypoint; its complete
+numerical/dye verification is ongoing. Production defaults remain unchanged.
+
 Read-only integration review, 6 December 2026. This is a proposal for review,
 not a frozen matrix, implemented solver, numerical result or field-skill
 claim. No native code, scientific package or production setting changed.

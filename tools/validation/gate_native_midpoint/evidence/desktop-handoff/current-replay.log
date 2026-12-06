@@ -1,0 +1,22 @@
+{"passed": true, "profiles": 79, "brackets": 158, "scalar_checks": 364111, "checks_by_category": {"time_fraction": 79, "barycentric": 474, "patch_coefficients": 7268, "coefficient_mass": 158, "physical_edges": 152628, "view_edges": 152628, "sigma_layer_vectors": 6320, "view_bounds": 43608, "full_production_views_float32": 948}, "max_difference_by_category": {"time_fraction": 0.0, "barycentric": 2.220446049250313e-16, "patch_coefficients": 0.0, "coefficient_mass": 2.220446049250313e-16, "physical_edges": 2.842170943040401e-14, "view_edges": 0.0, "sigma_layer_vectors": 2.220446049250313e-16, "view_bounds": 0.0, "full_production_views_float32": 5.22677865433252e-08}, "scope": "Retained donor geometry, area/barycentric weights, physical interfaces, sigma vectors, view bounds and full production views. No new observation score; no claim that incomplete ADCP support verifies a full view.", "witness_sha256": "aef522eb9cd4280da3ee60acfb1d15fa0f45cccbdd911b2d136a48448bb5890e", "review_source_sha256": "d1fc5949abae79de6cac5bb072a7be418a0e0ba6d3a9833d7af0c6cca8e629d8"}
+{
+  "status": "pass",
+  "scope": "Every cell/view mask and metric panel, coverage groups, all-common profile decomposition and deep-shallow contrast; no producer imports or repo writes. Donor witness review is separate.",
+  "scalar_checks": 68801,
+  "panels": 3240,
+  "source_result_sha256": "4b5e5051dd824ebc286aca6181914ed1495dddecf5de8ae2445936e361435b3d",
+  "cpu_s": 14.535607928000001,
+  "review_script_sha256": "2ecdf80b9824fc77f460636e35197ca4372321083e285ffc4eb3dcfac2c33321",
+  "limitations": "Reads retained paired vectors; does not independently re-download native fields or certify geographic datum compatibility. Metric bridge reviewed from code/receipt; conditional historical bridge, not production loader success."
+}
+{"passed": true, "scalar_checks": 39324, "max_absolute_difference": 5.329070518200751e-15, "profiles": 9824, "cells": 297755, "contrasts": 1349, "scope": "Independent aggregation and total/bulk/residual-shape identities from retained per-profile CSV witnesses; not an independent reconstruction of all source current cells.", "source_sha256": "18c42db29a60e531bc9b48c0570b58476fb87736a5c7c9b0f16e753659b7d6f7", "input_sha256": {"results.json": "4b5e5051dd824ebc286aca6181914ed1495dddecf5de8ae2445936e361435b3d", "profile-decomposition.csv.gz": "c5eaeb643fb95001cfd8bd9792822e21a23a0412a63e6f69a1b846b2fd8bc4d6", "deep-shallow-contrasts.csv.gz": "cecfae61ebcccab4b4f4fb02b479551b739f51e4172d696fc4f25f04fb9d9604"}}
+{
+  "passed": true,
+  "manifest_files": 61,
+  "paired_blocks": 32,
+  "all_result_fields_reproduced": true,
+  "independent_witness_audit": true,
+  "independent_scoring_audit": true,
+  "production_invariant_cases": 4,
+  "scope": "Fresh temporary directory; offline public hashes, independently reconstructed witnesses and metrics, all producer result fields, and baseline manufactured correction invariants. Does not fetch source files or invent historical forcing."
+}
