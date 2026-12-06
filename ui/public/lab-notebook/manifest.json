@@ -123,7 +123,7 @@
     },
     {
       "id": "20261204-bay-offshore-quality-assessment",
-      "record_sha256": "ee4c9b4980d9940b1ef95340d402e669b35e00922cd53031b70d08305e7f0b61",
+      "record_sha256": "f9f8fb9a9a3d24914e4464e17ee8e96d78ceb82db955c58179131d181cfa9f89",
       "evidence": [
         {
           "source": "docs/quality/bay-offshore-status-20261204.md",
@@ -171,9 +171,9 @@
           "sha256": "18913dd0b9324c9f581bd1d5e4bd690a219d9c11b769a1390dffea08d1158a7e"
         },
         {
-          "source": "regions/sf-bay-delta/region.toml",
-          "url": "evidence/ce7da8f3ee2fa2ea/region.toml.txt",
-          "sha256": "ce7da8f3ee2fa2ea5b2012f65ba9c71daf45fda79426e26e9631f1eb33dcbf3b"
+          "source": "tools/validation/notebook_source_snapshots/d57ba7e5e12a85a2/region.toml.txt",
+          "url": "evidence/d57ba7e5e12a85a2/region.toml.txt",
+          "sha256": "d57ba7e5e12a85a28f30712df48db9e8391a4f734320ab9446860f7230570db3"
         }
       ]
     },
@@ -5779,7 +5779,7 @@
     "2026-12-03-radar-rain-ablation.html": "e7edb4805ddadadd52fe75e3a5942599dd34413c6df4095a3af891db7f911fcc",
     "2026-12-04-gefs-week-two.html": "3abbc4e7e2e00e7ccffff29e1988f736f475b4204e6f8d2f001db7a9ceb8f93a",
     "2026-12-04-matched-forecast-contest.html": "1ea1e2f279c9603db6a135858965ee742dc1752fe091fd4ff0ad0dc20f6ec8c3",
-    "20261204-bay-offshore-quality-assessment.html": "0ff3bc7dacdc1fc2cf99f42c382bf5a7de9bdd2bce4e3e0b9f10032099900a09",
+    "20261204-bay-offshore-quality-assessment.html": "4cddaa121ac9535d20384d5a171c32561acb4a49dbdff94cb2cfad3b23425701",
     "20261204-causal-river-routing.html": "0ae2d648e726e75f189cd234b4d6b8e75a4305b5340f31a9faf222614c726d5f",
     "20261204-continuous-spill-curves.html": "015383d7571d66f35b95c2a33169b02d9d7def9a65de8f7680bd19aea27f5684",
     "20261204-independent-sacramento-timing.html": "30725c86ba7589d3cee3b8c0b57ca6de1a4f8160ad762dc8ba59f28cfed3fe27",
@@ -6609,7 +6609,6 @@
     "evidence/cd8655103624463a/paired-cells-24-27.tar.gz": "cd8655103624463a36a2edd8b6311bd3a90e529f69fc4a8c94472ed219f22e70",
     "evidence/cdd449d9303d89c5/evidence-manifest.json": "cdd449d9303d89c561232f89e4994e5b8eb38d1df847d58dfd16e8720e7dccd8",
     "evidence/cdd4d0dea149a4d4/independent-budget-review.py.txt": "cdd4d0dea149a4d4e9f521c5535fd84a32a2beff505f126e7cd71ccb63053a31",
-    "evidence/ce7da8f3ee2fa2ea/region.toml.txt": "ce7da8f3ee2fa2ea5b2012f65ba9c71daf45fda79426e26e9631f1eb33dcbf3b",
     "evidence/ce810fe631992f81/ownership.png": "ce810fe631992f817cad98575a750190de0affb6a5c49891686bf6c7fd42ac5a",
     "evidence/ce812aec55a4dc10/satellite-plan.json": "ce812aec55a4dc10bce7d34794f3a61f759445e5c719ce801f03c08d998b6e08",
     "evidence/ce999020a0c14673/receipt.json": "ce999020a0c14673e6870f2131af3ac9d3000af44b49ef47c7e34f6eff445fab",
@@ -6653,6 +6652,7 @@
     "evidence/d55130a418c2691f/cubic-numerics-17.tar.gz": "d55130a418c2691f77c8eac24e00ee0aded2dd885323596dff4e0d6beb8a6dcd",
     "evidence/d5630bd37267f0c2/radar-500m-results.json": "d5630bd37267f0c25fc22edb0d1e0ca1eb612fb155e445fac4c8432c06164339",
     "evidence/d56d10a99c99f3f0/results.json": "d56d10a99c99f3f053832e63160950e97c6c6cb04a8e54e12c1f651aad6d66fa",
+    "evidence/d57ba7e5e12a85a2/region.toml.txt": "d57ba7e5e12a85a28f30712df48db9e8391a4f734320ab9446860f7230570db3",
     "evidence/d58d01b3c5ff20aa/source-operator-supplement-manifest.json": "d58d01b3c5ff20aa171226c108e8cf45081061e5a3e8b1085718f42f5690ae8b",
     "evidence/d60630f3277f30d4/passive-elevation-checks.md.txt": "d60630f3277f30d47a53ce72764cab51d855fb6c8e15171e58691bd8261dd351",
     "evidence/d6b953a0964a3ce4/event-oct03.tar.gz": "d6b953a0964a3ce4db3184b4462f21c659477331ab1f0ee82f4bb49ae34fa52f",
@@ -6841,7 +6841,7 @@
     "records/2026-12-03-radar-rain-ablation.json": "5ad00bf783c2addebe7911fb2b68691cf7893aa27d962ef819fa7b6faef82fa4",
     "records/2026-12-04-gefs-week-two.json": "ac0708723334d877f83b148e3271f2bdbe62314cf9141337565da45b316616be",
     "records/2026-12-04-matched-forecast-contest.json": "e8f2e9f3b666f9d820edb191d0a9e35584b7e282be6701d41440117b7557a494",
-    "records/20261204-bay-offshore-quality-assessment.json": "ee4c9b4980d9940b1ef95340d402e669b35e00922cd53031b70d08305e7f0b61",
+    "records/20261204-bay-offshore-quality-assessment.json": "f9f8fb9a9a3d24914e4464e17ee8e96d78ceb82db955c58179131d181cfa9f89",
     "records/20261204-causal-river-routing.json": "1b9365c73dbe9b19108358edd6f97d5d2841dcc8bba1d88493f153f2994152e3",
     "records/20261204-continuous-spill-curves.json": "63c7c8be851694cf930450e0c04738c54df9a5009777e0582d771dcd67f5132f",
     "records/20261204-independent-sacramento-timing.json": "98d1853aae6577e4b816000d3f8ef5be76969ea67de7f92de3c1ffe597f9def1",
