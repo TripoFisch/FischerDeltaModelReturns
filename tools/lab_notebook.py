@@ -179,11 +179,11 @@ def build(root: Path = ROOT) -> dict[str, bytes]:
             data = source.read_bytes()
             sha = digest(data)
             # Supporting prose and code are readable as plain text in any browser.
-            suffix = ".txt" if source.suffix in {".md", ".py", ".toml", ".sh", ".rs"} else ""
+            suffix = ".txt" if source.suffix in {".md", ".py", ".toml", ".sh", ".rs", ".log", ".sha256"} else ""
             public = f"evidence/{sha[:16]}/{source.name}{suffix}"
             if len(data) > 8_000_000:
                 raise ValueError(f"Use a compact public receipt, not a large archive: {source}")
-            if source.suffix not in {".md", ".json", ".toml", ".py", ".sh", ".rs", ".png", ".csv", ".txt", ".gz", ".npz"}:
+            if source.suffix not in {".md", ".json", ".toml", ".py", ".sh", ".rs", ".log", ".sha256", ".png", ".csv", ".txt", ".gz", ".npz"}:
                 raise ValueError(f"Unsupported public evidence type: {source}")
             files[public] = data
             record["evidence"].append({"source": item["path"], "url": public, "sha256": sha})

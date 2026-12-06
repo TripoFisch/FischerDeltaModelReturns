@@ -1,0 +1,104 @@
+candidate-native-b.tar.gz: OK
+compare-native-b.py: OK
+native-b.sh: OK
+baseline.tar.gz: OK
+   Compiling fdmr-math v1.2.0 (/srv/fdmr-compute/research/gate-transport-candidate-20261206a/candidate-native-b/crates/fdmr-math)
+    Finished `release` profile [optimized] target(s) in 8.87s
+     Running unittests src/lib.rs (target-candidate-b/release/build/fdmr-math/504862bde3973000/out/fdmr_math-504862bde3973000)
+
+running 26 tests
+test layered::limited_transport_tests::constant_concentration_tracks_divergent_and_convergent_nonuniform_water ... ok
+test layered::limited_transport_tests::dry_duplicate_self_loop_and_junction_buffer_stencils_are_explicit_fallbacks ... ok
+test layered::limited_transport_tests::exhaustion_roundoff_refuses_whole_partition_without_changing_water ... ok
+test layered::limited_transport_tests::invalid_scalar_slope_falls_back_independently_before_any_face_is_booked ... ok
+test layered::limited_transport_tests::nonzero_dispersion_and_zero_slopes_preserve_original_arithmetic_bitwise ... ok
+test layered::limited_transport_tests::port_fanout_drain_and_reversal_keep_exact_gross_ledgers ... ok
+test layered::limited_transport_tests::rational_nonuniform_two_outgoing_strips_and_exhaustion_use_accepted_water ... ok
+test layered::limited_transport_tests::salt_and_dye_independence_vertical_exchange_and_clone_continuation ... ok
+test layered::tests::an_arrested_wedge_is_as_long_as_schijf_and_schonfeld_say ... ok
+test layered::tests::combined_donor_budget_repairs_full_drain_and_multi_face_salt_creation ... ok
+test layered::tests::constant_dye_is_preserved_with_active_aggregate_dispersion_limiter ... ok
+test layered::tests::constructor_and_profile_validation_reject_nonfinite_and_unordered_values ... ok
+test layered::tests::density_gives_the_equations_check_values ... ok
+test layered::tests::dye_shares_vertical_exchanges_without_affecting_hydraulics_and_clone_restarts ... ok
+test layered::tests::inactive_limiter_agrees_with_the_original_face_formula ... ok
+test layered::tests::invalid_transport_inputs_are_refused_without_mutation_and_zero_step_is_noop ... ok
+test layered::tests::layer_port_ledgers_keep_counterflows_and_their_reversal ... ok
+test layered::tests::nearly_dry_layers_expose_and_conservatively_export_their_raw_inventories ... ok
+test layered::tests::no_salt_crosses_an_interface_unless_a_law_moves_it ... ok
+test layered::tests::still_layers_over_an_uneven_bed_stay_still ... ok
+test layered::tests::the_wind_pushes_only_the_top_layer_and_tilts_the_interface_against_it ... ok
+test layered::tests::the_wind_sets_up_a_single_layer_as_its_stress_over_the_depth_says ... ok
+test layered::tests::water_and_salt_crossing_the_ports_balance_what_the_block_holds ... ok
+test layered::transport_controls::export_transport_controls ... ignored, research exporter; set FDMR_TRANSPORT_CONTROLS_OUT to a new directory
+test layered::transport_controls::periodic_counterflow_preserves_constant_concentration_and_layer_inventories ... ok
+test layered::transport_controls::shared_kernel_matches_a_force_free_native_substep_bitwise ... ok
+
+test result: ok. 25 passed; 0 failed; 1 ignored; 0 measured; 110 filtered out; finished in 52.51s
+
+   Compiling fdmr-math v1.2.0 (/srv/fdmr-compute/research/gate-transport-candidate-20261206a/baseline-b/crates/fdmr-math)
+    Finished `release` profile [optimized] target(s) in 4.33s
+     Running tests/transport_baseline_identity.rs (target-baseline-b/release/build/fdmr-math/c9f72a4d68eb3569/out/transport_baseline_identity-c9f72a4d68eb3569)
+
+running 1 test
+test default_transport_identity ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Compiling fdmr-math v1.2.0 (/srv/fdmr-compute/research/gate-transport-candidate-20261206a/candidate-native-b/crates/fdmr-math)
+    Finished `release` profile [optimized] target(s) in 4.20s
+     Running tests/transport_baseline_identity.rs (target-candidate-b/release/build/fdmr-math/c9f72a4d68eb3569/out/transport_baseline_identity-c9f72a4d68eb3569)
+
+running 1 test
+test default_transport_identity ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+{"passed": true, "baseline_sha256": "69cc592efb8db04325b0bcb8efd763100fd6d1d7000b92869a32e62ed2071bf4", "candidate_sha256": "69cc592efb8db04325b0bcb8efd763100fd6d1d7000b92869a32e62ed2071bf4", "bytes": 360802, "records": 7795, "scope": "85 public-API dynamic steps; every exported floating-point state and per-layer port budget compared bitwise; no full coupled matrix run"}
+    Checking fdmr-math v1.2.0 (/srv/fdmr-compute/research/gate-transport-candidate-20261206a/candidate-native-b/crates/fdmr-math)
+error: casts from `i32` to `f64` can be expressed infallibly using `From`
+  --> crates/fdmr-math/tests/transport_baseline_identity.rs:57:27
+   |
+57 |             length: 2.0 + c as f64,
+   |                           ^^^^^^^^
+   |
+   = help: an `as` cast can become silently lossy if the types change in the future
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#cast_lossless
+   = note: `-D clippy::cast-lossless` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(clippy::cast_lossless)]`
+help: use `f64::from` instead
+   |
+57 -             length: 2.0 + c as f64,
+57 +             length: 2.0 + f64::from(c),
+   |
+
+error: casts from `i32` to `f64` can be expressed infallibly using `From`
+  --> crates/fdmr-math/tests/transport_baseline_identity.rs:99:37
+   |
+99 |                 .map(|c| vec![0.1 * c as f64, 0.25])
+   |                                     ^^^^^^^^
+   |
+   = help: an `as` cast can become silently lossy if the types change in the future
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#cast_lossless
+help: use `f64::from` instead
+   |
+99 -                 .map(|c| vec![0.1 * c as f64, 0.25])
+99 +                 .map(|c| vec![0.1 * f64::from(c), 0.25])
+   |
+
+error: could not compile `fdmr-math` (test "transport_baseline_identity") due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: this could be rewritten as `let...else`
+  --> crates/fdmr-math/src/layered/limited_transport_tests.rs:64:13
+   |
+64 | /             let c = match (f.from, f.to) {
+65 | |                 (End::Cell(c), _) | (_, End::Cell(c)) => c,
+66 | |                 _ => unreachable!(),
+67 | |             };
+   | |______________^ help: consider writing: `let ((End::Cell(c), _) | (_, End::Cell(c))) = (f.from, f.to) else { unreachable!() };`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#manual_let_else
+   = note: `-D clippy::manual-let-else` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(clippy::manual_let_else)]`
+
+error: could not compile `fdmr-math` (lib test) due to 1 previous error

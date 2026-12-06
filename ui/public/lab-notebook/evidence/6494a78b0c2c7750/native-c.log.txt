@@ -1,0 +1,39 @@
+candidate-native-c.tar.gz: OK
+native-c.sh: OK
+compare-native-c.py: OK
+   Compiling fdmr-math v1.2.0 (/srv/fdmr-compute/research/gate-transport-candidate-20261206a/candidate-native-c/crates/fdmr-math)
+    Finished `release` profile [optimized] target(s) in 8.26s
+     Running unittests src/lib.rs (target-candidate-c/release/build/fdmr-math/504862bde3973000/out/fdmr_math-504862bde3973000)
+
+running 27 tests
+test layered::limited_transport_tests::constant_concentration_tracks_divergent_and_convergent_nonuniform_water ... ok
+test layered::limited_transport_tests::dry_duplicate_self_loop_and_junction_buffer_stencils_are_explicit_fallbacks ... ok
+test layered::limited_transport_tests::exhaustion_roundoff_refuses_whole_partition_without_changing_water ... ok
+test layered::limited_transport_tests::invalid_scalar_slope_falls_back_independently_before_any_face_is_booked ... ok
+test layered::limited_transport_tests::nonzero_dispersion_and_zero_slopes_preserve_original_arithmetic_bitwise ... ok
+test layered::limited_transport_tests::observer_on_off_preserves_every_state_bit_and_actual_booked_ledgers ... ok
+test layered::limited_transport_tests::port_fanout_drain_and_reversal_keep_exact_gross_ledgers ... ok
+test layered::limited_transport_tests::rational_nonuniform_two_outgoing_strips_and_exhaustion_use_accepted_water ... ok
+test layered::limited_transport_tests::salt_and_dye_independence_vertical_exchange_and_clone_continuation ... ok
+test layered::tests::an_arrested_wedge_is_as_long_as_schijf_and_schonfeld_say ... ok
+test layered::tests::combined_donor_budget_repairs_full_drain_and_multi_face_salt_creation ... ok
+test layered::tests::constant_dye_is_preserved_with_active_aggregate_dispersion_limiter ... ok
+test layered::tests::constructor_and_profile_validation_reject_nonfinite_and_unordered_values ... ok
+test layered::tests::density_gives_the_equations_check_values ... ok
+test layered::tests::dye_shares_vertical_exchanges_without_affecting_hydraulics_and_clone_restarts ... ok
+test layered::tests::inactive_limiter_agrees_with_the_original_face_formula ... ok
+test layered::tests::invalid_transport_inputs_are_refused_without_mutation_and_zero_step_is_noop ... ok
+test layered::tests::layer_port_ledgers_keep_counterflows_and_their_reversal ... ok
+test layered::tests::nearly_dry_layers_expose_and_conservatively_export_their_raw_inventories ... ok
+test layered::tests::no_salt_crosses_an_interface_unless_a_law_moves_it ... ok
+test layered::tests::still_layers_over_an_uneven_bed_stay_still ... ok
+test layered::tests::the_wind_pushes_only_the_top_layer_and_tilts_the_interface_against_it ... ok
+test layered::tests::the_wind_sets_up_a_single_layer_as_its_stress_over_the_depth_says ... ok
+test layered::tests::water_and_salt_crossing_the_ports_balance_what_the_block_holds ... ok
+test layered::transport_controls::export_transport_controls ... ignored, research exporter; set FDMR_TRANSPORT_CONTROLS_OUT to a new directory
+test layered::transport_controls::periodic_counterflow_preserves_constant_concentration_and_layer_inventories ... ok
+test layered::transport_controls::shared_kernel_matches_a_force_free_native_substep_bitwise ... ok
+
+test result: ok. 26 passed; 0 failed; 1 ignored; 0 measured; 110 filtered out; finished in 51.73s
+
+/srv/fdmr-compute/research/gate-transport-candidate-20261206a/native-c.sh: line 15: /usr/bin/time: No such file or directory

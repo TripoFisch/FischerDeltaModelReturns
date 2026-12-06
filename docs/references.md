@@ -2234,6 +2234,8 @@ Used in:
 - `python/fdmr_runner/isohaline.py:13`: Godin's filter (ref:godin1972), so the position is the tidally averaged one, as the isohaline's
 - `python/fdmr_runner/shadow.py:68`: one's net flow, the mean of its Godin-filtered series (ref:godin1972,
 - `regions/sf-bay-delta/dsm2.toml:387`: flow through the same channel filtered by Godin's filter (ref:godin1972; fdmr_runner.delta.
+- `tools/validation/gate_transport_candidate/evidence/binding-format-f/formatted-lib.rs:110`: Godin's tidal filter (`fdmr_math::signal::godin`, ref:godin1972): the subtidal
+- `tools/validation/gate_transport_candidate/evidence/binding-format-f/lib.rs:110`: Godin's tidal filter (`fdmr_math::signal::godin`, ref:godin1972): the subtidal
 - `tools/validation/history/prepare_1977.py:164`: """Godin's filter: running means over 24, 24 and 25 hours (ref:godin1972), held at the ends."""
 - `tools/validation/long_reruns/score.py:10`: (Godin's filter, ref:godin1972), the timing (the lag of best
 
@@ -5309,7 +5311,7 @@ Checked: UNESDOC's record of the report (series 36, 1981), 26 Nov 2026; the full
 Used in:
 
 - `crates/fdmr-math/src/layered.rs:22`: ref:unesco1981). A layer is pushed by the difference in pressure between
-- `crates/fdmr-math/src/layered.rs:84`: Seawater 1980 at zero pressure (UNESCO 1981, ref:unesco1981). It gives
+- `crates/fdmr-math/src/layered.rs:87`: Seawater 1980 at zero pressure (UNESCO 1981, ref:unesco1981). It gives
 - `crates/fdmr-math/src/salinity.rs:4`: is the Practical Salinity Scale of 1978 (PSS-78; UNESCO 1981, ref:unesco1981), applied to
 - `docs/design/salt-wedge.md:131`: ρ_k: its density, from S_k by UNESCO's equation of state (ref:unesco1981).
 - `docs/design/salt-wedge.md:675`: ref:unesco1981: the equation of state.

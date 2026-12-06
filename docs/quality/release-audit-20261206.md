@@ -1,0 +1,96 @@
+# Overnight integration audit — 6 December 2026
+
+This addendum reviews the changes since the
+[5 December software, display and documentation audit](release-audit-20261205.md).
+The earlier measured display optimizations remain in place. This review does not
+claim a new browser frame-rate measurement.
+
+## Scope and module boundaries
+
+The forecast-window calculation is a pure UTC record-axis module. The Delta
+adapter reads native dataset shapes/attributes and written field headers; it
+does not load the large hydraulic arrays, fill inputs or fetch observations.
+The adapter is explicitly allowed at the existing model-driver seam. Optional
+missing EC remains missing, and channel fields do not imply pool/node coverage.
+
+The hydraulic trace and equal-step diagnostic are behind the
+`hydraulic-diagnostics` feature. The energy-preserving midpoint experiment is
+a separate Python research package on fixed positive geometry. Neither selects
+a new operational hydraulic method. Frozen sources, clocks, failed launches and
+scorer corrections remain part of the evidence rather than runtime dependencies.
+
+Scalar reconstruction is isolated in `layered/scalar_transport.rs`. It uses the
+already accepted water amounts, independently limits salt and dye, and falls
+back for an entire donor when the stencil or partition is unsupported. It
+does not clip inventories to conceal a deficit. The default remains donor cell;
+test-only face-booking observers are absent from production builds. Python's
+existing return tuple shapes remain intact, and in-memory clone/save/restore
+retain the selector and last-successful-advance audit. A failed native advance
+is not newly advertised as transactional.
+
+Each public experiment has a bounded reconstruction path and independently
+checked hashes. The midpoint package was reconstructed from all 92 raw files,
+with its independent audit and pre-outcome closed-form oracle reproduced. The
+hydraulic diagnosis similarly retained all 197 raw files and six audits.
+Download-only checks use the actual notebook generator's outputs, without a
+private checkout or server path.
+
+The transport package retains all 94 coupled runs, all 78 numerical sensitivity
+comparisons and the exact baseline array comparisons. A frozen aggregate port
+diagnostic mixed units and is not treated as a physical error norm; a separate
+post-outcome decomposition reports every owner, port, quantity and direction
+with its proper units. No acceptance rule or cohort was changed by that review.
+
+## Correctness and compatibility
+
+The forecast record checker distinguishes the requested targets, inclusive native
+record axes and actual right-open published samples. It reports missing tails,
+interior holes and duplicate samples separately for required channel flow and EC.
+The published EC axis cannot hide a shorter native EC record. Header coverage
+does not assert finite values, provider support or pre-origin availability.
+
+The ordinary Delta cycle retains its numerical window and reports partial
+coverage through additive metadata and a compact problem. Only a caller explicitly
+requesting strict record coverage receives a refusal. The integration regression
+compares native input hashes, geometry and FDF bytes with and without the metadata
+path, including absent EC. Local pure/header checks pass; the native publication
+test is exercised by the existing CI environment, which installs `fdmr_py`.
+
+Historical salinity forecasts and baselines remain frozen. Each observation
+arrival is scored on its own actual received vintage. Expanded support, changed
+values and missing targets are separate results; a changing aggregate is not
+attributed to a changed model. The capture timer runs on compute independently
+of this laptop and has an explicit end date.
+
+## Scientific limits that affect release decisions
+
+The changing-step hydraulic instability is independently reproduced. Equal
+partition improves the exposed case but fails a held-out changing-clock control.
+The midpoint prototype preserves its common energy and explicit boundary work,
+yet coarse clocks still produce large state/phase errors. Both outcomes remain
+visible; neither is a validated nonlinear layered Gate replacement.
+
+The 19-hour carrier shortfall is a run-clock mismatch. It does not establish an
+agency forecast horizon. Source masks and provider issue/availability provenance
+must be captured before hold, repeat and fill operations erase their distinctions.
+[Issue 267](https://github.com/TripoFisch/FischerDeltaModelReturns/issues/267)
+remains open for that work and a genuinely new longer issuance.
+
+## Deployment and documentation
+
+Complete changes must pass CI, merge to `main`, then use the existing official
+runner and notebook deployment scripts. The release wrapper verifies exact
+tracked source bytes, retains installed native/Python rollback packages and the
+prior viewer, and holds the cycle lock through the update. Existing map assets
+are rechecked by the official asset helper; an unchanged archive is not described
+as a new map deployment.
+
+The current-model description, format contract, Gate design, generated reference
+and parameter links, and public notebook are updated with these changes. The
+separate website's committed production mathematics remains applicable because
+the research candidates do not change its advertised operational solver. Unrelated
+website working changes are left to their owner.
+
+Final source/deployment commits and CI/public verification receipts are retained
+with the release handoff. An integrated source receipt does not replace the
+individual experiments' exact source and binary hashes.

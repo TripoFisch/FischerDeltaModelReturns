@@ -67,8 +67,10 @@ mixing. All 24 cases match the independent discrete donor-cell solution and
 conserve dye, yet show substantial artificial spreading. Finer cells improve
 shape errors; smaller fixed-grid transport steps increase this scheme's
 diffusion. The private extraction leaves three coupled replays byte-identical.
-A [bounded reconstruction proposal](../../tools/validation/gate_transport_controls/evidence/next-transport-candidate.md)
-defines the separate scalar comparison. The
+The separate [opt-in reconstruction comparison](../../tools/validation/gate_transport_candidate/RESULTS.md)
+improves all 96 prescribed-carrier groups, with donor cell still the default.
+Its 94 coupled controls close their budgets while retaining the hydraulic
+anomaly; changed coupled retention is not a demonstrated accuracy improvement. The
 [hydraulic diagnosis](../../tools/validation/gate_hydraulic_diagnostic/RESULTS.md)
 now predicts and reproduces a growing grid mode from repeating unequal native
 steps. Equal partition suppresses the exposed oscillation but fails a broader

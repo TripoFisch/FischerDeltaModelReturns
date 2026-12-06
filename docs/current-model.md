@@ -265,7 +265,7 @@ tracks origin-relative coverage and explicit per-source validity for future
 issuances. The bounded remote observation timer continues independently of
 the laptop and retains actual acquisition times and revisions.
 
-New Delta publications report `forecast_coverage`: the requested UTC targets,
+New publications from the operational Delta driver report `forecast_coverage`: the requested UTC targets,
 native channel-flow and EC record axes, and actual written field-file axes.
 This exposes short tails, missing intervals and padded EC without extending the
 model run. The check reads shapes and headers; finite values and provider
@@ -296,9 +296,22 @@ artificial spreading: after one reversing cycle, 48.31% of dye lies outside its
 original 1 km support on the 125 m / Courant 0.002 grid, although the exact
 solution returns to its starting shape. Refinement helps; smaller transport
 steps at a fixed grid worsen this scheme's spreading. Three coupled replays
-are byte-identical after the private kernel extraction. A bounded higher-order
-candidate is proposed separately. The scalar and hydraulic questions are tested
-independently rather than hiding an unstable current field with extra mixing.
+are byte-identical after the private kernel extraction.
+
+The [opt-in minmod reconstruction](../tools/validation/gate_transport_candidate/RESULTS.md)
+reduces that outside-support fraction from 48.31% to 25.84%, and the fraction
+beyond a further 250 m buffer from 29.26% to 8.36%. All 96 prescribed-carrier
+case/profile/layer groups improve against their exact transport solution.
+The default remains donor cell. Unsupported ports, junction stencils, dry
+layers and configured horizontal dispersion retain the complete donor update;
+the two scalars choose slopes independently and use the same accepted water.
+
+All 94 frozen coupled runs complete with closed water/salt/dye ledgers. The 42
+untouched baseline runs retain 707 bitwise-identical scientific arrays. Coupled
+dye retention changes markedly, but the known hydraulic timestep anomaly remains;
+changed salt reconstruction also changes density-driven velocities. These are
+numerical behavior comparisons, not observed accuracy gains. The scalar and
+hydraulic questions remain separate tests.
 
 The [hydraulic timing diagnosis](../tools/validation/gate_hydraulic_diagnostic/RESULTS.md)
 identifies amplification from the sequence of pressure/continuity steps. A

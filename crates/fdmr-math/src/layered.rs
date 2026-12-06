@@ -75,9 +75,6 @@ mod hydraulic_diagnostic;
 mod scalar_transport;
 pub use scalar_transport::{ScalarTransportAudit, TransportAudit, TransportScheme};
 
-#[cfg(test)]
-mod transport_trace;
-
 /// Air density, kg/m³, for the wind's stress (as `shallow2d`).
 const RHO_AIR: f64 = 1.2;
 /// The least thickness, m, at which a layer carries flow on a face.
@@ -1658,3 +1655,6 @@ mod transport_control_audit;
 
 #[cfg(test)]
 mod limited_transport_tests;
+
+#[cfg(test)]
+mod transport_trace;

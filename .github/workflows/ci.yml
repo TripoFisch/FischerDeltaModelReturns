@@ -100,6 +100,12 @@ jobs:
         working-directory: .
       - run: python tools/validation/gate_barotropic_midpoint/reproduce.py
         working-directory: .
+      - run: python -m pytest -q --import-mode=importlib tools/validation/gate_transport_candidate
+        working-directory: .
+      - run: python tools/validation/gate_transport_candidate/reproduce.py
+        working-directory: .
+      - run: python tools/validation/gate_transport_candidate/reproduce_coupled.py
+        working-directory: .
       - run: python tools/validation/gate_coastal_intake/inventory.py --check
         working-directory: .
       - run: python tools/validation/sacramento_budget_followup/audit.py tools/validation/sacramento_budget_followup/evidence
@@ -152,6 +158,16 @@ jobs:
       - run: cargo clippy -p fdmr-math --all-targets --features hydraulic-diagnostics -- -D warnings
       - run: cargo test --release -p fdmr-math --features hydraulic-diagnostics layered
       - run: cargo clippy -p fdmr-py --features hydraulic-diagnostics -- -D warnings
+      # Compile the immutable public-API witness against this integrated source,
+      # then compare every exported float and port amount with the old default.
+      - name: Check combined-source default identity
+        run: |
+          mkdir -p crates/fdmr-math/tests
+          cp tools/validation/gate_transport_candidate/baseline_identity.rs crates/fdmr-math/tests/transport_baseline_identity.rs
+          FDMR_IDENTITY_OUT="$RUNNER_TEMP/default-layered.csv" cargo test --release -p fdmr-math --features layered --test transport_baseline_identity
+          cmp tools/validation/gate_transport_candidate/evidence/native-b/baseline-identity-b.csv "$RUNNER_TEMP/default-layered.csv"
+          FDMR_IDENTITY_OUT="$RUNNER_TEMP/default-diagnostic-build.csv" cargo test --release -p fdmr-math --features hydraulic-diagnostics --test transport_baseline_identity
+          cmp tools/validation/gate_transport_candidate/evidence/native-b/baseline-identity-b.csv "$RUNNER_TEMP/default-diagnostic-build.csv"
 
   ui:
     name: UI (compute engine in WebAssembly, type check, build)
