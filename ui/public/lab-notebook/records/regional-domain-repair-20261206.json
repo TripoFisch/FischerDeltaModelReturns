@@ -41,6 +41,7 @@
     "The outlet accounting conclusion is a source-path review and UI regression, not a native particle release experiment or a measured exported dye amount."
   ],
   "reproduction": [
+    "For notebook-only downloads, follow PUBLIC-DOWNLOADS.md: download public-downloads.json and restore_public_downloads.py, reconstruct and verify the exact frozen package, then run its original reproduce.py. No checkout is required for this offline source-domain audit.",
     "Run python tools/validation/regional_domain_repair/reproduce.py with NumPy/SciPy/h5py/Shapely to verify hashes and replay all 169 hours plus unsupported-handoff geometry from frozen inputs.",
     "Run python -m pytest python/tests/test_sea.py python/tests/test_display_water.py python/tests/test_handoff.py -q with the built native binding. See README for candidate-source lineage and display probe commands."
   ],
@@ -116,6 +117,186 @@
     {
       "label": "Basemap staging and resource receipt",
       "path": "tools/validation/regional_domain_repair/evidence/basemap/integration-ready.json"
+    },
+    {
+      "label": "Reproduction file: audit.py",
+      "path": "tools/validation/regional_domain_repair/audit.py"
+    },
+    {
+      "label": "Reproduction file: build-display-water.py",
+      "path": "tools/validation/regional_domain_repair/build-display-water.py"
+    },
+    {
+      "label": "Reproduction file: capture-display-water.mjs",
+      "path": "tools/validation/regional_domain_repair/public-downloads/capture-display-water.mjs.txt"
+    },
+    {
+      "label": "Reproduction file: classify-points.py",
+      "path": "tools/validation/regional_domain_repair/classify-points.py"
+    },
+    {
+      "label": "Reproduction file: evidence/basemap/build.log.gz",
+      "path": "tools/validation/regional_domain_repair/evidence/basemap/build.log.gz"
+    },
+    {
+      "label": "Reproduction file: evidence/basemap/columbia.basemap.json",
+      "path": "tools/validation/regional_domain_repair/evidence/basemap/columbia.basemap.json"
+    },
+    {
+      "label": "Reproduction file: evidence/basemap/resources.txt",
+      "path": "tools/validation/regional_domain_repair/evidence/basemap/resources.txt"
+    },
+    {
+      "label": "Reproduction file: evidence/basemap/rhine-meuse.basemap.json",
+      "path": "tools/validation/regional_domain_repair/evidence/basemap/rhine-meuse.basemap.json"
+    },
+    {
+      "label": "Reproduction file: evidence/basemap/sf-bay-delta.basemap.json",
+      "path": "tools/validation/regional_domain_repair/evidence/basemap/sf-bay-delta.basemap.json"
+    },
+    {
+      "label": "Reproduction file: evidence/basemap/source-url.json",
+      "path": "tools/validation/regional_domain_repair/evidence/basemap/source-url.json"
+    },
+    {
+      "label": "Reproduction file: evidence/columbia-display-water-source.json",
+      "path": "tools/validation/regional_domain_repair/evidence/columbia-display-water-source.json"
+    },
+    {
+      "label": "Reproduction file: evidence/columbia-geometry-tidal.json",
+      "path": "tools/validation/regional_domain_repair/evidence/columbia-geometry-tidal.json"
+    },
+    {
+      "label": "Reproduction file: evidence/columbia-index.json",
+      "path": "tools/validation/regional_domain_repair/evidence/columbia-index.json"
+    },
+    {
+      "label": "Reproduction file: evidence/executed-source-sha256.txt",
+      "path": "tools/validation/regional_domain_repair/evidence/executed-source-sha256.txt"
+    },
+    {
+      "label": "Reproduction file: evidence/handoff-status-source.tar.gz",
+      "path": "tools/validation/regional_domain_repair/evidence/handoff-status-source.tar.gz"
+    },
+    {
+      "label": "Reproduction file: evidence/point-checks.json",
+      "path": "tools/validation/regional_domain_repair/evidence/point-checks.json"
+    },
+    {
+      "label": "Reproduction file: evidence/provider-snapshot.tar.gz.part00",
+      "path": "tools/validation/regional_domain_repair/public-downloads/evidence/provider-snapshot.tar.gz.part00.gz"
+    },
+    {
+      "label": "Reproduction file: evidence/provider-snapshot.tar.gz.part01",
+      "path": "tools/validation/regional_domain_repair/public-downloads/evidence/provider-snapshot.tar.gz.part01.gz"
+    },
+    {
+      "label": "Reproduction file: evidence/provider-snapshot.tar.gz.part02",
+      "path": "tools/validation/regional_domain_repair/public-downloads/evidence/provider-snapshot.tar.gz.part02.gz"
+    },
+    {
+      "label": "Reproduction file: evidence/provider-snapshot.tar.gz.part03",
+      "path": "tools/validation/regional_domain_repair/public-downloads/evidence/provider-snapshot.tar.gz.part03.gz"
+    },
+    {
+      "label": "Reproduction file: evidence/rhine-meuse-display-water-source.json",
+      "path": "tools/validation/regional_domain_repair/evidence/rhine-meuse-display-water-source.json"
+    },
+    {
+      "label": "Reproduction file: evidence/rhine-meuse-geometry-sea.json",
+      "path": "tools/validation/regional_domain_repair/evidence/rhine-meuse-geometry-sea.json"
+    },
+    {
+      "label": "Reproduction file: evidence/rhine-meuse-geometry-tidal.json",
+      "path": "tools/validation/regional_domain_repair/evidence/rhine-meuse-geometry-tidal.json"
+    },
+    {
+      "label": "Reproduction file: evidence/rhine-meuse-index.json",
+      "path": "tools/validation/regional_domain_repair/evidence/rhine-meuse-index.json"
+    },
+    {
+      "label": "Reproduction file: evidence/rhine-static-mask-20261206.nc",
+      "path": "tools/validation/regional_domain_repair/public-downloads/evidence/rhine-static-mask-20261206.nc.gz"
+    },
+    {
+      "label": "Reproduction file: evidence/run-candidate-c.sh",
+      "path": "tools/validation/regional_domain_repair/evidence/run-candidate-c.sh"
+    },
+    {
+      "label": "Reproduction file: evidence/run-candidate-e.sh",
+      "path": "tools/validation/regional_domain_repair/evidence/run-candidate-e.sh"
+    },
+    {
+      "label": "Reproduction file: evidence/ui/App.svelte.before-interface.txt",
+      "path": "tools/validation/regional_domain_repair/evidence/ui/App.svelte.before-interface.txt"
+    },
+    {
+      "label": "Reproduction file: evidence/ui/cache-revision-followup.json",
+      "path": "tools/validation/regional_domain_repair/evidence/ui/cache-revision-followup.json"
+    },
+    {
+      "label": "Reproduction file: evidence/ui/columbia-placement.json",
+      "path": "tools/validation/regional_domain_repair/evidence/ui/columbia-placement.json"
+    },
+    {
+      "label": "Reproduction file: evidence/ui/displayWater.test.ts.before-interface.txt",
+      "path": "tools/validation/regional_domain_repair/evidence/ui/displayWater.test.ts.before-interface.txt"
+    },
+    {
+      "label": "Reproduction file: evidence/ui/displayWater.ts.before-interface.txt",
+      "path": "tools/validation/regional_domain_repair/evidence/ui/displayWater.ts.before-interface.txt"
+    },
+    {
+      "label": "Reproduction file: evidence/ui/map-before-cache-revision.ts.txt",
+      "path": "tools/validation/regional_domain_repair/evidence/ui/map-before-cache-revision.ts.txt"
+    },
+    {
+      "label": "Reproduction file: evidence/ui/plot-placement.py",
+      "path": "tools/validation/regional_domain_repair/evidence/ui/plot-placement.py"
+    },
+    {
+      "label": "Reproduction file: evidence/ui/reach.ts.before-interface.txt",
+      "path": "tools/validation/regional_domain_repair/evidence/ui/reach.ts.before-interface.txt"
+    },
+    {
+      "label": "Reproduction file: evidence/ui/retain-interface-review.py",
+      "path": "tools/validation/regional_domain_repair/evidence/ui/retain-interface-review.py"
+    },
+    {
+      "label": "Reproduction file: evidence/ui/rhine-meuse-placement.json",
+      "path": "tools/validation/regional_domain_repair/evidence/ui/rhine-meuse-placement.json"
+    },
+    {
+      "label": "Reproduction file: evidence/ui/run.txt",
+      "path": "tools/validation/regional_domain_repair/evidence/ui/run.txt"
+    },
+    {
+      "label": "Reproduction file: evidence/ui/verify-placement.mjs",
+      "path": "tools/validation/regional_domain_repair/public-downloads/evidence/ui/verify-placement.mjs.txt"
+    },
+    {
+      "label": "Reproduction file: handoff_audit.py",
+      "path": "tools/validation/regional_domain_repair/handoff_audit.py"
+    },
+    {
+      "label": "Reproduction file: reproduce.py",
+      "path": "tools/validation/regional_domain_repair/reproduce.py"
+    },
+    {
+      "label": "Restore the complete package from notebook downloads",
+      "path": "tools/validation/regional_domain_repair/PUBLIC-DOWNLOADS.md"
+    },
+    {
+      "label": "Original-to-download hash mapping",
+      "path": "tools/validation/regional_domain_repair/public-downloads.json"
+    },
+    {
+      "label": "Verified package restoration helper",
+      "path": "tools/validation/regional_domain_repair/restore_public_downloads.py"
+    },
+    {
+      "label": "Public download reconstruction verification",
+      "path": "tools/validation/regional_domain_repair/public-download-verification.json"
     }
   ],
   "history": [
@@ -126,6 +307,10 @@
     {
       "date": "2026-12-06",
       "note": "Added exact compact staged basemap receipts after all three extractions and 39 tile probes completed. Promotion and live cache verification remain release tasks; model domains and field values are unchanged by these map assets."
+    },
+    {
+      "date": "2026-12-06",
+      "note": "Packaging-only follow-up: expose all 58 frozen files and their unchanged manifest through notebook downloads. Gzip wrappers and byte-identical script text copies restore the original bytes; the download map and helper verify both download and original hashes. No source, result, original README, model or scientific rerun changed."
     }
   ]
 }

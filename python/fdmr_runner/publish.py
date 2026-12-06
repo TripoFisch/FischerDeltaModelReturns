@@ -305,8 +305,11 @@ def version_handoffs(region, folder: Path, index: dict, replaced: set[str]) -> N
         if entries[a].get("network") and entries[b].get("dims") == 2:
             from .handoff import network_problem
 
-            declaration = next(h for h in region.handoffs if h["from"] == a and h["to"] == b)
-            checked = network_to_mesh(a, geometry(a), b, geometry(b), declaration.get("expected_channels"))
+            # An inherited index may contain a join without a current declaration.
+            # Recompute it normally; enforce named mouths whenever declared.
+            declaration = next((h for h in region.handoffs if h["from"] == a and h["to"] == b), {})
+            expected = {"expected_channels": declaration["expected_channels"]} if "expected_channels" in declaration else {}
+            checked = network_to_mesh(a, geometry(a), b, geometry(b), **expected)
             index["handoffs"][k] = checked
             if problem := network_problem(checked):
                 index.setdefault("problems", []).append(problem)
