@@ -336,11 +336,25 @@ preserves a common discrete energy across changing steps on fixed positive
 geometry. All 30 manufactured graph cases and the oscillator pass their frozen
 accounting checks; a prescribed boundary/source test closes its explicit work
 ledger. Time refinement gives the expected second-order error reduction.
-However, the retained coarse clocks still have relative state errors of
+However, the retained coarse clocks still have final relative state errors of
 0.286–1.979. Stable energy does not establish correct timing. This standalone
 linear prototype changes neither native hydraulics nor production defaults;
 nonlinear geometry, layered density, wetting/drying and tracer transport are
 outside this experiment.
+
+The [separate time-accuracy controls](../tools/validation/gate_midpoint_accuracy/RESULTS.md)
+retain all 30 original source IDs, deduplicated by complete input identity into
+21 graph experiments plus a separate oscillator. All 22 adaptive controls meet
+the frozen 2.5% maximum common-time weighted state-error target; the worst is
+1.60466% against the exact solution of the same spatial discretization. The
+controller accepts two actual midpoint half steps and books no water or work
+from rejected trials. Its integration CPU cost is 3.22 times the finer fixed
+control's cost across this cohort. This global error norm is not a pointwise
+velocity/level guarantee, and the single-run cost is not a system benchmark.
+Spatial dispersion, nonlinear changing geometry, stratification, wet/dry
+limiting and real Bay/coast coupling remain unvalidated. The result advances
+the standalone numerical prototype; it does not change native hydraulics or
+establish observed Gate skill.
 
 The [Columbia coast, bar-wave and habitat plan](design/columbia-coast-waves-habitat.md)
 extends the same conservation contracts to estuary outflow, plume return and a

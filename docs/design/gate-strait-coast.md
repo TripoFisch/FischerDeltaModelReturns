@@ -84,6 +84,22 @@ coarse retained clocks still produce large phase/state errors. Accurate timing,
 nonlinear depth, moving layers, density and wet/dry transitions require further
 work. Scalar mixing must not be tuned to hide an unstable current field.
 
+The subsequent [time-accuracy controls](../../tools/validation/gate_midpoint_accuracy/RESULTS.md)
+address timing within that same fixed-coefficient manufactured model. All 30
+source IDs remain represented by 21 exact graph inputs plus a separate
+oscillator. Step doubling accepts two actual midpoint half steps, with rejected
+trials contributing no transfers or work. All 22 adaptive controls meet the
+predeclared 2.5% maximum common-time energy-weighted state-error target; the
+worst error is 1.60466% against the exact semidiscrete solution. Integration
+cost is 378.44 CPU seconds across the cohort, 3.22 times the finer fixed-step
+control. All 66 ordinary runs finish; a separate intentional cap control
+refuses with unchanged state and zero committed exchanges. The target is a
+global norm, not a pointwise bound or a continuum/field-skill claim. Fixed
+positive geometry remains essential; nonlinear geometry, density feedback,
+wet/dry transitions and real parent coupling still require their own numerical
+contracts and tests. Neither this standalone controller nor its midpoint
+operator is selected by the native layered solver.
+
 Reuse [`fdmr_math::layered`](../../crates/fdmr-math/src/layered.rs): it evolves N-layer area, face momentum, salinity and a passive dissolved tracer with density pressure, interfacial stress, entrainment, bed/bank friction, wind and reversing level ports. Its temperature is currently one block parameter, and its along-channel momentum is scalar. The [`Layered` Python binding](../../crates/fdmr-py/src/lib.rs) exposes this research solver. The older [`layered.Coupled`](../../python/fdmr_plugins/layered.py) targets a Saint-Venant network and carries residual water to the next step; it is distinct from the finite-column prototype above. Complete regional mesh-side momentum/heat and scalar exchange contracts still need design and tests.
 
 Freeze **1, 2, 4 and 8 vertical layers** as a resolution comparison, with declared interface initialization, mixing laws, identical geometry/boundary evidence and comparable time/space accuracy. Four is a candidate, not an assumed optimum. More layers do not supply a missing mixing law or guarantee better predictions.

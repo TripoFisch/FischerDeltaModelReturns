@@ -4,13 +4,14 @@
   "date": "2026-12-04",
   "phase": "Whole-system quality assessment",
   "status": "completed",
-  "summary": "We have credible local improvements, but no demonstration of a uniformly reliable river-to-ocean forecast. Temperature correction and some tidal hydraulics are strongest. Sacramento water closure, western Delta salinity, Bay stratification and offshore return trajectories remain substantial weaknesses. This assessment separates numerical correctness, historical fit, held-out tests and issued forecast skill; it reports existing evidence rather than a new model run.",
+  "summary": "The December 4 assessment remains the historical baseline. The December 6 follow-up reduces artificial spreading in controlled Gate transport tests and isolates a hydraulic timing instability, while new frozen salinity scores still favor a daily-repeat baseline. Sacramento closure, measured Gate profiles and offshore return remain unresolved. Each dated result keeps its original support; numerical gains are not pooled with forecast scores.",
   "question": "How good are the river, tidal Delta, Bay, inlet and offshore components; which problems should we fix first; and what would demonstrate improvement against observations and other models?",
   "method": [
     "Retrospectively inspect retained results and current interfaces, with source inspection at b0f8f6534899b89f166c0e2260b6be4eb5fc0246. Preserve each experiment's actual source version, observation mask and calibration history. No fresh preregistration, score or experiment is invented for this synthesis.",
     "Separate conserved numerical quantities from environmental accuracy; known-forcing historical replay from forecasts issued before observations; spatial holdouts from temporal holdouts; and reused development events from newly selected cases.",
     "Compare actual matched quantities against raw source models and strong simple controls. Keep depth, datum, units, support and per-station harms visible. The default Delta flow path remains external; separately evaluated own-water variants are not silently treated as the default.",
-    "Include Rhine and Maryland tracer tests and Rhine/Columbia estuary comparisons as transfer evidence, without transplanting their coefficients or claiming that every repeatedly analyzed holdout is still untouched. Verify source-model horizons and NOAA criteria against official technical sources."
+    "Include Rhine and Maryland tracer tests and Rhine/Columbia estuary comparisons as transfer evidence, without transplanting their coefficients or claiming that every repeatedly analyzed holdout is still untouched. Verify source-model horizons and NOAA criteria against official technical sources.",
+    "6 December follow-up: append completed overnight numerical and observation-arrival evidence to the dated assessment, keeping the earlier experiments and source versions intact. The follow-up report distinguishes new numerical accuracy from unchanged regional prediction limitations."
   ],
   "measured": [
     "Existing river volume residuals, native and tidally filtered discharge errors, crest/recession timing, full tracer arrival curves, missing-forcing support and numerical conservation.",
@@ -27,7 +28,10 @@
     "Bay: 194 short prospective temperature pairs at 11 stations give RMSE 0.354 C versus source 0.925 and persistence 0.432. Salinity has only 16 China Camp pairs: 2.062 PSU versus source 7.361 but persistence 1.657. In the 27-cruise raw-source profile audit, North Bay contrast RMSE is 4.95 PSU, Central 3.87 and South 1.20. These source profiles precede our correction, and South Bay absolute salinity still has large errors. A uniform station offset cannot restore missing vertical dynamics.",
     "Inlets and offshore: surface-current radar agreement is mixed, including about 40 degrees of rotation around the Bay/coast join. WCOFS assimilates radar, so historical agreement is not an independent source-model holdout. Numerical discharge matching and return-capable parcels do not create a conservative two-way ambient water/salt/heat model. No observed full Golden Gate exit-and-return test validates spill return probabilities, and outer-domain departure cannot mean permanent removal.",
     "Cross-region evidence: Rhine geometry/storage changes improve documented held-out tidal RMSE from 0.074 to 0.059 m and lag from 15 to 5 minutes, but mean-level bias worsens. Waal-fitted tracer exchange improves held-out Lek normalized curve error from 0.076 to 0.049 in the same release, while a related storage rule fails the four IJssel lag checks. Columbia's own tide loses to SSCOFS at all four matched comparison stations; its prospective ledger is too sparse to rank estuary skill.",
-    "Horizon: the December 4 prospective contest verifies no day-two-or-later targets; maximum elapsed leads are 17.47 hours in Bay-Delta, 12.37 in Rhine-Meuse and 13.39 in Columbia. Native Bay/ocean forecast support is 48/72 hours; later fields are extensions or holds. The checked HEFS issue has 336 upper-gauge hours but only 252 through the coupled handoff. Day 14 is an exploratory conditional outlook, not a demonstrated reliable whole-system forecast. Display certainty weights are not calibrated probabilities."
+    "Horizon: the December 4 prospective contest verifies no day-two-or-later targets; maximum elapsed leads are 17.47 hours in Bay-Delta, 12.37 in Rhine-Meuse and 13.39 in Columbia. Native Bay/ocean forecast support is 48/72 hours; later fields are extensions or holds. The checked HEFS issue has 336 upper-gauge hours but only 252 through the coupled handoff. Day 14 is an exploratory conditional outlook, not a demonstrated reliable whole-system forecast. Display certainty weights are not calibrated probabilities.",
+    "6 December numerical follow-up: in the reversing-current transport control, dye outside its original support falls from 48.31% to 25.84%, and beyond the additional 250 m buffer from 29.26% to 8.36%. All 96 prescribed-carrier groups improve. All 94 coupled accounting cases complete, but the hydraulic timing anomaly remains and changed salt feeds back on currents. The default native witness remains exact; no new regional solver default is selected.",
+    "6 December observation follow-up: the actual 10:05 UTC salinity capture contains 197 matched pairs across eight sites. Free/initialized/native-cadence MAE is 356.90/377.37/381.13 µS/cm versus 229.07 for 24-hour repeat. Earlier accepted pairs are unchanged. New support exposes harms, particularly native versus free at Port Chicago; this is early day-one evidence, not later-lead skill. The linked follow-up report provides the latest snapshot and remaining tasks.",
+    "6 December hydraulic follow-up: all 22 distinct adaptive midpoint controls meet the predeclared 2.5% maximum weighted state-error target, with a worst error of 1.60466%. The finer fixed control reaches 10.9206%; adaptive integration costs 3.22 times as much CPU. All 66 ordinary cases and the intentional zero-booking refusal are retained. This solves a fixed-geometry linear manufactured problem, not the real Gate current error; production defaults remain unchanged."
   ],
   "physics": "Sound conservation, state-transfer and rainfall-cadence fixes should remain even without immediate score gains, but they do not substitute for omitted water, storage, vertical exchange, phase behavior or representative measurements. The strongest route to improvement is to constrain those mechanisms with observations and preserve exact interfaces. River wave speed, material residence time, surface drift and ecological response require distinct validation.",
   "prediction": "Local improvements are demonstrated within their actual supports. Broad superiority to operational source models, operational fourteen-day salinity/flow skill and offshore spill-return probabilities are not. Current certainty display curves cannot quantify the chance of being right, even at six hours. A useful next result must beat matched strong controls across independently selected events and disclose availability, uncertainty width and local harms.",
@@ -145,6 +149,10 @@
     {
       "label": "Dated NOAA benchmark references with distinct evaluation purposes",
       "path": "tools/validation/benchmarks.toml"
+    },
+    {
+      "label": "6 December overnight progress, measured improvements and remaining regional gaps",
+      "path": "docs/quality/overnight-progress-20261206.md"
     }
   ],
   "history": [
@@ -171,6 +179,10 @@
     {
       "date": "2026-12-06",
       "note": "Pinned the already-published Columbia supporting document to its exact pre-repair bytes before updating current map coverage guidance; prior findings and evidence content are unchanged."
+    },
+    {
+      "date": "2026-12-06",
+      "note": "Appended the overnight numerical transport/hydraulic work and frozen observation arrivals without rewriting the original December 4 experiment results. Updated the summary to direct readers to the dated follow-up. Deployment identity remains in official release receipts."
     }
   ],
   "physics_verdict": "diagnostic",

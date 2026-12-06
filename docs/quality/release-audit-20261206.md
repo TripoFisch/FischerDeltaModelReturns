@@ -35,6 +35,19 @@ hydraulic diagnosis similarly retained all 197 raw files and six audits.
 Download-only checks use the actual notebook generator's outputs, without a
 private checkout or server path.
 
+The separate [midpoint time-accuracy package](../../tools/validation/gate_midpoint_accuracy/README.md)
+restores 303 raw/scored/compact-prior
+files from 132 public downloads. All 67 records pass the frozen audit, including
+the intentional zero-commit refusal; 13,568,282 signed-error scalar comparisons
+reproduce with a maximum cross-platform difference of 5.68e-14. The first
+Windows reproduction and its failed comparison helper remain retained: ratios
+of null-mode errors below the frozen numerical floor vary across platforms.
+The packaging comparator records those ratios separately while still checking
+underlying errors, floor membership and every decision. Scientific sources and
+thresholds are unchanged. CI now runs its 11 analytic/refusal/integrity tests
+and the portable full reconstruction. Tamper tests reject nonfinite values,
+changed decisions, ordinary error changes and ratio changes above the floor.
+
 The generator now serves retained logs, checksum files and the exact
 `SHA256SUMS` basename as plain-text downloads, preserving their original bytes.
 The 8 MB evidence cap and repository-path checks remain unchanged. Regression
@@ -79,6 +92,15 @@ partition improves the exposed case but fails a held-out changing-clock control.
 The midpoint prototype preserves its common energy and explicit boundary work,
 yet coarse clocks still produce large state/phase errors. Both outcomes remain
 visible; neither is a validated nonlinear layered Gate replacement.
+
+The follow-up time controller meets the frozen 2.5% maximum weighted state-error
+target in all 22 manufactured adaptive controls, with a worst error of 1.60466%.
+Its integration CPU cost is 3.22 times the finer fixed control's cost across the
+same cohort. The comparison uses the exact solution of the same spatial
+discretization and every original output timestamp. It supplies neither a
+pointwise velocity/level bound nor observed Gate skill; spatial dispersion,
+nonlinear geometry, stratification, wet/dry behavior and real coupling remain
+outside this result. Production solver defaults are unchanged.
 
 The 19-hour carrier shortfall is a run-clock mismatch. It does not establish an
 agency forecast horizon. Source masks and provider issue/availability provenance

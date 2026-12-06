@@ -100,6 +100,11 @@ jobs:
         working-directory: .
       - run: python tools/validation/gate_barotropic_midpoint/reproduce.py
         working-directory: .
+      # Standalone accuracy controls retain rejected trials and exact common clocks.
+      - run: python -m unittest discover -s tools/validation/gate_midpoint_accuracy -p 'test*.py' -v
+        working-directory: .
+      - run: python tools/validation/gate_midpoint_accuracy/reproduce.py
+        working-directory: .
       - run: python -m pytest -q --import-mode=importlib tools/validation/gate_transport_candidate
         working-directory: .
       - run: python tools/validation/gate_transport_candidate/reproduce.py
