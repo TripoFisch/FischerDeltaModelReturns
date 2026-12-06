@@ -1,0 +1,1147 @@
+{
+  "classification": "independent retrospective numerical sensitivity review; no observed skill",
+  "source_sha256": "dace5c64fcb36038ef05a60a1985c8b1254a69215ba2fa710f0ee0b0a59b1241",
+  "audit_sha256": "b4f7840437eb9696f067f37e36e5126aaa44e1d4b5686ffaf39fd5cde50a3147",
+  "separate_plan_sha256": {
+    "b": "db36904efa8b3c427d9da255031d78463756b67620a24868d8b20923de955120",
+    "c": "a74aa52169e6ffd98bc414ff5cc719487f3c0ae7400411eb6f07b37eaf3d73de",
+    "f": "ae2b2d2c699e4d0d3c3b9916b19a6ad75e36cd13f07be73cb39cdd4abfce221c",
+    "g": "46d41db7bc8eb2370d56c6ca2757f4732354000012982696a8f93bc3b31dc9f1"
+  },
+  "matrix_completion_and_audit": {
+    "b": {
+      "cases": 31,
+      "completed": 30,
+      "audit_status": "pass",
+      "scalar_checks": 1499296
+    },
+    "c": {
+      "cases": 6,
+      "completed": 6,
+      "audit_status": "pass",
+      "scalar_checks": 608239
+    },
+    "f": {
+      "cases": 3,
+      "completed": 3,
+      "audit_status": "pass",
+      "scalar_checks": 882418
+    },
+    "g": {
+      "cases": 2,
+      "completed": 2,
+      "audit_status": "pass",
+      "scalar_checks": 330919
+    }
+  },
+  "case_metrics": {
+    "primary_dt15": {
+      "case": "c:tide_dt15-l4-dt15",
+      "status": "completed",
+      "dx_m": 500.0,
+      "dt_s": 15,
+      "courant": 0.7,
+      "final_dye_kg": {
+        "bay": 12.087696551451643,
+        "gate": 73.15258744631714,
+        "coast": 13.820816027694008
+      },
+      "net_external_dye_kg": -0.9388999745370744,
+      "dye_terminal_budget_residual_kg": -1.3311574065255627e-13,
+      "maximum_abs_velocity_ms": 0.11937082616158444,
+      "maximum_abs_section_q_m3s": 2379.9489389807763,
+      "minimum_gate_layer_thickness_m": 9.835929336848537,
+      "maximum_gate_layer_thickness_m": 10.210158889854258,
+      "gross_gate_to_coast_dye_kg": 14.837613904410755,
+      "gross_coast_to_gate_dye_kg": 0.07789790217965073
+    },
+    "dx250_dt60": {
+      "case": "b:tide_dx-l4-dt60",
+      "status": "completed",
+      "dx_m": 250.0,
+      "dt_s": 60,
+      "courant": 0.7,
+      "final_dye_kg": {
+        "bay": 4.612180787613271,
+        "gate": 88.60937991954455,
+        "coast": 6.477051984442178
+      },
+      "net_external_dye_kg": -0.301387308399633,
+      "dye_terminal_budget_residual_kg": -3.623767952376511e-13,
+      "maximum_abs_velocity_ms": 0.11920066382220758,
+      "maximum_abs_section_q_m3s": 2376.2543490103717,
+      "minimum_gate_layer_thickness_m": 9.779441833866077,
+      "maximum_gate_layer_thickness_m": 10.293073724728977,
+      "gross_gate_to_coast_dye_kg": 6.809156425901751,
+      "gross_coast_to_gate_dye_kg": 0.03071713305993518
+    },
+    "dx250_dt30": {
+      "case": "c:tide_dx250-l4-dt30",
+      "status": "completed",
+      "dx_m": 250.0,
+      "dt_s": 30,
+      "courant": 0.7,
+      "final_dye_kg": {
+        "bay": 4.616263487766511,
+        "gate": 88.6062946150602,
+        "coast": 6.475655388441521
+      },
+      "net_external_dye_kg": -0.30178650873185475,
+      "dye_terminal_budget_residual_kg": 8.881784197001252e-14,
+      "maximum_abs_velocity_ms": 0.11917941810969566,
+      "maximum_abs_section_q_m3s": 2375.8175620427437,
+      "minimum_gate_layer_thickness_m": 9.77951750416372,
+      "maximum_gate_layer_thickness_m": 10.293207808498702,
+      "gross_gate_to_coast_dye_kg": 6.808182419516165,
+      "gross_coast_to_gate_dye_kg": 0.030740522342788464
+    },
+    "dx250_dt15": {
+      "case": "f:tide_dx250-l4-dt15",
+      "status": "completed",
+      "dx_m": 250.0,
+      "dt_s": 15,
+      "courant": 0.7,
+      "final_dye_kg": {
+        "bay": 4.617661610756641,
+        "gate": 88.60488184550152,
+        "coast": 6.475431921524036
+      },
+      "net_external_dye_kg": -0.30202462221811843,
+      "dye_terminal_budget_residual_kg": 3.1818991885756986e-13,
+      "maximum_abs_velocity_ms": 0.11919637410279309,
+      "maximum_abs_section_q_m3s": 2376.159527683592,
+      "minimum_gate_layer_thickness_m": 9.779537684724863,
+      "maximum_gate_layer_thickness_m": 10.293256490045518,
+      "gross_gate_to_coast_dye_kg": 6.808202964044675,
+      "gross_coast_to_gate_dye_kg": 0.03074642030252863
+    },
+    "dx125_dt60": {
+      "case": "c:tide_dx125-l4-dt60",
+      "status": "completed",
+      "dx_m": 125.0,
+      "dt_s": 60,
+      "courant": 0.7,
+      "final_dye_kg": {
+        "bay": 0.9285791200137088,
+        "gate": 97.14138936861724,
+        "coast": 1.8792777689638214
+      },
+      "net_external_dye_kg": -0.05075374240635793,
+      "dye_terminal_budget_residual_kg": 1.1234832508755233e-12,
+      "maximum_abs_velocity_ms": 0.11903734822053381,
+      "maximum_abs_section_q_m3s": 2372.9705494843192,
+      "minimum_gate_layer_thickness_m": 9.699127937035882,
+      "maximum_gate_layer_thickness_m": 10.392339456163858,
+      "gross_gate_to_coast_dye_kg": 1.9373652654197828,
+      "gross_coast_to_gate_dye_kg": 0.00733375404960431
+    },
+    "dx125_dt30_anomaly": {
+      "case": "c:tide_dx125-l4-dt30",
+      "status": "completed",
+      "dx_m": 125.0,
+      "dt_s": 30,
+      "courant": 0.7,
+      "final_dye_kg": {
+        "bay": 4.406744514102886,
+        "gate": 88.14865002598508,
+        "coast": 7.191438901632695
+      },
+      "net_external_dye_kg": -0.2531665582794342,
+      "dye_terminal_budget_residual_kg": 8.765210779415611e-14,
+      "maximum_abs_velocity_ms": 0.3160300117546646,
+      "maximum_abs_section_q_m3s": 6326.466406677053,
+      "minimum_gate_layer_thickness_m": 5.2572063582552175,
+      "maximum_gate_layer_thickness_m": 14.213151500469817,
+      "gross_gate_to_coast_dye_kg": 7.52826722927721,
+      "gross_coast_to_gate_dye_kg": 0.08366176936506682
+    },
+    "dx125_dt15": {
+      "case": "f:tide_dx125-l4-dt15",
+      "status": "completed",
+      "dx_m": 125.0,
+      "dt_s": 15,
+      "courant": 0.7,
+      "final_dye_kg": {
+        "bay": 0.9304459432950459,
+        "gate": 97.14008633967848,
+        "coast": 1.8785551977170452
+      },
+      "net_external_dye_kg": -0.050912519309651176,
+      "dye_terminal_budget_residual_kg": 2.1632001745430784e-13,
+      "maximum_abs_velocity_ms": 0.1191052748142362,
+      "maximum_abs_section_q_m3s": 2374.582817470104,
+      "minimum_gate_layer_thickness_m": 9.699551067619144,
+      "maximum_gate_layer_thickness_m": 10.392531282489966,
+      "gross_gate_to_coast_dye_kg": 1.9368091508196805,
+      "gross_coast_to_gate_dye_kg": 0.007341433792982379
+    },
+    "dx125_dt7.5": {
+      "case": "f:tide_dx125-l4-dt7.5",
+      "status": "completed",
+      "dx_m": 125.0,
+      "dt_s": 7.5,
+      "courant": 0.7,
+      "final_dye_kg": {
+        "bay": 0.9306774901247263,
+        "gate": 97.13966978397661,
+        "coast": 1.8787033256538257
+      },
+      "net_external_dye_kg": -0.050949400244455406,
+      "dye_terminal_budget_residual_kg": -3.766709166797e-13,
+      "maximum_abs_velocity_ms": 0.11910417315897705,
+      "maximum_abs_section_q_m3s": 2374.5613693845116,
+      "minimum_gate_layer_thickness_m": 9.699556360422271,
+      "maximum_gate_layer_thickness_m": 10.392535300683122,
+      "gross_gate_to_coast_dye_kg": 1.9369953371320243,
+      "gross_coast_to_gate_dye_kg": 0.007342611233743057
+    },
+    "dx125_cfl035_dt30": {
+      "case": "g:tide_dx125-l4-dt30",
+      "status": "completed",
+      "dx_m": 125.0,
+      "dt_s": 30,
+      "courant": 0.35,
+      "final_dye_kg": {
+        "bay": 0.931693947138597,
+        "gate": 97.13600309173917,
+        "coast": 1.8813373537947338
+      },
+      "net_external_dye_kg": -0.050965607327422675,
+      "dye_terminal_budget_residual_kg": -7.5543737931838e-14,
+      "maximum_abs_velocity_ms": 0.11907628540104075,
+      "maximum_abs_section_q_m3s": 2373.732025740032,
+      "minimum_gate_layer_thickness_m": 9.699323478341148,
+      "maximum_gate_layer_thickness_m": 10.392445740429356,
+      "gross_gate_to_coast_dye_kg": 1.9396550759857276,
+      "gross_coast_to_gate_dye_kg": 0.0073521148635659955
+    },
+    "dx125_cfl035_dt15": {
+      "case": "g:tide_dx125-l4-dt15",
+      "status": "completed",
+      "dx_m": 125.0,
+      "dt_s": 15,
+      "courant": 0.35,
+      "final_dye_kg": {
+        "bay": 0.9320497769977032,
+        "gate": 97.13577247895213,
+        "coast": 1.8811581145088259
+      },
+      "net_external_dye_kg": -0.05101962954127077,
+      "dye_terminal_budget_residual_kg": -7.287920267273762e-14,
+      "maximum_abs_velocity_ms": 0.1190998726251888,
+      "maximum_abs_section_q_m3s": 2374.4664558760687,
+      "minimum_gate_layer_thickness_m": 9.69940453733733,
+      "maximum_gate_layer_thickness_m": 10.392482944199909,
+      "gross_gate_to_coast_dye_kg": 1.939531141319917,
+      "gross_coast_to_gate_dye_kg": 0.0073533972698195315
+    }
+  },
+  "comparisons": {
+    "dx125_cfl07_dt60_30_15_7.5_all": {
+      "cases": [
+        "c:tide_dx125-l4-dt60",
+        "c:tide_dx125-l4-dt30",
+        "f:tide_dx125-l4-dt15",
+        "f:tide_dx125-l4-dt7.5"
+      ],
+      "common_samples": 1492,
+      "first_s": 0.0,
+      "last_s": 89424.0,
+      "time_sha256": "ef9268904a4bad3567bff9cbb926e70541a8d3116dda4a5efd4829d17d3a6c6e",
+      "metrics": {
+        "owner_dye_kg": {
+          "successive_differences": [
+            {
+              "from": "c:tide_dx125-l4-dt60",
+              "to": "c:tide_dx125-l4-dt30",
+              "rms": 2.862740256315773,
+              "max_abs": 8.992739342632163,
+              "final_difference": [
+                3.4781653940891775,
+                -8.992739342632163,
+                5.312161132668874
+              ]
+            },
+            {
+              "from": "c:tide_dx125-l4-dt30",
+              "to": "f:tide_dx125-l4-dt15",
+              "rms": 2.8627577275851954,
+              "max_abs": 8.991436313693399,
+              "final_difference": [
+                -3.4762985708078404,
+                8.991436313693399,
+                -5.3128837039156505
+              ]
+            },
+            {
+              "from": "f:tide_dx125-l4-dt15",
+              "to": "f:tide_dx125-l4-dt7.5",
+              "rms": 0.00012984845130487287,
+              "max_abs": 0.0006985502519398779,
+              "final_difference": [
+                0.00023154682968040685,
+                -0.00041655570186094337,
+                0.00014812793678053993
+              ]
+            }
+          ],
+          "difference_ratios": [
+            0.9999938970492495,
+            22046.9146825917
+          ]
+        },
+        "basin_level_m": {
+          "successive_differences": [
+            {
+              "from": "c:tide_dx125-l4-dt60",
+              "to": "c:tide_dx125-l4-dt30",
+              "rms": 0.01857811034193471,
+              "max_abs": 0.05765707363356398,
+              "final_difference": [
+                -0.048143510530060496,
+                0.012475261102437685
+              ]
+            },
+            {
+              "from": "c:tide_dx125-l4-dt30",
+              "to": "f:tide_dx125-l4-dt15",
+              "rms": 0.018583660687667113,
+              "max_abs": 0.05761307632911894,
+              "final_difference": [
+                0.04916176380864101,
+                -0.012706155526437612
+              ]
+            },
+            {
+              "from": "f:tide_dx125-l4-dt15",
+              "to": "f:tide_dx125-l4-dt7.5",
+              "rms": 2.5664460720674207e-05,
+              "max_abs": 8.161798970718337e-05,
+              "final_difference": [
+                4.7890638846581624e-05,
+                -1.0784519133721915e-05
+              ]
+            }
+          ],
+          "difference_ratios": [
+            0.9997013319482267,
+            724.1009616343467
+          ]
+        },
+        "coast_section_q_m3s": {
+          "successive_differences": [
+            {
+              "from": "c:tide_dx125-l4-dt60",
+              "to": "c:tide_dx125-l4-dt30",
+              "rms": 1371.1860501095805,
+              "max_abs": 5221.180998838252,
+              "final_difference": 5221.180998838252
+            },
+            {
+              "from": "c:tide_dx125-l4-dt30",
+              "to": "f:tide_dx125-l4-dt15",
+              "rms": 1370.8317162398585,
+              "max_abs": 5178.825748081077,
+              "final_difference": -5178.825748081077
+            },
+            {
+              "from": "f:tide_dx125-l4-dt15",
+              "to": "f:tide_dx125-l4-dt7.5",
+              "rms": 1.45907452928654,
+              "max_abs": 4.693724389559293,
+              "final_difference": 1.826727014924245
+            }
+          ],
+          "difference_ratios": [
+            1.0002584809393629,
+            939.5213806591288
+          ]
+        }
+      },
+      "common_counterflow": [
+        {
+          "case": "c:tide_dx125-l4-dt60",
+          "any_face_samples": 97,
+          "coast_face_samples": 72
+        },
+        {
+          "case": "c:tide_dx125-l4-dt30",
+          "any_face_samples": 313,
+          "coast_face_samples": 14
+        },
+        {
+          "case": "f:tide_dx125-l4-dt15",
+          "any_face_samples": 95,
+          "coast_face_samples": 74
+        },
+        {
+          "case": "f:tide_dx125-l4-dt7.5",
+          "any_face_samples": 95,
+          "coast_face_samples": 74
+        }
+      ]
+    },
+    "dx125_cfl035_dt30_15": {
+      "cases": [
+        "g:tide_dx125-l4-dt30",
+        "g:tide_dx125-l4-dt15"
+      ],
+      "common_samples": 2982,
+      "first_s": 0.0,
+      "last_s": 89424.0,
+      "time_sha256": "bca5087cba969c96bd7c7c2e1b61e62fce50f0e98178c4fe7d5af19f72d26667",
+      "metrics": {
+        "owner_dye_kg": {
+          "successive_differences": [
+            {
+              "from": "g:tide_dx125-l4-dt30",
+              "to": "g:tide_dx125-l4-dt15",
+              "rms": 0.00023167104688434853,
+              "max_abs": 0.001529588410463134,
+              "final_difference": [
+                0.0003558298591062048,
+                -0.00023061278703551125,
+                -0.00017923928590790617
+              ]
+            }
+          ],
+          "difference_ratios": []
+        },
+        "basin_level_m": {
+          "successive_differences": [
+            {
+              "from": "g:tide_dx125-l4-dt30",
+              "to": "g:tide_dx125-l4-dt15",
+              "rms": 0.00010180765308789981,
+              "max_abs": 0.00032207451882015903,
+              "final_difference": [
+                0.000195350536529304,
+                -4.4203489508731764e-05
+              ]
+            }
+          ],
+          "difference_ratios": []
+        },
+        "coast_section_q_m3s": {
+          "successive_differences": [
+            {
+              "from": "g:tide_dx125-l4-dt30",
+              "to": "g:tide_dx125-l4-dt15",
+              "rms": 5.4485801729399785,
+              "max_abs": 16.74977399389587,
+              "final_difference": 8.376480388605614
+            }
+          ],
+          "difference_ratios": []
+        }
+      },
+      "common_counterflow": [
+        {
+          "case": "g:tide_dx125-l4-dt30",
+          "any_face_samples": 194,
+          "coast_face_samples": 145
+        },
+        {
+          "case": "g:tide_dx125-l4-dt15",
+          "any_face_samples": 193,
+          "coast_face_samples": 147
+        }
+      ]
+    },
+    "dx125_dt30_cfl07_to035": {
+      "cases": [
+        "c:tide_dx125-l4-dt30",
+        "g:tide_dx125-l4-dt30"
+      ],
+      "common_samples": 2982,
+      "first_s": 0.0,
+      "last_s": 89424.0,
+      "time_sha256": "bca5087cba969c96bd7c7c2e1b61e62fce50f0e98178c4fe7d5af19f72d26667",
+      "metrics": {
+        "owner_dye_kg": {
+          "successive_differences": [
+            {
+              "from": "c:tide_dx125-l4-dt30",
+              "to": "g:tide_dx125-l4-dt30",
+              "rms": 2.8592903142497064,
+              "max_abs": 8.987353065754093,
+              "final_difference": [
+                -3.4750505669642893,
+                8.987353065754093,
+                -5.310101547837961
+              ]
+            }
+          ],
+          "difference_ratios": []
+        },
+        "basin_level_m": {
+          "successive_differences": [
+            {
+              "from": "c:tide_dx125-l4-dt30",
+              "to": "g:tide_dx125-l4-dt30",
+              "rms": 0.01860874374530877,
+              "max_abs": 0.059143947405971176,
+              "final_difference": [
+                0.048958073397734836,
+                -0.012661875070250517
+              ]
+            }
+          ],
+          "difference_ratios": []
+        },
+        "coast_section_q_m3s": {
+          "successive_differences": [
+            {
+              "from": "c:tide_dx125-l4-dt30",
+              "to": "g:tide_dx125-l4-dt30",
+              "rms": 1404.4430159779372,
+              "max_abs": 5186.848372433853,
+              "final_difference": -5186.848372433853
+            }
+          ],
+          "difference_ratios": []
+        }
+      },
+      "common_counterflow": [
+        {
+          "case": "c:tide_dx125-l4-dt30",
+          "any_face_samples": 635,
+          "coast_face_samples": 30
+        },
+        {
+          "case": "g:tide_dx125-l4-dt30",
+          "any_face_samples": 194,
+          "coast_face_samples": 145
+        }
+      ]
+    },
+    "dx125_dt15_cfl07_to035": {
+      "cases": [
+        "f:tide_dx125-l4-dt15",
+        "g:tide_dx125-l4-dt15"
+      ],
+      "common_samples": 5963,
+      "first_s": 0.0,
+      "last_s": 89424.0,
+      "time_sha256": "6bf71c395ca8372b22cb960100e3bf68c29345b770c47d8ada40368c2d935341",
+      "metrics": {
+        "owner_dye_kg": {
+          "successive_differences": [
+            {
+              "from": "f:tide_dx125-l4-dt15",
+              "to": "g:tide_dx125-l4-dt15",
+              "rms": 0.0013935607838451278,
+              "max_abs": 0.004313860726341545,
+              "final_difference": [
+                0.0016038337026572647,
+                -0.004313860726341545,
+                0.0026029167917807072
+              ]
+            }
+          ],
+          "difference_ratios": []
+        },
+        "basin_level_m": {
+          "successive_differences": [
+            {
+              "from": "f:tide_dx125-l4-dt15",
+              "to": "g:tide_dx125-l4-dt15",
+              "rms": 2.1294122817750337e-06,
+              "max_abs": 1.1558420801804914e-05,
+              "final_difference": [
+                -8.339874376872558e-06,
+                7.696667836398774e-08
+              ]
+            }
+          ],
+          "difference_ratios": []
+        },
+        "coast_section_q_m3s": {
+          "successive_differences": [
+            {
+              "from": "f:tide_dx125-l4-dt15",
+              "to": "g:tide_dx125-l4-dt15",
+              "rms": 1.5488765541995442,
+              "max_abs": 5.349543455226694,
+              "final_difference": 0.35385603583017655
+            }
+          ],
+          "difference_ratios": []
+        }
+      },
+      "common_counterflow": [
+        {
+          "case": "f:tide_dx125-l4-dt15",
+          "any_face_samples": 386,
+          "coast_face_samples": 288
+        },
+        {
+          "case": "g:tide_dx125-l4-dt15",
+          "any_face_samples": 390,
+          "coast_face_samples": 295
+        }
+      ]
+    },
+    "dx125_dt15_to7.5_cfl07": {
+      "cases": [
+        "f:tide_dx125-l4-dt15",
+        "f:tide_dx125-l4-dt7.5"
+      ],
+      "common_samples": 5963,
+      "first_s": 0.0,
+      "last_s": 89424.0,
+      "time_sha256": "6bf71c395ca8372b22cb960100e3bf68c29345b770c47d8ada40368c2d935341",
+      "metrics": {
+        "owner_dye_kg": {
+          "successive_differences": [
+            {
+              "from": "f:tide_dx125-l4-dt15",
+              "to": "f:tide_dx125-l4-dt7.5",
+              "rms": 0.00012971346991704063,
+              "max_abs": 0.000702357035180512,
+              "final_difference": [
+                0.00023154682968040685,
+                -0.00041655570186094337,
+                0.00014812793678053993
+              ]
+            }
+          ],
+          "difference_ratios": []
+        },
+        "basin_level_m": {
+          "successive_differences": [
+            {
+              "from": "f:tide_dx125-l4-dt15",
+              "to": "f:tide_dx125-l4-dt7.5",
+              "rms": 2.5662016154412114e-05,
+              "max_abs": 8.161798970718337e-05,
+              "final_difference": [
+                4.7890638846581624e-05,
+                -1.0784519133721915e-05
+              ]
+            }
+          ],
+          "difference_ratios": []
+        },
+        "coast_section_q_m3s": {
+          "successive_differences": [
+            {
+              "from": "f:tide_dx125-l4-dt15",
+              "to": "f:tide_dx125-l4-dt7.5",
+              "rms": 1.4568015135092285,
+              "max_abs": 4.851754360000996,
+              "final_difference": 1.826727014924245
+            }
+          ],
+          "difference_ratios": []
+        }
+      },
+      "common_counterflow": [
+        {
+          "case": "f:tide_dx125-l4-dt15",
+          "any_face_samples": 386,
+          "coast_face_samples": 288
+        },
+        {
+          "case": "f:tide_dx125-l4-dt7.5",
+          "any_face_samples": 387,
+          "coast_face_samples": 292
+        }
+      ]
+    },
+    "dx250_cfl07_dt60_30_15": {
+      "cases": [
+        "b:tide_dx-l4-dt60",
+        "c:tide_dx250-l4-dt30",
+        "f:tide_dx250-l4-dt15"
+      ],
+      "common_samples": 1492,
+      "first_s": 0.0,
+      "last_s": 89424.0,
+      "time_sha256": "ef9268904a4bad3567bff9cbb926e70541a8d3116dda4a5efd4829d17d3a6c6e",
+      "metrics": {
+        "owner_dye_kg": {
+          "successive_differences": [
+            {
+              "from": "b:tide_dx-l4-dt60",
+              "to": "c:tide_dx250-l4-dt30",
+              "rms": 0.0024276707386577806,
+              "max_abs": 0.01191945472997702,
+              "final_difference": [
+                0.004082700153239749,
+                -0.0030853044843581756,
+                -0.001396596000656558
+              ]
+            },
+            {
+              "from": "c:tide_dx250-l4-dt30",
+              "to": "f:tide_dx250-l4-dt15",
+              "rms": 0.0006625615033104488,
+              "max_abs": 0.0037570083076303717,
+              "final_difference": [
+                0.0013981229901300907,
+                -0.0014127695586694244,
+                -0.00022346691748520442
+              ]
+            }
+          ],
+          "difference_ratios": [
+            3.6640685076450557
+          ]
+        },
+        "basin_level_m": {
+          "successive_differences": [
+            {
+              "from": "b:tide_dx-l4-dt60",
+              "to": "c:tide_dx250-l4-dt30",
+              "rms": 0.0004038963735286316,
+              "max_abs": 0.0012519998503890406,
+              "final_difference": [
+                0.0007530683957170936,
+                -0.00019318889045649712
+              ]
+            },
+            {
+              "from": "c:tide_dx250-l4-dt30",
+              "to": "f:tide_dx250-l4-dt15",
+              "rms": 0.0001025293111575105,
+              "max_abs": 0.0003178898627638205,
+              "final_difference": [
+                0.00018751049226750638,
+                -4.43975049790879e-05
+              ]
+            }
+          ],
+          "difference_ratios": [
+            3.939325925131267
+          ]
+        },
+        "coast_section_q_m3s": {
+          "successive_differences": [
+            {
+              "from": "b:tide_dx-l4-dt60",
+              "to": "c:tide_dx250-l4-dt30",
+              "rms": 21.110619405040296,
+              "max_abs": 62.337011605923976,
+              "final_difference": 51.43829111502873
+            },
+            {
+              "from": "c:tide_dx250-l4-dt30",
+              "to": "f:tide_dx250-l4-dt15",
+              "rms": 5.593316467432644,
+              "max_abs": 16.778419212480458,
+              "final_difference": 14.85172360559045
+            }
+          ],
+          "difference_ratios": [
+            3.774257996656885
+          ]
+        }
+      },
+      "common_counterflow": [
+        {
+          "case": "b:tide_dx-l4-dt60",
+          "any_face_samples": 95,
+          "coast_face_samples": 71
+        },
+        {
+          "case": "c:tide_dx250-l4-dt30",
+          "any_face_samples": 98,
+          "coast_face_samples": 75
+        },
+        {
+          "case": "f:tide_dx250-l4-dt15",
+          "any_face_samples": 96,
+          "coast_face_samples": 74
+        }
+      ]
+    },
+    "grid500_250_125_dt15_cfl07": {
+      "cases": [
+        "c:tide_dt15-l4-dt15",
+        "f:tide_dx250-l4-dt15",
+        "f:tide_dx125-l4-dt15"
+      ],
+      "common_samples": 5963,
+      "first_s": 0.0,
+      "last_s": 89424.0,
+      "time_sha256": "6bf71c395ca8372b22cb960100e3bf68c29345b770c47d8ada40368c2d935341",
+      "metrics": {
+        "owner_dye_kg": {
+          "successive_differences": [
+            {
+              "from": "c:tide_dt15-l4-dt15",
+              "to": "f:tide_dx250-l4-dt15",
+              "rms": 6.0154414576421935,
+              "max_abs": 15.452294399184382,
+              "final_difference": [
+                -7.470034940695002,
+                15.452294399184382,
+                -7.345384106169972
+              ]
+            },
+            {
+              "from": "f:tide_dx250-l4-dt15",
+              "to": "f:tide_dx125-l4-dt15",
+              "rms": 2.8838045288338168,
+              "max_abs": 8.535204494176952,
+              "final_difference": [
+                -3.687215667461595,
+                8.535204494176952,
+                -4.596876723806991
+              ]
+            }
+          ],
+          "difference_ratios": [
+            2.085939389267407
+          ]
+        },
+        "basin_level_m": {
+          "successive_differences": [
+            {
+              "from": "c:tide_dt15-l4-dt15",
+              "to": "f:tide_dx250-l4-dt15",
+              "rms": 0.00010213677810701931,
+              "max_abs": 0.00032352456404538543,
+              "final_difference": [
+                -0.00016807219697057008,
+                3.300732170430365e-05
+              ]
+            },
+            {
+              "from": "f:tide_dx250-l4-dt15",
+              "to": "f:tide_dx125-l4-dt15",
+              "rms": 3.624942306999604e-05,
+              "max_abs": 0.00015417264917516604,
+              "final_difference": [
+                3.39291203985681e-05,
+                2.9500849770158766e-05
+              ]
+            }
+          ],
+          "difference_ratios": [
+            2.8176111357633937
+          ]
+        },
+        "coast_section_q_m3s": {
+          "successive_differences": [
+            {
+              "from": "c:tide_dt15-l4-dt15",
+              "to": "f:tide_dx250-l4-dt15",
+              "rms": 22.374623998758768,
+              "max_abs": 49.785050721211746,
+              "final_difference": -9.396189216887478
+            },
+            {
+              "from": "f:tide_dx250-l4-dt15",
+              "to": "f:tide_dx125-l4-dt15",
+              "rms": 12.632805766912213,
+              "max_abs": 30.774553356204706,
+              "final_difference": 0.2836472557983143
+            }
+          ],
+          "difference_ratios": [
+            1.7711523798903233
+          ]
+        }
+      },
+      "common_counterflow": [
+        {
+          "case": "c:tide_dt15-l4-dt15",
+          "any_face_samples": 387,
+          "coast_face_samples": 293
+        },
+        {
+          "case": "f:tide_dx250-l4-dt15",
+          "any_face_samples": 385,
+          "coast_face_samples": 288
+        },
+        {
+          "case": "f:tide_dx125-l4-dt15",
+          "any_face_samples": 386,
+          "coast_face_samples": 288
+        }
+      ]
+    }
+  },
+  "maximum_additional_control_inventory_residuals": {
+    "native_total_volume_m3": {
+      "case": "f:tide_dx125-l4-dt15",
+      "comparisons": 5963,
+      "max_abs_residual": 5.960464477539063e-08,
+      "allowed_at_max": 0.008078017314877567,
+      "max_excess": 0.0,
+      "index_at_max": [
+        739
+      ]
+    },
+    "gate_volume_m3": {
+      "case": "f:tide_dx125-l4-dt15",
+      "comparisons": 5962,
+      "max_abs_residual": 4.4205080484971404e-08,
+      "allowed_at_max": 0.00792820888021894,
+      "max_excess": 0.0,
+      "index_at_max": [
+        5423
+      ]
+    },
+    "basin_layer_volume_m3": {
+      "case": "f:tide_dx125-l4-dt15",
+      "comparisons": 47696,
+      "max_abs_residual": 5.960464477539063e-08,
+      "allowed_at_max": 0.07707793090299475,
+      "max_excess": 0.0,
+      "index_at_max": [
+        1905,
+        1,
+        0
+      ]
+    },
+    "global_volume_m3": {
+      "case": "g:tide_dx125-l4-dt15",
+      "comparisons": 5962,
+      "max_abs_residual": 1.6082776710391045e-06,
+      "allowed_at_max": 0.4043386843150703,
+      "max_excess": 0.0,
+      "index_at_max": [
+        5412
+      ]
+    },
+    "native_total_salt_psum3": {
+      "case": "g:tide_dx125-l4-dt30",
+      "comparisons": 2982,
+      "max_abs_residual": 3.337860107421875e-06,
+      "allowed_at_max": 0.24028400878955614,
+      "max_excess": 0.0,
+      "index_at_max": [
+        35
+      ]
+    },
+    "gate_salt_psum3": {
+      "case": "g:tide_dx125-l4-dt15",
+      "comparisons": 5962,
+      "max_abs_residual": 1.219799742102623e-06,
+      "allowed_at_max": 0.23986902456248552,
+      "max_excess": 0.0,
+      "index_at_max": [
+        5932
+      ]
+    },
+    "basin_layer_salt_psum3": {
+      "case": "f:tide_dx125-l4-dt7.5",
+      "comparisons": 95392,
+      "max_abs_residual": 1.9073486328125e-06,
+      "allowed_at_max": 2.4363342221450957,
+      "max_excess": 0.0,
+      "index_at_max": [
+        312,
+        1,
+        0
+      ]
+    },
+    "global_salt_psum3": {
+      "case": "f:tide_dx125-l4-dt7.5",
+      "comparisons": 11924,
+      "max_abs_residual": 5.1301438361406326e-05,
+      "allowed_at_max": 12.243464982245904,
+      "max_excess": 0.0,
+      "index_at_max": [
+        5988
+      ]
+    },
+    "native_total_dye_kg": {
+      "case": "f:tide_dx125-l4-dt15",
+      "comparisons": 5963,
+      "max_abs_residual": 0.0,
+      "allowed_at_max": 1.0999999999999999e-07,
+      "max_excess": 0.0,
+      "index_at_max": [
+        0
+      ]
+    },
+    "gate_dye_kg": {
+      "case": "g:tide_dx125-l4-dt30",
+      "comparisons": 2981,
+      "max_abs_residual": 6.194684427525297e-14,
+      "allowed_at_max": 1.099995522785352e-07,
+      "max_excess": 0.0,
+      "index_at_max": [
+        629
+      ]
+    },
+    "basin_layer_dye_kg": {
+      "case": "f:tide_dx250-l4-dt15",
+      "comparisons": 47696,
+      "max_abs_residual": 4.435538850273979e-16,
+      "allowed_at_max": 1.0064888281382531e-07,
+      "max_excess": 0.0,
+      "index_at_max": [
+        5626,
+        1,
+        0
+      ]
+    },
+    "global_dye_kg": {
+      "case": "g:tide_dx125-l4-dt30",
+      "comparisons": 2981,
+      "max_abs_residual": 6.572721371436533e-14,
+      "allowed_at_max": 1.0999999999931004e-07,
+      "max_excess": 0.0,
+      "index_at_max": [
+        629
+      ]
+    }
+  },
+  "retained_anomalous_case": "c:tide_dx125-l4-dt30",
+  "original_failed_case": [
+    {
+      "state_before_sha256": "2f2696408cfa8c3323b3c237b0766633f26e4e341a722e3b09542f70617a8fd6",
+      "state_after_sha256": "2f2696408cfa8c3323b3c237b0766633f26e4e341a722e3b09542f70617a8fd6",
+      "error": "ValueError: finite columns require wet layers and nonnegative inventories",
+      "start_s": 4380.0,
+      "dt_s": 60
+    }
+  ],
+  "limitations": [
+    "Every declared c/f/g control is retained; the anomalous c dx125/dt30/CFL0.7 case remains part of every applicable full comparison.",
+    "Smaller exchange steps and/or smaller native Courant number remove the large response in these tests, but the nonmonotone timestep response is not fully diagnosed or an unconditional stability guarantee.",
+    "The stable finer-time grid comparison still has large tracer differences, so temporal controls do not establish spatial convergence.",
+    "No observed Gate exchange, lateral circulation, real Bay/coast momentum/heat response or spill probability has been validated."
+  ],
+  "input_sha256": {
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\results.json": "5c0892eb7738615d4b2393032f52eb838baca17adeffea27294f2a8c7a6da3d0",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\density_exchange-l2-dt60\\declaration.json": "7ec284741149ded15b81b41d6b8cd38a944260fae9ae3365bfef9bdda7109187",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\density_exchange-l2-dt60\\results.json": "0e4b58694f49beb8ec637250df5af211f563ee6bb94b24623bc026d066aca093",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\density_exchange-l2-dt60\\witness.npz": "772c7d9e8474c2117060d6a3de898e67f88d65786b6cef6d528293330c7262d3",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\density_exchange-l4-dt60\\declaration.json": "0783a04f2a724af22ba33d7b9706436e04334020f199a46fabf3b516347c87f8",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\density_exchange-l4-dt60\\results.json": "6e4c694949d60d8f263d88dff9fe0b9d4b96d00c9631edf8d977792fcce5d6f2",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\density_exchange-l4-dt60\\witness.npz": "6ce7c3f57cc216f75599e353aa52cabeb8c2aecbbe471ce15d603316985669bd",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\density_exchange-l8-dt60\\declaration.json": "2acbfbf6a1ca94c6c0ea87155568d9dfe466abc5cff77e81e4b0e286de510e09",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\density_exchange-l8-dt60\\results.json": "4cb4e48e58bc3cbb2fcf89b52a358867a5511532f9f001d24b62cdcc6ed2e544",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\density_exchange-l8-dt60\\witness.npz": "44ad2c62d7dbe6313653bb0dc260559be9b1fba35050d787a0d589144c11175a",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_homogeneous-l1-dt60\\declaration.json": "2bef38c6e9b40c33bd2513e976bb9ca8b2d3215cde465eb36181bcefe8bb1ef4",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_homogeneous-l1-dt60\\results.json": "363c671f66a58bb5f14139115a41ac92a144d5c2a824b1edda1a3b5289b7168d",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_homogeneous-l1-dt60\\witness.npz": "fe1358551858912877e1358eb3aa529596af61f72c5c3b1580f5e7e5b6b7d4fa",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_homogeneous-l2-dt60\\declaration.json": "e0ade47502d5de99135d138fe852dd5bebb451a378e5879c172265e0b056e99d",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_homogeneous-l2-dt60\\results.json": "46b4aa1c8b448435789172f6a79c6abb6724948c731c0aceee12ae6106aa11a7",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_homogeneous-l2-dt60\\witness.npz": "7145d5d3ff19a2bad2ad8d3d0be23c38acd0159720d95be75e965c2fb979963d",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_homogeneous-l4-dt60\\declaration.json": "71583ba784a0ce9f618f955445839aa1bb577c9b972cc405dbc1f57b68380139",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_homogeneous-l4-dt60\\results.json": "e43391e39be6a98fda75f23d6dddd14c0a89504e54f7aed1dc9c6c295cfa65ea",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_homogeneous-l4-dt60\\witness.npz": "6f66d0b6a524e09dbf2490345d8a5cbabe65845af6c13f18f890dbc24c4f7e74",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_homogeneous-l8-dt60\\declaration.json": "a458576a87914859793a185183ddbd2537f6be30ab9e8c42b9d88aba3147a439",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_homogeneous-l8-dt60\\results.json": "f90664be30241ac570461c2a9dca3df591765f747c971eca09f802384d3f5ce8",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_homogeneous-l8-dt60\\witness.npz": "8f4510a346822f8c649bbe611c68b552aa029479ef0943bc9fb925f289551758",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_stratified-l2-dt60\\declaration.json": "c8f75c4a1c82f921d0dae0ca40a27ab7b977dfc576ac6ce01665f634efcd6143",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_stratified-l2-dt60\\results.json": "3e450dcdeab1e5fac896138b6d182948c3a68280f1ae25cecd7265c058cc3fee",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_stratified-l2-dt60\\witness.npz": "41b7f858e90f4d404ea7308e5881edc78bc216ae11c2d211d04bfec7afcb08d9",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_stratified-l4-dt60\\declaration.json": "b74bc7cb11d5c988137dcd04b64da2b1ebe648cf88d95df295fe8cc010505e4b",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_stratified-l4-dt60\\results.json": "d646e3f19cf3b048ecb8f3f770d8c713156ff9c492d8366b9f8dc8c9e1e53b93",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_stratified-l4-dt60\\witness.npz": "ed765f3198b26f03c8574b2c2e9e034ece6309599c5c7619f60f85402580565c",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_stratified-l8-dt60\\declaration.json": "5005c08e79d9226e9e45ea5043e3b4ef4072e1a667beb3bd52e3b14049eff03e",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_stratified-l8-dt60\\results.json": "e3f79ba01a1d35b44432927ae1fc567e2cf3188485cdb868822ccff260818293",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\still_stratified-l8-dt60\\witness.npz": "bb029041f38eb1f3ca98aee3855048eb96d92107b5ba9130cdc2098ad0c82586",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_bottom-l1-dt60\\declaration.json": "81132f7b8a5572d3f837af47ce1a7a8641ed18c8ca0efdef831e6f29a80713cc",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_bottom-l1-dt60\\results.json": "dbd5cd2dc5ebe89073b0c2f0476a8805fce89691f0e85b3e33d09d529786719d",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_bottom-l1-dt60\\witness.npz": "24174e24d7173068e0acdcb2c7c9d802038ce308cbd5eb6850ebe445854b655b",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_bottom-l2-dt60\\declaration.json": "d7fdca2782e93c8f025ec997d0a28e83b40e744d965b6cf78b5f72cf0e978b92",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_bottom-l2-dt60\\results.json": "4fa0209a373b1407b3c4fa5f545bf054be984aba96167684e282c4dbb4b5c048",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_bottom-l2-dt60\\witness.npz": "d0d373e29d1a9193f9f19fac2730758c19a76541934ec2dad4e091f57950496b",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_bottom-l4-dt60\\declaration.json": "894b11275947300369258f885eef22c7e2f4b6f68409c0d92fb7583b768e18e4",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_bottom-l4-dt60\\results.json": "6f26d1c370ed692c916d0836c6db65660facb8a46c5a97b0603201f243daae82",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_bottom-l4-dt60\\witness.npz": "2f0da2b3c4b502aab4d16f21b733699af6c28b378d40a1fa6f9d66cfdf8d5ba4",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_bottom-l8-dt60\\declaration.json": "ec2de011c6386b61c4f0da874c371e7145be225730103c43d9daa81b4305d47a",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_bottom-l8-dt60\\results.json": "98322e746e02a2a90b3dc265f2a2c6c5842e42115fa40a14e9ed1959b45d364e",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_bottom-l8-dt60\\witness.npz": "da528fba763d7e005f572c260d58af8842a5a23a5ef1ff9c2477b8b9ed629797",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_constant-l4-dt60\\declaration.json": "af45c342f14f4d6f56bc9287eac6c34c848a5a39cdb87ba50306b09554676309",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_constant-l4-dt60\\results.json": "c6b1c0c7cf9a47690d581ce36b29606b7aef2170869a1e659667b9b359efb0c0",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_constant-l4-dt60\\witness.npz": "38cb2085ecafbf193381e825e6a5791e7d3d3c437234b880bdeeb31b6bee8266",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_dx-l4-dt60\\declaration.json": "67ee3c7541f5f59304960d7e7af9ab7bf2ac8e8681e097227a70785a3f088555",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_dx-l4-dt60\\results.json": "05999fea4d8b80ece0e7c50447dfac6d3c8c5480a6924ba763b45f279f40c24d",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_dx-l4-dt60\\witness.npz": "ff438b4f479ed7acea750209dab230361bae6e063a3820b844365e3646ef6110",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_mixing-l4-dt30\\declaration.json": "6c221aded3dacee37884000bb08753777cfe0e307054e3d9eb8ef01947c0e9b4",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_mixing-l4-dt30\\results.json": "4d69e03e8a6055b51c4d9235a69e93d074339d1442da3acb0bd9ac2cf1184cb8",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_mixing-l4-dt30\\witness.npz": "5bcb2ea3c831ee2bd91a8df558dea2b140d200637bf129fb9525902815bc0da7",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_mixing-l4-dt60\\declaration.json": "909b71928244c67567226615fa3c80710b70c086e995131f81d18f2a3f4f2f6a",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_mixing-l4-dt60\\results.json": "6010a1e8d4f94c7f13c24b33a3480169d6b442667e8e4ae9c2691f8d6fe8b419",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_mixing-l4-dt60\\witness.npz": "42ac813c365ad2fef75950b471181d04ffb08fb58e3df3efae767bcf43f365a3",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_tolerance-l4-dt60\\declaration.json": "7c9c2486d97056d8754a692cadcf4019d9fe79f399ca440503461622c59e153b",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_tolerance-l4-dt60\\results.json": "9c7fdb6c8506c8cb56021a53ff97f0670b92ef48a1da9fbf80901a71146b5fd9",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_tolerance-l4-dt60\\witness.npz": "a1fffaaff889cba30eba2a28aa2e63aaf91cc79aa438dfbf6f1ae77f96c3a61e",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l1-dt120\\declaration.json": "0dad3ed54c31c8a056c5c293920212a488ac560a6204ef7da742e117d16b111f",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l1-dt120\\results.json": "f1503819c91c1a08e842745c6324fa440009611b64b211f8278ce43196ab61a1",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l1-dt120\\witness.npz": "bfd7046d086da9dc771e712c3185ba456339334b166e59060a6df7752768ffc0",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l1-dt30\\declaration.json": "3d04a75f0dc881c036a3c25e90d84d2b63143c74db246226164f3fecf846b11f",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l1-dt30\\results.json": "2b412d357907565ec940c8c3dd298a6165678d2da8eceb08b2db01e2c4c28a8d",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l1-dt30\\witness.npz": "9470655c17e29dec84f60abd51e6b243b4e78149bfc8b6f39e221f48284ef490",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l1-dt60\\declaration.json": "a031e340cdf3c27c80056bd5a62d75ade873814f8b3a83b44d2bd3b0587cf2e3",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l1-dt60\\results.json": "7665472f4315e63c1fdf811cec1b75bb05ce228f60b9a11f4d653b7e49872b8b",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l1-dt60\\witness.npz": "24174e24d7173068e0acdcb2c7c9d802038ce308cbd5eb6850ebe445854b655b",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l2-dt120\\declaration.json": "0942158d621f0bbba48b3db1e16cff048456c9f7d2c540f28584d0e61d37ce17",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l2-dt120\\results.json": "de1e364bc1d18fbb0db3e53a11394b14a98e8ec2faae9375eb4945645cc7fef5",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l2-dt120\\witness.npz": "cacbed854d7b41cf89b30d670b9c535a5c3ce67208cb5e9a80a72c192cd84d7b",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l2-dt30\\declaration.json": "e14d847e876d65a557b09c60fb9e5419f5f896eeaa63e54a990571d536f35e3c",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l2-dt30\\results.json": "49eaaac3b444e8da5f8e494efdcdb56ca571751cf551ca360fc47edcf7b511d9",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l2-dt30\\witness.npz": "856e1fbaa9d7596661166dd873738767c955efc49abae1d85431213de7e1b7f2",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l2-dt60\\declaration.json": "cd4b2e411e7e62fb8fb328bb1b3c24dd8a68fcbf9506589e4afe776e7f1afa10",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l2-dt60\\results.json": "27c67b71451bcdcff20e042ddaff38d225010da3a95a31fc66ff3a73e9ac62ba",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l2-dt60\\witness.npz": "3b56d9db0181facc26dd2c75860c82c4d34dc1f26ae1d430e220b1cb01e984cd",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l4-dt120\\declaration.json": "589885efedf25254395c147ffc5281522116dea41c8642476e768ef4b59c3547",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l4-dt120\\results.json": "892a328f11b0ff5a138c8658b799bd0245d71d1f8578b67cebe522b789d5365b",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l4-dt120\\witness.npz": "d2e958d84fbdd723cea5b9075711e58fe5d9b21ba976350afa973678bd448e13",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l4-dt30\\declaration.json": "5d9910bf978467870f6ccd79dbe8d9c8f3681b3de29eb2272eae673e8a72e8fc",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l4-dt30\\results.json": "9f84d88281f912539f1109ebcd31242a2187ee8bf87e4797a4905b4688ce9d36",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l4-dt30\\witness.npz": "cf54193d3afcfd4cd23bf456bf28ea310ff976e4b6ec9fbedcdfbdd430a6b33a",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l4-dt60\\checkpoint-continuous.npz": "8019960ad099a8328a8e4ee6e273e9c7d5e056e59a6bde4eac1e33ed09a64348",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l4-dt60\\checkpoint-resumed.npz": "8019960ad099a8328a8e4ee6e273e9c7d5e056e59a6bde4eac1e33ed09a64348",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l4-dt60\\checkpoints.json": "1683f718a8ec1afba465157a18ae71753a9c244633b3c780723e1a02c0c8949b",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l4-dt60\\declaration.json": "ae64e95c7f3b308f877a661dab2e2bbb8c52fb9552c48fd2abda0a1c023e2341",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l4-dt60\\results.json": "e2d68f5358130a1b66c22a63982b39e40d9e894fce78ad0805230c3c20e3c212",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l4-dt60\\witness.npz": "c9e48a52aeea141027eeccc65240e6650859ead04c1b832a700cba443b463ce5",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l8-dt120\\declaration.json": "f6d8eeec538fd9979403f754c62aa5c952feb3fe830c2705edc3537f93152e70",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l8-dt120\\results.json": "26715646420eee6c5661be0cedb91ec5298ae912aeb67e9fe8a4766e325160cf",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l8-dt120\\witness.npz": "529a593423e05ffdd617adf1ab069e88a6465f621fcfea8a56005373c01da479",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l8-dt30\\declaration.json": "41e03e6d227dfb5d245f242023ede6277e2dc8543c6ca700ed7ce40dab5cd564",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l8-dt30\\results.json": "098fb559a47b70d6f6cc04f899ef95e1c9fbd88ff8373be7aca6bce12bd045ff",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l8-dt30\\witness.npz": "8e905f42e478ae3cb2e5e8ae50b59195151b103eedb6178f04c6309d80e47ad3",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l8-dt60\\declaration.json": "7f7d2bb4eebaa5aba1f7886db3b04dc0bef5aaa1e0a41cb817837d182d918802",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l8-dt60\\results.json": "e909774bfc9d58167e6b2551a07c1daba939134a9675f0186eddda69aa63d1f8",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-b\\returned\\results\\tide_top-l8-dt60\\witness.npz": "0861cbbc76de42bf3394117812c1a2b742b63dd6ab41cb151319d104fc4dce50",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-c\\returned\\results\\results.json": "75cdd7fcdb482844bb73c60322971c2997054c761f5ea7000b63e4a86d385ff1",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-c\\returned\\results\\density_exchange-l2-dt15\\declaration.json": "d909262fb325358c9427476e6a6f7c65dd09a4076f6bab04057d53220803f4f9",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-c\\returned\\results\\density_exchange-l2-dt15\\results.json": "16186cb3216fdbb5da5562941745c98314e604048f79bb4c75db5a6902c4872b",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-c\\returned\\results\\density_exchange-l2-dt15\\witness.npz": "7e08ea310db52fde0471b8d972e57ae8b0db81caf0a12f3d1a7b27fc5505a611",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-c\\returned\\results\\density_exchange-l2-dt30\\declaration.json": "02d70418532a1fb2b8e4682c76b424b5c20cc17e136d98aec0683273d3e7559e",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-c\\returned\\results\\density_exchange-l2-dt30\\results.json": "fbdcee50cf144838700e5bb7ac080b10ec926d718cfd6121b7fb41c25b8b8d4a",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-c\\returned\\results\\density_exchange-l2-dt30\\witness.npz": "e6ed6891e4d501e0922ed01d7482f70b3870606693d58f0cc526cd9e842e74bb",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-c\\returned\\results\\tide_dt15-l4-dt15\\declaration.json": "e54440ec8a78489b3d0ed3c7c583c45aad96532a72c2a76896f2dbf7bc7920fd",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-c\\returned\\results\\tide_dt15-l4-dt15\\results.json": "f1191fbe99d795e2d0a2632dd3f4926e00bb72ca1126f7e187d9f0b92708a0a6",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-c\\returned\\results\\tide_dt15-l4-dt15\\witness.npz": "f734c5cff43070891eeeeaaafc4a10080547c8db7b3c2df877e64ab16a2108ac",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-c\\returned\\results\\tide_dx125-l4-dt30\\declaration.json": "c69b75033a681175429ce349691af747c3508304d95bd301a3e16fed1d06a50e",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-c\\returned\\results\\tide_dx125-l4-dt30\\results.json": "f20e8ce65ce13b8b4e9fbff1a74311d8946bb7303af7692ab2ab080b49e192c5",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-c\\returned\\results\\tide_dx125-l4-dt30\\witness.npz": "c73c7c2ed1d8835dc4c9ee6b7ef02c6d0ea928e09bfbe290cc3ab586323f9c43",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-c\\returned\\results\\tide_dx125-l4-dt60\\declaration.json": "cbb2f0ca8343323db0181170ef889474d0878f6198234688ef0fb5c8582f593d",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-c\\returned\\results\\tide_dx125-l4-dt60\\results.json": "92fe32769784c112d74b1832cbaf45491918a2a613db55d8242fd079c1cf9358",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-c\\returned\\results\\tide_dx125-l4-dt60\\witness.npz": "80adb5f0efd133f4e4c1ed138b4bf1ad398a3d3bdde6c614f964738ddebd7884",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-c\\returned\\results\\tide_dx250-l4-dt30\\declaration.json": "fea239dbf48ad4da8e1abcd652a9dc063c1e3a003091f8d4bc30b325dff12a05",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-c\\returned\\results\\tide_dx250-l4-dt30\\results.json": "b9960f1949725a70761058d3504fbf6ca98d4eeb5a97650d6a664fb072eb26e8",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-c\\returned\\results\\tide_dx250-l4-dt30\\witness.npz": "de1398115509df6fc3d4cc37d3379474209bfc69a0aba5335a5f7396fbfdf7c2",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-f\\returned\\results\\results.json": "309b3e757bf46a8e42f51254ab5e6dd80702ed106749f0a5617177eaa6bd22f5",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-f\\returned\\results\\tide_dx125-l4-dt15\\declaration.json": "84a03a147017219b4da611f7a5a0b976d2563a949353b886e3d5a4d76c5b7dbf",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-f\\returned\\results\\tide_dx125-l4-dt15\\results.json": "9624f0395ccea538a26dffadf973a0a91b25f038d927f4fd88b44346d63c95f7",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-f\\returned\\results\\tide_dx125-l4-dt15\\witness.npz": "fa81345fd1495fb4918d492f992414bef05c0064320f008380297564da7c80a1",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-f\\returned\\results\\tide_dx125-l4-dt7.5\\declaration.json": "f1ee5f63f3c11130ad5f27a83b40044a88a7b935aeb1fe5543f3f782f23e65ba",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-f\\returned\\results\\tide_dx125-l4-dt7.5\\results.json": "20b5179a163a9891aff293481d47a50b5a7d5d57dda89dadee8c2b3a1a1110e9",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-f\\returned\\results\\tide_dx125-l4-dt7.5\\witness.npz": "8e76e4d2d26f2d8fcff714dfb6c4a1b2f8b61b073db24f27c79f7f588a41c27c",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-f\\returned\\results\\tide_dx250-l4-dt15\\declaration.json": "caa4af8c6195b08dfacbfb3d3c1d33152db8c8b7d397a02d69119542e991c187",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-f\\returned\\results\\tide_dx250-l4-dt15\\results.json": "c8faf0c263ad91e1170e8819040b9bb71ad3e71ee6591b8818938a5d4772afb6",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-f\\returned\\results\\tide_dx250-l4-dt15\\witness.npz": "30ded63d1a633904f7e589daad1649ee2c6859bee50fefdabb408327b17490e0",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-g\\returned\\results\\results.json": "b63d852135add96f90a28ff3b18453e8c50e8beee258129abe74a77344b1801d",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-g\\returned\\results\\tide_dx125-l4-dt15\\declaration.json": "6932c82ee1e500744e900688a868f9e70ff87fe6d5a02e632bb8506eaa674b01",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-g\\returned\\results\\tide_dx125-l4-dt15\\results.json": "85d9ae562b5bab7432dc2a099e9f9a150909b9d6df5ba58a883a202a9c006dd8",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-g\\returned\\results\\tide_dx125-l4-dt15\\witness.npz": "db06a591fec4d6c5d1b984823de6fbc7199d6ad46909db1fa6b061f89db4a303",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-g\\returned\\results\\tide_dx125-l4-dt30\\declaration.json": "0f2818579abd827fdc675af2f526603df9c9cdf030207d590b652176e2993d00",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-g\\returned\\results\\tide_dx125-l4-dt30\\results.json": "cd6b69c1561d12ca8502ebb6539441a662126740d058849a1fe8b716594b732b",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\outputs\\gate-coupling-prototype-20261206\\harness-g\\returned\\results\\tide_dx125-l4-dt30\\witness.npz": "531f1696ac078141e4c8b5dfd9e7c50d554de8b95806e0106660cba39f24f0e8",
+    "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\work\\FischerDeltaModelReturns\\tools\\validation\\gate_coupling_prototype\\audit.py": "b4f7840437eb9696f067f37e36e5126aaa44e1d4b5686ffaf39fd5cde50a3147"
+  }
+}

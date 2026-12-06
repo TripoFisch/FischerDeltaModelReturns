@@ -1898,6 +1898,24 @@ type LayeredCell = (Vec<f64>, Vec<f64>, Vec<f64>, f64);
 type Advanced = (usize, usize, Vec<(f64, f64, f64, f64)>);
 
 #[cfg(feature = "layered")]
+type PortTransport = (f64, f64, f64, f64, f64, f64);
+
+#[cfg(feature = "layered")]
+type AdvancedTransport = (usize, usize, Vec<PortTransport>, Vec<Vec<PortTransport>>);
+
+#[cfg(feature = "layered")]
+fn transport_totals(t: &fdmr_math::layered::Totals) -> PortTransport {
+    (
+        t.volume_in,
+        t.volume_out,
+        t.salt_in,
+        t.salt_out,
+        t.tracer_in,
+        t.tracer_out,
+    )
+}
+
+#[cfg(feature = "layered")]
 fn boundary(b: BoundarySpec) -> PyResult<fdmr_math::layered::Boundary> {
     use fdmr_math::layered::Boundary;
     let (kind, v, interfaces, salinity) = b;
@@ -1907,11 +1925,12 @@ fn boundary(b: BoundarySpec) -> PyResult<fdmr_math::layered::Boundary> {
             interfaces,
             salinity,
         }),
-        "flow" => Ok(Boundary::Flow {
+        "flow" if interfaces.is_empty() && salinity.len() == 1 => Ok(Boundary::Flow {
             q: v,
-            salinity: salinity.first().copied().unwrap_or(0.0),
+            salinity: salinity[0],
         }),
-        "closed" => Ok(Boundary::Closed),
+        "closed" if v.is_finite() && interfaces.is_empty() && salinity.is_empty() => Ok(Boundary::Closed),
+        "flow" | "closed" => Err(PyValueError::new_err("flow needs one salinity and no interfaces; closed needs empty profiles and a finite value")),
         _ => Err(PyValueError::new_err(format!("no boundary kind {kind}"))),
     }
 }
@@ -2001,8 +2020,9 @@ impl PyLayered {
                 "one interface between layers, one salinity each",
             ));
         }
-        self.block.set_still(level, &interfaces, &salinity);
-        Ok(())
+        self.block
+            .set_still(level, &interfaces, &salinity)
+            .map_err(|e| PyValueError::new_err(e.to_string()))
     }
 
     /// Advance by `dt` s, the ports' boundaries going from `start` to `end`
@@ -2028,13 +2048,83 @@ impl PyLayered {
         if a.len() != b.len() {
             return Err(PyValueError::new_err("one boundary per port at each end"));
         }
-        let rep = self.block.advance(dt, &a, &b, wind0, wind1);
+        let rep = self
+            .block
+            .try_advance(dt, &a, &b, wind0, wind1)
+            .map_err(|e| PyValueError::new_err(e.to_string()))?;
         let ports = rep
             .ports
             .iter()
             .map(|p| (p.volume_in, p.volume_out, p.salt_in, p.salt_out))
             .collect();
         Ok((rep.substeps, rep.unstable, ports))
+    }
+
+    /// The shared conservative water/salt step with passive dye. Boundary
+    /// tracer is port x layer, finite and nonnegative. Returns substeps,
+    /// unstable steps, port totals, and port x layer totals; each total is
+    /// (water in, water out, salt in, salt out, dye in, dye out).
+    #[allow(clippy::too_many_arguments)]
+    fn advance_transport(
+        &mut self,
+        dt: f64,
+        start: Vec<BoundarySpec>,
+        end: Vec<BoundarySpec>,
+        wind0: (f64, f64),
+        wind1: (f64, f64),
+        tracer_start: Vec<Vec<f64>>,
+        tracer_end: Vec<Vec<f64>>,
+    ) -> PyResult<AdvancedTransport> {
+        let a = start
+            .into_iter()
+            .map(boundary)
+            .collect::<PyResult<Vec<_>>>()?;
+        let b = end
+            .into_iter()
+            .map(boundary)
+            .collect::<PyResult<Vec<_>>>()?;
+        let rep = self
+            .block
+            .advance_transport(dt, &a, &b, wind0, wind1, &tracer_start, &tracer_end)
+            .map_err(|e| PyValueError::new_err(e.to_string()))?;
+        Ok((
+            rep.substeps,
+            rep.unstable,
+            rep.ports.iter().map(transport_totals).collect(),
+            rep.port_layers
+                .iter()
+                .map(|row| row.iter().map(transport_totals).collect())
+                .collect(),
+        ))
+    }
+
+    /// Set cell x layer passive concentration; dry layers hold no mass.
+    fn set_tracer(&mut self, values: Vec<Vec<f64>>) -> PyResult<()> {
+        self.block
+            .set_tracer(&values)
+            .map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
+    fn tracer(&self) -> Vec<Vec<f64>> {
+        self.block.tracer()
+    }
+
+    /// Raw passive inventories, including nearly dry layers.
+    fn tracer_mass(&self) -> Vec<Vec<f64>> {
+        self.block.tracer_mass().to_vec()
+    }
+
+    /// Raw salt-content inventories, including nearly dry layers.
+    fn salt_mass(&self) -> Vec<Vec<f64>> {
+        self.block.salt_mass().to_vec()
+    }
+
+    /// Independent in-memory continuation with no saved rollback state.
+    fn fork(&self) -> Self {
+        Self {
+            block: self.block.clone(),
+            saved: None,
+        }
     }
 
     /// Each cell's level and interfaces (top first), then its bed.
@@ -2055,6 +2145,11 @@ impl PyLayered {
     /// Each face's layers' flows over the last substep, m3/s.
     fn flows(&self) -> Vec<Vec<f64>> {
         self.block.flows().to_vec()
+    }
+
+    /// Each face's per-layer velocity, m/s.
+    fn velocities(&self) -> Vec<Vec<f64>> {
+        self.block.velocities().to_vec()
     }
 
     /// The water (m3) and salt the block holds.

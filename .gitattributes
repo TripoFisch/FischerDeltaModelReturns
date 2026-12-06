@@ -1,6 +1,13 @@
 # Scripts and model sources run on Linux: keep LF line endings everywhere.
 * text=auto eol=lf
 
+# Retain the exact declared/executed Gate experiment and input-inventory bytes.
+tools/validation/gate_coupling_prototype/** -text whitespace=cr-at-eol
+tools/validation/gate_coastal_intake/** -text whitespace=cr-at-eol
+# These exact executed files include a trailing blank line in their byte hashes.
+tools/validation/gate_coupling_prototype/plan-refinement.json -text whitespace=cr-at-eol,-blank-at-eof
+tools/validation/gate_coupling_prototype/test_coupling.py -text whitespace=cr-at-eol,-blank-at-eof
+
 # Frozen measurement bytes are hash-addressed by the executed transit plan.
 tools/validation/river_budget/inputs/tributary_measurements.json -text whitespace=cr-at-eol
 tools/validation/gefs_weather/inputs/** -text
@@ -93,3 +100,5 @@ tools/validation/river_handoff_repair/** -text whitespace=cr-at-eol
 tools/validation/sacramento_boundary_attribution/** -text whitespace=cr-at-eol
 tools/validation/salinity_verification_update/** -text whitespace=cr-at-eol
 tools/validation/gate_operator_ladder/** -text whitespace=cr-at-eol
+# Public copy of the exact executed refinement declaration.
+ui/public/lab-notebook/evidence/**/plan-refinement.json -text whitespace=cr-at-eol,-blank-at-eof

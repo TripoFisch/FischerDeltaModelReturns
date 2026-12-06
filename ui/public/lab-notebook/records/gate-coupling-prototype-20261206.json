@@ -1,0 +1,260 @@
+{
+  "id": "gate-coupling-prototype-20261206",
+  "title": "Layered Gate prototype: salt repair, conservative coupling and unresolved grid sensitivity",
+  "date": "2026-12-06",
+  "phase": "Bay and coastal interfaces",
+  "status": "completed",
+  "summary": "The layered solver no longer creates salt in two donor-exhaustion controls. A finite-storage Bay\u2013strait\u2013coast experiment now completes its 31-case matrix after a boundary-guess repair, with all earlier successful cases unchanged. Grid and timestep tests expose limits that must be resolved before a real Gate replacement.",
+  "question": "Can the layered solver exchange water, salt and passive dye with responsive finite storage on both sides, and do depth, grid and timestep choices give stable transport?",
+  "method": [
+    "Freeze 31 synthetic cases before running: 1/2/4/8 layers, still and stratified water, reversing forcing, top/bottom dissolved releases, mixing, timestep, grid and coupling tolerance controls.",
+    "Compare the installed legacy transport with the new shared donor-budget calculation; retain raw inventories and signed external forcing plus gross port/layer transfers.",
+    "Run isolated jobs on compute under the research resource caps. Independently audit accepted transfers and inventories, checkpoint continuation, failures and rollback.",
+    "After the first results, freeze separate finer-step/grid and smaller-Courant controls. Diagnose the failed density case, test a bounded intermediate-guess correction, and repeat every original and first-refinement case."
+  ],
+  "measured": [
+    "The original matrix completed 30 of 31 cases; its two-layer density run refused a negative candidate dye inventory at 4,380 s and restored its state.",
+    "After the safeguard, all 31 original and six refinement cases complete. Independent comparison confirms every common array in all 36 previously completed cases is bitwise unchanged, including the anomalous fine-grid case.",
+    "The original/follow-up runs retain all raw witnesses and separate plans; final compute checks pass 45 Python tests, while native verification passed 15 optimized Rust tests and strict lint checks."
+  ],
+  "results": [
+    "In two controls initially holding 100 PSU m\u00b3, legacy transport exported 125 and 140; the shared donor budget exports 100 in both with zero unexplained residual. Salt content is salinity times volume, not kilograms of salt.",
+    "The failed density case drew dye from an actually dye-empty Bay layer through an intermediate positive endpoint guess. Retracting only that guess and reevaluating resolves it with one changed component. Accepted transfers, strict positivity, four convergence tolerances, iteration limit and rollback remain intact.",
+    "At four layers and 15 s coupling, final coastal dye from the same 100 kg release falls from 13.8208 to 6.4754 to 1.8786 kg on 500, 250 and 125 m cells. Spatial transport is not converged.",
+    "On 125 m cells, the 30 s / Courant 0.7 run has anomalous carrier currents and 7.1914 kg coastal dye. Smaller coupling steps or Courant 0.35 give about 1.879\u20131.881 kg. The original nonmonotone response remains in the record.",
+    "Opposing layer flows and top/bottom-release differences occur, but more layers do not show a monotone improvement. The columns and external withdrawal are explicit synthetic controls, not real regional hydraulics."
+  ],
+  "physics": "The donor-budget correction and reciprocal accepted transfers are directly tested. The bounded scalar-guess safeguard prevents a false source without clipping accepted inventories. The new experiment remains isothermal, single-stack and finite-storage; spatial advection and timestep behavior still need work.",
+  "prediction": "No new observed current, salinity or real spill score was performed. Synthetic dye results do not establish more accurate Golden Gate flushing or justify replacing the published Bay/coast fields.",
+  "decision": "Retain the conservation repair, tracer API and tested research interface. Next isolate and improve spatial transport and the timestep interaction while preparing real Gate cuts, geometry and layer-overlap maps from the retained historical fields. Keep the regional replacement in research.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "limitations": [
+    "Finite Bay/coast columns have storage feedback but no regional momentum, lateral circulation or heat budget. The production Bay and coastal carriers are unchanged.",
+    "Ports match layer identities and initial interfaces, not arbitrary evolving physical-depth meshes. General conservative overlap mapping is still missing.",
+    "Passive dissolved dye does not represent floating material, settling or bed-bound pollution. Gross crossings are not unique exported/returned mass or probabilities.",
+    "The repeated matrices are numerical controls rather than independent field events. Numerical budget closure, completion, spatial accuracy and measured predictive skill are separate outcomes."
+  ],
+  "reproduction": [
+    "Run python tools/validation/gate_coupling_prototype/reproduce.py to verify hashes, reconstruct all archived witnesses and independently audit each complete declared cohort offline.",
+    "Use --extract-to NEW_DIRECTORY to retain all raw matrices, failed trials, source archives, review scripts and execution receipts. Each compressed fragment and archive member has its own SHA-256.",
+    "Run the current run.py into a new output directory with a newly built extension; select a follow-up with --plan. Exact source archives identify each historical run, so a future working-tree run remains a distinct experiment."
+  ],
+  "evidence": [
+    {
+      "label": "Results and next decision",
+      "path": "tools/validation/gate_coupling_prototype/RESULTS.md"
+    },
+    {
+      "label": "Implementation and reproduction",
+      "path": "tools/validation/gate_coupling_prototype/README.md"
+    },
+    {
+      "label": "Conservation repair and refinement plots",
+      "path": "tools/validation/gate_coupling_prototype/evidence/summary.png"
+    },
+    {
+      "label": "Every retained run and completion status",
+      "path": "tools/validation/gate_coupling_prototype/evidence/run-status.json"
+    },
+    {
+      "label": "Independent review of the original matrix",
+      "path": "tools/validation/gate_coupling_prototype/evidence/matrix-b-review.md"
+    },
+    {
+      "label": "Independent grid and timestep review",
+      "path": "tools/validation/gate_coupling_prototype/evidence/refinement-review.md"
+    },
+    {
+      "label": "Independent original matrix metrics",
+      "path": "tools/validation/gate_coupling_prototype/evidence/matrix-b-analysis.json"
+    },
+    {
+      "label": "Independent refinement metrics",
+      "path": "tools/validation/gate_coupling_prototype/evidence/refinement-analysis.json"
+    },
+    {
+      "label": "Original failure and safeguarded proposal",
+      "path": "tools/validation/gate_coupling_prototype/evidence/guard-proposal.json"
+    },
+    {
+      "label": "Exact final replay comparison",
+      "path": "tools/validation/gate_coupling_prototype/evidence/final-guard-comparison.json"
+    },
+    {
+      "label": "Native verification receipt",
+      "path": "tools/validation/gate_coupling_prototype/evidence/native-check.json"
+    },
+    {
+      "label": "Original predeclared protocol",
+      "path": "tools/validation/gate_coupling_prototype/plan.json"
+    },
+    {
+      "label": "First refinement protocol",
+      "path": "tools/validation/gate_coupling_prototype/plan-refinement.json"
+    },
+    {
+      "label": "Finer-step protocol",
+      "path": "tools/validation/gate_coupling_prototype/plan-fine-grid.json"
+    },
+    {
+      "label": "Smaller-Courant protocol",
+      "path": "tools/validation/gate_coupling_prototype/plan-fine-cfl.json"
+    },
+    {
+      "label": "Independent inventory auditor",
+      "path": "tools/validation/gate_coupling_prototype/audit.py"
+    },
+    {
+      "label": "Offline reproduction",
+      "path": "tools/validation/gate_coupling_prototype/reproduce.py"
+    },
+    {
+      "label": "Source and artifact manifest",
+      "path": "tools/validation/gate_coupling_prototype/evidence/manifest.json"
+    },
+    {
+      "label": "Complete frozen evidence: fragment 1 of 34",
+      "path": "tools/validation/gate_coupling_prototype/evidence/parts/complete-evidence.tar.xz.part001.gz"
+    },
+    {
+      "label": "Complete frozen evidence: fragment 2 of 34",
+      "path": "tools/validation/gate_coupling_prototype/evidence/parts/complete-evidence.tar.xz.part002.gz"
+    },
+    {
+      "label": "Complete frozen evidence: fragment 3 of 34",
+      "path": "tools/validation/gate_coupling_prototype/evidence/parts/complete-evidence.tar.xz.part003.gz"
+    },
+    {
+      "label": "Complete frozen evidence: fragment 4 of 34",
+      "path": "tools/validation/gate_coupling_prototype/evidence/parts/complete-evidence.tar.xz.part004.gz"
+    },
+    {
+      "label": "Complete frozen evidence: fragment 5 of 34",
+      "path": "tools/validation/gate_coupling_prototype/evidence/parts/complete-evidence.tar.xz.part005.gz"
+    },
+    {
+      "label": "Complete frozen evidence: fragment 6 of 34",
+      "path": "tools/validation/gate_coupling_prototype/evidence/parts/complete-evidence.tar.xz.part006.gz"
+    },
+    {
+      "label": "Complete frozen evidence: fragment 7 of 34",
+      "path": "tools/validation/gate_coupling_prototype/evidence/parts/complete-evidence.tar.xz.part007.gz"
+    },
+    {
+      "label": "Complete frozen evidence: fragment 8 of 34",
+      "path": "tools/validation/gate_coupling_prototype/evidence/parts/complete-evidence.tar.xz.part008.gz"
+    },
+    {
+      "label": "Complete frozen evidence: fragment 9 of 34",
+      "path": "tools/validation/gate_coupling_prototype/evidence/parts/complete-evidence.tar.xz.part009.gz"
+    },
+    {
+      "label": "Complete frozen evidence: fragment 10 of 34",
+      "path": "tools/validation/gate_coupling_prototype/evidence/parts/complete-evidence.tar.xz.part010.gz"
+    },
+    {
+      "label": "Complete frozen evidence: fragment 11 of 34",
+      "path": "tools/validation/gate_coupling_prototype/evidence/parts/complete-evidence.tar.xz.part011.gz"
+    },
+    {
+      "label": "Complete frozen evidence: fragment 12 of 34",
+      "path": "tools/validation/gate_coupling_prototype/evidence/parts/complete-evidence.tar.xz.part012.gz"
+    },
+    {
+      "label": "Complete frozen evidence: fragment 13 of 34",
+      "path": "tools/validation/gate_coupling_prototype/evidence/parts/complete-evidence.tar.xz.part013.gz"
+    },
+    {
+      "label": "Complete frozen evidence: fragment 14 of 34",
+      "path": "tools/validation/gate_coupling_prototype/evidence/parts/complete-evidence.tar.xz.part014.gz"
+    },
+    {
+      "label": "Complete frozen evidence: fragment 15 of 34",
+      "path": "tools/validation/gate_coupling_prototype/evidence/parts/complete-evidence.tar.xz.part015.gz"
+    },
+    {
+      "label": "Complete frozen evidence: fragment 16 of 34",
+      "path": "tools/validation/gate_coupling_prototype/evidence/parts/complete-evidence.tar.xz.part016.gz"
+    },
+    {
+      "label": "Complete frozen evidence: fragment 17 of 34",
+      "path": "tools/validation/gate_coupling_prototype/evidence/parts/complete-evidence.tar.xz.part017.gz"
+    },
+    {
+      "label": "Complete frozen evidence: fragment 18 of 34",
+      "path": "tools/validation/gate_coupling_prototype/evidence/parts/complete-evidence.tar.xz.part018.gz"
+    },
+    {
+      "label": "Complete frozen evidence: fragment 19 of 34",
+      "path": "tools/validation/gate_coupling_prototype/evidence/parts/complete-evidence.tar.xz.part019.gz"
+    },
+    {
+      "label": "Complete frozen evidence: fragment 20 of 34",
+      "path": "tools/validation/gate_coupling_prototype/evidence/parts/complete-evidence.tar.xz.part020.gz"
+    },
+    {
+      "label": "Complete frozen evidence: fragment 21 of 34",
+      "path": "tools/validation/gate_coupling_prototype/evidence/parts/complete-evidence.tar.xz.part021.gz"
+    },
+    {
+      "label": "Complete frozen evidence: fragment 22 of 34",
+      "path": "tools/validation/gate_coupling_prototype/evidence/parts/complete-evidence.tar.xz.part022.gz"
+    },
+    {
+      "label": "Complete frozen evidence: fragment 23 of 34",
+      "path": "tools/validation/gate_coupling_prototype/evidence/parts/complete-evidence.tar.xz.part023.gz"
+    },
+    {
+      "label": "Complete frozen evidence: fragment 24 of 34",
+      "path": "tools/validation/gate_coupling_prototype/evidence/parts/complete-evidence.tar.xz.part024.gz"
+    },
+    {
+      "label": "Complete frozen evidence: fragment 25 of 34",
+      "path": "tools/validation/gate_coupling_prototype/evidence/parts/complete-evidence.tar.xz.part025.gz"
+    },
+    {
+      "label": "Complete frozen evidence: fragment 26 of 34",
+      "path": "tools/validation/gate_coupling_prototype/evidence/parts/complete-evidence.tar.xz.part026.gz"
+    },
+    {
+      "label": "Complete frozen evidence: fragment 27 of 34",
+      "path": "tools/validation/gate_coupling_prototype/evidence/parts/complete-evidence.tar.xz.part027.gz"
+    },
+    {
+      "label": "Complete frozen evidence: fragment 28 of 34",
+      "path": "tools/validation/gate_coupling_prototype/evidence/parts/complete-evidence.tar.xz.part028.gz"
+    },
+    {
+      "label": "Complete frozen evidence: fragment 29 of 34",
+      "path": "tools/validation/gate_coupling_prototype/evidence/parts/complete-evidence.tar.xz.part029.gz"
+    },
+    {
+      "label": "Complete frozen evidence: fragment 30 of 34",
+      "path": "tools/validation/gate_coupling_prototype/evidence/parts/complete-evidence.tar.xz.part030.gz"
+    },
+    {
+      "label": "Complete frozen evidence: fragment 31 of 34",
+      "path": "tools/validation/gate_coupling_prototype/evidence/parts/complete-evidence.tar.xz.part031.gz"
+    },
+    {
+      "label": "Complete frozen evidence: fragment 32 of 34",
+      "path": "tools/validation/gate_coupling_prototype/evidence/parts/complete-evidence.tar.xz.part032.gz"
+    },
+    {
+      "label": "Complete frozen evidence: fragment 33 of 34",
+      "path": "tools/validation/gate_coupling_prototype/evidence/parts/complete-evidence.tar.xz.part033.gz"
+    },
+    {
+      "label": "Complete frozen evidence: fragment 34 of 34",
+      "path": "tools/validation/gate_coupling_prototype/evidence/parts/complete-evidence.tar.xz.part034.gz"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-06",
+      "note": "Completed the first conservative layered Gate prototype and retained the original density failure, its guarded correction, all grid/timestep controls and independent audits. No production Gate/coast carrier changed."
+    }
+  ]
+}

@@ -43,11 +43,21 @@
 //! grid), stepped explicitly with momentum carried by first-order upwind
 //! differences; the stresses between layers and on the bed are taken
 //! implicitly, a tridiagonal system across the layers at each face. A layer's
-//! area on a face is its upwind cell's, and a cell never gives a layer more
-//! water than it holds, so areas stay at or above zero and a layer can vanish
-//! (the wedge's toe) and come back. Water and salt are conserved exactly:
-//! everything that crosses a port is summed, in and out apart. The step
-//! keeps the fastest wave to a Courant number of `courant`.
+//! face area is averaged where both sides hold it, and is taken upwind at a
+//! one-sided wet front. Accepted outflow cannot exceed the layer's water.
+//! Layers can vanish (the wedge's toe) and come back. Salt and passive dye
+//! share those accepted water transfers and donor-budgeted dispersion and
+//! vertical exchanges; dye never affects density or hydraulics. Inventory
+//! accounting closes to floating-point precision without a negative-scalar
+//! floor. This repairs the earlier advection-plus-dispersion overdraw; it is
+//! not a claim that the historical clipping path conserved salt.
+//!
+//! Port ledgers integrate each layer's water and combined advective/dispersive
+//! scalar flux, separating its positive and negative substep amounts. They
+//! preserve counterflow across layers and times, but do not separately expose
+//! the two scalar mechanisms or internal vertical transfers. They are not a
+//! momentum or heat budget. The step keeps the fastest wave to a Courant
+//! number of `courant`.
 //!
 //! **Cells, faces and ports.** Cells are joined by faces into channels and
 //! junctions: a junction is a cell with more than two faces. A face's
@@ -182,14 +192,34 @@ pub struct Totals {
     pub salt_in: f64,
     /// Salt out of the block.
     pub salt_out: f64,
+    /// Passive tracer into the block (concentration × m³).
+    pub tracer_in: f64,
+    /// Passive tracer out of the block.
+    pub tracer_out: f64,
+}
+
+impl Totals {
+    /// Signed amounts into the port, hence out of the block. Each scalar
+    /// has its own direction: diffusion can oppose the net water transfer.
+    fn record(&mut self, volume: f64, salt: f64, tracer: f64) {
+        self.volume_out += volume.max(0.0);
+        self.volume_in += (-volume).max(0.0);
+        self.salt_out += salt.max(0.0);
+        self.salt_in += (-salt).max(0.0);
+        self.tracer_out += tracer.max(0.0);
+        self.tracer_in += (-tracer).max(0.0);
+    }
 }
 
 /// What an `advance` did.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, PartialEq)]
 pub struct Report {
     pub substeps: usize,
     /// Per port.
     pub ports: Vec<Totals>,
+    /// Integrated transfers by port and layer, surface first. Scalar flux
+    /// direction includes dispersion and need not match the water's direction.
+    pub port_layers: Vec<Vec<Totals>>,
     /// Cell-steps where the layers' shear passed the long-wave limit.
     pub unstable: usize,
 }
@@ -253,6 +283,8 @@ pub struct Block {
     area: Vec<Vec<f64>>,
     /// Per cell and layer, its salt: salinity × m³.
     salt: Vec<Vec<f64>>,
+    /// Passive tracer inventory per cell and layer; never used for density.
+    tracer: Vec<Vec<f64>>,
     /// Per face and layer, its velocity, m/s.
     u: Vec<Vec<f64>>,
     /// Per face and layer, the flow over the last substep, m³/s.
@@ -323,10 +355,33 @@ impl Block {
         if params.layers == 0 {
             return err("a block needs at least one layer");
         }
-        if cells.iter().any(|c| c.length.is_nan() || c.length <= 0.0)
-            || faces.iter().any(|f| f.dx.is_nan() || f.dx <= 0.0)
+        if cells
+            .iter()
+            .any(|c| !c.length.is_finite() || c.length <= 0.0)
+            || faces
+                .iter()
+                .any(|f| !f.dx.is_finite() || f.dx <= 0.0 || !f.azimuth.is_finite())
         {
-            return err("cells' lengths and faces' distances must be positive");
+            return err("finite positive cell lengths/face distances and finite azimuths required");
+        }
+        if !params.courant.is_finite()
+            || params.courant <= 0.0
+            || params.courant > 1.0
+            || !params.temperature.is_finite()
+            || [
+                params.manning,
+                params.interfacial,
+                params.entrainment,
+                params.exchange,
+                params.instability_exchange,
+                params.dispersion,
+            ]
+            .iter()
+            .any(|v| !v.is_finite() || *v < 0.0)
+        {
+            return err(
+                "finite nonnegative closures, finite temperature and 0 < courant <= 1 required",
+            );
         }
         let mut port_face = vec![usize::MAX; ports];
         let mut cell_faces = vec![Vec::new(); cells.len()];
@@ -367,6 +422,7 @@ impl Block {
             cell_faces,
             area: vec![vec![0.0; n]; nc],
             salt: vec![vec![0.0; n]; nc],
+            tracer: vec![vec![0.0; n]; nc],
             u: vec![vec![0.0; n]; nf],
             q: vec![vec![0.0; n]; nf],
             guess,
@@ -375,43 +431,148 @@ impl Block {
 
     /// Set every cell still, at `level`, its interfaces at `interfaces` (top
     /// first, one fewer than the layers, clamped as a `Boundary::Level`'s)
-    /// and its layers at `salinity`.
+    /// and its layers at `salinity`. Clears the passive tracer.
     ///
-    /// # Panics
-    /// If `interfaces` or `salinity` has the wrong length.
-    pub fn set_still(&mut self, level: f64, interfaces: &[f64], salinity: &[f64]) {
+    /// # Errors
+    /// Invalid profile, shape or nonfinite resulting inventory; no partial mutation.
+    pub fn set_still(
+        &mut self,
+        level: f64,
+        interfaces: &[f64],
+        salinity: &[f64],
+    ) -> Result<(), BlockError> {
         let n = self.params.layers;
-        assert!(
-            interfaces.len() + 1 == n && salinity.len() == n,
-            "one interface between each pair of layers, one salinity each"
-        );
-        for c in 0..self.cells.len() {
-            let col = self.stack(&self.cells[c].section, level, interfaces, salinity);
+        if !valid_stack(level, interfaces, salinity, n) {
+            return Err(BlockError(
+                "finite level, ordered interfaces and nonnegative finite salinity required".into(),
+            ));
+        }
+        let columns: Vec<Column> = self
+            .cells
+            .iter()
+            .map(|c| self.stack(&c.section, level, interfaces, salinity))
+            .collect();
+        if columns.iter().zip(&self.cells).any(|(col, cell)| {
+            col.area.iter().zip(salinity).any(|(a, s)| {
+                !a.is_finite()
+                    || *a < 0.0
+                    || !(a * cell.length).is_finite()
+                    || !(a * cell.length * s).is_finite()
+            })
+        }) {
+            return Err(BlockError(
+                "initial water and salt inventories must be finite".into(),
+            ));
+        }
+        for (c, col) in columns.iter().enumerate() {
             for k in 0..n {
                 self.area[c][k] = col.area[k];
                 self.salt[c][k] = col.area[k] * self.cells[c].length * salinity[k];
+                self.tracer[c][k] = 0.0;
             }
             self.guess[c].clone_from(&col.levels);
         }
         for f in &mut self.u {
             f.fill(0.0);
         }
+        Ok(())
     }
 
-    /// Set one cell's layers' areas (m²) and salinities.
+    /// Set one cell's layers' areas (m²) and salinities; clear its tracer.
     ///
-    /// # Panics
-    /// If the cell is not there or a slice has the wrong length.
-    pub fn set_cell(&mut self, c: usize, area: &[f64], salinity: &[f64]) {
+    /// # Errors
+    /// Unknown cell, wrong shape, invalid area/salinity or inventory overflow.
+    pub fn set_cell(&mut self, c: usize, area: &[f64], salinity: &[f64]) -> Result<(), BlockError> {
         let n = self.params.layers;
-        assert!(
-            area.len() == n && salinity.len() == n,
-            "one value per layer"
-        );
+        if c >= self.cells.len()
+            || area.len() != n
+            || salinity.len() != n
+            || area
+                .iter()
+                .chain(salinity)
+                .any(|v| !v.is_finite() || *v < 0.0)
+            || area.iter().zip(salinity).any(|(a, s)| {
+                !(a * self.cells[c].length).is_finite()
+                    || !(a * self.cells[c].length * s).is_finite()
+            })
+        {
+            return Err(BlockError(
+                "valid cell and finite nonnegative areas, salinities and inventories required"
+                    .into(),
+            ));
+        }
         for k in 0..n {
             self.area[c][k] = area[k].max(0.0);
             self.salt[c][k] = self.area[c][k] * self.cells[c].length * salinity[k];
+            self.tracer[c][k] = 0.0;
         }
+        Ok(())
+    }
+
+    /// Set passive tracer concentrations, one finite nonnegative value per
+    /// cell and layer. Dry layers hold zero inventory. No partial mutation.
+    ///
+    /// # Errors
+    /// Wrong shape, negative/nonfinite concentration or inventory overflow.
+    pub fn set_tracer(&mut self, values: &[Vec<f64>]) -> Result<(), BlockError> {
+        if values.len() != self.cells.len()
+            || values.iter().any(|row| {
+                row.len() != self.params.layers || row.iter().any(|v| !v.is_finite() || *v < 0.0)
+            })
+        {
+            return Err(BlockError(
+                "one finite nonnegative tracer value per cell and layer".into(),
+            ));
+        }
+        let mass: Vec<Vec<f64>> = values
+            .iter()
+            .enumerate()
+            .map(|(c, row)| {
+                row.iter()
+                    .enumerate()
+                    .map(|(k, v)| v * self.area[c][k] * self.cells[c].length)
+                    .collect()
+            })
+            .collect();
+        if mass.iter().flatten().any(|v| !v.is_finite()) {
+            return Err(BlockError("tracer inventory must be finite".into()));
+        }
+        self.tracer = mass;
+        Ok(())
+    }
+
+    /// Passive concentrations (zero in dry layers).
+    #[must_use]
+    pub fn tracer(&self) -> Vec<Vec<f64>> {
+        self.tracer
+            .iter()
+            .enumerate()
+            .map(|(c, row)| {
+                row.iter()
+                    .enumerate()
+                    .map(|(k, mass)| {
+                        let volume = self.area[c][k] * self.cells[c].length;
+                        if volume > 0.0 {
+                            mass / volume
+                        } else {
+                            0.0
+                        }
+                    })
+                    .collect()
+            })
+            .collect()
+    }
+
+    /// Passive inventories, concentration × m³, per cell and layer.
+    #[must_use]
+    pub fn tracer_mass(&self) -> &[Vec<f64>] {
+        &self.tracer
+    }
+
+    /// Raw salt-content inventory per cell and layer, including very thin layers.
+    #[must_use]
+    pub fn salt_mass(&self) -> &[Vec<f64>] {
+        &self.salt
     }
 
     /// The layers of a section at `level` with `interfaces`, still.
@@ -516,8 +677,7 @@ impl Block {
     /// `wind_to`.
     ///
     /// # Panics
-    /// If a boundary list does not have one per port, or a level boundary's
-    /// lists the wrong length.
+    /// Invalid boundary, timestep or wind. Use `try_advance` for fallible calls.
     pub fn advance(
         &mut self,
         dt: f64,
@@ -526,12 +686,88 @@ impl Block {
         wind_from: (f64, f64),
         wind_to: (f64, f64),
     ) -> Report {
-        assert!(
-            from.len() == self.ports && to.len() == self.ports,
-            "one boundary per port"
-        );
+        self.try_advance(dt, from, to, wind_from, wind_to)
+            .expect("valid layered advance boundaries and timestep")
+    }
+
+    /// Fallible version of `advance`; validation precedes mutation.
+    ///
+    /// # Errors
+    /// Invalid boundary, timestep or wind.
+    pub fn try_advance(
+        &mut self,
+        dt: f64,
+        from: &[Boundary],
+        to: &[Boundary],
+        wind_from: (f64, f64),
+        wind_to: (f64, f64),
+    ) -> Result<Report, BlockError> {
+        let zero = vec![vec![0.0; self.params.layers]; self.ports];
+        self.advance_transport(dt, from, to, wind_from, wind_to, &zero, &zero)
+    }
+
+    /// Advance the same water/salt equations with passive boundary tracer
+    /// concentrations interpolated at the same substep times. The legacy
+    /// `advance` uses zero incoming boundary tracer and the identical solver.
+    ///
+    /// # Errors
+    /// Invalid timestep/wind, boundary shape/value or tracer concentration.
+    /// Validation completes before any state is changed.
+    #[allow(clippy::too_many_arguments)]
+    pub fn advance_transport(
+        &mut self,
+        dt: f64,
+        from: &[Boundary],
+        to: &[Boundary],
+        wind_from: (f64, f64),
+        wind_to: (f64, f64),
+        tracer_from: &[Vec<f64>],
+        tracer_to: &[Vec<f64>],
+    ) -> Result<Report, BlockError> {
+        let n = self.params.layers;
+        if !dt.is_finite()
+            || dt < 0.0
+            || [wind_from.0, wind_from.1, wind_to.0, wind_to.1]
+                .iter()
+                .any(|x| !x.is_finite())
+        {
+            return Err(BlockError(
+                "finite nonnegative timestep and finite wind required".into(),
+            ));
+        }
+        for bounds in [from, to] {
+            if bounds.len() != self.ports
+                || bounds.iter().any(|b| match b {
+                    Boundary::Level {
+                        level,
+                        interfaces,
+                        salinity,
+                    } => !valid_stack(*level, interfaces, salinity, n),
+                    Boundary::Flow { q, salinity } => {
+                        !q.is_finite() || !salinity.is_finite() || *salinity < 0.0
+                    }
+                    Boundary::Closed => false,
+                })
+            {
+                return Err(BlockError(
+                    "one valid hydraulic boundary per port, with one salinity per layer".into(),
+                ));
+            }
+        }
+        for values in [tracer_from, tracer_to] {
+            if values.len() != self.ports
+                || values
+                    .iter()
+                    .any(|row| row.len() != n || row.iter().any(|v| !v.is_finite() || *v < 0.0))
+            {
+                return Err(BlockError(
+                    "one finite nonnegative tracer value per port and layer".into(),
+                ));
+            }
+        }
         let mut rep = Report {
             ports: vec![Totals::default(); self.ports],
+            port_layers: vec![vec![Totals::default(); n]; self.ports],
             ..Report::default()
         };
         let mut t = 0.0;
@@ -543,11 +779,16 @@ impl Block {
                 wind_from.0 + f * (wind_to.0 - wind_from.0),
                 wind_from.1 + f * (wind_to.1 - wind_from.1),
             );
-            let h = self.substep(dt - t, &bounds, wind, &mut rep);
+            let tracer: Vec<Vec<f64>> = tracer_from
+                .iter()
+                .zip(tracer_to)
+                .map(|(a, b)| a.iter().zip(b).map(|(x, y)| x + f * (y - x)).collect())
+                .collect();
+            let h = self.substep(dt - t, &bounds, &tracer, wind, &mut rep);
             t += h;
             rep.substeps += 1;
         }
-        rep
+        Ok(rep)
     }
 
     #[allow(clippy::too_many_lines)]
@@ -555,6 +796,7 @@ impl Block {
         &mut self,
         left: f64,
         bounds: &[Boundary],
+        boundary_tracer: &[Vec<f64>],
         wind: (f64, f64),
         rep: &mut Report,
     ) -> f64 {
@@ -800,56 +1042,117 @@ impl Block {
                 }
             }
         }
-        // Water and salt: carried upwind, and spread by dispersion.
+        // Accepted advection plus symmetric dispersion exchanges must not
+        // spend more than a cell-layer's initial volume. A per-face cap
+        // alone did not prevent advection + dispersion from overdrawing
+        // salt, which the old inventory floor silently created back.
+        // This limiter depends only on water, never on either scalar.
+        let nc = self.cells.len();
+        let mut outward = vec![vec![0.0; n]; nc];
+        let mut exchange = vec![vec![0.0; n]; self.faces.len()];
+        let mut requested = vec![vec![0.0; n]; nc];
+        for (fi, face) in self.faces.iter().enumerate() {
+            for k in 0..n {
+                let vol = q[fi][k] * h;
+                let src = if vol >= 0.0 { face.from } else { face.to };
+                if let End::Cell(c) = src {
+                    outward[c][k] += vol.abs();
+                }
+                if p.dispersion > 0.0 && vol.abs() > 0.0 {
+                    let cap = [face.from, face.to]
+                        .iter()
+                        .map(|end| match end {
+                            End::Cell(c) => self.area[*c][k] * self.cells[*c].length,
+                            End::Port(_) => f64::INFINITY,
+                        })
+                        .fold(f64::INFINITY, f64::min);
+                    let e = (p.dispersion * q[fi][k].abs() / face.dx * h).min(0.25 * cap);
+                    exchange[fi][k] = e;
+                    for end in [face.from, face.to] {
+                        if let End::Cell(c) = end {
+                            requested[c][k] += e;
+                        }
+                    }
+                }
+            }
+        }
+        let mut factor = vec![vec![1.0; n]; nc];
+        for c in 0..nc {
+            for k in 0..n {
+                let held = self.area[c][k] * self.cells[c].length;
+                let remaining = (held - outward[c][k]).max(0.0);
+                if requested[c][k] > remaining {
+                    factor[c][k] = remaining / requested[c][k];
+                }
+            }
+        }
+        for (fi, face) in self.faces.iter().enumerate() {
+            for k in 0..n {
+                let scale = [face.from, face.to]
+                    .iter()
+                    .map(|end| match end {
+                        End::Cell(c) => factor[*c][k],
+                        End::Port(_) => 1.0,
+                    })
+                    .fold(1.0_f64, f64::min);
+                exchange[fi][k] *= scale;
+                for end in [face.from, face.to] {
+                    if let End::Cell(c) = end {
+                        outward[c][k] += exchange[fi][k];
+                    }
+                }
+            }
+        }
+        // Both scalars use the exact same pre-step concentrations, accepted
+        // q and exchange volumes. Store retained inventory plus nonnegative
+        // incoming amounts, avoiding a negative-inventory floor entirely.
         let sal_of = |e: End, k: usize| -> f64 {
             match e {
-                End::Cell(c) => cols[c].sal[k],
+                End::Cell(c) => {
+                    let volume = self.area[c][k] * self.cells[c].length;
+                    if volume > 0.0 {
+                        self.salt[c][k] / volume
+                    } else {
+                        0.0
+                    }
+                }
                 End::Port(pi) => match &bounds[pi] {
                     Boundary::Flow { salinity, .. } => *salinity,
                     _ => pcols[pi].as_ref().map_or(0.0, |col| col.sal[k]),
                 },
             }
         };
+        let tracer = self.tracer();
+        let dye_of = |e: End, k: usize| -> f64 {
+            match e {
+                End::Cell(c) => tracer[c][k],
+                End::Port(pi) => boundary_tracer[pi][k],
+            }
+        };
         let mut dvol = vec![vec![0.0; n]; self.cells.len()];
-        let mut dsalt = vec![vec![0.0; n]; self.cells.len()];
+        let mut salt_in = vec![vec![0.0; n]; self.cells.len()];
+        let mut tracer_in = vec![vec![0.0; n]; self.cells.len()];
         for (fi, face) in self.faces.iter().enumerate() {
             for k in 0..n {
                 let qq = q[fi][k];
                 let src = if qq >= 0.0 { face.from } else { face.to };
                 let vol = qq * h; // from -> to
-                let mut mass = vol * sal_of(src, k);
-                // Dispersion between the two sides, where both hold the layer.
-                if p.dispersion > 0.0 && qq.abs() > 0.0 {
-                    let (sl, sr) = (sal_of(face.from, k), sal_of(face.to, k));
-                    let e = p.dispersion * qq.abs() / face.dx * h;
-                    let cap = [face.from, face.to]
-                        .iter()
-                        .map(|s| match s {
-                            End::Cell(c) => self.area[*c][k] * self.cells[*c].length,
-                            End::Port(_) => f64::INFINITY,
-                        })
-                        .fold(f64::INFINITY, f64::min);
-                    mass += e.min(0.25 * cap) * (sl - sr);
-                }
-                for (end, sign) in [(face.from, -1.0), (face.to, 1.0)] {
+                let e = exchange[fi][k];
+                let mass = vol * sal_of(src, k) + e * (sal_of(face.from, k) - sal_of(face.to, k));
+                let dye = vol * dye_of(src, k) + e * (dye_of(face.from, k) - dye_of(face.to, k));
+                for (end, other, sign) in [(face.from, face.to, -1.0), (face.to, face.from, 1.0)] {
                     match end {
                         End::Cell(c) => {
                             dvol[c][k] += sign * vol;
-                            dsalt[c][k] += sign * mass;
+                            salt_in[c][k] +=
+                                (sign * vol).max(0.0) * sal_of(src, k) + e * sal_of(other, k);
+                            tracer_in[c][k] +=
+                                (sign * vol).max(0.0) * dye_of(src, k) + e * dye_of(other, k);
                         }
                         End::Port(pi) => {
                             // sign is the change to the port's side: +1 means into the port (out of the block).
-                            let t = &mut rep.ports[pi];
-                            if sign * vol > 0.0 {
-                                t.volume_out += sign * vol;
-                            } else {
-                                t.volume_in -= sign * vol;
-                            }
-                            if sign * mass > 0.0 {
-                                t.salt_out += sign * mass;
-                            } else {
-                                t.salt_in -= sign * mass;
-                            }
+                            rep.ports[pi].record(sign * vol, sign * mass, sign * dye);
+                            rep.port_layers[pi][k].record(sign * vol, sign * mass, sign * dye);
                         }
                     }
                 }
@@ -859,8 +1162,18 @@ impl Block {
         for c in 0..self.cells.len() {
             let len = self.cells[c].length;
             for k in 0..n {
+                let held = self.area[c][k] * len;
+                // The min guards only roundoff at exact donor exhaustion,
+                // not a negative scalar state: all incoming terms are >= 0.
+                debug_assert!(outward[c][k] <= held + 64.0 * f64::EPSILON * held.max(1.0));
+                let keep = if held > 0.0 {
+                    1.0 - (outward[c][k] / held).min(1.0)
+                } else {
+                    0.0
+                };
                 self.area[c][k] = (self.area[c][k] + dvol[c][k] / len).max(0.0);
-                self.salt[c][k] = (self.salt[c][k] + dsalt[c][k]).max(0.0);
+                self.salt[c][k] = self.salt[c][k] * keep + salt_in[c][k];
+                self.tracer[c][k] = self.tracer[c][k] * keep + tracer_in[c][k];
             }
         }
         // Between layers: entrainment, exchange, and mixing where unstable.
@@ -891,10 +1204,13 @@ impl Block {
                 let dv = (p.entrainment * du * bi * len * h).min(MAX_SHARE * vb);
                 if dv > 0.0 {
                     let dm = dv * sb;
+                    let dye = dv * (self.tracer[c][k + 1] / vb);
                     self.area[c][k] += dv / len;
                     self.area[c][k + 1] -= dv / len;
                     self.salt[c][k] += dm;
                     self.salt[c][k + 1] -= dm;
+                    self.tracer[c][k] += dye;
+                    self.tracer[c][k + 1] -= dye;
                 }
                 // Exchange: salt alone, never past the two layers' mean.
                 let ks = p.exchange
@@ -906,11 +1222,13 @@ impl Block {
                 if ks > 0.0 {
                     let (vk, vb) = (self.area[c][k] * len, self.area[c][k + 1] * len);
                     let (sk, sb) = (self.salt[c][k] / vk, self.salt[c][k + 1] / vb);
-                    let want = ks * bi * len * h * (sb - sk);
-                    let most = MAX_SHARE * (sb - sk).abs() * vk * vb / (vk + vb);
-                    let dm = want.clamp(-most, most);
+                    let e = (ks * bi * len * h).min(MAX_SHARE * vk * vb / (vk + vb));
+                    let dm = e * (sb - sk);
+                    let dye = e * (self.tracer[c][k + 1] / vb - self.tracer[c][k] / vk);
                     self.salt[c][k] += dm;
                     self.salt[c][k + 1] -= dm;
+                    self.tracer[c][k] += dye;
+                    self.tracer[c][k + 1] -= dye;
                 }
             }
         }
@@ -989,6 +1307,16 @@ impl Block {
     pub fn salt(&self) -> f64 {
         self.salt.iter().flatten().sum()
     }
+}
+
+/// A finite, dimensionally valid profile; coincident interfaces allow dry layers.
+fn valid_stack(level: f64, interfaces: &[f64], salinity: &[f64], n: usize) -> bool {
+    level.is_finite()
+        && interfaces.len() + 1 == n
+        && salinity.len() == n
+        && interfaces.iter().all(|v| v.is_finite())
+        && interfaces.windows(2).all(|w| w[0] >= w[1])
+        && salinity.iter().all(|v| v.is_finite() && *v >= 0.0)
 }
 
 /// A boundary a fraction `f` of the way from `a` to `b`.

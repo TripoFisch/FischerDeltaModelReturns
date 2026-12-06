@@ -1,0 +1,515 @@
+# The Bay reach (specification 7.3): NOAA's San Francisco Bay forecast system
+# (SFBOFS, an FVCOM model), fetched each cycle, cut where the rivers narrow
+# east of Chipps Island and past the Golden Gate, and coarsened for the compute
+# engine. Data only.
+
+reach = "bay"
+ofs = "sfbofs"
+cycles = [3, 9, 15, 21]   # UTC hours of NOAA's cycles
+forecast_hours = 48       # each cycle's forecast reaches this far
+days_back = 14            # the past published, like the Delta's
+
+# Past NOAA's forecast the Bay is carried on to the Delta's 14 days by a fit
+# (fdmr_plugins.fvcom.extend): at every node, tides plus a drift that grows
+# with Delta outflow and one that follows the wind (below), fitted to a year of NOAA's archive every 2 hours (chosen
+# 25 Nov 2026: covers wet and dry seasons; 73 GB fetched once, about 280 MB
+# kept). Delta outflow: CDEC's daily net Delta outflow index (station DTO).
+[extension]
+fit_days = 365
+fit_every_h = 2
+outflow = { source = "cdec", site = "DTO", duration = "D", parameter = "net_outflow" }
+
+# The wind term (issue #106; fdmr_plugins.fvcom.extend): offshore the current
+# that is not tide is mostly the wind's. In NOAA's model all the more so: no
+# current is imposed at its ocean boundary, only the level, so its offshore
+# currents that are not tide are made inside it by its wind, its density and
+# the boundary's tilt (#105, ref:sfbofs_ctl; regions/sf-bay-delta/offshore_sources.toml). Regressed on the pseudo-stress of
+# NOAA's own forecast wind (the wind its currents were driven by, kept with
+# every archived hour) at NDBC buoy 46026's place, 18 nmi west of the Gate
+# (position: NDBC's station page). Past NOAA's 48 hours the wind there is the
+# Weather Service's gridded forecast (its 2.5 km cell holding the buoy, MTR
+# 70,107, found from api.weather.gov/points on 29 Nov 2026; about 7 days ahead,
+# speed and direction), then the record's mean. Memory: 12 hours, FDMR's
+# empirical choice, within the "hours to a day" lag of the shelf currents
+# off northern California (ref:largier1993); every refit scores it, and the
+# others listed, on the last `test_days` held out (extension_check.json,
+# published as `extension_check`).
+[extension.wind]
+name = "San Francisco buoy, 18 nmi west (NDBC 46026)"
+lon = -122.838
+lat = 37.75
+forecast = { office = "MTR", x = 70, y = 107 }
+memory_h = 12.0
+try_memory_h = [6.0, 24.0, 48.0]
+test_days = 28
+
+# NOAA's net flow at Chipps Island is set by its own open tidal boundary near
+# Rio Vista, not by the river: checked 25 Nov 2026 on NOAA's own fine mesh, it
+# draws about 1,200 m3/s inland past Chipps and Benicia alike over two tidal
+# days (storage east of Chipps took only 27 m3/s of it; the rest leaves at its
+# eastern boundary, which swings +-6,300 m3/s with the tide), against a measured
+# Delta outflow of about 290 m3/s seaward. Every published hour is therefore
+# given a potential flow from the join's edges to the sea, so that its flow
+# across the join is DSM2's at that hour, tide and net alike
+# (fdmr_runner.bay.correct_outflow): the same water crosses from both sides.
+# Checked 25 Nov 2026 on 12-25 Nov: DSM2's tide at Rio Vista and Jersey Point
+# matches USGS's measured flow (correlation 0.955 and 0.975, 97% and 88% of
+# its size), so DSM2's is the flow kept at the join.
+
+# The mesh: NOAA's triangles kept west of `east_of`; east of it is the
+# Delta's (DSM2's). The whole of NOAA's ocean part is kept, out to its own open
+# boundary (issue #106, 29 Nov 2026): an arc from Point Reyes (-123.02 W,
+# 37.996 N) round past -122.93 W to the coast near Pacifica (-122.52 W, 37.59
+# N), 55-80 m deep along most of it, read from NOAA's mesh. Until then a cut at
+# -122.75 W ended it about 13 nmi out. The cut crosses each river where it has narrowed to one
+# channel: the Sacramento past Collinsville, the San Joaquin at Antioch, and
+# the south channel by Pittsburg. Moved there from Chipps Island (-121.915) on
+# 25 Nov 2026 (issue #2): east of Chipps the open water around Browns Island,
+# Winter Island and New York Slough was only DSM2's channel lines, so it was
+# drawn and tracked as lines through open water. Now every stretch of open
+# water is the mesh's and the network keeps only channels (38 of DSM2's
+# channels are the mesh's, 23 before). The join being nearer NOAA's eastern
+# boundary does not matter for the flow across it, which is DSM2's every hour
+# (below).
+[mesh]
+east_of = -121.79
+# Coarse node spacing: k times the size of NOAA's own triangles there, within
+# these limits (m); NOAA's mesh has 54,120 nodes. With the cut at -122.75 W,
+# 2, 80 and 2500 gave 5,492 nodes and 9,518 triangles (29 Nov 2026), and lost
+# 29 km2 of NOAA's water: narrow channels too thin for the spacing broke off,
+# among them the Oakland Estuary and Tidal Canal (6.2 km2), the tidal Petaluma
+# River (3.1 km2), Suisun Marsh's sloughs (6.2 km2) and the South Bay's.
+k = 2.0
+min_m = 80.0
+max_m = 2500.0
+# Narrow water (issues #117 and #47): each piece of NOAA's water of this many
+# m2 or more that the coarse triangles miss keeps NOAA's own nodes, and the
+# mesh is made again (fdmr_plugins.fvcom.mesh). 5 ha, the size the coverage
+# audit lists one by one (fdmr_runner.water_audit). With the whole ocean part
+# and the land below, checked 29 Nov 2026 on NOAA's mesh of 28 Nov: 8,429
+# nodes and 13,163 triangles (45 pieces of narrow water on 2,667 of NOAA's own
+# nodes); NOAA's water missed fell from 29 km2 to 2.1 km2, in slivers along
+# the shore under 5 ha each. The ocean part beyond -122.52 W has about 1,450
+# nodes (757 with the old cut). A day's flow file grows from 0.79 to 1.21 MB
+# (i16, before gzip), and its quality and layers files alike.
+native_m2 = 50000.0
+
+# Edges where water leaves the Bay for the ocean: west of the Golden Gate and
+# deeper than the coast there, in NOAA's own depth at each node. On NOAA's
+# mesh the open boundary is 17-80 m deep and the coast west of -122.52 W is
+# under 13 m (checked 29 Nov 2026), so these edges are NOAA's open boundary.
+[mesh.open_sea]
+west_of = -122.52
+deeper_than_m = 15.0
+
+# Islands NOAA's mesh runs its water over, cut out of it (issue #117): the
+# mapped islands of 5 ha or more inside its triangles (docs/coverage, 28 Nov
+# 2026). Every island that is a hole in NOAA's mesh (Alcatraz, Angel,
+# Treasure and Brooks Islands, Red Rock, the Marin Islands and the rest) stays
+# one in the coarse mesh. The rocks and islets under 5 ha that NOAA's mesh
+# covers (the Brothers, Seal Rocks, Mile Rock and others, each under 1 ha)
+# are smaller than its triangles there and are left as water. Outlines from
+# OpenStreetMap (ref:osm; © OpenStreetMap contributors, ODbL), simplified to
+# within 10 m.
+[[mesh.land]]
+name = "Ogilvie Island"
+osm = "way/680618589"
+outline = [[-122.02274, 37.46384], [-122.02179, 37.46316], [-122.02068, 37.4628], [-122.01957, 37.46277], [-122.01682, 37.46304], [-122.00458, 37.46538], [-122.0024, 37.46549], [-122.00204, 37.46578], [-122.00196, 37.46662], [-122.00202, 37.46673], [-122.0053, 37.46677], [-122.01017, 37.46631], [-122.01444, 37.46559]]
+
+[[mesh.land]]
+name = "Montezuma Island"
+osm = "way/762117870"
+outline = [[-121.84422, 38.07549], [-121.84347, 38.07591], [-121.84278, 38.07608], [-121.8407, 38.07609], [-121.84009, 38.07592], [-121.8385, 38.07515], [-121.8381, 38.07473], [-121.83761, 38.0745], [-121.83682, 38.07385], [-121.83704, 38.07354], [-121.83688, 38.07337], [-121.83659, 38.07342], [-121.8364, 38.07312], [-121.83608, 38.07323], [-121.83587, 38.073], [-121.83579, 38.07241], [-121.83592, 38.07197], [-121.83616, 38.07188], [-121.83712, 38.07235], [-121.83763, 38.07231], [-121.8379, 38.07251], [-121.83881, 38.07248], [-121.83948, 38.07283], [-121.83999, 38.07266], [-121.84049, 38.073], [-121.84146, 38.07323], [-121.84212, 38.07371], [-121.84325, 38.07399], [-121.84481, 38.07484], [-121.84485, 38.07503]]
+
+[[mesh.land]]
+name = "Chain Island"
+osm = "way/762117869"
+outline = [[-121.85731, 38.06857], [-121.85689, 38.06836], [-121.85611, 38.06851], [-121.85583, 38.06884], [-121.85555, 38.0689], [-121.8556, 38.06855], [-121.85523, 38.06869], [-121.85496, 38.06826], [-121.85432, 38.06824], [-121.8538, 38.06859], [-121.85382, 38.06824], [-121.85363, 38.06815], [-121.85348, 38.06836], [-121.85302, 38.06838], [-121.85281, 38.06822], [-121.85027, 38.06952], [-121.84976, 38.06959], [-121.84968, 38.06993], [-121.85069, 38.07044], [-121.85211, 38.07072], [-121.85482, 38.07074], [-121.85569, 38.07036], [-121.85559, 38.07024], [-121.85601, 38.07005], [-121.85602, 38.06991], [-121.8565, 38.06988], [-121.85786, 38.06916], [-121.85776, 38.06905], [-121.85831, 38.06868], [-121.85802, 38.06845]]
+
+# Edges on the cut hand over to the Delta (region.toml's delta-to-bay
+# handoff): the boundary edges within about a kilometre of it.
+[[mesh.handoffs]]
+id = "delta"
+east_of = -121.802
+
+# Salinity and temperature in layers as well as depth-averaged (issue #122):
+# NOAA's own 20 even sigma layers (read from its files' siglev, checked 28 Nov
+# 2026) remapped to these by conservative overlap (fdmr_plugins.layers), so
+# their depth mean is the depth-averaged field exactly. Interfaces are
+# fractions of the local depth, surface 0 to bed 1. Why this scheme:
+#  - sigma, as NOAA's own: every place has all three layers, on the shoals as
+#    in the channels, each following the bed, and no layer is ever empty;
+#  - three: the fewest that tell the water at the surface from the water at
+#    the bed with water between them. Stratification is the difference
+#    between the top and the bottom of the water, and that is what the
+#    layers are for;
+#  - equal thirds: each takes six or seven of NOAA's layers, so no published
+#    layer is one model cell, and the depth mean is the plain mean of the
+#    three. Judged against USGS's cruise profiles (tools/validation/bay_layers),
+#    which played no part in choosing it.
+[layers]
+scheme = "sigma"
+bounds = [0.0, 0.333333, 0.666667, 1.0]
+names = ["surface", "middle", "bed"]
+
+# The currents in views over the depth as well as depth-averaged (issue #111):
+# the surface view and the near-bed view, from NOAA's 20 sigma layers
+# (fdmr_plugins.fvcom.fields.views_of). A floating parcel (an oil, floating
+# debris) moves in the surface view, a sinking one in the near-bed view, a
+# dissolved one in the depth mean. The surface view is the top 2 m, or NOAA's
+# top layer where the water is deeper than 40 m and that layer is thicker.
+# FDMR's choice, with its reasons: what floats rides the top metre or so; the
+# HF radar the view is checked against measures the top 0.3-1 m (its 500 m to
+# 2 km products, #105); and 2 m takes in that much while staying well above the
+# bed wherever the water is more than a few metres deep. In the Bay's shallows (under 2 m) the surface view is the
+# whole water column. The near-bed view is NOAA's bottom sigma layer, a
+# twentieth of the depth: under 0.5 m on the flats, 5 m in the Gate. Mixing
+# between the views is #112's (3.0): a parcel stays in its view.
+[views]
+surface_m = 2.0
+
+# The waves, for what floats (issue #114): its surface Stokes drift
+# (fdmr_runner.waves; Kenyon 1969, ref:kenyon1969) on the sea's side of the
+# Golden Gate (exchange.toml [mouth]), where the swell is. Measured at the San
+# Francisco Bar buoy (CDIP 142, NDBC 46237, ref:cdip142: significant height,
+# average period, the direction they come from, every 30 minutes in NDBC's
+# standard file, fetched for its sea temperature already), then NOAA's
+# WaveWatch III forecast at the nearest point of its global 0.5-degree grid
+# (ref:ww3_global_erddap, PacIOOS's ERDDAP; about six days ahead), 37.5 N,
+# 123.0 W, 17 km off the Bar (#105, checked 29 Nov 2026).
+[waves]
+buoy = { source = "ndbc", site = "46237" }
+forecast = { server = "https://pae-paha.pacioos.hawaii.edu/erddap", dataset = "ww3_global", lat = 37.5, lon = 237.0 }
+
+# Salinity and temperature: NOAA's, corrected each day by the stations'
+# measured misfit (fdmr_runner.bay.correct_quality). NOAA's Bay reads far too
+# salty from Carquinez Strait into Suisun Bay (31 psu at Martinez against 14
+# measured, issue #6). Each day, at each station, the measured daily mean less
+# NOAA's at the station's node is spread over the mesh along the water,
+# weighted by inverse distance squared; past the last measured day each
+# station's mean misfit over its last three days is held. The summary in the
+# index gives each station's mean misfit, and the miss left there when the
+# correction is made from the other stations alone.
+#
+# Measured values are depth means where a station has two sensors (the mean of
+# the upper and lower), like the model's depth-averaged fields. Conductance is
+# turned to salinity by PSS-78. Stations and sensors: USGS's San Francisco Bay
+# continuous network and CDEC, checked 25 Nov 2026; coordinates from USGS
+# monitoring-locations and CDEC station pages.
+[quality]
+near_m = 2000.0  # a station further than this from every node is not used
+
+# Live stations beyond USGS and CDEC (issue #8; checked 26 Nov 2026 against
+# their own data). China Camp is the San Francisco Bay National Estuarine
+# Research Reserve's sonde, served live through NOAA NDBC (station SCQC1;
+# provisional values, salinity reported in psu). NOAA's tide stations at
+# Alameda, Richmond and Port Chicago measure water temperature, no salinity.
+# CeNCOOS's Carquinez, Tiburon and Fort Point sensors stopped reporting
+# (August 2024, September 2026, November 2023) and are not used. Positions:
+# NDBC's station page and CO-OPS's station metadata.
+# These four are checks only (`check_only`): tried as correction inputs on 26
+# Nov 2026, they made it worse. China Camp's sonde sits 1.4 m down in a marsh-
+# edge cove, 7.6 psu fresher than NOAA's model there, and spread into the open
+# water it doubled the miss at the Richmond-San Rafael Bridge when that is left
+# out (1.5 to 2.9 psu; over the 13 open-water stations, 2.9 to 3.1). The
+# harbour tide gauges disagree with the open-water bridge stations a few km
+# away (Richmond +0.34 degC against the bridge's -0.20). Kept out of the
+# correction, their miss after it is an independent check.
+[[quality.stations]]
+source = "ndbc"
+site = "SCQC1"
+name = "China Camp (SF Bay NERR)"
+lon = -122.460
+lat = 38.001
+salinity = ["salinity"]
+temperature = ["water_temperature"]
+check_only = true
+
+# The San Francisco Bar buoy (NDBC 46237, Scripps CDIP Waverider), in the
+# ocean west of the Golden Gate and inside the mesh: sea-surface temperature
+# only, from its standard file. Position: NDBC's station page.
+[[quality.stations]]
+source = "ndbc"
+site = "46237"
+name = "San Francisco Bar buoy (NDBC 46237)"
+lon = -122.634
+lat = 37.786
+file = "standard"
+temperature = ["water_temperature"]
+check_only = true
+
+# The San Francisco buoy (NDBC 46026), 18 nmi west of the Gate, inside the
+# mesh since it was carried out to NOAA's own ocean edge (issue #106): sea-
+# surface temperature from its standard file, a check on the offshore water.
+# Position: NDBC's station page (as overlays.toml).
+[[quality.stations]]
+source = "ndbc"
+site = "46026"
+name = "San Francisco buoy, 18 nmi west (NDBC 46026)"
+lon = -122.838
+lat = 37.75
+file = "standard"
+temperature = ["water_temperature"]
+check_only = true
+
+[[quality.stations]]
+source = "erddap:erddap.cencoos.org"
+server = "https://erddap.cencoos.org/erddap"
+site = "exploratorium-seabird"
+name = "Exploratorium, Pier 15 (CeNCOOS)"
+lon = -122.3967
+lat = 37.8025
+salinity = ["salinity"]
+temperature = ["water_temperature"]
+check_only = true
+
+[[quality.stations]]
+# SF State's Tiburon pier sonde: not reporting since 24 Sep 2026; used again
+# as soon as it reports (a station with no readings is passed over).
+source = "erddap:erddap.cencoos.org"
+server = "https://erddap.cencoos.org/erddap"
+site = "tiburon-water-tibc1"
+name = "Tiburon, Romberg Tiburon Center pier (CeNCOOS)"
+lon = -122.4467
+lat = 37.8915
+salinity = ["salinity"]
+temperature = ["water_temperature"]
+check_only = true
+
+[[quality.stations]]
+source = "noaa-tides"
+site = "9414750"
+name = "Alameda (NOAA)"
+lon = -122.30026
+lat = 37.771954
+temperature = ["water_temperature"]
+check_only = true
+
+[[quality.stations]]
+source = "noaa-tides"
+site = "9414863"
+name = "Richmond (NOAA)"
+lon = -122.4000
+lat = 37.9283
+temperature = ["water_temperature"]
+check_only = true
+
+[[quality.stations]]
+source = "noaa-tides"
+site = "9415144"
+name = "Port Chicago (NOAA)"
+lon = -122.0395
+lat = 38.0560
+temperature = ["water_temperature"]
+check_only = true
+
+[[quality.stations]]
+source = "usgs"
+site = "11455780"
+name = "Suisun Bay at Benicia Bridge"
+lon = -122.1266
+lat = 38.0449
+conductance = ["specific_conductance_upper", "specific_conductance_lower"]
+temperature = ["water_temperature_upper", "water_temperature_lower"]
+
+[[quality.stations]]
+source = "usgs"
+site = "11455820"
+name = "Carquinez Strait at Carquinez Bridge"
+lon = -122.2255
+lat = 38.0613
+conductance = ["specific_conductance_upper", "specific_conductance_lower"]
+temperature = ["water_temperature_upper", "water_temperature_lower"]
+
+[[quality.stations]]
+source = "usgs"
+site = "375607122264701"
+name = "San Francisco Bay at Richmond-San Rafael Bridge"
+lon = -122.4464
+lat = 37.9353
+conductance = ["specific_conductance_upper", "specific_conductance_lower"]
+temperature = ["water_temperature_upper", "water_temperature_lower"]
+
+[[quality.stations]]
+source = "usgs"
+site = "374938122251801"
+name = "San Francisco Bay at Alcatraz Island"
+lon = -122.4217
+lat = 37.8272
+conductance = ["specific_conductance"]
+temperature = ["water_temperature"]
+
+[[quality.stations]]
+source = "usgs"
+site = "374811122235001"
+name = "San Francisco Bay at Pier 17"
+lon = -122.3973
+lat = 37.803
+conductance = ["specific_conductance"]
+temperature = ["water_temperature"]
+
+[[quality.stations]]
+source = "usgs"
+site = "11162765"
+name = "San Francisco Bay at San Mateo Bridge"
+lon = -122.2508
+lat = 37.5844
+conductance = ["specific_conductance_upper", "specific_conductance_lower"]
+temperature = ["water_temperature_upper", "water_temperature_lower"]
+
+[[quality.stations]]
+source = "usgs"
+site = "373015122071000"
+name = "South San Francisco Bay at Dumbarton Bridge"
+lon = -122.1205
+lat = 37.5041
+conductance = ["specific_conductance_upper", "specific_conductance_lower"]
+temperature = ["water_temperature_upper", "water_temperature_lower"]
+
+[[quality.stations]]
+source = "cdec"
+site = "MRZ"
+name = "Martinez"
+lon = -122.140488
+lat = 38.027637
+conductance = ["specific_conductance", "specific_conductance_bottom"]
+temperature = ["water_temperature"]
+
+[[quality.stations]]
+source = "cdec"
+site = "PCT"
+name = "Port Chicago"
+lon = -121.999971
+lat = 38.056788
+conductance = ["specific_conductance", "specific_conductance_bottom"]
+temperature = ["water_temperature"]
+
+[[quality.stations]]
+source = "cdec"
+site = "GZL"
+name = "Grizzly Bay"
+lon = -122.038117
+lat = 38.12425
+conductance = ["specific_conductance", "specific_conductance_bottom"]
+temperature = ["water_temperature"]
+
+[[quality.stations]]
+source = "cdec"
+site = "MAL"
+name = "Mallard Island"
+lon = -121.92009
+lat = 38.042805
+conductance = ["specific_conductance", "specific_conductance_bottom"]
+temperature = ["water_temperature"]
+
+[[quality.stations]]
+source = "cdec"
+site = "CLL"
+name = "Collinsville"
+lon = -121.850123
+lat = 38.073981
+conductance = ["specific_conductance", "specific_conductance_bottom"]
+temperature = ["water_temperature"]
+
+[[quality.stations]]
+source = "cdec"
+site = "ANH"
+name = "Antioch"
+lon = -121.802963
+lat = 38.01783
+conductance = ["specific_conductance", "specific_conductance_bottom"]
+temperature = ["water_temperature"]
+
+# The Delta's net outflow across the join, checked every cycle against measured
+# outflow (fdmr_runner.bay.outflow_checks; published as `outflow_checks`), day
+# by day over the days published, split into dry and wet days. A day is dry
+# when Reclamation's net Delta consumptive use is at or above zero (no rain
+# running off). Checked 25 Nov 2026 over 5 Aug-24 Nov (issue #7): on 96 dry
+# days DSM2 averaged 171 m3/s against DWR's index 169, and USGS's Pittsburg
+# figure read about 130 above both (314; it sums tidally filtered net flows,
+# which carry large biases here: Rio Vista's reads about 25% high). From dry to
+# wet days USGS's figure rose about 90 and DSM2's 70 to 90, the index's 265: its
+# rain term overshoots (dsm2.toml [depletion]).
+[outflow_dry]
+source = "usbr-cvo"
+site = "DOUT"
+parameter = "ndcu"
+
+[[outflow_checks]]
+name = "DWR Net Delta Outflow Index"
+source = "cdec"
+site = "DTO"
+parameter = "net_outflow"
+
+[[outflow_checks]]
+name = "USGS combined Delta outflow at Pittsburg"
+source = "usgs"
+site = "380245121532301"
+parameter = "discharge_tidally_filtered"
+duration = "D"
+
+# The mesh's water level checked against NOAA's tide stations (issue #106):
+# Point Reyes, on the open coast inside NOAA's ocean part, and the Golden Gate
+# beside it for comparison. Each hourly series is taken about its own mean, as
+# the datums differ (the station's MLLW, the model's own); both are fetched
+# for the map (overlays.toml). Positions: CO-OPS's station metadata. NOAA
+# shifts its whole open boundary's subtidal level by Point Reyes's measured
+# offset (#105, ref:sfbofs_ctl), so there the check of the slow level is not
+# independent; the tide's is.
+[[level_checks]]
+name = "Point Reyes (NOAA 9415020)"
+source = "noaa-tides"
+site = "9415020"
+lon = -122.97361
+lat = 37.994167
+
+[[level_checks]]
+name = "San Francisco, Golden Gate (NOAA 9414290)"
+source = "noaa-tides"
+site = "9414290"
+lon = -122.46589
+lat = 37.806305
+
+# The mesh's currents checked against measured surface currents (issue #8):
+# the US IOOS high-frequency radar network's 500 m West Coast product, hourly,
+# through NOAA CoastWatch's ERDDAP (checked 26 Nov 2026: current to within
+# hours; licence "may be used and redistributed for free but is not intended
+# for legal use"; ref:hfradar; Terrill et al. 2006, Proc. MTS/IEEE Oceans,
+# ref:terrill2006). It covers the
+# Central Bay and the Golden Gate, 37.79-37.90 N; San Pablo Bay has none.
+# Box: south, north, west, east (degrees).
+[currents_check]
+provider = "ndbc_ncss"
+server = "https://dods.ndbc.noaa.gov/thredds/ncss/grid"
+dataset = "hfradar_uswc_500m"
+max_age_hours = 6
+fallbacks = [{provider = "erddap", server = "https://coastwatch.pfeg.noaa.gov/erddap", dataset = "ucsdHfrW500"}]
+box = [37.76, 37.93, -122.52, -122.33]
+near_m = 400.0
+
+# The same check offshore (issue #106), now that the mesh reaches NOAA's own
+# ocean edge: the network's 2 km West Coast product (ref:hfradar_w2; the top
+# metre), whose cells cover the Gulf of the Farallones out past the mesh
+# (#105, checked 29 Nov 2026: over the last 48 hours, 769 of its cells in
+# 37.3-38.2 N, -123.6 to -122.5 W held data at least half the hours, out to
+# -123.59). Its 6 km product was not being served that day; the 1 km product
+# reaches only 12 km out (-122.85). NOAA imposes no current at its open
+# boundary, so its offshore currents that are not tide are its own (#105,
+# ref:sfbofs_ctl): this check is what judges them. Scored as a whole and in
+# three boxes (south, north, west, east): the Gate and its bar, the Gulf, and
+# the water within about 15 km of NOAA's boundary. A cell counts if a mesh node
+# lies within `near_m`, half the cell.
+[[currents_checks]]
+name = "Offshore, 2 km radar"
+provider = "ndbc_ncss"
+server = "https://dods.ndbc.noaa.gov/thredds/ncss/grid"
+dataset = "hfradar_uswc_2km"
+max_age_hours = 6
+fallbacks = [{provider = "erddap", server = "https://coastwatch.pfeg.noaa.gov/erddap", dataset = "ucsdHfrW2"}]
+box = [37.55, 38.05, -123.05, -122.45]
+near_m = 1000.0
+regions = [
+  { name = "the Gate and its bar", box = [37.74, 37.86, -122.60, -122.45] },
+  { name = "the Gulf", box = [37.55, 38.05, -122.85, -122.60] },
+  { name = "near NOAA's boundary", box = [37.55, 38.05, -123.05, -122.85] },
+]

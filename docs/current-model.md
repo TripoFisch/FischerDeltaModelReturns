@@ -252,11 +252,20 @@ values are unchanged. Expanded MAE is 223.358 µS/cm for once-initialized versus
 samples and the interior, where 24-hour repeat is best. The changed aggregate
 does not justify promotion; 1,260 target timestamps remain pending.
 
-The proposed [Bay–Gate–coast experiment](design/gate-strait-coast.md) would
-replace a bounded strait section with the existing research multilayer momentum
-solver and connect it to a regional coastal domain. It is a design, not a
-published capability. Prescribed-boundary diagnostics come before genuine
-two-way coupling; vertical and lateral resolution are separate comparisons.
+The [Bay–Gate–coast experiment](design/gate-strait-coast.md) now has a bounded
+synthetic coupling prototype. The native layered solver carries one passive
+dissolved tracer and corrects a salt donor-budget defect. Python's existing
+`Layered.advance` signature and return shape are preserved; its salt numerics
+are corrected, so this is not a promise of identical previous results.
+Each accepted port/layer transfer is applied with opposite signs to the strait
+and an adjacent finite storage column. Those columns are Bay/coast test doubles,
+not regional momentum models, and their matched layer identities do not provide
+a general vertical remap. The [reviewed synthetic results](../tools/validation/gate_coupling_prototype/RESULTS.md)
+retain the original failure and show the corrected matrix completing, with
+spatial transport and timestep/Courant sensitivity still unresolved.
+No real-geometry replacement, production Gate/coast capability or
+observed-current improvement follows from this prototype; vertical and lateral
+resolution remain separate questions.
 
 ## Navigation
 

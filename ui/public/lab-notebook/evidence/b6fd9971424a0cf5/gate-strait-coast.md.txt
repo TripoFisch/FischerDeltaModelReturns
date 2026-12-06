@@ -1,0 +1,62 @@
+# Bay ↔ layered Golden Gate strait ↔ regional coast
+
+Status: proposed next experiment, 6 December 2026. This document changes no production model, boundary or parameter. It follows the [Gate operator assessment and evidence](../../tools/validation/gate_operator_ladder/README.md), its [mixed results and unsupported views](../../tools/validation/gate_operator_ladder/RESULTS.md), and the existing [N-layer salt-wedge prototype](salt-wedge.md).
+
+The intended replacement is a short, wide, deep, reversing Gate channel between the remaining Bay domain and a new nearshore/offshore module. Ports define the exchange; adding a port does not itself provide hydraulic feedback. The scientific question is whether this reduction improves independently observed exchange and profile structure while preserving the coupled budgets.
+
+## Domain ownership
+
+```mermaid
+flowchart LR
+    B[Remaining Bay domain] <--> G[Short layered Gate strait]
+    G <--> C[New regional nearshore/offshore module]
+    F[External far-field ocean boundaries] --> C
+```
+
+| Owner | Exclusive modeled water and interfaces |
+| --- | --- |
+| Bay | Water landward of a surveyed Bay–Gate cut; retains its other boundaries. Remove the Gate replacement's cells, storage, flux correction and particle ownership from the parent. |
+| Gate | Water between the Bay-side and ocean-side cuts, including its bathymetry and any declared lateral subdivisions. Owns its evolving free surface, layer volumes, momentum and transported inventories. |
+| Regional coast | Water seaward of the Gate cut within a separately declared nearshore/shelf domain. Replaces the existing carrier wherever their domains coincide; receives no duplicate Bay/Gate storage or particles. |
+
+Both sides of each internal cut use the same geometric face partition, or an explicit conservative intersection map. Every wet volume, flux face and parcel has one computational owner: no overlap, missing strip or simultaneous old/new carrier. Source datasets may overlap as forcing evidence without creating duplicate modeled water. Record cut coordinates, bathymetry, vertical extent, shore faces and all parent-cell removals in the experiment manifest.
+
+The new coast module can take tides, sea level, density profiles and compatible incoming characteristics from an external regional/global source at its far-field boundary. It need not model the whole Pacific. Boundary placement, reflection, truncation and sensitivity must be tested. A top-100-m carrier cannot silently stand for a full-depth strait budget; any lower boundary or omitted exchange needs an explicit model and ledger.
+
+## Diagnostic nesting versus two-way replacement
+
+A **prescribed-boundary diagnostic** drives Gate ports from retained Bay/ocean time series. It can test the strait solver and observation operator, but changes in Gate flow do not alter its parents. Report it as nested and one-way, even if flow reverses or particles travel both ways.
+
+A **two-way replacement** advances receiving and sending modules over a common exchange interval, allowing each to respond to the other's water-level/pressure and flux solution. Use a compatible characteristic/interface formulation or an iterated, rollback-capable solve; do not independently impose incompatible stage and discharge at the same subcritical boundary. Matching at each cut does not require the sea levels at the two ends of the Gate to be equal: their difference drives flow.
+
+The published Bay carrier is coarsened external SFBOFS output with corrections, not a prognostic Bay hydraulic solver. A source-field adapter cannot create two-way momentum response merely by accepting new port values. The genuine option therefore requires a demonstrated responsive Bay-side solver/adapter or an explicitly limited feedback formulation. Existing one-way roles are documented in [the block contract](../contract.md#9-how-it-maps-to-what-runs-today) and [current capabilities](../current-model.md).
+
+## Port contract and budgets
+
+| Quantity | Required contract at both cuts |
+| --- | --- |
+| Position and datum | Horizontal CRS, geographic realization, surveyed face geometry, bed and free-surface vertical datum, conversion provenance and validity interval. Preserve unsupported conversions; do not equate remote tide gauges or unrelated datums. |
+| Clock | UTC instants, averaging intervals, source epoch, exchange/substep bounds and missing-data policy. Integrate exchanges over the same interval rather than matching endpoint samples alone. |
+| Normal and components | One physical normal and tangent with opposite outward normals for neighboring owners; explicit EN/projected/along-channel transforms. Check signed normal discharge and reciprocal transfers under ebb and flood. |
+| Layers and water | Moving layer interfaces, wet areas, volumes and signed discharges. Remap **flux amounts** through actual wet cross-sectional overlap, not just concentrations or velocity. Sum layer transfers to the section transfer; retain simultaneous opposing layer flows and separate integrated in/out volumes. |
+| Salt and tracers | Exchange upwind inventories/loads with each water transfer; preserve conservative scalar mass and declared reaction/source terms. Practical-salinity × volume is a salt-content proxy, not automatically kilograms of salt. Record conversion, units and density assumptions. At net-zero discharge, keep opposing loads separately rather than dividing by zero to infer a concentration. |
+| Momentum and heat | Declare advective momentum, pressure traction and applied stress conventions at the cut, including the reduction to/from a channel section. Use equal/opposite interface contributions and record physical body/boundary sources separately. For heat, define temperature scale, density, heat capacity and reference energy; include surface/bottom heat fluxes or explicitly restrict the experiment to isothermal physics. |
+| Residual carry | Keep signed water, salt/tracer and heat discrepancies by port and step, iteration count and convergence status. Bound any carried residual against exchanged inventory, include it in total closure and expose the terminal carry. A finite-iteration mismatch is not exact same-step conservation; never erase it by concentration resets or silent final corrections. |
+
+Restart files must retain all layer states, interface history needed by the integrator, pending carries and source versions. Parcel transfers are additional bookkeeping, not evidence that ambient water, salt, heat or momentum closes.
+
+## Reuse and candidate resolution
+
+Reuse [`fdmr_math::layered`](../../crates/fdmr-math/src/layered.rs): it already evolves N-layer area, face momentum and salinity with density pressure, interfacial stress, entrainment, bed/bank friction, wind and reversing level ports. Its temperature is currently one block parameter, and its along-channel momentum is scalar. The [`Layered` Python binding](../../crates/fdmr-py/src/lib.rs) and [`layered.Coupled`](../../python/fdmr_plugins/layered.py) are starting points, not a deployed Gate/coast coupler. That coupler targets a Saint-Venant network and carries residual water to the next step; complete mesh-side momentum/heat and coupled scalar ledgers still need design and tests.
+
+Freeze **1, 2, 4 and 8 vertical layers** as a resolution comparison, with declared interface initialization, mixing laws, identical geometry/boundary evidence and comparable time/space accuracy. Four is a candidate, not an assumed optimum. More layers do not supply a missing mixing law or guarantee better predictions.
+
+Separate vertical from lateral resolution: compare a single section-wide stack with a small number of parallel lanes having explicit lateral water/salt/momentum exchange, or a small horizontal mesh with multiple layers. The existing prototype does not resolve transverse momentum, Coriolis-driven lateral circulation or headland gyres. A single stack cannot represent simultaneous north/south residual counterflow. Elias and Hansen report stronger ebb-dominant flow on the deeper northern side and smaller flood-dominant transport on the southern margin ([USGS, 2013](https://www.usgs.gov/publications/understanding-processes-controlling-sediment-transports-mouth-a-highly-energetic-inlet)); Erikson et al. also document cross-channel steering and eddies ([USGS-hosted primary paper](https://ca.water.usgs.gov/pubs/2013/EriksonEtAl2013.pdf)). These findings motivate a lateral control, not a prescribed fitted circulation pattern.
+
+## Gates before an observation-skill claim
+
+1. **Acquire supported inputs.** Obtain both cuts' bathymetry, stage/datum ties, actual time-bracketing velocity and density profiles, atmospheric forcing and uncertainty. Resolve observation clocks, acquisition averaging, geographic reference, component basis, quality and measured versus extrapolated support. The existing Gate audit has no fully observed published-view kernel and no admitted historical crossing-hour correction series; neither can be filled by assumption.
+2. **Freeze the comparison.** Declare ownership, operators, masks, initial/spin-up conditions, closures, layer/lateral candidates, refinement levels and stopping criteria before scores. Keep raw source currents, zero/simple controls and the existing native/uniform diagnostics. Any fitting uses a separate training period; the exposed February campaign cannot become proof of a tuned gain.
+3. **Verify numerics and coupling.** Extend existing still-water, arrested-wedge, wind and reversing-port tests to moving/vanishing layers, density fronts and simultaneous opposing flows. Check water/scalar positivity, constant-tracer preservation, reciprocal face transfers, terminal carry, restart identity and external/internal wave behavior. Refine timestep, along-channel spacing, layers, lateral representation and coupling tolerance independently; assess momentum/energy changes with their stated source terms.
+4. **Score observations and harms.** Use actual physical-depth and acquisition-support operators, full section discharge where measured, and separate north/south, ebb/flood, slack, depth and stratification panels. Retain failures, missing coverage, all transect harms and equal-profile/section weighting. Test independent dates and forcing regimes; distinguish solver error, boundary error and observation uncertainty.
+5. **Consider replacement only afterward.** Require reproducible source receipts, budgets and materially useful held-out skill, with a documented unsupported-case policy. A successful diagnostic, budget closure or selected four-layer fit alone does not authorize or demonstrate production capability.

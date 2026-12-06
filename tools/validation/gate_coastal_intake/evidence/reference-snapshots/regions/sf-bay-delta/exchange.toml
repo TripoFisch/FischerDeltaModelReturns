@@ -1,0 +1,100 @@
+# What the Bay draws in from the sea and what leaves for good (issue #110):
+# parcel runs on the Bay mesh's published fields after each night's cycle
+# (fdmr_runner.exchange; runner/schedule/cycle.sh nightly). Data only.
+
+reach = "bay"
+
+# The open sea, for the runs on the Bay alone: the edge sets of the Bay mesh
+# past which water has left for the ocean. NOAA's own open boundary, while the
+# mesh has it, and the line 7.5 km inside it where the coastal reach takes
+# over (coast.toml [join], #113): the Bay mesh is published only to that line.
+# The runs back in time (the flood's catchment, the water's age) are on the
+# Bay alone, so water that crossed the line is counted as from the sea.
+sea = ["open", "coast"]
+
+# The reaches the runs forward in time join to the Bay (#161), as the browser
+# joins them: water that crosses the line into the coast's water carries on
+# there and can come back on a later flood. The return fraction is also run
+# on the Bay alone with the same seeds (`returned_alone`): the difference is
+# the coast's share of the water that returns. The cycle passes each reach's
+# work dir (`--with-reach coast=...`); without it the runs are on the Bay alone.
+join = ["coast"]
+
+# The mouth: a line across the Golden Gate under the bridge, from Fort Point
+# to Lime Point, run a little onto the land at both ends so that it crosses
+# all the water (positions from the map, FDMR's), and a point in the Bay
+# (off Alcatraz) to say which side is the Bay's.
+[mouth]
+name = "the Golden Gate"
+line = [[-122.4768, 37.8085], [-122.4790, 37.8290]]
+inside = [-122.42, 37.83]
+
+# Return fraction: each ebb's water seeded on the line, 1,000 parcels an ebb,
+# followed through the next three floods (FDMR's: 1,000 parcels give a
+# fraction to within about 1.5% at one standard error).
+[return]
+parcels_per_ebb = 1000
+floods = 3
+
+# The flood's catchment: each flood of the last 7 days, 500 parcels, traced
+# back 6, 12 and 24 hours (issue #110's lags).
+[catchment]
+days = 7
+parcels_per_flood = 500
+lags_h = [6, 12, 24]
+
+# Water age: 500 parcels by volume in each bay, traced back over the record:
+# the published days, then (#167) the 180 days before them from the archive
+# of NOAA's nowcasts every 2 hours the Bay's runner keeps for its extension
+# (bay.toml [extension] fit_days, fit_every_h), its net flow from the Delta
+# set to the measured outflow ([drivers] outflow). Most of three of the four
+# bays' water was older than the 14 published days (#167's first run); 180
+# days is FDMR's choice, within the archive's year. Gaps of up to 12 hours (6
+# archived times) are filled linearly; the record starts after a longer one.
+[age]
+parcels_per_bay = 500
+record_days = 180
+archive_step_h = 2.0
+max_gap_h = 12.0
+
+# Each tide's drivers beside its return fraction: the Delta's outflow (CDEC's
+# daily net Delta outflow index, as bay.toml [extension]) and the alongshore
+# wind at the San Francisco buoy (NDBC 46026, fetched for the map), its
+# component toward 330 degrees true, the coast's direction from Pescadero to
+# Point Reyes measured on the map (FDMR's).
+[drivers]
+outflow = { source = "cdec", site = "DTO", parameter = "net_outflow" }
+wind = { source = "ndbc", site = "46026", alongshore_deg = 330.0 }
+
+# The bays, as boxes (lon, lat corners) on the Bay's side of the mouth; their
+# edges in round numbers at the bridges that part them, FDMR's: the Bay Bridge
+# (about 37.80 N) between Central and South Bay, the Richmond-San Rafael
+# Bridge (37.93 N) between Central and San Pablo Bay, the Carquinez Bridge
+# (-122.225) between San Pablo Bay and Carquinez Strait and Suisun Bay.
+[[bays]]
+name = "Central Bay"
+polygon = [[-122.56, 37.80], [-122.28, 37.80], [-122.28, 37.93], [-122.56, 37.93]]
+
+[[bays]]
+name = "South Bay"
+polygon = [[-122.45, 37.40], [-121.90, 37.40], [-121.90, 37.80], [-122.45, 37.80]]
+
+[[bays]]
+name = "San Pablo Bay"
+polygon = [[-122.56, 37.93], [-122.225, 37.93], [-122.225, 38.25], [-122.56, 38.25]]
+
+[[bays]]
+name = "Suisun Bay and Carquinez Strait"
+polygon = [[-122.225, 37.98], [-121.78, 37.98], [-121.78, 38.25], [-122.225, 38.25]]
+
+# Residence time, exposure time and the return coefficient (#197): water
+# released at high water at spring and at neap tide (the ebbs of the largest
+# and the smallest tidal range at the mouth in the record), from points 1.5 km
+# apart over the Bay, 8 parcels at each, run on to the end of the record on
+# the Bay and the coast together. A tide is taken only if it leaves at least 5
+# days of record after it. All three FDMR's choices, set by what one nightly
+# run can afford (docs/run-times.md).
+[timescales]
+spacing_m = 1500.0
+per_point = 8
+min_days = 5.0

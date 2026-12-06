@@ -79,6 +79,15 @@ jobs:
         working-directory: .
       - run: python tools/validation/gate_operator_ladder/reproduce.py
         working-directory: .
+      # The research Gate coupler must use this build, never silently skip on
+      # an older wheel. Offline evidence checks include failed trials.
+      - run: python -c "import fdmr_py; assert hasattr(fdmr_py.Layered, 'advance_transport')"
+      - run: python -m pytest -q -rs --import-mode=importlib tools/validation/gate_coupling_prototype tools/validation/gate_coastal_intake
+        working-directory: .
+      - run: python tools/validation/gate_coupling_prototype/reproduce.py
+        working-directory: .
+      - run: python tools/validation/gate_coastal_intake/inventory.py --check
+        working-directory: .
       - run: python tools/validation/sacramento_budget_followup/audit.py tools/validation/sacramento_budget_followup/evidence
         working-directory: .
       - run: python tools/validation/salinity_live_verification/audit.py tools/validation/salinity_live_verification/evidence/captures/20261206T03 tools/validation/salinity_prospective_contest/evidence
@@ -120,6 +129,10 @@ jobs:
       - run: cargo fmt --check
       - run: cargo clippy --all-targets -- -D warnings
       - run: cargo test --release
+      # Keep the optional layered prototype covered independently of workspace
+      # feature unification through the Python extension.
+      - run: cargo clippy -p fdmr-math --all-targets --features layered -- -D warnings
+      - run: cargo test --release -p fdmr-math --features layered layered
 
   ui:
     name: UI (compute engine in WebAssembly, type check, build)
