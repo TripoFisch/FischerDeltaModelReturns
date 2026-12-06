@@ -1,6 +1,6 @@
 # What this version actually models
 
-Reviewed against the source and regional settings on **5 December 2026**. This
+Reviewed against the source and regional settings on **6 December 2026**. This
 page separates the default model, selectable alternatives and research. A feature
 being present in the repository is not proof that a published cycle used it:
 inspect that cycle's `index.json`, model-version selection and input provenance.
@@ -245,12 +245,25 @@ seven-pair score is unchanged. Subsequent reports separate expanded support,
 fixed support and revised observations instead of treating a changing aggregate
 as an improvement to the forecast.
 
-The actual 05:05 UTC capture now verifies 39 supplemental-baseline pairs at
-seven sites over 15–105 minutes of lead. All earlier seven and nineteen accepted
-values are unchanged. Expanded MAE is 223.358 µS/cm for once-initialized versus
-226.738 for free/native forecasts. Initialization still harms both fixed earlier
-samples and the interior, where 24-hour repeat is best. The changed aggregate
-does not justify promotion; 1,260 target timestamps remain pending.
+The [scheduled observation arrivals](https://tripofisch.com/sturgeon/lab-notebook/salinity-arrivals-20261206.html)
+now include the actual 09:05 UTC capture: 172 supplemental-baseline pairs across
+all eight sites, with accepted target times 03:15–08:45 UTC. All 123 T08 and 39
+T05 pairs remain unchanged; added station/time support changes the aggregate.
+MAE is 332.06 µS/cm for the free run, 349.44 for once-initialized, 336.86 for
+native cadence and 228.28 for 24-hour repeat. Initialization's small early
+aggregate advantage has disappeared. The original stored-baseline ANH cohort
+is scored separately, and repeat also wins there. These correlated early hours
+do not establish later-lead skill. Empty horizons and all harms remain visible.
+
+The frozen hydraulic carrier ends December 19 at 08:00 UTC, supplying 317 of
+the requested 336 hours from this experiment's December 6 03:00 UTC origin.
+Its operational driver used Pacific midnight plus fourteen days; a later
+research origin exposes the 19-hour gap. This is a carrier-clock limit, not a
+finding about an external provider's forecast horizon. The frozen contest is
+unchanged; [issue #267](https://github.com/TripoFisch/FischerDeltaModelReturns/issues/267)
+tracks origin-relative coverage and explicit per-source validity for future
+issuances. The bounded remote observation timer continues independently of
+the laptop and retains actual acquisition times and revisions.
 
 The [Bay–Gate–coast experiment](design/gate-strait-coast.md) now has a bounded
 synthetic coupling prototype. The native layered solver carries one passive
