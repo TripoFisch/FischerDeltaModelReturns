@@ -1,0 +1,1560 @@
+{
+  "schema": 1,
+  "classification": "Retrospective joint accounting diagnostic on five previously seen events; source-availability follow-up; no forecast validation",
+  "declaration": {
+    "started_utc": "2026-12-06T02:33:26.131155+00:00",
+    "freeze": {
+      "frozen_at_utc": "2026-12-06T02:30:12.026272+00:00",
+      "plan_sha256": "d0879c14fe634adc053ef0d8183610cfbba73890cbee0bbd7ec07853ff735c78",
+      "prior_inputs": {
+        "sacramento_storage_operations/results/20261204-full-results.json.gz": "71866c050176c1aa53bd69be33c42159d4cfa83fa14ea2c1e3c88888c0b07e2c",
+        "river_measurement_audit/results_summary.json": "5e25aa46fa7ce6a16f5a3323c8df5e0da75172f9d65b663b26a78181eeb806d7",
+        "river_budget_attribution/plan.json": "850f17ab15b970cc9639a6b8ad41fe16ddbdad0f17774480564f1d4d1d09f906",
+        "sacramento_storage_operations/source-audit.json": "60b7b74e8532940f48d3035d19b10fc282c5bec792ef0f74742acb1e52684d26",
+        "river_measurement_audit/source-audit.json": "a5f8598dd09f7c51e80345348412129e7edfd61f072af4540ca360f7b2f15d88"
+      },
+      "outcome_exposure": "Prior results known; no new joint-storage fractional-envelope results inspected before this freeze; public metadata search preceded freeze."
+    },
+    "code_sha256": {
+      "model.py": "2e77e3e664b876b43cddf249203bfac8f540255ab16b7dba5126cbcec954f5ee",
+      "run.py": "de6454efb8408d6d2d73a0f79ac7baebaecf64d6acaa150d15266895175541a0"
+    }
+  },
+  "windows": {
+    "pre_origin_72h": {
+      "hours": 68.25,
+      "mask_sha256": "d59c720b076bece9562b4f8a426d23cadae801c3085cc6a2cfed09efdce2e6ec",
+      "interval_count": 273,
+      "signed_boundary_m3": {
+        "11390500": 48388167.25856871,
+        "feather_below_yuba": 22453740.14863634,
+        "bear": 2793038.6764766364,
+        "CDR": 1607922.579245184,
+        "RCS": 69319.64045721601,
+        "FWB": 0.0,
+        "BSL": 3055836.5692952834,
+        "11425500": 83800309.46743298
+      },
+      "absolute_boundary_m3": {
+        "11390500": 48388167.25856871,
+        "feather_below_yuba": 22453740.14863634,
+        "bear": 2793038.6764766364,
+        "CDR": 1607922.579245184,
+        "RCS": 271659.67995190254,
+        "FWB": 0.0,
+        "BSL": 3055836.5692952834,
+        "11425500": 83800309.46743298
+      },
+      "cases": {
+        "zero_storage": {
+          "storage_change_m3": {
+            "wilkins_verona": 0.0,
+            "verona_freeport": 0.0,
+            "wilkins_freeport": 0.0
+          },
+          "residual_m3": {
+            "wilkins_verona": -5570923.875668037,
+            "verona_freeport": -197382.5791695267,
+            "wilkins_freeport": -5768306.454837563
+          },
+          "residual_m3s": {
+            "wilkins_verona": -22.673682847651758,
+            "verona_freeport": -0.8033479005678742,
+            "wilkins_freeport": -23.477030748219633
+          },
+          "absolute_residual_reduction_m3s": {
+            "wilkins_verona": 0.0,
+            "verona_freeport": 0.0,
+            "wilkins_freeport": 0.0
+          },
+          "upper_joint_sensitivity": {
+            "residual_m3": -5570923.875668035,
+            "scenarios": [
+              {
+                "fraction": 0.02,
+                "lower_m3": -8818337.363260176,
+                "upper_m3": -2323510.388075894,
+                "includes_zero": false,
+                "lower_m3s": -35.89066895913788,
+                "upper_m3s": -9.456696736165625
+              },
+              {
+                "fraction": 0.05,
+                "lower_m3": -13689457.594648387,
+                "upper_m3": 2547609.8433123166,
+                "includes_zero": true,
+                "lower_m3s": -55.71614812636706,
+                "upper_m3s": 10.36878243106356
+              },
+              {
+                "fraction": 0.08,
+                "lower_m3": -18560577.8260366,
+                "upper_m3": 7418730.074700528,
+                "includes_zero": true,
+                "lower_m3s": -75.54162729359625,
+                "upper_m3s": 30.194261598292748
+              },
+              {
+                "fraction": 0.1,
+                "lower_m3": -21807991.313628737,
+                "upper_m3": 10666143.562292669,
+                "includes_zero": true,
+                "lower_m3s": -88.75861340508236,
+                "upper_m3s": 43.41124770977887
+              },
+              {
+                "fraction": 0.15,
+                "lower_m3": -29926525.032609086,
+                "upper_m3": 18784677.28127302,
+                "includes_zero": true,
+                "lower_m3s": -121.80107868379767,
+                "upper_m3s": 76.45371298849417
+              }
+            ],
+            "required_common_adverse_fraction": 0.03430991400974138
+          },
+          "exterior_cancellation_error_m3": 0.0
+        },
+        "width_p10": {
+          "storage_change_m3": {
+            "wilkins_verona": -2351438.7187492936,
+            "verona_freeport": -1065184.7528262064,
+            "wilkins_freeport": -3416623.4715755
+          },
+          "residual_m3": {
+            "wilkins_verona": -3219485.156918743,
+            "verona_freeport": 867802.1736566797,
+            "wilkins_freeport": -2351682.9832620635
+          },
+          "residual_m3s": {
+            "wilkins_verona": -13.103317691976976,
+            "verona_freeport": 3.531958378741065,
+            "wilkins_freeport": -9.571359313235911
+          },
+          "absolute_residual_reduction_m3s": {
+            "wilkins_verona": 9.57036515567478,
+            "verona_freeport": -2.728610478173191,
+            "wilkins_freeport": 13.90567143498372
+          },
+          "upper_joint_sensitivity": {
+            "residual_m3": -3219485.1569187413,
+            "scenarios": [
+              {
+                "fraction": 0.02,
+                "lower_m3": -6466898.644510882,
+                "upper_m3": 27928.33067339938,
+                "includes_zero": true,
+                "lower_m3s": -26.320303803463094,
+                "upper_m3s": 0.11366841950915499
+              },
+              {
+                "fraction": 0.05,
+                "lower_m3": -11338018.875899093,
+                "upper_m3": 4899048.56206161,
+                "includes_zero": true,
+                "lower_m3s": -46.14578297069228,
+                "upper_m3s": 19.93914758673834
+              },
+              {
+                "fraction": 0.08,
+                "lower_m3": -16209139.107287304,
+                "upper_m3": 9770168.793449821,
+                "includes_zero": true,
+                "lower_m3s": -65.97126213792147,
+                "upper_m3s": 39.764626753967526
+              },
+              {
+                "fraction": 0.1,
+                "lower_m3": -19456552.594879445,
+                "upper_m3": 13017582.281041961,
+                "includes_zero": true,
+                "lower_m3s": -79.1882482494076,
+                "upper_m3s": 52.98161286545365
+              },
+              {
+                "fraction": 0.15,
+                "lower_m3": -27575086.313859794,
+                "upper_m3": 21136116.00002231,
+                "includes_zero": true,
+                "lower_m3s": -112.23071352812289,
+                "upper_m3s": 86.02407814416895
+              }
+            ],
+            "required_common_adverse_fraction": 0.019827996460690275
+          },
+          "exterior_cancellation_error_m3": 0.0
+        },
+        "width_median": {
+          "storage_change_m3": {
+            "wilkins_verona": -2529372.4335288946,
+            "verona_freeport": -1115869.8002559075,
+            "wilkins_freeport": -3645242.2337848023
+          },
+          "residual_m3": {
+            "wilkins_verona": -3041551.442139142,
+            "verona_freeport": 918487.2210863808,
+            "wilkins_freeport": -2123064.221052761
+          },
+          "residual_m3s": {
+            "wilkins_verona": -12.379126748633057,
+            "verona_freeport": 3.738246728068298,
+            "wilkins_freeport": -8.640880020564758
+          },
+          "absolute_residual_reduction_m3s": {
+            "wilkins_verona": 10.294556099018699,
+            "verona_freeport": -2.9348988275004237,
+            "wilkins_freeport": 14.836150727654873
+          },
+          "upper_joint_sensitivity": {
+            "residual_m3": -3041551.4421391403,
+            "scenarios": [
+              {
+                "fraction": 0.02,
+                "lower_m3": -6288964.9297312815,
+                "upper_m3": 205862.04545300035,
+                "includes_zero": true,
+                "lower_m3s": -25.596112860119177,
+                "upper_m3s": 0.8378593628530743
+              },
+              {
+                "fraction": 0.05,
+                "lower_m3": -11160085.16111949,
+                "upper_m3": 5076982.276841211,
+                "includes_zero": true,
+                "lower_m3s": -45.42159202734835,
+                "upper_m3s": 20.66333853008226
+              },
+              {
+                "fraction": 0.08,
+                "lower_m3": -16031205.392507702,
+                "upper_m3": 9948102.508229423,
+                "includes_zero": true,
+                "lower_m3s": -65.24707119457754,
+                "upper_m3s": 40.48881769731145
+              },
+              {
+                "fraction": 0.1,
+                "lower_m3": -19278618.880099844,
+                "upper_m3": 13195515.995821562,
+                "includes_zero": true,
+                "lower_m3s": -78.46405730606367,
+                "upper_m3s": 53.70580380879756
+              },
+              {
+                "fraction": 0.15,
+                "lower_m3": -27397152.599080194,
+                "upper_m3": 21314049.71480191,
+                "includes_zero": true,
+                "lower_m3s": -111.50652258477898,
+                "upper_m3s": 86.74826908751287
+              }
+            ],
+            "required_common_adverse_fraction": 0.018732147623087933
+          },
+          "exterior_cancellation_error_m3": 0.0
+        },
+        "width_p90": {
+          "storage_change_m3": {
+            "wilkins_verona": -2961304.345307216,
+            "verona_freeport": -1277370.8964530665,
+            "wilkins_freeport": -4238675.241760283
+          },
+          "residual_m3": {
+            "wilkins_verona": -2609619.5303608207,
+            "verona_freeport": 1079988.3172835398,
+            "wilkins_freeport": -1529631.2130772807
+          },
+          "residual_m3s": {
+            "wilkins_verona": -10.62116210973065,
+            "verona_freeport": 4.3955568469008535,
+            "wilkins_freeport": -6.225605262829795
+          },
+          "absolute_residual_reduction_m3s": {
+            "wilkins_verona": 12.052520737921107,
+            "verona_freeport": -3.59220894633298,
+            "wilkins_freeport": 17.251425485389838
+          },
+          "upper_joint_sensitivity": {
+            "residual_m3": -2609619.530360819,
+            "scenarios": [
+              {
+                "fraction": 0.02,
+                "lower_m3": -5857033.01795296,
+                "upper_m3": 637793.9572313218,
+                "includes_zero": true,
+                "lower_m3s": -23.83814822121677,
+                "upper_m3s": 2.5958240017554814
+              },
+              {
+                "fraction": 0.05,
+                "lower_m3": -10728153.249341171,
+                "upper_m3": 5508914.188619533,
+                "includes_zero": true,
+                "lower_m3s": -43.66362738844595,
+                "upper_m3s": 22.421303168984668
+              },
+              {
+                "fraction": 0.08,
+                "lower_m3": -15599273.480729382,
+                "upper_m3": 10380034.420007743,
+                "includes_zero": true,
+                "lower_m3s": -63.48910655567514,
+                "upper_m3s": 42.24678233621385
+              },
+              {
+                "fraction": 0.1,
+                "lower_m3": -18846686.96832152,
+                "upper_m3": 13627447.907599885,
+                "includes_zero": true,
+                "lower_m3s": -76.70609266716126,
+                "upper_m3s": 55.46376844769998
+              },
+              {
+                "fraction": 0.15,
+                "lower_m3": -26965220.68730187,
+                "upper_m3": 21745981.626580235,
+                "includes_zero": true,
+                "lower_m3s": -109.74855794587656,
+                "upper_m3s": 88.50623372641527
+              }
+            ],
+            "required_common_adverse_fraction": 0.01607198800110776
+          },
+          "exterior_cancellation_error_m3": -2.3283064365386963e-10
+        }
+      },
+      "uncertainty_scope": "Deterministic measured-flow scenarios conditional on each old geometry; not confidence intervals or total uncertainty bounds."
+    },
+    "release_pulse": {
+      "hours": 186.0,
+      "mask_sha256": "32725ff036ca8f04d8f5e9153ded5deae9580179b43dd734c2cc993f08ba5b25",
+      "interval_count": 744,
+      "signed_boundary_m3": {
+        "11390500": 197954211.35168874,
+        "feather_below_yuba": 146860322.67845756,
+        "bear": 23737585.763195463,
+        "CDR": 5478583.488436915,
+        "RCS": 3130253.242139059,
+        "FWB": 0.0,
+        "BSL": 8909153.87879209,
+        "11425500": 365108075.3978727
+      },
+      "absolute_boundary_m3": {
+        "11390500": 197954211.35168874,
+        "feather_below_yuba": 146860322.67845756,
+        "bear": 23737585.763195463,
+        "CDR": 5478583.488436915,
+        "RCS": 3249357.7709727287,
+        "FWB": 0.0,
+        "BSL": 8909153.87879209,
+        "11425500": 365108075.3978727
+      },
+      "cases": {
+        "zero_storage": {
+          "storage_change_m3": {
+            "wilkins_verona": 0.0,
+            "verona_freeport": 0.0,
+            "wilkins_freeport": 0.0
+          },
+          "residual_m3": {
+            "wilkins_verona": 14701528.520559017,
+            "verona_freeport": 5760156.300051451,
+            "wilkins_freeport": 20461684.820610467
+          },
+          "residual_m3s": {
+            "wilkins_verona": 21.95568775471777,
+            "verona_freeport": 8.602383960650315,
+            "wilkins_freeport": 30.558071715368083
+          },
+          "absolute_residual_reduction_m3s": {
+            "wilkins_verona": 0.0,
+            "verona_freeport": 0.0,
+            "wilkins_freeport": 0.0
+          },
+          "upper_joint_sensitivity": {
+            "residual_m3": 14701528.520559024,
+            "scenarios": [
+              {
+                "fraction": 0.02,
+                "lower_m3": -324417.2860292997,
+                "upper_m3": 29727474.32714735,
+                "includes_zero": true,
+                "lower_m3s": -0.4844941547629924,
+                "upper_m3s": 44.39586966419855
+              },
+              {
+                "fraction": 0.05,
+                "lower_m3": -22863335.99591179,
+                "upper_m3": 52266393.03702983,
+                "includes_zero": true,
+                "lower_m3s": -34.144767018984155,
+                "upper_m3s": 78.0561425284197
+              },
+              {
+                "fraction": 0.08,
+                "lower_m3": -45402254.705794275,
+                "upper_m3": 74805311.74691232,
+                "includes_zero": true,
+                "lower_m3s": -67.80503988320531,
+                "upper_m3s": 111.71641539264085
+              },
+              {
+                "fraction": 0.1,
+                "lower_m3": -60428200.5123826,
+                "upper_m3": 89831257.55350065,
+                "includes_zero": true,
+                "lower_m3s": -90.24522179268608,
+                "upper_m3s": 134.15659730212164
+              },
+              {
+                "fraction": 0.15,
+                "lower_m3": -97993065.02885339,
+                "upper_m3": 127396122.06997144,
+                "includes_zero": true,
+                "lower_m3s": -146.34567656638797,
+                "upper_m3s": 190.25705207582354
+              }
+            ],
+            "required_common_adverse_fraction": 0.019568190528296656
+          },
+          "exterior_cancellation_error_m3": 0.0
+        },
+        "width_p10": {
+          "storage_change_m3": {
+            "wilkins_verona": 13098830.385497164,
+            "verona_freeport": 14355800.670741215,
+            "wilkins_freeport": 27454631.05623838
+          },
+          "residual_m3": {
+            "wilkins_verona": 1602698.1350618526,
+            "verona_freeport": -8595644.370689765,
+            "wilkins_freeport": -6992946.235627912
+          },
+          "residual_m3s": {
+            "wilkins_verona": 2.3935157333659687,
+            "verona_freeport": -12.836983827194988,
+            "wilkins_freeport": -10.44346809382902
+          },
+          "absolute_residual_reduction_m3s": {
+            "wilkins_verona": 19.5621720213518,
+            "verona_freeport": -4.2345998665446745,
+            "wilkins_freeport": 20.11460362153906
+          },
+          "upper_joint_sensitivity": {
+            "residual_m3": 1602698.13506186,
+            "scenarios": [
+              {
+                "fraction": 0.02,
+                "lower_m3": -13423247.671526464,
+                "upper_m3": 16628643.941650184,
+                "includes_zero": true,
+                "lower_m3s": -20.04666617611479,
+                "upper_m3s": 24.83369764284675
+              },
+              {
+                "fraction": 0.05,
+                "lower_m3": -35962166.38140895,
+                "upper_m3": 39167562.65153267,
+                "includes_zero": true,
+                "lower_m3s": -53.70693904033595,
+                "upper_m3s": 58.49397050706791
+              },
+              {
+                "fraction": 0.08,
+                "lower_m3": -58501085.091291435,
+                "upper_m3": 61706481.361415155,
+                "includes_zero": true,
+                "lower_m3s": -87.3672119045571,
+                "upper_m3s": 92.15424337128906
+              },
+              {
+                "fraction": 0.1,
+                "lower_m3": -73527030.89787976,
+                "upper_m3": 76732427.16800348,
+                "includes_zero": true,
+                "lower_m3s": -109.80739381403788,
+                "upper_m3s": 114.59442528076984
+              },
+              {
+                "fraction": 0.15,
+                "lower_m3": -111091895.41435055,
+                "upper_m3": 114297291.68447427,
+                "includes_zero": true,
+                "lower_m3s": -165.90784858773978,
+                "upper_m3s": 170.69488005447172
+              }
+            ],
+            "required_common_adverse_fraction": 0.0021332409362998447
+          },
+          "exterior_cancellation_error_m3": 0.0
+        },
+        "width_median": {
+          "storage_change_m3": {
+            "wilkins_verona": 14121833.326470416,
+            "verona_freeport": 15006005.075929804,
+            "wilkins_freeport": 29127838.402400218
+          },
+          "residual_m3": {
+            "wilkins_verona": 579695.1940886006,
+            "verona_freeport": -9245848.775878353,
+            "wilkins_freeport": -8666153.58178975
+          },
+          "residual_m3s": {
+            "wilkins_verona": 0.8657335634537046,
+            "verona_freeport": -13.808017885122988,
+            "wilkins_freeport": -12.94228432166928
+          },
+          "absolute_residual_reduction_m3s": {
+            "wilkins_verona": 21.089954191264063,
+            "verona_freeport": -5.205633924472674,
+            "wilkins_freeport": 17.6157873936988
+          },
+          "upper_joint_sensitivity": {
+            "residual_m3": 579695.194088608,
+            "scenarios": [
+              {
+                "fraction": 0.02,
+                "lower_m3": -14446250.612499716,
+                "upper_m3": 15605641.000676932,
+                "includes_zero": true,
+                "lower_m3s": -21.574448346027054,
+                "upper_m3s": 23.305915472934487
+              },
+              {
+                "fraction": 0.05,
+                "lower_m3": -36985169.322382204,
+                "upper_m3": 38144559.71055942,
+                "includes_zero": true,
+                "lower_m3s": -55.23472121024822,
+                "upper_m3s": 56.96618833715564
+              },
+              {
+                "fraction": 0.08,
+                "lower_m3": -59524088.03226469,
+                "upper_m3": 60683478.4204419,
+                "includes_zero": true,
+                "lower_m3s": -88.89499407446937,
+                "upper_m3s": 90.6264612013768
+              },
+              {
+                "fraction": 0.1,
+                "lower_m3": -74550033.83885302,
+                "upper_m3": 75709424.22703023,
+                "includes_zero": true,
+                "lower_m3s": -111.33517598395015,
+                "upper_m3s": 113.06664311085757
+              },
+              {
+                "fraction": 0.15,
+                "lower_m3": -112114898.3553238,
+                "upper_m3": 113274288.74350102,
+                "includes_zero": true,
+                "lower_m3s": -167.43563075765204,
+                "upper_m3s": 169.16709788455947
+              }
+            ],
+            "required_common_adverse_fraction": 0.0007715922865027679
+          },
+          "exterior_cancellation_error_m3": -1.862645149230957e-09
+        },
+        "width_p90": {
+          "storage_change_m3": {
+            "wilkins_verona": 16552905.45761966,
+            "verona_freeport": 16688321.937689349,
+            "wilkins_freeport": 33241227.39530901
+          },
+          "residual_m3": {
+            "wilkins_verona": -1851376.937060643,
+            "verona_freeport": -10928165.637637898,
+            "wilkins_freeport": -12779542.574698541
+          },
+          "residual_m3s": {
+            "wilkins_verona": -2.764899846267388,
+            "verona_freeport": -16.320438526938318,
+            "wilkins_freeport": -19.08533837320571
+          },
+          "absolute_residual_reduction_m3s": {
+            "wilkins_verona": 19.19078790845038,
+            "verona_freeport": -7.7180545662880045,
+            "wilkins_freeport": 11.472733342162375
+          },
+          "upper_joint_sensitivity": {
+            "residual_m3": -1851376.9370606355,
+            "scenarios": [
+              {
+                "fraction": 0.02,
+                "lower_m3": -16877322.74364896,
+                "upper_m3": 13174568.869527688,
+                "includes_zero": true,
+                "lower_m3s": -25.20508175574815,
+                "upper_m3s": 19.675282063213395
+              },
+              {
+                "fraction": 0.05,
+                "lower_m3": -39416241.453531444,
+                "upper_m3": 35713487.57941018,
+                "includes_zero": true,
+                "lower_m3s": -58.8653546199693,
+                "upper_m3s": 53.33555492743456
+              },
+              {
+                "fraction": 0.08,
+                "lower_m3": -61955160.16341393,
+                "upper_m3": 58252406.28929266,
+                "includes_zero": true,
+                "lower_m3s": -92.52562748419045,
+                "upper_m3s": 86.99582779165571
+              },
+              {
+                "fraction": 0.1,
+                "lower_m3": -76981105.97000226,
+                "upper_m3": 73278352.09588099,
+                "includes_zero": true,
+                "lower_m3s": -114.96580939367124,
+                "upper_m3s": 109.43600970113648
+              },
+              {
+                "fraction": 0.15,
+                "lower_m3": -114545970.48647305,
+                "upper_m3": 110843216.61235178,
+                "includes_zero": true,
+                "lower_m3s": -171.06626416737313,
+                "upper_m3s": 165.53646447483837
+              }
+            ],
+            "required_common_adverse_fraction": 0.00246424013621675
+          },
+          "exterior_cancellation_error_m3": 0.0
+        }
+      },
+      "uncertainty_scope": "Deterministic measured-flow scenarios conditional on each old geometry; not confidence intervals or total uncertainty bounds."
+    },
+    "later_storm": {
+      "hours": 123.0,
+      "mask_sha256": "9ca9a47f76d9d15ec779a9688d43c0280887ce5cd22b0003f3c7e13880b8a6f2",
+      "interval_count": 492,
+      "signed_boundary_m3": {
+        "11390500": 140212989.66378242,
+        "feather_below_yuba": 114821829.75077155,
+        "bear": 8386797.257236456,
+        "CDR": 5556517.113627418,
+        "RCS": 3527401.263118848,
+        "FWB": 468187.9098674688,
+        "BSL": 8665388.304904858,
+        "11425500": 289833826.85505795
+      },
+      "absolute_boundary_m3": {
+        "11390500": 140212989.66378242,
+        "feather_below_yuba": 114821829.75077155,
+        "bear": 8386797.257236456,
+        "CDR": 5556517.113627418,
+        "RCS": 3535691.1133848745,
+        "FWB": 468187.9098674688,
+        "BSL": 8665388.304904858,
+        "11425500": 289833826.85505795
+      },
+      "cases": {
+        "zero_storage": {
+          "storage_change_m3": {
+            "wilkins_verona": 0.0,
+            "verona_freeport": 0.0,
+            "wilkins_freeport": 0.0
+          },
+          "residual_m3": {
+            "wilkins_verona": -16185893.937721543,
+            "verona_freeport": -8984793.839408636,
+            "wilkins_freeport": -25170687.77713018
+          },
+          "residual_m3s": {
+            "wilkins_verona": -36.55350934444793,
+            "verona_freeport": -20.290862329287798,
+            "wilkins_freeport": -56.84437167373572
+          },
+          "absolute_residual_reduction_m3s": {
+            "wilkins_verona": 0.0,
+            "verona_freeport": 0.0,
+            "wilkins_freeport": 0.0
+          },
+          "upper_joint_sensitivity": {
+            "residual_m3": -16185893.937721571,
+            "scenarios": [
+              {
+                "fraction": 0.02,
+                "lower_m3": -27615518.497094233,
+                "upper_m3": -4756269.378348909,
+                "includes_zero": false,
+                "lower_m3s": -62.3656695959671,
+                "upper_m3s": -10.741349092928882
+              },
+              {
+                "fraction": 0.05,
+                "lower_m3": -44759955.336153224,
+                "upper_m3": 12388167.460710084,
+                "includes_zero": true,
+                "lower_m3s": -101.08390997324577,
+                "upper_m3s": 27.976891284349783
+              },
+              {
+                "fraction": 0.08,
+                "lower_m3": -61904392.17521222,
+                "upper_m3": 29532604.299769074,
+                "includes_zero": true,
+                "lower_m3s": -139.80215035052444,
+                "upper_m3s": 66.69513166162844
+              },
+              {
+                "fraction": 0.1,
+                "lower_m3": -73334016.73458488,
+                "upper_m3": 40962228.85914174,
+                "includes_zero": true,
+                "lower_m3s": -165.61431060204356,
+                "upper_m3s": 92.50729191314755
+              },
+              {
+                "fraction": 0.15,
+                "lower_m3": -101908078.13301653,
+                "upper_m3": 69536290.2575734,
+                "includes_zero": true,
+                "lower_m3s": -230.1447112308413,
+                "upper_m3s": 157.03769254194535
+              }
+            ],
+            "required_common_adverse_fraction": 0.028322704483671978
+          },
+          "exterior_cancellation_error_m3": 0.0
+        },
+        "width_p10": {
+          "storage_change_m3": {
+            "wilkins_verona": 3205011.2919413606,
+            "verona_freeport": 1840512.446967721,
+            "wilkins_freeport": 5045523.738909082
+          },
+          "residual_m3": {
+            "wilkins_verona": -19390905.229662903,
+            "verona_freeport": -10825306.286376357,
+            "wilkins_freeport": -30216211.51603926
+          },
+          "residual_m3s": {
+            "wilkins_verona": -43.79156555931098,
+            "verona_freeport": -24.447394504011648,
+            "wilkins_freeport": -68.23896006332262
+          },
+          "absolute_residual_reduction_m3s": {
+            "wilkins_verona": -7.238056214863052,
+            "verona_freeport": -4.156532174723851,
+            "wilkins_freeport": -11.394588389586904
+          },
+          "upper_joint_sensitivity": {
+            "residual_m3": -19390905.229662932,
+            "scenarios": [
+              {
+                "fraction": 0.02,
+                "lower_m3": -30820529.789035596,
+                "upper_m3": -7961280.670290271,
+                "includes_zero": false,
+                "lower_m3s": -69.60372581083016,
+                "upper_m3s": -17.97940530779194
+              },
+              {
+                "fraction": 0.05,
+                "lower_m3": -47964966.628094584,
+                "upper_m3": 9183156.168768723,
+                "includes_zero": true,
+                "lower_m3s": -108.32196618810882,
+                "upper_m3s": 20.738835069486726
+              },
+              {
+                "fraction": 0.08,
+                "lower_m3": -65109403.46715358,
+                "upper_m3": 26327593.007827714,
+                "includes_zero": true,
+                "lower_m3s": -147.04020656538748,
+                "upper_m3s": 59.45707544676539
+              },
+              {
+                "fraction": 0.1,
+                "lower_m3": -76539028.02652624,
+                "upper_m3": 37757217.56720038,
+                "includes_zero": true,
+                "lower_m3s": -172.8523668169066,
+                "upper_m3s": 85.2692356982845
+              },
+              {
+                "fraction": 0.15,
+                "lower_m3": -105113089.4249579,
+                "upper_m3": 66331278.96563203,
+                "includes_zero": true,
+                "lower_m3s": -237.3827674457044,
+                "upper_m3s": 149.79963632708228
+              }
+            ],
+            "required_common_adverse_fraction": 0.03393095744997462
+          },
+          "exterior_cancellation_error_m3": 0.0
+        },
+        "width_median": {
+          "storage_change_m3": {
+            "wilkins_verona": 3476067.265890264,
+            "verona_freeport": 1924627.4307374144,
+            "wilkins_freeport": 5400694.696627678
+          },
+          "residual_m3": {
+            "wilkins_verona": -19661961.203611806,
+            "verona_freeport": -10909421.27014605,
+            "wilkins_freeport": -30571382.473757856
+          },
+          "residual_m3s": {
+            "wilkins_verona": -44.40370642188755,
+            "verona_freeport": -24.63735607530725,
+            "wilkins_freeport": -69.0410624971948
+          },
+          "absolute_residual_reduction_m3s": {
+            "wilkins_verona": -7.850197077439619,
+            "verona_freeport": -4.346493746019452,
+            "wilkins_freeport": -12.19669082345907
+          },
+          "upper_joint_sensitivity": {
+            "residual_m3": -19661961.203611836,
+            "scenarios": [
+              {
+                "fraction": 0.02,
+                "lower_m3": -31091585.7629845,
+                "upper_m3": -8232336.644239174,
+                "includes_zero": false,
+                "lower_m3s": -70.21586667340672,
+                "upper_m3s": -18.591546170368506
+              },
+              {
+                "fraction": 0.05,
+                "lower_m3": -48236022.602043495,
+                "upper_m3": 8912100.19481982,
+                "includes_zero": true,
+                "lower_m3s": -108.9341070506854,
+                "upper_m3s": 20.126694206910162
+              },
+              {
+                "fraction": 0.08,
+                "lower_m3": -65380459.44110248,
+                "upper_m3": 26056537.03387881,
+                "includes_zero": true,
+                "lower_m3s": -147.65234742796406,
+                "upper_m3s": 58.84493458418882
+              },
+              {
+                "fraction": 0.1,
+                "lower_m3": -76810084.00047514,
+                "upper_m3": 37486161.593251474,
+                "includes_zero": true,
+                "lower_m3s": -173.46450767948315,
+                "upper_m3s": 84.65709483570794
+              },
+              {
+                "fraction": 0.15,
+                "lower_m3": -105384145.3989068,
+                "upper_m3": 66060222.991683125,
+                "includes_zero": true,
+                "lower_m3s": -237.99490830828094,
+                "upper_m3s": 149.1874954645057
+              }
+            ],
+            "required_common_adverse_fraction": 0.03440526169774911
+          },
+          "exterior_cancellation_error_m3": 0.0
+        },
+        "width_p90": {
+          "storage_change_m3": {
+            "wilkins_verona": 4087185.4071689546,
+            "verona_freeport": 2151647.044697277,
+            "wilkins_freeport": 6238832.451866232
+          },
+          "residual_m3": {
+            "wilkins_verona": -20273079.344890498,
+            "verona_freeport": -11136440.884105913,
+            "wilkins_freeport": -31409520.22899641
+          },
+          "residual_m3s": {
+            "wilkins_verona": -45.783828692164626,
+            "verona_freeport": -25.15004716374416,
+            "wilkins_freeport": -70.93387585590878
+          },
+          "absolute_residual_reduction_m3s": {
+            "wilkins_verona": -9.2303193477167,
+            "verona_freeport": -4.859184834456363,
+            "wilkins_freeport": -14.089504182173062
+          },
+          "upper_joint_sensitivity": {
+            "residual_m3": -20273079.344890527,
+            "scenarios": [
+              {
+                "fraction": 0.02,
+                "lower_m3": -31702703.90426319,
+                "upper_m3": -8843454.785517866,
+                "includes_zero": false,
+                "lower_m3s": -71.5959889436838,
+                "upper_m3s": -19.971668440645587
+              },
+              {
+                "fraction": 0.05,
+                "lower_m3": -48847140.74332218,
+                "upper_m3": 8300982.053541128,
+                "includes_zero": true,
+                "lower_m3s": -110.31422932096247,
+                "upper_m3s": 18.746571936633078
+              },
+              {
+                "fraction": 0.08,
+                "lower_m3": -65991577.582381174,
+                "upper_m3": 25445418.89260012,
+                "includes_zero": true,
+                "lower_m3s": -149.03246969824113,
+                "upper_m3s": 57.46481231391174
+              },
+              {
+                "fraction": 0.1,
+                "lower_m3": -77421202.14175384,
+                "upper_m3": 36875043.45197278,
+                "includes_zero": true,
+                "lower_m3s": -174.84462994976025,
+                "upper_m3s": 83.27697256543085
+              },
+              {
+                "fraction": 0.15,
+                "lower_m3": -105995263.54018548,
+                "upper_m3": 65449104.850404434,
+                "includes_zero": true,
+                "lower_m3s": -239.375030578558,
+                "upper_m3s": 147.80737319422863
+              }
+            ],
+            "required_common_adverse_fraction": 0.035474619904756095
+          },
+          "exterior_cancellation_error_m3": 0.0
+        }
+      },
+      "uncertainty_scope": "Deterministic measured-flow scenarios conditional on each old geometry; not confidence intervals or total uncertainty bounds."
+    },
+    "november_full": {
+      "hours": 303.0,
+      "mask_sha256": "d609795ce0c8afe1a5c705a60dcbc3768f3b7ddfe7ce954c8bec50743267298e",
+      "interval_count": 1212,
+      "signed_boundary_m3": {
+        "11390500": 202082043.02994433,
+        "feather_below_yuba": 61204515.026183195,
+        "bear": 4559949.164181496,
+        "CDR": 20075248.213191014,
+        "RCS": 2393872.2306717695,
+        "FWB": 0.0,
+        "BSL": 18947746.421541043,
+        "11425500": 370786042.0506908
+      },
+      "absolute_boundary_m3": {
+        "11390500": 202082043.02994433,
+        "feather_below_yuba": 61204515.026183195,
+        "bear": 4559949.164181496,
+        "CDR": 20075248.213191014,
+        "RCS": 2422878.559835622,
+        "FWB": 0.0,
+        "BSL": 18947746.421541043,
+        "11425500": 370786042.0506908
+      },
+      "cases": {
+        "zero_storage": {
+          "storage_change_m3": {
+            "wilkins_verona": 0.0,
+            "verona_freeport": 0.0,
+            "wilkins_freeport": 0.0
+          },
+          "residual_m3": {
+            "wilkins_verona": -66310412.42632155,
+            "verona_freeport": 2963414.6295460463,
+            "wilkins_freeport": -63346997.796775505
+          },
+          "residual_m3s": {
+            "wilkins_verona": -60.79062378650674,
+            "verona_freeport": 2.7167350839256015,
+            "wilkins_freeport": -58.07388870258114
+          },
+          "absolute_residual_reduction_m3s": {
+            "wilkins_verona": 0.0,
+            "verona_freeport": 0.0,
+            "wilkins_freeport": 0.0
+          },
+          "upper_joint_sensitivity": {
+            "residual_m3": -66310412.42632152,
+            "scenarios": [
+              {
+                "fraction": 0.02,
+                "lower_m3": -79911980.87563287,
+                "upper_m3": -52708843.97701017,
+                "includes_zero": false,
+                "lower_m3s": -73.25997513351015,
+                "upper_m3s": -48.32127243950327
+              },
+              {
+                "fraction": 0.05,
+                "lower_m3": -100314333.5495999,
+                "upper_m3": -32306491.303043142,
+                "includes_zero": false,
+                "lower_m3s": -91.9640021540153,
+                "upper_m3s": -29.617245418998113
+              },
+              {
+                "fraction": 0.08,
+                "lower_m3": -120716686.22356692,
+                "upper_m3": -11904138.629076116,
+                "includes_zero": false,
+                "lower_m3s": -110.66802917452046,
+                "upper_m3s": -10.913218398492955
+              },
+              {
+                "fraction": 0.1,
+                "lower_m3": -134318254.67287827,
+                "upper_m3": 1697429.8202352375,
+                "includes_zero": true,
+                "lower_m3s": -123.1373805215239,
+                "upper_m3s": 1.5561329485104853
+              },
+              {
+                "fraction": 0.15,
+                "lower_m3": -168322175.79615664,
+                "upper_m3": 35701350.94351362,
+                "includes_zero": true,
+                "lower_m3s": -154.31075888903248,
+                "upper_m3s": 32.729511316019085
+              }
+            ],
+            "required_common_adverse_fraction": 0.0975040675249167
+          },
+          "exterior_cancellation_error_m3": 0.0
+        },
+        "width_p10": {
+          "storage_change_m3": {
+            "wilkins_verona": -6879694.974518022,
+            "verona_freeport": -2182771.552848194,
+            "wilkins_freeport": -9062466.527366215
+          },
+          "residual_m3": {
+            "wilkins_verona": -59430717.45180353,
+            "verona_freeport": 5146186.18239424,
+            "wilkins_freeport": -54284531.26940929
+          },
+          "residual_m3s": {
+            "wilkins_verona": -54.48360602475571,
+            "verona_freeport": 4.717809114772864,
+            "wilkins_freeport": -49.765796909982846
+          },
+          "absolute_residual_reduction_m3s": {
+            "wilkins_verona": 6.30701776175103,
+            "verona_freeport": -2.0010740308472625,
+            "wilkins_freeport": 8.308091792598288
+          },
+          "upper_joint_sensitivity": {
+            "residual_m3": -59430717.4518035,
+            "scenarios": [
+              {
+                "fraction": 0.02,
+                "lower_m3": -73032285.90111485,
+                "upper_m3": -45829149.002492145,
+                "includes_zero": false,
+                "lower_m3s": -66.95295737175913,
+                "upper_m3s": -42.01425467775224
+              },
+              {
+                "fraction": 0.05,
+                "lower_m3": -93434638.57508188,
+                "upper_m3": -25426796.32852512,
+                "includes_zero": false,
+                "lower_m3s": -85.65698439226429,
+                "upper_m3s": -23.310227657247083
+              },
+              {
+                "fraction": 0.08,
+                "lower_m3": -113836991.2490489,
+                "upper_m3": -5024443.654558092,
+                "includes_zero": false,
+                "lower_m3s": -104.36101141276944,
+                "upper_m3s": -4.606200636741925
+              },
+              {
+                "fraction": 0.1,
+                "lower_m3": -127438559.69836026,
+                "upper_m3": 8577124.79475326,
+                "includes_zero": true,
+                "lower_m3s": -116.83036275977288,
+                "upper_m3s": 7.8631507102615155
+              },
+              {
+                "fraction": 0.15,
+                "lower_m3": -161442480.82163864,
+                "upper_m3": 42581045.91803164,
+                "includes_zero": true,
+                "lower_m3s": -148.00374112728147,
+                "upper_m3s": 39.03652907777011
+              }
+            ],
+            "required_common_adverse_fraction": 0.08738803568615276
+          },
+          "exterior_cancellation_error_m3": 7.450580596923828e-09
+        },
+        "width_median": {
+          "storage_change_m3": {
+            "wilkins_verona": -7483908.075818435,
+            "verona_freeport": -2284018.887953119,
+            "wilkins_freeport": -9767926.963771554
+          },
+          "residual_m3": {
+            "wilkins_verona": -58826504.35050312,
+            "verona_freeport": 5247433.517499166,
+            "wilkins_freeport": -53579070.83300395
+          },
+          "residual_m3s": {
+            "wilkins_verona": -53.92968862349021,
+            "verona_freeport": 4.810628453886291,
+            "wilkins_freeport": -49.11906016960392
+          },
+          "absolute_residual_reduction_m3s": {
+            "wilkins_verona": 6.860935163016533,
+            "verona_freeport": -2.0938933699606888,
+            "wilkins_freeport": 8.95482853297722
+          },
+          "upper_joint_sensitivity": {
+            "residual_m3": -58826504.35050309,
+            "scenarios": [
+              {
+                "fraction": 0.02,
+                "lower_m3": -72428072.79981443,
+                "upper_m3": -45224935.901191734,
+                "includes_zero": false,
+                "lower_m3s": -66.39903997049362,
+                "upper_m3s": -41.46033727648674
+              },
+              {
+                "fraction": 0.05,
+                "lower_m3": -92830425.47378147,
+                "upper_m3": -24822583.227224708,
+                "includes_zero": false,
+                "lower_m3s": -85.10306699099878,
+                "upper_m3s": -22.75631025598158
+              },
+              {
+                "fraction": 0.08,
+                "lower_m3": -113232778.1477485,
+                "upper_m3": -4420230.553257681,
+                "includes_zero": false,
+                "lower_m3s": -103.80709401150395,
+                "upper_m3s": -4.052283235476422
+              },
+              {
+                "fraction": 0.1,
+                "lower_m3": -126834346.59705985,
+                "upper_m3": 9181337.896053672,
+                "includes_zero": true,
+                "lower_m3s": -116.27644535850737,
+                "upper_m3s": 8.41706811152702
+              },
+              {
+                "fraction": 0.15,
+                "lower_m3": -160838267.72033823,
+                "upper_m3": 43185259.01933205,
+                "includes_zero": true,
+                "lower_m3s": -147.44982372601598,
+                "upper_m3s": 39.59044647903562
+              }
+            ],
+            "required_common_adverse_fraction": 0.08649958946974454
+          },
+          "exterior_cancellation_error_m3": 0.0
+        },
+        "width_p90": {
+          "storage_change_m3": {
+            "wilkins_verona": -8813265.311483163,
+            "verona_freeport": -2575651.87108599,
+            "wilkins_freeport": -11388917.182569154
+          },
+          "residual_m3": {
+            "wilkins_verona": -57497147.11483839,
+            "verona_freeport": 5539066.5006320365,
+            "wilkins_freeport": -51958080.61420635
+          },
+          "residual_m3s": {
+            "wilkins_verona": -52.71098928753061,
+            "verona_freeport": 5.077985424121779,
+            "wilkins_freeport": -47.63300386340883
+          },
+          "absolute_residual_reduction_m3s": {
+            "wilkins_verona": 8.079634498976127,
+            "verona_freeport": -2.3612503401961775,
+            "wilkins_freeport": 10.440884839172307
+          },
+          "upper_joint_sensitivity": {
+            "residual_m3": -57497147.11483836,
+            "scenarios": [
+              {
+                "fraction": 0.02,
+                "lower_m3": -71098715.56414971,
+                "upper_m3": -43895578.66552701,
+                "includes_zero": false,
+                "lower_m3s": -65.18034063453402,
+                "upper_m3s": -40.24163794052714
+              },
+              {
+                "fraction": 0.05,
+                "lower_m3": -91501068.23811674,
+                "upper_m3": -23493225.991559982,
+                "includes_zero": false,
+                "lower_m3s": -83.88436765503918,
+                "upper_m3s": -21.537610920021987
+              },
+              {
+                "fraction": 0.08,
+                "lower_m3": -111903420.91208377,
+                "upper_m3": -3090873.317592956,
+                "includes_zero": false,
+                "lower_m3s": -102.58839467554435,
+                "upper_m3s": -2.833583899516828
+              },
+              {
+                "fraction": 0.1,
+                "lower_m3": -125504989.36139512,
+                "upper_m3": 10510695.131718397,
+                "includes_zero": true,
+                "lower_m3s": -115.05774602254778,
+                "upper_m3s": 9.635767447486613
+              },
+              {
+                "fraction": 0.15,
+                "lower_m3": -159508910.4846735,
+                "upper_m3": 44514616.25499678,
+                "includes_zero": true,
+                "lower_m3s": -146.23112439005638,
+                "upper_m3s": 40.80914581499521
+              }
+            ],
+            "required_common_adverse_fraction": 0.08454487778981026
+          },
+          "exterior_cancellation_error_m3": -7.450580596923828e-09
+        }
+      },
+      "uncertainty_scope": "Deterministic measured-flow scenarios conditional on each old geometry; not confidence intervals or total uncertainty bounds."
+    },
+    "november_transfer": {
+      "hours": 246.0,
+      "mask_sha256": "fe0df4b2e6a903cb74cf08cb4d5ce0c99312e46ca568772f3062750a72ce138c",
+      "interval_count": 984,
+      "signed_boundary_m3": {
+        "11390500": 165525871.90191668,
+        "feather_below_yuba": 48681119.19498624,
+        "bear": 1864676.6659114675,
+        "CDR": 16697992.781599257,
+        "RCS": 1991703.6327912193,
+        "FWB": 0.0,
+        "BSL": 16069898.223184437,
+        "11425500": 308436211.10466665
+      },
+      "absolute_boundary_m3": {
+        "11390500": 165525871.90191668,
+        "feather_below_yuba": 48681119.19498624,
+        "bear": 1864676.6659114675,
+        "CDR": 16697992.781599257,
+        "RCS": 2020709.9619550717,
+        "FWB": 0.0,
+        "BSL": 16069898.223184437,
+        "11425500": 308436211.10466665
+      },
+      "cases": {
+        "zero_storage": {
+          "storage_change_m3": {
+            "wilkins_verona": 0.0,
+            "verona_freeport": 0.0,
+            "wilkins_freeport": 0.0
+          },
+          "residual_m3": {
+            "wilkins_verona": -61588355.96985986,
+            "verona_freeport": 6040493.081312299,
+            "wilkins_freeport": -55547862.88854756
+          },
+          "residual_m3s": {
+            "wilkins_verona": -69.54421405810734,
+            "verona_freeport": 6.820791645564927,
+            "wilkins_freeport": -62.72342241254241
+          },
+          "absolute_residual_reduction_m3s": {
+            "wilkins_verona": 0.0,
+            "verona_freeport": 0.0,
+            "wilkins_freeport": 0.0
+          },
+          "upper_joint_sensitivity": {
+            "residual_m3": -61588355.96985979,
+            "scenarios": [
+              {
+                "fraction": 0.02,
+                "lower_m3": -72774285.56654418,
+                "upper_m3": -50402426.37317539,
+                "includes_zero": false,
+                "lower_m3s": -82.17511920341484,
+                "upper_m3s": -56.91330891279967
+              },
+              {
+                "fraction": 0.05,
+                "lower_m3": -89553179.96157077,
+                "upper_m3": -33623531.978148796,
+                "includes_zero": false,
+                "lower_m3s": -101.12147692137621,
+                "upper_m3s": -37.966951194838295
+              },
+              {
+                "fraction": 0.08,
+                "lower_m3": -106332074.35659736,
+                "upper_m3": -16844637.5831222,
+                "includes_zero": false,
+                "lower_m3s": -120.06783463933759,
+                "upper_m3s": -19.020593476876922
+              },
+              {
+                "fraction": 0.1,
+                "lower_m3": -117518003.95328176,
+                "upper_m3": -5658707.986437805,
+                "includes_zero": false,
+                "lower_m3s": -132.69873978464517,
+                "upper_m3s": -6.389688331569337
+              },
+              {
+                "fraction": 0.15,
+                "lower_m3": -145482827.94499275,
+                "upper_m3": 22306116.005273186,
+                "includes_zero": true,
+                "lower_m3s": -164.27600264791414,
+                "upper_m3s": 25.18757453169962
+              }
+            ],
+            "required_common_adverse_fraction": 0.1101175462218448
+          },
+          "exterior_cancellation_error_m3": 0.0
+        },
+        "width_p10": {
+          "storage_change_m3": {
+            "wilkins_verona": -9773214.205501536,
+            "verona_freeport": -3814779.0120267337,
+            "wilkins_freeport": -13587993.217528269
+          },
+          "residual_m3": {
+            "wilkins_verona": -51815141.76435833,
+            "verona_freeport": 9855272.093339033,
+            "wilkins_freeport": -41959869.67101929
+          },
+          "residual_m3s": {
+            "wilkins_verona": -58.508515994081215,
+            "verona_freeport": 11.128356022288882,
+            "wilkins_freeport": -47.38015997179234
+          },
+          "absolute_residual_reduction_m3s": {
+            "wilkins_verona": 11.035698064026123,
+            "verona_freeport": -4.307564376723955,
+            "wilkins_freeport": 15.343262440750078
+          },
+          "upper_joint_sensitivity": {
+            "residual_m3": -51815141.76435825,
+            "scenarios": [
+              {
+                "fraction": 0.02,
+                "lower_m3": -63001071.36104265,
+                "upper_m3": -40629212.167673856,
+                "includes_zero": false,
+                "lower_m3s": -71.13942113938872,
+                "upper_m3s": -45.87761084877355
+              },
+              {
+                "fraction": 0.05,
+                "lower_m3": -79779965.75606924,
+                "upper_m3": -23850317.77264726,
+                "includes_zero": false,
+                "lower_m3s": -90.08577885735009,
+                "upper_m3s": -26.931253130812173
+              },
+              {
+                "fraction": 0.08,
+                "lower_m3": -96558860.15109584,
+                "upper_m3": -7071423.377620667,
+                "includes_zero": false,
+                "lower_m3s": -109.03213657531147,
+                "upper_m3s": -7.984895412850799
+              },
+              {
+                "fraction": 0.1,
+                "lower_m3": -107744789.74778023,
+                "upper_m3": 4114506.219063729,
+                "includes_zero": true,
+                "lower_m3s": -121.66304172061905,
+                "upper_m3s": 4.646009732456785
+              },
+              {
+                "fraction": 0.15,
+                "lower_m3": -135709613.73949122,
+                "upper_m3": 32079330.21077472,
+                "includes_zero": true,
+                "lower_m3s": -153.24030458388802,
+                "upper_m3s": 36.223272595725746
+              }
+            ],
+            "required_common_adverse_fraction": 0.09264342550433484
+          },
+          "exterior_cancellation_error_m3": 0.0
+        },
+        "width_median": {
+          "storage_change_m3": {
+            "wilkins_verona": -10606284.831852436,
+            "verona_freeport": -3991803.488377073,
+            "wilkins_freeport": -14598088.320229508
+          },
+          "residual_m3": {
+            "wilkins_verona": -50982071.138007425,
+            "verona_freeport": 10032296.56968937,
+            "wilkins_freeport": -40949774.568318054
+          },
+          "residual_m3s": {
+            "wilkins_verona": -57.56783100497677,
+            "verona_freeport": 11.328248159089172,
+            "wilkins_freeport": -46.2395828458876
+          },
+          "absolute_residual_reduction_m3s": {
+            "wilkins_verona": 11.976383053130574,
+            "verona_freeport": -4.507456513524246,
+            "wilkins_freeport": 16.48383956665482
+          },
+          "upper_joint_sensitivity": {
+            "residual_m3": -50982071.13800735,
+            "scenarios": [
+              {
+                "fraction": 0.02,
+                "lower_m3": -62168000.73469175,
+                "upper_m3": -39796141.541322954,
+                "includes_zero": false,
+                "lower_m3s": -70.19873615028426,
+                "upper_m3s": -44.936925859669095
+              },
+              {
+                "fraction": 0.05,
+                "lower_m3": -78946895.12971833,
+                "upper_m3": -23017247.14629636,
+                "includes_zero": false,
+                "lower_m3s": -89.14509386824564,
+                "upper_m3s": -25.990568141707723
+              },
+              {
+                "fraction": 0.08,
+                "lower_m3": -95725789.52474493,
+                "upper_m3": -6238352.751269765,
+                "includes_zero": false,
+                "lower_m3s": -108.09145158620701,
+                "upper_m3s": -7.044210423746347
+              },
+              {
+                "fraction": 0.1,
+                "lower_m3": -106911719.12142932,
+                "upper_m3": 4947576.845414631,
+                "includes_zero": true,
+                "lower_m3s": -120.7223567315146,
+                "upper_m3s": 5.586694721561236
+              },
+              {
+                "fraction": 0.15,
+                "lower_m3": -134876543.1131403,
+                "upper_m3": 32912400.83712562,
+                "includes_zero": true,
+                "lower_m3s": -152.29961959478356,
+                "upper_m3s": 37.16395758483019
+              }
+            ],
+            "required_common_adverse_fraction": 0.09115392815116388
+          },
+          "exterior_cancellation_error_m3": 0.0
+        },
+        "width_p90": {
+          "storage_change_m3": {
+            "wilkins_verona": -12474921.858599298,
+            "verona_freeport": -4502638.744304519,
+            "wilkins_freeport": -16977560.602903817
+          },
+          "residual_m3": {
+            "wilkins_verona": -49113434.11126056,
+            "verona_freeport": 10543131.825616818,
+            "wilkins_freeport": -38570302.28564374
+          },
+          "residual_m3s": {
+            "wilkins_verona": -55.457807262037676,
+            "verona_freeport": 11.905072070479696,
+            "wilkins_freeport": -43.55273519155797
+          },
+          "absolute_residual_reduction_m3s": {
+            "wilkins_verona": 14.086406796069667,
+            "verona_freeport": -5.084280424914769,
+            "wilkins_freeport": 19.17068722098444
+          },
+          "upper_joint_sensitivity": {
+            "residual_m3": -49113434.11126049,
+            "scenarios": [
+              {
+                "fraction": 0.02,
+                "lower_m3": -60299363.707944885,
+                "upper_m3": -37927504.51457609,
+                "includes_zero": false,
+                "lower_m3s": -68.08871240734517,
+                "upper_m3s": -42.826902116730004
+              },
+              {
+                "fraction": 0.05,
+                "lower_m3": -77078258.10297148,
+                "upper_m3": -21148610.119549498,
+                "includes_zero": false,
+                "lower_m3s": -87.03507012530655,
+                "upper_m3s": -23.880544398768627
+              },
+              {
+                "fraction": 0.08,
+                "lower_m3": -93857152.49799807,
+                "upper_m3": -4369715.724522904,
+                "includes_zero": false,
+                "lower_m3s": -105.98142784326792,
+                "upper_m3s": -4.934186680807254
+              },
+              {
+                "fraction": 0.1,
+                "lower_m3": -105043082.09468247,
+                "upper_m3": 6816213.872161493,
+                "includes_zero": true,
+                "lower_m3s": -118.6123329885755,
+                "upper_m3s": 7.69671846450033
+              },
+              {
+                "fraction": 0.15,
+                "lower_m3": -133007906.08639346,
+                "upper_m3": 34781037.86387248,
+                "includes_zero": true,
+                "lower_m3s": -150.18959585184447,
+                "upper_m3s": 39.27398132776929
+              }
+            ],
+            "required_common_adverse_fraction": 0.08781287900438445
+          },
+          "exterior_cancellation_error_m3": 0.0
+        }
+      },
+      "uncertainty_scope": "Deterministic measured-flow scenarios conditional on each old geometry; not confidence intervals or total uncertainty bounds."
+    }
+  },
+  "new_measured_flux_added": false,
+  "production_changed": false,
+  "independent_event": "Not scored: no eligible new complete return-flow or connected-storage package established; prior five windows reused.",
+  "unbounded_terms": [
+    "actual gauge errors",
+    "old reach-wide geometry error",
+    "Sutter and other lateral storage",
+    "unmeasured managed returns/withdrawals",
+    "Tisdale flow",
+    "local runoff and routing"
+  ],
+  "resource_usage": {
+    "cpu_seconds": 0.025540999999999998,
+    "max_rss_kib_linux": 21496
+  }
+}

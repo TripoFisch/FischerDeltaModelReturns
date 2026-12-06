@@ -1,0 +1,55 @@
+{
+  "time": {
+    "long_name": "time",
+    "units": "days since 2013-01-01 00:00:00",
+    "format": "defined reference date",
+    "time_zone": "UTC"
+  },
+  "u": {
+    "long_name": "Eastward Water Velocity",
+    "standard_name": "eastward_sea_water_velocity",
+    "units": "meters s-1",
+    "grid": "fvcom_grid",
+    "type": "data",
+    "coordinates": "time siglay latc lonc",
+    "mesh": "fvcom_mesh",
+    "location": "face"
+  },
+  "v": {
+    "long_name": "Northward Water Velocity",
+    "standard_name": "Northward_sea_water_velocity",
+    "units": "meters s-1",
+    "grid": "fvcom_grid",
+    "type": "data",
+    "coordinates": "time siglay latc lonc",
+    "mesh": "fvcom_mesh",
+    "location": "face"
+  },
+  "siglev": {
+    "long_name": "Sigma Levels",
+    "standard_name": "ocean_sigma/general_coordinate",
+    "positive": "up",
+    "valid_min": "-1.0",
+    "valid_max": "0.0",
+    "formula_terms": "sigma:siglay eta: zeta depth: h"
+  },
+  "h": {
+    "long_name": "Bathymetry",
+    "standard_name": "sea_floor_depth_below_geoid",
+    "units": "m",
+    "positive": "down",
+    "grid": "Bathymetry_Mesh",
+    "coordinates": "lat lon",
+    "type": "data"
+  },
+  "zeta": {
+    "long_name": "Water Surface Elevation",
+    "units": "meters",
+    "positive": "up",
+    "standard_name": "sea_surface_height_above_geoid",
+    "grid": "Bathymetry_Mesh",
+    "coordinates": "time lat lon",
+    "type": "data",
+    "location": "node"
+  }
+}

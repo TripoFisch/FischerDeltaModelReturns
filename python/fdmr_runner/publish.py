@@ -806,19 +806,24 @@ def swot_checks(region_dir: Path, store: Store, reach: str, line: Centreline, el
     mids = np.array([e.mid for e in els])
     rows = []
     for r in rs["reaches"]:
-        vs = [v.value for v in store.values(swot.SOURCE, r["id"], "width", now - 60 * 86_400, now + 1, present=True)]
+        passes = store.values(swot.SOURCE, r["id"], "width", now - 60 * 86_400, now + 1, present=True)
+        vs = [v.value for v in passes]
         if len(vs) < 2:
             continue
         x, off = on_centreline(line, r["lon"], r["lat"])
         if off > 1000:
             continue
         e = int(np.argmin(np.abs(mids - x)))
+        qc = [swot.quality(v.qualifier) for v in passes]
         rows.append({"id": r["id"], "km": round(x / 1000, 1), "passes": len(vs),
+                     "pass_quality": {q: qc.count(q) for q in ("good", "suspect", "unknown")},
                      "swot_width": round(float(np.median(vs)), 1), "model_width": widths[e]})
     if not rows:
         return None
     ratio = [r["model_width"] / r["swot_width"] for r in rows if r["swot_width"] > 0]
-    return {"reaches": len(rows), "median_ratio": round(float(np.median(ratio)), 2), "per_reach": rows}
+    return {"reaches": len(rows), "median_ratio": round(float(np.median(ratio)), 2) if ratio else None,
+            "support": "60-day observed reach median versus representative-flow model element; not pass-time validation",
+            "per_reach": rows}
 
 
 SPLIT_MEAN_S = DAY  # a split's share is the mean of the day's measured flows to the cycle's time (FDMR's choice: a day smooths the 10-minute readings)

@@ -1,0 +1,38 @@
+2026-12-06T02:31:31+00:00 bay-model systemd[1]: Starting fdmr-sacbudget-fetch-u.service - [systemd-run] /usr/bin/python3 /srv/fdmr-compute/research/sacramento-budget-20261206u/source/fetch.py /srv/fdmr-compute/research/sacramento-budget-20261206u/raw...
+2026-12-06T02:31:31+00:00 bay-model python3[197862]: natomas_sb88 200 47773
+2026-12-06T02:31:31+00:00 bay-model python3[197862]: natomas_riverside 200 798011
+2026-12-06T02:31:32+00:00 bay-model python3[197862]: natomas_pritchard 200 1715111
+2026-12-06T02:31:32+00:00 bay-model python3[197862]: natomas_sankey 200 2224705
+2026-12-06T02:31:32+00:00 bay-model python3[197862]: natomas_elkhorn 200 1586401
+2026-12-06T02:31:32+00:00 bay-model python3[197862]: natomas_documents 200 43069
+2026-12-06T02:31:33+00:00 bay-model python3[197862]: rd1000_plants 200 117228
+2026-12-06T02:31:33+00:00 bay-model python3[197862]: rd1000_plant2 200 117703
+2026-12-06T02:31:34+00:00 bay-model python3[197862]: sutter_mutual_flows 200 409441
+2026-12-06T02:31:34+00:00 bay-model python3[197862]: sutter_mutual_compliance 200 599611
+2026-12-06T02:31:35+00:00 bay-model python3[197862]: sutter_extension 200 41591
+2026-12-06T02:31:35+00:00 bay-model python3[197862]: sbfca_2012_datum 200 7900001 Response exceeds public-file limit; partial bytes preserved and ineligible
+2026-12-06T02:31:55+00:00 bay-model python3[197862]: dwr_bathymetry47 None None TimeoutError: The read operation timed out
+2026-12-06T02:31:56+00:00 bay-model python3[197862]: dwr_highwater_layers 200 405926
+2026-12-06T02:31:56+00:00 bay-model python3[197862]: metadata_SBC 200 71814
+2026-12-06T02:31:56+00:00 bay-model python3[197862]: april_SBC 200 10503
+2026-12-06T02:31:56+00:00 bay-model python3[197862]: november_SBC 200 11137
+2026-12-06T02:31:56+00:00 bay-model python3[197862]: metadata_RCO 200 71818
+2026-12-06T02:31:56+00:00 bay-model python3[197862]: april_RCO 200 10503
+2026-12-06T02:31:56+00:00 bay-model python3[197862]: november_RCO 200 11137
+2026-12-06T02:31:56+00:00 bay-model systemd[1]: fdmr-sacbudget-fetch-u.service: Deactivated successfully.
+2026-12-06T02:31:56+00:00 bay-model systemd[1]: Finished fdmr-sacbudget-fetch-u.service - [systemd-run] /usr/bin/python3 /srv/fdmr-compute/research/sacramento-budget-20261206u/source/fetch.py /srv/fdmr-compute/research/sacramento-budget-20261206u/raw.
+2026-12-06T02:33:26+00:00 bay-model systemd[1]: Starting fdmr-sacbudget-run-u.service - [systemd-run] /usr/bin/python3 /srv/fdmr-compute/research/sacramento-budget-20261206u/source/tools/validation/sacramento_budget_closure/run.py /srv/fdmr-compute/research/sacramento-budget-20261206u/source/tools/validation /srv/fdmr-compute/research/sacramento-budget-20261206u/run1...
+2026-12-06T02:33:26+00:00 bay-model systemd[1]: fdmr-sacbudget-run-u.service: Deactivated successfully.
+2026-12-06T02:33:26+00:00 bay-model systemd[1]: Finished fdmr-sacbudget-run-u.service - [systemd-run] /usr/bin/python3 /srv/fdmr-compute/research/sacramento-budget-20261206u/source/tools/validation/sacramento_budget_closure/run.py /srv/fdmr-compute/research/sacramento-budget-20261206u/source/tools/validation /srv/fdmr-compute/research/sacramento-budget-20261206u/run1.
+2026-12-06T02:33:44+00:00 bay-model systemd[1]: Starting fdmr-sacbudget-tests-u.service - [systemd-run] /usr/bin/python3 /srv/fdmr-compute/research/sacramento-budget-20261206u/source/python/tests/test_sacramento_budget_closure.py...
+2026-12-06T02:33:44+00:00 bay-model systemd[1]: fdmr-sacbudget-tests-u.service: Deactivated successfully.
+2026-12-06T02:33:44+00:00 bay-model systemd[1]: Finished fdmr-sacbudget-tests-u.service - [systemd-run] /usr/bin/python3 /srv/fdmr-compute/research/sacramento-budget-20261206u/source/python/tests/test_sacramento_budget_closure.py.
+2026-12-06T02:37:00+00:00 bay-model systemd[1]: Starting fdmr-sacbudget-followup-u.service - [systemd-run] /usr/bin/python3 /srv/fdmr-compute/research/sacramento-budget-20261206u/source/fetch_followup.py /srv/fdmr-compute/research/sacramento-budget-20261206u/raw-followup...
+2026-12-06T02:37:02+00:00 bay-model systemd[1]: fdmr-sacbudget-followup-u.service: Deactivated successfully.
+2026-12-06T02:37:02+00:00 bay-model systemd[1]: Finished fdmr-sacbudget-followup-u.service - [systemd-run] /usr/bin/python3 /srv/fdmr-compute/research/sacramento-budget-20261206u/source/fetch_followup.py /srv/fdmr-compute/research/sacramento-budget-20261206u/raw-followup.
+2026-12-06T02:38:05+00:00 bay-model systemd[1]: Starting fdmr-sacbudget-fullmap-u.service - [systemd-run] /usr/bin/python3 /srv/fdmr-compute/research/sacramento-budget-20261206u/source/fetch_large_map.py /srv/fdmr-compute/research/sacramento-budget-20261206u/raw-fullmap...
+2026-12-06T02:38:05+00:00 bay-model systemd[1]: fdmr-sacbudget-fullmap-u.service: Deactivated successfully.
+2026-12-06T02:38:05+00:00 bay-model systemd[1]: Finished fdmr-sacbudget-fullmap-u.service - [systemd-run] /usr/bin/python3 /srv/fdmr-compute/research/sacramento-budget-20261206u/source/fetch_large_map.py /srv/fdmr-compute/research/sacramento-budget-20261206u/raw-fullmap.
+2026-12-06T02:40:26+00:00 bay-model systemd[1]: Starting fdmr-sacbudget-tests-u2.service - [systemd-run] /usr/bin/python3 /srv/fdmr-compute/research/sacramento-budget-20261206u/source/python/tests/test_sacramento_budget_closure.py...
+2026-12-06T02:40:26+00:00 bay-model systemd[1]: fdmr-sacbudget-tests-u2.service: Deactivated successfully.
+2026-12-06T02:40:26+00:00 bay-model systemd[1]: Finished fdmr-sacbudget-tests-u2.service - [systemd-run] /usr/bin/python3 /srv/fdmr-compute/research/sacramento-budget-20261206u/source/python/tests/test_sacramento_budget_closure.py.

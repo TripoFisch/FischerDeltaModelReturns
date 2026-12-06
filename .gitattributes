@@ -61,6 +61,16 @@ tools/validation/bay_nearshore_current_contest/** -text whitespace=cr-at-eol
 tools/validation/bay_current_diagnosis/** -text whitespace=cr-at-eol
 tools/validation/radar_gate_resolution/** -text whitespace=cr-at-eol
 tools/validation/gate_acoustic_currents/** -text whitespace=cr-at-eol
+tools/validation/gate_adcp_benchmark/** -text whitespace=cr-at-eol
+tools/validation/elevation_checks/** -text whitespace=cr-at-eol
+tools/validation/sacramento_budget_closure/** -text whitespace=cr-at-eol
+tools/validation/salinity_prospective_contest/** -text whitespace=cr-at-eol
+# New upstream pages, native ASCII responses and execution logs retain source whitespace.
+tools/validation/gate_adcp_benchmark/evidence/sources/*.html -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof,-space-before-tab
+tools/validation/gate_adcp_benchmark/evidence/native-times/*.ascii -text whitespace=cr-at-eol,-blank-at-eof
+tools/validation/gate_adcp_benchmark/evidence/usgs-README.txt -text whitespace=cr-at-eol,-blank-at-eol
+tools/validation/elevation_checks/execution.txt -text whitespace=cr-at-eol,-blank-at-eol
+ui/public/lab-notebook/evidence/a0f5c0ba814b21be/execution.txt -text whitespace=cr-at-eol,-blank-at-eol
 # Retain provider whitespace and the original acoustic reproduction receipt.
 tools/validation/gate_acoustic_currents/evidence/usgs-README.txt -text whitespace=cr-at-eol,-blank-at-eol
 ui/public/lab-notebook/evidence/**/usgs-README.txt -text whitespace=cr-at-eol,-blank-at-eol

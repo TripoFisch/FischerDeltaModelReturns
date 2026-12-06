@@ -1,0 +1,14 @@
+Result=success
+Slice=fdmr-research-hour.slice
+MemoryPeak=131903488
+CPUUsageNSec=7159957000
+CPUQuotaPerSecUSec=2s
+MemoryMax=4294967296
+MemorySwapMax=0
+EnvironmentFiles=/etc/fdmr-research.env (ignore_errors=no)
+Id=fdmr-gate-adcp-release-check-20261206t.service
+ActiveState=active
+SubState=exited
+Dec 06 02:35:54 bay-model systemd[1]: Started fdmr-gate-adcp-v3-20261206t.service - [systemd-run] /bin/sh /srv/fdmr-compute/research/gate-adcp-20261206t/source/run.sh.
+Dec 06 02:36:48 bay-model systemd[1]: fdmr-gate-adcp-v3-20261206t.service: Deactivated successfully.
+Dec 06 02:36:48 bay-model systemd[1]: fdmr-gate-adcp-v3-20261206t.service: Consumed 45.685s CPU time, 100.9M memory peak.

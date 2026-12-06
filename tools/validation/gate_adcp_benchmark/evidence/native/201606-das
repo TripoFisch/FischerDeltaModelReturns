@@ -1,0 +1,312 @@
+Attributes {
+    nprocs {
+        String long_name "number of processors";
+    }
+    partition {
+        String long_name "partition";
+    }
+    x {
+        String long_name "nodal x-coordinate";
+        String units "meters";
+    }
+    y {
+        String long_name "nodal y-coordinate";
+        String units "meters";
+    }
+    lon {
+        String long_name "nodal longitude";
+        String standard_name "longitude";
+        String units "degrees_east";
+    }
+    lat {
+        String long_name "nodal latitude";
+        String standard_name "latitude";
+        String units "degrees_north";
+    }
+    xc {
+        String long_name "zonal x-coordinate";
+        String units "meters";
+    }
+    yc {
+        String long_name "zonal y-coordinate";
+        String units "meters";
+    }
+    lonc {
+        String long_name "zonal longitude";
+        String standard_name "longitude";
+        String units "degrees_east";
+    }
+    latc {
+        String long_name "zonal latitude";
+        String standard_name "latitude";
+        String units "degrees_north";
+    }
+    siglay {
+        String long_name "Sigma Layers";
+        String standard_name "ocean_sigma/general_coordinate";
+        String positive "up";
+        Float32 valid_min -1.0;
+        Float32 valid_max 0.0;
+        String formula_terms "sigma: siglay eta: zeta depth: h";
+    }
+    siglev {
+        String long_name "Sigma Levels";
+        String standard_name "ocean_sigma/general_coordinate";
+        String positive "up";
+        Float32 valid_min -1.0;
+        Float32 valid_max 0.0;
+        String formula_terms "sigma:siglay eta: zeta depth: h";
+    }
+    h {
+        String long_name "Bathymetry";
+        String standard_name "sea_floor_depth_below_geoid";
+        String units "m";
+        String positive "down";
+        String grid "Bathymetry_Mesh";
+        String coordinates "lat lon";
+        String type "data";
+    }
+    nv {
+        String long_name "nodes surrounding element";
+    }
+    iint {
+        String long_name "internal mode iteration number";
+    }
+    time {
+        String long_name "time";
+        String units "days since 2013-01-01 00:00:00";
+        String format "defined reference date";
+        String time_zone "UTC";
+    }
+    Itime {
+        String units "days since 2013-01-01 00:00:00";
+        String format "defined reference date";
+        String time_zone "UTC";
+    }
+    Itime2 {
+        String units "msec since 00:00:00";
+        String time_zone "UTC";
+    }
+    Times {
+        String time_zone "UTC";
+        DODS {
+            Int32 strlen 26;
+            String dimName "DateStrLen";
+        }
+    }
+    zeta {
+        String long_name "Water Surface Elevation";
+        String units "meters";
+        String positive "up";
+        String standard_name "sea_surface_height_above_geoid";
+        String grid "Bathymetry_Mesh";
+        String coordinates "time lat lon";
+        String type "data";
+        String location "node";
+    }
+    nbe {
+        String long_name "elements surrounding each element";
+    }
+    ntsn {
+        String long_name "#nodes surrounding each node";
+    }
+    nbsn {
+        String long_name "nodes surrounding each node";
+    }
+    ntve {
+        String long_name "#elems surrounding each node";
+    }
+    nbve {
+        String long_name "elems surrounding each node";
+    }
+    a1u {
+        String long_name "a1u";
+    }
+    a2u {
+        String long_name "a2u";
+    }
+    aw0 {
+        String long_name "aw0";
+    }
+    awx {
+        String long_name "awx";
+    }
+    awy {
+        String long_name "awy";
+    }
+    art2 {
+        String long_name "Area of elements around a node";
+    }
+    art1 {
+        String long_name "Area of Node-Base Control volume";
+    }
+    u {
+        String long_name "Eastward Water Velocity";
+        String standard_name "eastward_sea_water_velocity";
+        String units "meters s-1";
+        String grid "fvcom_grid";
+        String type "data";
+        String coordinates "time siglay latc lonc";
+        String mesh "fvcom_mesh";
+        String location "face";
+    }
+    v {
+        String long_name "Northward Water Velocity";
+        String standard_name "Northward_sea_water_velocity";
+        String units "meters s-1";
+        String grid "fvcom_grid";
+        String type "data";
+        String coordinates "time siglay latc lonc";
+        String mesh "fvcom_mesh";
+        String location "face";
+    }
+    tauc {
+        String long_name "bed stress magnitude from currents";
+        String note1 "this stress is bottom boundary condtion on velocity field";
+        String note2 "dimensions are stress/rho";
+        String units "m^2 s^-2";
+        String grid "fvcom_grid";
+        String type "data";
+        String coordinates "time latc lonc";
+        String mesh "fvcom_mesh";
+        String location "face";
+    }
+    temp {
+        String long_name "temperature";
+        String standard_name "sea_water_temperature";
+        String units "degrees_C";
+        String grid "fvcom_grid";
+        String coordinates "time siglay lat lon";
+        String type "data";
+        String mesh "fvcom_mesh";
+        String location "node";
+    }
+    salinity {
+        String long_name "salinity";
+        String standard_name "sea_water_salinity";
+        String units "1e-3";
+        String grid "fvcom_grid";
+        String coordinates "time siglay lat lon";
+        String type "data";
+        String mesh "fvcom_mesh";
+        String location "node";
+    }
+    short_wave {
+        String long_name "Short Wave Radiation";
+        String units "W m-2";
+        String grid "fvcom_grid";
+        String coordinates "time lat lon";
+        String type "data";
+        String mesh "fvcom_mesh";
+        String location "node";
+    }
+    net_heat_flux {
+        String long_name "Surface Net Heat Flux";
+        String units "W m-2";
+        String grid "fvcom_grid";
+        String coordinates "time lat lon";
+        String type "data";
+        String mesh "fvcom_mesh";
+        String location "node";
+    }
+    uwind_speed {
+        String long_name "Eastward Wind Velocity";
+        String standard_name "eastward wind";
+        String units "meters s-1";
+        String grid "fvcom_grid";
+        String coordinates "time latc lonc";
+        String type "data";
+        String mesh "fvcom_mesh";
+        String location "face";
+    }
+    vwind_speed {
+        String long_name "Northward Wind Velocity";
+        String standard_name "northward wind";
+        String units "meters s-1";
+        String grid "fvcom_grid";
+        String coordinates "time latc lonc";
+        String type "data";
+        String mesh "fvcom_mesh";
+        String location "face";
+    }
+    atmos_press {
+        String long_name "Atmospheric Pressure";
+        String units "pascals";
+        String grid "fvcom_grid";
+        String coordinates "lat lon";
+        String type "data";
+    }
+    wet_nodes {
+        String long_name "Wet_Nodes";
+        String grid "fvcom_grid";
+        String type "data";
+        String coordinates "time lat lon";
+        String mesh "fvcom_mesh";
+        String location "node";
+    }
+    wet_cells {
+        String long_name "Wet_Cells";
+        String grid "fvcom_grid";
+        String type "data";
+        String coordinates "time latc lonc";
+        String mesh "fvcom_mesh";
+        String location "face";
+    }
+    wet_nodes_prev_int {
+        String long_name "Wet_Nodes_At_Previous_Internal_Step";
+        String grid "fvcom_grid";
+        String type "data";
+        String coordinates "time lat lon";
+        String mesh "fvcom_mesh";
+        String location "node";
+    }
+    wet_cells_prev_int {
+        String long_name "Wet_Cells_At_Previous_Internal_Step";
+        String grid "fvcom_grid";
+        String type "data";
+        String coordinates "time latc lonc";
+        String mesh "fvcom_mesh";
+        String location "face";
+    }
+    wet_cells_prev_ext {
+        String long_name "Wet_Cells_At_Previous_External_Step";
+        String grid "fvcom_grid";
+        String type "data";
+    }
+    NC_GLOBAL {
+        String title "SFBOFS";
+        String institution "School for Marine Science and Technology";
+        String source "FVCOM_3.0";
+        String history "model started at: 23/06/2016   21:38";
+        String references "http://fvcom.smast.umassd.edu, http://codfish.smast.umassd.edu";
+        String Conventions "CF-1.0";
+        String CoordinateSystem "GeoReferenced";
+        String CoordinateProjection "none";
+        String Tidal_Forcing "Tidal Forcing Time Series Title: sfbofs lateral open boundary netCDF file";
+        String River_Forcing "THERE ARE 9 RIVERS IN THIS MODEL.
+RIVER INFLOW IS ON THE nodes WHERE TEMPERATURE AND SALINITY ARE calculated IN THE MODEL.
+THE FOLLOWING RIVER NAMES ARE USED:
+11459150
+11180700
+11458000
+11458000
+11458000
+11458000
+11458000
+11172175
+11169025";
+        String GroundWater_Forcing "GROUND WATER FORCING IS OFF!";
+        String Surface_Heat_Forcing "FVCOM variable surface heat forcing file:
+FILE NAME:nos.sfbofs.hflux.nowcast.20160623.t21z.nc
+SOURCE:FVCOM grid (unstructured) surface forcing
+Unknown start date meta data format";
+        String Surface_Wind_Forcing "FVCOM variable surface Wind forcing:
+FILE NAME:nos.sfbofs.met.nowcast.20160623.t21z.nc
+SOURCE:FVCOM grid (unstructured) surface forcing
+Unknown start date meta data format";
+        String Surface_PrecipEvap_Forcing "SURFACE PRECIPITATION FORCING IS OFF";
+    }
+    DODS_EXTRA {
+        String Unlimited_Dimension "time";
+    }
+}

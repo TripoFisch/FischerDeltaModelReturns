@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/srv/fdmr-compute/research/gate-adcp-20261206t/source/snapshot.py", line 177, in <module>
+    if __name__=='__main__':run(Path(sys.argv[1]))
+                            ~~~^^^^^^^^^^^^^^^^^^^
+  File "/srv/fdmr-compute/research/gate-adcp-20261206t/source/snapshot.py", line 161, in run
+    if not pairs:raise ValueError('no supported pairs; inspect preserved source and mask counts')
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: no supported pairs; inspect preserved source and mask counts

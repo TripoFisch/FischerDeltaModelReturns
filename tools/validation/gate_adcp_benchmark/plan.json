@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "gate-adcp-benchmark-20261206t",
+  "source_commit": "49bf5bc",
+  "declared_before": "Full archive parsing, data outcome diagnostics and any historical model score. Prior intake first headers, README, metadata and paper search excerpts already inspected.",
+  "question": "Can retained USGS Gate transects support an independent, historically matched current benchmark with explicit time, navigation, depth and interpolation support?",
+  "scope": "Research only. No production ingestion, defaults, deployment, fitted phase, bias, coefficients or forecast-skill claim. Contemporary CDIP current records remain excluded because provider flags are all bad.",
+  "sources": {
+    "doi": "10.5066/F7639P1N",
+    "archives": {"2016_March.zip": 18, "2016_June.zip": 9, "2017_February.zip": 32},
+    "retain": "Original ZIPs/README/XML, SHA256 for archives and every uncompressed member, every parse/retrieval failure, every rejected count. Stream one ensemble at a time. Never silently skip an invalid file or row."
+  },
+  "parser": {
+    "clock": "Keep raw clock fields. UTC only after original-author primary-source clock evidence reconciles exported starts and campaign appendix; fixed PST is distinct from America/Los_Angeles daylight time. Otherwise UTC unavailable. Exported segment time is start, averaging count retained; do not assign 1 Hz to averaged segments. Elapsed time and neighboring starts are diagnostics, not invented averaging bounds.",
+    "quantities": "Honor README row-specific units: cm/s velocities but m depths/navigation and m3/s discharge for cm exports; convert ft exports explicitly. Preserve BT/GGA/VTG/NONE per segment, corrected heading, pitch/roll/temp, navigation, beam depths, cell depths, all velocity components, backscatter, percent-good and discharge components.",
+    "sentinels": "README bad velocity -32768, backscatter255, discharge2147483647, lat/lon30000 -> missing with raw flags retained. Invalid/missing navigation and depths explicitly counted. Missing columns fail with contextual line number; no shift inference.",
+    "support": "Cell centers are source-reported depth below moving surface, not datum bed elevation. Cell widths from configuration, interval=center +/- half width. Preserve measured middle discharge separate from top, bottom and shore estimates; do not present the sum as fully observed truth. No new speed cutoff or smoothing.",
+    "quality": "Report all finite components, measured-support subset (cell within source measured middle bounds), navigation availability, percent-good categories and error-velocity distributions separately. No model-error-based exclusion. Treat diagnostic QC as eligibility evidence, not a calibrated uncertainty."
+  },
+  "june": "Retain all nine raw files. Reconcile appendix's seven usable transects using start times, file identities and geography/duration; retain two unmatched files with explicit status. Do not infer a specific rejection cause solely from lower data quality.",
+  "historical_match": {
+    "probe": "Actual NCEI SFBOFS date catalogs/objects for each campaign and adjacent UTC dates, NOAA AWS prefixes, CO-OPS records and historical WCOFS coverage. A failed request is unavailable to this run, not proof of nonexistent archive.",
+    "eligibility": "Verified UTC start and averaging support, source true-east/north velocity reference, navigation/CRS, valid measured bin, historical model timestamps and vertical support, source grid/geometry documented. No 2026 field compared to 2016/17 observation.",
+    "operator": "If eligible archived native fields exist, use historical native horizontal cells with point-in-triangle support, vertical layer overlap over observed cell interval and linear time interpolation with bracketing records. Report averaging duration ambiguity separately; no nearest-water relocation or time fitting.",
+    "scores": "On identical support: raw historical source, zero current, optional genuine 24h observation repeat only where available. Vector RMSE, east/north bias, speed bias and coverage by campaign/transect/depth/reference. Reconstructed spatial transects are retrospective diagnostics, not independent samples for significance or operational forecasts.",
+    "fallback": "If any mandatory gate fails, provide exact feasibility blockers and complete data/physics diagnostics, with zero scored pairs and no invented model run."
+  },
+  "resources": {"host": "bay-model", "root": "/srv/fdmr-compute/research/gate-adcp-20261206t", "slice": "fdmr-research-hour.slice", "environment_file": "/etc/fdmr-research.env", "cpu_max": 2, "memory_GiB_max": 4, "swap": 0, "numeric_threads": 1, "public_file_bytes_max": 8000000},
+  "acquisition": "Bounded one-at-a-time network probes, 45s request timeout, metadata response <=8MB, preserve TLS validation and failures. Ask coordinator before resource expansion."
+}

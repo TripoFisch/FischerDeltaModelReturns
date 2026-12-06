@@ -1,0 +1,1616 @@
+{
+  "capture_sha256": "fec7903537b96607de2405f73b93e58db0ef2e5f836fa6017ad468bd9872dac5",
+  "issue": 1796505300,
+  "capture_at": 1796524384,
+  "cohort_gate": 1796529600,
+  "classification": "As-activated published predictions; strict exact-time verification. Future cohort captured before target. Different from unissued three-branch conditional experiment.",
+  "cycles": {
+    "live": {
+      "cycle": 1796505300,
+      "recorded": 1796509452,
+      "published": 1796509481
+    },
+    "live:ours": {
+      "cycle": 1796505300,
+      "recorded": 1796509478,
+      "published": 1796509481
+    }
+  },
+  "actual_issued_sites": [
+    "ANH",
+    "EMM",
+    "MDM",
+    "OBI",
+    "PPT"
+  ],
+  "missing_declared_sites": [
+    "PCT",
+    "CSE",
+    "JER"
+  ],
+  "unavailable_branches": {
+    "once_initialized": "Never issued or archived in this ledger capture",
+    "native_cadence": "Never issued or archived in this ledger capture"
+  },
+  "baseline_receipts": {
+    "EMM": {
+      "accepted": 2730,
+      "rejected": {
+        "after_event_cutoff": 2
+      },
+      "latest": 1796503500,
+      "age_seconds": 1800,
+      "mean_window_n": 94,
+      "availability_enforced": true,
+      "latency_seconds": 1800
+    },
+    "ANH": {
+      "accepted": 2475,
+      "rejected": {
+        "after_event_cutoff": 1
+      },
+      "latest": 1796500800,
+      "age_seconds": 4500,
+      "mean_window_n": 89,
+      "availability_enforced": true,
+      "latency_seconds": 1800
+    },
+    "PPT": {
+      "accepted": 719,
+      "rejected": {
+        "after_event_cutoff": 1
+      },
+      "latest": 1796500800,
+      "age_seconds": 4500,
+      "mean_window_n": 24,
+      "availability_enforced": true,
+      "latency_seconds": 1800
+    },
+    "OBI": {
+      "accepted": 693,
+      "rejected": {
+        "after_event_cutoff": 1
+      },
+      "latest": 1796500800,
+      "age_seconds": 4500,
+      "mean_window_n": 24,
+      "availability_enforced": true,
+      "latency_seconds": 1800
+    },
+    "MDM": {
+      "accepted": 691,
+      "rejected": {
+        "after_event_cutoff": 1
+      },
+      "latest": 1796500800,
+      "age_seconds": 4500,
+      "mean_window_n": 24,
+      "availability_enforced": true,
+      "latency_seconds": 1800
+    }
+  },
+  "future": {
+    "target_times": 87,
+    "model_station_pairs": 870,
+    "common_predictor_pairs": 74,
+    "first_target": 1796530500,
+    "last_target": 1797650100,
+    "status": "pending; no future observations fabricated"
+  },
+  "elapsed_scores": {
+    "common_pairs": 3,
+    "common_mask_sha256": "1eed24127a41ff14ce71d6f767c8fd46899d0870183c1897f2ff8596a9f86d00",
+    "pending_targets": 88,
+    "panels": [
+      {
+        "group": "all",
+        "lead": "all",
+        "pairs": 3,
+        "scores": {
+          "issued_default": {
+            "n": 3,
+            "mae": 321.8922119140625,
+            "rmse": 376.84541494460683,
+            "bias": 321.8922119140625
+          },
+          "issued_ours": {
+            "n": 3,
+            "mae": 336.2365315755208,
+            "rmse": 391.0934904161723,
+            "bias": 336.2365315755208
+          },
+          "persistence": {
+            "n": 3,
+            "mae": 740.0,
+            "rmse": 765.7889178270124,
+            "bias": -740.0
+          },
+          "previous_24h_repeat": {
+            "n": 3,
+            "mae": 395.3333333333333,
+            "rmse": 433.9231882872052,
+            "bias": -395.3333333333333
+          },
+          "preceding_25h_mean": {
+            "n": 3,
+            "mae": 832.6170212765959,
+            "rmse": 855.6189401749928,
+            "bias": -832.6170212765959
+          }
+        },
+        "status": "scored"
+      },
+      {
+        "group": "all",
+        "lead": "days1-3",
+        "pairs": 3,
+        "scores": {
+          "issued_default": {
+            "n": 3,
+            "mae": 321.8922119140625,
+            "rmse": 376.84541494460683,
+            "bias": 321.8922119140625
+          },
+          "issued_ours": {
+            "n": 3,
+            "mae": 336.2365315755208,
+            "rmse": 391.0934904161723,
+            "bias": 336.2365315755208
+          },
+          "persistence": {
+            "n": 3,
+            "mae": 740.0,
+            "rmse": 765.7889178270124,
+            "bias": -740.0
+          },
+          "previous_24h_repeat": {
+            "n": 3,
+            "mae": 395.3333333333333,
+            "rmse": 433.9231882872052,
+            "bias": -395.3333333333333
+          },
+          "preceding_25h_mean": {
+            "n": 3,
+            "mae": 832.6170212765959,
+            "rmse": 855.6189401749928,
+            "bias": -832.6170212765959
+          }
+        },
+        "status": "scored"
+      },
+      {
+        "group": "all",
+        "lead": "days4-7",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "all",
+        "lead": "days8-14",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "all",
+        "lead": "day:1",
+        "pairs": 3,
+        "scores": {
+          "issued_default": {
+            "n": 3,
+            "mae": 321.8922119140625,
+            "rmse": 376.84541494460683,
+            "bias": 321.8922119140625
+          },
+          "issued_ours": {
+            "n": 3,
+            "mae": 336.2365315755208,
+            "rmse": 391.0934904161723,
+            "bias": 336.2365315755208
+          },
+          "persistence": {
+            "n": 3,
+            "mae": 740.0,
+            "rmse": 765.7889178270124,
+            "bias": -740.0
+          },
+          "previous_24h_repeat": {
+            "n": 3,
+            "mae": 395.3333333333333,
+            "rmse": 433.9231882872052,
+            "bias": -395.3333333333333
+          },
+          "preceding_25h_mean": {
+            "n": 3,
+            "mae": 832.6170212765959,
+            "rmse": 855.6189401749928,
+            "bias": -832.6170212765959
+          }
+        },
+        "status": "scored"
+      },
+      {
+        "group": "all",
+        "lead": "day:2",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "all",
+        "lead": "day:3",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "all",
+        "lead": "day:4",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "all",
+        "lead": "day:5",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "all",
+        "lead": "day:6",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "all",
+        "lead": "day:7",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "all",
+        "lead": "day:8",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "all",
+        "lead": "day:9",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "all",
+        "lead": "day:10",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "all",
+        "lead": "day:11",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "all",
+        "lead": "day:12",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "all",
+        "lead": "day:13",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "all",
+        "lead": "day:14",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "western",
+        "lead": "all",
+        "pairs": 3,
+        "scores": {
+          "issued_default": {
+            "n": 3,
+            "mae": 321.8922119140625,
+            "rmse": 376.84541494460683,
+            "bias": 321.8922119140625
+          },
+          "issued_ours": {
+            "n": 3,
+            "mae": 336.2365315755208,
+            "rmse": 391.0934904161723,
+            "bias": 336.2365315755208
+          },
+          "persistence": {
+            "n": 3,
+            "mae": 740.0,
+            "rmse": 765.7889178270124,
+            "bias": -740.0
+          },
+          "previous_24h_repeat": {
+            "n": 3,
+            "mae": 395.3333333333333,
+            "rmse": 433.9231882872052,
+            "bias": -395.3333333333333
+          },
+          "preceding_25h_mean": {
+            "n": 3,
+            "mae": 832.6170212765959,
+            "rmse": 855.6189401749928,
+            "bias": -832.6170212765959
+          }
+        },
+        "status": "scored"
+      },
+      {
+        "group": "western",
+        "lead": "days1-3",
+        "pairs": 3,
+        "scores": {
+          "issued_default": {
+            "n": 3,
+            "mae": 321.8922119140625,
+            "rmse": 376.84541494460683,
+            "bias": 321.8922119140625
+          },
+          "issued_ours": {
+            "n": 3,
+            "mae": 336.2365315755208,
+            "rmse": 391.0934904161723,
+            "bias": 336.2365315755208
+          },
+          "persistence": {
+            "n": 3,
+            "mae": 740.0,
+            "rmse": 765.7889178270124,
+            "bias": -740.0
+          },
+          "previous_24h_repeat": {
+            "n": 3,
+            "mae": 395.3333333333333,
+            "rmse": 433.9231882872052,
+            "bias": -395.3333333333333
+          },
+          "preceding_25h_mean": {
+            "n": 3,
+            "mae": 832.6170212765959,
+            "rmse": 855.6189401749928,
+            "bias": -832.6170212765959
+          }
+        },
+        "status": "scored"
+      },
+      {
+        "group": "western",
+        "lead": "days4-7",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "western",
+        "lead": "days8-14",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "western",
+        "lead": "day:1",
+        "pairs": 3,
+        "scores": {
+          "issued_default": {
+            "n": 3,
+            "mae": 321.8922119140625,
+            "rmse": 376.84541494460683,
+            "bias": 321.8922119140625
+          },
+          "issued_ours": {
+            "n": 3,
+            "mae": 336.2365315755208,
+            "rmse": 391.0934904161723,
+            "bias": 336.2365315755208
+          },
+          "persistence": {
+            "n": 3,
+            "mae": 740.0,
+            "rmse": 765.7889178270124,
+            "bias": -740.0
+          },
+          "previous_24h_repeat": {
+            "n": 3,
+            "mae": 395.3333333333333,
+            "rmse": 433.9231882872052,
+            "bias": -395.3333333333333
+          },
+          "preceding_25h_mean": {
+            "n": 3,
+            "mae": 832.6170212765959,
+            "rmse": 855.6189401749928,
+            "bias": -832.6170212765959
+          }
+        },
+        "status": "scored"
+      },
+      {
+        "group": "western",
+        "lead": "day:2",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "western",
+        "lead": "day:3",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "western",
+        "lead": "day:4",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "western",
+        "lead": "day:5",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "western",
+        "lead": "day:6",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "western",
+        "lead": "day:7",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "western",
+        "lead": "day:8",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "western",
+        "lead": "day:9",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "western",
+        "lead": "day:10",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "western",
+        "lead": "day:11",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "western",
+        "lead": "day:12",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "western",
+        "lead": "day:13",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "western",
+        "lead": "day:14",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "interior",
+        "lead": "all",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "interior",
+        "lead": "days1-3",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "interior",
+        "lead": "days4-7",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "interior",
+        "lead": "days8-14",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "interior",
+        "lead": "day:1",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "interior",
+        "lead": "day:2",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "interior",
+        "lead": "day:3",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "interior",
+        "lead": "day:4",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "interior",
+        "lead": "day:5",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "interior",
+        "lead": "day:6",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "interior",
+        "lead": "day:7",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "interior",
+        "lead": "day:8",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "interior",
+        "lead": "day:9",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "interior",
+        "lead": "day:10",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "interior",
+        "lead": "day:11",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "interior",
+        "lead": "day:12",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "interior",
+        "lead": "day:13",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "interior",
+        "lead": "day:14",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:ANH",
+        "lead": "all",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:ANH",
+        "lead": "days1-3",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:ANH",
+        "lead": "days4-7",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:ANH",
+        "lead": "days8-14",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:ANH",
+        "lead": "day:1",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:ANH",
+        "lead": "day:2",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:ANH",
+        "lead": "day:3",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:ANH",
+        "lead": "day:4",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:ANH",
+        "lead": "day:5",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:ANH",
+        "lead": "day:6",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:ANH",
+        "lead": "day:7",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:ANH",
+        "lead": "day:8",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:ANH",
+        "lead": "day:9",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:ANH",
+        "lead": "day:10",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:ANH",
+        "lead": "day:11",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:ANH",
+        "lead": "day:12",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:ANH",
+        "lead": "day:13",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:ANH",
+        "lead": "day:14",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:EMM",
+        "lead": "all",
+        "pairs": 3,
+        "scores": {
+          "issued_default": {
+            "n": 3,
+            "mae": 321.8922119140625,
+            "rmse": 376.84541494460683,
+            "bias": 321.8922119140625
+          },
+          "issued_ours": {
+            "n": 3,
+            "mae": 336.2365315755208,
+            "rmse": 391.0934904161723,
+            "bias": 336.2365315755208
+          },
+          "persistence": {
+            "n": 3,
+            "mae": 740.0,
+            "rmse": 765.7889178270124,
+            "bias": -740.0
+          },
+          "previous_24h_repeat": {
+            "n": 3,
+            "mae": 395.3333333333333,
+            "rmse": 433.9231882872052,
+            "bias": -395.3333333333333
+          },
+          "preceding_25h_mean": {
+            "n": 3,
+            "mae": 832.6170212765959,
+            "rmse": 855.6189401749928,
+            "bias": -832.6170212765959
+          }
+        },
+        "status": "scored"
+      },
+      {
+        "group": "station:EMM",
+        "lead": "days1-3",
+        "pairs": 3,
+        "scores": {
+          "issued_default": {
+            "n": 3,
+            "mae": 321.8922119140625,
+            "rmse": 376.84541494460683,
+            "bias": 321.8922119140625
+          },
+          "issued_ours": {
+            "n": 3,
+            "mae": 336.2365315755208,
+            "rmse": 391.0934904161723,
+            "bias": 336.2365315755208
+          },
+          "persistence": {
+            "n": 3,
+            "mae": 740.0,
+            "rmse": 765.7889178270124,
+            "bias": -740.0
+          },
+          "previous_24h_repeat": {
+            "n": 3,
+            "mae": 395.3333333333333,
+            "rmse": 433.9231882872052,
+            "bias": -395.3333333333333
+          },
+          "preceding_25h_mean": {
+            "n": 3,
+            "mae": 832.6170212765959,
+            "rmse": 855.6189401749928,
+            "bias": -832.6170212765959
+          }
+        },
+        "status": "scored"
+      },
+      {
+        "group": "station:EMM",
+        "lead": "days4-7",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:EMM",
+        "lead": "days8-14",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:EMM",
+        "lead": "day:1",
+        "pairs": 3,
+        "scores": {
+          "issued_default": {
+            "n": 3,
+            "mae": 321.8922119140625,
+            "rmse": 376.84541494460683,
+            "bias": 321.8922119140625
+          },
+          "issued_ours": {
+            "n": 3,
+            "mae": 336.2365315755208,
+            "rmse": 391.0934904161723,
+            "bias": 336.2365315755208
+          },
+          "persistence": {
+            "n": 3,
+            "mae": 740.0,
+            "rmse": 765.7889178270124,
+            "bias": -740.0
+          },
+          "previous_24h_repeat": {
+            "n": 3,
+            "mae": 395.3333333333333,
+            "rmse": 433.9231882872052,
+            "bias": -395.3333333333333
+          },
+          "preceding_25h_mean": {
+            "n": 3,
+            "mae": 832.6170212765959,
+            "rmse": 855.6189401749928,
+            "bias": -832.6170212765959
+          }
+        },
+        "status": "scored"
+      },
+      {
+        "group": "station:EMM",
+        "lead": "day:2",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:EMM",
+        "lead": "day:3",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:EMM",
+        "lead": "day:4",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:EMM",
+        "lead": "day:5",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:EMM",
+        "lead": "day:6",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:EMM",
+        "lead": "day:7",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:EMM",
+        "lead": "day:8",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:EMM",
+        "lead": "day:9",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:EMM",
+        "lead": "day:10",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:EMM",
+        "lead": "day:11",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:EMM",
+        "lead": "day:12",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:EMM",
+        "lead": "day:13",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:EMM",
+        "lead": "day:14",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:MDM",
+        "lead": "all",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:MDM",
+        "lead": "days1-3",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:MDM",
+        "lead": "days4-7",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:MDM",
+        "lead": "days8-14",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:MDM",
+        "lead": "day:1",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:MDM",
+        "lead": "day:2",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:MDM",
+        "lead": "day:3",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:MDM",
+        "lead": "day:4",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:MDM",
+        "lead": "day:5",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:MDM",
+        "lead": "day:6",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:MDM",
+        "lead": "day:7",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:MDM",
+        "lead": "day:8",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:MDM",
+        "lead": "day:9",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:MDM",
+        "lead": "day:10",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:MDM",
+        "lead": "day:11",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:MDM",
+        "lead": "day:12",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:MDM",
+        "lead": "day:13",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:MDM",
+        "lead": "day:14",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:OBI",
+        "lead": "all",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:OBI",
+        "lead": "days1-3",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:OBI",
+        "lead": "days4-7",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:OBI",
+        "lead": "days8-14",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:OBI",
+        "lead": "day:1",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:OBI",
+        "lead": "day:2",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:OBI",
+        "lead": "day:3",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:OBI",
+        "lead": "day:4",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:OBI",
+        "lead": "day:5",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:OBI",
+        "lead": "day:6",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:OBI",
+        "lead": "day:7",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:OBI",
+        "lead": "day:8",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:OBI",
+        "lead": "day:9",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:OBI",
+        "lead": "day:10",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:OBI",
+        "lead": "day:11",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:OBI",
+        "lead": "day:12",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:OBI",
+        "lead": "day:13",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:OBI",
+        "lead": "day:14",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:PPT",
+        "lead": "all",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:PPT",
+        "lead": "days1-3",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:PPT",
+        "lead": "days4-7",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:PPT",
+        "lead": "days8-14",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:PPT",
+        "lead": "day:1",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:PPT",
+        "lead": "day:2",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:PPT",
+        "lead": "day:3",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:PPT",
+        "lead": "day:4",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:PPT",
+        "lead": "day:5",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:PPT",
+        "lead": "day:6",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:PPT",
+        "lead": "day:7",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:PPT",
+        "lead": "day:8",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:PPT",
+        "lead": "day:9",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:PPT",
+        "lead": "day:10",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:PPT",
+        "lead": "day:11",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:PPT",
+        "lead": "day:12",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:PPT",
+        "lead": "day:13",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      },
+      {
+        "group": "station:PPT",
+        "lead": "day:14",
+        "pairs": 0,
+        "scores": {},
+        "status": "no_common_elapsed_support"
+      }
+    ],
+    "daily_means": [],
+    "harms": [
+      {
+        "group": "all",
+        "lead": "all",
+        "branch": "persistence",
+        "control": "previous_24h_repeat",
+        "mae_increase": 344.6666666666667,
+        "pairs": 3
+      },
+      {
+        "group": "all",
+        "lead": "all",
+        "branch": "preceding_25h_mean",
+        "control": "persistence",
+        "mae_increase": 92.61702127659589,
+        "pairs": 3
+      },
+      {
+        "group": "all",
+        "lead": "all",
+        "branch": "preceding_25h_mean",
+        "control": "previous_24h_repeat",
+        "mae_increase": 437.2836879432626,
+        "pairs": 3
+      },
+      {
+        "group": "all",
+        "lead": "days1-3",
+        "branch": "persistence",
+        "control": "previous_24h_repeat",
+        "mae_increase": 344.6666666666667,
+        "pairs": 3
+      },
+      {
+        "group": "all",
+        "lead": "days1-3",
+        "branch": "preceding_25h_mean",
+        "control": "persistence",
+        "mae_increase": 92.61702127659589,
+        "pairs": 3
+      },
+      {
+        "group": "all",
+        "lead": "days1-3",
+        "branch": "preceding_25h_mean",
+        "control": "previous_24h_repeat",
+        "mae_increase": 437.2836879432626,
+        "pairs": 3
+      },
+      {
+        "group": "all",
+        "lead": "day:1",
+        "branch": "persistence",
+        "control": "previous_24h_repeat",
+        "mae_increase": 344.6666666666667,
+        "pairs": 3
+      },
+      {
+        "group": "all",
+        "lead": "day:1",
+        "branch": "preceding_25h_mean",
+        "control": "persistence",
+        "mae_increase": 92.61702127659589,
+        "pairs": 3
+      },
+      {
+        "group": "all",
+        "lead": "day:1",
+        "branch": "preceding_25h_mean",
+        "control": "previous_24h_repeat",
+        "mae_increase": 437.2836879432626,
+        "pairs": 3
+      },
+      {
+        "group": "western",
+        "lead": "all",
+        "branch": "persistence",
+        "control": "previous_24h_repeat",
+        "mae_increase": 344.6666666666667,
+        "pairs": 3
+      },
+      {
+        "group": "western",
+        "lead": "all",
+        "branch": "preceding_25h_mean",
+        "control": "persistence",
+        "mae_increase": 92.61702127659589,
+        "pairs": 3
+      },
+      {
+        "group": "western",
+        "lead": "all",
+        "branch": "preceding_25h_mean",
+        "control": "previous_24h_repeat",
+        "mae_increase": 437.2836879432626,
+        "pairs": 3
+      },
+      {
+        "group": "western",
+        "lead": "days1-3",
+        "branch": "persistence",
+        "control": "previous_24h_repeat",
+        "mae_increase": 344.6666666666667,
+        "pairs": 3
+      },
+      {
+        "group": "western",
+        "lead": "days1-3",
+        "branch": "preceding_25h_mean",
+        "control": "persistence",
+        "mae_increase": 92.61702127659589,
+        "pairs": 3
+      },
+      {
+        "group": "western",
+        "lead": "days1-3",
+        "branch": "preceding_25h_mean",
+        "control": "previous_24h_repeat",
+        "mae_increase": 437.2836879432626,
+        "pairs": 3
+      },
+      {
+        "group": "western",
+        "lead": "day:1",
+        "branch": "persistence",
+        "control": "previous_24h_repeat",
+        "mae_increase": 344.6666666666667,
+        "pairs": 3
+      },
+      {
+        "group": "western",
+        "lead": "day:1",
+        "branch": "preceding_25h_mean",
+        "control": "persistence",
+        "mae_increase": 92.61702127659589,
+        "pairs": 3
+      },
+      {
+        "group": "western",
+        "lead": "day:1",
+        "branch": "preceding_25h_mean",
+        "control": "previous_24h_repeat",
+        "mae_increase": 437.2836879432626,
+        "pairs": 3
+      },
+      {
+        "group": "station:EMM",
+        "lead": "all",
+        "branch": "persistence",
+        "control": "previous_24h_repeat",
+        "mae_increase": 344.6666666666667,
+        "pairs": 3
+      },
+      {
+        "group": "station:EMM",
+        "lead": "all",
+        "branch": "preceding_25h_mean",
+        "control": "persistence",
+        "mae_increase": 92.61702127659589,
+        "pairs": 3
+      },
+      {
+        "group": "station:EMM",
+        "lead": "all",
+        "branch": "preceding_25h_mean",
+        "control": "previous_24h_repeat",
+        "mae_increase": 437.2836879432626,
+        "pairs": 3
+      },
+      {
+        "group": "station:EMM",
+        "lead": "days1-3",
+        "branch": "persistence",
+        "control": "previous_24h_repeat",
+        "mae_increase": 344.6666666666667,
+        "pairs": 3
+      },
+      {
+        "group": "station:EMM",
+        "lead": "days1-3",
+        "branch": "preceding_25h_mean",
+        "control": "persistence",
+        "mae_increase": 92.61702127659589,
+        "pairs": 3
+      },
+      {
+        "group": "station:EMM",
+        "lead": "days1-3",
+        "branch": "preceding_25h_mean",
+        "control": "previous_24h_repeat",
+        "mae_increase": 437.2836879432626,
+        "pairs": 3
+      },
+      {
+        "group": "station:EMM",
+        "lead": "day:1",
+        "branch": "persistence",
+        "control": "previous_24h_repeat",
+        "mae_increase": 344.6666666666667,
+        "pairs": 3
+      },
+      {
+        "group": "station:EMM",
+        "lead": "day:1",
+        "branch": "preceding_25h_mean",
+        "control": "persistence",
+        "mae_increase": 92.61702127659589,
+        "pairs": 3
+      },
+      {
+        "group": "station:EMM",
+        "lead": "day:1",
+        "branch": "preceding_25h_mean",
+        "control": "previous_24h_repeat",
+        "mae_increase": 437.2836879432626,
+        "pairs": 3
+      }
+    ]
+  },
+  "operator": "Existing ledger field/element operator, preserved in raw points; distinct from channel-distance QUAL output operator in the conditional replay.",
+  "western_scope": "Only EMM is present among the declared western sites; PCT and CSE absent. CLL is a distinct station identity and is not substituted.",
+  "storm_panel": "No new independently selected storm event; pending."
+}

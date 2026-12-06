@@ -1,0 +1,23 @@
+{
+  "frozen_at_utc": "2026-12-06T02:34:00Z",
+  "baseline_commit": "49bf5bc2b9b3453a5c9faf370d29ffa55c59d21b",
+  "purpose": "Passive cross-region elevation eligibility and signed surface-gradient checks; no state adjustment or parameter fitting.",
+  "window_utc": ["2026-11-21T00:00:00Z", "2026-11-28T00:00:00Z"],
+  "regions": {
+    "sf-bay-delta": {"gauges": ["11377100", "11390500", "11447650"], "satellite_reaches": ["77449500064", "77449100051", "77443000213"]},
+    "rhine-meuse": {"gauges": ["eijsden.grens", "maastricht.sintpieter", "steyl", "well", "grave.beneden", "lith.boven"]},
+    "columbia": {"gauges": ["9439040", "9440569", "9440357", "9439201"]}
+  },
+  "rules": [
+    "Read retained observations and source metadata; keep hashes and exact native timestamps. Missing periods stay missing.",
+    "Compare only identical time support and compatible explicit vertical references. Keep signed zero and reverse slopes. Do not use straight-line distance as along-water chainage.",
+    "Primary source-QC view is good-only; suspect and unknown-quality support is separate. Do not silently relabel old stored SWOT or NOAA qualifiers as good.",
+    "Nominal-datum diagnostics cannot establish a precise realization/epoch tie or total uncertainty. Missing covariance does not imply independent errors.",
+    "USGS current gauge-zero metadata alone does not certify the historical zero. Such absolute checks are unavailable unless a dated tie is verified.",
+    "SWOT width and WSE preserve reach-wide support, sample time, uncertainty, QC and product provenance. A 60-day median width is not a pass-time or stage validation.",
+    "Report published model diagnostics separately if their raw native support or datum provenance is incomplete. No forecast-skill claim from this passive check.",
+    "No automatic datum transformation, assimilation, equal-sea-level constraint, bank edit or routing-law change. Explicit sourced transforms are tested synthetically only until field evidence qualifies.",
+    "Fixed window and gauge selection are not revised after seeing results; unavailable cases are results. Source availability probes and parser repairs are retained separately."
+  ],
+  "compute": {"slice": "fdmr-research-hour.slice", "cpu_quota_percent": 100, "memory_max_gib": 3, "swap_max_bytes": 0, "threads": 1}
+}

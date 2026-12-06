@@ -4855,13 +4855,13 @@ Used in:
 
 ## swot_riversp
 
-SWOT (Surface Water and Ocean Topography mission, NASA and CNES) (2024). SWOT Level 2 River Single-Pass Vector Data Product. Version C (2.0), NASA Physical Oceanography Distributed Active Archive Center; read through PO.DAAC's Hydrocron service. https://doi.org/10.5067/SWOT-RIVERSP-2.0
+SWOT (Surface Water and Ocean Topography mission, NASA and CNES) (2025). SWOT Level 2 River Single-Pass Vector Data Product, Version D. Version D, NASA Physical Oceanography Distributed Active Archive Center; explicitly selected through PO.DAAC's Hydrocron service. https://doi.org/10.5067/SWOT-RIVERSP-D
 
-Checked: DataCite record of the DOI and NASA CMR collection SWOT_L2_HR_RiverSP_2.0, 26 Nov 2026
+Checked: NASA PO.DAAC Version D citation, Hydrocron fields/versioning documentation and three retained live RiverSP replies, 6 Dec 2026 UTC. Replies preserve SWORD version17c; configured reach centres were sourced from17b and are not silently re-surveyed.
 
 Used in:
 
-- `python/fdmr_adapters/swot.py:10`: References: ref:swot_riversp (references.toml).
+- `python/fdmr_adapters/swot.py:13`: References: ref:swot_riversp (references.toml).
 
 ## venice1958
 
