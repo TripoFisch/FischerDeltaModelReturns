@@ -1,0 +1,74 @@
+    Checking fdmr-math v1.2.0 (/srv/fdmr-compute/research/gate-native-midpoint-20261206b/source-c/crates/fdmr-math)
+    Checking fdmr-format v1.2.0 (/srv/fdmr-compute/research/gate-native-midpoint-20261206b/source-c/crates/fdmr-format)
+    Checking fdmr-compute v1.2.0 (/srv/fdmr-compute/research/gate-native-midpoint-20261206b/source-c/crates/fdmr-compute)
+    Checking fdmr-py v1.2.0 (/srv/fdmr-compute/research/gate-native-midpoint-20261206b/source-c/crates/fdmr-py)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.00s
+   Compiling target-lexicon v0.13.6
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling pyo3-build-config v0.30.1
+   Compiling libc v0.2.191
+   Compiling pyo3-ffi v0.30.1
+   Compiling pyo3-macros-backend v0.30.1
+   Compiling syn v3.0.10
+   Compiling heck v0.5.0
+   Compiling pyo3 v0.30.1
+   Compiling fdmr-format v1.2.0 (/srv/fdmr-compute/research/gate-native-midpoint-20261206b/source-c/crates/fdmr-format)
+   Compiling fdmr-math v1.2.0 (/srv/fdmr-compute/research/gate-native-midpoint-20261206b/source-c/crates/fdmr-math)
+   Compiling pyo3-macros v0.30.1
+   Compiling once_cell v1.21.4
+   Compiling fdmr-compute v1.2.0 (/srv/fdmr-compute/research/gate-native-midpoint-20261206b/source-c/crates/fdmr-compute)
+   Compiling fdmr-py v1.2.0 (/srv/fdmr-compute/research/gate-native-midpoint-20261206b/source-c/crates/fdmr-py)
+    Finished `release` profile [optimized] target(s) in 22.31s
+.............                                                            [100%]
+13 passed in 0.11s
+   Compiling fdmr-math v1.2.0 (/srv/fdmr-compute/research/gate-native-midpoint-20261206b/source-c/crates/fdmr-math)
+    Finished `release` profile [optimized] target(s) in 11.64s
+     Running unittests src/lib.rs (/srv/fdmr-compute/research/gate-native-midpoint-20261206b/target-a/release/build/fdmr-math/b2f815f098c2cb88/out/fdmr_math-b2f815f098c2cb88)
+
+running 23 tests
+test layered::barotropic_midpoint::tests::alternating_large_clocks_preserve_energy_not_exact_phase ... ok
+test layered::barotropic_midpoint::tests::bad_inputs_depth_and_arithmetic_are_named_refusals ... ok
+test layered::barotropic_midpoint::tests::bounded_solver_exhaustion_refuses_and_clone_continuation_matches ... ok
+test layered::barotropic_midpoint::tests::closed_null_mode_and_disconnected_storage_do_not_need_pressure_pinning ... ok
+test layered::barotropic_midpoint::tests::closed_two_owner_matches_independent_analytic_inverse ... ok
+test layered::barotropic_midpoint::tests::invalid_geometry_limits_and_unowned_faces_are_refused ... ok
+test layered::barotropic_midpoint::tests::isolated_closed_owner_has_exact_source_water_and_midpoint_work ... ok
+test layered::barotropic_midpoint::tests::negative_endpoint_refuses_without_changing_inputs_or_clipping ... ok
+test layered::barotropic_midpoint::tests::nonuniform_junction_parallel_faces_match_dense_reference_and_work ... ok
+test layered::barotropic_midpoint::tests::prescribed_head_source_and_external_owner_work_have_declared_signs ... ok
+test layered::barotropic_midpoint::tests::reversing_every_face_changes_only_signed_face_vectors ... ok
+test layered::midpoint_adapter_tests::actual_half_midpoints_and_shared_operator_amounts_match ... ok
+test layered::midpoint_adapter_tests::cloned_continuation_retains_horizon_budget_and_configuration ... ok
+test layered::midpoint_adapter_tests::closed_single_cell_null_mode_retains_water_and_dye ... ok
+test layered::midpoint_adapter_tests::configuration_refuses_full_knot_nonrectangular_and_unsupported_physics ... ok
+test layered::midpoint_adapter_tests::gross_outgoing_cannot_spend_simultaneous_incoming_water ... ok
+test layered::midpoint_adapter_tests::invalid_boundaries_params_wind_and_horizon_are_transactional ... ok
+test layered::midpoint_adapter_tests::ordinary_advance_and_hydraulic_resets_invalidate_only_research_configuration ... ok
+test layered::midpoint_adapter_tests::passive_dye_does_not_change_hydraulics_or_adaptive_clock ... ok
+test layered::midpoint_adapter_tests::preaccepted_amount_avoids_rate_roundtrip_and_keeps_gross_reversal ... ok
+test layered::midpoint_adapter_tests::public_layer_count_cannot_relabel_multilayer_arrays ... ok
+test layered::midpoint_adapter_tests::rejected_estimator_trial_cap_restores_all_state_and_hints ... ok
+test layered::midpoint_adapter_tests::unequal_storage_constant_concentrations_and_port_ledgers_close ... ok
+
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 137 filtered out; finished in 0.00s
+
+   Compiling fdmr-math v1.2.0 (/srv/fdmr-compute/research/gate-native-midpoint-20261206b/source-c/crates/fdmr-math)
+    Finished `release` profile [optimized] target(s) in 4.36s
+     Running tests/transport_baseline_identity.rs (/srv/fdmr-compute/research/gate-native-midpoint-20261206b/target-a/release/build/fdmr-math/c9f72a4d68eb3569/out/transport_baseline_identity-c9f72a4d68eb3569)
+
+running 1 test
+test default_transport_identity ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Compiling fdmr-math v1.2.0 (/srv/fdmr-compute/research/gate-native-midpoint-20261206b/source-c/crates/fdmr-math)
+    Finished `release` profile [optimized] target(s) in 5.35s
+     Running tests/transport_baseline_identity.rs (/srv/fdmr-compute/research/gate-native-midpoint-20261206b/target-a/release/build/fdmr-math/359d85ebf94c969c/out/transport_baseline_identity-359d85ebf94c969c)
+
+running 1 test
+test default_transport_identity ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

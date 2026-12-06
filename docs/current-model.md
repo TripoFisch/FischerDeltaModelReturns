@@ -266,6 +266,14 @@ tracks origin-relative coverage and explicit per-source validity for future
 issuances. The bounded remote observation timer continues independently of
 the laptop and retains actual acquisition times and revisions.
 
+The [T12/T13 arrival audit](../tools/validation/salinity_followup_20261206/RESULTS.md)
+extends supplemental common support to 284 pairs. All 223 T11 values remain
+unchanged. At the 13:00 UTC cutoff, MAE is 250.40 µS/cm for 24-hour repeat,
+570.36 for free, 597.03 for native cadence and 613.09 for once initialized.
+The separate original ANH cohort has 36 pairs. These additional first-day
+observations strengthen the simple baseline's advantage; later leads remain
+unobserved in this frozen round.
+
 New publications from the operational Delta driver report `forecast_coverage`: the requested UTC targets,
 native channel-flow and EC record axes, and actual written field-file axes.
 This exposes short tails, missing intervals and padded EC without extending the
@@ -355,6 +363,15 @@ Spatial dispersion, nonlinear changing geometry, stratification, wet/dry
 limiting and real Bay/coast coupling remain unvalidated. The result advances
 the standalone numerical prototype; it does not change native hydraulics or
 establish observed Gate skill.
+
+The subsequent [native midpoint integration](../tools/validation/gate_native_midpoint/README.md)
+is an ongoing experiment behind the optional `hydraulic-midpoint` feature.
+Its separate native entrypoint admits fixed-reference rectangular, wet,
+homogeneous single-layer pressure/continuity and passive donor-cell transport.
+Full and two-half trials are private; accepted water amounts are shared with
+native continuity, scalars and ports. Unsupported physics is refused. The
+numerical/dye comparison remains under verification at the laptop handoff;
+production settings and the existing observed-current conclusions are unchanged.
 
 The [Columbia coast, bar-wave and habitat plan](design/columbia-coast-waves-habitat.md)
 extends the same conservation contracts to estuary outflow, plume return and a

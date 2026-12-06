@@ -1,0 +1,143 @@
+# Laptop handoff — 6 December 2026
+
+Read this first when resuming on the laptop. The desktop is being shut down
+for two weeks. This branch is an **ongoing experiment**, not a deployed release.
+
+## Start here
+
+Repository: TripoFisch/FischerDeltaModelReturns.
+Branch: `research/gate-midpoint-native-20261206`.
+Fetch this branch before continuing; do not replace it with an older checkout.
+The current production and main baseline is
+`f4b5909b3ab81164af39ea74e095f84c468c292e` (PR 268).
+No work from this new branch has been deployed.
+
+The independent server jobs are:
+
+- `fdmr-native-final-build-20261206.service`: passed; lint, 13 Python tests,
+  23 targeted Rust tests and both exact 7,795-record default witnesses.
+- `fdmr-native-final-experiments-20261206.service`: running at this handoff;
+  105 individual graph trials passed and the longer adaptive/dye queue follows.
+
+Read `build-final.json`, `experiment-queue.json`, `build-final.log` and
+`experiments-final.log` in the compute root below. The queue has a four-hour
+hard service limit and does not deploy anything. It continues after SSH closes.
+The retained successful source archive is `source-c.tar.gz`, SHA-256
+`fa773b07f05242142f85c1442168f0531f6f333da9fe10d7532fb918101020ba`.
+Its exact copy and the completed build/trial receipts are also committed under
+`tools/validation/gate_native_midpoint/evidence/desktop-handoff/`.
+
+User authorization: continue autonomously, use multiple agents and the compute
+server, preserve negative results, update the notebook, and merge tested work
+to main before deploying through the official workflow. No outside messages
+or provider outreach. Retain the existing UI. Clean completed branches; keep
+this one while the experiment is unfinished.
+
+## What is implemented
+
+The `hydraulic-midpoint` feature adds a native fixed-coefficient graph
+pressure/continuity solve and an explicit research adapter to `Layered`.
+It admits wet rectangular, homogeneous one-layer states with prescribed-level
+or closed ports. It refuses unsupported physics instead of silently selecting
+another method. Production defaults and regional settings stay unchanged.
+
+The pure operator has bounded matrix-free preconditioned CG with an independently
+recomputed original-matrix backward residual. The adapter uses private full
+and two-half trials, a fixed physical norm and horizon-wide error budget,
+gross donor admission, and the exact accepted water amount for continuity,
+passive scalars and both owners' port accounting. Save/restore/fork includes
+controller state. This does not yet solve the Gate's observed vertical-profile
+error or implement nonlinear stratified Gate/coast coupling.
+
+Main files:
+
+- `crates/fdmr-math/src/layered/barotropic_midpoint.rs` and its tests.
+- `crates/fdmr-math/src/layered/midpoint_adapter.rs` and its tests.
+- The feature-gated accepted-amount seam in `layered.rs`.
+- `crates/fdmr-py/src/midpoint_bindings.rs`, Python methods in `lib.rs`,
+  and `python/tests/test_layered_midpoint.py`.
+- Frozen experiment protocol, producers and independent checker under
+  `tools/validation/gate_native_midpoint/`.
+
+## Compute and evidence
+
+SSH alias on the desktop: `bay-model`, via the existing Tailscale/Proxmox
+jump host. The laptop needs its own authorized SSH key/config and Tailscale
+access; credentials are deliberately not stored in this repository.
+
+All new native work is isolated at:
+
+`/srv/fdmr-compute/research/gate-native-midpoint-20261206b`
+
+Research aggregate limit is **8 CPU / 22 GiB / zero swap**, beneath
+`fdmr-research-hour.slice`. Do not increase it: CFD shares the host.
+Numerical thread counts are pinned by `/etc/fdmr-research.env`.
+Use bounded systemd services, not SSH-dependent foreground jobs.
+
+Earlier frozen inputs remain at:
+
+- `/srv/fdmr-compute/research/gate-midpoint-accuracy-20261206a`
+- `/srv/fdmr-compute/research/gate-operator-ladder-20261206y`
+- `/srv/fdmr-compute/research/gate-current-followup-20261206x`
+
+Do not overwrite source snapshots, original observations, failed-run logs or
+old results. New attempts use new names. See the final session-status receipt
+next to this handoff for exact launched jobs and their status.
+
+## Completed findings
+
+The full frozen 32-transect current operator comparison reproduced on compute:
+61 manifest files, 32 paired blocks, all reported fields, independent witness
+and scoring checks, and four production-function invariants. This is
+reproduction of the existing current result, not a new skill gain.
+
+The new salinity round is complete and independently reproduced locally:
+147,025 scalar checks, plus seven tests and five subtests. T13 has 284
+supplemental pairs and 36 original ANH pairs. All earlier T11 values remain
+unchanged. Supplemental MAE (µS/cm): repeat 250.40, free 570.36,
+native cadence 597.03, once initialized 613.09. Added observations made the
+aggregate less favorable; this is still day-one evidence.
+
+See `tools/validation/salinity_followup_20261206/RESULTS.md` and its canonical
+notebook entry. Use `reproduce_portable.py`; the first reader's filename error
+is retained and the corrected reader changes no scientific result.
+
+## Resume in this order
+
+1. Read the session-status receipt and inspect the named compute services/logs.
+   Collect their existing outputs before launching anything again.
+2. Native lint/binding/default-witness gates now pass in the final build.
+   Early lint failures and the interrupted broad debug run are retained.
+   Full repository CI still needs review; targeted passes are not a full-suite pass.
+3. Finish the frozen pure graph, closed-mode and finite-owner dye matrix.
+   The independent checker must audit all 28 block cases, refusals, exact
+   support, reciprocal water/salt/dye budgets and every sensitivity comparison.
+   Keep numerical error, transport behavior and observed accuracy separate.
+4. Freeze raw evidence, independently reconstruct metrics, and write a Gate
+   notebook result. Do not call increased dye export an improvement by itself.
+5. Finish documentation, regenerate/check the notebook and run CI. Review the
+   complete diff and merge to main only when the implementation gates pass.
+6. Resolve deployment capacity using the separate capacity note. Use a fresh
+   exact-main preflight before any staging. Deploy only through guarded
+   `runner/update.sh` and the content-only edge notebook workflow.
+7. Verify live source identity and all notebook evidence, then remove the
+   completed branch. No unmerged-branch deployment.
+
+## Production and deployment cautions
+
+CT 705's last full Bay cycle ran 12:20–12:38 UTC on main f4b5909b and completed
+successfully. The old failed Rhine/Columbia nightly service state is not proof
+that a later full wrapper passed; targeted prior checks were narrower.
+
+CT 705 has only about 7.17 GB free on its root filesystem, with about 836 GB
+free on DATA. CT 703 has about 2.26 GB free. Do not bypass the existing
+capacity checks. A read-only relocation/retention assessment is recorded
+separately; no SDK move, storage cleanup or new deployment was performed in
+this session before handoff preparation.
+
+The official installed wrapper is `/home/fdmr/deploy_official.py FULL_MAIN_SHA`
+on CT 705; it verifies main ancestry/bytes, holds the cycle lock, preserves
+rollback wheels/source/app and invokes repository `runner/update.sh`.
+The edge uses `runner/web/deploy_notebook.py edge --content-only`.
+The static website repository is separate and has unrelated local changes;
+leave them untouched.
