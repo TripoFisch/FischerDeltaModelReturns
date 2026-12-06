@@ -83,6 +83,14 @@ the command refuses to overwrite an existing receipt. The original compute
 receipt and its executed audit source remain retained independently of later
 local or CI rechecks.
 
+Required NPZ arrays are materialized once and both archives are closed before
+the unchanged independent scalar checks. The optimized full CLI audit took
+0.449 seconds locally, including Python startup and imports, reproducing all
+36,918 checks without modifying any frozen result. The earlier CI command took
+194.497 seconds on different hardware/runtime; those measurements do not isolate
+a speedup ratio. Timing and source hashes are in
+`evidence/audit-performance.json`.
+
 The physical August replay uses the retained frozen closure:
 
 ```sh

@@ -38,7 +38,8 @@
   "reproduction": [
     "Immutable code/input declarations and all failed/superseded receipts are retained; no claimed tested source_commit points to a pre-implementation baseline.",
     "Run the provided independent audit and versioned future verifier; numerical jobs use one thread under fdmr-research-hour.slice with zero swap.",
-    "The audit CLI is read-only by default. Use --check in CI; --receipt may create a new receipt but refuses to overwrite an existing one. The canonical compute receipt and executed audit source remain frozen."
+    "The audit CLI is read-only by default. Use --check in CI; --receipt may create a new receipt but refuses to overwrite an existing one. The canonical compute receipt and executed audit source remain frozen.",
+    "The audit reads each required compressed array once; its independent scalar arithmetic is unchanged. A full local CLI run took 0.449 seconds including startup/imports and reproduced all 36,918 checks without changing frozen artifacts. The earlier 194.497-second CI timing used different hardware/runtime, so no isolated speedup ratio is claimed."
   ],
   "evidence": [
     {

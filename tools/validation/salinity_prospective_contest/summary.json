@@ -21,7 +21,7 @@
   "prospective_trace_sha256": "ecc85b3998c408212a811301c0065efac1f691ec21ec98b63bfe0d3b35924e19",
   "supplemental_baseline_pairs": 9845,
   "source_files": {
-    "audit.py": "8437c0e84e087da6c8fde008f427d8092d8e44df5a207bb8757b2a8e50c5aeb2",
+    "audit.py": "2bed54e72d422be81ef14cac65cb27d6fcb42e55d7bb382b3d2cb81edef0e3ea",
     "capture.py": "38635300dde0b80e95db179a8741fc31a005ce03c5808737567963d4e2ac2b69",
     "capture_primary_baselines.py": "9a516d28209c86c0da8e2d931086a9822cf4f5b3904af8f7fb09b63a3dd4c01e",
     "capture_verification.py": "9940f067294d1140f23cd5f38cadf6a19ef01a4146a1ef2e35a9408ea741c3dd",
@@ -32,7 +32,47 @@
     "run.py": "35590ca9c2d58be9a47029bd31bcfb652a9a15c13d602a473fe387b52d28febe",
     "score_issued.py": "9efa60c314b9dd886ae87ac2885365049c9535e671993a2128427355cb64832a",
     "stream_package.py": "ecd8505ddb8d9fbecb1c56e5174c08733a643ca4a34ce825ced655833fc19210",
-    "summarize.py": "6a8fb56d2e254cc56c6433a23e05c06f8204bf50dd8886df6197b28c7f3b8dff",
+    "summarize.py": "1232ae0ee7a376a45a446af0cda0aca6af17ad625aaf805df6d50bc4a893b4d6",
     "verify_future.py": "ce9578e9a79b6e20f49526021d2eb6561de26fc7d1b385fba4d99e7686759226"
+  },
+  "audit_performance": {
+    "optimized_cli_wall_seconds": 0.44914230005815625,
+    "timing_includes": "Python startup, imports and the complete independent scalar audit",
+    "environment": "Windows-11-10.0.26200-SP0",
+    "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+    "numerical_threads": 1,
+    "result": {
+      "status": "pass",
+      "scalar_checks": 36918,
+      "shared_pairs": 10356,
+      "station_days": 112,
+      "harms_reproduced": 2108,
+      "source": "C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\work\\FischerDeltaModelReturns\\tools\\validation\\salinity_prospective_contest\\audit.py",
+      "source_sha256": "2bed54e72d422be81ef14cac65cb27d6fcb42e55d7bb382b3d2cb81edef0e3ea",
+      "scope": "Independent scalar arithmetic and baseline reconstruction; imports no producer metrics. Physical closure inherited from retained solver counters, not independent measured salt-budget closure."
+    },
+    "scientific_summary_equal_to_canonical": true,
+    "all_frozen_result_files_unchanged": true,
+    "canonical_receipt_sha256": "00e380b38cd0469b2c90a93faabd14060c31cafe2103e44a699c7463e3101204",
+    "prior_CI": {
+      "run": 47602375531,
+      "job": 145933282049,
+      "wall_seconds_including_startup": 194.497,
+      "source_sha256": "8437c0e84e087da6c8fde008f427d8092d8e44df5a207bb8757b2a8e50c5aeb2",
+      "comparison": "Different hardware/runtime; do not interpret as an isolated speedup ratio.",
+      "command_started_utc": "2026-12-06T03:19:28.8585071Z",
+      "command_completed_utc": "2026-12-06T03:22:43.3550391Z"
+    },
+    "prior_compute_audit": {
+      "CPU_seconds": 80.88,
+      "environment": "Linux bay-model research service",
+      "comparison": "Different host/runtime from the optimized local timing; not an isolated speedup ratio."
+    },
+    "tests": {
+      "passed": 12,
+      "pytest_seconds": 0.12,
+      "command": "python -m pytest --import-mode=importlib python/tests/test_salinity_prospective_contest.py -q -p no:cacheprovider --basetemp <fresh workspace output directory>",
+      "ruff_F_E9": "pass"
+    }
   }
 }

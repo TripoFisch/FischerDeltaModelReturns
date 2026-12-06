@@ -85,3 +85,7 @@ Each physical job used one CPU, one numerical thread, 8 GiB maximum and zero swa
 ## Receipt integrity and CI rechecks
 
 A local arithmetic recheck rewrote only the audit receipt source path. The original compute receipt was restored byte for byte; all 25 checked frozen historical, prospective and supplemental-baseline artifacts retain their prior hashes. The original executed audit source is preserved beside it. The CLI now audits read-only by default, accepts explicit --check/--no-write, and refuses to overwrite any requested receipt path. Twelve focused cases pass, including four CLI receipt-protection cases; a real read-only recheck reproduced all 36,918 scalar checks and left the canonical receipt unchanged.
+
+## Audit execution cost
+
+The audit now materializes each required NPZ array once before the unchanged independent scalar loops. The complete local CLI audit took 0.449 seconds including Python startup/imports and reproduced all 36,918 checks, 10,356 pairs, 112 station-days and 2,108 harms. Every frozen result remained byte-identical. The prior CI command took 194.497 seconds on different hardware/runtime; this is not an isolated speedup ratio. Canonical scientific receipts and the original audit sources remain retained.

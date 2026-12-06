@@ -7,9 +7,14 @@ from pathlib import Path
 import numpy as np
 
 def audit(folder):
-    data=np.load(folder/'retrospective.npz');support=np.load(folder/'support.npz')['common']
-    result=json.loads((folder/'scores.json').read_text());receipt=json.loads((folder/'retrospective-receipt.json').read_text())
     names=['free','once_initialized','native_cadence','persistence','previous_24h_repeat','preceding_25h_mean']
+    # NpzFile member access decompresses that member. Keep each required array
+    # once so the independent scalar loops below perform no repeated ZIP reads.
+    with np.load(folder/'retrospective.npz') as archive:
+        data={name:archive[name] for name in ['times','observed','station_sites',*names]}
+    with np.load(folder/'support.npz') as archive:
+        support=archive['common']
+    result=json.loads((folder/'scores.json').read_text());receipt=json.loads((folder/'retrospective-receipt.json').read_text())
     times=data['times'];obs=data['observed'];sites=data['station_sites'].tolist();origin=receipt['origin'];end=receipt['end']
     checks=0
     def close(actual,expected):
