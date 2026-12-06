@@ -1,0 +1,11 @@
+#!/bin/bash
+set -euo pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+cd /srv/fdmr-compute/research/gate-barotropic-midpoint-20261206a
+mkdir source-a
+tar -xzf source-a.tar.gz -C source-a
+cd source-a
+/home/fdmr/venv/bin/python -m unittest discover -s . -p 'test*.py' -v
+/home/fdmr/venv/bin/python run.py ../results-a
+/home/fdmr/venv/bin/python audit.py ../results-a ../audit-a.json
+/home/fdmr/venv/bin/python -c 'import sys,numpy,scipy,json; print(json.dumps({"python":sys.version,"numpy":numpy.__version__,"scipy":scipy.__version__}))'

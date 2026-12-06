@@ -73,8 +73,12 @@ defines the separate scalar comparison. The
 now predicts and reproduces a growing grid mode from repeating unequal native
 steps. Equal partition suppresses the exposed oscillation but fails a broader
 changing-clock stability test. It remains a feature-gated diagnostic, with
-unchanged production defaults. The proposed next pressure/continuity method
-must preserve a common energy balance in its declared fixed-coefficient scope;
+unchanged production defaults. The separate
+[barotropic midpoint study](../../tools/validation/gate_barotropic_midpoint/RESULTS.md)
+now preserves a common energy balance on fixed positive geometry, including an
+explicit prescribed-boundary work ledger. Its 30 manufactured graph cases pass
+the frozen checks and time refinement gives second-order convergence, while
+coarse retained clocks still produce large phase/state errors. Accurate timing,
 nonlinear depth, moving layers, density and wet/dry transitions require further
 work. Scalar mixing must not be tuned to hide an unstable current field.
 

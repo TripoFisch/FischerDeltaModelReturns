@@ -1,0 +1,29 @@
+test_auditor_rejects_false_completion (test_midpoint.MidpointContracts.test_auditor_rejects_false_completion) ... ok
+test_auditor_rejects_nonfinite_and_reports_mass_tamper (test_midpoint.MidpointContracts.test_auditor_rejects_nonfinite_and_reports_mass_tamper) ... ok
+test_bad_geometry (test_midpoint.MidpointContracts.test_bad_geometry) ... ok
+test_closed_two_owner_analytic (test_midpoint.MidpointContracts.test_closed_two_owner_analytic) ... ok
+test_dry_candidate_refuses_without_clipping (test_midpoint.MidpointContracts.test_dry_candidate_refuses_without_clipping) ... ok
+test_independent_exact_null_mode (test_midpoint.MidpointContracts.test_independent_exact_null_mode) ... ok
+test_invalid_inputs_leave_state_exact (test_midpoint.MidpointContracts.test_invalid_inputs_leave_state_exact) ... ok
+test_one_prescribed_port_source_work (test_midpoint.MidpointContracts.test_one_prescribed_port_source_work) ... ok
+test_oscillator_damping_cannot_hide_behind_initial_norm (test_midpoint.MidpointContracts.test_oscillator_damping_cannot_hide_behind_initial_norm) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.021s
+
+OK
+Traceback (most recent call last):
+  File "/srv/fdmr-compute/research/gate-barotropic-midpoint-20261206a/source-a/audit.py", line 207, in <module>
+    args.output.write_text(json.dumps(report, indent=2, allow_nan=False)+'\n')
+                           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ~~~~~~^^^^^
+  File "/usr/lib/python3.13/json/encoder.py", line 200, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/usr/lib/python3.13/json/encoder.py", line 261, in iterencode
+    return _iterencode(o, 0)
+  File "/usr/lib/python3.13/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type bool is not JSON serializable

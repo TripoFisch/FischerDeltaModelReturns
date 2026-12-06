@@ -96,6 +96,10 @@ jobs:
         working-directory: .
       - run: python tools/validation/gate_hydraulic_diagnostic/reproduce.py
         working-directory: .
+      - run: python -m unittest discover -s tools/validation/gate_barotropic_midpoint -p 'test*.py' -v
+        working-directory: .
+      - run: python tools/validation/gate_barotropic_midpoint/reproduce.py
+        working-directory: .
       - run: python tools/validation/gate_coastal_intake/inventory.py --check
         working-directory: .
       - run: python tools/validation/sacramento_budget_followup/audit.py tools/validation/sacramento_budget_followup/evidence

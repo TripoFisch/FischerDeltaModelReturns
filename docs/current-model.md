@@ -265,6 +265,14 @@ tracks origin-relative coverage and explicit per-source validity for future
 issuances. The bounded remote observation timer continues independently of
 the laptop and retains actual acquisition times and revisions.
 
+New Delta publications report `forecast_coverage`: the requested UTC targets,
+native channel-flow and EC record axes, and actual written field-file axes.
+This exposes short tails, missing intervals and padded EC without extending the
+model run. The check reads shapes and headers; finite values and provider
+validity remain separate, unassessed properties. Ordinary partial publications
+carry a compact problem instead of failing the whole cycle. See the
+[format contract](format.md) for the scope and explicit strict-call behavior.
+
 The [Bay–Gate–coast experiment](design/gate-strait-coast.md) now has a bounded
 synthetic coupling prototype. The native layered solver carries one passive
 dissolved tracer and corrects a salt donor-budget defect. Python's existing
@@ -299,9 +307,18 @@ replay, despite individual CFL compliance and closed inventories. Equal step
 partition greatly reduces the exposed error, but a predeclared changing-clock
 control still grows, and substantial phase/amplitude error remains. The native
 trace and retiming switch are confined to the `hydraulic-diagnostics` build
-feature; production defaults are unchanged. A separate fixed-coefficient
-energy-stable prototype is the next proposed test, not a validated replacement
-for nonlinear layered hydraulics.
+feature; production defaults are unchanged.
+
+The separate [barotropic midpoint prototype](../tools/validation/gate_barotropic_midpoint/RESULTS.md)
+preserves a common discrete energy across changing steps on fixed positive
+geometry. All 30 manufactured graph cases and the oscillator pass their frozen
+accounting checks; a prescribed boundary/source test closes its explicit work
+ledger. Time refinement gives the expected second-order error reduction.
+However, the retained coarse clocks still have relative state errors of
+0.286–1.979. Stable energy does not establish correct timing. This standalone
+linear prototype changes neither native hydraulics nor production defaults;
+nonlinear geometry, layered density, wetting/drying and tracer transport are
+outside this experiment.
 
 The [Columbia coast, bar-wave and habitat plan](design/columbia-coast-waves-habitat.md)
 extends the same conservation contracts to estuary outflow, plume return and a
