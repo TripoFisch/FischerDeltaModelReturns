@@ -1574,6 +1574,7 @@ Checked: Read 30 Nov 2026, with NANOOS ERDDAP (erddap.nanoos.org)
 Used in:
 
 - `docs/regions/columbia.md:126`: CMOP** is now a program of the Columbia River Inter-Tribal Fish Commission (CRITFC took it on in 2020; ref:cmop_critfc). The old hosts (stccmop.org) do not connect.
+- `tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md:126`: CMOP** is now a program of the Columbia River Inter-Tribal Fish Commission (CRITFC took it on in 2020; ref:cmop_critfc). The old hosts (stccmop.org) do not connect.
 
 ## rd800
 
@@ -2859,6 +2860,8 @@ Used in:
 - `docs/regions/columbia.md:143`: The paper is Kärnä et al. 2015, Ocean Modelling 88, 54-71 (ref:karna2015).
 - `docs/regions/columbia.md:299`: At Astoria** the level is as good as Kärnä et al.'s best SELFE run there (RMSE 0.23 m, ref:karna2015).
 - `regions/columbia/tidal.toml:45`: estuary, z0 = 1e-4 m (ref:karna2015, Table 2), gives about 0.018 by the log
+- `tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md:143`: The paper is Kärnä et al. 2015, Ocean Modelling 88, 54-71 (ref:karna2015).
+- `tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md:299`: At Astoria** the level is as good as Kärnä et al.'s best SELFE run there (RMSE 0.23 m, ref:karna2015).
 
 ## lacy2023
 
@@ -3483,6 +3486,7 @@ Used in:
 - `regions/columbia/tidal.toml:8`: arc-second topobathymetry (ref:ncei_cudem; NAVD88), sampled across each
 - `regions/sf-bay-delta/seabed.toml:144`: NCEI CUDEM 1/9 arc-second (ref:ncei_cudem): 3 m, NAVD88, but 130-220 MB a
 - `tools/validation/checks.toml:99`: data = "NOAA's tide stations on NAVD88, 6-minute (ref:noaa_coops_mdapi); SSCOFS's nowcast levels at its own stations (ref:noaa_sscofs); the network from open data (ref:ncei_cudem)"
+- `tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md:117`: | **NOAA NCEI CUDEM 1/9″** (ref:ncei_cudem) | Topobathymetry, about 3 m cells, NAVD88. 17 Columbia tiles (`ncei19_*_2024v1`), mouth to Bonneville. Not subject to copyright in the US | **used**: the ne
 
 ## gfswave
 
@@ -3525,6 +3529,7 @@ Used in:
 - `regions/sf-bay-delta/islands.toml:7`: (VERTCON, ref:ngs_ncat) at the island.
 - `regions/sf-bay-delta/islands.toml:35`: tract's middle (37.939 N, 121.496 W) is +0.674 m (ref:ngs_ncat, 29 Nov 2026).
 - `regions/sf-bay-delta/islands.toml:36`: floor_m = { value = -3.593, source = "ref:mierzwa2005jones", note = "-14.0 ft NGVD29, shifted to NAVD88 by ref:ngs_ncat" }
+- `tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md:111`: NGVD29 to NAVD88:** NOAA's NCAT (ref:ngs_ncat) adds 1.054 m at Vancouver, 1.057 m at Portland, 0.999 m at St Helens, 0.969 m at Longview and 1.017 m at Bonneville.
 
 ## ncei_central_california_dem
 
@@ -3584,6 +3589,7 @@ Used in:
 - `tools/validation/history/README.md:84`: | Martinez's tide | NOAA's hourly heights at the Golden Gate (ref:noaa_coops), their gaps filled with NOAA's harmonic prediction, carried to Martinez by a 13-hour linear filter, then each day fitted t
 - `tools/validation/history/prepare_1977.py:20`: ref:noaa_coops; their gaps, all of January and February 1978 among them,
 - `tools/validation/history/prepare_1977.py:376`: f.write("# Golden Gate hourly height (NOAA 9414290, ref:noaa_coops), m NAVD88; Martinez's tide from it "
+- `tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md:37`: Nine are live in the box from 45.4 to 46.4 N and 124.2 to 121.9 W (ref:noaa_coops; datums from ref:noaa_coops_mdapi). All report water level every 6 minutes, all have harmonic predictions (37 constitu
 
 ## noaa_coops_datums
 
@@ -3620,6 +3626,7 @@ Used in:
 - `regions/sf-bay-delta/marsh.toml:45`: Tidal Datum Epoch 1983-2001, ref:noaa_coops_mdapi, read 1 Dec 2026: each
 - `tools/validation/checks.toml:99`: data = "NOAA's tide stations on NAVD88, 6-minute (ref:noaa_coops_mdapi); SSCOFS's nowcast levels at its own stations (ref:noaa_sscofs); the network from open data (ref:ncei_cudem)"
 - `tools/validation/marsh_storage/README.md:23`: The tide's datums are NOAA's at the nearest of nine stations with NAVD88 (CO-OPS, epoch 1983-2001, ref:noaa_coops_mdapi; `marsh.toml` [[station]]). The Bay's publish (`fdmr_runner.bay.storage_units`)
+- `tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md:37`: Nine are live in the box from 45.4 to 46.4 N and 124.2 to 121.9 W (ref:noaa_coops; datums from ref:noaa_coops_mdapi). All report water level every 6 minutes, all have harmonic predictions (37 constitu
 
 ## noaa_ofs
 
@@ -3652,6 +3659,7 @@ Used in:
 - `regions/columbia/region.toml:151`: NOAA's own model of the estuary, SSCOFS (ref:noaa_sscofs; it replaced
 - `regions/columbia/region.toml:280`: 3 h 25 min later (ref:noaa_sscofs), and after the Bay-Delta's 6-hourly cycle
 - `tools/validation/checks.toml:99`: data = "NOAA's tide stations on NAVD88, 6-minute (ref:noaa_coops_mdapi); SSCOFS's nowcast levels at its own stations (ref:noaa_sscofs); the network from open data (ref:ncei_cudem)"
+- `tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md:16`: SSCOFS**, the Salish Sea and Columbia River Operational Forecast System (ref:noaa_sscofs), is live.
 
 ## sfbofs_info
 
@@ -3719,6 +3727,7 @@ Used in:
 - `docs/regions/columbia.md:11`: CREOFS** is gone. NOAA's Service Change Notice 24-77 (ref:noaa_scn24_77) started SSCOFS on or about 9 Sep 2024 and decommissioned the SELFE-based CREOFS.
 - `regions/columbia/region.toml:11`: CREOFS was retired in Sep 2024, ref:noaa_scn24_77), runs beside it in the
 - `regions/columbia/region.toml:152`: CREOFS in September 2024, ref:noaa_scn24_77), at its stations beside the
+- `tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md:11`: CREOFS** is gone. NOAA's Service Change Notice 24-77 (ref:noaa_scn24_77) started SSCOFS on or about 9 Sep 2024 and decommissioned the SELFE-based CREOFS.
 
 ## nwps
 
@@ -3786,6 +3795,7 @@ Used in:
 - `regions/sf-bay-delta/flood_stages.toml:740`: Sacramento River below Wilkins Slough: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-1
 - `regions/sf-bay-delta/flood_stages.toml:757`: Cache Creek at Yolo: the Weather Service's flood categories (ft, on its stated datum) and highest crest, and its rating (stage ft, flow cfs), from NWPS (ref:nwps; `url`), read 2026-11-29. The checks a
 - `regions/sf-bay-delta/flood_stages.toml:775`: Feather River at Yuba City Water Treatment Plant: the Weather Service's flood categories (ft, on its stated datum) and highest crest, from NWPS (ref:nwps; `url`), read 2026-11-29.
+- `tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md:94`: From NWPS (ref:nwps):
 
 ## nws_api
 
@@ -4549,6 +4559,7 @@ Checked: Zenodo record 13782 read (title, creators, licence), 30 Nov 2026
 Used in:
 
 - `docs/regions/columbia.md:153`: Data:** Zenodo (ref:karna2015data), CC BY-NC-SA 4.0. Usable for the model's validation with attribution; not for commercial use.
+- `tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md:153`: Data:** Zenodo (ref:karna2015data), CC BY-NC-SA 4.0. Usable for the model's validation with attribution; not for commercial use.
 
 ## sargent1987
 
@@ -4997,6 +5008,7 @@ Used in:
 - `python/fdmr_adapters/cwms.py:14`: References: ref:usace_cwms (references.toml).
 - `regions/columbia/region.toml:187`: Bonneville Dam's hourly mean outflow, the Corps' (ref:usace_cwms): USGS's
 - `regions/columbia/tidal.toml:94`: inflow = { source = "usace-cwms", site = "NWDP:BON.Flow-Out.Ave.1Hour.1Hour.CBT-REV" }   # the dam's hourly mean outflow (ref:usace_cwms)
+- `tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md:84`: Outflow, hourly:** CWMS Data API (ref:usace_cwms), series `NWDP:BON.Flow-Out.Ave.1Hour.1Hour.CBT-REV`.
 
 ## usace_fcr
 
@@ -5226,6 +5238,7 @@ Used in:
 - `tools/validation/flooded_ground/network.py:99`: + datetime.now(timezone.utc).strftime("%d %b %Y") + " from the USGS water data API (ref:usgs_waterdata).",
 - `tools/validation/long_reruns/observed.py:2`: over every chunk's days, from USGS (ref:usgs_waterdata) and CDEC (ref:cdec),
 - `tools/validation/maryland_dye/README.md:36`: NWIS** (ref:usgs_waterdata) daily discharge agrees with the printed discharges at the gauges, for example the Monocacy at Jug Bridge (01643000): 724 cfs against 728 cfs on 7 Jun 1968, and 110 against
+- `tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md:59`: All from the USGS Water Data APIs (ref:usgs_waterdata): 15-minute values, provisional, public domain. **No active site in the area reports salinity (00480) or a water-surface elevation on NAVD88 (6262
 - `tools/validation/storm_inflow/README.md:19`: 1. **Length and travel time.** L from the reach's geometry. Travel time T = L / (1.5 v): the model's own wave speed (`WAVE_TO_WATER`), with v the water's speed at the stretch's median storm flow, from
 - `tools/validation/storm_inflow/rank.py:15`: (ref:usgs_waterdata), CDEC's daily, hourly or event values (ref:cdec);
 - `tools/validation/virtual_gauges/forecast.py:15`: the measured storm water: the gauge's 15-minute flow (ref:usgs_waterdata)
