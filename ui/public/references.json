@@ -4050,6 +4050,11 @@
      "file": "regions/sf-bay-delta/offshore_sources.toml",
      "line": 75,
      "text": "5. Waves. The San Francisco Bar buoy (CDIP 142, NDBC 46237, ref:cdip142):"
+    },
+    {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/bay.toml",
+     "line": 174,
+     "text": "Francisco Bar buoy (CDIP 142, NDBC 46237, ref:cdip142: significant height,"
     }
    ]
   },
@@ -4273,6 +4278,11 @@
      "file": "regions/sf-bay-delta/seabed.toml",
      "line": 102,
      "text": "ref = \"dartnell2014\"  # ref:dartnell2014"
+    },
+    {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/coast.toml",
+     "line": 28,
+     "text": "of the Farallones (#105; the slope's bathymetry, ref:dartnell2014). On WCOFS's"
     }
    ]
   },
@@ -6849,6 +6859,16 @@
      "file": "regions/sf-bay-delta/coast.toml",
      "line": 89,
      "text": "1969, ref:kenyon1969), the same at every node: measured at the San"
+    },
+    {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/bay.toml",
+     "line": 172,
+     "text": "(fdmr_runner.waves; Kenyon 1969, ref:kenyon1969) on the sea's side of the"
+    },
+    {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/coast.toml",
+     "line": 89,
+     "text": "1969, ref:kenyon1969), the same at every node: measured at the San"
     }
    ]
   },
@@ -7077,6 +7097,16 @@
      "file": "regions/sf-bay-delta/offshore_sources.toml",
      "line": 34,
      "text": "2 and 3. NOAA's West Coast model (WCOFS, ROMS, ref:wcofs; ref:kurapov2022):"
+    },
+    {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/coast.toml",
+     "line": 3,
+     "text": "ref:kurapov2022), a ROMS model that assimilates satellite sea temperature,"
+    },
+    {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/coast.toml",
+     "line": 207,
+     "text": "currents (ref:kurapov2022), so this is not independent of the model. A"
     }
    ]
   },
@@ -7256,6 +7286,16 @@
     },
     {
      "file": "regions/sf-bay-delta/coast.toml",
+     "line": 169,
+     "text": "Memory 12 hours as the bay's (ref:largier1993); every run scores it on the"
+    },
+    {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/bay.toml",
+     "line": 34,
+     "text": "off northern California (ref:largier1993); every refit scores it, and the"
+    },
+    {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/coast.toml",
      "line": 169,
      "text": "Memory 12 hours as the bay's (ref:largier1993); every run scores it on the"
     }
@@ -8596,6 +8636,11 @@
      "file": "regions/sf-bay-delta/coast.toml",
      "line": 12,
      "text": "and before that from NCEI's archive (ref:wcofs_ncei): measured 29 Nov 2026,"
+    },
+    {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/coast.toml",
+     "line": 12,
+     "text": "and before that from NCEI's archive (ref:wcofs_ncei): measured 29 Nov 2026,"
     }
    ]
   },
@@ -8831,6 +8876,26 @@
      "file": "regions/sf-bay-delta/offshore_sources.toml",
      "line": 18,
      "text": "Sources: the operational code's control files (ref:sfbofs_ctl), NOAA's model"
+    },
+    {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/bay.toml",
+     "line": 26,
+     "text": "the boundary's tilt (#105, ref:sfbofs_ctl; regions/sf-bay-delta/offshore_sources.toml). Regressed on the pseudo-stress of"
+    },
+    {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/bay.toml",
+     "line": 457,
+     "text": "offset (#105, ref:sfbofs_ctl), so there the check of the slow level is not"
+    },
+    {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/bay.toml",
+     "line": 498,
+     "text": "ref:sfbofs_ctl): this check is what judges them. Scored as a whole and in"
+    },
+    {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/coast.toml",
+     "line": 55,
+     "text": "that boundary, only the level (#105, ref:sfbofs_ctl). The issue asked for"
     }
    ]
   },
@@ -9147,6 +9212,11 @@
      "file": "regions/sf-bay-delta/offshore_sources.toml",
      "line": 34,
      "text": "2 and 3. NOAA's West Coast model (WCOFS, ROMS, ref:wcofs; ref:kurapov2022):"
+    },
+    {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/coast.toml",
+     "line": 2,
+     "text": "Operational Forecast System (WCOFS, ref:wcofs; Kurapov et al. 2022,"
     }
    ]
   },
@@ -9179,6 +9249,11 @@
      "file": "regions/sf-bay-delta/offshore_sources.toml",
      "line": 42,
      "text": "OPeNDAP from CO-OPS's THREDDS (ref:wcofs_thredds; about the last 30 days,"
+    },
+    {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/coast.toml",
+     "line": 11,
+     "text": "OPeNDAP, from CO-OPS's THREDDS (ref:wcofs_thredds, about the last 30 days)"
     }
    ]
   },
@@ -10301,6 +10376,11 @@
      "text": "Which pixels are water comes from the basemap's own OpenStreetMap water (ref:osm; the"
     },
     {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/bay.toml",
+     "line": 112,
+     "text": "OpenStreetMap (ref:osm; © OpenStreetMap contributors, ODbL), simplified to"
+    },
+    {
      "file": "tools/validation/marsh_storage/README.md",
      "line": 17,
      "text": "1. its outline, OpenStreetMap's (ref:osm);"
@@ -10408,6 +10488,11 @@
      "file": "regions/sf-bay-delta/offshore_sources.toml",
      "line": 82,
      "text": "384 h; the global 0.5 degree WW3 on ERDDAP (ref:ww3_global_erddap) only as an"
+    },
+    {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/bay.toml",
+     "line": 178,
+     "text": "(ref:ww3_global_erddap, PacIOOS's ERDDAP; about six days ahead), 37.5 N,"
     }
    ]
   },
@@ -12208,6 +12293,11 @@
      "file": "regions/sf-bay-delta/bay.toml",
      "line": 478,
      "text": "ref:terrill2006). It covers the"
+    },
+    {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/bay.toml",
+     "line": 478,
+     "text": "ref:terrill2006). It covers the"
     }
    ]
   },
@@ -13174,6 +13264,11 @@
      "file": "regions/sf-bay-delta/offshore_sources.toml",
      "line": 63,
      "text": "three months. The 500 m product (ref:hfradar) covers only the Bay and the"
+    },
+    {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/bay.toml",
+     "line": 477,
+     "text": "for legal use\"; ref:hfradar; Terrill et al. 2006, Proc. MTS/IEEE Oceans,"
     }
    ]
   },
@@ -13202,6 +13297,16 @@
      "file": "regions/sf-bay-delta/offshore_sources.toml",
      "line": 62,
      "text": "ref:hfradar_w2): hourly total vectors, each product a rolling window of about"
+    },
+    {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/bay.toml",
+     "line": 491,
+     "text": "ocean edge: the network's 2 km West Coast product (ref:hfradar_w2; the top"
+    },
+    {
+     "file": "tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/coast.toml",
+     "line": 204,
+     "text": "The currents against HF radar's 2 km West Coast product (ref:hfradar_w2; the"
     }
    ]
   },

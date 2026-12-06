@@ -1549,6 +1549,7 @@ Used in:
 
 - `regions/sf-bay-delta/bay.toml:174`: Francisco Bar buoy (CDIP 142, NDBC 46237, ref:cdip142: significant height,
 - `regions/sf-bay-delta/offshore_sources.toml:75`: 5. Waves. The San Francisco Bar buoy (CDIP 142, NDBC 46237, ref:cdip142):
+- `tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/bay.toml:174`: Francisco Bar buoy (CDIP 142, NDBC 46237, ref:cdip142: significant height,
 
 ## colborne2022
 
@@ -1662,6 +1663,7 @@ Used in:
 - `regions/sf-bay-delta/coast.toml:28`: of the Farallones (#105; the slope's bathymetry, ref:dartnell2014). On WCOFS's
 - `regions/sf-bay-delta/seabed.toml:91`: ref = "dartnell2014"  # ref:dartnell2014
 - `regions/sf-bay-delta/seabed.toml:102`: ref = "dartnell2014"  # ref:dartnell2014
+- `tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/coast.toml:28`: of the Farallones (#105; the slope's bathymetry, ref:dartnell2014). On WCOFS's
 
 ## deboor1978
 
@@ -2720,6 +2722,8 @@ Used in:
 - `python/fdmr_runner/waves.py:11`: (Kenyon 1969, ref:kenyon1969: u_s = (2/g) integral of w^3 S(w) dw, the
 - `regions/sf-bay-delta/bay.toml:172`: (fdmr_runner.waves; Kenyon 1969, ref:kenyon1969) on the sea's side of the
 - `regions/sf-bay-delta/coast.toml:89`: 1969, ref:kenyon1969), the same at every node: measured at the San
+- `tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/bay.toml:172`: (fdmr_runner.waves; Kenyon 1969, ref:kenyon1969) on the sea's side of the
+- `tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/coast.toml:89`: 1969, ref:kenyon1969), the same at every node: measured at the San
 
 ## khanna2025delta
 
@@ -2823,6 +2827,8 @@ Used in:
 - `regions/sf-bay-delta/coast.toml:3`: ref:kurapov2022), a ROMS model that assimilates satellite sea temperature,
 - `regions/sf-bay-delta/coast.toml:207`: currents (ref:kurapov2022), so this is not independent of the model. A
 - `regions/sf-bay-delta/offshore_sources.toml:34`: 2 and 3. NOAA's West Coast model (WCOFS, ROMS, ref:wcofs; ref:kurapov2022):
+- `tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/coast.toml:3`: ref:kurapov2022), a ROMS model that assimilates satellite sea temperature,
+- `tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/coast.toml:207`: currents (ref:kurapov2022), so this is not independent of the model. A
 
 ## kurobe2022
 
@@ -2903,6 +2909,8 @@ Used in:
 - `python/fdmr_plugins/registry.py:333`: "(Godin 1972, ref:godin1972); the wind term as the bay's (ref:largier1993; ref:csanady1982)",
 - `regions/sf-bay-delta/bay.toml:34`: off northern California (ref:largier1993); every refit scores it, and the
 - `regions/sf-bay-delta/coast.toml:169`: Memory 12 hours as the bay's (ref:largier1993); every run scores it on the
+- `tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/bay.toml:34`: off northern California (ref:largier1993); every refit scores it, and the
+- `tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/coast.toml:169`: Memory 12 hours as the bay's (ref:largier1993); every run scores it on the
 
 ## lee2025levels
 
@@ -3454,6 +3462,7 @@ Used in:
 - `docs/specification.md:687`: | Coastal currents, temperature and salinity, nowcast and forecast | NOAA's West Coast Operational Forecast System (ROMS; ref:wcofs), the region's box cut on CO-OPS's OPeNDAP server for the last 30 da
 - `python/fdmr_runner/coast.py:76`: ARCHIVE = "https://www.ncei.noaa.gov/thredds/dodsC/model-{ofs}-files"  # NCEI's OPeNDAP archive: YYYY/MM/<file> (ref:wcofs_ncei)
 - `regions/sf-bay-delta/coast.toml:12`: and before that from NCEI's archive (ref:wcofs_ncei): measured 29 Nov 2026,
+- `tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/coast.toml:12`: and before that from NCEI's archive (ref:wcofs_ncei): measured 29 Nov 2026,
 
 ## ncei_cudem
 
@@ -3554,6 +3563,10 @@ Used in:
 - `regions/sf-bay-delta/bay.toml:498`: ref:sfbofs_ctl): this check is what judges them. Scored as a whole and in
 - `regions/sf-bay-delta/coast.toml:55`: that boundary, only the level (#105, ref:sfbofs_ctl). The issue asked for
 - `regions/sf-bay-delta/offshore_sources.toml:18`: Sources: the operational code's control files (ref:sfbofs_ctl), NOAA's model
+- `tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/bay.toml:26`: the boundary's tilt (#105, ref:sfbofs_ctl; regions/sf-bay-delta/offshore_sources.toml). Regressed on the pseudo-stress of
+- `tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/bay.toml:457`: offset (#105, ref:sfbofs_ctl), so there the check of the slow level is not
+- `tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/bay.toml:498`: ref:sfbofs_ctl): this check is what judges them. Scored as a whole and in
+- `tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/coast.toml:55`: that boundary, only the level (#105, ref:sfbofs_ctl). The issue asked for
 
 ## noaa_coops
 
@@ -3677,6 +3690,7 @@ Used in:
 - `regions/sf-bay-delta/blocks/coast.toml:26`: extension = { file = "coast.toml", at = "extension", source = ["ref:wcofs", "ref:nws_api"] }
 - `regions/sf-bay-delta/coast.toml:2`: Operational Forecast System (WCOFS, ref:wcofs; Kurapov et al. 2022,
 - `regions/sf-bay-delta/offshore_sources.toml:34`: 2 and 3. NOAA's West Coast model (WCOFS, ROMS, ref:wcofs; ref:kurapov2022):
+- `tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/coast.toml:2`: Operational Forecast System (WCOFS, ref:wcofs; Kurapov et al. 2022,
 
 ## wcofs_thredds
 
@@ -3690,6 +3704,7 @@ Used in:
 - `python/fdmr_adapters/noaa_ofs.py:28`: References: ref:noaa_ofs, ref:wcofs, ref:wcofs_thredds, ref:dap2 (references.toml).
 - `regions/sf-bay-delta/coast.toml:11`: OPeNDAP, from CO-OPS's THREDDS (ref:wcofs_thredds, about the last 30 days)
 - `regions/sf-bay-delta/offshore_sources.toml:42`: OPeNDAP from CO-OPS's THREDDS (ref:wcofs_thredds; about the last 30 days,
+- `tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/coast.toml:11`: OPeNDAP, from CO-OPS's THREDDS (ref:wcofs_thredds, about the last 30 days)
 
 ## noaa_scn24_77
 
@@ -4101,6 +4116,7 @@ Used in:
 - `regions/sf-bay-delta/dsm2.toml:627`: hand from the map sources there, 28 Nov 2026: OpenStreetMap elements (ref:osm)
 - `regions/sf-bay-delta/marsh.toml:12`: ref:osm), each of at least `min_km2`. Within each, its tidal ground: the
 - `tools/seabed.py:22`: Which pixels are water comes from the basemap's own OpenStreetMap water (ref:osm; the
+- `tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/bay.toml:112`: OpenStreetMap (ref:osm; © OpenStreetMap contributors, ODbL), simplified to
 - `tools/validation/marsh_storage/README.md:17`: 1. its outline, OpenStreetMap's (ref:osm);
 
 ## opera_dswx_s1
@@ -4144,6 +4160,7 @@ Used in:
 - `python/fdmr_adapters/ww3.py:12`: References: ref:ww3_global_erddap (references.toml).
 - `regions/sf-bay-delta/bay.toml:178`: (ref:ww3_global_erddap, PacIOOS's ERDDAP; about six days ahead), 37.5 N,
 - `regions/sf-bay-delta/offshore_sources.toml:82`: 384 h; the global 0.5 degree WW3 on ERDDAP (ref:ww3_global_erddap) only as an
+- `tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/bay.toml:178`: (ref:ww3_global_erddap, PacIOOS's ERDDAP; about six days ahead), 37.5 N,
 
 ## parker2012nh4
 
@@ -4926,6 +4943,7 @@ Checked: Crossref record of the DOI, 26 Nov 2026
 Used in:
 
 - `regions/sf-bay-delta/bay.toml:478`: ref:terrill2006). It covers the
+- `tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/bay.toml:478`: ref:terrill2006). It covers the
 
 ## thomson1987
 
@@ -5251,6 +5269,7 @@ Used in:
 - `python/fdmr_adapters/hfradar.py:12`: References: ref:hfradar (references.toml).
 - `regions/sf-bay-delta/bay.toml:477`: for legal use"; ref:hfradar; Terrill et al. 2006, Proc. MTS/IEEE Oceans,
 - `regions/sf-bay-delta/offshore_sources.toml:63`: three months. The 500 m product (ref:hfradar) covers only the Bay and the
+- `tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/bay.toml:477`: for legal use"; ref:hfradar; Terrill et al. 2006, Proc. MTS/IEEE Oceans,
 
 ## hfradar_w2
 
@@ -5265,6 +5284,8 @@ Used in:
 - `regions/sf-bay-delta/bay.toml:491`: ocean edge: the network's 2 km West Coast product (ref:hfradar_w2; the top
 - `regions/sf-bay-delta/coast.toml:204`: The currents against HF radar's 2 km West Coast product (ref:hfradar_w2; the
 - `regions/sf-bay-delta/offshore_sources.toml:62`: ref:hfradar_w2): hourly total vectors, each product a rolling window of about
+- `tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/bay.toml:491`: ocean edge: the network's 2 km West Coast product (ref:hfradar_w2; the top
+- `tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/coast.toml:204`: The currents against HF radar's 2 km West Coast product (ref:hfradar_w2; the
 
 ## unesco1981
 
