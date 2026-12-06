@@ -715,6 +715,13 @@
     : t("editor_edit_port", { port: e.port, q: e.quantity, to: e.to });
 </script>
 
+<div class="editor-shell">
+  <nav class="editor-navigation" aria-label="Sturgeon navigation">
+    <a href={page("")}>{t("editor_to_map")}</a>
+    <a href={page("validation/")}>{t("review_nav")}</a>
+    <a href="/sturgeon/">{t("sturgeon_nav")}</a>
+    <a href={page("help/")}>{t("help_title")}</a>
+  </nav>
 <div class="editor">
   <div class="map" bind:this={mapEl} class:hidden={layout === "graph"}></div>
   {#if layout === "graph" && schematic}
@@ -726,11 +733,7 @@
   <header class="card">
     <h1>{t("editor_title")}</h1>
     <p>{t("editor_intro")}</p>
-    <nav>
-      <a href="/sturgeon/">{t("sturgeon_nav")}</a>
-      <a href="/sturgeon/lab-notebook/">{t("notebook_nav")}</a>
-      <a href={page("")}>{t("editor_to_map")}</a>
-      <a href={page("validation/")}>{t("review_nav")}</a>
+    <nav aria-label="Regions">
       {#each Object.entries(blocks?.regions ?? {}) as [id, r]}
         <a href={regionLink(id)} class:on={id === region}>{r.name.split(",")[0]}</a>
       {/each}
@@ -1059,10 +1062,14 @@
     </p>
   </footer>
 </div>
+</div>
 
 <style>
   :global(html, body, #app) { margin: 0; height: 100%; font-family: system-ui, sans-serif; color: var(--ink); background: var(--ground); }
-  .editor { position: relative; height: 100%; overflow: hidden; }
+  .editor-shell { height: 100%; display: flex; flex-direction: column; }
+  .editor-navigation { flex: none; display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; padding: 0.65rem 0.9rem; background: var(--ground); border-bottom: 1px solid var(--dolphin-600); }
+  .editor-navigation a { margin: 0; text-decoration: underline; }
+  .editor { position: relative; flex: 1; min-height: 0; overflow: hidden; }
   .map { position: absolute; inset: 0; }
   .map.hidden { visibility: hidden; }
   .layout { display: inline-flex; gap: 0; margin: 0.5rem 0 0.2rem; border: 1px solid var(--dolphin-500); border-radius: 6px; overflow: hidden; }

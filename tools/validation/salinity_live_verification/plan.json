@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "origin": 1796526000,
+  "forecast_end": 1797667200,
+  "stop_after": 1797840000,
+  "provider_delay_hours": 48,
+  "sites": ["OBI", "MDM", "PPT", "PCT", "CSE", "EMM", "ANH", "JER"],
+  "prediction_sha256": "ecc85b3998c408212a811301c0065efac1f691ec21ec98b63bfe0d3b35924e19",
+  "forecast_receipt_sha256": "a627558dfa5dbce85e14d172c58047c7e5be205cbea1c7d36e2f41c1b06c0441",
+  "baseline_sha256": "f7f406362e4d92b5faf03e3d9ebf6053995707eb5192faa42a8a9c2d10a22af8",
+  "baseline_receipt_sha256": "0c413e067ced159e9a475341985c06fc6ea46ff8c6d43669ecbeff298716d7b2",
+  "methods_sha256": "643a5987460342ee28ce9d3404ab5e11ecbc2eb7799c8e1d873ca338588ba090",
+  "baseline_versions": ["original_store_capture", "supplemental_preorigin_primary_s6"],
+  "qa_version": "cdec_exact_blank_flag_range_v1",
+  "qa_rule": "Sensor 100, duration E, uS/cm; exact target UTC timestamps; blank dataFlag, finite 0..60000; conflicting duplicate observations rejected; no interpolation, spike filter, imputation or fitting. CDEC dates use fixed PST UTC+8h. Receipt availability is actual HTTP completion.",
+  "capture_rule": "Once per UTC hour, request only origin through the latest elapsed quarter-hour, capped at forecast end. Retain raw response, headers, receipt and normalized decisions per capture. Re-fetch the entire elapsed prefix to retain revisions; never overwrite old capture versions. No future target fetch or score.",
+  "revision_rule": "Each capture is a separate observation vintage. Compare values, flags and source obsDate by exact station/time against the previous completed capture; retain additions, changes and withdrawals. Score each vintage separately, without silently revising prior results.",
+  "storm_rule": "No observed storm classification was frozen for this prospective window. Keep storm status unclassified; do not select a storm subset after seeing errors.",
+  "resources": {"cpu_quota_percent": 100, "memory_max": "2G", "swap_max": 0, "numerical_threads": 1},
+  "schedule_proposal": "Hourly at minute 05 through 2026-12-21 08:05 UTC, with capture self-expiry at 2026-12-21 08:00 UTC. Last eligible hourly capture is 07:05 UTC. No service or timer installed by this workstream. Review and merge main before deployment."
+}

@@ -219,7 +219,7 @@
   <nav class="top">
     <a href="/sturgeon/">{t("sturgeon_nav")}</a>
     <a href="/sturgeon/lab-notebook/">{t("notebook_nav")}</a>
-    <a class="home" href={page("")}>{t("title")}</a>
+    <a class="home" href={page("")}>{t("editor_to_map")}</a>
     <span class="here">{t("help_title")}</span>
     <a href={page("validation/")}>{t("review_nav")}</a>
     <a href={page("editor/")}>{t("editor_nav")}</a>

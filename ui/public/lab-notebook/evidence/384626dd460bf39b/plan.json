@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "gate-current-followup-20261206x",
+  "source_commit": "052e7f2",
+  "declared_before": "Retrieving any additional historical model current values or computing follow-up scores. Prior full ADCP audit and the separately published 18UTC snapshot have been inspected.",
+  "question": "Does the deep-layer error persist across a full February campaign under actual historical time brackets, and is its structure more consistent with timing, position support or modeled vertical shape?",
+  "status_of_claim": "Retrospective conditional nominal-time/profile diagnostic. Exact five-acquisition averaging intervals and the USGS geographic realization remain unresolved; these are not silently promoted to a strict averaged-support benchmark or forecast skill.",
+  "observations": {
+    "archive": "2017_February.zip",
+    "sha256": "e4d95ed5292a4c54d694ddc1745f1ea380ee2c906af94179846c2bca53f8d50d",
+    "cohort": "All 32 released February transects, all original ensembles/bins. No transect selected from model errors. All have increasing clocks agreeing with elapsed time in the prior independent audit; averaging count is five.",
+    "time": "Primary authors' fixed PST = UTC-08:00. Sample timestamp is the exported ensemble start. Preserve original clock, elapsed clock and averaging count. Do not invent integration bounds, repair clocks, interpolate missing observations or deduplicate unknown content.",
+    "other_campaigns": "March appended/duplicate content and June repeated/reversing clocks stay preserved in the preceding audit; they are outside this new temporal cohort for documented support reasons. Contemporary provider-bad CDIP currents remain excluded.",
+    "quality": "Primary finite east/north observed components with valid geographic navigation and cell center inside source measured-middle bounds. Secondary percent-good exactly100. No fitted speed/error threshold. Retain every original sentinel, missing-bin count and unsupported state."
+  },
+  "historical_source": {
+    "provider": "NCEI SFBOFS monthly native archive, original 2017 geometry and three-dimensional east/north currents",
+    "hours_utc": {"first": "2017-02-27T17:00:00Z", "last": "2017-02-28T12:00:00Z", "count": 20},
+    "selection": "For each valid hour use first 03/09/15/21UTC cycle at or after that hour and nowcast n=6-(cycle-valid hour). Require actual decoded epoch2013-01-01UTC and exact valid hour. Reuse the prior18UTC original only after hash verification.",
+    "acquisition": "At most20 original field objects, one request at a time, each<=60MB,45s idle timeout, at mostone retry for transient failure. Keep originals, hashes, headers and failures. Expected total about1.1GB, retained privately. No guessed current replacement if an hour is absent."
+  },
+  "primary_operator": {
+    "horizontal": "Native containing face, piecewise-constant face vector. Native0-360 longitudes wrapped exactly to-180..180. Barycentric geographic support; no nearest-water relocation. Geographic basis compatibility remains explicitly conditional because USGS realization is absent.",
+    "vertical": "At each bracketing hour interpolate node interface depths -(h+zeta)*siglev using containing-triangle barycentric weights. Integrate native piecewise-constant layer vectors across each observed0.5m cell interval. Require finite, ordered interfaces, wet face/nodes and full depth coverage at both times. No surface/bed extrapolation.",
+    "temporal": "Evaluate the same physical observed cell separately in each actual bracketing native source hour, then linearly interpolate the east/north vectors to the original ensemble-start timestamp. Require both brackets; no phase fitting and no synthetic observation averaging."
+  },
+  "controls_and_diagnostics": {
+    "comparators": ["unmodified native3D at actual nominal time", "zero current on identical support", "vertically uniform current preserving the local full-column modeled depth mean, interpolated in time"],
+    "phase": "Fixed time shifts of-30min and+30min, both reported on exact common support with primary and zero. Diagnostic only: do not select a best lag, adopt shifted currents, or call lower shifted error validated gain.",
+    "position": "Fixed observation-position perturbations25m east, west, north and south using local geographic metric. They probe spatial sensitivity, not an asserted navigation-error distribution. Same temporal/vertical operator; require all four perturbed and unperturbed supports for the comparison panel. Report missing/dry/depth cases; never move a failed point to water.",
+    "vertical_shape": "For each profile on primary common observed depth cells decompose vector MSE exactly into squared profile-mean vector error plus mean squared depth-varying error. This is an error decomposition, not a fitted prediction. Separately compare observed/model deep30-60m minus shallow2-10m contrasts only within profiles with both bands.",
+    "averaging_sensitivity": "Report magnitude of bracketing modeled temporal derivative times5s as a diagnostic scale, not an inferred averaging duration or certified uncertainty bound."
+  },
+  "panels": {
+    "depths_m": ["0-2", "2-10", "10-30", "30-60", "60+"],
+    "events": "Each of32transects, chronological campaign thirds (first11, next11, last10 by raw first timestamp), and full campaign. No outcome-selected blocks or tide label inferred from model errors.",
+    "metrics": ["vector RMSE", "east/north bias", "speed bias", "equal-ensemble vector RMSE", "equal-transect vector RMSE", "counts/profiles/transects", "all harms versus zero and depth-uniform source control"],
+    "independence": "Bin/profile counts are correlated and never treated as independent samples for significance. The first published snapshot is exposed development data, not a holdout. Report its exact cohort separately for operator attribution where retained inputs permit."
+  },
+  "verification": "Manufactured containment/vertical/time/missing-support/decomposition tests. Independent scalar reconstruction of published panels and metrics; independently check a deterministic source/observation subset and exact frozen snapshot overlap. Publish compact numeric blocks each<8MB plus complete receipts and original source hashes.",
+  "admission": "No production solver change absent a demonstrated implementation defect and a proposed reviewed repair. No fitted amplitude, phase or bias correction. A physical diagnostic and demonstrated improvement against observations are separate claims.",
+  "resources": {"host":"bay-model","root":"/srv/fdmr-compute/research/gate-current-followup-20261206x","slice":"fdmr-research-hour.slice","environment_file":"/etc/fdmr-research.env","cpu_max":2,"memory_GiB_max":4,"swap":0,"numeric_threads":1,"public_file_bytes_max":8000000}
+}
