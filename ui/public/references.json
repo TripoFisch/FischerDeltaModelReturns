@@ -5416,6 +5416,11 @@
      "text": "1979, section 5.1, ref:fischer1979), `d` the depth, m, `u_star` the shear"
     },
     {
+     "file": "crates/fdmr-math/src/layered.rs",
+     "line": 1622,
+     "text": "Fischer `E_t = alpha * h * u_*` (`ref:fischer1979`), Munk-Anderson Richardson damping"
+    },
+    {
      "file": "python/fdmr_plugins/fvcom/mesh.py",
      "line": 462,
      "text": "ELDER = 5.93  # Elder's K = 5.93 H u* (Elder 1959, ref:elder1959; Fischer et al. 1979, ref:fischer1979)"
@@ -8448,6 +8453,25 @@
      "file": "tools/validation/survey_wq/README.md",
      "line": 25,
      "text": "The first run, and Clifton Court Forebay (1 Dec 2026).** On the runner it ran 2015 to 2018 (about 530 s a year) and stopped in the 2019 window: HYDRO found Clifton Court Forebay at -7.566 ft NAVD88 at"
+    }
+   ]
+  },
+  {
+   "key": "munk1948",
+   "authors": "Munk, W. H., and Anderson, E. R.",
+   "year": 1948,
+   "title": "Notes on a theory of the thermocline",
+   "kind": "paper",
+   "in": "Journal of Marine Research 7(3), 276-295",
+   "url": "https://elischolar.library.yale.edu/journal_of_marine_research/668/",
+   "note": "Richardson-number stability damping of eddy diffusivity E_eff = E_0 (1 + beta Ri)^(-n) with canonical empirical constants beta = 3.33 and n = 1.5 (eq. 16, p. 279); applied to density-braked transverse mixing across parallel river and strait lanes (#279).",
+   "checked": "Equation 16 constants beta = 3.33 and exponent -3/2 verified against Yale EliScholar archival record, 8 Dec 2026",
+   "citation": "Munk, W. H., and Anderson, E. R. (1948). Notes on a theory of the thermocline. Journal of Marine Research 7(3), 276-295. https://elischolar.library.yale.edu/journal_of_marine_research/668/",
+   "used": [
+    {
+     "file": "crates/fdmr-math/src/layered.rs",
+     "line": 1623,
+     "text": "`E_eff = E_t * (1 + beta * Ri)^(-n_exp)` (`ref:munk1948`) with `Ri = g' * h / u_*^2`"
     }
    ]
   },
@@ -13525,6 +13549,11 @@
      "file": "crates/fdmr-math/src/layered.rs",
      "line": 87,
      "text": "Seawater 1980 at zero pressure (UNESCO 1981, ref:unesco1981). It gives"
+    },
+    {
+     "file": "crates/fdmr-math/src/layered.rs",
+     "line": 1624,
+     "text": "from EOS-80 (`ref:unesco1981`) plus suspended sediment, lateral exchange flow"
     },
     {
      "file": "crates/fdmr-math/src/salinity.rs",

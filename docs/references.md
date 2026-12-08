@@ -2113,6 +2113,7 @@ Used in:
 - `crates/fdmr-math/src/fate.rs:36`: (`bank_meeting_rate`; Fischer et al. 1979, ref:fischer1979).
 - `crates/fdmr-math/src/fate.rs:819`: channels, 0.6 d u* (ref:fischer1979, `transverse_mixing`).
 - `crates/fdmr-math/src/fate.rs:829`: 1979, section 5.1, ref:fischer1979), `d` the depth, m, `u_star` the shear
+- `crates/fdmr-math/src/layered.rs:1622`: Fischer `E_t = alpha * h * u_*` (`ref:fischer1979`), Munk-Anderson Richardson damping
 - `python/fdmr_plugins/fvcom/mesh.py:462`: ELDER = 5.93  # Elder's K = 5.93 H u* (Elder 1959, ref:elder1959; Fischer et al. 1979, ref:fischer1979)
 - `python/fdmr_plugins/fvcom/mesh.py:463`: DRAG = 0.0025  # bed drag coefficient Cd, u* = sqrt(Cd) |u| (Fischer et al. 1979, ref:fischer1979)
 - `python/fdmr_plugins/registry.py:95`: "Fischer, List, Koh, Imberger and Brooks 1979, Mixing in Inland and Coastal Waters, ch. 5 (ref:fischer1979)",
@@ -3346,6 +3347,18 @@ Used in:
 - `regions/sf-bay-delta/dsm2.toml:235`: from the head across them (ref:munger2025). So: below the level at which
 - `tools/validation/survey_wq/README.md:25`: The first run, and Clifton Court Forebay (1 Dec 2026).** On the runner it ran 2015 to 2018 (about 530 s a year) and stopped in the 2019 window: HYDRO found Clifton Court Forebay at -7.566 ft NAVD88 at
 - `tools/validation/survey_wq/README.md:25`: The first run, and Clifton Court Forebay (1 Dec 2026).** On the runner it ran 2015 to 2018 (about 530 s a year) and stopped in the 2019 window: HYDRO found Clifton Court Forebay at -7.566 ft NAVD88 at
+
+## munk1948
+
+Munk, W. H., and Anderson, E. R. (1948). Notes on a theory of the thermocline. Journal of Marine Research 7(3), 276-295. https://elischolar.library.yale.edu/journal_of_marine_research/668/
+
+*Richardson-number stability damping of eddy diffusivity E_eff = E_0 (1 + beta Ri)^(-n) with canonical empirical constants beta = 3.33 and n = 1.5 (eq. 16, p. 279); applied to density-braked transverse mixing across parallel river and strait lanes (#279).*
+
+Checked: Equation 16 constants beta = 3.33 and exponent -3/2 verified against Yale EliScholar archival record, 8 Dec 2026
+
+Used in:
+
+- `crates/fdmr-math/src/layered.rs:1623`: `E_eff = E_t * (1 + beta * Ri)^(-n_exp)` (`ref:munk1948`) with `Ri = g' * h / u_*^2`
 
 ## nash1970
 
@@ -5336,6 +5349,7 @@ Used in:
 
 - `crates/fdmr-math/src/layered.rs:22`: ref:unesco1981). A layer is pushed by the difference in pressure between
 - `crates/fdmr-math/src/layered.rs:87`: Seawater 1980 at zero pressure (UNESCO 1981, ref:unesco1981). It gives
+- `crates/fdmr-math/src/layered.rs:1624`: from EOS-80 (`ref:unesco1981`) plus suspended sediment, lateral exchange flow
 - `crates/fdmr-math/src/salinity.rs:4`: is the Practical Salinity Scale of 1978 (PSS-78; UNESCO 1981, ref:unesco1981), applied to
 - `docs/design/salt-wedge.md:131`: ρ_k: its density, from S_k by UNESCO's equation of state (ref:unesco1981).
 - `docs/design/salt-wedge.md:675`: ref:unesco1981: the equation of state.

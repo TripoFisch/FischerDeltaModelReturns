@@ -2110,6 +2110,13 @@ impl PyLayered {
         ))
     }
 
+    /// Set one cell's layer areas and salinities (clears tracer).
+    fn set_cell(&mut self, c: usize, area: Vec<f64>, salinity: Vec<f64>) -> PyResult<()> {
+        self.block
+            .set_cell(c, &area, &salinity)
+            .map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
     /// Set cell x layer passive concentration; dry layers hold no mass.
     fn set_tracer(&mut self, values: Vec<Vec<f64>>) -> PyResult<()> {
         self.block
@@ -2139,9 +2146,10 @@ impl PyLayered {
         let scheme = match scheme {
             "DonorCell" => TransportScheme::DonorCell,
             "LimitedLinearMinmod" => TransportScheme::LimitedLinearMinmod,
+            "PortSplitMinmod" => TransportScheme::PortSplitMinmod,
             _ => {
                 return Err(PyValueError::new_err(
-                    "expected DonorCell or LimitedLinearMinmod",
+                    "expected DonorCell, LimitedLinearMinmod, or PortSplitMinmod",
                 ))
             }
         };
@@ -2154,6 +2162,7 @@ impl PyLayered {
         match self.block.transport_scheme() {
             TransportScheme::DonorCell => "DonorCell",
             TransportScheme::LimitedLinearMinmod => "LimitedLinearMinmod",
+            TransportScheme::PortSplitMinmod => "PortSplitMinmod",
         }
     }
 
@@ -2243,6 +2252,83 @@ impl PyLayered {
         self.saved = Some((self.block.clone(), self.transport_audit.clone()));
     }
 
+    /// Prescribed-carrier step bypassing momentum for exact transport verification (`#282`).
+    fn step_prescribed_carrier(
+        &mut self,
+        h: f64,
+        q: Vec<Vec<f64>>,
+        bounds: Vec<BoundarySpec>,
+        boundary_tracer: Vec<Vec<f64>>,
+    ) -> PyResult<AdvancedTransport> {
+        let b = bounds
+            .into_iter()
+            .map(boundary)
+            .collect::<PyResult<Vec<_>>>()?;
+        let rep = self
+            .block
+            .step_prescribed_carrier(h, q, &b, &boundary_tracer)
+            .map_err(|e| PyValueError::new_err(e.to_string()))?;
+        self.transport_audit = rep.transport.clone();
+        Ok((
+            rep.substeps,
+            rep.unstable,
+            rep.ports.iter().map(transport_totals).collect(),
+            rep.port_layers
+                .iter()
+                .map(|row| row.iter().map(transport_totals).collect())
+                .collect(),
+        ))
+    }
+
+    /// Parallel-lane Richardson-damped transverse exchange (`#279`).
+    #[allow(clippy::too_many_arguments)]
+    #[pyo3(signature = (other, dt, width_total, alpha = 0.45, beta = 3.33, n_exp = 1.5, ssc_self = 0.0, ssc_other = 0.0, lock_exchange_c = 0.0))]
+    fn transverse_exchange(
+        &mut self,
+        mut other: PyRefMut<'_, Self>,
+        dt: f64,
+        width_total: f64,
+        alpha: f64,
+        beta: f64,
+        n_exp: f64,
+        ssc_self: f64,
+        ssc_other: f64,
+        lock_exchange_c: f64,
+    ) -> PyResult<std::collections::BTreeMap<String, f64>> {
+        let rep = self
+            .block
+            .transverse_exchange(
+                &mut other.block,
+                dt,
+                width_total,
+                alpha,
+                beta,
+                n_exp,
+                ssc_self,
+                ssc_other,
+                lock_exchange_c,
+            )
+            .map_err(|e| PyValueError::new_err(e.to_string()))?;
+        Ok([
+            ("water_exchanged_m3".to_owned(), rep.water_exchanged_m3),
+            (
+                "salt_transferred_a_to_b".to_owned(),
+                rep.salt_transferred_a_to_b,
+            ),
+            (
+                "dye_transferred_a_to_b".to_owned(),
+                rep.dye_transferred_a_to_b,
+            ),
+            ("mean_ri".to_owned(), rep.mean_ri),
+            ("max_ri".to_owned(), rep.max_ri),
+            ("mean_et_m2s".to_owned(), rep.mean_et_m2s),
+            ("mean_e_eff_m2s".to_owned(), rep.mean_e_eff_m2s),
+            ("total_q_mix_m3s".to_owned(), rep.total_q_mix_m3s),
+        ]
+        .into_iter()
+        .collect())
+    }
+
     /// Go back to the state `save` kept (it stays kept).
     fn restore(&mut self) -> PyResult<()> {
         let (block, audit) = self
@@ -2253,6 +2339,51 @@ impl PyLayered {
         self.transport_audit = audit;
         Ok(())
     }
+}
+
+/// Stateless density-braked parallel-lane confluence metrics (`#279`).
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+#[pyo3(signature = (sal_a, temp_a, ssc_a, sal_b, temp_b, ssc_b, depth_m, width_total_m, dx_m, velocity_ms, shear_velocity_ms, alpha = 0.45, beta = 3.33, n_exp = 1.5))]
+fn confluence_transverse_metrics(
+    sal_a: f64,
+    temp_a: f64,
+    ssc_a: f64,
+    sal_b: f64,
+    temp_b: f64,
+    ssc_b: f64,
+    depth_m: f64,
+    width_total_m: f64,
+    dx_m: f64,
+    velocity_ms: f64,
+    shear_velocity_ms: f64,
+    alpha: f64,
+    beta: f64,
+    n_exp: f64,
+) -> std::collections::BTreeMap<String, f64> {
+    let rho_a = fdmr_math::confluence::bulk_density(sal_a, temp_a, ssc_a);
+    let rho_b = fdmr_math::confluence::bulk_density(sal_b, temp_b, ssc_b);
+    let g_prime = fdmr_math::confluence::reduced_gravity(rho_a, rho_b);
+    let ri = fdmr_math::confluence::bulk_richardson(g_prime, depth_m, shear_velocity_ms);
+    let e_t = (alpha * depth_m * shear_velocity_ms).max(0.0);
+    let e_eff = fdmr_math::confluence::damped_transverse_diffusivity(e_t, ri, beta, n_exp);
+    let q_mix = fdmr_math::confluence::lateral_exchange_flow(e_eff, depth_m, dx_m, width_total_m);
+    let l_m_base = fdmr_math::confluence::confluence_mixing_length(velocity_ms, width_total_m, e_t);
+    let l_m_damped =
+        fdmr_math::confluence::confluence_mixing_length(velocity_ms, width_total_m, e_eff);
+    [
+        ("rho_a_kg_m3".to_owned(), rho_a),
+        ("rho_b_kg_m3".to_owned(), rho_b),
+        ("g_prime_ms2".to_owned(), g_prime),
+        ("ri".to_owned(), ri),
+        ("e_t_m2s".to_owned(), e_t),
+        ("e_eff_m2s".to_owned(), e_eff),
+        ("q_mix_m3s".to_owned(), q_mix),
+        ("mixing_length_unbraked_m".to_owned(), l_m_base),
+        ("mixing_length_damped_m".to_owned(), l_m_damped),
+    ]
+    .into_iter()
+    .collect()
 }
 
 #[pymodule]
@@ -2291,6 +2422,7 @@ fn fdmr_py(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<NetworkParcels>()?;
     m.add_class::<RiverParcels>()?;
     m.add_function(wrap_pyfunction!(gate_device_flow, m)?)?;
+    m.add_function(wrap_pyfunction!(confluence_transverse_metrics, m)?)?;
     m.add_function(wrap_pyfunction!(biology_bindings::biology_band_scores, m)?)?;
     m.add_function(wrap_pyfunction!(
         biology_bindings::biology_bloom_classes,
