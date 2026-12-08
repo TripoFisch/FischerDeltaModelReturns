@@ -702,6 +702,50 @@
    ]
   },
   {
+   "key": "beltaos1995",
+   "url": "https://openlibrary.org/books/OL1106875M/River_ice_jams",
+   "authors": "Beltaos, S. (ed.)",
+   "year": 1995,
+   "title": "River Ice Jams",
+   "kind": "book",
+   "in": "Water Resources Publications, Highlands Ranch, Colorado",
+   "note": "Floating-roof open-channel ice hydraulics: 0.90 submerged ice draft, double wetted perimeter (halved hydraulic radius), Sabaneev composite roughness evolution from freeze-up frazil slush to thermally smoothed winter lids, and mechanical vs thermal spring breakup jams and release waves (javes) (#273).",
+   "checked": "Standard hydraulic relationships verified against USACE EM 1110-2-1612 Ice Engineering and Beltaos 1995 chs. 2-4, 8 Dec 2026",
+   "citation": "Beltaos, S. (ed.) (1995). River Ice Jams. Water Resources Publications, Highlands Ranch, Colorado. https://openlibrary.org/books/OL1106875M/River_ice_jams",
+   "used": [
+    {
+     "file": "contract/x-ice.toml",
+     "line": 7,
+     "text": "ref:beltaos1995) and shutting down surface wind stress and gas exchange."
+    },
+    {
+     "file": "crates/fdmr-math/src/ice.rs",
+     "line": 10,
+     "text": "`ref:sabaneev1948`) and Beltaos (1995, `ref:beltaos1995`). Pure physics,"
+    },
+    {
+     "file": "crates/fdmr-math/src/ice.rs",
+     "line": 27,
+     "text": "(*jave*) bed-scour spikes (`ref:beltaos1995`)."
+    },
+    {
+     "file": "crates/fdmr-math/src/ice.rs",
+     "line": 54,
+     "text": "(`ref:sabaneev1948`, `ref:beltaos1995`) for partial or full floating ice cover"
+    },
+    {
+     "file": "crates/fdmr-math/src/ice.rs",
+     "line": 96,
+     "text": "along bed slope `slope` under floating ice cover (`ref:beltaos1995`)."
+    },
+    {
+     "file": "crates/fdmr-math/src/ice.rs",
+     "line": 140,
+     "text": "Discharge surge ratio `Q / Q_lock` triggering mechanical breakup (`ref:beltaos1995`)."
+    }
+   ]
+  },
+  {
    "key": "bergsutula2015",
    "authors": "Berg, M., and Sutula, M.",
    "year": 2015,
@@ -5782,7 +5826,7 @@
     },
     {
      "file": "crates/fdmr-py/src/lib.rs",
-     "line": 114,
+     "line": 115,
      "text": "Godin's tidal filter (`fdmr_math::signal::godin`, ref:godin1972): the subtidal"
     },
     {
@@ -11668,6 +11712,40 @@
      "file": "substances/substances.toml",
      "line": 213,
      "text": "mg_l = { value = 25.0, source = \"ref:rossman2016\" }"
+    }
+   ]
+  },
+  {
+   "key": "sabaneev1948",
+   "cited_via": "beltaos1995",
+   "authors": "Sabaneev, A. A.",
+   "year": 1948,
+   "title": "On the calculation of uniform flow in channels with non-homogeneous walls",
+   "kind": "paper",
+   "in": "Transactions of the Leningrad Polytechnic Institute (Trudy LPI), No. 5 (cited in Beltaos 1995, ref:beltaos1995)",
+   "note": "Composite Manning roughness of an ice-covered channel n_c = ((n_bed^(3/2) + n_ice^(3/2)) / 2)^(2/3), assuming equal mean velocities in the bed-dominated and ice-dominated sub-layers (#273).",
+   "checked": "Equation verified through Beltaos 1995 and USACE CRREL River Ice Engineering monograph, 8 Dec 2026",
+   "citation": "Sabaneev, A. A. (1948). On the calculation of uniform flow in channels with non-homogeneous walls. Transactions of the Leningrad Polytechnic Institute (Trudy LPI), No. 5 (cited in Beltaos 1995, ref:beltaos1995). (Cited as in beltaos1995.)",
+   "used": [
+    {
+     "file": "contract/x-ice.toml",
+     "line": 6,
+     "text": "layer (Sabaneev/Beltaos composite Manning roughness, ref:sabaneev1948,"
+    },
+    {
+     "file": "crates/fdmr-math/src/ice.rs",
+     "line": 10,
+     "text": "`ref:sabaneev1948`) and Beltaos (1995, `ref:beltaos1995`). Pure physics,"
+    },
+    {
+     "file": "crates/fdmr-math/src/ice.rs",
+     "line": 44,
+     "text": "Sabaneev (1948, `ref:sabaneev1948`) closed-cover wide-channel composite Manning"
+    },
+    {
+     "file": "crates/fdmr-math/src/ice.rs",
+     "line": 54,
+     "text": "(`ref:sabaneev1948`, `ref:beltaos1995`) for partial or full floating ice cover"
     }
    ]
   },

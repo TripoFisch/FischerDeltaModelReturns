@@ -11,6 +11,7 @@ pub mod decay;
 pub mod dispersion;
 pub mod fate;
 pub mod geometry;
+pub mod ice;
 #[cfg(feature = "layered")]
 pub mod layered;
 pub mod parcel;

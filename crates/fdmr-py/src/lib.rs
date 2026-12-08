@@ -23,6 +23,7 @@ use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 
 mod biology_bindings;
+mod ice_bindings;
 #[cfg(feature = "hydraulic-midpoint")]
 mod midpoint_bindings;
 
@@ -2554,6 +2555,7 @@ fn fdmr_py(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(biology_bindings::biology_bed_light, m)?)?;
     m.add_class::<biology_bindings::PyBioSideCar>()?;
+    ice_bindings::register(m)?;
     #[cfg(feature = "layered")]
     m.add_class::<PyLayered>()?;
     #[cfg(feature = "hydraulic-midpoint")]

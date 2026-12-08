@@ -268,6 +268,23 @@ Used in:
 - `tools/validation/survey_wq/observations.py:10`: the other surveys through LTMRdata (ref:ltmrdata): FMWT, STN, SKT, SLS,
 - `tools/validation_doc.py:389`: return {"ltmrdata-github": "ref:ltmrdata", "cdfw-cvas": "ref:cdfw_cvas", "cdfw-bay-study": "ref:cdfw_baystudy",
 
+## beltaos1995
+
+Beltaos, S. (ed.) (1995). River Ice Jams. Water Resources Publications, Highlands Ranch, Colorado. https://openlibrary.org/books/OL1106875M/River_ice_jams
+
+*Floating-roof open-channel ice hydraulics: 0.90 submerged ice draft, double wetted perimeter (halved hydraulic radius), Sabaneev composite roughness evolution from freeze-up frazil slush to thermally smoothed winter lids, and mechanical vs thermal spring breakup jams and release waves (javes) (#273).*
+
+Checked: Standard hydraulic relationships verified against USACE EM 1110-2-1612 Ice Engineering and Beltaos 1995 chs. 2-4, 8 Dec 2026
+
+Used in:
+
+- `contract/x-ice.toml:7`: ref:beltaos1995) and shutting down surface wind stress and gas exchange.
+- `crates/fdmr-math/src/ice.rs:10`: `ref:sabaneev1948`) and Beltaos (1995, `ref:beltaos1995`). Pure physics,
+- `crates/fdmr-math/src/ice.rs:27`: (*jave*) bed-scour spikes (`ref:beltaos1995`).
+- `crates/fdmr-math/src/ice.rs:54`: (`ref:sabaneev1948`, `ref:beltaos1995`) for partial or full floating ice cover
+- `crates/fdmr-math/src/ice.rs:96`: along bed slope `slope` under floating ice cover (`ref:beltaos1995`).
+- `crates/fdmr-math/src/ice.rs:140`: Discharge surge ratio `Q / Q_lock` triggering mechanical breakup (`ref:beltaos1995`).
+
 ## bergsutula2015
 
 Berg, M., and Sutula, M. (2015). Factors Affecting the Growth of Cyanobacteria with Special Emphasis on the Sacramento-San Joaquin Delta. Southern California Coastal Water Research Project, Technical Report 869; prepared for the Central Valley Regional Water Quality Control Board and the State Water Resources Control Board; August 2015. https://amarine.com/documents/factors-affecting-the-growth-of-cyanobacteria-with-special-emphasis-on-the-sacramento-san-joaquin-delta/
@@ -2246,7 +2263,7 @@ Used in:
 - `crates/fdmr-compute/src/series.rs:232`: A copy with every field tidally filtered (Godin's filter, ref:godin1972), element by
 - `crates/fdmr-math/src/signal.rs:149`: Godin's three running means, h (Godin 1972, ref:godin1972).
 - `crates/fdmr-math/src/signal.rs:161`: (Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press). The
-- `crates/fdmr-py/src/lib.rs:114`: Godin's tidal filter (`fdmr_math::signal::godin`, ref:godin1972): the subtidal
+- `crates/fdmr-py/src/lib.rs:115`: Godin's tidal filter (`fdmr_math::signal::godin`, ref:godin1972): the subtidal
 - `docs/format.md:175`: `sediment_checks` (a network reach with a sediment run): for each station, the model's SSC at the station's channel against the station's turbidity turned into SSC through its part of the region's rel
 - `docs/format.md:238`: The cycle's `shadow.json` (beside index.json, published with a network reach whose region's `dsm2.toml` has `[shadow] days`; `fdmr_runner.shadow`, issue #120) is our own solver run beside DSM2's HYDRO
 - `python/fdmr_plugins/fvcom/correct.py:238`: (Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press).
@@ -4578,6 +4595,21 @@ Used in:
 - `substances/substances.toml:200`: sources = ["ref:rossman2016", "ref:metcalf2003", "ref:bowie1985", "ref:chapra1997", "ref:chapra2008qual2k", "ref:mancini1978", "ref:parker2012nh4", "ref:harwood2005"]
 - `substances/substances.toml:205`: bod5_mg_l = { value = 190.0, source = "ref:rossman2016" }
 - `substances/substances.toml:213`: mg_l = { value = 25.0, source = "ref:rossman2016" }
+
+## sabaneev1948
+
+Sabaneev, A. A. (1948). On the calculation of uniform flow in channels with non-homogeneous walls. Transactions of the Leningrad Polytechnic Institute (Trudy LPI), No. 5 (cited in Beltaos 1995, ref:beltaos1995). (Cited as in beltaos1995.)
+
+*Composite Manning roughness of an ice-covered channel n_c = ((n_bed^(3/2) + n_ice^(3/2)) / 2)^(2/3), assuming equal mean velocities in the bed-dominated and ice-dominated sub-layers (#273).*
+
+Checked: Equation verified through Beltaos 1995 and USACE CRREL River Ice Engineering monograph, 8 Dec 2026
+
+Used in:
+
+- `contract/x-ice.toml:6`: layer (Sabaneev/Beltaos composite Manning roughness, ref:sabaneev1948,
+- `crates/fdmr-math/src/ice.rs:10`: `ref:sabaneev1948`) and Beltaos (1995, `ref:beltaos1995`). Pure physics,
+- `crates/fdmr-math/src/ice.rs:44`: Sabaneev (1948, `ref:sabaneev1948`) closed-cover wide-channel composite Manning
+- `crates/fdmr-math/src/ice.rs:54`: (`ref:sabaneev1948`, `ref:beltaos1995`) for partial or full floating ice cover
 
 ## sjlafco_rd2028
 
