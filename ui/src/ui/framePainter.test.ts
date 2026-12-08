@@ -47,3 +47,35 @@ test("a newly received frame replaces a pending refresh instead of drawing twice
   c.flush();
   assert.deepEqual(drawn, [1, 2]);
 });
+
+test("default browser animation callbacks are invoked with global receiver (no Illegal invocation)", () => {
+  const prevRaf = globalThis.requestAnimationFrame;
+  const prevCaf = globalThis.cancelAnimationFrame;
+  const callbacks = new Map<number, FrameRequestCallback>();
+  let nextId = 0;
+  globalThis.requestAnimationFrame = function (this: unknown, cb: FrameRequestCallback): number {
+    if (this !== undefined && this !== globalThis) throw new TypeError("Illegal invocation");
+    callbacks.set(++nextId, cb);
+    return nextId;
+  };
+  globalThis.cancelAnimationFrame = function (this: unknown, id: number): void {
+    if (this !== undefined && this !== globalThis) throw new TypeError("Illegal invocation");
+    callbacks.delete(id);
+  };
+  try {
+    const drawn: number[] = [];
+    const painter = new FramePainter<number>((f) => drawn.push(f));
+    painter.set(10);
+    painter.refresh();
+    assert.equal(callbacks.size, 1);
+    painter.set(20); // cancels pending via default cancelAnimationFrame
+    assert.equal(callbacks.size, 0);
+    painter.refresh();
+    for (const cb of [...callbacks.values()]) cb(16);
+    assert.deepEqual(drawn, [10, 20, 20]);
+    painter.close();
+  } finally {
+    globalThis.requestAnimationFrame = prevRaf;
+    globalThis.cancelAnimationFrame = prevCaf;
+  }
+});
