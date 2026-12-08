@@ -1212,6 +1212,7 @@ fn part_of(k: u32) -> Part {
         4 => Part::Deficit,
         5 => Part::Dissolved,
         6 => Part::Emulsion,
+        7 => Part::Transformed,
         _ => Part::Carrier,
     }
 }

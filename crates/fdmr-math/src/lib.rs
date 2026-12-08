@@ -20,10 +20,12 @@ pub mod rng;
 pub mod routing;
 pub mod saint_venant;
 pub mod salinity;
+pub mod sediment;
 pub mod shallow2d;
 pub mod signal;
 pub mod tidal_storage;
 pub mod visits;
+pub mod waves;
 
 /// Gravitational acceleration, m/s².
 pub const G: f64 = 9.81;

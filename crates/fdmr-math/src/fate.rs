@@ -202,9 +202,14 @@ pub struct Weathering {
     /// as its rates have taken them so far (`advance`), then an oil's water
     /// content, its emulsion's share of water (`emulsion`); None before its
     /// first step (each companion then its `per_carrier`, no deficit, no water).
-    pub along: Option<[f64; COMPANIONS + 2]>,
+    pub along: Option<[f64; COMPANIONS + 3]>,
     /// An oil's emulsion (#137): from when it takes up water, and the most it holds.
     pub emulsion: Option<Emulsion>,
+    /// Whether the parcel is frozen inside frazil/sheet ice (`#275`, `ref:fingashollebone2003`),
+    /// halting evaporation, decay, emulsification, and transformation clocks until spring melt-out.
+    pub encapsulated: bool,
+    /// Instantaneous first-order transformation rate (`1/s`) into `Part::Transformed` (`#278`).
+    pub transformation_rate: f64,
 }
 
 /// Mackay's emulsification rate constant, 1/s: an oil takes up water at
@@ -250,6 +255,8 @@ pub struct Water {
     pub ssc: f64,
     /// The wind's speed at 10 m, m/s, for an oil's emulsion.
     pub wind: f64,
+    /// Dissolved oxygen, mg/L, for hypoxia-triggered pollutant transformation (`#278`).
+    pub dissolved_oxygen: f64,
 }
 
 impl Water {
@@ -261,6 +268,7 @@ impl Water {
         speed: f64::NAN,
         ssc: f64::NAN,
         wind: f64::NAN,
+        dissolved_oxygen: f64::NAN,
     };
 }
 
@@ -296,6 +304,43 @@ pub struct Sun {
     pub ke_per_ssc: f64,
 }
 
+/// Environment-triggered transformation of an inert carrier into a bioavailable
+/// daughter species under hypoxic/anoxic conditions (`#278`; Ullrich et al. 2001,
+/// `ref:ullrich2001`; Guimaraes et al. 2000, `ref:guimaraes2000`).
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct TransformationLaw {
+    /// Dissolved-oxygen threshold, mg/L, below which anaerobic microbial methylation ramps up.
+    pub do_threshold_mg_l: f64,
+    /// Transformation rate at 20 °C under full anoxia (`DO -> 0`), 1/s.
+    pub k20_anoxic_per_s: f64,
+    /// Baseline oxic transformation rate at 20 °C when `DO >= do_threshold_mg_l`, 1/s.
+    pub k20_oxic_per_s: f64,
+    /// Arrhenius temperature factor `theta` (`k(T) = k20 * theta^(T - 20)`).
+    pub theta: f64,
+}
+
+impl TransformationLaw {
+    /// Instantaneous transformation rate `k_trans(T, DO)` (`1/s`).
+    #[must_use]
+    pub fn rate_at(&self, temp_c: f64, do_mg_l: f64) -> f64 {
+        let t = if temp_c.is_finite() { temp_c } else { 20.0 };
+        let k20 = if do_mg_l.is_finite()
+            && self.do_threshold_mg_l > 0.0
+            && do_mg_l < self.do_threshold_mg_l
+        {
+            let anoxic_share = ((self.do_threshold_mg_l - do_mg_l.max(0.0))
+                / self.do_threshold_mg_l)
+                .clamp(0.0, 1.0);
+            self.k20_oxic_per_s.max(0.0)
+                + anoxic_share
+                    * (self.k20_anoxic_per_s.max(0.0) - self.k20_oxic_per_s.max(0.0)).max(0.0)
+        } else {
+            self.k20_oxic_per_s.max(0.0)
+        };
+        arrhenius(k20, self.theta.max(0.1), t).max(0.0)
+    }
+}
+
 /// How a parcel's rates follow the water it is in (#137): each rate's value
 /// at 20 °C with its temperature factor, so it can be worked out again where
 /// the parcel is (`Weathering::advance`). Default: none, every rate held.
@@ -313,6 +358,8 @@ pub struct Laws {
     pub sun: Option<Sun>,
     /// Whether an oil's evaporation follows the water's temperature.
     pub evaporation: bool,
+    /// Optional hypoxia-triggered carrier-to-daughter species transformation (`#278`).
+    pub transformation: Option<TransformationLaw>,
 }
 
 impl Laws {
@@ -324,6 +371,7 @@ impl Laws {
             || self.reaeration.is_some()
             || self.areal.iter().any(|a| a.0 > 0.0)
             || self.evaporation
+            || self.transformation.is_some()
     }
 }
 
@@ -349,6 +397,8 @@ pub enum Part {
     Dissolved,
     /// The water an oil's emulsion has taken up, as m³ per m³ of oil (#137).
     Emulsion,
+    /// Bioavailable transformed daughter share of a conservative carrier (e.g. `MeHg` from Hg, `#278`).
+    Transformed,
 }
 
 impl Weathering {
@@ -387,6 +437,13 @@ impl Weathering {
     /// its age first, then broken down by its half-life.
     #[must_use]
     pub fn step(&self, mass: f64, t: f64, dt: f64) -> Loss {
+        if self.encapsulated || dt <= 0.0 {
+            return Loss {
+                kept: mass,
+                decayed: 0.0,
+                to_air: 0.0,
+            };
+        }
         let mut kept = mass;
         let mut to_air = 0.0;
         if let Some(ev) = &self.evaporation {
@@ -415,6 +472,18 @@ impl Weathering {
     /// companions and oxygen deficit taken on by those rates, then its
     /// carrier evaporated and broken down (`step`).
     pub fn advance(&mut self, mass: f64, t: f64, dt: f64, water: &Water) -> Loss {
+        if self.encapsulated {
+            if dt > 0.0 {
+                if let Some(o) = &mut self.origin {
+                    *o += dt;
+                }
+            }
+            return Loss {
+                kept: mass,
+                decayed: 0.0,
+                to_air: 0.0,
+            };
+        }
         if self.laws.any() {
             self.retune(water, t + dt / 2.0);
         }
@@ -444,8 +513,8 @@ impl Weathering {
 
     /// Each part's share at release: every companion's `per_carrier`, no
     /// deficit, no water.
-    fn released_shares(&self) -> [f64; COMPANIONS + 2] {
-        let mut s = [0.0; COMPANIONS + 2];
+    fn released_shares(&self) -> [f64; COMPANIONS + 3] {
+        let mut s = [0.0; COMPANIONS + 3];
         for (i, c) in self.companions.iter().enumerate() {
             s[i] = c.map_or(0.0, |c| c.per_carrier);
         }
@@ -512,6 +581,11 @@ impl Weathering {
                 }
             }
         }
+        if let Some(tr) = l.transformation {
+            if known(temp) || known(water.dissolved_oxygen) {
+                self.transformation_rate = tr.rate_at(temp, water.dissolved_oxygen);
+            }
+        }
     }
 
     /// Its companions and oxygen deficit, per kg of carrier, taken on over
@@ -546,6 +620,11 @@ impl Weathering {
                 s[i] *= (-(c.rate - kc) * dt).exp();
             }
         }
+        if self.transformation_rate > 0.0 {
+            let prev = s[COMPANIONS + 2].clamp(0.0, 1.0);
+            s[COMPANIONS + 2] =
+                (1.0 - (1.0 - prev) * (-self.transformation_rate * dt).exp()).clamp(0.0, 1.0);
+        }
         self.along = Some(s);
     }
 
@@ -563,7 +642,7 @@ impl Weathering {
                     .copied()
                     .flatten()
                     .map_or(0.0, |c| c.per_carrier),
-                Part::Deficit => self.held_share(part, t),
+                Part::Deficit | Part::Transformed => self.held_share(part, t),
                 Part::Emulsion => 0.0,
             };
         };
@@ -587,6 +666,7 @@ impl Weathering {
                 let y = s[COMPANIONS + 1].clamp(0.0, 0.99);
                 y / (1.0 - y)
             }
+            Part::Transformed => s[COMPANIONS + 2].clamp(0.0, 1.0),
         }
     }
 
@@ -600,6 +680,13 @@ impl Weathering {
         match part {
             Part::Carrier | Part::Dissolved => 1.0,
             Part::Emulsion => 0.0,
+            Part::Transformed => {
+                if self.transformation_rate > 0.0 {
+                    (1.0 - (-self.transformation_rate * a).exp()).clamp(0.0, 1.0)
+                } else {
+                    0.0
+                }
+            }
             Part::Companion(i) => self
                 .companions
                 .get(i)
@@ -1351,5 +1438,93 @@ mod tests {
         let mean = total / f64::from(n);
         let want = w * w / (12.0 * eps);
         assert!((mean / want - 1.0).abs() < 0.08, "{mean} {want}");
+    }
+
+    #[test]
+    fn ice_encapsulation_halts_fingas_evaporation_and_resumes_fresh_volatility_on_melt() {
+        let ev = Evaporation {
+            law: EvaporationLaw::Logarithmic,
+            a: 2.86,
+            b: 0.045,
+            temperature: 2.0,
+            most: 1.0,
+        };
+        let mut w = Weathering {
+            evaporation: Some(ev),
+            encapsulated: false,
+            ..Weathering::default()
+        }
+        .released_at(0.0);
+
+        // 1 hour open water before frazil encapsulation
+        let loss_1h = w.advance(100.0, 0.0, 3_600.0, &Water::UNKNOWN);
+        assert!(loss_1h.to_air > 8.0 && loss_1h.kept < 92.0);
+
+        // Encapsulated inside winter ice lid for 90 days: ZERO evaporation!
+        w.encapsulated = true;
+        let mut m = loss_1h.kept;
+        let mut t = 3_600.0;
+        for _ in 0..90 {
+            let l = w.advance(m, t, DAY, &Water::UNKNOWN);
+            assert!(l.to_air.abs() < 1e-15 && l.decayed.abs() < 1e-15);
+            m = l.kept;
+            t += DAY;
+        }
+        assert!((m - loss_1h.kept).abs() < 1e-12);
+        // Effective weathering age held at 1 hour across all 90 frozen days!
+        assert!((w.age(t) - 3_600.0).abs() < 1e-9);
+
+        // Spring breakup melt-out: resumes Fingas evaporation smoothly from age = 1 hour!
+        w.encapsulated = false;
+        let after_melt = w.advance(m, t, 3_600.0, &Water::UNKNOWN);
+        let expected_2h_kept = 100.0 * (1.0 - ev.fraction(7_200.0));
+        assert!((after_melt.kept - expected_2h_kept).abs() < 1e-9);
+    }
+
+    #[test]
+    fn mercury_stays_inert_in_oxic_mainstem_and_methylates_in_warm_anoxic_floodplain() {
+        let tr = TransformationLaw {
+            do_threshold_mg_l: 2.0,
+            k20_anoxic_per_s: 0.015 / DAY,
+            k20_oxic_per_s: 0.0001 / DAY,
+            theta: 1.07,
+        };
+        let mut oxic_parcel = Weathering {
+            laws: Laws {
+                transformation: Some(tr),
+                ..Laws::default()
+            },
+            ..Weathering::default()
+        }
+        .released_at(0.0);
+        let mut anoxic_parcel = oxic_parcel;
+
+        let oxic_mainstem = Water {
+            temperature: 26.0,
+            dissolved_oxygen: 7.4,
+            ..Water::UNKNOWN
+        };
+        let anoxic_floodplain = Water {
+            temperature: 28.0,
+            dissolved_oxygen: 0.3,
+            ..Water::UNKNOWN
+        };
+
+        let mut m_ox = 10.0;
+        let mut m_an = 10.0;
+        let mut t = 0.0;
+        for _ in 0..14 {
+            m_ox = oxic_parcel.advance(m_ox, t, DAY, &oxic_mainstem).kept;
+            m_an = anoxic_parcel.advance(m_an, t, DAY, &anoxic_floodplain).kept;
+            t += DAY;
+        }
+        // Total elemental + methylated Hg carrier mass (10 kg) is strictly conserved in both!
+        assert!((m_ox - 10.0).abs() < 1e-12);
+        assert!((m_an - 10.0).abs() < 1e-12);
+
+        let mehg_oxic = oxic_parcel.share(Part::Transformed, t);
+        let mehg_anoxic = anoxic_parcel.share(Part::Transformed, t);
+        assert!(mehg_oxic < 0.005); // < 0.5% in oxygenated mainstem
+        assert!(mehg_anoxic > 0.25); // > 25% methylated after 14 days in warm anoxic floodplain!
     }
 }

@@ -349,6 +349,367 @@ impl SeasonalIceTracker {
     }
 }
 
+/// Minimum liquid film thickness, m, bounding cryogenic solute exclusion so
+/// completely grounded ice shelves remain numerically finite (`#275`).
+pub const MIN_EXCLUSION_LIQUID_DEPTH_M: f64 = 0.05;
+
+/// Default top-ceiling quadratic drag coefficient beneath coastal sea ice (`#274`, `ref:macdonald1991`).
+pub const DEFAULT_CD_ICE_CEILING: f64 = 0.0050;
+
+/// Cryogenic solute-exclusion concentration multiplier `h_total / max(h_liquid, MIN_EXCLUSION_LIQUID_DEPTH_M)`
+/// (`>= 1.0`) for dissolved chemicals rejected from the ice crystal lattice (`#275`, `ref:beltaos1995`).
+#[must_use]
+pub fn solute_exclusion_factor(total_depth_m: f64, ice_cover: f64, ice_thickness_m: f64) -> f64 {
+    let h_tot = total_depth_m.max(0.0);
+    if h_tot <= MIN_EXCLUSION_LIQUID_DEPTH_M {
+        return 1.0;
+    }
+    let h_liq = effective_liquid_depth_m(h_tot, ice_cover, ice_thickness_m)
+        .max(MIN_EXCLUSION_LIQUID_DEPTH_M)
+        .min(h_tot);
+    (h_tot / h_liq).max(1.0)
+}
+
+/// Concentrates an open-water dissolved concentration `open_conc` (`kg/m³` or `mg/L`)
+/// into the liquid layer beneath floating ice while conserving column-integrated dissolved
+/// mass `C_liquid * h_liquid == open_conc * h_total` (`#275`).
+/// Returns `(liquid_concentration, column_mass_per_m2)`.
+#[must_use]
+pub fn exclude_dissolved_concentration(
+    open_conc: f64,
+    total_depth_m: f64,
+    ice_cover: f64,
+    ice_thickness_m: f64,
+) -> (f64, f64) {
+    let c0 = open_conc.max(0.0);
+    let h_tot = total_depth_m.max(0.0);
+    if h_tot <= 0.0 {
+        return (c0, 0.0);
+    }
+    let factor = solute_exclusion_factor(h_tot, ice_cover, ice_thickness_m);
+    let c_liq = c0 * factor;
+    let h_liq = (h_tot / factor).max(0.0);
+    (c_liq, c_liq * h_liq)
+}
+
+/// Phase state of a pollutant parcel in a freezing river (`#275`, `ref:fingashollebone2003`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum IceParcelPhase {
+    /// Moving with the liquid water column and weathering normally.
+    FreeWater,
+    /// Scavenged by frazil slush and frozen into the ice lid ("Tupperware effect"):
+    /// weathering clocks frozen to zero; immobile in landfast ice or drifting with floes.
+    Encapsulated,
+}
+
+/// Parameters governing frazil oil/particulate encapsulation and spring breakup melt-out (`#275`).
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct FrazilEncapsulationParams {
+    /// First-order scavenging rate during `FallFreezeUp` at full frazil cover (`1/s`; default ~4 h e-folding).
+    pub frazil_scavenge_rate_per_s: f64,
+    /// Ice-cover fraction above which `WinterLocked` ice is landfast (`drift = 0.0`).
+    pub landfast_cover_threshold: f64,
+    /// Mean spring breakup thermal melt-out release rate (`1/day`; default `0.07/day` -> ~2-3 week smear).
+    pub breakup_release_per_day: f64,
+}
+
+impl Default for FrazilEncapsulationParams {
+    fn default() -> Self {
+        Self {
+            frazil_scavenge_rate_per_s: 1.0 / (4.0 * 3_600.0),
+            landfast_cover_threshold: 0.95,
+            breakup_release_per_day: 0.07,
+        }
+    }
+}
+
+/// Deterministic Eulerian/inventory advance of `(free_mass_kg, encapsulated_mass_kg)`
+/// across one step `dt_s` under `season_state` (`#275`, `ref:fingashollebone2003`).
+///
+/// Dissolved substances (`!floats && particulate_fraction <= 0.0`) remain 100% in `FreeWater`.
+/// Floating oils and sediment-bound particulates scavenge into `Encapsulated` during
+/// `FallFreezeUp`, remain locked with zero weathering during `WinterLocked`, and release
+/// smoothly over a 2-4 week thermal curve during `SpringBreakup` (or completely upon `OpenSummer`).
+/// Total mass `free_mass + encapsulated_mass` is conserved identically.
+#[must_use]
+#[allow(clippy::too_many_arguments)]
+pub fn step_encapsulated_inventory(
+    free_mass_kg: f64,
+    encapsulated_mass_kg: f64,
+    floats: bool,
+    particulate_fraction: f64,
+    season_state: IceSeasonState,
+    ice_cover: f64,
+    water_temp_c: f64,
+    dt_s: f64,
+    params: &FrazilEncapsulationParams,
+) -> (f64, f64) {
+    let free = free_mass_kg.max(0.0);
+    let encap = encapsulated_mass_kg.max(0.0);
+    if !dt_s.is_finite() || dt_s <= 0.0 {
+        return (free, encap);
+    }
+    let scavengeable_share = if floats {
+        1.0
+    } else {
+        particulate_fraction.clamp(0.0, 1.0)
+    };
+    match season_state {
+        IceSeasonState::OpenSummer => (free + encap, 0.0),
+        IceSeasonState::FallFreezeUp => {
+            if scavengeable_share <= 0.0 {
+                return (free, encap);
+            }
+            let k = params.frazil_scavenge_rate_per_s.max(0.0) * ice_cover.clamp(0.0, 1.0);
+            let moved = free * scavengeable_share * (1.0 - (-k * dt_s).exp());
+            ((free - moved).max(0.0), encap + moved)
+        }
+        IceSeasonState::WinterLocked => (free, encap),
+        IceSeasonState::SpringBreakup => {
+            if ice_cover <= 0.01 {
+                return (free + encap, 0.0);
+            }
+            let thaw_boost = 1.0 + 0.25 * water_temp_c.max(0.0);
+            let k_rel = (params.breakup_release_per_day.max(0.0) / 86_400.0) * thaw_boost;
+            let released = encap * (1.0 - (-k_rel * dt_s).exp());
+            (free + released, (encap - released).max(0.0))
+        }
+    }
+}
+
+/// Advection speed (m/s) and effective weathering time step (s) for a parcel in `phase` (`#275`).
+/// When `IceParcelPhase::Encapsulated`:
+/// - effective weathering `dt` is identically `0.0` ("Tupperware effect", `ref:fingashollebone2003`);
+/// - advection velocity is `0.0` in landfast `WinterLocked` ice (`ice_cover >= landfast_threshold`)
+///   and `floe_drift_m_s` during mobile freeze-up or spring-breakup floe rafting.
+#[must_use]
+pub fn parcel_kinematics_under_ice(
+    phase: IceParcelPhase,
+    season_state: IceSeasonState,
+    ice_cover: f64,
+    water_velocity_m_s: f64,
+    floe_drift_m_s: f64,
+    dt_s: f64,
+    landfast_threshold: f64,
+) -> (f64, f64) {
+    match phase {
+        IceParcelPhase::FreeWater => (water_velocity_m_s, dt_s.max(0.0)),
+        IceParcelPhase::Encapsulated => {
+            let locked = season_state == IceSeasonState::WinterLocked
+                && ice_cover >= landfast_threshold.clamp(0.0, 1.0);
+            let v = if locked { 0.0 } else { floe_drift_m_s };
+            (v, 0.0)
+        }
+    }
+}
+
+/// Surface vertical eddy diffusivity `K_z` (m²/s) for a coastal river plume under sea ice (`#274`):
+/// - `ice_cover >= 0.99`: wind/wave mixing shuts down to `kz_background_m2_s` (`K_z -> 0`,
+///   preserving a sharp 2-5 m under-ice freshwater pancake, `ref:macdonald1991`);
+/// - `0.10 < ice_cover < 0.80`: fractured mobile pack ice acts as wind-driven keel form-drag
+///   "giant paddles", boosting vertical entrainment above the open-water wind baseline;
+/// - `ice_cover == 0.0`: reduces identically to `kz_background_m2_s + kz_wind_coeff * wind^2`.
+#[must_use]
+pub fn under_ice_vertical_diffusivity(
+    ice_cover: f64,
+    wind_speed_m_s: f64,
+    kz_background_m2_s: f64,
+    kz_wind_coeff: f64,
+    paddle_peak_boost: f64,
+) -> f64 {
+    let f = ice_cover.clamp(0.0, 1.0);
+    let kz_bg = kz_background_m2_s.max(0.0);
+    let w2 = wind_speed_m_s.max(0.0).powi(2);
+    let kz_open_wind = kz_wind_coeff.max(0.0) * w2;
+    if f >= 0.99 {
+        return kz_bg;
+    }
+    let wind_multiplier = if f <= 0.10 {
+        // Smooth ramp from open water (1.0) up into the fractured-floe regime at f = 0.10.
+        1.0 + (paddle_peak_boost.max(0.0) * 0.25) * (f / 0.10)
+    } else if f < 0.80 {
+        // Parabolic pack-ice keel form-drag boost peaking near f = 0.45 ("giant paddles").
+        let s = (f - 0.10) / 0.70;
+        let arch = 4.0 * s * (1.0 - s);
+        (1.0 - f) + paddle_peak_boost.max(0.0) * arch
+    } else {
+        // Rapid shutdown between 0.80 and 0.99 as leads close into a continuous ice lid.
+        (1.0 - f) / 0.19 * (1.0 - 0.80)
+    };
+    kz_bg + kz_open_wind * wind_multiplier.max(0.0)
+}
+
+/// Upside-down Ekman depth-integrated volume transport `(m_ek_x, m_ek_y)` (m²/s) beneath a
+/// stationary sea-ice ceiling (`#274`, `ref:macdonald1991`).
+///
+/// Ceiling stress on the plume is `tau_ice / rho = -C_d_ice * |u| * (u, v)`, giving
+/// Coriolis-balanced transport `(tau_ice_y / f, -tau_ice_x / f)`, which deflects to the right
+/// of forward plume motion in the Northern Hemisphere (`f > 0`), steering an along-coast
+/// buoyant current slightly further offshore.
+#[must_use]
+pub fn upside_down_ekman_transport(
+    u_plume_m_s: f64,
+    v_plume_m_s: f64,
+    cd_ice: f64,
+    coriolis_f_per_s: f64,
+) -> (f64, f64) {
+    if coriolis_f_per_s.abs() < 1e-6 {
+        return (0.0, 0.0);
+    }
+    let speed = u_plume_m_s.hypot(v_plume_m_s);
+    let tau_x_over_rho = -cd_ice.max(0.0) * speed * u_plume_m_s;
+    let tau_y_over_rho = -cd_ice.max(0.0) * speed * v_plume_m_s;
+    (
+        tau_y_over_rho / coriolis_f_per_s,
+        -tau_x_over_rho / coriolis_f_per_s,
+    )
+}
+
+/// Inverted surface-only leaky-barrier port law for offshore grounded pack-ice pressure
+/// ridges (*stamukhi*, keels `h_keel_m` deep; `#274`, `ref:macdonald1991`).
+///
+/// Blocks the upper `0..h_keel_m` surface layer completely (`q_under_m3_s == 0`) while the
+/// inshore buoyant freshwater pancake `h_plume_inshore_m <= h_keel_m`, pooling an under-ice
+/// freshwater lake; once `h_plume_inshore_m > h_keel_m`, buoyant water spills underneath the
+/// keel by reduced-gravity internal orifice/weir discharge.
+/// Returns `(underflow_discharge_m3_s, blocked_upper_depth_m)`.
+#[must_use]
+pub fn stamukhi_surface_barrier_exchange(
+    h_plume_inshore_m: f64,
+    h_keel_m: f64,
+    width_m: f64,
+    rho_plume_kg_m3: f64,
+    rho_ambient_kg_m3: f64,
+    cd_orifice: f64,
+) -> (f64, f64) {
+    let h_p = h_plume_inshore_m.max(0.0);
+    let h_k = h_keel_m.max(0.0);
+    let blocked = h_p.min(h_k);
+    if h_p <= h_k || width_m <= 0.0 || rho_ambient_kg_m3 <= rho_plume_kg_m3 {
+        return (0.0, blocked);
+    }
+    let excess = h_p - h_k;
+    let g_prime = crate::G * ((rho_ambient_kg_m3 - rho_plume_kg_m3) / rho_ambient_kg_m3).max(0.0);
+    let q_under = cd_orifice.clamp(0.0, 1.5) * width_m * excess * (2.0 * g_prime * excess).sqrt();
+    (q_under, blocked)
+}
+
+/// State of a reduced-order 2-layer coastal river plume box under sea ice (`#274`).
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct UnderIcePlumeColumn {
+    /// Horizontal planform area of the coastal plume cell (m²).
+    pub area_m2: f64,
+    /// Upper buoyant plume thickness (m).
+    pub h_upper_m: f64,
+    /// Lower ambient marine layer thickness (m).
+    pub h_lower_m: f64,
+    /// Upper-layer forward jet speed (m/s).
+    pub u_upper_m_s: f64,
+    /// Upper-layer practical salinity (psu).
+    pub s_upper_psu: f64,
+    /// Lower-layer practical salinity (psu).
+    pub s_lower_psu: f64,
+}
+
+/// Advance [`UnderIcePlumeColumn`] over `dt_s` with top-ceiling ice drag `cd_ice`,
+/// interfacial drag `cd_interface`, ice-modulated vertical mixing `K_z`, river inflow,
+/// and *stamukhi* keel barrier outflow (`#274`, `ref:macdonald1991`).
+///
+/// Returns `(updated_column, stamukhi_underflow_m3_s, effective_kz_m2_s)`.
+/// Strictly conserves total water volume `(V_upper + V_lower)` and salt mass
+/// `(V_upper * S_upper + V_lower * S_lower)` across vertical mixing, inflow, and outflow.
+#[must_use]
+#[allow(clippy::too_many_arguments)]
+pub fn step_under_ice_plume_column(
+    col: UnderIcePlumeColumn,
+    dt_s: f64,
+    ice_cover: f64,
+    wind_speed_m_s: f64,
+    q_river_in_m3_s: f64,
+    s_river_psu: f64,
+    h_keel_m: f64,
+    barrier_width_m: f64,
+    cd_ice: f64,
+    cd_interface: f64,
+    kz_background_m2_s: f64,
+    kz_wind_coeff: f64,
+    paddle_peak_boost: f64,
+) -> (UnderIcePlumeColumn, f64, f64) {
+    if !dt_s.is_finite() || dt_s <= 0.0 || col.area_m2 <= 0.0 {
+        return (col, 0.0, 0.0);
+    }
+    let f = ice_cover.clamp(0.0, 1.0);
+    let kz = under_ice_vertical_diffusivity(
+        f,
+        wind_speed_m_s,
+        kz_background_m2_s,
+        kz_wind_coeff,
+        paddle_peak_boost,
+    );
+
+    // 1. River inflow adds fresh/low-salinity volume to the upper pancake
+    let dv_in = q_river_in_m3_s.max(0.0) * dt_s;
+    let mut v_up = (col.h_upper_m.max(0.05) * col.area_m2) + dv_in;
+    let mut m_salt_up = (col.h_upper_m.max(0.05) * col.area_m2) * col.s_upper_psu.max(0.0)
+        + dv_in * s_river_psu.max(0.0);
+    let v_lo = col.h_lower_m.max(0.5) * col.area_m2;
+    let mut m_salt_lo = v_lo * col.s_lower_psu.max(0.0);
+
+    // 2. Inverted stamukhi pressure-ridge barrier outflow from upper layer once h_upper > h_keel
+    let h_up_pre = v_up / col.area_m2;
+    let s_up_pre = m_salt_up / v_up;
+    let s_lo_pre = m_salt_lo / v_lo;
+    let rho_up = 1000.0 + 0.78 * s_up_pre;
+    let rho_lo = 1000.0 + 0.78 * s_lo_pre;
+    let (q_out_raw, _) = stamukhi_surface_barrier_exchange(
+        h_up_pre,
+        h_keel_m,
+        barrier_width_m,
+        rho_up,
+        rho_lo,
+        0.62,
+    );
+    let max_export_v = ((h_up_pre - h_keel_m.max(0.05)).max(0.0) * col.area_m2).min(0.8 * v_up);
+    let dv_out = (q_out_raw * dt_s).min(max_export_v);
+    let q_out_eff = dv_out / dt_s;
+    v_up -= dv_out;
+    m_salt_up -= dv_out * s_up_pre;
+
+    // 3. Conservative two-box vertical diffusive salt exchange (water-neutral, exact salt conservation)
+    let h_up = (v_up / col.area_m2).max(0.05);
+    let h_lo = (v_lo / col.area_m2).max(0.5);
+    let dz = f64::midpoint(h_up, h_lo).max(0.25);
+    let exch_vol = (kz * col.area_m2 / dz * dt_s).min(0.45 * v_up.min(v_lo));
+    let s_up_mid = m_salt_up / v_up;
+    let s_lo_mid = m_salt_lo / v_lo;
+    let dsalt_up = exch_vol * (s_lo_mid - s_up_mid);
+    m_salt_up += dsalt_up;
+    m_salt_lo -= dsalt_up;
+
+    // 4. Upper-jet momentum decay under top-ceiling quadratic ice drag + bottom interfacial shear
+    let drag_total = f * cd_ice.max(0.0) + cd_interface.max(0.0);
+    // Exact analytic decay of du/dt = -(drag_total / h_up) * |u| * u:
+    let u0 = col.u_upper_m_s;
+    let u_new = if u0.abs() > 0.0 && drag_total > 0.0 {
+        u0 / (1.0 + (drag_total / h_up) * u0.abs() * dt_s)
+    } else {
+        u0
+    };
+
+    (
+        UnderIcePlumeColumn {
+            area_m2: col.area_m2,
+            h_upper_m: v_up / col.area_m2,
+            h_lower_m: v_lo / col.area_m2,
+            u_upper_m_s: u_new,
+            s_upper_psu: (m_salt_up / v_up).max(0.0),
+            s_lower_psu: (m_salt_lo / v_lo).max(0.0),
+        },
+        q_out_eff,
+        kz,
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -427,5 +788,161 @@ mod tests {
         assert!(m_sum.ice_cover.abs() < 1e-15);
         assert!(m_sum.ice_thickness_m.abs() < 1e-15);
         assert!((m_sum.surface_wind_factor - 1.0).abs() < 1e-15);
+    }
+
+    #[test]
+    fn solute_exclusion_amplifies_under_ice_concentration_and_conserves_dissolved_mass() {
+        let h_tot = 2.0;
+        let c_open = 10.0; // mg/L
+        let (c_liq, col_mass) = exclude_dissolved_concentration(c_open, h_tot, 1.0, 1.0);
+        // 1.0 m ice -> 0.90 m draft -> 1.10 m liquid depth -> factor = 2.0 / 1.1 = 1.81818...
+        assert!(c_liq > 18.0);
+        assert!((col_mass - c_open * h_tot).abs() < 1e-12);
+    }
+
+    #[test]
+    fn frazil_encapsulation_conserves_mass_and_freezes_weathering_clock() {
+        let p = FrazilEncapsulationParams::default();
+        // Oil scavenges during FallFreezeUp
+        let (f1, e1) = step_encapsulated_inventory(
+            100.0,
+            0.0,
+            true,
+            0.0,
+            IceSeasonState::FallFreezeUp,
+            0.75,
+            0.0,
+            6.0 * 3_600.0,
+            &p,
+        );
+        assert!(e1 > 60.0);
+        assert!(((f1 + e1) - 100.0).abs() < 1e-12);
+
+        // Dissolved tracer (floats=false, particulate=0) never encapsulates
+        let (fd, ed) = step_encapsulated_inventory(
+            100.0,
+            0.0,
+            false,
+            0.0,
+            IceSeasonState::FallFreezeUp,
+            0.90,
+            0.0,
+            12.0 * 3_600.0,
+            &p,
+        );
+        assert!((fd - 100.0).abs() < 1e-12 && ed.abs() < 1e-15);
+
+        // WinterLocked holds mass immobile with zero weathering dt
+        let (v_lock, dt_w) = parcel_kinematics_under_ice(
+            IceParcelPhase::Encapsulated,
+            IceSeasonState::WinterLocked,
+            1.0,
+            0.8,
+            0.5,
+            3_600.0,
+            0.95,
+        );
+        assert!(v_lock.abs() < 1e-15 && dt_w.abs() < 1e-15);
+
+        // SpringBreakup drifts with floes and melts out over multi-week thermal curve
+        let (v_brk, dt_brk) = parcel_kinematics_under_ice(
+            IceParcelPhase::Encapsulated,
+            IceSeasonState::SpringBreakup,
+            0.60,
+            1.1,
+            0.95,
+            3_600.0,
+            0.95,
+        );
+        assert!((v_brk - 0.95).abs() < 1e-15 && dt_brk.abs() < 1e-15);
+        let (f2, e2) = step_encapsulated_inventory(
+            f1,
+            e1,
+            true,
+            0.0,
+            IceSeasonState::SpringBreakup,
+            0.50,
+            4.0,
+            14.0 * 86_400.0,
+            &p,
+        );
+        assert!(f2 > f1 + 0.5 * e1 && e2 > 0.0);
+        assert!(((f2 + e2) - 100.0).abs() < 1e-12);
+    }
+
+    #[test]
+    fn under_ice_plume_pancake_stamukhi_barrier_and_breakup_paddles_conserve_water_and_salt() {
+        // 1. Locked winter ice kills wind diffusivity; fractured pack ice (f=0.45) boosts above open water!
+        let kz_open = under_ice_vertical_diffusivity(0.0, 10.0, 1e-6, 2e-5, 2.4);
+        let kz_locked = under_ice_vertical_diffusivity(1.0, 10.0, 1e-6, 2e-5, 2.4);
+        let kz_paddles = under_ice_vertical_diffusivity(0.45, 10.0, 1e-6, 2e-5, 2.4);
+        assert!((kz_locked - 1e-6).abs() < 1e-15);
+        assert!(kz_paddles > kz_open * 1.5);
+
+        // 2. Upside-down Ekman transport steers right of forward plume velocity in N. Hemisphere
+        let (mx, my) = upside_down_ekman_transport(0.0, 0.80, DEFAULT_CD_ICE_CEILING, 1.35e-4);
+        // Plume flowing +y (northward along eastern coast) -> ceiling stress -y -> Ekman transport -x (offshore!)
+        assert!(mx < 0.0 && my.abs() < 1e-15);
+
+        // 3. Stamukhi keel blocks 3.5 m plume behind 15 m ridge, spills once pooled to 16.5 m
+        let (q_blocked, _) =
+            stamukhi_surface_barrier_exchange(3.5, 15.0, 2_000.0, 1001.0, 1025.0, 0.62);
+        let (q_spilling, _) =
+            stamukhi_surface_barrier_exchange(16.5, 15.0, 2_000.0, 1001.0, 1025.0, 0.62);
+        assert!(q_blocked.abs() < 1e-15);
+        assert!(q_spilling > 100.0);
+
+        // 4. Two-layer column step conserves total water & salt while decaying jet speed faster under ice
+        let init = UnderIcePlumeColumn {
+            area_m2: 1.0e7,
+            h_upper_m: 3.0,
+            h_lower_m: 22.0,
+            u_upper_m_s: 1.0,
+            s_upper_psu: 2.0,
+            s_lower_psu: 32.0,
+        };
+        let v0 = (init.h_upper_m + init.h_lower_m) * init.area_m2;
+        let s0 =
+            (init.h_upper_m * init.s_upper_psu + init.h_lower_m * init.s_lower_psu) * init.area_m2;
+        let (locked_col, q_out, _) = step_under_ice_plume_column(
+            init,
+            3_600.0,
+            1.0,
+            12.0,
+            500.0,
+            0.0,
+            15.0,
+            1_000.0,
+            DEFAULT_CD_ICE_CEILING,
+            0.001,
+            1e-6,
+            2e-5,
+            2.4,
+        );
+        let (open_col, _, _) = step_under_ice_plume_column(
+            init,
+            3_600.0,
+            0.0,
+            12.0,
+            500.0,
+            0.0,
+            15.0,
+            1_000.0,
+            DEFAULT_CD_ICE_CEILING,
+            0.001,
+            1e-6,
+            2e-5,
+            2.4,
+        );
+        assert!(q_out.abs() < 1e-15); // pooled behind 15 m stamukhi keel
+        let v1 = (locked_col.h_upper_m + locked_col.h_lower_m) * locked_col.area_m2;
+        let s1 = (locked_col.h_upper_m * locked_col.s_upper_psu
+            + locked_col.h_lower_m * locked_col.s_lower_psu)
+            * locked_col.area_m2;
+        assert!((v1 - (v0 + 500.0 * 3_600.0)).abs() / v1 < 1e-13);
+        assert!((s1 - s0).abs() / s0 < 1e-13);
+        // Under-ice ceiling drag kills jet momentum faster AND keeps upper pancake fresher than wind-mixed open water!
+        assert!(locked_col.u_upper_m_s < open_col.u_upper_m_s);
+        assert!(locked_col.s_upper_psu < open_col.s_upper_psu);
     }
 }

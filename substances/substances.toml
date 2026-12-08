@@ -321,11 +321,19 @@ what = "EPA's chronic criterion for dissolved copper in fresh water at a hardnes
 id = "mercury"
 name = "Mercury"
 kind = "metal"
-note = "Inorganic mercury, as from old mines' tailings. It sticks to the mud; the part methylated builds up in fish."
+note = "Inorganic mercury, as from old mines' tailings or soil erosion. It sticks to the mud and remains largely inert in oxygenated channels, but anaerobic microbes methylate it into bioavailable methylmercury in warm, low-oxygen waters."
 amount = { unit = "kg", default = 1.0 }
 floats = false
 kd = { value = 199_526.0, source = "ref:allison2005" }  # 10^5.3 L/kg, mercury(II)
-sources = ["ref:allison2005", "ref:epa2001mehg"]
+sources = ["ref:allison2005", "ref:epa2001mehg", "ref:ullrich2001", "ref:guimaraes2000"]
+
+[substance.transformation]
+id = "methylmercury"
+name = "Methylmercury (bioavailable)"
+do_threshold_mg_l = { value = 2.0, source = "ref:ullrich2001" }
+k20_anoxic_per_day = { value = 0.015, source = "ref:guimaraes2000" }
+k20_oxic_per_day = { value = 0.0001, source = "ref:ullrich2001" }
+theta = { value = 1.07, source = "ref:ullrich2001" }
 
 [substance.risk.tissue]
 needs_share = true  # the region gives the share methylated (its places.toml)

@@ -501,6 +501,7 @@ impl MeshTracer {
             depth: s.h,
             speed: s.u.hypot(s.v),
             wind: f64::NAN,
+            dissolved_oxygen: f64::NAN,
         }
     }
 

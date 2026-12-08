@@ -1,6 +1,6 @@
 # What this version actually models
 
-Reviewed against the source and regional settings on **6 December 2026**. This
+Reviewed against the source and regional settings on **8 December 2026**. This
 page separates the default model, selectable alternatives and research. A feature
 being present in the repository is not proof that a published cycle used it:
 inspect that cycle's `index.json`, model-version selection and input provenance.
@@ -256,15 +256,19 @@ aggregate advantage has disappeared. The original stored-baseline ANH cohort
 is scored separately, and repeat also wins there. These correlated early hours
 do not establish later-lead skill. Empty horizons and all harms remain visible.
 
-The frozen hydraulic carrier ends December 19 at 08:00 UTC, supplying 317 of
-the requested 336 hours from this experiment's December 6 03:00 UTC origin.
-Its operational driver used Pacific midnight plus fourteen days; a later
-research origin exposes the 19-hour gap. This is a carrier-clock limit, not a
-finding about an external provider's forecast horizon. The frozen contest is
-unchanged; [issue #267](https://github.com/TripoFisch/FischerDeltaModelReturns/issues/267)
-tracks origin-relative coverage and explicit per-source validity for future
-issuances. The bounded remote observation timer continues independently of
-the laptop and retains actual acquisition times and revisions.
+The frozen December 6 contest carrier ended December 19 at 08:00 UTC (317 of
+336 hours) because its operational driver then used Pacific midnight plus
+fourteen days and omitted the right-hand boundary tick. The frozen contest
+snapshot remains unchanged, while `pst_end_after` and `assess_forcing`
+([issue #267](https://github.com/TripoFisch/FischerDeltaModelReturns/issues/267))
+now align future Delta issuances through the actual requested UTC horizon and
+record explicit per-input native horizons versus continuation assumptions
+(`extend_provenance`, `repeat_last_day_provenance`). On the Bay and coastal
+extensions ([issue #236](https://github.com/TripoFisch/FischerDeltaModelReturns/issues/236)),
+Days 2–14 now carry the last native subtidal residual velocity forward with
+Csanady (1982) frictional-slab exponential spin-down (`carry_anomaly`), cutting
+held-out vector RMSE by 4.51% on the coast and 3.58% across the Bay–Gate
+panel (723,714 pairs; Lab Notebook `extension-velocity-spindown-20261208`).
 
 The [T12/T13 arrival audit](../tools/validation/salinity_followup_20261206/RESULTS.md)
 extends supplemental common support to 284 pairs. All 223 T11 values remain
@@ -364,20 +368,82 @@ limiting and real Bay/coast coupling remain unvalidated. The result advances
 the standalone numerical prototype; it does not change native hydraulics or
 establish observed Gate skill.
 
-The subsequent [native midpoint integration](../tools/validation/gate_native_midpoint/README.md)
-is an ongoing experiment behind the optional `hydraulic-midpoint` feature.
-Its separate native entrypoint admits fixed-reference rectangular, wet,
-homogeneous single-layer pressure/continuity and passive donor-cell transport.
-Full and two-half trials are private; accepted water amounts are shared with
-native continuity, scalars and ports. Unsupported physics is refused. The
-numerical/dye comparison remains under verification at the laptop handoff;
-production settings and the existing observed-current conclusions are unchanged.
+The [native midpoint integration](../tools/validation/gate_native_midpoint/README.md)
+behind the optional `hydraulic-midpoint` feature now completes all 154/154
+matrix runs (`#271`, `backward_tolerance = 1e-15`, `max_iterations = 1024`),
+cutting the 82,984-half-step `finite-columns` energy/work drift 4,713-fold to
+`5.795e-13`. Separately, the opt-in `TransportScheme::PortSplitMinmod`
+(`#282`) separates symmetric horizontal dispersion from an ULP-safe outflow-port
+`minmod` step (423/423 coupled strait runs passing with machine-precision water,
+salt and dye conservation), and `Block::transverse_exchange` (`#279`,
+`contract/x-confluence.toml`) adds Munk and Anderson (1948) Richardson-damped
+lateral mixing plus water-neutral baroclinic lock exchange across parallel
+channel lanes (`port-split-and-confluence-20261208`). `DonorCell` and the
+existing operational carriers remain the unchanged live defaults.
 
-The [Columbia coast, bar-wave and habitat plan](design/columbia-coast-waves-habitat.md)
-extends the same conservation contracts to estuary outflow, plume return and a
-wave–current experiment, using SSCOFS as a model comparator. Regional fish
-habitat and catch-effort validation will reuse the existing fishing interface.
-These are scoped workstreams, not new published wave or fishing forecasts.
+In the [Columbia bar wave and plume study](https://tripofisch.com/sturgeon/lab-notebook/columbia-barwaves-plume-c3-20261208.html)
+(`#263`, `crates/fdmr-math/src/waves.rs`), linear dispersion wave shoaling
+(`E c_g = const`) paired with Battjes–Janssen depth-limited breaking
+(`H_s <= 0.55 h`) reduces blind 709-hour significant wave-height RMSE at
+Clatsop Spit (NDBC 46243) by 25.8% (`0.630 -> 0.467 m`). Adding a collinear 1D
+`Q/A` current term without directional wave-current angle `cos(theta_w - theta_u)`
+over-steepened ebb waves (`RMSE 0.562 m`) and is held back; `wave_action_current_factor`
+requires an explicit directional cosine. Separately, `regions/columbia/tidal.toml`
+now carries the Rhine–Meuse's actual three-fortnight `manning = 0.026` (`#201`,
+replacing the pre-`#153` `0.038` holdover), preserving zero degrees of freedom
+fitted on the Columbia while lowering 7-gauge mean tidal RMSE (`0.0888 -> 0.0837 m`;
+Astoria/Tongue Point `0.1593 -> 0.1456 m`, with a disclosed `+6.8 mm` damping
+trade-off at Wauna in `multiregion-mixing-math-speedup-c1-20261208`).
+
+## Biology side-car boundary, solver workspace and extended regime physics
+
+Core hydraulic, transport, sediment and fate solvers (`saint_venant`,
+`shallow2d`, `layered`, `sediment`, `fate`) are strictly species-, vegetation-
+and calendar-blind (`#276`, `#288`). All regional organism rosters, Growing
+Degree Days, hemisphere-aware `Season` and `month`, synodic `lunar_phase` and
+fortnightly `spring_neap_index` (`14.77-day` clarity and inundation beats),
+tidal/nocturnal Selective Tidal Stream Transport (`vertical_migration_m_s`),
+and inundated floodplain canopy drag plus leaf-litter oxygen demand
+(`benthic_do_demand_mg_l_day`) live exclusively inside the optional
+`BioSideCar` (`crates/fdmr-math/src/biology.rs`, `python/fdmr_plugins/biology`,
+`contract/x-biology.toml`). Structural biomass evolves on the slow clock while
+storm scour, diurnal disturbers and tidal STST evaluate at flow-relative
+cadence, crossing into hydrodynamic blocks only as pure physical numbers
+(`frankstract-biosidecar-multiclock-c5-20261208`).
+
+Additional verified physics modules available in `fdmr-math` and `fdmr_py`
+(opt-in or substance-configured; default 7,795-record witnesses unchanged):
+
+- **Zero-allocation Saint-Venant `Workspace` and `AndersonAccelerator` (`#285`):**
+  `saint_venant::Workspace` and `Banded::solve_interleaved` eliminate per-step
+  heap allocations inside `SaintVenant` and `saint_venant_run` with exact `0.0`
+  bitwise parity at default `max_dz = 0.0, threads = 1`, alongside optional
+  multi-threaded channel sweeps, Newton step damping, and Type-II Anderson
+  acceleration (`2.83x` coupled baroclinic strait speedup).
+- **Bank-gated river dead-zone storage (`#284`):**
+  `parcel::reach_arrivals_bank_storage` restricts dead-zone trapping to
+  near-bank groyne strips (`|y| >= 1 - f_b`) with detailed-balance probability
+  `f_s / f_b`, preserving `(1 + beta) L / U` centroid lag while allowing core
+  parcels an earlier peak (library capability; live reaches retain configured
+  1-zone storage unless opted in).
+- **Cold-region floating-roof ice, spills and under-ice plumes (`#273`, `#274`, `#275`):**
+  `crates/fdmr-math/src/ice.rs` (`contract/x-ice.toml`) implements Sabaneev/Beltaos
+  composite roughness, hydrostatic `0.90` floating-roof liquid geometry, a
+  4-state seasonal cycle, cryogenic dissolved solute exclusion (`h_total / h_liquid`),
+  frazil oil/particulate encapsulation (`Weathering::encapsulated` freezing
+  Fingas evaporation clocks until multi-week spring breakup melt-out), and
+  2-layer under-ice coastal plume physics (zero-wind lid, upside-down Ekman
+  transport, inverted `0..h_keel` *stamukhi* surface barrier, and fractured
+  pack-ice breakup mixing boost).
+- **Two-speed dam-removal sediment and hypoxia-triggered `Hg -> MeHg` fate (`#277`, `#278`):**
+  `crates/fdmr-math/src/sediment.rs` (`contract/x-sediment.toml`) separates fast
+  washload fines (Partheniades erosion/deposition driving Beer–Lambert light
+  extinction) from slow Meyer-Peter–Müller / Wong–Parker coarse bedload
+  modulated by `delta_critical_shear_pa` and dam impoundment/removal schedules.
+  `crates/fdmr-math/src/fate.rs` and `substances/substances.toml` add
+  hypoxia-triggered anaerobic mercury methylation (`Part::Transformed` below
+  `2.0 mg O2/L`) and `salinity::classify_estuarine_regime` for positive,
+  shelf-expelled and hypersaline inverse estuaries.
 
 ## Regional water support
 

@@ -1,0 +1,9 @@
+# Campaign C7: River Ice Hydraulics (#273), Under-Ice Freshwater Lenses (#274), & Dual Winter Spill Fate (#275)
+
+- **Commit:** `2d1a035220d6eaa04145ea98205ef0b164f0bf61`
+- **Suite C7-A (Critical Real-Gauge Discovery on Red River Fargo `05054000` & Grand Forks `05082500`, #273):**
+  - Both urban Red River USGS gauges sit upstream of **low-head masonry dams** (Midtown Dam at Fargo, Riverside Dam at Grand Forks) during winter baseflow (`10.5` and `48.1 m3/s`). Measured winter stage barely rises (`+0.006` and `+0.042 m`), so naively adding `+0.917 * t_ice` (`0.88-0.91 m`) on top of local normal depth over-predicts winter stage by **`+0.73 to +0.90 m` (`RMSE 0.78-0.93 m` vs `0.04-0.05 m`)**! In weir-impounded pools, floating ice sinks *into* the pool (`A_eff(z) = A(z) - 0.917 * B * t_ice`) and displaces water over the fixed weir crest (`dz ~ 0`), proving `#273` MUST implement ice inside the Saint-Venant cross-section `A_eff(z)` & `P_eff(z)` rather than as an additive rating stage offset.
+- **Suite C7-B (Under-Ice Ocean Freshwater Pancake, #274):** Landfast ice lid shields buoyant river plume from `9 m/s` winter wind entrainment, extending the `<20 psu` freshwater lens **`40.0x` farther** (`40.0 km` vs `1.0 km` open-water wind-mixed and `1.0 km` spring broken-floe keel-paddle mixing).
+- **Suite C7-C (Dual Winter Spill Fate over 175 Days / 510 Miles, #275):**
+  - **Tupperware Encapsulated Crude Oil:** Preserves **`31.13%`** of spill mass through winter (`62x` more than `0.50%` ice-blind) and produces a **`13.97 ug/L` May spring-breakup pulse `478 miles` downstream** (vs `0.0 ug/L` ice-blind).
+  - **Brine-Excluded Dissolved PFAS:** Concentrates into shrinking under-ice liquid `h_eff`, amplifying peak winter concentration at a `137-mile` intake by **`+25.43%` (`122.53 -> 153.69 ug/L`)**.

@@ -26,6 +26,8 @@ mod biology_bindings;
 mod ice_bindings;
 #[cfg(feature = "hydraulic-midpoint")]
 mod midpoint_bindings;
+mod sediment_bindings;
+mod wave_bindings;
 
 /// One field to write: (name, unit, quantised, values).
 type FieldSpec = (String, String, bool, Vec<f32>);
@@ -2615,6 +2617,75 @@ impl PyAndersonAccelerator {
     }
 }
 
+/// Water density `rho(S, T)` at 1 atm (kg/m³, UNESCO EOS-80; `#278`).
+#[pyfunction]
+fn water_density_kg_m3(salinity_psu: f64, temp_c: f64) -> f64 {
+    salinity::water_density_kg_m3(salinity_psu, temp_c)
+}
+
+/// Estuarine buoyancy & shelf-expulsion regime `(regime_str, mouth_froude, drho_inner_minus_ocean)` (`#278`).
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+fn classify_estuarine_regime(
+    q_river_m3_s: f64,
+    mouth_area_m2: f64,
+    mouth_depth_m: f64,
+    s_inner_psu: f64,
+    t_inner_c: f64,
+    s_ocean_psu: f64,
+    t_ocean_c: f64,
+) -> (String, f64, f64) {
+    let (r, fr, drho) = salinity::classify_estuarine_regime(
+        q_river_m3_s,
+        mouth_area_m2,
+        mouth_depth_m,
+        s_inner_psu,
+        t_inner_c,
+        s_ocean_psu,
+        t_ocean_c,
+    );
+    (r.as_str().to_owned(), fr, drho)
+}
+
+/// Hypoxia-triggered pollutant transformation share `Part::Transformed` over a step series
+/// `(water_temp_c, do_mg_l, dt_s)` (`#278`, `ref:ullrich2001`, `ref:guimaraes2000`).
+#[pyfunction]
+#[pyo3(signature = (steps_temp_do_dt, do_threshold_mg_l = 2.0, k20_anoxic_per_day = 0.015, k20_oxic_per_day = 0.0001, theta = 1.07))]
+fn fate_step_anoxic_transformation(
+    steps_temp_do_dt: Vec<(f64, f64, f64)>,
+    do_threshold_mg_l: f64,
+    k20_anoxic_per_day: f64,
+    k20_oxic_per_day: f64,
+    theta: f64,
+) -> (f64, f64) {
+    use fdmr_math::fate::{Laws, Part, TransformationLaw, Water, Weathering};
+    let mut w = Weathering {
+        laws: Laws {
+            transformation: Some(TransformationLaw {
+                do_threshold_mg_l,
+                k20_anoxic_per_s: k20_anoxic_per_day / 86_400.0,
+                k20_oxic_per_s: k20_oxic_per_day / 86_400.0,
+                theta,
+            }),
+            ..Laws::default()
+        },
+        ..Weathering::default()
+    }
+    .released_at(0.0);
+    let mut mass = 1.0;
+    let mut t = 0.0;
+    for (temp_c, do_mg_l, dt_s) in steps_temp_do_dt {
+        let water = Water {
+            temperature: temp_c,
+            dissolved_oxygen: do_mg_l,
+            ..Water::UNKNOWN
+        };
+        mass = w.advance(mass, t, dt_s, &water).kept;
+        t += dt_s;
+    }
+    (mass, w.share(Part::Transformed, t))
+}
+
 #[pymodule]
 fn fdmr_py(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(shear_velocity, m)?)?;
@@ -2661,7 +2732,17 @@ fn fdmr_py(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(biology_bindings::biology_bed_light, m)?)?;
     m.add_class::<biology_bindings::PyBioSideCar>()?;
+    m.add_function(wrap_pyfunction!(biology_bindings::bio_lunar_cycle, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        biology_bindings::bio_step_dissolved_oxygen,
+        m
+    )?)?;
     ice_bindings::register(m)?;
+    sediment_bindings::register(m)?;
+    wave_bindings::register(m)?;
+    m.add_function(wrap_pyfunction!(water_density_kg_m3, m)?)?;
+    m.add_function(wrap_pyfunction!(classify_estuarine_regime, m)?)?;
+    m.add_function(wrap_pyfunction!(fate_step_anoxic_transformation, m)?)?;
     #[cfg(feature = "layered")]
     m.add_class::<PyLayered>()?;
     #[cfg(feature = "hydraulic-midpoint")]

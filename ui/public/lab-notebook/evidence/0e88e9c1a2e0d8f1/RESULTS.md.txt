@@ -1,0 +1,6 @@
+# Experiment E1 v2: Split-dispersion PortSplitMinmod & Richardson-braked parallel lanes
+
+- **Tested base commit:** `e7ce092f462c2c6f7b23c29f5b4ec4e41260fbeb` (`485/485` runs passed, `0` failures in `559.49 s` across 32 vCPUs).
+- **Suite 1A (24 Rust prescribed-carrier cases):** At `disp = 8.0 m`, `LimitedLinearMinmod` dropped 100% (`64` fallbacks) to `DonorCell`, whereas `PortSplitMinmod` had `0` dispersion fallbacks and reduced L2 error by **42.47%** (moving_water uniform), **42.57%** (stretched), **41.84%** (open_port_reversal uniform), and **39.19%** (stretched).
+- **Suite 1B (423 coupled Gate cases, 34,665,840 audit checks):** Run 1 (`summary_pre_ulp_fix.json`) exposed a 1-ULP IEEE-754 rounding edge in `partition_outflow_port` causing 39 Picard stalls; adding a `1 - 128*f64::EPSILON` interior margin yielded **423/423 pass**, `invalid_partition_fallback = 0` across all 282 candidate runs, and `0.0` zero-dye velocity/salt drift across all 45 passivity pairs.
+- **Suite 1C & 1D (32 Golden Gate 2-lane + 6 Manaus 50-km 2-lane runs):** Munk-Anderson Richardson damping throttled lateral mixing **777x-823x** at Golden Gate (`Ri = 0` control exact `damp = 1.0`) and **3,327.1x** at Manaus (`0.976` unmixed contrast at `50 km`; `0.865` with lock-exchange underflow).

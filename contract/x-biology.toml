@@ -56,3 +56,18 @@ per_layer = false
 family = "habitat:<guild>"
 meaning = "Environmental niche suitability or presence flag (0 to 1) evaluated from published temperature, salinity and seasonal rules."
 since = "0.1"
+
+[quantity.benthic_oxygen_demand]
+unit = "mg/L/d"
+kind = "flux"
+per_layer = false
+sign = "oxygen drawn from the water column by inundated floodplain litter and root respiration"
+meaning = "Volumetric dissolved-oxygen drawdown rate from inundated canopy leaf-litter and benthic respiration (#278, ref:chapra2008qual2k, ref:guimaraes2000)."
+since = "0.1"
+
+[quantity.vertical_migration_velocity]
+unit = "m/s"
+kind = "state"
+per_layer = false
+meaning = "Flow-relative vertical swimming velocity (+upward into fast current, -downward toward bed) gated by season, month, lunar phase, solar hour, and flood/ebb tide (#276)."
+since = "0.1"

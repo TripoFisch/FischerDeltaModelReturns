@@ -1,0 +1,30 @@
+# Two-speed dam-removal and biogeomorphic sediment extension to the block contract
+# (docs/contract.md, section 7; issue #277).
+#
+# Separates fast suspended washload fines (silt and clay driving underwater light
+# extinction, ref:partheniades1965, ref:cloern1987) from slow coarse bedload
+# (sand, gravel and cobble marching by Meyer-Peter-Muller excess shear,
+# ref:meyerpeter1948, ref:wongparker2006, ref:east2015). Zero biological or
+# regional logic: accepts only pure physical modifiers from contract/x-biology.toml.
+
+[quantity.suspended_fines]
+unit = "kg/m3"
+kind = "concentration"
+per_layer = false
+meaning = "Suspended washload silt-and-clay concentration advected with water discharge and driving light extinction."
+since = "0.1"
+
+[quantity.coarse_bedload_flux]
+unit = "kg/s"
+kind = "flux"
+per_layer = false
+sign = "downstream with bed shear"
+meaning = "Coarse sand-and-gravel bedload mass flux driven by excess Shields shear stress above root-locked critical shear."
+since = "0.1"
+
+[quantity.bed_elevation_change]
+unit = "m"
+kind = "state"
+per_layer = false
+meaning = "Cumulative Exner bed aggradation (> 0) or incision (< 0) from net fine and coarse sediment storage."
+since = "0.1"
