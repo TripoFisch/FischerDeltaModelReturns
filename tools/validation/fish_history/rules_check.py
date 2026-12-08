@@ -20,7 +20,7 @@ For each species of the rules:
    (ref:cdfw_cvas, 2009-2016): catch (kept and released) per angler-hour and
    each month's share of the catch, summed over the years and the sections
    in the rule's reaches, against the rule's season factor
-   (fdmr_runner.fishing.season_of). A month or section without effort is
+   (fdmr_plugins.biology.fishing.season_of). A month or section without effort is
    missing, not zero. Closed months (the rule's `closed_months`) are left out
    of the comparison: the survey's years had other seasons.
 3. The water where each species is caught, from each sample's own temperature
@@ -96,7 +96,7 @@ FACTORS = ("monthly_catch_percent", "monthly_season")  # a season given month by
 
 
 def season_of(w: dict, month: int) -> float:
-    """As fdmr_runner.fishing.season_of (tested equal): the month's share of
+    """As fdmr_plugins.biology.fishing.season_of (tested equal): the month's share of
     catch, or its factor, over the largest month's, or 1 in the species'
     months; 0 when closed."""
     if month in w.get("closed_months", []):
