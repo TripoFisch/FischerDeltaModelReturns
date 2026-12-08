@@ -4264,6 +4264,16 @@
      "text": "du/dt = tau/(rho H) - u/T (Csanady 1982, ref:csanady1982, ch. 7): the current"
     },
     {
+     "file": "python/fdmr_plugins/fvcom/extend.py",
+     "line": 49,
+     "text": "`exp(-hours_after / velocity_decay_h)` (Csanady 1982, ref:csanady1982, ch. 7)"
+    },
+    {
+     "file": "python/fdmr_plugins/fvcom/extend.py",
+     "line": 252,
+     "text": "when `velocity_decay_h` is set (Csanady 1982, ref:csanady1982, ch. 7).\"\"\""
+    },
+    {
      "file": "python/fdmr_plugins/registry.py",
      "line": 276,
      "text": "\"stress as W|W| (Large and Pond 1981, ref:large1981), the frictional slab's memory (Csanady 1982, ref:csanady1982); \""
@@ -5752,12 +5762,12 @@
     },
     {
      "file": "docs/format.md",
-     "line": 173,
+     "line": 175,
      "text": "`sediment_checks` (a network reach with a sediment run): for each station, the model's SSC at the station's channel against the station's turbidity turned into SSC through its part of the region's rel"
     },
     {
      "file": "docs/format.md",
-     "line": 236,
+     "line": 238,
      "text": "The cycle's `shadow.json` (beside index.json, published with a network reach whose region's `dsm2.toml` has `[shadow] days`; `fdmr_runner.shadow`, issue #120) is our own solver run beside DSM2's HYDRO"
     },
     {
@@ -5767,7 +5777,7 @@
     },
     {
      "file": "python/fdmr_plugins/fvcom/extend.py",
-     "line": 78,
+     "line": 83,
      "text": "ref:godin1972), so of two closer than that the smaller (later in `names`)"
     },
     {
@@ -6658,7 +6668,7 @@
    "used": [
     {
      "file": "docs/format.md",
-     "line": 157,
+     "line": 159,
      "text": "`bounds` are the layers' interfaces as fractions of the local water depth, the surface 0 to the bed 1, so each layer's place at a node is its fraction of `depth_m` plus that hour's `level`. `names` na"
     },
     {
@@ -7166,7 +7176,7 @@
     },
     {
      "file": "python/fdmr_runner/coast.py",
-     "line": 843,
+     "line": 844,
      "text": "vector difference, complex correlation, ref:kundu1976); each one's mean"
     }
    ]
@@ -7190,7 +7200,7 @@
     },
     {
      "file": "python/fdmr_runner/coast.py",
-     "line": 803,
+     "line": 804,
      "text": "(ref:kurapov2022), so this is a check of how closely it holds to it, not"
     },
     {

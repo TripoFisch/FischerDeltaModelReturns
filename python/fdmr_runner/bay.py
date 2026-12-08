@@ -972,7 +972,8 @@ def extension_hours(cfg: dict, fit: extend.Fit, hours: dict[int, Path], latest: 
     tr = np.array(recent)
     days_q = on_hours(days, tr)
     off = extend.anomaly(fit, tr, days_q, rec, wl(tr))
-    pred = {k: v + off[k][None, :] for k, v in pred.items()}
+    decay_h = cfg.get("extension", {}).get("velocity_decay_h", fit.memory_h)
+    pred = extend.carry_anomaly(pred, off, (t_all - last) / HOUR, velocity_decay_h=decay_h)
     base = dict(np.load(hours[last]))
     joined = extend.join(base, {k: v[0] for k, v in pred.items()}, {k: v[1:] for k, v in pred.items()}, (t - last) / HOUR)
     print(f"extension: {len(t)} hours to {stamp(int(t[-1]))}; outflow {how}", flush=True)
@@ -1274,9 +1275,9 @@ def main(argv: list[str] | None = None) -> int:
             if fit is not None and fit.has_wind and (work / "extension_check.json").exists():
                 extras["extension_check"] = json.loads((work / "extension_check.json").read_text(encoding="utf-8"))
             if fit is not None:
-                from .delta import pst_midnight
+                from .forecast_coverage import pst_end_after
 
-                end = pst_midnight(now) + args.end * DAY + HOUR
+                end = pst_end_after(now // HOUR * HOUR + args.end * DAY)
                 hours = {**hours, **extension_hours(cfg, fit, hours, latest, end, args.store,
                                                     Path(args.delta).resolve() if args.delta else None, coarse, edges)}
         except Exception as e:  # without the extension the Bay still has NOAA's 48 hours
@@ -1285,7 +1286,7 @@ def main(argv: list[str] | None = None) -> int:
     assumed: list[dict] = [{"input": "NOAA's own forecast of the mesh", "how": "used as NOAA gives it, to its 48th hour"}]
     if any(isinstance(p, dict) for p in hours.values()):
         extras["extension_from"] = datetime.fromtimestamp(min(t for t, p in hours.items() if isinstance(p, dict)), timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
-        assumed.append({"input": "the Bay past NOAA's forecast", "how": f"from {extras['extension_from']}: tides plus outflow drift" + (" and wind drift" if "extension_check" in extras else "") + ", fitted to the archive and driven by the Delta's forecast outflow" + (" and the Weather Service's forecast wind, then the year's mean wind" if "extension_check" in extras else "") + "; temperature and salinity held at NOAA's last forecast hour"})
+        assumed.append({"input": "the Bay past NOAA's forecast", "how": f"from {extras['extension_from']}: tides plus outflow drift" + (" and wind drift" if "extension_check" in extras else "") + ", fitted to the archive and driven by the Delta's forecast outflow" + (" and the Weather Service's forecast wind, then the year's mean wind" if "extension_check" in extras else "") + "; steric sea-level offset kept, subtidal current offset spun down by slab friction; temperature and salinity held at NOAA's last forecast hour"})
     if args.delta and has_network(Path(args.delta)) and hours and network_id(Path(args.delta)) in edges:
         try:
             hours, extras["outflow_correction"] = correct_outflow(coarse, edges, hours, Path(args.delta).resolve(), cfg["reach"])
@@ -1358,6 +1359,15 @@ def main(argv: list[str] | None = None) -> int:
         restored = len(extras["coast_cut"]["ownership_repair"]["restored_triangles"])
         assumed.append({"input": "the Bay mesh's ocean edge", "how": f"initial cut {extras['coast_cut']['inside_m'] / 1000:g} km inside NOAA's open "
                         f"boundary; retained {restored} source Bay triangles so every shared edge has connected coastal water"})
+    if hours and args.end > 0:
+        from .forecast_coverage import Window, assess_forcing
+
+        origin_h = now // HOUR * HOUR
+        win = Window(origin_h, args.end * DAY, HOUR)
+        native_end = int(datetime.strptime(extras["source_native_through"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc).timestamp()) if "source_native_through" in extras else max(hours)
+        hyd = {tt: ("supplied_forecast" if tt <= native_end else "extended") for tt in hours if tt > origin_h}
+        baro = {tt: ("supplied_forecast" if tt <= native_end else "held_tail") for tt in hours if tt > origin_h}
+        extras["forcing_coverage"] = assess_forcing(win, {"hydrodynamics": hyd, "baroclinic_scalars": baro})
     extras["assumptions"] = assumed
     if problems:
         extras["problems"] = problems
