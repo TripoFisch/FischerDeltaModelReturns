@@ -134,6 +134,8 @@ assessor's explicit strict mode refuses missing record extents only. It is
 not a complete prospective-issuance gate. Longer carriers and per-source
 validity remain open work in [issue 267](https://github.com/TripoFisch/FischerDeltaModelReturns/issues/267).
 
+A reach may also carry schema-1 `forcing_coverage` (`scope: "per-source-forcing-policy"`, #267). Over the same origin-relative UTC `Window`, each named stream (`hydrodynamics`, `baroclinic_scalars`, or pre-fill gauge/weather inputs) records contiguous target segments and counts across `supplied*`, `interpolated`, `extended`, `held_gap`, `held_tail`, `repeated`, `climatology`, and `missing`, together with `continuous_supplied_horizon_s` and `last_supplied_target_utc_s`. Top-level `forcing_status` is `fully_supplied` only when every target has genuine supplied forcing; horizons carried by harmonic extension, terminal holds, or diurnal weather repeats report `extended_or_held`.
+
 `data_age_s`: for each source of measurements (keyed by the gauges' own
 sources: `usgs`, `rws`, ...), seconds from the newest reading the cycle used
 to when the index was written. `forecast_fetch_age_s`: for each source of

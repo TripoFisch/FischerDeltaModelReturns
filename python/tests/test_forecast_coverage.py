@@ -103,3 +103,54 @@ def test_header_extent_does_not_read_or_claim_finite_values(tmp_path):
     path.write_bytes(raw[:-1])
     with pytest.raises(ValueError, match="payload size"):
         field_header(path, "network")
+
+
+def test_pst_end_after_eliminates_19_hour_carrier_shortfall_and_right_open_miss():
+    from fdmr_runner.forecast_coverage import pst_end_after
+
+    # 2026-12-06T00:22Z cycle (Dec 5 16:22 PST) and 2026-12-06T03:00Z research origin (#267)
+    for origin in (1796516100, ORIGIN, ORIGIN + 5 * 3600, 1772928000, 1793491200):
+        w = Window(origin, 14 * DAY, 900)
+        end_pst = pst_end_after(origin + 14 * DAY)
+        # Must land on an exact fixed-PST midnight (08:00 UTC) and include the final closed target in right-open [start, end)
+        assert (end_pst + 28_800) % DAY == 0
+        assert end_pst >= w.metadata()["last_target_utc_s"] + 900
+        published = [Axis(origin, 900, (end_pst - origin) // 900)]
+        native = Axis(origin, 300, (end_pst - origin) // 300 + 1)
+        got = result(w, native, published, strict=True)
+        assert got["native_and_published"]["status"] == "complete"
+        assert got["native_and_published"]["missing_tail_s"] == 0
+
+
+def test_per_source_forcing_provenance_distinguishes_supplied_from_held_repeated_and_extended():
+    from fdmr_runner.forecast import extend, extend_provenance, repeat_last_day, repeat_last_day_provenance
+    from fdmr_runner.forecast_coverage import assess_forcing
+
+    # 6 future 15-min targets after i_now=1: forecast supplies step 2, misses step 3 (gap), supplies step 4, then ends
+    measured = [10.0, 12.0]
+    fc = [None, 11.0, 14.0, None, 18.0, None, None, None]
+    vals, last = extend(measured, fc, i_now=1, n=8, blend_steps=2)
+    assert last == 4 and all(v is not None for v in vals)
+    labels = extend_provenance(measured, fc, i_now=1, n=8)
+    assert labels == [
+        "supplied_measured", "supplied_measured",
+        "supplied_forecast", "held_gap", "supplied_forecast",
+        "held_tail", "held_tail", "held_tail",
+    ]
+    wx_labels = repeat_last_day_provenance(labels, last=4, per_day=2)
+    assert len(repeat_last_day(vals, 4, 2)) == 8
+    assert wx_labels[5:] == ["repeated", "repeated", "repeated"]
+
+    w = Window(ORIGIN, 6 * 900, 900)
+    targets = list(w.targets())
+    rep = assess_forcing(w, {
+        "river": dict(zip(targets, labels[2:], strict=True)),
+        "weather": dict(zip(targets, wx_labels[2:], strict=True)),
+        "bay_mesh": {t: ("supplied_forecast" if i < 2 else "extended") for i, t in enumerate(targets)},
+    })
+    assert rep["forcing_status"] == "extended_or_held"
+    assert rep["sources"]["river"]["continuous_supplied_horizon_s"] == 900
+    assert rep["sources"]["river"]["counts_by_policy"] == {"supplied_forecast": 2, "held_gap": 1, "held_tail": 3}
+    assert rep["sources"]["weather"]["counts_by_policy"]["repeated"] == 3
+    assert rep["sources"]["bay_mesh"]["continuous_supplied_horizon_s"] == 1800
+    assert rep["sources"]["bay_mesh"]["segments"][-1]["policy"] == "extended"

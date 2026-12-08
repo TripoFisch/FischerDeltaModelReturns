@@ -1825,6 +1825,8 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/flood_build.py:49](../python/fdmr_runner/flood_build.py#L49) | `BAND_M` | `0.5` | m: each cell's ground is rounded up to this, so a cell is drawn only when its whole band is below the water (FDMR's choice) |
 | [python/fdmr_runner/flood_build.py:50](../python/fdmr_runner/flood_build.py#L50) | `CELL_DEG` | `1 / 3600` | degrees of latitude per 3DEP cell fetched, one arc-second (about 31 m), the 3DEP layer nationally seamless at that size |
 | [python/fdmr_runner/flood_build.py:51](../python/fdmr_runner/flood_build.py#L51) | `COARSEN` | `6` | fetched cells per side of a cell drawn (about 185 m), its ground their mean: small enough to keep in the repository (FDMR's choice) |
+| [python/fdmr_runner/forecast_coverage.py:108](../python/fdmr_runner/forecast_coverage.py#L108) | `PST_OFFSET_S` | `-28_800` |  |
+| [python/fdmr_runner/forecast_coverage.py:109](../python/fdmr_runner/forecast_coverage.py#L109) | `DAY_S` | `86_400` |  |
 | [python/fdmr_runner/gefs_weather.py:23](../python/fdmr_runner/gefs_weather.py#L23) | `MAX_TRANSFER_BYTES` | `16 * 1024 * 1024` |  |
 | [python/fdmr_runner/geometry.py:37](../python/fdmr_runner/geometry.py#L37) | `MAX_SNAP_M` | `300` | a station placed by its coordinates must lie this close to the river |
 | [python/fdmr_runner/geometry.py:43](../python/fdmr_runner/geometry.py#L43) | `TRACE_KM` | `1500` | Building a reach's centreline from the national hydrography (NLDI), once, when a region is set up (FDMR's choices, generous: a trace past the river's end is cut where the reach ends). how far downstream a reach's line is traced, km |
@@ -1982,9 +1984,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/flooded/__init__.py:38](../python/fdmr_plugins/flooded/__init__.py#L38) | `NEAR_M` | `250.0` | m: water past a bank belongs to a channel whose mapped water is within this (FDMR's choice for #125's rule, which took DWR's lines as up to 150 m off their channels: that was 3DEP's stretched ground, #164) |
 | [python/fdmr_plugins/flooded/__init__.py:39](../python/fdmr_plugins/flooded/__init__.py#L39) | `ON_LINE_M` | `50.0` | m: mapped water is the network's where a piece of it lies this near a channel's line (FDMR's choice: on true ground DWR's lines lie on their water; a pond inside a levee 80 m from the line is not the network's) |
 | [python/fdmr_plugins/flooded/__init__.py:40](../python/fdmr_plugins/flooded/__init__.py#L40) | `INTO_WATER_M` | `30.0` | m: a bank's walk goes this far into the mapped water before its crest is taken (FDMR's choice: about three 11 m ground cells, as a mapped outline may cover a levee's water side or crest) |
-| [python/fdmr_plugins/fvcom/extend.py:68](../python/fdmr_plugins/fvcom/extend.py#L68) | `EPOCH` | `946_684_800` | 2000-01-01T00:00Z: phases are reckoned from here |
-| [python/fdmr_plugins/fvcom/extend.py:91](../python/fdmr_plugins/fvcom/extend.py#L91) | `Q_SCALE` | `1000.0` | outflow in thousands of m3/s, so the columns are of a size |
-| [python/fdmr_plugins/fvcom/extend.py:92](../python/fdmr_plugins/fvcom/extend.py#L92) | `S_SCALE` | `100.0` | pseudo-stress in hundreds of m2/s2 (a 10 m/s wind), likewise |
+| [python/fdmr_plugins/fvcom/extend.py:73](../python/fdmr_plugins/fvcom/extend.py#L73) | `EPOCH` | `946_684_800` | 2000-01-01T00:00Z: phases are reckoned from here |
+| [python/fdmr_plugins/fvcom/extend.py:96](../python/fdmr_plugins/fvcom/extend.py#L96) | `Q_SCALE` | `1000.0` | outflow in thousands of m3/s, so the columns are of a size |
+| [python/fdmr_plugins/fvcom/extend.py:97](../python/fdmr_plugins/fvcom/extend.py#L97) | `S_SCALE` | `100.0` | pseudo-stress in hundreds of m2/s2 (a 10 m/s wind), likewise |
 | [python/fdmr_plugins/fvcom/mesh.py:218](../python/fdmr_plugins/fvcom/mesh.py#L218) | `HOLE_NODES` | `5` | nodes kept round each island's shore (FDMR's choice: the fewest that close a ring of triangles round it) |
 | [python/fdmr_plugins/fvcom/mesh.py:219](../python/fdmr_plugins/fvcom/mesh.py#L219) | `REPAIR_ROUNDS` | `4` | times the mesh is made again with missed narrow water given NOAA's own nodes |
 | [python/fdmr_plugins/fvcom/mesh.py:461](../python/fdmr_plugins/fvcom/mesh.py#L461) | `OKUBO` | `0.0103` | Okubo's K = 0.0103 L^1.15, cm2/s with L in cm (Okubo 1971, [okubo1971](references.md#okubo1971)) |
@@ -2148,8 +2150,6 @@ Every number the model is set with: in each region's settings and among the mode
 | [crates/fdmr-math/src/visits.rs:27](../crates/fdmr-math/src/visits.rs#L27) | `AREAS` | `8` | How many areas a region can name. |
 | [crates/fdmr-math/src/visits.rs:139](../crates/fdmr-math/src/visits.rs#L139) | `PER_DECADE` | `24` | Log-spaced bins for the time scales' quantiles: `PER_DECADE` to a factor of ten from `BIN_FROM_S`, over six factors of ten (a minute to about two years), so each is placed to within about 10% (FDMR's). |
 | [crates/fdmr-math/src/visits.rs:141](../crates/fdmr-math/src/visits.rs#L141) | `BIN_FROM_S` | `60.0` |  |
-| [crates/fdmr-py/src/lib.rs:844](../crates/fdmr-py/src/lib.rs#L844) | `HALVINGS` | `4` | How many times a failing step is halved before the run gives up (#120): up to 16 parts. |
-| [crates/fdmr-py/src/lib.rs:844](../crates/fdmr-py/src/lib.rs#L844) | `HALVINGS` | `4` | How many times a failing step is halved before the run gives up (#120): up to 16 parts. |
 | [crates/fdmr-py/src/lib.rs:844](../crates/fdmr-py/src/lib.rs#L844) | `HALVINGS` | `4` | How many times a failing step is halved before the run gives up (#120): up to 16 parts. |
 | [ui/src/compute/days.ts:23](../ui/src/compute/days.ts#L23) | `DAY` | `86_400` |  |
 | [ui/src/compute/days.ts:24](../ui/src/compute/days.ts#L24) | `SHOWN_S` | `6 * 3600` | s: the days fetched before the time shown is drawn reach this far past it (FDMR's choice) |
