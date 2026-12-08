@@ -1,0 +1,410 @@
+{
+  "campaign": "C3_Columbia_BarWaves_and_PlumeReturn_20261208",
+  "elapsed_wall_s": 61.11,
+  "suite_c3a_clatsop_spit_bar_waves": {
+    "wall_s": 61.097,
+    "offshore_buoy_used": "46029",
+    "bar_buoy_used": "46243_Clatsop_Spit_CDIP162",
+    "buoy_readings_fetched": {
+      "46029": 47671,
+      "46243": 10512,
+      "46248": 8776
+    },
+    "eval_window_utc": [
+      "2026-11-08T20:00Z",
+      "2026-12-08T20:00Z"
+    ],
+    "n_paired_total": 1418,
+    "calibrated_on_cohort_A": {
+      "no_current_gamma_b": 0.55,
+      "coupled_alpha_jet": 0.4,
+      "coupled_gamma_b": 0.55,
+      "blocking_events": 0
+    },
+    "empirical_wave_current_signal_in_observations": {
+      "obs_amp_ratio_peak_ebb": 0.8969,
+      "obs_amp_ratio_slack": 0.8749,
+      "obs_amp_ratio_peak_flood": 0.8799,
+      "obs_corr_amp_with_sturgeon_u_ebb": 0.053,
+      "u_ebb_ms_range": [
+        -0.365,
+        0.554
+      ]
+    },
+    "models": {
+      "raw_offshore_buoy": {
+        "train_cohort_A": {
+          "n_pairs": 709,
+          "rmse_m": 0.6337,
+          "mae_m": 0.5561,
+          "bias_m": 0.531,
+          "willmott": 0.9485,
+          "amp_ratio_corr_r": 0.0,
+          "mean_obs_hs_m": 3.462,
+          "mean_mod_hs_m": 3.993
+        },
+        "held_out_cohort_B_all": {
+          "n_pairs": 709,
+          "rmse_m": 0.537,
+          "mae_m": 0.4474,
+          "bias_m": 0.3925,
+          "willmott": 0.9564,
+          "amp_ratio_corr_r": 0.0,
+          "mean_obs_hs_m": 3.212,
+          "mean_mod_hs_m": 3.604
+        },
+        "held_out_peak_ebb": {
+          "n_pairs": 213,
+          "rmse_m": 0.5117,
+          "mae_m": 0.4237,
+          "bias_m": 0.3415,
+          "willmott": 0.9637,
+          "amp_ratio_corr_r": 0.0,
+          "mean_obs_hs_m": 3.296,
+          "mean_mod_hs_m": 3.637
+        },
+        "held_out_slack": {
+          "n_pairs": 283,
+          "rmse_m": 0.5613,
+          "mae_m": 0.4692,
+          "bias_m": 0.4242,
+          "willmott": 0.948,
+          "amp_ratio_corr_r": 0.0,
+          "mean_obs_hs_m": 3.12,
+          "mean_mod_hs_m": 3.544
+        },
+        "held_out_peak_flood": {
+          "n_pairs": 213,
+          "rmse_m": 0.5287,
+          "mae_m": 0.4423,
+          "bias_m": 0.4013,
+          "willmott": 0.9581,
+          "amp_ratio_corr_r": 0.0,
+          "mean_obs_hs_m": 3.251,
+          "mean_mod_hs_m": 3.652
+        }
+      },
+      "shoaling_breaking_no_current": {
+        "train_cohort_A": {
+          "n_pairs": 709,
+          "rmse_m": 0.4061,
+          "mae_m": 0.3236,
+          "bias_m": 0.1739,
+          "willmott": 0.9749,
+          "amp_ratio_corr_r": -0.3813,
+          "mean_obs_hs_m": 3.462,
+          "mean_mod_hs_m": 3.636
+        },
+        "held_out_cohort_B_all": {
+          "n_pairs": 709,
+          "rmse_m": 0.3982,
+          "mae_m": 0.3188,
+          "bias_m": 0.0701,
+          "willmott": 0.9714,
+          "amp_ratio_corr_r": -0.2406,
+          "mean_obs_hs_m": 3.212,
+          "mean_mod_hs_m": 3.282
+        },
+        "held_out_peak_ebb": {
+          "n_pairs": 213,
+          "rmse_m": 0.4239,
+          "mae_m": 0.3345,
+          "bias_m": 0.0131,
+          "willmott": 0.9703,
+          "amp_ratio_corr_r": -0.2346,
+          "mean_obs_hs_m": 3.296,
+          "mean_mod_hs_m": 3.309
+        },
+        "held_out_slack": {
+          "n_pairs": 283,
+          "rmse_m": 0.3945,
+          "mae_m": 0.318,
+          "bias_m": 0.1109,
+          "willmott": 0.9693,
+          "amp_ratio_corr_r": -0.2018,
+          "mean_obs_hs_m": 3.12,
+          "mean_mod_hs_m": 3.231
+        },
+        "held_out_peak_flood": {
+          "n_pairs": 213,
+          "rmse_m": 0.376,
+          "mae_m": 0.3041,
+          "bias_m": 0.073,
+          "willmott": 0.9749,
+          "amp_ratio_corr_r": -0.2999,
+          "mean_obs_hs_m": 3.251,
+          "mean_mod_hs_m": 3.324
+        }
+      },
+      "coupled_wave_action_zerofit_alpha1": {
+        "train_cohort_A": {
+          "n_pairs": 709,
+          "rmse_m": 0.426,
+          "mae_m": 0.342,
+          "bias_m": 0.2051,
+          "willmott": 0.973,
+          "amp_ratio_corr_r": -0.1979,
+          "mean_obs_hs_m": 3.462,
+          "mean_mod_hs_m": 3.667
+        },
+        "held_out_cohort_B_all": {
+          "n_pairs": 709,
+          "rmse_m": 0.4075,
+          "mae_m": 0.3286,
+          "bias_m": 0.0987,
+          "willmott": 0.9705,
+          "amp_ratio_corr_r": -0.0898,
+          "mean_obs_hs_m": 3.212,
+          "mean_mod_hs_m": 3.311
+        },
+        "held_out_peak_ebb": {
+          "n_pairs": 213,
+          "rmse_m": 0.4471,
+          "mae_m": 0.3742,
+          "bias_m": 0.1716,
+          "willmott": 0.9681,
+          "amp_ratio_corr_r": -0.1744,
+          "mean_obs_hs_m": 3.296,
+          "mean_mod_hs_m": 3.467
+        },
+        "held_out_slack": {
+          "n_pairs": 283,
+          "rmse_m": 0.4013,
+          "mae_m": 0.3232,
+          "bias_m": 0.1243,
+          "willmott": 0.9685,
+          "amp_ratio_corr_r": -0.1705,
+          "mean_obs_hs_m": 3.12,
+          "mean_mod_hs_m": 3.244
+        },
+        "held_out_peak_flood": {
+          "n_pairs": 213,
+          "rmse_m": 0.3729,
+          "mae_m": 0.2904,
+          "bias_m": -0.0081,
+          "willmott": 0.9752,
+          "amp_ratio_corr_r": -0.2862,
+          "mean_obs_hs_m": 3.251,
+          "mean_mod_hs_m": 3.243
+        }
+      },
+      "coupled_wave_action_calibrated": {
+        "train_cohort_A": {
+          "n_pairs": 709,
+          "rmse_m": 0.4096,
+          "mae_m": 0.3268,
+          "bias_m": 0.18,
+          "willmott": 0.9746,
+          "amp_ratio_corr_r": -0.3404,
+          "mean_obs_hs_m": 3.462,
+          "mean_mod_hs_m": 3.642
+        },
+        "held_out_cohort_B_all": {
+          "n_pairs": 709,
+          "rmse_m": 0.3991,
+          "mae_m": 0.3196,
+          "bias_m": 0.0771,
+          "willmott": 0.9713,
+          "amp_ratio_corr_r": -0.1841,
+          "mean_obs_hs_m": 3.212,
+          "mean_mod_hs_m": 3.289
+        },
+        "held_out_peak_ebb": {
+          "n_pairs": 213,
+          "rmse_m": 0.4266,
+          "mae_m": 0.3422,
+          "bias_m": 0.0695,
+          "willmott": 0.9702,
+          "amp_ratio_corr_r": -0.2158,
+          "mean_obs_hs_m": 3.296,
+          "mean_mod_hs_m": 3.365
+        },
+        "held_out_slack": {
+          "n_pairs": 283,
+          "rmse_m": 0.3963,
+          "mae_m": 0.3197,
+          "bias_m": 0.113,
+          "willmott": 0.969,
+          "amp_ratio_corr_r": -0.1954,
+          "mean_obs_hs_m": 3.12,
+          "mean_mod_hs_m": 3.233
+        },
+        "held_out_peak_flood": {
+          "n_pairs": 213,
+          "rmse_m": 0.3733,
+          "mae_m": 0.2968,
+          "bias_m": 0.037,
+          "willmott": 0.9751,
+          "amp_ratio_corr_r": -0.3074,
+          "mean_obs_hs_m": 3.251,
+          "mean_mod_hs_m": 3.288
+        }
+      }
+    }
+  },
+  "suite_c3b_mouth_dipole_plume_return": {
+    "wall_s": 0.0002,
+    "regimes": [
+      {
+        "Q_river_m3s": 2500.0,
+        "V_shelf_alongshore_ms": -0.45,
+        "u_ebb_peak_ms": 1.497,
+        "u_flood_peak_ms": 1.403,
+        "u_dipole_self_prop_ms": 0.419,
+        "plume_deflection_deg": -9.39,
+        "flood_return_frac_1d_naive": 0.9368,
+        "flood_return_frac_v3_dipole": 0.4572
+      },
+      {
+        "Q_river_m3s": 2500.0,
+        "V_shelf_alongshore_ms": -0.15,
+        "u_ebb_peak_ms": 1.497,
+        "u_flood_peak_ms": 1.403,
+        "u_dipole_self_prop_ms": 0.419,
+        "plume_deflection_deg": -3.15,
+        "flood_return_frac_1d_naive": 0.9368,
+        "flood_return_frac_v3_dipole": 0.5946
+      },
+      {
+        "Q_river_m3s": 2500.0,
+        "V_shelf_alongshore_ms": 0.15,
+        "u_ebb_peak_ms": 1.497,
+        "u_flood_peak_ms": 1.403,
+        "u_dipole_self_prop_ms": 0.419,
+        "plume_deflection_deg": 3.15,
+        "flood_return_frac_1d_naive": 0.9368,
+        "flood_return_frac_v3_dipole": 0.5946
+      },
+      {
+        "Q_river_m3s": 2500.0,
+        "V_shelf_alongshore_ms": 0.45,
+        "u_ebb_peak_ms": 1.497,
+        "u_flood_peak_ms": 1.403,
+        "u_dipole_self_prop_ms": 0.419,
+        "plume_deflection_deg": 9.39,
+        "flood_return_frac_1d_naive": 0.9368,
+        "flood_return_frac_v3_dipole": 0.4572
+      },
+      {
+        "Q_river_m3s": 4500.0,
+        "V_shelf_alongshore_ms": -0.45,
+        "u_ebb_peak_ms": 1.535,
+        "u_flood_peak_ms": 1.365,
+        "u_dipole_self_prop_ms": 0.43,
+        "plume_deflection_deg": -9.16,
+        "flood_return_frac_1d_naive": 0.889,
+        "flood_return_frac_v3_dipole": 0.4342
+      },
+      {
+        "Q_river_m3s": 4500.0,
+        "V_shelf_alongshore_ms": -0.15,
+        "u_ebb_peak_ms": 1.535,
+        "u_flood_peak_ms": 1.365,
+        "u_dipole_self_prop_ms": 0.43,
+        "plume_deflection_deg": -3.08,
+        "flood_return_frac_1d_naive": 0.889,
+        "flood_return_frac_v3_dipole": 0.5579
+      },
+      {
+        "Q_river_m3s": 4500.0,
+        "V_shelf_alongshore_ms": 0.15,
+        "u_ebb_peak_ms": 1.535,
+        "u_flood_peak_ms": 1.365,
+        "u_dipole_self_prop_ms": 0.43,
+        "plume_deflection_deg": 3.08,
+        "flood_return_frac_1d_naive": 0.889,
+        "flood_return_frac_v3_dipole": 0.5579
+      },
+      {
+        "Q_river_m3s": 4500.0,
+        "V_shelf_alongshore_ms": 0.45,
+        "u_ebb_peak_ms": 1.535,
+        "u_flood_peak_ms": 1.365,
+        "u_dipole_self_prop_ms": 0.43,
+        "plume_deflection_deg": 9.16,
+        "flood_return_frac_1d_naive": 0.889,
+        "flood_return_frac_v3_dipole": 0.4342
+      },
+      {
+        "Q_river_m3s": 7500.0,
+        "V_shelf_alongshore_ms": -0.45,
+        "u_ebb_peak_ms": 1.592,
+        "u_flood_peak_ms": 1.308,
+        "u_dipole_self_prop_ms": 0.446,
+        "plume_deflection_deg": -8.84,
+        "flood_return_frac_1d_naive": 0.8216,
+        "flood_return_frac_v3_dipole": 0.4008
+      },
+      {
+        "Q_river_m3s": 7500.0,
+        "V_shelf_alongshore_ms": -0.15,
+        "u_ebb_peak_ms": 1.592,
+        "u_flood_peak_ms": 1.308,
+        "u_dipole_self_prop_ms": 0.446,
+        "plume_deflection_deg": -2.97,
+        "flood_return_frac_1d_naive": 0.8216,
+        "flood_return_frac_v3_dipole": 0.5068
+      },
+      {
+        "Q_river_m3s": 7500.0,
+        "V_shelf_alongshore_ms": 0.15,
+        "u_ebb_peak_ms": 1.592,
+        "u_flood_peak_ms": 1.308,
+        "u_dipole_self_prop_ms": 0.446,
+        "plume_deflection_deg": 2.97,
+        "flood_return_frac_1d_naive": 0.8216,
+        "flood_return_frac_v3_dipole": 0.5068
+      },
+      {
+        "Q_river_m3s": 7500.0,
+        "V_shelf_alongshore_ms": 0.45,
+        "u_ebb_peak_ms": 1.592,
+        "u_flood_peak_ms": 1.308,
+        "u_dipole_self_prop_ms": 0.446,
+        "plume_deflection_deg": 8.84,
+        "flood_return_frac_1d_naive": 0.8216,
+        "flood_return_frac_v3_dipole": 0.4008
+      },
+      {
+        "Q_river_m3s": 12000.0,
+        "V_shelf_alongshore_ms": -0.45,
+        "u_ebb_peak_ms": 1.677,
+        "u_flood_peak_ms": 1.223,
+        "u_dipole_self_prop_ms": 0.47,
+        "plume_deflection_deg": -8.39,
+        "flood_return_frac_1d_naive": 0.729,
+        "flood_return_frac_v3_dipole": 0.3539
+      },
+      {
+        "Q_river_m3s": 12000.0,
+        "V_shelf_alongshore_ms": -0.15,
+        "u_ebb_peak_ms": 1.677,
+        "u_flood_peak_ms": 1.223,
+        "u_dipole_self_prop_ms": 0.47,
+        "plume_deflection_deg": -2.82,
+        "flood_return_frac_1d_naive": 0.729,
+        "flood_return_frac_v3_dipole": 0.438
+      },
+      {
+        "Q_river_m3s": 12000.0,
+        "V_shelf_alongshore_ms": 0.15,
+        "u_ebb_peak_ms": 1.677,
+        "u_flood_peak_ms": 1.223,
+        "u_dipole_self_prop_ms": 0.47,
+        "plume_deflection_deg": 2.82,
+        "flood_return_frac_1d_naive": 0.729,
+        "flood_return_frac_v3_dipole": 0.438
+      },
+      {
+        "Q_river_m3s": 12000.0,
+        "V_shelf_alongshore_ms": 0.45,
+        "u_ebb_peak_ms": 1.677,
+        "u_flood_peak_ms": 1.223,
+        "u_dipole_self_prop_ms": 0.47,
+        "plume_deflection_deg": 8.39,
+        "flood_return_frac_1d_naive": 0.729,
+        "flood_return_frac_v3_dipole": 0.3539
+      }
+    ]
+  }
+}

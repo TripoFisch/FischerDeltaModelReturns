@@ -220,7 +220,7 @@ The paper is Kärnä et al. 2015, Ocean Modelling 88, 54-71 (ref:karna2015).
 
 ### Manning's n: a held-out value
 
-The network uses one Manning's n everywhere: 0.038, the Rhine-Meuse's, carried over unchanged. It was fitted to the Rhine-Meuse's tide, so here it is a held-out test of a value fitted elsewhere, not a fit to this region. Kärnä et al. 2015's best roughness for this estuary (z0 = 1e-4 m) gives about 0.018 by the log law over 10 m of water. The difference is large; which value to test here is #201. The owner's aim is a closure tied to the bed (sand here, the Rhine's groyned sand and gravel there), not a constant per region (section 4).
+The network uses one Manning's n everywhere: 0.026, the Rhine-Meuse's current three-fortnight fitted value (`regions/rhine-meuse/tidal.toml`, #153; replacing the pre-rebuild 0.038 carried at initial launch, #201), carried over unchanged. Because 0.026 was fitted solely to the Rhine-Meuse's tide, here it remains a zero-degree-of-freedom cross-region held-out test rather than a fit to Columbia gauges. Kärnä et al. 2015's best roughness for this estuary (z0 = 1e-4 m) gives about 0.018 by the log law over 10 m of water, and the December 2026 four-station evaluation (`tools/validation/multiregion_mixing_speed_c1/RESULTS.md`) compares 0.018–0.038 directly against 6-minute NOAA CO-OPS levels and NOAA's 3D operational SSCOFS. The longer-term aim remains a closure tied to bed grain/form roughness rather than a regional constant (section 4).
 
 ### Flood stages
 

@@ -123,18 +123,18 @@ Every number the model is set with: in each region's settings and among the mode
 | [39](../regions/columbia/tidal.toml#L39) | `network`<br>`top` | `6.0` | sections' tables run to NAVD88 +6 m (FDMR's choice: above the tide's highest at St Helens in a freshet; each channel may set its own, below) |
 | [40](../regions/columbia/tidal.toml#L40) | `network`<br>`dt_s` | `300` | the solver's time step, s (FDMR's choice, as the Rhine-Meuse's) |
 | [41](../regions/columbia/tidal.toml#L41) | `network`<br>`theta` | `0.6` | the scheme's time weighting, as DWR's HYDRO runs ([dsm2](references.md#dsm2)) |
-| [47](../regions/columbia/tidal.toml#L47) | `network`<br>`manning` | `0.038` | Manning's n, one for every channel: the Rhine-Meuse's (its tidal.toml), carried over unchanged as the held-out test of a value fitted elsewhere (#194: each region the others' test). Kärnä et al. 2015's best bed roughness for this estuary, z0 = 1e-4 m ([karna2015](references.md#karna2015), Table 2), gives about 0.018 by the log law over 10 m of water. Which value to test here is #201. |
+| [50](../regions/columbia/tidal.toml#L50) | `network`<br>`manning` | `0.026` | Manning's n, one for every channel: the Rhine-Meuse's current three-fortnight fitted value (regions/rhine-meuse/tidal.toml, 0.026 since #153; was 0.038 from its earlier one-fortnight fit without storage or the Hartelkanaal), carried over unchanged as the zero-degree-of-freedom cross-region held-out test (#194, #201). Kärnä et al. 2015's best bed roughness for this estuary, z0 = 1e-4 m ([karna2015](references.md#karna2015), Table 2), gives about 0.018 by the log law over 10 m of water; sensitivity across 0.018-0.038 against NOAA CO-OPS and 3D SSCOFS is recorded in tools/validation/multiregion_mixing_speed_c1/RESULTS.md. |
 | | **`channels[1]`** | | Channels: NHD's GNIS names; from the sea up. The estuary's transects reach farther (`half_m`), and the river's water stands higher upstream (`top`). |
-| [122](../regions/columbia/tidal.toml#L122) | `channels[1]`<br>`half_m` | `7000` | Astoria to the Washington shore is about 6.5 km, Grays and Cathlamet Bays wider |
-| [123](../regions/columbia/tidal.toml#L123) | `channels[1]`<br>`top` | `4.0` | above the highest tides at Astoria (MHHW about 2.7 m NAVD88: CO-OPS datums, [noaa_coops_mdapi](references.md#noaa_coops_mdapi)) |
+| [125](../regions/columbia/tidal.toml#L125) | `channels[1]`<br>`half_m` | `7000` | Astoria to the Washington shore is about 6.5 km, Grays and Cathlamet Bays wider |
+| [126](../regions/columbia/tidal.toml#L126) | `channels[1]`<br>`top` | `4.0` | above the highest tides at Astoria (MHHW about 2.7 m NAVD88: CO-OPS datums, [noaa_coops_mdapi](references.md#noaa_coops_mdapi)) |
 | | **`channels[5]`** | | See the note on `channels[1]`. |
-| [148](../regions/columbia/tidal.toml#L148) | `channels[5]`<br>`top` | `8.0` |  |
+| [151](../regions/columbia/tidal.toml#L151) | `channels[5]`<br>`top` | `8.0` |  |
 | | **`channels[6]`** | | See the note on `channels[1]`. |
-| [155](../regions/columbia/tidal.toml#L155) | `channels[6]`<br>`top` | `10.0` | Bonneville's tailwater stood at 4.6 m NAVD88 at 117,000 cfs (the Corps' 11.7 ft NGVD29, 1 Dec 2026, plus NCAT's 1.017 m) |
+| [158](../regions/columbia/tidal.toml#L158) | `channels[6]`<br>`top` | `10.0` | Bonneville's tailwater stood at 4.6 m NAVD88 at 117,000 cfs (the Corps' 11.7 ft NGVD29, 1 Dec 2026, plus NCAT's 1.017 m) |
 | | **`channels[9]`** | | See the note on `channels[1]`. |
-| [174](../regions/columbia/tidal.toml#L174) | `channels[9]`<br>`top` | `8.0` |  |
+| [177](../regions/columbia/tidal.toml#L177) | `channels[9]`<br>`top` | `8.0` |  |
 | | **`channels[10]`** | | See the note on `channels[1]`. |
-| [184](../regions/columbia/tidal.toml#L184) | `channels[10]`<br>`half_m` | `1000` |  |
+| [187](../regions/columbia/tidal.toml#L187) | `channels[10]`<br>`half_m` | `1000` |  |
 
 ## Region rhine-meuse
 
@@ -2154,7 +2154,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [crates/fdmr-math/src/visits.rs:27](../crates/fdmr-math/src/visits.rs#L27) | `AREAS` | `8` | How many areas a region can name. |
 | [crates/fdmr-math/src/visits.rs:139](../crates/fdmr-math/src/visits.rs#L139) | `PER_DECADE` | `24` | Log-spaced bins for the time scales' quantiles: `PER_DECADE` to a factor of ten from `BIN_FROM_S`, over six factors of ten (a minute to about two years), so each is placed to within about 10% (FDMR's). |
 | [crates/fdmr-math/src/visits.rs:141](../crates/fdmr-math/src/visits.rs#L141) | `BIN_FROM_S` | `60.0` |  |
-| [crates/fdmr-py/src/lib.rs:845](../crates/fdmr-py/src/lib.rs#L845) | `HALVINGS` | `4` | How many times a failing step is halved before the run gives up (#120): up to 16 parts. |
+| [crates/fdmr-py/src/lib.rs:889](../crates/fdmr-py/src/lib.rs#L889) | `HALVINGS` | `4` | How many times a failing step is halved before the run gives up (#120): up to 16 parts. |
 | [ui/src/compute/days.ts:23](../ui/src/compute/days.ts#L23) | `DAY` | `86_400` |  |
 | [ui/src/compute/days.ts:24](../ui/src/compute/days.ts#L24) | `SHOWN_S` | `6 * 3600` | s: the days fetched before the time shown is drawn reach this far past it (FDMR's choice) |
 | [ui/src/compute/days.ts:25](../ui/src/compute/days.ts#L25) | `BEHIND_S` | `3 * 3600` | s: days fetched ahead of need from this far before the time shown (FDMR's choice) |

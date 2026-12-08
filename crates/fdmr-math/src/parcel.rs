@@ -217,6 +217,92 @@ pub fn reach_arrivals(
         .collect()
 }
 
+/// Bank-gated two-zone dead-zone storage and lateral shear transport
+/// (van Mazijk 1996, ref:vanmazijk1996): groyne or bankside pockets occupy the
+/// near-bank strips `|lat| >= 1.0 - bank_frac` (`bank_frac` in `(0, 1]`).
+/// Inside a bank strip, parcels enter dead-zone storage at local rate
+/// `exchange / bank_frac` and return into the same bank's strip at rate
+/// `exchange / beta`. By detailed balance under reflective uniform lateral
+/// diffusion, the cross-section stationary stored-to-flowing ratio equals
+/// `beta` identically (preserving the `(1 + beta) L / U` centroid lag), while
+/// mid-channel core parcels (`|lat| < 1.0 - bank_frac`) carry the leading peak
+/// without artificial centerline capture. When `init_bank` is true, parcels
+/// start inside the positive-side near-bank strip `[1.0 - bank_frac, 1.0]`.
+#[must_use]
+#[allow(clippy::too_many_arguments)]
+pub fn reach_arrivals_bank_storage(
+    release: &[f64],
+    length: f64,
+    u: f64,
+    width: f64,
+    eps: f64,
+    beta: f64,
+    exchange: f64,
+    bank_frac: f64,
+    init_bank: bool,
+    dt: f64,
+    t_end: f64,
+    seed: u64,
+) -> Vec<f64> {
+    let c = crate::dispersion::shear_profile_c();
+    let fb = bank_frac.clamp(1e-3, 1.0);
+    let mut rng = Rng::new(seed);
+    release
+        .iter()
+        .map(|&t0| {
+            let mut x = 0.0;
+            let mut lat = if init_bank {
+                1.0 - fb * rng.uniform()
+            } else {
+                rng.uniform() * 2.0 - 1.0
+            };
+            let mut stored = false;
+            let mut t = t0;
+            while t < t_end {
+                if beta > 0.0 && exchange > 0.0 {
+                    let in_bank = lat.abs() >= 1.0 - fb;
+                    if stored || in_bank {
+                        let k_in = exchange / fb;
+                        let k_out = exchange / beta;
+                        let sum_k = k_in + k_out;
+                        let eq_stored = k_in / sum_k;
+                        let relaxed = -(-sum_k * dt).exp_m1();
+                        let p_switch = if stored {
+                            (1.0 - eq_stored) * relaxed
+                        } else {
+                            eq_stored * relaxed
+                        };
+                        if rng.uniform() < p_switch {
+                            let was_stored = stored;
+                            stored = !stored;
+                            if was_stored && !stored {
+                                let side = if lat >= 0.0 { 1.0 } else { -1.0 };
+                                lat = side * (1.0 - fb * rng.uniform());
+                            }
+                        }
+                    }
+                }
+                if !stored {
+                    let (nx, nl) = step_shear(x, lat, u, c, eps, width, dt, &mut rng);
+                    let nx = nx.abs();
+                    if nx >= length {
+                        let frac = if nx > x {
+                            ((length - x) / (nx - x)).clamp(0.0, 1.0)
+                        } else {
+                            1.0
+                        };
+                        return t + dt * frac;
+                    }
+                    x = nx;
+                    lat = nl;
+                }
+                t += dt;
+            }
+            f64::NAN
+        })
+        .collect()
+}
+
 /// The random part of a step on a mesh, m in x and in y: √(2 K dt) N(0,1) in
 /// each, with the drift that keeps a well-mixed tracer mixed where K or the
 /// depth H changes, ∇K + K ∇H / H (Dimou and Adams 1993, ref:dimou1993;

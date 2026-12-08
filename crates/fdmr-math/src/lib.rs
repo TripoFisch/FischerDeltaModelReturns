@@ -4,6 +4,7 @@
 //! channel numbers, names or coordinates. SI units throughout. Each component
 //! is tested against textbook cases.
 
+pub mod anderson;
 pub mod biology;
 pub mod certainty;
 pub mod confluence;
