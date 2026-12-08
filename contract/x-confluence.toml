@@ -1,0 +1,36 @@
+# Parallel-lane density-braked transverse mixing extension to the block contract
+# (docs/contract.md, section 7; issue #279).
+#
+# Replaces instantaneous 1D junction blending with side-by-side parallel lane
+# blocks coupled across a shared lateral side-port: Fischer transverse mixing
+# throttled by Munk-Anderson bulk Richardson damping (ref:fischer1979,
+# ref:munk1948) and water-neutral lock-exchange underflow slumping. Units are SI.
+
+[quantity.bulk_richardson]
+unit = "1"
+kind = "state"
+per_layer = true
+meaning = "Lateral bulk Richardson number Ri = g' h / u_*^2 across adjacent parallel lanes."
+since = "0.1"
+
+[quantity.effective_transverse_diffusivity]
+unit = "m2/s"
+kind = "state"
+per_layer = true
+meaning = "Munk-Anderson density-braked transverse turbulent diffusivity E_eff = E_t (1 + beta Ri)^(-n)."
+since = "0.1"
+
+[quantity.transverse_exchange_flow]
+unit = "m3/s"
+kind = "flux"
+per_layer = true
+sign = "symmetric lateral exchange rate between adjacent parallel lane cells"
+meaning = "Volumetric lateral mixing discharge Q_mix = E_eff (h dx) / (W / 2) across a shared parallel-lane boundary."
+since = "0.1"
+
+[quantity.confluence_mixing_length]
+unit = "m"
+kind = "state"
+per_layer = false
+meaning = "Characteristic downstream distance L_m = 0.1 U W^2 / E_eff required for parallel lanes to blend."
+since = "0.1"

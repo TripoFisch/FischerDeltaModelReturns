@@ -1313,10 +1313,10 @@ impl Block {
         // Form whole-donor partitions before any face is booked. Salt and dye
         // share the routine and accepted water, but never choose each other's
         // nonlinear slopes or fallback. None takes the original arithmetic.
-        let reconstruction = if self.transport_scheme == TransportScheme::LimitedLinearMinmod {
-            Some(self.scalar_reconstruction(h, &q, cols, &mut rep.transport))
-        } else {
+        let reconstruction = if self.transport_scheme == TransportScheme::DonorCell {
             None
+        } else {
+            Some(self.scalar_reconstruction(h, &q, &exchange, cols, &mut rep.transport))
         };
         // Both scalars use the exact same pre-step concentrations, accepted
         // q and exchange volumes. Store retained inventory plus nonnegative
@@ -1363,23 +1363,27 @@ impl Block {
                     End::Cell(c) => r.tracer[c][k],
                     End::Port(_) => None,
                 });
+                let diff_salt = e * (sal_of(face.from, k) - sal_of(face.to, k));
+                let diff_dye = e * (dye_of(face.from, k) - dye_of(face.to, k));
                 let mass = if let Some(partition) = salt_partition {
-                    if qq >= 0.0 {
+                    let adv = if qq >= 0.0 {
                         partition.outgoing(fi)
                     } else {
                         -partition.outgoing(fi)
-                    }
+                    };
+                    adv + diff_salt
                 } else {
-                    vol * sal_of(src, k) + e * (sal_of(face.from, k) - sal_of(face.to, k))
+                    vol * sal_of(src, k) + diff_salt
                 };
                 let dye = if let Some(partition) = dye_partition {
-                    if qq >= 0.0 {
+                    let adv = if qq >= 0.0 {
                         partition.outgoing(fi)
                     } else {
                         -partition.outgoing(fi)
-                    }
+                    };
+                    adv + diff_dye
                 } else {
-                    vol * dye_of(src, k) + e * (dye_of(face.from, k) - dye_of(face.to, k))
+                    vol * dye_of(src, k) + diff_dye
                 };
                 #[cfg(test)]
                 if let Some(trace) = &mut trace {
@@ -1397,20 +1401,22 @@ impl Block {
                         End::Cell(c) => {
                             dvol[c][k] += sign * vol;
                             salt_in[c][k] += if let Some(partition) = salt_partition {
-                                if sign * vol > 0.0 {
+                                let adv = if sign * vol > 0.0 {
                                     partition.outgoing(fi)
                                 } else {
                                     0.0
-                                }
+                                };
+                                adv + e * sal_of(other, k)
                             } else {
                                 (sign * vol).max(0.0) * sal_of(src, k) + e * sal_of(other, k)
                             };
                             tracer_in[c][k] += if let Some(partition) = dye_partition {
-                                if sign * vol > 0.0 {
+                                let adv = if sign * vol > 0.0 {
                                     partition.outgoing(fi)
                                 } else {
                                     0.0
-                                }
+                                };
+                                adv + e * dye_of(other, k)
                             } else {
                                 (sign * vol).max(0.0) * dye_of(src, k) + e * dye_of(other, k)
                             };
@@ -1616,6 +1622,301 @@ impl Block {
     #[must_use]
     pub fn salt(&self) -> f64 {
         self.salt.iter().flatten().sum()
+    }
+}
+
+/// Diagnostics returned by parallel-lane Richardson-damped transverse exchange.
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct TransverseReport {
+    pub water_exchanged_m3: f64,
+    pub salt_transferred_a_to_b: f64,
+    pub dye_transferred_a_to_b: f64,
+    pub mean_ri: f64,
+    pub max_ri: f64,
+    pub mean_et_m2s: f64,
+    pub mean_e_eff_m2s: f64,
+    pub total_q_mix_m3s: f64,
+}
+
+impl Block {
+    /// Research prescribed-carrier transport step bypassing momentum, using
+    /// the exact shared production kernel (`Block::transport`).
+    ///
+    /// # Errors
+    /// Returns [`BlockError`] if `h` is non-positive or non-finite, or if face/port
+    /// array lengths do not match the block topology.
+    pub fn step_prescribed_carrier(
+        &mut self,
+        h: f64,
+        q: Vec<Vec<f64>>,
+        bounds: &[Boundary],
+        boundary_tracer: &[Vec<f64>],
+    ) -> Result<Report, BlockError> {
+        let n = self.params.layers;
+        if !h.is_finite()
+            || h <= 0.0
+            || q.len() != self.faces.len()
+            || bounds.len() != self.ports
+            || boundary_tracer.len() != self.ports
+        {
+            return Err(BlockError("invalid prescribed carrier arguments".into()));
+        }
+        let cols: Vec<Column> = (0..self.cells.len()).map(|c| self.cell_column(c)).collect();
+        let mut pcols: Vec<Option<Column>> = Vec::with_capacity(self.ports);
+        for (pi, b) in bounds.iter().enumerate() {
+            let fi = self.port_face[pi];
+            let face = &self.faces[fi];
+            let ((End::Cell(cell), End::Port(_)) | (End::Port(_), End::Cell(cell))) =
+                (face.from, face.to)
+            else {
+                unreachable!()
+            };
+            let sec = self.cells[cell].section.clone();
+            pcols.push(self.port_column(b, &sec));
+        }
+        let mut rep = Report {
+            ports: vec![Totals::default(); self.ports],
+            port_layers: vec![vec![Totals::default(); n]; self.ports],
+            ..Report::default()
+        };
+        self.transport(h, bounds, boundary_tracer, &cols, &pcols, q, &mut rep);
+        Ok(rep)
+    }
+
+    /// Coupled parallel-lane transverse mixing (`#279`):
+    /// Fischer `E_t = alpha * h * u_*` (`ref:fischer1979`), Munk-Anderson Richardson damping
+    /// `E_eff = E_t * (1 + beta * Ri)^(-n_exp)` (`ref:munk1948`) with `Ri = g' * h / u_*^2`
+    /// from EOS-80 (`ref:unesco1981`) plus suspended sediment, lateral exchange flow
+    /// `Q_mix = E_eff * h_layer * dx / (W_total / 2)`, and optional water-neutral
+    /// gravitational lateral lock-exchange slumping (`lock_exchange_c > 0`).
+    ///
+    /// # Errors
+    /// Returns [`BlockError`] if the two parallel blocks differ in cell or layer count,
+    /// or if `dt` or `width_total` is non-positive or non-finite.
+    #[allow(
+        clippy::too_many_arguments,
+        clippy::too_many_lines,
+        clippy::cast_precision_loss
+    )]
+    pub fn transverse_exchange(
+        &mut self,
+        other: &mut Self,
+        dt: f64,
+        width_total: f64,
+        alpha: f64,
+        beta: f64,
+        n_exp: f64,
+        ssc_self: f64,
+        ssc_other: f64,
+        lock_exchange_c: f64,
+    ) -> Result<TransverseReport, BlockError> {
+        let nc = self.cells.len();
+        let n = self.params.layers;
+        if nc != other.cells.len()
+            || n != other.params.layers
+            || !dt.is_finite()
+            || dt <= 0.0
+            || width_total <= 0.0
+        {
+            return Err(BlockError(
+                "mismatched parallel lanes or invalid exchange parameters".into(),
+            ));
+        }
+        let cols_a: Vec<Column> = (0..nc).map(|c| self.cell_column(c)).collect();
+        let cols_b: Vec<Column> = (0..nc).map(|c| other.cell_column(c)).collect();
+        let mut rep = TransverseReport::default();
+        let mut ri_sum = 0.0;
+        let mut et_sum = 0.0;
+        let mut ee_sum = 0.0;
+        let mut samples = 0usize;
+        let w_half = 0.5 * width_total;
+        let rho_sed = 2650.0;
+
+        for c in 0..nc {
+            let dx = self.cells[c].length;
+            let ha_tot = (cols_a[c].levels[0] - cols_a[c].levels[n]).max(0.0);
+            let hb_tot = (cols_b[c].levels[0] - cols_b[c].levels[n]).max(0.0);
+            let h_mean = f64::midpoint(ha_tot, hb_tot);
+            if h_mean <= H_MIN {
+                continue;
+            }
+            let a_tot_a: f64 = cols_a[c].area.iter().sum();
+            let a_tot_b: f64 = cols_b[c].area.iter().sum();
+            let p_tot_a: f64 = cols_a[c].perim.iter().sum::<f64>().max(1e-6);
+            let p_tot_b: f64 = cols_b[c].perim.iter().sum::<f64>().max(1e-6);
+            let rh_a = (a_tot_a / p_tot_a).max(0.05);
+            let rh_b = (a_tot_b / p_tot_b).max(0.05);
+
+            let speed_of = |blk: &Block, col: &Column| -> f64 {
+                let faces = &blk.cell_faces[c];
+                if faces.is_empty() || col.area.iter().sum::<f64>() <= 0.0 {
+                    return 0.0;
+                }
+                let mut num = 0.0;
+                let mut den = 0.0;
+                for k in 0..n {
+                    let u_k = faces.iter().map(|&fi| blk.u[fi][k].abs()).sum::<f64>()
+                        / faces.len() as f64;
+                    num += col.area[k] * u_k;
+                    den += col.area[k];
+                }
+                if den > 0.0 {
+                    num / den
+                } else {
+                    0.0
+                }
+            };
+            let ua = speed_of(self, &cols_a[c]);
+            let ub = speed_of(other, &cols_b[c]);
+            let ustar_a = G.sqrt() * self.params.manning * ua / rh_a.powf(1.0 / 6.0);
+            let ustar_b = G.sqrt() * other.params.manning * ub / rh_b.powf(1.0 / 6.0);
+            let ustar = f64::midpoint(ustar_a * ustar_a, ustar_b * ustar_b)
+                .sqrt()
+                .max(1e-4);
+
+            for k in 0..n {
+                let va = self.area[c][k] * dx;
+                let vb = other.area[c][k] * dx;
+                if va < 1e-6 || vb < 1e-6 {
+                    continue;
+                }
+                let ha_k = self.area[c][k] / cols_a[c].width[k].max(1e-6);
+                let hb_k = other.area[c][k] / cols_b[c].width[k].max(1e-6);
+                let h_int = ha_k.min(hb_k);
+                if h_int < H_MIN {
+                    continue;
+                }
+                let sa = self.salt[c][k] / va;
+                let sb = other.salt[c][k] / vb;
+                let da = self.tracer[c][k] / va;
+                let db = other.tracer[c][k] / vb;
+                let rw_a = density(sa, self.params.temperature);
+                let rw_b = density(sb, other.params.temperature);
+                let rho_a = rw_a + ssc_self * (1.0 - rw_a / rho_sed);
+                let rho_b = rw_b + ssc_other * (1.0 - rw_b / rho_sed);
+                let rho0 = f64::midpoint(rho_a, rho_b);
+                let g_prime = G * (rho_a - rho_b).abs() / rho0;
+                let ri = g_prime * h_mean / (ustar * ustar);
+                let et = alpha * h_mean * ustar;
+                let e_eff = if beta > 0.0 {
+                    et * (1.0 + beta * ri).powf(-n_exp)
+                } else {
+                    et
+                };
+                let q_mix = e_eff * h_int * dx / w_half;
+                let v_mix = (q_mix * dt).min(0.25 * (va * vb) / (va + vb));
+                let dm_s = v_mix * (sa - sb);
+                let dm_d = v_mix * (da - db);
+                self.salt[c][k] -= dm_s;
+                other.salt[c][k] += dm_s;
+                self.tracer[c][k] -= dm_d;
+                other.tracer[c][k] += dm_d;
+
+                rep.salt_transferred_a_to_b += dm_s;
+                rep.dye_transferred_a_to_b += dm_d;
+                rep.total_q_mix_m3s += q_mix;
+                rep.max_ri = rep.max_ri.max(ri);
+                ri_sum += ri;
+                et_sum += et;
+                ee_sum += e_eff;
+                samples += 1;
+            }
+
+            if lock_exchange_c > 0.0 && n >= 2 && a_tot_a > 1e-6 && a_tot_b > 1e-6 {
+                let rho_col = |blk: &Block, ssc: f64| -> f64 {
+                    let mut m = 0.0;
+                    let mut v = 0.0;
+                    for k in 0..n {
+                        let vk = blk.area[c][k] * dx;
+                        if vk > 1e-6 {
+                            let s = blk.salt[c][k] / vk;
+                            let rw = density(s, blk.params.temperature);
+                            let r = rw + ssc * (1.0 - rw / rho_sed);
+                            m += vk * r;
+                            v += vk;
+                        }
+                    }
+                    if v > 0.0 {
+                        m / v
+                    } else {
+                        1000.0
+                    }
+                };
+                let ra = rho_col(self, ssc_self);
+                let rb = rho_col(other, ssc_other);
+                let drho = ra - rb;
+                if drho.abs() > 1e-5 {
+                    let gp = G * drho.abs() / f64::midpoint(ra, rb);
+                    let u_le = lock_exchange_c * (gp * h_mean).sqrt();
+                    let k_top = 0usize;
+                    let k_bot = n - 1;
+                    let vat = self.area[c][k_top] * dx;
+                    let vbt = other.area[c][k_top] * dx;
+                    let vab = self.area[c][k_bot] * dx;
+                    let vbb = other.area[c][k_bot] * dx;
+                    let h_pair = f64::midpoint(
+                        (self.area[c][k_top] / cols_a[c].width[k_top].max(1e-6))
+                            .min(other.area[c][k_top] / cols_b[c].width[k_top].max(1e-6)),
+                        (self.area[c][k_bot] / cols_a[c].width[k_bot].max(1e-6))
+                            .min(other.area[c][k_bot] / cols_b[c].width[k_bot].max(1e-6)),
+                    );
+                    let dv_max = 0.10 * vat.min(vbt).min(vab).min(vbb);
+                    let dv = (u_le * h_pair * dx * dt * (h_mean / w_half)).min(dv_max);
+                    if dv > 0.0 {
+                        if drho > 0.0 {
+                            let sb_a = self.salt[c][k_bot] / vab;
+                            let db_a = self.tracer[c][k_bot] / vab;
+                            let st_b = other.salt[c][k_top] / vbt;
+                            let dt_b = other.tracer[c][k_top] / vbt;
+                            self.area[c][k_bot] -= dv / dx;
+                            other.area[c][k_bot] += dv / dx;
+                            self.salt[c][k_bot] -= dv * sb_a;
+                            other.salt[c][k_bot] += dv * sb_a;
+                            self.tracer[c][k_bot] -= dv * db_a;
+                            other.tracer[c][k_bot] += dv * db_a;
+
+                            other.area[c][k_top] -= dv / dx;
+                            self.area[c][k_top] += dv / dx;
+                            other.salt[c][k_top] -= dv * st_b;
+                            self.salt[c][k_top] += dv * st_b;
+                            other.tracer[c][k_top] -= dv * dt_b;
+                            self.tracer[c][k_top] += dv * dt_b;
+
+                            rep.salt_transferred_a_to_b += dv * (sb_a - st_b);
+                            rep.dye_transferred_a_to_b += dv * (db_a - dt_b);
+                        } else {
+                            let sb_b = other.salt[c][k_bot] / vbb;
+                            let db_b = other.tracer[c][k_bot] / vbb;
+                            let st_a = self.salt[c][k_top] / vat;
+                            let dt_a = self.tracer[c][k_top] / vat;
+                            other.area[c][k_bot] -= dv / dx;
+                            self.area[c][k_bot] += dv / dx;
+                            other.salt[c][k_bot] -= dv * sb_b;
+                            self.salt[c][k_bot] += dv * sb_b;
+                            other.tracer[c][k_bot] -= dv * db_b;
+                            self.tracer[c][k_bot] += dv * db_b;
+
+                            self.area[c][k_top] -= dv / dx;
+                            other.area[c][k_top] += dv / dx;
+                            self.salt[c][k_top] -= dv * st_a;
+                            other.salt[c][k_top] += dv * st_a;
+                            self.tracer[c][k_top] -= dv * dt_a;
+                            other.tracer[c][k_top] += dv * dt_a;
+
+                            rep.salt_transferred_a_to_b += dv * (st_a - sb_b);
+                            rep.dye_transferred_a_to_b += dv * (dt_a - db_b);
+                        }
+                        rep.water_exchanged_m3 += 2.0 * dv;
+                    }
+                }
+            }
+        }
+        if samples > 0 {
+            rep.mean_ri = ri_sum / samples as f64;
+            rep.mean_et_m2s = et_sum / samples as f64;
+            rep.mean_e_eff_m2s = ee_sum / samples as f64;
+        }
+        Ok(rep)
     }
 }
 

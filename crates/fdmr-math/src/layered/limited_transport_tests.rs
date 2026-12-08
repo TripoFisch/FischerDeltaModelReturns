@@ -600,3 +600,200 @@ fn observer_on_off_preserves_every_state_bit_and_actual_booked_ledgers() {
         }
     }
 }
+
+#[test]
+#[allow(clippy::too_many_lines)]
+fn port_split_minmod_stays_active_with_dispersion_and_outflow_ports_and_conserves() {
+    let mut b = ring(&[10.0, 10.0, 10.0, 10.0, 10.0], 2);
+    b.params.dispersion = 2.0;
+    for c in 0..5 {
+        b.set_cell(c, &[5.0, 5.0], &[1.0 + c as f64, 10.0 - c as f64])
+            .unwrap();
+    }
+    b.set_tracer(&[
+        vec![0.1, 1.0],
+        vec![0.3, 0.8],
+        vec![0.9, 0.4],
+        vec![0.4, 0.2],
+        vec![0.1, 0.1],
+    ])
+    .unwrap();
+    b.set_transport_scheme(TransportScheme::PortSplitMinmod);
+    let init = inventories(&b);
+    let rep = imposed(&mut b, 0.2, vec![vec![5.0, -3.0]; 5], &[], &[]);
+    assert!(rep.transport.salt.reconstructed > 0);
+    assert_eq!(rep.transport.salt.dispersion_fallback, 0);
+    closure(&b, init, &rep);
+
+    // Outflow-port conservation & passive dye test on a 5-cell open-port channel
+    let cells: Vec<Cell> = (0..5)
+        .map(|_| Cell {
+            section: Section::rectangular(-10.0, 10.0, 20.0),
+            length: 100.0,
+        })
+        .collect();
+    let mut faces = vec![Face {
+        from: End::Port(0),
+        to: End::Cell(0),
+        dx: 50.0,
+        azimuth: 90.0,
+        prev: None,
+        next: Some(1),
+    }];
+    for i in 1..5 {
+        faces.push(Face {
+            from: End::Cell(i - 1),
+            to: End::Cell(i),
+            dx: 100.0,
+            azimuth: 90.0,
+            prev: Some(i - 1),
+            next: Some(i + 1),
+        });
+    }
+    faces.push(Face {
+        from: End::Cell(4),
+        to: End::Port(1),
+        dx: 50.0,
+        azimuth: 90.0,
+        prev: Some(4),
+        next: None,
+    });
+    let mut ch = Block::new(
+        Params {
+            layers: 1,
+            dispersion: 8.0,
+            ..Params::default()
+        },
+        cells,
+        faces,
+        2,
+    )
+    .unwrap();
+    ch.set_still(0.0, &[], &[30.0]).unwrap();
+    ch.set_tracer(&[vec![1.0], vec![2.0], vec![5.0], vec![3.0], vec![1.0]])
+        .unwrap();
+    ch.set_transport_scheme(TransportScheme::PortSplitMinmod);
+    let init_ch = inventories(&ch);
+    let q_ch = vec![vec![200.0]; 6];
+    let bounds = [
+        Boundary::Flow {
+            q: 200.0,
+            salinity: 30.0,
+        },
+        Boundary::Level {
+            level: 0.0,
+            interfaces: vec![],
+            salinity: vec![30.0],
+        },
+    ];
+    let rep_ch = ch
+        .step_prescribed_carrier(0.5, q_ch, &bounds, &[vec![0.0], vec![0.0]])
+        .unwrap();
+    assert!(rep_ch.transport.tracer.reconstructed >= 3);
+    assert_eq!(rep_ch.transport.tracer.dispersion_fallback, 0);
+    closure(&ch, init_ch, &rep_ch);
+
+    // Constant concentration with active dispersion
+    let mut cst = ch.clone();
+    cst.set_still(0.0, &[], &[25.0]).unwrap();
+    cst.set_tracer(&vec![vec![4.0]; 5]).unwrap();
+    let b_cst = [
+        Boundary::Flow {
+            q: 200.0,
+            salinity: 25.0,
+        },
+        Boundary::Level {
+            level: 0.0,
+            interfaces: vec![],
+            salinity: vec![25.0],
+        },
+    ];
+    let _ = cst
+        .step_prescribed_carrier(0.5, vec![vec![200.0]; 6], &b_cst, &[vec![4.0], vec![4.0]])
+        .unwrap();
+    for c in 0..5 {
+        let v = cst.area[c][0] * cst.cells[c].length;
+        close(cst.salt[c][0], 25.0 * v);
+        close(cst.tracer[c][0], 4.0 * v);
+    }
+}
+
+#[test]
+fn outflow_port_steep_front_has_zero_ulp_invalid_fallback() {
+    let cells: Vec<Cell> = (0..5)
+        .map(|_| Cell {
+            section: Section::rectangular(-5.0, 500.0, 10.0),
+            length: 500.0,
+        })
+        .collect();
+    let mut faces = vec![Face {
+        from: End::Port(0),
+        to: End::Cell(0),
+        dx: 250.0,
+        azimuth: 90.0,
+        prev: None,
+        next: Some(1),
+    }];
+    for i in 1..5 {
+        faces.push(Face {
+            from: End::Cell(i - 1),
+            to: End::Cell(i),
+            dx: 500.0,
+            azimuth: 90.0,
+            prev: Some(i - 1),
+            next: Some(i + 1),
+        });
+    }
+    faces.push(Face {
+        from: End::Cell(4),
+        to: End::Port(1),
+        dx: 250.0,
+        azimuth: 90.0,
+        prev: Some(4),
+        next: None,
+    });
+    for disp in [0.0, 8.0, 25.0] {
+        let mut ch = Block::new(
+            Params {
+                layers: 1,
+                dispersion: disp,
+                ..Params::default()
+            },
+            cells.clone(),
+            faces.clone(),
+            2,
+        )
+        .unwrap();
+        ch.set_still(0.0, &[], &[30.0]).unwrap();
+        ch.set_transport_scheme(TransportScheme::PortSplitMinmod);
+        // Trigger ci << c1 < c2 across multiple ULP perturbations
+        for scale in [1.0, 1.0 + 1e-12, 1.0 - 1e-12, 1.0 + 3e-11] {
+            ch.set_tracer(&[
+                vec![4.6e-7 * scale],
+                vec![3.01e-6],
+                vec![1.195e-5],
+                vec![1.698e-5],
+                vec![1.0e-5],
+            ])
+            .unwrap();
+            let q = vec![vec![-182.0433]; 6];
+            let bounds = [
+                Boundary::Level {
+                    level: 0.0,
+                    interfaces: vec![],
+                    salinity: vec![30.0],
+                },
+                Boundary::Level {
+                    level: 0.0,
+                    interfaces: vec![],
+                    salinity: vec![30.0],
+                },
+            ];
+            let rep = ch
+                .step_prescribed_carrier(5.0, q, &bounds, &[vec![0.0], vec![0.0]])
+                .unwrap();
+            assert_eq!(rep.transport.tracer.invalid_partition_fallback, 0);
+            assert!(rep.transport.tracer.reconstructed > 0);
+        }
+    }
+}

@@ -5391,9 +5391,29 @@
    "citation": "Fischer, H. B., List, E. J., Koh, R. C. Y., Imberger, J., and Brooks, N. H. (1979). Mixing in Inland and Coastal Waters. Academic Press, New York. ISBN 0-12-258150-4. https://doi.org/10.1016/C2009-0-22051-4",
    "used": [
     {
+     "file": "contract/x-confluence.toml",
+     "line": 6,
+     "text": "throttled by Munk-Anderson bulk Richardson damping (ref:fischer1979,"
+    },
+    {
      "file": "crates/fdmr-compute/src/network/banks.rs",
      "line": 103,
      "text": "lateral mixing 0.6 d u* (Fischer et al. 1979, ref:fischer1979), u* by"
+    },
+    {
+     "file": "crates/fdmr-math/src/confluence.rs",
+     "line": 4,
+     "text": "(`ref:fischer1979`, ch. 5) with Munk and Anderson's Richardson-number stability"
+    },
+    {
+     "file": "crates/fdmr-math/src/confluence.rs",
+     "line": 76,
+     "text": "`ref:fischer1979`) between two parallel lane blocks sharing side-port length `dx_m`."
+    },
+    {
+     "file": "crates/fdmr-math/src/confluence.rs",
+     "line": 92,
+     "text": "`ref:fischer1979`, ch. 5) for parallel lanes entering side-by-side."
     },
     {
      "file": "crates/fdmr-math/src/dispersion.rs",
@@ -5414,6 +5434,11 @@
      "file": "crates/fdmr-math/src/fate.rs",
      "line": 829,
      "text": "1979, section 5.1, ref:fischer1979), `d` the depth, m, `u_star` the shear"
+    },
+    {
+     "file": "crates/fdmr-math/src/layered.rs",
+     "line": 1687,
+     "text": "Fischer `E_t = alpha * h * u_*` (`ref:fischer1979`), Munk-Anderson Richardson damping"
     },
     {
      "file": "python/fdmr_plugins/fvcom/mesh.py",
@@ -8448,6 +8473,50 @@
      "file": "tools/validation/survey_wq/README.md",
      "line": 25,
      "text": "The first run, and Clifton Court Forebay (1 Dec 2026).** On the runner it ran 2015 to 2018 (about 530 s a year) and stopped in the 2019 window: HYDRO found Clifton Court Forebay at -7.566 ft NAVD88 at"
+    }
+   ]
+  },
+  {
+   "key": "munk1948",
+   "authors": "Munk, W. H., and Anderson, E. R.",
+   "year": 1948,
+   "title": "Notes on a theory of the thermocline",
+   "kind": "paper",
+   "in": "Journal of Marine Research 7(3), 276-295",
+   "url": "https://elischolar.library.yale.edu/journal_of_marine_research/668/",
+   "note": "Richardson-number stability damping of eddy diffusivity E_eff = E_0 (1 + beta Ri)^(-n) with canonical empirical constants beta = 3.33 and n = 1.5 (eq. 16, p. 279); applied to density-braked transverse mixing across parallel river and strait lanes (#279).",
+   "checked": "Equation 16 constants beta = 3.33 and exponent -3/2 verified against Yale EliScholar archival record, 8 Dec 2026",
+   "citation": "Munk, W. H., and Anderson, E. R. (1948). Notes on a theory of the thermocline. Journal of Marine Research 7(3), 276-295. https://elischolar.library.yale.edu/journal_of_marine_research/668/",
+   "used": [
+    {
+     "file": "contract/x-confluence.toml",
+     "line": 7,
+     "text": "ref:munk1948) and water-neutral lock-exchange underflow slumping. Units are SI."
+    },
+    {
+     "file": "crates/fdmr-math/src/confluence.rs",
+     "line": 5,
+     "text": "brake `E_eff = E_t * (1 + beta * Ri)^(-n)` (`ref:munk1948`) using bulk water-plus-sediment"
+    },
+    {
+     "file": "crates/fdmr-math/src/confluence.rs",
+     "line": 14,
+     "text": "Canonical Munk–Anderson Richardson-number scale factor `beta` (`ref:munk1948`)."
+    },
+    {
+     "file": "crates/fdmr-math/src/confluence.rs",
+     "line": 17,
+     "text": "Canonical Munk–Anderson eddy-diffusivity exponent `n` (`ref:munk1948`)."
+    },
+    {
+     "file": "crates/fdmr-math/src/confluence.rs",
+     "line": 64,
+     "text": "Munk–Anderson density-braked transverse diffusivity (m²/s; `ref:munk1948`):"
+    },
+    {
+     "file": "crates/fdmr-math/src/layered.rs",
+     "line": 1688,
+     "text": "`E_eff = E_t * (1 + beta * Ri)^(-n_exp)` (`ref:munk1948`) with `Ri = g' * h / u_*^2`"
     }
    ]
   },
@@ -13517,6 +13586,21 @@
    "citation": "UNESCO (1981). The Practical Salinity Scale 1978 and the International Equation of State of Seawater 1980: Tenth Report of the Joint Panel on Oceanographic Tables and Standards. UNESCO Technical Papers in Marine Science 36, UNESCO, Paris; 25 pp.. https://unesdoc.unesco.org/ark:/48223/pf0000046148",
    "used": [
     {
+     "file": "crates/fdmr-math/src/confluence.rs",
+     "line": 6,
+     "text": "density from EOS-80 (`ref:unesco1981`). When `delta_rho == 0` (`Ri == 0`), `E_eff`"
+    },
+    {
+     "file": "crates/fdmr-math/src/confluence.rs",
+     "line": 21,
+     "text": "temperature `t` (°C), by EOS-80 (`ref:unesco1981`)."
+    },
+    {
+     "file": "crates/fdmr-math/src/confluence.rs",
+     "line": 35,
+     "text": "Bulk density (kg/m³) combining EOS-80 water density (`ref:unesco1981`) and"
+    },
+    {
      "file": "crates/fdmr-math/src/layered.rs",
      "line": 22,
      "text": "ref:unesco1981). A layer is pushed by the difference in pressure between"
@@ -13525,6 +13609,11 @@
      "file": "crates/fdmr-math/src/layered.rs",
      "line": 96,
      "text": "Seawater 1980 at zero pressure (UNESCO 1981, ref:unesco1981). It gives"
+    },
+    {
+     "file": "crates/fdmr-math/src/layered.rs",
+     "line": 1689,
+     "text": "from EOS-80 (`ref:unesco1981`) plus suspended sediment, lateral exchange flow"
     },
     {
      "file": "crates/fdmr-math/src/salinity.rs",
