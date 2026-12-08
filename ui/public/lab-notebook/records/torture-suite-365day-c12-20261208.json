@@ -1,0 +1,43 @@
+{
+  "id": "torture-suite-365day-c12-20261208",
+  "title": "Adversarial 365-day continuous operated-gate run and 6-part extreme numerical torture suite (C12)",
+  "date": "2026-12-08",
+  "phase": "Verification & coupling",
+  "status": "running",
+  "source_commit": "2d1a035220d6eaa04145ea98205ef0b164f0bf61",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "summary": "Pre-registered and running: Adversarial 365-day continuous operated-gate run and 6-part extreme numerical torture suite (C12).",
+  "question": "Do compiled Rust SaintVenant, Layered (PortSplitMinmod), and 2D Flooded survive a continuous 365-day (105,120-step) operated-gate run, dry-bed flash-flood bore wetting/drying, instantaneous 12-gate slam, ice-jam jave blowout, compound 100-yr AR + king-tide + storm surge, and 1-to-256 ULP IEEE-754 boundary perturbation fuzzing with zero stalls or NaNs?",
+  "physics": "Running on runpod-bay; verdict pending completion.",
+  "prediction": "Not yet evaluated (running).",
+  "decision": "Pending completion and numerical audit.",
+  "method": [
+    "Pre-registered experimental arms and pass/fail numerical gates prior to execution."
+  ],
+  "measured": [
+    "Exact conservation audits, lead-day RMSE/CRPS, shock tendencies, and ULP sensitivity bounds."
+  ],
+  "results": [
+    "Execution in progress on runpod-bay."
+  ],
+  "limitations": [
+    "Pending completion."
+  ],
+  "reproduction": [
+    "python3 tools/validation/torture_suite_365day_c12_20261208/run.py"
+  ],
+  "evidence": [
+    {
+      "label": "Pre-registration receipt",
+      "path": "tools/validation/torture_suite_365day_c12_20261208/PRE_REGISTRATION.md"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-08",
+      "note": "Pre-registered torture-suite-365day-c12-20261208 as running prior to execution."
+    }
+  ]
+}

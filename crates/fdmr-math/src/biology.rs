@@ -38,6 +38,120 @@ pub const DEFAULT_KD_SSC_M2_PER_KG: f64 = 14.0;
 /// demand into an in-stream concentration pulse (Chapra 1997, ref:chapra1997).
 pub const MIN_BOD_MIXING_DEPTH_M: f64 = 0.20;
 
+/// Mean synodic lunar month (new moon to new moon), days (`#276`).
+pub const SYNODIC_MONTH_DAYS: f64 = 29.530_588_853;
+
+/// Astronomical J2000 reference new-moon epoch (`2000-01-06 18:14:00 UTC`), s since 1970-01-01 (`#276`).
+pub const J2000_NEW_MOON_UTC_S: f64 = 947_182_440.0;
+
+/// Four meteorological/ecological seasons resolved inside the biology side-car (`#276`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Season {
+    Winter,
+    Spring,
+    Summer,
+    Autumn,
+}
+
+impl Season {
+    /// Canonical lowercase name for contract and Python serialization.
+    #[must_use]
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Winter => "winter",
+            Self::Spring => "spring",
+            Self::Summer => "summer",
+            Self::Autumn => "autumn",
+        }
+    }
+
+    /// Season from calendar `month` (`1..=12`) and hemisphere (`southern_hemisphere = false` -> boreal).
+    #[must_use]
+    pub const fn from_month(month: u8, southern_hemisphere: bool) -> Self {
+        let boreal = match month {
+            3..=5 => Self::Spring,
+            6..=8 => Self::Summer,
+            9..=11 => Self::Autumn,
+            _ => Self::Winter,
+        };
+        if !southern_hemisphere {
+            return boreal;
+        }
+        match boreal {
+            Self::Winter => Self::Summer,
+            Self::Spring => Self::Autumn,
+            Self::Summer => Self::Winter,
+            Self::Autumn => Self::Spring,
+        }
+    }
+}
+
+/// Calendar month (`1..=12`) from 365-day calendar `day_of_year` (`1..=366`).
+#[must_use]
+pub const fn month_from_day_of_year(day_of_year: u16) -> u8 {
+    match day_of_year {
+        0..=31 => 1,
+        32..=59 => 2,
+        60..=90 => 3,
+        91..=120 => 4,
+        121..=151 => 5,
+        152..=181 => 6,
+        182..=212 => 7,
+        213..=243 => 8,
+        244..=273 => 9,
+        274..=304 => 10,
+        305..=334 => 11,
+        _ => 12,
+    }
+}
+
+/// Normalized synodic lunar phase in `[0.0, 1.0)` (`0.0` = new moon, `0.5` = full moon)
+/// computed deterministically from Unix timestamp `utc_s` (s since 1970-01-01).
+#[must_use]
+pub fn lunar_phase_from_utc(utc_s: f64) -> f64 {
+    if !utc_s.is_finite() {
+        return 0.0;
+    }
+    let period_s = SYNODIC_MONTH_DAYS * 86_400.0;
+    (utc_s - J2000_NEW_MOON_UTC_S).rem_euclid(period_s) / period_s
+}
+
+/// Fortnightly spring-neap alignment index `cos(4 * pi * lunar_phase)` in `[-1.0, 1.0]`:
+/// `+1.0` at new/full moon spring tides (`phase = 0.0, 0.5`), `-1.0` at first/third quarter neap tides.
+#[must_use]
+pub fn spring_neap_index(lunar_phase: f64) -> f64 {
+    (2.0 * std::f64::consts::TAU * lunar_phase).cos()
+}
+
+/// Pure column dissolved-oxygen advance (mg/L) under inundated floodplain leaf-litter / benthic
+/// oxygen demand (`benthic_do_demand_mg_l_day` from [`PhysicalModifiers`]) and atmospheric
+/// reaeration (`#278`, `ref:chapra2008qual2k`, `ref:guimaraes2000`).
+#[must_use]
+pub fn step_dissolved_oxygen_column(
+    do_mg_l: f64,
+    water_temp_c: f64,
+    velocity_m_s: f64,
+    depth_m: f64,
+    benthic_do_demand_mg_l_day: f64,
+    reaeration_factor: f64,
+    dt_s: f64,
+) -> f64 {
+    if !dt_s.is_finite() || dt_s <= 0.0 {
+        return do_mg_l.max(0.0);
+    }
+    let sat = crate::fate::oxygen_saturation(water_temp_c);
+    let ka_20 = crate::fate::reaeration(velocity_m_s, depth_m.max(MIN_BOD_MIXING_DEPTH_M));
+    let ka = crate::fate::arrhenius(ka_20, 1.024, water_temp_c) * reaeration_factor.clamp(0.0, 2.0);
+    let sink_per_s = benthic_do_demand_mg_l_day.max(0.0) / 86_400.0;
+    if ka > 1e-12 {
+        let c_inf = sat - sink_per_s / ka;
+        let decay = (-ka * dt_s).exp();
+        (c_inf + (do_mg_l.max(0.0) - c_inf) * decay).clamp(0.0, sat.max(do_mg_l))
+    } else {
+        (do_mg_l.max(0.0) - sink_per_s * dt_s).max(0.0)
+    }
+}
+
 /// One upper-bounded environmental suitability band (`value < below`).
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct SuitabilityBand {
@@ -212,6 +326,17 @@ pub struct NicheEnvelope {
     /// Carbonaceous BOD mass per unit area (`g O2 / m²`, numerically equal to `mg/L` in 1 m depth)
     /// released if full biomass (`state == 1.0`) decays in place after chemical herbicide spraying (ref:chapra1997).
     pub full_biomass_bod_g_m2: f64,
+    /// Continuous inundated leaf-litter / root-zone benthic oxygen demand at 20 °C (`g O2 / m² / day`,
+    /// `#278`, `ref:chapra2008qual2k`, `ref:guimaraes2000`).
+    pub litter_sod_g_o2_m2_day: f64,
+    /// Flow-relative Selective Tidal Stream Transport (STST) vertical swim velocity (m/s):
+    /// `> 0` swims upward on flood tide (landward retention/spawning), `< 0` swims upward on ebb tide
+    /// (seaward outmigration), settling `-|v|` toward the bed on the opposing tide (`#276`).
+    pub stst_swim_speed_m_s: f64,
+    /// Optional calendar month window `(start_month, end_month)` in `1..=12` gating seasonal STST migration.
+    pub stst_months: Option<(u8, u8)>,
+    /// Minimum spring-neap alignment index `[-1.0, 1.0]` required to trigger lunar STST (`-1.0` = all phases).
+    pub stst_spring_tide_min: f64,
 }
 
 impl NicheEnvelope {
@@ -237,6 +362,10 @@ impl NicheEnvelope {
             max_silt_trap_efficiency: 0.80,
             max_surface_shade_fraction: 0.0,
             full_biomass_bod_g_m2: 8.0,
+            litter_sod_g_o2_m2_day: 0.0,
+            stst_swim_speed_m_s: 0.0,
+            stst_months: None,
+            stst_spring_tide_min: -1.0,
         }
     }
 
@@ -262,6 +391,10 @@ impl NicheEnvelope {
             max_silt_trap_efficiency: 0.15,
             max_surface_shade_fraction: 0.88,
             full_biomass_bod_g_m2: 10.0,
+            litter_sod_g_o2_m2_day: 0.0,
+            stst_swim_speed_m_s: 0.0,
+            stst_months: None,
+            stst_spring_tide_min: -1.0,
         }
     }
 
@@ -359,6 +492,18 @@ pub struct WaterEnvironment {
     /// Nutrient enrichment multiplier (`>= 0`, `1.0` baseline; models marine-derived
     /// nitrogen return accelerating riparian `BankLocker` colonization).
     pub nutrient_multiplier: f64,
+    /// Optional explicit calendar month (`1..=12`); derived from `day_of_year` when `None`.
+    pub month: Option<u8>,
+    /// Hemisphere selector for [`Season`] (`false` = northern/boreal, `true` = southern/austral).
+    pub southern_hemisphere: bool,
+    /// Optional normalized synodic lunar phase in `[0.0, 1.0)` (`0.0` new moon, `0.5` full moon);
+    /// derived from `utc_timestamp_s` when `None`.
+    pub lunar_phase: Option<f64>,
+    /// Optional Unix timestamp (s UTC) for astronomical lunar-phase and solar evaluation.
+    pub utc_timestamp_s: Option<f64>,
+    /// Flow-relative tidal direction flag (`Some(true)` = flood tide, `Some(false)` = ebb tide)
+    /// for Selective Tidal Stream Transport (`#276`).
+    pub is_flood_tide: Option<bool>,
 }
 
 impl Default for WaterEnvironment {
@@ -374,7 +519,43 @@ impl Default for WaterEnvironment {
             hour_of_day: None,
             day_of_year: 180,
             nutrient_multiplier: 1.0,
+            month: None,
+            southern_hemisphere: false,
+            lunar_phase: None,
+            utc_timestamp_s: None,
+            is_flood_tide: None,
         }
+    }
+}
+
+impl WaterEnvironment {
+    /// Resolved calendar month (`1..=12`).
+    #[must_use]
+    pub fn resolved_month(&self) -> u8 {
+        self.month.map_or_else(
+            || month_from_day_of_year(self.day_of_year),
+            |m| m.clamp(1, 12),
+        )
+    }
+
+    /// Resolved meteorological/ecological [`Season`].
+    #[must_use]
+    pub fn season(&self) -> Season {
+        Season::from_month(self.resolved_month(), self.southern_hemisphere)
+    }
+
+    /// Resolved synodic lunar phase in `[0.0, 1.0)`, if either `lunar_phase` or `utc_timestamp_s` is provided.
+    #[must_use]
+    pub fn resolved_lunar_phase(&self) -> Option<f64> {
+        self.lunar_phase
+            .map(|p| p.rem_euclid(1.0))
+            .or_else(|| self.utc_timestamp_s.map(lunar_phase_from_utc))
+    }
+
+    /// Resolved fortnightly spring-neap index in `[-1.0, 1.0]` (`+1` new/full spring, `-1` quarter neap).
+    #[must_use]
+    pub fn resolved_spring_neap_index(&self) -> f64 {
+        self.resolved_lunar_phase().map_or(0.0, spring_neap_index)
     }
 }
 
@@ -398,6 +579,11 @@ pub struct PhysicalModifiers {
     pub bod_pulse_mg_l: f64,
     /// Whether a human maintenance clearing event executed on this slow-clock tick.
     pub cleared_this_tick: bool,
+    /// Continuous inundated leaf-litter / benthic oxygen demand (`mg O2 / L / day`, `#278`).
+    pub benthic_do_demand_mg_l_day: f64,
+    /// Flow-relative vertical migration velocity (`m/s`, `#276`) gated by season, month,
+    /// lunar spring-neap cycle, diurnal solar window, and flood/ebb tidal direction.
+    pub vertical_migration_m_s: f64,
 }
 
 /// How human maintenance clears biological channel choking (#276).
@@ -546,6 +732,13 @@ impl SideCar {
         let mut kick = 0.0;
         let mut trap_unclamped = 0.0;
         let mut shade_unclamped = 0.0;
+        let mut areal_sod_g_m2_day = 0.0;
+        let mut stst_vel = 0.0;
+        let month = env.resolved_month();
+        let sn_idx = env.resolved_spring_neap_index();
+        // Spring-neap turbidity modulation: neap tide (-1) promotes fine settling clarity,
+        // spring tide (+1) reduces passive mat trapping slightly under stronger tidal excursion.
+        let neap_clarity_factor = (1.0 - 0.15 * sn_idx).clamp(0.75, 1.25);
 
         for slot in &self.slots {
             let lvl = slot.effective_level(env);
@@ -562,7 +755,43 @@ impl SideCar {
             if e.max_silt_trap_efficiency > 0.0 {
                 let calm_factor =
                     (1.0 - env.velocity_m_s / e.max_velocity_m_s.max(0.05)).clamp(0.0, 1.0);
-                trap_unclamped += lvl * e.max_silt_trap_efficiency * calm_factor;
+                trap_unclamped +=
+                    lvl * e.max_silt_trap_efficiency * calm_factor * neap_clarity_factor;
+            }
+            if e.litter_sod_g_o2_m2_day > 0.0 && env.depth_m > 0.05 {
+                let temp_factor = crate::fate::arrhenius(1.0, 1.065, env.water_temp_c);
+                areal_sod_g_m2_day += lvl * e.litter_sod_g_o2_m2_day * temp_factor;
+            }
+            if e.stst_swim_speed_m_s.abs() > 0.0 {
+                let in_month = match e.stst_months {
+                    None => true,
+                    Some((m0, m1)) if m0 <= m1 => month >= m0 && month <= m1,
+                    Some((m0, m1)) => month >= m0 || month <= m1,
+                };
+                let in_lunar = sn_idx >= e.stst_spring_tide_min;
+                let (h0, h1) = e.active_hours;
+                let in_hour = match env.hour_of_day {
+                    None => true,
+                    Some(hr) => {
+                        let hm = hr.rem_euclid(24.0);
+                        if h0 <= h1 {
+                            hm >= h0 && hm <= h1
+                        } else {
+                            hm >= h0 || hm <= h1
+                        }
+                    }
+                };
+                if in_month && in_lunar && in_hour {
+                    if let Some(is_flood) = env.is_flood_tide {
+                        let wants_flood = e.stst_swim_speed_m_s > 0.0;
+                        let speed = e.stst_swim_speed_m_s.abs() * lvl;
+                        stst_vel += if is_flood == wants_flood {
+                            speed
+                        } else {
+                            -speed
+                        };
+                    }
+                }
             }
         }
 
@@ -586,6 +815,9 @@ impl SideCar {
             effective_bed_light_fraction: bed_light,
             bod_pulse_mg_l: bod_pulse_mg_l.max(0.0),
             cleared_this_tick,
+            benthic_do_demand_mg_l_day: areal_sod_g_m2_day
+                / env.depth_m.max(MIN_BOD_MIXING_DEPTH_M),
+            vertical_migration_m_s: stst_vel,
         }
     }
 
@@ -947,5 +1179,64 @@ mod tests {
         assert_eq!(out_mech.bod_pulse_mg_l, 0.0);
         assert!(out_chem.bod_pulse_mg_l > 3.5);
         assert!(chem.slots[0].state <= 0.1001);
+    }
+
+    #[test]
+    fn biocar_seasons_lunar_cycles_stst_and_floodplain_litter_hypoxia_work_cleanly() {
+        // 1. Season & lunar spring-neap alignment
+        let mut env = WaterEnvironment {
+            water_temp_c: 28.0,
+            velocity_m_s: 0.08,
+            depth_m: 1.5,
+            day_of_year: 45, // February
+            southern_hemisphere: true,
+            lunar_phase: Some(0.50),    // Full moon -> spring tide (+1.0)
+            hour_of_day: Some(22.5),    // Nocturnal window
+            is_flood_tide: Some(false), // Ebb tide
+            ..Default::default()
+        };
+        assert_eq!(env.resolved_month(), 2);
+        assert_eq!(env.season(), Season::Summer);
+        assert!((env.resolved_spring_neap_index() - 1.0).abs() < 1e-12);
+
+        // 2. Floodplain forest canopy drag + leaf-litter SOD + nocturnal spring-tide ebb STST
+        let mut canopy_env = NicheEnvelope::default_for(ArchetypeKind::BankLocker);
+        canopy_env.max_delta_manning_n = 0.095;
+        canopy_env.litter_sod_g_o2_m2_day = 6.5;
+        canopy_env.stst_swim_speed_m_s = -0.015; // Seaward ebb-riding outmigration
+        canopy_env.stst_months = Some((1, 4));
+        canopy_env.stst_spring_tide_min = 0.5;
+        canopy_env.active_hours = (19.0, 5.0); // Nocturnal wrap-around window
+
+        let sc = SideCar::new(vec![ArchetypeSlot::new("canopy", canopy_env, 1.0)], None);
+        let m_ebb = sc.evaluate(&env);
+        assert!(m_ebb.delta_manning_n > 0.09);
+        assert!(m_ebb.benthic_do_demand_mg_l_day > 5.0);
+        // Active ebb swimming upward (+0.015 m/s into upper current) during nocturnal spring ebb!
+        assert!((m_ebb.vertical_migration_m_s - 0.015).abs() < 1e-12);
+
+        // Flip to flood tide at same instant -> settles downward (-0.015 m/s toward bed)!
+        env.is_flood_tide = Some(true);
+        assert!((sc.evaluate(&env).vertical_migration_m_s + 0.015).abs() < 1e-12);
+
+        // Quarter-moon neap tide (lunar_phase = 0.25 -> spring_neap_index = -1.0) gates off lunar STST
+        env.lunar_phase = Some(0.25);
+        assert!(sc.evaluate(&env).vertical_migration_m_s.abs() < 1e-15);
+
+        // 3. Stagnant floodplain litter respiration drives DO into hypoxia (< 2 mg/L),
+        //    whereas fast oxygenated mainstem channel stays > 6.5 mg/L!
+        let do_floodplain = step_dissolved_oxygen_column(
+            7.5,
+            28.0,
+            0.03,
+            1.5,
+            m_ebb.benthic_do_demand_mg_l_day,
+            1.0,
+            3.0 * 86_400.0,
+        );
+        let do_mainstem =
+            step_dissolved_oxygen_column(7.5, 28.0, 1.40, 8.0, 0.3, 1.0, 3.0 * 86_400.0);
+        assert!(do_floodplain < 1.5);
+        assert!(do_mainstem > 6.5);
     }
 }

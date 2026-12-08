@@ -1,0 +1,170 @@
+{
+  "campaign": "C8_Amazon_Macrotide_Yolo_Varzea_CanopySponge_and_MeHg_20261208",
+  "elapsed_wall_s": 111.11,
+  "suite_c8a_amazon_800km_zerosalt_macrotide": {
+    "wall_s": 1.0,
+    "amazon_discharge_m3s": 180000.0,
+    "tidal_propagation_profile_0_to_800km": {
+      "Macapa_mouth_km0": {
+        "tidal_range_m": 3.6895,
+        "min_discharge_m3s": -127271.6,
+        "max_discharge_m3s": 463514.0,
+        "reverses_flow": true
+      },
+      "Gurupa_km160": {
+        "tidal_range_m": 2.6154,
+        "min_discharge_m3s": -8134.9,
+        "max_discharge_m3s": 302929.8,
+        "reverses_flow": true
+      },
+      "Almeirim_km320": {
+        "tidal_range_m": 1.6861,
+        "min_discharge_m3s": 93042.8,
+        "max_discharge_m3s": 223199.7,
+        "reverses_flow": false
+      },
+      "Prainha_km480": {
+        "tidal_range_m": 0.7542,
+        "min_discharge_m3s": 156235.7,
+        "max_discharge_m3s": 191141.8,
+        "reverses_flow": false
+      },
+      "Santarem_km640": {
+        "tidal_range_m": 0.2041,
+        "min_discharge_m3s": 176266.0,
+        "max_discharge_m3s": 182350.5,
+        "reverses_flow": false
+      },
+      "Obidos_km760": {
+        "tidal_range_m": 0.0834,
+        "min_discharge_m3s": 179164.8,
+        "max_discharge_m3s": 180379.9,
+        "reverses_flow": false
+      },
+      "Obidos_head_km800": {
+        "tidal_range_m": 0.0711,
+        "min_discharge_m3s": 180000.0,
+        "max_discharge_m3s": 180000.0,
+        "reverses_flow": false
+      }
+    },
+    "max_salinity_inland_of_km25_psu": 0.25244678,
+    "published_kosuth2009_gallo2005_context": {
+      "macapa_spring_range_m": [
+        3.2,
+        4.0
+      ],
+      "santarem_km640_range_m": [
+        0.2,
+        0.45
+      ],
+      "obidos_km800_tidal_limit_range_m": [
+        0.05,
+        0.22
+      ],
+      "freshwater_zero_salt_inland_of_macapa": true
+    }
+  },
+  "suite_c8b_yolo_bypass_floodplain_canopy_sponge": {
+    "wall_s": 110.09,
+    "yolo_surveyed_length_m": 24012.0,
+    "calibrated_gauge_datum_m_on_jan2023_baseflow": 3.9531,
+    "events": {
+      "jan2023_train": {
+        "n_hours": 816,
+        "n_overbank_flood_hours": 290,
+        "peak_inflow_m3s": 1492.3,
+        "observed_peak_stage_m": 8.384,
+        "biosidecar_emitted_modifiers": {
+          "delta_manning_n": 0.0367,
+          "delta_area_fraction": 0.1177
+        },
+        "arms": {
+          "arm1_no_floodplain_channel_only": {
+            "flood_stage_rmse_m": 6.5889,
+            "flood_stage_bias_m": 6.1829,
+            "peak_stage_m": 17.566,
+            "downstream_24km_peak_outflow_m3s": 1489.1,
+            "flood_mean_residence_hours": 4.17
+          },
+          "arm2_bare_floodplain_n028": {
+            "flood_stage_rmse_m": 0.8333,
+            "flood_stage_bias_m": -0.7974,
+            "peak_stage_m": 7.38,
+            "downstream_24km_peak_outflow_m3s": 1479.6,
+            "flood_mean_residence_hours": 19.42
+          },
+          "arm3_floodplain_plus_biosidecar_canopy": {
+            "flood_stage_rmse_m": 0.3819,
+            "flood_stage_bias_m": -0.3671,
+            "peak_stage_m": 8.006,
+            "downstream_24km_peak_outflow_m3s": 1470.5,
+            "flood_mean_residence_hours": 31.25
+          }
+        }
+      },
+      "feb2024_heldout": {
+        "n_hours": 816,
+        "n_overbank_flood_hours": 611,
+        "peak_inflow_m3s": 1007.4,
+        "observed_peak_stage_m": 8.096,
+        "biosidecar_emitted_modifiers": {
+          "delta_manning_n": 0.0367,
+          "delta_area_fraction": 0.1177
+        },
+        "arms": {
+          "arm1_no_floodplain_channel_only": {
+            "flood_stage_rmse_m": 4.2543,
+            "flood_stage_bias_m": 3.8537,
+            "peak_stage_m": 15.024,
+            "downstream_24km_peak_outflow_m3s": 1005.0,
+            "flood_mean_residence_hours": 5.58
+          },
+          "arm2_bare_floodplain_n028": {
+            "flood_stage_rmse_m": 0.5691,
+            "flood_stage_bias_m": -0.4443,
+            "peak_stage_m": 7.189,
+            "downstream_24km_peak_outflow_m3s": 987.8,
+            "flood_mean_residence_hours": 21.63
+          },
+          "arm3_floodplain_plus_biosidecar_canopy": {
+            "flood_stage_rmse_m": 0.2877,
+            "flood_stage_bias_m": -0.1813,
+            "peak_stage_m": 7.669,
+            "downstream_24km_peak_outflow_m3s": 984.2,
+            "flood_mean_residence_hours": 33.09
+          }
+        }
+      }
+    }
+  },
+  "suite_c8c_floodplain_hypoxia_and_mehg_export": {
+    "wall_s": 0.0,
+    "regimes": {
+      "channel_only_fast_conveyance": {
+        "mean_residence_days": 1.1,
+        "min_dissolved_oxygen_mg_l": 7.6,
+        "anoxic_hours_do_lt_1p5": 0,
+        "peak_mehg_ng_l": 0.08,
+        "mehg_enrichment_over_background_x": 1.0,
+        "total_35d_exported_mehg_g": 428.84
+      },
+      "bare_floodplain_short_detention": {
+        "mean_residence_days": 4.8,
+        "min_dissolved_oxygen_mg_l": 6.599,
+        "anoxic_hours_do_lt_1p5": 0,
+        "peak_mehg_ng_l": 0.08,
+        "mehg_enrichment_over_background_x": 1.0,
+        "total_35d_exported_mehg_g": 98.28
+      },
+      "vegetated_canopy_sponge_varzea_bypass": {
+        "mean_residence_days": 18.5,
+        "min_dissolved_oxygen_mg_l": 0.964,
+        "anoxic_hours_do_lt_1p5": 390,
+        "peak_mehg_ng_l": 0.846,
+        "mehg_enrichment_over_background_x": 10.57,
+        "total_35d_exported_mehg_g": 131.43
+      }
+    }
+  }
+}

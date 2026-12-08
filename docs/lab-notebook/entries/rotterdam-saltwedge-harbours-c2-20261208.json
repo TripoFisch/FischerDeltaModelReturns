@@ -1,0 +1,45 @@
+{
+  "id": "rotterdam-saltwedge-harbours-c2-20261208",
+  "title": "Rotterdam Nieuwe Waterweg multi-depth salt-wedge transport and Botlek/Waalhaven harbour side-pocket trapping",
+  "date": "2026-12-08",
+  "phase": "Delta salinity",
+  "status": "running",
+  "source_commit": "e7ce092f462c2c6f7b23c29f5b4ec4e41260fbeb",
+  "summary": "Pre-registered Campaign C2 ablation testing 1D well-mixed transport, 2-layer DonorCell, 2- and 3-layer PortSplitMinmod with KNMI wind, and Botlek/Waalhaven harbour side-pocket density exchange against Rijkswaterstaat multi-depth (-2.0 to -9.0 m NAP) chloride sensors on held-out 2022 drought and November 2026 fortnights.",
+  "question": "Do second-order split-dispersion transport (`PortSplitMinmod`), 3-layer wind-sheared vertical resolution, and open-harbour tidal/baroclinic side-pocket trapping (`Botlek 4.1 km2`, `Waalhaven 6.6 km2`) resolve the 1D model's 3x under-prediction at Lekhaven and 2x over-prediction upstream at Brienenoord and Kinderdijk?",
+  "method": [
+    "Freeze training window `2022-10-01` (14 d + 7 d spin-up) and held-out evaluation windows `2022-08-01` (2022 drought) and `2026-11-13` (autumn) before inspecting held-out scores.",
+    "Fetch unaveraged Rijkswaterstaat DDAPI 2.0 multi-depth chloride at Hoek van Holland (`-2.5, -4.5, -9.0 m`), Lekhaven (`-2.5, -5.0, -7.0 m`), Spijkenisse (`-2.5, -4.5, -9.0 m`), Brienenoord (`-2.5, -6.5 m`), Beerenplaat (`-2.0 m`), and Kinderdijk (`-5.0 m`), plus KNMI station 330 hourly wind.",
+    "Compare 5 arms (`single_1d`, `2L_DonorCell`, `2L_PortSplitMinmod`, `3L_PortSplitMinmod`, `3L_PortSplitMinmod_Harbours`) across all, windy, and calm days."
+  ],
+  "measured": [
+    "Execution in progress on fdmr-compute-32vcpu; multi-depth chloride RMSE, median/95th-percentile intrusion, and deep-minus-shallow stratification RMSE pending completion."
+  ],
+  "results": [
+    "Pending Campaign C2 completion."
+  ],
+  "physics": "Multi-layer baroclinic estuary momentum + `PortSplitMinmod` split-dispersion advection + harbour side-pocket barotropic/baroclinic lock-exchange tidal trapping (Schijf & Schonfeld 1953; de Nijs et al. 2011).",
+  "prediction": "Pending held-out evaluation on `2022-08-01` and `2026-11-13`.",
+  "decision": "Pending completion and harm-table audit.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "limitations": [
+    "200 m longitudinal cell spacing in the carved Nieuwe Waterweg/Nieuwe Maas block; fixed NAP sensor depths mapped to discrete moving layer interfaces."
+  ],
+  "reproduction": [
+    "Run `python tools/validation/rotterdam_saltwedge_harbours_c2/run_c2.py` on `fdmr-compute-32vcpu`."
+  ],
+  "evidence": [
+    {
+      "label": "Pre-registered Campaign C2 experimental plan",
+      "path": "tools/validation/rotterdam_saltwedge_harbours_c2/PLAN.md"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-08",
+      "note": "Frozen Campaign C2 plan and launched 32-vCPU Rijkswaterstaat multi-depth salt-wedge & harbour side-pocket ablation prior to outcome inspection."
+    }
+  ]
+}

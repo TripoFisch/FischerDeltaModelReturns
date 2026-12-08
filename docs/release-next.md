@@ -1,9 +1,26 @@
 Sturgeon's next release is milestone 2.0. These notes grow as each piece is merged and deployed; the release is not tagged yet. Everything below is live unless it says otherwise.
 
-**Live:** [San Francisco Bay-Delta](https://tripofisch.com/sturgeon/bay-delta/) and [Rhine-Meuse](https://tripofisch.com/sturgeon/rhine-meuse/).
+**Live:** [San Francisco Bay-Delta](https://tripofisch.com/sturgeon/bay-delta/), [Rhine-Meuse](https://tripofisch.com/sturgeon/rhine-meuse/) and [Columbia River](https://tripofisch.com/sturgeon/columbia/).
 
 ## Model rule and default changes (old → new)
 
+- **Days 2–14 Bay and coastal velocity extension & Delta horizon alignment** (#236, #267):
+  - Old: beyond NOAA's 48 h (SFBOFS) and 72 h (WCOFS) native forecasts, currents jumped immediately to the harmonic + wind/outflow regression, dropping the last observed subtidal eddy/plume anomaly; and operational Delta runs starting after Pacific midnight could fall up to 19 hours short of a full 336-hour horizon.
+  - New: `fdmr_plugins.fvcom.extend.carry_anomaly` spins down the final native 25-hour subtidal velocity residual over Csanady's frictional-slab memory (`+4.51%` coastal and `+3.58%` Bay–Gate vector RMSE improvement across 723,714 held-out pairs), while `pst_end_after` and `assess_forcing` extend future Delta cycles past the requested UTC end with explicit per-source native-horizon provenance.
+- **Columbia River tidal roughness aligned to the Rhine–Meuse's current fit** (#201):
+  - Old: `regions/columbia/tidal.toml` still carried the Rhine–Meuse's pre-#153 `manning = 0.038`.
+  - New: updated to the Rhine–Meuse's three-fortnight `manning = 0.026`, keeping **zero** parameters fitted on the Columbia while lowering 7-gauge mean tidal RMSE from `0.0888` to `0.0837 m` (Astoria/Tongue Point `0.1593 → 0.1456 m`; upriver Wauna damping moves `+6.8 mm`).
+- **60 fps `<canvas>` particle layer and cleaner map defaults** (#272): flow and spill particles render on a direct 2D `<canvas>` overlay above MapLibre instead of per-frame GeoJSON source serialization, and bathymetry/nautical chart layers default off for legibility until toggled on.
+- **Pluggable `BioSideCar` ("the biocar") with seasonal, lunar and flow-relative clocks** (#276, #288):
+  - Swept all habitat suitability (`fishing`), harmful algal bloom (`blooms`), and biogeomorphic feedback math into `crates/fdmr-math/src/biology.rs` and `python/fdmr_plugins/biology` (`contract/x-biology.toml`), keeping core hydraulic, sediment and fate solvers 100% species-, vegetation- and calendar-blind.
+  - Added hemisphere-aware `Season`, `month`, synodic `lunar_phase`, fortnightly `spring_neap_index` (14.77-day sediment-clarity and marsh-inundation beats), tidal/nocturnal Selective Tidal Stream Transport (`vertical_migration_m_s`), inundated floodplain canopy drag and leaf-litter oxygen demand (`benthic_do_demand_mg_l_day`), and `scale_flooded_vegetation_drag` for 2D `Flooded` cells.
+- **Zero-allocation Saint-Venant `Workspace`, Anderson `AA(m)` and bank-gated river storage** (#285, #284):
+  - `saint_venant::Workspace` and `Banded::solve_interleaved` remove per-step heap allocations in `SaintVenant` / `saint_venant_run` with exact `0.0` bitwise parity at default settings, plus optional multi-threaded channel sweeps, Newton damping and `AndersonAccelerator` (`2.83×` fewer coupled baroclinic strait iterations).
+  - `parcel::reach_arrivals_bank_storage` gates dead-zone trapping to near-bank groyne strips (`|y| >= 1 - f_b`) under detailed balance.
+- **Strait numerics, confluences, cold-region ice, bar wave breaking, two-speed sediment and anoxic `Hg → MeHg` fate** (#271, #282, #279, #273, #274, #275, #263, #277, #278):
+  - Closed 154/154 native `hydraulic-midpoint` verification runs (`#271`), added `PortSplitMinmod` (`#282`, 423/423 coupled runs) and Munk–Anderson density-braked parallel-lane confluences (`#279`, `x-confluence.toml`).
+  - Added 4-state floating-roof ice hydraulics (`#273`, `x-ice.toml`), frazil oil encapsulation & dissolved solute exclusion (`#275`), and 2-layer under-ice coastal plumes with upside-down Ekman drift, *stamukhi* keel barriers and breakup form-drag mixing (`#274`).
+  - Added linear dispersion wave shoaling + Battjes–Janssen depth-limited breaking (`#263`, `gamma_b = 0.55`, `-25.8%` blind 709-h `H_s` RMSE at Clatsop Spit NDBC 46243), two-speed dam-removal washload/MPM coarse bedload (`#277`, `x-sediment.toml`), and hypoxia-triggered anaerobic mercury methylation (`#278`, `Part::Transformed` below `2.0 mg O2/L`).
 - **Fishing forecast rules** (#190, approved by the owner 30 Nov and 1 Dec 2026, from the fish surveys only; the anglers' survey is not used):
   - **Green sturgeon:** the flag covered water of 8.8–32.1 psu; it now covers 0–32.1 psu, reaching the Delta's fresh water, where most green sturgeon the surveys catch are found. Salvage at the export pumps meets them in every month (#183).
   - **Striped bass:** every month counted the same; each month is now weighted by how often the surveys catch adult-size fish, highest April–June (May 0.81, June 1), lowest August–October (about 0.1).

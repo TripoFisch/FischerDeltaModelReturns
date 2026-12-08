@@ -3,9 +3,14 @@
 use std::collections::BTreeMap;
 
 use fdmr_math::ice::{
-    composite_ice_manning, effective_liquid_depth_m, sabaneev_manning, submerged_draft_m,
-    wide_channel_normal_stage, IceParams, SeasonalIceTracker,
+    composite_ice_manning, effective_liquid_depth_m, exclude_dissolved_concentration,
+    parcel_kinematics_under_ice, sabaneev_manning, solute_exclusion_factor,
+    stamukhi_surface_barrier_exchange, step_encapsulated_inventory, step_under_ice_plume_column,
+    submerged_draft_m, under_ice_vertical_diffusivity, upside_down_ekman_transport,
+    wide_channel_normal_stage, FrazilEncapsulationParams, IceParams, IceParcelPhase,
+    IceSeasonState, SeasonalIceTracker, UnderIcePlumeColumn, DEFAULT_CD_ICE_CEILING,
 };
+use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 
 #[pyfunction]
@@ -156,10 +161,250 @@ impl PySeasonalIceTracker {
     }
 }
 
+fn parse_ice_state(s: &str) -> PyResult<IceSeasonState> {
+    match s {
+        "open_summer" => Ok(IceSeasonState::OpenSummer),
+        "fall_freeze_up" => Ok(IceSeasonState::FallFreezeUp),
+        "winter_locked" => Ok(IceSeasonState::WinterLocked),
+        "spring_breakup" => Ok(IceSeasonState::SpringBreakup),
+        _ => Err(PyValueError::new_err(format!(
+            "unknown ice season state {s:?}; expected open_summer, fall_freeze_up, winter_locked or spring_breakup"
+        ))),
+    }
+}
+
+#[pyfunction]
+pub(super) fn ice_solute_exclusion(
+    open_conc: f64,
+    total_depth_m: f64,
+    ice_cover: f64,
+    ice_thickness_m: f64,
+) -> BTreeMap<String, f64> {
+    let factor = solute_exclusion_factor(total_depth_m, ice_cover, ice_thickness_m);
+    let (c_liq, col_mass) =
+        exclude_dissolved_concentration(open_conc, total_depth_m, ice_cover, ice_thickness_m);
+    [
+        ("exclusion_factor".to_owned(), factor),
+        ("liquid_conc".to_owned(), c_liq),
+        ("column_mass_per_m2".to_owned(), col_mass),
+    ]
+    .into_iter()
+    .collect()
+}
+
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+#[pyo3(signature = (
+    free_mass_kg,
+    encapsulated_mass_kg,
+    floats,
+    particulate_fraction,
+    season_state,
+    ice_cover,
+    water_temp_c,
+    dt_s,
+    frazil_scavenge_rate_per_s = 1.0 / 14_400.0,
+    landfast_cover_threshold = 0.95,
+    breakup_release_per_day = 0.07,
+))]
+pub(super) fn ice_step_encapsulated_inventory(
+    free_mass_kg: f64,
+    encapsulated_mass_kg: f64,
+    floats: bool,
+    particulate_fraction: f64,
+    season_state: &str,
+    ice_cover: f64,
+    water_temp_c: f64,
+    dt_s: f64,
+    frazil_scavenge_rate_per_s: f64,
+    landfast_cover_threshold: f64,
+    breakup_release_per_day: f64,
+) -> PyResult<(f64, f64)> {
+    let st = parse_ice_state(season_state)?;
+    let p = FrazilEncapsulationParams {
+        frazil_scavenge_rate_per_s,
+        landfast_cover_threshold,
+        breakup_release_per_day,
+    };
+    Ok(step_encapsulated_inventory(
+        free_mass_kg,
+        encapsulated_mass_kg,
+        floats,
+        particulate_fraction,
+        st,
+        ice_cover,
+        water_temp_c,
+        dt_s,
+        &p,
+    ))
+}
+
+#[pyfunction]
+#[pyo3(signature = (encapsulated, season_state, ice_cover, water_velocity_m_s, floe_drift_m_s, dt_s, landfast_threshold = 0.95))]
+pub(super) fn ice_parcel_kinematics(
+    encapsulated: bool,
+    season_state: &str,
+    ice_cover: f64,
+    water_velocity_m_s: f64,
+    floe_drift_m_s: f64,
+    dt_s: f64,
+    landfast_threshold: f64,
+) -> PyResult<(f64, f64)> {
+    let st = parse_ice_state(season_state)?;
+    let phase = if encapsulated {
+        IceParcelPhase::Encapsulated
+    } else {
+        IceParcelPhase::FreeWater
+    };
+    Ok(parcel_kinematics_under_ice(
+        phase,
+        st,
+        ice_cover,
+        water_velocity_m_s,
+        floe_drift_m_s,
+        dt_s,
+        landfast_threshold,
+    ))
+}
+
+#[pyfunction]
+#[pyo3(signature = (ice_cover, wind_speed_m_s, kz_background_m2_s = 1e-6, kz_wind_coeff = 2e-5, paddle_peak_boost = 2.4))]
+pub(super) fn ice_plume_vertical_diffusivity(
+    ice_cover: f64,
+    wind_speed_m_s: f64,
+    kz_background_m2_s: f64,
+    kz_wind_coeff: f64,
+    paddle_peak_boost: f64,
+) -> f64 {
+    under_ice_vertical_diffusivity(
+        ice_cover,
+        wind_speed_m_s,
+        kz_background_m2_s,
+        kz_wind_coeff,
+        paddle_peak_boost,
+    )
+}
+
+#[pyfunction]
+#[pyo3(signature = (u_plume_m_s, v_plume_m_s, coriolis_f_per_s, cd_ice = DEFAULT_CD_ICE_CEILING))]
+pub(super) fn ice_upside_down_ekman(
+    u_plume_m_s: f64,
+    v_plume_m_s: f64,
+    coriolis_f_per_s: f64,
+    cd_ice: f64,
+) -> (f64, f64) {
+    upside_down_ekman_transport(u_plume_m_s, v_plume_m_s, cd_ice, coriolis_f_per_s)
+}
+
+#[pyfunction]
+#[pyo3(signature = (h_plume_inshore_m, h_keel_m, width_m, rho_plume_kg_m3 = 1001.0, rho_ambient_kg_m3 = 1025.0, cd_orifice = 0.62))]
+pub(super) fn ice_stamukhi_barrier_exchange(
+    h_plume_inshore_m: f64,
+    h_keel_m: f64,
+    width_m: f64,
+    rho_plume_kg_m3: f64,
+    rho_ambient_kg_m3: f64,
+    cd_orifice: f64,
+) -> (f64, f64) {
+    stamukhi_surface_barrier_exchange(
+        h_plume_inshore_m,
+        h_keel_m,
+        width_m,
+        rho_plume_kg_m3,
+        rho_ambient_kg_m3,
+        cd_orifice,
+    )
+}
+
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+#[pyo3(signature = (
+    area_m2,
+    h_upper_m,
+    h_lower_m,
+    u_upper_m_s,
+    s_upper_psu,
+    s_lower_psu,
+    dt_s,
+    ice_cover,
+    wind_speed_m_s,
+    q_river_in_m3_s,
+    s_river_psu = 0.0,
+    h_keel_m = 15.0,
+    barrier_width_m = 1000.0,
+    cd_ice = DEFAULT_CD_ICE_CEILING,
+    cd_interface = 0.001,
+    kz_background_m2_s = 1e-6,
+    kz_wind_coeff = 2e-5,
+    paddle_peak_boost = 2.4,
+))]
+pub(super) fn ice_step_plume_column(
+    area_m2: f64,
+    h_upper_m: f64,
+    h_lower_m: f64,
+    u_upper_m_s: f64,
+    s_upper_psu: f64,
+    s_lower_psu: f64,
+    dt_s: f64,
+    ice_cover: f64,
+    wind_speed_m_s: f64,
+    q_river_in_m3_s: f64,
+    s_river_psu: f64,
+    h_keel_m: f64,
+    barrier_width_m: f64,
+    cd_ice: f64,
+    cd_interface: f64,
+    kz_background_m2_s: f64,
+    kz_wind_coeff: f64,
+    paddle_peak_boost: f64,
+) -> BTreeMap<String, f64> {
+    let col = UnderIcePlumeColumn {
+        area_m2,
+        h_upper_m,
+        h_lower_m,
+        u_upper_m_s,
+        s_upper_psu,
+        s_lower_psu,
+    };
+    let (nxt, q_out, kz) = step_under_ice_plume_column(
+        col,
+        dt_s,
+        ice_cover,
+        wind_speed_m_s,
+        q_river_in_m3_s,
+        s_river_psu,
+        h_keel_m,
+        barrier_width_m,
+        cd_ice,
+        cd_interface,
+        kz_background_m2_s,
+        kz_wind_coeff,
+        paddle_peak_boost,
+    );
+    [
+        ("h_upper_m".to_owned(), nxt.h_upper_m),
+        ("h_lower_m".to_owned(), nxt.h_lower_m),
+        ("u_upper_m_s".to_owned(), nxt.u_upper_m_s),
+        ("s_upper_psu".to_owned(), nxt.s_upper_psu),
+        ("s_lower_psu".to_owned(), nxt.s_lower_psu),
+        ("stamukhi_underflow_m3_s".to_owned(), q_out),
+        ("kz_m2_s".to_owned(), kz),
+    ]
+    .into_iter()
+    .collect()
+}
+
 pub(super) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(ice_sabaneev_manning, m)?)?;
     m.add_function(wrap_pyfunction!(ice_composite_manning, m)?)?;
     m.add_function(wrap_pyfunction!(ice_wide_normal_stage, m)?)?;
+    m.add_function(wrap_pyfunction!(ice_solute_exclusion, m)?)?;
+    m.add_function(wrap_pyfunction!(ice_step_encapsulated_inventory, m)?)?;
+    m.add_function(wrap_pyfunction!(ice_parcel_kinematics, m)?)?;
+    m.add_function(wrap_pyfunction!(ice_plume_vertical_diffusivity, m)?)?;
+    m.add_function(wrap_pyfunction!(ice_upside_down_ekman, m)?)?;
+    m.add_function(wrap_pyfunction!(ice_stamukhi_barrier_exchange, m)?)?;
+    m.add_function(wrap_pyfunction!(ice_step_plume_column, m)?)?;
     m.add_class::<PySeasonalIceTracker>()?;
     Ok(())
 }

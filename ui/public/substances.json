@@ -596,7 +596,7 @@
    "id": "mercury",
    "name": "Mercury",
    "kind": "metal",
-   "note": "Inorganic mercury, as from old mines' tailings. It sticks to the mud; the part methylated builds up in fish.",
+   "note": "Inorganic mercury, as from old mines' tailings or soil erosion. It sticks to the mud and remains largely inert in oxygenated channels, but anaerobic microbes methylate it into bioavailable methylmercury in warm, low-oxygen waters.",
    "amount": {
     "unit": "kg",
     "default": 1.0
@@ -618,11 +618,20 @@
      "unit": "kg",
      "engine": 5,
      "display": 1.0
+    },
+    {
+     "id": "methylmercury",
+     "name": "Methylmercury (bioavailable)",
+     "unit": "kg",
+     "engine": 7,
+     "display": 1.0
     }
    ],
    "sources": [
     "ref:allison2005",
-    "ref:epa2001mehg"
+    "ref:epa2001mehg",
+    "ref:ullrich2001",
+    "ref:guimaraes2000"
    ],
    "kd_l_kg": 199526.0,
    "risk": {
@@ -636,6 +645,13 @@
    "carrier": {
     "id": "mercury",
     "oxygen": 0.0
+   },
+   "transformation": {
+    "id": "methylmercury",
+    "do_threshold_mg_l": 2.0,
+    "k20_anoxic_per_day": 0.015,
+    "k20_oxic_per_day": 0.0001,
+    "theta": 1.07
    }
   },
   {

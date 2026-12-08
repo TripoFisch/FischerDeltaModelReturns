@@ -32,8 +32,8 @@ Checked: FAO's page of the paper, 26 Nov 2026
 
 Used in:
 
-- `crates/fdmr-math/src/fate.rs:763`: The solar constant, W/m² (FAO-56, ref:allen1998fao56).
-- `crates/fdmr-math/src/fate.rs:771`: ref:allen1998fao56). 0 at night.
+- `crates/fdmr-math/src/fate.rs:850`: The solar constant, W/m² (FAO-56, ref:allen1998fao56).
+- `crates/fdmr-math/src/fate.rs:858`: ref:allen1998fao56). 0 at night.
 - `python/fdmr_plugins/registry.py:78`: "FAO-56 clear-sky sunlight (ref:allen1998fao56)",
 - `python/fdmr_plugins/registry.py:423`: "8-7, k_l 0.042 cm2/cal (ref:bowie1985); FAO-56 clear-sky sunlight (ref:allen1998fao56); "
 - `python/fdmr_plugins/river_routing/heat.py:18`: the surface is FAO-56's clear-sky radiation (Allen et al. 1998, ref:allen1998fao56, Crop
@@ -53,21 +53,21 @@ Used in:
 - `substances/substances.toml:313`: kd = { value = 50_119.0, source = "ref:allison2005" }  # 10^4.7 L/kg
 - `substances/substances.toml:314`: sources = ["ref:allison2005", "ref:epa2002criteria"]
 - `substances/substances.toml:327`: kd = { value = 199_526.0, source = "ref:allison2005" }  # 10^5.3 L/kg, mercury(II)
-- `substances/substances.toml:328`: sources = ["ref:allison2005", "ref:epa2001mehg"]
-- `substances/substances.toml:337`: coefficients on suspended matter (ref:allison2005, Table 5, the median of
-- `substances/substances.toml:351`: kd = { value = 125_893.0, source = "ref:allison2005" }  # 10^5.1 L/kg
-- `substances/substances.toml:352`: sources = ["ref:allison2005", "ref:epa_nrwqc_aquatic"]
-- `substances/substances.toml:365`: kd = { value = 100_000.0, source = "ref:allison2005" }  # 10^5.0 L/kg
-- `substances/substances.toml:366`: sources = ["ref:allison2005", "ref:epa2016cd"]
-- `substances/substances.toml:378`: units of cadmium's, ref:allison2005), and none of them breaks down. Its
-- `substances/substances.toml:388`: kd = { value = 100_000.0, source = "ref:allison2005" }
-- `substances/substances.toml:389`: sources = ["ref:epa1992ironmtn", "ref:allison2005", "ref:epa2016cd"]
-- `substances/substances.toml:401`: k20_per_day = { value = 0.0, source = "ref:allison2005", note = "a metal does not break down" }
-- `substances/substances.toml:402`: theta = { value = 1.0, source = "ref:allison2005" }
-- `substances/substances.toml:403`: oxygen = { value = 0.0, source = "ref:allison2005" }
-- `substances/substances.toml:410`: k20_per_day = { value = 0.0, source = "ref:allison2005", note = "a metal does not break down" }
-- `substances/substances.toml:411`: theta = { value = 1.0, source = "ref:allison2005" }
-- `substances/substances.toml:412`: oxygen = { value = 0.0, source = "ref:allison2005" }
+- `substances/substances.toml:328`: sources = ["ref:allison2005", "ref:epa2001mehg", "ref:ullrich2001", "ref:guimaraes2000"]
+- `substances/substances.toml:345`: coefficients on suspended matter (ref:allison2005, Table 5, the median of
+- `substances/substances.toml:359`: kd = { value = 125_893.0, source = "ref:allison2005" }  # 10^5.1 L/kg
+- `substances/substances.toml:360`: sources = ["ref:allison2005", "ref:epa_nrwqc_aquatic"]
+- `substances/substances.toml:373`: kd = { value = 100_000.0, source = "ref:allison2005" }  # 10^5.0 L/kg
+- `substances/substances.toml:374`: sources = ["ref:allison2005", "ref:epa2016cd"]
+- `substances/substances.toml:386`: units of cadmium's, ref:allison2005), and none of them breaks down. Its
+- `substances/substances.toml:396`: kd = { value = 100_000.0, source = "ref:allison2005" }
+- `substances/substances.toml:397`: sources = ["ref:epa1992ironmtn", "ref:allison2005", "ref:epa2016cd"]
+- `substances/substances.toml:409`: k20_per_day = { value = 0.0, source = "ref:allison2005", note = "a metal does not break down" }
+- `substances/substances.toml:410`: theta = { value = 1.0, source = "ref:allison2005" }
+- `substances/substances.toml:411`: oxygen = { value = 0.0, source = "ref:allison2005" }
+- `substances/substances.toml:418`: k20_per_day = { value = 0.0, source = "ref:allison2005", note = "a metal does not break down" }
+- `substances/substances.toml:419`: theta = { value = 1.0, source = "ref:allison2005" }
+- `substances/substances.toml:420`: oxygen = { value = 0.0, source = "ref:allison2005" }
 
 ## anderson1982
 
@@ -78,7 +78,7 @@ Checked: Crossref record of the DOI, 29 Nov 2026
 Used in:
 
 - `crates/fdmr-compute/src/backtrace.rs:9`: are (Anderson 1982, ref:anderson1982; Thomson 1987, ref:thomson1987;
-- `crates/fdmr-compute/src/mesh/mod.rs:1324`: ref:anderson1982; the well-mixed condition, Thomson 1987,
+- `crates/fdmr-compute/src/mesh/mod.rs:1325`: ref:anderson1982; the well-mixed condition, Thomson 1987,
 - `python/fdmr_plugins/registry.py:291`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
 - `python/fdmr_plugins/registry.py:379`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
 
@@ -132,8 +132,8 @@ Checked: Report read, Tables 1 and 2 and pp. 2-4, 30 Nov 2026
 Used in:
 
 - `crates/fdmr-math/src/biology.rs:10`: ref:arcement1989);
-- `crates/fdmr-math/src/biology.rs:200`: Extra Manning roughness `delta n` at full state (`state == 1.0`) (ref:arcement1989).
-- `crates/fdmr-math/src/fate.rs:853`: ref:arcement1989). The bank's n is its type's (substances/banks.toml); a
+- `crates/fdmr-math/src/biology.rs:314`: Extra Manning roughness `delta n` at full state (`state == 1.0`) (ref:arcement1989).
+- `crates/fdmr-math/src/fate.rs:940`: ref:arcement1989). The bank's n is its type's (substances/banks.toml); a
 - `python/fdmr_plugins/registry.py:229`: "type's n by its material and vegetation, Arcement and Schneider 1989 Tables 1 and 2 (ref:arcement1989); "
 - `python/fdmr_plugins/registry.py:925`: "(extra Manning n, ref:arcement1989; cross-section blockage, ref:chow1959; Beer-Lambert light and "
 - `substances/banks.toml:17`: from USGS's guide (ref:arcement1989): Table 1's base value for the material
@@ -226,7 +226,7 @@ Used in:
 - `regions/sf-bay-delta/places.toml:47`: (ref:sfbrwqcb2015se, Table 5).
 - `regions/sf-bay-delta/places.toml:54`: criterion_mg_kg = { value = 8.0, source = "ref:sfbrwqcb2015se" }
 - `regions/sf-bay-delta/places.toml:55`: criterion_ug_l = { value = 0.5, source = "ref:sfbrwqcb2015se" }
-- `substances/substances.toml:420`: selenium is about 10% of the total in the North Bay, ref:sfbrwqcb2015se,
+- `substances/substances.toml:428`: selenium is about 10% of the total in the North Bay, ref:sfbrwqcb2015se,
 
 ## barnard2006
 
@@ -280,6 +280,20 @@ Used in:
 - `tools/validation/survey_wq/observations.py:10`: the other surveys through LTMRdata (ref:ltmrdata): FMWT, STN, SKT, SLS,
 - `tools/validation_doc.py:389`: return {"ltmrdata-github": "ref:ltmrdata", "cdfw-cvas": "ref:cdfw_cvas", "cdfw-bay-study": "ref:cdfw_baystudy",
 
+## battjes1978
+
+Battjes, J. A., and Janssen, J. P. F. M. (1978). Energy loss and set-up due to breaking of random waves. Proceedings of the 16th International Conference on Coastal Engineering, ASCE, Hamburg, pp. 569-587. https://doi.org/10.1061/9780872621909.034
+
+*Energy-flux wave shoaling paired with depth-limited breaking dissipation H_m = gamma h across shallow coastal bars and shoals (#263).*
+
+Checked: Crossref record of the DOI (title, authors, proceedings, year), 8 Dec 2026
+
+Used in:
+
+- `crates/fdmr-math/src/waves.rs:3`: Pure reduced-order 1D/2D coastal bar wave mechanics (`ref:battjes1978`), with zero
+- `crates/fdmr-math/src/waves.rs:14`: (`H_s <= gamma_b * h`; `#263`, `ref:battjes1978`).
+- `crates/fdmr-math/src/waves.rs:74`: Battjes-Janssen depth-limited breaking `H_s <= gamma_b * depth_local_m` (`#263`, `ref:battjes1978`).
+
 ## beltaos1995
 
 Beltaos, S. (ed.) (1995). River Ice Jams. Water Resources Publications, Highlands Ranch, Colorado. https://openlibrary.org/books/OL1106875M/River_ice_jams
@@ -296,6 +310,7 @@ Used in:
 - `crates/fdmr-math/src/ice.rs:54`: (`ref:sabaneev1948`, `ref:beltaos1995`) for partial or full floating ice cover
 - `crates/fdmr-math/src/ice.rs:96`: along bed slope `slope` under floating ice cover (`ref:beltaos1995`).
 - `crates/fdmr-math/src/ice.rs:140`: Discharge surge ratio `Q / Q_lock` triggering mechanical breakup (`ref:beltaos1995`).
+- `crates/fdmr-math/src/ice.rs:360`: (`>= 1.0`) for dissolved chemicals rejected from the ice crystal lattice (`#275`, `ref:beltaos1995`).
 
 ## bergsutula2015
 
@@ -308,7 +323,7 @@ Checked: The report read (Table 5.1 and section 5), 27 Nov 2026
 Used in:
 
 - `crates/fdmr-math/src/biology.rs:22`: temperature-salinity bloom gates (`bloom_class`, ref:bergsutula2015).
-- `crates/fdmr-math/src/biology.rs:110`: salinity (psu) (ref:bergsutula2015):
+- `crates/fdmr-math/src/biology.rs:224`: salinity (psu) (ref:bergsutula2015):
 - `python/fdmr_plugins/registry.py:365`: "ref:bergsutula2015; Lehman et al. 2005, ref:lehman2005; Kurobe et al. 2022, ref:kurobe2022; "
 - `regions/sf-bay-delta/blooms.toml:41`: ref:bergsutula2015, Table 5.1, p. 49). Below the first: unlikely; between:
 
@@ -361,9 +376,9 @@ Checked: Page images read, 29 Nov 2026
 Used in:
 
 - `crates/fdmr-math/src/fate.rs:34`: Mancini 1978, ref:mancini1978, as Bowie et al. 1985 give it, ref:bowie1985);
-- `crates/fdmr-math/src/fate.rs:719`: (ref:bowie1985, p. 126; `arrhenius`).
-- `crates/fdmr-math/src/fate.rs:738`: Mancini's light term for faecal coliform, `k_l`, cm²/cal (ref:bowie1985,
-- `crates/fdmr-math/src/fate.rs:743`: 1985 give it, eqs. 8-10 and 8-13, ref:bowie1985): (0.8 + 0.006 p)
+- `crates/fdmr-math/src/fate.rs:806`: (ref:bowie1985, p. 126; `arrhenius`).
+- `crates/fdmr-math/src/fate.rs:825`: Mancini's light term for faecal coliform, `k_l`, cm²/cal (ref:bowie1985,
+- `crates/fdmr-math/src/fate.rs:830`: 1985 give it, eqs. 8-10 and 8-13, ref:bowie1985): (0.8 + 0.006 p)
 - `python/fdmr_plugins/registry.py:394`: "Chapra 1997 (ref:chapra1997); each rate's theta from Bowie et al. 1985 (ref:bowie1985)",
 - `python/fdmr_plugins/registry.py:408`: "(ref:bowie1985, p. 159)",
 - `python/fdmr_plugins/registry.py:414`: "(ref:bowie1985, p. 126)",
@@ -1457,13 +1472,13 @@ Used in:
 - `crates/fdmr-compute/src/network/sediment.rs:18`: (Chapra 1997, ref:chapra1997); that share's parcels settle and are
 - `crates/fdmr-math/src/biology.rs:20`: ref:chapra1997);
 - `crates/fdmr-math/src/biology.rs:38`: demand into an in-stream concentration pulse (Chapra 1997, ref:chapra1997).
-- `crates/fdmr-math/src/biology.rs:213`: released if full biomass (`state == 1.0`) decays in place after chemical herbicide spraying (ref:chapra1997).
-- `crates/fdmr-math/src/biology.rs:410`: dumping the dead organic biomass as an acute BOD pulse into dissolved oxygen (ref:chapra1997).
+- `crates/fdmr-math/src/biology.rs:327`: released if full biomass (`state == 1.0`) decays in place after chemical herbicide spraying (ref:chapra1997).
+- `crates/fdmr-math/src/biology.rs:596`: dumping the dead organic biomass as an acute BOD pulse into dissolved oxygen (ref:chapra1997).
 - `crates/fdmr-math/src/fate.rs:26`: Chapra 1997, ref:chapra1997);
 - `crates/fdmr-math/src/fate.rs:30`: Chapra 1997 Lecture 21, ref:chapra1997), reaeration by O'Connor and
-- `crates/fdmr-math/src/fate.rs:521`: Streeter-Phelps sag over the step (`sag`; Chapra 1997, ref:chapra1997).
-- `crates/fdmr-math/src/fate.rs:699`: 1997, ref:chapra1997).
-- `crates/fdmr-math/src/fate.rs:710`: its temperature factor θ: k20 θ^(T - 20) (Chapra 1997, ref:chapra1997).
+- `crates/fdmr-math/src/fate.rs:595`: Streeter-Phelps sag over the step (`sag`; Chapra 1997, ref:chapra1997).
+- `crates/fdmr-math/src/fate.rs:786`: 1997, ref:chapra1997).
+- `crates/fdmr-math/src/fate.rs:797`: its temperature factor θ: k20 θ^(T - 20) (Chapra 1997, ref:chapra1997).
 - `python/fdmr_plugins/registry.py:77`: "Chapra 1997, Surface Water-Quality Modeling, Lecture 30 (ref:chapra1997); cloud term as QUAL2K (ref:chapra2008qual2k); "
 - `python/fdmr_plugins/registry.py:217`: "Linear equilibrium partitioning as in Chapra 1997 (ref:chapra1997); settling and scour from the sediment run "
 - `python/fdmr_plugins/registry.py:340`: "Plug flow: advection without mixing along the channel (Chapra 1997, ref:chapra1997)", "fdmr_plugins.canal carried")],
@@ -1487,13 +1502,16 @@ Checked: The manual's title page read, 26 Nov 2026
 
 Used in:
 
+- `contract/x-biology.toml:65`: meaning = "Volumetric dissolved-oxygen drawdown rate from inundated canopy leaf-litter and benthic respiration (#278, ref:chapra2008qual2k, ref:guimaraes2000)."
 - `crates/fdmr-math/src/biology.rs:17`: ref:chapra2008qual2k);
 - `crates/fdmr-math/src/biology.rs:30`: 1/m (Chapra et al. 2008, ref:chapra2008qual2k).
 - `crates/fdmr-math/src/biology.rs:34`: m²/kg (0.014 L/mg/m = 14.0 m²/kg; Chapra et al. 2008, ref:chapra2008qual2k).
-- `crates/fdmr-math/src/biology.rs:135`: (Chapra et al. 2008, ref:chapra2008qual2k).
+- `crates/fdmr-math/src/biology.rs:128`: reaeration (`#278`, `ref:chapra2008qual2k`, `ref:guimaraes2000`).
+- `crates/fdmr-math/src/biology.rs:249`: (Chapra et al. 2008, ref:chapra2008qual2k).
+- `crates/fdmr-math/src/biology.rs:330`: `#278`, `ref:chapra2008qual2k`, `ref:guimaraes2000`).
 - `crates/fdmr-math/src/fate.rs:32`: QUAL2K gives them (ref:chapra2008qual2k);
-- `crates/fdmr-math/src/fate.rs:718`: ref:chapra2008qual2k). Its temperature factor θ is 1.022 to 1.024
-- `crates/fdmr-math/src/fate.rs:729`: (APHA's equation, QUAL2K eq. 153, ref:chapra2008qual2k). Salt water holds less.
+- `crates/fdmr-math/src/fate.rs:805`: ref:chapra2008qual2k). Its temperature factor θ is 1.022 to 1.024
+- `crates/fdmr-math/src/fate.rs:816`: (APHA's equation, QUAL2K eq. 153, ref:chapra2008qual2k). Salt water holds less.
 - `python/fdmr_plugins/registry.py:77`: "Chapra 1997, Surface Water-Quality Modeling, Lecture 30 (ref:chapra1997); cloud term as QUAL2K (ref:chapra2008qual2k); "
 - `python/fdmr_plugins/registry.py:413`: "O'Connor and Dobbins 1958, as QUAL2K gives it (eq. 156, ref:chapra2008qual2k); theta 1.024 "
 - `python/fdmr_plugins/registry.py:463`: "APHA's equation as QUAL2K gives it (eq. 153, ref:chapra2008qual2k)",
@@ -1523,9 +1541,9 @@ Used in:
 
 - `crates/fdmr-math/src/biology.rs:12`: ref:chow1959; vegetation canopy drag, `ref:schism_vegetation`);
 - `crates/fdmr-math/src/biology.rs:26`: (Chow 1959, ref:chow1959).
-- `crates/fdmr-math/src/biology.rs:202`: Cross-sectional area blockage fraction `delta A / A` at full state (ref:chow1959).
-- `crates/fdmr-math/src/fate.rs:837`: ref:chow1959), the hydraulic radius taken as the depth (a wide channel).
-- `crates/fdmr-math/src/fate.rs:852`: 136, ref:chow1959; as Arcement and Schneider 1989 summarize it, p. 2,
+- `crates/fdmr-math/src/biology.rs:316`: Cross-sectional area blockage fraction `delta A / A` at full state (ref:chow1959).
+- `crates/fdmr-math/src/fate.rs:924`: ref:chow1959), the hydraulic radius taken as the depth (a wide channel).
+- `crates/fdmr-math/src/fate.rs:939`: 136, ref:chow1959; as Arcement and Schneider 1989 summarize it, p. 2,
 - `python/fdmr_plugins/registry.py:66`: "Chow 1959, Open-Channel Hydraulics, chapters 5-6 (ref:chow1959); each region's width, slope and roughness "
 - `python/fdmr_plugins/registry.py:228`: "(ref:chow1959); the composite n of Horton and Einstein (Chow 1959 p. 136, ref:chow1959); each bank "
 - `python/fdmr_plugins/registry.py:228`: "(ref:chow1959); the composite n of Horton and Einstein (Chow 1959 p. 136, ref:chow1959); each bank "
@@ -1566,6 +1584,7 @@ Checked: Article read (a State Water Board exhibit copy), Fig. 2 checked on the 
 
 Used in:
 
+- `contract/x-sediment.toml:5`: extinction, ref:partheniades1965, ref:cloern1987) from slow coarse bedload
 - `python/fdmr_plugins/registry.py:424`: "San Francisco Bay's extinction, ke = 0.77 + 0.06 SPM (Cloern 1987, ref:cloern1987)",
 - `python/tests/test_places.py:46`: ke0 = { value = 0.77, source = "ref:cloern1987" }
 - `python/tests/test_places.py:47`: ke_per_ssc = { value = 0.06, source = "ref:cloern1987" }
@@ -1765,7 +1784,7 @@ Checked: Full text read (open access), appendix B and Table 2 checked on the pag
 
 Used in:
 
-- `crates/fdmr-math/src/fate.rs:213`: ref:dedominicis2013, eq. B15 and Table 2, C2 = 1.6e-6 /s).
+- `crates/fdmr-math/src/fate.rs:218`: ref:dedominicis2013, eq. B15 and Table 2, C2 = 1.6e-6 /s).
 - `python/fdmr_plugins/registry.py:431`: "Mackay et al. 1979, as MEDSLIK-II gives it (De Dominicis et al. 2013, ref:dedominicis2013, "
 - `python/fdmr_plugins/registry.py:877`: "and Shiu 1980's law unchecked; MEDSLIK-II has no dissolution term (ref:dedominicis2013)",
 - `substances/substances.toml:36`: et al. 1979 as MEDSLIK-II gives it, ref:dedominicis2013), up to its
@@ -1955,6 +1974,21 @@ Used in:
 
 - `python/fdmr_runner/pool_water.py:18`: (Douglas and Peucker 1973, ref:douglas1973), so the map can draw the pool's
 
+## east2015
+
+East, A. E., Pess, G. R., Bountry, J. A., Magirl, C. S., Ritchie, A. C., Logan, J. B., Randle, T. J., Mastin, M. C., Minear, J. T., Duda, J. J., Liermann, M. C., McHenry, M. L., Beechie, T. J., and Shafroth, P. B. (2015). Large-scale dam removal on the Elwha River, Washington, USA: River channel and floodplain geomorphic change. Geomorphology 228, 765-786. https://doi.org/10.1016/j.geomorph.2014.08.028
+
+*Field benchmark of two-speed dam-removal sediment release (~20 million m3 stored sediment): immediate washload silt/clay coastal turbidity pulse followed by multi-month/year coarse sand-and-gravel bedload aggradation, bar braiding, and coastal delta progradation (#277).*
+
+Checked: Crossref record of the DOI (title, authors, journal, volume, pages, year), 8 Dec 2026
+
+Used in:
+
+- `contract/x-sediment.toml:7`: ref:meyerpeter1948, ref:wongparker2006, ref:east2015). Zero biological or
+- `crates/fdmr-math/src/sediment.rs:3`: Large sediment pulses (`ref:east2015`) bifurcate sharply by grain size:
+- `crates/fdmr-math/src/sediment.rs:63`: coarse_d50_m: 0.032, // 32 mm gravel/cobble bedload fraction (ref:east2015)
+- `crates/fdmr-math/src/sediment.rs:106`: Optional dam at the downstream face of a reach (`#277`, `ref:east2015`).
+
 ## egbert2002
 
 Egbert, G. D., and Erofeeva, S. Y. (2002). Efficient inverse modeling of barotropic ocean tides. Journal of Atmospheric and Oceanic Technology 19(2), 183-204. https://doi.org/10.1175/1520-0426(2002)019<0183:EIMOBO>2.0.CO;2
@@ -2048,7 +2082,7 @@ Used in:
 - `crates/fdmr-math/src/fate.rs:28`: (Fingas 2013, ref:fingas2013);
 - `crates/fdmr-math/src/fate.rs:41`: How evaporation grows with time (Fingas 2013, ref:fingas2013): most oils
 - `crates/fdmr-math/src/fate.rs:51`: water's temperature T, °C (Fingas 2013, ref:fingas2013), up to `most`.
-- `python/fdmr_plugins/registry.py:399`: "Fingas 2013 (ref:fingas2013), eqs. 33-37 and Table 2; each oil's a and b from NOAA's ADIOS Oil "
+- `python/fdmr_plugins/registry.py:399`: "Fingas 2013 (ref:fingas2013), eqs. 33-37 and Table 2; ice encapsulation Fingas and Hollebone 2003 (ref:fingashollebone2003); each oil's a and b from NOAA's ADIOS Oil "
 - `substances/substances.toml:25`: on slicks 1.5 mm thick (ref:fingas2013, p. 112) and have no sourced
 - `substances/substances.toml:72`: sources = ["ref:adios_ec00507", "ref:fingas2013"]
 - `substances/substances.toml:90`: about three times faster at 15 C (ref:fingas2013, Table 2): diesels differ.
@@ -2056,6 +2090,23 @@ Used in:
 - `substances/substances.toml:109`: evaporation = { law = "logarithmic", a = 13.2, b = 0.21, most = 1.0, source = "ref:fingas2013" }  # Table 2, p. 112
 - `substances/substances.toml:110`: sources = ["ref:adios_ad02153", "ref:fingas2013"]
 - `substances/substances.toml:167`: sources = ["ref:adios_ec01955", "ref:fingas2013"]
+
+## fingashollebone2003
+
+Fingas, M. F., and Hollebone, B. P. (2003). Review of behaviour of oil in freezing environments. Marine Pollution Bulletin 47(9-12), 333-340. https://doi.org/10.1016/S0025-326X(03)00210-8
+
+*Oil encapsulation in growing frazil and sheet ice halts evaporation and weathering over winter until thermal spring melt-out channels and breakup release fresh-volatility oil downstream (#275).*
+
+Checked: Crossref record of the DOI (title, authors, journal, volume, pages, year), 8 Dec 2026
+
+Used in:
+
+- `contract/x-ice.toml:55`: meaning = "Share of floating or particulate pollutant mass trapped inside the ice lid with weathering clocks frozen (#275, ref:fingashollebone2003)."
+- `crates/fdmr-math/src/fate.rs:208`: Whether the parcel is frozen inside frazil/sheet ice (`#275`, `ref:fingashollebone2003`),
+- `crates/fdmr-math/src/ice.rs:395`: Phase state of a pollutant parcel in a freezing river (`#275`, `ref:fingashollebone2003`).
+- `crates/fdmr-math/src/ice.rs:427`: across one step `dt_s` under `season_state` (`#275`, `ref:fingashollebone2003`).
+- `crates/fdmr-math/src/ice.rs:482`: effective weathering `dt` is identically `0.0` ("Tupperware effect", `ref:fingashollebone2003`);
+- `python/fdmr_plugins/registry.py:399`: "Fingas 2013 (ref:fingas2013), eqs. 33-37 and Table 2; ice encapsulation Fingas and Hollebone 2003 (ref:fingashollebone2003); each oil's a and b from NOAA's ADIOS Oil "
 
 ## fischer1966
 
@@ -2138,14 +2189,14 @@ Checked: Crossref record of the DOI (title, 1979); Open Library ISBN record, 26 
 Used in:
 
 - `contract/x-confluence.toml:6`: throttled by Munk-Anderson bulk Richardson damping (ref:fischer1979,
-- `crates/fdmr-compute/src/network/banks.rs:103`: lateral mixing 0.6 d u* (Fischer et al. 1979, ref:fischer1979), u* by
+- `crates/fdmr-compute/src/network/banks.rs:104`: lateral mixing 0.6 d u* (Fischer et al. 1979, ref:fischer1979), u* by
 - `crates/fdmr-math/src/confluence.rs:4`: (`ref:fischer1979`, ch. 5) with Munk and Anderson's Richardson-number stability
 - `crates/fdmr-math/src/confluence.rs:76`: `ref:fischer1979`) between two parallel lane blocks sharing side-port length `dx_m`.
 - `crates/fdmr-math/src/confluence.rs:92`: `ref:fischer1979`, ch. 5) for parallel lanes entering side-by-side.
 - `crates/fdmr-math/src/dispersion.rs:4`: Coastal Waters* (Academic Press, 1979; ref:fischer1979), chapter 5; Fischer,
 - `crates/fdmr-math/src/fate.rs:36`: (`bank_meeting_rate`; Fischer et al. 1979, ref:fischer1979).
-- `crates/fdmr-math/src/fate.rs:819`: channels, 0.6 d u* (ref:fischer1979, `transverse_mixing`).
-- `crates/fdmr-math/src/fate.rs:829`: 1979, section 5.1, ref:fischer1979), `d` the depth, m, `u_star` the shear
+- `crates/fdmr-math/src/fate.rs:906`: channels, 0.6 d u* (ref:fischer1979, `transverse_mixing`).
+- `crates/fdmr-math/src/fate.rs:916`: 1979, section 5.1, ref:fischer1979), `d` the depth, m, `u_star` the shear
 - `crates/fdmr-math/src/layered.rs:1687`: Fischer `E_t = alpha * h * u_*` (`ref:fischer1979`), Munk-Anderson Richardson damping
 - `python/fdmr_plugins/fvcom/mesh.py:462`: ELDER = 5.93  # Elder's K = 5.93 H u* (Elder 1959, ref:elder1959; Fischer et al. 1979, ref:fischer1979)
 - `python/fdmr_plugins/fvcom/mesh.py:463`: DRAG = 0.0025  # bed drag coefficient Cd, u* = sqrt(Cd) |u| (Fischer et al. 1979, ref:fischer1979)
@@ -2169,7 +2220,7 @@ Checked: Crossref record of the DOI, 29 Nov 2026
 Used in:
 
 - `crates/fdmr-compute/src/backtrace.rs:10`: Flesch, Wilson and Yee 1995, ref:flesch1995). At a junction, water traced
-- `crates/fdmr-compute/src/mesh/mod.rs:1326`: Yee 1995, ref:flesch1995). A parcel that leaves by the open sea came
+- `crates/fdmr-compute/src/mesh/mod.rs:1327`: Yee 1995, ref:flesch1995). A parcel that leaves by the open sea came
 - `python/fdmr_plugins/registry.py:291`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
 - `python/fdmr_plugins/registry.py:379`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
 
@@ -2275,7 +2326,7 @@ Used in:
 - `crates/fdmr-compute/src/series.rs:232`: A copy with every field tidally filtered (Godin's filter, ref:godin1972), element by
 - `crates/fdmr-math/src/signal.rs:149`: Godin's three running means, h (Godin 1972, ref:godin1972).
 - `crates/fdmr-math/src/signal.rs:161`: (Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press). The
-- `crates/fdmr-py/src/lib.rs:115`: Godin's tidal filter (`fdmr_math::signal::godin`, ref:godin1972): the subtidal
+- `crates/fdmr-py/src/lib.rs:117`: Godin's tidal filter (`fdmr_math::signal::godin`, ref:godin1972): the subtidal
 - `docs/format.md:175`: `sediment_checks` (a network reach with a sediment run): for each station, the model's SSC at the station's channel against the station's turbidity turned into SSC through its part of the region's rel
 - `docs/format.md:238`: The cycle's `shadow.json` (beside index.json, published with a network reach whose region's `dsm2.toml` has `[shadow] days`; `fdmr_runner.shadow`, issue #120) is our own solver run beside DSM2's HYDRO
 - `python/fdmr_plugins/fvcom/correct.py:238`: (Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press).
@@ -2342,6 +2393,25 @@ Used in:
 - `docs/design/salt-wedge.md:226`: | Grubert 1990 (ref:grubert1990), as quoted in Krvavica et al. 2016, p. 19 | E = 2.4 λ^(3/2)/Ri, λ = (2λi + λb)/2, valid 3.5 < Ri < 20 | half the observed E (median ratio 0.51); no skill in log E |
 - `docs/design/salt-wedge.md:671`: ref:grubert1990, ref:cenedese2010: entrainment laws, used as quoted (not read).
 - `tools/validation/salt_wedge/rjecina.py:9`: Grubert** (1990, ref:grubert1990, as quoted in Krvavica et al. 2016, p. 19):
+
+## guimaraes2000
+
+Guimarães, J. R. D., Meili, M., Hylander, L. D., de Castro e Silva, E., Roulet, M., Mauro, J. B. N., and de Lemos, R. A. (2000). Mercury net methylation in five tropical flood plain regions of Brazil: high in the root zone of floating macrophyte mats but low in surface sediments and flooded soils. The Science of the Total Environment 261(1-3), 99-107. https://doi.org/10.1016/S0048-9697(00)00628-8
+
+*Measured net mercury methylation rates (~1-3%/day) in warm inundated tropical floodplain root/litter zones where respiration drives local hypoxia (#278).*
+
+Checked: Crossref record of the DOI (title, authors, journal, volume, pages, year), 8 Dec 2026
+
+Used in:
+
+- `contract/x-biology.toml:65`: meaning = "Volumetric dissolved-oxygen drawdown rate from inundated canopy leaf-litter and benthic respiration (#278, ref:chapra2008qual2k, ref:guimaraes2000)."
+- `crates/fdmr-math/src/biology.rs:128`: reaeration (`#278`, `ref:chapra2008qual2k`, `ref:guimaraes2000`).
+- `crates/fdmr-math/src/biology.rs:330`: `#278`, `ref:chapra2008qual2k`, `ref:guimaraes2000`).
+- `crates/fdmr-math/src/fate.rs:309`: `ref:ullrich2001`; Guimaraes et al. 2000, `ref:guimaraes2000`).
+- `crates/fdmr-py/src/lib.rs:2651`: `(water_temp_c, do_mg_l, dt_s)` (`#278`, `ref:ullrich2001`, `ref:guimaraes2000`).
+- `python/fdmr_plugins/registry.py:446`: "(ref:epa2001mehg), the share methylated from the region or anaerobic hypoxia transformation below 2 mg O2/L (#278, ref:ullrich2001, ref:guimaraes2000), and any stricter objective the region's; "
+- `substances/substances.toml:328`: sources = ["ref:allison2005", "ref:epa2001mehg", "ref:ullrich2001", "ref:guimaraes2000"]
+- `substances/substances.toml:334`: k20_anoxic_per_day = { value = 0.015, source = "ref:guimaraes2000" }
 
 ## gundlach1987
 
@@ -2533,9 +2603,9 @@ Checked: Dissertation read, chapter 3, 1 Dec 2026
 
 Used in:
 
-- `substances/substances.toml:548`: g/L of PFOS (ref:houtz2013afff, p. 53); here the geometric middle, 7.47
-- `substances/substances.toml:562`: sources = ["ref:houtz2013afff", "ref:epa2024pfos", "ref:oecd2002pfos"]
-- `substances/substances.toml:567`: mg_l = { value = 7470.0, source = "ref:houtz2013afff" }
+- `substances/substances.toml:556`: g/L of PFOS (ref:houtz2013afff, p. 53); here the geometric middle, 7.47
+- `substances/substances.toml:570`: sources = ["ref:houtz2013afff", "ref:epa2024pfos", "ref:oecd2002pfos"]
+- `substances/substances.toml:575`: mg_l = { value = 7470.0, source = "ref:houtz2013afff" }
 
 ## hutton2016
 
@@ -3035,9 +3105,9 @@ Checked: Record read, 29 Nov 2026
 Used in:
 
 - `python/fdmr_plugins/registry.py:437`: "Each pesticide's Koc from the Pesticide Properties DataBase (ref:ppdb_bifenthrin, "
-- `substances/substances.toml:467`: koc = { value = 236_610.0, source = "ref:ppdb_bifenthrin" }
-- `substances/substances.toml:468`: sources = ["ref:ppdb_bifenthrin", "ref:epa_opp_benchmarks"]
-- `substances/substances.toml:471`: half_life_days = { value = 161.0, source = "ref:ppdb_bifenthrin" }
+- `substances/substances.toml:475`: koc = { value = 236_610.0, source = "ref:ppdb_bifenthrin" }
+- `substances/substances.toml:476`: sources = ["ref:ppdb_bifenthrin", "ref:epa_opp_benchmarks"]
+- `substances/substances.toml:479`: half_life_days = { value = 161.0, source = "ref:ppdb_bifenthrin" }
 
 ## ppdb_chlorpyrifos
 
@@ -3050,9 +3120,9 @@ Checked: Record read, 29 Nov 2026
 Used in:
 
 - `python/fdmr_plugins/registry.py:438`: "ref:ppdb_chlorpyrifos); foc the region's (its places.toml)",
-- `substances/substances.toml:484`: koc = { value = 5_509.0, source = "ref:ppdb_chlorpyrifos" }
-- `substances/substances.toml:485`: sources = ["ref:ppdb_chlorpyrifos", "ref:epa_opp_benchmarks"]
-- `substances/substances.toml:488`: half_life_days = { value = 36.5, source = "ref:ppdb_chlorpyrifos" }
+- `substances/substances.toml:492`: koc = { value = 5_509.0, source = "ref:ppdb_chlorpyrifos" }
+- `substances/substances.toml:493`: sources = ["ref:ppdb_chlorpyrifos", "ref:epa_opp_benchmarks"]
+- `substances/substances.toml:496`: half_life_days = { value = 36.5, source = "ref:ppdb_chlorpyrifos" }
 
 ## liu2012dsm2
 
@@ -3076,6 +3146,23 @@ Used in:
 
 - `docs/design/salt-wedge.md:213`: | Fraser (macrotidal) | 5e-4 | MacDonald and Geyer 2004 (ref:macdonald2004), as quoted in Krvavica et al. 2016, p. 22 |
 - `docs/design/salt-wedge.md:672`: ref:sorgard1990, ref:sorgard1991, ref:macdonald2004: field friction at stationary and tidal wedges, and the three-layer model.
+
+## macdonald1991
+
+Macdonald, R. W., and Carmack, E. C. (1991). The role of large-scale under-ice topography in separating estuary and ocean on an Arctic shelf. Atmosphere-Ocean 29(1), 37-53. https://doi.org/10.1080/07055900.1991.9649391
+
+*Landfast sea ice suppresses wind mixing so buoyant river outflow spreads as a sharp under-ice freshwater layer, while deep grounded pressure-ridge keels (stamukhi) act as inverted surface barriers pooling under-ice freshwater lakes until they deepen enough to spill underneath (#274).*
+
+Checked: Crossref record of the DOI (title, authors, journal, volume, issue, pages, year), 8 Dec 2026
+
+Used in:
+
+- `contract/x-ice.toml:62`: meaning = "Submerged pressure-ridge keel draft blocking upper 0..h_keel surface plume outflow as an inverted leaky barrier (#274, ref:macdonald1991)."
+- `crates/fdmr-math/src/ice.rs:356`: Default top-ceiling quadratic drag coefficient beneath coastal sea ice (`#274`, `ref:macdonald1991`).
+- `crates/fdmr-math/src/ice.rs:508`: preserving a sharp 2-5 m under-ice freshwater pancake, `ref:macdonald1991`);
+- `crates/fdmr-math/src/ice.rs:543`: stationary sea-ice ceiling (`#274`, `ref:macdonald1991`).
+- `crates/fdmr-math/src/ice.rs:569`: ridges (*stamukhi*, keels `h_keel_m` deep; `#274`, `ref:macdonald1991`).
+- `crates/fdmr-math/src/ice.rs:616`: and *stamukhi* keel barrier outflow (`#274`, `ref:macdonald1991`).
 
 ## macwilliams2016
 
@@ -3101,7 +3188,7 @@ Checked: Citation as Bowie et al. 1985 list it, 29 Nov 2026; the paper itself no
 Used in:
 
 - `crates/fdmr-math/src/fate.rs:34`: Mancini 1978, ref:mancini1978, as Bowie et al. 1985 give it, ref:bowie1985);
-- `crates/fdmr-math/src/fate.rs:742`: Bacteria die-off rate, 1/s (Mancini 1978, ref:mancini1978, as Bowie et al.
+- `crates/fdmr-math/src/fate.rs:829`: Bacteria die-off rate, 1/s (Mancini 1978, ref:mancini1978, as Bowie et al.
 - `python/fdmr_plugins/registry.py:422`: "Mancini 1978 (ref:mancini1978), as Bowie et al. 1985 give it, eqs. 8-10 and 8-13 and Table "
 - `substances/substances.toml:131`: Bacteria die off by Mancini's law (ref:mancini1978), faster in salt water,
 - `substances/substances.toml:200`: sources = ["ref:rossman2016", "ref:metcalf2003", "ref:bowie1985", "ref:chapra1997", "ref:chapra2008qual2k", "ref:mancini1978", "ref:parker2012nh4", "ref:harwood2005"]
@@ -3278,6 +3365,21 @@ Used in:
 
 - `substances/substances.toml:120`: ref:metcalf2003, as Rossman and Huber 2016 give it, ref:rossman2016,
 - `substances/substances.toml:200`: sources = ["ref:rossman2016", "ref:metcalf2003", "ref:bowie1985", "ref:chapra1997", "ref:chapra2008qual2k", "ref:mancini1978", "ref:parker2012nh4", "ref:harwood2005"]
+
+## meyerpeter1948
+
+Meyer-Peter, E., and Müller, R. (1948). Formulas for bed-load transport. Proceedings of the 2nd Meeting of the International Association for Hydraulic Structures Research, Stockholm, pp. 39-64. (Cited as in wongparker2006.)
+
+*Excess-shear coarse bedload transport law (tau* - tau*_c)^(3/2) governing gravel and sand wave propagation (#277).*
+
+Checked: Verified via Wong and Parker 2006 reanalysis (ref:wongparker2006), 8 Dec 2026
+
+Used in:
+
+- `contract/x-sediment.toml:7`: ref:meyerpeter1948, ref:wongparker2006, ref:east2015). Zero biological or
+- `crates/fdmr-math/src/sediment.rs:9`: the bed by excess Shields shear stress (`ref:meyerpeter1948`, Wong and Parker
+- `crates/fdmr-math/src/sediment.rs:30`: Meyer-Peter and Müller (`ref:meyerpeter1948`) bedload law `q_b* = 3.97 (tau* - tau*_c)^(3/2)`.
+- `crates/fdmr-math/src/sediment.rs:164`: Meyer-Peter and Müller (`ref:meyerpeter1948`, Wong and Parker 2006 `ref:wongparker2006`)
 
 ## mierzwa2005cwemf
 
@@ -4137,9 +4239,9 @@ Checked: Scan read, pp. 8 and 245 checked against the page images, 1 Dec 2026
 
 Used in:
 
-- `substances/substances.toml:497`: photolysis or biodegradation is known (ref:oecd2002pfos, p. 8, a
-- `substances/substances.toml:515`: sources = ["ref:epa2024pfos", "ref:oecd2002pfos"]
-- `substances/substances.toml:562`: sources = ["ref:houtz2013afff", "ref:epa2024pfos", "ref:oecd2002pfos"]
+- `substances/substances.toml:505`: photolysis or biodegradation is known (ref:oecd2002pfos, p. 8, a
+- `substances/substances.toml:523`: sources = ["ref:epa2024pfos", "ref:oecd2002pfos"]
+- `substances/substances.toml:570`: sources = ["ref:houtz2013afff", "ref:epa2024pfos", "ref:oecd2002pfos"]
 
 ## okubo1971
 
@@ -4268,6 +4370,10 @@ Checked: Crossref record of the DOI, 26 Nov 2026
 
 Used in:
 
+- `contract/x-sediment.toml:5`: extinction, ref:partheniades1965, ref:cloern1987) from slow coarse bedload
+- `crates/fdmr-math/src/sediment.rs:7`: with cohesive bed exchange after Partheniades (1965, `ref:partheniades1965`).
+- `crates/fdmr-math/src/sediment.rs:50`: Critical bed shear stress `tau_ce` above which deposited fines erode (Pa, `ref:partheniades1965`).
+- `crates/fdmr-math/src/sediment.rs:52`: Partheniades cohesive erosion rate constant `M_e` (kg/m²/s, `ref:partheniades1965`).
 - `python/fdmr_plugins/dsm2/sediment.py:7`: (Partheniades 1965, ref:partheniades1965), no more
 - `python/fdmr_plugins/registry.py:211`: "(ref:partheniades1965); California DWR, DSM2 GTM v8.5.1 (ref:dsm2) with runner/dsm2/gtm-sediment.patch",
 - `regions/sf-bay-delta/dsm2.toml:829`: in Partheniades' form (ref:partheniades1965)
@@ -4358,8 +4464,8 @@ Used in:
 - `regions/sf-bay-delta/places.toml:50`: { value = 3317.0, source = "ref:presser2013se", what = "particulate over dissolved, L/kg (the Bay's average)" },
 - `regions/sf-bay-delta/places.toml:51`: { value = 9.2, source = "ref:presser2013se", what = "particles to prey (half clams, half crustaceans)" },
 - `regions/sf-bay-delta/places.toml:52`: { value = 1.3, source = "ref:presser2013se", what = "prey to white sturgeon" },
-- `substances/substances.toml:425`: transfer factor (Presser and Luoma 2013, ref:presser2013se, eq. 10). Every
-- `substances/substances.toml:439`: sources = ["ref:presser2013se", "ref:epa2016se"]
+- `substances/substances.toml:433`: transfer factor (Presser and Luoma 2013, ref:presser2013se, eq. 10). Every
+- `substances/substances.toml:447`: sources = ["ref:presser2013se", "ref:epa2016se"]
 
 ## qi2022
 
@@ -4702,6 +4808,9 @@ Checked: Full text read from TU Delft's repository copy (pages 321-333 of the pr
 Used in:
 
 - `crates/fdmr-math/src/layered.rs:7`: Schijf and Schönfeld (1953, ref:schijf1953, p. 322) carried to N layers, in
+- `crates/fdmr-math/src/salinity.rs:67`: Longitudinal estuarine buoyancy & expulsion classification (`#278`, `ref:schijf1953`).
+- `crates/fdmr-math/src/salinity.rs:73`: Supercritical river discharge (`Fr_d >= 1` at the mouth, `ref:schijf1953`):
+- `crates/fdmr-math/src/salinity.rs:93`: Classify estuarine density gradient and mouth densimetric Froude number `Fr_d` (`#278`, `ref:schijf1953`).
 - `docs/design/salt-wedge.md:84`: It is not always a sharp wedge.** Schijf and Schönfeld, writing at Rijkswaterstaat, found Dutch tidal rivers' wedges to have "inclined isohalinic surfaces, but without the sharp separation of salt and
 - `docs/design/salt-wedge.md:109`: Rijkswaterstaat's theory of two sharply separated layers (ref:schijf1953):
 - `docs/design/salt-wedge.md:181`: | `interfacial-quadratic-stress` | τ_i = ρ1 c_i \|Δu\| Δu | c_i fitted; Krvavica et al. found 2.5e-4 to 1.3e-3 in the Rječina (p. 57) | ref:schijf1953, ref:krvavica2017 |
@@ -4802,7 +4911,7 @@ Checked: Crossref record of the DOI; full text read, 26 Nov 2026
 Used in:
 
 - `crates/fdmr-math/src/biology.rs:21`: environmental band suitability (`band_score`, ref:sellheim2022) and
-- `crates/fdmr-math/src/biology.rs:74`: Environmental suitability score for `value` from ordered `bands` (ref:sellheim2022).
+- `crates/fdmr-math/src/biology.rs:188`: Environmental suitability score for `value` from ordered `bands` (ref:sellheim2022).
 - `python/fdmr_plugins/registry.py:358`: "Sellheim et al. 2022, ref:sellheim2022; Patton et al. 2020, ref:patton2020; and the rest it cites)",
 - `regions/sf-bay-delta/fishing.toml:56`: Sellheim et al. 2022 (ref:sellheim2022; fresh < 0.5, low 0.5-2, medium 2-10,
 
@@ -5057,7 +5166,7 @@ Checked: Crossref record of the DOI, 29 Nov 2026
 Used in:
 
 - `crates/fdmr-compute/src/backtrace.rs:9`: are (Anderson 1982, ref:anderson1982; Thomson 1987, ref:thomson1987;
-- `crates/fdmr-compute/src/mesh/mod.rs:1325`: ref:thomson1987; backward-time dispersion models, Flesch, Wilson and
+- `crates/fdmr-compute/src/mesh/mod.rs:1326`: ref:thomson1987; backward-time dispersion models, Flesch, Wilson and
 - `python/fdmr_plugins/registry.py:291`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
 - `python/fdmr_plugins/registry.py:379`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
 
@@ -5392,6 +5501,24 @@ Used in:
 - `tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/bay.toml:491`: ocean edge: the network's 2 km West Coast product (ref:hfradar_w2; the top
 - `tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/coast.toml:204`: The currents against HF radar's 2 km West Coast product (ref:hfradar_w2; the
 
+## ullrich2001
+
+Ullrich, S. M., Tanton, T. W., and Abdrashitova, S. A. (2001). Mercury in the aquatic environment: A review of factors affecting methylation. Critical Reviews in Environmental Science and Technology 31(3), 241-293. https://doi.org/10.1080/20016491089226
+
+*Anaerobic microbial methylation of inorganic Hg(II) to bioavailable methylmercury under hypoxic/anoxic conditions (dissolved oxygen below ~2 mg/L) and warm temperatures, versus near-zero net methylation in well-oxygenated flowing waters (#278).*
+
+Checked: Crossref record of the DOI (title, authors, journal, volume, issue, pages, year), 8 Dec 2026
+
+Used in:
+
+- `crates/fdmr-math/src/fate.rs:309`: `ref:ullrich2001`; Guimaraes et al. 2000, `ref:guimaraes2000`).
+- `crates/fdmr-py/src/lib.rs:2651`: `(water_temp_c, do_mg_l, dt_s)` (`#278`, `ref:ullrich2001`, `ref:guimaraes2000`).
+- `python/fdmr_plugins/registry.py:446`: "(ref:epa2001mehg), the share methylated from the region or anaerobic hypoxia transformation below 2 mg O2/L (#278, ref:ullrich2001, ref:guimaraes2000), and any stricter objective the region's; "
+- `substances/substances.toml:328`: sources = ["ref:allison2005", "ref:epa2001mehg", "ref:ullrich2001", "ref:guimaraes2000"]
+- `substances/substances.toml:333`: do_threshold_mg_l = { value = 2.0, source = "ref:ullrich2001" }
+- `substances/substances.toml:335`: k20_oxic_per_day = { value = 0.0001, source = "ref:ullrich2001" }
+- `substances/substances.toml:336`: theta = { value = 1.07, source = "ref:ullrich2001" }
+
 ## unesco1981
 
 UNESCO (1981). The Practical Salinity Scale 1978 and the International Equation of State of Seawater 1980: Tenth Report of the Joint Panel on Oceanographic Tables and Standards. UNESCO Technical Papers in Marine Science 36, UNESCO, Paris; 25 pp.. https://unesdoc.unesco.org/ark:/48223/pf0000046148
@@ -5407,6 +5534,7 @@ Used in:
 - `crates/fdmr-math/src/layered.rs:96`: Seawater 1980 at zero pressure (UNESCO 1981, ref:unesco1981). It gives
 - `crates/fdmr-math/src/layered.rs:1689`: from EOS-80 (`ref:unesco1981`) plus suspended sediment, lateral exchange flow
 - `crates/fdmr-math/src/salinity.rs:4`: is the Practical Salinity Scale of 1978 (PSS-78; UNESCO 1981, ref:unesco1981), applied to
+- `crates/fdmr-math/src/salinity.rs:40`: 1-atm Equation of State water density `rho(S, T)` (kg/m³, UNESCO 1981 `ref:unesco1981`),
 - `docs/design/salt-wedge.md:131`: ρ_k: its density, from S_k by UNESCO's equation of state (ref:unesco1981).
 - `docs/design/salt-wedge.md:675`: ref:unesco1981: the equation of state.
 - `python/fdmr_plugins/registry.py:194`: "(ref:fischer1979); density by EOS-80 (ref:unesco1981); the fresh-water limit 0.5, the Venice "
@@ -5466,7 +5594,7 @@ Checked: Appendix C and 154.1045 read on eCFR, 29 Nov 2026
 
 Used in:
 
-- `crates/fdmr-math/src/fate.rs:666`: for its effective daily recovery capacity, ref:cfr33part154).
+- `crates/fdmr-math/src/fate.rs:753`: for its effective daily recovery capacity, ref:cfr33part154).
 - `python/fdmr_plugins/registry.py:459`: "effective daily recovery capacity (ref:cfr33part154)",
 - `regions/sf-bay-delta/places.toml:14`: skim_delay_h = { value = 6.0, source = "ref:cfr33part154" }
 - `substances/substances.toml:233`: (ref:cfr33part154, Appendix C 6.2.1). The default wait before they work is
@@ -5483,11 +5611,11 @@ Checked: Report read, Table A-9 and p. xvi, 29 Nov 2026
 
 Used in:
 
-- `python/fdmr_plugins/registry.py:446`: "(ref:epa2001mehg), the share methylated and any stricter objective the region's; "
+- `python/fdmr_plugins/registry.py:446`: "(ref:epa2001mehg), the share methylated from the region or anaerobic hypoxia transformation below 2 mg O2/L (#278, ref:ullrich2001, ref:guimaraes2000), and any stricter objective the region's; "
 - `substances/substances.toml:298`: methylmercury of its water (EPA's draft national factor, ref:epa2001mehg,
-- `substances/substances.toml:328`: sources = ["ref:allison2005", "ref:epa2001mehg"]
-- `substances/substances.toml:332`: factor_l_kg = { value = 2.7e6, source = "ref:epa2001mehg" }
-- `substances/substances.toml:333`: criterion_mg_kg = { value = 0.3, source = "ref:epa2001mehg" }
+- `substances/substances.toml:328`: sources = ["ref:allison2005", "ref:epa2001mehg", "ref:ullrich2001", "ref:guimaraes2000"]
+- `substances/substances.toml:340`: factor_l_kg = { value = 2.7e6, source = "ref:epa2001mehg" }
+- `substances/substances.toml:341`: criterion_mg_kg = { value = 0.3, source = "ref:epa2001mehg" }
 
 ## epa2002criteria
 
@@ -5528,11 +5656,11 @@ Checked: Executive summary and Table 1 read, 1 Dec 2026
 Used in:
 
 - `python/fdmr_plugins/registry.py:451`: "EPA's chronic criteria (ref:epa2002criteria, ref:epa_nrwqc_aquatic, ref:epa2016cd); "
-- `substances/substances.toml:341`: ref:epa2016cd, Table 1). Neither builds up in fish as mercury and selenium
-- `substances/substances.toml:366`: sources = ["ref:allison2005", "ref:epa2016cd"]
-- `substances/substances.toml:369`: criterion_ug_l = { value = 0.25, source = "ref:epa2016cd" }
-- `substances/substances.toml:389`: sources = ["ref:epa1992ironmtn", "ref:allison2005", "ref:epa2016cd"]
-- `substances/substances.toml:415`: criterion_ug_l = { value = 0.25, source = "ref:epa2016cd" }
+- `substances/substances.toml:349`: ref:epa2016cd, Table 1). Neither builds up in fish as mercury and selenium
+- `substances/substances.toml:374`: sources = ["ref:allison2005", "ref:epa2016cd"]
+- `substances/substances.toml:377`: criterion_ug_l = { value = 0.25, source = "ref:epa2016cd" }
+- `substances/substances.toml:397`: sources = ["ref:epa1992ironmtn", "ref:allison2005", "ref:epa2016cd"]
+- `substances/substances.toml:423`: criterion_ug_l = { value = 0.25, source = "ref:epa2016cd" }
 
 ## epa2016se
 
@@ -5546,10 +5674,10 @@ Used in:
 
 - `python/fdmr_plugins/registry.py:448`: "Luoma 2013, ref:presser2013se), against EPA's 2016 criterion (ref:epa2016se) or the North "
 - `python/fdmr_plugins/registry.py:908`: "Table 6), and fish take several months to come to steady state in flowing water (ref:epa2016se, p. xvi)",
-- `substances/substances.toml:430`: water (ref:epa2016se, Table 1); a region may give stricter local ones.
-- `substances/substances.toml:439`: sources = ["ref:presser2013se", "ref:epa2016se"]
-- `substances/substances.toml:443`: criterion_mg_kg = { value = 8.5, source = "ref:epa2016se" }
-- `substances/substances.toml:447`: criterion_ug_l = { value = 3.1, source = "ref:epa2016se" }
+- `substances/substances.toml:438`: water (ref:epa2016se, Table 1); a region may give stricter local ones.
+- `substances/substances.toml:447`: sources = ["ref:presser2013se", "ref:epa2016se"]
+- `substances/substances.toml:451`: criterion_mg_kg = { value = 8.5, source = "ref:epa2016se" }
+- `substances/substances.toml:455`: criterion_ug_l = { value = 3.1, source = "ref:epa2016se" }
 
 ## epa2024pfoa
 
@@ -5562,13 +5690,13 @@ Checked: Report read: executive summary, Tables 1-4, 3-11 and Ex-1, 1 Dec 2026
 Used in:
 
 - `python/fdmr_plugins/registry.py:450`: "tissue and water criteria (ref:epa2024pfos, ref:epa2024pfoa); copper, zinc and cadmium: "
-- `substances/substances.toml:498`: hydrolysis half-life over 41 years; ref:epa2024pfoa, p. 19). Each sticks
-- `substances/substances.toml:500`: Higgins and Luthy 2006 as EPA gives it, ref:epa2024pfos and ref:epa2024pfoa,
-- `substances/substances.toml:533`: koc = { value = 114.8, source = "ref:epa2024pfoa" }  # 10^2.06 L/kg
-- `substances/substances.toml:534`: sources = ["ref:epa2024pfoa"]
-- `substances/substances.toml:537`: factor_l_kg = { value = 219.0, source = "ref:epa2024pfoa" }
-- `substances/substances.toml:538`: criterion_mg_kg = { value = 6.49, source = "ref:epa2024pfoa" }
-- `substances/substances.toml:542`: criterion_ug_l = { value = 100.0, source = "ref:epa2024pfoa" }
+- `substances/substances.toml:506`: hydrolysis half-life over 41 years; ref:epa2024pfoa, p. 19). Each sticks
+- `substances/substances.toml:508`: Higgins and Luthy 2006 as EPA gives it, ref:epa2024pfos and ref:epa2024pfoa,
+- `substances/substances.toml:541`: koc = { value = 114.8, source = "ref:epa2024pfoa" }  # 10^2.06 L/kg
+- `substances/substances.toml:542`: sources = ["ref:epa2024pfoa"]
+- `substances/substances.toml:545`: factor_l_kg = { value = 219.0, source = "ref:epa2024pfoa" }
+- `substances/substances.toml:546`: criterion_mg_kg = { value = 6.49, source = "ref:epa2024pfoa" }
+- `substances/substances.toml:550`: criterion_ug_l = { value = 100.0, source = "ref:epa2024pfoa" }
 
 ## epa2024pfos
 
@@ -5581,17 +5709,17 @@ Checked: Report read: executive summary, Tables 1-4, 3-11 and Ex-1, 1 Dec 2026
 Used in:
 
 - `python/fdmr_plugins/registry.py:450`: "tissue and water criteria (ref:epa2024pfos, ref:epa2024pfoa); copper, zinc and cadmium: "
-- `substances/substances.toml:500`: Higgins and Luthy 2006 as EPA gives it, ref:epa2024pfos and ref:epa2024pfoa,
-- `substances/substances.toml:514`: koc = { value = 371.5, source = "ref:epa2024pfos" }  # 10^2.57 L/kg
-- `substances/substances.toml:515`: sources = ["ref:epa2024pfos", "ref:oecd2002pfos"]
-- `substances/substances.toml:518`: factor_l_kg = { value = 5905.0, source = "ref:epa2024pfos" }
-- `substances/substances.toml:519`: criterion_mg_kg = { value = 0.201, source = "ref:epa2024pfos" }
-- `substances/substances.toml:523`: criterion_ug_l = { value = 0.25, source = "ref:epa2024pfos" }
-- `substances/substances.toml:561`: koc = { value = 371.5, source = "ref:epa2024pfos" }
-- `substances/substances.toml:562`: sources = ["ref:houtz2013afff", "ref:epa2024pfos", "ref:oecd2002pfos"]
-- `substances/substances.toml:570`: factor_l_kg = { value = 5905.0, source = "ref:epa2024pfos" }
-- `substances/substances.toml:571`: criterion_mg_kg = { value = 0.201, source = "ref:epa2024pfos" }
-- `substances/substances.toml:575`: criterion_ug_l = { value = 0.25, source = "ref:epa2024pfos" }
+- `substances/substances.toml:508`: Higgins and Luthy 2006 as EPA gives it, ref:epa2024pfos and ref:epa2024pfoa,
+- `substances/substances.toml:522`: koc = { value = 371.5, source = "ref:epa2024pfos" }  # 10^2.57 L/kg
+- `substances/substances.toml:523`: sources = ["ref:epa2024pfos", "ref:oecd2002pfos"]
+- `substances/substances.toml:526`: factor_l_kg = { value = 5905.0, source = "ref:epa2024pfos" }
+- `substances/substances.toml:527`: criterion_mg_kg = { value = 0.201, source = "ref:epa2024pfos" }
+- `substances/substances.toml:531`: criterion_ug_l = { value = 0.25, source = "ref:epa2024pfos" }
+- `substances/substances.toml:569`: koc = { value = 371.5, source = "ref:epa2024pfos" }
+- `substances/substances.toml:570`: sources = ["ref:houtz2013afff", "ref:epa2024pfos", "ref:oecd2002pfos"]
+- `substances/substances.toml:578`: factor_l_kg = { value = 5905.0, source = "ref:epa2024pfos" }
+- `substances/substances.toml:579`: criterion_mg_kg = { value = 0.201, source = "ref:epa2024pfos" }
+- `substances/substances.toml:583`: criterion_ug_l = { value = 0.25, source = "ref:epa2024pfos" }
 
 ## epa_nrwqc_aquatic
 
@@ -5604,9 +5732,9 @@ Checked: Page read (last updated 9 June 2026), 1 Dec 2026
 Used in:
 
 - `python/fdmr_plugins/registry.py:451`: "EPA's chronic criteria (ref:epa2002criteria, ref:epa_nrwqc_aquatic, ref:epa2016cd); "
-- `substances/substances.toml:339`: metal in fresh water at a hardness of 100 mg/L (ref:epa_nrwqc_aquatic;
-- `substances/substances.toml:352`: sources = ["ref:allison2005", "ref:epa_nrwqc_aquatic"]
-- `substances/substances.toml:355`: criterion_ug_l = { value = 120.0, source = "ref:epa_nrwqc_aquatic" }
+- `substances/substances.toml:347`: metal in fresh water at a hardness of 100 mg/L (ref:epa_nrwqc_aquatic;
+- `substances/substances.toml:360`: sources = ["ref:allison2005", "ref:epa_nrwqc_aquatic"]
+- `substances/substances.toml:363`: criterion_ug_l = { value = 120.0, source = "ref:epa_nrwqc_aquatic" }
 
 ## epa_opp_benchmarks
 
@@ -5619,11 +5747,11 @@ Checked: Page read, 29 Nov 2026
 Used in:
 
 - `python/fdmr_plugins/registry.py:452`: "pesticides: EPA's chronic fish benchmarks (ref:epa_opp_benchmarks)",
-- `substances/substances.toml:458`: chronic benchmark for freshwater fish (ref:epa_opp_benchmarks).
-- `substances/substances.toml:468`: sources = ["ref:ppdb_bifenthrin", "ref:epa_opp_benchmarks"]
-- `substances/substances.toml:474`: criterion_ug_l = { value = 0.004, source = "ref:epa_opp_benchmarks" }
-- `substances/substances.toml:485`: sources = ["ref:ppdb_chlorpyrifos", "ref:epa_opp_benchmarks"]
-- `substances/substances.toml:491`: criterion_ug_l = { value = 0.57, source = "ref:epa_opp_benchmarks" }
+- `substances/substances.toml:466`: chronic benchmark for freshwater fish (ref:epa_opp_benchmarks).
+- `substances/substances.toml:476`: sources = ["ref:ppdb_bifenthrin", "ref:epa_opp_benchmarks"]
+- `substances/substances.toml:482`: criterion_ug_l = { value = 0.004, source = "ref:epa_opp_benchmarks" }
+- `substances/substances.toml:493`: sources = ["ref:ppdb_chlorpyrifos", "ref:epa_opp_benchmarks"]
+- `substances/substances.toml:499`: criterion_ug_l = { value = 0.57, source = "ref:epa_opp_benchmarks" }
 
 ## epa1992ironmtn
 
@@ -5635,11 +5763,11 @@ Checked: Table 2-5 read on the page image, pp. 28-29, 1 Dec 2026
 
 Used in:
 
-- `substances/substances.toml:374`: of zinc and 11.9 of cadmium, at pH 0.78 (ref:epa1992ironmtn, Table 2-5).
-- `substances/substances.toml:389`: sources = ["ref:epa1992ironmtn", "ref:allison2005", "ref:epa2016cd"]
-- `substances/substances.toml:394`: mg_l = { value = 11.9, source = "ref:epa1992ironmtn" }
-- `substances/substances.toml:399`: mg_l = { value = 1599.0, source = "ref:epa1992ironmtn" }
-- `substances/substances.toml:408`: mg_l = { value = 250.1, source = "ref:epa1992ironmtn" }
+- `substances/substances.toml:382`: of zinc and 11.9 of cadmium, at pH 0.78 (ref:epa1992ironmtn, Table 2-5).
+- `substances/substances.toml:397`: sources = ["ref:epa1992ironmtn", "ref:allison2005", "ref:epa2016cd"]
+- `substances/substances.toml:402`: mg_l = { value = 11.9, source = "ref:epa1992ironmtn" }
+- `substances/substances.toml:407`: mg_l = { value = 1599.0, source = "ref:epa1992ironmtn" }
+- `substances/substances.toml:416`: mg_l = { value = 250.1, source = "ref:epa1992ironmtn" }
 
 ## usgs_freeport_poc
 
@@ -5853,6 +5981,24 @@ Used in:
 - `python/fdmr_plugins/fvcom/extend.py:17`: hours to a day (Winant, Beardsley and Davis 1987, ref:winant1987, and Largier,
 - `python/fdmr_plugins/registry.py:275`: "the wind stress (Winant, Beardsley and Davis 1987, ref:winant1987; Largier, Magnell and Winant 1993, ref:largier1993), "
 
+## wongparker2006
+
+Wong, M., and Parker, G. (2006). Reanalysis and correction of bed-load relation of Meyer-Peter and Müller using their own database. Journal of Hydraulic Engineering 132(11), 1159-1168. https://doi.org/10.1061/(ASCE)0733-9429(2006)132:11(1159)
+
+*Dimensionless excess-shear bedload relation q_b* = 3.97 (tau* - tau*_c)^(3/2) re-derived from Meyer-Peter and Müller's flume data (#277).*
+
+Checked: Crossref record of the DOI (title, authors, journal, volume, issue, pages, year), 8 Dec 2026
+
+Used in:
+
+- `contract/x-sediment.toml:7`: ref:meyerpeter1948, ref:wongparker2006, ref:east2015). Zero biological or
+- `crates/fdmr-math/src/sediment.rs:10`: 2006 coefficient `3.97`, `ref:wongparker2006`), impounded behind intact dams
+- `crates/fdmr-math/src/sediment.rs:26`: Quartz-dominated mineral grain density, kg/m³ (`ref:wongparker2006`).
+- `crates/fdmr-math/src/sediment.rs:29`: Wong and Parker (2006, `ref:wongparker2006`) reanalysis coefficient in the
+- `crates/fdmr-math/src/sediment.rs:33`: Wong and Parker (2006, `ref:wongparker2006`) critical Shields stress `tau*_c` for
+- `crates/fdmr-math/src/sediment.rs:44`: Meyer-Peter-Müller dimensionless prefactor (`3.97` per `ref:wongparker2006`).
+- `crates/fdmr-math/src/sediment.rs:164`: Meyer-Peter and Müller (`ref:meyerpeter1948`, Wong and Parker 2006 `ref:wongparker2006`)
+
 ## nrcs2010neh630ch15
 
 Woodward, D.E. (USDA Natural Resources Conservation Service) (2010). National Engineering Handbook, Part 630 Hydrology, Chapter 15: Time of Concentration (210-VI-NEH, May 2010). U.S. Department of Agriculture, Natural Resources Conservation Service. https://directives.nrcs.usda.gov/sites/default/files2/1712930617/14081.pdf
@@ -5947,7 +6093,7 @@ Checked: PDF read 29 Nov 2026 (cite-as page, section 12)
 
 Used in:
 
-- `crates/fdmr-compute/src/mesh/mod.rs:570`: Each parcel its own windage within the substance's range (as NOAA's GNOME draws it, ref:zelenke2012).
+- `crates/fdmr-compute/src/mesh/mod.rs:571`: Each parcel its own windage within the substance's range (as NOAA's GNOME draws it, ref:zelenke2012).
 - `python/fdmr_plugins/registry.py:282`: "Windage 1-4% as NOAA's GNOME (Zelenke et al. 2012, ref:zelenke2012); Stokes drift of a narrow-banded sea "
 - `substances/substances.toml:57`: (Zelenke et al. 2012, ref:zelenke2012, section 12). The same range for each
 - `substances/substances.toml:68`: windage = { range = [0.01, 0.04], source = "ref:zelenke2012" }

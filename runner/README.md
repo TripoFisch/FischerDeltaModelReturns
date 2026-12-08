@@ -74,6 +74,7 @@ regions` prints the timetable. On 1 Dec 2026:
 | Region | hourly | full | nightly |
 |---|---|---|---|
 | sf-bay-delta | :20, except 00, 06, 12, 18 | 00, 06, 12, 18 at :20 (about 22 min) | 08:05 (00:05 Pacific Standard Time) |
+| columbia | :35 (about 1 min) | none (open-data tidal network on our solver) | 09:35 (01:35 Pacific Standard Time) |
 | rhine-meuse | :50 (about 1.5 min) | none (no reach an external model's forecast drives) | 23:05 (00:05 in Amsterdam, winter) |
 | test-colorado | :56 (about 15 s) | none | 07:05 (00:05 in Arizona) |
 

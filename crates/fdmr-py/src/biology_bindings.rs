@@ -1,8 +1,9 @@
 //! Thin `PyO3` wrappers for `fdmr_math::biology` (#19, #28, #276).
 
 use fdmr_math::biology::{
-    band_scores, bed_light_fraction, bloom_class, ArchetypeKind, ArchetypeSlot, ClearingMethod,
-    ManagementPolicy, NicheEnvelope, PhysicalModifiers, SideCar, SuitabilityBand, WaterEnvironment,
+    band_scores, bed_light_fraction, bloom_class, lunar_phase_from_utc, spring_neap_index,
+    step_dissolved_oxygen_column, ArchetypeKind, ArchetypeSlot, ClearingMethod, ManagementPolicy,
+    NicheEnvelope, PhysicalModifiers, SideCar, SuitabilityBand, WaterEnvironment,
     DEFAULT_KD_SSC_M2_PER_KG, DEFAULT_KD_WATER_PER_M,
 };
 use pyo3::exceptions::PyValueError;
@@ -90,6 +91,14 @@ fn parse_envelope(d: &Bound<'_, PyDict>) -> PyResult<NicheEnvelope> {
         e.max_surface_shade_fraction,
     )?;
     e.full_biomass_bod_g_m2 = opt_f64(d, "full_biomass_bod_g_m2", e.full_biomass_bod_g_m2)?;
+    e.litter_sod_g_o2_m2_day = opt_f64(d, "litter_sod_g_o2_m2_day", e.litter_sod_g_o2_m2_day)?;
+    e.stst_swim_speed_m_s = opt_f64(d, "stst_swim_speed_m_s", e.stst_swim_speed_m_s)?;
+    if let Some(sm) = d.get_item("stst_months")? {
+        if !sm.is_none() {
+            e.stst_months = Some(sm.extract::<(u8, u8)>()?);
+        }
+    }
+    e.stst_spring_tide_min = opt_f64(d, "stst_spring_tide_min", e.stst_spring_tide_min)?;
     Ok(e)
 }
 
@@ -114,6 +123,26 @@ fn parse_env(d: &Bound<'_, PyDict>) -> PyResult<WaterEnvironment> {
         hour_of_day,
         day_of_year,
         nutrient_multiplier: opt_f64(d, "nutrient_multiplier", def.nutrient_multiplier)?,
+        month: match d.get_item("month")? {
+            Some(v) if !v.is_none() => Some(v.extract::<u8>()?),
+            _ => None,
+        },
+        southern_hemisphere: match d.get_item("southern_hemisphere")? {
+            Some(v) if !v.is_none() => v.extract::<bool>()?,
+            _ => false,
+        },
+        lunar_phase: match d.get_item("lunar_phase")? {
+            Some(v) if !v.is_none() => Some(v.extract::<f64>()?),
+            _ => None,
+        },
+        utc_timestamp_s: match d.get_item("utc_timestamp_s")? {
+            Some(v) if !v.is_none() => Some(v.extract::<f64>()?),
+            _ => None,
+        },
+        is_flood_tide: match d.get_item("is_flood_tide")? {
+            Some(v) if !v.is_none() => Some(v.extract::<bool>()?),
+            _ => None,
+        },
     })
 }
 
@@ -130,6 +159,8 @@ fn modifiers_dict(py: Python<'_>, m: PhysicalModifiers) -> PyResult<Bound<'_, Py
     )?;
     out.set_item("bod_pulse_mg_l", m.bod_pulse_mg_l)?;
     out.set_item("cleared_this_tick", m.cleared_this_tick)?;
+    out.set_item("benthic_do_demand_mg_l_day", m.benthic_do_demand_mg_l_day)?;
+    out.set_item("vertical_migration_m_s", m.vertical_migration_m_s)?;
     Ok(out)
 }
 
@@ -281,4 +312,32 @@ impl PyBioSideCar {
     fn choked_days(&self) -> f64 {
         self.inner.choked_days()
     }
+}
+
+#[pyfunction]
+pub(super) fn bio_lunar_cycle(utc_timestamp_s: f64) -> (f64, f64) {
+    let phase = lunar_phase_from_utc(utc_timestamp_s);
+    (phase, spring_neap_index(phase))
+}
+
+#[pyfunction]
+#[pyo3(signature = (do_mg_l, water_temp_c, velocity_m_s, depth_m, benthic_do_demand_mg_l_day, dt_s, reaeration_factor = 1.0))]
+pub(super) fn bio_step_dissolved_oxygen(
+    do_mg_l: f64,
+    water_temp_c: f64,
+    velocity_m_s: f64,
+    depth_m: f64,
+    benthic_do_demand_mg_l_day: f64,
+    dt_s: f64,
+    reaeration_factor: f64,
+) -> f64 {
+    step_dissolved_oxygen_column(
+        do_mg_l,
+        water_temp_c,
+        velocity_m_s,
+        depth_m,
+        benthic_do_demand_mg_l_day,
+        reaeration_factor,
+        dt_s,
+    )
 }

@@ -1,0 +1,355 @@
+{
+  "campaign": "C5_FranksTract_2D_SAV_and_Strict_BioSideCar_MultiClock_20261208",
+  "elapsed_wall_s": 115.33,
+  "suite_c5a_franks_tract_2d_coupled_breaches": {
+    "wall_s": 113.7,
+    "franks_tract_mesh": {
+      "dx_m": 100.0,
+      "n_wet_cells": 1359,
+      "area_km2": 13.59,
+      "cstars_mean_sav_cover": 0.7478,
+      "cstars_high_density_frac_gt_0p5": 0.7888,
+      "unmapped_wet_cells": 0
+    },
+    "biosidecar_seasonal_states": {
+      "jan15_winter_dormant_state": 0.0944,
+      "jul24_summer_peak_state": 0.8713,
+      "effective_mean_drag_winter_per_m": 0.00424,
+      "effective_mean_drag_summer_per_m": 0.03909
+    },
+    "measured_open_tract_summer_2020_net_flows_m3s": {
+      "DSJ": -5.24,
+      "FAL": -90.87,
+      "FCT": 2.63,
+      "HOL": -27.27,
+      "OSJ": -1.57,
+      "ORQ": -10.49
+    },
+    "arms": {
+      "arm1_winter_dormant_biosidecar": {
+        "wall_s": 30.36,
+        "tidal_prism_Mm3": 15.6159,
+        "mean_tract_volume_Mm3": 34.4366,
+        "gross_tidal_exchange_m3s": 812.95,
+        "e_folding_flushing_days": 0.49,
+        "volume_change_days2to7_m3": 6941112.9,
+        "channels": {
+          "FAL_West_False_R": {
+            "net_flow_m3s": 243.779,
+            "tidal_rms_flow_m3s": 755.57,
+            "peak_flood_ebb_m3s": [
+              -874.1,
+              1343.7
+            ]
+          },
+          "FCT_Fishermans_Cut": {
+            "net_flow_m3s": 26.199,
+            "tidal_rms_flow_m3s": 101.88,
+            "peak_flood_ebb_m3s": [
+              -133.0,
+              187.7
+            ]
+          },
+          "ORQ_Old_R_Quimby": {
+            "net_flow_m3s": -170.81,
+            "tidal_rms_flow_m3s": 307.54,
+            "peak_flood_ebb_m3s": [
+              -611.5,
+              318.1
+            ]
+          },
+          "OSJ_Old_R_South": {
+            "net_flow_m3s": 271.505,
+            "tidal_rms_flow_m3s": 398.71,
+            "peak_flood_ebb_m3s": [
+              -241.9,
+              731.6
+            ]
+          },
+          "HOL_Holland_Cut": {
+            "net_flow_m3s": -150.372,
+            "tidal_rms_flow_m3s": 331.61,
+            "peak_flood_ebb_m3s": [
+              -580.1,
+              266.1
+            ]
+          },
+          "Old_R_East_Margin": {
+            "net_flow_m3s": -162.888,
+            "tidal_rms_flow_m3s": 241.24,
+            "peak_flood_ebb_m3s": [
+              -425.8,
+              147.3
+            ]
+          },
+          "West_Margin": {
+            "net_flow_m3s": 101.102,
+            "tidal_rms_flow_m3s": 324.82,
+            "peak_flood_ebb_m3s": [
+              -399.6,
+              526.7
+            ]
+          }
+        }
+      },
+      "arm2_summer_cstars_spatial_biosidecar": {
+        "wall_s": 29.77,
+        "tidal_prism_Mm3": 15.3866,
+        "mean_tract_volume_Mm3": 34.3617,
+        "gross_tidal_exchange_m3s": 733.84,
+        "e_folding_flushing_days": 0.542,
+        "volume_change_days2to7_m3": 7611200.5,
+        "channels": {
+          "FAL_West_False_R": {
+            "net_flow_m3s": 166.53,
+            "tidal_rms_flow_m3s": 608.14,
+            "peak_flood_ebb_m3s": [
+              -767.4,
+              1043.2
+            ]
+          },
+          "FCT_Fishermans_Cut": {
+            "net_flow_m3s": 9.881,
+            "tidal_rms_flow_m3s": 71.66,
+            "peak_flood_ebb_m3s": [
+              -102.0,
+              120.5
+            ]
+          },
+          "ORQ_Old_R_Quimby": {
+            "net_flow_m3s": -198.499,
+            "tidal_rms_flow_m3s": 377.84,
+            "peak_flood_ebb_m3s": [
+              -739.2,
+              357.6
+            ]
+          },
+          "OSJ_Old_R_South": {
+            "net_flow_m3s": 217.156,
+            "tidal_rms_flow_m3s": 330.82,
+            "peak_flood_ebb_m3s": [
+              -214.2,
+              616.3
+            ]
+          },
+          "HOL_Holland_Cut": {
+            "net_flow_m3s": -137.275,
+            "tidal_rms_flow_m3s": 311.43,
+            "peak_flood_ebb_m3s": [
+              -515.8,
+              257.4
+            ]
+          },
+          "Old_R_East_Margin": {
+            "net_flow_m3s": -172.097,
+            "tidal_rms_flow_m3s": 255.1,
+            "peak_flood_ebb_m3s": [
+              -439.5,
+              151.3
+            ]
+          },
+          "West_Margin": {
+            "net_flow_m3s": 119.359,
+            "tidal_rms_flow_m3s": 359.41,
+            "peak_flood_ebb_m3s": [
+              -417.9,
+              601.6
+            ]
+          }
+        }
+      },
+      "arm3_uniform_manning_scalar_no_spatial_map": {
+        "wall_s": 24.97,
+        "tidal_prism_Mm3": 15.4348,
+        "mean_tract_volume_Mm3": 34.4113,
+        "gross_tidal_exchange_m3s": 757.51,
+        "e_folding_flushing_days": 0.526,
+        "volume_change_days2to7_m3": 7593140.0,
+        "channels": {
+          "FAL_West_False_R": {
+            "net_flow_m3s": 193.63,
+            "tidal_rms_flow_m3s": 657.23,
+            "peak_flood_ebb_m3s": [
+              -792.7,
+              1158.0
+            ]
+          },
+          "FCT_Fishermans_Cut": {
+            "net_flow_m3s": 16.302,
+            "tidal_rms_flow_m3s": 77.63,
+            "peak_flood_ebb_m3s": [
+              -104.9,
+              141.6
+            ]
+          },
+          "ORQ_Old_R_Quimby": {
+            "net_flow_m3s": -185.705,
+            "tidal_rms_flow_m3s": 360.11,
+            "peak_flood_ebb_m3s": [
+              -706.9,
+              354.2
+            ]
+          },
+          "OSJ_Old_R_South": {
+            "net_flow_m3s": 233.0,
+            "tidal_rms_flow_m3s": 346.8,
+            "peak_flood_ebb_m3s": [
+              -204.0,
+              651.0
+            ]
+          },
+          "HOL_Holland_Cut": {
+            "net_flow_m3s": -142.199,
+            "tidal_rms_flow_m3s": 319.92,
+            "peak_flood_ebb_m3s": [
+              -554.9,
+              264.7
+            ]
+          },
+          "Old_R_East_Margin": {
+            "net_flow_m3s": -173.48,
+            "tidal_rms_flow_m3s": 253.21,
+            "peak_flood_ebb_m3s": [
+              -436.2,
+              142.7
+            ]
+          },
+          "West_Margin": {
+            "net_flow_m3s": 113.661,
+            "tidal_rms_flow_m3s": 348.63,
+            "peak_flood_ebb_m3s": [
+              -413.0,
+              576.0
+            ]
+          }
+        }
+      },
+      "arm4_bare_bed_zero_biology": {
+        "wall_s": 28.56,
+        "tidal_prism_Mm3": 15.7524,
+        "mean_tract_volume_Mm3": 34.5004,
+        "gross_tidal_exchange_m3s": 851.38,
+        "e_folding_flushing_days": 0.469,
+        "volume_change_days2to7_m3": 6813664.7,
+        "channels": {
+          "FAL_West_False_R": {
+            "net_flow_m3s": 317.551,
+            "tidal_rms_flow_m3s": 868.54,
+            "peak_flood_ebb_m3s": [
+              -915.6,
+              1638.6
+            ]
+          },
+          "FCT_Fishermans_Cut": {
+            "net_flow_m3s": 39.608,
+            "tidal_rms_flow_m3s": 122.64,
+            "peak_flood_ebb_m3s": [
+              -143.2,
+              243.7
+            ]
+          },
+          "ORQ_Old_R_Quimby": {
+            "net_flow_m3s": -117.704,
+            "tidal_rms_flow_m3s": 236.64,
+            "peak_flood_ebb_m3s": [
+              -491.0,
+              308.0
+            ]
+          },
+          "OSJ_Old_R_South": {
+            "net_flow_m3s": 295.404,
+            "tidal_rms_flow_m3s": 435.04,
+            "peak_flood_ebb_m3s": [
+              -250.0,
+              813.7
+            ]
+          },
+          "HOL_Holland_Cut": {
+            "net_flow_m3s": -160.85,
+            "tidal_rms_flow_m3s": 344.9,
+            "peak_flood_ebb_m3s": [
+              -599.4,
+              266.3
+            ]
+          },
+          "Old_R_East_Margin": {
+            "net_flow_m3s": -162.781,
+            "tidal_rms_flow_m3s": 242.94,
+            "peak_flood_ebb_m3s": [
+              -442.8,
+              145.6
+            ]
+          },
+          "West_Margin": {
+            "net_flow_m3s": 77.902,
+            "tidal_rms_flow_m3s": 290.07,
+            "peak_flood_ebb_m3s": [
+              -392.5,
+              410.2
+            ]
+          }
+        }
+      }
+    }
+  },
+  "suite_c5b_season_month_lunar_and_fast_clocks": {
+    "wall_s": 1.557,
+    "lunar_spring_neap_clarity_sav_365d": {
+      "day_reaching_50pct_biomass_lunar_coupled": 233,
+      "day_reaching_50pct_biomass_lunar_blind": 365,
+      "emergence_shift_days": -132,
+      "june1_state_lunar_coupled": 0.1152,
+      "june1_state_lunar_blind": 0.0119,
+      "peak_summer_state_lunar_coupled": 0.62,
+      "spring_vs_neap_bed_light_range_april": [
+        0.0104,
+        0.1641
+      ]
+    },
+    "lunar_seasonal_stst_5000_parcels_30d": {
+      "march_migration_suitability_score": 1.0,
+      "august_nonmigration_suitability_score": 0.3,
+      "passive_neutral_mean_displacement_km": -286.15,
+      "stst_without_lunar_nocturnal_gate_km": 102.83,
+      "stst_with_lunar_nocturnal_gate_km": 75.72,
+      "estuary_retention_fraction_x_gt_minus25km": {
+        "passive_neutral": 0.0,
+        "stst_lunar_nocturnal": 1.0
+      }
+    },
+    "flow_relative_fast_clocks": {
+      "water_buffalo_diurnal_disturber": {
+        "morning_9h_delta_n": 0.0,
+        "afternoon_14h30_delta_n": 0.055,
+        "afternoon_blockage_frac": 0.32,
+        "afternoon_backwater_stage_rise_m": 2.579,
+        "dusk_17h_exit_peak_discharge_m3s": 606.85,
+        "base_discharge_m3s": 45.0,
+        "hoof_bioturbation_ssc_pulse_mg_l": 190.0
+      },
+      "lazy_manager_herbicide_vs_mechanical_25d": {
+        "chemical_bod_pulse_mg_l": 7.96,
+        "chemical_min_dissolved_oxygen_mg_l": 5.58,
+        "mechanical_min_dissolved_oxygen_mg_l": 7.84,
+        "hypoxia_crash_below_2mg_l": false
+      },
+      "flash_flood_36h_scour": {
+        "pre_storm_mat_state": 0.9,
+        "post_36h_storm_mat_state": 0.0041
+      }
+    }
+  },
+  "suite_c5c_cpu_overhead_and_strict_boundary_audit": {
+    "n_wet_cells_benchmarked": 1359,
+    "bio_7day_slow_plus_6h_fast_wall_s": 0.0641,
+    "single_7day_2d_shallow_hydro_wall_s": 28.425,
+    "cpu_overhead_pct_of_2d_hydro": 0.225,
+    "passes_under_1pct_budget": true,
+    "core_solver_biology_contamination": false,
+    "interface_fields_passed_to_core": [
+      "drag_per_m",
+      "cover_0_to_1",
+      "manning_n"
+    ]
+  }
+}

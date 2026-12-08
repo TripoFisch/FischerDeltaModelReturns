@@ -137,7 +137,7 @@ def draw() -> str:
         ("reaches, stations, rules, gates,", "body"),
         ("flood stages, every number with", "body"),
         ("its source (ref:<key>)", "body"),
-        ("sf-bay-delta, rhine-meuse,", "muted"),
+        ("sf-bay-delta, rhine-meuse, columbia,", "muted"),
         ("test-colorado (tests only)", "muted"),
     ], stroke=RETICLE, tag="data")
 
@@ -199,8 +199,8 @@ def draw() -> str:
         ("Saint-Venant in fdmr-math. Delta:", "body"),
         ("beside HYDRO, DWR's gates and 87", "body"),
         ("rules, compared, not published", "body"),
-        ("Rhine-Meuse tidal network:", "body"),
-        ("published hourly (#152)", "muted"),
+        ("Rhine-Meuse & Columbia networks:", "body"),
+        ("published hourly (#152, #194)", "muted"),
     ], stroke=CADMIUM_LIGHT, title_fill=CADMIUM_LIGHT, tag="shadow, live")
     arrow([(bx + 60, 386), (bx + 60, 400)], CADMIUM_LIGHT, marker="o")
     text(bx + 70, 396, "same inputs; HYDRO's results to compare", 10.5, CADMIUM_LIGHT, italic=True)
@@ -234,9 +234,9 @@ def draw() -> str:
         ("assumed and the", "body"),
         ("maths it ran", "body"),
         ("", "body"),
-        ("the sturgeon", "body"),
-        ("forecast and", "body"),
-        ("blooms", "body"),
+        ("fdmr_plugins.biology:", "code"),
+        ("habitat, blooms,", "body"),
+        ("BioSideCar", "body"),
         ("", "body"),
         ("files through", "body"),
         ("crates/fdmr-format", "code"),
@@ -249,7 +249,7 @@ def draw() -> str:
     box(675, 890, 452, 124, "Math library: fdmr-math (Rust)", [
         ("crates/fdmr-math, called from Python through crates/fdmr-py", "code"),
         ("Pure calculation, nothing about any place: wave routing,", "body"),
-        ("Saint-Venant, shallow 2-D, dispersion, salinity, decay, biology.", "body"),
+        ("Saint-Venant, shallow 2-D, dispersion, waves, sediment, ice, biology.", "body"),
         ("The same code runs in the viewer, as WebAssembly.", "muted"),
     ], stroke=RETICLE, title_fill=RETICLE)
 

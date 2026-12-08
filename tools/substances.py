@@ -148,6 +148,15 @@ def build(root: Path = ROOT) -> tuple[dict, list[str]]:
             d["parts"] = [{"id": c.get("id", sid), "name": c.get("name", s["name"]), "unit": "kg", "engine": 0, "display": 1.0}]
             if "kd" in s or "koc" in s:
                 d["parts"].append({"id": "dissolved", "name": "Dissolved", "unit": "kg", "engine": 5, "display": 1.0})
+            if tr := s.get("transformation"):
+                d["transformation"] = {
+                    "id": tr["id"],
+                    "do_threshold_mg_l": sourced(tr["do_threshold_mg_l"], f"{sid}.transformation.do_threshold_mg_l", problems),
+                    "k20_anoxic_per_day": sourced(tr["k20_anoxic_per_day"], f"{sid}.transformation.k20_anoxic_per_day", problems),
+                    "k20_oxic_per_day": sourced(tr["k20_oxic_per_day"], f"{sid}.transformation.k20_oxic_per_day", problems),
+                    "theta": sourced(tr["theta"], f"{sid}.transformation.theta", problems),
+                }
+                d["parts"].append({"id": tr["id"], "name": tr["name"], "unit": "kg", "engine": 7, "display": 1.0})
             if s.get("companion"):
                 if "mg_l" not in c:
                     problems.append(f"{sid}: companions need the carrier's mg_l")

@@ -73,12 +73,12 @@
    "used": [
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 763,
+     "line": 850,
      "text": "The solar constant, W/m² (FAO-56, ref:allen1998fao56)."
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 771,
+     "line": 858,
      "text": "ref:allen1998fao56). 0 at night."
     },
     {
@@ -138,76 +138,76 @@
     {
      "file": "substances/substances.toml",
      "line": 328,
-     "text": "sources = [\"ref:allison2005\", \"ref:epa2001mehg\"]"
+     "text": "sources = [\"ref:allison2005\", \"ref:epa2001mehg\", \"ref:ullrich2001\", \"ref:guimaraes2000\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 337,
+     "line": 345,
      "text": "coefficients on suspended matter (ref:allison2005, Table 5, the median of"
     },
     {
      "file": "substances/substances.toml",
-     "line": 351,
+     "line": 359,
      "text": "kd = { value = 125_893.0, source = \"ref:allison2005\" }  # 10^5.1 L/kg"
     },
     {
      "file": "substances/substances.toml",
-     "line": 352,
+     "line": 360,
      "text": "sources = [\"ref:allison2005\", \"ref:epa_nrwqc_aquatic\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 365,
+     "line": 373,
      "text": "kd = { value = 100_000.0, source = \"ref:allison2005\" }  # 10^5.0 L/kg"
     },
     {
      "file": "substances/substances.toml",
-     "line": 366,
+     "line": 374,
      "text": "sources = [\"ref:allison2005\", \"ref:epa2016cd\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 378,
+     "line": 386,
      "text": "units of cadmium's, ref:allison2005), and none of them breaks down. Its"
     },
     {
      "file": "substances/substances.toml",
-     "line": 388,
+     "line": 396,
      "text": "kd = { value = 100_000.0, source = \"ref:allison2005\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 389,
+     "line": 397,
      "text": "sources = [\"ref:epa1992ironmtn\", \"ref:allison2005\", \"ref:epa2016cd\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 401,
+     "line": 409,
      "text": "k20_per_day = { value = 0.0, source = \"ref:allison2005\", note = \"a metal does not break down\" }"
-    },
-    {
-     "file": "substances/substances.toml",
-     "line": 402,
-     "text": "theta = { value = 1.0, source = \"ref:allison2005\" }"
-    },
-    {
-     "file": "substances/substances.toml",
-     "line": 403,
-     "text": "oxygen = { value = 0.0, source = \"ref:allison2005\" }"
     },
     {
      "file": "substances/substances.toml",
      "line": 410,
-     "text": "k20_per_day = { value = 0.0, source = \"ref:allison2005\", note = \"a metal does not break down\" }"
-    },
-    {
-     "file": "substances/substances.toml",
-     "line": 411,
      "text": "theta = { value = 1.0, source = \"ref:allison2005\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 412,
+     "line": 411,
+     "text": "oxygen = { value = 0.0, source = \"ref:allison2005\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 418,
+     "text": "k20_per_day = { value = 0.0, source = \"ref:allison2005\", note = \"a metal does not break down\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 419,
+     "text": "theta = { value = 1.0, source = \"ref:allison2005\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 420,
      "text": "oxygen = { value = 0.0, source = \"ref:allison2005\" }"
     }
    ]
@@ -230,7 +230,7 @@
     },
     {
      "file": "crates/fdmr-compute/src/mesh/mod.rs",
-     "line": 1324,
+     "line": 1325,
      "text": "ref:anderson1982; the well-mixed condition, Thomson 1987,"
     },
     {
@@ -345,12 +345,12 @@
     },
     {
      "file": "crates/fdmr-math/src/biology.rs",
-     "line": 200,
+     "line": 314,
      "text": "Extra Manning roughness `delta n` at full state (`state == 1.0`) (ref:arcement1989)."
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 853,
+     "line": 940,
      "text": "ref:arcement1989). The bank's n is its type's (substances/banks.toml); a"
     },
     {
@@ -578,7 +578,7 @@
     },
     {
      "file": "substances/substances.toml",
-     "line": 420,
+     "line": 428,
      "text": "selenium is about 10% of the total in the North Bay, ref:sfbrwqcb2015se,"
     }
    ]
@@ -721,6 +721,35 @@
    ]
   },
   {
+   "key": "battjes1978",
+   "authors": "Battjes, J. A., and Janssen, J. P. F. M.",
+   "year": 1978,
+   "title": "Energy loss and set-up due to breaking of random waves",
+   "kind": "chapter",
+   "in": "Proceedings of the 16th International Conference on Coastal Engineering, ASCE, Hamburg, pp. 569-587",
+   "doi": "10.1061/9780872621909.034",
+   "note": "Energy-flux wave shoaling paired with depth-limited breaking dissipation H_m = gamma h across shallow coastal bars and shoals (#263).",
+   "checked": "Crossref record of the DOI (title, authors, proceedings, year), 8 Dec 2026",
+   "citation": "Battjes, J. A., and Janssen, J. P. F. M. (1978). Energy loss and set-up due to breaking of random waves. Proceedings of the 16th International Conference on Coastal Engineering, ASCE, Hamburg, pp. 569-587. https://doi.org/10.1061/9780872621909.034",
+   "used": [
+    {
+     "file": "crates/fdmr-math/src/waves.rs",
+     "line": 3,
+     "text": "Pure reduced-order 1D/2D coastal bar wave mechanics (`ref:battjes1978`), with zero"
+    },
+    {
+     "file": "crates/fdmr-math/src/waves.rs",
+     "line": 14,
+     "text": "(`H_s <= gamma_b * h`; `#263`, `ref:battjes1978`)."
+    },
+    {
+     "file": "crates/fdmr-math/src/waves.rs",
+     "line": 74,
+     "text": "Battjes-Janssen depth-limited breaking `H_s <= gamma_b * depth_local_m` (`#263`, `ref:battjes1978`)."
+    }
+   ]
+  },
+  {
    "key": "beltaos1995",
    "url": "https://openlibrary.org/books/OL1106875M/River_ice_jams",
    "authors": "Beltaos, S. (ed.)",
@@ -761,6 +790,11 @@
      "file": "crates/fdmr-math/src/ice.rs",
      "line": 140,
      "text": "Discharge surge ratio `Q / Q_lock` triggering mechanical breakup (`ref:beltaos1995`)."
+    },
+    {
+     "file": "crates/fdmr-math/src/ice.rs",
+     "line": 360,
+     "text": "(`>= 1.0`) for dissolved chemicals rejected from the ice crystal lattice (`#275`, `ref:beltaos1995`)."
     }
    ]
   },
@@ -783,7 +817,7 @@
     },
     {
      "file": "crates/fdmr-math/src/biology.rs",
-     "line": 110,
+     "line": 224,
      "text": "salinity (psu) (ref:bergsutula2015):"
     },
     {
@@ -884,17 +918,17 @@
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 719,
+     "line": 806,
      "text": "(ref:bowie1985, p. 126; `arrhenius`)."
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 738,
+     "line": 825,
      "text": "Mancini's light term for faecal coliform, `k_l`, cm²/cal (ref:bowie1985,"
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 743,
+     "line": 830,
      "text": "1985 give it, eqs. 8-10 and 8-13, ref:bowie1985): (0.8 + 0.006 p)"
     },
     {
@@ -3760,12 +3794,12 @@
     },
     {
      "file": "crates/fdmr-math/src/biology.rs",
-     "line": 213,
+     "line": 327,
      "text": "released if full biomass (`state == 1.0`) decays in place after chemical herbicide spraying (ref:chapra1997)."
     },
     {
      "file": "crates/fdmr-math/src/biology.rs",
-     "line": 410,
+     "line": 596,
      "text": "dumping the dead organic biomass as an acute BOD pulse into dissolved oxygen (ref:chapra1997)."
     },
     {
@@ -3780,17 +3814,17 @@
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 521,
+     "line": 595,
      "text": "Streeter-Phelps sag over the step (`sag`; Chapra 1997, ref:chapra1997)."
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 699,
+     "line": 786,
      "text": "1997, ref:chapra1997)."
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 710,
+     "line": 797,
      "text": "its temperature factor θ: k20 θ^(T - 20) (Chapra 1997, ref:chapra1997)."
     },
     {
@@ -3868,6 +3902,11 @@
    "citation": "Chapra, S. C., Pelletier, G. J., and Tao, H. (2008). QUAL2K: A Modeling Framework for Simulating River and Stream Water Quality, Version 2.11: Documentation and Users Manual. Civil and Environmental Engineering Department, Tufts University, Medford, Massachusetts; 16 December 2008. https://csdms.colorado.edu/csdms_wiki/images/Q2KDocv2_11b8.pdf",
    "used": [
     {
+     "file": "contract/x-biology.toml",
+     "line": 65,
+     "text": "meaning = \"Volumetric dissolved-oxygen drawdown rate from inundated canopy leaf-litter and benthic respiration (#278, ref:chapra2008qual2k, ref:guimaraes2000).\""
+    },
+    {
      "file": "crates/fdmr-math/src/biology.rs",
      "line": 17,
      "text": "ref:chapra2008qual2k);"
@@ -3884,8 +3923,18 @@
     },
     {
      "file": "crates/fdmr-math/src/biology.rs",
-     "line": 135,
+     "line": 128,
+     "text": "reaeration (`#278`, `ref:chapra2008qual2k`, `ref:guimaraes2000`)."
+    },
+    {
+     "file": "crates/fdmr-math/src/biology.rs",
+     "line": 249,
      "text": "(Chapra et al. 2008, ref:chapra2008qual2k)."
+    },
+    {
+     "file": "crates/fdmr-math/src/biology.rs",
+     "line": 330,
+     "text": "`#278`, `ref:chapra2008qual2k`, `ref:guimaraes2000`)."
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
@@ -3894,12 +3943,12 @@
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 718,
+     "line": 805,
      "text": "ref:chapra2008qual2k). Its temperature factor θ is 1.022 to 1.024"
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 729,
+     "line": 816,
      "text": "(APHA's equation, QUAL2K eq. 153, ref:chapra2008qual2k). Salt water holds less."
     },
     {
@@ -3985,17 +4034,17 @@
     },
     {
      "file": "crates/fdmr-math/src/biology.rs",
-     "line": 202,
+     "line": 316,
      "text": "Cross-sectional area blockage fraction `delta A / A` at full state (ref:chow1959)."
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 837,
+     "line": 924,
      "text": "ref:chow1959), the hydraulic radius taken as the depth (a wide channel)."
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 852,
+     "line": 939,
      "text": "136, ref:chow1959; as Arcement and Schneider 1989 summarize it, p. 2,"
     },
     {
@@ -4127,6 +4176,11 @@
    "checked": "Article read (a State Water Board exhibit copy), Fig. 2 checked on the page image, 1 Dec 2026",
    "citation": "Cloern, J. E. (1987). Turbidity as a control on phytoplankton biomass and productivity in estuaries. Continental Shelf Research 7(11/12), 1367-1381. https://doi.org/10.1016/0278-4343(87)90042-2",
    "used": [
+    {
+     "file": "contract/x-sediment.toml",
+     "line": 5,
+     "text": "extinction, ref:partheniades1965, ref:cloern1987) from slow coarse bedload"
+    },
     {
      "file": "python/fdmr_plugins/registry.py",
      "line": 424,
@@ -4555,7 +4609,7 @@
    "used": [
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 213,
+     "line": 218,
      "text": "ref:dedominicis2013, eq. B15 and Table 2, C2 = 1.6e-6 /s)."
     },
     {
@@ -5005,6 +5059,40 @@
    ]
   },
   {
+   "key": "east2015",
+   "authors": "East, A. E., Pess, G. R., Bountry, J. A., Magirl, C. S., Ritchie, A. C., Logan, J. B., Randle, T. J., Mastin, M. C., Minear, J. T., Duda, J. J., Liermann, M. C., McHenry, M. L., Beechie, T. J., and Shafroth, P. B.",
+   "year": 2015,
+   "title": "Large-scale dam removal on the Elwha River, Washington, USA: River channel and floodplain geomorphic change",
+   "kind": "paper",
+   "in": "Geomorphology 228, 765-786",
+   "doi": "10.1016/j.geomorph.2014.08.028",
+   "note": "Field benchmark of two-speed dam-removal sediment release (~20 million m3 stored sediment): immediate washload silt/clay coastal turbidity pulse followed by multi-month/year coarse sand-and-gravel bedload aggradation, bar braiding, and coastal delta progradation (#277).",
+   "checked": "Crossref record of the DOI (title, authors, journal, volume, pages, year), 8 Dec 2026",
+   "citation": "East, A. E., Pess, G. R., Bountry, J. A., Magirl, C. S., Ritchie, A. C., Logan, J. B., Randle, T. J., Mastin, M. C., Minear, J. T., Duda, J. J., Liermann, M. C., McHenry, M. L., Beechie, T. J., and Shafroth, P. B. (2015). Large-scale dam removal on the Elwha River, Washington, USA: River channel and floodplain geomorphic change. Geomorphology 228, 765-786. https://doi.org/10.1016/j.geomorph.2014.08.028",
+   "used": [
+    {
+     "file": "contract/x-sediment.toml",
+     "line": 7,
+     "text": "ref:meyerpeter1948, ref:wongparker2006, ref:east2015). Zero biological or"
+    },
+    {
+     "file": "crates/fdmr-math/src/sediment.rs",
+     "line": 3,
+     "text": "Large sediment pulses (`ref:east2015`) bifurcate sharply by grain size:"
+    },
+    {
+     "file": "crates/fdmr-math/src/sediment.rs",
+     "line": 63,
+     "text": "coarse_d50_m: 0.032, // 32 mm gravel/cobble bedload fraction (ref:east2015)"
+    },
+    {
+     "file": "crates/fdmr-math/src/sediment.rs",
+     "line": 106,
+     "text": "Optional dam at the downstream face of a reach (`#277`, `ref:east2015`)."
+    }
+   ]
+  },
+  {
    "key": "egbert2002",
    "authors": "Egbert, G. D., and Erofeeva, S. Y.",
    "year": 2002,
@@ -5237,7 +5325,7 @@
     {
      "file": "python/fdmr_plugins/registry.py",
      "line": 399,
-     "text": "\"Fingas 2013 (ref:fingas2013), eqs. 33-37 and Table 2; each oil's a and b from NOAA's ADIOS Oil \""
+     "text": "\"Fingas 2013 (ref:fingas2013), eqs. 33-37 and Table 2; ice encapsulation Fingas and Hollebone 2003 (ref:fingashollebone2003); each oil's a and b from NOAA's ADIOS Oil \""
     },
     {
      "file": "substances/substances.toml",
@@ -5273,6 +5361,50 @@
      "file": "substances/substances.toml",
      "line": 167,
      "text": "sources = [\"ref:adios_ec01955\", \"ref:fingas2013\"]"
+    }
+   ]
+  },
+  {
+   "key": "fingashollebone2003",
+   "authors": "Fingas, M. F., and Hollebone, B. P.",
+   "year": 2003,
+   "title": "Review of behaviour of oil in freezing environments",
+   "kind": "paper",
+   "in": "Marine Pollution Bulletin 47(9-12), 333-340",
+   "doi": "10.1016/S0025-326X(03)00210-8",
+   "note": "Oil encapsulation in growing frazil and sheet ice halts evaporation and weathering over winter until thermal spring melt-out channels and breakup release fresh-volatility oil downstream (#275).",
+   "checked": "Crossref record of the DOI (title, authors, journal, volume, pages, year), 8 Dec 2026",
+   "citation": "Fingas, M. F., and Hollebone, B. P. (2003). Review of behaviour of oil in freezing environments. Marine Pollution Bulletin 47(9-12), 333-340. https://doi.org/10.1016/S0025-326X(03)00210-8",
+   "used": [
+    {
+     "file": "contract/x-ice.toml",
+     "line": 55,
+     "text": "meaning = \"Share of floating or particulate pollutant mass trapped inside the ice lid with weathering clocks frozen (#275, ref:fingashollebone2003).\""
+    },
+    {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 208,
+     "text": "Whether the parcel is frozen inside frazil/sheet ice (`#275`, `ref:fingashollebone2003`),"
+    },
+    {
+     "file": "crates/fdmr-math/src/ice.rs",
+     "line": 395,
+     "text": "Phase state of a pollutant parcel in a freezing river (`#275`, `ref:fingashollebone2003`)."
+    },
+    {
+     "file": "crates/fdmr-math/src/ice.rs",
+     "line": 427,
+     "text": "across one step `dt_s` under `season_state` (`#275`, `ref:fingashollebone2003`)."
+    },
+    {
+     "file": "crates/fdmr-math/src/ice.rs",
+     "line": 482,
+     "text": "effective weathering `dt` is identically `0.0` (\"Tupperware effect\", `ref:fingashollebone2003`);"
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 399,
+     "text": "\"Fingas 2013 (ref:fingas2013), eqs. 33-37 and Table 2; ice encapsulation Fingas and Hollebone 2003 (ref:fingashollebone2003); each oil's a and b from NOAA's ADIOS Oil \""
     }
    ]
   },
@@ -5460,7 +5592,7 @@
     },
     {
      "file": "crates/fdmr-compute/src/network/banks.rs",
-     "line": 103,
+     "line": 104,
      "text": "lateral mixing 0.6 d u* (Fischer et al. 1979, ref:fischer1979), u* by"
     },
     {
@@ -5490,12 +5622,12 @@
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 819,
+     "line": 906,
      "text": "channels, 0.6 d u* (ref:fischer1979, `transverse_mixing`)."
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 829,
+     "line": 916,
      "text": "1979, section 5.1, ref:fischer1979), `d` the depth, m, `u_star` the shear"
     },
     {
@@ -5583,7 +5715,7 @@
     },
     {
      "file": "crates/fdmr-compute/src/mesh/mod.rs",
-     "line": 1326,
+     "line": 1327,
      "text": "Yee 1995, ref:flesch1995). A parcel that leaves by the open sea came"
     },
     {
@@ -5845,7 +5977,7 @@
     },
     {
      "file": "crates/fdmr-py/src/lib.rs",
-     "line": 115,
+     "line": 117,
      "text": "Godin's tidal filter (`fdmr_math::signal::godin`, ref:godin1972): the subtidal"
     },
     {
@@ -6054,6 +6186,60 @@
      "file": "tools/validation/salt_wedge/rjecina.py",
      "line": 9,
      "text": "Grubert** (1990, ref:grubert1990, as quoted in Krvavica et al. 2016, p. 19):"
+    }
+   ]
+  },
+  {
+   "key": "guimaraes2000",
+   "authors": "Guimarães, J. R. D., Meili, M., Hylander, L. D., de Castro e Silva, E., Roulet, M., Mauro, J. B. N., and de Lemos, R. A.",
+   "year": 2000,
+   "title": "Mercury net methylation in five tropical flood plain regions of Brazil: high in the root zone of floating macrophyte mats but low in surface sediments and flooded soils",
+   "kind": "paper",
+   "in": "The Science of the Total Environment 261(1-3), 99-107",
+   "doi": "10.1016/S0048-9697(00)00628-8",
+   "note": "Measured net mercury methylation rates (~1-3%/day) in warm inundated tropical floodplain root/litter zones where respiration drives local hypoxia (#278).",
+   "checked": "Crossref record of the DOI (title, authors, journal, volume, pages, year), 8 Dec 2026",
+   "citation": "Guimarães, J. R. D., Meili, M., Hylander, L. D., de Castro e Silva, E., Roulet, M., Mauro, J. B. N., and de Lemos, R. A. (2000). Mercury net methylation in five tropical flood plain regions of Brazil: high in the root zone of floating macrophyte mats but low in surface sediments and flooded soils. The Science of the Total Environment 261(1-3), 99-107. https://doi.org/10.1016/S0048-9697(00)00628-8",
+   "used": [
+    {
+     "file": "contract/x-biology.toml",
+     "line": 65,
+     "text": "meaning = \"Volumetric dissolved-oxygen drawdown rate from inundated canopy leaf-litter and benthic respiration (#278, ref:chapra2008qual2k, ref:guimaraes2000).\""
+    },
+    {
+     "file": "crates/fdmr-math/src/biology.rs",
+     "line": 128,
+     "text": "reaeration (`#278`, `ref:chapra2008qual2k`, `ref:guimaraes2000`)."
+    },
+    {
+     "file": "crates/fdmr-math/src/biology.rs",
+     "line": 330,
+     "text": "`#278`, `ref:chapra2008qual2k`, `ref:guimaraes2000`)."
+    },
+    {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 309,
+     "text": "`ref:ullrich2001`; Guimaraes et al. 2000, `ref:guimaraes2000`)."
+    },
+    {
+     "file": "crates/fdmr-py/src/lib.rs",
+     "line": 2651,
+     "text": "`(water_temp_c, do_mg_l, dt_s)` (`#278`, `ref:ullrich2001`, `ref:guimaraes2000`)."
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 446,
+     "text": "\"(ref:epa2001mehg), the share methylated from the region or anaerobic hypoxia transformation below 2 mg O2/L (#278, ref:ullrich2001, ref:guimaraes2000), and any stricter objective the region's; \""
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 328,
+     "text": "sources = [\"ref:allison2005\", \"ref:epa2001mehg\", \"ref:ullrich2001\", \"ref:guimaraes2000\"]"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 334,
+     "text": "k20_anoxic_per_day = { value = 0.015, source = \"ref:guimaraes2000\" }"
     }
    ]
   },
@@ -6476,17 +6662,17 @@
    "used": [
     {
      "file": "substances/substances.toml",
-     "line": 548,
+     "line": 556,
      "text": "g/L of PFOS (ref:houtz2013afff, p. 53); here the geometric middle, 7.47"
     },
     {
      "file": "substances/substances.toml",
-     "line": 562,
+     "line": 570,
      "text": "sources = [\"ref:houtz2013afff\", \"ref:epa2024pfos\", \"ref:oecd2002pfos\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 567,
+     "line": 575,
      "text": "mg_l = { value = 7470.0, source = \"ref:houtz2013afff\" }"
     }
    ]
@@ -7652,17 +7838,17 @@
     },
     {
      "file": "substances/substances.toml",
-     "line": 467,
+     "line": 475,
      "text": "koc = { value = 236_610.0, source = \"ref:ppdb_bifenthrin\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 468,
+     "line": 476,
      "text": "sources = [\"ref:ppdb_bifenthrin\", \"ref:epa_opp_benchmarks\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 471,
+     "line": 479,
      "text": "half_life_days = { value = 161.0, source = \"ref:ppdb_bifenthrin\" }"
     }
    ]
@@ -7686,17 +7872,17 @@
     },
     {
      "file": "substances/substances.toml",
-     "line": 484,
+     "line": 492,
      "text": "koc = { value = 5_509.0, source = \"ref:ppdb_chlorpyrifos\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 485,
+     "line": 493,
      "text": "sources = [\"ref:ppdb_chlorpyrifos\", \"ref:epa_opp_benchmarks\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 488,
+     "line": 496,
      "text": "half_life_days = { value = 36.5, source = \"ref:ppdb_chlorpyrifos\" }"
     }
    ]
@@ -7740,6 +7926,50 @@
      "file": "docs/design/salt-wedge.md",
      "line": 672,
      "text": "ref:sorgard1990, ref:sorgard1991, ref:macdonald2004: field friction at stationary and tidal wedges, and the three-layer model."
+    }
+   ]
+  },
+  {
+   "key": "macdonald1991",
+   "authors": "Macdonald, R. W., and Carmack, E. C.",
+   "year": 1991,
+   "title": "The role of large-scale under-ice topography in separating estuary and ocean on an Arctic shelf",
+   "kind": "paper",
+   "in": "Atmosphere-Ocean 29(1), 37-53",
+   "doi": "10.1080/07055900.1991.9649391",
+   "note": "Landfast sea ice suppresses wind mixing so buoyant river outflow spreads as a sharp under-ice freshwater layer, while deep grounded pressure-ridge keels (stamukhi) act as inverted surface barriers pooling under-ice freshwater lakes until they deepen enough to spill underneath (#274).",
+   "checked": "Crossref record of the DOI (title, authors, journal, volume, issue, pages, year), 8 Dec 2026",
+   "citation": "Macdonald, R. W., and Carmack, E. C. (1991). The role of large-scale under-ice topography in separating estuary and ocean on an Arctic shelf. Atmosphere-Ocean 29(1), 37-53. https://doi.org/10.1080/07055900.1991.9649391",
+   "used": [
+    {
+     "file": "contract/x-ice.toml",
+     "line": 62,
+     "text": "meaning = \"Submerged pressure-ridge keel draft blocking upper 0..h_keel surface plume outflow as an inverted leaky barrier (#274, ref:macdonald1991).\""
+    },
+    {
+     "file": "crates/fdmr-math/src/ice.rs",
+     "line": 356,
+     "text": "Default top-ceiling quadratic drag coefficient beneath coastal sea ice (`#274`, `ref:macdonald1991`)."
+    },
+    {
+     "file": "crates/fdmr-math/src/ice.rs",
+     "line": 508,
+     "text": "preserving a sharp 2-5 m under-ice freshwater pancake, `ref:macdonald1991`);"
+    },
+    {
+     "file": "crates/fdmr-math/src/ice.rs",
+     "line": 543,
+     "text": "stationary sea-ice ceiling (`#274`, `ref:macdonald1991`)."
+    },
+    {
+     "file": "crates/fdmr-math/src/ice.rs",
+     "line": 569,
+     "text": "ridges (*stamukhi*, keels `h_keel_m` deep; `#274`, `ref:macdonald1991`)."
+    },
+    {
+     "file": "crates/fdmr-math/src/ice.rs",
+     "line": 616,
+     "text": "and *stamukhi* keel barrier outflow (`#274`, `ref:macdonald1991`)."
     }
    ]
   },
@@ -7796,7 +8026,7 @@
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 742,
+     "line": 829,
      "text": "Bacteria die-off rate, 1/s (Mancini 1978, ref:mancini1978, as Bowie et al."
     },
     {
@@ -8313,6 +8543,40 @@
      "file": "substances/substances.toml",
      "line": 200,
      "text": "sources = [\"ref:rossman2016\", \"ref:metcalf2003\", \"ref:bowie1985\", \"ref:chapra1997\", \"ref:chapra2008qual2k\", \"ref:mancini1978\", \"ref:parker2012nh4\", \"ref:harwood2005\"]"
+    }
+   ]
+  },
+  {
+   "key": "meyerpeter1948",
+   "cited_via": "wongparker2006",
+   "authors": "Meyer-Peter, E., and Müller, R.",
+   "year": 1948,
+   "title": "Formulas for bed-load transport",
+   "kind": "chapter",
+   "in": "Proceedings of the 2nd Meeting of the International Association for Hydraulic Structures Research, Stockholm, pp. 39-64",
+   "note": "Excess-shear coarse bedload transport law (tau* - tau*_c)^(3/2) governing gravel and sand wave propagation (#277).",
+   "checked": "Verified via Wong and Parker 2006 reanalysis (ref:wongparker2006), 8 Dec 2026",
+   "citation": "Meyer-Peter, E., and Müller, R. (1948). Formulas for bed-load transport. Proceedings of the 2nd Meeting of the International Association for Hydraulic Structures Research, Stockholm, pp. 39-64. (Cited as in wongparker2006.)",
+   "used": [
+    {
+     "file": "contract/x-sediment.toml",
+     "line": 7,
+     "text": "ref:meyerpeter1948, ref:wongparker2006, ref:east2015). Zero biological or"
+    },
+    {
+     "file": "crates/fdmr-math/src/sediment.rs",
+     "line": 9,
+     "text": "the bed by excess Shields shear stress (`ref:meyerpeter1948`, Wong and Parker"
+    },
+    {
+     "file": "crates/fdmr-math/src/sediment.rs",
+     "line": 30,
+     "text": "Meyer-Peter and Müller (`ref:meyerpeter1948`) bedload law `q_b* = 3.97 (tau* - tau*_c)^(3/2)`."
+    },
+    {
+     "file": "crates/fdmr-math/src/sediment.rs",
+     "line": 164,
+     "text": "Meyer-Peter and Müller (`ref:meyerpeter1948`, Wong and Parker 2006 `ref:wongparker2006`)"
     }
    ]
   },
@@ -10496,17 +10760,17 @@
    "used": [
     {
      "file": "substances/substances.toml",
-     "line": 497,
+     "line": 505,
      "text": "photolysis or biodegradation is known (ref:oecd2002pfos, p. 8, a"
     },
     {
      "file": "substances/substances.toml",
-     "line": 515,
+     "line": 523,
      "text": "sources = [\"ref:epa2024pfos\", \"ref:oecd2002pfos\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 562,
+     "line": 570,
      "text": "sources = [\"ref:houtz2013afff\", \"ref:epa2024pfos\", \"ref:oecd2002pfos\"]"
     }
    ]
@@ -10835,6 +11099,26 @@
    "citation": "Partheniades, E. (1965). Erosion and deposition of cohesive soils. Journal of the Hydraulics Division, ASCE 91(1), 105-139. https://doi.org/10.1061/JYCEAJ.0001165",
    "used": [
     {
+     "file": "contract/x-sediment.toml",
+     "line": 5,
+     "text": "extinction, ref:partheniades1965, ref:cloern1987) from slow coarse bedload"
+    },
+    {
+     "file": "crates/fdmr-math/src/sediment.rs",
+     "line": 7,
+     "text": "with cohesive bed exchange after Partheniades (1965, `ref:partheniades1965`)."
+    },
+    {
+     "file": "crates/fdmr-math/src/sediment.rs",
+     "line": 50,
+     "text": "Critical bed shear stress `tau_ce` above which deposited fines erode (Pa, `ref:partheniades1965`)."
+    },
+    {
+     "file": "crates/fdmr-math/src/sediment.rs",
+     "line": 52,
+     "text": "Partheniades cohesive erosion rate constant `M_e` (kg/m²/s, `ref:partheniades1965`)."
+    },
+    {
      "file": "python/fdmr_plugins/dsm2/sediment.py",
      "line": 7,
      "text": "(Partheniades 1965, ref:partheniades1965), no more"
@@ -11061,12 +11345,12 @@
     },
     {
      "file": "substances/substances.toml",
-     "line": 425,
+     "line": 433,
      "text": "transfer factor (Presser and Luoma 2013, ref:presser2013se, eq. 10). Every"
     },
     {
      "file": "substances/substances.toml",
-     "line": 439,
+     "line": 447,
      "text": "sources = [\"ref:presser2013se\", \"ref:epa2016se\"]"
     }
    ]
@@ -11921,6 +12205,21 @@
      "text": "Schijf and Schönfeld (1953, ref:schijf1953, p. 322) carried to N layers, in"
     },
     {
+     "file": "crates/fdmr-math/src/salinity.rs",
+     "line": 67,
+     "text": "Longitudinal estuarine buoyancy & expulsion classification (`#278`, `ref:schijf1953`)."
+    },
+    {
+     "file": "crates/fdmr-math/src/salinity.rs",
+     "line": 73,
+     "text": "Supercritical river discharge (`Fr_d >= 1` at the mouth, `ref:schijf1953`):"
+    },
+    {
+     "file": "crates/fdmr-math/src/salinity.rs",
+     "line": 93,
+     "text": "Classify estuarine density gradient and mouth densimetric Froude number `Fr_d` (`#278`, `ref:schijf1953`)."
+    },
+    {
      "file": "docs/design/salt-wedge.md",
      "line": 84,
      "text": "It is not always a sharp wedge.** Schijf and Schönfeld, writing at Rijkswaterstaat, found Dutch tidal rivers' wedges to have \"inclined isohalinic surfaces, but without the sharp separation of salt and"
@@ -12144,7 +12443,7 @@
     },
     {
      "file": "crates/fdmr-math/src/biology.rs",
-     "line": 74,
+     "line": 188,
      "text": "Environmental suitability score for `value` from ordered `bands` (ref:sellheim2022)."
     },
     {
@@ -12670,7 +12969,7 @@
     },
     {
      "file": "crates/fdmr-compute/src/mesh/mod.rs",
-     "line": 1325,
+     "line": 1326,
      "text": "ref:thomson1987; backward-time dispersion models, Flesch, Wilson and"
     },
     {
@@ -13672,6 +13971,55 @@
    ]
   },
   {
+   "key": "ullrich2001",
+   "authors": "Ullrich, S. M., Tanton, T. W., and Abdrashitova, S. A.",
+   "year": 2001,
+   "title": "Mercury in the aquatic environment: A review of factors affecting methylation",
+   "kind": "paper",
+   "in": "Critical Reviews in Environmental Science and Technology 31(3), 241-293",
+   "doi": "10.1080/20016491089226",
+   "note": "Anaerobic microbial methylation of inorganic Hg(II) to bioavailable methylmercury under hypoxic/anoxic conditions (dissolved oxygen below ~2 mg/L) and warm temperatures, versus near-zero net methylation in well-oxygenated flowing waters (#278).",
+   "checked": "Crossref record of the DOI (title, authors, journal, volume, issue, pages, year), 8 Dec 2026",
+   "citation": "Ullrich, S. M., Tanton, T. W., and Abdrashitova, S. A. (2001). Mercury in the aquatic environment: A review of factors affecting methylation. Critical Reviews in Environmental Science and Technology 31(3), 241-293. https://doi.org/10.1080/20016491089226",
+   "used": [
+    {
+     "file": "crates/fdmr-math/src/fate.rs",
+     "line": 309,
+     "text": "`ref:ullrich2001`; Guimaraes et al. 2000, `ref:guimaraes2000`)."
+    },
+    {
+     "file": "crates/fdmr-py/src/lib.rs",
+     "line": 2651,
+     "text": "`(water_temp_c, do_mg_l, dt_s)` (`#278`, `ref:ullrich2001`, `ref:guimaraes2000`)."
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 446,
+     "text": "\"(ref:epa2001mehg), the share methylated from the region or anaerobic hypoxia transformation below 2 mg O2/L (#278, ref:ullrich2001, ref:guimaraes2000), and any stricter objective the region's; \""
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 328,
+     "text": "sources = [\"ref:allison2005\", \"ref:epa2001mehg\", \"ref:ullrich2001\", \"ref:guimaraes2000\"]"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 333,
+     "text": "do_threshold_mg_l = { value = 2.0, source = \"ref:ullrich2001\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 335,
+     "text": "k20_oxic_per_day = { value = 0.0001, source = \"ref:ullrich2001\" }"
+    },
+    {
+     "file": "substances/substances.toml",
+     "line": 336,
+     "text": "theta = { value = 1.07, source = \"ref:ullrich2001\" }"
+    }
+   ]
+  },
+  {
    "key": "unesco1981",
    "authors": "UNESCO",
    "year": 1981,
@@ -13716,6 +14064,11 @@
      "file": "crates/fdmr-math/src/salinity.rs",
      "line": 4,
      "text": "is the Practical Salinity Scale of 1978 (PSS-78; UNESCO 1981, ref:unesco1981), applied to"
+    },
+    {
+     "file": "crates/fdmr-math/src/salinity.rs",
+     "line": 40,
+     "text": "1-atm Equation of State water density `rho(S, T)` (kg/m³, UNESCO 1981 `ref:unesco1981`),"
     },
     {
      "file": "docs/design/salt-wedge.md",
@@ -13858,7 +14211,7 @@
    "used": [
     {
      "file": "crates/fdmr-math/src/fate.rs",
-     "line": 666,
+     "line": 753,
      "text": "for its effective daily recovery capacity, ref:cfr33part154)."
     },
     {
@@ -13903,7 +14256,7 @@
     {
      "file": "python/fdmr_plugins/registry.py",
      "line": 446,
-     "text": "\"(ref:epa2001mehg), the share methylated and any stricter objective the region's; \""
+     "text": "\"(ref:epa2001mehg), the share methylated from the region or anaerobic hypoxia transformation below 2 mg O2/L (#278, ref:ullrich2001, ref:guimaraes2000), and any stricter objective the region's; \""
     },
     {
      "file": "substances/substances.toml",
@@ -13913,16 +14266,16 @@
     {
      "file": "substances/substances.toml",
      "line": 328,
-     "text": "sources = [\"ref:allison2005\", \"ref:epa2001mehg\"]"
+     "text": "sources = [\"ref:allison2005\", \"ref:epa2001mehg\", \"ref:ullrich2001\", \"ref:guimaraes2000\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 332,
+     "line": 340,
      "text": "factor_l_kg = { value = 2.7e6, source = \"ref:epa2001mehg\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 333,
+     "line": 341,
      "text": "criterion_mg_kg = { value = 0.3, source = \"ref:epa2001mehg\" }"
     }
    ]
@@ -14004,27 +14357,27 @@
     },
     {
      "file": "substances/substances.toml",
-     "line": 341,
+     "line": 349,
      "text": "ref:epa2016cd, Table 1). Neither builds up in fish as mercury and selenium"
     },
     {
      "file": "substances/substances.toml",
-     "line": 366,
+     "line": 374,
      "text": "sources = [\"ref:allison2005\", \"ref:epa2016cd\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 369,
+     "line": 377,
      "text": "criterion_ug_l = { value = 0.25, source = \"ref:epa2016cd\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 389,
+     "line": 397,
      "text": "sources = [\"ref:epa1992ironmtn\", \"ref:allison2005\", \"ref:epa2016cd\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 415,
+     "line": 423,
      "text": "criterion_ug_l = { value = 0.25, source = \"ref:epa2016cd\" }"
     }
    ]
@@ -14053,22 +14406,22 @@
     },
     {
      "file": "substances/substances.toml",
-     "line": 430,
+     "line": 438,
      "text": "water (ref:epa2016se, Table 1); a region may give stricter local ones."
     },
     {
      "file": "substances/substances.toml",
-     "line": 439,
+     "line": 447,
      "text": "sources = [\"ref:presser2013se\", \"ref:epa2016se\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 443,
+     "line": 451,
      "text": "criterion_mg_kg = { value = 8.5, source = \"ref:epa2016se\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 447,
+     "line": 455,
      "text": "criterion_ug_l = { value = 3.1, source = \"ref:epa2016se\" }"
     }
    ]
@@ -14092,37 +14445,37 @@
     },
     {
      "file": "substances/substances.toml",
-     "line": 498,
+     "line": 506,
      "text": "hydrolysis half-life over 41 years; ref:epa2024pfoa, p. 19). Each sticks"
     },
     {
      "file": "substances/substances.toml",
-     "line": 500,
+     "line": 508,
      "text": "Higgins and Luthy 2006 as EPA gives it, ref:epa2024pfos and ref:epa2024pfoa,"
     },
     {
      "file": "substances/substances.toml",
-     "line": 533,
+     "line": 541,
      "text": "koc = { value = 114.8, source = \"ref:epa2024pfoa\" }  # 10^2.06 L/kg"
     },
     {
      "file": "substances/substances.toml",
-     "line": 534,
+     "line": 542,
      "text": "sources = [\"ref:epa2024pfoa\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 537,
+     "line": 545,
      "text": "factor_l_kg = { value = 219.0, source = \"ref:epa2024pfoa\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 538,
+     "line": 546,
      "text": "criterion_mg_kg = { value = 6.49, source = \"ref:epa2024pfoa\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 542,
+     "line": 550,
      "text": "criterion_ug_l = { value = 100.0, source = \"ref:epa2024pfoa\" }"
     }
    ]
@@ -14146,57 +14499,57 @@
     },
     {
      "file": "substances/substances.toml",
-     "line": 500,
+     "line": 508,
      "text": "Higgins and Luthy 2006 as EPA gives it, ref:epa2024pfos and ref:epa2024pfoa,"
     },
     {
      "file": "substances/substances.toml",
-     "line": 514,
+     "line": 522,
      "text": "koc = { value = 371.5, source = \"ref:epa2024pfos\" }  # 10^2.57 L/kg"
     },
     {
      "file": "substances/substances.toml",
-     "line": 515,
+     "line": 523,
      "text": "sources = [\"ref:epa2024pfos\", \"ref:oecd2002pfos\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 518,
+     "line": 526,
      "text": "factor_l_kg = { value = 5905.0, source = \"ref:epa2024pfos\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 519,
+     "line": 527,
      "text": "criterion_mg_kg = { value = 0.201, source = \"ref:epa2024pfos\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 523,
+     "line": 531,
      "text": "criterion_ug_l = { value = 0.25, source = \"ref:epa2024pfos\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 561,
+     "line": 569,
      "text": "koc = { value = 371.5, source = \"ref:epa2024pfos\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 562,
+     "line": 570,
      "text": "sources = [\"ref:houtz2013afff\", \"ref:epa2024pfos\", \"ref:oecd2002pfos\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 570,
+     "line": 578,
      "text": "factor_l_kg = { value = 5905.0, source = \"ref:epa2024pfos\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 571,
+     "line": 579,
      "text": "criterion_mg_kg = { value = 0.201, source = \"ref:epa2024pfos\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 575,
+     "line": 583,
      "text": "criterion_ug_l = { value = 0.25, source = \"ref:epa2024pfos\" }"
     }
    ]
@@ -14219,17 +14572,17 @@
     },
     {
      "file": "substances/substances.toml",
-     "line": 339,
+     "line": 347,
      "text": "metal in fresh water at a hardness of 100 mg/L (ref:epa_nrwqc_aquatic;"
     },
     {
      "file": "substances/substances.toml",
-     "line": 352,
+     "line": 360,
      "text": "sources = [\"ref:allison2005\", \"ref:epa_nrwqc_aquatic\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 355,
+     "line": 363,
      "text": "criterion_ug_l = { value = 120.0, source = \"ref:epa_nrwqc_aquatic\" }"
     }
    ]
@@ -14253,27 +14606,27 @@
     },
     {
      "file": "substances/substances.toml",
-     "line": 458,
+     "line": 466,
      "text": "chronic benchmark for freshwater fish (ref:epa_opp_benchmarks)."
     },
     {
      "file": "substances/substances.toml",
-     "line": 468,
+     "line": 476,
      "text": "sources = [\"ref:ppdb_bifenthrin\", \"ref:epa_opp_benchmarks\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 474,
+     "line": 482,
      "text": "criterion_ug_l = { value = 0.004, source = \"ref:epa_opp_benchmarks\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 485,
+     "line": 493,
      "text": "sources = [\"ref:ppdb_chlorpyrifos\", \"ref:epa_opp_benchmarks\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 491,
+     "line": 499,
      "text": "criterion_ug_l = { value = 0.57, source = \"ref:epa_opp_benchmarks\" }"
     }
    ]
@@ -14292,27 +14645,27 @@
    "used": [
     {
      "file": "substances/substances.toml",
-     "line": 374,
+     "line": 382,
      "text": "of zinc and 11.9 of cadmium, at pH 0.78 (ref:epa1992ironmtn, Table 2-5)."
     },
     {
      "file": "substances/substances.toml",
-     "line": 389,
+     "line": 397,
      "text": "sources = [\"ref:epa1992ironmtn\", \"ref:allison2005\", \"ref:epa2016cd\"]"
     },
     {
      "file": "substances/substances.toml",
-     "line": 394,
+     "line": 402,
      "text": "mg_l = { value = 11.9, source = \"ref:epa1992ironmtn\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 399,
+     "line": 407,
      "text": "mg_l = { value = 1599.0, source = \"ref:epa1992ironmtn\" }"
     },
     {
      "file": "substances/substances.toml",
-     "line": 408,
+     "line": 416,
      "text": "mg_l = { value = 250.1, source = \"ref:epa1992ironmtn\" }"
     }
    ]
@@ -14810,6 +15163,55 @@
    ]
   },
   {
+   "key": "wongparker2006",
+   "authors": "Wong, M., and Parker, G.",
+   "year": 2006,
+   "title": "Reanalysis and correction of bed-load relation of Meyer-Peter and Müller using their own database",
+   "kind": "paper",
+   "in": "Journal of Hydraulic Engineering 132(11), 1159-1168",
+   "doi": "10.1061/(ASCE)0733-9429(2006)132:11(1159)",
+   "note": "Dimensionless excess-shear bedload relation q_b* = 3.97 (tau* - tau*_c)^(3/2) re-derived from Meyer-Peter and Müller's flume data (#277).",
+   "checked": "Crossref record of the DOI (title, authors, journal, volume, issue, pages, year), 8 Dec 2026",
+   "citation": "Wong, M., and Parker, G. (2006). Reanalysis and correction of bed-load relation of Meyer-Peter and Müller using their own database. Journal of Hydraulic Engineering 132(11), 1159-1168. https://doi.org/10.1061/(ASCE)0733-9429(2006)132:11(1159)",
+   "used": [
+    {
+     "file": "contract/x-sediment.toml",
+     "line": 7,
+     "text": "ref:meyerpeter1948, ref:wongparker2006, ref:east2015). Zero biological or"
+    },
+    {
+     "file": "crates/fdmr-math/src/sediment.rs",
+     "line": 10,
+     "text": "2006 coefficient `3.97`, `ref:wongparker2006`), impounded behind intact dams"
+    },
+    {
+     "file": "crates/fdmr-math/src/sediment.rs",
+     "line": 26,
+     "text": "Quartz-dominated mineral grain density, kg/m³ (`ref:wongparker2006`)."
+    },
+    {
+     "file": "crates/fdmr-math/src/sediment.rs",
+     "line": 29,
+     "text": "Wong and Parker (2006, `ref:wongparker2006`) reanalysis coefficient in the"
+    },
+    {
+     "file": "crates/fdmr-math/src/sediment.rs",
+     "line": 33,
+     "text": "Wong and Parker (2006, `ref:wongparker2006`) critical Shields stress `tau*_c` for"
+    },
+    {
+     "file": "crates/fdmr-math/src/sediment.rs",
+     "line": 44,
+     "text": "Meyer-Peter-Müller dimensionless prefactor (`3.97` per `ref:wongparker2006`)."
+    },
+    {
+     "file": "crates/fdmr-math/src/sediment.rs",
+     "line": 164,
+     "text": "Meyer-Peter and Müller (`ref:meyerpeter1948`, Wong and Parker 2006 `ref:wongparker2006`)"
+    }
+   ]
+  },
+  {
    "key": "nrcs2010neh630ch15",
    "authors": "Woodward, D.E. (USDA Natural Resources Conservation Service)",
    "year": 2010,
@@ -15006,7 +15408,7 @@
    "used": [
     {
      "file": "crates/fdmr-compute/src/mesh/mod.rs",
-     "line": 570,
+     "line": 571,
      "text": "Each parcel its own windage within the substance's range (as NOAA's GNOME draws it, ref:zelenke2012)."
     },
     {

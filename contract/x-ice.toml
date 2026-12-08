@@ -40,3 +40,24 @@ kind = "state"
 per_layer = false
 meaning = "Bed-shear and turbulence multiplier (>= 1) during freeze-up frazil slush and spring breakup release waves (javes)."
 since = "0.1"
+
+[quantity.solute_exclusion_factor]
+unit = "1"
+kind = "state"
+per_layer = false
+meaning = "Cryogenic brine/solute exclusion concentration factor (h_total / h_liquid >= 1) conserving dissolved mass beneath growing ice (#275)."
+since = "0.1"
+
+[quantity.encapsulated_fraction]
+unit = "1"
+kind = "state"
+per_layer = false
+meaning = "Share of floating or particulate pollutant mass trapped inside the ice lid with weathering clocks frozen (#275, ref:fingashollebone2003)."
+since = "0.1"
+
+[quantity.ice_keel_draft]
+unit = "m"
+kind = "state"
+per_layer = false
+meaning = "Submerged pressure-ridge keel draft blocking upper 0..h_keel surface plume outflow as an inverted leaky barrier (#274, ref:macdonald1991)."
+since = "0.1"

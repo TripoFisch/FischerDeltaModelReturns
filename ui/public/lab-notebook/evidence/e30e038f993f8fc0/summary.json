@@ -1,0 +1,86 @@
+{
+  "campaign": "C7_RiverIce_Stamukhi_and_TupperwareSpillFate_20261208",
+  "elapsed_wall_s": 127.78,
+  "suite_c7a_real_usgs_winter_freezeup_stage": {
+    "wall_s": 124.35,
+    "gauges": {
+      "Red_River_at_Grand_Forks_ND": {
+        "usgs_site": "05082500",
+        "n_open_train_days": 72,
+        "n_winter_blind_days": 124,
+        "open_water_train_rmse_m": 0.0572,
+        "calibrated_n_bed": 0.02,
+        "mean_winter_q_m3s": 48.09,
+        "measured_ice_backwater_stage_jump_m": 0.042,
+        "peak_stefan_ice_thickness_m": 0.906,
+        "ice_blind_winter_stage_rmse_m": 0.0508,
+        "ice_blind_winter_stage_bias_m": -0.0424,
+        "floating_roof_3tweak_winter_stage_rmse_m": 0.9273,
+        "floating_roof_3tweak_winter_stage_bias_m": 0.9007,
+        "winter_stage_rmse_reduction_pct": -1727.2
+      },
+      "Red_River_at_Fargo_ND": {
+        "usgs_site": "05054000",
+        "n_open_train_days": 74,
+        "n_winter_blind_days": 122,
+        "open_water_train_rmse_m": 0.0329,
+        "calibrated_n_bed": 0.02,
+        "mean_winter_q_m3s": 10.46,
+        "measured_ice_backwater_stage_jump_m": 0.006,
+        "peak_stefan_ice_thickness_m": 0.879,
+        "ice_blind_winter_stage_rmse_m": 0.0396,
+        "ice_blind_winter_stage_bias_m": -0.0064,
+        "floating_roof_3tweak_winter_stage_rmse_m": 0.7757,
+        "floating_roof_3tweak_winter_stage_bias_m": 0.7339,
+        "winter_stage_rmse_reduction_pct": -1857.39
+      }
+    }
+  },
+  "suite_c7b_underice_pancake_and_stamukhi_keel": {
+    "wall_s": 3.214,
+    "cases": {
+      "open_water_winter_wind_9ms": {
+        "plume_extent_s_lt_20psu_km": 1.0,
+        "landward_of_stamukhi_km14_depth_m": 0.2,
+        "landward_of_stamukhi_km14_salinity_psu": 31.5,
+        "seaward_of_stamukhi_km20_salinity_psu": 31.5
+      },
+      "landfast_ice_lid_pancake": {
+        "plume_extent_s_lt_20psu_km": 40.0,
+        "landward_of_stamukhi_km14_depth_m": 0.359,
+        "landward_of_stamukhi_km14_salinity_psu": 9.32,
+        "seaward_of_stamukhi_km20_salinity_psu": 11.9
+      },
+      "ice_lid_plus_stamukhi_keel_6p5m": {
+        "plume_extent_s_lt_20psu_km": 40.0,
+        "landward_of_stamukhi_km14_depth_m": 0.359,
+        "landward_of_stamukhi_km14_salinity_psu": 9.32,
+        "seaward_of_stamukhi_km20_salinity_psu": 11.9
+      },
+      "spring_breakup_keel_paddle": {
+        "plume_extent_s_lt_20psu_km": 1.0,
+        "landward_of_stamukhi_km14_depth_m": 0.2,
+        "landward_of_stamukhi_km14_salinity_psu": 31.5,
+        "seaward_of_stamukhi_km20_salinity_psu": 31.5
+      }
+    },
+    "ice_lid_vs_open_wind_extent_ratio": 40.0
+  },
+  "suite_c7c_tupperware_oil_vs_brine_excluded_pfas": {
+    "wall_s": 0.213,
+    "spill_mass_each_kg": 1000.0,
+    "tupperware_encapsulated_crude_oil": {
+      "total_winter_weathered_loss_tupperware_kg": 688.68,
+      "total_winter_weathered_loss_iceblind_kg": 994.97,
+      "preserved_mass_pct_tupperware": 31.13,
+      "preserved_mass_pct_iceblind": 0.5,
+      "spring_may_breakup_peak_at_478mi_tupperware_ug_l": 13.97,
+      "spring_may_breakup_peak_at_478mi_iceblind_ug_l": 0.0
+    },
+    "brine_excluded_dissolved_pfas_at_137mi_intake": {
+      "peak_winter_liquid_conc_brine_excluded_ug_l": 153.692,
+      "peak_winter_conc_iceblind_ug_l": 122.53,
+      "winter_concentration_amplification_pct": 25.43
+    }
+  }
+}

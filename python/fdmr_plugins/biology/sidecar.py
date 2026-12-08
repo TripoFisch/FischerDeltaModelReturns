@@ -70,6 +70,9 @@ def normalize_slot(raw: dict[str, Any]) -> dict[str, Any]:
         "max_silt_trap_efficiency",
         "max_surface_shade_fraction",
         "full_biomass_bod_g_m2",
+        "litter_sod_g_o2_m2_day",
+        "stst_swim_speed_m_s",
+        "stst_spring_tide_min",
     ):
         if key in raw:
             slot[key] = float(_unwrap_number(raw[key]))
@@ -79,6 +82,9 @@ def normalize_slot(raw: dict[str, Any]) -> dict[str, Any]:
     if "active_hours" in raw:
         h0, h1 = _unwrap_number(raw["active_hours"])
         slot["active_hours"] = (float(h0), float(h1))
+    if "stst_months" in raw:
+        m0, m1 = _unwrap_number(raw["stst_months"])
+        slot["stst_months"] = (int(m0), int(m1))
     return slot
 
 
@@ -109,3 +115,19 @@ def build_sidecar(roster: dict[str, Any]) -> fdmr_py.BioSideCar:
     if "kd_ssc_m2_per_kg" in roster:
         kwargs["kd_ssc_m2_per_kg"] = float(_unwrap_number(roster["kd_ssc_m2_per_kg"]))
     return fdmr_py.BioSideCar(slots, management, **kwargs)
+
+
+def scale_flooded_vegetation_drag(
+    sc: fdmr_py.BioSideCar,
+    base_cover_fractions: list[float],
+    env: dict[str, Any],
+    max_drag_per_m: float = 0.045,
+) -> list[float]:
+    """Scale spatial 2D cover fractions (`0..1`) into pure numerical `drag_per_m` values
+    using `BioSideCar`'s current biomass state, keeping `Flooded` / `shallow2d` 100% biology-free (#288).
+    """
+    _ = sc.evaluate(env)
+    states = sc.states()
+    biomass_scale = max((float(st) for _, st in states), default=0.0)
+    scale = max(0.0, min(1.0, biomass_scale)) * max(0.0, float(max_drag_per_m))
+    return [max(0.0, min(1.0, float(c))) * scale for c in base_cover_fractions]

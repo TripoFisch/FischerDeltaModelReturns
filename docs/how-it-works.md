@@ -1,7 +1,7 @@
 # How it works
 
 For the default/research split, actual particle equations and unresolved interfaces,
-read [current model status](current-model.md), reconciled on 5 December 2026.
+read [current model status](current-model.md), reconciled on 8 December 2026.
 Diagrams describe responsibilities and data paths; they do not certify forecast skill.
 
 How the model gets its data, runs, publishes and checks itself: in block
@@ -42,8 +42,8 @@ current). Read left to right:
      floats (#114);
    - the coast past it, from NOAA's West Coast model (WCOFS), joined to the
      Bay mesh to mesh, past the Farallones to the shelf break (#113);
-   - the Rhine-Meuse's tidal branches, a network built from open data and
-     run on our own solver (#23, #152);
+   - the Rhine-Meuse's and the Columbia River's tidal branches, networks
+     built from open data and run on our own solver (#23, #152, #194);
    - the flood stages.
 
    In the Delta our own Saint-Venant solver runs beside DSM2's HYDRO, as a
@@ -70,7 +70,7 @@ current). Read left to right:
 
 What runs, in order, at each cycle. Each region's timers run `cycle.sh`
 at its own times: hourly (the rivers, and a network built from open data
-where a region has one: the Rhine-Meuse's tidal branches), `full` every six
+where a region has one: the Rhine-Meuse's and Columbia's tidal branches), `full` every six
 hours where a region has reaches an external model drives (the Bay-Delta:
 adds the Delta, its export canals, the Bay and the coast) and nightly (adds
 channel measurements, river calibration, the exchange at the Golden Gate,
@@ -214,7 +214,7 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-  inet(["the internet"]) --> e["CT 703 web edge<br/>tripofisch.com routes"] -->|"/sturgeon/bay-delta/, /sturgeon/rhine-meuse/"| cad["Caddy :8091 on CT 705<br/>runner/web"]
+  inet(["the internet"]) --> e["CT 703 web edge<br/>tripofisch.com routes"] -->|"/sturgeon/bay-delta/, /sturgeon/rhine-meuse/, /sturgeon/columbia/"| cad["Caddy :8091 on CT 705<br/>runner/web"]
   cad --> app["the viewer's build: map, validation page, editor<br/>(deploy_app.sh)"]
   cad --> pubd[("/srv/fdmr-data/publish")]
   cad -->|"/runner/, the owner's key only"| wi["what-if endpoint :8092<br/>fdmr_runner.whatif serve"]

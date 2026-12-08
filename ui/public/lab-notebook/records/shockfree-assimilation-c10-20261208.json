@@ -1,0 +1,43 @@
+{
+  "id": "shockfree-assimilation-c10-20261208",
+  "title": "Shock-free 24-hour joint EnKF/Hann-IAU warm-window state assimilation vs t=0 snapshot nudging (C10)",
+  "date": "2026-12-08",
+  "phase": "Coupling and restart",
+  "status": "running",
+  "source_commit": "2d1a035220d6eaa04145ea98205ef0b164f0bf61",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "summary": "Pre-registered and running: Shock-free 24-hour joint EnKF/Hann-IAU warm-window state assimilation vs t=0 snapshot nudging (C10).",
+  "question": "Does 24-hour warm-window joint EnKF + Hann-IAU state assimilation (updating unobserved bottom salt-wedge and off-channel shoal inventories via ensemble cross-covariance) eliminate post-t=0 baroclinic shock and improve Days 1-7 salinity forecasts versus naive t=0 surface/channel snapshot nudging (#214, #223)?",
+  "physics": "Running on runpod-bay; verdict pending completion.",
+  "prediction": "Not yet evaluated (running).",
+  "decision": "Pending completion and numerical audit.",
+  "method": [
+    "Pre-registered experimental arms and pass/fail numerical gates prior to execution."
+  ],
+  "measured": [
+    "Exact conservation audits, lead-day RMSE/CRPS, shock tendencies, and ULP sensitivity bounds."
+  ],
+  "results": [
+    "Execution in progress on runpod-bay."
+  ],
+  "limitations": [
+    "Pending completion."
+  ],
+  "reproduction": [
+    "python3 tools/validation/shockfree_assimilation_c10_20261208/run.py"
+  ],
+  "evidence": [
+    {
+      "label": "Pre-registration receipt",
+      "path": "tools/validation/shockfree_assimilation_c10_20261208/PRE_REGISTRATION.md"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-08",
+      "note": "Pre-registered shockfree-assimilation-c10-20261208 as running prior to execution."
+    }
+  ]
+}

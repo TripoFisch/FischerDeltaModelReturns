@@ -267,7 +267,7 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                                      "Continuity across the join (ref:chow1959); the least change that does it, the gradient of a potential "
                                      "(zero at the open sea, no flow through land), as in mass-consistent field adjustment (Sherman 1978, ref:sherman1978)",
                                      "fdmr_plugins.fvcom.correct")],
-        "extension": [Maths("tides-plus-outflow-fit", "Past NOAA's 48 hours: at each node a least-squares fit of tidal constituents plus river outflow, "
+        "extension": [Maths("tides-plus-outflow-fit", "Past NOAA's 48 hours: at each node a least-squares fit of tidal constituents plus river outflow, plus Csanady frictional-slab spin-down of the last native subtidal velocity anomaly (#236), "
                             "and, where the region names a place for the wind, the wind's pseudo-stress there remembered over its memory "
                             "(a slab with linear friction), driven past NOAA's wind by the Weather Service's forecast",
                             "Harmonic analysis as in Pawlowicz, Beardsley and Lentz 2002 (T_TIDE; ref:pawlowicz2002), extended with an outflow term; "
@@ -327,7 +327,7 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                                   "(zero at the open sea, no flow through land), as in mass-consistent field adjustment (Sherman 1978, ref:sherman1978)",
                                   "fdmr_plugins.meshjoin, fdmr_plugins.fvcom.correct match_crossings")],
         "extension": [Maths("tides-plus-wind-fit",
-                            "Past the model's 72 hours: at each node a least-squares fit of the tidal constituents the record can tell "
+                            "Past the model's 72 hours: Csanady spin-down of the last native subtidal velocity anomaly (#236) plus at each node a least-squares fit of the tidal constituents the record can tell "
                             "apart and of the wind's remembered pseudo-stress",
                             "Harmonic analysis as in Pawlowicz, Beardsley and Lentz 2002 (T_TIDE; ref:pawlowicz2002); Rayleigh's criterion "
                             "(Godin 1972, ref:godin1972); the wind term as the bay's (ref:largier1993; ref:csanady1982)",
@@ -395,8 +395,8 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                                          "crates/fdmr-math fate.rs arrhenius, ui/src/compute worker.ts substanceFor")],
         "evaporation": [Maths("fingas-empirical",
                               "An oil's evaporated share by its age, (a + b T) ln t or (a + b T) sqrt t percent, t in minutes, "
-                              "at the water's temperature where it is released, up to the whole oil",
-                              "Fingas 2013 (ref:fingas2013), eqs. 33-37 and Table 2; each oil's a and b from NOAA's ADIOS Oil "
+                              "at the water's temperature along its path (frozen to zero while encapsulated in ice, #275), up to the whole oil",
+                              "Fingas 2013 (ref:fingas2013), eqs. 33-37 and Table 2; ice encapsulation Fingas and Hollebone 2003 (ref:fingashollebone2003); each oil's a and b from NOAA's ADIOS Oil "
                               "Database (ref:adios_ec00507, ref:adios_ec00567) or Fingas's table",
                               "crates/fdmr-math fate.rs Evaporation, Weathering::step")],
         "oxygen-demand": [Maths("streeter-phelps-with-companions",
@@ -443,7 +443,7 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                                "form fish take up (the most a fish living long there would reach), or in the water, each "
                                "against its criterion",
                                "Mercury: EPA's trophic level 4 factor for dissolved methylmercury and its 0.3 mg/kg criterion "
-                               "(ref:epa2001mehg), the share methylated and any stricter objective the region's; "
+                               "(ref:epa2001mehg), the share methylated from the region or anaerobic hypoxia transformation below 2 mg O2/L (#278, ref:ullrich2001, ref:guimaraes2000), and any stricter objective the region's; "
                                "selenium (#135): up the food web, the product of the region's links (the Bay's: Presser and "
                                "Luoma 2013, ref:presser2013se), against EPA's 2016 criterion (ref:epa2016se) or the North "
                                "Bay TMDL's target (ref:sfbrwqcb2015se); PFOS and PFOA: EPA's 2024 median field factors and "
