@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "scope": "Retrospective observation-arrival audit of previously issued prospective forecasts; no new prediction or refit",
+  "older_capture": "20261206T11",
+  "newer_capture": "20261206T12",
+  "older_complete_sha256": "a7e5b1ebf3f9c011910c7bc908117a856db922c6b6c77590f3d0faee9d56b3c0",
+  "newer_complete_sha256": "d53ed80757f8dd6846b476d4baed5dfa7fce0b4401839c847d5217dcb748433d",
+  "deployment_sha256": "ed765750a7b7ce151aed62efe0e570698739c577b24603ec5abe1cd74a60bf9d",
+  "prediction_sha256": "ecc85b3998c408212a811301c0065efac1f691ec21ec98b63bfe0d3b35924e19",
+  "baseline_sha256": "f7f406362e4d92b5faf03e3d9ebf6053995707eb5192faa42a8a9c2d10a22af8",
+  "installed_source_sha256": "4859829f91ccbefb2d0c2e589901fa5eac23005e07b38dc451d639fcbbbaa8d9",
+  "installed_source_commit": "0947a50229c36e3c7305c8599eb53cc81212a7bb",
+  "qa_version": "cdec_exact_blank_flag_range_v1",
+  "baseline_versions": [
+    "original_store_capture",
+    "supplemental_preorigin_primary_s6"
+  ],
+  "partition_rule": "Fixed T11 full support, fixed intersection with old/new observations, losses, additions, and added previous/new sites crossed with already/newly elapsed targets. T13 is also compared sequentially with T12.",
+  "later_capture_rule": "This separate followup contains only T12 and T13; earlier published rounds are unchanged."
+}

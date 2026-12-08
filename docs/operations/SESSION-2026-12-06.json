@@ -1,0 +1,36 @@
+{
+  "as_of_utc": "2026-12-06T13:49:00Z",
+  "branch": "research/gate-midpoint-native-20261206",
+  "pull_request": "https://github.com/TripoFisch/FischerDeltaModelReturns/pull/271",
+  "production_main_sha": "f4b5909b3ab81164af39ea74e095f84c468c292e",
+  "deployed_in_this_session": false,
+  "compute_root": "/srv/fdmr-compute/research/gate-native-midpoint-20261206b",
+  "services": {
+    "fdmr-native-final-build-20261206.service": "passed",
+    "fdmr-native-final-experiments-20261206.service": "completed-with-failures; systemd failed/exit-code; no restart needed"
+  },
+  "native_results": {
+    "pure_trials_passed": 105,
+    "adaptive_simulations_completed": 21,
+    "adaptive_audits_passed": 20,
+    "remaining_failure": "finite-columns energy/work residual 2.7314133177469557e-9 exceeds frozen gate",
+    "independent_mode_dye_audits_passed": 28
+  },
+  "ci_at_snapshot": {
+    "head": "096c26c21bbedf20cd6c0e6e1ebb60e1b33696ab",
+    "run_id": 47656731207,
+    "status": "in_progress; inspect final result on laptop",
+    "module_seams": "Generated references were stale on initial pushed head; regenerated references and parameters for final handoff commit. Local seams, references, maths, parameters, contract, substances, review data and data flow checks pass. New head still requires full CI review."
+  },
+  "salinity_collector": {
+    "verified_utc": "2026-12-06T13:37:31Z",
+    "state": "enabled, active, persistent",
+    "next_capture_utc": "2026-12-06T14:05:00Z",
+    "last_scheduled_capture_utc": "2026-12-21T07:05:00Z",
+    "provider_request_stop_utc": "2026-12-21T08:00:00Z",
+    "captures": "/srv/fdmr-compute/research/salinity-live-verification-20261206w-v2/captures",
+    "desktop_dependency": false
+  },
+  "research_capacity": "8 CPU / 22 GiB / zero swap aggregate; CFD shares host",
+  "next_action": "Read HANDOFF-2026-12-06.md; collect existing outputs; diagnose retained energy/work failure; inspect CI. No deployment until reviewed and merged to main."
+}

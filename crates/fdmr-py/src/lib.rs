@@ -23,6 +23,8 @@ use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 
 mod biology_bindings;
+#[cfg(feature = "hydraulic-midpoint")]
+mod midpoint_bindings;
 
 /// One field to write: (name, unit, quantised, values).
 type FieldSpec = (String, String, bool, Vec<f32>);
@@ -2035,6 +2037,128 @@ impl PyLayered {
             .map_err(|e| PyValueError::new_err(e.to_string()))
     }
 
+    /// Research initialization of one rectangular layer; invalidates old midpoint configuration.
+    #[cfg(feature = "hydraulic-midpoint")]
+    fn set_midpoint_cell(&mut self, cell: usize, area_m2: f64, salinity: f64) -> PyResult<()> {
+        if self.block.params.layers != 1 {
+            return Err(PyValueError::new_err(
+                "midpoint initialization requires one layer",
+            ));
+        }
+        self.block
+            .set_cell(cell, &[area_m2], &[salinity])
+            .map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
+    /// Research initial momentum in original face orientation; clears last-flow rates.
+    #[cfg(feature = "hydraulic-midpoint")]
+    fn set_midpoint_velocities(&mut self, face_velocity_ms: Vec<f64>) -> PyResult<()> {
+        self.block
+            .set_midpoint_velocities(&face_velocity_ms)
+            .map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
+    /// Freeze geometry, salt, horizon and norm. No operational solver selection.
+    #[cfg(feature = "hydraulic-midpoint")]
+    #[pyo3(signature = (reference_level_m, horizon_s, boundaries, *, relative_tolerance=0.02,
+        absolute_tolerance=1e-12, initial_step_s=0.5, minimum_step_s=1e-10, max_trials=100_000,
+        norm_reference_level_m=None, solver_tolerance=1e-13, solver_iterations=512))]
+    #[allow(clippy::too_many_arguments)]
+    fn configure_midpoint(
+        &mut self,
+        reference_level_m: f64,
+        horizon_s: f64,
+        boundaries: Vec<BoundarySpec>,
+        relative_tolerance: f64,
+        absolute_tolerance: f64,
+        initial_step_s: f64,
+        minimum_step_s: f64,
+        max_trials: usize,
+        norm_reference_level_m: Option<f64>,
+        solver_tolerance: f64,
+        solver_iterations: usize,
+    ) -> PyResult<()> {
+        use fdmr_math::layered::{barotropic_midpoint::SolverOptions, MidpointConfig};
+        let boundaries = boundaries
+            .into_iter()
+            .map(boundary)
+            .collect::<PyResult<Vec<_>>>()?;
+        self.block
+            .configure_midpoint(
+                MidpointConfig {
+                    reference_level_m,
+                    horizon_s,
+                    relative_tolerance,
+                    absolute_tolerance,
+                    initial_step_s,
+                    minimum_step_s,
+                    max_trials,
+                    norm_reference_level_m,
+                    solver: SolverOptions {
+                        backward_tolerance: solver_tolerance,
+                        max_iterations: solver_iterations,
+                    },
+                },
+                &boundaries,
+            )
+            .map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
+    /// Fixed coefficients, index maps and horizon budget; None until configured.
+    #[cfg(feature = "hydraulic-midpoint")]
+    fn midpoint_config(&self, py: Python<'_>) -> PyResult<Option<Py<pyo3::types::PyDict>>> {
+        self.block
+            .midpoint_config()
+            .map(|v| midpoint_bindings::config_dict(py, v))
+            .transpose()
+    }
+
+    /// Last successful research call; failed calls preserve this audit and saved state.
+    #[cfg(feature = "hydraulic-midpoint")]
+    fn midpoint_audit(&self, py: Python<'_>) -> PyResult<Option<Py<pyo3::types::PyDict>>> {
+        self.block
+            .midpoint_audit()
+            .map(|a| midpoint_bindings::audit_dict(py, a))
+            .transpose()
+    }
+
+    /// Fully transactional pressure-only research advance; wind must be zero.
+    #[cfg(feature = "hydraulic-midpoint")]
+    #[allow(clippy::too_many_arguments)]
+    fn advance_midpoint_transport(
+        &mut self,
+        dt: f64,
+        start: Vec<BoundarySpec>,
+        end: Vec<BoundarySpec>,
+        wind0: (f64, f64),
+        wind1: (f64, f64),
+        tracer_start: Vec<Vec<f64>>,
+        tracer_end: Vec<Vec<f64>>,
+    ) -> PyResult<AdvancedTransport> {
+        let a = start
+            .into_iter()
+            .map(boundary)
+            .collect::<PyResult<Vec<_>>>()?;
+        let b = end
+            .into_iter()
+            .map(boundary)
+            .collect::<PyResult<Vec<_>>>()?;
+        let rep = self
+            .block
+            .advance_midpoint_transport(dt, &a, &b, wind0, wind1, &tracer_start, &tracer_end)
+            .map_err(|e| PyValueError::new_err(e.to_string()))?;
+        self.transport_audit = rep.transport.clone();
+        Ok((
+            rep.substeps,
+            rep.unstable,
+            rep.ports.iter().map(transport_totals).collect(),
+            rep.port_layers
+                .iter()
+                .map(|row| row.iter().map(transport_totals).collect())
+                .collect(),
+        ))
+    }
+
     /// Advance by `dt` s, the ports' boundaries going from `start` to `end`
     /// and the wind (east, north, m/s) from `wind0` to `wind1`. Returns the
     /// substeps, the unstable cell-steps, and per port (water in, water
@@ -2300,5 +2424,7 @@ fn fdmr_py(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<biology_bindings::PyBioSideCar>()?;
     #[cfg(feature = "layered")]
     m.add_class::<PyLayered>()?;
+    #[cfg(feature = "hydraulic-midpoint")]
+    midpoint_bindings::register(m)?;
     Ok(())
 }

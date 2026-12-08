@@ -1,0 +1,15 @@
+{
+  "scope": "Local final focused verification; no provider access",
+  "pytest": {
+    "command": "python -m pytest --import-mode=importlib tools/validation/salinity_followup_20261206/test_followup.py -q -p no:cacheprovider",
+    "returncode": 0,
+    "result": "7 passed, 5 subtests passed in 0.28s"
+  },
+  "ruff": {
+    "command": "python -m ruff check --select F,E9 tools/validation/salinity_followup_20261206",
+    "returncode": 0,
+    "result": "All checks passed"
+  },
+  "test_source_sha256": "7419ee4d2efa7c311b5e54b1223d9cb08261087ee6a405aa9c22e940125793f9",
+  "figure_inspection": "Viewed both panels: titles/axes/legend/units legible and not clipped; numerical values are descriptive saved-score renderings."
+}

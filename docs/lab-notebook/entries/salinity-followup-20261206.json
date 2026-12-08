@@ -1,0 +1,187 @@
+{
+  "id": "salinity-followup-20261206",
+  "title": "Later salinity observations preserve the repeat baseline advantage",
+  "date": "2026-12-06",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "summary": "Actual T12 and T13 arrivals expand supplemental support to 284 pairs. All 223 T11 pairs remain unchanged; the 24-hour repeat baseline still leads. Original stored baselines remain a separate 36-pair ANH cohort.",
+  "question": "Do later observations change the conclusions on fixed earlier support, and where do new errors and missing windows occur?",
+  "method": [
+    "Freeze T12/T13 selection and source/input hashes before inspecting their scores; disclose already known T12 operational counts. Reuse actual installed captures without requesting observations or restarting the timer.",
+    "Independently reconstruct raw QA, unchanged predictions and both named baseline captures, preserving the exact common support within each cohort.",
+    "Compare T12 with T11, T13 with fixed T11, and T13 with T12; retain every station/region/lead harm, delayed/newly elapsed partition, revision, loss and unavailable window."
+  ],
+  "measured": [
+    "Forecast origin remains December 6, 03:00 UTC; actual capture cutoffs are 12:00 and 13:00, with provider receipts at 12:05 and 13:05. Latest accepted target times span 03:15–12:45 UTC.",
+    "T12 has 256 supplemental and 32 original ANH pairs; T13 has 284 supplemental and 36 original ANH pairs. T13 includes 112 western and 172 interior supplemental pairs.",
+    "All 223 supplemental and 27 original T11 pairs remain present with unchanged accepted values. T13 adds 61 supplemental pairs: 21 delayed and 40 newly elapsed, with no newly represented station, loss or accepted-value revision.",
+    "At T13, 36 of 320 elapsed station/time opportunities lack accepted observations. PPT still ends at 08:00 UTC. There are 1,228 unelapsed future target times, no qualifying daily means and no storm classification."
+  ],
+  "results": [
+    "T13 supplemental MAE in µS/cm: free 570.36, once initialized 613.09, native cadence 597.03, persistence 841.83, 24-hour repeat 250.40 and 25-hour mean 725.95.",
+    "Initialization and native cadence have aggregate MAE harms of +42.73 and +26.67 µS/cm relative to free. Repeat beats all physical branches on aggregate, western and interior support; all three simple baselines beat all three physical branches on the interior panel.",
+    "Original ANH remains separate: repeat 172.31 µS/cm, free/native 1128.24, initialized 1261.10, persistence 862.11 and 25-hour mean 603.58. There is no original-cohort western comparison.",
+    "All fixed T11 scores are unchanged. Aggregate changes come entirely from additional observation support, not forecast improvement. T13 retains every 126 original and 363 supplemental overlapping harm row.",
+    "The bounded compute and offline replay pass 147,025 scalar checks, including 11,880 additional partition/site/region/lead panels. A first portable reader filename mismatch is retained; its separately versioned correction changes no numerical result."
+  ],
+  "physics": "Physical arrays, station operators, initial states and pre-origin boundary provenance remain frozen. This audit changes no transport physics.",
+  "prediction": "The day-one prefix favors the 24-hour repeat baseline; initialization and native cadence remain worse than free on supplemental aggregate support.",
+  "decision": "Keep both baseline cohorts and every harm public. Do not promote a branch or extend this frozen forecast.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "no-gain",
+  "decision_verdict": "followup",
+  "limitations": [
+    "This is a retrospective arrival audit of previously issued prospective forecasts, not a newly issued prediction. The correlated day-one observations do not establish 14-day skill or significance.",
+    "The original and supplemental baseline captures have different support and remain separate. Missing observations, empty later leads and unknown storm classification are retained.",
+    "The frozen forecast remains 317 hours, ending December 19 at 08:00 UTC, 19 hours short of 336 hours. Future operational coverage work is tracked in issue 267."
+  ],
+  "reproduction": [
+    "Run python tools/validation/salinity_followup_20261206/reproduce_portable.py --out a-new-directory from the repository root; it reads only hash-verified local evidence.",
+    "For a checkout-free replay, download the new archive, its receipt, download_portable.py and the linked prior T11 archive, then follow README. The old prediction arrays are referenced by exact archive/member hashes rather than duplicated.",
+    "Run python -m pytest --import-mode=importlib tools/validation/salinity_followup_20261206/test_followup.py -q -p no:cacheprovider for support, QA and tamper regressions."
+  ],
+  "history": [
+    {
+      "date": "2026-12-06",
+      "note": "Completed the separately authorized T12/T13 arrival audit. Preserved earlier T06–T11 publication and all forecast bytes; retained the portable-reader failure and versioned correction."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Results, all cohorts and missing support",
+      "path": "tools/validation/salinity_followup_20261206/RESULTS.md"
+    },
+    {
+      "label": "Exact reproduction commands",
+      "path": "tools/validation/salinity_followup_20261206/README.md"
+    },
+    {
+      "label": "Fixed versus added observations",
+      "path": "tools/validation/salinity_followup_20261206/evidence/interpretation/fixed-and-added-support.png"
+    },
+    {
+      "label": "Underlying MAE table",
+      "path": "tools/validation/salinity_followup_20261206/evidence/interpretation/fixed-and-added-support.csv"
+    },
+    {
+      "label": "Frozen T12/T13 selection protocol",
+      "path": "tools/validation/salinity_followup_20261206/protocol.json"
+    },
+    {
+      "label": "Executed source and input freeze",
+      "path": "tools/validation/salinity_followup_20261206/freeze.json"
+    },
+    {
+      "label": "All independent audit results",
+      "path": "tools/validation/salinity_followup_20261206/evidence/results/execution.json"
+    },
+    {
+      "label": "Complete artifact manifest",
+      "path": "tools/validation/salinity_followup_20261206/artifact-manifest.json"
+    },
+    {
+      "label": "New portable archive",
+      "path": "tools/validation/salinity_followup_20261206/downloads/salinity-followup-T12-T13.tar.gz"
+    },
+    {
+      "label": "New archive identity",
+      "path": "tools/validation/salinity_followup_20261206/downloads/receipt.json"
+    },
+    {
+      "label": "Portable public download verifier",
+      "path": "tools/validation/salinity_followup_20261206/download_portable.py"
+    },
+    {
+      "label": "Exact prerequisite member mapping",
+      "path": "tools/validation/salinity_followup_20261206/prerequisites.json"
+    },
+    {
+      "label": "Retained portable reader correction",
+      "path": "tools/validation/salinity_followup_20261206/portable-reader-manifest.json"
+    },
+    {
+      "label": "Retained first reader failure",
+      "path": "tools/validation/salinity_followup_20261206/evidence/replay-v1-failure/receipt.json"
+    },
+    {
+      "label": "Successful independent portable replay",
+      "path": "tools/validation/salinity_followup_20261206/evidence/replay-portable/reproduction-receipt.json"
+    },
+    {
+      "label": "Bounded compute launch receipt",
+      "path": "tools/validation/salinity_followup_20261206/evidence/compute/launch-receipt.json"
+    },
+    {
+      "label": "T12: Original ANH scores and all harms",
+      "path": "tools/validation/salinity_followup_20261206/evidence/inputs/20261206T12/attempt-001/original_store_capture.json"
+    },
+    {
+      "label": "T12: Supplemental scores and all harms",
+      "path": "tools/validation/salinity_followup_20261206/evidence/inputs/20261206T12/attempt-001/supplemental_preorigin_primary_s6.json"
+    },
+    {
+      "label": "T12: Actual raw observations",
+      "path": "tools/validation/salinity_followup_20261206/evidence/inputs/20261206T12/attempt-001/raw.json"
+    },
+    {
+      "label": "T12: Actual provider receipt",
+      "path": "tools/validation/salinity_followup_20261206/evidence/inputs/20261206T12/attempt-001/receipt.json"
+    },
+    {
+      "label": "T12: every missing window",
+      "path": "tools/validation/salinity_followup_20261206/evidence/results/20261206T12-missing-windows.json"
+    },
+    {
+      "label": "T13: Original ANH scores and all harms",
+      "path": "tools/validation/salinity_followup_20261206/evidence/inputs/20261206T13/attempt-001/original_store_capture.json"
+    },
+    {
+      "label": "T13: Supplemental scores and all harms",
+      "path": "tools/validation/salinity_followup_20261206/evidence/inputs/20261206T13/attempt-001/supplemental_preorigin_primary_s6.json"
+    },
+    {
+      "label": "T13: Actual raw observations",
+      "path": "tools/validation/salinity_followup_20261206/evidence/inputs/20261206T13/attempt-001/raw.json"
+    },
+    {
+      "label": "T13: Actual provider receipt",
+      "path": "tools/validation/salinity_followup_20261206/evidence/inputs/20261206T13/attempt-001/receipt.json"
+    },
+    {
+      "label": "T13: every missing window",
+      "path": "tools/validation/salinity_followup_20261206/evidence/results/20261206T13-missing-windows.json"
+    },
+    {
+      "label": "20261206T11-20261206T12: support and revision decomposition",
+      "path": "tools/validation/salinity_followup_20261206/evidence/results/20261206T11-20261206T12/comparison.json"
+    },
+    {
+      "label": "20261206T11-20261206T12: every partition, station, region, lead and harm",
+      "path": "tools/validation/salinity_followup_20261206/evidence/results/20261206T11-20261206T12/all-partition-lead-partition_panels.json.gz"
+    },
+    {
+      "label": "20261206T11-20261206T13: support and revision decomposition",
+      "path": "tools/validation/salinity_followup_20261206/evidence/results/20261206T11-20261206T13/comparison.json"
+    },
+    {
+      "label": "20261206T11-20261206T13: every partition, station, region, lead and harm",
+      "path": "tools/validation/salinity_followup_20261206/evidence/results/20261206T11-20261206T13/all-partition-lead-partition_panels.json.gz"
+    },
+    {
+      "label": "20261206T12-20261206T13: support and revision decomposition",
+      "path": "tools/validation/salinity_followup_20261206/evidence/results/20261206T12-20261206T13/comparison.json"
+    },
+    {
+      "label": "20261206T12-20261206T13: every partition, station, region, lead and harm",
+      "path": "tools/validation/salinity_followup_20261206/evidence/results/20261206T12-20261206T13/all-partition-lead-partition_panels.json.gz"
+    },
+    {
+      "label": "Previously published T11 prerequisite archive (required for portable replay)",
+      "path": "tools/validation/salinity_verification_arrivals/evidence/downloads/reproduction-T11.tar.gz"
+    },
+    {
+      "label": "Four-file checkout-free replay proof",
+      "path": "tools/validation/salinity_followup_20261206/downloads/portable-download-proof.json"
+    }
+  ]
+}
