@@ -38,12 +38,17 @@ Seasonal constituents (Sa, Ssa) are left out too: over one year they cannot be
 told apart from the seasons of the outflow itself.
 
 Past the forecast's end the fitted field takes over, plus the recent
-non-tidal offset (`anomaly`): the fit's mean miss over the last days before the
-end, carried on unchanged. A constant mean for the year cannot follow slow
+non-tidal offset (`anomaly`, applied by `carry_anomaly`): the fit's mean miss
+over the last days before the end. For water level (`level`), that offset is
+carried on unchanged because a constant yearly mean cannot follow slow steric
 changes of sea level: in San Francisco Bay NOAA's mean level rose from about
 0.1 m in winter 2025-26 to 0.4 m in autumn 2026 (checked 25 Nov 2026), and
-without the offset a 14-day hindcast was 0.3 m low throughout. It is then
-joined to the forecast's last hour by an offset that fades over `blend_h` hours.
+without the offset a 14-day hindcast was 0.3 m low throughout. For currents
+(`u`, `v`), any recent subtidal residual not driven by ongoing wind stress or
+river outflow spins down by the same linear bottom-friction slab law
+`exp(-hours_after / velocity_decay_h)` (Csanady 1982, ref:csanady1982, ch. 7)
+instead of freezing a transient 3-day eddy across two weeks. The extended field
+is then joined to the forecast's last hour over `blend_h` hours.
 
 How much the wind term adds is measured on every refit (`held_out`): fitted
 without the last weeks of the record, with and without the wind, and scored on
@@ -232,3 +237,34 @@ def anomaly(f: Fit, t: np.ndarray, q: np.ndarray, observed: Mapping[str, np.ndar
     averages away."""
     p = f.predict(t, q, wind)
     return {k: np.nanmean(np.asarray(observed[k], dtype=float) - p[k], axis=0).astype(np.float32) for k in f.coef if k in observed}
+
+
+def carry_anomaly(
+    predicted: Mapping[str, np.ndarray],
+    offset: Mapping[str, np.ndarray],
+    hours_after: np.ndarray,
+    velocity_decay_h: float | None = None,
+    velocity_fields: Sequence[str] = ("u", "v"),
+) -> dict[str, np.ndarray]:
+    """Add the recent non-tidal `offset` to `predicted` at `hours_after` the
+    forecast's end. Sea-level offsets persist (`weight = 1`); velocity offsets
+    in `velocity_fields` relax as `exp(-max(hours_after, 0) / velocity_decay_h)`
+    when `velocity_decay_h` is set (Csanady 1982, ref:csanady1982, ch. 7)."""
+    if velocity_decay_h is not None and (not np.isfinite(velocity_decay_h) or velocity_decay_h < 0.0):
+        raise ValueError("velocity_decay_h must be finite and >= 0, or None")
+    h = np.asarray(hours_after, dtype=float)
+    vset = set(velocity_fields)
+    out: dict[str, np.ndarray] = {}
+    for k, v in predicted.items():
+        if k not in offset:
+            out[k] = np.asarray(v, dtype=np.float32)
+            continue
+        off = np.asarray(offset[k], dtype=float)[None, :]
+        if velocity_decay_h is None or k not in vset:
+            w = 1.0
+        elif velocity_decay_h == 0.0:
+            w = (h <= 0.0).astype(float)[:, None]
+        else:
+            w = np.exp(-np.maximum(h, 0.0) / float(velocity_decay_h))[:, None]
+        out[k] = (np.asarray(v, dtype=float) + w * off).astype(np.float32)
+    return out

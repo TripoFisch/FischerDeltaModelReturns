@@ -77,6 +77,45 @@ def extend(
     return out, end
 
 
+def extend_provenance(
+    measured: Sequence[float | None],
+    forecast: Sequence[float | None] | None,
+    i_now: int,
+    n: int,
+) -> list[str]:
+    """Per-step forcing policy labels *before* `extend` or `filled` erases missingness (#267)."""
+    head = list(measured[: i_now + 1])
+    m_now = next((v for v in reversed(head) if v is not None), None)
+    labels = ["supplied_measured" if v is not None else "missing_measured" for v in head]
+    if m_now is None:
+        return labels + ["missing"] * max(0, n - len(labels))
+    last_fc = None
+    if forecast is not None:
+        for i in range(i_now + 1, min(n, len(forecast))):
+            if forecast[i] is not None:
+                last_fc = i
+    for i in range(i_now + 1, n):
+        has_fc = forecast is not None and i < len(forecast) and forecast[i] is not None
+        if has_fc:
+            labels.append("supplied_forecast")
+        elif last_fc is not None and i < last_fc:
+            labels.append("held_gap")
+        else:
+            labels.append("held_tail")
+    return labels
+
+
+def repeat_last_day_provenance(labels: Sequence[str], last: int, per_day: int) -> list[str]:
+    """Update per-step provenance labels when `repeat_last_day` fills `i > last` (#267)."""
+    out = list(labels)
+    if last + 1 < per_day:
+        return out
+    for i in range(last + 1, len(out)):
+        src = out[i - per_day * ((i - last - 1) // per_day + 1)]
+        out[i] = "missing" if src in ("missing", "missing_measured") else "repeated"
+    return out
+
+
 def repeat_last_day(series: Sequence[float | None], last: int, per_day: int) -> list[float | None]:
     """Past step `last`, the day up to it over again, and again: a series with
     a daily cycle, such as the weather, carried on past its forecast without

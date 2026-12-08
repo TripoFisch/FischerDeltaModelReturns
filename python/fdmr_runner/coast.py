@@ -744,7 +744,8 @@ def extension_hours(cfg: dict, f, held: dict[int, dict], wind_held: tuple[np.nda
     tr = np.array(recent)
     rec = {k: np.stack([held[x][k] for x in recent]) for k in ("u", "v", "level")}
     off = extend.anomaly(f, tr, np.zeros(len(tr)), rec, wl(tr))
-    pred = {k: v + off[k][None, :] for k, v in pred.items()}
+    decay_h = cfg.get("extension", {}).get("velocity_decay_h", f.memory_h)
+    pred = extend.carry_anomaly(pred, off, (t_all - last) / HOUR, velocity_decay_h=decay_h)
     joined = extend.join(held[last], {k: v[0] for k, v in pred.items()}, {k: v[1:] for k, v in pred.items()}, (t - last) / HOUR)
     keep = {k: held[last][k] for k in held[last] if k not in ("u", "v", "level")}
     print(f"extension: {len(t)} hours to {stamp(int(t[-1]))}", flush=True)
@@ -1146,14 +1147,14 @@ def main(argv: list[str] | None = None) -> int:
                 f, _, _, check = r
                 if check:
                     extras["extension_check"] = check
-                from .delta import pst_midnight
+                from .forecast_coverage import pst_end_after
 
-                end = pst_midnight(now) + args.end * DAY + HOUR
+                end = pst_end_after(now // HOUR * HOUR + args.end * DAY)
                 hours = {**hours, **extension_hours(cfg, f, hours, held_wind(cfg, g, boxes), end, args.store)}
                 extras["extension_from"] = utc(ts[-1] + HOUR)
                 assumed.append({"input": "the coast past the model's forecast", "how": f"from {extras['extension_from']}: tides"
                                 + (" and wind drift, driven by the Weather Service's forecast wind, then the record's mean wind" if f.has_wind else "")
-                                + ", fitted to the model's record; temperature and salinity held at its last forecast hour"})
+                                + ", fitted to the model's record; steric sea-level offset kept, subtidal current offset spun down by slab friction; temperature and salinity held at its last forecast hour"})
         except Exception as e:  # without the extension the coast still has the model's 72 hours
             print(f"extension FAILED {e}", flush=True)
             problems.append({"step": "extension", "error": str(e)[:300]})
@@ -1244,6 +1245,16 @@ def main(argv: list[str] | None = None) -> int:
         except Exception as e:
             print(f"currents check FAILED {e}", flush=True)
             problems.append({"step": "currents check", "error": str(e)[:300]})
+    if hours and args.end > 0:
+        from .forecast_coverage import Window, assess_forcing
+
+        origin_h = now // HOUR * HOUR
+        win = Window(origin_h, args.end * DAY, HOUR)
+        native_end = int(ts[-1])
+        raw_set = set(int(x) for x in ts)
+        hyd = {tt: (("supplied_forecast" if tt in raw_set else "interpolated") if tt <= native_end else "extended") for tt in hours if tt > origin_h}
+        baro = {tt: (("supplied_forecast" if tt in raw_set else "interpolated") if tt <= native_end else "held_tail") for tt in hours if tt > origin_h}
+        extras["forcing_coverage"] = assess_forcing(win, {"hydrodynamics": hyd, "baroclinic_scalars": baro})
     extras["assumptions"] = assumed
     extras["fetched_mb"] = round(fetched / 1e6, 1)
     if problems:

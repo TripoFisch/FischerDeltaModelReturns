@@ -647,3 +647,24 @@ def test_a_dry_barrier_cannot_carry_a_correction(wet_bypass):
     assert np.all(u[(c.x == 200) & ~dry] < 0)
     assert result["after"][0, 0] == pytest.approx(100., abs=1e-4)
     assert flux.edge_flux(c, flux.edge_normals(c, sea), u, v, level).sum() == pytest.approx(100., abs=1e-4)
+
+
+def test_carry_anomaly_keeps_steric_level_and_spins_down_velocity_residuals():
+    from fdmr_plugins.fvcom import extend
+
+    hours_after = np.array([0.0, 12.0, 24.0, 120.0])
+    pred = {"u": np.ones((4, 2), dtype=np.float32), "v": np.zeros((4, 2), dtype=np.float32), "level": np.full((4, 2), 0.5, dtype=np.float32)}
+    off = {"u": np.array([0.4, -0.2], dtype=np.float32), "v": np.array([-0.3, 0.1], dtype=np.float32), "level": np.array([0.3, 0.25], dtype=np.float32)}
+
+    got = extend.carry_anomaly(pred, off, hours_after, velocity_decay_h=12.0)
+    # Level keeps its full steric offset across the entire 14-day window
+    assert np.allclose(got["level"], np.array([[0.8, 0.75]] * 4))
+    # At hours_after == 0, velocity offset is unattenuated for a continuous join; at 12 h it decays by 1/e
+    assert np.allclose(got["u"][0], [1.4, 0.8], atol=1e-6)
+    assert np.allclose(got["u"][1], [1.0 + 0.4 * np.exp(-1.0), 1.0 - 0.2 * np.exp(-1.0)], atol=1e-6)
+    assert np.allclose(got["u"][3], [1.0 + 0.4 * np.exp(-10.0), 1.0 - 0.2 * np.exp(-10.0)], atol=1e-5)
+    # None preserves legacy static offset
+    static = extend.carry_anomaly(pred, off, hours_after, velocity_decay_h=None)
+    assert np.allclose(static["u"], np.array([[1.4, 0.8]] * 4))
+    with pytest.raises(ValueError, match="velocity_decay_h"):
+        extend.carry_anomaly(pred, off, hours_after, velocity_decay_h=-1.0)

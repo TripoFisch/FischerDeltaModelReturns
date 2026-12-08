@@ -1,5 +1,6 @@
 """UTC target-window record extents, never a claim of finite or provider coverage (#267)."""
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 
 
@@ -102,3 +103,90 @@ def assess(window: Window, native: dict[str, Axis | None], published: dict[str, 
     if strict and not complete:
         raise ValueError("required forecast record extents do not cover every requested target")
     return result
+
+
+PST_OFFSET_S = -28_800
+DAY_S = 86_400
+
+SUPPLIED_POLICIES = frozenset({"supplied", "supplied_measured", "supplied_forecast"})
+KNOWN_POLICIES = SUPPLIED_POLICIES | frozenset({
+    "interpolated", "extended", "held", "held_gap", "held_tail", "repeated", "climatology", "missing",
+})
+
+
+def pst_end_after(target_end_utc_s: int) -> int:
+    """First fixed-PST (UTC-08:00) midnight strictly after `target_end_utc_s`.
+
+    Using `pst_midnight(now) + ahead * 86400` truncates up to 24 hours when
+    `now` falls later in the PST day, and an exact match omits the final target
+    in right-open `[start, end)` FDF files (#267). Taking the first PST midnight
+    strictly after `origin + duration` keeps DSM2's PST-midnight boundary while
+    guaranteeing full `(origin, origin + duration]` coverage across UTC/Pacific
+    date boundaries and daylight-saving transitions.
+    """
+    _integer(target_end_utc_s, "target end")
+    return ((target_end_utc_s - PST_OFFSET_S) // DAY_S + 1) * DAY_S + PST_OFFSET_S
+
+
+def assess_forcing(window: Window, sources: Mapping[str, Mapping[int, str]]) -> dict:
+    """Summarize per-source supplied vs held/repeated/extended forcing over `window` (#267).
+
+    Distinguishes actual supplied forcing from declared extrapolation, hold,
+    diurnal-repeat, or climatology fallback policies without mutating inputs.
+    """
+    if not sources:
+        raise ValueError("sources must name at least one forcing stream")
+    targets = list(window.targets())
+    report_sources: dict[str, dict] = {}
+    for name, table in sources.items():
+        labels: list[str] = []
+        for t in targets:
+            pol = table.get(t, "missing")
+            if pol not in KNOWN_POLICIES:
+                raise ValueError(f"{name}: unknown forcing policy {pol!r}")
+            labels.append(pol)
+        segments: list[dict] = []
+        counts: dict[str, int] = {}
+        for t, pol in zip(targets, labels, strict=True):
+            counts[pol] = counts.get(pol, 0) + 1
+            if segments and segments[-1]["policy"] == pol and segments[-1]["last_utc_s"] + window.target_step_s == t:
+                segments[-1]["last_utc_s"] = t
+                segments[-1]["count"] += 1
+            else:
+                segments.append({"first_utc_s": t, "last_utc_s": t, "count": 1, "policy": pol})
+        supplied_flags = [pol in SUPPLIED_POLICIES for pol in labels]
+        supplied_n = sum(supplied_flags)
+        missing_n = counts.get("missing", 0)
+        last_sup = next((t for t, ok in zip(reversed(targets), reversed(supplied_flags), strict=True) if ok), None)
+        first_non_sup_idx = next((i for i, ok in enumerate(supplied_flags) if not ok), len(targets))
+        cont_horizon_s = first_non_sup_idx * window.target_step_s
+        if not targets or supplied_n == len(targets):
+            status = "fully_supplied"
+        elif missing_n == 0:
+            status = "extended_or_held"
+        else:
+            status = "partial"
+        report_sources[name] = {
+            "status": status,
+            "supplied_targets": supplied_n,
+            "non_supplied_targets": len(targets) - supplied_n,
+            "missing_targets": missing_n,
+            "last_supplied_target_utc_s": last_sup,
+            "continuous_supplied_horizon_s": cont_horizon_s,
+            "counts_by_policy": counts,
+            "segments": segments,
+        }
+    statuses = {s["status"] for s in report_sources.values()}
+    if statuses == {"fully_supplied"}:
+        overall = "fully_supplied"
+    elif "partial" in statuses:
+        overall = "partial"
+    else:
+        overall = "extended_or_held"
+    return {
+        "schema": 1,
+        "scope": "per-source-forcing-policy",
+        "request": window.metadata(),
+        "forcing_status": overall,
+        "sources": report_sources,
+    }

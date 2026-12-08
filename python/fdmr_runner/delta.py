@@ -617,7 +617,9 @@ def main(argv: list[str] | None = None) -> int:
     today = pst_midnight(now)
     if args.days is None:
         args.days = cfg.get("days_back", 28)
-    start, end = today - args.days * DAY, today + args.ahead * DAY
+    from .forecast_coverage import pst_end_after
+
+    start, end = today - args.days * DAY, pst_end_after(now // STEP * STEP + args.ahead * DAY)
     t0 = start - DAY
     n = (end + DAY - t0) // STEP + 1
     live: list[study.LiveSeries | study.LiveSetting] = []
