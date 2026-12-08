@@ -6,6 +6,7 @@
 
 pub mod biology;
 pub mod certainty;
+pub mod confluence;
 pub mod decay;
 pub mod dispersion;
 pub mod fate;
