@@ -9,7 +9,8 @@
   import text from "../../../text/en.json";
   import type { Catchment, TimeScaleMaps, FloodFile, FloodGauge, FloodLand, Handoff, Index, LineGeometry, MeshGeometry, NetworkGeometry, UnmodelledWater, WhatIfAbout } from "../compute-interface/format";
   import { Reach, linePart } from "./reach";
-  import { addMesh, addPoolWater, addUnmodelledWater, addUnmodelledConnections, showCatchment, showTimeScales, type TimeScaleField, BASE, createMap, drawFrame, keepPopupsClear, setFlavor, widenView, type Flavor } from "./map";
+  import { addMesh, addPoolWater, addUnmodelledWater, addUnmodelledConnections, showCatchment, showTimeScales, type TimeScaleField, BASE, createMap, drawFrame, keepPopupsClear, PLAIN, setFlavor, setWaterFillOpacity, widenView, type Flavor } from "./map";
+  import { ParticleCanvas } from "./particleCanvas";
   import { DisplayWater } from "./displayWater";
   import { interfaceGaps, type InterfaceGap } from "./interfaceSupport";
   import { addSeabed, depthAt, MODEL_BED_COLOUR, restyleSeabed, seabedLegend, showSeabed, type DepthHere, type SeabedInfo, type SeabedPart } from "./seabed";
@@ -60,6 +61,7 @@
 
   let mapEl: HTMLDivElement;
   let map: Map;
+  let particleCanvas: ParticleCanvas | undefined;
   let reach: Reach;
   const engine = connect();
 
@@ -246,7 +248,7 @@
     if (remember) keep(MENU_KEY, open ? "1" : "0");
   }
   type Group = "pollutant" | "model" | "whatifs" | "water" | "show" | "seabed" | "charts" | "style";
-  const groupOpen = $state<Record<Group, boolean>>({ pollutant: true, model: true, whatifs: false, water: true, show: true, seabed: false, charts: false, style: false });
+  const groupOpen = $state<Record<Group, boolean>>({ pollutant: true, model: true, whatifs: false, water: true, show: true, seabed: true, charts: false, style: false });
   try {
     Object.assign(groupOpen, JSON.parse(stored(GROUPS_KEY) ?? "{}"));
   } catch {
@@ -367,24 +369,40 @@
   function setStyle(f: Flavor) {
     flavor = f;
     localStorage.setItem("fdmr-map-style", f);
+    particleCanvas?.setPlainColor(PLAIN[f]);
     if (!map) return;
     setFlavor(map, region, f);
     map.once("style.load", () => {
       restyleSeabed(map, f);
       restyleCharts(map, f);
+      const faint = seabed !== null && (seabedOn.relief || seabedOn.shade || seabedOn.isobaths);
+      setWaterFillOpacity(map, faint ? 0.12 : 0.45);
     });
   }
   // The seabed (#107): its parts, each a toggle, and the depth where the pointer is.
+  // Subsurface topology shading and depth contour markings start on so channels and shoals show beneath the flows.
+  const SEABED_KEY = "fdmr-seabed-on";
   let seabed = $state<SeabedInfo | null>(null);
-  const seabedOn = $state<Record<SeabedPart, boolean>>({ relief: false, shade: false, isobaths: false, model_bed: false });
+  const seabedOn = $state<Record<SeabedPart, boolean>>({ relief: false, shade: true, isobaths: true, model_bed: false });
+  try {
+    const savedSeabed = JSON.parse(stored(SEABED_KEY) ?? "null");
+    if (savedSeabed && typeof savedSeabed === "object") {
+      for (const k of ["relief", "shade", "isobaths", "model_bed"] as SeabedPart[]) {
+        if (typeof savedSeabed[k] === "boolean") seabedOn[k] = savedSeabed[k];
+      }
+    }
+  } catch {
+    // an unreadable record keeps the default shading and depth contours
+  }
   let depthHere = $state<DepthHere | null | undefined>(undefined);
-  function toggleSeabed(part: SeabedPart, on: boolean) {
+  function toggleSeabed(part: SeabedPart, on: boolean, remember = true) {
     seabedOn[part] = on;
+    if (remember) keep(SEABED_KEY, JSON.stringify(seabedOn));
     if (!map) return;
     showSeabed(map, part, on);
-    // The model's water is drawn faint over the bottom, so the bottom shows through.
-    const faint = seabedOn.relief || seabedOn.shade;
-    for (const l of map.getStyle().layers) if (/^(mesh|pools)-/.test(l.id) && l.type === "fill") map.setPaintProperty(l.id, "fill-opacity", faint ? 0.12 : 0.45);
+    // The model's water is drawn faint over the bottom, so the shading and depth contours show through.
+    const faint = seabedOn.relief || seabedOn.shade || seabedOn.isobaths;
+    setWaterFillOpacity(map, faint ? 0.12 : 0.45);
   }
   let reading = 0;
   function readDepth(lon: number, lat: number) {
@@ -538,11 +556,14 @@
   const drawn = new Set<string>();
   const painter = new FramePainter<Frame>((f) => {
     if (map && reach) {
-      const s = drawFrame(map, reach, f, nets, meshes, lineReaches, displayWater, waterSupportState === "unavailable");
+      const s = drawFrame(map, reach, f, nets, meshes, lineReaches, displayWater, waterSupportState === "unavailable", particleCanvas);
       supportMismatch = s.omitted > 0 || s.unmatchedParcels > 0;
     }
   });
-  onDestroy(() => painter.close());
+  onDestroy(() => {
+    painter.close();
+    particleCanvas?.close();
+  });
   function onFrame(f: Frame) {
     // A frame the engine sent of its own accord, or one answering an older
     // request, is drawn but does not move the clock or free the loop.
@@ -567,17 +588,23 @@
     }
   }
 
+  const MIN_MODEL_STEP_MS = 33; // cap worker advance/drift cadence to ~30 Hz while camera pan/zoom renders natively
   function tick(ms: number) {
-    const dt = last ? Math.min(0.1, (ms - last) / 1000) : 0;
-    last = ms;
     if (ready && !busy) {
-      if (mode === "now") {
-        request({ type: "drift", dt: dt * NOW_SPEEDUP }); // "Now" holds the moment and lets the water drift
-      } else if (playing) {
-        const to = Math.min(ready.end, t + dt * hoursPerSecond * 3600);
-        if (to >= ready.end) playing = false;
-        request({ type: "advance", to });
+      const elapsedMs = last ? ms - last : MIN_MODEL_STEP_MS;
+      if (elapsedMs >= MIN_MODEL_STEP_MS) {
+        const dt = last ? Math.min(0.12, elapsedMs / 1000) : 0;
+        last = ms;
+        if (mode === "now") {
+          request({ type: "drift", dt: dt * NOW_SPEEDUP }); // "Now" holds the moment and lets the water drift
+        } else if (playing) {
+          const to = Math.min(ready.end, t + dt * hoursPerSecond * 3600);
+          if (to >= ready.end) playing = false;
+          request({ type: "advance", to });
+        }
       }
+    } else if (!last) {
+      last = ms;
     }
     requestAnimationFrame(tick);
   }
@@ -863,6 +890,10 @@
       const geometry = (await fetch(`${cycle}/geometry/${main}.json`).then((r) => r.json())) as LineGeometry;
       reach = new Reach(geometry);
       map = createMap(mapEl, reach, region, flavor);
+      particleCanvas = new ParticleCanvas(map, PLAIN[flavor]);
+      if (index.seabed && (seabedOn.relief || seabedOn.shade || seabedOn.isobaths)) {
+        setWaterFillOpacity(map, 0.12);
+      }
       // Redraw the same model frame at the new zoom, including when paused.
       // This changes only the existing display thinning, never solver state.
       map.on("zoomend", () => painter.refresh());
@@ -874,9 +905,13 @@
       if (index.seabed) addSeabed(map, BASE, region, flavor, describeBed)
         .then((info) => {
           seabed = info;
-          if (info) (Object.keys(seabedOn) as SeabedPart[]).forEach((k) => toggleSeabed(k, seabedOn[k]));
+          if (info) (Object.keys(seabedOn) as SeabedPart[]).forEach((k) => toggleSeabed(k, seabedOn[k], false));
+          else setWaterFillOpacity(map, 0.45);
         })
-        .catch((e) => console.warn("seabed not shown:", e));
+        .catch((e) => {
+          setWaterFillOpacity(map, 0.45);
+          console.warn("seabed not shown:", e);
+        });
       let pending = 0;
       map.on("mousemove", (e) => {
         if (pending) return;
@@ -1156,7 +1191,6 @@
         </label>
         <div class="actions">
           <button class="add" title={text.tip_add_pollutant} onclick={startPlacing} disabled={placing || draft !== null}>{text.add_pollutant}</button>
-          <button title={text.tip_back_trace} onclick={startTracing} disabled={tracing || traceBusy}>{text.back_trace}</button>
           <button bind:this={menuButton} class="menu-button" class:on={menuOpen} aria-expanded={menuOpen} aria-controls="display-menu" aria-label={menuOpen ? text.menu_hide : text.menu_show} title={menuOpen ? text.menu_hide : text.menu_show} onclick={() => setMenu(!menuOpen)}>
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5-10-5z" /><path d="m2 12 10 5 10-5" /><path d="m2 16 10 5 10-5" /></svg>
             <span>{text.menu_button}</span>

@@ -63,8 +63,8 @@ pub struct SolverOptions {
 impl Default for SolverOptions {
     fn default() -> Self {
         Self {
-            max_iterations: 512,
-            backward_tolerance: 1e-13,
+            max_iterations: 1024,
+            backward_tolerance: 1e-15,
         }
     }
 }

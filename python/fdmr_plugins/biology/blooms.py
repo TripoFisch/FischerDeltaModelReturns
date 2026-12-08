@@ -1,15 +1,9 @@
-"""The cyanobacteria bloom forecast (issue #28): where, day by day over the
-cycle's forecast, the water the model predicts favours Microcystis.
+"""Cyanobacteria / phytoplankton bloom niche gate evaluation inside the biology
+side-car (issues #28, #276).
 
-Applies the region's published-evidence rules (regions/<id>/blooms.toml,
-every number with its source) to the cycle just published: each listed
-reach's daily mean water temperature and salinity, per element. Writes
-`blooms.json` beside the cycle's index (docs/format.md). Fits nothing, and is
-not yet scored against the surveys' bloom index (blooms.toml says which).
-
-Per day and element: 0 unlikely (salinity at or above the limit, or water
-colder than the season's gate), 1 possible (between the gate and the
-temperature at which Microcystis outgrows diatoms), 2 likely (above it).
+Applies a region's published-evidence temperature and salinity thresholds
+(`regions/<id>/blooms.toml`, every number with its source) to each listed
+reach's daily mean fields via `fdmr_py.biology_bloom_classes`.
 """
 
 from __future__ import annotations
@@ -20,7 +14,9 @@ from pathlib import Path
 
 import numpy as np
 
-from .fishing import daily, element_places
+import fdmr_py
+
+from .fields import daily, element_places
 
 
 def load(region_dir: Path) -> dict | None:
@@ -30,9 +26,15 @@ def load(region_dir: Path) -> dict | None:
 
 def classes(t: np.ndarray, s: np.ndarray, gate: float, strong: float, salinity_below: float) -> np.ndarray:
     """Each element's class: 0 unlikely, 1 possible, 2 likely; -1 where unknown."""
-    c = np.where(t >= strong, 2, np.where(t >= gate, 1, 0))
-    c = np.where(s >= salinity_below, 0, c)
-    return np.where(np.isfinite(t) & np.isfinite(s), c, -1)
+    ta, sa = np.broadcast_arrays(np.asarray(t, dtype=float), np.asarray(s, dtype=float))
+    flat = fdmr_py.biology_bloom_classes(
+        ta.ravel().tolist(),
+        sa.ravel().tolist(),
+        float(gate),
+        float(strong),
+        float(salinity_below),
+    )
+    return np.asarray(flat, dtype=int).reshape(ta.shape)
 
 
 def forecast(region_dir: Path, cdir: Path, index: dict) -> dict | None:

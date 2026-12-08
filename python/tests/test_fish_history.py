@@ -190,7 +190,7 @@ def test_bay_study_tows_keep_bottom_water_age_classes_and_utc(tmp_path):
 
 def test_season_is_the_forecasts_own():
     pytest.importorskip("fdmr_py")
-    from fdmr_runner import fishing
+    from fdmr_plugins.biology import fishing
 
     for key, rule in rules_check.rules().items():
         for m in range(1, 13):

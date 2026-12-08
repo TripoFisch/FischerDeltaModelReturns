@@ -320,6 +320,16 @@
    "citation": "Arcement, G. J., and Schneider, V. R. (1989). Guide for selecting Manning's roughness coefficients for natural channels and flood plains. U.S. Geological Survey Water-Supply Paper 2339. https://doi.org/10.3133/wsp2339",
    "used": [
     {
+     "file": "crates/fdmr-math/src/biology.rs",
+     "line": 10,
+     "text": "ref:arcement1989);"
+    },
+    {
+     "file": "crates/fdmr-math/src/biology.rs",
+     "line": 200,
+     "text": "Extra Manning roughness `delta n` at full state (`state == 1.0`) (ref:arcement1989)."
+    },
+    {
      "file": "crates/fdmr-math/src/fate.rs",
      "line": 853,
      "text": "ref:arcement1989). The bank's n is its type's (substances/banks.toml); a"
@@ -328,6 +338,11 @@
      "file": "python/fdmr_plugins/registry.py",
      "line": 229,
      "text": "\"type's n by its material and vegetation, Arcement and Schneider 1989 Tables 1 and 2 (ref:arcement1989); \""
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 925,
+     "text": "\"(extra Manning n, ref:arcement1989; cross-section blockage, ref:chow1959; Beer-Lambert light and \""
     },
     {
      "file": "substances/banks.toml",
@@ -490,7 +505,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 843,
+     "line": 848,
      "text": "\"Fischer 1969 (ref:fischer1969): eps_t/(d u*) = 25 (U/u*)^2 (d/R)^2; Baek and Lee 2023 (ref:baeklee2023) fit \""
     }
    ]
@@ -514,7 +529,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 902,
+     "line": 907,
      "text": "\"Bay's clams lose it at 0.025/d (Schlekat et al. 2002, as the North Bay TMDL gives it, ref:sfbrwqcb2015se, \""
     },
     {
@@ -699,6 +714,16 @@
    "citation": "Berg, M., and Sutula, M. (2015). Factors Affecting the Growth of Cyanobacteria with Special Emphasis on the Sacramento-San Joaquin Delta. Southern California Coastal Water Research Project, Technical Report 869; prepared for the Central Valley Regional Water Quality Control Board and the State Water Resources Control Board; August 2015. https://amarine.com/documents/factors-affecting-the-growth-of-cyanobacteria-with-special-emphasis-on-the-sacramento-san-joaquin-delta/",
    "used": [
     {
+     "file": "crates/fdmr-math/src/biology.rs",
+     "line": 22,
+     "text": "temperature-salinity bloom gates (`bloom_class`, ref:bergsutula2015)."
+    },
+    {
+     "file": "crates/fdmr-math/src/biology.rs",
+     "line": 110,
+     "text": "salinity (psu) (ref:bergsutula2015):"
+    },
+    {
      "file": "python/fdmr_plugins/registry.py",
      "line": 365,
      "text": "\"ref:bergsutula2015; Lehman et al. 2005, ref:lehman2005; Kurobe et al. 2022, ref:kurobe2022; \""
@@ -879,7 +904,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 827,
+     "line": 832,
      "text": "\"South Bay slow class 0.014 mm/s in autumn (Brand et al. 2015, ref:brand2015)\","
     }
    ]
@@ -3661,6 +3686,26 @@
      "text": "(Chapra 1997, ref:chapra1997); that share's parcels settle and are"
     },
     {
+     "file": "crates/fdmr-math/src/biology.rs",
+     "line": 20,
+     "text": "ref:chapra1997);"
+    },
+    {
+     "file": "crates/fdmr-math/src/biology.rs",
+     "line": 38,
+     "text": "demand into an in-stream concentration pulse (Chapra 1997, ref:chapra1997)."
+    },
+    {
+     "file": "crates/fdmr-math/src/biology.rs",
+     "line": 213,
+     "text": "released if full biomass (`state == 1.0`) decays in place after chemical herbicide spraying (ref:chapra1997)."
+    },
+    {
+     "file": "crates/fdmr-math/src/biology.rs",
+     "line": 410,
+     "text": "dumping the dead organic biomass as an acute BOD pulse into dissolved oxygen (ref:chapra1997)."
+    },
+    {
      "file": "crates/fdmr-math/src/fate.rs",
      "line": 26,
      "text": "Chapra 1997, ref:chapra1997);"
@@ -3716,6 +3761,11 @@
      "text": "\"Streeter-Phelps, Chapra 1997 Lectures 19-21 (ref:chapra1997); 4.57 g O2 per g N nitrified \""
     },
     {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 926,
+     "text": "\"herbicide decay BOD pulse, ref:chapra2008qual2k, ref:chapra1997)\","
+    },
+    {
      "file": "python/fdmr_plugins/river_routing/heat.py",
      "line": 5,
      "text": "(1997, ref:chapra1997, Surface Water-Quality Modeling, Lecture 30, \"Heat budgets\"):"
@@ -3755,6 +3805,26 @@
    "citation": "Chapra, S. C., Pelletier, G. J., and Tao, H. (2008). QUAL2K: A Modeling Framework for Simulating River and Stream Water Quality, Version 2.11: Documentation and Users Manual. Civil and Environmental Engineering Department, Tufts University, Medford, Massachusetts; 16 December 2008. https://csdms.colorado.edu/csdms_wiki/images/Q2KDocv2_11b8.pdf",
    "used": [
     {
+     "file": "crates/fdmr-math/src/biology.rs",
+     "line": 17,
+     "text": "ref:chapra2008qual2k);"
+    },
+    {
+     "file": "crates/fdmr-math/src/biology.rs",
+     "line": 30,
+     "text": "1/m (Chapra et al. 2008, ref:chapra2008qual2k)."
+    },
+    {
+     "file": "crates/fdmr-math/src/biology.rs",
+     "line": 34,
+     "text": "m²/kg (0.014 L/mg/m = 14.0 m²/kg; Chapra et al. 2008, ref:chapra2008qual2k)."
+    },
+    {
+     "file": "crates/fdmr-math/src/biology.rs",
+     "line": 135,
+     "text": "(Chapra et al. 2008, ref:chapra2008qual2k)."
+    },
+    {
      "file": "crates/fdmr-math/src/fate.rs",
      "line": 32,
      "text": "QUAL2K gives them (ref:chapra2008qual2k);"
@@ -3783,6 +3853,11 @@
      "file": "python/fdmr_plugins/registry.py",
      "line": 463,
      "text": "\"APHA's equation as QUAL2K gives it (eq. 153, ref:chapra2008qual2k)\","
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 926,
+     "text": "\"herbicide decay BOD pulse, ref:chapra2008qual2k, ref:chapra1997)\","
     },
     {
      "file": "python/fdmr_plugins/river_routing/heat.py",
@@ -3836,6 +3911,21 @@
    "citation": "Chow, V. T. (1959). Open-Channel Hydraulics. McGraw-Hill, New York; reprinted by The Blackburn Press, Caldwell, New Jersey (ISBN 978-1-932846-18-8). https://blackburnpress.com/ophy.html",
    "used": [
     {
+     "file": "crates/fdmr-math/src/biology.rs",
+     "line": 12,
+     "text": "ref:chow1959; vegetation canopy drag, `ref:schism_vegetation`);"
+    },
+    {
+     "file": "crates/fdmr-math/src/biology.rs",
+     "line": 26,
+     "text": "(Chow 1959, ref:chow1959)."
+    },
+    {
+     "file": "crates/fdmr-math/src/biology.rs",
+     "line": 202,
+     "text": "Cross-sectional area blockage fraction `delta A / A` at full state (ref:chow1959)."
+    },
+    {
      "file": "crates/fdmr-math/src/fate.rs",
      "line": 837,
      "text": "ref:chow1959), the hydraulic radius taken as the depth (a wide channel)."
@@ -3874,6 +3964,11 @@
      "file": "python/fdmr_plugins/registry.py",
      "line": 338,
      "text": "\"Continuity in a channel without gains or losses (Chow 1959, ch. 1, ref:chow1959)\", \"fdmr_plugins.canal, fdmr_runner.canals\")],"
+    },
+    {
+     "file": "python/fdmr_plugins/registry.py",
+     "line": 925,
+     "text": "\"(extra Manning n, ref:arcement1989; cross-section blockage, ref:chow1959; Beer-Lambert light and \""
     },
     {
      "file": "python/fdmr_plugins/river_routing/channel.py",
@@ -4397,7 +4492,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 872,
+     "line": 877,
      "text": "\"and Shiu 1980's law unchecked; MEDSLIK-II has no dissolution term (ref:dedominicis2013)\","
     },
     {
@@ -4601,7 +4696,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 846,
+     "line": 851,
      "text": "\"bend radius R. Deng et al.'s law (ref:deng2001), adopted for #145, raises the mixing with W/d and U/u* \""
     },
     {
@@ -4803,7 +4898,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 856,
+     "line": 861,
      "text": "\"HLS v2.0 reflectance (ref:hls2) through Dogliotti et al. 2015 (ref:dogliotti2015) against 20 turbidity \""
     },
     {
@@ -4873,7 +4968,7 @@
     },
     {
      "file": "ui/src/compute/worker.ts",
-     "line": 78,
+     "line": 90,
      "text": "Mech. 5: 544-560, ref:elder1959; Fischer et al. 1979, Mixing in Inland and Coastal"
     }
    ]
@@ -4949,7 +5044,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 877,
+     "line": 882,
      "text": "\"in Etkin et al. 2007 Table 6, ref:etkin2007): marsh 0.006 / 0.030 / 0.040 m3/m2 for light (under 30 cS), \""
     },
     {
@@ -5190,7 +5285,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 843,
+     "line": 848,
      "text": "\"Fischer 1969 (ref:fischer1969): eps_t/(d u*) = 25 (U/u*)^2 (d/R)^2; Baek and Lee 2023 (ref:baeklee2023) fit \""
     }
    ]
@@ -5367,7 +5462,7 @@
     },
     {
      "file": "ui/src/compute/worker.ts",
-     "line": 79,
+     "line": 91,
      "text": "Waters, ref:fischer1979)."
     }
    ]
@@ -5652,7 +5747,17 @@
     },
     {
      "file": "crates/fdmr-py/src/lib.rs",
-     "line": 113,
+     "line": 114,
+     "text": "Godin's tidal filter (`fdmr_math::signal::godin`, ref:godin1972): the subtidal"
+    },
+    {
+     "file": "crates/fdmr-py/src/lib.rs",
+     "line": 114,
+     "text": "Godin's tidal filter (`fdmr_math::signal::godin`, ref:godin1972): the subtidal"
+    },
+    {
+     "file": "crates/fdmr-py/src/lib.rs",
+     "line": 114,
      "text": "Godin's tidal filter (`fdmr_math::signal::godin`, ref:godin1972): the subtidal"
     },
     {
@@ -5878,7 +5983,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 876,
+     "line": 881,
      "text": "\"how much oil a square metre of shore holds by shore type and viscosity class (Gundlach 1987, ref:gundlach1987, \""
     },
     {
@@ -6515,7 +6620,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 832,
+     "line": 837,
      "text": "\"flooded islands (Lacy et al. 2023, ref:lacy2023; Jones et al. 2008, ref:jones2008franks)\","
     }
    ]
@@ -7216,7 +7321,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 832,
+     "line": 837,
      "text": "\"flooded islands (Lacy et al. 2023, ref:lacy2023; Jones et al. 2008, ref:jones2008franks)\","
     },
     {
@@ -7245,7 +7350,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 909,
+     "line": 914,
      "text": "\"(fdmr_plugins.transport.assimilate, #192; data assimilation in estuary forecasting, ref:lai2021assim), \""
     },
     {
@@ -7636,7 +7741,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 826,
+     "line": 831,
      "text": "\"Delta microflocs average 1.63 mm/s (Manning and Schoellhamer, 2015 conference abstract, preliminary, ref:manning2015egu); \""
     }
    ]
@@ -7654,7 +7759,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 840,
+     "line": 845,
      "text": "\"October (Mathers et al. 2025, ref:mathers2025)\","
     }
    ]
@@ -8458,7 +8563,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 856,
+     "line": 861,
      "text": "\"HLS v2.0 reflectance (ref:hls2) through Dogliotti et al. 2015 (ref:dogliotti2015) against 20 turbidity \""
     },
     {
@@ -8565,7 +8670,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 870,
+     "line": 875,
      "text": "\"under 0.1% (very heavy oil) to 2% (gasoline) of a spill dissolves (ref:noaa2002fate, p. 12); PyGNOME's \""
     },
     {
@@ -10186,7 +10291,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 849,
+     "line": 854,
      "text": "\"every Maryland dye cloud (ref:nordin1974) is more skewed than shear gives (measured 0.7-3.1, predicted \""
     },
     {
@@ -10292,7 +10397,7 @@
     },
     {
      "file": "ui/src/compute/worker.ts",
-     "line": 74,
+     "line": 86,
      "text": "K = 0.0103 L^1.15 (cgs), median 0.34 m²/s (Okubo 1971, Deep-Sea Research 18: 789-802; ref:okubo1971);"
     }
    ]
@@ -11683,6 +11788,11 @@
    "citation": "SCHISM developers (2025). SCHISM v5.11 manual: physical formulation, vegetation. https://schism-dev.github.io/schism/v5.11/schism/physical-formulation.html",
    "used": [
     {
+     "file": "crates/fdmr-math/src/biology.rs",
+     "line": 12,
+     "text": "ref:chow1959; vegetation canopy drag, `ref:schism_vegetation`);"
+    },
+    {
      "file": "regions/sf-bay-delta/vegetation.toml",
      "line": 12,
      "text": "1/m, the flow losing alpha |u| u (ref:schism_vegetation), applied over the"
@@ -11781,7 +11891,7 @@
    "used": [
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 836,
+     "line": 841,
      "text": "\"critical stress rising as the bed erodes (Schoellhamer et al. 2017, ref:schoellhamer2017, p. 807)\","
     },
     {
@@ -11861,6 +11971,16 @@
    "checked": "Crossref record of the DOI; full text read, 26 Nov 2026",
    "citation": "Sellheim, K., Willmes, M., Lewis, L. S., Sweeney, J., Merz, J., and Hobbs, J. A. (2022). Diversity in habitat use by white sturgeon revealed using fin ray geochemistry. Frontiers in Marine Science 9, 859038. https://doi.org/10.3389/fmars.2022.859038",
    "used": [
+    {
+     "file": "crates/fdmr-math/src/biology.rs",
+     "line": 21,
+     "text": "environmental band suitability (`band_score`, ref:sellheim2022) and"
+    },
+    {
+     "file": "crates/fdmr-math/src/biology.rs",
+     "line": 74,
+     "text": "Environmental suitability score for `value` from ordered `bands` (ref:sellheim2022)."
+    },
     {
      "file": "python/fdmr_plugins/registry.py",
      "line": 358,
@@ -13742,7 +13862,7 @@
     },
     {
      "file": "python/fdmr_plugins/registry.py",
-     "line": 903,
+     "line": 908,
      "text": "\"Table 6), and fish take several months to come to steady state in flowing water (ref:epa2016se, p. xvi)\","
     },
     {

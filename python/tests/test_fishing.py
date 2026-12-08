@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 
 import fdmr_py
-from fdmr_runner import fishing
+from fdmr_plugins.biology import fishing
 
 REGION = Path(__file__).resolve().parents[2] / "regions" / "sf-bay-delta"
 

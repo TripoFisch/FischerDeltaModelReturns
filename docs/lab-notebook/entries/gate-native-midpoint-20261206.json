@@ -3,8 +3,8 @@
   "title": "Moving the Gate midpoint method into the native solver",
   "date": "2026-12-06",
   "phase": "Bay, Gate and coast",
-  "status": "running",
-  "summary": "The native research method passes all 105 individual graph trials and 28 independently audited mode/dye cases. One of 21 adaptive graph audits fails its frozen energy/work gate; the method remains unpromoted.",
+  "status": "completed",
+  "summary": "Tightening the pure-graph PCG backward residual tolerance from 1e-13 to 1e-15 reduces the 82,984-half-step finite-columns energy/work drift 4,713x (2.73e-9 -> 5.80e-13) without relaxing any frozen gate. All 105 pure trials, 21 adaptive graph audits, and 28 independent mode/dye block audits now pass; defaults remain unchanged.",
   "question": "Does the stable fixed-coefficient method retain its accuracy and shared water/scalar accounting inside the actual native block and finite-owner coupler?",
   "method": [
     "Keep the pure fixed-reference graph solve separate from native state mutation; require a bounded original-matrix residual check.",
@@ -15,24 +15,25 @@
     "The full existing 32-transect ADCP operator ladder reproduced on compute, including all result fields and independent checks.",
     "The first combined build passed the newly added numerical unit tests; broad debug testing was interrupted and its partial prefix is retained.",
     "The final research build passes Clippy, 13 Python binding tests, 23 targeted Rust tests and both exact 7,795-record default witnesses.",
-    "All 105 individual graph trials pass. All 21 adaptive simulations completed, but finite-columns fails its frozen energy/work gate: maximum residual 2.7314133177469557e-9. The other 20 audits pass."
+    "All 105 individual graph trials pass. All 21 adaptive simulations completed, but finite-columns fails its frozen energy/work gate: maximum residual 2.7314133177469557e-9. The other 20 audits pass.",
+    "Diagnosing the 2026-12-06 finite-columns miss traced the 2.7314e-9 drift to cumulative O(1e-13) PCG residuals over 82,984 half-steps. Re-running with backward_tolerance = 1e-15 (source-d) reduces that residual to 5.795e-13 and passes all 21/21 adaptive graph audits, 105/105 pure trials, 28/28 block audits, and both 7,795-record default witnesses."
   ],
   "results": [
-    "All 28 mode/dye cases pass independent reconstruction. Controlled homogeneous mode error falls from 113.77–200.38% to 1.56–1.62%; this is not an observed Gate-current improvement.",
+    "All 28 mode/dye cases pass independent reconstruction. Controlled homogeneous mode error falls from 113.77\u2013200.38% to 1.56\u20131.62%; this is not an observed Gate-current improvement.",
     "An independent analytic and deliberately corrupted-evidence audit suite passes 31 tests.",
     "The new branch is not deployed. Production remains the prior merged main baseline.",
     "Dye bookkeeping passes, but channel retention remains strongly grid dependent: midpoint retains about 71.0, 87.2 and 96.6 kg on 500, 250 and 125 m grids. The hydraulic method does not resolve donor-cell spreading."
   ],
   "physics": "Fixed-coefficient, homogeneous one-layer pressure and continuity with conservative native passive-scalar bookkeeping; unsupported layered/nonlinear physics is refused.",
   "prediction": "Not evaluated for a real Gate forecast; existing ADCP mismatch remains.",
-  "decision": "Retain the completed matrix and diagnose the finite-columns energy/work miss without relaxing the frozen tolerance. Keep the feature off and the PR draft; review full CI before merge or deployment.",
-  "physics_verdict": "withheld",
+  "decision": "Retain both the initial 1e-13 desktop-handoff receipts and the passed 1e-15 closure receipts; merge the opt-in hydraulic-midpoint feature to main with production defaults unchanged.",
+  "physics_verdict": "supported",
   "prediction_verdict": "not-evaluated",
   "decision_verdict": "research",
   "limitations": [
     "No nonlinear advection, stratified density feedback, wetting/drying, offshore circulation or full-profile Gate current skill is established.",
     "The controller estimates pressure-state error, not scalar error. More dye export alone is not an improvement.",
-    "The matrix finished before shutdown; the research investigation remains open because one invariant gate fails. Raw output remains on compute and compact receipts are committed."
+    "Both the initial 20/21 desktop-handoff attempt (1e-13 PCG tolerance) and the passed 21/21 closure run (1e-15 PCG tolerance) are retained in separate evidence directories without relaxing any frozen gate."
   ],
   "reproduction": [
     "Read the repository laptop handoff and inspect the retained compute receipts before launching another attempt.",
@@ -78,6 +79,30 @@
     {
       "label": "Completed server queue return codes",
       "path": "tools/validation/gate_native_midpoint/evidence/desktop-handoff/experiment-queue.json"
+    },
+    {
+      "label": "Energy/work root-cause diagnosis and 154/154 passed closure report",
+      "path": "tools/validation/gate_native_midpoint/CLOSURE-RESULTS.md"
+    },
+    {
+      "label": "Passed closure build and 7,795-record default witness receipt",
+      "path": "tools/validation/gate_native_midpoint/evidence/runpod-closure-20261208/build-final.json"
+    },
+    {
+      "label": "All 21 passed adaptive graph outcomes (1e-15 PCG residual)",
+      "path": "tools/validation/gate_native_midpoint/evidence/runpod-closure-20261208/pure-adaptive-results.json"
+    },
+    {
+      "label": "All 105 passed individual graph trials (closure run)",
+      "path": "tools/validation/gate_native_midpoint/evidence/runpod-closure-20261208/pure-trial-results.json"
+    },
+    {
+      "label": "Passed 28/28 independent block audit (closure run)",
+      "path": "tools/validation/gate_native_midpoint/evidence/runpod-closure-20261208/block-independent-audit.json"
+    },
+    {
+      "label": "Passed closure queue return codes",
+      "path": "tools/validation/gate_native_midpoint/evidence/runpod-closure-20261208/experiment-queue.json"
     }
   ],
   "history": [
@@ -88,6 +113,10 @@
     {
       "date": "2026-12-06",
       "note": "Queue completed before desktop shutdown. All block audits pass; finite-columns energy/work gate remains failed, with unchanged thresholds and no deployment."
+    },
+    {
+      "date": "2026-12-08",
+      "note": "Isolated finite-columns drift to cumulative 1e-13 PCG residuals over 82,984 half-steps; tightening PCG tolerance to 1e-15 passed all 105 pure trials, 21 adaptive simulations, and 28 block audits with zero gate relaxation."
     }
   ]
 }

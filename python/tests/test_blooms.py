@@ -1,11 +1,11 @@
-"""The bloom forecast's classes (fdmr_runner.blooms, #28)."""
+"""The bloom forecast's classes (fdmr_plugins.biology.blooms, #28)."""
 
 import numpy as np
 import pytest
 
 pytest.importorskip("fdmr_py")
 
-from fdmr_runner.blooms import classes  # noqa: E402
+from fdmr_plugins.biology.blooms import classes  # noqa: E402
 
 
 def test_temperature_gates_and_salinity_masks():

@@ -2,7 +2,7 @@
 # predicts the conditions where these fish are usually found, from published
 # evidence and the fish surveys' records. It says where the conditions match,
 # not that the conditions bring the fish: salinity often stands in for the
-# fresh water mass and its food (#190). Data only; fdmr_runner.fishing applies
+# fresh water mass and its food (#190). Data only; fdmr_plugins.biology.fishing applies
 # it to each cycle. Every number here is a source's, with where in it, or is
 # marked as FDMR's reading of a source, with how strong the evidence is.
 # Since #190 (owner's decision, 30 Nov and 1 Dec 2026) some months and one
@@ -41,7 +41,7 @@
 # the daily forecast itself through the prediction ledger.
 
 [white_sturgeon]
-kind = "target"   # fished for: scored (fdmr_runner.fishing)
+kind = "target"   # fished for: scored (fdmr_plugins.biology.fishing)
 name = "White sturgeon"
 status = "catch and release only; season closed 1 July to 30 September (California Fish and Game Commission rules for a CESA candidate species, ref:cdfw_sturgeon_regs)"
 reaches = ["delta", "bay"]   # where its daily score is given (salinity and temperature from the model)
@@ -81,7 +81,7 @@ migration_rivers = ["river", "san_joaquin"]
 migration_rise_m3s = 40.0
 
 [green_sturgeon]
-kind = "protected"   # to avoid: its places flagged (fdmr_runner.fishing)
+kind = "protected"   # to avoid: its places flagged (fdmr_plugins.biology.fishing)
 name = "Green sturgeon"
 status = "federally threatened (ref:fr2006_green_sturgeon); in California it may not be taken or possessed, nor removed from the water, and is to be released at once (14 CCR 5.81, ref:ccr14_581). Shown so it can be avoided."
 reaches = ["delta", "bay"]

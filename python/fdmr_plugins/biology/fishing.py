@@ -1,37 +1,15 @@
-"""The sturgeon forecast (issue #19): where, day by day over the cycle's
-forecast, the model predicts the conditions where a region's fish are
-usually found. It says where conditions match, not that they bring the fish
-(#190).
+"""Fish habitat suitability and run-cue evaluation inside the biology side-car
+(issues #19, #190, #276).
 
-Applies the region's published-evidence rules (regions/<id>/fishing.toml,
-every number with its source) to the cycle just published: each network
-channel's and mesh node's daily mean salinity and temperature, and each
-listed river's daily mean flow at its end. Writes `fishing.json` beside the
-cycle's index (docs/format.md). Fits nothing: the rules are the sources'
-(some months and ranges, since #190, the fish surveys' records, read by
-hand and approved by the owner), and are checked against the surveys by
-tools/validation/fish_history, not fitted at run time (the daily forecast is
-not yet scored).
-
-Per species (each table of fishing.toml with a `kind`) and day:
-- a target species (`kind = "target"`, such as white sturgeon): a score 0-100 for every element of the
-  listed reaches: the season (the month's share of catch, `monthly_catch_percent`,
-  or its factor, `monthly_season`, each over the largest month's, or 1 in its
-  `months`; 0 in a closed month and after `season_last_day`) times the salinity band
-  (`salinity_bands`) and the temperature band (`temperature_bands`), each where
-  the species has them. A river reach publishes no salinity: its water is fresh
-  and is scored as 0 psu. Elements whose temperature is outside the range fish
-  were caught in are listed, not scored down; listed rivers whose day's mean
-  flow rises by the given amount over the day before, in the migration
-  months, are flagged;
-- a protected species (`kind = "protected"`, such as green sturgeon): the elements where it is found in the
-  season and the temperature range (and salinity range, where it has one) it
-  has been tracked in, to avoid.
+Applies a region's published-evidence niche rules (`regions/<id>/fishing.toml`,
+every number with its source) to a published cycle's daily mean salinity,
+temperature and river discharge, delegating band scoring to the Rust math
+library (`fdmr_py.biology_band_scores`). Writes `fishing.json` beside the
+cycle's index (`docs/format.md`). Fits nothing at runtime.
 """
 
 from __future__ import annotations
 
-import json
 import tomllib
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -40,7 +18,7 @@ import numpy as np
 
 import fdmr_py
 
-DAY = 86_400
+from .fields import daily, element_places
 
 
 def load(region_dir: Path) -> dict | None:
@@ -48,30 +26,19 @@ def load(region_dir: Path) -> dict | None:
     return tomllib.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
-def daily(cdir: Path, reach: str, day: str, field: str, quality: bool = True) -> np.ndarray | None:
-    """The day's mean of one field, per element, or None if the cycle has none."""
-    f = cdir / reach / f"{day}.{'quality.' if quality else ''}fdf"
-    if not f.exists():
-        return None
-    _, _, n, _, steps, _, _, flds = fdmr_py.read_field_file(str(f))
-    for name, _, vals in flds:
-        if name == field:
-            a = np.asarray(vals, dtype=float).reshape(steps, n)
-            with np.errstate(invalid="ignore"):
-                return np.nanmean(a, axis=0) if np.isfinite(a).any() else None
-    return None
-
-
 def band_score(s: np.ndarray, bands: list[dict], migrating: bool, what: str = "salinity_bands") -> np.ndarray:
     """Each element's score for its salinity or temperature: the first band it
-    is below. The bands must be in order of their upper bounds (`below`), lowest first."""
-    if any(a["below"] >= b["below"] for a, b in zip(bands, bands[1:])):
-        raise ValueError(f"fishing.toml: {what} must be in rising order of `below`")
-    out = np.full(s.shape, np.nan)
-    for b in reversed(bands):  # the lowest band that holds wins
-        v = b.get("score_in_migration", b["score"]) if migrating else b["score"]
-        out = np.where(s < b["below"], v, out)
-    return np.where(np.isfinite(s), out, np.nan)
+    is below, evaluated by `fdmr_math::biology::band_scores`."""
+    arr = np.asarray(s, dtype=float)
+    tuples = [
+        (float(b["below"]), float(b["score"]), float(b.get("score_in_migration", b["score"])))
+        for b in bands
+    ]
+    try:
+        flat = fdmr_py.biology_band_scores(arr.ravel().tolist(), tuples, bool(migrating))
+    except ValueError as exc:
+        raise ValueError(f"fishing.toml: {what} must be in rising order of `below`") from exc
+    return np.asarray(flat, dtype=float).reshape(arr.shape)
 
 
 salinity_score = band_score
@@ -96,19 +63,6 @@ def closed_on(w: dict, day: str) -> bool:
         return True
     last = w.get("season_last_day")
     return bool(last) and day[5:7] == last[:2] and day[5:] > last
-
-
-def element_places(cdir: Path, reach: str) -> list[tuple[float, float]] | None:
-    """A point for each element, to name where it is: a channel's middle vertex, a node."""
-    g = cdir / "geometry" / f"{reach}.json"
-    if not g.exists():
-        return None
-    d = json.loads(g.read_text(encoding="utf-8"))
-    if "lon" in d and "lat" in d:
-        return list(zip(d["lon"], d["lat"]))
-    if "lines" in d and d.get("network"):
-        return [tuple(line[len(line) // 2]) for line in d["lines"]]
-    return None
 
 
 def forecast(region_dir: Path, cdir: Path, index: dict) -> dict | None:
@@ -146,7 +100,7 @@ def target(w: dict, cdir: Path, reaches: dict, days: list[str], places: dict) ->
                 continue
             s, t = daily(cdir, reach, day, "salinity"), daily(cdir, reach, day, "temperature")
             if s is None and t is not None and reaches[reach].get("kind") == "river-routing":
-                s = np.zeros_like(t)  # a river's water is fresh: it publishes no salinity
+                s = np.zeros_like(t)
             if (s is None and "salinity_bands" in w) or (t is None and "temperature_bands" in w) or (s is None and t is None):
                 continue
             score = np.full((s if s is not None else t).shape, season)
@@ -165,11 +119,9 @@ def target(w: dict, cdir: Path, reaches: dict, days: list[str], places: dict) ->
                                  "salinity": None if s is None else round(float(s[i]), 2), "temperature": None if t is None else round(float(t[i]), 1),
                                  **({"lon": pl[i][0], "lat": pl[i][1]} if pl and i < len(pl) else {})})
         entry["best"] = sorted(best, key=lambda b: -b["score"])[:10]
-        # The bands are coarse, so many places share a score: say how many.
         top = max((v for sc in entry["reaches"].values() for v in sc if v is not None), default=None)
         entry["best_score"] = top
         entry["places_at_best"] = {r: sum(1 for v in sc if v == top) for r, sc in entry["reaches"].items()} if top is not None else {}
-        # The day before is the cycle's too (its hindcast), so the first forecast day can be flagged.
         before = (datetime.strptime(day, "%Y-%m-%d") - timedelta(days=1)).strftime("%Y-%m-%d")
         for reach in w.get("migration_rivers", []):
             q, q0 = daily(cdir, reach, day, "flow", quality=False), daily(cdir, reach, before, "flow", quality=False)
@@ -193,11 +145,11 @@ def protected(g: dict, cdir: Path, reaches: dict, days: list[str], places: dict)
                 continue
             s, t = daily(cdir, reach, day, "salinity"), daily(cdir, reach, day, "temperature")
             if s is None and t is not None and reaches[reach].get("kind") == "river-routing":
-                s = np.zeros_like(t)  # a river's water is fresh: it publishes no salinity
+                s = np.zeros_like(t)
             if t is None or (s is None and "salinity_psu" in g):
                 continue
             inside = (t >= g["temperature_c"][0]) & (t <= g["temperature_c"][1])
-            if "salinity_psu" in g:  # a range only where the species has one
+            if "salinity_psu" in g:
                 inside &= (s >= g["salinity_psu"][0]) & (s <= g["salinity_psu"][1])
             entry["reaches"][reach] = [int(i) for i in np.flatnonzero(inside)]
         sp["days"].append(entry)

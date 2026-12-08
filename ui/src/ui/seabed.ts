@@ -248,7 +248,7 @@ export async function addSeabed(map: Map, base: string, region: string, flavor: 
   archives.set(region, a);
   const h = await a.getHeader();
   const credit = [...new Set(info.sources.map((s) => s.credit))].join("; ");
-  await new Promise<void>((done) => whenLoaded(map, done));
+  await new Promise<void>((done) => whenLoaded(map, () => done()));
   map.addSource("seabed", {
     type: "raster-dem",
     tiles: [`seabed://${region}/{z}/{x}/{y}`],
@@ -269,15 +269,15 @@ export async function addSeabed(map: Map, base: string, region: string, flavor: 
   map.addSource("isobaths", { type: "vector", url: `pmtiles://${base}basemap/${region}.isobaths.pmtiles`, attribution: credit });
   map.addLayer({
     id: "seabed-isobaths", type: "line", source: "isobaths", "source-layer": "isobaths", metadata: UNDER, layout: { visibility: "none", "line-join": "round" },
-    paint: { "line-color": p.line, "line-width": ["match", ["get", "depth"], [10, 50, 200], 1.1, 0.7] as unknown as ExpressionSpecification },
+    paint: { "line-color": p.line, "line-width": ["match", ["get", "depth"], [10, 20, 50, 100, 200], 1.25, 0.8] as unknown as ExpressionSpecification },
   }, before);
   // Labelled as a chart labels its depth contours: the depth along the line.
   map.addLayer({
     id: "seabed-isobath-labels", type: "symbol", source: "isobaths", "source-layer": "isobaths", layout: {
-      visibility: "none", "symbol-placement": "line", "symbol-spacing": 350, "text-field": ["concat", ["to-string", ["get", "depth"]], " m"],
-      "text-font": FONT, "text-size": 10, "text-keep-upright": true, "text-max-angle": 30,
+      visibility: "none", "symbol-placement": "line", "symbol-spacing": 280, "text-field": ["concat", ["to-string", ["get", "depth"]], " m"],
+      "text-font": FONT, "text-size": 10.5, "text-keep-upright": true, "text-max-angle": 30,
     },
-    paint: { "text-color": p.label, "text-halo-color": p.halo, "text-halo-width": 1.4 },
+    paint: { "text-color": p.label, "text-halo-color": p.halo, "text-halo-width": 1.5 },
   });
   if (info.model_bed?.features.length) {
     map.addSource("model-bed", { type: "geojson", data: info.model_bed });

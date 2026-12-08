@@ -1,0 +1,182 @@
+{
+  "status": "passed",
+  "source": "/srv/fdmr-compute/research/gate-native-midpoint-20261208b/source-d",
+  "commands": [
+    {
+      "command": [
+        "/home/fdmr/.cargo/bin/cargo",
+        "fmt",
+        "--all"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.46553951408714056
+    },
+    {
+      "command": [
+        "/home/fdmr/.cargo/bin/cargo",
+        "clippy",
+        "--offline",
+        "-p",
+        "fdmr-math",
+        "-p",
+        "fdmr-py",
+        "--all-targets",
+        "--features",
+        "fdmr-math/hydraulic-midpoint,fdmr-py/hydraulic-midpoint",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "returncode": 0,
+      "wall_seconds": 9.539637743961066
+    },
+    {
+      "command": [
+        "/home/fdmr/.cargo/bin/cargo",
+        "build",
+        "--release",
+        "--offline",
+        "-p",
+        "fdmr-py",
+        "--features",
+        "hydraulic-midpoint"
+      ],
+      "returncode": 0,
+      "wall_seconds": 19.76210097782314
+    },
+    {
+      "command": [
+        "/srv/fdmr-compute/venv/bin/python",
+        "-m",
+        "pytest",
+        "--import-mode=importlib",
+        "python/tests/test_layered_midpoint.py",
+        "-q",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.4670801628381014
+    },
+    {
+      "command": [
+        "/home/fdmr/.cargo/bin/cargo",
+        "test",
+        "--release",
+        "--offline",
+        "-p",
+        "fdmr-math",
+        "--features",
+        "hydraulic-midpoint",
+        "midpoint"
+      ],
+      "returncode": 0,
+      "wall_seconds": 8.8886239817366
+    },
+    {
+      "command": [
+        "/home/fdmr/.cargo/bin/cargo",
+        "test",
+        "--release",
+        "--offline",
+        "-p",
+        "fdmr-math",
+        "--features",
+        "layered",
+        "--test",
+        "transport_baseline_identity"
+      ],
+      "returncode": 0,
+      "wall_seconds": 3.924186767078936
+    },
+    {
+      "command": [
+        "/home/fdmr/.cargo/bin/cargo",
+        "test",
+        "--release",
+        "--offline",
+        "-p",
+        "fdmr-math",
+        "--features",
+        "hydraulic-midpoint,hydraulic-diagnostics",
+        "--test",
+        "transport_baseline_identity"
+      ],
+      "returncode": 0,
+      "wall_seconds": 4.824791179038584
+    }
+  ],
+  "formatted_source_sha256": {
+    "crates/fdmr-compute/Cargo.toml": "1703bf2b852e06e06f6cd2081d91bd8782f97e104b0f3417a7f78770bf927a2e",
+    "crates/fdmr-compute/examples/bay_release.rs": "688c05750a6d665dc6fbb66c9098d9be584eaba56672f0110072bbcd155e2ac9",
+    "crates/fdmr-compute/examples/delta_pulse.rs": "7292500e929b6aae0a7db961d6463589ec0bb0fe3a0a879c99bf68a6c48ab7ce",
+    "crates/fdmr-compute/examples/delta_release.rs": "07abee8e0f4385062ad38ff244066a21caf5f97f33f781d8bdab9282bd6f57c6",
+    "crates/fdmr-compute/examples/topology/mod.rs": "d21262316273bdda615c2566d604bf7973e1b61e336bb9e523f7468e31c1f18d",
+    "crates/fdmr-compute/src/backtrace.rs": "771a9c28f0e6c24b2e1c2b9483b20cdffd8f9d54da171aa2de1a4886b6850120",
+    "crates/fdmr-compute/src/lib.rs": "3af9380911244f3d9f4539a48b8683e0b115e10558d36f610f27dd47fcdbdc1f",
+    "crates/fdmr-compute/src/mesh/adaptive/tests.rs": "707691952bb34b5109784c56c281cd8a5f3ccc8319e0d025d7950d98c6f10a05",
+    "crates/fdmr-compute/src/mesh/adaptive.rs": "494153333527bcf583c6c8ea69a34d27452833bab1ad54ac78370c4655652dc6",
+    "crates/fdmr-compute/src/mesh/geometry.rs": "55a35d041b66b5afb9ea3113865213fa6d078a3abf18dad4c4647f24e06f31b9",
+    "crates/fdmr-compute/src/mesh/mod.rs": "704ddabbd4e57d8313932feb494db2a64a839c6708e48bd9d58edf9ab510dece",
+    "crates/fdmr-compute/src/mesh/storage.rs": "dbca7c10bd00226d7c59a8be0f2497936c70cb247f2311e3f775f88de1d88bba",
+    "crates/fdmr-compute/src/mesh/transport.rs": "31ad89b95655e44603c8df2ff9d5545d93d7694c0fed37d8930b0bf468a0f64f",
+    "crates/fdmr-compute/src/network/backward.rs": "efb79fc6840f3ee6ac74227e176185af94b5fbf03778c0a8867133fcb67eaa4f",
+    "crates/fdmr-compute/src/network/banks.rs": "d29af48045fd173285c15bcb0dcf5ffcf1ca97532dab2d53d3cbf182af86c525",
+    "crates/fdmr-compute/src/network/joins.rs": "1f9b4dd69dbeed43ae7d70eb22048c3445b1b3401b9f08a0e18efe709fca45a3",
+    "crates/fdmr-compute/src/network/mod.rs": "5c093a3eaca57021dff52408d990db2e24e2d2963d02fc83be7aa0b7bd68efc4",
+    "crates/fdmr-compute/src/network/places.rs": "7443850781f7f881c6b800f16353059f48af663fa53a55084fbe33cb809f8006",
+    "crates/fdmr-compute/src/network/pools.rs": "b3674b5d35735cb014141ad7448b9588bd1a5cb93c3d41681153d71b320c8026",
+    "crates/fdmr-compute/src/network/routing.rs": "6b45290488961740c81e76fdc614f838ee7496b77ccd5373a6a22e69b7e2659e",
+    "crates/fdmr-compute/src/network/sediment.rs": "6dff7ea05e4e77284aafea99dd5a7c55256811911e61b97f2cbb40083fbbb6c2",
+    "crates/fdmr-compute/src/particles.rs": "0a1639bb0a28cd35c373a304ccb3699ab723acb63317429be270b4fd56ce37f7",
+    "crates/fdmr-compute/src/region.rs": "33059006fd3c98980f28804d0d6100cda1b3b749ef094f227ab972ee49263054",
+    "crates/fdmr-compute/src/river.rs": "3c3cc964571084b7dd35b3570e9af9c00894e4adc887d2553efedec1dfb102a2",
+    "crates/fdmr-compute/src/series.rs": "8a78d790c744d810d206a97429705dcab73327bd68943de763deca7298703728",
+    "crates/fdmr-format/Cargo.toml": "9e0f5ac32a4f4bf494c6bad4573b2ed83c61beefd78ff839242c73a1521e2f09",
+    "crates/fdmr-format/src/lib.rs": "a41b55e5e48b27c34432f2e2d21e3ad5f95436931fe581340760588ddc7fff57",
+    "crates/fdmr-math/Cargo.toml": "f4a975862e0d0a9a39de06264961e8e4382b6835c229c3b12cf872e95444c57d",
+    "crates/fdmr-math/src/certainty.rs": "296bc67eec2fa66d86517bc9861bb3e41f5df91ebcee016c0e922ca6c837a367",
+    "crates/fdmr-math/src/decay.rs": "db8433ed7be9e48c5d1135b65dd9596227fdb06129ffa74f1e90b68a37e902ce",
+    "crates/fdmr-math/src/dispersion.rs": "bc8d234320efba2ab36ee2ecaf1c1d69eb23a708737c4ffd665e9a0b090afd19",
+    "crates/fdmr-math/src/fate.rs": "999b1c5f7305ad96c6f27d583cdc61bf37ea034ad59626fc680f7062d3943b43",
+    "crates/fdmr-math/src/geometry.rs": "5de76e3d675deeac9526d08244089b929fa9c91e13ef2ed0f9d346194a7dcdcc",
+    "crates/fdmr-math/src/layered/barotropic_midpoint.rs": "21a72c8da2ab802ceb711ce425025d343866feaaa6d44d70a3f4da3b5d817096",
+    "crates/fdmr-math/src/layered/barotropic_midpoint_tests.rs": "368b587777727d9db4c2a351deca7c0996496d76945865de4ab4b7807a471014",
+    "crates/fdmr-math/src/layered/hydraulic_diagnostic.rs": "2d3979d0b6726d778107fa76239cbb9ec6c904c9a7c0eac9dab87e7d58ba3172",
+    "crates/fdmr-math/src/layered/hydraulic_validation.rs": "2586e2f8d2fa2714315e39526e620e4d6dfd95a51219eff9575d489df368d6e3",
+    "crates/fdmr-math/src/layered/limited_transport_tests.rs": "ad89e22e7f0ae5d7d7e951878ec7aac4c963f9ae459a52f5d23f0052aac8c553",
+    "crates/fdmr-math/src/layered/midpoint_adapter.rs": "c61798ebd81c6f3806f4bab45328d65d22efd5131137ed8b07118837aa08bb6a",
+    "crates/fdmr-math/src/layered/midpoint_adapter_tests.rs": "12a82010b185a441a0a9d7d5a3b75fb2ef18e30eda120640010a2aeb05dc121c",
+    "crates/fdmr-math/src/layered/scalar_transport.rs": "d6ecea8ead5f51098ff114f8d3a78719b7c5cd726f063b95d3959cf0368eeaad",
+    "crates/fdmr-math/src/layered/tests.rs": "bd6ef854f777d919102f761e1fccd64e500ed23c9dda5cc125be54e1c3c7f539",
+    "crates/fdmr-math/src/layered/transport_control_audit.rs": "2cefc0c09cf02e81c38def30a13f05e6fbdf11be9f335d721ade31757e30f32b",
+    "crates/fdmr-math/src/layered/transport_controls.rs": "07cfc43c3756d5a623470265e0879bb5f250ff5b2722783929170fff3635efe1",
+    "crates/fdmr-math/src/layered/transport_trace.rs": "a311f1ac1a4d17963f103f4605fc1ff265202713fcc33e1fe1fe35c12b628556",
+    "crates/fdmr-math/src/layered.rs": "1a5f6140aad33e232d09d468faed4616782f74bcbaea1f98c3e12ea616e438dc",
+    "crates/fdmr-math/src/lib.rs": "9cbf963da5758376a9f43b538616ad802a1740ca07207acebf088092722fc9c8",
+    "crates/fdmr-math/src/parcel.rs": "06aa211db9b44ba7c7f2f566fa6cee91caf5e87f1ca7beca564fa04bc74bb672",
+    "crates/fdmr-math/src/rng.rs": "ebead9fbcddd83d8d95c39a19f1fe558a0ceb3fc8920aa41ac03624bd888b3da",
+    "crates/fdmr-math/src/routing.rs": "8684fbee73c37c450fb908ff7e5306947f23541224c952a494f655dbce69f56a",
+    "crates/fdmr-math/src/saint_venant/banded.rs": "7a292a99f04e73bec3583dd5da3179d1aabebb18f47425875a905b7dd5cf21df",
+    "crates/fdmr-math/src/saint_venant/flooded.rs": "7f626d62dbb625082286ba4c8964fb7ebfc84f38ae24a26170994e3be3960fb9",
+    "crates/fdmr-math/src/saint_venant/gate.rs": "c531e6794930907131208c2f1cb1848e70fa1bd1cebede26c905db7e5c47c7de",
+    "crates/fdmr-math/src/saint_venant/mod.rs": "b744350e332eb52c1cafdf59b224560316eb6698b93f1ad7f68ab902b998c687",
+    "crates/fdmr-math/src/saint_venant/section.rs": "216100aea8581d26eeb0892b80c52cdbe2fb0ab0954a33c85a707f95804f72b7",
+    "crates/fdmr-math/src/saint_venant/tests.rs": "15167469e3d6ef92a24d327befd0f6c05bfe316d24b468a46430b0398dc0d12b",
+    "crates/fdmr-math/src/salinity.rs": "d296b295926669e567662c5b51d7cf9ed80a3f796e36a49e2e1a77f53344edd3",
+    "crates/fdmr-math/src/shallow2d.rs": "56b8b13896ddc5b40bf8c04afe7a7e73bbb8ba1b2eb50340e4116275023292ae",
+    "crates/fdmr-math/src/signal.rs": "ad05d697105afd97739262fdf5afbd008bf022a79e524b08034bb3a27f1db7f3",
+    "crates/fdmr-math/src/tidal_storage.rs": "64a94c1b12fc56bba767359b64f48f27afd44e734d56d292eaf2ffe716356ae5",
+    "crates/fdmr-math/src/visits.rs": "0a1d7fbc6a5ccebc8413249a2957cf5b1e9301a4517f249355695b5986b6f4cb",
+    "crates/fdmr-py/Cargo.toml": "3e16fa3952220fa060acb7136fe8a3a43be15ecea99c3ac01f2aa5f339d48f68",
+    "crates/fdmr-py/pyproject.toml": "357ca67d6c7a4c204d1dc5bec2a0f43cfd7556cd94828747ae10897ef35e6290",
+    "crates/fdmr-py/src/lib.rs": "eaefd0238a031817a000164681d4ab25fbeaf47850fa220d532a6d42c47cfe1c",
+    "crates/fdmr-py/src/midpoint_bindings.rs": "f3d96d34afc5796940247b8f0742c256ed9fadc8786874476f9cda5033cf3589",
+    "crates/fdmr-wasm/Cargo.toml": "5e2ed050b8d9a4ff048070b09312f9eb9db7ffcd58b7a2a098848220e5aa1a1e",
+    "crates/fdmr-wasm/src/lib.rs": "a99239d5496eae418a0ab52d2a0d8f8f35d677c9aab051a52f1ec225c55c9c8b"
+  },
+  "binary": "/srv/fdmr-compute/research/gate-native-midpoint-20261208b/python-final/fdmr_py.so",
+  "binary_sha256": "9c59d4d9ade185b439b13c9357df19637cbbf91818f93e9ab4397a231cc2f8d2",
+  "default_witness_records": 7795,
+  "default_witness_sha256": "69cc592efb8db04325b0bcb8efd763100fd6d1d7000b92869a32e62ed2071bf4"
+}

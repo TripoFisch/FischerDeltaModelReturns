@@ -99,7 +99,7 @@ flowchart TD
   d1 -- no --> n3{nightly?}
   n3 -- yes --> xg["exchange at the Golden Gate: parcels on the Bay's<br/>published fields, return fraction, the flood's catchment,<br/>water age; the Bay's next publish carries it<br/>fdmr_runner.exchange (#110)"] --> pu
   n3 -- no --> pu
-  sh --> pu["publish<br/>rivers routed with their heat budget and virtual gauges;<br/>every reach joined; flood stages and the land below the water<br/>(fdmr_runner.flood); overlays and charts; assumptions;<br/>the maths each reach ran; the sturgeon forecast<br/>(fdmr_runner.fishing), blooms"]
+  sh --> pu["publish<br/>rivers routed with their heat budget and virtual gauges;<br/>every reach joined; flood stages and the land below the water<br/>(fdmr_runner.flood); overlays and charts; assumptions;<br/>the maths each reach ran; the sturgeon forecast<br/>(fdmr_plugins.biology), blooms"]
   pu --> le["ledger: this cycle's predictions kept"]
   le --> n2{nightly?}
   n2 -- yes --> ni["nightly regime<br/>fdmr_runner.nightly (section 3)"]

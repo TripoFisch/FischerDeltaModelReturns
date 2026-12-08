@@ -22,6 +22,7 @@ use fdmr_math::{certainty, dispersion, geometry, parcel, routing, salinity, sign
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 
+mod biology_bindings;
 #[cfg(feature = "hydraulic-midpoint")]
 mod midpoint_bindings;
 
@@ -2414,6 +2415,13 @@ fn fdmr_py(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<NetworkParcels>()?;
     m.add_class::<RiverParcels>()?;
     m.add_function(wrap_pyfunction!(gate_device_flow, m)?)?;
+    m.add_function(wrap_pyfunction!(biology_bindings::biology_band_scores, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        biology_bindings::biology_bloom_classes,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(biology_bindings::biology_bed_light, m)?)?;
+    m.add_class::<biology_bindings::PyBioSideCar>()?;
     #[cfg(feature = "layered")]
     m.add_class::<PyLayered>()?;
     #[cfg(feature = "hydraulic-midpoint")]

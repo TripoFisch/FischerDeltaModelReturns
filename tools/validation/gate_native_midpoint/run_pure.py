@@ -25,7 +25,7 @@ def native_trial(graph, eta, velocity, h, boundary, source):
         gravity=graph.gravity, eta_m=np.asarray(eta).tolist(),
         velocity_ms=np.asarray(velocity).tolist(), step_s=h,
         boundary_head_m=np.asarray(boundary).tolist(), source_m3s=np.asarray(source).tolist(),
-        solver_tolerance=1e-13, solver_iterations=512)
+        solver_tolerance=1e-15, solver_iterations=1024)
 
 
 class NativeGraph(Graph):
@@ -67,7 +67,7 @@ def check_trial(graph, eta, u, h, head, source):
         errors[key] = float(np.max(np.abs(actual - wanted), initial=0))
         if actual.shape != np.asarray(wanted).shape or not np.allclose(actual, wanted, rtol=1e-9, atol=1e-10):
             raise AssertionError((h, key, errors[key]))
-    if not (0 <= result["backward_error"] <= 1e-13 and backward <= 1.01e-13
+    if not (0 <= result["backward_error"] <= 1e-15 and backward <= 1.05e-15
             and abs(backward - result["backward_error"]) <= 1e-15):
         raise AssertionError("independent original-matrix backward residual differs")
     residual = energy(e, v) - energy(eta, u) - boundary_work - source_work

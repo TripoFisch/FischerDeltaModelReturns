@@ -214,7 +214,7 @@ jobs:
       - run: npx svelte-check --tsconfig ./tsconfig.json
         working-directory: ui
       # The UI's own tests, under Node's runner (the window of days held, #182; the model version shown, #172; the emulator's quick answer, #193).
-      - run: node --experimental-strip-types --test src/compute/days.test.ts src/compute/outfall.test.ts src/ui/versions.test.ts src/ui/reach.test.ts src/ui/layers.test.ts src/ui/framePainter.test.ts src/ui/displayWater.test.ts src/ui/basemap.test.ts src/ui/interfaceSupport.test.ts src/ui/editor/quick.test.ts tests/pages.test.js tests/navigation.test.js
+      - run: node --experimental-strip-types --test src/compute/days.test.ts src/compute/outfall.test.ts src/ui/versions.test.ts src/ui/reach.test.ts src/ui/layers.test.ts src/ui/framePainter.test.ts src/ui/particleCanvas.test.ts src/ui/displayWater.test.ts src/ui/basemap.test.ts src/ui/interfaceSupport.test.ts src/ui/editor/quick.test.ts tests/pages.test.js tests/navigation.test.js
         working-directory: ui
       - run: npx vite build
         working-directory: ui

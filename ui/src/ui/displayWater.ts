@@ -52,6 +52,15 @@ class Grid<T extends { box: Box }> {
       for (let x = at(b[0], w, e); x <= at(b[2], w, e); x++) keys.push(y * 64 + x);
     return keys;
   }
+  private keyAt(x: number, y: number): number {
+    const [w, s, e, n] = this.extent;
+    const cx = Math.max(0, Math.min(63, Math.floor(64 * (x - w) / (e - w))));
+    const cy = Math.max(0, Math.min(63, Math.floor(64 * (y - s) / (n - s))));
+    return cy * 64 + cx;
+  }
+  cellAt(x: number, y: number): readonly T[] {
+    return this.cells.get(this.keyAt(x, y)) ?? [];
+  }
   query(b: Box): T[] {
     const found = new Set<T>();
     for (const key of this.keys(b)) for (const entry of this.cells.get(key) ?? []) if (overlaps(entry.box, b)) found.add(entry);
@@ -102,10 +111,26 @@ export class DisplayWater {
   }
 
   contains(p: Point): boolean {
-    if (!p.every(Number.isFinite) || !overlaps(this.file.coverage_bbox, box(p, p))) return false;
-    const outers = new Set<number>(), holes = new Set<number>();
-    for (const ring of this.rings.query(box(p, p))) if (inRing(p, ring)) (ring.hole ? holes : outers).add(ring.polygon);
-    return [...outers].some((id) => !holes.has(id));
+    const px = p[0], py = p[1];
+    if (!Number.isFinite(px) || !Number.isFinite(py)) return false;
+    const [w, s, e, n] = this.file.coverage_bbox;
+    if (px < w || px > e || py < s || py > n) return false;
+    const candidates = this.rings.cellAt(px, py);
+    if (!candidates.length) return false;
+    let outers: number[] | null = null;
+    let holes: Set<number> | null = null;
+    for (let i = 0; i < candidates.length; i++) {
+      const ring = candidates[i];
+      if (px < ring.box[0] || px > ring.box[2] || py < ring.box[1] || py > ring.box[3]) continue;
+      if (inRing(p, ring)) {
+        if (ring.hole) (holes ??= new Set()).add(ring.polygon);
+        else (outers ??= []).push(ring.polygon);
+      }
+    }
+    if (!outers) return false;
+    if (!holes) return true;
+    for (let i = 0; i < outers.length; i++) if (!holes.has(outers[i])) return true;
+    return false;
   }
 
   /** The connected wet interval through this exact centreline point. Never

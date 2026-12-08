@@ -1,0 +1,99 @@
+{
+  "status": "passed",
+  "source": "/srv/fdmr-compute/research/gate-native-midpoint-20261208b/source-d",
+  "commands": [
+    {
+      "command": [
+        "/srv/fdmr-compute/venv/bin/python",
+        "/srv/fdmr-compute/research/gate-native-midpoint-20261208b/source-d/tools/validation/gate_native_midpoint/run_pure.py",
+        "/srv/fdmr-compute/research/gate-native-midpoint-20261208b/pure-trial",
+        "--mode",
+        "trial"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.7679577879607677
+    },
+    {
+      "command": [
+        "/srv/fdmr-compute/venv/bin/python",
+        "/srv/fdmr-compute/research/gate-native-midpoint-20261208b/source-d/tools/validation/gate_native_midpoint/run_pure.py",
+        "/srv/fdmr-compute/research/gate-native-midpoint-20261208b/pure-adaptive",
+        "--mode",
+        "adaptive"
+      ],
+      "returncode": 0,
+      "wall_seconds": 412.3206837279722
+    },
+    {
+      "command": [
+        "/srv/fdmr-compute/venv/bin/python",
+        "/srv/fdmr-compute/research/gate-native-midpoint-20261208b/source-d/tools/validation/gate_native_midpoint/run_block.py",
+        "/srv/fdmr-compute/research/gate-native-midpoint-20261208b/mode-default",
+        "--family",
+        "mode",
+        "--method",
+        "default"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.5195735488086939
+    },
+    {
+      "command": [
+        "/srv/fdmr-compute/venv/bin/python",
+        "/srv/fdmr-compute/research/gate-native-midpoint-20261208b/source-d/tools/validation/gate_native_midpoint/run_block.py",
+        "/srv/fdmr-compute/research/gate-native-midpoint-20261208b/mode-midpoint",
+        "--family",
+        "mode",
+        "--method",
+        "midpoint"
+      ],
+      "returncode": 0,
+      "wall_seconds": 1.2222642409615219
+    },
+    {
+      "command": [
+        "/srv/fdmr-compute/venv/bin/python",
+        "/srv/fdmr-compute/research/gate-native-midpoint-20261208b/source-d/tools/validation/gate_native_midpoint/run_block.py",
+        "/srv/fdmr-compute/research/gate-native-midpoint-20261208b/dye-default",
+        "--family",
+        "dye",
+        "--method",
+        "default"
+      ],
+      "returncode": 0,
+      "wall_seconds": 85.98932537715882
+    },
+    {
+      "command": [
+        "/srv/fdmr-compute/venv/bin/python",
+        "/srv/fdmr-compute/research/gate-native-midpoint-20261208b/source-d/tools/validation/gate_native_midpoint/run_block.py",
+        "/srv/fdmr-compute/research/gate-native-midpoint-20261208b/dye-midpoint",
+        "--family",
+        "dye",
+        "--method",
+        "midpoint"
+      ],
+      "returncode": 0,
+      "wall_seconds": 151.64590606605634
+    },
+    {
+      "command": [
+        "/srv/fdmr-compute/venv/bin/python",
+        "/srv/fdmr-compute/research/gate-native-midpoint-20261208b/source-d/tools/validation/gate_native_midpoint/audit_block.py",
+        "--mode-default",
+        "/srv/fdmr-compute/research/gate-native-midpoint-20261208b/mode-default",
+        "--mode-midpoint",
+        "/srv/fdmr-compute/research/gate-native-midpoint-20261208b/mode-midpoint",
+        "--dye-default",
+        "/srv/fdmr-compute/research/gate-native-midpoint-20261208b/dye-default",
+        "--dye-midpoint",
+        "/srv/fdmr-compute/research/gate-native-midpoint-20261208b/dye-midpoint",
+        "--receipt",
+        "/srv/fdmr-compute/research/gate-native-midpoint-20261208b/block-independent-audit.json"
+      ],
+      "returncode": 0,
+      "wall_seconds": 3.2701306575909257
+    }
+  ],
+  "binary_sha256": "9c59d4d9ade185b439b13c9357df19637cbbf91818f93e9ab4397a231cc2f8d2"
+}
