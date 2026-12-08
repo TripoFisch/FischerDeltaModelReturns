@@ -55,6 +55,18 @@ const PARCELS_PER_RELEASE = 20_000;
 // Nov 2026 the Delta's channels held about six times the Bay's density and its
 // particles ran into the Bay's sparse field in single file.
 const PARTICLES_PER_KM2 = 8;
+// Sublinear scaling and cap for large coastal/ocean meshes so decorative ambient
+// markers never force 100k+ per-frame barycentric walks that the screen thins out.
+// Scientific spill parcels (PARCELS_PER_RELEASE) are completely unaffected.
+const DENSE_MESH_KM2 = 750;
+const MAX_MESH_FLOW_PARTICLES = 10_000;
+function meshFlowParticles(areaM2: number): number {
+  const km2 = Math.max(0, areaM2) / 1e6;
+  if (km2 <= DENSE_MESH_KM2) return Math.round(PARTICLES_PER_KM2 * km2);
+  const dense = PARTICLES_PER_KM2 * DENSE_MESH_KM2;
+  const graded = dense + 1400 * Math.log1p((km2 - DENSE_MESH_KM2) / DENSE_MESH_KM2);
+  return Math.min(MAX_MESH_FLOW_PARTICLES, Math.round(graded));
+}
 // In particle numbers, a channel counts as at least this wide, m, so that the
 // narrow sloughs still show their water moving (issue #3). Drawn, its
 // particles still sit within its own width.
@@ -1034,7 +1046,7 @@ function build(t: number): void {
   e.seed_flow_particles(particles);
   for (const l of lines) l.engine!.seed_flow_particles(l.count);
   for (const net of nets) net.engine!.seed_flow_particles(net.count);
-  for (const m of meshes) m.engine!.seed_flow_particles(Math.round((PARTICLES_PER_KM2 * meshArea(m)) / 1e6));
+  for (const m of meshes) m.engine!.seed_flow_particles(meshFlowParticles(meshArea(m)));
 }
 
 /** A network engine's joins to the other reaches (index.json `handoffs`): the channels a mesh tracks,

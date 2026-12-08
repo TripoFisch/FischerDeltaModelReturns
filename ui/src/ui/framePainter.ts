@@ -9,8 +9,8 @@ export class FramePainter<T> {
 
   constructor(
     draw: (frame: T) => void,
-    schedule = requestAnimationFrame,
-    cancel = cancelAnimationFrame,
+    schedule: (callback: FrameRequestCallback) => number = (callback) => requestAnimationFrame(callback),
+    cancel: (id: number) => void = (id) => cancelAnimationFrame(id),
   ) {
     this.draw = draw;
     this.schedule = schedule;

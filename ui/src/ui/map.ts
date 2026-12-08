@@ -32,6 +32,7 @@ import type { Reach } from "./reach";
 import type { DisplayWater } from "./displayWater";
 import { paletteColour } from "./palette";
 import { basemapUrl } from "./basemap";
+import type { ParticleSink } from "./particleCanvas";
 
 const MAX_DRAWN_PARCELS = 4000;
 // Screen pixels of a mesh's water per flow particle drawn (about one per 8 x 8 px):
@@ -220,7 +221,19 @@ export function widenView(map: Map, lons: number[], lats: number[]): void {
   map.fitBounds(viewBounds, { padding: { top: 70, bottom: 190, left: 30, right: 30 }, duration: 0 });
 }
 
-/** Draw a mesh reach's water (docs/format.md, 2D reaches) under the particles. */
+const waterOpacity = new WeakMap<Map, number>();
+
+/** Set the fill opacity of mesh and pool water blankets (faint over bathymetry/contours), remembered for late-loading reaches. */
+export function setWaterFillOpacity(map: Map, opacity: number): void {
+  waterOpacity.set(map, opacity);
+  const layers = map.getStyle()?.layers;
+  if (!layers) return;
+  for (const l of layers) {
+    if (/^(mesh|pools)-/.test(l.id) && l.type === "fill") map.setPaintProperty(l.id, "fill-opacity", opacity);
+  }
+}
+
+/** Draw a mesh reach's water (docs/format.md, 2D reaches) under the particles as one MultiPolygon feature. */
 export function addMesh(map: Map, id: string, g: MeshGeometry): void {
   const add = () => {
     const src = `mesh-${id}`;
@@ -228,16 +241,16 @@ export function addMesh(map: Map, id: string, g: MeshGeometry): void {
     map.addSource(src, {
       type: "geojson",
       data: {
-        type: "FeatureCollection",
-        features: g.triangles.map(([a, b, c]) => ({
-          type: "Feature",
-          properties: {},
-          geometry: { type: "Polygon", coordinates: [[[g.lon[a], g.lat[a]], [g.lon[b], g.lat[b]], [g.lon[c], g.lat[c]], [g.lon[a], g.lat[a]]]] },
-        })),
+        type: "Feature",
+        properties: {},
+        geometry: {
+          type: "MultiPolygon",
+          coordinates: g.triangles.map(([a, b, c]) => [[[g.lon[a], g.lat[a]], [g.lon[b], g.lat[b]], [g.lon[c], g.lat[c]], [g.lon[a], g.lat[a]]]]),
+        },
       },
     });
     map.addLayer(
-      { id: src, type: "fill", source: src, paint: { "fill-color": "#1f3b5c", "fill-opacity": 0.45, "fill-antialias": false } },
+      { id: src, type: "fill", source: src, paint: { "fill-color": "#1f3b5c", "fill-opacity": waterOpacity.get(map) ?? 0.45, "fill-antialias": false } },
       map.getLayer("flow") ? "flow" : undefined,
     );
   };
@@ -267,7 +280,7 @@ export function addPoolWater(map: Map, id: string, g: NetworkGeometry): void {
       },
     });
     map.addLayer(
-      { id: src, type: "fill", source: src, paint: { "fill-color": "#1f3b5c", "fill-opacity": 0.45, "fill-antialias": false } },
+      { id: src, type: "fill", source: src, paint: { "fill-color": "#1f3b5c", "fill-opacity": waterOpacity.get(map) ?? 0.45, "fill-antialias": false } },
       map.getLayer("flow") ? "flow" : undefined,
     );
   };
@@ -415,11 +428,15 @@ export function drawFrame(
   lines: ReadonlyMap<string, Reach> = new globalThis.Map(),
   displayWater?: DisplayWater,
   supportUnavailable = false,
+  sink?: ParticleSink,
 ): { omitted: number; unmatchedParcels: number } {
   const support = { omitted: 0, unmatchedParcels: 0 };
-  const flow = map.getSource("flow") as GeoJSONSource | undefined;
-  const pollutant = map.getSource("pollutant") as GeoJSONSource | undefined;
-  if (!flow || !pollutant) return support;
+  const flow = sink ? undefined : (map.getSource("flow") as GeoJSONSource | undefined);
+  const pollutant = sink ? undefined : (map.getSource("pollutant") as GeoJSONSource | undefined);
+  if (!sink && (!flow || !pollutant)) return support;
+  const c = Math.round(f.certainty * 50) / 50;
+  const rings = f.layer !== "contaminant";
+  if (sink) sink.beginFrame(c, rings, fade(RING, c));
   const supported = (id: string, p: [number, number]) => !displayWater?.reaches.has(id) || displayWater.contains(p);
   const networkPoint = (net: NetworkPlace, e: number, fraction: number, lateral: number, seed: number): [number, number] | null => {
     const p = net.place(e, fraction, lateral, net.halfWidth(e), seed);
@@ -436,8 +453,16 @@ export function drawFrame(
   const paint = (value?: Float32Array, certainty: number = f.certainty, over?: Uint8Array) => (i: number): string | undefined => {
     if (red && over && over[i] >= FLOOD_OVER) return fade(FLOOD_WATER, certainty);
     if (!coloured) return undefined;
-    const c = colour(f.layer, value ? value[i] : NaN);
-    return c && fade(c, certainty);
+    const col = colour(f.layer, value ? value[i] : NaN);
+    return col && fade(col, certainty);
+  };
+  const emitFlow = (coords: [number, number], s: number, col: string | undefined) => {
+    if (sink) sink.pushFlow(coords[0], coords[1], s, col);
+    else pts.push({ type: "Feature", properties: { s, col }, geometry: { type: "Point", coordinates: coords } });
+  };
+  const emitParcel = (coords: [number, number], logC: number) => {
+    if (sink) sink.pushParcel(coords[0], coords[1], logC);
+    else ps.push({ type: "Feature", properties: { c: logC }, geometry: { type: "Point", coordinates: coords } });
   };
   // The main river and every other river reach, the same way.
   const rivers: [Reach, Pick<Frame, "particleX" | "particleLateral" | "particleSpeed" | "parcelX" | "parcelConcentration" | "particleValue" | "particleFlood" | "certainty">][] = [
@@ -447,11 +472,7 @@ export function drawFrame(
   for (const [r, rf] of rivers) {
     const col = paint(rf.particleValue, rf.certainty, rf.particleFlood);
     for (let i = 0; i < rf.particleX.length; i++) {
-      pts.push({
-        type: "Feature",
-        properties: { s: rf.particleSpeed[i], col: col(i) },
-        geometry: { type: "Point", coordinates: r.place(rf.particleX[i], rf.particleLateral[i], r.halfWidth(rf.particleX[i])) },
-      });
+      emitFlow(r.place(rf.particleX[i], rf.particleLateral[i], r.halfWidth(rf.particleX[i])), rf.particleSpeed[i], col(i));
     }
   }
   for (const nf of f.networks) {
@@ -468,15 +489,7 @@ export function drawFrame(
         ? [nf.particlePool[2 * i], nf.particlePool[2 * i + 1]]
         : networkPoint(net, e, nf.particleFraction[i], lateral, i);
       if (supportUnavailable || !coordinates || !supported(net.id, coordinates)) { support.omitted++; continue; }
-      pts.push({
-        type: "Feature",
-        properties: { s: Math.abs(nf.velocity[e] ?? 0), col: netCol(i) },
-        geometry: {
-          type: "Point",
-          // In a pool, where the engine has it drifting on the pool's water.
-          coordinates,
-        },
-      });
+      emitFlow(coordinates, Math.abs(nf.velocity[e] ?? 0), netCol(i));
     }
   }
   for (const mf of f.meshes) {
@@ -493,25 +506,16 @@ export function drawFrame(
     for (let i = 0; i < mf.particleTriangle.length; i += keepEvery) {
       const coordinates = mesh.place(mf.particleTriangle[i], mf.particleWeights[2 * i], mf.particleWeights[2 * i + 1]);
       if (supportUnavailable || !supported(mesh.id, coordinates)) { support.omitted++; continue; }
-      pts.push({
-        type: "Feature",
-        properties: { s: mf.particleSpeed[i], col: meshCol(i) },
-        geometry: { type: "Point", coordinates },
-      });
+      emitFlow(coordinates, mf.particleSpeed[i], meshCol(i));
     }
   }
-  flow.setData({ type: "FeatureCollection", features: pts });
   const ps: GeoJSON.Feature[] = [];
   for (const [r, rf] of rivers) {
     const n = rf.parcelX.length;
     const every = Math.max(1, Math.ceil(n / MAX_DRAWN_PARCELS));
     for (let i = 0; i < n; i += every) {
       const lateral = ((i * 2654435761) % 1000) / 500 - 1; // a steady spread across the channel
-      ps.push({
-        type: "Feature",
-        properties: { c: Math.log10(Math.max(1e-9, rf.parcelConcentration[i] * 1000)) }, // mg/L
-        geometry: { type: "Point", coordinates: r.place(rf.parcelX[i], lateral, r.halfWidth(rf.parcelX[i])) },
-      });
+      emitParcel(r.place(rf.parcelX[i], lateral, r.halfWidth(rf.parcelX[i])), Math.log10(Math.max(1e-9, rf.parcelConcentration[i] * 1000)));
     }
   }
   for (const nf of f.networks) {
@@ -526,11 +530,7 @@ export function drawFrame(
       // Never hide a modelled tracer just because its carrier is unsupported.
       if (!bankPoint) support.unmatchedParcels++;
       const coordinates = bankPoint ?? net.place(e, fraction, lateral, net.halfWidth(e), i);
-      ps.push({
-        type: "Feature",
-        properties: { c: Math.log10(Math.max(1e-9, nf.parcelConcentration[i] * 1000)) }, // mg/L
-        geometry: { type: "Point", coordinates },
-      });
+      emitParcel(coordinates, Math.log10(Math.max(1e-9, nf.parcelConcentration[i] * 1000)));
     }
   }
   for (const mf of f.meshes) {
@@ -541,16 +541,15 @@ export function drawFrame(
     for (let i = 0; i < m; i += each) {
       const coordinates = mesh.place(mf.parcelTriangle[i], mf.parcelWeights[2 * i], mf.parcelWeights[2 * i + 1]);
       if (!supported(mesh.id, coordinates)) support.unmatchedParcels++;
-      ps.push({
-        type: "Feature",
-        properties: { c: Math.log10(Math.max(1e-9, mf.parcelConcentration[i] * 1000)) }, // mg/L
-        geometry: { type: "Point", coordinates },
-      });
+      emitParcel(coordinates, Math.log10(Math.max(1e-9, mf.parcelConcentration[i] * 1000)));
     }
   }
-  pollutant.setData({ type: "FeatureCollection", features: ps });
-  const c = Math.round(f.certainty * 50) / 50; // restyle only when it visibly changes
-  const rings = f.layer !== "contaminant";
+  if (sink) {
+    sink.endFrame();
+    return support;
+  }
+  flow!.setData({ type: "FeatureCollection", features: pts });
+  pollutant!.setData({ type: "FeatureCollection", features: ps });
   if (c !== drawnCertainty || rings !== drawnRings) {
     drawnCertainty = c;
     drawnRings = rings;
