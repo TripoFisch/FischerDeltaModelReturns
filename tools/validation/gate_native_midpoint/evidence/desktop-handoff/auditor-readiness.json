@@ -1,0 +1,52 @@
+{
+  "created_utc": "2026-12-06T13:38:26.425049+00:00",
+  "scope": "source readiness and local checker tests; no native block experiment outcomes inspected",
+  "files": [
+    {
+      "path": "tools/validation/gate_native_midpoint/AUDIT-BLOCK-PLAN.md",
+      "sha256": "5159a9f3b3ec008138beaef9d06e632b7a12f37a19fcc0f3c618725f2e9ac09a",
+      "bytes": 4549
+    },
+    {
+      "path": "tools/validation/gate_native_midpoint/audit_block.py",
+      "sha256": "8ee16510bbf9ba79ecba38b61d509643055209448d4ff9518d16465d6dbf1265",
+      "bytes": 29678
+    },
+    {
+      "path": "tools/validation/gate_native_midpoint/test_audit_block.py",
+      "sha256": "96a55b01b3595021bbe5c6d953a41e1f2cb8b6c77ff198dd4604758e92933ddf",
+      "bytes": 12173
+    },
+    {
+      "path": "crates/fdmr-math/src/layered/barotropic_midpoint.rs",
+      "sha256": "68b5f2779ce16c490ffd7cf85cd9b6d3ee31d81609b1984ea721db549d5a1f74",
+      "bytes": 21873
+    },
+    {
+      "path": "crates/fdmr-math/src/layered/barotropic_midpoint_tests.rs",
+      "sha256": "368b587777727d9db4c2a351deca7c0996496d76945865de4ab4b7807a471014",
+      "bytes": 14349
+    },
+    {
+      "path": "crates/fdmr-math/Cargo.toml",
+      "sha256": "f4a975862e0d0a9a39de06264961e8e4382b6835c229c3b12cf872e95444c57d",
+      "bytes": 532
+    }
+  ],
+  "tests": {
+    "command": "venv/Scripts/python.exe -m pytest --import-mode=importlib tools/validation/gate_native_midpoint/test_audit_block.py -q --basetemp ../../outputs/gate-native-midpoint-auditor-tests-b",
+    "passed": 31,
+    "seconds": 0.17,
+    "ruff_F_E9": "passed"
+  },
+  "first_attempt": {
+    "passed": 22,
+    "errors": 1,
+    "reason": "Windows default pytest temporary directory denied by sandbox; no scientific assertion failed; rerun used explicit authorized outputs basetemp"
+  },
+  "pure_native": {
+    "standalone_tests_passed": 11,
+    "source_job": "outputs/gate-midpoint-pure-20261206a",
+    "later_change": "statement-local clippy::manual_midpoint allowance and comment only; energy arithmetic unchanged; unified Cargo verification owned by root"
+  }
+}

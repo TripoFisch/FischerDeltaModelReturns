@@ -139,6 +139,14 @@ impl Section {
         self.z[0]
     }
 
+    /// Exact fixed-width storage eligibility, checked at every table knot.
+    #[cfg(feature = "hydraulic-midpoint")]
+    #[allow(clippy::float_cmp)] // Eligibility is exact, not a near-rectangle fit.
+    pub(crate) fn constant_width(&self) -> Option<f64> {
+        let width = self.width[0];
+        (width > 0.0 && self.width.iter().all(|&w| w == width)).then_some(width)
+    }
+
     /// The section at water level `z`, m. At or below the bed the area is 0.
     #[must_use]
     pub fn props(&self, z: f64) -> Props {

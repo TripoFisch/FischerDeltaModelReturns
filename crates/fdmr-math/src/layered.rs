@@ -72,6 +72,15 @@ use crate::G;
 #[cfg(feature = "hydraulic-diagnostics")]
 mod hydraulic_diagnostic;
 
+#[cfg(feature = "hydraulic-midpoint")]
+pub mod barotropic_midpoint;
+#[cfg(feature = "hydraulic-midpoint")]
+mod midpoint_adapter;
+#[cfg(feature = "hydraulic-midpoint")]
+pub use midpoint_adapter::{MidpointAudit, MidpointConfig, MidpointView};
+#[cfg(all(test, feature = "hydraulic-midpoint"))]
+mod midpoint_adapter_tests;
+
 mod scalar_transport;
 pub use scalar_transport::{ScalarTransportAudit, TransportAudit, TransportScheme};
 
@@ -307,6 +316,8 @@ pub struct Block {
     guess: Vec<Vec<f64>>,
     #[cfg(feature = "hydraulic-diagnostics")]
     diagnostic: hydraulic_diagnostic::Diagnostic,
+    #[cfg(feature = "hydraulic-midpoint")]
+    midpoint: Option<midpoint_adapter::Adapter>,
 }
 
 /// A block that cannot be built.
@@ -447,6 +458,8 @@ impl Block {
             guess,
             #[cfg(feature = "hydraulic-diagnostics")]
             diagnostic: hydraulic_diagnostic::Diagnostic::default(),
+            #[cfg(feature = "hydraulic-midpoint")]
+            midpoint: None,
         })
     }
 
@@ -508,6 +521,10 @@ impl Block {
         for f in &mut self.u {
             f.fill(0.0);
         }
+        #[cfg(feature = "hydraulic-midpoint")]
+        {
+            self.midpoint = None;
+        }
         Ok(())
     }
 
@@ -538,6 +555,10 @@ impl Block {
             self.area[c][k] = area[k].max(0.0);
             self.salt[c][k] = self.area[c][k] * self.cells[c].length * salinity[k];
             self.tracer[c][k] = 0.0;
+        }
+        #[cfg(feature = "hydraulic-midpoint")]
+        {
+            self.midpoint = None;
         }
         Ok(())
     }
@@ -803,6 +824,10 @@ impl Block {
             port_layers: vec![vec![Totals::default(); n]; self.ports],
             ..Report::default()
         };
+        #[cfg(feature = "hydraulic-midpoint")]
+        if dt > 0.0 {
+            self.midpoint = None;
+        }
         let mut t = 0.0;
         #[cfg(feature = "hydraulic-diagnostics")]
         self.diagnostic.reset();
@@ -1140,8 +1165,36 @@ impl Block {
         boundary_tracer: &[Vec<f64>],
         cols: &[Column],
         pcols: &[Option<Column>],
+        q: Vec<Vec<f64>>,
+        rep: &mut Report,
+    ) {
+        self.transport_amounts(
+            h,
+            bounds,
+            boundary_tracer,
+            cols,
+            pcols,
+            q,
+            rep,
+            #[cfg(feature = "hydraulic-midpoint")]
+            None,
+        );
+    }
+
+    // The ordinary None path retains its rate arithmetic. The research adapter
+    // supplies exact, independently donor-admitted amounts: converting amount/h
+    // back to amount can change a floating-point bit and break shared ownership.
+    #[allow(clippy::too_many_arguments, clippy::too_many_lines)]
+    fn transport_amounts(
+        &mut self,
+        h: f64,
+        bounds: &[Boundary],
+        boundary_tracer: &[Vec<f64>],
+        cols: &[Column],
+        pcols: &[Option<Column>],
         mut q: Vec<Vec<f64>>,
         rep: &mut Report,
+        #[cfg(feature = "hydraulic-midpoint")] preaccepted: Option<&[Vec<f64>]>,
     ) {
         let n = self.params.layers;
         let p = self.params.clone();
@@ -1156,7 +1209,15 @@ impl Block {
                     .collect(),
                 ..transport_trace::TransportTrace::default()
             });
+        #[cfg(all(test, feature = "hydraulic-midpoint"))]
+        if let (Some(trace), Some(amounts)) = (&mut trace, preaccepted) {
+            trace.requested_volume = amounts.to_vec();
+        }
         for c in 0..self.cells.len() {
+            #[cfg(feature = "hydraulic-midpoint")]
+            if preaccepted.is_some() {
+                break;
+            }
             for k in 0..n {
                 let held = self.area[c][k] * self.cells[c].length;
                 let out: f64 = self.cell_faces[c]
@@ -1198,6 +1259,8 @@ impl Block {
         for (fi, face) in self.faces.iter().enumerate() {
             for k in 0..n {
                 let vol = q[fi][k] * h;
+                #[cfg(feature = "hydraulic-midpoint")]
+                let vol = preaccepted.map_or(vol, |amounts| amounts[fi][k]);
                 let src = if vol >= 0.0 { face.from } else { face.to };
                 if let End::Cell(c) = src {
                     outward[c][k] += vol.abs();
@@ -1289,6 +1352,8 @@ impl Block {
                 let qq = q[fi][k];
                 let src = if qq >= 0.0 { face.from } else { face.to };
                 let vol = qq * h; // from -> to
+                #[cfg(feature = "hydraulic-midpoint")]
+                let vol = preaccepted.map_or(vol, |amounts| amounts[fi][k]);
                 let e = exchange[fi][k];
                 let salt_partition = reconstruction.as_ref().and_then(|r| match src {
                     End::Cell(c) => r.salt[c][k],

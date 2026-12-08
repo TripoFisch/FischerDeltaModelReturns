@@ -1,0 +1,25 @@
+{
+  "repository": "TripoFisch/FischerDeltaModelReturns",
+  "source_commit": "0947a50229c36e3c7305c8599eb53cc81212a7bb",
+  "verified_main": "0947a50229c36e3c7305c8599eb53cc81212a7bb",
+  "verified_at": "2026-12-06T04:24:41.515111+00:00",
+  "policy": "exact-main-ancestry-and-source-bytes",
+  "experiment": "/srv/fdmr-compute/research/salinity-live-verification-20261206w-v2",
+  "source": "/srv/fdmr-compute/research/salinity-live-verification-20261206w-v2/source-0947a50229c36e3c7305c8599eb53cc81212a7bb",
+  "aggregate_limits": {
+    "CPUQuotaPerSecUSec": "8s",
+    "MemoryMax": "23622320128",
+    "MemorySwapMax": "0"
+  },
+  "stop_after": 1797840000,
+  "initial_capture": "success",
+  "timer": "enabled",
+  "source_files": {
+    "runner/require_main.py": "d6958ec66af4b5a29d37d76bd55c5eef0012d72f",
+    "runner/compute/install_salinity_verification.py": "6c828c4985fe06baa6998579f1bde69689fdfc7f",
+    "tools/validation/salinity_live_verification/verify.py": "614a4746a07c5164e68648a3964d94482bc68204",
+    "tools/validation/salinity_live_verification/plan.json": "53c9e49654fcf3c2321d4b855b03fc30bbe75fdf",
+    "tools/validation/salinity_live_verification/fdmr-salinity-verification.service.example": "448de20e4a52506a0fcae305c0076fce3ea479a3",
+    "tools/validation/salinity_live_verification/fdmr-salinity-verification.timer.example": "1c7751c564fd53b05c42efad0f18ce429669516a"
+  }
+}

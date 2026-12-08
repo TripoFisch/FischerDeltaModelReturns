@@ -139,6 +139,20 @@ jobs:
         working-directory: .
       - run: python tools/validation/salinity_verification_arrivals/reproduce_final.py
         working-directory: .
+      - run: python -m pytest -q --import-mode=importlib tools/validation/salinity_followup_20261206 tools/validation/gate_native_midpoint
+        working-directory: .
+      - run: python tools/validation/salinity_followup_20261206/reproduce_portable.py --out "${{ runner.temp }}/salinity-followup"
+        working-directory: .
+      # Build the optional native pressure/continuity entrypoint separately.
+      # Production-default Python tests above still run against the default wheel.
+      - name: Native midpoint research binding
+        working-directory: .
+        run: |
+          cargo build --release -p fdmr-py --features hydraulic-midpoint
+          mkdir -p "$RUNNER_TEMP/native-midpoint"
+          cp target/release/libfdmr_py.so "$RUNNER_TEMP/native-midpoint/fdmr_py.so"
+          PYTHONPATH="$RUNNER_TEMP/native-midpoint:$GITHUB_WORKSPACE/python" python -c "import fdmr_py; assert hasattr(fdmr_py.Layered, 'advance_midpoint_transport')"
+          PYTHONPATH="$RUNNER_TEMP/native-midpoint:$GITHUB_WORKSPACE/python" python -m pytest -q python/tests/test_layered_midpoint.py
       # The Rhine dye clouds through the engine's own parcel steps (#127):
       # results.json must be what the engine gives now.
       - run: python ../tools/validation/rhine_dye/simulate.py --check
@@ -167,6 +181,8 @@ jobs:
       - run: cargo clippy -p fdmr-math --all-targets --features hydraulic-diagnostics -- -D warnings
       - run: cargo test --release -p fdmr-math --features hydraulic-diagnostics layered
       - run: cargo clippy -p fdmr-py --features hydraulic-diagnostics -- -D warnings
+      - run: cargo clippy -p fdmr-math -p fdmr-py --all-targets --features fdmr-math/hydraulic-midpoint,fdmr-py/hydraulic-midpoint -- -D warnings
+      - run: cargo test --release -p fdmr-math --features hydraulic-midpoint midpoint
       # Compile the immutable public-API witness against this integrated source,
       # then compare every exported float and port amount with the old default.
       - name: Check combined-source default identity
@@ -177,6 +193,8 @@ jobs:
           cmp tools/validation/gate_transport_candidate/evidence/native-b/baseline-identity-b.csv "$RUNNER_TEMP/default-layered.csv"
           FDMR_IDENTITY_OUT="$RUNNER_TEMP/default-diagnostic-build.csv" cargo test --release -p fdmr-math --features hydraulic-diagnostics --test transport_baseline_identity
           cmp tools/validation/gate_transport_candidate/evidence/native-b/baseline-identity-b.csv "$RUNNER_TEMP/default-diagnostic-build.csv"
+          FDMR_IDENTITY_OUT="$RUNNER_TEMP/default-midpoint-build.csv" cargo test --release -p fdmr-math --features hydraulic-diagnostics,hydraulic-midpoint --test transport_baseline_identity
+          cmp tools/validation/gate_transport_candidate/evidence/native-b/baseline-identity-b.csv "$RUNNER_TEMP/default-midpoint-build.csv"
 
   ui:
     name: UI (compute engine in WebAssembly, type check, build)

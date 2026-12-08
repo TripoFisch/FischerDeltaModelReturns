@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "C:\Users\gavin\Documents\Codex\2026-12-02\implement-github-issue-225-in-tripofisch\work\FischerDeltaModelReturns\tools\validation\salinity_followup_20261206\reproduce.py", line 98, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\gavin\Documents\Codex\2026-12-02\implement-github-issue-225-in-tripofisch\work\FischerDeltaModelReturns\tools\validation\salinity_followup_20261206\reproduce.py", line 91, in main
+    result = audit_saved(target, root / 'evidence/results')
+  File "C:\Users\gavin\Documents\Codex\2026-12-02\implement-github-issue-225-in-tripofisch\work\FischerDeltaModelReturns\tools\validation\salinity_followup_20261206\reproduce.py", line 60, in audit_saved
+    with gzip.open(folder / 'all-partition-lead-panels.json.gz', 'rt', encoding='utf-8') as stream:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python314\Lib\gzip.py", line 66, in open
+    binary_file = GzipFile(filename, gz_mode, compresslevel)
+  File "C:\Program Files\Python314\Lib\gzip.py", line 210, in __init__
+    fileobj = self.myfileobj = builtins.open(filename, mode or 'rb')
+                               ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\gavin\\Documents\\Codex\\2026-12-02\\implement-github-issue-225-in-tripofisch\\work\\FischerDeltaModelReturns\\tools\\validation\\salinity_followup_20261206\\evidence\\results\\20261206T11-20261206T12\\all-partition-lead-panels.json.gz'
