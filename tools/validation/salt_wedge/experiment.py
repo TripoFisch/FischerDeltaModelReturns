@@ -223,8 +223,16 @@ def network_for(series, start: int, steps: int, cut_km: float | None):
     cfg, built = open_network.load(REGION, NETWORK)
     if start < WAAL_BEFORE["from"]:
         for j in cfg["junctions"]:
-            if j.get("inflow", {}).get("site") == "millingenaanderijn":
+            inf = j.get("inflow")
+            if isinstance(inf, dict) and inf.get("site") == "millingenaanderijn":
                 j["inflow"] = {"source": "rws", "site": WAAL_BEFORE["site"], "lag_h": WAAL_BEFORE["lag_h"]}
+            elif isinstance(inf, list):
+                j["inflow"] = [
+                    {"source": "rws", "site": WAAL_BEFORE["site"], "lag_h": WAAL_BEFORE["lag_h"]}
+                    if isinstance(x, dict) and x.get("site") == "millingenaanderijn"
+                    else x
+                    for x in inf
+                ]
     if cut_km is not None:
         cfg, built = split(cfg, built, cut_km)
     saved = open_network.load
@@ -278,7 +286,12 @@ def reduce(d, block: list[str]):
     stations = {s: (old_ch[c], p) for s, (c, p) in d.stations.items() if c in old_ch}
     stations_x = {s: (old_ch[c], x) for s, (c, x) in d.stations_x.items() if c in old_ch}
     controls = {g: [(old_ch[c], x) for c, x in pts] for g, pts in d.controls.items() if all(c in old_ch for c, _ in pts)}
-    return open_network.Driven(net, run, gates, stations, d.datum, list(d.notes), d.series, {}, stations_x, controls), new
+    disp_fac = [d.dispersion_factor[i] for i in keep] if d.dispersion_factor else []
+    return open_network.Driven(
+        net=net, run=run, gates=gates, stations=stations, datum=d.datum,
+        notes=list(d.notes), series=d.series, intakes={},
+        dispersion_factor=disp_fac, stations_x=stations_x, controls=controls,
+    ), new
 
 
 def sea_layers(sensors: dict, t: float, layers: int) -> list[float]:

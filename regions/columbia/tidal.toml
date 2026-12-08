@@ -39,12 +39,15 @@ step_m = 25        # sampled every 25 m across (FDMR's choice: CUDEM's cells are
 top = 6.0          # sections' tables run to NAVD88 +6 m (FDMR's choice: above the tide's highest at St Helens in a freshet; each channel may set its own, below)
 dt_s = 300         # the solver's time step, s (FDMR's choice, as the Rhine-Meuse's)
 theta = 0.6        # the scheme's time weighting, as DWR's HYDRO runs (ref:dsm2)
-# Manning's n, one for every channel: the Rhine-Meuse's (its tidal.toml), carried
-# over unchanged as the held-out test of a value fitted elsewhere (#194: each
-# region the others' test). Kärnä et al. 2015's best bed roughness for this
-# estuary, z0 = 1e-4 m (ref:karna2015, Table 2), gives about 0.018 by the log
-# law over 10 m of water. Which value to test here is #201.
-manning = 0.038
+# Manning's n, one for every channel: the Rhine-Meuse's current three-fortnight
+# fitted value (regions/rhine-meuse/tidal.toml, 0.026 since #153; was 0.038 from
+# its earlier one-fortnight fit without storage or the Hartelkanaal), carried
+# over unchanged as the zero-degree-of-freedom cross-region held-out test (#194,
+# #201). Kärnä et al. 2015's best bed roughness for this estuary, z0 = 1e-4 m
+# (ref:karna2015, Table 2), gives about 0.018 by the log law over 10 m of water;
+# sensitivity across 0.018-0.038 against NOAA CO-OPS and 3D SSCOFS is recorded
+# in tools/validation/multiregion_mixing_speed_c1/RESULTS.md.
+manning = 0.026
 
 # Junctions (lon, lat): where the channels meet, each on NHD's flowlines (where
 # a tributary's flowlines come nearest the main river's, read 30 Nov 2026).

@@ -1189,5 +1189,564 @@ impl Network {
     }
 }
 
+/// Reusable zero-allocation scratch workspace for [`Network::step_fast`] and
+/// [`Network::step_adaptive_fast`].
+#[derive(Debug, Clone)]
+pub struct Workspace {
+    pub old: State,
+    m_old: Vec<Vec<f64>>,
+    s_old: Vec<Vec<f64>>,
+    /// Per channel: interleaved `[x0_0, xu_0, xd_0, x0_1, xu_1, xd_1, ...]` of length `6 * m`.
+    sweeps: Vec<Vec<f64>>,
+    chan_h: Vec<Vec<Hyd>>,
+    chan_mat: Vec<Banded>,
+    node_mat: Banded,
+    node_rhs: Vec<f64>,
+    flows_at: Vec<Vec<(usize, usize, f64)>>,
+    lin: Linear,
+}
+
+impl State {
+    /// Copy all values from `src` into `self` without heap allocation when shapes match.
+    pub fn copy_from(&mut self, src: &State) {
+        if self.z.len() != src.z.len() {
+            *self = src.clone();
+            return;
+        }
+        for (dst, s) in self.z.iter_mut().zip(&src.z) {
+            if dst.len() == s.len() {
+                dst.copy_from_slice(s);
+            } else {
+                dst.clone_from(s);
+            }
+        }
+        for (dst, s) in self.q.iter_mut().zip(&src.q) {
+            if dst.len() == s.len() {
+                dst.copy_from_slice(s);
+            } else {
+                dst.clone_from(s);
+            }
+        }
+        if self.node_z.len() == src.node_z.len() {
+            self.node_z.copy_from_slice(&src.node_z);
+        } else {
+            self.node_z.clone_from(&src.node_z);
+        }
+        if self.elements.len() == src.elements.len() {
+            for (dst, s) in self.elements.iter_mut().zip(&src.elements) {
+                if dst.len() == s.len() {
+                    dst.copy_from_slice(s);
+                } else {
+                    dst.clone_from(s);
+                }
+            }
+        } else {
+            self.elements.clone_from(&src.elements);
+        }
+    }
+}
+
+impl Network {
+    /// Allocate a reusable [`Workspace`] sized for this network and `template` state.
+    #[must_use]
+    pub fn workspace(&self, template: &State) -> Workspace {
+        let zero_hyd = Hyd {
+            area: 0.0,
+            width: 0.0,
+            k: 0.0,
+            dk: 0.0,
+        };
+        let mut m_old = Vec::with_capacity(self.channels.len());
+        let mut s_old = Vec::with_capacity(self.channels.len());
+        let mut sweeps = Vec::with_capacity(self.channels.len());
+        let mut chan_h = Vec::with_capacity(self.channels.len());
+        let mut chan_mat = Vec::with_capacity(self.channels.len());
+        for c in &self.channels {
+            let m = c.sections.len();
+            m_old.push(vec![0.0; m - 1]);
+            s_old.push(vec![0.0; m - 1]);
+            sweeps.push(vec![0.0; 6 * m]);
+            chan_h.push(vec![zero_hyd; m]);
+            chan_mat.push(Banded::new(2 * m, 2, 2));
+        }
+        let mut flows_at = vec![Vec::new(); self.nodes];
+        for (e, el) in self.elements.iter().enumerate() {
+            for (node, k, coef) in el.node_flows() {
+                flows_at[node].push((e, k, coef));
+            }
+        }
+        Workspace {
+            old: template.clone(),
+            m_old,
+            s_old,
+            sweeps,
+            chan_h,
+            chan_mat,
+            node_mat: Banded::new(self.size, self.band, self.band),
+            node_rhs: vec![0.0; self.size],
+            flows_at,
+            lin: Linear::default(),
+        }
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn precompute_channel_old(
+        ci: usize,
+        c: &Channel,
+        z: &[f64],
+        q: &[f64],
+        h: &mut [Hyd],
+        s_out: &mut [f64],
+        m_out: &mut [f64],
+    ) -> Result<(), StepError> {
+        let m = c.sections.len();
+        let dx = c.length / (m - 1) as f64;
+        for j in 0..m {
+            h[j] = hyd(&c.sections[j], z[j], c.manning);
+            if h[j].area <= 0.0 {
+                return Err(StepError::Dry {
+                    channel: ci,
+                    point: j,
+                });
+            }
+        }
+        for j in 0..m - 1 {
+            let mid = middle(c, j, z[j], z[j + 1]);
+            s_out[j] = storage(h[j].area, h[j + 1].area, mid.map(|p| p.area));
+            m_out[j] = momentum(h[j], h[j + 1], mid, q[j], q[j + 1], z[j], z[j + 1], dx);
+        }
+        Ok(())
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn channel_sweep_into(
+        ci: usize,
+        c: &Channel,
+        z: &[f64],
+        q: &[f64],
+        qo: &[f64],
+        m_old: &[f64],
+        storage_old: &[f64],
+        dt: f64,
+        theta: f64,
+        h: &mut [Hyd],
+        mat: &mut Banded,
+        out: &mut [f64],
+    ) -> Result<(), StepError> {
+        let m = c.sections.len();
+        let dx = c.length / (m - 1) as f64;
+        for j in 0..m {
+            h[j] = hyd(&c.sections[j], z[j], c.manning);
+            if h[j].area <= 0.0 || h[j].k <= 0.0 {
+                return Err(StepError::Dry {
+                    channel: ci,
+                    point: j,
+                });
+            }
+        }
+        let n = 2 * m;
+        mat.clear();
+        out.fill(0.0);
+        // End-level boundary rows: row 0 -> dZ_0 = 1*dZ_up, row n-1 -> dZ_{m-1} = 1*dZ_down.
+        mat.add(0, 1, 1.0);
+        out[1] = 1.0; // ru[0] = 1.0
+        mat.add(n - 1, n - 1, 1.0);
+        out[(n - 1) * 3 + 2] = 1.0; // rd[n - 1] = 1.0
+
+        let df_dz = |p: Hyd, qq: f64| {
+            qq * qq.abs() * (p.width / (p.k * p.k) - 2.0 * p.area * p.dk / (p.k * p.k * p.k))
+        };
+        let df_dq = |p: Hyd, qq: f64| 2.0 * p.area * qq.abs() / (p.k * p.k);
+
+        for j in 0..m - 1 {
+            let (a, b) = (h[j], h[j + 1]);
+            let (qa, qb, za, zb) = (q[j], q[j + 1], z[j], z[j + 1]);
+            let mid = middle(c, j, za, zb);
+            if let Some(p) = mid {
+                if p.area <= 0.0 || p.k <= 0.0 {
+                    return Err(StepError::Dry {
+                        channel: ci,
+                        point: j,
+                    });
+                }
+            }
+            let (w_end, w_mid) = if mid.is_some() {
+                (END_WEIGHT, MID_WEIGHT)
+            } else {
+                (0.5, 0.0)
+            };
+            let (row1, row2) = (2 * j + 1, 2 * j + 2);
+            let (cqa, cza, cqb, czb) = (2 * j, 2 * j + 1, 2 * j + 2, 2 * j + 3);
+            let s_new = storage(a.area, b.area, mid.map(|p| p.area));
+            let mid_width = mid.map_or(0.0, |p| p.width);
+            let (ds_dza, ds_dzb) = (
+                w_end * a.width + w_mid * 0.5 * mid_width,
+                w_end * b.width + w_mid * 0.5 * mid_width,
+            );
+            let f1 = (s_new - storage_old[j]) / dt
+                + (theta * (qb - qa) + (1.0 - theta) * (qo[j + 1] - qo[j])) / dx;
+            mat.add(row1, cqa, -theta / dx);
+            mat.add(row1, cza, ds_dza / dt);
+            mat.add(row1, cqb, theta / dx);
+            mat.add(row1, czb, ds_dzb / dt);
+            out[row1 * 3] = -f1;
+
+            let f2 = (qa + qb - qo[j] - qo[j + 1]) / (2.0 * dt)
+                + theta * momentum(a, b, mid, qa, qb, za, zb, dx)
+                + (1.0 - theta) * m_old[j];
+            let (mid_dq, mid_dz) = mid.map_or((0.0, 0.0), |p| {
+                let qm = f64::midpoint(qa, qb);
+                (0.5 * df_dq(p, qm), 0.5 * df_dz(p, qm))
+            });
+            let dm_dqa = -2.0 * qa / (a.area * dx) + G * (w_end * df_dq(a, qa) + w_mid * mid_dq);
+            let dm_dqb = 2.0 * qb / (b.area * dx) + G * (w_end * df_dq(b, qb) + w_mid * mid_dq);
+            let dm_dza = qa * qa * a.width / (a.area * a.area * dx) + G * ds_dza * (zb - za) / dx
+                - G * s_new / dx
+                + G * (w_end * df_dz(a, qa) + w_mid * mid_dz);
+            let dm_dzb = -qb * qb * b.width / (b.area * b.area * dx)
+                + G * ds_dzb * (zb - za) / dx
+                + G * s_new / dx
+                + G * (w_end * df_dz(b, qb) + w_mid * mid_dz);
+            mat.add(row2, cqa, 1.0 / (2.0 * dt) + theta * dm_dqa);
+            mat.add(row2, cza, theta * dm_dza);
+            mat.add(row2, cqb, 1.0 / (2.0 * dt) + theta * dm_dqb);
+            mat.add(row2, czb, theta * dm_dzb);
+            out[row2 * 3] = -f2;
+        }
+        mat.solve_interleaved(out, 3)
+            .map_err(|_| StepError::Singular)
+    }
+
+    /// Zero-allocation, optionally multi-threaded and step-damped Newton advance.
+    /// When `max_dz <= 0.0`, produces bitwise-identical iterates to [`Network::step`]
+    /// without per-step or per-iteration heap allocations.
+    ///
+    /// # Errors
+    /// A channel running dry, a singular system, or no convergence within `set.max_iterations`.
+    ///
+    /// # Panics
+    /// If a scoped worker thread panics during a parallel channel sweep.
+    #[allow(clippy::too_many_lines, clippy::too_many_arguments)]
+    pub fn step_fast(
+        &self,
+        state: &mut State,
+        ws: &mut Workspace,
+        dt: f64,
+        forcing: &Forcing,
+        set: &Settings,
+        max_dz: f64,
+        threads: usize,
+    ) -> Result<usize, StepError> {
+        let theta = set.theta;
+        ws.old.copy_from(state);
+        for (ci, c) in self.channels.iter().enumerate() {
+            Self::precompute_channel_old(
+                ci,
+                c,
+                &ws.old.z[ci],
+                &ws.old.q[ci],
+                &mut ws.chan_h[ci],
+                &mut ws.s_old[ci],
+                &mut ws.m_old[ci],
+            )?;
+        }
+        for (e, el) in self.elements.iter().enumerate() {
+            let params = forcing.params.get(e).map_or(&[][..], Vec::as_slice);
+            let nz = &ws.old.node_z;
+            el.predict(&mut state.elements[e], &|n| nz[n], dt, params);
+        }
+
+        let n_chan = self.channels.len();
+        let mut change = f64::INFINITY;
+        let mut worst = Place::Nowhere;
+
+        for iteration in 1..=set.max_iterations {
+            if threads > 1 && n_chan >= 16 {
+                let chunk = n_chan.div_ceil(threads);
+                let channels = self.channels.as_slice();
+                let sz = state.z.as_slice();
+                let sq = state.q.as_slice();
+                let oq = ws.old.q.as_slice();
+                let mo = ws.m_old.as_slice();
+                let so = ws.s_old.as_slice();
+                let mut h_rem = ws.chan_h.as_mut_slice();
+                let mut mat_rem = ws.chan_mat.as_mut_slice();
+                let mut sw_rem = ws.sweeps.as_mut_slice();
+                let mut err_slot: Result<(), StepError> = Ok(());
+                std::thread::scope(|scope| {
+                    let mut handles = Vec::with_capacity(threads);
+                    let mut start = 0;
+                    while start < n_chan {
+                        let len = chunk.min(n_chan - start);
+                        let (h_c, h_rest) = h_rem.split_at_mut(len);
+                        let (m_c, m_rest) = mat_rem.split_at_mut(len);
+                        let (w_c, w_rest) = sw_rem.split_at_mut(len);
+                        h_rem = h_rest;
+                        mat_rem = m_rest;
+                        sw_rem = w_rest;
+                        let base = start;
+                        handles.push(scope.spawn(move || -> Result<(), StepError> {
+                            for k in 0..len {
+                                let ci = base + k;
+                                Self::channel_sweep_into(
+                                    ci,
+                                    &channels[ci],
+                                    &sz[ci],
+                                    &sq[ci],
+                                    &oq[ci],
+                                    &mo[ci],
+                                    &so[ci],
+                                    dt,
+                                    theta,
+                                    &mut h_c[k],
+                                    &mut m_c[k],
+                                    &mut w_c[k],
+                                )?;
+                            }
+                            Ok(())
+                        }));
+                        start += len;
+                    }
+                    for h in handles {
+                        if let Err(e) = h.join().expect("channel_sweep thread panicked") {
+                            if err_slot.is_ok() {
+                                err_slot = Err(e);
+                            }
+                        }
+                    }
+                });
+                err_slot?;
+            } else {
+                for (ci, c) in self.channels.iter().enumerate() {
+                    Self::channel_sweep_into(
+                        ci,
+                        c,
+                        &state.z[ci],
+                        &state.q[ci],
+                        &ws.old.q[ci],
+                        &ws.m_old[ci],
+                        &ws.s_old[ci],
+                        dt,
+                        theta,
+                        &mut ws.chan_h[ci],
+                        &mut ws.chan_mat[ci],
+                        &mut ws.sweeps[ci],
+                    )?;
+                }
+            }
+
+            ws.node_mat.clear();
+            ws.node_rhs.fill(0.0);
+            let at = |g: usize| self.pos[g];
+
+            for n in 0..self.nodes {
+                if let Some(level) = forcing.stage[n] {
+                    ws.node_mat.add(at(n), at(n), 1.0);
+                    ws.node_rhs[at(n)] = level - state.node_z[n];
+                    continue;
+                }
+                let mut residual = forcing.inflow[n];
+                let mut constant = 0.0;
+                for &(ci, sign, i) in &self.ends_at[n] {
+                    let c = &self.channels[ci];
+                    let sw = &ws.sweeps[ci];
+                    residual += sign * state.q[ci][i / 2];
+                    constant += sign * sw[i * 3];
+                    ws.node_mat.add(at(n), at(c.up), sign * sw[i * 3 + 1]);
+                    ws.node_mat.add(at(n), at(c.down), sign * sw[i * 3 + 2]);
+                }
+                for &(e, k, coef) in &ws.flows_at[n] {
+                    residual -= coef * state.elements[e][k];
+                    ws.node_mat.add(at(n), at(self.offset[e] + k), -coef);
+                }
+                ws.node_rhs[at(n)] = -residual - constant;
+            }
+
+            for (e, el) in self.elements.iter().enumerate() {
+                ws.lin.residual.clear();
+                ws.lin.d_own.clear();
+                ws.lin.d_node.clear();
+                let nz = &state.node_z;
+                let ends = |c: usize, end: usize| {
+                    let ch = &self.channels[c];
+                    let j = if end == 0 { 0 } else { ch.sections.len() - 1 };
+                    (state.q[c][j], ch.sections[j].props(state.z[c][j]).area)
+                };
+                let ctx = Context {
+                    dt,
+                    theta,
+                    params: forcing.params.get(e).map_or(&[][..], Vec::as_slice),
+                    ends: &ends,
+                };
+                el.linearize(
+                    &state.elements[e],
+                    &ws.old.elements[e],
+                    &|n| nz[n],
+                    &ctx,
+                    &mut ws.lin,
+                );
+                let off = self.offset[e];
+                for (k, r) in ws.lin.residual.iter().enumerate() {
+                    ws.node_rhs[at(off + k)] = -r;
+                }
+                for &(eq, k, v) in &ws.lin.d_own {
+                    ws.node_mat.add(at(off + eq), at(off + k), v);
+                }
+                for &(eq, n, v) in &ws.lin.d_node {
+                    ws.node_mat.add(at(off + eq), at(n), v);
+                }
+            }
+
+            ws.node_mat
+                .solve_interleaved(&mut ws.node_rhs, 1)
+                .map_err(|_| StepError::Singular)?;
+
+            let mut raw_dz: f64 = 0.0;
+            if max_dz > 0.0 {
+                for n in 0..self.nodes {
+                    raw_dz = raw_dz.max(ws.node_rhs[at(n)].abs());
+                }
+                for (ci, c) in self.channels.iter().enumerate() {
+                    let du = ws.node_rhs[at(c.up)];
+                    let dd = ws.node_rhs[at(c.down)];
+                    let sw = &ws.sweeps[ci];
+                    for j in 0..c.sections.len() {
+                        let r = 2 * j + 1;
+                        let dz = sw[r * 3] + sw[r * 3 + 1] * du + sw[r * 3 + 2] * dd;
+                        raw_dz = raw_dz.max(dz.abs());
+                    }
+                }
+            }
+            let damped = max_dz > 0.0 && raw_dz > max_dz;
+            let alpha = if damped { max_dz / raw_dz } else { 1.0 };
+
+            let mut dz_max: f64 = 0.0;
+            let mut dq_max: f64 = 0.0;
+            let mut q_max: f64 = 1.0;
+            let (mut big_z, mut big_q) = ((0.0, Place::Nowhere), (0.0, Place::Nowhere));
+
+            for (n, z) in state.node_z.iter_mut().enumerate() {
+                let dn = ws.node_rhs[at(n)];
+                *z += alpha * dn;
+                dz_max = dz_max.max(dn.abs());
+                if dn.abs() > big_z.0 {
+                    big_z = (dn.abs(), Place::Node(n));
+                }
+            }
+            for (e, el) in self.elements.iter().enumerate() {
+                for (k, u) in state.elements[e].iter_mut().enumerate().take(el.size()) {
+                    let v = ws.node_rhs[at(self.offset[e] + k)];
+                    *u += alpha * v;
+                    dq_max = dq_max.max(v.abs());
+                    if v.abs() > big_q.0 {
+                        big_q = (v.abs(), Place::Element(e, k));
+                    }
+                }
+            }
+            for (ci, c) in self.channels.iter().enumerate() {
+                let (du, dd) = (ws.node_rhs[at(c.up)], ws.node_rhs[at(c.down)]);
+                let sw = &ws.sweeps[ci];
+                for j in 0..c.sections.len() {
+                    let rq = 2 * j;
+                    let rz = 2 * j + 1;
+                    let dq = sw[rq * 3] + sw[rq * 3 + 1] * du + sw[rq * 3 + 2] * dd;
+                    let dz = sw[rz * 3] + sw[rz * 3 + 1] * du + sw[rz * 3 + 2] * dd;
+                    state.q[ci][j] += alpha * dq;
+                    state.z[ci][j] += alpha * dz;
+                    dq_max = dq_max.max(dq.abs());
+                    dz_max = dz_max.max(dz.abs());
+                    q_max = q_max.max(state.q[ci][j].abs());
+                    if dz.abs() > big_z.0 {
+                        big_z = (dz.abs(), Place::Channel(ci, j));
+                    }
+                    if dq.abs() > big_q.0 {
+                        big_q = (dq.abs(), Place::Channel(ci, j));
+                    }
+                }
+                let m = c.sections.len();
+                state.z[ci][0] = state.node_z[c.up];
+                state.z[ci][m - 1] = state.node_z[c.down];
+            }
+            change = dz_max.max(dq_max / q_max);
+            worst = if dz_max >= dq_max / q_max {
+                big_z.1
+            } else {
+                big_q.1
+            };
+            if !damped && dz_max < set.tolerance && dq_max < set.tolerance * q_max {
+                for (e, el) in self.elements.iter().enumerate() {
+                    let params = forcing.params.get(e).map_or(&[][..], Vec::as_slice);
+                    el.advance(
+                        &mut state.elements[e],
+                        &ws.old.elements[e],
+                        dt,
+                        theta,
+                        params,
+                    );
+                }
+                return Ok(iteration);
+            }
+        }
+        Err(StepError::NoConvergence {
+            iterations: set.max_iterations,
+            change,
+            at: worst,
+        })
+    }
+
+    /// Adaptive step using [`Workspace`] without pre-cloning `State` on normal steps:
+    /// `ws.old` preserves the pre-step state and only clones when a step halves.
+    /// Returns `(substeps_taken, total_newton_iterations)`.
+    ///
+    /// # Errors
+    /// The step's error, if it fails even cut into `2^halvings` parts.
+    #[allow(clippy::too_many_arguments)]
+    pub fn step_adaptive_fast(
+        &self,
+        state: &mut State,
+        ws: &mut Workspace,
+        dt: f64,
+        before: &Forcing,
+        after: &Forcing,
+        set: &Settings,
+        halvings: u32,
+        max_dz: f64,
+        threads: usize,
+    ) -> Result<(usize, usize), StepError> {
+        match self.step_fast(state, ws, dt, after, set, max_dz, threads) {
+            Ok(iters) => Ok((1, iters)),
+            Err(e) if halvings == 0 => Err(e),
+            Err(_) => {
+                let saved = ws.old.clone();
+                state.copy_from(&saved);
+                let mid = Forcing::between(before, after, 0.5);
+                let (a_steps, a_it) = self.step_adaptive_fast(
+                    state,
+                    ws,
+                    dt / 2.0,
+                    before,
+                    &mid,
+                    set,
+                    halvings - 1,
+                    max_dz,
+                    threads,
+                )?;
+                let (b_steps, b_it) = self.step_adaptive_fast(
+                    state,
+                    ws,
+                    dt / 2.0,
+                    &mid,
+                    after,
+                    set,
+                    halvings - 1,
+                    max_dz,
+                    threads,
+                )?;
+                Ok((a_steps + b_steps, a_it + b_it))
+            }
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests;

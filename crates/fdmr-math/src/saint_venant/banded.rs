@@ -51,6 +51,75 @@ impl Banded {
         self.a[k] += v;
     }
 
+    /// Zero all entries in place without reallocating.
+    pub(crate) fn clear(&mut self) {
+        self.a.fill(0.0);
+    }
+
+    /// Solve `A X = B` in place with zero heap allocations, where `rhs` holds
+    /// `n * nrhs` values interleaved by row: `rhs[row * nrhs + col]`.
+    pub(crate) fn solve_interleaved(
+        &mut self,
+        rhs: &mut [f64],
+        nrhs: usize,
+    ) -> Result<(), Singular> {
+        let (n, kl, ku) = (self.n, self.kl, self.ku);
+        debug_assert_eq!(rhs.len(), n * nrhs);
+        for k in 0..n {
+            let last = (k + kl).min(n - 1);
+            let mut p = k;
+            let mut best = self.a[self.at(k, k)].abs();
+            for i in k + 1..=last {
+                let v = self.a[self.at(i, k)].abs();
+                if v > best {
+                    best = v;
+                    p = i;
+                }
+            }
+            if best == 0.0 || !best.is_finite() {
+                return Err(Singular(k));
+            }
+            let right = (k + kl + ku).min(n - 1);
+            if p != k {
+                for j in k..=right {
+                    let (x, y) = (self.at(k, j), self.at(p, j));
+                    self.a.swap(x, y);
+                }
+                for c in 0..nrhs {
+                    rhs.swap(k * nrhs + c, p * nrhs + c);
+                }
+            }
+            let pivot = self.a[self.at(k, k)];
+            for i in k + 1..=last {
+                let f = self.a[self.at(i, k)] / pivot;
+                if f == 0.0 {
+                    continue;
+                }
+                for j in k..=right {
+                    let v = self.a[self.at(k, j)];
+                    let x = self.at(i, j);
+                    self.a[x] -= f * v;
+                }
+                for c in 0..nrhs {
+                    let rk = rhs[k * nrhs + c];
+                    rhs[i * nrhs + c] -= f * rk;
+                }
+            }
+        }
+        for i in (0..n).rev() {
+            let right = (i + kl + ku).min(n - 1);
+            let diag = self.a[self.at(i, i)];
+            for c in 0..nrhs {
+                let mut s = rhs[i * nrhs + c];
+                for j in i + 1..=right {
+                    s -= self.a[self.at(i, j)] * rhs[j * nrhs + c];
+                }
+                rhs[i * nrhs + c] = s / diag;
+            }
+        }
+        Ok(())
+    }
+
     /// Solve A x = b for each right-hand side in place, destroying A.
     pub(crate) fn solve(mut self, rhs: &mut [Vec<f64>]) -> Result<(), Singular> {
         let (n, kl, ku) = (self.n, self.kl, self.ku);
@@ -208,5 +277,40 @@ mod tests {
             pos[old] = new;
         }
         assert_eq!(bandwidth(&adj, &pos), 1);
+    }
+
+    #[test]
+    fn solve_interleaved_matches_solve_with_pivoting() {
+        let n = 5;
+        let mut m1 = Banded::new(n, 2, 2);
+        let mut m2 = Banded::new(n, 2, 2);
+        for i in 0..n {
+            for j in i.saturating_sub(2)..=(i + 2).min(n - 1) {
+                let v = if i == 0 && j == 0 {
+                    0.0
+                } else {
+                    1.5 + ((i * 5 + j * 3) % 7) as f64
+                };
+                m1.add(i, j, v);
+                m2.add(i, j, v);
+            }
+        }
+        let b0 = vec![1.0, -2.0, 3.5, 0.5, -1.5];
+        let b1 = vec![-0.5, 4.0, -1.0, 2.5, 3.0];
+        let b2 = vec![2.0, 1.0, 0.0, -3.0, 1.25];
+        let mut interleaved = vec![0.0; n * 3];
+        for r in 0..n {
+            interleaved[r * 3] = b0[r];
+            interleaved[r * 3 + 1] = b1[r];
+            interleaved[r * 3 + 2] = b2[r];
+        }
+        let mut vecs = vec![b0, b1, b2];
+        m1.solve(&mut vecs).unwrap();
+        m2.solve_interleaved(&mut interleaved, 3).unwrap();
+        for r in 0..n {
+            for c in 0..3 {
+                assert_eq!(vecs[c][r].to_bits(), interleaved[r * 3 + c].to_bits());
+            }
+        }
     }
 }

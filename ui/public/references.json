@@ -246,6 +246,25 @@
    ]
   },
   {
+   "key": "anderson1965",
+   "authors": "Anderson, D. G.",
+   "year": 1965,
+   "title": "Iterative procedures for nonlinear integral equations",
+   "kind": "paper",
+   "in": "Journal of the ACM 12(4), 547-560",
+   "doi": "10.1145/321296.321305",
+   "note": "Type-II multi-secant fixed-point acceleration (crates/fdmr-math/src/anderson.rs).",
+   "checked": "ACM Digital Library / Crossref DOI 10.1145/321296.321305, 8 Dec 2026",
+   "citation": "Anderson, D. G. (1965). Iterative procedures for nonlinear integral equations. Journal of the ACM 12(4), 547-560. https://doi.org/10.1145/321296.321305",
+   "used": [
+    {
+     "file": "crates/fdmr-math/src/anderson.rs",
+     "line": 2,
+     "text": "(Anderson 1965, ref:anderson1965; Walker and Ni 2011, ref:walker2011)."
+    }
+   ]
+  },
+  {
    "key": "usgs_wdr1983",
    "authors": "Anderson, S., Markham, K.L., Piro, V., Shelton, W.F. and Grillo, D.A. (U.S. Geological Survey)",
    "year": 1985,
@@ -4928,7 +4947,7 @@
     },
     {
      "file": "crates/fdmr-math/src/parcel.rs",
-     "line": 222,
+     "line": 308,
      "text": "depth H changes, ∇K + K ∇H / H (Dimou and Adams 1993, ref:dimou1993;"
     },
     {
@@ -7362,8 +7381,8 @@
     },
     {
      "file": "regions/columbia/tidal.toml",
-     "line": 45,
-     "text": "estuary, z0 = 1e-4 m (ref:karna2015, Table 2), gives about 0.018 by the log"
+     "line": 47,
+     "text": "(ref:karna2015, Table 2), gives about 0.018 by the log law over 10 m of water;"
     },
     {
      "file": "tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md",
@@ -9174,7 +9193,7 @@
     },
     {
      "file": "regions/columbia/tidal.toml",
-     "line": 57,
+     "line": 60,
      "text": "Cape Disappointment's level (NOAA 9440581, on NAVD88, 6-minute; ref:noaa_coops),"
     },
     {
@@ -9266,7 +9285,7 @@
     },
     {
      "file": "regions/columbia/tidal.toml",
-     "line": 123,
+     "line": 126,
      "text": "top = 4.0       # above the highest tides at Astoria (MHHW about 2.7 m NAVD88: CO-OPS datums, ref:noaa_coops_mdapi)"
     },
     {
@@ -12737,7 +12756,7 @@
     },
     {
      "file": "regions/columbia/tidal.toml",
-     "line": 94,
+     "line": 97,
      "text": "inflow = { source = \"usace-cwms\", site = \"NWDP:BON.Flow-Out.Ave.1Hour.1Hour.CBT-REV\" }   # the dam's hourly mean outflow (ref:usace_cwms)"
     },
     {
@@ -14389,6 +14408,11 @@
      "text": "delayed by β (van Mazijk 1996, ref:vanmazijk1996, section 4.4). One uniform"
     },
     {
+     "file": "crates/fdmr-math/src/parcel.rs",
+     "line": 221,
+     "text": "(van Mazijk 1996, ref:vanmazijk1996): groyne or bankside pockets occupy the"
+    },
+    {
      "file": "python/fdmr_plugins/registry.py",
      "line": 103,
      "text": "\"van Mazijk 1996, section 4.4, Figs 4.4.10-4.4.15, p. 217 (ref:vanmazijk1996); the exchange rate \""
@@ -14549,7 +14573,7 @@
     },
     {
      "file": "crates/fdmr-math/src/parcel.rs",
-     "line": 223,
+     "line": 309,
      "text": "Visser 1997, ref:visser1997). `k` K, m²/s; `kx`, `ky` its gradient; `h`"
     },
     {
@@ -14639,6 +14663,25 @@
      "file": "python/fdmr_plugins/registry.py",
      "line": 142,
      "text": "\"(ref:vreugdenhil1994); semi-implicit, Casulli 1990 (ref:casulli1990) with theta as Casulli and \""
+    }
+   ]
+  },
+  {
+   "key": "walker2011",
+   "authors": "Walker, H. F., and Ni, P.",
+   "year": 2011,
+   "title": "Anderson acceleration for fixed-point iterations",
+   "kind": "paper",
+   "in": "SIAM Journal on Numerical Analysis 49(4), 1715-1735",
+   "doi": "10.1137/10078356X",
+   "note": "Least-squares residual-difference formulation and conditioning safeguards for AA(m) (crates/fdmr-math/src/anderson.rs).",
+   "checked": "SIAM / Crossref DOI 10.1137/10078356X, 8 Dec 2026",
+   "citation": "Walker, H. F., and Ni, P. (2011). Anderson acceleration for fixed-point iterations. SIAM Journal on Numerical Analysis 49(4), 1715-1735. https://doi.org/10.1137/10078356X",
+   "used": [
+    {
+     "file": "crates/fdmr-math/src/anderson.rs",
+     "line": 2,
+     "text": "(Anderson 1965, ref:anderson1965; Walker and Ni 2011, ref:walker2011)."
     }
    ]
   },

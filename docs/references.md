@@ -82,6 +82,18 @@ Used in:
 - `python/fdmr_plugins/registry.py:291`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
 - `python/fdmr_plugins/registry.py:379`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
 
+## anderson1965
+
+Anderson, D. G. (1965). Iterative procedures for nonlinear integral equations. Journal of the ACM 12(4), 547-560. https://doi.org/10.1145/321296.321305
+
+*Type-II multi-secant fixed-point acceleration (crates/fdmr-math/src/anderson.rs).*
+
+Checked: ACM Digital Library / Crossref DOI 10.1145/321296.321305, 8 Dec 2026
+
+Used in:
+
+- `crates/fdmr-math/src/anderson.rs:2`: (Anderson 1965, ref:anderson1965; Walker and Ni 2011, ref:walker2011).
+
 ## usgs_wdr1983
 
 Anderson, S., Markham, K.L., Piro, V., Shelton, W.F. and Grillo, D.A. (U.S. Geological Survey) (1985). Water Resources Data, California, Water Year 1983, Volume 2: Pacific Slope Basins from Arroyo Grande to Oregon State Line except Central Valley. U.S. Geological Survey Water-Data Report CA-83-2. https://pubs.usgs.gov/wdr/1983/ca-83/WDR-1983-vol2.pdf
@@ -1916,7 +1928,7 @@ Used in:
 
 - `crates/fdmr-compute/src/mesh/mod.rs:18`: ref:dimou1993; Visser 1997, Marine Ecology Progress Series 158:275-281,
 - `crates/fdmr-math/src/parcel.rs:33`: well-mixed condition (Dimou and Adams 1993, ref:dimou1993; Visser 1997,
-- `crates/fdmr-math/src/parcel.rs:222`: depth H changes, ∇K + K ∇H / H (Dimou and Adams 1993, ref:dimou1993;
+- `crates/fdmr-math/src/parcel.rs:308`: depth H changes, ∇K + K ∇H / H (Dimou and Adams 1993, ref:dimou1993;
 - `python/fdmr_plugins/registry.py:372`: "(Dimou and Adams 1993, ref:dimou1993; Visser 1997, ref:visser1997)", "crates/fdmr-math parcel.rs, crates/fdmr-compute")],
 
 ## dogliotti2015
@@ -2904,7 +2916,7 @@ Used in:
 
 - `docs/regions/columbia.md:143`: The paper is Kärnä et al. 2015, Ocean Modelling 88, 54-71 (ref:karna2015).
 - `docs/regions/columbia.md:299`: At Astoria** the level is as good as Kärnä et al.'s best SELFE run there (RMSE 0.23 m, ref:karna2015).
-- `regions/columbia/tidal.toml:45`: estuary, z0 = 1e-4 m (ref:karna2015, Table 2), gives about 0.018 by the log
+- `regions/columbia/tidal.toml:47`: (ref:karna2015, Table 2), gives about 0.018 by the log law over 10 m of water;
 - `tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md:143`: The paper is Kärnä et al. 2015, Ocean Modelling 88, 54-71 (ref:karna2015).
 - `tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md:299`: At Astoria** the level is as good as Kärnä et al.'s best SELFE run there (RMSE 0.23 m, ref:karna2015).
 
@@ -3645,7 +3657,7 @@ Used in:
 
 - `docs/regions/columbia.md:37`: Nine are live in the box from 45.4 to 46.4 N and 124.2 to 121.9 W (ref:noaa_coops; datums from ref:noaa_coops_mdapi). All report water level every 6 minutes, all have harmonic predictions (37 constitu
 - `python/fdmr_adapters/noaa_tides.py:22`: References: ref:noaa_coops (references.toml).
-- `regions/columbia/tidal.toml:57`: Cape Disappointment's level (NOAA 9440581, on NAVD88, 6-minute; ref:noaa_coops),
+- `regions/columbia/tidal.toml:60`: Cape Disappointment's level (NOAA 9440581, on NAVD88, 6-minute; ref:noaa_coops),
 - `regions/sf-bay-delta/blocks/bay.toml:26`: quality_stations = { file = "bay.toml", at = "quality.stations", source = ["ref:cdec", "ref:cencoos", "ref:ndbc", "ref:noaa_coops", "ref:usgs_waterdata"] }
 - `regions/sf-bay-delta/blocks/delta.toml:28`: live_inputs = { file = "dsm2.toml", at = "live", source = ["ref:usgs_waterdata", "ref:cdec", "ref:cnrfc", "ref:noaa_coops"] }
 - `tools/validation/history/README.md:84`: | Martinez's tide | NOAA's hourly heights at the Golden Gate (ref:noaa_coops), their gaps filled with NOAA's harmonic prediction, carried to Martinez by a 13-hour linear filter, then each day fitted t
@@ -3680,7 +3692,7 @@ Used in:
 - `python/fdmr_plugins/registry.py:259`: "datums, NOAA CO-OPS (ref:noaa_coops_mdapi)",
 - `python/fdmr_runner/marsh_build.py:291`: f"{a.bay_geometry.name} and NOAA's tidal datums (ref:noaa_coops_mdapi). Levels m NAVD88, volumes m3.",
 - `regions/columbia/region.toml:113`: (CO-OPS's datums, ref:noaa_coops_mdapi, read 30 Nov 2026); the others (Wauna,
-- `regions/columbia/tidal.toml:123`: top = 4.0       # above the highest tides at Astoria (MHHW about 2.7 m NAVD88: CO-OPS datums, ref:noaa_coops_mdapi)
+- `regions/columbia/tidal.toml:126`: top = 4.0       # above the highest tides at Astoria (MHHW about 2.7 m NAVD88: CO-OPS datums, ref:noaa_coops_mdapi)
 - `regions/sf-bay-delta/flood_stages.toml:33`: (ref:noaa_coops_mdapi): nws_minor 13.02 ft above the station datum; MLLW
 - `regions/sf-bay-delta/flood_stages.toml:53`: nos_major 14.03 ft above the station datum; ref:noaa_coops_mdapi), made by
 - `regions/sf-bay-delta/flood_stages.toml:74`: nos_major 12.94 ft above the station datum; ref:noaa_coops_mdapi), made by
@@ -5087,7 +5099,7 @@ Used in:
 - `docs/regions/columbia.md:84`: Outflow, hourly:** CWMS Data API (ref:usace_cwms), series `NWDP:BON.Flow-Out.Ave.1Hour.1Hour.CBT-REV`.
 - `python/fdmr_adapters/cwms.py:14`: References: ref:usace_cwms (references.toml).
 - `regions/columbia/region.toml:187`: Bonneville Dam's hourly mean outflow, the Corps' (ref:usace_cwms): USGS's
-- `regions/columbia/tidal.toml:94`: inflow = { source = "usace-cwms", site = "NWDP:BON.Flow-Out.Ave.1Hour.1Hour.CBT-REV" }   # the dam's hourly mean outflow (ref:usace_cwms)
+- `regions/columbia/tidal.toml:97`: inflow = { source = "usace-cwms", site = "NWDP:BON.Flow-Out.Ave.1Hour.1Hour.CBT-REV" }   # the dam's hourly mean outflow (ref:usace_cwms)
 - `tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md:84`: Outflow, hourly:** CWMS Data API (ref:usace_cwms), series `NWDP:BON.Flow-Out.Ave.1Hour.1Hour.CBT-REV`.
 
 ## usace_fcr
@@ -5671,6 +5683,7 @@ Used in:
 - `crates/fdmr-compute/src/river.rs:21`: behind the water β (van Mazijk 1996, ref:vanmazijk1996).
 - `crates/fdmr-math/src/dispersion.rs:100`: ref:vanmazijk1996, section 4.4). The rate sets only the cloud's shape (how
 - `crates/fdmr-math/src/parcel.rs:80`: delayed by β (van Mazijk 1996, ref:vanmazijk1996, section 4.4). One uniform
+- `crates/fdmr-math/src/parcel.rs:221`: (van Mazijk 1996, ref:vanmazijk1996): groyne or bankside pockets occupy the
 - `python/fdmr_plugins/registry.py:103`: "van Mazijk 1996, section 4.4, Figs 4.4.10-4.4.15, p. 217 (ref:vanmazijk1996); the exchange rate "
 - `python/fdmr_plugins/river_routing/storage.py:6`: groyne fields' share of the cross-section (van Mazijk 1996, ref:vanmazijk1996,
 - `python/tests/test_storage.py:28`: assert "ref:vanmazijk1996" in text
@@ -5732,7 +5745,7 @@ Used in:
 
 - `crates/fdmr-compute/src/mesh/mod.rs:19`: ref:visser1997). K is one value everywhere, or one per node, linear within
 - `crates/fdmr-math/src/parcel.rs:34`: ref:visser1997), in its one-dimensional form, as the mesh's ∇(K H)/H is
-- `crates/fdmr-math/src/parcel.rs:223`: Visser 1997, ref:visser1997). `k` K, m²/s; `kx`, `ky` its gradient; `h`
+- `crates/fdmr-math/src/parcel.rs:309`: Visser 1997, ref:visser1997). `k` K, m²/s; `kx`, `ky` its gradient; `h`
 - `python/fdmr_plugins/registry.py:372`: "(Dimou and Adams 1993, ref:dimou1993; Visser 1997, ref:visser1997)", "crates/fdmr-math parcel.rs, crates/fdmr-compute")],
 
 ## visser2000
@@ -5765,6 +5778,18 @@ Used in:
 
 - `crates/fdmr-math/src/shallow2d.rs:6`: ref:vreugdenhil1994), for the water level `eta` and velocity `(u, v)` over
 - `python/fdmr_plugins/registry.py:142`: "(ref:vreugdenhil1994); semi-implicit, Casulli 1990 (ref:casulli1990) with theta as Casulli and "
+
+## walker2011
+
+Walker, H. F., and Ni, P. (2011). Anderson acceleration for fixed-point iterations. SIAM Journal on Numerical Analysis 49(4), 1715-1735. https://doi.org/10.1137/10078356X
+
+*Least-squares residual-difference formulation and conditioning safeguards for AA(m) (crates/fdmr-math/src/anderson.rs).*
+
+Checked: SIAM / Crossref DOI 10.1137/10078356X, 8 Dec 2026
+
+Used in:
+
+- `crates/fdmr-math/src/anderson.rs:2`: (Anderson 1965, ref:anderson1965; Walker and Ni 2011, ref:walker2011).
 
 ## weston2023cs57
 

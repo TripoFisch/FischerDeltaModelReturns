@@ -15,10 +15,10 @@ use std::io::{BufReader, BufWriter};
 use fdmr_format::{Encoding, Field, FieldFile};
 use fdmr_math::saint_venant::{
     Basin, Channel, Device, Element, Facing, Flooded, Forcing, Gate, Link, Network, Opening, Pool,
-    Section, Settings, Shape, State, Structure,
+    Section, Settings, Shape, State, Structure, Workspace,
 };
 use fdmr_math::shallow2d::{Breach, Grid, Scheme, Side, Vegetation};
-use fdmr_math::{certainty, dispersion, geometry, parcel, routing, salinity, signal};
+use fdmr_math::{anderson, certainty, dispersion, geometry, parcel, routing, salinity, signal};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 
@@ -288,6 +288,29 @@ fn reach_arrivals(
     parcel::reach_arrivals(&release, length, u, width, eps, beta, dt, t_end, seed)
 }
 
+/// Bank-gated two-zone dead-zone storage arrivals (`parcel::reach_arrivals_bank_storage`), s.
+#[pyfunction]
+#[pyo3(signature = (release, length, u, width, eps, beta, exchange, bank_frac, init_bank, dt, t_end, seed))]
+#[allow(clippy::too_many_arguments)]
+fn reach_arrivals_bank_storage(
+    release: Vec<f64>,
+    length: f64,
+    u: f64,
+    width: f64,
+    eps: f64,
+    beta: f64,
+    exchange: f64,
+    bank_frac: f64,
+    init_bank: bool,
+    dt: f64,
+    t_end: f64,
+    seed: u64,
+) -> Vec<f64> {
+    parcel::reach_arrivals_bank_storage(
+        &release, length, u, width, eps, beta, exchange, bank_frac, init_bank, dt, t_end, seed,
+    )
+}
+
 /// Fit y = a·Qᵇ. Returns (a, b, r², n) or None.
 #[pyfunction]
 fn fit_power_law(q: Vec<f64>, y: Vec<f64>) -> Option<(f64, f64, f64, usize)> {
@@ -445,6 +468,7 @@ fn structure(devices: Vec<DeviceSpec>, settings: i64) -> Structure {
 struct Run {
     net: Network,
     state: State,
+    ws: Workspace,
     forcing: Forcing,
     set: Settings,
     dt: f64,
@@ -454,10 +478,12 @@ struct Run {
     params: Vec<(usize, usize, Vec<f64>)>,
     next: usize,
     /// The forcing at the last step's end: the next step's start, for a step
-    /// taken in parts (`Network::step_adaptive`).
+    /// taken in parts (`Network::step_adaptive_fast`).
     before: Option<Forcing>,
     /// Steps that needed parts.
     in_parts: usize,
+    max_dz: f64,
+    threads: usize,
 }
 
 impl Run {
@@ -669,9 +695,11 @@ impl Run {
                 forcing.params[*e].resize(k + 1, 0.0);
             }
         }
+        let ws = net.workspace(&s);
         Ok(Self {
             net,
             state: s,
+            ws,
             forcing,
             set: Settings {
                 theta,
@@ -686,6 +714,8 @@ impl Run {
             next: 0,
             before: None,
             in_parts: 0,
+            max_dz: 0.0,
+            threads: 1,
         })
     }
 
@@ -726,9 +756,19 @@ impl Run {
                 .ok_or_else(|| err(format!("no node {n}")))? += v;
         }
         let before = self.before.take().unwrap_or_else(|| f.clone());
-        let taken = self
+        let (taken, _) = self
             .net
-            .step_adaptive(&mut self.state, self.dt, &before, f, &self.set, HALVINGS)
+            .step_adaptive_fast(
+                &mut self.state,
+                &mut self.ws,
+                self.dt,
+                &before,
+                f,
+                &self.set,
+                HALVINGS,
+                self.max_dz,
+                self.threads,
+            )
             .map_err(|e| err(format!("step {i}: {e}")))?;
         if taken > 1 {
             self.in_parts += 1;
@@ -761,7 +801,7 @@ impl Run {
 #[pyfunction]
 #[pyo3(signature = (nodes, channels, pools, links, flooded, initial, dt, steps, every, theta, tolerance,
                     stage, inflow, params, points = false, gates = Vec::new(), pool_gates = Vec::new(),
-                    midpoints = Vec::new(), flooded_scheme = "semi-implicit"))]
+                    midpoints = Vec::new(), flooded_scheme = "semi-implicit", max_dz = 0.0, threads = 1))]
 #[allow(clippy::too_many_arguments, clippy::type_complexity)]
 fn saint_venant_run(
     nodes: usize,
@@ -783,6 +823,8 @@ fn saint_venant_run(
     pool_gates: Vec<PoolGateSpec>,
     midpoints: Vec<Vec<SectionSpec>>,
     flooded_scheme: &str,
+    max_dz: f64,
+    threads: usize,
 ) -> PyResult<RunOutput> {
     let mut run = Run::build(
         nodes,
@@ -803,6 +845,8 @@ fn saint_venant_run(
         midpoints,
         flooded_scheme,
     )?;
+    run.max_dz = max_dz;
+    run.threads = threads.max(1);
     let every = every.max(1);
     let (mut out_z, mut out_q, mut out_e) = (Vec::new(), Vec::new(), Vec::new());
     let mut out_p = Vec::new();
@@ -1787,6 +1831,14 @@ impl SaintVenant {
         Ok(())
     }
 
+    /// Configure optional Newton step clamping `max_dz` (m; `<= 0` disables)
+    /// and channel-sweep worker count `threads` (`1` for sequential).
+    #[pyo3(signature = (max_dz = 0.0, threads = 1))]
+    fn set_solver_options(&mut self, max_dz: f64, threads: usize) {
+        self.run.max_dz = max_dz;
+        self.run.threads = threads.max(1);
+    }
+
     /// Take the next step. `params` (element, parameter, value) replace that
     /// step's values, `inflow` (node, m³/s) adds to its flows. Returns how
     /// many parts the step took (1 unless it failed whole and was halved).
@@ -2511,6 +2563,58 @@ fn confluence_transverse_metrics(
     .collect()
 }
 
+/// History-bounded Type-II Anderson accelerator (`fdmr_math::anderson::AndersonAccelerator`).
+#[pyclass(name = "AndersonAccelerator")]
+struct PyAndersonAccelerator {
+    inner: anderson::AndersonAccelerator,
+}
+
+#[pymethods]
+impl PyAndersonAccelerator {
+    #[new]
+    #[pyo3(signature = (m = 3, beta = 0.90, reg = 1e-13))]
+    fn new(m: usize, beta: f64, reg: f64) -> Self {
+        Self {
+            inner: anderson::AndersonAccelerator::new(m, beta, reg),
+        }
+    }
+
+    /// Clear stored iterates at the start of a new time step.
+    fn reset(&mut self) {
+        self.inner.reset();
+    }
+
+    /// Propose the next iterate `x_{k+1}` given current guess `x` and evaluation `g = G(x)`.
+    fn propose(&mut self, x: Vec<f64>, g: Vec<f64>) -> PyResult<Vec<f64>> {
+        if x.len() != g.len() {
+            return Err(PyValueError::new_err("x and g must have equal length"));
+        }
+        Ok(self.inner.propose(&x, &g))
+    }
+
+    /// Propose next iterate in normalised coordinates (`x / scale`) with positivity bounds
+    /// and automatic Picard fallback `(next_x, used_fallback)`.
+    fn propose_bounded(
+        &mut self,
+        x: Vec<f64>,
+        g: Vec<f64>,
+        scale: Vec<f64>,
+        relax: f64,
+        lower: Vec<f64>,
+        strict: Vec<bool>,
+    ) -> PyResult<(Vec<f64>, bool)> {
+        let n = x.len();
+        if g.len() != n || scale.len() != n || lower.len() != n || strict.len() != n {
+            return Err(PyValueError::new_err(
+                "x, g, scale, lower and strict must all have equal length",
+            ));
+        }
+        Ok(self
+            .inner
+            .propose_bounded(&x, &g, &scale, relax, &lower, &strict))
+    }
+}
+
 #[pymodule]
 fn fdmr_py(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(shear_velocity, m)?)?;
@@ -2532,6 +2636,7 @@ fn fdmr_py(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(dead_zone_switch, m)?)?;
     m.add_function(wrap_pyfunction!(move_in_reach, m)?)?;
     m.add_function(wrap_pyfunction!(reach_arrivals, m)?)?;
+    m.add_function(wrap_pyfunction!(reach_arrivals_bank_storage, m)?)?;
     m.add_function(wrap_pyfunction!(fit_power_law, m)?)?;
     m.add_function(wrap_pyfunction!(lag_by_cross_correlation, m)?)?;
     m.add_function(wrap_pyfunction!(cross_correlation_peak, m)?)?;
@@ -2542,6 +2647,7 @@ fn fdmr_py(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(read_field_file, m)?)?;
     m.add_function(wrap_pyfunction!(saint_venant_run, m)?)?;
     m.add_class::<SaintVenant>()?;
+    m.add_class::<PyAndersonAccelerator>()?;
     m.add_class::<MeshParcels>()?;
     m.add_class::<RegionParcels>()?;
     m.add_class::<NetworkParcels>()?;
