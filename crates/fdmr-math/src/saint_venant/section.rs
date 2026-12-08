@@ -133,6 +133,31 @@ impl Section {
         .expect("a valid trapezoid")
     }
 
+    /// Cross-section liquid properties beneath a floating ice roof (`#273`).
+    ///
+    /// At piezometric water-surface elevation `level` (m), the submerged ice
+    /// underside sits at `z_underside = level - 0.90 * ice_cover * ice_thickness_m`,
+    /// preserving liquid cross-sectional area by Archimedes' principle while
+    /// adding `ice_cover * width` of ice-ceiling boundary to the wetted perimeter.
+    #[must_use]
+    pub fn props_under_ice(&self, level: f64, ice_cover: f64, ice_thickness_m: f64) -> Props {
+        let f = ice_cover.clamp(0.0, 1.0);
+        if f <= 0.0 || ice_thickness_m <= 0.0 {
+            return self.props(level);
+        }
+        let draft = crate::ice::submerged_draft_m(f, ice_thickness_m);
+        let under = self.props(level - draft);
+        if under.area <= 0.0 {
+            return under;
+        }
+        Props {
+            area: under.area,
+            width: under.width,
+            perim: under.perim + f * under.width,
+            dperim: under.dperim,
+        }
+    }
+
     /// The bed: the table's lowest level, m.
     #[must_use]
     pub fn bed(&self) -> f64 {
