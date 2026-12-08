@@ -356,7 +356,7 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                                     "The region's fishing.toml, every number with its source (sf-bay-delta: Heublein et al. 2017, "
                                     "ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; "
                                     "Sellheim et al. 2022, ref:sellheim2022; Patton et al. 2020, ref:patton2020; and the rest it cites)",
-                                    "fdmr_runner.fishing")],
+                                    "crates/fdmr-math biology.rs, fdmr_plugins.biology.fishing")],
         "bloom-forecast": [Maths("temperature-salinity-gates",
                                  "Per day and element: Microcystis unlikely where salinity is at or above the limit or the water is "
                                  "colder than the season's gate, possible above the gate, likely above the temperature at which it "
@@ -364,7 +364,7 @@ REGISTER: dict[str, dict[str, list[Maths]]] = {
                                  "The region's blooms.toml, every number with its source (sf-bay-delta: Berg and Sutula 2015, "
                                  "ref:bergsutula2015; Lehman et al. 2005, ref:lehman2005; Kurobe et al. 2022, ref:kurobe2022; "
                                  "and the rest it cites)",
-                                 "fdmr_runner.blooms")],
+                                 "crates/fdmr-math biology.rs, fdmr_plugins.biology.blooms")],
     },
     "all": {
         "particles": [Maths("advection-random-walk", "Parcels carried by the local velocity plus a random step for dispersion",
@@ -511,12 +511,17 @@ CHECKS: dict[str, tuple[str, ...]] = {
         "python/tests/test_isohaline.py::test_a_missing_day_leaves_its_hours_missing_and_the_days_after_in_place",
     ),
     "published-habitat-rules": (
+        "crates/fdmr-math/src/biology.rs::band_scores_and_bloom_gates_match_published_rules",
         "python/tests/test_fishing.py::test_salinity_bands_follow_the_rules",
         "python/tests/test_fishing.py::test_white_sturgeon_scores_season_times_salinity",
         "python/tests/test_fishing.py::test_closed_month_scores_zero",
         "python/tests/test_fishing.py::test_green_sturgeon_flags_its_observed_ranges",
+        "python/tests/test_biology.py::test_delta_fish_bloom_and_vegetation_sweep_through_biology_module",
     ),
-    "temperature-salinity-gates": ("python/tests/test_blooms.py::test_temperature_gates_and_salinity_masks",),
+    "temperature-salinity-gates": (
+        "crates/fdmr-math/src/biology.rs::band_scores_and_bloom_gates_match_published_rules",
+        "python/tests/test_blooms.py::test_temperature_gates_and_salinity_masks",
+    ),
     "gauge-blend-lag-route": (
         "python/tests/test_model.py::test_steady_flow_is_matched_everywhere",
         "python/tests/test_model.py::test_a_release_change_moves_downstream",
@@ -913,4 +918,12 @@ CANDIDATES: tuple[Candidate, ...] = (
     Candidate("fishing", "white-sturgeon", "run-cue-40-m3s",
               "FDMR's reading of Schaffter 1997 and Heublein et al. 2017",
               "not calibrated: the size and the day-over-day timescale are a reading", "#25"),
+    Candidate("all", "biogeomorphology", "slow-clock-five-archetypes",
+              "species-blind slow-clock side-car (`crates/fdmr-math/src/biology.rs`, `fdmr_plugins.biology.sidecar`) "
+              "mapping regional organism rosters onto five physical archetypes (`submerged_mat`, `floating_mat`, "
+              "`bank_locker`, `porous_dam`, `mobile_disturber`) and human mechanical/chemical clearing overrides "
+              "(extra Manning n, ref:arcement1989; cross-section blockage, ref:chow1959; Beer-Lambert light and "
+              "herbicide decay BOD pulse, ref:chapra2008qual2k, ref:chapra1997)",
+              "engine and plug-in built and unit-tested; regional organism rosters (`biology.toml`) and held-out "
+              "stage/turbidity/DO field checks still to be sourced region by region", "#276"),
 )

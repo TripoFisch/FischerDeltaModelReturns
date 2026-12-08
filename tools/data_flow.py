@@ -249,7 +249,7 @@ def draw() -> str:
     box(675, 890, 452, 124, "Math library: fdmr-math (Rust)", [
         ("crates/fdmr-math, called from Python through crates/fdmr-py", "code"),
         ("Pure calculation, nothing about any place: wave routing,", "body"),
-        ("Saint-Venant, shallow 2-D, dispersion, salinity, decay.", "body"),
+        ("Saint-Venant, shallow 2-D, dispersion, salinity, decay, biology.", "body"),
         ("The same code runs in the viewer, as WebAssembly.", "muted"),
     ], stroke=RETICLE, title_fill=RETICLE)
 

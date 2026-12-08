@@ -1,6 +1,6 @@
 # The bloom forecast's rules against the surveys (issue #28)
 
-The bloom forecast (`regions/sf-bay-delta/blooms.toml`, applied by `fdmr_runner.blooms`) classes water as unlikely, possible or likely to favour *Microcystis* from its temperature and salinity. Its thresholds come from the literature, not from these data, so both checks here are out of sample. Each sample takes the forecast's class from its own measured temperature and salinity, and the classes are compared by what was found in them. Intervals are 95%, from 2000 bootstrap resamples of sampling days (samples taken on one day are not independent).
+The bloom forecast (`regions/sf-bay-delta/blooms.toml`, applied by `fdmr_plugins.biology.blooms`) classes water as unlikely, possible or likely to favour *Microcystis* from its temperature and salinity. Its thresholds come from the literature, not from these data, so both checks here are out of sample. Each sample takes the forecast's class from its own measured temperature and salinity, and the classes are compared by what was found in them. Intervals are 95%, from 2000 bootstrap resamples of sampling days (samples taken on one day are not independent).
 
 | Script | Data | Compares the classes by |
 |---|---|---|

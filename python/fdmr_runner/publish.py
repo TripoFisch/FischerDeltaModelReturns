@@ -236,12 +236,14 @@ def _write(path: Path, data: dict) -> None:
 def derived(region_dir: Path, cdir: Path, index: dict, store: Store, problems: list[dict]) -> None:
     """What follows from a cycle's water, written beside its index and named
     in it: what is drawn over the water (X2, the stations' readings against
-    the model; fdmr_runner.overlays), the sturgeon forecast (fdmr_runner.fishing,
-    #19), the bloom forecast (fdmr_runner.blooms, #28) and the water against
-    its flood stages (fdmr_runner.flood, #48). Each is the region's where it
-    is set up for it. One that fails is a problem, and the water is published
-    whatever happens to it."""
-    from . import blooms, fishing, flood, overlays
+    the model; fdmr_runner.overlays), the sturgeon forecast
+    (fdmr_plugins.biology.fishing, #19), the bloom forecast
+    (fdmr_plugins.biology.blooms, #28) and the water against its flood stages
+    (fdmr_runner.flood, #48). Each is the region's where it is set up for it.
+    One that fails is a problem, and the water is published whatever happens to it."""
+    from fdmr_plugins import biology
+
+    from . import flood, overlays
 
     def ov():
         return overlays.build(region_dir, cdir, index, store, int(time.time()))
@@ -255,8 +257,8 @@ def derived(region_dir: Path, cdir: Path, index: dict, store: Store, problems: l
         return out
 
     for key, step, make in (("overlays", "overlays", ov),
-                            ("fishing", "fishing forecast", lambda: fishing.forecast(region_dir, cdir, index)),
-                            ("blooms", "bloom forecast", lambda: blooms.forecast(region_dir, cdir, index)),
+                            ("fishing", "fishing forecast", lambda: biology.fishing_forecast(region_dir, cdir, index)),
+                            ("blooms", "bloom forecast", lambda: biology.bloom_forecast(region_dir, cdir, index)),
                             ("flood", "flood stages", fl)):
         try:
             out = make()
