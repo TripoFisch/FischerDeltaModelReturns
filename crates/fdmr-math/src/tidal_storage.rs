@@ -347,8 +347,9 @@ mod tests {
         let v_sh = area_sh * (z0 - bed_sh);
         let (sc0, ss0) = (12.0, 8.5);
         let m_before = v_ch * sc0 + v_sh * ss0;
-        let (sc1, ss1) =
-            step_shoal_capacitor(v_ch, sc0, area_sh, bed_sh, z0, 0.8, ss0, 10_800.0, 0.6, 900.0);
+        let (sc1, ss1) = step_shoal_capacitor(
+            v_ch, sc0, area_sh, bed_sh, z0, 0.8, ss0, 10_800.0, 0.6, 900.0,
+        );
         let m_after = v_ch * sc1 + v_sh * ss1;
         assert!(((m_after - m_before) / m_before).abs() < 1e-14);
     }

@@ -1041,8 +1041,7 @@ impl SideCar {
             let fine_clog_rate = 0.008 + 0.18 * env.ssc_kg_m3.max(0.0);
             self.clean_gravel_state =
                 (self.clean_gravel_state * (-fine_clog_rate * dt).exp()).clamp(0.05, 1.0);
-            self.redd_scour_hazard =
-                (self.redd_scour_hazard * (-0.07 * dt).exp()).clamp(0.0, 1.0);
+            self.redd_scour_hazard = (self.redd_scour_hazard * (-0.07 * dt).exp()).clamp(0.0, 1.0);
         }
 
         let bed_light = self.evaluate(env).effective_bed_light_fraction;
@@ -1170,8 +1169,7 @@ pub fn step_benthic_filter(
     let ku = params.ku_l_g_day_20c.max(0.0) * tf;
     let ir = params.ingestion_g_g_day_20c.max(0.0) * tf * ingest_throttle;
     let ae = params.assimilation_efficiency.clamp(0.0, 1.0);
-    let influx =
-        phi_open * (ku * dissolved_ug_l.max(0.0) + ae * ir * particulate_ug_g.max(0.0));
+    let influx = phi_open * (ku * dissolved_ug_l.max(0.0) + ae * ir * particulate_ug_g.max(0.0));
 
     let c0 = tissue_ug_g_dry.max(0.0);
     let c_new = if dt > 0.0 {

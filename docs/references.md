@@ -1494,8 +1494,8 @@ Used in:
 - `crates/fdmr-math/src/biology.rs:38`: demand into an in-stream concentration pulse (Chapra 1997, ref:chapra1997).
 - `crates/fdmr-math/src/biology.rs:327`: released if full biomass (`state == 1.0`) decays in place after chemical herbicide spraying (ref:chapra1997).
 - `crates/fdmr-math/src/biology.rs:632`: dumping the dead organic biomass as an acute BOD pulse into dissolved oxygen (ref:chapra1997).
-- `crates/fdmr-math/src/biology.rs:1066`: `ref:presser2013se`, `ref:chapra1997`): species- and place-blind.
-- `crates/fdmr-math/src/biology.rs:1111`: benthic filter feeder (`ref:presser2013se`, `ref:chapra1997`).
+- `crates/fdmr-math/src/biology.rs:1065`: `ref:presser2013se`, `ref:chapra1997`): species- and place-blind.
+- `crates/fdmr-math/src/biology.rs:1110`: benthic filter feeder (`ref:presser2013se`, `ref:chapra1997`).
 - `crates/fdmr-math/src/fate.rs:26`: Chapra 1997, ref:chapra1997);
 - `crates/fdmr-math/src/fate.rs:30`: Chapra 1997 Lecture 21, ref:chapra1997), reaeration by O'Connor and
 - `crates/fdmr-math/src/fate.rs:595`: Streeter-Phelps sag over the step (`sag`; Chapra 1997, ref:chapra1997).
@@ -4655,8 +4655,8 @@ Checked: Full text read (open access), pp. 10-28 and Tables 1-2, 1 Dec 2026
 
 Used in:
 
-- `crates/fdmr-math/src/biology.rs:1066`: `ref:presser2013se`, `ref:chapra1997`): species- and place-blind.
-- `crates/fdmr-math/src/biology.rs:1111`: benthic filter feeder (`ref:presser2013se`, `ref:chapra1997`).
+- `crates/fdmr-math/src/biology.rs:1065`: `ref:presser2013se`, `ref:chapra1997`): species- and place-blind.
+- `crates/fdmr-math/src/biology.rs:1110`: benthic filter feeder (`ref:presser2013se`, `ref:chapra1997`).
 - `python/fdmr_plugins/biology/biofilters.py:15`: ref:presser2013se, ref:chapra1997): tracks water-column clearance, pseudofeces biodeposition,
 - `python/fdmr_plugins/biology/biofilters.py:138`: using exact two-compartment biokinetic uptake & depuration (ref:presser2013se, ref:chapra1997).
 - `python/fdmr_plugins/registry.py:448`: "Luoma 2013, ref:presser2013se), against EPA's 2016 criterion (ref:epa2016se) or the North "

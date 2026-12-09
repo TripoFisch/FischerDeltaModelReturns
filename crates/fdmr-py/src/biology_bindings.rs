@@ -176,10 +176,7 @@ fn modifiers_dict(py: Python<'_>, m: PhysicalModifiers) -> PyResult<Bound<'_, Py
     out.set_item("cleared_this_tick", m.cleared_this_tick)?;
     out.set_item("benthic_do_demand_mg_l_day", m.benthic_do_demand_mg_l_day)?;
     out.set_item("vertical_migration_m_s", m.vertical_migration_m_s)?;
-    out.set_item(
-        "clean_spawning_gravel_state",
-        m.clean_spawning_gravel_state,
-    )?;
+    out.set_item("clean_spawning_gravel_state", m.clean_spawning_gravel_state)?;
     out.set_item("days_since_scour", m.days_since_scour)?;
     out.set_item("redd_scour_hazard", m.redd_scour_hazard)?;
     out.set_item(
@@ -365,7 +362,7 @@ pub(super) fn bio_step_dissolved_oxygen(
     dt_s: f64,
     reaeration_factor: f64,
 ) -> f64 {
-        step_dissolved_oxygen_column(
+    step_dissolved_oxygen_column(
         do_mg_l,
         water_temp_c,
         velocity_m_s,

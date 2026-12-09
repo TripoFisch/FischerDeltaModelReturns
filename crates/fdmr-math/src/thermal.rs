@@ -77,8 +77,7 @@ pub fn net_surface_heat_flux_kpa(
         * (air_temp_c + 273.15).powi(4)
         * eps_a
         * (1.0 - LONGWAVE_SURFACE_REFLECTION)
-        * (1.0 + CLOUD_LONGWAVE_FACTOR * cloud * cloud)
-        .min(1.03 / eps_a);
+        * (1.0 + CLOUD_LONGWAVE_FACTOR * cloud * cloud).min(1.03 / eps_a);
     let q_lw_out = WATER_LONGWAVE_EMISSIVITY * STEFAN_BOLTZMANN * (water_temp_c + 273.15).powi(4);
     let q_evap = f_wind * (e_sat_w - e_air);
     let q_sens = BOWEN_KPA_PER_C * f_wind * (water_temp_c - air_temp_c);
@@ -208,8 +207,8 @@ mod tests {
 
         // Strong 14 m/s wind with weak salinity gradient mixes upper and lower layers together.
         let (top_windy, bot_windy, _) = step_two_layer_flat_thermal(
-            17.0, 14.5, 17.0, 3.0, 3.0, 1.0, 0.0, 7200.0, 10.0, 10.1, 16.0, 0.80, 14.0, 100.0,
-            0.5, 3600.0,
+            17.0, 14.5, 17.0, 3.0, 3.0, 1.0, 0.0, 7200.0, 10.0, 10.1, 16.0, 0.80, 14.0, 100.0, 0.5,
+            3600.0,
         );
         assert!((top_windy - bot_windy).abs() < (17.0 - 14.5) * 0.65);
     }

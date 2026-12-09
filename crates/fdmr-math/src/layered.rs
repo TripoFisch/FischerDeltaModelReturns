@@ -1127,12 +1127,12 @@ impl Block {
                     diag[k] += h * G * p.manning.powi(2) * u.abs() * (per / a).powf(4.0 / 3.0);
                 }
                 if self.form_drag && u != 0.0 {
-                    let kb_prev = face
-                        .prev
-                        .map_or(0.0, |pf| bend_loss_coeff(face.azimuth, self.faces[pf].azimuth));
-                    let kb_next = face
-                        .next
-                        .map_or(0.0, |nf| bend_loss_coeff(face.azimuth, self.faces[nf].azimuth));
+                    let kb_prev = face.prev.map_or(0.0, |pf| {
+                        bend_loss_coeff(face.azimuth, self.faces[pf].azimuth)
+                    });
+                    let kb_next = face.next.map_or(0.0, |nf| {
+                        bend_loss_coeff(face.azimuth, self.faces[nf].azimuth)
+                    });
                     let k_bend = match (face.prev.is_some(), face.next.is_some()) {
                         (true, true) => 0.5 * (kb_prev + kb_next),
                         (true, false) => kb_prev,
@@ -2230,7 +2230,9 @@ mod form_drag_tests {
                 salinity: vec![1.0, 30.0],
             },
         ];
-        let rep = blk.try_advance(1.0, &b, &b, (15.0, 0.0), (15.0, 0.0)).unwrap();
+        let rep = blk
+            .try_advance(1.0, &b, &b, (15.0, 0.0), (15.0, 0.0))
+            .unwrap();
         assert_eq!(rep.substeps, 4);
         assert!(rep.unstable >= 4);
     }
