@@ -154,6 +154,140 @@ pub fn switch(stored: bool, q: f64, v_near: f64, v_store: f64, dt: f64, rng: &mu
     }
 }
 
+/// Zero-parameter tidal-prism shoal conductance `G = A_bay * h_sill / L_conn`
+/// (m²; `#289`, `ref:boon1975`, `ref:fischer1979`), weighting open-water shoal
+/// exchange across connecting channels without fitted coefficients.
+#[must_use]
+pub fn shoal_prism_conductance(area_m2: f64, sill_depth_m: f64, connector_length_m: f64) -> f64 {
+    if !area_m2.is_finite()
+        || !sill_depth_m.is_finite()
+        || !connector_length_m.is_finite()
+        || area_m2 <= 0.0
+        || sill_depth_m <= 0.0
+        || connector_length_m <= 0.0
+    {
+        return 0.0;
+    }
+    area_m2 * sill_depth_m / connector_length_m
+}
+
+/// Exact mass-conserving, constancy-preserving two-compartment exchange step for an
+/// off-channel tidal-trapping shoal capacitor at fixed host volumes (`#289`, `ref:boon1975`):
+/// updates `(channel_salinity, shoal_salinity)` over `dt_s` under tidal-prism pumping
+/// `0.5 * |area_m2 * dz_dt * share|` plus residual shear/wind turnover `shoal_volume / tau_s`.
+///
+/// Uses the exact two-box exponential relaxation toward the volume-weighted equilibrium
+/// `(V_ch * S_ch + V_sh * S_sh) / (V_ch + V_sh)`, guaranteeing:
+/// 1. Exact inventory conservation `V_ch * S_ch' + V_sh * S_sh' == V_ch * S_ch + V_sh * S_sh`;
+/// 2. Exact constancy preservation (`S_ch == S_sh => S_ch' == S_sh'`);
+/// 3. Unconditional discrete maximum principle (`min(S_ch, S_sh) <= S' <= max(S_ch, S_sh)`).
+#[must_use]
+#[allow(clippy::too_many_arguments)]
+pub fn step_shoal_capacitor(
+    channel_vol_m3: f64,
+    channel_sal: f64,
+    shoal_area_m2: f64,
+    shoal_bed_m: f64,
+    z_prev_m: f64,
+    z_now_m: f64,
+    shoal_sal: f64,
+    tau_s: f64,
+    share: f64,
+    dt_s: f64,
+) -> (f64, f64) {
+    if !dt_s.is_finite()
+        || dt_s <= 0.0
+        || !channel_vol_m3.is_finite()
+        || channel_vol_m3 <= 0.0
+        || !shoal_area_m2.is_finite()
+        || shoal_area_m2 <= 0.0
+        || !tau_s.is_finite()
+        || tau_s <= 0.0
+        || !channel_sal.is_finite()
+        || !shoal_sal.is_finite()
+        || !z_prev_m.is_finite()
+        || !z_now_m.is_finite()
+    {
+        return (channel_sal.max(0.0), shoal_sal.max(0.0));
+    }
+    let w = if share.is_finite() {
+        share.clamp(0.0, 1.0)
+    } else {
+        0.0
+    };
+    let h_mean = (0.5 * (z_prev_m + z_now_m) - shoal_bed_m).max(0.35);
+    let v_shoal = shoal_area_m2 * h_mean;
+    let dv_prism = (w * shoal_area_m2 * (z_now_m - z_prev_m)).abs();
+    let dv_bg = w * (v_shoal / tau_s) * dt_s;
+    let dv_drive = 0.5 * dv_prism + dv_bg;
+    let sc = channel_sal.max(0.0);
+    let ss = shoal_sal.max(0.0);
+    if dv_drive <= 0.0 || (sc - ss).abs() <= f64::EPSILON * sc.max(ss).max(1.0) {
+        return (sc, ss);
+    }
+    let v_eq = (channel_vol_m3 * v_shoal) / (channel_vol_m3 + v_shoal);
+    let dv_exch = -v_eq * (-dv_drive / v_eq).exp_m1();
+    let m_flux = dv_exch * (sc - ss);
+    let sc_new = ((channel_vol_m3 * sc - m_flux) / channel_vol_m3).max(0.0);
+    let ss_new = ((v_shoal * ss + m_flux) / v_shoal).max(0.0);
+    (sc_new, ss_new)
+}
+
+/// Coupled evolving-volume and salt-inventory fill/drain step `(V_ch', S_ch', V_sh', S_sh')`
+/// when a side basin or harbour physically takes `dv_into_shoal_m3 > 0` from the channel
+/// on rising water or returns `dv_into_shoal_m3 < 0` on falling water, followed by symmetric
+/// exchange `dv_bg_m3` (`#289`, `ref:boon1975`).
+///
+/// Conserves both total water `V_ch' + V_sh' == V_ch + V_sh` and total salt
+/// `V_ch' * S_ch' + V_sh' * S_sh' == V_ch * S_ch + V_sh * S_sh` while preserving
+/// uniform concentration (`S_ch == S_sh => S_ch' == S_sh'`).
+#[must_use]
+pub fn step_shoal_fill_drain(
+    channel_vol_m3: f64,
+    channel_sal: f64,
+    shoal_vol_m3: f64,
+    shoal_sal: f64,
+    dv_into_shoal_m3: f64,
+    dv_bg_m3: f64,
+) -> (f64, f64, f64, f64) {
+    let vc0 = channel_vol_m3.max(1e-6);
+    let vs0 = shoal_vol_m3.max(1e-6);
+    let sc0 = channel_sal.max(0.0);
+    let ss0 = shoal_sal.max(0.0);
+    let dv = if dv_into_shoal_m3.is_finite() {
+        dv_into_shoal_m3.clamp(-0.85 * vs0, 0.85 * vc0)
+    } else {
+        0.0
+    };
+    let (vc1, mut sc1, vs1, mut ss1) = if dv >= 0.0 {
+        let vc_new = vc0 - dv;
+        let vs_new = vs0 + dv;
+        // Outgoing water from channel carries sc0 (channel concentration unchanged); shoal mixes incoming dv * sc0.
+        let ss_fill = (vs0 * ss0 + dv * sc0) / vs_new;
+        (vc_new, sc0, vs_new, ss_fill)
+    } else {
+        let ret = -dv;
+        let vc_new = vc0 + ret;
+        let vs_new = vs0 - ret;
+        // Draining water from shoal carries ss0 (shoal concentration unchanged); channel mixes incoming ret * ss0.
+        let sc_drain = (vc0 * sc0 + ret * ss0) / vc_new;
+        (vc_new, sc_drain, vs_new, ss0)
+    };
+    let bg = if dv_bg_m3.is_finite() {
+        dv_bg_m3.max(0.0)
+    } else {
+        0.0
+    };
+    if bg > 0.0 && (sc1 - ss1).abs() > f64::EPSILON * sc1.max(ss1).max(1.0) {
+        let v_eq = (vc1 * vs1) / (vc1 + vs1);
+        let dv_ex = -v_eq * (-bg / v_eq).exp_m1();
+        let mf = dv_ex * (sc1 - ss1);
+        sc1 = ((vc1 * sc1 - mf) / vc1).max(0.0);
+        ss1 = ((vs1 * ss1 + mf) / vs1).max(0.0);
+    }
+    (vc1, sc1, vs1, ss1)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -266,5 +400,44 @@ mod tests {
         let share = most as f64 / n as f64;
         assert!((share - 0.095).abs() < 0.01, "{share}");
         assert_eq!(stored.iter().filter(|&&p| p).count(), 0);
+    }
+
+    #[test]
+    fn shoal_conductance_and_capacitor_conserve_salt_to_machine_precision() {
+        let g_a = shoal_prism_conductance(38.0e6, 2.2, 3_100.0);
+        let g_b = shoal_prism_conductance(19.0e6, 1.7, 3_600.0);
+        let w = g_a / (g_a + g_b);
+        assert!((w - 0.750_4).abs() < 1e-3);
+
+        let v_ch = 5.0e6;
+        let area_sh = 38.0e6;
+        let bed_sh = -1.5;
+        let z0 = 0.5;
+        let z1 = 0.8;
+        let v_sh = area_sh * (0.5 * (z0 + z1) - bed_sh);
+        let (sc0, ss0) = (12.0, 8.5);
+        let m_before = v_ch * sc0 + v_sh * ss0;
+        let (sc1, ss1) = step_shoal_capacitor(
+            v_ch, sc0, area_sh, bed_sh, z0, z1, ss0, 10_800.0, 0.6, 900.0,
+        );
+        let m_after = v_ch * sc1 + v_sh * ss1;
+        assert!(((m_after - m_before) / m_before).abs() < 1e-14);
+        assert!(sc1 < sc0 && ss1 > ss0 && sc1 > ss1);
+
+        // Constancy preservation: equal channel and shoal salinity NEVER creates a false difference!
+        let (sc_eq, ss_eq) = step_shoal_capacitor(
+            v_ch, 10.0, area_sh, bed_sh, z0, z1, 10.0, 10_800.0, 0.8, 900.0,
+        );
+        assert_eq!(sc_eq, 10.0);
+        assert_eq!(ss_eq, 10.0);
+
+        // Coupled evolving-volume fill/drain conserves water, salt, and uniform salinity simultaneously!
+        let (vc_f, sc_f, vs_f, ss_f) = step_shoal_fill_drain(5.0e6, 10.0, 8.0e6, 10.0, 1.2e6, 3.0e5);
+        assert!((vc_f + vs_f - 13.0e6).abs() < 1e-9);
+        assert!((sc_f - 10.0).abs() < 1e-14 && (ss_f - 10.0).abs() < 1e-14);
+        let (vc_g, sc_g, vs_g, ss_g) = step_shoal_fill_drain(5.0e6, 18.0, 8.0e6, 6.0, 1.2e6, 3.0e5);
+        let m0_g = 5.0e6 * 18.0 + 8.0e6 * 6.0;
+        let m1_g = vc_g * sc_g + vs_g * ss_g;
+        assert!(((m1_g - m0_g) / m0_g).abs() < 1e-14);
     }
 }

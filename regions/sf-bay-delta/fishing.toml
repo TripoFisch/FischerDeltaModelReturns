@@ -79,6 +79,37 @@ caught_temperature_c = [9.0, 24.0]
 # timescale are FDMR's reading; not calibrated.
 migration_rivers = ["river", "san_joaquin"]
 migration_rise_m3s = 40.0
+default_legal_mode = "catch_and_release_only"
+
+[white_sturgeon.legal_zones.bay]
+mode = "catch_and_release_only"
+inseason_check_required = true
+note = "Catch and release only under CESA candidate rules; closed 1 July to 30 September (ref:cdfw_sturgeon_regs)."
+
+[white_sturgeon.legal_zones.delta]
+mode = "catch_and_release_only"
+inseason_check_required = true
+note = "Catch and release only; check CDFW upper-Bay/Delta seasonal closure boundaries (ref:cdfw_sturgeon_regs)."
+
+[white_sturgeon.evolutionary_cues]
+spawns_after_bed_scour = true
+primary_prey_guild = "potamocorbula_amurensis"
+# Days after winter/spring flood scour flushes fine silt from river spawning gravel (#294, ref:heublein2017).
+post_scour_window_days = [2.0, 21.0]
+# Benthic barbel/electroreceptor feeder feeds well in turbid water [clear_cautious, prime_max, extreme_mud], mg/L (ref:patton2020).
+optic_ssc_mg_l = [18.0, 240.0, 700.0]
+# Active tidal bottom current moving scent across shoals [min, max], m/s (ref:chow1959).
+bite_current_m_s = [0.18, 1.15]
+# Dissolved oxygen comfort floor, mg/L (ref:chapra1997).
+min_do_mg_l = 4.5
+# Mild ENSO sensitivity for long-lived estuarine benthic resident per degC ONI (#294, ref:cpc_enso).
+oni_sensitivity = -0.03
+# Coastal upwelling herring/shrimp forage boost (#294).
+upwelling_sensitivity = 0.08
+# Multi-year drought depresses spawning recruitment while concentrating adults over brackish clam beds (#294, ref:sellheim2022).
+drought_sensitivity = -0.18
+# Yolo/floodplain drain invertebrate prey boost (#294).
+floodplain_prey_boost = 0.40
 
 [green_sturgeon]
 kind = "protected"   # to avoid: its places flagged (fdmr_plugins.biology.fishing)
@@ -152,6 +183,28 @@ salinity_bands = [
   { below = 0.5, score = 0.5, score_in_migration = 1.0 },
   { below = 99.0, score = 1.0, score_in_migration = 0.5 },
 ]
+default_legal_mode = "open_retention"
+
+[striped_bass.evolutionary_cues]
+# Pelagic open-water broadcast spawner: eggs stay suspended in gently moving current, NOT a gravel-scour spawner (ref:hassler1988).
+spawns_after_bed_scour = false
+primary_prey_guild = "threadfin_shad_anchovy_smelt"
+# Unused post-scour window kept bounded for schema completeness, days (#294).
+post_scour_window_days = [4.0, 14.0]
+# Visual/lateral-line ambush predator along mudlines and riprap breaks [clear, prime_mudline, mud_blowout], mg/L (ref:cloern1987).
+optic_ssc_mg_l = [12.0, 95.0, 260.0]
+# Moving tidal current window across points and shoal edges [min, max], m/s (ref:chow1959).
+bite_current_m_s = [0.25, 1.30]
+# Dissolved oxygen floor for active pelagic chase, mg/L (ref:hassler1988).
+min_do_mg_l = 5.0
+# Warm coastal anomalies mildly expand bay/coastal forage residence per degC ONI (#294, ref:cpc_enso).
+oni_sensitivity = 0.05
+# Coastal upwelling anchovy forage sensitivity (#294).
+upwelling_sensitivity = 0.10
+# Drought low-flow water-clarity shift (#294).
+drought_sensitivity = -0.10
+# Floodplain drain baitfish flush boost (#294).
+floodplain_prey_boost = 0.55
 
 [american_shad]
 kind = "target"
@@ -187,6 +240,30 @@ salinity_bands = [
   { below = 0.5, score = 1.0 },
   { below = 99.0, score = 0.2 },
 ]
+# Active spawning run months in freshwater rivers (May-July, ref:stevens1987).
+migration_months = [5, 6, 7]
+default_legal_mode = "open_retention"
+
+[american_shad.evolutionary_cues]
+# Pelagic mainstem current spawner over sand/pebble flats after spring peak recedes, not dependent on boulder scour (ref:stevens1987).
+spawns_after_bed_scour = false
+primary_prey_guild = "zooplankton_and_drift_insects"
+# Post-peak settling window, days (#294).
+post_scour_window_days = [5.0, 20.0]
+# Sight-striking plankton/flash feeder shuts down in muddy blowout [clear, prime_green, mud_lockout], mg/L (ref:stevens1987).
+optic_ssc_mg_l = [5.0, 45.0, 110.0]
+# Current seam speed window [min, max], m/s (ref:chow1959).
+bite_current_m_s = [0.35, 1.20]
+# Dissolved oxygen floor, mg/L (ref:chapra1997).
+min_do_mg_l = 5.5
+# Ocean thermal anomaly response per degC ONI (#294, ref:cpc_enso).
+oni_sensitivity = -0.05
+# Coastal upwelling plankton productivity boost (#294).
+upwelling_sensitivity = 0.12
+# Low-flow warm spring drought sensitivity (#294).
+drought_sensitivity = -0.15
+# Floodplain zooplankton export boost (#294).
+floodplain_prey_boost = 0.65
 
 [fall_run_chinook]
 kind = "target"
@@ -223,6 +300,39 @@ temperature_bands = [
   { below = 21.0, score = 0.5 },
   { below = 99.0, score = 0.1 },
 ]
+# Adult fall-run Chinook migration and spawning months (August-December, ref:williams2006, ref:hallock1970).
+migration_months = [8, 9, 10, 11, 12]
+default_legal_mode = "open_retention"
+
+[fall_run_chinook.legal_zones.delta]
+mode = "closed_season"
+inseason_check_required = true
+note = "Check annual 14 CCR 7.40 & CDFW emergency notices: tidal Delta mainstem salmon retention frequently closed even when river sections open (ref:ccr14_740, ref:cdfw2026chinook)."
+
+[fall_run_chinook.legal_zones.river]
+mode = "open_retention"
+inseason_check_required = true
+note = "Check annual 14 CCR 7.40 reach boundaries and dates (16 July to 16 December in 2026 rules, ref:cdfw2026chinook)."
+
+[fall_run_chinook.evolutionary_cues]
+spawns_after_bed_scour = true
+primary_prey_guild = "coastal_krill_anchovy_marine_reserve"
+# Clean flushed tailwater/riffle gravel window in days after freshet scour (#294, ref:williams2006).
+post_scour_window_days = [2.0, 21.0]
+# Visual lure/roe strike clarity window [spooky_clear, prime_green, mud_blowout], mg/L (ref:williams2006).
+optic_ssc_mg_l = [6.0, 55.0, 150.0]
+# River seam holding/strike current speed [min, max], m/s (ref:chow1959).
+bite_current_m_s = [0.30, 1.35]
+# Cold well-oxygenated dissolved-oxygen floor, mg/L (ref:hallock1970).
+min_do_mg_l = 6.0
+# Strong negative El Nino / marine-heatwave forage collapse sensitivity per degC ONI (#294, ref:cpc_enso).
+oni_sensitivity = -0.24
+# Strong positive California Current upwelling krill/anchovy boost (#294).
+upwelling_sensitivity = 0.22
+# Multi-year warm-reservoir drought penalty (#294, ref:williams2006).
+drought_sensitivity = -0.30
+# Floodplain juvenile/prey export factor (#294).
+floodplain_prey_boost = 0.20
 
 [winter_run_chinook]
 kind = "protected"

@@ -1,0 +1,601 @@
+{
+  "wheel_v4_sha256": "87ab921c251e414b8cf4dfe463eacbc6f1f8497a84f211e3ee9bf10a3142ae9a",
+  "build_and_test_wall_s": 21.68,
+  "check_seams": "seams: 17 modules checked, 55 guard words, 0 problems",
+  "pytest": "......                                                                   [100%]\n6 passed in 0.37s",
+  "c67a_200m_cfl_and_zero_alloc_bench": {
+    "n_cells_200m": 362,
+    "n_faces_200m": 365,
+    "courant_param": 0.7,
+    "geometry_dx_summary_m": {
+      "min_overall_face_dx_m": 97.59,
+      "min_port_face_dx_m": 97.59,
+      "min_interior_face_dx_m": 195.18,
+      "median_interior_face_dx_m": 199.683
+    },
+    "v3_allocating_wall_s": 6.6746,
+    "v4_layered_scratch_wall_s": 4.2281,
+    "v3_allocating_cpu_s": 6.6738,
+    "v4_layered_scratch_cpu_s": 4.2276,
+    "wall_speedup_x": 1.579,
+    "cpu_speedup_x": 1.579,
+    "max_abs_level_diff_m": 1.8740564655672642e-12,
+    "max_abs_salinity_diff_psu": 2.0801138589376933e-12,
+    "limiting_face_port_fraction": 1.0,
+    "min_dt_cfl_s": 4.1759,
+    "median_dt_cfl_s": 4.1883,
+    "sample_limiting_faces": [
+      {
+        "step": 0,
+        "face_idx": 364,
+        "dt_cfl_s": 4.2238,
+        "face_dx_m": 99.8,
+        "depth_m": 27.881,
+        "c_ext_m_s": 16.538,
+        "umax_m_s": 0.0009,
+        "is_port_face": true,
+        "ends": [
+          258,
+          -5
+        ]
+      },
+      {
+        "step": 8,
+        "face_idx": 364,
+        "dt_cfl_s": 4.1891,
+        "face_dx_m": 99.8,
+        "depth_m": 27.949,
+        "c_ext_m_s": 16.558,
+        "umax_m_s": 0.1174,
+        "is_port_face": true,
+        "ends": [
+          258,
+          -5
+        ]
+      },
+      {
+        "step": 16,
+        "face_idx": 364,
+        "dt_cfl_s": 4.1784,
+        "face_dx_m": 99.8,
+        "depth_m": 28.048,
+        "c_ext_m_s": 16.588,
+        "umax_m_s": 0.1306,
+        "is_port_face": true,
+        "ends": [
+          258,
+          -5
+        ]
+      },
+      {
+        "step": 23,
+        "face_idx": 364,
+        "dt_cfl_s": 4.2075,
+        "face_dx_m": 99.8,
+        "depth_m": 27.986,
+        "c_ext_m_s": 16.569,
+        "umax_m_s": 0.0335,
+        "is_port_face": true,
+        "ends": [
+          258,
+          -5
+        ]
+      }
+    ]
+  },
+  "c64c_bay_delta_audit_and_2x2": {
+    "elapsed_wall_s": 15.86,
+    "benicia_sensor_and_interface_audit": {
+      "selected_series_source": "USGS_11455780_00095",
+      "mean_obs_us_cm": 22682.1,
+      "interface_0_elevation_navd88_m": {
+        "mean": -0.593,
+        "p05": -2.896,
+        "p95": 1.043
+      },
+      "interface_1_elevation_navd88_m": {
+        "mean": -4.218,
+        "p05": -12.075,
+        "p95": 0.644
+      },
+      "point_layer_probes": {
+        "-2.5m_navd88": {
+          "rmse_us_cm": 10834.32,
+          "daily_mae_us_cm": 8325.04,
+          "bias_us_cm": 8325.04,
+          "mean_obs_us_cm": 22682.09,
+          "mean_mod_us_cm": 31007.13,
+          "layer0_frac": 0.0737,
+          "layer1_frac": 0.41,
+          "layer2_frac": 0.5164,
+          "layer_crossings_14d": 31
+        },
+        "-3.5m_navd88": {
+          "rmse_us_cm": 10893.65,
+          "daily_mae_us_cm": 8677.56,
+          "bias_us_cm": 8677.56,
+          "mean_obs_us_cm": 22682.09,
+          "mean_mod_us_cm": 31359.65,
+          "layer0_frac": 0.029,
+          "layer1_frac": 0.4234,
+          "layer2_frac": 0.5476,
+          "layer_crossings_14d": 27
+        },
+        "-4.5m_navd88": {
+          "rmse_us_cm": 10942.12,
+          "daily_mae_us_cm": 8909.37,
+          "bias_us_cm": 8909.37,
+          "mean_obs_us_cm": 22682.09,
+          "mean_mod_us_cm": 31591.46,
+          "layer0_frac": 0.006,
+          "layer1_frac": 0.4226,
+          "layer2_frac": 0.5714,
+          "layer_crossings_14d": 16
+        },
+        "-5.5m_navd88": {
+          "rmse_us_cm": 11026.67,
+          "daily_mae_us_cm": 9071.35,
+          "bias_us_cm": 9071.35,
+          "mean_obs_us_cm": 22682.09,
+          "mean_mod_us_cm": 31753.44,
+          "layer0_frac": 0.0,
+          "layer1_frac": 0.4033,
+          "layer2_frac": 0.5967,
+          "layer_crossings_14d": 17
+        },
+        "-7.6m_navd88": {
+          "rmse_us_cm": 11448.17,
+          "daily_mae_us_cm": 9743.1,
+          "bias_us_cm": 9743.1,
+          "mean_obs_us_cm": 22682.09,
+          "mean_mod_us_cm": 32425.19,
+          "layer0_frac": 0.0,
+          "layer1_frac": 0.2835,
+          "layer2_frac": 0.7165,
+          "layer_crossings_14d": 23
+        }
+      },
+      "pycnocline_1p5m_sensor_at_minus_3p5m": {
+        "rmse_us_cm": 5491.87,
+        "daily_mae_us_cm": 2580.06,
+        "bias_us_cm": 2029.83,
+        "mean_obs_us_cm": 22682.09,
+        "mean_mod_us_cm": 24711.92
+      },
+      "area_weighted_column": {
+        "rmse_us_cm": 10212.56,
+        "daily_mae_us_cm": 8612.17,
+        "bias_us_cm": 8612.17,
+        "mean_obs_us_cm": 22682.09,
+        "mean_mod_us_cm": 31294.26
+      }
+    },
+    "factorial_2x2_tidally_averaged_q_like_c64b": {
+      "threemile_off_sjr_ktidal_240_c64": {
+        "five_station_mean_rmse_us_cm": 4156.58,
+        "four_inland_mean_rmse_us_cm": 2472.31,
+        "stations": {
+          "benicia_fixed_minus_3p5m": {
+            "rmse_us_cm": 10893.65,
+            "daily_mae_us_cm": 8677.56,
+            "bias_us_cm": 8677.56,
+            "mean_obs_us_cm": 22682.09,
+            "mean_mod_us_cm": 31359.65
+          },
+          "mallard_MAL": {
+            "rmse_us_cm": 2675.32,
+            "daily_mae_us_cm": 1225.0,
+            "bias_us_cm": 227.8,
+            "mean_obs_us_cm": 9356.54,
+            "mean_mod_us_cm": 9584.34
+          },
+          "antioch_ANH": {
+            "rmse_us_cm": 3220.76,
+            "daily_mae_us_cm": 2676.6,
+            "bias_us_cm": 2676.6,
+            "mean_obs_us_cm": 3479.24,
+            "mean_mod_us_cm": 6155.83
+          },
+          "jersey_JER": {
+            "rmse_us_cm": 3473.95,
+            "daily_mae_us_cm": 3264.57,
+            "bias_us_cm": 3264.57,
+            "mean_obs_us_cm": 1158.94,
+            "mean_mod_us_cm": 4423.51
+          },
+          "emmaton_EMM": {
+            "rmse_us_cm": 519.21,
+            "daily_mae_us_cm": 338.71,
+            "bias_us_cm": -157.56,
+            "mean_obs_us_cm": 1047.6,
+            "mean_mod_us_cm": 890.04
+          }
+        },
+        "mallard_flood_ebb_oscillatory_audit": {
+          "flood_rmse_us_cm": 2715.3,
+          "ebb_rmse_us_cm": 2627.6,
+          "flood_bias_us_cm": 1766.0,
+          "ebb_bias_us_cm": -1579.2,
+          "obs_intratidal_std_us_cm": 2408.9,
+          "mod_intratidal_std_us_cm": 756.6,
+          "amplitude_ratio_mod_over_obs": 0.314,
+          "optimal_phase_shift_min": 0,
+          "peak_intratidal_corr": 0.377
+        },
+        "threemile_flux_budget_14d": {
+          "mean_q_sac_to_sjr_m3_s": 0.0,
+          "p05_ebb_to_p95_flood_q_m3_s": [
+            0.0,
+            0.0
+          ],
+          "integrated_advective_salt_sac_to_sjr_tonnes": 0.0,
+          "integrated_dispersive_salt_sac_to_sjr_tonnes": 0.0
+        }
+      },
+      "threemile_off_sjr_ktidal_115": {
+        "five_station_mean_rmse_us_cm": 3537.09,
+        "four_inland_mean_rmse_us_cm": 1697.95,
+        "stations": {
+          "benicia_fixed_minus_3p5m": {
+            "rmse_us_cm": 10893.65,
+            "daily_mae_us_cm": 8677.56,
+            "bias_us_cm": 8677.56,
+            "mean_obs_us_cm": 22682.09,
+            "mean_mod_us_cm": 31359.65
+          },
+          "mallard_MAL": {
+            "rmse_us_cm": 2704.89,
+            "daily_mae_us_cm": 1182.92,
+            "bias_us_cm": 540.53,
+            "mean_obs_us_cm": 9356.54,
+            "mean_mod_us_cm": 9897.06
+          },
+          "antioch_ANH": {
+            "rmse_us_cm": 2006.5,
+            "daily_mae_us_cm": 1235.47,
+            "bias_us_cm": 1235.47,
+            "mean_obs_us_cm": 3479.24,
+            "mean_mod_us_cm": 4714.7
+          },
+          "jersey_JER": {
+            "rmse_us_cm": 1566.74,
+            "daily_mae_us_cm": 1377.84,
+            "bias_us_cm": 1377.84,
+            "mean_obs_us_cm": 1158.94,
+            "mean_mod_us_cm": 2536.78
+          },
+          "emmaton_EMM": {
+            "rmse_us_cm": 513.68,
+            "daily_mae_us_cm": 333.68,
+            "bias_us_cm": -133.3,
+            "mean_obs_us_cm": 1047.6,
+            "mean_mod_us_cm": 914.3
+          }
+        },
+        "mallard_flood_ebb_oscillatory_audit": {
+          "flood_rmse_us_cm": 2916.2,
+          "ebb_rmse_us_cm": 2433.3,
+          "flood_bias_us_cm": 2079.3,
+          "ebb_bias_us_cm": -1267.1,
+          "obs_intratidal_std_us_cm": 2408.9,
+          "mod_intratidal_std_us_cm": 777.9,
+          "amplitude_ratio_mod_over_obs": 0.323,
+          "optimal_phase_shift_min": 0,
+          "peak_intratidal_corr": 0.378
+        },
+        "threemile_flux_budget_14d": {
+          "mean_q_sac_to_sjr_m3_s": 0.0,
+          "p05_ebb_to_p95_flood_q_m3_s": [
+            0.0,
+            0.0
+          ],
+          "integrated_advective_salt_sac_to_sjr_tonnes": 0.0,
+          "integrated_dispersive_salt_sac_to_sjr_tonnes": 0.0
+        }
+      },
+      "threemile_on_sjr_ktidal_240": {
+        "five_station_mean_rmse_us_cm": 3774.25,
+        "four_inland_mean_rmse_us_cm": 1994.4,
+        "stations": {
+          "benicia_fixed_minus_3p5m": {
+            "rmse_us_cm": 10893.65,
+            "daily_mae_us_cm": 8677.56,
+            "bias_us_cm": 8677.56,
+            "mean_obs_us_cm": 22682.09,
+            "mean_mod_us_cm": 31359.65
+          },
+          "mallard_MAL": {
+            "rmse_us_cm": 2699.32,
+            "daily_mae_us_cm": 1207.43,
+            "bias_us_cm": 378.42,
+            "mean_obs_us_cm": 9356.54,
+            "mean_mod_us_cm": 9734.96
+          },
+          "antioch_ANH": {
+            "rmse_us_cm": 2388.28,
+            "daily_mae_us_cm": 1736.88,
+            "bias_us_cm": 1736.88,
+            "mean_obs_us_cm": 3479.24,
+            "mean_mod_us_cm": 5216.11
+          },
+          "jersey_JER": {
+            "rmse_us_cm": 2277.13,
+            "daily_mae_us_cm": 2093.04,
+            "bias_us_cm": 2093.04,
+            "mean_obs_us_cm": 1158.94,
+            "mean_mod_us_cm": 3251.98
+          },
+          "emmaton_EMM": {
+            "rmse_us_cm": 612.85,
+            "daily_mae_us_cm": 380.38,
+            "bias_us_cm": 238.65,
+            "mean_obs_us_cm": 1047.6,
+            "mean_mod_us_cm": 1286.25
+          }
+        },
+        "mallard_flood_ebb_oscillatory_audit": {
+          "flood_rmse_us_cm": 2820.8,
+          "ebb_rmse_us_cm": 2549.2,
+          "flood_bias_us_cm": 1917.4,
+          "ebb_bias_us_cm": -1429.5,
+          "obs_intratidal_std_us_cm": 2408.9,
+          "mod_intratidal_std_us_cm": 767.8,
+          "amplitude_ratio_mod_over_obs": 0.319,
+          "optimal_phase_shift_min": 0,
+          "peak_intratidal_corr": 0.374
+        },
+        "threemile_flux_budget_14d": {
+          "mean_q_sac_to_sjr_m3_s": 44.52,
+          "p05_ebb_to_p95_flood_q_m3_s": [
+            19.6,
+            63.4
+          ],
+          "integrated_advective_salt_sac_to_sjr_tonnes": 26552.9,
+          "integrated_dispersive_salt_sac_to_sjr_tonnes": -37792.6
+        }
+      },
+      "threemile_on_sjr_ktidal_115_c64b": {
+        "five_station_mean_rmse_us_cm": 3274.76,
+        "four_inland_mean_rmse_us_cm": 1370.04,
+        "stations": {
+          "benicia_fixed_minus_3p5m": {
+            "rmse_us_cm": 10893.65,
+            "daily_mae_us_cm": 8677.56,
+            "bias_us_cm": 8677.56,
+            "mean_obs_us_cm": 22682.09,
+            "mean_mod_us_cm": 31359.65
+          },
+          "mallard_MAL": {
+            "rmse_us_cm": 2748.67,
+            "daily_mae_us_cm": 1199.76,
+            "bias_us_cm": 705.22,
+            "mean_obs_us_cm": 9356.54,
+            "mean_mod_us_cm": 10061.76
+          },
+          "antioch_ANH": {
+            "rmse_us_cm": 1448.45,
+            "daily_mae_us_cm": 678.34,
+            "bias_us_cm": 100.16,
+            "mean_obs_us_cm": 3479.24,
+            "mean_mod_us_cm": 3579.39
+          },
+          "jersey_JER": {
+            "rmse_us_cm": 722.08,
+            "daily_mae_us_cm": 465.03,
+            "bias_us_cm": 465.03,
+            "mean_obs_us_cm": 1158.94,
+            "mean_mod_us_cm": 1623.97
+          },
+          "emmaton_EMM": {
+            "rmse_us_cm": 560.96,
+            "daily_mae_us_cm": 347.05,
+            "bias_us_cm": 153.48,
+            "mean_obs_us_cm": 1047.6,
+            "mean_mod_us_cm": 1201.08
+          }
+        },
+        "mallard_flood_ebb_oscillatory_audit": {
+          "flood_rmse_us_cm": 3040.1,
+          "ebb_rmse_us_cm": 2360.8,
+          "flood_bias_us_cm": 2244.6,
+          "ebb_bias_us_cm": -1103.2,
+          "obs_intratidal_std_us_cm": 2408.9,
+          "mod_intratidal_std_us_cm": 790.5,
+          "amplitude_ratio_mod_over_obs": 0.328,
+          "optimal_phase_shift_min": 0,
+          "peak_intratidal_corr": 0.375
+        },
+        "threemile_flux_budget_14d": {
+          "mean_q_sac_to_sjr_m3_s": 44.52,
+          "p05_ebb_to_p95_flood_q_m3_s": [
+            19.6,
+            63.4
+          ],
+          "integrated_advective_salt_sac_to_sjr_tonnes": 23802.6,
+          "integrated_dispersive_salt_sac_to_sjr_tonnes": -13771.5
+        }
+      }
+    },
+    "continuity_exact_tidal_prism_excursion": {
+      "threemile_on_sjr_ktidal_115_with_tidal_prism": {
+        "five_station_mean_rmse_us_cm": 5103.26,
+        "four_inland_mean_rmse_us_cm": 3655.66,
+        "stations": {
+          "benicia_fixed_minus_3p5m": {
+            "rmse_us_cm": 10893.65,
+            "daily_mae_us_cm": 8677.56,
+            "bias_us_cm": 8677.56,
+            "mean_obs_us_cm": 22682.09,
+            "mean_mod_us_cm": 31359.65
+          },
+          "mallard_MAL": {
+            "rmse_us_cm": 5535.21,
+            "daily_mae_us_cm": 3901.06,
+            "bias_us_cm": 3901.06,
+            "mean_obs_us_cm": 9356.54,
+            "mean_mod_us_cm": 13257.6
+          },
+          "antioch_ANH": {
+            "rmse_us_cm": 3916.92,
+            "daily_mae_us_cm": 3038.24,
+            "bias_us_cm": 3038.24,
+            "mean_obs_us_cm": 3479.24,
+            "mean_mod_us_cm": 6517.48
+          },
+          "jersey_JER": {
+            "rmse_us_cm": 1835.91,
+            "daily_mae_us_cm": 1136.35,
+            "bias_us_cm": 1136.35,
+            "mean_obs_us_cm": 1158.94,
+            "mean_mod_us_cm": 2295.29
+          },
+          "emmaton_EMM": {
+            "rmse_us_cm": 3334.61,
+            "daily_mae_us_cm": 2696.96,
+            "bias_us_cm": 2696.96,
+            "mean_obs_us_cm": 1047.6,
+            "mean_mod_us_cm": 3744.56
+          }
+        },
+        "mallard_flood_ebb_oscillatory_audit": {
+          "flood_rmse_us_cm": 6481.0,
+          "ebb_rmse_us_cm": 4157.7,
+          "flood_bias_us_cm": 5503.5,
+          "ebb_bias_us_cm": 2018.5,
+          "obs_intratidal_std_us_cm": 2408.9,
+          "mod_intratidal_std_us_cm": 2531.8,
+          "amplitude_ratio_mod_over_obs": 1.051,
+          "optimal_phase_shift_min": -240,
+          "peak_intratidal_corr": 0.887
+        },
+        "threemile_flux_budget_14d": {
+          "mean_q_sac_to_sjr_m3_s": 44.78,
+          "p05_ebb_to_p95_flood_q_m3_s": [
+            -868.1,
+            729.5
+          ],
+          "integrated_advective_salt_sac_to_sjr_tonnes": 91138.4,
+          "integrated_dispersive_salt_sac_to_sjr_tonnes": -4160.2
+        }
+      }
+    }
+  },
+  "c66b_c67b_waves_and_turbidity_budget": {
+    "elapsed_wall_s": 0.15,
+    "sf_bar_46237_ablation_and_residuals": {
+      "n_hours": 335,
+      "raw_tide_nonfinite_dz_hours": 0,
+      "u0_dz_sanity_max_diff_m": 0.0,
+      "u0_ablation_rmse_m": {
+        "shoaling_only_no_friction_const_depth": 0.7665,
+        "shoaling_plus_tidal_depth_no_friction": 0.766,
+        "shoaling_plus_shelf_friction_const_depth": 0.423,
+        "shoaling_plus_shelf_friction_plus_tidal_depth_U0_benchmark": 0.4178,
+        "travel_time_lagged_U0": 0.4176
+      },
+      "current_on_doppler_rmse_m": {
+        "doppler_with_raw_dz_nan_guarded": 0.4189,
+        "doppler_with_repaired_monotonic_dz": 0.4199,
+        "travel_time_lagged_doppler": 0.4197
+      },
+      "signed_residual_pred_minus_obs_audit": {
+        "u0_mean_bias_all_m": 0.2015,
+        "doppler_mean_bias_all_m": 0.2022,
+        "u0_mean_bias_opposing_ebb_m": 0.1018,
+        "doppler_mean_bias_opposing_ebb_m": 0.1739,
+        "u0_mean_bias_following_flood_m": 0.0095,
+        "doppler_mean_bias_following_flood_m": -0.0487,
+        "corr_u0_residual_vs_u_par": -0.002,
+        "corr_doppler_residual_vs_u_par": -0.1,
+        "corr_u0_residual_vs_cos_angle": 0.012
+      }
+    },
+    "columbia_bar_46243_ablation_and_residuals": {
+      "n_hours": 336,
+      "raw_tide_nonfinite_dz_hours": 0,
+      "u0_dz_sanity_max_diff_m": 0.0,
+      "u0_ablation_rmse_m": {
+        "shoaling_only_no_friction_const_depth": 0.6854,
+        "shoaling_plus_tidal_depth_no_friction": 0.6854,
+        "shoaling_plus_shelf_friction_const_depth": 0.4618,
+        "shoaling_plus_shelf_friction_plus_tidal_depth_U0_benchmark": 0.4734,
+        "travel_time_lagged_U0": 0.4739
+      },
+      "current_on_doppler_rmse_m": {
+        "doppler_with_raw_dz_nan_guarded": 0.4976,
+        "doppler_with_repaired_monotonic_dz": 0.4967,
+        "travel_time_lagged_doppler": 0.4954
+      },
+      "signed_residual_pred_minus_obs_audit": {
+        "u0_mean_bias_all_m": -0.0347,
+        "doppler_mean_bias_all_m": -0.0156,
+        "u0_mean_bias_opposing_ebb_m": -0.0371,
+        "doppler_mean_bias_opposing_ebb_m": 0.1437,
+        "u0_mean_bias_following_flood_m": 0.0026,
+        "doppler_mean_bias_following_flood_m": -0.1415,
+        "corr_u0_residual_vs_u_par": 0.042,
+        "corr_doppler_residual_vs_u_par": -0.28,
+        "corr_u0_residual_vs_cos_angle": 0.297
+      }
+    },
+    "mallard_turbidity_observational_phase_test": {
+      "mean_obs_ntu": 10.95,
+      "std_obs_ntu": 3.01,
+      "peak_tau_tidal_pa": 1.026,
+      "corr_obs_ntu_vs_tau_tidal": -0.088,
+      "corr_dntu_dt_vs_tau_excess": -0.025,
+      "corr_obs_ntu_vs_flood_excursion": 0.06,
+      "corr_obs_ntu_vs_obs_ec": 0.275
+    },
+    "mallard_turbidity_2x2_local_shear_vs_etm_import": {
+      "waves_and_clams_only_c66_baseline": {
+        "mean_mod_ntu": 3.36,
+        "all_14d_rmse_ntu": 8.168,
+        "heldout_week2_rmse_ntu": 8.739,
+        "corr_with_obs": 0.01,
+        "cumulative_local_eroded_g_m2": 6.3,
+        "cumulative_net_boundary_import_g_m2": 450.6,
+        "final_bed_inventory_g_m2": 1330.3,
+        "mass_closure_rel_err": 5.07e-16
+      },
+      "local_wave_current_shear_only": {
+        "mean_mod_ntu": 7.08,
+        "all_14d_rmse_ntu": 5.526,
+        "heldout_week2_rmse_ntu": 6.798,
+        "corr_with_obs": -0.018,
+        "cumulative_local_eroded_g_m2": 1044.2,
+        "cumulative_net_boundary_import_g_m2": -88.2,
+        "final_bed_inventory_g_m2": 763.8,
+        "mass_closure_rel_err": 1.4e-15
+      },
+      "boundary_etm_flood_import_only": {
+        "mean_mod_ntu": 5.33,
+        "all_14d_rmse_ntu": 6.416,
+        "heldout_week2_rmse_ntu": 7.129,
+        "corr_with_obs": 0.024,
+        "cumulative_local_eroded_g_m2": 6.3,
+        "cumulative_net_boundary_import_g_m2": 713.7,
+        "final_bed_inventory_g_m2": 1587.4,
+        "mass_closure_rel_err": 0.0
+      },
+      "combined_wave_current_shear_plus_etm_import": {
+        "mean_mod_ntu": 8.19,
+        "all_14d_rmse_ntu": 4.676,
+        "heldout_week2_rmse_ntu": 5.662,
+        "corr_with_obs": 0.001,
+        "cumulative_local_eroded_g_m2": 1044.2,
+        "cumulative_net_boundary_import_g_m2": 67.9,
+        "final_bed_inventory_g_m2": 915.8,
+        "mass_closure_rel_err": 1.14e-15
+      }
+    }
+  },
+  "c65b_launched_pid": 22777,
+  "c65_files_now": [
+    "arm1_dx750_picard_fixed_physics.json",
+    "arm2_dx750_anderson_fixed_physics.json",
+    "arm5_dx750_anderson_perlayer_mouth.json",
+    "arm6_dx750_anderson_perlayer_fresh_harbours_sponge.json",
+    "arm7_dx750_anderson_perlayer_spunup_harbours.json"
+  ]
+}

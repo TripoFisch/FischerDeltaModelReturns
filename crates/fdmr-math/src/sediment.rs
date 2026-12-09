@@ -250,15 +250,22 @@ impl TwoSpeedSedimentChain {
         if !dt_s.is_finite() || dt_s <= 0.0 || n == 0 {
             return Vec::new();
         }
-        let mut incoming_fines_kg = upstream_fines_in_kg_s.max(0.0) * dt_s;
         let mut incoming_coarse_kg = upstream_coarse_in_kg_s.max(0.0) * dt_s;
-        self.cumulative_fines_in_kg += incoming_fines_kg;
+        let upstream_fines_rate_kg_s = upstream_fines_in_kg_s.max(0.0);
+        self.cumulative_fines_in_kg += upstream_fines_rate_kg_s * dt_s;
         self.cumulative_coarse_in_kg += incoming_coarse_kg;
 
         let solid_density_bulk =
             RHO_SEDIMENT_KG_M3 * (1.0 - self.params.bed_porosity.clamp(0.0, 0.85));
-        let mut diagnostics = Vec::with_capacity(n);
+        let mut bed_mass_before = vec![0.0_f64; n];
+        let mut area_beds = vec![1.0_f64; n];
+        let mut vol_waters = vec![1.0_f64; n];
+        let mut depths = vec![2.0_f64; n];
+        let mut flush_rates = vec![0.0_f64; n];
+        let mut dam_fines_passes = vec![1.0_f64; n];
+        let mut exported_coarses = vec![0.0_f64; n];
 
+        // Phase 1: Local bed erosion/deposition and cell-to-cell coarse bedload (CFL-limited).
         for i in 0..n {
             let hyd = hydraulics.get(i).copied().unwrap_or(ReachHydraulics {
                 length_m: 1_000.0,
@@ -271,15 +278,15 @@ impl TwoSpeedSedimentChain {
             let area_bed = (hyd.length_m.max(1.0) * hyd.width_m.max(0.1)).max(1.0);
             let vol_water = (area_bed * hyd.depth_m.max(0.05)).max(1.0);
             let tau_b = reach_bed_shear_pa(&hyd, &bio);
+            area_beds[i] = area_bed;
+            vol_waters[i] = vol_water;
+            depths[i] = hyd.depth_m;
 
             let r = &mut self.reaches[i];
-            let bed_mass_before = r.bed_fines_kg + r.bed_coarse_kg;
-
-            // 1. Add upstream inflows
-            r.susp_fines_kg += incoming_fines_kg;
+            bed_mass_before[i] = r.bed_fines_kg + r.bed_coarse_kg;
             r.bed_coarse_kg += incoming_coarse_kg;
 
-            // 2. Cohesive fine bed erosion / resuspension + deposition (Partheniades 1965)
+            // Cohesive fine bed erosion / resuspension + deposition (Partheniades 1965)
             let tau_ce_eff =
                 self.params.fines_tau_erode_pa + 0.25 * bio.delta_critical_shear_pa.max(0.0);
             let erode_flux = if tau_b > tau_ce_eff && tau_ce_eff > 0.0 {
@@ -307,17 +314,12 @@ impl TwoSpeedSedimentChain {
             r.susp_fines_kg -= deposited_fines;
             r.bed_fines_kg += deposited_fines;
 
-            // 3. Fast washload advection out of reach (throttled slightly only if an intact dam traps reservoir fines)
             let intact = r.dam.map_or(0.0, |d| d.intact_fraction.clamp(0.0, 1.0));
-            let flush_rate = hyd.discharge_m3_s.max(0.0) / vol_water;
-            let raw_advect_share = 1.0 - (-flush_rate * dt_s).exp();
-            let dam_fines_pass = 1.0 - self.params.dam_fines_trap_fraction.clamp(0.0, 1.0) * intact;
-            let exported_fines = r.susp_fines_kg * raw_advect_share * dam_fines_pass;
-            let dam_settled_fines = r.susp_fines_kg * raw_advect_share * (1.0 - dam_fines_pass);
-            r.susp_fines_kg -= exported_fines + dam_settled_fines;
-            r.bed_fines_kg += dam_settled_fines;
+            flush_rates[i] = hyd.discharge_m3_s.max(0.0) / vol_water;
+            dam_fines_passes[i] =
+                1.0 - self.params.dam_fines_trap_fraction.clamp(0.0, 1.0) * intact;
 
-            // 4. Slow coarse bedload wave (Meyer-Peter-Muller, blocked 100% when dam intact_fraction == 1.0)
+            // Slow coarse bedload wave (Meyer-Peter-Muller, blocked 100% when dam intact_fraction == 1.0)
             let coarse_pass = (1.0 - intact).clamp(0.0, 1.0);
             let qb_kg_s = mpm_coarse_bedload_kg_s(
                 tau_b,
@@ -325,31 +327,92 @@ impl TwoSpeedSedimentChain {
                 &self.params,
                 bio.delta_critical_shear_pa,
             ) * coarse_pass;
-            // Limit single-step bedload export to at most 50% of available reach coarse inventory for CFL stability
             let exported_coarse = (qb_kg_s * dt_s).min(0.50 * r.bed_coarse_kg);
             r.bed_coarse_kg -= exported_coarse;
+            exported_coarses[i] = exported_coarse;
+            incoming_coarse_kg = exported_coarse;
+        }
+        self.coastal_exported_coarse_kg += incoming_coarse_kg;
 
-            // 5. Exner bed-elevation update
+        // Phase 2: Simultaneous coupled N-reach washload advection ODE
+        //   dM_0/dt = q_up - k_0 M_0,   dM_i/dt = p_{i-1} k_{i-1} M_{i-1} - k_i M_i
+        // Avoids sequential same-step cascade over-export ((1 - e^{-x})^2 vs exact 1 - (1 + x)e^{-x})
+        // while conserving fine mass to machine precision via pairwise conservative RK4 flux transfers.
+        let max_k_dt = flush_rates
+            .iter()
+            .fold(0.0_f64, |acc, &k| acc.max(k * dt_s));
+        let n_sub = ((max_k_dt / 0.05).ceil() as usize).clamp(1, 4096);
+        let h_sub = dt_s / (n_sub as f64);
+        let mut m_susp: Vec<f64> = self.reaches.iter().map(|r| r.susp_fines_kg).collect();
+        let mut dam_settled = vec![0.0_f64; n];
+        let mut s1 = vec![0.0_f64; n];
+        let mut s2 = vec![0.0_f64; n];
+        let mut s3 = vec![0.0_f64; n];
+        let mut k1 = vec![0.0_f64; n];
+        let mut k2 = vec![0.0_f64; n];
+        let mut k3 = vec![0.0_f64; n];
+        let mut k4 = vec![0.0_f64; n];
+        let mut coastal_fines_step = 0.0_f64;
+
+        let eval_stage = |m_vec: &[f64], dm_dt: &mut [f64]| {
+            let mut in_rate = upstream_fines_rate_kg_s;
+            for i in 0..n {
+                let out_rate = flush_rates[i] * m_vec[i].max(0.0);
+                dm_dt[i] = in_rate - out_rate;
+                in_rate = dam_fines_passes[i] * out_rate;
+            }
+        };
+
+        for _ in 0..n_sub {
+            eval_stage(&m_susp, &mut k1);
+            for i in 0..n {
+                s1[i] = (m_susp[i] + 0.5 * h_sub * k1[i]).max(0.0);
+            }
+            eval_stage(&s1, &mut k2);
+            for i in 0..n {
+                s2[i] = (m_susp[i] + 0.5 * h_sub * k2[i]).max(0.0);
+            }
+            eval_stage(&s2, &mut k3);
+            for i in 0..n {
+                s3[i] = (m_susp[i] + h_sub * k3[i]).max(0.0);
+            }
+            eval_stage(&s3, &mut k4);
+
+            // Pairwise conservative flux integration over h_sub:
+            let mut incoming_sub = upstream_fines_rate_kg_s * h_sub;
+            for i in 0..n {
+                let avail = (m_susp[i] + incoming_sub).max(0.0);
+                let out_avg = (flush_rates[i] * h_sub / 6.0)
+                    * (m_susp[i].max(0.0) + 2.0 * s1[i] + 2.0 * s2[i] + s3[i]);
+                let out_mass = out_avg.clamp(0.0, avail);
+                m_susp[i] = avail - out_mass;
+                let pass_mass = dam_fines_passes[i] * out_mass;
+                dam_settled[i] += out_mass - pass_mass;
+                incoming_sub = pass_mass;
+            }
+            coastal_fines_step += incoming_sub;
+        }
+        self.coastal_exported_fines_kg += coastal_fines_step;
+
+        // Phase 3: Commit suspended & dam-settled fines, Exner bed elevation, and diagnostics.
+        let mut diagnostics = Vec::with_capacity(n);
+        for i in 0..n {
+            let r = &mut self.reaches[i];
+            r.susp_fines_kg = m_susp[i];
+            r.bed_fines_kg += dam_settled[i];
             let bed_mass_after = r.bed_fines_kg + r.bed_coarse_kg;
             r.bed_aggradation_m +=
-                (bed_mass_after - bed_mass_before) / (solid_density_bulk * area_bed);
-
-            let ssc_after = r.susp_fines_kg / vol_water;
+                (bed_mass_after - bed_mass_before[i]) / (solid_density_bulk * area_beds[i]);
+            let ssc_after = r.susp_fines_kg / vol_waters[i];
             let light_bed = bed_light_fraction(
-                hyd.depth_m,
+                depths[i],
                 ssc_after,
                 0.0,
                 DEFAULT_KD_WATER_PER_M,
                 DEFAULT_KD_SSC_M2_PER_KG,
             );
-            diagnostics.push((ssc_after, light_bed, exported_coarse / dt_s));
-
-            incoming_fines_kg = exported_fines;
-            incoming_coarse_kg = exported_coarse;
+            diagnostics.push((ssc_after, light_bed, exported_coarses[i] / dt_s));
         }
-
-        self.coastal_exported_fines_kg += incoming_fines_kg;
-        self.coastal_exported_coarse_kg += incoming_coarse_kg;
         diagnostics
     }
 }
@@ -434,5 +497,54 @@ mod tests {
         let c_expect = c0 + chain.cumulative_coarse_in_kg;
         assert!((chain.total_fines_mass_kg() - f_expect).abs() / f_expect < 1e-12);
         assert!((chain.total_coarse_mass_kg() - c_expect).abs() / c_expect < 1e-12);
+    }
+
+    #[test]
+    fn two_tank_impulse_matches_exact_analytical_cascade() {
+        // Two identical pure-advection tanks (zero settling/erosion) with V = 1000 m^3, Q = 1000 m^3/s, dt = 1 s (x = k * dt = 1.0):
+        // Exact analytical ODE dM_0/dt = -k M_0, dM_1/dt = k M_0 - k M_1 gives:
+        //   M_0(1) = e^{-1},  M_1(1) = 1 * e^{-1},  Export(1) = 1 - 2 e^{-1} = 0.2642411176571153.
+        let mut params = TwoSpeedSedimentParams::default();
+        params.fines_settling_m_s = 0.0;
+        params.partheniades_m_kg_m2_s = 0.0;
+        let reaches = vec![
+            TwoSpeedReachState::new(1.0, 0.0, 0.0, None),
+            TwoSpeedReachState::new(0.0, 0.0, 0.0, None),
+        ];
+        let mut chain = TwoSpeedSedimentChain::new(params, reaches);
+        let hyd = vec![
+            ReachHydraulics {
+                length_m: 100.0,
+                width_m: 5.0,
+                depth_m: 2.0,
+                discharge_m3_s: 1_000.0,
+                manning_n: 0.0,
+            };
+            2
+        ];
+        let bio = vec![SedimentBioModifiers::default(); 2];
+        chain.step(1.0, &hyd, &bio, 0.0, 0.0);
+
+        let e_inv = (-1.0_f64).exp();
+        let exact_export = 1.0 - 2.0 * e_inv;
+        assert!(
+            (chain.reaches[0].susp_fines_kg - e_inv).abs() < 1e-7,
+            "reach 0 expected {}, got {}",
+            e_inv,
+            chain.reaches[0].susp_fines_kg
+        );
+        assert!(
+            (chain.reaches[1].susp_fines_kg - e_inv).abs() < 1e-7,
+            "reach 1 expected {}, got {}",
+            e_inv,
+            chain.reaches[1].susp_fines_kg
+        );
+        assert!(
+            (chain.coastal_exported_fines_kg - exact_export).abs() < 1e-7,
+            "coastal export expected {}, got {}",
+            exact_export,
+            chain.coastal_exported_fines_kg
+        );
+        assert!((chain.total_fines_mass_kg() - 1.0).abs() < 1e-14);
     }
 }

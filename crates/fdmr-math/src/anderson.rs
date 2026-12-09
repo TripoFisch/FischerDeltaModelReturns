@@ -198,7 +198,19 @@ impl AndersonAccelerator {
             let w = relax.clamp(1e-3, 1.0);
             for i in 0..n {
                 let v = (1.0 - w) * x_raw[i] + w * g_raw[i];
-                cand_raw[i] = if strict[i] { v } else { v.max(lower[i]) };
+                cand_raw[i] = if strict[i] {
+                    if v.is_finite() && v > lower[i] {
+                        v
+                    } else {
+                        // Maintain strict interior feasibility when G(x) steps below lower[i].
+                        let margin = 0.5 * (x_raw[i] - lower[i]).max(1e-12 * scale[i].max(1.0));
+                        lower[i] + margin
+                    }
+                } else if v.is_finite() {
+                    v.max(lower[i])
+                } else {
+                    lower[i]
+                };
             }
             (cand_raw, true)
         } else {

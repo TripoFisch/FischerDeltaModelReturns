@@ -114,6 +114,8 @@ export interface Handoff {
 export interface Index {
   format: string;
   format_version: [number, number];
+  /** Immutable published cycle folder name (e.g. "20261209T0700Z") so an opened `/current` session pins all subsequent day-file fetches to one coherent velocity field. */
+  cycle?: string;
   timezone?: string;
   /** What the cycle ran with (#9): short fingerprints of the code, the region and the calibration. */
   model_version?: { code: string; region: string; calibration: string };

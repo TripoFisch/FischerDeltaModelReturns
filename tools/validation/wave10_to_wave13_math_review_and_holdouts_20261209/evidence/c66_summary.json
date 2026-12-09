@@ -1,0 +1,73 @@
+{
+  "campaign": "C66_Matched_Doppler_WaveAction_and_2x2_FiniteInventory_Turbidity_Factorial_20261209",
+  "elapsed_wall_s": 0.09,
+  "sf_bar_46237": {
+    "n_hours": 335,
+    "n_opposing_ebb_hours": 31,
+    "blocked_hours": 0,
+    "all_hours_rmse_m": {
+      "compiled_u0_nocurrent": 0.4178,
+      "compiled_fixed_cg_approx": 0.4183,
+      "compiled_doppler_wave_action": 0.4199
+    },
+    "opposing_ebb_subset_rmse_m": {
+      "compiled_u0_nocurrent": 0.4375,
+      "compiled_fixed_cg_approx": 0.4471,
+      "compiled_doppler_wave_action": 0.4614
+    }
+  },
+  "columbia_bar_46243": {
+    "n_hours": 336,
+    "n_opposing_ebb_hours": 144,
+    "blocked_hours": 0,
+    "all_hours_rmse_m": {
+      "compiled_u0_nocurrent": 0.4734,
+      "compiled_fixed_cg_approx": 0.4769,
+      "compiled_doppler_wave_action": 0.4967
+    },
+    "opposing_ebb_subset_rmse_m": {
+      "compiled_u0_nocurrent": 0.4869,
+      "compiled_fixed_cg_approx": 0.489,
+      "compiled_doppler_wave_action": 0.5132
+    }
+  },
+  "suisun_mallard_turbidity_2x2_factorial": {
+    "mean_obs_ntu": 10.95,
+    "neither_no_waves_no_clams": {
+      "mean_mod_ntu": 3.33,
+      "all_14d_rmse_ntu": 8.189,
+      "heldout_week2_rmse_ntu": 8.741,
+      "windy_subset_rmse_ntu": 7.463,
+      "mass_closure_rel_err": 3.9e-15,
+      "final_bed_inventory_g_m2": 933.7,
+      "cumulative_clam_filtered_g_m2": 0.0
+    },
+    "waves_only_orbital_stress": {
+      "mean_mod_ntu": 3.34,
+      "all_14d_rmse_ntu": 8.185,
+      "heldout_week2_rmse_ntu": 8.739,
+      "windy_subset_rmse_ntu": 7.447,
+      "mass_closure_rel_err": 2.29e-16,
+      "final_bed_inventory_g_m2": 933.08,
+      "cumulative_clam_filtered_g_m2": 0.0
+    },
+    "clams_only_flow_gated": {
+      "mean_mod_ntu": 3.33,
+      "all_14d_rmse_ntu": 8.189,
+      "heldout_week2_rmse_ntu": 8.741,
+      "windy_subset_rmse_ntu": 7.463,
+      "mass_closure_rel_err": 3.9e-15,
+      "final_bed_inventory_g_m2": 933.7,
+      "cumulative_clam_filtered_g_m2": 0.0
+    },
+    "both_waves_and_clams": {
+      "mean_mod_ntu": 3.34,
+      "all_14d_rmse_ntu": 8.185,
+      "heldout_week2_rmse_ntu": 8.739,
+      "windy_subset_rmse_ntu": 7.447,
+      "mass_closure_rel_err": 2.29e-16,
+      "final_bed_inventory_g_m2": 933.08,
+      "cumulative_clam_filtered_g_m2": 0.0
+    }
+  }
+}

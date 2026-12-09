@@ -2,9 +2,9 @@
 
 use fdmr_math::biology::{
     band_scores, bed_light_fraction, bloom_class, lunar_phase_from_utc, spring_neap_index,
-    step_dissolved_oxygen_column, ArchetypeKind, ArchetypeSlot, ClearingMethod, ManagementPolicy,
-    NicheEnvelope, PhysicalModifiers, SideCar, SuitabilityBand, WaterEnvironment,
-    DEFAULT_KD_SSC_M2_PER_KG, DEFAULT_KD_WATER_PER_M,
+    step_benthic_filter, step_dissolved_oxygen_column, ArchetypeKind, ArchetypeSlot,
+    BenthicFilterParams, ClearingMethod, ManagementPolicy, NicheEnvelope, PhysicalModifiers,
+    SideCar, SuitabilityBand, WaterEnvironment, DEFAULT_KD_SSC_M2_PER_KG, DEFAULT_KD_WATER_PER_M,
 };
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
@@ -143,6 +143,21 @@ fn parse_env(d: &Bound<'_, PyDict>) -> PyResult<WaterEnvironment> {
             Some(v) if !v.is_none() => Some(v.extract::<bool>()?),
             _ => None,
         },
+        peak_bed_shear_pa: opt_f64(d, "peak_bed_shear_pa", def.peak_bed_shear_pa)?,
+        shields_mobilized: match d.get_item("shields_mobilized")? {
+            Some(v) if !v.is_none() => v.extract::<bool>()?,
+            _ => def.shields_mobilized,
+        },
+        air_exposure_hours_24h: opt_f64(d, "air_exposure_hours_24h", def.air_exposure_hours_24h)?,
+        continuous_inundation_days: opt_f64(
+            d,
+            "continuous_inundation_days",
+            def.continuous_inundation_days,
+        )?,
+        do_mg_l: opt_f64(d, "do_mg_l", def.do_mg_l)?,
+        climate_oni_c: opt_f64(d, "climate_oni_c", def.climate_oni_c)?,
+        upwelling_anomaly: opt_f64(d, "upwelling_anomaly", def.upwelling_anomaly)?,
+        flow_percentile_365d: opt_f64(d, "flow_percentile_365d", def.flow_percentile_365d)?,
     })
 }
 
@@ -161,6 +176,18 @@ fn modifiers_dict(py: Python<'_>, m: PhysicalModifiers) -> PyResult<Bound<'_, Py
     out.set_item("cleared_this_tick", m.cleared_this_tick)?;
     out.set_item("benthic_do_demand_mg_l_day", m.benthic_do_demand_mg_l_day)?;
     out.set_item("vertical_migration_m_s", m.vertical_migration_m_s)?;
+    out.set_item("clean_spawning_gravel_state", m.clean_spawning_gravel_state)?;
+    out.set_item("days_since_scour", m.days_since_scour)?;
+    out.set_item("redd_scour_hazard", m.redd_scour_hazard)?;
+    out.set_item(
+        "floodplain_zooplankton_pulse",
+        m.floodplain_zooplankton_pulse,
+    )?;
+    out.set_item("anoxic_hypoxia_regime", m.anoxic_hypoxia_regime)?;
+    out.set_item(
+        "climate_condition_multiplier",
+        m.climate_condition_multiplier,
+    )?;
     Ok(out)
 }
 
@@ -232,12 +259,14 @@ pub struct PyBioSideCar {
 #[pymethods]
 impl PyBioSideCar {
     #[new]
-    #[pyo3(signature = (slots, management=None, kd_water_per_m=DEFAULT_KD_WATER_PER_M, kd_ssc_m2_per_kg=DEFAULT_KD_SSC_M2_PER_KG))]
+    #[pyo3(signature = (slots, management=None, kd_water_per_m=DEFAULT_KD_WATER_PER_M, kd_ssc_m2_per_kg=DEFAULT_KD_SSC_M2_PER_KG, tau_scour_pa=12.0, vulnerable_redd_months=None))]
     fn new(
         slots: Vec<Bound<'_, PyDict>>,
         management: Option<Bound<'_, PyDict>>,
         kd_water_per_m: f64,
         kd_ssc_m2_per_kg: f64,
+        tau_scour_pa: f64,
+        vulnerable_redd_months: Option<(u8, u8)>,
     ) -> PyResult<Self> {
         let mut parsed_slots = Vec::with_capacity(slots.len());
         for d in slots {
@@ -274,6 +303,8 @@ impl PyBioSideCar {
         let mut inner = SideCar::new(parsed_slots, policy);
         inner.kd_water_per_m = kd_water_per_m;
         inner.kd_ssc_m2_per_kg = kd_ssc_m2_per_kg;
+        inner.tau_scour_pa = tau_scour_pa;
+        inner.vulnerable_redd_months = vulnerable_redd_months;
         Ok(Self { inner })
     }
 
@@ -340,4 +371,58 @@ pub(super) fn bio_step_dissolved_oxygen(
         reaeration_factor,
         dt_s,
     )
+}
+
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+pub(super) fn bio_step_benthic_filter<'py>(
+    py: Python<'py>,
+    tissue_ug_g_dry: f64,
+    dissolved_ug_l: f64,
+    particulate_ug_g: f64,
+    water_temp_c: f64,
+    salinity_psu: f64,
+    ssc_mg_l: f64,
+    do_mg_l: f64,
+    depth_m: f64,
+    air_exposure_hours_24h: f64,
+    criterion_ug_g_dry: f64,
+    params: &Bound<'py, PyDict>,
+    dt_days: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let p = BenthicFilterParams {
+        biomass_g_dry_m2: opt_f64(params, "biomass_g_dry_m2", 10.0)?,
+        clearance_m3_g_day_20c: opt_f64(params, "clearance_m3_g_day_20c", 0.08)?,
+        salinity_min_psu: opt_f64(params, "salinity_min_psu", 0.0)?,
+        salinity_max_psu: opt_f64(params, "salinity_max_psu", 40.0)?,
+        pseudofeces_ssc_mg_l: opt_f64(params, "pseudofeces_ssc_mg_l", 150.0)?,
+        hypoxia_do_mg_l: opt_f64(params, "hypoxia_do_mg_l", 2.0)?,
+        ku_l_g_day_20c: opt_f64(params, "ku_l_g_day_20c", 0.05)?,
+        assimilation_efficiency: opt_f64(params, "assimilation_efficiency", 0.50)?,
+        ingestion_g_g_day_20c: opt_f64(params, "ingestion_g_g_day_20c", 0.12)?,
+        ke_per_day_20c: opt_f64(params, "ke_per_day_20c", 0.03)?,
+        theta: opt_f64(params, "theta", 1.05)?,
+    };
+    let res = step_benthic_filter(
+        tissue_ug_g_dry,
+        dissolved_ug_l,
+        particulate_ug_g,
+        water_temp_c,
+        salinity_psu,
+        ssc_mg_l,
+        do_mg_l,
+        depth_m,
+        air_exposure_hours_24h,
+        criterion_ug_g_dry,
+        &p,
+        dt_days,
+    );
+    let out = PyDict::new(py);
+    out.set_item("tissue_ug_g_dry", res.tissue_ug_g_dry)?;
+    out.set_item("water_filtered_fraction", res.water_filtered_fraction)?;
+    out.set_item("valve_open_fraction", res.valve_open_fraction)?;
+    out.set_item("depuration_half_life_days", res.depuration_half_life_days)?;
+    out.set_item("days_to_clear_criterion", res.days_to_clear_criterion)?;
+    out.set_item("biodeposit_g_m2_day", res.biodeposit_g_m2_day)?;
+    Ok(out)
 }

@@ -1,0 +1,313 @@
+{
+  "campaign": "C64_SuisunSill_SaltBudget_ObservationOperator_and_Transient1D_HarmonicDiffusion_20261209",
+  "elapsed_wall_s": 21.58,
+  "benicia_observation_operator_comparison": {
+    "unweighted_layer_mean": {
+      "rmse_us_cm": 4923.32,
+      "daily_mae_us_cm": 3045.61,
+      "bias_us_cm": 3027.13,
+      "mean_obs_us_cm": 22682.09,
+      "mean_mod_us_cm": 25709.22
+    },
+    "area_thickness_weighted_mean": {
+      "rmse_us_cm": 10212.56,
+      "daily_mae_us_cm": 8612.17,
+      "bias_us_cm": 8612.17,
+      "mean_obs_us_cm": 22682.09,
+      "mean_mod_us_cm": 31294.26
+    },
+    "upper_mid_usgs_sensor_depth": {
+      "rmse_us_cm": 8776.69,
+      "daily_mae_us_cm": 6321.44,
+      "bias_us_cm": -3400.14,
+      "mean_obs_us_cm": 22682.09,
+      "mean_mod_us_cm": 19281.95
+    }
+  },
+  "suisun_sill_3layer_diagnostic_means_psu": {
+    "benicia_layers_top_mid_bot": [
+      11.11,
+      15.47,
+      21.36
+    ],
+    "sill_seaward_roe_top_mid_bot": [
+      6.29,
+      12.5,
+      15.88
+    ],
+    "sill_landward_chipps_top_mid_bot": [
+      4.18,
+      8.57,
+      9.86
+    ],
+    "enclosed_suisun_salt_start_vs_end_tonnes": [
+      3082067.8,
+      5545073.5
+    ]
+  },
+  "reference_1d_baseline": {
+    "five_station_mean_rmse_us_cm": 3280.11,
+    "four_inland_mean_rmse_us_cm": 1983.69
+  },
+  "reference_c59_equilibrium_profile": {
+    "five_station_mean_rmse_us_cm": 3174.81,
+    "four_inland_mean_rmse_us_cm": 2425.51
+  },
+  "transient_1d_harmonic_factorial": [
+    {
+      "k_tidal_m2_s": 240.0,
+      "k_baro_sill_m2_s": 0.0,
+      "five_station_mean_rmse_area_weighted_us_cm": 3955.05,
+      "five_station_mean_rmse_sensor_depth_us_cm": 3667.88,
+      "four_inland_stations_mean_rmse_us_cm": 2390.68,
+      "stations": {
+        "benicia_11455780_sensor_upper": {
+          "rmse_us_cm": 8776.69,
+          "daily_mae_us_cm": 6321.44,
+          "bias_us_cm": -3400.14,
+          "mean_obs_us_cm": 22682.09,
+          "mean_mod_us_cm": 19281.95
+        },
+        "benicia_11455780_area_weighted": {
+          "rmse_us_cm": 10212.56,
+          "daily_mae_us_cm": 8612.17,
+          "bias_us_cm": 8612.17,
+          "mean_obs_us_cm": 22682.09,
+          "mean_mod_us_cm": 31294.26
+        },
+        "mallard_MAL": {
+          "rmse_us_cm": 2647.75,
+          "daily_mae_us_cm": 1263.04,
+          "bias_us_cm": -26.62,
+          "mean_obs_us_cm": 9356.54,
+          "mean_mod_us_cm": 9329.91
+        },
+        "antioch_ANH": {
+          "rmse_us_cm": 3060.3,
+          "daily_mae_us_cm": 2549.28,
+          "bias_us_cm": 2549.28,
+          "mean_obs_us_cm": 3479.24,
+          "mean_mod_us_cm": 6028.51
+        },
+        "jersey_JER": {
+          "rmse_us_cm": 3337.17,
+          "daily_mae_us_cm": 3179.67,
+          "bias_us_cm": 3179.67,
+          "mean_obs_us_cm": 1158.94,
+          "mean_mod_us_cm": 4338.6
+        },
+        "emmaton_EMM": {
+          "rmse_us_cm": 517.48,
+          "daily_mae_us_cm": 339.0,
+          "bias_us_cm": -30.84,
+          "mean_obs_us_cm": 1047.6,
+          "mean_mod_us_cm": 1016.76
+        }
+      }
+    },
+    {
+      "k_tidal_m2_s": 240.0,
+      "k_baro_sill_m2_s": 180.0,
+      "five_station_mean_rmse_area_weighted_us_cm": 5344.01,
+      "five_station_mean_rmse_sensor_depth_us_cm": 5056.84,
+      "four_inland_stations_mean_rmse_us_cm": 4126.87,
+      "stations": {
+        "benicia_11455780_sensor_upper": {
+          "rmse_us_cm": 8776.69,
+          "daily_mae_us_cm": 6321.44,
+          "bias_us_cm": -3400.14,
+          "mean_obs_us_cm": 22682.09,
+          "mean_mod_us_cm": 19281.95
+        },
+        "benicia_11455780_area_weighted": {
+          "rmse_us_cm": 10212.56,
+          "daily_mae_us_cm": 8612.17,
+          "bias_us_cm": 8612.17,
+          "mean_obs_us_cm": 22682.09,
+          "mean_mod_us_cm": 31294.26
+        },
+        "mallard_MAL": {
+          "rmse_us_cm": 4995.58,
+          "daily_mae_us_cm": 3919.14,
+          "bias_us_cm": 3919.14,
+          "mean_obs_us_cm": 9356.54,
+          "mean_mod_us_cm": 13275.67
+        },
+        "antioch_ANH": {
+          "rmse_us_cm": 5558.79,
+          "daily_mae_us_cm": 5038.83,
+          "bias_us_cm": 5038.83,
+          "mean_obs_us_cm": 3479.24,
+          "mean_mod_us_cm": 8518.07
+        },
+        "jersey_JER": {
+          "rmse_us_cm": 5184.78,
+          "daily_mae_us_cm": 4862.27,
+          "bias_us_cm": 4862.27,
+          "mean_obs_us_cm": 1158.94,
+          "mean_mod_us_cm": 6021.2
+        },
+        "emmaton_EMM": {
+          "rmse_us_cm": 768.35,
+          "daily_mae_us_cm": 521.51,
+          "bias_us_cm": 431.14,
+          "mean_obs_us_cm": 1047.6,
+          "mean_mod_us_cm": 1478.74
+        }
+      }
+    },
+    {
+      "k_tidal_m2_s": 310.0,
+      "k_baro_sill_m2_s": 180.0,
+      "five_station_mean_rmse_area_weighted_us_cm": 6611.9,
+      "five_station_mean_rmse_sensor_depth_us_cm": 6324.72,
+      "four_inland_stations_mean_rmse_us_cm": 5711.73,
+      "stations": {
+        "benicia_11455780_sensor_upper": {
+          "rmse_us_cm": 8776.69,
+          "daily_mae_us_cm": 6321.44,
+          "bias_us_cm": -3400.14,
+          "mean_obs_us_cm": 22682.09,
+          "mean_mod_us_cm": 19281.95
+        },
+        "benicia_11455780_area_weighted": {
+          "rmse_us_cm": 10212.56,
+          "daily_mae_us_cm": 8612.17,
+          "bias_us_cm": 8612.17,
+          "mean_obs_us_cm": 22682.09,
+          "mean_mod_us_cm": 31294.26
+        },
+        "mallard_MAL": {
+          "rmse_us_cm": 6533.65,
+          "daily_mae_us_cm": 5675.59,
+          "bias_us_cm": 5675.59,
+          "mean_obs_us_cm": 9356.54,
+          "mean_mod_us_cm": 15032.13
+        },
+        "antioch_ANH": {
+          "rmse_us_cm": 7467.21,
+          "daily_mae_us_cm": 6971.91,
+          "bias_us_cm": 6971.91,
+          "mean_obs_us_cm": 3479.24,
+          "mean_mod_us_cm": 10451.15
+        },
+        "jersey_JER": {
+          "rmse_us_cm": 7158.19,
+          "daily_mae_us_cm": 6775.67,
+          "bias_us_cm": 6775.67,
+          "mean_obs_us_cm": 1158.94,
+          "mean_mod_us_cm": 7934.61
+        },
+        "emmaton_EMM": {
+          "rmse_us_cm": 1687.87,
+          "daily_mae_us_cm": 1444.85,
+          "bias_us_cm": 1444.85,
+          "mean_obs_us_cm": 1047.6,
+          "mean_mod_us_cm": 2492.45
+        }
+      }
+    },
+    {
+      "k_tidal_m2_s": 360.0,
+      "k_baro_sill_m2_s": 220.0,
+      "five_station_mean_rmse_area_weighted_us_cm": 7816.73,
+      "five_station_mean_rmse_sensor_depth_us_cm": 7529.56,
+      "four_inland_stations_mean_rmse_us_cm": 7217.78,
+      "stations": {
+        "benicia_11455780_sensor_upper": {
+          "rmse_us_cm": 8776.69,
+          "daily_mae_us_cm": 6321.44,
+          "bias_us_cm": -3400.14,
+          "mean_obs_us_cm": 22682.09,
+          "mean_mod_us_cm": 19281.95
+        },
+        "benicia_11455780_area_weighted": {
+          "rmse_us_cm": 10212.56,
+          "daily_mae_us_cm": 8612.17,
+          "bias_us_cm": 8612.17,
+          "mean_obs_us_cm": 22682.09,
+          "mean_mod_us_cm": 31294.26
+        },
+        "mallard_MAL": {
+          "rmse_us_cm": 8066.93,
+          "daily_mae_us_cm": 7323.12,
+          "bias_us_cm": 7323.12,
+          "mean_obs_us_cm": 9356.54,
+          "mean_mod_us_cm": 16679.65
+        },
+        "antioch_ANH": {
+          "rmse_us_cm": 9212.45,
+          "daily_mae_us_cm": 8728.32,
+          "bias_us_cm": 8728.32,
+          "mean_obs_us_cm": 3479.24,
+          "mean_mod_us_cm": 12207.56
+        },
+        "jersey_JER": {
+          "rmse_us_cm": 8924.32,
+          "daily_mae_us_cm": 8500.6,
+          "bias_us_cm": 8500.6,
+          "mean_obs_us_cm": 1158.94,
+          "mean_mod_us_cm": 9659.53
+        },
+        "emmaton_EMM": {
+          "rmse_us_cm": 2667.4,
+          "daily_mae_us_cm": 2426.94,
+          "bias_us_cm": 2426.94,
+          "mean_obs_us_cm": 1047.6,
+          "mean_mod_us_cm": 3474.54
+        }
+      }
+    }
+  ],
+  "best_transient_arm": {
+    "k_tidal_m2_s": 240.0,
+    "k_baro_sill_m2_s": 0.0,
+    "five_station_mean_rmse_area_weighted_us_cm": 3955.05,
+    "five_station_mean_rmse_sensor_depth_us_cm": 3667.88,
+    "four_inland_stations_mean_rmse_us_cm": 2390.68,
+    "stations": {
+      "benicia_11455780_sensor_upper": {
+        "rmse_us_cm": 8776.69,
+        "daily_mae_us_cm": 6321.44,
+        "bias_us_cm": -3400.14,
+        "mean_obs_us_cm": 22682.09,
+        "mean_mod_us_cm": 19281.95
+      },
+      "benicia_11455780_area_weighted": {
+        "rmse_us_cm": 10212.56,
+        "daily_mae_us_cm": 8612.17,
+        "bias_us_cm": 8612.17,
+        "mean_obs_us_cm": 22682.09,
+        "mean_mod_us_cm": 31294.26
+      },
+      "mallard_MAL": {
+        "rmse_us_cm": 2647.75,
+        "daily_mae_us_cm": 1263.04,
+        "bias_us_cm": -26.62,
+        "mean_obs_us_cm": 9356.54,
+        "mean_mod_us_cm": 9329.91
+      },
+      "antioch_ANH": {
+        "rmse_us_cm": 3060.3,
+        "daily_mae_us_cm": 2549.28,
+        "bias_us_cm": 2549.28,
+        "mean_obs_us_cm": 3479.24,
+        "mean_mod_us_cm": 6028.51
+      },
+      "jersey_JER": {
+        "rmse_us_cm": 3337.17,
+        "daily_mae_us_cm": 3179.67,
+        "bias_us_cm": 3179.67,
+        "mean_obs_us_cm": 1158.94,
+        "mean_mod_us_cm": 4338.6
+      },
+      "emmaton_EMM": {
+        "rmse_us_cm": 517.48,
+        "daily_mae_us_cm": 339.0,
+        "bias_us_cm": -30.84,
+        "mean_obs_us_cm": 1047.6,
+        "mean_mod_us_cm": 1016.76
+      }
+    }
+  }
+}

@@ -2003,9 +2003,11 @@ fn boundary(b: BoundarySpec) -> PyResult<fdmr_math::layered::Boundary> {
 struct PyLayered {
     block: fdmr_math::layered::Block,
     transport_audit: fdmr_math::layered::TransportAudit,
+    last_port_layers: Vec<Vec<(f64, f64, f64, f64)>>,
     saved: Option<(
         fdmr_math::layered::Block,
         fdmr_math::layered::TransportAudit,
+        Vec<Vec<(f64, f64, f64, f64)>>,
     )>,
 }
 
@@ -2075,6 +2077,7 @@ impl PyLayered {
         Ok(Self {
             block,
             transport_audit: TransportAudit::default(),
+            last_port_layers: Vec::new(),
             saved: None,
         })
     }
@@ -2242,6 +2245,15 @@ impl PyLayered {
             .try_advance(dt, &a, &b, wind0, wind1)
             .map_err(|e| PyValueError::new_err(e.to_string()))?;
         self.transport_audit = rep.transport.clone();
+        self.last_port_layers = rep
+            .port_layers
+            .iter()
+            .map(|row| {
+                row.iter()
+                    .map(|p| (p.volume_in, p.volume_out, p.salt_in, p.salt_out))
+                    .collect()
+            })
+            .collect();
         let ports = rep
             .ports
             .iter()
@@ -2381,8 +2393,19 @@ impl PyLayered {
         Self {
             block: self.block.clone(),
             transport_audit: self.transport_audit.clone(),
+            last_port_layers: self.last_port_layers.clone(),
             saved: None,
         }
+    }
+
+    /// Per-port, per-layer `(volume_in, volume_out, salt_in, salt_out)` from the last `advance`.
+    fn last_port_layers(&self) -> Vec<Vec<(f64, f64, f64, f64)>> {
+        self.last_port_layers.clone()
+    }
+
+    /// Inspect current explicit CFL-limiting face: `(face_idx, dt_cfl_s, face_dx_m, depth_m, umax_m_s, is_port_face)`.
+    fn cfl_limiting_face(&mut self) -> (usize, f64, f64, f64, f64, bool) {
+        self.block.cfl_limiting_face()
     }
 
     /// Each cell's level and interfaces (top first), then its bed.
@@ -2428,7 +2451,11 @@ impl PyLayered {
 
     /// Keep the state now, to come back to with `restore`.
     fn save(&mut self) {
-        self.saved = Some((self.block.clone(), self.transport_audit.clone()));
+        self.saved = Some((
+            self.block.clone(),
+            self.transport_audit.clone(),
+            self.last_port_layers.clone(),
+        ));
     }
 
     /// Prescribed-carrier step bypassing momentum for exact transport verification (`#282`).
@@ -2512,12 +2539,32 @@ impl PyLayered {
         self.block.set_geometry_form_drag(enabled);
     }
 
+    fn set_form_drag(&mut self, enabled: bool) {
+        self.block.set_form_drag(enabled);
+    }
+
+    fn form_drag(&self) -> bool {
+        self.block.form_drag()
+    }
+
     fn set_min_substep(&mut self, min_s: f64) {
         self.block.set_min_substep(min_s);
     }
 
+    fn min_substep(&self) -> f64 {
+        self.block.min_substep()
+    }
+
     fn set_ri_damping(&mut self, alpha_exch: f64, beta_ent: f64) {
         self.block.set_ri_damping(alpha_exch, beta_ent);
+    }
+
+    fn set_ri_braked_exchange(&mut self, enabled: bool) {
+        self.block.set_ri_braked_exchange(enabled);
+    }
+
+    fn ri_braked_exchange(&self) -> bool {
+        self.block.ri_braked_exchange()
     }
 
     fn set_face_surface_keel(&mut self, face: usize, draft_m: f64, porosity: f64) -> PyResult<()> {
@@ -2528,12 +2575,13 @@ impl PyLayered {
 
     /// Go back to the state `save` kept (it stays kept).
     fn restore(&mut self) -> PyResult<()> {
-        let (block, audit) = self
+        let (block, audit, port_layers) = self
             .saved
             .clone()
             .ok_or_else(|| PyValueError::new_err("nothing saved"))?;
         self.block = block;
         self.transport_audit = audit;
+        self.last_port_layers = port_layers;
         Ok(())
     }
 }
@@ -2707,6 +2755,156 @@ fn fate_step_anoxic_transformation(
 #[pyfunction]
 fn froude_ice_bridging_factor(velocity_m_s: f64, depth_m: f64, fr_crit: f64) -> f64 {
     fdmr_math::ice::froude_ice_bridging_factor(velocity_m_s, depth_m, fr_crit)
+}
+
+/// Zero-parameter tidal-prism shoal conductance `G = A_bay * h_sill / L_conn` (m²; `#289`).
+#[pyfunction]
+fn shoal_prism_conductance(area_m2: f64, sill_depth_m: f64, connector_length_m: f64) -> f64 {
+    fdmr_math::tidal_storage::shoal_prism_conductance(area_m2, sill_depth_m, connector_length_m)
+}
+
+/// Exact mass-conserving step for an off-channel shoal tidal-trapping capacitor (`#289`).
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+fn step_shoal_capacitor(
+    channel_vol_m3: f64,
+    channel_sal: f64,
+    shoal_area_m2: f64,
+    shoal_bed_m: f64,
+    z_prev_m: f64,
+    z_now_m: f64,
+    shoal_sal: f64,
+    tau_s: f64,
+    share: f64,
+    dt_s: f64,
+) -> (f64, f64) {
+    fdmr_math::tidal_storage::step_shoal_capacitor(
+        channel_vol_m3,
+        channel_sal,
+        shoal_area_m2,
+        shoal_bed_m,
+        z_prev_m,
+        z_now_m,
+        shoal_sal,
+        tau_s,
+        share,
+        dt_s,
+    )
+}
+
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+fn step_shoal_fill_drain(
+    channel_vol_m3: f64,
+    channel_sal: f64,
+    shoal_vol_m3: f64,
+    shoal_sal: f64,
+    dv_into_shoal_m3: f64,
+    dv_bg_m3: f64,
+) -> (f64, f64, f64, f64) {
+    fdmr_math::tidal_storage::step_shoal_fill_drain(
+        channel_vol_m3,
+        channel_sal,
+        shoal_vol_m3,
+        shoal_sal,
+        dv_into_shoal_m3,
+        dv_bg_m3,
+    )
+}
+
+/// Richardson-braked baroclinic salinity profile step over `dx_m` (`#289`), with optional
+/// shallow-channel cubic depth attenuation `(depth_m / ref_strait_depth_m)^3` when
+/// `ref_strait_depth_m > 0.0`.
+#[pyfunction]
+#[pyo3(signature = (s_seaward, s_fresh, dx_m, l_bg_m, gamma, s_ref, substeps = 25, depth_m = 0.0, ref_strait_depth_m = 0.0))]
+#[allow(clippy::too_many_arguments)]
+fn step_ri_braked_profile(
+    s_seaward: f64,
+    s_fresh: f64,
+    dx_m: f64,
+    l_bg_m: f64,
+    gamma: f64,
+    s_ref: f64,
+    substeps: usize,
+    depth_m: f64,
+    ref_strait_depth_m: f64,
+) -> f64 {
+    dispersion::step_ri_braked_profile_depth_gated(
+        s_seaward,
+        s_fresh,
+        dx_m,
+        l_bg_m,
+        gamma,
+        s_ref,
+        substeps,
+        depth_m,
+        ref_strait_depth_m,
+    )
+}
+
+/// Net air–water surface heat flux (`W/m²`, positive warms) with strict `kPa`
+/// saturation vapour-pressure guardrail and marine sky emissivity (`#297`).
+#[pyfunction]
+#[pyo3(signature = (water_temp_c, air_temp_c, rel_humidity_frac, wind_10m_m_s, shortwave_w_m2, cloud_frac = 0.0, air_emissivity = 0.935))]
+fn thermal_net_flux_kpa(
+    water_temp_c: f64,
+    air_temp_c: f64,
+    rel_humidity_frac: f64,
+    wind_10m_m_s: f64,
+    shortwave_w_m2: f64,
+    cloud_frac: f64,
+    air_emissivity: f64,
+) -> f64 {
+    fdmr_math::thermal::net_surface_heat_flux_kpa(
+        water_temp_c,
+        air_temp_c,
+        rel_humidity_frac,
+        wind_10m_m_s,
+        shortwave_w_m2,
+        cloud_frac,
+        air_emissivity,
+    )
+}
+
+/// Coupled 2-layer channel + shallow lateral mudflat thermal step (`#297`).
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+fn step_two_layer_flat_thermal(
+    t_top_c: f64,
+    t_bot_c: f64,
+    t_flat_c: f64,
+    h_top_m: f64,
+    h_bot_m: f64,
+    h_flat_m: f64,
+    flat_area_ratio: f64,
+    flat_exchange_tau_s: f64,
+    sal_top_psu: f64,
+    sal_bot_psu: f64,
+    air_temp_c: f64,
+    rel_humidity_frac: f64,
+    wind_10m_m_s: f64,
+    shortwave_w_m2: f64,
+    cloud_frac: f64,
+    dt_s: f64,
+) -> (f64, f64, f64) {
+    fdmr_math::thermal::step_two_layer_flat_thermal(
+        t_top_c,
+        t_bot_c,
+        t_flat_c,
+        h_top_m,
+        h_bot_m,
+        h_flat_m,
+        flat_area_ratio,
+        flat_exchange_tau_s,
+        sal_top_psu,
+        sal_bot_psu,
+        air_temp_c,
+        rel_humidity_frac,
+        wind_10m_m_s,
+        shortwave_w_m2,
+        cloud_frac,
+        dt_s,
+    )
 }
 
 /// Compiled Rust 250-m Uniform Spatial-Grid Hash + 3D Depth-Sheared Mouth-Dipole Plume Integrator (`C24`).
@@ -3244,12 +3442,22 @@ fn fdmr_py(m: &Bound<'_, PyModule>) -> PyResult<()> {
         biology_bindings::bio_step_dissolved_oxygen,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(
+        biology_bindings::bio_step_benthic_filter,
+        m
+    )?)?;
     ice_bindings::register(m)?;
     sediment_bindings::register(m)?;
     wave_bindings::register(m)?;
     m.add_function(wrap_pyfunction!(water_density_kg_m3, m)?)?;
     m.add_function(wrap_pyfunction!(classify_estuarine_regime, m)?)?;
     m.add_function(wrap_pyfunction!(fate_step_anoxic_transformation, m)?)?;
+    m.add_function(wrap_pyfunction!(shoal_prism_conductance, m)?)?;
+    m.add_function(wrap_pyfunction!(step_shoal_capacitor, m)?)?;
+    m.add_function(wrap_pyfunction!(step_shoal_fill_drain, m)?)?;
+    m.add_function(wrap_pyfunction!(step_ri_braked_profile, m)?)?;
+    m.add_function(wrap_pyfunction!(thermal_net_flux_kpa, m)?)?;
+    m.add_function(wrap_pyfunction!(step_two_layer_flat_thermal, m)?)?;
     #[cfg(feature = "layered")]
     m.add_class::<PyLayered>()?;
     #[cfg(feature = "hydraulic-midpoint")]

@@ -201,6 +201,57 @@ def layer_at(levels: list[float], z: float) -> int:
     return occupied[-1] if occupied else 0
 
 
+def bend_loss_coeff(azimuth_deg: float, upstream_azimuth_deg: float) -> float:
+    """Map-derived headland/bend minor-loss coefficient K_bend (#293, ref:chow1959 ch. 16)."""
+    if not (math.isfinite(azimuth_deg) and math.isfinite(upstream_azimuth_deg)):
+        return 0.0
+    diff = (azimuth_deg - upstream_azimuth_deg) % 360.0
+    if diff > 180.0:
+        diff = 360.0 - diff
+    if diff == 0.0:
+        return 0.0
+    s2 = math.sin(0.5 * math.radians(diff)) ** 2
+    return 2.2 * s2 + 1.4 * s2 * s2
+
+
+def area_change_loss_coeff(a_up: float, a_dn: float) -> float:
+    """Borda-Carnot sudden expansion and contraction form-loss coefficient (#293, ref:chow1959 ch. 3)."""
+    if not (math.isfinite(a_up) and math.isfinite(a_dn)) or a_up <= 0.0 or a_dn <= 0.0:
+        return 0.0
+    if a_dn > a_up:
+        return (1.0 - a_up / a_dn) ** 2
+    if a_dn < a_up:
+        return 0.5 * (1.0 - a_dn / a_up)
+    return 0.0
+
+
+def configure_hardened_block(
+    block: object,
+    *,
+    scheme: str = "PortSplitMinmod",
+    form_drag: bool = True,
+    min_substep_s: float = 0.25,
+    ri_braked_exchange: bool = True,
+    ri_alpha_exch: float = 3.33,
+    ri_beta_ent: float = 0.0,
+) -> object:
+    """Apply production hardening (#282, #289, #293) to a carved `fdmr_py.Layered` block."""
+    if hasattr(block, "set_transport_scheme"):
+        block.set_transport_scheme(scheme)
+    if hasattr(block, "set_geometry_form_drag"):
+        block.set_geometry_form_drag(bool(form_drag))
+    elif hasattr(block, "set_form_drag"):
+        block.set_form_drag(bool(form_drag))
+    if hasattr(block, "set_min_substep"):
+        block.set_min_substep(float(min_substep_s))
+    if hasattr(block, "set_ri_damping"):
+        alpha = float(ri_alpha_exch) if ri_braked_exchange else 0.0
+        block.set_ri_damping(alpha, float(ri_beta_ent))
+    elif hasattr(block, "set_ri_braked_exchange"):
+        block.set_ri_braked_exchange(bool(ri_braked_exchange))
+    return block
+
+
 @dataclass
 class Coupled:
     """The network's solver and the block, joined at the block's landward ports."""
@@ -260,4 +311,110 @@ class Coupled:
         # What the network took and what the block passed differ by this much: carried on.
         self.carry = {p: (given[p] - guess[p]) * self.dt for p in self.port_nodes}
         self.guess = given
+        return totals, z_end, unstable
+
+
+@dataclass
+class SafeguardedAndersonCoupled:
+    """Safeguarded Vector Anderson AA(m) port coupler for `SaintVenant` + `Layered` (#285, #299).
+
+    Uses a trust-region step cap (`max_dq_m3_s`) and multi-stage dry-channel fallback
+    so abrupt gate or tide jumps never diverge `SaintVenant`.
+    """
+
+    network: object  # fdmr_py.SaintVenant
+    block: object  # fdmr_py.Layered
+    port_nodes: dict  # block port -> network node
+    dt: float
+    layers: int
+    tol_q_m3_s: float = 3.5
+    relax: float = 0.50
+    max_iter: int = 6
+    m_hist: int = 4
+    max_dq_m3_s: float = 650.0
+    open_port_ifaces: bool = False
+    prev_q: np.ndarray | None = None
+    prev_prev_q: np.ndarray | None = None
+    iterations: list = field(default_factory=list)
+    taken: dict = field(default_factory=dict)
+
+    def step(self, params: list, node_z: list[float], other: list, wind0, wind1, node_sal: dict) -> tuple[list, list, int]:
+        ports_sorted = sorted(self.port_nodes.keys())
+        n_p = len(ports_sorted)
+        if self.prev_q is None:
+            self.prev_q = np.zeros(n_p, dtype=float)
+            self.prev_prev_q = np.zeros(n_p, dtype=float)
+        far = [-1e4] * (self.layers - 1)
+        nports = len(other) + n_p
+        self.network.save()
+        self.block.save()
+        q_k = np.clip(1.5 * self.prev_q - 0.5 * self.prev_prev_q, -6000.0, 6000.0)
+        x_hist: list[np.ndarray] = []
+        f_hist: list[np.ndarray] = []
+        totals = []
+        z_end = list(node_z)
+        unstable = 0
+        n_it = 0
+
+        for it in range(1, self.max_iter + 1):
+            n_it = it
+            self.network.restore()
+            self.block.restore()
+            stepped = False
+            for trial_q in (q_k, self.prev_q.copy(), 0.5 * self.prev_q, np.zeros(n_p, dtype=float)):
+                extra_q = [(self.port_nodes[p], float(trial_q[idx])) for idx, p in enumerate(ports_sorted)]
+                try:
+                    self.network.step(params, extra_q)
+                    q_k = trial_q
+                    stepped = True
+                    break
+                except Exception:
+                    self.network.restore()
+            if not stepped:
+                self.network.step(params, [(self.port_nodes[p], 0.0) for p in ports_sorted])
+                q_k = np.zeros(n_p, dtype=float)
+            z_end = self.network.node_levels()
+
+            start, end = [None] * nports, [None] * nports
+            k = 0
+            for p in range(nports):
+                if p in self.port_nodes:
+                    nd = self.port_nodes[p]
+                    s = float(node_sal[p])
+                    ifaces = [-3.5, -6.75][: self.layers - 1] if (self.open_port_ifaces and self.layers >= 2) else far
+                    start[p] = ("level", float(node_z[nd]), ifaces, [s] * self.layers)
+                    end[p] = ("level", float(z_end[nd]), ifaces, [s] * self.layers)
+                else:
+                    start[p], end[p] = other[k]
+                    k += 1
+
+            _, unstable, totals = self.block.advance(self.dt, start, end, wind0, wind1)
+            q_blk = np.array([(float(totals[p][1]) - float(totals[p][0])) / self.dt for p in ports_sorted], dtype=float)
+            res = q_blk - q_k
+            if float(np.max(np.abs(res))) <= self.tol_q_m3_s or it == self.max_iter:
+                q_k = q_blk if float(np.max(np.abs(res))) <= self.tol_q_m3_s else (q_k + self.relax * res)
+                break
+
+            x_hist.append(q_k.copy())
+            f_hist.append(res.copy())
+            if len(x_hist) >= 2 and self.m_hist > 0:
+                k_m = min(len(x_hist) - 1, self.m_hist)
+                df_mat = np.column_stack([f_hist[-1] - f_hist[-1 - j] for j in range(1, k_m + 1)])
+                dx_mat = np.column_stack([x_hist[-1] - x_hist[-1 - j] for j in range(1, k_m + 1)])
+                try:
+                    gamma, _, _, _ = np.linalg.lstsq(df_mat, f_hist[-1], rcond=1e-5)
+                    q_next = (x_hist[-1] - dx_mat @ gamma) + self.relax * (f_hist[-1] - df_mat @ gamma)
+                    if np.all(np.isfinite(q_next)) and float(np.max(np.abs(q_next - q_k))) < self.max_dq_m3_s:
+                        q_k = q_next
+                    else:
+                        q_k = q_k + 0.35 * np.clip(res, -self.max_dq_m3_s, self.max_dq_m3_s)
+                except np.linalg.LinAlgError:
+                    q_k = q_k + 0.35 * np.clip(res, -self.max_dq_m3_s, self.max_dq_m3_s)
+            else:
+                q_k = q_k + self.relax * np.clip(res, -self.max_dq_m3_s, self.max_dq_m3_s)
+
+        self.prev_prev_q = self.prev_q.copy()
+        self.prev_q = q_k.copy()
+        self.iterations.append(n_it)
+        self.taken = {p: float(q_k[idx]) for idx, p in enumerate(ports_sorted)}
         return totals, z_end, unstable

@@ -116,6 +116,130 @@ pub fn change_of_moment_k(velocity: f64, mean_1: f64, var_1: f64, mean_2: f64, v
     0.5 * velocity * velocity * (var_2 - var_1) / (mean_2 - mean_1)
 }
 
+/// Baroclinic longitudinal dispersion multiplier `1 + gamma * (S_excess / S_ref)^p`
+/// (`#289`, `ref:fischer1972`, `ref:fischer1979`, ch. 7): captures enhanced
+/// gravitational-circulation spreading in the stratified core while collapsing
+/// cleanly to `1.0` (`L_eff -> L_bg`) at the freshwater toe so low-level salt
+/// does not over-spread upriver.
+#[must_use]
+pub fn baroclinic_dispersion_scale(
+    salinity_excess: f64,
+    reference_salinity: f64,
+    gamma: f64,
+    exponent: f64,
+) -> f64 {
+    if !salinity_excess.is_finite()
+        || !reference_salinity.is_finite()
+        || salinity_excess <= 0.0
+        || reference_salinity <= 0.0
+        || gamma <= 0.0
+        || exponent <= 0.0
+    {
+        return 1.0;
+    }
+    1.0 + gamma * (salinity_excess / reference_salinity).powf(exponent)
+}
+
+/// Shallow-channel cubic depth attenuation `(depth_m / ref_strait_depth_m)^3` (`<= 1.0`)
+/// for gravitational exchange dispersion (`#289`, `ref:fischer1972`, `ref:fischer1979`, ch. 7):
+/// two-layer estuarine gravitational circulation scales strongly with depth (`K_g ~ h^3`),
+/// collapsing naturally as deep coastal straits transition into shallow river channels.
+#[must_use]
+pub fn baroclinic_depth_attenuation(depth_m: f64, ref_strait_depth_m: f64) -> f64 {
+    if !depth_m.is_finite()
+        || !ref_strait_depth_m.is_finite()
+        || ref_strait_depth_m <= 0.0
+    {
+        return 1.0;
+    }
+    if depth_m <= 0.0 {
+        return 0.0;
+    }
+    (depth_m / ref_strait_depth_m).clamp(0.0, 1.0).powi(3)
+}
+
+/// Integrate the Richardson-braked baroclinic salinity decay profile over
+/// distance `dx_m` upstream from `s_seaward` toward freshwater background
+/// `s_fresh`, scaling `gamma` by shallow-channel cubic depth attenuation when
+/// `ref_strait_depth_m > 0` (`#289`, `ref:fischer1972`, `ref:munk1948`).
+#[must_use]
+#[allow(clippy::too_many_arguments)]
+pub fn step_ri_braked_profile_depth_gated(
+    s_seaward: f64,
+    s_fresh: f64,
+    dx_m: f64,
+    l_bg_m: f64,
+    gamma: f64,
+    s_ref: f64,
+    substeps: usize,
+    depth_m: f64,
+    ref_strait_depth_m: f64,
+) -> f64 {
+    let gamma_eff = gamma * baroclinic_depth_attenuation(depth_m, ref_strait_depth_m);
+    step_ri_braked_profile(s_seaward, s_fresh, dx_m, l_bg_m, gamma_eff, s_ref, substeps)
+}
+
+/// Integrate the Richardson-braked baroclinic salinity decay profile over
+/// distance `dx_m` upstream from `s_seaward` toward freshwater background
+/// `s_fresh` (`#289`, `ref:fischer1972`, `ref:munk1948`) using its exact
+/// closed-form implicit integral (`q + (A/p)(1 - e^{-pq}) = dx / L_bg`,
+/// `p = 3/2`, `q = ln(E_0 / E)`), eliminating substep discretization bias.
+#[must_use]
+pub fn step_ri_braked_profile(
+    s_seaward: f64,
+    s_fresh: f64,
+    dx_m: f64,
+    l_bg_m: f64,
+    gamma: f64,
+    s_ref: f64,
+    _substeps: usize,
+) -> f64 {
+    if !s_seaward.is_finite() || !s_fresh.is_finite() {
+        return 0.0;
+    }
+    if !dx_m.is_finite() || dx_m <= 0.0 || !l_bg_m.is_finite() || l_bg_m <= 0.0 {
+        return s_seaward;
+    }
+    let excess = (s_seaward - s_fresh).max(0.0);
+    if excess == 0.0 {
+        return s_fresh;
+    }
+    let d = dx_m / l_bg_m;
+    if !gamma.is_finite() || !s_ref.is_finite() || gamma <= 0.0 || s_ref <= 0.0 {
+        return s_fresh + excess * (-d).exp();
+    }
+    let p = 1.5_f64;
+    let a = gamma * (excess / s_ref).powf(p);
+    if !a.is_finite() || a <= 0.0 {
+        return s_fresh + excess * (-d).exp();
+    }
+    // Exact implicit equation on q in [0, d]:
+    //   f(q) = q - (a / p) * expm1(-p * q) - d = 0,  f'(q) = 1 + a * exp(-p * q) >= 1.
+    let mut lo = 0.0_f64;
+    let mut hi = d;
+    let mut q = (d / (1.0 + a)).clamp(0.0, d);
+    for _ in 0..12 {
+        let ep = (-p * q).exp();
+        let f = q - (a / p) * (-p * q).exp_m1() - d;
+        if f.abs() <= 1e-14 * d.max(1.0) {
+            break;
+        }
+        if f < 0.0 {
+            lo = q;
+        } else {
+            hi = q;
+        }
+        let fp = 1.0 + a * ep;
+        let cand = q - f / fp;
+        q = if cand > lo && cand < hi {
+            cand
+        } else {
+            0.5 * (lo + hi)
+        };
+    }
+    s_fresh + excess * (-q).exp()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -193,5 +317,26 @@ mod tests {
         let var = |x: f64| 2.0 * k * x / u.powi(3);
         let got = change_of_moment_k(u, x1 / u, var(x1), x2 / u, var(x2));
         assert!((got - k).abs() < 1e-9);
+    }
+
+    #[test]
+    fn exact_implicit_ri_profile_matches_closed_form_integral() {
+        // Independent exact benchmark: E0 = 9820, S_fresh = 180 (S0 = 10000),
+        // dx = 28000, L_bg = 3500 (d = 8), gamma = 2, S_ref = 8000 => 200.19253253779698.
+        let s_out = step_ri_braked_profile(10_000.0, 180.0, 28_000.0, 3_500.0, 2.0, 8_000.0, 25);
+        assert!((s_out - 200.192_532_537_797).abs() < 1e-9, "got {s_out}");
+    }
+
+    #[test]
+    fn ri_braked_profile_matches_exponential_when_gamma_zero_and_curbs_toe_tail() {
+        let s_const = step_ri_braked_profile(10_000.0, 180.0, 12_000.0, 6_000.0, 0.0, 8_000.0, 25);
+        let exact = 180.0 + (10_000.0 - 180.0) * (-2.0_f64).exp();
+        assert!((s_const - exact).abs() < 1e-9);
+
+        // With gamma > 0 and shorter background L_bg, seaward high-S spreads while freshwater toe cuts off sharply.
+        let s_near = step_ri_braked_profile(10_000.0, 180.0, 6_000.0, 3_500.0, 2.0, 8_000.0, 25);
+        let s_far = step_ri_braked_profile(10_000.0, 180.0, 28_000.0, 3_500.0, 2.0, 8_000.0, 25);
+        assert!(s_near > 3_500.0);
+        assert!(s_far < 220.0);
     }
 }

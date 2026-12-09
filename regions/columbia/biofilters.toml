@@ -1,0 +1,119 @@
+# Lower Columbia River and estuary benthic filter feeders and tidal swamp bio-filters (#264, #294, #296).
+# Distinct Pacific Northwest evolutionary guilds (freshet-adapted estuarine bivalves, mainstem Corbicula,
+# and Sitka spruce / sedge tidal marshes) sharing the universal biokinetic engine.
+
+[guilds.estuary_bay_clams]
+name = "Lower-estuary bay clams and cockles (Baker, Youngs and Cathlamet Bays)"
+kind = "benthic_filter"
+reaches = ["tidal", "coast"]
+requires_hard_substrate = false
+# Lower brackish osmotic valve-open bound during spring snowmelt freshets, psu (ref:venice1958).
+salinity_min_psu = 5.0
+# Upper coastal marine salinity bound, psu (ref:unesco1981).
+salinity_max_psu = 34.0
+# Lateral bay sand/mudflat bed-shear scour ceiling outside the fierce mainstem thalweg, Pa (ref:chow1959).
+max_bed_shear_pa = 7.5
+# Intertidal flat air-exposure window over 24 h, hours (#296).
+max_air_exposure_hours_24h = 6.0
+# Peak lateral-bay dry-tissue standing biomass, g dry/m2 (ref:presser2013se).
+max_biomass_g_dry_m2 = 26.0
+# Specific clearance rate at 20 C, m3/(g dry * day) (ref:chapra1997).
+clearance_m3_g_day_20c = 0.090
+# Specific particle ingestion rate at 20 C, g/(g dry * day) (ref:presser2013se).
+ingestion_g_g_day_20c = 0.14
+# Pseudofeces suspended-sediment threshold under river-plume turbidity, mg/L (ref:partheniades1965).
+pseudofeces_ssc_mg_l = 190.0
+# Hypoxic valve-closure threshold (upwelling hypoxia sensitivity), mg/L (ref:chapra1997).
+hypoxia_do_mg_l = 2.2
+# Low-freshet drought years allow brackish beds further into Cathlamet margins (#294).
+drought_recruitment_sensitivity = 0.65
+# ENSO coastal upwelling forage sensitivity per degC ONI (#294, ref:cpc_enso).
+oni_recruitment_sensitivity = -0.15
+
+[guilds.mainstem_corbicula]
+name = "Tidal-freshwater mainstem clam beds (Corbicula fluminea)"
+kind = "benthic_filter"
+reaches = ["tidal", "river"]
+requires_hard_substrate = false
+# Freshwater lower salinity bound, psu (ref:venice1958).
+salinity_min_psu = 0.0
+# Upper salt-wedge intrusion tolerance limit, psu (ref:venice1958).
+salinity_max_psu = 2.0
+# Sand-bar margin bed-shear scour ceiling, Pa (ref:chow1959).
+max_bed_shear_pa = 9.0
+# Maximum daily intertidal air exposure over 24 h, hours (#296).
+max_air_exposure_hours_24h = 3.0
+# Standing dry-tissue biomass in sheltered sandy margins, g dry/m2 (ref:presser2013se).
+max_biomass_g_dry_m2 = 19.0
+# Specific clearance rate at 20 C, m3/(g dry * day) (ref:chapra1997).
+clearance_m3_g_day_20c = 0.080
+# Specific particle ingestion rate at 20 C, g/(g dry * day) (ref:presser2013se).
+ingestion_g_g_day_20c = 0.14
+# Pseudofeces suspended-sediment threshold, mg/L (ref:partheniades1965).
+pseudofeces_ssc_mg_l = 210.0
+# Hypoxic valve-closure threshold, mg/L (ref:chapra1997).
+hypoxia_do_mg_l = 2.0
+# Drought intrusion compresses lower-estuary freshwater margin slightly (#294).
+drought_recruitment_sensitivity = -0.30
+# Warm winter El Nino reduces cold winter mortality slightly per degC ONI (#294, ref:cpc_enso).
+oni_recruitment_sensitivity = 0.12
+
+[pollutants.bacteria]
+# Effective water-to-tissue bacterial accumulation rate at 20 C, L/(g dry * day) (ref:mancini1978).
+ku_l_g_day_20c = 0.45
+# Particulate bacterial assimilation share (ref:mancini1978).
+assimilation_efficiency = 0.35
+# Clean-water bacterial depuration rate at 20 C, 1/day (ref:mancini1978).
+ke_per_day_20c = 0.60
+# Arrhenius temperature factor (ref:mancini1978).
+theta = 1.07
+# Shellfish bacterial tissue reference threshold (ref:epa2004cso).
+criterion_ug_g_dry = 2.30
+
+[pollutants.methylmercury]
+# Dissolved methylmercury uptake rate at 20 C, L/(g dry * day) (ref:epa2001mehg).
+ku_l_g_day_20c = 0.180
+# Particulate methylmercury assimilation efficiency (ref:epa2001mehg).
+assimilation_efficiency = 0.78
+# Slow physiological depuration rate at 20 C, 1/day (ref:epa2001mehg).
+ke_per_day_20c = 0.005
+# Arrhenius temperature coefficient (ref:ullrich2001).
+theta = 1.05
+# Dry-weight screening benchmark derived from EPA 0.3 mg/kg wet criterion, ug/g dry (ref:epa2001mehg).
+criterion_ug_g_dry = 1.50
+
+[pollutants.pfos]
+# Dissolved PFOS uptake rate at 20 C, L/(g dry * day) (ref:epa2024pfos).
+ku_l_g_day_20c = 0.220
+# Organic-carbon sorbed PFOS assimilation share (ref:epa2024pfos).
+assimilation_efficiency = 0.45
+# Bivalve PFOS depuration rate at 20 C, 1/day (ref:epa2024pfos).
+ke_per_day_20c = 0.080
+# Arrhenius temperature coefficient (ref:chapra1997).
+theta = 1.04
+# Dry-weight PFOS benchmark, ug/g dry (ref:epa2024pfos).
+criterion_ug_g_dry = 1.0
+
+[pollutants.pah_hydrocarbons]
+# Fuel/crude hydrocarbon uptake rate at 20 C, L/(g dry * day) (ref:fingas2013).
+ku_l_g_day_20c = 0.310
+# Particulate oil-droplet assimilation share (ref:etkin2007).
+assimilation_efficiency = 0.38
+# Clean-water hydrocarbon depuration rate at 20 C, 1/day (ref:etkin2007).
+ke_per_day_20c = 0.060
+# Arrhenius temperature coefficient (ref:chapra1997).
+theta = 1.05
+# Hydrocarbon tainting benchmark, ug/g dry (ref:noaa2002fate).
+criterion_ug_g_dry = 5.0
+
+[marshes]
+# Wetland oxidized-nitrogen areal uptake rate at 20 C, m/yr (Kadlec and Wallace 2009, ref:kadlec2009).
+nitrate_k20_m_yr = 30.6
+# Temperature factor for wetland nitrate removal (ref:kadlec2009).
+nitrate_theta = 1.102
+# Wetland phosphorus areal uptake rate at 20 C, m/yr (Kadlec 2016, ref:kadlec2016).
+phosphate_k20_m_yr = 10.0
+# Temperature factor for wetland phosphorus removal (ref:kadlec2016).
+phosphate_theta = 1.012
+# Semidiurnal tidal exchange cycles per solar day (ref:godin1972).
+tides_per_day = 1.932

@@ -1298,12 +1298,13 @@ def publish(
     if problems:
         index["problems"] = problems
         index["status"] = "degraded"
-    (cdir / "index.json").write_text(json.dumps(index, separators=(",", ":")), encoding="utf-8")
 
     final, k = out_dir / cycle, 1
     while final.exists():  # the same "now" published again: the next revision
         k += 1
         final = out_dir / f"{cycle}.r{k}"
+    index["cycle"] = final.name
+    (cdir / "index.json").write_text(json.dumps(index, separators=(",", ":")), encoding="utf-8")
     os.rename(cdir, final)
     writer.swap_link(out_dir, final.name, "current")
     if beside and not hindcast and not whatif and not trial:

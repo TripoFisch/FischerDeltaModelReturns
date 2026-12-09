@@ -3,8 +3,8 @@
 use std::collections::BTreeMap;
 
 use fdmr_math::waves::{
-    phase_and_group_speed, shoal_significant_height, solve_wavenumber, wave_action_current_factor,
-    DEFAULT_BREAKER_GAMMA,
+    albertson_ebb_jet_decay, phase_and_group_speed, shoal_significant_height, solve_wavenumber,
+    wave_action_current_factor, wave_action_doppler_factor, DEFAULT_BREAKER_GAMMA,
 };
 use pyo3::prelude::*;
 
@@ -88,11 +88,48 @@ pub(super) fn wave_shoal_series(
     .collect()
 }
 
+#[pyfunction]
+#[pyo3(signature = (u_throat_m_s, dist_offshore_m, width_throat_m, depth_bar_m, cf_bed = 0.003))]
+pub(super) fn wave_albertson_ebb_jet_decay(
+    u_throat_m_s: f64,
+    dist_offshore_m: f64,
+    width_throat_m: f64,
+    depth_bar_m: f64,
+    cf_bed: f64,
+) -> f64 {
+    albertson_ebb_jet_decay(
+        u_throat_m_s,
+        dist_offshore_m,
+        width_throat_m,
+        depth_bar_m,
+        cf_bed,
+    )
+}
+
+#[pyfunction]
+pub(super) fn wave_doppler_action_factor(
+    period_s: f64,
+    depth_ref_m: f64,
+    u_ref_parallel_m_s: f64,
+    depth_local_m: f64,
+    u_local_parallel_m_s: f64,
+) -> (f64, bool) {
+    wave_action_doppler_factor(
+        period_s,
+        depth_ref_m,
+        u_ref_parallel_m_s,
+        depth_local_m,
+        u_local_parallel_m_s,
+    )
+}
+
 pub(super) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(wave_solve_wavenumber, m)?)?;
     m.add_function(wrap_pyfunction!(wave_phase_and_group_speed, m)?)?;
     m.add_function(wrap_pyfunction!(wave_shoal_significant_height, m)?)?;
     m.add_function(wrap_pyfunction!(wave_current_action_factor, m)?)?;
     m.add_function(wrap_pyfunction!(wave_shoal_series, m)?)?;
+    m.add_function(wrap_pyfunction!(wave_albertson_ebb_jet_decay, m)?)?;
+    m.add_function(wrap_pyfunction!(wave_doppler_action_factor, m)?)?;
     Ok(())
 }

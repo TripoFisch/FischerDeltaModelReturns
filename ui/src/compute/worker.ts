@@ -547,27 +547,30 @@ async function open(cycle: string, reach: string, n: number, substances?: string
         return null;
       });
   }
-  const [ix, geometry] = (await Promise.all([
-    fetch(`${cycle}/index.json`).then((r) => r.json()),
-    fetch(`${cycle}/geometry/${reach}.json`).then((r) => r.json()),
-  ])) as [Index, LineGeometry];
+  const ix = (await fetch(`${cycle}/index.json`).then((r) => r.json())) as Index;
   const problem = formatProblem(ix);
   if (problem) throw new Error(`This cycle cannot be read: ${problem}.`);
+  // Pin an opened `/current` alias to its immutable `<cycle>` folder so an hourly
+  // symlink swap mid-session never mixes `.fdf` velocity fields across cycles.
+  const pinnedCycle = ix.cycle && /\/current\/?$/.test(cycle)
+    ? cycle.replace(/\/current\/?$/, `/${ix.cycle}`)
+    : cycle.replace(/\/$/, "");
+  const geometry = (await fetch(`${pinnedCycle}/geometry/${reach}.json`).then((r) => r.json())) as LineGeometry;
   index = ix;
   // The kinds of place (uptake by place) and the sturgeon forecast (risk where its fish are), in the background.
-  if (ix.places) void fetch(`${cycle}/${ix.places}`).then((r) => r.json()).then((p: Places) => { places = p; rebuildSoon(); }).catch((e) => console.warn("places not loaded:", e));
-  if (ix.fishing) void fetch(`${cycle}/${ix.fishing}`).then((r) => r.json()).then((f) => (fishing = f)).catch((e) => console.warn("sturgeon forecast not loaded:", e));
+  if (ix.places) void fetch(`${pinnedCycle}/${ix.places}`).then((r) => r.json()).then((p: Places) => { places = p; rebuildSoon(); }).catch((e) => console.warn("places not loaded:", e));
+  if (ix.fishing) void fetch(`${pinnedCycle}/${ix.fishing}`).then((r) => r.json()).then((f) => (fishing = f)).catch((e) => console.warn("sturgeon forecast not loaded:", e));
   // The water against its flood stages (flood.json, #48), in the background: the water shows without it.
-  if (ix.flood) void loadFlood(`${cycle}/${ix.flood}`);
+  if (ix.flood) void loadFlood(`${pinnedCycle}/${ix.flood}`);
   riverId = reach;
-  cycleUrl = cycle;
+  cycleUrl = pinnedCycle;
   starts = Float64Array.from(geometry.elements.map((e) => e.start_m));
   ends = Float64Array.from(geometry.elements.map((e) => e.end_m));
   fickian = geometry.elements.map((e) => e.fickian_m ?? null);
   riverWidths = widthsOf(geometry);
   now = epoch(ix.now);
   // The river's days about now first: the map shows as soon as they are in (#133).
-  days = new DayFiles(ix.time.days, (d) => `${cycle}/${reach}/${d}.fdf`, (b) => engine?.load_day(b));
+  days = new DayFiles(ix.time.days, (d) => `${pinnedCycle}/${reach}/${d}.fdf`, (b) => engine?.load_day(b));
   await need(now, [days]);
   // As dense over the water's surface as every other reach, where the river's widths are published.
   particles = lineCount(geometry, n);
@@ -587,9 +590,9 @@ async function open(cycle: string, reach: string, n: number, substances?: string
   frame();
   ahead(now);
   // Network and mesh reaches load in the background: the river is ready to play first.
-  for (const r of lineReaches) void loadLine(cycle, r.id, r.time?.days ?? ix.time.days);
-  for (const r of netReaches) void loadNetwork(cycle, r.id, r.time?.days ?? ix.time.days);
-  for (const r of meshReaches) void loadMesh(cycle, r.id, r.time?.days ?? ix.time.days);
+  for (const r of lineReaches) void loadLine(pinnedCycle, r.id, r.time?.days ?? ix.time.days);
+  for (const r of netReaches) void loadNetwork(pinnedCycle, r.id, r.time?.days ?? ix.time.days);
+  for (const r of meshReaches) void loadMesh(pinnedCycle, r.id, r.time?.days ?? ix.time.days);
 }
 
 /** Rebuild the engines once the reaches loading in the background have come

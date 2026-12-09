@@ -91,6 +91,58 @@ const H_MIN: f64 = 0.01;
 /// The largest share of a cell-layer's water that entrainment or exchange
 /// may move in one step: they cannot overshoot (FDMR's choice).
 const MAX_SHARE: f64 = 0.5;
+/// Map-derived headland/bend minor-loss coefficient `K_bend` (`#293`,
+/// `ref:chow1959`, ch. 16) from heading deflection `d_theta` between
+/// `azimuth_deg` and `upstream_azimuth_deg`:
+/// `2.2 * sin^2(d_theta / 2) + 1.4 * sin^4(d_theta / 2)` (`0.0` when straight).
+#[must_use]
+pub fn bend_loss_coeff(azimuth_deg: f64, upstream_azimuth_deg: f64) -> f64 {
+    if !azimuth_deg.is_finite() || !upstream_azimuth_deg.is_finite() {
+        return 0.0;
+    }
+    let mut diff = (azimuth_deg - upstream_azimuth_deg).rem_euclid(360.0);
+    if diff > 180.0 {
+        diff = 360.0 - diff;
+    }
+    if diff == 0.0 {
+        return 0.0;
+    }
+    let s2 = (0.5 * diff.to_radians()).sin().powi(2);
+    2.2 * s2 + 1.4 * s2 * s2
+}
+
+/// Map-derived sudden expansion (Borda–Carnot `(1 - A_up / A_dn)^2`,
+/// `ref:chow1959`, ch. 3) and contraction (`0.5 * (1 - A_dn / A_up)`) form-loss
+/// coefficient (`#293`) across adjacent wet layer areas `a_up` and `a_dn` (m²).
+#[must_use]
+pub fn area_change_loss_coeff(a_up: f64, a_dn: f64) -> f64 {
+    if !a_up.is_finite() || !a_dn.is_finite() || a_up <= 0.0 || a_dn <= 0.0 {
+        return 0.0;
+    }
+    if a_dn > a_up {
+        let r = 1.0 - a_up / a_dn;
+        r * r
+    } else if a_dn < a_up {
+        0.5 * (1.0 - a_dn / a_up)
+    } else {
+        0.0
+    }
+}
+
+/// Tidally symmetric expansion/contraction form-loss coefficient (`#293`) across
+/// adjacent wet layer areas `a_left` and `a_right` (m²), eliminating flood-ebb
+/// Stokes rectification across constrictions while preserving cycle-mean head loss.
+#[must_use]
+pub fn symmetric_area_loss_coeff(a_left: f64, a_right: f64) -> f64 {
+    if !a_left.is_finite() || !a_right.is_finite() || a_left <= 0.0 || a_right <= 0.0 {
+        return 0.0;
+    }
+    f64::midpoint(
+        area_change_loss_coeff(a_left, a_right),
+        area_change_loss_coeff(a_right, a_left),
+    )
+}
+
 /// Seawater's density at one atmosphere, kg/m³, at practical salinity `s`
 /// and temperature `t` (°C): the International Equation of State of
 /// Seawater 1980 at zero pressure (UNESCO 1981, ref:unesco1981). It gives
@@ -287,6 +339,38 @@ impl Column {
     }
 }
 
+/// Pre-allocated reusable per-substep buffers so `Block::substep` and
+/// `Block::transport_amounts` perform zero per-substep heap allocations while
+/// preserving bit-exact floating-point order.
+#[derive(Debug, Clone, Default)]
+struct LayeredScratch {
+    cols: Vec<Column>,
+    pcols: Vec<Option<Column>>,
+    bounds: Vec<Boundary>,
+    btracer: Vec<Vec<f64>>,
+    zero_tracer: Vec<Vec<f64>>,
+    unew: Vec<Vec<f64>>,
+    q_work: Vec<Vec<f64>>,
+    rhs: Vec<f64>,
+    diag: Vec<f64>,
+    lower: Vec<f64>,
+    upper: Vec<f64>,
+    wet: Vec<bool>,
+    a_face: Vec<f64>,
+    tri_c: Vec<f64>,
+    tri_d: Vec<f64>,
+    tri_x: Vec<f64>,
+    tri_order: Vec<usize>,
+    outward: Vec<Vec<f64>>,
+    exchange: Vec<Vec<f64>>,
+    requested: Vec<Vec<f64>>,
+    factor: Vec<Vec<f64>>,
+    tracer_conc: Vec<Vec<f64>>,
+    dvol: Vec<Vec<f64>>,
+    salt_in: Vec<Vec<f64>>,
+    tracer_in: Vec<Vec<f64>>,
+}
+
 /// The block: its cells, faces and ports, its numbers, and its state.
 #[derive(Debug, Clone)]
 pub struct Block {
@@ -320,6 +404,7 @@ pub struct Block {
     q: Vec<Vec<f64>>,
     /// Per cell, its levels from the last substep (a start for the next).
     guess: Vec<Vec<f64>>,
+    scratch: LayeredScratch,
     #[cfg(feature = "hydraulic-diagnostics")]
     diagnostic: hydraulic_diagnostic::Diagnostic,
     #[cfg(feature = "hydraulic-midpoint")]
@@ -467,6 +552,7 @@ impl Block {
             u: vec![vec![0.0; n]; nf],
             q: vec![vec![0.0; n]; nf],
             guess,
+            scratch: LayeredScratch::default(),
             #[cfg(feature = "hydraulic-diagnostics")]
             diagnostic: hydraulic_diagnostic::Diagnostic::default(),
             #[cfg(feature = "hydraulic-midpoint")]
@@ -481,9 +567,6 @@ impl Block {
     pub fn set_ri_damping(&mut self, alpha_exch: f64, beta_ent: f64) {
         self.ri_alpha_exch = alpha_exch.max(0.0);
         self.ri_beta_ent = beta_ent.max(0.0);
-        if self.ri_alpha_exch > 0.0 || self.ri_beta_ent > 0.0 {
-            self.min_substep_s = self.min_substep_s.max(0.25);
-        }
     }
 
     /// Configure minimum internal substep floor in seconds (`0.0` = unbounded legacy subcycling).
@@ -494,9 +577,6 @@ impl Block {
     /// Enable pure map-geometry tidally symmetric bend and constriction/expansion form drag (`#293`).
     pub fn set_geometry_form_drag(&mut self, enabled: bool) {
         self.geom_form_drag = enabled;
-        if enabled {
-            self.min_substep_s = self.min_substep_s.max(0.25);
-        }
     }
 
     /// Configure an inverted downward-protruding surface ice keel (e.g. Stamukhi ridge `#274`) on `face`.
@@ -515,9 +595,6 @@ impl Block {
             ));
         }
         self.face_keels[face] = (draft_m.max(0.0), porosity.clamp(0.0, 1.0));
-        if draft_m > 0.0 {
-            self.min_substep_s = self.min_substep_s.max(0.25);
-        }
         Ok(())
     }
 
@@ -528,6 +605,36 @@ impl Block {
     #[must_use]
     pub fn transport_scheme(&self) -> TransportScheme {
         self.transport_scheme
+    }
+
+    /// Convenience alias for `set_geometry_form_drag` (`#293`).
+    pub fn set_form_drag(&mut self, enabled: bool) {
+        self.set_geometry_form_drag(enabled);
+    }
+
+    #[must_use]
+    pub fn form_drag(&self) -> bool {
+        self.geom_form_drag
+    }
+
+    #[must_use]
+    pub fn min_substep(&self) -> f64 {
+        self.min_substep_s
+    }
+
+    /// Convenience toggle delegating to `set_ri_damping` (`#289`, `ref:munk1948`).
+    pub fn set_ri_braked_exchange(&mut self, enabled: bool) {
+        let alpha = if enabled {
+            crate::confluence::MUNK_ANDERSON_BETA
+        } else {
+            0.0
+        };
+        self.set_ri_damping(alpha, self.ri_beta_ent);
+    }
+
+    #[must_use]
+    pub fn ri_braked_exchange(&self) -> bool {
+        self.ri_alpha_exch > 0.0
     }
 
     /// Set every cell still, at `level`, its interfaces at `interfaces` (top
@@ -684,76 +791,123 @@ impl Block {
         &self.salt
     }
 
-    /// The layers of a section at `level` with `interfaces`, still.
-    fn stack(&self, section: &Section, level: f64, interfaces: &[f64], salinity: &[f64]) -> Column {
+    fn fill_column_props(&self, section: &Section, col: &mut Column) {
+        let n = col.area.len();
+        let t = self.params.temperature;
+        col.rho.clear();
+        col.rho.extend(col.sal.iter().map(|&s| density(s, t)));
+        col.width.clear();
+        col.perim.clear();
+        let mut prev_perim = 0.0;
+        for (idx, &z) in col.levels.iter().enumerate() {
+            let p = section.props(z);
+            col.width.push(p.width);
+            if idx > 0 {
+                let k = idx - 1;
+                if k + 1 == n {
+                    col.perim.push(prev_perim);
+                } else {
+                    col.perim.push((prev_perim - p.perim).max(0.0));
+                }
+            }
+            prev_perim = p.perim;
+        }
+    }
+
+    /// Populate `col` with a still stack at `level` and `interfaces` without reallocating.
+    fn fill_stack(
+        &self,
+        section: &Section,
+        level: f64,
+        interfaces: &[f64],
+        salinity: &[f64],
+        col: &mut Column,
+    ) {
         let n = self.params.layers;
         let bed = section.bed();
         let top = level.max(bed);
-        let mut levels = Vec::with_capacity(n + 1);
-        levels.push(top);
+        col.levels.clear();
+        col.levels.push(top);
+        let mut last = top;
         for &i in &interfaces[..n - 1] {
-            let z = i.clamp(bed, *levels.last().expect("a level"));
-            levels.push(z);
+            let z = i.clamp(bed, last);
+            col.levels.push(z);
+            last = z;
         }
-        levels.push(bed);
-        let area: Vec<f64> = (0..n)
-            .map(|k| section.props(levels[k]).area - section.props(levels[k + 1]).area)
-            .collect();
-        self.column(section, levels, area, salinity.to_vec())
+        col.levels.push(bed);
+        col.area.clear();
+        for k in 0..n {
+            col.area.push(
+                section.props(col.levels[k]).area - section.props(col.levels[k + 1]).area,
+            );
+        }
+        col.sal.clear();
+        col.sal.extend_from_slice(salinity);
+        self.fill_column_props(section, col);
     }
 
-    fn column(&self, section: &Section, levels: Vec<f64>, area: Vec<f64>, sal: Vec<f64>) -> Column {
-        let n = area.len();
+    /// The layers of a section at `level` with `interfaces`, still.
+    fn stack(&self, section: &Section, level: f64, interfaces: &[f64], salinity: &[f64]) -> Column {
+        let mut col = Column::default();
+        self.fill_stack(section, level, interfaces, salinity, &mut col);
+        col
+    }
+
+    /// Populate `col` with cell `c`'s current column without cloning `Section` or reallocating.
+    fn fill_cell_column(&mut self, c: usize, col: &mut Column) {
+        let n = self.params.layers;
+        col.levels.resize(n + 1, 0.0);
+        {
+            let sec = &self.cells[c].section;
+            col.levels[n] = sec.bed();
+            let mut below = 0.0;
+            for k in (0..n).rev() {
+                below += self.area[c][k];
+                col.levels[k] = level_at(sec, below, self.guess[c][k]);
+            }
+        }
+        self.guess[c].clone_from(&col.levels);
+        let len = self.cells[c].length;
+        col.sal.clear();
+        for k in 0..n {
+            let v = self.area[c][k] * len;
+            let s = if v > 1e-9 {
+                self.salt[c][k] / v
+            } else {
+                self.nearest_salinity(c, k)
+            };
+            col.sal.push(s);
+        }
+        col.area.clear();
+        col.area.extend_from_slice(&self.area[c]);
         let t = self.params.temperature;
-        let rho = sal.iter().map(|&s| density(s, t)).collect();
-        let props: Vec<_> = levels.iter().map(|&z| section.props(z)).collect();
-        let width = props.iter().map(|p| p.width).collect();
-        let perim = (0..n)
-            .map(|k| {
+        col.rho.clear();
+        col.rho.extend(col.sal.iter().map(|&s| density(s, t)));
+        col.width.clear();
+        col.perim.clear();
+        let sec = &self.cells[c].section;
+        let mut prev_perim = 0.0;
+        for (idx, &z) in col.levels.iter().enumerate() {
+            let p = sec.props(z);
+            col.width.push(p.width);
+            if idx > 0 {
+                let k = idx - 1;
                 if k + 1 == n {
-                    props[k].perim
+                    col.perim.push(prev_perim);
                 } else {
-                    (props[k].perim - props[k + 1].perim).max(0.0)
+                    col.perim.push((prev_perim - p.perim).max(0.0));
                 }
-            })
-            .collect();
-        Column {
-            levels,
-            area,
-            rho,
-            sal,
-            width,
-            perim,
+            }
+            prev_perim = p.perim;
         }
     }
 
     /// A cell's column now.
+    #[allow(dead_code)]
     fn cell_column(&mut self, c: usize) -> Column {
-        let n = self.params.layers;
-        let sec = &self.cells[c].section;
-        let len = self.cells[c].length;
-        let mut levels = vec![0.0; n + 1];
-        levels[n] = sec.bed();
-        let mut below = 0.0;
-        for k in (0..n).rev() {
-            below += self.area[c][k];
-            levels[k] = level_at(sec, below, self.guess[c][k]);
-        }
-        self.guess[c].clone_from(&levels);
-        let sal = (0..n)
-            .map(|k| {
-                let v = self.area[c][k] * len;
-                if v > 1e-9 {
-                    self.salt[c][k] / v
-                } else {
-                    // An empty layer takes its nearest occupied neighbour's salt.
-                    self.nearest_salinity(c, k)
-                }
-            })
-            .collect();
-        let area = self.area[c].clone();
-        let sec = self.cells[c].section.clone();
-        self.column(&sec, levels, area, sal)
+        let mut col = Column::default();
+        self.fill_cell_column(c, &mut col);
+        col
     }
 
     fn nearest_salinity(&self, c: usize, k: usize) -> f64 {
@@ -799,6 +953,51 @@ impl Block {
             .expect("valid layered advance boundaries and timestep")
     }
 
+    /// Inspect the current explicit CFL-limiting face without advancing state:
+    /// returns `(face_index, dt_cfl_s, face_dx_m, depth_m, umax_m_s, is_port_face)`.
+    pub fn cfl_limiting_face(&mut self) -> (usize, f64, f64, f64, f64, bool) {
+        let n = self.params.layers;
+        let nc = self.cells.len();
+        let mut cols = std::mem::take(&mut self.scratch.cols);
+        if cols.len() < nc {
+            cols.resize_with(nc, Column::default);
+        }
+        for (c, col) in cols.iter_mut().enumerate().take(nc) {
+            self.fill_cell_column(c, col);
+        }
+        let mut best_fi = 0usize;
+        let mut best_dt = f64::INFINITY;
+        let mut best_dx = 0.0;
+        let mut best_depth = 0.0;
+        let mut best_umax = 0.0;
+        let mut best_is_port = false;
+        for (fi, face) in self.faces.iter().enumerate() {
+            let is_port = matches!(face.from, End::Port(_)) || matches!(face.to, End::Port(_));
+            let depth = [face.from, face.to]
+                .iter()
+                .filter_map(|e| match e {
+                    End::Cell(c) => Some(cols[*c].levels[0] - cols[*c].levels[n]),
+                    End::Port(_) => None,
+                })
+                .fold(0.0, f64::max);
+            let umax = self.u[fi].iter().fold(0.0_f64, |a, v| a.max(v.abs()));
+            let speed = (G * depth).sqrt() + umax;
+            if speed > 0.0 {
+                let dt_f = self.params.courant * face.dx / speed;
+                if dt_f < best_dt {
+                    best_dt = dt_f;
+                    best_fi = fi;
+                    best_dx = face.dx;
+                    best_depth = depth;
+                    best_umax = umax;
+                    best_is_port = is_port;
+                }
+            }
+        }
+        self.scratch.cols = cols;
+        (best_fi, best_dt, best_dx, best_depth, best_umax, best_is_port)
+    }
+
     /// Fallible version of `advance`; validation precedes mutation.
     ///
     /// # Errors
@@ -811,8 +1010,11 @@ impl Block {
         wind_from: (f64, f64),
         wind_to: (f64, f64),
     ) -> Result<Report, BlockError> {
-        let zero = vec![vec![0.0; self.params.layers]; self.ports];
-        self.advance_transport(dt, from, to, wind_from, wind_to, &zero, &zero)
+        let mut zero = std::mem::take(&mut self.scratch.zero_tracer);
+        ensure_2d(&mut zero, self.ports, self.params.layers, 0.0);
+        let res = self.advance_transport(dt, from, to, wind_from, wind_to, &zero, &zero);
+        self.scratch.zero_tracer = zero;
+        res
     }
 
     /// Advance the same water/salt equations with passive boundary tracer
@@ -886,23 +1088,28 @@ impl Block {
         let mut t = 0.0;
         #[cfg(feature = "hydraulic-diagnostics")]
         self.diagnostic.reset();
+        let mut bounds_work = std::mem::take(&mut self.scratch.bounds);
+        let mut tracer_work = std::mem::take(&mut self.scratch.btracer);
+        ensure_2d(&mut tracer_work, self.ports, n, 0.0);
         while t < dt - 1e-9 {
             let f = t / dt;
-            let bounds: Vec<Boundary> =
-                from.iter().zip(to).map(|(a, b)| between(a, b, f)).collect();
+            bounds_work.clear();
+            bounds_work.extend(from.iter().zip(to).map(|(a, b)| between(a, b, f)));
             let wind = (
                 wind_from.0 + f * (wind_to.0 - wind_from.0),
                 wind_from.1 + f * (wind_to.1 - wind_from.1),
             );
-            let tracer: Vec<Vec<f64>> = tracer_from
-                .iter()
-                .zip(tracer_to)
-                .map(|(a, b)| a.iter().zip(b).map(|(x, y)| x + f * (y - x)).collect())
-                .collect();
-            let h = self.substep(dt - t, &bounds, &tracer, wind, &mut rep);
+            for (pi, (a, b)) in tracer_from.iter().zip(tracer_to).enumerate() {
+                for (k, (&x, &y)) in a.iter().zip(b).enumerate() {
+                    tracer_work[pi][k] = x + f * (y - x);
+                }
+            }
+            let h = self.substep(dt - t, &bounds_work, &tracer_work, wind, &mut rep);
             t += h;
             rep.substeps += 1;
         }
+        self.scratch.bounds = bounds_work;
+        self.scratch.btracer = tracer_work;
         Ok(rep)
     }
 
@@ -916,10 +1123,21 @@ impl Block {
         rep: &mut Report,
     ) -> f64 {
         let n = self.params.layers;
+        let nc = self.cells.len();
+        let nf = self.faces.len();
         let p = self.params.clone();
-        let cols: Vec<Column> = (0..self.cells.len()).map(|c| self.cell_column(c)).collect();
+        let mut cols = std::mem::take(&mut self.scratch.cols);
+        if cols.len() != nc {
+            cols.resize_with(nc, Column::default);
+        }
+        for (c, col) in cols.iter_mut().enumerate() {
+            self.fill_cell_column(c, col);
+        }
         // Ports' columns, on their cell's section.
-        let mut pcols: Vec<Option<Column>> = Vec::with_capacity(self.ports);
+        let mut pcols = std::mem::take(&mut self.scratch.pcols);
+        if pcols.len() != self.ports {
+            pcols.resize_with(self.ports, || None);
+        }
         for (pi, b) in bounds.iter().enumerate() {
             let fi = self.port_face[pi];
             let face = &self.faces[fi];
@@ -928,8 +1146,20 @@ impl Block {
             else {
                 unreachable!("a port's face has its cell")
             };
-            let sec = self.cells[cell].section.clone();
-            pcols.push(self.port_column(b, &sec));
+            let sec = &self.cells[cell].section;
+            match b {
+                Boundary::Level {
+                    level,
+                    interfaces,
+                    salinity,
+                } => {
+                    let col_slot = pcols[pi].get_or_insert_with(Column::default);
+                    self.fill_stack(sec, *level, interfaces, salinity, col_slot);
+                }
+                _ => {
+                    pcols[pi] = None;
+                }
+            }
         }
         // The step: the fastest external wave plus the flow.
         let mut h = left;
@@ -984,7 +1214,21 @@ impl Block {
         let cd = (0.8 + 0.065 * speed) * 1e-3; // Wu (1982)
         let tau = (RHO_AIR * cd * speed * wind.0, RHO_AIR * cd * speed * wind.1);
         // Momentum, face by face.
-        let mut unew = self.u.clone();
+        let mut unew = std::mem::take(&mut self.scratch.unew);
+        ensure_2d(&mut unew, nf, n, 0.0);
+        for (dst, src) in unew.iter_mut().zip(&self.u) {
+            dst.copy_from_slice(src);
+        }
+        let mut rhs = std::mem::take(&mut self.scratch.rhs);
+        let mut diag = std::mem::take(&mut self.scratch.diag);
+        let mut lower = std::mem::take(&mut self.scratch.lower);
+        let mut upper = std::mem::take(&mut self.scratch.upper);
+        let mut wet = std::mem::take(&mut self.scratch.wet);
+        let mut a_face = std::mem::take(&mut self.scratch.a_face);
+        let mut tri_c = std::mem::take(&mut self.scratch.tri_c);
+        let mut tri_d = std::mem::take(&mut self.scratch.tri_d);
+        let mut tri_x = std::mem::take(&mut self.scratch.tri_x);
+        let mut tri_order = std::mem::take(&mut self.scratch.tri_order);
         for (fi, face) in self.faces.iter().enumerate() {
             let port = [face.from, face.to].iter().find_map(|e| match e {
                 End::Port(pi) => Some(*pi),
@@ -1019,24 +1263,27 @@ impl Block {
             let width = f64::midpoint(l.width[0], r.width[0]);
             let along = face.azimuth.to_radians();
             let tau_along = tau.0 * along.sin() + tau.1 * along.cos();
-            let mut rhs = vec![0.0; n];
-            let mut diag = vec![1.0; n];
-            let mut lower = vec![0.0; n]; // coupling to the layer above (k-1)
-            let mut upper = vec![0.0; n]; // to the layer below (k+1)
-            let mut wet = vec![false; n];
-            // A layer's area on the face for its stresses: the two sides'
-            // mean, or the side that holds it (the toe's face). The flux
-            // below uses that same wet/wet mean and the wet side at a front.
-            let a_face: Vec<f64> = (0..n)
-                .map(|k| {
-                    let (al, ar) = (l.area[k], r.area[k]);
+            rhs.clear();
+            rhs.resize(n, 0.0);
+            diag.clear();
+            diag.resize(n, 1.0);
+            lower.clear();
+            lower.resize(n, 0.0);
+            upper.clear();
+            upper.resize(n, 0.0);
+            wet.clear();
+            wet.resize(n, false);
+            a_face.clear();
+            for k in 0..n {
+                let (al, ar) = (l.area[k], r.area[k]);
+                a_face.push(
                     if al < H_MIN * l.width[k].max(1e-6) || ar < H_MIN * r.width[k].max(1e-6) {
                         al.max(ar)
                     } else {
                         f64::midpoint(al, ar)
-                    }
-                })
-                .collect();
+                    },
+                );
+            }
             for k in 0..n {
                 let thin_l = l.area[k] < H_MIN * l.width[k].max(1e-6);
                 let thin_r = r.area[k] < H_MIN * r.width[k].max(1e-6);
@@ -1084,32 +1331,40 @@ impl Block {
                     diag[k] += h * G * p.manning.powi(2) * u.abs() * (per / a).powf(4.0 / 3.0);
                 }
                 if self.geom_form_drag {
-                    let mut k_form = 0.0_f64;
+                    let dx_f = face.dx.max(1.0);
+                    let w_ref = width.max(10.0);
+                    let mut c_drag_per_m = 0.0_f64;
                     let a_min = l.area[k].min(r.area[k]);
                     let a_max = l.area[k].max(r.area[k]);
                     if a_min > 1.0 && a_max > a_min {
-                        // Tidally symmetric Borda-Carnot + Idelchik constriction/expansion pair loss
-                        // (identical under u <-> -u reversal so reversing tides experience zero artificial diode pumping).
-                        k_form += 0.75 * (1.0 - a_min / a_max).powi(2);
+                        // Mesh-invariant symmetric constriction/expansion drag density (1/m):
+                        // scales linearly with |dA|/A_max over dx, weighted by dimensionless
+                        // sharpness (|dA|/A_max) * (W / dx) so subdividing a physical transition
+                        // preserves its integrated head loss rather than vanishing as 1/N.
+                        let da_frac = 1.0 - a_min / a_max;
+                        let sharpness = (da_frac * w_ref / dx_f).min(1.5);
+                        c_drag_per_m += 0.75 * da_frac * sharpness / dx_f;
                     }
-                    let mut s2_sum = 0.0_f64;
+                    let mut kappa_sum = 0.0_f64;
                     let mut n_nb = 0_u32;
                     for nb in [face.prev, face.next].into_iter().flatten() {
                         let mut d_deg = (face.azimuth - self.faces[nb].azimuth).abs() % 360.0;
                         if d_deg > 180.0 {
                             d_deg = 360.0 - d_deg;
                         }
-                        let half_rad = 0.5 * d_deg.to_radians();
-                        s2_sum += half_rad.sin().powi(2);
+                        let ds = 0.5 * (dx_f + self.faces[nb].dx.max(1.0));
+                        kappa_sum += d_deg.to_radians() / ds;
                         n_nb += 1;
                     }
                     if n_nb > 0 {
-                        let s2 = s2_sum / f64::from(n_nb);
-                        // Stratified bend Dean-vortex + lee-separation head-loss coefficient (Rozovskii / Idelchik):
-                        k_form += 9.6 * s2 + 6.4 * s2 * s2;
+                        // Physical centerline curvature kappa = |dtheta/ds| (rad/m) and
+                        // dimensionless bend tightness kappa * W = W / R_curv (invariant under N-way mesh refinement).
+                        let kappa = kappa_sum / f64::from(n_nb);
+                        let tightness = (kappa * w_ref).min(2.0);
+                        c_drag_per_m += kappa * (1.2 + 1.6 * tightness);
                     }
-                    if k_form > 0.0 {
-                        diag[k] += h * 0.5 * k_form * u.abs() / face.dx.max(1.0);
+                    if c_drag_per_m > 0.0 {
+                        diag[k] += h * 0.5 * c_drag_per_m * u.abs();
                     }
                 }
                 let (k_draft, k_por) = self.face_keels[fi];
@@ -1141,7 +1396,20 @@ impl Block {
                 let ak = a_face[k].max(H_MIN * width);
                 let ak1 = a_face[k + 1].max(H_MIN * width);
                 let ci = p.interfacial * du * bi;
-                let we = p.entrainment * du * bi;
+                // Consistent Richardson-braked and donor-volume-bounded momentum entrainment:
+                // matches the exact water/salt entrainment closure so entrained momentum never
+                // uses an undamped coefficient when vertical mass entrainment is Ri-suppressed.
+                let rho_top = f64::midpoint(l.rho[k], r.rho[k]);
+                let rho_bot = f64::midpoint(l.rho[k + 1], r.rho[k + 1]);
+                let gp_f = G * (rho_bot - rho_top).max(0.0) / rho_bot.max(990.0);
+                let h_pair_f = ((ak + ak1) / width.max(1e-6)).max(0.1);
+                let ri_f = gp_f * h_pair_f / (du * du + 1e-4);
+                let ent_f = if self.ri_beta_ent > 0.0 {
+                    p.entrainment / (1.0 + self.ri_beta_ent * ri_f).powf(1.5)
+                } else {
+                    p.entrainment
+                };
+                let we = (ent_f * du * bi).min(MAX_SHARE * ak1 / h.max(1e-9));
                 // Layer k (above): stress and the entrained water's momentum.
                 upper[k] = h * (ci + we) / ak;
                 diag[k] += upper[k];
@@ -1150,7 +1418,17 @@ impl Block {
                 diag[k + 1] += lower[k + 1];
             }
             // Solve the tridiagonal system across the wet layers.
-            let sol = tridiagonal(&lower, &diag, &upper, &rhs, &wet);
+            tridiagonal_into(
+                &lower,
+                &diag,
+                &upper,
+                &rhs,
+                &wet,
+                &mut tri_c,
+                &mut tri_d,
+                &mut tri_x,
+                &mut tri_order,
+            );
             #[cfg(feature = "hydraulic-diagnostics")]
             if self.diagnostic.enabled {
                 for k in 0..n {
@@ -1160,9 +1438,19 @@ impl Block {
                 }
             }
             for k in 0..n {
-                unew[fi][k] = if wet[k] { sol[k] } else { 0.0 };
+                unew[fi][k] = if wet[k] { tri_x[k] } else { 0.0 };
             }
         }
+        self.scratch.rhs = rhs;
+        self.scratch.diag = diag;
+        self.scratch.lower = lower;
+        self.scratch.upper = upper;
+        self.scratch.wet = wet;
+        self.scratch.a_face = a_face;
+        self.scratch.tri_c = tri_c;
+        self.scratch.tri_d = tri_d;
+        self.scratch.tri_x = tri_x;
+        self.scratch.tri_order = tri_order;
         #[cfg(feature = "hydraulic-diagnostics")]
         if self.diagnostic.enabled {
             for (fi, row) in diagnostic_faces.iter_mut().enumerate() {
@@ -1172,7 +1460,8 @@ impl Block {
                 }
             }
         }
-        self.u = unew;
+        std::mem::swap(&mut self.u, &mut unew);
+        self.scratch.unew = unew;
         // Flows: a layer's area on a face is the two sides' mean where both
         // hold it, so a flow that swings to and fro carries no net water
         // (the upwind side's area would pump a wedge landward); where one
@@ -1190,7 +1479,8 @@ impl Block {
                 },
             }
         };
-        let mut q = vec![vec![0.0; n]; self.faces.len()];
+        let mut q = std::mem::take(&mut self.scratch.q_work);
+        ensure_2d(&mut q, nf, n, 0.0);
         for (fi, face) in self.faces.iter().enumerate() {
             for k in 0..n {
                 let u = self.u[fi][k];
@@ -1268,6 +1558,8 @@ impl Block {
             self.diagnostic.trace.push(row);
             self.diagnostic.elapsed += h;
         }
+        self.scratch.cols = cols;
+        self.scratch.pcols = pcols;
         h
     }
 
@@ -1369,9 +1661,13 @@ impl Block {
         // salt, which the old inventory floor silently created back.
         // This limiter depends only on water, never on either scalar.
         let nc = self.cells.len();
-        let mut outward = vec![vec![0.0; n]; nc];
-        let mut exchange = vec![vec![0.0; n]; self.faces.len()];
-        let mut requested = vec![vec![0.0; n]; nc];
+        let nf = self.faces.len();
+        let mut outward = std::mem::take(&mut self.scratch.outward);
+        let mut exchange = std::mem::take(&mut self.scratch.exchange);
+        let mut requested = std::mem::take(&mut self.scratch.requested);
+        ensure_2d(&mut outward, nc, n, 0.0);
+        ensure_2d(&mut exchange, nf, n, 0.0);
+        ensure_2d(&mut requested, nc, n, 0.0);
         for (fi, face) in self.faces.iter().enumerate() {
             for k in 0..n {
                 let vol = q[fi][k] * h;
@@ -1399,7 +1695,8 @@ impl Block {
                 }
             }
         }
-        let mut factor = vec![vec![1.0; n]; nc];
+        let mut factor = std::mem::take(&mut self.scratch.factor);
+        ensure_2d(&mut factor, nc, n, 1.0);
         for c in 0..nc {
             for k in 0..n {
                 let held = self.area[c][k] * self.cells[c].length;
@@ -1453,16 +1750,27 @@ impl Block {
                 },
             }
         };
-        let tracer = self.tracer();
+        let mut tracer_conc = std::mem::take(&mut self.scratch.tracer_conc);
+        ensure_2d(&mut tracer_conc, nc, n, 0.0);
+        for (c, row) in tracer_conc.iter_mut().enumerate() {
+            let len = self.cells[c].length;
+            for (k, val) in row.iter_mut().enumerate() {
+                let v = self.area[c][k] * len;
+                *val = if v > 1e-9 { self.tracer[c][k] / v } else { 0.0 };
+            }
+        }
         let dye_of = |e: End, k: usize| -> f64 {
             match e {
-                End::Cell(c) => tracer[c][k],
+                End::Cell(c) => tracer_conc[c][k],
                 End::Port(pi) => boundary_tracer[pi][k],
             }
         };
-        let mut dvol = vec![vec![0.0; n]; self.cells.len()];
-        let mut salt_in = vec![vec![0.0; n]; self.cells.len()];
-        let mut tracer_in = vec![vec![0.0; n]; self.cells.len()];
+        let mut dvol = std::mem::take(&mut self.scratch.dvol);
+        let mut salt_in = std::mem::take(&mut self.scratch.salt_in);
+        let mut tracer_in = std::mem::take(&mut self.scratch.tracer_in);
+        ensure_2d(&mut dvol, nc, n, 0.0);
+        ensure_2d(&mut salt_in, nc, n, 0.0);
+        ensure_2d(&mut tracer_in, nc, n, 0.0);
         for (fi, face) in self.faces.iter().enumerate() {
             for k in 0..n {
                 let qq = q[fi][k];
@@ -1546,7 +1854,8 @@ impl Block {
                 }
             }
         }
-        self.q = q;
+        std::mem::swap(&mut self.q, &mut q);
+        self.scratch.q_work = q;
         for c in 0..self.cells.len() {
             let len = self.cells[c].length;
             for k in 0..n {
@@ -1597,6 +1906,14 @@ impl Block {
                 }
             }
         }
+        self.scratch.outward = outward;
+        self.scratch.exchange = exchange;
+        self.scratch.requested = requested;
+        self.scratch.factor = factor;
+        self.scratch.tracer_conc = tracer_conc;
+        self.scratch.dvol = dvol;
+        self.scratch.salt_in = salt_in;
+        self.scratch.tracer_in = tracer_in;
         // Between layers: entrainment, exchange, and mixing where unstable.
         let t = p.temperature;
         for c in 0..self.cells.len() {
@@ -1615,9 +1932,13 @@ impl Block {
                     / faces.len().max(1) as f64;
                 let bi = col.width[k + 1];
                 let (sk, sb) = (self.salt[c][k] / vk, self.salt[c][k + 1] / vb);
-                let gp = G * (density(sb, t) - density(sk, t)).max(0.0) / density(sb, t);
+                let rho_k = density(sk, t);
+                let rho_b = density(sb, t);
+                let inverted = rho_b + 1e-9 < rho_k;
+                let gp = G * (rho_b - rho_k).max(0.0) / rho_b;
                 let bs = col.width[0].max(1e-6);
-                let unstable = du * du > gp * (self.area[c][k] + self.area[c][k + 1]) / bs;
+                let unstable =
+                    inverted || du * du > gp * (self.area[c][k] + self.area[c][k + 1]) / bs;
                 if unstable {
                     rep.unstable += 1;
                 }
@@ -2101,15 +2422,39 @@ fn between(a: &Boundary, b: &Boundary, f: f64) -> Boundary {
     }
 }
 
-/// Solve a tridiagonal system over the `wet` rows (the others are left at 0):
+fn ensure_2d(buf: &mut Vec<Vec<f64>>, rows: usize, cols: usize, fill: f64) {
+    if buf.len() != rows {
+        buf.resize_with(rows, || vec![fill; cols]);
+    }
+    for row in buf.iter_mut() {
+        row.clear();
+        row.resize(cols, fill);
+    }
+}
+
+/// Solve a tridiagonal system over the `wet` rows into pre-allocated scratch buffers:
 /// row k is `-lower[k] x[k-1] + diag[k] x[k] - upper[k] x[k+1] = rhs[k]`.
-fn tridiagonal(lower: &[f64], diag: &[f64], upper: &[f64], rhs: &[f64], wet: &[bool]) -> Vec<f64> {
+#[allow(clippy::too_many_arguments)]
+fn tridiagonal_into(
+    lower: &[f64],
+    diag: &[f64],
+    upper: &[f64],
+    rhs: &[f64],
+    wet: &[bool],
+    c: &mut Vec<f64>,
+    d: &mut Vec<f64>,
+    x: &mut Vec<f64>,
+    order: &mut Vec<usize>,
+) {
     let n = diag.len();
-    let mut c = vec![0.0; n];
-    let mut d = vec![0.0; n];
-    let mut x = vec![0.0; n];
+    c.clear();
+    c.resize(n, 0.0);
+    d.clear();
+    d.resize(n, 0.0);
+    x.clear();
+    x.resize(n, 0.0);
+    order.clear();
     let mut prev: Option<usize> = None;
-    let mut order = Vec::with_capacity(n);
     for k in 0..n {
         if !wet[k] {
             prev = None;
@@ -2132,6 +2477,17 @@ fn tridiagonal(lower: &[f64], diag: &[f64], upper: &[f64], rhs: &[f64], wet: &[b
         let next = order.get(i + 1).copied().filter(|&j| j == k + 1);
         x[k] = d[k] - next.map_or(0.0, |j| c[k] * x[j]);
     }
+}
+
+/// Solve a tridiagonal system over the `wet` rows (the others are left at 0):
+/// row k is `-lower[k] x[k-1] + diag[k] x[k] - upper[k] x[k+1] = rhs[k]`.
+#[allow(dead_code)]
+fn tridiagonal(lower: &[f64], diag: &[f64], upper: &[f64], rhs: &[f64], wet: &[bool]) -> Vec<f64> {
+    let mut c = Vec::new();
+    let mut d = Vec::new();
+    let mut x = Vec::new();
+    let mut order = Vec::new();
+    tridiagonal_into(lower, diag, upper, rhs, wet, &mut c, &mut d, &mut x, &mut order);
     x
 }
 
@@ -2152,3 +2508,83 @@ mod limited_transport_tests;
 
 #[cfg(test)]
 mod transport_trace;
+
+#[cfg(test)]
+mod form_drag_tests {
+    use super::*;
+
+    #[test]
+    fn straight_prismatic_channel_has_zero_form_loss() {
+        assert!(bend_loss_coeff(75.0, 75.0).abs() < 1e-12);
+        assert!(bend_loss_coeff(0.0, 360.0).abs() < 1e-12);
+        assert!(area_change_loss_coeff(1200.0, 1200.0).abs() < 1e-12);
+        assert!(symmetric_area_loss_coeff(1200.0, 1200.0).abs() < 1e-12);
+    }
+
+    #[test]
+    fn sharp_bend_and_squeeze_match_borda_carnot_and_idelchik_laws() {
+        // 90 deg bend: sin^2(45) = 0.5 -> 2.2 * 0.5 + 1.4 * 0.25 = 1.45
+        let kb = bend_loss_coeff(10.0, 280.0);
+        assert!((kb - 1.45).abs() < 1e-12);
+        // 2:1 expansion: (1 - 0.5)^2 = 0.25
+        assert!((area_change_loss_coeff(500.0, 1000.0) - 0.25).abs() < 1e-12);
+        // 2:1 contraction: 0.5 * (1 - 0.5) = 0.25
+        assert!((area_change_loss_coeff(1000.0, 500.0) - 0.25).abs() < 1e-12);
+        assert!((symmetric_area_loss_coeff(500.0, 1000.0) - 0.25).abs() < 1e-12);
+    }
+
+    #[test]
+    fn substep_floor_prevents_micro_subcycling_and_counts_instability() {
+        let cells = vec![Cell {
+            section: Section::rectangular(-5.0, 100.0, 10.0),
+            length: 10.0,
+        }];
+        let faces = vec![
+            Face {
+                from: End::Port(0),
+                to: End::Cell(0),
+                dx: 1.0,
+                azimuth: 90.0,
+                prev: None,
+                next: Some(1),
+            },
+            Face {
+                from: End::Cell(0),
+                to: End::Port(1),
+                dx: 1.0,
+                azimuth: 170.0,
+                prev: Some(0),
+                next: None,
+            },
+        ];
+        let mut blk = Block::new(Params::default(), cells, faces, 2).unwrap();
+        blk.set_still(0.0, &[-2.5], &[1.0, 30.0]).unwrap();
+        let mut unfloored = blk.clone();
+        let b = vec![
+            Boundary::Level {
+                level: 0.2,
+                interfaces: vec![-2.5],
+                salinity: vec![1.0, 30.0],
+            },
+            Boundary::Level {
+                level: -0.2,
+                interfaces: vec![-2.5],
+                salinity: vec![1.0, 30.0],
+            },
+        ];
+        let rep_unfloored = unfloored
+            .try_advance(1.0, &b, &b, (15.0, 0.0), (15.0, 0.0))
+            .unwrap();
+        blk.set_form_drag(true);
+        blk.set_min_substep(0.25);
+        blk.set_ri_braked_exchange(true);
+        assert!(blk.form_drag());
+        assert!((blk.min_substep() - 0.25).abs() < 1e-12);
+        assert!(blk.ri_braked_exchange());
+        let rep = blk
+            .try_advance(1.0, &b, &b, (15.0, 0.0), (15.0, 0.0))
+            .unwrap();
+        assert!(rep.substeps < rep_unfloored.substeps);
+        assert!(rep.unstable >= 3);
+    }
+}

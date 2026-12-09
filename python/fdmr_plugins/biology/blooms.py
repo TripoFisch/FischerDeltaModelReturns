@@ -14,7 +14,10 @@ from pathlib import Path
 
 import numpy as np
 
-import fdmr_py
+try:
+    import fdmr_py as _native
+except ImportError:  # pragma: no cover - Windows pure-Python test path
+    _native = None
 
 from .fields import daily, element_places
 
@@ -27,14 +30,22 @@ def load(region_dir: Path) -> dict | None:
 def classes(t: np.ndarray, s: np.ndarray, gate: float, strong: float, salinity_below: float) -> np.ndarray:
     """Each element's class: 0 unlikely, 1 possible, 2 likely; -1 where unknown."""
     ta, sa = np.broadcast_arrays(np.asarray(t, dtype=float), np.asarray(s, dtype=float))
-    flat = fdmr_py.biology_bloom_classes(
-        ta.ravel().tolist(),
-        sa.ravel().tolist(),
-        float(gate),
-        float(strong),
-        float(salinity_below),
-    )
-    return np.asarray(flat, dtype=int).reshape(ta.shape)
+    if _native is not None and hasattr(_native, "biology_bloom_classes"):
+        flat = _native.biology_bloom_classes(
+            ta.ravel().tolist(),
+            sa.ravel().tolist(),
+            float(gate),
+            float(strong),
+            float(salinity_below),
+        )
+        return np.asarray(flat, dtype=int).reshape(ta.shape)
+    out = np.full(ta.shape, -1, dtype=int)
+    fin = np.isfinite(ta) & np.isfinite(sa)
+    out[fin] = 0
+    pos = fin & (sa < float(salinity_below)) & (ta >= float(gate))
+    out[pos] = 1
+    out[pos & (ta >= float(strong))] = 2
+    return out
 
 
 def forecast(region_dir: Path, cdir: Path, index: dict) -> dict | None:

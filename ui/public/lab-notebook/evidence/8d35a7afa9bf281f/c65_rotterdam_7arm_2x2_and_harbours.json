@@ -1,0 +1,285 @@
+{
+  "arm1_dx750_picard_fixed_physics.json": {
+    "arm": "arm1_dx750_picard_fixed_physics",
+    "dx_m": 750.0,
+    "n_cells": 97,
+    "coupler": "picard",
+    "mouth_boundary": "sensor_only",
+    "harbours": "none",
+    "elapsed_wall_s": 231.86,
+    "mean_coupling_iters": 5.547,
+    "bottom_inflow_during_falling_tide_frac": null,
+    "net_harbour_salt_sponge_psu_m3": 0.0,
+    "lekhaven_mean_strat_700_minus_250_mg_l": 1.52,
+    "summary_rmse_mg_l": {
+      "median_rmse": 644.5,
+      "median_rmse_windy": 482.5,
+      "median_rmse_calm": 711.5,
+      "median_willmott": 0.4,
+      "median_stratification_rmse": 448
+    }
+  },
+  "arm2_dx750_anderson_fixed_physics.json": {
+    "arm": "arm2_dx750_anderson_fixed_physics",
+    "dx_m": 750.0,
+    "n_cells": 97,
+    "coupler": "anderson",
+    "mouth_boundary": "sensor_only",
+    "harbours": "none",
+    "elapsed_wall_s": 186.05,
+    "mean_coupling_iters": 4.278,
+    "bottom_inflow_during_falling_tide_frac": null,
+    "net_harbour_salt_sponge_psu_m3": 0.0,
+    "lekhaven_mean_strat_700_minus_250_mg_l": 1.48,
+    "summary_rmse_mg_l": {
+      "median_rmse": 645.5,
+      "median_rmse_windy": 476.0,
+      "median_rmse_calm": 713.5,
+      "median_willmott": 0.399,
+      "median_stratification_rmse": 448
+    }
+  },
+  "arm3_dx200_picard_fixed_physics.json": {
+    "arm": "arm3_dx200_picard_fixed_physics",
+    "dx_m": 200.0,
+    "n_cells": 362,
+    "coupler": "picard",
+    "mouth_boundary": "sensor_only",
+    "harbours": "none",
+    "elapsed_wall_s": 2596.02,
+    "mean_coupling_iters": 5.384,
+    "bottom_inflow_during_falling_tide_frac": null,
+    "net_harbour_salt_sponge_psu_m3": 0.0,
+    "lekhaven_mean_strat_700_minus_250_mg_l": 0.0,
+    "summary_rmse_mg_l": {
+      "median_rmse": 648.0,
+      "median_rmse_windy": 466.0,
+      "median_rmse_calm": 716.0,
+      "median_willmott": 0.391,
+      "median_stratification_rmse": 447
+    }
+  },
+  "arm4_dx200_anderson_fixed_physics.json": {
+    "arm": "arm4_dx200_anderson_fixed_physics",
+    "dx_m": 200.0,
+    "n_cells": 362,
+    "coupler": "anderson",
+    "mouth_boundary": "sensor_only",
+    "harbours": "none",
+    "elapsed_wall_s": 2032.99,
+    "mean_coupling_iters": 4.152,
+    "bottom_inflow_during_falling_tide_frac": null,
+    "net_harbour_salt_sponge_psu_m3": 0.0,
+    "lekhaven_mean_strat_700_minus_250_mg_l": 0.0,
+    "summary_rmse_mg_l": {
+      "median_rmse": 648.0,
+      "median_rmse_windy": 466.0,
+      "median_rmse_calm": 716.0,
+      "median_willmott": 0.391,
+      "median_stratification_rmse": 447
+    }
+  },
+  "arm5_dx750_anderson_perlayer_mouth.json": {
+    "arm": "arm5_dx750_anderson_perlayer_mouth",
+    "dx_m": 750.0,
+    "n_cells": 97,
+    "coupler": "anderson",
+    "mouth_boundary": "per_layer_signed_flux",
+    "harbours": "none",
+    "elapsed_wall_s": 248.98,
+    "mean_coupling_iters": 4.283,
+    "bottom_inflow_during_falling_tide_frac": 0.2688,
+    "net_harbour_salt_sponge_psu_m3": 0.0,
+    "lekhaven_mean_strat_700_minus_250_mg_l": 2.55,
+    "summary_rmse_mg_l": {
+      "median_rmse": 647.0,
+      "median_rmse_windy": 473.0,
+      "median_rmse_calm": 714.0,
+      "median_willmott": 0.398,
+      "median_stratification_rmse": 448
+    }
+  },
+  "arm6_dx750_anderson_perlayer_fresh_harbours_sponge.json": {
+    "arm": "arm6_dx750_anderson_perlayer_fresh_harbours_sponge",
+    "dx_m": 750.0,
+    "n_cells": 97,
+    "coupler": "anderson",
+    "mouth_boundary": "per_layer_signed_flux",
+    "harbours": "fresh_cold",
+    "elapsed_wall_s": 225.95,
+    "mean_coupling_iters": 4.3,
+    "bottom_inflow_during_falling_tide_frac": 0.2718,
+    "net_harbour_salt_sponge_psu_m3": 316781948.1,
+    "lekhaven_mean_strat_700_minus_250_mg_l": 1.83,
+    "summary_rmse_mg_l": {
+      "median_rmse": 632.0,
+      "median_rmse_windy": 461.0,
+      "median_rmse_calm": 699.0,
+      "median_willmott": 0.408,
+      "median_stratification_rmse": 450
+    }
+  },
+  "arm7_dx750_anderson_perlayer_spunup_harbours.json": {
+    "arm": "arm7_dx750_anderson_perlayer_spunup_harbours",
+    "dx_m": 750.0,
+    "n_cells": 97,
+    "coupler": "anderson",
+    "mouth_boundary": "per_layer_signed_flux",
+    "harbours": "spun_up",
+    "elapsed_wall_s": 224.02,
+    "mean_coupling_iters": 4.273,
+    "bottom_inflow_during_falling_tide_frac": 0.2735,
+    "net_harbour_salt_sponge_psu_m3": 159868442.7,
+    "lekhaven_mean_strat_700_minus_250_mg_l": 16.98,
+    "summary_rmse_mg_l": {
+      "median_rmse": 611.5,
+      "median_rmse_windy": 454.0,
+      "median_rmse_calm": 676.5,
+      "median_willmott": 0.429,
+      "median_stratification_rmse": 451
+    }
+  },
+  "summary.json": {
+    "arm1_dx750_picard_fixed_physics": {
+      "arm": "arm1_dx750_picard_fixed_physics",
+      "dx_m": 750.0,
+      "n_cells": 97,
+      "coupler": "picard",
+      "mouth_boundary": "sensor_only",
+      "harbours": "none",
+      "elapsed_wall_s": 231.86,
+      "mean_coupling_iters": 5.547,
+      "bottom_inflow_during_falling_tide_frac": null,
+      "net_harbour_salt_sponge_psu_m3": 0.0,
+      "lekhaven_mean_strat_700_minus_250_mg_l": 1.52,
+      "summary_rmse_mg_l": {
+        "median_rmse": 644.5,
+        "median_rmse_windy": 482.5,
+        "median_rmse_calm": 711.5,
+        "median_willmott": 0.4,
+        "median_stratification_rmse": 448
+      }
+    },
+    "arm2_dx750_anderson_fixed_physics": {
+      "arm": "arm2_dx750_anderson_fixed_physics",
+      "dx_m": 750.0,
+      "n_cells": 97,
+      "coupler": "anderson",
+      "mouth_boundary": "sensor_only",
+      "harbours": "none",
+      "elapsed_wall_s": 186.05,
+      "mean_coupling_iters": 4.278,
+      "bottom_inflow_during_falling_tide_frac": null,
+      "net_harbour_salt_sponge_psu_m3": 0.0,
+      "lekhaven_mean_strat_700_minus_250_mg_l": 1.48,
+      "summary_rmse_mg_l": {
+        "median_rmse": 645.5,
+        "median_rmse_windy": 476.0,
+        "median_rmse_calm": 713.5,
+        "median_willmott": 0.399,
+        "median_stratification_rmse": 448
+      }
+    },
+    "arm3_dx200_picard_fixed_physics": {
+      "arm": "arm3_dx200_picard_fixed_physics",
+      "dx_m": 200.0,
+      "n_cells": 362,
+      "coupler": "picard",
+      "mouth_boundary": "sensor_only",
+      "harbours": "none",
+      "elapsed_wall_s": 2596.02,
+      "mean_coupling_iters": 5.384,
+      "bottom_inflow_during_falling_tide_frac": null,
+      "net_harbour_salt_sponge_psu_m3": 0.0,
+      "lekhaven_mean_strat_700_minus_250_mg_l": 0.0,
+      "summary_rmse_mg_l": {
+        "median_rmse": 648.0,
+        "median_rmse_windy": 466.0,
+        "median_rmse_calm": 716.0,
+        "median_willmott": 0.391,
+        "median_stratification_rmse": 447
+      }
+    },
+    "arm4_dx200_anderson_fixed_physics": {
+      "arm": "arm4_dx200_anderson_fixed_physics",
+      "dx_m": 200.0,
+      "n_cells": 362,
+      "coupler": "anderson",
+      "mouth_boundary": "sensor_only",
+      "harbours": "none",
+      "elapsed_wall_s": 2032.99,
+      "mean_coupling_iters": 4.152,
+      "bottom_inflow_during_falling_tide_frac": null,
+      "net_harbour_salt_sponge_psu_m3": 0.0,
+      "lekhaven_mean_strat_700_minus_250_mg_l": 0.0,
+      "summary_rmse_mg_l": {
+        "median_rmse": 648.0,
+        "median_rmse_windy": 466.0,
+        "median_rmse_calm": 716.0,
+        "median_willmott": 0.391,
+        "median_stratification_rmse": 447
+      }
+    },
+    "arm5_dx750_anderson_perlayer_mouth": {
+      "arm": "arm5_dx750_anderson_perlayer_mouth",
+      "dx_m": 750.0,
+      "n_cells": 97,
+      "coupler": "anderson",
+      "mouth_boundary": "per_layer_signed_flux",
+      "harbours": "none",
+      "elapsed_wall_s": 248.98,
+      "mean_coupling_iters": 4.283,
+      "bottom_inflow_during_falling_tide_frac": 0.2688,
+      "net_harbour_salt_sponge_psu_m3": 0.0,
+      "lekhaven_mean_strat_700_minus_250_mg_l": 2.55,
+      "summary_rmse_mg_l": {
+        "median_rmse": 647.0,
+        "median_rmse_windy": 473.0,
+        "median_rmse_calm": 714.0,
+        "median_willmott": 0.398,
+        "median_stratification_rmse": 448
+      }
+    },
+    "arm6_dx750_anderson_perlayer_fresh_harbours_sponge": {
+      "arm": "arm6_dx750_anderson_perlayer_fresh_harbours_sponge",
+      "dx_m": 750.0,
+      "n_cells": 97,
+      "coupler": "anderson",
+      "mouth_boundary": "per_layer_signed_flux",
+      "harbours": "fresh_cold",
+      "elapsed_wall_s": 225.95,
+      "mean_coupling_iters": 4.3,
+      "bottom_inflow_during_falling_tide_frac": 0.2718,
+      "net_harbour_salt_sponge_psu_m3": 316781948.1,
+      "lekhaven_mean_strat_700_minus_250_mg_l": 1.83,
+      "summary_rmse_mg_l": {
+        "median_rmse": 632.0,
+        "median_rmse_windy": 461.0,
+        "median_rmse_calm": 699.0,
+        "median_willmott": 0.408,
+        "median_stratification_rmse": 450
+      }
+    },
+    "arm7_dx750_anderson_perlayer_spunup_harbours": {
+      "arm": "arm7_dx750_anderson_perlayer_spunup_harbours",
+      "dx_m": 750.0,
+      "n_cells": 97,
+      "coupler": "anderson",
+      "mouth_boundary": "per_layer_signed_flux",
+      "harbours": "spun_up",
+      "elapsed_wall_s": 224.02,
+      "mean_coupling_iters": 4.273,
+      "bottom_inflow_during_falling_tide_frac": 0.2735,
+      "net_harbour_salt_sponge_psu_m3": 159868442.7,
+      "lekhaven_mean_strat_700_minus_250_mg_l": 16.98,
+      "summary_rmse_mg_l": {
+        "median_rmse": 611.5,
+        "median_rmse_windy": 454.0,
+        "median_rmse_calm": 676.5,
+        "median_willmott": 0.429,
+        "median_stratification_rmse": 451
+      }
+    },
+    "elapsed_wall_s": 2596.09
+  }
+}

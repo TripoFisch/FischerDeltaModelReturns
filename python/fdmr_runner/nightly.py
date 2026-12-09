@@ -7,12 +7,12 @@ tuning is done by hand, from these logs, and never silently.
 Each night (00:00 Pacific Standard Time, runner/schedule):
 
 1. A hindcast as of `--hindcast-days` days ago (00:00 in the region's own time zone): the Delta (DSM2,
-   `fdmr_runner.delta --as-of`) and every river (`fdmr_runner.publish --as-of`),
-   using only what was measured before that time (as it stands now: see
-   below); river forecasts, for the rivers and the Delta alike, are the River
-   Forecast Center's issue in force then where it was kept (from 26 Nov 2026,
-   forecast.cnrfc_forecast), and every other forecast input is held. The Bay and the canals are not
-   hindcast yet. Its predictions go into the prediction ledger as `hindcast`.
+   `fdmr_runner.delta --as-of`) where configured and every river (`fdmr_runner.publish --as-of`),
+   using stored readings (latest/revised values in the store; see below) and saved River
+   Forecast Center forecast issues where available (from 26 Nov 2026,
+   forecast.cnrfc_forecast), with other forecast inputs held. Each run records which inputs
+   it used in `hindcast.inputs`. The Bay and the canals are not hindcast yet.
+   Its predictions go into the prediction ledger as `hindcast`.
 2. The ledger scored, live and hindcast apart, each against persistence.
 3. How each day's forecast of each later day did, per check point, against
    persistence and the source model (ledger.forecast_days):

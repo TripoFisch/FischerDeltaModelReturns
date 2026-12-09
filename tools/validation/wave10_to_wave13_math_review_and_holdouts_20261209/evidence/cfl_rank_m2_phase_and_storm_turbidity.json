@@ -1,0 +1,68 @@
+{
+  "rotterdam_200m_cfl_rank_audit": {
+    "median_1st_smallest_dt_s_seaport_face364": 4.217,
+    "median_2nd_smallest_dt_s_all_faces": 4.955,
+    "median_smallest_without_seaport_dt_s": 4.217,
+    "median_smallest_interior_nonport_dt_s": 8.425,
+    "max_theoretical_speedup_from_seaport_only_x": 1.0,
+    "max_theoretical_speedup_from_all_ports_local_implicit_x": 1.998,
+    "second_smallest_faces_detail": {
+      "352": {
+        "dx_m": 97.59,
+        "depth_m": 17.93,
+        "is_port": true,
+        "dt_s": 4.945
+      }
+    },
+    "smallest_interior_faces_detail": {
+      "249": {
+        "dx_m": 199.59,
+        "depth_m": 27.17,
+        "dt_s": 8.401
+      },
+      "250": {
+        "dx_m": 199.59,
+        "depth_m": 27.37,
+        "dt_s": 8.498
+      }
+    }
+  },
+  "mallard_m2_phase_audit": {
+    "zero_lag_highpass_corr": -0.008,
+    "note_on_0p887": "+0.887 in C64c was peak_intratidal_corr AFTER shifting by optimal_phase_shift_min = -240 min (-116 deg M2)",
+    "obs_ec_m2_amp_us_cm": 2312.5,
+    "mod_ec_m2_amp_us_cm": 2254.9,
+    "obs_ec_m2_phase_deg": 354.5,
+    "mod_ec_m2_phase_deg": 244.9,
+    "landward_flood_q_m2_phase_deg": 159.3,
+    "mod_minus_obs_m2_phase_deg": -109.6,
+    "mod_minus_obs_m2_lag_min": -226.9,
+    "obs_ec_lag_after_peak_flood_q_deg": -164.8,
+    "mod_ec_lag_after_peak_flood_q_deg": 85.6
+  },
+  "feb2024_storm_turbidity_holdout": {
+    "window": "2024-02-01..2024-02-15",
+    "mean_q_sac_m3_s": 1538.5,
+    "peak_wind_m_s": 11.1,
+    "waves_and_clams_only": {
+      "n_obs": 1344,
+      "mean_obs_ntu": 35.12,
+      "mean_mod_ntu": 6.06,
+      "rmse_ntu": 31.96,
+      "corr_with_obs": 0.453,
+      "local_eroded_g_m2": 15.7,
+      "net_boundary_import_g_m2": 754.2,
+      "mass_closure_rel_err": 3.02e-15
+    },
+    "combined_wave_current_shear_plus_etm_import": {
+      "n_obs": 1344,
+      "mean_obs_ntu": 35.12,
+      "mean_mod_ntu": 9.79,
+      "rmse_ntu": 27.999,
+      "corr_with_obs": 0.649,
+      "local_eroded_g_m2": 901.4,
+      "net_boundary_import_g_m2": 366.8,
+      "mass_closure_rel_err": 3.62e-16
+    }
+  }
+}

@@ -136,6 +136,8 @@ Used in:
 - `crates/fdmr-math/src/fate.rs:940`: ref:arcement1989). The bank's n is its type's (substances/banks.toml); a
 - `python/fdmr_plugins/registry.py:229`: "type's n by its material and vegetation, Arcement and Schneider 1989 Tables 1 and 2 (ref:arcement1989); "
 - `python/fdmr_plugins/registry.py:925`: "(extra Manning n, ref:arcement1989; cross-section blockage, ref:chow1959; Beer-Lambert light and "
+- `python/fdmr_runner/network_build.py:272`: `+max_above_m` (`+12 m`) above bankfull `top` (`#295`, `ref:arcement1989`, `ref:chow1959`).
+- `python/fdmr_runner/network_build.py:301`: Land-cover lookup table (Arcement & Schneider 1989 Tables 1-2, ref:arcement1989; Nepf canopy C_D*a).
 - `substances/banks.toml:17`: from USGS's guide (ref:arcement1989): Table 1's base value for the material
 - `substances/banks.toml:31`: manning = { value = 0.040, range = [0.030, 0.050], source = "ref:arcement1989", note = "Table 1, cobble (64-256 mm); boulder-sized stone (over 256 mm) is 0.040-0.070" }
 - `substances/banks.toml:38`: manning = { value = 0.104, range = [0.075, 0.132], source = "ref:arcement1989", note = "Table 1, firm soil (0.025-0.032), plus Table 2's 'very large' amount of vegetation (0.050-0.100: dense cattails
@@ -266,10 +268,10 @@ Checked: The package's CITATION.cff and README read, and its data files read, 30
 Used in:
 
 - `regions/sf-bay-delta/fishing.toml:10`: LTMRdata, ref:ltmrdata, CC BY 4.0; tools/validation/fish_history, run 30 Nov
-- `regions/sf-bay-delta/fishing.toml:104`: sub-adults in the Bay, but the fish surveys (ref:ltmrdata, 1959-2026, in the
-- `regions/sf-bay-delta/fishing.toml:132`: (ref:ltmrdata, 1959-2026, 2,138 samples with one; tools/validation/
-- `regions/sf-bay-delta/fishing.toml:164`: American, Feather and Delta reaches (ref:ltmrdata, 1959-2026, 174 samples
-- `regions/sf-bay-delta/fishing.toml:205`: reaches (ref:ltmrdata, 1959-2026, 72 samples with one; tools/validation/
+- `regions/sf-bay-delta/fishing.toml:135`: sub-adults in the Bay, but the fish surveys (ref:ltmrdata, 1959-2026, in the
+- `regions/sf-bay-delta/fishing.toml:163`: (ref:ltmrdata, 1959-2026, 2,138 samples with one; tools/validation/
+- `regions/sf-bay-delta/fishing.toml:217`: American, Feather and Delta reaches (ref:ltmrdata, 1959-2026, 174 samples
+- `regions/sf-bay-delta/fishing.toml:282`: reaches (ref:ltmrdata, 1959-2026, 72 samples with one; tools/validation/
 - `tools/validation/checks.toml:275`: data = "IEP's fish surveys through LTMRdata (ref:ltmrdata), each sample's catch, temperature and salinity; the Central Valley Angler Survey (ref:cdfw_cvas), scored but kept out of the repository until
 - `tools/validation/checks.toml:287`: data = "the surveys' own readings: the Bay Study's tows (ref:cdfw_baystudy) and FMWT, STN, SKT, SLS, 20-mm, EDSM, DJFMP and Suisun Marsh through LTMRdata (ref:ltmrdata)"
 - `tools/validation/fish_history/README.md:11`: | `ltmrdata-github` (ref:ltmrdata) | IEP's ten fish surveys in common columns, 1959-2026: each sample's place, time, temperature and salinity, and its catch by taxon and length | CC BY 4.0 (edi.1075.1
@@ -350,6 +352,9 @@ Checked: Crossref record of the DOI (title, author, journal, volume, issue, page
 Used in:
 
 - `crates/fdmr-math/src/tidal_storage.rs:11`: as Boon (1975, ref:boon1975) took a marsh basin's discharge from its
+- `crates/fdmr-math/src/tidal_storage.rs:158`: (m²; `#289`, `ref:boon1975`, `ref:fischer1979`), weighting open-water shoal
+- `crates/fdmr-math/src/tidal_storage.rs:175`: off-channel tidal-trapping shoal capacitor at fixed host volumes (`#289`, `ref:boon1975`):
+- `crates/fdmr-math/src/tidal_storage.rs:239`: exchange `dv_bg_m3` (`#289`, `ref:boon1975`).
 - `python/fdmr_plugins/registry.py:257`: "A marsh basin's discharge from its hypsometry and the creek's level, Boon 1975 (ref:boon1975); "
 - `tools/validation/marsh_storage/README.md:7`: A unit is a level pool** (`fdmr_math::tidal_storage`): its water stands at the mesh's level at its mouth node, over its own ground. Its water against level is its ground's: at each level, the depth ov
 
@@ -461,9 +466,9 @@ Checked: Chapter read (research session), 29 Nov 2026
 
 Used in:
 
-- `regions/sf-bay-delta/fishing.toml:127`: Season: angling is year-round (ref:cdfg2001stripedbass, p. 460), and the
-- `regions/sf-bay-delta/fishing.toml:140`: to mid-June, most of it at 16-21 degC (ref:cdfg2001stripedbass, p. 461;
-- `regions/sf-bay-delta/fishing.toml:145`: a year in the bays (ref:hassler1988, p. 7; ref:cdfg2001stripedbass,
+- `regions/sf-bay-delta/fishing.toml:158`: Season: angling is year-round (ref:cdfg2001stripedbass, p. 460), and the
+- `regions/sf-bay-delta/fishing.toml:171`: to mid-June, most of it at 16-21 degC (ref:cdfg2001stripedbass, p. 461;
+- `regions/sf-bay-delta/fishing.toml:176`: a year in the bays (ref:hassler1988, p. 7; ref:cdfg2001stripedbass,
 
 ## cdfw_cvas
 
@@ -491,9 +496,11 @@ Checked: Page read (research session), 29 Nov 2026
 
 Used in:
 
-- `regions/sf-bay-delta/fishing.toml:194`: status = "fished in the rivers in a season and reaches the Fish and Game Commission sets each year (14 CCR 7.40, ref:ccr14_740); in 2026, 16 July to 16 December by reach, 2 fish a day (ref:cdfw2026chi
-- `regions/sf-bay-delta/fishing.toml:201`: ref:cdfw2026chinook): check each year.
-- `regions/sf-bay-delta/fishing.toml:214`: season_last_day = "12-16"   # the 2026 season's last day (ref:cdfw2026chinook); later days that month are closed
+- `regions/sf-bay-delta/fishing.toml:271`: status = "fished in the rivers in a season and reaches the Fish and Game Commission sets each year (14 CCR 7.40, ref:ccr14_740); in 2026, 16 July to 16 December by reach, 2 fish a day (ref:cdfw2026chi
+- `regions/sf-bay-delta/fishing.toml:278`: ref:cdfw2026chinook): check each year.
+- `regions/sf-bay-delta/fishing.toml:291`: season_last_day = "12-16"   # the 2026 season's last day (ref:cdfw2026chinook); later days that month are closed
+- `regions/sf-bay-delta/fishing.toml:310`: note = "Check annual 14 CCR 7.40 & CDFW emergency notices: tidal Delta mainstem salmon retention frequently closed even when river sections open (ref:ccr14_740, ref:cdfw2026chinook)."
+- `regions/sf-bay-delta/fishing.toml:315`: note = "Check annual 14 CCR 7.40 reach boundaries and dates (16 July to 16 December in 2026 rules, ref:cdfw2026chinook)."
 
 ## cdfw_frankstract
 
@@ -520,6 +527,8 @@ Checked: CDFW's pages read, 26 Nov 2026
 Used in:
 
 - `regions/sf-bay-delta/fishing.toml:46`: status = "catch and release only; season closed 1 July to 30 September (California Fish and Game Commission rules for a CESA candidate species, ref:cdfw_sturgeon_regs)"
+- `regions/sf-bay-delta/fishing.toml:87`: note = "Catch and release only under CESA candidate rules; closed 1 July to 30 September (ref:cdfw_sturgeon_regs)."
+- `regions/sf-bay-delta/fishing.toml:92`: note = "Catch and release only; check CDFW upper-Bay/Delta seasonal closure boundaries (ref:cdfw_sturgeon_regs)."
 
 ## cdfw_winterrun
 
@@ -529,7 +538,7 @@ Checked: Page read (research session), 29 Nov 2026
 
 Used in:
 
-- `regions/sf-bay-delta/fishing.toml:230`: status = "endangered (federal ESA 1994, California ESA 1989; ref:cdfw_winterrun); may not be taken. Shown so it can be avoided."
+- `regions/sf-bay-delta/fishing.toml:340`: status = "endangered (federal ESA 1994, California ESA 1989; ref:cdfw_winterrun); may not be taken. Shown so it can be avoided."
 
 ## cdfw_baystudy
 
@@ -1191,7 +1200,7 @@ Checked: Text of the section read (research session), 29 Nov 2026
 
 Used in:
 
-- `regions/sf-bay-delta/fishing.toml:159`: status = "introduced 1871, not listed; open all year except where special regulations close it, 25 fish a day (14 CCR 5.65, ref:ccr14_565)"
+- `regions/sf-bay-delta/fishing.toml:212`: status = "introduced 1871, not listed; open all year except where special regulations close it, 25 fish a day (14 CCR 5.65, ref:ccr14_565)"
 
 ## ccr14_575
 
@@ -1201,7 +1210,7 @@ Checked: Text of the section read (research session), 29 Nov 2026
 
 Used in:
 
-- `regions/sf-bay-delta/fishing.toml:125`: status = "introduced 1879, not listed; open all year except where special regulations close it, 2 fish a day, 18 inches total length at least (14 CCR 5.75, ref:ccr14_575)"
+- `regions/sf-bay-delta/fishing.toml:156`: status = "introduced 1879, not listed; open all year except where special regulations close it, 2 fish a day, 18 inches total length at least (14 CCR 5.75, ref:ccr14_575)"
 - `tools/validation/fish_history/README.md:35`: Life stage: the Bay Study's own age classes where it gives them; otherwise by fork length against `fish.LIFE_STAGE_MM` (striped bass's legal minimum, ref:ccr14_575; white sturgeon's 40 inches; the oth
 - `tools/validation/fish_history/fish.py:81`: inches (ref:ccr14_575, total length, so a little generous on fork length).
 
@@ -1213,7 +1222,7 @@ Checked: Text of the section read, 26 Nov 2026
 
 Used in:
 
-- `regions/sf-bay-delta/fishing.toml:86`: status = "federally threatened (ref:fr2006_green_sturgeon); in California it may not be taken or possessed, nor removed from the water, and is to be released at once (14 CCR 5.81, ref:ccr14_581). Show
+- `regions/sf-bay-delta/fishing.toml:117`: status = "federally threatened (ref:fr2006_green_sturgeon); in California it may not be taken or possessed, nor removed from the water, and is to be released at once (14 CCR 5.81, ref:ccr14_581). Show
 
 ## ccr14_740
 
@@ -1225,8 +1234,9 @@ Checked: Text of the section read (research session), 29 Nov 2026
 
 Used in:
 
-- `regions/sf-bay-delta/fishing.toml:194`: status = "fished in the rivers in a season and reaches the Fish and Game Commission sets each year (14 CCR 7.40, ref:ccr14_740); in 2026, 16 July to 16 December by reach, 2 fish a day (ref:cdfw2026chi
-- `regions/sf-bay-delta/fishing.toml:200`: season is closed before 16 July and after 16 December (ref:ccr14_740;
+- `regions/sf-bay-delta/fishing.toml:271`: status = "fished in the rivers in a season and reaches the Fish and Game Commission sets each year (14 CCR 7.40, ref:ccr14_740); in 2026, 16 July to 16 December by reach, 2 fish a day (ref:cdfw2026chi
+- `regions/sf-bay-delta/fishing.toml:277`: season is closed before 16 July and after 16 December (ref:ccr14_740;
+- `regions/sf-bay-delta/fishing.toml:310`: note = "Check annual 14 CCR 7.40 & CDFW emergency notices: tidal Delta mainstem salmon retention frequently closed even when river sections open (ref:ccr14_740, ref:cdfw2026chinook)."
 
 ## cnra2018decker
 
@@ -1460,7 +1470,7 @@ Checked: Crossref record of the DOI; abstract read, 26 Nov 2026
 
 Used in:
 
-- `regions/sf-bay-delta/fishing.toml:90`: June-September, present all months (Chapman et al. 2019, ref:chapman2019).
+- `regions/sf-bay-delta/fishing.toml:121`: June-September, present all months (Chapman et al. 2019, ref:chapman2019).
 
 ## chapra1997
 
@@ -1474,7 +1484,9 @@ Used in:
 - `crates/fdmr-math/src/biology.rs:20`: ref:chapra1997);
 - `crates/fdmr-math/src/biology.rs:38`: demand into an in-stream concentration pulse (Chapra 1997, ref:chapra1997).
 - `crates/fdmr-math/src/biology.rs:327`: released if full biomass (`state == 1.0`) decays in place after chemical herbicide spraying (ref:chapra1997).
-- `crates/fdmr-math/src/biology.rs:596`: dumping the dead organic biomass as an acute BOD pulse into dissolved oxygen (ref:chapra1997).
+- `crates/fdmr-math/src/biology.rs:632`: dumping the dead organic biomass as an acute BOD pulse into dissolved oxygen (ref:chapra1997).
+- `crates/fdmr-math/src/biology.rs:1070`: `ref:presser2013se`, `ref:chapra1997`): species- and place-blind.
+- `crates/fdmr-math/src/biology.rs:1115`: benthic filter feeder (`ref:presser2013se`, `ref:chapra1997`).
 - `crates/fdmr-math/src/fate.rs:26`: Chapra 1997, ref:chapra1997);
 - `crates/fdmr-math/src/fate.rs:30`: Chapra 1997 Lecture 21, ref:chapra1997), reaeration by O'Connor and
 - `crates/fdmr-math/src/fate.rs:595`: Streeter-Phelps sag over the step (`sag`; Chapra 1997, ref:chapra1997).
@@ -1490,6 +1502,8 @@ Used in:
 - `python/fdmr_plugins/river_routing/heat.py:5`: (1997, ref:chapra1997, Surface Water-Quality Modeling, Lecture 30, "Heat budgets"):
 - `python/fdmr_plugins/river_routing/heat.py:38`: ALBEDO = 0.06  # share of sunlight the water reflects, about 6 % (Chapra 1997, Lecture 30, ref:chapra1997)
 - `python/fdmr_plugins/river_routing/heat.py:39`: EMISSIVITY = 0.97  # water's long-wave emissivity (Chapra 1997, Lecture 30, ref:chapra1997)
+- `regions/sf-bay-delta/fishing.toml:103`: Dissolved oxygen comfort floor, mg/L (ref:chapra1997).
+- `regions/sf-bay-delta/fishing.toml:257`: Dissolved oxygen floor, mg/L (ref:chapra1997).
 - `substances/substances.toml:126`: ref:chapra1997), broken down at k1 = 0.39/d for raw wastewater (Fair et al.
 - `substances/substances.toml:200`: sources = ["ref:rossman2016", "ref:metcalf2003", "ref:bowie1985", "ref:chapra1997", "ref:chapra2008qual2k", "ref:mancini1978", "ref:parker2012nh4", "ref:harwood2005"]
 
@@ -1545,6 +1559,10 @@ Used in:
 - `crates/fdmr-math/src/biology.rs:316`: Cross-sectional area blockage fraction `delta A / A` at full state (ref:chow1959).
 - `crates/fdmr-math/src/fate.rs:924`: ref:chow1959), the hydraulic radius taken as the depth (a wide channel).
 - `crates/fdmr-math/src/fate.rs:939`: 136, ref:chow1959; as Arcement and Schneider 1989 summarize it, p. 2,
+- `crates/fdmr-math/src/layered.rs:95`: `ref:chow1959`, ch. 16) from heading deflection `d_theta` between
+- `crates/fdmr-math/src/layered.rs:115`: `ref:chow1959`, ch. 3) and contraction (`0.5 * (1 - A_dn / A_up)`) form-loss
+- `python/fdmr_plugins/layered.py:205`: """Map-derived headland/bend minor-loss coefficient K_bend (#293, ref:chow1959 ch. 16)."""
+- `python/fdmr_plugins/layered.py:218`: """Borda-Carnot sudden expansion and contraction form-loss coefficient (#293, ref:chow1959 ch. 3)."""
 - `python/fdmr_plugins/registry.py:66`: "Chow 1959, Open-Channel Hydraulics, chapters 5-6 (ref:chow1959); each region's width, slope and roughness "
 - `python/fdmr_plugins/registry.py:228`: "(ref:chow1959); the composite n of Horton and Einstein (Chow 1959 p. 136, ref:chow1959); each bank "
 - `python/fdmr_plugins/registry.py:228`: "(ref:chow1959); the composite n of Horton and Einstein (Chow 1959 p. 136, ref:chow1959); each bank "
@@ -1554,9 +1572,14 @@ Used in:
 - `python/fdmr_plugins/registry.py:925`: "(extra Manning n, ref:arcement1989; cross-section blockage, ref:chow1959; Beer-Lambert light and "
 - `python/fdmr_plugins/river_routing/channel.py:147`: (wide channel: hydraulic radius taken as depth; Chow 1959, ref:chow1959,
 - `python/fdmr_plugins/river_routing/model.py:26`: WAVE_TO_WATER = 1.5  # a flood wave's speed over the water's, 3/2 in a wide channel with Chezy friction (kinematic wave, c = dQ/dA; e.g. Chow 1959, ref:chow1959); refitted nightly per segment
+- `python/fdmr_runner/network_build.py:272`: `+max_above_m` (`+12 m`) above bankfull `top` (`#295`, `ref:arcement1989`, `ref:chow1959`).
 - `regions/rhine-meuse/tidal.toml:471`: ref:chow1959).
 - `regions/sf-bay-delta/blocks/canals.toml:21`: cvp_sections = { file = "canals.toml", at = "canal[id=cvp].section", source = ["ref:jrp2022dmc", "ref:chow1959"] }
 - `regions/sf-bay-delta/canals.toml:80`: 1959, Open-Channel Hydraulics, Table 5-6, ref:chow1959), and the canal's grade of 3 inches
+- `regions/sf-bay-delta/fishing.toml:101`: Active tidal bottom current moving scent across shoals [min, max], m/s (ref:chow1959).
+- `regions/sf-bay-delta/fishing.toml:196`: Moving tidal current window across points and shoal edges [min, max], m/s (ref:chow1959).
+- `regions/sf-bay-delta/fishing.toml:255`: Current seam speed window [min, max], m/s (ref:chow1959).
+- `regions/sf-bay-delta/fishing.toml:324`: River seam holding/strike current speed [min, max], m/s (ref:chow1959).
 - `regions/sf-bay-delta/ground.toml:55`: manning_source = "Chow 1959 (ref:chow1959), flood plains: pasture with high grass, or mature row crops, normal value (range 0.025 to 0.050), as the HEC-RAS manual reproduces it (ref:usace2025hecras).
 - `regions/sf-bay-delta/ground.toml:143`: manning_source = "As McCormack-Williamson Tract: Chow 1959 (ref:chow1959), flood plains, pasture or mature row crops, normal value (range 0.025 to 0.050)."
 - `regions/sf-bay-delta/ground.toml:171`: manning_source = "As McCormack-Williamson Tract: Chow 1959 (ref:chow1959), flood plains, pasture or mature row crops, normal value (range 0.025 to 0.050)."
@@ -1589,6 +1612,7 @@ Used in:
 - `python/fdmr_plugins/registry.py:424`: "San Francisco Bay's extinction, ke = 0.77 + 0.06 SPM (Cloern 1987, ref:cloern1987)",
 - `python/tests/test_places.py:46`: ke0 = { value = 0.77, source = "ref:cloern1987" }
 - `python/tests/test_places.py:47`: ke_per_ssc = { value = 0.06, source = "ref:cloern1987" }
+- `regions/sf-bay-delta/fishing.toml:194`: Visual/lateral-line ambush predator along mudlines and riprap breaks [clear, prime_mudline, mud_blowout], mg/L (ref:cloern1987).
 - `regions/sf-bay-delta/places.toml:21`: SPM (1/m, SPM in mg/L; ref:cloern1987, Fig. 2), applied in the Delta's
 - `regions/sf-bay-delta/places.toml:27`: ke0 = { value = 0.77, source = "ref:cloern1987" }
 - `regions/sf-bay-delta/places.toml:28`: ke_per_ssc = { value = 0.06, source = "ref:cloern1987" }
@@ -1629,7 +1653,7 @@ Checked: Crossref record of the DOI; preprint read, 29 Nov 2026
 
 Used in:
 
-- `regions/sf-bay-delta/fishing.toml:95`: ref:colborne2022, results, "Timing and duration of migration"; read from
+- `regions/sf-bay-delta/fishing.toml:126`: ref:colborne2022, results, "Timing and duration of migration"; read from
 
 ## cmop_critfc
 
@@ -2151,6 +2175,10 @@ Checked: Crossref record of the DOI (title, journal, volume, pages), 1 Dec 2026
 
 Used in:
 
+- `crates/fdmr-math/src/dispersion.rs:120`: (`#289`, `ref:fischer1972`, `ref:fischer1979`, ch. 7): captures enhanced
+- `crates/fdmr-math/src/dispersion.rs:144`: for gravitational exchange dispersion (`#289`, `ref:fischer1972`, `ref:fischer1979`, ch. 7):
+- `crates/fdmr-math/src/dispersion.rs:164`: `ref_strait_depth_m > 0` (`#289`, `ref:fischer1972`, `ref:munk1948`).
+- `crates/fdmr-math/src/dispersion.rs:184`: `s_fresh` (`#289`, `ref:fischer1972`, `ref:munk1948`) using its exact
 - `python/fdmr_plugins/registry.py:193`: "Fischer 1972 (ref:fischer1972); the thresholds 0.08 and 0.8, Fischer et al. 1979, ch. 7 "
 - `python/fdmr_plugins/stratification.py:11`: (Fischer 1972, ref:fischer1972; Fischer et al. 1979, ch. 7, ref:fischer1979),
 
@@ -2195,10 +2223,13 @@ Used in:
 - `crates/fdmr-math/src/confluence.rs:76`: `ref:fischer1979`) between two parallel lane blocks sharing side-port length `dx_m`.
 - `crates/fdmr-math/src/confluence.rs:92`: `ref:fischer1979`, ch. 5) for parallel lanes entering side-by-side.
 - `crates/fdmr-math/src/dispersion.rs:4`: Coastal Waters* (Academic Press, 1979; ref:fischer1979), chapter 5; Fischer,
+- `crates/fdmr-math/src/dispersion.rs:120`: (`#289`, `ref:fischer1972`, `ref:fischer1979`, ch. 7): captures enhanced
+- `crates/fdmr-math/src/dispersion.rs:144`: for gravitational exchange dispersion (`#289`, `ref:fischer1972`, `ref:fischer1979`, ch. 7):
 - `crates/fdmr-math/src/fate.rs:36`: (`bank_meeting_rate`; Fischer et al. 1979, ref:fischer1979).
 - `crates/fdmr-math/src/fate.rs:906`: channels, 0.6 d u* (ref:fischer1979, `transverse_mixing`).
 - `crates/fdmr-math/src/fate.rs:916`: 1979, section 5.1, ref:fischer1979), `d` the depth, m, `u_star` the shear
-- `crates/fdmr-math/src/layered.rs:1815`: Fischer `E_t = alpha * h * u_*` (`ref:fischer1979`), Munk-Anderson Richardson damping
+- `crates/fdmr-math/src/layered.rs:2136`: Fischer `E_t = alpha * h * u_*` (`ref:fischer1979`), Munk-Anderson Richardson damping
+- `crates/fdmr-math/src/tidal_storage.rs:158`: (m²; `#289`, `ref:boon1975`, `ref:fischer1979`), weighting open-water shoal
 - `python/fdmr_plugins/fvcom/mesh.py:462`: ELDER = 5.93  # Elder's K = 5.93 H u* (Elder 1959, ref:elder1959; Fischer et al. 1979, ref:fischer1979)
 - `python/fdmr_plugins/fvcom/mesh.py:463`: DRAG = 0.0025  # bed drag coefficient Cd, u* = sqrt(Cd) |u| (Fischer et al. 1979, ref:fischer1979)
 - `python/fdmr_plugins/registry.py:95`: "Fischer, List, Koh, Imberger and Brooks 1979, Mixing in Inland and Coastal Waters, ch. 5 (ref:fischer1979)",
@@ -2330,6 +2361,7 @@ Used in:
 - `crates/fdmr-py/src/lib.rs:117`: Godin's tidal filter (`fdmr_math::signal::godin`, ref:godin1972): the subtidal
 - `docs/format.md:175`: `sediment_checks` (a network reach with a sediment run): for each station, the model's SSC at the station's channel against the station's turbidity turned into SSC through its part of the region's rel
 - `docs/format.md:238`: The cycle's `shadow.json` (beside index.json, published with a network reach whose region's `dsm2.toml` has `[shadow] days`; `fdmr_runner.shadow`, issue #120) is our own solver run beside DSM2's HYDRO
+- `python/fdmr_plugins/biology/sidecar.py:38`: SYNODIC_MONTH_DAYS = 29.530_588_853  # mean synodic lunar month, days (ref:godin1972)
 - `python/fdmr_plugins/fvcom/correct.py:238`: (Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press).
 - `python/fdmr_plugins/fvcom/extend.py:83`: ref:godin1972), so of two closer than that the smaller (later in `names`)
 - `python/fdmr_plugins/measures.py:43`: ref:godin1972, the engine's own: fdmr_math::signal::godin through fdmr_py),
@@ -2409,7 +2441,7 @@ Used in:
 - `crates/fdmr-math/src/biology.rs:128`: reaeration (`#278`, `ref:chapra2008qual2k`, `ref:guimaraes2000`).
 - `crates/fdmr-math/src/biology.rs:330`: `#278`, `ref:chapra2008qual2k`, `ref:guimaraes2000`).
 - `crates/fdmr-math/src/fate.rs:309`: `ref:ullrich2001`; Guimaraes et al. 2000, `ref:guimaraes2000`).
-- `crates/fdmr-py/src/lib.rs:2669`: `(water_temp_c, do_mg_l, dt_s)` (`#278`, `ref:ullrich2001`, `ref:guimaraes2000`).
+- `crates/fdmr-py/src/lib.rs:2717`: `(water_temp_c, do_mg_l, dt_s)` (`#278`, `ref:ullrich2001`, `ref:guimaraes2000`).
 - `python/fdmr_plugins/registry.py:446`: "(ref:epa2001mehg), the share methylated from the region or anaerobic hypoxia transformation below 2 mg O2/L (#278, ref:ullrich2001, ref:guimaraes2000), and any stricter objective the region's; "
 - `substances/substances.toml:328`: sources = ["ref:allison2005", "ref:epa2001mehg", "ref:ullrich2001", "ref:guimaraes2000"]
 - `substances/substances.toml:334`: k20_anoxic_per_day = { value = 0.015, source = "ref:guimaraes2000" }
@@ -2453,8 +2485,10 @@ Checked: Read (research session), 29 Nov 2026
 
 Used in:
 
-- `regions/sf-bay-delta/fishing.toml:199`: adults crossed the Delta September to November (ref:hallock1970). The
-- `regions/sf-bay-delta/fishing.toml:216`: degC (ref:hallock1970, p. 25); above 21 degC blocks migration into the San
+- `regions/sf-bay-delta/fishing.toml:276`: adults crossed the Delta September to November (ref:hallock1970). The
+- `regions/sf-bay-delta/fishing.toml:293`: degC (ref:hallock1970, p. 25); above 21 degC blocks migration into the San
+- `regions/sf-bay-delta/fishing.toml:303`: Adult fall-run Chinook migration and spawning months (August-December, ref:williams2006, ref:hallock1970).
+- `regions/sf-bay-delta/fishing.toml:326`: Cold well-oxygenated dissolved-oxygen floor, mg/L (ref:hallock1970).
 
 ## hartman2026smscg
 
@@ -2492,10 +2526,12 @@ Checked: Report read (research session), 29 Nov 2026
 
 Used in:
 
-- `regions/sf-bay-delta/fishing.toml:141`: ref:hassler1988, p. 4); in the Delta mostly at dissolved solids below 200 ppm,
-- `regions/sf-bay-delta/fishing.toml:142`: about 0.2 psu (ref:hassler1988, p. 4). After spawning most go back to San
-- `regions/sf-bay-delta/fishing.toml:145`: a year in the bays (ref:hassler1988, p. 7; ref:cdfg2001stripedbass,
-- `regions/sf-bay-delta/fishing.toml:146`: p. 460). Adults tolerate 0-33 ppt (ref:hassler1988, p. 17). FDMR's reading:
+- `regions/sf-bay-delta/fishing.toml:172`: ref:hassler1988, p. 4); in the Delta mostly at dissolved solids below 200 ppm,
+- `regions/sf-bay-delta/fishing.toml:173`: about 0.2 psu (ref:hassler1988, p. 4). After spawning most go back to San
+- `regions/sf-bay-delta/fishing.toml:176`: a year in the bays (ref:hassler1988, p. 7; ref:cdfg2001stripedbass,
+- `regions/sf-bay-delta/fishing.toml:177`: p. 460). Adults tolerate 0-33 ppt (ref:hassler1988, p. 17). FDMR's reading:
+- `regions/sf-bay-delta/fishing.toml:189`: Pelagic open-water broadcast spawner: eggs stay suspended in gently moving current, NOT a gravel-scour spawner (ref:hassler1988).
+- `regions/sf-bay-delta/fishing.toml:198`: Dissolved oxygen floor for active pelagic chase, mg/L (ref:hassler1988).
 
 ## hause2024
 
@@ -2569,6 +2605,7 @@ Used in:
 
 - `python/fdmr_plugins/registry.py:357`: "ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; "
 - `regions/sf-bay-delta/fishing.toml:69`: migration_months = [11, 12, 1, 2, 3, 4, 5]   # fresh water scores higher: the spawning run (Heublein et al. 2017, ref:heublein2017, pp. 12, 26)
+- `regions/sf-bay-delta/fishing.toml:97`: Days after winter/spring flood scour flushes fine silt from river spawning gravel (#294, ref:heublein2017).
 
 ## holleman2016
 
@@ -2837,7 +2874,7 @@ Checked: Crossref record of the DOI; abstract read, 26 Nov 2026
 Used in:
 
 - `python/fdmr_plugins/registry.py:357`: "ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; "
-- `regions/sf-bay-delta/fishing.toml:89`: ref:kelly2007); in the lower estuary more often February-March and
+- `regions/sf-bay-delta/fishing.toml:120`: ref:kelly2007); in the lower estuary more often February-March and
 
 ## kenyon1969
 
@@ -3069,7 +3106,7 @@ Checked: Abstract read (research session), 29 Nov 2026
 
 Used in:
 
-- `regions/sf-bay-delta/fishing.toml:174`: peak near 18.5 (ref:leggett1972, abstract); Feather River eggs were found
+- `regions/sf-bay-delta/fishing.toml:227`: peak near 18.5 (ref:leggett1972, abstract); Feather River eggs were found
 
 ## lehman2005
 
@@ -3499,7 +3536,10 @@ Used in:
 - `crates/fdmr-math/src/confluence.rs:14`: Canonical Munk–Anderson Richardson-number scale factor `beta` (`ref:munk1948`).
 - `crates/fdmr-math/src/confluence.rs:17`: Canonical Munk–Anderson eddy-diffusivity exponent `n` (`ref:munk1948`).
 - `crates/fdmr-math/src/confluence.rs:64`: Munk–Anderson density-braked transverse diffusivity (m²/s; `ref:munk1948`):
-- `crates/fdmr-math/src/layered.rs:1816`: `E_eff = E_t * (1 + beta * Ri)^(-n_exp)` (`ref:munk1948`) with `Ri = g' * h / u_*^2`
+- `crates/fdmr-math/src/dispersion.rs:164`: `ref_strait_depth_m > 0` (`#289`, `ref:fischer1972`, `ref:munk1948`).
+- `crates/fdmr-math/src/dispersion.rs:184`: `s_fresh` (`#289`, `ref:fischer1972`, `ref:munk1948`) using its exact
+- `crates/fdmr-math/src/layered.rs:625`: Convenience toggle delegating to `set_ri_damping` (`#289`, `ref:munk1948`).
+- `crates/fdmr-math/src/layered.rs:2137`: `E_eff = E_t * (1 + beta * Ri)^(-n_exp)` (`ref:munk1948`) with `Ri = g' * h / u_*^2`
 
 ## nash1970
 
@@ -3523,7 +3563,7 @@ Checked: Federal Register citation confirmed, 26 Nov 2026
 
 Used in:
 
-- `regions/sf-bay-delta/fishing.toml:86`: status = "federally threatened (ref:fr2006_green_sturgeon); in California it may not be taken or possessed, nor removed from the water, and is to be released at once (14 CCR 5.81, ref:ccr14_581). Show
+- `regions/sf-bay-delta/fishing.toml:117`: status = "federally threatened (ref:fr2006_green_sturgeon); in California it may not be taken or possessed, nor removed from the water, and is to be released at once (14 CCR 5.81, ref:ccr14_581). Show
 
 ## nmfs2014recovery
 
@@ -3533,10 +3573,10 @@ Checked: Read (research session), 29 Nov 2026
 
 Used in:
 
-- `regions/sf-bay-delta/fishing.toml:233`: to April (ref:nmfs2014recovery, p. 13 and table 2-1, p. 14). Migrating
-- `regions/sf-bay-delta/fishing.toml:234`: adults' suitable temperature 13.9-19.4 degC (57-67 degF; ref:nmfs2014recovery,
-- `regions/sf-bay-delta/fishing.toml:242`: status = "threatened (federal ESA, 1999; ref:nmfs2014recovery, p. 30); may not be taken. Shown so it can be avoided."
-- `regions/sf-bay-delta/fishing.toml:245`: hold in fresh water until spawning in September (ref:nmfs2014recovery,
+- `regions/sf-bay-delta/fishing.toml:343`: to April (ref:nmfs2014recovery, p. 13 and table 2-1, p. 14). Migrating
+- `regions/sf-bay-delta/fishing.toml:344`: adults' suitable temperature 13.9-19.4 degC (57-67 degF; ref:nmfs2014recovery,
+- `regions/sf-bay-delta/fishing.toml:352`: status = "threatened (federal ESA, 1999; ref:nmfs2014recovery, p. 30); may not be taken. Shown so it can be avoided."
+- `regions/sf-bay-delta/fishing.toml:355`: hold in fresh water until spawning in September (ref:nmfs2014recovery,
 
 ## snodas
 
@@ -3586,8 +3626,14 @@ Checked: Read live by the model runner, 26 Nov 2026
 
 Used in:
 
+- `crates/fdmr-math/src/biology.rs:517`: Macro-climatic background SST anomaly index (e.g. CPC ENSO `ONI`, °C; `#294`, `ref:cpc_enso`).
+- `crates/fdmr-math/src/biology.rs:621`: Macro-climatic ocean/watershed regime condition multiplier (`0.25..=1.75`, `#294`, `ref:cpc_enso`).
 - `python/fdmr_adapters/cpc.py:13`: References: ref:cpc_enso (references.toml).
 - `python/fdmr_runner/ocean.py:27`: ENSO_THRESHOLD = 0.5  # degC: CPC's El Nino (+) and La Nina (-) threshold for the Oceanic Nino Index (ref:cpc_enso)
+- `regions/sf-bay-delta/fishing.toml:105`: Mild ENSO sensitivity for long-lived estuarine benthic resident per degC ONI (#294, ref:cpc_enso).
+- `regions/sf-bay-delta/fishing.toml:200`: Warm coastal anomalies mildly expand bay/coastal forage residence per degC ONI (#294, ref:cpc_enso).
+- `regions/sf-bay-delta/fishing.toml:259`: Ocean thermal anomaly response per degC ONI (#294, ref:cpc_enso).
+- `regions/sf-bay-delta/fishing.toml:328`: Strong negative El Nino / marine-heatwave forage collapse sensitivity per degC ONI (#294, ref:cpc_enso).
 
 ## coastwatch_ssh
 
@@ -4404,6 +4450,7 @@ Used in:
 
 - `python/fdmr_plugins/registry.py:358`: "Sellheim et al. 2022, ref:sellheim2022; Patton et al. 2020, ref:patton2020; and the rest it cites)",
 - `regions/sf-bay-delta/fishing.toml:59`: et al. 2020, ref:patton2020, results p. 5) and adults tolerating 35 ppt
+- `regions/sf-bay-delta/fishing.toml:99`: Benthic barbel/electroreceptor feeder feeds well in turbid water [clear_cautious, prime_max, extreme_mud], mg/L (ref:patton2020).
 
 ## flowscience2005sjrg24
 
@@ -4458,6 +4505,8 @@ Checked: Full text read (open access), pp. 10-28 and Tables 1-2, 1 Dec 2026
 
 Used in:
 
+- `crates/fdmr-math/src/biology.rs:1070`: `ref:presser2013se`, `ref:chapra1997`): species- and place-blind.
+- `crates/fdmr-math/src/biology.rs:1115`: benthic filter feeder (`ref:presser2013se`, `ref:chapra1997`).
 - `python/fdmr_plugins/registry.py:448`: "Luoma 2013, ref:presser2013se), against EPA's 2016 criterion (ref:epa2016se) or the North "
 - `python/tests/test_places.py:50`: { value = 3317.0, source = "ref:presser2013se", what = "Kd" },
 - `python/tests/test_places.py:51`: { value = 1.3, source = "ref:presser2013se", what = "TTF" },
@@ -4915,6 +4964,7 @@ Used in:
 - `crates/fdmr-math/src/biology.rs:188`: Environmental suitability score for `value` from ordered `bands` (ref:sellheim2022).
 - `python/fdmr_plugins/registry.py:358`: "Sellheim et al. 2022, ref:sellheim2022; Patton et al. 2020, ref:patton2020; and the rest it cites)",
 - `regions/sf-bay-delta/fishing.toml:56`: Sellheim et al. 2022 (ref:sellheim2022; fresh < 0.5, low 0.5-2, medium 2-10,
+- `regions/sf-bay-delta/fishing.toml:109`: Multi-year drought depresses spawning recruitment while concentrating adults over brackish clam beds (#294, ref:sellheim2022).
 
 ## shchepetkin2005
 
@@ -5037,9 +5087,12 @@ Checked: Chapter read (research session), 29 Nov 2026
 
 Used in:
 
-- `regions/sf-bay-delta/fishing.toml:168`: the Clarksburg fyke-trap catches of 1974-1984 (ref:stevens1987, Table 2,
-- `regions/sf-bay-delta/fishing.toml:175`: at 17-24 degC, May to July (ref:stevens1987, p. 69). FDMR's reading: 1 at
-- `regions/sf-bay-delta/fishing.toml:184`: Spawns and is fished in fresh water (ref:stevens1987, p. 67); no salinity
+- `regions/sf-bay-delta/fishing.toml:221`: the Clarksburg fyke-trap catches of 1974-1984 (ref:stevens1987, Table 2,
+- `regions/sf-bay-delta/fishing.toml:228`: at 17-24 degC, May to July (ref:stevens1987, p. 69). FDMR's reading: 1 at
+- `regions/sf-bay-delta/fishing.toml:237`: Spawns and is fished in fresh water (ref:stevens1987, p. 67); no salinity
+- `regions/sf-bay-delta/fishing.toml:243`: Active spawning run months in freshwater rivers (May-July, ref:stevens1987).
+- `regions/sf-bay-delta/fishing.toml:248`: Pelagic mainstem current spawner over sand/pebble flats after spring peak recedes, not dependent on boulder scour (ref:stevens1987).
+- `regions/sf-bay-delta/fishing.toml:253`: Sight-striking plankton/flash feeder shuts down in muddy blowout [clear, prime_green, mud_lockout], mg/L (ref:stevens1987).
 
 ## stompe2024
 
@@ -5513,7 +5566,7 @@ Checked: Crossref record of the DOI (title, authors, journal, volume, issue, pag
 Used in:
 
 - `crates/fdmr-math/src/fate.rs:309`: `ref:ullrich2001`; Guimaraes et al. 2000, `ref:guimaraes2000`).
-- `crates/fdmr-py/src/lib.rs:2669`: `(water_temp_c, do_mg_l, dt_s)` (`#278`, `ref:ullrich2001`, `ref:guimaraes2000`).
+- `crates/fdmr-py/src/lib.rs:2717`: `(water_temp_c, do_mg_l, dt_s)` (`#278`, `ref:ullrich2001`, `ref:guimaraes2000`).
 - `python/fdmr_plugins/registry.py:446`: "(ref:epa2001mehg), the share methylated from the region or anaerobic hypoxia transformation below 2 mg O2/L (#278, ref:ullrich2001, ref:guimaraes2000), and any stricter objective the region's; "
 - `substances/substances.toml:328`: sources = ["ref:allison2005", "ref:epa2001mehg", "ref:ullrich2001", "ref:guimaraes2000"]
 - `substances/substances.toml:333`: do_threshold_mg_l = { value = 2.0, source = "ref:ullrich2001" }
@@ -5532,8 +5585,8 @@ Used in:
 - `crates/fdmr-math/src/confluence.rs:21`: temperature `t` (°C), by EOS-80 (`ref:unesco1981`).
 - `crates/fdmr-math/src/confluence.rs:35`: Bulk density (kg/m³) combining EOS-80 water density (`ref:unesco1981`) and
 - `crates/fdmr-math/src/layered.rs:22`: ref:unesco1981). A layer is pushed by the difference in pressure between
-- `crates/fdmr-math/src/layered.rs:96`: Seawater 1980 at zero pressure (UNESCO 1981, ref:unesco1981). It gives
-- `crates/fdmr-math/src/layered.rs:1817`: from EOS-80 (`ref:unesco1981`) plus suspended sediment, lateral exchange flow
+- `crates/fdmr-math/src/layered.rs:148`: Seawater 1980 at zero pressure (UNESCO 1981, ref:unesco1981). It gives
+- `crates/fdmr-math/src/layered.rs:2138`: from EOS-80 (`ref:unesco1981`) plus suspended sediment, lateral exchange flow
 - `crates/fdmr-math/src/salinity.rs:4`: is the Practical Salinity Scale of 1978 (PSS-78; UNESCO 1981, ref:unesco1981), applied to
 - `crates/fdmr-math/src/salinity.rs:40`: 1-atm Equation of State water density `rho(S, T)` (kg/m³, UNESCO 1981 `ref:unesco1981`),
 - `docs/design/salt-wedge.md:131`: ρ_k: its density, from S_k by UNESCO's equation of state (ref:unesco1981).
@@ -5953,9 +6006,13 @@ Checked: Crossref record of the DOI, 29 Nov 2026; read (research session)
 
 Used in:
 
-- `regions/sf-bay-delta/fishing.toml:198`: in the American (ref:williams2006, pp. 117-119, table 6-1). San Joaquin
-- `regions/sf-bay-delta/fishing.toml:219`: (ref:williams2006, p. 117). FDMR's reading, graded rather than a cut-off:
-- `regions/sf-bay-delta/fishing.toml:247`: days' mean above 21 degC killed 20-65% (ref:williams2006, pp. 32, 123).
+- `regions/sf-bay-delta/fishing.toml:275`: in the American (ref:williams2006, pp. 117-119, table 6-1). San Joaquin
+- `regions/sf-bay-delta/fishing.toml:296`: (ref:williams2006, p. 117). FDMR's reading, graded rather than a cut-off:
+- `regions/sf-bay-delta/fishing.toml:303`: Adult fall-run Chinook migration and spawning months (August-December, ref:williams2006, ref:hallock1970).
+- `regions/sf-bay-delta/fishing.toml:320`: Clean flushed tailwater/riffle gravel window in days after freshet scour (#294, ref:williams2006).
+- `regions/sf-bay-delta/fishing.toml:322`: Visual lure/roe strike clarity window [spooky_clear, prime_green, mud_blowout], mg/L (ref:williams2006).
+- `regions/sf-bay-delta/fishing.toml:332`: Multi-year warm-reservoir drought penalty (#294, ref:williams2006).
+- `regions/sf-bay-delta/fishing.toml:357`: days' mean above 21 degC killed 20-65% (ref:williams2006, pp. 32, 123).
 
 ## willmott1981
 

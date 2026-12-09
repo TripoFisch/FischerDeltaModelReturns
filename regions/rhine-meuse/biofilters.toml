@@ -1,0 +1,119 @@
+# Rhine-Meuse delta and coastal basin benthic filter feeders and foreland marsh bio-filters (#226, #294, #296).
+# Tests the shared biokinetic and wetland laws against North Sea engineered-delta oyster/mussel reefs,
+# intertidal cockle flats, and groyne/foreland marshes without California or Pacific NW tuning.
+
+[guilds.littoral_oyster_mussel_reefs]
+name = "Pacific oyster and blue mussel reefs (hard dike toes and marine basins)"
+kind = "benthic_filter"
+reaches = ["tidal", "sea"]
+requires_hard_substrate = true
+# Lower marine/polyhaline valve-open salinity bound, psu (ref:venice1958).
+salinity_min_psu = 14.0
+# Upper North Sea salinity bound, psu (ref:unesco1981).
+salinity_max_psu = 35.0
+# Dike-toe and hard shell-reef bed-shear ceiling, Pa (ref:chow1959).
+max_bed_shear_pa = 16.0
+# Intertidal reef air-exposure tolerance over 24 h, hours (#296).
+max_air_exposure_hours_24h = 8.0
+# High reef dry-tissue biomass density in marine delta basins, g dry/m2 (ref:presser2013se).
+max_biomass_g_dry_m2 = 48.0
+# Specific clearance rate at 20 C, m3/(g dry * day) (ref:chapra1997).
+clearance_m3_g_day_20c = 0.130
+# Specific particle ingestion rate at 20 C, g/(g dry * day) (ref:presser2013se).
+ingestion_g_g_day_20c = 0.15
+# Pseudofeces suspended-sediment threshold, mg/L (ref:partheniades1965).
+pseudofeces_ssc_mg_l = 175.0
+# Hypoxic valve-closure threshold, mg/L (ref:chapra1997).
+hypoxia_do_mg_l = 2.0
+# Low Rhine summer drought discharge expands polyhaline zone landward (#294).
+drought_recruitment_sensitivity = 0.55
+# Teleconnection climate sensitivity kept zero where ENSO does not govern North Sea SST (#294).
+oni_recruitment_sensitivity = 0.0
+
+[guilds.intertidal_cockle_flats]
+name = "Tidal-flat cockle carpets (Cerastoderma edule)"
+kind = "benthic_filter"
+reaches = ["tidal", "sea"]
+requires_hard_substrate = false
+# Lower mesohaline cockle salinity bound, psu (ref:venice1958).
+salinity_min_psu = 10.0
+# Upper marine salinity bound, psu (ref:unesco1981).
+salinity_max_psu = 35.0
+# Sandy-mudflat bed-shear scour ceiling, Pa (ref:chow1959).
+max_bed_shear_pa = 7.0
+# Intertidal mudflat exposure window over 24 h, hours (#296).
+max_air_exposure_hours_24h = 7.0
+# Standing dry-tissue biomass density on tidal flats, g dry/m2 (ref:presser2013se).
+max_biomass_g_dry_m2 = 30.0
+# Specific clearance rate at 20 C, m3/(g dry * day) (ref:chapra1997).
+clearance_m3_g_day_20c = 0.088
+# Specific particle ingestion rate at 20 C, g/(g dry * day) (ref:presser2013se).
+ingestion_g_g_day_20c = 0.14
+# Pseudofeces suspended-sediment threshold, mg/L (ref:partheniades1965).
+pseudofeces_ssc_mg_l = 200.0
+# Hypoxic valve-closure threshold, mg/L (ref:chapra1997).
+hypoxia_do_mg_l = 2.2
+# Drought salinity-intrusion expansion sensitivity (#294).
+drought_recruitment_sensitivity = 0.35
+# North Sea ENSO sensitivity (neutral) (#294).
+oni_recruitment_sensitivity = 0.0
+
+[pollutants.bacteria]
+# Water-to-tissue faecal bacterial uptake rate at 20 C, L/(g dry * day) (ref:mancini1978).
+ku_l_g_day_20c = 0.45
+# Particulate bacterial assimilation share (ref:mancini1978).
+assimilation_efficiency = 0.35
+# Clean-water bacterial depuration rate at 20 C, 1/day (ref:mancini1978).
+ke_per_day_20c = 0.60
+# Arrhenius temperature coefficient (ref:mancini1978).
+theta = 1.07
+# Shellfish bacterial reference threshold (ref:epa2004cso).
+criterion_ug_g_dry = 2.30
+
+[pollutants.cadmium]
+# Dissolved cadmium uptake rate at 20 C, L/(g dry * day) (ref:allison2005, ref:epa2016cd).
+ku_l_g_day_20c = 0.090
+# Particulate cadmium assimilation share (ref:presser2013se).
+assimilation_efficiency = 0.42
+# Slow cadmium depuration rate at 20 C (~99 day half-life), 1/day (ref:epa2016cd).
+ke_per_day_20c = 0.007
+# Arrhenius temperature coefficient (ref:chapra1997).
+theta = 1.04
+# Bivalve dry-weight cadmium benchmark, ug/g dry (ref:epa2016cd).
+criterion_ug_g_dry = 4.0
+
+[pollutants.pfos]
+# Dissolved PFOS uptake rate at 20 C, L/(g dry * day) (ref:epa2024pfos).
+ku_l_g_day_20c = 0.220
+# Sorbed PFOS assimilation share (ref:epa2024pfos).
+assimilation_efficiency = 0.45
+# Bivalve PFOS depuration rate at 20 C, 1/day (ref:epa2024pfos).
+ke_per_day_20c = 0.080
+# Arrhenius temperature coefficient (ref:chapra1997).
+theta = 1.04
+# Dry-weight PFOS benchmark, ug/g dry (ref:epa2024pfos).
+criterion_ug_g_dry = 1.0
+
+[pollutants.pah_hydrocarbons]
+# Harbour/shipping fuel hydrocarbon uptake rate at 20 C, L/(g dry * day) (ref:fingas2013).
+ku_l_g_day_20c = 0.310
+# Oil-droplet particulate assimilation share (ref:etkin2007).
+assimilation_efficiency = 0.38
+# Clean-water hydrocarbon depuration rate at 20 C, 1/day (ref:etkin2007).
+ke_per_day_20c = 0.060
+# Arrhenius temperature coefficient (ref:chapra1997).
+theta = 1.05
+# Shellfish tainting benchmark, ug/g dry (ref:noaa2002fate).
+criterion_ug_g_dry = 5.0
+
+[marshes]
+# Wetland oxidized-nitrogen areal uptake rate at 20 C, m/yr (Kadlec and Wallace 2009, ref:kadlec2009).
+nitrate_k20_m_yr = 30.6
+# Temperature factor for wetland nitrate removal (ref:kadlec2009).
+nitrate_theta = 1.102
+# Wetland phosphorus areal uptake rate at 20 C, m/yr (Kadlec 2016, ref:kadlec2016).
+phosphate_k20_m_yr = 10.0
+# Temperature factor for wetland phosphorus removal (ref:kadlec2016).
+phosphate_theta = 1.012
+# Semidiurnal North Sea tidal cycles per solar day (ref:godin1972).
+tides_per_day = 1.932

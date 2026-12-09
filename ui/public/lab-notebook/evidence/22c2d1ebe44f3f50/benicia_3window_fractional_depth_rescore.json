@@ -1,0 +1,177 @@
+{
+  "nov2026_development": {
+    "window": "2026-11-24..2026-12-08",
+    "scored_eval_timestamps_n": 1344,
+    "spinup_timestamps_excluded_n": 384,
+    "upper_71ft_sigma_0p8875_layer_occupancy_fracs": [
+      0.1778,
+      0.3661,
+      0.4561
+    ],
+    "benicia_upper_sigma_0p8875_score": {
+      "rmse_us_cm": 10325.97,
+      "daily_mae_us_cm": 7383.48,
+      "bias_us_cm": 7383.48,
+      "mean_obs_us_cm": 22724.7,
+      "mean_mod_us_cm": 30108.18
+    },
+    "benicia_1d_baseline_rmse_us_cm": 8465.81,
+    "five_station_mean_rmse_1d_us_cm": 3280.11,
+    "five_station_mean_rmse_frozen_c64b_sigma_us_cm": 3166.14,
+    "beats_1d_five_station_mean": true,
+    "lower_19ft_sigma_0p2375_audit": {
+      "overall_14d_lower_19ft": {
+        "rmse_us_cm": 9429.69,
+        "daily_mae_us_cm": 7862.44,
+        "bias_us_cm": 7862.44,
+        "mean_obs_us_cm": 25436.78,
+        "mean_mod_us_cm": 33299.22
+      },
+      "lower_layer_occupancy_fracs": [
+        0.0,
+        0.1049,
+        0.8951
+      ],
+      "storm_limb_evolution": {
+        "days1to3_pre_peak": {
+          "mean_q_sac_m3_s": 366.3,
+          "obs_lower_mean_ec": 25060.8,
+          "mod_lower_mean_ec": 32309.1,
+          "obs_upper_mean_ec": 22553.1,
+          "mod_upper_mean_ec": 26757.8
+        },
+        "days4to9_storm_peak": {
+          "mean_q_sac_m3_s": 292.3,
+          "obs_lower_mean_ec": 26201.9,
+          "mod_lower_mean_ec": 30311.2,
+          "obs_upper_mean_ec": 23109.5,
+          "mod_upper_mean_ec": 26353.7
+        },
+        "days10to14_recession": {
+          "mean_q_sac_m3_s": 315.2,
+          "obs_lower_mean_ec": 24744.2,
+          "mod_lower_mean_ec": 37478.9,
+          "obs_upper_mean_ec": 22365.8,
+          "mod_upper_mean_ec": 36623.7
+        }
+      }
+    }
+  },
+  "sep2022_drought_holdout": {
+    "window": "2022-09-01..2022-09-15",
+    "scored_eval_timestamps_n": 1344,
+    "spinup_timestamps_excluded_n": 384,
+    "upper_71ft_sigma_0p8875_layer_occupancy_fracs": [
+      0.3192,
+      0.6808,
+      0.0
+    ],
+    "benicia_upper_sigma_0p8875_score": {
+      "rmse_us_cm": 5579.44,
+      "daily_mae_us_cm": 3773.45,
+      "bias_us_cm": 1318.13,
+      "mean_obs_us_cm": 28895.2,
+      "mean_mod_us_cm": 30213.33
+    },
+    "benicia_1d_baseline_rmse_us_cm": 9306.62,
+    "five_station_mean_rmse_1d_us_cm": 4121.82,
+    "five_station_mean_rmse_frozen_c64b_sigma_us_cm": 2736.48,
+    "beats_1d_five_station_mean": true,
+    "lower_19ft_sigma_0p2375_audit": {
+      "overall_14d_lower_19ft": {
+        "rmse_us_cm": 7350.78,
+        "daily_mae_us_cm": 5633.79,
+        "bias_us_cm": 5633.79,
+        "mean_obs_us_cm": 31454.17,
+        "mean_mod_us_cm": 37087.96
+      },
+      "lower_layer_occupancy_fracs": [
+        0.0,
+        0.3996,
+        0.6004
+      ],
+      "storm_limb_evolution": {
+        "days1to3_pre_peak": {
+          "mean_q_sac_m3_s": 272.6,
+          "obs_lower_mean_ec": 30983.7,
+          "mod_lower_mean_ec": 35167.1,
+          "obs_upper_mean_ec": 28004.5,
+          "mod_upper_mean_ec": 31452.2
+        },
+        "days4to9_storm_peak": {
+          "mean_q_sac_m3_s": 276.4,
+          "obs_lower_mean_ec": 32105.9,
+          "mod_lower_mean_ec": 37472.5,
+          "obs_upper_mean_ec": 29402.5,
+          "mod_upper_mean_ec": 33229.8
+        },
+        "days10to14_recession": {
+          "mean_q_sac_m3_s": 264.3,
+          "obs_lower_mean_ec": 30954.4,
+          "mod_lower_mean_ec": 37779.0,
+          "obs_upper_mean_ec": 28820.8,
+          "mod_upper_mean_ec": 25850.2
+        }
+      }
+    }
+  },
+  "feb2024_storm_holdout": {
+    "window": "2024-02-01..2024-02-15",
+    "scored_eval_timestamps_n": 1344,
+    "spinup_timestamps_excluded_n": 384,
+    "upper_71ft_sigma_0p8875_layer_occupancy_fracs": [
+      0.5551,
+      0.2857,
+      0.1592
+    ],
+    "benicia_upper_sigma_0p8875_score": {
+      "rmse_us_cm": 9385.33,
+      "daily_mae_us_cm": 6104.06,
+      "bias_us_cm": 4091.83,
+      "mean_obs_us_cm": 5419.27,
+      "mean_mod_us_cm": 9511.09
+    },
+    "benicia_1d_baseline_rmse_us_cm": 5140.67,
+    "five_station_mean_rmse_1d_us_cm": 2131.5,
+    "five_station_mean_rmse_frozen_c64b_sigma_us_cm": 2123.64,
+    "beats_1d_five_station_mean": true,
+    "lower_19ft_sigma_0p2375_audit": {
+      "overall_14d_lower_19ft": {
+        "rmse_us_cm": 11376.06,
+        "daily_mae_us_cm": 7692.38,
+        "bias_us_cm": 4128.3,
+        "mean_obs_us_cm": 10384.05,
+        "mean_mod_us_cm": 14512.35
+      },
+      "lower_layer_occupancy_fracs": [
+        0.0,
+        0.4621,
+        0.5379
+      ],
+      "storm_limb_evolution": {
+        "days1to3_pre_peak": {
+          "mean_q_sac_m3_s": 1109.9,
+          "obs_lower_mean_ec": 19608.3,
+          "mod_lower_mean_ec": 18011.0,
+          "obs_upper_mean_ec": 8429.5,
+          "mod_upper_mean_ec": 17687.9
+        },
+        "days4to9_storm_peak": {
+          "mean_q_sac_m3_s": 1678.5,
+          "obs_lower_mean_ec": 13140.7,
+          "mod_lower_mean_ec": 13174.9,
+          "obs_upper_mean_ec": 7662.5,
+          "mod_upper_mean_ec": 5791.4
+        },
+        "days10to14_recession": {
+          "mean_q_sac_m3_s": 1627.6,
+          "obs_lower_mean_ec": 1541.5,
+          "mod_lower_mean_ec": 14018.1,
+          "obs_upper_mean_ec": 921.3,
+          "mod_upper_mean_ec": 9068.6
+        }
+      }
+    }
+  },
+  "paired_200m_v4": null
+}
