@@ -1,0 +1,53 @@
+{
+  "campaign": "C43_Rotterdam3L_Safeguarded_Vector_Anderson_AA4_Speedup_and_Unpinched_WetWinter_Pycnocline_20261209",
+  "window_utc": "2026-11-23 to 2026-12-07 (14.0 days live RWS + KNMI)",
+  "elapsed_wall_s": 1974.38,
+  "sobek_1d_reference_rmse_mg_l": 556.5,
+  "speedup_vs_picard_x": 0.69,
+  "arms": {
+    "picard_probe_400steps": {
+      "probe_steps": 400,
+      "full_21d_steps": 6048,
+      "probe_wall_s": 90.1,
+      "extrapolated_full_21d_picard_wall_s": 1362.31,
+      "mean_coupled_iters_per_step": 3.41,
+      "c34_full_picard_all5_median_chloride_rmse_mg_l": 626.5,
+      "c34_full_picard_lekhaven_stratification_p95_obs_vs_mod_mg_l": [
+        1113.0,
+        0.0
+      ]
+    },
+    "aa4_pinched_c34_parity": {
+      "full_21d_steps": 6048,
+      "wall_s": 1652.81,
+      "mean_coupled_iters_per_step": 3.76,
+      "all5_median_chloride_rmse_mg_l": 673.5,
+      "windy_median_chloride_rmse_mg_l": 516.0,
+      "willmott_skill": 0.438,
+      "lekhaven_stratification_p95_obs_vs_mod_mg_l": [
+        1113,
+        0
+      ],
+      "kinderdijk_5m_obs_vs_mod_median_mg_l": [
+        71,
+        107
+      ]
+    },
+    "aa4_unpinched_pycnocline": {
+      "full_21d_steps": 6048,
+      "wall_s": 1974.29,
+      "mean_coupled_iters_per_step": 4.0,
+      "all5_median_chloride_rmse_mg_l": 634.0,
+      "windy_median_chloride_rmse_mg_l": 467.5,
+      "willmott_skill": 0.406,
+      "lekhaven_stratification_p95_obs_vs_mod_mg_l": [
+        1113,
+        0
+      ],
+      "kinderdijk_5m_obs_vs_mod_median_mg_l": [
+        71,
+        107
+      ]
+    }
+  }
+}

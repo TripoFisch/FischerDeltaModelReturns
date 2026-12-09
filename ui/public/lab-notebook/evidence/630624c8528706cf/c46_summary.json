@@ -1,0 +1,155 @@
+{
+  "campaign": "C46_Columbia_SSCOFS_CDEC_Event_Salinity_and_CentralBay_SouthBay_Fix_20261209",
+  "window_utc": "2026-11-24 to 2026-12-08 (14.0 days)",
+  "elapsed_wall_s": 379.85,
+  "part1_columbia_river_vs_live_3d_sscofs": {
+    "stations_in_network": [
+      "9439040",
+      "9440569",
+      "9440357",
+      "9439201"
+    ],
+    "sv_points_len": 470,
+    "channel_points_2x": 440,
+    "gauges": {
+      "astoria_9439040": {
+        "matched_station": "9439040",
+        "live_noaa_3d_sscofs_centered_rmse_m": 0.1448,
+        "noaa_operational_harmonics_centered_rmse_m": 0.1976,
+        "legacy_sturgeon_n038_centered_rmse_m": 0.1901,
+        "sturgeon_free_n026_centered_rmse_m": 0.104,
+        "final_sturgeon_n026_plus_causal_24h_iau_rmse_m": 0.1077,
+        "n_sscofs_nowcast_points": 3361
+      },
+      "wauna_skam_9439099": {
+        "matched_station": null,
+        "live_noaa_3d_sscofs_centered_rmse_m": 0.2577,
+        "noaa_operational_harmonics_centered_rmse_m": 0.2147,
+        "legacy_sturgeon_n038_centered_rmse_m": null,
+        "sturgeon_free_n026_centered_rmse_m": null,
+        "final_sturgeon_n026_plus_causal_24h_iau_rmse_m": null,
+        "n_sscofs_nowcast_points": 3361
+      },
+      "longview_9440422": {
+        "matched_station": null,
+        "live_noaa_3d_sscofs_centered_rmse_m": 0.1383,
+        "noaa_operational_harmonics_centered_rmse_m": 0.181,
+        "legacy_sturgeon_n038_centered_rmse_m": null,
+        "sturgeon_free_n026_centered_rmse_m": null,
+        "final_sturgeon_n026_plus_causal_24h_iau_rmse_m": null,
+        "n_sscofs_nowcast_points": 3361
+      },
+      "sthelens_9439201": {
+        "matched_station": "9439201",
+        "live_noaa_3d_sscofs_centered_rmse_m": 0.1563,
+        "noaa_operational_harmonics_centered_rmse_m": 0.2003,
+        "legacy_sturgeon_n038_centered_rmse_m": 0.3164,
+        "sturgeon_free_n026_centered_rmse_m": 0.2078,
+        "final_sturgeon_n026_plus_causal_24h_iau_rmse_m": 0.2242,
+        "n_sscofs_nowcast_points": 3361
+      }
+    }
+  },
+  "part2_centralbay_branched_southbay_stage_vs_3d_sfbofs": {
+    "richmond_9414863": {
+      "noaa_harmonics_rmse_m": 0.0747,
+      "live_3d_sfbofs_rmse_m": 0.0581,
+      "c34_unbranched_layered_rmse_m": 0.1107,
+      "c41_richmond_choked_southbay_rmse_m": 0.3186,
+      "c46_centralbay_branched_southbay_mudflats_rmse_m": 0.0394,
+      "phase_lag_min": 0.0
+    },
+    "port_chicago_9415144": {
+      "noaa_harmonics_rmse_m": 0.1037,
+      "live_3d_sfbofs_rmse_m": 0.0723,
+      "c34_unbranched_layered_rmse_m": 0.3861,
+      "c41_richmond_choked_southbay_rmse_m": 0.2759,
+      "c46_centralbay_branched_southbay_mudflats_rmse_m": 0.1864,
+      "phase_lag_min": -15.0
+    },
+    "redwood_city_southbay_9414523": {
+      "noaa_harmonics_rmse_m": 0.1063,
+      "live_3d_sfbofs_rmse_m": null,
+      "c46_centralbay_branched_southbay_mudflats_rmse_m": 0.6668,
+      "south_bay_tidal_amplification_factor_mod_vs_obs": [
+        1.073,
+        1.358
+      ]
+    }
+  },
+  "part3_cdec_event_15min_salinity_remediation": {
+    "telemetry_points_recovered": {
+      "benicia_11455780_or_MRZ": 3638,
+      "mallard_MAL": 0,
+      "jersey_JER": 0,
+      "antioch_ANH": 0,
+      "emmaton_EMM": 0
+    },
+    "arm0_1d_const_disp": {
+      "benicia_11455780": {
+        "rmse_us_cm": 10976.07,
+        "daily_mae_us_cm": 10193.42,
+        "bias_us_cm": -10193.42,
+        "mean_obs_us_cm": 25436.78,
+        "mean_mod_us_cm": 15243.36
+      },
+      "port_chicago_MAL": {
+        "n": 0,
+        "rmse_us_cm": null,
+        "daily_mae_us_cm": null,
+        "bias_us_cm": null
+      },
+      "jersey_point_JER": {
+        "n": 0,
+        "rmse_us_cm": null,
+        "daily_mae_us_cm": null,
+        "bias_us_cm": null
+      },
+      "three_station_mean_rmse_us_cm": 10976.07
+    },
+    "arm1_c34_allface_drag_3L": {
+      "three_station_mean_rmse_us_cm": 9848.03,
+      "benicia_11455780": {
+        "rmse_us_cm": 9848.03,
+        "daily_mae_us_cm": 9100.12,
+        "bias_us_cm": 9100.12,
+        "mean_obs_us_cm": 25436.78,
+        "mean_mod_us_cm": 34536.89
+      },
+      "port_chicago_11455508": {
+        "n": 0,
+        "rmse_us_cm": null,
+        "daily_mae_us_cm": null,
+        "bias_us_cm": null
+      },
+      "jersey_point_11337190": {
+        "n": 0,
+        "rmse_us_cm": null,
+        "daily_mae_us_cm": null,
+        "bias_us_cm": null
+      }
+    },
+    "arm2_c41_throat_drag_plus_hypsometric_mudflats_3L": {
+      "three_station_mean_rmse_us_cm": 5570.19,
+      "benicia_11455780": {
+        "rmse_us_cm": 5570.19,
+        "daily_mae_us_cm": 3430.5,
+        "bias_us_cm": 2998.0,
+        "mean_obs_us_cm": 25436.78,
+        "mean_mod_us_cm": 28434.78
+      },
+      "port_chicago_11455508": {
+        "n": 0,
+        "rmse_us_cm": null,
+        "daily_mae_us_cm": null,
+        "bias_us_cm": null
+      },
+      "jersey_point_11337190": {
+        "n": 0,
+        "rmse_us_cm": null,
+        "daily_mae_us_cm": null,
+        "bias_us_cm": null
+      }
+    }
+  }
+}

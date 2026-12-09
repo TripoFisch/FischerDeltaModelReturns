@@ -1,11 +1,11 @@
 # What this version actually models
 
-Reviewed against the source and regional settings on **8 December 2026**. This
+Reviewed against the source and regional settings on **9 December 2026** (Release [`v1.3.0`](release-1.3.md) & Wave 5 post-bakeoff audit). This
 page separates the default model, selectable alternatives and research. A feature
 being present in the repository is not proof that a published cycle used it:
 inspect that cycle's `index.json`, model-version selection and input provenance.
-Historical experiments and their original source snapshots remain in the
-[public lab notebook](https://tripofisch.com/sturgeon/lab-notebook/).
+Historical experiments, the 41-campaign `v1.3.0` program (`E1` + `C1–C40`), and Wave 5 post-bakeoff remediation records remain in the
+[public lab notebook](https://tripofisch.com/sturgeon/lab-notebook/) and plain-English [release notes](https://tripofisch.com/sturgeon/release-notes/).
 
 ## Defaults and alternatives
 
@@ -444,6 +444,18 @@ Additional verified physics modules available in `fdmr-math` and `fdmr_py`
   hypoxia-triggered anaerobic mercury methylation (`Part::Transformed` below
   `2.0 mg O2/L`) and `salinity::classify_estuarine_regime` for positive,
   shelf-expelled and hypersaline inverse estuaries.
+- **Tidally symmetric strait form drag, `Ri_g` braking, Beltaos riffle ice gate, terrain profiles & shoreline spatial grid (`v1.3.0`, `#179`, `#273`, `#293`–`#300`):**
+  `layered::Layered` adds opt-in `set_geometry_form_drag` (tidally symmetric map contraction/expansion and two-sided bend head loss, verified blind on Istanbul's two-sill Bosporus at `19,579 / 11,277 m³/s` in `C37` with 100% bitwise default parity when off), `set_ri_damping`, `set_face_surface_keel` (`11.7 m` under-ice *stamukhi* freshwater impoundment, `C22`), and `set_min_substep`. `ice::froude_ice_bridging_factor` (`Fr_crit = 0.285`, `C21`) prevents steep-riffle false ice bridging while retaining `-79.5%` to `-82.0%` blind winter freeze-up stage error reductions on free-flowing rivers (`C32`). Elevation-zoned canyon and jungle/bypass floodplain profiles cut unseen top-10% Sacramento flood RMSE by `-34.0%` vs. a blind data-only AI (`C39`), and `fdmr_py`'s 250-m spatial-grid shoreline ESI index accelerates parcel-shoreline checks `247.5x` (`C24`).
+
+## What the `v1.3.0` 14-day multi-region bakeoff (`C34`) and Wave 5 (`C41–C47`) showed
+
+Over `2026-11-24` to `2026-12-08 UTC` across `sf-bay-delta`, `columbia`, and `rhine-meuse` ([`release-1.3.md`](release-1.3.md), [`C34`](https://tripofisch.com/sturgeon/lab-notebook/grand-last14days-all-published-regions-c34-20261208.html), [`Wave 5 synthesis`](https://tripofisch.com/sturgeon/lab-notebook/bakeoff-14day-postmortem-and-wave5-remediation-20261209.html)):
+
+- **Demonstrated physical gains:** 3-layer Carquinez/Benicia salinity beat 1D constant-dispersion by `-16.4%` in frozen `v1.3.0` (`9,175.8` vs. `10,976.1 uS/cm`) and by **`-49.3%` (`5,570.2 uS/cm`)** in Wave 5 (`C41`) once form drag was gated strictly to narrow throats (`W < 1,600 m`) with wetting/drying mudflats; shallow-bay SI air-water heat + wind mixing cut Benicia temperature RMSE by **`-31.5%` (`0.956 -> 0.655 °C`)** while tide-gated mudflat exposure halved late-summer Suisun warm bias (`+0.275 -> +0.130 °C`, `C42`); and on the Columbia River (`C46`), Sturgeon's zero-Columbia-fitted `manning = 0.026` network beat **live NOAA 3D SSCOFS** at Astoria (`0.1040` vs. `0.1448 m`, `-28.2%`).
+- **Disclosed regressions & active Wave 5 remediations (`#298–#300`):**
+  1. *Bar waves:* irregular raw NOAA tide timestamps caused `np.gradient` `NaN` (`max(0.48, NaN) == 0.48`) and unspread Golden Gate throat speed (`1.35 m/s`) over-steepened waves `10.2 km` offshore (`1.5217 m` RMSE in `C34`); uniform resampling + Albertson frictional plane-jet spreading (`C45`, `#298`) cut SF Bar RMSE by **`-71.7%` (`0.4301 m`)** and Columbia Bar by **`-16.8%` (`0.5657 m`)**.
+  2. *SF Bay water levels:* omitting the `450 km²` South SF Bay resonator left unbranched `C34` at `0.1107 m` (Richmond) and `0.3861 m` (Port Chicago) vs. 3D `SFBOFS` (`0.0581 m`, `0.0723 m`); branching South Bay at Central Bay (`node 0`, Presidio) with wetting/drying North Bay mudflats (`C46`, `#300`) dropped **Richmond to `0.0394 m` (`0.0 min` lag, beating 3D `SFBOFS`)** and Port Chicago to **`0.1864 m` (`-51.7%`)**, while `C47` refines the converging South Bay funnel (`1.358x` observed amplification at Redwood City).
+  3. *Wet-winter Rotterdam 3L:* `set_still(..., [-1e4, -1e4], ...)` initialized zero bottom-layer thickness so high winter Rhine outflow kept Lekhaven's lower layers pinched shut (`626.5` vs. 1D `556.5 mg/L` in `C34`, contrasting with `-34.1%` 3L superiority in drought `C22`), while scalar Picard port coupling took `14–24 min`; addressed by safeguarded Vector Anderson `AA(m=4)` and finite pycnocline initialization (`C43`, `#299`).
 
 ## Regional water support
 

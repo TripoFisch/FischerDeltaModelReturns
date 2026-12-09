@@ -2,15 +2,30 @@
 
 Where water goes from Shasta Dam through the Delta and the Bay, out past the Golden Gate to the shelf break: now, over the last 14 days and over the next 14, shown as moving particles on a map. A free visualization, called **Sturgeon** on TripoFisch.
 
-**Live site: [tripofisch.com/sturgeon](https://tripofisch.com/sturgeon/)** (the project's page; the interactive viewer launches from it). The Bay-Delta's map is at [tripofisch.com/sturgeon/bay-delta/](https://tripofisch.com/sturgeon/bay-delta/). The engine serves any geography: a second region, the Rhine-Meuse delta, runs at [tripofisch.com/sturgeon/rhine-meuse/](https://tripofisch.com/sturgeon/rhine-meuse/). Each region also has a page of how its forecasts did (`validation/`) and a model editor (`editor/`), linked from its map.
+**Live site: [tripofisch.com/sturgeon](https://tripofisch.com/sturgeon/)** (the project's page; the interactive viewer launches from it). Three live watersheds run on the same engine today: the San Francisco Bay-Delta at [tripofisch.com/sturgeon/bay-delta/](https://tripofisch.com/sturgeon/bay-delta/), the Netherlands' Rhine-Meuse delta at [tripofisch.com/sturgeon/rhine-meuse/](https://tripofisch.com/sturgeon/rhine-meuse/), and the Pacific Northwest's Columbia River estuary at [tripofisch.com/sturgeon/columbia/](https://tripofisch.com/sturgeon/columbia/). Each region has its own forecast scorecard (`validation/`) and browser model editor (`editor/`), linked from its map, alongside plain-English [Release Notes & the 14-Day Bakeoff Report](https://tripofisch.com/sturgeon/release-notes/) and the [Official Lab Notebook](https://tripofisch.com/sturgeon/lab-notebook/).
 
 ![How the data flows, from public data services through the model runner to a visitor's screen](docs/data-flow.svg)
+
+## Release 1.3.0 & What the 14-Day All-Regions Bakeoff Showed
+
+Tagged release **[`v1.3.0`](https://github.com/TripoFisch/FischerDeltaModelReturns/releases/tag/v1.3.0)** ([`docs/release-1.3.md`](docs/release-1.3.md), commit `99634e0f`) permanently pairs the frozen Rust physics library with our 41-campaign Official Lab Notebook (`E1` + `C1–C40`) and the reproducible 14-day multi-region benchmark (`2026-11-24` to `2026-12-08 UTC`, [`C34`](https://tripofisch.com/sturgeon/lab-notebook/grand-last14days-all-published-regions-c34-20261208.html)) across `sf-bay-delta`, `columbia`, and `rhine-meuse` against real gauges and operational agency models (NOAA 3D **SFBOFS**, NOAA 3D **SSCOFS**, DWR **DSM2**-style 1D, NOAA Operational Harmonics, and Rijkswaterstaat/SOBEK-style 1D):
+
+- **Where physical structure won and why:**
+  - *Straits & two-way salt wedges:* 3-layer density flow with tidally symmetric map bend/squeeze drag (`set_geometry_form_drag`, verified blind on **Istanbul's Bosporus** at `19,579 / 11,277 m³/s` vs. measured `16,000–21,500 / 8,000–12,000 m³/s` in `C37`) beat 1D constant-dispersion salinity at Benicia Strait by **`-16.4%`** in frozen `v1.3.0` (`9,175.8` vs. `10,976.1 uS/cm`, where 1D was `-10,193 uS/cm` too fresh) — and by **`-49.3%` (`5,570.2 uS/cm`)** in Wave 5 (`C41`) once drag was gated strictly to narrow throats alongside wetting/drying mudflats.
+  - *Shallow-bay solar heat, wind mixing & exposed mudflats:* SI bulk air-water heat flux + wind mixing cut 14-day Benicia water-temperature error by **`-31.5%` (`0.956 -> 0.655 °C`)**, while tide-submergence gating (`C38, C42`) captures dry low-tide mudflat baking and halves late-summer shallow-bay warm bias (`+0.275 -> +0.130 °C`).
+  - *Zero-fitted-parameter cross-estuary transfer:* Carrying the Rhine-Meuse's roughness (`manning = 0.026`) straight onto the Columbia River with zero Columbia-fitted parameters beat **NOAA's live 3D SSCOFS** at Astoria (`0.1040 m` vs. `0.1448 m` RMSE, `-28.2%`, `C46`) and cut upriver St Helens error by `-34.3%` vs. legacy roughness (`0.3164 -> 0.2078 m`).
+  - *Canyon walls, wide floodplains & winter ice roofs vs. blind AI:* Mapped elevation-zoned hillside/floodplain profiles cut unseen top-10% extreme Sacramento flood error by **`-34.0%` against a blind data-only AI** (`1.381` vs. `2.092 m`; worst peak error `1.847` vs. `5.795 m`, `C39`); floating river ice roofs + Beltaos's Froude riffle gate (`Fr < 0.285`) cut 2024 winter freeze-up stage errors by **`-82.0%`** (Yellowstone) and **`-79.5%`** (Aroostook) with zero air-temperature inputs (`C21, C32`).
+  - *Strict `BioSideCar` separation:* 100% of species, weeds, seasons, day length, 14.77-day lunar cycles, post-flood bed-scour recovery, and NOAA CPC El Niño regimes remain isolated inside `BioSideCar` (`C5, C23, C33, C40`, `#294`).
+- **Where `v1.3.0` fell short, why, and Wave 5 fixes (`C41–C47`, `#298–#300`, [`synthesis page`](https://tripofisch.com/sturgeon/lab-notebook/bakeoff-14day-postmortem-and-wave5-remediation-20261209.html)):**
+  - *SF Bar & Columbia Bar waves (`1.522 m` and `0.680 m` in `C34`):* traced in `C45` to an irregular tide-timestamp `np.gradient` `NaN` (`max(0.48, NaN) == 0.48`) plus applying unspread Golden Gate throat speed `10.2 km` offshore; uniform resampling + Albertson ebb-jet spreading cut 14-day SF Bar RMSE by **`-71.7%` (`1.5217 -> 0.4301 m`)** and Columbia Bar by **`-16.8%` (`0.6798 -> 0.5657 m`)** (`#298`).
+  - *SF Bay water levels vs. 3D `SFBOFS` (`0.1107 m` Richmond, `0.3861 m` Port Chicago in `C34`):* omitting the `450 km²` South SF Bay basin damped/shifted the tide; branching South Bay at Central Bay (Presidio) with wetting/drying mudflats (`C46`) dropped **Richmond RMSE to `0.0394 m` (beating live 3D `SFBOFS` `0.0581 m`)** and cut Port Chicago by **`-51.7%` (`0.1864 m`)** (`#300`).
+  - *Wet-winter Rotterdam 3L pinching & Picard runtime (`626.5` vs. 1D `556.5 mg/L` in `C34`, vs. `-34.1%` 3L win in drought `C22`):* traced to `[-1e4, -1e4]` initial bottom-layer pinching under high winter Rhine flow and unaccelerated Picard port iterations; remediated via safeguarded Vector Anderson `AA(m=4)` + finite pycnocline initialization (`C43`, `#299`).
 
 ## Start here
 
 Read these in order:
 
-1. [What this version actually models](docs/current-model.md): current defaults, research switches, particle mathematics, interface limits and what fourteen days does and does not mean. Reviewed 5 December 2026 against code and regional settings.
+1. [What this version actually models](docs/current-model.md): current live defaults, selectable/opt-in physics blocks, particle mathematics, interface limits, what the `v1.3.0` 14-day bakeoff showed, and what fourteen days does and does not mean. Reviewed 9 December 2026 against code and regional settings.
 2. [How it works](docs/how-it-works.md): the data-flow diagram above in words, then diagrams of one cycle, the validation and where it runs, each box naming its code.
 3. [Specification](docs/specification.md), section 4: the architecture and the seams between modules. The rest of the specification says what the app does and why.
 4. [The maths](docs/maths.md), kind of water by kind, each with its sources and the tests that check it.
@@ -32,12 +47,12 @@ Then, as needed:
 - [Quality improvement results](docs/quality/quality-program.md): repaired rainfall and Bay currents, the matched forecast contest, river spill passage, and measured ensemble, initialization and radar experiments. Fourteen days of displayed output is not evidence of fourteen-day forecast skill.
 - [Current quality experiments](docs/quality/operations-storage-initialization.md): continuous runoff budgets, explicit reservoir and irrigation accounting, Sacramento channel storage and consistent salinity initialization; measured gains, regressions and missing observations are reported together.
 - [Near-Gate current diagnosis](tools/validation/bay_current_diagnosis/RESULTS.md): verified radar support, native-source and depth comparisons, plus [independent acoustic intake](tools/validation/gate_acoustic_currents/README.md). These diagnose remaining errors; they do not establish a new current correction or forecast gain.
-- Designs not yet built: [the two-layer salt-wedge block](docs/design/salt-wedge.md) for the Nieuwe Waterweg, then Carquinez and Suisun (#179).
+- Multi-layer salt-wedge design and implementation: [the salt-wedge block design](docs/design/salt-wedge.md), now implemented in `crates/fdmr-math/src/layered.rs` and `python/fdmr_plugins/layered.py` with `PortSplitMinmod`, `Ri_g` vertical braking, tidally symmetric map bend/squeeze drag, and harbour/mudflat side-pockets (#179, #282, #293, #299; opt-in behind live 1D/DSM2 operational defaults while wet-winter pycnocline initialization and Vector Anderson coupling finish promotion).
 - [History](docs/history.md): the build plan of 24 November 2026, and notes on how each piece was built.
-- Release notes: [1.0](https://github.com/TripoFisch/FischerDeltaModelReturns/releases/tag/v1.0.0) and the draft for [1.1](docs/release-1.1.md).
+- Release notes: [1.0](https://github.com/TripoFisch/FischerDeltaModelReturns/releases/tag/v1.0.0), [1.1](docs/release-1.1.md) ([tag v1.1.0](https://github.com/TripoFisch/FischerDeltaModelReturns/releases/tag/v1.1.0)), [1.2](docs/release-1.2.md) ([tag v1.2.0](https://github.com/TripoFisch/FischerDeltaModelReturns/releases/tag/v1.2.0)), **[1.3 — The 14-Day All-Published-Regions Bakeoff](docs/release-1.3.md)** ([tag v1.3.0](https://github.com/TripoFisch/FischerDeltaModelReturns/releases/tag/v1.3.0), [public release notes](https://tripofisch.com/sturgeon/release-notes/)), and [ongoing post-release notes](docs/release-next.md).
 - [runner/README.md](runner/README.md): setting up and updating the model runner. [runner/dsm2/README.md](runner/dsm2/README.md): building DWR's DSM2 on Linux.
 
-The remaining work is in the repository's issues, by milestone. Milestone 2.0 is release 1.1 (tag v1.1.0); what is left is in milestone 3.0.
+The remaining work is in the repository's issues, including Wave 5 post-bakeoff integrations (#294–#300) and milestone 3.0.
 
 ## Layout
 
@@ -45,7 +60,7 @@ The code is built from separate modules with explicit seams (specification secti
 
 | Folder | Module | Language |
 | --- | --- | --- |
-| `crates/fdmr-math` | Math library: pure calculation, nothing about any place | Rust |
+| `crates/fdmr-math` | Math library: pure calculation, nothing about any place or species (`BioSideCar` isolated in `biology.rs`) | Rust |
 | `crates/fdmr-format` | Published flow-field format: binary field files, reader and writer | Rust |
 | `crates/fdmr-compute` | Compute engine: parcels and flow particles through rivers, networks and meshes | Rust |
 | `crates/fdmr-wasm` | The compute engine compiled to WebAssembly, for the viewer's web worker | Rust |
@@ -58,7 +73,7 @@ The code is built from separate modules with explicit seams (specification secti
 | `substances/` | The substance library, bank types and kinds of place, shared by every region (`tools/substances.py` checks it) | TOML |
 | `text/` | On-screen words: data only | JSON |
 | `runner/dsm2` | Builds DWR's DSM2 natively on Linux, with our two published GTM patches | Shell, Fortran |
-| `runner/schedule` | The model runner's cycles (systemd timers): rivers and the Rhine-Meuse tidal network hourly; the Delta, the Bay and the coast every 6 hours; a nightly hindcast; the queue of what-ifs | Shell |
+| `runner/schedule` | The model runner's cycles (systemd timers): rivers and the Rhine-Meuse and Columbia tidal networks hourly; the Delta, the Bay and the coast every 6 hours; a nightly hindcast; the queue of what-ifs | Shell |
 | `runner/web` | The viewer's web server (Caddy) on the model runner, behind tripofisch.com/sturgeon/, with the owner's what-ifs at `/runner/`; `deploy_app.sh` puts a new viewer build live | Caddyfile, shell |
 | `tools/` | Documentation generators, the seam check, a development server, and validation studies (`tools/validation`) | Python |
 | `contract/` | The block contract's registry of quantities ([docs/contract.md](docs/contract.md)) | TOML |

@@ -1,0 +1,95 @@
+{
+  "campaign": "C41_Branched_SouthBay_HypsometricMudflats_ThroatDrag_vs_3D_SFBOFS_20261209",
+  "window_utc": "2026-11-24 to 2026-12-08 (Nov 24 - Dec 8, 2026)",
+  "elapsed_wall_s": 79.87,
+  "stage_vs_live_3d_sfbofs": {
+    "richmond_9414863": {
+      "noaa_harmonics_rmse_m": 0.0747,
+      "live_3d_sfbofs_rmse_m": 0.0581,
+      "unbranched_no_southbay_rmse_m": 0.0404,
+      "c41_branched_southbay_mudflats_rmse_m": 0.3186,
+      "phase_lag_min_unbranched_vs_branched": [
+        0.0,
+        75.0
+      ]
+    },
+    "port_chicago_9415144": {
+      "noaa_harmonics_rmse_m": 0.1037,
+      "live_3d_sfbofs_rmse_m": 0.0723,
+      "unbranched_no_southbay_rmse_m": 0.1164,
+      "c41_branched_southbay_mudflats_rmse_m": 0.2759,
+      "phase_lag_min_unbranched_vs_branched": [
+        -15.0,
+        75.0
+      ]
+    }
+  },
+  "salinity_remediation_arms": {
+    "arm1_c34_allface_bayjump_drag": {
+      "three_station_mean_rmse_us_cm": 9848.03,
+      "benicia_11455780": {
+        "rmse_us_cm": 9848.03,
+        "daily_mae_us_cm": 9100.12,
+        "bias_us_cm": 9100.12,
+        "mean_obs_us_cm": 25436.78,
+        "mean_mod_us_cm": 34536.89
+      },
+      "port_chicago_11455508": {
+        "n": 0,
+        "rmse_us_cm": null,
+        "daily_mae_us_cm": null,
+        "bias_us_cm": null
+      },
+      "jersey_point_11337190": {
+        "n": 0,
+        "rmse_us_cm": null,
+        "daily_mae_us_cm": null,
+        "bias_us_cm": null
+      }
+    },
+    "arm2_throat_only_drag": {
+      "three_station_mean_rmse_us_cm": 6017.08,
+      "benicia_11455780": {
+        "rmse_us_cm": 6017.08,
+        "daily_mae_us_cm": 4367.29,
+        "bias_us_cm": 4367.29,
+        "mean_obs_us_cm": 25436.78,
+        "mean_mod_us_cm": 29804.07
+      },
+      "port_chicago_11455508": {
+        "n": 0,
+        "rmse_us_cm": null,
+        "daily_mae_us_cm": null,
+        "bias_us_cm": null
+      },
+      "jersey_point_11337190": {
+        "n": 0,
+        "rmse_us_cm": null,
+        "daily_mae_us_cm": null,
+        "bias_us_cm": null
+      }
+    },
+    "arm3_c41_throat_drag_plus_hypsometric_mudflats": {
+      "three_station_mean_rmse_us_cm": 5570.19,
+      "benicia_11455780": {
+        "rmse_us_cm": 5570.19,
+        "daily_mae_us_cm": 3430.5,
+        "bias_us_cm": 2998.0,
+        "mean_obs_us_cm": 25436.78,
+        "mean_mod_us_cm": 28434.78
+      },
+      "port_chicago_11455508": {
+        "n": 0,
+        "rmse_us_cm": null,
+        "daily_mae_us_cm": null,
+        "bias_us_cm": null
+      },
+      "jersey_point_11337190": {
+        "n": 0,
+        "rmse_us_cm": null,
+        "daily_mae_us_cm": null,
+        "bias_us_cm": null
+      }
+    }
+  }
+}

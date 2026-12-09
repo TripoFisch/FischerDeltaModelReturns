@@ -1,0 +1,37 @@
+{
+  "campaign": "C44_DigitalTwin_AmericanRiver_Closure_and_TidalAmplitude_Barrier_Fix_20261209",
+  "elapsed_wall_s": 66.65,
+  "fix1_2024_yolo_fremont_weir_with_american_river": {
+    "n_days": 56,
+    "c32_without_american_river_r": 0.0,
+    "c44_with_american_river_closure_r": 0.542,
+    "withheld_yolo_spill_rmse_c32_vs_c44_m3s": [
+      409.16,
+      393.86
+    ],
+    "overtop_days_true_vs_c44_twin": [
+      48,
+      2
+    ],
+    "first_overtop_date_true_vs_c44_twin": [
+      "2024-01-23",
+      "2024-02-23"
+    ],
+    "inferred_verona_weir_crest_m": 9.73
+  },
+  "fix2_2021_false_river_barrier_with_tidal_amplitude": {
+    "n_days": 81,
+    "used_subdaily_fal_records": true,
+    "c32_daily_ec_only_posterior_barrier": 0.0362,
+    "c44_with_tidal_pumping_amplitude_posterior_barrier": 0.0027,
+    "top_predicted_class": "H3_unmetered_ag_return_drain",
+    "blind_detected_closure_date": "2021-06-30",
+    "documented_dwr_closure_window": "2021-06-03 to 2021-06-15",
+    "class_posteriors": {
+      "H0_nominal_open": 0.0102,
+      "H2_gradual_sav_weeds": 0.0015,
+      "H3_unmetered_ag_return_drain": 0.9856,
+      "H1_false_river_barrier_closure": 0.0027
+    }
+  }
+}
