@@ -1,0 +1,78 @@
+{
+  "campaign": "C18_BergerColella_LTSv2_and_Rotterdam3L_Coupled_AndersonAA_20261208",
+  "elapsed_wall_s": 348.57,
+  "suite_c18a_berger_colella_flux_register_lts_v2": {
+    "n_cells_total": 144,
+    "n_coarse_cells": 120,
+    "n_fine_cells": 24,
+    "step_ratio_M": 8,
+    "global_fine_wall_s": 5.5329,
+    "c1_static_halo_lts_v1": {
+      "wall_s": 7.4048,
+      "speedup_vs_global_fine_x": 0.747,
+      "water_mass_rel_drift": 0.3895,
+      "salt_mass_rel_drift": 0.5363,
+      "stage_linf_vs_global_fine_m": 7.148961,
+      "stage_rmse_vs_global_fine_m": 2.860466,
+      "salinity_linf_vs_global_fine_psu": 21.889166,
+      "salinity_rmse_vs_global_fine_psu": 11.292098
+    },
+    "c18_berger_colella_flux_register_lts_v2": {
+      "wall_s": 6.7918,
+      "speedup_vs_global_fine_x": 0.815,
+      "water_mass_rel_drift": 3.147e-16,
+      "salt_mass_rel_drift": 2.294e-15,
+      "stage_linf_vs_global_fine_m": 5.884979,
+      "stage_rmse_vs_global_fine_m": 2.346084,
+      "salinity_linf_vs_global_fine_psu": 10.093337,
+      "salinity_rmse_vs_global_fine_psu": 6.130516
+    },
+    "water_conservation_improvement_factor": 1237686685732443.5,
+    "salt_conservation_improvement_factor": 233783783783783.8,
+    "stage_rmse_reduction_pct": 17.98,
+    "salinity_rmse_reduction_pct": 45.71
+  },
+  "suite_c18b_rotterdam_3L_coupled_anderson_aa_m3": {
+    "n_rotterdam_3L_macro_steps": 288,
+    "default_tol_1e2": {
+      "picard": {
+        "wall_s": 63.368,
+        "total_coupled_sub_evals": 1041,
+        "mean_iters_per_macro_step": 3.615,
+        "final_max_port_carry_m3": 2622.752,
+        "fallback_steps": 0
+      },
+      "anderson_aa_m3_secant": {
+        "wall_s": 62.89,
+        "total_coupled_sub_evals": 1022,
+        "mean_iters_per_macro_step": 3.549,
+        "final_max_port_carry_m3": 334.945,
+        "fallback_steps": 0
+      },
+      "sub_eval_reduction_pct": 1.83,
+      "wall_speedup_x": 1.008,
+      "parity_max_node_dz_m": 0.017888,
+      "parity_lekhaven_bot_rmse_mg_l": 834.007
+    },
+    "tight_tol_1e3_maxiter8": {
+      "picard": {
+        "wall_s": 126.858,
+        "total_coupled_sub_evals": 2069,
+        "mean_iters_per_macro_step": 7.184,
+        "final_max_port_carry_m3": 456.058,
+        "fallback_steps": 0
+      },
+      "anderson_aa_m3_secant": {
+        "wall_s": 74.883,
+        "total_coupled_sub_evals": 1225,
+        "mean_iters_per_macro_step": 4.253,
+        "final_max_port_carry_m3": 227.865,
+        "fallback_steps": 0
+      },
+      "sub_eval_reduction_pct": 40.79,
+      "wall_speedup_x": 1.694,
+      "parity_max_node_dz_m": 0.003474,
+      "parity_lekhaven_bot_rmse_mg_l": 833.625
+    }
+  }
+}

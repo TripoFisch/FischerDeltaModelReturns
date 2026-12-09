@@ -1,0 +1,102 @@
+{
+  "campaign": "C12_365Day_and_Extreme_Adversarial_Numerical_Torture_Suite_20261208",
+  "elapsed_wall_s": 3.47,
+  "all_6_torture_tests_passed": true,
+  "torture1_365day_continuous_operated_gates": {
+    "passed": true,
+    "simulated_days": 365,
+    "total_5min_steps": 105120,
+    "wall_s": 2.202,
+    "simulated_years_per_wall_minute": 27.25,
+    "newton_stalls_or_exceptions": 0,
+    "nan_or_inf_records": 0,
+    "tidal_gate_operations_executed": 544,
+    "day83_peak_flood_survived_m3s": 3112.8,
+    "max_stage_m": 2.328,
+    "min_mouth_depth_m": 9.826,
+    "start_end_volume_Mm3": [
+      147.7204,
+      163.6324
+    ]
+  },
+  "torture2_drybed_flash_flood_bore_2d": {
+    "passed": true,
+    "wall_s": 0.248,
+    "min_2d_cell_volume_m3": 0.0,
+    "dry_sandbar_cells_at_start": 21,
+    "inundated_cells_at_bore_peak": 323,
+    "re_dried_cells_after_recession": 1,
+    "peak_basin_stage_m": 1.818
+  },
+  "torture3_instant_12gate_slam_and_2d_relief": {
+    "passed": true,
+    "wall_s": 0.028,
+    "pre_slam_12gate_flow_m3s": 3381.68,
+    "post_slam_12gate_leak_m3s": 0.0,
+    "peak_upstream_water_hammer_stage_m": 2.331,
+    "vegetated_2d_relief_basin_end_vol_Mm3": 2.6257
+  },
+  "torture4_ice_jam_blowout_jave_wave": {
+    "passed": true,
+    "wall_s": 0.007,
+    "impounded_ice_jam_head_drop_m": 0.717,
+    "peak_jave_breakout_discharge_m3s": 450.1,
+    "downstream_5km_jave_stage_surge_m": 0.172
+  },
+  "torture5_compound_100yr_ar_kingtide_surge_2layer": {
+    "passed": true,
+    "scheme_tested": "PortSplitMinmod",
+    "wall_s": 0.975,
+    "min_salinity_psu": 0.0,
+    "max_salinity_psu": 33.967569601,
+    "tvd_overshoot_above_34psu": 0.0,
+    "transport_audit": {
+      "dye": {
+        "dispersion_fallback": 0,
+        "donor_budget_fallback": 0,
+        "dry_fallback": 70,
+        "invalid_partition_fallback": 0,
+        "junction_buffer_fallback": 0,
+        "no_outflow": 22,
+        "port_fallback": 21,
+        "reconstructed": 0,
+        "topology_fallback": 0,
+        "zero_slope": 447
+      },
+      "salt": {
+        "dispersion_fallback": 0,
+        "donor_budget_fallback": 0,
+        "dry_fallback": 70,
+        "invalid_partition_fallback": 0,
+        "junction_buffer_fallback": 0,
+        "no_outflow": 22,
+        "port_fallback": 21,
+        "reconstructed": 422,
+        "topology_fallback": 0,
+        "zero_slope": 25
+      }
+    }
+  },
+  "torture6_ieee754_ulp_perturbation_fuzzing": {
+    "passed": true,
+    "wall_s": 0.009,
+    "perturbations": {
+      "ulp_+1": {
+        "max_stage_diff_m": 2.0261570199409107e-15,
+        "max_flow_diff_m3s": 2.8066438062523957e-12
+      },
+      "ulp_-1": {
+        "max_stage_diff_m": 1.3322676295501878e-15,
+        "max_flow_diff_m3s": 3.637978807091713e-12
+      },
+      "ulp_+16": {
+        "max_stage_diff_m": 1.7763568394002505e-15,
+        "max_flow_diff_m3s": 2.0463630789890885e-12
+      },
+      "ulp_+256": {
+        "max_stage_diff_m": 1.201816424156732e-14,
+        "max_flow_diff_m3s": 6.508571459562518e-12
+      }
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "campaign": "C16_FreeFlowing_ColdRiver_IceBackwater_and_InvertedStamukhi_20261208",
+  "elapsed_wall_s": 528.4,
+  "suite_c16a_freeflowing_vs_weir_usgs_winter_stage": {
+    "wall_s": 526.65,
+    "gauges": {
+      "St_John_River_at_Fort_Kent_ME": {
+        "usgs_site": "01014000",
+        "hydraulic_control": "free_flowing",
+        "n_open_train_days": 84,
+        "n_winter_blind_days": 108,
+        "open_water_train_rmse_m": 0.1345,
+        "measured_winter_ice_stage_jump_m": 0.508,
+        "unified_backwater_modeled_stage_jump_m": 0.823,
+        "ice_blind_winter_rmse_m": 0.6077,
+        "ice_blind_winter_bias_m": -0.5081,
+        "unified_aeff_backwater_winter_rmse_m": 0.4974,
+        "unified_aeff_backwater_winter_bias_m": 0.3147,
+        "winter_rmse_improvement_pct": 18.15
+      },
+      "Aroostook_River_at_Washburn_ME": {
+        "usgs_site": "01017000",
+        "hydraulic_control": "free_flowing",
+        "n_open_train_days": 82,
+        "n_winter_blind_days": 110,
+        "open_water_train_rmse_m": 0.0952,
+        "measured_winter_ice_stage_jump_m": 0.596,
+        "unified_backwater_modeled_stage_jump_m": 0.763,
+        "ice_blind_winter_rmse_m": 0.741,
+        "ice_blind_winter_bias_m": -0.5958,
+        "unified_aeff_backwater_winter_rmse_m": 0.4898,
+        "unified_aeff_backwater_winter_bias_m": 0.1675,
+        "winter_rmse_improvement_pct": 33.9
+      },
+      "Piscataquis_River_near_Dover_Foxcroft_ME": {
+        "usgs_site": "01031500",
+        "hydraulic_control": "free_flowing",
+        "n_open_train_days": 86,
+        "n_winter_blind_days": 101,
+        "open_water_train_rmse_m": 0.0831,
+        "measured_winter_ice_stage_jump_m": 0.061,
+        "unified_backwater_modeled_stage_jump_m": 0.546,
+        "ice_blind_winter_rmse_m": 0.0988,
+        "ice_blind_winter_bias_m": -0.0606,
+        "unified_aeff_backwater_winter_rmse_m": 0.5233,
+        "unified_aeff_backwater_winter_bias_m": 0.4854,
+        "winter_rmse_improvement_pct": -429.46
+      },
+      "Yellowstone_River_near_Sidney_MT": {
+        "usgs_site": "06329500",
+        "hydraulic_control": "free_flowing",
+        "n_open_train_days": 64,
+        "n_winter_blind_days": 118,
+        "open_water_train_rmse_m": 0.0957,
+        "measured_winter_ice_stage_jump_m": 0.728,
+        "unified_backwater_modeled_stage_jump_m": 0.886,
+        "ice_blind_winter_rmse_m": 0.7692,
+        "ice_blind_winter_bias_m": -0.7278,
+        "unified_aeff_backwater_winter_rmse_m": 0.3316,
+        "unified_aeff_backwater_winter_bias_m": 0.1579,
+        "winter_rmse_improvement_pct": 56.9
+      },
+      "Red_River_at_Fargo_ND_WeirPool_Control": {
+        "usgs_site": "05054000",
+        "hydraulic_control": "weir_impounded",
+        "n_open_train_days": 74,
+        "n_winter_blind_days": 122,
+        "open_water_train_rmse_m": 0.0075,
+        "measured_winter_ice_stage_jump_m": 0.037,
+        "unified_backwater_modeled_stage_jump_m": 0.047,
+        "ice_blind_winter_rmse_m": 0.0416,
+        "ice_blind_winter_bias_m": -0.0366,
+        "unified_aeff_backwater_winter_rmse_m": 0.0565,
+        "unified_aeff_backwater_winter_bias_m": 0.01,
+        "winter_rmse_improvement_pct": -35.85
+      }
+    }
+  },
+  "suite_c16b_fixed_inverted_stamukhi_surface_keel": {
+    "wall_s": 1.753,
+    "cases": {
+      "no_stamukhi_ridge_0m": {
+        "keel_draft_m": 0.0,
+        "landward_lake_km12_lens_depth_m": 0.357,
+        "landward_lake_km12_salinity_psu": 4.22,
+        "seaward_shelf_km22_lens_depth_m": 0.388,
+        "seaward_shelf_km22_salinity_psu": 6.87,
+        "across_ridge_thickness_step_m": -0.012,
+        "across_ridge_salinity_front_psu": 1.08
+      },
+      "moderate_stamukhi_keel_3p2m": {
+        "keel_draft_m": 3.2,
+        "landward_lake_km12_lens_depth_m": 0.357,
+        "landward_lake_km12_salinity_psu": 4.22,
+        "seaward_shelf_km22_lens_depth_m": 0.388,
+        "seaward_shelf_km22_salinity_psu": 6.89,
+        "across_ridge_thickness_step_m": -0.012,
+        "across_ridge_salinity_front_psu": 1.1
+      },
+      "deep_stamukhi_keel_5p5m": {
+        "keel_draft_m": 5.5,
+        "landward_lake_km12_lens_depth_m": 0.357,
+        "landward_lake_km12_salinity_psu": 4.22,
+        "seaward_shelf_km22_lens_depth_m": 0.388,
+        "seaward_shelf_km22_salinity_psu": 6.89,
+        "across_ridge_thickness_step_m": -0.012,
+        "across_ridge_salinity_front_psu": 1.1
+      }
+    }
+  }
+}

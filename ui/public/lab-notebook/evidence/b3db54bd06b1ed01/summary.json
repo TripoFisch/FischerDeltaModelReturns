@@ -1,0 +1,97 @@
+{
+  "campaign": "C17_BioSideCar_3Region_SeasonMonthLunar_Portability_20261208",
+  "elapsed_wall_s": 14.73,
+  "suite_c17_0_core_zero_contamination_audit": {
+    "core_solver_files_scanned": 12,
+    "biological_or_calendar_contaminants_in_core": 0,
+    "violations": [],
+    "verdict": "PASS_ZERO_CORE_CONTAMINATION"
+  },
+  "suite_c17a_potomac_temperate_tidal_sav": {
+    "wall_s": 14.6,
+    "n_potomac_days_2024": 244,
+    "storm_fast_scour_days": 2,
+    "april_vs_august_sav_state": [
+      0.0212,
+      0.9953
+    ],
+    "august_tidal_damping_pct": 93.5,
+    "august_vs_april_residence_time_gain_pct": 304.68,
+    "monthly_profile": {
+      "4": {
+        "mean_sav_state": 0.0212,
+        "cove_tidal_range_ratio": 0.6835,
+        "flushing_residence_hours": 33.76
+      },
+      "5": {
+        "mean_sav_state": 0.2627,
+        "cove_tidal_range_ratio": 0.3715,
+        "flushing_residence_hours": 76.66
+      },
+      "6": {
+        "mean_sav_state": 0.7439,
+        "cove_tidal_range_ratio": 0.109,
+        "flushing_residence_hours": 136.62
+      },
+      "7": {
+        "mean_sav_state": 0.9588,
+        "cove_tidal_range_ratio": 0.0695,
+        "flushing_residence_hours": 136.62
+      },
+      "8": {
+        "mean_sav_state": 0.9953,
+        "cove_tidal_range_ratio": 0.065,
+        "flushing_residence_hours": 136.62
+      },
+      "9": {
+        "mean_sav_state": 0.9995,
+        "cove_tidal_range_ratio": 0.0646,
+        "flushing_residence_hours": 136.62
+      },
+      "10": {
+        "mean_sav_state": 0.9808,
+        "cove_tidal_range_ratio": 0.0668,
+        "flushing_residence_hours": 136.62
+      },
+      "11": {
+        "mean_sav_state": 0.8397,
+        "cove_tidal_range_ratio": 0.0874,
+        "flushing_residence_hours": 136.62
+      }
+    }
+  },
+  "suite_c17b_stjohns_subtropical_floating_mat_lunar_do": {
+    "wall_s": 0.01,
+    "n_total_days_2024": 366,
+    "n_blind_warm_days": 153,
+    "min_winter_frost_or_salinity_state": 0.1629,
+    "max_summer_hyacinth_state": 1.0,
+    "blind_warm_stage_rmse_bare_m": 0.3281,
+    "blind_warm_stage_rmse_biosidecar_m": 0.3664,
+    "stage_rmse_gain_pct": -11.68,
+    "mean_warm_do_neap_mg_l": 6.948,
+    "mean_warm_do_lunar_spring_marsh_flush_mg_l": 4.027
+  },
+  "suite_c17c_columbia_smolt_vs_estuary_retention_swap": {
+    "passive_eulerian_drift": {
+      "pct_reaching_astoria_rkm29": 100.0,
+      "median_transit_hours_57km": 45.5,
+      "mean_final_rkm": 28.59,
+      "retained_upstream_of_rkm60_pct": 0.0
+    },
+    "biosidecar_columbia_chinook_smolt_nocturnal_ebb_surf": {
+      "pct_reaching_astoria_rkm29": 100.0,
+      "median_transit_hours_57km": 22.75,
+      "mean_final_rkm": 28.44,
+      "retained_upstream_of_rkm60_pct": 0.0
+    },
+    "biosidecar_sfdelta_smelt_flood_stst_retention": {
+      "pct_reaching_astoria_rkm29": 0.0,
+      "median_transit_hours_57km": null,
+      "mean_final_rkm": 416.85,
+      "retained_upstream_of_rkm60_pct": 100.0
+    },
+    "smolt_transit_speedup_vs_passive_x": 2.0,
+    "wall_s": 0.09
+  }
+}

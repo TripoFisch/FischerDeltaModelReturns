@@ -1,0 +1,7 @@
+# Campaign C14: Directional 2D Surface-Jet Wave-Current & Miche Steepness Breaking Across 3 Pacific Bars (#263)
+
+- **Commit:** `26b1f89414baa32bcbad9a8e5b8a919b3fb65869`
+- **Dataset:** `3,245` paired live NDBC directional offshore-to-bar buoy hours + NOAA CO-OPS inlet tides across **Columbia Bar (`46029->46243`)**, **San Francisco Bar (`46026->46237`)**, and **Grays Harbor Bar (`46041->46211`)**, split 50/50 chronologically into Cohort A train and Cohort B blind held-out test (`540-542` blind hours/bar).
+- **San Francisco Bar (`n = 541` blind h):** `C14` (directional `cos(theta_w - theta_jet)` projection + Snell current refraction + Miche steepness cap `k*Hs <= 0.105`) achieved **`0.3671 m` RMSE** (`-16.42%` vs raw `0.4392 m`, **`-5.90%` vs no-current shoaling `0.3901 m`**, **`-39.53%` vs C3 collinear 1D `0.6071 m`**), cutting bias nearly in half (`0.1711 -> 0.0978 m`).
+- **Grays Harbor Bar (`n = 542` blind h):** `C14` achieved **`0.4102 m` RMSE** (`-22.87%` vs raw `0.5318 m`, **`-3.60%` vs no-current shoaling `0.4255 m`**, **`-12.35%` vs C3 collinear 1D `0.4680 m`**), cutting bias to **`+0.0158 m`** and winning both peak ebb (`0.4288 m`) and peak flood (`0.3769 m`).
+- **Columbia River Bar (`n = 540` blind h):** Eliminated C3 collinear 1D's ebb blowup (`0.6392 -> 0.4803 m`, `-24.9%` vs collinear 1D, `-20.83%` vs raw `0.6067 m`), reducing bias (`0.1757 -> 0.1308 m`) and flood RMSE (`0.4730 -> 0.4606 m`) while tying no-current shoaling (`0.4764 m`, `-0.82%`) because buoy `46243` sits on the `21 m` Clatsop Spit flank outside the narrow jetty core jet.
