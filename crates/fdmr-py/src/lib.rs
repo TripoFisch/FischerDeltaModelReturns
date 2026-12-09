@@ -2508,6 +2508,24 @@ impl PyLayered {
         .collect())
     }
 
+    fn set_geometry_form_drag(&mut self, enabled: bool) {
+        self.block.set_geometry_form_drag(enabled);
+    }
+
+    fn set_min_substep(&mut self, min_s: f64) {
+        self.block.set_min_substep(min_s);
+    }
+
+    fn set_ri_damping(&mut self, alpha_exch: f64, beta_ent: f64) {
+        self.block.set_ri_damping(alpha_exch, beta_ent);
+    }
+
+    fn set_face_surface_keel(&mut self, face: usize, draft_m: f64, porosity: f64) -> PyResult<()> {
+        self.block
+            .set_face_surface_keel(face, draft_m, porosity)
+            .map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
     /// Go back to the state `save` kept (it stays kept).
     fn restore(&mut self) -> PyResult<()> {
         let (block, audit) = self
@@ -2686,6 +2704,492 @@ fn fate_step_anoxic_transformation(
     (mass, w.share(Part::Transformed, t))
 }
 
+#[pyfunction]
+fn froude_ice_bridging_factor(velocity_m_s: f64, depth_m: f64, fr_crit: f64) -> f64 {
+    fdmr_math::ice::froude_ice_bridging_factor(velocity_m_s, depth_m, fr_crit)
+}
+
+/// Compiled Rust 250-m Uniform Spatial-Grid Hash + 3D Depth-Sheared Mouth-Dipole Plume Integrator (`C24`).
+#[pyfunction]
+#[allow(
+    clippy::too_many_arguments,
+    clippy::too_many_lines,
+    clippy::type_complexity,
+    clippy::unnecessary_wraps,
+    clippy::cast_possible_wrap,
+    clippy::unreadable_literal,
+    clippy::manual_midpoint,
+    clippy::cast_precision_loss
+)]
+fn advect_3d_plume_spatial_esi(
+    px_init: Vec<f64>,
+    py_init: Vec<f64>,
+    pz_init: Vec<f64>,
+    windage_f: Vec<f64>,
+    ws_settle: Vec<f64>,
+    is_surface_locked: Vec<bool>,
+    u_throat_series: Vec<f64>,
+    seg_x0: Vec<f64>,
+    seg_y0: Vec<f64>,
+    seg_x1: Vec<f64>,
+    seg_y1: Vec<f64>,
+    seg_class: Vec<usize>,
+    wind_u: f64,
+    wind_v: f64,
+    v_shelf: f64,
+    u_bc_amp: f64,
+    w_mouth: f64,
+    h_mouth: f64,
+    dt: f64,
+    hit_radius_m: f64,
+    use_3d_shear: bool,
+    cell_size_m: f64,
+    seed: u64,
+) -> PyResult<(Vec<f64>, Vec<f64>, Vec<bool>, Vec<i32>, u64, f64)> {
+    let t0 = std::time::Instant::now();
+    let n_p = px_init.len();
+    let n_s = seg_x0.len();
+    // Build 2D uniform spatial hash grid over shoreline segments (with hit_radius_m padding)
+    let inv_cs = 1.0 / cell_size_m.max(50.0);
+    let mut grid: std::collections::HashMap<(i32, i32), Vec<usize>> =
+        std::collections::HashMap::new();
+    for s in 0..n_s {
+        let min_x = seg_x0[s].min(seg_x1[s]) - hit_radius_m;
+        let max_x = seg_x0[s].max(seg_x1[s]) + hit_radius_m;
+        let min_y = seg_y0[s].min(seg_y1[s]) - hit_radius_m;
+        let max_y = seg_y0[s].max(seg_y1[s]) + hit_radius_m;
+        let ix0 = (min_x * inv_cs).floor() as i32;
+        let ix1 = (max_x * inv_cs).floor() as i32;
+        let iy0 = (min_y * inv_cs).floor() as i32;
+        let iy1 = (max_y * inv_cs).floor() as i32;
+        for ix in ix0..=ix1 {
+            for iy in iy0..=iy1 {
+                grid.entry((ix, iy)).or_default().push(s);
+            }
+        }
+    }
+
+    let mut px = px_init;
+    let mut py = py_init;
+    let mut pz = pz_init;
+    let mut returned = vec![false; n_p];
+    let mut beached_cls = vec![-1_i32; n_p];
+    let mut rng = fdmr_math::rng::Rng::new(seed);
+    let hit_r2 = hit_radius_m * hit_radius_m;
+    let kz = 0.012_f64;
+    let diff_step = (2.0 * kz * dt).sqrt();
+
+    let mut x_dip = -600.0_f64;
+    let mut y_dip = 0.0_f64;
+    let mut r_dip = 1450.0_f64;
+    let mut total_steps: u64 = 0;
+
+    for (k, &u_th) in u_throat_series.iter().enumerate() {
+        let u_self = if u_th < -0.1 {
+            let us = 0.28 * u_th.abs();
+            x_dip -= us * dt;
+            y_dip += 0.35 * v_shelf * dt;
+            r_dip = (r_dip + 0.45 * dt).min(5800.0);
+            us
+        } else {
+            x_dip = (x_dip - 0.05 * dt).max(-9500.0);
+            if k > 0 && u_throat_series[k - 1] >= 0.0 && u_th < 0.0 {
+                x_dip = -600.0;
+                y_dip = 0.0;
+                r_dip = 1450.0;
+            }
+            0.08
+        };
+        let inv_rd2 = 1.0 / (r_dip * r_dip);
+        let r_soft2 = 0.05 * r_dip * r_dip;
+        let sink_soft2 = (0.42 * w_mouth).powi(2);
+
+        for i in 0..n_p {
+            if returned[i] || beached_cls[i] >= 0 {
+                continue;
+            }
+            total_steps += 1;
+            let (xi, yi, zi) = (px[i], py[i], pz[i]);
+            let dx = xi - x_dip;
+            let dy = yi - y_dip;
+            let env = (-(dx * dx + dy * dy + r_soft2) * inv_rd2).exp();
+            let u_dip = -u_self * env * (2.0 - 2.0 * dy * dy * inv_rd2);
+            let v_dip = -u_self * env * (2.0 * dx * dy * inv_rd2);
+
+            let (u_pot, v_pot) = if u_th > 0.0 {
+                if xi < 0.0 {
+                    let r_m2 = xi * xi + yi * yi + sink_soft2;
+                    let coef = (u_th * w_mouth) / (std::f64::consts::PI * r_m2);
+                    (-coef * xi, -coef * yi)
+                } else {
+                    (u_th, -0.15 * yi / w_mouth.max(1.0) * u_th)
+                }
+            } else if xi >= 0.0 {
+                (u_th, 0.0)
+            } else {
+                let jet =
+                    (-(yi / (0.65 * w_mouth)).powi(2)).exp() * (-(-xi).max(0.0) / 6500.0).exp();
+                (u_th * jet, 0.0)
+            };
+            let shore_ramp = (-xi / 1800.0).clamp(0.0, 1.0);
+            let u2d = u_dip + u_pot;
+            let v2d = v_dip + v_pot + v_shelf * shore_ramp;
+
+            let (ut, vt) = if use_3d_shear {
+                let sig = (1.0 + zi / h_mouth).clamp(0.02, 1.0);
+                let log_fac = 0.62 + 0.56 * sig.powf(0.35);
+                let throat_prox = (-(-xi).max(0.0) / 8500.0).exp();
+                let u_bc = u_bc_amp * (0.42 - sig) * 2.2 * throat_prox;
+                let surf_w = (zi / 2.5).exp();
+                let wf = 0.014 * surf_w + windage_f[i];
+                let zn = if is_surface_locked[i] {
+                    -0.10
+                } else {
+                    (zi + ws_settle[i] * dt + diff_step * rng.normal())
+                        .clamp(-0.96 * h_mouth, -0.05)
+                };
+                pz[i] = zn;
+                (
+                    u2d * log_fac + u_bc + wf * wind_u,
+                    v2d * log_fac + wf * wind_v,
+                )
+            } else {
+                (u2d + windage_f[i] * wind_u, v2d + windage_f[i] * wind_v)
+            };
+
+            let xn = xi + ut * dt;
+            let yn = yi + vt * dt;
+            px[i] = xn;
+            py[i] = yn;
+
+            if xn > 450.0 && yn.abs() <= 920.0 {
+                returned[i] = true;
+                continue;
+            }
+            if yn.abs() > 820.0 {
+                let gx = (xn * inv_cs).floor() as i32;
+                let gy = (yn * inv_cs).floor() as i32;
+                if let Some(cands) = grid.get(&(gx, gy)) {
+                    let mut best_d2 = hit_r2 + 1.0;
+                    let mut best_c = -1_i32;
+                    for &s in cands {
+                        let vx = seg_x1[s] - seg_x0[s];
+                        let vy = seg_y1[s] - seg_y0[s];
+                        let len2 = (vx * vx + vy * vy).max(1.0);
+                        let t = (((xn - seg_x0[s]) * vx + (yn - seg_y0[s]) * vy) / len2)
+                            .clamp(0.0, 1.0);
+                        let dx_s = xn - (seg_x0[s] + t * vx);
+                        let dy_s = yn - (seg_y0[s] + t * vy);
+                        let d2 = dx_s * dx_s + dy_s * dy_s;
+                        if d2 <= hit_r2 && d2 < best_d2 {
+                            best_d2 = d2;
+                            best_c = seg_class[s] as i32;
+                        }
+                    }
+                    if best_c >= 0 {
+                        beached_cls[i] = best_c;
+                    }
+                }
+            }
+        }
+    }
+    Ok((
+        px,
+        py,
+        returned,
+        beached_cls,
+        total_steps,
+        t0.elapsed().as_secs_f64(),
+    ))
+}
+
+/// Compiled Rust Multi-Rate Berger-Colella Conservative Flux-Register LTS v2 Benchmark (`C24` / `#201`).
+#[pyfunction]
+#[allow(
+    clippy::too_many_arguments,
+    clippy::too_many_lines,
+    clippy::type_complexity,
+    clippy::unnecessary_wraps,
+    clippy::cast_possible_wrap,
+    clippy::unreadable_literal,
+    clippy::manual_midpoint,
+    clippy::cast_precision_loss
+)]
+fn lts_v2_rust_benchmark(
+    n_coarse_each: usize,
+    n_fine: usize,
+    step_ratio_m: usize,
+    n_macro_steps: usize,
+) -> PyResult<(f64, f64, f64, f64, f64, f64)> {
+    let n_tot = 2 * n_coarse_each + n_fine;
+    let i_l = n_coarse_each;
+    let i_r = n_coarse_each + n_fine;
+    let mut dx = vec![1500.0; n_tot];
+    let mut width = vec![850.0; n_tot];
+    let mut bed = vec![-9.0; n_tot];
+    for i in i_l..i_r {
+        dx[i] = 125.0;
+        width[i] = 290.0;
+        bed[i] = -6.8;
+    }
+    let dt_fine = 4.0_f64;
+    let dt_coarse = (step_ratio_m as f64) * dt_fine;
+    let manning = 0.024_f64;
+
+    let flux_fn = |el: f64,
+                   bl: f64,
+                   wl: f64,
+                   dxl: f64,
+                   sl: f64,
+                   er: f64,
+                   br: f64,
+                   wr: f64,
+                   dxr: f64,
+                   sr: f64|
+     -> (f64, f64) {
+        let hf = (0.5 * ((el - bl).max(0.2) + (er - br).max(0.2))).max(0.25);
+        let wf = 0.5 * (wl + wr);
+        let dist = 0.5 * (dxl + dxr);
+        let dz_dx = (er - el) / dist;
+        let mut q = -wf * hf.powf(1.6666667) * dz_dx / (manning * (dz_dx.abs() + 1.8e-4).sqrt());
+        let q_cap = 0.35 * (wl * dxl).min(wr * dxr) * hf / dt_fine;
+        q = q.clamp(-q_cap, q_cap);
+        let s_up = if q >= 0.0 { sl } else { sr };
+        (q, q * s_up + 85.0 * (wf * hf / dist) * (sl - sr))
+    };
+
+    // 1. Global Fine Reference in Compiled Rust
+    let mut eta_ref = vec![0.25; n_tot];
+    let mut vol_ref = vec![0.0; n_tot];
+    let mut sm_ref = vec![0.0; n_tot];
+    let mut x_acc = 0.0_f64;
+    for i in 0..n_tot {
+        x_acc += dx[i];
+        let s0 = 30.0 * (-x_acc / 38000.0).exp() + 0.15;
+        vol_ref[i] = (eta_ref[i] - bed[i]) * width[i] * dx[i];
+        sm_ref[i] = vol_ref[i] * s0;
+    }
+    let mut eta_lts = eta_ref.clone();
+    let mut vol_lts = vol_ref.clone();
+    let mut sm_lts = sm_ref.clone();
+    let v_init: f64 = vol_lts.iter().sum();
+    let s_init: f64 = sm_lts.iter().sum();
+
+    let t_ref0 = std::time::Instant::now();
+    let mut q_f = vec![0.0; n_tot + 1];
+    let mut fs_f = vec![0.0; n_tot + 1];
+    for ms in 0..(n_macro_steps * step_ratio_m) {
+        let t_now = (ms as f64) * dt_fine;
+        let z_sea = 0.25 + 1.15 * (2.0 * std::f64::consts::PI * t_now / 44714.0).sin();
+        let s0 = sm_ref[0] / vol_ref[0].max(1.0);
+        let (q0, fs0) = flux_fn(
+            z_sea, bed[0], width[0], dx[0], 31.5, eta_ref[0], bed[0], width[0], dx[0], s0,
+        );
+        q_f[0] = q0;
+        fs_f[0] = fs0;
+        for f in 1..n_tot {
+            let sl = sm_ref[f - 1] / vol_ref[f - 1].max(1.0);
+            let sr = sm_ref[f] / vol_ref[f].max(1.0);
+            let (qq, fss) = flux_fn(
+                eta_ref[f - 1],
+                bed[f - 1],
+                width[f - 1],
+                dx[f - 1],
+                sl,
+                eta_ref[f],
+                bed[f],
+                width[f],
+                dx[f],
+                sr,
+            );
+            q_f[f] = qq;
+            fs_f[f] = fss;
+        }
+        q_f[n_tot] = -340.0;
+        fs_f[n_tot] = -340.0 * 0.15;
+        for i in 0..n_tot {
+            vol_ref[i] += dt_fine * (q_f[i] - q_f[i + 1]);
+            sm_ref[i] += dt_fine * (fs_f[i] - fs_f[i + 1]);
+            eta_ref[i] = bed[i] + vol_ref[i] / (width[i] * dx[i]);
+        }
+    }
+    let wall_ref = t_ref0.elapsed().as_secs_f64();
+
+    // 2. Berger-Colella Flux-Register LTS v2 in Compiled Rust
+    let t_lts0 = std::time::Instant::now();
+    let mut cum_w = 0.0_f64;
+    let mut cum_s = 0.0_f64;
+    for km in 0..n_macro_steps {
+        let t_mac = (km as f64) * dt_coarse;
+        let z_sea =
+            0.25 + 1.15 * (2.0 * std::f64::consts::PI * (t_mac + 0.5 * dt_coarse) / 44714.0).sin();
+        let s0 = sm_lts[0] / vol_lts[0].max(1.0);
+        let (q0, fs0) = flux_fn(
+            z_sea, bed[0], width[0], dx[0], 31.5, eta_lts[0], bed[0], width[0], dx[0], s0,
+        );
+        q_f[0] = q0;
+        fs_f[0] = fs0;
+        for f in 1..=i_l {
+            let sl = sm_lts[f - 1] / vol_lts[f - 1].max(1.0);
+            let sr = sm_lts[f] / vol_lts[f].max(1.0);
+            let (qq, fss) = flux_fn(
+                eta_lts[f - 1],
+                bed[f - 1],
+                width[f - 1],
+                dx[f - 1],
+                sl,
+                eta_lts[f],
+                bed[f],
+                width[f],
+                dx[f],
+                sr,
+            );
+            q_f[f] = qq;
+            fs_f[f] = fss;
+        }
+        for f in i_r..n_tot {
+            let sl = sm_lts[f - 1] / vol_lts[f - 1].max(1.0);
+            let sr = sm_lts[f] / vol_lts[f].max(1.0);
+            let (qq, fss) = flux_fn(
+                eta_lts[f - 1],
+                bed[f - 1],
+                width[f - 1],
+                dx[f - 1],
+                sl,
+                eta_lts[f],
+                bed[f],
+                width[f],
+                dx[f],
+                sr,
+            );
+            q_f[f] = qq;
+            fs_f[f] = fss;
+        }
+        q_f[n_tot] = -340.0;
+        fs_f[n_tot] = -340.0 * 0.15;
+
+        let (qp_l, fsp_l) = (q_f[i_l], fs_f[i_l]);
+        let (qp_r, fsp_r) = (q_f[i_r], fs_f[i_r]);
+        let (el_old, sl_old) = (
+            eta_lts[i_l - 1],
+            sm_lts[i_l - 1] / vol_lts[i_l - 1].max(1.0),
+        );
+        let (er_old, sr_old) = (eta_lts[i_r], sm_lts[i_r] / vol_lts[i_r].max(1.0));
+
+        for i in 0..i_l {
+            vol_lts[i] += dt_coarse * (q_f[i] - q_f[i + 1]);
+            sm_lts[i] += dt_coarse * (fs_f[i] - fs_f[i + 1]);
+            eta_lts[i] = bed[i] + vol_lts[i] / (width[i] * dx[i]);
+        }
+        for i in i_r..n_tot {
+            vol_lts[i] += dt_coarse * (q_f[i] - q_f[i + 1]);
+            sm_lts[i] += dt_coarse * (fs_f[i] - fs_f[i + 1]);
+            eta_lts[i] = bed[i] + vol_lts[i] / (width[i] * dx[i]);
+        }
+        cum_w += dt_coarse * (q_f[0] - q_f[n_tot]);
+        cum_s += dt_coarse * (fs_f[0] - fs_f[n_tot]);
+
+        let (el_new, sl_new) = (
+            eta_lts[i_l - 1],
+            sm_lts[i_l - 1] / vol_lts[i_l - 1].max(1.0),
+        );
+        let (er_new, sr_new) = (eta_lts[i_r], sm_lts[i_r] / vol_lts[i_r].max(1.0));
+        let mut reg_w_l = -dt_coarse * qp_l;
+        let mut reg_s_l = -dt_coarse * fsp_l;
+        let mut reg_w_r = -dt_coarse * qp_r;
+        let mut reg_s_r = -dt_coarse * fsp_r;
+
+        for sub in 0..step_ratio_m {
+            let a = ((sub as f64) + 0.5) / (step_ratio_m as f64);
+            let zhl = (1.0 - a) * el_old + a * el_new;
+            let shl = (1.0 - a) * sl_old + a * sl_new;
+            let zhr = (1.0 - a) * er_old + a * er_new;
+            let shr = (1.0 - a) * sr_old + a * sr_new;
+
+            let sf0 = sm_lts[i_l] / vol_lts[i_l].max(1.0);
+            let (qbl, fsbl) = flux_fn(
+                zhl,
+                bed[i_l - 1],
+                width[i_l - 1],
+                dx[i_l - 1],
+                shl,
+                eta_lts[i_l],
+                bed[i_l],
+                width[i_l],
+                dx[i_l],
+                sf0,
+            );
+            q_f[i_l] = qbl;
+            fs_f[i_l] = fsbl;
+            for f in (i_l + 1)..i_r {
+                let sl = sm_lts[f - 1] / vol_lts[f - 1].max(1.0);
+                let sr = sm_lts[f] / vol_lts[f].max(1.0);
+                let (qq, fss) = flux_fn(
+                    eta_lts[f - 1],
+                    bed[f - 1],
+                    width[f - 1],
+                    dx[f - 1],
+                    sl,
+                    eta_lts[f],
+                    bed[f],
+                    width[f],
+                    dx[f],
+                    sr,
+                );
+                q_f[f] = qq;
+                fs_f[f] = fss;
+            }
+            let sfn = sm_lts[i_r - 1] / vol_lts[i_r - 1].max(1.0);
+            let (qbr, fsbr) = flux_fn(
+                eta_lts[i_r - 1],
+                bed[i_r - 1],
+                width[i_r - 1],
+                dx[i_r - 1],
+                sfn,
+                zhr,
+                bed[i_r],
+                width[i_r],
+                dx[i_r],
+                shr,
+            );
+            q_f[i_r] = qbr;
+            fs_f[i_r] = fsbr;
+
+            for i in i_l..i_r {
+                vol_lts[i] += dt_fine * (q_f[i] - q_f[i + 1]);
+                sm_lts[i] += dt_fine * (fs_f[i] - fs_f[i + 1]);
+                eta_lts[i] = bed[i] + vol_lts[i] / (width[i] * dx[i]);
+            }
+            reg_w_l += dt_fine * qbl;
+            reg_s_l += dt_fine * fsbl;
+            reg_w_r += dt_fine * qbr;
+            reg_s_r += dt_fine * fsbr;
+        }
+        vol_lts[i_l - 1] -= reg_w_l;
+        sm_lts[i_l - 1] -= reg_s_l;
+        eta_lts[i_l - 1] = bed[i_l - 1] + vol_lts[i_l - 1] / (width[i_l - 1] * dx[i_l - 1]);
+        vol_lts[i_r] += reg_w_r;
+        sm_lts[i_r] += reg_s_r;
+        eta_lts[i_r] = bed[i_r] + vol_lts[i_r] / (width[i_r] * dx[i_r]);
+    }
+    let wall_lts = t_lts0.elapsed().as_secs_f64();
+    let v_end: f64 = vol_lts.iter().sum();
+    let s_end: f64 = sm_lts.iter().sum();
+    let w_drift = ((v_end - v_init) - cum_w).abs() / v_init.max(1.0);
+    let s_drift = ((s_end - s_init) - cum_s).abs() / s_init.max(1.0);
+    let mut sq_eta = 0.0;
+    let mut sq_sal = 0.0;
+    for i in 0..n_tot {
+        sq_eta += (eta_lts[i] - eta_ref[i]).powi(2);
+        let sr = sm_ref[i] / vol_ref[i].max(1.0);
+        let sl = sm_lts[i] / vol_lts[i].max(1.0);
+        sq_sal += (sl - sr).powi(2);
+    }
+    let eta_rmse = (sq_eta / (n_tot as f64)).sqrt();
+    let sal_rmse = (sq_sal / (n_tot as f64)).sqrt();
+    Ok((wall_ref, wall_lts, w_drift, s_drift, eta_rmse, sal_rmse))
+}
+
 #[pymodule]
 fn fdmr_py(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(shear_velocity, m)?)?;
@@ -2707,6 +3211,9 @@ fn fdmr_py(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(dead_zone_switch, m)?)?;
     m.add_function(wrap_pyfunction!(move_in_reach, m)?)?;
     m.add_function(wrap_pyfunction!(reach_arrivals, m)?)?;
+    m.add_function(wrap_pyfunction!(froude_ice_bridging_factor, m)?)?;
+    m.add_function(wrap_pyfunction!(advect_3d_plume_spatial_esi, m)?)?;
+    m.add_function(wrap_pyfunction!(lts_v2_rust_benchmark, m)?)?;
     m.add_function(wrap_pyfunction!(reach_arrivals_bank_storage, m)?)?;
     m.add_function(wrap_pyfunction!(fit_power_law, m)?)?;
     m.add_function(wrap_pyfunction!(lag_by_cross_correlation, m)?)?;

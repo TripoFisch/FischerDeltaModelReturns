@@ -1,0 +1,57 @@
+{
+  "id": "strait-map-bend-squeeze-formdrag-c37-20261208",
+  "title": "Tidally symmetric map-derived azimuth-bend and Borda-Carnot squeeze form drag in layered.rs on Bosporus and Carquinez (C37)",
+  "date": "2026-12-09",
+  "phase": "Salt wedge and vertical structure",
+  "status": "completed",
+  "source_commit": "ec88fefb3fed91dc10df8f407db2e95337d4eb23",
+  "physics_verdict": "supported",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "retain",
+  "summary": "Compiled tidally symmetric map-derived face-heading bend drag and Borda-Carnot constriction/expansion form drag (0 tuned constants, #293) into layered.rs and tested zero-retune across Istanbul's Bosporus and SF Golden Gate-to-Carquinez-to-551-Delta. On Bosporus, map curvature (Kandilli 78-deg & Yenikoy 82-deg hairpins + Rumeli squeeze) nailed both layers simultaneously: upper southward flow dropped 44000.6 -> 19578.9 m3/s (Jarosz 2011 obs 16,000-21,500 m3/s), lower Mediterranean undercurrent rose 5900.6 -> 11277.0 m3/s (obs 8,000-12,000 m3/s), and South Sill interface rose to -16.54 m (obs -18..-12 m). On reversing SF tides, enforcing u <-> -u symmetry eliminated asymmetric flood/ebb tidal-diode pumping (cutting 3-station RMSE from 14,459.6 asymmetric to 8500.44 uS/cm, with blind Jersey Point at 4334.48 uS/cm), while showing coarse 6.8-km-to-0.92-km single-face bay jumps should use off-channel mudflat storage (C29) rather than channel expansion loss.",
+  "question": "Does tidally symmetric map-derived bend & Borda-Carnot squeeze form drag (0 tuned constants) nail Bosporus two-layer exchange while avoiding reversing-tide diode pumping?",
+  "physics": "Symmetric headland bend separation (sin^2(d_theta/2)) and constriction/expansion loss dissipate velocity head identically on flood and ebb.",
+  "prediction": "Hits Bosporus upper (19578.9 m3/s) and lower (11277.0 m3/s) ADCP ranges simultaneously; eliminates reversing-tide diode rectification (Jersey Point RMSE 4334.48 uS/cm).",
+  "decision": "Retain tidally symmetric set_geometry_form_drag in crates/fdmr-math/src/layered.rs (#293) and apply area-jump loss only across carved channel throats rather than lumped wide-bay junctions.",
+  "method": [
+    "Compiled tidally symmetric Borda-Carnot area-jump + two-sided face.azimuth bend loss into crates/fdmr-math/src/layered.rs (100% default baseline_identity verified) and tested Bosporus & SF Golden Gate-to-Delta."
+  ],
+  "measured": [
+    "Jarosz et al. (2011) / Gregg & Ozsoy (2002) Bosporus ADCP moorings; blind Nov 2024 USGS 11455780 (Benicia), 11455508 (Port Chicago), 11337190 (Jersey Point) EC."
+  ],
+  "results": [
+    "Bosporus (0 tuned constants): upper southward flow 44000.6 -> 19578.9 m3/s (obs 16,000-21,500); lower northward flow 5900.6 -> 11277.0 m3/s (obs 8,000-12,000); South Sill interface -16.54 m.",
+    "Tidal-diode discovery & fix: asymmetric expansion/contraction pumped reversing SF tides to 14,459.6 uS/cm RMSE; symmetrizing u <-> -u cut RMSE to 8500.44 uS/cm (Jersey Point 4334.48 uS/cm).",
+    "Coarse 6,800-m San Pablo to 920-m Carquinez 1D width jump damped barotropic flushing relative to C28 (5598.18 uS/cm), showing wide bays belong in C29 off-channel storage."
+  ],
+  "limitations": [
+    "Applying Borda-Carnot area-jump loss across coarse lumped bay-to-strait cells damps tidal flushing U_t; apply area-jump loss only on carved channel throats while routing wide bays via off-channel storage (#293, #295)."
+  ],
+  "reproduction": [
+    "python3 tools/validation/strait_map_bend_squeeze_formdrag_c37_20261208/run_c37.py"
+  ],
+  "evidence": [
+    {
+      "label": "strait-map-bend-squeeze-formdrag-c37-20261208 summary report",
+      "path": "tools/validation/strait_map_bend_squeeze_formdrag_c37_20261208/RESULTS.md"
+    },
+    {
+      "label": "strait-map-bend-squeeze-formdrag-c37-20261208 machine-readable receipt",
+      "path": "tools/validation/strait_map_bend_squeeze_formdrag_c37_20261208/evidence/summary.json"
+    },
+    {
+      "label": "strait-map-bend-squeeze-formdrag-c37-20261208 runner script",
+      "path": "tools/validation/strait_map_bend_squeeze_formdrag_c37_20261208/run_c37.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "note": "Pre-registered strait-map-bend-squeeze-formdrag-c37-20261208 prior to execution on runpod-bay."
+    },
+    {
+      "date": "2026-12-09",
+      "note": "Completed execution and blind verification for strait-map-bend-squeeze-formdrag-c37-20261208."
+    }
+  ]
+}

@@ -2198,7 +2198,7 @@ Used in:
 - `crates/fdmr-math/src/fate.rs:36`: (`bank_meeting_rate`; Fischer et al. 1979, ref:fischer1979).
 - `crates/fdmr-math/src/fate.rs:906`: channels, 0.6 d u* (ref:fischer1979, `transverse_mixing`).
 - `crates/fdmr-math/src/fate.rs:916`: 1979, section 5.1, ref:fischer1979), `d` the depth, m, `u_star` the shear
-- `crates/fdmr-math/src/layered.rs:1687`: Fischer `E_t = alpha * h * u_*` (`ref:fischer1979`), Munk-Anderson Richardson damping
+- `crates/fdmr-math/src/layered.rs:1815`: Fischer `E_t = alpha * h * u_*` (`ref:fischer1979`), Munk-Anderson Richardson damping
 - `python/fdmr_plugins/fvcom/mesh.py:462`: ELDER = 5.93  # Elder's K = 5.93 H u* (Elder 1959, ref:elder1959; Fischer et al. 1979, ref:fischer1979)
 - `python/fdmr_plugins/fvcom/mesh.py:463`: DRAG = 0.0025  # bed drag coefficient Cd, u* = sqrt(Cd) |u| (Fischer et al. 1979, ref:fischer1979)
 - `python/fdmr_plugins/registry.py:95`: "Fischer, List, Koh, Imberger and Brooks 1979, Mixing in Inland and Coastal Waters, ch. 5 (ref:fischer1979)",
@@ -2409,7 +2409,7 @@ Used in:
 - `crates/fdmr-math/src/biology.rs:128`: reaeration (`#278`, `ref:chapra2008qual2k`, `ref:guimaraes2000`).
 - `crates/fdmr-math/src/biology.rs:330`: `#278`, `ref:chapra2008qual2k`, `ref:guimaraes2000`).
 - `crates/fdmr-math/src/fate.rs:309`: `ref:ullrich2001`; Guimaraes et al. 2000, `ref:guimaraes2000`).
-- `crates/fdmr-py/src/lib.rs:2651`: `(water_temp_c, do_mg_l, dt_s)` (`#278`, `ref:ullrich2001`, `ref:guimaraes2000`).
+- `crates/fdmr-py/src/lib.rs:2669`: `(water_temp_c, do_mg_l, dt_s)` (`#278`, `ref:ullrich2001`, `ref:guimaraes2000`).
 - `python/fdmr_plugins/registry.py:446`: "(ref:epa2001mehg), the share methylated from the region or anaerobic hypoxia transformation below 2 mg O2/L (#278, ref:ullrich2001, ref:guimaraes2000), and any stricter objective the region's; "
 - `substances/substances.toml:328`: sources = ["ref:allison2005", "ref:epa2001mehg", "ref:ullrich2001", "ref:guimaraes2000"]
 - `substances/substances.toml:334`: k20_anoxic_per_day = { value = 0.015, source = "ref:guimaraes2000" }
@@ -3499,7 +3499,7 @@ Used in:
 - `crates/fdmr-math/src/confluence.rs:14`: Canonical Munk–Anderson Richardson-number scale factor `beta` (`ref:munk1948`).
 - `crates/fdmr-math/src/confluence.rs:17`: Canonical Munk–Anderson eddy-diffusivity exponent `n` (`ref:munk1948`).
 - `crates/fdmr-math/src/confluence.rs:64`: Munk–Anderson density-braked transverse diffusivity (m²/s; `ref:munk1948`):
-- `crates/fdmr-math/src/layered.rs:1688`: `E_eff = E_t * (1 + beta * Ri)^(-n_exp)` (`ref:munk1948`) with `Ri = g' * h / u_*^2`
+- `crates/fdmr-math/src/layered.rs:1816`: `E_eff = E_t * (1 + beta * Ri)^(-n_exp)` (`ref:munk1948`) with `Ri = g' * h / u_*^2`
 
 ## nash1970
 
@@ -5513,7 +5513,7 @@ Checked: Crossref record of the DOI (title, authors, journal, volume, issue, pag
 Used in:
 
 - `crates/fdmr-math/src/fate.rs:309`: `ref:ullrich2001`; Guimaraes et al. 2000, `ref:guimaraes2000`).
-- `crates/fdmr-py/src/lib.rs:2651`: `(water_temp_c, do_mg_l, dt_s)` (`#278`, `ref:ullrich2001`, `ref:guimaraes2000`).
+- `crates/fdmr-py/src/lib.rs:2669`: `(water_temp_c, do_mg_l, dt_s)` (`#278`, `ref:ullrich2001`, `ref:guimaraes2000`).
 - `python/fdmr_plugins/registry.py:446`: "(ref:epa2001mehg), the share methylated from the region or anaerobic hypoxia transformation below 2 mg O2/L (#278, ref:ullrich2001, ref:guimaraes2000), and any stricter objective the region's; "
 - `substances/substances.toml:328`: sources = ["ref:allison2005", "ref:epa2001mehg", "ref:ullrich2001", "ref:guimaraes2000"]
 - `substances/substances.toml:333`: do_threshold_mg_l = { value = 2.0, source = "ref:ullrich2001" }
@@ -5533,7 +5533,7 @@ Used in:
 - `crates/fdmr-math/src/confluence.rs:35`: Bulk density (kg/m³) combining EOS-80 water density (`ref:unesco1981`) and
 - `crates/fdmr-math/src/layered.rs:22`: ref:unesco1981). A layer is pushed by the difference in pressure between
 - `crates/fdmr-math/src/layered.rs:96`: Seawater 1980 at zero pressure (UNESCO 1981, ref:unesco1981). It gives
-- `crates/fdmr-math/src/layered.rs:1689`: from EOS-80 (`ref:unesco1981`) plus suspended sediment, lateral exchange flow
+- `crates/fdmr-math/src/layered.rs:1817`: from EOS-80 (`ref:unesco1981`) plus suspended sediment, lateral exchange flow
 - `crates/fdmr-math/src/salinity.rs:4`: is the Practical Salinity Scale of 1978 (PSS-78; UNESCO 1981, ref:unesco1981), applied to
 - `crates/fdmr-math/src/salinity.rs:40`: 1-atm Equation of State water density `rho(S, T)` (kg/m³, UNESCO 1981 `ref:unesco1981`),
 - `docs/design/salt-wedge.md:131`: ρ_k: its density, from S_k by UNESCO's equation of state (ref:unesco1981).

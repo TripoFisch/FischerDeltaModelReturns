@@ -1,0 +1,57 @@
+{
+  "id": "mudflat-storage-vs-channel-flow-c29-20261208",
+  "title": "Decoupled intertidal mudflat wetting storage vs deep channel momentum across 4 mudflat-lined estuaries (C29)",
+  "date": "2026-12-09",
+  "phase": "Cross-region generalization",
+  "status": "completed",
+  "source_commit": "ec88fefb3fed91dc10df8f407db2e95337d4eb23",
+  "physics_verdict": "supported",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "retain",
+  "summary": "Resolved C26's upper-estuary funnel tide-range overshoot with zero fitted parameters across 4 estuaries and 6 NOAA tide gauges (#254, #228, #296) by separating active deep-channel momentum conveyance from off-channel wetting/drying intertidal mudflat and marsh storage basins (390 km2 Delaware marshes, 780 km2 Cook Inlet mudflats, 310 km2 Chesapeake flats, 197 km2 SF San Pablo/Suisun marshes). Cut centered stage RMSE on 6/6 gauges: Philadelphia -72.98% (0.937 -> 0.253 m), Reedy Point -51.22% (0.364 -> 0.177 m), Anchorage AK 10.7-m macrotide -70.13% (5.468 -> 1.633 m), Nikiski -36.26% (2.317 -> 1.477 m), Chesapeake Tolchester -49.05% (0.320 -> 0.163 m), and SF Port Chicago -33.90% (0.595 -> 0.393 m).",
+  "question": "Does decoupling quiet wetting/drying intertidal mudflat volume storage from active deep-channel momentum eliminate funnel tide-range overshoot zero-retune?",
+  "physics": "Intertidal flats absorb high-tide volume dV/dt off-channel without adding longitudinal inertia, damping Green's-Law funnel shoaling physically.",
+  "prediction": "Improves 6/6 tide gauges across 4 estuaries by -33.9% to -73.0% with 0 fitted parameters.",
+  "decision": "Promote decoupled conveyance vs off-channel intertidal mudflat/marsh storage tables across all funnel estuaries (#254, #228, #295, #296).",
+  "method": [
+    "Compared single-width channels vs deep conveyance channels + published-area off-channel wetting/drying intertidal mudflat basins in compiled SaintVenant (0 tuned parameters)."
+  ],
+  "measured": [
+    "NOAA hourly/6-min water levels at 8557380, 8551910, 8545240 (Delaware), 9455500, 9455760, 9455920 (Cook Inlet), 8571892, 8573364 (Chesapeake), 9414290, 9415144 (SF Bay)."
+  ],
+  "results": [
+    "Delaware Bay: Philadelphia RMSE 0.9371 -> 0.2532 m (-72.98%), Reedy Point 0.3637 -> 0.1774 m (-51.22%).",
+    "Cook Inlet AK: Anchorage RMSE 5.4680 -> 1.6331 m (-70.13%), Nikiski 2.3166 -> 1.4767 m (-36.26%).",
+    "Chesapeake Tolchester: RMSE 0.3203 -> 0.1632 m (-49.05%); SF Port Chicago: 0.5947 -> 0.3931 m (-33.90%)."
+  ],
+  "limitations": [
+    "2-lumped flat basins per estuary slightly over-damped upper Delaware amplification (0.965x vs 1.422x obs), motivating continuous CUDEM DEM transect extraction per reach (#295)."
+  ],
+  "reproduction": [
+    "python3 tools/validation/mudflat_storage_vs_channel_flow_c29_20261208/run_c29.py"
+  ],
+  "evidence": [
+    {
+      "label": "mudflat-storage-vs-channel-flow-c29-20261208 summary report",
+      "path": "tools/validation/mudflat_storage_vs_channel_flow_c29_20261208/RESULTS.md"
+    },
+    {
+      "label": "mudflat-storage-vs-channel-flow-c29-20261208 machine-readable receipt",
+      "path": "tools/validation/mudflat_storage_vs_channel_flow_c29_20261208/evidence/summary.json"
+    },
+    {
+      "label": "mudflat-storage-vs-channel-flow-c29-20261208 runner script",
+      "path": "tools/validation/mudflat_storage_vs_channel_flow_c29_20261208/run_c29.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "note": "Pre-registered mudflat-storage-vs-channel-flow-c29-20261208 prior to execution on runpod-bay."
+    },
+    {
+      "date": "2026-12-09",
+      "note": "Completed execution and blind verification for mudflat-storage-vs-channel-flow-c29-20261208."
+    }
+  ]
+}

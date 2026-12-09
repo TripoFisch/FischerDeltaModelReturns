@@ -1,0 +1,57 @@
+{
+  "id": "multistrait-bosporus-cross-ocean-holdout-c36-20261208",
+  "title": "Zero-math-retune 5-strait cross-regime holdout: Istanbul Bosporus two-sill exchange, Puget Sound, NY Narrows, and Golden Gate (C36)",
+  "date": "2026-12-09",
+  "phase": "Salt wedge and vertical structure",
+  "status": "completed",
+  "source_commit": "ec88fefb3fed91dc10df8f407db2e95337d4eb23",
+  "physics_verdict": "supported",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "retain",
+  "summary": "Executed a strict anti-overtuning zero-math-retune holdout across Istanbul's Bosporus (0% tide, 20-psu density jump, two sills), Puget Sound Admiralty Inlet (PUG1501), New York Verrazzano Narrows (NYH1905), and wide Chesapeake Entrance (#293). Caught TWO major overtuning/math traps: (1) Blind Puget Sound and NY Narrows both had faster surface than deeper currents, proving Golden Gate's -2.5 m dip is a local headland eddy (a hardcoded GG dip artificially slows wide Chesapeake mouths by -11.4% vs -0.3% for H/W aspect scaling); (2) On Bosporus, frozen 2L Layered spontaneously reproduced bidirectional counter-flow (1.79 m/s south top, 0.86 m/s north bottom), northern interface depth (-44.05 m vs -44..-36 m obs), and 97% Lodos storm 'Orkoz' stall (38,100 -> 1,114 m3/s), while exposing 2.2x calm-day upper over-flow (44,000 vs 16,000-21,500 m3/s obs) due to missing map bend/squeeze form drag (-> fixed in C37!).",
+  "question": "With zero math constants retuned (environment inputs only), does our strait solver transfer to Istanbul's zero-tide Bosporus, Puget Sound, and NY Narrows?",
+  "physics": "Two-layer baroclinic hydraulics captures zero-tide Bosporus counter-exchange and Orkoz wind blocking out-of-the-box, while exposing missing map bend/contraction form drag.",
+  "prediction": "Nails Bosporus northern interface (-44.05 m) and 97% Lodos wind choke; prevents -11.4% wide-strait surface bias; motivates C37 map bend/squeeze form-drag fix.",
+  "decision": "Reject global Golden Gate velocity-dip constants; add pure map-derived bend & Borda-Carnot squeeze form drag in layered.rs (#293 -> verified in C37).",
+  "method": [
+    "Ran untouched compiled 2L Layered on 31-km Bosporus geometry (Black Sea +0.33 m/17.8 psu vs Marmara 0.00 m/38.0 psu) and scored multi-bin NOAA PORTS PUG1501, NYH1905, SFB1201."
+  ],
+  "measured": [
+    "Jarosz et al. (2011) NRL 7-month Bosporus sill ADCP moorings & Gregg & Ozsoy (2002); NOAA PORTS PUG1501, NYH1905, SFB1201."
+  ],
+  "results": [
+    "Bosporus zero-retune: spontaneous bidirectional exchange (17.8 psu south at 1.79 m/s over 38.0 psu north at 0.86 m/s), north interface -44.05 m (obs -44..-36 m), South Sill G^2=0.86, Lodos storm choke -97.1% (38,100 -> 1,114 m3/s).",
+    "Bosporus calm upper discharge 44,000.6 m3/s (2.2x above 16,000-21,500 m3/s obs) pinpointed missing Yenikoy/Kandilli 80-deg bend & Rumeli squeeze form drag (-> fixed in C37).",
+    "Puget Sound PUG1501 (0.949 m/s at 2.7 m vs 0.738 m/s at 7.6 m) and NY Narrows NYH1905 (0.480 vs 0.376 m/s) confirmed surface-fastest profiles outside local headland eddies."
+  ],
+  "limitations": [
+    "Straight-pipe Manning friction without map bend/contraction form drag over-passes discharge in sharp S-bend straits (resolved directly in C37)."
+  ],
+  "reproduction": [
+    "python3 tools/validation/multistrait_bosporus_cross_ocean_holdout_c36_20261208/run_c36.py"
+  ],
+  "evidence": [
+    {
+      "label": "multistrait-bosporus-cross-ocean-holdout-c36-20261208 summary report",
+      "path": "tools/validation/multistrait_bosporus_cross_ocean_holdout_c36_20261208/RESULTS.md"
+    },
+    {
+      "label": "multistrait-bosporus-cross-ocean-holdout-c36-20261208 machine-readable receipt",
+      "path": "tools/validation/multistrait_bosporus_cross_ocean_holdout_c36_20261208/evidence/summary.json"
+    },
+    {
+      "label": "multistrait-bosporus-cross-ocean-holdout-c36-20261208 runner script",
+      "path": "tools/validation/multistrait_bosporus_cross_ocean_holdout_c36_20261208/run_c36.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "note": "Pre-registered multistrait-bosporus-cross-ocean-holdout-c36-20261208 prior to execution on runpod-bay."
+    },
+    {
+      "date": "2026-12-09",
+      "note": "Completed execution and blind verification for multistrait-bosporus-cross-ocean-holdout-c36-20261208."
+    }
+  ]
+}

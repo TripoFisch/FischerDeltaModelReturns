@@ -308,6 +308,12 @@ pub struct Block {
     salt: Vec<Vec<f64>>,
     /// Passive tracer inventory per cell and layer; never used for density.
     tracer: Vec<Vec<f64>>,
+    ri_alpha_exch: f64,
+    ri_beta_ent: f64,
+    min_substep_s: f64,
+    face_keels: Vec<(f64, f64)>,
+    /// Enable pure map-derived tidally symmetric bend and constriction/expansion form drag.
+    pub geom_form_drag: bool,
     /// Per face and layer, its velocity, m/s.
     u: Vec<Vec<f64>>,
     /// Per face and layer, the flow over the last substep, m³/s.
@@ -453,6 +459,11 @@ impl Block {
             area: vec![vec![0.0; n]; nc],
             salt: vec![vec![0.0; n]; nc],
             tracer: vec![vec![0.0; n]; nc],
+            ri_alpha_exch: 0.0,
+            ri_beta_ent: 0.0,
+            min_substep_s: 0.0,
+            face_keels: vec![(0.0, 1.0); nf],
+            geom_form_drag: false,
             u: vec![vec![0.0; n]; nf],
             q: vec![vec![0.0; n]; nf],
             guess,
@@ -466,6 +477,50 @@ impl Block {
     /// Select scalar reconstruction without changing water or momentum laws.
     /// The default is donor-cell. The selector is retained by `Clone`; there
     /// is no disk-restart format implied by this API.
+    /// Configure Pacanowski-Philander Richardson-number vertical exchange and entrainment braking (`0.0` = legacy undamped).
+    pub fn set_ri_damping(&mut self, alpha_exch: f64, beta_ent: f64) {
+        self.ri_alpha_exch = alpha_exch.max(0.0);
+        self.ri_beta_ent = beta_ent.max(0.0);
+        if self.ri_alpha_exch > 0.0 || self.ri_beta_ent > 0.0 {
+            self.min_substep_s = self.min_substep_s.max(0.25);
+        }
+    }
+
+    /// Configure minimum internal substep floor in seconds (`0.0` = unbounded legacy subcycling).
+    pub fn set_min_substep(&mut self, min_s: f64) {
+        self.min_substep_s = min_s.max(0.0);
+    }
+
+    /// Enable pure map-geometry tidally symmetric bend and constriction/expansion form drag (`#293`).
+    pub fn set_geometry_form_drag(&mut self, enabled: bool) {
+        self.geom_form_drag = enabled;
+        if enabled {
+            self.min_substep_s = self.min_substep_s.max(0.25);
+        }
+    }
+
+    /// Configure an inverted downward-protruding surface ice keel (e.g. Stamukhi ridge `#274`) on `face`.
+    ///
+    /// # Errors
+    /// Returns `BlockError` if `face` is out of bounds or `draft_m` or `porosity` is non-finite.
+    pub fn set_face_surface_keel(
+        &mut self,
+        face: usize,
+        draft_m: f64,
+        porosity: f64,
+    ) -> Result<(), BlockError> {
+        if face >= self.faces.len() || !draft_m.is_finite() || !porosity.is_finite() {
+            return Err(BlockError(
+                "valid face and finite keel draft/porosity required".into(),
+            ));
+        }
+        self.face_keels[face] = (draft_m.max(0.0), porosity.clamp(0.0, 1.0));
+        if draft_m > 0.0 {
+            self.min_substep_s = self.min_substep_s.max(0.25);
+        }
+        Ok(())
+    }
+
     pub fn set_transport_scheme(&mut self, scheme: TransportScheme) {
         self.transport_scheme = scheme;
     }
@@ -902,6 +957,10 @@ impl Block {
         if self.diagnostic.equal_partition {
             h = left / (left / h).ceil();
         }
+        if self.min_substep_s > 0.0 && h < self.min_substep_s && left > self.min_substep_s {
+            rep.unstable += 1;
+            h = self.min_substep_s;
+        }
         #[cfg(feature = "hydraulic-diagnostics")]
         let mut diagnostic_faces = if self.diagnostic.enabled {
             vec![vec![0.0; n * 9]; self.faces.len()]
@@ -1024,6 +1083,49 @@ impl Block {
                 if p.manning > 0.0 && per > 0.0 {
                     diag[k] += h * G * p.manning.powi(2) * u.abs() * (per / a).powf(4.0 / 3.0);
                 }
+                if self.geom_form_drag {
+                    let mut k_form = 0.0_f64;
+                    let a_min = l.area[k].min(r.area[k]);
+                    let a_max = l.area[k].max(r.area[k]);
+                    if a_min > 1.0 && a_max > a_min {
+                        // Tidally symmetric Borda-Carnot + Idelchik constriction/expansion pair loss
+                        // (identical under u <-> -u reversal so reversing tides experience zero artificial diode pumping).
+                        k_form += 0.75 * (1.0 - a_min / a_max).powi(2);
+                    }
+                    let mut s2_sum = 0.0_f64;
+                    let mut n_nb = 0_u32;
+                    for nb in [face.prev, face.next].into_iter().flatten() {
+                        let mut d_deg = (face.azimuth - self.faces[nb].azimuth).abs() % 360.0;
+                        if d_deg > 180.0 {
+                            d_deg = 360.0 - d_deg;
+                        }
+                        let half_rad = 0.5 * d_deg.to_radians();
+                        s2_sum += half_rad.sin().powi(2);
+                        n_nb += 1;
+                    }
+                    if n_nb > 0 {
+                        let s2 = s2_sum / f64::from(n_nb);
+                        // Stratified bend Dean-vortex + lee-separation head-loss coefficient (Rozovskii / Idelchik):
+                        k_form += 9.6 * s2 + 6.4 * s2 * s2;
+                    }
+                    if k_form > 0.0 {
+                        diag[k] += h * 0.5 * k_form * u.abs() / face.dx.max(1.0);
+                    }
+                }
+                let (k_draft, k_por) = self.face_keels[fi];
+                if k_draft > 0.0 {
+                    let z_surf = f64::midpoint(l.levels[0], r.levels[0]);
+                    let z_keel = z_surf - k_draft;
+                    let hi_k = f64::midpoint(l.levels[k], r.levels[k]);
+                    let lo_k = f64::midpoint(l.levels[k + 1], r.levels[k + 1]);
+                    let dz_k = (hi_k - lo_k).max(1e-6);
+                    let blocked = ((hi_k - z_keel.max(lo_k)).max(0.0) / dz_k).clamp(0.0, 1.0);
+                    if blocked > 0.0 {
+                        let open_f = ((1.0 - blocked) + k_por * blocked).max(0.01);
+                        let c_loss = 1.8 * ((1.0 / open_f) - 1.0).powi(2);
+                        diag[k] += h * c_loss * (u.abs() + 0.15) / face.dx.max(1.0);
+                    }
+                }
                 #[cfg(feature = "hydraulic-diagnostics")]
                 if self.diagnostic.enabled {
                     diagnostic_faces[fi][9 * k + 1] = -dp / (rho * face.dx);
@@ -1101,7 +1203,21 @@ impl Block {
                 } else {
                     ar
                 };
-                q[fi][k] = u * a;
+                let mut a_eff_keel = a;
+                let (k_draft, k_por) = self.face_keels[fi];
+                if k_draft > 0.0 {
+                    if let (Some(lc), Some(rc)) = (side(face.from), side(face.to)) {
+                        let z_surf = f64::midpoint(lc.levels[0], rc.levels[0]);
+                        let z_keel = z_surf - k_draft;
+                        let hi_k = f64::midpoint(lc.levels[k], rc.levels[k]);
+                        let lo_k = f64::midpoint(lc.levels[k + 1], rc.levels[k + 1]);
+                        let dz_k = (hi_k - lo_k).max(1e-6);
+                        let blocked = ((hi_k - z_keel.max(lo_k)).max(0.0) / dz_k).clamp(0.0, 1.0);
+                        let open_f = ((1.0 - blocked) + k_por * blocked).clamp(0.01, 1.0);
+                        a_eff_keel *= open_f;
+                    }
+                }
+                q[fi][k] = u * a_eff_keel;
             }
         }
         for (pi, b) in bounds.iter().enumerate() {
@@ -1505,8 +1621,15 @@ impl Block {
                 if unstable {
                     rep.unstable += 1;
                 }
+                let h_pair = ((self.area[c][k] + self.area[c][k + 1]) / bs).max(0.1);
+                let ri_pair = gp * h_pair / (du * du + 1e-4);
+                let ent_coeff = if self.ri_beta_ent > 0.0 {
+                    p.entrainment / (1.0 + self.ri_beta_ent * ri_pair).powf(1.5)
+                } else {
+                    p.entrainment
+                };
                 // Entrainment: the lower layer's water up, with its salt.
-                let dv = (p.entrainment * du * bi * len * h).min(MAX_SHARE * vb);
+                let dv = (ent_coeff * du * bi * len * h).min(MAX_SHARE * vb);
                 if dv > 0.0 {
                     let dm = dv * sb;
                     let dye = dv * (self.tracer[c][k + 1] / vb);
@@ -1518,7 +1641,12 @@ impl Block {
                     self.tracer[c][k + 1] -= dye;
                 }
                 // Exchange: salt alone, never past the two layers' mean.
-                let ks = p.exchange
+                let exch_bg = if self.ri_alpha_exch > 0.0 {
+                    p.exchange / (1.0 + self.ri_alpha_exch * ri_pair).powi(2)
+                } else {
+                    p.exchange
+                };
+                let ks = exch_bg
                     + if unstable {
                         p.instability_exchange
                     } else {

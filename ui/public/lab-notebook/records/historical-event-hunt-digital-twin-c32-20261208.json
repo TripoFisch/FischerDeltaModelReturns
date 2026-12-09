@@ -1,0 +1,57 @@
+{
+  "id": "historical-event-hunt-digital-twin-c32-20261208",
+  "title": "Blind real-world historical anomaly hunt with 32-core Digital Twin on 2021 False River, 2024 Yolo, and 2024 ice jams (C32)",
+  "date": "2026-12-09",
+  "phase": "Data assimilation and ensemble forecasting",
+  "status": "completed",
+  "source_commit": "ec88fefb3fed91dc10df8f407db2e95337d4eb23",
+  "physics_verdict": "supported",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "retain",
+  "summary": "Tested C27's 32-core Bayesian Self-Diagnosing Digital Twin BLIND on 3 real historical agency datasets (#223, #208, #170): (1) Without any air-temperature inputs, blind stage-discharge inversion pinpointed winter river freeze-up ice jams on both Yellowstone MT (2023-12-30, 0.799 m roof, stage RMSE -82.0%: 0.6505 -> 0.1172 m) and Aroostook ME (2023-12-08, 0.883 m roof, stage RMSE -79.5%: 0.7207 -> 0.148 m) with 0 open-water false alarms; (2) Withholding USGS 11453000 Yolo Bypass completely, Verona-to-Freeport stage-clamping tracked the withheld Feb 2024 Fremont Weir spill hydrograph at r = 0.6112 while revealing intervening American River inflow bias; (3) On 2021 False River daily EC alone (BET/BAC/FAL), RMSE dropped 301.73 -> 255.62 uS/cm in 70 ms while exposing daily-EC vs tidal-flow identifiability.",
+  "question": "Can the 32-core parallel Digital Twin blindly detect and invert real historical river freeze-up jams, unmeasured weir spills, and barrier closures from raw USGS/CDEC gauges?",
+  "physics": "Winter floating-ice roofs and lateral weir stage-clamping leave distinct stage-discharge signatures; daily-mean interior EC freshening requires paired tidal-flow phase to separate barriers from return drains.",
+  "prediction": "Cuts blind winter stage RMSE -82.0% (Yellowstone) and -79.5% (Aroostook) with 0 open-water false alarms, and tracks withheld 2024 Yolo spill at r=0.6112.",
+  "decision": "Promote 32-worker operational stage-discharge ice/weir attribution (#223) and require tidal-velocity phase sensors when distinguishing Delta barrier closures from agricultural drains.",
+  "method": [
+    "Ran 32-worker parallel Bayesian hypothesis inversion blind on 2021 False River measured.csv, 2024 USGS Verona/Freeport (withholding 11453000), and 2023-24 winter Yellowstone/Aroostook stage-discharge."
+  ],
+  "measured": [
+    "DWR/EDI 2021 False River measured.csv; USGS 11425500, 11447650, and withheld 11453000 (Jan-Mar 2024); USGS 06329500 & 01017000 15-min stage/flow (Nov 2023 - Feb 2024)."
+  ],
+  "results": [
+    "2024 Winter Ice Jams (0 air-temp inputs): Yellowstone RMSE 0.6505 -> 0.1172 m (-82.0%, 0 Nov false alarms); Aroostook 0.7207 -> 0.148 m (-79.5%, 0 Nov false alarms).",
+    "2024 Yolo Fremont Weir (11453000 withheld): blind spill correlation r = 0.6112; unsubtracted intervening American River flow shifted absolute crest threshold.",
+    "2021 False River Barrier (70 ms): BET/BAC RMSE [301.73, 255.62] uS/cm; daily EC alone favored H3_unmetered_ag_return_drain, proving tidal-flow phase is needed for structural barrier separation."
+  ],
+  "limitations": [
+    "Daily-mean interior EC without False River tidal-flow amplitude is non-identifiable between structural barrier closure and local drain shifts; Verona-to-Freeport budget needs American River subtraction."
+  ],
+  "reproduction": [
+    "python3 tools/validation/historical_event_hunt_digital_twin_c32_20261208/run_c32.py"
+  ],
+  "evidence": [
+    {
+      "label": "historical-event-hunt-digital-twin-c32-20261208 summary report",
+      "path": "tools/validation/historical_event_hunt_digital_twin_c32_20261208/RESULTS.md"
+    },
+    {
+      "label": "historical-event-hunt-digital-twin-c32-20261208 machine-readable receipt",
+      "path": "tools/validation/historical_event_hunt_digital_twin_c32_20261208/evidence/summary.json"
+    },
+    {
+      "label": "historical-event-hunt-digital-twin-c32-20261208 runner script",
+      "path": "tools/validation/historical_event_hunt_digital_twin_c32_20261208/run_c32.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "note": "Pre-registered historical-event-hunt-digital-twin-c32-20261208 prior to execution on runpod-bay."
+    },
+    {
+      "date": "2026-12-09",
+      "note": "Completed execution and blind verification for historical-event-hunt-digital-twin-c32-20261208."
+    }
+  ]
+}

@@ -1,0 +1,346 @@
+{
+  "campaign": "C21_Full_Delta_TidalPrism_Coupled_Carquinez_2L3L_Showdown_20261208",
+  "elapsed_wall_s": 966.39,
+  "calibrated_winA_params": {
+    "manning": 0.023,
+    "interfacial": 0.00025,
+    "entrainment": 4e-05,
+    "exchange": 3e-05,
+    "instability_exchange": 0.001,
+    "dispersion": 440.0
+  },
+  "heldout_winB_headline": {
+    "arm1_1d_coupled_mean_rmse_us_cm": 2425.34,
+    "arm2_c13a_standalone_no_prism_mean_rmse_us_cm": 5686.89,
+    "arm3_c21_coupled_2L_mean_rmse_us_cm": 4746.23,
+    "arm4_c21_coupled_3L_mean_rmse_us_cm": 4686.28,
+    "best_c21_gain_vs_1d_pct": -93.22,
+    "best_c21_gain_vs_c13a_standalone_pct": 17.6
+  },
+  "windows": {
+    "winA_autumn_train": {
+      "arm1_1d_dsm2style_coupled_delta_prism": {
+        "mean_station_rmse_us_cm": 1730.94,
+        "mean_coupled_iters": 2.874,
+        "tidal_prism_flow_verification": {
+          "rio_vista_11455420": {
+            "obs_tidal_q_std_m3s": 2077.1,
+            "mod_tidal_q_std_m3s": 2095.0,
+            "pearson_r": 0.9549
+          },
+          "jersey_point_11337190": {
+            "obs_tidal_q_std_m3s": 2835.4,
+            "mod_tidal_q_std_m3s": 1882.4,
+            "pearson_r": 0.9893
+          }
+        },
+        "port_chicago_mallard_11455508": {
+          "n": 1729,
+          "rmse_us_cm": 2491.5,
+          "centered_rmse_us_cm": 2486.58,
+          "daily_mae_us_cm": 1999.1,
+          "bias_us_cm": 156.5,
+          "mean_obs_us_cm": 6490.9,
+          "mean_mod_us_cm": 6647.4
+        },
+        "jersey_point_11337190": {
+          "n": 1729,
+          "rmse_us_cm": 970.38,
+          "centered_rmse_us_cm": 243.48,
+          "daily_mae_us_cm": 939.42,
+          "bias_us_cm": 939.34,
+          "mean_obs_us_cm": 545.7,
+          "mean_mod_us_cm": 1485.04
+        },
+        "rio_vista_11455420": {
+          "n": 0,
+          "rmse_us_cm": null,
+          "daily_mae_us_cm": null,
+          "bias_us_cm": null
+        }
+      },
+      "arm2_c13a_standalone_2L_no_delta_prism": {
+        "mean_station_rmse_us_cm": 4574.23,
+        "mean_coupled_iters": 1.0,
+        "tidal_prism_flow_verification": {
+          "rio_vista_11455420": {
+            "obs_tidal_q_std_m3s": 2077.1,
+            "mod_tidal_q_std_m3s": 107.8,
+            "pearson_r": 0.0728
+          },
+          "jersey_point_11337190": {
+            "obs_tidal_q_std_m3s": 2835.4,
+            "mod_tidal_q_std_m3s": 7.7,
+            "pearson_r": -0.0005
+          }
+        },
+        "port_chicago_mallard_11455508": {
+          "n": 1729,
+          "rmse_us_cm": 7067.21,
+          "centered_rmse_us_cm": 4063.02,
+          "daily_mae_us_cm": 5779.02,
+          "bias_us_cm": -5782.5,
+          "mean_obs_us_cm": 6490.9,
+          "mean_mod_us_cm": 708.4
+        },
+        "jersey_point_11337190": {
+          "n": 1729,
+          "rmse_us_cm": 2081.25,
+          "centered_rmse_us_cm": 1796.4,
+          "daily_mae_us_cm": 1275.39,
+          "bias_us_cm": 1050.98,
+          "mean_obs_us_cm": 545.7,
+          "mean_mod_us_cm": 1596.68
+        },
+        "rio_vista_11455420": {
+          "n": 0,
+          "rmse_us_cm": null,
+          "daily_mae_us_cm": null,
+          "bias_us_cm": null
+        }
+      },
+      "arm3_c21_coupled_2L_ridamped_delta_prism": {
+        "mean_station_rmse_us_cm": 3754.09,
+        "mean_coupled_iters": 3.057,
+        "tidal_prism_flow_verification": {
+          "rio_vista_11455420": {
+            "obs_tidal_q_std_m3s": 2077.1,
+            "mod_tidal_q_std_m3s": 1184.0,
+            "pearson_r": 0.8899
+          },
+          "jersey_point_11337190": {
+            "obs_tidal_q_std_m3s": 2835.4,
+            "mod_tidal_q_std_m3s": 1043.9,
+            "pearson_r": 0.947
+          }
+        },
+        "port_chicago_mallard_11455508": {
+          "n": 1729,
+          "rmse_us_cm": 6700.2,
+          "centered_rmse_us_cm": 4571.2,
+          "daily_mae_us_cm": 4994.41,
+          "bias_us_cm": -4898.65,
+          "mean_obs_us_cm": 6490.9,
+          "mean_mod_us_cm": 1592.25
+        },
+        "jersey_point_11337190": {
+          "n": 1729,
+          "rmse_us_cm": 807.98,
+          "centered_rmse_us_cm": 805.26,
+          "daily_mae_us_cm": 602.36,
+          "bias_us_cm": 66.21,
+          "mean_obs_us_cm": 545.7,
+          "mean_mod_us_cm": 611.91
+        },
+        "rio_vista_11455420": {
+          "n": 0,
+          "rmse_us_cm": null,
+          "daily_mae_us_cm": null,
+          "bias_us_cm": null
+        }
+      },
+      "arm4_c21_coupled_3L_ridamped_delta_prism": {
+        "mean_station_rmse_us_cm": 3763.41,
+        "mean_coupled_iters": 3.059,
+        "tidal_prism_flow_verification": {
+          "rio_vista_11455420": {
+            "obs_tidal_q_std_m3s": 2077.1,
+            "mod_tidal_q_std_m3s": 1235.6,
+            "pearson_r": 0.8856
+          },
+          "jersey_point_11337190": {
+            "obs_tidal_q_std_m3s": 2835.4,
+            "mod_tidal_q_std_m3s": 1097.0,
+            "pearson_r": 0.9467
+          }
+        },
+        "port_chicago_mallard_11455508": {
+          "n": 1729,
+          "rmse_us_cm": 6314.86,
+          "centered_rmse_us_cm": 4420.35,
+          "daily_mae_us_cm": 4623.72,
+          "bias_us_cm": -4509.77,
+          "mean_obs_us_cm": 6490.9,
+          "mean_mod_us_cm": 1981.13
+        },
+        "jersey_point_11337190": {
+          "n": 1729,
+          "rmse_us_cm": 1211.97,
+          "centered_rmse_us_cm": 802.04,
+          "daily_mae_us_cm": 909.16,
+          "bias_us_cm": 908.63,
+          "mean_obs_us_cm": 545.7,
+          "mean_mod_us_cm": 1454.33
+        },
+        "rio_vista_11455420": {
+          "n": 0,
+          "rmse_us_cm": null,
+          "daily_mae_us_cm": null,
+          "bias_us_cm": null
+        }
+      }
+    },
+    "winB_storm_heldout": {
+      "arm1_1d_dsm2style_coupled_delta_prism": {
+        "mean_station_rmse_us_cm": 2425.34,
+        "mean_coupled_iters": 2.837,
+        "tidal_prism_flow_verification": {
+          "rio_vista_11455420": {
+            "obs_tidal_q_std_m3s": 2247.3,
+            "mod_tidal_q_std_m3s": 2086.7,
+            "pearson_r": 0.9536
+          },
+          "jersey_point_11337190": {
+            "obs_tidal_q_std_m3s": 2875.4,
+            "mod_tidal_q_std_m3s": 1920.5,
+            "pearson_r": 0.9843
+          }
+        },
+        "port_chicago_mallard_11455508": {
+          "n": 1729,
+          "rmse_us_cm": 1814.06,
+          "centered_rmse_us_cm": 1689.98,
+          "daily_mae_us_cm": 1164.63,
+          "bias_us_cm": 659.37,
+          "mean_obs_us_cm": 9424.93,
+          "mean_mod_us_cm": 10084.3
+        },
+        "jersey_point_11337190": {
+          "n": 1729,
+          "rmse_us_cm": 3036.61,
+          "centered_rmse_us_cm": 823.83,
+          "daily_mae_us_cm": 2923.8,
+          "bias_us_cm": 2922.72,
+          "mean_obs_us_cm": 1567.97,
+          "mean_mod_us_cm": 4490.69
+        },
+        "rio_vista_11455420": {
+          "n": 0,
+          "rmse_us_cm": null,
+          "daily_mae_us_cm": null,
+          "bias_us_cm": null
+        }
+      },
+      "arm2_c13a_standalone_2L_no_delta_prism": {
+        "mean_station_rmse_us_cm": 5686.89,
+        "mean_coupled_iters": 1.0,
+        "tidal_prism_flow_verification": {
+          "rio_vista_11455420": {
+            "obs_tidal_q_std_m3s": 2247.3,
+            "mod_tidal_q_std_m3s": 495.3,
+            "pearson_r": 0.2046
+          },
+          "jersey_point_11337190": {
+            "obs_tidal_q_std_m3s": 2875.4,
+            "mod_tidal_q_std_m3s": 1.2,
+            "pearson_r": 0.0007
+          }
+        },
+        "port_chicago_mallard_11455508": {
+          "n": 1729,
+          "rmse_us_cm": 9485.99,
+          "centered_rmse_us_cm": 5583.04,
+          "daily_mae_us_cm": 7671.8,
+          "bias_us_cm": -7669.0,
+          "mean_obs_us_cm": 9424.93,
+          "mean_mod_us_cm": 1755.93
+        },
+        "jersey_point_11337190": {
+          "n": 1729,
+          "rmse_us_cm": 1887.8,
+          "centered_rmse_us_cm": 1820.03,
+          "daily_mae_us_cm": 1117.06,
+          "bias_us_cm": 501.25,
+          "mean_obs_us_cm": 1567.97,
+          "mean_mod_us_cm": 2069.23
+        },
+        "rio_vista_11455420": {
+          "n": 0,
+          "rmse_us_cm": null,
+          "daily_mae_us_cm": null,
+          "bias_us_cm": null
+        }
+      },
+      "arm3_c21_coupled_2L_ridamped_delta_prism": {
+        "mean_station_rmse_us_cm": 4746.23,
+        "mean_coupled_iters": 3.075,
+        "tidal_prism_flow_verification": {
+          "rio_vista_11455420": {
+            "obs_tidal_q_std_m3s": 2247.3,
+            "mod_tidal_q_std_m3s": 1328.9,
+            "pearson_r": 0.8784
+          },
+          "jersey_point_11337190": {
+            "obs_tidal_q_std_m3s": 2875.4,
+            "mod_tidal_q_std_m3s": 1138.2,
+            "pearson_r": 0.9302
+          }
+        },
+        "port_chicago_mallard_11455508": {
+          "n": 1729,
+          "rmse_us_cm": 7146.55,
+          "centered_rmse_us_cm": 4397.66,
+          "daily_mae_us_cm": 5634.89,
+          "bias_us_cm": -5633.28,
+          "mean_obs_us_cm": 9424.93,
+          "mean_mod_us_cm": 3791.66
+        },
+        "jersey_point_11337190": {
+          "n": 1729,
+          "rmse_us_cm": 2345.91,
+          "centered_rmse_us_cm": 2261.88,
+          "daily_mae_us_cm": 1789.0,
+          "bias_us_cm": 622.27,
+          "mean_obs_us_cm": 1567.97,
+          "mean_mod_us_cm": 2190.24
+        },
+        "rio_vista_11455420": {
+          "n": 0,
+          "rmse_us_cm": null,
+          "daily_mae_us_cm": null,
+          "bias_us_cm": null
+        }
+      },
+      "arm4_c21_coupled_3L_ridamped_delta_prism": {
+        "mean_station_rmse_us_cm": 4686.28,
+        "mean_coupled_iters": 3.062,
+        "tidal_prism_flow_verification": {
+          "rio_vista_11455420": {
+            "obs_tidal_q_std_m3s": 2247.3,
+            "mod_tidal_q_std_m3s": 1399.3,
+            "pearson_r": 0.8761
+          },
+          "jersey_point_11337190": {
+            "obs_tidal_q_std_m3s": 2875.4,
+            "mod_tidal_q_std_m3s": 1234.3,
+            "pearson_r": 0.9276
+          }
+        },
+        "port_chicago_mallard_11455508": {
+          "n": 1729,
+          "rmse_us_cm": 7125.34,
+          "centered_rmse_us_cm": 4445.96,
+          "daily_mae_us_cm": 5569.75,
+          "bias_us_cm": -5568.12,
+          "mean_obs_us_cm": 9424.93,
+          "mean_mod_us_cm": 3856.82
+        },
+        "jersey_point_11337190": {
+          "n": 1729,
+          "rmse_us_cm": 2247.22,
+          "centered_rmse_us_cm": 2213.14,
+          "daily_mae_us_cm": 1559.81,
+          "bias_us_cm": 389.91,
+          "mean_obs_us_cm": 1567.97,
+          "mean_mod_us_cm": 1957.88
+        },
+        "rio_vista_11455420": {
+          "n": 0,
+          "rmse_us_cm": null,
+          "daily_mae_us_cm": null,
+          "bias_us_cm": null
+        }
+      }
+    }
+  }
+}

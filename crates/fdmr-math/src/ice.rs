@@ -710,6 +710,23 @@ pub fn step_under_ice_plume_column(
     )
 }
 
+/// Smooth hydraulic Froude-number ice-bridging factor (`#273`, Ashton 1986 / Beltaos 2013):
+/// returns `1.0` when open-water Froude number `Fr = |u| / sqrt(g * h) <= fr_crit` (allowing static
+/// thermal sheet-ice cover to bridge across the channel), and decays smoothly to `0.0` on high-Froude
+/// steep riffles where hydrodynamic drag sweeps frazil pans downstream without bridging.
+#[must_use]
+pub fn froude_ice_bridging_factor(velocity_m_s: f64, depth_m: f64, fr_crit: f64) -> f64 {
+    let h = depth_m.max(0.05);
+    let fc = fr_crit.max(0.01);
+    let fr = velocity_m_s.abs() / (9.80665 * h).sqrt();
+    if fr <= fc {
+        1.0
+    } else {
+        let excess = (fr - fc) / (0.35 * fc);
+        1.0 / (1.0 + excess.powi(4))
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

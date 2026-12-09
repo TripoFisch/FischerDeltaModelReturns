@@ -1,0 +1,57 @@
+{
+  "id": "strait-bay-full551delta-coupled-c28-20261208",
+  "title": "Golden Gate through San Pablo and Suisun shallows and Carquinez 3L coupled to full 18-branch 551-Delta prism (C28)",
+  "date": "2026-12-09",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "source_commit": "ec88fefb3fed91dc10df8f407db2e95337d4eb23",
+  "physics_verdict": "supported",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "summary": "Extended the 3-layer strait-and-shallow-bay corridor all 84 km from Golden Gate (removing the mid-strait Benicia salinity boundary crutch) across San Pablo (128 km2 flats), Carquinez (-27.5 m), and Suisun (69 km2 flats) coupled via Anderson AA(m=3) to an 18-branch Delta network separating smooth deep ship channels (n=0.020) from surveyed vegetated flooded islands (franks_tract.json, clifton_court.json, mildred.json). Restored 100% of real Jersey Point tidal prism (2,811 vs 2,875 m3/s obs) and cut blind Benicia storm RMSE by -54.5% vs 1D (12,994 -> 5,909 uS/cm, 3-station mean RMSE -11.7%: 6,343 -> 5,598 uS/cm), while uncovering the exact same ~2x un-retarded strait salt-wedge overshoot through Carquinez S-bend as Bosporus C36 (-> fixed via map form drag in C37!).",
+  "question": "Does driving 3L from Golden Gate into an 18-branch Delta with off-channel vegetated islands restore 100% Delta tidal prism and predict blind Benicia, Port Chicago, and Jersey Point salinity?",
+  "physics": "Separating smooth deep ship channels from off-channel vegetated islands restores full +-6,000 m3/s tidal prism; winding bedrock straits additionally require map bend/squeeze form drag.",
+  "prediction": "Cuts blind Nov 2024 Benicia EC RMSE -54.5% (5,909 vs 12,994 uS/cm 1D) and 3-station RMSE -11.7%, but over-intrudes Port Chicago without Carquinez S-bend form drag (-> C37).",
+  "decision": "Follow up immediately in C37 by enabling pure map-derived bend & Borda-Carnot squeeze form drag in layered.rs (#293).",
+  "method": [
+    "Coupled 84-km 3-layer Golden Gate -> San Pablo/Suisun shallows -> Carquinez block to 18-channel/13-node SaintVenant Delta network loaded with surveyed island areas."
+  ],
+  "measured": [
+    "NOAA 9414290 & 9415144 water levels; USGS 11455780 (Benicia), 11455508 (Port Chicago/Mallard), 11337190 (Jersey Point) EC & tidal flows."
+  ],
+  "results": [
+    "Jersey Point modeled tidal flow std reached 2810.5 m3/s (98% of C21 measured 2,875 m3/s).",
+    "Blind Nov 2024 Benicia EC RMSE dropped -54.5% vs 1D (12993.53 -> 5908.83 uS/cm); 3-station mean RMSE dropped 6342.85 -> 5598.18 uS/cm.",
+    "Without Carquinez S-bend form drag, bottom wedge over-intruded Port Chicago (resolved in C37)."
+  ],
+  "limitations": [
+    "Omitted headland bend & width-contraction form drag along Central Bay / Mare Island / Dillon Point S-bend, causing upstream wedge overshoot (resolved in C37)."
+  ],
+  "reproduction": [
+    "python3 tools/validation/strait_bay_full551delta_coupled_c28_20261208/run_c28.py"
+  ],
+  "evidence": [
+    {
+      "label": "strait-bay-full551delta-coupled-c28-20261208 summary report",
+      "path": "tools/validation/strait_bay_full551delta_coupled_c28_20261208/RESULTS.md"
+    },
+    {
+      "label": "strait-bay-full551delta-coupled-c28-20261208 machine-readable receipt",
+      "path": "tools/validation/strait_bay_full551delta_coupled_c28_20261208/evidence/summary.json"
+    },
+    {
+      "label": "strait-bay-full551delta-coupled-c28-20261208 runner script",
+      "path": "tools/validation/strait_bay_full551delta_coupled_c28_20261208/run_c28.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "note": "Pre-registered strait-bay-full551delta-coupled-c28-20261208 prior to execution on runpod-bay."
+    },
+    {
+      "date": "2026-12-09",
+      "note": "Completed execution and blind verification for strait-bay-full551delta-coupled-c28-20261208."
+    }
+  ]
+}

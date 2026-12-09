@@ -1,0 +1,56 @@
+{
+  "id": "strait-velocity-dip-multitime-backtrace-c35-20261208",
+  "title": "Golden Gate subsurface velocity-dip + headland eddy profile and multi-snapshot arrival-sequence backward attribution (C35)",
+  "date": "2026-12-09",
+  "phase": "Coastal plumes and bar waves",
+  "status": "completed",
+  "source_commit": "ec88fefb3fed91dc10df8f407db2e95337d4eb23",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "summary": "Tested a narrow-strait subsurface velocity-dip + headland-eddy profile on Golden Gate SFB1201 multi-bin ADCP (cutting local Golden Gate speed profile RMSE -52.86% from 0.1518 to 0.0715 m/s and residual RMSE -62.60% from 0.1184 to 0.0443 m/s) and 3-snapshot (+4h/+8h/+12h) backward source tracing (lifting posterior probability on true source from 0.435 to 0.546 and Top-1 accuracy to 50.0% across 36,000 trajectories). Cross-strait blind holdout in C36 immediately tested whether Golden Gate's velocity-dip transfers to other straits, proving it is a local Fort Point headland eddy rather than a universal strait constant!",
+  "question": "Do local velocity-dip + headland-eddy physics fit Golden Gate SFB1201, and does multi-snapshot intersection improve #196 backward source attribution?",
+  "physics": "Headland separation eddies depress near-surface flank velocity locally at Golden Gate; multi-time observation intersection narrows M2 tidal-folding ambiguity.",
+  "prediction": "Cuts local Golden Gate SFB1201 profile RMSE -52.9% (speed) and -62.6% (residual), and lifts backward true-source posterior mass 0.435 -> 0.546.",
+  "decision": "Do NOT hardcode Golden Gate velocity-dip globally (falsified as universal constant in C36); restrict headland eddies to mapped headland curvature (#293).",
+  "method": [
+    "Evaluated Yang-Keulegan dip + headland eddy against SFB1201 bins 18/10/3 and ran 36,000 multi-snapshot (+4h,+8h,+12h) backward 3D trajectories."
+  ],
+  "measured": [
+    "NOAA PORTS SFB1201 multi-depth ADCP bins (-2.5, -14, -26 m) and 12 blind 4-source x 3-buoyancy coastal spill scenarios."
+  ],
+  "results": [
+    "Golden Gate SFB1201 local speed RMSE: 0.1518 (2D) / 0.1538 (open log) -> 0.0715 m/s (-52.86%); residual RMSE 0.1184 -> 0.0443 m/s (-62.60%).",
+    "Multi-snapshot (+4h/+8h/+12h) backward attribution: true-source posterior rose 0.4352 -> 0.5460 (50.0% Top-1 across 4 closely spaced sources)."
+  ],
+  "limitations": [
+    "Local Golden Gate dip constant over-fits Fort Point flank eddy and does not generalize to Puget Sound or NY Verrazzano Narrows (proven in C36)."
+  ],
+  "reproduction": [
+    "python3 tools/validation/strait_velocity_dip_multitime_backtrace_c35_20261208/run_c35.py"
+  ],
+  "evidence": [
+    {
+      "label": "strait-velocity-dip-multitime-backtrace-c35-20261208 summary report",
+      "path": "tools/validation/strait_velocity_dip_multitime_backtrace_c35_20261208/RESULTS.md"
+    },
+    {
+      "label": "strait-velocity-dip-multitime-backtrace-c35-20261208 machine-readable receipt",
+      "path": "tools/validation/strait_velocity_dip_multitime_backtrace_c35_20261208/evidence/summary.json"
+    },
+    {
+      "label": "strait-velocity-dip-multitime-backtrace-c35-20261208 runner script",
+      "path": "tools/validation/strait_velocity_dip_multitime_backtrace_c35_20261208/run_c35.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-09",
+      "note": "Pre-registered strait-velocity-dip-multitime-backtrace-c35-20261208 prior to execution on runpod-bay."
+    },
+    {
+      "date": "2026-12-09",
+      "note": "Completed execution and blind verification for strait-velocity-dip-multitime-backtrace-c35-20261208."
+    }
+  ]
+}
