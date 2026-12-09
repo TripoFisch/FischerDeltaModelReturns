@@ -778,6 +778,7 @@ impl SideCar {
         self.modifiers_with_pulse(env, 0.0, false)
     }
 
+    #[allow(clippy::too_many_lines)]
     fn modifiers_with_pulse(
         &self,
         env: &WaterEnvironment,

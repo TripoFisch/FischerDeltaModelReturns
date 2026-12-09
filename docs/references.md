@@ -1494,8 +1494,8 @@ Used in:
 - `crates/fdmr-math/src/biology.rs:38`: demand into an in-stream concentration pulse (Chapra 1997, ref:chapra1997).
 - `crates/fdmr-math/src/biology.rs:327`: released if full biomass (`state == 1.0`) decays in place after chemical herbicide spraying (ref:chapra1997).
 - `crates/fdmr-math/src/biology.rs:632`: dumping the dead organic biomass as an acute BOD pulse into dissolved oxygen (ref:chapra1997).
-- `crates/fdmr-math/src/biology.rs:1065`: `ref:presser2013se`, `ref:chapra1997`): species- and place-blind.
-- `crates/fdmr-math/src/biology.rs:1110`: benthic filter feeder (`ref:presser2013se`, `ref:chapra1997`).
+- `crates/fdmr-math/src/biology.rs:1066`: `ref:presser2013se`, `ref:chapra1997`): species- and place-blind.
+- `crates/fdmr-math/src/biology.rs:1111`: benthic filter feeder (`ref:presser2013se`, `ref:chapra1997`).
 - `crates/fdmr-math/src/fate.rs:26`: Chapra 1997, ref:chapra1997);
 - `crates/fdmr-math/src/fate.rs:30`: Chapra 1997 Lecture 21, ref:chapra1997), reaeration by O'Connor and
 - `crates/fdmr-math/src/fate.rs:595`: Streeter-Phelps sag over the step (`sag`; Chapra 1997, ref:chapra1997).
@@ -2307,7 +2307,7 @@ Used in:
 - `crates/fdmr-math/src/fate.rs:36`: (`bank_meeting_rate`; Fischer et al. 1979, ref:fischer1979).
 - `crates/fdmr-math/src/fate.rs:906`: channels, 0.6 d u* (ref:fischer1979, `transverse_mixing`).
 - `crates/fdmr-math/src/fate.rs:916`: 1979, section 5.1, ref:fischer1979), `d` the depth, m, `u_star` the shear
-- `crates/fdmr-math/src/layered.rs:1826`: Fischer `E_t = alpha * h * u_*` (`ref:fischer1979`), Munk-Anderson Richardson damping
+- `crates/fdmr-math/src/layered.rs:1829`: Fischer `E_t = alpha * h * u_*` (`ref:fischer1979`), Munk-Anderson Richardson damping
 - `crates/fdmr-math/src/tidal_storage.rs:158`: (m²; `#289`, `ref:boon1975`, `ref:fischer1979`), weighting open-water shoal
 - `python/fdmr_plugins/fvcom/mesh.py:462`: ELDER = 5.93  # Elder's K = 5.93 H u* (Elder 1959, ref:elder1959; Fischer et al. 1979, ref:fischer1979)
 - `python/fdmr_plugins/fvcom/mesh.py:463`: DRAG = 0.0025  # bed drag coefficient Cd, u* = sqrt(Cd) |u| (Fischer et al. 1979, ref:fischer1979)
@@ -3662,8 +3662,8 @@ Used in:
 - `crates/fdmr-math/src/confluence.rs:17`: Canonical Munk–Anderson eddy-diffusivity exponent `n` (`ref:munk1948`).
 - `crates/fdmr-math/src/confluence.rs:64`: Munk–Anderson density-braked transverse diffusivity (m²/s; `ref:munk1948`):
 - `crates/fdmr-math/src/dispersion.rs:145`: `s_fresh` (`#289`, `ref:fischer1972`, `ref:munk1948`).
-- `crates/fdmr-math/src/layered.rs:563`: scalar `exchange` (`#289`, `ref:munk1948`).
-- `crates/fdmr-math/src/layered.rs:1827`: `E_eff = E_t * (1 + beta * Ri)^(-n_exp)` (`ref:munk1948`) with `Ri = g' * h / u_*^2`
+- `crates/fdmr-math/src/layered.rs:566`: scalar `exchange` (`#289`, `ref:munk1948`).
+- `crates/fdmr-math/src/layered.rs:1830`: `E_eff = E_t * (1 + beta * Ri)^(-n_exp)` (`ref:munk1948`) with `Ri = g' * h / u_*^2`
 
 ## nash1970
 
@@ -4655,8 +4655,8 @@ Checked: Full text read (open access), pp. 10-28 and Tables 1-2, 1 Dec 2026
 
 Used in:
 
-- `crates/fdmr-math/src/biology.rs:1065`: `ref:presser2013se`, `ref:chapra1997`): species- and place-blind.
-- `crates/fdmr-math/src/biology.rs:1110`: benthic filter feeder (`ref:presser2013se`, `ref:chapra1997`).
+- `crates/fdmr-math/src/biology.rs:1066`: `ref:presser2013se`, `ref:chapra1997`): species- and place-blind.
+- `crates/fdmr-math/src/biology.rs:1111`: benthic filter feeder (`ref:presser2013se`, `ref:chapra1997`).
 - `python/fdmr_plugins/biology/biofilters.py:15`: ref:presser2013se, ref:chapra1997): tracks water-column clearance, pseudofeces biodeposition,
 - `python/fdmr_plugins/biology/biofilters.py:138`: using exact two-compartment biokinetic uptake & depuration (ref:presser2013se, ref:chapra1997).
 - `python/fdmr_plugins/registry.py:448`: "Luoma 2013, ref:presser2013se), against EPA's 2016 criterion (ref:epa2016se) or the North "
@@ -5782,8 +5782,8 @@ Used in:
 - `crates/fdmr-math/src/confluence.rs:21`: temperature `t` (°C), by EOS-80 (`ref:unesco1981`).
 - `crates/fdmr-math/src/confluence.rs:35`: Bulk density (kg/m³) combining EOS-80 water density (`ref:unesco1981`) and
 - `crates/fdmr-math/src/layered.rs:22`: ref:unesco1981). A layer is pushed by the difference in pressure between
-- `crates/fdmr-math/src/layered.rs:145`: Seawater 1980 at zero pressure (UNESCO 1981, ref:unesco1981). It gives
-- `crates/fdmr-math/src/layered.rs:1828`: from EOS-80 (`ref:unesco1981`) plus suspended sediment, lateral exchange flow
+- `crates/fdmr-math/src/layered.rs:148`: Seawater 1980 at zero pressure (UNESCO 1981, ref:unesco1981). It gives
+- `crates/fdmr-math/src/layered.rs:1831`: from EOS-80 (`ref:unesco1981`) plus suspended sediment, lateral exchange flow
 - `crates/fdmr-math/src/salinity.rs:4`: is the Practical Salinity Scale of 1978 (PSS-78; UNESCO 1981, ref:unesco1981), applied to
 - `crates/fdmr-math/src/salinity.rs:40`: 1-atm Equation of State water density `rho(S, T)` (kg/m³, UNESCO 1981 `ref:unesco1981`),
 - `docs/design/salt-wedge.md:131`: ρ_k: its density, from S_k by UNESCO's equation of state (ref:unesco1981).

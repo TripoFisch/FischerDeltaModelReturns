@@ -137,7 +137,10 @@ pub fn symmetric_area_loss_coeff(a_left: f64, a_right: f64) -> f64 {
     if !a_left.is_finite() || !a_right.is_finite() || a_left <= 0.0 || a_right <= 0.0 {
         return 0.0;
     }
-    0.5 * (area_change_loss_coeff(a_left, a_right) + area_change_loss_coeff(a_right, a_left))
+    f64::midpoint(
+        area_change_loss_coeff(a_left, a_right),
+        area_change_loss_coeff(a_right, a_left),
+    )
 }
 
 /// Seawater's density at one atmosphere, kg/m³, at practical salinity `s`
@@ -1134,7 +1137,7 @@ impl Block {
                         bend_loss_coeff(face.azimuth, self.faces[nf].azimuth)
                     });
                     let k_bend = match (face.prev.is_some(), face.next.is_some()) {
-                        (true, true) => 0.5 * (kb_prev + kb_next),
+                        (true, true) => f64::midpoint(kb_prev, kb_next),
                         (true, false) => kb_prev,
                         (false, true) => kb_next,
                         (false, false) => 0.0,
