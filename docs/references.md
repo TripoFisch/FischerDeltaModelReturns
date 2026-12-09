@@ -566,6 +566,7 @@ Used in:
 - `regions/sf-bay-delta/banks.toml:24`: CDFW's statewide layer (ref:cdfw_ds3115, CC BY 4.0), fetched off-cycle by
 - `regions/sf-bay-delta/banks.toml:33`: ref = "ref:cdfw_ds3115"
 - `substances/banks.toml:30`: note = "Rock or concrete armouring on a levee face: ESI 6B (riprap), 8B (sheltered man-made structures) and 8C (sheltered riprap, as CDFW's layer names it, ref:cdfw_ds3115)."
+- `tools/validation/realshoreline_esi_hfradar_plumes_c20_20261208/RESULTS.md:4`: Surveyed Geometry:** Loaded **`2,053` real surveyed CDFW/NOAA `regions/sf-bay-delta/shoreline_esi.json` segments** (`ref:cdfw_ds3115`) across Golden Gate, Marin Headlands, Baker Beach, Ocean Beach, an
 
 ## cdfa2022tonnage
 

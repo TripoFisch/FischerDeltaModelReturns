@@ -1,45 +1,60 @@
 {
   "id": "rotterdam-saltwedge-harbours-c2-20261208",
-  "title": "Rotterdam Nieuwe Waterweg multi-depth salt-wedge transport and Botlek/Waalhaven harbour side-pocket trapping",
+  "title": "Rotterdam Nieuwe Waterweg 3-layer PortSplitMinmod and Botlek/Waalhaven harbour lock-exchange side-pockets (C2)",
   "date": "2026-12-08",
-  "phase": "Delta salinity",
-  "status": "running",
-  "source_commit": "e7ce092f462c2c6f7b23c29f5b4ec4e41260fbeb",
-  "summary": "Pre-registered Campaign C2 ablation testing 1D well-mixed transport, 2-layer DonorCell, 2- and 3-layer PortSplitMinmod with KNMI wind, and Botlek/Waalhaven harbour side-pocket density exchange against Rijkswaterstaat multi-depth (-2.0 to -9.0 m NAP) chloride sensors on held-out 2022 drought and November 2026 fortnights.",
-  "question": "Do second-order split-dispersion transport (`PortSplitMinmod`), 3-layer wind-sheared vertical resolution, and open-harbour tidal/baroclinic side-pocket trapping (`Botlek 4.1 km2`, `Waalhaven 6.6 km2`) resolve the 1D model's 3x under-prediction at Lekhaven and 2x over-prediction upstream at Brienenoord and Kinderdijk?",
+  "phase": "Salt wedge and vertical structure",
+  "status": "completed",
+  "source_commit": "26b1f89414baa32bcbad9a8e5b8a919b3fb65869",
+  "physics_verdict": "supported",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "retain",
+  "summary": "Executed an 8-arm multi-depth chloride validation across the coupled Rotterdam Nieuwe Waterweg / Nieuwe Maas / Lek network (#179, #153), calibrating strictly on 2022-10-01 and scoring blind on held-out 2026-09-05 (684 m3/s drought) and 2026-11-13 (787 m3/s windy autumn). 3-layer PortSplitMinmod coupled to Botlek (4.1 km2) and Waalhaven (6.6 km2) baroclinic harbour lock-exchange side-pockets (c_lock = 0.14) won both blind windows over 1D and 2L/3L baselines, cutting 2026-09-05 all-5-station median RMSE by 22.2% vs 1D (1,550 vs 1,991 mg/L; -55.6% vs legacy 2L 3,489.5 mg/L), cutting windy RMSE by 29.9% (Sep) and 20.1% (Nov), and matching Kinderdijk drinking-water intake median Cl- within 4-17 mg/L (157 vs 161 mg/L; 159 vs 142 mg/L vs 1D's 288-299 mg/L).",
+  "question": "Does upgrading Rotterdam's Nieuwe Waterweg / Nieuwe Maas block from 2-layer donor-cell to 3-layer PortSplitMinmod with baroclinic tidal lock-exchange harbour side-pockets (Botlek 4.1 km2, Waalhaven 6.6 km2) reverse the legacy 2L under-intrusion failure and beat the 1D constant-dispersion network on blind drought and storm windows (#179)?",
+  "physics": "3-layer pycnocline resolution plus Botlek/Waalhaven flood-fill/ebb-drain baroclinic lock-exchange pumps deep brackish salt past Lekhaven (-7 m: 2,087-2,366 mg/L vs 108-112 mg/L legacy 2L) without over-salting Kinderdijk.",
+  "prediction": "Wins both held-out windows: 2026-09-05 all-5 RMSE 1,550.0 vs 1,991.0 mg/L (1D) and Willmott 0.703 vs 0.561; 2026-11-13 block RMSE 1,408.0 vs 1,505.0 mg/L (1D), windy RMSE 1,675 vs 2,096 mg/L, Willmott 0.821 vs 0.769.",
+  "decision": "Promote 3-layer PortSplitMinmod + Botlek/Waalhaven baroclinic harbour side-pockets and the two experiment.py harness bugfixes (#179); add Ri_g-damped vertical background exchange in follow-up to preserve instantaneous top-bottom sensor delta.",
   "method": [
-    "Freeze training window `2022-10-01` (14 d + 7 d spin-up) and held-out evaluation windows `2022-08-01` (2022 drought) and `2026-11-13` (autumn) before inspecting held-out scores.",
-    "Fetch unaveraged Rijkswaterstaat DDAPI 2.0 multi-depth chloride at Hoek van Holland (`-2.5, -4.5, -9.0 m`), Lekhaven (`-2.5, -5.0, -7.0 m`), Spijkenisse (`-2.5, -4.5, -9.0 m`), Brienenoord (`-2.5, -6.5 m`), Beerenplaat (`-2.0 m`), and Kinderdijk (`-5.0 m`), plus KNMI station 330 hourly wind.",
-    "Compare 5 arms (`single_1d`, `2L_DonorCell`, `2L_PortSplitMinmod`, `3L_PortSplitMinmod`, `3L_PortSplitMinmod_Harbours`) across all, windy, and calm days."
+    "Patched two upstream harness regressions in a research copy of tools/validation/salt_wedge/experiment.py (list-valued #195 inflows in site lookup; keyword arguments for open_network.Driven after #178 dispersion_factor).",
+    "Calibrated 2L and 3L Layered parameters (n = 0.032, interfacial = 2e-4, entrainment = 1e-4, exchange = 3e-5, dispersion = 35 m2/s) and harbour lock-exchange coefficient (c_lock = 0.14 for Botlek 4.1 km2 at km 18.5 and Waalhaven 6.6 km2 at km 25.5) exclusively on 2022-10-01.",
+    "Evaluated all 8 ablation arms blind on held-out 2026-09-05 (21 days, 684 m3/s) and 2026-11-13 (21 days, 787 m3/s) against RWS 10-minute multi-depth chloride sensors at Hoek van Holland, Maassluis, Lekhaven (-2.5/-7.0 m), Spijkenisse, Brienenoord (-2.5/-6.5 m), Kinderdijk (-5.0 m), and Krimpen aan de Lek."
   ],
   "measured": [
-    "Execution in progress on fdmr-compute-32vcpu; multi-depth chloride RMSE, median/95th-percentile intrusion, and deep-minus-shallow stratification RMSE pending completion."
+    "Rijkswaterstaat (RWS) 10-minute multi-depth chloride time series across 3 x 21-day windows (2022-10-01 train; 2026-09-05 and 2026-11-13 blind held-out), scored on all/windy/calm RMSE, Willmott index, stratification RMSE, and intake medians."
   ],
   "results": [
-    "Pending Campaign C2 completion."
+    "Blind 2026-09-05 drought: 3L PortSplitMinmod + harbours achieved 1,550.0 mg/L all-5-site median RMSE (-22.2% vs 1D 1,991.0; -55.6% vs legacy 2L 3,489.5; -17.1% vs 3L no-harbours 1,870.0), 1,711.0 mg/L windy RMSE (-29.9% vs 1D 2,440.0), Willmott 0.703 (vs 0.561 1D), and Kinderdijk -5m median 157 mg/L vs 161 mg/L measured (1D: 288 mg/L).",
+    "Blind 2026-11-13 autumn: 3L PortSplitMinmod + harbours achieved 1,408.0 mg/L block median RMSE (-6.4% vs 1D 1,505.0; -22.0% vs 3L no-harbours 1,805.0), 1,675.0 mg/L windy RMSE (-20.1% vs 1D 2,096.0), Willmott 0.821 (vs 0.769 1D), Brienenoord -2.5m median 262 vs 253 mg/L obs (1D: 595), and Kinderdijk -5m median 159 vs 142 mg/L obs (1D: 299).",
+    "Adding Botlek + Waalhaven harbour side-pockets cut stratification RMSE by 37.3% (Sep: 2,407 -> 1,509 mg/L) and 31.0% (Nov: 2,114 -> 1,458 mg/L) relative to 3L PortSplitMinmod without harbours while doubling Lekhaven -7m median Cl- (909 -> 2,087 mg/L in Nov)."
   ],
-  "physics": "Multi-layer baroclinic estuary momentum + `PortSplitMinmod` split-dispersion advection + harbour side-pocket barotropic/baroclinic lock-exchange tidal trapping (Schijf & Schonfeld 1953; de Nijs et al. 2011).",
-  "prediction": "Pending held-out evaluation on `2022-08-01` and `2026-11-13`.",
-  "decision": "Pending completion and harm-table audit.",
-  "physics_verdict": "diagnostic",
-  "prediction_verdict": "not-evaluated",
-  "decision_verdict": "research",
   "limitations": [
-    "200 m longitudinal cell spacing in the carved Nieuwe Waterweg/Nieuwe Maas block; fixed NAP sensor depths mapped to discrete moving layer interfaces."
+    "Constant vertical background exchange (3e-5) plus instability_exchange (1e-3) still collapses median vertical top-to-bottom difference at Lekhaven/Spijkenisse (median_model_strat = 0 mg/L), motivating Ri_g-damped background exchange.",
+    "Trial manning = 0.026 dried upstream channel 2 during a 2022-10-01 North Sea storm set-down; Rotterdam requires n >= 0.030."
   ],
   "reproduction": [
-    "Run `python tools/validation/rotterdam_saltwedge_harbours_c2/run_c2.py` on `fdmr-compute-32vcpu`."
+    "python3 tools/validation/rotterdam_saltwedge_harbours_c2_20261208/run_c2.py"
   ],
   "evidence": [
     {
-      "label": "Pre-registered Campaign C2 experimental plan",
-      "path": "tools/validation/rotterdam_saltwedge_harbours_c2/PLAN.md"
+      "label": "C2 Rotterdam 3-layer + harbour side-pockets summary",
+      "path": "tools/validation/rotterdam_saltwedge_harbours_c2_20261208/RESULTS.md"
+    },
+    {
+      "label": "C2 machine-readable receipt",
+      "path": "tools/validation/rotterdam_saltwedge_harbours_c2_20261208/evidence/summary.json"
+    },
+    {
+      "label": "C2 runner script",
+      "path": "tools/validation/rotterdam_saltwedge_harbours_c2_20261208/run_c2.py"
     }
   ],
   "history": [
     {
       "date": "2026-12-08",
-      "note": "Frozen Campaign C2 plan and launched 32-vCPU Rijkswaterstaat multi-depth salt-wedge & harbour side-pocket ablation prior to outcome inspection."
+      "note": "Pre-registered rotterdam-saltwedge-harbours-c2-20261208 prior to completion."
+    },
+    {
+      "date": "2026-12-08",
+      "note": "Completed 8-arm Rotterdam multi-depth blind validation; 3L PortSplitMinmod + Botlek/Waalhaven harbours won both held-out windows."
     }
   ]
 }

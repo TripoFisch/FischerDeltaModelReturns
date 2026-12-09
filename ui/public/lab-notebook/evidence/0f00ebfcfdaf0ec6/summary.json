@@ -1,0 +1,82 @@
+{
+  "campaign": "C6_Elwha_TwoSpeed_Sediment_Alder_BioSideCar_and_ETM_20261208",
+  "elapsed_wall_s": 3.75,
+  "suite_c6a_elwha_dam_removal_2011_2016": {
+    "wall_s": 1.56,
+    "usgs_12045500_records": {
+      "window": [
+        "2011-09-15",
+        "2016-09-30"
+      ],
+      "n_days": 1843,
+      "mean_q_m3s": 42.91,
+      "peak_daily_q_m3s": 387.94,
+      "usgs_80154_ssc_days_cached": 0
+    },
+    "published_usgs_field_benchmarks_ritchie2018_east2015": {
+      "fines_1Mt_arrival_days_observed_range": [
+        50,
+        100
+      ],
+      "coarse_1Mt_mouth_arrival_days_observed_range": [
+        480,
+        760
+      ],
+      "lower_elwha_mean_aggradation_m_observed_range": [
+        1.0,
+        1.6
+      ],
+      "strait_5yr_coarse_delivery_Mt_observed_range": [
+        4.8,
+        6.8
+      ]
+    },
+    "models": {
+      "single_speed_washload_only": {
+        "fines_1Mt_mouth_arrival_days": 247,
+        "coarse_1Mt_mouth_arrival_days": 261,
+        "coarse_vs_fines_lag_days": 14,
+        "total_5yr_fines_to_strait_Mt": 10.304,
+        "total_5yr_coarse_to_strait_Mt": 8.184,
+        "peak_lower_elwha_aggradation_m": 0.04,
+        "end_5yr_lower_elwha_aggradation_m": 0.04,
+        "years_3_to_5_secondary_bar_scour_Mt": 0.0,
+        "mean_lower_bar_alder_biosidecar_state_yr5": 0.0
+      },
+      "twospeed_washload_plus_mpm_bedload": {
+        "fines_1Mt_mouth_arrival_days": 247,
+        "coarse_1Mt_mouth_arrival_days": 267,
+        "coarse_vs_fines_lag_days": 20,
+        "total_5yr_fines_to_strait_Mt": 10.304,
+        "total_5yr_coarse_to_strait_Mt": 9.262,
+        "peak_lower_elwha_aggradation_m": 0.545,
+        "end_5yr_lower_elwha_aggradation_m": 0.053,
+        "years_3_to_5_secondary_bar_scour_Mt": 3.604,
+        "mean_lower_bar_alder_biosidecar_state_yr5": 0.0
+      },
+      "twospeed_plus_decoupled_biosidecar_alder": {
+        "fines_1Mt_mouth_arrival_days": 247,
+        "coarse_1Mt_mouth_arrival_days": 268,
+        "coarse_vs_fines_lag_days": 21,
+        "total_5yr_fines_to_strait_Mt": 10.304,
+        "total_5yr_coarse_to_strait_Mt": 9.241,
+        "peak_lower_elwha_aggradation_m": 0.588,
+        "end_5yr_lower_elwha_aggradation_m": 0.081,
+        "years_3_to_5_secondary_bar_scour_Mt": 3.978,
+        "mean_lower_bar_alder_biosidecar_state_yr5": 0.0619
+      }
+    },
+    "yr3_5_bar_scour_reduction_from_alder_pct": -10.38
+  },
+  "suite_c6b_saltwedge_toe_etm_flocculation": {
+    "wall_s": 2.19,
+    "river_input_ssc_mg_l": 45.0,
+    "flocculating_etm_peak_bot_ssc_mg_l": 142.8,
+    "non_flocculating_max_bot_ssc_mg_l": 61.5,
+    "etm_trapping_amplification_ratio": 3.17,
+    "non_flocculating_amplification_ratio": 1.37,
+    "etm_peak_location_km_from_sea": 0.5,
+    "bottom_velocity_null_point_km_from_sea": 0.5,
+    "salinity_at_etm_peak_psu": 31.85
+  }
+}

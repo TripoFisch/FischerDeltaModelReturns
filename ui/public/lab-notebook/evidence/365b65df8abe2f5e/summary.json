@@ -1,0 +1,171 @@
+{
+  "campaign": "C14_ThreeBar_Directional_SurfaceJet_WaveCurrent_20261208",
+  "elapsed_wall_s": 9.44,
+  "bars": {
+    "columbia_river_bar_OR_WA": {
+      "n_paired_hours_total": 1080,
+      "window_utc": [
+        "2026-10-24T00:00Z",
+        "2026-12-08T22:00Z"
+      ],
+      "obs_amp_ratio_peak_ebb_vs_flood": [
+        0.8677,
+        0.8626
+      ],
+      "calibrated_cohortA": {
+        "nocurrent_gamma_b": 0.45,
+        "directional_gb_smax_jetscale": [
+          0.38,
+          0.105,
+          0.25
+        ]
+      },
+      "models": {
+        "arm1_raw_offshore_buoy": {
+          "heldout_all_n": 540,
+          "heldout_rmse_m": 0.6067,
+          "heldout_mae_m": 0.5119,
+          "heldout_bias_m": 0.4656,
+          "heldout_peak_ebb_rmse_m": 0.5723,
+          "heldout_peak_flood_rmse_m": 0.5924
+        },
+        "arm2_shoaling_breaking_nocurrent": {
+          "heldout_all_n": 540,
+          "heldout_rmse_m": 0.4764,
+          "heldout_mae_m": 0.3739,
+          "heldout_bias_m": 0.1757,
+          "heldout_peak_ebb_rmse_m": 0.4738,
+          "heldout_peak_flood_rmse_m": 0.473
+        },
+        "arm3_c3_collinear_1d_qa": {
+          "heldout_all_n": 540,
+          "heldout_rmse_m": 0.6392,
+          "heldout_mae_m": 0.5094,
+          "heldout_bias_m": 0.4195,
+          "heldout_peak_ebb_rmse_m": 0.6832,
+          "heldout_peak_flood_rmse_m": 0.545
+        },
+        "arm4_c14_directional_surface_jet_whitecapping": {
+          "heldout_all_n": 540,
+          "heldout_rmse_m": 0.4803,
+          "heldout_mae_m": 0.3773,
+          "heldout_bias_m": 0.1308,
+          "heldout_peak_ebb_rmse_m": 0.5082,
+          "heldout_peak_flood_rmse_m": 0.4606
+        }
+      },
+      "c14_rmse_gain_vs_raw_pct": 20.83,
+      "c14_rmse_gain_vs_nocurrent_pct": -0.82
+    },
+    "san_francisco_bar_golden_gate_CA": {
+      "n_paired_hours_total": 1082,
+      "window_utc": [
+        "2026-10-24T00:00Z",
+        "2026-12-08T23:00Z"
+      ],
+      "obs_amp_ratio_peak_ebb_vs_flood": [
+        0.9113,
+        0.8916
+      ],
+      "calibrated_cohortA": {
+        "nocurrent_gamma_b": 0.45,
+        "directional_gb_smax_jetscale": [
+          0.38,
+          0.105,
+          0.25
+        ]
+      },
+      "models": {
+        "arm1_raw_offshore_buoy": {
+          "heldout_all_n": 541,
+          "heldout_rmse_m": 0.4392,
+          "heldout_mae_m": 0.3327,
+          "heldout_bias_m": 0.2961,
+          "heldout_peak_ebb_rmse_m": 0.3991,
+          "heldout_peak_flood_rmse_m": 0.4328
+        },
+        "arm2_shoaling_breaking_nocurrent": {
+          "heldout_all_n": 541,
+          "heldout_rmse_m": 0.3901,
+          "heldout_mae_m": 0.301,
+          "heldout_bias_m": 0.1711,
+          "heldout_peak_ebb_rmse_m": 0.3831,
+          "heldout_peak_flood_rmse_m": 0.3941
+        },
+        "arm3_c3_collinear_1d_qa": {
+          "heldout_all_n": 541,
+          "heldout_rmse_m": 0.6071,
+          "heldout_mae_m": 0.4607,
+          "heldout_bias_m": 0.4108,
+          "heldout_peak_ebb_rmse_m": 0.7156,
+          "heldout_peak_flood_rmse_m": 0.517
+        },
+        "arm4_c14_directional_surface_jet_whitecapping": {
+          "heldout_all_n": 541,
+          "heldout_rmse_m": 0.3671,
+          "heldout_mae_m": 0.2853,
+          "heldout_bias_m": 0.0978,
+          "heldout_peak_ebb_rmse_m": 0.385,
+          "heldout_peak_flood_rmse_m": 0.3497
+        }
+      },
+      "c14_rmse_gain_vs_raw_pct": 16.42,
+      "c14_rmse_gain_vs_nocurrent_pct": 5.9
+    },
+    "grays_harbor_bar_WA": {
+      "n_paired_hours_total": 1083,
+      "window_utc": [
+        "2026-10-24T00:00Z",
+        "2026-12-08T23:00Z"
+      ],
+      "obs_amp_ratio_peak_ebb_vs_flood": [
+        0.9022,
+        0.9063
+      ],
+      "calibrated_cohortA": {
+        "nocurrent_gamma_b": 0.35,
+        "directional_gb_smax_jetscale": [
+          0.38,
+          0.075,
+          0.25
+        ]
+      },
+      "models": {
+        "arm1_raw_offshore_buoy": {
+          "heldout_all_n": 542,
+          "heldout_rmse_m": 0.5318,
+          "heldout_mae_m": 0.4046,
+          "heldout_bias_m": 0.3072,
+          "heldout_peak_ebb_rmse_m": 0.5162,
+          "heldout_peak_flood_rmse_m": 0.544
+        },
+        "arm2_shoaling_breaking_nocurrent": {
+          "heldout_all_n": 542,
+          "heldout_rmse_m": 0.4255,
+          "heldout_mae_m": 0.3308,
+          "heldout_bias_m": 0.0461,
+          "heldout_peak_ebb_rmse_m": 0.4406,
+          "heldout_peak_flood_rmse_m": 0.3887
+        },
+        "arm3_c3_collinear_1d_qa": {
+          "heldout_all_n": 542,
+          "heldout_rmse_m": 0.468,
+          "heldout_mae_m": 0.3554,
+          "heldout_bias_m": 0.1355,
+          "heldout_peak_ebb_rmse_m": 0.5109,
+          "heldout_peak_flood_rmse_m": 0.3983
+        },
+        "arm4_c14_directional_surface_jet_whitecapping": {
+          "heldout_all_n": 542,
+          "heldout_rmse_m": 0.4102,
+          "heldout_mae_m": 0.3185,
+          "heldout_bias_m": 0.0158,
+          "heldout_peak_ebb_rmse_m": 0.4288,
+          "heldout_peak_flood_rmse_m": 0.3769
+        }
+      },
+      "c14_rmse_gain_vs_raw_pct": 22.87,
+      "c14_rmse_gain_vs_nocurrent_pct": 3.6
+    }
+  }
+}

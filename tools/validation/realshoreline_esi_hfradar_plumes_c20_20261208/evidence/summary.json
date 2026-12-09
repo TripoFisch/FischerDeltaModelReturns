@@ -1,0 +1,122 @@
+{
+  "campaign": "C20_RealShoreline_ESI_and_NOAA_PORTS_3D_GoldenGate_Plume_20261208",
+  "elapsed_wall_s": 1335.04,
+  "n_unique_parcels_per_arm": 20004,
+  "total_parcel_steps_executed": 60278683,
+  "throughput_million_parcel_steps_per_s": 0.05,
+  "surveyed_shoreline_esi_source": "regions/sf-bay-delta/shoreline_esi.json",
+  "n_shoreline_segments_loaded": 2053,
+  "ndbc_46026_mean_wind_uv_ms": [
+    5.4,
+    -3.2
+  ],
+  "golden_gate_noaa_ports_current_validation": {
+    "n_obs": 360,
+    "throat_current_rmse_ms": 1.14,
+    "throat_current_pearson_r": 0.0867,
+    "peak_ebb_obs_vs_mod_ms": [
+      -0.813,
+      -2.066
+    ],
+    "peak_flood_obs_vs_mod_ms": [
+      0.823,
+      2.027
+    ]
+  },
+  "arms": {
+    "arm1_c9_idealized_straight_wall_x0": {
+      "by_buoyancy_class": {
+        "surface_oil_3pct_windage": {
+          "flood_bay_return_pct": 0.0,
+          "coastal_beached_pct": 0.0,
+          "open_ocean_retained_pct": 100.0,
+          "dispersion_spread_km": 0.12
+        },
+        "microplastics_1pct_windage": {
+          "flood_bay_return_pct": 0.0,
+          "coastal_beached_pct": 3.9,
+          "open_ocean_retained_pct": 96.1,
+          "dispersion_spread_km": 3.3
+        },
+        "neutral_water": {
+          "flood_bay_return_pct": 0.0,
+          "coastal_beached_pct": 0.72,
+          "open_ocean_retained_pct": 99.28,
+          "dispersion_spread_km": 3.42
+        },
+        "sinking_larvae_sediment": {
+          "flood_bay_return_pct": 0.0,
+          "coastal_beached_pct": 39.69,
+          "open_ocean_retained_pct": 60.31,
+          "dispersion_spread_km": 3.43
+        }
+      },
+      "beaching_by_esi_habitat": {
+        "idealized_straight_wall_x0": 2216
+      }
+    },
+    "arm2_2d_depthavg_real_esi_shoreline": {
+      "by_buoyancy_class": {
+        "surface_oil_3pct_windage": {
+          "flood_bay_return_pct": 0.0,
+          "coastal_beached_pct": 100.0,
+          "open_ocean_retained_pct": 0.0,
+          "dispersion_spread_km": 0.99
+        },
+        "microplastics_1pct_windage": {
+          "flood_bay_return_pct": 0.0,
+          "coastal_beached_pct": 4.7,
+          "open_ocean_retained_pct": 95.3,
+          "dispersion_spread_km": 1.0
+        },
+        "neutral_water": {
+          "flood_bay_return_pct": 0.0,
+          "coastal_beached_pct": 0.0,
+          "open_ocean_retained_pct": 100.0,
+          "dispersion_spread_km": 1.18
+        },
+        "sinking_larvae_sediment": {
+          "flood_bay_return_pct": 0.0,
+          "coastal_beached_pct": 0.0,
+          "open_ocean_retained_pct": 100.0,
+          "dispersion_spread_km": 1.19
+        }
+      },
+      "beaching_by_esi_habitat": {
+        "sandy_beach_or_marsh_ESI_3_10": 5236
+      }
+    },
+    "arm3_c20_3d_sheared_real_esi_shoreline": {
+      "by_buoyancy_class": {
+        "surface_oil_3pct_windage": {
+          "flood_bay_return_pct": 0.0,
+          "coastal_beached_pct": 0.0,
+          "open_ocean_retained_pct": 100.0,
+          "dispersion_spread_km": 0.12
+        },
+        "microplastics_1pct_windage": {
+          "flood_bay_return_pct": 0.0,
+          "coastal_beached_pct": 6.64,
+          "open_ocean_retained_pct": 93.36,
+          "dispersion_spread_km": 3.32
+        },
+        "neutral_water": {
+          "flood_bay_return_pct": 0.0,
+          "coastal_beached_pct": 2.44,
+          "open_ocean_retained_pct": 97.56,
+          "dispersion_spread_km": 3.37
+        },
+        "sinking_larvae_sediment": {
+          "flood_bay_return_pct": 0.0,
+          "coastal_beached_pct": 58.51,
+          "open_ocean_retained_pct": 41.49,
+          "dispersion_spread_km": 2.87
+        }
+      },
+      "beaching_by_esi_habitat": {
+        "sandy_beach_or_marsh_ESI_3_10": 3365,
+        "rocky_headland_ESI_1_2": 15
+      }
+    }
+  }
+}
