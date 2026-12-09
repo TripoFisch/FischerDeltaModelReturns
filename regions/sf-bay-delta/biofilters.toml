@@ -1,0 +1,177 @@
+# San Francisco Bay-Delta benthic filter feeders and tidal bio-filters (#228, #294, #296).
+# Maps local bivalve guilds and wetland/SAV filters onto fdmr_plugins.biology.biofilters.
+# Every parameter carries an explicit comment and published citation for params_doc.py.
+
+# Brackish overbite clam carpet (Potamocorbula amurensis), dominant Suisun/San Pablo filter feeder
+# and primary benthic selenium pathway into white sturgeon (Presser and Luoma 2013, ref:presser2013se).
+[guilds.potamocorbula_amurensis]
+name = "Overbite clam (Potamocorbula amurensis)"
+kind = "benthic_filter"
+reaches = ["bay", "delta"]
+requires_hard_substrate = false
+# Lower osmotic active-pumping salinity bound, psu (Presser and Luoma 2013, ref:presser2013se).
+salinity_min_psu = 2.0
+# Upper osmotic active-pumping salinity bound, psu (Presser and Luoma 2013, ref:presser2013se).
+salinity_max_psu = 30.0
+# Scour/burial bed-shear ceiling above which unconsolidated clam beds wash out, Pa (ref:partheniades1965).
+max_bed_shear_pa = 6.5
+# Maximum daily intertidal air-exposure tolerance over 24 h, hours (#296; subtidal-to-low-flat guild).
+max_air_exposure_hours_24h = 3.0
+# Peak dry-tissue standing biomass density in prime shoal habitat, g dry/m2 (ref:presser2013se).
+max_biomass_g_dry_m2 = 22.0
+# Specific water clearance rate at 20 C, m3/(g dry * day) (ref:presser2013se).
+clearance_m3_g_day_20c = 0.095
+# Specific particle ingestion rate at 20 C, g/(g dry * day) (ref:presser2013se).
+ingestion_g_g_day_20c = 0.16
+# Suspended-solids pseudofeces rejection threshold, mg/L (ref:presser2013se).
+pseudofeces_ssc_mg_l = 160.0
+# Hypoxic valve-closure dissolved-oxygen threshold, mg/L (ref:chapra1997).
+hypoxia_do_mg_l = 2.0
+# Multi-year low-outflow drought recruitment expansion factor into Suisun/western Delta (#294, ref:presser2013se).
+drought_recruitment_sensitivity = 1.10
+# ENSO warm-anomaly recruitment modulation per degC ONI (#294, ref:cpc_enso).
+oni_recruitment_sensitivity = 0.10
+
+# Native Olympia oyster (Ostrea lurida) subtidal and lower-intertidal shell/rock reefs.
+[guilds.ostrea_lurida]
+name = "Olympia oyster (Ostrea lurida)"
+kind = "benthic_filter"
+reaches = ["bay"]
+requires_hard_substrate = true
+# Lower osmotic valve-closure threshold during atmospheric-river freshwater pulses, psu (ref:venice1958).
+salinity_min_psu = 10.0
+# Upper marine salinity bound, psu (ref:unesco1981).
+salinity_max_psu = 35.0
+# Reef hard-substrate bed-shear tolerance ceiling, Pa (ref:chow1959).
+max_bed_shear_pa = 14.0
+# Intertidal air-exposure tolerance over 24 h, hours (#296; lower-intertidal reef zone).
+max_air_exposure_hours_24h = 7.5
+# Peak reef dry-tissue biomass density, g dry/m2 (ref:presser2013se).
+max_biomass_g_dry_m2 = 35.0
+# Specific clearance rate at 20 C, m3/(g dry * day) (ref:chapra1997).
+clearance_m3_g_day_20c = 0.120
+# Specific particle ingestion rate at 20 C, g/(g dry * day) (ref:presser2013se).
+ingestion_g_g_day_20c = 0.14
+# Pseudofeces suspended-sediment threshold, mg/L (ref:cloern1987).
+pseudofeces_ssc_mg_l = 120.0
+# Hypoxic valve-closure threshold, mg/L (ref:chapra1997).
+hypoxia_do_mg_l = 2.2
+# Drought salinity-stability recruitment response (#294).
+drought_recruitment_sensitivity = 0.45
+# ENSO coastal thermal response per degC ONI (#294, ref:cpc_enso).
+oni_recruitment_sensitivity = 0.08
+
+# Freshwater Asian clam (Corbicula fluminea) across tidal-freshwater Delta channels and flooded tracts.
+[guilds.corbicula_fluminea]
+name = "Freshwater clam (Corbicula fluminea)"
+kind = "benthic_filter"
+reaches = ["delta", "river"]
+requires_hard_substrate = false
+# Freshwater lower bound, psu (ref:venice1958).
+salinity_min_psu = 0.0
+# Upper brackish osmoregulatory limit, psu (ref:venice1958).
+salinity_max_psu = 2.5
+# Sand/silt bed-shear scour ceiling, Pa (ref:partheniades1965).
+max_bed_shear_pa = 8.0
+# Subtidal/low-margin air-exposure tolerance over 24 h, hours (#296).
+max_air_exposure_hours_24h = 2.5
+# Standing dry-tissue biomass density in freshwater channels/tracts, g dry/m2 (ref:presser2013se).
+max_biomass_g_dry_m2 = 28.0
+# Specific clearance rate at 20 C, m3/(g dry * day) (ref:chapra1997).
+clearance_m3_g_day_20c = 0.085
+# Specific particle ingestion rate at 20 C, g/(g dry * day) (ref:presser2013se).
+ingestion_g_g_day_20c = 0.15
+# Pseudofeces suspended-sediment threshold, mg/L (ref:cloern1987).
+pseudofeces_ssc_mg_l = 180.0
+# Hypoxic valve-closure threshold, mg/L (ref:chapra1997).
+hypoxia_do_mg_l = 2.0
+# Negative drought sensitivity: retreats landward when drought salt intrudes (#294).
+drought_recruitment_sensitivity = -0.75
+# ENSO wet/dry correlation factor per degC ONI (#294, ref:cpc_enso).
+oni_recruitment_sensitivity = -0.05
+
+# Sourced biokinetic pollutant uptake and depuration rates (how long filter feeders hang on to each class).
+[pollutants.bacteria]
+# Effective water-to-tissue accumulation factor for faecal coliforms, L/(g dry * day) (ref:mancini1978, ref:harwood2005).
+ku_l_g_day_20c = 0.45
+# Particulate bacterial assimilation share (ref:mancini1978).
+assimilation_efficiency = 0.35
+# Rapid bacterial depuration efflux rate at 20 C (~1.15 day half-life in clean water), 1/day (ref:mancini1978).
+ke_per_day_20c = 0.60
+# Arrhenius temperature factor for bacterial clearance (ref:mancini1978).
+theta = 1.07
+# Advisory clearance reference threshold in dry tissue equivalents (ref:epa2004cso).
+criterion_ug_g_dry = 2.30
+
+[pollutants.selenium]
+# Dissolved selenite/selenate uptake constant at 20 C, L/(g dry * day) (Presser and Luoma 2013, ref:presser2013se).
+ku_l_g_day_20c = 0.035
+# Dietary particulate selenium assimilation efficiency in bivalves (Presser and Luoma 2013, ref:presser2013se).
+assimilation_efficiency = 0.65
+# Slow physiological selenium efflux rate at 20 C (~46 day half-life), 1/day (Presser and Luoma 2013, ref:presser2013se).
+ke_per_day_20c = 0.015
+# Arrhenius temperature coefficient (ref:chapra1997).
+theta = 1.047
+# North Bay / EPA dry-weight tissue risk criterion for sturgeon prey chain, ug/g dry (ref:sfbrwqcb2015se, ref:epa2016se).
+criterion_ug_g_dry = 8.0
+
+[pollutants.methylmercury]
+# Dissolved bioavailable methylmercury uptake rate at 20 C, L/(g dry * day) (ref:epa2001mehg, ref:ullrich2001).
+ku_l_g_day_20c = 0.180
+# High trophic assimilation efficiency for methylmercury on organic particles (ref:epa2001mehg).
+assimilation_efficiency = 0.78
+# Very slow methylmercury depuration rate at 20 C (~139 day half-life), 1/day (ref:epa2001mehg).
+ke_per_day_20c = 0.005
+# Arrhenius temperature coefficient (ref:ullrich2001).
+theta = 1.05
+# Dry-weight bivalve tissue screening benchmark corresponding to 0.24 mg/kg wet objective, ug/g dry (ref:cvrwqcb2010hg).
+criterion_ug_g_dry = 1.20
+
+[pollutants.cadmium]
+# Dissolved cadmium gill uptake rate at 20 C, L/(g dry * day) (ref:allison2005, ref:epa2016cd).
+ku_l_g_day_20c = 0.090
+# Particulate cadmium assimilation efficiency (ref:presser2013se).
+assimilation_efficiency = 0.42
+# Slow metallothionein-bound cadmium depuration rate at 20 C (~99 day half-life), 1/day (ref:epa2016cd).
+ke_per_day_20c = 0.007
+# Arrhenius temperature coefficient (ref:chapra1997).
+theta = 1.04
+# Bivalve tissue chronic screening level, ug/g dry (ref:epa2016cd).
+criterion_ug_g_dry = 4.0
+
+[pollutants.pfos]
+# Dissolved PFOS uptake rate at 20 C, L/(g dry * day) (ref:epa2024pfos).
+ku_l_g_day_20c = 0.220
+# Organic-carbon sorbed PFOS assimilation share (ref:epa2024pfos).
+assimilation_efficiency = 0.45
+# Intermediate PFOS depuration rate in bivalves at 20 C (~8.7 day half-life), 1/day (ref:epa2024pfos).
+ke_per_day_20c = 0.080
+# Arrhenius temperature coefficient (ref:chapra1997).
+theta = 1.04
+# Dry-weight tissue benchmark derived from EPA 2024 PFOS criterion, ug/g dry (ref:epa2024pfos).
+criterion_ug_g_dry = 1.0
+
+[pollutants.pah_hydrocarbons]
+# Dissolved/micro-droplet fuel hydrocarbon uptake rate at 20 C, L/(g dry * day) (ref:adios_ec00507, ref:fingas2013).
+ku_l_g_day_20c = 0.310
+# Oil-sorbed particulate assimilation share (ref:etkin2007).
+assimilation_efficiency = 0.38
+# Hydrocarbon depuration rate after slick clears (~11.5 day half-life), 1/day (ref:etkin2007).
+ke_per_day_20c = 0.060
+# Arrhenius temperature coefficient (ref:chapra1997).
+theta = 1.05
+# Shellfish hydrocarbon tainting threshold, ug/g dry (ref:noaa2002fate).
+criterion_ug_g_dry = 5.0
+
+# Emergent tidal marsh and restored pond bio-filter parameters (#228, ref:kadlec2009, ref:kadlec2016).
+[marshes]
+# Median wetland oxidized-nitrogen areal uptake rate at 20 C, m/yr (Kadlec and Wallace 2009 Table 9.40, ref:kadlec2009).
+nitrate_k20_m_yr = 30.6
+# Temperature factor for wetland nitrate removal (Kadlec and Wallace 2009, ref:kadlec2009).
+nitrate_theta = 1.102
+# Median wetland phosphorus areal uptake rate at 20 C, m/yr (Kadlec 2016, ref:kadlec2016).
+phosphate_k20_m_yr = 10.0
+# Temperature factor for wetland phosphorus removal (Kadlec 2016, ref:kadlec2016).
+phosphate_theta = 1.012
+# Semidiurnal tidal exchange cycles per solar day (Godin 1972, ref:godin1972).
+tides_per_day = 1.932

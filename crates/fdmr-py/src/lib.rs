@@ -2345,6 +2345,35 @@ impl PyLayered {
         }
     }
 
+    /// Enable or disable map-derived bend and expansion/contraction form drag (`#293`).
+    fn set_form_drag(&mut self, enabled: bool) {
+        self.block.set_form_drag(enabled);
+    }
+
+    fn form_drag(&self) -> bool {
+        self.block.form_drag()
+    }
+
+    /// Set minimum Courant substep floor in seconds (`0.0` disables clamping; `#293`).
+    fn set_min_substep(&mut self, min_substep_s: f64) -> PyResult<()> {
+        self.block
+            .set_min_substep(min_substep_s)
+            .map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
+    fn min_substep(&self) -> f64 {
+        self.block.min_substep()
+    }
+
+    /// Enable or disable Munk–Anderson Richardson braking on background vertical scalar exchange (`#289`).
+    fn set_ri_braked_exchange(&mut self, enabled: bool) {
+        self.block.set_ri_braked_exchange(enabled);
+    }
+
+    fn ri_braked_exchange(&self) -> bool {
+        self.block.ri_braked_exchange()
+    }
+
     /// Decision counts from the last successful advance, before any subsequent
     /// selector change. Zero before the first advance. Failed calls retain the
     /// previous audit; this does not add transactional native error semantics.
@@ -2686,6 +2715,121 @@ fn fate_step_anoxic_transformation(
     (mass, w.share(Part::Transformed, t))
 }
 
+/// Zero-parameter tidal-prism shoal conductance `G = A_bay * h_sill / L_conn` (m²; `#289`).
+#[pyfunction]
+fn shoal_prism_conductance(area_m2: f64, sill_depth_m: f64, connector_length_m: f64) -> f64 {
+    fdmr_math::tidal_storage::shoal_prism_conductance(area_m2, sill_depth_m, connector_length_m)
+}
+
+/// Exact mass-conserving step for an off-channel shoal tidal-trapping capacitor (`#289`).
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+fn step_shoal_capacitor(
+    channel_vol_m3: f64,
+    channel_sal: f64,
+    shoal_area_m2: f64,
+    shoal_bed_m: f64,
+    z_prev_m: f64,
+    z_now_m: f64,
+    shoal_sal: f64,
+    tau_s: f64,
+    share: f64,
+    dt_s: f64,
+) -> (f64, f64) {
+    fdmr_math::tidal_storage::step_shoal_capacitor(
+        channel_vol_m3,
+        channel_sal,
+        shoal_area_m2,
+        shoal_bed_m,
+        z_prev_m,
+        z_now_m,
+        shoal_sal,
+        tau_s,
+        share,
+        dt_s,
+    )
+}
+
+/// Richardson-braked baroclinic salinity profile step over `dx_m` (`#289`).
+#[pyfunction]
+#[pyo3(signature = (s_seaward, s_fresh, dx_m, l_bg_m, gamma, s_ref, substeps = 25))]
+fn step_ri_braked_profile(
+    s_seaward: f64,
+    s_fresh: f64,
+    dx_m: f64,
+    l_bg_m: f64,
+    gamma: f64,
+    s_ref: f64,
+    substeps: usize,
+) -> f64 {
+    dispersion::step_ri_braked_profile(s_seaward, s_fresh, dx_m, l_bg_m, gamma, s_ref, substeps)
+}
+
+/// Net air–water surface heat flux (`W/m²`, positive warms) with strict `kPa`
+/// saturation vapour-pressure guardrail and marine sky emissivity (`#297`).
+#[pyfunction]
+#[pyo3(signature = (water_temp_c, air_temp_c, rel_humidity_frac, wind_10m_m_s, shortwave_w_m2, cloud_frac = 0.0, air_emissivity = 0.935))]
+fn thermal_net_flux_kpa(
+    water_temp_c: f64,
+    air_temp_c: f64,
+    rel_humidity_frac: f64,
+    wind_10m_m_s: f64,
+    shortwave_w_m2: f64,
+    cloud_frac: f64,
+    air_emissivity: f64,
+) -> f64 {
+    fdmr_math::thermal::net_surface_heat_flux_kpa(
+        water_temp_c,
+        air_temp_c,
+        rel_humidity_frac,
+        wind_10m_m_s,
+        shortwave_w_m2,
+        cloud_frac,
+        air_emissivity,
+    )
+}
+
+/// Coupled 2-layer channel + shallow lateral mudflat thermal step (`#297`).
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+fn step_two_layer_flat_thermal(
+    t_top_c: f64,
+    t_bot_c: f64,
+    t_flat_c: f64,
+    h_top_m: f64,
+    h_bot_m: f64,
+    h_flat_m: f64,
+    flat_area_ratio: f64,
+    flat_exchange_tau_s: f64,
+    sal_top_psu: f64,
+    sal_bot_psu: f64,
+    air_temp_c: f64,
+    rel_humidity_frac: f64,
+    wind_10m_m_s: f64,
+    shortwave_w_m2: f64,
+    cloud_frac: f64,
+    dt_s: f64,
+) -> (f64, f64, f64) {
+    fdmr_math::thermal::step_two_layer_flat_thermal(
+        t_top_c,
+        t_bot_c,
+        t_flat_c,
+        h_top_m,
+        h_bot_m,
+        h_flat_m,
+        flat_area_ratio,
+        flat_exchange_tau_s,
+        sal_top_psu,
+        sal_bot_psu,
+        air_temp_c,
+        rel_humidity_frac,
+        wind_10m_m_s,
+        shortwave_w_m2,
+        cloud_frac,
+        dt_s,
+    )
+}
+
 #[pymodule]
 fn fdmr_py(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(shear_velocity, m)?)?;
@@ -2737,12 +2881,21 @@ fn fdmr_py(m: &Bound<'_, PyModule>) -> PyResult<()> {
         biology_bindings::bio_step_dissolved_oxygen,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(
+        biology_bindings::bio_step_benthic_filter,
+        m
+    )?)?;
     ice_bindings::register(m)?;
     sediment_bindings::register(m)?;
     wave_bindings::register(m)?;
     m.add_function(wrap_pyfunction!(water_density_kg_m3, m)?)?;
     m.add_function(wrap_pyfunction!(classify_estuarine_regime, m)?)?;
     m.add_function(wrap_pyfunction!(fate_step_anoxic_transformation, m)?)?;
+    m.add_function(wrap_pyfunction!(shoal_prism_conductance, m)?)?;
+    m.add_function(wrap_pyfunction!(step_shoal_capacitor, m)?)?;
+    m.add_function(wrap_pyfunction!(step_ri_braked_profile, m)?)?;
+    m.add_function(wrap_pyfunction!(thermal_net_flux_kpa, m)?)?;
+    m.add_function(wrap_pyfunction!(step_two_layer_flat_thermal, m)?)?;
     #[cfg(feature = "layered")]
     m.add_class::<PyLayered>()?;
     #[cfg(feature = "hydraulic-midpoint")]

@@ -23,6 +23,7 @@ pub mod salinity;
 pub mod sediment;
 pub mod shallow2d;
 pub mod signal;
+pub mod thermal;
 pub mod tidal_storage;
 pub mod visits;
 pub mod waves;

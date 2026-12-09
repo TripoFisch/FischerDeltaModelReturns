@@ -78,6 +78,8 @@ import fdmr_geo
 GAP_M = 80.0  # unsurveyed cells inside a channel up to this wide are filled between their ends, m (FDMR's choice: a few grid cells' worth of a 1 m survey's holes)
 SNAP_M = 100.0  # the run of bed nearest the line's point, if the point itself is unsurveyed, this far at most, m (FDMR's choice)
 LEVELS = 24  # rows in a section's table (FDMR's choice: rows every 0.5-1.5 m over a channel's depth)
+OVERBANK_MAX_M = 12.0  # maximum elevation band above bankfull `top` sampled for canyon/floodplain `Profile(z)`, m (#295)
+OVERBANK_LEVELS = 13  # rows in an overbank `Profile(z)` table from `top` to `top + OVERBANK_MAX_M` (#295)
 
 
 def _pdok_lines(names, a, b, join_m, bbox):
@@ -256,6 +258,133 @@ def table(o: np.ndarray, z: np.ndarray, top: float, levels: int = LEVELS) -> tup
     return [round(float(v), 3) for v in zs], [round(v, 2) for v in w_out], [round(v, 2) for v in p_out]
 
 
+def overbank_profile(
+    off_full: np.ndarray,
+    z_full: list[float | None] | np.ndarray,
+    banks_m: tuple[float, float] | list[float],
+    top: float,
+    *,
+    land_cover: list[str] | None = None,
+    max_above_m: float = OVERBANK_MAX_M,
+    levels: int = OVERBANK_LEVELS,
+) -> dict[str, list[float] | str] | None:
+    """Extract elevation-zoned adjacent terrain & land-cover `Profile(z)` up to
+    `+max_above_m` (`+12 m`) above bankfull `top` (`#295`, `ref:arcement1989`, `ref:chow1959`).
+
+    Distinguishes steep canyon/gorge hillsides (scoured rock -> boulder talus -> hillside
+    conifers/downed logs: minimal conveyance growth, steep wall-vortex lateral dispersion)
+    from overbank riparian/floodplain benches (fast core + vegetative edge `Knight-Shiono`
+    momentum split, decoupled `w_conveyance(z)` vs `w_storage(z)`).
+    """
+    zz = np.array([np.nan if v is None else float(v) for v in z_full], dtype=float)
+    ok = np.isfinite(zz)
+    if ok.sum() < 4:
+        return None
+    off = np.asarray(off_full, dtype=float)
+    step = float(np.median(np.diff(off))) if len(off) > 1 else 1.0
+    left_bank, right_bank = float(banks_m[0]), float(banks_m[1])
+    w_bankfull = max(right_bank - left_bank, step)
+
+    outside = ok & ((off < left_bank) | (off > right_bank))
+    if not outside.any():
+        return None
+
+    # Measure lateral hillside slope outside channel banks to classify gorge vs floodplain bench.
+    dist_out = np.where(off < left_bank, left_bank - off, np.maximum(off - right_bank, 0.0))
+    near_hill = outside & (dist_out > 0.0) & (dist_out <= 150.0)
+    if near_hill.any():
+        mean_slope = float(np.nanmedian(np.maximum(zz[near_hill] - float(top), 0.0) / np.maximum(dist_out[near_hill], step)))
+    else:
+        mean_slope = 0.05
+    terrain_archetype = "steep_gorge" if mean_slope >= 0.14 else "overbank_floodplain"
+
+    # Land-cover lookup table (Arcement & Schneider 1989 Tables 1-2, ref:arcement1989; Nepf canopy C_D*a).
+    cover_lut = {
+        "rock": (0.038, 0.000),
+        "talus": (0.058, 0.008),
+        "conifer": (0.095, 0.045),
+        "riparian": (0.090, 0.042),
+        "forest": (0.110, 0.055),
+        "orchard": (0.075, 0.030),
+        "marsh": (0.104, 0.038),
+        "crop": (0.042, 0.006),
+        "mudflat": (0.029, 0.000),
+    }
+
+    zs = np.linspace(float(top), float(top) + float(max_above_m), max(int(levels), 2))
+    z_col, w_conv_col, w_stor_col, n_edge_col, cda_col, k_lat_col = [], [], [], [], [], []
+
+    for lv in zs:
+        dz_above = float(lv) - float(top)
+        inund_out = outside & (zz <= lv)
+        w_overbank = float(np.sum(inund_out) * step)
+        w_storage = w_bankfull + w_overbank
+
+        if not inund_out.any():
+            n_edge = 0.035 if terrain_archetype == "steep_gorge" else 0.032
+            cda = 0.0
+        elif land_cover is not None and len(land_cover) == len(off):
+            idxs = np.flatnonzero(inund_out)
+            ns, cdas = [], []
+            for idx in idxs:
+                key = str(land_cover[idx]).lower()
+                n_v, c_v = cover_lut.get(key, (0.050, 0.015))
+                ns.append(n_v)
+                cdas.append(c_v)
+            n_edge = float(np.mean(ns))
+            cda = float(np.mean(cdas))
+        elif terrain_archetype == "steep_gorge":
+            # Elevation-zoned canyon wall (#295): 0..3 m bare scoured rock, 3..6 m boulder talus, 6..12 m conifers/logs.
+            h_band = lv - zz[inund_out]
+            if dz_above <= 3.0:
+                n_edge, cda = 0.038, 0.001
+            elif dz_above <= 6.0:
+                n_edge, cda = 0.058, 0.010
+            else:
+                wood_frac = float(np.clip((dz_above - 6.0) / 6.0, 0.0, 1.0))
+                n_edge = 0.058 + 0.042 * wood_frac
+                cda = 0.010 + 0.038 * wood_frac * float(np.clip(np.mean(h_band) / 3.0, 0.2, 1.0))
+        else:
+            # Overbank floodplain bench: grass/levee toe -> riparian willow/cottonwood/orchard canopy.
+            veg_frac = float(np.clip(dz_above / 4.0, 0.0, 1.0))
+            n_edge = 0.040 + 0.062 * veg_frac
+            cda = 0.005 + 0.040 * veg_frac
+
+        # Knight-Shiono compound-channel conveyance efficiency on overbank strip:
+        # high edge roughness & stem drag throttle active conveyance width relative to storage width.
+        n_core = 0.026
+        convey_eff = ((n_core / max(n_edge, n_core)) ** 1.5) / (1.0 + 18.0 * cda)
+        if terrain_archetype == "steep_gorge":
+            convey_eff *= 0.55  # steep wall separation stalls top-side margins
+        w_conveyance = w_bankfull + convey_eff * w_overbank
+
+        # Lateral core-edge vortex shear exchange rate (1/s): captures 8x-12x canyon vortex dispersion
+        # and compound-channel floodplain shear tailing.
+        if dz_above <= 0.0 or w_overbank <= 0.0:
+            k_lat = 0.0
+        elif terrain_archetype == "steep_gorge":
+            k_lat = 1.2e-4 * (1.0 + 0.65 * dz_above)
+        else:
+            k_lat = 4.5e-5 * (1.0 + 12.0 * cda) * min(w_overbank / w_bankfull, 4.0)
+
+        z_col.append(round(float(lv), 3))
+        w_conv_col.append(round(float(w_conveyance), 2))
+        w_stor_col.append(round(float(w_storage), 2))
+        n_edge_col.append(round(float(n_edge), 4))
+        cda_col.append(round(float(cda), 4))
+        k_lat_col.append(round(float(k_lat), 7))
+
+    return {
+        "archetype": terrain_archetype,
+        "z": z_col,
+        "w_conveyance": w_conv_col,
+        "w_storage": w_stor_col,
+        "edge_roughness_n": n_edge_col,
+        "stem_drag_cd_a": cda_col,
+        "lateral_exchange_rate": k_lat_col,
+    }
+
+
 def in_channel(channels: list[dict], lon: float, lat: float) -> str | None:
     """The channel whose water holds the point (inside its section's banks
     at the nearest point along its line), or None."""
@@ -365,14 +494,20 @@ def build(region_dir: Path, name: str, sections=None, waterways=None, only: list
             # A junction's own point is a blend of its channels: the section is taken a little inside.
             at_s = min(max(at, min(dx / 4, 300.0)), length - min(dx / 4, 300.0))
             pts, off = transect(line, at_s, half, step)
-            run = channel_run(off, sections(pts), banks, top, bank_m, ch.get("gap_m", GAP_M))
+            raw_z = sections(pts)
+            run = channel_run(off, raw_z, banks, top, bank_m, ch.get("gap_m", GAP_M))
             if run is None:
                 secs.append(None)
                 notes.append(round(at))
                 continue
             z, w, p = table(run[0], run[1], top)
-            secs.append({"at_m": round(at, 1), "z": z, "w": w, "p": p, "bank_to_bank_m": round(float(run[0][-1] - run[0][0]), 1),
-                         "banks_m": [round(float(run[0][0]), 1), round(float(run[0][-1]), 1)]})
+            banks_pair = [round(float(run[0][0]), 1), round(float(run[0][-1]), 1)]
+            sec_entry = {"at_m": round(at, 1), "z": z, "w": w, "p": p, "bank_to_bank_m": round(float(run[0][-1] - run[0][0]), 1),
+                         "banks_m": banks_pair}
+            ob = overbank_profile(off, raw_z, banks_pair, top)
+            if ob is not None:
+                sec_entry["overbank_profile"] = ob
+            secs.append(sec_entry)
         if all(s is None for s in secs) and ch.get("sections_from"):
             # No bed level anywhere along it (off the bed model's coverage): the
             # section of the named channel nearest the junction the two share, said

@@ -116,6 +116,59 @@ pub fn change_of_moment_k(velocity: f64, mean_1: f64, var_1: f64, mean_2: f64, v
     0.5 * velocity * velocity * (var_2 - var_1) / (mean_2 - mean_1)
 }
 
+/// Baroclinic longitudinal dispersion multiplier `1 + gamma * (S_excess / S_ref)^p`
+/// (`#289`, `ref:fischer1972`, `ref:fischer1979`, ch. 7): captures enhanced
+/// gravitational-circulation spreading in the stratified core while collapsing
+/// cleanly to `1.0` (`L_eff -> L_bg`) at the freshwater toe so low-level salt
+/// does not over-spread upriver.
+#[must_use]
+pub fn baroclinic_dispersion_scale(
+    salinity_excess: f64,
+    reference_salinity: f64,
+    gamma: f64,
+    exponent: f64,
+) -> f64 {
+    if !salinity_excess.is_finite()
+        || !reference_salinity.is_finite()
+        || salinity_excess <= 0.0
+        || reference_salinity <= 0.0
+        || gamma <= 0.0
+        || exponent <= 0.0
+    {
+        return 1.0;
+    }
+    1.0 + gamma * (salinity_excess / reference_salinity).powf(exponent)
+}
+
+/// Integrate the Richardson-braked baroclinic salinity decay profile over
+/// distance `dx_m` upstream from `s_seaward` toward freshwater background
+/// `s_fresh` (`#289`, `ref:fischer1972`, `ref:munk1948`).
+#[must_use]
+pub fn step_ri_braked_profile(
+    s_seaward: f64,
+    s_fresh: f64,
+    dx_m: f64,
+    l_bg_m: f64,
+    gamma: f64,
+    s_ref: f64,
+    substeps: usize,
+) -> f64 {
+    if !dx_m.is_finite() || dx_m <= 0.0 || !l_bg_m.is_finite() || l_bg_m <= 0.0 {
+        return s_seaward;
+    }
+    let mut excess = (s_seaward - s_fresh).max(0.0);
+    if excess == 0.0 {
+        return s_fresh;
+    }
+    let n = substeps.max(1);
+    let hx = dx_m / n as f64;
+    for _ in 0..n {
+        let l_eff = l_bg_m * baroclinic_dispersion_scale(excess, s_ref, gamma, 1.5);
+        excess *= (-hx / l_eff).exp();
+    }
+    s_fresh + excess
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -193,5 +246,18 @@ mod tests {
         let var = |x: f64| 2.0 * k * x / u.powi(3);
         let got = change_of_moment_k(u, x1 / u, var(x1), x2 / u, var(x2));
         assert!((got - k).abs() < 1e-9);
+    }
+
+    #[test]
+    fn ri_braked_profile_matches_exponential_when_gamma_zero_and_curbs_toe_tail() {
+        let s_const = step_ri_braked_profile(10_000.0, 180.0, 12_000.0, 6_000.0, 0.0, 8_000.0, 25);
+        let exact = 180.0 + (10_000.0 - 180.0) * (-2.0_f64).exp();
+        assert!((s_const - exact).abs() < 1e-9);
+
+        // With gamma > 0 and shorter background L_bg, seaward high-S spreads while freshwater toe cuts off sharply.
+        let s_near = step_ri_braked_profile(10_000.0, 180.0, 6_000.0, 3_500.0, 2.0, 8_000.0, 25);
+        let s_far = step_ri_braked_profile(10_000.0, 180.0, 28_000.0, 3_500.0, 2.0, 8_000.0, 25);
+        assert!(s_near > 3_500.0);
+        assert!(s_far < 220.0);
     }
 }

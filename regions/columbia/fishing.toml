@@ -1,0 +1,183 @@
+# Lower Columbia River and estuary fishing habitat, run timing, legal zone overlay,
+# and separately scored foraging / bite advisory (issue #264, #294).
+#
+# Distinct Pacific Northwest evolutionary rules and regulatory zones: zero transplanted
+# San Francisco Bay salinity or seasonal coefficients. Keeps habitat suitability,
+# post-flood scour spawning cues, legal retention zones, and short-term bite windows
+# explicitly separated (docs/design/columbia-coast-waves-habitat.md).
+
+[fall_chinook_buoy10]
+kind = "target"
+name = "Chinook salmon, lower Columbia fall run (Buoy 10 to Bonneville)"
+status = "Joint WDFW/ODFW Compact seasons set by zone and in-season emergency action (Buoy 10 vs Tongue Point-to-Warrior Rock vs upstream; verify daily compact notices before retaining fish, ref:usgs_waterdata)"
+reaches = ["tidal", "willamette"]
+default_legal_mode = "open_retention"
+# Seasonal lower-estuary and mainstem adult entry envelope peaking August-September (ref:leggett1972).
+monthly_season = [0.00, 0.00, 0.00, 0.00, 0.00, 0.05, 0.20, 0.95, 1.00, 0.45, 0.10, 0.00]
+# Months closed to lower-mainstem fall-run targeting prior to late-summer arrival (ref:leggett1972).
+closed_months = [1, 2, 3, 4, 5, 12]
+# Spawning migration months in the lower river and tributaries (ref:leggett1972).
+migration_months = [8, 9, 10, 11]
+# Adult Chinook thermal migration bands in degC: optimal below 18.0 C, thermal stress above 20.5 C (ref:hallock1970, ref:williams2006).
+temperature_bands = [
+  { below = 18.0, score = 1.0 },
+  { below = 20.5, score = 0.55 },
+  { below = 99.0, score = 0.15 },
+]
+# Estuarine-to-freshwater staging salinity bands, psu (staging on flood/plume wedge at Buoy 10 then moving fresh, ref:venice1958).
+salinity_bands = [
+  { below = 0.5, score = 0.85, score_in_migration = 1.0 },
+  { below = 18.0, score = 1.0, score_in_migration = 0.95 },
+  { below = 99.0, score = 0.70, score_in_migration = 0.75 },
+]
+# Tributary/mainstem freshet pulse cue in m3/s triggering upstream movement out of staging pools (ref:chow1988).
+migration_rivers = ["willamette"]
+migration_rise_m3s = 60.0
+
+[fall_chinook_buoy10.legal_zones.tidal]
+mode = "open_retention"
+inseason_check_required = true
+note = "Lower Columbia mainstem / Buoy 10 zone: hatchery/fin-clipped vs wild retention changes by weekly WDFW/ODFW compact notice."
+
+[fall_chinook_buoy10.legal_zones.willamette]
+mode = "catch_and_release_only"
+inseason_check_required = true
+note = "Lower Willamette fall staging: check ODFW hatchery Chinook retention rules and thermal sanctuary closures."
+
+[fall_chinook_buoy10.evolutionary_cues]
+spawns_after_bed_scour = true
+primary_prey_guild = "anchovy_herring_plume_front"
+# Days after autumn freshet gravel-cleaning pulse when spawning readiness peaks (#294).
+post_scour_window_days = [3.0, 21.0]
+# Optic turbidity strike band [ultra_clear, prime_upper, mud_blowout], mg/L (ref:cloern1987).
+optic_ssc_mg_l = [8.0, 65.0, 180.0]
+# Active trolling/anchoring tidal current window [min_moving, max_comfortable], m/s (ref:chow1959).
+bite_current_m_s = [0.25, 1.35]
+# Minimum dissolved oxygen for active adult salmonid strikes, mg/L (ref:chapra1997).
+min_do_mg_l = 6.0
+# Warm El Nino ocean anomaly depresses adult return condition per degC ONI (#294, ref:cpc_enso).
+oni_sensitivity = -0.18
+# Strong coastal upwelling boosts nearshore forage condition (#294).
+upwelling_sensitivity = 0.16
+# Severe low-flow summer drought depresses thermal-corridor readiness (#294).
+drought_sensitivity = -0.20
+# Floodplain prey pulse factor (adults feed sparingly once in fresh water) (#294).
+floodplain_prey_boost = 0.10
+
+[spring_chinook_columbia]
+kind = "target"
+name = "Chinook salmon, lower Columbia & Willamette spring run"
+status = "Highly regulated hatchery-adipose-clipped fishery under WDFW/ODFW joint compact; wild unmarked fish protected (verify in-season run-size updates)"
+reaches = ["tidal", "willamette"]
+default_legal_mode = "open_retention"
+# Spring Chinook passage envelope peaking March-May in the lower Columbia and Willamette (ref:leggett1972).
+monthly_season = [0.00, 0.15, 0.70, 1.00, 0.85, 0.25, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00]
+# Closed months outside spring run window (ref:leggett1972).
+closed_months = [1, 7, 8, 9, 10, 11, 12]
+# Active upstream spring migration months (ref:leggett1972).
+migration_months = [2, 3, 4, 5, 6]
+# Cold-to-cool spring river thermal window in degC (ref:nmfs2014recovery).
+temperature_bands = [
+  { below = 7.0, score = 0.55 },
+  { below = 16.5, score = 1.0 },
+  { below = 19.5, score = 0.50 },
+  { below = 99.0, score = 0.10 },
+]
+# Fresh-to-brackish transit bands, psu (ref:venice1958).
+salinity_bands = [
+  { below = 1.0, score = 1.0 },
+  { below = 15.0, score = 0.80 },
+  { below = 99.0, score = 0.50 },
+]
+# Spring freshet discharge rise cue, m3/s (ref:chow1988).
+migration_rivers = ["willamette"]
+migration_rise_m3s = 80.0
+
+[spring_chinook_columbia.evolutionary_cues]
+spawns_after_bed_scour = true
+primary_prey_guild = "eulachon_smelt_and_herring"
+# Post-scour gravel-cleaning window in days (#294).
+post_scour_window_days = [3.0, 24.0]
+# Spring Chinook demand emerald-green moderate clarity [spooky_clear, prime_max, blowout_mud], mg/L (ref:cloern1987).
+optic_ssc_mg_l = [10.0, 55.0, 140.0]
+# Anchor/troll current speed window [min, max], m/s (ref:chow1959).
+bite_current_m_s = [0.30, 1.25]
+# Dissolved oxygen floor, mg/L (ref:chapra1997).
+min_do_mg_l = 6.5
+# El Nino warm ocean reduces spring Chinook marine survival per degC ONI (#294, ref:cpc_enso).
+oni_sensitivity = -0.22
+# Coastal upwelling marine forage boost (#294).
+upwelling_sensitivity = 0.18
+# Multi-year snowpack drought penalty (#294).
+drought_sensitivity = -0.25
+# Floodplain export boost (#294).
+floodplain_prey_boost = 0.15
+
+[columbia_white_sturgeon]
+kind = "target"
+name = "White sturgeon (Lower Columbia estuary & gorge reaches)"
+status = "Catch and release year-round in most lower Columbia zones except brief tightly quota-capped retention days set by WDFW/ODFW compact; spawning sanctuaries closed May-July below Bonneville"
+reaches = ["tidal", "willamette"]
+default_legal_mode = "catch_and_release_only"
+# Year-round estuary/tidal-river presence peaking during late-winter eulachon run and early-summer anchovy/clam foraging (ref:sellheim2022, ref:patton2020).
+monthly_season = [0.45, 0.70, 0.85, 0.80, 0.95, 1.00, 0.90, 0.80, 0.75, 0.65, 0.50, 0.45]
+# Late-spring / early-summer tailrace rocky-substrate broadcast spawning months (ref:heublein2017).
+migration_months = [4, 5, 6, 7]
+# Thermal comfort bands in degC (ref:patton2020).
+temperature_bands = [
+  { below = 8.0, score = 0.55 },
+  { below = 19.0, score = 1.0 },
+  { below = 23.0, score = 0.70 },
+  { below = 99.0, score = 0.35 },
+]
+# Brackish-to-fresh benthic foraging bands, psu (ref:sellheim2022).
+salinity_bands = [
+  { below = 1.0, score = 0.85, score_in_migration = 1.0 },
+  { below = 18.0, score = 1.0, score_in_migration = 0.70 },
+  { below = 99.0, score = 0.55, score_in_migration = 0.30 },
+]
+# Freshet discharge rise stimulating upstream tailrace spawning aggregation, m3/s (ref:heublein2017).
+migration_rivers = ["willamette"]
+migration_rise_m3s = 75.0
+
+[columbia_white_sturgeon.legal_zones.tidal]
+mode = "catch_and_release_only"
+inseason_check_required = true
+note = "Catch-and-release barbless single-point hook default; check WDFW/ODFW compact for any short estuary retention openers and May-July Bonneville tailrace spawning sanctuary closure."
+
+[columbia_white_sturgeon.legal_zones.willamette]
+mode = "catch_and_release_only"
+inseason_check_required = true
+note = "Catch-and-release default; check ODFW Willamette Falls tailrace spawning sanctuary closure."
+
+[columbia_white_sturgeon.evolutionary_cues]
+spawns_after_bed_scour = true
+primary_prey_guild = "estuary_bay_clams_and_eulachon"
+# Broadcast spawning over freshly scoured cobble/boulder interstices after spring freshet (#294, ref:heublein2017).
+post_scour_window_days = [1.0, 18.0]
+# Benthic scent/electroreceptor feeder tolerates much higher turbidity than sight-feeding salmonids, mg/L (ref:patton2020).
+optic_ssc_mg_l = [15.0, 220.0, 650.0]
+# Bottom current speed window moving scent plumes across benthic flats, m/s (ref:chow1959).
+bite_current_m_s = [0.20, 1.40]
+# Dissolved oxygen floor, mg/L (ref:chapra1997).
+min_do_mg_l = 4.5
+# Long-lived benthic generalist has mild ENSO sensitivity per degC ONI (#294, ref:cpc_enso).
+oni_sensitivity = -0.04
+# Upwelling anchovy/clam productivity boost (#294).
+upwelling_sensitivity = 0.10
+# Multi-year low freshet reduces tailrace spawning recruitment (#294, ref:sellheim2022).
+drought_sensitivity = -0.15
+# Floodplain/tributary export prey boost (#294).
+floodplain_prey_boost = 0.35
+
+[columbia_steelhead_wild]
+kind = "protected"
+name = "Wild steelhead (ESA-listed Columbia & Willamette DPS)"
+status = "Federally threatened DPS stocks (unclipped wild steelhead must be released unharmed; thermal angling closures trigger during warm summer periods, ref:nmfs2014recovery)"
+reaches = ["tidal", "willamette"]
+# Year-round summer- and winter-run presence across lower mainstem and Willamette (ref:nmfs2014recovery).
+months = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+# Tracked cold-water migration corridor temperature envelope, degC (ref:nmfs2014recovery).
+temperature_c = [6.0, 20.0]
+# Fresh-to-polyhaline estuary transit envelope, psu (ref:venice1958).
+salinity_psu = [0.0, 32.0]

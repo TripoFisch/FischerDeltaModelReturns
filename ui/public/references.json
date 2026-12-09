@@ -82,6 +82,16 @@
      "text": "ref:allen1998fao56). 0 at night."
     },
     {
+     "file": "crates/fdmr-math/src/thermal.rs",
+     "line": 4,
+     "text": "Pure SI calculation (`ref:allen1998fao56`, `ref:chapra1997`, `ref:chapra2008qual2k`,"
+    },
+    {
+     "file": "crates/fdmr-math/src/thermal.rs",
+     "line": 46,
+     "text": "Saturation vapour pressure strictly in **`kPa`** (`#297`, `ref:allen1998fao56`, eq. 11):"
+    },
+    {
      "file": "python/fdmr_plugins/registry.py",
      "line": 78,
      "text": "\"FAO-56 clear-sky sunlight (ref:allen1998fao56)\","
@@ -95,6 +105,16 @@
      "file": "python/fdmr_plugins/river_routing/heat.py",
      "line": 18,
      "text": "the surface is FAO-56's clear-sky radiation (Allen et al. 1998, ref:allen1998fao56, Crop"
+    },
+    {
+     "file": "python/fdmr_plugins/temperature.py",
+     "line": 4,
+     "text": "ref:allen1998fao56) paired with SI `W / (m² · kPa)` wind-evaporation coefficients and humid"
+    },
+    {
+     "file": "python/fdmr_plugins/temperature.py",
+     "line": 36,
+     "text": "\"\"\"Saturation vapour pressure strictly in **kPa** (ref:allen1998fao56 eq. 11, #297).\"\"\""
     },
     {
      "file": "substances/substances.toml",
@@ -115,6 +135,16 @@
    "checked": "Report read, Table 5, 29 Nov 2026",
    "citation": "Allison, J. D., and Allison, T. L. (2005). Partition Coefficients for Metals in Surface Water, Soil, and Waste. US EPA Office of Research and Development, EPA/600/R-05/074. https://www.leg.mn.gov/docs/2015/other/150681/PFEISref_2/USEPA%202005.pdf",
    "used": [
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 74,
+     "text": "Dissolved cadmium uptake rate at 20 C, L/(g dry * day) (ref:allison2005, ref:epa2016cd)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 131,
+     "text": "Dissolved cadmium gill uptake rate at 20 C, L/(g dry * day) (ref:allison2005, ref:epa2016cd)."
+    },
     {
      "file": "substances/substances.toml",
      "line": 290,
@@ -364,6 +394,16 @@
      "text": "\"(extra Manning n, ref:arcement1989; cross-section blockage, ref:chow1959; Beer-Lambert light and \""
     },
     {
+     "file": "python/fdmr_runner/network_build.py",
+     "line": 272,
+     "text": "`+max_above_m` (`+12 m`) above bankfull `top` (`#295`, `ref:arcement1989`, `ref:chow1959`)."
+    },
+    {
+     "file": "python/fdmr_runner/network_build.py",
+     "line": 301,
+     "text": "Land-cover lookup table (Arcement & Schneider 1989 Tables 1-2, ref:arcement1989; Nepf canopy C_D*a)."
+    },
+    {
      "file": "substances/banks.toml",
      "line": 17,
      "text": "from USGS's guide (ref:arcement1989): Table 1's base value for the material"
@@ -557,6 +597,11 @@
      "text": "criterion_mg_kg = { value = 8.0, source = \"ref:sfbrwqcb2015se\" }"
     },
     {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 115,
+     "text": "North Bay / EPA dry-weight tissue risk criterion for sturgeon prey chain, ug/g dry (ref:sfbrwqcb2015se, ref:epa2016se)."
+    },
+    {
      "file": "regions/sf-bay-delta/places.toml",
      "line": 44,
      "text": "1.1) holds about a third as much per µg/L (ref:sfbrwqcb2015se, Table 7);"
@@ -655,22 +700,22 @@
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 104,
+     "line": 135,
      "text": "sub-adults in the Bay, but the fish surveys (ref:ltmrdata, 1959-2026, in the"
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 132,
+     "line": 163,
      "text": "(ref:ltmrdata, 1959-2026, 2,138 samples with one; tools/validation/"
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 164,
+     "line": 217,
      "text": "American, Feather and Delta reaches (ref:ltmrdata, 1959-2026, 174 samples"
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 205,
+     "line": 282,
      "text": "reaches (ref:ltmrdata, 1959-2026, 72 samples with one; tools/validation/"
     },
     {
@@ -869,9 +914,29 @@
      "text": "as Boon (1975, ref:boon1975) took a marsh basin's discharge from its"
     },
     {
+     "file": "crates/fdmr-math/src/tidal_storage.rs",
+     "line": 158,
+     "text": "(m²; `#289`, `ref:boon1975`, `ref:fischer1979`), weighting open-water shoal"
+    },
+    {
+     "file": "crates/fdmr-math/src/tidal_storage.rs",
+     "line": 175,
+     "text": "(`#289`, `ref:boon1975`): updates `(channel_salinity, shoal_salinity)` over"
+    },
+    {
      "file": "python/fdmr_plugins/registry.py",
      "line": 257,
      "text": "\"A marsh basin's discharge from its hypsometry and the creek's level, Boon 1975 (ref:boon1975); \""
+    },
+    {
+     "file": "python/fdmr_plugins/transport/shoal.py",
+     "line": 22,
+     "text": "\"\"\"Zero-parameter tidal-prism conductance `G = A_bay * h_sill / L_conn` (m²; ref:boon1975).\"\"\""
+    },
+    {
+     "file": "python/fdmr_plugins/transport/shoal.py",
+     "line": 59,
+     "text": "\"\"\"Exact mass-conserving step for an off-channel tidal-trapping shoal capacitor (#289, ref:boon1975).\"\"\""
     },
     {
      "file": "tools/validation/marsh_storage/README.md",
@@ -1124,17 +1189,17 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 127,
+     "line": 158,
      "text": "Season: angling is year-round (ref:cdfg2001stripedbass, p. 460), and the"
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 140,
+     "line": 171,
      "text": "to mid-June, most of it at 16-21 degC (ref:cdfg2001stripedbass, p. 461;"
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 145,
+     "line": 176,
      "text": "a year in the bays (ref:hassler1988, p. 7; ref:cdfg2001stripedbass,"
     }
    ]
@@ -1200,18 +1265,28 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 194,
+     "line": 271,
      "text": "status = \"fished in the rivers in a season and reaches the Fish and Game Commission sets each year (14 CCR 7.40, ref:ccr14_740); in 2026, 16 July to 16 December by reach, 2 fish a day (ref:cdfw2026chi"
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 201,
+     "line": 278,
      "text": "ref:cdfw2026chinook): check each year."
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 214,
+     "line": 291,
      "text": "season_last_day = \"12-16\"   # the 2026 season's last day (ref:cdfw2026chinook); later days that month are closed"
+    },
+    {
+     "file": "regions/sf-bay-delta/fishing.toml",
+     "line": 310,
+     "text": "note = \"Check annual 14 CCR 7.40 & CDFW emergency notices: tidal Delta mainstem salmon retention frequently closed even when river sections open (ref:ccr14_740, ref:cdfw2026chinook).\""
+    },
+    {
+     "file": "regions/sf-bay-delta/fishing.toml",
+     "line": 315,
+     "text": "note = \"Check annual 14 CCR 7.40 reach boundaries and dates (16 July to 16 December in 2026 rules, ref:cdfw2026chinook).\""
     }
    ]
   },
@@ -1259,6 +1334,16 @@
      "file": "regions/sf-bay-delta/fishing.toml",
      "line": 46,
      "text": "status = \"catch and release only; season closed 1 July to 30 September (California Fish and Game Commission rules for a CESA candidate species, ref:cdfw_sturgeon_regs)\""
+    },
+    {
+     "file": "regions/sf-bay-delta/fishing.toml",
+     "line": 87,
+     "text": "note = \"Catch and release only under CESA candidate rules; closed 1 July to 30 September (ref:cdfw_sturgeon_regs).\""
+    },
+    {
+     "file": "regions/sf-bay-delta/fishing.toml",
+     "line": 92,
+     "text": "note = \"Catch and release only; check CDFW upper-Bay/Delta seasonal closure boundaries (ref:cdfw_sturgeon_regs).\""
     }
    ]
   },
@@ -1274,7 +1359,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 230,
+     "line": 340,
      "text": "status = \"endangered (federal ESA 1994, California ESA 1989; ref:cdfw_winterrun); may not be taken. Shown so it can be avoided.\""
     }
    ]
@@ -3208,7 +3293,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 159,
+     "line": 212,
      "text": "status = \"introduced 1871, not listed; open all year except where special regulations close it, 25 fish a day (14 CCR 5.65, ref:ccr14_565)\""
     }
    ]
@@ -3225,7 +3310,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 125,
+     "line": 156,
      "text": "status = \"introduced 1879, not listed; open all year except where special regulations close it, 2 fish a day, 18 inches total length at least (14 CCR 5.75, ref:ccr14_575)\""
     },
     {
@@ -3252,7 +3337,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 86,
+     "line": 117,
      "text": "status = \"federally threatened (ref:fr2006_green_sturgeon); in California it may not be taken or possessed, nor removed from the water, and is to be released at once (14 CCR 5.81, ref:ccr14_581). Show"
     }
    ]
@@ -3270,13 +3355,18 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 194,
+     "line": 271,
      "text": "status = \"fished in the rivers in a season and reaches the Fish and Game Commission sets each year (14 CCR 7.40, ref:ccr14_740); in 2026, 16 July to 16 December by reach, 2 fish a day (ref:cdfw2026chi"
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 200,
+     "line": 277,
      "text": "season is closed before 16 July and after 16 December (ref:ccr14_740;"
+    },
+    {
+     "file": "regions/sf-bay-delta/fishing.toml",
+     "line": 310,
+     "text": "note = \"Check annual 14 CCR 7.40 & CDFW emergency notices: tidal Delta mainstem salmon retention frequently closed even when river sections open (ref:ccr14_740, ref:cdfw2026chinook).\""
     }
    ]
   },
@@ -3546,6 +3636,11 @@
    "citation": "Central Valley Regional Water Quality Control Board (2010). Amendments to the Water Quality Control Plan for the Sacramento River and San Joaquin River Basins for the Control of Methylmercury and Total Mercury in the Sacramento-San Joaquin Delta Estuary (Attachment 1 to Resolution R5-2010-0043). Central Valley Regional Water Quality Control Board, Rancho Cordova; adopted 22 April 2010, approved by US EPA 20 October 2011. https://www.waterboards.ca.gov/centralvalley/water_issues/tmdl/central_valley_projects/delta_hg/2011_1020_deltahg_bpa.pdf",
    "used": [
     {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 127,
+     "text": "Dry-weight bivalve tissue screening benchmark corresponding to 0.24 mg/kg wet objective, ug/g dry (ref:cvrwqcb2010hg)."
+    },
+    {
      "file": "regions/sf-bay-delta/places.toml",
      "line": 32,
      "text": "trophic level 4 fish 150-500 mm long is 0.24 mg/kg (ref:cvrwqcb2010hg)."
@@ -3765,7 +3860,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 90,
+     "line": 121,
      "text": "June-September, present all months (Chapman et al. 2019, ref:chapman2019)."
     }
    ]
@@ -3804,8 +3899,18 @@
     },
     {
      "file": "crates/fdmr-math/src/biology.rs",
-     "line": 596,
+     "line": 632,
      "text": "dumping the dead organic biomass as an acute BOD pulse into dissolved oxygen (ref:chapra1997)."
+    },
+    {
+     "file": "crates/fdmr-math/src/biology.rs",
+     "line": 1066,
+     "text": "`ref:presser2013se`, `ref:chapra1997`): species- and place-blind."
+    },
+    {
+     "file": "crates/fdmr-math/src/biology.rs",
+     "line": 1111,
+     "text": "benthic filter feeder (`ref:presser2013se`, `ref:chapra1997`)."
     },
     {
      "file": "crates/fdmr-math/src/fate.rs",
@@ -3831,6 +3936,61 @@
      "file": "crates/fdmr-math/src/fate.rs",
      "line": 797,
      "text": "its temperature factor θ: k20 θ^(T - 20) (Chapra 1997, ref:chapra1997)."
+    },
+    {
+     "file": "crates/fdmr-math/src/thermal.rs",
+     "line": 4,
+     "text": "Pure SI calculation (`ref:allen1998fao56`, `ref:chapra1997`, `ref:chapra2008qual2k`,"
+    },
+    {
+     "file": "crates/fdmr-math/src/thermal.rs",
+     "line": 9,
+     "text": "Stefan–Boltzmann constant, W/(m²·K⁴) (`ref:chapra1997`)."
+    },
+    {
+     "file": "crates/fdmr-math/src/thermal.rs",
+     "line": 12,
+     "text": "Volumetric heat capacity of water `rho * c_p`, J/(m³·K) (`ref:chapra1997`)."
+    },
+    {
+     "file": "crates/fdmr-math/src/thermal.rs",
+     "line": 15,
+     "text": "Water shortwave albedo (`ref:chapra1997`, Lecture 30)."
+    },
+    {
+     "file": "crates/fdmr-math/src/thermal.rs",
+     "line": 18,
+     "text": "Water longwave emissivity (`ref:chapra1997`, Lecture 30)."
+    },
+    {
+     "file": "crates/fdmr-math/src/thermal.rs",
+     "line": 28,
+     "text": "Longwave reflection fraction at the air–water surface (`ref:chapra1997`)."
+    },
+    {
+     "file": "crates/fdmr-math/src/thermal.rs",
+     "line": 32,
+     "text": "`ref:chapra1997`, `#297`)."
+    },
+    {
+     "file": "crates/fdmr-math/src/thermal.rs",
+     "line": 36,
+     "text": "converted strictly to `kPa`; `ref:chapra1997`, `#297`)."
+    },
+    {
+     "file": "crates/fdmr-math/src/thermal.rs",
+     "line": 40,
+     "text": "(`0.95 cal/cm²/d/mmHg/(m/s)²` converted strictly to `kPa`; `ref:chapra1997`, `#297`)."
+    },
+    {
+     "file": "python/fdmr_plugins/biology/biofilters.py",
+     "line": 15,
+     "text": "ref:presser2013se, ref:chapra1997): tracks water-column clearance, pseudofeces biodeposition,"
+    },
+    {
+     "file": "python/fdmr_plugins/biology/biofilters.py",
+     "line": 138,
+     "text": "using exact two-compartment biokinetic uptake & depuration (ref:presser2013se, ref:chapra1997)."
     },
     {
      "file": "python/fdmr_plugins/registry.py",
@@ -3881,6 +4041,181 @@
      "file": "python/fdmr_plugins/river_routing/heat.py",
      "line": 39,
      "text": "EMISSIVITY = 0.97  # water's long-wave emissivity (Chapra 1997, Lecture 30, ref:chapra1997)"
+    },
+    {
+     "file": "python/fdmr_plugins/temperature.py",
+     "line": 21,
+     "text": "STEFAN_BOLTZMANN = 5.670_374e-8  # W/(m2*K4), Stefan-Boltzmann constant (ref:chapra1997)"
+    },
+    {
+     "file": "python/fdmr_plugins/temperature.py",
+     "line": 22,
+     "text": "WATER_RHO_CP = 4_186_000.0  # J/(m3*K), volumetric heat capacity of water (ref:chapra1997)"
+    },
+    {
+     "file": "python/fdmr_plugins/temperature.py",
+     "line": 23,
+     "text": "SHORTWAVE_ALBEDO = 0.06  # surface shortwave reflection fraction (ref:chapra1997)"
+    },
+    {
+     "file": "python/fdmr_plugins/temperature.py",
+     "line": 24,
+     "text": "WATER_EMISSIVITY = 0.97  # water longwave emissivity (ref:chapra1997)"
+    },
+    {
+     "file": "python/fdmr_plugins/temperature.py",
+     "line": 27,
+     "text": "LONGWAVE_REFLECTED = 0.03  # sky longwave surface reflection fraction (ref:chapra1997)"
+    },
+    {
+     "file": "python/fdmr_plugins/temperature.py",
+     "line": 28,
+     "text": "BOWEN_KPA_PER_C = 0.062_66  # psychrometric Bowen ratio in kPa/degC (#297, ref:chapra1997)"
+    },
+    {
+     "file": "python/fdmr_plugins/temperature.py",
+     "line": 29,
+     "text": "WIND_EVAP_BASE_KPA = 68.98  # base wind evaporation coefficient in W/(m2*kPa) (#297, ref:chapra1997)"
+    },
+    {
+     "file": "python/fdmr_plugins/temperature.py",
+     "line": 30,
+     "text": "WIND_EVAP_QUAD_KPA = 3.449  # quadratic wind evaporation slope in W/(m2*kPa*(m/s)^2) (#297, ref:chapra1997)"
+    },
+    {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 20,
+     "text": "Specific clearance rate at 20 C, m3/(g dry * day) (ref:chapra1997)."
+    },
+    {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 26,
+     "text": "Hypoxic valve-closure threshold (upwelling hypoxia sensitivity), mg/L (ref:chapra1997)."
+    },
+    {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 48,
+     "text": "Specific clearance rate at 20 C, m3/(g dry * day) (ref:chapra1997)."
+    },
+    {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 54,
+     "text": "Hypoxic valve-closure threshold, mg/L (ref:chapra1997)."
+    },
+    {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 92,
+     "text": "Arrhenius temperature coefficient (ref:chapra1997)."
+    },
+    {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 104,
+     "text": "Arrhenius temperature coefficient (ref:chapra1997)."
+    },
+    {
+     "file": "regions/columbia/fishing.toml",
+     "line": 56,
+     "text": "Minimum dissolved oxygen for active adult salmonid strikes, mg/L (ref:chapra1997)."
+    },
+    {
+     "file": "regions/columbia/fishing.toml",
+     "line": 105,
+     "text": "Dissolved oxygen floor, mg/L (ref:chapra1997)."
+    },
+    {
+     "file": "regions/columbia/fishing.toml",
+     "line": 162,
+     "text": "Dissolved oxygen floor, mg/L (ref:chapra1997)."
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 20,
+     "text": "Specific clearance rate at 20 C, m3/(g dry * day) (ref:chapra1997)."
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 26,
+     "text": "Hypoxic valve-closure threshold, mg/L (ref:chapra1997)."
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 48,
+     "text": "Specific clearance rate at 20 C, m3/(g dry * day) (ref:chapra1997)."
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 54,
+     "text": "Hypoxic valve-closure threshold, mg/L (ref:chapra1997)."
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 80,
+     "text": "Arrhenius temperature coefficient (ref:chapra1997)."
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 92,
+     "text": "Arrhenius temperature coefficient (ref:chapra1997)."
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 104,
+     "text": "Arrhenius temperature coefficient (ref:chapra1997)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 28,
+     "text": "Hypoxic valve-closure dissolved-oxygen threshold, mg/L (ref:chapra1997)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 51,
+     "text": "Specific clearance rate at 20 C, m3/(g dry * day) (ref:chapra1997)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 57,
+     "text": "Hypoxic valve-closure threshold, mg/L (ref:chapra1997)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 80,
+     "text": "Specific clearance rate at 20 C, m3/(g dry * day) (ref:chapra1997)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 86,
+     "text": "Hypoxic valve-closure threshold, mg/L (ref:chapra1997)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 113,
+     "text": "Arrhenius temperature coefficient (ref:chapra1997)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 137,
+     "text": "Arrhenius temperature coefficient (ref:chapra1997)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 149,
+     "text": "Arrhenius temperature coefficient (ref:chapra1997)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 161,
+     "text": "Arrhenius temperature coefficient (ref:chapra1997)."
+    },
+    {
+     "file": "regions/sf-bay-delta/fishing.toml",
+     "line": 103,
+     "text": "Dissolved oxygen comfort floor, mg/L (ref:chapra1997)."
+    },
+    {
+     "file": "regions/sf-bay-delta/fishing.toml",
+     "line": 257,
+     "text": "Dissolved oxygen floor, mg/L (ref:chapra1997)."
     },
     {
      "file": "substances/substances.toml",
@@ -3957,6 +4292,21 @@
      "text": "(APHA's equation, QUAL2K eq. 153, ref:chapra2008qual2k). Salt water holds less."
     },
     {
+     "file": "crates/fdmr-math/src/thermal.rs",
+     "line": 4,
+     "text": "Pure SI calculation (`ref:allen1998fao56`, `ref:chapra1997`, `ref:chapra2008qual2k`,"
+    },
+    {
+     "file": "crates/fdmr-math/src/thermal.rs",
+     "line": 22,
+     "text": "`ref:chapra2008qual2k`), preventing arid-sky evaporative/longwave cold bias."
+    },
+    {
+     "file": "crates/fdmr-math/src/thermal.rs",
+     "line": 25,
+     "text": "Cloud longwave enhancement coefficient (`1 + 0.17 * C^2`; `ref:chapra2008qual2k`)."
+    },
+    {
      "file": "python/fdmr_plugins/registry.py",
      "line": 77,
      "text": "\"Chapra 1997, Surface Water-Quality Modeling, Lecture 30 (ref:chapra1997); cloud term as QUAL2K (ref:chapra2008qual2k); \""
@@ -3985,6 +4335,21 @@
      "file": "python/fdmr_plugins/river_routing/heat.py",
      "line": 42,
      "text": "CLOUD_LONGWAVE = 0.17  # sky long-wave times (1 + 0.17 C^2) for cloud C (QUAL2K, ref:chapra2008qual2k, after TVA 1972, ref:tva1972)"
+    },
+    {
+     "file": "python/fdmr_plugins/temperature.py",
+     "line": 5,
+     "text": "marine boundary-layer longwave sky emissivity (`0.935`, ref:chapra2008qual2k), plus shallow"
+    },
+    {
+     "file": "python/fdmr_plugins/temperature.py",
+     "line": 25,
+     "text": "MARINE_AIR_EMISSIVITY = 0.935  # humid marine boundary-layer clear-sky emissivity (#297, ref:chapra2008qual2k)"
+    },
+    {
+     "file": "python/fdmr_plugins/temperature.py",
+     "line": 26,
+     "text": "CLOUD_LONGWAVE_FACTOR = 0.17  # cloud sky longwave enhancement factor (ref:chapra2008qual2k)"
     },
     {
      "file": "substances/substances.toml",
@@ -4053,6 +4418,26 @@
      "text": "136, ref:chow1959; as Arcement and Schneider 1989 summarize it, p. 2,"
     },
     {
+     "file": "crates/fdmr-math/src/layered.rs",
+     "line": 95,
+     "text": "`ref:chow1959`, ch. 16) from heading deflection `d_theta` between"
+    },
+    {
+     "file": "crates/fdmr-math/src/layered.rs",
+     "line": 115,
+     "text": "`ref:chow1959`, ch. 3) and contraction (`0.5 * (1 - A_dn / A_up)`) form-loss"
+    },
+    {
+     "file": "python/fdmr_plugins/layered.py",
+     "line": 205,
+     "text": "\"\"\"Map-derived headland/bend minor-loss coefficient K_bend (#293, ref:chow1959 ch. 16).\"\"\""
+    },
+    {
+     "file": "python/fdmr_plugins/layered.py",
+     "line": 218,
+     "text": "\"\"\"Borda-Carnot sudden expansion and contraction form-loss coefficient (#293, ref:chow1959 ch. 3).\"\"\""
+    },
+    {
      "file": "python/fdmr_plugins/registry.py",
      "line": 66,
      "text": "\"Chow 1959, Open-Channel Hydraulics, chapters 5-6 (ref:chow1959); each region's width, slope and roughness \""
@@ -4098,9 +4483,54 @@
      "text": "WAVE_TO_WATER = 1.5  # a flood wave's speed over the water's, 3/2 in a wide channel with Chezy friction (kinematic wave, c = dQ/dA; e.g. Chow 1959, ref:chow1959); refitted nightly per segment"
     },
     {
+     "file": "python/fdmr_runner/network_build.py",
+     "line": 272,
+     "text": "`+max_above_m` (`+12 m`) above bankfull `top` (`#295`, `ref:arcement1989`, `ref:chow1959`)."
+    },
+    {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 14,
+     "text": "Lateral bay sand/mudflat bed-shear scour ceiling outside the fierce mainstem thalweg, Pa (ref:chow1959)."
+    },
+    {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 42,
+     "text": "Sand-bar margin bed-shear scour ceiling, Pa (ref:chow1959)."
+    },
+    {
+     "file": "regions/columbia/fishing.toml",
+     "line": 54,
+     "text": "Active trolling/anchoring tidal current window [min_moving, max_comfortable], m/s (ref:chow1959)."
+    },
+    {
+     "file": "regions/columbia/fishing.toml",
+     "line": 103,
+     "text": "Anchor/troll current speed window [min, max], m/s (ref:chow1959)."
+    },
+    {
+     "file": "regions/columbia/fishing.toml",
+     "line": 160,
+     "text": "Bottom current speed window moving scent plumes across benthic flats, m/s (ref:chow1959)."
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 14,
+     "text": "Dike-toe and hard shell-reef bed-shear ceiling, Pa (ref:chow1959)."
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 42,
+     "text": "Sandy-mudflat bed-shear scour ceiling, Pa (ref:chow1959)."
+    },
+    {
      "file": "regions/rhine-meuse/tidal.toml",
      "line": 471,
      "text": "ref:chow1959)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 45,
+     "text": "Reef hard-substrate bed-shear tolerance ceiling, Pa (ref:chow1959)."
     },
     {
      "file": "regions/sf-bay-delta/blocks/canals.toml",
@@ -4111,6 +4541,26 @@
      "file": "regions/sf-bay-delta/canals.toml",
      "line": 80,
      "text": "1959, Open-Channel Hydraulics, Table 5-6, ref:chow1959), and the canal's grade of 3 inches"
+    },
+    {
+     "file": "regions/sf-bay-delta/fishing.toml",
+     "line": 101,
+     "text": "Active tidal bottom current moving scent across shoals [min, max], m/s (ref:chow1959)."
+    },
+    {
+     "file": "regions/sf-bay-delta/fishing.toml",
+     "line": 196,
+     "text": "Moving tidal current window across points and shoal edges [min, max], m/s (ref:chow1959)."
+    },
+    {
+     "file": "regions/sf-bay-delta/fishing.toml",
+     "line": 255,
+     "text": "Current seam speed window [min, max], m/s (ref:chow1959)."
+    },
+    {
+     "file": "regions/sf-bay-delta/fishing.toml",
+     "line": 324,
+     "text": "River seam holding/strike current speed [min, max], m/s (ref:chow1959)."
     },
     {
      "file": "regions/sf-bay-delta/ground.toml",
@@ -4165,6 +4615,16 @@
      "file": "python/fdmr_plugins/registry.py",
      "line": 71,
      "text": "\"days after each fit, which it never saw (fdmr_runner.ledger); the travel-time law as lag-and-route (ref:chow1988)\","
+    },
+    {
+     "file": "regions/columbia/fishing.toml",
+     "line": 33,
+     "text": "Tributary/mainstem freshet pulse cue in m3/s triggering upstream movement out of staging pools (ref:chow1988)."
+    },
+    {
+     "file": "regions/columbia/fishing.toml",
+     "line": 92,
+     "text": "Spring freshet discharge rise cue, m3/s (ref:chow1988)."
     }
    ]
   },
@@ -4200,6 +4660,31 @@
      "file": "python/tests/test_places.py",
      "line": 47,
      "text": "ke_per_ssc = { value = 0.06, source = \"ref:cloern1987\" }"
+    },
+    {
+     "file": "regions/columbia/fishing.toml",
+     "line": 52,
+     "text": "Optic turbidity strike band [ultra_clear, prime_upper, mud_blowout], mg/L (ref:cloern1987)."
+    },
+    {
+     "file": "regions/columbia/fishing.toml",
+     "line": 101,
+     "text": "Spring Chinook demand emerald-green moderate clarity [spooky_clear, prime_max, blowout_mud], mg/L (ref:cloern1987)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 55,
+     "text": "Pseudofeces suspended-sediment threshold, mg/L (ref:cloern1987)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 84,
+     "text": "Pseudofeces suspended-sediment threshold, mg/L (ref:cloern1987)."
+    },
+    {
+     "file": "regions/sf-bay-delta/fishing.toml",
+     "line": 194,
+     "text": "Visual/lateral-line ambush predator along mudlines and riprap breaks [clear, prime_mudline, mud_blowout], mg/L (ref:cloern1987)."
     },
     {
      "file": "regions/sf-bay-delta/places.toml",
@@ -4289,7 +4774,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 95,
+     "line": 126,
      "text": "ref:colborne2022, results, \"Timing and duration of migration\"; read from"
     }
    ]
@@ -5214,6 +5699,36 @@
      "text": "\"in Etkin et al. 2007 Table 6, ref:etkin2007): marsh 0.006 / 0.030 / 0.040 m3/m2 for light (under 30 cS), \""
     },
     {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 100,
+     "text": "Particulate oil-droplet assimilation share (ref:etkin2007)."
+    },
+    {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 102,
+     "text": "Clean-water hydrocarbon depuration rate at 20 C, 1/day (ref:etkin2007)."
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 100,
+     "text": "Oil-droplet particulate assimilation share (ref:etkin2007)."
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 102,
+     "text": "Clean-water hydrocarbon depuration rate at 20 C, 1/day (ref:etkin2007)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 157,
+     "text": "Oil-sorbed particulate assimilation share (ref:etkin2007)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 159,
+     "text": "Hydrocarbon depuration rate after slick clears (~11.5 day half-life), 1/day (ref:etkin2007)."
+    },
+    {
      "file": "substances/substances.toml",
      "line": 44,
      "text": "ref:etkin2007, Tables 4-6) and the water takes it back at the shore's"
@@ -5331,6 +5846,21 @@
      "file": "python/fdmr_plugins/registry.py",
      "line": 399,
      "text": "\"Fingas 2013 (ref:fingas2013), eqs. 33-37 and Table 2; ice encapsulation Fingas and Hollebone 2003 (ref:fingashollebone2003); each oil's a and b from NOAA's ADIOS Oil \""
+    },
+    {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 98,
+     "text": "Fuel/crude hydrocarbon uptake rate at 20 C, L/(g dry * day) (ref:fingas2013)."
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 98,
+     "text": "Harbour/shipping fuel hydrocarbon uptake rate at 20 C, L/(g dry * day) (ref:fingas2013)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 155,
+     "text": "Dissolved/micro-droplet fuel hydrocarbon uptake rate at 20 C, L/(g dry * day) (ref:adios_ec00507, ref:fingas2013)."
     },
     {
      "file": "substances/substances.toml",
@@ -5513,6 +6043,16 @@
    "citation": "Fischer, H. B. (1972). Mass transport mechanisms in partially stratified estuaries. Journal of Fluid Mechanics 53(4), 671-687. https://doi.org/10.1017/S0022112072000412",
    "used": [
     {
+     "file": "crates/fdmr-math/src/dispersion.rs",
+     "line": 120,
+     "text": "(`#289`, `ref:fischer1972`, `ref:fischer1979`, ch. 7): captures enhanced"
+    },
+    {
+     "file": "crates/fdmr-math/src/dispersion.rs",
+     "line": 145,
+     "text": "`s_fresh` (`#289`, `ref:fischer1972`, `ref:munk1948`)."
+    },
+    {
      "file": "python/fdmr_plugins/registry.py",
      "line": 193,
      "text": "\"Fischer 1972 (ref:fischer1972); the thresholds 0.08 and 0.8, Fischer et al. 1979, ch. 7 \""
@@ -5621,6 +6161,11 @@
      "text": "Coastal Waters* (Academic Press, 1979; ref:fischer1979), chapter 5; Fischer,"
     },
     {
+     "file": "crates/fdmr-math/src/dispersion.rs",
+     "line": 120,
+     "text": "(`#289`, `ref:fischer1972`, `ref:fischer1979`, ch. 7): captures enhanced"
+    },
+    {
      "file": "crates/fdmr-math/src/fate.rs",
      "line": 36,
      "text": "(`bank_meeting_rate`; Fischer et al. 1979, ref:fischer1979)."
@@ -5637,8 +6182,13 @@
     },
     {
      "file": "crates/fdmr-math/src/layered.rs",
-     "line": 1687,
+     "line": 1826,
      "text": "Fischer `E_t = alpha * h * u_*` (`ref:fischer1979`), Munk-Anderson Richardson damping"
+    },
+    {
+     "file": "crates/fdmr-math/src/tidal_storage.rs",
+     "line": 158,
+     "text": "(m²; `#289`, `ref:boon1975`, `ref:fischer1979`), weighting open-water shoal"
     },
     {
      "file": "python/fdmr_plugins/fvcom/mesh.py",
@@ -5996,6 +6546,11 @@
      "text": "The cycle's `shadow.json` (beside index.json, published with a network reach whose region's `dsm2.toml` has `[shadow] days`; `fdmr_runner.shadow`, issue #120) is our own solver run beside DSM2's HYDRO"
     },
     {
+     "file": "python/fdmr_plugins/biology/sidecar.py",
+     "line": 38,
+     "text": "SYNODIC_MONTH_DAYS = 29.530_588_853  # mean synodic lunar month, days (ref:godin1972)"
+    },
+    {
      "file": "python/fdmr_plugins/fvcom/correct.py",
      "line": 238,
      "text": "(Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press)."
@@ -6044,6 +6599,21 @@
      "file": "python/fdmr_runner/shadow.py",
      "line": 68,
      "text": "one's net flow, the mean of its Godin-filtered series (ref:godin1972,"
+    },
+    {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 118,
+     "text": "Semidiurnal tidal exchange cycles per solar day (ref:godin1972)."
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 118,
+     "text": "Semidiurnal North Sea tidal cycles per solar day (ref:godin1972)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 176,
+     "text": "Semidiurnal tidal exchange cycles per solar day (Godin 1972, ref:godin1972)."
     },
     {
      "file": "regions/sf-bay-delta/dsm2.toml",
@@ -6228,8 +6798,18 @@
     },
     {
      "file": "crates/fdmr-py/src/lib.rs",
-     "line": 2651,
+     "line": 2680,
      "text": "`(water_temp_c, do_mg_l, dt_s)` (`#278`, `ref:ullrich2001`, `ref:guimaraes2000`)."
+    },
+    {
+     "file": "python/fdmr_plugins/biology/biofilters.py",
+     "line": 22,
+     "text": "`Hg -> MeHg` methylation export (`#278`, ref:ullrich2001, ref:guimaraes2000)."
+    },
+    {
+     "file": "python/fdmr_plugins/biology/biofilters.py",
+     "line": 238,
+     "text": "below 2 mg O2/L (ref:ullrich2001, ref:guimaraes2000)."
     },
     {
      "file": "python/fdmr_plugins/registry.py",
@@ -6343,14 +6923,29 @@
    "citation": "Hallock, R. J., Elwell, R. F., and Fry, D. H. (1970). Migrations of adult king salmon Oncorhynchus tshawytscha in the San Joaquin Delta as demonstrated by the use of sonic tags. California Department of Fish and Game, Fish Bulletin 151. https://escholarship.org/uc/item/9wr0s10v",
    "used": [
     {
+     "file": "regions/columbia/fishing.toml",
+     "line": 21,
+     "text": "Adult Chinook thermal migration bands in degC: optimal below 18.0 C, thermal stress above 20.5 C (ref:hallock1970, ref:williams2006)."
+    },
+    {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 199,
+     "line": 276,
      "text": "adults crossed the Delta September to November (ref:hallock1970). The"
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 216,
+     "line": 293,
      "text": "degC (ref:hallock1970, p. 25); above 21 degC blocks migration into the San"
+    },
+    {
+     "file": "regions/sf-bay-delta/fishing.toml",
+     "line": 303,
+     "text": "Adult fall-run Chinook migration and spawning months (August-December, ref:williams2006, ref:hallock1970)."
+    },
+    {
+     "file": "regions/sf-bay-delta/fishing.toml",
+     "line": 326,
+     "text": "Cold well-oxygenated dissolved-oxygen floor, mg/L (ref:hallock1970)."
     }
    ]
   },
@@ -6397,6 +6992,11 @@
    "citation": "Harwood, V. J., Levine, A. D., Scott, T. M., Chivukula, V., Lukasik, J., Farrah, S. R., and Rose, J. B. (2005). Validity of the indicator organism paradigm for pathogen reduction in reclaimed water and public health protection. Applied and Environmental Microbiology 71(6), 3163-3170. https://doi.org/10.1128/AEM.71.6.3163-3170.2005",
    "used": [
     {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 95,
+     "text": "Effective water-to-tissue accumulation factor for faecal coliforms, L/(g dry * day) (ref:mancini1978, ref:harwood2005)."
+    },
+    {
      "file": "substances/substances.toml",
      "line": 143,
      "text": "California and Florida (Harwood et al. 2005, ref:harwood2005), the low end"
@@ -6426,23 +7026,33 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 141,
+     "line": 172,
      "text": "ref:hassler1988, p. 4); in the Delta mostly at dissolved solids below 200 ppm,"
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 142,
+     "line": 173,
      "text": "about 0.2 psu (ref:hassler1988, p. 4). After spawning most go back to San"
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 145,
+     "line": 176,
      "text": "a year in the bays (ref:hassler1988, p. 7; ref:cdfg2001stripedbass,"
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 146,
+     "line": 177,
      "text": "p. 460). Adults tolerate 0-33 ppt (ref:hassler1988, p. 17). FDMR's reading:"
+    },
+    {
+     "file": "regions/sf-bay-delta/fishing.toml",
+     "line": 189,
+     "text": "Pelagic open-water broadcast spawner: eggs stay suspended in gently moving current, NOT a gravel-scour spawner (ref:hassler1988)."
+    },
+    {
+     "file": "regions/sf-bay-delta/fishing.toml",
+     "line": 198,
+     "text": "Dissolved oxygen floor for active pelagic chase, mg/L (ref:hassler1988)."
     }
    ]
   },
@@ -6600,9 +7210,29 @@
      "text": "\"ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; \""
     },
     {
+     "file": "regions/columbia/fishing.toml",
+     "line": 124,
+     "text": "Late-spring / early-summer tailrace rocky-substrate broadcast spawning months (ref:heublein2017)."
+    },
+    {
+     "file": "regions/columbia/fishing.toml",
+     "line": 139,
+     "text": "Freshet discharge rise stimulating upstream tailrace spawning aggregation, m3/s (ref:heublein2017)."
+    },
+    {
+     "file": "regions/columbia/fishing.toml",
+     "line": 156,
+     "text": "Broadcast spawning over freshly scoured cobble/boulder interstices after spring freshet (#294, ref:heublein2017)."
+    },
+    {
      "file": "regions/sf-bay-delta/fishing.toml",
      "line": 69,
      "text": "migration_months = [11, 12, 1, 2, 3, 4, 5]   # fresh water scores higher: the spawning run (Heublein et al. 2017, ref:heublein2017, pp. 12, 26)"
+    },
+    {
+     "file": "regions/sf-bay-delta/fishing.toml",
+     "line": 97,
+     "text": "Days after winter/spring flood scour flushes fine silt from river spawning gravel (#294, ref:heublein2017)."
     }
    ]
   },
@@ -7067,6 +7697,51 @@
    "citation": "Kadlec, R. H. (2016). Large Constructed Wetlands for Phosphorus Control: A Review. Water 8(6), 243. https://doi.org/10.3390/w8060243",
    "used": [
     {
+     "file": "python/fdmr_plugins/biology/biofilters.py",
+     "line": 21,
+     "text": "ref:kadlec2016), paired honestly with warm stagnant anoxic `DO` drawdown and"
+    },
+    {
+     "file": "python/fdmr_plugins/biology/biofilters.py",
+     "line": 236,
+     "text": "Uses Kadlec & Wallace (2009, 2016; ref:kadlec2009, ref:kadlec2016) areal uptake scaled by"
+    },
+    {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 114,
+     "text": "Wetland phosphorus areal uptake rate at 20 C, m/yr (Kadlec 2016, ref:kadlec2016)."
+    },
+    {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 116,
+     "text": "Temperature factor for wetland phosphorus removal (ref:kadlec2016)."
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 114,
+     "text": "Wetland phosphorus areal uptake rate at 20 C, m/yr (Kadlec 2016, ref:kadlec2016)."
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 116,
+     "text": "Temperature factor for wetland phosphorus removal (ref:kadlec2016)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 166,
+     "text": "Emergent tidal marsh and restored pond bio-filter parameters (#228, ref:kadlec2009, ref:kadlec2016)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 172,
+     "text": "Median wetland phosphorus areal uptake rate at 20 C, m/yr (Kadlec 2016, ref:kadlec2016)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 174,
+     "text": "Temperature factor for wetland phosphorus removal (Kadlec 2016, ref:kadlec2016)."
+    },
+    {
      "file": "substances/substances.toml",
      "line": 278,
      "text": "sources = [\"ref:kadlec2016\", \"ref:kadlec2009\"]"
@@ -7102,14 +7777,59 @@
      "text": "2009, ref:kadlec2009). 0 where it is not taken up."
     },
     {
+     "file": "python/fdmr_plugins/biology/biofilters.py",
+     "line": 20,
+     "text": "+ seasonal biomass & temperature-scaled rhizosphere nutrient uptake (ref:kadlec2009,"
+    },
+    {
+     "file": "python/fdmr_plugins/biology/biofilters.py",
+     "line": 236,
+     "text": "Uses Kadlec & Wallace (2009, 2016; ref:kadlec2009, ref:kadlec2016) areal uptake scaled by"
+    },
+    {
      "file": "python/fdmr_plugins/registry.py",
      "line": 239,
      "text": "\"(ref:kadlec2009); each substance's rate and theta in substances/substances.toml\","
     },
     {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 110,
+     "text": "Wetland oxidized-nitrogen areal uptake rate at 20 C, m/yr (Kadlec and Wallace 2009, ref:kadlec2009)."
+    },
+    {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 112,
+     "text": "Temperature factor for wetland nitrate removal (ref:kadlec2009)."
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 110,
+     "text": "Wetland oxidized-nitrogen areal uptake rate at 20 C, m/yr (Kadlec and Wallace 2009, ref:kadlec2009)."
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 112,
+     "text": "Temperature factor for wetland nitrate removal (ref:kadlec2009)."
+    },
+    {
      "file": "regions/sf-bay-delta/assumptions.html",
      "line": 120,
      "text": "<tr><td>6.4</td><td>Delta</td><td>Uptake by place</td><td>Each pool is a kind of place (<code>places.toml</code>): Liberty Island, Tule Red, Yolo Flyway Farms and Decker Island tidal wetlands; Franks "
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 166,
+     "text": "Emergent tidal marsh and restored pond bio-filter parameters (#228, ref:kadlec2009, ref:kadlec2016)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 168,
+     "text": "Median wetland oxidized-nitrogen areal uptake rate at 20 C, m/yr (Kadlec and Wallace 2009 Table 9.40, ref:kadlec2009)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 170,
+     "text": "Temperature factor for wetland nitrate removal (Kadlec and Wallace 2009, ref:kadlec2009)."
     },
     {
      "file": "substances/places.toml",
@@ -7223,7 +7943,7 @@
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 89,
+     "line": 120,
      "text": "ref:kelly2007); in the lower estuary more often February-March and"
     }
    ]
@@ -7771,8 +8491,38 @@
    "citation": "Leggett, W. C., and Whitney, R. R. (1972). Water temperature and the migrations of American shad. Fishery Bulletin 70(3). https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1972/703/leggett.pdf",
    "used": [
     {
+     "file": "regions/columbia/fishing.toml",
+     "line": 15,
+     "text": "Seasonal lower-estuary and mainstem adult entry envelope peaking August-September (ref:leggett1972)."
+    },
+    {
+     "file": "regions/columbia/fishing.toml",
+     "line": 17,
+     "text": "Months closed to lower-mainstem fall-run targeting prior to late-summer arrival (ref:leggett1972)."
+    },
+    {
+     "file": "regions/columbia/fishing.toml",
+     "line": 19,
+     "text": "Spawning migration months in the lower river and tributaries (ref:leggett1972)."
+    },
+    {
+     "file": "regions/columbia/fishing.toml",
+     "line": 73,
+     "text": "Spring Chinook passage envelope peaking March-May in the lower Columbia and Willamette (ref:leggett1972)."
+    },
+    {
+     "file": "regions/columbia/fishing.toml",
+     "line": 75,
+     "text": "Closed months outside spring run window (ref:leggett1972)."
+    },
+    {
+     "file": "regions/columbia/fishing.toml",
+     "line": 77,
+     "text": "Active upstream spring migration months (ref:leggett1972)."
+    },
+    {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 174,
+     "line": 227,
      "text": "peak near 18.5 (ref:leggett1972, abstract); Feather River eggs were found"
     }
    ]
@@ -8038,6 +8788,66 @@
      "file": "python/fdmr_plugins/registry.py",
      "line": 422,
      "text": "\"Mancini 1978 (ref:mancini1978), as Bowie et al. 1985 give it, eqs. 8-10 and 8-13 and Table \""
+    },
+    {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 62,
+     "text": "Effective water-to-tissue bacterial accumulation rate at 20 C, L/(g dry * day) (ref:mancini1978)."
+    },
+    {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 64,
+     "text": "Particulate bacterial assimilation share (ref:mancini1978)."
+    },
+    {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 66,
+     "text": "Clean-water bacterial depuration rate at 20 C, 1/day (ref:mancini1978)."
+    },
+    {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 68,
+     "text": "Arrhenius temperature factor (ref:mancini1978)."
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 62,
+     "text": "Water-to-tissue faecal bacterial uptake rate at 20 C, L/(g dry * day) (ref:mancini1978)."
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 64,
+     "text": "Particulate bacterial assimilation share (ref:mancini1978)."
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 66,
+     "text": "Clean-water bacterial depuration rate at 20 C, 1/day (ref:mancini1978)."
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 68,
+     "text": "Arrhenius temperature coefficient (ref:mancini1978)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 95,
+     "text": "Effective water-to-tissue accumulation factor for faecal coliforms, L/(g dry * day) (ref:mancini1978, ref:harwood2005)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 97,
+     "text": "Particulate bacterial assimilation share (ref:mancini1978)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 99,
+     "text": "Rapid bacterial depuration efflux rate at 20 C (~1.15 day half-life in clean water), 1/day (ref:mancini1978)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 101,
+     "text": "Arrhenius temperature factor for bacterial clearance (ref:mancini1978)."
     },
     {
      "file": "substances/substances.toml",
@@ -8846,8 +9656,18 @@
      "text": "Munk–Anderson density-braked transverse diffusivity (m²/s; `ref:munk1948`):"
     },
     {
+     "file": "crates/fdmr-math/src/dispersion.rs",
+     "line": 145,
+     "text": "`s_fresh` (`#289`, `ref:fischer1972`, `ref:munk1948`)."
+    },
+    {
      "file": "crates/fdmr-math/src/layered.rs",
-     "line": 1688,
+     "line": 563,
+     "text": "scalar `exchange` (`#289`, `ref:munk1948`)."
+    },
+    {
+     "file": "crates/fdmr-math/src/layered.rs",
+     "line": 1827,
      "text": "`E_eff = E_t * (1 + beta * Ri)^(-n_exp)` (`ref:munk1948`) with `Ri = g' * h / u_*^2`"
     }
    ]
@@ -8894,7 +9714,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 86,
+     "line": 117,
      "text": "status = \"federally threatened (ref:fr2006_green_sturgeon); in California it may not be taken or possessed, nor removed from the water, and is to be released at once (14 CCR 5.81, ref:ccr14_581). Show"
     }
    ]
@@ -8911,23 +9731,43 @@
    "citation": "National Marine Fisheries Service (2014). Recovery Plan for the Evolutionarily Significant Units of Sacramento River Winter-run Chinook Salmon and Central Valley Spring-run Chinook Salmon and the Distinct Population Segment of California Central Valley Steelhead. NMFS West Coast Region, Sacramento, July 2014. https://www.fisheries.noaa.gov/resource/document/recovery-plan-evolutionarily-significant-units-sacramento-river-winter-run",
    "used": [
     {
+     "file": "regions/columbia/fishing.toml",
+     "line": 79,
+     "text": "Cold-to-cool spring river thermal window in degC (ref:nmfs2014recovery)."
+    },
+    {
+     "file": "regions/columbia/fishing.toml",
+     "line": 176,
+     "text": "status = \"Federally threatened DPS stocks (unclipped wild steelhead must be released unharmed; thermal angling closures trigger during warm summer periods, ref:nmfs2014recovery)\""
+    },
+    {
+     "file": "regions/columbia/fishing.toml",
+     "line": 178,
+     "text": "Year-round summer- and winter-run presence across lower mainstem and Willamette (ref:nmfs2014recovery)."
+    },
+    {
+     "file": "regions/columbia/fishing.toml",
+     "line": 180,
+     "text": "Tracked cold-water migration corridor temperature envelope, degC (ref:nmfs2014recovery)."
+    },
+    {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 233,
+     "line": 343,
      "text": "to April (ref:nmfs2014recovery, p. 13 and table 2-1, p. 14). Migrating"
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 234,
+     "line": 344,
      "text": "adults' suitable temperature 13.9-19.4 degC (57-67 degF; ref:nmfs2014recovery,"
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 242,
+     "line": 352,
      "text": "status = \"threatened (federal ESA, 1999; ref:nmfs2014recovery, p. 30); may not be taken. Shown so it can be avoided.\""
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 245,
+     "line": 355,
      "text": "hold in fresh water until spawning in September (ref:nmfs2014recovery,"
     }
    ]
@@ -9029,14 +9869,89 @@
    "citation": "NOAA Climate Prediction Center (2026). El Nino-Southern Oscillation indices: the Oceanic Nino Index and weekly Nino-region sea surface temperature anomalies. https://www.cpc.ncep.noaa.gov/data/indices/",
    "used": [
     {
+     "file": "crates/fdmr-math/src/biology.rs",
+     "line": 517,
+     "text": "Macro-climatic background SST anomaly index (e.g. CPC ENSO `ONI`, °C; `#294`, `ref:cpc_enso`)."
+    },
+    {
+     "file": "crates/fdmr-math/src/biology.rs",
+     "line": 621,
+     "text": "Macro-climatic ocean/watershed regime condition multiplier (`0.25..=1.75`, `#294`, `ref:cpc_enso`)."
+    },
+    {
      "file": "python/fdmr_adapters/cpc.py",
      "line": 13,
      "text": "References: ref:cpc_enso (references.toml)."
     },
     {
+     "file": "python/fdmr_runner/bio_context.py",
+     "line": 19,
+     "text": "stored at or before `as_of_s` (`ref:cpc_enso`, `#294`)."
+    },
+    {
      "file": "python/fdmr_runner/ocean.py",
      "line": 27,
      "text": "ENSO_THRESHOLD = 0.5  # degC: CPC's El Nino (+) and La Nina (-) threshold for the Oceanic Nino Index (ref:cpc_enso)"
+    },
+    {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 30,
+     "text": "ENSO coastal upwelling forage sensitivity per degC ONI (#294, ref:cpc_enso)."
+    },
+    {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 58,
+     "text": "Warm winter El Nino reduces cold winter mortality slightly per degC ONI (#294, ref:cpc_enso)."
+    },
+    {
+     "file": "regions/columbia/fishing.toml",
+     "line": 58,
+     "text": "Warm El Nino ocean anomaly depresses adult return condition per degC ONI (#294, ref:cpc_enso)."
+    },
+    {
+     "file": "regions/columbia/fishing.toml",
+     "line": 107,
+     "text": "El Nino warm ocean reduces spring Chinook marine survival per degC ONI (#294, ref:cpc_enso)."
+    },
+    {
+     "file": "regions/columbia/fishing.toml",
+     "line": 164,
+     "text": "Long-lived benthic generalist has mild ENSO sensitivity per degC ONI (#294, ref:cpc_enso)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 32,
+     "text": "ENSO warm-anomaly recruitment modulation per degC ONI (#294, ref:cpc_enso)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 61,
+     "text": "ENSO coastal thermal response per degC ONI (#294, ref:cpc_enso)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 90,
+     "text": "ENSO wet/dry correlation factor per degC ONI (#294, ref:cpc_enso)."
+    },
+    {
+     "file": "regions/sf-bay-delta/fishing.toml",
+     "line": 105,
+     "text": "Mild ENSO sensitivity for long-lived estuarine benthic resident per degC ONI (#294, ref:cpc_enso)."
+    },
+    {
+     "file": "regions/sf-bay-delta/fishing.toml",
+     "line": 200,
+     "text": "Warm coastal anomalies mildly expand bay/coastal forage residence per degC ONI (#294, ref:cpc_enso)."
+    },
+    {
+     "file": "regions/sf-bay-delta/fishing.toml",
+     "line": 259,
+     "text": "Ocean thermal anomaly response per degC ONI (#294, ref:cpc_enso)."
+    },
+    {
+     "file": "regions/sf-bay-delta/fishing.toml",
+     "line": 328,
+     "text": "Strong negative El Nino / marine-heatwave forage collapse sensitivity per degC ONI (#294, ref:cpc_enso)."
     }
    ]
   },
@@ -9073,6 +9988,21 @@
      "file": "python/fdmr_plugins/registry.py",
      "line": 875,
      "text": "\"under 0.1% (very heavy oil) to 2% (gasoline) of a spill dissolves (ref:noaa2002fate, p. 12); PyGNOME's \""
+    },
+    {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 106,
+     "text": "Hydrocarbon tainting benchmark, ug/g dry (ref:noaa2002fate)."
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 106,
+     "text": "Shellfish tainting benchmark, ug/g dry (ref:noaa2002fate)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 163,
+     "text": "Shellfish hydrocarbon tainting threshold, ug/g dry (ref:noaa2002fate)."
     },
     {
      "file": "substances/substances.toml",
@@ -10482,6 +11412,11 @@
      "text": "\"eq. B15 and Table 2); onset and Y_max from NOAA's ADIOS Oil Database (ref:adios_ec00507)\","
     },
     {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 155,
+     "text": "Dissolved/micro-droplet fuel hydrocarbon uptake rate at 20 C, L/(g dry * day) (ref:adios_ec00507, ref:fingas2013)."
+    },
+    {
      "file": "substances/substances.toml",
      "line": 66,
      "text": "density = { value = 866.3, unit = \"kg/m3\", source = \"ref:adios_ec00507\" }  # 0.8663 g/mL at 15 C"
@@ -11134,6 +12069,36 @@
      "text": "\"(ref:partheniades1965); California DWR, DSM2 GTM v8.5.1 (ref:dsm2) with runner/dsm2/gtm-sediment.patch\","
     },
     {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 24,
+     "text": "Pseudofeces suspended-sediment threshold under river-plume turbidity, mg/L (ref:partheniades1965)."
+    },
+    {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 52,
+     "text": "Pseudofeces suspended-sediment threshold, mg/L (ref:partheniades1965)."
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 24,
+     "text": "Pseudofeces suspended-sediment threshold, mg/L (ref:partheniades1965)."
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 52,
+     "text": "Pseudofeces suspended-sediment threshold, mg/L (ref:partheniades1965)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 16,
+     "text": "Scour/burial bed-shear ceiling above which unconsolidated clam beds wash out, Pa (ref:partheniades1965)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 74,
+     "text": "Sand/silt bed-shear scour ceiling, Pa (ref:partheniades1965)."
+    },
+    {
      "file": "regions/sf-bay-delta/dsm2.toml",
      "line": 829,
      "text": "in Partheniades' form (ref:partheniades1965)"
@@ -11192,9 +12157,29 @@
      "text": "\"Sellheim et al. 2022, ref:sellheim2022; Patton et al. 2020, ref:patton2020; and the rest it cites)\","
     },
     {
+     "file": "regions/columbia/fishing.toml",
+     "line": 122,
+     "text": "Year-round estuary/tidal-river presence peaking during late-winter eulachon run and early-summer anchovy/clam foraging (ref:sellheim2022, ref:patton2020)."
+    },
+    {
+     "file": "regions/columbia/fishing.toml",
+     "line": 126,
+     "text": "Thermal comfort bands in degC (ref:patton2020)."
+    },
+    {
+     "file": "regions/columbia/fishing.toml",
+     "line": 158,
+     "text": "Benthic scent/electroreceptor feeder tolerates much higher turbidity than sight-feeding salmonids, mg/L (ref:patton2020)."
+    },
+    {
      "file": "regions/sf-bay-delta/fishing.toml",
      "line": 59,
      "text": "et al. 2020, ref:patton2020, results p. 5) and adults tolerating 35 ppt"
+    },
+    {
+     "file": "regions/sf-bay-delta/fishing.toml",
+     "line": 99,
+     "text": "Benthic barbel/electroreceptor feeder feeds well in turbid water [clear_cautious, prime_max, extreme_mud], mg/L (ref:patton2020)."
     }
    ]
   },
@@ -11314,6 +12299,26 @@
    "citation": "Presser, T. S., and Luoma, S. N. (2013). Ecosystem-scale selenium model for the San Francisco Bay-Delta Regional Ecosystem Restoration Implementation Plan. San Francisco Estuary and Watershed Science 11(1), article 2. https://doi.org/10.15447/sfews.2013v11iss1art2",
    "used": [
     {
+     "file": "crates/fdmr-math/src/biology.rs",
+     "line": 1066,
+     "text": "`ref:presser2013se`, `ref:chapra1997`): species- and place-blind."
+    },
+    {
+     "file": "crates/fdmr-math/src/biology.rs",
+     "line": 1111,
+     "text": "benthic filter feeder (`ref:presser2013se`, `ref:chapra1997`)."
+    },
+    {
+     "file": "python/fdmr_plugins/biology/biofilters.py",
+     "line": 15,
+     "text": "ref:presser2013se, ref:chapra1997): tracks water-column clearance, pseudofeces biodeposition,"
+    },
+    {
+     "file": "python/fdmr_plugins/biology/biofilters.py",
+     "line": 138,
+     "text": "using exact two-compartment biokinetic uptake & depuration (ref:presser2013se, ref:chapra1997)."
+    },
+    {
      "file": "python/fdmr_plugins/registry.py",
      "line": 448,
      "text": "\"Luoma 2013, ref:presser2013se), against EPA's 2016 criterion (ref:epa2016se) or the North \""
@@ -11327,6 +12332,131 @@
      "file": "python/tests/test_places.py",
      "line": 51,
      "text": "{ value = 1.3, source = \"ref:presser2013se\", what = \"TTF\" },"
+    },
+    {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 18,
+     "text": "Peak lateral-bay dry-tissue standing biomass, g dry/m2 (ref:presser2013se)."
+    },
+    {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 22,
+     "text": "Specific particle ingestion rate at 20 C, g/(g dry * day) (ref:presser2013se)."
+    },
+    {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 46,
+     "text": "Standing dry-tissue biomass in sheltered sandy margins, g dry/m2 (ref:presser2013se)."
+    },
+    {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 50,
+     "text": "Specific particle ingestion rate at 20 C, g/(g dry * day) (ref:presser2013se)."
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 18,
+     "text": "High reef dry-tissue biomass density in marine delta basins, g dry/m2 (ref:presser2013se)."
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 22,
+     "text": "Specific particle ingestion rate at 20 C, g/(g dry * day) (ref:presser2013se)."
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 46,
+     "text": "Standing dry-tissue biomass density on tidal flats, g dry/m2 (ref:presser2013se)."
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 50,
+     "text": "Specific particle ingestion rate at 20 C, g/(g dry * day) (ref:presser2013se)."
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 76,
+     "text": "Particulate cadmium assimilation share (ref:presser2013se)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 6,
+     "text": "and primary benthic selenium pathway into white sturgeon (Presser and Luoma 2013, ref:presser2013se)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 12,
+     "text": "Lower osmotic active-pumping salinity bound, psu (Presser and Luoma 2013, ref:presser2013se)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 14,
+     "text": "Upper osmotic active-pumping salinity bound, psu (Presser and Luoma 2013, ref:presser2013se)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 20,
+     "text": "Peak dry-tissue standing biomass density in prime shoal habitat, g dry/m2 (ref:presser2013se)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 22,
+     "text": "Specific water clearance rate at 20 C, m3/(g dry * day) (ref:presser2013se)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 24,
+     "text": "Specific particle ingestion rate at 20 C, g/(g dry * day) (ref:presser2013se)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 26,
+     "text": "Suspended-solids pseudofeces rejection threshold, mg/L (ref:presser2013se)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 30,
+     "text": "Multi-year low-outflow drought recruitment expansion factor into Suisun/western Delta (#294, ref:presser2013se)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 49,
+     "text": "Peak reef dry-tissue biomass density, g dry/m2 (ref:presser2013se)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 53,
+     "text": "Specific particle ingestion rate at 20 C, g/(g dry * day) (ref:presser2013se)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 78,
+     "text": "Standing dry-tissue biomass density in freshwater channels/tracts, g dry/m2 (ref:presser2013se)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 82,
+     "text": "Specific particle ingestion rate at 20 C, g/(g dry * day) (ref:presser2013se)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 107,
+     "text": "Dissolved selenite/selenate uptake constant at 20 C, L/(g dry * day) (Presser and Luoma 2013, ref:presser2013se)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 109,
+     "text": "Dietary particulate selenium assimilation efficiency in bivalves (Presser and Luoma 2013, ref:presser2013se)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 111,
+     "text": "Slow physiological selenium efflux rate at 20 C (~46 day half-life), 1/day (Presser and Luoma 2013, ref:presser2013se)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 133,
+     "text": "Particulate cadmium assimilation efficiency (ref:presser2013se)."
     },
     {
      "file": "regions/sf-bay-delta/places.toml",
@@ -12457,9 +13587,29 @@
      "text": "\"Sellheim et al. 2022, ref:sellheim2022; Patton et al. 2020, ref:patton2020; and the rest it cites)\","
     },
     {
+     "file": "regions/columbia/fishing.toml",
+     "line": 122,
+     "text": "Year-round estuary/tidal-river presence peaking during late-winter eulachon run and early-summer anchovy/clam foraging (ref:sellheim2022, ref:patton2020)."
+    },
+    {
+     "file": "regions/columbia/fishing.toml",
+     "line": 133,
+     "text": "Brackish-to-fresh benthic foraging bands, psu (ref:sellheim2022)."
+    },
+    {
+     "file": "regions/columbia/fishing.toml",
+     "line": 168,
+     "text": "Multi-year low freshet reduces tailrace spawning recruitment (#294, ref:sellheim2022)."
+    },
+    {
      "file": "regions/sf-bay-delta/fishing.toml",
      "line": 56,
      "text": "Sellheim et al. 2022 (ref:sellheim2022; fresh < 0.5, low 0.5-2, medium 2-10,"
+    },
+    {
+     "file": "regions/sf-bay-delta/fishing.toml",
+     "line": 109,
+     "text": "Multi-year drought depresses spawning recruitment while concentrating adults over brackish clam beds (#294, ref:sellheim2022)."
     }
    ]
   },
@@ -12707,18 +13857,33 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 168,
+     "line": 221,
      "text": "the Clarksburg fyke-trap catches of 1974-1984 (ref:stevens1987, Table 2,"
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 175,
+     "line": 228,
      "text": "at 17-24 degC, May to July (ref:stevens1987, p. 69). FDMR's reading: 1 at"
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 184,
+     "line": 237,
      "text": "Spawns and is fished in fresh water (ref:stevens1987, p. 67); no salinity"
+    },
+    {
+     "file": "regions/sf-bay-delta/fishing.toml",
+     "line": 243,
+     "text": "Active spawning run months in freshwater rivers (May-July, ref:stevens1987)."
+    },
+    {
+     "file": "regions/sf-bay-delta/fishing.toml",
+     "line": 248,
+     "text": "Pelagic mainstem current spawner over sand/pebble flats after spring peak recedes, not dependent on boulder scour (ref:stevens1987)."
+    },
+    {
+     "file": "regions/sf-bay-delta/fishing.toml",
+     "line": 253,
+     "text": "Sight-striking plankton/flash feeder shuts down in muddy blowout [clear, prime_green, mud_lockout], mg/L (ref:stevens1987)."
     }
    ]
   },
@@ -12853,6 +14018,61 @@
      "file": "python/fdmr_plugins/stratification.py",
      "line": 77,
      "text": "FRESH_PSU = 0.5  # the Venice system's fresh-water limit (ref:venice1958): a salt difference less than it counts as none"
+    },
+    {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 10,
+     "text": "Lower brackish osmotic valve-open bound during spring snowmelt freshets, psu (ref:venice1958)."
+    },
+    {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 38,
+     "text": "Freshwater lower salinity bound, psu (ref:venice1958)."
+    },
+    {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 40,
+     "text": "Upper salt-wedge intrusion tolerance limit, psu (ref:venice1958)."
+    },
+    {
+     "file": "regions/columbia/fishing.toml",
+     "line": 27,
+     "text": "Estuarine-to-freshwater staging salinity bands, psu (staging on flood/plume wedge at Buoy 10 then moving fresh, ref:venice1958)."
+    },
+    {
+     "file": "regions/columbia/fishing.toml",
+     "line": 86,
+     "text": "Fresh-to-brackish transit bands, psu (ref:venice1958)."
+    },
+    {
+     "file": "regions/columbia/fishing.toml",
+     "line": 182,
+     "text": "Fresh-to-polyhaline estuary transit envelope, psu (ref:venice1958)."
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 10,
+     "text": "Lower marine/polyhaline valve-open salinity bound, psu (ref:venice1958)."
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 38,
+     "text": "Lower mesohaline cockle salinity bound, psu (ref:venice1958)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 41,
+     "text": "Lower osmotic valve-closure threshold during atmospheric-river freshwater pulses, psu (ref:venice1958)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 70,
+     "text": "Freshwater lower bound, psu (ref:venice1958)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 72,
+     "text": "Upper brackish osmoregulatory limit, psu (ref:venice1958)."
     }
    ]
   },
@@ -13673,6 +14893,11 @@
      "text": "gauges = { file = \"region.toml\", at = \"gauges[reach=willamette]\", source = \"ref:usgs_waterdata\" }"
     },
     {
+     "file": "regions/columbia/fishing.toml",
+     "line": 12,
+     "text": "status = \"Joint WDFW/ODFW Compact seasons set by zone and in-season emergency action (Buoy 10 vs Tongue Point-to-Warrior Rock vs upstream; verify daily compact notices before retaining fish, ref:usgs_"
+    },
+    {
      "file": "regions/columbia/region.toml",
      "line": 74,
      "text": "Gauges (USGS site numbers, live on 30 Nov 2026; ref:usgs_waterdata)."
@@ -13994,13 +15219,38 @@
     },
     {
      "file": "crates/fdmr-py/src/lib.rs",
-     "line": 2651,
+     "line": 2680,
      "text": "`(water_temp_c, do_mg_l, dt_s)` (`#278`, `ref:ullrich2001`, `ref:guimaraes2000`)."
+    },
+    {
+     "file": "python/fdmr_plugins/biology/biofilters.py",
+     "line": 22,
+     "text": "`Hg -> MeHg` methylation export (`#278`, ref:ullrich2001, ref:guimaraes2000)."
+    },
+    {
+     "file": "python/fdmr_plugins/biology/biofilters.py",
+     "line": 238,
+     "text": "below 2 mg O2/L (ref:ullrich2001, ref:guimaraes2000)."
     },
     {
      "file": "python/fdmr_plugins/registry.py",
      "line": 446,
      "text": "\"(ref:epa2001mehg), the share methylated from the region or anaerobic hypoxia transformation below 2 mg O2/L (#278, ref:ullrich2001, ref:guimaraes2000), and any stricter objective the region's; \""
+    },
+    {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 80,
+     "text": "Arrhenius temperature coefficient (ref:ullrich2001)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 119,
+     "text": "Dissolved bioavailable methylmercury uptake rate at 20 C, L/(g dry * day) (ref:epa2001mehg, ref:ullrich2001)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 125,
+     "text": "Arrhenius temperature coefficient (ref:ullrich2001)."
     },
     {
      "file": "substances/substances.toml",
@@ -14057,12 +15307,12 @@
     },
     {
      "file": "crates/fdmr-math/src/layered.rs",
-     "line": 96,
+     "line": 145,
      "text": "Seawater 1980 at zero pressure (UNESCO 1981, ref:unesco1981). It gives"
     },
     {
      "file": "crates/fdmr-math/src/layered.rs",
-     "line": 1689,
+     "line": 1828,
      "text": "from EOS-80 (`ref:unesco1981`) plus suspended sediment, lateral exchange flow"
     },
     {
@@ -14109,6 +15359,26 @@
      "file": "python/tests/test_stratification.py",
      "line": 18,
      "text": "UNESCO 1981 (ref:unesco1981), the equation of state's one-atmosphere check values."
+    },
+    {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 12,
+     "text": "Upper coastal marine salinity bound, psu (ref:unesco1981)."
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 12,
+     "text": "Upper North Sea salinity bound, psu (ref:unesco1981)."
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 40,
+     "text": "Upper marine salinity bound, psu (ref:unesco1981)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 43,
+     "text": "Upper marine salinity bound, psu (ref:unesco1981)."
     }
    ]
   },
@@ -14264,6 +15534,41 @@
      "text": "\"(ref:epa2001mehg), the share methylated from the region or anaerobic hypoxia transformation below 2 mg O2/L (#278, ref:ullrich2001, ref:guimaraes2000), and any stricter objective the region's; \""
     },
     {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 74,
+     "text": "Dissolved methylmercury uptake rate at 20 C, L/(g dry * day) (ref:epa2001mehg)."
+    },
+    {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 76,
+     "text": "Particulate methylmercury assimilation efficiency (ref:epa2001mehg)."
+    },
+    {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 78,
+     "text": "Slow physiological depuration rate at 20 C, 1/day (ref:epa2001mehg)."
+    },
+    {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 82,
+     "text": "Dry-weight screening benchmark derived from EPA 0.3 mg/kg wet criterion, ug/g dry (ref:epa2001mehg)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 119,
+     "text": "Dissolved bioavailable methylmercury uptake rate at 20 C, L/(g dry * day) (ref:epa2001mehg, ref:ullrich2001)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 121,
+     "text": "High trophic assimilation efficiency for methylmercury on organic particles (ref:epa2001mehg)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 123,
+     "text": "Very slow methylmercury depuration rate at 20 C (~139 day half-life), 1/day (ref:epa2001mehg)."
+    },
+    {
      "file": "substances/substances.toml",
      "line": 298,
      "text": "methylmercury of its water (EPA's draft national factor, ref:epa2001mehg,"
@@ -14332,6 +15637,21 @@
    "citation": "US Environmental Protection Agency (2004). Report to Congress on the Impacts and Control of CSOs and SSOs. EPA 833-R-04-001, Office of Water, Washington DC. https://19january2021snapshot.epa.gov/sites/static/files/2015-10/documents/csossortc2004_chapter04.pdf",
    "used": [
     {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 70,
+     "text": "Shellfish bacterial tissue reference threshold (ref:epa2004cso)."
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 70,
+     "text": "Shellfish bacterial reference threshold (ref:epa2004cso)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 103,
+     "text": "Advisory clearance reference threshold in dry tissue equivalents (ref:epa2004cso)."
+    },
+    {
      "file": "substances/substances.toml",
      "line": 144,
      "text": "of EPA's 10^6 to 10^9 for untreated wastewater (ref:epa2004cso, Table"
@@ -14359,6 +15679,36 @@
      "file": "python/fdmr_plugins/registry.py",
      "line": 451,
      "text": "\"EPA's chronic criteria (ref:epa2002criteria, ref:epa_nrwqc_aquatic, ref:epa2016cd); \""
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 74,
+     "text": "Dissolved cadmium uptake rate at 20 C, L/(g dry * day) (ref:allison2005, ref:epa2016cd)."
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 78,
+     "text": "Slow cadmium depuration rate at 20 C (~99 day half-life), 1/day (ref:epa2016cd)."
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 82,
+     "text": "Bivalve dry-weight cadmium benchmark, ug/g dry (ref:epa2016cd)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 131,
+     "text": "Dissolved cadmium gill uptake rate at 20 C, L/(g dry * day) (ref:allison2005, ref:epa2016cd)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 135,
+     "text": "Slow metallothionein-bound cadmium depuration rate at 20 C (~99 day half-life), 1/day (ref:epa2016cd)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 139,
+     "text": "Bivalve tissue chronic screening level, ug/g dry (ref:epa2016cd)."
     },
     {
      "file": "substances/substances.toml",
@@ -14408,6 +15758,11 @@
      "file": "python/fdmr_plugins/registry.py",
      "line": 908,
      "text": "\"Table 6), and fish take several months to come to steady state in flowing water (ref:epa2016se, p. xvi)\","
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 115,
+     "text": "North Bay / EPA dry-weight tissue risk criterion for sturgeon prey chain, ug/g dry (ref:sfbrwqcb2015se, ref:epa2016se)."
     },
     {
      "file": "substances/substances.toml",
@@ -14501,6 +15856,66 @@
      "file": "python/fdmr_plugins/registry.py",
      "line": 450,
      "text": "\"tissue and water criteria (ref:epa2024pfos, ref:epa2024pfoa); copper, zinc and cadmium: \""
+    },
+    {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 86,
+     "text": "Dissolved PFOS uptake rate at 20 C, L/(g dry * day) (ref:epa2024pfos)."
+    },
+    {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 88,
+     "text": "Organic-carbon sorbed PFOS assimilation share (ref:epa2024pfos)."
+    },
+    {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 90,
+     "text": "Bivalve PFOS depuration rate at 20 C, 1/day (ref:epa2024pfos)."
+    },
+    {
+     "file": "regions/columbia/biofilters.toml",
+     "line": 94,
+     "text": "Dry-weight PFOS benchmark, ug/g dry (ref:epa2024pfos)."
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 86,
+     "text": "Dissolved PFOS uptake rate at 20 C, L/(g dry * day) (ref:epa2024pfos)."
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 88,
+     "text": "Sorbed PFOS assimilation share (ref:epa2024pfos)."
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 90,
+     "text": "Bivalve PFOS depuration rate at 20 C, 1/day (ref:epa2024pfos)."
+    },
+    {
+     "file": "regions/rhine-meuse/biofilters.toml",
+     "line": 94,
+     "text": "Dry-weight PFOS benchmark, ug/g dry (ref:epa2024pfos)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 143,
+     "text": "Dissolved PFOS uptake rate at 20 C, L/(g dry * day) (ref:epa2024pfos)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 145,
+     "text": "Organic-carbon sorbed PFOS assimilation share (ref:epa2024pfos)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 147,
+     "text": "Intermediate PFOS depuration rate in bivalves at 20 C (~8.7 day half-life), 1/day (ref:epa2024pfos)."
+    },
+    {
+     "file": "regions/sf-bay-delta/biofilters.toml",
+     "line": 151,
+     "text": "Dry-weight tissue benchmark derived from EPA 2024 PFOS criterion, ug/g dry (ref:epa2024pfos)."
     },
     {
      "file": "substances/substances.toml",
@@ -15099,18 +16514,43 @@
    "citation": "Williams, J. G. (2006). Central Valley salmon: a perspective on Chinook and steelhead in the Central Valley of California. San Francisco Estuary and Watershed Science 4(3), article 2. https://doi.org/10.15447/sfews.2006v4iss3art2",
    "used": [
     {
+     "file": "regions/columbia/fishing.toml",
+     "line": 21,
+     "text": "Adult Chinook thermal migration bands in degC: optimal below 18.0 C, thermal stress above 20.5 C (ref:hallock1970, ref:williams2006)."
+    },
+    {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 198,
+     "line": 275,
      "text": "in the American (ref:williams2006, pp. 117-119, table 6-1). San Joaquin"
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 219,
+     "line": 296,
      "text": "(ref:williams2006, p. 117). FDMR's reading, graded rather than a cut-off:"
     },
     {
      "file": "regions/sf-bay-delta/fishing.toml",
-     "line": 247,
+     "line": 303,
+     "text": "Adult fall-run Chinook migration and spawning months (August-December, ref:williams2006, ref:hallock1970)."
+    },
+    {
+     "file": "regions/sf-bay-delta/fishing.toml",
+     "line": 320,
+     "text": "Clean flushed tailwater/riffle gravel window in days after freshet scour (#294, ref:williams2006)."
+    },
+    {
+     "file": "regions/sf-bay-delta/fishing.toml",
+     "line": 322,
+     "text": "Visual lure/roe strike clarity window [spooky_clear, prime_green, mud_blowout], mg/L (ref:williams2006)."
+    },
+    {
+     "file": "regions/sf-bay-delta/fishing.toml",
+     "line": 332,
+     "text": "Multi-year warm-reservoir drought penalty (#294, ref:williams2006)."
+    },
+    {
+     "file": "regions/sf-bay-delta/fishing.toml",
+     "line": 357,
      "text": "days' mean above 21 degC killed 20-65% (ref:williams2006, pp. 32, 123)."
     }
    ]
@@ -15359,6 +16799,16 @@
      "text": "drag coefficient of Wu (1982, ref:wu1982wind)."
     },
     {
+     "file": "crates/fdmr-math/src/thermal.rs",
+     "line": 5,
+     "text": "`ref:wu1982wind`), with zero regional or calendar literals."
+    },
+    {
+     "file": "crates/fdmr-math/src/thermal.rs",
+     "line": 43,
+     "text": "Kraus–Turner surface wind-mixing efficiency coefficient (`ref:wu1982wind`, `#297`)."
+    },
+    {
      "file": "docs/design/salt-wedge.md",
      "line": 174,
      "text": "The wind** pushes the top layer: τ_w = ρ_air C_D |W| W along the channel, with Wu's drag coefficient, C_D = (0.8 + 0.065 W) × 10⁻³ (1982, ref:wu1982wind), as the flooded-area block takes it (`fdmr_mat"
@@ -15367,6 +16817,16 @@
      "file": "docs/design/salt-wedge.md",
      "line": 674,
      "text": "ref:knmi_uurgegevens, ref:wu1982wind: the wind and its drag."
+    },
+    {
+     "file": "python/fdmr_plugins/temperature.py",
+     "line": 7,
+     "text": "(ref:wu1982wind)."
+    },
+    {
+     "file": "python/fdmr_plugins/temperature.py",
+     "line": 31,
+     "text": "KRAUS_TURNER_EFFICIENCY = 1.25  # Kraus-Turner surface wind-shear mixing efficiency (#297, ref:wu1982wind)"
     },
     {
      "file": "tools/validation/solver/README.md",

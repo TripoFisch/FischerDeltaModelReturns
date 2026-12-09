@@ -154,6 +154,71 @@ pub fn switch(stored: bool, q: f64, v_near: f64, v_store: f64, dt: f64, rng: &mu
     }
 }
 
+/// Zero-parameter tidal-prism shoal conductance `G = A_bay * h_sill / L_conn`
+/// (m²; `#289`, `ref:boon1975`, `ref:fischer1979`), weighting open-water shoal
+/// exchange across connecting channels without fitted coefficients.
+#[must_use]
+pub fn shoal_prism_conductance(area_m2: f64, sill_depth_m: f64, connector_length_m: f64) -> f64 {
+    if !area_m2.is_finite()
+        || !sill_depth_m.is_finite()
+        || !connector_length_m.is_finite()
+        || area_m2 <= 0.0
+        || sill_depth_m <= 0.0
+        || connector_length_m <= 0.0
+    {
+        return 0.0;
+    }
+    area_m2 * sill_depth_m / connector_length_m
+}
+
+/// Exact mass-conserving step for an off-channel tidal-trapping shoal capacitor
+/// (`#289`, `ref:boon1975`): updates `(channel_salinity, shoal_salinity)` over
+/// `dt_s` under tidal-prism pumping `area_m2 * dz_dt * share` plus residual
+/// shear/wind turnover `shoal_volume / tau_s`.
+#[must_use]
+#[allow(clippy::too_many_arguments)]
+pub fn step_shoal_capacitor(
+    channel_vol_m3: f64,
+    channel_sal: f64,
+    shoal_area_m2: f64,
+    shoal_bed_m: f64,
+    z_prev_m: f64,
+    z_now_m: f64,
+    shoal_sal: f64,
+    tau_s: f64,
+    share: f64,
+    dt_s: f64,
+) -> (f64, f64) {
+    if !dt_s.is_finite()
+        || dt_s <= 0.0
+        || channel_vol_m3 <= 0.0
+        || shoal_area_m2 <= 0.0
+        || tau_s <= 0.0
+    {
+        return (channel_sal.max(0.0), shoal_sal.max(0.0));
+    }
+    let w = share.clamp(0.0, 1.0);
+    let h_prev = (z_prev_m - shoal_bed_m).max(0.35);
+    let v_shoal = shoal_area_m2 * h_prev;
+    let dz_dt = (z_now_m - z_prev_m) / dt_s;
+    let dv_prism = w * shoal_area_m2 * dz_dt * dt_s;
+    let dv_bg = (w * (v_shoal / tau_s) * dt_s)
+        .min(0.25 * channel_vol_m3)
+        .min(0.25 * v_shoal);
+    let sc = channel_sal.max(0.0);
+    let ss = shoal_sal.max(0.0);
+    let m_flux = if dv_prism >= 0.0 {
+        let take = dv_prism.min(0.35 * channel_vol_m3);
+        (take + dv_bg) * sc - dv_bg * ss
+    } else {
+        let give = (-dv_prism).min(0.35 * v_shoal);
+        dv_bg * sc - (give + dv_bg) * ss
+    };
+    let sc_new = ((channel_vol_m3 * sc - m_flux) / channel_vol_m3).max(0.0);
+    let ss_new = ((v_shoal * ss + m_flux) / v_shoal).max(0.0);
+    (sc_new, ss_new)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -266,5 +331,25 @@ mod tests {
         let share = most as f64 / n as f64;
         assert!((share - 0.095).abs() < 0.01, "{share}");
         assert_eq!(stored.iter().filter(|&&p| p).count(), 0);
+    }
+
+    #[test]
+    fn shoal_conductance_and_capacitor_conserve_salt_to_machine_precision() {
+        let g_a = shoal_prism_conductance(38.0e6, 2.2, 3_100.0);
+        let g_b = shoal_prism_conductance(19.0e6, 1.7, 3_600.0);
+        let w = g_a / (g_a + g_b);
+        assert!((w - 0.750_4).abs() < 1e-3);
+
+        let v_ch = 5.0e6;
+        let area_sh = 38.0e6;
+        let bed_sh = -1.5;
+        let z0 = 0.5;
+        let v_sh = area_sh * (z0 - bed_sh);
+        let (sc0, ss0) = (12.0, 8.5);
+        let m_before = v_ch * sc0 + v_sh * ss0;
+        let (sc1, ss1) =
+            step_shoal_capacitor(v_ch, sc0, area_sh, bed_sh, z0, 0.8, ss0, 10_800.0, 0.6, 900.0);
+        let m_after = v_ch * sc1 + v_sh * ss1;
+        assert!(((m_after - m_before) / m_before).abs() < 1e-14);
     }
 }

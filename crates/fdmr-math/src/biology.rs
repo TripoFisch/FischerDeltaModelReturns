@@ -504,6 +504,22 @@ pub struct WaterEnvironment {
     /// Flow-relative tidal direction flag (`Some(true)` = flood tide, `Some(false)` = ebb tide)
     /// for Selective Tidal Stream Transport (`#276`).
     pub is_flood_tide: Option<bool>,
+    /// Peak bed shear stress over the slow-clock window, Pa (`#294`).
+    pub peak_bed_shear_pa: f64,
+    /// Whether bed grains mobilized above Shields critical threshold during the window (`#294`).
+    pub shields_mobilized: bool,
+    /// Cumulative intertidal air-exposure hours over the trailing 24 hours (`0..=24`, `#294`, `#296`).
+    pub air_exposure_hours_24h: f64,
+    /// Continuous floodplain/wetland inundation duration, days (`#294`).
+    pub continuous_inundation_days: f64,
+    /// Ambient dissolved oxygen concentration, mg/L (`#294`).
+    pub do_mg_l: f64,
+    /// Macro-climatic background SST anomaly index (e.g. CPC ENSO `ONI`, °C; `#294`, `ref:cpc_enso`).
+    pub climate_oni_c: f64,
+    /// Normalized coastal upwelling / marine forage anomaly (`-2.0..+2.0`, `0.0` neutral; `#294`).
+    pub upwelling_anomaly: f64,
+    /// Multi-year watershed discharge percentile (`0.0..=1.0`, `0.5` median; `#294`).
+    pub flow_percentile_365d: f64,
 }
 
 impl Default for WaterEnvironment {
@@ -524,6 +540,14 @@ impl Default for WaterEnvironment {
             lunar_phase: None,
             utc_timestamp_s: None,
             is_flood_tide: None,
+            peak_bed_shear_pa: 0.0,
+            shields_mobilized: false,
+            air_exposure_hours_24h: 0.0,
+            continuous_inundation_days: 0.0,
+            do_mg_l: 8.0,
+            climate_oni_c: 0.0,
+            upwelling_anomaly: 0.0,
+            flow_percentile_365d: 0.5,
         }
     }
 }
@@ -584,6 +608,18 @@ pub struct PhysicalModifiers {
     /// Flow-relative vertical migration velocity (`m/s`, `#276`) gated by season, month,
     /// lunar spring-neap cycle, diurnal solar window, and flood/ebb tidal direction.
     pub vertical_migration_m_s: f64,
+    /// Post-scour clean spawning-gravel / flushed-fines state (`0.0..=1.0`, `#294`).
+    pub clean_spawning_gravel_state: f64,
+    /// Days elapsed since the last bed-mobilizing flood scour (`f64::INFINITY` before any scour, `#294`).
+    pub days_since_scour: f64,
+    /// Late-season incubation / redd scour mortality hazard (`0.0..=1.0`, `#294`).
+    pub redd_scour_hazard: f64,
+    /// Floodplain residence zooplankton prey-export pulse (`0.0..=1.0`, peaks around 14–21 d, `#294`).
+    pub floodplain_zooplankton_pulse: f64,
+    /// Warm long-inundation hypoxic / methylation regime indicator (`0.0..=1.0`, `#294`, `#278`).
+    pub anoxic_hypoxia_regime: f64,
+    /// Macro-climatic ocean/watershed regime condition multiplier (`0.25..=1.75`, `#294`, `ref:cpc_enso`).
+    pub climate_condition_multiplier: f64,
 }
 
 /// How human maintenance clears biological channel choking (#276).
@@ -687,14 +723,21 @@ impl ArchetypeSlot {
     }
 }
 
-/// Pluggable slow-clock biogeomorphology side-car for a channel, reach or wetland block (#276).
+/// Pluggable slow-clock biogeomorphology side-car for a channel, reach or wetland block (#276, #294).
 #[derive(Debug, Clone, PartialEq)]
 pub struct SideCar {
     pub slots: Vec<ArchetypeSlot>,
     pub management: Option<ManagementPolicy>,
     pub kd_water_per_m: f64,
     pub kd_ssc_m2_per_kg: f64,
+    /// Critical bed-scour shear stress (Pa) resetting rooted macrophytes and flushing spawning gravel (`#294`).
+    pub tau_scour_pa: f64,
+    /// Optional month window `(start_month, end_month)` during which bed scour harms incubating redds/eggs (`#294`).
+    pub vulnerable_redd_months: Option<(u8, u8)>,
     choked_days_accumulated: f64,
+    clean_gravel_state: f64,
+    days_since_scour: f64,
+    redd_scour_hazard: f64,
 }
 
 impl SideCar {
@@ -705,8 +748,23 @@ impl SideCar {
             management,
             kd_water_per_m: DEFAULT_KD_WATER_PER_M,
             kd_ssc_m2_per_kg: DEFAULT_KD_SSC_M2_PER_KG,
+            tau_scour_pa: 12.0,
+            vulnerable_redd_months: None,
             choked_days_accumulated: 0.0,
+            clean_gravel_state: 0.25,
+            days_since_scour: f64::INFINITY,
+            redd_scour_hazard: 0.0,
         }
+    }
+
+    #[must_use]
+    pub fn clean_spawning_gravel(&self) -> f64 {
+        self.clean_gravel_state
+    }
+
+    #[must_use]
+    pub fn days_since_scour(&self) -> f64 {
+        self.days_since_scour
     }
 
     #[must_use]
@@ -806,6 +864,27 @@ impl SideCar {
             self.kd_ssc_m2_per_kg,
         );
 
+        let inund = env.continuous_inundation_days.max(0.0);
+        let zoop_pulse = if inund <= 3.0 {
+            0.0
+        } else if inund <= 21.0 {
+            ((-((inund - 17.5) / 6.0).powi(2)).exp()).clamp(0.0, 1.0)
+        } else {
+            ((-((inund - 21.0) / 14.0)).exp()).clamp(0.0, 1.0)
+        };
+        let anoxic_regime = if inund >= 35.0 && (env.water_temp_c >= 16.0 || env.do_mg_l < 2.5) {
+            (((inund - 35.0) / 15.0).clamp(0.2, 1.0)
+                * ((2.5 - env.do_mg_l).max(0.2) / 2.5).clamp(0.3, 1.0))
+            .clamp(0.0, 1.0)
+        } else {
+            0.0
+        };
+        // Macro-climate forage/survival baseline multiplier from CPC ONI, coastal upwelling, and 365-d flow percentile (#294).
+        let climate_mult = (1.0 - 0.14 * env.climate_oni_c
+            + 0.12 * env.upwelling_anomaly
+            + 0.20 * (env.flow_percentile_365d.clamp(0.0, 1.0) - 0.5))
+            .clamp(0.25, 1.75);
+
         PhysicalModifiers {
             delta_manning_n: delta_n.max(0.0),
             delta_area_fraction: blockage.clamp(0.0, MAX_BIO_BLOCKAGE_FRACTION),
@@ -818,6 +897,12 @@ impl SideCar {
             benthic_do_demand_mg_l_day: areal_sod_g_m2_day
                 / env.depth_m.max(MIN_BOD_MIXING_DEPTH_M),
             vertical_migration_m_s: stst_vel,
+            clean_spawning_gravel_state: self.clean_gravel_state,
+            days_since_scour: self.days_since_scour,
+            redd_scour_hazard: self.redd_scour_hazard,
+            floodplain_zooplankton_pulse: zoop_pulse,
+            anoxic_hypoxia_regime: anoxic_regime,
+            climate_condition_multiplier: climate_mult,
         }
     }
 
@@ -829,6 +914,11 @@ impl SideCar {
         }
         let mut s = slot.state.clamp(0.0, 1.0);
 
+        if e.kind == ArchetypeKind::SubmergedMat && env.air_exposure_hours_24h > 3.0 {
+            let desiccation = ((env.air_exposure_hours_24h - 3.0) / 6.0).clamp(0.2, 3.0);
+            slot.state = (s * (-1.8 * desiccation * dt).exp()).clamp(0.0, 1.0);
+            return;
+        }
         if e.kind == ArchetypeKind::FloatingMat && env.air_temp_min_c < e.frost_kill_air_temp_c {
             let frost_severity = (e.frost_kill_air_temp_c - env.air_temp_min_c).max(0.5);
             slot.state = (s * (-2.5 * frost_severity * dt).exp()).clamp(0.0, 1.0);
@@ -921,13 +1011,191 @@ impl SideCar {
         if dt == 0.0 {
             return self.evaluate(env);
         }
+        let scoured = env.shields_mobilized
+            || (self.tau_scour_pa > 0.0 && env.peak_bed_shear_pa > self.tau_scour_pa);
+        if scoured {
+            self.clean_gravel_state = 1.0;
+            self.days_since_scour = 0.0;
+            for slot in &mut self.slots {
+                if matches!(
+                    slot.envelope.kind,
+                    ArchetypeKind::SubmergedMat | ArchetypeKind::PorousDam
+                ) {
+                    slot.state = slot.state.min(0.05);
+                }
+            }
+            let m = env.resolved_month();
+            let in_redd_window = match self.vulnerable_redd_months {
+                None => false,
+                Some((m0, m1)) if m0 <= m1 => m >= m0 && m <= m1,
+                Some((m0, m1)) => m >= m0 || m <= m1,
+            };
+            if in_redd_window {
+                self.redd_scour_hazard = 1.0;
+            }
+        } else {
+            if self.days_since_scour.is_finite() {
+                self.days_since_scour += dt;
+            }
+            // Washload fine re-infiltration slowly degrades clean spawning gravel after scour (#294).
+            let fine_clog_rate = 0.008 + 0.18 * env.ssc_kg_m3.max(0.0);
+            self.clean_gravel_state =
+                (self.clean_gravel_state * (-fine_clog_rate * dt).exp()).clamp(0.05, 1.0);
+            self.redd_scour_hazard =
+                (self.redd_scour_hazard * (-0.07 * dt).exp()).clamp(0.0, 1.0);
+        }
+
         let bed_light = self.evaluate(env).effective_bed_light_fraction;
         for slot in &mut self.slots {
-            Self::tick_slot(slot, env, bed_light, dt);
+            if !(scoured
+                && matches!(
+                    slot.envelope.kind,
+                    ArchetypeKind::SubmergedMat | ArchetypeKind::PorousDam
+                ))
+            {
+                Self::tick_slot(slot, env, bed_light, dt);
+            }
         }
         let mid_blockage = self.evaluate(env).delta_area_fraction;
         let (bod_pulse, cleared) = self.apply_management(env, mid_blockage, dt);
         self.modifiers_with_pulse(env, bod_pulse, cleared)
+    }
+}
+
+/// Generic two-compartment biokinetic benthic filter-feeder parameters (`#294`, `#228`,
+/// `ref:presser2013se`, `ref:chapra1997`): species- and place-blind.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct BenthicFilterParams {
+    /// Dry-tissue standing biomass density on the bed, `g dry / m²`.
+    pub biomass_g_dry_m2: f64,
+    /// Specific clearance (pumping) rate at 20 °C, `m³ / (g dry · day)`.
+    pub clearance_m3_g_day_20c: f64,
+    /// Lower osmotic valve-open salinity threshold, `psu`.
+    pub salinity_min_psu: f64,
+    /// Upper osmotic valve-open salinity threshold, `psu`.
+    pub salinity_max_psu: f64,
+    /// Suspended-solids threshold (`mg/L`) above which excess solids are rejected as pseudofeces.
+    pub pseudofeces_ssc_mg_l: f64,
+    /// Hypoxia valve-closure threshold, `mg O2 / L`.
+    pub hypoxia_do_mg_l: f64,
+    /// Dissolved uptake rate constant `k_u` at 20 °C, `L / (g dry · day)`.
+    pub ku_l_g_day_20c: f64,
+    /// Dietary assimilation efficiency `AE` (`0..1`) on filtered particulate-bound contaminant.
+    pub assimilation_efficiency: f64,
+    /// Specific ingestion rate `IR` on filtered food/particles, `g particles / (g dry · day)`.
+    pub ingestion_g_g_day_20c: f64,
+    /// Physiological efflux / depuration rate constant `k_e` at 20 °C, `1 / day`.
+    pub ke_per_day_20c: f64,
+    /// Arrhenius temperature factor `theta` (`k(T) = k20 * theta^(T - 20)`).
+    pub theta: f64,
+}
+
+/// Result of advancing a benthic filter-feeder bed over `dt_days`.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct BenthicFilterStep {
+    /// Updated dry-tissue contaminant concentration (`µg/g dry` = `mg/kg dry`).
+    pub tissue_ug_g_dry: f64,
+    /// Fraction of overlying water column cleared over `dt_days` (`0..1`).
+    pub water_filtered_fraction: f64,
+    /// Valve-open active pumping fraction (`0..1`).
+    pub valve_open_fraction: f64,
+    /// Temperature-adjusted depuration half-life `ln(2) / k_e(T)`, days ("how long it hangs on").
+    pub depuration_half_life_days: f64,
+    /// Clean-water days required to depurate below `criterion_ug_g_dry` (`0.0` if already below).
+    pub days_to_clear_criterion: f64,
+    /// Biodeposit flux (feces + pseudofeces) transferred to local bed sediment, `g / (m² · day)`.
+    pub biodeposit_g_m2_day: f64,
+}
+
+/// Exact exponential two-compartment biokinetic uptake and depuration step for any
+/// benthic filter feeder (`ref:presser2013se`, `ref:chapra1997`).
+#[must_use]
+#[allow(clippy::too_many_arguments)]
+pub fn step_benthic_filter(
+    tissue_ug_g_dry: f64,
+    dissolved_ug_l: f64,
+    particulate_ug_g: f64,
+    water_temp_c: f64,
+    salinity_psu: f64,
+    ssc_mg_l: f64,
+    do_mg_l: f64,
+    depth_m: f64,
+    air_exposure_hours_24h: f64,
+    criterion_ug_g_dry: f64,
+    params: &BenthicFilterParams,
+    dt_days: f64,
+) -> BenthicFilterStep {
+    let theta = if params.theta > 0.5 {
+        params.theta
+    } else {
+        1.05
+    };
+    let tf = crate::fate::arrhenius(1.0, theta, water_temp_c);
+    let ke = (params.ke_per_day_20c.max(1e-5)) * tf;
+    let half_life = std::f64::consts::LN_2 / ke;
+
+    let submergence = (1.0 - air_exposure_hours_24h.clamp(0.0, 24.0) / 24.0).clamp(0.0, 1.0);
+    let sal_gate = if salinity_psu < params.salinity_min_psu {
+        ((salinity_psu - (params.salinity_min_psu - 2.0)) / 2.0).clamp(0.0, 1.0)
+    } else if salinity_psu > params.salinity_max_psu {
+        (((params.salinity_max_psu + 4.0) - salinity_psu) / 4.0).clamp(0.0, 1.0)
+    } else {
+        1.0
+    };
+    let do_gate = if do_mg_l >= params.hypoxia_do_mg_l {
+        1.0
+    } else {
+        (do_mg_l / params.hypoxia_do_mg_l.max(0.5)).clamp(0.0, 1.0)
+    };
+    let phi_open = (submergence * sal_gate * do_gate).clamp(0.0, 1.0);
+
+    let cr_areal =
+        params.biomass_g_dry_m2.max(0.0) * params.clearance_m3_g_day_20c.max(0.0) * tf * phi_open;
+    let h = depth_m.max(0.20);
+    let dt = dt_days.max(0.0);
+    let filtered_frac = if dt > 0.0 {
+        1.0 - (-(cr_areal / h) * dt).exp()
+    } else {
+        0.0
+    };
+
+    // Above pseudofeces_ssc_mg_l, excess suspended mud is rejected into pseudofeces rather than ingested.
+    let ssc = ssc_mg_l.max(0.0);
+    let ingest_throttle = if params.pseudofeces_ssc_mg_l > 0.0 && ssc > params.pseudofeces_ssc_mg_l
+    {
+        (params.pseudofeces_ssc_mg_l / ssc).clamp(0.10, 1.0)
+    } else {
+        1.0
+    };
+    let ku = params.ku_l_g_day_20c.max(0.0) * tf;
+    let ir = params.ingestion_g_g_day_20c.max(0.0) * tf * ingest_throttle;
+    let ae = params.assimilation_efficiency.clamp(0.0, 1.0);
+    let influx =
+        phi_open * (ku * dissolved_ug_l.max(0.0) + ae * ir * particulate_ug_g.max(0.0));
+
+    let c0 = tissue_ug_g_dry.max(0.0);
+    let c_new = if dt > 0.0 {
+        let decay = (-ke * dt).exp();
+        let c_ss = influx / ke;
+        (c_ss + (c0 - c_ss) * decay).max(0.0)
+    } else {
+        c0
+    };
+    let clear_days = if criterion_ug_g_dry > 0.0 && c_new > criterion_ug_g_dry {
+        (c_new / criterion_ug_g_dry).ln() / ke
+    } else {
+        0.0
+    };
+    // Biodeposit flux: cleared suspended solids (mg/L == g/m³) deposited as feces + pseudofeces.
+    let biodeposit = cr_areal * ssc * 0.85;
+
+    BenthicFilterStep {
+        tissue_ug_g_dry: c_new,
+        water_filtered_fraction: filtered_frac.clamp(0.0, 1.0),
+        valve_open_fraction: phi_open,
+        depuration_half_life_days: half_life,
+        days_to_clear_criterion: clear_days,
+        biodeposit_g_m2_day: biodeposit,
     }
 }
 
@@ -1238,5 +1506,63 @@ mod tests {
             step_dissolved_oxygen_column(7.5, 28.0, 1.40, 8.0, 0.3, 1.0, 3.0 * 86_400.0);
         assert!(do_floodplain < 1.5);
         assert!(do_mainstem > 6.5);
+    }
+
+    #[test]
+    fn post_scour_hysteresis_resets_mats_cleans_gravel_and_tracks_bivalve_depuration() {
+        let mut sc = SideCar::new(
+            vec![ArchetypeSlot::new(
+                "sav",
+                NicheEnvelope::default_for(ArchetypeKind::SubmergedMat),
+                0.85,
+            )],
+            None,
+        );
+        sc.tau_scour_pa = 10.0;
+        sc.vulnerable_redd_months = Some((4, 6));
+
+        let mut env = WaterEnvironment {
+            peak_bed_shear_pa: 18.0,
+            shields_mobilized: true,
+            month: Some(2), // Pre-spawn winter flood cleans gravel without redd mortality
+            climate_oni_c: 1.5,
+            ..WaterEnvironment::default()
+        };
+        let m1 = sc.tick_slow_clock(&env, 1.0);
+        assert!((m1.clean_spawning_gravel_state - 1.0).abs() < 1e-12);
+        assert_eq!(m1.days_since_scour, 0.0);
+        assert_eq!(m1.redd_scour_hazard, 0.0);
+        assert!(sc.slots[0].state <= 0.05 + 1e-12);
+        assert!(m1.climate_condition_multiplier < 1.0);
+
+        // Receding limb: gravel slowly accumulates fines while floodplain 17-day pulse peaks.
+        env.peak_bed_shear_pa = 2.0;
+        env.shields_mobilized = false;
+        env.continuous_inundation_days = 17.5;
+        let m2 = sc.tick_slow_clock(&env, 5.0);
+        assert!((m2.days_since_scour - 5.0).abs() < 1e-12);
+        assert!(m2.clean_spawning_gravel_state > 0.85 && m2.clean_spawning_gravel_state < 1.0);
+        assert!(m2.floodplain_zooplankton_pulse > 0.95);
+
+        // Bivalve biokinetic uptake & depuration: Selenium (slow ke=0.015/d -> t_1/2 ~ 46 d) vs Bacteria (fast ke=0.7/d -> t_1/2 ~ 1 d).
+        let clam_se = BenthicFilterParams {
+            biomass_g_dry_m2: 15.0,
+            clearance_m3_g_day_20c: 0.08,
+            salinity_min_psu: 2.0,
+            salinity_max_psu: 28.0,
+            pseudofeces_ssc_mg_l: 150.0,
+            hypoxia_do_mg_l: 2.0,
+            ku_l_g_day_20c: 0.04,
+            assimilation_efficiency: 0.65,
+            ingestion_g_g_day_20c: 0.15,
+            ke_per_day_20c: 0.015,
+            theta: 1.05,
+        };
+        let exposed = step_benthic_filter(
+            1.0, 2.0, 12.0, 20.0, 10.0, 35.0, 7.5, 2.5, 0.0, 5.0, &clam_se, 30.0,
+        );
+        assert!(exposed.tissue_ug_g_dry > 20.0);
+        assert!((exposed.depuration_half_life_days - (std::f64::consts::LN_2 / 0.015)).abs() < 0.1);
+        assert!(exposed.days_to_clear_criterion > 60.0);
     }
 }

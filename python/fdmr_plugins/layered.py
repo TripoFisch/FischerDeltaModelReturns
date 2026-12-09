@@ -201,6 +201,50 @@ def layer_at(levels: list[float], z: float) -> int:
     return occupied[-1] if occupied else 0
 
 
+def bend_loss_coeff(azimuth_deg: float, upstream_azimuth_deg: float) -> float:
+    """Map-derived headland/bend minor-loss coefficient K_bend (#293, ref:chow1959 ch. 16)."""
+    if not (math.isfinite(azimuth_deg) and math.isfinite(upstream_azimuth_deg)):
+        return 0.0
+    diff = (azimuth_deg - upstream_azimuth_deg) % 360.0
+    if diff > 180.0:
+        diff = 360.0 - diff
+    if diff == 0.0:
+        return 0.0
+    s2 = math.sin(0.5 * math.radians(diff)) ** 2
+    return 2.2 * s2 + 1.4 * s2 * s2
+
+
+def area_change_loss_coeff(a_up: float, a_dn: float) -> float:
+    """Borda-Carnot sudden expansion and contraction form-loss coefficient (#293, ref:chow1959 ch. 3)."""
+    if not (math.isfinite(a_up) and math.isfinite(a_dn)) or a_up <= 0.0 or a_dn <= 0.0:
+        return 0.0
+    if a_dn > a_up:
+        return (1.0 - a_up / a_dn) ** 2
+    if a_dn < a_up:
+        return 0.5 * (1.0 - a_dn / a_up)
+    return 0.0
+
+
+def configure_hardened_block(
+    block: object,
+    *,
+    scheme: str = "PortSplitMinmod",
+    form_drag: bool = True,
+    min_substep_s: float = 0.25,
+    ri_braked_exchange: bool = True,
+) -> object:
+    """Apply production hardening (#282, #289, #293) to a carved `fdmr_py.Layered` block."""
+    if hasattr(block, "set_transport_scheme"):
+        block.set_transport_scheme(scheme)
+    if hasattr(block, "set_form_drag"):
+        block.set_form_drag(bool(form_drag))
+    if hasattr(block, "set_min_substep"):
+        block.set_min_substep(float(min_substep_s))
+    if hasattr(block, "set_ri_braked_exchange"):
+        block.set_ri_braked_exchange(bool(ri_braked_exchange))
+    return block
+
+
 @dataclass
 class Coupled:
     """The network's solver and the block, joined at the block's landward ports."""

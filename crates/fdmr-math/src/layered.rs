@@ -91,6 +91,55 @@ const H_MIN: f64 = 0.01;
 /// The largest share of a cell-layer's water that entrainment or exchange
 /// may move in one step: they cannot overshoot (FDMR's choice).
 const MAX_SHARE: f64 = 0.5;
+/// Map-derived headland/bend minor-loss coefficient `K_bend` (`#293`,
+/// `ref:chow1959`, ch. 16) from heading deflection `d_theta` between
+/// `azimuth_deg` and `upstream_azimuth_deg`:
+/// `2.2 * sin^2(d_theta / 2) + 1.4 * sin^4(d_theta / 2)` (`0.0` when straight).
+#[must_use]
+pub fn bend_loss_coeff(azimuth_deg: f64, upstream_azimuth_deg: f64) -> f64 {
+    if !azimuth_deg.is_finite() || !upstream_azimuth_deg.is_finite() {
+        return 0.0;
+    }
+    let mut diff = (azimuth_deg - upstream_azimuth_deg).rem_euclid(360.0);
+    if diff > 180.0 {
+        diff = 360.0 - diff;
+    }
+    if diff == 0.0 {
+        return 0.0;
+    }
+    let s2 = (0.5 * diff.to_radians()).sin().powi(2);
+    2.2 * s2 + 1.4 * s2 * s2
+}
+
+/// Map-derived sudden expansion (Borda–Carnot `(1 - A_up / A_dn)^2`,
+/// `ref:chow1959`, ch. 3) and contraction (`0.5 * (1 - A_dn / A_up)`) form-loss
+/// coefficient (`#293`) across adjacent wet layer areas `a_up` and `a_dn` (m²).
+#[must_use]
+pub fn area_change_loss_coeff(a_up: f64, a_dn: f64) -> f64 {
+    if !a_up.is_finite() || !a_dn.is_finite() || a_up <= 0.0 || a_dn <= 0.0 {
+        return 0.0;
+    }
+    if a_dn > a_up {
+        let r = 1.0 - a_up / a_dn;
+        r * r
+    } else if a_dn < a_up {
+        0.5 * (1.0 - a_dn / a_up)
+    } else {
+        0.0
+    }
+}
+
+/// Tidally symmetric expansion/contraction form-loss coefficient (`#293`) across
+/// adjacent wet layer areas `a_left` and `a_right` (m²), eliminating flood-ebb
+/// Stokes rectification across constrictions while preserving cycle-mean head loss.
+#[must_use]
+pub fn symmetric_area_loss_coeff(a_left: f64, a_right: f64) -> f64 {
+    if !a_left.is_finite() || !a_right.is_finite() || a_left <= 0.0 || a_right <= 0.0 {
+        return 0.0;
+    }
+    0.5 * (area_change_loss_coeff(a_left, a_right) + area_change_loss_coeff(a_right, a_left))
+}
+
 /// Seawater's density at one atmosphere, kg/m³, at practical salinity `s`
 /// and temperature `t` (°C): the International Equation of State of
 /// Seawater 1980 at zero pressure (UNESCO 1981, ref:unesco1981). It gives
@@ -292,6 +341,9 @@ impl Column {
 pub struct Block {
     pub params: Params,
     transport_scheme: TransportScheme,
+    form_drag: bool,
+    min_substep_s: f64,
+    ri_braked_exchange: bool,
     #[cfg(test)]
     record_transport_trace: bool,
     cells: Vec<Cell>,
@@ -443,6 +495,9 @@ impl Block {
         Ok(Self {
             params,
             transport_scheme: TransportScheme::DonorCell,
+            form_drag: false,
+            min_substep_s: 0.0,
+            ri_braked_exchange: false,
             #[cfg(test)]
             record_transport_trace: false,
             cells,
@@ -473,6 +528,46 @@ impl Block {
     #[must_use]
     pub fn transport_scheme(&self) -> TransportScheme {
         self.transport_scheme
+    }
+
+    /// Enable or disable map-geometry bend and expansion/contraction form drag (`#293`).
+    pub fn set_form_drag(&mut self, enabled: bool) {
+        self.form_drag = enabled;
+    }
+
+    #[must_use]
+    pub fn form_drag(&self) -> bool {
+        self.form_drag
+    }
+
+    /// Set minimum Courant substep floor in seconds (`0.0` disables clamping; `#293`).
+    ///
+    /// # Errors
+    /// Negative or nonfinite `min_substep_s`.
+    pub fn set_min_substep(&mut self, min_substep_s: f64) -> Result<(), BlockError> {
+        if !min_substep_s.is_finite() || min_substep_s < 0.0 {
+            return Err(BlockError(
+                "min_substep_s must be finite and nonnegative".into(),
+            ));
+        }
+        self.min_substep_s = min_substep_s;
+        Ok(())
+    }
+
+    #[must_use]
+    pub fn min_substep(&self) -> f64 {
+        self.min_substep_s
+    }
+
+    /// Enable or disable Munk–Anderson Richardson braking on background vertical
+    /// scalar `exchange` (`#289`, `ref:munk1948`).
+    pub fn set_ri_braked_exchange(&mut self, enabled: bool) {
+        self.ri_braked_exchange = enabled;
+    }
+
+    #[must_use]
+    pub fn ri_braked_exchange(&self) -> bool {
+        self.ri_braked_exchange
     }
 
     /// Set every cell still, at `level`, its interfaces at `interfaces` (top
@@ -898,6 +993,13 @@ impl Block {
                 }
             }
         }
+        if self.min_substep_s > 0.0 {
+            let floor = self.min_substep_s.min(left);
+            if h < floor {
+                h = floor;
+                rep.unstable += 1;
+            }
+        }
         #[cfg(feature = "hydraulic-diagnostics")]
         if self.diagnostic.equal_partition {
             h = left / (left / h).ceil();
@@ -1023,6 +1125,25 @@ impl Block {
                 let per = f64::midpoint(l.perim[k], r.perim[k]);
                 if p.manning > 0.0 && per > 0.0 {
                     diag[k] += h * G * p.manning.powi(2) * u.abs() * (per / a).powf(4.0 / 3.0);
+                }
+                if self.form_drag && u != 0.0 {
+                    let kb_prev = face
+                        .prev
+                        .map_or(0.0, |pf| bend_loss_coeff(face.azimuth, self.faces[pf].azimuth));
+                    let kb_next = face
+                        .next
+                        .map_or(0.0, |nf| bend_loss_coeff(face.azimuth, self.faces[nf].azimuth));
+                    let k_bend = match (face.prev.is_some(), face.next.is_some()) {
+                        (true, true) => 0.5 * (kb_prev + kb_next),
+                        (true, false) => kb_prev,
+                        (false, true) => kb_next,
+                        (false, false) => 0.0,
+                    };
+                    let k_area = symmetric_area_loss_coeff(l.area[k], r.area[k]);
+                    let k_form = k_bend + k_area;
+                    if k_form > 0.0 {
+                        diag[k] += h * 0.5 * k_form * u.abs() / face.dx.max(1.0);
+                    }
                 }
                 #[cfg(feature = "hydraulic-diagnostics")]
                 if self.diagnostic.enabled {
@@ -1518,7 +1639,25 @@ impl Block {
                     self.tracer[c][k + 1] -= dye;
                 }
                 // Exchange: salt alone, never past the two layers' mean.
-                let ks = p.exchange
+                let base_exchange = if self.ri_braked_exchange && p.exchange > 0.0 {
+                    let h_pair = (self.area[c][k] + self.area[c][k + 1]) / bs;
+                    let ri_g = if du > 1e-6 {
+                        gp * 0.5 * h_pair / (du * du)
+                    } else if gp > 0.0 {
+                        1e6
+                    } else {
+                        0.0
+                    };
+                    crate::confluence::damped_transverse_diffusivity(
+                        p.exchange,
+                        ri_g,
+                        crate::confluence::MUNK_ANDERSON_BETA,
+                        crate::confluence::MUNK_ANDERSON_EXPONENT,
+                    )
+                } else {
+                    p.exchange
+                };
+                let ks = base_exchange
                     + if unstable {
                         p.instability_exchange
                     } else {
@@ -2024,3 +2163,75 @@ mod limited_transport_tests;
 
 #[cfg(test)]
 mod transport_trace;
+
+#[cfg(test)]
+mod form_drag_tests {
+    use super::*;
+
+    #[test]
+    fn straight_prismatic_channel_has_zero_form_loss() {
+        assert_eq!(bend_loss_coeff(75.0, 75.0), 0.0);
+        assert_eq!(bend_loss_coeff(0.0, 360.0), 0.0);
+        assert_eq!(area_change_loss_coeff(1200.0, 1200.0), 0.0);
+    }
+
+    #[test]
+    fn sharp_bend_and_squeeze_match_borda_carnot_and_idelchik_laws() {
+        // 90 deg bend: sin^2(45) = 0.5 -> 2.2 * 0.5 + 1.4 * 0.25 = 1.45
+        let kb = bend_loss_coeff(10.0, 280.0);
+        assert!((kb - 1.45).abs() < 1e-12);
+        // 2:1 expansion: (1 - 0.5)^2 = 0.25
+        assert!((area_change_loss_coeff(500.0, 1000.0) - 0.25).abs() < 1e-12);
+        // 2:1 contraction: 0.5 * (1 - 0.5) = 0.25
+        assert!((area_change_loss_coeff(1000.0, 500.0) - 0.25).abs() < 1e-12);
+    }
+
+    #[test]
+    fn substep_floor_prevents_micro_subcycling_and_counts_instability() {
+        let cells = vec![Cell {
+            section: Section::rectangular(-5.0, 100.0, 10.0),
+            length: 10.0,
+        }];
+        let faces = vec![
+            Face {
+                from: End::Port(0),
+                to: End::Cell(0),
+                dx: 1.0,
+                azimuth: 90.0,
+                prev: None,
+                next: Some(1),
+            },
+            Face {
+                from: End::Cell(0),
+                to: End::Port(1),
+                dx: 1.0,
+                azimuth: 170.0,
+                prev: Some(0),
+                next: None,
+            },
+        ];
+        let mut blk = Block::new(Params::default(), cells, faces, 2).unwrap();
+        blk.set_still(0.0, &[-2.5], &[1.0, 30.0]).unwrap();
+        blk.set_form_drag(true);
+        blk.set_min_substep(0.25).unwrap();
+        blk.set_ri_braked_exchange(true);
+        assert!(blk.form_drag());
+        assert!((blk.min_substep() - 0.25).abs() < 1e-12);
+        assert!(blk.ri_braked_exchange());
+        let b = vec![
+            Boundary::Level {
+                level: 0.2,
+                interfaces: vec![-2.5],
+                salinity: vec![1.0, 30.0],
+            },
+            Boundary::Level {
+                level: -0.2,
+                interfaces: vec![-2.5],
+                salinity: vec![1.0, 30.0],
+            },
+        ];
+        let rep = blk.try_advance(1.0, &b, &b, (15.0, 0.0), (15.0, 0.0)).unwrap();
+        assert_eq!(rep.substeps, 4);
+        assert!(rep.unstable >= 4);
+    }
+}
