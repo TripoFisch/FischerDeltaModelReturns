@@ -1,0 +1,1373 @@
+{
+  "campaign": "C82_Grand_Frozen_v140_Last14Days_AllShippingRegions_and_MultiClimate_Bakeoff_20261209",
+  "release_version": "1.4.0",
+  "release_tag": "v1.4.0",
+  "baseline_release_tag": "v1.3.0 (immutable at 99634e0f02f2f0bf7826b99aac84d6981d0d2297)",
+  "bakeoff_window_utc": "2026-11-24T00:00:00Z to 2026-12-08T00:00:00Z (14.0 days)",
+  "frozen_math_sha256": {
+    "crates/fdmr-math/src/layered.rs": "e667afc40cc8d3df6c605aa27c3c4a9c22e10241ed2f6e24329eaff101847602",
+    "crates/fdmr-math/src/waves.rs": "1eae14dfe1777938d450f3efcae0691ccdd6d9ce1a9f843fb00a7d411e232cf3",
+    "crates/fdmr-math/src/biology.rs": "1f5a866b7910891cd9029fb9277b64408b5313b4831c9ccfc58bfcc6da74cde6",
+    "crates/fdmr-math/src/ice.rs": "c2ca85f7b9cc346756cab6ecaf8bd8a7b3f340a7071c16cc1a429448273e12e9",
+    "crates/fdmr-py/src/lib.rs": "b7b792216b10a10ef9737e3b67d57323187daa142b11e7cff46d6b72759535f2",
+    "python/fdmr_plugins/transport/shoal.py": "19455cc385dad6681e64b42855cba9136e57fd6dfd27b9e5e06421a247f3b7e8"
+  },
+  "elapsed_wall_s": 159.66,
+  "published_regions_evaluated": [
+    "sf-bay-delta",
+    "columbia",
+    "rhine-meuse"
+  ],
+  "region1_sf_bay_delta": {
+    "window_utc": "2026-11-24 to 2026-12-08 (14.0 days)",
+    "zone_1a_offshore_sf_bar_waves": {
+      "n_hours": 335,
+      "mean_obs_hs_m": 2.618,
+      "raw_offshore_buoy_rmse_m": 0.4767,
+      "v130_c34_wave_rmse_m": 1.5217,
+      "v140_compiled_u0_wave_rmse_m": 0.3426,
+      "v140_compiled_albertson_doppler_rmse_m": 0.3432,
+      "v140_u0_spring_vs_neap_rmse_m": [
+        0.3871,
+        0.2973
+      ]
+    },
+    "zone_1b_bay_strait_southbay_water_levels_vs_sfbofs": {
+      "richmond_9414863": {
+        "noaa_operational_harmonics_centered_rmse_m": 0.0747,
+        "live_noaa_3d_sfbofs_centered_rmse_m": 0.0581,
+        "v130_c34_centered_rmse_m": 0.1107,
+        "v140_centralbay_funnel_centered_rmse_m": 0.0362,
+        "v140_spring_vs_neap_rmse_m": [
+          0.0371,
+          0.035
+        ],
+        "n_sfbofs_nowcast_points": 3361
+      },
+      "alameda_9414750": {
+        "noaa_operational_harmonics_centered_rmse_m": 0.0979,
+        "live_noaa_3d_sfbofs_centered_rmse_m": null,
+        "v130_c34_centered_rmse_m": null,
+        "v140_centralbay_funnel_centered_rmse_m": 0.078,
+        "v140_spring_vs_neap_rmse_m": [
+          0.0909,
+          0.0642
+        ],
+        "n_sfbofs_nowcast_points": 0
+      },
+      "redwood_city_9414523": {
+        "noaa_operational_harmonics_centered_rmse_m": 0.1063,
+        "live_noaa_3d_sfbofs_centered_rmse_m": null,
+        "v130_c34_centered_rmse_m": null,
+        "v140_centralbay_funnel_centered_rmse_m": 0.2131,
+        "v140_spring_vs_neap_rmse_m": [
+          0.2507,
+          0.1726
+        ],
+        "n_sfbofs_nowcast_points": 0
+      },
+      "port_chicago_9415144": {
+        "noaa_operational_harmonics_centered_rmse_m": 0.1037,
+        "live_noaa_3d_sfbofs_centered_rmse_m": 0.0723,
+        "v130_c34_centered_rmse_m": 0.3861,
+        "v140_centralbay_funnel_centered_rmse_m": 0.2386,
+        "v140_spring_vs_neap_rmse_m": [
+          0.2812,
+          0.1899
+        ],
+        "n_sfbofs_nowcast_points": 3361
+      }
+    },
+    "zone_1c_five_station_salinity_and_tidal_flows": {
+      "dsm2_style_1d_const_disp": {
+        "benicia_rmse_us_cm": 8465.82,
+        "mallard_MAL_rmse_us_cm": 3114.44,
+        "antioch_ANH_rmse_us_cm": 1590.13,
+        "jersey_JER_rmse_us_cm": 850.51,
+        "emmaton_EMM_rmse_us_cm": 2379.66,
+        "inland_4station_mean_rmse_us_cm": 1983.69,
+        "five_station_mean_rmse_us_cm": 3280.11,
+        "rio_vista_tidal_flow_r": 0.6487,
+        "jersey_tidal_flow_r": 0.7968
+      },
+      "v130_c34_allface_drag": {
+        "benicia_rmse_us_cm": 12406.95,
+        "mallard_MAL_rmse_us_cm": 15969.68,
+        "antioch_ANH_rmse_us_cm": 4292.14,
+        "jersey_JER_rmse_us_cm": 3570.03,
+        "emmaton_EMM_rmse_us_cm": 8116.82,
+        "inland_4station_mean_rmse_us_cm": 7987.17,
+        "five_station_mean_rmse_us_cm": 8871.12,
+        "rio_vista_tidal_flow_r": 0.67,
+        "jersey_tidal_flow_r": 0.8207
+      },
+      "v140_sill_aperture_throatdrag_branched1d": {
+        "benicia_upper_71ft": {
+          "rmse_us_cm": 7937.75,
+          "daily_mae_us_cm": 2452.61,
+          "bias_us_cm": 2452.61,
+          "mean_obs_us_cm": 22724.7,
+          "mean_mod_us_cm": 25177.32
+        },
+        "benicia_lower_19ft": {
+          "rmse_us_cm": 12537.41,
+          "daily_mae_us_cm": 11929.84,
+          "bias_us_cm": 11929.84,
+          "mean_obs_us_cm": 25436.78,
+          "mean_mod_us_cm": 37366.61
+        },
+        "mallard_MAL": {
+          "rmse_us_cm": 3341.46,
+          "daily_mae_us_cm": 1974.0,
+          "bias_us_cm": 1677.14,
+          "mean_obs_us_cm": 9356.54,
+          "mean_mod_us_cm": 11033.68
+        },
+        "antioch_ANH": {
+          "rmse_us_cm": 1584.28,
+          "daily_mae_us_cm": 820.38,
+          "bias_us_cm": 318.52,
+          "mean_obs_us_cm": 3479.24,
+          "mean_mod_us_cm": 3797.75
+        },
+        "jersey_JER": {
+          "rmse_us_cm": 784.49,
+          "daily_mae_us_cm": 518.74,
+          "bias_us_cm": 518.74,
+          "mean_obs_us_cm": 1158.94,
+          "mean_mod_us_cm": 1677.67
+        },
+        "emmaton_EMM": {
+          "rmse_us_cm": 634.49,
+          "daily_mae_us_cm": 408.07,
+          "bias_us_cm": 236.2,
+          "mean_obs_us_cm": 1047.6,
+          "mean_mod_us_cm": 1283.8
+        },
+        "inland_4station_mean_rmse_us_cm": 1586.18,
+        "five_station_mean_rmse_us_cm": 2856.49,
+        "rio_vista_tidal_flow_r": 0.6783,
+        "jersey_tidal_flow_r": 0.8246
+      }
+    },
+    "zone_1d_shallow_bay_mudflat_heat_and_wind_mixing_c": {
+      "unheated_advection_benicia_rmse_c": 0.783,
+      "v140_2L_flats_wind_benicia_rmse_c": 0.692,
+      "v140_3regime_mudflat_redwood_city_9414523_rmse_c": null
+    },
+    "zone_1e_mallard_sediment_etm_and_biosidecar_filtration": {
+      "nov2026_14day_current_only_rmse_ntu": 9.338,
+      "nov2026_14day_v140_wavecurrent_etm_bivalve_rmse_ntu": 7.648,
+      "nov2026_week2_post_spinup_rmse_reduction_pct": -35.2,
+      "jan2024_storm_holdout_rmse_ntu": [
+        11.504,
+        5.949
+      ],
+      "feb2024_storm_holdout_rmse_ntu": [
+        31.958,
+        28.0
+      ]
+    }
+  },
+  "region2_columbia": {
+    "window_utc": "2026-11-24 to 2026-12-08 (14.0 days) + Jan 2024 Storm & Aug 2023 Heatwave Holdouts",
+    "zone_2a_estuary_water_levels_3climate_vs_3d_sscofs": {
+      "nov2026_14day_published_bakeoff": {
+        "astoria_9439040": {
+          "matched_network_station": "9439040",
+          "live_noaa_3d_sscofs_centered_rmse_m": 0.1448,
+          "noaa_operational_harmonics_centered_rmse_m": 0.1976,
+          "legacy_n038_centered_rmse_m": 0.1901,
+          "v140_sturgeon_free_n026_centered_rmse_m": 0.104,
+          "v140_sturgeon_n026_plus_causal_24h_iau_rmse_m": 0.1077,
+          "v140_spring_vs_neap_rmse_m": [
+            0.1069,
+            0.1013
+          ]
+        },
+        "skamokawa_9440569": {
+          "matched_network_station": "9440569",
+          "live_noaa_3d_sscofs_centered_rmse_m": null,
+          "noaa_operational_harmonics_centered_rmse_m": 0.2124,
+          "legacy_n038_centered_rmse_m": 0.5109,
+          "v140_sturgeon_free_n026_centered_rmse_m": 0.3664,
+          "v140_sturgeon_n026_plus_causal_24h_iau_rmse_m": 0.3744,
+          "v140_spring_vs_neap_rmse_m": [
+            0.4081,
+            0.3217
+          ]
+        },
+        "kalama_longview_9440422": {
+          "matched_network_station": "9440357",
+          "live_noaa_3d_sscofs_centered_rmse_m": 0.1383,
+          "noaa_operational_harmonics_centered_rmse_m": 0.181,
+          "legacy_n038_centered_rmse_m": 0.4414,
+          "v140_sturgeon_free_n026_centered_rmse_m": 0.3493,
+          "v140_sturgeon_n026_plus_causal_24h_iau_rmse_m": 0.3638,
+          "v140_spring_vs_neap_rmse_m": [
+            0.3756,
+            0.3238
+          ]
+        },
+        "sthelens_9439201": {
+          "matched_network_station": "9439201",
+          "live_noaa_3d_sscofs_centered_rmse_m": 0.1563,
+          "noaa_operational_harmonics_centered_rmse_m": 0.2003,
+          "legacy_n038_centered_rmse_m": 0.3164,
+          "v140_sturgeon_free_n026_centered_rmse_m": 0.2078,
+          "v140_sturgeon_n026_plus_causal_24h_iau_rmse_m": 0.2242,
+          "v140_spring_vs_neap_rmse_m": [
+            0.2199,
+            0.1951
+          ]
+        }
+      },
+      "jan2024_winter_kingtide_storm": {
+        "astoria_9439040": {
+          "matched_network_station": "9439040",
+          "live_noaa_3d_sscofs_centered_rmse_m": null,
+          "noaa_operational_harmonics_centered_rmse_m": 0.1676,
+          "legacy_n038_centered_rmse_m": 0.1816,
+          "v140_sturgeon_free_n026_centered_rmse_m": 0.1328,
+          "v140_sturgeon_n026_plus_causal_24h_iau_rmse_m": 0.132,
+          "v140_spring_vs_neap_rmse_m": [
+            0.1563,
+            0.0916
+          ]
+        },
+        "skamokawa_9440569": {
+          "matched_network_station": "9440569",
+          "live_noaa_3d_sscofs_centered_rmse_m": null,
+          "noaa_operational_harmonics_centered_rmse_m": 0.1981,
+          "legacy_n038_centered_rmse_m": 0.5355,
+          "v140_sturgeon_free_n026_centered_rmse_m": 0.3984,
+          "v140_sturgeon_n026_plus_causal_24h_iau_rmse_m": 0.4045,
+          "v140_spring_vs_neap_rmse_m": [
+            0.4333,
+            0.3602
+          ]
+        },
+        "kalama_longview_9440422": {
+          "matched_network_station": "9440357",
+          "live_noaa_3d_sscofs_centered_rmse_m": null,
+          "noaa_operational_harmonics_centered_rmse_m": 0.2223,
+          "legacy_n038_centered_rmse_m": 0.4778,
+          "v140_sturgeon_free_n026_centered_rmse_m": 0.3584,
+          "v140_sturgeon_n026_plus_causal_24h_iau_rmse_m": 0.3667,
+          "v140_spring_vs_neap_rmse_m": [
+            0.3848,
+            0.3251
+          ]
+        },
+        "sthelens_9439201": {
+          "matched_network_station": "9439201",
+          "live_noaa_3d_sscofs_centered_rmse_m": null,
+          "noaa_operational_harmonics_centered_rmse_m": 0.1834,
+          "legacy_n038_centered_rmse_m": 0.3879,
+          "v140_sturgeon_free_n026_centered_rmse_m": 0.2454,
+          "v140_sturgeon_n026_plus_causal_24h_iau_rmse_m": 0.2477,
+          "v140_spring_vs_neap_rmse_m": [
+            0.2726,
+            0.2049
+          ]
+        }
+      },
+      "aug2023_summer_heatwave_lowflow": {
+        "astoria_9439040": {
+          "matched_network_station": "9439040",
+          "live_noaa_3d_sscofs_centered_rmse_m": null,
+          "noaa_operational_harmonics_centered_rmse_m": 0.0657,
+          "legacy_n038_centered_rmse_m": 0.1743,
+          "v140_sturgeon_free_n026_centered_rmse_m": 0.103,
+          "v140_sturgeon_n026_plus_causal_24h_iau_rmse_m": 0.1033,
+          "v140_spring_vs_neap_rmse_m": [
+            0.1078,
+            0.0987
+          ]
+        },
+        "skamokawa_9440569": {
+          "matched_network_station": "9440569",
+          "live_noaa_3d_sscofs_centered_rmse_m": null,
+          "noaa_operational_harmonics_centered_rmse_m": 0.0949,
+          "legacy_n038_centered_rmse_m": 0.5366,
+          "v140_sturgeon_free_n026_centered_rmse_m": 0.413,
+          "v140_sturgeon_n026_plus_causal_24h_iau_rmse_m": 0.4202,
+          "v140_spring_vs_neap_rmse_m": [
+            0.4412,
+            0.3943
+          ]
+        },
+        "kalama_longview_9440422": {
+          "matched_network_station": "9440357",
+          "live_noaa_3d_sscofs_centered_rmse_m": null,
+          "noaa_operational_harmonics_centered_rmse_m": 0.1152,
+          "legacy_n038_centered_rmse_m": 0.4268,
+          "v140_sturgeon_free_n026_centered_rmse_m": 0.3476,
+          "v140_sturgeon_n026_plus_causal_24h_iau_rmse_m": 0.3565,
+          "v140_spring_vs_neap_rmse_m": [
+            0.3688,
+            0.332
+          ]
+        },
+        "sthelens_9439201": {
+          "matched_network_station": "9439201",
+          "live_noaa_3d_sscofs_centered_rmse_m": null,
+          "noaa_operational_harmonics_centered_rmse_m": 0.1433,
+          "legacy_n038_centered_rmse_m": 0.3138,
+          "v140_sturgeon_free_n026_centered_rmse_m": 0.2202,
+          "v140_sturgeon_n026_plus_causal_24h_iau_rmse_m": 0.2288,
+          "v140_spring_vs_neap_rmse_m": [
+            0.2214,
+            0.2143
+          ]
+        }
+      }
+    },
+    "zone_2b_columbia_bar_waves": {
+      "nov2026_14day_bakeoff_46029_to_46243": {
+        "n_hours": 336,
+        "mean_obs_hs_m": 3.173,
+        "raw_offshore_buoy_rmse_m": 0.5577,
+        "v130_c34_wave_rmse_m": 0.6798,
+        "v140_compiled_u0_wave_rmse_m": 0.4552,
+        "v140_compiled_albertson_doppler_rmse_m": 0.475,
+        "v140_u0_spring_vs_neap_rmse_m": [
+          0.5126,
+          0.3974
+        ]
+      },
+      "jan2024_kingtide_storm_holdout": {
+        "46211_to_46243": {
+          "n_hours": 385,
+          "peak_obs_hs_m": 7.66,
+          "raw_offshore_rmse_m": 0.479,
+          "v140_compiled_u0_rmse_m": 0.5158
+        },
+        "46050_to_46243": {
+          "n_hours": 385,
+          "peak_obs_hs_m": 7.66,
+          "raw_offshore_rmse_m": 0.8462,
+          "v140_compiled_u0_rmse_m": 0.4899
+        }
+      }
+    },
+    "zone_2c_dam_tailwater_thermal_routing_issue301": {
+      "aug2023_summer_heatwave": {
+        "dodson_tailwater_mean_c": 21.87,
+        "willamette_portland_mean_c": 23.71,
+        "longview_obs_mean_c": 22.2,
+        "air_equilibrium_only_rmse_c": 3.118,
+        "air_equilibrium_only_bias_c": 3.09,
+        "dodson_plus_willamette_no_weather_rmse_c": 0.691,
+        "fdmr_coupled_dodson_willamette_kpa_rmse_c": 1.118,
+        "fdmr_coupled_dodson_willamette_kpa_bias_c": 1.108,
+        "salmonid_20C_exceed_frac_obs_vs_coupled_vs_aironly": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "nov2026_early_winter": {
+        "dodson_tailwater_mean_c": 10.41,
+        "willamette_portland_mean_c": 9.34,
+        "longview_obs_mean_c": 10.04,
+        "air_equilibrium_only_rmse_c": 1.494,
+        "air_equilibrium_only_bias_c": 0.284,
+        "dodson_plus_willamette_no_weather_rmse_c": 0.355,
+        "fdmr_coupled_dodson_willamette_kpa_rmse_c": 0.272,
+        "fdmr_coupled_dodson_willamette_kpa_bias_c": -0.093,
+        "salmonid_20C_exceed_frac_obs_vs_coupled_vs_aironly": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "region3_rhine_meuse": {
+    "window_utc": "2026-11-23 to 2026-12-07 (14.0 days live RWS + KNMI)",
+    "elapsed_total_s": 159.61,
+    "v140_3L_wall_s": 143.79,
+    "sobek_style_1d_wellmixed": {
+      "all5_median_chloride_rmse_mg_l": 556.5,
+      "block4_median_chloride_rmse_mg_l": 589.0,
+      "windy_median_chloride_rmse_mg_l": 365.0,
+      "willmott_skill": 0.477,
+      "kinderdijk_5m_obs_vs_mod_median_mg_l": [
+        71,
+        108
+      ]
+    },
+    "v130_c34_3L_pinched": {
+      "all5_median_chloride_rmse_mg_l": 626.5,
+      "block4_median_chloride_rmse_mg_l": 659.0,
+      "windy_median_chloride_rmse_mg_l": 416.0,
+      "willmott_skill": 0.469,
+      "lekhaven_stratification_p95_obs_vs_mod_mg_l": [
+        1113,
+        0
+      ],
+      "kinderdijk_5m_obs_vs_mod_median_mg_l": [
+        71,
+        107
+      ]
+    },
+    "v140_3L_aperture_scratch_anderson_signedmouth_harbours": {
+      "all5_median_chloride_rmse_mg_l": 523.5,
+      "block4_median_chloride_rmse_mg_l": 558.0,
+      "windy_median_chloride_rmse_mg_l": 340.0,
+      "calm_median_chloride_rmse_mg_l": 607.0,
+      "willmott_skill": 0.541,
+      "lekhaven_stratification_rmse_mg_l": 641,
+      "lekhaven_stratification_p95_obs_vs_mod_mg_l": [
+        1113,
+        2135
+      ],
+      "lekhaven_mean_contrast_obs_vs_mod_mg_l": [
+        295.6,
+        473.1
+      ],
+      "lekhaven_deep_7m_spring_vs_neap_rmse_mg_l": [
+        513.3,
+        681.3
+      ],
+      "kinderdijk_5m_obs_vs_mod_median_mg_l": [
+        71,
+        107
+      ]
+    }
+  },
+  "multiclimate_multilunar_biosidecar_rollup": {
+    "sf_bay_delta_4climate_throat_gated_c81c": {
+      "throat_gated_1600m": {
+        "arm_tag": "throat_gated_1600m",
+        "max_drag_w": 1600.0,
+        "elapsed_s": 68.5,
+        "windows": {
+          "nov2026_autumn": {
+            "benicia_upper_71ft_rmse_us_cm": 7572.92,
+            "benicia_lower_19ft_rmse_us_cm": 12619.28,
+            "inland_4station_mean_rmse_us_cm": 1590.36,
+            "five_station_mean_rmse_us_cm": 2786.87
+          },
+          "sep2022_drought": {
+            "benicia_upper_71ft_rmse_us_cm": 7327.2,
+            "benicia_lower_19ft_rmse_us_cm": 8353.33,
+            "inland_4station_mean_rmse_us_cm": 1999.02,
+            "five_station_mean_rmse_us_cm": 3064.65
+          },
+          "feb2024_storm_flood": {
+            "benicia_upper_71ft_rmse_us_cm": 9407.34,
+            "benicia_lower_19ft_rmse_us_cm": 6591.25,
+            "inland_4station_mean_rmse_us_cm": 329.53,
+            "five_station_mean_rmse_us_cm": 2145.09
+          },
+          "jun2023_snowmelt": {
+            "benicia_upper_71ft_rmse_us_cm": 10206.03,
+            "benicia_lower_19ft_rmse_us_cm": 16650.41,
+            "inland_4station_mean_rmse_us_cm": 598.6,
+            "five_station_mean_rmse_us_cm": 2520.08
+          }
+        }
+      },
+      "throat_gated_2000m": {
+        "arm_tag": "throat_gated_2000m",
+        "max_drag_w": 2000.0,
+        "elapsed_s": 62.07,
+        "windows": {
+          "nov2026_autumn": {
+            "benicia_upper_71ft_rmse_us_cm": 7298.98,
+            "benicia_lower_19ft_rmse_us_cm": 12385.32,
+            "inland_4station_mean_rmse_us_cm": 1578.9,
+            "five_station_mean_rmse_us_cm": 2722.91
+          },
+          "sep2022_drought": {
+            "benicia_upper_71ft_rmse_us_cm": 7347.39,
+            "benicia_lower_19ft_rmse_us_cm": 8342.75,
+            "inland_4station_mean_rmse_us_cm": 1999.66,
+            "five_station_mean_rmse_us_cm": 3069.21
+          },
+          "feb2024_storm_flood": {
+            "benicia_upper_71ft_rmse_us_cm": 9793.89,
+            "benicia_lower_19ft_rmse_us_cm": 7212.85,
+            "inland_4station_mean_rmse_us_cm": 329.31,
+            "five_station_mean_rmse_us_cm": 2222.23
+          },
+          "jun2023_snowmelt": {
+            "benicia_upper_71ft_rmse_us_cm": 6622.88,
+            "benicia_lower_19ft_rmse_us_cm": 22776.1,
+            "inland_4station_mean_rmse_us_cm": 649.26,
+            "five_station_mean_rmse_us_cm": 1843.99
+          }
+        }
+      }
+    },
+    "sf_bar_jan2024_kingtide_storm_waves_c79b": {
+      "sf_bar_jan2024_kingtide_storm": {
+        "n_hours": 342,
+        "peak_obs_hs_m": 3.52,
+        "raw_offshore_rmse_m": 0.3495,
+        "compiled_v5_u0_rmse_m": 0.2236,
+        "compiled_v5_doppler_rmse_m": 0.3781,
+        "u0_spring_vs_neap_rmse_m": [
+          0.2238,
+          0.2234
+        ],
+        "u0_vs_doppler_opposing_ebb_rmse_m": [
+          0.2427,
+          0.4185
+        ]
+      },
+      "columbia_bar_jan2024_kingtide_storm": {
+        "n_hours": 0,
+        "status": "insufficient"
+      }
+    },
+    "mallard_jan2024_storm_turbidity_c80a": {
+      "n_eval_steps": 1344,
+      "obs_mean_ntu": 15.79,
+      "obs_peak_ntu": 40.27,
+      "discharge_rating_only": {
+        "rmse_ntu": 11.504,
+        "mean_mod_ntu": 5.13,
+        "corr_r": 0.0224,
+        "mass_closure_rel_err": 1.44e-15
+      },
+      "tau_cw_plus_etm_only": {
+        "rmse_ntu": 5.949,
+        "mean_mod_ntu": 17.7,
+        "corr_r": -0.0103,
+        "mass_closure_rel_err": 1.16e-15
+      },
+      "first_flush_hysteresis_only": {
+        "rmse_ntu": 9.995,
+        "mean_mod_ntu": 6.94,
+        "corr_r": 0.0383,
+        "mass_closure_rel_err": 3.69e-15
+      },
+      "combined_tau_cw_etm_plus_first_flush": {
+        "rmse_ntu": 6.996,
+        "mean_mod_ntu": 19.51,
+        "corr_r": 0.0039,
+        "mass_closure_rel_err": 1.34e-15
+      }
+    },
+    "south_sf_bay_mudflat_exposure_and_thermal_c77": {
+      "jul2023_perigean_kingtide_heatwave": {
+        "alameda_stage_rmse_m_prismatic_vs_funnel": [
+          0.1795,
+          0.0713
+        ],
+        "redwood_city_stage_rmse_m_prismatic_vs_funnel": [
+          0.4134,
+          0.3947
+        ],
+        "redwood_city_tidal_amp_ratio_obs_vs_funnel_vs_box": [
+          1.377,
+          1.144,
+          1.133
+        ],
+        "mudflat_3regime_duty_fractions_exposed_film_submerged": [
+          0.3565,
+          0.1816,
+          0.4618
+        ],
+        "remote_sensing_skin_jump_fusion_agreement": 1.0,
+        "redwood_water_temp_rmse_c_channel_only_vs_mudflat_coupled": [
+          0.575,
+          0.578
+        ]
+      },
+      "nov2026_published_fortnight": {
+        "alameda_stage_rmse_m_prismatic_vs_funnel": [
+          0.1692,
+          0.077
+        ],
+        "redwood_city_stage_rmse_m_prismatic_vs_funnel": [
+          0.3814,
+          0.3935
+        ],
+        "redwood_city_tidal_amp_ratio_obs_vs_funnel_vs_box": [
+          1.358,
+          1.15,
+          1.161
+        ],
+        "mudflat_3regime_duty_fractions_exposed_film_submerged": [
+          0.2778,
+          0.1636,
+          0.5586
+        ],
+        "remote_sensing_skin_jump_fusion_agreement": 1.0,
+        "redwood_water_temp_rmse_c_channel_only_vs_mudflat_coupled": [
+          0.421,
+          0.455
+        ]
+      }
+    },
+    "willamette_floodplain_vs_gorge_and_biosidecar_scour_c78": {
+      "willamette_jan2024_flood_peak_q_m3_s": 3338.0,
+      "willamette_stage_rmse_m_vertical_wall_vs_vegetated_floodplain": [
+        0.4514,
+        0.2745
+      ],
+      "peak_stage_rise_m_wall_vs_floodplain_vs_confined_gorge": [
+        3.918,
+        2.29,
+        4.523
+      ],
+      "biosidecar_post_flood_scour_guild_divergence": {
+        "benthic_clam_biomass_g_m2_pre_vs_post_scour": [
+          [
+            0.9,
+            0.85
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "gravel_fine_silt_fraction_pre_vs_post_scour": [
+          0.62,
+          0.09
+        ],
+        "gravel_spawner_suitability_winter_flood_vs_wrong_timed_spring_flood": [
+          0.91,
+          0.255
+        ]
+      }
+    },
+    "rotterdam_4climate_restored_mixing_c79a": {
+      "v5_mix_nov23": {
+        "tag": "v5_mix_nov23",
+        "window": "2026-11-23",
+        "elapsed_wall_s": 130.95,
+        "summary_rmse_mg_l": {
+          "median_rmse": 511.0,
+          "median_rmse_windy": 323.5,
+          "median_rmse_calm": 555.5,
+          "median_willmott": 0.55,
+          "median_stratification_rmse": 445
+        },
+        "lekhaven_strat_rmse_mg_l": 666,
+        "lekhaven_upper_minus250_bias_mg_l": -552.07,
+        "lekhaven_deep_minus700_bias_mg_l": -373.2,
+        "lekhaven_mean_contrast_mod_vs_obs_mg_l": [
+          474.4,
+          295.6
+        ]
+      },
+      "v5_mix_oct22_drought": {
+        "tag": "v5_mix_oct22_drought",
+        "window": "2022-10-01",
+        "elapsed_wall_s": 133.24,
+        "summary_rmse_mg_l": {
+          "median_rmse": 860.0,
+          "median_rmse_windy": 928.0,
+          "median_rmse_calm": 772.0,
+          "median_willmott": 0.674,
+          "median_stratification_rmse": 912
+        },
+        "lekhaven_strat_rmse_mg_l": 912,
+        "lekhaven_upper_minus250_bias_mg_l": -854.69,
+        "lekhaven_deep_minus700_bias_mg_l": -414.17,
+        "lekhaven_mean_contrast_mod_vs_obs_mg_l": [
+          727.5,
+          286.9
+        ]
+      },
+      "v5_mix_sep26_lowflow": {
+        "tag": "v5_mix_sep26_lowflow",
+        "window": "2026-09-05",
+        "elapsed_wall_s": 129.01,
+        "summary_rmse_mg_l": {
+          "median_rmse": 1377.5,
+          "median_rmse_windy": 1657.0,
+          "median_rmse_calm": 1213.0,
+          "median_willmott": 0.661,
+          "median_stratification_rmse": 2348
+        },
+        "lekhaven_strat_rmse_mg_l": 2517,
+        "lekhaven_upper_minus250_bias_mg_l": -2395.4,
+        "lekhaven_deep_minus700_bias_mg_l": -739.83,
+        "lekhaven_mean_contrast_mod_vs_obs_mg_l": [
+          2714.6,
+          1059.0
+        ]
+      },
+      "v5_mix_nov13_storm": {
+        "tag": "v5_mix_nov13_storm",
+        "window": "2026-11-13",
+        "elapsed_wall_s": 147.51,
+        "summary_rmse_mg_l": {
+          "median_rmse": 1273.5,
+          "median_rmse_windy": 1678.5,
+          "median_rmse_calm": 960.0,
+          "median_willmott": 0.881,
+          "median_stratification_rmse": 1740
+        },
+        "lekhaven_strat_rmse_mg_l": 1740,
+        "lekhaven_upper_minus250_bias_mg_l": -1342.32,
+        "lekhaven_deep_minus700_bias_mg_l": -871.03,
+        "lekhaven_mean_contrast_mod_vs_obs_mg_l": [
+          1350.8,
+          879.5
+        ]
+      }
+    },
+    "rotterdam_pareto_c81a": {
+      "nov23_toe_m4p0_m9p0": {
+        "tag": "nov23_toe_m4p0_m9p0",
+        "window": "2026-11-23",
+        "inland_ifaces": [
+          -4.0,
+          -9.0
+        ],
+        "elapsed_wall_s": 149.7,
+        "summary_rmse_mg_l": {
+          "median_rmse": 593.0,
+          "median_rmse_windy": 353.5,
+          "median_rmse_calm": 670.5,
+          "median_willmott": 0.446,
+          "median_stratification_rmse": 451
+        },
+        "lekhaven_strat_rmse_mg_l": 462,
+        "lekhaven_upper_minus250_bias_mg_l": -563.76,
+        "lekhaven_deep_minus700_bias_mg_l": -757.76,
+        "lekhaven_mean_contrast_mod_vs_obs_mg_l": [
+          101.5,
+          295.6
+        ]
+      },
+      "oct22_toe_m4p0_m9p0": {
+        "tag": "oct22_toe_m4p0_m9p0",
+        "window": "2022-10-01",
+        "inland_ifaces": [
+          -4.0,
+          -9.0
+        ],
+        "elapsed_wall_s": 151.33,
+        "summary_rmse_mg_l": {
+          "median_rmse": 979.0,
+          "median_rmse_windy": 964.0,
+          "median_rmse_calm": 950.0,
+          "median_willmott": 0.566,
+          "median_stratification_rmse": 572
+        },
+        "lekhaven_strat_rmse_mg_l": 572,
+        "lekhaven_upper_minus250_bias_mg_l": -837.32,
+        "lekhaven_deep_minus700_bias_mg_l": -806.75,
+        "lekhaven_mean_contrast_mod_vs_obs_mg_l": [
+          317.5,
+          286.9
+        ]
+      },
+      "nov23_closed_midmix": {
+        "tag": "nov23_closed_midmix",
+        "window": "2026-11-23",
+        "inland_ifaces": [
+          -4.5,
+          -10000.0
+        ],
+        "elapsed_wall_s": 130.31,
+        "summary_rmse_mg_l": {
+          "median_rmse": 510.5,
+          "median_rmse_windy": 313.0,
+          "median_rmse_calm": 573.0,
+          "median_willmott": 0.542,
+          "median_stratification_rmse": 445
+        },
+        "lekhaven_strat_rmse_mg_l": 580,
+        "lekhaven_upper_minus250_bias_mg_l": -533.38,
+        "lekhaven_deep_minus700_bias_mg_l": -433.52,
+        "lekhaven_mean_contrast_mod_vs_obs_mg_l": [
+          395.4,
+          295.6
+        ]
+      },
+      "oct22_closed_midmix": {
+        "tag": "oct22_closed_midmix",
+        "window": "2022-10-01",
+        "inland_ifaces": [
+          -4.5,
+          -10000.0
+        ],
+        "elapsed_wall_s": 143.77,
+        "summary_rmse_mg_l": {
+          "median_rmse": 944.0,
+          "median_rmse_windy": 1009.0,
+          "median_rmse_calm": 845.0,
+          "median_willmott": 0.607,
+          "median_stratification_rmse": 801
+        },
+        "lekhaven_strat_rmse_mg_l": 801,
+        "lekhaven_upper_minus250_bias_mg_l": -865.36,
+        "lekhaven_deep_minus700_bias_mg_l": -558.42,
+        "lekhaven_mean_contrast_mod_vs_obs_mg_l": [
+          593.9,
+          286.9
+        ]
+      }
+    },
+    "bosphorus_cross_geography_sill_aperture_c75": {
+      "c75a_baydelta_4climate_and_lunar": {
+        "v5_c64b_baseline": {
+          "arm_tag": "v5_c64b_baseline",
+          "ri_damping": [
+            6.0,
+            2.5
+          ],
+          "use_form_drag": false,
+          "signed_gg": false,
+          "elapsed_s": 100.41,
+          "windows": {
+            "nov2026_autumn": {
+              "mean_q_sac_m3_s": 316.3,
+              "bio_sidecar_sav_delta_n": 0.0068,
+              "lunar_spring_index_mid": 0.05,
+              "bio_sidecar_benthic_biomass_SP_BEN_SUIS_RV_g_m2": [
+                0.01,
+                0.41,
+                0.9,
+                0.95
+              ],
+              "benicia_upper_71ft_rmse_us_cm": 10799.8,
+              "benicia_lower_19ft_rmse_us_cm": 9562.77,
+              "inland_4station_mean_rmse_us_cm": 1373.38,
+              "five_station_mean_rmse_us_cm": 3258.66,
+              "mallard_spring_vs_neap_rmse_us_cm": [
+                2834.1,
+                2684.7
+              ]
+            },
+            "sep2022_drought": {
+              "mean_q_sac_m3_s": 271.2,
+              "bio_sidecar_sav_delta_n": 0.0132,
+              "lunar_spring_index_mid": 0.627,
+              "bio_sidecar_benthic_biomass_SP_BEN_SUIS_RV_g_m2": [
+                0.26,
+                0.75,
+                0.9,
+                0.95
+              ],
+              "benicia_upper_71ft_rmse_us_cm": 5137.57,
+              "benicia_lower_19ft_rmse_us_cm": 7584.44,
+              "inland_4station_mean_rmse_us_cm": 2005.64,
+              "five_station_mean_rmse_us_cm": 2632.03,
+              "mallard_spring_vs_neap_rmse_us_cm": [
+                3018.9,
+                2610.6
+              ]
+            },
+            "feb2024_storm_flood": {
+              "mean_q_sac_m3_s": 1538.5,
+              "bio_sidecar_sav_delta_n": 0.004,
+              "lunar_spring_index_mid": 0.849,
+              "bio_sidecar_benthic_biomass_SP_BEN_SUIS_RV_g_m2": [
+                0.06,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "benicia_upper_71ft_rmse_us_cm": 8658.77,
+              "benicia_lower_19ft_rmse_us_cm": 11023.8,
+              "inland_4station_mean_rmse_us_cm": 314.64,
+              "five_station_mean_rmse_us_cm": 1983.46,
+              "mallard_spring_vs_neap_rmse_us_cm": [
+                492.1,
+                1200.7
+              ]
+            },
+            "jun2023_snowmelt": {
+              "mean_q_sac_m3_s": 538.3,
+              "bio_sidecar_sav_delta_n": 0.0126,
+              "lunar_spring_index_mid": 0.568,
+              "bio_sidecar_benthic_biomass_SP_BEN_SUIS_RV_g_m2": [
+                0.1,
+                0.13,
+                0.71,
+                0.95
+              ],
+              "benicia_upper_71ft_rmse_us_cm": 21872.56,
+              "benicia_lower_19ft_rmse_us_cm": 28553.35,
+              "inland_4station_mean_rmse_us_cm": 856.24,
+              "five_station_mean_rmse_us_cm": 5059.5,
+              "mallard_spring_vs_neap_rmse_us_cm": [
+                1180.6,
+                3666.3
+              ]
+            }
+          }
+        },
+        "v5_signed_formdrag_ri6": {
+          "arm_tag": "v5_signed_formdrag_ri6",
+          "ri_damping": [
+            6.0,
+            2.5
+          ],
+          "use_form_drag": true,
+          "signed_gg": true,
+          "elapsed_s": 107.43,
+          "windows": {
+            "nov2026_autumn": {
+              "mean_q_sac_m3_s": 316.3,
+              "bio_sidecar_sav_delta_n": 0.0068,
+              "lunar_spring_index_mid": 0.05,
+              "bio_sidecar_benthic_biomass_SP_BEN_SUIS_RV_g_m2": [
+                0.09,
+                0.5,
+                0.9,
+                0.0
+              ],
+              "benicia_upper_71ft_rmse_us_cm": 7884.08,
+              "benicia_lower_19ft_rmse_us_cm": 12919.26,
+              "inland_4station_mean_rmse_us_cm": 1616.01,
+              "five_station_mean_rmse_us_cm": 2869.63,
+              "mallard_spring_vs_neap_rmse_us_cm": [
+                3163.3,
+                3680.6
+              ]
+            },
+            "sep2022_drought": {
+              "mean_q_sac_m3_s": 271.2,
+              "bio_sidecar_sav_delta_n": 0.0132,
+              "lunar_spring_index_mid": 0.627,
+              "bio_sidecar_benthic_biomass_SP_BEN_SUIS_RV_g_m2": [
+                0.07,
+                0.59,
+                0.9,
+                0.0
+              ],
+              "benicia_upper_71ft_rmse_us_cm": 7062.29,
+              "benicia_lower_19ft_rmse_us_cm": 8408.56,
+              "inland_4station_mean_rmse_us_cm": 2000.46,
+              "five_station_mean_rmse_us_cm": 3012.83,
+              "mallard_spring_vs_neap_rmse_us_cm": [
+                2985.2,
+                2613.3
+              ]
+            },
+            "feb2024_storm_flood": {
+              "mean_q_sac_m3_s": 1538.5,
+              "bio_sidecar_sav_delta_n": 0.004,
+              "lunar_spring_index_mid": 0.849,
+              "bio_sidecar_benthic_biomass_SP_BEN_SUIS_RV_g_m2": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "benicia_upper_71ft_rmse_us_cm": 9424.34,
+              "benicia_lower_19ft_rmse_us_cm": 6881.26,
+              "inland_4station_mean_rmse_us_cm": 329.0,
+              "five_station_mean_rmse_us_cm": 2148.07,
+              "mallard_spring_vs_neap_rmse_us_cm": [
+                460.3,
+                1298.1
+              ]
+            },
+            "jun2023_snowmelt": {
+              "mean_q_sac_m3_s": 538.3,
+              "bio_sidecar_sav_delta_n": 0.0126,
+              "lunar_spring_index_mid": 0.568,
+              "bio_sidecar_benthic_biomass_SP_BEN_SUIS_RV_g_m2": [
+                0.29,
+                0.35,
+                0.9,
+                0.95
+              ],
+              "benicia_upper_71ft_rmse_us_cm": 9984.29,
+              "benicia_lower_19ft_rmse_us_cm": 13934.2,
+              "inland_4station_mean_rmse_us_cm": 567.3,
+              "five_station_mean_rmse_us_cm": 2450.7,
+              "mallard_spring_vs_neap_rmse_us_cm": [
+                794.9,
+                2142.9
+              ]
+            }
+          }
+        },
+        "v5_signed_formdrag_ri3p5": {
+          "arm_tag": "v5_signed_formdrag_ri3p5",
+          "ri_damping": [
+            3.5,
+            1.5
+          ],
+          "use_form_drag": true,
+          "signed_gg": true,
+          "elapsed_s": 109.58,
+          "windows": {
+            "nov2026_autumn": {
+              "mean_q_sac_m3_s": 316.3,
+              "bio_sidecar_sav_delta_n": 0.0068,
+              "lunar_spring_index_mid": 0.05,
+              "bio_sidecar_benthic_biomass_SP_BEN_SUIS_RV_g_m2": [
+                0.1,
+                0.56,
+                0.9,
+                0.0
+              ],
+              "benicia_upper_71ft_rmse_us_cm": 8670.12,
+              "benicia_lower_19ft_rmse_us_cm": 12070.77,
+              "inland_4station_mean_rmse_us_cm": 1589.8,
+              "five_station_mean_rmse_us_cm": 3005.86,
+              "mallard_spring_vs_neap_rmse_us_cm": [
+                3101.2,
+                3583.7
+              ]
+            },
+            "sep2022_drought": {
+              "mean_q_sac_m3_s": 271.2,
+              "bio_sidecar_sav_delta_n": 0.0132,
+              "lunar_spring_index_mid": 0.627,
+              "bio_sidecar_benthic_biomass_SP_BEN_SUIS_RV_g_m2": [
+                0.06,
+                0.51,
+                0.9,
+                0.0
+              ],
+              "benicia_upper_71ft_rmse_us_cm": 7057.77,
+              "benicia_lower_19ft_rmse_us_cm": 8719.53,
+              "inland_4station_mean_rmse_us_cm": 2000.7,
+              "five_station_mean_rmse_us_cm": 3012.11,
+              "mallard_spring_vs_neap_rmse_us_cm": [
+                2975.9,
+                2623.6
+              ]
+            },
+            "feb2024_storm_flood": {
+              "mean_q_sac_m3_s": 1538.5,
+              "bio_sidecar_sav_delta_n": 0.004,
+              "lunar_spring_index_mid": 0.849,
+              "bio_sidecar_benthic_biomass_SP_BEN_SUIS_RV_g_m2": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "benicia_upper_71ft_rmse_us_cm": 9686.58,
+              "benicia_lower_19ft_rmse_us_cm": 7098.61,
+              "inland_4station_mean_rmse_us_cm": 329.19,
+              "five_station_mean_rmse_us_cm": 2200.67,
+              "mallard_spring_vs_neap_rmse_us_cm": [
+                464.8,
+                1297.8
+              ]
+            },
+            "jun2023_snowmelt": {
+              "mean_q_sac_m3_s": 538.3,
+              "bio_sidecar_sav_delta_n": 0.0126,
+              "lunar_spring_index_mid": 0.568,
+              "bio_sidecar_benthic_biomass_SP_BEN_SUIS_RV_g_m2": [
+                0.9,
+                0.35,
+                0.9,
+                0.95
+              ],
+              "benicia_upper_71ft_rmse_us_cm": 12669.82,
+              "benicia_lower_19ft_rmse_us_cm": 12957.77,
+              "inland_4station_mean_rmse_us_cm": 566.99,
+              "five_station_mean_rmse_us_cm": 2987.56,
+              "mallard_spring_vs_neap_rmse_us_cm": [
+                854.5,
+                2116.9
+              ]
+            }
+          }
+        },
+        "v5_signed_formdrag_ri2p5": {
+          "arm_tag": "v5_signed_formdrag_ri2p5",
+          "ri_damping": [
+            2.5,
+            1.0
+          ],
+          "use_form_drag": true,
+          "signed_gg": true,
+          "elapsed_s": 124.82,
+          "windows": {
+            "nov2026_autumn": {
+              "mean_q_sac_m3_s": 316.3,
+              "bio_sidecar_sav_delta_n": 0.0068,
+              "lunar_spring_index_mid": 0.05,
+              "bio_sidecar_benthic_biomass_SP_BEN_SUIS_RV_g_m2": [
+                0.0,
+                0.56,
+                0.9,
+                0.0
+              ],
+              "benicia_upper_71ft_rmse_us_cm": 8594.07,
+              "benicia_lower_19ft_rmse_us_cm": 12242.91,
+              "inland_4station_mean_rmse_us_cm": 1609.0,
+              "five_station_mean_rmse_us_cm": 3006.02,
+              "mallard_spring_vs_neap_rmse_us_cm": [
+                3149.1,
+                3653.8
+              ]
+            },
+            "sep2022_drought": {
+              "mean_q_sac_m3_s": 271.2,
+              "bio_sidecar_sav_delta_n": 0.0132,
+              "lunar_spring_index_mid": 0.627,
+              "bio_sidecar_benthic_biomass_SP_BEN_SUIS_RV_g_m2": [
+                0.06,
+                0.48,
+                0.9,
+                0.0
+              ],
+              "benicia_upper_71ft_rmse_us_cm": 6839.54,
+              "benicia_lower_19ft_rmse_us_cm": 9009.9,
+              "inland_4station_mean_rmse_us_cm": 1997.9,
+              "five_station_mean_rmse_us_cm": 2966.23,
+              "mallard_spring_vs_neap_rmse_us_cm": [
+                2952.0,
+                2632.0
+              ]
+            },
+            "feb2024_storm_flood": {
+              "mean_q_sac_m3_s": 1538.5,
+              "bio_sidecar_sav_delta_n": 0.004,
+              "lunar_spring_index_mid": 0.849,
+              "bio_sidecar_benthic_biomass_SP_BEN_SUIS_RV_g_m2": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "benicia_upper_71ft_rmse_us_cm": 10341.29,
+              "benicia_lower_19ft_rmse_us_cm": 7696.13,
+              "inland_4station_mean_rmse_us_cm": 330.03,
+              "five_station_mean_rmse_us_cm": 2332.28,
+              "mallard_spring_vs_neap_rmse_us_cm": [
+                464.6,
+                1302.7
+              ]
+            },
+            "jun2023_snowmelt": {
+              "mean_q_sac_m3_s": 538.3,
+              "bio_sidecar_sav_delta_n": 0.0126,
+              "lunar_spring_index_mid": 0.568,
+              "bio_sidecar_benthic_biomass_SP_BEN_SUIS_RV_g_m2": [
+                0.78,
+                0.35,
+                0.9,
+                0.95
+              ],
+              "benicia_upper_71ft_rmse_us_cm": 12600.55,
+              "benicia_lower_19ft_rmse_us_cm": 13285.4,
+              "inland_4station_mean_rmse_us_cm": 562.22,
+              "five_station_mean_rmse_us_cm": 2969.88,
+              "mallard_spring_vs_neap_rmse_us_cm": [
+                859.3,
+                2086.8
+              ]
+            }
+          }
+        }
+      },
+      "c75b_columbia_issue301_thermal_and_biosidecar": {
+        "aug2023_summer_heatwave": {
+          "dodson_tailwater_mean_c": 21.87,
+          "beaver_army_obs_mean_c": 22.2,
+          "corridor_air_mean_c": 25.95,
+          "air_equilibrium_only_rmse_c": 3.847,
+          "air_equilibrium_only_bias_c": 3.823,
+          "dodson_advection_no_weather_rmse_c": 0.691,
+          "dodson_advection_no_weather_bias_c": 0.665,
+          "fdmr_coupled_dodson_plus_kpa_flux_rmse_c": 1.581,
+          "fdmr_coupled_dodson_plus_kpa_flux_bias_c": 1.574,
+          "biosidecar_salmonid_20C_barrier_exceed_frac_obs_vs_coupled_vs_aironly": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "nov2026_early_winter": {
+          "dodson_tailwater_mean_c": 10.41,
+          "beaver_army_obs_mean_c": 10.04,
+          "corridor_air_mean_c": 9.55,
+          "air_equilibrium_only_rmse_c": 1.547,
+          "air_equilibrium_only_bias_c": 0.435,
+          "dodson_advection_no_weather_rmse_c": 0.355,
+          "dodson_advection_no_weather_bias_c": -0.205,
+          "fdmr_coupled_dodson_plus_kpa_flux_rmse_c": 0.259,
+          "fdmr_coupled_dodson_plus_kpa_flux_bias_c": 0.008,
+          "biosidecar_salmonid_20C_barrier_exceed_frac_obs_vs_coupled_vs_aironly": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "c75c_bosphorus_double_sill_v4_vs_v5": {
+        "bosphorus_v4_unclipped_pocket": {
+          "mean_black_to_marmara_upper_outflow_m3_s": 30506.3,
+          "mean_marmara_to_black_lower_inflow_m3_s": 1229.9,
+          "net_black_sea_export_m3_s": 29276.4,
+          "jarosz2011_obs_upper_range_m3_s": [
+            13000,
+            17500
+          ],
+          "jarosz2011_obs_lower_range_m3_s": [
+            6000,
+            8500
+          ],
+          "south_sill_cell3_salinities_psu": [
+            17.63,
+            17.67,
+            38.49
+          ],
+          "gorge_throat_cell13_salinities_psu": [
+            17.6,
+            17.81,
+            37.99
+          ],
+          "north_sill_cell28_salinities_psu": [
+            17.6,
+            17.8,
+            38.1
+          ],
+          "gorge_throat_interfaces_m": [
+            0.13,
+            -27.68,
+            -38.58,
+            -94.78
+          ]
+        },
+        "bosphorus_v5_above_sill_aperture": {
+          "mean_black_to_marmara_upper_outflow_m3_s": 26403.9,
+          "mean_marmara_to_black_lower_inflow_m3_s": 2436.3,
+          "net_black_sea_export_m3_s": 23967.7,
+          "jarosz2011_obs_upper_range_m3_s": [
+            13000,
+            17500
+          ],
+          "jarosz2011_obs_lower_range_m3_s": [
+            6000,
+            8500
+          ],
+          "south_sill_cell3_salinities_psu": [
+            17.6,
+            33.59,
+            38.5
+          ],
+          "gorge_throat_cell13_salinities_psu": [
+            17.6,
+            38.29,
+            38.29
+          ],
+          "north_sill_cell28_salinities_psu": [
+            17.6,
+            23.77,
+            38.38
+          ],
+          "gorge_throat_interfaces_m": [
+            0.16,
+            -31.11,
+            -31.18,
+            -94.78
+          ]
+        }
+      }
+    },
+    "biosidecar_3region_bivalve_depuration_and_mehg_c80b": {
+      "sf-bay-delta": {
+        "biofilters_toml_loaded": true,
+        "peak_tissue_ug_g_dry_day4": 6.771,
+        "day14_depurated_tissue_ug_g_dry": 3.363,
+        "depuration_half_life_days": 8.77,
+        "remaining_days_to_clear_1ug_criterion": 15.35,
+        "oxic_marsh_vs_stagnant_anoxic_pond": {
+          "oxic": {
+            "marsh_area_km2": 4.5,
+            "daily_exchange_m3": 5409600.0,
+            "sediment_trap_efficiency": 0.9999,
+            "sediment_trapped_kg_day": 297503.1321,
+            "nitrate_removal_efficiency": 0.0742,
+            "nitrate_removed_kg_day": 722.5282,
+            "phosphate_removal_efficiency": 0.0282,
+            "phosphate_removed_kg_day": 33.5906,
+            "anoxic_methylation_active": 0.0,
+            "mehg_exported_mg_day": 0.0033
+          },
+          "anoxic": {
+            "marsh_area_km2": 4.5,
+            "daily_exchange_m3": 966000.0,
+            "sediment_trap_efficiency": 1.0,
+            "sediment_trapped_kg_day": 53130.0,
+            "nitrate_removal_efficiency": 0.6208,
+            "nitrate_removed_kg_day": 1079.5332,
+            "phosphate_removal_efficiency": 0.2176,
+            "phosphate_removed_kg_day": 46.2549,
+            "anoxic_methylation_active": 1.0,
+            "mehg_exported_mg_day": 0.9244
+          }
+        }
+      },
+      "columbia": {
+        "biofilters_toml_loaded": true,
+        "peak_tissue_ug_g_dry_day4": 6.405,
+        "day14_depurated_tissue_ug_g_dry": 3.031,
+        "depuration_half_life_days": 8.23,
+        "remaining_days_to_clear_1ug_criterion": 13.17,
+        "oxic_marsh_vs_stagnant_anoxic_pond": {
+          "oxic": {
+            "marsh_area_km2": 4.5,
+            "daily_exchange_m3": 5409600.0,
+            "sediment_trap_efficiency": 0.9999,
+            "sediment_trapped_kg_day": 297503.1321,
+            "nitrate_removal_efficiency": 0.0838,
+            "nitrate_removed_kg_day": 815.5839,
+            "phosphate_removal_efficiency": 0.0287,
+            "phosphate_removed_kg_day": 34.1079,
+            "anoxic_methylation_active": 0.0,
+            "mehg_exported_mg_day": 0.0036
+          },
+          "anoxic": {
+            "marsh_area_km2": 4.5,
+            "daily_exchange_m3": 966000.0,
+            "sediment_trap_efficiency": 1.0,
+            "sediment_trapped_kg_day": 53130.0,
+            "nitrate_removal_efficiency": 0.6672,
+            "nitrate_removed_kg_day": 1160.2024,
+            "phosphate_removal_efficiency": 0.2206,
+            "phosphate_removed_kg_day": 46.8914,
+            "anoxic_methylation_active": 1.0,
+            "mehg_exported_mg_day": 1.004
+          }
+        }
+      },
+      "rhine-meuse": {
+        "biofilters_toml_loaded": true,
+        "peak_tissue_ug_g_dry_day4": 4.721,
+        "day14_depurated_tissue_ug_g_dry": 2.712,
+        "depuration_half_life_days": 10.93,
+        "remaining_days_to_clear_1ug_criterion": 15.73,
+        "oxic_marsh_vs_stagnant_anoxic_pond": {
+          "oxic": {
+            "marsh_area_km2": 4.5,
+            "daily_exchange_m3": 5409600.0,
+            "sediment_trap_efficiency": 0.9999,
+            "sediment_trapped_kg_day": 297503.1321,
+            "nitrate_removal_efficiency": 0.0486,
+            "nitrate_removed_kg_day": 473.0454,
+            "phosphate_removal_efficiency": 0.0268,
+            "phosphate_removed_kg_day": 31.8587,
+            "anoxic_methylation_active": 0.0,
+            "mehg_exported_mg_day": 0.0025
+          },
+          "anoxic": {
+            "marsh_area_km2": 4.5,
+            "daily_exchange_m3": 966000.0,
+            "sediment_trap_efficiency": 1.0,
+            "sediment_trapped_kg_day": 53130.0,
+            "nitrate_removal_efficiency": 0.4655,
+            "nitrate_removed_kg_day": 809.4206,
+            "phosphate_removal_efficiency": 0.2075,
+            "phosphate_removed_kg_day": 44.1083,
+            "anoxic_methylation_active": 1.0,
+            "mehg_exported_mg_day": 0.6924
+          }
+        }
+      }
+    }
+  }
+}

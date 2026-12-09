@@ -1,0 +1,172 @@
+{
+  "procs": [],
+  "c70": {
+    "nov2026_upper_mid_minus4p5_closed_bot": {
+      "tag": "nov2026_upper_mid_minus4p5_closed_bot",
+      "inland_ifaces": [
+        -4.5,
+        -10000.0
+      ],
+      "use_harbours": true,
+      "elapsed_wall_s": 121.91,
+      "summary_rmse_mg_l": {
+        "median_rmse": 445.5,
+        "median_rmse_windy": 352.5,
+        "median_rmse_calm": 487.5,
+        "median_willmott": 0.639,
+        "median_stratification_rmse": 442
+      },
+      "lekhaven_individual_strat_rmse_mg_l": 562,
+      "lekhaven_upper_minus250_bias_mg_l": -530.07,
+      "lekhaven_deep_minus700_bias_mg_l": -445.61,
+      "lekhaven_paired_contrast_mod_vs_obs_mg_l": [
+        380.02,
+        295.55
+      ]
+    },
+    "nov2026_upper_mid_minus6p0_closed_bot": {
+      "tag": "nov2026_upper_mid_minus6p0_closed_bot",
+      "inland_ifaces": [
+        -6.0,
+        -10000.0
+      ],
+      "use_harbours": true,
+      "elapsed_wall_s": 122.05,
+      "summary_rmse_mg_l": {
+        "median_rmse": 413.0,
+        "median_rmse_windy": 345.5,
+        "median_rmse_calm": 448.0,
+        "median_willmott": 0.659,
+        "median_stratification_rmse": 444
+      },
+      "lekhaven_individual_strat_rmse_mg_l": 780,
+      "lekhaven_upper_minus250_bias_mg_l": -565.34,
+      "lekhaven_deep_minus700_bias_mg_l": -224.86,
+      "lekhaven_paired_contrast_mod_vs_obs_mg_l": [
+        636.03,
+        295.55
+      ]
+    },
+    "oct2022_upper_mid_minus4p5_closed_bot": {
+      "tag": "oct2022_upper_mid_minus4p5_closed_bot",
+      "inland_ifaces": [
+        -4.5,
+        -10000.0
+      ],
+      "use_harbours": true,
+      "elapsed_wall_s": 121.33,
+      "summary_rmse_mg_l": {
+        "median_rmse": 934.0,
+        "median_rmse_windy": 1001.0,
+        "median_rmse_calm": 794.0,
+        "median_willmott": 0.605,
+        "median_stratification_rmse": 884
+      },
+      "lekhaven_individual_strat_rmse_mg_l": 884,
+      "lekhaven_upper_minus250_bias_mg_l": -884.66,
+      "lekhaven_deep_minus700_bias_mg_l": -495.78,
+      "lekhaven_paired_contrast_mod_vs_obs_mg_l": [
+        675.84,
+        286.95
+      ]
+    },
+    "oct2022_upper_mid_minus6p0_closed_bot": {
+      "tag": "oct2022_upper_mid_minus6p0_closed_bot",
+      "inland_ifaces": [
+        -6.0,
+        -10000.0
+      ],
+      "use_harbours": true,
+      "elapsed_wall_s": 118.49,
+      "summary_rmse_mg_l": {
+        "median_rmse": 930.0,
+        "median_rmse_windy": 1099.0,
+        "median_rmse_calm": 798.0,
+        "median_willmott": 0.637,
+        "median_stratification_rmse": 1240
+      },
+      "lekhaven_individual_strat_rmse_mg_l": 1240,
+      "lekhaven_upper_minus250_bias_mg_l": -931.9,
+      "lekhaven_deep_minus700_bias_mg_l": -158.17,
+      "lekhaven_paired_contrast_mod_vs_obs_mg_l": [
+        1060.69,
+        286.95
+      ]
+    },
+    "oct2022_arm8_mouth_only_no_harbours": {
+      "tag": "oct2022_arm8_mouth_only_no_harbours",
+      "inland_ifaces": [
+        -3.5,
+        -6.75
+      ],
+      "use_harbours": false,
+      "elapsed_wall_s": 130.38,
+      "summary_rmse_mg_l": {
+        "median_rmse": 1181.0,
+        "median_rmse_windy": 1181.0,
+        "median_rmse_calm": 1181.0,
+        "median_willmott": 0.397,
+        "median_stratification_rmse": 398
+      },
+      "lekhaven_individual_strat_rmse_mg_l": 398,
+      "lekhaven_upper_minus250_bias_mg_l": -1012.31,
+      "lekhaven_deep_minus700_bias_mg_l": -1295.3,
+      "lekhaven_paired_contrast_mod_vs_obs_mg_l": [
+        3.96,
+        286.95
+      ]
+    }
+  },
+  "log70": "C70 COMPLETE\n",
+  "paired_200m_v4": {
+    "picard_200m_v4": {
+      "coupler": "picard",
+      "v4_cpu_s": 1718.42,
+      "v4_wall_s": 1718.59,
+      "mean_iters": 5.384
+    },
+    "anderson_200m_v4": {
+      "coupler": "anderson",
+      "v4_cpu_s": 1325.46,
+      "v4_wall_s": 1325.61,
+      "mean_iters": 4.152
+    },
+    "v4_200m_speedup_aa_over_picard_x": 1.296,
+    "paired_200m_depth_trajectory_differences_mg_l": {
+      "rotterdam.lekhaven": {
+        "-250": {
+          "aa_vs_picard_rmse_mg_l": 0.0,
+          "aa_vs_picard_max_abs_mg_l": 0.002
+        },
+        "-500": {
+          "aa_vs_picard_rmse_mg_l": 0.0,
+          "aa_vs_picard_max_abs_mg_l": 0.002
+        },
+        "-700": {
+          "aa_vs_picard_rmse_mg_l": 0.0,
+          "aa_vs_picard_max_abs_mg_l": 0.002
+        }
+      },
+      "spijkenisse.oudemaas.brug": {
+        "-250": {
+          "aa_vs_picard_rmse_mg_l": 0.169,
+          "aa_vs_picard_max_abs_mg_l": 2.495
+        },
+        "-450": {
+          "aa_vs_picard_rmse_mg_l": 0.171,
+          "aa_vs_picard_max_abs_mg_l": 2.468
+        },
+        "-900": {
+          "aa_vs_picard_rmse_mg_l": 0.16,
+          "aa_vs_picard_max_abs_mg_l": 2.099
+        }
+      },
+      "spijkenisse.beerenplaat": {
+        "-200": {
+          "aa_vs_picard_rmse_mg_l": 0.065,
+          "aa_vs_picard_max_abs_mg_l": 0.318
+        }
+      }
+    }
+  }
+}

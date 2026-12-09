@@ -1,0 +1,231 @@
+{
+  "c79a_rotterdam_restored_base_mixing_4win": {
+    "v5_mix_nov23": {
+      "tag": "v5_mix_nov23",
+      "window": "2026-11-23",
+      "elapsed_wall_s": 130.95,
+      "summary_rmse_mg_l": {
+        "median_rmse": 511.0,
+        "median_rmse_windy": 323.5,
+        "median_rmse_calm": 555.5,
+        "median_willmott": 0.55,
+        "median_stratification_rmse": 445
+      },
+      "lekhaven_strat_rmse_mg_l": 666,
+      "lekhaven_upper_minus250_bias_mg_l": -552.07,
+      "lekhaven_deep_minus700_bias_mg_l": -373.2,
+      "lekhaven_mean_contrast_mod_vs_obs_mg_l": [
+        474.4,
+        295.6
+      ]
+    },
+    "v5_mix_oct22_drought": {
+      "tag": "v5_mix_oct22_drought",
+      "window": "2022-10-01",
+      "elapsed_wall_s": 133.24,
+      "summary_rmse_mg_l": {
+        "median_rmse": 860.0,
+        "median_rmse_windy": 928.0,
+        "median_rmse_calm": 772.0,
+        "median_willmott": 0.674,
+        "median_stratification_rmse": 912
+      },
+      "lekhaven_strat_rmse_mg_l": 912,
+      "lekhaven_upper_minus250_bias_mg_l": -854.69,
+      "lekhaven_deep_minus700_bias_mg_l": -414.17,
+      "lekhaven_mean_contrast_mod_vs_obs_mg_l": [
+        727.5,
+        286.9
+      ]
+    },
+    "v5_mix_sep26_lowflow": {
+      "tag": "v5_mix_sep26_lowflow",
+      "window": "2026-09-05",
+      "elapsed_wall_s": 129.01,
+      "summary_rmse_mg_l": {
+        "median_rmse": 1377.5,
+        "median_rmse_windy": 1657.0,
+        "median_rmse_calm": 1213.0,
+        "median_willmott": 0.661,
+        "median_stratification_rmse": 2348
+      },
+      "lekhaven_strat_rmse_mg_l": 2517,
+      "lekhaven_upper_minus250_bias_mg_l": -2395.4,
+      "lekhaven_deep_minus700_bias_mg_l": -739.83,
+      "lekhaven_mean_contrast_mod_vs_obs_mg_l": [
+        2714.6,
+        1059.0
+      ]
+    },
+    "v5_mix_nov13_storm": {
+      "tag": "v5_mix_nov13_storm",
+      "window": "2026-11-13",
+      "elapsed_wall_s": 147.51,
+      "summary_rmse_mg_l": {
+        "median_rmse": 1273.5,
+        "median_rmse_windy": 1678.5,
+        "median_rmse_calm": 960.0,
+        "median_willmott": 0.881,
+        "median_stratification_rmse": 1740
+      },
+      "lekhaven_strat_rmse_mg_l": 1740,
+      "lekhaven_upper_minus250_bias_mg_l": -1342.32,
+      "lekhaven_deep_minus700_bias_mg_l": -871.03,
+      "lekhaven_mean_contrast_mod_vs_obs_mg_l": [
+        1350.8,
+        879.5
+      ]
+    }
+  },
+  "c79b_jan2024_kingtide_storm_bar_waves": {
+    "sf_bar_jan2024_kingtide_storm": {
+      "n_hours": 342,
+      "peak_obs_hs_m": 3.52,
+      "raw_offshore_rmse_m": 0.3495,
+      "compiled_v5_u0_rmse_m": 0.2236,
+      "compiled_v5_doppler_rmse_m": 0.3781,
+      "u0_spring_vs_neap_rmse_m": [
+        0.2238,
+        0.2234
+      ],
+      "u0_vs_doppler_opposing_ebb_rmse_m": [
+        0.2427,
+        0.4185
+      ]
+    },
+    "columbia_bar_jan2024_kingtide_storm": {
+      "n_hours": 0,
+      "status": "insufficient"
+    }
+  },
+  "c80a_jan2024_mallard_turbidity_first_flush": {
+    "n_eval_steps": 1344,
+    "obs_mean_ntu": 15.79,
+    "obs_peak_ntu": 40.27,
+    "discharge_rating_only": {
+      "rmse_ntu": 11.504,
+      "mean_mod_ntu": 5.13,
+      "corr_r": 0.0224,
+      "mass_closure_rel_err": 1.44e-15
+    },
+    "tau_cw_plus_etm_only": {
+      "rmse_ntu": 5.949,
+      "mean_mod_ntu": 17.7,
+      "corr_r": -0.0103,
+      "mass_closure_rel_err": 1.16e-15
+    },
+    "first_flush_hysteresis_only": {
+      "rmse_ntu": 9.995,
+      "mean_mod_ntu": 6.94,
+      "corr_r": 0.0383,
+      "mass_closure_rel_err": 3.69e-15
+    },
+    "combined_tau_cw_etm_plus_first_flush": {
+      "rmse_ntu": 6.996,
+      "mean_mod_ntu": 19.51,
+      "corr_r": 0.0039,
+      "mass_closure_rel_err": 1.34e-15
+    }
+  },
+  "c80b_biosidecar_cross_regional_depuration_and_mehg": {
+    "sf-bay-delta": {
+      "biofilters_toml_loaded": true,
+      "peak_tissue_ug_g_dry_day4": 6.771,
+      "day14_depurated_tissue_ug_g_dry": 3.363,
+      "depuration_half_life_days": 8.77,
+      "remaining_days_to_clear_1ug_criterion": 15.35,
+      "oxic_marsh_vs_stagnant_anoxic_pond": {
+        "oxic": {
+          "marsh_area_km2": 4.5,
+          "daily_exchange_m3": 5409600.0,
+          "sediment_trap_efficiency": 0.9999,
+          "sediment_trapped_kg_day": 297503.1321,
+          "nitrate_removal_efficiency": 0.0742,
+          "nitrate_removed_kg_day": 722.5282,
+          "phosphate_removal_efficiency": 0.0282,
+          "phosphate_removed_kg_day": 33.5906,
+          "anoxic_methylation_active": 0.0,
+          "mehg_exported_mg_day": 0.0033
+        },
+        "anoxic": {
+          "marsh_area_km2": 4.5,
+          "daily_exchange_m3": 966000.0,
+          "sediment_trap_efficiency": 1.0,
+          "sediment_trapped_kg_day": 53130.0,
+          "nitrate_removal_efficiency": 0.6208,
+          "nitrate_removed_kg_day": 1079.5332,
+          "phosphate_removal_efficiency": 0.2176,
+          "phosphate_removed_kg_day": 46.2549,
+          "anoxic_methylation_active": 1.0,
+          "mehg_exported_mg_day": 0.9244
+        }
+      }
+    },
+    "columbia": {
+      "biofilters_toml_loaded": true,
+      "peak_tissue_ug_g_dry_day4": 6.405,
+      "day14_depurated_tissue_ug_g_dry": 3.031,
+      "depuration_half_life_days": 8.23,
+      "remaining_days_to_clear_1ug_criterion": 13.17,
+      "oxic_marsh_vs_stagnant_anoxic_pond": {
+        "oxic": {
+          "marsh_area_km2": 4.5,
+          "daily_exchange_m3": 5409600.0,
+          "sediment_trap_efficiency": 0.9999,
+          "sediment_trapped_kg_day": 297503.1321,
+          "nitrate_removal_efficiency": 0.0838,
+          "nitrate_removed_kg_day": 815.5839,
+          "phosphate_removal_efficiency": 0.0287,
+          "phosphate_removed_kg_day": 34.1079,
+          "anoxic_methylation_active": 0.0,
+          "mehg_exported_mg_day": 0.0036
+        },
+        "anoxic": {
+          "marsh_area_km2": 4.5,
+          "daily_exchange_m3": 966000.0,
+          "sediment_trap_efficiency": 1.0,
+          "sediment_trapped_kg_day": 53130.0,
+          "nitrate_removal_efficiency": 0.6672,
+          "nitrate_removed_kg_day": 1160.2024,
+          "phosphate_removal_efficiency": 0.2206,
+          "phosphate_removed_kg_day": 46.8914,
+          "anoxic_methylation_active": 1.0,
+          "mehg_exported_mg_day": 1.004
+        }
+      }
+    },
+    "rhine-meuse": {
+      "biofilters_toml_loaded": true,
+      "peak_tissue_ug_g_dry_day4": 4.721,
+      "day14_depurated_tissue_ug_g_dry": 2.712,
+      "depuration_half_life_days": 10.93,
+      "remaining_days_to_clear_1ug_criterion": 15.73,
+      "oxic_marsh_vs_stagnant_anoxic_pond": {
+        "oxic": {
+          "marsh_area_km2": 4.5,
+          "daily_exchange_m3": 5409600.0,
+          "sediment_trap_efficiency": 0.9999,
+          "sediment_trapped_kg_day": 297503.1321,
+          "nitrate_removal_efficiency": 0.0486,
+          "nitrate_removed_kg_day": 473.0454,
+          "phosphate_removal_efficiency": 0.0268,
+          "phosphate_removed_kg_day": 31.8587,
+          "anoxic_methylation_active": 0.0,
+          "mehg_exported_mg_day": 0.0025
+        },
+        "anoxic": {
+          "marsh_area_km2": 4.5,
+          "daily_exchange_m3": 966000.0,
+          "sediment_trap_efficiency": 1.0,
+          "sediment_trapped_kg_day": 53130.0,
+          "nitrate_removal_efficiency": 0.4655,
+          "nitrate_removed_kg_day": 809.4206,
+          "phosphate_removal_efficiency": 0.2075,
+          "phosphate_removed_kg_day": 44.1083,
+          "anoxic_methylation_active": 1.0,
+          "mehg_exported_mg_day": 0.6924
+        }
+      }
+    }
+  }
+}

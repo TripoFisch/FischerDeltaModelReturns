@@ -4,6 +4,147 @@ Every number the model is set with: in each region's settings and among the mode
 
 ## Region columbia
 
+### biofilters.toml
+
+| Where | Setting | Value | Note and source |
+| --- | --- | --- | --- |
+| [11](../regions/columbia/biofilters.toml#L11) | `guilds.estuary_bay_clams`<br>`salinity_min_psu` | `5.0` | Lower brackish osmotic valve-open bound during spring snowmelt freshets, psu ([venice1958](references.md#venice1958)). |
+| [13](../regions/columbia/biofilters.toml#L13) | `guilds.estuary_bay_clams`<br>`salinity_max_psu` | `34.0` | Upper coastal marine salinity bound, psu ([unesco1981](references.md#unesco1981)). |
+| [15](../regions/columbia/biofilters.toml#L15) | `guilds.estuary_bay_clams`<br>`max_bed_shear_pa` | `7.5` | Lateral bay sand/mudflat bed-shear scour ceiling outside the fierce mainstem thalweg, Pa ([chow1959](references.md#chow1959)). |
+| [17](../regions/columbia/biofilters.toml#L17) | `guilds.estuary_bay_clams`<br>`max_air_exposure_hours_24h` | `6.0` | Intertidal flat air-exposure window over 24 h, hours (#296). |
+| [19](../regions/columbia/biofilters.toml#L19) | `guilds.estuary_bay_clams`<br>`max_biomass_g_dry_m2` | `26.0` | Peak lateral-bay dry-tissue standing biomass, g dry/m2 ([presser2013se](references.md#presser2013se)). |
+| [21](../regions/columbia/biofilters.toml#L21) | `guilds.estuary_bay_clams`<br>`clearance_m3_g_day_20c` | `0.09` | Specific clearance rate at 20 C, m3/(g dry * day) ([chapra1997](references.md#chapra1997)). |
+| [23](../regions/columbia/biofilters.toml#L23) | `guilds.estuary_bay_clams`<br>`ingestion_g_g_day_20c` | `0.14` | Specific particle ingestion rate at 20 C, g/(g dry * day) ([presser2013se](references.md#presser2013se)). |
+| [25](../regions/columbia/biofilters.toml#L25) | `guilds.estuary_bay_clams`<br>`pseudofeces_ssc_mg_l` | `190.0` | Pseudofeces suspended-sediment threshold under river-plume turbidity, mg/L ([partheniades1965](references.md#partheniades1965)). |
+| [27](../regions/columbia/biofilters.toml#L27) | `guilds.estuary_bay_clams`<br>`hypoxia_do_mg_l` | `2.2` | Hypoxic valve-closure threshold (upwelling hypoxia sensitivity), mg/L ([chapra1997](references.md#chapra1997)). |
+| [29](../regions/columbia/biofilters.toml#L29) | `guilds.estuary_bay_clams`<br>`drought_recruitment_sensitivity` | `0.65` | Low-freshet drought years allow brackish beds further into Cathlamet margins (#294). |
+| [31](../regions/columbia/biofilters.toml#L31) | `guilds.estuary_bay_clams`<br>`oni_recruitment_sensitivity` | `-0.15` | ENSO coastal upwelling forage sensitivity per degC ONI (#294, [cpc_enso](references.md#cpc_enso)). |
+| [39](../regions/columbia/biofilters.toml#L39) | `guilds.mainstem_corbicula`<br>`salinity_min_psu` | `0.0` | Freshwater lower salinity bound, psu ([venice1958](references.md#venice1958)). |
+| [41](../regions/columbia/biofilters.toml#L41) | `guilds.mainstem_corbicula`<br>`salinity_max_psu` | `2.0` | Upper salt-wedge intrusion tolerance limit, psu ([venice1958](references.md#venice1958)). |
+| [43](../regions/columbia/biofilters.toml#L43) | `guilds.mainstem_corbicula`<br>`max_bed_shear_pa` | `9.0` | Sand-bar margin bed-shear scour ceiling, Pa ([chow1959](references.md#chow1959)). |
+| [45](../regions/columbia/biofilters.toml#L45) | `guilds.mainstem_corbicula`<br>`max_air_exposure_hours_24h` | `3.0` | Maximum daily intertidal air exposure over 24 h, hours (#296). |
+| [47](../regions/columbia/biofilters.toml#L47) | `guilds.mainstem_corbicula`<br>`max_biomass_g_dry_m2` | `19.0` | Standing dry-tissue biomass in sheltered sandy margins, g dry/m2 ([presser2013se](references.md#presser2013se)). |
+| [49](../regions/columbia/biofilters.toml#L49) | `guilds.mainstem_corbicula`<br>`clearance_m3_g_day_20c` | `0.08` | Specific clearance rate at 20 C, m3/(g dry * day) ([chapra1997](references.md#chapra1997)). |
+| [51](../regions/columbia/biofilters.toml#L51) | `guilds.mainstem_corbicula`<br>`ingestion_g_g_day_20c` | `0.14` | Specific particle ingestion rate at 20 C, g/(g dry * day) ([presser2013se](references.md#presser2013se)). |
+| [53](../regions/columbia/biofilters.toml#L53) | `guilds.mainstem_corbicula`<br>`pseudofeces_ssc_mg_l` | `210.0` | Pseudofeces suspended-sediment threshold, mg/L ([partheniades1965](references.md#partheniades1965)). |
+| [55](../regions/columbia/biofilters.toml#L55) | `guilds.mainstem_corbicula`<br>`hypoxia_do_mg_l` | `2.0` | Hypoxic valve-closure threshold, mg/L ([chapra1997](references.md#chapra1997)). |
+| [57](../regions/columbia/biofilters.toml#L57) | `guilds.mainstem_corbicula`<br>`drought_recruitment_sensitivity` | `-0.3` | Drought intrusion compresses lower-estuary freshwater margin slightly (#294). |
+| [59](../regions/columbia/biofilters.toml#L59) | `guilds.mainstem_corbicula`<br>`oni_recruitment_sensitivity` | `0.12` | Warm winter El Nino reduces cold winter mortality slightly per degC ONI (#294, [cpc_enso](references.md#cpc_enso)). |
+| [63](../regions/columbia/biofilters.toml#L63) | `pollutants.bacteria`<br>`ku_l_g_day_20c` | `0.45` | Effective water-to-tissue bacterial accumulation rate at 20 C, L/(g dry * day) ([mancini1978](references.md#mancini1978)). |
+| [65](../regions/columbia/biofilters.toml#L65) | `pollutants.bacteria`<br>`assimilation_efficiency` | `0.35` | Particulate bacterial assimilation share ([mancini1978](references.md#mancini1978)). |
+| [67](../regions/columbia/biofilters.toml#L67) | `pollutants.bacteria`<br>`ke_per_day_20c` | `0.6` | Clean-water bacterial depuration rate at 20 C, 1/day ([mancini1978](references.md#mancini1978)). |
+| [69](../regions/columbia/biofilters.toml#L69) | `pollutants.bacteria`<br>`theta` | `1.07` | Arrhenius temperature factor ([mancini1978](references.md#mancini1978)). |
+| [71](../regions/columbia/biofilters.toml#L71) | `pollutants.bacteria`<br>`criterion_ug_g_dry` | `2.3` | Shellfish bacterial tissue reference threshold ([epa2004cso](references.md#epa2004cso)). |
+| [75](../regions/columbia/biofilters.toml#L75) | `pollutants.methylmercury`<br>`ku_l_g_day_20c` | `0.18` | Dissolved methylmercury uptake rate at 20 C, L/(g dry * day) ([epa2001mehg](references.md#epa2001mehg)). |
+| [77](../regions/columbia/biofilters.toml#L77) | `pollutants.methylmercury`<br>`assimilation_efficiency` | `0.78` | Particulate methylmercury assimilation efficiency ([epa2001mehg](references.md#epa2001mehg)). |
+| [79](../regions/columbia/biofilters.toml#L79) | `pollutants.methylmercury`<br>`ke_per_day_20c` | `0.005` | Slow physiological depuration rate at 20 C, 1/day ([epa2001mehg](references.md#epa2001mehg)). |
+| [81](../regions/columbia/biofilters.toml#L81) | `pollutants.methylmercury`<br>`theta` | `1.05` | Arrhenius temperature coefficient ([ullrich2001](references.md#ullrich2001)). |
+| [83](../regions/columbia/biofilters.toml#L83) | `pollutants.methylmercury`<br>`criterion_ug_g_dry` | `1.5` | Dry-weight screening benchmark derived from EPA 0.3 mg/kg wet criterion, ug/g dry ([epa2001mehg](references.md#epa2001mehg)). |
+| [87](../regions/columbia/biofilters.toml#L87) | `pollutants.pfos`<br>`ku_l_g_day_20c` | `0.22` | Dissolved PFOS uptake rate at 20 C, L/(g dry * day) ([epa2024pfos](references.md#epa2024pfos)). |
+| [89](../regions/columbia/biofilters.toml#L89) | `pollutants.pfos`<br>`assimilation_efficiency` | `0.45` | Organic-carbon sorbed PFOS assimilation share ([epa2024pfos](references.md#epa2024pfos)). |
+| [91](../regions/columbia/biofilters.toml#L91) | `pollutants.pfos`<br>`ke_per_day_20c` | `0.08` | Bivalve PFOS depuration rate at 20 C, 1/day ([epa2024pfos](references.md#epa2024pfos)). |
+| [93](../regions/columbia/biofilters.toml#L93) | `pollutants.pfos`<br>`theta` | `1.04` | Arrhenius temperature coefficient ([chapra1997](references.md#chapra1997)). |
+| [95](../regions/columbia/biofilters.toml#L95) | `pollutants.pfos`<br>`criterion_ug_g_dry` | `1.0` | Dry-weight PFOS benchmark, ug/g dry ([epa2024pfos](references.md#epa2024pfos)). |
+| [99](../regions/columbia/biofilters.toml#L99) | `pollutants.pah_hydrocarbons`<br>`ku_l_g_day_20c` | `0.31` | Fuel/crude hydrocarbon uptake rate at 20 C, L/(g dry * day) ([fingas2013](references.md#fingas2013)). |
+| [101](../regions/columbia/biofilters.toml#L101) | `pollutants.pah_hydrocarbons`<br>`assimilation_efficiency` | `0.38` | Particulate oil-droplet assimilation share ([etkin2007](references.md#etkin2007)). |
+| [103](../regions/columbia/biofilters.toml#L103) | `pollutants.pah_hydrocarbons`<br>`ke_per_day_20c` | `0.06` | Clean-water hydrocarbon depuration rate at 20 C, 1/day ([etkin2007](references.md#etkin2007)). |
+| [105](../regions/columbia/biofilters.toml#L105) | `pollutants.pah_hydrocarbons`<br>`theta` | `1.05` | Arrhenius temperature coefficient ([chapra1997](references.md#chapra1997)). |
+| [107](../regions/columbia/biofilters.toml#L107) | `pollutants.pah_hydrocarbons`<br>`criterion_ug_g_dry` | `5.0` | Hydrocarbon tainting benchmark, ug/g dry ([noaa2002fate](references.md#noaa2002fate)). |
+| [111](../regions/columbia/biofilters.toml#L111) | `marshes`<br>`nitrate_k20_m_yr` | `30.6` | Wetland oxidized-nitrogen areal uptake rate at 20 C, m/yr (Kadlec and Wallace 2009, [kadlec2009](references.md#kadlec2009)). |
+| [113](../regions/columbia/biofilters.toml#L113) | `marshes`<br>`nitrate_theta` | `1.102` | Temperature factor for wetland nitrate removal ([kadlec2009](references.md#kadlec2009)). |
+| [115](../regions/columbia/biofilters.toml#L115) | `marshes`<br>`phosphate_k20_m_yr` | `10.0` | Wetland phosphorus areal uptake rate at 20 C, m/yr (Kadlec 2016, [kadlec2016](references.md#kadlec2016)). |
+| [117](../regions/columbia/biofilters.toml#L117) | `marshes`<br>`phosphate_theta` | `1.012` | Temperature factor for wetland phosphorus removal ([kadlec2016](references.md#kadlec2016)). |
+| [119](../regions/columbia/biofilters.toml#L119) | `marshes`<br>`tides_per_day` | `1.932` | Semidiurnal tidal exchange cycles per solar day ([godin1972](references.md#godin1972)). |
+
+### fishing.toml
+
+| Where | Setting | Value | Note and source |
+| --- | --- | --- | --- |
+| [16](../regions/columbia/fishing.toml#L16) | `fall_chinook_buoy10`<br>`monthly_season` | `[0.0, 0.0, 0.0, 0.0, 0.0, 0.05, 0.2, 0.95, 1.0, 0.45, 0.1, 0.0]` | Seasonal lower-estuary and mainstem adult entry envelope peaking August-September ([leggett1972](references.md#leggett1972)). |
+| [18](../regions/columbia/fishing.toml#L18) | `fall_chinook_buoy10`<br>`closed_months` | `[1, 2, 3, 4, 5, 12]` | Months closed to lower-mainstem fall-run targeting prior to late-summer arrival ([leggett1972](references.md#leggett1972)). |
+| [20](../regions/columbia/fishing.toml#L20) | `fall_chinook_buoy10`<br>`migration_months` | `[8, 9, 10, 11]` | Spawning migration months in the lower river and tributaries ([leggett1972](references.md#leggett1972)). |
+| [22](../regions/columbia/fishing.toml#L22) | `fall_chinook_buoy10`<br>`temperature_bands[1].below` | `18.0` | Adult Chinook thermal migration bands in degC: optimal below 18.0 C, thermal stress above 20.5 C ([hallock1970](references.md#hallock1970), [williams2006](references.md#williams2006)). |
+| [22](../regions/columbia/fishing.toml#L22) | `fall_chinook_buoy10`<br>`temperature_bands[1].score` | `1.0` | Adult Chinook thermal migration bands in degC: optimal below 18.0 C, thermal stress above 20.5 C ([hallock1970](references.md#hallock1970), [williams2006](references.md#williams2006)). |
+| [22](../regions/columbia/fishing.toml#L22) | `fall_chinook_buoy10`<br>`temperature_bands[2].below` | `20.5` | Adult Chinook thermal migration bands in degC: optimal below 18.0 C, thermal stress above 20.5 C ([hallock1970](references.md#hallock1970), [williams2006](references.md#williams2006)). |
+| [22](../regions/columbia/fishing.toml#L22) | `fall_chinook_buoy10`<br>`temperature_bands[2].score` | `0.55` | Adult Chinook thermal migration bands in degC: optimal below 18.0 C, thermal stress above 20.5 C ([hallock1970](references.md#hallock1970), [williams2006](references.md#williams2006)). |
+| [22](../regions/columbia/fishing.toml#L22) | `fall_chinook_buoy10`<br>`temperature_bands[3].below` | `99.0` | Adult Chinook thermal migration bands in degC: optimal below 18.0 C, thermal stress above 20.5 C ([hallock1970](references.md#hallock1970), [williams2006](references.md#williams2006)). |
+| [22](../regions/columbia/fishing.toml#L22) | `fall_chinook_buoy10`<br>`temperature_bands[3].score` | `0.15` | Adult Chinook thermal migration bands in degC: optimal below 18.0 C, thermal stress above 20.5 C ([hallock1970](references.md#hallock1970), [williams2006](references.md#williams2006)). |
+| [28](../regions/columbia/fishing.toml#L28) | `fall_chinook_buoy10`<br>`salinity_bands[1].below` | `0.5` | Estuarine-to-freshwater staging salinity bands, psu (staging on flood/plume wedge at Buoy 10 then moving fresh, [venice1958](references.md#venice1958)). |
+| [28](../regions/columbia/fishing.toml#L28) | `fall_chinook_buoy10`<br>`salinity_bands[1].score` | `0.85` | Estuarine-to-freshwater staging salinity bands, psu (staging on flood/plume wedge at Buoy 10 then moving fresh, [venice1958](references.md#venice1958)). |
+| [28](../regions/columbia/fishing.toml#L28) | `fall_chinook_buoy10`<br>`salinity_bands[1].score_in_migration` | `1.0` | Estuarine-to-freshwater staging salinity bands, psu (staging on flood/plume wedge at Buoy 10 then moving fresh, [venice1958](references.md#venice1958)). |
+| [28](../regions/columbia/fishing.toml#L28) | `fall_chinook_buoy10`<br>`salinity_bands[2].below` | `18.0` | Estuarine-to-freshwater staging salinity bands, psu (staging on flood/plume wedge at Buoy 10 then moving fresh, [venice1958](references.md#venice1958)). |
+| [28](../regions/columbia/fishing.toml#L28) | `fall_chinook_buoy10`<br>`salinity_bands[2].score` | `1.0` | Estuarine-to-freshwater staging salinity bands, psu (staging on flood/plume wedge at Buoy 10 then moving fresh, [venice1958](references.md#venice1958)). |
+| [28](../regions/columbia/fishing.toml#L28) | `fall_chinook_buoy10`<br>`salinity_bands[2].score_in_migration` | `0.95` | Estuarine-to-freshwater staging salinity bands, psu (staging on flood/plume wedge at Buoy 10 then moving fresh, [venice1958](references.md#venice1958)). |
+| [28](../regions/columbia/fishing.toml#L28) | `fall_chinook_buoy10`<br>`salinity_bands[3].below` | `99.0` | Estuarine-to-freshwater staging salinity bands, psu (staging on flood/plume wedge at Buoy 10 then moving fresh, [venice1958](references.md#venice1958)). |
+| [28](../regions/columbia/fishing.toml#L28) | `fall_chinook_buoy10`<br>`salinity_bands[3].score` | `0.7` | Estuarine-to-freshwater staging salinity bands, psu (staging on flood/plume wedge at Buoy 10 then moving fresh, [venice1958](references.md#venice1958)). |
+| [28](../regions/columbia/fishing.toml#L28) | `fall_chinook_buoy10`<br>`salinity_bands[3].score_in_migration` | `0.75` | Estuarine-to-freshwater staging salinity bands, psu (staging on flood/plume wedge at Buoy 10 then moving fresh, [venice1958](references.md#venice1958)). |
+| [35](../regions/columbia/fishing.toml#L35) | `fall_chinook_buoy10`<br>`migration_rise_m3s` | `60.0` | Tributary/mainstem freshet pulse cue in m3/s triggering upstream movement out of staging pools ([chow1988](references.md#chow1988)). |
+| [51](../regions/columbia/fishing.toml#L51) | `fall_chinook_buoy10.evolutionary_cues`<br>`post_scour_window_days` | `[3.0, 21.0]` | Days after autumn freshet gravel-cleaning pulse when spawning readiness peaks (#294). |
+| [53](../regions/columbia/fishing.toml#L53) | `fall_chinook_buoy10.evolutionary_cues`<br>`optic_ssc_mg_l` | `[8.0, 65.0, 180.0]` | Optic turbidity strike band [ultra_clear, prime_upper, mud_blowout], mg/L ([cloern1987](references.md#cloern1987)). |
+| [55](../regions/columbia/fishing.toml#L55) | `fall_chinook_buoy10.evolutionary_cues`<br>`bite_current_m_s` | `[0.25, 1.35]` | Active trolling/anchoring tidal current window [min_moving, max_comfortable], m/s ([chow1959](references.md#chow1959)). |
+| [57](../regions/columbia/fishing.toml#L57) | `fall_chinook_buoy10.evolutionary_cues`<br>`min_do_mg_l` | `6.0` | Minimum dissolved oxygen for active adult salmonid strikes, mg/L ([chapra1997](references.md#chapra1997)). |
+| [59](../regions/columbia/fishing.toml#L59) | `fall_chinook_buoy10.evolutionary_cues`<br>`oni_sensitivity` | `-0.18` | Warm El Nino ocean anomaly depresses adult return condition per degC ONI (#294, [cpc_enso](references.md#cpc_enso)). |
+| [61](../regions/columbia/fishing.toml#L61) | `fall_chinook_buoy10.evolutionary_cues`<br>`upwelling_sensitivity` | `0.16` | Strong coastal upwelling boosts nearshore forage condition (#294). |
+| [63](../regions/columbia/fishing.toml#L63) | `fall_chinook_buoy10.evolutionary_cues`<br>`drought_sensitivity` | `-0.2` | Severe low-flow summer drought depresses thermal-corridor readiness (#294). |
+| [65](../regions/columbia/fishing.toml#L65) | `fall_chinook_buoy10.evolutionary_cues`<br>`floodplain_prey_boost` | `0.1` | Floodplain prey pulse factor (adults feed sparingly once in fresh water) (#294). |
+| [74](../regions/columbia/fishing.toml#L74) | `spring_chinook_columbia`<br>`monthly_season` | `[0.0, 0.15, 0.7, 1.0, 0.85, 0.25, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]` | Spring Chinook passage envelope peaking March-May in the lower Columbia and Willamette ([leggett1972](references.md#leggett1972)). |
+| [76](../regions/columbia/fishing.toml#L76) | `spring_chinook_columbia`<br>`closed_months` | `[1, 7, 8, 9, 10, 11, 12]` | Closed months outside spring run window ([leggett1972](references.md#leggett1972)). |
+| [78](../regions/columbia/fishing.toml#L78) | `spring_chinook_columbia`<br>`migration_months` | `[2, 3, 4, 5, 6]` | Active upstream spring migration months ([leggett1972](references.md#leggett1972)). |
+| [80](../regions/columbia/fishing.toml#L80) | `spring_chinook_columbia`<br>`temperature_bands[1].below` | `7.0` | Cold-to-cool spring river thermal window in degC ([nmfs2014recovery](references.md#nmfs2014recovery)). |
+| [80](../regions/columbia/fishing.toml#L80) | `spring_chinook_columbia`<br>`temperature_bands[1].score` | `0.55` | Cold-to-cool spring river thermal window in degC ([nmfs2014recovery](references.md#nmfs2014recovery)). |
+| [80](../regions/columbia/fishing.toml#L80) | `spring_chinook_columbia`<br>`temperature_bands[2].below` | `16.5` | Cold-to-cool spring river thermal window in degC ([nmfs2014recovery](references.md#nmfs2014recovery)). |
+| [80](../regions/columbia/fishing.toml#L80) | `spring_chinook_columbia`<br>`temperature_bands[2].score` | `1.0` | Cold-to-cool spring river thermal window in degC ([nmfs2014recovery](references.md#nmfs2014recovery)). |
+| [80](../regions/columbia/fishing.toml#L80) | `spring_chinook_columbia`<br>`temperature_bands[3].below` | `19.5` | Cold-to-cool spring river thermal window in degC ([nmfs2014recovery](references.md#nmfs2014recovery)). |
+| [80](../regions/columbia/fishing.toml#L80) | `spring_chinook_columbia`<br>`temperature_bands[3].score` | `0.5` | Cold-to-cool spring river thermal window in degC ([nmfs2014recovery](references.md#nmfs2014recovery)). |
+| [80](../regions/columbia/fishing.toml#L80) | `spring_chinook_columbia`<br>`temperature_bands[4].below` | `99.0` | Cold-to-cool spring river thermal window in degC ([nmfs2014recovery](references.md#nmfs2014recovery)). |
+| [80](../regions/columbia/fishing.toml#L80) | `spring_chinook_columbia`<br>`temperature_bands[4].score` | `0.1` | Cold-to-cool spring river thermal window in degC ([nmfs2014recovery](references.md#nmfs2014recovery)). |
+| [87](../regions/columbia/fishing.toml#L87) | `spring_chinook_columbia`<br>`salinity_bands[1].below` | `1.0` | Fresh-to-brackish transit bands, psu ([venice1958](references.md#venice1958)). |
+| [87](../regions/columbia/fishing.toml#L87) | `spring_chinook_columbia`<br>`salinity_bands[1].score` | `1.0` | Fresh-to-brackish transit bands, psu ([venice1958](references.md#venice1958)). |
+| [87](../regions/columbia/fishing.toml#L87) | `spring_chinook_columbia`<br>`salinity_bands[2].below` | `15.0` | Fresh-to-brackish transit bands, psu ([venice1958](references.md#venice1958)). |
+| [87](../regions/columbia/fishing.toml#L87) | `spring_chinook_columbia`<br>`salinity_bands[2].score` | `0.8` | Fresh-to-brackish transit bands, psu ([venice1958](references.md#venice1958)). |
+| [87](../regions/columbia/fishing.toml#L87) | `spring_chinook_columbia`<br>`salinity_bands[3].below` | `99.0` | Fresh-to-brackish transit bands, psu ([venice1958](references.md#venice1958)). |
+| [87](../regions/columbia/fishing.toml#L87) | `spring_chinook_columbia`<br>`salinity_bands[3].score` | `0.5` | Fresh-to-brackish transit bands, psu ([venice1958](references.md#venice1958)). |
+| [94](../regions/columbia/fishing.toml#L94) | `spring_chinook_columbia`<br>`migration_rise_m3s` | `80.0` | Spring freshet discharge rise cue, m3/s ([chow1988](references.md#chow1988)). |
+| [100](../regions/columbia/fishing.toml#L100) | `spring_chinook_columbia.evolutionary_cues`<br>`post_scour_window_days` | `[3.0, 24.0]` | Post-scour gravel-cleaning window in days (#294). |
+| [102](../regions/columbia/fishing.toml#L102) | `spring_chinook_columbia.evolutionary_cues`<br>`optic_ssc_mg_l` | `[10.0, 55.0, 140.0]` | Spring Chinook demand emerald-green moderate clarity [spooky_clear, prime_max, blowout_mud], mg/L ([cloern1987](references.md#cloern1987)). |
+| [104](../regions/columbia/fishing.toml#L104) | `spring_chinook_columbia.evolutionary_cues`<br>`bite_current_m_s` | `[0.3, 1.25]` | Anchor/troll current speed window [min, max], m/s ([chow1959](references.md#chow1959)). |
+| [106](../regions/columbia/fishing.toml#L106) | `spring_chinook_columbia.evolutionary_cues`<br>`min_do_mg_l` | `6.5` | Dissolved oxygen floor, mg/L ([chapra1997](references.md#chapra1997)). |
+| [108](../regions/columbia/fishing.toml#L108) | `spring_chinook_columbia.evolutionary_cues`<br>`oni_sensitivity` | `-0.22` | El Nino warm ocean reduces spring Chinook marine survival per degC ONI (#294, [cpc_enso](references.md#cpc_enso)). |
+| [110](../regions/columbia/fishing.toml#L110) | `spring_chinook_columbia.evolutionary_cues`<br>`upwelling_sensitivity` | `0.18` | Coastal upwelling marine forage boost (#294). |
+| [112](../regions/columbia/fishing.toml#L112) | `spring_chinook_columbia.evolutionary_cues`<br>`drought_sensitivity` | `-0.25` | Multi-year snowpack drought penalty (#294). |
+| [114](../regions/columbia/fishing.toml#L114) | `spring_chinook_columbia.evolutionary_cues`<br>`floodplain_prey_boost` | `0.15` | Floodplain export boost (#294). |
+| [123](../regions/columbia/fishing.toml#L123) | `columbia_white_sturgeon`<br>`monthly_season` | `[0.45, 0.7, 0.85, 0.8, 0.95, 1.0, 0.9, 0.8, 0.75, 0.65, 0.5, 0.45]` | Year-round estuary/tidal-river presence peaking during late-winter eulachon run and early-summer anchovy/clam foraging ([sellheim2022](references.md#sellheim2022), [patton2020](references.md#patton2020)). |
+| [125](../regions/columbia/fishing.toml#L125) | `columbia_white_sturgeon`<br>`migration_months` | `[4, 5, 6, 7]` | Late-spring / early-summer tailrace rocky-substrate broadcast spawning months ([heublein2017](references.md#heublein2017)). |
+| [127](../regions/columbia/fishing.toml#L127) | `columbia_white_sturgeon`<br>`temperature_bands[1].below` | `8.0` | Thermal comfort bands in degC ([patton2020](references.md#patton2020)). |
+| [127](../regions/columbia/fishing.toml#L127) | `columbia_white_sturgeon`<br>`temperature_bands[1].score` | `0.55` | Thermal comfort bands in degC ([patton2020](references.md#patton2020)). |
+| [127](../regions/columbia/fishing.toml#L127) | `columbia_white_sturgeon`<br>`temperature_bands[2].below` | `19.0` | Thermal comfort bands in degC ([patton2020](references.md#patton2020)). |
+| [127](../regions/columbia/fishing.toml#L127) | `columbia_white_sturgeon`<br>`temperature_bands[2].score` | `1.0` | Thermal comfort bands in degC ([patton2020](references.md#patton2020)). |
+| [127](../regions/columbia/fishing.toml#L127) | `columbia_white_sturgeon`<br>`temperature_bands[3].below` | `23.0` | Thermal comfort bands in degC ([patton2020](references.md#patton2020)). |
+| [127](../regions/columbia/fishing.toml#L127) | `columbia_white_sturgeon`<br>`temperature_bands[3].score` | `0.7` | Thermal comfort bands in degC ([patton2020](references.md#patton2020)). |
+| [127](../regions/columbia/fishing.toml#L127) | `columbia_white_sturgeon`<br>`temperature_bands[4].below` | `99.0` | Thermal comfort bands in degC ([patton2020](references.md#patton2020)). |
+| [127](../regions/columbia/fishing.toml#L127) | `columbia_white_sturgeon`<br>`temperature_bands[4].score` | `0.35` | Thermal comfort bands in degC ([patton2020](references.md#patton2020)). |
+| [134](../regions/columbia/fishing.toml#L134) | `columbia_white_sturgeon`<br>`salinity_bands[1].below` | `1.0` | Brackish-to-fresh benthic foraging bands, psu ([sellheim2022](references.md#sellheim2022)). |
+| [134](../regions/columbia/fishing.toml#L134) | `columbia_white_sturgeon`<br>`salinity_bands[1].score` | `0.85` | Brackish-to-fresh benthic foraging bands, psu ([sellheim2022](references.md#sellheim2022)). |
+| [134](../regions/columbia/fishing.toml#L134) | `columbia_white_sturgeon`<br>`salinity_bands[1].score_in_migration` | `1.0` | Brackish-to-fresh benthic foraging bands, psu ([sellheim2022](references.md#sellheim2022)). |
+| [134](../regions/columbia/fishing.toml#L134) | `columbia_white_sturgeon`<br>`salinity_bands[2].below` | `18.0` | Brackish-to-fresh benthic foraging bands, psu ([sellheim2022](references.md#sellheim2022)). |
+| [134](../regions/columbia/fishing.toml#L134) | `columbia_white_sturgeon`<br>`salinity_bands[2].score` | `1.0` | Brackish-to-fresh benthic foraging bands, psu ([sellheim2022](references.md#sellheim2022)). |
+| [134](../regions/columbia/fishing.toml#L134) | `columbia_white_sturgeon`<br>`salinity_bands[2].score_in_migration` | `0.7` | Brackish-to-fresh benthic foraging bands, psu ([sellheim2022](references.md#sellheim2022)). |
+| [134](../regions/columbia/fishing.toml#L134) | `columbia_white_sturgeon`<br>`salinity_bands[3].below` | `99.0` | Brackish-to-fresh benthic foraging bands, psu ([sellheim2022](references.md#sellheim2022)). |
+| [134](../regions/columbia/fishing.toml#L134) | `columbia_white_sturgeon`<br>`salinity_bands[3].score` | `0.55` | Brackish-to-fresh benthic foraging bands, psu ([sellheim2022](references.md#sellheim2022)). |
+| [134](../regions/columbia/fishing.toml#L134) | `columbia_white_sturgeon`<br>`salinity_bands[3].score_in_migration` | `0.3` | Brackish-to-fresh benthic foraging bands, psu ([sellheim2022](references.md#sellheim2022)). |
+| [141](../regions/columbia/fishing.toml#L141) | `columbia_white_sturgeon`<br>`migration_rise_m3s` | `75.0` | Freshet discharge rise stimulating upstream tailrace spawning aggregation, m3/s ([heublein2017](references.md#heublein2017)). |
+| [157](../regions/columbia/fishing.toml#L157) | `columbia_white_sturgeon.evolutionary_cues`<br>`post_scour_window_days` | `[1.0, 18.0]` | Broadcast spawning over freshly scoured cobble/boulder interstices after spring freshet (#294, [heublein2017](references.md#heublein2017)). |
+| [159](../regions/columbia/fishing.toml#L159) | `columbia_white_sturgeon.evolutionary_cues`<br>`optic_ssc_mg_l` | `[15.0, 220.0, 650.0]` | Benthic scent/electroreceptor feeder tolerates much higher turbidity than sight-feeding salmonids, mg/L ([patton2020](references.md#patton2020)). |
+| [161](../regions/columbia/fishing.toml#L161) | `columbia_white_sturgeon.evolutionary_cues`<br>`bite_current_m_s` | `[0.2, 1.4]` | Bottom current speed window moving scent plumes across benthic flats, m/s ([chow1959](references.md#chow1959)). |
+| [163](../regions/columbia/fishing.toml#L163) | `columbia_white_sturgeon.evolutionary_cues`<br>`min_do_mg_l` | `4.5` | Dissolved oxygen floor, mg/L ([chapra1997](references.md#chapra1997)). |
+| [165](../regions/columbia/fishing.toml#L165) | `columbia_white_sturgeon.evolutionary_cues`<br>`oni_sensitivity` | `-0.04` | Long-lived benthic generalist has mild ENSO sensitivity per degC ONI (#294, [cpc_enso](references.md#cpc_enso)). |
+| [167](../regions/columbia/fishing.toml#L167) | `columbia_white_sturgeon.evolutionary_cues`<br>`upwelling_sensitivity` | `0.1` | Upwelling anchovy/clam productivity boost (#294). |
+| [169](../regions/columbia/fishing.toml#L169) | `columbia_white_sturgeon.evolutionary_cues`<br>`drought_sensitivity` | `-0.15` | Multi-year low freshet reduces tailrace spawning recruitment (#294, [sellheim2022](references.md#sellheim2022)). |
+| [171](../regions/columbia/fishing.toml#L171) | `columbia_white_sturgeon.evolutionary_cues`<br>`floodplain_prey_boost` | `0.35` | Floodplain/tributary export prey boost (#294). |
+| [179](../regions/columbia/fishing.toml#L179) | `columbia_steelhead_wild`<br>`months` | `[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]` | Year-round summer- and winter-run presence across lower mainstem and Willamette ([nmfs2014recovery](references.md#nmfs2014recovery)). |
+| [181](../regions/columbia/fishing.toml#L181) | `columbia_steelhead_wild`<br>`temperature_c` | `[6.0, 20.0]` | Tracked cold-water migration corridor temperature envelope, degC ([nmfs2014recovery](references.md#nmfs2014recovery)). |
+| [183](../regions/columbia/fishing.toml#L183) | `columbia_steelhead_wild`<br>`salinity_psu` | `[0.0, 32.0]` | Fresh-to-polyhaline estuary transit envelope, psu ([venice1958](references.md#venice1958)). |
+
 ### flood_stages.toml
 
 | Where | Setting | Value | Note and source |
@@ -137,6 +278,58 @@ Every number the model is set with: in each region's settings and among the mode
 | [187](../regions/columbia/tidal.toml#L187) | `channels[10]`<br>`half_m` | `1000` |  |
 
 ## Region rhine-meuse
+
+### biofilters.toml
+
+| Where | Setting | Value | Note and source |
+| --- | --- | --- | --- |
+| [11](../regions/rhine-meuse/biofilters.toml#L11) | `guilds.littoral_oyster_mussel_reefs`<br>`salinity_min_psu` | `14.0` | Lower marine/polyhaline valve-open salinity bound, psu ([venice1958](references.md#venice1958)). |
+| [13](../regions/rhine-meuse/biofilters.toml#L13) | `guilds.littoral_oyster_mussel_reefs`<br>`salinity_max_psu` | `35.0` | Upper North Sea salinity bound, psu ([unesco1981](references.md#unesco1981)). |
+| [15](../regions/rhine-meuse/biofilters.toml#L15) | `guilds.littoral_oyster_mussel_reefs`<br>`max_bed_shear_pa` | `16.0` | Dike-toe and hard shell-reef bed-shear ceiling, Pa ([chow1959](references.md#chow1959)). |
+| [17](../regions/rhine-meuse/biofilters.toml#L17) | `guilds.littoral_oyster_mussel_reefs`<br>`max_air_exposure_hours_24h` | `8.0` | Intertidal reef air-exposure tolerance over 24 h, hours (#296). |
+| [19](../regions/rhine-meuse/biofilters.toml#L19) | `guilds.littoral_oyster_mussel_reefs`<br>`max_biomass_g_dry_m2` | `48.0` | High reef dry-tissue biomass density in marine delta basins, g dry/m2 ([presser2013se](references.md#presser2013se)). |
+| [21](../regions/rhine-meuse/biofilters.toml#L21) | `guilds.littoral_oyster_mussel_reefs`<br>`clearance_m3_g_day_20c` | `0.13` | Specific clearance rate at 20 C, m3/(g dry * day) ([chapra1997](references.md#chapra1997)). |
+| [23](../regions/rhine-meuse/biofilters.toml#L23) | `guilds.littoral_oyster_mussel_reefs`<br>`ingestion_g_g_day_20c` | `0.15` | Specific particle ingestion rate at 20 C, g/(g dry * day) ([presser2013se](references.md#presser2013se)). |
+| [25](../regions/rhine-meuse/biofilters.toml#L25) | `guilds.littoral_oyster_mussel_reefs`<br>`pseudofeces_ssc_mg_l` | `175.0` | Pseudofeces suspended-sediment threshold, mg/L ([partheniades1965](references.md#partheniades1965)). |
+| [27](../regions/rhine-meuse/biofilters.toml#L27) | `guilds.littoral_oyster_mussel_reefs`<br>`hypoxia_do_mg_l` | `2.0` | Hypoxic valve-closure threshold, mg/L ([chapra1997](references.md#chapra1997)). |
+| [29](../regions/rhine-meuse/biofilters.toml#L29) | `guilds.littoral_oyster_mussel_reefs`<br>`drought_recruitment_sensitivity` | `0.55` | Low Rhine summer drought discharge expands polyhaline zone landward (#294). |
+| [31](../regions/rhine-meuse/biofilters.toml#L31) | `guilds.littoral_oyster_mussel_reefs`<br>`oni_recruitment_sensitivity` | `0.0` | Teleconnection climate sensitivity kept zero where ENSO does not govern North Sea SST (#294). |
+| [39](../regions/rhine-meuse/biofilters.toml#L39) | `guilds.intertidal_cockle_flats`<br>`salinity_min_psu` | `10.0` | Lower mesohaline cockle salinity bound, psu ([venice1958](references.md#venice1958)). |
+| [41](../regions/rhine-meuse/biofilters.toml#L41) | `guilds.intertidal_cockle_flats`<br>`salinity_max_psu` | `35.0` | Upper marine salinity bound, psu ([unesco1981](references.md#unesco1981)). |
+| [43](../regions/rhine-meuse/biofilters.toml#L43) | `guilds.intertidal_cockle_flats`<br>`max_bed_shear_pa` | `7.0` | Sandy-mudflat bed-shear scour ceiling, Pa ([chow1959](references.md#chow1959)). |
+| [45](../regions/rhine-meuse/biofilters.toml#L45) | `guilds.intertidal_cockle_flats`<br>`max_air_exposure_hours_24h` | `7.0` | Intertidal mudflat exposure window over 24 h, hours (#296). |
+| [47](../regions/rhine-meuse/biofilters.toml#L47) | `guilds.intertidal_cockle_flats`<br>`max_biomass_g_dry_m2` | `30.0` | Standing dry-tissue biomass density on tidal flats, g dry/m2 ([presser2013se](references.md#presser2013se)). |
+| [49](../regions/rhine-meuse/biofilters.toml#L49) | `guilds.intertidal_cockle_flats`<br>`clearance_m3_g_day_20c` | `0.088` | Specific clearance rate at 20 C, m3/(g dry * day) ([chapra1997](references.md#chapra1997)). |
+| [51](../regions/rhine-meuse/biofilters.toml#L51) | `guilds.intertidal_cockle_flats`<br>`ingestion_g_g_day_20c` | `0.14` | Specific particle ingestion rate at 20 C, g/(g dry * day) ([presser2013se](references.md#presser2013se)). |
+| [53](../regions/rhine-meuse/biofilters.toml#L53) | `guilds.intertidal_cockle_flats`<br>`pseudofeces_ssc_mg_l` | `200.0` | Pseudofeces suspended-sediment threshold, mg/L ([partheniades1965](references.md#partheniades1965)). |
+| [55](../regions/rhine-meuse/biofilters.toml#L55) | `guilds.intertidal_cockle_flats`<br>`hypoxia_do_mg_l` | `2.2` | Hypoxic valve-closure threshold, mg/L ([chapra1997](references.md#chapra1997)). |
+| [57](../regions/rhine-meuse/biofilters.toml#L57) | `guilds.intertidal_cockle_flats`<br>`drought_recruitment_sensitivity` | `0.35` | Drought salinity-intrusion expansion sensitivity (#294). |
+| [59](../regions/rhine-meuse/biofilters.toml#L59) | `guilds.intertidal_cockle_flats`<br>`oni_recruitment_sensitivity` | `0.0` | North Sea ENSO sensitivity (neutral) (#294). |
+| [63](../regions/rhine-meuse/biofilters.toml#L63) | `pollutants.bacteria`<br>`ku_l_g_day_20c` | `0.45` | Water-to-tissue faecal bacterial uptake rate at 20 C, L/(g dry * day) ([mancini1978](references.md#mancini1978)). |
+| [65](../regions/rhine-meuse/biofilters.toml#L65) | `pollutants.bacteria`<br>`assimilation_efficiency` | `0.35` | Particulate bacterial assimilation share ([mancini1978](references.md#mancini1978)). |
+| [67](../regions/rhine-meuse/biofilters.toml#L67) | `pollutants.bacteria`<br>`ke_per_day_20c` | `0.6` | Clean-water bacterial depuration rate at 20 C, 1/day ([mancini1978](references.md#mancini1978)). |
+| [69](../regions/rhine-meuse/biofilters.toml#L69) | `pollutants.bacteria`<br>`theta` | `1.07` | Arrhenius temperature coefficient ([mancini1978](references.md#mancini1978)). |
+| [71](../regions/rhine-meuse/biofilters.toml#L71) | `pollutants.bacteria`<br>`criterion_ug_g_dry` | `2.3` | Shellfish bacterial reference threshold ([epa2004cso](references.md#epa2004cso)). |
+| [75](../regions/rhine-meuse/biofilters.toml#L75) | `pollutants.cadmium`<br>`ku_l_g_day_20c` | `0.09` | Dissolved cadmium uptake rate at 20 C, L/(g dry * day) ([allison2005](references.md#allison2005), [epa2016cd](references.md#epa2016cd)). |
+| [77](../regions/rhine-meuse/biofilters.toml#L77) | `pollutants.cadmium`<br>`assimilation_efficiency` | `0.42` | Particulate cadmium assimilation share ([presser2013se](references.md#presser2013se)). |
+| [79](../regions/rhine-meuse/biofilters.toml#L79) | `pollutants.cadmium`<br>`ke_per_day_20c` | `0.007` | Slow cadmium depuration rate at 20 C (~99 day half-life), 1/day ([epa2016cd](references.md#epa2016cd)). |
+| [81](../regions/rhine-meuse/biofilters.toml#L81) | `pollutants.cadmium`<br>`theta` | `1.04` | Arrhenius temperature coefficient ([chapra1997](references.md#chapra1997)). |
+| [83](../regions/rhine-meuse/biofilters.toml#L83) | `pollutants.cadmium`<br>`criterion_ug_g_dry` | `4.0` | Bivalve dry-weight cadmium benchmark, ug/g dry ([epa2016cd](references.md#epa2016cd)). |
+| [87](../regions/rhine-meuse/biofilters.toml#L87) | `pollutants.pfos`<br>`ku_l_g_day_20c` | `0.22` | Dissolved PFOS uptake rate at 20 C, L/(g dry * day) ([epa2024pfos](references.md#epa2024pfos)). |
+| [89](../regions/rhine-meuse/biofilters.toml#L89) | `pollutants.pfos`<br>`assimilation_efficiency` | `0.45` | Sorbed PFOS assimilation share ([epa2024pfos](references.md#epa2024pfos)). |
+| [91](../regions/rhine-meuse/biofilters.toml#L91) | `pollutants.pfos`<br>`ke_per_day_20c` | `0.08` | Bivalve PFOS depuration rate at 20 C, 1/day ([epa2024pfos](references.md#epa2024pfos)). |
+| [93](../regions/rhine-meuse/biofilters.toml#L93) | `pollutants.pfos`<br>`theta` | `1.04` | Arrhenius temperature coefficient ([chapra1997](references.md#chapra1997)). |
+| [95](../regions/rhine-meuse/biofilters.toml#L95) | `pollutants.pfos`<br>`criterion_ug_g_dry` | `1.0` | Dry-weight PFOS benchmark, ug/g dry ([epa2024pfos](references.md#epa2024pfos)). |
+| [99](../regions/rhine-meuse/biofilters.toml#L99) | `pollutants.pah_hydrocarbons`<br>`ku_l_g_day_20c` | `0.31` | Harbour/shipping fuel hydrocarbon uptake rate at 20 C, L/(g dry * day) ([fingas2013](references.md#fingas2013)). |
+| [101](../regions/rhine-meuse/biofilters.toml#L101) | `pollutants.pah_hydrocarbons`<br>`assimilation_efficiency` | `0.38` | Oil-droplet particulate assimilation share ([etkin2007](references.md#etkin2007)). |
+| [103](../regions/rhine-meuse/biofilters.toml#L103) | `pollutants.pah_hydrocarbons`<br>`ke_per_day_20c` | `0.06` | Clean-water hydrocarbon depuration rate at 20 C, 1/day ([etkin2007](references.md#etkin2007)). |
+| [105](../regions/rhine-meuse/biofilters.toml#L105) | `pollutants.pah_hydrocarbons`<br>`theta` | `1.05` | Arrhenius temperature coefficient ([chapra1997](references.md#chapra1997)). |
+| [107](../regions/rhine-meuse/biofilters.toml#L107) | `pollutants.pah_hydrocarbons`<br>`criterion_ug_g_dry` | `5.0` | Shellfish tainting benchmark, ug/g dry ([noaa2002fate](references.md#noaa2002fate)). |
+| [111](../regions/rhine-meuse/biofilters.toml#L111) | `marshes`<br>`nitrate_k20_m_yr` | `30.6` | Wetland oxidized-nitrogen areal uptake rate at 20 C, m/yr (Kadlec and Wallace 2009, [kadlec2009](references.md#kadlec2009)). |
+| [113](../regions/rhine-meuse/biofilters.toml#L113) | `marshes`<br>`nitrate_theta` | `1.102` | Temperature factor for wetland nitrate removal ([kadlec2009](references.md#kadlec2009)). |
+| [115](../regions/rhine-meuse/biofilters.toml#L115) | `marshes`<br>`phosphate_k20_m_yr` | `10.0` | Wetland phosphorus areal uptake rate at 20 C, m/yr (Kadlec 2016, [kadlec2016](references.md#kadlec2016)). |
+| [117](../regions/rhine-meuse/biofilters.toml#L117) | `marshes`<br>`phosphate_theta` | `1.012` | Temperature factor for wetland phosphorus removal ([kadlec2016](references.md#kadlec2016)). |
+| [119](../regions/rhine-meuse/biofilters.toml#L119) | `marshes`<br>`tides_per_day` | `1.932` | Semidiurnal North Sea tidal cycles per solar day ([godin1972](references.md#godin1972)). |
 
 ### flood_stages.toml
 
@@ -394,6 +587,84 @@ Every number the model is set with: in each region's settings and among the mode
 | | **`currents_checks[1]`** | | The same check offshore (issue #106), now that the mesh reaches NOAA's own ocean edge: the network's 2 km West Coast product ([hfradar_w2](references.md#hfradar_w2); the top metre), whose cells cover the Gulf of the Farallones out past the mesh (#105, checked 29 Nov 2026: over the last 48 hours, 769 of its cells in 37.3-38.2 N, -123.6 to -122.5 W held data at least half the hours, out to -123.59). Its 6 km product was not being served that day; the 1 km product reaches only 12 km out (-122.85). NOAA imposes no current at its open boundary, so its offshore currents that are not tide are its own (#105, [sfbofs_ctl](references.md#sfbofs_ctl)): this check is what judges them. Scored as a whole and in three boxes (south, north, west, east): the Gate and its bar, the Gulf, and the water within about 15 km of NOAA's boundary. A cell counts if a mesh node lies within `near_m`, half the cell. |
 | [507](../regions/sf-bay-delta/bay.toml#L507) | `currents_checks[1]`<br>`max_age_hours` | `6` |  |
 | [510](../regions/sf-bay-delta/bay.toml#L510) | `currents_checks[1]`<br>`near_m` | `1000.0` |  |
+
+### biofilters.toml
+
+| Where | Setting | Value | Note and source |
+| --- | --- | --- | --- |
+| | **`guilds.potamocorbula_amurensis`** | | Brackish overbite clam carpet (Potamocorbula amurensis), dominant Suisun/San Pablo filter feeder and primary benthic selenium pathway into white sturgeon (Presser and Luoma 2013, [presser2013se](references.md#presser2013se)). |
+| [13](../regions/sf-bay-delta/biofilters.toml#L13) | `guilds.potamocorbula_amurensis`<br>`salinity_min_psu` | `2.0` | Lower osmotic active-pumping salinity bound, psu (Presser and Luoma 2013, [presser2013se](references.md#presser2013se)). |
+| [15](../regions/sf-bay-delta/biofilters.toml#L15) | `guilds.potamocorbula_amurensis`<br>`salinity_max_psu` | `30.0` | Upper osmotic active-pumping salinity bound, psu (Presser and Luoma 2013, [presser2013se](references.md#presser2013se)). |
+| [17](../regions/sf-bay-delta/biofilters.toml#L17) | `guilds.potamocorbula_amurensis`<br>`max_bed_shear_pa` | `6.5` | Scour/burial bed-shear ceiling above which unconsolidated clam beds wash out, Pa ([partheniades1965](references.md#partheniades1965)). |
+| [19](../regions/sf-bay-delta/biofilters.toml#L19) | `guilds.potamocorbula_amurensis`<br>`max_air_exposure_hours_24h` | `3.0` | Maximum daily intertidal air-exposure tolerance over 24 h, hours (#296; subtidal-to-low-flat guild). |
+| [21](../regions/sf-bay-delta/biofilters.toml#L21) | `guilds.potamocorbula_amurensis`<br>`max_biomass_g_dry_m2` | `22.0` | Peak dry-tissue standing biomass density in prime shoal habitat, g dry/m2 ([presser2013se](references.md#presser2013se)). |
+| [23](../regions/sf-bay-delta/biofilters.toml#L23) | `guilds.potamocorbula_amurensis`<br>`clearance_m3_g_day_20c` | `0.095` | Specific water clearance rate at 20 C, m3/(g dry * day) ([presser2013se](references.md#presser2013se)). |
+| [25](../regions/sf-bay-delta/biofilters.toml#L25) | `guilds.potamocorbula_amurensis`<br>`ingestion_g_g_day_20c` | `0.16` | Specific particle ingestion rate at 20 C, g/(g dry * day) ([presser2013se](references.md#presser2013se)). |
+| [27](../regions/sf-bay-delta/biofilters.toml#L27) | `guilds.potamocorbula_amurensis`<br>`pseudofeces_ssc_mg_l` | `160.0` | Suspended-solids pseudofeces rejection threshold, mg/L ([presser2013se](references.md#presser2013se)). |
+| [29](../regions/sf-bay-delta/biofilters.toml#L29) | `guilds.potamocorbula_amurensis`<br>`hypoxia_do_mg_l` | `2.0` | Hypoxic valve-closure dissolved-oxygen threshold, mg/L ([chapra1997](references.md#chapra1997)). |
+| [31](../regions/sf-bay-delta/biofilters.toml#L31) | `guilds.potamocorbula_amurensis`<br>`drought_recruitment_sensitivity` | `1.1` | Multi-year low-outflow drought recruitment expansion factor into Suisun/western Delta (#294, [presser2013se](references.md#presser2013se)). |
+| [33](../regions/sf-bay-delta/biofilters.toml#L33) | `guilds.potamocorbula_amurensis`<br>`oni_recruitment_sensitivity` | `0.1` | ENSO warm-anomaly recruitment modulation per degC ONI (#294, [cpc_enso](references.md#cpc_enso)). |
+| | **`guilds.ostrea_lurida`** | | Native Olympia oyster (Ostrea lurida) subtidal and lower-intertidal shell/rock reefs. |
+| [42](../regions/sf-bay-delta/biofilters.toml#L42) | `guilds.ostrea_lurida`<br>`salinity_min_psu` | `10.0` | Lower osmotic valve-closure threshold during atmospheric-river freshwater pulses, psu ([venice1958](references.md#venice1958)). |
+| [44](../regions/sf-bay-delta/biofilters.toml#L44) | `guilds.ostrea_lurida`<br>`salinity_max_psu` | `35.0` | Upper marine salinity bound, psu ([unesco1981](references.md#unesco1981)). |
+| [46](../regions/sf-bay-delta/biofilters.toml#L46) | `guilds.ostrea_lurida`<br>`max_bed_shear_pa` | `14.0` | Reef hard-substrate bed-shear tolerance ceiling, Pa ([chow1959](references.md#chow1959)). |
+| [48](../regions/sf-bay-delta/biofilters.toml#L48) | `guilds.ostrea_lurida`<br>`max_air_exposure_hours_24h` | `7.5` | Intertidal air-exposure tolerance over 24 h, hours (#296; lower-intertidal reef zone). |
+| [50](../regions/sf-bay-delta/biofilters.toml#L50) | `guilds.ostrea_lurida`<br>`max_biomass_g_dry_m2` | `35.0` | Peak reef dry-tissue biomass density, g dry/m2 ([presser2013se](references.md#presser2013se)). |
+| [52](../regions/sf-bay-delta/biofilters.toml#L52) | `guilds.ostrea_lurida`<br>`clearance_m3_g_day_20c` | `0.12` | Specific clearance rate at 20 C, m3/(g dry * day) ([chapra1997](references.md#chapra1997)). |
+| [54](../regions/sf-bay-delta/biofilters.toml#L54) | `guilds.ostrea_lurida`<br>`ingestion_g_g_day_20c` | `0.14` | Specific particle ingestion rate at 20 C, g/(g dry * day) ([presser2013se](references.md#presser2013se)). |
+| [56](../regions/sf-bay-delta/biofilters.toml#L56) | `guilds.ostrea_lurida`<br>`pseudofeces_ssc_mg_l` | `120.0` | Pseudofeces suspended-sediment threshold, mg/L ([cloern1987](references.md#cloern1987)). |
+| [58](../regions/sf-bay-delta/biofilters.toml#L58) | `guilds.ostrea_lurida`<br>`hypoxia_do_mg_l` | `2.2` | Hypoxic valve-closure threshold, mg/L ([chapra1997](references.md#chapra1997)). |
+| [60](../regions/sf-bay-delta/biofilters.toml#L60) | `guilds.ostrea_lurida`<br>`drought_recruitment_sensitivity` | `0.45` | Drought salinity-stability recruitment response (#294). |
+| [62](../regions/sf-bay-delta/biofilters.toml#L62) | `guilds.ostrea_lurida`<br>`oni_recruitment_sensitivity` | `0.08` | ENSO coastal thermal response per degC ONI (#294, [cpc_enso](references.md#cpc_enso)). |
+| | **`guilds.corbicula_fluminea`** | | Freshwater Asian clam (Corbicula fluminea) across tidal-freshwater Delta channels and flooded tracts. |
+| [71](../regions/sf-bay-delta/biofilters.toml#L71) | `guilds.corbicula_fluminea`<br>`salinity_min_psu` | `0.0` | Freshwater lower bound, psu ([venice1958](references.md#venice1958)). |
+| [73](../regions/sf-bay-delta/biofilters.toml#L73) | `guilds.corbicula_fluminea`<br>`salinity_max_psu` | `2.5` | Upper brackish osmoregulatory limit, psu ([venice1958](references.md#venice1958)). |
+| [75](../regions/sf-bay-delta/biofilters.toml#L75) | `guilds.corbicula_fluminea`<br>`max_bed_shear_pa` | `8.0` | Sand/silt bed-shear scour ceiling, Pa ([partheniades1965](references.md#partheniades1965)). |
+| [77](../regions/sf-bay-delta/biofilters.toml#L77) | `guilds.corbicula_fluminea`<br>`max_air_exposure_hours_24h` | `2.5` | Subtidal/low-margin air-exposure tolerance over 24 h, hours (#296). |
+| [79](../regions/sf-bay-delta/biofilters.toml#L79) | `guilds.corbicula_fluminea`<br>`max_biomass_g_dry_m2` | `28.0` | Standing dry-tissue biomass density in freshwater channels/tracts, g dry/m2 ([presser2013se](references.md#presser2013se)). |
+| [81](../regions/sf-bay-delta/biofilters.toml#L81) | `guilds.corbicula_fluminea`<br>`clearance_m3_g_day_20c` | `0.085` | Specific clearance rate at 20 C, m3/(g dry * day) ([chapra1997](references.md#chapra1997)). |
+| [83](../regions/sf-bay-delta/biofilters.toml#L83) | `guilds.corbicula_fluminea`<br>`ingestion_g_g_day_20c` | `0.15` | Specific particle ingestion rate at 20 C, g/(g dry * day) ([presser2013se](references.md#presser2013se)). |
+| [85](../regions/sf-bay-delta/biofilters.toml#L85) | `guilds.corbicula_fluminea`<br>`pseudofeces_ssc_mg_l` | `180.0` | Pseudofeces suspended-sediment threshold, mg/L ([cloern1987](references.md#cloern1987)). |
+| [87](../regions/sf-bay-delta/biofilters.toml#L87) | `guilds.corbicula_fluminea`<br>`hypoxia_do_mg_l` | `2.0` | Hypoxic valve-closure threshold, mg/L ([chapra1997](references.md#chapra1997)). |
+| [89](../regions/sf-bay-delta/biofilters.toml#L89) | `guilds.corbicula_fluminea`<br>`drought_recruitment_sensitivity` | `-0.75` | Negative drought sensitivity: retreats landward when drought salt intrudes (#294). |
+| [91](../regions/sf-bay-delta/biofilters.toml#L91) | `guilds.corbicula_fluminea`<br>`oni_recruitment_sensitivity` | `-0.05` | ENSO wet/dry correlation factor per degC ONI (#294, [cpc_enso](references.md#cpc_enso)). |
+| | **`pollutants.bacteria`** | | Sourced biokinetic pollutant uptake and depuration rates (how long filter feeders hang on to each class). |
+| [96](../regions/sf-bay-delta/biofilters.toml#L96) | `pollutants.bacteria`<br>`ku_l_g_day_20c` | `0.45` | Effective water-to-tissue accumulation factor for faecal coliforms, L/(g dry * day) ([mancini1978](references.md#mancini1978), [harwood2005](references.md#harwood2005)). |
+| [98](../regions/sf-bay-delta/biofilters.toml#L98) | `pollutants.bacteria`<br>`assimilation_efficiency` | `0.35` | Particulate bacterial assimilation share ([mancini1978](references.md#mancini1978)). |
+| [100](../regions/sf-bay-delta/biofilters.toml#L100) | `pollutants.bacteria`<br>`ke_per_day_20c` | `0.6` | Rapid bacterial depuration efflux rate at 20 C (~1.15 day half-life in clean water), 1/day ([mancini1978](references.md#mancini1978)). |
+| [102](../regions/sf-bay-delta/biofilters.toml#L102) | `pollutants.bacteria`<br>`theta` | `1.07` | Arrhenius temperature factor for bacterial clearance ([mancini1978](references.md#mancini1978)). |
+| [104](../regions/sf-bay-delta/biofilters.toml#L104) | `pollutants.bacteria`<br>`criterion_ug_g_dry` | `2.3` | Advisory clearance reference threshold in dry tissue equivalents ([epa2004cso](references.md#epa2004cso)). |
+| [108](../regions/sf-bay-delta/biofilters.toml#L108) | `pollutants.selenium`<br>`ku_l_g_day_20c` | `0.035` | Dissolved selenite/selenate uptake constant at 20 C, L/(g dry * day) (Presser and Luoma 2013, [presser2013se](references.md#presser2013se)). |
+| [110](../regions/sf-bay-delta/biofilters.toml#L110) | `pollutants.selenium`<br>`assimilation_efficiency` | `0.65` | Dietary particulate selenium assimilation efficiency in bivalves (Presser and Luoma 2013, [presser2013se](references.md#presser2013se)). |
+| [112](../regions/sf-bay-delta/biofilters.toml#L112) | `pollutants.selenium`<br>`ke_per_day_20c` | `0.015` | Slow physiological selenium efflux rate at 20 C (~46 day half-life), 1/day (Presser and Luoma 2013, [presser2013se](references.md#presser2013se)). |
+| [114](../regions/sf-bay-delta/biofilters.toml#L114) | `pollutants.selenium`<br>`theta` | `1.047` | Arrhenius temperature coefficient ([chapra1997](references.md#chapra1997)). |
+| [116](../regions/sf-bay-delta/biofilters.toml#L116) | `pollutants.selenium`<br>`criterion_ug_g_dry` | `8.0` | North Bay / EPA dry-weight tissue risk criterion for sturgeon prey chain, ug/g dry ([sfbrwqcb2015se](references.md#sfbrwqcb2015se), [epa2016se](references.md#epa2016se)). |
+| [120](../regions/sf-bay-delta/biofilters.toml#L120) | `pollutants.methylmercury`<br>`ku_l_g_day_20c` | `0.18` | Dissolved bioavailable methylmercury uptake rate at 20 C, L/(g dry * day) ([epa2001mehg](references.md#epa2001mehg), [ullrich2001](references.md#ullrich2001)). |
+| [122](../regions/sf-bay-delta/biofilters.toml#L122) | `pollutants.methylmercury`<br>`assimilation_efficiency` | `0.78` | High trophic assimilation efficiency for methylmercury on organic particles ([epa2001mehg](references.md#epa2001mehg)). |
+| [124](../regions/sf-bay-delta/biofilters.toml#L124) | `pollutants.methylmercury`<br>`ke_per_day_20c` | `0.005` | Very slow methylmercury depuration rate at 20 C (~139 day half-life), 1/day ([epa2001mehg](references.md#epa2001mehg)). |
+| [126](../regions/sf-bay-delta/biofilters.toml#L126) | `pollutants.methylmercury`<br>`theta` | `1.05` | Arrhenius temperature coefficient ([ullrich2001](references.md#ullrich2001)). |
+| [128](../regions/sf-bay-delta/biofilters.toml#L128) | `pollutants.methylmercury`<br>`criterion_ug_g_dry` | `1.2` | Dry-weight bivalve tissue screening benchmark corresponding to 0.24 mg/kg wet objective, ug/g dry ([cvrwqcb2010hg](references.md#cvrwqcb2010hg)). |
+| [132](../regions/sf-bay-delta/biofilters.toml#L132) | `pollutants.cadmium`<br>`ku_l_g_day_20c` | `0.09` | Dissolved cadmium gill uptake rate at 20 C, L/(g dry * day) ([allison2005](references.md#allison2005), [epa2016cd](references.md#epa2016cd)). |
+| [134](../regions/sf-bay-delta/biofilters.toml#L134) | `pollutants.cadmium`<br>`assimilation_efficiency` | `0.42` | Particulate cadmium assimilation efficiency ([presser2013se](references.md#presser2013se)). |
+| [136](../regions/sf-bay-delta/biofilters.toml#L136) | `pollutants.cadmium`<br>`ke_per_day_20c` | `0.007` | Slow metallothionein-bound cadmium depuration rate at 20 C (~99 day half-life), 1/day ([epa2016cd](references.md#epa2016cd)). |
+| [138](../regions/sf-bay-delta/biofilters.toml#L138) | `pollutants.cadmium`<br>`theta` | `1.04` | Arrhenius temperature coefficient ([chapra1997](references.md#chapra1997)). |
+| [140](../regions/sf-bay-delta/biofilters.toml#L140) | `pollutants.cadmium`<br>`criterion_ug_g_dry` | `4.0` | Bivalve tissue chronic screening level, ug/g dry ([epa2016cd](references.md#epa2016cd)). |
+| [144](../regions/sf-bay-delta/biofilters.toml#L144) | `pollutants.pfos`<br>`ku_l_g_day_20c` | `0.22` | Dissolved PFOS uptake rate at 20 C, L/(g dry * day) ([epa2024pfos](references.md#epa2024pfos)). |
+| [146](../regions/sf-bay-delta/biofilters.toml#L146) | `pollutants.pfos`<br>`assimilation_efficiency` | `0.45` | Organic-carbon sorbed PFOS assimilation share ([epa2024pfos](references.md#epa2024pfos)). |
+| [148](../regions/sf-bay-delta/biofilters.toml#L148) | `pollutants.pfos`<br>`ke_per_day_20c` | `0.08` | Intermediate PFOS depuration rate in bivalves at 20 C (~8.7 day half-life), 1/day ([epa2024pfos](references.md#epa2024pfos)). |
+| [150](../regions/sf-bay-delta/biofilters.toml#L150) | `pollutants.pfos`<br>`theta` | `1.04` | Arrhenius temperature coefficient ([chapra1997](references.md#chapra1997)). |
+| [152](../regions/sf-bay-delta/biofilters.toml#L152) | `pollutants.pfos`<br>`criterion_ug_g_dry` | `1.0` | Dry-weight tissue benchmark derived from EPA 2024 PFOS criterion, ug/g dry ([epa2024pfos](references.md#epa2024pfos)). |
+| [156](../regions/sf-bay-delta/biofilters.toml#L156) | `pollutants.pah_hydrocarbons`<br>`ku_l_g_day_20c` | `0.31` | Dissolved/micro-droplet fuel hydrocarbon uptake rate at 20 C, L/(g dry * day) ([adios_ec00507](references.md#adios_ec00507), [fingas2013](references.md#fingas2013)). |
+| [158](../regions/sf-bay-delta/biofilters.toml#L158) | `pollutants.pah_hydrocarbons`<br>`assimilation_efficiency` | `0.38` | Oil-sorbed particulate assimilation share ([etkin2007](references.md#etkin2007)). |
+| [160](../regions/sf-bay-delta/biofilters.toml#L160) | `pollutants.pah_hydrocarbons`<br>`ke_per_day_20c` | `0.06` | Hydrocarbon depuration rate after slick clears (~11.5 day half-life), 1/day ([etkin2007](references.md#etkin2007)). |
+| [162](../regions/sf-bay-delta/biofilters.toml#L162) | `pollutants.pah_hydrocarbons`<br>`theta` | `1.05` | Arrhenius temperature coefficient ([chapra1997](references.md#chapra1997)). |
+| [164](../regions/sf-bay-delta/biofilters.toml#L164) | `pollutants.pah_hydrocarbons`<br>`criterion_ug_g_dry` | `5.0` | Shellfish hydrocarbon tainting threshold, ug/g dry ([noaa2002fate](references.md#noaa2002fate)). |
+| | **`marshes`** | | Emergent tidal marsh and restored pond bio-filter parameters (#228, [kadlec2009](references.md#kadlec2009), [kadlec2016](references.md#kadlec2016)). |
+| [169](../regions/sf-bay-delta/biofilters.toml#L169) | `marshes`<br>`nitrate_k20_m_yr` | `30.6` | Median wetland oxidized-nitrogen areal uptake rate at 20 C, m/yr (Kadlec and Wallace 2009 Table 9.40, [kadlec2009](references.md#kadlec2009)). |
+| [171](../regions/sf-bay-delta/biofilters.toml#L171) | `marshes`<br>`nitrate_theta` | `1.102` | Temperature factor for wetland nitrate removal (Kadlec and Wallace 2009, [kadlec2009](references.md#kadlec2009)). |
+| [173](../regions/sf-bay-delta/biofilters.toml#L173) | `marshes`<br>`phosphate_k20_m_yr` | `10.0` | Median wetland phosphorus areal uptake rate at 20 C, m/yr (Kadlec 2016, [kadlec2016](references.md#kadlec2016)). |
+| [175](../regions/sf-bay-delta/biofilters.toml#L175) | `marshes`<br>`phosphate_theta` | `1.012` | Temperature factor for wetland phosphorus removal (Kadlec 2016, [kadlec2016](references.md#kadlec2016)). |
+| [177](../regions/sf-bay-delta/biofilters.toml#L177) | `marshes`<br>`tides_per_day` | `1.932` | Semidiurnal tidal exchange cycles per solar day (Godin 1972, [godin1972](references.md#godin1972)). |
 
 ### blooms.toml
 
@@ -2197,6 +2468,17 @@ Every number the model is set with: in each region's settings and among the mode
 | [crates/fdmr-math/src/shallow2d.rs:69](../crates/fdmr-math/src/shallow2d.rs#L69) | `THETA` | `0.55` | The semi-implicit step's free surface is weighted this much at the step's end (Casulli and Cattani 1994, [casulli1994](references.md#casulli1994), take 0.5 to 1; above 0.5 damps the waves the step cannot follow). |
 | [crates/fdmr-math/src/shallow2d.rs:72](../crates/fdmr-math/src/shallow2d.rs#L72) | `WAVE_COURANT` | `5.0` | The semi-implicit step is held to this many cells' travel of the fastest wave, for accuracy: free of it, its stability is the flow's. |
 | [crates/fdmr-math/src/signal.rs:150](../crates/fdmr-math/src/signal.rs#L150) | `GODIN_HOURS` | `[24.0, 24.0, 25.0]` | Godin's three running means, h (Godin 1972, [godin1972](references.md#godin1972)). |
+| [crates/fdmr-math/src/thermal.rs:10](../crates/fdmr-math/src/thermal.rs#L10) | `STEFAN_BOLTZMANN` | `5.670_374e-8` | Stefan–Boltzmann constant, W/(m²·K⁴) (`[chapra1997](references.md#chapra1997)`). |
+| [crates/fdmr-math/src/thermal.rs:13](../crates/fdmr-math/src/thermal.rs#L13) | `WATER_RHO_CP_J_M3_K` | `4_186_000.0` | Volumetric heat capacity of water `rho * c_p`, J/(m³·K) (`[chapra1997](references.md#chapra1997)`). |
+| [crates/fdmr-math/src/thermal.rs:16](../crates/fdmr-math/src/thermal.rs#L16) | `WATER_SHORTWAVE_ALBEDO` | `0.06` | Water shortwave albedo (`[chapra1997](references.md#chapra1997)`, Lecture 30). |
+| [crates/fdmr-math/src/thermal.rs:19](../crates/fdmr-math/src/thermal.rs#L19) | `WATER_LONGWAVE_EMISSIVITY` | `0.97` | Water longwave emissivity (`[chapra1997](references.md#chapra1997)`, Lecture 30). |
+| [crates/fdmr-math/src/thermal.rs:23](../crates/fdmr-math/src/thermal.rs#L23) | `MARINE_AIR_EMISSIVITY` | `0.935` | Humid marine boundary-layer clear-sky atmospheric longwave emissivity (`#297`, `[chapra2008qual2k](references.md#chapra2008qual2k)`), preventing arid-sky evaporative/longwave cold bias. |
+| [crates/fdmr-math/src/thermal.rs:26](../crates/fdmr-math/src/thermal.rs#L26) | `CLOUD_LONGWAVE_FACTOR` | `0.17` | Cloud longwave enhancement coefficient (`1 + 0.17 * C^2`; `[chapra2008qual2k](references.md#chapra2008qual2k)`). |
+| [crates/fdmr-math/src/thermal.rs:29](../crates/fdmr-math/src/thermal.rs#L29) | `LONGWAVE_SURFACE_REFLECTION` | `0.03` | Longwave reflection fraction at the air–water surface (`[chapra1997](references.md#chapra1997)`). |
+| [crates/fdmr-math/src/thermal.rs:33](../crates/fdmr-math/src/thermal.rs#L33) | `BOWEN_KPA_PER_C` | `0.062_66` | Psychrometric Bowen constant in `kPa / °C` (`0.47 mmHg/°C / 7.50062 mmHg/kPa`; `[chapra1997](references.md#chapra1997)`, `#297`). |
+| [crates/fdmr-math/src/thermal.rs:37](../crates/fdmr-math/src/thermal.rs#L37) | `WIND_EVAP_BASE_W_M2_KPA` | `68.98` | Wind-evaporation base coefficient in `W / (m² · kPa)` (`19 cal/cm²/d/mmHg` converted strictly to `kPa`; `[chapra1997](references.md#chapra1997)`, `#297`). |
+| [crates/fdmr-math/src/thermal.rs:41](../crates/fdmr-math/src/thermal.rs#L41) | `WIND_EVAP_QUAD_W_M2_KPA` | `3.449` | Wind-evaporation quadratic slope in `W / (m² · kPa · (m/s)²)` at 7 m height (`0.95 cal/cm²/d/mmHg/(m/s)²` converted strictly to `kPa`; `[chapra1997](references.md#chapra1997)`, `#297`). |
+| [crates/fdmr-math/src/thermal.rs:44](../crates/fdmr-math/src/thermal.rs#L44) | `KRAUS_TURNER_MIX_EFFICIENCY` | `1.25` | Kraus–Turner surface wind-mixing efficiency coefficient (`[wu1982wind](references.md#wu1982wind)`, `#297`). |
 | [crates/fdmr-math/src/visits.rs:27](../crates/fdmr-math/src/visits.rs#L27) | `AREAS` | `8` | How many areas a region can name. |
 | [crates/fdmr-math/src/visits.rs:139](../crates/fdmr-math/src/visits.rs#L139) | `PER_DECADE` | `24` | Log-spaced bins for the time scales' quantiles: `PER_DECADE` to a factor of ten from `BIN_FROM_S`, over six factors of ten (a minute to about two years), so each is placed to within about 10% (FDMR's). |
 | [crates/fdmr-math/src/visits.rs:141](../crates/fdmr-math/src/visits.rs#L141) | `BIN_FROM_S` | `60.0` |  |

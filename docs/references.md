@@ -34,9 +34,13 @@ Used in:
 
 - `crates/fdmr-math/src/fate.rs:850`: The solar constant, W/m² (FAO-56, ref:allen1998fao56).
 - `crates/fdmr-math/src/fate.rs:858`: ref:allen1998fao56). 0 at night.
+- `crates/fdmr-math/src/thermal.rs:4`: Pure SI calculation (`ref:allen1998fao56`, `ref:chapra1997`, `ref:chapra2008qual2k`,
+- `crates/fdmr-math/src/thermal.rs:46`: Saturation vapour pressure strictly in **`kPa`** (`#297`, `ref:allen1998fao56`, eq. 11):
 - `python/fdmr_plugins/registry.py:78`: "FAO-56 clear-sky sunlight (ref:allen1998fao56)",
 - `python/fdmr_plugins/registry.py:423`: "8-7, k_l 0.042 cm2/cal (ref:bowie1985); FAO-56 clear-sky sunlight (ref:allen1998fao56); "
 - `python/fdmr_plugins/river_routing/heat.py:18`: the surface is FAO-56's clear-sky radiation (Allen et al. 1998, ref:allen1998fao56, Crop
+- `python/fdmr_plugins/temperature.py:4`: ref:allen1998fao56) paired with SI `W / (m² · kPa)` wind-evaporation coefficients and humid
+- `python/fdmr_plugins/temperature.py:36`: """Saturation vapour pressure strictly in **kPa** (ref:allen1998fao56 eq. 11, #297)."""
 - `substances/substances.toml:152`: that moment (FAO-56, ref:allen1998fao56) and the sediment where the parcel
 
 ## allison2005
@@ -49,6 +53,8 @@ Checked: Report read, Table 5, 29 Nov 2026
 
 Used in:
 
+- `regions/rhine-meuse/biofilters.toml:74`: Dissolved cadmium uptake rate at 20 C, L/(g dry * day) (ref:allison2005, ref:epa2016cd).
+- `regions/sf-bay-delta/biofilters.toml:131`: Dissolved cadmium gill uptake rate at 20 C, L/(g dry * day) (ref:allison2005, ref:epa2016cd).
 - `substances/substances.toml:290`: suspended matter (Allison and Allison 2005, ref:allison2005, Table 5: the
 - `substances/substances.toml:313`: kd = { value = 50_119.0, source = "ref:allison2005" }  # 10^4.7 L/kg
 - `substances/substances.toml:314`: sources = ["ref:allison2005", "ref:epa2002criteria"]
@@ -224,6 +230,7 @@ Used in:
 - `python/fdmr_plugins/registry.py:449`: "Bay TMDL's target (ref:sfbrwqcb2015se); PFOS and PFOA: EPA's 2024 median field factors and "
 - `python/fdmr_plugins/registry.py:907`: "Bay's clams lose it at 0.025/d (Schlekat et al. 2002, as the North Bay TMDL gives it, ref:sfbrwqcb2015se, "
 - `python/tests/test_places.py:53`: criterion_mg_kg = { value = 8.0, source = "ref:sfbrwqcb2015se" }
+- `regions/sf-bay-delta/biofilters.toml:115`: North Bay / EPA dry-weight tissue risk criterion for sturgeon prey chain, ug/g dry (ref:sfbrwqcb2015se, ref:epa2016se).
 - `regions/sf-bay-delta/places.toml:44`: 1.1) holds about a third as much per µg/L (ref:sfbrwqcb2015se, Table 7);
 - `regions/sf-bay-delta/places.toml:47`: (ref:sfbrwqcb2015se, Table 5).
 - `regions/sf-bay-delta/places.toml:54`: criterion_mg_kg = { value = 8.0, source = "ref:sfbrwqcb2015se" }
@@ -356,6 +363,8 @@ Used in:
 - `crates/fdmr-math/src/tidal_storage.rs:175`: off-channel tidal-trapping shoal capacitor at fixed host volumes (`#289`, `ref:boon1975`):
 - `crates/fdmr-math/src/tidal_storage.rs:239`: exchange `dv_bg_m3` (`#289`, `ref:boon1975`).
 - `python/fdmr_plugins/registry.py:257`: "A marsh basin's discharge from its hypsometry and the creek's level, Boon 1975 (ref:boon1975); "
+- `python/fdmr_plugins/transport/shoal.py:22`: """Zero-parameter tidal-prism conductance `G = A_bay * h_sill / L_conn` (m²; ref:boon1975)."""
+- `python/fdmr_plugins/transport/shoal.py:59`: """Exact mass-conserving, constancy-preserving two-compartment shoal exchange step (#289, ref:boon1975)."""
 - `tools/validation/marsh_storage/README.md:7`: A unit is a level pool** (`fdmr_math::tidal_storage`): its water stands at the mesh's level at its mouth node, over its own ground. Its water against level is its ground's: at each level, the depth ov
 
 ## boumagregson2024
@@ -1379,6 +1388,7 @@ Checked: Amendment read, p. 1, 29 Nov 2026
 
 Used in:
 
+- `regions/sf-bay-delta/biofilters.toml:127`: Dry-weight bivalve tissue screening benchmark corresponding to 0.24 mg/kg wet objective, ug/g dry (ref:cvrwqcb2010hg).
 - `regions/sf-bay-delta/places.toml:32`: trophic level 4 fish 150-500 mm long is 0.24 mg/kg (ref:cvrwqcb2010hg).
 - `regions/sf-bay-delta/places.toml:35`: criterion_mg_kg = { value = 0.24, source = "ref:cvrwqcb2010hg" }
 
@@ -1492,6 +1502,17 @@ Used in:
 - `crates/fdmr-math/src/fate.rs:595`: Streeter-Phelps sag over the step (`sag`; Chapra 1997, ref:chapra1997).
 - `crates/fdmr-math/src/fate.rs:786`: 1997, ref:chapra1997).
 - `crates/fdmr-math/src/fate.rs:797`: its temperature factor θ: k20 θ^(T - 20) (Chapra 1997, ref:chapra1997).
+- `crates/fdmr-math/src/thermal.rs:4`: Pure SI calculation (`ref:allen1998fao56`, `ref:chapra1997`, `ref:chapra2008qual2k`,
+- `crates/fdmr-math/src/thermal.rs:9`: Stefan–Boltzmann constant, W/(m²·K⁴) (`ref:chapra1997`).
+- `crates/fdmr-math/src/thermal.rs:12`: Volumetric heat capacity of water `rho * c_p`, J/(m³·K) (`ref:chapra1997`).
+- `crates/fdmr-math/src/thermal.rs:15`: Water shortwave albedo (`ref:chapra1997`, Lecture 30).
+- `crates/fdmr-math/src/thermal.rs:18`: Water longwave emissivity (`ref:chapra1997`, Lecture 30).
+- `crates/fdmr-math/src/thermal.rs:28`: Longwave reflection fraction at the air–water surface (`ref:chapra1997`).
+- `crates/fdmr-math/src/thermal.rs:32`: `ref:chapra1997`, `#297`).
+- `crates/fdmr-math/src/thermal.rs:36`: converted strictly to `kPa`; `ref:chapra1997`, `#297`).
+- `crates/fdmr-math/src/thermal.rs:40`: (`0.95 cal/cm²/d/mmHg/(m/s)²` converted strictly to `kPa`; `ref:chapra1997`, `#297`).
+- `python/fdmr_plugins/biology/biofilters.py:15`: ref:presser2013se, ref:chapra1997): tracks water-column clearance, pseudofeces biodeposition,
+- `python/fdmr_plugins/biology/biofilters.py:138`: using exact two-compartment biokinetic uptake & depuration (ref:presser2013se, ref:chapra1997).
 - `python/fdmr_plugins/registry.py:77`: "Chapra 1997, Surface Water-Quality Modeling, Lecture 30 (ref:chapra1997); cloud term as QUAL2K (ref:chapra2008qual2k); "
 - `python/fdmr_plugins/registry.py:217`: "Linear equilibrium partitioning as in Chapra 1997 (ref:chapra1997); settling and scour from the sediment run "
 - `python/fdmr_plugins/registry.py:340`: "Plug flow: advection without mixing along the channel (Chapra 1997, ref:chapra1997)", "fdmr_plugins.canal carried")],
@@ -1502,6 +1523,39 @@ Used in:
 - `python/fdmr_plugins/river_routing/heat.py:5`: (1997, ref:chapra1997, Surface Water-Quality Modeling, Lecture 30, "Heat budgets"):
 - `python/fdmr_plugins/river_routing/heat.py:38`: ALBEDO = 0.06  # share of sunlight the water reflects, about 6 % (Chapra 1997, Lecture 30, ref:chapra1997)
 - `python/fdmr_plugins/river_routing/heat.py:39`: EMISSIVITY = 0.97  # water's long-wave emissivity (Chapra 1997, Lecture 30, ref:chapra1997)
+- `python/fdmr_plugins/temperature.py:21`: STEFAN_BOLTZMANN = 5.670_374e-8  # W/(m2*K4), Stefan-Boltzmann constant (ref:chapra1997)
+- `python/fdmr_plugins/temperature.py:22`: WATER_RHO_CP = 4_186_000.0  # J/(m3*K), volumetric heat capacity of water (ref:chapra1997)
+- `python/fdmr_plugins/temperature.py:23`: SHORTWAVE_ALBEDO = 0.06  # surface shortwave reflection fraction (ref:chapra1997)
+- `python/fdmr_plugins/temperature.py:24`: WATER_EMISSIVITY = 0.97  # water longwave emissivity (ref:chapra1997)
+- `python/fdmr_plugins/temperature.py:27`: LONGWAVE_REFLECTED = 0.03  # sky longwave surface reflection fraction (ref:chapra1997)
+- `python/fdmr_plugins/temperature.py:28`: BOWEN_KPA_PER_C = 0.062_66  # psychrometric Bowen ratio in kPa/degC (#297, ref:chapra1997)
+- `python/fdmr_plugins/temperature.py:29`: WIND_EVAP_BASE_KPA = 68.98  # base wind evaporation coefficient in W/(m2*kPa) (#297, ref:chapra1997)
+- `python/fdmr_plugins/temperature.py:30`: WIND_EVAP_QUAD_KPA = 3.449  # quadratic wind evaporation slope in W/(m2*kPa*(m/s)^2) (#297, ref:chapra1997)
+- `regions/columbia/biofilters.toml:20`: Specific clearance rate at 20 C, m3/(g dry * day) (ref:chapra1997).
+- `regions/columbia/biofilters.toml:26`: Hypoxic valve-closure threshold (upwelling hypoxia sensitivity), mg/L (ref:chapra1997).
+- `regions/columbia/biofilters.toml:48`: Specific clearance rate at 20 C, m3/(g dry * day) (ref:chapra1997).
+- `regions/columbia/biofilters.toml:54`: Hypoxic valve-closure threshold, mg/L (ref:chapra1997).
+- `regions/columbia/biofilters.toml:92`: Arrhenius temperature coefficient (ref:chapra1997).
+- `regions/columbia/biofilters.toml:104`: Arrhenius temperature coefficient (ref:chapra1997).
+- `regions/columbia/fishing.toml:56`: Minimum dissolved oxygen for active adult salmonid strikes, mg/L (ref:chapra1997).
+- `regions/columbia/fishing.toml:105`: Dissolved oxygen floor, mg/L (ref:chapra1997).
+- `regions/columbia/fishing.toml:162`: Dissolved oxygen floor, mg/L (ref:chapra1997).
+- `regions/rhine-meuse/biofilters.toml:20`: Specific clearance rate at 20 C, m3/(g dry * day) (ref:chapra1997).
+- `regions/rhine-meuse/biofilters.toml:26`: Hypoxic valve-closure threshold, mg/L (ref:chapra1997).
+- `regions/rhine-meuse/biofilters.toml:48`: Specific clearance rate at 20 C, m3/(g dry * day) (ref:chapra1997).
+- `regions/rhine-meuse/biofilters.toml:54`: Hypoxic valve-closure threshold, mg/L (ref:chapra1997).
+- `regions/rhine-meuse/biofilters.toml:80`: Arrhenius temperature coefficient (ref:chapra1997).
+- `regions/rhine-meuse/biofilters.toml:92`: Arrhenius temperature coefficient (ref:chapra1997).
+- `regions/rhine-meuse/biofilters.toml:104`: Arrhenius temperature coefficient (ref:chapra1997).
+- `regions/sf-bay-delta/biofilters.toml:28`: Hypoxic valve-closure dissolved-oxygen threshold, mg/L (ref:chapra1997).
+- `regions/sf-bay-delta/biofilters.toml:51`: Specific clearance rate at 20 C, m3/(g dry * day) (ref:chapra1997).
+- `regions/sf-bay-delta/biofilters.toml:57`: Hypoxic valve-closure threshold, mg/L (ref:chapra1997).
+- `regions/sf-bay-delta/biofilters.toml:80`: Specific clearance rate at 20 C, m3/(g dry * day) (ref:chapra1997).
+- `regions/sf-bay-delta/biofilters.toml:86`: Hypoxic valve-closure threshold, mg/L (ref:chapra1997).
+- `regions/sf-bay-delta/biofilters.toml:113`: Arrhenius temperature coefficient (ref:chapra1997).
+- `regions/sf-bay-delta/biofilters.toml:137`: Arrhenius temperature coefficient (ref:chapra1997).
+- `regions/sf-bay-delta/biofilters.toml:149`: Arrhenius temperature coefficient (ref:chapra1997).
+- `regions/sf-bay-delta/biofilters.toml:161`: Arrhenius temperature coefficient (ref:chapra1997).
 - `regions/sf-bay-delta/fishing.toml:103`: Dissolved oxygen comfort floor, mg/L (ref:chapra1997).
 - `regions/sf-bay-delta/fishing.toml:257`: Dissolved oxygen floor, mg/L (ref:chapra1997).
 - `substances/substances.toml:126`: ref:chapra1997), broken down at k1 = 0.39/d for raw wastewater (Fair et al.
@@ -1527,12 +1581,18 @@ Used in:
 - `crates/fdmr-math/src/fate.rs:32`: QUAL2K gives them (ref:chapra2008qual2k);
 - `crates/fdmr-math/src/fate.rs:805`: ref:chapra2008qual2k). Its temperature factor θ is 1.022 to 1.024
 - `crates/fdmr-math/src/fate.rs:816`: (APHA's equation, QUAL2K eq. 153, ref:chapra2008qual2k). Salt water holds less.
+- `crates/fdmr-math/src/thermal.rs:4`: Pure SI calculation (`ref:allen1998fao56`, `ref:chapra1997`, `ref:chapra2008qual2k`,
+- `crates/fdmr-math/src/thermal.rs:22`: `ref:chapra2008qual2k`), preventing arid-sky evaporative/longwave cold bias.
+- `crates/fdmr-math/src/thermal.rs:25`: Cloud longwave enhancement coefficient (`1 + 0.17 * C^2`; `ref:chapra2008qual2k`).
 - `python/fdmr_plugins/registry.py:77`: "Chapra 1997, Surface Water-Quality Modeling, Lecture 30 (ref:chapra1997); cloud term as QUAL2K (ref:chapra2008qual2k); "
 - `python/fdmr_plugins/registry.py:413`: "O'Connor and Dobbins 1958, as QUAL2K gives it (eq. 156, ref:chapra2008qual2k); theta 1.024 "
 - `python/fdmr_plugins/registry.py:463`: "APHA's equation as QUAL2K gives it (eq. 153, ref:chapra2008qual2k)",
 - `python/fdmr_plugins/registry.py:926`: "herbicide decay BOD pulse, ref:chapra2008qual2k, ref:chapra1997)",
 - `python/fdmr_plugins/river_routing/heat.py:10`: 2008, ref:chapra2008qual2k, QUAL2K documentation, after TVA 1972, ref:tva1972);
 - `python/fdmr_plugins/river_routing/heat.py:42`: CLOUD_LONGWAVE = 0.17  # sky long-wave times (1 + 0.17 C^2) for cloud C (QUAL2K, ref:chapra2008qual2k, after TVA 1972, ref:tva1972)
+- `python/fdmr_plugins/temperature.py:5`: marine boundary-layer longwave sky emissivity (`0.935`, ref:chapra2008qual2k), plus shallow
+- `python/fdmr_plugins/temperature.py:25`: MARINE_AIR_EMISSIVITY = 0.935  # humid marine boundary-layer clear-sky emissivity (#297, ref:chapra2008qual2k)
+- `python/fdmr_plugins/temperature.py:26`: CLOUD_LONGWAVE_FACTOR = 0.17  # cloud sky longwave enhancement factor (ref:chapra2008qual2k)
 - `substances/substances.toml:130`: (QUAL2K eq. 156, ref:chapra2008qual2k), theta 1.024 (Bowie et al. p. 126).
 - `substances/substances.toml:200`: sources = ["ref:rossman2016", "ref:metcalf2003", "ref:bowie1985", "ref:chapra1997", "ref:chapra2008qual2k", "ref:mancini1978", "ref:parker2012nh4", "ref:harwood2005"]
 
@@ -1573,7 +1633,15 @@ Used in:
 - `python/fdmr_plugins/river_routing/channel.py:147`: (wide channel: hydraulic radius taken as depth; Chow 1959, ref:chow1959,
 - `python/fdmr_plugins/river_routing/model.py:26`: WAVE_TO_WATER = 1.5  # a flood wave's speed over the water's, 3/2 in a wide channel with Chezy friction (kinematic wave, c = dQ/dA; e.g. Chow 1959, ref:chow1959); refitted nightly per segment
 - `python/fdmr_runner/network_build.py:272`: `+max_above_m` (`+12 m`) above bankfull `top` (`#295`, `ref:arcement1989`, `ref:chow1959`).
+- `regions/columbia/biofilters.toml:14`: Lateral bay sand/mudflat bed-shear scour ceiling outside the fierce mainstem thalweg, Pa (ref:chow1959).
+- `regions/columbia/biofilters.toml:42`: Sand-bar margin bed-shear scour ceiling, Pa (ref:chow1959).
+- `regions/columbia/fishing.toml:54`: Active trolling/anchoring tidal current window [min_moving, max_comfortable], m/s (ref:chow1959).
+- `regions/columbia/fishing.toml:103`: Anchor/troll current speed window [min, max], m/s (ref:chow1959).
+- `regions/columbia/fishing.toml:160`: Bottom current speed window moving scent plumes across benthic flats, m/s (ref:chow1959).
+- `regions/rhine-meuse/biofilters.toml:14`: Dike-toe and hard shell-reef bed-shear ceiling, Pa (ref:chow1959).
+- `regions/rhine-meuse/biofilters.toml:42`: Sandy-mudflat bed-shear scour ceiling, Pa (ref:chow1959).
 - `regions/rhine-meuse/tidal.toml:471`: ref:chow1959).
+- `regions/sf-bay-delta/biofilters.toml:45`: Reef hard-substrate bed-shear tolerance ceiling, Pa (ref:chow1959).
 - `regions/sf-bay-delta/blocks/canals.toml:21`: cvp_sections = { file = "canals.toml", at = "canal[id=cvp].section", source = ["ref:jrp2022dmc", "ref:chow1959"] }
 - `regions/sf-bay-delta/canals.toml:80`: 1959, Open-Channel Hydraulics, Table 5-6, ref:chow1959), and the canal's grade of 3 inches
 - `regions/sf-bay-delta/fishing.toml:101`: Active tidal bottom current moving scent across shoals [min, max], m/s (ref:chow1959).
@@ -1597,6 +1665,8 @@ Used in:
 
 - `python/fdmr_plugins/registry.py:53`: "Hydrological routing (Chow, Maidment and Mays 1988, Applied Hydrology, ch. 8; ref:chow1988); gauge blending and handoff accounting are FDMR's implementation",
 - `python/fdmr_plugins/registry.py:71`: "days after each fit, which it never saw (fdmr_runner.ledger); the travel-time law as lag-and-route (ref:chow1988)",
+- `regions/columbia/fishing.toml:33`: Tributary/mainstem freshet pulse cue in m3/s triggering upstream movement out of staging pools (ref:chow1988).
+- `regions/columbia/fishing.toml:92`: Spring freshet discharge rise cue, m3/s (ref:chow1988).
 
 ## cloern1987
 
@@ -1612,6 +1682,10 @@ Used in:
 - `python/fdmr_plugins/registry.py:424`: "San Francisco Bay's extinction, ke = 0.77 + 0.06 SPM (Cloern 1987, ref:cloern1987)",
 - `python/tests/test_places.py:46`: ke0 = { value = 0.77, source = "ref:cloern1987" }
 - `python/tests/test_places.py:47`: ke_per_ssc = { value = 0.06, source = "ref:cloern1987" }
+- `regions/columbia/fishing.toml:52`: Optic turbidity strike band [ultra_clear, prime_upper, mud_blowout], mg/L (ref:cloern1987).
+- `regions/columbia/fishing.toml:101`: Spring Chinook demand emerald-green moderate clarity [spooky_clear, prime_max, blowout_mud], mg/L (ref:cloern1987).
+- `regions/sf-bay-delta/biofilters.toml:55`: Pseudofeces suspended-sediment threshold, mg/L (ref:cloern1987).
+- `regions/sf-bay-delta/biofilters.toml:84`: Pseudofeces suspended-sediment threshold, mg/L (ref:cloern1987).
 - `regions/sf-bay-delta/fishing.toml:194`: Visual/lateral-line ambush predator along mudlines and riprap breaks [clear, prime_mudline, mud_blowout], mg/L (ref:cloern1987).
 - `regions/sf-bay-delta/places.toml:21`: SPM (1/m, SPM in mg/L; ref:cloern1987, Fig. 2), applied in the Delta's
 - `regions/sf-bay-delta/places.toml:27`: ke0 = { value = 0.77, source = "ref:cloern1987" }
@@ -2076,6 +2150,12 @@ Used in:
 - `python/fdmr_plugins/registry.py:231`: "each substance's removal by shore type from Gundlach and Reed 1986 in Etkin et al. 2007 (ref:etkin2007)",
 - `python/fdmr_plugins/registry.py:284`: "and removal rates (substances/substances.toml, ref:etkin2007)",
 - `python/fdmr_plugins/registry.py:882`: "in Etkin et al. 2007 Table 6, ref:etkin2007): marsh 0.006 / 0.030 / 0.040 m3/m2 for light (under 30 cS), "
+- `regions/columbia/biofilters.toml:100`: Particulate oil-droplet assimilation share (ref:etkin2007).
+- `regions/columbia/biofilters.toml:102`: Clean-water hydrocarbon depuration rate at 20 C, 1/day (ref:etkin2007).
+- `regions/rhine-meuse/biofilters.toml:100`: Oil-droplet particulate assimilation share (ref:etkin2007).
+- `regions/rhine-meuse/biofilters.toml:102`: Clean-water hydrocarbon depuration rate at 20 C, 1/day (ref:etkin2007).
+- `regions/sf-bay-delta/biofilters.toml:157`: Oil-sorbed particulate assimilation share (ref:etkin2007).
+- `regions/sf-bay-delta/biofilters.toml:159`: Hydrocarbon depuration rate after slick clears (~11.5 day half-life), 1/day (ref:etkin2007).
 - `substances/substances.toml:44`: ref:etkin2007, Tables 4-6) and the water takes it back at the shore's
 - `substances/substances.toml:75`: "marsh-edge" = { stick = 1.0, removal_per_day = 0.0055, range = [0.001, 0.01], source = "ref:etkin2007" }
 - `substances/substances.toml:76`: "mudflat" = { stick = 1.0, removal_per_day = 0.945, range = [0.90, 0.99], source = "ref:etkin2007" }
@@ -2108,6 +2188,9 @@ Used in:
 - `crates/fdmr-math/src/fate.rs:41`: How evaporation grows with time (Fingas 2013, ref:fingas2013): most oils
 - `crates/fdmr-math/src/fate.rs:51`: water's temperature T, °C (Fingas 2013, ref:fingas2013), up to `most`.
 - `python/fdmr_plugins/registry.py:399`: "Fingas 2013 (ref:fingas2013), eqs. 33-37 and Table 2; ice encapsulation Fingas and Hollebone 2003 (ref:fingashollebone2003); each oil's a and b from NOAA's ADIOS Oil "
+- `regions/columbia/biofilters.toml:98`: Fuel/crude hydrocarbon uptake rate at 20 C, L/(g dry * day) (ref:fingas2013).
+- `regions/rhine-meuse/biofilters.toml:98`: Harbour/shipping fuel hydrocarbon uptake rate at 20 C, L/(g dry * day) (ref:fingas2013).
+- `regions/sf-bay-delta/biofilters.toml:155`: Dissolved/micro-droplet fuel hydrocarbon uptake rate at 20 C, L/(g dry * day) (ref:adios_ec00507, ref:fingas2013).
 - `substances/substances.toml:25`: on slicks 1.5 mm thick (ref:fingas2013, p. 112) and have no sourced
 - `substances/substances.toml:72`: sources = ["ref:adios_ec00507", "ref:fingas2013"]
 - `substances/substances.toml:90`: about three times faster at 15 C (ref:fingas2013, Table 2): diesels differ.
@@ -2228,7 +2311,7 @@ Used in:
 - `crates/fdmr-math/src/fate.rs:36`: (`bank_meeting_rate`; Fischer et al. 1979, ref:fischer1979).
 - `crates/fdmr-math/src/fate.rs:906`: channels, 0.6 d u* (ref:fischer1979, `transverse_mixing`).
 - `crates/fdmr-math/src/fate.rs:916`: 1979, section 5.1, ref:fischer1979), `d` the depth, m, `u_star` the shear
-- `crates/fdmr-math/src/layered.rs:2136`: Fischer `E_t = alpha * h * u_*` (`ref:fischer1979`), Munk-Anderson Richardson damping
+- `crates/fdmr-math/src/layered.rs:2212`: Fischer `E_t = alpha * h * u_*` (`ref:fischer1979`), Munk-Anderson Richardson damping
 - `crates/fdmr-math/src/tidal_storage.rs:158`: (m²; `#289`, `ref:boon1975`, `ref:fischer1979`), weighting open-water shoal
 - `python/fdmr_plugins/fvcom/mesh.py:462`: ELDER = 5.93  # Elder's K = 5.93 H u* (Elder 1959, ref:elder1959; Fischer et al. 1979, ref:fischer1979)
 - `python/fdmr_plugins/fvcom/mesh.py:463`: DRAG = 0.0025  # bed drag coefficient Cd, u* = sqrt(Cd) |u| (Fischer et al. 1979, ref:fischer1979)
@@ -2372,6 +2455,9 @@ Used in:
 - `python/fdmr_runner/experiment.py:13`: (ref:godin1972), then each day's mean, as the agencies filter their gauges.
 - `python/fdmr_runner/isohaline.py:13`: Godin's filter (ref:godin1972), so the position is the tidally averaged one, as the isohaline's
 - `python/fdmr_runner/shadow.py:68`: one's net flow, the mean of its Godin-filtered series (ref:godin1972,
+- `regions/columbia/biofilters.toml:118`: Semidiurnal tidal exchange cycles per solar day (ref:godin1972).
+- `regions/rhine-meuse/biofilters.toml:118`: Semidiurnal North Sea tidal cycles per solar day (ref:godin1972).
+- `regions/sf-bay-delta/biofilters.toml:176`: Semidiurnal tidal exchange cycles per solar day (Godin 1972, ref:godin1972).
 - `regions/sf-bay-delta/dsm2.toml:387`: flow through the same channel filtered by Godin's filter (ref:godin1972; fdmr_runner.delta.
 - `tools/validation/gate_transport_candidate/evidence/binding-format-f/formatted-lib.rs:110`: Godin's tidal filter (`fdmr_math::signal::godin`, ref:godin1972): the subtidal
 - `tools/validation/gate_transport_candidate/evidence/binding-format-f/lib.rs:110`: Godin's tidal filter (`fdmr_math::signal::godin`, ref:godin1972): the subtidal
@@ -2441,7 +2527,9 @@ Used in:
 - `crates/fdmr-math/src/biology.rs:128`: reaeration (`#278`, `ref:chapra2008qual2k`, `ref:guimaraes2000`).
 - `crates/fdmr-math/src/biology.rs:330`: `#278`, `ref:chapra2008qual2k`, `ref:guimaraes2000`).
 - `crates/fdmr-math/src/fate.rs:309`: `ref:ullrich2001`; Guimaraes et al. 2000, `ref:guimaraes2000`).
-- `crates/fdmr-py/src/lib.rs:2717`: `(water_temp_c, do_mg_l, dt_s)` (`#278`, `ref:ullrich2001`, `ref:guimaraes2000`).
+- `crates/fdmr-py/src/lib.rs:2721`: `(water_temp_c, do_mg_l, dt_s)` (`#278`, `ref:ullrich2001`, `ref:guimaraes2000`).
+- `python/fdmr_plugins/biology/biofilters.py:22`: `Hg -> MeHg` methylation export (`#278`, ref:ullrich2001, ref:guimaraes2000).
+- `python/fdmr_plugins/biology/biofilters.py:238`: below 2 mg O2/L (ref:ullrich2001, ref:guimaraes2000).
 - `python/fdmr_plugins/registry.py:446`: "(ref:epa2001mehg), the share methylated from the region or anaerobic hypoxia transformation below 2 mg O2/L (#278, ref:ullrich2001, ref:guimaraes2000), and any stricter objective the region's; "
 - `substances/substances.toml:328`: sources = ["ref:allison2005", "ref:epa2001mehg", "ref:ullrich2001", "ref:guimaraes2000"]
 - `substances/substances.toml:334`: k20_anoxic_per_day = { value = 0.015, source = "ref:guimaraes2000" }
@@ -2485,6 +2573,7 @@ Checked: Read (research session), 29 Nov 2026
 
 Used in:
 
+- `regions/columbia/fishing.toml:21`: Adult Chinook thermal migration bands in degC: optimal below 18.0 C, thermal stress above 20.5 C (ref:hallock1970, ref:williams2006).
 - `regions/sf-bay-delta/fishing.toml:276`: adults crossed the Delta September to November (ref:hallock1970). The
 - `regions/sf-bay-delta/fishing.toml:293`: degC (ref:hallock1970, p. 25); above 21 degC blocks migration into the San
 - `regions/sf-bay-delta/fishing.toml:303`: Adult fall-run Chinook migration and spawning months (August-December, ref:williams2006, ref:hallock1970).
@@ -2514,6 +2603,7 @@ Checked: Full text read (open access), 1 Dec 2026
 
 Used in:
 
+- `regions/sf-bay-delta/biofilters.toml:95`: Effective water-to-tissue accumulation factor for faecal coliforms, L/(g dry * day) (ref:mancini1978, ref:harwood2005).
 - `substances/substances.toml:143`: California and Florida (Harwood et al. 2005, ref:harwood2005), the low end
 - `substances/substances.toml:200`: sources = ["ref:rossman2016", "ref:metcalf2003", "ref:bowie1985", "ref:chapra1997", "ref:chapra2008qual2k", "ref:mancini1978", "ref:parker2012nh4", "ref:harwood2005"]
 - `substances/substances.toml:222`: per_100ml = { value = 1.0e6, source = "ref:harwood2005", note = "measured in untreated wastewater at six plants in Arizona, California and Florida; the low end of EPA's 10^6 to 10^9 (ref:epa2004cso)"
@@ -2604,6 +2694,9 @@ Checked: DataCite record of the DOI; full text read, 26 Nov 2026
 Used in:
 
 - `python/fdmr_plugins/registry.py:357`: "ref:heublein2017; Schaffter 1997, ref:schaffter1997; Kelly et al. 2007, ref:kelly2007; "
+- `regions/columbia/fishing.toml:124`: Late-spring / early-summer tailrace rocky-substrate broadcast spawning months (ref:heublein2017).
+- `regions/columbia/fishing.toml:139`: Freshet discharge rise stimulating upstream tailrace spawning aggregation, m3/s (ref:heublein2017).
+- `regions/columbia/fishing.toml:156`: Broadcast spawning over freshly scoured cobble/boulder interstices after spring freshet (#294, ref:heublein2017).
 - `regions/sf-bay-delta/fishing.toml:69`: migration_months = [11, 12, 1, 2, 3, 4, 5]   # fresh water scores higher: the spawning run (Heublein et al. 2017, ref:heublein2017, pp. 12, 26)
 - `regions/sf-bay-delta/fishing.toml:97`: Days after winter/spring flood scour flushes fine silt from river spawning gravel (#294, ref:heublein2017).
 
@@ -2814,6 +2907,15 @@ Checked: Full text read (open access), pp. 5 and 17, 29 Nov 2026
 
 Used in:
 
+- `python/fdmr_plugins/biology/biofilters.py:21`: ref:kadlec2016), paired honestly with warm stagnant anoxic `DO` drawdown and
+- `python/fdmr_plugins/biology/biofilters.py:236`: Uses Kadlec & Wallace (2009, 2016; ref:kadlec2009, ref:kadlec2016) areal uptake scaled by
+- `regions/columbia/biofilters.toml:114`: Wetland phosphorus areal uptake rate at 20 C, m/yr (Kadlec 2016, ref:kadlec2016).
+- `regions/columbia/biofilters.toml:116`: Temperature factor for wetland phosphorus removal (ref:kadlec2016).
+- `regions/rhine-meuse/biofilters.toml:114`: Wetland phosphorus areal uptake rate at 20 C, m/yr (Kadlec 2016, ref:kadlec2016).
+- `regions/rhine-meuse/biofilters.toml:116`: Temperature factor for wetland phosphorus removal (ref:kadlec2016).
+- `regions/sf-bay-delta/biofilters.toml:166`: Emergent tidal marsh and restored pond bio-filter parameters (#228, ref:kadlec2009, ref:kadlec2016).
+- `regions/sf-bay-delta/biofilters.toml:172`: Median wetland phosphorus areal uptake rate at 20 C, m/yr (Kadlec 2016, ref:kadlec2016).
+- `regions/sf-bay-delta/biofilters.toml:174`: Temperature factor for wetland phosphorus removal (Kadlec 2016, ref:kadlec2016).
 - `substances/substances.toml:278`: sources = ["ref:kadlec2016", "ref:kadlec2009"]
 - `substances/substances.toml:285`: k20_m_yr = { value = 10.0, source = "ref:kadlec2016" }  # median of 282 wetlands, from Kadlec and Wallace 2009
 - `substances/substances.toml:286`: theta = { value = 1.012, source = "ref:kadlec2016" }    # "minimal": the median of six large systems
@@ -2829,8 +2931,17 @@ Checked: Chapters 1-9 read (a copy kept by SSWM), 29 Nov 2026
 Used in:
 
 - `crates/fdmr-math/src/fate.rs:184`: 2009, ref:kadlec2009). 0 where it is not taken up.
+- `python/fdmr_plugins/biology/biofilters.py:20`: + seasonal biomass & temperature-scaled rhizosphere nutrient uptake (ref:kadlec2009,
+- `python/fdmr_plugins/biology/biofilters.py:236`: Uses Kadlec & Wallace (2009, 2016; ref:kadlec2009, ref:kadlec2016) areal uptake scaled by
 - `python/fdmr_plugins/registry.py:239`: "(ref:kadlec2009); each substance's rate and theta in substances/substances.toml",
+- `regions/columbia/biofilters.toml:110`: Wetland oxidized-nitrogen areal uptake rate at 20 C, m/yr (Kadlec and Wallace 2009, ref:kadlec2009).
+- `regions/columbia/biofilters.toml:112`: Temperature factor for wetland nitrate removal (ref:kadlec2009).
+- `regions/rhine-meuse/biofilters.toml:110`: Wetland oxidized-nitrogen areal uptake rate at 20 C, m/yr (Kadlec and Wallace 2009, ref:kadlec2009).
+- `regions/rhine-meuse/biofilters.toml:112`: Temperature factor for wetland nitrate removal (ref:kadlec2009).
 - `regions/sf-bay-delta/assumptions.html:120`: <tr><td>6.4</td><td>Delta</td><td>Uptake by place</td><td>Each pool is a kind of place (<code>places.toml</code>): Liberty Island, Tule Red, Yolo Flyway Farms and Decker Island tidal wetlands; Franks
+- `regions/sf-bay-delta/biofilters.toml:166`: Emergent tidal marsh and restored pond bio-filter parameters (#228, ref:kadlec2009, ref:kadlec2016).
+- `regions/sf-bay-delta/biofilters.toml:168`: Median wetland oxidized-nitrogen areal uptake rate at 20 C, m/yr (Kadlec and Wallace 2009 Table 9.40, ref:kadlec2009).
+- `regions/sf-bay-delta/biofilters.toml:170`: Temperature factor for wetland nitrate removal (Kadlec and Wallace 2009, ref:kadlec2009).
 - `substances/places.toml:4`: of treatment wetlands (Kadlec and Wallace 2009, ref:kadlec2009). A kind
 - `substances/substances.toml:246`: treatment wetlands (Kadlec and Wallace 2009, ref:kadlec2009), applied here
 - `substances/substances.toml:261`: sources = ["ref:kadlec2009"]
@@ -3106,6 +3217,12 @@ Checked: Abstract read (research session), 29 Nov 2026
 
 Used in:
 
+- `regions/columbia/fishing.toml:15`: Seasonal lower-estuary and mainstem adult entry envelope peaking August-September (ref:leggett1972).
+- `regions/columbia/fishing.toml:17`: Months closed to lower-mainstem fall-run targeting prior to late-summer arrival (ref:leggett1972).
+- `regions/columbia/fishing.toml:19`: Spawning migration months in the lower river and tributaries (ref:leggett1972).
+- `regions/columbia/fishing.toml:73`: Spring Chinook passage envelope peaking March-May in the lower Columbia and Willamette (ref:leggett1972).
+- `regions/columbia/fishing.toml:75`: Closed months outside spring run window (ref:leggett1972).
+- `regions/columbia/fishing.toml:77`: Active upstream spring migration months (ref:leggett1972).
 - `regions/sf-bay-delta/fishing.toml:227`: peak near 18.5 (ref:leggett1972, abstract); Feather River eggs were found
 
 ## lehman2005
@@ -3228,6 +3345,18 @@ Used in:
 - `crates/fdmr-math/src/fate.rs:34`: Mancini 1978, ref:mancini1978, as Bowie et al. 1985 give it, ref:bowie1985);
 - `crates/fdmr-math/src/fate.rs:829`: Bacteria die-off rate, 1/s (Mancini 1978, ref:mancini1978, as Bowie et al.
 - `python/fdmr_plugins/registry.py:422`: "Mancini 1978 (ref:mancini1978), as Bowie et al. 1985 give it, eqs. 8-10 and 8-13 and Table "
+- `regions/columbia/biofilters.toml:62`: Effective water-to-tissue bacterial accumulation rate at 20 C, L/(g dry * day) (ref:mancini1978).
+- `regions/columbia/biofilters.toml:64`: Particulate bacterial assimilation share (ref:mancini1978).
+- `regions/columbia/biofilters.toml:66`: Clean-water bacterial depuration rate at 20 C, 1/day (ref:mancini1978).
+- `regions/columbia/biofilters.toml:68`: Arrhenius temperature factor (ref:mancini1978).
+- `regions/rhine-meuse/biofilters.toml:62`: Water-to-tissue faecal bacterial uptake rate at 20 C, L/(g dry * day) (ref:mancini1978).
+- `regions/rhine-meuse/biofilters.toml:64`: Particulate bacterial assimilation share (ref:mancini1978).
+- `regions/rhine-meuse/biofilters.toml:66`: Clean-water bacterial depuration rate at 20 C, 1/day (ref:mancini1978).
+- `regions/rhine-meuse/biofilters.toml:68`: Arrhenius temperature coefficient (ref:mancini1978).
+- `regions/sf-bay-delta/biofilters.toml:95`: Effective water-to-tissue accumulation factor for faecal coliforms, L/(g dry * day) (ref:mancini1978, ref:harwood2005).
+- `regions/sf-bay-delta/biofilters.toml:97`: Particulate bacterial assimilation share (ref:mancini1978).
+- `regions/sf-bay-delta/biofilters.toml:99`: Rapid bacterial depuration efflux rate at 20 C (~1.15 day half-life in clean water), 1/day (ref:mancini1978).
+- `regions/sf-bay-delta/biofilters.toml:101`: Arrhenius temperature factor for bacterial clearance (ref:mancini1978).
 - `substances/substances.toml:131`: Bacteria die off by Mancini's law (ref:mancini1978), faster in salt water,
 - `substances/substances.toml:200`: sources = ["ref:rossman2016", "ref:metcalf2003", "ref:bowie1985", "ref:chapra1997", "ref:chapra2008qual2k", "ref:mancini1978", "ref:parker2012nh4", "ref:harwood2005"]
 
@@ -3538,8 +3667,8 @@ Used in:
 - `crates/fdmr-math/src/confluence.rs:64`: Munk–Anderson density-braked transverse diffusivity (m²/s; `ref:munk1948`):
 - `crates/fdmr-math/src/dispersion.rs:164`: `ref_strait_depth_m > 0` (`#289`, `ref:fischer1972`, `ref:munk1948`).
 - `crates/fdmr-math/src/dispersion.rs:184`: `s_fresh` (`#289`, `ref:fischer1972`, `ref:munk1948`) using its exact
-- `crates/fdmr-math/src/layered.rs:625`: Convenience toggle delegating to `set_ri_damping` (`#289`, `ref:munk1948`).
-- `crates/fdmr-math/src/layered.rs:2137`: `E_eff = E_t * (1 + beta * Ri)^(-n_exp)` (`ref:munk1948`) with `Ri = g' * h / u_*^2`
+- `crates/fdmr-math/src/layered.rs:637`: Convenience toggle delegating to `set_ri_damping` (`#289`, `ref:munk1948`).
+- `crates/fdmr-math/src/layered.rs:2213`: `E_eff = E_t * (1 + beta * Ri)^(-n_exp)` (`ref:munk1948`) with `Ri = g' * h / u_*^2`
 
 ## nash1970
 
@@ -3573,6 +3702,10 @@ Checked: Read (research session), 29 Nov 2026
 
 Used in:
 
+- `regions/columbia/fishing.toml:79`: Cold-to-cool spring river thermal window in degC (ref:nmfs2014recovery).
+- `regions/columbia/fishing.toml:176`: status = "Federally threatened DPS stocks (unclipped wild steelhead must be released unharmed; thermal angling closures trigger during warm summer periods, ref:nmfs2014recovery)"
+- `regions/columbia/fishing.toml:178`: Year-round summer- and winter-run presence across lower mainstem and Willamette (ref:nmfs2014recovery).
+- `regions/columbia/fishing.toml:180`: Tracked cold-water migration corridor temperature envelope, degC (ref:nmfs2014recovery).
 - `regions/sf-bay-delta/fishing.toml:343`: to April (ref:nmfs2014recovery, p. 13 and table 2-1, p. 14). Migrating
 - `regions/sf-bay-delta/fishing.toml:344`: adults' suitable temperature 13.9-19.4 degC (57-67 degF; ref:nmfs2014recovery,
 - `regions/sf-bay-delta/fishing.toml:352`: status = "threatened (federal ESA, 1999; ref:nmfs2014recovery, p. 30); may not be taken. Shown so it can be avoided."
@@ -3629,7 +3762,16 @@ Used in:
 - `crates/fdmr-math/src/biology.rs:517`: Macro-climatic background SST anomaly index (e.g. CPC ENSO `ONI`, °C; `#294`, `ref:cpc_enso`).
 - `crates/fdmr-math/src/biology.rs:621`: Macro-climatic ocean/watershed regime condition multiplier (`0.25..=1.75`, `#294`, `ref:cpc_enso`).
 - `python/fdmr_adapters/cpc.py:13`: References: ref:cpc_enso (references.toml).
+- `python/fdmr_runner/bio_context.py:19`: stored at or before `as_of_s` (`ref:cpc_enso`, `#294`).
 - `python/fdmr_runner/ocean.py:27`: ENSO_THRESHOLD = 0.5  # degC: CPC's El Nino (+) and La Nina (-) threshold for the Oceanic Nino Index (ref:cpc_enso)
+- `regions/columbia/biofilters.toml:30`: ENSO coastal upwelling forage sensitivity per degC ONI (#294, ref:cpc_enso).
+- `regions/columbia/biofilters.toml:58`: Warm winter El Nino reduces cold winter mortality slightly per degC ONI (#294, ref:cpc_enso).
+- `regions/columbia/fishing.toml:58`: Warm El Nino ocean anomaly depresses adult return condition per degC ONI (#294, ref:cpc_enso).
+- `regions/columbia/fishing.toml:107`: El Nino warm ocean reduces spring Chinook marine survival per degC ONI (#294, ref:cpc_enso).
+- `regions/columbia/fishing.toml:164`: Long-lived benthic generalist has mild ENSO sensitivity per degC ONI (#294, ref:cpc_enso).
+- `regions/sf-bay-delta/biofilters.toml:32`: ENSO warm-anomaly recruitment modulation per degC ONI (#294, ref:cpc_enso).
+- `regions/sf-bay-delta/biofilters.toml:61`: ENSO coastal thermal response per degC ONI (#294, ref:cpc_enso).
+- `regions/sf-bay-delta/biofilters.toml:90`: ENSO wet/dry correlation factor per degC ONI (#294, ref:cpc_enso).
 - `regions/sf-bay-delta/fishing.toml:105`: Mild ENSO sensitivity for long-lived estuarine benthic resident per degC ONI (#294, ref:cpc_enso).
 - `regions/sf-bay-delta/fishing.toml:200`: Warm coastal anomalies mildly expand bay/coastal forage residence per degC ONI (#294, ref:cpc_enso).
 - `regions/sf-bay-delta/fishing.toml:259`: Ocean thermal anomaly response per degC ONI (#294, ref:cpc_enso).
@@ -3656,6 +3798,9 @@ Checked: Archived copy read, pp. 12-13, 29 Nov 2026
 Used in:
 
 - `python/fdmr_plugins/registry.py:875`: "under 0.1% (very heavy oil) to 2% (gasoline) of a spill dissolves (ref:noaa2002fate, p. 12); PyGNOME's "
+- `regions/columbia/biofilters.toml:106`: Hydrocarbon tainting benchmark, ug/g dry (ref:noaa2002fate).
+- `regions/rhine-meuse/biofilters.toml:106`: Shellfish tainting benchmark, ug/g dry (ref:noaa2002fate).
+- `regions/sf-bay-delta/biofilters.toml:163`: Shellfish hydrocarbon tainting threshold, ug/g dry (ref:noaa2002fate).
 - `substances/substances.toml:30`: a spill's volume dissolves (ref:noaa2002fate, p. 12). The rest stays afloat,
 
 ## ghcnh
@@ -4156,6 +4301,7 @@ Used in:
 
 - `python/fdmr_plugins/registry.py:400`: "Database (ref:adios_ec00507, ref:adios_ec00567) or Fingas's table",
 - `python/fdmr_plugins/registry.py:432`: "eq. B15 and Table 2); onset and Y_max from NOAA's ADIOS Oil Database (ref:adios_ec00507)",
+- `regions/sf-bay-delta/biofilters.toml:155`: Dissolved/micro-droplet fuel hydrocarbon uptake rate at 20 C, L/(g dry * day) (ref:adios_ec00507, ref:fingas2013).
 - `substances/substances.toml:66`: density = { value = 866.3, unit = "kg/m3", source = "ref:adios_ec00507" }  # 0.8663 g/mL at 15 C
 - `substances/substances.toml:69`: evaporation = { law = "logarithmic", a = 2.86, b = 0.045, most = 1.0, source = "ref:adios_ec00507" }  # (2.86 + 0.045 T) ln t, as Fingas 2013 Table 2
 - `substances/substances.toml:71`: emulsion = { onset = 0.305, y_max = 0.73, source = "ref:adios_ec00507" }
@@ -4423,6 +4569,12 @@ Used in:
 - `crates/fdmr-math/src/sediment.rs:52`: Partheniades cohesive erosion rate constant `M_e` (kg/m²/s, `ref:partheniades1965`).
 - `python/fdmr_plugins/dsm2/sediment.py:7`: (Partheniades 1965, ref:partheniades1965), no more
 - `python/fdmr_plugins/registry.py:211`: "(ref:partheniades1965); California DWR, DSM2 GTM v8.5.1 (ref:dsm2) with runner/dsm2/gtm-sediment.patch",
+- `regions/columbia/biofilters.toml:24`: Pseudofeces suspended-sediment threshold under river-plume turbidity, mg/L (ref:partheniades1965).
+- `regions/columbia/biofilters.toml:52`: Pseudofeces suspended-sediment threshold, mg/L (ref:partheniades1965).
+- `regions/rhine-meuse/biofilters.toml:24`: Pseudofeces suspended-sediment threshold, mg/L (ref:partheniades1965).
+- `regions/rhine-meuse/biofilters.toml:52`: Pseudofeces suspended-sediment threshold, mg/L (ref:partheniades1965).
+- `regions/sf-bay-delta/biofilters.toml:16`: Scour/burial bed-shear ceiling above which unconsolidated clam beds wash out, Pa (ref:partheniades1965).
+- `regions/sf-bay-delta/biofilters.toml:74`: Sand/silt bed-shear scour ceiling, Pa (ref:partheniades1965).
 - `regions/sf-bay-delta/dsm2.toml:829`: in Partheniades' form (ref:partheniades1965)
 - `runner/dsm2/gtm-sediment.patch:25`: (Partheniades: M (tau_b / tau_ce - 1), ref:partheniades1965) takes no more than is there. This is
 
@@ -4449,6 +4601,9 @@ Checked: Crossref record of the DOI; full text read, 26 Nov 2026
 Used in:
 
 - `python/fdmr_plugins/registry.py:358`: "Sellheim et al. 2022, ref:sellheim2022; Patton et al. 2020, ref:patton2020; and the rest it cites)",
+- `regions/columbia/fishing.toml:122`: Year-round estuary/tidal-river presence peaking during late-winter eulachon run and early-summer anchovy/clam foraging (ref:sellheim2022, ref:patton2020).
+- `regions/columbia/fishing.toml:126`: Thermal comfort bands in degC (ref:patton2020).
+- `regions/columbia/fishing.toml:158`: Benthic scent/electroreceptor feeder tolerates much higher turbidity than sight-feeding salmonids, mg/L (ref:patton2020).
 - `regions/sf-bay-delta/fishing.toml:59`: et al. 2020, ref:patton2020, results p. 5) and adults tolerating 35 ppt
 - `regions/sf-bay-delta/fishing.toml:99`: Benthic barbel/electroreceptor feeder feeds well in turbid water [clear_cautious, prime_max, extreme_mud], mg/L (ref:patton2020).
 
@@ -4507,9 +4662,36 @@ Used in:
 
 - `crates/fdmr-math/src/biology.rs:1070`: `ref:presser2013se`, `ref:chapra1997`): species- and place-blind.
 - `crates/fdmr-math/src/biology.rs:1115`: benthic filter feeder (`ref:presser2013se`, `ref:chapra1997`).
+- `python/fdmr_plugins/biology/biofilters.py:15`: ref:presser2013se, ref:chapra1997): tracks water-column clearance, pseudofeces biodeposition,
+- `python/fdmr_plugins/biology/biofilters.py:138`: using exact two-compartment biokinetic uptake & depuration (ref:presser2013se, ref:chapra1997).
 - `python/fdmr_plugins/registry.py:448`: "Luoma 2013, ref:presser2013se), against EPA's 2016 criterion (ref:epa2016se) or the North "
 - `python/tests/test_places.py:50`: { value = 3317.0, source = "ref:presser2013se", what = "Kd" },
 - `python/tests/test_places.py:51`: { value = 1.3, source = "ref:presser2013se", what = "TTF" },
+- `regions/columbia/biofilters.toml:18`: Peak lateral-bay dry-tissue standing biomass, g dry/m2 (ref:presser2013se).
+- `regions/columbia/biofilters.toml:22`: Specific particle ingestion rate at 20 C, g/(g dry * day) (ref:presser2013se).
+- `regions/columbia/biofilters.toml:46`: Standing dry-tissue biomass in sheltered sandy margins, g dry/m2 (ref:presser2013se).
+- `regions/columbia/biofilters.toml:50`: Specific particle ingestion rate at 20 C, g/(g dry * day) (ref:presser2013se).
+- `regions/rhine-meuse/biofilters.toml:18`: High reef dry-tissue biomass density in marine delta basins, g dry/m2 (ref:presser2013se).
+- `regions/rhine-meuse/biofilters.toml:22`: Specific particle ingestion rate at 20 C, g/(g dry * day) (ref:presser2013se).
+- `regions/rhine-meuse/biofilters.toml:46`: Standing dry-tissue biomass density on tidal flats, g dry/m2 (ref:presser2013se).
+- `regions/rhine-meuse/biofilters.toml:50`: Specific particle ingestion rate at 20 C, g/(g dry * day) (ref:presser2013se).
+- `regions/rhine-meuse/biofilters.toml:76`: Particulate cadmium assimilation share (ref:presser2013se).
+- `regions/sf-bay-delta/biofilters.toml:6`: and primary benthic selenium pathway into white sturgeon (Presser and Luoma 2013, ref:presser2013se).
+- `regions/sf-bay-delta/biofilters.toml:12`: Lower osmotic active-pumping salinity bound, psu (Presser and Luoma 2013, ref:presser2013se).
+- `regions/sf-bay-delta/biofilters.toml:14`: Upper osmotic active-pumping salinity bound, psu (Presser and Luoma 2013, ref:presser2013se).
+- `regions/sf-bay-delta/biofilters.toml:20`: Peak dry-tissue standing biomass density in prime shoal habitat, g dry/m2 (ref:presser2013se).
+- `regions/sf-bay-delta/biofilters.toml:22`: Specific water clearance rate at 20 C, m3/(g dry * day) (ref:presser2013se).
+- `regions/sf-bay-delta/biofilters.toml:24`: Specific particle ingestion rate at 20 C, g/(g dry * day) (ref:presser2013se).
+- `regions/sf-bay-delta/biofilters.toml:26`: Suspended-solids pseudofeces rejection threshold, mg/L (ref:presser2013se).
+- `regions/sf-bay-delta/biofilters.toml:30`: Multi-year low-outflow drought recruitment expansion factor into Suisun/western Delta (#294, ref:presser2013se).
+- `regions/sf-bay-delta/biofilters.toml:49`: Peak reef dry-tissue biomass density, g dry/m2 (ref:presser2013se).
+- `regions/sf-bay-delta/biofilters.toml:53`: Specific particle ingestion rate at 20 C, g/(g dry * day) (ref:presser2013se).
+- `regions/sf-bay-delta/biofilters.toml:78`: Standing dry-tissue biomass density in freshwater channels/tracts, g dry/m2 (ref:presser2013se).
+- `regions/sf-bay-delta/biofilters.toml:82`: Specific particle ingestion rate at 20 C, g/(g dry * day) (ref:presser2013se).
+- `regions/sf-bay-delta/biofilters.toml:107`: Dissolved selenite/selenate uptake constant at 20 C, L/(g dry * day) (Presser and Luoma 2013, ref:presser2013se).
+- `regions/sf-bay-delta/biofilters.toml:109`: Dietary particulate selenium assimilation efficiency in bivalves (Presser and Luoma 2013, ref:presser2013se).
+- `regions/sf-bay-delta/biofilters.toml:111`: Slow physiological selenium efflux rate at 20 C (~46 day half-life), 1/day (Presser and Luoma 2013, ref:presser2013se).
+- `regions/sf-bay-delta/biofilters.toml:133`: Particulate cadmium assimilation efficiency (ref:presser2013se).
 - `regions/sf-bay-delta/places.toml:39`: Luoma's chain (ref:presser2013se, eq. 10 and Table 1): the Bay's average
 - `regions/sf-bay-delta/places.toml:50`: { value = 3317.0, source = "ref:presser2013se", what = "particulate over dissolved, L/kg (the Bay's average)" },
 - `regions/sf-bay-delta/places.toml:51`: { value = 9.2, source = "ref:presser2013se", what = "particles to prey (half clams, half crustaceans)" },
@@ -4963,6 +5145,9 @@ Used in:
 - `crates/fdmr-math/src/biology.rs:21`: environmental band suitability (`band_score`, ref:sellheim2022) and
 - `crates/fdmr-math/src/biology.rs:188`: Environmental suitability score for `value` from ordered `bands` (ref:sellheim2022).
 - `python/fdmr_plugins/registry.py:358`: "Sellheim et al. 2022, ref:sellheim2022; Patton et al. 2020, ref:patton2020; and the rest it cites)",
+- `regions/columbia/fishing.toml:122`: Year-round estuary/tidal-river presence peaking during late-winter eulachon run and early-summer anchovy/clam foraging (ref:sellheim2022, ref:patton2020).
+- `regions/columbia/fishing.toml:133`: Brackish-to-fresh benthic foraging bands, psu (ref:sellheim2022).
+- `regions/columbia/fishing.toml:168`: Multi-year low freshet reduces tailrace spawning recruitment (#294, ref:sellheim2022).
 - `regions/sf-bay-delta/fishing.toml:56`: Sellheim et al. 2022 (ref:sellheim2022; fresh < 0.5, low 0.5-2, medium 2-10,
 - `regions/sf-bay-delta/fishing.toml:109`: Multi-year drought depresses spawning recruitment while concentrating adults over brackish clam beds (#294, ref:sellheim2022).
 
@@ -5159,6 +5344,17 @@ Used in:
 - `python/fdmr_plugins/registry.py:195`: "system (ref:venice1958)",
 - `python/fdmr_plugins/stratification.py:30`: below the Venice system's fresh-water limit (0.5 psu, ref:venice1958)
 - `python/fdmr_plugins/stratification.py:77`: FRESH_PSU = 0.5  # the Venice system's fresh-water limit (ref:venice1958): a salt difference less than it counts as none
+- `regions/columbia/biofilters.toml:10`: Lower brackish osmotic valve-open bound during spring snowmelt freshets, psu (ref:venice1958).
+- `regions/columbia/biofilters.toml:38`: Freshwater lower salinity bound, psu (ref:venice1958).
+- `regions/columbia/biofilters.toml:40`: Upper salt-wedge intrusion tolerance limit, psu (ref:venice1958).
+- `regions/columbia/fishing.toml:27`: Estuarine-to-freshwater staging salinity bands, psu (staging on flood/plume wedge at Buoy 10 then moving fresh, ref:venice1958).
+- `regions/columbia/fishing.toml:86`: Fresh-to-brackish transit bands, psu (ref:venice1958).
+- `regions/columbia/fishing.toml:182`: Fresh-to-polyhaline estuary transit envelope, psu (ref:venice1958).
+- `regions/rhine-meuse/biofilters.toml:10`: Lower marine/polyhaline valve-open salinity bound, psu (ref:venice1958).
+- `regions/rhine-meuse/biofilters.toml:38`: Lower mesohaline cockle salinity bound, psu (ref:venice1958).
+- `regions/sf-bay-delta/biofilters.toml:41`: Lower osmotic valve-closure threshold during atmospheric-river freshwater pulses, psu (ref:venice1958).
+- `regions/sf-bay-delta/biofilters.toml:70`: Freshwater lower bound, psu (ref:venice1958).
+- `regions/sf-bay-delta/biofilters.toml:72`: Upper brackish osmoregulatory limit, psu (ref:venice1958).
 
 ## sorgard1991
 
@@ -5464,6 +5660,7 @@ Used in:
 - `docs/regions/columbia.md:59`: All from the USGS Water Data APIs (ref:usgs_waterdata): 15-minute values, provisional, public domain. **No active site in the area reports salinity (00480) or a water-surface elevation on NAVD88 (6262
 - `python/fdmr_adapters/usgs.py:9`: References: ref:usgs_waterdata (references.toml).
 - `regions/columbia/blocks/willamette.toml:23`: gauges = { file = "region.toml", at = "gauges[reach=willamette]", source = "ref:usgs_waterdata" }
+- `regions/columbia/fishing.toml:12`: status = "Joint WDFW/ODFW Compact seasons set by zone and in-season emergency action (Buoy 10 vs Tongue Point-to-Warrior Rock vs upstream; verify daily compact notices before retaining fish, ref:usgs_
 - `regions/columbia/region.toml:74`: Gauges (USGS site numbers, live on 30 Nov 2026; ref:usgs_waterdata).
 - `regions/sf-bay-delta/blocks/american.toml:25`: gauges = { file = "region.toml", at = "gauges[reach=american]", source = "ref:usgs_waterdata" }
 - `regions/sf-bay-delta/blocks/american.toml:27`: release_temperature = { file = "region.toml", at = "reaches[id=american].release_temperature", source = "ref:usgs_waterdata" }
@@ -5566,8 +5763,13 @@ Checked: Crossref record of the DOI (title, authors, journal, volume, issue, pag
 Used in:
 
 - `crates/fdmr-math/src/fate.rs:309`: `ref:ullrich2001`; Guimaraes et al. 2000, `ref:guimaraes2000`).
-- `crates/fdmr-py/src/lib.rs:2717`: `(water_temp_c, do_mg_l, dt_s)` (`#278`, `ref:ullrich2001`, `ref:guimaraes2000`).
+- `crates/fdmr-py/src/lib.rs:2721`: `(water_temp_c, do_mg_l, dt_s)` (`#278`, `ref:ullrich2001`, `ref:guimaraes2000`).
+- `python/fdmr_plugins/biology/biofilters.py:22`: `Hg -> MeHg` methylation export (`#278`, ref:ullrich2001, ref:guimaraes2000).
+- `python/fdmr_plugins/biology/biofilters.py:238`: below 2 mg O2/L (ref:ullrich2001, ref:guimaraes2000).
 - `python/fdmr_plugins/registry.py:446`: "(ref:epa2001mehg), the share methylated from the region or anaerobic hypoxia transformation below 2 mg O2/L (#278, ref:ullrich2001, ref:guimaraes2000), and any stricter objective the region's; "
+- `regions/columbia/biofilters.toml:80`: Arrhenius temperature coefficient (ref:ullrich2001).
+- `regions/sf-bay-delta/biofilters.toml:119`: Dissolved bioavailable methylmercury uptake rate at 20 C, L/(g dry * day) (ref:epa2001mehg, ref:ullrich2001).
+- `regions/sf-bay-delta/biofilters.toml:125`: Arrhenius temperature coefficient (ref:ullrich2001).
 - `substances/substances.toml:328`: sources = ["ref:allison2005", "ref:epa2001mehg", "ref:ullrich2001", "ref:guimaraes2000"]
 - `substances/substances.toml:333`: do_threshold_mg_l = { value = 2.0, source = "ref:ullrich2001" }
 - `substances/substances.toml:335`: k20_oxic_per_day = { value = 0.0001, source = "ref:ullrich2001" }
@@ -5586,7 +5788,7 @@ Used in:
 - `crates/fdmr-math/src/confluence.rs:35`: Bulk density (kg/m³) combining EOS-80 water density (`ref:unesco1981`) and
 - `crates/fdmr-math/src/layered.rs:22`: ref:unesco1981). A layer is pushed by the difference in pressure between
 - `crates/fdmr-math/src/layered.rs:148`: Seawater 1980 at zero pressure (UNESCO 1981, ref:unesco1981). It gives
-- `crates/fdmr-math/src/layered.rs:2138`: from EOS-80 (`ref:unesco1981`) plus suspended sediment, lateral exchange flow
+- `crates/fdmr-math/src/layered.rs:2214`: from EOS-80 (`ref:unesco1981`) plus suspended sediment, lateral exchange flow
 - `crates/fdmr-math/src/salinity.rs:4`: is the Practical Salinity Scale of 1978 (PSS-78; UNESCO 1981, ref:unesco1981), applied to
 - `crates/fdmr-math/src/salinity.rs:40`: 1-atm Equation of State water density `rho(S, T)` (kg/m³, UNESCO 1981 `ref:unesco1981`),
 - `docs/design/salt-wedge.md:131`: ρ_k: its density, from S_k by UNESCO's equation of state (ref:unesco1981).
@@ -5596,6 +5798,10 @@ Used in:
 - `python/fdmr_plugins/stratification.py:25`: (EOS-80 at the surface, ref:unesco1981) at the water's temperature, or
 - `python/fdmr_plugins/stratification.py:89`: Poisson 1981, in UNESCO 1981, ref:unesco1981)."""
 - `python/tests/test_stratification.py:18`: UNESCO 1981 (ref:unesco1981), the equation of state's one-atmosphere check values.
+- `regions/columbia/biofilters.toml:12`: Upper coastal marine salinity bound, psu (ref:unesco1981).
+- `regions/rhine-meuse/biofilters.toml:12`: Upper North Sea salinity bound, psu (ref:unesco1981).
+- `regions/rhine-meuse/biofilters.toml:40`: Upper marine salinity bound, psu (ref:unesco1981).
+- `regions/sf-bay-delta/biofilters.toml:43`: Upper marine salinity bound, psu (ref:unesco1981).
 
 ## uc_coststudies_delta
 
@@ -5666,6 +5872,13 @@ Checked: Report read, Table A-9 and p. xvi, 29 Nov 2026
 Used in:
 
 - `python/fdmr_plugins/registry.py:446`: "(ref:epa2001mehg), the share methylated from the region or anaerobic hypoxia transformation below 2 mg O2/L (#278, ref:ullrich2001, ref:guimaraes2000), and any stricter objective the region's; "
+- `regions/columbia/biofilters.toml:74`: Dissolved methylmercury uptake rate at 20 C, L/(g dry * day) (ref:epa2001mehg).
+- `regions/columbia/biofilters.toml:76`: Particulate methylmercury assimilation efficiency (ref:epa2001mehg).
+- `regions/columbia/biofilters.toml:78`: Slow physiological depuration rate at 20 C, 1/day (ref:epa2001mehg).
+- `regions/columbia/biofilters.toml:82`: Dry-weight screening benchmark derived from EPA 0.3 mg/kg wet criterion, ug/g dry (ref:epa2001mehg).
+- `regions/sf-bay-delta/biofilters.toml:119`: Dissolved bioavailable methylmercury uptake rate at 20 C, L/(g dry * day) (ref:epa2001mehg, ref:ullrich2001).
+- `regions/sf-bay-delta/biofilters.toml:121`: High trophic assimilation efficiency for methylmercury on organic particles (ref:epa2001mehg).
+- `regions/sf-bay-delta/biofilters.toml:123`: Very slow methylmercury depuration rate at 20 C (~139 day half-life), 1/day (ref:epa2001mehg).
 - `substances/substances.toml:298`: methylmercury of its water (EPA's draft national factor, ref:epa2001mehg,
 - `substances/substances.toml:328`: sources = ["ref:allison2005", "ref:epa2001mehg", "ref:ullrich2001", "ref:guimaraes2000"]
 - `substances/substances.toml:340`: factor_l_kg = { value = 2.7e6, source = "ref:epa2001mehg" }
@@ -5696,6 +5909,9 @@ Checked: Chapter 4 read, 1 Dec 2026
 
 Used in:
 
+- `regions/columbia/biofilters.toml:70`: Shellfish bacterial tissue reference threshold (ref:epa2004cso).
+- `regions/rhine-meuse/biofilters.toml:70`: Shellfish bacterial reference threshold (ref:epa2004cso).
+- `regions/sf-bay-delta/biofilters.toml:103`: Advisory clearance reference threshold in dry tissue equivalents (ref:epa2004cso).
 - `substances/substances.toml:144`: of EPA's 10^6 to 10^9 for untreated wastewater (ref:epa2004cso, Table
 - `substances/substances.toml:222`: per_100ml = { value = 1.0e6, source = "ref:harwood2005", note = "measured in untreated wastewater at six plants in Arizona, California and Florida; the low end of EPA's 10^6 to 10^9 (ref:epa2004cso)"
 
@@ -5710,6 +5926,12 @@ Checked: Executive summary and Table 1 read, 1 Dec 2026
 Used in:
 
 - `python/fdmr_plugins/registry.py:451`: "EPA's chronic criteria (ref:epa2002criteria, ref:epa_nrwqc_aquatic, ref:epa2016cd); "
+- `regions/rhine-meuse/biofilters.toml:74`: Dissolved cadmium uptake rate at 20 C, L/(g dry * day) (ref:allison2005, ref:epa2016cd).
+- `regions/rhine-meuse/biofilters.toml:78`: Slow cadmium depuration rate at 20 C (~99 day half-life), 1/day (ref:epa2016cd).
+- `regions/rhine-meuse/biofilters.toml:82`: Bivalve dry-weight cadmium benchmark, ug/g dry (ref:epa2016cd).
+- `regions/sf-bay-delta/biofilters.toml:131`: Dissolved cadmium gill uptake rate at 20 C, L/(g dry * day) (ref:allison2005, ref:epa2016cd).
+- `regions/sf-bay-delta/biofilters.toml:135`: Slow metallothionein-bound cadmium depuration rate at 20 C (~99 day half-life), 1/day (ref:epa2016cd).
+- `regions/sf-bay-delta/biofilters.toml:139`: Bivalve tissue chronic screening level, ug/g dry (ref:epa2016cd).
 - `substances/substances.toml:349`: ref:epa2016cd, Table 1). Neither builds up in fish as mercury and selenium
 - `substances/substances.toml:374`: sources = ["ref:allison2005", "ref:epa2016cd"]
 - `substances/substances.toml:377`: criterion_ug_l = { value = 0.25, source = "ref:epa2016cd" }
@@ -5728,6 +5950,7 @@ Used in:
 
 - `python/fdmr_plugins/registry.py:448`: "Luoma 2013, ref:presser2013se), against EPA's 2016 criterion (ref:epa2016se) or the North "
 - `python/fdmr_plugins/registry.py:908`: "Table 6), and fish take several months to come to steady state in flowing water (ref:epa2016se, p. xvi)",
+- `regions/sf-bay-delta/biofilters.toml:115`: North Bay / EPA dry-weight tissue risk criterion for sturgeon prey chain, ug/g dry (ref:sfbrwqcb2015se, ref:epa2016se).
 - `substances/substances.toml:438`: water (ref:epa2016se, Table 1); a region may give stricter local ones.
 - `substances/substances.toml:447`: sources = ["ref:presser2013se", "ref:epa2016se"]
 - `substances/substances.toml:451`: criterion_mg_kg = { value = 8.5, source = "ref:epa2016se" }
@@ -5763,6 +5986,18 @@ Checked: Report read: executive summary, Tables 1-4, 3-11 and Ex-1, 1 Dec 2026
 Used in:
 
 - `python/fdmr_plugins/registry.py:450`: "tissue and water criteria (ref:epa2024pfos, ref:epa2024pfoa); copper, zinc and cadmium: "
+- `regions/columbia/biofilters.toml:86`: Dissolved PFOS uptake rate at 20 C, L/(g dry * day) (ref:epa2024pfos).
+- `regions/columbia/biofilters.toml:88`: Organic-carbon sorbed PFOS assimilation share (ref:epa2024pfos).
+- `regions/columbia/biofilters.toml:90`: Bivalve PFOS depuration rate at 20 C, 1/day (ref:epa2024pfos).
+- `regions/columbia/biofilters.toml:94`: Dry-weight PFOS benchmark, ug/g dry (ref:epa2024pfos).
+- `regions/rhine-meuse/biofilters.toml:86`: Dissolved PFOS uptake rate at 20 C, L/(g dry * day) (ref:epa2024pfos).
+- `regions/rhine-meuse/biofilters.toml:88`: Sorbed PFOS assimilation share (ref:epa2024pfos).
+- `regions/rhine-meuse/biofilters.toml:90`: Bivalve PFOS depuration rate at 20 C, 1/day (ref:epa2024pfos).
+- `regions/rhine-meuse/biofilters.toml:94`: Dry-weight PFOS benchmark, ug/g dry (ref:epa2024pfos).
+- `regions/sf-bay-delta/biofilters.toml:143`: Dissolved PFOS uptake rate at 20 C, L/(g dry * day) (ref:epa2024pfos).
+- `regions/sf-bay-delta/biofilters.toml:145`: Organic-carbon sorbed PFOS assimilation share (ref:epa2024pfos).
+- `regions/sf-bay-delta/biofilters.toml:147`: Intermediate PFOS depuration rate in bivalves at 20 C (~8.7 day half-life), 1/day (ref:epa2024pfos).
+- `regions/sf-bay-delta/biofilters.toml:151`: Dry-weight tissue benchmark derived from EPA 2024 PFOS criterion, ug/g dry (ref:epa2024pfos).
 - `substances/substances.toml:508`: Higgins and Luthy 2006 as EPA gives it, ref:epa2024pfos and ref:epa2024pfoa,
 - `substances/substances.toml:522`: koc = { value = 371.5, source = "ref:epa2024pfos" }  # 10^2.57 L/kg
 - `substances/substances.toml:523`: sources = ["ref:epa2024pfos", "ref:oecd2002pfos"]
@@ -6006,6 +6241,7 @@ Checked: Crossref record of the DOI, 29 Nov 2026; read (research session)
 
 Used in:
 
+- `regions/columbia/fishing.toml:21`: Adult Chinook thermal migration bands in degC: optimal below 18.0 C, thermal stress above 20.5 C (ref:hallock1970, ref:williams2006).
 - `regions/sf-bay-delta/fishing.toml:275`: in the American (ref:williams2006, pp. 117-119, table 6-1). San Joaquin
 - `regions/sf-bay-delta/fishing.toml:296`: (ref:williams2006, p. 117). FDMR's reading, graded rather than a cut-off:
 - `regions/sf-bay-delta/fishing.toml:303`: Adult fall-run Chinook migration and spawning months (August-December, ref:williams2006, ref:hallock1970).
@@ -6124,8 +6360,12 @@ Used in:
 
 - `crates/fdmr-math/src/layered.rs:38`: with the drag coefficient of Wu (1982, ref:wu1982wind), as the flooded
 - `crates/fdmr-math/src/shallow2d.rs:19`: drag coefficient of Wu (1982, ref:wu1982wind).
+- `crates/fdmr-math/src/thermal.rs:5`: `ref:wu1982wind`), with zero regional or calendar literals.
+- `crates/fdmr-math/src/thermal.rs:43`: Kraus–Turner surface wind-mixing efficiency coefficient (`ref:wu1982wind`, `#297`).
 - `docs/design/salt-wedge.md:174`: The wind** pushes the top layer: τ_w = ρ_air C_D |W| W along the channel, with Wu's drag coefficient, C_D = (0.8 + 0.065 W) × 10⁻³ (1982, ref:wu1982wind), as the flooded-area block takes it (`fdmr_mat
 - `docs/design/salt-wedge.md:674`: ref:knmi_uurgegevens, ref:wu1982wind: the wind and its drag.
+- `python/fdmr_plugins/temperature.py:7`: (ref:wu1982wind).
+- `python/fdmr_plugins/temperature.py:31`: KRAUS_TURNER_EFFICIENCY = 1.25  # Kraus-Turner surface wind-shear mixing efficiency (#297, ref:wu1982wind)
 - `tools/validation/solver/README.md:389`: The test.** Does a measured wind, or the drag of the tract's mapped weed, move the net flows round Franks Tract? The 2D block above already holds both terms, wind stress (ref:wu1982wind) and vegetatio
 
 ## yang2019wedge

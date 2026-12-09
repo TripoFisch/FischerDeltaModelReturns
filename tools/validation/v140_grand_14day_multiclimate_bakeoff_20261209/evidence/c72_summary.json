@@ -1,0 +1,834 @@
+{
+  "rotterdam_c72": {
+    "nov2026_arm8_minus3p5_minus6p75": {
+      "tag": "nov2026_arm8_minus3p5_minus6p75",
+      "window": "2026-11-23",
+      "inland_ifaces": [
+        -3.5,
+        -6.75
+      ],
+      "elapsed_wall_s": 138.72,
+      "summary_rmse_mg_l": {
+        "median_rmse": 617.5,
+        "median_rmse_windy": 457.0,
+        "median_rmse_calm": 683.0,
+        "median_willmott": 0.422,
+        "median_stratification_rmse": 451
+      },
+      "lekhaven_individual_strat_rmse_mg_l": 483,
+      "lekhaven_upper_minus250_bias_mg_l": -684.65,
+      "lekhaven_deep_minus700_bias_mg_l": -962.01,
+      "realized_14d_inland_river_port_ledger": {
+        "gross_inflow_layer_fractions_L0_L1_L2": [
+          0.3486,
+          0.2272,
+          0.4242
+        ],
+        "net_discharge_layer_fractions_L0_L1_L2": [
+          0.5922,
+          0.3763,
+          0.0315
+        ],
+        "mean_net_river_discharge_m3_s": 1370.5,
+        "inland_ports_salt_in_from_1d_tonnes": 2389554.6,
+        "inland_ports_salt_out_to_1d_tonnes": 2215132.0,
+        "inland_ports_net_salt_into_3l_tonnes": 174422.6
+      },
+      "lekhaven_hourly_contrast_decomposition": {
+        "mean_mod_vs_obs_mg_l": [
+          18.2,
+          295.6
+        ],
+        "all_hours_contrast_rmse_mg_l": 483.1,
+        "centered_mean_removed_contrast_rmse_mg_l": 395.6,
+        "rising_stage_mean_mod_vs_obs_mg_l": [
+          16.7,
+          208.4
+        ],
+        "falling_stage_mean_mod_vs_obs_mg_l": [
+          19.5,
+          370.5
+        ],
+        "rising_vs_falling_contrast_rmse_mg_l": [
+          350.5,
+          573.2
+        ],
+        "p90_contrast_mod_vs_obs_mg_l": [
+          51.3,
+          792.4
+        ],
+        "p95_contrast_mod_vs_obs_mg_l": [
+          97.2,
+          1113.2
+        ],
+        "duration_frac_above_500_mod_vs_obs": [
+          0.0,
+          0.1934
+        ],
+        "duration_frac_above_1000_mod_vs_obs": [
+          0.0,
+          0.062
+        ],
+        "zero_lag_corr_r": -0.0966,
+        "peak_corr_r_and_lag_min_mod_leads_neg": [
+          -0.0917,
+          -50
+        ]
+      },
+      "lekhaven_5cell_layer0_upper_salt_budget_tonnes": {
+        "cv_cells": [
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "stored_L0_salt_change_tonnes": -1829.4,
+        "seaward_L0_adv_in_tonnes": -106907.9,
+        "seaward_L0_disp_in_tonnes": 209.2,
+        "landward_L0_adv_in_tonnes": 77456.3,
+        "landward_L0_disp_in_tonnes": -95.5,
+        "harbour_L0_in_tonnes": 1566.8,
+        "vertical_L1_to_L0_upward_transfer_tonnes": 25941.7
+      }
+    },
+    "nov2026_c72_minus3p5_closed_bot": {
+      "tag": "nov2026_c72_minus3p5_closed_bot",
+      "window": "2026-11-23",
+      "inland_ifaces": [
+        -3.5,
+        -10000.0
+      ],
+      "elapsed_wall_s": 117.6,
+      "summary_rmse_mg_l": {
+        "median_rmse": 467.0,
+        "median_rmse_windy": 326.5,
+        "median_rmse_calm": 520.5,
+        "median_willmott": 0.589,
+        "median_stratification_rmse": 445
+      },
+      "lekhaven_individual_strat_rmse_mg_l": 643,
+      "lekhaven_upper_minus250_bias_mg_l": -564.41,
+      "lekhaven_deep_minus700_bias_mg_l": -433.35,
+      "realized_14d_inland_river_port_ledger": {
+        "gross_inflow_layer_fractions_L0_L1_L2": [
+          0.342,
+          0.658,
+          0.0
+        ],
+        "net_discharge_layer_fractions_L0_L1_L2": [
+          0.585,
+          0.4742,
+          -0.0592
+        ],
+        "mean_net_river_discharge_m3_s": 1398.0,
+        "inland_ports_salt_in_from_1d_tonnes": 4779526.7,
+        "inland_ports_salt_out_to_1d_tonnes": 4714881.4,
+        "inland_ports_net_salt_into_3l_tonnes": 64645.3
+      },
+      "lekhaven_hourly_contrast_decomposition": {
+        "mean_mod_vs_obs_mg_l": [
+          426.6,
+          295.6
+        ],
+        "all_hours_contrast_rmse_mg_l": 642.9,
+        "centered_mean_removed_contrast_rmse_mg_l": 629.4,
+        "rising_stage_mean_mod_vs_obs_mg_l": [
+          228.1,
+          208.4
+        ],
+        "falling_stage_mean_mod_vs_obs_mg_l": [
+          597.5,
+          370.5
+        ],
+        "rising_vs_falling_contrast_rmse_mg_l": [
+          340.4,
+          818.1
+        ],
+        "p90_contrast_mod_vs_obs_mg_l": [
+          1518.3,
+          792.4
+        ],
+        "p95_contrast_mod_vs_obs_mg_l": [
+          2083.6,
+          1113.2
+        ],
+        "duration_frac_above_500_mod_vs_obs": [
+          0.292,
+          0.1934
+        ],
+        "duration_frac_above_1000_mod_vs_obs": [
+          0.1582,
+          0.062
+        ],
+        "zero_lag_corr_r": 0.4761,
+        "peak_corr_r_and_lag_min_mod_leads_neg": [
+          0.6061,
+          80
+        ]
+      },
+      "lekhaven_5cell_layer0_upper_salt_budget_tonnes": {
+        "cv_cells": [
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "stored_L0_salt_change_tonnes": 575.0,
+        "seaward_L0_adv_in_tonnes": -119384.7,
+        "seaward_L0_disp_in_tonnes": 376.2,
+        "landward_L0_adv_in_tonnes": 84151.2,
+        "landward_L0_disp_in_tonnes": -190.1,
+        "harbour_L0_in_tonnes": -1101.8,
+        "vertical_L1_to_L0_upward_transfer_tonnes": 36724.2
+      }
+    },
+    "nov2026_c70_minus4p5_closed_bot": {
+      "tag": "nov2026_c70_minus4p5_closed_bot",
+      "window": "2026-11-23",
+      "inland_ifaces": [
+        -4.5,
+        -10000.0
+      ],
+      "elapsed_wall_s": 152.8,
+      "summary_rmse_mg_l": {
+        "median_rmse": 445.5,
+        "median_rmse_windy": 352.5,
+        "median_rmse_calm": 487.5,
+        "median_willmott": 0.639,
+        "median_stratification_rmse": 442
+      },
+      "lekhaven_individual_strat_rmse_mg_l": 562,
+      "lekhaven_upper_minus250_bias_mg_l": -530.07,
+      "lekhaven_deep_minus700_bias_mg_l": -445.61,
+      "realized_14d_inland_river_port_ledger": {
+        "gross_inflow_layer_fractions_L0_L1_L2": [
+          0.4296,
+          0.5704,
+          0.0
+        ],
+        "net_discharge_layer_fractions_L0_L1_L2": [
+          0.7083,
+          0.3525,
+          -0.0609
+        ],
+        "mean_net_river_discharge_m3_s": 1396.4,
+        "inland_ports_salt_in_from_1d_tonnes": 4980732.4,
+        "inland_ports_salt_out_to_1d_tonnes": 4929056.2,
+        "inland_ports_net_salt_into_3l_tonnes": 51676.2
+      },
+      "lekhaven_hourly_contrast_decomposition": {
+        "mean_mod_vs_obs_mg_l": [
+          380.0,
+          295.6
+        ],
+        "all_hours_contrast_rmse_mg_l": 561.5,
+        "centered_mean_removed_contrast_rmse_mg_l": 555.1,
+        "rising_stage_mean_mod_vs_obs_mg_l": [
+          225.5,
+          208.4
+        ],
+        "falling_stage_mean_mod_vs_obs_mg_l": [
+          513.0,
+          370.5
+        ],
+        "rising_vs_falling_contrast_rmse_mg_l": [
+          343.0,
+          696.7
+        ],
+        "p90_contrast_mod_vs_obs_mg_l": [
+          1277.7,
+          792.4
+        ],
+        "p95_contrast_mod_vs_obs_mg_l": [
+          1737.4,
+          1113.2
+        ],
+        "duration_frac_above_500_mod_vs_obs": [
+          0.2831,
+          0.1934
+        ],
+        "duration_frac_above_1000_mod_vs_obs": [
+          0.1413,
+          0.062
+        ],
+        "zero_lag_corr_r": 0.498,
+        "peak_corr_r_and_lag_min_mod_leads_neg": [
+          0.569,
+          80
+        ]
+      },
+      "lekhaven_5cell_layer0_upper_salt_budget_tonnes": {
+        "cv_cells": [
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "stored_L0_salt_change_tonnes": -1740.7,
+        "seaward_L0_adv_in_tonnes": -149817.1,
+        "seaward_L0_disp_in_tonnes": 435.1,
+        "landward_L0_adv_in_tonnes": 103559.6,
+        "landward_L0_disp_in_tonnes": -228.9,
+        "harbour_L0_in_tonnes": -1022.0,
+        "vertical_L1_to_L0_upward_transfer_tonnes": 45332.5
+      }
+    },
+    "oct2022_arm8_minus3p5_minus6p75": {
+      "tag": "oct2022_arm8_minus3p5_minus6p75",
+      "window": "2022-10-01",
+      "inland_ifaces": [
+        -3.5,
+        -6.75
+      ],
+      "elapsed_wall_s": 119.97,
+      "summary_rmse_mg_l": {
+        "median_rmse": 1084.0,
+        "median_rmse_windy": 1025.0,
+        "median_rmse_calm": 1125.0,
+        "median_willmott": 0.428,
+        "median_stratification_rmse": 373
+      },
+      "lekhaven_individual_strat_rmse_mg_l": 373,
+      "lekhaven_upper_minus250_bias_mg_l": -938.31,
+      "lekhaven_deep_minus700_bias_mg_l": -1148.03,
+      "realized_14d_inland_river_port_ledger": {
+        "gross_inflow_layer_fractions_L0_L1_L2": [
+          0.3451,
+          0.2273,
+          0.4276
+        ],
+        "net_discharge_layer_fractions_L0_L1_L2": [
+          0.6156,
+          0.3945,
+          -0.0101
+        ],
+        "mean_net_river_discharge_m3_s": 1097.0,
+        "inland_ports_salt_in_from_1d_tonnes": 4624001.8,
+        "inland_ports_salt_out_to_1d_tonnes": 4725831.1,
+        "inland_ports_net_salt_into_3l_tonnes": -101829.3
+      },
+      "lekhaven_hourly_contrast_decomposition": {
+        "mean_mod_vs_obs_mg_l": [
+          77.2,
+          286.9
+        ],
+        "all_hours_contrast_rmse_mg_l": 372.7,
+        "centered_mean_removed_contrast_rmse_mg_l": 308.1,
+        "rising_stage_mean_mod_vs_obs_mg_l": [
+          49.5,
+          202.4
+        ],
+        "falling_stage_mean_mod_vs_obs_mg_l": [
+          103.9,
+          368.1
+        ],
+        "rising_vs_falling_contrast_rmse_mg_l": [
+          292.8,
+          435.8
+        ],
+        "p90_contrast_mod_vs_obs_mg_l": [
+          251.4,
+          615.4
+        ],
+        "p95_contrast_mod_vs_obs_mg_l": [
+          475.7,
+          831.8
+        ],
+        "duration_frac_above_500_mod_vs_obs": [
+          0.0466,
+          0.1527
+        ],
+        "duration_frac_above_1000_mod_vs_obs": [
+          0.0089,
+          0.0297
+        ],
+        "zero_lag_corr_r": 0.2055,
+        "peak_corr_r_and_lag_min_mod_leads_neg": [
+          0.2123,
+          10
+        ]
+      },
+      "lekhaven_5cell_layer0_upper_salt_budget_tonnes": {
+        "cv_cells": [
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "stored_L0_salt_change_tonnes": -884.1,
+        "seaward_L0_adv_in_tonnes": -91382.8,
+        "seaward_L0_disp_in_tonnes": 426.5,
+        "landward_L0_adv_in_tonnes": 54681.2,
+        "landward_L0_disp_in_tonnes": -359.2,
+        "harbour_L0_in_tonnes": 1659.6,
+        "vertical_L1_to_L0_upward_transfer_tonnes": 34090.7
+      }
+    },
+    "oct2022_c72_minus3p5_closed_bot": {
+      "tag": "oct2022_c72_minus3p5_closed_bot",
+      "window": "2022-10-01",
+      "inland_ifaces": [
+        -3.5,
+        -10000.0
+      ],
+      "elapsed_wall_s": 117.85,
+      "summary_rmse_mg_l": {
+        "median_rmse": 986.0,
+        "median_rmse_windy": 966.0,
+        "median_rmse_calm": 876.0,
+        "median_willmott": 0.582,
+        "median_stratification_rmse": 779
+      },
+      "lekhaven_individual_strat_rmse_mg_l": 779,
+      "lekhaven_upper_minus250_bias_mg_l": -826.46,
+      "lekhaven_deep_minus700_bias_mg_l": -581.76,
+      "realized_14d_inland_river_port_ledger": {
+        "gross_inflow_layer_fractions_L0_L1_L2": [
+          0.3447,
+          0.6553,
+          0.0
+        ],
+        "net_discharge_layer_fractions_L0_L1_L2": [
+          0.5344,
+          0.5628,
+          -0.0972
+        ],
+        "mean_net_river_discharge_m3_s": 1130.4,
+        "inland_ports_salt_in_from_1d_tonnes": 7511083.8,
+        "inland_ports_salt_out_to_1d_tonnes": 7738887.6,
+        "inland_ports_net_salt_into_3l_tonnes": -227803.8
+      },
+      "lekhaven_hourly_contrast_decomposition": {
+        "mean_mod_vs_obs_mg_l": [
+          531.6,
+          286.9
+        ],
+        "all_hours_contrast_rmse_mg_l": 781.4,
+        "centered_mean_removed_contrast_rmse_mg_l": 742.1,
+        "rising_stage_mean_mod_vs_obs_mg_l": [
+          301.5,
+          202.4
+        ],
+        "falling_stage_mean_mod_vs_obs_mg_l": [
+          752.7,
+          368.1
+        ],
+        "rising_vs_falling_contrast_rmse_mg_l": [
+          498.2,
+          979.0
+        ],
+        "p90_contrast_mod_vs_obs_mg_l": [
+          1515.2,
+          615.4
+        ],
+        "p95_contrast_mod_vs_obs_mg_l": [
+          1825.9,
+          831.8
+        ],
+        "duration_frac_above_500_mod_vs_obs": [
+          0.3713,
+          0.1527
+        ],
+        "duration_frac_above_1000_mod_vs_obs": [
+          0.1963,
+          0.0297
+        ],
+        "zero_lag_corr_r": 0.1336,
+        "peak_corr_r_and_lag_min_mod_leads_neg": [
+          0.1443,
+          30
+        ]
+      },
+      "lekhaven_5cell_layer0_upper_salt_budget_tonnes": {
+        "cv_cells": [
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "stored_L0_salt_change_tonnes": -3872.1,
+        "seaward_L0_adv_in_tonnes": -105440.1,
+        "seaward_L0_disp_in_tonnes": 430.0,
+        "landward_L0_adv_in_tonnes": 62338.4,
+        "landward_L0_disp_in_tonnes": -462.8,
+        "harbour_L0_in_tonnes": 269.5,
+        "vertical_L1_to_L0_upward_transfer_tonnes": 38993.0
+      }
+    },
+    "oct2022_c70_minus4p5_closed_bot": {
+      "tag": "oct2022_c70_minus4p5_closed_bot",
+      "window": "2022-10-01",
+      "inland_ifaces": [
+        -4.5,
+        -10000.0
+      ],
+      "elapsed_wall_s": 154.15,
+      "summary_rmse_mg_l": {
+        "median_rmse": 934.0,
+        "median_rmse_windy": 1001.0,
+        "median_rmse_calm": 794.0,
+        "median_willmott": 0.605,
+        "median_stratification_rmse": 884
+      },
+      "lekhaven_individual_strat_rmse_mg_l": 884,
+      "lekhaven_upper_minus250_bias_mg_l": -884.66,
+      "lekhaven_deep_minus700_bias_mg_l": -495.78,
+      "realized_14d_inland_river_port_ledger": {
+        "gross_inflow_layer_fractions_L0_L1_L2": [
+          0.4419,
+          0.5581,
+          0.0
+        ],
+        "net_discharge_layer_fractions_L0_L1_L2": [
+          0.7026,
+          0.398,
+          -0.1006
+        ],
+        "mean_net_river_discharge_m3_s": 1128.2,
+        "inland_ports_salt_in_from_1d_tonnes": 7410161.2,
+        "inland_ports_salt_out_to_1d_tonnes": 7647095.6,
+        "inland_ports_net_salt_into_3l_tonnes": -236934.4
+      },
+      "lekhaven_hourly_contrast_decomposition": {
+        "mean_mod_vs_obs_mg_l": [
+          675.8,
+          286.9
+        ],
+        "all_hours_contrast_rmse_mg_l": 884.6,
+        "centered_mean_removed_contrast_rmse_mg_l": 794.5,
+        "rising_stage_mean_mod_vs_obs_mg_l": [
+          411.6,
+          202.4
+        ],
+        "falling_stage_mean_mod_vs_obs_mg_l": [
+          929.5,
+          368.1
+        ],
+        "rising_vs_falling_contrast_rmse_mg_l": [
+          556.7,
+          1111.8
+        ],
+        "p90_contrast_mod_vs_obs_mg_l": [
+          1619.4,
+          615.4
+        ],
+        "p95_contrast_mod_vs_obs_mg_l": [
+          2027.7,
+          831.8
+        ],
+        "duration_frac_above_500_mod_vs_obs": [
+          0.5156,
+          0.1527
+        ],
+        "duration_frac_above_1000_mod_vs_obs": [
+          0.2771,
+          0.0297
+        ],
+        "zero_lag_corr_r": 0.1314,
+        "peak_corr_r_and_lag_min_mod_leads_neg": [
+          0.1488,
+          20
+        ]
+      },
+      "lekhaven_5cell_layer0_upper_salt_budget_tonnes": {
+        "cv_cells": [
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "stored_L0_salt_change_tonnes": -3101.5,
+        "seaward_L0_adv_in_tonnes": -136767.2,
+        "seaward_L0_disp_in_tonnes": 320.0,
+        "landward_L0_adv_in_tonnes": 92132.3,
+        "landward_L0_disp_in_tonnes": -364.1,
+        "harbour_L0_in_tonnes": -333.5,
+        "vertical_L1_to_L0_upward_transfer_tonnes": 41911.2
+      }
+    }
+  },
+  "baydelta_benicia_2x2_c72": {
+    "B0_control_c64b": {
+      "arm_tag": "B0_control_c64b",
+      "use_form_drag": false,
+      "use_compound_pinole": false,
+      "elapsed_wall_s": 40.82,
+      "windows": {
+        "nov2026_development": {
+          "benicia_upper_71ft_rmse_us_cm": 11519.79,
+          "benicia_upper_71ft_bias_us_cm": 8820.6,
+          "benicia_lower_19ft_rmse_us_cm": 10515.34,
+          "benicia_lower_19ft_bias_us_cm": 9150.7,
+          "inland_4station_mean_rmse_us_cm": 1451.14,
+          "five_station_mean_rmse_us_cm": 3464.87,
+          "five_station_1d_benchmark_rmse_us_cm": 3280.11,
+          "station_rmses_BEN_MAL_ANH_JER_EMM": [
+            11519.79,
+            2939.0,
+            1493.81,
+            781.55,
+            590.19
+          ],
+          "feb2024_late_flood_days10to14": null
+        },
+        "sep2022_drought_holdout": {
+          "benicia_upper_71ft_rmse_us_cm": 6191.38,
+          "benicia_upper_71ft_bias_us_cm": 3892.0,
+          "benicia_lower_19ft_rmse_us_cm": 7126.94,
+          "benicia_lower_19ft_bias_us_cm": 6084.8,
+          "inland_4station_mean_rmse_us_cm": 1957.97,
+          "five_station_mean_rmse_us_cm": 2804.65,
+          "five_station_1d_benchmark_rmse_us_cm": 4121.82,
+          "station_rmses_BEN_MAL_ANH_JER_EMM": [
+            6191.38,
+            2679.17,
+            1997.67,
+            1032.36,
+            2122.68
+          ],
+          "feb2024_late_flood_days10to14": null
+        },
+        "feb2024_storm_holdout": {
+          "benicia_upper_71ft_rmse_us_cm": 10414.09,
+          "benicia_upper_71ft_bias_us_cm": 5028.9,
+          "benicia_lower_19ft_rmse_us_cm": 12989.05,
+          "benicia_lower_19ft_bias_us_cm": 5235.6,
+          "inland_4station_mean_rmse_us_cm": 328.8,
+          "five_station_mean_rmse_us_cm": 2345.86,
+          "five_station_1d_benchmark_rmse_us_cm": 2131.5,
+          "station_rmses_BEN_MAL_ANH_JER_EMM": [
+            10414.09,
+            966.83,
+            171.13,
+            111.19,
+            66.06
+          ],
+          "feb2024_late_flood_days10to14": {
+            "days10to14_face19_L2_adv_in_tonnes": 8107546.6,
+            "days10to14_upper_mod_vs_obs_mean_ec": [
+              5268.4,
+              921.3
+            ],
+            "days10to14_lower_mod_vs_obs_mean_ec": [
+              14584.7,
+              1541.5
+            ]
+          }
+        }
+      }
+    },
+    "B1_form_drag_only": {
+      "arm_tag": "B1_form_drag_only",
+      "use_form_drag": true,
+      "use_compound_pinole": false,
+      "elapsed_wall_s": 54.47,
+      "windows": {
+        "nov2026_development": {
+          "benicia_upper_71ft_rmse_us_cm": 9773.46,
+          "benicia_upper_71ft_bias_us_cm": 5963.7,
+          "benicia_lower_19ft_rmse_us_cm": 14854.38,
+          "benicia_lower_19ft_bias_us_cm": 14255.4,
+          "inland_4station_mean_rmse_us_cm": 1725.49,
+          "five_station_mean_rmse_us_cm": 3335.08,
+          "five_station_1d_benchmark_rmse_us_cm": 3280.11,
+          "station_rmses_BEN_MAL_ANH_JER_EMM": [
+            9773.46,
+            3709.32,
+            1668.19,
+            847.59,
+            676.84
+          ],
+          "feb2024_late_flood_days10to14": null
+        },
+        "sep2022_drought_holdout": {
+          "benicia_upper_71ft_rmse_us_cm": 7976.3,
+          "benicia_upper_71ft_bias_us_cm": 3428.4,
+          "benicia_lower_19ft_rmse_us_cm": 10319.32,
+          "benicia_lower_19ft_bias_us_cm": 9790.5,
+          "inland_4station_mean_rmse_us_cm": 1970.13,
+          "five_station_mean_rmse_us_cm": 3171.36,
+          "five_station_1d_benchmark_rmse_us_cm": 4121.82,
+          "station_rmses_BEN_MAL_ANH_JER_EMM": [
+            7976.3,
+            2730.74,
+            1994.97,
+            1052.07,
+            2102.74
+          ],
+          "feb2024_late_flood_days10to14": null
+        },
+        "feb2024_storm_holdout": {
+          "benicia_upper_71ft_rmse_us_cm": 11892.02,
+          "benicia_upper_71ft_bias_us_cm": 7796.0,
+          "benicia_lower_19ft_rmse_us_cm": 12001.31,
+          "benicia_lower_19ft_bias_us_cm": 9691.1,
+          "inland_4station_mean_rmse_us_cm": 343.09,
+          "five_station_mean_rmse_us_cm": 2652.88,
+          "five_station_1d_benchmark_rmse_us_cm": 2131.5,
+          "station_rmses_BEN_MAL_ANH_JER_EMM": [
+            11892.02,
+            1023.02,
+            172.05,
+            111.21,
+            66.1
+          ],
+          "feb2024_late_flood_days10to14": {
+            "days10to14_face19_L2_adv_in_tonnes": -60047.4,
+            "days10to14_upper_mod_vs_obs_mean_ec": [
+              4163.0,
+              921.3
+            ],
+            "days10to14_lower_mod_vs_obs_mean_ec": [
+              15081.2,
+              1541.5
+            ]
+          }
+        }
+      }
+    },
+    "B2_pinole_compound_only": {
+      "arm_tag": "B2_pinole_compound_only",
+      "use_form_drag": false,
+      "use_compound_pinole": true,
+      "elapsed_wall_s": 39.36,
+      "windows": {
+        "nov2026_development": {
+          "benicia_upper_71ft_rmse_us_cm": 17198.72,
+          "benicia_upper_71ft_bias_us_cm": -16721.2,
+          "benicia_lower_19ft_rmse_us_cm": 17132.58,
+          "benicia_lower_19ft_bias_us_cm": 16076.2,
+          "inland_4station_mean_rmse_us_cm": 1298.25,
+          "five_station_mean_rmse_us_cm": 4478.35,
+          "five_station_1d_benchmark_rmse_us_cm": 3280.11,
+          "station_rmses_BEN_MAL_ANH_JER_EMM": [
+            17198.72,
+            2608.16,
+            1414.63,
+            643.66,
+            526.57
+          ],
+          "feb2024_late_flood_days10to14": null
+        },
+        "sep2022_drought_holdout": {
+          "benicia_upper_71ft_rmse_us_cm": 22215.22,
+          "benicia_upper_71ft_bias_us_cm": -21787.5,
+          "benicia_lower_19ft_rmse_us_cm": 11196.5,
+          "benicia_lower_19ft_bias_us_cm": 9609.4,
+          "inland_4station_mean_rmse_us_cm": 2512.83,
+          "five_station_mean_rmse_us_cm": 6453.31,
+          "five_station_1d_benchmark_rmse_us_cm": 4121.82,
+          "station_rmses_BEN_MAL_ANH_JER_EMM": [
+            22215.22,
+            4514.51,
+            2389.04,
+            763.3,
+            2384.48
+          ],
+          "feb2024_late_flood_days10to14": null
+        },
+        "feb2024_storm_holdout": {
+          "benicia_upper_71ft_rmse_us_cm": 6237.73,
+          "benicia_upper_71ft_bias_us_cm": -3409.1,
+          "benicia_lower_19ft_rmse_us_cm": 15986.0,
+          "benicia_lower_19ft_bias_us_cm": 14539.1,
+          "inland_4station_mean_rmse_us_cm": 298.3,
+          "five_station_mean_rmse_us_cm": 1486.19,
+          "five_station_1d_benchmark_rmse_us_cm": 2131.5,
+          "station_rmses_BEN_MAL_ANH_JER_EMM": [
+            6237.73,
+            850.15,
+            166.09,
+            111.04,
+            65.92
+          ],
+          "feb2024_late_flood_days10to14": {
+            "days10to14_face19_L2_adv_in_tonnes": 141298.4,
+            "days10to14_upper_mod_vs_obs_mean_ec": [
+              508.8,
+              921.3
+            ],
+            "days10to14_lower_mod_vs_obs_mean_ec": [
+              18612.7,
+              1541.5
+            ]
+          }
+        }
+      }
+    },
+    "B3_form_drag_plus_pinole": {
+      "arm_tag": "B3_form_drag_plus_pinole",
+      "use_form_drag": true,
+      "use_compound_pinole": true,
+      "elapsed_wall_s": 41.73,
+      "windows": {
+        "nov2026_development": {
+          "benicia_upper_71ft_rmse_us_cm": 17642.17,
+          "benicia_upper_71ft_bias_us_cm": -17169.2,
+          "benicia_lower_19ft_rmse_us_cm": 16989.37,
+          "benicia_lower_19ft_bias_us_cm": 15930.7,
+          "inland_4station_mean_rmse_us_cm": 1295.04,
+          "five_station_mean_rmse_us_cm": 4564.47,
+          "five_station_1d_benchmark_rmse_us_cm": 3280.11,
+          "station_rmses_BEN_MAL_ANH_JER_EMM": [
+            17642.17,
+            2614.44,
+            1409.58,
+            635.66,
+            520.49
+          ],
+          "feb2024_late_flood_days10to14": null
+        },
+        "sep2022_drought_holdout": {
+          "benicia_upper_71ft_rmse_us_cm": 22392.46,
+          "benicia_upper_71ft_bias_us_cm": -21960.3,
+          "benicia_lower_19ft_rmse_us_cm": 11121.74,
+          "benicia_lower_19ft_bias_us_cm": 9536.0,
+          "inland_4station_mean_rmse_us_cm": 2530.22,
+          "five_station_mean_rmse_us_cm": 6502.67,
+          "five_station_1d_benchmark_rmse_us_cm": 4121.82,
+          "station_rmses_BEN_MAL_ANH_JER_EMM": [
+            22392.46,
+            4571.89,
+            2400.03,
+            758.74,
+            2390.22
+          ],
+          "feb2024_late_flood_days10to14": null
+        },
+        "feb2024_storm_holdout": {
+          "benicia_upper_71ft_rmse_us_cm": 6264.25,
+          "benicia_upper_71ft_bias_us_cm": -3410.8,
+          "benicia_lower_19ft_rmse_us_cm": 13895.01,
+          "benicia_lower_19ft_bias_us_cm": 12185.4,
+          "inland_4station_mean_rmse_us_cm": 297.25,
+          "five_station_mean_rmse_us_cm": 1490.65,
+          "five_station_1d_benchmark_rmse_us_cm": 2131.5,
+          "station_rmses_BEN_MAL_ANH_JER_EMM": [
+            6264.25,
+            846.11,
+            165.94,
+            111.03,
+            65.91
+          ],
+          "feb2024_late_flood_days10to14": {
+            "days10to14_face19_L2_adv_in_tonnes": 157229.7,
+            "days10to14_upper_mod_vs_obs_mean_ec": [
+              597.0,
+              921.3
+            ],
+            "days10to14_lower_mod_vs_obs_mean_ec": [
+              14342.0,
+              1541.5
+            ]
+          }
+        }
+      }
+    }
+  }
+}

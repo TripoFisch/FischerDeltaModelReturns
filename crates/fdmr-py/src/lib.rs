@@ -2539,6 +2539,10 @@ impl PyLayered {
         self.block.set_geometry_form_drag(enabled);
     }
 
+    fn set_form_drag_max_width(&mut self, max_width_m: f64) {
+        self.block.set_form_drag_max_width(max_width_m);
+    }
+
     fn set_form_drag(&mut self, enabled: bool) {
         self.block.set_form_drag(enabled);
     }

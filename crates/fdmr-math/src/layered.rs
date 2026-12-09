@@ -398,6 +398,8 @@ pub struct Block {
     face_keels: Vec<(f64, f64)>,
     /// Enable pure map-derived tidally symmetric bend and constriction/expansion form drag.
     pub geom_form_drag: bool,
+    /// Optional maximum channel top width (m) where headland/squeeze form drag applies (`f64::INFINITY` = all faces, `#299`).
+    pub form_drag_max_width_m: f64,
     /// Per face and layer, its velocity, m/s.
     u: Vec<Vec<f64>>,
     /// Per face and layer, the flow over the last substep, m³/s.
@@ -549,6 +551,7 @@ impl Block {
             min_substep_s: 0.0,
             face_keels: vec![(0.0, 1.0); nf],
             geom_form_drag: false,
+            form_drag_max_width_m: f64::INFINITY,
             u: vec![vec![0.0; n]; nf],
             q: vec![vec![0.0; n]; nf],
             guess,
@@ -577,6 +580,15 @@ impl Block {
     /// Enable pure map-geometry tidally symmetric bend and constriction/expansion form drag (`#293`).
     pub fn set_geometry_form_drag(&mut self, enabled: bool) {
         self.geom_form_drag = enabled;
+    }
+
+    /// Gate geometry form drag strictly to narrow strait throats with `width <= max_width_m` (`#299`).
+    pub fn set_form_drag_max_width(&mut self, max_width_m: f64) {
+        self.form_drag_max_width_m = if max_width_m.is_finite() && max_width_m > 0.0 {
+            max_width_m
+        } else {
+            f64::INFINITY
+        };
     }
 
     /// Configure an inverted downward-protruding surface ice keel (e.g. Stamukhi ridge `#274`) on `face`.
@@ -921,6 +933,47 @@ impl Block {
             }
         }
         0.0
+    }
+
+    /// Layer `k`'s cross-sectional area and effective width standing at or above `z_sill`.
+    /// When the layer's bottom is already at or above `z_sill` (flat bed, shallower side of a step,
+    /// or upper layers above the sill), returns `(col.area[k], col.width[k].max(1e-6))` bit-identically.
+    /// Across a bed step (`col.levels[k + 1] < z_sill`), clips out dead pocket area blocked by the
+    /// opposing bed wall so sill opening scales smoothly with `hi - z_sill` instead of jumping to the
+    /// full sub-sill pocket area at `H_MIN`.
+    fn layer_aperture_above(
+        &self,
+        end: End,
+        other: End,
+        col: &Column,
+        k: usize,
+        z_sill: f64,
+    ) -> (f64, f64) {
+        if col.levels[k + 1] >= z_sill - 1e-12 {
+            return (col.area[k], col.width[k].max(1e-6));
+        }
+        let top = col.levels[k];
+        if top <= z_sill {
+            return (0.0, col.width[k].max(1e-6));
+        }
+        let cell_idx = match end {
+            End::Cell(c) => Some(c),
+            End::Port(_) => match other {
+                End::Cell(c) => Some(c),
+                End::Port(_) => None,
+            },
+        };
+        if let Some(c) = cell_idx {
+            let sec = &self.cells[c].section;
+            let lo = col.levels[k + 1].max(z_sill);
+            let p_hi = sec.props(top);
+            let p_lo = sec.props(lo);
+            let a_above = (p_hi.area - p_lo.area).max(0.0);
+            let w_eff = p_hi.width.max(p_lo.width).max(1e-6);
+            (a_above, w_eff)
+        } else {
+            (col.area[k], col.width[k].max(1e-6))
+        }
     }
 
     /// The column outside a level port, on its cell's section.
@@ -1274,10 +1327,12 @@ impl Block {
             wet.clear();
             wet.resize(n, false);
             a_face.clear();
+            let z_sill = l.levels[n].max(r.levels[n]);
             for k in 0..n {
-                let (al, ar) = (l.area[k], r.area[k]);
+                let (al, wl) = self.layer_aperture_above(face.from, face.to, l, k, z_sill);
+                let (ar, wr) = self.layer_aperture_above(face.to, face.from, r, k, z_sill);
                 a_face.push(
-                    if al < H_MIN * l.width[k].max(1e-6) || ar < H_MIN * r.width[k].max(1e-6) {
+                    if al < H_MIN * wl || ar < H_MIN * wr {
                         al.max(ar)
                     } else {
                         f64::midpoint(al, ar)
@@ -1285,8 +1340,10 @@ impl Block {
                 );
             }
             for k in 0..n {
-                let thin_l = l.area[k] < H_MIN * l.width[k].max(1e-6);
-                let thin_r = r.area[k] < H_MIN * r.width[k].max(1e-6);
+                let (al, wl) = self.layer_aperture_above(face.from, face.to, l, k, z_sill);
+                let (ar, wr) = self.layer_aperture_above(face.to, face.from, r, k, z_sill);
+                let thin_l = al < H_MIN * wl;
+                let thin_r = ar < H_MIN * wr;
                 if thin_l && thin_r {
                     continue;
                 }
@@ -1294,10 +1351,9 @@ impl Block {
                 if a < H_MIN * width {
                     continue;
                 }
-                // The level the push is taken at. A layer on one side only
-                // pushes where it stands above the other side's bed (a lower
-                // layer's front advances over a step only once it is higher
-                // than the step: Krvavica et al., p. 53); below, the bed holds it.
+                // The level the push is taken at. A layer only pushes and flows
+                // through the aperture standing above `z_sill = max(bed_L, bed_R)`
+                // (Krvavica et al., p. 53); below `z_sill`, the sill wall holds it.
                 let zm = if thin_l || thin_r {
                     let (wet_side, dry) = if thin_l { (r, l) } else { (l, r) };
                     let lo = wet_side.levels[k + 1].max(dry.levels[n]);
@@ -1307,7 +1363,12 @@ impl Block {
                     }
                     f64::midpoint(lo, hi)
                 } else {
-                    f64::midpoint(l.mid(k), r.mid(k))
+                    let lo_l = l.levels[k + 1].max(z_sill);
+                    let lo_r = r.levels[k + 1].max(z_sill);
+                    f64::midpoint(
+                        f64::midpoint(lo_l, l.levels[k]),
+                        f64::midpoint(lo_r, r.levels[k]),
+                    )
                 };
                 wet[k] = true;
                 let rho = f64::midpoint(l.rho[k], r.rho[k]);
@@ -1330,7 +1391,7 @@ impl Block {
                 if p.manning > 0.0 && per > 0.0 {
                     diag[k] += h * G * p.manning.powi(2) * u.abs() * (per / a).powf(4.0 / 3.0);
                 }
-                if self.geom_form_drag {
+                if self.geom_form_drag && width <= self.form_drag_max_width_m {
                     let dx_f = face.dx.max(1.0);
                     let w_ref = width.max(10.0);
                     let mut c_drag_per_m = 0.0_f64;
@@ -1482,10 +1543,25 @@ impl Block {
         let mut q = std::mem::take(&mut self.scratch.q_work);
         ensure_2d(&mut q, nf, n, 0.0);
         for (fi, face) in self.faces.iter().enumerate() {
+            let z_sill_q = match (side(face.from), side(face.to)) {
+                (Some(lc), Some(rc)) => Some(lc.levels[n].max(rc.levels[n])),
+                _ => None,
+            };
             for k in 0..n {
                 let u = self.u[fi][k];
-                let (al, wl) = area_of(face.from, k, face.to);
-                let (ar, wr) = area_of(face.to, k, face.from);
+                let ((al, wl), (ar, wr)) = if let (Some(zs), Some(lc), Some(rc)) =
+                    (z_sill_q, side(face.from), side(face.to))
+                {
+                    (
+                        self.layer_aperture_above(face.from, face.to, lc, k, zs),
+                        self.layer_aperture_above(face.to, face.from, rc, k, zs),
+                    )
+                } else {
+                    (
+                        area_of(face.from, k, face.to),
+                        area_of(face.to, k, face.from),
+                    )
+                };
                 let a = if al >= H_MIN * wl && ar >= H_MIN * wr {
                     f64::midpoint(al, ar)
                 } else if u >= 0.0 {
@@ -2586,5 +2662,39 @@ mod form_drag_tests {
             .unwrap();
         assert!(rep.substeps < rep_unfloored.substeps);
         assert!(rep.unstable >= 3);
+    }
+
+    #[test]
+    fn sill_step_aperture_opens_continuously_without_pocket_area_jump() {
+        // Deep donor cell (-27.5 m, W = 1000 m) -> shallow sill cell (-14.0 m, W = 1000 m).
+        // With donor Layer-2 interface just 0.02 m above the -14.0 m sill crest (-13.98 m),
+        // the active overflow aperture is 0.02 * 1000 = 20 m^2 (NOT 13.52 * 1000 = 13,520 m^2).
+        let cells = vec![
+            Cell {
+                section: Section::rectangular(-27.5, 1000.0, 6.0),
+                length: 2000.0,
+            },
+            Cell {
+                section: Section::rectangular(-14.0, 1000.0, 6.0),
+                length: 2000.0,
+            },
+        ];
+        let faces = vec![Face {
+            from: End::Cell(0),
+            to: End::Cell(1),
+            dx: 2000.0,
+            azimuth: 90.0,
+            prev: None,
+            next: None,
+        }];
+        let mut blk = Block::new(Params { layers: 3, ..Params::default() }, cells, faces, 0).unwrap();
+        blk.set_still(0.0, &[-5.0, -13.98], &[2.0, 10.0, 30.0]).unwrap();
+        // Make sill cell fresh in L0/L1 and dry in L2:
+        blk.set_cell(1, &[5000.0, 9000.0, 0.0], &[2.0, 2.0, 2.0]).unwrap();
+        let _ = blk.try_advance(5.0, &[], &[], (0.0, 0.0), (0.0, 0.0)).unwrap();
+        let q2 = blk.flows()[0][2];
+        // u2 after 5 s of baroclinic push is O(1e-3..1e-1 m/s); with 20 m^2 aperture Q2 must be < 20 m^3/s
+        // (whereas the unclipped 13,520 m^2 pocket area produced > 100 m^3/s on a 2 cm film!).
+        assert!(q2 >= 0.0 && q2 < 20.0, "unexpected sill-crest jump flow q2 = {q2}");
     }
 }

@@ -230,18 +230,21 @@ def configure_hardened_block(
     *,
     scheme: str = "PortSplitMinmod",
     form_drag: bool = True,
+    form_drag_max_width_m: float | None = None,
     min_substep_s: float = 0.25,
     ri_braked_exchange: bool = True,
     ri_alpha_exch: float = 3.33,
     ri_beta_ent: float = 0.0,
 ) -> object:
-    """Apply production hardening (#282, #289, #293) to a carved `fdmr_py.Layered` block."""
+    """Apply production hardening (#282, #289, #293, #299) to a carved `fdmr_py.Layered` block."""
     if hasattr(block, "set_transport_scheme"):
         block.set_transport_scheme(scheme)
     if hasattr(block, "set_geometry_form_drag"):
         block.set_geometry_form_drag(bool(form_drag))
     elif hasattr(block, "set_form_drag"):
         block.set_form_drag(bool(form_drag))
+    if form_drag_max_width_m is not None and hasattr(block, "set_form_drag_max_width"):
+        block.set_form_drag_max_width(float(form_drag_max_width_m))
     if hasattr(block, "set_min_substep"):
         block.set_min_substep(float(min_substep_s))
     if hasattr(block, "set_ri_damping"):
@@ -333,6 +336,7 @@ class SafeguardedAndersonCoupled:
     m_hist: int = 4
     max_dq_m3_s: float = 650.0
     open_port_ifaces: bool = False
+    port_interfaces: list[float] | None = None
     prev_q: np.ndarray | None = None
     prev_prev_q: np.ndarray | None = None
     iterations: list = field(default_factory=list)
@@ -381,7 +385,12 @@ class SafeguardedAndersonCoupled:
                 if p in self.port_nodes:
                     nd = self.port_nodes[p]
                     s = float(node_sal[p])
-                    ifaces = [-3.5, -6.75][: self.layers - 1] if (self.open_port_ifaces and self.layers >= 2) else far
+                    if self.port_interfaces is not None:
+                        ifaces = list(self.port_interfaces[: self.layers - 1])
+                    elif self.open_port_ifaces and self.layers >= 2:
+                        ifaces = [-3.5, -6.75][: self.layers - 1]
+                    else:
+                        ifaces = far
                     start[p] = ("level", float(node_z[nd]), ifaces, [s] * self.layers)
                     end[p] = ("level", float(z_end[nd]), ifaces, [s] * self.layers)
                 else:

@@ -1,0 +1,246 @@
+{
+  "c76a_rotterdam_4window_and_lunar_v5": {
+    "v5_sep2026_lowflow_arm8": {
+      "tag": "v5_sep2026_lowflow_arm8",
+      "window": "2026-09-05",
+      "inland_ifaces": [
+        -3.5,
+        -6.75
+      ],
+      "elapsed_wall_s": 237.45,
+      "summary_rmse_mg_l": {
+        "median_rmse": 1784.0,
+        "median_rmse_windy": 2026.0,
+        "median_rmse_calm": 1645.0,
+        "median_willmott": 0.478,
+        "median_stratification_rmse": 1202
+      },
+      "lekhaven_strat_rmse_mg_l": 1202,
+      "lekhaven_deep_spring_vs_neap_rmse_mg_l": [
+        3244.4,
+        3334.3
+      ]
+    },
+    "v5_sep2026_lowflow_minus4p5_closed": {
+      "tag": "v5_sep2026_lowflow_minus4p5_closed",
+      "window": "2026-09-05",
+      "inland_ifaces": [
+        -4.5,
+        -10000.0
+      ],
+      "elapsed_wall_s": 192.66,
+      "summary_rmse_mg_l": {
+        "median_rmse": 1504.5,
+        "median_rmse_windy": 1755.5,
+        "median_rmse_calm": 1320.0,
+        "median_willmott": 0.617,
+        "median_stratification_rmse": 1804
+      },
+      "lekhaven_strat_rmse_mg_l": 1804,
+      "lekhaven_deep_spring_vs_neap_rmse_mg_l": [
+        1645.6,
+        1742.6
+      ]
+    },
+    "v5_nov13_storm_arm8": {
+      "tag": "v5_nov13_storm_arm8",
+      "window": "2026-11-13",
+      "inland_ifaces": [
+        -3.5,
+        -6.75
+      ],
+      "elapsed_wall_s": 202.82,
+      "summary_rmse_mg_l": {
+        "median_rmse": 1454.0,
+        "median_rmse_windy": 1985.5,
+        "median_rmse_calm": 1047.5,
+        "median_willmott": 0.768,
+        "median_stratification_rmse": 1278
+      },
+      "lekhaven_strat_rmse_mg_l": 1278,
+      "lekhaven_deep_spring_vs_neap_rmse_mg_l": [
+        2432.9,
+        2289.1
+      ]
+    },
+    "v5_nov13_storm_minus4p5_closed": {
+      "tag": "v5_nov13_storm_minus4p5_closed",
+      "window": "2026-11-13",
+      "inland_ifaces": [
+        -4.5,
+        -10000.0
+      ],
+      "elapsed_wall_s": 135.96,
+      "summary_rmse_mg_l": {
+        "median_rmse": 1305.5,
+        "median_rmse_windy": 1724.0,
+        "median_rmse_calm": 983.0,
+        "median_willmott": 0.867,
+        "median_stratification_rmse": 1624
+      },
+      "lekhaven_strat_rmse_mg_l": 1624,
+      "lekhaven_deep_spring_vs_neap_rmse_mg_l": [
+        2105.1,
+        1419.8
+      ]
+    },
+    "v5_nov23_lunar_minus4p5_closed": {
+      "tag": "v5_nov23_lunar_minus4p5_closed",
+      "window": "2026-11-23",
+      "inland_ifaces": [
+        -4.5,
+        -10000.0
+      ],
+      "elapsed_wall_s": 147.75,
+      "summary_rmse_mg_l": {
+        "median_rmse": 518.5,
+        "median_rmse_windy": 328.5,
+        "median_rmse_calm": 579.5,
+        "median_willmott": 0.531,
+        "median_stratification_rmse": 445
+      },
+      "lekhaven_strat_rmse_mg_l": 627,
+      "lekhaven_deep_spring_vs_neap_rmse_mg_l": [
+        528.8,
+        767.9
+      ]
+    },
+    "v5_oct2022_drought_lunar_minus4p5_closed": {
+      "tag": "v5_oct2022_drought_lunar_minus4p5_closed",
+      "window": "2022-10-01",
+      "inland_ifaces": [
+        -4.5,
+        -10000.0
+      ],
+      "elapsed_wall_s": 234.96,
+      "summary_rmse_mg_l": {
+        "median_rmse": 945.0,
+        "median_rmse_windy": 1001.0,
+        "median_rmse_calm": 808.0,
+        "median_willmott": 0.609,
+        "median_stratification_rmse": 734
+      },
+      "lekhaven_strat_rmse_mg_l": 734,
+      "lekhaven_deep_spring_vs_neap_rmse_mg_l": [
+        912.0,
+        967.0
+      ]
+    }
+  },
+  "c76b_columbia_exact_kpa_thermal": {
+    "aug2023_summer_heatwave": {
+      "dodson_tailwater_mean_c": 21.87,
+      "willamette_portland_mean_c": 23.71,
+      "longview_obs_mean_c": 22.2,
+      "air_equilibrium_only_rmse_c": 3.118,
+      "air_equilibrium_only_bias_c": 3.09,
+      "dodson_plus_willamette_no_weather_rmse_c": 0.691,
+      "fdmr_coupled_dodson_willamette_kpa_rmse_c": 1.118,
+      "fdmr_coupled_dodson_willamette_kpa_bias_c": 1.108,
+      "salmonid_20C_exceed_frac_obs_vs_coupled_vs_aironly": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "nov2026_early_winter": {
+      "dodson_tailwater_mean_c": 10.41,
+      "willamette_portland_mean_c": 9.34,
+      "longview_obs_mean_c": 10.04,
+      "air_equilibrium_only_rmse_c": 1.494,
+      "air_equilibrium_only_bias_c": 0.284,
+      "dodson_plus_willamette_no_weather_rmse_c": 0.355,
+      "fdmr_coupled_dodson_willamette_kpa_rmse_c": 0.272,
+      "fdmr_coupled_dodson_willamette_kpa_bias_c": -0.093,
+      "salmonid_20C_exceed_frac_obs_vs_coupled_vs_aironly": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "c77_southbay_funnel_mudflat_thermal": {
+    "jul2023_perigean_kingtide_heatwave": {
+      "alameda_stage_rmse_m_prismatic_vs_funnel": [
+        0.1795,
+        0.0713
+      ],
+      "redwood_city_stage_rmse_m_prismatic_vs_funnel": [
+        0.4134,
+        0.3947
+      ],
+      "redwood_city_tidal_amp_ratio_obs_vs_funnel_vs_box": [
+        1.377,
+        1.144,
+        1.133
+      ],
+      "mudflat_3regime_duty_fractions_exposed_film_submerged": [
+        0.3565,
+        0.1816,
+        0.4618
+      ],
+      "remote_sensing_skin_jump_fusion_agreement": 1.0,
+      "redwood_water_temp_rmse_c_channel_only_vs_mudflat_coupled": [
+        0.575,
+        0.578
+      ]
+    },
+    "nov2026_published_fortnight": {
+      "alameda_stage_rmse_m_prismatic_vs_funnel": [
+        0.1692,
+        0.077
+      ],
+      "redwood_city_stage_rmse_m_prismatic_vs_funnel": [
+        0.3814,
+        0.3935
+      ],
+      "redwood_city_tidal_amp_ratio_obs_vs_funnel_vs_box": [
+        1.358,
+        1.15,
+        1.161
+      ],
+      "mudflat_3regime_duty_fractions_exposed_film_submerged": [
+        0.2778,
+        0.1636,
+        0.5586
+      ],
+      "remote_sensing_skin_jump_fusion_agreement": 1.0,
+      "redwood_water_temp_rmse_c_channel_only_vs_mudflat_coupled": [
+        0.421,
+        0.455
+      ]
+    }
+  },
+  "c78_floodplain_gorge_and_bioscour": {
+    "willamette_jan2024_flood_peak_q_m3_s": 3338.0,
+    "willamette_stage_rmse_m_vertical_wall_vs_vegetated_floodplain": [
+      0.4514,
+      0.2745
+    ],
+    "peak_stage_rise_m_wall_vs_floodplain_vs_confined_gorge": [
+      3.918,
+      2.29,
+      4.523
+    ],
+    "biosidecar_post_flood_scour_guild_divergence": {
+      "benthic_clam_biomass_g_m2_pre_vs_post_scour": [
+        [
+          0.9,
+          0.85
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "gravel_fine_silt_fraction_pre_vs_post_scour": [
+        0.62,
+        0.09
+      ],
+      "gravel_spawner_suitability_winter_flood_vs_wrong_timed_spring_flood": [
+        0.91,
+        0.255
+      ]
+    }
+  }
+}
