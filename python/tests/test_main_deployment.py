@@ -209,3 +209,140 @@ def test_update_inherited_lock_reaches_guard_without_releasing_parent(tmp_path, 
              "FDMR_PYTHON": str(fake_python), "FDMR_DEPLOY_COMMIT": COMMIT,
              "HELD": str(held), "UPDATE": str(ROOT / "runner/update.sh")})
     assert result.returncode == 0, result.stderr
+
+
+
+def test_verified_reusable_file_checks_sha256_and_hardlinks(tmp_path):
+    import os
+
+    prev = tmp_path / 'releases/20261208T000000Z'
+    (prev / 'evidence/abcd').mkdir(parents=True)
+    good_bytes = b'immutable verified science payload\n'
+    good_sha = hashlib.sha256(good_bytes).hexdigest()
+    src = prev / 'evidence/abcd/summary.json'
+    src.write_bytes(good_bytes)
+    bad = prev / 'index.html'
+    bad.write_bytes(b'tampered bytes')
+
+    hit = deploy.verified_reusable_file(prev, 'evidence/abcd/summary.json', good_sha)
+    assert hit == (src, len(good_bytes))
+    assert deploy.verified_reusable_file(prev, 'index.html', good_sha) is None
+    with pytest.raises(ValueError, match='Unsafe manifest path'):
+        deploy.verified_reusable_file(prev, '../outside.txt', good_sha)
+
+    dst = tmp_path / 'linked.json'
+    os.link(hit[0], dst)
+    assert os.stat(dst).st_ino == os.stat(src).st_ino
+
+
+@pytest.mark.skipif(sys.platform != 'linux', reason='production edge uses POSIX symlinks for atomic current switch')
+def test_notebook_hardlink_reuses_verified_assets_and_rejects_corrupt_or_symlink(tmp_path, monkeypatch):
+    import json
+    import os
+
+    nb_root = tmp_path / 'notebook'
+    prev = nb_root / 'releases/20261208T000000Z'
+    (prev / 'evidence/abcd').mkdir(parents=True)
+    good_bytes = b'immutable verified science payload\n'
+    good_sha = hashlib.sha256(good_bytes).hexdigest()
+    (prev / 'evidence/abcd/summary.json').write_bytes(good_bytes)
+    (prev / 'index.html').write_bytes(b'corrupted old index')
+    idx_bytes = b'<html>Lab notebook</html>\n'
+    idx_sha = hashlib.sha256(idx_bytes).hexdigest()
+    cur = nb_root / 'current'
+    cur.symlink_to('releases/20261208T000000Z')
+
+    manifest_obj = {
+        'files': {
+            'index.html': idx_sha,
+            'evidence/abcd/summary.json': good_sha,
+        }
+    }
+    manifest_bytes = (json.dumps(manifest_obj) + '\n').encode()
+    manifest_sha = hashlib.sha256(manifest_bytes).hexdigest()
+
+    caddy = tmp_path / 'Caddyfile'
+    caddy.write_text(deploy.ROUTE)
+    orig_path = deploy.Path
+
+    def patched_path(arg):
+        if arg == '/etc/caddy/Caddyfile':
+            return caddy
+        return orig_path(arg)
+
+    class Resp(io.BytesIO):
+        status = 200
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+    def fake_urlopen(req, timeout=30):
+        url = req.full_url if hasattr(req, 'full_url') else req
+        if url.endswith('manifest.json'):
+            return Resp(manifest_bytes)
+        if url.endswith('index.html'):
+            return Resp(idx_bytes)
+        pytest.fail(f'should have reused verified hardlink instead of fetching {url}')
+
+    monkeypatch.setattr(deploy, 'Path', patched_path)
+    monkeypatch.setattr(deploy, 'MIN_FREE_BYTES', 1024)
+    monkeypatch.setattr(deploy.urllib.request, 'urlopen', fake_urlopen)
+    monkeypatch.setattr(deploy, 'verify_notebook', lambda *_a: {'source_commit': COMMIT})
+
+    deploy.edge('20261209T010000Z', manifest_sha, COMMIT, content_only=True, notebook_root=nb_root)
+    new_rel = nb_root / 'releases/20261209T010000Z'
+    assert os.stat(new_rel / 'evidence/abcd/summary.json').st_ino == os.stat(prev / 'evidence/abcd/summary.json').st_ino
+    assert (new_rel / 'index.html').read_bytes() == idx_bytes
+    receipt = json.loads((nb_root / '20261209T010000Z.receipt.json').read_text())
+    assert receipt['storage']['reused_files'] == 1
+    assert receipt['storage']['copied_files'] == 1
+
+
+@pytest.mark.skipif(sys.platform != 'linux', reason='production edge uses POSIX symlinks for atomic current switch')
+def test_notebook_interrupted_or_low_space_cleans_staging_and_preserves_current(tmp_path, monkeypatch):
+    import json
+    from collections import namedtuple
+
+    nb_root = tmp_path / 'notebook'
+    prev = nb_root / 'releases/20261208T000000Z'
+    prev.mkdir(parents=True)
+    (prev / 'index.html').write_bytes(b'ok')
+    cur = nb_root / 'current'
+    cur.symlink_to('releases/20261208T000000Z')
+
+    idx_bytes = b'<html>new</html>'
+    manifest_bytes = json.dumps({'files': {'index.html': hashlib.sha256(idx_bytes).hexdigest()}}).encode()
+    manifest_sha = hashlib.sha256(manifest_bytes).hexdigest()
+
+    class Resp(io.BytesIO):
+        status = 200
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+    Usage = namedtuple('Usage', ['total', 'used', 'free'])
+    calls = {'n': 0}
+
+    def low_midway(_p):
+        calls['n'] += 1
+        return Usage(10_000, 1_000, 5_000 if calls['n'] == 1 else 100)
+
+    monkeypatch.setattr(deploy, 'MIN_FREE_BYTES', 1024)
+    monkeypatch.setattr(deploy.shutil, 'disk_usage', low_midway)
+    monkeypatch.setattr(deploy, 'verify_notebook', lambda *_a: {'source_commit': COMMIT})
+    monkeypatch.setattr(
+        deploy.urllib.request,
+        'urlopen',
+        lambda req, timeout=30: Resp(manifest_bytes if str(getattr(req, 'full_url', req)).endswith('manifest.json') else idx_bytes),
+    )
+
+    with pytest.raises(ValueError, match='Insufficient edge disk space'):
+        deploy.edge('20261209T020000Z', manifest_sha, COMMIT, content_only=True, notebook_root=nb_root)
+    assert not (nb_root / 'releases/20261209T020000Z').exists()
+    assert cur.resolve() == prev.resolve()

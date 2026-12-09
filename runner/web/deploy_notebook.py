@@ -3,7 +3,7 @@
 On the runner: use the full guarded runner/update.sh (the app role is disabled).
 On the web edge: python deploy_notebook.py edge --manifest-sha256 HASH --source-commit SHA
 For an existing route: add --content-only to preserve website/config edits.
-The edge copies the exact committed notebook from the verified viewer build.
+The edge copies or hardlink-reuses the exact committed notebook from the verified viewer build.
 """
 from __future__ import annotations
 
@@ -13,9 +13,12 @@ import hashlib
 import json
 import os
 from pathlib import Path, PurePosixPath
+import shutil
+import stat
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.request
 from urllib.parse import quote
 
@@ -26,6 +29,8 @@ MAX_MANIFEST_BYTES = 16_000_000
 # Match the notebook builder's per-evidence-item limit. Pages and other assets
 # share this bound; publication must reject oversized bodies before activation.
 MAX_ASSET_BYTES = 8_000_000
+MIN_FREE_BYTES = 256 * 1024 * 1024
+NOTEBOOK_ROOT = Path("/srv/sturgeon-notebook")
 
 
 def read_bounded(response, limit):
@@ -45,6 +50,52 @@ def atomic(path, data):
         stream.write(data)
     temporary.chmod(path.stat().st_mode & 0o777 if path.exists() else 0o644)
     temporary.replace(path)
+
+
+def validate_manifest_path(name):
+    rel = PurePosixPath(name)
+    if (not name or rel.is_absolute() or ".." in rel.parts or "\\" in name
+            or ":" in name or rel.as_posix() != name):
+        raise ValueError("Unsafe manifest path")
+    return rel
+
+
+def verified_reusable_file(base_dir, name, expected_sha):
+    """Return (candidate_path, size_bytes) only if regular, non-symlinked, and SHA-256 verified."""
+    if base_dir is None or base_dir.is_symlink() or not base_dir.is_dir():
+        return None
+    rel = validate_manifest_path(name)
+    cursor = base_dir
+    for part in rel.parts[:-1]:
+        cursor = cursor / part
+        if cursor.is_symlink() or not cursor.is_dir():
+            return None
+    candidate = cursor / rel.parts[-1]
+    try:
+        info = os.lstat(candidate)
+    except OSError:
+        return None
+    if not stat.S_ISREG(info.st_mode) or info.st_size > MAX_ASSET_BYTES:
+        return None
+    data = candidate.read_bytes()
+    if len(data) > MAX_ASSET_BYTES or hashlib.sha256(data).hexdigest() != expected_sha:
+        return None
+    return candidate, len(data)
+
+
+def resolve_previous_release(notebook_root, old_link):
+    if not old_link:
+        return None
+    releases_dir = notebook_root / "releases"
+    if releases_dir.is_symlink() or not releases_dir.is_dir():
+        return None
+    candidate = notebook_root / old_link
+    if candidate.is_symlink() or not candidate.is_dir():
+        return None
+    resolved = candidate.resolve()
+    if resolved.parent != releases_dir.resolve():
+        return None
+    return resolved
 
 
 def app(archive, expected, stamp, source_commit):
@@ -72,9 +123,10 @@ ROUTE = '''    # Sturgeon lab notebook: independently retained static science re
 LINK = '<a class="curiosity" data-sturgeon-notebook="1" href="/sturgeon/lab-notebook/">Lab notebook <span aria-hidden="true">→</span></a>'
 
 
-def edge(stamp, expected_manifest, source_commit, content_only=False):
-    # Copy the already verified artifact to an independent web release. Future
-    # model/viewer builds cannot remove the canonical scientific record.
+def edge(stamp, expected_manifest, source_commit, content_only=False, notebook_root=None):
+    # Copy or hardlink-reuse the already verified artifact to an independent web
+    # release. Future model/viewer builds cannot remove the canonical record.
+    t0 = time.monotonic()
     base = "http://192.168.5.231:8091/lab-notebook/"
     with urllib.request.urlopen(base + "manifest.json", timeout=30) as response:
         manifest_bytes = read_bounded(response, MAX_MANIFEST_BYTES)
@@ -82,33 +134,97 @@ def edge(stamp, expected_manifest, source_commit, content_only=False):
         raise ValueError("Reviewed manifest does not match the staged viewer artifact")
     provenance = verify_notebook(source_commit, manifest_bytes)
     manifest = json.loads(manifest_bytes)
-    notebook_root = Path("/srv/sturgeon-notebook")
-    release = notebook_root / "releases" / stamp
-    release.mkdir(parents=True)
-    for name, expected_sha in manifest["files"].items():
-        path = (release / name).resolve()
-        if not path.is_relative_to(release) or ".." in PurePosixPath(name).parts:
-            raise ValueError("Unsafe manifest path")
-        with urllib.request.urlopen(base + quote(name), timeout=30) as response:
-            data = read_bounded(response, MAX_ASSET_BYTES)
-        if hashlib.sha256(data).hexdigest() != expected_sha:
-            raise ValueError("Independent web copy hash mismatch")
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(data)
-    (release / "manifest.json").write_bytes(manifest_bytes)
-    if not (release / "index.html").is_file():
-        raise ValueError("Missing notebook index")
-    for path in [notebook_root, notebook_root / "releases", release, *release.rglob("*")]:
-        path.chmod(0o755 if path.is_dir() else 0o644)
+    for name in manifest["files"]:
+        validate_manifest_path(name)
+
+    notebook_root = NOTEBOOK_ROOT if notebook_root is None else Path(notebook_root)
     current = notebook_root / "current"
-    old_link = os.readlink(current) if current.is_symlink() else None
     if current.exists() and not current.is_symlink():
         raise ValueError("Unexpected canonical notebook current path")
+    old_link = os.readlink(current) if current.is_symlink() else None
+    prev_release = resolve_previous_release(notebook_root, old_link)
+
+    reusable = {}
+    to_fetch = []
+    for name, expected_sha in manifest["files"].items():
+        hit = verified_reusable_file(prev_release, name, expected_sha)
+        if hit is not None:
+            reusable[name] = hit
+        else:
+            to_fetch.append((name, expected_sha))
+
+    usage_probe = notebook_root if notebook_root.exists() else notebook_root.parent
+    free_before = shutil.disk_usage(usage_probe).free
+    if free_before < len(manifest_bytes) + MIN_FREE_BYTES:
+        raise ValueError("Insufficient edge disk space before notebook staging")
+
+    release = notebook_root / "releases" / stamp
+    release.mkdir(parents=True)
+    reused_files = 0
+    reused_bytes = 0
+    copied_files = 0
+    copied_bytes = 0
+    try:
+        release_resolved = release.resolve()
+        for name, (src_path, nbytes) in reusable.items():
+            path = (release / name).resolve()
+            if not path.is_relative_to(release_resolved):
+                raise ValueError("Unsafe manifest path")
+            path.parent.mkdir(parents=True, exist_ok=True)
+            try:
+                os.link(src_path, path)
+                reused_files += 1
+                reused_bytes += nbytes
+            except OSError:
+                to_fetch.append((name, manifest["files"][name]))
+
+        for name, expected_sha in to_fetch:
+            path = (release / name).resolve()
+            if not path.is_relative_to(release_resolved):
+                raise ValueError("Unsafe manifest path")
+            with urllib.request.urlopen(base + quote(name), timeout=30) as response:
+                data = read_bounded(response, MAX_ASSET_BYTES)
+            if hashlib.sha256(data).hexdigest() != expected_sha:
+                raise ValueError("Independent web copy hash mismatch")
+            if shutil.disk_usage(release).free < len(data) + len(manifest_bytes) + MIN_FREE_BYTES:
+                raise ValueError("Insufficient edge disk space for notebook release")
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+            path.chmod(0o644)
+            copied_files += 1
+            copied_bytes += len(data)
+
+        if shutil.disk_usage(release).free < len(manifest_bytes) + MIN_FREE_BYTES:
+            raise ValueError("Insufficient edge disk space for notebook manifest")
+        manifest_path = release / "manifest.json"
+        manifest_path.write_bytes(manifest_bytes)
+        manifest_path.chmod(0o644)
+        copied_bytes += len(manifest_bytes)
+        if not (release / "index.html").is_file():
+            raise ValueError("Missing notebook index")
+        for directory in [notebook_root, notebook_root / "releases", release,
+                          *(p for p in release.rglob("*") if p.is_dir())]:
+            directory.chmod(0o755)
+    except BaseException:
+        shutil.rmtree(release, ignore_errors=True)
+        raise
+
+    storage = {
+        "reused_files": reused_files,
+        "reused_bytes": reused_bytes,
+        "copied_files": copied_files,
+        "copied_bytes": copied_bytes,
+        "free_bytes_before": free_before,
+        "free_bytes_after": shutil.disk_usage(notebook_root).free,
+        "elapsed_seconds": round(time.monotonic() - t0, 3),
+    }
     config = Path("/etc/caddy/Caddyfile")
     if content_only:
         if config.read_text().count(ROUTE) != 1:
+            shutil.rmtree(release, ignore_errors=True)
             raise ValueError("Content-only publication requires the existing canonical route")
         if old_link is None or os.readlink(current) != old_link:
+            shutil.rmtree(release, ignore_errors=True)
             raise ValueError("Canonical notebook release changed during preparation")
         pending = notebook_root / (".current-" + stamp)
         pending.symlink_to(release.relative_to(notebook_root))
@@ -125,7 +241,7 @@ def edge(stamp, expected_manifest, source_commit, content_only=False):
         receipt = {"url": "https://tripofisch.com/sturgeon/lab-notebook/", "release": str(release),
                    "previous_release": old_link, "manifest_sha256": expected_manifest,
                    "content_only": True, "website_and_config_edited": False,
-                   "main_verification": provenance}
+                   "storage": storage, "main_verification": provenance}
         (notebook_root / (stamp + ".receipt.json")).write_text(json.dumps(receipt, indent=2) + "\n")
         print(json.dumps(receipt))
         return
@@ -185,7 +301,8 @@ def edge(stamp, expected_manifest, source_commit, content_only=False):
     receipt = {"backup": str(backup), "config_sha256": sha(config), "landing_sha256": sha(landing),
                "url": "https://tripofisch.com/sturgeon/lab-notebook/",
                "release": str(release), "previous_release": old_link,
-               "manifest_sha256": expected_manifest, "main_verification": provenance}
+               "manifest_sha256": expected_manifest, "storage": storage,
+               "main_verification": provenance}
     (backup / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
     print(json.dumps(receipt))
 
