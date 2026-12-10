@@ -359,6 +359,7 @@ Checked: Downloaded version 2 archive from 4TU.ResearchData and read 01_08_2022_
 Used in:
 
 - `regions/rhine-meuse/tidal.toml:59`: transport block of #124; longitudinal ship-survey CTD benchmark in ref:wur_saltisolutions2022). The sea's: Hoek van Holland's measured chloride,
+- `tools/validation/v160_completeness_and_severe_weather_20261210/run_c95c_rotterdam_2022_ship_transect.py:2`: (August 1, 2022 Rotterdam Waterway WUR SALTISolutions Survey, ref:wur_saltisolutions2022).
 
 ## boon1975
 
@@ -884,6 +885,9 @@ Used in:
 - `python/fdmr_plugins/tidal_network/__init__.py:52`: by default, common/common_vars.f90; ref:dsm2)."""
 - `python/fdmr_plugins/transport/__init__.py:17`: QUAL assumes within a channel (ref:dsm2, qual/route.f90): over a step, each
 - `python/fdmr_plugins/transport/__init__.py:40`: DQ = |DQQ Q| / dx; DSM2's channel table gives DQQ, ref:dsm2 and
+- `regions/ny-harbor/tidal.toml:32`: dx_m = 1200        # computational spacing in harbor channels, m (FDMR's choice: >=50 points per tidal wavelength, ref:dsm2)
+- `regions/ny-harbor/tidal.toml:37`: dt_s = 300         # implicit Preissmann solver timestep, s (ref:dsm2)
+- `regions/ny-harbor/tidal.toml:38`: theta = 0.6        # Preissmann time-weighting factor (ref:dsm2)
 - `regions/rhine-meuse/tidal.toml:44`: theta = 0.6        # the scheme's time weighting, as DWR's HYDRO runs (ref:dsm2)
 - `regions/rhine-meuse/tidal.toml:440`: Gates (fdmr_math::saint_venant::Gate, the device laws as DSM2's; ref:dsm2):
 - `regions/sf-bay-delta/dsm2.toml:1`: DSM2 for the Delta reach (specification 7.2; ref:dsm2): DWR's own historical study, run
@@ -1551,6 +1555,15 @@ Used in:
 - `regions/columbia/fishing.toml:56`: Minimum dissolved oxygen for active adult salmonid strikes, mg/L (ref:chapra1997).
 - `regions/columbia/fishing.toml:105`: Dissolved oxygen floor, mg/L (ref:chapra1997).
 - `regions/columbia/fishing.toml:162`: Dissolved oxygen floor, mg/L (ref:chapra1997).
+- `regions/ny-harbor/biofilters.toml:20`: Restored reef dry-tissue standing biomass ceiling, g dry/m2 (ref:chapra1997).
+- `regions/ny-harbor/biofilters.toml:22`: Specific clearance rate at 20 C, m3/(g dry * day) (ref:chapra1997).
+- `regions/ny-harbor/biofilters.toml:28`: Hypoxic valve-closure threshold, mg/L (ref:chapra1997).
+- `regions/ny-harbor/biofilters.toml:50`: Specific clearance rate at 20 C, m3/(g dry * day) (ref:chapra1997).
+- `regions/ny-harbor/biofilters.toml:56`: Hypoxic valve-closure threshold, mg/L (ref:chapra1997).
+- `regions/ny-harbor/biofilters.toml:94`: Arrhenius temperature coefficient (ref:chapra1997).
+- `regions/ny-harbor/biofilters.toml:106`: Arrhenius temperature coefficient (ref:chapra1997).
+- `regions/ny-harbor/fishing.toml:16`: Striped bass optimal foraging and spawning thermal bands in degC (ref:chapra1997).
+- `regions/ny-harbor/fishing.toml:44`: Minimum dissolved oxygen for active striped bass blitzing, mg/L (ref:chapra1997).
 - `regions/rhine-meuse/biofilters.toml:20`: Specific clearance rate at 20 C, m3/(g dry * day) (ref:chapra1997).
 - `regions/rhine-meuse/biofilters.toml:26`: Hypoxic valve-closure threshold, mg/L (ref:chapra1997).
 - `regions/rhine-meuse/biofilters.toml:48`: Specific clearance rate at 20 C, m3/(g dry * day) (ref:chapra1997).
@@ -1651,6 +1664,9 @@ Used in:
 - `regions/columbia/fishing.toml:160`: Bottom current speed window moving scent plumes across benthic flats, m/s (ref:chow1959).
 - `regions/columbia/tidal.toml:873`: coef = 0.62          # submerged culvert orifice coefficient (ref:chow1959)
 - `regions/columbia/tidal.toml:883`: coef = 0.85          # open channel/box throat discharge coefficient (ref:chow1959)
+- `regions/ny-harbor/biofilters.toml:16`: Reef shell-matrix bed-shear tolerance in harbor straits, Pa (ref:chow1959).
+- `regions/ny-harbor/biofilters.toml:44`: Soft-sediment bay-floor scour ceiling, Pa (ref:chow1959).
+- `regions/ny-harbor/fishing.toml:42`: Strong tidal-strait current feeding window (Hell Gate, Brooklyn Bridge, Narrows), m/s (ref:chow1959).
 - `regions/rhine-meuse/biofilters.toml:14`: Dike-toe and hard shell-reef bed-shear ceiling, Pa (ref:chow1959).
 - `regions/rhine-meuse/biofilters.toml:42`: Sandy-mudflat bed-shear scour ceiling, Pa (ref:chow1959).
 - `regions/rhine-meuse/tidal.toml:472`: ref:chow1959).
@@ -1705,6 +1721,7 @@ Used in:
 - `python/tests/test_places.py:47`: ke_per_ssc = { value = 0.06, source = "ref:cloern1987" }
 - `regions/columbia/fishing.toml:52`: Optic turbidity strike band [ultra_clear, prime_upper, mud_blowout], mg/L (ref:cloern1987).
 - `regions/columbia/fishing.toml:101`: Spring Chinook demand emerald-green moderate clarity [spooky_clear, prime_max, blowout_mud], mg/L (ref:cloern1987).
+- `regions/ny-harbor/fishing.toml:40`: Optic turbidity strike band in East River / Narrows rips [clear, prime, mud_blowout], mg/L (ref:cloern1987).
 - `regions/sf-bay-delta/biofilters.toml:55`: Pseudofeces suspended-sediment threshold, mg/L (ref:cloern1987).
 - `regions/sf-bay-delta/biofilters.toml:84`: Pseudofeces suspended-sediment threshold, mg/L (ref:cloern1987).
 - `regions/sf-bay-delta/fishing.toml:194`: Visual/lateral-line ambush predator along mudlines and riprap breaks [clear, prime_mudline, mud_blowout], mg/L (ref:cloern1987).
@@ -2144,6 +2161,7 @@ Used in:
 
 - `docs/regions/columbia.md:52`: No current meter** is live on the Columbia. The past PORTS meters were Astoria Light 36 (to 10 Sep 2024) and Cathlamet (to 22 Jul 2023). The 2022-2023 survey meters (CLR22xx, CLR23xx) are archived, an
 - `docs/regions/columbia.md:403`: validated against 2013 USGS Mouth of the Columbia River GPS surface drifters (`ref:usgs_mcr2013_drifters`, `C94C`: 86.2% 3-hour along-channel skill gain vs persistence, 11.7 min bar-crossing MAE), the
+- `tools/validation/v160_completeness_and_severe_weather_20261210/run_c94c_columbia_2013_gps_drifters.py:4`: 25 May - 8 June 2013; Elias et al. 2014, ref:usgs_mcr2013_drifters), drives the expanded
 
 ## ellison1959
 
@@ -2186,6 +2204,8 @@ Used in:
 - `python/fdmr_plugins/registry.py:882`: "in Etkin et al. 2007 Table 6, ref:etkin2007): marsh 0.006 / 0.030 / 0.040 m3/m2 for light (under 30 cS), "
 - `regions/columbia/biofilters.toml:100`: Particulate oil-droplet assimilation share (ref:etkin2007).
 - `regions/columbia/biofilters.toml:102`: Clean-water hydrocarbon depuration rate at 20 C, 1/day (ref:etkin2007).
+- `regions/ny-harbor/biofilters.toml:102`: Particulate oil-droplet assimilation share (ref:etkin2007).
+- `regions/ny-harbor/biofilters.toml:104`: Clean-water hydrocarbon depuration rate at 20 C, 1/day (ref:etkin2007).
 - `regions/rhine-meuse/biofilters.toml:100`: Oil-droplet particulate assimilation share (ref:etkin2007).
 - `regions/rhine-meuse/biofilters.toml:102`: Clean-water hydrocarbon depuration rate at 20 C, 1/day (ref:etkin2007).
 - `regions/sf-bay-delta/biofilters.toml:157`: Oil-sorbed particulate assimilation share (ref:etkin2007).
@@ -2223,6 +2243,7 @@ Used in:
 - `crates/fdmr-math/src/fate.rs:51`: water's temperature T, °C (Fingas 2013, ref:fingas2013), up to `most`.
 - `python/fdmr_plugins/registry.py:399`: "Fingas 2013 (ref:fingas2013), eqs. 33-37 and Table 2; ice encapsulation Fingas and Hollebone 2003 (ref:fingashollebone2003); each oil's a and b from NOAA's ADIOS Oil "
 - `regions/columbia/biofilters.toml:98`: Fuel/crude hydrocarbon uptake rate at 20 C, L/(g dry * day) (ref:fingas2013).
+- `regions/ny-harbor/biofilters.toml:100`: Fuel/harbor hydrocarbon uptake rate at 20 C, L/(g dry * day) (ref:fingas2013).
 - `regions/rhine-meuse/biofilters.toml:98`: Harbour/shipping fuel hydrocarbon uptake rate at 20 C, L/(g dry * day) (ref:fingas2013).
 - `regions/sf-bay-delta/biofilters.toml:155`: Dissolved/micro-droplet fuel hydrocarbon uptake rate at 20 C, L/(g dry * day) (ref:adios_ec00507, ref:fingas2013).
 - `substances/substances.toml:25`: on slicks 1.5 mm thick (ref:fingas2013, p. 112) and have no sourced
@@ -2490,6 +2511,7 @@ Used in:
 - `python/fdmr_runner/isohaline.py:13`: Godin's filter (ref:godin1972), so the position is the tidally averaged one, as the isohaline's
 - `python/fdmr_runner/shadow.py:68`: one's net flow, the mean of its Godin-filtered series (ref:godin1972,
 - `regions/columbia/biofilters.toml:118`: Semidiurnal tidal exchange cycles per solar day (ref:godin1972).
+- `regions/ny-harbor/biofilters.toml:120`: Semidiurnal tidal exchange cycles per solar day (ref:godin1972).
 - `regions/rhine-meuse/biofilters.toml:118`: Semidiurnal North Sea tidal cycles per solar day (ref:godin1972).
 - `regions/sf-bay-delta/biofilters.toml:176`: Semidiurnal tidal exchange cycles per solar day (Godin 1972, ref:godin1972).
 - `regions/sf-bay-delta/dsm2.toml:387`: flow through the same channel filtered by Godin's filter (ref:godin1972; fdmr_runner.delta.
@@ -2743,6 +2765,7 @@ Used in:
 - `regions/columbia/fishing.toml:124`: Late-spring / early-summer tailrace rocky-substrate broadcast spawning months (ref:heublein2017).
 - `regions/columbia/fishing.toml:139`: Freshet discharge rise stimulating upstream tailrace spawning aggregation, m3/s (ref:heublein2017).
 - `regions/columbia/fishing.toml:156`: Broadcast spawning over freshly scoured cobble/boulder interstices after spring freshet (#294, ref:heublein2017).
+- `regions/ny-harbor/fishing.toml:60`: Year-round benthic presence between Haverstraw Bay overwintering/staging and Hyde Park spawning grounds (ref:heublein2017).
 - `regions/sf-bay-delta/fishing.toml:69`: migration_months = [11, 12, 1, 2, 3, 4, 5]   # fresh water scores higher: the spawning run (Heublein et al. 2017, ref:heublein2017, pp. 12, 26)
 - `regions/sf-bay-delta/fishing.toml:97`: Days after winter/spring flood scour flushes fine silt from river spawning gravel (#294, ref:heublein2017).
 
@@ -2957,6 +2980,8 @@ Used in:
 - `python/fdmr_plugins/biology/biofilters.py:236`: Uses Kadlec & Wallace (2009, 2016; ref:kadlec2009, ref:kadlec2016) areal uptake scaled by
 - `regions/columbia/biofilters.toml:114`: Wetland phosphorus areal uptake rate at 20 C, m/yr (Kadlec 2016, ref:kadlec2016).
 - `regions/columbia/biofilters.toml:116`: Temperature factor for wetland phosphorus removal (ref:kadlec2016).
+- `regions/ny-harbor/biofilters.toml:116`: Wetland phosphorus areal uptake rate at 20 C, m/yr (ref:kadlec2016).
+- `regions/ny-harbor/biofilters.toml:118`: Temperature factor for wetland phosphorus removal (ref:kadlec2016).
 - `regions/rhine-meuse/biofilters.toml:114`: Wetland phosphorus areal uptake rate at 20 C, m/yr (Kadlec 2016, ref:kadlec2016).
 - `regions/rhine-meuse/biofilters.toml:116`: Temperature factor for wetland phosphorus removal (ref:kadlec2016).
 - `regions/sf-bay-delta/biofilters.toml:166`: Emergent tidal marsh and restored pond bio-filter parameters (#228, ref:kadlec2009, ref:kadlec2016).
@@ -2982,6 +3007,8 @@ Used in:
 - `python/fdmr_plugins/registry.py:239`: "(ref:kadlec2009); each substance's rate and theta in substances/substances.toml",
 - `regions/columbia/biofilters.toml:110`: Wetland oxidized-nitrogen areal uptake rate at 20 C, m/yr (Kadlec and Wallace 2009, ref:kadlec2009).
 - `regions/columbia/biofilters.toml:112`: Temperature factor for wetland nitrate removal (ref:kadlec2009).
+- `regions/ny-harbor/biofilters.toml:112`: Jamaica Bay & Meadowlands Spartina wetland nitrate uptake at 20 C, m/yr (ref:kadlec2009).
+- `regions/ny-harbor/biofilters.toml:114`: Temperature factor for wetland nitrate removal (ref:kadlec2009).
 - `regions/rhine-meuse/biofilters.toml:110`: Wetland oxidized-nitrogen areal uptake rate at 20 C, m/yr (Kadlec and Wallace 2009, ref:kadlec2009).
 - `regions/rhine-meuse/biofilters.toml:112`: Temperature factor for wetland nitrate removal (ref:kadlec2009).
 - `regions/sf-bay-delta/assumptions.html:120`: <tr><td>6.4</td><td>Delta</td><td>Uptake by place</td><td>Each pool is a kind of place (<code>places.toml</code>): Liberty Island, Tule Red, Yolo Flyway Farms and Decker Island tidal wetlands; Franks
@@ -3269,6 +3296,9 @@ Used in:
 - `regions/columbia/fishing.toml:73`: Spring Chinook passage envelope peaking March-May in the lower Columbia and Willamette (ref:leggett1972).
 - `regions/columbia/fishing.toml:75`: Closed months outside spring run window (ref:leggett1972).
 - `regions/columbia/fishing.toml:77`: Active upstream spring migration months (ref:leggett1972).
+- `regions/ny-harbor/fishing.toml:10`: Spring spawning run up the Hudson (April-May) and autumn blitz in the Harbor/Narrows (Oct-Nov) (ref:leggett1972).
+- `regions/ny-harbor/fishing.toml:12`: Winter dormancy months in coastal/marine waters (ref:leggett1972).
+- `regions/ny-harbor/fishing.toml:14`: Spring upriver spawning and fall coastal out-migration peaks (ref:leggett1972).
 - `regions/sf-bay-delta/fishing.toml:227`: peak near 18.5 (ref:leggett1972, abstract); Feather River eggs were found
 
 ## lehman2005
@@ -3395,6 +3425,10 @@ Used in:
 - `regions/columbia/biofilters.toml:64`: Particulate bacterial assimilation share (ref:mancini1978).
 - `regions/columbia/biofilters.toml:66`: Clean-water bacterial depuration rate at 20 C, 1/day (ref:mancini1978).
 - `regions/columbia/biofilters.toml:68`: Arrhenius temperature factor (ref:mancini1978).
+- `regions/ny-harbor/biofilters.toml:64`: CSO/stormwater bacterial accumulation rate at 20 C, L/(g dry * day) (ref:mancini1978).
+- `regions/ny-harbor/biofilters.toml:66`: Particulate bacterial assimilation share (ref:mancini1978).
+- `regions/ny-harbor/biofilters.toml:68`: Clean-water bacterial depuration rate at 20 C, 1/day (ref:mancini1978).
+- `regions/ny-harbor/biofilters.toml:70`: Arrhenius temperature factor (ref:mancini1978).
 - `regions/rhine-meuse/biofilters.toml:62`: Water-to-tissue faecal bacterial uptake rate at 20 C, L/(g dry * day) (ref:mancini1978).
 - `regions/rhine-meuse/biofilters.toml:64`: Particulate bacterial assimilation share (ref:mancini1978).
 - `regions/rhine-meuse/biofilters.toml:66`: Clean-water bacterial depuration rate at 20 C, 1/day (ref:mancini1978).
@@ -3469,11 +3503,15 @@ Checked: EPA's user guide gives this citation; the USGS data catalogue uses the 
 
 Used in:
 
+- `docs/regions/ny-harbor.md:20`: 0. **Non-tidal Passaic River (`passaic`, `river-routing`):** Routed from USGS Chatham (`01379500`) past Pine Brook (`01381900`) and Little Falls (`01389500`) on USGS NLDI main-stem geometry and 1,082
 - `python/fdmr_adapters/nhdplus.py:6`: References: ref:nhdplus (references.toml).
 - `python/fdmr_runner/reach_slope.py:1`: """A river reach's bed slope from NHDPlus Version 2 (ref:nhdplus): the
 - `python/fdmr_runner/reach_slope.py:74`: f"{s['km']:.1f} km down from COMID {s['top_comid']} (reach {s['length_km']:.1f} km; ref:nhdplus), read {date.today()}")
 - `python/tests/test_whatif.py:198`: "at": "reaches[id=river].bed_slope", "sources": ["ref:nhdplus"], "published": 1, "to": 0.0005},
 - `regions/columbia/blocks/willamette.toml:22`: line = { file = "willamette.json", source = ["ref:nldi", "ref:nhdplus"] }
+- `regions/ny-harbor/blocks/passaic.toml:22`: line = { file = "passaic.json", source = ["ref:nldi", "ref:nhdplus"] }
+- `regions/ny-harbor/blocks/passaic.toml:23`: slope = { file = "region.toml", at = "reaches[id=passaic].bed_slope", source = "ref:nhdplus" }
+- `regions/ny-harbor/region.toml:44`: bed_slope = 6.94e-04          # NHDPlus V2 slope, length-weighted over 65 flowlines, 83.5 km down from COMID 6250836 (reach 83.0 km; ref:nhdplus), read 2026-12-09
 - `regions/sf-bay-delta/blocks/american.toml:23`: line = { file = "american.json", source = ["ref:nldi", "ref:nhdplus"] }
 - `regions/sf-bay-delta/blocks/american.toml:24`: bed_slope = { file = "region.toml", at = "reaches[id=american].bed_slope", unit = "1", source = "ref:nhdplus" }
 - `regions/sf-bay-delta/blocks/bear.toml:22`: line = { file = "bear.json", source = ["ref:nldi", "ref:nhdplus"] }
@@ -3815,6 +3853,9 @@ Used in:
 - `regions/columbia/fishing.toml:58`: Warm El Nino ocean anomaly depresses adult return condition per degC ONI (#294, ref:cpc_enso).
 - `regions/columbia/fishing.toml:107`: El Nino warm ocean reduces spring Chinook marine survival per degC ONI (#294, ref:cpc_enso).
 - `regions/columbia/fishing.toml:164`: Long-lived benthic generalist has mild ENSO sensitivity per degC ONI (#294, ref:cpc_enso).
+- `regions/ny-harbor/biofilters.toml:32`: Mild warm-anomaly winter survival response per degC ONI (#294, ref:cpc_enso).
+- `regions/ny-harbor/biofilters.toml:60`: Neutral large-scale ENSO sensitivity (#294, ref:cpc_enso).
+- `regions/ny-harbor/fishing.toml:46`: Mild large-scale climate sensitivity (#294, ref:cpc_enso).
 - `regions/sf-bay-delta/biofilters.toml:32`: ENSO warm-anomaly recruitment modulation per degC ONI (#294, ref:cpc_enso).
 - `regions/sf-bay-delta/biofilters.toml:61`: ENSO coastal thermal response per degC ONI (#294, ref:cpc_enso).
 - `regions/sf-bay-delta/biofilters.toml:90`: ENSO wet/dry correlation factor per degC ONI (#294, ref:cpc_enso).
@@ -3845,6 +3886,7 @@ Used in:
 
 - `python/fdmr_plugins/registry.py:875`: "under 0.1% (very heavy oil) to 2% (gasoline) of a spill dissolves (ref:noaa2002fate, p. 12); PyGNOME's "
 - `regions/columbia/biofilters.toml:106`: Hydrocarbon tainting benchmark, ug/g dry (ref:noaa2002fate).
+- `regions/ny-harbor/biofilters.toml:108`: Hydrocarbon tainting benchmark, ug/g dry (ref:noaa2002fate).
 - `regions/rhine-meuse/biofilters.toml:106`: Shellfish tainting benchmark, ug/g dry (ref:noaa2002fate).
 - `regions/sf-bay-delta/biofilters.toml:163`: Shellfish hydrocarbon tainting threshold, ug/g dry (ref:noaa2002fate).
 - `substances/substances.toml:30`: a spill's volume dissolves (ref:noaa2002fate, p. 12). The rest stays afloat,
@@ -3892,6 +3934,7 @@ Checked: Tile index and URL list on the NOAA coastal lidar bucket, metadata XML,
 Used in:
 
 - `docs/regions/columbia.md:117`: | **NOAA NCEI CUDEM 1/9″** (ref:ncei_cudem) | Topobathymetry, about 3 m cells, NAVD88. 17 Columbia tiles (`ncei19_*_2024v1`), mouth to Bonneville. Not subject to copyright in the US | **used**: the ne
+- `docs/regions/ny-harbor.md:17`: Built from public-domain USGS NHD flowlines / navigational thalwegs (`ref:nhd`) and NOAA NCEI `1/9 arc-second` CUDEM topobathymetry (`ref:ncei_cudem`, datum `NAVD88`, `bed_max = -2.5 m` rejecting suba
 - `python/fdmr_adapters/ncei_dem.py:18`: References: ref:ncei_cudem (references.toml).
 - `regions/columbia/blocks/tidal.toml:19`: network = { file = "tidal.toml", at = "network", source = ["ref:nhd", "ref:ncei_cudem"] }
 - `regions/columbia/blocks/tidal.toml:20`: sections = { file = "tidal.json", source = "ref:ncei_cudem", note = "each channel's line and its cross-sections, built by fdmr_runner.network_build" }
@@ -3922,6 +3965,81 @@ Used in:
 - `regions/columbia/tidal.toml:880`: width_m = 14.0       # reopened Nov 2018 Dairy Creek tidal channel/bridge throat, m (ref:ncei_cudem)
 - `regions/columbia/tidal.toml:881`: sill = 0.2           # channel invert on NAVD88, m (ref:ncei_cudem)
 - `regions/columbia/tidal.toml:882`: height_m = 5.5       # full tidal bankfull opening height, m (ref:ncei_cudem)
+- `regions/ny-harbor/blocks/tidal.toml:18`: network = { file = "tidal.toml", at = "network", source = ["ref:nhd", "ref:ncei_cudem"] }
+- `regions/ny-harbor/blocks/tidal.toml:19`: sections = { file = "tidal.json", source = "ref:ncei_cudem", note = "each channel's line and cross-sections, built by fdmr_runner.network_build" }
+- `regions/ny-harbor/flood_stages.toml:5`: tidal = { datum = "NAVD88", source = "ref:ncei_cudem" }
+- `regions/ny-harbor/region.toml:8`: 1/9 arc-second CUDEM topobathymetry on NAVD88 (ref:ncei_cudem), NOAA CO-OPS tide
+- `regions/ny-harbor/tidal.toml:4`: 1/9 arc-second topobathymetry (ref:ncei_cudem; NAVD88) and USGS NHD / navigational
+- `regions/ny-harbor/tidal.toml:36`: bed_max = -2.5     # maximum accepted thalweg invert rejecting highway bridge decks and unpenetrated LiDAR water-surface returns, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:211`: half_m = 3200      # wide Lower NY Bay entrance transect, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:212`: top = 4.5          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:220`: half_m = 900       # Rockaway Inlet throat half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:221`: top = 4.2          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:229`: half_m = 3500      # open Raritan Bay half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:230`: top = 4.5          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:238`: half_m = 2600      # western Raritan Bay half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:239`: top = 4.5          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:247`: half_m = 350       # tidal Raritan channel half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:248`: top = 5.0          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:258`: half_m = 1400      # Verrazzano-Narrows strait half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:259`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:267`: half_m = 2200      # Upper Bay main anchorage half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:268`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:276`: half_m = 1100      # Upper Bay north of Governors Island, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:277`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:285`: half_m = 420       # Buttermilk Channel east of Governors Island, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:287`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:297`: half_m = 400       # Kill Van Kull half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:299`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:307`: half_m = 450       # southern Arthur Kill half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:309`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:317`: half_m = 400       # northern Arthur Kill half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:319`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:328`: half_m = 450       # Shooters Island channel half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:330`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:338`: half_m = 950       # Newark Bay shipping fairway half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:339`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:347`: half_m = 900       # northern Newark Bay fairway half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:348`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:356`: half_m = 250       # tidal Passaic River half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:358`: top = 5.2          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:367`: half_m = 300       # tidal Hackensack River half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:369`: top = 5.0          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:380`: half_m = 450       # lower East River half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:382`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:391`: half_m = 450       # East River half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:393`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:402`: half_m = 500       # East River half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:404`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:413`: half_m = 480       # Hell Gate half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:415`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:423`: half_m = 850       # upper East River / Rikers channel half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:425`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:433`: half_m = 180       # tidal Bronx River estuary half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:435`: top = 5.0          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:444`: half_m = 1300      # Throgs Neck to Stepping Stones / Kings Point half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:445`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:454`: half_m = 180       # narrow Harlem River bulkhead half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:456`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:465`: half_m = 180       # narrow Spuyten Duyvil cut half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:467`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:476`: half_m = 1100      # Lower Hudson along Manhattan & Palisades, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:477`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:486`: half_m = 2600      # wide Tappan Zee / Haverstraw Bay half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:487`: top = 5.0          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:496`: half_m = 1400      # Hudson Highlands half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:497`: top = 5.2          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:506`: half_m = 1200      # mid-Hudson half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:507`: top = 5.5          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:517`: half_m = 600       # upper Hudson half-width near Albany/Troy, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:518`: top = 6.5          # upper Hudson freshet bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:526`: area_m2 = 36261000   # 51.0 km2 open Jamaica Bay water less 14.739 km2 Rockaway Inlet fairway = 36.261 km2 net (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:527`: bed = -2.4           # mean intertidal/subtidal lagoon bed on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:534`: area_m2 = 5630000    # 15.8 km2 Newark Bay + port slips less 10.170 km2 modeled fairway = 5.630 km2 net (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:535`: bed = -3.8           # lateral shoal & slip mean bed on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:543`: bed = -0.9           # shallow tidal marsh/creek bed on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:550`: area_m2 = 7400000    # net lateral pier basins and Gowanus/Morris Canal slips off Upper Bay, m2 (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:551`: bed = -5.5           # dredged harbor basin mean bed on NAVD88, m (ref:ncei_cudem)
 - `regions/sf-bay-delta/seabed.toml:144`: NCEI CUDEM 1/9 arc-second (ref:ncei_cudem): 3 m, NAVD88, but 130-220 MB a
 - `tools/validation/checks.toml:99`: data = "NOAA's tide stations on NAVD88, 6-minute (ref:noaa_coops_mdapi); SSCOFS's nowcast levels at its own stations (ref:noaa_sscofs); the network from open data (ref:ncei_cudem)"
 - `tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md:117`: | **NOAA NCEI CUDEM 1/9″** (ref:ncei_cudem) | Topobathymetry, about 3 m cells, NAVD88. 17 Columbia tiles (`ncei19_*_2024v1`), mouth to Bonneville. Not subject to copyright in the US | **used**: the ne
@@ -4021,6 +4139,10 @@ Used in:
 
 - `docs/regions/columbia.md:37`: Nine are live in the box from 45.4 to 46.4 N and 124.2 to 121.9 W (ref:noaa_coops; datums from ref:noaa_coops_mdapi). All report water level every 6 minutes, all have harmonic predictions (37 constitu
 - `python/fdmr_adapters/noaa_tides.py:22`: References: ref:noaa_coops (references.toml).
+- `regions/ny-harbor/region.toml:11`: (8518979) held out as interior checks (ref:noaa_coops), and USGS live river inflows
+- `regions/ny-harbor/region.toml:75`: Sea boundaries and interior check tide stations (NOAA CO-OPS on NAVD88, ref:noaa_coops) ----
+- `regions/ny-harbor/tidal.toml:6`: Sandy Hook (8531680) and Kings Point (8516945) (ref:noaa_coops) and USGS live
+- `regions/ny-harbor/tidal.toml:35`: top = 5.0          # cross-section bankfull table ceiling on NAVD88, m (above Hurricane Sandy's +3.44 m Battery crest, ref:noaa_coops)
 - `regions/sf-bay-delta/blocks/bay.toml:26`: quality_stations = { file = "bay.toml", at = "quality.stations", source = ["ref:cdec", "ref:cencoos", "ref:ndbc", "ref:noaa_coops", "ref:usgs_waterdata"] }
 - `regions/sf-bay-delta/blocks/delta.toml:28`: live_inputs = { file = "dsm2.toml", at = "live", source = ["ref:usgs_waterdata", "ref:cdec", "ref:cnrfc", "ref:noaa_coops"] }
 - `tools/validation/history/README.md:84`: | Martinez's tide | NOAA's hourly heights at the Golden Gate (ref:noaa_coops), their gaps filled with NOAA's harmonic prediction, carried to Martinez by a 13-hour linear filter, then each day fitted t
@@ -4639,6 +4761,8 @@ Used in:
 - `python/fdmr_plugins/registry.py:211`: "(ref:partheniades1965); California DWR, DSM2 GTM v8.5.1 (ref:dsm2) with runner/dsm2/gtm-sediment.patch",
 - `regions/columbia/biofilters.toml:24`: Pseudofeces suspended-sediment threshold under river-plume turbidity, mg/L (ref:partheniades1965).
 - `regions/columbia/biofilters.toml:52`: Pseudofeces suspended-sediment threshold, mg/L (ref:partheniades1965).
+- `regions/ny-harbor/biofilters.toml:26`: Pseudofeces suspended-sediment threshold, mg/L (ref:partheniades1965).
+- `regions/ny-harbor/biofilters.toml:54`: Pseudofeces suspended-sediment threshold, mg/L (ref:partheniades1965).
 - `regions/rhine-meuse/biofilters.toml:24`: Pseudofeces suspended-sediment threshold, mg/L (ref:partheniades1965).
 - `regions/rhine-meuse/biofilters.toml:52`: Pseudofeces suspended-sediment threshold, mg/L (ref:partheniades1965).
 - `regions/sf-bay-delta/biofilters.toml:16`: Scour/burial bed-shear ceiling above which unconsolidated clam beds wash out, Pa (ref:partheniades1965).
@@ -4672,6 +4796,7 @@ Used in:
 - `regions/columbia/fishing.toml:122`: Year-round estuary/tidal-river presence peaking during late-winter eulachon run and early-summer anchovy/clam foraging (ref:sellheim2022, ref:patton2020).
 - `regions/columbia/fishing.toml:126`: Thermal comfort bands in degC (ref:patton2020).
 - `regions/columbia/fishing.toml:158`: Benthic scent/electroreceptor feeder tolerates much higher turbidity than sight-feeding salmonids, mg/L (ref:patton2020).
+- `regions/ny-harbor/fishing.toml:62`: Thermal habitat envelope, degC (ref:patton2020).
 - `regions/sf-bay-delta/fishing.toml:59`: et al. 2020, ref:patton2020, results p. 5) and adults tolerating 35 ppt
 - `regions/sf-bay-delta/fishing.toml:99`: Benthic barbel/electroreceptor feeder feeds well in turbid water [clear_cautious, prime_max, extreme_mud], mg/L (ref:patton2020).
 
@@ -4739,6 +4864,9 @@ Used in:
 - `regions/columbia/biofilters.toml:22`: Specific particle ingestion rate at 20 C, g/(g dry * day) (ref:presser2013se).
 - `regions/columbia/biofilters.toml:46`: Standing dry-tissue biomass in sheltered sandy margins, g dry/m2 (ref:presser2013se).
 - `regions/columbia/biofilters.toml:50`: Specific particle ingestion rate at 20 C, g/(g dry * day) (ref:presser2013se).
+- `regions/ny-harbor/biofilters.toml:24`: Specific particle ingestion rate at 20 C, g/(g dry * day) (ref:presser2013se).
+- `regions/ny-harbor/biofilters.toml:48`: Standing dry-tissue biomass in Raritan/Jamaica Bay flats, g dry/m2 (ref:presser2013se).
+- `regions/ny-harbor/biofilters.toml:52`: Specific particle ingestion rate at 20 C, g/(g dry * day) (ref:presser2013se).
 - `regions/rhine-meuse/biofilters.toml:18`: High reef dry-tissue biomass density in marine delta basins, g dry/m2 (ref:presser2013se).
 - `regions/rhine-meuse/biofilters.toml:22`: Specific particle ingestion rate at 20 C, g/(g dry * day) (ref:presser2013se).
 - `regions/rhine-meuse/biofilters.toml:46`: Standing dry-tissue biomass density on tidal flats, g dry/m2 (ref:presser2013se).
@@ -5451,7 +5579,7 @@ Used in:
 - `python/fdmr_plugins/registry.py:158`: "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); implicit upwind cells, Patankar 1980 "
 - `python/fdmr_plugins/transport/__init__.py:23`: form of Sweby 1984, ref:sweby1984). The limiter keeps the scheme from
 - `ui/public/lab-notebook/index.html:7`: <main><section class="nb-tracks-bar" aria-label="Science tracks"><a class="nb-tcard" href="#track-overview" data-track="overview"><div class="nb-tcard-top"><span class="nb-tcard-name">Start here: Synt
-- `ui/public/lab-notebook/minmod-tvd-delta-excursion-rotterdam-lekhaven-p95-and-wind-portability-c88-c91-20261209.html:7`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-delta">← Lab workbench (141)</a><h3>On this page</h3><ul><l
+- `ui/public/lab-notebook/minmod-tvd-delta-excursion-rotterdam-lekhaven-p95-and-wind-portability-c88-c91-20261209.html:7`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-delta">← Lab workbench (142)</a><h3>On this page</h3><ul><l
 
 ## sweet2018htf
 
@@ -5497,6 +5625,10 @@ Used in:
 - `regions/columbia/fishing.toml:27`: Estuarine-to-freshwater staging salinity bands, psu (staging on flood/plume wedge at Buoy 10 then moving fresh, ref:venice1958).
 - `regions/columbia/fishing.toml:86`: Fresh-to-brackish transit bands, psu (ref:venice1958).
 - `regions/columbia/fishing.toml:182`: Fresh-to-polyhaline estuary transit envelope, psu (ref:venice1958).
+- `regions/ny-harbor/biofilters.toml:12`: Mesohaline-to-polyhaline valve-open lower salinity threshold, psu (ref:venice1958).
+- `regions/ny-harbor/biofilters.toml:40`: Polyhaline lower salinity limit for active pumping, psu (ref:venice1958).
+- `regions/ny-harbor/fishing.toml:23`: Fresh spawning reach to marine Harbor rips salinity bands, psu (ref:venice1958).
+- `regions/ny-harbor/fishing.toml:64`: Fresh spawning reach to marine Harbor envelope, psu (ref:venice1958).
 - `regions/rhine-meuse/biofilters.toml:10`: Lower marine/polyhaline valve-open salinity bound, psu (ref:venice1958).
 - `regions/rhine-meuse/biofilters.toml:38`: Lower mesohaline cockle salinity bound, psu (ref:venice1958).
 - `regions/sf-bay-delta/biofilters.toml:41`: Lower osmotic valve-closure threshold during atmospheric-river freshwater pulses, psu (ref:venice1958).
@@ -5691,11 +5823,15 @@ Checked: Read 26 Nov 2026 for the pool centres (dsm2.toml [pool_centres])
 
 Used in:
 
+- `docs/regions/ny-harbor.md:17`: Built from public-domain USGS NHD flowlines / navigational thalwegs (`ref:nhd`) and NOAA NCEI `1/9 arc-second` CUDEM topobathymetry (`ref:ncei_cudem`, datum `NAVD88`, `bed_max = -2.5 m` rejecting suba
 - `python/fdmr_adapters/nhd.py:12`: References: ref:nhd (references.toml).
 - `python/fdmr_adapters/nhd.py:76`: ref:nhd): StreamRiver 460, CanalDitch 336, BayInlet 312, SeaOcean 445, Area of Complex Channels
 - `python/fdmr_runner/ground_build.py:51`: WATER = {"nhd": (_nhd, "USGS NHD High Resolution's mapped water (ref:nhd)"),
 - `regions/columbia/blocks/tidal.toml:19`: network = { file = "tidal.toml", at = "network", source = ["ref:nhd", "ref:ncei_cudem"] }
 - `regions/columbia/tidal.toml:6`: Lines: the USGS's NHD flowlines by name (ref:nhd; public domain), each
+- `regions/ny-harbor/blocks/tidal.toml:18`: network = { file = "tidal.toml", at = "network", source = ["ref:nhd", "ref:ncei_cudem"] }
+- `regions/ny-harbor/tidal.toml:5`: thalweg fairways (ref:nhd), driven by NOAA CO-OPS tide gauges on NAVD88 at
+- `regions/ny-harbor/tidal.toml:542`: area_m2 = 8200000    # net tidal open water and creek prism in Hackensack Meadowlands, m2 (ref:nhd)
 - `regions/sf-bay-delta/blocks/canals.toml:19`: lines = { file = "canals.json", source = ["ref:dwr_i17_swp", "ref:nhd"] }
 - `regions/sf-bay-delta/blocks/yolo.toml:22`: line = { file = "yolo.json", source = "ref:nhd" }
 - `regions/sf-bay-delta/canals.toml:13`: nhd: USGS National Hydrography Dataset, flowlines (ref:nhd; public domain),
@@ -5716,6 +5852,7 @@ Used in:
 - `python/fdmr_adapters/nldi.py:5`: References: ref:nldi (references.toml).
 - `python/fdmr_runner/reach_slope.py:3`: reach's top down its length (NLDI's downstream navigation, ref:nldi). A reach
 - `regions/columbia/blocks/willamette.toml:22`: line = { file = "willamette.json", source = ["ref:nldi", "ref:nhdplus"] }
+- `regions/ny-harbor/blocks/passaic.toml:22`: line = { file = "passaic.json", source = ["ref:nldi", "ref:nhdplus"] }
 - `regions/sf-bay-delta/blocks/american.toml:23`: line = { file = "american.json", source = ["ref:nldi", "ref:nhdplus"] }
 - `regions/sf-bay-delta/blocks/bear.toml:22`: line = { file = "bear.json", source = ["ref:nldi", "ref:nhdplus"] }
 - `regions/sf-bay-delta/blocks/cache.toml:22`: line = { file = "cache.json", source = ["ref:nldi", "ref:nhdplus"] }
@@ -5820,6 +5957,12 @@ Used in:
 - `regions/columbia/blocks/willamette.toml:23`: gauges = { file = "region.toml", at = "gauges[reach=willamette]", source = "ref:usgs_waterdata" }
 - `regions/columbia/fishing.toml:12`: status = "Joint WDFW/ODFW Compact seasons set by zone and in-season emergency action (Buoy 10 vs Tongue Point-to-Warrior Rock vs upstream; verify daily compact notices before retaining fish, ref:usgs_
 - `regions/columbia/region.toml:74`: Gauges (USGS site numbers, live on 30 Nov 2026; ref:usgs_waterdata).
+- `regions/ny-harbor/blocks/passaic.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=passaic]", source = "ref:usgs_waterdata" }
+- `regions/ny-harbor/fishing.toml:7`: status = "NYSDEC & NJDEP slot-size and seasonal rules apply (Hudson River north of George Washington Bridge has distinct spring slot/season and circle-hook bait rules; verify NYSDEC/NJDEP marine & Hud
+- `regions/ny-harbor/region.toml:14`: Bronx River (01302020) (ref:usgs_waterdata).
+- `regions/ny-harbor/region.toml:56`: Gauges on the non-tidal Passaic reach (USGS NWIS, ref:usgs_waterdata) ----
+- `regions/ny-harbor/region.toml:104`: Live freshwater tributary inflows (USGS NWIS, ref:usgs_waterdata) ----
+- `regions/ny-harbor/tidal.toml:7`: river inflows (ref:usgs_waterdata). Data only.
 - `regions/sf-bay-delta/blocks/american.toml:25`: gauges = { file = "region.toml", at = "gauges[reach=american]", source = "ref:usgs_waterdata" }
 - `regions/sf-bay-delta/blocks/american.toml:27`: release_temperature = { file = "region.toml", at = "reaches[id=american].release_temperature", source = "ref:usgs_waterdata" }
 - `regions/sf-bay-delta/blocks/american.toml:29`: temperature_stations = { file = "region.toml", at = "stations[reach=american]", source = "ref:usgs_waterdata" }
@@ -5926,6 +6069,7 @@ Used in:
 - `python/fdmr_plugins/biology/biofilters.py:238`: below 2 mg O2/L (ref:ullrich2001, ref:guimaraes2000).
 - `python/fdmr_plugins/registry.py:446`: "(ref:epa2001mehg), the share methylated from the region or anaerobic hypoxia transformation below 2 mg O2/L (#278, ref:ullrich2001, ref:guimaraes2000), and any stricter objective the region's; "
 - `regions/columbia/biofilters.toml:80`: Arrhenius temperature coefficient (ref:ullrich2001).
+- `regions/ny-harbor/biofilters.toml:82`: Arrhenius temperature coefficient (ref:ullrich2001).
 - `regions/sf-bay-delta/biofilters.toml:119`: Dissolved bioavailable methylmercury uptake rate at 20 C, L/(g dry * day) (ref:epa2001mehg, ref:ullrich2001).
 - `regions/sf-bay-delta/biofilters.toml:125`: Arrhenius temperature coefficient (ref:ullrich2001).
 - `substances/substances.toml:328`: sources = ["ref:allison2005", "ref:epa2001mehg", "ref:ullrich2001", "ref:guimaraes2000"]
@@ -5957,6 +6101,8 @@ Used in:
 - `python/fdmr_plugins/stratification.py:89`: Poisson 1981, in UNESCO 1981, ref:unesco1981)."""
 - `python/tests/test_stratification.py:18`: UNESCO 1981 (ref:unesco1981), the equation of state's one-atmosphere check values.
 - `regions/columbia/biofilters.toml:12`: Upper coastal marine salinity bound, psu (ref:unesco1981).
+- `regions/ny-harbor/biofilters.toml:14`: Upper coastal marine salinity bound, psu (ref:unesco1981).
+- `regions/ny-harbor/biofilters.toml:42`: Upper coastal salinity bound, psu (ref:unesco1981).
 - `regions/rhine-meuse/biofilters.toml:12`: Upper North Sea salinity bound, psu (ref:unesco1981).
 - `regions/rhine-meuse/biofilters.toml:40`: Upper marine salinity bound, psu (ref:unesco1981).
 - `regions/sf-bay-delta/biofilters.toml:43`: Upper marine salinity bound, psu (ref:unesco1981).
@@ -6034,6 +6180,10 @@ Used in:
 - `regions/columbia/biofilters.toml:76`: Particulate methylmercury assimilation efficiency (ref:epa2001mehg).
 - `regions/columbia/biofilters.toml:78`: Slow physiological depuration rate at 20 C, 1/day (ref:epa2001mehg).
 - `regions/columbia/biofilters.toml:82`: Dry-weight screening benchmark derived from EPA 0.3 mg/kg wet criterion, ug/g dry (ref:epa2001mehg).
+- `regions/ny-harbor/biofilters.toml:76`: Dissolved methylmercury uptake rate at 20 C, L/(g dry * day) (ref:epa2001mehg).
+- `regions/ny-harbor/biofilters.toml:78`: Particulate methylmercury assimilation efficiency (ref:epa2001mehg).
+- `regions/ny-harbor/biofilters.toml:80`: Slow physiological depuration rate at 20 C, 1/day (ref:epa2001mehg).
+- `regions/ny-harbor/biofilters.toml:84`: Dry-weight screening benchmark derived from EPA 0.3 mg/kg wet criterion, ug/g dry (ref:epa2001mehg).
 - `regions/sf-bay-delta/biofilters.toml:119`: Dissolved bioavailable methylmercury uptake rate at 20 C, L/(g dry * day) (ref:epa2001mehg, ref:ullrich2001).
 - `regions/sf-bay-delta/biofilters.toml:121`: High trophic assimilation efficiency for methylmercury on organic particles (ref:epa2001mehg).
 - `regions/sf-bay-delta/biofilters.toml:123`: Very slow methylmercury depuration rate at 20 C (~139 day half-life), 1/day (ref:epa2001mehg).
@@ -6068,6 +6218,7 @@ Checked: Chapter 4 read, 1 Dec 2026
 Used in:
 
 - `regions/columbia/biofilters.toml:70`: Shellfish bacterial tissue reference threshold (ref:epa2004cso).
+- `regions/ny-harbor/biofilters.toml:72`: Shellfish bacterial tissue reference threshold (ref:epa2004cso).
 - `regions/rhine-meuse/biofilters.toml:70`: Shellfish bacterial reference threshold (ref:epa2004cso).
 - `regions/sf-bay-delta/biofilters.toml:103`: Advisory clearance reference threshold in dry tissue equivalents (ref:epa2004cso).
 - `substances/substances.toml:144`: of EPA's 10^6 to 10^9 for untreated wastewater (ref:epa2004cso, Table
@@ -6148,6 +6299,10 @@ Used in:
 - `regions/columbia/biofilters.toml:88`: Organic-carbon sorbed PFOS assimilation share (ref:epa2024pfos).
 - `regions/columbia/biofilters.toml:90`: Bivalve PFOS depuration rate at 20 C, 1/day (ref:epa2024pfos).
 - `regions/columbia/biofilters.toml:94`: Dry-weight PFOS benchmark, ug/g dry (ref:epa2024pfos).
+- `regions/ny-harbor/biofilters.toml:88`: Dissolved PFOS uptake rate at 20 C, L/(g dry * day) (ref:epa2024pfos).
+- `regions/ny-harbor/biofilters.toml:90`: Organic-carbon sorbed PFOS assimilation share (ref:epa2024pfos).
+- `regions/ny-harbor/biofilters.toml:92`: Bivalve PFOS depuration rate at 20 C, 1/day (ref:epa2024pfos).
+- `regions/ny-harbor/biofilters.toml:96`: Dry-weight PFOS benchmark, ug/g dry (ref:epa2024pfos).
 - `regions/rhine-meuse/biofilters.toml:86`: Dissolved PFOS uptake rate at 20 C, L/(g dry * day) (ref:epa2024pfos).
 - `regions/rhine-meuse/biofilters.toml:88`: Sorbed PFOS assimilation share (ref:epa2024pfos).
 - `regions/rhine-meuse/biofilters.toml:90`: Bivalve PFOS depuration rate at 20 C, 1/day (ref:epa2024pfos).
@@ -6528,7 +6683,7 @@ Used in:
 - `python/fdmr_plugins/temperature.py:7`: (ref:wu1982wind).
 - `python/fdmr_plugins/temperature.py:31`: KRAUS_TURNER_EFFICIENCY = 1.25  # Kraus-Turner surface wind-shear mixing efficiency (#297, ref:wu1982wind)
 - `tools/validation/solver/README.md:389`: The test.** Does a measured wind, or the drag of the tract's mapped weed, move the net flows round Franks Tract? The 2D block above already holds both terms, wind stress (ref:wu1982wind) and vegetatio
-- `ui/public/lab-notebook/carquinez-2x3-factorial-cudem-dam-thermal-and-rotterdam-wind-c83-c87-20261209.html:7`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-verification">← Lab workbench (141)</a><h3>On this page</h3
+- `ui/public/lab-notebook/carquinez-2x3-factorial-cudem-dam-thermal-and-rotterdam-wind-c83-c87-20261209.html:7`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-verification">← Lab workbench (142)</a><h3>On this page</h3
 - `ui/public/lab-notebook/index.html:7`: <main><section class="nb-tracks-bar" aria-label="Science tracks"><a class="nb-tcard" href="#track-overview" data-track="overview"><div class="nb-tcard-top"><span class="nb-tcard-name">Start here: Synt
 
 ## yang2019wedge

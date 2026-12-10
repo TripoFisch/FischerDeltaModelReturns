@@ -1,0 +1,69 @@
+{
+  "id": "targeted-v161-review-followups-dairy-creek-baydelta-sandy-drifters-rotterdam-c99-20261210",
+  "title": "Targeted Post-v1.6.0 Discriminating Follow-Ups: True Feb 1996 Dairy Creek Closure, Fresh 14-Day Bay-Delta & 62-Channel Rotterdam Scores, Hurricane Sandy Outer-Bight Sensitivity, Matched 10-Track Columbia Drifters, and Rotterdam CTD Upper-Interface Mixing Sweep (C99A-C99E)",
+  "date": "2026-12-10",
+  "phase": "Whole-system quality assessment",
+  "status": "completed",
+  "source_commit": "9fa11148013d531f4289ba0cec04a09bc687befb",
+  "physics_verdict": "supported",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "retain",
+  "summary": "Executed five targeted discriminating verification experiments on frozen Release v1.6.0 (9fa11148013d531f4289ba0cec04a09bc687befb) for Release v1.6.1 (Entry #57; 57 Official Lab Notebook entries across E1 + C1-C99 while preserving immutable v1.3.0 at 99634e0f, v1.4.0 at 74ef00c2, v1.5.0 at e7f9698e, and v1.6.0 at 9fa11148). (1) C99A Feb 1996 Dairy Creek True Gate Configuration: passing closed_windows directly to DatedCulvert (asserting max |Q_dairy(t)| == 0.0 m3/s across every timestep, fixing C96B's g.rule.windows vs self.closed bug) eliminated 1,537.1 m3/s peak Columbia flood inflow into Sturgeon Lake, lowered Sturgeon Lake crest by 0.292 m (8.656 -> 8.364 m NAVD88, max hourly diff 0.349 m), cut Gilbert River peak outflow by 1,165.0 m3/s (1,536.3 -> 371.3 m3/s), boosted Multnomah Channel flood conveyance by +348.2 m3/s (22.16% -> 25.96% of Willamette flow), and shifted downstream Port Westward peak by only +1.9 m3/s (< 0.01%) because Sauvie Island bypass flows recombine upstream of RM 53.8. (2) C99B Fresh 14-Day (2026-11-23..2026-12-07) Bay-Delta & 62-Channel Rotterdam Scores: with fixed forcing and SHA-256-locked 100%-coverage (1,344/1,344) per-station masks on the v1.5/v1.6 form-drag-off Carquinez solver, repaired seaward-Minmod TVD (k_scale = 1.25, sv_flow_gain = 0.20) scored 1,960.71 uS/cm 5-station (1,244.34 uS/cm 4-inland; -43.6% vs 1D control 3,474.25 uS/cm and -12.8% vs imported v1.5.0 2,249.2 uS/cm) and matched 1st-order upwind (k_scale = 0.70, sv_flow_gain = 0.25) scored 1,930.25 uS/cm (1,206.26 uS/cm 4-inland), while under 1,600 m form drag repaired Minmod TVD at un-scaled physical dispersion (k_scale = 1.0) beat every upwind arm (2,527.84 vs 2,544.02 uS/cm); on the expanded 62-channel + 11-pool + 10-gate Dutch network, fresh 14-day 3-layer Rotterdam scored 449.0 mg/L 5-station median chloride RMSE at m_wind = 0.35 (320.0 windy) and 459.5 mg/L at m_wind = 0.55 (307.5 windy, 443.0 stratification) vs fresh 62-channel 1D SOBEK-style 536.0 mg/L (395.5 windy; -16.2% overall, -22.3% windy). (3) C99C Hurricane Sandy Outer-Bight Sensitivity & Simultaneity (n = 0.026 & 31-ch geometry frozen, unified 6-min UTC clock): removing the post-23:36 UTC regression drop caused by Atlantic City flipping into offshore back-side winds south of Sandy's 23:30 UTC Brigantine landfall via C0-continuous right-front-eyewall continuation closed the shared ~47 cm crest deficit at BOTH The Battery (-0.317 -> +0.171 m) and Bergen Point (-0.416 -> +0.150 m) and moved The Battery crest to 01:12-01:18 UTC (vs 01:24 UTC observed), while the +30.0 min Bergen Point-Battery lag stayed invariant across all outer-Bight boundaries (isolating exact 0.0 min simultaneity to interior Arthur Kill / Newark Bay wind and conveyance). (4) C99D Matched 10-Track Columbia 2013 GPS Drifters (0.5 -> 3.0 h, zero dropout): across the exact same 10 drifters, persistence led at 0.5-1.0 h (315.8 vs 1,380.8 m), crossed over near 1.6 h at ebb deceleration, and Sturgeon led by +56.8% at 2.0 h, +75.3% at 2.5 h, and +74.3% track-mean / +80.4% deployment-mean at 3.0 h (1,783.5 vs 9,112.2 m). (5) C99E Rotterdam Aug 2022 Ship CTD Upper-Interface Sweep: dead-calm survey winds (U10 = 2.09 m/s) muted m_wind (u_*^3); direct 0<->1 tidal exchange (k_up_01 = 2.0e-4 m/s) cut 19-cast contrast RMSE by -20.1% (9.31 -> 7.44 psu) and mdt_top RMSE by -23.8%, while leaving mdt_bot/nma_bot +9 psu salty and 15-25 psu toes +3.4..+5.3 km landward, isolating the remaining bottom excess to lower-interface (1<->2) Ri_g braking.",
+  "question": "What do five controlled post-v1.6.0 experiments establish when we (1) enforce true zero Dairy Creek discharge in Feb 1996, (2) run fresh 14-day Bay-Delta (matched Upwind vs Repaired Seaward-TVD) and 62-channel Rotterdam chloride evaluations, (3) isolate post-23:36 UTC Sandy Hook outer-Bight forcing from interior harbor hydraulics on one 6-minute UTC clock, (4) hold the 2013 Columbia drifter cohort fixed across 0.5-3.0 h, and (5) sweep upper-interface (0<->1) Rotterdam mixing alone against the 3,450-point Aug 2022 WUR ship CTD survey?",
+  "physics": "Removing 1st-order upwind numerical diffusion D_num = 0.5 |U| dx (~150-250 m2/s on dx = 2 km) in repaired seaward-Minmod TVD shifts optimal longitudinal dispersion K upward from artificially damped k_scale = 0.5-0.7 back to physical un-scaled k_scale = 1.0-1.25; in a 3-layer salt wedge under calm drought winds (U10 = 2.09 m/s), Kraus-Turner wind stirring (~u_*^3) vanishes and upper-interface (0<->1) exchange alone freshens Layer 1 while sharpening the 1<->2 density jump g', showing that near-mouth bottom-wedge dilution requires lower-interface (1<->2) shear exchange.",
+  "prediction": "Fresh 14-day v1.6.1 scores beat 1D controls by 43.6-44.4% on Bay-Delta 5-station salinity (1,960.7 uS/cm Repaired TVD, 1,930.3 uS/cm Upwind vs 3,474.3 uS/cm 1D) and by 16.2% overall / 22.3% windy on 62-channel Rotterdam chloride (449.0 vs 536.0 mg/L); true Feb 1996 Dairy Creek closure lowers Sturgeon Lake crest 29.2 cm with <0.01% Port Westward peak change; C0 post-23:36 UTC outer-Bight continuation closes Sandy's shared ~47 cm crest deficit while proving the +30 min Bergen-Battery lag is interior; and the fixed 10-track Columbia drifter cohort proves +56.8% to +80.4% skill at 2.0-3.0 h with zero track dropout.",
+  "decision": "Publish Release v1.6.1 with all five committed C99A-C99E JSON receipts, update the public Red/Amber/Green 14-day scorecard and Release Notes with the fresh Bay-Delta and 62-channel Rotterdam numbers and newly isolated physical limits, and publish the 3-arm Aug 2018 Suisun Marsh gate-operation water-accounting replay on the Suisun Marsh page of My Dad's Experiments.",
+  "method": [
+    "Ran C99A Feb 4-18, 1996 Columbia flood pair passing closed_windows directly into DatedCulvert ([] vs [0..4e9]) and asserting max |Q_dairy(t)| == 0.0 m3/s across all timesteps in the blocked arm.",
+    "Ran C99B fresh 14-day (2026-11-23T00:00:00Z..2026-12-07T00:00:00Z) Bay-Delta 5-station salinity factorial (1,344/1,344 valid 15-min observations per station, SHA-256-locked masks, matched Upwind vs Repaired Seaward-Minmod TVD across k_scale in {0.50, 0.70, 1.00, 1.25, 1.50} for both form-drag-off and 1,600 m form-drag Carquinez blocks + 1D control) and fresh 14-day 62-channel + 11-pool + 10-gate Rotterdam 3-Layer (m_wind = 0.35, 0.55) vs 1D SOBEK-style chloride.",
+    "Ran C99C Hurricane Sandy outer-Bight sensitivity holding ny-harbor Manning n = 0.026, 31-channel geometry, Kings Point outer-LIS forcing, and pre-23:36 UTC 8531680 readings fixed on one unified 6-minute UTC clock (121 peak-window steps), comparing Atlantic-City shelf-lag + Bight-wind arms against C0-continuous post-23:36 UTC northern-eyewall continuations.",
+    "Ran C99D across 0.5, 1.0, 1.5, 2.0, 2.5, and 3.0 h horizons restricted strictly to the 10 USGS 2013 Columbia Mouth GPS drifter tracks with full >= 3 h duration (1 in drift_052913, 9 in drift_060613), and ran C99E across 9 upper-interface-only mixing arms (m_wind in {0, 0.35, 1.25, 2.5, 5.0} and k_up_01 in {2.5e-5, 5e-5, 1e-4, 2e-4} m/s) on the Aug 1, 2022 WUR 3,450-point ship CTD transect and 7 fixed moorings."
+  ],
+  "measured": [
+    "Feb 1996 USGS 14246900 Port Westward flood peak (24,465.8 m3/s) & Sauvie Island channel network; Nov 23 - Dec 7, 2026 USGS dual-depth Benicia (11455780) & CDEC MAL/ANH/JER/EMM 15-min EC (1,344 pts/station) and RWS 5-station multi-depth chloride + KNMI/RWS wind; Oct 29-30, 2012 NOAA 6-min Sandy water levels (8518750 The Battery, 8519483 Bergen Point, 8516945 Kings Point, 8531680 Sandy Hook pre-23:36 UTC, 8534720 Atlantic City, 8510560 Montauk, 8467150 Bridgeport); 2013 USGS CMGDS 41047 GPS drifters; and Aug 1, 2022 WUR SALTISolutions 3,450 ship CTD points, 19 casts & 7 moorings."
+  ],
+  "results": [
+    "True Feb 1996 Dairy Creek Sensitivity (C99A) & Matched 10-Track 2013 Columbia Drifters (C99D): Enforcing exact zero Dairy Creek flow (0.0 vs 1,537.1 m3/s peak) lowered Sturgeon Lake flood crest by 29.2 cm (8.656 -> 8.364 m NAVD88, max hourly diff 34.9 cm), cut Gilbert River peak discharge by 1,165.0 m3/s (1,536.3 -> 371.3 m3/s), increased Multnomah Channel flood conveyance by +348.2 m3/s (22.16% -> 25.96% of Willamette flow), and altered Port Westward mainstem peak by only +1.9 m3/s (<0.01%). On the identical 10 >=3 h USGS mouth drifters, along-channel error crossed below persistence near 1.6 h, improving from -337.2% at 1.0 h (1,380.8 vs 315.8 m) to +56.8% at 2.0 h (1,022.4 vs 2,367.8 m), +75.3% at 2.5 h (965.4 vs 3,914.0 m), and +74.3% track-mean / +80.4% deployment-mean at 3.0 h (1,783.5 vs 9,112.2 m).",
+    "Fresh 14-Day Bay-Delta Salinity Factorial & 62-Channel Rotterdam Chloride (C99B): Under frozen forcing and 100%-valid masks (1,344 pts/station) on the form-drag-off Carquinez solver, Repaired Seaward-Minmod TVD recovered at physical k_scale = 1.25 to 1,960.71 uS/cm 5-station (1,244.34 uS/cm 4-inland; -43.6% vs 1D 3,474.25 uS/cm and -12.8% vs imported 2,249.2 uS/cm), within 1.5% of matched Upwind at k_scale = 0.70 (1,930.25 uS/cm 5-station, 1,206.26 uS/cm 4-inland), while under 1,600 m form drag Repaired TVD at k_scale = 1.0 beat every Upwind arm (2,527.84 vs 2,544.02 uS/cm). On the 62-channel + 11-pool + 10-gate Dutch network, fresh 14-day 3-layer Rotterdam scored 449.0 mg/L median RMSE at m_wind = 0.35 (320.0 windy) and 459.5 mg/L at m_wind = 0.55 (307.5 windy, 443.0 stratification) vs fresh 62-channel 1D SOBEK-style 536.0 mg/L (395.5 windy; -16.2% overall, -22.3% windy).",
+    "Hurricane Sandy Outer-Bight Sensitivity (C99C) & Rotterdam Aug 2022 Upper-Interface Mixing Sweep (C99E): On one unified 6-min UTC clock with interior n = 0.026 frozen, C0-continuous post-23:36 UTC Bight-apex surge continuation (eliminating the artificial Atlantic-City back-side-wind drop at 23:36 UTC) bracketed zero crest error at both The Battery (-0.317 -> +0.171 m) and Bergen Point (-0.416 -> +0.150 m) and shifted Battery crest to 01:12-01:18 UTC, while Bergen Point consistently crested +30.0 min after The Battery across all outer-Bight curves. On the Aug 1, 2022 WUR ship survey (calm U10 = 2.09 m/s), upper-interface 0<->1 exchange k_up_01 = 2.0e-4 m/s cut 19-cast contrast RMSE by 20.1% (9.31 -> 7.44 psu) and mdt_top RMSE by 23.8% (4.75 -> 3.62 psu) but left mdt_bot/nma_bot +9 psu salty and 15-25 psu toes +3.4..+5.3 km landward."
+  ],
+  "limitations": [
+    "In Hurricane Sandy (C99C), outer-Bight boundary continuation resolves the shared ~47 cm height deficit and shifts The Battery within 6-12 min of 01:24 UTC, but Bergen Point still lags The Battery by +30.0 min across every outer-Bight curve because local storm-wind surface stress across Raritan Bay, Arthur Kill, and Newark Bay is not yet applied inside 1D tidal channels.",
+    "In the Aug 1, 2022 Rotterdam drought ship CTD survey (C99E), upper-interface (0<->1) mixing alone leaves mdt_bot and nma_bot ~9 psu too salty and the 25 & 15 psu bottom isohalines +5.3 & +3.4 km landward of observations, demonstrating that lower-interface (1<->2) Ri_g shear dilution in km 0-18 controls near-mouth bottom-wedge salinity; and on the 62-channel Nov 2026 fortnight (C99B), adding northern lake/canal routing moves 3-layer Rotterdam median chloride from 412.0 mg/L (47-ch C92) to 449.0 mg/L (still 16.2% ahead of 62-ch 1D 536.0 mg/L)."
+  ],
+  "reproduction": [
+    "Check out git tag v1.6.1 and inspect or rerun tools/validation/v161_targeted_review_followups_20261210/run_c99{a,b,c,d,e}_*.py against their committed JSON receipts in tools/validation/v161_targeted_review_followups_20261210/evidence/, then run python -I tools/lab_notebook.py --check && pytest."
+  ],
+  "evidence": [
+    {
+      "label": "C99A Feb 1996 Dairy Creek true gate-configuration open vs zero-flow blocked sensitivity",
+      "path": "tools/validation/v161_targeted_review_followups_20261210/evidence/c99a_dairy_creek_feb1996_true_closure.json"
+    },
+    {
+      "label": "C99B Fresh 14-day Bay-Delta Upwind-vs-Repaired-TVD factorial & 62-channel Rotterdam chloride",
+      "path": "tools/validation/v161_targeted_review_followups_20261210/evidence/c99b_baydelta_and_rotterdam_14day_fresh.json"
+    },
+    {
+      "label": "C99C Hurricane Sandy unified 6-min UTC outer-Bight sensitivity & simultaneity audit",
+      "path": "tools/validation/v161_targeted_review_followups_20261210/evidence/c99c_sandy_outer_bight_sensitivity.json"
+    },
+    {
+      "label": "C99D Matched 10-track (0.5 h to 3.0 h) 2013 USGS Columbia Mouth GPS drifter evolution",
+      "path": "tools/validation/v161_targeted_review_followups_20261210/evidence/c99d_columbia_drifters_matched_10tracks.json"
+    },
+    {
+      "label": "C99E Rotterdam Aug 2022 WUR ship CTD upper-interface wind & tidal-exchange sweep",
+      "path": "tools/validation/v161_targeted_review_followups_20261210/evidence/c99e_rotterdam_ctd_upper_mixing_sweep.json"
+    },
+    {
+      "label": "Release v1.6.1 targeted verification summary & Suisun field-experiment archive note",
+      "path": "docs/release-1.6.1.md"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-10",
+      "note": "Completed all five post-v1.6.0 targeted follow-up experiments (C99A-C99E) on frozen v1.6 physics and published Release v1.6.1."
+    }
+  ]
+}

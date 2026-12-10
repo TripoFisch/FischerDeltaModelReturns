@@ -1,10 +1,10 @@
 # What this version actually models
 
-Reviewed against the source and regional settings on **10 December 2026** (Release [`v1.6.0`](release-1.6.md), preserving immutable [`v1.5.0`](release-1.5.md) at `e7f9698e`, [`v1.4.0`](release-1.4.md) at `74ef00c2`, and [`v1.3.0`](release-1.3.md) at `99634e0f`). This
+Reviewed against the source and regional settings on **10 December 2026** (Release [`v1.6.1`](release-1.6.1.md), building atop immutable [`v1.6.0`](release-1.6.md) at `9fa11148`, [`v1.5.0`](release-1.5.md) at `e7f9698e`, [`v1.4.0`](release-1.4.md) at `74ef00c2`, and [`v1.3.0`](release-1.3.md) at `99634e0f`). This
 page separates the default model, selectable alternatives and research. A feature
 being present in the repository is not proof that a published cycle used it:
 inspect that cycle's `index.json`, model-version selection and input provenance.
-Historical experiments and the 56-study `v1.6.0` program (`E1` + `C1–C98`) remain in the
+Historical experiments and the 57-study `v1.6.1` program (`E1` + `C1–C99`) remain in the
 [public lab notebook](https://tripofisch.com/sturgeon/lab-notebook/) and plain-English [release notes](https://tripofisch.com/sturgeon/release-notes/).
 
 ## Defaults and alternatives

@@ -31,12 +31,12 @@
         reverse_proxy 192.168.5.231:8091
     }
     # New York Harbor (#302): opens directly at the Brooklyn Bridge over the East River strait.
-    redir /sturgeon/ny-harbor /sturgeon/ny-harbor/?region=ny-harbor#view=11.8/40.7061/-73.9969 308
+    redir /sturgeon/ny-harbor /sturgeon/ny-harbor/?region=ny-harbor 308
     @sturgeon_ny_bare {
         path /sturgeon/ny-harbor/
         not query region=*
     }
-    redir @sturgeon_ny_bare /sturgeon/ny-harbor/?region=ny-harbor#view=11.8/40.7061/-73.9969 302
+    redir @sturgeon_ny_bare /sturgeon/ny-harbor/?region=ny-harbor 302
     handle_path /sturgeon/ny-harbor/* {
         reverse_proxy 192.168.5.231:8091
     }

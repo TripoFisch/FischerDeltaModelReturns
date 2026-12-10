@@ -462,6 +462,263 @@ Every number the model is set with: in each region's settings and among the mode
 | [886](../regions/columbia/tidal.toml#L886) | `gates[2]`<br>`closed_windows[1].start_s` | `825638400` | Blocked by sediment deposited during the Feb 1996 flood until reopened 15 Nov 2018: |
 | [886](../regions/columbia/tidal.toml#L886) | `gates[2]`<br>`closed_windows[1].end_s` | `1542240000` | Blocked by sediment deposited during the Feb 1996 flood until reopened 15 Nov 2018: |
 
+## Region ny-harbor
+
+### biofilters.toml
+
+| Where | Setting | Value | Note and source |
+| --- | --- | --- | --- |
+| [13](../regions/ny-harbor/biofilters.toml#L13) | `guilds.eastern_oyster_reefs`<br>`salinity_min_psu` | `7.0` | Mesohaline-to-polyhaline valve-open lower salinity threshold, psu ([venice1958](references.md#venice1958)). |
+| [15](../regions/ny-harbor/biofilters.toml#L15) | `guilds.eastern_oyster_reefs`<br>`salinity_max_psu` | `34.0` | Upper coastal marine salinity bound, psu ([unesco1981](references.md#unesco1981)). |
+| [17](../regions/ny-harbor/biofilters.toml#L17) | `guilds.eastern_oyster_reefs`<br>`max_bed_shear_pa` | `11.0` | Reef shell-matrix bed-shear tolerance in harbor straits, Pa ([chow1959](references.md#chow1959)). |
+| [19](../regions/ny-harbor/biofilters.toml#L19) | `guilds.eastern_oyster_reefs`<br>`max_air_exposure_hours_24h` | `5.0` | Intertidal reef daily air-exposure ceiling over 24 h, hours (#296). |
+| [21](../regions/ny-harbor/biofilters.toml#L21) | `guilds.eastern_oyster_reefs`<br>`max_biomass_g_dry_m2` | `32.0` | Restored reef dry-tissue standing biomass ceiling, g dry/m2 ([chapra1997](references.md#chapra1997)). |
+| [23](../regions/ny-harbor/biofilters.toml#L23) | `guilds.eastern_oyster_reefs`<br>`clearance_m3_g_day_20c` | `0.12` | Specific clearance rate at 20 C, m3/(g dry * day) ([chapra1997](references.md#chapra1997)). |
+| [25](../regions/ny-harbor/biofilters.toml#L25) | `guilds.eastern_oyster_reefs`<br>`ingestion_g_g_day_20c` | `0.16` | Specific particle ingestion rate at 20 C, g/(g dry * day) ([presser2013se](references.md#presser2013se)). |
+| [27](../regions/ny-harbor/biofilters.toml#L27) | `guilds.eastern_oyster_reefs`<br>`pseudofeces_ssc_mg_l` | `175.0` | Pseudofeces suspended-sediment threshold, mg/L ([partheniades1965](references.md#partheniades1965)). |
+| [29](../regions/ny-harbor/biofilters.toml#L29) | `guilds.eastern_oyster_reefs`<br>`hypoxia_do_mg_l` | `2.0` | Hypoxic valve-closure threshold, mg/L ([chapra1997](references.md#chapra1997)). |
+| [31](../regions/ny-harbor/biofilters.toml#L31) | `guilds.eastern_oyster_reefs`<br>`drought_recruitment_sensitivity` | `0.45` | Low-flow drought expands mesohaline recruitment up the Tappan Zee (#294). |
+| [33](../regions/ny-harbor/biofilters.toml#L33) | `guilds.eastern_oyster_reefs`<br>`oni_recruitment_sensitivity` | `0.08` | Mild warm-anomaly winter survival response per degC ONI (#294, [cpc_enso](references.md#cpc_enso)). |
+| [41](../regions/ny-harbor/biofilters.toml#L41) | `guilds.raritan_hard_clam`<br>`salinity_min_psu` | `15.0` | Polyhaline lower salinity limit for active pumping, psu ([venice1958](references.md#venice1958)). |
+| [43](../regions/ny-harbor/biofilters.toml#L43) | `guilds.raritan_hard_clam`<br>`salinity_max_psu` | `35.0` | Upper coastal salinity bound, psu ([unesco1981](references.md#unesco1981)). |
+| [45](../regions/ny-harbor/biofilters.toml#L45) | `guilds.raritan_hard_clam`<br>`max_bed_shear_pa` | `6.5` | Soft-sediment bay-floor scour ceiling, Pa ([chow1959](references.md#chow1959)). |
+| [47](../regions/ny-harbor/biofilters.toml#L47) | `guilds.raritan_hard_clam`<br>`max_air_exposure_hours_24h` | `3.5` | Subtidal/low-intertidal air-exposure limit over 24 h, hours (#296). |
+| [49](../regions/ny-harbor/biofilters.toml#L49) | `guilds.raritan_hard_clam`<br>`max_biomass_g_dry_m2` | `24.0` | Standing dry-tissue biomass in Raritan/Jamaica Bay flats, g dry/m2 ([presser2013se](references.md#presser2013se)). |
+| [51](../regions/ny-harbor/biofilters.toml#L51) | `guilds.raritan_hard_clam`<br>`clearance_m3_g_day_20c` | `0.075` | Specific clearance rate at 20 C, m3/(g dry * day) ([chapra1997](references.md#chapra1997)). |
+| [53](../regions/ny-harbor/biofilters.toml#L53) | `guilds.raritan_hard_clam`<br>`ingestion_g_g_day_20c` | `0.13` | Specific particle ingestion rate at 20 C, g/(g dry * day) ([presser2013se](references.md#presser2013se)). |
+| [55](../regions/ny-harbor/biofilters.toml#L55) | `guilds.raritan_hard_clam`<br>`pseudofeces_ssc_mg_l` | `160.0` | Pseudofeces suspended-sediment threshold, mg/L ([partheniades1965](references.md#partheniades1965)). |
+| [57](../regions/ny-harbor/biofilters.toml#L57) | `guilds.raritan_hard_clam`<br>`hypoxia_do_mg_l` | `2.2` | Hypoxic valve-closure threshold, mg/L ([chapra1997](references.md#chapra1997)). |
+| [59](../regions/ny-harbor/biofilters.toml#L59) | `guilds.raritan_hard_clam`<br>`drought_recruitment_sensitivity` | `0.3` | Drought salinity stability benefit in lower bays (#294). |
+| [61](../regions/ny-harbor/biofilters.toml#L61) | `guilds.raritan_hard_clam`<br>`oni_recruitment_sensitivity` | `0.02` | Neutral large-scale ENSO sensitivity (#294, [cpc_enso](references.md#cpc_enso)). |
+| [65](../regions/ny-harbor/biofilters.toml#L65) | `pollutants.bacteria`<br>`ku_l_g_day_20c` | `0.48` | CSO/stormwater bacterial accumulation rate at 20 C, L/(g dry * day) ([mancini1978](references.md#mancini1978)). |
+| [67](../regions/ny-harbor/biofilters.toml#L67) | `pollutants.bacteria`<br>`assimilation_efficiency` | `0.35` | Particulate bacterial assimilation share ([mancini1978](references.md#mancini1978)). |
+| [69](../regions/ny-harbor/biofilters.toml#L69) | `pollutants.bacteria`<br>`ke_per_day_20c` | `0.6` | Clean-water bacterial depuration rate at 20 C, 1/day ([mancini1978](references.md#mancini1978)). |
+| [71](../regions/ny-harbor/biofilters.toml#L71) | `pollutants.bacteria`<br>`theta` | `1.07` | Arrhenius temperature factor ([mancini1978](references.md#mancini1978)). |
+| [73](../regions/ny-harbor/biofilters.toml#L73) | `pollutants.bacteria`<br>`criterion_ug_g_dry` | `2.3` | Shellfish bacterial tissue reference threshold ([epa2004cso](references.md#epa2004cso)). |
+| [77](../regions/ny-harbor/biofilters.toml#L77) | `pollutants.methylmercury`<br>`ku_l_g_day_20c` | `0.18` | Dissolved methylmercury uptake rate at 20 C, L/(g dry * day) ([epa2001mehg](references.md#epa2001mehg)). |
+| [79](../regions/ny-harbor/biofilters.toml#L79) | `pollutants.methylmercury`<br>`assimilation_efficiency` | `0.78` | Particulate methylmercury assimilation efficiency ([epa2001mehg](references.md#epa2001mehg)). |
+| [81](../regions/ny-harbor/biofilters.toml#L81) | `pollutants.methylmercury`<br>`ke_per_day_20c` | `0.005` | Slow physiological depuration rate at 20 C, 1/day ([epa2001mehg](references.md#epa2001mehg)). |
+| [83](../regions/ny-harbor/biofilters.toml#L83) | `pollutants.methylmercury`<br>`theta` | `1.05` | Arrhenius temperature coefficient ([ullrich2001](references.md#ullrich2001)). |
+| [85](../regions/ny-harbor/biofilters.toml#L85) | `pollutants.methylmercury`<br>`criterion_ug_g_dry` | `1.5` | Dry-weight screening benchmark derived from EPA 0.3 mg/kg wet criterion, ug/g dry ([epa2001mehg](references.md#epa2001mehg)). |
+| [89](../regions/ny-harbor/biofilters.toml#L89) | `pollutants.pfos`<br>`ku_l_g_day_20c` | `0.22` | Dissolved PFOS uptake rate at 20 C, L/(g dry * day) ([epa2024pfos](references.md#epa2024pfos)). |
+| [91](../regions/ny-harbor/biofilters.toml#L91) | `pollutants.pfos`<br>`assimilation_efficiency` | `0.45` | Organic-carbon sorbed PFOS assimilation share ([epa2024pfos](references.md#epa2024pfos)). |
+| [93](../regions/ny-harbor/biofilters.toml#L93) | `pollutants.pfos`<br>`ke_per_day_20c` | `0.08` | Bivalve PFOS depuration rate at 20 C, 1/day ([epa2024pfos](references.md#epa2024pfos)). |
+| [95](../regions/ny-harbor/biofilters.toml#L95) | `pollutants.pfos`<br>`theta` | `1.04` | Arrhenius temperature coefficient ([chapra1997](references.md#chapra1997)). |
+| [97](../regions/ny-harbor/biofilters.toml#L97) | `pollutants.pfos`<br>`criterion_ug_g_dry` | `1.0` | Dry-weight PFOS benchmark, ug/g dry ([epa2024pfos](references.md#epa2024pfos)). |
+| [101](../regions/ny-harbor/biofilters.toml#L101) | `pollutants.pah_hydrocarbons`<br>`ku_l_g_day_20c` | `0.31` | Fuel/harbor hydrocarbon uptake rate at 20 C, L/(g dry * day) ([fingas2013](references.md#fingas2013)). |
+| [103](../regions/ny-harbor/biofilters.toml#L103) | `pollutants.pah_hydrocarbons`<br>`assimilation_efficiency` | `0.38` | Particulate oil-droplet assimilation share ([etkin2007](references.md#etkin2007)). |
+| [105](../regions/ny-harbor/biofilters.toml#L105) | `pollutants.pah_hydrocarbons`<br>`ke_per_day_20c` | `0.06` | Clean-water hydrocarbon depuration rate at 20 C, 1/day ([etkin2007](references.md#etkin2007)). |
+| [107](../regions/ny-harbor/biofilters.toml#L107) | `pollutants.pah_hydrocarbons`<br>`theta` | `1.05` | Arrhenius temperature coefficient ([chapra1997](references.md#chapra1997)). |
+| [109](../regions/ny-harbor/biofilters.toml#L109) | `pollutants.pah_hydrocarbons`<br>`criterion_ug_g_dry` | `5.0` | Hydrocarbon tainting benchmark, ug/g dry ([noaa2002fate](references.md#noaa2002fate)). |
+| [113](../regions/ny-harbor/biofilters.toml#L113) | `marshes`<br>`nitrate_k20_m_yr` | `32.0` | Jamaica Bay & Meadowlands Spartina wetland nitrate uptake at 20 C, m/yr ([kadlec2009](references.md#kadlec2009)). |
+| [115](../regions/ny-harbor/biofilters.toml#L115) | `marshes`<br>`nitrate_theta` | `1.102` | Temperature factor for wetland nitrate removal ([kadlec2009](references.md#kadlec2009)). |
+| [117](../regions/ny-harbor/biofilters.toml#L117) | `marshes`<br>`phosphate_k20_m_yr` | `10.5` | Wetland phosphorus areal uptake rate at 20 C, m/yr ([kadlec2016](references.md#kadlec2016)). |
+| [119](../regions/ny-harbor/biofilters.toml#L119) | `marshes`<br>`phosphate_theta` | `1.012` | Temperature factor for wetland phosphorus removal ([kadlec2016](references.md#kadlec2016)). |
+| [121](../regions/ny-harbor/biofilters.toml#L121) | `marshes`<br>`tides_per_day` | `1.932` | Semidiurnal tidal exchange cycles per solar day ([godin1972](references.md#godin1972)). |
+
+### fishing.toml
+
+| Where | Setting | Value | Note and source |
+| --- | --- | --- | --- |
+| [11](../regions/ny-harbor/fishing.toml#L11) | `hudson_striped_bass`<br>`monthly_season` | `[0.05, 0.05, 0.25, 0.9, 1.0, 0.75, 0.45, 0.4, 0.7, 0.95, 1.0, 0.3]` | Spring spawning run up the Hudson (April-May) and autumn blitz in the Harbor/Narrows (Oct-Nov) ([leggett1972](references.md#leggett1972)). |
+| [13](../regions/ny-harbor/fishing.toml#L13) | `hudson_striped_bass`<br>`closed_months` | `[1, 2, 3]` | Winter dormancy months in coastal/marine waters ([leggett1972](references.md#leggett1972)). |
+| [15](../regions/ny-harbor/fishing.toml#L15) | `hudson_striped_bass`<br>`migration_months` | `[4, 5, 10, 11]` | Spring upriver spawning and fall coastal out-migration peaks ([leggett1972](references.md#leggett1972)). |
+| [17](../regions/ny-harbor/fishing.toml#L17) | `hudson_striped_bass`<br>`temperature_bands[1].below` | `8.0` | Striped bass optimal foraging and spawning thermal bands in degC ([chapra1997](references.md#chapra1997)). |
+| [17](../regions/ny-harbor/fishing.toml#L17) | `hudson_striped_bass`<br>`temperature_bands[1].score` | `0.35` | Striped bass optimal foraging and spawning thermal bands in degC ([chapra1997](references.md#chapra1997)). |
+| [17](../regions/ny-harbor/fishing.toml#L17) | `hudson_striped_bass`<br>`temperature_bands[2].below` | `20.0` | Striped bass optimal foraging and spawning thermal bands in degC ([chapra1997](references.md#chapra1997)). |
+| [17](../regions/ny-harbor/fishing.toml#L17) | `hudson_striped_bass`<br>`temperature_bands[2].score` | `1.0` | Striped bass optimal foraging and spawning thermal bands in degC ([chapra1997](references.md#chapra1997)). |
+| [17](../regions/ny-harbor/fishing.toml#L17) | `hudson_striped_bass`<br>`temperature_bands[3].below` | `24.0` | Striped bass optimal foraging and spawning thermal bands in degC ([chapra1997](references.md#chapra1997)). |
+| [17](../regions/ny-harbor/fishing.toml#L17) | `hudson_striped_bass`<br>`temperature_bands[3].score` | `0.6` | Striped bass optimal foraging and spawning thermal bands in degC ([chapra1997](references.md#chapra1997)). |
+| [17](../regions/ny-harbor/fishing.toml#L17) | `hudson_striped_bass`<br>`temperature_bands[4].below` | `99.0` | Striped bass optimal foraging and spawning thermal bands in degC ([chapra1997](references.md#chapra1997)). |
+| [17](../regions/ny-harbor/fishing.toml#L17) | `hudson_striped_bass`<br>`temperature_bands[4].score` | `0.2` | Striped bass optimal foraging and spawning thermal bands in degC ([chapra1997](references.md#chapra1997)). |
+| [24](../regions/ny-harbor/fishing.toml#L24) | `hudson_striped_bass`<br>`salinity_bands[1].below` | `1.0` | Fresh spawning reach to marine Harbor rips salinity bands, psu ([venice1958](references.md#venice1958)). |
+| [24](../regions/ny-harbor/fishing.toml#L24) | `hudson_striped_bass`<br>`salinity_bands[1].score` | `0.85` | Fresh spawning reach to marine Harbor rips salinity bands, psu ([venice1958](references.md#venice1958)). |
+| [24](../regions/ny-harbor/fishing.toml#L24) | `hudson_striped_bass`<br>`salinity_bands[1].score_in_migration` | `1.0` | Fresh spawning reach to marine Harbor rips salinity bands, psu ([venice1958](references.md#venice1958)). |
+| [24](../regions/ny-harbor/fishing.toml#L24) | `hudson_striped_bass`<br>`salinity_bands[2].below` | `25.0` | Fresh spawning reach to marine Harbor rips salinity bands, psu ([venice1958](references.md#venice1958)). |
+| [24](../regions/ny-harbor/fishing.toml#L24) | `hudson_striped_bass`<br>`salinity_bands[2].score` | `1.0` | Fresh spawning reach to marine Harbor rips salinity bands, psu ([venice1958](references.md#venice1958)). |
+| [24](../regions/ny-harbor/fishing.toml#L24) | `hudson_striped_bass`<br>`salinity_bands[2].score_in_migration` | `0.95` | Fresh spawning reach to marine Harbor rips salinity bands, psu ([venice1958](references.md#venice1958)). |
+| [24](../regions/ny-harbor/fishing.toml#L24) | `hudson_striped_bass`<br>`salinity_bands[3].below` | `99.0` | Fresh spawning reach to marine Harbor rips salinity bands, psu ([venice1958](references.md#venice1958)). |
+| [24](../regions/ny-harbor/fishing.toml#L24) | `hudson_striped_bass`<br>`salinity_bands[3].score` | `0.9` | Fresh spawning reach to marine Harbor rips salinity bands, psu ([venice1958](references.md#venice1958)). |
+| [24](../regions/ny-harbor/fishing.toml#L24) | `hudson_striped_bass`<br>`salinity_bands[3].score_in_migration` | `0.85` | Fresh spawning reach to marine Harbor rips salinity bands, psu ([venice1958](references.md#venice1958)). |
+| [39](../regions/ny-harbor/fishing.toml#L39) | `hudson_striped_bass.evolutionary_cues`<br>`post_scour_window_days` | `[2.0, 18.0]` | Post-freshet spawning window in upper tidal Hudson, days (#294). |
+| [41](../regions/ny-harbor/fishing.toml#L41) | `hudson_striped_bass.evolutionary_cues`<br>`optic_ssc_mg_l` | `[8.0, 75.0, 200.0]` | Optic turbidity strike band in East River / Narrows rips [clear, prime, mud_blowout], mg/L ([cloern1987](references.md#cloern1987)). |
+| [43](../regions/ny-harbor/fishing.toml#L43) | `hudson_striped_bass.evolutionary_cues`<br>`bite_current_m_s` | `[0.35, 1.8]` | Strong tidal-strait current feeding window (Hell Gate, Brooklyn Bridge, Narrows), m/s ([chow1959](references.md#chow1959)). |
+| [45](../regions/ny-harbor/fishing.toml#L45) | `hudson_striped_bass.evolutionary_cues`<br>`min_do_mg_l` | `5.5` | Minimum dissolved oxygen for active striped bass blitzing, mg/L ([chapra1997](references.md#chapra1997)). |
+| [47](../regions/ny-harbor/fishing.toml#L47) | `hudson_striped_bass.evolutionary_cues`<br>`oni_sensitivity` | `-0.05` | Mild large-scale climate sensitivity (#294, [cpc_enso](references.md#cpc_enso)). |
+| [49](../regions/ny-harbor/fishing.toml#L49) | `hudson_striped_bass.evolutionary_cues`<br>`upwelling_sensitivity` | `0.12` | Coastal menhaden productivity factor (#294). |
+| [51](../regions/ny-harbor/fishing.toml#L51) | `hudson_striped_bass.evolutionary_cues`<br>`drought_sensitivity` | `-0.18` | Low-freshet drought reduces Hudson year-class recruitment (#294). |
+| [53](../regions/ny-harbor/fishing.toml#L53) | `hudson_striped_bass.evolutionary_cues`<br>`floodplain_prey_boost` | `0.2` | Estuarine forage pulse boost (#294). |
+| [61](../regions/ny-harbor/fishing.toml#L61) | `atlantic_sturgeon_hudson`<br>`months` | `[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]` | Year-round benthic presence between Haverstraw Bay overwintering/staging and Hyde Park spawning grounds ([heublein2017](references.md#heublein2017)). |
+| [63](../regions/ny-harbor/fishing.toml#L63) | `atlantic_sturgeon_hudson`<br>`temperature_c` | `[2.0, 25.0]` | Thermal habitat envelope, degC ([patton2020](references.md#patton2020)). |
+| [65](../regions/ny-harbor/fishing.toml#L65) | `atlantic_sturgeon_hudson`<br>`salinity_psu` | `[0.0, 34.0]` | Fresh spawning reach to marine Harbor envelope, psu ([venice1958](references.md#venice1958)). |
+
+### region.toml
+
+| Where | Setting | Value | Note and source |
+| --- | --- | --- | --- |
+| | **`reaches[1]`** | | ---- The non-tidal river reach: the Passaic River from Chatham (USGS 01379500) past Pine Brook (01381900) and Little Falls (01389500) to Dundee Dam, where it enters the tidal Passaic and Newark Bay (`passaic-top`, junction 17 below). Geometry from USGS NLDI / NHDPlus main stem, channel shapes from surveyed USGS field measurements, matching Columbia's non-tidal Willamette reach. |
+| [44](../regions/ny-harbor/region.toml#L44) | `reaches[1]`<br>`bed_slope` | `0.000694` | NHDPlus V2 slope, length-weighted over 65 flowlines, 83.5 km down from COMID 6250836 (reach 83.0 km; [nhdplus](references.md#nhdplus)), read 2026-12-09 |
+| [45](../regions/ny-harbor/region.toml#L45) | `reaches[1]`<br>`certainty.solid_days` | `1` | certainty 1 for a day (release held past last reading), falling to 0.2 at day 14 (specification 8.2) |
+| [45](../regions/ny-harbor/region.toml#L45) | `reaches[1]`<br>`certainty.floor` | `0.2` | certainty 1 for a day (release held past last reading), falling to 0.2 at day 14 (specification 8.2) |
+| | **`reaches[2]`** | | See the note on `reaches[1]`. |
+| [52](../regions/ny-harbor/region.toml#L52) | `reaches[2]`<br>`certainty.solid_days` | `2` | certainty 1 for two days (NOAA tide prediction plus 24 h residual), falling to 0.2 at day 14 (specification 8.2, docs/specification.md) |
+| [52](../regions/ny-harbor/region.toml#L52) | `reaches[2]`<br>`certainty.floor` | `0.2` | certainty 1 for two days (NOAA tide prediction plus 24 h residual), falling to 0.2 at day 14 (specification 8.2, docs/specification.md) |
+| | **`schedule`** | | Staggered >= 7 minutes from all other live regions (:20 sf-bay-delta, :35 columbia, :50 rhine-meuse, :56 test-colorado, and :05 nightlies). 05:12 UTC = 00:12 EST. |
+| [165](../regions/ny-harbor/region.toml#L165) | `schedule`<br>`hourly.minute` | `12` |  |
+| [165](../regions/ny-harbor/region.toml#L165) | `schedule`<br>`hourly.skip_hours` | `[5]` |  |
+| [166](../regions/ny-harbor/region.toml#L166) | `schedule`<br>`nightly.minute` | `12` |  |
+| [166](../regions/ny-harbor/region.toml#L166) | `schedule`<br>`nightly.hours` | `[5]` |  |
+
+### tidal.toml
+
+| Where | Setting | Value | Note and source |
+| --- | --- | --- | --- |
+| [30](../regions/ny-harbor/tidal.toml#L30) | `network`<br>`bank_m` | `50` | continuous high ground above top defining a bank, m (regions/columbia/tidal.toml) |
+| [32](../regions/ny-harbor/tidal.toml#L32) | `network`<br>`dx_m` | `1200` | computational spacing in harbor channels, m (FDMR's choice: >=50 points per tidal wavelength, [dsm2](references.md#dsm2)) |
+| [33](../regions/ny-harbor/tidal.toml#L33) | `network`<br>`half_m` | `1800` | default half-transect width across harbor channels, m (FDMR's choice) |
+| [34](../regions/ny-harbor/tidal.toml#L34) | `network`<br>`step_m` | `25` | cross-section bed sample interval, m (regions/columbia/tidal.toml) |
+| [35](../regions/ny-harbor/tidal.toml#L35) | `network`<br>`top` | `5.0` | cross-section bankfull table ceiling on NAVD88, m (above Hurricane Sandy's +3.44 m Battery crest, [noaa_coops](references.md#noaa_coops)) |
+| [36](../regions/ny-harbor/tidal.toml#L36) | `network`<br>`bed_max` | `-2.5` | maximum accepted thalweg invert rejecting highway bridge decks and unpenetrated LiDAR water-surface returns, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [37](../regions/ny-harbor/tidal.toml#L37) | `network`<br>`dt_s` | `300` | implicit Preissmann solver timestep, s ([dsm2](references.md#dsm2)) |
+| [38](../regions/ny-harbor/tidal.toml#L38) | `network`<br>`theta` | `0.6` | Preissmann time-weighting factor ([dsm2](references.md#dsm2)) |
+| [39](../regions/ny-harbor/tidal.toml#L39) | `network`<br>`manning` | `0.026` | carried over unchanged from Rhine-Meuse and Columbia (regions/rhine-meuse/tidal.toml) |
+| | **`channels[1]`** | | ---- Channels: Lower Bay, Raritan Bay, & Jamaica Bay ---- |
+| [211](../regions/ny-harbor/tidal.toml#L211) | `channels[1]`<br>`half_m` | `3200` | wide Lower NY Bay entrance transect, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [212](../regions/ny-harbor/tidal.toml#L212) | `channels[1]`<br>`top` | `4.5` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[2]`** | | See the note on `channels[1]`. |
+| [220](../regions/ny-harbor/tidal.toml#L220) | `channels[2]`<br>`half_m` | `900` | Rockaway Inlet throat half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [221](../regions/ny-harbor/tidal.toml#L221) | `channels[2]`<br>`top` | `4.2` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[3]`** | | See the note on `channels[1]`. |
+| [229](../regions/ny-harbor/tidal.toml#L229) | `channels[3]`<br>`half_m` | `3500` | open Raritan Bay half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [230](../regions/ny-harbor/tidal.toml#L230) | `channels[3]`<br>`top` | `4.5` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[4]`** | | See the note on `channels[1]`. |
+| [238](../regions/ny-harbor/tidal.toml#L238) | `channels[4]`<br>`half_m` | `2600` | western Raritan Bay half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [239](../regions/ny-harbor/tidal.toml#L239) | `channels[4]`<br>`top` | `4.5` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[5]`** | | See the note on `channels[1]`. |
+| [247](../regions/ny-harbor/tidal.toml#L247) | `channels[5]`<br>`half_m` | `350` | tidal Raritan channel half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [248](../regions/ny-harbor/tidal.toml#L248) | `channels[5]`<br>`top` | `5.0` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[6]`** | | ---- Channels: The Narrows & Upper New York Bay (with Governors Island split) ---- |
+| [258](../regions/ny-harbor/tidal.toml#L258) | `channels[6]`<br>`half_m` | `1400` | Verrazzano-Narrows strait half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [259](../regions/ny-harbor/tidal.toml#L259) | `channels[6]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[7]`** | | See the note on `channels[1]`. |
+| [267](../regions/ny-harbor/tidal.toml#L267) | `channels[7]`<br>`half_m` | `2200` | Upper Bay main anchorage half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [268](../regions/ny-harbor/tidal.toml#L268) | `channels[7]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[8]`** | | See the note on `channels[1]`. |
+| [276](../regions/ny-harbor/tidal.toml#L276) | `channels[8]`<br>`half_m` | `1100` | Upper Bay north of Governors Island, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [277](../regions/ny-harbor/tidal.toml#L277) | `channels[8]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[9]`** | | See the note on `channels[1]`. |
+| [285](../regions/ny-harbor/tidal.toml#L285) | `channels[9]`<br>`half_m` | `420` | Buttermilk Channel east of Governors Island, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [286](../regions/ny-harbor/tidal.toml#L286) | `channels[9]`<br>`bank_m` | `30` | urban pier/island bank threshold, m (FDMR's choice) |
+| [287](../regions/ny-harbor/tidal.toml#L287) | `channels[9]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[10]`** | | ---- Channels: Kill Van Kull, Arthur Kill, & Newark Bay ---- |
+| [296](../regions/ny-harbor/tidal.toml#L296) | `channels[10]`<br>`dx_m` | `800` | fine strait resolution through Kill Van Kull, m (FDMR's choice) |
+| [297](../regions/ny-harbor/tidal.toml#L297) | `channels[10]`<br>`half_m` | `400` | Kill Van Kull half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [298](../regions/ny-harbor/tidal.toml#L298) | `channels[10]`<br>`bank_m` | `30` | steep industrial bulkhead bank threshold, m (FDMR's choice) |
+| [299](../regions/ny-harbor/tidal.toml#L299) | `channels[10]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[11]`** | | See the note on `channels[1]`. |
+| [307](../regions/ny-harbor/tidal.toml#L307) | `channels[11]`<br>`half_m` | `450` | southern Arthur Kill half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [308](../regions/ny-harbor/tidal.toml#L308) | `channels[11]`<br>`bank_m` | `35` | industrial shore bank threshold, m (FDMR's choice) |
+| [309](../regions/ny-harbor/tidal.toml#L309) | `channels[11]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[12]`** | | See the note on `channels[1]`. |
+| [317](../regions/ny-harbor/tidal.toml#L317) | `channels[12]`<br>`half_m` | `400` | northern Arthur Kill half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [318](../regions/ny-harbor/tidal.toml#L318) | `channels[12]`<br>`bank_m` | `35` | industrial shore bank threshold, m (FDMR's choice) |
+| [319](../regions/ny-harbor/tidal.toml#L319) | `channels[12]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[13]`** | | See the note on `channels[1]`. |
+| [327](../regions/ny-harbor/tidal.toml#L327) | `channels[13]`<br>`dx_m` | `600` | fine junction spacing north of Shooters Island, m (FDMR's choice) |
+| [328](../regions/ny-harbor/tidal.toml#L328) | `channels[13]`<br>`half_m` | `450` | Shooters Island channel half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [329](../regions/ny-harbor/tidal.toml#L329) | `channels[13]`<br>`bank_m` | `30` | island/pier bank threshold, m (FDMR's choice) |
+| [330](../regions/ny-harbor/tidal.toml#L330) | `channels[13]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[14]`** | | See the note on `channels[1]`. |
+| [338](../regions/ny-harbor/tidal.toml#L338) | `channels[14]`<br>`half_m` | `950` | Newark Bay shipping fairway half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [339](../regions/ny-harbor/tidal.toml#L339) | `channels[14]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[15]`** | | See the note on `channels[1]`. |
+| [347](../regions/ny-harbor/tidal.toml#L347) | `channels[15]`<br>`half_m` | `900` | northern Newark Bay fairway half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [348](../regions/ny-harbor/tidal.toml#L348) | `channels[15]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[16]`** | | See the note on `channels[1]`. |
+| [356](../regions/ny-harbor/tidal.toml#L356) | `channels[16]`<br>`half_m` | `250` | tidal Passaic River half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [357](../regions/ny-harbor/tidal.toml#L357) | `channels[16]`<br>`bank_m` | `30` | urban river bank threshold, m (FDMR's choice) |
+| [358](../regions/ny-harbor/tidal.toml#L358) | `channels[16]`<br>`top` | `5.2` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[17]`** | | See the note on `channels[1]`. |
+| [367](../regions/ny-harbor/tidal.toml#L367) | `channels[17]`<br>`half_m` | `300` | tidal Hackensack River half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [368](../regions/ny-harbor/tidal.toml#L368) | `channels[17]`<br>`bank_m` | `30` | marsh/channel bank threshold, m (FDMR's choice) |
+| [369](../regions/ny-harbor/tidal.toml#L369) | `channels[17]`<br>`top` | `5.0` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[18]`** | | ---- Channels: East River Tidal Strait & Harlem River Loop ---- |
+| [379](../regions/ny-harbor/tidal.toml#L379) | `channels[18]`<br>`dx_m` | `600` | fine resolution across Brooklyn Bridge reach, m (FDMR's choice) |
+| [380](../regions/ny-harbor/tidal.toml#L380) | `channels[18]`<br>`half_m` | `450` | lower East River half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [381](../regions/ny-harbor/tidal.toml#L381) | `channels[18]`<br>`bank_m` | `30` | Manhattan/Brooklyn pier bulkhead threshold, m (FDMR's choice) |
+| [382](../regions/ny-harbor/tidal.toml#L382) | `channels[18]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[19]`** | | See the note on `channels[1]`. |
+| [390](../regions/ny-harbor/tidal.toml#L390) | `channels[19]`<br>`dx_m` | `600` | fine resolution under Brooklyn & Manhattan Bridges, m (FDMR's choice) |
+| [391](../regions/ny-harbor/tidal.toml#L391) | `channels[19]`<br>`half_m` | `450` | East River half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [392](../regions/ny-harbor/tidal.toml#L392) | `channels[19]`<br>`bank_m` | `30` | Manhattan/Brooklyn bulkhead threshold, m (FDMR's choice) |
+| [393](../regions/ny-harbor/tidal.toml#L393) | `channels[19]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[20]`** | | See the note on `channels[1]`. |
+| [401](../regions/ny-harbor/tidal.toml#L401) | `channels[20]`<br>`dx_m` | `800` | Williamsburg to Midtown Tunnel spacing, m (FDMR's choice) |
+| [402](../regions/ny-harbor/tidal.toml#L402) | `channels[20]`<br>`half_m` | `500` | East River half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [403](../regions/ny-harbor/tidal.toml#L403) | `channels[20]`<br>`bank_m` | `30` | urban bulkhead threshold, m (FDMR's choice) |
+| [404](../regions/ny-harbor/tidal.toml#L404) | `channels[20]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[21]`** | | See the note on `channels[1]`. |
+| [412](../regions/ny-harbor/tidal.toml#L412) | `channels[21]`<br>`dx_m` | `700` | fine resolution through Roosevelt Island & Hell Gate, m (FDMR's choice) |
+| [413](../regions/ny-harbor/tidal.toml#L413) | `channels[21]`<br>`half_m` | `480` | Hell Gate half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [414](../regions/ny-harbor/tidal.toml#L414) | `channels[21]`<br>`bank_m` | `25` | rocky Hell Gate shore threshold, m (FDMR's choice) |
+| [415](../regions/ny-harbor/tidal.toml#L415) | `channels[21]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[22]`** | | See the note on `channels[1]`. |
+| [423](../regions/ny-harbor/tidal.toml#L423) | `channels[22]`<br>`half_m` | `850` | upper East River / Rikers channel half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [424](../regions/ny-harbor/tidal.toml#L424) | `channels[22]`<br>`bank_m` | `35` | shore bank threshold, m (FDMR's choice) |
+| [425](../regions/ny-harbor/tidal.toml#L425) | `channels[22]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[23]`** | | See the note on `channels[1]`. |
+| [433](../regions/ny-harbor/tidal.toml#L433) | `channels[23]`<br>`half_m` | `180` | tidal Bronx River estuary half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [434](../regions/ny-harbor/tidal.toml#L434) | `channels[23]`<br>`bank_m` | `25` | urban river bank threshold, m (FDMR's choice) |
+| [435](../regions/ny-harbor/tidal.toml#L435) | `channels[23]`<br>`top` | `5.0` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[24]`** | | See the note on `channels[1]`. |
+| [444](../regions/ny-harbor/tidal.toml#L444) | `channels[24]`<br>`half_m` | `1300` | Throgs Neck to Stepping Stones / Kings Point half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [445](../regions/ny-harbor/tidal.toml#L445) | `channels[24]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[25]`** | | See the note on `channels[1]`. |
+| [453](../regions/ny-harbor/tidal.toml#L453) | `channels[25]`<br>`dx_m` | `700` | Harlem River strait spacing, m (FDMR's choice) |
+| [454](../regions/ny-harbor/tidal.toml#L454) | `channels[25]`<br>`half_m` | `180` | narrow Harlem River bulkhead half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [455](../regions/ny-harbor/tidal.toml#L455) | `channels[25]`<br>`bank_m` | `20` | Manhattan/Bronx bulkhead threshold, m (FDMR's choice) |
+| [456](../regions/ny-harbor/tidal.toml#L456) | `channels[25]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[26]`** | | See the note on `channels[1]`. |
+| [464](../regions/ny-harbor/tidal.toml#L464) | `channels[26]`<br>`dx_m` | `700` | northern Harlem River / Broadway Bridge spacing, m (FDMR's choice) |
+| [465](../regions/ny-harbor/tidal.toml#L465) | `channels[26]`<br>`half_m` | `180` | narrow Spuyten Duyvil cut half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [466](../regions/ny-harbor/tidal.toml#L466) | `channels[26]`<br>`bank_m` | `20` | rock-cut / bulkhead threshold, m (FDMR's choice) |
+| [467](../regions/ny-harbor/tidal.toml#L467) | `channels[26]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[27]`** | | ---- Channels: Tidal Hudson River (The Battery to Troy Federal Dam) ---- |
+| [476](../regions/ny-harbor/tidal.toml#L476) | `channels[27]`<br>`half_m` | `1100` | Lower Hudson along Manhattan & Palisades, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [477](../regions/ny-harbor/tidal.toml#L477) | `channels[27]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[28]`** | | See the note on `channels[1]`. |
+| [485](../regions/ny-harbor/tidal.toml#L485) | `channels[28]`<br>`dx_m` | `2000` | Tappan Zee & Haverstraw Bay reach spacing, m (FDMR's choice) |
+| [486](../regions/ny-harbor/tidal.toml#L486) | `channels[28]`<br>`half_m` | `2600` | wide Tappan Zee / Haverstraw Bay half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [487](../regions/ny-harbor/tidal.toml#L487) | `channels[28]`<br>`top` | `5.0` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[29]`** | | See the note on `channels[1]`. |
+| [495](../regions/ny-harbor/tidal.toml#L495) | `channels[29]`<br>`dx_m` | `2500` | Hudson Highlands deep fjord reach spacing, m (FDMR's choice) |
+| [496](../regions/ny-harbor/tidal.toml#L496) | `channels[29]`<br>`half_m` | `1400` | Hudson Highlands half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [497](../regions/ny-harbor/tidal.toml#L497) | `channels[29]`<br>`top` | `5.2` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[30]`** | | See the note on `channels[1]`. |
+| [505](../regions/ny-harbor/tidal.toml#L505) | `channels[30]`<br>`dx_m` | `2500` | mid-upper tidal Hudson spacing, m (FDMR's choice) |
+| [506](../regions/ny-harbor/tidal.toml#L506) | `channels[30]`<br>`half_m` | `1200` | mid-Hudson half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [507](../regions/ny-harbor/tidal.toml#L507) | `channels[30]`<br>`top` | `5.5` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[31]`** | | See the note on `channels[1]`. |
+| [516](../regions/ny-harbor/tidal.toml#L516) | `channels[31]`<br>`dx_m` | `2500` | upper tidal Hudson to Troy Federal Dam spacing, m (FDMR's choice) |
+| [517](../regions/ny-harbor/tidal.toml#L517) | `channels[31]`<br>`half_m` | `600` | upper Hudson half-width near Albany/Troy, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [518](../regions/ny-harbor/tidal.toml#L518) | `channels[31]`<br>`top` | `6.5` | upper Hudson freshet bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`pools[1]`** | | ---- Single-Counted Off-Channel Storage Pools (Rule 2: net of 1D fairway surface area) ---- |
+| [526](../regions/ny-harbor/tidal.toml#L526) | `pools[1]`<br>`area_m2` | `36261000` | 51.0 km2 open Jamaica Bay water less 14.739 km2 Rockaway Inlet fairway = 36.261 km2 net ([ncei_cudem](references.md#ncei_cudem)) |
+| [527](../regions/ny-harbor/tidal.toml#L527) | `pools[1]`<br>`bed` | `-2.4` | mean intertidal/subtidal lagoon bed on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [528](../regions/ny-harbor/tidal.toml#L528) | `pools[1]`<br>`opening_m2` | `8000` | wide Grassy Bay / North & Beach Channel mouths, m2 (FDMR's choice) |
+| | **`pools[2]`** | | See the note on `pools[1]`. |
+| [534](../regions/ny-harbor/tidal.toml#L534) | `pools[2]`<br>`area_m2` | `5630000` | 15.8 km2 Newark Bay + port slips less 10.170 km2 modeled fairway = 5.630 km2 net ([ncei_cudem](references.md#ncei_cudem)) |
+| [535](../regions/ny-harbor/tidal.toml#L535) | `pools[2]`<br>`bed` | `-3.8` | lateral shoal & slip mean bed on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [536](../regions/ny-harbor/tidal.toml#L536) | `pools[2]`<br>`opening_m2` | `5000` | lateral exchange opening across dredged fairway edge, m2 (FDMR's choice) |
+| | **`pools[3]`** | | See the note on `pools[1]`. |
+| [542](../regions/ny-harbor/tidal.toml#L542) | `pools[3]`<br>`area_m2` | `8200000` | net tidal open water and creek prism in Hackensack Meadowlands, m2 ([nhd](references.md#nhd)) |
+| [543](../regions/ny-harbor/tidal.toml#L543) | `pools[3]`<br>`bed` | `-0.9` | shallow tidal marsh/creek bed on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [544](../regions/ny-harbor/tidal.toml#L544) | `pools[3]`<br>`opening_m2` | `3000` | marsh creek mouth conductance area, m2 (FDMR's choice) |
+| | **`pools[4]`** | | See the note on `pools[1]`. |
+| [550](../regions/ny-harbor/tidal.toml#L550) | `pools[4]`<br>`area_m2` | `7400000` | net lateral pier basins and Gowanus/Morris Canal slips off Upper Bay, m2 ([ncei_cudem](references.md#ncei_cudem)) |
+| [551](../regions/ny-harbor/tidal.toml#L551) | `pools[4]`<br>`bed` | `-5.5` | dredged harbor basin mean bed on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [552](../regions/ny-harbor/tidal.toml#L552) | `pools[4]`<br>`opening_m2` | `5000` | open harbor basin mouths, m2 (FDMR's choice) |
+
 ## Region rhine-meuse
 
 ### biofilters.toml
