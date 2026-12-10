@@ -238,6 +238,7 @@ impl TwoSpeedSedimentChain {
 
     /// Advance both fast washload fines and slow coarse bedload over `dt_s` seconds,
     /// returning per-reach `(suspended_fines_kg_m3, bed_light_fraction, coarse_out_kg_s)`.
+    #[allow(clippy::too_many_lines)]
     pub fn step(
         &mut self,
         dt_s: f64,
@@ -504,9 +505,11 @@ mod tests {
         // Two identical pure-advection tanks (zero settling/erosion) with V = 1000 m^3, Q = 1000 m^3/s, dt = 1 s (x = k * dt = 1.0):
         // Exact analytical ODE dM_0/dt = -k M_0, dM_1/dt = k M_0 - k M_1 gives:
         //   M_0(1) = e^{-1},  M_1(1) = 1 * e^{-1},  Export(1) = 1 - 2 e^{-1} = 0.2642411176571153.
-        let mut params = TwoSpeedSedimentParams::default();
-        params.fines_settling_m_s = 0.0;
-        params.partheniades_m_kg_m2_s = 0.0;
+        let params = TwoSpeedSedimentParams {
+            fines_settling_m_s: 0.0,
+            partheniades_m_kg_m2_s: 0.0,
+            ..Default::default()
+        };
         let reaches = vec![
             TwoSpeedReachState::new(1.0, 0.0, 0.0, None),
             TwoSpeedReachState::new(0.0, 0.0, 0.0, None),

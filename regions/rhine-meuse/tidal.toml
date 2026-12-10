@@ -68,8 +68,8 @@ manning = 0.026
 [salt]
 cell_m = 500
 dispersion_m = 2000   # fitted: of 1, 2, 3 and 5 km, the lowest mean over the training fortnights of their median RMSE of chloride
-boundary = { "hoek-van-holland" = { source = "rws", site = "hoekvanholland" }, "haringvliet-sea" = { source = "rws", site = "hoekvanholland" }, "europoort" = { source = "rws", site = "hoekvanholland" }, "vlissingen" = { source = "rws", site = "hoekvanholland" }, "bath" = { source = "rws", site = "kloosterzande.baalhoek" } }
-rivers = { hagestein = { value = 107 }, gorinchem = { value = 107 }, heusden = { value = 107 } }
+boundary = { "hoek-van-holland" = { source = "rws", site = "hoekvanholland" }, "haringvliet-sea" = { source = "rws", site = "hoekvanholland" }, "europoort" = { source = "rws", site = "hoekvanholland" }, "vlissingen" = { source = "rws", site = "hoekvanholland" }, "bath" = { source = "rws", site = "kloosterzande.baalhoek" }, "oranjesluizen" = { source = "rws", site = "amsterdam.schellingwouderbrug" }, "ijmuiden-binnen" = { source = "rws", site = "amsterdam.schellingwouderbrug" }, "ijmuiden-sea" = { source = "rws", site = "hoekvanholland" }, "katwijk-binnen" = { source = "rws", site = "amsterdam.schellingwouderbrug" } }
+rivers = { hagestein = { value = 107 }, gorinchem = { value = 107 }, heusden = { value = 107 }, ketelmeer = { value = 107 } }
 
 # Junctions (lon, lat): where the branches meet, at the ends of the waterway
 # network's sections. `stage`: the level is set there, from the station named
@@ -772,5 +772,321 @@ lon = 3.8126
 lat = 51.3375
 off_m = 5000
 level = false
+chloride = true
+held_out = true
+
+# ---- Central & Northern Dutch Canals, IJsselmeer/Markermeer & Randmeren (v1.5) ----
+# Appended after junctions 1..29 so existing river-to-tidal handoff node numbers
+# (hagestein = 6, gorinchem = 9, heusden = 14) remain unchanged, while `ketelmeer`
+# becomes `node = 30` for the IJssel's handoff. Lock separations at Beatrixsluis
+# (Nieuwegein), Bernhardsluis (Tiel), Gouda, Oranjesluizen, and Noordersluis
+# (IJmuiden) are preserved so zero unregulated flow is diverted from the Lek or Waal.
+[[junctions]]
+id = "ketelmeer"   # 30: IJssel mouth into the Keteldiep (node = 30)
+lon = 5.83539
+lat = 52.58294
+inflow = { source = "rws", site = "westervoort.1", lag_h = 18 }
+
+[[junctions]]
+id = "keteldiep-west"
+lon = 5.77768
+lat = 52.58354
+
+[[junctions]]
+id = "ketelbrug"
+lon = 5.65000
+lat = 52.59000
+
+[[junctions]]
+id = "houtribdijk"   # off Lelystad Houtribsluizen between IJsselmeer and Markermeer
+lon = 5.43500
+lat = 52.53500
+
+[[junctions]]
+id = "harderwijk"   # Veluwemeer / Wolderwijd along the Randmeren
+lon = 5.61500
+lat = 52.35500
+
+[[junctions]]
+id = "gooimeer"   # Eemmeer / Gooimeer off Almere and Huizen
+lon = 5.16500
+lat = 52.31500
+
+[[junctions]]
+id = "oranjesluizen"   # Markermeer / Buiten-IJ east side of Oranjesluizen at Schellingwoude
+lon = 4.96200
+lat = 52.38200
+stage = { source = "rws", site = "amsterdam.schellingwouderbrug", forecast = true }
+
+[[junctions]]
+id = "amsterdam-zeeburg"   # Amsterdam-Rijnkanaal confluence with Afgesloten IJ
+lon = 4.95297
+lat = 52.37655
+
+[[junctions]]
+id = "utrecht-ark"   # Amsterdam-Rijnkanaal at Utrecht
+lon = 5.07500
+lat = 52.08500
+
+[[junctions]]
+id = "nieuwegein-ark"   # Lekkanaal junction with Amsterdam-Rijnkanaal at Nieuwegein
+lon = 5.11162
+lat = 52.03907
+
+[[junctions]]
+id = "beatrixsluis"   # inner canal side of Prinses Beatrixsluis above the Lek (shut by locks)
+lon = 5.10983
+lat = 52.01188
+
+[[junctions]]
+id = "tiel-ark"   # inner canal side of Prins Bernhardsluis at Tiel above the Waal (shut by locks)
+lon = 5.46070
+lat = 51.88964
+
+[[junctions]]
+id = "amsterdam-houthaven"   # west end of Het IJ where Noordzeekanaal begins
+lon = 4.87256
+lat = 52.40907
+
+[[junctions]]
+id = "ijmuiden-binnen"   # inner Noordzeekanaal side of the Noordersluis / Spuisluis at IJmuiden
+lon = 4.61996
+lat = 52.46633
+stage = { source = "rws", site = "ijmuiden.noordersluis.oost", forecast_from = { source = "rws", site = "amsterdam.schellingwouderbrug" } }
+
+[[junctions]]
+id = "ijmuiden-outer-lock"   # outer harbour approach off Noordersluis (sea side of the lock)
+lon = 4.60500
+lat = 52.46550
+
+[[junctions]]
+id = "ijmuiden-sea"   # IJmuiden Buitenhaven mouth to the North Sea
+lon = 4.55500
+lat = 52.46350
+stage = { source = "rws", site = "ijmuiden.buitenhaven", forecast = true }
+
+[[junctions]]
+id = "gouda-boezem"   # Rijnland canal side of Julianasluis at Gouda (shut from tidal Hollandsche IJssel)
+lon = 4.68377
+lat = 52.01466
+
+[[junctions]]
+id = "alphen"   # Gouwe confluence with Oude Rijn at Alphen aan den Rijn
+lon = 4.67452
+lat = 52.11905
+
+[[junctions]]
+id = "woerden-oude-rijn"   # Oude Rijn east toward Woerden / Utrecht
+lon = 4.88500
+lat = 52.08600
+
+[[junctions]]
+id = "leiden-west"   # Oude Rijn west of Leiden at Valkenburg
+lon = 4.50436
+lat = 52.16135
+
+[[junctions]]
+id = "katwijk-binnen"   # Oude Rijn / Uitwateringskanaal inner sluice head at Katwijk aan Zee
+lon = 4.42844
+lat = 52.18776
+stage = { source = "rws", site = "amsterdam.schellingwouderbrug", forecast = true }
+
+[[channels]]
+id = "keteldiep"
+names = ["Keteldiep"]
+from = "ketelmeer"
+to = "keteldiep-west"
+join_m = 350
+half_m = 400
+step_m = 15
+
+[[channels]]
+id = "ketelmeer-fairway"
+names = ["Ketelmeer"]
+coords = [[5.7200, 52.5870]]
+from = "keteldiep-west"
+to = "ketelbrug"
+half_m = 1200
+step_m = 30
+sections_from = "keteldiep"
+
+[[channels]]
+id = "ijsselmeer-flevoland"
+names = ["Vaarweg Amsterdam - Lemmer"]
+coords = [[5.5450, 52.5680]]
+from = "ketelbrug"
+to = "houtribdijk"
+half_m = 1500
+step_m = 40
+sections_from = "ketelmeer-fairway"
+
+[[channels]]
+id = "markermeer-fairway"
+names = ["Vaarweg Amsterdam - Lemmer"]
+coords = [[5.3100, 52.4850], [5.1700, 52.4350], [5.0550, 52.3980]]
+from = "houtribdijk"
+to = "oranjesluizen"
+half_m = 1500
+step_m = 40
+sections_from = "ijsselmeer-flevoland"
+
+[[channels]]
+id = "randmeren-veluwemeer"
+names = ["Drontermeer", "Veluwemeer"]
+coords = [[5.7850, 52.5550], [5.8350, 52.4950], [5.7750, 52.4250], [5.6950, 52.3850]]
+from = "ketelbrug"
+to = "harderwijk"
+half_m = 600
+step_m = 25
+sections_from = "ketelmeer-fairway"
+
+[[channels]]
+id = "randmeren-eemmeer"
+names = ["Wolderwijd", "Nijkerkernauw", "Eemmeer", "Gooimeer"]
+coords = [[5.5250, 52.3150], [5.4350, 52.2650], [5.3250, 52.2750], [5.2450, 52.2950]]
+from = "harderwijk"
+to = "gooimeer"
+half_m = 600
+step_m = 25
+sections_from = "randmeren-veluwemeer"
+
+[[channels]]
+id = "randmeren-ijmeer"
+names = ["Gooimeer"]
+coords = [[5.0850, 52.3380], [5.0200, 52.3650]]
+from = "gooimeer"
+to = "oranjesluizen"
+half_m = 800
+step_m = 25
+sections_from = "randmeren-eemmeer"
+
+[[channels]]
+id = "ark-utrecht-amsterdam"
+names = ["Amsterdam-Rijnkanaal"]
+from = "utrecht-ark"
+to = "amsterdam-zeeburg"
+join_m = 300
+half_m = 200
+step_m = 10
+
+[[channels]]
+id = "ark-nieuwegein-utrecht"
+names = ["Amsterdam-Rijnkanaal"]
+from = "nieuwegein-ark"
+to = "utrecht-ark"
+join_m = 300
+half_m = 200
+step_m = 10
+sections_from = "ark-utrecht-amsterdam"
+
+[[channels]]
+id = "ark-tiel-nieuwegein"
+names = ["Amsterdam-Rijnkanaal"]
+from = "tiel-ark"
+to = "nieuwegein-ark"
+join_m = 2500
+half_m = 200
+step_m = 10
+sections_from = "ark-nieuwegein-utrecht"
+
+[[channels]]
+id = "lekkanaal"
+names = ["Lekkanaal"]
+from = "beatrixsluis"
+to = "nieuwegein-ark"
+join_m = 500
+half_m = 180
+step_m = 10
+sections_from = "ark-nieuwegein-utrecht"
+
+[[channels]]
+id = "het-ij"
+names = ["Het IJ", "Afgesloten IJ"]
+coords = [[4.9250, 52.3790], [4.8960, 52.3880]]
+from = "amsterdam-zeeburg"
+to = "amsterdam-houthaven"
+half_m = 350
+step_m = 15
+sections_from = "ark-utrecht-amsterdam"
+
+[[channels]]
+id = "noordzeekanaal"
+names = ["Noordzeekanaal"]
+from = "amsterdam-houthaven"
+to = "ijmuiden-binnen"
+join_m = 800
+half_m = 350
+step_m = 15
+sections_from = "het-ij"
+
+[[channels]]
+id = "ijmuiden-buitenhaven"
+names = ["Buitenhaven"]
+coords = [[4.5820, 52.4645]]
+from = "ijmuiden-outer-lock"
+to = "ijmuiden-sea"
+half_m = 350
+step_m = 15
+sections_from = "noordzeekanaal"
+
+[[channels]]
+id = "gouwe"
+names = ["Gouwe"]
+from = "gouda-boezem"
+to = "alphen"
+join_m = 500
+half_m = 120
+step_m = 10
+sections_from = "hollandsche-ijssel"
+
+[[channels]]
+id = "oude-rijn-east"
+names = ["Oude Rijn"]
+from = "woerden-oude-rijn"
+to = "alphen"
+join_m = 1500
+half_m = 100
+step_m = 10
+sections_from = "gouwe"
+
+[[channels]]
+id = "oude-rijn-leiden"
+names = ["Oude Rijn"]
+from = "alphen"
+to = "leiden-west"
+join_m = 800
+half_m = 120
+step_m = 10
+sections_from = "gouwe"
+
+[[channels]]
+id = "katwijk-kanaal"
+names = ["Uitwateringskanaal Katwijk", "Additioneel Kanaal"]
+coords = [[4.4780, 52.1695], [4.4520, 52.1785]]
+from = "leiden-west"
+to = "katwijk-binnen"
+half_m = 120
+step_m = 10
+sections_from = "oude-rijn-leiden"
+
+[[stations]]
+site = "kampen.keteldiep"
+lon = 5.8290
+lat = 52.5833
+off_m = 2000
+held_out = true
+
+[[stations]]
+site = "amsterdam.surinamekade"
+lon = 4.9312
+lat = 52.3789
+off_m = 2500
+held_out = true
+
+[[stations]]
+site = "amsterdam.schellingwouderbrug"
+lon = 4.9615
+lat = 52.3792
+off_m = 2000
 chloride = true
 held_out = true

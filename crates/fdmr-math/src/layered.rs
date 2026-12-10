@@ -334,6 +334,7 @@ impl Column {
         w
     }
 
+    #[allow(dead_code)]
     fn mid(&self, k: usize) -> f64 {
         f64::midpoint(self.levels[k], self.levels[k + 1])
     }
@@ -369,6 +370,7 @@ struct LayeredScratch {
     dvol: Vec<Vec<f64>>,
     salt_in: Vec<Vec<f64>>,
     tracer_in: Vec<Vec<f64>>,
+    wind_tau: f64,
 }
 
 /// The block: its cells, faces and ports, its numbers, and its state.
@@ -400,6 +402,8 @@ pub struct Block {
     pub geom_form_drag: bool,
     /// Optional maximum channel top width (m) where headland/squeeze form drag applies (`f64::INFINITY` = all faces, `#299`).
     pub form_drag_max_width_m: f64,
+    /// Optional Kraus-Turner / Kato-Phillips surface wind-mixing efficiency acting strictly across top interface `0-1` (`0.0` = disabled, `ref:wu1982wind`).
+    pub top_wind_m: f64,
     /// Per face and layer, its velocity, m/s.
     u: Vec<Vec<f64>>,
     /// Per face and layer, the flow over the last substep, m³/s.
@@ -552,6 +556,7 @@ impl Block {
             face_keels: vec![(0.0, 1.0); nf],
             geom_form_drag: false,
             form_drag_max_width_m: f64::INFINITY,
+            top_wind_m: 0.0,
             u: vec![vec![0.0; n]; nf],
             q: vec![vec![0.0; n]; nf],
             guess,
@@ -589,6 +594,21 @@ impl Block {
         } else {
             f64::INFINITY
         };
+    }
+
+    /// Configure Kraus-Turner / Kato-Phillips wind-stirred upward entrainment efficiency `m_wind`
+    /// acting strictly across top interface `0-1` (`0.0` = disabled, `ref:wu1982wind`).
+    pub fn set_top_wind_entrainment(&mut self, m_wind: f64) {
+        self.top_wind_m = if m_wind.is_finite() && m_wind > 0.0 {
+            m_wind
+        } else {
+            0.0
+        };
+    }
+
+    #[must_use]
+    pub fn top_wind_entrainment(&self) -> f64 {
+        self.top_wind_m
     }
 
     /// Configure an inverted downward-protruding surface ice keel (e.g. Stamukhi ridge `#274`) on `face`.
@@ -849,9 +869,8 @@ impl Block {
         col.levels.push(bed);
         col.area.clear();
         for k in 0..n {
-            col.area.push(
-                section.props(col.levels[k]).area - section.props(col.levels[k + 1]).area,
-            );
+            col.area
+                .push(section.props(col.levels[k]).area - section.props(col.levels[k + 1]).area);
         }
         col.sal.clear();
         col.sal.extend_from_slice(salinity);
@@ -1048,7 +1067,14 @@ impl Block {
             }
         }
         self.scratch.cols = cols;
-        (best_fi, best_dt, best_dx, best_depth, best_umax, best_is_port)
+        (
+            best_fi,
+            best_dt,
+            best_dx,
+            best_depth,
+            best_umax,
+            best_is_port,
+        )
     }
 
     /// Fallible version of `advance`; validation precedes mutation.
@@ -1266,6 +1292,8 @@ impl Block {
         let speed = (wind.0 * wind.0 + wind.1 * wind.1).sqrt();
         let cd = (0.8 + 0.065 * speed) * 1e-3; // Wu (1982)
         let tau = (RHO_AIR * cd * speed * wind.0, RHO_AIR * cd * speed * wind.1);
+        let wind_tau = RHO_AIR * cd * speed * speed;
+        self.scratch.wind_tau = wind_tau;
         // Momentum, face by face.
         let mut unew = std::mem::take(&mut self.scratch.unew);
         ensure_2d(&mut unew, nf, n, 0.0);
@@ -1331,13 +1359,11 @@ impl Block {
             for k in 0..n {
                 let (al, wl) = self.layer_aperture_above(face.from, face.to, l, k, z_sill);
                 let (ar, wr) = self.layer_aperture_above(face.to, face.from, r, k, z_sill);
-                a_face.push(
-                    if al < H_MIN * wl || ar < H_MIN * wr {
-                        al.max(ar)
-                    } else {
-                        f64::midpoint(al, ar)
-                    },
-                );
+                a_face.push(if al < H_MIN * wl || ar < H_MIN * wr {
+                    al.max(ar)
+                } else {
+                    f64::midpoint(al, ar)
+                });
             }
             for k in 0..n {
                 let (al, wl) = self.layer_aperture_above(face.from, face.to, l, k, z_sill);
@@ -1413,7 +1439,7 @@ impl Block {
                         if d_deg > 180.0 {
                             d_deg = 360.0 - d_deg;
                         }
-                        let ds = 0.5 * (dx_f + self.faces[nb].dx.max(1.0));
+                        let ds = f64::midpoint(dx_f, self.faces[nb].dx.max(1.0));
                         kappa_sum += d_deg.to_radians() / ds;
                         n_nb += 1;
                     }
@@ -1470,7 +1496,14 @@ impl Block {
                 } else {
                     p.entrainment
                 };
-                let we = (ent_f * du * bi).min(MAX_SHARE * ak1 / h.max(1e-9));
+                let w_wind_f = if k == 0 && self.top_wind_m > 0.0 && wind_tau > 0.0 {
+                    let u_star_sq = wind_tau / rho_top.max(990.0);
+                    let h0_f = (ak / width.max(1e-6)).max(0.25);
+                    2.0 * self.top_wind_m * u_star_sq * u_star_sq.sqrt() / (gp_f * h0_f + u_star_sq)
+                } else {
+                    0.0
+                };
+                let we = ((ent_f * du + w_wind_f) * bi).min(MAX_SHARE * ak1 / h.max(1e-9));
                 // Layer k (above): stress and the entrained water's momentum.
                 upper[k] = h * (ci + we) / ak;
                 diag[k] += upper[k];
@@ -1636,6 +1669,7 @@ impl Block {
         }
         self.scratch.cols = cols;
         self.scratch.pcols = pcols;
+        self.scratch.wind_tau = 0.0;
         h
     }
 
@@ -1832,7 +1866,7 @@ impl Block {
             let len = self.cells[c].length;
             for (k, val) in row.iter_mut().enumerate() {
                 let v = self.area[c][k] * len;
-                *val = if v > 1e-9 { self.tracer[c][k] / v } else { 0.0 };
+                *val = if v > 0.0 { self.tracer[c][k] / v } else { 0.0 };
             }
         }
         let dye_of = |e: End, k: usize| -> f64 {
@@ -2025,8 +2059,15 @@ impl Block {
                 } else {
                     p.entrainment
                 };
+                let w_wind_c = if k == 0 && self.top_wind_m > 0.0 && self.scratch.wind_tau > 0.0 {
+                    let u_star_sq = self.scratch.wind_tau / rho_k.max(990.0);
+                    let h0_c = (self.area[c][0] / bs).max(0.25);
+                    2.0 * self.top_wind_m * u_star_sq * u_star_sq.sqrt() / (gp * h0_c + u_star_sq)
+                } else {
+                    0.0
+                };
                 // Entrainment: the lower layer's water up, with its salt.
-                let dv = (ent_coeff * du * bi * len * h).min(MAX_SHARE * vb);
+                let dv = ((ent_coeff * du + w_wind_c) * bi * len * h).min(MAX_SHARE * vb);
                 if dv > 0.0 {
                     let dm = dv * sb;
                     let dye = dv * (self.tracer[c][k + 1] / vb);
@@ -2563,7 +2604,9 @@ fn tridiagonal(lower: &[f64], diag: &[f64], upper: &[f64], rhs: &[f64], wet: &[b
     let mut d = Vec::new();
     let mut x = Vec::new();
     let mut order = Vec::new();
-    tridiagonal_into(lower, diag, upper, rhs, wet, &mut c, &mut d, &mut x, &mut order);
+    tridiagonal_into(
+        lower, diag, upper, rhs, wet, &mut c, &mut d, &mut x, &mut order,
+    );
     x
 }
 
@@ -2687,14 +2730,81 @@ mod form_drag_tests {
             prev: None,
             next: None,
         }];
-        let mut blk = Block::new(Params { layers: 3, ..Params::default() }, cells, faces, 0).unwrap();
-        blk.set_still(0.0, &[-5.0, -13.98], &[2.0, 10.0, 30.0]).unwrap();
+        let mut blk = Block::new(
+            Params {
+                layers: 3,
+                ..Params::default()
+            },
+            cells,
+            faces,
+            0,
+        )
+        .unwrap();
+        blk.set_still(0.0, &[-5.0, -13.98], &[2.0, 10.0, 30.0])
+            .unwrap();
         // Make sill cell fresh in L0/L1 and dry in L2:
-        blk.set_cell(1, &[5000.0, 9000.0, 0.0], &[2.0, 2.0, 2.0]).unwrap();
-        let _ = blk.try_advance(5.0, &[], &[], (0.0, 0.0), (0.0, 0.0)).unwrap();
+        blk.set_cell(1, &[5000.0, 9000.0, 0.0], &[2.0, 2.0, 2.0])
+            .unwrap();
+        let _ = blk
+            .try_advance(5.0, &[], &[], (0.0, 0.0), (0.0, 0.0))
+            .unwrap();
         let q2 = blk.flows()[0][2];
         // u2 after 5 s of baroclinic push is O(1e-3..1e-1 m/s); with 20 m^2 aperture Q2 must be < 20 m^3/s
         // (whereas the unclipped 13,520 m^2 pocket area produced > 100 m^3/s on a 2 cm film!).
-        assert!(q2 >= 0.0 && q2 < 20.0, "unexpected sill-crest jump flow q2 = {q2}");
+        assert!(
+            (0.0..20.0).contains(&q2),
+            "unexpected sill-crest jump flow q2 = {q2}"
+        );
+    }
+
+    #[test]
+    fn top_wind_entrainment_mixes_only_surface_interface_and_conserves_salt() {
+        let cells = vec![Cell {
+            section: Section::rectangular(-12.0, 500.0, 4.0),
+            length: 1000.0,
+        }];
+        let mut calm = Block::new(
+            Params {
+                layers: 3,
+                entrainment: 0.0,
+                exchange: 0.0,
+                instability_exchange: 0.0,
+                ..Params::default()
+            },
+            cells,
+            Vec::new(),
+            0,
+        )
+        .unwrap();
+        calm.set_still(0.0, &[-3.0, -8.0], &[1.0, 10.0, 28.0])
+            .unwrap();
+        let mut windy = calm.clone();
+        windy.set_top_wind_entrainment(1.25);
+        assert!((windy.top_wind_entrainment() - 1.25).abs() < 1e-12);
+
+        let salt_before: f64 = windy.salinities()[0]
+            .iter()
+            .zip(&windy.areas()[0])
+            .map(|(s, a)| s * a * 1000.0)
+            .sum();
+
+        let _ = calm
+            .try_advance(60.0, &[], &[], (12.0, 0.0), (12.0, 0.0))
+            .unwrap();
+        let _ = windy
+            .try_advance(60.0, &[], &[], (12.0, 0.0), (12.0, 0.0))
+            .unwrap();
+
+        // Top layer entrains salty L1 water under 12 m/s wind; deep L2 stays untouched!
+        assert!(windy.salinities()[0][0] > calm.salinities()[0][0] + 1e-3);
+        assert!((windy.areas()[0][2] - calm.areas()[0][2]).abs() < 1e-9);
+        assert!((windy.salinities()[0][2] - 28.0).abs() < 1e-9);
+
+        let salt_after: f64 = windy.salinities()[0]
+            .iter()
+            .zip(&windy.areas()[0])
+            .map(|(s, a)| s * a * 1000.0)
+            .sum();
+        assert!((salt_after - salt_before).abs() < 1e-8);
     }
 }

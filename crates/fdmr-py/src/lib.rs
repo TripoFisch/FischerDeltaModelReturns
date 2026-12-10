@@ -1999,16 +1999,19 @@ fn boundary(b: BoundarySpec) -> PyResult<fdmr_math::layered::Boundary> {
 /// prev, next), a side a cell's number or, negative, a port's (-1 the first),
 /// prev and next -1 for none.
 #[cfg(feature = "layered")]
+type SavedLayeredState = (
+    fdmr_math::layered::Block,
+    fdmr_math::layered::TransportAudit,
+    Vec<Vec<(f64, f64, f64, f64)>>,
+);
+
+#[cfg(feature = "layered")]
 #[pyclass(unsendable, name = "Layered")]
 struct PyLayered {
     block: fdmr_math::layered::Block,
     transport_audit: fdmr_math::layered::TransportAudit,
     last_port_layers: Vec<Vec<(f64, f64, f64, f64)>>,
-    saved: Option<(
-        fdmr_math::layered::Block,
-        fdmr_math::layered::TransportAudit,
-        Vec<Vec<(f64, f64, f64, f64)>>,
-    )>,
+    saved: Option<SavedLayeredState>,
 }
 
 #[cfg(feature = "layered")]
@@ -2541,6 +2544,14 @@ impl PyLayered {
 
     fn set_form_drag_max_width(&mut self, max_width_m: f64) {
         self.block.set_form_drag_max_width(max_width_m);
+    }
+
+    fn set_top_wind_entrainment(&mut self, m_wind: f64) {
+        self.block.set_top_wind_entrainment(m_wind);
+    }
+
+    fn top_wind_entrainment(&self) -> f64 {
+        self.block.top_wind_entrainment()
     }
 
     fn set_form_drag(&mut self, enabled: bool) {

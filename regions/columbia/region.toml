@@ -192,6 +192,13 @@ site = "NWDP:BON.Flow-Out.Ave.1Hour.1Hour.CBT-REV"
 name = "Bonneville Dam, outflow"
 quantities = ["discharge"]
 
+# Bonneville tailwater water temperature near Dodson, OR (#301, Oregon DEQ thermal boundary):
+[[stations]]
+source = "usgs"
+site = "453630122021400"
+name = "Columbia River near Dodson, OR (Bonneville tailwater)"
+quantities = ["water_temperature"]
+
 # The rivers entering below Bonneville with a live discharge gauge (none at its
 # mouth; each one's flow as it enters, no lag yet: #218 measures the lags).
 [[stations]]

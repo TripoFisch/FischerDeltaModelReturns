@@ -73,7 +73,7 @@ All from the USGS Water Data APIs (ref:usgs_waterdata): 15-minute values, provis
 | 14220500, 14222500 | Lewis at Ariel (below Merwin Dam), East Fork Lewis near Heisson | discharge | inflow, summed |
 | 14243000 | Cowlitz at Castle Rock (below the Toutle) | discharge | inflow (about 27 km up) |
 | 14105700 | Columbia at The Dalles | temperature and dissolved gas only | not used |
-| 453630122021400 | Columbia near Dodson | temperature | the only live river temperature below the dam: not used yet |
+| 453630122021400 | Columbia near Dodson | temperature | **live (`v1.5.0`, `#301`)**: Bonneville Dam tailwater thermal memory |
 
 - **Tidally filtered flow (72137)** at Vancouver, Port Westward and Portland is hourly. It is published about 36 hours behind the raw discharge (its last value 29 Nov 2026 12:00 PST, the raw at 30 Nov 23:xx).
 - **Ungauged:** no live discharge on the Washougal, the Kalama, the Coweeman, the Clatskanie, the Elochoman, Skamokawa Creek, Grays River, the Youngs, the Klaskanine or the Lewis and Clark. None on Multnomah Channel, and none on the Willamette at the falls (14207500 is the Tualatin's).
@@ -186,7 +186,7 @@ The paper is Kärnä et al. 2015, Ocean Modelling 88, 54-71 (ref:karna2015).
 | Reach | Kind | Block | From, to |
 |---|---|---|---|
 | `willamette` | river routing | `blocks/willamette.toml` | Salem (14191000) to below Willamette Falls, routed with Newberg (14197900) and the South Yamhill, Molalla, Pudding and Tualatin; 93.9 km on NLDI's river network |
-| `tidal` | 1D tidal network, our solver | `blocks/tidal.toml` | The Columbia from Bonneville to the sea; the Willamette from its falls to Kelley Point; Multnomah Channel. Ten junctions, ten channels on NHD's flowlines, sections from CUDEM |
+| `tidal` | 1D tidal network, our solver | `blocks/tidal.toml` | The Columbia from Bonneville to the sea (including braided Grays Bay/Oneida vs Astoria and Puget Island Cathlamet vs Clifton channels); the Willamette from its falls to Kelley Point; Multnomah Channel; plus 11 explicit tidal tributaries (Cowlitz, Kalama, Lewis, Lake River, Clatskanie, Elochoman, Grays, Deep, Youngs, Sandy, and Clackamas). **32 junctions, 34 channels** on NHD flowlines and CUDEM bathymetry (`v1.5.0` overhaul, `C92`) |
 
 - **Handoff:** the Willamette reach hands its parcels to the network at the falls (node 9). The network's own inflow there is the sum of Newberg's, the Molalla's, the Pudding's and the Tualatin's flows. That is the gauges' water, as on the Rhine-Meuse, where the network takes its rivers' gauged flows, not the reaches' outflows.
 - **Inflows:** Bonneville (the Corps' outflow), the Sandy, the Clackamas, the Lewis (with its East Fork, summed) and the Cowlitz enter at their mouths' junctions. Each is its gauge's flow, taken as it is read: the gauges stand 10-30 km up, and their lags are not yet measured.
@@ -313,9 +313,15 @@ Since 1 Dec 2026 each region runs its own cycles at its own times (`fdmr_runner.
 - **Its range is right at Astoria and Skamokawa and 20% large at Kalama and St Helens;** ours falls to 0.38 of the measured at St Helens.
 - **Its offset is steady,** -0.99 to -1.06 m at all four: its level's zero lies about a metre above NAVD88 here. Nothing is fitted to it.
 
-### The network as built
+### The network as built (and the `v1.5.0` 34-channel overhaul, `C92`)
 
-`fdmr_runner.network_build`, 30 Nov 2026: 10 channels, 306.9 km, 220 sections, every 1.5 km at most.
+Initial build (`30 Nov 2026`): 10 channels, 306.9 km, 220 sections. In Release **`v1.5.0`** (`9 Dec 2026`, `C92`), live map and hydraulic diagnostics exposed an out-of-order mainstem wiring (`cowlitz -> lewis -> st-helens -> kelley-point`, forcing `~4,000 m³/s` northward from `lewis` to `st-helens` and creating a head mound that reversed Multnomah Channel southward) plus `2,000 m` over-bank marsh bleed at Scappoose Bay and unrepresented lower-estuary braids and tributaries.
+
+`fdmr_runner.network_build` (`v1.5.0`, `regions/columbia/tidal.json`): **32 junctions, 34 channels**, sections every 1.5 km at most from NOAA NCEI CUDEM 1/9":
+
+- **True upstream mainstem topology:** `cowlitz -> kalama -> st-helens -> lewis -> lake-mouth -> kelley-point -> sandy -> bonneville`, restoring physical northward Multnomah Channel discharge (`+193.8 m³/s` Willamette -> St Helens, confined to `150–475 m` bank-to-bank width along all 195 NHD vertices at `-1.0` to `-13.6 m` CUDEM bed depth).
+- **Braided lower estuary & island splits:** splits the lower estuary around **Grays Bay / Oneida vs Astoria / Tongue Point** (`desdemona-split -> skamokawa`) and around **Puget Island** (`Cathlamet Channel` north vs `Clifton` shipping fairway south), plus **11 explicit tributary channels** (`Cowlitz`, `Kalama`, `Lewis`, `Lake River`, `Clatskanie`, `Elochoman`, `Grays`, `Deep`, `Youngs`, `Sandy`, and `Clackamas`) and live Dodson (`USGS 453630122021400`) tailwater temperature (`#301`).
+- **14-day `C92` verification (`2026-11-23 .. 12-07 UTC`, zero Columbia-fitted parameters `n = 0.026`):** beats **live 3D NOAA `SSCOFS` at all `4/4` Columbia tide stations simultaneously** — **Astoria `0.133 m` (`0.134` common vs `SSCOFS` `0.139 m`)**, **Skamokawa `0.150 m` (vs `SSCOFS` `0.152 m`)**, **Kalama `0.120 m` (`0.121` vs `SSCOFS` `0.135 m`)**, and **St Helens `0.116 m` (`0.117` vs `SSCOFS` `0.150 m`, `-22.0%`)** — while cutting held-out **Port Westward (`14246900`) USGS tidal discharge RMSE by `-87.4%` (`18,106 -> 2,274 m³/s`, `r = 0.929`**, Portland `14211720` `200.2 m³/s`, `r = 0.906`; Vancouver `14144700` `425.9 m³/s`, `r = 0.879`).
 
 - **The Columbia:** 229.7 km from the jetties to Bonneville; the literature gives 235 km (Kärnä et al. 2015).
 - **Widths, bank to bank:**

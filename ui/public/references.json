@@ -2275,11 +2275,6 @@
      "text": "DQ = |DQQ Q| / dx; DSM2's channel table gives DQQ, ref:dsm2 and"
     },
     {
-     "file": "regions/columbia/tidal.toml",
-     "line": 41,
-     "text": "theta = 0.6        # the scheme's time weighting, as DWR's HYDRO runs (ref:dsm2)"
-    },
-    {
      "file": "regions/rhine-meuse/tidal.toml",
      "line": 43,
      "text": "theta = 0.6        # the scheme's time weighting, as DWR's HYDRO runs (ref:dsm2)"
@@ -6059,12 +6054,12 @@
     },
     {
      "file": "crates/fdmr-math/src/dispersion.rs",
-     "line": 164,
+     "line": 161,
      "text": "`ref_strait_depth_m > 0` (`#289`, `ref:fischer1972`, `ref:munk1948`)."
     },
     {
      "file": "crates/fdmr-math/src/dispersion.rs",
-     "line": 184,
+     "line": 181,
      "text": "`s_fresh` (`#289`, `ref:fischer1972`, `ref:munk1948`) using its exact"
     },
     {
@@ -6202,7 +6197,7 @@
     },
     {
      "file": "crates/fdmr-math/src/layered.rs",
-     "line": 2212,
+     "line": 2253,
      "text": "Fischer `E_t = alpha * h * u_*` (`ref:fischer1979`), Munk-Anderson Richardson damping"
     },
     {
@@ -6818,7 +6813,7 @@
     },
     {
      "file": "crates/fdmr-py/src/lib.rs",
-     "line": 2721,
+     "line": 2732,
      "text": "`(water_temp_c, do_mg_l, dt_s)` (`#278`, `ref:ullrich2001`, `ref:guimaraes2000`)."
     },
     {
@@ -8311,11 +8306,6 @@
      "text": "At Astoria** the level is as good as Kärnä et al.'s best SELFE run there (RMSE 0.23 m, ref:karna2015)."
     },
     {
-     "file": "regions/columbia/tidal.toml",
-     "line": 47,
-     "text": "(ref:karna2015, Table 2), gives about 0.018 by the log law over 10 m of water;"
-    },
-    {
      "file": "tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md",
      "line": 143,
      "text": "The paper is Kärnä et al. 2015, Ocean Modelling 88, 54-71 (ref:karna2015)."
@@ -9677,22 +9667,22 @@
     },
     {
      "file": "crates/fdmr-math/src/dispersion.rs",
-     "line": 164,
+     "line": 161,
      "text": "`ref_strait_depth_m > 0` (`#289`, `ref:fischer1972`, `ref:munk1948`)."
     },
     {
      "file": "crates/fdmr-math/src/dispersion.rs",
-     "line": 184,
+     "line": 181,
      "text": "`s_fresh` (`#289`, `ref:fischer1972`, `ref:munk1948`) using its exact"
     },
     {
      "file": "crates/fdmr-math/src/layered.rs",
-     "line": 637,
+     "line": 657,
      "text": "Convenience toggle delegating to `set_ri_damping` (`#289`, `ref:munk1948`)."
     },
     {
      "file": "crates/fdmr-math/src/layered.rs",
-     "line": 2213,
+     "line": 2254,
      "text": "`E_eff = E_t * (1 + beta * Ri)^(-n_exp)` (`ref:munk1948`) with `Ri = g' * h / u_*^2`"
     }
    ]
@@ -10174,8 +10164,8 @@
     },
     {
      "file": "regions/columbia/tidal.toml",
-     "line": 8,
-     "text": "arc-second topobathymetry (ref:ncei_cudem; NAVD88), sampled across each"
+     "line": 11,
+     "text": "1/9 arc-second topobathymetry (ref:ncei_cudem; NAVD88), sampled across each"
     },
     {
      "file": "regions/sf-bay-delta/seabed.toml",
@@ -10416,11 +10406,6 @@
      "text": "References: ref:noaa_coops (references.toml)."
     },
     {
-     "file": "regions/columbia/tidal.toml",
-     "line": 60,
-     "text": "Cape Disappointment's level (NOAA 9440581, on NAVD88, 6-minute; ref:noaa_coops),"
-    },
-    {
      "file": "regions/sf-bay-delta/blocks/bay.toml",
      "line": 26,
      "text": "quality_stations = { file = \"bay.toml\", at = \"quality.stations\", source = [\"ref:cdec\", \"ref:cencoos\", \"ref:ndbc\", \"ref:noaa_coops\", \"ref:usgs_waterdata\"] }"
@@ -10506,11 +10491,6 @@
      "file": "regions/columbia/region.toml",
      "line": 113,
      "text": "(CO-OPS's datums, ref:noaa_coops_mdapi, read 30 Nov 2026); the others (Wauna,"
-    },
-    {
-     "file": "regions/columbia/tidal.toml",
-     "line": 126,
-     "text": "top = 4.0       # above the highest tides at Astoria (MHHW about 2.7 m NAVD88: CO-OPS datums, ref:noaa_coops_mdapi)"
     },
     {
      "file": "regions/sf-bay-delta/flood_stages.toml",
@@ -10629,7 +10609,7 @@
     },
     {
      "file": "regions/columbia/region.toml",
-     "line": 280,
+     "line": 287,
      "text": "3 h 25 min later (ref:noaa_sscofs), and after the Bay-Delta's 6-hourly cycle"
     },
     {
@@ -10673,7 +10653,7 @@
    "used": [
     {
      "file": "regions/sf-bay-delta/offshore_sources.toml",
-     "line": 91,
+     "line": 99,
      "text": "6. Current meters (CO-OPS's San Francisco Bay PORTS, ref:sfports_currents):"
     }
    ]
@@ -12877,7 +12857,7 @@
     },
     {
      "file": "python/tests/test_stratification.py",
-     "line": 145,
+     "line": 146,
      "text": "carve.write_carve(rm, \"tidal\", \"lek-reach\", carve.Selection(channels=(\"lek\",)), {}, \"ref:rws_ddapi\")"
     },
     {
@@ -14304,11 +14284,6 @@
      "text": "Bonneville Dam's hourly mean outflow, the Corps' (ref:usace_cwms): USGS's"
     },
     {
-     "file": "regions/columbia/tidal.toml",
-     "line": 97,
-     "text": "inflow = { source = \"usace-cwms\", site = \"NWDP:BON.Flow-Out.Ave.1Hour.1Hour.CBT-REV\" }   # the dam's hourly mean outflow (ref:usace_cwms)"
-    },
-    {
      "file": "tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md",
      "line": 84,
      "text": "Outflow, hourly:** CWMS Data API (ref:usace_cwms), series `NWDP:BON.Flow-Out.Ave.1Hour.1Hour.CBT-REV`."
@@ -15244,7 +15219,7 @@
     },
     {
      "file": "crates/fdmr-py/src/lib.rs",
-     "line": 2721,
+     "line": 2732,
      "text": "`(water_temp_c, do_mg_l, dt_s)` (`#278`, `ref:ullrich2001`, `ref:guimaraes2000`)."
     },
     {
@@ -15337,7 +15312,7 @@
     },
     {
      "file": "crates/fdmr-math/src/layered.rs",
-     "line": 2214,
+     "line": 2255,
      "text": "from EOS-80 (`ref:unesco1981`) plus suspended sediment, lateral exchange flow"
     },
     {
@@ -16814,9 +16789,24 @@
    "citation": "Wu, J. (1982). Wind-stress coefficients over sea surface from breeze to hurricane. Journal of Geophysical Research: Oceans 87(C12), 9704-9706. https://doi.org/10.1029/JC087iC12p09704",
    "used": [
     {
+     "file": "README.md",
+     "line": 17,
+     "text": "Rhine-Meuse top-interface wind entrainment (`412.0 mg/L`, `-26.0%` vs. 1D SOBEK) & 47-channel Netherlands canal/lake network (`C86, C89, C92`):* `Block::set_top_wind_entrainment(0.55)` (`ref:wu1982win"
+    },
+    {
      "file": "crates/fdmr-math/src/layered.rs",
      "line": 38,
      "text": "with the drag coefficient of Wu (1982, ref:wu1982wind), as the flooded"
+    },
+    {
+     "file": "crates/fdmr-math/src/layered.rs",
+     "line": 405,
+     "text": "Optional Kraus-Turner / Kato-Phillips surface wind-mixing efficiency acting strictly across top interface `0-1` (`0.0` = disabled, `ref:wu1982wind`)."
+    },
+    {
+     "file": "crates/fdmr-math/src/layered.rs",
+     "line": 600,
+     "text": "acting strictly across top interface `0-1` (`0.0` = disabled, `ref:wu1982wind`)."
     },
     {
      "file": "crates/fdmr-math/src/shallow2d.rs",

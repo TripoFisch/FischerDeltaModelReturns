@@ -872,7 +872,6 @@ Used in:
 - `python/fdmr_plugins/tidal_network/__init__.py:52`: by default, common/common_vars.f90; ref:dsm2)."""
 - `python/fdmr_plugins/transport/__init__.py:17`: QUAL assumes within a channel (ref:dsm2, qual/route.f90): over a step, each
 - `python/fdmr_plugins/transport/__init__.py:40`: DQ = |DQQ Q| / dx; DSM2's channel table gives DQQ, ref:dsm2 and
-- `regions/columbia/tidal.toml:41`: theta = 0.6        # the scheme's time weighting, as DWR's HYDRO runs (ref:dsm2)
 - `regions/rhine-meuse/tidal.toml:43`: theta = 0.6        # the scheme's time weighting, as DWR's HYDRO runs (ref:dsm2)
 - `regions/rhine-meuse/tidal.toml:439`: Gates (fdmr_math::saint_venant::Gate, the device laws as DSM2's; ref:dsm2):
 - `regions/sf-bay-delta/dsm2.toml:1`: DSM2 for the Delta reach (specification 7.2; ref:dsm2): DWR's own historical study, run
@@ -2260,8 +2259,8 @@ Used in:
 
 - `crates/fdmr-math/src/dispersion.rs:120`: (`#289`, `ref:fischer1972`, `ref:fischer1979`, ch. 7): captures enhanced
 - `crates/fdmr-math/src/dispersion.rs:144`: for gravitational exchange dispersion (`#289`, `ref:fischer1972`, `ref:fischer1979`, ch. 7):
-- `crates/fdmr-math/src/dispersion.rs:164`: `ref_strait_depth_m > 0` (`#289`, `ref:fischer1972`, `ref:munk1948`).
-- `crates/fdmr-math/src/dispersion.rs:184`: `s_fresh` (`#289`, `ref:fischer1972`, `ref:munk1948`) using its exact
+- `crates/fdmr-math/src/dispersion.rs:161`: `ref_strait_depth_m > 0` (`#289`, `ref:fischer1972`, `ref:munk1948`).
+- `crates/fdmr-math/src/dispersion.rs:181`: `s_fresh` (`#289`, `ref:fischer1972`, `ref:munk1948`) using its exact
 - `python/fdmr_plugins/registry.py:193`: "Fischer 1972 (ref:fischer1972); the thresholds 0.08 and 0.8, Fischer et al. 1979, ch. 7 "
 - `python/fdmr_plugins/stratification.py:11`: (Fischer 1972, ref:fischer1972; Fischer et al. 1979, ch. 7, ref:fischer1979),
 
@@ -2311,7 +2310,7 @@ Used in:
 - `crates/fdmr-math/src/fate.rs:36`: (`bank_meeting_rate`; Fischer et al. 1979, ref:fischer1979).
 - `crates/fdmr-math/src/fate.rs:906`: channels, 0.6 d u* (ref:fischer1979, `transverse_mixing`).
 - `crates/fdmr-math/src/fate.rs:916`: 1979, section 5.1, ref:fischer1979), `d` the depth, m, `u_star` the shear
-- `crates/fdmr-math/src/layered.rs:2212`: Fischer `E_t = alpha * h * u_*` (`ref:fischer1979`), Munk-Anderson Richardson damping
+- `crates/fdmr-math/src/layered.rs:2253`: Fischer `E_t = alpha * h * u_*` (`ref:fischer1979`), Munk-Anderson Richardson damping
 - `crates/fdmr-math/src/tidal_storage.rs:158`: (m²; `#289`, `ref:boon1975`, `ref:fischer1979`), weighting open-water shoal
 - `python/fdmr_plugins/fvcom/mesh.py:462`: ELDER = 5.93  # Elder's K = 5.93 H u* (Elder 1959, ref:elder1959; Fischer et al. 1979, ref:fischer1979)
 - `python/fdmr_plugins/fvcom/mesh.py:463`: DRAG = 0.0025  # bed drag coefficient Cd, u* = sqrt(Cd) |u| (Fischer et al. 1979, ref:fischer1979)
@@ -2527,7 +2526,7 @@ Used in:
 - `crates/fdmr-math/src/biology.rs:128`: reaeration (`#278`, `ref:chapra2008qual2k`, `ref:guimaraes2000`).
 - `crates/fdmr-math/src/biology.rs:330`: `#278`, `ref:chapra2008qual2k`, `ref:guimaraes2000`).
 - `crates/fdmr-math/src/fate.rs:309`: `ref:ullrich2001`; Guimaraes et al. 2000, `ref:guimaraes2000`).
-- `crates/fdmr-py/src/lib.rs:2721`: `(water_temp_c, do_mg_l, dt_s)` (`#278`, `ref:ullrich2001`, `ref:guimaraes2000`).
+- `crates/fdmr-py/src/lib.rs:2732`: `(water_temp_c, do_mg_l, dt_s)` (`#278`, `ref:ullrich2001`, `ref:guimaraes2000`).
 - `python/fdmr_plugins/biology/biofilters.py:22`: `Hg -> MeHg` methylation export (`#278`, ref:ullrich2001, ref:guimaraes2000).
 - `python/fdmr_plugins/biology/biofilters.py:238`: below 2 mg O2/L (ref:ullrich2001, ref:guimaraes2000).
 - `python/fdmr_plugins/registry.py:446`: "(ref:epa2001mehg), the share methylated from the region or anaerobic hypoxia transformation below 2 mg O2/L (#278, ref:ullrich2001, ref:guimaraes2000), and any stricter objective the region's; "
@@ -3135,7 +3134,6 @@ Used in:
 
 - `docs/regions/columbia.md:143`: The paper is Kärnä et al. 2015, Ocean Modelling 88, 54-71 (ref:karna2015).
 - `docs/regions/columbia.md:299`: At Astoria** the level is as good as Kärnä et al.'s best SELFE run there (RMSE 0.23 m, ref:karna2015).
-- `regions/columbia/tidal.toml:47`: (ref:karna2015, Table 2), gives about 0.018 by the log law over 10 m of water;
 - `tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md:143`: The paper is Kärnä et al. 2015, Ocean Modelling 88, 54-71 (ref:karna2015).
 - `tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md:299`: At Astoria** the level is as good as Kärnä et al.'s best SELFE run there (RMSE 0.23 m, ref:karna2015).
 
@@ -3665,10 +3663,10 @@ Used in:
 - `crates/fdmr-math/src/confluence.rs:14`: Canonical Munk–Anderson Richardson-number scale factor `beta` (`ref:munk1948`).
 - `crates/fdmr-math/src/confluence.rs:17`: Canonical Munk–Anderson eddy-diffusivity exponent `n` (`ref:munk1948`).
 - `crates/fdmr-math/src/confluence.rs:64`: Munk–Anderson density-braked transverse diffusivity (m²/s; `ref:munk1948`):
-- `crates/fdmr-math/src/dispersion.rs:164`: `ref_strait_depth_m > 0` (`#289`, `ref:fischer1972`, `ref:munk1948`).
-- `crates/fdmr-math/src/dispersion.rs:184`: `s_fresh` (`#289`, `ref:fischer1972`, `ref:munk1948`) using its exact
-- `crates/fdmr-math/src/layered.rs:637`: Convenience toggle delegating to `set_ri_damping` (`#289`, `ref:munk1948`).
-- `crates/fdmr-math/src/layered.rs:2213`: `E_eff = E_t * (1 + beta * Ri)^(-n_exp)` (`ref:munk1948`) with `Ri = g' * h / u_*^2`
+- `crates/fdmr-math/src/dispersion.rs:161`: `ref_strait_depth_m > 0` (`#289`, `ref:fischer1972`, `ref:munk1948`).
+- `crates/fdmr-math/src/dispersion.rs:181`: `s_fresh` (`#289`, `ref:fischer1972`, `ref:munk1948`) using its exact
+- `crates/fdmr-math/src/layered.rs:657`: Convenience toggle delegating to `set_ri_damping` (`#289`, `ref:munk1948`).
+- `crates/fdmr-math/src/layered.rs:2254`: `E_eff = E_t * (1 + beta * Ri)^(-n_exp)` (`ref:munk1948`) with `Ri = g' * h / u_*^2`
 
 ## nash1970
 
@@ -3851,7 +3849,7 @@ Used in:
 - `regions/columbia/blocks/tidal.toml:20`: sections = { file = "tidal.json", source = "ref:ncei_cudem", note = "each channel's line and its cross-sections, built by fdmr_runner.network_build" }
 - `regions/columbia/flood_stages.toml:19`: beds are CUDEM's (ref:ncei_cudem), its sea level NOAA's on NAVD88.
 - `regions/columbia/flood_stages.toml:21`: tidal = { datum = "NAVD88", source = "ref:ncei_cudem" }
-- `regions/columbia/tidal.toml:8`: arc-second topobathymetry (ref:ncei_cudem; NAVD88), sampled across each
+- `regions/columbia/tidal.toml:11`: 1/9 arc-second topobathymetry (ref:ncei_cudem; NAVD88), sampled across each
 - `regions/sf-bay-delta/seabed.toml:144`: NCEI CUDEM 1/9 arc-second (ref:ncei_cudem): 3 m, NAVD88, but 130-220 MB a
 - `tools/validation/checks.toml:99`: data = "NOAA's tide stations on NAVD88, 6-minute (ref:noaa_coops_mdapi); SSCOFS's nowcast levels at its own stations (ref:noaa_sscofs); the network from open data (ref:ncei_cudem)"
 - `tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md:117`: | **NOAA NCEI CUDEM 1/9″** (ref:ncei_cudem) | Topobathymetry, about 3 m cells, NAVD88. 17 Columbia tiles (`ncei19_*_2024v1`), mouth to Bonneville. Not subject to copyright in the US | **used**: the ne
@@ -3951,7 +3949,6 @@ Used in:
 
 - `docs/regions/columbia.md:37`: Nine are live in the box from 45.4 to 46.4 N and 124.2 to 121.9 W (ref:noaa_coops; datums from ref:noaa_coops_mdapi). All report water level every 6 minutes, all have harmonic predictions (37 constitu
 - `python/fdmr_adapters/noaa_tides.py:22`: References: ref:noaa_coops (references.toml).
-- `regions/columbia/tidal.toml:60`: Cape Disappointment's level (NOAA 9440581, on NAVD88, 6-minute; ref:noaa_coops),
 - `regions/sf-bay-delta/blocks/bay.toml:26`: quality_stations = { file = "bay.toml", at = "quality.stations", source = ["ref:cdec", "ref:cencoos", "ref:ndbc", "ref:noaa_coops", "ref:usgs_waterdata"] }
 - `regions/sf-bay-delta/blocks/delta.toml:28`: live_inputs = { file = "dsm2.toml", at = "live", source = ["ref:usgs_waterdata", "ref:cdec", "ref:cnrfc", "ref:noaa_coops"] }
 - `tools/validation/history/README.md:84`: | Martinez's tide | NOAA's hourly heights at the Golden Gate (ref:noaa_coops), their gaps filled with NOAA's harmonic prediction, carried to Martinez by a 13-hour linear filter, then each day fitted t
@@ -3986,7 +3983,6 @@ Used in:
 - `python/fdmr_plugins/registry.py:259`: "datums, NOAA CO-OPS (ref:noaa_coops_mdapi)",
 - `python/fdmr_runner/marsh_build.py:291`: f"{a.bay_geometry.name} and NOAA's tidal datums (ref:noaa_coops_mdapi). Levels m NAVD88, volumes m3.",
 - `regions/columbia/region.toml:113`: (CO-OPS's datums, ref:noaa_coops_mdapi, read 30 Nov 2026); the others (Wauna,
-- `regions/columbia/tidal.toml:126`: top = 4.0       # above the highest tides at Astoria (MHHW about 2.7 m NAVD88: CO-OPS datums, ref:noaa_coops_mdapi)
 - `regions/sf-bay-delta/flood_stages.toml:33`: (ref:noaa_coops_mdapi): nws_minor 13.02 ft above the station datum; MLLW
 - `regions/sf-bay-delta/flood_stages.toml:53`: nos_major 14.03 ft above the station datum; ref:noaa_coops_mdapi), made by
 - `regions/sf-bay-delta/flood_stages.toml:74`: nos_major 12.94 ft above the station datum; ref:noaa_coops_mdapi), made by
@@ -4025,7 +4021,7 @@ Used in:
 - `python/fdmr_adapters/noaa_ofs_stations.py:41`: NOWCAST_S = 6 * 3600  # a cycle's nowcast reaches back 6 hours (ref:noaa_sscofs)
 - `regions/columbia/region.toml:10`: Rhine-Meuse's is. NOAA's own model of this water, SSCOFS (ref:noaa_sscofs;
 - `regions/columbia/region.toml:151`: NOAA's own model of the estuary, SSCOFS (ref:noaa_sscofs; it replaced
-- `regions/columbia/region.toml:280`: 3 h 25 min later (ref:noaa_sscofs), and after the Bay-Delta's 6-hourly cycle
+- `regions/columbia/region.toml:287`: 3 h 25 min later (ref:noaa_sscofs), and after the Bay-Delta's 6-hourly cycle
 - `tools/validation/checks.toml:99`: data = "NOAA's tide stations on NAVD88, 6-minute (ref:noaa_coops_mdapi); SSCOFS's nowcast levels at its own stations (ref:noaa_sscofs); the network from open data (ref:ncei_cudem)"
 - `tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md:16`: SSCOFS**, the Salish Sea and Columbia River Operational Forecast System (ref:noaa_sscofs), is live.
 
@@ -4047,7 +4043,7 @@ Checked: Station list and each one's latest data read 29 Nov 2026
 
 Used in:
 
-- `regions/sf-bay-delta/offshore_sources.toml:91`: 6. Current meters (CO-OPS's San Francisco Bay PORTS, ref:sfports_currents):
+- `regions/sf-bay-delta/offshore_sources.toml:99`: 6. Current meters (CO-OPS's San Francisco Bay PORTS, ref:sfports_currents):
 
 ## wcofs
 
@@ -4829,7 +4825,7 @@ Used in:
 - `python/tests/test_carve.py:142`: carve.write_carve(rm, "waal", "x", carve.Selection(stretch=(0.0, 1000.0)), {"manning": 0.03}, "ref:rws_ddapi")
 - `python/tests/test_carve.py:149`: carve.add_part(rm, "tidal", carve.Selection(channels=("noord", "lek")), {"manning": 0.03, "dispersion_factor": 2.0}, "ref:rws_ddapi")
 - `python/tests/test_carve.py:150`: carve.add_part(rm, "tidal", carve.Selection(channels=("lek",)), {"manning": 0.02, "dispersion_factor": 1.5}, "ref:rws_ddapi")
-- `python/tests/test_stratification.py:145`: carve.write_carve(rm, "tidal", "lek-reach", carve.Selection(channels=("lek",)), {}, "ref:rws_ddapi")
+- `python/tests/test_stratification.py:146`: carve.write_carve(rm, "tidal", "lek-reach", carve.Selection(channels=("lek",)), {}, "ref:rws_ddapi")
 - `regions/rhine-meuse/blocks/bovenrijn.toml:23`: gauges = { file = "region.toml", at = "gauges[reach=bovenrijn]", source = "ref:rws_ddapi" }
 - `regions/rhine-meuse/blocks/ijssel.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=ijssel]", source = "ref:rws_ddapi" }
 - `regions/rhine-meuse/blocks/maas.toml:23`: gauges = { file = "region.toml", at = "gauges[reach=maas]", source = "ref:rws_ddapi" }
@@ -5458,7 +5454,6 @@ Used in:
 - `docs/regions/columbia.md:84`: Outflow, hourly:** CWMS Data API (ref:usace_cwms), series `NWDP:BON.Flow-Out.Ave.1Hour.1Hour.CBT-REV`.
 - `python/fdmr_adapters/cwms.py:14`: References: ref:usace_cwms (references.toml).
 - `regions/columbia/region.toml:187`: Bonneville Dam's hourly mean outflow, the Corps' (ref:usace_cwms): USGS's
-- `regions/columbia/tidal.toml:97`: inflow = { source = "usace-cwms", site = "NWDP:BON.Flow-Out.Ave.1Hour.1Hour.CBT-REV" }   # the dam's hourly mean outflow (ref:usace_cwms)
 - `tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md:84`: Outflow, hourly:** CWMS Data API (ref:usace_cwms), series `NWDP:BON.Flow-Out.Ave.1Hour.1Hour.CBT-REV`.
 
 ## usace_fcr
@@ -5763,7 +5758,7 @@ Checked: Crossref record of the DOI (title, authors, journal, volume, issue, pag
 Used in:
 
 - `crates/fdmr-math/src/fate.rs:309`: `ref:ullrich2001`; Guimaraes et al. 2000, `ref:guimaraes2000`).
-- `crates/fdmr-py/src/lib.rs:2721`: `(water_temp_c, do_mg_l, dt_s)` (`#278`, `ref:ullrich2001`, `ref:guimaraes2000`).
+- `crates/fdmr-py/src/lib.rs:2732`: `(water_temp_c, do_mg_l, dt_s)` (`#278`, `ref:ullrich2001`, `ref:guimaraes2000`).
 - `python/fdmr_plugins/biology/biofilters.py:22`: `Hg -> MeHg` methylation export (`#278`, ref:ullrich2001, ref:guimaraes2000).
 - `python/fdmr_plugins/biology/biofilters.py:238`: below 2 mg O2/L (ref:ullrich2001, ref:guimaraes2000).
 - `python/fdmr_plugins/registry.py:446`: "(ref:epa2001mehg), the share methylated from the region or anaerobic hypoxia transformation below 2 mg O2/L (#278, ref:ullrich2001, ref:guimaraes2000), and any stricter objective the region's; "
@@ -5788,7 +5783,7 @@ Used in:
 - `crates/fdmr-math/src/confluence.rs:35`: Bulk density (kg/m³) combining EOS-80 water density (`ref:unesco1981`) and
 - `crates/fdmr-math/src/layered.rs:22`: ref:unesco1981). A layer is pushed by the difference in pressure between
 - `crates/fdmr-math/src/layered.rs:148`: Seawater 1980 at zero pressure (UNESCO 1981, ref:unesco1981). It gives
-- `crates/fdmr-math/src/layered.rs:2214`: from EOS-80 (`ref:unesco1981`) plus suspended sediment, lateral exchange flow
+- `crates/fdmr-math/src/layered.rs:2255`: from EOS-80 (`ref:unesco1981`) plus suspended sediment, lateral exchange flow
 - `crates/fdmr-math/src/salinity.rs:4`: is the Practical Salinity Scale of 1978 (PSS-78; UNESCO 1981, ref:unesco1981), applied to
 - `crates/fdmr-math/src/salinity.rs:40`: 1-atm Equation of State water density `rho(S, T)` (kg/m³, UNESCO 1981 `ref:unesco1981`),
 - `docs/design/salt-wedge.md:131`: ρ_k: its density, from S_k by UNESCO's equation of state (ref:unesco1981).
@@ -6358,7 +6353,10 @@ Checked: Crossref record of the DOI; the abstract gives C10 = (0.8 + 0.065 U10) 
 
 Used in:
 
+- `README.md:17`: Rhine-Meuse top-interface wind entrainment (`412.0 mg/L`, `-26.0%` vs. 1D SOBEK) & 47-channel Netherlands canal/lake network (`C86, C89, C92`):* `Block::set_top_wind_entrainment(0.55)` (`ref:wu1982win
 - `crates/fdmr-math/src/layered.rs:38`: with the drag coefficient of Wu (1982, ref:wu1982wind), as the flooded
+- `crates/fdmr-math/src/layered.rs:405`: Optional Kraus-Turner / Kato-Phillips surface wind-mixing efficiency acting strictly across top interface `0-1` (`0.0` = disabled, `ref:wu1982wind`).
+- `crates/fdmr-math/src/layered.rs:600`: acting strictly across top interface `0-1` (`0.0` = disabled, `ref:wu1982wind`).
 - `crates/fdmr-math/src/shallow2d.rs:19`: drag coefficient of Wu (1982, ref:wu1982wind).
 - `crates/fdmr-math/src/thermal.rs:5`: `ref:wu1982wind`), with zero regional or calendar literals.
 - `crates/fdmr-math/src/thermal.rs:43`: Kraus–Turner surface wind-mixing efficiency coefficient (`ref:wu1982wind`, `#297`).

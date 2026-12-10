@@ -244,7 +244,7 @@ def table(o: np.ndarray, z: np.ndarray, top: float, levels: int = LEVELS) -> tup
     and the wetted perimeter along the bed. Each sample stands for the strip
     of its spacing; a strip partly under water counts in part."""
     step = float(np.median(np.diff(o))) if len(o) > 1 else 1.0
-    zmin, ztop = float(z.min()), max(float(top), float(z.max()))
+    zmin, ztop = float(z.min()), max(float(top), float(z.max()), float(z.min()) + 0.5)
     zs = np.linspace(zmin, ztop, levels)
     dz = np.abs(np.gradient(z, step)) if len(z) > 1 else np.zeros_like(z)
     slant = np.sqrt(1.0 + dz**2)  # bed length per unit width
@@ -466,7 +466,19 @@ def build(region_dir: Path, name: str, sections=None, waterways=None, only: list
     line_src, bed_src, banks = sources(net)
     if waterways is None:
         def waterways(names, a, b, join_m=25.0):
-            return LINES[line_src](names, a, b, join_m, net.get("bbox"))
+            full_box = net.get("bbox")
+            if full_box and line_src in ("nhd", "osm"):
+                tight = [
+                    max(full_box[0], min(a[0], b[0]) - 0.18),
+                    max(full_box[1], min(a[1], b[1]) - 0.18),
+                    min(full_box[2], max(a[0], b[0]) + 0.18),
+                    min(full_box[3], max(a[1], b[1]) + 0.18),
+                ]
+                try:
+                    return LINES[line_src](names, a, b, join_m, tight)
+                except ValueError:
+                    pass
+            return LINES[line_src](names, a, b, join_m, full_box)
     sections = sections or BEDS[bed_src]
     out = {"network": name, "datum": net["datum"], "source": net.get("source", ""),
            "junctions": {k: [round(v[0], 6), round(v[1], 6)] for k, v in junctions.items()}, "channels": []}
@@ -481,20 +493,35 @@ def build(region_dir: Path, name: str, sections=None, waterways=None, only: list
         if ch["id"] in done and done[ch["id"]]["key"] == key:
             out["channels"].append(done[ch["id"]]["channel"])
             continue
-        line = [tuple(p[:2]) for p in waterways(ch["names"], a, b, ch.get("join_m", net.get("join_m", 25.0)))]
-        # The channel runs from junction to junction: its line's ends are moved onto them.
-        line = [a, *line[1:-1], b] if len(line) > 2 else [a, b]
+        if "coords" in ch:
+            line = [a, *[tuple(p[:2]) for p in ch["coords"]], b]
+        else:
+            join_m = ch.get("join_m", net.get("join_m", 25.0))
+            waypoints = [a, *[tuple(p[:2]) for p in ch.get("via", [])], b]
+            line = []
+            for wa, wb in zip(waypoints[:-1], waypoints[1:]):
+                piece = [tuple(p[:2]) for p in waterways(ch["names"], wa, wb, join_m)]
+                line.extend(piece if not line else piece[1:])
+            # The channel runs from junction to junction: its line's ends are moved onto them.
+            line = [a, *line[1:-1], b] if len(line) > 2 else [a, b]
         length = fdmr_geo.along(line)[-1]
         dx = ch.get("dx_m", net["dx_m"])
         m = max(2, int(math.ceil(length / dx)) + 1)
         half, step = ch.get("half_m", net.get("half_m", 600.0)), ch.get("step_m", net.get("step_m", 10.0))
         secs, notes = [], []
+        transects, all_pts = [], []
         for k in range(m):
             at = length * k / (m - 1)
             # A junction's own point is a blend of its channels: the section is taken a little inside.
             at_s = min(max(at, min(dx / 4, 300.0)), length - min(dx / 4, 300.0))
             pts, off = transect(line, at_s, half, step)
-            raw_z = sections(pts)
+            transects.append((at, off, len(pts)))
+            all_pts.extend(pts)
+        all_z = sections(all_pts) if all_pts else []
+        pos = 0
+        for at, off, n_pts in transects:
+            raw_z = all_z[pos:pos + n_pts]
+            pos += n_pts
             run = channel_run(off, raw_z, banks, top, bank_m, ch.get("gap_m", GAP_M))
             if run is None:
                 secs.append(None)
@@ -513,11 +540,15 @@ def build(region_dir: Path, name: str, sections=None, waterways=None, only: list
             # section of the named channel nearest the junction the two share, said
             # in `sections_from` and every point listed as unsurveyed.
             donor = next((c for c in out["channels"] if c["id"] == ch["sections_from"]), None)
-            shared = {ch["from"], ch["to"]} & ({donor["from"], donor["to"]} if donor else set())
-            if not shared:
-                raise ValueError(f"channel {ch['id']}: sections_from {ch['sections_from']!r} is not a channel built before it"
-                                 " that shares a junction with it")
-            s0 = donor["sections"][0 if donor["from"] in shared else -1]
+            if donor is None:
+                raise ValueError(f"channel {ch['id']}: sections_from {ch['sections_from']!r} is not a channel built before it")
+            shared = {ch["from"], ch["to"]} & {donor["from"], donor["to"]}
+            if shared:
+                s0 = donor["sections"][0 if donor["from"] in shared else -1]
+            else:
+                d_up = min(fdmr_geo.distance_m(a, tuple(donor["coords"][0])), fdmr_geo.distance_m(b, tuple(donor["coords"][0])))
+                d_dn = min(fdmr_geo.distance_m(a, tuple(donor["coords"][-1])), fdmr_geo.distance_m(b, tuple(donor["coords"][-1])))
+                s0 = donor["sections"][0 if d_up <= d_dn else -1]
             secs = [{**s0, "at_m": round(length * k / (m - 1), 1), "from_channel": donor["id"], "from_m": s0["at_m"]}
                     for k in range(m)]
         if all(s is None for s in secs):

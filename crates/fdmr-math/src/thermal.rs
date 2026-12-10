@@ -148,9 +148,21 @@ pub fn step_two_layer_flat_thermal(
             if t_flat_c.is_finite() { t_flat_c } else { 15.0 },
         );
     }
-    let h1 = if h_top_m.is_finite() { h_top_m.max(0.25) } else { 1.0 };
-    let h2 = if h_bot_m.is_finite() { h_bot_m.max(0.25) } else { 1.0 };
-    let hf = if h_flat_m.is_finite() { h_flat_m.clamp(0.15, 4.0) } else { 1.0 };
+    let h1 = if h_top_m.is_finite() {
+        h_top_m.max(0.25)
+    } else {
+        1.0
+    };
+    let h2 = if h_bot_m.is_finite() {
+        h_bot_m.max(0.25)
+    } else {
+        1.0
+    };
+    let hf = if h_flat_m.is_finite() {
+        h_flat_m.clamp(0.15, 4.0)
+    } else {
+        1.0
+    };
 
     // 1. Air-water heat flux on channel upper layer and shallow mudflat film.
     let q_top = net_surface_heat_flux_kpa(
@@ -198,8 +210,16 @@ pub fn step_two_layer_flat_thermal(
     } else {
         0.0
     };
-    let s_top = if sal_top_psu.is_finite() { sal_top_psu.max(0.0) } else { 0.0 };
-    let s_bot = if sal_bot_psu.is_finite() { sal_bot_psu.max(0.0) } else { 0.0 };
+    let s_top = if sal_top_psu.is_finite() {
+        sal_top_psu.max(0.0)
+    } else {
+        0.0
+    };
+    let s_bot = if sal_bot_psu.is_finite() {
+        sal_bot_psu.max(0.0)
+    } else {
+        0.0
+    };
     let cd = (0.8 + 0.065 * w) * 1e-3;
     let tau_wind = 1.2 * cd * w * w;
     let rho_top = crate::confluence::water_density(s_top, top);

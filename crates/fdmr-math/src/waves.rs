@@ -142,6 +142,7 @@ pub fn wave_action_current_factor(
 /// Returns `Some((k, sigma, cg_intrinsic))` when waves propagate (`cg_intrinsic + u_parallel > 0`),
 /// or `None` when opposing current blocks the wave (`omega` exceeds the branch maximum).
 #[must_use]
+#[allow(clippy::too_many_lines)]
 pub fn solve_doppler_wavenumber(
     omega_rad_s: f64,
     depth_m: f64,
@@ -197,7 +198,7 @@ pub fn solve_doppler_wavenumber(
             b *= 2.0;
         }
         for _ in 0..40 {
-            let mid = 0.5 * (a + b);
+            let mid = f64::midpoint(a, b);
             if intrinsic_and_cg(mid).1 + u_parallel_m_s > 0.0 {
                 a = mid;
             } else {
@@ -228,7 +229,7 @@ pub fn solve_doppler_wavenumber(
             k = if cand > lo && cand < hi {
                 cand
             } else {
-                0.5 * (lo + hi)
+                f64::midpoint(lo, hi)
             };
         }
         let (sig, cg) = intrinsic_and_cg(k);
@@ -253,7 +254,7 @@ pub fn solve_doppler_wavenumber(
             k = if cand > lo && cand < hi {
                 cand
             } else {
-                0.5 * (lo + hi)
+                f64::midpoint(lo, hi)
             };
         }
         let (sig, cg) = intrinsic_and_cg(k);
@@ -400,7 +401,10 @@ mod tests {
         // #298: Albertson plane-jet + bed-friction decay spreads 1.35 m/s throat jet at 10.2 km offshore
         let u_bar = albertson_ebb_jet_decay(1.35, 10_200.0, 1600.0, 10.5, 0.003);
         assert!(u_bar > 0.15 && u_bar < 0.85, "got {u_bar}");
-        assert_eq!(albertson_ebb_jet_decay(f64::NAN, 10_200.0, 1600.0, 10.5, 0.003), 0.0);
+        assert_eq!(
+            albertson_ebb_jet_decay(f64::NAN, 10_200.0, 1600.0, 10.5, 0.003),
+            0.0
+        );
 
         // Exact Doppler Bretherton-Garrett deep-water probe: T = 10 s, U = -1 m/s => 1.1563323125
         let (f_dop, blocked) = wave_action_doppler_factor(10.0, 500.0, 0.0, 500.0, -1.0);

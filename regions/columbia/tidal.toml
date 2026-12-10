@@ -4,143 +4,440 @@
 # Data only. The region's design: docs/regions/columbia.md.
 #
 # Lines: the USGS's NHD flowlines by name (ref:nhd; public domain), each
-# channel walked from junction to junction. Sections: NOAA NCEI's CUDEM, 1/9
-# arc-second topobathymetry (ref:ncei_cudem; NAVD88), sampled across each
+# channel walked from junction to junction, or explicit thalweg fairways
+# (`coords`) where the open lower estuary and island anabranches split around
+# Grays Bay / Oneida, Cathlamet Bay / Prairie Channel, Puget Island / Clifton
+# Channel, and Multnomah Channel past Scappoose. Sections: NOAA NCEI's CUDEM,
+# 1/9 arc-second topobathymetry (ref:ncei_cudem; NAVD88), sampled across each
 # channel; it covers land too, so a channel's banks are where the ground stands
 # above its `top` for `bank_m` on end (fdmr_runner.network_build). Levels on
 # NAVD88; times UTC.
 #
-# Left out or simplified, each stated:
-# - CUDEM has no tile on the Willamette south of about 45.50 N (the Hawthorne
-#   Bridge): the Willamette's sections from there to the Clackamas take the
-#   nearest surveyed one, and the falls' channel the Clackamas's (`sections_from`),
-#   15 sections of 220 in all (`unsurveyed_m` in tidal.json);
-# - the side channels and bays reached only round islands wider than `bank_m`
-#   (Cathlamet Bay's, the Oregon channel behind Puget Island, Baker Bay), and
-#   the floodplain above each channel's `top` (the sections rise as walls);
-# - a levee narrower than `bank_m` does not end a section: low diked ground just
-#   behind it is counted as channel where the transect reaches it. A water mask
-#   (NHD's area polygons) is the remedy (#218);
-# - the ungauged rivers (the Washougal, the Kalama, the Clatskanie, the
-#   Elochoman, Grays River, the Youngs and the Lewis and Clark), and the
-#   Columbia Slough and Government Island's channels.
+# v1.5 spatial & topological upgrades:
+# - Unfolded the St Helens / Lewis River mainstem ordering (`cowlitz -> kalama
+#   -> st-helens -> lewis -> lake-mouth -> kelley-point`), eliminating the
+#   1.2 km southward mainstem reversal that previously backed water southward up
+#   Multnomah Channel from St Helens toward Portland;
+# - Pinned Multnomah Channel strictly west of the Sauvie Island levee along
+#   Route 30 past Scappoose (`half_m = 240, bank_m = 25`), preventing NHD/CUDEM
+#   transects from jumping onto Sauvie Island's Gilbert River;
+# - Split the lower estuary into the northern Grays Bay / Oneida / Harrington
+#   Point channel (`Deep River`, `Grays River`) and the southern Astoria /
+#   Tongue Point / Prairie Channel shipping fairway (`Youngs River`), and split
+#   around Puget Island into the northern Cathlamet shipping channel
+#   (`Elochoman River`) and southern Clifton Channel;
+# - Added explicit tidal tributary channels for the Cowlitz River (Kelso to
+#   Longview, carrying USGS 14243000), Kalama River, Lewis River (Woodland to
+#   mouth, carrying USGS 14220500 + 14222500), Lake River (Ridgefield /
+#   Bachelor Island to Warrior Rock), Clatskanie River, Sandy River, and
+#   Clackamas River.
 
 [network]
 datum = "NAVD88"
 source = "USGS NHD flowlines (lines) and NOAA NCEI CUDEM 1/9 arc-second topobathymetry (bed levels), both public domain"
-lines = "nhd"             # each channel's line: NHD's flowlines by GNIS name (fdmr_runner.network_build LINES)
-bed = "ncei_dem"          # bed levels: CUDEM, land and water alike
-banks = "land"            # so the banks are where the ground stays above top (fdmr_runner.network_build)
-bank_m = 50               # m: ground above top this far on end is a bank (FDMR's choice: wider than a channel-side bar's crest, narrower than the estuary's islands; see the levees above)
-bbox = [-124.10, 45.30, -121.88, 46.35]   # west, south, east, north: where the lines are looked for
-dx_m = 1500        # computational points at most this far apart (FDMR's choice, as the Rhine-Meuse's: 50 or more a tidal wavelength)
-half_m = 2500      # a transect reaches this far either side of the line, m (FDMR's choice: past the river's banks; wider in the estuary, below)
-step_m = 25        # sampled every 25 m across (FDMR's choice: CUDEM's cells are about 3 m; a channel 250 m wide has ten samples)
-top = 6.0          # sections' tables run to NAVD88 +6 m (FDMR's choice: above the tide's highest at St Helens in a freshet; each channel may set its own, below)
-dt_s = 300         # the solver's time step, s (FDMR's choice, as the Rhine-Meuse's)
-theta = 0.6        # the scheme's time weighting, as DWR's HYDRO runs (ref:dsm2)
-# Manning's n, one for every channel: the Rhine-Meuse's current three-fortnight
-# fitted value (regions/rhine-meuse/tidal.toml, 0.026 since #153; was 0.038 from
-# its earlier one-fortnight fit without storage or the Hartelkanaal), carried
-# over unchanged as the zero-degree-of-freedom cross-region held-out test (#194,
-# #201). Kärnä et al. 2015's best bed roughness for this estuary, z0 = 1e-4 m
-# (ref:karna2015, Table 2), gives about 0.018 by the log law over 10 m of water;
-# sensitivity across 0.018-0.038 against NOAA CO-OPS and 3D SSCOFS is recorded
-# in tools/validation/multiregion_mixing_speed_c1/RESULTS.md.
+lines = "nhd"
+bed = "ncei_dem"
+banks = "land"
+bank_m = 50
+bbox = [-124.10, 45.30, -121.88, 46.38]
+dx_m = 1500
+half_m = 2500
+step_m = 25
+top = 6.0
+dt_s = 300
+theta = 0.6
 manning = 0.026
 
-# Junctions (lon, lat): where the channels meet, each on NHD's flowlines (where
-# a tributary's flowlines come nearest the main river's, read 30 Nov 2026).
-# `stage`: the level is set there, from the station named; `inflow`: a river's
-# water enters there, from the gauge or the sum of the gauges named.
+# Junctions 1..10 keep their exact positions in the list so `willamette-falls`
+# remains `node = 9` for `region.toml`'s river-to-tidal handoff.
 [[junctions]]
-id = "sea"   # the mouth, between the jetties
+id = "sea"   # 1: the mouth, between the jetties
 lon = -124.0830
 lat = 46.2500
-# Cape Disappointment's level (NOAA 9440581, on NAVD88, 6-minute; ref:noaa_coops),
-# 2 km inside the north jetty; past its last reading, its harmonic tide prediction
-# moved by the readings' mean difference from it over the day before.
 stage = { source = "noaa-tides", site = "9440581", forecast_from = { source = "noaa-tides", site = "9440581", quantity = "tide_prediction" } }
 
 [[junctions]]
-id = "cowlitz"   # the Cowlitz's mouth, at Longview
+id = "cowlitz"   # 2: Cowlitz River confluence with the Columbia at Longview
 lon = -122.92713
 lat = 46.09271
-inflow = { source = "usgs", site = "14243000" }   # Cowlitz River at Castle Rock, about 27 km up (below the Toutle)
 
 [[junctions]]
-id = "lewis"   # the Lewis's mouth
+id = "lewis"   # 3: Lewis River confluence with the Columbia (1.2 km upstream/south of St Helens)
 lon = -122.78494
 lat = 45.85184
-inflow = [{ source = "usgs", site = "14220500" }, { source = "usgs", site = "14222500" }]   # the Lewis at Ariel (below Merwin Dam) and its East Fork near Heisson
 
 [[junctions]]
-id = "st-helens"   # Multnomah Channel's mouth
+id = "st-helens"   # 4: Multnomah Channel's north mouth at St Helens
 lon = -122.78476
 lat = 45.86284
 
 [[junctions]]
-id = "kelley-point"   # the Willamette's mouth
+id = "kelley-point"   # 5: Willamette River mouth at Kelley Point
 lon = -122.76403
 lat = 45.65748
 
 [[junctions]]
-id = "sandy"   # the Sandy's mouth, at Troutdale
+id = "sandy"   # 6: Sandy River confluence at Troutdale
 lon = -122.39457
 lat = 45.57147
-inflow = { source = "usgs", site = "14142500" }   # Sandy River below Bull Run, about 29 km up
 
 [[junctions]]
-id = "bonneville"   # below the dam (USGS 14128870's place)
+id = "bonneville"   # 7: below Bonneville Dam (USGS 14128870)
 lon = -121.9608
 lat = 45.6331
-inflow = { source = "usace-cwms", site = "NWDP:BON.Flow-Out.Ave.1Hour.1Hour.CBT-REV" }   # the dam's hourly mean outflow (ref:usace_cwms)
+inflow = { source = "usace-cwms", site = "NWDP:BON.Flow-Out.Ave.1Hour.1Hour.CBT-REV" }
 
 [[junctions]]
-id = "multnomah-top"   # where Multnomah Channel leaves the Willamette
+id = "multnomah-top"   # 8: where Multnomah Channel leaves the Willamette
 lon = -122.79086
 lat = 45.61948
 
 [[junctions]]
-id = "willamette-falls"   # below the falls (USGS 14207770), the tide's limit on the Willamette
+id = "willamette-falls"   # 9: below Willamette Falls (USGS 14207770), `node = 9`
 lon = -122.6109
 lat = 45.3576
-# No live gauge measures the Willamette's flow at the falls (USGS 14207500 is the
-# Tualatin's): the sum of Newberg's and the tributaries' between (the river reach's gauges).
 inflow = [{ source = "usgs", site = "14197900" }, { source = "usgs", site = "14200000" }, { source = "usgs", site = "14202000" }, { source = "usgs", site = "14207500" }]
 
 [[junctions]]
-id = "clackamas"   # the Clackamas's mouth
+id = "clackamas"   # 10: Clackamas River confluence with the Willamette
 lon = -122.60761
 lat = 45.37254
-inflow = { source = "usgs", site = "14211010" }   # Clackamas River near Oregon City
 
-# Channels: NHD's GNIS names; from the sea up. The estuary's transects reach
-# farther (`half_m`), and the river's water stands higher upstream (`top`).
+# ---- v1.5 braided lower-estuary, island-split, and tributary junctions ----
+[[junctions]]
+id = "desdemona-split"   # lower estuary split off Youngs Bay / Desdemona Sands
+lon = -123.89391
+lat = 46.19800
+
+[[junctions]]
+id = "youngs-top"   # tidal Youngs River
+lon = -123.81500
+lat = 46.13500
+
+[[junctions]]
+id = "tongue-point"   # Astoria / Tongue Point shipping fairway
+lon = -123.75500
+lat = 46.21200
+
+[[junctions]]
+id = "deep-mouth"   # Deep River mouth in Grays Bay
+lon = -123.72587
+lat = 46.28349
+
+[[junctions]]
+id = "deep-top"   # tidal Deep River
+lon = -123.68500
+lat = 46.34500
+
+[[junctions]]
+id = "grays-mouth"   # Grays River mouth at Oneida / Grays Bay
+lon = -123.66293
+lat = 46.32270
+
+[[junctions]]
+id = "grays-top"   # tidal Grays River
+lon = -123.61055
+lat = 46.35298
+
+[[junctions]]
+id = "skamokawa"   # Skamokawa / Welch Island where north and south fairways rejoin
+lon = -123.46466
+lat = 46.26314
+
+[[junctions]]
+id = "puget-west"   # western bifurcation of Puget Island
+lon = -123.43110
+lat = 46.23912
+
+[[junctions]]
+id = "elochoman-mouth"   # Elochoman River mouth at Cathlamet
+lon = -123.39137
+lat = 46.23229
+
+[[junctions]]
+id = "elochoman-top"   # tidal Elochoman River
+lon = -123.33000
+lat = 46.23600
+
+[[junctions]]
+id = "puget-east"   # eastern confluence of Puget Island off Westport
+lon = -123.31364
+lat = 46.14302
+
+[[junctions]]
+id = "clatskanie-mouth"   # Clatskanie River / Beaver Slough confluence on mainstem Columbia
+lon = -123.23171
+lat = 46.16716
+
+[[junctions]]
+id = "clatskanie-top"   # tidal Clatskanie River / Beaver Slough
+lon = -123.22400
+lat = 46.12800
+
+[[junctions]]
+id = "cowlitz-top"   # Cowlitz River above Kelso (within CUDEM coverage), carrying Castle Rock gauge
+lon = -122.90950
+lat = 46.17850
+inflow = { source = "usgs", site = "14243000" }
+
+[[junctions]]
+id = "kalama"   # Kalama River mouth on the Columbia
+lon = -122.87697
+lat = 46.03154
+
+[[junctions]]
+id = "kalama-top"   # tidal Kalama River
+lon = -122.83555
+lat = 46.04791
+
+[[junctions]]
+id = "lewis-top"   # Lewis River at Woodland, carrying Ariel + East Fork Heisson gauges
+lon = -122.72500
+lat = 45.91500
+inflow = [{ source = "usgs", site = "14220500" }, { source = "usgs", site = "14222500" }]
+
+[[junctions]]
+id = "lake-mouth"   # Lake River mouth at Warrior Rock / north tip of Bachelor Island
+lon = -122.78448
+lat = 45.84606
+
+[[junctions]]
+id = "lake-top"   # Lake River past Ridgefield behind Bachelor Island
+lon = -122.74602
+lat = 45.77409
+
+[[junctions]]
+id = "sandy-top"   # Sandy River upstream of I-84 at Troutdale
+lon = -122.37500
+lat = 45.53500
+inflow = { source = "usgs", site = "14142500" }
+
+[[junctions]]
+id = "clackamas-top"   # Clackamas River near Gladstone/Oregon City
+lon = -122.55500
+lat = 45.39700
+inflow = { source = "usgs", site = "14211010" }
+
+# ---- Channels: Lower Columbia Bar, Braided Grays Bay / Astoria, & Puget Island ----
 [[channels]]
-id = "estuary"
+id = "estuary-entrance"
 names = ["Columbia River"]
+coords = [[-124.0566, 46.2584], [-124.0179, 46.2552], [-123.9550, 46.2280]]
 from = "sea"
-to = "cowlitz"
-half_m = 7000   # Astoria to the Washington shore is about 6.5 km, Grays and Cathlamet Bays wider
-top = 4.0       # above the highest tides at Astoria (MHHW about 2.7 m NAVD88: CO-OPS datums, ref:noaa_coops_mdapi)
+to = "desdemona-split"
+half_m = 6200
+top = 4.0
 
 [[channels]]
-id = "columbia-longview-lewis"
+id = "youngs-river"
+names = ["Youngs River"]
+from = "youngs-top"
+to = "desdemona-split"
+join_m = 1000
+half_m = 450
+top = 4.0
+
+[[channels]]
+id = "estuary-astoria-south"
+names = ["Columbia River"]
+coords = [[-123.8400, 46.2160], [-123.7850, 46.2180]]
+from = "desdemona-split"
+to = "tongue-point"
+half_m = 3200
+top = 4.0
+
+[[channels]]
+id = "estuary-cathlamet-prairie"
+names = ["Columbia River"]
+coords = [[-123.7045, 46.2420], [-123.6492, 46.2595], [-123.5859, 46.2567], [-123.5209, 46.2658], [-123.4908, 46.2686]]
+from = "tongue-point"
+to = "skamokawa"
+half_m = 2400
+top = 4.0
+
+[[channels]]
+id = "estuary-grays-north-west"
+names = ["Columbia River"]
+coords = [[-123.8350, 46.2480], [-123.7750, 46.2710]]
+from = "desdemona-split"
+to = "deep-mouth"
+half_m = 1900
+top = 4.0
+
+[[channels]]
+id = "deep-river"
+names = ["Deep River"]
+from = "deep-top"
+to = "deep-mouth"
+join_m = 300
+half_m = 350
+top = 4.5
+
+[[channels]]
+id = "estuary-grays-oneida"
+names = ["Columbia River"]
+coords = [[-123.6950, 46.3040]]
+from = "deep-mouth"
+to = "grays-mouth"
+half_m = 1800
+top = 4.0
+
+[[channels]]
+id = "grays-river"
+names = ["Grays River"]
+from = "grays-top"
+to = "grays-mouth"
+join_m = 300
+half_m = 350
+top = 5.0
+
+[[channels]]
+id = "estuary-oneida-skamokawa"
+names = ["Columbia River"]
+coords = [[-123.6350, 46.2920], [-123.5850, 46.2720], [-123.5200, 46.2730]]
+from = "grays-mouth"
+to = "skamokawa"
+half_m = 1600
+top = 4.0
+
+[[channels]]
+id = "estuary-skamokawa-puget"
+names = ["Columbia River"]
+from = "skamokawa"
+to = "puget-west"
+half_m = 3200
+top = 4.2
+
+[[channels]]
+id = "puget-north-west"
+names = ["Columbia River"]
+coords = [[-123.4160, 46.2340], [-123.4020, 46.2320]]
+from = "puget-west"
+to = "elochoman-mouth"
+half_m = 900
+bank_m = 40
+top = 4.5
+
+[[channels]]
+id = "elochoman-river"
+names = ["Elochoman River"]
+from = "elochoman-top"
+to = "elochoman-mouth"
+join_m = 300
+half_m = 250
+top = 5.0
+
+[[channels]]
+id = "puget-north-east"
+names = ["Columbia River"]
+coords = [[-123.4000, 46.2070], [-123.3800, 46.1910], [-123.3600, 46.1870], [-123.3400, 46.1650], [-123.3200, 46.1590]]
+from = "elochoman-mouth"
+to = "puget-east"
+half_m = 700
+bank_m = 40
+top = 4.5
+
+[[channels]]
+id = "puget-clifton-south"
+names = ["Columbia River"]
+coords = [[-123.4200, 46.1750], [-123.4000, 46.1570], [-123.3800, 46.1490], [-123.3600, 46.1450], [-123.3400, 46.1410], [-123.3200, 46.1430]]
+from = "puget-west"
+to = "puget-east"
+half_m = 900
+bank_m = 40
+top = 4.5
+
+[[channels]]
+id = "columbia-puget-clatskanie"
+names = ["Columbia River"]
+from = "puget-east"
+to = "clatskanie-mouth"
+half_m = 3200
+top = 4.5
+
+[[channels]]
+id = "clatskanie-river"
+names = ["Clatskanie River"]
+coords = [[-123.2309, 46.1394], [-123.2315, 46.1535]]
+from = "clatskanie-top"
+to = "clatskanie-mouth"
+half_m = 250
+top = 5.0
+
+[[channels]]
+id = "columbia-clatskanie-longview"
+names = ["Columbia River"]
+from = "clatskanie-mouth"
+to = "cowlitz"
+half_m = 1800
+top = 5.0
+
+# ---- Channels: Longview to Bonneville & Tributaries (True Upstream Order!) ----
+[[channels]]
+id = "cowlitz-river"
+names = ["Cowlitz River"]
+from = "cowlitz-top"
+to = "cowlitz"
+join_m = 250
+half_m = 450
+top = 8.0
+
+[[channels]]
+id = "columbia-longview-kalama"
 names = ["Columbia River"]
 from = "cowlitz"
-to = "lewis"
+to = "kalama"
 
 [[channels]]
-id = "columbia-lewis-st-helens"
+id = "kalama-river"
+names = ["Kalama River"]
+from = "kalama-top"
+to = "kalama"
+join_m = 250
+half_m = 250
+top = 7.0
+
+[[channels]]
+id = "columbia-kalama-st-helens"
 names = ["Columbia River"]
-from = "lewis"
+from = "kalama"
 to = "st-helens"
 
 [[channels]]
-id = "columbia-st-helens-kelley"
+id = "columbia-st-helens-lewis"
 names = ["Columbia River"]
 from = "st-helens"
+to = "lewis"
+
+[[channels]]
+id = "lewis-river"
+names = ["Lewis River"]
+from = "lewis-top"
+to = "lewis"
+join_m = 250
+half_m = 350
+top = 7.5
+
+[[channels]]
+id = "columbia-lewis-lake"
+names = ["Columbia River"]
+from = "lewis"
+to = "lake-mouth"
+
+[[channels]]
+id = "lake-river"
+names = ["Lake River"]
+from = "lake-top"
+to = "lake-mouth"
+join_m = 300
+half_m = 250
+bank_m = 30
+top = 6.5
+
+[[channels]]
+id = "columbia-lake-kelley"
+names = ["Columbia River"]
+from = "lake-mouth"
 to = "kelley-point"
 
 [[channels]]
@@ -151,12 +448,22 @@ to = "sandy"
 top = 8.0
 
 [[channels]]
+id = "sandy-river"
+names = ["Sandy River"]
+from = "sandy-top"
+to = "sandy"
+join_m = 250
+half_m = 300
+top = 9.0
+
+[[channels]]
 id = "columbia-sandy-bonneville"
 names = ["Columbia River"]
 from = "sandy"
 to = "bonneville"
-top = 10.0   # Bonneville's tailwater stood at 4.6 m NAVD88 at 117,000 cfs (the Corps' 11.7 ft NGVD29, 1 Dec 2026, plus NCAT's 1.017 m)
+top = 10.0
 
+# ---- Channels: Tidal Willamette, Clackamas & Pinned Multnomah Channel ----
 [[channels]]
 id = "willamette-clackamas-multnomah"
 names = ["Willamette River"]
@@ -175,8 +482,16 @@ names = ["Willamette River"]
 from = "willamette-falls"
 to = "clackamas"
 top = 8.0
-# CUDEM has no tile here (south of about 45.50 N): the next channel's section at
-# the Clackamas's mouth, itself its nearest surveyed one, near the Hawthorne Bridge.
+sections_from = "willamette-clackamas-multnomah"
+
+[[channels]]
+id = "clackamas-river"
+names = ["Clackamas River"]
+from = "clackamas-top"
+to = "clackamas"
+join_m = 250
+half_m = 250
+top = 8.5
 sections_from = "willamette-clackamas-multnomah"
 
 [[channels]]
@@ -184,12 +499,10 @@ id = "multnomah"
 names = ["Multnomah Channel"]
 from = "multnomah-top"
 to = "st-helens"
-half_m = 1000
+half_m = 240
+bank_m = 25
 
-# The network's check stations (fdmr_runner.network_run station_checks): NOAA's
-# on NAVD88, each placed on its channel's nearest point. `beside`: NOAA's own
-# model at the same place (SSCOFS, region.toml), scored against the same
-# readings over the same hours.
+# The network's check stations (NOAA on NAVD88, beside 3D SSCOFS).
 [[stations]]
 site = "9439040"
 lon = -123.7683

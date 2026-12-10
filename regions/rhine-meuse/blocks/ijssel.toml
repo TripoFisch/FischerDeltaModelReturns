@@ -39,11 +39,11 @@ note = "IJssel at Westervoort"
 
 [[block.port]]
 id = "mouth"
-joins = "boundary:outflow:ketelmeer"
+joins = "tidal:node:30"
 role = "takes-level"
 layers = { scheme = "single" }
 quantities = ["discharge", "parcels"]
-note = "The Ketelmeer."
+note = "The Ketelmeer: into the network's Keteldiep."
 
 [[block.port]]
 id = "pannerdensch"

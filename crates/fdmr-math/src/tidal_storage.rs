@@ -215,7 +215,7 @@ pub fn step_shoal_capacitor(
     } else {
         0.0
     };
-    let h_mean = (0.5 * (z_prev_m + z_now_m) - shoal_bed_m).max(0.35);
+    let h_mean = (f64::midpoint(z_prev_m, z_now_m) - shoal_bed_m).max(0.35);
     let v_shoal = shoal_area_m2 * h_mean;
     let dv_prism = (w * shoal_area_m2 * (z_now_m - z_prev_m)).abs();
     let dv_bg = w * (v_shoal / tau_s) * dt_s;
@@ -414,7 +414,7 @@ mod tests {
         let bed_sh = -1.5;
         let z0 = 0.5;
         let z1 = 0.8;
-        let v_sh = area_sh * (0.5 * (z0 + z1) - bed_sh);
+        let v_sh = area_sh * (f64::midpoint(z0, z1) - bed_sh);
         let (sc0, ss0) = (12.0, 8.5);
         let m_before = v_ch * sc0 + v_sh * ss0;
         let (sc1, ss1) = step_shoal_capacitor(
@@ -432,7 +432,8 @@ mod tests {
         assert_eq!(ss_eq, 10.0);
 
         // Coupled evolving-volume fill/drain conserves water, salt, and uniform salinity simultaneously!
-        let (vc_f, sc_f, vs_f, ss_f) = step_shoal_fill_drain(5.0e6, 10.0, 8.0e6, 10.0, 1.2e6, 3.0e5);
+        let (vc_f, sc_f, vs_f, ss_f) =
+            step_shoal_fill_drain(5.0e6, 10.0, 8.0e6, 10.0, 1.2e6, 3.0e5);
         assert!((vc_f + vs_f - 13.0e6).abs() < 1e-9);
         assert!((sc_f - 10.0).abs() < 1e-14 && (ss_f - 10.0).abs() < 1e-14);
         let (vc_g, sc_g, vs_g, ss_g) = step_shoal_fill_drain(5.0e6, 18.0, 8.0e6, 6.0, 1.2e6, 3.0e5);

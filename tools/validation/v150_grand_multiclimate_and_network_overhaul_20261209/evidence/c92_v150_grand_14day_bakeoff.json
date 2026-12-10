@@ -1,0 +1,1968 @@
+{
+  "campaign": "C92_Sturgeon_v150_Network_Overhaul_and_Grand_All_Regions_Bakeoff",
+  "window_14day_utc": [
+    "2026-11-23T00:00:00Z",
+    "2026-12-07T00:00:00Z"
+  ],
+  "elapsed_wall_s": 16.05,
+  "columbia_network_before_vs_after": {
+    "v140_10channel": {
+      "n_channels": 10,
+      "n_junctions": 10,
+      "solver_wall_s": 0.65,
+      "stations": {
+        "9439040": {
+          "n": 3361,
+          "centered_rmse_m": 0.095,
+          "level_rmse_m": 0.1631,
+          "level_bias_m": -0.1328,
+          "range_ratio": 0.954,
+          "high_water_mae_m": 0.229,
+          "high_water_timing_mae_min": 11.6,
+          "SSCOFS": {
+            "readings": 3151,
+            "rmse_tide_m": 0.139,
+            "ours_rmse_tide_m": 0.095,
+            "range_ratio": 0.963,
+            "offset_m": -0.975
+          }
+        },
+        "9440569": {
+          "n": 3361,
+          "centered_rmse_m": 0.193,
+          "level_rmse_m": 0.209,
+          "level_bias_m": -0.0807,
+          "range_ratio": 0.795,
+          "high_water_mae_m": 0.241,
+          "high_water_timing_mae_min": 12.4,
+          "SSCOFS": {
+            "readings": 3151,
+            "rmse_tide_m": 0.152,
+            "ours_rmse_tide_m": 0.192,
+            "range_ratio": 1.021,
+            "offset_m": -0.989
+          }
+        },
+        "9440357": {
+          "n": 3361,
+          "centered_rmse_m": 0.132,
+          "level_rmse_m": 0.1582,
+          "level_bias_m": -0.0871,
+          "range_ratio": 0.819,
+          "high_water_mae_m": 0.154,
+          "high_water_timing_mae_min": 90.3,
+          "SSCOFS": {
+            "readings": 3151,
+            "rmse_tide_m": 0.135,
+            "ours_rmse_tide_m": 0.132,
+            "range_ratio": 1.171,
+            "offset_m": -0.93
+          }
+        },
+        "9439201": {
+          "n": 3361,
+          "centered_rmse_m": 0.14,
+          "level_rmse_m": 0.1422,
+          "level_bias_m": -0.0237,
+          "range_ratio": 0.786,
+          "high_water_mae_m": 0.128,
+          "high_water_timing_mae_min": 113.1,
+          "SSCOFS": {
+            "readings": 3151,
+            "rmse_tide_m": 0.15,
+            "ours_rmse_tide_m": 0.141,
+            "range_ratio": 1.153,
+            "offset_m": -0.997
+          }
+        }
+      },
+      "heldout_usgs_discharge": {
+        "14211720_willamette_portland": {
+          "n": 4029,
+          "rmse_m3s": 215.3,
+          "obs_mean_m3s": 587.7,
+          "mod_mean_m3s": 599.6,
+          "r": 0.8958
+        },
+        "14144700_columbia_vancouver": {
+          "n": 4033,
+          "rmse_m3s": 456.4,
+          "obs_mean_m3s": 3406.6,
+          "mod_mean_m3s": 3389.7,
+          "r": 0.8614
+        },
+        "14246900_columbia_port_westward": {
+          "n": 4033,
+          "rmse_m3s": 18106.3,
+          "obs_mean_m3s": 4326.6,
+          "mod_mean_m3s": 4333.7,
+          "r": -0.1997
+        }
+      },
+      "channels": {
+        "estuary": {
+          "from": "sea",
+          "to": "cowlitz",
+          "length_km": 105.32,
+          "mean_q_m3s_from_to": -4344.97,
+          "tidal_std_q_m3s": 16403.52,
+          "width_min_max_m": [
+            675.0,
+            12425.0
+          ]
+        },
+        "columbia-longview-lewis": {
+          "from": "cowlitz",
+          "to": "lewis",
+          "length_km": 30.5,
+          "mean_q_m3s_from_to": -4143.6,
+          "tidal_std_q_m3s": 2684.92,
+          "width_min_max_m": [
+            650.0,
+            3875.0
+          ]
+        },
+        "columbia-lewis-st-helens": {
+          "from": "lewis",
+          "to": "st-helens",
+          "length_km": 1.22,
+          "mean_q_m3s_from_to": -4001.02,
+          "tidal_std_q_m3s": 2423.35,
+          "width_min_max_m": [
+            1425.0,
+            1800.0
+          ]
+        },
+        "columbia-st-helens-kelley": {
+          "from": "st-helens",
+          "to": "kelley-point",
+          "length_km": 23.99,
+          "mean_q_m3s_from_to": -3760.34,
+          "tidal_std_q_m3s": 1763.7,
+          "width_min_max_m": [
+            675.0,
+            3775.0
+          ]
+        },
+        "columbia-kelley-sandy": {
+          "from": "kelley-point",
+          "to": "sandy",
+          "length_km": 31.5,
+          "mean_q_m3s_from_to": -3389.18,
+          "tidal_std_q_m3s": 696.23,
+          "width_min_max_m": [
+            350.0,
+            2075.0
+          ]
+        },
+        "columbia-sandy-bonneville": {
+          "from": "sandy",
+          "to": "bonneville",
+          "length_km": 37.24,
+          "mean_q_m3s_from_to": -3360.97,
+          "tidal_std_q_m3s": 291.77,
+          "width_min_max_m": [
+            275.0,
+            2450.0
+          ]
+        },
+        "willamette-clackamas-multnomah": {
+          "from": "clackamas",
+          "to": "multnomah-top",
+          "length_km": 35.01,
+          "mean_q_m3s_from_to": 599.41,
+          "tidal_std_q_m3s": 367.61,
+          "width_min_max_m": [
+            250.0,
+            775.0
+          ]
+        },
+        "willamette-multnomah-kelley": {
+          "from": "multnomah-top",
+          "to": "kelley-point",
+          "length_km": 4.95,
+          "mean_q_m3s_from_to": 365.95,
+          "tidal_std_q_m3s": 629.04,
+          "width_min_max_m": [
+            475.0,
+            1300.0
+          ]
+        },
+        "willamette-falls-clackamas": {
+          "from": "willamette-falls",
+          "to": "clackamas",
+          "length_km": 1.92,
+          "mean_q_m3s_from_to": 542.5,
+          "tidal_std_q_m3s": 220.74,
+          "width_min_max_m": [
+            250.0,
+            250.0
+          ]
+        },
+        "multnomah": {
+          "from": "multnomah-top",
+          "to": "st-helens",
+          "length_km": 35.2,
+          "mean_q_m3s_from_to": 236.71,
+          "tidal_std_q_m3s": 204.97,
+          "width_min_max_m": [
+            175.0,
+            2000.0
+          ]
+        }
+      }
+    },
+    "multnomah_flow_reversal_fix": {
+      "v140_mean_q_m3s_willamette_to_sthelens": 236.71,
+      "v150_mean_q_m3s_willamette_to_sthelens": 194.71,
+      "v140_width_min_max_m": [
+        175.0,
+        2000.0
+      ],
+      "v150_width_min_max_m": [
+        150.0,
+        475.0
+      ]
+    },
+    "v150_34channel_overhaul": {
+      "n_channels": 34,
+      "n_junctions": 32,
+      "solver_wall_s": 1.16,
+      "stations": {
+        "9439040": {
+          "n": 3361,
+          "centered_rmse_m": 0.133,
+          "level_rmse_m": 0.1656,
+          "level_bias_m": -0.0984,
+          "range_ratio": 0.906,
+          "high_water_mae_m": 0.211,
+          "high_water_timing_mae_min": 14.7,
+          "SSCOFS": {
+            "readings": 3151,
+            "rmse_tide_m": 0.139,
+            "ours_rmse_tide_m": 0.134,
+            "range_ratio": 0.963,
+            "offset_m": -0.975
+          }
+        },
+        "9440569": {
+          "n": 3361,
+          "centered_rmse_m": 0.15,
+          "level_rmse_m": 0.1883,
+          "level_bias_m": -0.114,
+          "range_ratio": 0.84,
+          "high_water_mae_m": 0.249,
+          "high_water_timing_mae_min": 13.3,
+          "SSCOFS": {
+            "readings": 3151,
+            "rmse_tide_m": 0.152,
+            "ours_rmse_tide_m": 0.15,
+            "range_ratio": 1.021,
+            "offset_m": -0.989
+          }
+        },
+        "9440357": {
+          "n": 3361,
+          "centered_rmse_m": 0.12,
+          "level_rmse_m": 0.1713,
+          "level_bias_m": -0.1219,
+          "range_ratio": 0.858,
+          "high_water_mae_m": 0.179,
+          "high_water_timing_mae_min": 96.0,
+          "SSCOFS": {
+            "readings": 3151,
+            "rmse_tide_m": 0.135,
+            "ours_rmse_tide_m": 0.121,
+            "range_ratio": 1.171,
+            "offset_m": -0.93
+          }
+        },
+        "9439201": {
+          "n": 3361,
+          "centered_rmse_m": 0.116,
+          "level_rmse_m": 0.1413,
+          "level_bias_m": -0.0811,
+          "range_ratio": 0.863,
+          "high_water_mae_m": 0.154,
+          "high_water_timing_mae_min": 63.9,
+          "SSCOFS": {
+            "readings": 3151,
+            "rmse_tide_m": 0.15,
+            "ours_rmse_tide_m": 0.117,
+            "range_ratio": 1.153,
+            "offset_m": -0.997
+          }
+        }
+      },
+      "heldout_usgs_discharge": {
+        "14211720_willamette_portland": {
+          "n": 4029,
+          "rmse_m3s": 200.2,
+          "obs_mean_m3s": 587.7,
+          "mod_mean_m3s": 599.8,
+          "r": 0.9061
+        },
+        "14144700_columbia_vancouver": {
+          "n": 4033,
+          "rmse_m3s": 425.9,
+          "obs_mean_m3s": 3406.6,
+          "mod_mean_m3s": 3390.1,
+          "r": 0.8786
+        },
+        "14246900_columbia_port_westward": {
+          "n": 4033,
+          "rmse_m3s": 2274.0,
+          "obs_mean_m3s": 4326.6,
+          "mod_mean_m3s": 4303.9,
+          "r": 0.9289
+        }
+      },
+      "channels": {
+        "estuary-entrance": {
+          "from": "sea",
+          "to": "desdemona-split",
+          "length_km": 16.7,
+          "mean_q_m3s_from_to": -4373.42,
+          "tidal_std_q_m3s": 30160.0,
+          "width_min_max_m": [
+            5550.0,
+            12400.0
+          ]
+        },
+        "youngs-river": {
+          "from": "youngs-top",
+          "to": "desdemona-split",
+          "length_km": 11.83,
+          "mean_q_m3s_from_to": 0.48,
+          "tidal_std_q_m3s": 460.05,
+          "width_min_max_m": [
+            550.0,
+            900.0
+          ]
+        },
+        "estuary-astoria-south": {
+          "from": "desdemona-split",
+          "to": "tongue-point",
+          "length_km": 11.25,
+          "mean_q_m3s_from_to": -4314.76,
+          "tidal_std_q_m3s": 13632.7,
+          "width_min_max_m": [
+            3150.0,
+            6400.0
+          ]
+        },
+        "estuary-cathlamet-prairie": {
+          "from": "tongue-point",
+          "to": "skamokawa",
+          "length_km": 24.21,
+          "mean_q_m3s_from_to": -4305.22,
+          "tidal_std_q_m3s": 8866.45,
+          "width_min_max_m": [
+            975.0,
+            4800.0
+          ]
+        },
+        "estuary-grays-north-west": {
+          "from": "desdemona-split",
+          "to": "deep-mouth",
+          "length_km": 16.47,
+          "mean_q_m3s_from_to": -28.97,
+          "tidal_std_q_m3s": 4600.7,
+          "width_min_max_m": [
+            1900.0,
+            3800.0
+          ]
+        },
+        "deep-river": {
+          "from": "deep-top",
+          "to": "deep-mouth",
+          "length_km": 11.14,
+          "mean_q_m3s_from_to": 0.34,
+          "tidal_std_q_m3s": 170.45,
+          "width_min_max_m": [
+            275.0,
+            700.0
+          ]
+        },
+        "estuary-grays-oneida": {
+          "from": "deep-mouth",
+          "to": "grays-mouth",
+          "length_km": 6.51,
+          "mean_q_m3s_from_to": -23.6,
+          "tidal_std_q_m3s": 766.34,
+          "width_min_max_m": [
+            1250.0,
+            3600.0
+          ]
+        },
+        "grays-river": {
+          "from": "grays-top",
+          "to": "grays-mouth",
+          "length_km": 8.51,
+          "mean_q_m3s_from_to": 0.07,
+          "tidal_std_q_m3s": 16.95,
+          "width_min_max_m": [
+            25.0,
+            700.0
+          ]
+        },
+        "estuary-oneida-skamokawa": {
+          "from": "grays-mouth",
+          "to": "skamokawa",
+          "length_km": 17.86,
+          "mean_q_m3s_from_to": -19.8,
+          "tidal_std_q_m3s": 408.56,
+          "width_min_max_m": [
+            1525.0,
+            3200.0
+          ]
+        },
+        "estuary-skamokawa-puget": {
+          "from": "skamokawa",
+          "to": "puget-west",
+          "length_km": 3.73,
+          "mean_q_m3s_from_to": -4316.37,
+          "tidal_std_q_m3s": 5964.71,
+          "width_min_max_m": [
+            1975.0,
+            5975.0
+          ]
+        },
+        "puget-north-west": {
+          "from": "puget-west",
+          "to": "elochoman-mouth",
+          "length_km": 3.21,
+          "mean_q_m3s_from_to": -30.13,
+          "tidal_std_q_m3s": 249.11,
+          "width_min_max_m": [
+            1800.0,
+            1800.0
+          ]
+        },
+        "elochoman-river": {
+          "from": "elochoman-top",
+          "to": "elochoman-mouth",
+          "length_km": 8.61,
+          "mean_q_m3s_from_to": 0.04,
+          "tidal_std_q_m3s": 5.9,
+          "width_min_max_m": [
+            0.0,
+            500.0
+          ]
+        },
+        "puget-north-east": {
+          "from": "elochoman-mouth",
+          "to": "puget-east",
+          "length_km": 13.26,
+          "mean_q_m3s_from_to": -28.82,
+          "tidal_std_q_m3s": 346.77,
+          "width_min_max_m": [
+            875.0,
+            1400.0
+          ]
+        },
+        "puget-clifton-south": {
+          "from": "puget-west",
+          "to": "puget-east",
+          "length_km": 16.74,
+          "mean_q_m3s_from_to": -4283.72,
+          "tidal_std_q_m3s": 5071.44,
+          "width_min_max_m": [
+            900.0,
+            1800.0
+          ]
+        },
+        "columbia-puget-clatskanie": {
+          "from": "puget-east",
+          "to": "clatskanie-mouth",
+          "length_km": 6.97,
+          "mean_q_m3s_from_to": -4308.7,
+          "tidal_std_q_m3s": 4088.9,
+          "width_min_max_m": [
+            675.0,
+            3425.0
+          ]
+        },
+        "clatskanie-river": {
+          "from": "clatskanie-top",
+          "to": "clatskanie-mouth",
+          "length_km": 4.46,
+          "mean_q_m3s_from_to": 0.15,
+          "tidal_std_q_m3s": 59.92,
+          "width_min_max_m": [
+            500.0,
+            500.0
+          ]
+        },
+        "columbia-clatskanie-longview": {
+          "from": "clatskanie-mouth",
+          "to": "cowlitz",
+          "length_km": 27.61,
+          "mean_q_m3s_from_to": -4304.77,
+          "tidal_std_q_m3s": 3499.6,
+          "width_min_max_m": [
+            550.0,
+            2150.0
+          ]
+        },
+        "cowlitz-river": {
+          "from": "cowlitz-top",
+          "to": "cowlitz",
+          "length_km": 12.94,
+          "mean_q_m3s_from_to": 155.8,
+          "tidal_std_q_m3s": 84.43,
+          "width_min_max_m": [
+            125.0,
+            900.0
+          ]
+        },
+        "columbia-longview-kalama": {
+          "from": "cowlitz",
+          "to": "kalama",
+          "length_km": 8.41,
+          "mean_q_m3s_from_to": -4145.5,
+          "tidal_std_q_m3s": 3163.03,
+          "width_min_max_m": [
+            700.0,
+            1275.0
+          ]
+        },
+        "kalama-river": {
+          "from": "kalama-top",
+          "to": "kalama",
+          "length_km": 5.43,
+          "mean_q_m3s_from_to": 0.06,
+          "tidal_std_q_m3s": 13.5,
+          "width_min_max_m": [
+            50.0,
+            500.0
+          ]
+        },
+        "columbia-kalama-st-helens": {
+          "from": "kalama",
+          "to": "st-helens",
+          "length_km": 20.87,
+          "mean_q_m3s_from_to": -4142.52,
+          "tidal_std_q_m3s": 2834.77,
+          "width_min_max_m": [
+            775.0,
+            2825.0
+          ]
+        },
+        "columbia-st-helens-lewis": {
+          "from": "st-helens",
+          "to": "lewis",
+          "length_km": 1.22,
+          "mean_q_m3s_from_to": -3944.5,
+          "tidal_std_q_m3s": 2332.88,
+          "width_min_max_m": [
+            1425.0,
+            1800.0
+          ]
+        },
+        "lewis-river": {
+          "from": "lewis-top",
+          "to": "lewis",
+          "length_km": 13.27,
+          "mean_q_m3s_from_to": 139.64,
+          "tidal_std_q_m3s": 51.84,
+          "width_min_max_m": [
+            125.0,
+            700.0
+          ]
+        },
+        "columbia-lewis-lake": {
+          "from": "lewis",
+          "to": "lake-mouth",
+          "length_km": 0.64,
+          "mean_q_m3s_from_to": -3804.38,
+          "tidal_std_q_m3s": 2246.51,
+          "width_min_max_m": [
+            1850.0,
+            1850.0
+          ]
+        },
+        "lake-river": {
+          "from": "lake-top",
+          "to": "lake-mouth",
+          "length_km": 9.48,
+          "mean_q_m3s_from_to": 0.13,
+          "tidal_std_q_m3s": 21.56,
+          "width_min_max_m": [
+            125.0,
+            500.0
+          ]
+        },
+        "columbia-lake-kelley": {
+          "from": "lake-mouth",
+          "to": "kelley-point",
+          "length_km": 22.12,
+          "mean_q_m3s_from_to": -3801.98,
+          "tidal_std_q_m3s": 1941.58,
+          "width_min_max_m": [
+            750.0,
+            3100.0
+          ]
+        },
+        "columbia-kelley-sandy": {
+          "from": "kelley-point",
+          "to": "sandy",
+          "length_km": 31.5,
+          "mean_q_m3s_from_to": -3389.47,
+          "tidal_std_q_m3s": 742.12,
+          "width_min_max_m": [
+            350.0,
+            2075.0
+          ]
+        },
+        "sandy-river": {
+          "from": "sandy-top",
+          "to": "sandy",
+          "length_km": 5.45,
+          "mean_q_m3s_from_to": 24.18,
+          "tidal_std_q_m3s": 13.26,
+          "width_min_max_m": [
+            100.0,
+            600.0
+          ]
+        },
+        "columbia-sandy-bonneville": {
+          "from": "sandy",
+          "to": "bonneville",
+          "length_km": 37.24,
+          "mean_q_m3s_from_to": -3361.08,
+          "tidal_std_q_m3s": 295.78,
+          "width_min_max_m": [
+            275.0,
+            2450.0
+          ]
+        },
+        "willamette-clackamas-multnomah": {
+          "from": "clackamas",
+          "to": "multnomah-top",
+          "length_km": 35.01,
+          "mean_q_m3s_from_to": 599.6,
+          "tidal_std_q_m3s": 449.52,
+          "width_min_max_m": [
+            250.0,
+            775.0
+          ]
+        },
+        "willamette-multnomah-kelley": {
+          "from": "multnomah-top",
+          "to": "kelley-point",
+          "length_km": 4.95,
+          "mean_q_m3s_from_to": 407.41,
+          "tidal_std_q_m3s": 738.39,
+          "width_min_max_m": [
+            475.0,
+            1300.0
+          ]
+        },
+        "willamette-falls-clackamas": {
+          "from": "willamette-falls",
+          "to": "clackamas",
+          "length_km": 1.92,
+          "mean_q_m3s_from_to": 542.5,
+          "tidal_std_q_m3s": 220.83,
+          "width_min_max_m": [
+            250.0,
+            250.0
+          ]
+        },
+        "clackamas-river": {
+          "from": "clackamas-top",
+          "to": "clackamas",
+          "length_km": 5.85,
+          "mean_q_m3s_from_to": 55.71,
+          "tidal_std_q_m3s": 48.87,
+          "width_min_max_m": [
+            250.0,
+            250.0
+          ]
+        },
+        "multnomah": {
+          "from": "multnomah-top",
+          "to": "st-helens",
+          "length_km": 35.2,
+          "mean_q_m3s_from_to": 194.71,
+          "tidal_std_q_m3s": 147.46,
+          "width_min_max_m": [
+            150.0,
+            475.0
+          ]
+        }
+      }
+    }
+  },
+  "rhine_meuse_network_before_vs_after": {
+    "v140_29channel": {
+      "n_channels": 29,
+      "n_junctions": 29,
+      "solver_wall_s": 5.94,
+      "core_10station_median_centered_wl_rmse_m": 0.047,
+      "water_level_stations": {
+        "maassluis": {
+          "n": 2017,
+          "held_out": false,
+          "centered_rmse_m": 0.043,
+          "level_rmse_m": 0.0452,
+          "level_bias_m": -0.0136,
+          "high_water_mae_m": 0.034,
+          "high_water_timing_mae_min": 108.3
+        },
+        "vlaardingen": {
+          "n": 2017,
+          "held_out": false,
+          "centered_rmse_m": 0.061,
+          "level_rmse_m": 0.0736,
+          "level_bias_m": -0.0414,
+          "high_water_mae_m": 0.122,
+          "high_water_timing_mae_min": 6.7
+        },
+        "rotterdam.nieuwemaas.boerengat": {
+          "n": 2017,
+          "held_out": false,
+          "centered_rmse_m": 0.079,
+          "level_rmse_m": 0.0883,
+          "level_bias_m": -0.0398,
+          "high_water_mae_m": 0.166,
+          "high_water_timing_mae_min": 5.8
+        },
+        "krimpenaandelek.lek": {
+          "n": 2017,
+          "held_out": false,
+          "centered_rmse_m": 0.08,
+          "level_rmse_m": 0.1177,
+          "level_bias_m": -0.0858,
+          "high_water_mae_m": 0.056,
+          "high_water_timing_mae_min": 16.2
+        },
+        "schoonhoven": {
+          "n": 2017,
+          "held_out": false,
+          "centered_rmse_m": 0.172,
+          "level_rmse_m": 0.1871,
+          "level_bias_m": -0.0726,
+          "high_water_mae_m": 0.215,
+          "high_water_timing_mae_min": 11.5
+        },
+        "spijkenisse.oudemaas": {
+          "n": 2017,
+          "held_out": false,
+          "centered_rmse_m": 0.04,
+          "level_rmse_m": 0.0704,
+          "level_bias_m": -0.0578,
+          "high_water_mae_m": 0.084,
+          "high_water_timing_mae_min": 33.9
+        },
+        "heinenoord.goidschalxoord": {
+          "n": 2017,
+          "held_out": false,
+          "centered_rmse_m": 0.041,
+          "level_rmse_m": 0.1011,
+          "level_bias_m": -0.0924,
+          "high_water_mae_m": 0.066,
+          "high_water_timing_mae_min": 36.5
+        },
+        "dordrecht.oudemaas.benedenmerwede": {
+          "n": 2017,
+          "held_out": false,
+          "centered_rmse_m": 0.051,
+          "level_rmse_m": 0.0715,
+          "level_bias_m": -0.0498,
+          "high_water_mae_m": 0.073,
+          "high_water_timing_mae_min": 33.8
+        },
+        "moerdijk": {
+          "n": 2017,
+          "held_out": false,
+          "centered_rmse_m": 0.039,
+          "level_rmse_m": 0.0751,
+          "level_bias_m": -0.0641,
+          "high_water_mae_m": 0.042,
+          "high_water_timing_mae_min": 16.3
+        },
+        "hellevoetsluis": {
+          "n": 2017,
+          "held_out": false,
+          "centered_rmse_m": 0.042,
+          "level_rmse_m": 0.0954,
+          "level_bias_m": -0.0856,
+          "high_water_mae_m": 0.059,
+          "high_water_timing_mae_min": 37.8
+        },
+        "gouda.hollandscheijssel": {
+          "n": 2017,
+          "held_out": true,
+          "centered_rmse_m": 0.153,
+          "level_rmse_m": 0.1651,
+          "level_bias_m": -0.0626,
+          "high_water_mae_m": 0.048,
+          "high_water_timing_mae_min": 46.3
+        },
+        "terneuzen": {
+          "n": 2017,
+          "held_out": true,
+          "centered_rmse_m": 0.106,
+          "level_rmse_m": 0.1285,
+          "level_bias_m": -0.0724,
+          "high_water_mae_m": 0.084,
+          "high_water_timing_mae_min": 16.3
+        },
+        "hansweert": {
+          "n": 2017,
+          "held_out": true,
+          "centered_rmse_m": 0.299,
+          "level_rmse_m": 0.3001,
+          "level_bias_m": 0.0251,
+          "high_water_mae_m": 0.049,
+          "high_water_timing_mae_min": 90.0
+        },
+        "ossenisse": {
+          "n": 2017,
+          "held_out": true,
+          "centered_rmse_m": 0.153,
+          "level_rmse_m": 0.1539,
+          "level_bias_m": 0.0197,
+          "high_water_mae_m": 0.067,
+          "high_water_timing_mae_min": 142.7
+        },
+        "kloosterzande.baalhoek": {
+          "n": 2017,
+          "held_out": true,
+          "centered_rmse_m": 0.159,
+          "level_rmse_m": 0.161,
+          "level_bias_m": 0.0274,
+          "high_water_mae_m": 0.077,
+          "high_water_timing_mae_min": 11.0
+        }
+      },
+      "chloride_stations": {
+        "rotterdam.lekhaven": {
+          "n": 2017,
+          "held_out": false,
+          "rmse_mg_l": 834.1,
+          "median_obs_mg_l": 716.0,
+          "median_mod_mg_l": 147.1
+        },
+        "rotterdam.brienenoordbrug": {
+          "n": 2017,
+          "held_out": false,
+          "rmse_mg_l": 194.1,
+          "median_obs_mg_l": 82.0,
+          "median_mod_mg_l": 112.8
+        },
+        "kinderdijk.lek": {
+          "n": 2016,
+          "held_out": false,
+          "rmse_mg_l": 35.0,
+          "median_obs_mg_l": 71.0,
+          "median_mod_mg_l": 107.8
+        },
+        "spijkenisse.beerenplaat": {
+          "n": 2017,
+          "held_out": false,
+          "rmse_mg_l": 195.7,
+          "median_obs_mg_l": 89.0,
+          "median_mod_mg_l": 123.3
+        },
+        "stellendam.binnen": {
+          "n": 2016,
+          "held_out": false,
+          "rmse_mg_l": 3247.9,
+          "median_obs_mg_l": 146.0,
+          "median_mod_mg_l": 1404.1
+        },
+        "spijkenisse.oudemaas.brug": {
+          "n": 931,
+          "held_out": true,
+          "rmse_mg_l": 633.0,
+          "median_obs_mg_l": 90.0,
+          "median_mod_mg_l": 117.7
+        },
+        "haringvliet.2": {
+          "n": 2017,
+          "held_out": true,
+          "rmse_mg_l": 1354.7,
+          "median_obs_mg_l": 148.0,
+          "median_mod_mg_l": 1169.8
+        },
+        "haringvliet.3": {
+          "n": 2017,
+          "held_out": true,
+          "rmse_mg_l": 2392.3,
+          "median_obs_mg_l": 243.0,
+          "median_mod_mg_l": 1402.7
+        },
+        "haringvliet.4": {
+          "n": 2016,
+          "held_out": true,
+          "rmse_mg_l": 1337.4,
+          "median_obs_mg_l": 152.0,
+          "median_mod_mg_l": 1166.1
+        },
+        "haringvliet.1": {
+          "n": 2015,
+          "held_out": true,
+          "rmse_mg_l": 487.3,
+          "median_obs_mg_l": 124.0,
+          "median_mod_mg_l": 551.4
+        },
+        "middelharnis.meetboei": {
+          "n": 2013,
+          "held_out": true,
+          "rmse_mg_l": 73.7,
+          "median_obs_mg_l": 113.0,
+          "median_mod_mg_l": 165.2
+        },
+        "terneuzen.westsluis.buiten": {
+          "n": 2017,
+          "held_out": true,
+          "rmse_mg_l": 8229.5,
+          "median_obs_mg_l": 14782.0,
+          "median_mod_mg_l": 6513.6
+        }
+      },
+      "selected_channels": {
+        "nieuwe-waterweg": {
+          "length_km": 12.96,
+          "mean_q_m3s": -1507.7,
+          "mean_level_m_nap": 0.006,
+          "mean_cl_mg_l": 1654.3
+        },
+        "lek": {
+          "length_km": 38.79,
+          "mean_q_m3s": 96.13,
+          "mean_level_m_nap": 0.14,
+          "mean_cl_mg_l": 107.5
+        },
+        "hollandsche-ijssel": {
+          "length_km": 20.17,
+          "mean_q_m3s": -0.4,
+          "mean_level_m_nap": 0.077,
+          "mean_cl_mg_l": 110.6
+        }
+      }
+    },
+    "core_10station_wl_rmse_delta_m": 0.0,
+    "v150_47channel_overhaul": {
+      "n_channels": 47,
+      "n_junctions": 50,
+      "solver_wall_s": 7.68,
+      "core_10station_median_centered_wl_rmse_m": 0.047,
+      "water_level_stations": {
+        "maassluis": {
+          "n": 2017,
+          "held_out": false,
+          "centered_rmse_m": 0.043,
+          "level_rmse_m": 0.0452,
+          "level_bias_m": -0.0136,
+          "high_water_mae_m": 0.034,
+          "high_water_timing_mae_min": 108.3
+        },
+        "vlaardingen": {
+          "n": 2017,
+          "held_out": false,
+          "centered_rmse_m": 0.061,
+          "level_rmse_m": 0.0736,
+          "level_bias_m": -0.0415,
+          "high_water_mae_m": 0.122,
+          "high_water_timing_mae_min": 6.7
+        },
+        "rotterdam.nieuwemaas.boerengat": {
+          "n": 2017,
+          "held_out": false,
+          "centered_rmse_m": 0.079,
+          "level_rmse_m": 0.0883,
+          "level_bias_m": -0.0398,
+          "high_water_mae_m": 0.166,
+          "high_water_timing_mae_min": 5.8
+        },
+        "krimpenaandelek.lek": {
+          "n": 2017,
+          "held_out": false,
+          "centered_rmse_m": 0.08,
+          "level_rmse_m": 0.1177,
+          "level_bias_m": -0.0858,
+          "high_water_mae_m": 0.056,
+          "high_water_timing_mae_min": 16.2
+        },
+        "schoonhoven": {
+          "n": 2017,
+          "held_out": false,
+          "centered_rmse_m": 0.172,
+          "level_rmse_m": 0.1871,
+          "level_bias_m": -0.0726,
+          "high_water_mae_m": 0.215,
+          "high_water_timing_mae_min": 11.5
+        },
+        "spijkenisse.oudemaas": {
+          "n": 2017,
+          "held_out": false,
+          "centered_rmse_m": 0.04,
+          "level_rmse_m": 0.0704,
+          "level_bias_m": -0.0578,
+          "high_water_mae_m": 0.084,
+          "high_water_timing_mae_min": 33.9
+        },
+        "heinenoord.goidschalxoord": {
+          "n": 2017,
+          "held_out": false,
+          "centered_rmse_m": 0.041,
+          "level_rmse_m": 0.1011,
+          "level_bias_m": -0.0924,
+          "high_water_mae_m": 0.066,
+          "high_water_timing_mae_min": 36.5
+        },
+        "dordrecht.oudemaas.benedenmerwede": {
+          "n": 2017,
+          "held_out": false,
+          "centered_rmse_m": 0.051,
+          "level_rmse_m": 0.0715,
+          "level_bias_m": -0.0499,
+          "high_water_mae_m": 0.073,
+          "high_water_timing_mae_min": 33.8
+        },
+        "moerdijk": {
+          "n": 2017,
+          "held_out": false,
+          "centered_rmse_m": 0.039,
+          "level_rmse_m": 0.0751,
+          "level_bias_m": -0.0641,
+          "high_water_mae_m": 0.042,
+          "high_water_timing_mae_min": 16.3
+        },
+        "hellevoetsluis": {
+          "n": 2017,
+          "held_out": false,
+          "centered_rmse_m": 0.042,
+          "level_rmse_m": 0.0954,
+          "level_bias_m": -0.0856,
+          "high_water_mae_m": 0.059,
+          "high_water_timing_mae_min": 37.8
+        },
+        "gouda.hollandscheijssel": {
+          "n": 2017,
+          "held_out": true,
+          "centered_rmse_m": 0.153,
+          "level_rmse_m": 0.1651,
+          "level_bias_m": -0.0626,
+          "high_water_mae_m": 0.048,
+          "high_water_timing_mae_min": 46.3
+        },
+        "terneuzen": {
+          "n": 2017,
+          "held_out": true,
+          "centered_rmse_m": 0.106,
+          "level_rmse_m": 0.1285,
+          "level_bias_m": -0.0724,
+          "high_water_mae_m": 0.084,
+          "high_water_timing_mae_min": 16.3
+        },
+        "hansweert": {
+          "n": 2017,
+          "held_out": true,
+          "centered_rmse_m": 0.299,
+          "level_rmse_m": 0.3001,
+          "level_bias_m": 0.0251,
+          "high_water_mae_m": 0.049,
+          "high_water_timing_mae_min": 90.0
+        },
+        "ossenisse": {
+          "n": 2017,
+          "held_out": true,
+          "centered_rmse_m": 0.153,
+          "level_rmse_m": 0.1539,
+          "level_bias_m": 0.0197,
+          "high_water_mae_m": 0.067,
+          "high_water_timing_mae_min": 142.7
+        },
+        "kloosterzande.baalhoek": {
+          "n": 2017,
+          "held_out": true,
+          "centered_rmse_m": 0.159,
+          "level_rmse_m": 0.161,
+          "level_bias_m": 0.0274,
+          "high_water_mae_m": 0.077,
+          "high_water_timing_mae_min": 11.0
+        },
+        "kampen.keteldiep": {
+          "n": 2016,
+          "held_out": true,
+          "centered_rmse_m": 0.137,
+          "level_rmse_m": 0.321,
+          "level_bias_m": 0.2901,
+          "high_water_mae_m": 0.272,
+          "high_water_timing_mae_min": 352.8
+        },
+        "amsterdam.surinamekade": {
+          "n": 2017,
+          "held_out": true,
+          "centered_rmse_m": 0.025,
+          "level_rmse_m": 0.0251,
+          "level_bias_m": 0.0037,
+          "high_water_mae_m": 0.025,
+          "high_water_timing_mae_min": 179.6
+        },
+        "amsterdam.schellingwouderbrug": {
+          "n": 2017,
+          "held_out": true,
+          "centered_rmse_m": 0.003,
+          "level_rmse_m": 0.0031,
+          "level_bias_m": -0.0001,
+          "high_water_mae_m": 0.002,
+          "high_water_timing_mae_min": 23.8
+        }
+      },
+      "chloride_stations": {
+        "rotterdam.lekhaven": {
+          "n": 2017,
+          "held_out": false,
+          "rmse_mg_l": 832.0,
+          "median_obs_mg_l": 716.0,
+          "median_mod_mg_l": 150.2
+        },
+        "rotterdam.brienenoordbrug": {
+          "n": 2017,
+          "held_out": false,
+          "rmse_mg_l": 193.9,
+          "median_obs_mg_l": 82.0,
+          "median_mod_mg_l": 113.4
+        },
+        "kinderdijk.lek": {
+          "n": 2016,
+          "held_out": false,
+          "rmse_mg_l": 35.1,
+          "median_obs_mg_l": 71.0,
+          "median_mod_mg_l": 108.1
+        },
+        "spijkenisse.beerenplaat": {
+          "n": 2017,
+          "held_out": false,
+          "rmse_mg_l": 195.6,
+          "median_obs_mg_l": 89.0,
+          "median_mod_mg_l": 123.6
+        },
+        "stellendam.binnen": {
+          "n": 2016,
+          "held_out": false,
+          "rmse_mg_l": 3250.0,
+          "median_obs_mg_l": 146.0,
+          "median_mod_mg_l": 1402.5
+        },
+        "spijkenisse.oudemaas.brug": {
+          "n": 931,
+          "held_out": true,
+          "rmse_mg_l": 631.6,
+          "median_obs_mg_l": 90.0,
+          "median_mod_mg_l": 118.5
+        },
+        "haringvliet.2": {
+          "n": 2017,
+          "held_out": true,
+          "rmse_mg_l": 1354.0,
+          "median_obs_mg_l": 148.0,
+          "median_mod_mg_l": 1168.4
+        },
+        "haringvliet.3": {
+          "n": 2017,
+          "held_out": true,
+          "rmse_mg_l": 2392.7,
+          "median_obs_mg_l": 243.0,
+          "median_mod_mg_l": 1401.1
+        },
+        "haringvliet.4": {
+          "n": 2016,
+          "held_out": true,
+          "rmse_mg_l": 1336.7,
+          "median_obs_mg_l": 152.0,
+          "median_mod_mg_l": 1164.7
+        },
+        "haringvliet.1": {
+          "n": 2015,
+          "held_out": true,
+          "rmse_mg_l": 487.0,
+          "median_obs_mg_l": 124.0,
+          "median_mod_mg_l": 551.0
+        },
+        "middelharnis.meetboei": {
+          "n": 2013,
+          "held_out": true,
+          "rmse_mg_l": 74.0,
+          "median_obs_mg_l": 113.0,
+          "median_mod_mg_l": 165.6
+        },
+        "terneuzen.westsluis.buiten": {
+          "n": 2017,
+          "held_out": true,
+          "rmse_mg_l": 8228.0,
+          "median_obs_mg_l": 14782.0,
+          "median_mod_mg_l": 6515.7
+        },
+        "amsterdam.schellingwouderbrug": {
+          "n": 2017,
+          "held_out": true,
+          "rmse_mg_l": 183.4,
+          "median_obs_mg_l": 274.0,
+          "median_mod_mg_l": 107.3
+        }
+      },
+      "selected_channels": {
+        "nieuwe-waterweg": {
+          "length_km": 12.96,
+          "mean_q_m3s": -1507.61,
+          "mean_level_m_nap": 0.006,
+          "mean_cl_mg_l": 1658.4
+        },
+        "lek": {
+          "length_km": 38.79,
+          "mean_q_m3s": 96.13,
+          "mean_level_m_nap": 0.14,
+          "mean_cl_mg_l": 107.5
+        },
+        "hollandsche-ijssel": {
+          "length_km": 20.17,
+          "mean_q_m3s": -0.4,
+          "mean_level_m_nap": 0.077,
+          "mean_cl_mg_l": 112.6
+        },
+        "keteldiep": {
+          "length_km": 3.9,
+          "mean_q_m3s": 253.98,
+          "mean_level_m_nap": -0.109,
+          "mean_cl_mg_l": 107.0
+        },
+        "ketelmeer-fairway": {
+          "length_km": 8.66,
+          "mean_q_m3s": 254.18,
+          "mean_level_m_nap": -0.166,
+          "mean_cl_mg_l": 107.0
+        },
+        "ijsselmeer-flevoland": {
+          "length_km": 15.79,
+          "mean_q_m3s": 207.25,
+          "mean_level_m_nap": -0.196,
+          "mean_cl_mg_l": 107.0
+        },
+        "markermeer-fairway": {
+          "length_km": 36.48,
+          "mean_q_m3s": 208.54,
+          "mean_level_m_nap": -0.261,
+          "mean_cl_mg_l": 107.0
+        },
+        "randmeren-veluwemeer": {
+          "length_km": 39.56,
+          "mean_q_m3s": 47.84,
+          "mean_level_m_nap": -0.264,
+          "mean_cl_mg_l": 107.0
+        },
+        "randmeren-eemmeer": {
+          "length_km": 35.15,
+          "mean_q_m3s": 48.26,
+          "mean_level_m_nap": -0.329,
+          "mean_cl_mg_l": 107.0
+        },
+        "randmeren-ijmeer": {
+          "length_km": 15.72,
+          "mean_q_m3s": 48.63,
+          "mean_level_m_nap": -0.359,
+          "mean_cl_mg_l": 107.9
+        },
+        "ark-utrecht-amsterdam": {
+          "length_km": 36.87,
+          "mean_q_m3s": -0.43,
+          "mean_level_m_nap": -0.417,
+          "mean_cl_mg_l": 381.0
+        },
+        "ark-nieuwegein-utrecht": {
+          "length_km": 5.73,
+          "mean_q_m3s": -0.32,
+          "mean_level_m_nap": -0.417,
+          "mean_cl_mg_l": 381.0
+        },
+        "ark-tiel-nieuwegein": {
+          "length_km": 30.02,
+          "mean_q_m3s": -0.13,
+          "mean_level_m_nap": -0.416,
+          "mean_cl_mg_l": 381.0
+        },
+        "lekkanaal": {
+          "length_km": 3.09,
+          "mean_q_m3s": -0.02,
+          "mean_level_m_nap": -0.417,
+          "mean_cl_mg_l": 381.0
+        },
+        "het-ij": {
+          "length_km": 6.96,
+          "mean_q_m3s": -0.62,
+          "mean_level_m_nap": -0.418,
+          "mean_cl_mg_l": 381.0
+        },
+        "noordzeekanaal": {
+          "length_km": 18.75,
+          "mean_q_m3s": -0.9,
+          "mean_level_m_nap": -0.418,
+          "mean_cl_mg_l": 362.7
+        },
+        "ijmuiden-buitenhaven": {
+          "length_km": 3.39,
+          "mean_q_m3s": 0.05,
+          "mean_level_m_nap": -0.117,
+          "mean_cl_mg_l": 8535.6
+        },
+        "gouwe": {
+          "length_km": 12.69,
+          "mean_q_m3s": 0.01,
+          "mean_level_m_nap": -0.36,
+          "mean_cl_mg_l": 381.2
+        },
+        "oude-rijn-east": {
+          "length_km": 17.93,
+          "mean_q_m3s": 0.01,
+          "mean_level_m_nap": -0.36,
+          "mean_cl_mg_l": 381.1
+        },
+        "oude-rijn-leiden": {
+          "length_km": 16.19,
+          "mean_q_m3s": 0.06,
+          "mean_level_m_nap": -0.36,
+          "mean_cl_mg_l": 377.0
+        },
+        "katwijk-kanaal": {
+          "length_km": 5.96,
+          "mean_q_m3s": 0.07,
+          "mean_level_m_nap": -0.36,
+          "mean_cl_mg_l": 334.1
+        }
+      }
+    }
+  },
+  "display_water_and_basemap_validation": {
+    "rhine-meuse": {
+      "polygons": 3921,
+      "bytes": 1850172,
+      "coverage_bbox": [
+        3.30303,
+        51.34844,
+        5.859167,
+        52.604447
+      ],
+      "unmodelled_connections": 0,
+      "basemap_5km_coverage": {
+        "status": "pass",
+        "model_bbox": [
+          3.30303,
+          51.362887,
+          5.83539,
+          52.59
+        ],
+        "basemap_bbox": [
+          3.15,
+          50.65,
+          6.35,
+          52.75
+        ],
+        "minimum_margin_km": 5.0,
+        "clearance_km": {
+          "west": 10.337577678354766,
+          "south": 79.2695271624428,
+          "east": 34.763254584448354,
+          "north": 17.791212837364885
+        },
+        "distance_method": "spherical degree distances; longitude uses most poleward model latitude",
+        "geometry": [
+          {
+            "file": "sea.json",
+            "sha256": "649550f687b13074f4a848932bbea4edc9efbbc2d2d535902ec489d1276a079a",
+            "points": 2013,
+            "bbox": [
+              3.30303,
+              51.36486,
+              4.54545,
+              52.44595
+            ]
+          },
+          {
+            "file": "tidal.json",
+            "sha256": "637423f961e2937fad4737ea9bf404fc34c1da52dbfc681e8724f57494e416b1",
+            "points": 2075,
+            "bbox": [
+              3.613,
+              51.362887,
+              5.83539,
+              52.59
+            ]
+          }
+        ]
+      }
+    },
+    "columbia": {
+      "polygons": 339,
+      "bytes": 530159,
+      "coverage_bbox": [
+        -124.137275,
+        45.320068,
+        -121.907126,
+        46.393175
+      ],
+      "unmodelled_connections": 0,
+      "basemap_5km_coverage": {
+        "status": "pass",
+        "model_bbox": [
+          -124.083,
+          45.3576,
+          -121.9608,
+          46.355643
+        ],
+        "basemap_bbox": [
+          -124.4,
+          44.8,
+          -121.85,
+          46.45
+        ],
+        "minimum_margin_km": 5.0,
+        "clearance_km": {
+          "west": 24.32804374868831,
+          "south": 62.00237673821803,
+          "east": 8.503303619416055,
+          "north": 10.492034185595713
+        },
+        "distance_method": "spherical degree distances; longitude uses most poleward model latitude",
+        "geometry": [
+          {
+            "file": "tidal.json",
+            "sha256": "18cf7c1e14fcdbdb453511c7b95d5bec540ef32578fec51a50658135b328e106",
+            "points": 2423,
+            "bbox": [
+              -124.083,
+              45.3576,
+              -121.9608,
+              46.355643
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "v150_promoted_physics_rollup": {
+    "sf_bay_delta_salinity_5climate": {
+      "c84_signed_gg_no_form_drag": 2262.1,
+      "c88_tvd_minmod_sv_flows_5climate_4st_mean_us_cm": 1295.5,
+      "c88_tvd_minmod_sv_flows_5climate_5st_mean_us_cm": 2833.6,
+      "c88_feb2024_flood_5station_rmse_us_cm": 1401.57,
+      "c90_bay_wind_mw0p35_5climate_5st_mean_us_cm": 2803.7
+    },
+    "columbia_dodson_tailwater_thermal_4climate": {
+      "elapsed_s": 55.56,
+      "windows": {
+        "nov2026_early_winter": {
+          "n_obs_hours": 336,
+          "obs_min_max_mean_c": [
+            9.5,
+            10.6,
+            10.08
+          ],
+          "air_equilibrium_no_dam": {
+            "rmse_c": 0.859,
+            "bias_c": -0.187,
+            "obs_hours_above_20c": 0,
+            "mod_hours_above_20c": 0,
+            "first_up_crossing_err_hours": null,
+            "recovery_below_20c_err_hours": null
+          },
+          "measured_inflows_advection_only": {
+            "rmse_c": 0.509,
+            "bias_c": 0.469,
+            "obs_hours_above_20c": 0,
+            "mod_hours_above_20c": 0,
+            "first_up_crossing_err_hours": null,
+            "recovery_below_20c_err_hours": null
+          },
+          "v140_flat_slab_clearsky_coupled": {
+            "rmse_c": 0.229,
+            "bias_c": 0.108,
+            "obs_hours_above_20c": 0,
+            "mod_hours_above_20c": 0,
+            "first_up_crossing_err_hours": null,
+            "recovery_below_20c_err_hours": null
+          },
+          "v15_cudem_depth_reversing_cloud_coupled": {
+            "rmse_c": 0.254,
+            "bias_c": 0.191,
+            "obs_hours_above_20c": 0,
+            "mod_hours_above_20c": 0,
+            "first_up_crossing_err_hours": null,
+            "recovery_below_20c_err_hours": null
+          }
+        },
+        "aug2023_summer_heatwave": {
+          "n_obs_hours": 288,
+          "obs_min_max_mean_c": [
+            21.8,
+            22.8,
+            22.2
+          ],
+          "air_equilibrium_no_dam": {
+            "rmse_c": 0.453,
+            "bias_c": 0.009,
+            "obs_hours_above_20c": 288,
+            "mod_hours_above_20c": 288,
+            "first_up_crossing_err_hours": null,
+            "recovery_below_20c_err_hours": null
+          },
+          "measured_inflows_advection_only": {
+            "rmse_c": 0.317,
+            "bias_c": -0.252,
+            "obs_hours_above_20c": 288,
+            "mod_hours_above_20c": 288,
+            "first_up_crossing_err_hours": null,
+            "recovery_below_20c_err_hours": null
+          },
+          "v140_flat_slab_clearsky_coupled": {
+            "rmse_c": 0.36,
+            "bias_c": 0.271,
+            "obs_hours_above_20c": 288,
+            "mod_hours_above_20c": 288,
+            "first_up_crossing_err_hours": null,
+            "recovery_below_20c_err_hours": null
+          },
+          "v15_cudem_depth_reversing_cloud_coupled": {
+            "rmse_c": 0.236,
+            "bias_c": 0.152,
+            "obs_hours_above_20c": 288,
+            "mod_hours_above_20c": 288,
+            "first_up_crossing_err_hours": null,
+            "recovery_below_20c_err_hours": null
+          }
+        },
+        "jun_jul2023_untouched_20C_up_crossing": {
+          "n_obs_hours": 456,
+          "obs_min_max_mean_c": [
+            18.6,
+            21.7,
+            20.22
+          ],
+          "air_equilibrium_no_dam": {
+            "rmse_c": 1.529,
+            "bias_c": -1.471,
+            "obs_hours_above_20c": 271,
+            "mod_hours_above_20c": 14,
+            "first_up_crossing_err_hours": 146,
+            "recovery_below_20c_err_hours": null
+          },
+          "measured_inflows_advection_only": {
+            "rmse_c": 0.58,
+            "bias_c": -0.475,
+            "obs_hours_above_20c": 271,
+            "mod_hours_above_20c": 182,
+            "first_up_crossing_err_hours": 181,
+            "recovery_below_20c_err_hours": null
+          },
+          "v140_flat_slab_clearsky_coupled": {
+            "rmse_c": 0.456,
+            "bias_c": 0.392,
+            "obs_hours_above_20c": 271,
+            "mod_hours_above_20c": 314,
+            "first_up_crossing_err_hours": -43,
+            "recovery_below_20c_err_hours": null
+          },
+          "v15_cudem_depth_reversing_cloud_coupled": {
+            "rmse_c": 0.251,
+            "bias_c": 0.059,
+            "obs_hours_above_20c": 271,
+            "mod_hours_above_20c": 252,
+            "first_up_crossing_err_hours": 99,
+            "recovery_below_20c_err_hours": null
+          }
+        },
+        "sep2023_untouched_20C_down_recovery": {
+          "n_obs_hours": 456,
+          "obs_min_max_mean_c": [
+            18.7,
+            21.3,
+            20.15
+          ],
+          "air_equilibrium_no_dam": {
+            "rmse_c": 0.922,
+            "bias_c": -0.826,
+            "obs_hours_above_20c": 336,
+            "mod_hours_above_20c": 58,
+            "first_up_crossing_err_hours": null,
+            "recovery_below_20c_err_hours": null
+          },
+          "measured_inflows_advection_only": {
+            "rmse_c": 0.336,
+            "bias_c": 0.11,
+            "obs_hours_above_20c": 336,
+            "mod_hours_above_20c": 396,
+            "first_up_crossing_err_hours": null,
+            "recovery_below_20c_err_hours": 310
+          },
+          "v140_flat_slab_clearsky_coupled": {
+            "rmse_c": 0.201,
+            "bias_c": 0.012,
+            "obs_hours_above_20c": 336,
+            "mod_hours_above_20c": 331,
+            "first_up_crossing_err_hours": null,
+            "recovery_below_20c_err_hours": 237
+          },
+          "v15_cudem_depth_reversing_cloud_coupled": {
+            "rmse_c": 0.212,
+            "bias_c": 0.098,
+            "obs_hours_above_20c": 336,
+            "mod_hours_above_20c": 356,
+            "first_up_crossing_err_hours": null,
+            "recovery_below_20c_err_hours": 263
+          }
+        }
+      }
+    },
+    "delta_freeport_storm_turbidity": {
+      "elapsed_s": 160.56,
+      "windows": {
+        "nov2026_14day_bakeoff": {
+          "n_freeport_63680_pts": 1632,
+          "n_vernalis_63680_pts": 0,
+          "four_pool_mass_closure_rel_err": 2.795568096207546e-15,
+          "mallard_upper_sensor": {
+            "current_only_rating_curve": null,
+            "v140_wave_etm_rating_curve": null,
+            "v15_measured_freeport_vernalis_plus_wave_etm": null
+          },
+          "mallard_lower_sensor": null
+        },
+        "jan2024_firstflush_storm": {
+          "n_freeport_63680_pts": 1532,
+          "n_vernalis_63680_pts": 0,
+          "four_pool_mass_closure_rel_err": 9.923770201938084e-16,
+          "mallard_upper_sensor": {
+            "current_only_rating_curve": {
+              "rmse_ntu": 9.977,
+              "bias_ntu": -6.943,
+              "r": -0.1767,
+              "obs_mean_ntu": 17.6,
+              "mod_mean_ntu": 10.66
+            },
+            "v140_wave_etm_rating_curve": {
+              "rmse_ntu": 7.435,
+              "bias_ntu": -2.817,
+              "r": -0.1904,
+              "obs_mean_ntu": 17.6,
+              "mod_mean_ntu": 14.78
+            },
+            "v15_measured_freeport_vernalis_plus_wave_etm": {
+              "rmse_ntu": 8.154,
+              "bias_ntu": 6.299,
+              "r": 0.1971,
+              "obs_mean_ntu": 17.6,
+              "mod_mean_ntu": 23.9
+            }
+          },
+          "mallard_lower_sensor": {
+            "v140_wave_etm_rating_curve": {
+              "rmse_ntu": 7.523,
+              "bias_ntu": 0.687,
+              "r": -0.2608,
+              "obs_mean_ntu": 16.76,
+              "mod_mean_ntu": 17.44
+            },
+            "v15_measured_freeport_vernalis_plus_wave_etm": {
+              "rmse_ntu": 12.568,
+              "bias_ntu": 11.444,
+              "r": 0.226,
+              "obs_mean_ntu": 16.76,
+              "mod_mean_ntu": 28.2
+            }
+          }
+        },
+        "feb2024_atmospheric_river_flood": {
+          "n_freeport_63680_pts": 1632,
+          "n_vernalis_63680_pts": 0,
+          "four_pool_mass_closure_rel_err": 2.450227067442794e-15,
+          "mallard_upper_sensor": {
+            "current_only_rating_curve": {
+              "rmse_ntu": 31.084,
+              "bias_ntu": -25.863,
+              "r": -0.7896,
+              "obs_mean_ntu": 36.13,
+              "mod_mean_ntu": 10.26
+            },
+            "v140_wave_etm_rating_curve": {
+              "rmse_ntu": 30.793,
+              "bias_ntu": -25.505,
+              "r": -0.8063,
+              "obs_mean_ntu": 36.13,
+              "mod_mean_ntu": 10.62
+            },
+            "v15_measured_freeport_vernalis_plus_wave_etm": {
+              "rmse_ntu": 14.122,
+              "bias_ntu": 1.641,
+              "r": -0.0918,
+              "obs_mean_ntu": 36.13,
+              "mod_mean_ntu": 37.77
+            }
+          },
+          "mallard_lower_sensor": {
+            "v140_wave_etm_rating_curve": {
+              "rmse_ntu": 28.714,
+              "bias_ntu": -22.578,
+              "r": -0.8111,
+              "obs_mean_ntu": 35.11,
+              "mod_mean_ntu": 12.53
+            },
+            "v15_measured_freeport_vernalis_plus_wave_etm": {
+              "rmse_ntu": 16.848,
+              "bias_ntu": 9.454,
+              "r": -0.0886,
+              "obs_mean_ntu": 35.11,
+              "mod_mean_ntu": 44.57
+            }
+          }
+        }
+      }
+    },
+    "rotterdam_3layer_top_wind_entrainment_mw0p55": {
+      "nov23_5station_median_rmse_mg_l": 412.0,
+      "nov23_windy_days_median_rmse_mg_l": 265.5,
+      "five_climate_mean_median_rmse_mg_l": 870.6,
+      "v140_five_climate_mean_median_rmse_mg_l": 1001.3
+    },
+    "bosphorus_mudflat_and_wave_mooring_cascade": {
+      "elapsed_s": 12.02,
+      "c87a_bosphorus_delta_eta_section_transports": {
+        "delta_eta_0.04m": {
+          "imposed_black_minus_marmara_level_m": 0.04,
+          "mean_upper_black_to_marmara_m3_s": 10690.8,
+          "mean_lower_marmara_to_black_m3_s": 6988.2,
+          "jarosz2011_obs_upper_range_m3_s": [
+            13000,
+            17500
+          ],
+          "jarosz2011_obs_lower_range_m3_s": [
+            6000,
+            8500
+          ]
+        },
+        "delta_eta_0.07m": {
+          "imposed_black_minus_marmara_level_m": 0.07,
+          "mean_upper_black_to_marmara_m3_s": 16503.2,
+          "mean_lower_marmara_to_black_m3_s": 5583.7,
+          "jarosz2011_obs_upper_range_m3_s": [
+            13000,
+            17500
+          ],
+          "jarosz2011_obs_lower_range_m3_s": [
+            6000,
+            8500
+          ]
+        },
+        "delta_eta_0.10m": {
+          "imposed_black_minus_marmara_level_m": 0.1,
+          "mean_upper_black_to_marmara_m3_s": 21196.4,
+          "mean_lower_marmara_to_black_m3_s": 4338.2,
+          "jarosz2011_obs_upper_range_m3_s": [
+            13000,
+            17500
+          ],
+          "jarosz2011_obs_lower_range_m3_s": [
+            6000,
+            8500
+          ]
+        },
+        "delta_eta_0.14m": {
+          "imposed_black_minus_marmara_level_m": 0.14,
+          "mean_upper_black_to_marmara_m3_s": 26068.7,
+          "mean_lower_marmara_to_black_m3_s": 3017.5,
+          "jarosz2011_obs_upper_range_m3_s": [
+            13000,
+            17500
+          ],
+          "jarosz2011_obs_lower_range_m3_s": [
+            6000,
+            8500
+          ]
+        },
+        "delta_eta_0.22m": {
+          "imposed_black_minus_marmara_level_m": 0.22,
+          "mean_upper_black_to_marmara_m3_s": 30229.7,
+          "mean_lower_marmara_to_black_m3_s": 2503.1,
+          "jarosz2011_obs_upper_range_m3_s": [
+            13000,
+            17500
+          ],
+          "jarosz2011_obs_lower_range_m3_s": [
+            6000,
+            8500
+          ]
+        }
+      },
+      "c87b_redwood_city_mudflat_thermal_ablation": {
+        "nov2026_winter": {
+          "uncoupled_channel_only_share0_rmse_c": null,
+          "gated_subtidal_channel_share0p12_rmse_c": null,
+          "v140_full_mudflat_share0p34_rmse_c": null
+        },
+        "jul2023_summer_kingtide": {
+          "uncoupled_channel_only_share0_rmse_c": 0.7183,
+          "gated_subtidal_channel_share0p12_rmse_c": 0.7147,
+          "v140_full_mudflat_share0p34_rmse_c": 0.7164
+        }
+      },
+      "c87c_jan2024_wave_buoy_depth_cascade": {
+        "fallback1_46050_stonewall_137m": {
+          "n_hours": 433,
+          "mooring_depth_m": 137.0,
+          "raw_buoy_rmse_m": 0.828,
+          "naive_deepwater_assumption_rmse_m": 0.596,
+          "mooring_depth_aware_cascade_rmse_m": 0.596
+        },
+        "fallback2_46211_grays_harbor_38m": {
+          "n_hours": 433,
+          "mooring_depth_m": 38.0,
+          "raw_buoy_rmse_m": 0.516,
+          "naive_deepwater_assumption_rmse_m": 0.5988,
+          "mooring_depth_aware_cascade_rmse_m": 0.5469
+        }
+      }
+    }
+  },
+  "frozen_v150_sha256": {
+    "crates/fdmr-math/src/layered.rs": "09d811245987741bbdc4f60667f5c1b0fd8e9fab64d3c3fdecaa05adfa4549b3",
+    "crates/fdmr-math/src/waves.rs": "55ee30002f45f5ba7cc8b3ba8f27c773849f059fc31be827bf7ae2d68a4134fd",
+    "crates/fdmr-math/src/biology.rs": "1f5a866b7910891cd9029fb9277b64408b5313b4831c9ccfc58bfcc6da74cde6",
+    "crates/fdmr-math/src/ice.rs": "c2ca85f7b9cc346756cab6ecaf8bd8a7b3f340a7071c16cc1a429448273e12e9",
+    "crates/fdmr-math/src/thermal.rs": "3eb35774a2a220f79e458e4a32593a02bbb4c98a5aad101f3e5e07f6283ff004",
+    "crates/fdmr-math/src/sediment.rs": "6a60afc79495a1bef2077b820c71e56bf5f6e5fd6d88bc15e3e1d6e8b68548d3",
+    "crates/fdmr-py/src/lib.rs": "187319bea3f7a8e2c7acf8955b6dbe7a2292392c535623759330e58b1520eaf4",
+    "python/fdmr_plugins/transport/shoal.py": "fc9054ee278e7902d91a18ab04ec8b49c44cb724ab0b38408c58d54cd0880564",
+    "python/fdmr_runner/network_build.py": "618fead30e2d357dc7f6963f7f40cedd0e0073775310efcab25845c8d4f5d43d",
+    "regions/columbia/tidal.toml": "36c6079ea89b8e899b84cb9f188272d26f19ce33e989fc29bafda6a8c289061d",
+    "regions/rhine-meuse/tidal.toml": "c5e7a826c9af988913e721f8301e41e4d0806556a4f730fd7034aa6057818ffe"
+  },
+  "immutable_baseline_tags": {
+    "v1.3.0": "99634e0f02f2f0bf7826b99aac84d6981d0d2297",
+    "v1.4.0": "74ef00c207c5359f96f5862b786512f76c3ae500"
+  },
+  "scorecard_14day_vs_reality_and_incumbents": {
+    "sf_bay_delta": {
+      "salinity_5station_15min_rmse_us_cm": {
+        "v1.5.0": 2249.2,
+        "v1.4.0_incumbent": 2856.5,
+        "v1.3.0_baseline": 8871.1,
+        "agency_1d_dsm2_style": 3280.1,
+        "benicia_upper_71ft_v150_us_cm": 5983.5,
+        "benicia_lower_19ft_v150_us_cm": 7280.1,
+        "five_climate_4inland_mean_v150_us_cm": 1295.5,
+        "feb2024_flood_5station_v150_us_cm": 1401.6,
+        "rio_vista_flow_r_v150": 0.883
+      },
+      "central_south_bay_tides_rmse_m": {
+        "richmond_v150": 0.0362,
+        "richmond_noaa_3d_sfbofs": 0.0581,
+        "richmond_v130": 0.1107,
+        "alameda_v150": 0.078,
+        "alameda_noaa_harmonics": 0.0979,
+        "port_chicago_v150_sv_handoff": 0.208,
+        "port_chicago_v140": 0.2386,
+        "port_chicago_noaa_3d_sfbofs": 0.0723
+      },
+      "sf_bar_waves_rmse_m": {
+        "v1.5.0": 0.3426,
+        "v1.4.0_incumbent": 0.3426,
+        "v1.3.0_baseline": 1.5217,
+        "raw_offshore_buoy_46026": 0.4767
+      },
+      "feb2024_storm_mallard_turbidity_rmse_ntu": {
+        "v1.5.0_live_freeport_63680": 14.12,
+        "v1.4.0_rating_curve": 30.79
+      }
+    },
+    "columbia": {
+      "estuary_34channel_tides_centered_rmse_m": {
+        "astoria_9439040": {
+          "v1.5.0": 0.133,
+          "noaa_3d_sscofs": 0.139,
+          "v1.4.0_10ch": 0.095
+        },
+        "skamokawa_9440569": {
+          "v1.5.0": 0.15,
+          "noaa_3d_sscofs": 0.152,
+          "v1.4.0_10ch": 0.193
+        },
+        "kalama_9440357": {
+          "v1.5.0": 0.12,
+          "noaa_3d_sscofs": 0.135,
+          "v1.4.0_10ch": 0.132
+        },
+        "st_helens_9439201": {
+          "v1.5.0": 0.116,
+          "noaa_3d_sscofs": 0.15,
+          "v1.4.0_10ch": 0.14
+        },
+        "stations_beating_live_3d_sscofs": "4/4"
+      },
+      "heldout_usgs_tidal_discharge": {
+        "port_westward_14246900": {
+          "v1.5.0_rmse_m3s": 2274.0,
+          "v1.5.0_r": 0.9289,
+          "v1.4.0_rmse_m3s": 18106.3,
+          "v1.4.0_r": -0.1997
+        },
+        "willamette_portland_14211720": {
+          "v1.5.0_rmse_m3s": 200.2,
+          "v1.5.0_r": 0.9061,
+          "v1.4.0_rmse_m3s": 215.3,
+          "v1.4.0_r": 0.8958
+        },
+        "columbia_vancouver_14144700": {
+          "v1.5.0_rmse_m3s": 425.9,
+          "v1.5.0_r": 0.8786,
+          "v1.4.0_rmse_m3s": 456.4,
+          "v1.4.0_r": 0.8614
+        }
+      },
+      "dodson_to_longview_dam_tailwater_temp_rmse_c": {
+        "nov2026_14day_v150": 0.254,
+        "nov2026_14day_v140": 0.272,
+        "nov2026_air_only": 1.494,
+        "aug2023_heatwave_v150_cudem": 0.236,
+        "aug2023_heatwave_v140": 1.118,
+        "aug2023_heatwave_air_only": 3.118,
+        "jun_jul2023_20c_up_crossing_v150": 0.251,
+        "sep2023_20c_down_recovery_v150": 0.212
+      },
+      "columbia_bar_waves_rmse_m": {
+        "v1.5.0": 0.4552,
+        "v1.4.0_incumbent": 0.4552,
+        "v1.3.0_baseline": 0.6798,
+        "raw_offshore_buoy_46029": 0.5577,
+        "jan2024_storm_46050_cascade_v150": 0.596,
+        "jan2024_storm_46211_shoaling": 0.828
+      }
+    },
+    "rhine_meuse": {
+      "rotterdam_3layer_5station_median_chloride_rmse_mg_l": {
+        "v1.5.0_top_wind_0p55": 412.0,
+        "v1.4.0_incumbent": 523.5,
+        "v1.3.0_baseline": 626.5,
+        "agency_1d_sobek_style": 556.5,
+        "windy_days_v150_mg_l": 265.5,
+        "windy_days_v140_mg_l": 340.0,
+        "windy_days_1d_mg_l": 365.0,
+        "willmott_d_v150": 0.657,
+        "wall_runtime_s_v150": 91.9,
+        "five_climate_mean_median_v150_mg_l": 870.6,
+        "five_climate_mean_median_v140_mg_l": 1001.3
+      },
+      "netherlands_47channel_1d_network": {
+        "channels_v150": 47,
+        "channels_v140": 29,
+        "core_10station_centered_wl_rmse_m_v150": 0.047,
+        "core_10station_centered_wl_rmse_m_v140": 0.047,
+        "core_10station_delta_m": 0.0,
+        "oranjesluizen_schellingwouderbrug_cl_rmse_mg_l": 183.4
+      }
+    }
+  }
+}

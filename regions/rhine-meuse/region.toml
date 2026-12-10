@@ -643,6 +643,40 @@ name = "Meuse at Megen"
 quantities = ["discharge", "water_level"]
 forecasts = ["discharge"]
 
+# Central and northern Dutch canals, IJsselmeer/Markermeer & Noordzeekanaal (v1.5):
+[[stations]]
+source = "rws"
+site = "amsterdam.schellingwouderbrug"
+name = "Amsterdam, Schellingwouderbrug (Oranjesluizen)"
+quantities = ["water_level", "chloride"]
+forecasts = ["water_level"]
+depth_cm = -280
+
+[[stations]]
+source = "rws"
+site = "amsterdam.surinamekade"
+name = "Afgesloten IJ at Amsterdam, Surinamekade"
+quantities = ["water_level"]
+
+[[stations]]
+source = "rws"
+site = "ijmuiden.noordersluis.oost"
+name = "Noordzeekanaal behind the Noordersluis at IJmuiden"
+quantities = ["water_level"]
+
+[[stations]]
+source = "rws"
+site = "ijmuiden.buitenhaven"
+name = "North Sea at IJmuiden, outer harbour"
+quantities = ["water_level"]
+forecasts = ["water_level"]
+
+[[stations]]
+source = "rws"
+site = "kampen.keteldiep"
+name = "IJssel mouth at Kampen, Keteldiep"
+quantities = ["water_level"]
+
 # Where one reach's water enters the next. At each split the two branches'
 # shares are measured at their own gauges (`share`: Q(site) / sum of Q(of)),
 # the day's mean to the cycle's time, so they sum to 1; each parcel passing the
@@ -703,6 +737,13 @@ to = "tidal"
 at = "Heusden, where the network's Meuse, the Bergsche Maas, begins"
 junction = "heusden"
 node = 14
+
+[[handoffs]]
+from = "ijssel"
+to = "tidal"
+at = "the Ketelmeer, where the IJssel enters the Keteldiep"
+junction = "ketelmeer"
+node = 30
 
 [guard]
 words = [

@@ -334,10 +334,18 @@ class TransientBranchedSalinity1D:
         s_south_psu: float = 0.16,
         south_exports_m3_s: float = 135.0,
         enable_tidal_prism: bool = True,
+        sv_flows: tuple[float, float, float] | None = None,
+        tvd_minmod: bool = False,
     ) -> dict[str, float]:
-        """Advance one implicit conservative finite-volume step and return station & flux diagnostics."""
+        """Advance one implicit conservative finite-volume step and return station & flux diagnostics.
+
+        When `sv_flows = (q_north_seaward_m3_s, q_south_seaward_m3_s, q_crossover_n2s_m3_s)` is
+        supplied from a momentum-coupled `SaintVenant` network, uses those exact dynamic tidal
+        discharges while preserving machine-precision finite-volume continuity `(V_new - V_old)/dt`.
+        """
         z_now = float(z_tide_m)
-        z_old = z_now if (self.z_prev_m is None or not enable_tidal_prism) else float(self.z_prev_m)
+        use_prism = enable_tidal_prism or (sv_flows is not None)
+        z_old = z_now if (self.z_prev_m is None or not use_prism) else float(self.z_prev_m)
         self.z_prev_m = z_now
 
         area_old = np.maximum(self.h_m + 0.75 * z_old, 0.5) * self.w_m
@@ -359,9 +367,14 @@ class TransientBranchedSalinity1D:
         i_no_x = n_tr + 10
         i_so_x = n_tr + n_no + 10
 
-        q_up_no = qn_upper_net - (self.upstream_north_prism_area_m2 * dz_dt if enable_tidal_prism else 0.0)
-        q_up_so = qs_upper_net - (self.upstream_south_prism_area_m2 * dz_dt if enable_tidal_prism else 0.0)
-        q_cross = q_x_net + (0.22 * self.upstream_south_prism_area_m2 * dz_dt if enable_tidal_prism else 0.0)
+        if sv_flows is not None:
+            q_up_no = float(sv_flows[0])
+            q_up_so = float(sv_flows[1])
+            q_cross = float(sv_flows[2]) if self.crossover_share > 0.0 else 0.0
+        else:
+            q_up_no = qn_upper_net - (self.upstream_north_prism_area_m2 * dz_dt if enable_tidal_prism else 0.0)
+            q_up_so = qs_upper_net - (self.upstream_south_prism_area_m2 * dz_dt if enable_tidal_prism else 0.0)
+            q_cross = q_x_net + (0.22 * self.upstream_south_prism_area_m2 * dz_dt if enable_tidal_prism else 0.0)
 
         q_edge: dict[tuple[int, int], float] = {}
         q_cur_no = q_up_no
@@ -429,7 +442,7 @@ class TransientBranchedSalinity1D:
                 mat[i_so_x, i_so_x] += (-q_cross)
                 mat[i_no_x, i_so_x] -= (-q_cross)
 
-        for i_sea, i_land, _ in self.edges:
+        for idx_e, (i_sea, i_land, _) in enumerate(self.edges):
             qf = q_edge[(i_sea, i_land)]
             tf = 1.0 / (
                 0.5 * self.dx_m / max(area_new[i_sea] * self.k_m2_s[i_sea], 1e-3)
@@ -445,6 +458,24 @@ class TransientBranchedSalinity1D:
             else:
                 mat[i_sea, i_sea] += (-qf)
                 mat[i_land, i_sea] -= (-qf)
+            if tvd_minmod and abs(qf) > 1e-3:
+                # Minmod TVD antidiffusive deferred-correction flux removing 1st-order upwind smearing:
+                af = 0.5 * (float(area_new[i_sea]) + float(area_new[i_land]))
+                cfl_f = min(abs(qf) * dt_s / max(af * self.dx_m, 1.0), 0.95)
+                ds_face = float(self.s_psu[i_land] - self.s_psu[i_sea])
+                i_up2 = (i_land + 1) if (qf >= 0.0 and i_land + 1 < len(self.s_psu) and idx_e + 1 < len(self.edges) and self.edges[idx_e + 1][0] == i_land) else (
+                    (i_sea - 1) if (qf < 0.0 and i_sea - 1 >= 0 and idx_e > 0 and self.edges[idx_e - 1][1] == i_sea) else None
+                )
+                if i_up2 is not None and abs(ds_face) > 1e-12:
+                    ds_up = float(self.s_psu[i_up2] - self.s_psu[i_land]) if qf >= 0.0 else float(self.s_psu[i_sea] - self.s_psu[i_up2])
+                    r_slope = ds_up / ds_face
+                    phi = max(0.0, min(1.0, r_slope))
+                    f_anti = 0.5 * abs(qf) * (1.0 - cfl_f) * phi * ds_face * (1.0 if qf < 0.0 else -1.0)
+                    # Conservative opposite-sign contribution across face (i_sea -> i_land):
+                    f_max = 0.45 * min(float(vol_old[i_sea]) * float(self.s_psu[i_sea]), float(vol_old[i_land]) * float(self.s_psu[i_land])) / dt_s
+                    f_anti = max(-f_max, min(f_max, f_anti))
+                    rhs[i_sea] -= f_anti
+                    rhs[i_land] += f_anti
 
         self.s_psu = np.maximum(np.linalg.solve(mat, rhs), 0.0)
         s_no_x = float(self.s_psu[i_no_x])

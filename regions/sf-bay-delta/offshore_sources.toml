@@ -87,6 +87,14 @@ buoy_depth_m = 16.5
 forecast_grid = "wcoast.0p16"
 forecast_hours = 384
 forecast_hourly_to = 120
+# Pre-declared deterministic offshore boundary buoy cascade (with actual mooring
+# water depth h0_m for wave-action dispersion initialization so nearshore backup
+# buoys never over-shoal as deep water):
+offshore_cascade = [
+  { site = "46026", source = "ndbc", depth_m = 53.0, role = "primary" },
+  { site = "46013", source = "ndbc", depth_m = 123.0, role = "fallback_1" },
+  { site = "46214", source = "ndbc", depth_m = 550.0, role = "fallback_2" },
+]
 
 # 6. Current meters (CO-OPS's San Francisco Bay PORTS, ref:sfports_currents):
 # none in the Golden Gate or its approaches. The live ones are inside the Bay:

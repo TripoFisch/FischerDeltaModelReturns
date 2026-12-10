@@ -88,6 +88,33 @@ def tide_rmse(a: np.ndarray, b: np.ndarray) -> float:
     return round(float(np.sqrt(np.mean(((a - a.mean()) - (b - b.mean())) ** 2))), 3)
 
 
+def high_water_metrics(tm: np.ndarray, model: np.ndarray, obs: np.ndarray) -> dict:
+    """Mean absolute high-water peak level error (m) and peak timing error (min)
+    over 12.42-h semidiurnal tidal windows with sufficient coverage."""
+    if len(tm) < 40:
+        return {}
+    half_tide = 6.21 * 3600.0
+    t_end = float(tm[-1])
+    cur = float(tm[0])
+    dh_err, dt_min = [], []
+    while cur + 2 * half_tide <= t_end + 600.0:
+        mask = (tm >= cur) & (tm < cur + 2 * half_tide)
+        if int(mask.sum()) >= 12:
+            tw, mw, ow = tm[mask], model[mask], obs[mask]
+            io = int(np.argmax(ow))
+            if 0 < io < len(ow) - 1:
+                im = int(np.argmax(mw))
+                dh_err.append(abs(float(mw[im]) - float(ow[io])))
+                dt_min.append(abs(float(tw[im]) - float(tw[io])) / 60.0)
+        cur += 2 * half_tide
+    if not dh_err:
+        return {}
+    return {
+        "high_water_mae_m": round(float(np.mean(dh_err)), 3),
+        "high_water_timing_mae_min": round(float(np.mean(dt_min)), 1),
+    }
+
+
 def daily_range_ratio(tm: np.ndarray, a: np.ndarray, b: np.ndarray) -> float | None:
     """The mean daily range (high less low) of `a` over that of `b`, over the
     whole days of readings (more than 100 in a day, as station_checks)."""
@@ -144,7 +171,8 @@ def station_checks(cfg: dict, store: Store, out: dict, now: int) -> list[dict]:
                 ro = [np.ptp(v[days == d]) for d in np.unique(days) if (days == d).sum() > 100]
                 rec |= {"level_readings": int(len(v)), "level_rmse_m": round(float(np.sqrt(np.mean((m - v) ** 2))), 3),
                         "level_bias_m": round(float(np.mean(m - v)), 3),
-                        **({"range_ratio": round(float(np.mean(rm) / np.mean(ro)), 3)} if ro else {})}
+                        **({"range_ratio": round(float(np.mean(rm) / np.mean(ro)), 3)} if ro else {}),
+                        **high_water_metrics(tm, m, v)}
                 for other in st.get("beside", []):
                     got = beside(store, other, tm, v, m, t0, now)
                     if got:
@@ -208,6 +236,51 @@ def first_reading(cfg: dict, store: Store, since: int) -> int:
     return first
 
 
+def _centered_display_line(coords: list, sections: list) -> list:
+    """Shift interior display vertices to the wet cross-section midpoint
+    `0.5 * (left_bank_m + right_bank_m)` where surveyed banks are asymmetric,
+    tapering smoothly to zero at both junction endpoints so junctions stay joined."""
+    if len(coords) < 3 or not sections or not all("banks_m" in s and "at_m" in s for s in sections):
+        return coords
+    import math
+    import fdmr_geo
+
+    mids = np.array([0.5 * (float(s["banks_m"][0]) + float(s["banks_m"][1])) for s in sections], dtype=float)
+    if float(np.max(np.abs(mids))) < 25.0:
+        return coords
+    # 3-point moving average along sections to prevent zig-zags across side coves:
+    if len(mids) >= 3:
+        mids = np.convolve(np.pad(mids, 1, mode="edge"), [0.25, 0.5, 0.25], mode="valid")
+    sec_s = np.array([float(s["at_m"]) for s in sections], dtype=float)
+    pts = np.asarray(coords, dtype=float)
+    lat0 = float(np.mean(pts[:, 1]))
+    x, y = fdmr_geo.xy(pts[:, 0], pts[:, 1], lat0)
+    s = np.concatenate([[0.0], np.cumsum(np.hypot(np.diff(x), np.diff(y)))])
+    total = float(s[-1])
+    if total <= 1.0:
+        return coords
+    kx = fdmr_geo.M_PER_DEG * math.cos(math.radians(lat0))
+    out = [list(coords[0])]
+    taper_len = min(1200.0, 0.2 * total)
+    for i in range(1, len(coords) - 1):
+        si = float(s[i])
+        f_idx = min(len(pts) - 1, i + 1)
+        b_idx = max(0, i - 1)
+        tx, ty = float(x[f_idx] - x[b_idx]), float(y[f_idx] - y[b_idx])
+        norm = math.hypot(tx, ty)
+        if norm < 1e-6:
+            out.append(list(coords[i]))
+            continue
+        nx, ny = -ty / norm, tx / norm
+        off_m = float(np.interp(si, sec_s, mids))
+        edge_d = min(si, total - si)
+        if edge_d < taper_len and taper_len > 0:
+            off_m *= edge_d / taper_len
+        out.append([round((float(x[i]) + off_m * nx) / kx, 6), round((float(y[i]) + off_m * ny) / fdmr_geo.M_PER_DEG, 6)])
+    out.append(list(coords[-1]))
+    return out
+
+
 def geometry(reach: str, cfg: dict, built: dict, mean_level: np.ndarray) -> tuple[dict, dict]:
     """The published geometry, and each junction's id there (merged ones
     sharing one)."""
@@ -238,7 +311,7 @@ def geometry(reach: str, cfg: dict, built: dict, mean_level: np.ndarray) -> tupl
         widths = [float(np.interp(mean_level[k], s["z"], s["w"])) for s in c["sections"]]
         elements.append({"id": k + 1, "name": c["id"], "up": ids[c["from"]], "down": ids[c["to"]], "start_m": 0.0,
                          "end_m": c["length_m"], "width_m": round(float(np.mean(widths)), 1)})
-        lines.append(c["coords"])
+        lines.append(_centered_display_line(c["coords"], c["sections"]))
     # Each gate at the junction on its network side (#177): the sluices, or a barrier shut only in storms.
     gates = [{"name": g["id"], "node": ids[g["from"]]} for g in cfg.get("gates", []) if g.get("from") in ids]
     return {"reach": reach, "dims": 1, "network": True, "elements": elements, "nodes": nodes, "lines": lines, "gates": gates}, ids

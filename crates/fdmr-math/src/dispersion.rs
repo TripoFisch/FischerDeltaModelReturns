@@ -146,10 +146,7 @@ pub fn baroclinic_dispersion_scale(
 /// collapsing naturally as deep coastal straits transition into shallow river channels.
 #[must_use]
 pub fn baroclinic_depth_attenuation(depth_m: f64, ref_strait_depth_m: f64) -> f64 {
-    if !depth_m.is_finite()
-        || !ref_strait_depth_m.is_finite()
-        || ref_strait_depth_m <= 0.0
-    {
+    if !depth_m.is_finite() || !ref_strait_depth_m.is_finite() || ref_strait_depth_m <= 0.0 {
         return 1.0;
     }
     if depth_m <= 0.0 {
@@ -234,7 +231,7 @@ pub fn step_ri_braked_profile(
         q = if cand > lo && cand < hi {
             cand
         } else {
-            0.5 * (lo + hi)
+            f64::midpoint(lo, hi)
         };
     }
     s_fresh + excess * (-q).exp()

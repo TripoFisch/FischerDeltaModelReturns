@@ -116,3 +116,45 @@ layers = { scheme = "single" }
 quantities = ["discharge", "parcels"]
 supplied = { discharge = "boundary:inflow:rws-megen.maas" }
 note = "Heusden. The flow is Megen's, measured and forecast; the Meuse hands on its parcels at the Lith weir, 25 km above."
+
+[[block.port]]
+id = "30"
+kind = "node"
+joins = "ijssel:port:mouth"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge", "parcels"]
+supplied = { discharge = "boundary:inflow:rws-westervoort.1" }
+note = "The Ketelmeer. The flow is Westervoort's, 18 hours later (tidal.toml); the IJssel hands on its parcels."
+
+[[block.port]]
+id = "oranjesluizen"
+joins = "boundary:tide:rws-amsterdam.schellingwouderbrug"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["level", "salinity"]
+note = "Oranjesluizen at Schellingwoude: Markermeer / Buiten-IJ level and forecast, and its measured chloride (-2.8 m)."
+
+[[block.port]]
+id = "ijmuiden-binnen"
+joins = "boundary:tide:rws-ijmuiden.noordersluis.oost"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["level", "salinity"]
+note = "Noordzeekanaal behind the Noordersluis at IJmuiden: its measured canal level, forecast from Schellingwouderbrug, and canal chloride."
+
+[[block.port]]
+id = "ijmuiden-sea"
+joins = "boundary:tide:rws-ijmuiden.buitenhaven"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["level", "salinity"]
+note = "North Sea at IJmuiden's outer harbour: its measured level and forecast, with North Sea chloride from Hoek van Holland."
+
+[[block.port]]
+id = "katwijk-binnen"
+joins = "boundary:tide:rws-amsterdam.schellingwouderbrug"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["level", "salinity"]
+note = "Rijnland inner sluice head at Katwijk aan Zee: regulated boezem level and brackish boundary chloride."

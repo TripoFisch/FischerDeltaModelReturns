@@ -113,8 +113,9 @@ def test_salt_within_a_tidal_excursion_of_a_seam_is_flagged():
 
 def test_the_rhine_meuse_rivers_are_seams_and_the_sea_is_not():
     got = {s["node"]: s for s in st.seams(ROOT / "regions" / "rhine-meuse", "tidal")}
-    assert set(got) == {"9", "6", "14"}  # Gorinchem, Hagestein, Heusden
+    assert set(got) == {"9", "6", "14", "30"}  # Gorinchem, Hagestein, Heusden, Ketelmeer
     assert got["9"]["why"] == "waal carries no salt" and got["9"]["joins"] == "waal:port:mouth"
+    assert got["30"]["why"] == "ijssel carries no salt" and got["30"]["joins"] == "ijssel:port:mouth"
     assert st.vertical_of(ROOT / "regions" / "rhine-meuse", "tidal") == "well-mixed"
 
 

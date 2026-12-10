@@ -231,6 +231,7 @@ def configure_hardened_block(
     scheme: str = "PortSplitMinmod",
     form_drag: bool = True,
     form_drag_max_width_m: float | None = None,
+    top_wind_entrainment: float = 0.0,
     min_substep_s: float = 0.25,
     ri_braked_exchange: bool = True,
     ri_alpha_exch: float = 3.33,
@@ -245,6 +246,8 @@ def configure_hardened_block(
         block.set_form_drag(bool(form_drag))
     if form_drag_max_width_m is not None and hasattr(block, "set_form_drag_max_width"):
         block.set_form_drag_max_width(float(form_drag_max_width_m))
+    if top_wind_entrainment > 0.0 and hasattr(block, "set_top_wind_entrainment"):
+        block.set_top_wind_entrainment(float(top_wind_entrainment))
     if hasattr(block, "set_min_substep"):
         block.set_min_substep(float(min_substep_s))
     if hasattr(block, "set_ri_damping"):
