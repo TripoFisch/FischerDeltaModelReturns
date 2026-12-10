@@ -113,13 +113,24 @@ export function setFlavor(map: Map, region: string, flavor: Flavor): void {
   });
 }
 
-export function createMap(container: HTMLElement, reach: Reach, region: string, flavor: Flavor = "dark"): Map {
+export function createMap(
+  container: HTMLElement,
+  reach: Reach,
+  region: string,
+  flavor: Flavor = "dark",
+  initialView?: { lon: number; lat: number; zoom: number },
+): Map {
+  const hasHashView = /[#&]view=/.test(location.hash);
+  if (!hasHashView && initialView) viewTouched = true;
   const map = new Map({
     container,
     style: basemapStyle(region, flavor),
-    // A view in the address (a shared link) wins; otherwise fit the river.
-    bounds: /[#&]view=/.test(location.hash) ? undefined : reach.bounds(),
-    fitBoundsOptions: { padding: 40 },
+    // A view in the address (a shared link) wins; next a region's declared initial_view; otherwise fit the river.
+    ...(hasHashView
+      ? {}
+      : initialView
+        ? { center: [initialView.lon, initialView.lat] as [number, number], zoom: initialView.zoom }
+        : { bounds: reach.bounds(), fitBoundsOptions: { padding: 40 } }),
     attributionControl: false,
     hash: "view", // the view lives in the address (#view=zoom/lat/lon), so a view can be shared
   });

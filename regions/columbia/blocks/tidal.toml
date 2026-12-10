@@ -73,6 +73,14 @@ quantities = ["discharge"]
 note = "The Cowlitz at Longview: its flow at Castle Rock."
 
 [[block.port]]
+id = "milwaukie"
+joins = "boundary:inflow:usgs-14211550"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge"]
+note = "Johnson Creek at Milwaukie (14211550), entering the tidal Willamette."
+
+[[block.port]]
 id = "9"
 kind = "node"
 joins = "willamette:port:mouth"

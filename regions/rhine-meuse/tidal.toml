@@ -39,6 +39,7 @@ dx_m = 1500        # computational points at most this far apart (FDMR's choice:
 half_m = 700       # a transect reaches this far either side of the line, m: wider than the widest river channel here (FDMR's choice)
 step_m = 20        # sampled every 20 m across (FDMR's choice: a channel 200 m wide has ten samples)
 top = 3.0          # sections' tables run to NAP +3 m, above the highest tides in the window checked (FDMR's choice)
+bed_max = -2.3     # maximum accepted thalweg invert rejecting intertidal sandflat edge outliers on shipping channels, m (ref:rws_vaarwegen)
 dt_s = 300         # the solver's time step, s (FDMR's choice)
 theta = 0.6        # the scheme's time weighting, as DWR's HYDRO runs (ref:dsm2)
 basins = "top10nl"  # the pools' water: Kadaster's TOP10NL water polygons (ref:pdok_top10nl)
@@ -55,7 +56,7 @@ basins = "top10nl"  # the pools' water: Kadaster's TOP10NL water polygons (ref:p
 manning = 0.026
 
 # Chloride on the network's own water (fdmr_plugins.open_network.salt, the
-# transport block of #124). The sea's: Hoek van Holland's measured chloride,
+# transport block of #124; longitudinal ship-survey CTD benchmark in ref:wur_saltisolutions2022). The sea's: Hoek van Holland's measured chloride,
 # the mean over its sensors' depths (2.5, 4.5 and 9 m down), at both the
 # Nieuwe Waterweg's mouth, at the Hartelkanaal's sea end on the Beerkanaal,
 # and outside the Haringvliet sluices (no station outside the sluices gave
@@ -68,7 +69,7 @@ manning = 0.026
 [salt]
 cell_m = 500
 dispersion_m = 2000   # fitted: of 1, 2, 3 and 5 km, the lowest mean over the training fortnights of their median RMSE of chloride
-boundary = { "hoek-van-holland" = { source = "rws", site = "hoekvanholland" }, "haringvliet-sea" = { source = "rws", site = "hoekvanholland" }, "europoort" = { source = "rws", site = "hoekvanholland" }, "vlissingen" = { source = "rws", site = "hoekvanholland" }, "bath" = { source = "rws", site = "kloosterzande.baalhoek" }, "oranjesluizen" = { source = "rws", site = "amsterdam.schellingwouderbrug" }, "ijmuiden-binnen" = { source = "rws", site = "amsterdam.schellingwouderbrug" }, "ijmuiden-sea" = { source = "rws", site = "hoekvanholland" }, "katwijk-binnen" = { source = "rws", site = "amsterdam.schellingwouderbrug" } }
+boundary = { "hoek-van-holland" = { source = "rws", site = "hoekvanholland" }, "haringvliet-sea" = { source = "rws", site = "hoekvanholland" }, "europoort" = { source = "rws", site = "hoekvanholland" }, "vlissingen" = { source = "rws", site = "hoekvanholland" }, "bath" = { source = "rws", site = "kloosterzande.baalhoek" }, "ijmuiden-sea" = { source = "rws", site = "hoekvanholland" }, "katwijk-sea" = { source = "rws", site = "hoekvanholland" }, "den-oever-sea" = { source = "rws", site = "denoever.waddenzee.voorhaven.kolk" }, "kornwerderzand-sea" = { source = "rws", site = "kornwerderzand.waddenzee.voorhaven.kolk" }, "den-helder-sea" = { source = "rws", site = "denoever.waddenzee.voorhaven.kolk" }, "os-stavenisse" = { source = "rws", site = "hoekvanholland" } }
 rivers = { hagestein = { value = 107 }, gorinchem = { value = 107 }, heusden = { value = 107 }, ketelmeer = { value = 107 } }
 
 # Junctions (lon, lat): where the branches meet, at the ends of the waterway
@@ -813,10 +814,9 @@ lon = 5.16500
 lat = 52.31500
 
 [[junctions]]
-id = "oranjesluizen"   # Markermeer / Buiten-IJ east side of Oranjesluizen at Schellingwoude
+id = "oranjesluizen"   # Markermeer / Buiten-IJ east side of Oranjesluizen at Schellingwoude (dynamically solved via lake & sluice rules)
 lon = 4.96200
 lat = 52.38200
-stage = { source = "rws", site = "amsterdam.schellingwouderbrug", forecast = true }
 
 [[junctions]]
 id = "amsterdam-zeeburg"   # Amsterdam-Rijnkanaal confluence with Afgesloten IJ
@@ -849,10 +849,9 @@ lon = 4.87256
 lat = 52.40907
 
 [[junctions]]
-id = "ijmuiden-binnen"   # inner Noordzeekanaal side of the Noordersluis / Spuisluis at IJmuiden
+id = "ijmuiden-binnen"   # inner Noordzeekanaal side of the Noordersluis / Spuisluis at IJmuiden (discharging through ijmuiden-spuisluis)
 lon = 4.61996
 lat = 52.46633
-stage = { source = "rws", site = "ijmuiden.noordersluis.oost", forecast_from = { source = "rws", site = "amsterdam.schellingwouderbrug" } }
 
 [[junctions]]
 id = "ijmuiden-outer-lock"   # outer harbour approach off Noordersluis (sea side of the lock)
@@ -889,7 +888,119 @@ lat = 52.16135
 id = "katwijk-binnen"   # Oude Rijn / Uitwateringskanaal inner sluice head at Katwijk aan Zee
 lon = 4.42844
 lat = 52.18776
-stage = { source = "rws", site = "amsterdam.schellingwouderbrug", forecast = true }
+
+# ---- v1.6 Dutch lakes (IJsselmeer, Markermeer, Ketelmeer, Zwarte Meer),
+#      Afsluitdijk & Houtribdijk sluices, Balgstuw Ramspol, Eem, Vecht,
+#      Noordhollandsch Kanaal, Spaarne, & Oosterschelde ----
+[[junctions]]
+id = "houtribdijk-marker"   # Markermeer side of Houtribsluizen at Lelystad
+lon = 5.42900
+lat = 52.53200
+
+[[junctions]]
+id = "den-oever-inner"   # IJsselmeer side of Stevinsluizen at Den Oever
+lon = 5.04350
+lat = 52.93150
+
+[[junctions]]
+id = "den-oever-sea"   # Wadden Sea outer harbour at Den Oever Stevinsluizen
+lon = 5.04800
+lat = 52.93850
+stage = { source = "rws", site = "denoever.waddenzee.voorhaven", forecast_from = { source = "rws", site = "ijmuiden.buitenhaven" } }
+
+[[junctions]]
+id = "kornwerderzand-inner"   # IJsselmeer side of Lorentzsluizen at Kornwerderzand
+lon = 5.33500
+lat = 53.06950
+
+[[junctions]]
+id = "kornwerderzand-sea"   # Wadden Sea outer harbour at Kornwerderzand Lorentzsluizen
+lon = 5.33800
+lat = 53.07600
+stage = { source = "rws", site = "kornwerderzand.waddenzee.buitenhaven", forecast_from = { source = "rws", site = "ijmuiden.buitenhaven" } }
+
+[[junctions]]
+id = "lemmer-north"   # Northern Frisian IJsselmeer shore at Lemmer
+lon = 5.70200
+lat = 52.84200
+
+[[junctions]]
+id = "ramspol-ketel"   # Ketelmeer side of Balgstuw Ramspol inflatable storm barrier
+lon = 5.83900
+lat = 52.61600
+
+[[junctions]]
+id = "ramspol-inner"   # Ramsdiep / Zwarte Meer inland side of Balgstuw Ramspol
+lon = 5.84200
+lat = 52.61750
+
+[[junctions]]
+id = "zwarte-meer"   # Zwarte Meer interior inland of Balgstuw Ramspol (17 km2 total, ref:rws_vaarwegen)
+lon = 5.95500
+lat = 52.63200
+
+[[junctions]]
+id = "zwolle-zwartewater"   # Zwarte Water head at Zwolle / Hasselt confluence
+lon = 6.09500
+lat = 52.53800
+
+[[junctions]]
+id = "amersfoort-eem"   # Eem River head at Amersfoort entering Eemmeer/Gooimeer
+lon = 5.37800
+lat = 52.16800
+
+[[junctions]]
+id = "muiden-vecht"   # Utrechtse Vecht mouth at Muiden into IJmeer
+lon = 5.06900
+lat = 52.33300
+
+[[junctions]]
+id = "alkmaar-nhk"   # Noordhollandsch Kanaal at Alkmaar (via Zaan from Amsterdam)
+lon = 4.75200
+lat = 52.63600
+
+[[junctions]]
+id = "den-helder-inner"   # Noordhollandsch Kanaal inner sluice head at Den Helder
+lon = 4.77800
+lat = 52.95600
+
+[[junctions]]
+id = "den-helder-sea"   # Marsdiep / North Sea outside Den Helder sluices
+lon = 4.78500
+lat = 52.96300
+stage = { source = "rws", site = "denhelder.marsdiep", forecast_from = { source = "rws", site = "ijmuiden.buitenhaven" } }
+
+[[junctions]]
+id = "spaarndam"   # Spaarne canalized river through Haarlem to Noordzeekanaal
+lon = 4.67800
+lat = 52.41500
+
+[[junctions]]
+id = "katwijk-sea"   # North Sea outside Katwijk Uitwateringssluizen
+lon = 4.39200
+lat = 52.20300
+stage = { source = "rws", site = "ijmuiden.buitenhaven", forecast = true }
+
+[[junctions]]
+id = "os-roompot"   # Oosterschelde inside Roompot storm-surge barrier
+lon = 3.71500
+lat = 51.61500
+
+[[junctions]]
+id = "os-zierikzee"   # Central Oosterschelde fairway off Zierikzee / Zeelandbrug
+lon = 3.92200
+lat = 51.63200
+
+[[junctions]]
+id = "os-stavenisse"   # Eastern Oosterschelde split at Stavenisse / Keeten
+lon = 4.00600
+lat = 51.59400
+stage = { source = "rws", site = "stavenisse", forecast_from = { source = "rws", site = "vlissingen" } }
+
+[[junctions]]
+id = "os-marollegat"   # Eastern Oosterschelde kom at Marollegat / Bergse Diepsluis
+lon = 4.18200
+lat = 51.49500
 
 [[channels]]
 id = "keteldiep"
@@ -924,11 +1035,161 @@ sections_from = "ketelmeer-fairway"
 id = "markermeer-fairway"
 names = ["Vaarweg Amsterdam - Lemmer"]
 coords = [[5.3100, 52.4850], [5.1700, 52.4350], [5.0550, 52.3980]]
-from = "houtribdijk"
+from = "houtribdijk-marker"
 to = "oranjesluizen"
 half_m = 1500
 step_m = 40
 sections_from = "ijsselmeer-flevoland"
+
+[[channels]]
+id = "ijsselmeer-den-oever"
+names = ["Vaarweg Amsterdam - Lemmer"]
+coords = [[5.3200, 52.6850], [5.1650, 52.8150]]
+from = "houtribdijk"
+to = "den-oever-inner"
+half_m = 1500
+step_m = 40
+sections_from = "ijsselmeer-flevoland"
+
+[[channels]]
+id = "ijsselmeer-kornwerderzand"
+names = ["Vaarweg Amsterdam - Lemmer"]
+coords = [[5.5650, 52.7350], [5.4450, 52.9150]]
+from = "ketelbrug"
+to = "kornwerderzand-inner"
+half_m = 1500
+step_m = 40
+sections_from = "ijsselmeer-flevoland"
+
+[[channels]]
+id = "ijsselmeer-lemmer"
+names = ["Vaarweg Amsterdam - Lemmer"]
+coords = [[5.6750, 52.7150]]
+from = "ketelbrug"
+to = "lemmer-north"
+half_m = 1200
+step_m = 40
+sections_from = "ijsselmeer-flevoland"
+
+[[channels]]
+id = "ramsdiep-approach"
+names = ["Ramsdiep"]
+coords = [[5.8150, 52.6010]]
+from = "keteldiep-west"
+to = "ramspol-ketel"
+half_m = 300
+step_m = 15
+sections_from = "keteldiep"
+
+[[channels]]
+id = "zwarte-meer-fairway"
+names = ["Ramsgeul", "Zwarte Meer"]
+coords = [[5.8950, 52.6260]]
+from = "ramspol-inner"
+to = "zwarte-meer"
+half_m = 350
+step_m = 15
+sections_from = "keteldiep"
+
+[[channels]]
+id = "zwarte-water"
+names = ["Zwarte Water"]
+coords = [[6.0450, 52.6380], [6.1050, 52.5850]]
+from = "zwolle-zwartewater"
+to = "zwarte-meer"
+half_m = 160
+step_m = 10
+sections_from = "keteldiep"
+
+[[channels]]
+id = "eem-river"
+names = ["Eem"]
+coords = [[5.3350, 52.2150], [5.3180, 52.2680]]
+from = "amersfoort-eem"
+to = "gooimeer"
+half_m = 120
+step_m = 10
+sections_from = "hollandsche-ijssel"
+
+[[channels]]
+id = "utrechtse-vecht-upper"
+names = ["Vecht"]
+coords = [[5.0350, 52.1650], [5.0280, 52.2480]]
+from = "utrecht-ark"
+to = "muiden-vecht"
+half_m = 90
+step_m = 10
+sections_from = "hollandsche-ijssel"
+
+[[channels]]
+id = "utrechtse-vecht-mouth"
+names = ["Vecht", "Buiten-IJ"]
+coords = [[5.0250, 52.3580]]
+from = "muiden-vecht"
+to = "oranjesluizen"
+half_m = 120
+step_m = 10
+sections_from = "hollandsche-ijssel"
+
+[[channels]]
+id = "zaan-kanaal"
+names = ["Zaan", "Noordhollandsch Kanaal"]
+coords = [[4.8250, 52.4550], [4.7750, 52.5350]]
+from = "amsterdam-houthaven"
+to = "alkmaar-nhk"
+half_m = 120
+step_m = 10
+sections_from = "hollandsche-ijssel"
+
+[[channels]]
+id = "noordhollandsch-kanaal"
+names = ["Noordhollandsch Kanaal"]
+coords = [[4.7450, 52.7450], [4.7650, 52.8550]]
+from = "alkmaar-nhk"
+to = "den-helder-inner"
+half_m = 110
+step_m = 10
+sections_from = "hollandsche-ijssel"
+
+[[channels]]
+id = "spaarne-south"
+names = ["Ringvaart", "Spaarne"]
+coords = [[4.5650, 52.2650], [4.6380, 52.3650]]
+from = "leiden-west"
+to = "spaarndam"
+half_m = 100
+step_m = 10
+sections_from = "hollandsche-ijssel"
+
+[[channels]]
+id = "os-roompot-zierikzee"
+names = ["Roompot", "Oosterschelde"]
+coords = [[3.8150, 51.6250]]
+from = "os-roompot"
+to = "os-zierikzee"
+half_m = 3200
+step_m = 50
+sections_from = "ws-vlissingen-terneuzen"
+
+[[channels]]
+id = "os-zierikzee-stavenisse"
+names = ["Oosterschelde", "Keeten"]
+coords = [[3.9650, 51.6120]]
+from = "os-zierikzee"
+to = "os-stavenisse"
+half_m = 2800
+step_m = 50
+sections_from = "ws-terneuzen-hansweert"
+
+[[channels]]
+id = "os-stavenisse-marollegat"
+names = ["Oosterschelde"]
+coords = [[4.0950, 51.5350]]
+from = "os-stavenisse"
+to = "os-marollegat"
+half_m = 2600
+step_m = 50
+sections_from = "ws-walsoorden-bath"
 
 [[channels]]
 id = "randmeren-veluwemeer"
@@ -1090,3 +1351,238 @@ lat = 52.3792
 off_m = 2000
 chloride = true
 held_out = true
+
+[[stations]]
+site = "ijmuiden.noordersluis.oost"
+lon = 4.6199
+lat = 52.4663
+off_m = 1500
+held_out = true
+
+[[stations]]
+site = "denoever.ijsselmeer.binnenhaven"
+lon = 5.0435
+lat = 52.9315
+off_m = 2000
+chloride = true
+held_out = true
+
+[[stations]]
+site = "kornwerderzand.ijsselmeer.binnenhaven"
+lon = 5.3350
+lat = 53.0695
+off_m = 2000
+chloride = true
+held_out = true
+
+[[stations]]
+site = "lemmer.ijsselmeer"
+lon = 5.7020
+lat = 52.8420
+off_m = 2500
+held_out = true
+
+[[stations]]
+site = "lelystad.houtribsluis.noord"
+lon = 5.4350
+lat = 52.5350
+off_m = 2000
+held_out = true
+
+[[stations]]
+site = "lelystad.houtribsluis.zuid"
+lon = 5.4290
+lat = 52.5320
+off_m = 2000
+held_out = true
+
+[[stations]]
+site = "ramspolkering.ketelmeer"
+lon = 5.8390
+lat = 52.6160
+off_m = 2000
+held_out = true
+
+[[stations]]
+site = "ramspolbrug.ramsdiep"
+lon = 5.8420
+lat = 52.6175
+off_m = 2000
+held_out = true
+
+[[stations]]
+site = "marollegat"
+lon = 4.1820
+lat = 51.4950
+off_m = 3000
+held_out = true
+
+# ---- Single-Counted Dutch Lake & Basin Storage Pools (Rule 2) ----
+# Ketelmeer-Vossemeer footprint queried directly from Kadaster TOP10NL water
+# polygons, automatically subtracting modeled Keteldiep & Ketelmeer channel banks:
+[[pools]]
+id = "ketelmeer-pool"
+junction = "ketelbrug"
+bbox = [5.620, 52.560, 5.840, 52.620]
+water = { functions = "any", tidal = "any" }
+bed = -3.1           # mean Ketelmeer basin bed on NAP, m (ref:rws_vaarwegen)
+opening_m2 = 8000    # open lake exchange across Ketelbrug & Keteldiep fairway, m2 (FDMR's choice)
+
+# Zwarte Meer inland of Balgstuw Ramspol: Rijkswaterstaat's 17.0 km2 open lake
+# less 1.288 km2 modeled Ramsgeul/Zwarte Meer fairway = 15.712 km2 net (NOT 52 km2!):
+[[pools]]
+id = "zwarte-meer-pool"
+name = "Zwarte Meer inland of Balgstuw Ramspol (17.0 km2 RWS less 1.288 km2 fairway)"
+junction = "zwarte-meer"
+area_m2 = 15712000   # 17.0 km2 RWS Zwarte Meer less 1.288 km2 fairway = 15.712 km2 net (ref:rws_vaarwegen)
+bed = -2.5           # shallow Zwarte Meer bed on NAP, m (ref:rws_vaarwegen)
+opening_m2 = 4000    # Ramsgeul lateral exchange opening, m2 (FDMR's choice)
+
+# IJsselmeer: Rijkswaterstaat's 1,100.0 km2 whole-lake surface less 138.139 km2
+# modeled IJsselmeer fairways (flevoland + den-oever + kornwerderzand + lemmer)
+# = 961.861 km2 net, partitioned south-to-north across Houtribdijk (321.861 km2),
+# Den Oever (320.00 km2), and Kornwerderzand (320.00 km2):
+[[pools]]
+id = "ijsselmeer-south"
+name = "Southern IJsselmeer basin off Flevoland & Houtribdijk (net of fairways)"
+junction = "houtribdijk"
+area_m2 = 321861000  # southern share of 961.861 km2 net IJsselmeer surface, m2 (ref:rws_vaarwegen)
+bed = -4.5           # mean IJsselmeer bed on NAP, m (ref:rws_vaarwegen)
+opening_m2 = 25000   # wide open-lake lateral exchange, m2 (FDMR's choice)
+
+[[pools]]
+id = "ijsselmeer-west-denoever"
+name = "Northwestern IJsselmeer basin off Wieringermeer & Den Oever (net of fairways)"
+junction = "den-oever-inner"
+area_m2 = 320000000  # northwestern share of 961.861 km2 net IJsselmeer surface, m2 (ref:rws_vaarwegen)
+bed = -4.5           # mean IJsselmeer bed on NAP, m (ref:rws_vaarwegen)
+opening_m2 = 25000   # wide open-lake exchange toward Stevinsluizen, m2 (FDMR's choice)
+
+[[pools]]
+id = "ijsselmeer-east-kornwerderzand"
+name = "Northeastern IJsselmeer basin off Friesland & Kornwerderzand (net of fairways)"
+junction = "kornwerderzand-inner"
+area_m2 = 320000000  # northeastern share of 961.861 km2 net IJsselmeer surface, m2 (ref:rws_vaarwegen)
+bed = -4.5           # mean IJsselmeer bed on NAP, m (ref:rws_vaarwegen)
+opening_m2 = 25000   # wide open-lake exchange toward Lorentzsluizen, m2 (FDMR's choice)
+
+# Markermeer & IJmeer: Rijkswaterstaat's 700.0 km2 whole-lake surface less
+# 7.249 km2 modeled Markermeer/IJmeer fairways = 692.751 km2 net:
+[[pools]]
+id = "markermeer-north"
+name = "Northern Markermeer & Hoornsche Hop off Houtribdijk (net of fairway)"
+junction = "houtribdijk-marker"
+area_m2 = 392751000  # northern share of 692.751 km2 net Markermeer surface, m2 (ref:rws_vaarwegen)
+bed = -3.6           # mean Markermeer bed on NAP, m (ref:rws_vaarwegen)
+opening_m2 = 20000   # wide open-lake lateral exchange, m2 (FDMR's choice)
+
+[[pools]]
+id = "markermeer-ijmeer"
+name = "Southern Markermeer, Gouwzee & IJmeer off Oranjesluizen (net of fairways)"
+junction = "oranjesluizen"
+area_m2 = 300000000  # southern share of 692.751 km2 net Markermeer surface, m2 (ref:rws_vaarwegen)
+bed = -3.4           # mean IJmeer/southern Markermeer bed on NAP, m (ref:rws_vaarwegen)
+opening_m2 = 20000   # wide open-lake exchange at Buiten-IJ, m2 (FDMR's choice)
+
+# ---- v1.6 Controlled Lake Sluices & Storm-Surge Barriers ----
+[[gates]]
+id = "stevinsluizen"
+from = "den-oever-inner"
+to = "den-oever-sea"
+width_m = 180.0      # three 5-barrel Stevinsluizen complexes at Den Oever (15 x 12 m), m (ref:rws_vaarwegen)
+sill = -4.4          # sluice sill elevation on NAP, m (ref:rws_vaarwegen)
+coef = 0.65          # submerged gravity discharge sluice coefficient (ref:chow1959)
+rule = "target-level-sluice"
+winter_level = -0.40 # RWS IJsselmeer winter target level (Oct-Mar) on NAP, m (ref:rws_vaarwegen)
+summer_level = -0.20 # RWS IJsselmeer summer target level (Apr-Sep) on NAP, m (ref:rws_vaarwegen)
+band_m = 0.08        # proportional opening ramp above target level, m (FDMR's choice)
+
+[[gates]]
+id = "lorentzsluizen"
+from = "kornwerderzand-inner"
+to = "kornwerderzand-sea"
+width_m = 120.0      # two 5-barrel Lorentzsluizen complexes at Kornwerderzand (10 x 12 m), m (ref:rws_vaarwegen)
+sill = -4.4          # sluice sill elevation on NAP, m (ref:rws_vaarwegen)
+coef = 0.65          # submerged gravity discharge sluice coefficient (ref:chow1959)
+rule = "target-level-sluice"
+winter_level = -0.40 # RWS IJsselmeer winter target level on NAP, m (ref:rws_vaarwegen)
+summer_level = -0.20 # RWS IJsselmeer summer target level on NAP, m (ref:rws_vaarwegen)
+band_m = 0.08        # proportional opening ramp above target level, m (FDMR's choice)
+
+[[gates]]
+id = "houtribdijk-sluices"
+from = "houtribdijk"
+to = "houtribdijk-marker"
+width_m = 72.0       # Houtribsluizen (Lelystad) + Krabbersgatsluizen (Enkhuizen) discharge width, m (ref:rws_vaarwegen)
+sill = -4.0          # sluice sill on NAP, m (ref:rws_vaarwegen)
+coef = 0.62          # sluice flow coefficient (ref:chow1959)
+rule = "target-level-sluice"
+winter_level = -0.40 # IJsselmeer-to-Markermeer winter flushing threshold on NAP, m (ref:rws_vaarwegen)
+summer_level = -0.20 # summer target level on NAP, m (ref:rws_vaarwegen)
+band_m = 0.06        # control band, m (FDMR's choice)
+
+[[gates]]
+id = "oranjesluizen-spui"
+from = "oranjesluizen"
+to = "amsterdam-zeeburg"
+width_m = 36.0       # Schellingwoude/Oranjesluizen flushing opening into Het IJ / Noordzeekanaal, m (ref:rws_vaarwegen)
+sill = -4.2          # sill on NAP, m (ref:rws_vaarwegen)
+coef = 0.62          # sluice discharge coefficient (ref:chow1959)
+rule = "target-level-sluice"
+winter_level = -0.40 # Markermeer winter target level on NAP, m (ref:rws_vaarwegen)
+summer_level = -0.20 # Markermeer summer target level on NAP, m (ref:rws_vaarwegen)
+band_m = 0.06        # control band, m (FDMR's choice)
+
+[[gates]]
+id = "ijmuiden-spuisluis"
+from = "ijmuiden-binnen"
+to = "ijmuiden-outer-lock"
+width_m = 80.0       # IJmuiden Spuisluis + Gemaal gravity/pumped discharge complex width, m (ref:rws_vaarwegen)
+sill = -5.8          # sill on NAP, m (ref:rws_vaarwegen)
+coef = 0.65          # sluice discharge coefficient (ref:chow1959)
+rule = "target-level-sluice"
+target_level = -0.40 # Noordzeekanaal year-round RWS target level on NAP, m (ref:rws_vaarwegen)
+band_m = 0.06        # control band, m (FDMR's choice)
+
+[[gates]]
+id = "katwijk-uitwatering"
+from = "katwijk-binnen"
+to = "katwijk-sea"
+width_m = 24.0       # Koning Willem-Alexander Uitwateringssluizen at Katwijk aan Zee, m (ref:rws_vaarwegen)
+sill = -3.2          # sill on NAP, m (ref:rws_vaarwegen)
+coef = 0.62          # sluice discharge coefficient (ref:chow1959)
+rule = "target-level-sluice"
+target_level = -0.60 # Rijnland boezem target level on NAP, m (ref:rws_vaarwegen)
+band_m = 0.05        # control band, m (FDMR's choice)
+
+[[gates]]
+id = "den-helder-spuisluis"
+from = "den-helder-inner"
+to = "den-helder-sea"
+width_m = 18.0       # Helsdeur / Koopvaardersschutsluis discharge complex at Den Helder, m (ref:rws_vaarwegen)
+sill = -3.5          # sill on NAP, m (ref:rws_vaarwegen)
+coef = 0.62          # sluice discharge coefficient (ref:chow1959)
+rule = "target-level-sluice"
+target_level = -0.50 # Schermerboezem / Noordhollandsch Kanaal target level on NAP, m (ref:rws_vaarwegen)
+band_m = 0.05        # control band, m (FDMR's choice)
+
+[[gates]]
+id = "spaarndam-sluis"
+from = "spaarndam"
+to = "amsterdam-houthaven"
+width_m = 16.0       # Spaarndam boezem discharge sluice from Rijnland into Noordzeekanaal, m (ref:rws_vaarwegen)
+sill = -3.0          # sill on NAP, m (ref:rws_vaarwegen)
+coef = 0.60          # sluice discharge coefficient (ref:chow1959)
+rule = "target-level-sluice"
+target_level = -0.60 # Rijnland boezem target level on NAP, m (ref:rws_vaarwegen)
+band_m = 0.05        # control band, m (FDMR's choice)
+
+[[gates]]
+id = "balgstuw-ramspol"
+from = "ramspol-inner"
+to = "ramspol-ketel"
+width_m = 240.0      # three 80 m inflatable barrier spans at Balgstuw Ramspol, m (ref:rws_vaarwegen)
+sill = -4.65         # barrier sill on NAP, m (ref:rws_vaarwegen)
+coef = 1.0           # full open fairway when deflated (ref:rws_vaarwegen)
+rule = "close-at-level"
+close_at = [{ station = "ramspolkering.ketelmeer", level = 0.50 }]   # closes at NAP +0.50 m Ketelmeer surge (ref:rws_vaarwegen)

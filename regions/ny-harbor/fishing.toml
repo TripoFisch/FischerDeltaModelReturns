@@ -1,0 +1,65 @@
+# New York-New Jersey Harbor and Hudson River fishing habitat, migration timing,
+# legal zone overlay, and separately scored foraging / bite advisory (#302, #294).
+
+[hudson_striped_bass]
+kind = "target"
+name = "Striped bass (Morone saxatilis, NY Harbor, East River & Hudson spawning run)"
+status = "NYSDEC & NJDEP slot-size and seasonal rules apply (Hudson River north of George Washington Bridge has distinct spring slot/season and circle-hook bait rules; verify NYSDEC/NJDEP marine & Hudson regulations, ref:usgs_waterdata)"
+reaches = ["tidal"]
+default_legal_mode = "open_retention"
+# Spring spawning run up the Hudson (April-May) and autumn blitz in the Harbor/Narrows (Oct-Nov) (ref:leggett1972).
+monthly_season = [0.05, 0.05, 0.25, 0.90, 1.00, 0.75, 0.45, 0.40, 0.70, 0.95, 1.00, 0.30]
+# Winter dormancy months in coastal/marine waters (ref:leggett1972).
+closed_months = [1, 2, 3]
+# Spring upriver spawning and fall coastal out-migration peaks (ref:leggett1972).
+migration_months = [4, 5, 10, 11]
+# Striped bass optimal foraging and spawning thermal bands in degC (ref:chapra1997).
+temperature_bands = [
+  { below = 8.0, score = 0.35 },
+  { below = 20.0, score = 1.0 },
+  { below = 24.0, score = 0.60 },
+  { below = 99.0, score = 0.20 },
+]
+# Fresh spawning reach to marine Harbor rips salinity bands, psu (ref:venice1958).
+salinity_bands = [
+  { below = 1.0, score = 0.85, score_in_migration = 1.0 },
+  { below = 25.0, score = 1.0, score_in_migration = 0.95 },
+  { below = 99.0, score = 0.90, score_in_migration = 0.85 },
+]
+
+[hudson_striped_bass.legal_zones.tidal]
+mode = "open_retention"
+inseason_check_required = true
+note = "Check NYSDEC/NJDEP narrow slot limit (inline non-offset circle hooks required with bait) and PCB consumption advisories."
+
+[hudson_striped_bass.evolutionary_cues]
+spawns_after_bed_scour = true
+primary_prey_guild = "menhaden_bunker_and_herring"
+# Post-freshet spawning window in upper tidal Hudson, days (#294).
+post_scour_window_days = [2.0, 18.0]
+# Optic turbidity strike band in East River / Narrows rips [clear, prime, mud_blowout], mg/L (ref:cloern1987).
+optic_ssc_mg_l = [8.0, 75.0, 200.0]
+# Strong tidal-strait current feeding window (Hell Gate, Brooklyn Bridge, Narrows), m/s (ref:chow1959).
+bite_current_m_s = [0.35, 1.80]
+# Minimum dissolved oxygen for active striped bass blitzing, mg/L (ref:chapra1997).
+min_do_mg_l = 5.5
+# Mild large-scale climate sensitivity (#294, ref:cpc_enso).
+oni_sensitivity = -0.05
+# Coastal menhaden productivity factor (#294).
+upwelling_sensitivity = 0.12
+# Low-freshet drought reduces Hudson year-class recruitment (#294).
+drought_sensitivity = -0.18
+# Estuarine forage pulse boost (#294).
+floodplain_prey_boost = 0.20
+
+[atlantic_sturgeon_hudson]
+kind = "protected"
+name = "Atlantic & shortnose sturgeon (ESA-listed New York Bight / Hudson River DPS)"
+status = "Federally endangered under the Endangered Species Act: strictly prohibited from targeting or retention year-round throughout NY Harbor and the Hudson River"
+reaches = ["tidal"]
+# Year-round benthic presence between Haverstraw Bay overwintering/staging and Hyde Park spawning grounds (ref:heublein2017).
+months = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+# Thermal habitat envelope, degC (ref:patton2020).
+temperature_c = [2.0, 25.0]
+# Fresh spawning reach to marine Harbor envelope, psu (ref:venice1958).
+salinity_psu = [0.0, 34.0]

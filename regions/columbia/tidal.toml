@@ -218,24 +218,195 @@ lon = -122.55500
 lat = 45.39700
 inflow = { source = "usgs", site = "14211010" }
 
-# ---- Channels: Lower Columbia Bar, Braided Grays Bay / Astoria, & Puget Island ----
+# ---- v1.6 geographic completeness: Skipanon, Baker/Youngs/Grays/Cathlamet Bays,
+#      Coal Creek Slough, Coweeman, Sturgeon Lake (Gilbert + Dairy), Vancouver Lake
+#      (Burnt Bridge + Lake River + one-way Flushing Channel), Johnson, Washougal ----
+[[junctions]]
+id = "warrenton-mouth"   # Columbia mainstem off Warrenton where Skipanon enters directly (ref:usace_skipanon)
+lon = -123.91300
+lat = 46.19850
+
+[[junctions]]
+id = "skipanon-top"   # Skipanon River head near Warrenton/Cullaby
+lon = -123.92250
+lat = 46.15600
+
+[[junctions]]
+id = "baker-bay"   # Baker Bay interior off Ilwaco / Chinook, WA
+lon = -123.97200
+lat = 46.28600
+
+[[junctions]]
+id = "chinook-top"   # Chinook River tide-gate head into Baker Bay
+lon = -123.93500
+lat = 46.29200
+
+[[junctions]]
+id = "youngs-mouth"   # Youngs Bay confluence of Youngs River and Lewis & Clark River
+lon = -123.86200
+lat = 46.17350
+
+[[junctions]]
+id = "lewis-clark-top"   # Tidal Lewis and Clark River south of Astoria Airport
+lon = -123.86800
+lat = 46.12200
+
+[[junctions]]
+id = "coal-creek-west"   # Coal Creek Slough western confluence with Columbia west of Longview
+lon = -123.05800
+lat = 46.16950
+
+[[junctions]]
+id = "coweeman-top"   # Tidal Coweeman River east of Kelso/Longview
+lon = -122.86800
+lat = 46.13500
+
+[[junctions]]
+id = "reeder-multnomah"   # Multnomah Channel off Reeder Point / Gilbert River mouth (Sauvie Island)
+lon = -122.79650
+lat = 45.78800
+
+[[junctions]]
+id = "sturgeon-lake"   # Sturgeon Lake interior on Sauvie Island (13 km2 tidal lake)
+lon = -122.80600
+lat = 45.73600
+
+[[junctions]]
+id = "dairy-lake-side"   # Inner Sauvie side of Dairy Creek tidal culvert
+lon = -122.77150
+lat = 45.72400
+
+[[junctions]]
+id = "dairy-columbia"   # Mainstem Columbia off Dairy Creek mouth on Sauvie Island
+lon = -122.76600
+lat = 45.72400
+
+[[junctions]]
+id = "vancouver-lake"   # Vancouver Lake interior (10.5 km2 lake, ref:usgs_sir2014_5201)
+lon = -122.72400
+lat = 45.67850
+
+[[junctions]]
+id = "burnt-bridge-top"   # Burnt Bridge Creek mouth entering east shore of Vancouver Lake
+lon = -122.68500
+lat = 45.66450
+inflow = { source = "usgs", site = "14211550", scale = 0.42 }   # 72 km2 Burnt Bridge vs 138 km2 urban neighbor Johnson Creek (ref:usgs_sir2014_5201)
+
+[[junctions]]
+id = "salmon-creek-top"   # Lower Salmon Creek confluence with Lake River north of Vancouver Lake
+lon = -122.70500
+lat = 45.71600
+
+[[junctions]]
+id = "flushing-columbia"   # Columbia River mainstem intake of Vancouver Lake Flushing Channel
+lon = -122.75350
+lat = 45.65650
+
+[[junctions]]
+id = "flushing-lake-side"   # Lake side of the one-way tide-gated Vancouver Lake Flushing Channel culverts
+lon = -122.74850
+lat = 45.66150
+
+[[junctions]]
+id = "camas-washougal"   # Mainstem Columbia at Camas / Washougal River mouth
+lon = -122.36500
+lat = 45.57350
+
+[[junctions]]
+id = "washougal-top"   # Lower Washougal River at Camas/Washougal
+lon = -122.34800
+lat = 45.58800
+
+[[junctions]]
+id = "milwaukie"   # Tidal Willamette River at Milwaukie / Johnson Creek mouth
+lon = -122.64850
+lat = 45.44350
+inflow = { source = "usgs", site = "14211550" }
+
+# ---- Channels: Lower Columbia Bar, Baker/Skipanon/Youngs, Braided Grays Bay / Astoria, & Puget Island ----
 [[channels]]
 id = "estuary-entrance"
 names = ["Columbia River"]
 coords = [[-124.0566, 46.2584], [-124.0179, 46.2552], [-123.9550, 46.2280]]
 from = "sea"
-to = "desdemona-split"
+to = "warrenton-mouth"
 half_m = 6200
 top = 4.0
 
 [[channels]]
+id = "estuary-warrenton-desdemona"
+names = ["Columbia River"]
+coords = [[-123.9030, 46.1982]]
+from = "warrenton-mouth"
+to = "desdemona-split"
+half_m = 5200
+top = 4.0
+
+[[channels]]
+id = "baker-bay-channel"
+names = ["Columbia River", "Ilwaco Channel"]
+coords = [[-123.9480, 46.2450], [-123.9620, 46.2680]]
+from = "baker-bay"
+to = "warrenton-mouth"
+half_m = 110
+bank_m = 20
+top = 4.0
+bed_max = -2.2     # maximum accepted thalweg invert for Ilwaco/Sand Island boat channel without overlapping main Columbia fairway, m (ref:ncei_cudem)
+
+[[channels]]
+id = "chinook-river"
+names = ["Chinook River"]
+coords = [[-123.9530, 46.2890]]
+from = "chinook-top"
+to = "baker-bay"
+half_m = 180
+top = 4.0
+bed_max = -2.2     # maximum accepted thalweg invert rejecting US-101 bridge deck and tide-gate LiDAR flat, m (ref:ncei_cudem)
+sections_from = "baker-bay-channel"
+
+[[channels]]
+id = "skipanon-river"
+names = ["Skipanon River"]
+coords = [[-123.9165, 46.1710], [-123.9145, 46.1835]]
+from = "skipanon-top"
+to = "warrenton-mouth"
+half_m = 180
+bank_m = 25
+top = 4.0
+bed_max = -2.2     # maximum accepted thalweg invert rejecting Warrenton bridge decks, m (ref:ncei_cudem)
+
+[[channels]]
+id = "youngs-bay-entrance"
+names = ["Youngs Bay", "Youngs River"]
+coords = [[-123.8780, 46.1850]]
+from = "youngs-mouth"
+to = "desdemona-split"
+half_m = 160
+bank_m = 25
+top = 4.0
+bed_max = -2.2     # maximum accepted thalweg invert across US-101 New Youngs Bay Bridge throat without overlapping Desdemona shipping channel, m (ref:ncei_cudem)
+
+[[channels]]
 id = "youngs-river"
 names = ["Youngs River"]
+coords = [[-123.8320, 46.1560]]
 from = "youngs-top"
-to = "desdemona-split"
-join_m = 1000
-half_m = 450
+to = "youngs-mouth"
+half_m = 180
+bank_m = 25
 top = 4.0
+bed_max = -2.2     # maximum accepted thalweg invert rejecting Youngs River Falls head flat and bridge deck, m (ref:ncei_cudem)
+
+[[channels]]
+id = "lewis-and-clark-river"
+names = ["Lewis and Clark River"]
+coords = [[-123.8660, 46.1480]]
+from = "lewis-clark-top"
+to = "youngs-mouth"
+half_m = 250
+bank_m = 30
+top = 4.0
+bed_max = -2.2     # maximum accepted thalweg invert rejecting bridge deck transects, m (ref:ncei_cudem)
 
 [[channels]]
 id = "estuary-astoria-south"
@@ -365,12 +536,32 @@ half_m = 250
 top = 5.0
 
 [[channels]]
-id = "columbia-clatskanie-longview"
+id = "columbia-clatskanie-coal"
 names = ["Columbia River"]
 from = "clatskanie-mouth"
-to = "cowlitz"
+to = "coal-creek-west"
 half_m = 1800
 top = 5.0
+
+[[channels]]
+id = "columbia-coal-longview"
+names = ["Columbia River"]
+from = "coal-creek-west"
+to = "cowlitz"
+half_m = 1600
+top = 5.0
+
+[[channels]]
+id = "coal-creek-slough"
+names = ["Coal Creek Slough"]
+coords = [[-123.0350, 46.1820], [-122.9980, 46.1650], [-122.9680, 46.1350], [-122.9420, 46.1120]]
+from = "coal-creek-west"
+to = "cowlitz"
+half_m = 140
+bank_m = 25
+top = 5.5
+bed_max = -2.2     # maximum accepted thalweg invert rejecting slough road crossings, m (ref:ncei_cudem)
+sections_from = "columbia-coal-longview"
 
 # ---- Channels: Longview to Bonneville & Tributaries (True Upstream Order!) ----
 [[channels]]
@@ -381,6 +572,18 @@ to = "cowlitz"
 join_m = 250
 half_m = 450
 top = 8.0
+
+[[channels]]
+id = "coweeman-river"
+names = ["Coweeman River"]
+coords = [[-122.8880, 46.1260], [-122.9080, 46.1110]]
+from = "coweeman-top"
+to = "cowlitz"
+half_m = 160
+bank_m = 25
+top = 7.5
+bed_max = -2.2     # maximum accepted thalweg invert rejecting Kelso/Longview highway bridges, m (ref:ncei_cudem)
+sections_from = "cowlitz-river"
 
 [[channels]]
 id = "columbia-longview-kalama"
@@ -435,15 +638,89 @@ bank_m = 30
 top = 6.5
 
 [[channels]]
-id = "columbia-lake-kelley"
+id = "lake-river-upper"
+names = ["Lake River"]
+coords = [[-122.7350, 45.7420], [-122.7280, 45.7080]]
+from = "vancouver-lake"
+to = "lake-top"
+half_m = 180
+bank_m = 25
+top = 6.5
+bed_max = -2.2     # maximum accepted thalweg invert rejecting unpenetrated subaerial LiDAR water surface, m (ref:ncei_cudem)
+sections_from = "lake-river"
+
+[[channels]]
+id = "salmon-creek"
+names = ["Salmon Creek"]
+coords = [[-122.7240, 45.7280]]
+from = "salmon-creek-top"
+to = "lake-top"
+half_m = 140
+bank_m = 25
+top = 6.5
+bed_max = -2.2     # maximum accepted thalweg invert rejecting bridge crossings, m (ref:ncei_cudem)
+sections_from = "lake-river"
+
+[[channels]]
+id = "burnt-bridge-creek"
+names = ["Burnt Bridge Creek"]
+coords = [[-122.7020, 45.6710]]
+from = "burnt-bridge-top"
+to = "vancouver-lake"
+half_m = 90
+bank_m = 20
+top = 6.5
+bed_max = -2.2     # maximum accepted thalweg invert rejecting bridge crossings, m (ref:ncei_cudem)
+sections_from = "lake-river-upper"
+
+[[channels]]
+id = "vancouver-flushing-channel"
+names = ["Flushing Channel"]
+coords = [[-122.7380, 45.6695]]
+from = "flushing-lake-side"
+to = "vancouver-lake"
+half_m = 80
+bank_m = 20
+top = 6.5
+bed_max = -2.2     # maximum accepted thalweg invert rejecting SR-501 Erwin O. Rieger Memorial Hwy bridge deck, m (ref:ncei_cudem)
+sections_from = "lake-river-upper"
+
+[[channels]]
+id = "columbia-lake-dairy"
 names = ["Columbia River"]
 from = "lake-mouth"
+to = "dairy-columbia"
+
+[[channels]]
+id = "columbia-dairy-kelley"
+names = ["Columbia River"]
+from = "dairy-columbia"
 to = "kelley-point"
 
 [[channels]]
-id = "columbia-kelley-sandy"
+id = "dairy-creek"
+names = ["Dairy Creek"]
+coords = [[-122.7860, 45.7295]]
+from = "sturgeon-lake"
+to = "dairy-lake-side"
+half_m = 90
+bank_m = 20
+top = 6.0
+bed_max = -2.5     # maximum accepted thalweg invert rejecting bridge decks and unpenetrated subaerial LiDAR water-surface flats, m (ref:ncei_cudem)
+sections_from = "lake-river"
+
+[[channels]]
+id = "columbia-kelley-flushing"
 names = ["Columbia River"]
+coords = [[-122.7585, 45.6570]]
 from = "kelley-point"
+to = "flushing-columbia"
+top = 8.0
+
+[[channels]]
+id = "columbia-flushing-sandy"
+names = ["Columbia River"]
+from = "flushing-columbia"
 to = "sandy"
 top = 8.0
 
@@ -457,18 +734,45 @@ half_m = 300
 top = 9.0
 
 [[channels]]
-id = "columbia-sandy-bonneville"
+id = "columbia-sandy-washougal"
 names = ["Columbia River"]
+coords = [[-122.3800, 45.5720]]
 from = "sandy"
+to = "camas-washougal"
+top = 9.5
+
+[[channels]]
+id = "washougal-river"
+names = ["Washougal River"]
+coords = [[-122.3560, 45.5810]]
+from = "washougal-top"
+to = "camas-washougal"
+half_m = 180
+bank_m = 25
+top = 9.5
+bed_max = -2.2     # maximum accepted thalweg invert rejecting SR-14 bridge deck, m (ref:ncei_cudem)
+sections_from = "sandy-river"
+
+[[channels]]
+id = "columbia-washougal-bonneville"
+names = ["Columbia River"]
+from = "camas-washougal"
 to = "bonneville"
 top = 10.0
 
-# ---- Channels: Tidal Willamette, Clackamas & Pinned Multnomah Channel ----
+# ---- Channels: Tidal Willamette, Clackamas, Johnson Creek & Pinned Multnomah + Sturgeon Lake ----
 [[channels]]
-id = "willamette-clackamas-multnomah"
+id = "willamette-milwaukie-multnomah"
+names = ["Willamette River"]
+from = "milwaukie"
+to = "multnomah-top"
+
+[[channels]]
+id = "willamette-clackamas-milwaukie"
 names = ["Willamette River"]
 from = "clackamas"
-to = "multnomah-top"
+to = "milwaukie"
+sections_from = "willamette-milwaukie-multnomah"
 
 [[channels]]
 id = "willamette-multnomah-kelley"
@@ -482,7 +786,7 @@ names = ["Willamette River"]
 from = "willamette-falls"
 to = "clackamas"
 top = 8.0
-sections_from = "willamette-clackamas-multnomah"
+sections_from = "willamette-clackamas-milwaukie"
 
 [[channels]]
 id = "clackamas-river"
@@ -492,15 +796,94 @@ to = "clackamas"
 join_m = 250
 half_m = 250
 top = 8.5
-sections_from = "willamette-clackamas-multnomah"
+sections_from = "willamette-clackamas-milwaukie"
 
 [[channels]]
-id = "multnomah"
+id = "multnomah-south"
 names = ["Multnomah Channel"]
 from = "multnomah-top"
+to = "reeder-multnomah"
+half_m = 240
+bank_m = 25
+
+[[channels]]
+id = "multnomah-north"
+names = ["Multnomah Channel"]
+from = "reeder-multnomah"
 to = "st-helens"
 half_m = 240
 bank_m = 25
+
+[[channels]]
+id = "gilbert-river"
+names = ["Gilbert River"]
+coords = [[-122.8040, 45.7620]]
+from = "sturgeon-lake"
+to = "reeder-multnomah"
+half_m = 120
+bank_m = 20
+top = 6.0
+bed_max = -2.5     # maximum accepted thalweg invert rejecting bridge decks and unpenetrated subaerial LiDAR water-surface flats, m (ref:ncei_cudem)
+sections_from = "multnomah-south"
+
+# ---- Single-Counted Storage Pools (Rule 2: net of modeled 1D channel footprint) ----
+# Note: Grays Bay (47.5 km2) and Cathlamet Bay (71.9 km2) are already captured bank-to-bank
+# inside the wide CUDEM cross-sections of estuary-grays-north-* and estuary-cathlamet-prairie;
+# attaching extra pools there would violate Rule 2 (double-counted tidal prism).
+[[pools]]
+id = "baker-bay-pool"
+name = "Baker Bay upper intertidal flats off Ilwaco & Sand Island (net of Baker Bay fairway)"
+junction = "baker-bay"
+area_m2 = 40334795   # 44.0 km2 Baker Bay total footprint less 3.602 km2 Ilwaco/Chinook channel fairways = 40.398 km2 net intertidal flat (ref:ncei_cudem)
+bed = 0.8            # upper intertidal Sand Island/Ilwaco mudflat elevation on NAVD88, m (ref:ncei_cudem)
+opening_m2 = 1800    # Sand Island intertidal flat exchange opening, m2 (FDMR's choice)
+
+[[pools]]
+id = "youngs-bay-pool"
+name = "Youngs Bay upper intertidal flats off Astoria (net of Youngs & Lewis-Clark channels)"
+junction = "youngs-mouth"
+area_m2 = 13486719   # 19.5 km2 Youngs Bay total footprint less 6.240 km2 Youngs/Lewis-Clark channel fairways = 13.260 km2 net intertidal flat (ref:ncei_cudem)
+bed = 0.8            # upper intertidal Youngs Bay mudflat elevation on NAVD88, m (ref:ncei_cudem)
+opening_m2 = 1500    # New Youngs Bay Bridge intertidal flat opening, m2 (FDMR's choice)
+
+[[pools]]
+id = "sturgeon-lake-pool"
+name = "Sturgeon Lake on Sauvie Island (net of Gilbert River & Dairy Creek channels)"
+junction = "sturgeon-lake"
+area_m2 = 11736371   # 13.0 km2 Sauvie Island Sturgeon Lake less 1.264 km2 channels = 11.736 km2 net (ref:ncei_cudem)
+bed = 0.2            # shallow tidal floodplain lake bed on NAVD88, m (ref:ncei_cudem)
+opening_m2 = 1800    # Gilbert River & Dairy Creek inlet throats, m2 (FDMR's choice)
+
+[[pools]]
+id = "vancouver-lake-pool"
+name = "Vancouver Lake open water (10.5 km2 total less Lake River/Flushing channel area)"
+junction = "vancouver-lake"
+area_m2 = 7607791    # 10.5 km2 USGS SIR 2014-5201 lake surface less 2.892 km2 channel footprint = 7.608 km2 net (ref:usgs_sir2014_5201)
+bed = 0.3            # shallow ~1.2-1.5 m Vancouver Lake bed on NAVD88, m (ref:usgs_sir2014_5201)
+opening_m2 = 1500    # Lake River lake-head opening area, m2 (FDMR's choice)
+
+# ---- Controlled Culverts & Date-Aware Connections ----
+[[gates]]
+id = "vancouver-flushing-gate"
+from = "flushing-columbia"
+to = "flushing-lake-side"
+width_m = 3.66       # two 1.83-m (6-ft) diameter tide-gated culverts from Columbia into Vancouver Lake, m (ref:usgs_sir2014_5201)
+sill = -0.5          # culvert invert elevation on NAVD88, m (ref:usgs_sir2014_5201)
+height_m = 1.83      # culvert barrel vertical opening, m (ref:usgs_sir2014_5201)
+coef = 0.62          # submerged culvert orifice coefficient (ref:chow1959)
+rule = "one-way-culvert"
+
+[[gates]]
+id = "dairy-creek-gate"
+from = "dairy-lake-side"
+to = "dairy-columbia"
+width_m = 14.0       # reopened Nov 2018 Dairy Creek tidal channel/bridge throat, m (ref:ncei_cudem)
+sill = 0.2           # channel invert on NAVD88, m (ref:ncei_cudem)
+height_m = 5.5       # full tidal bankfull opening height, m (ref:ncei_cudem)
+coef = 0.85          # open channel/box throat discharge coefficient (ref:chow1959)
+rule = "dated-culvert"
+# Blocked by sediment deposited during the Feb 1996 flood until reopened 15 Nov 2018:
+closed_windows = [{ start_s = 825638400, end_s = 1542240000 }]
 
 # The network's check stations (NOAA on NAVD88, beside 3D SSCOFS).
 [[stations]]

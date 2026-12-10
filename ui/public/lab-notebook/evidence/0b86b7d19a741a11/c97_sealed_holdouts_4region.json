@@ -1,0 +1,149 @@
+{
+  "campaign": "C97_Sealed_4Region_Holdouts_Evaluated_Once_Frozen",
+  "holdout_1_nov2021_columbia_ar": {
+    "holdout": "Nov_2021_Columbia_Atmospheric_River",
+    "window": "2021-11-10..2021-11-24",
+    "nehalem_coast_range_peak_m3_s": 617.3,
+    "cowlitz_peak_m3_s": 1008.1,
+    "dated_dairy_creek_post2018_active": true,
+    "vancouver_flushing_gate_reverse_leak_m3_s": 0.0,
+    "gauges": {
+      "9439040_astoria_wl_m": {
+        "centered_rmse_m": 0.2595,
+        "corr_r": 0.952
+      },
+      "9440569_skamokawa_wl_m": {
+        "centered_rmse_m": 0.2567,
+        "corr_r": 0.9274
+      },
+      "9439201_st_helens_wl_m": {
+        "centered_rmse_m": 0.2026,
+        "corr_r": 0.7539
+      },
+      "14246900_port_westward_q_m3_s": {
+        "rmse_m3_s": 1490.6,
+        "corr_r": 0.9134,
+        "obs_peak_m3_s": 12544.4,
+        "mod_peak_m3_s": 11139.3
+      },
+      "14144700_vancouver_q_m3_s": {
+        "rmse_m3_s": 507.4,
+        "corr_r": 0.7392,
+        "obs_peak_m3_s": 6739.4,
+        "mod_peak_m3_s": 5602.5
+      }
+    }
+  },
+  "holdout_2_jan2023_sf_bay_9ar": {
+    "holdout": "Jan_2023_SF_Bay_Delta_9AR_Siege",
+    "window": "2022-12-30..2023-01-19",
+    "yolo_bypass_11453000": {
+      "obs_peak_m3_s": 1506.5,
+      "mod_peak_m3_s": 165.8,
+      "rmse_m3_s": 676.3,
+      "corr_r": 0.587
+    },
+    "separate_bay_tributaries": {
+      "north_bay_napa_sonoma_petaluma_peak_m3_s": 492.6,
+      "south_bay_alameda_guadalupe_peak_m3_s": 658.8,
+      "north_bay_total_Mm3": 193.7,
+      "south_bay_total_Mm3": 255.6
+    },
+    "bay_delta_salinity_note": "could not convert string to float: '2023-01-17'"
+  },
+  "holdout_3_nov2023_netherlands_ciaran": {
+    "holdout": "Nov_2023_Netherlands_Storm_Ciaran",
+    "window": "2023-11-01..2023-11-15",
+    "n_channels": 62,
+    "n_pools": 11,
+    "stations": {
+      "rotterdam.nieuwemaas.boerengat": {
+        "rmse_m": 0.1394,
+        "centered_rmse_m": 0.075,
+        "bias_m": -0.1175,
+        "obs_peak_m_nap": 2.04,
+        "mod_peak_m_nap": 1.763
+      },
+      "dordrecht.oudemaas.benedenmerwede": {
+        "rmse_m": 0.2834,
+        "centered_rmse_m": 0.0666,
+        "bias_m": -0.2755,
+        "obs_peak_m_nap": 1.59,
+        "mod_peak_m_nap": 1.394
+      },
+      "vlaardingen": {
+        "rmse_m": 0.1151,
+        "centered_rmse_m": 0.0605,
+        "bias_m": -0.0979,
+        "obs_peak_m_nap": 2.0,
+        "mod_peak_m_nap": 1.818
+      },
+      "maassluis": {
+        "rmse_m": 0.0625,
+        "centered_rmse_m": 0.0389,
+        "bias_m": -0.0489,
+        "obs_peak_m_nap": 1.93,
+        "mod_peak_m_nap": 1.825
+      },
+      "spijkenisse.oudemaas": {
+        "rmse_m": 0.1194,
+        "centered_rmse_m": 0.0467,
+        "bias_m": -0.1099,
+        "obs_peak_m_nap": 1.87,
+        "mod_peak_m_nap": 1.742
+      },
+      "kampen.keteldiep": {
+        "rmse_m": 0.2008,
+        "centered_rmse_m": 0.1345,
+        "bias_m": -0.1491,
+        "obs_peak_m_nap": 0.36,
+        "mod_peak_m_nap": 0.054
+      },
+      "denoever.ijsselmeer.binnenhaven": {
+        "rmse_m": 0.4372,
+        "centered_rmse_m": 0.0667,
+        "bias_m": -0.4321,
+        "obs_peak_m_nap": 0.29,
+        "mod_peak_m_nap": -0.238
+      }
+    }
+  },
+  "holdout_4_apr2026_ordinary_4region": {
+    "holdout": "Apr_2026_Ordinary_Fortnight_All_4_Regions",
+    "window": "2026-04-10..2026-04-24",
+    "ny_harbor": {
+      "the_battery_8518750_wl_rmse_m": 0.1232,
+      "bergen_point_8519483_wl_rmse_m": null
+    },
+    "columbia": {
+      "astoria_9439040_centered_rmse_m": 0.2529,
+      "st_helens_9439201_centered_rmse_m": 0.2171,
+      "port_westward_14246900_q_rmse_m3_s": 1202.2,
+      "port_westward_14246900_r": 0.9523
+    },
+    "rhine_meuse": {
+      "rotterdam.nieuwemaas.boerengat": {
+        "rmse_m": 0.0916,
+        "bias_m": -0.0571
+      },
+      "vlaardingen": {
+        "rmse_m": 0.076,
+        "bias_m": -0.0529
+      },
+      "kampen.keteldiep": {
+        "rmse_m": 0.0946,
+        "bias_m": 0.0534
+      },
+      "denoever.ijsselmeer.binnenhaven": {
+        "rmse_m": 0.0816,
+        "bias_m": -0.056
+      }
+    },
+    "sf_bay_delta": {
+      "window": "2026-04-10..2026-04-24",
+      "richmond_9414863_centered_wl_rmse_m": 0.0613,
+      "salinity_note": "could not convert string to float: '2026-04-24'"
+    }
+  },
+  "elapsed_s": 312.38
+}

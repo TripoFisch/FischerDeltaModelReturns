@@ -1,0 +1,79 @@
+# New York-New Jersey Harbor, East & Harlem tidal straits, Newark & Raritan Bays,
+# and the tidal Hudson to Troy: block descriptor (docs/contract.md, section 1).
+
+[block]
+id = "tidal"
+type = "tidal-network"
+contract = "0.1"
+dims = 1
+reach = "tidal"
+
+[block.laws]
+flow = "saint-venant-preissmann"
+particles = "advection-random-walk"
+decay = "first-order"
+vertical = "well-mixed"
+
+[block.values]
+network = { file = "tidal.toml", at = "network", source = ["ref:nhd", "ref:ncei_cudem"] }
+sections = { file = "tidal.json", source = "ref:ncei_cudem", note = "each channel's line and cross-sections, built by fdmr_runner.network_build" }
+manning = { file = "tidal.toml", at = "network.manning", source = "regions/rhine-meuse/tidal.toml", note = "carried over unchanged from Rhine-Meuse and Columbia as a held-out prior" }
+certainty = { file = "region.toml", at = "reaches[id=tidal].certainty", source = "docs/specification.md", note = "set by hand (specification 8.2)" }
+
+[[block.port]]
+id = "sandy-hook"
+joins = "boundary:tide:noaa-8531680"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["level"]
+note = "Sandy Hook, NJ: measured water level on NAVD88, then NOAA tide prediction shifted by the prior 24 h residual."
+
+[[block.port]]
+id = "kings-point"
+joins = "boundary:tide:noaa-8516945"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["level"]
+note = "Kings Point, NY: western Long Island Sound water level on NAVD88, driving the East River tidal strait."
+
+[[block.port]]
+id = "green-island"
+joins = "boundary:inflow:usgs-01358000"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge"]
+note = "Hudson River at Green Island, NY below Troy Federal Dam (includes Mohawk River confluence)."
+
+[[block.port]]
+id = "17"
+kind = "node"
+joins = "passaic:port:mouth"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge", "parcels"]
+supplied = { discharge = "boundary:inflow:usgs-01389500" }
+note = "Dundee Dam (passaic-top). The flow is Little Falls (01389500) plus Saddle River at Lodi (01391500) (tidal.toml); the Passaic reach hands on its parcels."
+
+[[block.port]]
+id = "hackensack-top"
+joins = "boundary:inflow:usgs-01378500"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge"]
+note = "Hackensack River at New Milford (01378500), entering Newark Bay through the Meadowlands."
+
+[[block.port]]
+id = "raritan-top"
+joins = "boundary:inflow:usgs-01403060"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge"]
+note = "Raritan River below Calco Dam at Bound Brook (01403060), entering Raritan Bay at Perth Amboy."
+
+[[block.port]]
+id = "bronx-top"
+joins = "boundary:inflow:usgs-01302020"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge"]
+note = "Bronx River at NY Botanical Garden (01302020), entering the upper East River."

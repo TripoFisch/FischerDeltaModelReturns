@@ -145,6 +145,8 @@ export interface Index {
   spills?: string;
   /** A what-if's file set (#130): what was changed, and how each edit went. */
   whatif?: WhatIfAbout;
+  /** Optional opening camera view from region.toml when no #view= hash is present. */
+  initial_view?: { lon: number; lat: number; zoom: number };
   /** The model version this cycle's folder is (#172), where the region publishes several. */
   version?: string;
   /** Every model version this cycle publishes, side by side (#172; docs/format.md "Model versions"). */

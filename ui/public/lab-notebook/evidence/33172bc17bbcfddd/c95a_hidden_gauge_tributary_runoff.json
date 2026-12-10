@@ -1,0 +1,162 @@
+{
+  "experiment": "C95A_4Region_Hidden_Gauge_Tributary_Runoff_Test",
+  "regions": {
+    "ny-harbor": {
+      "benchmark": "Saddle River at Lodi, NJ (hidden USGS 01391500) -> Passaic / Newark Bay",
+      "window": [
+        "2023-12-10",
+        "2023-12-26"
+      ],
+      "frozen_parameters": {
+        "area_km2": 141.4,
+        "flow_length_m": 27500.0,
+        "slope_pct": 0.48,
+        "cn_avg": 79.0,
+        "base_m3_s": 2.4
+      },
+      "total_window_rainfall_mm": 153.4,
+      "arm_b_frozen_nrcs_runoff": {
+        "rmse_m3_s": 14.65,
+        "r": 0.64,
+        "obs_peak_m3_s": 107.18,
+        "cand_peak_m3_s": 79.52,
+        "peak_timing_err_h": 8.0,
+        "obs_volume_million_m3": 15.24,
+        "cand_volume_million_m3": 12.38,
+        "volume_err_pct": -18.8,
+        "downstream_total_flow_rmse_m3_s": 14.65,
+        "downstream_total_flow_rel_rmse_pct": 8.62
+      },
+      "arm_c_area_scaled_neighbor": {
+        "rmse_m3_s": 17.84,
+        "r": 0.185,
+        "obs_peak_m3_s": 107.18,
+        "cand_peak_m3_s": 25.19,
+        "peak_timing_err_h": 37.0,
+        "obs_volume_million_m3": 15.24,
+        "cand_volume_million_m3": 15.8,
+        "volume_err_pct": 3.7,
+        "downstream_total_flow_rmse_m3_s": 17.84,
+        "downstream_total_flow_rel_rmse_pct": 10.5
+      }
+    },
+    "columbia": {
+      "benchmark": "East Fork Lewis River near Heisson, WA (hidden USGS 14222500) -> Lower Columbia at St Helens",
+      "window": [
+        "2023-12-01",
+        "2023-12-15"
+      ],
+      "frozen_parameters": {
+        "area_km2": 324.0,
+        "flow_length_m": 44000.0,
+        "slope_pct": 1.85,
+        "cn_avg": 73.0,
+        "base_m3_s": 12.0
+      },
+      "total_window_rainfall_mm": 347.7,
+      "arm_b_frozen_nrcs_runoff": {
+        "rmse_m3_s": 44.59,
+        "r": 0.831,
+        "obs_peak_m3_s": 283.88,
+        "cand_peak_m3_s": 257.75,
+        "peak_timing_err_h": 27.0,
+        "obs_volume_million_m3": 123.0,
+        "cand_volume_million_m3": 98.44,
+        "volume_err_pct": -20.0,
+        "downstream_total_flow_rmse_m3_s": 44.59,
+        "downstream_total_flow_rel_rmse_pct": 0.57
+      },
+      "arm_c_area_scaled_neighbor": {
+        "rmse_m3_s": 51.75,
+        "r": 0.702,
+        "obs_peak_m3_s": 283.88,
+        "cand_peak_m3_s": 237.37,
+        "peak_timing_err_h": -44.0,
+        "obs_volume_million_m3": 123.0,
+        "cand_volume_million_m3": 105.45,
+        "volume_err_pct": -14.3,
+        "downstream_total_flow_rmse_m3_s": 51.75,
+        "downstream_total_flow_rel_rmse_pct": 0.66
+      }
+    },
+    "sf-bay-delta": {
+      "benchmark": "Sonoma Creek at Agua Caliente, CA (hidden USGS 11458500) -> San Pablo Bay",
+      "window": [
+        "2024-01-28",
+        "2024-02-12"
+      ],
+      "frozen_parameters": {
+        "area_km2": 151.0,
+        "flow_length_m": 26000.0,
+        "slope_pct": 1.6,
+        "cn_avg": 77.0,
+        "base_m3_s": 1.5
+      },
+      "total_window_rainfall_mm": 143.3,
+      "arm_b_frozen_nrcs_runoff": {
+        "rmse_m3_s": 8.55,
+        "r": 0.905,
+        "obs_peak_m3_s": 111.36,
+        "cand_peak_m3_s": 91.8,
+        "peak_timing_err_h": 3.0,
+        "obs_volume_million_m3": 17.45,
+        "cand_volume_million_m3": 14.1,
+        "volume_err_pct": -19.2,
+        "downstream_total_flow_rmse_m3_s": 8.55,
+        "downstream_total_flow_rel_rmse_pct": 18.15
+      },
+      "arm_c_area_scaled_neighbor": {
+        "rmse_m3_s": 9.75,
+        "r": 0.883,
+        "obs_peak_m3_s": 111.36,
+        "cand_peak_m3_s": 55.66,
+        "peak_timing_err_h": 5.0,
+        "obs_volume_million_m3": 17.45,
+        "cand_volume_million_m3": 11.7,
+        "volume_err_pct": -33.0,
+        "downstream_total_flow_rmse_m3_s": 9.75,
+        "downstream_total_flow_rel_rmse_pct": 20.69
+      }
+    },
+    "rhine-meuse": {
+      "benchmark": "Incremental Limburg Meuse tributaries (Roer, Geul, Swalm: 4,460 km2 between Eijsden & Venlo, Pia-Henk Dec 2023)",
+      "window": [
+        "2023-12-20",
+        "2024-01-05"
+      ],
+      "frozen_parameters": {
+        "area_km2": 4460.0,
+        "flow_length_m": 85000.0,
+        "slope_pct": 0.45,
+        "cn_avg": 78.0,
+        "base_m3_s": 42.0
+      },
+      "total_window_rainfall_knmi380_mm": 93.0,
+      "arm_b_frozen_nrcs_runoff": {
+        "rmse_m3_s": 92.27,
+        "r": -0.031,
+        "obs_peak_m3_s": 269.58,
+        "cand_peak_m3_s": 200.77,
+        "peak_timing_err_h": -60.0,
+        "obs_volume_million_m3": 134.44,
+        "cand_volume_million_m3": 137.42,
+        "volume_err_pct": 2.2,
+        "downstream_total_flow_rmse_m3_s": 92.27,
+        "downstream_total_flow_rel_rmse_pct": 10.11
+      },
+      "arm_c_area_scaled_neighbor": {
+        "rmse_m3_s": 135.95,
+        "r": -0.384,
+        "obs_peak_m3_s": 269.58,
+        "cand_peak_m3_s": 354.72,
+        "peak_timing_err_h": 160.0,
+        "obs_volume_million_m3": 134.44,
+        "cand_volume_million_m3": 245.29,
+        "volume_err_pct": 82.5,
+        "downstream_total_flow_rmse_m3_s": 135.95,
+        "downstream_total_flow_rel_rmse_pct": 14.9
+      }
+    }
+  },
+  "elapsed_s": 199.26
+}

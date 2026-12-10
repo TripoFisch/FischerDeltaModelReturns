@@ -937,15 +937,37 @@ def release() -> str | None:
 
 
 def cycle_times(region_dir: Path, region, store: Store, days: int, ahead: int, as_of: int | None = None) -> tuple:
-    """A cycle's main reach (the region's first river-routing reach), its
-    "now" (the latest time every main gauge of that reach has reported, or
-    `as_of`), the start of its window, its end, and its steps."""
-    reach = next(r["id"] for r in region.reaches if r.get("kind") == "river-routing")
-    gauges, _ = river_chain(region_dir, reach)
-    latest = [store.latest(g.source, g.site, g.parameter) for g in gauges]
-    if any(x is None for x in latest):
-        raise ValueError("a main gauge has no discharge in the store")
-    now = (as_of if as_of is not None else min(t for t, _ in latest)) // STEP * STEP
+    """A cycle's main reach (the region's first river-routing reach, or None
+    for a pure network region), its "now" (the latest time every main gauge of
+    that reach has reported, or `as_of`), the start of its window, its end, and
+    its steps."""
+    reach = next((r["id"] for r in region.reaches if r.get("kind") == "river-routing"), None)
+    if reach is not None:
+        gauges, _ = river_chain(region_dir, reach)
+        latest = [store.latest(g.source, g.site, g.parameter) for g in gauges]
+        if any(x is None for x in latest):
+            raise ValueError("a main gauge has no discharge in the store")
+        now = (as_of if as_of is not None else min(t for t, _ in latest)) // STEP * STEP
+    else:
+        net = next((r for r in region.reaches if r.get("network")), None)
+        if net is not None:
+            from fdmr_plugins import open_network
+
+            cfg, _ = open_network.load(region_dir, net["network"])
+            sea = next(j["stage"] for j in cfg["junctions"] if "stage" in j)
+            last = store.latest(sea["source"], sea["site"], "water_level")
+            if last is None:
+                raise ValueError(f"no level at {sea['site']} in the store")
+            now = (as_of if as_of is not None else last[0]) // STEP * STEP
+        else:
+            latest = [
+                x for s in region.stations for q in s.get("quantities", [])
+                if q in ("water_level", "discharge")
+                and (x := store.latest(s.get("source", region.gauge_source), s["site"], q)) is not None
+            ]
+            if not latest:
+                raise ValueError("no station readings in the store")
+            now = (as_of if as_of is not None else max(t for t, _ in latest)) // STEP * STEP
     t0 = (now - days * DAY) // DAY * DAY
     end = now + ahead * DAY
     return reach, now, t0, end, (end - t0) // STEP + 1
@@ -1077,7 +1099,8 @@ def publish(
     # Everything that failed or was left out this cycle (#55): published in
     # index.json, and the cycle's status is "degraded" if there is any.
     problems: list[dict] = []
-    for rid in sorted([reach, *others], key=hops, reverse=True):  # upstream reaches first
+    river_ids = sorted([reach, *others], key=hops, reverse=True) if reach is not None else []
+    for rid in river_ids:  # upstream reaches first
         try:
             entry, issued, read = publish_river(region_dir, region, store, cdir, rid, t0, now, end, ahead, datums, calibration,
                                           weather_cache, done, hindcast=hindcast, problems=problems,
@@ -1111,6 +1134,7 @@ def publish(
         "format_version": [1, 0],  # worked out from what was written, below
         "region": region.id,
         "timezone": region.timezone,  # the region's own clock, for the page's dates (#67)
+        **({"initial_view": region.initial_view} if region.initial_view else {}),
         "model_version": model_version(region_dir, calibration),
         **({"release": v} if (v := release()) else {}),  # the release that made it, beside its fingerprints (#171)
         "cycle": utc(now),

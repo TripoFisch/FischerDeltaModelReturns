@@ -285,9 +285,11 @@ def geometry(reach: str, cfg: dict, built: dict, mean_level: np.ndarray) -> tupl
     """The published geometry, and each junction's id there (merged ones
     sharing one)."""
     ids = {j["id"]: k + 1 for k, j in enumerate(cfg["junctions"])}
+    used = {c[k] for c in built["channels"] for k in ("from", "to")}
+    staged = {j["id"] for j in cfg["junctions"] if "stage" in j}
     for g in cfg.get("gates", []):
-        if g["rule"] == "close-at-level":
-            ids[g["from"]] = ids[g["to"]]  # open water but in storms: one junction on the map
+        if g["rule"] == "close-at-level" or (g["from"] in used and g["to"] in used and g["to"] not in staged):
+            ids[g["from"]] = ids[g["to"]]  # open water or interior gated connection: one junction in parcel graph
     kind = {}
     for j in cfg["junctions"]:
         if "stage" in j:
@@ -295,9 +297,8 @@ def geometry(reach: str, cfg: dict, built: dict, mean_level: np.ndarray) -> tupl
         elif "inflow" in j:
             kind[j["id"]] = "flow_boundary"
     for g in cfg.get("gates", []):
-        if g["rule"] != "close-at-level":
-            kind[g["from"]] = "stage_boundary"  # water leaving through the sluices goes to sea
-    used = {c[k] for c in built["channels"] for k in ("from", "to")}
+        if ids[g["from"]] != ids[g["to"]]:
+            kind[g["from"]] = "stage_boundary"  # water leaving through sea sluices goes to sea
     pos = {j["id"]: (j["lon"], j["lat"]) for j in cfg["junctions"]}
     nodes, seen = [], set()
     for j in cfg["junctions"]:

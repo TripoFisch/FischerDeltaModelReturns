@@ -61,7 +61,7 @@ def test_invalid_mask_is_not_published(tmp_path, bad, hindcast):
 
 def test_reviewed_region_assets_validate():
     root = Path(__file__).resolve().parents[2]
-    for region in ("rhine-meuse", "columbia"):
+    for region in ("rhine-meuse", "columbia", "ny-harbor"):
         display_water.validate(json.loads((root / "regions" / region / "display_water.json").read_text(encoding="utf-8")))
 
 

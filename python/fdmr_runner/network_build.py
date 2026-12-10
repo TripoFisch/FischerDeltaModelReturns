@@ -238,6 +238,36 @@ def _land_run(off: np.ndarray, z: list[float | None], top: float, bank_m: float)
     return o, np.interp(o, o[ok], v[ok])
 
 
+def apply_bed_max(secs: list[dict], notes: list[int], bed_max: float, top: float) -> list[dict]:
+    """Reject bridge-deck / intertidal-sandflat DEM outlier transects (`z[0] > bed_max`)
+    when neighboring sonar sections on the channel are deeper, or depress an unpenetrated
+    subaerial LiDAR water-surface floor to `bed_max` while preserving bank widths."""
+    good = [j for j, s in enumerate(secs) if s is not None and s["z"][0] <= bed_max]
+    out = []
+    if good:
+        for k, s in enumerate(secs):
+            if s["z"][0] <= bed_max:
+                out.append(s)
+            else:
+                near = min(good, key=lambda j: abs(j - k))
+                at_val = s["at_m"]
+                if round(at_val) not in notes:
+                    notes.append(round(at_val))
+                out.append({**secs[near], "at_m": at_val, "from_m": secs[near]["at_m"]})
+        return out
+    for s in secs:
+        zs = list(s["z"])
+        z0, ztop = zs[0], max(float(top), zs[-1], bed_max + 0.5)
+        span_old = max(ztop - z0, 1e-6)
+        new_z = [round(bed_max + (zv - z0) * (ztop - bed_max) / span_old, 3) for zv in zs]
+        new_z[0] = round(float(bed_max), 3)
+        for idx in range(1, len(new_z)):
+            if new_z[idx] <= new_z[idx - 1]:
+                new_z[idx] = round(new_z[idx - 1] + 0.05, 3)
+        out.append({**s, "z": new_z})
+    return out
+
+
 def table(o: np.ndarray, z: np.ndarray, top: float, levels: int = LEVELS) -> tuple[list[float], list[float], list[float]]:
     """A section's table from its bed profile: at each level from its deepest
     point to `top` (or its banks, if higher), the width of bed below the level
@@ -416,7 +446,8 @@ def pools(cfg: dict, channels: list[dict], basins=None) -> list[dict]:
     if not cfg.get("pools"):
         return []
     src = cfg["network"].get("basins")
-    if basins is None:
+    need_basins = any("area_m2" not in p for p in cfg["pools"])
+    if basins is None and need_basins:
         if src not in BASINS:
             raise ValueError(f"[network] basins {src!r}: one of {sorted(BASINS)} (the network has pools)")
         basins = BASINS[src]
@@ -426,18 +457,23 @@ def pools(cfg: dict, channels: list[dict], basins=None) -> list[dict]:
     for p in cfg["pools"]:
         if p["junction"] not in junctions:
             raise ValueError(f"pool {p['id']}: no junction {p['junction']!r}")
-        water = p.get("water", {})
-        tidal, functions = water.get("tidal", True), water.get("functions", ["haven"])
-        found = basins(p["bbox"], None if functions == "any" else tuple(functions),
-                       None if tidal == "any" else bool(tidal), tuple(water["names"]) if "names" in water else None)
-        kept, by_name, left = 0.0, {}, 0
-        for b in found:
-            if (b["name"] in named and b["function"] != "haven") or in_channel(channels, b["lon"], b["lat"]):
-                left += 1
-                continue
-            kept += b["area_m2"]
-            key = b["name"] or "(unnamed)"
-            by_name[key] = by_name.get(key, 0.0) + b["area_m2"]
+        if "area_m2" in p:
+            kept = float(p["area_m2"])
+            pieces, left, by_name = 1, 0, {p.get("name", p["id"]): round(kept)}
+        else:
+            water = p.get("water", {})
+            tidal, functions = water.get("tidal", True), water.get("functions", ["haven"])
+            found = basins(p["bbox"], None if functions == "any" else tuple(functions),
+                           None if tidal == "any" else bool(tidal), tuple(water["names"]) if "names" in water else None)
+            kept, by_name, left = 0.0, {}, 0
+            for b in found:
+                if (b["name"] in named and b["function"] != "haven") or in_channel(channels, b["lon"], b["lat"]):
+                    left += 1
+                    continue
+                kept += b["area_m2"]
+                key = b["name"] or "(unnamed)"
+                by_name[key] = by_name.get(key, 0.0) + b["area_m2"]
+            pieces = len(found) - left
         if kept <= 0:
             raise ValueError(f"pool {p['id']}: no water found in its bbox")
         if "bed" in p:
@@ -449,7 +485,7 @@ def pools(cfg: dict, channels: list[dict], basins=None) -> list[dict]:
                 raise ValueError(f"pool {p['id']}: no channel ends at {p['junction']!r} and no bed is stated")
             bed = -float(np.mean([hydraulic_depth(e) for e in ends]))
         out.append({"id": p["id"], "junction": p["junction"], "area_m2": round(kept), "bed": round(bed, 2),
-                    "pieces": len(found) - left, "left_in_channels": left,
+                    "pieces": pieces, "left_in_channels": left,
                     "names": {k: round(v) for k, v in sorted(by_name.items(), key=lambda kv: -kv[1])}})
     return out
 
@@ -557,6 +593,10 @@ def build(region_dir: Path, name: str, sections=None, waterways=None, only: list
             if s is None:
                 near = min((j for j in range(m) if secs[j] is not None), key=lambda j: abs(j - k))
                 secs[k] = {**secs[near], "at_m": round(length * k / (m - 1), 1), "from_m": secs[near]["at_m"]}
+        bed_max = ch.get("bed_max", net.get("bed_max"))
+        if bed_max is not None:
+            secs = apply_bed_max(secs, notes, float(bed_max), float(top))
+            notes.sort()
         out["channels"].append({"id": ch["id"], "from": ch["from"], "to": ch["to"], "length_m": round(length, 1),
                                 "coords": [[round(x, 6), round(y, 6)] for x, y in line], "sections": secs,
                                 "unsurveyed_m": notes})

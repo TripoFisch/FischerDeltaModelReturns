@@ -1,0 +1,207 @@
+{
+  "experiment": "C95B_Dutch_Lakes_2x2_Wind_Tilt_and_Historical_Severe_Events",
+  "part1_kampen_2x2_storage_x_sluices": {
+    "arm_00_v15_control_fairway_only_clamped": {
+      "kampen_obs_mean_m_nap": -0.368,
+      "kampen_mod_mean_m_nap": 0.015,
+      "kampen_bias_m": 0.384,
+      "kampen_rmse_m": 0.408,
+      "kampen_centered_rmse_m": 0.138,
+      "ijsselmeer_level_ptp_range_m": 0.185,
+      "ijsselmeer_obs_ptp_range_m": 0.3,
+      "ijsselmeer_rmse_m": 0.15,
+      "mean_ijssel_inflow_m3_s": 248.2,
+      "mean_afsluitdijk_sluice_outflow_m3_s": 287.0
+    },
+    "arm_10_storage_only_no_afsluitdijk": {
+      "kampen_obs_mean_m_nap": -0.368,
+      "kampen_mod_mean_m_nap": 0.027,
+      "kampen_bias_m": 0.395,
+      "kampen_rmse_m": 0.416,
+      "kampen_centered_rmse_m": 0.132,
+      "ijsselmeer_level_ptp_range_m": 0.162,
+      "ijsselmeer_obs_ptp_range_m": 0.3,
+      "ijsselmeer_rmse_m": 0.154,
+      "mean_ijssel_inflow_m3_s": 248.2,
+      "mean_afsluitdijk_sluice_outflow_m3_s": 292.1
+    },
+    "arm_01_afsluitdijk_sluices_only_no_lake_storage": {
+      "kampen_obs_mean_m_nap": -0.368,
+      "kampen_mod_mean_m_nap": -0.169,
+      "kampen_bias_m": 0.199,
+      "kampen_rmse_m": 0.267,
+      "kampen_centered_rmse_m": 0.178,
+      "ijsselmeer_level_ptp_range_m": 0.598,
+      "ijsselmeer_obs_ptp_range_m": 0.3,
+      "ijsselmeer_rmse_m": 0.204,
+      "mean_ijssel_inflow_m3_s": 248.2,
+      "mean_afsluitdijk_sluice_outflow_m3_s": 244.3
+    },
+    "arm_11_combined_single_counted_lakes_plus_afsluitdijk_sluices": {
+      "kampen_obs_mean_m_nap": -0.368,
+      "kampen_mod_mean_m_nap": -0.322,
+      "kampen_bias_m": 0.046,
+      "kampen_rmse_m": 0.068,
+      "kampen_centered_rmse_m": 0.049,
+      "ijsselmeer_level_ptp_range_m": 0.086,
+      "ijsselmeer_obs_ptp_range_m": 0.3,
+      "ijsselmeer_rmse_m": 0.056,
+      "mean_ijssel_inflow_m3_s": 248.2,
+      "mean_afsluitdijk_sluice_outflow_m3_s": 360.6
+    }
+  },
+  "part2_ijsselmeer_1comp_vs_2comp_wind_tilt": {
+    "window": [
+      "2023-12-20",
+      "2024-01-06"
+    ],
+    "max_knmi_wind_speed_m_s": 16.0,
+    "station_scores": {
+      "denoever": {
+        "obs_peak_m_nap": 0.67,
+        "mod_1comp_peak_m_nap": 0.633,
+        "mod_2comp_wind_tilt_peak_m_nap": 0.62,
+        "rmse_1comp_m": 0.11,
+        "rmse_2comp_wind_tilt_m": 0.058,
+        "rmse_reduction_pct": 46.7
+      },
+      "kornwerderzand": {
+        "obs_peak_m_nap": 0.91,
+        "mod_1comp_peak_m_nap": 0.633,
+        "mod_2comp_wind_tilt_peak_m_nap": 0.634,
+        "rmse_1comp_m": 0.091,
+        "rmse_2comp_wind_tilt_m": 0.178,
+        "rmse_reduction_pct": -96.6
+      },
+      "lemmer": {
+        "obs_peak_m_nap": 1.22,
+        "mod_1comp_peak_m_nap": 0.633,
+        "mod_2comp_wind_tilt_peak_m_nap": 0.62,
+        "rmse_1comp_m": 0.109,
+        "rmse_2comp_wind_tilt_m": 0.149,
+        "rmse_reduction_pct": -36.5
+      },
+      "lelystad_houtrib": {
+        "obs_peak_m_nap": 0.82,
+        "mod_1comp_peak_m_nap": 0.633,
+        "mod_2comp_wind_tilt_peak_m_nap": 0.877,
+        "rmse_1comp_m": 0.104,
+        "rmse_2comp_wind_tilt_m": 0.151,
+        "rmse_reduction_pct": -45.7
+      },
+      "ramspol_ketelmeer": {
+        "obs_peak_m_nap": 1.02,
+        "mod_1comp_peak_m_nap": 0.633,
+        "mod_2comp_wind_tilt_peak_m_nap": 0.822,
+        "rmse_1comp_m": 0.197,
+        "rmse_2comp_wind_tilt_m": 0.129,
+        "rmse_reduction_pct": 34.5
+      }
+    },
+    "balgstuw_ramspol_closure_check": {
+      "obs_ketelmeer_peak_m_nap": 1.02,
+      "obs_ramsdiep_inland_peak_m_nap": 0.81,
+      "obs_barrier_head_drop_protected_m": 0.21,
+      "1comp_triggers_0p50m_closure": true,
+      "2comp_wind_tilt_triggers_0p50m_closure": true,
+      "2comp_ketelmeer_peak_m_nap": 0.822
+    }
+  },
+  "part3_pia_henk_maeslantkering_counterfactual": {
+    "event": "Storm_Pia_21_22_Dec_2023_Maeslantkering_Closure",
+    "hoek_van_holland_obs_peak_m_nap": 3.13,
+    "maeslant_closings_triggered": 1,
+    "stations": {
+      "rotterdam.nieuwemaas.boerengat": {
+        "obs_peak_m_nap": 2.44,
+        "arm_a_barrier_active_peak_m_nap": 1.837,
+        "arm_b_barrier_open_counterfactual_peak_m_nap": 2.77,
+        "surge_reduction_by_maeslantkering_m": 0.933,
+        "arm_a_rmse_m": 0.204,
+        "arm_b_open_rmse_m": 0.225
+      },
+      "dordrecht.oudemaas.benedenmerwede": {
+        "obs_peak_m_nap": 1.97,
+        "arm_a_barrier_active_peak_m_nap": 1.603,
+        "arm_b_barrier_open_counterfactual_peak_m_nap": 2.199,
+        "surge_reduction_by_maeslantkering_m": 0.596,
+        "arm_a_rmse_m": 0.411,
+        "arm_b_open_rmse_m": 0.398
+      },
+      "vlaardingen": {
+        "obs_peak_m_nap": 2.38,
+        "arm_a_barrier_active_peak_m_nap": 1.824,
+        "arm_b_barrier_open_counterfactual_peak_m_nap": 2.819,
+        "surge_reduction_by_maeslantkering_m": 0.995,
+        "arm_a_rmse_m": 0.174,
+        "arm_b_open_rmse_m": 0.205
+      },
+      "maassluis": {
+        "obs_peak_m_nap": 2.25,
+        "arm_a_barrier_active_peak_m_nap": 1.946,
+        "arm_b_barrier_open_counterfactual_peak_m_nap": 2.858,
+        "surge_reduction_by_maeslantkering_m": 0.912,
+        "arm_a_rmse_m": 0.144,
+        "arm_b_open_rmse_m": 0.194
+      }
+    }
+  },
+  "part4_den_oever_march2026_blind_intrusion_and_andijk": {
+    "blind_observations": {
+      "binnenhaven_obs_peak_cl_mg_l": 12134.0,
+      "vaargeul_obs_peak_cl_mg_l": 9978.0,
+      "andijk_or_south_obs_max_cl_mg_l": 180.0
+    },
+    "arm_full_1100km2_ijsselmeer_storage": {
+      "salt_imported_tonnes": 266481.0,
+      "binnenhaven_peak_cl_mg_l": 6264.2,
+      "vaargeul_peak_cl_mg_l": 1926.3,
+      "andijk_march3_max_cl_mg_l": 135.5,
+      "andijk_full_window_max_cl_mg_l": 142.1,
+      "andijk_drinking_water_safe_below_150mg_l": true
+    },
+    "arm_v15_fairway_only_6p95km2_no_lake_pool": {
+      "salt_imported_tonnes": 266481.0,
+      "binnenhaven_peak_cl_mg_l": 6598.4,
+      "vaargeul_peak_cl_mg_l": 3101.8,
+      "andijk_march3_max_cl_mg_l": 1200.9,
+      "andijk_full_window_max_cl_mg_l": 1200.9,
+      "andijk_drinking_water_safe_below_150mg_l": false
+    }
+  },
+  "part5_july2021_meuse_catastrophic_flood": {
+    "eijsden_obs_peak_m3_s": 3195.0,
+    "knmi_380_maastricht_storm_rain_mm": 85.9,
+    "arm_main_channel_only_no_floodplain_no_tributaries": {
+      "venlo_obs_peak_m3_s": 2849.4,
+      "venlo_mod_peak_m3_s": 2964.7,
+      "venlo_rmse_m3_s": 571.9,
+      "venlo_peak_timing_err_h": -26.25,
+      "megen_obs_peak_m3_s": 2328.0,
+      "megen_mod_peak_m3_s": 2807.0,
+      "megen_rmse_m3_s": 723.7,
+      "megen_peak_timing_err_h": -59.5
+    },
+    "arm_floodplain_storage_only_no_limburg_tributaries": {
+      "venlo_obs_peak_m3_s": 2849.4,
+      "venlo_mod_peak_m3_s": 2725.4,
+      "venlo_rmse_m3_s": 482.2,
+      "venlo_peak_timing_err_h": -18.25,
+      "megen_obs_peak_m3_s": 2328.0,
+      "megen_mod_peak_m3_s": 2410.9,
+      "megen_rmse_m3_s": 604.4,
+      "megen_peak_timing_err_h": -46.5
+    },
+    "arm_floodplain_storage_plus_knmi380_limburg_runoff": {
+      "venlo_obs_peak_m3_s": 2849.4,
+      "venlo_mod_peak_m3_s": 3269.5,
+      "venlo_rmse_m3_s": 475.1,
+      "venlo_peak_timing_err_h": -14.5,
+      "megen_obs_peak_m3_s": 2328.0,
+      "megen_mod_peak_m3_s": 2812.0,
+      "megen_rmse_m3_s": 610.8,
+      "megen_peak_timing_err_h": -39.25
+    }
+  },
+  "elapsed_s": 13.29
+}

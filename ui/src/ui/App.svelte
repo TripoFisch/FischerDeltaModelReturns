@@ -889,7 +889,7 @@
       const main = (index.reaches.find((x) => x.kind === "river-routing") ?? index.reaches[0]).id;
       const geometry = (await fetch(`${cycle}/geometry/${main}.json`).then((r) => r.json())) as LineGeometry;
       reach = new Reach(geometry);
-      map = createMap(mapEl, reach, region, flavor);
+      map = createMap(mapEl, reach, region, flavor, index.initial_view);
       particleCanvas = new ParticleCanvas(map, PLAIN[flavor]);
       if (index.seabed && (seabedOn.relief || seabedOn.shade || seabedOn.isobaths)) {
         setWaterFillOpacity(map, 0.12);
@@ -1206,6 +1206,13 @@
         <a class="help" href={helpPage()} target="_blank" rel="noopener" title={text.tip_help}>{text.help_button}</a>
         <button class="close" aria-label={text.menu_hide} title={text.menu_hide} onclick={() => { setMenu(false); menuButton?.focus(); }}>×</button>
       </div>
+
+      {#if regionWord(region, "invitation") && (!balance || balance.released === 0)}
+        <div class="group" role="note" style="padding:0.55rem 0.75rem;border-bottom:1px solid var(--dolphin-100);font-size:0.83rem;line-height:1.4">
+          <span>{regionWord(region, "invitation")}</span>
+          <button style="margin-top:0.35rem" onclick={startPlacing} disabled={placing || draft !== null}>{text.add_pollutant}</button>
+        </div>
+      {/if}
 
       {#if balance && balance.released > 0}
         {@const b = balance}

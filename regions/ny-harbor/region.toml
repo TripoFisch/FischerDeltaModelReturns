@@ -1,0 +1,166 @@
+# New York-New Jersey Harbor, the East and Harlem tidal straits, Newark and
+# Raritan Bays, and the tidal Hudson River to the Federal Dam at Troy:
+# the model's fourth live region (#302), opening at the Brooklyn Bridge.
+# Data only. Design and station inventory: docs/regions/ny-harbor.md.
+#
+# Built from open public-domain data (tidal.toml, tidal.json; fdmr_runner.network_build
+# and fdmr_plugins.open_network): USGS NHD flowlines and thalweg fairways, NOAA NCEI
+# 1/9 arc-second CUDEM topobathymetry on NAVD88 (ref:ncei_cudem), NOAA CO-OPS tide
+# stations on NAVD88 at Sandy Hook (8531680) and Kings Point (8516945) driving the
+# Atlantic and Long Island Sound entrances with The Battery (8518750) and Coxsackie
+# (8518979) held out as interior checks (ref:noaa_coops), and USGS live river inflows
+# on the Hudson at Green Island (01358000, below the Mohawk confluence), Passaic
+# (01389500) + Saddle (01391500), Hackensack (01378500), Raritan (01403060), and
+# Bronx River (01302020) (ref:usgs_waterdata).
+#
+# Datum: NAVD88 throughout. Times UTC; shown in Eastern time.
+
+id = "ny-harbor"
+name = "New York-New Jersey Harbor, East & Harlem Rivers, Newark & Raritan Bays, and the tidal Hudson to Troy"
+timezone = "America/New_York"
+gauge_source = "usgs"
+
+# Open centered on the Brooklyn Bridge over the East River tidal strait:
+# "Drop two particles here, six hours apart. Where does each one go?"
+[initial_view]
+lon = -73.9969
+lat = 40.7061
+zoom = 11.8
+
+[basemap]
+bbox = [-74.65, 40.38, -73.55, 42.85]   # Raritan/Sandy Hook and non-tidal Passaic to Troy Federal Dam and western Long Island Sound
+maxzoom = 15
+
+# ---- The non-tidal river reach: the Passaic River from Chatham (USGS 01379500)
+# past Pine Brook (01381900) and Little Falls (01389500) to Dundee Dam, where it
+# enters the tidal Passaic and Newark Bay (`passaic-top`, junction 17 below).
+# Geometry from USGS NLDI / NHDPlus main stem, channel shapes from surveyed USGS
+# field measurements, matching Columbia's non-tidal Willamette reach.
+[[reaches]]
+id = "passaic"
+name = "Passaic River, Chatham to Dundee Dam"
+kind = "river-routing"
+mouth = [-74.1480, 40.7980]   # Dundee Dam / tidal network's "passaic-top" junction
+bed_slope = 6.94e-04          # NHDPlus V2 slope, length-weighted over 65 flowlines, 83.5 km down from COMID 6250836 (reach 83.0 km; ref:nhdplus), read 2026-12-09
+certainty = { solid_days = 1, floor = 0.2 }   # certainty 1 for a day (release held past last reading), falling to 0.2 at day 14 (specification 8.2)
+
+[[reaches]]
+id = "tidal"
+name = "New York-New Jersey Harbor, East & Harlem Rivers, Newark & Raritan Bays, and the tidal Hudson"
+kind = "1d-tidal-network"
+network = "tidal"
+certainty = { solid_days = 2, floor = 0.2 }   # certainty 1 for two days (NOAA tide prediction plus 24 h residual), falling to 0.2 at day 14 (specification 8.2, docs/specification.md)
+maths = { flow = "saint-venant-preissmann" }
+parts = ["flow", "particles", "decay"]
+
+# ---- Gauges on the non-tidal Passaic reach (USGS NWIS, ref:usgs_waterdata) ----
+[[gauges]]
+reach = "passaic"
+site = "01379500"
+name = "Passaic River near Chatham, NJ"
+role = "release"
+
+[[gauges]]
+reach = "passaic"
+site = "01381900"
+name = "Passaic River at Pine Brook, NJ"
+role = "main"
+
+[[gauges]]
+reach = "passaic"
+site = "01389500"
+name = "Passaic River at Little Falls, NJ"
+role = "main"
+
+# ---- Sea boundaries and interior check tide stations (NOAA CO-OPS on NAVD88, ref:noaa_coops) ----
+[[stations]]
+source = "noaa-tides"
+site = "8531680"
+name = "Sandy Hook, NJ (Atlantic entrance)"
+quantities = ["water_level", "tide_prediction"]
+datum = "NAVD"
+
+[[stations]]
+source = "noaa-tides"
+site = "8516945"
+name = "Kings Point, NY (Long Island Sound entrance)"
+quantities = ["water_level", "tide_prediction"]
+datum = "NAVD"
+
+[[stations]]
+source = "noaa-tides"
+site = "8518750"
+name = "The Battery, Manhattan, NY"
+quantities = ["water_level"]
+datum = "NAVD"
+
+[[stations]]
+source = "noaa-tides"
+site = "8518979"
+name = "Coxsackie, Hudson River, NY"
+quantities = ["water_level"]
+datum = "NAVD"
+
+# ---- Live freshwater tributary inflows (USGS NWIS, ref:usgs_waterdata) ----
+# Note (Single-Counted Runoff Rule 1): Green Island (01358000, lat 42.7523 N) lies
+# 3.7 km downstream of the Mohawk River mouth at Waterford/Cohoes (lat 42.7854 N),
+# so 01358000 already measures combined Upper Hudson + Mohawk flow; Mohawk 01357500
+# is recorded for water temperature/conductance reference only, never summed twice.
+[[stations]]
+source = "usgs"
+site = "01358000"
+name = "Hudson River at Green Island, NY (below Troy Federal Dam)"
+quantities = ["discharge"]
+
+[[stations]]
+source = "usgs"
+site = "01389500"
+name = "Passaic River at Little Falls, NJ"
+quantities = ["discharge"]
+
+[[stations]]
+source = "usgs"
+site = "01391500"
+name = "Saddle River at Lodi, NJ"
+quantities = ["discharge"]
+
+[[stations]]
+source = "usgs"
+site = "01378500"
+name = "Hackensack River at New Milford, NJ"
+quantities = ["discharge"]
+
+[[stations]]
+source = "usgs"
+site = "01403060"
+name = "Raritan River below Calco Dam at Bound Brook, NJ"
+quantities = ["discharge"]
+
+[[stations]]
+source = "usgs"
+site = "01302020"
+name = "Bronx River at NY Botanical Garden, Bronx, NY"
+quantities = ["discharge", "water_temperature"]
+
+# Parcels routed down the non-tidal Passaic River enter the tidal network below
+# Dundee Dam (`node = 17`, `passaic-top` in tidal.toml). Hydraulic inflow there
+# comes directly from USGS 01389500 + 01391500 in tidal.toml (never double-counted).
+[[handoffs]]
+from = "passaic"
+to = "tidal"
+at = "Dundee Dam, Garfield/Clifton, NJ"
+junction = "passaic-top"
+node = 17
+
+[guard]
+words = [
+  "Manhattan", "Brooklyn Bridge", "Hell Gate", "Spuyten Duyvil", "Kill Van Kull",
+  "Arthur Kill", "Newark Bay", "Raritan Bay", "Sandy Hook", "Kings Point",
+  "The Battery", "Verrazzano", "Coxsackie", "Hackensack", "Passaic",
+]
+
+# Staggered >= 7 minutes from all other live regions (:20 sf-bay-delta, :35 columbia,
+# :50 rhine-meuse, :56 test-colorado, and :05 nightlies). 05:12 UTC = 00:12 EST.
+[schedule]
+hourly = { minute = 12, skip_hours = [5] }
+nightly = { minute = 12, hours = [5] }

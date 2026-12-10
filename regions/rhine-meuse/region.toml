@@ -29,7 +29,7 @@ timezone = "Europe/Amsterdam"
 # the delta to Lobith, and from Eijsden to the IJssel's mouth at Kampen.
 # The western margin also covers the coastal mesh, whose edge is near 3.303 E.
 [basemap]
-bbox = [3.15, 50.65, 6.35, 52.75]   # west, south, east, north
+bbox = [3.15, 50.65, 6.35, 53.25]   # west, south, east, north (widened to 53.25 N for Afsluitdijk & Den Helder)
 maxzoom = 15
 
 # Each: site (Rijkswaterstaat's code), what it is, and the quantities read
@@ -675,6 +675,91 @@ forecasts = ["water_level"]
 source = "rws"
 site = "kampen.keteldiep"
 name = "IJssel mouth at Kampen, Keteldiep"
+quantities = ["water_level"]
+
+# v1.6 Dutch lakes, Afsluitdijk outlets, Balgstuw Ramspol, Noordhollandsch Kanaal & Oosterschelde:
+[[stations]]
+source = "rws"
+site = "denoever.waddenzee.voorhaven"
+name = "Wadden Sea at Den Oever, Stevinsluizen outer harbour"
+quantities = ["water_level"]
+
+[[stations]]
+source = "rws"
+site = "denoever.waddenzee.voorhaven.kolk"
+name = "Wadden Sea at Den Oever, outer lock chloride"
+quantities = ["chloride"]
+
+[[stations]]
+source = "rws"
+site = "denoever.ijsselmeer.binnenhaven"
+name = "IJsselmeer behind the Stevinsluizen at Den Oever"
+quantities = ["water_level", "chloride"]
+
+[[stations]]
+source = "rws"
+site = "kornwerderzand.waddenzee.buitenhaven"
+name = "Wadden Sea at Kornwerderzand, Lorentzsluizen outer harbour"
+quantities = ["water_level"]
+
+[[stations]]
+source = "rws"
+site = "kornwerderzand.waddenzee.voorhaven.kolk"
+name = "Wadden Sea at Kornwerderzand, outer lock chloride"
+quantities = ["chloride"]
+
+[[stations]]
+source = "rws"
+site = "kornwerderzand.ijsselmeer.binnenhaven"
+name = "IJsselmeer behind the Lorentzsluizen at Kornwerderzand"
+quantities = ["water_level", "chloride"]
+
+[[stations]]
+source = "rws"
+site = "denhelder.marsdiep"
+name = "North Sea / Marsdiep at Den Helder"
+quantities = ["water_level"]
+
+[[stations]]
+source = "rws"
+site = "lemmer.ijsselmeer"
+name = "IJsselmeer at Lemmer"
+quantities = ["water_level"]
+
+[[stations]]
+source = "rws"
+site = "lelystad.houtribsluis.noord"
+name = "IJsselmeer side of the Houtribsluizen at Lelystad"
+quantities = ["water_level"]
+
+[[stations]]
+source = "rws"
+site = "lelystad.houtribsluis.zuid"
+name = "Markermeer side of the Houtribsluizen at Lelystad"
+quantities = ["water_level"]
+
+[[stations]]
+source = "rws"
+site = "ramspolkering.ketelmeer"
+name = "Ketelmeer side of the Balgstuw Ramspol"
+quantities = ["water_level"]
+
+[[stations]]
+source = "rws"
+site = "ramspolbrug.ramsdiep"
+name = "Zwarte Meer / Ramsdiep inland of Balgstuw Ramspol"
+quantities = ["water_level"]
+
+[[stations]]
+source = "rws"
+site = "stavenisse"
+name = "Oosterschelde at Stavenisse"
+quantities = ["water_level"]
+
+[[stations]]
+source = "rws"
+site = "marollegat"
+name = "Eastern Oosterschelde basin at Marollegat"
 quantities = ["water_level"]
 
 # Where one reach's water enters the next. At each split the two branches'

@@ -248,10 +248,10 @@ Every number the model is set with: in each region's settings and among the mode
 | | **`stations[9]`** | | See the note on `stations[1]`. |
 | [185](../regions/columbia/region.toml#L185) | `stations[9]`<br>`cycles` | `[3, 9, 15, 21]` |  |
 | | **`schedule`** | | The region's own cycle times (fdmr_runner.schedule; runner/README.md "What runs"), UTC. A [schedule] is what makes runner/schedule/install.sh give the region timers. Live since 2 Dec 2026, on the owner's go-ahead (docs/regions/columbia.md, "Its timetable"); checked against the other regions' on 1 Dec 2026 with `python -m fdmr_runner.schedule check` (no two regions start within 5 minutes): - hourly at :35, 15 minutes from the Bay-Delta's :20 and the Rhine-Meuse's :50 (about a minute: fetch, with SSCOFS's newest station file; our solver; publish); - nightly at 09:35, 01:35 Pacific Standard Time, after the region's own midnight and the Bay-Delta's nightly at 08:05; hourly skips 09, which it covers. No delta cycle: SSCOFS's station levels come with the hourly fetch. Reading its fields (#215) would add one at 01, 07, 13 and 19:35, the first free start after each SSCOFS cycle (03, 09, 15 and 21 UTC) lands on NOAA's bucket, about 3 h 25 min later ([noaa_sscofs](references.md#noaa_sscofs)), and after the Bay-Delta's 6-hourly cycle (00, 06, 12, 18:20 to about :42), with hourly skipping those hours too. |
-| [290](../regions/columbia/region.toml#L290) | `schedule`<br>`hourly.minute` | `35` |  |
-| [290](../regions/columbia/region.toml#L290) | `schedule`<br>`hourly.skip_hours` | `[9]` |  |
-| [291](../regions/columbia/region.toml#L291) | `schedule`<br>`nightly.minute` | `35` |  |
-| [291](../regions/columbia/region.toml#L291) | `schedule`<br>`nightly.hours` | `[9]` |  |
+| [296](../regions/columbia/region.toml#L296) | `schedule`<br>`hourly.minute` | `35` |  |
+| [296](../regions/columbia/region.toml#L296) | `schedule`<br>`hourly.skip_hours` | `[9]` |  |
+| [297](../regions/columbia/region.toml#L297) | `schedule`<br>`nightly.minute` | `35` |  |
+| [297](../regions/columbia/region.toml#L297) | `schedule`<br>`nightly.hours` | `[9]` |  |
 
 ### tidal.toml
 
@@ -265,98 +265,202 @@ Every number the model is set with: in each region's settings and among the mode
 | [47](../regions/columbia/tidal.toml#L47) | `network`<br>`dt_s` | `300` |  |
 | [48](../regions/columbia/tidal.toml#L48) | `network`<br>`theta` | `0.6` |  |
 | [49](../regions/columbia/tidal.toml#L49) | `network`<br>`manning` | `0.026` |  |
-| | **`channels[1]`** | | ---- Channels: Lower Columbia Bar, Braided Grays Bay / Astoria, & Puget Island ---- |
-| [225](../regions/columbia/tidal.toml#L225) | `channels[1]`<br>`coords` | `[[-124.0566, 46.2584], [-124.0179, 46.2552], [-123.955, 46.228]]` |  |
-| [228](../regions/columbia/tidal.toml#L228) | `channels[1]`<br>`half_m` | `6200` |  |
-| [229](../regions/columbia/tidal.toml#L229) | `channels[1]`<br>`top` | `4.0` |  |
+| | **`junctions[46]`** | | See the note on `junctions[1]`. |
+| [293](../regions/columbia/tidal.toml#L293) | `junctions[46]`<br>`inflow.scale` | `0.42` | 72 km2 Burnt Bridge vs 138 km2 urban neighbor Johnson Creek ([usgs_sir2014_5201](references.md#usgs_sir2014_5201)) |
+| | **`channels[1]`** | | ---- Channels: Lower Columbia Bar, Baker/Skipanon/Youngs, Braided Grays Bay / Astoria, & Puget Island ---- |
+| [333](../regions/columbia/tidal.toml#L333) | `channels[1]`<br>`half_m` | `6200` |  |
+| [334](../regions/columbia/tidal.toml#L334) | `channels[1]`<br>`top` | `4.0` |  |
 | | **`channels[2]`** | | See the note on `channels[1]`. |
-| [237](../regions/columbia/tidal.toml#L237) | `channels[2]`<br>`half_m` | `450` |  |
-| [238](../regions/columbia/tidal.toml#L238) | `channels[2]`<br>`top` | `4.0` |  |
+| [342](../regions/columbia/tidal.toml#L342) | `channels[2]`<br>`half_m` | `5200` |  |
+| [343](../regions/columbia/tidal.toml#L343) | `channels[2]`<br>`top` | `4.0` |  |
 | | **`channels[3]`** | | See the note on `channels[1]`. |
-| [243](../regions/columbia/tidal.toml#L243) | `channels[3]`<br>`coords` | `[[-123.84, 46.216], [-123.785, 46.218]]` |  |
-| [246](../regions/columbia/tidal.toml#L246) | `channels[3]`<br>`half_m` | `3200` |  |
-| [247](../regions/columbia/tidal.toml#L247) | `channels[3]`<br>`top` | `4.0` |  |
+| [351](../regions/columbia/tidal.toml#L351) | `channels[3]`<br>`half_m` | `110` |  |
+| [352](../regions/columbia/tidal.toml#L352) | `channels[3]`<br>`bank_m` | `20` |  |
+| [353](../regions/columbia/tidal.toml#L353) | `channels[3]`<br>`top` | `4.0` |  |
+| [354](../regions/columbia/tidal.toml#L354) | `channels[3]`<br>`bed_max` | `-2.2` | maximum accepted thalweg invert for Ilwaco/Sand Island boat channel without overlapping main Columbia fairway, m ([ncei_cudem](references.md#ncei_cudem)) |
 | | **`channels[4]`** | | See the note on `channels[1]`. |
-| [252](../regions/columbia/tidal.toml#L252) | `channels[4]`<br>`coords` | `[[-123.7045, 46.242], [-123.6492, 46.2595], [-123.5859, 46.2567], [-123.5209, 46.2658], [-123.4908, 46.2686]]` |  |
-| [255](../regions/columbia/tidal.toml#L255) | `channels[4]`<br>`half_m` | `2400` |  |
-| [256](../regions/columbia/tidal.toml#L256) | `channels[4]`<br>`top` | `4.0` |  |
+| [362](../regions/columbia/tidal.toml#L362) | `channels[4]`<br>`half_m` | `180` |  |
+| [363](../regions/columbia/tidal.toml#L363) | `channels[4]`<br>`top` | `4.0` |  |
+| [364](../regions/columbia/tidal.toml#L364) | `channels[4]`<br>`bed_max` | `-2.2` | maximum accepted thalweg invert rejecting US-101 bridge deck and tide-gate LiDAR flat, m ([ncei_cudem](references.md#ncei_cudem)) |
 | | **`channels[5]`** | | See the note on `channels[1]`. |
-| [261](../regions/columbia/tidal.toml#L261) | `channels[5]`<br>`coords` | `[[-123.835, 46.248], [-123.775, 46.271]]` |  |
-| [264](../regions/columbia/tidal.toml#L264) | `channels[5]`<br>`half_m` | `1900` |  |
-| [265](../regions/columbia/tidal.toml#L265) | `channels[5]`<br>`top` | `4.0` |  |
+| [373](../regions/columbia/tidal.toml#L373) | `channels[5]`<br>`half_m` | `180` |  |
+| [374](../regions/columbia/tidal.toml#L374) | `channels[5]`<br>`bank_m` | `25` |  |
+| [375](../regions/columbia/tidal.toml#L375) | `channels[5]`<br>`top` | `4.0` |  |
+| [376](../regions/columbia/tidal.toml#L376) | `channels[5]`<br>`bed_max` | `-2.2` | maximum accepted thalweg invert rejecting Warrenton bridge decks, m ([ncei_cudem](references.md#ncei_cudem)) |
 | | **`channels[6]`** | | See the note on `channels[1]`. |
-| [273](../regions/columbia/tidal.toml#L273) | `channels[6]`<br>`half_m` | `350` |  |
-| [274](../regions/columbia/tidal.toml#L274) | `channels[6]`<br>`top` | `4.5` |  |
+| [384](../regions/columbia/tidal.toml#L384) | `channels[6]`<br>`half_m` | `160` |  |
+| [385](../regions/columbia/tidal.toml#L385) | `channels[6]`<br>`bank_m` | `25` |  |
+| [386](../regions/columbia/tidal.toml#L386) | `channels[6]`<br>`top` | `4.0` |  |
+| [387](../regions/columbia/tidal.toml#L387) | `channels[6]`<br>`bed_max` | `-2.2` | maximum accepted thalweg invert across US-101 New Youngs Bay Bridge throat without overlapping Desdemona shipping channel, m ([ncei_cudem](references.md#ncei_cudem)) |
 | | **`channels[7]`** | | See the note on `channels[1]`. |
-| [279](../regions/columbia/tidal.toml#L279) | `channels[7]`<br>`coords` | `[[-123.695, 46.304]]` |  |
-| [282](../regions/columbia/tidal.toml#L282) | `channels[7]`<br>`half_m` | `1800` |  |
-| [283](../regions/columbia/tidal.toml#L283) | `channels[7]`<br>`top` | `4.0` |  |
+| [395](../regions/columbia/tidal.toml#L395) | `channels[7]`<br>`half_m` | `180` |  |
+| [396](../regions/columbia/tidal.toml#L396) | `channels[7]`<br>`bank_m` | `25` |  |
+| [397](../regions/columbia/tidal.toml#L397) | `channels[7]`<br>`top` | `4.0` |  |
+| [398](../regions/columbia/tidal.toml#L398) | `channels[7]`<br>`bed_max` | `-2.2` | maximum accepted thalweg invert rejecting Youngs River Falls head flat and bridge deck, m ([ncei_cudem](references.md#ncei_cudem)) |
 | | **`channels[8]`** | | See the note on `channels[1]`. |
-| [291](../regions/columbia/tidal.toml#L291) | `channels[8]`<br>`half_m` | `350` |  |
-| [292](../regions/columbia/tidal.toml#L292) | `channels[8]`<br>`top` | `5.0` |  |
+| [406](../regions/columbia/tidal.toml#L406) | `channels[8]`<br>`half_m` | `250` |  |
+| [407](../regions/columbia/tidal.toml#L407) | `channels[8]`<br>`bank_m` | `30` |  |
+| [408](../regions/columbia/tidal.toml#L408) | `channels[8]`<br>`top` | `4.0` |  |
+| [409](../regions/columbia/tidal.toml#L409) | `channels[8]`<br>`bed_max` | `-2.2` | maximum accepted thalweg invert rejecting bridge deck transects, m ([ncei_cudem](references.md#ncei_cudem)) |
 | | **`channels[9]`** | | See the note on `channels[1]`. |
-| [297](../regions/columbia/tidal.toml#L297) | `channels[9]`<br>`coords` | `[[-123.635, 46.292], [-123.585, 46.272], [-123.52, 46.273]]` |  |
-| [300](../regions/columbia/tidal.toml#L300) | `channels[9]`<br>`half_m` | `1600` |  |
-| [301](../regions/columbia/tidal.toml#L301) | `channels[9]`<br>`top` | `4.0` |  |
+| [417](../regions/columbia/tidal.toml#L417) | `channels[9]`<br>`half_m` | `3200` |  |
+| [418](../regions/columbia/tidal.toml#L418) | `channels[9]`<br>`top` | `4.0` |  |
 | | **`channels[10]`** | | See the note on `channels[1]`. |
-| [308](../regions/columbia/tidal.toml#L308) | `channels[10]`<br>`half_m` | `3200` |  |
-| [309](../regions/columbia/tidal.toml#L309) | `channels[10]`<br>`top` | `4.2` |  |
+| [426](../regions/columbia/tidal.toml#L426) | `channels[10]`<br>`half_m` | `2400` |  |
+| [427](../regions/columbia/tidal.toml#L427) | `channels[10]`<br>`top` | `4.0` |  |
 | | **`channels[11]`** | | See the note on `channels[1]`. |
-| [314](../regions/columbia/tidal.toml#L314) | `channels[11]`<br>`coords` | `[[-123.416, 46.234], [-123.402, 46.232]]` |  |
-| [317](../regions/columbia/tidal.toml#L317) | `channels[11]`<br>`half_m` | `900` |  |
-| [318](../regions/columbia/tidal.toml#L318) | `channels[11]`<br>`bank_m` | `40` |  |
-| [319](../regions/columbia/tidal.toml#L319) | `channels[11]`<br>`top` | `4.5` |  |
+| [435](../regions/columbia/tidal.toml#L435) | `channels[11]`<br>`half_m` | `1900` |  |
+| [436](../regions/columbia/tidal.toml#L436) | `channels[11]`<br>`top` | `4.0` |  |
 | | **`channels[12]`** | | See the note on `channels[1]`. |
-| [327](../regions/columbia/tidal.toml#L327) | `channels[12]`<br>`half_m` | `250` |  |
-| [328](../regions/columbia/tidal.toml#L328) | `channels[12]`<br>`top` | `5.0` |  |
+| [444](../regions/columbia/tidal.toml#L444) | `channels[12]`<br>`half_m` | `350` |  |
+| [445](../regions/columbia/tidal.toml#L445) | `channels[12]`<br>`top` | `4.5` |  |
 | | **`channels[13]`** | | See the note on `channels[1]`. |
-| [333](../regions/columbia/tidal.toml#L333) | `channels[13]`<br>`coords` | `[[-123.4, 46.207], [-123.38, 46.191], [-123.36, 46.187], [-123.34, 46.165], [-123.32, 46.159]]` |  |
-| [336](../regions/columbia/tidal.toml#L336) | `channels[13]`<br>`half_m` | `700` |  |
-| [337](../regions/columbia/tidal.toml#L337) | `channels[13]`<br>`bank_m` | `40` |  |
-| [338](../regions/columbia/tidal.toml#L338) | `channels[13]`<br>`top` | `4.5` |  |
+| [453](../regions/columbia/tidal.toml#L453) | `channels[13]`<br>`half_m` | `1800` |  |
+| [454](../regions/columbia/tidal.toml#L454) | `channels[13]`<br>`top` | `4.0` |  |
 | | **`channels[14]`** | | See the note on `channels[1]`. |
-| [343](../regions/columbia/tidal.toml#L343) | `channels[14]`<br>`coords` | `[[-123.42, 46.175], [-123.4, 46.157], [-123.38, 46.149], [-123.36, 46.145], [-123.34, 46.141], [-123.32, 46.143]]` |  |
-| [346](../regions/columbia/tidal.toml#L346) | `channels[14]`<br>`half_m` | `900` |  |
-| [347](../regions/columbia/tidal.toml#L347) | `channels[14]`<br>`bank_m` | `40` |  |
-| [348](../regions/columbia/tidal.toml#L348) | `channels[14]`<br>`top` | `4.5` |  |
+| [462](../regions/columbia/tidal.toml#L462) | `channels[14]`<br>`half_m` | `350` |  |
+| [463](../regions/columbia/tidal.toml#L463) | `channels[14]`<br>`top` | `5.0` |  |
 | | **`channels[15]`** | | See the note on `channels[1]`. |
-| [355](../regions/columbia/tidal.toml#L355) | `channels[15]`<br>`half_m` | `3200` |  |
-| [356](../regions/columbia/tidal.toml#L356) | `channels[15]`<br>`top` | `4.5` |  |
+| [471](../regions/columbia/tidal.toml#L471) | `channels[15]`<br>`half_m` | `1600` |  |
+| [472](../regions/columbia/tidal.toml#L472) | `channels[15]`<br>`top` | `4.0` |  |
 | | **`channels[16]`** | | See the note on `channels[1]`. |
-| [361](../regions/columbia/tidal.toml#L361) | `channels[16]`<br>`coords` | `[[-123.2309, 46.1394], [-123.2315, 46.1535]]` |  |
-| [364](../regions/columbia/tidal.toml#L364) | `channels[16]`<br>`half_m` | `250` |  |
-| [365](../regions/columbia/tidal.toml#L365) | `channels[16]`<br>`top` | `5.0` |  |
+| [479](../regions/columbia/tidal.toml#L479) | `channels[16]`<br>`half_m` | `3200` |  |
+| [480](../regions/columbia/tidal.toml#L480) | `channels[16]`<br>`top` | `4.2` |  |
 | | **`channels[17]`** | | See the note on `channels[1]`. |
-| [372](../regions/columbia/tidal.toml#L372) | `channels[17]`<br>`half_m` | `1800` |  |
-| [373](../regions/columbia/tidal.toml#L373) | `channels[17]`<br>`top` | `5.0` |  |
-| | **`channels[18]`** | | ---- Channels: Longview to Bonneville & Tributaries (True Upstream Order!) ---- |
-| [382](../regions/columbia/tidal.toml#L382) | `channels[18]`<br>`half_m` | `450` |  |
-| [383](../regions/columbia/tidal.toml#L383) | `channels[18]`<br>`top` | `8.0` |  |
+| [488](../regions/columbia/tidal.toml#L488) | `channels[17]`<br>`half_m` | `900` |  |
+| [489](../regions/columbia/tidal.toml#L489) | `channels[17]`<br>`bank_m` | `40` |  |
+| [490](../regions/columbia/tidal.toml#L490) | `channels[17]`<br>`top` | `4.5` |  |
+| | **`channels[18]`** | | See the note on `channels[1]`. |
+| [498](../regions/columbia/tidal.toml#L498) | `channels[18]`<br>`half_m` | `250` |  |
+| [499](../regions/columbia/tidal.toml#L499) | `channels[18]`<br>`top` | `5.0` |  |
+| | **`channels[19]`** | | See the note on `channels[1]`. |
+| [507](../regions/columbia/tidal.toml#L507) | `channels[19]`<br>`half_m` | `700` |  |
+| [508](../regions/columbia/tidal.toml#L508) | `channels[19]`<br>`bank_m` | `40` |  |
+| [509](../regions/columbia/tidal.toml#L509) | `channels[19]`<br>`top` | `4.5` |  |
 | | **`channels[20]`** | | See the note on `channels[1]`. |
-| [397](../regions/columbia/tidal.toml#L397) | `channels[20]`<br>`half_m` | `250` |  |
-| [398](../regions/columbia/tidal.toml#L398) | `channels[20]`<br>`top` | `7.0` |  |
+| [517](../regions/columbia/tidal.toml#L517) | `channels[20]`<br>`half_m` | `900` |  |
+| [518](../regions/columbia/tidal.toml#L518) | `channels[20]`<br>`bank_m` | `40` |  |
+| [519](../regions/columbia/tidal.toml#L519) | `channels[20]`<br>`top` | `4.5` |  |
+| | **`channels[21]`** | | See the note on `channels[1]`. |
+| [526](../regions/columbia/tidal.toml#L526) | `channels[21]`<br>`half_m` | `3200` |  |
+| [527](../regions/columbia/tidal.toml#L527) | `channels[21]`<br>`top` | `4.5` |  |
+| | **`channels[22]`** | | See the note on `channels[1]`. |
+| [535](../regions/columbia/tidal.toml#L535) | `channels[22]`<br>`half_m` | `250` |  |
+| [536](../regions/columbia/tidal.toml#L536) | `channels[22]`<br>`top` | `5.0` |  |
 | | **`channels[23]`** | | See the note on `channels[1]`. |
-| [418](../regions/columbia/tidal.toml#L418) | `channels[23]`<br>`half_m` | `350` |  |
-| [419](../regions/columbia/tidal.toml#L419) | `channels[23]`<br>`top` | `7.5` |  |
+| [543](../regions/columbia/tidal.toml#L543) | `channels[23]`<br>`half_m` | `1800` |  |
+| [544](../regions/columbia/tidal.toml#L544) | `channels[23]`<br>`top` | `5.0` |  |
+| | **`channels[24]`** | | See the note on `channels[1]`. |
+| [551](../regions/columbia/tidal.toml#L551) | `channels[24]`<br>`half_m` | `1600` |  |
+| [552](../regions/columbia/tidal.toml#L552) | `channels[24]`<br>`top` | `5.0` |  |
 | | **`channels[25]`** | | See the note on `channels[1]`. |
-| [433](../regions/columbia/tidal.toml#L433) | `channels[25]`<br>`half_m` | `250` |  |
-| [434](../regions/columbia/tidal.toml#L434) | `channels[25]`<br>`bank_m` | `30` |  |
-| [435](../regions/columbia/tidal.toml#L435) | `channels[25]`<br>`top` | `6.5` |  |
+| [560](../regions/columbia/tidal.toml#L560) | `channels[25]`<br>`half_m` | `140` |  |
+| [561](../regions/columbia/tidal.toml#L561) | `channels[25]`<br>`bank_m` | `25` |  |
+| [562](../regions/columbia/tidal.toml#L562) | `channels[25]`<br>`top` | `5.5` |  |
+| [563](../regions/columbia/tidal.toml#L563) | `channels[25]`<br>`bed_max` | `-2.2` | maximum accepted thalweg invert rejecting slough road crossings, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[26]`** | | ---- Channels: Longview to Bonneville & Tributaries (True Upstream Order!) ---- |
+| [573](../regions/columbia/tidal.toml#L573) | `channels[26]`<br>`half_m` | `450` |  |
+| [574](../regions/columbia/tidal.toml#L574) | `channels[26]`<br>`top` | `8.0` |  |
 | | **`channels[27]`** | | See the note on `channels[1]`. |
-| [448](../regions/columbia/tidal.toml#L448) | `channels[27]`<br>`top` | `8.0` |  |
-| | **`channels[28]`** | | See the note on `channels[1]`. |
-| [456](../regions/columbia/tidal.toml#L456) | `channels[28]`<br>`half_m` | `300` |  |
-| [457](../regions/columbia/tidal.toml#L457) | `channels[28]`<br>`top` | `9.0` |  |
+| [582](../regions/columbia/tidal.toml#L582) | `channels[27]`<br>`half_m` | `160` |  |
+| [583](../regions/columbia/tidal.toml#L583) | `channels[27]`<br>`bank_m` | `25` |  |
+| [584](../regions/columbia/tidal.toml#L584) | `channels[27]`<br>`top` | `7.5` |  |
+| [585](../regions/columbia/tidal.toml#L585) | `channels[27]`<br>`bed_max` | `-2.2` | maximum accepted thalweg invert rejecting Kelso/Longview highway bridges, m ([ncei_cudem](references.md#ncei_cudem)) |
 | | **`channels[29]`** | | See the note on `channels[1]`. |
-| [464](../regions/columbia/tidal.toml#L464) | `channels[29]`<br>`top` | `10.0` |  |
+| [600](../regions/columbia/tidal.toml#L600) | `channels[29]`<br>`half_m` | `250` |  |
+| [601](../regions/columbia/tidal.toml#L601) | `channels[29]`<br>`top` | `7.0` |  |
 | | **`channels[32]`** | | See the note on `channels[1]`. |
-| [484](../regions/columbia/tidal.toml#L484) | `channels[32]`<br>`top` | `8.0` |  |
-| | **`channels[33]`** | | See the note on `channels[1]`. |
-| [493](../regions/columbia/tidal.toml#L493) | `channels[33]`<br>`half_m` | `250` |  |
-| [494](../regions/columbia/tidal.toml#L494) | `channels[33]`<br>`top` | `8.5` |  |
+| [621](../regions/columbia/tidal.toml#L621) | `channels[32]`<br>`half_m` | `350` |  |
+| [622](../regions/columbia/tidal.toml#L622) | `channels[32]`<br>`top` | `7.5` |  |
 | | **`channels[34]`** | | See the note on `channels[1]`. |
-| [502](../regions/columbia/tidal.toml#L502) | `channels[34]`<br>`half_m` | `240` |  |
-| [503](../regions/columbia/tidal.toml#L503) | `channels[34]`<br>`bank_m` | `25` |  |
+| [636](../regions/columbia/tidal.toml#L636) | `channels[34]`<br>`half_m` | `250` |  |
+| [637](../regions/columbia/tidal.toml#L637) | `channels[34]`<br>`bank_m` | `30` |  |
+| [638](../regions/columbia/tidal.toml#L638) | `channels[34]`<br>`top` | `6.5` |  |
+| | **`channels[35]`** | | See the note on `channels[1]`. |
+| [646](../regions/columbia/tidal.toml#L646) | `channels[35]`<br>`half_m` | `180` |  |
+| [647](../regions/columbia/tidal.toml#L647) | `channels[35]`<br>`bank_m` | `25` |  |
+| [648](../regions/columbia/tidal.toml#L648) | `channels[35]`<br>`top` | `6.5` |  |
+| [649](../regions/columbia/tidal.toml#L649) | `channels[35]`<br>`bed_max` | `-2.2` | maximum accepted thalweg invert rejecting unpenetrated subaerial LiDAR water surface, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[36]`** | | See the note on `channels[1]`. |
+| [658](../regions/columbia/tidal.toml#L658) | `channels[36]`<br>`half_m` | `140` |  |
+| [659](../regions/columbia/tidal.toml#L659) | `channels[36]`<br>`bank_m` | `25` |  |
+| [660](../regions/columbia/tidal.toml#L660) | `channels[36]`<br>`top` | `6.5` |  |
+| [661](../regions/columbia/tidal.toml#L661) | `channels[36]`<br>`bed_max` | `-2.2` | maximum accepted thalweg invert rejecting bridge crossings, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[37]`** | | See the note on `channels[1]`. |
+| [670](../regions/columbia/tidal.toml#L670) | `channels[37]`<br>`half_m` | `90` |  |
+| [671](../regions/columbia/tidal.toml#L671) | `channels[37]`<br>`bank_m` | `20` |  |
+| [672](../regions/columbia/tidal.toml#L672) | `channels[37]`<br>`top` | `6.5` |  |
+| [673](../regions/columbia/tidal.toml#L673) | `channels[37]`<br>`bed_max` | `-2.2` | maximum accepted thalweg invert rejecting bridge crossings, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[38]`** | | See the note on `channels[1]`. |
+| [682](../regions/columbia/tidal.toml#L682) | `channels[38]`<br>`half_m` | `80` |  |
+| [683](../regions/columbia/tidal.toml#L683) | `channels[38]`<br>`bank_m` | `20` |  |
+| [684](../regions/columbia/tidal.toml#L684) | `channels[38]`<br>`top` | `6.5` |  |
+| [685](../regions/columbia/tidal.toml#L685) | `channels[38]`<br>`bed_max` | `-2.2` | maximum accepted thalweg invert rejecting SR-501 Erwin O. Rieger Memorial Hwy bridge deck, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[41]`** | | See the note on `channels[1]`. |
+| [706](../regions/columbia/tidal.toml#L706) | `channels[41]`<br>`half_m` | `90` |  |
+| [707](../regions/columbia/tidal.toml#L707) | `channels[41]`<br>`bank_m` | `20` |  |
+| [708](../regions/columbia/tidal.toml#L708) | `channels[41]`<br>`top` | `6.0` |  |
+| [709](../regions/columbia/tidal.toml#L709) | `channels[41]`<br>`bed_max` | `-2.5` | maximum accepted thalweg invert rejecting bridge decks and unpenetrated subaerial LiDAR water-surface flats, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[42]`** | | See the note on `channels[1]`. |
+| [718](../regions/columbia/tidal.toml#L718) | `channels[42]`<br>`top` | `8.0` |  |
+| | **`channels[43]`** | | See the note on `channels[1]`. |
+| [725](../regions/columbia/tidal.toml#L725) | `channels[43]`<br>`top` | `8.0` |  |
+| | **`channels[44]`** | | See the note on `channels[1]`. |
+| [733](../regions/columbia/tidal.toml#L733) | `channels[44]`<br>`half_m` | `300` |  |
+| [734](../regions/columbia/tidal.toml#L734) | `channels[44]`<br>`top` | `9.0` |  |
+| | **`channels[45]`** | | See the note on `channels[1]`. |
+| [742](../regions/columbia/tidal.toml#L742) | `channels[45]`<br>`top` | `9.5` |  |
+| | **`channels[46]`** | | See the note on `channels[1]`. |
+| [750](../regions/columbia/tidal.toml#L750) | `channels[46]`<br>`half_m` | `180` |  |
+| [751](../regions/columbia/tidal.toml#L751) | `channels[46]`<br>`bank_m` | `25` |  |
+| [752](../regions/columbia/tidal.toml#L752) | `channels[46]`<br>`top` | `9.5` |  |
+| [753](../regions/columbia/tidal.toml#L753) | `channels[46]`<br>`bed_max` | `-2.2` | maximum accepted thalweg invert rejecting SR-14 bridge deck, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[47]`** | | See the note on `channels[1]`. |
+| [761](../regions/columbia/tidal.toml#L761) | `channels[47]`<br>`top` | `10.0` |  |
+| | **`channels[51]`** | | See the note on `channels[1]`. |
+| [788](../regions/columbia/tidal.toml#L788) | `channels[51]`<br>`top` | `8.0` |  |
+| | **`channels[52]`** | | See the note on `channels[1]`. |
+| [797](../regions/columbia/tidal.toml#L797) | `channels[52]`<br>`half_m` | `250` |  |
+| [798](../regions/columbia/tidal.toml#L798) | `channels[52]`<br>`top` | `8.5` |  |
+| | **`channels[53]`** | | See the note on `channels[1]`. |
+| [806](../regions/columbia/tidal.toml#L806) | `channels[53]`<br>`half_m` | `240` |  |
+| [807](../regions/columbia/tidal.toml#L807) | `channels[53]`<br>`bank_m` | `25` |  |
+| | **`channels[54]`** | | See the note on `channels[1]`. |
+| [814](../regions/columbia/tidal.toml#L814) | `channels[54]`<br>`half_m` | `240` |  |
+| [815](../regions/columbia/tidal.toml#L815) | `channels[54]`<br>`bank_m` | `25` |  |
+| | **`channels[55]`** | | See the note on `channels[1]`. |
+| [823](../regions/columbia/tidal.toml#L823) | `channels[55]`<br>`half_m` | `120` |  |
+| [824](../regions/columbia/tidal.toml#L824) | `channels[55]`<br>`bank_m` | `20` |  |
+| [825](../regions/columbia/tidal.toml#L825) | `channels[55]`<br>`top` | `6.0` |  |
+| [826](../regions/columbia/tidal.toml#L826) | `channels[55]`<br>`bed_max` | `-2.5` | maximum accepted thalweg invert rejecting bridge decks and unpenetrated subaerial LiDAR water-surface flats, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`pools[1]`** | | ---- Single-Counted Storage Pools (Rule 2: net of modeled 1D channel footprint) ---- Note: Grays Bay (47.5 km2) and Cathlamet Bay (71.9 km2) are already captured bank-to-bank inside the wide CUDEM cross-sections of estuary-grays-north-* and estuary-cathlamet-prairie; attaching extra pools there would violate Rule 2 (double-counted tidal prism). |
+| [837](../regions/columbia/tidal.toml#L837) | `pools[1]`<br>`area_m2` | `40334795` | 44.0 km2 Baker Bay total footprint less 3.602 km2 Ilwaco/Chinook channel fairways = 40.398 km2 net intertidal flat ([ncei_cudem](references.md#ncei_cudem)) |
+| [838](../regions/columbia/tidal.toml#L838) | `pools[1]`<br>`bed` | `0.8` | upper intertidal Sand Island/Ilwaco mudflat elevation on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [839](../regions/columbia/tidal.toml#L839) | `pools[1]`<br>`opening_m2` | `1800` | Sand Island intertidal flat exchange opening, m2 (FDMR's choice) |
+| | **`pools[2]`** | | See the note on `pools[1]`. |
+| [845](../regions/columbia/tidal.toml#L845) | `pools[2]`<br>`area_m2` | `13486719` | 19.5 km2 Youngs Bay total footprint less 6.240 km2 Youngs/Lewis-Clark channel fairways = 13.260 km2 net intertidal flat ([ncei_cudem](references.md#ncei_cudem)) |
+| [846](../regions/columbia/tidal.toml#L846) | `pools[2]`<br>`bed` | `0.8` | upper intertidal Youngs Bay mudflat elevation on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [847](../regions/columbia/tidal.toml#L847) | `pools[2]`<br>`opening_m2` | `1500` | New Youngs Bay Bridge intertidal flat opening, m2 (FDMR's choice) |
+| | **`pools[3]`** | | See the note on `pools[1]`. |
+| [853](../regions/columbia/tidal.toml#L853) | `pools[3]`<br>`area_m2` | `11736371` | 13.0 km2 Sauvie Island Sturgeon Lake less 1.264 km2 channels = 11.736 km2 net ([ncei_cudem](references.md#ncei_cudem)) |
+| [854](../regions/columbia/tidal.toml#L854) | `pools[3]`<br>`bed` | `0.2` | shallow tidal floodplain lake bed on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [855](../regions/columbia/tidal.toml#L855) | `pools[3]`<br>`opening_m2` | `1800` | Gilbert River & Dairy Creek inlet throats, m2 (FDMR's choice) |
+| | **`pools[4]`** | | See the note on `pools[1]`. |
+| [861](../regions/columbia/tidal.toml#L861) | `pools[4]`<br>`area_m2` | `7607791` | 10.5 km2 USGS SIR 2014-5201 lake surface less 2.892 km2 channel footprint = 7.608 km2 net ([usgs_sir2014_5201](references.md#usgs_sir2014_5201)) |
+| [862](../regions/columbia/tidal.toml#L862) | `pools[4]`<br>`bed` | `0.3` | shallow ~1.2-1.5 m Vancouver Lake bed on NAVD88, m ([usgs_sir2014_5201](references.md#usgs_sir2014_5201)) |
+| [863](../regions/columbia/tidal.toml#L863) | `pools[4]`<br>`opening_m2` | `1500` | Lake River lake-head opening area, m2 (FDMR's choice) |
+| | **`gates[1]`** | | ---- Controlled Culverts & Date-Aware Connections ---- |
+| [870](../regions/columbia/tidal.toml#L870) | `gates[1]`<br>`width_m` | `3.66` | two 1.83-m (6-ft) diameter tide-gated culverts from Columbia into Vancouver Lake, m ([usgs_sir2014_5201](references.md#usgs_sir2014_5201)) |
+| [871](../regions/columbia/tidal.toml#L871) | `gates[1]`<br>`sill` | `-0.5` | culvert invert elevation on NAVD88, m ([usgs_sir2014_5201](references.md#usgs_sir2014_5201)) |
+| [872](../regions/columbia/tidal.toml#L872) | `gates[1]`<br>`height_m` | `1.83` | culvert barrel vertical opening, m ([usgs_sir2014_5201](references.md#usgs_sir2014_5201)) |
+| [873](../regions/columbia/tidal.toml#L873) | `gates[1]`<br>`coef` | `0.62` | submerged culvert orifice coefficient ([chow1959](references.md#chow1959)) |
+| | **`gates[2]`** | | See the note on `gates[1]`. |
+| [880](../regions/columbia/tidal.toml#L880) | `gates[2]`<br>`width_m` | `14.0` | reopened Nov 2018 Dairy Creek tidal channel/bridge throat, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [881](../regions/columbia/tidal.toml#L881) | `gates[2]`<br>`sill` | `0.2` | channel invert on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [882](../regions/columbia/tidal.toml#L882) | `gates[2]`<br>`height_m` | `5.5` | full tidal bankfull opening height, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [883](../regions/columbia/tidal.toml#L883) | `gates[2]`<br>`coef` | `0.85` | open channel/box throat discharge coefficient ([chow1959](references.md#chow1959)) |
+| [886](../regions/columbia/tidal.toml#L886) | `gates[2]`<br>`closed_windows[1].start_s` | `825638400` | Blocked by sediment deposited during the Feb 1996 flood until reopened 15 Nov 2018: |
+| [886](../regions/columbia/tidal.toml#L886) | `gates[2]`<br>`closed_windows[1].end_s` | `1542240000` | Blocked by sediment deposited during the Feb 1996 flood until reopened 15 Nov 2018: |
 
 ## Region rhine-meuse
 
@@ -505,9 +609,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [351](../regions/rhine-meuse/region.toml#L351) | `gauges[12]`<br>`channel.slope` | `9.35e-06` | measured: 155 m (152-160), slope Grave (below the weir) to Lith (above it); C: the Grave weir to Megen, 38-44 |
 | [351](../regions/rhine-meuse/region.toml#L351) | `gauges[12]`<br>`channel.chezy` | `41` | measured: 155 m (152-160), slope Grave (below the weir) to Lith (above it); C: the Grave weir to Megen, 38-44 |
 | | **`schedule`** | | This region's own cycle times, in UTC (fdmr_runner.schedule; staggered from the other regions' since 1 Dec 2026). It has no DSM2, Bay or coast, so an hourly cycle does all its 6-hourly work too (about 1.5 minutes). The nightly runs at 00:05 Amsterdam time in winter (CET; 01:05 in summer). |
-| [760](../regions/rhine-meuse/region.toml#L760) | `schedule`<br>`hourly.minute` | `50` |  |
-| [761](../regions/rhine-meuse/region.toml#L761) | `schedule`<br>`nightly.minute` | `5` |  |
-| [761](../regions/rhine-meuse/region.toml#L761) | `schedule`<br>`nightly.hours` | `[23]` |  |
+| [845](../regions/rhine-meuse/region.toml#L845) | `schedule`<br>`hourly.minute` | `50` |  |
+| [846](../regions/rhine-meuse/region.toml#L846) | `schedule`<br>`nightly.minute` | `5` |  |
+| [846](../regions/rhine-meuse/region.toml#L846) | `schedule`<br>`nightly.hours` | `[23]` |  |
 
 ### sea.toml
 
@@ -528,161 +632,300 @@ Every number the model is set with: in each region's settings and among the mode
 | [39](../regions/rhine-meuse/tidal.toml#L39) | `network`<br>`half_m` | `700` | a transect reaches this far either side of the line, m: wider than the widest river channel here (FDMR's choice) |
 | [40](../regions/rhine-meuse/tidal.toml#L40) | `network`<br>`step_m` | `20` | sampled every 20 m across (FDMR's choice: a channel 200 m wide has ten samples) |
 | [41](../regions/rhine-meuse/tidal.toml#L41) | `network`<br>`top` | `3.0` | sections' tables run to NAP +3 m, above the highest tides in the window checked (FDMR's choice) |
-| [42](../regions/rhine-meuse/tidal.toml#L42) | `network`<br>`dt_s` | `300` | the solver's time step, s (FDMR's choice) |
-| [43](../regions/rhine-meuse/tidal.toml#L43) | `network`<br>`theta` | `0.6` | the scheme's time weighting, as DWR's HYDRO runs ([dsm2](references.md#dsm2)) |
-| [55](../regions/rhine-meuse/tidal.toml#L55) | `network`<br>`manning` | `0.026` | Manning's n, one for every channel: empirical, fitted to the tide measured at the stations below (the RMSE with each station's mean removed, the median over the stations, the mean over three fortnights: 21 Feb, 16 May and 30 Oct 2026, Lobith's median 4655, 1318 and 648 m3/s; n tried 0.020-0.038), and judged on three other fortnights, held out (7 Mar, 5 Sep and 13 Nov 2026; tools/validation/rhine_meuse_tidal), the stations marked held_out never used. 0.026 and 0.028 fit alike (0.0547 and 0.0550 m), within the usual 0.020-0.026 for these channels at its low end. Until 1 Dec 2026 it was 0.038, fitted on one fortnight to the network without the storage and the Hartelkanaal (#153): weakly held, the tide's RMSE 0.062-0.067 m for n from 0.026 to 0.038. |
-| | **`salt`** | | Chloride on the network's own water (fdmr_plugins.open_network.salt, the transport block of #124). The sea's: Hoek van Holland's measured chloride, the mean over its sensors' depths (2.5, 4.5 and 9 m down), at both the Nieuwe Waterweg's mouth, at the Hartelkanaal's sea end on the Beerkanaal, and outside the Haringvliet sluices (no station outside the sluices gave readings in Nov 2026). The rivers': 107 mg/L, Kinderdijk's 5th percentile over 30 Oct-13 Nov 2026, the river's own water there between the salt's pulses (Rijkswaterstaat measures no live chloride upstream). One dispersion length for every channel: empirical, fitted on the training fortnights' chloride and checked on the held-out ones (tools/validation/rhine_meuse_tidal); 3 km until 1 Dec 2026, fitted on one fortnight to the network before #153. |
-| [69](../regions/rhine-meuse/tidal.toml#L69) | `salt`<br>`cell_m` | `500` |  |
-| [70](../regions/rhine-meuse/tidal.toml#L70) | `salt`<br>`dispersion_m` | `2000` | fitted: of 1, 2, 3 and 5 km, the lowest mean over the training fortnights of their median RMSE of chloride |
-| [72](../regions/rhine-meuse/tidal.toml#L72) | `salt`<br>`rivers.hagestein.value` | `107` |  |
-| [72](../regions/rhine-meuse/tidal.toml#L72) | `salt`<br>`rivers.gorinchem.value` | `107` |  |
-| [72](../regions/rhine-meuse/tidal.toml#L72) | `salt`<br>`rivers.heusden.value` | `107` |  |
-| [72](../regions/rhine-meuse/tidal.toml#L72) | `salt`<br>`rivers.ketelmeer.value` | `107` |  |
+| [42](../regions/rhine-meuse/tidal.toml#L42) | `network`<br>`bed_max` | `-2.3` | maximum accepted thalweg invert rejecting intertidal sandflat edge outliers on shipping channels, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [43](../regions/rhine-meuse/tidal.toml#L43) | `network`<br>`dt_s` | `300` | the solver's time step, s (FDMR's choice) |
+| [44](../regions/rhine-meuse/tidal.toml#L44) | `network`<br>`theta` | `0.6` | the scheme's time weighting, as DWR's HYDRO runs ([dsm2](references.md#dsm2)) |
+| [56](../regions/rhine-meuse/tidal.toml#L56) | `network`<br>`manning` | `0.026` | Manning's n, one for every channel: empirical, fitted to the tide measured at the stations below (the RMSE with each station's mean removed, the median over the stations, the mean over three fortnights: 21 Feb, 16 May and 30 Oct 2026, Lobith's median 4655, 1318 and 648 m3/s; n tried 0.020-0.038), and judged on three other fortnights, held out (7 Mar, 5 Sep and 13 Nov 2026; tools/validation/rhine_meuse_tidal), the stations marked held_out never used. 0.026 and 0.028 fit alike (0.0547 and 0.0550 m), within the usual 0.020-0.026 for these channels at its low end. Until 1 Dec 2026 it was 0.038, fitted on one fortnight to the network without the storage and the Hartelkanaal (#153): weakly held, the tide's RMSE 0.062-0.067 m for n from 0.026 to 0.038. |
+| | **`salt`** | | Chloride on the network's own water (fdmr_plugins.open_network.salt, the transport block of #124; longitudinal ship-survey CTD benchmark in [wur_saltisolutions2022](references.md#wur_saltisolutions2022)). The sea's: Hoek van Holland's measured chloride, the mean over its sensors' depths (2.5, 4.5 and 9 m down), at both the Nieuwe Waterweg's mouth, at the Hartelkanaal's sea end on the Beerkanaal, and outside the Haringvliet sluices (no station outside the sluices gave readings in Nov 2026). The rivers': 107 mg/L, Kinderdijk's 5th percentile over 30 Oct-13 Nov 2026, the river's own water there between the salt's pulses (Rijkswaterstaat measures no live chloride upstream). One dispersion length for every channel: empirical, fitted on the training fortnights' chloride and checked on the held-out ones (tools/validation/rhine_meuse_tidal); 3 km until 1 Dec 2026, fitted on one fortnight to the network before #153. |
+| [70](../regions/rhine-meuse/tidal.toml#L70) | `salt`<br>`cell_m` | `500` |  |
+| [71](../regions/rhine-meuse/tidal.toml#L71) | `salt`<br>`dispersion_m` | `2000` | fitted: of 1, 2, 3 and 5 km, the lowest mean over the training fortnights of their median RMSE of chloride |
+| [73](../regions/rhine-meuse/tidal.toml#L73) | `salt`<br>`rivers.hagestein.value` | `107` |  |
+| [73](../regions/rhine-meuse/tidal.toml#L73) | `salt`<br>`rivers.gorinchem.value` | `107` |  |
+| [73](../regions/rhine-meuse/tidal.toml#L73) | `salt`<br>`rivers.heusden.value` | `107` |  |
+| [73](../regions/rhine-meuse/tidal.toml#L73) | `salt`<br>`rivers.ketelmeer.value` | `107` |  |
 | | **`junctions[9]`** | | See the note on `junctions[1]`. |
-| [128](../regions/rhine-meuse/tidal.toml#L128) | `junctions[9]`<br>`inflow.lag_h` | `27` | The Waal's discharge at Millingen, 27 h later: its travel time to Gorinchem, from the lag of Tiel's flow behind Millingen's (12-18 h over 46.5 km, the best correlation of their 6-hour changes over Jan-Oct 2026, Rijkswaterstaat's readings) scaled to the 83.4 km to Gorinchem. Tiel's own discharge was out for 8 days in Nov 2026; Millingen's is the Waal reach's release. |
+| [129](../regions/rhine-meuse/tidal.toml#L129) | `junctions[9]`<br>`inflow.lag_h` | `27` | The Waal's discharge at Millingen, 27 h later: its travel time to Gorinchem, from the lag of Tiel's flow behind Millingen's (12-18 h over 46.5 km, the best correlation of their 6-hour changes over Jan-Oct 2026, Rijkswaterstaat's readings) scaled to the 83.4 km to Gorinchem. Tiel's own discharge was out for 8 days in Nov 2026; Millingen's is the Waal reach's release. |
 | | **`junctions[15]`** | | See the note on `junctions[1]`. |
-| [165](../regions/rhine-meuse/tidal.toml#L165) | `junctions[15]`<br>`inflow[1].scale` | `-1` | The Volkerak's water, let out of the Hollandsch Diep through the Volkeraksluizen at Willemstad, 2 km south: Rijkswaterstaat's measured discharge through its two openings (#195; until 1 Dec 2026 left out, as LPH'84's 50 m3/s). The Volkerak itself is not modelled: none of its levels gives readings (Dinteloord, checked 1 Dec 2026). |
-| [165](../regions/rhine-meuse/tidal.toml#L165) | `junctions[15]`<br>`inflow[2].scale` | `-1` | The Volkerak's water, let out of the Hollandsch Diep through the Volkeraksluizen at Willemstad, 2 km south: Rijkswaterstaat's measured discharge through its two openings (#195; until 1 Dec 2026 left out, as LPH'84's 50 m3/s). The Volkerak itself is not modelled: none of its levels gives readings (Dinteloord, checked 1 Dec 2026). |
+| [166](../regions/rhine-meuse/tidal.toml#L166) | `junctions[15]`<br>`inflow[1].scale` | `-1` | The Volkerak's water, let out of the Hollandsch Diep through the Volkeraksluizen at Willemstad, 2 km south: Rijkswaterstaat's measured discharge through its two openings (#195; until 1 Dec 2026 left out, as LPH'84's 50 m3/s). The Volkerak itself is not modelled: none of its levels gives readings (Dinteloord, checked 1 Dec 2026). |
+| [166](../regions/rhine-meuse/tidal.toml#L166) | `junctions[15]`<br>`inflow[2].scale` | `-1` | The Volkerak's water, let out of the Hollandsch Diep through the Volkeraksluizen at Willemstad, 2 km south: Rijkswaterstaat's measured discharge through its two openings (#195; until 1 Dec 2026 left out, as LPH'84's 50 m3/s). The Volkerak itself is not modelled: none of its levels gives readings (Dinteloord, checked 1 Dec 2026). |
 | | **`channels[10]`** | | Surveyed in strips by Rijkswaterstaat (1 Dec 2026), one transect with a hole of about 180 m down its middle, joined by gap_m. The canal and the Hollandsche IJssel are narrower than the default transect: theirs reach 250 and 150 m either side, so as not to reach the wide water they join. |
-| [285](../regions/rhine-meuse/tidal.toml#L285) | `channels[10]`<br>`gap_m` | `200` |  |
-| [286](../regions/rhine-meuse/tidal.toml#L286) | `channels[10]`<br>`half_m` | `250` |  |
-| [287](../regions/rhine-meuse/tidal.toml#L287) | `channels[10]`<br>`step_m` | `10` |  |
+| [286](../regions/rhine-meuse/tidal.toml#L286) | `channels[10]`<br>`gap_m` | `200` |  |
+| [287](../regions/rhine-meuse/tidal.toml#L287) | `channels[10]`<br>`half_m` | `250` |  |
+| [288](../regions/rhine-meuse/tidal.toml#L288) | `channels[10]`<br>`step_m` | `10` |  |
 | | **`channels[11]`** | | See the note on `channels[1]`. |
-| [295](../regions/rhine-meuse/tidal.toml#L295) | `channels[11]`<br>`half_m` | `150` |  |
-| [296](../regions/rhine-meuse/tidal.toml#L296) | `channels[11]`<br>`step_m` | `10` |  |
+| [296](../regions/rhine-meuse/tidal.toml#L296) | `channels[11]`<br>`half_m` | `150` |  |
+| [297](../regions/rhine-meuse/tidal.toml#L297) | `channels[11]`<br>`step_m` | `10` |  |
 | | **`channels[19]`** | | See the note on `channels[1]`. |
-| [345](../regions/rhine-meuse/tidal.toml#L345) | `channels[19]`<br>`half_m` | `1500` |  |
-| [346](../regions/rhine-meuse/tidal.toml#L346) | `channels[19]`<br>`step_m` | `50` |  |
+| [346](../regions/rhine-meuse/tidal.toml#L346) | `channels[19]`<br>`half_m` | `1500` |  |
+| [347](../regions/rhine-meuse/tidal.toml#L347) | `channels[19]`<br>`step_m` | `50` |  |
 | | **`channels[20]`** | | See the note on `channels[1]`. |
-| [353](../regions/rhine-meuse/tidal.toml#L353) | `channels[20]`<br>`half_m` | `1500` |  |
-| [354](../regions/rhine-meuse/tidal.toml#L354) | `channels[20]`<br>`step_m` | `50` |  |
+| [354](../regions/rhine-meuse/tidal.toml#L354) | `channels[20]`<br>`half_m` | `1500` |  |
+| [355](../regions/rhine-meuse/tidal.toml#L355) | `channels[20]`<br>`step_m` | `50` |  |
 | | **`channels[22]`** | | The Haringvliet runs either side of the island of Tiengemeten: two channels. |
-| [369](../regions/rhine-meuse/tidal.toml#L369) | `channels[22]`<br>`half_m` | `2500` |  |
-| [370](../regions/rhine-meuse/tidal.toml#L370) | `channels[22]`<br>`step_m` | `50` |  |
+| [370](../regions/rhine-meuse/tidal.toml#L370) | `channels[22]`<br>`half_m` | `2500` |  |
+| [371](../regions/rhine-meuse/tidal.toml#L371) | `channels[22]`<br>`step_m` | `50` |  |
 | | **`channels[23]`** | | See the note on `channels[1]`. |
-| [377](../regions/rhine-meuse/tidal.toml#L377) | `channels[23]`<br>`half_m` | `2500` |  |
-| [378](../regions/rhine-meuse/tidal.toml#L378) | `channels[23]`<br>`step_m` | `50` |  |
+| [378](../regions/rhine-meuse/tidal.toml#L378) | `channels[23]`<br>`half_m` | `2500` |  |
+| [379](../regions/rhine-meuse/tidal.toml#L379) | `channels[23]`<br>`step_m` | `50` |  |
 | | **`channels[24]`** | | See the note on `channels[1]`. |
-| [385](../regions/rhine-meuse/tidal.toml#L385) | `channels[24]`<br>`half_m` | `2500` |  |
-| [386](../regions/rhine-meuse/tidal.toml#L386) | `channels[24]`<br>`step_m` | `50` |  |
+| [386](../regions/rhine-meuse/tidal.toml#L386) | `channels[24]`<br>`half_m` | `2500` |  |
+| [387](../regions/rhine-meuse/tidal.toml#L387) | `channels[24]`<br>`step_m` | `50` |  |
 | | **`channels[25]`** | | See the note on `channels[1]`. |
-| [393](../regions/rhine-meuse/tidal.toml#L393) | `channels[25]`<br>`half_m` | `2500` |  |
-| [394](../regions/rhine-meuse/tidal.toml#L394) | `channels[25]`<br>`step_m` | `50` |  |
+| [394](../regions/rhine-meuse/tidal.toml#L394) | `channels[25]`<br>`half_m` | `2500` |  |
+| [395](../regions/rhine-meuse/tidal.toml#L395) | `channels[25]`<br>`step_m` | `50` |  |
 | | **`pools[1]`** | | Pools (#153; fdmr_runner.network_build): water beside the channels that stores the tide but carries little through it, each joined to a junction through an opening passing C sqrt(2 g dh) (`opening_m2`, C: the openings' area times their discharge coefficient). Its surface: the area of Kadaster's TOP10NL water polygons ([pdok_top10nl](references.md#pdok_top10nl)) with their centre in its `bbox` (west, south, east, north), of the uses and tide in `water` (TOP10NL's harbour basins reached by the tide, by default), less those in the network's own channels. Taken as standing walls (quays, steep creek banks: the area the same at every level), each holding the tide as one level, a well-mixed water for the salt.  The openings: FDMR's choice, wide enough that the head across one is under a millimetre as the tide fills it (a basin of 5 km2 rising 1.8 m in 6 hours takes about 400 m3/s, which 5000 m2 passes on 0.3 mm). A basin's real mouths are wider than that, or many. |
-| [415](../regions/rhine-meuse/tidal.toml#L415) | `pools[1]`<br>`opening_m2` | `5000` |  |
+| [416](../regions/rhine-meuse/tidal.toml#L416) | `pools[1]`<br>`opening_m2` | `5000` |  |
 | | **`pools[2]`** | | See the note on `pools[1]`. |
-| [421](../regions/rhine-meuse/tidal.toml#L421) | `pools[2]`<br>`opening_m2` | `5000` |  |
+| [422](../regions/rhine-meuse/tidal.toml#L422) | `pools[2]`<br>`opening_m2` | `5000` |  |
 | | **`pools[3]`** | | The Biesbosch's tidal creeks and basins beside the Nieuwe Merwede and the Amer, split at 4.79 E between the Nieuwe Merwede's two ends. |
-| [430](../regions/rhine-meuse/tidal.toml#L430) | `pools[3]`<br>`opening_m2` | `5000` |  |
+| [431](../regions/rhine-meuse/tidal.toml#L431) | `pools[3]`<br>`opening_m2` | `5000` |  |
 | | **`pools[4]`** | | See the note on `pools[1]`. |
-| [437](../regions/rhine-meuse/tidal.toml#L437) | `pools[4]`<br>`opening_m2` | `5000` |  |
+| [438](../regions/rhine-meuse/tidal.toml#L438) | `pools[4]`<br>`opening_m2` | `5000` |  |
 | | **`gates[1]`** | | Gates (fdmr_math::saint_venant::Gate, the device laws as DSM2's; [dsm2](references.md#dsm2)): each joins two junctions, its devices' settings set each step by its rule (fdmr_plugins.open_network.rules).  The Haringvliet sluices: 17 openings, each 56.5 m wide (Rijkswaterstaat, [rws_haringvlietsluizen](references.md#rws_haringvlietsluizen)). Operated by the discharge programme LPH'84 (Rijkswaterstaat 1984, [rws1984lph](references.md#rws1984lph), p. 6 and appendix 2): the opening is set from the Rhine's discharge at Lobith a day to a day and a half before, and passes water only out to sea, only while the sea is lower than the Haringvliet: closed below 1100 m3/s (but for culverts of about 10 m3/s, left out), 25 m2 to 1700 m3/s, then the area of appendix 2's curve (read off it, +-50 m2), fully open from 9500 m3/s. Since 2019 the sluices also stand ajar on the flood tide (the Kier, Kierbesluit; [paalvast2016kier](references.md#paalvast2016kier), section 2.1, a-h): from 1500 m3/s, the flood opening up to that table's maxima ("tot maximaal", p. 8). Not represented: the Kier's larger ebb openings between 1400 and 3000 m3/s, given only as a figure.  The Kier's salt limit (#195): the Kierbesluit fixes that the salt may not pass the line Spui-Middelharnis, and the Kier is run to keep it there ([paalvast2016kier](references.md#paalvast2016kier), p. 10); the water board's account of the protocol is that the Kier shuts when the limit is threatened ([nieuweoogst2018kier](references.md#nieuweoogst2018kier)). So the flood opening is shut while the chloride carried at the line (at Middelharnis's measuring buoy and off the Spui's mouth) is at or above 150 mg/L, the norm for the fresh-water intake at the Bernisse behind it (de Vries 2014, as Deltares cites it, [tiessen2016haringvliet](references.md#tiessen2016haringvliet)): no open text of the protocol gives its own threshold (the water board's "100 milligram" names no unit, and is below the rivers' own chloride here). From 1 Dec 2026; before, the flood opening was the table's maximum whenever the sea stood higher, and the network carried far too much salt behind the sluices (Stellendam's median 7977 against 758 mg/L, 7-21 Mar 2026). The sill at NAP -5.5 m: LPH'84's full opening, about 5600 m2 over the 960.5 m, is 5.8 m deep at the mean level of about NAP +0.3 m. The flow coefficient 0.6: a sluice gate's in free flow (Chow 1959, ch. 17, [chow1959](references.md#chow1959)). |
-| [476](../regions/rhine-meuse/tidal.toml#L476) | `gates[1]`<br>`width_m` | `960.5` |  |
-| [477](../regions/rhine-meuse/tidal.toml#L477) | `gates[1]`<br>`sill` | `-5.5` |  |
-| [478](../regions/rhine-meuse/tidal.toml#L478) | `gates[1]`<br>`coef` | `0.6` |  |
-| [480](../regions/rhine-meuse/tidal.toml#L480) | `gates[1]`<br>`discharge.lag_h` | `[24, 36]` |  |
-| [481](../regions/rhine-meuse/tidal.toml#L481) | `gates[1]`<br>`ebb_area` | `[[1100, 25], [1700, 25], [2000, 100], [2500, 330], [3000, 600], [3500, 900], [4000, 1200], [5000, 1520], [6000, 1850], [7000, 2200], [8000, 2750], [9000, 3500], [9500, 4500], [9501, 5600]]` |  |
-| [482](../regions/rhine-meuse/tidal.toml#L482) | `gates[1]`<br>`flood_area` | `[[1500, 123], [1800, 302], [2800, 401], [3000, 700], [3600, 900], [4200, 1100], [4400, 1200]]` |  |
-| [483](../regions/rhine-meuse/tidal.toml#L483) | `gates[1]`<br>`salt_limit.chloride` | `150` |  |
+| [477](../regions/rhine-meuse/tidal.toml#L477) | `gates[1]`<br>`width_m` | `960.5` |  |
+| [478](../regions/rhine-meuse/tidal.toml#L478) | `gates[1]`<br>`sill` | `-5.5` |  |
+| [479](../regions/rhine-meuse/tidal.toml#L479) | `gates[1]`<br>`coef` | `0.6` |  |
+| [481](../regions/rhine-meuse/tidal.toml#L481) | `gates[1]`<br>`discharge.lag_h` | `[24, 36]` |  |
+| [482](../regions/rhine-meuse/tidal.toml#L482) | `gates[1]`<br>`ebb_area` | `[[1100, 25], [1700, 25], [2000, 100], [2500, 330], [3000, 600], [3500, 900], [4000, 1200], [5000, 1520], [6000, 1850], [7000, 2200], [8000, 2750], [9000, 3500], [9500, 4500], [9501, 5600]]` |  |
+| [483](../regions/rhine-meuse/tidal.toml#L483) | `gates[1]`<br>`flood_area` | `[[1500, 123], [1800, 302], [2800, 401], [3000, 700], [3600, 900], [4200, 1100], [4400, 1200]]` |  |
+| [484](../regions/rhine-meuse/tidal.toml#L484) | `gates[1]`<br>`salt_limit.chloride` | `150` |  |
 | | **`gates[2]`** | | The Maeslant barrier: open, its two sides one water, until the water at Rotterdam reaches NAP +3.0 m or at Dordrecht NAP +2.9 m, its closing levels (Rijkswaterstaat, [rws_maeslantkering](references.md#rws_maeslantkering)); then shut until the sea falls below the river behind it. |
-| [493](../regions/rhine-meuse/tidal.toml#L493) | `gates[2]`<br>`width_m` | `360` |  |
-| [494](../regions/rhine-meuse/tidal.toml#L494) | `gates[2]`<br>`sill` | `-17.0` |  |
-| [495](../regions/rhine-meuse/tidal.toml#L495) | `gates[2]`<br>`coef` | `1.0` |  |
-| [497](../regions/rhine-meuse/tidal.toml#L497) | `gates[2]`<br>`close_at[1].level` | `3.0` |  |
-| [497](../regions/rhine-meuse/tidal.toml#L497) | `gates[2]`<br>`close_at[2].level` | `2.9` |  |
+| [494](../regions/rhine-meuse/tidal.toml#L494) | `gates[2]`<br>`width_m` | `360` |  |
+| [495](../regions/rhine-meuse/tidal.toml#L495) | `gates[2]`<br>`sill` | `-17.0` |  |
+| [496](../regions/rhine-meuse/tidal.toml#L496) | `gates[2]`<br>`coef` | `1.0` |  |
+| [498](../regions/rhine-meuse/tidal.toml#L498) | `gates[2]`<br>`close_at[1].level` | `3.0` |  |
+| [498](../regions/rhine-meuse/tidal.toml#L498) | `gates[2]`<br>`close_at[2].level` | `2.9` |  |
 | | **`stations[21]`** | | See the note on `stations[1]`. |
-| [657](../regions/rhine-meuse/tidal.toml#L657) | `stations[21]`<br>`off_m` | `2500` | in the Haringvliet's southern water, 2.2 km off the channel's line, beyond its surveyed sections |
+| [658](../regions/rhine-meuse/tidal.toml#L658) | `stations[21]`<br>`off_m` | `2500` | in the Haringvliet's southern water, 2.2 km off the channel's line, beyond its surveyed sections |
 | | **`channels[26]`** | | See the note on `channels[1]`. |
-| [713](../regions/rhine-meuse/tidal.toml#L713) | `channels[26]`<br>`half_m` | `4000` |  |
-| [714](../regions/rhine-meuse/tidal.toml#L714) | `channels[26]`<br>`step_m` | `50` |  |
+| [714](../regions/rhine-meuse/tidal.toml#L714) | `channels[26]`<br>`half_m` | `4000` |  |
+| [715](../regions/rhine-meuse/tidal.toml#L715) | `channels[26]`<br>`step_m` | `50` |  |
 | | **`channels[27]`** | | See the note on `channels[1]`. |
-| [721](../regions/rhine-meuse/tidal.toml#L721) | `channels[27]`<br>`half_m` | `4000` |  |
-| [722](../regions/rhine-meuse/tidal.toml#L722) | `channels[27]`<br>`step_m` | `50` |  |
+| [722](../regions/rhine-meuse/tidal.toml#L722) | `channels[27]`<br>`half_m` | `4000` |  |
+| [723](../regions/rhine-meuse/tidal.toml#L723) | `channels[27]`<br>`step_m` | `50` |  |
 | | **`channels[28]`** | | See the note on `channels[1]`. |
-| [730](../regions/rhine-meuse/tidal.toml#L730) | `channels[28]`<br>`half_m` | `4000` |  |
-| [731](../regions/rhine-meuse/tidal.toml#L731) | `channels[28]`<br>`step_m` | `50` |  |
+| [731](../regions/rhine-meuse/tidal.toml#L731) | `channels[28]`<br>`half_m` | `4000` |  |
+| [732](../regions/rhine-meuse/tidal.toml#L732) | `channels[28]`<br>`step_m` | `50` |  |
 | | **`channels[29]`** | | See the note on `channels[1]`. |
-| [738](../regions/rhine-meuse/tidal.toml#L738) | `channels[29]`<br>`half_m` | `3000` |  |
-| [739](../regions/rhine-meuse/tidal.toml#L739) | `channels[29]`<br>`step_m` | `50` |  |
+| [739](../regions/rhine-meuse/tidal.toml#L739) | `channels[29]`<br>`half_m` | `3000` |  |
+| [740](../regions/rhine-meuse/tidal.toml#L740) | `channels[29]`<br>`step_m` | `50` |  |
 | | **`stations[23]`** | | See the note on `stations[1]`. |
-| [745](../regions/rhine-meuse/tidal.toml#L745) | `stations[23]`<br>`off_m` | `5000` | on the south shore, 5 km from the fairway in the same water |
+| [746](../regions/rhine-meuse/tidal.toml#L746) | `stations[23]`<br>`off_m` | `5000` | on the south shore, 5 km from the fairway in the same water |
 | | **`stations[25]`** | | See the note on `stations[1]`. |
-| [758](../regions/rhine-meuse/tidal.toml#L758) | `stations[25]`<br>`off_m` | `4000` |  |
+| [759](../regions/rhine-meuse/tidal.toml#L759) | `stations[25]`<br>`off_m` | `4000` |  |
 | | **`stations[26]`** | | See the note on `stations[1]`. |
-| [766](../regions/rhine-meuse/tidal.toml#L766) | `stations[26]`<br>`off_m` | `3000` |  |
+| [767](../regions/rhine-meuse/tidal.toml#L767) | `stations[26]`<br>`off_m` | `3000` |  |
 | | **`stations[27]`** | | See the note on `stations[1]`. |
-| [773](../regions/rhine-meuse/tidal.toml#L773) | `stations[27]`<br>`off_m` | `5000` | As in `stations[23]`: on the south shore, 5 km from the fairway in the same water |
+| [774](../regions/rhine-meuse/tidal.toml#L774) | `stations[27]`<br>`off_m` | `5000` | As in `stations[23]`: on the south shore, 5 km from the fairway in the same water |
 | | **`junctions[30]`** | | ---- Central & Northern Dutch Canals, IJsselmeer/Markermeer & Randmeren (v1.5) ---- Appended after junctions 1..29 so existing river-to-tidal handoff node numbers (hagestein = 6, gorinchem = 9, heusden = 14) remain unchanged, while `ketelmeer` becomes `node = 30` for the IJssel's handoff. Lock separations at Beatrixsluis (Nieuwegein), Bernhardsluis (Tiel), Gouda, Oranjesluizen, and Noordersluis (IJmuiden) are preserved so zero unregulated flow is diverted from the Lek or Waal. |
-| [788](../regions/rhine-meuse/tidal.toml#L788) | `junctions[30]`<br>`inflow.lag_h` | `18` |  |
+| [789](../regions/rhine-meuse/tidal.toml#L789) | `junctions[30]`<br>`inflow.lag_h` | `18` |  |
 | | **`channels[30]`** | | See the note on `channels[1]`. |
-| [900](../regions/rhine-meuse/tidal.toml#L900) | `channels[30]`<br>`half_m` | `400` |  |
-| [901](../regions/rhine-meuse/tidal.toml#L901) | `channels[30]`<br>`step_m` | `15` |  |
+| [1011](../regions/rhine-meuse/tidal.toml#L1011) | `channels[30]`<br>`half_m` | `400` |  |
+| [1012](../regions/rhine-meuse/tidal.toml#L1012) | `channels[30]`<br>`step_m` | `15` |  |
 | | **`channels[31]`** | | See the note on `channels[1]`. |
-| [906](../regions/rhine-meuse/tidal.toml#L906) | `channels[31]`<br>`coords` | `[[5.72, 52.587]]` |  |
-| [909](../regions/rhine-meuse/tidal.toml#L909) | `channels[31]`<br>`half_m` | `1200` |  |
-| [910](../regions/rhine-meuse/tidal.toml#L910) | `channels[31]`<br>`step_m` | `30` |  |
+| [1020](../regions/rhine-meuse/tidal.toml#L1020) | `channels[31]`<br>`half_m` | `1200` |  |
+| [1021](../regions/rhine-meuse/tidal.toml#L1021) | `channels[31]`<br>`step_m` | `30` |  |
 | | **`channels[32]`** | | See the note on `channels[1]`. |
-| [916](../regions/rhine-meuse/tidal.toml#L916) | `channels[32]`<br>`coords` | `[[5.545, 52.568]]` |  |
-| [919](../regions/rhine-meuse/tidal.toml#L919) | `channels[32]`<br>`half_m` | `1500` |  |
-| [920](../regions/rhine-meuse/tidal.toml#L920) | `channels[32]`<br>`step_m` | `40` |  |
+| [1030](../regions/rhine-meuse/tidal.toml#L1030) | `channels[32]`<br>`half_m` | `1500` |  |
+| [1031](../regions/rhine-meuse/tidal.toml#L1031) | `channels[32]`<br>`step_m` | `40` |  |
 | | **`channels[33]`** | | See the note on `channels[1]`. |
-| [926](../regions/rhine-meuse/tidal.toml#L926) | `channels[33]`<br>`coords` | `[[5.31, 52.485], [5.17, 52.435], [5.055, 52.398]]` |  |
-| [929](../regions/rhine-meuse/tidal.toml#L929) | `channels[33]`<br>`half_m` | `1500` |  |
-| [930](../regions/rhine-meuse/tidal.toml#L930) | `channels[33]`<br>`step_m` | `40` |  |
+| [1040](../regions/rhine-meuse/tidal.toml#L1040) | `channels[33]`<br>`half_m` | `1500` |  |
+| [1041](../regions/rhine-meuse/tidal.toml#L1041) | `channels[33]`<br>`step_m` | `40` |  |
 | | **`channels[34]`** | | See the note on `channels[1]`. |
-| [936](../regions/rhine-meuse/tidal.toml#L936) | `channels[34]`<br>`coords` | `[[5.785, 52.555], [5.835, 52.495], [5.775, 52.425], [5.695, 52.385]]` |  |
-| [939](../regions/rhine-meuse/tidal.toml#L939) | `channels[34]`<br>`half_m` | `600` |  |
-| [940](../regions/rhine-meuse/tidal.toml#L940) | `channels[34]`<br>`step_m` | `25` |  |
+| [1050](../regions/rhine-meuse/tidal.toml#L1050) | `channels[34]`<br>`half_m` | `1500` |  |
+| [1051](../regions/rhine-meuse/tidal.toml#L1051) | `channels[34]`<br>`step_m` | `40` |  |
 | | **`channels[35]`** | | See the note on `channels[1]`. |
-| [946](../regions/rhine-meuse/tidal.toml#L946) | `channels[35]`<br>`coords` | `[[5.525, 52.315], [5.435, 52.265], [5.325, 52.275], [5.245, 52.295]]` |  |
-| [949](../regions/rhine-meuse/tidal.toml#L949) | `channels[35]`<br>`half_m` | `600` |  |
-| [950](../regions/rhine-meuse/tidal.toml#L950) | `channels[35]`<br>`step_m` | `25` |  |
+| [1060](../regions/rhine-meuse/tidal.toml#L1060) | `channels[35]`<br>`half_m` | `1500` |  |
+| [1061](../regions/rhine-meuse/tidal.toml#L1061) | `channels[35]`<br>`step_m` | `40` |  |
 | | **`channels[36]`** | | See the note on `channels[1]`. |
-| [956](../regions/rhine-meuse/tidal.toml#L956) | `channels[36]`<br>`coords` | `[[5.085, 52.338], [5.02, 52.365]]` |  |
-| [959](../regions/rhine-meuse/tidal.toml#L959) | `channels[36]`<br>`half_m` | `800` |  |
-| [960](../regions/rhine-meuse/tidal.toml#L960) | `channels[36]`<br>`step_m` | `25` |  |
+| [1070](../regions/rhine-meuse/tidal.toml#L1070) | `channels[36]`<br>`half_m` | `1200` |  |
+| [1071](../regions/rhine-meuse/tidal.toml#L1071) | `channels[36]`<br>`step_m` | `40` |  |
 | | **`channels[37]`** | | See the note on `channels[1]`. |
-| [969](../regions/rhine-meuse/tidal.toml#L969) | `channels[37]`<br>`half_m` | `200` |  |
-| [970](../regions/rhine-meuse/tidal.toml#L970) | `channels[37]`<br>`step_m` | `10` |  |
+| [1080](../regions/rhine-meuse/tidal.toml#L1080) | `channels[37]`<br>`half_m` | `300` |  |
+| [1081](../regions/rhine-meuse/tidal.toml#L1081) | `channels[37]`<br>`step_m` | `15` |  |
 | | **`channels[38]`** | | See the note on `channels[1]`. |
-| [978](../regions/rhine-meuse/tidal.toml#L978) | `channels[38]`<br>`half_m` | `200` |  |
-| [979](../regions/rhine-meuse/tidal.toml#L979) | `channels[38]`<br>`step_m` | `10` |  |
+| [1090](../regions/rhine-meuse/tidal.toml#L1090) | `channels[38]`<br>`half_m` | `350` |  |
+| [1091](../regions/rhine-meuse/tidal.toml#L1091) | `channels[38]`<br>`step_m` | `15` |  |
 | | **`channels[39]`** | | See the note on `channels[1]`. |
-| [988](../regions/rhine-meuse/tidal.toml#L988) | `channels[39]`<br>`half_m` | `200` |  |
-| [989](../regions/rhine-meuse/tidal.toml#L989) | `channels[39]`<br>`step_m` | `10` |  |
+| [1100](../regions/rhine-meuse/tidal.toml#L1100) | `channels[39]`<br>`half_m` | `160` |  |
+| [1101](../regions/rhine-meuse/tidal.toml#L1101) | `channels[39]`<br>`step_m` | `10` |  |
 | | **`channels[40]`** | | See the note on `channels[1]`. |
-| [998](../regions/rhine-meuse/tidal.toml#L998) | `channels[40]`<br>`half_m` | `180` |  |
-| [999](../regions/rhine-meuse/tidal.toml#L999) | `channels[40]`<br>`step_m` | `10` |  |
+| [1110](../regions/rhine-meuse/tidal.toml#L1110) | `channels[40]`<br>`half_m` | `120` |  |
+| [1111](../regions/rhine-meuse/tidal.toml#L1111) | `channels[40]`<br>`step_m` | `10` |  |
 | | **`channels[41]`** | | See the note on `channels[1]`. |
-| [1005](../regions/rhine-meuse/tidal.toml#L1005) | `channels[41]`<br>`coords` | `[[4.925, 52.379], [4.896, 52.388]]` |  |
-| [1008](../regions/rhine-meuse/tidal.toml#L1008) | `channels[41]`<br>`half_m` | `350` |  |
-| [1009](../regions/rhine-meuse/tidal.toml#L1009) | `channels[41]`<br>`step_m` | `15` |  |
+| [1120](../regions/rhine-meuse/tidal.toml#L1120) | `channels[41]`<br>`half_m` | `90` |  |
+| [1121](../regions/rhine-meuse/tidal.toml#L1121) | `channels[41]`<br>`step_m` | `10` |  |
 | | **`channels[42]`** | | See the note on `channels[1]`. |
-| [1018](../regions/rhine-meuse/tidal.toml#L1018) | `channels[42]`<br>`half_m` | `350` |  |
-| [1019](../regions/rhine-meuse/tidal.toml#L1019) | `channels[42]`<br>`step_m` | `15` |  |
+| [1130](../regions/rhine-meuse/tidal.toml#L1130) | `channels[42]`<br>`half_m` | `120` |  |
+| [1131](../regions/rhine-meuse/tidal.toml#L1131) | `channels[42]`<br>`step_m` | `10` |  |
 | | **`channels[43]`** | | See the note on `channels[1]`. |
-| [1025](../regions/rhine-meuse/tidal.toml#L1025) | `channels[43]`<br>`coords` | `[[4.582, 52.4645]]` |  |
-| [1028](../regions/rhine-meuse/tidal.toml#L1028) | `channels[43]`<br>`half_m` | `350` |  |
-| [1029](../regions/rhine-meuse/tidal.toml#L1029) | `channels[43]`<br>`step_m` | `15` |  |
+| [1140](../regions/rhine-meuse/tidal.toml#L1140) | `channels[43]`<br>`half_m` | `120` |  |
+| [1141](../regions/rhine-meuse/tidal.toml#L1141) | `channels[43]`<br>`step_m` | `10` |  |
 | | **`channels[44]`** | | See the note on `channels[1]`. |
-| [1038](../regions/rhine-meuse/tidal.toml#L1038) | `channels[44]`<br>`half_m` | `120` |  |
-| [1039](../regions/rhine-meuse/tidal.toml#L1039) | `channels[44]`<br>`step_m` | `10` |  |
+| [1150](../regions/rhine-meuse/tidal.toml#L1150) | `channels[44]`<br>`half_m` | `110` |  |
+| [1151](../regions/rhine-meuse/tidal.toml#L1151) | `channels[44]`<br>`step_m` | `10` |  |
 | | **`channels[45]`** | | See the note on `channels[1]`. |
-| [1048](../regions/rhine-meuse/tidal.toml#L1048) | `channels[45]`<br>`half_m` | `100` |  |
-| [1049](../regions/rhine-meuse/tidal.toml#L1049) | `channels[45]`<br>`step_m` | `10` |  |
+| [1160](../regions/rhine-meuse/tidal.toml#L1160) | `channels[45]`<br>`half_m` | `100` |  |
+| [1161](../regions/rhine-meuse/tidal.toml#L1161) | `channels[45]`<br>`step_m` | `10` |  |
 | | **`channels[46]`** | | See the note on `channels[1]`. |
-| [1058](../regions/rhine-meuse/tidal.toml#L1058) | `channels[46]`<br>`half_m` | `120` |  |
-| [1059](../regions/rhine-meuse/tidal.toml#L1059) | `channels[46]`<br>`step_m` | `10` |  |
+| [1170](../regions/rhine-meuse/tidal.toml#L1170) | `channels[46]`<br>`half_m` | `3200` |  |
+| [1171](../regions/rhine-meuse/tidal.toml#L1171) | `channels[46]`<br>`step_m` | `50` |  |
 | | **`channels[47]`** | | See the note on `channels[1]`. |
-| [1065](../regions/rhine-meuse/tidal.toml#L1065) | `channels[47]`<br>`coords` | `[[4.478, 52.1695], [4.452, 52.1785]]` |  |
-| [1068](../regions/rhine-meuse/tidal.toml#L1068) | `channels[47]`<br>`half_m` | `120` |  |
-| [1069](../regions/rhine-meuse/tidal.toml#L1069) | `channels[47]`<br>`step_m` | `10` |  |
+| [1180](../regions/rhine-meuse/tidal.toml#L1180) | `channels[47]`<br>`half_m` | `2800` |  |
+| [1181](../regions/rhine-meuse/tidal.toml#L1181) | `channels[47]`<br>`step_m` | `50` |  |
+| | **`channels[48]`** | | See the note on `channels[1]`. |
+| [1190](../regions/rhine-meuse/tidal.toml#L1190) | `channels[48]`<br>`half_m` | `2600` |  |
+| [1191](../regions/rhine-meuse/tidal.toml#L1191) | `channels[48]`<br>`step_m` | `50` |  |
+| | **`channels[49]`** | | See the note on `channels[1]`. |
+| [1200](../regions/rhine-meuse/tidal.toml#L1200) | `channels[49]`<br>`half_m` | `600` |  |
+| [1201](../regions/rhine-meuse/tidal.toml#L1201) | `channels[49]`<br>`step_m` | `25` |  |
+| | **`channels[50]`** | | See the note on `channels[1]`. |
+| [1210](../regions/rhine-meuse/tidal.toml#L1210) | `channels[50]`<br>`half_m` | `600` |  |
+| [1211](../regions/rhine-meuse/tidal.toml#L1211) | `channels[50]`<br>`step_m` | `25` |  |
+| | **`channels[51]`** | | See the note on `channels[1]`. |
+| [1220](../regions/rhine-meuse/tidal.toml#L1220) | `channels[51]`<br>`half_m` | `800` |  |
+| [1221](../regions/rhine-meuse/tidal.toml#L1221) | `channels[51]`<br>`step_m` | `25` |  |
+| | **`channels[52]`** | | See the note on `channels[1]`. |
+| [1230](../regions/rhine-meuse/tidal.toml#L1230) | `channels[52]`<br>`half_m` | `200` |  |
+| [1231](../regions/rhine-meuse/tidal.toml#L1231) | `channels[52]`<br>`step_m` | `10` |  |
+| | **`channels[53]`** | | See the note on `channels[1]`. |
+| [1239](../regions/rhine-meuse/tidal.toml#L1239) | `channels[53]`<br>`half_m` | `200` |  |
+| [1240](../regions/rhine-meuse/tidal.toml#L1240) | `channels[53]`<br>`step_m` | `10` |  |
+| | **`channels[54]`** | | See the note on `channels[1]`. |
+| [1249](../regions/rhine-meuse/tidal.toml#L1249) | `channels[54]`<br>`half_m` | `200` |  |
+| [1250](../regions/rhine-meuse/tidal.toml#L1250) | `channels[54]`<br>`step_m` | `10` |  |
+| | **`channels[55]`** | | See the note on `channels[1]`. |
+| [1259](../regions/rhine-meuse/tidal.toml#L1259) | `channels[55]`<br>`half_m` | `180` |  |
+| [1260](../regions/rhine-meuse/tidal.toml#L1260) | `channels[55]`<br>`step_m` | `10` |  |
+| | **`channels[56]`** | | See the note on `channels[1]`. |
+| [1269](../regions/rhine-meuse/tidal.toml#L1269) | `channels[56]`<br>`half_m` | `350` |  |
+| [1270](../regions/rhine-meuse/tidal.toml#L1270) | `channels[56]`<br>`step_m` | `15` |  |
+| | **`channels[57]`** | | See the note on `channels[1]`. |
+| [1279](../regions/rhine-meuse/tidal.toml#L1279) | `channels[57]`<br>`half_m` | `350` |  |
+| [1280](../regions/rhine-meuse/tidal.toml#L1280) | `channels[57]`<br>`step_m` | `15` |  |
+| | **`channels[58]`** | | See the note on `channels[1]`. |
+| [1289](../regions/rhine-meuse/tidal.toml#L1289) | `channels[58]`<br>`half_m` | `350` |  |
+| [1290](../regions/rhine-meuse/tidal.toml#L1290) | `channels[58]`<br>`step_m` | `15` |  |
+| | **`channels[59]`** | | See the note on `channels[1]`. |
+| [1299](../regions/rhine-meuse/tidal.toml#L1299) | `channels[59]`<br>`half_m` | `120` |  |
+| [1300](../regions/rhine-meuse/tidal.toml#L1300) | `channels[59]`<br>`step_m` | `10` |  |
+| | **`channels[60]`** | | See the note on `channels[1]`. |
+| [1309](../regions/rhine-meuse/tidal.toml#L1309) | `channels[60]`<br>`half_m` | `100` |  |
+| [1310](../regions/rhine-meuse/tidal.toml#L1310) | `channels[60]`<br>`step_m` | `10` |  |
+| | **`channels[61]`** | | See the note on `channels[1]`. |
+| [1319](../regions/rhine-meuse/tidal.toml#L1319) | `channels[61]`<br>`half_m` | `120` |  |
+| [1320](../regions/rhine-meuse/tidal.toml#L1320) | `channels[61]`<br>`step_m` | `10` |  |
+| | **`channels[62]`** | | See the note on `channels[1]`. |
+| [1329](../regions/rhine-meuse/tidal.toml#L1329) | `channels[62]`<br>`half_m` | `120` |  |
+| [1330](../regions/rhine-meuse/tidal.toml#L1330) | `channels[62]`<br>`step_m` | `10` |  |
 | | **`stations[28]`** | | See the note on `stations[1]`. |
-| [1076](../regions/rhine-meuse/tidal.toml#L1076) | `stations[28]`<br>`off_m` | `2000` |  |
+| [1337](../regions/rhine-meuse/tidal.toml#L1337) | `stations[28]`<br>`off_m` | `2000` |  |
 | | **`stations[29]`** | | See the note on `stations[1]`. |
-| [1083](../regions/rhine-meuse/tidal.toml#L1083) | `stations[29]`<br>`off_m` | `2500` | As in `stations[21]`: in the Haringvliet's southern water, 2.2 km off the channel's line, beyond its surveyed sections |
+| [1344](../regions/rhine-meuse/tidal.toml#L1344) | `stations[29]`<br>`off_m` | `2500` | As in `stations[21]`: in the Haringvliet's southern water, 2.2 km off the channel's line, beyond its surveyed sections |
 | | **`stations[30]`** | | See the note on `stations[1]`. |
-| [1090](../regions/rhine-meuse/tidal.toml#L1090) | `stations[30]`<br>`off_m` | `2000` |  |
+| [1351](../regions/rhine-meuse/tidal.toml#L1351) | `stations[30]`<br>`off_m` | `2000` |  |
+| | **`stations[31]`** | | See the note on `stations[1]`. |
+| [1359](../regions/rhine-meuse/tidal.toml#L1359) | `stations[31]`<br>`off_m` | `1500` |  |
+| | **`stations[32]`** | | See the note on `stations[1]`. |
+| [1366](../regions/rhine-meuse/tidal.toml#L1366) | `stations[32]`<br>`off_m` | `2000` |  |
+| | **`stations[33]`** | | See the note on `stations[1]`. |
+| [1374](../regions/rhine-meuse/tidal.toml#L1374) | `stations[33]`<br>`off_m` | `2000` |  |
+| | **`stations[34]`** | | See the note on `stations[1]`. |
+| [1382](../regions/rhine-meuse/tidal.toml#L1382) | `stations[34]`<br>`off_m` | `2500` | As in `stations[21]`: in the Haringvliet's southern water, 2.2 km off the channel's line, beyond its surveyed sections |
+| | **`stations[35]`** | | See the note on `stations[1]`. |
+| [1389](../regions/rhine-meuse/tidal.toml#L1389) | `stations[35]`<br>`off_m` | `2000` |  |
+| | **`stations[36]`** | | See the note on `stations[1]`. |
+| [1396](../regions/rhine-meuse/tidal.toml#L1396) | `stations[36]`<br>`off_m` | `2000` |  |
+| | **`stations[37]`** | | See the note on `stations[1]`. |
+| [1403](../regions/rhine-meuse/tidal.toml#L1403) | `stations[37]`<br>`off_m` | `2000` |  |
+| | **`stations[38]`** | | See the note on `stations[1]`. |
+| [1410](../regions/rhine-meuse/tidal.toml#L1410) | `stations[38]`<br>`off_m` | `2000` |  |
+| | **`stations[39]`** | | See the note on `stations[1]`. |
+| [1417](../regions/rhine-meuse/tidal.toml#L1417) | `stations[39]`<br>`off_m` | `3000` |  |
+| | **`pools[5]`** | | ---- Single-Counted Dutch Lake & Basin Storage Pools (Rule 2) ---- Ketelmeer-Vossemeer footprint queried directly from Kadaster TOP10NL water polygons, automatically subtracting modeled Keteldiep & Ketelmeer channel banks: |
+| [1428](../regions/rhine-meuse/tidal.toml#L1428) | `pools[5]`<br>`bed` | `-3.1` | mean Ketelmeer basin bed on NAP, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1429](../regions/rhine-meuse/tidal.toml#L1429) | `pools[5]`<br>`opening_m2` | `8000` | open lake exchange across Ketelbrug & Keteldiep fairway, m2 (FDMR's choice) |
+| | **`pools[6]`** | | Zwarte Meer inland of Balgstuw Ramspol: Rijkswaterstaat's 17.0 km2 open lake less 1.288 km2 modeled Ramsgeul/Zwarte Meer fairway = 15.712 km2 net (NOT 52 km2!): |
+| [1437](../regions/rhine-meuse/tidal.toml#L1437) | `pools[6]`<br>`area_m2` | `15712000` | 17.0 km2 RWS Zwarte Meer less 1.288 km2 fairway = 15.712 km2 net ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1438](../regions/rhine-meuse/tidal.toml#L1438) | `pools[6]`<br>`bed` | `-2.5` | shallow Zwarte Meer bed on NAP, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1439](../regions/rhine-meuse/tidal.toml#L1439) | `pools[6]`<br>`opening_m2` | `4000` | Ramsgeul lateral exchange opening, m2 (FDMR's choice) |
+| | **`pools[7]`** | | IJsselmeer: Rijkswaterstaat's 1,100.0 km2 whole-lake surface less 138.139 km2 modeled IJsselmeer fairways (flevoland + den-oever + kornwerderzand + lemmer) = 961.861 km2 net, partitioned south-to-north across Houtribdijk (321.861 km2), Den Oever (320.00 km2), and Kornwerderzand (320.00 km2): |
+| [1449](../regions/rhine-meuse/tidal.toml#L1449) | `pools[7]`<br>`area_m2` | `321861000` | southern share of 961.861 km2 net IJsselmeer surface, m2 ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1450](../regions/rhine-meuse/tidal.toml#L1450) | `pools[7]`<br>`bed` | `-4.5` | mean IJsselmeer bed on NAP, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1451](../regions/rhine-meuse/tidal.toml#L1451) | `pools[7]`<br>`opening_m2` | `25000` | wide open-lake lateral exchange, m2 (FDMR's choice) |
+| | **`pools[8]`** | | See the note on `pools[1]`. |
+| [1457](../regions/rhine-meuse/tidal.toml#L1457) | `pools[8]`<br>`area_m2` | `320000000` | northwestern share of 961.861 km2 net IJsselmeer surface, m2 ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1458](../regions/rhine-meuse/tidal.toml#L1458) | `pools[8]`<br>`bed` | `-4.5` | mean IJsselmeer bed on NAP, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1459](../regions/rhine-meuse/tidal.toml#L1459) | `pools[8]`<br>`opening_m2` | `25000` | wide open-lake exchange toward Stevinsluizen, m2 (FDMR's choice) |
+| | **`pools[9]`** | | See the note on `pools[1]`. |
+| [1465](../regions/rhine-meuse/tidal.toml#L1465) | `pools[9]`<br>`area_m2` | `320000000` | northeastern share of 961.861 km2 net IJsselmeer surface, m2 ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1466](../regions/rhine-meuse/tidal.toml#L1466) | `pools[9]`<br>`bed` | `-4.5` | mean IJsselmeer bed on NAP, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1467](../regions/rhine-meuse/tidal.toml#L1467) | `pools[9]`<br>`opening_m2` | `25000` | wide open-lake exchange toward Lorentzsluizen, m2 (FDMR's choice) |
+| | **`pools[10]`** | | Markermeer & IJmeer: Rijkswaterstaat's 700.0 km2 whole-lake surface less 7.249 km2 modeled Markermeer/IJmeer fairways = 692.751 km2 net: |
+| [1475](../regions/rhine-meuse/tidal.toml#L1475) | `pools[10]`<br>`area_m2` | `392751000` | northern share of 692.751 km2 net Markermeer surface, m2 ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1476](../regions/rhine-meuse/tidal.toml#L1476) | `pools[10]`<br>`bed` | `-3.6` | mean Markermeer bed on NAP, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1477](../regions/rhine-meuse/tidal.toml#L1477) | `pools[10]`<br>`opening_m2` | `20000` | wide open-lake lateral exchange, m2 (FDMR's choice) |
+| | **`pools[11]`** | | See the note on `pools[1]`. |
+| [1483](../regions/rhine-meuse/tidal.toml#L1483) | `pools[11]`<br>`area_m2` | `300000000` | southern share of 692.751 km2 net Markermeer surface, m2 ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1484](../regions/rhine-meuse/tidal.toml#L1484) | `pools[11]`<br>`bed` | `-3.4` | mean IJmeer/southern Markermeer bed on NAP, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1485](../regions/rhine-meuse/tidal.toml#L1485) | `pools[11]`<br>`opening_m2` | `20000` | wide open-lake exchange at Buiten-IJ, m2 (FDMR's choice) |
+| | **`gates[3]`** | | ---- v1.6 Controlled Lake Sluices & Storm-Surge Barriers ---- |
+| [1492](../regions/rhine-meuse/tidal.toml#L1492) | `gates[3]`<br>`width_m` | `180.0` | three 5-barrel Stevinsluizen complexes at Den Oever (15 x 12 m), m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1493](../regions/rhine-meuse/tidal.toml#L1493) | `gates[3]`<br>`sill` | `-4.4` | sluice sill elevation on NAP, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1494](../regions/rhine-meuse/tidal.toml#L1494) | `gates[3]`<br>`coef` | `0.65` | submerged gravity discharge sluice coefficient ([chow1959](references.md#chow1959)) |
+| [1496](../regions/rhine-meuse/tidal.toml#L1496) | `gates[3]`<br>`winter_level` | `-0.4` | RWS IJsselmeer winter target level (Oct-Mar) on NAP, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1497](../regions/rhine-meuse/tidal.toml#L1497) | `gates[3]`<br>`summer_level` | `-0.2` | RWS IJsselmeer summer target level (Apr-Sep) on NAP, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1498](../regions/rhine-meuse/tidal.toml#L1498) | `gates[3]`<br>`band_m` | `0.08` | proportional opening ramp above target level, m (FDMR's choice) |
+| | **`gates[4]`** | | See the note on `gates[1]`. |
+| [1504](../regions/rhine-meuse/tidal.toml#L1504) | `gates[4]`<br>`width_m` | `120.0` | two 5-barrel Lorentzsluizen complexes at Kornwerderzand (10 x 12 m), m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1505](../regions/rhine-meuse/tidal.toml#L1505) | `gates[4]`<br>`sill` | `-4.4` | sluice sill elevation on NAP, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1506](../regions/rhine-meuse/tidal.toml#L1506) | `gates[4]`<br>`coef` | `0.65` | submerged gravity discharge sluice coefficient ([chow1959](references.md#chow1959)) |
+| [1508](../regions/rhine-meuse/tidal.toml#L1508) | `gates[4]`<br>`winter_level` | `-0.4` | RWS IJsselmeer winter target level on NAP, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1509](../regions/rhine-meuse/tidal.toml#L1509) | `gates[4]`<br>`summer_level` | `-0.2` | RWS IJsselmeer summer target level on NAP, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1510](../regions/rhine-meuse/tidal.toml#L1510) | `gates[4]`<br>`band_m` | `0.08` | proportional opening ramp above target level, m (FDMR's choice) |
+| | **`gates[5]`** | | See the note on `gates[1]`. |
+| [1516](../regions/rhine-meuse/tidal.toml#L1516) | `gates[5]`<br>`width_m` | `72.0` | Houtribsluizen (Lelystad) + Krabbersgatsluizen (Enkhuizen) discharge width, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1517](../regions/rhine-meuse/tidal.toml#L1517) | `gates[5]`<br>`sill` | `-4.0` | sluice sill on NAP, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1518](../regions/rhine-meuse/tidal.toml#L1518) | `gates[5]`<br>`coef` | `0.62` | sluice flow coefficient ([chow1959](references.md#chow1959)) |
+| [1520](../regions/rhine-meuse/tidal.toml#L1520) | `gates[5]`<br>`winter_level` | `-0.4` | IJsselmeer-to-Markermeer winter flushing threshold on NAP, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1521](../regions/rhine-meuse/tidal.toml#L1521) | `gates[5]`<br>`summer_level` | `-0.2` | summer target level on NAP, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1522](../regions/rhine-meuse/tidal.toml#L1522) | `gates[5]`<br>`band_m` | `0.06` | control band, m (FDMR's choice) |
+| | **`gates[6]`** | | See the note on `gates[1]`. |
+| [1528](../regions/rhine-meuse/tidal.toml#L1528) | `gates[6]`<br>`width_m` | `36.0` | Schellingwoude/Oranjesluizen flushing opening into Het IJ / Noordzeekanaal, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1529](../regions/rhine-meuse/tidal.toml#L1529) | `gates[6]`<br>`sill` | `-4.2` | sill on NAP, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1530](../regions/rhine-meuse/tidal.toml#L1530) | `gates[6]`<br>`coef` | `0.62` | sluice discharge coefficient ([chow1959](references.md#chow1959)) |
+| [1532](../regions/rhine-meuse/tidal.toml#L1532) | `gates[6]`<br>`winter_level` | `-0.4` | Markermeer winter target level on NAP, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1533](../regions/rhine-meuse/tidal.toml#L1533) | `gates[6]`<br>`summer_level` | `-0.2` | Markermeer summer target level on NAP, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1534](../regions/rhine-meuse/tidal.toml#L1534) | `gates[6]`<br>`band_m` | `0.06` | control band, m (FDMR's choice) |
+| | **`gates[7]`** | | See the note on `gates[1]`. |
+| [1540](../regions/rhine-meuse/tidal.toml#L1540) | `gates[7]`<br>`width_m` | `80.0` | IJmuiden Spuisluis + Gemaal gravity/pumped discharge complex width, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1541](../regions/rhine-meuse/tidal.toml#L1541) | `gates[7]`<br>`sill` | `-5.8` | sill on NAP, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1542](../regions/rhine-meuse/tidal.toml#L1542) | `gates[7]`<br>`coef` | `0.65` | sluice discharge coefficient ([chow1959](references.md#chow1959)) |
+| [1544](../regions/rhine-meuse/tidal.toml#L1544) | `gates[7]`<br>`target_level` | `-0.4` | Noordzeekanaal year-round RWS target level on NAP, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1545](../regions/rhine-meuse/tidal.toml#L1545) | `gates[7]`<br>`band_m` | `0.06` | control band, m (FDMR's choice) |
+| | **`gates[8]`** | | See the note on `gates[1]`. |
+| [1551](../regions/rhine-meuse/tidal.toml#L1551) | `gates[8]`<br>`width_m` | `24.0` | Koning Willem-Alexander Uitwateringssluizen at Katwijk aan Zee, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1552](../regions/rhine-meuse/tidal.toml#L1552) | `gates[8]`<br>`sill` | `-3.2` | sill on NAP, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1553](../regions/rhine-meuse/tidal.toml#L1553) | `gates[8]`<br>`coef` | `0.62` | sluice discharge coefficient ([chow1959](references.md#chow1959)) |
+| [1555](../regions/rhine-meuse/tidal.toml#L1555) | `gates[8]`<br>`target_level` | `-0.6` | Rijnland boezem target level on NAP, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1556](../regions/rhine-meuse/tidal.toml#L1556) | `gates[8]`<br>`band_m` | `0.05` | control band, m (FDMR's choice) |
+| | **`gates[9]`** | | See the note on `gates[1]`. |
+| [1562](../regions/rhine-meuse/tidal.toml#L1562) | `gates[9]`<br>`width_m` | `18.0` | Helsdeur / Koopvaardersschutsluis discharge complex at Den Helder, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1563](../regions/rhine-meuse/tidal.toml#L1563) | `gates[9]`<br>`sill` | `-3.5` | sill on NAP, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1564](../regions/rhine-meuse/tidal.toml#L1564) | `gates[9]`<br>`coef` | `0.62` | sluice discharge coefficient ([chow1959](references.md#chow1959)) |
+| [1566](../regions/rhine-meuse/tidal.toml#L1566) | `gates[9]`<br>`target_level` | `-0.5` | Schermerboezem / Noordhollandsch Kanaal target level on NAP, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1567](../regions/rhine-meuse/tidal.toml#L1567) | `gates[9]`<br>`band_m` | `0.05` | control band, m (FDMR's choice) |
+| | **`gates[10]`** | | See the note on `gates[1]`. |
+| [1573](../regions/rhine-meuse/tidal.toml#L1573) | `gates[10]`<br>`width_m` | `16.0` | Spaarndam boezem discharge sluice from Rijnland into Noordzeekanaal, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1574](../regions/rhine-meuse/tidal.toml#L1574) | `gates[10]`<br>`sill` | `-3.0` | sill on NAP, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1575](../regions/rhine-meuse/tidal.toml#L1575) | `gates[10]`<br>`coef` | `0.6` | sluice discharge coefficient ([chow1959](references.md#chow1959)) |
+| [1577](../regions/rhine-meuse/tidal.toml#L1577) | `gates[10]`<br>`target_level` | `-0.6` | Rijnland boezem target level on NAP, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1578](../regions/rhine-meuse/tidal.toml#L1578) | `gates[10]`<br>`band_m` | `0.05` | control band, m (FDMR's choice) |
+| | **`gates[11]`** | | See the note on `gates[1]`. |
+| [1584](../regions/rhine-meuse/tidal.toml#L1584) | `gates[11]`<br>`width_m` | `240.0` | three 80 m inflatable barrier spans at Balgstuw Ramspol, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1585](../regions/rhine-meuse/tidal.toml#L1585) | `gates[11]`<br>`sill` | `-4.65` | barrier sill on NAP, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1586](../regions/rhine-meuse/tidal.toml#L1586) | `gates[11]`<br>`coef` | `1.0` | full open fairway when deflated ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [1588](../regions/rhine-meuse/tidal.toml#L1588) | `gates[11]`<br>`close_at[1].level` | `0.5` | closes at NAP +0.50 m Ketelmeer surge ([rws_vaarwegen](references.md#rws_vaarwegen)) |
 
 ## Region sf-bay-delta
 
@@ -2079,7 +2322,6 @@ Every number the model is set with: in each region's settings and among the mode
 | | **`model_bed`** | | The model's own bed (the Bay reach's coarse mesh, depth_m) set against the survey. NOAA's SFBOFS gives its depth below mean sea level; MSL is 0.969 m above NAVD88 at the Gate ([noaa_coops_datums](references.md#noaa_coops_datums)), so the survey's depth below NAVD88 less 0.969 m is its depth below the model's datum. Triangles whose mean bed differs by more than the margin are drawn: 2 m, twice that datum offset, and about the height of the sand waves at the Gate ([barnard2006](references.md#barnard2006)). |
 | [60](../regions/sf-bay-delta/seabed.toml#L60) | `model_bed`<br>`to_model_datum_m` | `-0.969` |  |
 | [61](../regions/sf-bay-delta/seabed.toml#L61) | `model_bed`<br>`margin_m` | `2.0` |  |
-| [62](../regions/sf-bay-delta/seabed.toml#L62) | `model_bed`<br>`zoom` | `12` | the survey read at 30 m pixels: a mesh node stands for hundreds of metres of bed |
 | [76](../regions/sf-bay-delta/seabed.toml#L76) | `sources[1]`<br>`resolution_m` | `2` |  |
 | [94](../regions/sf-bay-delta/seabed.toml#L94) | `sources[2]`<br>`resolution_m` | `2` |  |
 | [105](../regions/sf-bay-delta/seabed.toml#L105) | `sources[3]`<br>`resolution_m` | `10` |  |

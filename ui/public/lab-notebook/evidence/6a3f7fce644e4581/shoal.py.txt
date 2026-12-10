@@ -470,7 +470,11 @@ class TransientBranchedSalinity1D:
                     ds_up = float(self.s_psu[i_up2] - self.s_psu[i_land]) if qf >= 0.0 else float(self.s_psu[i_sea] - self.s_psu[i_up2])
                     r_slope = ds_up / ds_face
                     phi = max(0.0, min(1.0, r_slope))
-                    f_anti = 0.5 * abs(qf) * (1.0 - cfl_f) * phi * ds_face * (1.0 if qf < 0.0 else -1.0)
+                    # Both ds_face = S[i_land] - S[i_sea] and the rhs update (-f_anti on i_sea,
+                    # +f_anti on i_land) are oriented in (i_sea -> i_land):
+                    # - landward flow (qf < 0, donor i_sea): S_face = S_sea + 0.5*(1-cfl)*phi*ds_face -> f_anti = +0.5*|qf|*(1-cfl)*phi*ds_face
+                    # - seaward flow  (qf > 0, donor i_land): S_face = S_land - 0.5*(1-cfl)*phi*ds_face -> less salt leaves i_land for i_sea -> f_anti = +0.5*|qf|*(1-cfl)*phi*ds_face
+                    f_anti = 0.5 * abs(qf) * (1.0 - cfl_f) * phi * ds_face
                     # Conservative opposite-sign contribution across face (i_sea -> i_land):
                     f_max = 0.45 * min(float(vol_old[i_sea]) * float(self.s_psu[i_sea]), float(vol_old[i_land]) * float(self.s_psu[i_land])) / dt_s
                     f_anti = max(-f_max, min(f_max, f_anti))

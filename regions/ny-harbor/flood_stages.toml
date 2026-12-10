@@ -1,0 +1,8 @@
+# Flood stages on New York-New Jersey Harbor and the tidal Hudson (#302), for
+# fdmr_runner.flood. Data only; datum NAVD88 throughout.
+
+[level_datums]
+tidal = { datum = "NAVD88", source = "ref:ncei_cudem" }
+
+[gaps]
+tidal = "Coastal flood stages at The Battery (BATN6), Sandy Hook (SDHN4) and Kings Point (KPTN6) are evaluated directly on NAVD88 once the region's first runner cycle publishes."

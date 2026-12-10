@@ -210,12 +210,68 @@ def drive(region_dir: Path, name: str, series, start: int, steps: int, manning: 
         read[(src["site"], quantity)] = rows
         return on_steps(times, rows, f"{src['site']} {quantity}", GAP_S[quantity])
 
+    def get_catchment_runoff(src: dict) -> np.ndarray:
+        """Storm runoff + baseflow (m3/s) for an ungauged catchment driven by precipitation."""
+        from fdmr_plugins.river_routing import runoff as rr_runoff
+
+        cat = src["catchment"]
+        base_q = float(cat.get("base_m3_s", 0.0))
+        q_name = src.get("quantity", "precipitation")
+        spin_s = 10 * 86_400
+        t_start_h = (int(times[0]) - spin_s) // 3600 * 3600
+        t_end_h = (int(times[-1]) + 3600) // 3600 * 3600
+        n_hours = max(1, (t_end_h - t_start_h) // 3600)
+        rows = series(src["source"], src["site"], q_name, t_start_h - 86_400, t_end_h + 86_400)
+        rain_h = np.zeros(n_hours, dtype=float)
+        if rows:
+            if q_name == "precipitation_24h":
+                for rt, rv in rows:
+                    if rv is not None and math.isfinite(rv) and rv >= 0.0:
+                        i0 = max(0, (int(rt) - 86_400 - t_start_h) // 3600)
+                        i1 = min(n_hours, (int(rt) - t_start_h) // 3600)
+                        if i0 < i1:
+                            rain_h[i0:i1] = float(rv) / 24.0
+            else:
+                for rt, rv in rows:
+                    if rv is not None and math.isfinite(rv) and rv >= 0.0:
+                        ih = (int(rt) - 3600 - t_start_h) // 3600
+                        if 0 <= ih < n_hours:
+                            rain_h[ih] += float(rv)
+        elif not src.get("optional", False):
+            raise ValueError(f"{src['site']} {q_name}: no precipitation readings for catchment runoff")
+        else:
+            notes.append(f"{src['site']} {q_name}: no precipitation readings; catchment held at baseflow ({base_q:.1f} m3/s)")
+
+        s_mm = rr_runoff.retention_mm(float(cat["cn_avg"]))
+        ro_mm = rr_runoff.storm_runoff(rain_h.tolist(), lambda _i: s_mm)
+        lag_h = float(cat["lag_h"]) if "lag_h" in cat else rr_runoff.lag_hours(
+            float(cat["flow_length_m"]), float(cat["slope_pct"]), float(cat["cn_avg"])
+        )
+        q_storm = np.asarray(rr_runoff.flow_m3s(ro_mm, float(cat["area_km2"]), lag_h, step_h=1.0), dtype=float)
+        q_tot = q_storm + base_q
+        if "max_flow_m3_s" in cat:
+            cap = float(cat["max_flow_m3_s"])
+            queued_m3 = 0.0
+            capped = np.zeros_like(q_tot)
+            for idx_h, qh in enumerate(q_tot):
+                avail_m3_s = qh + queued_m3 / 3600.0
+                sent = min(cap, avail_m3_s)
+                queued_m3 = max(0.0, (avail_m3_s - sent) * 3600.0)
+                capped[idx_h] = sent
+            q_tot = capped
+        hr_times = t_start_h + 3600.0 * np.arange(n_hours, dtype=float)
+        read[(src["site"], q_name)] = rows
+        return np.interp(times.astype(float), hr_times, q_tot)
+
     stage, inflow = [], []
     for j in cfg["junctions"]:
         if "stage" in j:
             stage.append((node[j["id"]], get(j["stage"], "water_level")[1:].tolist()))
         if "inflow" in j:
-            q = sum(float(src.get("scale", 1.0)) * get(src, "discharge") for src in inflows(j))
+            q = sum(
+                float(src.get("scale", 1.0)) * (get_catchment_runoff(src) if "catchment" in src else get(src, "discharge"))
+                for src in inflows(j)
+            )
             inflow.append((node[j["id"]], (theta * q[1:] + (1 - theta) * q[:-1]).tolist()))
     notes.insert(0, f"levels set at {len(stage)} junctions and river discharges at {len(inflow)}, from their stations' readings")
 
@@ -224,20 +280,60 @@ def drive(region_dir: Path, name: str, series, start: int, steps: int, manning: 
         rule = gate_rules.make(g, series, times)
         gates.append(Gate(g["id"], node[g["from"]], node[g["to"]], g, rule.devices(), rule))
 
-    z0 = float(np.mean([np.mean(s[: max(1, int(86_400 / dt))]) for _, s in stage])) if stage else 0.0
+    z0_global = float(np.mean([np.mean(s[: max(1, int(86_400 / dt))]) for _, s in stage])) if stage else 0.0
+    # Group nodes into open-water components at t=0 (channels plus open storm barriers,
+    # excluding discharge/target-level sluices) so sluice-regulated lakes and canal boezems
+    # start at their sluices' target level rather than mean sea level.
+    parent = list(range(len(junctions)))
+
+    def _find(x: int) -> int:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    def _union(a: int, b: int) -> None:
+        ra, rb = _find(a), _find(b)
+        if ra != rb:
+            parent[rb] = ra
+
+    for u_nd, v_nd, *_ in channels:
+        _union(u_nd, v_nd)
+    for g in gates:
+        if g.cfg.get("rule") in ("close-at-level", "dated-culvert"):
+            _union(g.from_node, g.to_node)
+
+    comp_stages: dict[int, list[float]] = {}
+    day1_n = max(1, int(86_400 / dt))
+    for k_nd, s in stage:
+        comp_stages.setdefault(_find(k_nd), []).append(float(np.mean(s[:day1_n])))
+    comp_targets: dict[int, list[float]] = {}
+    for g in gates:
+        if hasattr(g.rule, "target_at"):
+            comp_targets.setdefault(_find(g.from_node), []).append(float(g.rule.target_at(float(times[0]))))
+
+    node_z0 = [
+        float(np.mean(comp_stages[c]))
+        if (c := _find(i)) in comp_stages
+        else (float(np.mean(comp_targets[c])) if c in comp_targets else z0_global)
+        for i in range(len(junctions))
+    ]
     ease = np.minimum(1.0, (times[1:] - times[0]) / EASE_S)
-    stage = [(k, (z0 + ease * (np.asarray(s) - z0)).tolist()) for k, s in stage]
-    chan_init = [([z0] * len(c[4]), [0.0] * len(c[4])) for c in channels]
+    stage = [(k, (node_z0[k] + ease * (np.asarray(s) - node_z0[k])).tolist()) for k, s in stage]
+    chan_init = [([0.5 * (node_z0[c[0]] + node_z0[c[1]])] * len(c[4]), [0.0] * len(c[4])) for c in channels]
     pool_cfg = {p["id"]: p for p in cfg.get("pools", [])}
     pools = []
+    pool_z0 = []
     for p in built.get("pools", []):
         c = float(pool_cfg[p["id"]]["opening_m2"])
         top = max(float(net_cfg["top"]), p["bed"] + 1.0)
-        pools.append((([p["bed"], top], [float(p["area_m2"])] * 2), [(node[p["junction"]], c, c, -1, [])], -1))
-    el_init = [[z0, 0.0] for _ in pools] + [[0.0] * (1 + len(g.devices)) for g in gates]
+        j_idx = node[p["junction"]]
+        pools.append((([p["bed"], top], [float(p["area_m2"])] * 2), [(j_idx, c, c, -1, [])], -1))
+        pool_z0.append(node_z0[j_idx])
+    el_init = [[pz, 0.0] for pz in pool_z0] + [[0.0] * (1 + len(g.devices)) for g in gates]
     net = Network(len(junctions), channels, pools, [], junctions, [c["id"] for c in built["channels"]],
                   [p["id"] for p in built.get("pools", [])], [g.id for g in gates])
-    run = Run(int(start), dt, steps, theta, stage, inflow, [], ([z0] * len(junctions), chan_init, el_init))
+    run = Run(int(start), dt, steps, theta, stage, inflow, [], (node_z0, chan_init, el_init))
 
     stations, along = {}, {}
     for s in cfg.get("stations", []):

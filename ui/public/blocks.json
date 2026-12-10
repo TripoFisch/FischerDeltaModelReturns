@@ -149,6 +149,18 @@
        "note": "The Cowlitz at Longview: its flow at Castle Rock."
       },
       {
+       "id": "milwaukie",
+       "joins": "boundary:inflow:usgs-14211550",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ],
+       "note": "Johnson Creek at Milwaukie (14211550), entering the tidal Willamette."
+      },
+      {
        "id": "9",
        "kind": "node",
        "joins": "willamette:port:mouth",
@@ -278,6 +290,297 @@
         "block": "tidal",
         "port": "9"
        }
+      }
+     ]
+    }
+   ]
+  },
+  "ny-harbor": {
+   "name": "New York-New Jersey Harbor, East & Harlem Rivers, Newark & Raritan Bays, and the tidal Hudson to Troy",
+   "blocks": [
+    {
+     "id": "passaic",
+     "type": "river-reach",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "passaic",
+     "name": "Passaic River, Chatham to Dundee Dam",
+     "kind": "river-routing",
+     "file": "regions/ny-harbor/blocks/passaic.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "gauge-blend-lag-route"
+      },
+      {
+       "process": "channel",
+       "name": "power-law-hydraulic-geometry"
+      },
+      {
+       "process": "travel-time",
+       "name": "measured-release-waves"
+      },
+      {
+       "process": "dispersion",
+       "name": "cross-channel-shear"
+      },
+      {
+       "process": "release",
+       "name": "held-or-rule"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [
+      {
+       "name": "line",
+       "sources": [
+        "ref:nldi",
+        "ref:nhdplus"
+       ],
+       "file": "regions/ny-harbor/passaic.json"
+      },
+      {
+       "name": "slope",
+       "sources": [
+        "ref:nhdplus"
+       ],
+       "file": "regions/ny-harbor/region.toml",
+       "at": "reaches[id=passaic].bed_slope",
+       "value": 0.000694
+      },
+      {
+       "name": "gauges",
+       "sources": [
+        "ref:usgs_waterdata"
+       ],
+       "file": "regions/ny-harbor/region.toml",
+       "at": "gauges[reach=passaic]",
+       "summary": "3 entries: Passaic River near Chatham, NJ, Passaic River at Pine Brook, NJ, Passaic River at Little Falls, NJ"
+      },
+      {
+       "name": "certainty",
+       "sources": [
+        "docs/specification.md"
+       ],
+       "note": "set by hand (specification 8.2)",
+       "file": "regions/ny-harbor/region.toml",
+       "at": "reaches[id=passaic].certainty",
+       "value": {
+        "solid_days": 1,
+        "floor": 0.2
+       }
+      }
+     ],
+     "ports": [
+      {
+       "id": "release",
+       "joins": "boundary:inflow:usgs-01379500",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ],
+       "note": "Passaic River near Chatham, NJ"
+      },
+      {
+       "id": "mouth",
+       "joins": "tidal:node:17",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "Below Dundee Dam: into the tidal network's Passaic and Newark Bay.",
+       "other": {
+        "block": "tidal",
+        "port": "17"
+       }
+      }
+     ]
+    },
+    {
+     "id": "tidal",
+     "type": "tidal-network",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "tidal",
+     "name": "New York-New Jersey Harbor, East & Harlem Rivers, Newark & Raritan Bays, and the tidal Hudson",
+     "kind": "1d-tidal-network",
+     "file": "regions/ny-harbor/blocks/tidal.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "saint-venant-preissmann"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [
+      {
+       "name": "network",
+       "sources": [
+        "ref:nhd",
+        "ref:ncei_cudem"
+       ],
+       "file": "regions/ny-harbor/tidal.toml",
+       "at": "network",
+       "summary": "15 entries: datum, source, lines, bed, banks, bank_m, bbox, dx_m, half_m, step_m, top, bed_max, dt_s, theta, manning"
+      },
+      {
+       "name": "sections",
+       "sources": [
+        "ref:ncei_cudem"
+       ],
+       "note": "each channel's line and cross-sections, built by fdmr_runner.network_build",
+       "file": "regions/ny-harbor/tidal.json"
+      },
+      {
+       "name": "manning",
+       "sources": [
+        "regions/rhine-meuse/tidal.toml"
+       ],
+       "note": "carried over unchanged from Rhine-Meuse and Columbia as a held-out prior",
+       "file": "regions/ny-harbor/tidal.toml",
+       "at": "network.manning",
+       "value": 0.026
+      },
+      {
+       "name": "certainty",
+       "sources": [
+        "docs/specification.md"
+       ],
+       "note": "set by hand (specification 8.2)",
+       "file": "regions/ny-harbor/region.toml",
+       "at": "reaches[id=tidal].certainty",
+       "value": {
+        "solid_days": 2,
+        "floor": 0.2
+       }
+      }
+     ],
+     "ports": [
+      {
+       "id": "sandy-hook",
+       "joins": "boundary:tide:noaa-8531680",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "level"
+       ],
+       "note": "Sandy Hook, NJ: measured water level on NAVD88, then NOAA tide prediction shifted by the prior 24 h residual."
+      },
+      {
+       "id": "kings-point",
+       "joins": "boundary:tide:noaa-8516945",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "level"
+       ],
+       "note": "Kings Point, NY: western Long Island Sound water level on NAVD88, driving the East River tidal strait."
+      },
+      {
+       "id": "green-island",
+       "joins": "boundary:inflow:usgs-01358000",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ],
+       "note": "Hudson River at Green Island, NY below Troy Federal Dam (includes Mohawk River confluence)."
+      },
+      {
+       "id": "17",
+       "kind": "node",
+       "joins": "passaic:port:mouth",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "Dundee Dam (passaic-top). The flow is Little Falls (01389500) plus Saddle River at Lodi (01391500) (tidal.toml); the Passaic reach hands on its parcels.",
+       "supplied": {
+        "discharge": [
+         "boundary:inflow:usgs-01389500"
+        ]
+       },
+       "other": {
+        "block": "passaic",
+        "port": "mouth"
+       }
+      },
+      {
+       "id": "hackensack-top",
+       "joins": "boundary:inflow:usgs-01378500",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ],
+       "note": "Hackensack River at New Milford (01378500), entering Newark Bay through the Meadowlands."
+      },
+      {
+       "id": "raritan-top",
+       "joins": "boundary:inflow:usgs-01403060",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ],
+       "note": "Raritan River below Calco Dam at Bound Brook (01403060), entering Raritan Bay at Perth Amboy."
+      },
+      {
+       "id": "bronx-top",
+       "joins": "boundary:inflow:usgs-01302020",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ],
+       "note": "Bronx River at NY Botanical Garden (01302020), entering the upper East River."
       }
      ]
     }
@@ -1223,7 +1526,7 @@
        ],
        "file": "regions/rhine-meuse/tidal.toml",
        "at": "network",
-       "summary": "12 entries: datum, source, lines, bed, dx_m, half_m, step_m, top, dt_s, theta, basins, manning"
+       "summary": "13 entries: datum, source, lines, bed, dx_m, half_m, step_m, top, bed_max, dt_s, theta, basins, manning"
       },
       {
        "name": "sections",
@@ -1261,7 +1564,7 @@
        ],
        "file": "regions/rhine-meuse/tidal.toml",
        "at": "gates",
-       "summary": "2 entries: haringvliet-sluices, maeslant"
+       "summary": "11 entries: haringvliet-sluices, maeslant, stevinsluizen, lorentzsluizen, houtribdijk-sluices, oranjesluizen-spui, ijmuiden-spuisluis, katwijk-uitwatering, den-helder-spuisluis, spaarndam-sluis, balgstuw-ramspol"
       },
       {
        "name": "salt",
@@ -1477,32 +1780,6 @@
        }
       },
       {
-       "id": "oranjesluizen",
-       "joins": "boundary:tide:rws-amsterdam.schellingwouderbrug",
-       "role": "takes-level",
-       "layers": {
-        "scheme": "single"
-       },
-       "quantities": [
-        "level",
-        "salinity"
-       ],
-       "note": "Oranjesluizen at Schellingwoude: Markermeer / Buiten-IJ level and forecast, and its measured chloride (-2.8 m)."
-      },
-      {
-       "id": "ijmuiden-binnen",
-       "joins": "boundary:tide:rws-ijmuiden.noordersluis.oost",
-       "role": "takes-level",
-       "layers": {
-        "scheme": "single"
-       },
-       "quantities": [
-        "level",
-        "salinity"
-       ],
-       "note": "Noordzeekanaal behind the Noordersluis at IJmuiden: its measured canal level, forecast from Schellingwouderbrug, and canal chloride."
-      },
-      {
        "id": "ijmuiden-sea",
        "joins": "boundary:tide:rws-ijmuiden.buitenhaven",
        "role": "takes-level",
@@ -1516,8 +1793,8 @@
        "note": "North Sea at IJmuiden's outer harbour: its measured level and forecast, with North Sea chloride from Hoek van Holland."
       },
       {
-       "id": "katwijk-binnen",
-       "joins": "boundary:tide:rws-amsterdam.schellingwouderbrug",
+       "id": "katwijk-sea",
+       "joins": "boundary:tide:rws-ijmuiden.buitenhaven",
        "role": "takes-level",
        "layers": {
         "scheme": "single"
@@ -1526,7 +1803,59 @@
         "level",
         "salinity"
        ],
-       "note": "Rijnland inner sluice head at Katwijk aan Zee: regulated boezem level and brackish boundary chloride."
+       "note": "North Sea outside Katwijk's Uitwateringssluizen: IJmuiden's measured level and forecast."
+      },
+      {
+       "id": "den-oever-sea",
+       "joins": "boundary:tide:rws-denoever.waddenzee.voorhaven",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "level",
+        "salinity"
+       ],
+       "note": "Wadden Sea outside the Stevinsluizen at Den Oever: measured tide and outer lock chloride."
+      },
+      {
+       "id": "kornwerderzand-sea",
+       "joins": "boundary:tide:rws-kornwerderzand.waddenzee.buitenhaven",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "level",
+        "salinity"
+       ],
+       "note": "Wadden Sea outside the Lorentzsluizen at Kornwerderzand: measured tide and outer lock chloride."
+      },
+      {
+       "id": "den-helder-sea",
+       "joins": "boundary:tide:rws-denhelder.marsdiep",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "level",
+        "salinity"
+       ],
+       "note": "Marsdiep / North Sea outside Den Helder's discharge sluices."
+      },
+      {
+       "id": "os-stavenisse",
+       "joins": "boundary:tide:rws-stavenisse",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "level",
+        "salinity"
+       ],
+       "note": "Oosterschelde tidal boundary at Stavenisse, with forecast from Vlissingen."
       }
      ]
     },

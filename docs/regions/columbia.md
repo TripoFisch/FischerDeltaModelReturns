@@ -49,7 +49,7 @@ Nine are live in the box from 45.4 to 46.4 N and 124.2 to 121.9 W (ref:noaa_coop
 | 9437540 | Garibaldi (Tillamook Bay, the coast) | no | | not used |
 
 - **No conductivity or salinity** is measured at any CO-OPS station (the conductivity station list is empty; Astoria's and Longview's salinity products return no data). Astoria's water temperature has been off since 8 Oct 2026 ("suspect data").
-- **No current meter** is live on the Columbia. The past PORTS meters were Astoria Light 36 (to 10 Sep 2024) and Cathlamet (to 22 Jul 2023). The 2022-2023 survey meters (CLR22xx, CLR23xx) are archived.
+- **No current meter** is live on the Columbia. The past PORTS meters were Astoria Light 36 (to 10 Sep 2024) and Cathlamet (to 22 Jul 2023). The 2022-2023 survey meters (CLR22xx, CLR23xx) are archived, and the 2013 Mouth of the Columbia River GPS surface-drifter campaign (ref:usgs_mcr2013_drifters) tests particle advection across the bar.
 - **The mouth:** Cape Disappointment is the live harmonic station nearest the bar. Jetty A (9440572) and Hammond (9439011) are retired gauges whose harmonic predictions are still published. North Jetty and Point Adams are subordinate to Astoria.
 - **Columbia River Datum (CRD).** CRD is the US Army Corps' fixed low-water plane of 1911, defined at each river mile against NAVD88. It is the chart datum above river mile 23; MLLW is below. CO-OPS publishes a `CRD_OFFSET` at the six river stations. The Corps' 2010 table puts CRD above NAVD88 by 0.57 ft at river mile 23, 5.24 ft at Vancouver (106) and 11.78 ft at Bonneville (145) (NOAA Technical Memorandum NOS CS 22, Table D1). The model works on NAVD88 throughout, so it uses no CRD offset.
 - **Terms:** public domain (US Government data).
@@ -397,14 +397,15 @@ Once the region runs live, its validation snapshot is taken as the others' are (
 
 ## 3. What is done, and what is left
 
-Done for #194 (1 Dec 2026):
+Done for #194 (1 Dec 2026) and expanded in Releases 1.5.0 and 1.6.0 (9-10 Dec 2026):
 
-- the region, its network and its Willamette reach, run by hand (section 2);
-- NOAA's SSCOFS beside our network at four stations, every cycle (`station_checks`, `beside`);
+- the region, its network and its Willamette reach, expanded from 10 channels to 34 channels in 1.5.0 (braided Grays Bay/Oneida and Puget Island/Cathlamet splits, NHD Multnomah Channel confined to its CUDEM thalweg, 11 explicit tributaries, and live Dodson tailwater temperature `#301`) and to **55 channels, 4 single-counted storage pools, and 2 controlled culverts** in 1.6.0 (Skipanon entering the Columbia directly at Warrenton per USACE, Baker Bay + Chinook River, Youngs Bay + Lewis & Clark River, Coal Creek Slough & Coweeman River at Longview/Kelso, 3-connection Vancouver Lake with Burnt Bridge Creek + reversing Lake River/Salmon Creek + twin 1.83 m one-way tide-gated Flushing Channel culverts per `ref:usgs_sir2014_5201`, Sauvie Island Sturgeon Lake with Gilbert River + date-gated Dairy Creek reopened Nov 2018, Washougal River, and Johnson Creek `14211550`);
+- validated against 2013 USGS Mouth of the Columbia River GPS surface drifters (`ref:usgs_mcr2013_drifters`, `C94C`: 86.2% 3-hour along-channel skill gain vs persistence, 11.7 min bar-crossing MAE), the 2010-2012 USGS Vancouver Lake water budget (`C96A`), the Feb 1996 vs May-Jun 1997 opposite-regime flood confluence reversal (`C96B`), and the sealed Nov 2021 Atmospheric River holdout (`C97`);
+- NOAA's SSCOFS beside our network at four stations, every cycle (`station_checks`, `beside`), plus held-out USGS tidal discharges at Port Westward (`14246900`), Portland (`14211720`), and Vancouver (`14144700`);
 - its validation page's checks (`tools/validation/checks.toml`, `columbia-station-checks` and `columbia-first-checks`);
 - its flood stages, built from a hand-run cycle;
-- its timetable, written in `region.toml` and commented out: uncommenting it puts the region live;
-- its edge route, in the reference copy `runner/web/edge-route.caddy`, to be added on the edge (CT 703).
+- its timetable, live in `region.toml`;
+- its edge route, in `runner/web/edge-route.caddy`, live on the edge (CT 703).
 
 Left, each in milestone 3.0:
 

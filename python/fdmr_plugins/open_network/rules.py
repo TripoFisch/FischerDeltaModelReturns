@@ -43,6 +43,12 @@ def make(cfg: dict, series, times: np.ndarray):
         return DischargeSluice(cfg, series, times)
     if kind == "close-at-level":
         return SurgeBarrier(cfg)
+    if kind == "target-level-sluice":
+        return TargetLevelSluice(cfg)
+    if kind == "one-way-culvert":
+        return OneWayCulvert(cfg)
+    if kind == "dated-culvert":
+        return DatedCulvert(cfg)
     raise ValueError(f"gate {cfg['id']}: no rule {kind!r}")
 
 
@@ -123,3 +129,99 @@ class SurgeBarrier:
         if not self.shut:
             return [0.0, *_device(c["width_m"], c["sill"], 100.0, c["coef"], 1.0, 1.0)]
         return [1.0, *_device(c["width_m"], c["sill"], 100.0, c["coef"], 0.0, 0.0)]
+
+
+class TargetLevelSluice:
+    """A gravity discharge sluice maintaining a basin's target water level.
+
+    Opens its one-way ebb device (`from -> to`) smoothly over `band_m` whenever
+    the basin side (`from`) stands above its target level (`target_level`, or
+    seasonal `winter_level` Oct-Mar / `summer_level` Apr-Sep). Because `op_from`
+    is zero on the ebb device, the device law itself passes water only while the
+    receiving water (`to`) stands lower than the basin (`from`), locking out
+    automatically during high tides and storm surges. An optional list of
+    `fault_windows` (`start_s`, `end_s`, `flood_area_m2`) opens the reverse flood
+    device during a historical gate malfunction or lock-outage test.
+    """
+
+    def __init__(self, cfg: dict):
+        self.cfg = cfg
+        self.band_m = max(float(cfg.get("band_m", 0.08)), 0.01)
+        self.max_height_m = float(cfg.get("max_height_m", max(0.5, -float(cfg["sill"]) + 1.0)))
+        self.faults = [
+            (float(w["start_s"]), float(w["end_s"]), float(w["flood_area_m2"]))
+            for w in cfg.get("fault_windows", [])
+        ]
+
+    def target_at(self, t: float) -> float:
+        c = self.cfg
+        if "target_level" in c:
+            return float(c["target_level"])
+        import time as _time
+
+        month = _time.gmtime(t).tm_mon
+        if 4 <= month <= 9:
+            return float(c["summer_level"])
+        return float(c["winter_level"])
+
+    def devices(self) -> list[tuple]:
+        c = self.cfg
+        return [
+            (WEIR, c["width_m"], c["sill"], 0.0, 1.0, c["coef"], c["coef"], 1.0, 0.0),
+            (WEIR, c["width_m"], c["sill"], 0.0, 1.0, c["coef"], c["coef"], 0.0, 1.0),
+        ]
+
+    def settings(self, t: float, node_z, levels: dict, gate) -> list[float]:
+        c = self.cfg
+        w = float(c["width_m"])
+        z_in = float(node_z[gate.from_node])
+        target = self.target_at(t)
+        frac = min(1.0, max(0.0, (z_in - target) / self.band_m))
+        h_ebb = frac * self.max_height_m
+        flood_area = 0.0
+        for t0, t1, area_m2 in self.faults:
+            if t0 <= t <= t1:
+                flood_area = max(flood_area, area_m2)
+        h_flood = flood_area / w if w > 0 else 0.0
+        return [
+            1.0,
+            *_device(w, c["sill"], h_ebb, c["coef"], 1.0 if h_ebb > 1e-4 else 0.0, 0.0),
+            *_device(w, c["sill"], h_flood, c["coef"], 0.0, 1.0 if h_flood > 1e-4 else 0.0),
+        ]
+
+
+class OneWayCulvert:
+    """A passive flap-gated or tide-gated culvert passing water only `from -> to`."""
+
+    def __init__(self, cfg: dict):
+        self.cfg = cfg
+        self.height = float(cfg.get("height_m", max(0.5, -float(cfg["sill"]) + 1.0)))
+
+    def devices(self) -> list[tuple]:
+        c = self.cfg
+        return [(WEIR, c["width_m"], c["sill"], self.height, 1.0, c["coef"], c["coef"], 1.0, 0.0)]
+
+    def settings(self, t: float, node_z, levels: dict, gate) -> list[float]:
+        c = self.cfg
+        open_now = float(node_z[gate.from_node]) > float(node_z[gate.to_node])
+        return [1.0, *_device(float(c["width_m"]), float(c["sill"]), self.height, float(c["coef"]), 1.0 if open_now else 0.0, 0.0)]
+
+
+class DatedCulvert:
+    """A two-way channel/culvert opening that stands shut during declared `closed_windows`."""
+
+    def __init__(self, cfg: dict):
+        self.cfg = cfg
+        self.height = float(cfg.get("height_m", max(1.0, -float(cfg["sill"]) + 2.0)))
+        self.closed = [(float(w["start_s"]), float(w["end_s"])) for w in cfg.get("closed_windows", [])]
+
+    def devices(self) -> list[tuple]:
+        c = self.cfg
+        return [(WEIR, c["width_m"], c["sill"], self.height, 1.0, c["coef"], c["coef"], 1.0, 1.0)]
+
+    def settings(self, t: float, node_z, levels: dict, gate) -> list[float]:
+        c = self.cfg
+        is_closed = any(t0 <= t <= t1 for t0, t1 in self.closed)
+        if is_closed:
+            return [1.0, *_device(float(c["width_m"]), float(c["sill"]), self.height, float(c["coef"]), 0.0, 0.0)]
+        return [0.0, *_device(float(c["width_m"]), float(c["sill"]), self.height, float(c["coef"]), 1.0, 1.0)]

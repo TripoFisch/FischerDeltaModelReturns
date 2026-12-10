@@ -74,6 +74,7 @@ class Region:
     river_swot: list[dict] = field(default_factory=list)  # SWOT's river reaches, checked against the rivers' widths
     soil_moisture: dict | None = None  # where rain runs off into the water: areas, OpenET samples
     basemap: dict | None = None  # the map's own basemap extract: bbox, maxzoom
+    initial_view: dict | None = None  # optional opening camera {lon, lat, zoom} when no #view= hash is set
     guard: dict = field(default_factory=dict)  # words engine code may not contain (tools/check_seams.py)
     versions: dict | None = None  # the model versions a cycle publishes side by side (#172): _versions
 
@@ -99,7 +100,7 @@ class Region:
 
 
 SECTIONS = {"id", "name", "timezone", "gauge_source", "reaches", "gauges", "stations", "handoffs", "river_temperature",
-            "river_swot", "soil_moisture", "basemap", "guard", "versions", "schedule"}
+            "river_swot", "soil_moisture", "basemap", "initial_view", "guard", "versions", "schedule"}
 STATION_KEYS = {"source", "site", "name", "quantities", "reach", "lon", "lat", "duration", "forecasts",
                 "depth_cm", "depth_for", "datum", "cycles"}
 
@@ -165,6 +166,7 @@ def load_region(path: str | Path) -> Region:
         river_swot=d.get("river_swot", []),
         soil_moisture=d.get("soil_moisture"),
         basemap=d.get("basemap"),
+        initial_view=d.get("initial_view"),
         guard=d.get("guard", {}),
         versions=_versions(p, d.get("versions")),
     )

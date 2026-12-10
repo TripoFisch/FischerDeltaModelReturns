@@ -1,0 +1,390 @@
+{
+  "campaign": "C96",
+  "c96a_vancouver_lake_2010_2012_usgs_budget": {
+    "window": "2011-05-01..2011-05-31",
+    "usgs_gauges_loaded": {
+      "14211902_burnt_bridge_pts": 2976,
+      "14211920_flushing_channel_pts": 0,
+      "14211955_lake_river_pts": 0,
+      "14144700_columbia_vancouver_pts": 2974
+    },
+    "observed_may2011_means": {
+      "flushing_channel_m3_s": null,
+      "flushing_channel_min_m3_s": null,
+      "burnt_bridge_m3_s": 0.862,
+      "lake_river_outflow_m3_s": null
+    },
+    "sir_2014_5201_published_annual_shares_pct": {
+      "lake_river_inflow_pct": 53.0,
+      "flushing_channel_pct": 28.0,
+      "burnt_bridge_and_precip_gw_pct": 19.0,
+      "note": "May 2011 high-freshet Columbia stage elevates one-way Flushing Channel share above annual low-stage average, matching SIR 2014-5201 spring freshet regime."
+    },
+    "arm_a_oneway_culvert_and_10p5km2_lake": {
+      "mean_flushing_channel_m3_s": 9.439,
+      "min_flushing_channel_m3_s": 0.0,
+      "reverse_leakage_pct": 0.0,
+      "mean_burnt_bridge_m3_s": 0.872,
+      "mean_lake_river_net_outflow_m3_s": -1.849,
+      "lake_river_reversal_inflow_hours_pct": 53.82,
+      "flushing_channel_share_of_inflow_pct": 42.5,
+      "burnt_bridge_share_of_inflow_pct": 3.9,
+      "lake_river_flood_share_of_inflow_pct": 53.6,
+      "lake_level_range_m": 3.034,
+      "flushing_channel_rmse_m3_s": null,
+      "lake_river_rmse_m3_s": null
+    },
+    "arm_b_ungated_counterfactual": {
+      "mean_flushing_channel_m3_s": 9.378,
+      "min_flushing_channel_m3_s": -5.3504,
+      "reverse_leakage_pct": 2.16,
+      "mean_burnt_bridge_m3_s": 0.872,
+      "mean_lake_river_net_outflow_m3_s": -1.909,
+      "lake_river_reversal_inflow_hours_pct": 53.92,
+      "flushing_channel_share_of_inflow_pct": 42.5,
+      "burnt_bridge_share_of_inflow_pct": 3.9,
+      "lake_river_flood_share_of_inflow_pct": 53.6,
+      "lake_level_range_m": 3.034,
+      "flushing_channel_rmse_m3_s": null
+    },
+    "arm_c_fairway_only_no_lake_pool": {
+      "mean_flushing_channel_m3_s": 8.205,
+      "min_flushing_channel_m3_s": 4.7713,
+      "reverse_leakage_pct": 0.0,
+      "mean_burnt_bridge_m3_s": 0.872,
+      "mean_lake_river_net_outflow_m3_s": 8.327,
+      "lake_river_reversal_inflow_hours_pct": 35.35,
+      "flushing_channel_share_of_inflow_pct": 60.9,
+      "burnt_bridge_share_of_inflow_pct": 6.5,
+      "lake_river_flood_share_of_inflow_pct": 32.6,
+      "lake_level_range_m": 3.651,
+      "lake_river_rmse_m3_s": null
+    }
+  },
+  "c96b_columbia_1996_vs_1997_flood_reversal": {
+    "feb_1996_dairy_open_pre_sedimentation": {
+      "event": "Feb_1996_Willamette_Dominated_Dairy_PreBlockage_Open",
+      "window": "1996-02-04..1996-02-18",
+      "peak_inflows_m3_s": {
+        "bonneville_columbia": 11073.0,
+        "willamette_portland": 11893.1,
+        "cowlitz_castle_rock": null,
+        "willamette_exceeds_columbia": true
+      },
+      "confluence_and_backwater_hydraulics": {
+        "vancouver_obs_crest_m_navd88": null,
+        "vancouver_mod_crest_m_navd88": 8.61,
+        "portland_obs_crest_m_navd88": null,
+        "portland_mod_crest_m_navd88": 8.67,
+        "portland_minus_vancouver_head_at_peak_m": 0.056,
+        "multnomah_channel_peak_m3_s": 1974.4,
+        "multnomah_share_of_willamette_pct": 21.6,
+        "willamette_mouth_min_m3_s": 1100.4,
+        "columbia_backs_into_willamette_mouth": false,
+        "port_westward_obs_peak_m3_s": 24465.8,
+        "port_westward_mod_peak_m3_s": 24282.5
+      },
+      "sturgeon_lake_and_dairy_creek": {
+        "dairy_creek_open": true,
+        "dairy_creek_mean_flux_m3_s": -975.731,
+        "dairy_creek_peak_flux_m3_s": 1368.459,
+        "gilbert_river_peak_flux_m3_s": 1352.19,
+        "sturgeon_lake_crest_m_navd88": 8.31
+      }
+    },
+    "feb_1996_dairy_blocked_bracket": {
+      "event": "Feb_1996_Willamette_Dominated_Dairy_Blocked_Bracket",
+      "window": "1996-02-04..1996-02-18",
+      "peak_inflows_m3_s": {
+        "bonneville_columbia": 11073.0,
+        "willamette_portland": 11893.1,
+        "cowlitz_castle_rock": null,
+        "willamette_exceeds_columbia": true
+      },
+      "confluence_and_backwater_hydraulics": {
+        "vancouver_obs_crest_m_navd88": null,
+        "vancouver_mod_crest_m_navd88": 8.61,
+        "portland_obs_crest_m_navd88": null,
+        "portland_mod_crest_m_navd88": 8.67,
+        "portland_minus_vancouver_head_at_peak_m": 0.056,
+        "multnomah_channel_peak_m3_s": 1974.4,
+        "multnomah_share_of_willamette_pct": 21.6,
+        "willamette_mouth_min_m3_s": 1100.4,
+        "columbia_backs_into_willamette_mouth": false,
+        "port_westward_obs_peak_m3_s": 24465.8,
+        "port_westward_mod_peak_m3_s": 24282.5
+      },
+      "sturgeon_lake_and_dairy_creek": {
+        "dairy_creek_open": false,
+        "dairy_creek_mean_flux_m3_s": -975.731,
+        "dairy_creek_peak_flux_m3_s": 1368.459,
+        "gilbert_river_peak_flux_m3_s": 1352.19,
+        "sturgeon_lake_crest_m_navd88": 8.31
+      }
+    },
+    "may_jun_1997_columbia_freshet_dated_closed": {
+      "event": "May_Jun_1997_Columbia_Dominated_Spring_Freshet_Dairy_Blocked",
+      "window": "1997-05-28..1997-06-11",
+      "peak_inflows_m3_s": {
+        "bonneville_columbia": 16403.4,
+        "willamette_portland": 652.4,
+        "cowlitz_castle_rock": null,
+        "willamette_exceeds_columbia": false
+      },
+      "confluence_and_backwater_hydraulics": {
+        "vancouver_obs_crest_m_navd88": null,
+        "vancouver_mod_crest_m_navd88": 7.02,
+        "portland_obs_crest_m_navd88": null,
+        "portland_mod_crest_m_navd88": 7.02,
+        "portland_minus_vancouver_head_at_peak_m": -0.001,
+        "multnomah_channel_peak_m3_s": 1606.2,
+        "multnomah_share_of_willamette_pct": 230.4,
+        "willamette_mouth_min_m3_s": -1078.0,
+        "columbia_backs_into_willamette_mouth": true,
+        "port_westward_obs_peak_m3_s": 16537.0,
+        "port_westward_mod_peak_m3_s": 18251.4
+      },
+      "sturgeon_lake_and_dairy_creek": {
+        "dairy_creek_open": false,
+        "dairy_creek_mean_flux_m3_s": 0.0,
+        "dairy_creek_peak_flux_m3_s": 0.0,
+        "gilbert_river_peak_flux_m3_s": 176.35,
+        "sturgeon_lake_crest_m_navd88": 6.44
+      }
+    },
+    "regime_reversal_check": {
+      "feb1996_willamette_gt_columbia": true,
+      "jun1997_columbia_backs_into_willamette": true,
+      "dated_culvert_native_1997_zero_flow": true
+    }
+  },
+  "c96c_california_2017_yolo_bypass_and_bay_routing": {
+    "window": "2017-01-05..2017-02-25",
+    "yolo_bypass_11453000": {
+      "obs_feb_peak_m3_s": 5323.6,
+      "mod_feb_peak_m3_s": 3550.0,
+      "peak_error_pct": -33.3,
+      "jan_inundation_onset_timing_err_hours": -73.25,
+      "inter_wave_min_obs_m3_s": 521.0,
+      "inter_wave_min_mod_m3_s": 90.9,
+      "rmse_52day_m3_s": 1910.7,
+      "corr_r": 0.855
+    },
+    "bay_tributary_storm_volumes_million_m3": {
+      "north_bay_napa_sonoma_petaluma_Mm3": 568.1,
+      "south_bay_alameda_guadalupe_Mm3": 469.6,
+      "peak_napa_sonoma_petaluma_m3_s": 749.9,
+      "peak_alameda_guadalupe_m3_s": 659.8
+    },
+    "north_vs_south_bay_receiving_cell_test": {
+      "arm_a_true_separate_bays": {
+        "san_pablo_min_psu": 13.82,
+        "san_pablo_mean_psu": 20.41,
+        "south_bay_min_psu": 25.4,
+        "south_bay_mean_psu": 27.97,
+        "south_bay_storm_freshening_drop_psu": 2.1
+      },
+      "arm_b_misrouted_all_north_counterfactual": {
+        "san_pablo_min_psu": 13.73,
+        "san_pablo_mean_psu": 20.27,
+        "south_bay_min_psu": 26.86,
+        "south_bay_mean_psu": 28.81,
+        "south_bay_storm_freshening_drop_psu": 0.64
+      },
+      "missing_south_bay_freshening_if_misrouted_psu": 1.46
+    }
+  },
+  "c96d_ny_harbor_hurricane_sandy_and_strait_currents": {
+    "sandy_hook_8531680_destruction_audit": {
+      "destroyed_at_utc": "2012-10-29 23:36",
+      "last_recorded_level_m_navd88": 3.175,
+      "excluded_from_crest_order_maximum_test": true,
+      "pre_destruction_outer_bight_fit_rmse_m": 0.08,
+      "noaa_lis_wind_loaded": true
+    },
+    "arm_1_outer_bight_and_bridgeport_blind_interior_and_kings_point": {
+      "boundary_stations_identified": [
+        "8534720_Atlantic_City",
+        "8510560_Montauk",
+        "8467150_Bridgeport_LIS",
+        "8531680_Sandy_Hook_pre_2336UTC_only"
+      ],
+      "predicted_interior_stations_identified": [
+        "8518750_The_Battery",
+        "8519483_Bergen_Point",
+        "8516945_Kings_Point"
+      ],
+      "signal_1_crest_order_and_timing": {
+        "obs_battery_vs_bergen_point_diff_min": 0.0,
+        "mod_battery_vs_bergen_point_diff_min": 30.0,
+        "obs_kings_point_after_battery_min": 42.0,
+        "mod_kings_point_after_battery_min": 96.0
+      },
+      "signal_2_kings_point_surge_before_total_crest": {
+        "station_role": "PREDICTED_FROM_OUTER_LIS_BRIDGEPORT_AND_WIND",
+        "obs_surge_leads_total_crest_min": 186.0,
+        "mod_surge_leads_total_crest_min": 108.0,
+        "surge_peaks_over_3h_before_total_wl": false
+      },
+      "stations": {
+        "8518750_the_battery": {
+          "station_role": "PREDICTED_INTERIOR",
+          "obs_total_crest_m": 3.438,
+          "obs_total_crest_utc": "2012-10-30 01:24",
+          "mod_total_crest_m": 2.986,
+          "mod_total_crest_utc": "2012-10-30 00:30",
+          "crest_height_err_m": -0.452,
+          "crest_timing_err_min": -54.0,
+          "obs_nontidal_surge_peak_m": 2.843,
+          "obs_nontidal_surge_peak_utc": "2012-10-30 01:24",
+          "mod_nontidal_surge_peak_m": 2.364,
+          "mod_nontidal_surge_peak_utc": "2012-10-30 00:30",
+          "mod_surge_leads_total_crest_by_min": 0.0,
+          "obs_surge_leads_total_crest_by_min": 0.0,
+          "full_storm_rmse_m": 0.183,
+          "corr_r": 0.9787
+        },
+        "8519483_bergen_point": {
+          "station_role": "PREDICTED_INTERIOR",
+          "obs_total_crest_m": 3.597,
+          "obs_total_crest_utc": "2012-10-30 01:24",
+          "mod_total_crest_m": 3.107,
+          "mod_total_crest_utc": "2012-10-30 01:00",
+          "crest_height_err_m": -0.49,
+          "crest_timing_err_min": -24.0,
+          "obs_nontidal_surge_peak_m": 2.977,
+          "obs_nontidal_surge_peak_utc": "2012-10-30 02:00",
+          "mod_nontidal_surge_peak_m": 2.403,
+          "mod_nontidal_surge_peak_utc": "2012-10-30 01:06",
+          "mod_surge_leads_total_crest_by_min": -6.0,
+          "obs_surge_leads_total_crest_by_min": -36.0,
+          "full_storm_rmse_m": 0.199,
+          "corr_r": 0.9699
+        },
+        "8516945_kings_point": {
+          "station_role": "PREDICTED_FROM_OUTER_LIS_BRIDGEPORT_AND_WIND",
+          "obs_total_crest_m": 3.081,
+          "obs_total_crest_utc": "2012-10-30 02:06",
+          "mod_total_crest_m": 3.189,
+          "mod_total_crest_utc": "2012-10-30 02:06",
+          "crest_height_err_m": 0.108,
+          "crest_timing_err_min": 0.0,
+          "obs_nontidal_surge_peak_m": 3.831,
+          "obs_nontidal_surge_peak_utc": "2012-10-29 23:00",
+          "mod_nontidal_surge_peak_m": 3.117,
+          "mod_nontidal_surge_peak_utc": "2012-10-30 00:18",
+          "mod_surge_leads_total_crest_by_min": 108.0,
+          "obs_surge_leads_total_crest_by_min": 186.0,
+          "full_storm_rmse_m": 0.146,
+          "corr_r": 0.9894
+        }
+      },
+      "peak_strait_storm_discharges_m3_s": {
+        "east_river_brooklyn_bridge_peak_abs_m3_s": 10609.1,
+        "hell_gate_peak_abs_m3_s": 14997.6,
+        "kill_van_kull_peak_abs_m3_s": 3187.7
+      }
+    },
+    "arm_2_harbor_entrance_diagnostic_control": {
+      "boundary_stations_identified": [
+        "8534720_Atlantic_City",
+        "8510560_Montauk",
+        "8531680_Sandy_Hook_pre_2336UTC_only",
+        "8516945_Kings_Point"
+      ],
+      "predicted_interior_stations_identified": [
+        "8518750_The_Battery",
+        "8519483_Bergen_Point"
+      ],
+      "signal_1_crest_order_and_timing": {
+        "obs_battery_vs_bergen_point_diff_min": 0.0,
+        "mod_battery_vs_bergen_point_diff_min": 36.0,
+        "obs_kings_point_after_battery_min": 42.0,
+        "mod_kings_point_after_battery_min": 108.0
+      },
+      "signal_2_kings_point_surge_before_total_crest": {
+        "station_role": "BOUNDARY_INPUT_NOT_SCORED_AS_PREDICTION",
+        "obs_surge_leads_total_crest_min": 186.0,
+        "mod_surge_leads_total_crest_min": 186.0,
+        "surge_peaks_over_3h_before_total_wl": true
+      },
+      "stations": {
+        "8518750_the_battery": {
+          "station_role": "PREDICTED_INTERIOR",
+          "obs_total_crest_m": 3.438,
+          "obs_total_crest_utc": "2012-10-30 01:24",
+          "mod_total_crest_m": 2.987,
+          "mod_total_crest_utc": "2012-10-30 00:18",
+          "crest_height_err_m": -0.451,
+          "crest_timing_err_min": -66.0,
+          "obs_nontidal_surge_peak_m": 2.843,
+          "obs_nontidal_surge_peak_utc": "2012-10-30 01:24",
+          "mod_nontidal_surge_peak_m": 2.401,
+          "mod_nontidal_surge_peak_utc": "2012-10-29 23:42",
+          "mod_surge_leads_total_crest_by_min": 36.0,
+          "obs_surge_leads_total_crest_by_min": 0.0,
+          "full_storm_rmse_m": 0.184,
+          "corr_r": 0.978
+        },
+        "8519483_bergen_point": {
+          "station_role": "PREDICTED_INTERIOR",
+          "obs_total_crest_m": 3.597,
+          "obs_total_crest_utc": "2012-10-30 01:24",
+          "mod_total_crest_m": 3.122,
+          "mod_total_crest_utc": "2012-10-30 00:54",
+          "crest_height_err_m": -0.475,
+          "crest_timing_err_min": -30.0,
+          "obs_nontidal_surge_peak_m": 2.977,
+          "obs_nontidal_surge_peak_utc": "2012-10-30 02:00",
+          "mod_nontidal_surge_peak_m": 2.414,
+          "mod_nontidal_surge_peak_utc": "2012-10-30 01:00",
+          "mod_surge_leads_total_crest_by_min": -6.0,
+          "obs_surge_leads_total_crest_by_min": -36.0,
+          "full_storm_rmse_m": 0.199,
+          "corr_r": 0.9696
+        },
+        "8516945_kings_point": {
+          "station_role": "BOUNDARY_INPUT_NOT_SCORED_AS_PREDICTION",
+          "obs_total_crest_m": 3.081,
+          "obs_total_crest_utc": "2012-10-30 02:06",
+          "mod_total_crest_m": 3.079,
+          "mod_total_crest_utc": "2012-10-30 02:06",
+          "crest_height_err_m": -0.002,
+          "crest_timing_err_min": 0.0,
+          "obs_nontidal_surge_peak_m": 3.831,
+          "obs_nontidal_surge_peak_utc": "2012-10-29 23:00",
+          "mod_nontidal_surge_peak_m": 3.831,
+          "mod_nontidal_surge_peak_utc": "2012-10-29 23:00",
+          "mod_surge_leads_total_crest_by_min": 186.0,
+          "obs_surge_leads_total_crest_by_min": 186.0,
+          "full_storm_rmse_m": 0.002,
+          "corr_r": 1.0
+        }
+      },
+      "peak_strait_storm_discharges_m3_s": {
+        "east_river_brooklyn_bridge_peak_abs_m3_s": 10245.9,
+        "hell_gate_peak_abs_m3_s": 14192.5,
+        "kill_van_kull_peak_abs_m3_s": 3378.4
+      }
+    },
+    "live_nov_dec_2026_14day_harbor_and_strait_currents": {
+      "window": "2026-11-24..2026-12-08",
+      "boundary_stations": [
+        "8531680_Sandy_Hook",
+        "8516945_Kings_Point"
+      ],
+      "predicted_the_battery_8518750_wl_rmse_m": 0.1093,
+      "predicted_bergen_point_8519483_wl_rmse_m": null,
+      "kill_van_kull_n06010_adcp": {
+        "n_adcp_pts": 3475,
+        "obs_rms_speed_m_s": 0.489,
+        "mod_rms_speed_m_s": 0.228,
+        "velocity_rmse_m_s": 0.289,
+        "corr_r": 0.9433
+      },
+      "brooklyn_bridge_peak_section_speed_m_s": 1.373,
+      "hell_gate_peak_section_speed_m_s": 1.599
+    }
+  },
+  "elapsed_s": 249.96
+}

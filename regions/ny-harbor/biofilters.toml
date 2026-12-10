@@ -1,0 +1,121 @@
+# New York-New Jersey Harbor, Raritan Bay, Jamaica Bay, and Lower Hudson
+# benthic filter feeders and tidal salt-marsh bio-filters (#302, #294, #296).
+# Distinct Mid-Atlantic estuarine guilds (eastern oyster Crassostrea virginica
+# restoration reefs, Raritan/Jamaica hard clam Mercenaria mercenaria beds, and
+# Spartina alterniflora urban salt marshes) sharing the universal biokinetic engine.
+
+[guilds.eastern_oyster_reefs]
+name = "Eastern oyster reefs (Crassostrea virginica, Billion Oyster Project & Hudson-Raritan shoals)"
+kind = "benthic_filter"
+reaches = ["tidal"]
+requires_hard_substrate = true
+# Mesohaline-to-polyhaline valve-open lower salinity threshold, psu (ref:venice1958).
+salinity_min_psu = 7.0
+# Upper coastal marine salinity bound, psu (ref:unesco1981).
+salinity_max_psu = 34.0
+# Reef shell-matrix bed-shear tolerance in harbor straits, Pa (ref:chow1959).
+max_bed_shear_pa = 11.0
+# Intertidal reef daily air-exposure ceiling over 24 h, hours (#296).
+max_air_exposure_hours_24h = 5.0
+# Restored reef dry-tissue standing biomass ceiling, g dry/m2 (ref:chapra1997).
+max_biomass_g_dry_m2 = 32.0
+# Specific clearance rate at 20 C, m3/(g dry * day) (ref:chapra1997).
+clearance_m3_g_day_20c = 0.120
+# Specific particle ingestion rate at 20 C, g/(g dry * day) (ref:presser2013se).
+ingestion_g_g_day_20c = 0.16
+# Pseudofeces suspended-sediment threshold, mg/L (ref:partheniades1965).
+pseudofeces_ssc_mg_l = 175.0
+# Hypoxic valve-closure threshold, mg/L (ref:chapra1997).
+hypoxia_do_mg_l = 2.0
+# Low-flow drought expands mesohaline recruitment up the Tappan Zee (#294).
+drought_recruitment_sensitivity = 0.45
+# Mild warm-anomaly winter survival response per degC ONI (#294, ref:cpc_enso).
+oni_recruitment_sensitivity = 0.08
+
+[guilds.raritan_hard_clam]
+name = "Hard clam / quahog beds (Mercenaria mercenaria, Raritan & Jamaica Bays)"
+kind = "benthic_filter"
+reaches = ["tidal"]
+requires_hard_substrate = false
+# Polyhaline lower salinity limit for active pumping, psu (ref:venice1958).
+salinity_min_psu = 15.0
+# Upper coastal salinity bound, psu (ref:unesco1981).
+salinity_max_psu = 35.0
+# Soft-sediment bay-floor scour ceiling, Pa (ref:chow1959).
+max_bed_shear_pa = 6.5
+# Subtidal/low-intertidal air-exposure limit over 24 h, hours (#296).
+max_air_exposure_hours_24h = 3.5
+# Standing dry-tissue biomass in Raritan/Jamaica Bay flats, g dry/m2 (ref:presser2013se).
+max_biomass_g_dry_m2 = 24.0
+# Specific clearance rate at 20 C, m3/(g dry * day) (ref:chapra1997).
+clearance_m3_g_day_20c = 0.075
+# Specific particle ingestion rate at 20 C, g/(g dry * day) (ref:presser2013se).
+ingestion_g_g_day_20c = 0.13
+# Pseudofeces suspended-sediment threshold, mg/L (ref:partheniades1965).
+pseudofeces_ssc_mg_l = 160.0
+# Hypoxic valve-closure threshold, mg/L (ref:chapra1997).
+hypoxia_do_mg_l = 2.2
+# Drought salinity stability benefit in lower bays (#294).
+drought_recruitment_sensitivity = 0.30
+# Neutral large-scale ENSO sensitivity (#294, ref:cpc_enso).
+oni_recruitment_sensitivity = 0.02
+
+[pollutants.bacteria]
+# CSO/stormwater bacterial accumulation rate at 20 C, L/(g dry * day) (ref:mancini1978).
+ku_l_g_day_20c = 0.48
+# Particulate bacterial assimilation share (ref:mancini1978).
+assimilation_efficiency = 0.35
+# Clean-water bacterial depuration rate at 20 C, 1/day (ref:mancini1978).
+ke_per_day_20c = 0.60
+# Arrhenius temperature factor (ref:mancini1978).
+theta = 1.07
+# Shellfish bacterial tissue reference threshold (ref:epa2004cso).
+criterion_ug_g_dry = 2.30
+
+[pollutants.methylmercury]
+# Dissolved methylmercury uptake rate at 20 C, L/(g dry * day) (ref:epa2001mehg).
+ku_l_g_day_20c = 0.180
+# Particulate methylmercury assimilation efficiency (ref:epa2001mehg).
+assimilation_efficiency = 0.78
+# Slow physiological depuration rate at 20 C, 1/day (ref:epa2001mehg).
+ke_per_day_20c = 0.005
+# Arrhenius temperature coefficient (ref:ullrich2001).
+theta = 1.05
+# Dry-weight screening benchmark derived from EPA 0.3 mg/kg wet criterion, ug/g dry (ref:epa2001mehg).
+criterion_ug_g_dry = 1.50
+
+[pollutants.pfos]
+# Dissolved PFOS uptake rate at 20 C, L/(g dry * day) (ref:epa2024pfos).
+ku_l_g_day_20c = 0.220
+# Organic-carbon sorbed PFOS assimilation share (ref:epa2024pfos).
+assimilation_efficiency = 0.45
+# Bivalve PFOS depuration rate at 20 C, 1/day (ref:epa2024pfos).
+ke_per_day_20c = 0.080
+# Arrhenius temperature coefficient (ref:chapra1997).
+theta = 1.04
+# Dry-weight PFOS benchmark, ug/g dry (ref:epa2024pfos).
+criterion_ug_g_dry = 1.0
+
+[pollutants.pah_hydrocarbons]
+# Fuel/harbor hydrocarbon uptake rate at 20 C, L/(g dry * day) (ref:fingas2013).
+ku_l_g_day_20c = 0.310
+# Particulate oil-droplet assimilation share (ref:etkin2007).
+assimilation_efficiency = 0.38
+# Clean-water hydrocarbon depuration rate at 20 C, 1/day (ref:etkin2007).
+ke_per_day_20c = 0.060
+# Arrhenius temperature coefficient (ref:chapra1997).
+theta = 1.05
+# Hydrocarbon tainting benchmark, ug/g dry (ref:noaa2002fate).
+criterion_ug_g_dry = 5.0
+
+[marshes]
+# Jamaica Bay & Meadowlands Spartina wetland nitrate uptake at 20 C, m/yr (ref:kadlec2009).
+nitrate_k20_m_yr = 32.0
+# Temperature factor for wetland nitrate removal (ref:kadlec2009).
+nitrate_theta = 1.102
+# Wetland phosphorus areal uptake rate at 20 C, m/yr (ref:kadlec2016).
+phosphate_k20_m_yr = 10.5
+# Temperature factor for wetland phosphorus removal (ref:kadlec2016).
+phosphate_theta = 1.012
+# Semidiurnal tidal exchange cycles per solar day (ref:godin1972).
+tides_per_day = 1.932

@@ -1,0 +1,220 @@
+{
+  "rules_passed": true,
+  "double_counted_watershed_km2": 0.0,
+  "double_counted_storage_km2": 0.0,
+  "regions": {
+    "sf-bay-delta": {
+      "region": "sf-bay-delta",
+      "inflow_sites": [],
+      "storage_checks": {
+        "suisun_complex": {
+          "source": "CNRA / DWR Suisun Marsh & NOAA SFBOFS bathymetry (open Grizzly/Honker Bays separated from SMSCG-gated Montezuma Slough)",
+          "open_grizzly_bay_km2": 46.0,
+          "open_honker_bay_km2": 23.0,
+          "gated_suisun_marsh_sloughs_km2": 32.0,
+          "controlled_by": [
+            "montezuma-slough-salinity-control-gates"
+          ],
+          "north_bay_tributaries": [
+            {
+              "name": "Napa River",
+              "usgs_site": "11458000",
+              "gauged_km2": 565.0,
+              "incremental_ungauged_km2": 361.0,
+              "receiving_bay": "San Pablo Bay / Mare Island"
+            },
+            {
+              "name": "Sonoma Creek",
+              "usgs_site": "11458500",
+              "gauged_km2": 151.0,
+              "incremental_ungauged_km2": 279.0,
+              "receiving_bay": "San Pablo Bay North"
+            },
+            {
+              "name": "Petaluma River",
+              "usgs_site": "11459150",
+              "gauged_km2": 118.0,
+              "incremental_ungauged_km2": 260.0,
+              "receiving_bay": "San Pablo Bay West"
+            }
+          ],
+          "south_bay_tributaries": [
+            {
+              "name": "Alameda Creek",
+              "usgs_site": "11179000",
+              "gauged_km2": 1639.0,
+              "incremental_ungauged_km2": 174.0,
+              "receiving_bay": "South SF Bay East (Dumbarton/Fremont)"
+            },
+            {
+              "name": "Guadalupe River",
+              "usgs_site": "11169025",
+              "gauged_km2": 414.0,
+              "incremental_ungauged_km2": 48.0,
+              "receiving_bay": "Lower South SF Bay (Alviso)"
+            }
+          ]
+        }
+      },
+      "topology_checks": {
+        "north_vs_south_bay_tributaries_separated": true,
+        "open_grizzly_honker_separated_from_gated_montezuma": true
+      },
+      "station_count": 25
+    },
+    "rhine-meuse": {
+      "region": "rhine-meuse",
+      "inflow_sites": [
+        "hagestein.boven",
+        "millingenaanderijn",
+        "megen.maas",
+        "westervoort.1"
+      ],
+      "storage_checks": {
+        "ijsselmeer": {
+          "source": "Rijkswaterstaat Vaarwegenoverzicht IJsselmeer",
+          "reference_total_km2": 1100.0,
+          "fairway_km2": 138.139,
+          "net_pool_km2": 961.861,
+          "combined_modeled_km2": 1100.0,
+          "controlled_by": [
+            "stevinsluizen",
+            "lorentzsluizen",
+            "houtribdijk-sluices"
+          ]
+        },
+        "markermeer": {
+          "source": "Rijkswaterstaat Vaarwegenoverzicht Markermeer / IJmeer",
+          "reference_total_km2": 700.0,
+          "fairway_km2": 7.249,
+          "net_pool_km2": 692.751,
+          "combined_modeled_km2": 700.0,
+          "controlled_by": [
+            "houtribdijk-sluices",
+            "oranjesluizen-spui"
+          ]
+        },
+        "zwarte_meer": {
+          "source": "Rijkswaterstaat Vaarwegenoverzicht Zwarte Meer (17 km2 open water, NOT 52 km2 floodplain)",
+          "reference_total_km2": 17.0,
+          "fairway_km2": 1.288,
+          "net_pool_km2": 15.712,
+          "combined_modeled_km2": 17.0,
+          "controlled_by": [
+            "balgstuw-ramspol"
+          ]
+        },
+        "ketelmeer": {
+          "source": "Kadaster PDOK TOP10NL water polygons (reconciling RWS 13 km2 Ketelmeer vs 35 km2 Ketelmeer-Vossemeer)",
+          "reference_total_km2": null,
+          "fairway_km2": 2.264,
+          "net_pool_km2": 5.496,
+          "combined_modeled_km2": 7.76,
+          "controlled_by": [
+            "balgstuw-ramspol"
+          ]
+        }
+      },
+      "topology_checks": {
+        "zwarte_meer_rws_17km2_verified": true,
+        "afsluitdijk_dual_sluices": true
+      },
+      "station_count": 63
+    },
+    "columbia": {
+      "region": "columbia",
+      "inflow_sites": [
+        "NWDP:BON.Flow-Out.Ave.1Hour.1Hour.CBT-REV",
+        "14197900",
+        "14200000",
+        "14202000",
+        "14207500",
+        "14243000",
+        "14220500",
+        "14222500",
+        "14142500",
+        "14211010",
+        "14211550*0.42(burnt-bridge-top)",
+        "14211550"
+      ],
+      "storage_checks": {
+        "vancouver_lake": {
+          "source": "USGS SIR 2014-5201 (Vancouver Lake 2010-2012 measured water budget)",
+          "reference_total_km2": 10.5,
+          "fairway_km2": 2.892,
+          "net_pool_km2": 7.608,
+          "combined_modeled_km2": 10.5,
+          "controlled_by": [
+            "vancouver-flushing-gate"
+          ]
+        },
+        "sturgeon_lake": {
+          "source": "USGS NHDPlus / USACE Sauvie Island Sturgeon Lake (Dairy Creek reopened Nov 2018)",
+          "reference_total_km2": 13.0,
+          "fairway_km2": 1.264,
+          "net_pool_km2": 11.736,
+          "combined_modeled_km2": 13.0,
+          "controlled_by": [
+            "dairy-creek-gate"
+          ]
+        },
+        "baker_bay": {
+          "source": "NOAA NCEI CUDEM / USGS NHDPlus Baker Bay",
+          "reference_total_km2": 44.0,
+          "fairway_km2": 3.665,
+          "net_pool_km2": 40.335,
+          "combined_modeled_km2": 44.0,
+          "controlled_by": []
+        },
+        "youngs_bay": {
+          "source": "NOAA NCEI CUDEM / USACE Lower Columbia (Skipanon separated directly onto Columbia at Warrenton)",
+          "reference_total_km2": 19.5,
+          "fairway_km2": 6.013,
+          "net_pool_km2": 13.487,
+          "combined_modeled_km2": 19.5,
+          "controlled_by": []
+        }
+      },
+      "topology_checks": {
+        "skipanon_direct_warrenton": true,
+        "vancouver_lake_3_connections": true,
+        "sturgeon_lake_2_connections_date_gated": true
+      },
+      "station_count": 20
+    },
+    "ny-harbor": {
+      "region": "ny-harbor",
+      "inflow_sites": [
+        "01403060",
+        "01389500",
+        "01391500",
+        "01378500",
+        "01302020",
+        "01358000"
+      ],
+      "storage_checks": {
+        "jamaica_bay": {
+          "source": "NOAA NCEI CUDEM / NPS Jamaica Bay open-water & marsh channel prism",
+          "reference_total_km2": 51.0,
+          "fairway_km2": 14.739,
+          "net_pool_km2": 36.261,
+          "combined_modeled_km2": 51.0,
+          "controlled_by": []
+        },
+        "newark_bay": {
+          "source": "NOAA NCEI CUDEM / USACE NY-NJ Harbor Newark Bay & Port Newark/Elizabeth basins",
+          "reference_total_km2": 15.8,
+          "fairway_km2": 10.17,
+          "net_pool_km2": 5.63,
+          "combined_modeled_km2": 15.8,
+          "controlled_by": []
+        }
+      },
+      "topology_checks": {
+        "manhattan_harlem_east_hudson_loop": true,
+        "staten_island_kills_newark_loop": true
+      },
+      "station_count": 10
+    }
+  }
+}

@@ -1,0 +1,2325 @@
+{
+  "regions": {
+    "columbia": {
+      "n_channels": 55,
+      "n_pools": 6,
+      "regimes": {
+        "spring": {
+          "skipanon-top": {
+            "release_junction": "skipanon-top",
+            "first_receiving_junction": "warrenton-mouth",
+            "first_arrival_h": 5.0,
+            "after_1_tide": {
+              "retained_pct": 99.68,
+              "exported_pct": 0.32
+            },
+            "after_4_tides": {
+              "retained_pct": 90.42,
+              "exported_pct": 9.58
+            },
+            "top_retained_nodes_pct": {
+              "warrenton-mouth": 40.21,
+              "sea": 15.4,
+              "skipanon-top": 14.84,
+              "desdemona-split": 10.46,
+              "baker-bay": 1.97
+            },
+            "max_step_mass_error_rel": 9.094947017729283e-16,
+            "edge_cum_flux_kg": {
+              "estuary-entrance": -299.409,
+              "estuary-warrenton-desdemona": 130.457,
+              "baker-bay-channel": -19.652,
+              "skipanon-river": 851.578,
+              "estuary-astoria-south": 17.292,
+              "estuary-grays-north-west": 5.931,
+              "gate:vancouver-flushing-gate": 0.0,
+              "gate:dairy-creek-gate": 0.0
+            }
+          },
+          "youngs-top": {
+            "release_junction": "youngs-top",
+            "first_receiving_junction": "youngs-mouth",
+            "first_arrival_h": 7.33,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 99.97,
+              "exported_pct": 0.03
+            },
+            "top_retained_nodes_pct": {
+              "youngs-top": 59.68,
+              "youngs-mouth": 32.0,
+              "desdemona-split": 5.72,
+              "warrenton-mouth": 1.43,
+              "tongue-point": 0.57
+            },
+            "max_step_mass_error_rel": 5.684341886080802e-16,
+            "edge_cum_flux_kg": {
+              "estuary-warrenton-desdemona": -18.094,
+              "youngs-bay-entrance": 83.202,
+              "youngs-river": 403.16,
+              "estuary-astoria-south": 5.773,
+              "gate:vancouver-flushing-gate": 0.0,
+              "gate:dairy-creek-gate": 0.0
+            }
+          },
+          "lewis-clark-top": {
+            "release_junction": "lewis-clark-top",
+            "first_receiving_junction": "youngs-mouth",
+            "first_arrival_h": 1.83,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 99.98,
+              "exported_pct": 0.02
+            },
+            "top_retained_nodes_pct": {
+              "lewis-clark-top": 56.76,
+              "youngs-mouth": 34.88,
+              "desdemona-split": 5.86,
+              "warrenton-mouth": 1.38,
+              "tongue-point": 0.53
+            },
+            "max_step_mass_error_rel": 7.958078640513122e-16,
+            "edge_cum_flux_kg": {
+              "estuary-warrenton-desdemona": -17.268,
+              "youngs-bay-entrance": 83.217,
+              "lewis-and-clark-river": 432.407,
+              "estuary-astoria-south": 5.373,
+              "gate:vancouver-flushing-gate": 0.0,
+              "gate:dairy-creek-gate": 0.0
+            }
+          },
+          "chinook-top": {
+            "release_junction": "chinook-top",
+            "first_receiving_junction": "baker-bay",
+            "first_arrival_h": 0.83,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 99.65,
+              "exported_pct": 0.35
+            },
+            "top_retained_nodes_pct": {
+              "baker-bay": 57.65,
+              "chinook-top": 31.32,
+              "warrenton-mouth": 7.41,
+              "sea": 1.72,
+              "desdemona-split": 0.94
+            },
+            "max_step_mass_error_rel": 9.094947017729283e-16,
+            "edge_cum_flux_kg": {
+              "estuary-entrance": -25.287,
+              "estuary-warrenton-desdemona": 10.913,
+              "baker-bay-channel": 110.326,
+              "chinook-river": 686.789,
+              "gate:vancouver-flushing-gate": 0.0,
+              "gate:dairy-creek-gate": 0.0
+            }
+          },
+          "coal-creek-west": {
+            "release_junction": "coal-creek-west",
+            "first_receiving_junction": "cowlitz",
+            "first_arrival_h": 7.33,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "coal-creek-west": 56.59,
+              "clatskanie-mouth": 31.02,
+              "puget-east": 10.47,
+              "puget-west": 1.34,
+              "skamokawa": 0.22
+            },
+            "max_step_mass_error_rel": 4.547473508864641e-16,
+            "edge_cum_flux_kg": {
+              "puget-clifton-south": -15.695,
+              "columbia-puget-clatskanie": -122.27,
+              "columbia-clatskanie-coal": -433.083,
+              "gate:vancouver-flushing-gate": 0.0,
+              "gate:dairy-creek-gate": 0.0
+            }
+          },
+          "coweeman-top": {
+            "release_junction": "coweeman-top",
+            "first_receiving_junction": "cowlitz",
+            "first_arrival_h": 0.83,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "cowlitz": 40.49,
+              "coweeman-top": 35.86,
+              "coal-creek-west": 18.46,
+              "clatskanie-mouth": 4.25,
+              "puget-east": 0.82
+            },
+            "max_step_mass_error_rel": 7.958078640513122e-16,
+            "edge_cum_flux_kg": {
+              "columbia-puget-clatskanie": -9.107,
+              "columbia-clatskanie-coal": -51.645,
+              "columbia-coal-longview": -236.077,
+              "coweeman-river": 641.371,
+              "gate:vancouver-flushing-gate": 0.0,
+              "gate:dairy-creek-gate": 0.0
+            }
+          },
+          "burnt-bridge-top": {
+            "release_junction": "burnt-bridge-top",
+            "first_receiving_junction": "vancouver-lake",
+            "first_arrival_h": 1.83,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "burnt-bridge-top": 80.53,
+              "vancouver-lake": 19.47
+            },
+            "max_step_mass_error_rel": 7.958078640513122e-16,
+            "edge_cum_flux_kg": {
+              "burnt-bridge-creek": 194.711,
+              "gate:vancouver-flushing-gate": 0.0,
+              "gate:dairy-creek-gate": 0.0
+            }
+          },
+          "sturgeon-lake": {
+            "release_junction": "sturgeon-lake",
+            "first_receiving_junction": null,
+            "first_arrival_h": null,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "sturgeon-lake": 100.0
+            },
+            "max_step_mass_error_rel": 0.0,
+            "edge_cum_flux_kg": {
+              "gate:vancouver-flushing-gate": 0.0,
+              "gate:dairy-creek-gate": 0.0
+            }
+          },
+          "dairy-columbia": {
+            "release_junction": "dairy-columbia",
+            "first_receiving_junction": "lake-mouth",
+            "first_arrival_h": 3.33,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "lake-mouth": 32.03,
+              "st-helens": 24.08,
+              "dairy-columbia": 23.56,
+              "lewis": 9.75,
+              "kalama": 7.44
+            },
+            "max_step_mass_error_rel": 4.547473508864641e-16,
+            "edge_cum_flux_kg": {
+              "columbia-longview-kalama": -11.888,
+              "columbia-kalama-st-helens": -86.282,
+              "columbia-st-helens-lewis": -327.057,
+              "columbia-lewis-lake": -424.525,
+              "lake-river": -7.857,
+              "columbia-lake-dairy": -752.715,
+              "dairy-creek": -7.608,
+              "gate:vancouver-flushing-gate": 0.0,
+              "gate:dairy-creek-gate": -11.692
+            }
+          },
+          "washougal-top": {
+            "release_junction": "washougal-top",
+            "first_receiving_junction": "camas-washougal",
+            "first_arrival_h": 0.5,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "washougal-top": 58.47,
+              "camas-washougal": 22.02,
+              "sandy": 11.29,
+              "flushing-columbia": 6.25,
+              "kelley-point": 1.1
+            },
+            "max_step_mass_error_rel": 4.547473508864641e-16,
+            "edge_cum_flux_kg": {
+              "columbia-dairy-kelley": -8.358,
+              "columbia-kelley-flushing": -19.348,
+              "columbia-flushing-sandy": -82.185,
+              "columbia-sandy-washougal": -195.073,
+              "washougal-river": 415.283,
+              "gate:vancouver-flushing-gate": 0.321,
+              "gate:dairy-creek-gate": -0.033
+            }
+          },
+          "milwaukie": {
+            "release_junction": "milwaukie",
+            "first_receiving_junction": "multnomah-top",
+            "first_arrival_h": 0.83,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "multnomah-top": 48.1,
+              "milwaukie": 40.8,
+              "reeder-multnomah": 4.6,
+              "dairy-columbia": 2.08,
+              "kelley-point": 1.95
+            },
+            "max_step_mass_error_rel": 9.094947017729283e-16,
+            "edge_cum_flux_kg": {
+              "columbia-lewis-lake": -5.569,
+              "columbia-lake-dairy": -15.45,
+              "columbia-dairy-kelley": -36.449,
+              "willamette-milwaukie-multnomah": 592.043,
+              "willamette-multnomah-kelley": 55.972,
+              "multnomah-south": 55.095,
+              "multnomah-north": 8.662,
+              "gate:vancouver-flushing-gate": 0.0,
+              "gate:dairy-creek-gate": -0.228
+            }
+          }
+        },
+        "neap": {
+          "skipanon-top": {
+            "release_junction": "skipanon-top",
+            "first_receiving_junction": "warrenton-mouth",
+            "first_arrival_h": 0.33,
+            "after_1_tide": {
+              "retained_pct": 99.96,
+              "exported_pct": 0.04
+            },
+            "after_4_tides": {
+              "retained_pct": 98.04,
+              "exported_pct": 1.96
+            },
+            "top_retained_nodes_pct": {
+              "warrenton-mouth": 41.9,
+              "skipanon-top": 38.98,
+              "sea": 9.57,
+              "desdemona-split": 4.92,
+              "baker-bay": 0.78
+            },
+            "max_step_mass_error_rel": 5.684341886080802e-16,
+            "edge_cum_flux_kg": {
+              "estuary-entrance": -129.708,
+              "estuary-warrenton-desdemona": 53.739,
+              "baker-bay-channel": -7.803,
+              "skipanon-river": 610.205,
+              "gate:vancouver-flushing-gate": 0.0,
+              "gate:dairy-creek-gate": 0.0
+            }
+          },
+          "youngs-top": {
+            "release_junction": "youngs-top",
+            "first_receiving_junction": "youngs-mouth",
+            "first_arrival_h": 1.5,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "youngs-top": 70.82,
+              "youngs-mouth": 26.13,
+              "desdemona-split": 2.52,
+              "warrenton-mouth": 0.35,
+              "tongue-point": 0.1
+            },
+            "max_step_mass_error_rel": 6.821210263296962e-16,
+            "edge_cum_flux_kg": {
+              "youngs-bay-entrance": 30.555,
+              "youngs-river": 291.834,
+              "gate:vancouver-flushing-gate": 0.0,
+              "gate:dairy-creek-gate": 0.0
+            }
+          },
+          "lewis-clark-top": {
+            "release_junction": "lewis-clark-top",
+            "first_receiving_junction": "youngs-mouth",
+            "first_arrival_h": 1.83,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "lewis-clark-top": 63.63,
+              "youngs-mouth": 32.81,
+              "desdemona-split": 2.96,
+              "warrenton-mouth": 0.38,
+              "tongue-point": 0.11
+            },
+            "max_step_mass_error_rel": 7.958078640513122e-16,
+            "edge_cum_flux_kg": {
+              "youngs-bay-entrance": 35.506,
+              "lewis-and-clark-river": 363.661,
+              "gate:vancouver-flushing-gate": 0.0,
+              "gate:dairy-creek-gate": 0.0
+            }
+          },
+          "chinook-top": {
+            "release_junction": "chinook-top",
+            "first_receiving_junction": "baker-bay",
+            "first_arrival_h": 1.0,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 99.95,
+              "exported_pct": 0.05
+            },
+            "top_retained_nodes_pct": {
+              "baker-bay": 56.14,
+              "chinook-top": 39.08,
+              "warrenton-mouth": 3.86,
+              "sea": 0.53,
+              "desdemona-split": 0.25
+            },
+            "max_step_mass_error_rel": 6.821210263296962e-16,
+            "edge_cum_flux_kg": {
+              "estuary-entrance": -6.491,
+              "baker-bay-channel": 47.803,
+              "chinook-river": 609.171,
+              "gate:vancouver-flushing-gate": 0.0,
+              "gate:dairy-creek-gate": 0.0
+            }
+          },
+          "coal-creek-west": {
+            "release_junction": "coal-creek-west",
+            "first_receiving_junction": "clatskanie-mouth",
+            "first_arrival_h": 10.33,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "coal-creek-west": 64.28,
+              "clatskanie-mouth": 27.6,
+              "puget-east": 7.17,
+              "puget-west": 0.73,
+              "skamokawa": 0.09
+            },
+            "max_step_mass_error_rel": 7.958078640513122e-16,
+            "edge_cum_flux_kg": {
+              "puget-clifton-south": -8.197,
+              "columbia-puget-clatskanie": -80.832,
+              "columbia-clatskanie-coal": -357.217,
+              "gate:vancouver-flushing-gate": 0.0,
+              "gate:dairy-creek-gate": 0.0
+            }
+          },
+          "coweeman-top": {
+            "release_junction": "coweeman-top",
+            "first_receiving_junction": "cowlitz",
+            "first_arrival_h": 1.0,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "coweeman-top": 41.92,
+              "cowlitz": 40.91,
+              "coal-creek-west": 14.22,
+              "clatskanie-mouth": 2.53,
+              "puget-east": 0.38
+            },
+            "max_step_mass_error_rel": 9.094947017729283e-16,
+            "edge_cum_flux_kg": {
+              "columbia-clatskanie-coal": -29.445,
+              "columbia-coal-longview": -171.532,
+              "coweeman-river": 580.802,
+              "gate:vancouver-flushing-gate": 0.0,
+              "gate:dairy-creek-gate": 0.0
+            }
+          },
+          "burnt-bridge-top": {
+            "release_junction": "burnt-bridge-top",
+            "first_receiving_junction": "vancouver-lake",
+            "first_arrival_h": 2.17,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "burnt-bridge-top": 84.78,
+              "vancouver-lake": 15.22
+            },
+            "max_step_mass_error_rel": 1.0231815394945442e-15,
+            "edge_cum_flux_kg": {
+              "burnt-bridge-creek": 152.24,
+              "gate:vancouver-flushing-gate": 0.0,
+              "gate:dairy-creek-gate": 0.0
+            }
+          },
+          "sturgeon-lake": {
+            "release_junction": "sturgeon-lake",
+            "first_receiving_junction": null,
+            "first_arrival_h": null,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "sturgeon-lake": 99.99
+            },
+            "max_step_mass_error_rel": 1.0231815394945442e-15,
+            "edge_cum_flux_kg": {
+              "gate:vancouver-flushing-gate": 0.0,
+              "gate:dairy-creek-gate": 0.0
+            }
+          },
+          "dairy-columbia": {
+            "release_junction": "dairy-columbia",
+            "first_receiving_junction": "lake-mouth",
+            "first_arrival_h": 3.5,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "lake-mouth": 35.12,
+              "dairy-columbia": 32.4,
+              "st-helens": 17.61,
+              "lewis": 9.82,
+              "kalama": 4.01
+            },
+            "max_step_mass_error_rel": 6.821210263296962e-16,
+            "edge_cum_flux_kg": {
+              "columbia-kalama-st-helens": -44.741,
+              "columbia-st-helens-lewis": -220.871,
+              "columbia-lewis-lake": -319.036,
+              "lake-river": -5.774,
+              "columbia-lake-dairy": -675.992,
+              "gate:vancouver-flushing-gate": 0.0,
+              "gate:dairy-creek-gate": 0.0
+            }
+          },
+          "washougal-top": {
+            "release_junction": "washougal-top",
+            "first_receiving_junction": "camas-washougal",
+            "first_arrival_h": 0.67,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "washougal-top": 62.61,
+              "camas-washougal": 22.19,
+              "sandy": 9.78,
+              "flushing-columbia": 4.4,
+              "kelley-point": 0.64
+            },
+            "max_step_mass_error_rel": 1.0231815394945442e-15,
+            "edge_cum_flux_kg": {
+              "columbia-kelley-flushing": -9.984,
+              "columbia-flushing-sandy": -54.152,
+              "columbia-sandy-washougal": -151.997,
+              "washougal-river": 373.894,
+              "gate:vancouver-flushing-gate": 0.166,
+              "gate:dairy-creek-gate": 0.0
+            }
+          },
+          "milwaukie": {
+            "release_junction": "milwaukie",
+            "first_receiving_junction": "multnomah-top",
+            "first_arrival_h": 0.83,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "milwaukie": 49.7,
+              "multnomah-top": 42.97,
+              "reeder-multnomah": 3.21,
+              "kelley-point": 1.56,
+              "dairy-columbia": 1.34
+            },
+            "max_step_mass_error_rel": 1.1368683772161603e-15,
+            "edge_cum_flux_kg": {
+              "columbia-lake-dairy": -7.212,
+              "columbia-dairy-kelley": -20.634,
+              "willamette-milwaukie-multnomah": 503.024,
+              "willamette-multnomah-kelley": 36.231,
+              "multnomah-south": 37.089,
+              "gate:vancouver-flushing-gate": 0.0,
+              "gate:dairy-creek-gate": 0.0
+            }
+          }
+        },
+        "flood": {
+          "skipanon-top": {
+            "release_junction": "skipanon-top",
+            "first_receiving_junction": "warrenton-mouth",
+            "first_arrival_h": 0.33,
+            "after_1_tide": {
+              "retained_pct": 99.78,
+              "exported_pct": 0.22
+            },
+            "after_4_tides": {
+              "retained_pct": 91.92,
+              "exported_pct": 8.08
+            },
+            "top_retained_nodes_pct": {
+              "warrenton-mouth": 44.74,
+              "sea": 17.89,
+              "skipanon-top": 13.68,
+              "desdemona-split": 7.5,
+              "baker-bay": 1.76
+            },
+            "max_step_mass_error_rel": 6.821210263296962e-16,
+            "edge_cum_flux_kg": {
+              "estuary-entrance": -313.149,
+              "estuary-warrenton-desdemona": 85.036,
+              "baker-bay-channel": -17.557,
+              "skipanon-river": 863.182,
+              "gate:vancouver-flushing-gate": 0.0,
+              "gate:dairy-creek-gate": 0.0
+            }
+          },
+          "youngs-top": {
+            "release_junction": "youngs-top",
+            "first_receiving_junction": "youngs-mouth",
+            "first_arrival_h": 0.67,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 99.95,
+              "exported_pct": 0.05
+            },
+            "top_retained_nodes_pct": {
+              "youngs-mouth": 60.92,
+              "youngs-top": 24.84,
+              "desdemona-split": 9.95,
+              "warrenton-mouth": 2.84,
+              "sea": 0.54
+            },
+            "max_step_mass_error_rel": 2.1600499167107045e-15,
+            "edge_cum_flux_kg": {
+              "estuary-entrance": -7.089,
+              "estuary-warrenton-desdemona": -35.846,
+              "youngs-bay-entrance": 142.369,
+              "youngs-river": 751.604,
+              "gate:vancouver-flushing-gate": 0.0,
+              "gate:dairy-creek-gate": 0.0
+            }
+          },
+          "lewis-clark-top": {
+            "release_junction": "lewis-clark-top",
+            "first_receiving_junction": "youngs-mouth",
+            "first_arrival_h": 0.83,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 99.95,
+              "exported_pct": 0.05
+            },
+            "top_retained_nodes_pct": {
+              "youngs-mouth": 62.56,
+              "lewis-clark-top": 23.49,
+              "desdemona-split": 9.85,
+              "warrenton-mouth": 2.74,
+              "sea": 0.51
+            },
+            "max_step_mass_error_rel": 7.958078640513122e-16,
+            "edge_cum_flux_kg": {
+              "estuary-entrance": -6.679,
+              "estuary-warrenton-desdemona": -34.358,
+              "youngs-bay-entrance": 139.451,
+              "lewis-and-clark-river": 765.056,
+              "gate:vancouver-flushing-gate": 0.0,
+              "gate:dairy-creek-gate": 0.0
+            }
+          },
+          "chinook-top": {
+            "release_junction": "chinook-top",
+            "first_receiving_junction": "baker-bay",
+            "first_arrival_h": 0.5,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 99.5,
+              "exported_pct": 0.5
+            },
+            "top_retained_nodes_pct": {
+              "baker-bay": 78.88,
+              "warrenton-mouth": 9.52,
+              "chinook-top": 7.07,
+              "sea": 2.48,
+              "desdemona-split": 0.84
+            },
+            "max_step_mass_error_rel": 1.7053025658242404e-15,
+            "edge_cum_flux_kg": {
+              "estuary-entrance": -36.172,
+              "estuary-warrenton-desdemona": 9.113,
+              "baker-bay-channel": 140.511,
+              "chinook-river": 929.333,
+              "gate:vancouver-flushing-gate": 0.0,
+              "gate:dairy-creek-gate": 0.0
+            }
+          },
+          "coal-creek-west": {
+            "release_junction": "coal-creek-west",
+            "first_receiving_junction": "clatskanie-mouth",
+            "first_arrival_h": 5.33,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "puget-east": 31.41,
+              "clatskanie-mouth": 25.33,
+              "coal-creek-west": 16.31,
+              "puget-west": 13.2,
+              "skamokawa": 9.57
+            },
+            "max_step_mass_error_rel": 1.0231815394945442e-15,
+            "edge_cum_flux_kg": {
+              "estuary-cathlamet-prairie": -15.988,
+              "estuary-skamokawa-puget": -112.172,
+              "puget-north-east": -26.656,
+              "puget-clifton-south": -239.865,
+              "columbia-puget-clatskanie": -580.636,
+              "columbia-clatskanie-coal": -836.94,
+              "gate:vancouver-flushing-gate": 0.0,
+              "gate:dairy-creek-gate": 0.0
+            }
+          },
+          "coweeman-top": {
+            "release_junction": "coweeman-top",
+            "first_receiving_junction": "cowlitz",
+            "first_arrival_h": 0.5,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "coal-creek-west": 26.15,
+              "clatskanie-mouth": 18.51,
+              "cowlitz": 18.19,
+              "coweeman-top": 16.93,
+              "puget-east": 13.15
+            },
+            "max_step_mass_error_rel": 9.094947017729283e-16,
+            "edge_cum_flux_kg": {
+              "estuary-skamokawa-puget": -23.897,
+              "puget-north-east": -6.922,
+              "puget-clifton-south": -62.904,
+              "columbia-puget-clatskanie": -201.333,
+              "columbia-clatskanie-coal": -387.293,
+              "columbia-coal-longview": -648.233,
+              "coweeman-river": 830.721,
+              "gate:vancouver-flushing-gate": 0.0,
+              "gate:dairy-creek-gate": 0.0
+            }
+          },
+          "burnt-bridge-top": {
+            "release_junction": "burnt-bridge-top",
+            "first_receiving_junction": "vancouver-lake",
+            "first_arrival_h": 1.0,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "vancouver-lake": 50.34,
+              "burnt-bridge-top": 49.66
+            },
+            "max_step_mass_error_rel": 1.0231815394945442e-15,
+            "edge_cum_flux_kg": {
+              "burnt-bridge-creek": 503.449,
+              "gate:vancouver-flushing-gate": 0.0,
+              "gate:dairy-creek-gate": 0.0
+            }
+          },
+          "sturgeon-lake": {
+            "release_junction": "sturgeon-lake",
+            "first_receiving_junction": null,
+            "first_arrival_h": null,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "sturgeon-lake": 100.0
+            },
+            "max_step_mass_error_rel": 0.0,
+            "edge_cum_flux_kg": {
+              "gate:vancouver-flushing-gate": 0.0,
+              "gate:dairy-creek-gate": 0.0
+            }
+          },
+          "dairy-columbia": {
+            "release_junction": "dairy-columbia",
+            "first_receiving_junction": "lake-mouth",
+            "first_arrival_h": 2.33,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "kalama": 32.5,
+              "st-helens": 23.8,
+              "cowlitz": 17.29,
+              "coal-creek-west": 8.64,
+              "lake-mouth": 5.93
+            },
+            "max_step_mass_error_rel": 5.684341886080802e-16,
+            "edge_cum_flux_kg": {
+              "columbia-puget-clatskanie": -13.755,
+              "columbia-clatskanie-coal": -43.095,
+              "columbia-coal-longview": -129.333,
+              "columbia-longview-kalama": -302.309,
+              "columbia-kalama-st-helens": -628.242,
+              "columbia-st-helens-lewis": -866.228,
+              "columbia-lewis-lake": -886.987,
+              "lake-river": -17.449,
+              "columbia-lake-dairy": -963.695,
+              "dairy-creek": -14.565,
+              "gate:vancouver-flushing-gate": 0.0,
+              "gate:dairy-creek-gate": -15.985
+            }
+          },
+          "washougal-top": {
+            "release_junction": "washougal-top",
+            "first_receiving_junction": "camas-washougal",
+            "first_arrival_h": 0.33,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "washougal-top": 43.53,
+              "camas-washougal": 16.85,
+              "sandy": 12.44,
+              "flushing-columbia": 12.19,
+              "dairy-columbia": 4.44
+            },
+            "max_step_mass_error_rel": 6.821210263296962e-16,
+            "edge_cum_flux_kg": {
+              "columbia-kalama-st-helens": -13.116,
+              "columbia-st-helens-lewis": -32.177,
+              "columbia-lewis-lake": -39.037,
+              "columbia-lake-dairy": -66.949,
+              "columbia-dairy-kelley": -112.361,
+              "columbia-kelley-flushing": -147.461,
+              "columbia-flushing-sandy": -271.854,
+              "columbia-sandy-washougal": -396.254,
+              "washougal-river": 564.71,
+              "gate:vancouver-flushing-gate": 2.457,
+              "gate:dairy-creek-gate": -1.005
+            }
+          },
+          "milwaukie": {
+            "release_junction": "milwaukie",
+            "first_receiving_junction": "multnomah-top",
+            "first_arrival_h": 0.5,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "multnomah-top": 46.31,
+              "reeder-multnomah": 12.53,
+              "st-helens": 8.75,
+              "milwaukie": 8.65,
+              "kalama": 6.85
+            },
+            "max_step_mass_error_rel": 1.0231815394945442e-15,
+            "edge_cum_flux_kg": {
+              "columbia-coal-longview": -15.146,
+              "columbia-longview-kalama": -42.096,
+              "columbia-kalama-st-helens": -110.709,
+              "columbia-st-helens-lewis": -128.908,
+              "columbia-lewis-lake": -140.753,
+              "columbia-lake-dairy": -184.223,
+              "columbia-dairy-kelley": -230.05,
+              "willamette-milwaukie-multnomah": 913.464,
+              "willamette-multnomah-kelley": 252.046,
+              "multnomah-south": 198.349,
+              "multnomah-north": 69.3,
+              "gate:vancouver-flushing-gate": 0.0,
+              "gate:dairy-creek-gate": -2.775
+            }
+          }
+        }
+      }
+    },
+    "rhine-meuse": {
+      "n_channels": 62,
+      "n_pools": 11,
+      "regimes": {
+        "spring": {
+          "ketelmeer": {
+            "release_junction": "ketelmeer",
+            "first_receiving_junction": "keteldiep-west",
+            "first_arrival_h": 0.17,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 99.96,
+              "exported_pct": 0.04
+            },
+            "top_retained_nodes_pct": {
+              "ketelbrug": 79.29,
+              "kornwerderzand-inner": 8.37,
+              "ramspol-ketel": 7.55,
+              "ramspol-inner": 1.91,
+              "houtribdijk": 1.53
+            },
+            "max_step_mass_error_rel": 1.8530954548623414e-14,
+            "edge_cum_flux_kg": {
+              "keteldiep": 1000.0,
+              "ketelmeer-fairway": 894.405,
+              "ijsselmeer-flevoland": 15.282,
+              "ijsselmeer-kornwerderzand": 84.331,
+              "ramsdiep-approach": 100.581,
+              "zwarte-meer-fairway": 5.934,
+              "gate:haringvliet-sluices": 0.0,
+              "gate:maeslant": 0.0,
+              "gate:stevinsluizen": 0.0,
+              "gate:lorentzsluizen": 0.642,
+              "gate:houtribdijk-sluices": 0.005,
+              "gate:oranjesluizen-spui": 0.0,
+              "gate:ijmuiden-spuisluis": 0.0,
+              "gate:katwijk-uitwatering": 0.0,
+              "gate:den-helder-spuisluis": 0.0,
+              "gate:spaarndam-sluis": -0.0,
+              "gate:balgstuw-ramspol": -25.062
+            }
+          },
+          "zwolle-zwartewater": {
+            "release_junction": "zwolle-zwartewater",
+            "first_receiving_junction": "zwarte-meer",
+            "first_arrival_h": 0.67,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "zwarte-meer": 66.52,
+              "zwolle-zwartewater": 33.35,
+              "ramspol-inner": 0.13
+            },
+            "max_step_mass_error_rel": 1.1254996934439987e-14,
+            "edge_cum_flux_kg": {
+              "zwarte-water": 666.492,
+              "gate:haringvliet-sluices": 0.0,
+              "gate:maeslant": 0.0,
+              "gate:stevinsluizen": 0.0,
+              "gate:lorentzsluizen": 0.0,
+              "gate:houtribdijk-sluices": 0.0,
+              "gate:oranjesluizen-spui": 0.0,
+              "gate:ijmuiden-spuisluis": 0.0,
+              "gate:katwijk-uitwatering": 0.0,
+              "gate:den-helder-spuisluis": 0.0,
+              "gate:spaarndam-sluis": 0.0,
+              "gate:balgstuw-ramspol": 0.0
+            }
+          },
+          "amersfoort-eem": {
+            "release_junction": "amersfoort-eem",
+            "first_receiving_junction": "gooimeer",
+            "first_arrival_h": 1.0,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "gooimeer": 63.38,
+              "amersfoort-eem": 34.36,
+              "oranjesluizen": 2.26
+            },
+            "max_step_mass_error_rel": 5.4569682106375695e-15,
+            "edge_cum_flux_kg": {
+              "eem-river": 656.419,
+              "randmeren-ijmeer": 22.649,
+              "gate:haringvliet-sluices": 0.0,
+              "gate:maeslant": 0.0,
+              "gate:stevinsluizen": 0.0,
+              "gate:lorentzsluizen": 0.0,
+              "gate:houtribdijk-sluices": 0.0,
+              "gate:oranjesluizen-spui": 0.017,
+              "gate:ijmuiden-spuisluis": 0.0,
+              "gate:katwijk-uitwatering": 0.0,
+              "gate:den-helder-spuisluis": 0.0,
+              "gate:spaarndam-sluis": -0.0,
+              "gate:balgstuw-ramspol": 0.0
+            }
+          },
+          "muiden-vecht": {
+            "release_junction": "muiden-vecht",
+            "first_receiving_junction": "oranjesluizen",
+            "first_arrival_h": 48.33,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "muiden-vecht": 99.8,
+              "oranjesluizen": 0.12,
+              "utrecht-ark": 0.08
+            },
+            "max_step_mass_error_rel": 4.001776687800884e-14,
+            "edge_cum_flux_kg": {
+              "gate:haringvliet-sluices": 0.0,
+              "gate:maeslant": 0.0,
+              "gate:stevinsluizen": 0.0,
+              "gate:lorentzsluizen": 0.0,
+              "gate:houtribdijk-sluices": 0.0,
+              "gate:oranjesluizen-spui": 0.002,
+              "gate:ijmuiden-spuisluis": 0.0,
+              "gate:katwijk-uitwatering": 0.0,
+              "gate:den-helder-spuisluis": 0.0,
+              "gate:spaarndam-sluis": -0.0,
+              "gate:balgstuw-ramspol": 0.0
+            }
+          },
+          "alkmaar-nhk": {
+            "release_junction": "alkmaar-nhk",
+            "first_receiving_junction": "amsterdam-houthaven",
+            "first_arrival_h": 9.0,
+            "after_1_tide": {
+              "retained_pct": 99.99,
+              "exported_pct": 0.01
+            },
+            "after_4_tides": {
+              "retained_pct": 99.99,
+              "exported_pct": 0.01
+            },
+            "top_retained_nodes_pct": {
+              "alkmaar-nhk": 96.01,
+              "den-helder-inner": 3.37,
+              "amsterdam-houthaven": 0.58
+            },
+            "max_step_mass_error_rel": 4.024514055345207e-14,
+            "edge_cum_flux_kg": {
+              "zaan-kanaal": -6.01,
+              "noordhollandsch-kanaal": 33.855,
+              "gate:haringvliet-sluices": 0.0,
+              "gate:maeslant": 0.0,
+              "gate:stevinsluizen": 0.0,
+              "gate:lorentzsluizen": 0.0,
+              "gate:houtribdijk-sluices": 0.0,
+              "gate:oranjesluizen-spui": 0.0,
+              "gate:ijmuiden-spuisluis": 0.01,
+              "gate:katwijk-uitwatering": 0.0,
+              "gate:den-helder-spuisluis": 0.141,
+              "gate:spaarndam-sluis": -0.0,
+              "gate:balgstuw-ramspol": 0.0
+            }
+          },
+          "spaarndam": {
+            "release_junction": "spaarndam",
+            "first_receiving_junction": "amsterdam-houthaven",
+            "first_arrival_h": 7.5,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "spaarndam": 96.06,
+              "amsterdam-houthaven": 2.8,
+              "leiden-west": 0.96,
+              "ijmuiden-binnen": 0.14
+            },
+            "max_step_mass_error_rel": 6.150457920739428e-14,
+            "edge_cum_flux_kg": {
+              "spaarne-south": -9.824,
+              "gate:haringvliet-sluices": 0.0,
+              "gate:maeslant": 0.0,
+              "gate:stevinsluizen": 0.0,
+              "gate:lorentzsluizen": 0.0,
+              "gate:houtribdijk-sluices": 0.0,
+              "gate:oranjesluizen-spui": 0.0,
+              "gate:ijmuiden-spuisluis": 0.065,
+              "gate:katwijk-uitwatering": 0.036,
+              "gate:den-helder-spuisluis": 0.0,
+              "gate:spaarndam-sluis": 29.548,
+              "gate:balgstuw-ramspol": 0.0
+            }
+          },
+          "os-marollegat": {
+            "release_junction": "os-marollegat",
+            "first_receiving_junction": "os-stavenisse",
+            "first_arrival_h": 4.17,
+            "after_1_tide": {
+              "retained_pct": 96.92,
+              "exported_pct": 3.08
+            },
+            "after_4_tides": {
+              "retained_pct": 78.96,
+              "exported_pct": 21.04
+            },
+            "top_retained_nodes_pct": {
+              "os-marollegat": 49.09,
+              "os-stavenisse": 13.09,
+              "os-zierikzee": 9.96,
+              "os-roompot": 1.07
+            },
+            "max_step_mass_error_rel": 1.3983481039758771e-13,
+            "edge_cum_flux_kg": {
+              "os-roompot-zierikzee": -10.65,
+              "os-zierikzee-stavenisse": -110.236,
+              "os-stavenisse-marollegat": -509.104,
+              "gate:haringvliet-sluices": 0.0,
+              "gate:maeslant": 0.0,
+              "gate:stevinsluizen": 0.0,
+              "gate:lorentzsluizen": 0.0,
+              "gate:houtribdijk-sluices": 0.0,
+              "gate:oranjesluizen-spui": 0.0,
+              "gate:ijmuiden-spuisluis": 0.0,
+              "gate:katwijk-uitwatering": 0.0,
+              "gate:den-helder-spuisluis": 0.0,
+              "gate:spaarndam-sluis": 0.0,
+              "gate:balgstuw-ramspol": 0.0
+            }
+          }
+        },
+        "neap": {
+          "ketelmeer": {
+            "release_junction": "ketelmeer",
+            "first_receiving_junction": "keteldiep-west",
+            "first_arrival_h": 0.17,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 99.98,
+              "exported_pct": 0.02
+            },
+            "top_retained_nodes_pct": {
+              "ketelbrug": 76.59,
+              "ramspol-ketel": 6.46,
+              "kornwerderzand-inner": 5.48,
+              "ramspol-inner": 5.33,
+              "zwarte-meer": 3.51
+            },
+            "max_step_mass_error_rel": 5.002220859751105e-15,
+            "edge_cum_flux_kg": {
+              "keteldiep": 1000.0,
+              "ketelmeer-fairway": 831.847,
+              "ijsselmeer-flevoland": 9.646,
+              "ijsselmeer-kornwerderzand": 55.148,
+              "ramsdiep-approach": 152.885,
+              "zwarte-meer-fairway": 35.052,
+              "gate:haringvliet-sluices": 0.0,
+              "gate:maeslant": 0.0,
+              "gate:stevinsluizen": 0.0,
+              "gate:lorentzsluizen": 0.357,
+              "gate:houtribdijk-sluices": 0.002,
+              "gate:oranjesluizen-spui": 0.0,
+              "gate:ijmuiden-spuisluis": 0.0,
+              "gate:katwijk-uitwatering": 0.0,
+              "gate:den-helder-spuisluis": 0.0,
+              "gate:spaarndam-sluis": -0.0,
+              "gate:balgstuw-ramspol": -88.31
+            }
+          },
+          "zwolle-zwartewater": {
+            "release_junction": "zwolle-zwartewater",
+            "first_receiving_junction": "zwarte-meer",
+            "first_arrival_h": 0.83,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "zwarte-meer": 56.38,
+              "zwolle-zwartewater": 43.57,
+              "ramspol-inner": 0.05
+            },
+            "max_step_mass_error_rel": 6.252776074688882e-15,
+            "edge_cum_flux_kg": {
+              "zwarte-water": 564.301,
+              "gate:haringvliet-sluices": 0.0,
+              "gate:maeslant": 0.0,
+              "gate:stevinsluizen": 0.0,
+              "gate:lorentzsluizen": 0.0,
+              "gate:houtribdijk-sluices": 0.0,
+              "gate:oranjesluizen-spui": 0.0,
+              "gate:ijmuiden-spuisluis": 0.0,
+              "gate:katwijk-uitwatering": 0.0,
+              "gate:den-helder-spuisluis": 0.0,
+              "gate:spaarndam-sluis": 0.0,
+              "gate:balgstuw-ramspol": 0.0
+            }
+          },
+          "amersfoort-eem": {
+            "release_junction": "amersfoort-eem",
+            "first_receiving_junction": "gooimeer",
+            "first_arrival_h": 1.17,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "gooimeer": 57.25,
+              "amersfoort-eem": 41.32,
+              "oranjesluizen": 1.43
+            },
+            "max_step_mass_error_rel": 5.229594535194337e-15,
+            "edge_cum_flux_kg": {
+              "eem-river": 586.787,
+              "randmeren-ijmeer": 14.296,
+              "gate:haringvliet-sluices": 0.0,
+              "gate:maeslant": 0.0,
+              "gate:stevinsluizen": 0.0,
+              "gate:lorentzsluizen": 0.0,
+              "gate:houtribdijk-sluices": 0.0,
+              "gate:oranjesluizen-spui": 0.005,
+              "gate:ijmuiden-spuisluis": 0.0,
+              "gate:katwijk-uitwatering": 0.0,
+              "gate:den-helder-spuisluis": 0.0,
+              "gate:spaarndam-sluis": -0.0,
+              "gate:balgstuw-ramspol": 0.0
+            }
+          },
+          "muiden-vecht": {
+            "release_junction": "muiden-vecht",
+            "first_receiving_junction": null,
+            "first_arrival_h": null,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "muiden-vecht": 99.92
+            },
+            "max_step_mass_error_rel": 1.318767317570746e-14,
+            "edge_cum_flux_kg": {
+              "gate:haringvliet-sluices": 0.0,
+              "gate:maeslant": 0.0,
+              "gate:stevinsluizen": 0.0,
+              "gate:lorentzsluizen": 0.0,
+              "gate:houtribdijk-sluices": 0.0,
+              "gate:oranjesluizen-spui": 0.0,
+              "gate:ijmuiden-spuisluis": 0.0,
+              "gate:katwijk-uitwatering": 0.0,
+              "gate:den-helder-spuisluis": 0.0,
+              "gate:spaarndam-sluis": -0.0,
+              "gate:balgstuw-ramspol": 0.0
+            }
+          },
+          "alkmaar-nhk": {
+            "release_junction": "alkmaar-nhk",
+            "first_receiving_junction": "amsterdam-houthaven",
+            "first_arrival_h": 10.5,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 99.99,
+              "exported_pct": 0.01
+            },
+            "top_retained_nodes_pct": {
+              "alkmaar-nhk": 98.0,
+              "den-helder-inner": 1.6,
+              "amsterdam-houthaven": 0.34
+            },
+            "max_step_mass_error_rel": 3.0809133022557946e-14,
+            "edge_cum_flux_kg": {
+              "noordhollandsch-kanaal": 16.512,
+              "gate:haringvliet-sluices": 0.0,
+              "gate:maeslant": 0.0,
+              "gate:stevinsluizen": 0.0,
+              "gate:lorentzsluizen": 0.0,
+              "gate:houtribdijk-sluices": 0.0,
+              "gate:oranjesluizen-spui": 0.0,
+              "gate:ijmuiden-spuisluis": 0.002,
+              "gate:katwijk-uitwatering": 0.0,
+              "gate:den-helder-spuisluis": 0.532,
+              "gate:spaarndam-sluis": -0.0,
+              "gate:balgstuw-ramspol": 0.0
+            }
+          },
+          "spaarndam": {
+            "release_junction": "spaarndam",
+            "first_receiving_junction": "amsterdam-houthaven",
+            "first_arrival_h": 8.5,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "spaarndam": 98.27,
+              "amsterdam-houthaven": 1.31,
+              "leiden-west": 0.38
+            },
+            "max_step_mass_error_rel": 2.376054908381775e-14,
+            "edge_cum_flux_kg": {
+              "gate:haringvliet-sluices": 0.0,
+              "gate:maeslant": 0.0,
+              "gate:stevinsluizen": 0.0,
+              "gate:lorentzsluizen": 0.0,
+              "gate:houtribdijk-sluices": 0.0,
+              "gate:oranjesluizen-spui": 0.0,
+              "gate:ijmuiden-spuisluis": 0.009,
+              "gate:katwijk-uitwatering": 0.001,
+              "gate:den-helder-spuisluis": 0.0,
+              "gate:spaarndam-sluis": 13.489,
+              "gate:balgstuw-ramspol": 0.0
+            }
+          },
+          "os-marollegat": {
+            "release_junction": "os-marollegat",
+            "first_receiving_junction": "os-stavenisse",
+            "first_arrival_h": 4.33,
+            "after_1_tide": {
+              "retained_pct": 99.26,
+              "exported_pct": 0.74
+            },
+            "after_4_tides": {
+              "retained_pct": 92.67,
+              "exported_pct": 7.33
+            },
+            "top_retained_nodes_pct": {
+              "os-marollegat": 71.54,
+              "os-stavenisse": 13.42,
+              "os-zierikzee": 4.73,
+              "os-roompot": 0.2
+            },
+            "max_step_mass_error_rel": 2.4442670110147446e-14,
+            "edge_cum_flux_kg": {
+              "os-zierikzee-stavenisse": -49.317,
+              "os-stavenisse-marollegat": -284.569,
+              "gate:haringvliet-sluices": 0.0,
+              "gate:maeslant": 0.0,
+              "gate:stevinsluizen": 0.0,
+              "gate:lorentzsluizen": 0.0,
+              "gate:houtribdijk-sluices": 0.0,
+              "gate:oranjesluizen-spui": 0.0,
+              "gate:ijmuiden-spuisluis": 0.0,
+              "gate:katwijk-uitwatering": 0.0,
+              "gate:den-helder-spuisluis": 0.0,
+              "gate:spaarndam-sluis": 0.0,
+              "gate:balgstuw-ramspol": 0.0
+            }
+          }
+        },
+        "flood": {
+          "ketelmeer": {
+            "release_junction": "ketelmeer",
+            "first_receiving_junction": "keteldiep-west",
+            "first_arrival_h": 0.17,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 99.91,
+              "exported_pct": 0.09
+            },
+            "top_retained_nodes_pct": {
+              "ketelbrug": 57.33,
+              "kornwerderzand-inner": 23.48,
+              "ramspol-ketel": 9.12,
+              "houtribdijk": 7.72,
+              "lemmer-north": 0.82
+            },
+            "max_step_mass_error_rel": 5.115907697472721e-15,
+            "edge_cum_flux_kg": {
+              "keteldiep": 1000.0,
+              "ketelmeer-fairway": 901.155,
+              "ijsselmeer-flevoland": 77.556,
+              "ijsselmeer-kornwerderzand": 236.711,
+              "ijsselmeer-lemmer": 8.235,
+              "ramsdiep-approach": 98.842,
+              "randmeren-veluwemeer": 5.389,
+              "gate:haringvliet-sluices": 0.0,
+              "gate:maeslant": 0.0,
+              "gate:stevinsluizen": 0.0,
+              "gate:lorentzsluizen": 1.894,
+              "gate:houtribdijk-sluices": 0.317,
+              "gate:oranjesluizen-spui": 0.0,
+              "gate:ijmuiden-spuisluis": 0.0,
+              "gate:katwijk-uitwatering": 0.0,
+              "gate:den-helder-spuisluis": 0.0,
+              "gate:spaarndam-sluis": 0.0,
+              "gate:balgstuw-ramspol": -7.669
+            }
+          },
+          "zwolle-zwartewater": {
+            "release_junction": "zwolle-zwartewater",
+            "first_receiving_junction": "zwarte-meer",
+            "first_arrival_h": 0.33,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "zwarte-meer": 93.75,
+              "zwolle-zwartewater": 5.45,
+              "ramspol-inner": 0.8
+            },
+            "max_step_mass_error_rel": 1.5575096767861397e-14,
+            "edge_cum_flux_kg": {
+              "zwarte-meer-fairway": -8.004,
+              "zwarte-water": 945.496,
+              "gate:haringvliet-sluices": 0.0,
+              "gate:maeslant": 0.0,
+              "gate:stevinsluizen": 0.0,
+              "gate:lorentzsluizen": 0.0,
+              "gate:houtribdijk-sluices": 0.0,
+              "gate:oranjesluizen-spui": 0.0,
+              "gate:ijmuiden-spuisluis": 0.0,
+              "gate:katwijk-uitwatering": 0.0,
+              "gate:den-helder-spuisluis": 0.0,
+              "gate:spaarndam-sluis": 0.0,
+              "gate:balgstuw-ramspol": 0.0
+            }
+          },
+          "amersfoort-eem": {
+            "release_junction": "amersfoort-eem",
+            "first_receiving_junction": "gooimeer",
+            "first_arrival_h": 0.5,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "gooimeer": 74.15,
+              "amersfoort-eem": 13.53,
+              "oranjesluizen": 12.32
+            },
+            "max_step_mass_error_rel": 6.8212102632969615e-15,
+            "edge_cum_flux_kg": {
+              "eem-river": 864.71,
+              "randmeren-ijmeer": 123.173,
+              "gate:haringvliet-sluices": 0.0,
+              "gate:maeslant": 0.0,
+              "gate:stevinsluizen": 0.0,
+              "gate:lorentzsluizen": 0.0,
+              "gate:houtribdijk-sluices": 0.0,
+              "gate:oranjesluizen-spui": 0.012,
+              "gate:ijmuiden-spuisluis": 0.0,
+              "gate:katwijk-uitwatering": 0.0,
+              "gate:den-helder-spuisluis": 0.0,
+              "gate:spaarndam-sluis": 0.0,
+              "gate:balgstuw-ramspol": 0.0
+            }
+          },
+          "muiden-vecht": {
+            "release_junction": "muiden-vecht",
+            "first_receiving_junction": null,
+            "first_arrival_h": null,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "muiden-vecht": 99.94,
+              "utrecht-ark": 0.06
+            },
+            "max_step_mass_error_rel": 2.034994395216927e-14,
+            "edge_cum_flux_kg": {
+              "gate:haringvliet-sluices": 0.0,
+              "gate:maeslant": 0.0,
+              "gate:stevinsluizen": 0.0,
+              "gate:lorentzsluizen": 0.0,
+              "gate:houtribdijk-sluices": 0.0,
+              "gate:oranjesluizen-spui": 0.0,
+              "gate:ijmuiden-spuisluis": 0.0,
+              "gate:katwijk-uitwatering": 0.0,
+              "gate:den-helder-spuisluis": 0.0,
+              "gate:spaarndam-sluis": 0.0,
+              "gate:balgstuw-ramspol": 0.0
+            }
+          },
+          "alkmaar-nhk": {
+            "release_junction": "alkmaar-nhk",
+            "first_receiving_junction": null,
+            "first_arrival_h": null,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "alkmaar-nhk": 99.95,
+              "den-helder-inner": 0.05
+            },
+            "max_step_mass_error_rel": 2.148681232938543e-14,
+            "edge_cum_flux_kg": {
+              "gate:haringvliet-sluices": 0.0,
+              "gate:maeslant": 0.0,
+              "gate:stevinsluizen": 0.0,
+              "gate:lorentzsluizen": 0.0,
+              "gate:houtribdijk-sluices": 0.0,
+              "gate:oranjesluizen-spui": 0.0,
+              "gate:ijmuiden-spuisluis": 0.0,
+              "gate:katwijk-uitwatering": 0.0,
+              "gate:den-helder-spuisluis": 0.0,
+              "gate:spaarndam-sluis": 0.0,
+              "gate:balgstuw-ramspol": 0.0
+            }
+          },
+          "spaarndam": {
+            "release_junction": "spaarndam",
+            "first_receiving_junction": null,
+            "first_arrival_h": null,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "spaarndam": 100.0
+            },
+            "max_step_mass_error_rel": 0.0,
+            "edge_cum_flux_kg": {
+              "gate:haringvliet-sluices": 0.0,
+              "gate:maeslant": 0.0,
+              "gate:stevinsluizen": 0.0,
+              "gate:lorentzsluizen": 0.0,
+              "gate:houtribdijk-sluices": 0.0,
+              "gate:oranjesluizen-spui": 0.0,
+              "gate:ijmuiden-spuisluis": 0.0,
+              "gate:katwijk-uitwatering": 0.0,
+              "gate:den-helder-spuisluis": 0.0,
+              "gate:spaarndam-sluis": 0.0,
+              "gate:balgstuw-ramspol": 0.0
+            }
+          },
+          "os-marollegat": {
+            "release_junction": "os-marollegat",
+            "first_receiving_junction": "os-stavenisse",
+            "first_arrival_h": 4.33,
+            "after_1_tide": {
+              "retained_pct": 98.25,
+              "exported_pct": 1.75
+            },
+            "after_4_tides": {
+              "retained_pct": 85.85,
+              "exported_pct": 14.15
+            },
+            "top_retained_nodes_pct": {
+              "os-marollegat": 59.32,
+              "os-stavenisse": 13.68,
+              "os-zierikzee": 7.78,
+              "os-roompot": 0.58
+            },
+            "max_step_mass_error_rel": 4.8771653382573276e-14,
+            "edge_cum_flux_kg": {
+              "os-roompot-zierikzee": -5.818,
+              "os-zierikzee-stavenisse": -83.598,
+              "os-stavenisse-marollegat": -406.767,
+              "gate:haringvliet-sluices": 0.0,
+              "gate:maeslant": 0.0,
+              "gate:stevinsluizen": 0.0,
+              "gate:lorentzsluizen": 0.0,
+              "gate:houtribdijk-sluices": 0.0,
+              "gate:oranjesluizen-spui": 0.0,
+              "gate:ijmuiden-spuisluis": 0.0,
+              "gate:katwijk-uitwatering": 0.0,
+              "gate:den-helder-spuisluis": 0.0,
+              "gate:spaarndam-sluis": 0.0,
+              "gate:balgstuw-ramspol": 0.0
+            }
+          }
+        }
+      }
+    },
+    "ny-harbor": {
+      "n_channels": 31,
+      "n_pools": 4,
+      "regimes": {
+        "spring": {
+          "brooklyn-bridge": {
+            "release_junction": "brooklyn-bridge",
+            "first_receiving_junction": "corlears-hook",
+            "first_arrival_h": 0.33,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 99.14,
+              "exported_pct": 0.86
+            },
+            "top_retained_nodes_pct": {
+              "st-george": 20.74,
+              "brooklyn-bridge": 19.81,
+              "narrows-south": 11.98,
+              "corlears-hook": 10.13,
+              "the-battery": 9.26
+            },
+            "max_step_mass_error_rel": 4.547473508864641e-16,
+            "edge_cum_flux_kg": {
+              "ambrose-lower-bay": -44.763,
+              "the-narrows": -164.514,
+              "upper-bay-main": 35.491,
+              "upper-bay-battery": -39.616,
+              "buttermilk-channel": -419.055,
+              "kill-van-kull": 11.619,
+              "east-river-battery-brooklyn": -155.038,
+              "east-river-manhattan-bridge": 227.848,
+              "east-river-williamsburg": 126.578,
+              "east-river-hell-gate": 51.458,
+              "east-river-rikers": 14.992,
+              "hudson-manhattan": 22.862
+            }
+          },
+          "passaic-top": {
+            "release_junction": "passaic-top",
+            "first_receiving_junction": "kearny-point",
+            "first_arrival_h": 1.0,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "kearny-point": 55.62,
+              "passaic-top": 36.24,
+              "newark-bay-mid": 7.47,
+              "bergen-point": 0.53,
+              "st-george": 0.09
+            },
+            "max_step_mass_error_rel": 1.3642420526593924e-15,
+            "edge_cum_flux_kg": {
+              "newark-bay-south": -6.575,
+              "newark-bay-north": -81.228,
+              "passaic-river": 637.609
+            }
+          },
+          "hackensack-top": {
+            "release_junction": "hackensack-top",
+            "first_receiving_junction": "kearny-point",
+            "first_arrival_h": 16.33,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "hackensack-top": 99.41,
+              "kearny-point": 0.53,
+              "newark-bay-mid": 0.06
+            },
+            "max_step_mass_error_rel": 9.094947017729283e-16,
+            "edge_cum_flux_kg": {
+              "hackensack-river": 5.942
+            }
+          },
+          "raritan-top": {
+            "release_junction": "raritan-top",
+            "first_receiving_junction": "perth-amboy",
+            "first_arrival_h": 5.83,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 99.53,
+              "exported_pct": 0.47
+            },
+            "top_retained_nodes_pct": {
+              "raritan-top": 64.0,
+              "perth-amboy": 25.54,
+              "great-kills-fairway": 7.22,
+              "sandy-hook": 1.83,
+              "pralls-island": 0.25
+            },
+            "max_step_mass_error_rel": 1.0231815394945442e-15,
+            "edge_cum_flux_kg": {
+              "raritan-bay-east": -29.884,
+              "raritan-bay-west": -102.093,
+              "raritan-river": 360.044
+            }
+          },
+          "bronx-top": {
+            "release_junction": "bronx-top",
+            "first_receiving_junction": "bronx-mouth",
+            "first_arrival_h": 0.17,
+            "after_1_tide": {
+              "retained_pct": 99.58,
+              "exported_pct": 0.42
+            },
+            "after_4_tides": {
+              "retained_pct": 89.69,
+              "exported_pct": 10.31
+            },
+            "top_retained_nodes_pct": {
+              "bronx-mouth": 43.55,
+              "bronx-top": 21.53,
+              "kings-point": 11.76,
+              "hell-gate": 7.05,
+              "roosevelt-south": 1.47
+            },
+            "max_step_mass_error_rel": 4.547473508864641e-16,
+            "edge_cum_flux_kg": {
+              "east-river-williamsburg": -5.78,
+              "east-river-hell-gate": -20.462,
+              "east-river-rikers": -93.311,
+              "bronx-river": 784.704,
+              "east-river-throgs-neck": 255.881
+            }
+          },
+          "harlem-mid": {
+            "release_junction": "harlem-mid",
+            "first_receiving_junction": "hell-gate",
+            "first_arrival_h": 0.17,
+            "after_1_tide": {
+              "retained_pct": 99.97,
+              "exported_pct": 0.03
+            },
+            "after_4_tides": {
+              "retained_pct": 97.52,
+              "exported_pct": 2.48
+            },
+            "top_retained_nodes_pct": {
+              "hell-gate": 29.0,
+              "bronx-mouth": 20.18,
+              "harlem-mid": 14.29,
+              "spuyten-duyvil": 13.49,
+              "roosevelt-south": 8.48
+            },
+            "max_step_mass_error_rel": 4.547473508864641e-16,
+            "edge_cum_flux_kg": {
+              "east-river-manhattan-bridge": -17.603,
+              "east-river-williamsburg": -45.932,
+              "east-river-hell-gate": -130.683,
+              "east-river-rikers": 284.491,
+              "east-river-throgs-neck": 82.554,
+              "harlem-river-south": -705.203,
+              "harlem-river-north": 151.875,
+              "hudson-manhattan": -14.097
+            }
+          },
+          "jamaica-bay": {
+            "release_junction": "jamaica-bay",
+            "first_receiving_junction": "rockaway-sea",
+            "first_arrival_h": 5.5,
+            "after_1_tide": {
+              "retained_pct": 97.24,
+              "exported_pct": 2.76
+            },
+            "after_4_tides": {
+              "retained_pct": 84.52,
+              "exported_pct": 15.48
+            },
+            "top_retained_nodes_pct": {
+              "jamaica-bay": 74.38,
+              "rockaway-sea": 6.38
+            },
+            "max_step_mass_error_rel": 1.8189894035458565e-15,
+            "edge_cum_flux_kg": {
+              "rockaway-inlet": -256.245
+            }
+          }
+        },
+        "neap": {
+          "brooklyn-bridge": {
+            "release_junction": "brooklyn-bridge",
+            "first_receiving_junction": "corlears-hook",
+            "first_arrival_h": 0.33,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 99.92,
+              "exported_pct": 0.08
+            },
+            "top_retained_nodes_pct": {
+              "brooklyn-bridge": 40.58,
+              "st-george": 21.02,
+              "corlears-hook": 13.72,
+              "the-battery": 6.82,
+              "narrows-south": 5.98
+            },
+            "max_step_mass_error_rel": 9.094947017729283e-16,
+            "edge_cum_flux_kg": {
+              "ambrose-lower-bay": -9.268,
+              "the-narrows": -69.019,
+              "upper-bay-main": 16.414,
+              "upper-bay-battery": -14.267,
+              "buttermilk-channel": -300.597,
+              "east-river-battery-brooklyn": -87.474,
+              "east-river-manhattan-bridge": 206.14,
+              "east-river-williamsburg": 68.912,
+              "east-river-hell-gate": 14.137
+            }
+          },
+          "passaic-top": {
+            "release_junction": "passaic-top",
+            "first_receiving_junction": "kearny-point",
+            "first_arrival_h": 1.17,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "kearny-point": 55.06,
+              "passaic-top": 40.73,
+              "newark-bay-mid": 4.04,
+              "bergen-point": 0.16
+            },
+            "max_step_mass_error_rel": 7.958078640513122e-16,
+            "edge_cum_flux_kg": {
+              "newark-bay-north": -42.1,
+              "passaic-river": 592.713
+            }
+          },
+          "hackensack-top": {
+            "release_junction": "hackensack-top",
+            "first_receiving_junction": "kearny-point",
+            "first_arrival_h": 22.67,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "hackensack-top": 99.48,
+              "kearny-point": 0.49
+            },
+            "max_step_mass_error_rel": 7.958078640513122e-16,
+            "edge_cum_flux_kg": {
+              "hackensack-river": 5.237
+            }
+          },
+          "raritan-top": {
+            "release_junction": "raritan-top",
+            "first_receiving_junction": "perth-amboy",
+            "first_arrival_h": 5.67,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 99.96,
+              "exported_pct": 0.04
+            },
+            "top_retained_nodes_pct": {
+              "raritan-top": 80.16,
+              "perth-amboy": 16.75,
+              "great-kills-fairway": 2.55,
+              "sandy-hook": 0.36,
+              "pralls-island": 0.07
+            },
+            "max_step_mass_error_rel": 5.684341886080802e-16,
+            "edge_cum_flux_kg": {
+              "raritan-bay-west": -30.087,
+              "raritan-river": 198.397
+            }
+          },
+          "bronx-top": {
+            "release_junction": "bronx-top",
+            "first_receiving_junction": "bronx-mouth",
+            "first_arrival_h": 0.17,
+            "after_1_tide": {
+              "retained_pct": 99.94,
+              "exported_pct": 0.06
+            },
+            "after_4_tides": {
+              "retained_pct": 97.78,
+              "exported_pct": 2.22
+            },
+            "top_retained_nodes_pct": {
+              "bronx-top": 42.99,
+              "bronx-mouth": 42.38,
+              "kings-point": 7.45,
+              "hell-gate": 3.45,
+              "roosevelt-south": 0.36
+            },
+            "max_step_mass_error_rel": 6.821210263296962e-16,
+            "edge_cum_flux_kg": {
+              "east-river-rikers": -39.233,
+              "bronx-river": 570.056,
+              "east-river-throgs-neck": 106.991
+            }
+          },
+          "harlem-mid": {
+            "release_junction": "harlem-mid",
+            "first_receiving_junction": "hell-gate",
+            "first_arrival_h": 0.17,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 99.75,
+              "exported_pct": 0.25
+            },
+            "top_retained_nodes_pct": {
+              "harlem-mid": 39.37,
+              "hell-gate": 33.31,
+              "bronx-mouth": 10.2,
+              "spuyten-duyvil": 9.0,
+              "roosevelt-south": 4.81
+            },
+            "max_step_mass_error_rel": 1.1368683772161603e-15,
+            "edge_cum_flux_kg": {
+              "east-river-williamsburg": -10.449,
+              "east-river-hell-gate": -58.52,
+              "east-river-rikers": 119.629,
+              "east-river-throgs-neck": 17.642,
+              "harlem-river-south": -511.292,
+              "harlem-river-north": 95.058
+            }
+          },
+          "jamaica-bay": {
+            "release_junction": "jamaica-bay",
+            "first_receiving_junction": "rockaway-sea",
+            "first_arrival_h": 5.33,
+            "after_1_tide": {
+              "retained_pct": 99.27,
+              "exported_pct": 0.73
+            },
+            "after_4_tides": {
+              "retained_pct": 94.15,
+              "exported_pct": 5.85
+            },
+            "top_retained_nodes_pct": {
+              "jamaica-bay": 86.0,
+              "rockaway-sea": 6.29
+            },
+            "max_step_mass_error_rel": 9.094947017729283e-16,
+            "edge_cum_flux_kg": {
+              "rockaway-inlet": -140.005
+            }
+          }
+        },
+        "flood": {
+          "brooklyn-bridge": {
+            "release_junction": "brooklyn-bridge",
+            "first_receiving_junction": "corlears-hook",
+            "first_arrival_h": 0.33,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 99.53,
+              "exported_pct": 0.47
+            },
+            "top_retained_nodes_pct": {
+              "brooklyn-bridge": 25.41,
+              "st-george": 22.57,
+              "corlears-hook": 12.68,
+              "narrows-south": 11.6,
+              "roosevelt-south": 8.41
+            },
+            "max_step_mass_error_rel": 6.821210263296962e-16,
+            "edge_cum_flux_kg": {
+              "ambrose-lower-bay": -33.551,
+              "the-narrows": -149.583,
+              "upper-bay-main": 16.176,
+              "upper-bay-battery": -32.919,
+              "buttermilk-channel": -399.491,
+              "kill-van-kull": 8.058,
+              "east-river-battery-brooklyn": -91.9,
+              "east-river-manhattan-bridge": 254.491,
+              "east-river-williamsburg": 127.698,
+              "east-river-hell-gate": 43.632,
+              "east-river-rikers": 10.208
+            }
+          },
+          "passaic-top": {
+            "release_junction": "passaic-top",
+            "first_receiving_junction": "kearny-point",
+            "first_arrival_h": 0.5,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "kearny-point": 60.02,
+              "passaic-top": 22.4,
+              "newark-bay-mid": 16.13,
+              "bergen-point": 1.19,
+              "st-george": 0.18
+            },
+            "max_step_mass_error_rel": 6.821210263296962e-16,
+            "edge_cum_flux_kg": {
+              "newark-bay-south": -14.544,
+              "newark-bay-north": -175.817,
+              "passaic-river": 776.049
+            }
+          },
+          "hackensack-top": {
+            "release_junction": "hackensack-top",
+            "first_receiving_junction": "kearny-point",
+            "first_arrival_h": 15.83,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "top_retained_nodes_pct": {
+              "hackensack-top": 99.1,
+              "kearny-point": 0.76,
+              "newark-bay-mid": 0.13
+            },
+            "max_step_mass_error_rel": 6.821210263296962e-16,
+            "edge_cum_flux_kg": {
+              "hackensack-river": 9.001
+            }
+          },
+          "raritan-top": {
+            "release_junction": "raritan-top",
+            "first_receiving_junction": "perth-amboy",
+            "first_arrival_h": 5.5,
+            "after_1_tide": {
+              "retained_pct": 100.0,
+              "exported_pct": 0.0
+            },
+            "after_4_tides": {
+              "retained_pct": 99.77,
+              "exported_pct": 0.23
+            },
+            "top_retained_nodes_pct": {
+              "raritan-top": 68.33,
+              "perth-amboy": 24.02,
+              "great-kills-fairway": 5.71,
+              "sandy-hook": 1.21,
+              "pralls-island": 0.16
+            },
+            "max_step_mass_error_rel": 6.821210263296962e-16,
+            "edge_cum_flux_kg": {
+              "raritan-bay-east": -17.847,
+              "raritan-bay-west": -74.897,
+              "raritan-river": 316.685
+            }
+          },
+          "bronx-top": {
+            "release_junction": "bronx-top",
+            "first_receiving_junction": "bronx-mouth",
+            "first_arrival_h": 0.17,
+            "after_1_tide": {
+              "retained_pct": 99.68,
+              "exported_pct": 0.32
+            },
+            "after_4_tides": {
+              "retained_pct": 90.81,
+              "exported_pct": 9.19
+            },
+            "top_retained_nodes_pct": {
+              "bronx-mouth": 53.68,
+              "kings-point": 14.18,
+              "bronx-top": 11.39,
+              "hell-gate": 6.74,
+              "roosevelt-south": 1.01
+            },
+            "max_step_mass_error_rel": 5.684341886080802e-16,
+            "edge_cum_flux_kg": {
+              "east-river-hell-gate": -12.683,
+              "east-river-rikers": -81.566,
+              "bronx-river": 886.138,
+              "east-river-throgs-neck": 267.75
+            }
+          },
+          "harlem-mid": {
+            "release_junction": "harlem-mid",
+            "first_receiving_junction": "hell-gate",
+            "first_arrival_h": 0.17,
+            "after_1_tide": {
+              "retained_pct": 99.99,
+              "exported_pct": 0.01
+            },
+            "after_4_tides": {
+              "retained_pct": 98.72,
+              "exported_pct": 1.28
+            },
+            "top_retained_nodes_pct": {
+              "hell-gate": 34.28,
+              "harlem-mid": 22.19,
+              "bronx-mouth": 18.72,
+              "spuyten-duyvil": 8.89,
+              "roosevelt-south": 6.77
+            },
+            "max_step_mass_error_rel": 5.684341886080802e-16,
+            "edge_cum_flux_kg": {
+              "east-river-manhattan-bridge": -6.232,
+              "east-river-williamsburg": -22.231,
+              "east-river-hell-gate": -89.961,
+              "east-river-rikers": 243.757,
+              "east-river-throgs-neck": 56.514,
+              "harlem-river-south": -676.476,
+              "harlem-river-north": 101.601,
+              "hudson-manhattan": -12.641
+            }
+          },
+          "jamaica-bay": {
+            "release_junction": "jamaica-bay",
+            "first_receiving_junction": "rockaway-sea",
+            "first_arrival_h": 5.5,
+            "after_1_tide": {
+              "retained_pct": 98.28,
+              "exported_pct": 1.72
+            },
+            "after_4_tides": {
+              "retained_pct": 88.87,
+              "exported_pct": 11.13
+            },
+            "top_retained_nodes_pct": {
+              "jamaica-bay": 79.44,
+              "rockaway-sea": 6.45
+            },
+            "max_step_mass_error_rel": 9.094947017729283e-16,
+            "edge_cum_flux_kg": {
+              "rockaway-inlet": -205.637
+            }
+          }
+        }
+      }
+    },
+    "sf-bay-delta": {
+      "south_bay_alameda_guadalupe_release": {
+        "dist_pct": {
+          "golden-gate": 2.687,
+          "central-bay": 14.129,
+          "south-sf-bay": 80.964,
+          "san-pablo-bay": 1.465,
+          "suisun-grizzly-honker": 0.108,
+          "montezuma-marsh": 0.0,
+          "collinsville-delta": 0.008
+        },
+        "exported_pct": 0.64,
+        "smscg_flux_kg": 0.001569,
+        "max_err": 7.958078640513122e-16
+      },
+      "north_bay_napa_sonoma_petaluma_release": {
+        "dist_pct": {
+          "golden-gate": 4.357,
+          "central-bay": 21.629,
+          "south-sf-bay": 2.08,
+          "san-pablo-bay": 58.223,
+          "suisun-grizzly-honker": 11.143,
+          "montezuma-marsh": 0.046,
+          "collinsville-delta": 1.445
+        },
+        "exported_pct": 1.08,
+        "smscg_flux_kg": 0.470942,
+        "max_err": 5.684341886080802e-16
+      },
+      "collinsville_with_smscg_closed": {
+        "dist_pct": {
+          "golden-gate": 0.179,
+          "central-bay": 1.652,
+          "south-sf-bay": 0.083,
+          "san-pablo-bay": 12.189,
+          "suisun-grizzly-honker": 41.847,
+          "montezuma-marsh": 0.0,
+          "collinsville-delta": 44.025
+        },
+        "exported_pct": 0.02,
+        "smscg_flux_kg": 0.0,
+        "max_err": 4.547473508864641e-16
+      },
+      "invariants": {
+        "alameda_guadalupe_dominates_south_bay_not_suisun": true,
+        "napa_sonoma_dominates_north_bay_not_south_bay": true,
+        "closed_smscg_zero_transmission": true
+      }
+    }
+  },
+  "gate_and_topology_invariants": {
+    "columbia": {
+      "skipanon_first_receiving": "warrenton-mouth",
+      "dairy_creek_closed_flux_kg": 0.0,
+      "dairy_creek_reopened_flux_kg": 11.69,
+      "puget_island_north_share_pct": 9.46,
+      "puget_island_south_clifton_share_pct": 90.54,
+      "puget_recombination_mass_error_rel": 1.2505552149377763e-15
+    },
+    "rhine-meuse": {
+      "closed_balgstuw_ramspol_flux_kg": 0.0,
+      "ketelmeer_first_receiving": "keteldiep-west",
+      "eem_first_receiving": "gooimeer"
+    },
+    "ny-harbor": {
+      "brooklyn_bridge_t0_first_receiving": "corlears-hook",
+      "brooklyn_bridge_t0_plus_6h_first_receiving": "st-george",
+      "brooklyn_bridge_opposite_directions": true,
+      "newark_bay_kill_van_kull_share_pct": 88.04,
+      "newark_bay_arthur_kill_share_pct": 11.96
+    }
+  },
+  "max_global_mass_error_rel": 1.3983481039758771e-13,
+  "elapsed_s": 53.2
+}

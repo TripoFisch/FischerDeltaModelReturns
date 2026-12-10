@@ -36,7 +36,7 @@ NOT_PARAMETERS = {
     "lon", "lat", "bbox", "start", "end", "mouth", "via", "dam", "node", "nodes", "channel", "channels",
     "distance", "site", "sites", "id", "usgs_site", "point", "element", "x", "y", "box", "maxzoom",
     "chan_no", "reservoir", "group", "number", "zone", "to_km", "past_via_km", "length_km", "year",
-    "reference_year", "max_snap_m", "join_m", "depth_cm", "long",
+    "reference_year", "max_snap_m", "join_m", "depth_cm", "long", "coords", "zoom",
 }
 REF = re.compile(r"\bref:([a-z][a-z0-9_]*)")
 # Module constants that are units, not settings: their note says so.

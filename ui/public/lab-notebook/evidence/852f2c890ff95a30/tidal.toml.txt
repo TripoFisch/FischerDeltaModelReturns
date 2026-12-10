@@ -1,0 +1,565 @@
+# New York-New Jersey Harbor, East & Harlem tidal straits, Newark & Raritan Bays,
+# Jamaica Bay, and the tidal Hudson River to Troy as a channel-and-pool network
+# for our Preissmann solver (#302), built from public-domain NOAA NCEI CUDEM
+# 1/9 arc-second topobathymetry (ref:ncei_cudem; NAVD88) and USGS NHD / navigational
+# thalweg fairways (ref:nhd), driven by NOAA CO-OPS tide gauges on NAVD88 at
+# Sandy Hook (8531680) and Kings Point (8516945) (ref:noaa_coops) and USGS live
+# river inflows (ref:usgs_waterdata). Data only.
+#
+# Complete braided topology:
+# - Manhattan loop: Upper Bay / The Battery <-> Hudson River <-> Spuyten Duyvil
+#   <-> Harlem River <-> Hell Gate <-> East River (under Brooklyn Bridge) <-> The Battery;
+# - Governors Island split: Upper Bay Main Anchorage Fairway vs Buttermilk Channel;
+# - Staten Island & Newark Bay loop: Upper Bay (St George) <-> Kill Van Kull <->
+#   Bergen Point <-> Newark Bay (Passaic + Saddle + Hackensack inflows) & Arthur Kill
+#   <-> Perth Amboy <-> Raritan Bay (Raritan River inflow) <-> Sandy Hook <-> The Narrows;
+# - Rockaway Inlet & Jamaica Bay intertidal lagoon;
+# - Full 245 km tidal Hudson waveguide from The Battery past Tappan Zee / Haverstraw,
+#   West Point Highlands, Poughkeepsie, and Coxsackie (NOAA 8518979 check) to the
+#   physical head of tide at Troy Federal Dam / Green Island (USGS 01358000).
+#
+# Manning's n = 0.026 carried over unchanged from Rhine-Meuse and Columbia as a
+# zero-retune prior (regions/rhine-meuse/tidal.toml).
+
+[network]
+datum = "NAVD88"
+source = "USGS NHD flowlines / navigational thalwegs (lines) and NOAA NCEI CUDEM 1/9 arc-second topobathymetry (bed levels), both public domain"
+lines = "nhd"
+bed = "ncei_dem"
+banks = "land"
+bank_m = 50        # continuous high ground above top defining a bank, m (regions/columbia/tidal.toml)
+bbox = [-74.60, 40.40, -73.60, 42.80]
+dx_m = 1200        # computational spacing in harbor channels, m (FDMR's choice: >=50 points per tidal wavelength, ref:dsm2)
+half_m = 1800      # default half-transect width across harbor channels, m (FDMR's choice)
+step_m = 25        # cross-section bed sample interval, m (regions/columbia/tidal.toml)
+top = 5.0          # cross-section bankfull table ceiling on NAVD88, m (above Hurricane Sandy's +3.44 m Battery crest, ref:noaa_coops)
+bed_max = -2.5     # maximum accepted thalweg invert rejecting highway bridge decks and unpenetrated LiDAR water-surface returns, m (ref:ncei_cudem)
+dt_s = 300         # implicit Preissmann solver timestep, s (ref:dsm2)
+theta = 0.6        # Preissmann time-weighting factor (ref:dsm2)
+manning = 0.026    # carried over unchanged from Rhine-Meuse and Columbia (regions/rhine-meuse/tidal.toml)
+
+# ---- Open sea boundaries (NOAA CO-OPS on NAVD88) ----
+[[junctions]]
+id = "sandy-hook"   # 1: Atlantic entrance between Sandy Hook and Ambrose Channel
+lon = -74.00940
+lat = 40.47800
+stage = { source = "noaa-tides", site = "8531680", forecast_from = { source = "noaa-tides", site = "8531680", quantity = "tide_prediction" } }
+
+[[junctions]]
+id = "rockaway-sea"   # 2: Atlantic approach off Rockaway Inlet
+lon = -73.95200
+lat = 40.54600
+stage = { source = "noaa-tides", site = "8531680", forecast_from = { source = "noaa-tides", site = "8531680", quantity = "tide_prediction" } }
+
+[[junctions]]
+id = "kings-point"   # 3: Western Long Island Sound entrance to the East River
+lon = -73.76490
+lat = 40.81030
+stage = { source = "noaa-tides", site = "8516945", forecast_from = { source = "noaa-tides", site = "8516945", quantity = "tide_prediction" } }
+
+# ---- Lower Bay, Raritan Bay, & Jamaica Bay junctions ----
+[[junctions]]
+id = "jamaica-bay"   # 4: Jamaica Bay interior fairway off Floyd Bennett / Broad Channel
+lon = -73.85500
+lat = 40.60800
+
+[[junctions]]
+id = "great-kills-fairway"   # 5: Central Raritan Bay shipping channel
+lon = -74.12500
+lat = 40.49200
+
+[[junctions]]
+id = "perth-amboy"   # 6: Western apex of Raritan Bay where Raritan River and Arthur Kill meet
+lon = -74.25800
+lat = 40.49500
+
+[[junctions]]
+id = "raritan-top"   # 7: Tidal Raritan River head near New Brunswick, carrying Bound Brook gauge
+lon = -74.43200
+lat = 40.49600
+inflow = { source = "usgs", site = "01403060" }
+
+[[junctions]]
+id = "narrows-south"   # 8: Southern approach to the Verrazzano-Narrows Bridge
+lon = -74.04100
+lat = 40.59200
+
+# ---- Upper New York Bay, Governors Island, Kill Van Kull, Arthur Kill & Newark Bay ----
+[[junctions]]
+id = "st-george"   # 9: Upper Bay off St George, Staten Island (Kill Van Kull eastern mouth)
+lon = -74.05800
+lat = 40.64800
+
+[[junctions]]
+id = "governors-west"   # 10: Upper Bay main anchorage fairway west of Governors Island
+lon = -74.02800
+lat = 40.68800
+
+[[junctions]]
+id = "the-battery"   # 11: Southern tip of Manhattan where Hudson and East River meet (NOAA 8518750 check)
+lon = -74.01750
+lat = 40.70060
+
+[[junctions]]
+id = "bergen-point"   # 12: Bergen Point junction of Kill Van Kull, Arthur Kill, and Newark Bay
+lon = -74.14800
+lat = 40.64550
+
+[[junctions]]
+id = "pralls-island"   # 13: Mid Arthur Kill strait off Fresh Kills / Carteret
+lon = -74.20500
+lat = 40.59200
+
+[[junctions]]
+id = "shooters-island"   # 14: Northern Arthur Kill off Elizabethport / Shooters Island
+lon = -74.16500
+lat = 40.64450
+
+[[junctions]]
+id = "newark-bay-mid"   # 15: Central Newark Bay shipping channel
+lon = -74.13600
+lat = 40.68200
+
+[[junctions]]
+id = "kearny-point"   # 16: Head of Newark Bay where Passaic and Hackensack Rivers meet
+lon = -74.11500
+lat = 40.71800
+
+[[junctions]]
+id = "passaic-top"   # 17: Tidal Passaic River head near Dundee/Belleville (Little Falls + Saddle River)
+lon = -74.14800
+lat = 40.79800
+inflow = [{ source = "usgs", site = "01389500" }, { source = "usgs", site = "01391500" }]
+
+[[junctions]]
+id = "hackensack-top"   # 18: Tidal Hackensack River through the Meadowlands (New Milford gauge)
+lon = -74.04200
+lat = 40.83800
+inflow = { source = "usgs", site = "01378500" }
+
+# ---- East River (Brooklyn Bridge -> Hell Gate -> Throgs Neck) & Harlem River ----
+[[junctions]]
+id = "brooklyn-bridge"   # 19: East River directly under the Brooklyn Bridge!
+lon = -73.99690
+lat = 40.70610
+
+[[junctions]]
+id = "corlears-hook"   # 20: East River bend at Corlears Hook / Williamsburg Bridge
+lon = -73.97350
+lat = 40.71150
+
+[[junctions]]
+id = "roosevelt-south"   # 21: East River off Newtown Creek / south tip of Roosevelt Island
+lon = -73.96350
+lat = 40.74600
+
+[[junctions]]
+id = "hell-gate"   # 22: Hell Gate tri-junction of East River and Harlem River
+lon = -73.93450
+lat = 40.77900
+
+[[junctions]]
+id = "bronx-mouth"   # 23: Upper East River off Hunts Point / Bronx River mouth
+lon = -73.87300
+lat = 40.79950
+
+[[junctions]]
+id = "bronx-top"   # 24: Tidal Bronx River head below Bronx Zoo (USGS 01302020)
+lon = -73.87750
+lat = 40.82800
+inflow = { source = "usgs", site = "01302020" }
+
+[[junctions]]
+id = "harlem-mid"   # 25: Mid Harlem River near High Bridge / 155th Street
+lon = -73.93350
+lat = 40.83500
+
+[[junctions]]
+id = "spuyten-duyvil"   # 26: Northern tip of Manhattan where Harlem River meets the Hudson
+lon = -73.92750
+lat = 40.87800
+
+# ---- Tidal Hudson River (Manhattan -> Tappan Zee -> Highlands -> Coxsackie -> Troy) ----
+[[junctions]]
+id = "haverstraw"   # 27: Hudson River at Haverstraw Bay / Croton Point
+lon = -73.95200
+lat = 41.19500
+
+[[junctions]]
+id = "poughkeepsie"   # 28: Mid-Hudson below Poughkeepsie
+lon = -73.94300
+lat = 41.70100
+
+[[junctions]]
+id = "coxsackie"   # 29: Upper tidal Hudson at Coxsackie (NOAA 8518979 check)
+lon = -73.79100
+lat = 42.35300
+
+[[junctions]]
+id = "green-island"   # 30: Physical head of tide below Federal Dam at Troy (USGS 01358000)
+lon = -73.68910
+lat = 42.75225
+inflow = { source = "usgs", site = "01358000" }
+
+# ---- Channels: Lower Bay, Raritan Bay, & Jamaica Bay ----
+[[channels]]
+id = "ambrose-lower-bay"
+names = ["Lower Bay"]
+coords = [[-74.0180, 40.5180], [-74.0320, 40.5560]]
+from = "sandy-hook"
+to = "narrows-south"
+half_m = 3200      # wide Lower NY Bay entrance transect, m (ref:ncei_cudem)
+top = 4.5          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+
+[[channels]]
+id = "rockaway-inlet"
+names = ["Rockaway Inlet"]
+coords = [[-73.9250, 40.5640], [-73.8900, 40.5780]]
+from = "rockaway-sea"
+to = "jamaica-bay"
+half_m = 900       # Rockaway Inlet throat half-width, m (ref:ncei_cudem)
+top = 4.2          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+
+[[channels]]
+id = "raritan-bay-east"
+names = ["Raritan Bay"]
+coords = [[-74.0650, 40.4840]]
+from = "sandy-hook"
+to = "great-kills-fairway"
+half_m = 3500      # open Raritan Bay half-width, m (ref:ncei_cudem)
+top = 4.5          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+
+[[channels]]
+id = "raritan-bay-west"
+names = ["Raritan Bay"]
+coords = [[-74.1950, 40.4940]]
+from = "great-kills-fairway"
+to = "perth-amboy"
+half_m = 2600      # western Raritan Bay half-width, m (ref:ncei_cudem)
+top = 4.5          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+
+[[channels]]
+id = "raritan-river"
+names = ["Raritan River"]
+coords = [[-74.3820, 40.4840], [-74.3420, 40.4880], [-74.2960, 40.5030]]
+from = "raritan-top"
+to = "perth-amboy"
+half_m = 350       # tidal Raritan channel half-width, m (ref:ncei_cudem)
+top = 5.0          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+sections_from = "raritan-bay-west"
+
+# ---- Channels: The Narrows & Upper New York Bay (with Governors Island split) ----
+[[channels]]
+id = "the-narrows"
+names = ["The Narrows"]
+coords = [[-74.0450, 40.6120], [-74.0510, 40.6300]]
+from = "narrows-south"
+to = "st-george"
+half_m = 1400      # Verrazzano-Narrows strait half-width, m (ref:ncei_cudem)
+top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+
+[[channels]]
+id = "upper-bay-main"
+names = ["Upper Bay"]
+coords = [[-74.0430, 40.6680]]
+from = "st-george"
+to = "governors-west"
+half_m = 2200      # Upper Bay main anchorage half-width, m (ref:ncei_cudem)
+top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+
+[[channels]]
+id = "upper-bay-battery"
+names = ["Upper Bay"]
+coords = [[-74.0225, 40.6950]]
+from = "governors-west"
+to = "the-battery"
+half_m = 1100      # Upper Bay north of Governors Island, m (ref:ncei_cudem)
+top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+
+[[channels]]
+id = "buttermilk-channel"
+names = ["Buttermilk Channel"]
+coords = [[-74.0270, 40.6640], [-74.0165, 40.6820], [-74.0065, 40.6940]]
+from = "st-george"
+to = "brooklyn-bridge"
+half_m = 420       # Buttermilk Channel east of Governors Island, m (ref:ncei_cudem)
+bank_m = 30        # urban pier/island bank threshold, m (FDMR's choice)
+top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+
+# ---- Channels: Kill Van Kull, Arthur Kill, & Newark Bay ----
+[[channels]]
+id = "kill-van-kull"
+names = ["Kill Van Kull"]
+coords = [[-74.0880, 40.6485], [-74.1180, 40.6440], [-74.1360, 40.6435]]
+from = "st-george"
+to = "bergen-point"
+dx_m = 800         # fine strait resolution through Kill Van Kull, m (FDMR's choice)
+half_m = 400       # Kill Van Kull half-width, m (ref:ncei_cudem)
+bank_m = 30        # steep industrial bulkhead bank threshold, m (FDMR's choice)
+top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+
+[[channels]]
+id = "arthur-kill-south"
+names = ["Arthur Kill"]
+coords = [[-74.2480, 40.5180], [-74.2280, 40.5480], [-74.2120, 40.5680]]
+from = "perth-amboy"
+to = "pralls-island"
+half_m = 450       # southern Arthur Kill half-width, m (ref:ncei_cudem)
+bank_m = 35        # industrial shore bank threshold, m (FDMR's choice)
+top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+
+[[channels]]
+id = "arthur-kill-north"
+names = ["Arthur Kill"]
+coords = [[-74.2020, 40.6180], [-74.1920, 40.6375]]
+from = "pralls-island"
+to = "shooters-island"
+half_m = 400       # northern Arthur Kill half-width, m (ref:ncei_cudem)
+bank_m = 35        # industrial shore bank threshold, m (FDMR's choice)
+top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+
+[[channels]]
+id = "shooters-bergen"
+names = ["Kill Van Kull", "Newark Bay"]
+coords = [[-74.1560, 40.6465]]
+from = "shooters-island"
+to = "bergen-point"
+dx_m = 600         # fine junction spacing north of Shooters Island, m (FDMR's choice)
+half_m = 450       # Shooters Island channel half-width, m (ref:ncei_cudem)
+bank_m = 30        # island/pier bank threshold, m (FDMR's choice)
+top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+
+[[channels]]
+id = "newark-bay-south"
+names = ["Newark Bay"]
+coords = [[-74.1440, 40.6620]]
+from = "bergen-point"
+to = "newark-bay-mid"
+half_m = 950       # Newark Bay shipping fairway half-width, m (ref:ncei_cudem)
+top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+
+[[channels]]
+id = "newark-bay-north"
+names = ["Newark Bay"]
+coords = [[-74.1260, 40.7010]]
+from = "newark-bay-mid"
+to = "kearny-point"
+half_m = 900       # northern Newark Bay fairway half-width, m (ref:ncei_cudem)
+top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+
+[[channels]]
+id = "passaic-river"
+names = ["Passaic River"]
+coords = [[-74.1520, 40.7680], [-74.1650, 40.7420], [-74.1320, 40.7340]]
+from = "passaic-top"
+to = "kearny-point"
+half_m = 250       # tidal Passaic River half-width, m (ref:ncei_cudem)
+bank_m = 30        # urban river bank threshold, m (FDMR's choice)
+top = 5.2          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+sections_from = "newark-bay-north"
+
+[[channels]]
+id = "hackensack-river"
+names = ["Hackensack River"]
+coords = [[-74.0580, 40.8020], [-74.0850, 40.7680], [-74.0960, 40.7380]]
+from = "hackensack-top"
+to = "kearny-point"
+half_m = 300       # tidal Hackensack River half-width, m (ref:ncei_cudem)
+bank_m = 30        # marsh/channel bank threshold, m (FDMR's choice)
+top = 5.0          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+sections_from = "newark-bay-north"
+
+# ---- Channels: East River Tidal Strait & Harlem River Loop ----
+[[channels]]
+id = "east-river-battery-brooklyn"
+names = ["East River"]
+coords = [[-74.0065, 40.7018]]
+from = "the-battery"
+to = "brooklyn-bridge"
+dx_m = 600         # fine resolution across Brooklyn Bridge reach, m (FDMR's choice)
+half_m = 450       # lower East River half-width, m (ref:ncei_cudem)
+bank_m = 30        # Manhattan/Brooklyn pier bulkhead threshold, m (FDMR's choice)
+top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+
+[[channels]]
+id = "east-river-manhattan-bridge"
+names = ["East River"]
+coords = [[-73.9885, 40.7082], [-73.9800, 40.7088]]
+from = "brooklyn-bridge"
+to = "corlears-hook"
+dx_m = 600         # fine resolution under Brooklyn & Manhattan Bridges, m (FDMR's choice)
+half_m = 450       # East River half-width, m (ref:ncei_cudem)
+bank_m = 30        # Manhattan/Brooklyn bulkhead threshold, m (FDMR's choice)
+top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+
+[[channels]]
+id = "east-river-williamsburg"
+names = ["East River"]
+coords = [[-73.9685, 40.7225], [-73.9690, 40.7350]]
+from = "corlears-hook"
+to = "roosevelt-south"
+dx_m = 800         # Williamsburg to Midtown Tunnel spacing, m (FDMR's choice)
+half_m = 500       # East River half-width, m (ref:ncei_cudem)
+bank_m = 30        # urban bulkhead threshold, m (FDMR's choice)
+top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+
+[[channels]]
+id = "east-river-hell-gate"
+names = ["East River"]
+coords = [[-73.9545, 40.7580], [-73.9430, 40.7715]]
+from = "roosevelt-south"
+to = "hell-gate"
+dx_m = 700         # fine resolution through Roosevelt Island & Hell Gate, m (FDMR's choice)
+half_m = 480       # Hell Gate half-width, m (ref:ncei_cudem)
+bank_m = 25        # rocky Hell Gate shore threshold, m (FDMR's choice)
+top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+
+[[channels]]
+id = "east-river-rikers"
+names = ["East River"]
+coords = [[-73.9160, 40.7845], [-73.8960, 40.7955]]
+from = "hell-gate"
+to = "bronx-mouth"
+half_m = 850       # upper East River / Rikers channel half-width, m (ref:ncei_cudem)
+bank_m = 35        # shore bank threshold, m (FDMR's choice)
+top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+
+[[channels]]
+id = "bronx-river"
+names = ["Bronx River"]
+coords = [[-73.8810, 40.8150]]
+from = "bronx-top"
+to = "bronx-mouth"
+half_m = 180       # tidal Bronx River estuary half-width, m (ref:ncei_cudem)
+bank_m = 25        # urban river bank threshold, m (FDMR's choice)
+top = 5.0          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+sections_from = "east-river-rikers"
+
+[[channels]]
+id = "east-river-throgs-neck"
+names = ["East River"]
+coords = [[-73.8420, 40.7990], [-73.8050, 40.8010], [-73.7880, 40.8050]]
+from = "bronx-mouth"
+to = "kings-point"
+half_m = 1300      # Throgs Neck to Stepping Stones / Kings Point half-width, m (ref:ncei_cudem)
+top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+
+[[channels]]
+id = "harlem-river-south"
+names = ["Harlem River"]
+coords = [[-73.9310, 40.7935], [-73.9328, 40.8120]]
+from = "hell-gate"
+to = "harlem-mid"
+dx_m = 700         # Harlem River strait spacing, m (FDMR's choice)
+half_m = 180       # narrow Harlem River bulkhead half-width, m (ref:ncei_cudem)
+bank_m = 20        # Manhattan/Bronx bulkhead threshold, m (FDMR's choice)
+top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+
+[[channels]]
+id = "harlem-river-north"
+names = ["Harlem River"]
+coords = [[-73.9340, 40.8520], [-73.9150, 40.8715]]
+from = "harlem-mid"
+to = "spuyten-duyvil"
+dx_m = 700         # northern Harlem River / Broadway Bridge spacing, m (FDMR's choice)
+half_m = 180       # narrow Spuyten Duyvil cut half-width, m (ref:ncei_cudem)
+bank_m = 20        # rock-cut / bulkhead threshold, m (FDMR's choice)
+top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+
+# ---- Channels: Tidal Hudson River (The Battery to Troy Federal Dam) ----
+[[channels]]
+id = "hudson-manhattan"
+names = ["Hudson River"]
+coords = [[-74.0180, 40.7450], [-74.0010, 40.7880], [-73.9620, 40.8380]]
+from = "the-battery"
+to = "spuyten-duyvil"
+half_m = 1100      # Lower Hudson along Manhattan & Palisades, m (ref:ncei_cudem)
+top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+
+[[channels]]
+id = "hudson-tappan-haverstraw"
+names = ["Hudson River"]
+coords = [[-73.9120, 40.9450], [-73.8920, 41.0350], [-73.8880, 41.1150]]
+from = "spuyten-duyvil"
+to = "haverstraw"
+dx_m = 2000        # Tappan Zee & Haverstraw Bay reach spacing, m (FDMR's choice)
+half_m = 2600      # wide Tappan Zee / Haverstraw Bay half-width, m (ref:ncei_cudem)
+top = 5.0          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+
+[[channels]]
+id = "hudson-highlands"
+names = ["Hudson River"]
+coords = [[-73.9680, 41.2850], [-73.9550, 41.3920], [-73.9820, 41.4550], [-73.9620, 41.5550]]
+from = "haverstraw"
+to = "poughkeepsie"
+dx_m = 2500        # Hudson Highlands deep fjord reach spacing, m (FDMR's choice)
+half_m = 1400      # Hudson Highlands half-width, m (ref:ncei_cudem)
+top = 5.2          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+
+[[channels]]
+id = "hudson-poughkeepsie-coxsackie"
+names = ["Hudson River"]
+coords = [[-73.9450, 41.8450], [-73.9420, 41.9950], [-73.9050, 42.1450], [-73.8350, 42.2480]]
+from = "poughkeepsie"
+to = "coxsackie"
+dx_m = 2500        # mid-upper tidal Hudson spacing, m (FDMR's choice)
+half_m = 1200      # mid-Hudson half-width, m (ref:ncei_cudem)
+top = 5.5          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+sections_from = "hudson-highlands"
+
+[[channels]]
+id = "hudson-coxsackie-troy"
+names = ["Hudson River"]
+coords = [[-73.7780, 42.4850], [-73.7580, 42.6150], [-73.7380, 42.6850]]
+from = "coxsackie"
+to = "green-island"
+dx_m = 2500        # upper tidal Hudson to Troy Federal Dam spacing, m (FDMR's choice)
+half_m = 600       # upper Hudson half-width near Albany/Troy, m (ref:ncei_cudem)
+top = 6.5          # upper Hudson freshet bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+sections_from = "hudson-poughkeepsie-coxsackie"
+
+# ---- Single-Counted Off-Channel Storage Pools (Rule 2: net of 1D fairway surface area) ----
+[[pools]]
+id = "jamaica-bay-pool"
+name = "Jamaica Bay lagoon & marsh channels (net of Rockaway Inlet fairway)"
+junction = "jamaica-bay"
+area_m2 = 36261000   # 51.0 km2 open Jamaica Bay water less 14.739 km2 Rockaway Inlet fairway = 36.261 km2 net (ref:ncei_cudem)
+bed = -2.4           # mean intertidal/subtidal lagoon bed on NAVD88, m (ref:ncei_cudem)
+opening_m2 = 8000    # wide Grassy Bay / North & Beach Channel mouths, m2 (FDMR's choice)
+
+[[pools]]
+id = "newark-bay-shoals"
+name = "Newark Bay lateral shoals, Port Newark & Elizabeth basins (net of main fairway)"
+junction = "newark-bay-mid"
+area_m2 = 5630000    # 15.8 km2 Newark Bay + port slips less 10.170 km2 modeled fairway = 5.630 km2 net (ref:ncei_cudem)
+bed = -3.8           # lateral shoal & slip mean bed on NAVD88, m (ref:ncei_cudem)
+opening_m2 = 5000    # lateral exchange opening across dredged fairway edge, m2 (FDMR's choice)
+
+[[pools]]
+id = "hackensack-meadowlands"
+name = "Hackensack Meadowlands intertidal marshes & creeks (net of river channel)"
+junction = "hackensack-top"
+area_m2 = 8200000    # net tidal open water and creek prism in Hackensack Meadowlands, m2 (ref:nhd)
+bed = -0.9           # shallow tidal marsh/creek bed on NAVD88, m (ref:ncei_cudem)
+opening_m2 = 3000    # marsh creek mouth conductance area, m2 (FDMR's choice)
+
+[[pools]]
+id = "upper-bay-gowanus-harbors"
+name = "Gowanus Bay, Red Hook, Jersey City & Bayonne pier basins (net of Upper Bay fairways)"
+junction = "governors-west"
+area_m2 = 7400000    # net lateral pier basins and Gowanus/Morris Canal slips off Upper Bay, m2 (ref:ncei_cudem)
+bed = -5.5           # dredged harbor basin mean bed on NAVD88, m (ref:ncei_cudem)
+opening_m2 = 5000    # open harbor basin mouths, m2 (FDMR's choice)
+
+# ---- Held-out interior check stations (never used to force boundaries) ----
+[[stations]]
+site = "8518750"
+lon = -74.01417
+lat = 40.70055
+held_out = true
+
+[[stations]]
+site = "8518979"
+lon = -73.79486
+lat = 42.35264
+held_out = true
