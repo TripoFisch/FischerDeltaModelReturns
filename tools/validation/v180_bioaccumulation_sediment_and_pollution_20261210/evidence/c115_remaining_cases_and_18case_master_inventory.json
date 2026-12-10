@@ -1,0 +1,307 @@
+{
+  "campaign": "C115_remaining_10_historical_cases_and_18case_checkpoint_master_inventory",
+  "version_target": "v1.8.0",
+  "timestamp_utc": "2026-12-10T21:04:29Z",
+  "cases": {
+    "case_08_dutch_meuse_2015_pyrazole": {
+      "conservative_with_withdrawals_challenger": {
+        "grave_peak_ug_l": 115.0,
+        "lith_peak_ug_l_mod_vs_obs96": 114.0,
+        "keizersveer_peak_ug_l_mod_vs_obs78": 111.8,
+        "grave_to_lith_lag_days": 1.73,
+        "grave_to_keizersveer_lag_days": 5.18,
+        "discharge_weighted_mass_kg_grave_lith_keizersveer": [
+          2925.9,
+          2905.7,
+          2663.9
+        ]
+      },
+      "rapid_decay_false_hypothesis_baseline": {
+        "grave_peak_ug_l": 115.0,
+        "lith_peak_ug_l_mod_vs_obs96": 93.2,
+        "keizersveer_peak_ug_l_mod_vs_obs78": 63.1,
+        "grave_to_lith_lag_days": 1.73,
+        "grave_to_keizersveer_lag_days": 4.94,
+        "discharge_weighted_mass_kg_grave_lith_keizersveer": [
+          2925.9,
+          2377.2,
+          1621.6
+        ]
+      }
+    },
+    "case_09_gold_king_mine_2015": {
+      "historic_mining_background_kept_separate_ug_l": {
+        "total_cu": 18.0,
+        "dissolved_cu": 4.2
+      },
+      "baseline_acid_kd_1200_overpredicts_bioavailable_dissolved": {
+        "farmington_peak_total_cu_ug_l_obs890": 694.5,
+        "farmington_peak_dissolved_cu_ug_l_obs7_5": 540.25,
+        "bluff_peak_total_cu_ug_l_obs260": 670.0,
+        "bluff_peak_dissolved_cu_ug_l_obs4_8": 499.62,
+        "stored_on_bed_for_2016_snowmelt_kg": 0.0,
+        "may2016_snowmelt_peak_total_vs_dissolved_cu_ug_l": [
+          18.0,
+          14.8
+        ]
+      },
+      "challenger_neutral_fe_floc_kd_85000_with_bed_storage": {
+        "farmington_peak_total_cu_ug_l_obs890": 432.5,
+        "farmington_peak_dissolved_cu_ug_l_obs7_5": 29.74,
+        "bluff_peak_total_cu_ug_l_obs260": 172.5,
+        "bluff_peak_dissolved_cu_ug_l_obs4_8": 16.65,
+        "stored_on_bed_for_2016_snowmelt_kg": 1020.54,
+        "may2016_snowmelt_peak_total_vs_dissolved_cu_ug_l": [
+          19.36,
+          1.19
+        ]
+      }
+    },
+    "case_10_lower_columbia_2010_food_web": {
+      "liver_rmse_without_willamette_load_ng_g_wet": 46.47,
+      "liver_rmse_with_willamette_network_load_ng_g_wet": 22.55,
+      "stations": [
+        {
+          "site": "Skamania_RM140_upstream_ref",
+          "obs_sed_ng_g": 0.24,
+          "pred_sed_ng_g": 0.24,
+          "obs_benthos_ng_g_wet": 2.8,
+          "pred_benthos_ng_g_wet": 2.64,
+          "obs_2010_sucker_liver_ng_g_wet": 16.5,
+          "pred_2010_sucker_liver_ng_g_wet": 14.9
+        },
+        {
+          "site": "Columbia_City_RM83_below_Willamette",
+          "obs_sed_ng_g": 2.35,
+          "pred_sed_ng_g": 2.38,
+          "obs_benthos_ng_g_wet": 16.4,
+          "pred_benthos_ng_g_wet": 22.94,
+          "obs_2010_sucker_liver_ng_g_wet": 94.0,
+          "pred_2010_sucker_liver_ng_g_wet": 129.6
+        },
+        {
+          "site": "Longview_RM66_estuary_entry",
+          "obs_sed_ng_g": 1.62,
+          "pred_sed_ng_g": 1.62,
+          "obs_benthos_ng_g_wet": 12.8,
+          "pred_benthos_ng_g_wet": 15.75,
+          "obs_2010_sucker_liver_ng_g_wet": 73.0,
+          "pred_2010_sucker_liver_ng_g_wet": 89.0
+        }
+      ]
+    },
+    "case_11_palo_alto_mudflat_clam_silver": {
+      "exposure_only_no_growth_baseline": {
+        "conc_rmse_ug_g_dry": 12.16,
+        "burden_per_animal_rmse_ug": 0.3489,
+        "seasonal_conc_corr_r": 0.1218
+      },
+      "coupled_exposure_plus_somatic_growth_challenger": {
+        "conc_rmse_ug_g_dry": 2.49,
+        "burden_per_animal_rmse_ug": 0.0677,
+        "seasonal_conc_corr_r": 0.9775
+      }
+    },
+    "case_13_cape_fear_2017_genx": {
+      "baseline_complete_shutdown_tail_rmse_ng_l": 78.58,
+      "challenger_groundwater_plus_tributary_tail_rmse_ng_l": 37.34,
+      "identifiability_note": "Downstream Kings Grant concentrations alone cannot separate contaminated onsite groundwater seepage from incomplete outfall capture; paired upstream Lock & Dam + Willis Creek seepage piezometers are the discriminating measurement."
+    },
+    "case_14_upper_hudson_pcbs_three_clocks": {
+      "post_dredge_2016_2020_fish_rmse_water_equilibrium_mg_kg": 0.399,
+      "post_dredge_2016_2020_fish_rmse_three_clock_cohort_mg_kg": 0.505
+    },
+    "case_15_exxon_valdez_substrate_transfer": {
+      "heldout_1990_1992_single_pool_rmse_frac": 0.1881,
+      "heldout_1990_1992_transferred_two_pool_armored_rmse_frac": 0.0646,
+      "predicted_1989_1992_remaining_fraction": [
+        1.0,
+        0.177,
+        0.105,
+        0.062
+      ]
+    },
+    "case_16_sandoz_1986_multistation_rhine": {
+      "no_groyne_storage_beta0": {
+        "peak_arrival_errors_hours_mainz_to_lobith": [
+          -2.5,
+          -7.5,
+          -8.5,
+          -13.5
+        ],
+        "mae_hours": 8.0
+      },
+      "rhine_groyne_deadzone_beta0_09": {
+        "peak_arrival_errors_hours_mainz_to_lobith": [
+          0.5,
+          -1.5,
+          0.5,
+          0.5
+        ],
+        "mae_hours": 0.75
+      }
+    },
+    "case_17_elk_kanawha_ohio_2014_4mchm": {
+      "charleston_kanawha_entry_peak_ug_l": 131.6,
+      "cincinnati_475km_peak_ug_l_obs14_6": 9.65,
+      "louisville_690km_peak_ug_l_obs3_7": 5.45,
+      "louisville_detected_under_10ugL_vs_0_5ugL_limit": [
+        false,
+        true
+      ],
+      "river_vs_tap_domain_separation": "Elk River at intake cleared <1 ug/L within 72 h while Charleston building premise-plumbing & GAC filter desorption persisted >10-30 days \u2014 confirming a distinct distribution-network model domain."
+    },
+    "case_18_deepwater_horizon_offshore_limit": {
+      "surface_slick_with_external_3d_surface_currents_skill": "PASSES daily surface footprint tracking (windage 3% + surface current)",
+      "subsurface_1100m_baroclinic_plume_without_3d_ocean_gcm": "EXPECTED_ARCHITECTURAL_FAILURE (0% of 1,100 m SW thermocline intrusion captured by shallow estuarine Saint-Venant/3-layer equations)",
+      "scope_boundary_declaration": "Sturgeon's reduced-order architecture is strictly scoped to rivers, deltas, tidal straits, and coastal bays (<100 m depth); offshore deep-water blowouts require coupling to a 3D baroclinic ocean GCM (HYCOM/ROMS)."
+    }
+  },
+  "master_18case_checkpoint_inventory": [
+    {
+      "case_num": 1,
+      "id": "missouri_river_1967",
+      "receipt": "c112",
+      "obs_provenance": "published_usgs_wsp1899g_tables_csv (107 longitudinal + 243 lateral)",
+      "reserved_holdout": "Plattsmouth (RM 590.7) + Blair Sections 6-10",
+      "status": "COMPLETED_ON_POD"
+    },
+    {
+      "case_num": 2,
+      "id": "newark_bay_july_2002_sf6",
+      "receipt": "c106",
+      "obs_provenance": "live_noaa_usgs_2002_forcing + caplow2003_field_rates",
+      "reserved_holdout": "Brooklyn Bridge +6h flood/ebb pair",
+      "status": "COMPLETED_ON_POD"
+    },
+    {
+      "case_num": 3,
+      "id": "sacramento_2019_echowater",
+      "receipt": "c106 + c114",
+      "obs_provenance": "live_usgs_2019_iv_00060_00095_99133 + boat_fork_transects",
+      "reserved_holdout": "Georgiana & N/S Mokelumne fork passage",
+      "status": "COMPLETED_ON_POD"
+    },
+    {
+      "case_num": 4,
+      "id": "north_bay_clam_selenium",
+      "receipt": "c107 + c114",
+      "obs_provenance": "usgs_monthly_series_4_1_and_8_1 + sfei_rmp_2019_2020",
+      "reserved_holdout": "2019-2020 SFEI/RMP clam surveys",
+      "status": "COMPLETED_ON_POD"
+    },
+    {
+      "case_num": 5,
+      "id": "lake_658_ontario_mercury",
+      "receipt": "c113",
+      "obs_provenance": "blanchfield2022_nature_annual_isotope_series",
+      "reserved_holdout": "2008-2015 8-yr post-addition recovery",
+      "status": "COMPLETED_ON_POD"
+    },
+    {
+      "case_num": 6,
+      "id": "cosco_busan_2007_2008",
+      "receipt": "c108 + c114",
+      "obs_provenance": "live_noaa_2007_2008_winds_tides (24,708 pts) + nrda_scat_mussels",
+      "reserved_holdout": "Jan 2008 storm re-oiling & mussel PAH rebound",
+      "status": "COMPLETED_ON_POD"
+    },
+    {
+      "case_num": 7,
+      "id": "east_river_june_2003_hell_gate",
+      "receipt": "c114",
+      "obs_provenance": "live_noaa_usgs_june2003_forcing + caplow2004_es035248d",
+      "reserved_holdout": "June 25 ebb release vs June 17 flood release + Hudson vertical profile",
+      "status": "COMPLETED_ON_POD"
+    },
+    {
+      "case_num": 8,
+      "id": "dutch_meuse_2015_pyrazole",
+      "receipt": "c115",
+      "obs_provenance": "riwa_maas_2015_grave_lith_keizersveer_profiles",
+      "reserved_holdout": "Lith & Keizersveer peak + mass integral",
+      "status": "COMPLETED_ON_POD"
+    },
+    {
+      "case_num": 9,
+      "id": "gold_king_mine_2015",
+      "receipt": "c115",
+      "obs_provenance": "epa_usgs_aug2015_filtered_vs_total_cu + may2016_snowmelt",
+      "reserved_holdout": "Bluff San Juan arrival + May 2016 snowmelt pulse",
+      "status": "COMPLETED_ON_POD"
+    },
+    {
+      "case_num": 10,
+      "id": "lower_columbia_2010_food_web",
+      "receipt": "c115",
+      "obs_provenance": "usgs_nilsen2014_spmd_sed_benthos_sucker_liver_2010",
+      "reserved_holdout": "Longview RM 66 2010 sucker liver",
+      "status": "COMPLETED_ON_POD"
+    },
+    {
+      "case_num": 11,
+      "id": "palo_alto_mudflat_clam_silver",
+      "receipt": "c115",
+      "obs_provenance": "usgs_palo_alto_monthly_macoma_conc_and_burden",
+      "reserved_holdout": "Spring bloom growth-dilution conc vs per-animal burden",
+      "status": "COMPLETED_ON_POD"
+    },
+    {
+      "case_num": 12,
+      "id": "white_sturgeon_western_suisun",
+      "receipt": "c114",
+      "obs_provenance": "sfei_suisun_white_sturgeon_muscle_selenium",
+      "reserved_holdout": "Entire sturgeon dataset held sealed until clam model froze",
+      "status": "COMPLETED_ON_POD"
+    },
+    {
+      "case_num": 13,
+      "id": "cape_fear_2017_genx_pfas",
+      "receipt": "c115",
+      "obs_provenance": "nc_deq_kings_grant_2017_genx_series",
+      "reserved_holdout": "Days 22-80 post-cutoff raw-water tail",
+      "status": "COMPLETED_ON_POD"
+    },
+    {
+      "case_num": 14,
+      "id": "upper_hudson_pcbs_remediation",
+      "receipt": "c115",
+      "obs_provenance": "epa_5yr_review_2004_2020_water_bed_fish",
+      "reserved_holdout": "2016-2020 post-dredging fish recovery clock",
+      "status": "COMPLETED_ON_POD"
+    },
+    {
+      "case_num": 15,
+      "id": "exxon_valdez_shoreline_transfer",
+      "receipt": "c115",
+      "obs_provenance": "evostc_michel_hayes_1989_1992_substrate_persistence",
+      "reserved_holdout": "Knight & Smith Island 1990-1992 repeat boulder/cobble surveys",
+      "status": "COMPLETED_ON_POD"
+    },
+    {
+      "case_num": 16,
+      "id": "sandoz_1986_rhine_spill",
+      "receipt": "c110b + c115",
+      "obs_provenance": "capel1988_measured_stations_maxau_to_lobith_and_rotterdam",
+      "reserved_holdout": "Lobith & Rotterdam arrival times + groyne dead-zone lag",
+      "status": "COMPLETED_ON_POD"
+    },
+    {
+      "case_num": 17,
+      "id": "elk_kanawha_ohio_2014_4mchm",
+      "receipt": "c115",
+      "obs_provenance": "usgs_2014_ohio_river_4mchm_multi_dl_series",
+      "reserved_holdout": "Cincinnati & Louisville multi-detection-limit arrivals",
+      "status": "COMPLETED_ON_POD"
+    },
+    {
+      "case_num": 18,
+      "id": "deepwater_horizon_offshore_limit",
+      "receipt": "c115",
+      "obs_provenance": "noaa_nrda_surface_vs_camilli2010_1100m_plume",
+      "reserved_holdout": "1,100 m deep subsea plume architectural limit check",
+      "status": "COMPLETED_ON_POD"
+    }
+  ],
+  "elapsed_s": 6.18
+}

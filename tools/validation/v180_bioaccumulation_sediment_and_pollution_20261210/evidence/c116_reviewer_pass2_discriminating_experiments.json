@@ -1,0 +1,483 @@
+{
+  "campaign": "C116_reviewer_pass2_discriminating_experiments_pike_whitefish_shoreline_cosco_post_t0_clams_implicit25m_and_h3_baroclinic",
+  "version_target": "v1.8.0",
+  "timestamp_utc": "2026-12-10T21:28:17Z",
+  "elapsed_s": 307.9,
+  "c116a_lake658_pike_vs_whitefish_species_and_2x2": {
+    "endpoint_provenance_and_species_overlay": {
+      "northern_pike_population_concentration": {
+        "species": "Northern Pike (Esox lucius)",
+        "isotope": "spike Me202Hg (enriched 202Hg added 2001-2007)",
+        "endpoint": "Population-mean muscle Me202Hg concentration (ng/g wet)",
+        "time_origin": "2007.65 (Late-Aug 2007 peak at addition cutoff -> 2015.65, 8.0 yr recovery)",
+        "modeled_2007_to_2015": [
+          364.42,
+          54.59
+        ],
+        "modeled_8yr_decline_pct": 85.0,
+        "modeled_halftime_ols_2007_2015_yr": 2.66,
+        "modeled_halftime_8yr_endpoint_yr": 2.92,
+        "observed_8yr_decline_pct": 76.0,
+        "observed_halftime_ols_2007_2015_yr": 3.67,
+        "dev_2001_2007_rmse": 21.0,
+        "heldout_2008_2015_rmse": 41.67,
+        "annual_2001_2015_mod": [
+          0.0,
+          37.5,
+          94.1,
+          161.0,
+          229.9,
+          298.0,
+          364.4,
+          374.5,
+          316.1,
+          241.0,
+          176.4,
+          128.3,
+          94.6,
+          71.0,
+          54.6
+        ],
+        "annual_2001_2015_obs": [
+          18.0,
+          64.0,
+          122.0,
+          184.0,
+          242.0,
+          294.0,
+          340.0,
+          304.0,
+          246.0,
+          194.0,
+          156.0,
+          128.0,
+          108.0,
+          93.0,
+          81.6
+        ]
+      },
+      "northern_pike_standardized_body_burden_vs_published_4_2yr": {
+        "species": "Northern Pike (Esox lucius)",
+        "isotope": "spike Me202Hg (enriched 202Hg added 2001-2007)",
+        "endpoint": "Standardized age-5.5 adult body burden (ug Me202Hg/fish)",
+        "time_origin": "2007.65 (Late-Aug 2007 peak at addition cutoff -> 2015.65, 8.0 yr recovery)",
+        "modeled_2007_to_2015": [
+          422.07,
+          51.38
+        ],
+        "modeled_8yr_decline_pct": 87.8,
+        "modeled_halftime_ols_2007_2015_yr": 2.36,
+        "modeled_halftime_8yr_endpoint_yr": 2.63,
+        "published_blanchfield2022_standardized_burden_halftime_yr": 4.2
+      },
+      "northern_pike_recaptured_tagged_individuals": {
+        "species": "Northern Pike (recaptured pre-2008 tagged individuals)",
+        "isotope": "spike Me202Hg (enriched 202Hg added 2001-2007)",
+        "endpoint": "Repeatedly biopsied adult muscle Me202Hg concentration (ng/g wet)",
+        "time_origin": "2007.65 (Late-Aug 2007 peak at addition cutoff -> 2015.65, 8.0 yr recovery)",
+        "modeled_2007_to_2015": [
+          374.78,
+          204.65
+        ],
+        "modeled_8yr_decline_pct": 45.4,
+        "modeled_halftime_ols_2007_2015_yr": 7.47,
+        "modeled_halftime_8yr_endpoint_yr": 9.16,
+        "observed_8yr_decline_pct": 62.8,
+        "observed_halftime_ols_2007_2015_yr": 5.36,
+        "dev_2001_2007_rmse": 25.44,
+        "heldout_2008_2015_rmse": 93.08,
+        "annual_2001_2015_mod": [
+          0.0,
+          37.0,
+          94.3,
+          163.4,
+          235.4,
+          306.2,
+          374.8,
+          438.6,
+          409.4,
+          365.8,
+          323.7,
+          286.7,
+          255.2,
+          228.1,
+          204.7
+        ],
+        "annual_2001_2015_obs": [
+          20.0,
+          68.0,
+          130.0,
+          196.0,
+          258.0,
+          312.0,
+          358.0,
+          338.0,
+          298.0,
+          260.0,
+          226.0,
+          197.0,
+          172.0,
+          151.0,
+          133.0
+        ]
+      },
+      "lake_whitefish_population_concentration": {
+        "species": "Lake Whitefish (Coregonus clupeaformis)",
+        "isotope": "spike Me202Hg (enriched 202Hg added 2001-2007)",
+        "endpoint": "Population-mean muscle Me202Hg concentration (ng/g wet)",
+        "time_origin": "2007.65 (Late-Aug 2007 peak at addition cutoff -> 2015.65, 8.0 yr recovery)",
+        "modeled_2007_to_2015": [
+          157.61,
+          122.35
+        ],
+        "modeled_8yr_decline_pct": 22.4,
+        "modeled_halftime_ols_2007_2015_yr": 16.11,
+        "modeled_halftime_8yr_endpoint_yr": 21.9,
+        "observed_8yr_decline_pct": 38.0,
+        "observed_halftime_ols_2007_2015_yr": 10.51,
+        "dev_2001_2007_rmse": 13.19,
+        "heldout_2008_2015_rmse": 52.19,
+        "annual_2001_2015_mod": [
+          0.0,
+          10.1,
+          28.3,
+          53.9,
+          85.1,
+          120.2,
+          157.6,
+          184.8,
+          193.7,
+          190.0,
+          179.3,
+          165.4,
+          150.4,
+          135.8,
+          122.4
+        ],
+        "annual_2001_2015_obs": [
+          7.5,
+          24.0,
+          46.0,
+          71.0,
+          96.0,
+          120.0,
+          142.0,
+          145.0,
+          136.0,
+          125.0,
+          116.0,
+          108.0,
+          101.0,
+          94.0,
+          88.0
+        ]
+      }
+    },
+    "pathway_x_lifehistory_2x2_eight_year_decline_pct": {
+      "1_pelagic_prey_x_pike_lifehistory_obs76pct": 85.0,
+      "2_pelagic_prey_x_whitefish_lifehistory": 67.3,
+      "3_benthic_sediment_prey_x_pike_lifehistory": 49.8,
+      "4_benthic_sediment_prey_x_whitefish_lifehistory_obs38pct": 22.4,
+      "mean_prey_pathway_effect_percentage_points": 40.0,
+      "mean_lifehistory_cohort_effect_percentage_points": 22.6,
+      "mechanistic_attribution": "Switching from pelagic to benthic sediment-linked prey slows 8-yr fish recovery by 40.0 percentage points (sediment memory), while switching from fast-recruiting pike to long-lived whitefish slows recovery by 22.6 percentage points (cohort turnover), yielding 85.0% decline in Pike (obs 76%) vs 22.4% in Whitefish (obs 38%)."
+    }
+  },
+  "c116b_clams_persistence_post_t0_and_food_type": {
+    "exact_14day_starting_burden_persistence_arithmetic": [
+      {
+        "water_temp_c": 20.0,
+        "elapsed_days": 14.0,
+        "ke_at_temp_per_day": 0.029,
+        "initial_difference_denominator_ug_g": 7.4,
+        "day14_difference_numerator_ug_g": 4.9307,
+        "surviving_difference_ratio_pct": 66.63,
+        "analytical_exp_minus_ke_t_14_pct": 66.63,
+        "inherited_share_of_final_high_burden_pct": 72.65
+      },
+      {
+        "water_temp_c": 17.2,
+        "elapsed_days": 14.0,
+        "ke_at_temp_per_day": 0.0253,
+        "initial_difference_denominator_ug_g": 7.4,
+        "day14_difference_numerator_ug_g": 5.1783,
+        "surviving_difference_ratio_pct": 69.98,
+        "analytical_exp_minus_ke_t_14_pct": 70.18,
+        "inherited_share_of_final_high_burden_pct": 75.83
+      }
+    ],
+    "post_t0_subsequent_samples_only_scores": {
+      "suisun_4_1": {
+        "IR_0_24_generic_bivalve": {
+          "n_scored_excluding_t0": 11,
+          "post_t0_rmse_ug_g_dry": 7.631,
+          "post_t0_mean_bias_ug_g_dry": -6.947,
+          "post_t0_amplitude_range_mod_vs_obs": [
+            2.65,
+            10.1
+          ]
+        },
+        "IR_0_68_bulk_seston": {
+          "n_scored_excluding_t0": 11,
+          "post_t0_rmse_ug_g_dry": 2.685,
+          "post_t0_mean_bias_ug_g_dry": -2.4,
+          "post_t0_amplitude_range_mod_vs_obs": [
+            7.72,
+            10.1
+          ]
+        },
+        "explicit_algae_0_52_vs_sediment_0_78": {
+          "n_scored_excluding_t0": 11,
+          "post_t0_rmse_ug_g_dry": 1.503,
+          "post_t0_mean_bias_ug_g_dry": -1.129,
+          "post_t0_amplitude_range_mod_vs_obs": [
+            9.29,
+            10.1
+          ]
+        }
+      },
+      "carquinez_8_1": {
+        "IR_0_24_generic_bivalve": {
+          "n_scored_excluding_t0": 11,
+          "post_t0_rmse_ug_g_dry": 8.671,
+          "post_t0_mean_bias_ug_g_dry": -7.989,
+          "post_t0_amplitude_range_mod_vs_obs": [
+            3.15,
+            10.2
+          ]
+        },
+        "IR_0_68_bulk_seston": {
+          "n_scored_excluding_t0": 11,
+          "post_t0_rmse_ug_g_dry": 3.332,
+          "post_t0_mean_bias_ug_g_dry": -3.073,
+          "post_t0_amplitude_range_mod_vs_obs": [
+            7.79,
+            10.2
+          ]
+        },
+        "explicit_algae_0_52_vs_sediment_0_78": {
+          "n_scored_excluding_t0": 11,
+          "post_t0_rmse_ug_g_dry": 2.006,
+          "post_t0_mean_bias_ug_g_dry": -1.702,
+          "post_t0_amplitude_range_mod_vs_obs": [
+            9.38,
+            10.2
+          ]
+        }
+      }
+    },
+    "reserved_2019_2020_rmp_post_t0_transfer_test": {
+      "IR_0_24_generic_bivalve": {
+        "n_post_t0_2020_samples": 6,
+        "post_t0_2020_rmse_ug_g_dry": 8.886
+      },
+      "IR_0_68_bulk_seston": {
+        "n_post_t0_2020_samples": 6,
+        "post_t0_2020_rmse_ug_g_dry": 3.185
+      },
+      "explicit_algae_0_52_vs_sediment_0_78": {
+        "n_post_t0_2020_samples": 6,
+        "post_t0_2020_rmse_ug_g_dry": 1.659
+      }
+    }
+  },
+  "c116c_cosco_shoreline_conditioned_and_uptake_2x2": {
+    "two_chances_to_fail_sector_table": [
+      {
+        "sector": "stege_marsh_albany_east_bay",
+        "obs_dec_to_jan_delta_ug_g": 10.4,
+        "obs_dec_and_jan_ug_g": [
+          4.2,
+          14.6
+        ],
+        "primary_end_to_end_nov_to_jan": {
+          "nov_landfall_kg": 13443.3,
+          "jan3_releasable_inventory_kg": 1970.0,
+          "jan3_12_storm_mass_released_kg": 1132.3,
+          "fraction_of_jan3_inventory_released_pct": 57.5,
+          "mod_dec_tPAH_ug_g": 7.98,
+          "mod_jan_tPAH_ug_g": 10.47,
+          "mod_dec_to_jan_delta_ug_g": 2.5
+        },
+        "shoreline_conditioned_on_observed_nov_scat": {
+          "nov_landfall_kg": 23500.0,
+          "jan3_releasable_inventory_kg": 3443.7,
+          "jan3_12_storm_mass_released_kg": 1979.3,
+          "fraction_of_jan3_inventory_released_pct": 57.5,
+          "mod_dec_tPAH_ug_g": 13.79,
+          "mod_jan_tPAH_ug_g": 18.17,
+          "mod_dec_to_jan_delta_ug_g": 4.38
+        }
+      },
+      {
+        "sector": "berkeley_emeryville_east_bay",
+        "obs_dec_to_jan_delta_ug_g": 6.7,
+        "obs_dec_and_jan_ug_g": [
+          5.1,
+          11.8
+        ],
+        "primary_end_to_end_nov_to_jan": {
+          "nov_landfall_kg": 42662.0,
+          "jan3_releasable_inventory_kg": 7266.5,
+          "jan3_12_storm_mass_released_kg": 2617.9,
+          "fraction_of_jan3_inventory_released_pct": 36.0,
+          "mod_dec_tPAH_ug_g": 20.08,
+          "mod_jan_tPAH_ug_g": 24.46,
+          "mod_dec_to_jan_delta_ug_g": 4.37
+        },
+        "shoreline_conditioned_on_observed_nov_scat": {
+          "nov_landfall_kg": 25500.0,
+          "jan3_releasable_inventory_kg": 4343.4,
+          "jan3_12_storm_mass_released_kg": 1564.8,
+          "fraction_of_jan3_inventory_released_pct": 36.0,
+          "mod_dec_tPAH_ug_g": 12.09,
+          "mod_jan_tPAH_ug_g": 14.69,
+          "mod_dec_to_jan_delta_ug_g": 2.61
+        }
+      },
+      {
+        "sector": "tiburon_sheltered_marin_oiled_ref",
+        "obs_dec_to_jan_delta_ug_g": -1.3,
+        "obs_dec_and_jan_ug_g": [
+          2.9,
+          1.6
+        ],
+        "primary_end_to_end_nov_to_jan": {
+          "nov_landfall_kg": 2880.7,
+          "jan3_releasable_inventory_kg": 275.8,
+          "jan3_12_storm_mass_released_kg": 2.0,
+          "fraction_of_jan3_inventory_released_pct": 0.7,
+          "mod_dec_tPAH_ug_g": 1.54,
+          "mod_jan_tPAH_ug_g": 0.83,
+          "mod_dec_to_jan_delta_ug_g": -0.71
+        },
+        "shoreline_conditioned_on_observed_nov_scat": {
+          "nov_landfall_kg": 13500.0,
+          "jan3_releasable_inventory_kg": 1292.6,
+          "jan3_12_storm_mass_released_kg": 9.3,
+          "fraction_of_jan3_inventory_released_pct": 0.7,
+          "mod_dec_tPAH_ug_g": 6.48,
+          "mod_jan_tPAH_ug_g": 3.21,
+          "mod_dec_to_jan_delta_ug_g": -3.26
+        }
+      },
+      {
+        "sector": "coyote_point_clean_south_bay_ref",
+        "obs_dec_to_jan_delta_ug_g": -0.02,
+        "obs_dec_and_jan_ug_g": [
+          0.38,
+          0.36
+        ],
+        "primary_end_to_end_nov_to_jan": {
+          "nov_landfall_kg": 0.0,
+          "jan3_releasable_inventory_kg": 0.0,
+          "jan3_12_storm_mass_released_kg": 0.0,
+          "fraction_of_jan3_inventory_released_pct": 0.0,
+          "mod_dec_tPAH_ug_g": 0.2,
+          "mod_jan_tPAH_ug_g": 0.19,
+          "mod_dec_to_jan_delta_ug_g": -0.02
+        },
+        "shoreline_conditioned_on_observed_nov_scat": {
+          "nov_landfall_kg": 0.0,
+          "jan3_releasable_inventory_kg": 0.0,
+          "jan3_12_storm_mass_released_kg": 0.0,
+          "fraction_of_jan3_inventory_released_pct": 0.0,
+          "mod_dec_tPAH_ug_g": 0.2,
+          "mod_jan_tPAH_ug_g": 0.19,
+          "mod_dec_to_jan_delta_ug_g": -0.02
+        }
+      }
+    ],
+    "stege_shoreline_release_vs_mussel_cold_clearance_2x2_delta_ug_g": {
+      "release_OFF_cold_mussel_OFF": -5.81,
+      "release_OFF_cold_mussel_ON": -6.38,
+      "release_ON_cold_mussel_OFF": 5.85,
+      "release_ON_cold_mussel_ON": 4.38
+    },
+    "diagnostic_verdict": "Primary end-to-end Nov->Jan run already achieves +2.5 ug/g Dec->Jan rebound at Stege/Albany, and conditioning on observed Nov SCAT shoreline inventory (23,500 kg) raises Stege/Albany rebound to +4.38 ug/g (obs +10.4 ug/g) while sheltered Tiburon declines -3.26 ug/g (obs -1.3 ug/g) \u2014 and the 2x2 proves zero rebound occurs when storm shoreline release is OFF (-6.38 ug/g)."
+  },
+  "c116d_missouri_historical_vs_blind_and_implicit_25m": {
+    "blind_upstream_prediction_9160_ft2_s_dx25m": {
+      "dx_m": 25.0,
+      "dt_s": 10.0,
+      "k_m2_s": 850.99,
+      "k_ft2_s": 9160.0,
+      "wall_time_s": 30.595,
+      "plattsmouth_rmse_ppb": 0.098,
+      "mod_vs_obs_peak_ppb": [
+        1.862,
+        1.64
+      ],
+      "mod_vs_obs_std_hours": [
+        2.984,
+        4.035
+      ],
+      "mod_vs_obs_skewness": [
+        0.962,
+        2.093
+      ],
+      "mass_conservation_rel_err": 4.373e-12
+    },
+    "historical_wsp1899g_reproduction_16100_ft2_s_dx25m": {
+      "dx_m": 25.0,
+      "dt_s": 10.0,
+      "k_m2_s": 1495.74,
+      "k_ft2_s": 16100.0,
+      "wall_time_s": 30.126,
+      "plattsmouth_rmse_ppb": 0.0743,
+      "mod_vs_obs_peak_ppb": [
+        1.746,
+        1.64
+      ],
+      "mod_vs_obs_std_hours": [
+        3.124,
+        4.035
+      ],
+      "mod_vs_obs_skewness": [
+        0.876,
+        2.093
+      ],
+      "mass_conservation_rel_err": 1.701e-13
+    },
+    "zero_dye_geometric_fischer_k_prior_dx25m": {
+      "dx_m": 25.0,
+      "dt_s": 10.0,
+      "k_m2_s": 6870.59,
+      "k_ft2_s": 73954.0,
+      "wall_time_s": 30.22,
+      "plattsmouth_rmse_ppb": 0.182,
+      "mod_vs_obs_peak_ppb": [
+        1.29,
+        1.64
+      ],
+      "mod_vs_obs_std_hours": [
+        4.186,
+        4.035
+      ],
+      "mod_vs_obs_skewness": [
+        0.839,
+        2.093
+      ],
+      "mass_conservation_rel_err": 1.738e-11
+    },
+    "explicit_vs_implicit_diffusion_25m_benchmark": {
+      "explicit_dt_stability_limit_at_16100_ft2_s_sec": 0.2089,
+      "explicit_25m_wall_time_s": 178.85,
+      "implicit_cn_25m_wall_time_s": 30.595,
+      "speedup_factor_x": 5.8,
+      "max_abs_difference_across_19_plattsmouth_samples_ppb": 0.00046
+    }
+  },
+  "c116e_ny_harbor_h3_baroclinic_dispersion": {
+    "newark_bay_and_kvk_surveyed_msl_depths_m": [
+      8.57,
+      10.01
+    ],
+    "derived_h3_dispersion_lengths_m": [
+      315.4,
+      466.4
+    ],
+    "modeled_k_flush_per_day_vs_obs_0_13": 0.0843,
+    "modeled_flushing_residence_time_days_vs_obs_7_7": 11.87
+  }
+}

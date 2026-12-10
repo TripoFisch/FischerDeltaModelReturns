@@ -1,0 +1,188 @@
+{
+  "campaign": "C109_C110_C111_cohesive_floc_fluff_sorption_scour_and_floodplain_mehg",
+  "version_target": "v1.8.0",
+  "rust_kernels": [
+    "fdmr_math::sediment::TwoSpeedSedimentChain",
+    "fdmr_math::biology::step_benthic_filter",
+    "fdmr_math::biology::step_dissolved_oxygen_column",
+    "fdmr_math::fate::TransformationLaw"
+  ],
+  "timestamp_utc": "2026-12-10T21:09:03Z",
+  "elapsed_s": 274.3,
+  "c109_cohesive_floc_fluff_twin_storms": {
+    "window": "2024-01-01T00:00:00Z..2024-03-01T00:00:00Z (60 days continuous, dt = 900 s)",
+    "mallard_cdec_ntu_points_loaded": 5760,
+    "freeport_usgs_63680_points_loaded": 5848,
+    "single_class_parent_only_baseline": {
+      "full_60d_jan_feb_2024": {
+        "n_obs": 5760,
+        "rmse_ntu": 37.95,
+        "mean_bias_ntu": -31.63,
+        "obs_mean_ntu": 41.72,
+        "mod_mean_ntu": 10.09,
+        "obs_p95_ntu": 87.61,
+        "mod_p95_ntu": 23.82,
+        "corr_r": 0.4064
+      },
+      "jan18_31_precursor_storm": {
+        "n_obs": 1344,
+        "rmse_ntu": 31.47,
+        "mean_bias_ntu": -28.51,
+        "obs_mean_ntu": 36.47,
+        "mod_mean_ntu": 7.96,
+        "obs_p95_ntu": 62.78,
+        "mod_p95_ntu": 12.99,
+        "corr_r": 0.3285
+      },
+      "feb01_15_heldout_atmospheric_river": {
+        "n_obs": 1440,
+        "rmse_ntu": 51.69,
+        "mean_bias_ntu": -42.23,
+        "obs_mean_ntu": 60.4,
+        "mod_mean_ntu": 18.17,
+        "obs_p95_ntu": 99.8,
+        "mod_p95_ntu": 51.92,
+        "corr_r": 0.0862
+      },
+      "storm1_to_storm2_mobile_mud_memory_ledger_tonnes": {
+        "mobile_fluff_before_storm1_jan18_t": 64100.0,
+        "mobile_fluff_remaining_after_storm1_jan31_t": 64100.0,
+        "mobile_fluff_remaining_after_storm2_feb15_t": 64100.0,
+        "storm2_fresh_inlet_supply_t": 217552.7,
+        "storm2_remobilized_antecedent_fluff_t": 0.0,
+        "storm2_total_seaward_export_t": 117320.3
+      },
+      "grizzly_shoal_fluff_inventory_kg_m2_min_max_end": [
+        1.35,
+        1.35,
+        1.35
+      ]
+    },
+    "two_class_floc_and_consolidating_fluff_v18": {
+      "full_60d_jan_feb_2024": {
+        "n_obs": 5760,
+        "rmse_ntu": 33.58,
+        "mean_bias_ntu": -28.49,
+        "obs_mean_ntu": 41.72,
+        "mod_mean_ntu": 13.23,
+        "obs_p95_ntu": 87.61,
+        "mod_p95_ntu": 32.54,
+        "corr_r": 0.6655
+      },
+      "jan18_31_precursor_storm": {
+        "n_obs": 1344,
+        "rmse_ntu": 30.61,
+        "mean_bias_ntu": -27.29,
+        "obs_mean_ntu": 36.47,
+        "mod_mean_ntu": 9.18,
+        "obs_p95_ntu": 62.78,
+        "mod_p95_ntu": 19.08,
+        "corr_r": 0.1987
+      },
+      "feb01_15_heldout_atmospheric_river": {
+        "n_obs": 1440,
+        "rmse_ntu": 45.08,
+        "mean_bias_ntu": -39.04,
+        "obs_mean_ntu": 60.4,
+        "mod_mean_ntu": 21.35,
+        "obs_p95_ntu": 99.8,
+        "mod_p95_ntu": 45.41,
+        "corr_r": 0.5187
+      },
+      "storm1_to_storm2_mobile_mud_memory_ledger_tonnes": {
+        "mobile_fluff_before_storm1_jan18_t": 53173.2,
+        "mobile_fluff_remaining_after_storm1_jan31_t": 91898.6,
+        "mobile_fluff_remaining_after_storm2_feb15_t": 110276.6,
+        "storm2_fresh_inlet_supply_t": 217552.7,
+        "storm2_remobilized_antecedent_fluff_t": 161375.4,
+        "storm2_total_seaward_export_t": 132063.7
+      },
+      "grizzly_shoal_fluff_inventory_kg_m2_min_max_end": [
+        0.0,
+        1.369,
+        0.117
+      ]
+    }
+  },
+  "c110_three_phase_kd_sorption": {
+    "c110a_lower_passaic_jan2024_storm_scour": {
+      "event": "January 8-18, 2024 Extratropical Storm & Lower Passaic Bed-Sorbed Kd Scour (`Kd = 10^5 L/kg`)",
+      "peak_passaic_discharge_m3_s": 498.3,
+      "peak_passaic_bed_shear_pa": 3.94,
+      "total_scoured_contaminant_g": 729359.21,
+      "redeposited_in_port_newark_and_shoals_g": 241194.84,
+      "remaining_suspended_in_harbor_g": 458264.09,
+      "net_export_via_kill_van_kull_g": 487476.41,
+      "net_export_via_arthur_kill_g": 0.0,
+      "upper_bay_restored_oyster_tissue_pre_vs_post_storm_ug_g_dry": [
+        0.2,
+        3.7069
+      ],
+      "mass_conservation_closure_err_g": 0.4846
+    },
+    "c110b_sandoz_nov1986_rhine_spill": {
+      "reference": "Capel, Giger, Reichert & Wanner (1988), Environ. Sci. Technol. 22(9), 992-1000",
+      "observed_lobith_to_rotterdam_travel_time_hours": "38..46 h (~1.6..1.9 d)",
+      "stations": {
+        "lobith_border": {
+          "peak_conc_ug_l": 8.13,
+          "travel_time_from_lobith_peak_hours": 0.0,
+          "intake_closure_hours_above_0_57_ug_l": 43.75
+        },
+        "lek_drinking_intake": {
+          "peak_conc_ug_l": 0.006,
+          "travel_time_from_lobith_peak_hours": 177.67,
+          "intake_closure_hours_above_0_57_ug_l": 0.0
+        },
+        "ijssel_toward_ijsselmeer": {
+          "peak_conc_ug_l": 0.175,
+          "travel_time_from_lobith_peak_hours": 176.25,
+          "intake_closure_hours_above_0_57_ug_l": 0.0
+        },
+        "rotterdam_nieuwe_maas": {
+          "peak_conc_ug_l": 2.517,
+          "travel_time_from_lobith_peak_hours": 83.75,
+          "intake_closure_hours_above_0_57_ug_l": 35.5
+        },
+        "haringvliet": {
+          "peak_conc_ug_l": 0.0,
+          "travel_time_from_lobith_peak_hours": 180.0,
+          "intake_closure_hours_above_0_57_ug_l": 0.0
+        }
+      }
+    }
+  },
+  "c111_yolo_floodplain_mehg": {
+    "window": "2024-01-15..2024-03-15 (60-day Yolo Bypass flood & receding drainage sequence, USGS 11453000)",
+    "reference": "Alpers et al. (2014) / Marvin-DiPasquale et al. (2014), USGS Yolo Bypass Mercury Mass-Balance",
+    "peak_yolo_inflow_m3_s": 45.0,
+    "peak_floodplain_residence_time_days": 10.4,
+    "min_bulk_water_do_mg_l": 0.0,
+    "inorganic_total_hg_budget_g": {
+      "flood_integrated_inlet_load_g": 3479.6,
+      "flood_integrated_outlet_load_g": 42.17,
+      "receding_drainage_limb_outlet_load_g": 38.71,
+      "flood_integrated_storage_change_g": 3199.04,
+      "storage_breakdown_buried_vs_reactive_vs_water_g": [
+        2572.26,
+        619.48,
+        7.31
+      ],
+      "converted_to_methylmercury_g": 238.385,
+      "mass_balance_closure_err_g": 8.004e-11,
+      "net_floodplain_thg_sink_trapping_efficiency_pct": 98.8
+    },
+    "bioavailable_methylmercury_budget_g": {
+      "flood_integrated_inlet_load_at_2pct_g": 69.592,
+      "newly_produced_in_floodplain_anoxia_g": 238.385,
+      "flood_integrated_outlet_load_with_drainage_g": 228.604,
+      "receding_drainage_limb_outlet_load_g": 227.145,
+      "flood_integrated_storage_change_water_g": 79.373,
+      "mass_balance_closure_err_g": 4.491e-12,
+      "cumulative_mehg_export_oxic_channel_control_g": 62.184,
+      "net_floodplain_mehg_production_amplification_ratio": 3.28,
+      "peak_receding_limb_mehg_to_thg_share_pct": 91.57,
+      "paradox_reproduced": true
+    }
+  }
+}

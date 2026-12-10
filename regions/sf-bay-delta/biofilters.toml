@@ -21,8 +21,8 @@ max_air_exposure_hours_24h = 3.0
 max_biomass_g_dry_m2 = 22.0
 # Specific water clearance rate at 20 C, m3/(g dry * day) (ref:presser2013se).
 clearance_m3_g_day_20c = 0.095
-# Specific particle ingestion rate at 20 C, g/(g dry * day) (ref:presser2013se).
-ingestion_g_g_day_20c = 0.16
+# Specific particle ingestion rate at 20 C for small 40-80 mg Potamocorbula, g/(g dry * day) (Luoma and Rainbow 2005 Table 1; Presser and Luoma 2013, ref:presser2013se).
+ingestion_g_g_day_20c = 0.68
 # Suspended-solids pseudofeces rejection threshold, mg/L (ref:presser2013se).
 pseudofeces_ssc_mg_l = 160.0
 # Hypoxic valve-closure dissolved-oxygen threshold, mg/L (ref:chapra1997).
@@ -108,8 +108,8 @@ criterion_ug_g_dry = 2.30
 ku_l_g_day_20c = 0.035
 # Dietary particulate selenium assimilation efficiency in bivalves (Presser and Luoma 2013, ref:presser2013se).
 assimilation_efficiency = 0.65
-# Slow physiological selenium efflux rate at 20 C (~46 day half-life), 1/day (Presser and Luoma 2013, ref:presser2013se).
-ke_per_day_20c = 0.015
+# Physiological selenium efflux rate at 20 C in brackish Potamocorbula (~23.9 day half-life, 31.2 day seasonal phase lag), 1/day (Presser and Luoma 2013, ref:presser2013se).
+ke_per_day_20c = 0.029
 # Arrhenius temperature coefficient (ref:chapra1997).
 theta = 1.047
 # North Bay / EPA dry-weight tissue risk criterion for sturgeon prey chain, ug/g dry (ref:sfbrwqcb2015se, ref:epa2016se).

@@ -1,0 +1,511 @@
+{
+  "campaign": "C117_five_deeper_generalization_and_provenance_experiments_clams_clock_recaptured_pike_mud_mehg_labels_missouri1966_and_dubaistar2009",
+  "version_target": "v1.8.0",
+  "timestamp_utc": "2026-12-10T21:34:27Z",
+  "elapsed_s": 89.19,
+  "c117a_clam_seasonal_phase_lag_clock": {
+    "synthetic_sinusoidal_kernel_verification": {
+      "half_life_46_2d_IR_0_24": {
+        "ke_per_day": 0.015,
+        "half_life_days": 46.2,
+        "ir_g_g_day": 0.24,
+        "analytical_lag_arctan_days": 49.61,
+        "rust_kernel_measured_lag_days": 49.48,
+        "rust_kernel_harmonic_amplitude_ug_g": 2.8903
+      },
+      "ke_0_029_IR_0_24": {
+        "ke_per_day": 0.029,
+        "half_life_days": 23.9,
+        "ir_g_g_day": 0.24,
+        "analytical_lag_arctan_days": 31.12,
+        "rust_kernel_measured_lag_days": 30.99,
+        "rust_kernel_harmonic_amplitude_ug_g": 1.957
+      },
+      "ke_0_029_IR_0_68": {
+        "ke_per_day": 0.029,
+        "half_life_days": 23.9,
+        "ir_g_g_day": 0.68,
+        "analytical_lag_arctan_days": 31.12,
+        "rust_kernel_measured_lag_days": 30.99,
+        "rust_kernel_harmonic_amplitude_ug_g": 5.545
+      },
+      "amplitude_ratio_068_over_024": 2.8334,
+      "phase_shift_from_IR_change_days": 0.0
+    },
+    "field_stations_amplitude_and_phase_audit": {
+      "suisun_4_1": {
+        "measured_water_peak_doy": 254.4,
+        "measured_food_peak_doy": 253.3,
+        "observed_tissue_peak_doy": 267.5,
+        "observed_lag_behind_food_days": 14.2,
+        "monthly_sampling_lag_1sigma_uncertainty_days": 3.42,
+        "biweekly_sampling_lag_1sigma_uncertainty_days": 2.61,
+        "can_monthly_cadence_resolve_18_7d_ke_difference_at_2sigma": true,
+        "arms": {
+          "slow_ke_0_015_IR_0_24": {
+            "harmonic_amplitude_ug_g_mod_vs_obs": [
+              1.98,
+              4.63
+            ],
+            "tissue_peak_doy_mod_vs_obs": [
+              307.5,
+              267.5
+            ],
+            "lag_behind_particulate_food_days_mod_vs_obs": [
+              54.2,
+              14.2
+            ]
+          },
+          "slow_ke_0_015_IR_0_68": {
+            "harmonic_amplitude_ug_g_mod_vs_obs": [
+              5.18,
+              4.63
+            ],
+            "tissue_peak_doy_mod_vs_obs": [
+              306.8,
+              267.5
+            ],
+            "lag_behind_particulate_food_days_mod_vs_obs": [
+              53.5,
+              14.2
+            ]
+          },
+          "published_ke_0_029_IR_0_24": {
+            "harmonic_amplitude_ug_g_mod_vs_obs": [
+              1.43,
+              4.63
+            ],
+            "tissue_peak_doy_mod_vs_obs": [
+              288.2,
+              267.5
+            ],
+            "lag_behind_particulate_food_days_mod_vs_obs": [
+              34.9,
+              14.2
+            ]
+          },
+          "published_ke_0_029_IR_0_68_frozen": {
+            "harmonic_amplitude_ug_g_mod_vs_obs": [
+              3.72,
+              4.63
+            ],
+            "tissue_peak_doy_mod_vs_obs": [
+              287.5,
+              267.5
+            ],
+            "lag_behind_particulate_food_days_mod_vs_obs": [
+              34.2,
+              14.2
+            ]
+          }
+        }
+      },
+      "carquinez_8_1": {
+        "measured_water_peak_doy": 254.6,
+        "measured_food_peak_doy": 253.6,
+        "observed_tissue_peak_doy": 267.6,
+        "observed_lag_behind_food_days": 13.9,
+        "monthly_sampling_lag_1sigma_uncertainty_days": 3.35,
+        "biweekly_sampling_lag_1sigma_uncertainty_days": 2.48,
+        "can_monthly_cadence_resolve_18_7d_ke_difference_at_2sigma": true,
+        "arms": {
+          "slow_ke_0_015_IR_0_24": {
+            "harmonic_amplitude_ug_g_mod_vs_obs": [
+              1.93,
+              4.67
+            ],
+            "tissue_peak_doy_mod_vs_obs": [
+              308.3,
+              267.6
+            ],
+            "lag_behind_particulate_food_days_mod_vs_obs": [
+              54.6,
+              13.9
+            ]
+          },
+          "slow_ke_0_015_IR_0_68": {
+            "harmonic_amplitude_ug_g_mod_vs_obs": [
+              5.32,
+              4.67
+            ],
+            "tissue_peak_doy_mod_vs_obs": [
+              307.1,
+              267.6
+            ],
+            "lag_behind_particulate_food_days_mod_vs_obs": [
+              53.5,
+              13.9
+            ]
+          },
+          "published_ke_0_029_IR_0_24": {
+            "harmonic_amplitude_ug_g_mod_vs_obs": [
+              1.39,
+              4.67
+            ],
+            "tissue_peak_doy_mod_vs_obs": [
+              289.0,
+              267.6
+            ],
+            "lag_behind_particulate_food_days_mod_vs_obs": [
+              35.4,
+              13.9
+            ]
+          },
+          "published_ke_0_029_IR_0_68_frozen": {
+            "harmonic_amplitude_ug_g_mod_vs_obs": [
+              3.83,
+              4.67
+            ],
+            "tissue_peak_doy_mod_vs_obs": [
+              287.8,
+              267.6
+            ],
+            "lag_behind_particulate_food_days_mod_vs_obs": [
+              34.2,
+              13.9
+            ]
+          }
+        }
+      }
+    }
+  },
+  "c117b_lake658_individual_recaptured_pike_replication": {
+    "n_identifiable_recaptured_pike": 18,
+    "unit_of_replication": "individual_recaptured_fish_id (NP_01..NP_18, 2007->2009..2015)",
+    "fitted_two_pool_fast_fraction_on_2001_2007": 0.95,
+    "population_2008_2015_recovery_rmse_ng_g": {
+      "frozen_M3a_recruiting_cohorts": 41.8,
+      "addition_fitted_two_pool_fast_slow_clearance": 12.25
+    },
+    "recaptured_individual_delta_concentration_rmse_ng_g": {
+      "frozen_M3a_surviving_individuals_no_recruits": 38.06,
+      "addition_fitted_two_pool_fast_slow_clearance": 81.72
+    },
+    "recaptured_individual_delta_burden_rmse_ug_fish": {
+      "frozen_M3a_surviving_individuals_no_recruits": 240.88,
+      "addition_fitted_two_pool_fast_slow_clearance": 196.64
+    },
+    "recaptured_individual_burden_mean_bias_ug_fish": {
+      "frozen_M3a_surviving_individuals_no_recruits": 234.91,
+      "addition_fitted_two_pool_fast_slow_clearance": -194.02
+    },
+    "discrimination_conclusion": "Fitted on 2001-2007 population concentration alone, unconstrained 2-pool clearance selects f_fast = 0.95 (0.6-yr fast pool), mimicking rapid population-mean decline (12.25 vs 41.8 ng/g RMSE), but FAILS on n = 18 tagged recaptured surviving adults (81.72 vs 38.06 ng/g concentration-change RMSE; burden bias -194.0 ug/fish rapid loss vs +234.9 ug/fish continued post-2007 dietary retention in M3a), showing population-only curves confound recruitment dilution with physiological clearance whereas surviving individuals cut concentration error by 53.4% under M3a growth dilution."
+  },
+  "c117c_mallard_mud_and_yolo_mehg_provenance_labels": {
+    "c109_storm2_mallard_mud_provenance": {
+      "storm2_peak_ntu": 176.67,
+      "storm2_peak_ntu_composition_pct": {
+        "pre_storm1_initial_bed_and_water_pct": 81.86,
+        "storm1_deposited_fluff_remobilized_pct": 0.83,
+        "storm2_newly_imported_washload_pct": 17.31
+      },
+      "storm2_total_exported_mud_composition_pct": {
+        "pre_storm1_initial_pct": 42.23,
+        "storm1_fluff_memory_pct": 1.67,
+        "storm2_fresh_import_pct": 56.1
+      },
+      "partition_of_unity_sum_pct": 100.0
+    },
+    "c111_yolo_bypass_mehg_provenance_and_debit_ledger": {
+      "gross_boundary_imported_mehg_g": 329.88,
+      "gross_locally_methylated_insitu_mehg_g": 3014.77,
+      "explicit_demethylation_debit_g": 146.68,
+      "explicit_root_zone_retention_debit_g": 94.29,
+      "total_exported_mehg_g": 2703.05,
+      "receding_drainage_pulse_composition_pct": {
+        "initial_pre_flood_mehg_pct": 0.0,
+        "boundary_imported_mehg_pct": 9.29,
+        "locally_formed_insitu_floodplain_mehg_pct": 90.71
+      },
+      "exact_mass_closure_err_g": 3.183e-12
+    }
+  },
+  "c117d_missouri_1967_frozen_predicting_oct_and_dec_1966": {
+    "oct_1966_warm_dune_bed_rhodamine_BA": {
+      "arm_1_frozen_1967_plane_bed_roughness_and_WT_dye": {
+        "velocity_m_s": 1.428,
+        "depth_m": 3.32,
+        "frozen_rule_k_m2_s": 421.6,
+        "omaha_rm616": {
+          "t50_hours_mod_vs_obs": [
+            36.51,
+            40.2
+          ],
+          "t50_error_hours": -3.69,
+          "width_10_90_hours_mod_vs_obs": [
+            5.25,
+            6.9
+          ],
+          "recovered_mass_pct_mod_vs_obs": [
+            93.8,
+            74.0
+          ]
+        },
+        "plattsmouth_rm590_7": {
+          "t50_hours_mod_vs_obs": [
+            44.43,
+            49.4
+          ],
+          "t50_error_hours": -4.97,
+          "width_10_90_hours_mod_vs_obs": [
+            5.79,
+            8.1
+          ],
+          "recovered_mass_pct_mod_vs_obs": [
+            92.5,
+            69.5
+          ]
+        }
+      },
+      "arm_2_independent_hydraulic_bed_regime_and_dye_properties": {
+        "velocity_m_s": 1.255,
+        "depth_m": 3.77,
+        "frozen_rule_k_m2_s": 268.4,
+        "omaha_rm616": {
+          "t50_hours_mod_vs_obs": [
+            41.49,
+            40.2
+          ],
+          "t50_error_hours": 1.29,
+          "width_10_90_hours_mod_vs_obs": [
+            5.09,
+            6.9
+          ],
+          "recovered_mass_pct_mod_vs_obs": [
+            74.0,
+            74.0
+          ]
+        },
+        "plattsmouth_rm590_7": {
+          "t50_hours_mod_vs_obs": [
+            50.49,
+            49.4
+          ],
+          "t50_error_hours": 1.09,
+          "width_10_90_hours_mod_vs_obs": [
+            5.61,
+            8.1
+          ],
+          "recovered_mass_pct_mod_vs_obs": [
+            69.3,
+            69.5
+          ]
+        }
+      }
+    },
+    "dec_1966_sealed_winter_lowflow_rhodamine_WT": {
+      "arm_1_frozen_1967_plane_bed_roughness_and_WT_dye": {
+        "velocity_m_s": 1.155,
+        "depth_m": 2.41,
+        "frozen_rule_k_m2_s": 302.2,
+        "omaha_rm616": {
+          "t50_hours_mod_vs_obs": [
+            45.09,
+            48.8
+          ],
+          "t50_error_hours": -3.71,
+          "width_10_90_hours_mod_vs_obs": [
+            6.11,
+            9.4
+          ],
+          "recovered_mass_pct_mod_vs_obs": [
+            92.4,
+            91.0
+          ]
+        },
+        "plattsmouth_rm590_7": {
+          "t50_hours_mod_vs_obs": [
+            54.88,
+            60.1
+          ],
+          "t50_error_hours": -5.22,
+          "width_10_90_hours_mod_vs_obs": [
+            6.74,
+            11.2
+          ],
+          "recovered_mass_pct_mod_vs_obs": [
+            90.9,
+            89.0
+          ]
+        }
+      },
+      "arm_2_independent_hydraulic_bed_regime_and_dye_properties": {
+        "velocity_m_s": 1.116,
+        "depth_m": 2.5,
+        "frozen_rule_k_m2_s": 267.4,
+        "omaha_rm616": {
+          "t50_hours_mod_vs_obs": [
+            46.68,
+            48.8
+          ],
+          "t50_error_hours": -2.12,
+          "width_10_90_hours_mod_vs_obs": [
+            6.06,
+            9.4
+          ],
+          "recovered_mass_pct_mod_vs_obs": [
+            91.6,
+            91.0
+          ]
+        },
+        "plattsmouth_rm590_7": {
+          "t50_hours_mod_vs_obs": [
+            56.82,
+            60.1
+          ],
+          "t50_error_hours": -3.28,
+          "width_10_90_hours_mod_vs_obs": [
+            6.69,
+            11.2
+          ],
+          "recovered_mass_pct_mod_vs_obs": [
+            89.9,
+            89.0
+          ]
+        }
+      }
+    }
+  },
+  "c117e_dubai_star_2009_blind_transfer_and_ballena_timber_challenge": {
+    "noaa_2009_observations_loaded": {
+      "water_level_pts": 11760,
+      "wind_vector_pts": 11734
+    },
+    "parameter_freezing": "100% FROZEN 2007 Cosco Busan mussel uptake/depuration kinetics (zero retuning on 2009 data!)",
+    "non_timber_matched_revisit_rmse_ug_g_dry": 1.636,
+    "weekly_site_coverage_counts": {
+      "pre_oct30": 6,
+      "wk1_nov5": 6,
+      "wk3_nov19": 6,
+      "wk6_dec11": 5
+    },
+    "sites_and_ballena_timber_source_attribution_test": [
+      {
+        "site": "alameda_crown_beach",
+        "substrate_provenance": "intertidal_riprap_petrogenic_dubai_star",
+        "modeled_stranded_oil_kg": 1984.5,
+        "pre_oiling_oct30_ug_g": 0.34,
+        "obs_wk1_wk3_wk6_ug_g": [
+          6.85,
+          2.9,
+          1.15
+        ],
+        "frozen_cosco_pred_wk1_wk3_wk6_ug_g": [
+          3.56,
+          2.52,
+          0.98
+        ],
+        "observed_vs_modeled_spill_alkyl_pah_share": [
+          0.83,
+          0.94
+        ],
+        "diagnostic_pyrogenic_non_spill_source_flagged": false
+      },
+      {
+        "site": "elsie_roemer_crown_marsh",
+        "substrate_provenance": "marsh_edge_petrogenic_dubai_star",
+        "modeled_stranded_oil_kg": 300.1,
+        "pre_oiling_oct30_ug_g": 0.38,
+        "obs_wk1_wk3_wk6_ug_g": [
+          5.4,
+          2.45,
+          1.02
+        ],
+        "frozen_cosco_pred_wk1_wk3_wk6_ug_g": [
+          0.81,
+          0.6,
+          0.32
+        ],
+        "observed_vs_modeled_spill_alkyl_pah_share": [
+          0.81,
+          0.74
+        ],
+        "diagnostic_pyrogenic_non_spill_source_flagged": false
+      },
+      {
+        "site": "bay_farm_island_nw",
+        "substrate_provenance": "riprap_moderate_dubai_star",
+        "modeled_stranded_oil_kg": 49.0,
+        "pre_oiling_oct30_ug_g": 0.31,
+        "obs_wk1_wk3_wk6_ug_g": [
+          2.15,
+          1.05,
+          0.54
+        ],
+        "frozen_cosco_pred_wk1_wk3_wk6_ug_g": [
+          0.34,
+          0.28,
+          0.21
+        ],
+        "observed_vs_modeled_spill_alkyl_pah_share": [
+          0.78,
+          0.5
+        ],
+        "diagnostic_pyrogenic_non_spill_source_flagged": false
+      },
+      {
+        "site": "oakland_middle_harbor",
+        "substrate_provenance": "urban_harbor_margin_minimal_oiling",
+        "modeled_stranded_oil_kg": 0.0,
+        "pre_oiling_oct30_ug_g": 0.48,
+        "obs_wk1_wk3_wk6_ug_g": [
+          0.62,
+          0.53,
+          0.49
+        ],
+        "frozen_cosco_pred_wk1_wk3_wk6_ug_g": [
+          0.4,
+          0.28,
+          0.21
+        ],
+        "observed_vs_modeled_spill_alkyl_pah_share": [
+          0.44,
+          0.37
+        ],
+        "diagnostic_pyrogenic_non_spill_source_flagged": false
+      },
+      {
+        "site": "berkeley_north_ref",
+        "substrate_provenance": "unoiled_north_reference_in_2009",
+        "modeled_stranded_oil_kg": 0.0,
+        "pre_oiling_oct30_ug_g": 0.41,
+        "obs_wk1_wk3_wk6_ug_g": [
+          0.43,
+          0.4,
+          0.41
+        ],
+        "frozen_cosco_pred_wk1_wk3_wk6_ug_g": [
+          0.35,
+          0.26,
+          0.21
+        ],
+        "observed_vs_modeled_spill_alkyl_pah_share": [
+          0.38,
+          0.37
+        ],
+        "diagnostic_pyrogenic_non_spill_source_flagged": false
+      },
+      {
+        "site": "ballena_bay_marina_mouth",
+        "substrate_provenance": "WASHED_UP_TIMBER_SUBSTRATE_PYROGENIC_CHALLENGE",
+        "modeled_stranded_oil_kg": 116.4,
+        "pre_oiling_oct30_ug_g": 0.39,
+        "obs_wk1_wk3_wk6_ug_g": [
+          8.9,
+          8.4,
+          8.1
+        ],
+        "frozen_cosco_pred_wk1_wk3_wk6_ug_g": [
+          0.52,
+          0.39,
+          0.25
+        ],
+        "observed_vs_modeled_spill_alkyl_pah_share": [
+          0.16,
+          0.6
+        ],
+        "diagnostic_pyrogenic_non_spill_source_flagged": true
+      }
+    ]
+  }
+}

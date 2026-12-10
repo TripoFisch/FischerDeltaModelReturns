@@ -477,7 +477,7 @@ Used in:
 
 - `python/fdmr_plugins/registry.py:161`: "scheme's own mixing from dispersion's, Burchard and Rennau 2008 (ref:burchard2008), online as "
 - `python/fdmr_plugins/transport/__init__.py:67`: to mixing its waters (Burchard and Rennau 2008, ref:burchard2008; online,
-- `python/fdmr_plugins/transport/__init__.py:297`: """One substep of the variance budget (Burchard and Rennau 2008, ref:burchard2008; as
+- `python/fdmr_plugins/transport/__init__.py:321`: """One substep of the variance budget (Burchard and Rennau 2008, ref:burchard2008; as
 - `tools/validation/transport/README.md:331`: ref:burchard2008; online, as Schlichting et al. 2023 found more reliable than offline residuals, ref:schlichting2023):
 
 ## cdfg2001stripedbass
@@ -4887,7 +4887,7 @@ Used in:
 - `regions/sf-bay-delta/biofilters.toml:14`: Upper osmotic active-pumping salinity bound, psu (Presser and Luoma 2013, ref:presser2013se).
 - `regions/sf-bay-delta/biofilters.toml:20`: Peak dry-tissue standing biomass density in prime shoal habitat, g dry/m2 (ref:presser2013se).
 - `regions/sf-bay-delta/biofilters.toml:22`: Specific water clearance rate at 20 C, m3/(g dry * day) (ref:presser2013se).
-- `regions/sf-bay-delta/biofilters.toml:24`: Specific particle ingestion rate at 20 C, g/(g dry * day) (ref:presser2013se).
+- `regions/sf-bay-delta/biofilters.toml:24`: Specific particle ingestion rate at 20 C for small 40-80 mg Potamocorbula, g/(g dry * day) (Luoma and Rainbow 2005 Table 1; Presser and Luoma 2013, ref:presser2013se).
 - `regions/sf-bay-delta/biofilters.toml:26`: Suspended-solids pseudofeces rejection threshold, mg/L (ref:presser2013se).
 - `regions/sf-bay-delta/biofilters.toml:30`: Multi-year low-outflow drought recruitment expansion factor into Suisun/western Delta (#294, ref:presser2013se).
 - `regions/sf-bay-delta/biofilters.toml:49`: Peak reef dry-tissue biomass density, g dry/m2 (ref:presser2013se).
@@ -4896,7 +4896,7 @@ Used in:
 - `regions/sf-bay-delta/biofilters.toml:82`: Specific particle ingestion rate at 20 C, g/(g dry * day) (ref:presser2013se).
 - `regions/sf-bay-delta/biofilters.toml:107`: Dissolved selenite/selenate uptake constant at 20 C, L/(g dry * day) (Presser and Luoma 2013, ref:presser2013se).
 - `regions/sf-bay-delta/biofilters.toml:109`: Dietary particulate selenium assimilation efficiency in bivalves (Presser and Luoma 2013, ref:presser2013se).
-- `regions/sf-bay-delta/biofilters.toml:111`: Slow physiological selenium efflux rate at 20 C (~46 day half-life), 1/day (Presser and Luoma 2013, ref:presser2013se).
+- `regions/sf-bay-delta/biofilters.toml:111`: Physiological selenium efflux rate at 20 C in brackish Potamocorbula (~23.9 day half-life, 31.2 day seasonal phase lag), 1/day (Presser and Luoma 2013, ref:presser2013se).
 - `regions/sf-bay-delta/biofilters.toml:133`: Particulate cadmium assimilation efficiency (ref:presser2013se).
 - `regions/sf-bay-delta/places.toml:39`: Luoma's chain (ref:presser2013se, eq. 10 and Table 1): the Bay's average
 - `regions/sf-bay-delta/places.toml:50`: { value = 3317.0, source = "ref:presser2013se", what = "particulate over dissolved, L/kg (the Bay's average)" },
@@ -5341,7 +5341,7 @@ Used in:
 
 - `python/fdmr_plugins/registry.py:162`: "Schlichting et al. 2023 (ref:schlichting2023)",
 - `python/fdmr_plugins/transport/__init__.py:68`: as Schlichting et al. 2023, ref:schlichting2023). It closes to rounding. A
-- `python/fdmr_plugins/transport/__init__.py:298`: Schlichting et al. 2023 do it online, ref:schlichting2023). The scheme's own mixing in a cell
+- `python/fdmr_plugins/transport/__init__.py:322`: Schlichting et al. 2023 do it online, ref:schlichting2023). The scheme's own mixing in a cell
 - `tools/validation/transport/README.md:331`: ref:burchard2008; online, as Schlichting et al. 2023 found more reliable than offline residuals, ref:schlichting2023):
 
 ## schmalz2014
@@ -5591,7 +5591,7 @@ Used in:
 - `python/fdmr_plugins/registry.py:158`: "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); implicit upwind cells, Patankar 1980 "
 - `python/fdmr_plugins/transport/__init__.py:23`: form of Sweby 1984, ref:sweby1984). The limiter keeps the scheme from
 - `ui/public/lab-notebook/index.html:7`: <main><section class="nb-tracks-bar" aria-label="Science tracks"><a class="nb-tcard" href="#track-overview" data-track="overview"><div class="nb-tcard-top"><span class="nb-tcard-name">Start here: Synt
-- `ui/public/lab-notebook/minmod-tvd-delta-excursion-rotterdam-lekhaven-p95-and-wind-portability-c88-c91-20261209.html:7`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-delta">← Lab workbench (144)</a><h3>On this page</h3><ul><l
+- `ui/public/lab-notebook/minmod-tvd-delta-excursion-rotterdam-lekhaven-p95-and-wind-portability-c88-c91-20261209.html:7`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-delta">← Lab workbench (146)</a><h3>On this page</h3><ul><l
 
 ## sweet2018htf
 
@@ -6410,7 +6410,7 @@ Used in:
 - `docs/design/salt-wedge.md:676`: ref:vanleer1974, ref:sweby1984: the flux limiter.
 - `python/fdmr_plugins/registry.py:158`: "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); implicit upwind cells, Patankar 1980 "
 - `python/fdmr_plugins/transport/__init__.py:22`: and phi van Leer's limiter (van Leer 1974, ref:vanleer1974; the flux-limited
-- `python/fdmr_plugins/transport/__init__.py:219`: """Van Leer's limiter (ref:vanleer1974): (r + |r|) / (1 + |r|)."""
+- `python/fdmr_plugins/transport/__init__.py:241`: """Van Leer's limiter (ref:vanleer1974): (r + |r|) / (1 + |r|)."""
 
 ## vanmazijk1996
 
@@ -6695,7 +6695,7 @@ Used in:
 - `python/fdmr_plugins/temperature.py:7`: (ref:wu1982wind).
 - `python/fdmr_plugins/temperature.py:31`: KRAUS_TURNER_EFFICIENCY = 1.25  # Kraus-Turner surface wind-shear mixing efficiency (#297, ref:wu1982wind)
 - `tools/validation/solver/README.md:389`: The test.** Does a measured wind, or the drag of the tract's mapped weed, move the net flows round Franks Tract? The 2D block above already holds both terms, wind stress (ref:wu1982wind) and vegetatio
-- `ui/public/lab-notebook/carquinez-2x3-factorial-cudem-dam-thermal-and-rotterdam-wind-c83-c87-20261209.html:7`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-verification">← Lab workbench (144)</a><h3>On this page</h3
+- `ui/public/lab-notebook/carquinez-2x3-factorial-cudem-dam-thermal-and-rotterdam-wind-c83-c87-20261209.html:7`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-verification">← Lab workbench (146)</a><h3>On this page</h3
 - `ui/public/lab-notebook/index.html:7`: <main><section class="nb-tracks-bar" aria-label="Science tracks"><a class="nb-tcard" href="#track-overview" data-track="overview"><div class="nb-tcard-top"><span class="nb-tcard-name">Start here: Synt
 
 ## yang2019wedge

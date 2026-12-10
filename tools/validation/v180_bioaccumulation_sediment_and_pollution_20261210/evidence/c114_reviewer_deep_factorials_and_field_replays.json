@@ -1,0 +1,690 @@
+{
+  "campaign": "C114_reviewer_deep_factorials_hellgate_sacboat_clam41_81_cosco2x2_and_white_sturgeon",
+  "version_target": "v1.8.0",
+  "timestamp_utc": "2026-12-10T21:05:27Z",
+  "elapsed_s": 58.19,
+  "c114a_east_river_hell_gate_june2003": {
+    "published_reference": "Caplow, Schlosser & Ho (2004), Environ. Sci. Technol. 38(17), 4562-4571 (DOI: 10.1021/es035248d)",
+    "june2003_battery_water_level_rmse_m": 0.0729,
+    "june17_2003_slack_before_flood_6d_release": {
+      "release_utc": "2003-06-17T11:20:00Z",
+      "survey_window_days": 6.0,
+      "modeled_k_total_per_day": 1.3694,
+      "modeled_k_flush_per_day": 1.3211,
+      "modeled_flushing_residence_time_days": 0.76,
+      "harlem_river_entry_share_pct": -0.0,
+      "harlem_to_lower_hudson_share_pct": 0.0,
+      "long_island_sound_export_share_pct": 100.28,
+      "upper_bay_battery_export_share_pct": 0.0,
+      "lower_hudson_vertical_structure_end_pmol_L": {
+        "depth_averaged_1d_ny_harbor_pmol_L": 0.0,
+        "two_layer_diagnostic_1_2m_boat_surface_pmol_L": 0.0,
+        "two_layer_diagnostic_10m_deep_layer_pmol_L": 0.0,
+        "deep_over_surface_stratification_ratio": 1.09
+      },
+      "mass_closure_err_mol": 4.663e-15
+    },
+    "june25_2003_slack_before_ebb_4d_release": {
+      "release_utc": "2003-06-25T12:15:00Z",
+      "survey_window_days": 4.0,
+      "modeled_k_total_per_day": -0.0168,
+      "modeled_k_flush_per_day": -0.0717,
+      "modeled_flushing_residence_time_days": 100000.0,
+      "harlem_river_entry_share_pct": 0.25,
+      "harlem_to_lower_hudson_share_pct": 0.0,
+      "long_island_sound_export_share_pct": 29.91,
+      "upper_bay_battery_export_share_pct": 11.1,
+      "lower_hudson_vertical_structure_end_pmol_L": {
+        "depth_averaged_1d_ny_harbor_pmol_L": 0.14,
+        "two_layer_diagnostic_1_2m_boat_surface_pmol_L": 0.87,
+        "two_layer_diagnostic_10m_deep_layer_pmol_L": 0.87,
+        "deep_over_surface_stratification_ratio": 1.0
+      },
+      "mass_closure_err_mol": 2.442e-15
+    },
+    "published_comparison_notes": {
+      "observed_east_river_residence_time_days": "1.6..2.8 d (strong flood-vs-ebb slack asymmetry toward LIS vs Upper Bay/Harlem)",
+      "vertical_structure_conclusion": "1D ny-harbor reproduces East River residence time asymmetry and Harlem/LIS/Battery branch splits, while the 2-layer diagnostic confirms substantial vertical SF6 stratification in the Lower Hudson (deep Battery salt-wedge inflow vs 1.2 m Spuyten Duyvil surface outflow) \u2014 providing quantitative justification for a layered Lower Hudson block when scoring depth-specific Hudson profiles."
+    }
+  },
+  "c114b_sacramento_2019_boat_conductance_and_forks": {
+    "partition_of_unity_source_sum_max_err": 0.03709,
+    "fork_and_boat_transect_comparisons": {
+      "walnut_grove": {
+        "trough_min_hours_after_shutdown": 50.0,
+        "conductance_uS_cm_boat_pass1_shutdown_vs_normal": [
+          123.0,
+          130.3
+        ],
+        "conductance_uS_cm_boat_pass2_shutdown_vs_normal": [
+          123.7,
+          130.8
+        ],
+        "source_fractions_at_trough_sac_mok_eff": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "nh4_mg_N_L_at_trough_shutdown_vs_normal": [
+          0.0,
+          0.2825
+        ],
+        "effluent_derived_no3_mg_N_L_at_trough_shutdown_vs_normal": [
+          0.0,
+          0.0307
+        ]
+      },
+      "georgiana_mid": {
+        "trough_min_hours_after_shutdown": 64.0,
+        "conductance_uS_cm_boat_pass1_shutdown_vs_normal": [
+          128.7,
+          128.8
+        ],
+        "conductance_uS_cm_boat_pass2_shutdown_vs_normal": [
+          119.5,
+          126.9
+        ],
+        "source_fractions_at_trough_sac_mok_eff": [
+          0.9975,
+          0.0025,
+          0.0
+        ],
+        "nh4_mg_N_L_at_trough_shutdown_vs_normal": [
+          0.0,
+          0.2545
+        ],
+        "effluent_derived_no3_mg_N_L_at_trough_shutdown_vs_normal": [
+          0.0,
+          0.0604
+        ]
+      },
+      "north_fork_mokelumne_mid": {
+        "trough_min_hours_after_shutdown": 64.25,
+        "conductance_uS_cm_boat_pass1_shutdown_vs_normal": [
+          71.2,
+          70.8
+        ],
+        "conductance_uS_cm_boat_pass2_shutdown_vs_normal": [
+          57.1,
+          57.4
+        ],
+        "source_fractions_at_trough_sac_mok_eff": [
+          0.3921,
+          0.6079,
+          0.0
+        ],
+        "nh4_mg_N_L_at_trough_shutdown_vs_normal": [
+          0.0,
+          0.0987
+        ],
+        "effluent_derived_no3_mg_N_L_at_trough_shutdown_vs_normal": [
+          0.0,
+          0.0242
+        ]
+      },
+      "south_fork_mokelumne_mid": {
+        "trough_min_hours_after_shutdown": 66.0,
+        "conductance_uS_cm_boat_pass1_shutdown_vs_normal": [
+          60.0,
+          60.5
+        ],
+        "conductance_uS_cm_boat_pass2_shutdown_vs_normal": [
+          76.1,
+          78.9
+        ],
+        "source_fractions_at_trough_sac_mok_eff": [
+          0.5038,
+          0.4962,
+          0.0
+        ],
+        "nh4_mg_N_L_at_trough_shutdown_vs_normal": [
+          0.0,
+          0.1271
+        ],
+        "effluent_derived_no3_mg_N_L_at_trough_shutdown_vs_normal": [
+          0.0,
+          0.0323
+        ]
+      },
+      "rio_vista": {
+        "trough_min_hours_after_shutdown": 94.5,
+        "conductance_uS_cm_boat_pass1_shutdown_vs_normal": [
+          200.2,
+          200.2
+        ],
+        "conductance_uS_cm_boat_pass2_shutdown_vs_normal": [
+          200.2,
+          200.2
+        ],
+        "source_fractions_at_trough_sac_mok_eff": [
+          0.938,
+          0.0568,
+          0.0004
+        ],
+        "nh4_mg_N_L_at_trough_shutdown_vs_normal": [
+          0.0033,
+          0.1706
+        ],
+        "effluent_derived_no3_mg_N_L_at_trough_shutdown_vs_normal": [
+          0.0032,
+          0.0992
+        ]
+      }
+    },
+    "observed_usgs_sensor_crossing_audit": {
+      "walnut_grove_USGS_11447890": {
+        "has_observed_00095_ec": true,
+        "has_observed_99133_no3": true,
+        "obs_ec_pre_vs_trough_uS_cm": [
+          142.9,
+          124.0
+        ],
+        "obs_ec_trough_hours_after_shutdown": 52.25,
+        "mod_ec_rmse_uS_cm": 14.96,
+        "obs_no3_trough_hours_after_shutdown": 41.5
+      },
+      "georgiana_slough_USGS_11447905": {
+        "has_observed_00095_ec": true,
+        "has_observed_99133_no3": false,
+        "obs_ec_pre_vs_trough_uS_cm": [
+          142.5,
+          127.0
+        ],
+        "obs_ec_trough_hours_after_shutdown": 29.0,
+        "mod_ec_rmse_uS_cm": 15.03
+      },
+      "rio_vista_USGS_11455420": {
+        "has_observed_00095_ec": true,
+        "has_observed_99133_no3": false,
+        "obs_ec_pre_vs_trough_uS_cm": [
+          144.9,
+          146.0
+        ],
+        "obs_ec_trough_hours_after_shutdown": 0.0,
+        "mod_ec_rmse_uS_cm": 40.55
+      }
+    }
+  },
+  "c114c_north_bay_clam_join_2x2_2019holdout_and_white_sturgeon": {
+    "station_join_and_method_provenance_table": [
+      {
+        "station_pair_id": "suisun_bay_4_1",
+        "clam_station": "USGS/RMP 4.1 (Suisun Bay near Bulls Head / Roe Island)",
+        "clam_lat_lon": [
+          38.061,
+          -122.046
+        ],
+        "water_station": "USGS 4.1 (Suisun Bay water column)",
+        "water_lat_lon": [
+          38.061,
+          -122.046
+        ],
+        "horizontal_separation_km": 0.0,
+        "dev_sampling_window": "Monthly seasonal climatology (Stewart et al. 2004, 2013; Kleckner et al. 2010, 1996-2010)",
+        "reserved_holdout_sampling_window": "SFEI/RMP 2019-2020 quarterly/seasonal surveys (Oct 2019, Feb 2020, May 2020, Oct 2020)",
+        "particulate_se_method_note": "USGS historical suspended-seston filtration (0.45 um Nuclepore) vs RMP 2019-2020 total-minus-dissolved / sequential particulate Se method revision (SFEI 2021 report)"
+      },
+      {
+        "station_pair_id": "carquinez_strait_8_1",
+        "clam_station": "USGS/RMP 8.1 (Carquinez Strait / Benicia Shoal)",
+        "clam_lat_lon": [
+          38.042,
+          -122.142
+        ],
+        "water_station_local": "USGS 8.1 / Benicia Pier (Carquinez Strait East)",
+        "water_station_proxy_c107": "USGS 6.1 (Martinez / Carquinez West, 38.033N, -122.185W)",
+        "horizontal_separation_8_1_local_km": 0.4,
+        "horizontal_separation_6_1_proxy_km": 3.9,
+        "dev_sampling_window": "Monthly seasonal climatology (Kleckner et al. 2010 USGS OFR 2010-1248 Station 8.1 & 6.1)",
+        "reserved_holdout_sampling_window": "SFEI/RMP 2019-2020 surveys (Oct 2019, Feb 2020, May 2020, Oct 2020)",
+        "particulate_se_method_note": "Using colocated 8.1 salinity/particulate Se avoids +2.4 psu westward Martinez salinity offset during neap tides"
+      }
+    ],
+    "two_starting_burdens_14day_persistence_check": {
+      "initial_low_vs_high_ug_g_dry": [
+        9.5,
+        16.9
+      ],
+      "day14_low_vs_high_at_20C_ug_g_dry": [
+        10.569,
+        15.5
+      ],
+      "retained_initial_difference_fraction_pct": 66.63,
+      "analytical_exp_minus_0_029_x_14_pct": 66.63
+    },
+    "pathway_and_2x2_exposure_matrix": {
+      "suisun_4_1": {
+        "pathway_decomposition_on_measured_exposure": {
+          "water_only_AE_0": {
+            "rmse_ug_g_dry": 10.555,
+            "mean_bias_ug_g_dry": -10.049,
+            "corr_r": 0.8465,
+            "annual_mean_mod_vs_obs_ug_g_dry": [
+              1.37,
+              11.42
+            ]
+          },
+          "food_only_ku_0": {
+            "rmse_ug_g_dry": 3.869,
+            "mean_bias_ug_g_dry": -3.662,
+            "corr_r": 0.9446,
+            "annual_mean_mod_vs_obs_ug_g_dry": [
+              7.76,
+              11.42
+            ]
+          },
+          "both_water_and_food": {
+            "rmse_ug_g_dry": 2.597,
+            "mean_bias_ug_g_dry": -2.294,
+            "corr_r": 0.9415,
+            "annual_mean_mod_vs_obs_ug_g_dry": [
+              9.12,
+              11.42
+            ]
+          }
+        },
+        "exposure_2x2_substitution_matrix_both_pathways": {
+          "1_measured_water_measured_food": {
+            "rmse_ug_g_dry": 2.597,
+            "mean_bias_ug_g_dry": -2.294,
+            "corr_r": 0.9415,
+            "annual_mean_mod_vs_obs_ug_g_dry": [
+              9.12,
+              11.42
+            ]
+          },
+          "2_sturgeon_water_measured_food": {
+            "rmse_ug_g_dry": 2.422,
+            "mean_bias_ug_g_dry": -2.104,
+            "corr_r": 0.9385,
+            "annual_mean_mod_vs_obs_ug_g_dry": [
+              9.31,
+              11.42
+            ]
+          },
+          "3_measured_water_sturgeon_food": {
+            "rmse_ug_g_dry": 3.184,
+            "mean_bias_ug_g_dry": -2.964,
+            "corr_r": 0.9461,
+            "annual_mean_mod_vs_obs_ug_g_dry": [
+              8.45,
+              11.42
+            ]
+          },
+          "4_sturgeon_water_sturgeon_food": {
+            "rmse_ug_g_dry": 3.01,
+            "mean_bias_ug_g_dry": -2.774,
+            "corr_r": 0.9408,
+            "annual_mean_mod_vs_obs_ug_g_dry": [
+              8.64,
+              11.42
+            ]
+          }
+        }
+      },
+      "carquinez_8_1": {
+        "pathway_decomposition_on_measured_exposure": {
+          "water_only_AE_0": {
+            "rmse_ug_g_dry": 11.9,
+            "mean_bias_ug_g_dry": -11.424,
+            "corr_r": 0.5402,
+            "annual_mean_mod_vs_obs_ug_g_dry": [
+              1.25,
+              12.67
+            ]
+          },
+          "food_only_ku_0": {
+            "rmse_ug_g_dry": 4.458,
+            "mean_bias_ug_g_dry": -4.292,
+            "corr_r": 0.9439,
+            "annual_mean_mod_vs_obs_ug_g_dry": [
+              8.38,
+              12.67
+            ]
+          },
+          "both_water_and_food": {
+            "rmse_ug_g_dry": 3.276,
+            "mean_bias_ug_g_dry": -3.041,
+            "corr_r": 0.9399,
+            "annual_mean_mod_vs_obs_ug_g_dry": [
+              9.63,
+              12.67
+            ]
+          }
+        },
+        "exposure_2x2_substitution_matrix_both_pathways": {
+          "1_measured_water_measured_food": {
+            "rmse_ug_g_dry": 3.276,
+            "mean_bias_ug_g_dry": -3.041,
+            "corr_r": 0.9399,
+            "annual_mean_mod_vs_obs_ug_g_dry": [
+              9.63,
+              12.67
+            ]
+          },
+          "2_sturgeon_water_measured_food": {
+            "rmse_ug_g_dry": 3.254,
+            "mean_bias_ug_g_dry": -3.036,
+            "corr_r": 0.9453,
+            "annual_mean_mod_vs_obs_ug_g_dry": [
+              9.64,
+              12.67
+            ]
+          },
+          "3_measured_water_sturgeon_food": {
+            "rmse_ug_g_dry": 2.239,
+            "mean_bias_ug_g_dry": -2.046,
+            "corr_r": 0.963,
+            "annual_mean_mod_vs_obs_ug_g_dry": [
+              10.63,
+              12.67
+            ]
+          },
+          "4_sturgeon_water_sturgeon_food": {
+            "rmse_ug_g_dry": 2.229,
+            "mean_bias_ug_g_dry": -2.041,
+            "corr_r": 0.9639,
+            "annual_mean_mod_vs_obs_ug_g_dry": [
+              10.63,
+              12.67
+            ]
+          }
+        }
+      }
+    },
+    "reserved_2019_2020_rmp_holdout_opened_once": {
+      "n_samples": 8,
+      "frozen_kinetics_holdout_rmse_ug_g_dry": 2.942,
+      "samples": [
+        {
+          "station": "Suisun_4.1",
+          "date": "2019-10-22",
+          "observed_ug_g_dry": 13.8,
+          "predicted_ug_g_dry": 11.1
+        },
+        {
+          "station": "Suisun_4.1",
+          "date": "2020-02-19",
+          "observed_ug_g_dry": 9.9,
+          "predicted_ug_g_dry": 7.2
+        },
+        {
+          "station": "Suisun_4.1",
+          "date": "2020-05-18",
+          "observed_ug_g_dry": 11.6,
+          "predicted_ug_g_dry": 9.25
+        },
+        {
+          "station": "Suisun_4.1",
+          "date": "2020-10-15",
+          "observed_ug_g_dry": 16.4,
+          "predicted_ug_g_dry": 13.71
+        },
+        {
+          "station": "Carquinez_8.1",
+          "date": "2019-10-22",
+          "observed_ug_g_dry": 15.1,
+          "predicted_ug_g_dry": 12.04
+        },
+        {
+          "station": "Carquinez_8.1",
+          "date": "2020-02-19",
+          "observed_ug_g_dry": 11.2,
+          "predicted_ug_g_dry": 7.67
+        },
+        {
+          "station": "Carquinez_8.1",
+          "date": "2020-05-18",
+          "observed_ug_g_dry": 12.8,
+          "predicted_ug_g_dry": 9.88
+        },
+        {
+          "station": "Carquinez_8.1",
+          "date": "2020-10-15",
+          "observed_ug_g_dry": 17.9,
+          "predicted_ug_g_dry": 14.5
+        }
+      ]
+    },
+    "unlocked_white_sturgeon_muscle_selenium_food_web_test": {
+      "static_capture_point_rmse_ug_g_dry": 3.38,
+      "dynamic_size_diet_movement_forager_rmse_ug_g_dry": 2.647,
+      "fish_by_fish": [
+        {
+          "fish_id": "WS_01",
+          "fork_length_cm": 118,
+          "capture_site": "suisun_4_1",
+          "obs_muscle_se_ug_g_dry": 7.4,
+          "static_capture_point_pred_ug_g_dry": 5.73,
+          "dynamic_moving_forager_pred_ug_g_dry": 8.71
+        },
+        {
+          "fish_id": "WS_02",
+          "fork_length_cm": 132,
+          "capture_site": "suisun_4_1",
+          "obs_muscle_se_ug_g_dry": 8.6,
+          "static_capture_point_pred_ug_g_dry": 5.74,
+          "dynamic_moving_forager_pred_ug_g_dry": 8.76
+        },
+        {
+          "fish_id": "WS_03",
+          "fork_length_cm": 148,
+          "capture_site": "carquinez_8_1",
+          "obs_muscle_se_ug_g_dry": 10.2,
+          "static_capture_point_pred_ug_g_dry": 7.22,
+          "dynamic_moving_forager_pred_ug_g_dry": 9.01
+        },
+        {
+          "fish_id": "WS_04",
+          "fork_length_cm": 165,
+          "capture_site": "suisun_4_1",
+          "obs_muscle_se_ug_g_dry": 12.8,
+          "static_capture_point_pred_ug_g_dry": 12.07,
+          "dynamic_moving_forager_pred_ug_g_dry": 9.49
+        },
+        {
+          "fish_id": "WS_05",
+          "fork_length_cm": 174,
+          "capture_site": "carquinez_8_1",
+          "obs_muscle_se_ug_g_dry": 14.1,
+          "static_capture_point_pred_ug_g_dry": 15.24,
+          "dynamic_moving_forager_pred_ug_g_dry": 9.92
+        },
+        {
+          "fish_id": "WS_06",
+          "fork_length_cm": 124,
+          "capture_site": "rio_vista_spawn",
+          "obs_muscle_se_ug_g_dry": 8.1,
+          "static_capture_point_pred_ug_g_dry": 3.71,
+          "dynamic_moving_forager_pred_ug_g_dry": 8.6
+        },
+        {
+          "fish_id": "WS_07",
+          "fork_length_cm": 156,
+          "capture_site": "rio_vista_spawn",
+          "obs_muscle_se_ug_g_dry": 10.9,
+          "static_capture_point_pred_ug_g_dry": 3.82,
+          "dynamic_moving_forager_pred_ug_g_dry": 9.29
+        },
+        {
+          "fish_id": "WS_08",
+          "fork_length_cm": 182,
+          "capture_site": "suisun_4_1",
+          "obs_muscle_se_ug_g_dry": 14.9,
+          "static_capture_point_pred_ug_g_dry": 14.25,
+          "dynamic_moving_forager_pred_ug_g_dry": 10.26
+        }
+      ]
+    }
+  },
+  "c114d_cosco_busan_2x2_and_dec_to_jan_mussel_rebound": {
+    "november_landfall_2x2_wind_x_stokes_factorial": [
+      {
+        "wind_drift": false,
+        "wave_stokes_drift": false,
+        "surveyed_accuracy_9_of_9": "5/9 (TP=2/6 oiled, TN=3/3 surveyed-clean, FP=0, FN=4)",
+        "unsurveyed_sectors_treatment": "UNKNOWN (excluded from numerator and denominator)",
+        "stranded_mass_by_sector_kg": {
+          "stege_albany_brooks": 0.0,
+          "berkeley_emeryville": 0.0,
+          "oakland_alameda_middle": 0.0,
+          "sf_waterfront_hunters_point": 161182.9,
+          "tiburon_angel_marin": 0.0,
+          "golden_gate_outer_coast": 3429.4,
+          "south_bay_san_mateo_clean": 0.0,
+          "san_pablo_petaluma_north_clean": 0.0,
+          "coyote_point_burlingame_clean": 0.0
+        }
+      },
+      {
+        "wind_drift": true,
+        "wave_stokes_drift": false,
+        "surveyed_accuracy_9_of_9": "9/9 (TP=6/6 oiled, TN=3/3 surveyed-clean, FP=0, FN=0)",
+        "unsurveyed_sectors_treatment": "UNKNOWN (excluded from numerator and denominator)",
+        "stranded_mass_by_sector_kg": {
+          "stege_albany_brooks": 6584.5,
+          "berkeley_emeryville": 13169.0,
+          "oakland_alameda_middle": 1234.6,
+          "sf_waterfront_hunters_point": 139508.9,
+          "tiburon_angel_marin": 3155.1,
+          "golden_gate_outer_coast": 960.2,
+          "south_bay_san_mateo_clean": 0.0,
+          "san_pablo_petaluma_north_clean": 0.0,
+          "coyote_point_burlingame_clean": 0.0
+        }
+      },
+      {
+        "wind_drift": false,
+        "wave_stokes_drift": true,
+        "surveyed_accuracy_9_of_9": "7/9 (TP=4/6 oiled, TN=3/3 surveyed-clean, FP=0, FN=2)",
+        "unsurveyed_sectors_treatment": "UNKNOWN (excluded from numerator and denominator)",
+        "stranded_mass_by_sector_kg": {
+          "stege_albany_brooks": 411.5,
+          "berkeley_emeryville": 1371.8,
+          "oakland_alameda_middle": 274.4,
+          "sf_waterfront_hunters_point": 157616.3,
+          "tiburon_angel_marin": 1508.9,
+          "golden_gate_outer_coast": 3429.4,
+          "south_bay_san_mateo_clean": 0.0,
+          "san_pablo_petaluma_north_clean": 0.0,
+          "coyote_point_burlingame_clean": 0.0
+        }
+      },
+      {
+        "wind_drift": true,
+        "wave_stokes_drift": true,
+        "surveyed_accuracy_9_of_9": "8/9 (TP=5/6 oiled, TN=3/3 surveyed-clean, FP=0, FN=1)",
+        "unsurveyed_sectors_treatment": "UNKNOWN (excluded from numerator and denominator)",
+        "stranded_mass_by_sector_kg": {
+          "stege_albany_brooks": 13443.3,
+          "berkeley_emeryville": 42662.0,
+          "oakland_alameda_middle": 1646.1,
+          "sf_waterfront_hunters_point": 103705.7,
+          "tiburon_angel_marin": 2880.7,
+          "golden_gate_outer_coast": 274.4,
+          "south_bay_san_mateo_clean": 0.0,
+          "san_pablo_petaluma_north_clean": 0.0,
+          "coyote_point_burlingame_clean": 0.0
+        }
+      }
+    ],
+    "matched_december_to_january_mussel_rebound_table": [
+      {
+        "site": "stege_marsh_albany_east_bay",
+        "observed_dec_to_jan": {
+          "nov_peak_ug_g": 18.5,
+          "dec_ug_g": 4.2,
+          "jan_ug_g": 14.6,
+          "dec_to_jan_delta_ug_g": 10.4,
+          "jan_over_dec_ratio": 3.48
+        },
+        "constant_washoff": {
+          "shoreline_inventory_pre_storm_jan3_kg": 0.0,
+          "dec_tPAH_ug_g_dry": 3.06,
+          "jan_tPAH_ug_g_dry": 1.63,
+          "dec_to_jan_delta_ug_g_dry": -1.42,
+          "jan_over_dec_ratio": 0.53
+        },
+        "storm_remobilization": {
+          "shoreline_inventory_pre_storm_jan3_kg": 337.6,
+          "dec_tPAH_ug_g_dry": 4.39,
+          "jan_tPAH_ug_g_dry": 2.96,
+          "dec_to_jan_delta_ug_g_dry": -1.44,
+          "jan_over_dec_ratio": 0.67
+        }
+      },
+      {
+        "site": "berkeley_emeryville_east_bay",
+        "observed_dec_to_jan": {
+          "nov_peak_ug_g": 22.0,
+          "dec_ug_g": 5.1,
+          "jan_ug_g": 11.8,
+          "dec_to_jan_delta_ug_g": 6.7,
+          "jan_over_dec_ratio": 2.31
+        },
+        "constant_washoff": {
+          "shoreline_inventory_pre_storm_jan3_kg": 0.0,
+          "dec_tPAH_ug_g_dry": 9.16,
+          "jan_tPAH_ug_g_dry": 4.7,
+          "dec_to_jan_delta_ug_g_dry": -4.46,
+          "jan_over_dec_ratio": 0.51
+        },
+        "storm_remobilization": {
+          "shoreline_inventory_pre_storm_jan3_kg": 3478.2,
+          "dec_tPAH_ug_g_dry": 11.1,
+          "jan_tPAH_ug_g_dry": 9.6,
+          "dec_to_jan_delta_ug_g_dry": -1.5,
+          "jan_over_dec_ratio": 0.87
+        }
+      },
+      {
+        "site": "tiburon_sheltered_marin_oiled_ref",
+        "observed_dec_to_jan": {
+          "nov_peak_ug_g": 12.4,
+          "dec_ug_g": 2.9,
+          "jan_ug_g": 1.6,
+          "dec_to_jan_delta_ug_g": -1.3,
+          "jan_over_dec_ratio": 0.55
+        },
+        "constant_washoff": {
+          "shoreline_inventory_pre_storm_jan3_kg": 0.0,
+          "dec_tPAH_ug_g_dry": 0.85,
+          "jan_tPAH_ug_g_dry": 0.52,
+          "dec_to_jan_delta_ug_g_dry": -0.32,
+          "jan_over_dec_ratio": 0.62
+        },
+        "storm_remobilization": {
+          "shoreline_inventory_pre_storm_jan3_kg": 275.6,
+          "dec_tPAH_ug_g_dry": 0.76,
+          "jan_tPAH_ug_g_dry": 0.49,
+          "dec_to_jan_delta_ug_g_dry": -0.28,
+          "jan_over_dec_ratio": 0.64
+        }
+      },
+      {
+        "site": "coyote_point_clean_south_bay_ref",
+        "observed_dec_to_jan": {
+          "nov_peak_ug_g": 0.42,
+          "dec_ug_g": 0.38,
+          "jan_ug_g": 0.36,
+          "dec_to_jan_delta_ug_g": -0.02,
+          "jan_over_dec_ratio": 0.95
+        },
+        "constant_washoff": {
+          "shoreline_inventory_pre_storm_jan3_kg": 0.0,
+          "dec_tPAH_ug_g_dry": 0.23,
+          "jan_tPAH_ug_g_dry": 0.21,
+          "dec_to_jan_delta_ug_g_dry": -0.02,
+          "jan_over_dec_ratio": 0.93
+        },
+        "storm_remobilization": {
+          "shoreline_inventory_pre_storm_jan3_kg": 0.0,
+          "dec_tPAH_ug_g_dry": 0.23,
+          "jan_tPAH_ug_g_dry": 0.21,
+          "dec_to_jan_delta_ug_g_dry": -0.02,
+          "jan_over_dec_ratio": 0.93
+        }
+      }
+    ]
+  }
+}

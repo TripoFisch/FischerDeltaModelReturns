@@ -94,6 +94,7 @@ MIN_VOLUME = 1.0  # m3: a cell or pool with less is not divided by
 # The advection schemes: limited through the junctions (the block's), limited within each channel only
 # and upwind at its ends (the block as #124 built it, kept for comparison, #156), and upwind throughout.
 SCHEMES = ("tvd-van-leer", "tvd-van-leer-inner", "upwind")
+DIFFUSIONS = ("explicit", "implicit")
 
 
 @dataclass
@@ -215,6 +216,27 @@ def _basin_step(b: Basin, qf: np.ndarray, qb: np.ndarray, c0: np.ndarray, cn: np
     return np.asarray(spsolve(a, rhs), dtype=float)
 
 
+def _implicit_channel_diffusion(net: Network, ex: np.ndarray, c_adv: np.ndarray, h: float,
+                                v_b: np.ndarray) -> np.ndarray:
+    """Implicit Backward-Euler channel exchange `(V_b + h E) c_new = V_b c_adv`:
+    unconditionally positive M-matrix across all channels in one `O(N)` banded
+    LAPACK tridiagonal solve (`he[last[c]] == 0` decouples adjacent channels)."""
+    from scipy.linalg import solve_banded
+
+    n = net.cells
+    if n <= 1 or not np.any(ex > 0.0):
+        return c_adv
+    he = np.zeros(n - 1, dtype=float)
+    he[net.face_left] = h * ex
+    ab = np.zeros((3, n), dtype=float)
+    ab[0, 1:] = -he
+    ab[1, :] = v_b
+    ab[1, :-1] += he
+    ab[1, 1:] += he
+    ab[2, :-1] = -he
+    return np.asarray(solve_banded((1, 1), ab, v_b * c_adv, check_finite=False), dtype=float)
+
+
 def _limiter(r: np.ndarray) -> np.ndarray:
     """Van Leer's limiter (ref:vanleer1974): (r + |r|) / (1 + |r|)."""
     return (r + np.abs(r)) / (1.0 + np.abs(r))
@@ -225,12 +247,14 @@ class Transport:
 
     def __init__(self, net: Network, volume: np.ndarray, pool_volume: np.ndarray | None = None,
                  conc: float = 0.0, scheme: str = "tvd-van-leer", variance: bool = False,
-                 basin_volume: list | None = None) -> None:
+                 basin_volume: list | None = None, diffusion: str = "explicit") -> None:
         if scheme not in SCHEMES:
             raise ValueError(f"no advection scheme {scheme!r}")
+        if diffusion not in DIFFUSIONS:
+            raise ValueError(f"no diffusion mode {diffusion!r}")
         if variance and net.basins:
             raise ValueError("the variance budget does not yet count the flooded areas' cells (#174)")
-        self.net, self.scheme = net, scheme
+        self.net, self.scheme, self.diffusion = net, scheme, diffusion
         # Each flooded area's cells: their water (m3) and concentrations.
         self.vb = [np.zeros(b.cells) if basin_volume is None else np.asarray(basin_volume[k], dtype=float).copy()
                    for k, b in enumerate(net.basins)]
@@ -380,9 +404,11 @@ class Transport:
         cb = np.zeros(net.nodes) if w.boundary_conc is None else np.asarray(w.boundary_conc, dtype=float)
 
         # What leaves each cell and pool over the step (flows and exchanges), for the substeps.
+        imp_diff = self.diffusion == "implicit"
+        ex_sub = np.zeros_like(ex) if imp_diff else ex
         out_cell = np.zeros(net.cells)
-        np.add.at(out_cell, net.face_left, np.maximum(qf, 0.0) + ex)
-        np.add.at(out_cell, net.face_right, np.maximum(-qf, 0.0) + ex)
+        np.add.at(out_cell, net.face_left, np.maximum(qf, 0.0) + ex_sub)
+        np.add.at(out_cell, net.face_right, np.maximum(-qf, 0.0) + ex_sub)
         out_cell[net.first] += np.maximum(-qu, 0.0)
         out_cell[net.last] += np.maximum(qd, 0.0)
         out_pool = np.zeros(net.pools)
@@ -495,10 +521,10 @@ class Transport:
             if self.variance:
                 v_a = np.maximum(v0 + (v1 - v0) * (k / s), MIN_VOLUME)
                 v_b = np.maximum(v0 + (v1 - v0) * ((k + 1) / s), MIN_VOLUME)
-                self._budget(h, qf, qu, qd, up_c, dn_c, w_face if tvd else np.zeros_like(qf), flux_c, ex,
+                self._budget(h, qf, qu, qd, up_c, dn_c, w_face if tvd else np.zeros_like(qf), flux_c, ex_sub,
                              c_end, dn, w_end, face_end, q_into_node, ext, n_in, n_load, b_in, cb, o_node,
                              w_in_all, mixed, v_a, v_b)
-            f = qf * flux_c + ex * (self.c[net.face_left] - self.c[net.face_right])  # left -> right
+            f = qf * flux_c if imp_diff else (qf * flux_c + ex * (self.c[net.face_left] - self.c[net.face_right]))  # left -> right
             dm = np.zeros(net.cells)
             np.add.at(dm, net.face_left, -f)
             np.add.at(dm, net.face_right, f)
@@ -525,7 +551,19 @@ class Transport:
             self.inn += h * float((np.where(n_in > 0, n_load, 0.0) + b_in * cb).sum())
             self.out += h * float(((np.maximum(-n_in, 0.0) + n_out + b_out) * self.cn).sum())
             v_b = np.maximum(v0 + (v1 - v0) * ((k + 1) / s), MIN_VOLUME)
-            self.c = m / v_b
+            c_after_adv = m / v_b
+            if imp_diff:
+                c_after_diff = _implicit_channel_diffusion(net, ex, c_after_adv, h, v_b)
+                if self.variance:
+                    cl, cr_ = c_after_diff[net.face_left], c_after_diff[net.face_right]
+                    de2 = np.zeros(net.cells)
+                    fl2 = ex * (cl ** 2 - cr_ ** 2)
+                    np.add.at(de2, net.face_left, -fl2)
+                    np.add.at(de2, net.face_right, fl2)
+                    self.mix_dispersion += v_b * c_after_adv ** 2 + h * de2 - v_b * c_after_diff ** 2
+                self.c = c_after_diff
+            else:
+                self.c = c_after_adv
         # The step's end: the driver's volumes, concentrations kept.
         self.v = v1.copy()
         if w.pool_volume is not None:

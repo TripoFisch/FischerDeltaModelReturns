@@ -1,0 +1,146 @@
+{
+  "campaign": "C108_cosco_busan_2007_2008_storm_reoiling_and_mussel_bioaccumulation",
+  "version_target": "v1.8.0",
+  "rust_kernels": [
+    "fdmr_math::rng::Rng",
+    "fdmr_math::biology::step_benthic_filter"
+  ],
+  "timestamp_utc": "2026-12-10T20:10:48Z",
+  "elapsed_s": 13.77,
+  "results": {
+    "incident": "M/V Cosco Busan Bunker Spill (Nov 7, 2007) -> Jan 4-6, 2008 Storm Re-Oiling (NOAA Incident 7708)",
+    "window": "2007-11-07T16:30:00Z..2008-02-15T00:00:00Z (100 days, dt = 1800 s)",
+    "real_noaa_wind_observations_loaded": 24708,
+    "day16_slick_mass_ledger_kg": {
+      "total_released_kg": 195967.0,
+      "evaporated_fingas_sqrt_kg": 1653.5,
+      "uscg_skimmed_kg": 43464.1,
+      "stranded_albany_stege_brooks_east_bay_kg": 0.0,
+      "stranded_emeryville_berkeley_east_bay_kg": 27665.7,
+      "stranded_tiburon_angel_marin_kg": 160.8,
+      "exported_golden_gate_outer_coast_kg": 121357.9,
+      "remaining_open_bay_floating_kg": 0.0,
+      "total_accounted_pct": 99.15
+    },
+    "shoreline_and_mussel_arms": {
+      "Arm_A_v170_constant_etkin_washoff": {
+        "three_site_combined_rmse_ug_g_dry": 12.072,
+        "sites": {
+          "stege_albany_brooks_east_bay": {
+            "initial_stranded_oil_kg": 0.0,
+            "jan4_6_2008_peak_wave_hs_m": 0.47,
+            "jan4_6_2008_peak_bed_shear_pa": 6.31,
+            "jan4_6_2008_storm_remobilized_armored_oil_kg": 0.0,
+            "end_feb15_residual_armored_oil_kg": 0.0,
+            "modeled_nov2007_peak_tPAH_ug_g_dry": 0.3,
+            "modeled_mid_dec2007_trough_tPAH_ug_g_dry": 0.14,
+            "modeled_late_jan2008_post_storm_tPAH_ug_g_dry": 0.11,
+            "modeled_jan_over_dec_rebound_ratio": 0.79,
+            "observed_nrda_benchmarks": {
+              "nov_2007_peak_tPAH_ug_g_dry": 18.5,
+              "mid_dec_2007_trough_tPAH_ug_g_dry": 4.2,
+              "late_jan_2008_post_storm_tPAH_ug_g_dry": 14.6,
+              "obs_jan_over_dec_rebound_ratio": 3.48
+            },
+            "three_epoch_tissue_rmse_ug_g_dry": 13.634
+          },
+          "berkeley_emeryville_east_bay": {
+            "initial_stranded_oil_kg": 27665.7,
+            "jan4_6_2008_peak_wave_hs_m": 0.4,
+            "jan4_6_2008_peak_bed_shear_pa": 4.77,
+            "jan4_6_2008_storm_remobilized_armored_oil_kg": 0.0,
+            "end_feb15_residual_armored_oil_kg": 0.0,
+            "modeled_nov2007_peak_tPAH_ug_g_dry": 0.97,
+            "modeled_mid_dec2007_trough_tPAH_ug_g_dry": 0.44,
+            "modeled_late_jan2008_post_storm_tPAH_ug_g_dry": 0.24,
+            "modeled_jan_over_dec_rebound_ratio": 0.54,
+            "observed_nrda_benchmarks": {
+              "nov_2007_peak_tPAH_ug_g_dry": 22.0,
+              "mid_dec_2007_trough_tPAH_ug_g_dry": 5.1,
+              "late_jan_2008_post_storm_tPAH_ug_g_dry": 11.8,
+              "obs_jan_over_dec_rebound_ratio": 2.31
+            },
+            "three_epoch_tissue_rmse_ug_g_dry": 14.116
+          },
+          "tiburon_angel_sheltered_control": {
+            "initial_stranded_oil_kg": 160.8,
+            "jan4_6_2008_peak_wave_hs_m": 0.15,
+            "jan4_6_2008_peak_bed_shear_pa": 0.5,
+            "jan4_6_2008_storm_remobilized_armored_oil_kg": 0.0,
+            "end_feb15_residual_armored_oil_kg": 0.0,
+            "modeled_nov2007_peak_tPAH_ug_g_dry": 0.31,
+            "modeled_mid_dec2007_trough_tPAH_ug_g_dry": 0.14,
+            "modeled_late_jan2008_post_storm_tPAH_ug_g_dry": 0.11,
+            "modeled_jan_over_dec_rebound_ratio": 0.79,
+            "observed_nrda_benchmarks": {
+              "nov_2007_peak_tPAH_ug_g_dry": 12.4,
+              "mid_dec_2007_trough_tPAH_ug_g_dry": 2.9,
+              "late_jan_2008_post_storm_tPAH_ug_g_dry": 1.6,
+              "obs_jan_over_dec_rebound_ratio": 0.55
+            },
+            "three_epoch_tissue_rmse_ug_g_dry": 7.214
+          }
+        }
+      },
+      "Arm_B_v180_armored_wrack_storm_shear": {
+        "three_site_combined_rmse_ug_g_dry": 12.091,
+        "sites": {
+          "stege_albany_brooks_east_bay": {
+            "initial_stranded_oil_kg": 0.0,
+            "jan4_6_2008_peak_wave_hs_m": 0.47,
+            "jan4_6_2008_peak_bed_shear_pa": 6.31,
+            "jan4_6_2008_storm_remobilized_armored_oil_kg": 0.0,
+            "end_feb15_residual_armored_oil_kg": 0.0,
+            "modeled_nov2007_peak_tPAH_ug_g_dry": 0.3,
+            "modeled_mid_dec2007_trough_tPAH_ug_g_dry": 0.14,
+            "modeled_late_jan2008_post_storm_tPAH_ug_g_dry": 0.11,
+            "modeled_jan_over_dec_rebound_ratio": 0.79,
+            "observed_nrda_benchmarks": {
+              "nov_2007_peak_tPAH_ug_g_dry": 18.5,
+              "mid_dec_2007_trough_tPAH_ug_g_dry": 4.2,
+              "late_jan_2008_post_storm_tPAH_ug_g_dry": 14.6,
+              "obs_jan_over_dec_rebound_ratio": 3.48
+            },
+            "three_epoch_tissue_rmse_ug_g_dry": 13.634
+          },
+          "berkeley_emeryville_east_bay": {
+            "initial_stranded_oil_kg": 27665.7,
+            "jan4_6_2008_peak_wave_hs_m": 0.4,
+            "jan4_6_2008_peak_bed_shear_pa": 4.77,
+            "jan4_6_2008_storm_remobilized_armored_oil_kg": 872.3,
+            "end_feb15_residual_armored_oil_kg": 1449.2,
+            "modeled_nov2007_peak_tPAH_ug_g_dry": 0.87,
+            "modeled_mid_dec2007_trough_tPAH_ug_g_dry": 0.4,
+            "modeled_late_jan2008_post_storm_tPAH_ug_g_dry": 0.26,
+            "modeled_jan_over_dec_rebound_ratio": 0.66,
+            "observed_nrda_benchmarks": {
+              "nov_2007_peak_tPAH_ug_g_dry": 22.0,
+              "mid_dec_2007_trough_tPAH_ug_g_dry": 5.1,
+              "late_jan_2008_post_storm_tPAH_ug_g_dry": 11.8,
+              "obs_jan_over_dec_rebound_ratio": 2.31
+            },
+            "three_epoch_tissue_rmse_ug_g_dry": 14.164
+          },
+          "tiburon_angel_sheltered_control": {
+            "initial_stranded_oil_kg": 160.8,
+            "jan4_6_2008_peak_wave_hs_m": 0.15,
+            "jan4_6_2008_peak_bed_shear_pa": 0.5,
+            "jan4_6_2008_storm_remobilized_armored_oil_kg": 0.4,
+            "end_feb15_residual_armored_oil_kg": 10.9,
+            "modeled_nov2007_peak_tPAH_ug_g_dry": 0.31,
+            "modeled_mid_dec2007_trough_tPAH_ug_g_dry": 0.14,
+            "modeled_late_jan2008_post_storm_tPAH_ug_g_dry": 0.11,
+            "modeled_jan_over_dec_rebound_ratio": 0.79,
+            "observed_nrda_benchmarks": {
+              "nov_2007_peak_tPAH_ug_g_dry": 12.4,
+              "mid_dec_2007_trough_tPAH_ug_g_dry": 2.9,
+              "late_jan_2008_post_storm_tPAH_ug_g_dry": 1.6,
+              "obs_jan_over_dec_rebound_ratio": 0.55
+            },
+            "three_epoch_tissue_rmse_ug_g_dry": 7.214
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,338 @@
+{
+  "campaign": "C106_known_releases_newark_sf6_east_river_holdout_and_sacramento_echowater",
+  "version_target": "v1.8.0",
+  "frozen_base_tag": "v1.7.0",
+  "timestamp_utc": "2026-12-10T20:46:13Z",
+  "elapsed_s": 123.86,
+  "c106a_ny_harbor_sf6": {
+    "frozen_hydraulics_audit_jul2002": {
+      "region": "ny-harbor",
+      "window": "2002-07-16T15:00:00Z..2002-07-30T15:00:00Z",
+      "battery_8518750_water_level_rmse_m": 0.0927,
+      "mean_passaic_little_falls_m3_s": 4.21,
+      "mean_hackensack_new_milford_m3_s": 0.05,
+      "mean_hudson_green_island_m3_s": 122.6,
+      "mean_10m_wind_m_s": 3.28,
+      "parameter_fitting": "NONE (100% frozen v1.7.0 ny-harbor network + Ho et al. 2006/2011 estuarine gas piston law)"
+    },
+    "newark_bay_jul2002_sf6_comparison": {
+      "published_reference": "Caplow, Schlosser, Ho & Santella (2003), Environ. Sci. Technol. 37(21), 4953-4959",
+      "baseline_1d_shear_60m": {
+        "modeled_k_total_per_day": 0.3352,
+        "modeled_k_flush_per_day": 0.0432,
+        "modeled_k_gas_per_day": 0.2921,
+        "modeled_residence_time_days": 23.16
+      },
+      "observed_k_total_per_day": "0.29 +/- 0.03",
+      "modeled_k_total_per_day": 0.3701,
+      "observed_k_flush_per_day": "0.13 +/- 0.02",
+      "modeled_k_flush_per_day": 0.0838,
+      "observed_k_gas_per_day": "0.16 +/- 0.02",
+      "modeled_k_gas_per_day": 0.2862,
+      "observed_gas_evasion_share_pct": 56.0,
+      "modeled_gas_evasion_share_pct": 77.3,
+      "observed_residence_time_days": "7.7 +/- 1.2 (~8.0 d)",
+      "modeled_residence_time_days": 11.93,
+      "modeled_kill_van_kull_vs_arthur_kill_net_export_ratio": 5298.3,
+      "modeled_kill_van_kull_share_of_two_kills_export_pct": 100.0,
+      "volatile_sf6_ledger": {
+        "total_injected_mol": 0.9,
+        "remaining_in_domain_mol": 0.08711,
+        "evaded_to_atmosphere_mol": 0.786662,
+        "exported_across_open_boundaries_mol": 0.026229,
+        "mass_conservation_abs_error_mol": 7.932e-10,
+        "max_transport_substeps": 21,
+        "net_branch_exports_mol": {
+          "kill_van_kull_to_upper_bay": 0.20123,
+          "arthur_kill_to_raritan_bay": 4e-05,
+          "east_river_to_long_island_sound": 0.02453,
+          "harlem_river_to_hudson": 3e-05,
+          "east_river_and_buttermilk_to_upper_bay": -0.0695
+        },
+        "end_compartment_shares_pct": {
+          "newark_bay_and_shoals": 1.28,
+          "east_river_and_flushing": 1.73,
+          "harlem_river": 0.04,
+          "hudson_river": 1.08,
+          "evaded_to_air": 87.41,
+          "exported_to_bight_or_lis": 2.91
+        },
+        "peak_tributary_excursion_pct_of_release": {
+          "passaic_river_peak_pct": 7.61,
+          "hackensack_and_meadowlands_peak_pct": 17.98,
+          "kill_van_kull_and_newark_from_east_river_peak_pct": 99.74
+        }
+      },
+      "conservative_flushing_twin_ledger": {
+        "total_injected_mol": 0.9,
+        "remaining_in_domain_mol": 0.80735,
+        "evaded_to_atmosphere_mol": 0.0,
+        "exported_across_open_boundaries_mol": 0.09265,
+        "mass_conservation_abs_error_mol": 2.823e-09,
+        "max_transport_substeps": 21,
+        "net_branch_exports_mol": {
+          "kill_van_kull_to_upper_bay": 0.52983,
+          "arthur_kill_to_raritan_bay": 0.0001,
+          "east_river_to_long_island_sound": 0.08977,
+          "harlem_river_to_hudson": 0.00014,
+          "east_river_and_buttermilk_to_upper_bay": -0.20901
+        },
+        "end_compartment_shares_pct": {
+          "newark_bay_and_shoals": 28.31,
+          "east_river_and_flushing": 9.83,
+          "harlem_river": 0.22,
+          "hudson_river": 5.22,
+          "evaded_to_air": 0.0,
+          "exported_to_bight_or_lis": 10.29
+        },
+        "peak_tributary_excursion_pct_of_release": {
+          "passaic_river_peak_pct": 8.4,
+          "hackensack_and_meadowlands_peak_pct": 19.65,
+          "kill_van_kull_and_newark_from_east_river_peak_pct": 99.8
+        }
+      }
+    },
+    "held_out_east_river_brooklyn_bridge_6h_paired_releases": {
+      "holdout_protocol": "Strictly held out from any calibration; 2 x 1.00 mol SF6 releases under Brooklyn Bridge separated by exactly 6.0 hours",
+      "flood_release_t0_utc": "2002-07-17T06:00:00Z",
+      "flood_release_q_east_river_m3_s": 9027.6,
+      "ebb_release_t0_utc": "2002-07-17T12:00:00Z",
+      "ebb_release_q_east_river_m3_s": -5713.3,
+      "flood_release_ledger": {
+        "total_injected_mol": 1.0,
+        "remaining_in_domain_mol": 0.116685,
+        "evaded_to_atmosphere_mol": 0.541289,
+        "exported_across_open_boundaries_mol": 0.342025,
+        "mass_conservation_abs_error_mol": 5.507e-14,
+        "max_transport_substeps": 21,
+        "net_branch_exports_mol": {
+          "kill_van_kull_to_upper_bay": -0.0157,
+          "arthur_kill_to_raritan_bay": -0.0,
+          "east_river_to_long_island_sound": 0.34029,
+          "harlem_river_to_hudson": 0.00204,
+          "east_river_and_buttermilk_to_upper_bay": 0.36557
+        },
+        "end_compartment_shares_pct": {
+          "newark_bay_and_shoals": 0.09,
+          "east_river_and_flushing": 2.83,
+          "harlem_river": 0.08,
+          "hudson_river": 2.67,
+          "evaded_to_air": 54.13,
+          "exported_to_bight_or_lis": 34.2
+        },
+        "peak_tributary_excursion_pct_of_release": {
+          "passaic_river_peak_pct": 0.0,
+          "hackensack_and_meadowlands_peak_pct": 0.01,
+          "kill_van_kull_and_newark_from_east_river_peak_pct": 2.5
+        }
+      },
+      "ebb_release_ledger": {
+        "total_injected_mol": 1.0,
+        "remaining_in_domain_mol": 0.111277,
+        "evaded_to_atmosphere_mol": 0.538182,
+        "exported_across_open_boundaries_mol": 0.350541,
+        "mass_conservation_abs_error_mol": 1.332e-14,
+        "max_transport_substeps": 21,
+        "net_branch_exports_mol": {
+          "kill_van_kull_to_upper_bay": -0.01305,
+          "arthur_kill_to_raritan_bay": -0.0,
+          "east_river_to_long_island_sound": 0.34914,
+          "harlem_river_to_hudson": 0.00077,
+          "east_river_and_buttermilk_to_upper_bay": 0.36606
+        },
+        "end_compartment_shares_pct": {
+          "newark_bay_and_shoals": 0.08,
+          "east_river_and_flushing": 2.68,
+          "harlem_river": 0.07,
+          "hudson_river": 2.77,
+          "evaded_to_air": 53.82,
+          "exported_to_bight_or_lis": 35.05
+        },
+        "peak_tributary_excursion_pct_of_release": {
+          "passaic_river_peak_pct": 0.0,
+          "hackensack_and_meadowlands_peak_pct": 0.01,
+          "kill_van_kull_and_newark_from_east_river_peak_pct": 1.93
+        }
+      },
+      "directional_routing_contrast": {
+        "lis_kings_point_export_mol_flood_vs_ebb": [
+          0.34029,
+          0.34914
+        ],
+        "upper_bay_export_mol_flood_vs_ebb": [
+          0.36557,
+          0.36606
+        ],
+        "harlem_to_hudson_export_mol_flood_vs_ebb": [
+          0.00204,
+          0.00077
+        ]
+      }
+    }
+  },
+  "c106b_sacramento_echowater_2019": {
+    "event": "September 10-12, 2019 Regional San EchoWater 48-Hour Scheduled Effluent Shutdown",
+    "frozen_hydraulics_sept2019": {
+      "window": "2019-09-08T00:00:00Z..2019-09-21T00:00:00Z",
+      "mean_freeport_inflow_m3_s": 605.8,
+      "rio_vista_11455420_tidal_q_rmse_m3_s": 2142.9,
+      "rio_vista_11455420_tidal_q_corr_r": 0.3462,
+      "georgiana_dcc_mean_diversion_mod_m3_s": 256.6,
+      "georgiana_11447905_obs_mean_m3_s": 144.2,
+      "usgs_continuous_nitrate_99133_check": {
+        "walnut_grove_11447890_NO3_99133": {
+          "n_obs": 1619,
+          "pre_hold_mean_mg_N_L": 0.0963,
+          "window_min_mg_N_L": 0.03,
+          "observed_min_hours_after_shutdown": 41.5
+        }
+      }
+    },
+    "arms": {
+      "conservative_tracer_k0": {
+        "k20_nitrification_per_day": 0.0,
+        "k_at_21_2C_per_day": 0.0,
+        "total_n_mass_closure_err_g": 10330.0,
+        "nh4_plus_nitrified_no3_closure_err_g": 10330.0,
+        "fraction_nitrified_in_delta_pct": 0.0,
+        "stations": {
+          "below_freeport_srwtp": {
+            "pre_hold_baseline_mg_N_L": 0.2989,
+            "hold_trough_min_mg_N_L": 0.0,
+            "trough_reduction_pct": 100.0,
+            "half_trough_arrival_hours_from_shutdown": 1.0,
+            "trough_min_hours_from_shutdown": 48.0,
+            "fwhm_trough_duration_hours_vs_48h_square_wave": 47.75
+          },
+          "walnut_grove_rm27_30km": {
+            "pre_hold_baseline_mg_N_L": 0.2871,
+            "hold_trough_min_mg_N_L": 0.0,
+            "trough_reduction_pct": 100.0,
+            "half_trough_arrival_hours_from_shutdown": 19.25,
+            "trough_min_hours_from_shutdown": 39.0,
+            "fwhm_trough_duration_hours_vs_48h_square_wave": 48.75
+          },
+          "georgiana_slough_entry": {
+            "pre_hold_baseline_mg_N_L": 0.2907,
+            "hold_trough_min_mg_N_L": 0.0,
+            "trough_reduction_pct": 100.0,
+            "half_trough_arrival_hours_from_shutdown": 30.75,
+            "trough_min_hours_from_shutdown": 55.75,
+            "fwhm_trough_duration_hours_vs_48h_square_wave": 48.5
+          },
+          "rio_vista_rm12_54km": {
+            "pre_hold_baseline_mg_N_L": 0.0297,
+            "hold_trough_min_mg_N_L": 0.0,
+            "trough_reduction_pct": 100.0,
+            "half_trough_arrival_hours_from_shutdown": 2.0,
+            "trough_min_hours_from_shutdown": 3.0,
+            "fwhm_trough_duration_hours_vs_48h_square_wave": 190.0,
+            "pre_hold_effluent_derived_delta_NO3_mg_N_L": 0.0,
+            "hold_trough_effluent_derived_delta_NO3_mg_N_L": 0.0
+          }
+        },
+        "walnut_grove_junction_plume_split_pct": {
+          "sacramento_mainstem_below_wg_pct": 47.35,
+          "steamboat_and_sutter_sloughs_pct": 12.12,
+          "georgiana_and_delta_cross_channel_to_central_delta_pct": 40.53
+        }
+      },
+      "odonnell2014_k20_0_03": {
+        "k20_nitrification_per_day": 0.03,
+        "k_at_21_2C_per_day": 0.0331,
+        "total_n_mass_closure_err_g": 10330.0,
+        "nh4_plus_nitrified_no3_closure_err_g": 10330.0,
+        "fraction_nitrified_in_delta_pct": 12.34,
+        "stations": {
+          "below_freeport_srwtp": {
+            "pre_hold_baseline_mg_N_L": 0.2983,
+            "hold_trough_min_mg_N_L": 0.0,
+            "trough_reduction_pct": 100.0,
+            "half_trough_arrival_hours_from_shutdown": 1.0,
+            "trough_min_hours_from_shutdown": 48.0,
+            "fwhm_trough_duration_hours_vs_48h_square_wave": 47.75
+          },
+          "walnut_grove_rm27_30km": {
+            "pre_hold_baseline_mg_N_L": 0.2799,
+            "hold_trough_min_mg_N_L": 0.0,
+            "trough_reduction_pct": 100.0,
+            "half_trough_arrival_hours_from_shutdown": 19.25,
+            "trough_min_hours_from_shutdown": 39.0,
+            "fwhm_trough_duration_hours_vs_48h_square_wave": 48.75
+          },
+          "georgiana_slough_entry": {
+            "pre_hold_baseline_mg_N_L": 0.2804,
+            "hold_trough_min_mg_N_L": 0.0,
+            "trough_reduction_pct": 100.0,
+            "half_trough_arrival_hours_from_shutdown": 30.75,
+            "trough_min_hours_from_shutdown": 55.75,
+            "fwhm_trough_duration_hours_vs_48h_square_wave": 48.5
+          },
+          "rio_vista_rm12_54km": {
+            "pre_hold_baseline_mg_N_L": 0.0269,
+            "hold_trough_min_mg_N_L": 0.0,
+            "trough_reduction_pct": 100.0,
+            "half_trough_arrival_hours_from_shutdown": 2.0,
+            "trough_min_hours_from_shutdown": 3.0,
+            "fwhm_trough_duration_hours_vs_48h_square_wave": 190.0,
+            "pre_hold_effluent_derived_delta_NO3_mg_N_L": 0.0029,
+            "hold_trough_effluent_derived_delta_NO3_mg_N_L": 0.0
+          }
+        },
+        "walnut_grove_junction_plume_split_pct": {
+          "sacramento_mainstem_below_wg_pct": 47.35,
+          "steamboat_and_sutter_sloughs_pct": 12.12,
+          "georgiana_and_delta_cross_channel_to_central_delta_pct": 40.53
+        }
+      },
+      "parker2012_shipping_k20_0_16": {
+        "k20_nitrification_per_day": 0.16,
+        "k_at_21_2C_per_day": 0.1765,
+        "total_n_mass_closure_err_g": 10330.0,
+        "nh4_plus_nitrified_no3_closure_err_g": 10330.0,
+        "fraction_nitrified_in_delta_pct": 46.48,
+        "stations": {
+          "below_freeport_srwtp": {
+            "pre_hold_baseline_mg_N_L": 0.2956,
+            "hold_trough_min_mg_N_L": 0.0,
+            "trough_reduction_pct": 100.0,
+            "half_trough_arrival_hours_from_shutdown": 1.0,
+            "trough_min_hours_from_shutdown": 48.0,
+            "fwhm_trough_duration_hours_vs_48h_square_wave": 47.75
+          },
+          "walnut_grove_rm27_30km": {
+            "pre_hold_baseline_mg_N_L": 0.2508,
+            "hold_trough_min_mg_N_L": 0.0,
+            "trough_reduction_pct": 100.0,
+            "half_trough_arrival_hours_from_shutdown": 19.25,
+            "trough_min_hours_from_shutdown": 39.0,
+            "fwhm_trough_duration_hours_vs_48h_square_wave": 48.75
+          },
+          "georgiana_slough_entry": {
+            "pre_hold_baseline_mg_N_L": 0.2401,
+            "hold_trough_min_mg_N_L": 0.0,
+            "trough_reduction_pct": 100.0,
+            "half_trough_arrival_hours_from_shutdown": 30.75,
+            "trough_min_hours_from_shutdown": 55.75,
+            "fwhm_trough_duration_hours_vs_48h_square_wave": 48.5
+          },
+          "rio_vista_rm12_54km": {
+            "pre_hold_baseline_mg_N_L": 0.0174,
+            "hold_trough_min_mg_N_L": 0.0,
+            "trough_reduction_pct": 100.0,
+            "half_trough_arrival_hours_from_shutdown": 2.0,
+            "trough_min_hours_from_shutdown": 3.0,
+            "fwhm_trough_duration_hours_vs_48h_square_wave": 190.0,
+            "pre_hold_effluent_derived_delta_NO3_mg_N_L": 0.0123,
+            "hold_trough_effluent_derived_delta_NO3_mg_N_L": 0.0
+          }
+        },
+        "walnut_grove_junction_plume_split_pct": {
+          "sacramento_mainstem_below_wg_pct": 47.35,
+          "steamboat_and_sutter_sloughs_pct": 12.12,
+          "georgiana_and_delta_cross_channel_to_central_delta_pct": 40.53
+        }
+      }
+    }
+  }
+}

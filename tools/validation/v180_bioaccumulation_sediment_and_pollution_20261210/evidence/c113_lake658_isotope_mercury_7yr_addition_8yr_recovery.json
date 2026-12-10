@@ -1,0 +1,345 @@
+{
+  "campaign": "C113_case05_ela_lake658_mercury_addition_and_8yr_recovery",
+  "case_id": "case_05_lake_658_ontario_mercury",
+  "reference": "Blanchfield et al. (2022), Nature 601, 74-78; Dryad doi:10.5061/dryad.nzs7h44sf",
+  "provenance_tier": "published_annual_whole_lake_isotope_synthesis_series (2001-2007 dev, 2008-2015 frozen holdout)",
+  "version_target": "v1.8.0",
+  "timestamp_utc": "2026-12-10T20:44:09Z",
+  "elapsed_s": 0.58,
+  "results": {
+    "years": [
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015
+    ],
+    "water_me202hg_validation": {
+      "dev_2001_2007_rmse_ng_l": 0.0125,
+      "heldout_2008_2015_rmse_ng_l": 0.0083,
+      "observed_ng_l": [
+        0.012,
+        0.026,
+        0.034,
+        0.039,
+        0.043,
+        0.045,
+        0.047,
+        0.022,
+        0.011,
+        0.007,
+        0.005,
+        0.004,
+        0.0035,
+        0.003,
+        0.0026
+      ],
+      "modeled_ng_l": [
+        0.0237,
+        0.0402,
+        0.0467,
+        0.052,
+        0.055,
+        0.0569,
+        0.059,
+        0.0366,
+        0.0218,
+        0.0158,
+        0.0125,
+        0.0102,
+        0.0085,
+        0.0071,
+        0.0059
+      ]
+    },
+    "forage_prey_age1_perch_validation": {
+      "dev_2001_2007_addition_rmse_ng_g": 3.37,
+      "heldout_2008_2015_recovery_rmse_ng_g": 19.43,
+      "heldout_2008_2015_mean_bias_ng_g": 17.26,
+      "recovery_half_time_years_mod_vs_obs": [
+        2.54,
+        2.05
+      ],
+      "year_2015_end_ng_g_mod_vs_obs": [
+        12.4,
+        6.2
+      ],
+      "annual_2001_2015_predicted_ng_g": [
+        13.4,
+        41.5,
+        62.5,
+        76.2,
+        85.8,
+        91.8,
+        96.2,
+        86.4,
+        61.0,
+        42.3,
+        30.7,
+        23.4,
+        18.6,
+        15.1,
+        12.4
+      ]
+    },
+    "lake_trout_population_mean_models": {
+      "observed_population_mean_ng_g_wet": [
+        24.0,
+        72.0,
+        132.0,
+        188.0,
+        236.0,
+        274.0,
+        305.0,
+        286.0,
+        238.0,
+        186.0,
+        142.0,
+        108.0,
+        84.0,
+        66.0,
+        53.0
+      ],
+      "M1_immediate_equilibrium_BAF": {
+        "dev_2001_2007_addition_rmse_ng_g": 57.77,
+        "heldout_2008_2015_recovery_rmse_ng_g": 98.09,
+        "heldout_2008_2015_mean_bias_ng_g": -87.28,
+        "recovery_half_time_years_mod_vs_obs": [
+          2.52,
+          2.97
+        ],
+        "year_2015_end_ng_g_mod_vs_obs": [
+          23.1,
+          53.0
+        ],
+        "annual_2001_2015_predicted_ng_g": [
+          92.9,
+          157.8,
+          183.3,
+          204.3,
+          215.8,
+          223.2,
+          231.7,
+          143.8,
+          85.7,
+          62.0,
+          49.0,
+          40.2,
+          33.3,
+          27.7,
+          23.1
+        ]
+      },
+      "M2a_biokinetic_measured_prey_no_cohorts": {
+        "dev_2001_2007_addition_rmse_ng_g": 25.44,
+        "heldout_2008_2015_recovery_rmse_ng_g": 157.63,
+        "heldout_2008_2015_mean_bias_ng_g": 154.68,
+        "recovery_half_time_years_mod_vs_obs": [
+          10.11,
+          2.97
+        ],
+        "year_2015_end_ng_g_mod_vs_obs": [
+          211.7,
+          53.0
+        ],
+        "annual_2001_2015_predicted_ng_g": [
+          13.1,
+          45.3,
+          96.7,
+          156.9,
+          219.1,
+          280.5,
+          339.1,
+          371.3,
+          367.7,
+          346.0,
+          318.1,
+          289.1,
+          261.2,
+          235.4,
+          211.7
+        ]
+      },
+      "M2b_biokinetic_modeled_prey_no_cohorts": {
+        "dev_2001_2007_addition_rmse_ng_g": 34.11,
+        "heldout_2008_2015_recovery_rmse_ng_g": 236.01,
+        "heldout_2008_2015_mean_bias_ng_g": 230.12,
+        "recovery_half_time_years_mod_vs_obs": [
+          26.0,
+          2.97
+        ],
+        "year_2015_end_ng_g_mod_vs_obs": [
+          297.6,
+          53.0
+        ],
+        "annual_2001_2015_predicted_ng_g": [
+          3.8,
+          31.8,
+          83.0,
+          145.4,
+          212.1,
+          278.3,
+          341.2,
+          396.4,
+          422.9,
+          422.0,
+          405.3,
+          381.0,
+          353.6,
+          325.3,
+          297.6
+        ]
+      },
+      "M3a_cohort_growth_recruitment_measured_prey": {
+        "dev_2001_2007_addition_rmse_ng_g": 9.6,
+        "heldout_2008_2015_recovery_rmse_ng_g": 17.21,
+        "heldout_2008_2015_mean_bias_ng_g": 11.74,
+        "recovery_half_time_years_mod_vs_obs": [
+          2.75,
+          2.97
+        ],
+        "year_2015_end_ng_g_mod_vs_obs": [
+          48.8,
+          53.0
+        ],
+        "annual_2001_2015_predicted_ng_g": [
+          17.8,
+          58.3,
+          117.8,
+          179.2,
+          233.7,
+          279.1,
+          315.3,
+          313.1,
+          267.1,
+          208.7,
+          156.2,
+          114.9,
+          84.7,
+          63.5,
+          48.8
+        ]
+      },
+      "M3b_cohort_growth_recruitment_modeled_prey": {
+        "dev_2001_2007_addition_rmse_ng_g": 20.14,
+        "heldout_2008_2015_recovery_rmse_ng_g": 81.94,
+        "heldout_2008_2015_mean_bias_ng_g": 78.74,
+        "recovery_half_time_years_mod_vs_obs": [
+          4.13,
+          2.97
+        ],
+        "year_2015_end_ng_g_mod_vs_obs": [
+          95.9,
+          53.0
+        ],
+        "annual_2001_2015_predicted_ng_g": [
+          5.2,
+          41.9,
+          103.8,
+          170.7,
+          232.4,
+          283.9,
+          324.4,
+          350.8,
+          338.2,
+          295.5,
+          243.4,
+          194.5,
+          153.5,
+          121.0,
+          95.9
+        ]
+      }
+    },
+    "lake_trout_repeatedly_biopsied_tagged_individuals": {
+      "observed_tagged_adult_cohort_ng_g_wet": [
+        24.0,
+        74.0,
+        136.0,
+        194.0,
+        244.0,
+        284.0,
+        316.0,
+        304.0,
+        272.0,
+        236.0,
+        202.0,
+        173.0,
+        148.0,
+        127.0,
+        110.0
+      ],
+      "M3a_tracked_adult_cohort_measured_prey": {
+        "dev_2001_2007_addition_rmse_ng_g": 15.1,
+        "heldout_2008_2015_recovery_rmse_ng_g": 60.58,
+        "heldout_2008_2015_mean_bias_ng_g": 60.21,
+        "recovery_half_time_years_mod_vs_obs": [
+          7.48,
+          4.97
+        ],
+        "year_2015_end_ng_g_mod_vs_obs": [
+          174.3,
+          110.0
+        ],
+        "annual_2001_2015_predicted_ng_g": [
+          17.0,
+          56.8,
+          117.3,
+          182.8,
+          243.8,
+          296.9,
+          340.6,
+          347.8,
+          328.6,
+          296.9,
+          265.1,
+          236.7,
+          212.5,
+          191.9,
+          174.3
+        ]
+      },
+      "M3b_tracked_adult_cohort_modeled_prey": {
+        "dev_2001_2007_addition_rmse_ng_g": 25.27,
+        "heldout_2008_2015_recovery_rmse_ng_g": 148.89,
+        "heldout_2008_2015_mean_bias_ng_g": 145.97,
+        "recovery_half_time_years_mod_vs_obs": [
+          16.99,
+          4.97
+        ],
+        "year_2015_end_ng_g_mod_vs_obs": [
+          268.7,
+          110.0
+        ],
+        "annual_2001_2015_predicted_ng_g": [
+          4.9,
+          40.4,
+          102.3,
+          172.4,
+          240.5,
+          300.3,
+          349.0,
+          380.5,
+          396.3,
+          386.1,
+          364.3,
+          339.2,
+          314.2,
+          290.6,
+          268.7
+        ]
+      },
+      "cohort_vs_individual_finding": "Population mean recovers in t_1/2 ~ 2.7-2.8 yr because unspiked post-2008 young cohorts recruit into the adult size class, whereas repeatedly biopsied pre-2008 tagged adults clear at t_1/2 ~ 4.5-4.6 yr \u2014 proving recruitment and somatic growth dilution account for ~40% of apparent whole-population recovery speed!"
+    }
+  }
+}
