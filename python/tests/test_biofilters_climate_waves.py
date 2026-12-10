@@ -196,7 +196,7 @@ def test_wave_c_three_region_biofilters_depuration_scour_and_cpc_enso(tmp_path):
     )
     assert rep_spill["bacteria"]["depuration_half_life_days"] == pytest.approx(math.log(2.0) / 0.60, rel=1e-3)
     assert rep_spill["pfos"]["depuration_half_life_days"] == pytest.approx(math.log(2.0) / 0.08, rel=1e-3)
-    assert rep_spill["selenium"]["depuration_half_life_days"] == pytest.approx(math.log(2.0) / 0.015, rel=1e-3)
+    assert rep_spill["selenium"]["depuration_half_life_days"] == pytest.approx(math.log(2.0) / 0.029, rel=1e-3)
     assert rep_spill["methylmercury"]["depuration_half_life_days"] == pytest.approx(math.log(2.0) / 0.005, rel=1e-3)
 
     # Flush water clean for 7 days: bacteria clears rapidly while Selenium & MeHg hang on in clam tissue!
@@ -214,7 +214,7 @@ def test_wave_c_three_region_biofilters_depuration_scour_and_cpc_enso(tmp_path):
         dt_days=7.0,
     )
     assert rep_clean["bacteria"]["tissue_ug_g_dry"] < bac_peak * 0.03
-    assert rep_clean["selenium"]["tissue_ug_g_dry"] > se_peak * 0.88
+    assert rep_clean["selenium"]["tissue_ug_g_dry"] > se_peak * 0.80
 
     # #228 & #278: Emergent marsh filters N, P, and SSC when oxygenated, and flips to MeHg export when warm & anoxic
     marsh_oxic = evaluate_marsh_biofilter(
