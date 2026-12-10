@@ -1,0 +1,827 @@
+{
+  "campaign": "C105_reviewer_pass3_ny_persistence_newark_adcp_and_delta_branch_storage",
+  "elapsed_wall_s": 47.36,
+  "c105a_ny_battery_forecast_vs_local_residual_persistence": {
+    "lead_6h": {
+      "n_cycles": 56,
+      "n_independent_day_clusters": 14,
+      "sturgeon_total_rmse_m": 0.1577,
+      "sturgeon_mae_m": 0.1259,
+      "vs_noaa_harmonics": {
+        "baseline_name": "noaa_astronomical_harmonics",
+        "baseline_total_rmse_m": 0.2907,
+        "sturgeon_total_rmse_m": 0.1577,
+        "rmse_skill_gain_pct": 45.75,
+        "paired_mae_improvement_m": 0.069,
+        "paired_mae_day_cluster_se_m": 0.0356,
+        "paired_mse_improvement_m2": 0.05964,
+        "paired_mse_day_cluster_se_m2": 0.03365,
+        "cycle_win_count": "33/56",
+        "day_cluster_win_count": "9/14"
+      },
+      "vs_latest_battery_residual_persistence": {
+        "baseline_name": "predicted_tide_plus_latest_battery_residual",
+        "baseline_total_rmse_m": 0.1481,
+        "sturgeon_total_rmse_m": 0.1577,
+        "rmse_skill_gain_pct": -6.47,
+        "paired_mae_improvement_m": -0.0155,
+        "paired_mae_day_cluster_se_m": 0.0129,
+        "paired_mse_improvement_m2": -0.00293,
+        "paired_mse_day_cluster_se_m2": 0.00449,
+        "cycle_win_count": "22/56",
+        "day_cluster_win_count": "5/14"
+      },
+      "vs_damped18h_battery_3h_residual_persistence": {
+        "baseline_name": "predicted_tide_plus_18h_damped_3h_battery_residual",
+        "baseline_total_rmse_m": 0.1599,
+        "sturgeon_total_rmse_m": 0.1577,
+        "rmse_skill_gain_pct": 1.34,
+        "paired_mae_improvement_m": -0.0157,
+        "paired_mae_day_cluster_se_m": 0.0138,
+        "paired_mse_improvement_m2": 0.00068,
+        "paired_mse_day_cluster_se_m2": 0.00583,
+        "cycle_win_count": "25/56",
+        "day_cluster_win_count": "5/14"
+      }
+    },
+    "lead_12h": {
+      "n_cycles": 56,
+      "n_independent_day_clusters": 14,
+      "sturgeon_total_rmse_m": 0.222,
+      "sturgeon_mae_m": 0.1603,
+      "vs_noaa_harmonics": {
+        "baseline_name": "noaa_astronomical_harmonics",
+        "baseline_total_rmse_m": 0.3007,
+        "sturgeon_total_rmse_m": 0.222,
+        "rmse_skill_gain_pct": 26.16,
+        "paired_mae_improvement_m": 0.041,
+        "paired_mae_day_cluster_se_m": 0.0251,
+        "paired_mse_improvement_m2": 0.04112,
+        "paired_mse_day_cluster_se_m2": 0.02471,
+        "cycle_win_count": "32/56",
+        "day_cluster_win_count": "9/14"
+      },
+      "vs_latest_battery_residual_persistence": {
+        "baseline_name": "predicted_tide_plus_latest_battery_residual",
+        "baseline_total_rmse_m": 0.2219,
+        "sturgeon_total_rmse_m": 0.222,
+        "rmse_skill_gain_pct": -0.05,
+        "paired_mae_improvement_m": 0.0022,
+        "paired_mae_day_cluster_se_m": 0.0252,
+        "paired_mse_improvement_m2": -5e-05,
+        "paired_mse_day_cluster_se_m2": 0.01774,
+        "cycle_win_count": "23/56",
+        "day_cluster_win_count": "6/14"
+      },
+      "vs_damped18h_battery_3h_residual_persistence": {
+        "baseline_name": "predicted_tide_plus_18h_damped_3h_battery_residual",
+        "baseline_total_rmse_m": 0.2282,
+        "sturgeon_total_rmse_m": 0.222,
+        "rmse_skill_gain_pct": 2.68,
+        "paired_mae_improvement_m": -0.0027,
+        "paired_mae_day_cluster_se_m": 0.0114,
+        "paired_mse_improvement_m2": 0.00275,
+        "paired_mse_day_cluster_se_m2": 0.0049,
+        "cycle_win_count": "26/56",
+        "day_cluster_win_count": "5/14"
+      }
+    },
+    "lead_24h": {
+      "n_cycles": 56,
+      "n_independent_day_clusters": 14,
+      "sturgeon_total_rmse_m": 0.281,
+      "sturgeon_mae_m": 0.1986,
+      "vs_noaa_harmonics": {
+        "baseline_name": "noaa_astronomical_harmonics",
+        "baseline_total_rmse_m": 0.3084,
+        "sturgeon_total_rmse_m": 0.281,
+        "rmse_skill_gain_pct": 8.88,
+        "paired_mae_improvement_m": 0.0097,
+        "paired_mae_day_cluster_se_m": 0.0218,
+        "paired_mse_improvement_m2": 0.01614,
+        "paired_mse_day_cluster_se_m2": 0.01157,
+        "cycle_win_count": "28/56",
+        "day_cluster_win_count": "8/14"
+      },
+      "vs_latest_battery_residual_persistence": {
+        "baseline_name": "predicted_tide_plus_latest_battery_residual",
+        "baseline_total_rmse_m": 0.3223,
+        "sturgeon_total_rmse_m": 0.281,
+        "rmse_skill_gain_pct": 12.81,
+        "paired_mae_improvement_m": 0.0324,
+        "paired_mae_day_cluster_se_m": 0.0398,
+        "paired_mse_improvement_m2": 0.02492,
+        "paired_mse_day_cluster_se_m2": 0.03917,
+        "cycle_win_count": "28/56",
+        "day_cluster_win_count": "7/14"
+      },
+      "vs_damped18h_battery_3h_residual_persistence": {
+        "baseline_name": "predicted_tide_plus_18h_damped_3h_battery_residual",
+        "baseline_total_rmse_m": 0.2877,
+        "sturgeon_total_rmse_m": 0.281,
+        "rmse_skill_gain_pct": 2.32,
+        "paired_mae_improvement_m": 0.0041,
+        "paired_mae_day_cluster_se_m": 0.0103,
+        "paired_mse_improvement_m2": 0.0038,
+        "paired_mse_day_cluster_se_m2": 0.00591,
+        "cycle_win_count": "30/56",
+        "day_cluster_win_count": "7/14"
+      }
+    }
+  },
+  "c105b_ny_frozen_shipping_velocity_transfer_kvk_to_newark_bay": {
+    "rule_definition": "Zero-parameter 2D compound Manning conveyance (U_m ~ h_m^(2/3)) integrated directly over the solver's own surveyed CUDEM elevation-width strips (z_table, w_table) at each ADCP's exact computational section, multiplied by Manning's exact depth-normalized 1/6 vertical profile u(z) = (7/6) U_0 (z / h_0)^(1/6) evaluated at NOAA CO-OPS MDAPI's published real_time_bin depth and official flood/ebb direction.",
+    "kill_van_kull_n06010": {
+      "station": "n06010",
+      "name": "Kill Van Kull LB 14",
+      "section_index": 7,
+      "section_bed_m": -14.087,
+      "section_top_width_m": 636.6,
+      "noaa_real_time_bin": 4,
+      "bin_depth_m": 6.55,
+      "noaa_flood_deg": 255.0,
+      "ebb_bearing_deg": 75.0,
+      "n_paired_steps": 4033,
+      "mean_local_cudem_wetted_area_m2": 4515.5,
+      "max_2d_discharge_integral_error_m3_s": 4.547e-13,
+      "mean_zero_param_shipping_to_section_ratio": 1.281,
+      "raw_local_section_average_Q_over_A": {
+        "overall_rmse_m_s": 0.226,
+        "corr_r": 0.9449,
+        "obs_overall_rms_m_s": 0.48,
+        "mod_overall_rms_m_s": 0.304,
+        "obs_ebb_rms_m_s": 0.452,
+        "mod_ebb_rms_m_s": 0.321,
+        "ebb_rmse_m_s": 0.18,
+        "obs_flood_rms_m_s": 0.528,
+        "mod_flood_rms_m_s": 0.3,
+        "flood_rmse_m_s": 0.271,
+        "slack_water_timing_mae_min": 33.61
+      },
+      "frozen_zero_param_cudem_compound_shipping_rule": {
+        "overall_rmse_m_s": 0.185,
+        "corr_r": 0.9444,
+        "obs_overall_rms_m_s": 0.48,
+        "mod_overall_rms_m_s": 0.391,
+        "obs_ebb_rms_m_s": 0.452,
+        "mod_ebb_rms_m_s": 0.412,
+        "ebb_rmse_m_s": 0.145,
+        "obs_flood_rms_m_s": 0.528,
+        "mod_flood_rms_m_s": 0.384,
+        "flood_rmse_m_s": 0.22,
+        "slack_water_timing_mae_min": 33.61
+      },
+      "rmse_reduction_pct": 18.14
+    },
+    "newark_bay_entrance_n07010_transfer_test": {
+      "station": "n07010",
+      "name": "Newark Bay Entrance LB 18",
+      "section_index": 1,
+      "section_bed_m": -14.55,
+      "section_top_width_m": 1615.8,
+      "noaa_real_time_bin": 2,
+      "bin_depth_m": 4.6,
+      "noaa_flood_deg": 20.0,
+      "ebb_bearing_deg": 200.0,
+      "n_paired_steps": 4033,
+      "mean_local_cudem_wetted_area_m2": 7555.7,
+      "max_2d_discharge_integral_error_m3_s": 4.547e-13,
+      "mean_zero_param_shipping_to_section_ratio": 1.715,
+      "raw_local_section_average_Q_over_A": {
+        "overall_rmse_m_s": 0.158,
+        "corr_r": 0.8303,
+        "obs_overall_rms_m_s": 0.21,
+        "mod_overall_rms_m_s": 0.204,
+        "obs_ebb_rms_m_s": 0.106,
+        "mod_ebb_rms_m_s": 0.208,
+        "ebb_rmse_m_s": 0.137,
+        "obs_flood_rms_m_s": 0.298,
+        "mod_flood_rms_m_s": 0.219,
+        "flood_rmse_m_s": 0.156,
+        "slack_water_timing_mae_min": 43.36
+      },
+      "frozen_zero_param_cudem_compound_shipping_rule": {
+        "overall_rmse_m_s": 0.25,
+        "corr_r": 0.8308,
+        "obs_overall_rms_m_s": 0.21,
+        "mod_overall_rms_m_s": 0.351,
+        "obs_ebb_rms_m_s": 0.106,
+        "mod_ebb_rms_m_s": 0.357,
+        "ebb_rmse_m_s": 0.278,
+        "obs_flood_rms_m_s": 0.298,
+        "mod_flood_rms_m_s": 0.376,
+        "flood_rmse_m_s": 0.192,
+        "slack_water_timing_mae_min": 43.36
+      },
+      "rmse_reduction_pct": -58.23
+    }
+  },
+  "c105c_baydelta_branch_storage_ledger_and_surveyed_repair": {
+    "original_c28_16channel_storage_ledger": {
+      "node2_cache_junction_max_mass_err_m3_s": 0.0,
+      "channels": {
+        "00_rio_vista_to_cache_jct": {
+          "q_upstream_end_rms_m3_s": 2825.6,
+          "q_downstream_end_rms_m3_s": 2603.0,
+          "reach_storage_dV_dt_rms_m3_s": 317.6,
+          "mean_signed_flow_m3_s": -179.5
+        },
+        "01_cache_slough_liberty_island": {
+          "q_upstream_end_rms_m3_s": 1439.4,
+          "q_downstream_end_rms_m3_s": 0.0,
+          "reach_storage_dV_dt_rms_m3_s": 1439.4,
+          "mean_signed_flow_m3_s": -0.3
+        },
+        "02_sac_mainstem_walnut_grove": {
+          "q_upstream_end_rms_m3_s": 939.8,
+          "q_downstream_end_rms_m3_s": 656.8,
+          "reach_storage_dV_dt_rms_m3_s": 396.7,
+          "mean_signed_flow_m3_s": -142.2
+        },
+        "03_steamboat_sutter_sloughs": {
+          "q_upstream_end_rms_m3_s": 423.0,
+          "q_downstream_end_rms_m3_s": 176.1,
+          "reach_storage_dV_dt_rms_m3_s": 325.6,
+          "mean_signed_flow_m3_s": -36.4
+        },
+        "04_walnut_grove_to_freeport": {
+          "q_upstream_end_rms_m3_s": 506.3,
+          "q_downstream_end_rms_m3_s": 345.6,
+          "reach_storage_dV_dt_rms_m3_s": 407.0,
+          "mean_signed_flow_m3_s": -328.5
+        },
+        "05_threemile_slough_sac_half": {
+          "q_upstream_end_rms_m3_s": 1511.5,
+          "q_downstream_end_rms_m3_s": 1497.3,
+          "reach_storage_dV_dt_rms_m3_s": 73.2,
+          "mean_signed_flow_m3_s": 95.0
+        },
+        "06_threemile_slough_sjr_half": {
+          "q_upstream_end_rms_m3_s": 1497.3,
+          "q_downstream_end_rms_m3_s": 1482.4,
+          "reach_storage_dV_dt_rms_m3_s": 48.1,
+          "mean_signed_flow_m3_s": 95.0
+        },
+        "07_georgiana_mokelumne_forks": {
+          "q_upstream_end_rms_m3_s": 525.8,
+          "q_downstream_end_rms_m3_s": 443.4,
+          "reach_storage_dV_dt_rms_m3_s": 439.9,
+          "mean_signed_flow_m3_s": 150.7
+        },
+        "08_jersey_pt_to_false_river": {
+          "q_upstream_end_rms_m3_s": 4752.6,
+          "q_downstream_end_rms_m3_s": 4429.7,
+          "reach_storage_dV_dt_rms_m3_s": 421.1,
+          "mean_signed_flow_m3_s": -46.6
+        },
+        "09_sjr_ship_channel_medford": {
+          "q_upstream_end_rms_m3_s": 2464.6,
+          "q_downstream_end_rms_m3_s": 1822.1,
+          "reach_storage_dV_dt_rms_m3_s": 670.3,
+          "mean_signed_flow_m3_s": 45.9
+        },
+        "10_stockton_to_vernalis": {
+          "q_upstream_end_rms_m3_s": 685.4,
+          "q_downstream_end_rms_m3_s": 90.9,
+          "reach_storage_dV_dt_rms_m3_s": 604.7,
+          "mean_signed_flow_m3_s": -11.1
+        },
+        "11_franks_tract_surveyed": {
+          "q_upstream_end_rms_m3_s": 281.2,
+          "q_downstream_end_rms_m3_s": 0.0,
+          "reach_storage_dV_dt_rms_m3_s": 281.2,
+          "mean_signed_flow_m3_s": -0.1
+        },
+        "12_mildred_central_marshes": {
+          "q_upstream_end_rms_m3_s": 425.1,
+          "q_downstream_end_rms_m3_s": 0.0,
+          "reach_storage_dV_dt_rms_m3_s": 425.1,
+          "mean_signed_flow_m3_s": -0.2
+        },
+        "13_old_river_clifton_court": {
+          "q_upstream_end_rms_m3_s": 1787.6,
+          "q_downstream_end_rms_m3_s": 350.2,
+          "reach_storage_dV_dt_rms_m3_s": 1455.7,
+          "mean_signed_flow_m3_s": 59.7
+        },
+        "14_middle_river_victoria": {
+          "q_upstream_end_rms_m3_s": 726.6,
+          "q_downstream_end_rms_m3_s": 125.5,
+          "reach_storage_dV_dt_rms_m3_s": 810.2,
+          "mean_signed_flow_m3_s": 58.3
+        },
+        "15_grant_line_to_vernalis": {
+          "q_upstream_end_rms_m3_s": 254.6,
+          "q_downstream_end_rms_m3_s": 93.7,
+          "reach_storage_dV_dt_rms_m3_s": 335.3,
+          "mean_signed_flow_m3_s": -25.7
+        }
+      }
+    },
+    "surveyed_cache22km2_threemile185m_storage_ledger": {
+      "node2_cache_junction_max_mass_err_m3_s": 0.0,
+      "channels": {
+        "00_rio_vista_to_cache_jct": {
+          "q_upstream_end_rms_m3_s": 2740.1,
+          "q_downstream_end_rms_m3_s": 2443.6,
+          "reach_storage_dV_dt_rms_m3_s": 435.0,
+          "mean_signed_flow_m3_s": -133.8
+        },
+        "01_cache_slough_liberty_island": {
+          "q_upstream_end_rms_m3_s": 682.1,
+          "q_downstream_end_rms_m3_s": 0.0,
+          "reach_storage_dV_dt_rms_m3_s": 682.1,
+          "mean_signed_flow_m3_s": -0.1
+        },
+        "02_sac_mainstem_walnut_grove": {
+          "q_upstream_end_rms_m3_s": 1283.9,
+          "q_downstream_end_rms_m3_s": 913.6,
+          "reach_storage_dV_dt_rms_m3_s": 565.7,
+          "mean_signed_flow_m3_s": -119.2
+        },
+        "03_steamboat_sutter_sloughs": {
+          "q_upstream_end_rms_m3_s": 581.3,
+          "q_downstream_end_rms_m3_s": 251.0,
+          "reach_storage_dV_dt_rms_m3_s": 462.7,
+          "mean_signed_flow_m3_s": -14.5
+        },
+        "04_walnut_grove_to_freeport": {
+          "q_upstream_end_rms_m3_s": 608.6,
+          "q_downstream_end_rms_m3_s": 345.6,
+          "reach_storage_dV_dt_rms_m3_s": 561.2,
+          "mean_signed_flow_m3_s": -328.7
+        },
+        "05_threemile_slough_sac_half": {
+          "q_upstream_end_rms_m3_s": 540.3,
+          "q_downstream_end_rms_m3_s": 532.0,
+          "reach_storage_dV_dt_rms_m3_s": 39.3,
+          "mean_signed_flow_m3_s": 36.5
+        },
+        "06_threemile_slough_sjr_half": {
+          "q_upstream_end_rms_m3_s": 532.0,
+          "q_downstream_end_rms_m3_s": 524.0,
+          "reach_storage_dV_dt_rms_m3_s": 23.3,
+          "mean_signed_flow_m3_s": 36.5
+        },
+        "07_georgiana_mokelumne_forks": {
+          "q_upstream_end_rms_m3_s": 807.9,
+          "q_downstream_end_rms_m3_s": 667.9,
+          "reach_storage_dV_dt_rms_m3_s": 519.4,
+          "mean_signed_flow_m3_s": 195.8
+        },
+        "08_jersey_pt_to_false_river": {
+          "q_upstream_end_rms_m3_s": 4351.0,
+          "q_downstream_end_rms_m3_s": 4042.2,
+          "reach_storage_dV_dt_rms_m3_s": 411.0,
+          "mean_signed_flow_m3_s": -89.2
+        },
+        "09_sjr_ship_channel_medford": {
+          "q_upstream_end_rms_m3_s": 2412.1,
+          "q_downstream_end_rms_m3_s": 1793.4,
+          "reach_storage_dV_dt_rms_m3_s": 648.3,
+          "mean_signed_flow_m3_s": 46.0
+        },
+        "10_stockton_to_vernalis": {
+          "q_upstream_end_rms_m3_s": 676.8,
+          "q_downstream_end_rms_m3_s": 89.4,
+          "reach_storage_dV_dt_rms_m3_s": 597.7,
+          "mean_signed_flow_m3_s": -10.9
+        },
+        "11_franks_tract_surveyed": {
+          "q_upstream_end_rms_m3_s": 273.7,
+          "q_downstream_end_rms_m3_s": 0.0,
+          "reach_storage_dV_dt_rms_m3_s": 273.7,
+          "mean_signed_flow_m3_s": -0.0
+        },
+        "12_mildred_central_marshes": {
+          "q_upstream_end_rms_m3_s": 416.5,
+          "q_downstream_end_rms_m3_s": 0.0,
+          "reach_storage_dV_dt_rms_m3_s": 416.5,
+          "mean_signed_flow_m3_s": -0.1
+        },
+        "13_old_river_clifton_court": {
+          "q_upstream_end_rms_m3_s": 1759.0,
+          "q_downstream_end_rms_m3_s": 352.3,
+          "reach_storage_dV_dt_rms_m3_s": 1425.0,
+          "mean_signed_flow_m3_s": 61.4
+        },
+        "14_middle_river_victoria": {
+          "q_upstream_end_rms_m3_s": 715.7,
+          "q_downstream_end_rms_m3_s": 126.5,
+          "reach_storage_dV_dt_rms_m3_s": 801.9,
+          "mean_signed_flow_m3_s": 57.5
+        },
+        "15_grant_line_to_vernalis": {
+          "q_upstream_end_rms_m3_s": 254.9,
+          "q_downstream_end_rms_m3_s": 92.3,
+          "reach_storage_dV_dt_rms_m3_s": 334.0,
+          "mean_signed_flow_m3_s": -25.6
+        }
+      }
+    },
+    "usgs_acoustic_flow_meters_before_vs_after": {
+      "before_oversized_cache47km2_threemile380m": {
+        "rio_vista_sacramento_11455420": {
+          "n_valid": 1344,
+          "obs_mean": 334.78,
+          "mod_mean": 84.62,
+          "bias": -250.16,
+          "rmse": 2965.98,
+          "centered_rmse": 2955.41,
+          "corr_r": 0.6787,
+          "obs_m2_amp": 2777.659,
+          "mod_m2_amp": 3965.044,
+          "m2_amp_ratio": 1.427,
+          "m2_phase_lag_deg": -48.32,
+          "m2_phase_lag_min": -100.0,
+          "obs_std_m3_s": 2290.6,
+          "mod_std_m3_s": 3984.6,
+          "std_ratio_mod_over_obs": 1.74,
+          "usgs_72137_subtidal_mean_m3_s": 333.71
+        },
+        "jersey_point_sjr_11337190": {
+          "n_valid": 1344,
+          "obs_mean": 40.22,
+          "mod_mean": 141.71,
+          "bias": 101.49,
+          "rmse": 1956.43,
+          "centered_rmse": 1953.79,
+          "corr_r": 0.8215,
+          "obs_m2_amp": 3759.778,
+          "mod_m2_amp": 2996.321,
+          "m2_amp_ratio": 0.797,
+          "m2_phase_lag_deg": -31.91,
+          "m2_phase_lag_min": -66.1,
+          "obs_std_m3_s": 3178.9,
+          "mod_std_m3_s": 3340.0,
+          "std_ratio_mod_over_obs": 1.051,
+          "usgs_72137_subtidal_mean_m3_s": 38.74
+        },
+        "threemile_slough_11337080": {
+          "n_valid": 1344,
+          "obs_mean": 57.09,
+          "mod_mean": 94.95,
+          "bias": 37.86,
+          "rmse": 946.93,
+          "centered_rmse": 946.17,
+          "corr_r": 0.9551,
+          "obs_m2_amp": 714.642,
+          "mod_m2_amp": 1537.123,
+          "m2_amp_ratio": 2.151,
+          "m2_phase_lag_deg": -8.79,
+          "m2_phase_lag_min": -18.2,
+          "obs_std_m3_s": 606.8,
+          "mod_std_m3_s": 1508.5,
+          "std_ratio_mod_over_obs": 2.486,
+          "usgs_72137_subtidal_mean_m3_s": -55.59
+        }
+      },
+      "after_surveyed_cache22km2_threemile185m": {
+        "rio_vista_sacramento_11455420": {
+          "n_valid": 1344,
+          "obs_mean": 334.78,
+          "mod_mean": 97.22,
+          "bias": -237.56,
+          "rmse": 2940.72,
+          "centered_rmse": 2931.11,
+          "corr_r": 0.4636,
+          "obs_m2_amp": 2777.659,
+          "mod_m2_amp": 3606.2,
+          "m2_amp_ratio": 1.298,
+          "m2_phase_lag_deg": -66.04,
+          "m2_phase_lag_min": -136.7,
+          "obs_std_m3_s": 2290.6,
+          "mod_std_m3_s": 3176.7,
+          "std_ratio_mod_over_obs": 1.387,
+          "usgs_72137_subtidal_mean_m3_s": 333.71
+        },
+        "jersey_point_sjr_11337190": {
+          "n_valid": 1344,
+          "obs_mean": 40.22,
+          "mod_mean": 125.95,
+          "bias": 85.73,
+          "rmse": 1895.91,
+          "centered_rmse": 1893.97,
+          "corr_r": 0.872,
+          "obs_m2_amp": 3759.778,
+          "mod_m2_amp": 3677.452,
+          "m2_amp_ratio": 0.978,
+          "m2_phase_lag_deg": -25.08,
+          "m2_phase_lag_min": -51.9,
+          "obs_std_m3_s": 3178.9,
+          "mod_std_m3_s": 3851.9,
+          "std_ratio_mod_over_obs": 1.212,
+          "usgs_72137_subtidal_mean_m3_s": 38.74
+        },
+        "threemile_slough_11337080": {
+          "n_valid": 1344,
+          "obs_mean": 57.09,
+          "mod_mean": 36.53,
+          "bias": -20.56,
+          "rmse": 304.65,
+          "centered_rmse": 303.96,
+          "corr_r": 0.8658,
+          "obs_m2_amp": 714.642,
+          "mod_m2_amp": 601.928,
+          "m2_amp_ratio": 0.842,
+          "m2_phase_lag_deg": -29.86,
+          "m2_phase_lag_min": -61.8,
+          "obs_std_m3_s": 606.8,
+          "mod_std_m3_s": 539.1,
+          "std_ratio_mod_over_obs": 0.888,
+          "usgs_72137_subtidal_mean_m3_s": -55.59
+        }
+      }
+    },
+    "salinity_with_frozen_dispersion_k1p00_and_unattenuated_svgain1p00": {
+      "before_branch_fix_cn2_tvd_dt300_g1p00_k1p00": {
+        "dt_sub_s": 300.0,
+        "scheme": "cn2_tvd_minmod",
+        "k_scale": 1.0,
+        "sv_gain": 1.0,
+        "suisun_prism_km2": 0.0,
+        "crossover_in_sv": true,
+        "inland_4station_rmse_us_cm": 2055.47,
+        "five_station_rmse_us_cm": 3010.78,
+        "stations": {
+          "benicia_sill_forcing": {
+            "n_valid": 1344,
+            "obs_mean": 22669.12,
+            "mod_mean": 26350.4,
+            "bias": 3681.28,
+            "rmse": 5685.63,
+            "centered_rmse": 4332.96,
+            "corr_r": 0.5814,
+            "obs_m2_amp": 4184.974,
+            "mod_m2_amp": 2632.078,
+            "m2_amp_ratio": 0.629,
+            "m2_phase_lag_deg": -36.39,
+            "m2_phase_lag_min": -75.3
+          },
+          "benicia_upper_71ft": {
+            "n_valid": 1344,
+            "obs_mean": 22669.12,
+            "mod_mean": 20816.24,
+            "bias": -1852.88,
+            "rmse": 6832.0,
+            "centered_rmse": 6575.94,
+            "corr_r": 0.4486,
+            "obs_m2_amp": 4184.974,
+            "mod_m2_amp": 2486.818,
+            "m2_amp_ratio": 0.594,
+            "m2_phase_lag_deg": -37.74,
+            "m2_phase_lag_min": -78.1
+          },
+          "mallard_MAL": {
+            "n_valid": 1344,
+            "obs_mean": 9324.49,
+            "mod_mean": 8069.42,
+            "bias": -1255.07,
+            "rmse": 3282.59,
+            "centered_rmse": 3033.19,
+            "corr_r": 0.6879,
+            "obs_m2_amp": 2325.537,
+            "mod_m2_amp": 2233.366,
+            "m2_amp_ratio": 0.96,
+            "m2_phase_lag_deg": -31.6,
+            "m2_phase_lag_min": -65.4
+          },
+          "antioch_ANH": {
+            "n_valid": 1344,
+            "obs_mean": 3431.79,
+            "mod_mean": 3171.74,
+            "bias": -260.06,
+            "rmse": 1653.78,
+            "centered_rmse": 1633.21,
+            "corr_r": 0.7019,
+            "obs_m2_amp": 1091.24,
+            "mod_m2_amp": 1136.758,
+            "m2_amp_ratio": 1.042,
+            "m2_phase_lag_deg": -50.55,
+            "m2_phase_lag_min": -104.6
+          },
+          "jersey_JER": {
+            "n_valid": 1344,
+            "obs_mean": 1121.28,
+            "mod_mean": 1105.66,
+            "bias": -15.62,
+            "rmse": 912.2,
+            "centered_rmse": 912.06,
+            "corr_r": 0.6222,
+            "obs_m2_amp": 386.556,
+            "mod_m2_amp": 677.832,
+            "m2_amp_ratio": 1.754,
+            "m2_phase_lag_deg": -63.49,
+            "m2_phase_lag_min": -131.4
+          },
+          "emmaton_EMM": {
+            "n_valid": 1344,
+            "obs_mean": 1028.19,
+            "mod_mean": 1881.62,
+            "bias": 853.43,
+            "rmse": 2373.31,
+            "centered_rmse": 2214.56,
+            "corr_r": -0.0238,
+            "obs_m2_amp": 261.375,
+            "mod_m2_amp": 1339.349,
+            "m2_amp_ratio": 5.124,
+            "m2_phase_lag_deg": -104.28,
+            "m2_phase_lag_min": -215.9
+          }
+        }
+      },
+      "after_branch_fix_cn2_tvd_dt300_g1p00_k1p00": {
+        "dt_sub_s": 300.0,
+        "scheme": "cn2_tvd_minmod",
+        "k_scale": 1.0,
+        "sv_gain": 1.0,
+        "suisun_prism_km2": 0.0,
+        "crossover_in_sv": true,
+        "inland_4station_rmse_us_cm": 1999.7,
+        "five_station_rmse_us_cm": 2990.2,
+        "stations": {
+          "benicia_sill_forcing": {
+            "n_valid": 1344,
+            "obs_mean": 22669.12,
+            "mod_mean": 30745.82,
+            "bias": 8076.7,
+            "rmse": 8927.58,
+            "centered_rmse": 3803.77,
+            "corr_r": 0.8036,
+            "obs_m2_amp": 4184.974,
+            "mod_m2_amp": 3819.122,
+            "m2_amp_ratio": 0.913,
+            "m2_phase_lag_deg": -8.13,
+            "m2_phase_lag_min": -16.8
+          },
+          "benicia_upper_71ft": {
+            "n_valid": 1344,
+            "obs_mean": 22669.12,
+            "mod_mean": 27579.95,
+            "bias": 4910.83,
+            "rmse": 6952.21,
+            "centered_rmse": 4921.07,
+            "corr_r": 0.7513,
+            "obs_m2_amp": 4184.974,
+            "mod_m2_amp": 3879.666,
+            "m2_amp_ratio": 0.927,
+            "m2_phase_lag_deg": -4.62,
+            "m2_phase_lag_min": -9.6
+          },
+          "mallard_MAL": {
+            "n_valid": 1344,
+            "obs_mean": 9324.49,
+            "mod_mean": 9136.56,
+            "bias": -187.92,
+            "rmse": 2735.78,
+            "centered_rmse": 2729.32,
+            "corr_r": 0.6862,
+            "obs_m2_amp": 2325.537,
+            "mod_m2_amp": 2257.197,
+            "m2_amp_ratio": 0.971,
+            "m2_phase_lag_deg": -40.0,
+            "m2_phase_lag_min": -82.8
+          },
+          "antioch_ANH": {
+            "n_valid": 1344,
+            "obs_mean": 3431.79,
+            "mod_mean": 3956.16,
+            "bias": 524.36,
+            "rmse": 2252.43,
+            "centered_rmse": 2190.54,
+            "corr_r": 0.7442,
+            "obs_m2_amp": 1091.24,
+            "mod_m2_amp": 1562.361,
+            "m2_amp_ratio": 1.432,
+            "m2_phase_lag_deg": -37.68,
+            "m2_phase_lag_min": -78.0
+          },
+          "jersey_JER": {
+            "n_valid": 1344,
+            "obs_mean": 1121.28,
+            "mod_mean": 1304.28,
+            "bias": 183.0,
+            "rmse": 1238.32,
+            "centered_rmse": 1224.72,
+            "corr_r": 0.6561,
+            "obs_m2_amp": 386.556,
+            "mod_m2_amp": 911.354,
+            "m2_amp_ratio": 2.358,
+            "m2_phase_lag_deg": -55.9,
+            "m2_phase_lag_min": -115.7
+          },
+          "emmaton_EMM": {
+            "n_valid": 1344,
+            "obs_mean": 1028.19,
+            "mod_mean": 1579.96,
+            "bias": 551.78,
+            "rmse": 1772.26,
+            "centered_rmse": 1684.17,
+            "corr_r": -0.1252,
+            "obs_m2_amp": 261.375,
+            "mod_m2_amp": 1207.767,
+            "m2_amp_ratio": 4.621,
+            "m2_phase_lag_deg": -106.19,
+            "m2_phase_lag_min": -219.8
+          }
+        }
+      },
+      "after_branch_fix_plus_suisun_69km2_prism_g1p00_k1p00": {
+        "dt_sub_s": 300.0,
+        "scheme": "cn2_tvd_minmod",
+        "k_scale": 1.0,
+        "sv_gain": 1.0,
+        "suisun_prism_km2": 69.0,
+        "crossover_in_sv": true,
+        "inland_4station_rmse_us_cm": 1862.0,
+        "five_station_rmse_us_cm": 2880.04,
+        "stations": {
+          "benicia_sill_forcing": {
+            "n_valid": 1344,
+            "obs_mean": 22669.12,
+            "mod_mean": 30745.82,
+            "bias": 8076.7,
+            "rmse": 8927.58,
+            "centered_rmse": 3803.77,
+            "corr_r": 0.8036,
+            "obs_m2_amp": 4184.974,
+            "mod_m2_amp": 3819.122,
+            "m2_amp_ratio": 0.913,
+            "m2_phase_lag_deg": -8.13,
+            "m2_phase_lag_min": -16.8
+          },
+          "benicia_upper_71ft": {
+            "n_valid": 1344,
+            "obs_mean": 22669.12,
+            "mod_mean": 27579.95,
+            "bias": 4910.83,
+            "rmse": 6952.21,
+            "centered_rmse": 4921.07,
+            "corr_r": 0.7513,
+            "obs_m2_amp": 4184.974,
+            "mod_m2_amp": 3879.666,
+            "m2_amp_ratio": 0.927,
+            "m2_phase_lag_deg": -4.62,
+            "m2_phase_lag_min": -9.6
+          },
+          "mallard_MAL": {
+            "n_valid": 1344,
+            "obs_mean": 9324.49,
+            "mod_mean": 8249.67,
+            "bias": -1074.82,
+            "rmse": 2581.87,
+            "centered_rmse": 2347.51,
+            "corr_r": 0.6575,
+            "obs_m2_amp": 2325.537,
+            "mod_m2_amp": 1826.92,
+            "m2_amp_ratio": 0.786,
+            "m2_phase_lag_deg": -38.63,
+            "m2_phase_lag_min": -80.0
+          },
+          "antioch_ANH": {
+            "n_valid": 1344,
+            "obs_mean": 3431.79,
+            "mod_mean": 3743.54,
+            "bias": 311.74,
+            "rmse": 2021.84,
+            "centered_rmse": 1997.66,
+            "corr_r": 0.738,
+            "obs_m2_amp": 1091.24,
+            "mod_m2_amp": 1429.295,
+            "m2_amp_ratio": 1.31,
+            "m2_phase_lag_deg": -35.8,
+            "m2_phase_lag_min": -74.1
+          },
+          "jersey_JER": {
+            "n_valid": 1344,
+            "obs_mean": 1121.28,
+            "mod_mean": 1262.73,
+            "bias": 141.45,
+            "rmse": 1170.97,
+            "centered_rmse": 1162.39,
+            "corr_r": 0.6518,
+            "obs_m2_amp": 386.556,
+            "mod_m2_amp": 867.596,
+            "m2_amp_ratio": 2.244,
+            "m2_phase_lag_deg": -56.53,
+            "m2_phase_lag_min": -117.0
+          },
+          "emmaton_EMM": {
+            "n_valid": 1344,
+            "obs_mean": 1028.19,
+            "mod_mean": 1509.84,
+            "bias": 481.66,
+            "rmse": 1673.33,
+            "centered_rmse": 1602.51,
+            "corr_r": -0.13,
+            "obs_m2_amp": 261.375,
+            "mod_m2_amp": 1139.351,
+            "m2_amp_ratio": 4.359,
+            "m2_phase_lag_deg": -106.38,
+            "m2_phase_lag_min": -220.2
+          }
+        }
+      }
+    }
+  }
+}

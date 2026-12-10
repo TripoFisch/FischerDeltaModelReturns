@@ -34,7 +34,8 @@ from __future__ import annotations
 
 import numpy as np
 
-WEIR = 0
+WEIR = 0  # rectangular weir or submerged-orifice device shape in fdmr_math::saint_venant::Gate (FDMR's choice)
+PIPE = 1  # circular pipe culvert device shape in fdmr_math::saint_venant::Gate (FDMR's choice)
 
 
 def make(cfg: dict, series, times: np.ndarray):
@@ -54,6 +55,10 @@ def make(cfg: dict, series, times: np.ndarray):
 
 def _device(width: float, sill: float, height: float, coef: float, op_to: float, op_from: float) -> list[float]:
     return [width, sill, height, 1.0, coef, coef, op_to, op_from]
+
+
+def _device_n(width: float, sill: float, height: float, count: float, coef: float, op_to: float, op_from: float) -> list[float]:
+    return [width, sill, height, count, coef, coef, op_to, op_from]
 
 
 class DischargeSluice:
@@ -114,6 +119,9 @@ class SurgeBarrier:
         self.cfg = cfg
         self.shut = False
         self.closings = 0
+        self.sink_duration_s = max(0.0, float(cfg.get("sink_duration_s", 0.0)))
+        self.sink_start_level_m = float(cfg.get("sink_start_level_m", 2.5))
+        self.shut_since_t: float | None = None
 
     def devices(self) -> list[tuple]:
         c = self.cfg
@@ -124,10 +132,20 @@ class SurgeBarrier:
         if not self.shut and any(levels.get(x["station"], -1e9) >= x["level"] for x in c["close_at"]):
             self.shut = True
             self.closings += 1
+            self.shut_since_t = float(t)
         elif self.shut and node_z[gate.to_node] < node_z[gate.from_node]:
             self.shut = False
+            self.shut_since_t = None
         if not self.shut:
             return [0.0, *_device(c["width_m"], c["sill"], 100.0, c["coef"], 1.0, 1.0)]
+        if self.sink_duration_s > 0.0 and self.shut_since_t is not None:
+            elapsed = max(0.0, float(t) - self.shut_since_t)
+            if elapsed < self.sink_duration_s:
+                frac_open = max(0.0, 1.0 - elapsed / self.sink_duration_s)
+                full_h = max(0.5, self.sink_start_level_m - float(c["sill"]))
+                h_open = frac_open * full_h
+                op = 1.0 if h_open > 1e-4 else 0.0
+                return [1.0, *_device(c["width_m"], c["sill"], h_open, c["coef"], op, op)]
         return [1.0, *_device(c["width_m"], c["sill"], 100.0, c["coef"], 0.0, 0.0)]
 
 
@@ -208,20 +226,52 @@ class OneWayCulvert:
 
 
 class DatedCulvert:
-    """A two-way channel/culvert opening that stands shut during declared `closed_windows`."""
+    """A two-way culvert/bridge crossing with dated eras, closure windows, and optional road overtopping.
+
+    Stands in the channel (`1.0`) whenever open or closed so its hydraulic opening
+    (`WEIR` bridge/box throat or `PIPE` circular culvert barrels, plus an optional
+    roadway embankment overtopping `WEIR` above `overtop_sill`) meters the flow
+    rather than removing the structure.
+    """
 
     def __init__(self, cfg: dict):
         self.cfg = cfg
-        self.height = float(cfg.get("height_m", max(1.0, -float(cfg["sill"]) + 2.0)))
+        self.shape = PIPE if str(cfg.get("shape", "weir")).lower() == "pipe" else WEIR
+        self.count = float(cfg.get("count", 1.0))
+        self.height = 0.0 if self.shape == PIPE else float(cfg.get("height_m", max(1.0, -float(cfg["sill"]) + 2.0)))
         self.closed = [(float(w["start_s"]), float(w["end_s"])) for w in cfg.get("closed_windows", [])]
+        self.has_pre_pipe = float(cfg.get("pipe_count", 0.0)) > 0.0 and "pipe_until_s" in cfg
+        self.pipe_until_s = float(cfg.get("pipe_until_s", -1e18))
+        self.pipe_radius_m = float(cfg.get("pipe_radius_m", 0.9144))
+        self.pipe_sill = float(cfg.get("pipe_sill", cfg["sill"]))
+        self.pipe_count = float(cfg.get("pipe_count", 0.0))
+        self.pipe_coef = float(cfg.get("pipe_coef", 0.62))
+        self.has_overtop = float(cfg.get("overtop_width_m", 0.0)) > 0.0 and "overtop_sill" in cfg
+        self.overtop_width_m = float(cfg.get("overtop_width_m", 0.0))
+        self.overtop_sill = float(cfg.get("overtop_sill", 10.0))
+        self.overtop_height_m = float(cfg.get("overtop_height_m", 5.0))
+        self.overtop_coef = float(cfg.get("overtop_coef", 0.55))
+        self.overtop_when_closed = bool(cfg.get("overtop_when_closed", False))
 
     def devices(self) -> list[tuple]:
         c = self.cfg
-        return [(WEIR, c["width_m"], c["sill"], self.height, 1.0, c["coef"], c["coef"], 1.0, 1.0)]
+        devs = [(self.shape, float(c["width_m"]), float(c["sill"]), self.height, self.count, float(c["coef"]), float(c["coef"]), 1.0, 1.0)]
+        if self.has_pre_pipe:
+            devs.append((PIPE, self.pipe_radius_m, self.pipe_sill, 0.0, self.pipe_count, self.pipe_coef, self.pipe_coef, 0.0, 0.0))
+        if self.has_overtop:
+            devs.append((WEIR, self.overtop_width_m, self.overtop_sill, self.overtop_height_m, 1.0, self.overtop_coef, self.overtop_coef, 0.0, 0.0))
+        return devs
 
     def settings(self, t: float, node_z, levels: dict, gate) -> list[float]:
         c = self.cfg
         is_closed = any(t0 <= t <= t1 for t0, t1 in self.closed)
-        if is_closed:
-            return [1.0, *_device(float(c["width_m"]), float(c["sill"]), self.height, float(c["coef"]), 0.0, 0.0)]
-        return [0.0, *_device(float(c["width_m"]), float(c["sill"]), self.height, float(c["coef"]), 1.0, 1.0)]
+        use_pre_pipe = (not is_closed) and self.has_pre_pipe and (float(t) < self.pipe_until_s)
+        main_op = 0.0 if (is_closed or use_pre_pipe) else 1.0
+        out = [1.0, *_device_n(float(c["width_m"]), float(c["sill"]), self.height, self.count, float(c["coef"]), main_op, main_op)]
+        if self.has_pre_pipe:
+            pipe_op = 1.0 if use_pre_pipe else 0.0
+            out.extend(_device_n(self.pipe_radius_m, self.pipe_sill, 0.0, self.pipe_count, self.pipe_coef, pipe_op, pipe_op))
+        if self.has_overtop:
+            ot_op = 1.0 if ((not is_closed) or self.overtop_when_closed) else 0.0
+            out.extend(_device_n(self.overtop_width_m, self.overtop_sill, self.overtop_height_m, 1.0, self.overtop_coef, ot_op, ot_op))
+        return out

@@ -551,6 +551,14 @@ area_m2 = 7400000    # net lateral pier basins and Gowanus/Morris Canal slips of
 bed = -5.5           # dredged harbor basin mean bed on NAVD88, m (ref:ncei_cudem)
 opening_m2 = 5000    # open harbor basin mouths, m2 (FDMR's choice)
 
+[[pools]]
+id = "flushing-bowery-newtown-bays"
+name = "Flushing Bay, Bowery Bay & Newtown Creek tidal prism (net of Rikers East River fairway)"
+junction = "bronx-mouth"
+area_m2 = 9503200    # 14.400 km2 Upper East River + Flushing/Bowery/Newtown complex less 4.897 km2 Rikers fairway, m2 (ref:ncei_cudem)
+bed = -2.8           # surveyed Flushing & Bowery Bay subtidal mudflat mean bed on NAVD88, m (ref:ncei_cudem)
+opening_m2 = 4200    # wide Flushing Bay & Bowery Bay mouths onto Upper East River, m2 (FDMR's choice)
+
 # ---- Held-out interior check stations (never used to force boundaries) ----
 [[stations]]
 site = "8518750"

@@ -282,6 +282,9 @@ class TransientBranchedSalinity1D:
     diversion_share: float = 0.18
     upstream_north_prism_area_m2: float = 2.6e7
     upstream_south_prism_area_m2: float = 4.2e7
+    trunk_lateral_prism_area_m2: float = 0.0
+    crossover_in_sv: bool = False
+    time_order: int = 1
     tide_lag_s: float = 5400.0
 
     def __post_init__(self) -> None:
@@ -352,8 +355,17 @@ class TransientBranchedSalinity1D:
         area_new = np.maximum(self.h_m + 0.75 * z_now, 0.5) * self.w_m
         vol_old = area_old * self.dx_m
         vol_new = area_new * self.dx_m
-        dvol_dt = (vol_new - vol_old) / dt_s
         dz_dt = 0.75 * (z_now - z_old) / dt_s
+        if self.trunk_lateral_prism_area_m2 > 0.0:
+            # Single-counted lateral shallow-embayment tidal prism distributed across middle trunk cells 3..10:
+            lat_cells = slice(3, min(11, self.n_trunk))
+            n_lat = max(1, min(11, self.n_trunk) - 3)
+            a_lat_each = float(self.trunk_lateral_prism_area_m2) / float(n_lat)
+            vol_old = vol_old.copy()
+            vol_new = vol_new.copy()
+            vol_old[lat_cells] += a_lat_each * max(1.6 + 0.75 * z_old, 0.15)
+            vol_new[lat_cells] += a_lat_each * max(1.6 + 0.75 * z_now, 0.15)
+        dvol_dt = (vol_new - vol_old) / dt_s
 
         qn = max(float(q_north_m3_s), 90.0)
         q_div = self.diversion_share * qn
@@ -377,10 +389,11 @@ class TransientBranchedSalinity1D:
             q_cross = q_x_net + (0.22 * self.upstream_south_prism_area_m2 * dz_dt if enable_tidal_prism else 0.0)
 
         q_edge: dict[tuple[int, int], float] = {}
+        x_in_continuity = not (sv_flows is not None and self.crossover_in_sv)
         q_cur_no = q_up_no
         for j in range(n_no - 1, -1, -1):
             idx = n_tr + j
-            q_out_seaward = q_cur_no - float(dvol_dt[idx]) - (q_cross if idx == i_no_x else 0.0)
+            q_out_seaward = q_cur_no - float(dvol_dt[idx]) - (q_cross if (x_in_continuity and idx == i_no_x) else 0.0)
             i_sea = (n_tr - 1) if j == 0 else (n_tr + j - 1)
             q_edge[(i_sea, idx)] = q_out_seaward
             q_cur_no = q_out_seaward
@@ -388,7 +401,7 @@ class TransientBranchedSalinity1D:
         q_cur_so = q_up_so
         for j in range(n_so - 1, -1, -1):
             idx = n_tr + n_no + j
-            q_out_seaward = q_cur_so - float(dvol_dt[idx]) + (q_cross if idx == i_so_x else 0.0)
+            q_out_seaward = q_cur_so - float(dvol_dt[idx]) + (q_cross if (x_in_continuity and idx == i_so_x) else 0.0)
             i_sea = (n_tr - 1) if j == 0 else (n_tr + n_no + j - 1)
             q_edge[(i_sea, idx)] = q_out_seaward
             q_cur_so = q_out_seaward
@@ -400,15 +413,18 @@ class TransientBranchedSalinity1D:
             q_cur_tr = q_out_seaward
         q_mouth_seaward = q_cur_tr - float(dvol_dt[0])
 
+        theta = 0.55 if int(self.time_order) >= 2 else 1.0
+        om_th = 1.0 - theta
         mat = np.diag(vol_new / dt_s)
         rhs = (vol_old / dt_s) * self.s_psu.copy()
 
         # Seaward mouth boundary at cell 0 (signed donor upwind + harmonic diffusion):
         t_bc = (area_new[0] * self.k_m2_s[0]) / (0.5 * self.dx_m)
-        mat[0, 0] += t_bc
-        rhs[0] += t_bc * float(s_mouth_psu)
+        mat[0, 0] += theta * t_bc
+        rhs[0] += t_bc * float(s_mouth_psu) - om_th * t_bc * float(self.s_psu[0])
         if q_mouth_seaward >= 0.0:
-            mat[0, 0] += q_mouth_seaward
+            mat[0, 0] += theta * q_mouth_seaward
+            rhs[0] -= om_th * q_mouth_seaward * float(self.s_psu[0])
         else:
             rhs[0] += (-q_mouth_seaward) * float(s_mouth_psu)
 
@@ -417,13 +433,15 @@ class TransientBranchedSalinity1D:
         if q_up_no >= 0.0:
             rhs[idx_no_top] += q_up_no * float(s_north_psu)
         else:
-            mat[idx_no_top, idx_no_top] += (-q_up_no)
+            mat[idx_no_top, idx_no_top] += theta * (-q_up_no)
+            rhs[idx_no_top] -= om_th * (-q_up_no) * float(self.s_psu[idx_no_top])
 
         idx_so_top = n_tr + n_no + n_so - 1
         if q_up_so >= 0.0:
             rhs[idx_so_top] += q_up_so * float(s_south_psu)
         else:
-            mat[idx_so_top, idx_so_top] += (-q_up_so)
+            mat[idx_so_top, idx_so_top] += theta * (-q_up_so)
+            rhs[idx_so_top] -= om_th * (-q_up_so) * float(self.s_psu[idx_so_top])
 
         # Inter-branch crossover link between north (i_no_x) and south (i_so_x):
         l_x = 5600.0
@@ -431,16 +449,42 @@ class TransientBranchedSalinity1D:
         k_x = 95.0 if self.crossover_share > 0.0 else 0.0
         t_x = (a_x * k_x) / l_x
         if self.crossover_share > 0.0:
-            mat[i_no_x, i_no_x] += t_x
-            mat[i_no_x, i_so_x] -= t_x
-            mat[i_so_x, i_so_x] += t_x
-            mat[i_so_x, i_no_x] -= t_x
-            if q_cross >= 0.0:
-                mat[i_no_x, i_no_x] += q_cross
-                mat[i_so_x, i_no_x] -= q_cross
+            mat[i_no_x, i_no_x] += theta * t_x
+            mat[i_no_x, i_so_x] -= theta * t_x
+            mat[i_so_x, i_so_x] += theta * t_x
+            mat[i_so_x, i_no_x] -= theta * t_x
+            if om_th > 0.0:
+                df_x = om_th * t_x * float(self.s_psu[i_no_x] - self.s_psu[i_so_x])
+                rhs[i_no_x] -= df_x
+                rhs[i_so_x] += df_x
+            if x_in_continuity:
+                if q_cross >= 0.0:
+                    mat[i_no_x, i_no_x] += theta * q_cross
+                    mat[i_so_x, i_no_x] -= theta * q_cross
+                    if om_th > 0.0:
+                        af_x = om_th * q_cross * float(self.s_psu[i_no_x])
+                        rhs[i_no_x] -= af_x
+                        rhs[i_so_x] += af_x
+                else:
+                    mat[i_so_x, i_so_x] += theta * (-q_cross)
+                    mat[i_no_x, i_so_x] -= theta * (-q_cross)
+                    if om_th > 0.0:
+                        af_x = om_th * (-q_cross) * float(self.s_psu[i_so_x])
+                        rhs[i_so_x] -= af_x
+                        rhs[i_no_x] += af_x
             else:
-                mat[i_so_x, i_so_x] += (-q_cross)
-                mat[i_no_x, i_so_x] -= (-q_cross)
+                # Continuity already closed at SV port nodes; exchange equal-volume net dilution flux across crossover:
+                q_ex = abs(q_cross)
+                if q_cross >= 0.0:
+                    mat[i_so_x, i_so_x] += theta * q_ex
+                    mat[i_so_x, i_no_x] -= theta * q_ex
+                    if om_th > 0.0:
+                        rhs[i_so_x] += om_th * q_ex * float(self.s_psu[i_no_x] - self.s_psu[i_so_x])
+                else:
+                    mat[i_no_x, i_no_x] += theta * q_ex
+                    mat[i_no_x, i_so_x] -= theta * q_ex
+                    if om_th > 0.0:
+                        rhs[i_no_x] += om_th * q_ex * float(self.s_psu[i_so_x] - self.s_psu[i_no_x])
 
         for idx_e, (i_sea, i_land, _) in enumerate(self.edges):
             qf = q_edge[(i_sea, i_land)]
@@ -448,16 +492,28 @@ class TransientBranchedSalinity1D:
                 0.5 * self.dx_m / max(area_new[i_sea] * self.k_m2_s[i_sea], 1e-3)
                 + 0.5 * self.dx_m / max(area_new[i_land] * self.k_m2_s[i_land], 1e-3)
             )
-            mat[i_sea, i_sea] += tf
-            mat[i_sea, i_land] -= tf
-            mat[i_land, i_land] += tf
-            mat[i_land, i_sea] -= tf
+            mat[i_sea, i_sea] += theta * tf
+            mat[i_sea, i_land] -= theta * tf
+            mat[i_land, i_land] += theta * tf
+            mat[i_land, i_sea] -= theta * tf
+            if om_th > 0.0:
+                df_e = om_th * tf * float(self.s_psu[i_sea] - self.s_psu[i_land])
+                rhs[i_sea] -= df_e
+                rhs[i_land] += df_e
             if qf >= 0.0:
-                mat[i_land, i_land] += qf
-                mat[i_sea, i_land] -= qf
+                mat[i_land, i_land] += theta * qf
+                mat[i_sea, i_land] -= theta * qf
+                if om_th > 0.0:
+                    af_e = om_th * qf * float(self.s_psu[i_land])
+                    rhs[i_land] -= af_e
+                    rhs[i_sea] += af_e
             else:
-                mat[i_sea, i_sea] += (-qf)
-                mat[i_land, i_sea] -= (-qf)
+                mat[i_sea, i_sea] += theta * (-qf)
+                mat[i_land, i_sea] -= theta * (-qf)
+                if om_th > 0.0:
+                    af_e = om_th * (-qf) * float(self.s_psu[i_sea])
+                    rhs[i_sea] -= af_e
+                    rhs[i_land] += af_e
             if tvd_minmod and abs(qf) > 1e-3:
                 # Minmod TVD antidiffusive deferred-correction flux removing 1st-order upwind smearing:
                 af = 0.5 * (float(area_new[i_sea]) + float(area_new[i_land]))

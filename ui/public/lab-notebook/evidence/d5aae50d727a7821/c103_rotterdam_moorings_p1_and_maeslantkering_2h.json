@@ -1,0 +1,1219 @@
+{
+  "campaign": "C103_rotterdam_moorings_p1_and_maeslantkering_2h",
+  "elapsed_wall_s": 802.63,
+  "c103a_wur_aug2022_moorings_vs_ship_casts_24h_audit": {
+    "window_sim": [
+      "2022-07-24",
+      "2022-08-03"
+    ],
+    "window_mooring_eval_24h_utc": [
+      "2022-08-01T00:00:00Z",
+      "2022-08-02T00:00:00Z"
+    ],
+    "ship_survey_window_utc": [
+      "2022-08-01T15:25:27Z",
+      "2022-08-01T17:28:24Z"
+    ],
+    "arm_baseline_kup0": {
+      "arm": "baseline_mwind0p35_kup0",
+      "k_up_01_m_s": 0.0,
+      "ship_19_casts_summary": {
+        "n_ctd_points": 3450,
+        "obs_bottom_mean_psu": 27.81,
+        "p0_bottom_mean_psu": 28.04,
+        "p1_bottom_mean_psu": 28.04,
+        "obs_top_mean_psu": 14.62,
+        "p0_top_mean_psu": 5.4,
+        "p1_top_mean_psu": 5.47,
+        "obs_contrast_psu": 13.19,
+        "p0_contrast_psu": 22.64,
+        "p1_contrast_psu": 22.57,
+        "ctd_2d_p0_rmse_psu": 6.33,
+        "ctd_2d_p1_rmse_psu": 6.06
+      },
+      "wedge_toe_thresholds": {
+        "25_psu_km": {
+          "obs_km": 10.81,
+          "mod_p1_km": 14.96,
+          "error_km": 4.15
+        },
+        "15_psu_km": {
+          "obs_km": 18.85,
+          "mod_p1_km": 20.41,
+          "error_km": 1.56
+        },
+        "10_psu_km": {
+          "obs_km": 25.33,
+          "mod_p1_km": 23.57,
+          "error_km": -1.76
+        },
+        "5_psu_km": {
+          "obs_km": 28.45,
+          "mod_p1_km": 28.45,
+          "error_km": 0.0
+        },
+        "2_psu_km": {
+          "obs_km": 28.45,
+          "mod_p1_km": 28.45,
+          "error_km": 0.0
+        }
+      },
+      "moorings_24h_phase_and_profile_audit": {
+        "mdt_top": {
+          "dist_hvh_km": 13.05,
+          "n_24h": 288,
+          "sensor_mean_depth_rel_m": -4.03,
+          "modeled_cell_bed_m_nap": -17.2,
+          "obs_24h_mean_psu": 11.24,
+          "obs_ship_window_3h_mean_psu": 10.06,
+          "c99e_clamped_3h_snapshot_bias_psu": -5.99,
+          "full24h_p0_mean_psu": 5.6,
+          "full24h_p0_bias_psu": -5.64,
+          "full24h_p0_rmse_psu": 5.88,
+          "full24h_p1_mean_psu": 5.71,
+          "full24h_p1_bias_psu": -5.52,
+          "full24h_p1_rmse_psu": 5.76,
+          "full24h_frac_p1_mean_psu": 6.67,
+          "full24h_frac_p1_bias_psu": -4.56,
+          "full24h_frac_p1_rmse_psu": 4.75,
+          "by_tidal_phase": {
+            "flood_rising": {
+              "n": 55,
+              "obs_mean_psu": 9.22,
+              "p0_mean_psu": 5.85,
+              "p1_mean_psu": 5.92,
+              "p0_bias_psu": -3.37,
+              "p1_bias_psu": -3.3,
+              "p1_rmse_psu": 3.36
+            },
+            "high_water_slack": {
+              "n": 39,
+              "obs_mean_psu": 11.7,
+              "p0_mean_psu": 6.34,
+              "p1_mean_psu": 6.42,
+              "p0_bias_psu": -5.36,
+              "p1_bias_psu": -5.28,
+              "p1_rmse_psu": 5.41
+            },
+            "ebb_falling": {
+              "n": 78,
+              "obs_mean_psu": 13.52,
+              "p0_mean_psu": 6.24,
+              "p1_mean_psu": 6.3,
+              "p0_bias_psu": -7.28,
+              "p1_bias_psu": -7.22,
+              "p1_rmse_psu": 7.33
+            },
+            "low_water_slack": {
+              "n": 116,
+              "obs_mean_psu": 10.5,
+              "p0_mean_psu": 4.8,
+              "p1_mean_psu": 4.98,
+              "p0_bias_psu": -5.71,
+              "p1_bias_psu": -5.52,
+              "p1_rmse_psu": 5.57
+            }
+          }
+        },
+        "mdt_bot": {
+          "dist_hvh_km": 13.05,
+          "n_24h": 288,
+          "sensor_mean_depth_rel_m": -10.55,
+          "modeled_cell_bed_m_nap": -17.2,
+          "obs_24h_mean_psu": 20.89,
+          "obs_ship_window_3h_mean_psu": 17.63,
+          "c99e_clamped_3h_snapshot_bias_psu": 4.61,
+          "full24h_p0_mean_psu": 26.43,
+          "full24h_p0_bias_psu": 5.55,
+          "full24h_p0_rmse_psu": 6.6,
+          "full24h_p1_mean_psu": 22.4,
+          "full24h_p1_bias_psu": 1.51,
+          "full24h_p1_rmse_psu": 3.27,
+          "full24h_frac_p1_mean_psu": 26.36,
+          "full24h_frac_p1_bias_psu": 5.47,
+          "full24h_frac_p1_rmse_psu": 6.28,
+          "by_tidal_phase": {
+            "flood_rising": {
+              "n": 55,
+              "obs_mean_psu": 17.53,
+              "p0_mean_psu": 26.01,
+              "p1_mean_psu": 20.66,
+              "p0_bias_psu": 8.48,
+              "p1_bias_psu": 3.13,
+              "p1_rmse_psu": 3.47
+            },
+            "high_water_slack": {
+              "n": 39,
+              "obs_mean_psu": 19.38,
+              "p0_mean_psu": 26.97,
+              "p1_mean_psu": 23.8,
+              "p0_bias_psu": 7.59,
+              "p1_bias_psu": 4.42,
+              "p1_rmse_psu": 5.6
+            },
+            "ebb_falling": {
+              "n": 78,
+              "obs_mean_psu": 24.35,
+              "p0_mean_psu": 27.71,
+              "p1_mean_psu": 24.75,
+              "p0_bias_psu": 3.36,
+              "p1_bias_psu": 0.4,
+              "p1_rmse_psu": 2.88
+            },
+            "low_water_slack": {
+              "n": 116,
+              "obs_mean_psu": 20.66,
+              "p0_mean_psu": 25.6,
+              "p1_mean_psu": 21.17,
+              "p0_bias_psu": 4.94,
+              "p1_bias_psu": 0.51,
+              "p1_rmse_psu": 2.17
+            }
+          }
+        },
+        "nma_top": {
+          "dist_hvh_km": 17.9,
+          "n_24h": 289,
+          "sensor_mean_depth_rel_m": -4.76,
+          "modeled_cell_bed_m_nap": -17.02,
+          "obs_24h_mean_psu": 8.98,
+          "obs_ship_window_3h_mean_psu": 8.79,
+          "c99e_clamped_3h_snapshot_bias_psu": -7.2,
+          "full24h_p0_mean_psu": 4.68,
+          "full24h_p0_bias_psu": -4.3,
+          "full24h_p0_rmse_psu": 5.11,
+          "full24h_p1_mean_psu": 4.59,
+          "full24h_p1_bias_psu": -4.38,
+          "full24h_p1_rmse_psu": 4.72,
+          "full24h_frac_p1_mean_psu": 5.75,
+          "full24h_frac_p1_bias_psu": -3.22,
+          "full24h_frac_p1_rmse_psu": 3.8,
+          "by_tidal_phase": {
+            "flood_rising": {
+              "n": 55,
+              "obs_mean_psu": 7.65,
+              "p0_mean_psu": 4.91,
+              "p1_mean_psu": 4.21,
+              "p0_bias_psu": -2.74,
+              "p1_bias_psu": -3.44,
+              "p1_rmse_psu": 3.74
+            },
+            "high_water_slack": {
+              "n": 41,
+              "obs_mean_psu": 10.24,
+              "p0_mean_psu": 3.8,
+              "p1_mean_psu": 4.08,
+              "p0_bias_psu": -6.44,
+              "p1_bias_psu": -6.15,
+              "p1_rmse_psu": 6.29
+            },
+            "ebb_falling": {
+              "n": 78,
+              "obs_mean_psu": 10.13,
+              "p0_mean_psu": 4.21,
+              "p1_mean_psu": 4.74,
+              "p0_bias_psu": -5.92,
+              "p1_bias_psu": -5.39,
+              "p1_rmse_psu": 5.49
+            },
+            "low_water_slack": {
+              "n": 115,
+              "obs_mean_psu": 8.38,
+              "p0_mean_psu": 5.2,
+              "p1_mean_psu": 4.86,
+              "p0_bias_psu": -3.18,
+              "p1_bias_psu": -3.52,
+              "p1_rmse_psu": 3.84
+            }
+          }
+        },
+        "nma_bot": {
+          "dist_hvh_km": 17.9,
+          "n_24h": 289,
+          "sensor_mean_depth_rel_m": -11.22,
+          "modeled_cell_bed_m_nap": -17.02,
+          "obs_24h_mean_psu": 15.41,
+          "obs_ship_window_3h_mean_psu": 13.94,
+          "c99e_clamped_3h_snapshot_bias_psu": 6.17,
+          "full24h_p0_mean_psu": 22.4,
+          "full24h_p0_bias_psu": 6.99,
+          "full24h_p0_rmse_psu": 7.7,
+          "full24h_p1_mean_psu": 20.29,
+          "full24h_p1_bias_psu": 4.89,
+          "full24h_p1_rmse_psu": 5.53,
+          "full24h_frac_p1_mean_psu": 23.06,
+          "full24h_frac_p1_bias_psu": 7.65,
+          "full24h_frac_p1_rmse_psu": 7.82,
+          "by_tidal_phase": {
+            "flood_rising": {
+              "n": 55,
+              "obs_mean_psu": 12.97,
+              "p0_mean_psu": 20.93,
+              "p1_mean_psu": 19.05,
+              "p0_bias_psu": 7.96,
+              "p1_bias_psu": 6.08,
+              "p1_rmse_psu": 6.22
+            },
+            "high_water_slack": {
+              "n": 41,
+              "obs_mean_psu": 14.5,
+              "p0_mean_psu": 21.59,
+              "p1_mean_psu": 17.78,
+              "p0_bias_psu": 7.1,
+              "p1_bias_psu": 3.28,
+              "p1_rmse_psu": 4.86
+            },
+            "ebb_falling": {
+              "n": 78,
+              "obs_mean_psu": 17.07,
+              "p0_mean_psu": 23.01,
+              "p1_mean_psu": 20.36,
+              "p0_bias_psu": 5.93,
+              "p1_bias_psu": 3.28,
+              "p1_rmse_psu": 4.24
+            },
+            "low_water_slack": {
+              "n": 115,
+              "obs_mean_psu": 15.76,
+              "p0_mean_psu": 22.97,
+              "p1_mean_psu": 21.74,
+              "p0_bias_psu": 7.21,
+              "p1_bias_psu": 5.98,
+              "p1_rmse_psu": 6.14
+            }
+          }
+        },
+        "eem_top": {
+          "dist_hvh_km": 22.05,
+          "n_24h": 289,
+          "sensor_mean_depth_rel_m": -4.66,
+          "modeled_cell_bed_m_nap": -15.33,
+          "obs_24h_mean_psu": 7.93,
+          "obs_ship_window_3h_mean_psu": 7.94,
+          "c99e_clamped_3h_snapshot_bias_psu": -1.81,
+          "full24h_p0_mean_psu": 6.88,
+          "full24h_p0_bias_psu": -1.05,
+          "full24h_p0_rmse_psu": 4.18,
+          "full24h_p1_mean_psu": 6.22,
+          "full24h_p1_bias_psu": -1.71,
+          "full24h_p1_rmse_psu": 3.24,
+          "full24h_frac_p1_mean_psu": 7.22,
+          "full24h_frac_p1_bias_psu": -0.71,
+          "full24h_frac_p1_rmse_psu": 2.27,
+          "by_tidal_phase": {
+            "flood_rising": {
+              "n": 55,
+              "obs_mean_psu": 7.28,
+              "p0_mean_psu": 8.58,
+              "p1_mean_psu": 6.87,
+              "p0_bias_psu": 1.3,
+              "p1_bias_psu": -0.41,
+              "p1_rmse_psu": 1.38
+            },
+            "high_water_slack": {
+              "n": 42,
+              "obs_mean_psu": 8.12,
+              "p0_mean_psu": 3.61,
+              "p1_mean_psu": 4.6,
+              "p0_bias_psu": -4.51,
+              "p1_bias_psu": -3.52,
+              "p1_rmse_psu": 4.94
+            },
+            "ebb_falling": {
+              "n": 78,
+              "obs_mean_psu": 8.24,
+              "p0_mean_psu": 3.63,
+              "p1_mean_psu": 4.22,
+              "p0_bias_psu": -4.61,
+              "p1_bias_psu": -4.02,
+              "p1_rmse_psu": 4.71
+            },
+            "low_water_slack": {
+              "n": 114,
+              "obs_mean_psu": 7.95,
+              "p0_mean_psu": 9.48,
+              "p1_mean_psu": 7.86,
+              "p0_bias_psu": 1.53,
+              "p1_bias_psu": -0.09,
+              "p1_rmse_psu": 1.27
+            }
+          }
+        },
+        "eem_bot": {
+          "dist_hvh_km": 22.05,
+          "n_24h": 289,
+          "sensor_mean_depth_rel_m": -10.76,
+          "modeled_cell_bed_m_nap": -15.33,
+          "obs_24h_mean_psu": 13.62,
+          "obs_ship_window_3h_mean_psu": 12.72,
+          "c99e_clamped_3h_snapshot_bias_psu": -3.16,
+          "full24h_p0_mean_psu": 11.83,
+          "full24h_p0_bias_psu": -1.78,
+          "full24h_p0_rmse_psu": 4.24,
+          "full24h_p1_mean_psu": 11.53,
+          "full24h_p1_bias_psu": -2.09,
+          "full24h_p1_rmse_psu": 4.02,
+          "full24h_frac_p1_mean_psu": 11.83,
+          "full24h_frac_p1_bias_psu": -1.78,
+          "full24h_frac_p1_rmse_psu": 4.24,
+          "by_tidal_phase": {
+            "flood_rising": {
+              "n": 55,
+              "obs_mean_psu": 14.23,
+              "p0_mean_psu": 8.58,
+              "p1_mean_psu": 8.58,
+              "p0_bias_psu": -5.65,
+              "p1_bias_psu": -5.65,
+              "p1_rmse_psu": 5.79
+            },
+            "high_water_slack": {
+              "n": 42,
+              "obs_mean_psu": 12.61,
+              "p0_mean_psu": 13.88,
+              "p1_mean_psu": 13.31,
+              "p0_bias_psu": 1.28,
+              "p1_bias_psu": 0.71,
+              "p1_rmse_psu": 1.87
+            },
+            "ebb_falling": {
+              "n": 78,
+              "obs_mean_psu": 13.2,
+              "p0_mean_psu": 15.69,
+              "p1_mean_psu": 14.87,
+              "p0_bias_psu": 2.5,
+              "p1_bias_psu": 1.67,
+              "p1_rmse_psu": 2.27
+            },
+            "low_water_slack": {
+              "n": 114,
+              "obs_mean_psu": 13.98,
+              "p0_mean_psu": 10.0,
+              "p1_mean_psu": 10.0,
+              "p0_bias_psu": -3.97,
+              "p1_bias_psu": -3.98,
+              "p1_rmse_psu": 4.47
+            }
+          }
+        },
+        "por_mid": {
+          "dist_hvh_km": 28.45,
+          "n_24h": 240,
+          "sensor_mean_depth_rel_m": -5.9,
+          "modeled_cell_bed_m_nap": -14.03,
+          "obs_24h_mean_psu": 6.56,
+          "obs_ship_window_3h_mean_psu": 6.49,
+          "c99e_clamped_3h_snapshot_bias_psu": -2.79,
+          "full24h_p0_mean_psu": 5.41,
+          "full24h_p0_bias_psu": -1.16,
+          "full24h_p0_rmse_psu": 2.05,
+          "full24h_p1_mean_psu": 5.1,
+          "full24h_p1_bias_psu": -1.47,
+          "full24h_p1_rmse_psu": 1.88,
+          "full24h_frac_p1_mean_psu": 5.86,
+          "full24h_frac_p1_bias_psu": -0.7,
+          "full24h_frac_p1_rmse_psu": 1.21,
+          "by_tidal_phase": {
+            "flood_rising": {
+              "n": 46,
+              "obs_mean_psu": 4.42,
+              "p0_mean_psu": 0.75,
+              "p1_mean_psu": 1.97,
+              "p0_bias_psu": -3.67,
+              "p1_bias_psu": -2.45,
+              "p1_rmse_psu": 2.67
+            },
+            "high_water_slack": {
+              "n": 38,
+              "obs_mean_psu": 7.61,
+              "p0_mean_psu": 6.92,
+              "p1_mean_psu": 6.62,
+              "p0_bias_psu": -0.69,
+              "p1_bias_psu": -0.99,
+              "p1_rmse_psu": 1.81
+            },
+            "ebb_falling": {
+              "n": 64,
+              "obs_mean_psu": 8.05,
+              "p0_mean_psu": 7.38,
+              "p1_mean_psu": 7.25,
+              "p0_bias_psu": -0.68,
+              "p1_bias_psu": -0.81,
+              "p1_rmse_psu": 1.1
+            },
+            "low_water_slack": {
+              "n": 92,
+              "obs_mean_psu": 6.17,
+              "p0_mean_psu": 5.74,
+              "p1_mean_psu": 4.54,
+              "p0_bias_psu": -0.43,
+              "p1_bias_psu": -1.63,
+              "p1_rmse_psu": 1.87
+            }
+          }
+        }
+      },
+      "elapsed_s": 104.53
+    },
+    "arm_upper_mix_kup1e4": {
+      "arm": "upper_mix_mwind0p35_kup1e4",
+      "k_up_01_m_s": 0.0001,
+      "ship_19_casts_summary": {
+        "n_ctd_points": 3450,
+        "obs_bottom_mean_psu": 27.81,
+        "p0_bottom_mean_psu": 28.15,
+        "p1_bottom_mean_psu": 28.15,
+        "obs_top_mean_psu": 14.62,
+        "p0_top_mean_psu": 6.18,
+        "p1_top_mean_psu": 6.26,
+        "obs_contrast_psu": 13.19,
+        "p0_contrast_psu": 21.97,
+        "p1_contrast_psu": 21.9,
+        "ctd_2d_p0_rmse_psu": 6.62,
+        "ctd_2d_p1_rmse_psu": 6.21
+      },
+      "wedge_toe_thresholds": {
+        "25_psu_km": {
+          "obs_km": 10.81,
+          "mod_p1_km": 14.88,
+          "error_km": 4.07
+        },
+        "15_psu_km": {
+          "obs_km": 18.85,
+          "mod_p1_km": 20.26,
+          "error_km": 1.41
+        },
+        "10_psu_km": {
+          "obs_km": 25.33,
+          "mod_p1_km": 23.26,
+          "error_km": -2.07
+        },
+        "5_psu_km": {
+          "obs_km": 28.45,
+          "mod_p1_km": 27.96,
+          "error_km": -0.49
+        },
+        "2_psu_km": {
+          "obs_km": 28.45,
+          "mod_p1_km": 28.45,
+          "error_km": 0.0
+        }
+      },
+      "moorings_24h_phase_and_profile_audit": {
+        "mdt_top": {
+          "dist_hvh_km": 13.05,
+          "n_24h": 288,
+          "sensor_mean_depth_rel_m": -4.03,
+          "modeled_cell_bed_m_nap": -17.2,
+          "obs_24h_mean_psu": 11.24,
+          "obs_ship_window_3h_mean_psu": 10.06,
+          "c99e_clamped_3h_snapshot_bias_psu": -5.53,
+          "full24h_p0_mean_psu": 5.71,
+          "full24h_p0_bias_psu": -5.53,
+          "full24h_p0_rmse_psu": 5.93,
+          "full24h_p1_mean_psu": 5.76,
+          "full24h_p1_bias_psu": -5.47,
+          "full24h_p1_rmse_psu": 5.89,
+          "full24h_frac_p1_mean_psu": 5.89,
+          "full24h_frac_p1_bias_psu": -5.34,
+          "full24h_frac_p1_rmse_psu": 5.76,
+          "by_tidal_phase": {
+            "flood_rising": {
+              "n": 55,
+              "obs_mean_psu": 9.22,
+              "p0_mean_psu": 6.09,
+              "p1_mean_psu": 6.11,
+              "p0_bias_psu": -3.12,
+              "p1_bias_psu": -3.11,
+              "p1_rmse_psu": 3.18
+            },
+            "high_water_slack": {
+              "n": 39,
+              "obs_mean_psu": 11.7,
+              "p0_mean_psu": 6.07,
+              "p1_mean_psu": 6.14,
+              "p0_bias_psu": -5.63,
+              "p1_bias_psu": -5.56,
+              "p1_rmse_psu": 5.83
+            },
+            "ebb_falling": {
+              "n": 78,
+              "obs_mean_psu": 13.52,
+              "p0_mean_psu": 5.67,
+              "p1_mean_psu": 5.74,
+              "p0_bias_psu": -7.85,
+              "p1_bias_psu": -7.78,
+              "p1_rmse_psu": 8.1
+            },
+            "low_water_slack": {
+              "n": 116,
+              "obs_mean_psu": 10.5,
+              "p0_mean_psu": 5.43,
+              "p1_mean_psu": 5.49,
+              "p0_bias_psu": -5.07,
+              "p1_bias_psu": -5.01,
+              "p1_rmse_psu": 5.07
+            }
+          }
+        },
+        "mdt_bot": {
+          "dist_hvh_km": 13.05,
+          "n_24h": 288,
+          "sensor_mean_depth_rel_m": -10.55,
+          "modeled_cell_bed_m_nap": -17.2,
+          "obs_24h_mean_psu": 20.89,
+          "obs_ship_window_3h_mean_psu": 17.63,
+          "c99e_clamped_3h_snapshot_bias_psu": 4.41,
+          "full24h_p0_mean_psu": 26.77,
+          "full24h_p0_bias_psu": 5.88,
+          "full24h_p0_rmse_psu": 6.69,
+          "full24h_p1_mean_psu": 21.8,
+          "full24h_p1_bias_psu": 0.91,
+          "full24h_p1_rmse_psu": 3.14,
+          "full24h_frac_p1_mean_psu": 26.36,
+          "full24h_frac_p1_bias_psu": 5.47,
+          "full24h_frac_p1_rmse_psu": 6.24,
+          "by_tidal_phase": {
+            "flood_rising": {
+              "n": 55,
+              "obs_mean_psu": 17.53,
+              "p0_mean_psu": 25.94,
+              "p1_mean_psu": 19.76,
+              "p0_bias_psu": 8.4,
+              "p1_bias_psu": 2.23,
+              "p1_rmse_psu": 2.92
+            },
+            "high_water_slack": {
+              "n": 39,
+              "obs_mean_psu": 19.38,
+              "p0_mean_psu": 26.91,
+              "p1_mean_psu": 23.35,
+              "p0_bias_psu": 7.53,
+              "p1_bias_psu": 3.97,
+              "p1_rmse_psu": 5.2
+            },
+            "ebb_falling": {
+              "n": 78,
+              "obs_mean_psu": 24.35,
+              "p0_mean_psu": 27.9,
+              "p1_mean_psu": 24.28,
+              "p0_bias_psu": 3.56,
+              "p1_bias_psu": -0.07,
+              "p1_rmse_psu": 2.88
+            },
+            "low_water_slack": {
+              "n": 116,
+              "obs_mean_psu": 20.66,
+              "p0_mean_psu": 26.35,
+              "p1_mean_psu": 20.57,
+              "p0_bias_psu": 5.69,
+              "p1_bias_psu": -0.09,
+              "p1_rmse_psu": 2.39
+            }
+          }
+        },
+        "nma_top": {
+          "dist_hvh_km": 17.9,
+          "n_24h": 289,
+          "sensor_mean_depth_rel_m": -4.76,
+          "modeled_cell_bed_m_nap": -17.02,
+          "obs_24h_mean_psu": 8.98,
+          "obs_ship_window_3h_mean_psu": 8.79,
+          "c99e_clamped_3h_snapshot_bias_psu": -4.01,
+          "full24h_p0_mean_psu": 3.81,
+          "full24h_p0_bias_psu": -5.16,
+          "full24h_p0_rmse_psu": 5.43,
+          "full24h_p1_mean_psu": 3.87,
+          "full24h_p1_bias_psu": -5.1,
+          "full24h_p1_rmse_psu": 5.27,
+          "full24h_frac_p1_mean_psu": 4.36,
+          "full24h_frac_p1_bias_psu": -4.61,
+          "full24h_frac_p1_rmse_psu": 4.91,
+          "by_tidal_phase": {
+            "flood_rising": {
+              "n": 55,
+              "obs_mean_psu": 7.65,
+              "p0_mean_psu": 2.99,
+              "p1_mean_psu": 3.41,
+              "p0_bias_psu": -4.66,
+              "p1_bias_psu": -4.24,
+              "p1_rmse_psu": 4.31
+            },
+            "high_water_slack": {
+              "n": 41,
+              "obs_mean_psu": 10.24,
+              "p0_mean_psu": 4.21,
+              "p1_mean_psu": 4.27,
+              "p0_bias_psu": -6.02,
+              "p1_bias_psu": -5.97,
+              "p1_rmse_psu": 6.11
+            },
+            "ebb_falling": {
+              "n": 78,
+              "obs_mean_psu": 10.13,
+              "p0_mean_psu": 4.65,
+              "p1_mean_psu": 4.82,
+              "p0_bias_psu": -5.48,
+              "p1_bias_psu": -5.31,
+              "p1_rmse_psu": 5.44
+            },
+            "low_water_slack": {
+              "n": 115,
+              "obs_mean_psu": 8.38,
+              "p0_mean_psu": 3.49,
+              "p1_mean_psu": 3.32,
+              "p0_bias_psu": -4.89,
+              "p1_bias_psu": -5.07,
+              "p1_rmse_psu": 5.25
+            }
+          }
+        },
+        "nma_bot": {
+          "dist_hvh_km": 17.9,
+          "n_24h": 289,
+          "sensor_mean_depth_rel_m": -11.22,
+          "modeled_cell_bed_m_nap": -17.02,
+          "obs_24h_mean_psu": 15.41,
+          "obs_ship_window_3h_mean_psu": 13.94,
+          "c99e_clamped_3h_snapshot_bias_psu": 6.16,
+          "full24h_p0_mean_psu": 22.72,
+          "full24h_p0_bias_psu": 7.31,
+          "full24h_p0_rmse_psu": 7.94,
+          "full24h_p1_mean_psu": 19.91,
+          "full24h_p1_bias_psu": 4.51,
+          "full24h_p1_rmse_psu": 5.3,
+          "full24h_frac_p1_mean_psu": 22.99,
+          "full24h_frac_p1_bias_psu": 7.59,
+          "full24h_frac_p1_rmse_psu": 7.75,
+          "by_tidal_phase": {
+            "flood_rising": {
+              "n": 55,
+              "obs_mean_psu": 12.97,
+              "p0_mean_psu": 20.98,
+              "p1_mean_psu": 18.82,
+              "p0_bias_psu": 8.01,
+              "p1_bias_psu": 5.85,
+              "p1_rmse_psu": 6.06
+            },
+            "high_water_slack": {
+              "n": 41,
+              "obs_mean_psu": 14.5,
+              "p0_mean_psu": 22.82,
+              "p1_mean_psu": 16.83,
+              "p0_bias_psu": 8.32,
+              "p1_bias_psu": 2.33,
+              "p1_rmse_psu": 3.96
+            },
+            "ebb_falling": {
+              "n": 78,
+              "obs_mean_psu": 17.07,
+              "p0_mean_psu": 23.63,
+              "p1_mean_psu": 20.06,
+              "p0_bias_psu": 6.56,
+              "p1_bias_psu": 2.98,
+              "p1_rmse_psu": 4.32
+            },
+            "low_water_slack": {
+              "n": 115,
+              "obs_mean_psu": 15.76,
+              "p0_mean_psu": 22.9,
+              "p1_mean_psu": 21.43,
+              "p0_bias_psu": 7.14,
+              "p1_bias_psu": 5.67,
+              "p1_rmse_psu": 5.89
+            }
+          }
+        },
+        "eem_top": {
+          "dist_hvh_km": 22.05,
+          "n_24h": 289,
+          "sensor_mean_depth_rel_m": -4.66,
+          "modeled_cell_bed_m_nap": -15.33,
+          "obs_24h_mean_psu": 7.93,
+          "obs_ship_window_3h_mean_psu": 7.94,
+          "c99e_clamped_3h_snapshot_bias_psu": -1.33,
+          "full24h_p0_mean_psu": 6.49,
+          "full24h_p0_bias_psu": -1.44,
+          "full24h_p0_rmse_psu": 4.1,
+          "full24h_p1_mean_psu": 5.01,
+          "full24h_p1_bias_psu": -2.92,
+          "full24h_p1_rmse_psu": 3.83,
+          "full24h_frac_p1_mean_psu": 5.6,
+          "full24h_frac_p1_bias_psu": -2.33,
+          "full24h_frac_p1_rmse_psu": 3.33,
+          "by_tidal_phase": {
+            "flood_rising": {
+              "n": 55,
+              "obs_mean_psu": 7.28,
+              "p0_mean_psu": 8.53,
+              "p1_mean_psu": 6.34,
+              "p0_bias_psu": 1.25,
+              "p1_bias_psu": -0.94,
+              "p1_rmse_psu": 1.3
+            },
+            "high_water_slack": {
+              "n": 42,
+              "obs_mean_psu": 8.12,
+              "p0_mean_psu": 1.98,
+              "p1_mean_psu": 2.01,
+              "p0_bias_psu": -6.14,
+              "p1_bias_psu": -6.11,
+              "p1_rmse_psu": 6.32
+            },
+            "ebb_falling": {
+              "n": 78,
+              "obs_mean_psu": 8.24,
+              "p0_mean_psu": 3.44,
+              "p1_mean_psu": 3.22,
+              "p0_bias_psu": -4.8,
+              "p1_bias_psu": -5.02,
+              "p1_rmse_psu": 5.22
+            },
+            "low_water_slack": {
+              "n": 114,
+              "obs_mean_psu": 7.95,
+              "p0_mean_psu": 9.26,
+              "p1_mean_psu": 6.69,
+              "p0_bias_psu": 1.31,
+              "p1_bias_psu": -1.26,
+              "p1_rmse_psu": 1.72
+            }
+          }
+        },
+        "eem_bot": {
+          "dist_hvh_km": 22.05,
+          "n_24h": 289,
+          "sensor_mean_depth_rel_m": -10.76,
+          "modeled_cell_bed_m_nap": -15.33,
+          "obs_24h_mean_psu": 13.62,
+          "obs_ship_window_3h_mean_psu": 12.72,
+          "c99e_clamped_3h_snapshot_bias_psu": -3.3,
+          "full24h_p0_mean_psu": 11.67,
+          "full24h_p0_bias_psu": -1.95,
+          "full24h_p0_rmse_psu": 4.24,
+          "full24h_p1_mean_psu": 11.29,
+          "full24h_p1_bias_psu": -2.32,
+          "full24h_p1_rmse_psu": 4.02,
+          "full24h_frac_p1_mean_psu": 11.67,
+          "full24h_frac_p1_bias_psu": -1.95,
+          "full24h_frac_p1_rmse_psu": 4.24,
+          "by_tidal_phase": {
+            "flood_rising": {
+              "n": 55,
+              "obs_mean_psu": 14.23,
+              "p0_mean_psu": 8.53,
+              "p1_mean_psu": 8.53,
+              "p0_bias_psu": -5.7,
+              "p1_bias_psu": -5.7,
+              "p1_rmse_psu": 5.84
+            },
+            "high_water_slack": {
+              "n": 42,
+              "obs_mean_psu": 12.61,
+              "p0_mean_psu": 13.59,
+              "p1_mean_psu": 12.76,
+              "p0_bias_psu": 0.99,
+              "p1_bias_psu": 0.15,
+              "p1_rmse_psu": 1.68
+            },
+            "ebb_falling": {
+              "n": 78,
+              "obs_mean_psu": 13.2,
+              "p0_mean_psu": 15.49,
+              "p1_mean_psu": 14.54,
+              "p0_bias_psu": 2.3,
+              "p1_bias_psu": 1.35,
+              "p1_rmse_psu": 2.0
+            },
+            "low_water_slack": {
+              "n": 114,
+              "obs_mean_psu": 13.98,
+              "p0_mean_psu": 9.86,
+              "p1_mean_psu": 9.86,
+              "p0_bias_psu": -4.12,
+              "p1_bias_psu": -4.12,
+              "p1_rmse_psu": 4.56
+            }
+          }
+        },
+        "por_mid": {
+          "dist_hvh_km": 28.45,
+          "n_24h": 240,
+          "sensor_mean_depth_rel_m": -5.9,
+          "modeled_cell_bed_m_nap": -14.03,
+          "obs_24h_mean_psu": 6.56,
+          "obs_ship_window_3h_mean_psu": 6.49,
+          "c99e_clamped_3h_snapshot_bias_psu": -3.0,
+          "full24h_p0_mean_psu": 5.13,
+          "full24h_p0_bias_psu": -1.43,
+          "full24h_p0_rmse_psu": 2.32,
+          "full24h_p1_mean_psu": 4.48,
+          "full24h_p1_bias_psu": -2.09,
+          "full24h_p1_rmse_psu": 2.34,
+          "full24h_frac_p1_mean_psu": 5.51,
+          "full24h_frac_p1_bias_psu": -1.06,
+          "full24h_frac_p1_rmse_psu": 1.42,
+          "by_tidal_phase": {
+            "flood_rising": {
+              "n": 46,
+              "obs_mean_psu": 4.42,
+              "p0_mean_psu": 0.56,
+              "p1_mean_psu": 1.52,
+              "p0_bias_psu": -3.86,
+              "p1_bias_psu": -2.89,
+              "p1_rmse_psu": 2.99
+            },
+            "high_water_slack": {
+              "n": 38,
+              "obs_mean_psu": 7.61,
+              "p0_mean_psu": 6.71,
+              "p1_mean_psu": 5.72,
+              "p0_bias_psu": -0.89,
+              "p1_bias_psu": -1.89,
+              "p1_rmse_psu": 2.28
+            },
+            "ebb_falling": {
+              "n": 64,
+              "obs_mean_psu": 8.05,
+              "p0_mean_psu": 7.28,
+              "p1_mean_psu": 6.25,
+              "p0_bias_psu": -0.77,
+              "p1_bias_psu": -1.81,
+              "p1_rmse_psu": 1.96
+            },
+            "low_water_slack": {
+              "n": 92,
+              "obs_mean_psu": 6.17,
+              "p0_mean_psu": 5.27,
+              "p1_mean_psu": 4.21,
+              "p0_bias_psu": -0.9,
+              "p1_bias_psu": -1.97,
+              "p1_rmse_psu": 2.23
+            }
+          }
+        }
+      },
+      "elapsed_s": 101.6
+    },
+    "elapsed_wall_s": 215.23
+  },
+  "c103b_lekhaven_p1_profile_two_windows": {
+    "nov2026_14day": {
+      "window_start": "2026-11-23",
+      "days": 14.0,
+      "control_1d_sobek_62ch_summary_mg_l": {
+        "median_rmse": 557.5,
+        "median_rmse_windy": 352.5,
+        "median_rmse_calm": 614.5,
+        "median_willmott": 0.47,
+        "median_stratification_rmse": 447.0
+      },
+      "promoted_partition_exch7p2e6": {
+        "inland_ifaces_m_nap": [
+          -4.25,
+          -9.25
+        ],
+        "exchange_coeff": 7.2e-06,
+        "p0_slab_operator": {
+          "regional_5station_median_rmse_mg_l": 521.5,
+          "regional_5station_windy_median_rmse_mg_l": 370.5,
+          "regional_5station_calm_median_rmse_mg_l": 582.5,
+          "block_sites_median_rmse_mg_l": 556.0,
+          "lekhaven_upper_250cm_rmse_mg_l": 873.27,
+          "lekhaven_upper_250cm_bias_mg_l": -667.1,
+          "lekhaven_deep_700cm_rmse_mg_l": 707.25,
+          "lekhaven_deep_700cm_bias_mg_l": -117.58,
+          "lekhaven_obs_mean_contrast_mg_l": 295.55,
+          "lekhaven_mod_mean_contrast_mg_l": 845.07,
+          "lekhaven_hourly_contrast_rmse_mg_l": 1159.52,
+          "lekhaven_centered_contrast_rmse_mg_l": 1021.03,
+          "n_paired_samples": 2017
+        },
+        "p1_monotone_profile_operator": {
+          "regional_5station_median_rmse_mg_l": 518.5,
+          "regional_5station_windy_median_rmse_mg_l": 370.5,
+          "regional_5station_calm_median_rmse_mg_l": 519.0,
+          "block_sites_median_rmse_mg_l": 550.0,
+          "lekhaven_upper_250cm_rmse_mg_l": 796.04,
+          "lekhaven_upper_250cm_bias_mg_l": -619.26,
+          "lekhaven_deep_700cm_rmse_mg_l": 549.68,
+          "lekhaven_deep_700cm_bias_mg_l": -106.16,
+          "lekhaven_obs_mean_contrast_mg_l": 295.55,
+          "lekhaven_mod_mean_contrast_mg_l": 808.66,
+          "lekhaven_hourly_contrast_rmse_mg_l": 939.1,
+          "lekhaven_centered_contrast_rmse_mg_l": 786.53,
+          "n_paired_samples": 2017
+        }
+      },
+      "promoted_partition_exch1p05e5": {
+        "inland_ifaces_m_nap": [
+          -4.25,
+          -9.25
+        ],
+        "exchange_coeff": 1.05e-05,
+        "p0_slab_operator": {
+          "regional_5station_median_rmse_mg_l": 513.5,
+          "regional_5station_windy_median_rmse_mg_l": 327.0,
+          "regional_5station_calm_median_rmse_mg_l": 560.5,
+          "block_sites_median_rmse_mg_l": 548.0,
+          "lekhaven_upper_250cm_rmse_mg_l": 889.17,
+          "lekhaven_upper_250cm_bias_mg_l": -653.23,
+          "lekhaven_deep_700cm_rmse_mg_l": 596.82,
+          "lekhaven_deep_700cm_bias_mg_l": -117.39,
+          "lekhaven_obs_mean_contrast_mg_l": 295.55,
+          "lekhaven_mod_mean_contrast_mg_l": 831.39,
+          "lekhaven_hourly_contrast_rmse_mg_l": 1068.79,
+          "lekhaven_centered_contrast_rmse_mg_l": 924.76,
+          "n_paired_samples": 2017
+        },
+        "p1_monotone_profile_operator": {
+          "regional_5station_median_rmse_mg_l": 470.5,
+          "regional_5station_windy_median_rmse_mg_l": 328.5,
+          "regional_5station_calm_median_rmse_mg_l": 499.5,
+          "block_sites_median_rmse_mg_l": 479.0,
+          "lekhaven_upper_250cm_rmse_mg_l": 783.22,
+          "lekhaven_upper_250cm_bias_mg_l": -602.59,
+          "lekhaven_deep_700cm_rmse_mg_l": 462.3,
+          "lekhaven_deep_700cm_bias_mg_l": -129.41,
+          "lekhaven_obs_mean_contrast_mg_l": 295.55,
+          "lekhaven_mod_mean_contrast_mg_l": 768.73,
+          "lekhaven_hourly_contrast_rmse_mg_l": 824.64,
+          "lekhaven_centered_contrast_rmse_mg_l": 675.37,
+          "n_paired_samples": 2017
+        }
+      },
+      "arm8_reference_partition_exch7p2e6": {
+        "inland_ifaces_m_nap": [
+          -3.5,
+          -6.75
+        ],
+        "exchange_coeff": 7.2e-06,
+        "p0_slab_operator": {
+          "regional_5station_median_rmse_mg_l": 573.5,
+          "regional_5station_windy_median_rmse_mg_l": 424.5,
+          "regional_5station_calm_median_rmse_mg_l": 636.5,
+          "block_sites_median_rmse_mg_l": 612.0,
+          "lekhaven_upper_250cm_rmse_mg_l": 904.45,
+          "lekhaven_upper_250cm_bias_mg_l": -711.36,
+          "lekhaven_deep_700cm_rmse_mg_l": 1254.45,
+          "lekhaven_deep_700cm_bias_mg_l": -882.69,
+          "lekhaven_obs_mean_contrast_mg_l": 295.55,
+          "lekhaven_mod_mean_contrast_mg_l": 124.22,
+          "lekhaven_hourly_contrast_rmse_mg_l": 502.15,
+          "lekhaven_centered_contrast_rmse_mg_l": 472.02,
+          "n_paired_samples": 2017
+        },
+        "p1_monotone_profile_operator": {
+          "regional_5station_median_rmse_mg_l": 573.0,
+          "regional_5station_windy_median_rmse_mg_l": 425.0,
+          "regional_5station_calm_median_rmse_mg_l": 636.0,
+          "block_sites_median_rmse_mg_l": 611.0,
+          "lekhaven_upper_250cm_rmse_mg_l": 904.77,
+          "lekhaven_upper_250cm_bias_mg_l": -712.4,
+          "lekhaven_deep_700cm_rmse_mg_l": 1242.34,
+          "lekhaven_deep_700cm_bias_mg_l": -880.7,
+          "lekhaven_obs_mean_contrast_mg_l": 295.55,
+          "lekhaven_mod_mean_contrast_mg_l": 127.26,
+          "lekhaven_hourly_contrast_rmse_mg_l": 484.12,
+          "lekhaven_centered_contrast_rmse_mg_l": 453.93,
+          "n_paired_samples": 2017
+        }
+      },
+      "elapsed_s": 393.8
+    },
+    "oct2022_drought_14day": {
+      "window_start": "2022-10-01",
+      "days": 14.0,
+      "control_1d_sobek_62ch_summary_mg_l": {
+        "median_rmse": 889.0,
+        "median_rmse_windy": 869.0,
+        "median_rmse_calm": 920.0,
+        "median_willmott": 0.52,
+        "median_stratification_rmse": 403.0
+      },
+      "promoted_partition_exch7p2e6": {
+        "inland_ifaces_m_nap": [
+          -4.25,
+          -9.25
+        ],
+        "exchange_coeff": 7.2e-06,
+        "p0_slab_operator": {
+          "regional_5station_median_rmse_mg_l": 1183.0,
+          "regional_5station_windy_median_rmse_mg_l": 1212.0,
+          "regional_5station_calm_median_rmse_mg_l": 1166.0,
+          "block_sites_median_rmse_mg_l": 1183.0,
+          "lekhaven_upper_250cm_rmse_mg_l": 1180.46,
+          "lekhaven_upper_250cm_bias_mg_l": -1009.74,
+          "lekhaven_deep_700cm_rmse_mg_l": 1238.9,
+          "lekhaven_deep_700cm_bias_mg_l": 98.02,
+          "lekhaven_obs_mean_contrast_mg_l": 286.95,
+          "lekhaven_mod_mean_contrast_mg_l": 1394.71,
+          "lekhaven_hourly_contrast_rmse_mg_l": 1841.63,
+          "lekhaven_centered_contrast_rmse_mg_l": 1471.21,
+          "n_paired_samples": 2017
+        },
+        "p1_monotone_profile_operator": {
+          "regional_5station_median_rmse_mg_l": 882.0,
+          "regional_5station_windy_median_rmse_mg_l": 893.0,
+          "regional_5station_calm_median_rmse_mg_l": 751.0,
+          "block_sites_median_rmse_mg_l": 882.0,
+          "lekhaven_upper_250cm_rmse_mg_l": 1089.85,
+          "lekhaven_upper_250cm_bias_mg_l": -968.95,
+          "lekhaven_deep_700cm_rmse_mg_l": 942.18,
+          "lekhaven_deep_700cm_bias_mg_l": 314.53,
+          "lekhaven_obs_mean_contrast_mg_l": 286.95,
+          "lekhaven_mod_mean_contrast_mg_l": 1570.43,
+          "lekhaven_hourly_contrast_rmse_mg_l": 1649.49,
+          "lekhaven_centered_contrast_rmse_mg_l": 1036.09,
+          "n_paired_samples": 2017
+        }
+      },
+      "promoted_partition_exch1p05e5": {
+        "inland_ifaces_m_nap": [
+          -4.25,
+          -9.25
+        ],
+        "exchange_coeff": 1.05e-05,
+        "p0_slab_operator": {
+          "regional_5station_median_rmse_mg_l": 1182.0,
+          "regional_5station_windy_median_rmse_mg_l": 1207.0,
+          "regional_5station_calm_median_rmse_mg_l": 1168.0,
+          "block_sites_median_rmse_mg_l": 1182.0,
+          "lekhaven_upper_250cm_rmse_mg_l": 1179.8,
+          "lekhaven_upper_250cm_bias_mg_l": -1009.91,
+          "lekhaven_deep_700cm_rmse_mg_l": 1234.69,
+          "lekhaven_deep_700cm_bias_mg_l": 57.94,
+          "lekhaven_obs_mean_contrast_mg_l": 286.95,
+          "lekhaven_mod_mean_contrast_mg_l": 1354.79,
+          "lekhaven_hourly_contrast_rmse_mg_l": 1814.66,
+          "lekhaven_centered_contrast_rmse_mg_l": 1467.2,
+          "n_paired_samples": 2017
+        },
+        "p1_monotone_profile_operator": {
+          "regional_5station_median_rmse_mg_l": 888.0,
+          "regional_5station_windy_median_rmse_mg_l": 895.0,
+          "regional_5station_calm_median_rmse_mg_l": 772.0,
+          "block_sites_median_rmse_mg_l": 888.0,
+          "lekhaven_upper_250cm_rmse_mg_l": 1097.57,
+          "lekhaven_upper_250cm_bias_mg_l": -974.92,
+          "lekhaven_deep_700cm_rmse_mg_l": 925.57,
+          "lekhaven_deep_700cm_bias_mg_l": 278.06,
+          "lekhaven_obs_mean_contrast_mg_l": 286.95,
+          "lekhaven_mod_mean_contrast_mg_l": 1539.93,
+          "lekhaven_hourly_contrast_rmse_mg_l": 1625.85,
+          "lekhaven_centered_contrast_rmse_mg_l": 1036.07,
+          "n_paired_samples": 2017
+        }
+      },
+      "arm8_reference_partition_exch7p2e6": {
+        "inland_ifaces_m_nap": [
+          -3.5,
+          -6.75
+        ],
+        "exchange_coeff": 7.2e-06,
+        "p0_slab_operator": {
+          "regional_5station_median_rmse_mg_l": 1163.0,
+          "regional_5station_windy_median_rmse_mg_l": 1145.0,
+          "regional_5station_calm_median_rmse_mg_l": 1173.0,
+          "block_sites_median_rmse_mg_l": 1163.0,
+          "lekhaven_upper_250cm_rmse_mg_l": 1160.72,
+          "lekhaven_upper_250cm_bias_mg_l": -1031.65,
+          "lekhaven_deep_700cm_rmse_mg_l": 1273.04,
+          "lekhaven_deep_700cm_bias_mg_l": -1038.01,
+          "lekhaven_obs_mean_contrast_mg_l": 286.95,
+          "lekhaven_mod_mean_contrast_mg_l": 280.59,
+          "lekhaven_hourly_contrast_rmse_mg_l": 476.1,
+          "lekhaven_centered_contrast_rmse_mg_l": 476.05,
+          "n_paired_samples": 2017
+        },
+        "p1_monotone_profile_operator": {
+          "regional_5station_median_rmse_mg_l": 1157.0,
+          "regional_5station_windy_median_rmse_mg_l": 1140.0,
+          "regional_5station_calm_median_rmse_mg_l": 1162.0,
+          "block_sites_median_rmse_mg_l": 1157.0,
+          "lekhaven_upper_250cm_rmse_mg_l": 1154.36,
+          "lekhaven_upper_250cm_bias_mg_l": -1032.86,
+          "lekhaven_deep_700cm_rmse_mg_l": 1253.98,
+          "lekhaven_deep_700cm_bias_mg_l": -1053.91,
+          "lekhaven_obs_mean_contrast_mg_l": 286.95,
+          "lekhaven_mod_mean_contrast_mg_l": 265.89,
+          "lekhaven_hourly_contrast_rmse_mg_l": 386.99,
+          "lekhaven_centered_contrast_rmse_mg_l": 386.42,
+          "n_paired_samples": 2017
+        }
+      },
+      "elapsed_s": 408.81
+    }
+  },
+  "c103c_storm_pia_maeslantkering_2hr_sinking_and_wind_setup": {
+    "event": "Storm_Pia_21_22_Dec_2023_Maeslantkering_2Hour_Ballasting_Factorial",
+    "hoek_van_holland_obs_peak_m_nap": 3.13,
+    "knmi_max_hourly_wind_m_s": 15.97,
+    "knmi_max_1d_rotterdam_wind_setup_cm": 7.3,
+    "maeslant_closings_triggered": 1,
+    "sinking_window_steps_recorded": 11,
+    "flood_volume_admitted_during_2hr_ballasting_million_m3": 58.57,
+    "stations": {
+      "maassluis": {
+        "fetch_from_barrier_km": 9.5,
+        "obs_peak_m_nap": 2.25,
+        "arm1_open_barrier_peak_m_nap": 2.858,
+        "arm2_instant_shutoff_peak_m_nap": 1.946,
+        "arm2_instant_peak_error_cm": -30.4,
+        "arm2_instant_rmse_m": 0.144,
+        "arm3_2hr_sinking_peak_m_nap": 2.391,
+        "arm3_2hr_sinking_peak_error_cm": 14.1,
+        "arm3_2hr_sinking_rmse_m": 0.098,
+        "arm4_2hr_sinking_plus_wind_setup_peak_m_nap": 2.409,
+        "arm4_2hr_sinking_plus_wind_peak_error_cm": 15.9,
+        "arm4_2hr_sinking_plus_wind_rmse_m": 0.096,
+        "surge_protection_vs_open_m": 0.449
+      },
+      "vlaardingen": {
+        "fetch_from_barrier_km": 18.5,
+        "obs_peak_m_nap": 2.38,
+        "arm1_open_barrier_peak_m_nap": 2.819,
+        "arm2_instant_shutoff_peak_m_nap": 1.824,
+        "arm2_instant_peak_error_cm": -55.6,
+        "arm2_instant_rmse_m": 0.174,
+        "arm3_2hr_sinking_peak_m_nap": 2.37,
+        "arm3_2hr_sinking_peak_error_cm": -1.0,
+        "arm3_2hr_sinking_rmse_m": 0.132,
+        "arm4_2hr_sinking_plus_wind_setup_peak_m_nap": 2.409,
+        "arm4_2hr_sinking_plus_wind_peak_error_cm": 2.9,
+        "arm4_2hr_sinking_plus_wind_rmse_m": 0.123,
+        "surge_protection_vs_open_m": 0.41
+      },
+      "rotterdam.nieuwemaas.boerengat": {
+        "fetch_from_barrier_km": 29.5,
+        "obs_peak_m_nap": 2.44,
+        "arm1_open_barrier_peak_m_nap": 2.77,
+        "arm2_instant_shutoff_peak_m_nap": 1.837,
+        "arm2_instant_peak_error_cm": -60.3,
+        "arm2_instant_rmse_m": 0.204,
+        "arm3_2hr_sinking_peak_m_nap": 2.342,
+        "arm3_2hr_sinking_peak_error_cm": -9.8,
+        "arm3_2hr_sinking_rmse_m": 0.169,
+        "arm4_2hr_sinking_plus_wind_setup_peak_m_nap": 2.411,
+        "arm4_2hr_sinking_plus_wind_peak_error_cm": -2.9,
+        "arm4_2hr_sinking_plus_wind_rmse_m": 0.153,
+        "surge_protection_vs_open_m": 0.359
+      },
+      "dordrecht.oudemaas.benedenmerwede": {
+        "fetch_from_barrier_km": 36.0,
+        "obs_peak_m_nap": 1.97,
+        "arm1_open_barrier_peak_m_nap": 2.199,
+        "arm2_instant_shutoff_peak_m_nap": 1.603,
+        "arm2_instant_peak_error_cm": -36.7,
+        "arm2_instant_rmse_m": 0.411,
+        "arm3_2hr_sinking_peak_m_nap": 1.839,
+        "arm3_2hr_sinking_peak_error_cm": -13.1,
+        "arm3_2hr_sinking_rmse_m": 0.395,
+        "arm4_2hr_sinking_plus_wind_setup_peak_m_nap": 1.926,
+        "arm4_2hr_sinking_plus_wind_peak_error_cm": -4.4,
+        "arm4_2hr_sinking_plus_wind_rmse_m": 0.369,
+        "surge_protection_vs_open_m": 0.273
+      }
+    },
+    "elapsed_s": 43.52
+  }
+}

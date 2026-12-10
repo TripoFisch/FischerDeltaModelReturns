@@ -1,0 +1,252 @@
+{
+  "campaign": "C101_dairy_creek_hydraulic_structures_and_2d_drifters",
+  "elapsed_wall_s": 88.63,
+  "c101a_dairy_creek_feb1996_five_structure_comparison": {
+    "window": "1996-02-06..1996-02-18 (48-h spin-up from 1996-02-04)",
+    "note_on_v161_diagnostic": "In v1.6.1 C99A, open DatedCulvert returned [0.0, ...] (removing the gate structure) while Dairy Creek borrowed 150-200 m wide Lake River cross-sections, passing 1,537.1 m3/s (which would imply an unphysical 20.0 m/s if forced through 77 m2). With surveyed Dairy Creek sections and standing hydraulic structures ([1.0, ...]), velocities and discharges obey subcritical culvert/weir/bridge hydraulics.",
+    "arms": {
+      "era1_twin_12ft_culverts_plus_road_overtop": {
+        "max_abs_total_crossing_flow_m3_s": 147.948,
+        "max_abs_culvert_or_bridge_opening_flow_m3_s": 37.143,
+        "max_abs_road_overtopping_flow_m3_s": 117.625,
+        "peak_opening_effective_wetted_area_m2": 21.01,
+        "peak_opening_section_avg_speed_m_s": 1.768,
+        "at_peak_crossing_columbia_vs_lake_head_m_navd88": [
+          8.742,
+          8.466,
+          8.362
+        ],
+        "sturgeon_lake_peak_stage_m_navd88": 8.378,
+        "sturgeon_lake_max_storage_rate_m3_s": 369.33,
+        "gilbert_river_peak_abs_flow_m3_s": 339.58,
+        "multnomah_channel_peak_flow_m3_s": 2378.1,
+        "multnomah_mean_share_of_willamette_pct": 25.75,
+        "portland_mod_crest_m_navd88": 9.036,
+        "vancouver_mod_crest_m_navd88": 8.987,
+        "port_westward_peak_flow_m3_s": 26106.2,
+        "port_westward_obs_daily_peak_m3_s": 24465.8,
+        "port_westward_peak_err_pct": 6.705
+      },
+      "era1_twin_12ft_culverts_no_overtop": {
+        "max_abs_total_crossing_flow_m3_s": 37.186,
+        "max_abs_culvert_or_bridge_opening_flow_m3_s": 37.186,
+        "max_abs_road_overtopping_flow_m3_s": 0.0,
+        "peak_opening_effective_wetted_area_m2": 21.01,
+        "peak_opening_section_avg_speed_m_s": 1.77,
+        "at_peak_crossing_columbia_vs_lake_head_m_navd88": [
+          6.888,
+          6.473,
+          6.453
+        ],
+        "sturgeon_lake_peak_stage_m_navd88": 8.3671,
+        "sturgeon_lake_max_storage_rate_m3_s": 369.33,
+        "gilbert_river_peak_abs_flow_m3_s": 339.58,
+        "multnomah_channel_peak_flow_m3_s": 2400.17,
+        "multnomah_mean_share_of_willamette_pct": 25.86,
+        "portland_mod_crest_m_navd88": 9.039,
+        "vancouver_mod_crest_m_navd88": 8.991,
+        "port_westward_peak_flow_m3_s": 26105.5,
+        "port_westward_obs_daily_peak_m3_s": 24465.8,
+        "port_westward_peak_err_pct": 6.702
+      },
+      "era2_plugged_culverts_no_overtop": {
+        "max_abs_total_crossing_flow_m3_s": 0.0,
+        "max_abs_culvert_or_bridge_opening_flow_m3_s": 0.0,
+        "max_abs_road_overtopping_flow_m3_s": 0.0,
+        "peak_opening_effective_wetted_area_m2": 0.0,
+        "peak_opening_section_avg_speed_m_s": 0.0,
+        "at_peak_crossing_columbia_vs_lake_head_m_navd88": [
+          4.294,
+          3.93,
+          3.931
+        ],
+        "sturgeon_lake_peak_stage_m_navd88": 8.364,
+        "sturgeon_lake_max_storage_rate_m3_s": 367.19,
+        "gilbert_river_peak_abs_flow_m3_s": 370.47,
+        "multnomah_channel_peak_flow_m3_s": 2407.17,
+        "multnomah_mean_share_of_willamette_pct": 25.96,
+        "portland_mod_crest_m_navd88": 9.04,
+        "vancouver_mod_crest_m_navd88": 8.992,
+        "port_westward_peak_flow_m3_s": 26105.5,
+        "port_westward_obs_daily_peak_m3_s": 24465.8,
+        "port_westward_peak_err_pct": 6.702
+      },
+      "era2_plugged_culverts_with_road_overtop": {
+        "max_abs_total_crossing_flow_m3_s": 124.563,
+        "max_abs_culvert_or_bridge_opening_flow_m3_s": 0.0,
+        "max_abs_road_overtopping_flow_m3_s": 124.563,
+        "peak_opening_effective_wetted_area_m2": 0.0,
+        "peak_opening_section_avg_speed_m_s": 0.0,
+        "at_peak_crossing_columbia_vs_lake_head_m_navd88": [
+          8.743,
+          8.433,
+          8.359
+        ],
+        "sturgeon_lake_peak_stage_m_navd88": 8.3756,
+        "sturgeon_lake_max_storage_rate_m3_s": 367.19,
+        "gilbert_river_peak_abs_flow_m3_s": 370.47,
+        "multnomah_channel_peak_flow_m3_s": 2382.78,
+        "multnomah_mean_share_of_willamette_pct": 25.84,
+        "portland_mod_crest_m_navd88": 9.036,
+        "vancouver_mod_crest_m_navd88": 8.988,
+        "port_westward_peak_flow_m3_s": 26106.4,
+        "port_westward_obs_daily_peak_m3_s": 24465.8,
+        "port_westward_peak_err_pct": 6.706
+      },
+      "era3_modern_2018_usace_bridge_14x5p5m": {
+        "max_abs_total_crossing_flow_m3_s": 211.234,
+        "max_abs_culvert_or_bridge_opening_flow_m3_s": 119.529,
+        "max_abs_road_overtopping_flow_m3_s": 91.706,
+        "peak_opening_effective_wetted_area_m2": 77.0,
+        "peak_opening_section_avg_speed_m_s": 1.552,
+        "at_peak_crossing_columbia_vs_lake_head_m_navd88": [
+          8.729,
+          8.559,
+          8.353
+        ],
+        "sturgeon_lake_peak_stage_m_navd88": 8.378,
+        "sturgeon_lake_max_storage_rate_m3_s": 369.33,
+        "gilbert_river_peak_abs_flow_m3_s": 339.58,
+        "multnomah_channel_peak_flow_m3_s": 2378.1,
+        "multnomah_mean_share_of_willamette_pct": 25.61,
+        "portland_mod_crest_m_navd88": 9.036,
+        "vancouver_mod_crest_m_navd88": 8.987,
+        "port_westward_peak_flow_m3_s": 26106.2,
+        "port_westward_obs_daily_peak_m3_s": 24465.8,
+        "port_westward_peak_err_pct": 6.705
+      }
+    },
+    "lake_crest_differences_vs_plugged_no_overtop_m": {
+      "era1_twin_12ft_culverts_plus_road_overtop": 0.014,
+      "era1_twin_12ft_culverts_no_overtop": 0.0031,
+      "era2_plugged_culverts_no_overtop": 0.0,
+      "era2_plugged_culverts_with_road_overtop": 0.0116,
+      "era3_modern_2018_usace_bridge_14x5p5m": 0.014
+    }
+  },
+  "c101b_columbia_drifters_2d_euclidean_audit": {
+    "dataset": "USGS 2013 Mouth of the Columbia River (MCR13) GPS Surf-Zone & Jetty Drifters (CMGDS 41047)",
+    "matched_10track_2d_euclidean_curve": {
+      "0.5h": {
+        "n_tracks": 10,
+        "sturgeon_win_tracks": 0,
+        "win_fraction": "0/10",
+        "track_mean_2d_distance_err_km": {
+          "sturgeon": 0.876,
+          "persistence": 0.127
+        },
+        "track_mean_2d_skill_gain_pct": -592.0,
+        "deployment_mean_2d_distance_err_km": {
+          "sturgeon": 1.755,
+          "persistence": 0.307
+        },
+        "deployment_mean_2d_skill_gain_pct": -470.9
+      },
+      "1.0h": {
+        "n_tracks": 10,
+        "sturgeon_win_tracks": 0,
+        "win_fraction": "0/10",
+        "track_mean_2d_distance_err_km": {
+          "sturgeon": 1.687,
+          "persistence": 0.672
+        },
+        "track_mean_2d_skill_gain_pct": -150.8,
+        "deployment_mean_2d_distance_err_km": {
+          "sturgeon": 3.586,
+          "persistence": 1.648
+        },
+        "deployment_mean_2d_skill_gain_pct": -117.6
+      },
+      "1.5h": {
+        "n_tracks": 10,
+        "sturgeon_win_tracks": 3,
+        "win_fraction": "3/10",
+        "track_mean_2d_distance_err_km": {
+          "sturgeon": 1.916,
+          "persistence": 1.464
+        },
+        "track_mean_2d_skill_gain_pct": -30.9,
+        "deployment_mean_2d_distance_err_km": {
+          "sturgeon": 3.754,
+          "persistence": 2.739
+        },
+        "deployment_mean_2d_skill_gain_pct": -37.0
+      },
+      "2.0h": {
+        "n_tracks": 10,
+        "sturgeon_win_tracks": 7,
+        "win_fraction": "7/10",
+        "track_mean_2d_distance_err_km": {
+          "sturgeon": 1.89,
+          "persistence": 2.605
+        },
+        "track_mean_2d_skill_gain_pct": 27.5,
+        "deployment_mean_2d_distance_err_km": {
+          "sturgeon": 3.196,
+          "persistence": 4.688
+        },
+        "deployment_mean_2d_skill_gain_pct": 31.8
+      },
+      "2.5h": {
+        "n_tracks": 10,
+        "sturgeon_win_tracks": 8,
+        "win_fraction": "8/10",
+        "track_mean_2d_distance_err_km": {
+          "sturgeon": 2.273,
+          "persistence": 4.206
+        },
+        "track_mean_2d_skill_gain_pct": 46.0,
+        "deployment_mean_2d_distance_err_km": {
+          "sturgeon": 2.958,
+          "persistence": 7.026
+        },
+        "deployment_mean_2d_skill_gain_pct": 57.9
+      },
+      "3.0h": {
+        "n_tracks": 10,
+        "sturgeon_win_tracks": 8,
+        "win_fraction": "8/10",
+        "track_mean_2d_distance_err_km": {
+          "sturgeon": 2.694,
+          "persistence": 5.748
+        },
+        "track_mean_2d_skill_gain_pct": 53.1,
+        "deployment_mean_2d_distance_err_km": {
+          "sturgeon": 2.648,
+          "persistence": 9.503
+        },
+        "deployment_mean_2d_skill_gain_pct": 72.1
+      }
+    },
+    "all_15track_4deployment_1h_2d_summary": [
+      {
+        "deployment": "drift_052813",
+        "n_drifters": 2,
+        "sturgeon_1h_2d_km": 0.32,
+        "persistence_1h_2d_km": 1.086,
+        "sturgeon_wins_deployment_1h": true
+      },
+      {
+        "deployment": "drift_052913",
+        "n_drifters": 1,
+        "sturgeon_1h_2d_km": 5.534,
+        "persistence_1h_2d_km": 2.868,
+        "sturgeon_wins_deployment_1h": false
+      },
+      {
+        "deployment": "drift_053113",
+        "n_drifters": 1,
+        "sturgeon_1h_2d_km": 1.378,
+        "persistence_1h_2d_km": 0.0,
+        "sturgeon_wins_deployment_1h": false
+      },
+      {
+        "deployment": "drift_060613",
+        "n_drifters": 11,
+        "sturgeon_1h_2d_km": 1.12,
+        "persistence_1h_2d_km": 0.414,
+        "sturgeon_wins_deployment_1h": false
+      }
+    ]
+  }
+}

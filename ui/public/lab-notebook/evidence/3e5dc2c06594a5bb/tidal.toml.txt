@@ -494,6 +494,8 @@ to = "maeslant"
 width_m = 360
 sill = -17.0
 coef = 1.0
+sink_duration_s = 7200.0   # ~2-hour floating-truss ballasting and sinking duration onto -17 m sill, s (ref:rws_maeslantkering)
+sink_start_level_m = 2.5   # water surface elevation when floating sector trusses begin ballasting descent, m NAP (ref:rws_maeslantkering)
 rule = "close-at-level"
 close_at = [{ station = "rotterdam.nieuwemaas.boerengat", level = 3.0 }, { station = "dordrecht.oudemaas.benedenmerwede", level = 2.9 }]
 

@@ -201,6 +201,58 @@ def layer_at(levels: list[float], z: float) -> int:
     return occupied[-1] if occupied else 0
 
 
+def sample_p1_profile(levels: list[float], salinities: list[float], z: float) -> float:
+    """Mass-conserving monotone (`Minmod`-limited) piecewise-linear vertical profile sampler.
+
+    In each occupied layer `k` (`z_{k+1} <= z <= z_k`, thickness `h_k = z_k - z_{k+1}`),
+    reconstructs `S_k(z) = S_bar_k + sigma_k * (z - z_mid_k)` around layer midpoint
+    `z_mid_k = 0.5 * (z_k + z_{k+1})` so `integral_{z_{k+1}}^{z_k} S_k(z) dz == h_k * S_bar_k`
+    identically while eliminating artificial step-function jumps as interfaces cross fixed sensors.
+    """
+    n = len(salinities)
+    occ = [k for k in range(n) if float(levels[k]) - float(levels[k + 1]) > 1e-3]
+    if not occ:
+        return float(salinities[0]) if salinities else 0.0
+    if len(occ) == 1:
+        return float(salinities[occ[0]])
+
+    z_clamped = min(max(float(z), float(levels[occ[-1] + 1])), float(levels[occ[0]]))
+    mids = [0.5 * (float(levels[k]) + float(levels[k + 1])) for k in occ]
+    vals = [float(salinities[k]) for k in occ]
+    hs = [float(levels[k]) - float(levels[k + 1]) for k in occ]
+
+    def _minmod(a: float, b: float) -> float:
+        if a * b <= 0.0:
+            return 0.0
+        return a if abs(a) <= abs(b) else b
+
+    slopes = [0.0] * len(occ)
+    for j in range(len(occ)):
+        if 0 < j < len(occ) - 1:
+            g_up = (vals[j - 1] - vals[j]) / max(mids[j - 1] - mids[j], 1e-3)
+            g_dn = (vals[j] - vals[j + 1]) / max(mids[j] - mids[j + 1], 1e-3)
+            sig = _minmod(g_up, g_dn)
+            max_sig = 2.0 * min(abs(vals[j] - vals[j - 1]), abs(vals[j + 1] - vals[j])) / max(hs[j], 1e-3)
+            slopes[j] = max(-max_sig, min(max_sig, sig))
+        elif j == 0:
+            g_dn = (vals[0] - vals[1]) / max(mids[0] - mids[1], 1e-3)
+            max_sig = abs(vals[1] - vals[0]) / max(hs[0], 1e-3)
+            slopes[0] = max(-max_sig, min(max_sig, 0.5 * g_dn))
+        else:
+            g_up = (vals[j - 1] - vals[j]) / max(mids[j - 1] - mids[j], 1e-3)
+            max_sig = abs(vals[j] - vals[j - 1]) / max(hs[j], 1e-3)
+            slopes[j] = max(-max_sig, min(max_sig, 0.5 * g_up))
+
+    # Locate active occupied layer containing `z_clamped`:
+    j_hit = len(occ) - 1
+    for j, k in enumerate(occ):
+        if z_clamped >= float(levels[k + 1]):
+            j_hit = j
+            break
+    val = vals[j_hit] + slopes[j_hit] * (z_clamped - mids[j_hit])
+    return min(max(val, min(vals)), max(vals))
+
+
 def bend_loss_coeff(azimuth_deg: float, upstream_azimuth_deg: float) -> float:
     """Map-derived headland/bend minor-loss coefficient K_bend (#293, ref:chow1959 ch. 16)."""
     if not (math.isfinite(azimuth_deg) and math.isfinite(upstream_azimuth_deg)):

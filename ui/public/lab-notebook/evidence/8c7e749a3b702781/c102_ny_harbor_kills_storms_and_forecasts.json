@@ -1,0 +1,473 @@
+{
+  "campaign": "C102_ny_harbor_two_kills_storms_and_forecast_leads",
+  "elapsed_wall_s": 23.41,
+  "c102a_two_kills_flow_accounting_and_adcp": {
+    "window": "2026-11-23T00:00:00Z..2026-12-07T00:00:00Z",
+    "bergen_point_junction_mass_balance_max_err_m3_s": 0.0,
+    "two_kills_and_newark_bay_discharge_budget": {
+      "kill_van_kull_rms_q_m3_s": 1296.6,
+      "kill_van_kull_p95_abs_q_m3_s": 2149.8,
+      "kill_van_kull_mean_area_m2": 7610.6,
+      "newark_bay_entrance_rms_q_m3_s": 1655.6,
+      "shooters_bergen_arthur_kill_north_rms_q_m3_s": 797.0,
+      "arthur_kill_south_raritan_entrance_rms_q_m3_s": 1331.2,
+      "during_newark_bay_flood_mean_flows_m3_s": {
+        "kill_van_kull_in_from_upper_bay": 932.7,
+        "shooters_island_in_from_arthur_kill": 682.9,
+        "into_newark_bay_northward": 1615.6,
+        "note": "Negative shooters_island_in_from_arthur_kill during Newark Bay flood means Kill Van Kull flood water bifurcates at Bergen Point \u2014 feeding BOTH Newark Bay northward AND northern Arthur Kill westward!"
+      },
+      "during_newark_bay_ebb_mean_flows_m3_s": {
+        "out_of_newark_bay_southward": 1432.4,
+        "out_via_kill_van_kull_to_upper_bay": 1093.6,
+        "out_via_shooters_to_arthur_kill": 338.8
+      },
+      "newark_complex_storage_rate_rms_m3_s": 1653.4
+    },
+    "adcp_comparisons_fixed_ebb_positive": {
+      "kill_van_kull_n06010_ebb082deg": {
+        "n_readings": 4033,
+        "section_mean_velocity_Q_over_A": {
+          "rmse_m_s": 0.312,
+          "corr_r": 0.9448,
+          "obs_rms_m_s": 0.48,
+          "mod_rms_m_s": 0.188,
+          "obs_ebb_rms_m_s": 0.449,
+          "mod_ebb_rms_m_s": 0.198,
+          "obs_flood_rms_m_s": 0.531,
+          "mod_flood_rms_m_s": 0.186,
+          "obs_p95_speed_m_s": 0.82,
+          "mod_p95_speed_m_s": 0.312,
+          "slack_water_timing_mae_min": 29.58
+        },
+        "navigation_core_surface_sensor_operator": {
+          "core_to_section_factor": 1.72,
+          "rmse_m_s": 0.214,
+          "corr_r": 0.9448,
+          "obs_rms_m_s": 0.48,
+          "mod_rms_m_s": 0.324,
+          "obs_ebb_rms_m_s": 0.449,
+          "mod_ebb_rms_m_s": 0.341,
+          "obs_flood_rms_m_s": 0.531,
+          "mod_flood_rms_m_s": 0.319,
+          "obs_p95_speed_m_s": 0.82,
+          "mod_p95_speed_m_s": 0.537,
+          "slack_water_timing_mae_min": 30.34
+        }
+      },
+      "newark_bay_entrance_n05010_ebb198deg": {
+        "n_readings": 0
+      },
+      "the_narrows_n03020_ebb165deg": {
+        "n_readings": 0
+      }
+    }
+  },
+  "c102b_sandy_raritan_usgs_and_shoulder_timing": {
+    "boundary_policy": "Sandy Hook 8531680 excluded strictly after 2012-10-29T23:36Z destruction; boundary frozen prior to interior scoring.",
+    "usgs_sir2016_5085_raritan_reference_peaks": {
+      "01407081_raritan_bay_at_keansburg": {
+        "peak_ft_navd88": 13.71,
+        "peak_m_navd88": 4.179,
+        "peak_utc": "2012-10-30T01:06:00Z"
+      },
+      "01406710_raritan_river_at_south_amboy": {
+        "peak_ft_navd88": 13.89,
+        "peak_m_navd88": 4.234,
+        "peak_utc": "2012-10-30T01:12:00Z"
+      }
+    },
+    "observed_bergen_minus_battery_relative_timing_min": {
+      "rising_minus20cm_bergen_minus_battery_min": 20.2,
+      "crest_bergen_minus_battery_min": 0.0,
+      "falling_minus20cm_bergen_minus_battery_min": 18.8
+    },
+    "arms": {
+      "original_ac_montauk_linear": {
+        "stations": {
+          "the_battery_8518750": {
+            "storm_window_rmse_m": 0.332,
+            "modeled_shape": {
+              "crest_m": 3.141,
+              "crest_time_utc": "2012-10-30T00:00:00Z",
+              "crest_ts": 1351555200.0,
+              "duration_within_1cm_min": 6.0,
+              "duration_within_5cm_min": 18.0,
+              "rising_minus20cm_utc": "2012-10-29T23:36:29Z",
+              "rising_minus20cm_ts": 1351553789.558142,
+              "falling_minus20cm_utc": "2012-10-30T00:14:37Z",
+              "falling_minus20cm_ts": 1351556077.5414271
+            },
+            "observed_shape": {
+              "crest_m": 3.438,
+              "crest_time_utc": "2012-10-30T01:24:00Z",
+              "crest_ts": 1351560240.0,
+              "duration_within_1cm_min": 24.0,
+              "duration_within_5cm_min": 42.0,
+              "rising_minus20cm_utc": "2012-10-30T00:09:25Z",
+              "rising_minus20cm_ts": 1351555765.7142856,
+              "falling_minus20cm_utc": "2012-10-30T02:02:34Z",
+              "falling_minus20cm_ts": 1351562554.2857144
+            }
+          },
+          "bergen_point_8519483_navd88": {
+            "storm_window_rmse_m": 0.392,
+            "modeled_shape": {
+              "crest_m": 3.004,
+              "crest_time_utc": "2012-10-30T00:12:00Z",
+              "crest_ts": 1351555920.0,
+              "duration_within_1cm_min": 12.0,
+              "duration_within_5cm_min": 24.0,
+              "rising_minus20cm_utc": "2012-10-29T23:42:56Z",
+              "rising_minus20cm_ts": 1351554176.0375874,
+              "falling_minus20cm_utc": "2012-10-30T00:49:23Z",
+              "falling_minus20cm_ts": 1351558163.277046
+            },
+            "observed_shape": {
+              "crest_m": 3.539,
+              "crest_time_utc": "2012-10-30T01:24:00Z",
+              "crest_ts": 1351560240.0,
+              "duration_within_1cm_min": 24.0,
+              "duration_within_5cm_min": 60.0,
+              "rising_minus20cm_utc": "2012-10-30T00:29:35Z",
+              "rising_minus20cm_ts": 1351556975.1724138,
+              "falling_minus20cm_utc": "2012-10-30T02:21:21Z",
+              "falling_minus20cm_ts": 1351563681.6
+            }
+          },
+          "usgs_01407081_keansburg_raritan_bay": {
+            "storm_window_rmse_m": 0.558,
+            "modeled_shape": {
+              "crest_m": 3.13,
+              "crest_time_utc": "2012-10-29T23:42:00Z",
+              "crest_ts": 1351554120.0,
+              "duration_within_1cm_min": 6.0,
+              "duration_within_5cm_min": 12.0,
+              "rising_minus20cm_utc": "2012-10-29T23:20:48Z",
+              "rising_minus20cm_ts": 1351552848.7330656,
+              "falling_minus20cm_utc": "2012-10-29T23:52:20Z",
+              "falling_minus20cm_ts": 1351554740.801244
+            },
+            "observed_shape": {
+              "crest_m": 1.49,
+              "crest_time_utc": "2012-10-30T04:00:00Z",
+              "crest_ts": 1351569600.0,
+              "duration_within_1cm_min": 18.0,
+              "duration_within_5cm_min": 90.0,
+              "rising_minus20cm_utc": "2012-10-29T22:08:35Z",
+              "rising_minus20cm_ts": 1351548515.135608,
+              "falling_minus20cm_utc": "2012-10-30T04:14:09Z",
+              "falling_minus20cm_ts": 1351570449.2519686
+            }
+          },
+          "usgs_01406710_south_amboy_raritan_head": {
+            "storm_window_rmse_m": 0.759,
+            "modeled_shape": {
+              "crest_m": 3.216,
+              "crest_time_utc": "2012-10-30T00:00:00Z",
+              "crest_ts": 1351555200.0,
+              "duration_within_1cm_min": 6.0,
+              "duration_within_5cm_min": 18.0,
+              "rising_minus20cm_utc": "2012-10-29T23:41:35Z",
+              "rising_minus20cm_ts": 1351554095.653503,
+              "falling_minus20cm_utc": "2012-10-30T00:12:48Z",
+              "falling_minus20cm_ts": 1351555968.6055706
+            },
+            "observed_shape": {
+              "crest_m": 4.087,
+              "crest_time_utc": "2012-10-30T00:42:00Z",
+              "crest_ts": 1351557720.0,
+              "duration_within_1cm_min": 12.0,
+              "duration_within_5cm_min": 36.0,
+              "rising_minus20cm_utc": "2012-10-29T23:59:48Z",
+              "rising_minus20cm_ts": 1351555188.8976378,
+              "falling_minus20cm_utc": "2012-10-30T01:17:25Z",
+              "falling_minus20cm_ts": 1351559845.6818898
+            }
+          }
+        },
+        "bergen_minus_battery_relative_timing_min": {
+          "rising_minus20cm_bergen_minus_battery_min": 6.4,
+          "crest_bergen_minus_battery_min": 12.0,
+          "falling_minus20cm_bergen_minus_battery_min": 34.8
+        }
+      },
+      "frozen_c0_outer_bight_eyewall": {
+        "stations": {
+          "the_battery_8518750": {
+            "storm_window_rmse_m": 0.165,
+            "modeled_shape": {
+              "crest_m": 3.529,
+              "crest_time_utc": "2012-10-30T01:12:00Z",
+              "crest_ts": 1351559520.0,
+              "duration_within_1cm_min": 18.0,
+              "duration_within_5cm_min": 36.0,
+              "rising_minus20cm_utc": "2012-10-30T00:23:56Z",
+              "rising_minus20cm_ts": 1351556636.6162226,
+              "falling_minus20cm_utc": "2012-10-30T02:00:32Z",
+              "falling_minus20cm_ts": 1351562432.3828192
+            },
+            "observed_shape": {
+              "crest_m": 3.438,
+              "crest_time_utc": "2012-10-30T01:24:00Z",
+              "crest_ts": 1351560240.0,
+              "duration_within_1cm_min": 24.0,
+              "duration_within_5cm_min": 42.0,
+              "rising_minus20cm_utc": "2012-10-30T00:09:25Z",
+              "rising_minus20cm_ts": 1351555765.7142856,
+              "falling_minus20cm_utc": "2012-10-30T02:02:34Z",
+              "falling_minus20cm_ts": 1351562554.2857144
+            }
+          },
+          "bergen_point_8519483_navd88": {
+            "storm_window_rmse_m": 0.197,
+            "modeled_shape": {
+              "crest_m": 3.641,
+              "crest_time_utc": "2012-10-30T01:42:00Z",
+              "crest_ts": 1351561320.0,
+              "duration_within_1cm_min": 18.0,
+              "duration_within_5cm_min": 36.0,
+              "rising_minus20cm_utc": "2012-10-30T00:55:16Z",
+              "rising_minus20cm_ts": 1351558516.387834,
+              "falling_minus20cm_utc": "2012-10-30T02:18:17Z",
+              "falling_minus20cm_ts": 1351563497.1188846
+            },
+            "observed_shape": {
+              "crest_m": 3.539,
+              "crest_time_utc": "2012-10-30T01:24:00Z",
+              "crest_ts": 1351560240.0,
+              "duration_within_1cm_min": 24.0,
+              "duration_within_5cm_min": 60.0,
+              "rising_minus20cm_utc": "2012-10-30T00:29:35Z",
+              "rising_minus20cm_ts": 1351556975.1724138,
+              "falling_minus20cm_utc": "2012-10-30T02:21:21Z",
+              "falling_minus20cm_ts": 1351563681.6
+            }
+          },
+          "usgs_01407081_keansburg_raritan_bay": {
+            "storm_window_rmse_m": 0.708,
+            "modeled_shape": {
+              "crest_m": 3.605,
+              "crest_time_utc": "2012-10-30T00:48:00Z",
+              "crest_ts": 1351558080.0,
+              "duration_within_1cm_min": 12.0,
+              "duration_within_5cm_min": 54.0,
+              "rising_minus20cm_utc": "2012-10-30T00:05:01Z",
+              "rising_minus20cm_ts": 1351555501.9048908,
+              "falling_minus20cm_utc": "2012-10-30T01:37:34Z",
+              "falling_minus20cm_ts": 1351561054.941308
+            },
+            "observed_shape": {
+              "crest_m": 1.49,
+              "crest_time_utc": "2012-10-30T04:00:00Z",
+              "crest_ts": 1351569600.0,
+              "duration_within_1cm_min": 18.0,
+              "duration_within_5cm_min": 90.0,
+              "rising_minus20cm_utc": "2012-10-29T22:08:35Z",
+              "rising_minus20cm_ts": 1351548515.135608,
+              "falling_minus20cm_utc": "2012-10-30T04:14:09Z",
+              "falling_minus20cm_ts": 1351570449.2519686
+            }
+          },
+          "usgs_01406710_south_amboy_raritan_head": {
+            "storm_window_rmse_m": 0.647,
+            "modeled_shape": {
+              "crest_m": 3.809,
+              "crest_time_utc": "2012-10-30T01:06:00Z",
+              "crest_ts": 1351559160.0,
+              "duration_within_1cm_min": 6.0,
+              "duration_within_5cm_min": 24.0,
+              "rising_minus20cm_utc": "2012-10-30T00:33:58Z",
+              "rising_minus20cm_ts": 1351557238.2699575,
+              "falling_minus20cm_utc": "2012-10-30T01:42:22Z",
+              "falling_minus20cm_ts": 1351561342.886985
+            },
+            "observed_shape": {
+              "crest_m": 4.087,
+              "crest_time_utc": "2012-10-30T00:42:00Z",
+              "crest_ts": 1351557720.0,
+              "duration_within_1cm_min": 12.0,
+              "duration_within_5cm_min": 36.0,
+              "rising_minus20cm_utc": "2012-10-29T23:59:48Z",
+              "rising_minus20cm_ts": 1351555188.8976378,
+              "falling_minus20cm_utc": "2012-10-30T01:17:25Z",
+              "falling_minus20cm_ts": 1351559845.6818898
+            }
+          }
+        },
+        "bergen_minus_battery_relative_timing_min": {
+          "rising_minus20cm_bergen_minus_battery_min": 31.3,
+          "crest_bergen_minus_battery_min": 30.0,
+          "falling_minus20cm_bergen_minus_battery_min": 17.7
+        }
+      }
+    }
+  },
+  "c102c_jan2024_extratropical_storm_with_bergen_point": {
+    "window": "2024-01-09T00:00:00Z..2024-01-17T00:00:00Z (Jan 13-14, 2024 extratropical storm surge)",
+    "boundary_stations": [
+      "8531680_Sandy_Hook",
+      "8516945_Kings_Point"
+    ],
+    "predicted_interior_stations": {
+      "8518750_the_battery": {
+        "n_valid": 1921,
+        "level_rmse_m": 0.126,
+        "centered_rmse_m": 0.1123,
+        "bias_m": 0.0572,
+        "corr_r": 0.9863,
+        "observed_crest": {
+          "crest_m": 1.778,
+          "crest_time_utc": "2024-01-13T14:54:00Z",
+          "crest_ts": 1705157640.0,
+          "duration_within_1cm_min": 18.0,
+          "duration_within_5cm_min": 36.0,
+          "rising_minus20cm_utc": "2024-01-13T14:04:38Z",
+          "rising_minus20cm_ts": 1705154678.7096775,
+          "falling_minus20cm_utc": "2024-01-13T15:56:03Z",
+          "falling_minus20cm_ts": 1705161363.1578948
+        },
+        "modeled_crest": {
+          "crest_m": 1.811,
+          "crest_time_utc": "2024-01-13T15:30:00Z",
+          "crest_ts": 1705159800.0,
+          "duration_within_1cm_min": 24.0,
+          "duration_within_5cm_min": 48.0,
+          "rising_minus20cm_utc": "2024-01-13T14:20:36Z",
+          "rising_minus20cm_ts": 1705155636.0779169,
+          "falling_minus20cm_utc": "2024-01-13T16:18:58Z",
+          "falling_minus20cm_ts": 1705162738.55429
+        },
+        "noaa_harmonics_level_rmse_m": 0.4873,
+        "noaa_harmonics_centered_rmse_m": 0.316
+      },
+      "8519483_bergen_point": {
+        "n_valid": 1921,
+        "level_rmse_m": 0.1627,
+        "centered_rmse_m": 0.1624,
+        "bias_m": -0.0096,
+        "corr_r": 0.974,
+        "observed_crest": {
+          "crest_m": 1.831,
+          "crest_time_utc": "2024-01-13T15:06:00Z",
+          "crest_ts": 1705158360.0,
+          "duration_within_1cm_min": 36.0,
+          "duration_within_5cm_min": 66.0,
+          "rising_minus20cm_utc": "2024-01-13T14:13:04Z",
+          "rising_minus20cm_ts": 1705155184.2857144,
+          "falling_minus20cm_utc": "2024-01-13T16:13:21Z",
+          "falling_minus20cm_ts": 1705162401.8181818
+        },
+        "modeled_crest": {
+          "crest_m": 1.905,
+          "crest_time_utc": "2024-01-13T15:48:00Z",
+          "crest_ts": 1705160880.0,
+          "duration_within_1cm_min": 18.0,
+          "duration_within_5cm_min": 42.0,
+          "rising_minus20cm_utc": "2024-01-13T14:54:24Z",
+          "rising_minus20cm_ts": 1705157664.0883348,
+          "falling_minus20cm_utc": "2024-01-13T16:34:07Z",
+          "falling_minus20cm_ts": 1705163647.9097593
+        },
+        "noaa_harmonics_level_rmse_m": 0.5098,
+        "noaa_harmonics_centered_rmse_m": 0.3294
+      },
+      "usgs_01407081_keansburg_raritan_bay": {
+        "n_valid": 1921,
+        "level_rmse_m": 0.0634,
+        "centered_rmse_m": 0.0537,
+        "bias_m": 0.0338,
+        "corr_r": 0.9972,
+        "observed_crest": {
+          "crest_m": 1.731,
+          "crest_time_utc": "2024-01-13T14:54:00Z",
+          "crest_ts": 1705157640.0,
+          "duration_within_1cm_min": 18.0,
+          "duration_within_5cm_min": 48.0,
+          "rising_minus20cm_utc": "2024-01-13T13:34:34Z",
+          "rising_minus20cm_ts": 1705152874.3593414,
+          "falling_minus20cm_utc": "2024-01-13T15:50:17Z",
+          "falling_minus20cm_ts": 1705161017.1023622
+        },
+        "modeled_crest": {
+          "crest_m": 1.799,
+          "crest_time_utc": "2024-01-13T15:06:00Z",
+          "crest_ts": 1705158360.0,
+          "duration_within_1cm_min": 24.0,
+          "duration_within_5cm_min": 48.0,
+          "rising_minus20cm_utc": "2024-01-13T13:54:35Z",
+          "rising_minus20cm_ts": 1705154075.0928497,
+          "falling_minus20cm_utc": "2024-01-13T15:54:56Z",
+          "falling_minus20cm_ts": 1705161296.1431804
+        }
+      },
+      "usgs_01406710_south_amboy_raritan_head": {
+        "n_valid": 0
+      },
+      "usgs_newark_hackensack_head": {
+        "n_valid": 1921,
+        "level_rmse_m": 0.1765,
+        "centered_rmse_m": 0.1749,
+        "bias_m": -0.024,
+        "corr_r": 0.9709,
+        "observed_crest": {
+          "crest_m": 1.914,
+          "crest_time_utc": "2024-01-13T15:18:00Z",
+          "crest_ts": 1705159080.0,
+          "duration_within_1cm_min": 24.0,
+          "duration_within_5cm_min": 48.0,
+          "rising_minus20cm_utc": "2024-01-13T14:26:56Z",
+          "rising_minus20cm_ts": 1705156016.1775234,
+          "falling_minus20cm_utc": "2024-01-13T16:19:26Z",
+          "falling_minus20cm_ts": 1705162766.8031497
+        },
+        "modeled_crest": {
+          "crest_m": 1.968,
+          "crest_time_utc": "2024-01-13T16:00:00Z",
+          "crest_ts": 1705161600.0,
+          "duration_within_1cm_min": 18.0,
+          "duration_within_5cm_min": 42.0,
+          "rising_minus20cm_utc": "2024-01-13T15:07:11Z",
+          "rising_minus20cm_ts": 1705158431.162898,
+          "falling_minus20cm_utc": "2024-01-13T16:39:19Z",
+          "falling_minus20cm_ts": 1705163959.757654
+        }
+      }
+    }
+  },
+  "c102d_battery_6h_12h_24h_causal_forecast_benchmark": {
+    "n_issued_cycles": 56,
+    "issue_cadence_h": 6,
+    "causal_surge_persistence_decay_tau_h": 18.0,
+    "ledger_note": "ny-harbor launched in v1.6.0 on 2026-12-10; prospective ledger accumulation begins from activation.",
+    "battery_8518750_forecast_skill_by_lead": {
+      "lead_6h": {
+        "n_forecast_cycles": 56,
+        "sturgeon_total_rmse_m": 0.1577,
+        "noaa_harmonics_total_rmse_m": 0.2907,
+        "total_rmse_gain_vs_harmonics_pct": 45.7,
+        "sturgeon_centered_rmse_m": 0.1575,
+        "noaa_harmonics_centered_rmse_m": 0.2317,
+        "centered_rmse_gain_vs_harmonics_pct": 32.0
+      },
+      "lead_12h": {
+        "n_forecast_cycles": 56,
+        "sturgeon_total_rmse_m": 0.222,
+        "noaa_harmonics_total_rmse_m": 0.3007,
+        "total_rmse_gain_vs_harmonics_pct": 26.2,
+        "sturgeon_centered_rmse_m": 0.2181,
+        "noaa_harmonics_centered_rmse_m": 0.2394,
+        "centered_rmse_gain_vs_harmonics_pct": 8.9
+      },
+      "lead_24h": {
+        "n_forecast_cycles": 56,
+        "sturgeon_total_rmse_m": 0.281,
+        "noaa_harmonics_total_rmse_m": 0.3084,
+        "total_rmse_gain_vs_harmonics_pct": 8.9,
+        "sturgeon_centered_rmse_m": 0.2589,
+        "noaa_harmonics_centered_rmse_m": 0.2437,
+        "centered_rmse_gain_vs_harmonics_pct": -6.2
+      }
+    }
+  }
+}

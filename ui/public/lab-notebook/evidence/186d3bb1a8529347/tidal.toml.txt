@@ -700,14 +700,13 @@ to = "kelley-point"
 [[channels]]
 id = "dairy-creek"
 names = ["Dairy Creek"]
-coords = [[-122.7860, 45.7295]]
+coords = [[-122.7965, 45.7332], [-122.7860, 45.7295], [-122.7775, 45.7262]]
 from = "sturgeon-lake"
 to = "dairy-lake-side"
-half_m = 90
-bank_m = 20
-top = 6.0
-bed_max = -2.5     # maximum accepted thalweg invert rejecting bridge decks and unpenetrated subaerial LiDAR water-surface flats, m (ref:ncei_cudem)
-sections_from = "lake-river"
+half_m = 45        # narrow Sauvie Island tidal creek corridor half-width, m (ref:ncei_cudem)
+bank_m = 12        # Sauvie Island floodplain creek bank threshold, m (FDMR's choice)
+top = 6.0          # Sauvie Island bankfull levee/roadway bench on NAVD88, m (ref:ncei_cudem)
+bed_max = 0.6      # surveyed USACE Section 1135 Dairy Creek thalweg invert ceiling on NAVD88, m (ref:ncei_cudem)
 
 [[channels]]
 id = "columbia-kelley-flushing"
@@ -850,7 +849,7 @@ opening_m2 = 1500    # New Youngs Bay Bridge intertidal flat opening, m2 (FDMR's
 id = "sturgeon-lake-pool"
 name = "Sturgeon Lake on Sauvie Island (net of Gilbert River & Dairy Creek channels)"
 junction = "sturgeon-lake"
-area_m2 = 11736371   # 13.0 km2 Sauvie Island Sturgeon Lake less 1.264 km2 channels = 11.736 km2 net (ref:ncei_cudem)
+area_m2 = 12201549   # 13.0 km2 Sauvie Island Sturgeon Lake less 0.798 km2 Gilbert & surveyed Dairy Creek fairways = 12.202 km2 net (ref:ncei_cudem)
 bed = 0.2            # shallow tidal floodplain lake bed on NAVD88, m (ref:ncei_cudem)
 opening_m2 = 1800    # Gilbert River & Dairy Creek inlet throats, m2 (FDMR's choice)
 
@@ -877,13 +876,22 @@ rule = "one-way-culvert"
 id = "dairy-creek-gate"
 from = "dairy-lake-side"
 to = "dairy-columbia"
-width_m = 14.0       # reopened Nov 2018 Dairy Creek tidal channel/bridge throat, m (ref:ncei_cudem)
-sill = 0.2           # channel invert on NAVD88, m (ref:ncei_cudem)
-height_m = 5.5       # full tidal bankfull opening height, m (ref:ncei_cudem)
-coef = 0.85          # open channel/box throat discharge coefficient (ref:chow1959)
+width_m = 14.0          # reopened Nov 2018 USACE Section 1135 Dairy Creek bridge throat width, m (ref:ncei_cudem)
+sill = 0.2              # restored Dairy Creek channel invert under Reeder Road bridge on NAVD88, m (ref:ncei_cudem)
+height_m = 5.5          # full clear-span opening height to Reeder Road low chord, m (ref:ncei_cudem)
+coef = 0.85             # clear-span bridge throat discharge coefficient (ref:chow1959)
+pipe_until_s = 823910400 # pre-Feb 1996 historical twin-culvert crossing era cutoff (10 Feb 1996 UTC), s (FDMR's choice)
+pipe_radius_m = 1.8288  # historical twin 12-ft (3.66 m) diameter Reeder Road culvert radius, m (ref:chow1959)
+pipe_sill = 0.3         # historical Reeder Road culvert invert on NAVD88, m (ref:ncei_cudem)
+pipe_count = 2.0        # two parallel circular culvert barrels under Reeder Road (FDMR's choice)
+pipe_coef = 0.62        # submerged circular corrugated-metal culvert orifice coefficient (ref:chow1959)
+overtop_width_m = 45.0  # low-lying Reeder Road embankment overtopping weir crest length across swale, m (ref:ncei_cudem)
+overtop_sill = 6.7      # Reeder Road roadway crown elevation (~22 ft NAVD88) overtopped in extreme floods, m (ref:ncei_cudem)
+overtop_height_m = 3.5  # maximum overtopping sheet-flow depth above roadway crown, m (FDMR's choice)
+overtop_coef = 0.55     # broad-crested gravel/asphalt roadway embankment weir coefficient (ref:chow1959)
 rule = "dated-culvert"
-# Blocked by sediment deposited during the Feb 1996 flood until reopened 15 Nov 2018:
-closed_windows = [{ start_s = 825638400, end_s = 1542240000 }]
+# Plugged by sediment/debris during the Feb 1996 flood until USACE bridge opened 15 Nov 2018:
+closed_windows = [{ start_s = 823910400, end_s = 1542240000 }]
 
 # The network's check stations (NOAA on NAVD88, beside 3D SSCOFS).
 [[stations]]

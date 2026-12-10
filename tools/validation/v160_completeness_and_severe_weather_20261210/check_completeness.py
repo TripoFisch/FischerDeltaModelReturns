@@ -107,6 +107,13 @@ AUTHORITATIVE_WATERBODIES: dict[str, dict[str, dict[str, Any]]] = {
             "pools": ["newark-bay-shoals"],
             "controlled_by": [],
         },
+        "flushing_bowery_newtown": {
+            "source": "NOAA NCEI CUDEM / USGS NHDPlus Upper East River, Flushing Bay, Bowery Bay & Newtown Creek",
+            "reference_total_km2": 14.4,
+            "fairway_channels": ["east-river-rikers"],
+            "pools": ["flushing-bowery-newtown-bays"],
+            "controlled_by": [],
+        },
     },
     "sf-bay-delta": {
         "suisun_complex": {
