@@ -51,6 +51,39 @@ def test_main_is_pinned_and_requests_are_bounded():
                      f"/git/trees/{COMMIT}?recursive=1"]
 
 
+def test_optional_github_token_sets_bearer_header_without_bypass(tmp_path, monkeypatch):
+    seen_headers = []
+
+    class FakeResp(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+    def fake_urlopen(req, timeout=20):
+        seen_headers.append(dict(req.header_items()))
+        return FakeResp(b'{"ok": true}')
+
+    monkeypatch.delenv("FDMR_GITHUB_TOKEN", raising=False)
+    monkeypatch.delenv("GITHUB_TOKEN", raising=False)
+    monkeypatch.setattr(guard.Path, "home", staticmethod(lambda: tmp_path))
+    monkeypatch.setattr(guard.urllib.request, "urlopen", fake_urlopen)
+
+    assert guard.get_json("/git/ref/heads/main") == {"ok": True}
+    assert "Authorization" not in seen_headers[-1]
+
+    tok_file = tmp_path / ".config/fdmr/github-token"
+    tok_file.parent.mkdir(parents=True)
+    tok_file.write_text("file-token-placeholder\n", encoding="utf-8")
+    assert guard.get_json("/git/ref/heads/main") == {"ok": True}
+    assert seen_headers[-1].get("Authorization") == "Bearer file-token-placeholder"
+
+    monkeypatch.setenv("FDMR_GITHUB_TOKEN", "env-token-placeholder")
+    assert guard.get_json("/git/ref/heads/main") == {"ok": True}
+    assert seen_headers[-1].get("Authorization") == "Bearer env-token-placeholder"
+
+
 @pytest.mark.parametrize("candidate", [None, "main", "1" * 7, "A" * 40, "../main"])
 def test_explicit_exact_sha_required(candidate):
     with pytest.raises(ValueError, match="explicit full"):

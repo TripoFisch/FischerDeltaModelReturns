@@ -1,7 +1,8 @@
 """Fail closed unless release source bytes belong to a commit already on main.
 
 Uses public GitHub metadata only: a pinned main ref, one ancestry comparison,
-and one recursive tree. No credentials, per-file requests, or bypass switch.
+and one recursive tree. Optional read-only GitHub token raises API rate limits
+without altering main-ancestry or blob checks; no per-file requests or bypass switch.
 Archive deployments and Git checkouts are checked against the same blob hashes.
 """
 from __future__ import annotations
@@ -21,12 +22,32 @@ MAX_RESPONSE = 16_000_000
 SHA = re.compile(r"[0-9a-f]{40}\Z")
 
 
+def github_token():
+    for var in ("FDMR_GITHUB_TOKEN", "GITHUB_TOKEN"):
+        val = os.environ.get(var, "").strip()
+        if val:
+            return val
+    for candidate in (Path.home() / ".config/fdmr/github-token", Path("/etc/fdmr/github-token")):
+        try:
+            if candidate.is_file():
+                val = candidate.read_text(encoding="utf-8").strip()
+                if val:
+                    return val
+        except OSError:
+            continue
+    return None
+
+
 def get_json(endpoint):
-    request = urllib.request.Request(API + endpoint, headers={
+    headers = {
         "User-Agent": "fdmr-main-deployment-guard",
         "Accept": "application/vnd.github+json",
         "X-GitHub-Api-Version": "2022-11-28",
-    })
+    }
+    token = github_token()
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    request = urllib.request.Request(API + endpoint, headers=headers)
     with urllib.request.urlopen(request, timeout=20) as response:
         data = response.read(MAX_RESPONSE + 1)
     if len(data) > MAX_RESPONSE:
