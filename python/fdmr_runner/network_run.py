@@ -240,16 +240,65 @@ def first_reading(cfg: dict, store: Store, since: int) -> int:
     return first
 
 
-def _centered_display_line(coords: list, sections: list) -> list:
+def _make_display_water_tester(region_dir: Path | None):
+    """Return a fast `(lon, lat) -> bool` tester from `display_water.json`, or `None` if absent."""
+    if region_dir is None:
+        return None
+    dw_path = Path(region_dir) / "display_water.json"
+    if not dw_path.exists():
+        return None
+    try:
+        dw = json.loads(dw_path.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return None
+    features = (dw.get("geojson") or {}).get("features") or []
+    all_rings: list[tuple[tuple[float, float, float, float], list[list[float]]]] = []
+    for feat in features:
+        geom = feat.get("geometry") or {}
+        gtype = geom.get("type")
+        polys = [geom.get("coordinates", [])] if gtype == "Polygon" else (geom.get("coordinates", []) if gtype == "MultiPolygon" else [])
+        for poly in polys:
+            if not poly or not poly[0]:
+                continue
+            outer = poly[0]
+            xs = [pt[0] for pt in outer]
+            ys = [pt[1] for pt in outer]
+            all_rings.append(((min(xs), min(ys), max(xs), max(ys)), poly))
+    if not all_rings:
+        return None
+
+    def _pt_in_ring(x: float, y: float, ring: list) -> bool:
+        inside_r = False
+        for (x0, y0), (x1, y1) in zip(ring, ring[1:]):
+            if (y0 > y) != (y1 > y) and x < x0 + (y - y0) * (x1 - x0) / (y1 - y0):
+                inside_r = not inside_r
+        return inside_r
+
+    def _is_wet(px: float, py: float) -> bool:
+        for (rw, rs, re, rn), poly in all_rings:
+            if px < rw or px > re or py < rs or py > rn:
+                continue
+            if _pt_in_ring(px, py, poly[0]) and not any(_pt_in_ring(px, py, hole) for hole in poly[1:]):
+                return True
+        return False
+
+    return _is_wet
+
+
+def _centered_display_line(coords: list, sections: list, is_wet=None) -> list:
     """Shift interior display vertices to the wet cross-section midpoint
     `0.5 * (left_bank_m + right_bank_m)` where surveyed banks are asymmetric,
-    tapering smoothly to zero at both junction endpoints so junctions stay joined."""
+    never shifting sections borrowed via `from_channel` and never pushing a
+    wet centerline vertex onto dry land outside `display_water.json`."""
     if len(coords) < 3 or not sections or not all("banks_m" in s and "at_m" in s for s in sections):
         return coords
     import math
     import fdmr_geo
 
-    mids = np.array([0.5 * (float(s["banks_m"][0]) + float(s["banks_m"][1])) for s in sections], dtype=float)
+    mids = np.array(
+        [0.0 if "from_channel" in s else 0.5 * (float(s["banks_m"][0]) + float(s["banks_m"][1])) for s in sections],
+        dtype=float,
+    )
     if float(np.max(np.abs(mids))) < 25.0:
         return coords
     # 3-point moving average along sections to prevent zig-zags across side coves:
@@ -280,7 +329,17 @@ def _centered_display_line(coords: list, sections: list) -> list:
         edge_d = min(si, total - si)
         if edge_d < taper_len and taper_len > 0:
             off_m *= edge_d / taper_len
-        out.append([round((float(x[i]) + off_m * nx) / kx, 6), round((float(y[i]) + off_m * ny) / fdmr_geo.M_PER_DEG, 6)])
+        cand = [round((float(x[i]) + off_m * nx) / kx, 6), round((float(y[i]) + off_m * ny) / fdmr_geo.M_PER_DEG, 6)]
+        if is_wet is not None and not is_wet(cand[0], cand[1]):
+            placed = list(coords[i])
+            for frac in (0.5, 0.25):
+                sub = [round((float(x[i]) + frac * off_m * nx) / kx, 6), round((float(y[i]) + frac * off_m * ny) / fdmr_geo.M_PER_DEG, 6)]
+                if is_wet(sub[0], sub[1]):
+                    placed = sub
+                    break
+            out.append(placed)
+        else:
+            out.append(cand)
     out.append(list(coords[-1]))
     return out
 
@@ -331,7 +390,16 @@ def _pool_points_from_display_water(
         pid = bp["id"]
         cp = cfg_pools.get(pid, {})
         j_lon, j_lat = pos.get(bp["junction"], (0.0, 0.0))
-        if "bbox" in cp and len(cp["bbox"]) == 4:
+        basin_ring: list[list[float]] | None = None
+        if "coords" in cp and isinstance(cp["coords"], list) and len(cp["coords"]) >= 3:
+            raw_ring = [[float(pt[0]), float(pt[1])] for pt in cp["coords"]]
+            if raw_ring[0] != raw_ring[-1]:
+                raw_ring.append(list(raw_ring[0]))
+            basin_ring = raw_ring
+            rxs = [pt[0] for pt in basin_ring]
+            rys = [pt[1] for pt in basin_ring]
+            w, s, e, n = min(rxs), min(rys), max(rxs), max(rys)
+        elif "bbox" in cp and len(cp["bbox"]) == 4:
             w, s, e, n = [float(v) for v in cp["bbox"]]
         else:
             rad_m = max(1200.0, math.sqrt(max(float(bp.get("area_m2", 1.0)), 1.0) / math.pi) * 1.45)
@@ -344,7 +412,7 @@ def _pool_points_from_display_water(
         ]
         if not cand_polys:
             continue
-        nx_g = ny_g = 36
+        nx_g = ny_g = 44
         dx = (e - w) / nx_g
         dy = (n - s) / ny_g
         pts: list[list[float]] = []
@@ -352,6 +420,8 @@ def _pool_points_from_display_water(
             py = s + (iy + 0.5) * dy
             for ix_g in range(nx_g):
                 px = w + (ix_g + 0.5) * dx
+                if basin_ring is not None and not _pt_in_ring(px, py, basin_ring):
+                    continue
                 wet = any(
                     _pt_in_ring(px, py, poly[0]) and not any(_pt_in_ring(px, py, hole) for hole in poly[1:])
                     for poly in cand_polys
@@ -415,6 +485,7 @@ def geometry(
         nodes.append({"id": ids[j["id"]], "lon": pos[j["id"]][0], "lat": pos[j["id"]][1], "name": j["id"],
                       **({"kind": kind[j["id"]]} if j["id"] in kind else {})})
     cfg_channels = {c["id"]: c for c in cfg.get("channels", [])}
+    is_wet = _make_display_water_tester(region_dir)
     elements, lines = [], []
     for k, c in enumerate(built["channels"]):
         widths = [float(np.interp(mean_level[k], s["z"], s["w"])) for s in c["sections"]]
@@ -431,7 +502,7 @@ def geometry(
         if "display_width_m" in ccfg:
             el["display_width_m"] = round(float(ccfg["display_width_m"]), 1)
         elements.append(el)
-        lines.append(_centered_display_line(c["coords"], c["sections"]))
+        lines.append(_centered_display_line(c["coords"], c["sections"], is_wet=is_wet))
     for _, g in passage_gates:
         p0, p1 = pos[g["from"]], pos[g["to"]]
         kx = fdmr_geo.M_PER_DEG * math.cos(math.radians(0.5 * (p0[1] + p1[1])))

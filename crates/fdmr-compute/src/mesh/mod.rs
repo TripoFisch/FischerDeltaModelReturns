@@ -150,6 +150,8 @@ struct Parcel {
     counted: bool,
     /// The currents it moves in.
     view: View,
+    /// Exchanges vertically across Surface / Mean / Bed views by turbulent mixing ε_v = 0.067 H u* (ref:fischer1979).
+    vertical_mix: bool,
     /// When it left the mesh (to sea or handed on), s; NaN while it is in the water.
     left: f64,
     /// Stranded on a shore of this bank type (a floating substance, #114).
@@ -558,6 +560,21 @@ impl MeshTracer {
     /// Add a release at a point, moving in `view`. Returns false (and adds
     /// nothing) if the point is not on the mesh.
     pub fn add_release_in(&mut self, r: MeshRelease, view: View) -> bool {
+        self.add_release_inner(r, view, false)
+    }
+
+    /// Add a dissolved column release distributed across Surface, Mean and Bed
+    /// views with vertical turbulent eddy exchange ε_v = 0.067 H u* (Fischer et al.
+    /// 1979, ref:fischer1979) whenever layered views cover the time. When no
+    /// views are loaded, every parcel falls back cleanly to the depth mean.
+    pub fn add_release_column(&mut self, r: MeshRelease) -> bool {
+        if r.weathering.floats {
+            return self.add_release_inner(r, View::Surface, false);
+        }
+        self.add_release_inner(r, View::Mean, true)
+    }
+
+    fn add_release_inner(&mut self, r: MeshRelease, view: View, vertical_mix: bool) -> bool {
         let Some(t) = self.locate(r.x, r.y) else {
             return false;
         };
@@ -565,6 +582,7 @@ impl MeshTracer {
         #[allow(clippy::cast_precision_loss)]
         let each = r.mass / n as f64;
         let [lo, hi] = r.weathering.windage;
+        const LAYERS: [View; 3] = [View::Surface, View::Mean, View::Bed];
         for i in 0..n {
             #[allow(clippy::cast_precision_loss)]
             let born = r.start + r.duration * (i as f64 + 0.5) / n as f64;
@@ -575,13 +593,15 @@ impl MeshTracer {
             } else {
                 0.0
             };
+            let parcel_view = if vertical_mix { LAYERS[i % 3] } else { view };
             self.parcels.push(Parcel {
                 place: MeshPlace::In(t, r.x, r.y),
                 mass: each,
                 born,
                 weathering: r.weathering.released_at(born),
                 counted: false,
-                view,
+                view: parcel_view,
+                vertical_mix,
                 left: f64::NAN,
                 ashore: None,
                 windage,
@@ -616,6 +636,7 @@ impl MeshTracer {
             weathering: weathering.released_at(born),
             counted: true,
             view: View::of(&weathering),
+            vertical_mix: !weathering.floats,
             left: f64::NAN,
             ashore: None,
             windage: f32::midpoint(weathering.windage[0], weathering.windage[1]),
@@ -1270,7 +1291,23 @@ impl MeshTracer {
                     }
                     weathering.boom = 0.0;
                 }
-                let here = match p.view {
+                let mut p_view = p.view;
+                if p.vertical_mix && (surface.is_some() || bed.is_some()) {
+                    if let MeshPlace::In(tri, px, py) = p.place {
+                        let s = self.sample(&now, tri, px, py);
+                        let h_col = s.h.max(0.5);
+                        let u_star = (0.05 * s.u.hypot(s.v)).max(0.005);
+                        // Fischer et al. (1979, ref:fischer1979) depth-mean vertical eddy diffusivity ε_v = 0.067 H u*.
+                        let kz = (0.067 * h_col * u_star).clamp(1e-4, 0.12);
+                        let rate_z = 2.0 * kz / (h_col * h_col);
+                        if self.rng.uniform() < 1.0 - (-rate_z * step).exp() {
+                            const LAYERS: [View; 3] = [View::Surface, View::Mean, View::Bed];
+                            let pick = (self.rng.uniform() * 3.0).floor() as usize;
+                            p_view = LAYERS[pick.min(2)];
+                        }
+                    }
+                }
+                let here = match p_view {
                     View::Surface => surface.as_ref().unwrap_or(&now),
                     View::Bed => bed.as_ref().unwrap_or(&now),
                     View::Mean => &now,
@@ -1287,7 +1324,7 @@ impl MeshTracer {
                         &mut hit,
                         None,
                     ),
-                    (false, _) if p.view == View::Mean && self.advection_tolerance.is_some() => {
+                    (false, _) if p_view == View::Mean && self.advection_tolerance.is_some() => {
                         self.advance_adaptive(p.place, step, here, k, self.time + dt)
                     }
                     _ => self.advance(p.place, step, here, k, self.time + dt),
@@ -1299,7 +1336,11 @@ impl MeshTracer {
                 }
                 let ashore = ashore.map(|(ty, _)| ty);
                 self.visit(&mut weathering, place, mass, end, step);
-                let p = Parcel { weathering, ..p };
+                let p = Parcel {
+                    weathering,
+                    view: p_view,
+                    ..p
+                };
                 self.parcels[i] = self.settle(&p, place, mass, ashore, end);
                 self.parcels[i].weathering = weathering;
                 self.parcels[i].counted = counted;
@@ -2732,5 +2773,99 @@ mod tests {
             .particle_speeds()
             .iter()
             .all(|s| (f64::from(*s) - now).abs() < 1e-6));
+    }
+
+    #[test]
+    fn column_shear_release_disperses_across_surface_and_bed_views_conserving_mass() {
+        let topo = channel(20.0);
+        let n = topo.x.len();
+        let mut t = MeshTracer::new(topo, 0.0, 42, 0.0);
+        // Zero depth-mean velocity, +0.40 m/s surface seaward, -0.40 m/s bed landward.
+        let base = FieldFile {
+            reach: "bay".into(),
+            dims: 2,
+            elements: u32::try_from(n).unwrap(),
+            layers: 1,
+            steps: 5,
+            t0: 0,
+            step_s: 3600,
+            fields: vec![
+                Field {
+                    name: "u".into(),
+                    unit: "m/s".into(),
+                    encoding: Encoding::F32,
+                    values: vec![0.0; 5 * n],
+                },
+                Field {
+                    name: "v".into(),
+                    unit: "m/s".into(),
+                    encoding: Encoding::F32,
+                    values: vec![0.0; 5 * n],
+                },
+                Field {
+                    name: "level".into(),
+                    unit: "m".into(),
+                    encoding: Encoding::F32,
+                    values: vec![0.0; 5 * n],
+                },
+            ],
+        };
+        let mut raw = Vec::new();
+        base.write_to(&mut raw).unwrap();
+        t.load_day(&raw).unwrap();
+
+        let mut u_views = Vec::with_capacity(5 * 2 * n);
+        for _ in 0..5 {
+            u_views.extend(std::iter::repeat_n(0.40_f32, n));
+            u_views.extend(std::iter::repeat_n(-0.40_f32, n));
+        }
+        let views = FieldFile {
+            reach: "bay:views".into(),
+            dims: 3,
+            elements: u32::try_from(n).unwrap(),
+            layers: 2,
+            steps: 5,
+            t0: 0,
+            step_s: 3600,
+            fields: vec![
+                Field {
+                    name: "u".into(),
+                    unit: "m/s".into(),
+                    encoding: Encoding::F32,
+                    values: u_views,
+                },
+                Field {
+                    name: "v".into(),
+                    unit: "m/s".into(),
+                    encoding: Encoding::F32,
+                    values: vec![0.0; 5 * 2 * n],
+                },
+            ],
+        };
+        let mut vraw = Vec::new();
+        views.write_to(&mut vraw).unwrap();
+        t.load_views(&vraw).unwrap();
+
+        assert!(t.add_release_column(MeshRelease {
+            x: 500.0,
+            y: 50.0,
+            start: 0.0,
+            duration: 0.0,
+            mass: 120.0,
+            weathering: Weathering::default(),
+            parcels: 300,
+        }));
+        t.step_to(900.0);
+        let xs: Vec<f64> = t
+            .parcel_states()
+            .into_iter()
+            .filter_map(|(x, _, st, _)| (st == -1).then_some(x))
+            .collect();
+        let spread = xs.iter().copied().fold(f64::NEG_INFINITY, f64::max)
+            - xs.iter().copied().fold(f64::INFINITY, f64::min);
+        assert!(spread > 300.0, "expected baroclinic shear spread > 300 m, got {spread}");
+        let bal = t.balance();
+        let handed_mass: f64 = t.handed.iter().map(|h| h.1).sum();
+        assert!((bal.in_water + bal.to_sea + handed_mass - 120.0).abs() < 1e-9);
     }
 }

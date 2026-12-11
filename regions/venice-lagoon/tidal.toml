@@ -6,7 +6,7 @@ datum = "ZMPS"
 source = "CORILA / Provveditorato OO.PP. Magistrato alle Acque Bathymetry + ISPRA Mareografico"
 lines = "osm"
 bed = "corila_bathymetry"
-bbox = [12.12, 45.16, 12.62, 45.60]
+bbox = [12.08, 45.14, 12.64, 45.66]
 dx_m = 1000
 dt_s = 180
 theta = 0.6
@@ -22,8 +22,8 @@ rivers = { "palude-cona" = { value = 35 }, "silone-sile" = { value = 32 }, "osel
 # ---- Exterior Northern Adriatic Inlet Boundaries (outside the 4 MOSE arrays) ----
 [[junctions]]
 id = "lido-treporti-sea"   # 1: Adriatic outside Lido-Treporti northern barrier array
-lon = 12.4410
-lat = 45.4320
+lon = 12.44218
+lat = 45.43131
 stage = { source = "ispra", site = "LIDO_DIGA_SUD" }
 
 [[junctions]]
@@ -47,8 +47,8 @@ stage = { source = "ispra", site = "CHIOGGIA_DIGA_SUD" }
 # ---- Lagoon-Side MOSE Barrier Heads ----
 [[junctions]]
 id = "lido-treporti-inner"   # 5: Lagoon side of MOSE Lido-Treporti (21 flap gates, sill -6.5 m)
-lon = 12.4260
-lat = 45.4420
+lon = 12.42379
+lat = 45.44070
 
 [[junctions]]
 id = "lido-sannicolo-inner"   # 6: Lagoon side of MOSE Lido-San Nicolo (20 flap gates, sill -12.0 m)
@@ -68,13 +68,13 @@ lat = 45.2310
 # ---- Historic City of Venice (San Marco, Punta della Salute, Canal Grande & Giudecca) ----
 [[junctions]]
 id = "punta-salute"   # 9: Bacino di San Marco / Punta della Salute bifurcation (Canal Grande vs Giudecca)
-lon = 12.3364
-lat = 45.4310
+lon = 12.33659
+lat = 45.43102
 
 [[junctions]]
 id = "santa-lucia-tronchetto"   # 10: Western convergence of Canal Grande & Canale della Giudecca
-lon = 12.3120
-lat = 45.4410
+lon = 12.31210
+lat = 45.44112
 
 [[junctions]]
 id = "murano-fondamente"   # 11: Murano / Canale delle Navi / Marani northern city link
@@ -84,18 +84,18 @@ lat = 45.4560
 # ---- Northern Lagoon (Burano, Torcello, Palude Maggiore, Dese & Silone) ----
 [[junctions]]
 id = "burano-torcello"   # 12: Canale di Burano & Torcello hub
-lon = 12.4180
-lat = 45.4860
+lon = 12.41788
+lat = 45.48610
 
 [[junctions]]
 id = "sant-erasmo-north"   # 13: Canale di Sant'Erasmo / San Felice eastern northern lagoon
-lon = 12.4480
-lat = 45.4680
+lon = 12.44623
+lat = 45.46696
 
 [[junctions]]
 id = "palude-cona"   # 14: Dese-Zero estuary at Palude di Cona (node = 14 handoff from `dese`!)
-lon = 12.3920
-lat = 45.5350
+lon = 12.39534
+lat = 45.53365
 inflow = { source = "ispra", site = "dese_altino", optional = true, catchment = { area_km2 = 285.0, cn_avg = 76.0, lag_h = 9.0, baseflow_m3_s = 8.5 } }
 
 [[junctions]]
@@ -106,8 +106,8 @@ inflow = { source = "ispra", site = "SILONE_CAPOSILE", optional = true, catchmen
 
 [[junctions]]
 id = "osellino-tessera"   # 16: Osellino / Marzenego mainland inflow near Mestre/Tessera
-lon = 12.3120
-lat = 45.4920
+lon = 12.31123
+lat = 45.48894
 inflow = { source = "ispra", site = "MARZENEGO_MESTRE", optional = true, catchment = { area_km2 = 195.0, cn_avg = 78.0, lag_h = 8.0, baseflow_m3_s = 5.5 } }
 
 # ---- Central Lagoon (Canale dei Petroli, Fusina / Naviglio del Brenta, Porto Marghera, Poveglia) ----
@@ -118,14 +118,14 @@ lat = 45.3820
 
 [[junctions]]
 id = "fusina-naviglio"   # 18: Regulated Naviglio del Brenta lock/weir outflow at Fusina (NOT mainstem Brenta!)
-lon = 12.2540
-lat = 45.4220
+lon = 12.25570
+lat = 45.42221
 inflow = { source = "ispra", site = "NAVIGLIO_FUSINA", optional = true, catchment = { area_km2 = 145.0, cn_avg = 77.0, lag_h = 8.0, baseflow_m3_s = 6.5, max_flow_m3_s = 22.0 } }
 
 [[junctions]]
 id = "porto-marghera"   # 19: Porto Marghera industrial basin & Canale Vittorio Emanuele III head
-lon = 12.2480
-lat = 45.4560
+lon = 12.24903
+lat = 45.45539
 
 [[junctions]]
 id = "poveglia-central"   # 20: Central lagoon watershed (Partiacqua) between Lido & Malamocco basins
@@ -135,8 +135,8 @@ lat = 45.3840
 # ---- Southern Lagoon (Pellestrina, Chioggia Vigo, Canale Lombardo, Valle Millecampi) ----
 [[junctions]]
 id = "san-pietro-pellestrina"   # 21: Canale di San Pietro in Volta / Pellestrina watershed
-lon = 12.3050
-lat = 45.2850
+lon = 12.30577
+lat = 45.28500
 
 [[junctions]]
 id = "chioggia-vigo"   # 22: Chioggia Vigo / Lusenzo historic southern city hub
@@ -145,8 +145,8 @@ lat = 45.2260
 
 [[junctions]]
 id = "cuori-millecampi"   # 23: Valle Millecampi & Canale dei Cuori western southern lagoon (strictly north of Brondolo!)
-lon = 12.2080
-lat = 45.2580
+lon = 12.20702
+lat = 45.25990
 inflow = { source = "ispra", site = "CUORI_CA_BIANCA", optional = true, catchment = { area_km2 = 175.0, cn_avg = 78.0, lag_h = 10.0, baseflow_m3_s = 5.5 } }
 
 # ---- Channels ----
@@ -347,7 +347,7 @@ to = "san-leonardo-petroli"
 id = "laguna-nord-palude-maggiore"
 name = "Northern Lagoon: Palude Maggiore, Palude di Cona & Torcello barene/velme net of channels"
 junction = "burano-torcello"
-bbox = [12.365, 45.475, 12.535, 45.575]
+coords = [[12.368, 45.515], [12.388, 45.548], [12.435, 45.552], [12.488, 45.528], [12.512, 45.498], [12.468, 45.468], [12.432, 45.448], [12.398, 45.468], [12.372, 45.488]]
 area_m2 = 98000000
 bed = -0.95
 opening_m2 = 28000
@@ -356,7 +356,7 @@ opening_m2 = 28000
 id = "laguna-nord-campalto-murano"
 name = "Northern-Central Lagoon: Campalto, Tessera & Murano flats net of channels"
 junction = "murano-fondamente"
-bbox = [12.275, 45.445, 12.395, 45.515]
+coords = [[12.282, 45.452], [12.295, 45.486], [12.332, 45.510], [12.368, 45.512], [12.396, 45.468], [12.382, 45.438], [12.345, 45.440], [12.306, 45.444]]
 area_m2 = 54000000
 bed = -1.10
 opening_m2 = 22000
@@ -365,7 +365,7 @@ opening_m2 = 22000
 id = "laguna-centrale-poveglia"
 name = "Central Lagoon: Sant'Angelo della Polvere, Poveglia & Malamocco-Lido open sheet net of channels"
 junction = "poveglia-central"
-bbox = [12.245, 45.345, 12.375, 45.428]
+coords = [[12.268, 45.348], [12.272, 45.424], [12.312, 45.428], [12.365, 45.424], [12.374, 45.410], [12.348, 45.368], [12.322, 45.336], [12.295, 45.335]]
 area_m2 = 86000000
 bed = -1.35
 opening_m2 = 30000
@@ -374,7 +374,7 @@ opening_m2 = 30000
 id = "laguna-centrale-casse-marghera"
 name = "Western Central Lagoon: Fusina, Moranzani & San Leonardo velme flats net of Petroli fairway"
 junction = "san-leonardo-petroli"
-bbox = [12.195, 45.355, 12.275, 45.435]
+coords = [[12.212, 45.358], [12.225, 45.415], [12.244, 45.438], [12.272, 45.432], [12.272, 45.355], [12.238, 45.348]]
 area_m2 = 42000000
 bed = -1.15
 opening_m2 = 18000
@@ -383,7 +383,7 @@ opening_m2 = 18000
 id = "laguna-sud-valle-millecampi"
 name = "Southern Lagoon: Valle Millecampi & Petta di Bo open basin and salt marshes net of channels"
 junction = "cuori-millecampi"
-bbox = [12.165, 45.225, 12.295, 45.345]
+coords = [[12.182, 45.242], [12.192, 45.318], [12.215, 45.352], [12.292, 45.334], [12.312, 45.292], [12.298, 45.235], [12.268, 45.218], [12.218, 45.222]]
 area_m2 = 76000000
 bed = -1.05
 opening_m2 = 25000

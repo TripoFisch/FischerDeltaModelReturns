@@ -58,8 +58,8 @@ test("northern-latitude projections are symmetric, metre-scaled, and keep longit
 function drawFunction() {
   const source = readFileSync(new URL("./map.ts", import.meta.url), "utf8");
   const body = stripTypeScriptTypes(source.slice(source.indexOf("export function drawFrame("))).replace("export function", "function");
-  return new Function(`const MAX_DRAWN_PARCELS=4000, PX_PER_MESH_PARTICLE=64, FLOOD_OVER=1, FLOOD_WATER='', RING='';
-    let drawnCertainty=1, drawnRings=true; const fade=(c)=>c, colour=()=>undefined, pollutantColour=()=>'';
+  return new Function(`const MAX_DRAWN_PARCELS=4000, PX_PER_MESH_PARTICLE=64, FLOOD_OVER=1, FLOOD_WATER='', RING='', MIN_VISIBLE_LOG_MGL=-4;
+    let drawnCertainty=1, drawnRings=true; const fade=(c)=>c, colour=()=>undefined, pollutantColour=()=>'', volumeShapeFor=()=>0;
     ${body}; return drawFrame;`)();
 }
 

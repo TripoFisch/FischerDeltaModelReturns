@@ -55,6 +55,10 @@ const PARCELS_PER_RELEASE = 20_000;
 // Nov 2026 the Delta's channels held about six times the Bay's density and its
 // particles ran into the Bay's sparse field in single file.
 const PARTICLES_PER_KM2 = 8;
+// 1D river & channel networks use a lighter per-km² density and gentler minimum
+// counted width so narrow channels flow as readable streams instead of solid ribbons
+// next to open 2D bays (which carry larger-volume ▲ and ■ markers).
+const CHANNEL_PARTICLES_PER_KM2 = 3.2;
 // Sublinear scaling and cap for large coastal/ocean meshes so decorative ambient
 // markers never force 100k+ per-frame barycentric walks that the screen thins out.
 // Scientific spill parcels (PARCELS_PER_RELEASE) are completely unaffected.
@@ -70,9 +74,9 @@ function meshFlowParticles(areaM2: number): number {
 // In particle numbers, a channel counts as at least this wide, m, so that the
 // narrow sloughs still show their water moving (issue #3). Drawn, its
 // particles still sit within its own width.
-const MIN_COUNTED_WIDTH_M = 100;
+const MIN_COUNTED_WIDTH_M = 45;
 // A network without channel widths (an older publication) is seeded by volume, with this many.
-const NETWORK_PARTICLES = 6_000;
+const NETWORK_PARTICLES = 2_600;
 // Spreading in the network's channels, m²/s. Checked 25 Nov 2026 against DSM2's
 // own transport (QUAL) with a pulse released at the network's main inflow
 // (tools/pulse_check.py; docs/history.md, network tracer): at 50 the tracer matches
@@ -624,7 +628,7 @@ function fickianAt(st: Float64Array, fk: (number | null)[], x: number): number |
 /** Flow particles for a line reach: as dense over its water as every reach, or `n` without widths. */
 function lineCount(g: LineGeometry, n: number): number {
   return g.elements.every((x) => x.width_m !== undefined)
-    ? Math.round((PARTICLES_PER_KM2 * g.elements.reduce((s, x) => s + Math.max(x.width_m!, MIN_COUNTED_WIDTH_M) * (x.end_m - x.start_m), 0)) / 1e6)
+    ? Math.max(12, Math.round((CHANNEL_PARTICLES_PER_KM2 * g.elements.reduce((s, x) => s + Math.max(x.width_m!, MIN_COUNTED_WIDTH_M) * (x.end_m - x.start_m), 0)) / 1e6))
     : n;
 }
 
@@ -640,7 +644,7 @@ async function loadLine(cycle: string, id: string, lineDays: string[]): Promise<
     releases: [],
     engine: null,
     quality: null,
-    count: lineCount(g, 100),
+    count: lineCount(g, 45),
     dayNames: lineDays,
   };
   await need(shown(), [l.days]);
@@ -712,6 +716,31 @@ async function loadNetwork(cycle: string, id: string, netDays: string[]): Promis
   rebuildSoon();
 }
 
+function enhancedMeshDiffusivity(g: MeshGeometry): Float64Array {
+  const n = g.x.length;
+  const edgeSum = new Float64Array(n);
+  const edgeCnt = new Uint32Array(n);
+  for (const [a, b, c] of g.triangles) {
+    const dab = Math.hypot(g.x[b] - g.x[a], g.y[b] - g.y[a]);
+    const dbc = Math.hypot(g.x[c] - g.x[b], g.y[c] - g.y[b]);
+    const dca = Math.hypot(g.x[a] - g.x[c], g.y[a] - g.y[c]);
+    edgeSum[a] += dab + dca; edgeCnt[a] += 2;
+    edgeSum[b] += dab + dbc; edgeCnt[b] += 2;
+    edgeSum[c] += dbc + dca; edgeCnt[c] += 2;
+  }
+  const pub = g.diffusivity_m2s?.length === n ? g.diffusivity_m2s : null;
+  const out = new Float64Array(n);
+  for (let i = 0; i < n; i++) {
+    const lNode = edgeCnt[i] > 0 ? edgeSum[i] / edgeCnt[i] : 400;
+    const h = Math.max(0.5, g.depth_m[i] ?? 2);
+    // Unresolved sub-grid tidal & channel-shoal eddy shear across coarsened triangle scale lNode (Fischer et al. 1979).
+    const uTyp = Math.min(1.1, 0.18 + 0.022 * h);
+    const kSub = 0.032 * lNode * uTyp;
+    out[i] = Math.max(pub ? pub[i] : MESH_DIFFUSIVITY, kSub);
+  }
+  return out;
+}
+
 async function loadMesh(cycle: string, id: string, meshDays: string[]): Promise<void> {
   const g = (await fetch(`${cycle}/geometry/${id}.json`).then((r) => r.json())) as MeshGeometry;
   const handoffs = Object.entries(g.edges).filter(([k]) => k !== "open");
@@ -720,7 +749,7 @@ async function loadMesh(cycle: string, id: string, meshDays: string[]): Promise<
     x: Float64Array.from(g.x),
     y: Float64Array.from(g.y),
     depth: Float64Array.from(g.depth_m),
-    diffusivity: g.diffusivity_m2s?.length === g.x.length ? Float64Array.from(g.diffusivity_m2s) : null,
+    diffusivity: enhancedMeshDiffusivity(g),
     triangles: Uint32Array.from(g.triangles.flat()),
     open: Uint32Array.from((g.edges.open ?? []).flat()),
     handoff: Uint32Array.from(handoffs.flatMap(([, es]) => es.flat())),
@@ -1012,10 +1041,11 @@ function build(t: number): void {
       // The network's own water surface: not channels a mesh tracks, nor past a cut.
       const ownedSet = new Set(owned);
       const cutAt = new Map(cuts.map((c) => [c.element, c.inside === "down" ? c.at : 1 - c.at]));
-      let area = 0;
-      for (let c = 0; c < w.length; c++) if (!ownedSet.has(c)) area += w[c] * T.length[c] * (cutAt.get(c) ?? 1);
-      for (const a of net.poolAreas) area += a;
-      net.count = Math.round((PARTICLES_PER_KM2 * area) / 1e6);
+      let channelArea = 0;
+      for (let c = 0; c < w.length; c++) if (!ownedSet.has(c)) channelArea += w[c] * T.length[c] * (cutAt.get(c) ?? 1);
+      let poolArea = 0;
+      for (const a of net.poolAreas) poolArea += a;
+      net.count = Math.max(40, Math.round((CHANNEL_PARTICLES_PER_KM2 * channelArea + PARTICLES_PER_KM2 * poolArea) / 1e6));
     }
     net.engine = ne;
   }
@@ -1615,8 +1645,9 @@ self.addEventListener("message", async (e: MessageEvent<Request>) => {
         const mesh = r.mesh ? meshes.find((m) => m.id === r.mesh!.id) : undefined;
         if (r.mesh && mesh) {
           const view = r.view ?? 0;
-          // The surface or near-bed currents, where the mesh has them: loaded once a release needs them (#111).
-          if (view === 2 || view === 3 || (view === 0 && def?.floats)) await loadViews();
+          // The surface and near-bed currents, where the mesh has them: loaded for both
+          // floating oil and 3-layer dissolved vertical shear dispersion (#111).
+          if (view === 0 || view === 2 || view === 3) await loadViews();
           if (def?.floats) await loadFloating(); // the wind and the waves it moves with (#114)
           mesh.releases.push({ ...base, triangle: r.mesh.triangle, w1: r.mesh.w1, w2: r.mesh.w2, parcels: PARCELS_PER_RELEASE, view });
         } else if (r.line && lines.some((l) => l.id === r.line!.id)) {

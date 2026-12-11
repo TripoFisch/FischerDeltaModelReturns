@@ -7,7 +7,7 @@ datum = "NAVD88"
 source = "NOAA NCEI Puget Sound 1/3 arc-sec DEM + USGS NHDPlus + USGS PP 582-A Duwamish cross-sections"
 lines = "nhd"
 bed = "ncei_dem"
-bbox = [-123.25, 47.00, -121.85, 48.50]
+bbox = [-123.28, 46.98, -121.75, 48.52]
 dx_m = 1500
 dt_s = 300
 theta = 0.6
@@ -22,8 +22,8 @@ rivers = { "skagit-mount-vernon" = { value = 18 }, "stillaguamish-top" = { value
 
 [[junctions]]
 id = "port-townsend"   # 1: Strait of Juan de Fuca / Admiralty Inlet outer boundary (NOAA 9444900)
-lon = -122.7590
-lat = 48.1130
+lon = -122.75870
+lat = 48.11265
 stage = { source = "noaa-tides", site = "9444900", forecast_from = { source = "noaa-tides", site = "9444900", quantity = "tide_prediction" } }
 
 [[junctions]]
@@ -50,13 +50,13 @@ lat = 48.3250
 
 [[junctions]]
 id = "saratoga-mid"   # 6: Central Saratoga Passage & Port Susan confluence
-lon = -122.4550
-lat = 48.1350
+lon = -122.44712
+lat = 48.13804
 
 [[junctions]]
 id = "stillaguamish-top"   # 7: Stillaguamish River into Port Susan
-lon = -122.3650
-lat = 48.2050
+lon = -122.37147
+lat = 48.20343
 inflow = { source = "usgs", site = "12167000" }
 
 [[junctions]]
@@ -66,8 +66,8 @@ lat = 47.9750
 
 [[junctions]]
 id = "snohomish-top"   # 9: Snohomish River mouth at Everett
-lon = -122.2150
-lat = 48.0050
+lon = -122.21518
+lat = 48.00507
 inflow = { source = "usgs", site = "12150800" }
 
 [[junctions]]
@@ -82,19 +82,19 @@ lat = 47.6850
 
 [[junctions]]
 id = "duwamish-renton"   # 12: Green-Duwamish head at Renton Junction / Tukwila (Fischer Aug 1965 injection!)
-lon = -122.2580
-lat = 47.4710
+lon = -122.25350
+lat = 47.47211
 inflow = { source = "usgs", site = "12113000" }
 
 [[junctions]]
 id = "duwamish-cherry-boeing"   # 13: Cherry Street / Boeing Bridge tidal-reversal reach (USGS PP 582-A)
-lon = -122.2980
-lat = 47.5160
+lon = -122.29984
+lat = 47.51258
 
 [[junctions]]
 id = "duwamish-spokane"   # 14: Duwamish Waterway bifurcation at south tip of Harbor Island
-lon = -122.3490
-lat = 47.5710
+lon = -122.35022
+lat = 47.57031
 
 [[junctions]]
 id = "elliott-bay"   # 15: Seattle waterfront / Elliott Bay (NOAA 9447130 held-out interior station!)
@@ -144,8 +144,8 @@ lat = 47.3650
 
 [[junctions]]
 id = "skokomish-top"   # 24: Skokomish River mouth entering Great Bend of Hood Canal
-lon = -123.1350
-lat = 47.3320
+lon = -123.13304
+lat = 47.33223
 inflow = { source = "usgs", site = "12061500" }
 
 [[junctions]]
@@ -155,8 +155,8 @@ lat = 47.2950
 
 [[junctions]]
 id = "puyallup-top"   # 26: Puyallup River entering Commencement Bay at Tacoma
-lon = -122.4120
-lat = 47.2620
+lon = -122.41363
+lat = 47.26504
 inflow = { source = "usgs", site = "12101500" }
 
 [[junctions]]
@@ -171,8 +171,8 @@ lat = 47.1350
 
 [[junctions]]
 id = "nisqually-top"   # 29: Nisqually River delta entering South Puget Sound
-lon = -122.7020
-lat = 47.0850
+lon = -122.70121
+lat = 47.08500
 inflow = { source = "usgs", site = "12089500" }
 
 [[junctions]]
@@ -421,7 +421,7 @@ to = "budd-inlet-olympia"
 id = "lake-washington-pool"
 name = "Lake Washington freshwater basin (87.6 km2 USACE regulated pool)"
 junction = "lake-washington"
-bbox = [-122.295, 47.495, -122.195, 47.755]
+coords = [[-122.292, 47.642], [-122.288, 47.748], [-122.248, 47.756], [-122.205, 47.705], [-122.198, 47.595], [-122.198, 47.500], [-122.232, 47.495], [-122.268, 47.548], [-122.285, 47.605]]
 area_m2 = 87600000
 bed = -32.0
 opening_m2 = 18000
@@ -430,7 +430,7 @@ opening_m2 = 18000
 id = "lake-union-pool"
 name = "Lake Union & Portage Bay pool above Ballard Locks (2.4 km2)"
 junction = "lake-union"
-bbox = [-122.355, 47.622, -122.312, 47.655]
+coords = [[-122.349, 47.626], [-122.346, 47.652], [-122.312, 47.653], [-122.312, 47.638], [-122.328, 47.624]]
 area_m2 = 2400000
 bed = -10.0
 opening_m2 = 3500
@@ -439,7 +439,7 @@ opening_m2 = 3500
 id = "skagit-padilla-flats-pool"
 name = "Skagit Bay & Similk/Port Susan intertidal flats net of fairways"
 junction = "skagit-bay"
-bbox = [-122.565, 48.245, -122.365, 48.415]
+coords = [[-122.562, 48.252], [-122.585, 48.395], [-122.525, 48.435], [-122.435, 48.415], [-122.368, 48.328], [-122.375, 48.235], [-122.465, 48.225]]
 area_m2 = 92000000
 bed = -3.8
 opening_m2 = 24000
@@ -448,7 +448,7 @@ opening_m2 = 24000
 id = "sinclair-dyes-bainbridge-pool"
 name = "Dyes Inlet, Port Orchard & Liberty Bay west of Bainbridge Island"
 junction = "bremerton-sinclair"
-bbox = [-122.715, 47.535, -122.555, 47.725]
+coords = [[-122.712, 47.542], [-122.712, 47.685], [-122.635, 47.735], [-122.558, 47.705], [-122.555, 47.575], [-122.615, 47.535]]
 area_m2 = 64000000
 bed = -14.0
 opening_m2 = 16000
@@ -457,7 +457,7 @@ opening_m2 = 16000
 id = "hood-canal-dabob-pool"
 name = "Dabob Bay, Quilcene Bay & Annas Bay lateral fjord storage net of fairway"
 junction = "hood-canal-dabob"
-bbox = [-122.925, 47.645, -122.765, 47.845]
+coords = [[-122.918, 47.725], [-122.865, 47.845], [-122.785, 47.842], [-122.772, 47.715], [-122.835, 47.648], [-122.895, 47.665]]
 area_m2 = 78000000
 bed = -45.0
 opening_m2 = 20000
@@ -466,7 +466,7 @@ opening_m2 = 20000
 id = "south-sound-inlets-pool"
 name = "Carr, Case, Totten, Eld, Hammersley & Henderson Inlets net of main fairway"
 junction = "nisqually-reach"
-bbox = [-123.025, 47.045, -122.615, 47.385]
+coords = [[-123.045, 47.185], [-122.915, 47.345], [-122.775, 47.392], [-122.635, 47.365], [-122.612, 47.205], [-122.725, 47.085], [-122.895, 47.042], [-123.025, 47.095]]
 area_m2 = 185000000
 bed = -18.0
 opening_m2 = 36000

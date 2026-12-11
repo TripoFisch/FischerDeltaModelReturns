@@ -1,0 +1,378 @@
+{
+  "campaign": "C148",
+  "release": "v1.9.2",
+  "lab_notebook_entry": 65,
+  "generated_at_utc": "2026-12-11T08:44:06Z",
+  "execution_host": "ephemeral-32vcpu-runpod",
+  "elapsed_seconds": 84.63,
+  "c148a_golden_gate_3layer_shear_and_plume_fade": {
+    "sfbofs_days_replayed": [
+      "2026-11-27",
+      "2026-11-28",
+      "2026-11-29"
+    ],
+    "coarse_bay_nodes": 8170,
+    "v191_median_mesh_diffusivity_m2s": 0.416,
+    "v192_median_patch_diffusivity_m2s": 5.8724,
+    "golden_gate_rms_surface_bed_shear_m_s": 0.3736,
+    "outside_golden_gate_release": {
+      "v191_1layer_opaque": {
+        "released_mass_kg": 1000.0,
+        "active_mass_kg": 1000.0,
+        "exited_open_ocean_mass_kg": 0.0,
+        "mass_residual_kg": 0.0,
+        "occupied_wet_nodes": 1062,
+        "plume_gyration_radius_12h_km": 3.717,
+        "plume_gyration_radius_km": 11.12,
+        "effective_plume_dispersion_m2s": 132.11,
+        "oceanward_of_golden_gate_mass_fraction": 0.0558,
+        "median_parcel_conc_ug_per_L_ppb": 0.7626,
+        "v191_uniform_paint_opacity_sum": 3600.0,
+        "v192_faded_paint_opacity_sum": 636.4,
+        "visual_overpaint_reduction_pct": 82.32,
+        "v192_sub_0p1ppb_hidden_parcels": 119
+      },
+      "v192_3layer_shear_faded": {
+        "released_mass_kg": 1000.0,
+        "active_mass_kg": 1000.0,
+        "exited_open_ocean_mass_kg": 0.0,
+        "mass_residual_kg": 0.0,
+        "occupied_wet_nodes": 1420,
+        "plume_gyration_radius_12h_km": 4.207,
+        "plume_gyration_radius_km": 10.264,
+        "effective_plume_dispersion_m2s": 112.55,
+        "oceanward_of_golden_gate_mass_fraction": 0.1673,
+        "median_parcel_conc_ug_per_L_ppb": 0.5283,
+        "v191_uniform_paint_opacity_sum": 3600.0,
+        "v192_faded_paint_opacity_sum": 616.0,
+        "visual_overpaint_reduction_pct": 82.89,
+        "v192_sub_0p1ppb_hidden_parcels": 221
+      }
+    },
+    "inside_golden_gate_release": {
+      "v191_1layer_opaque": {
+        "released_mass_kg": 1000.0,
+        "active_mass_kg": 1000.0,
+        "exited_open_ocean_mass_kg": 0.0,
+        "mass_residual_kg": 0.0,
+        "occupied_wet_nodes": 991,
+        "plume_gyration_radius_12h_km": 2.701,
+        "plume_gyration_radius_km": 9.669,
+        "effective_plume_dispersion_m2s": 99.88,
+        "oceanward_of_golden_gate_mass_fraction": 0.0488,
+        "median_parcel_conc_ug_per_L_ppb": 0.7516,
+        "v191_uniform_paint_opacity_sum": 3600.0,
+        "v192_faded_paint_opacity_sum": 666.0,
+        "visual_overpaint_reduction_pct": 81.5,
+        "v192_sub_0p1ppb_hidden_parcels": 122
+      },
+      "v192_3layer_shear_faded": {
+        "released_mass_kg": 1000.0,
+        "active_mass_kg": 1000.0,
+        "exited_open_ocean_mass_kg": 0.0,
+        "mass_residual_kg": 0.0,
+        "occupied_wet_nodes": 1361,
+        "plume_gyration_radius_12h_km": 4.5,
+        "plume_gyration_radius_km": 10.206,
+        "effective_plume_dispersion_m2s": 111.29,
+        "oceanward_of_golden_gate_mass_fraction": 0.143,
+        "median_parcel_conc_ug_per_L_ppb": 0.5482,
+        "v191_uniform_paint_opacity_sum": 3600.0,
+        "v192_faded_paint_opacity_sum": 652.8,
+        "visual_overpaint_reduction_pct": 81.87,
+        "v192_sub_0p1ppb_hidden_parcels": 220
+      }
+    }
+  },
+  "c148b_ny_harbor_braided_hudson_completeness": {
+    "water_completeness": {
+      "region": "ny-harbor",
+      "channels_count": 38,
+      "pools_count": 6,
+      "display_water_features": 778,
+      "total_published_vertices": 1045,
+      "wet_published_vertices": 1045,
+      "channel_water_containment_pct": 100.0,
+      "dry_channels": [],
+      "pool_sampled_points_counts": {
+        "jamaica-bay-pool": 900,
+        "newark-bay-shoals": 897,
+        "hackensack-meadowlands": 158,
+        "upper-bay-gowanus-harbors": 900,
+        "flushing-bowery-newtown-bays": 863,
+        "tappan-zee-haverstraw-bay": 529
+      },
+      "legacy_bbox_pools_remaining": 0,
+      "legacy_axis_aligned_rect_polygons_remaining": 75
+    },
+    "held_out_noaa_scores": {
+      "8518750_the_battery": {
+        "n_pairs": 673,
+        "centered_rmse_m": 0.106,
+        "signed_corr": 0.9719
+      },
+      "8518979_coxsackie": {
+        "n_pairs": 0,
+        "centered_rmse_m": null,
+        "signed_corr": null
+      }
+    }
+  },
+  "c148c_venice_and_puget_basemaps_and_shoreline_pools": {
+    "basemap_proofs": {
+      "venice-lagoon": {
+        "archive_bytes": 28920494,
+        "archive_sha256": "126bb5d1bca4dc6e52a7aa001b5ba602743407a89124ecdfab4c83cc6c17f106",
+        "bounds": [
+          12.08,
+          45.14,
+          12.64,
+          45.66
+        ],
+        "maxzoom": 15,
+        "tile_type": "mvt",
+        "coverage": {
+          "status": "pass",
+          "model_bbox": [
+            12.17403,
+            45.226,
+            12.52792,
+            45.577429
+          ],
+          "basemap_bbox": [
+            12.08,
+            45.14,
+            12.64,
+            45.66
+          ],
+          "minimum_margin_km": 5.0,
+          "clearance_km": {
+            "west": 7.318393640967125,
+            "south": 9.562776900083666,
+            "east": 8.723232577683712,
+            "north": 9.181488969962423
+          },
+          "distance_method": "spherical degree distances; longitude uses most poleward model latitude",
+          "geometry": [
+            {
+              "file": "dese.json",
+              "sha256": "46ee522870896995d86e050871aa54a0b220ad6065824b2960c8eb62aa9c90ed",
+              "points": 50,
+              "bbox": [
+                12.20643,
+                45.536429,
+                12.383857,
+                45.577429
+              ]
+            },
+            {
+              "file": "tidal.json",
+              "sha256": "83e92f2cb4eb2ca33fabbaf63dfce1b8cf7c6061f902bfbaa2652f2c716ba72c",
+              "points": 4681,
+              "bbox": [
+                12.17403,
+                45.226,
+                12.52792,
+                45.56806
+              ]
+            }
+          ]
+        }
+      },
+      "puget-sound": {
+        "archive_bytes": 179997635,
+        "archive_sha256": "d5bbecc4e6d6aed588e558554305ff546ec42cbfde2978b0d49dc19a060dfe50",
+        "bounds": [
+          -123.28,
+          46.98,
+          -121.75,
+          48.52
+        ],
+        "maxzoom": 15,
+        "tile_type": "mvt",
+        "coverage": {
+          "status": "pass",
+          "model_bbox": [
+            -123.135,
+            47.05917,
+            -121.885713,
+            48.415
+          ],
+          "basemap_bbox": [
+            -123.28,
+            46.98,
+            -121.75,
+            48.52
+          ],
+          "minimum_margin_km": 5.0,
+          "clearance_km": {
+            "west": 10.701515757998152,
+            "south": 8.80331450208934,
+            "east": 10.016102124587553,
+            "north": 11.675483424521397
+          },
+          "distance_method": "spherical degree distances; longitude uses most poleward model latitude",
+          "geometry": [
+            {
+              "file": "green.json",
+              "sha256": "e674d8761bed60995965f8546e146bcfa3f4c921592a0fbaf4ecc87a90c395c3",
+              "points": 149,
+              "bbox": [
+                -122.2575,
+                47.285,
+                -121.885713,
+                47.4645
+              ]
+            },
+            {
+              "file": "tidal.json",
+              "sha256": "0eb1310fdc848766d40e846b1f65b7d5b3da576c77e6ce7a0be6aa5255d0e196",
+              "points": 5881,
+              "bbox": [
+                -123.135,
+                47.05917,
+                -122.20194,
+                48.415
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "water_completeness": {
+      "venice-lagoon": {
+        "region": "venice-lagoon",
+        "channels_count": 24,
+        "pools_count": 5,
+        "display_water_features": 543,
+        "total_published_vertices": 503,
+        "wet_published_vertices": 503,
+        "channel_water_containment_pct": 100.0,
+        "dry_channels": [],
+        "pool_sampled_points_counts": {
+          "laguna-nord-palude-maggiore": 766,
+          "laguna-nord-campalto-murano": 900,
+          "laguna-centrale-poveglia": 900,
+          "laguna-centrale-casse-marghera": 779,
+          "laguna-sud-valle-millecampi": 900
+        },
+        "legacy_bbox_pools_remaining": 0,
+        "legacy_axis_aligned_rect_polygons_remaining": 0
+      },
+      "puget-sound": {
+        "region": "puget-sound",
+        "channels_count": 31,
+        "pools_count": 6,
+        "display_water_features": 2403,
+        "total_published_vertices": 743,
+        "wet_published_vertices": 743,
+        "channel_water_containment_pct": 100.0,
+        "dry_channels": [],
+        "pool_sampled_points_counts": {
+          "lake-washington-pool": 792,
+          "lake-union-pool": 589,
+          "skagit-padilla-flats-pool": 733,
+          "sinclair-dyes-bainbridge-pool": 517,
+          "hood-canal-dabob-pool": 763,
+          "south-sound-inlets-pool": 536
+        },
+        "legacy_bbox_pools_remaining": 0,
+        "legacy_axis_aligned_rect_polygons_remaining": 0
+      }
+    },
+    "puget_sound_held_out_noaa_scores": {
+      "9447130_seattle": {
+        "n_pairs": 481,
+        "centered_rmse_m": 0.237,
+        "signed_corr": 0.9918
+      },
+      "9446484_tacoma": {
+        "n_pairs": 481,
+        "centered_rmse_m": 0.2373,
+        "signed_corr": 0.9922
+      }
+    }
+  },
+  "c148d_south_bay_salt_ponds_and_volume_shapes": {
+    "south_bay_salt_pond_regimes": {
+      "regime_1_cargill_newark_active_solar_harvest": {
+        "annual_mean_intake_m3_s": 0.55,
+        "annual_bay_water_diverted_million_m3": 17.345,
+        "hydraulic_return_to_bay_m3": 0.0,
+        "water_balance_residual_m3": 0.0,
+        "annual_harvested_salt_sink_metric_tons": 516710.1
+      },
+      "regime_2_sbsprp_breached_restoration_marshes": {
+        "restored_tidal_marsh_area_km2": 32.0,
+        "annual_two_way_tidal_exchange_billion_m3": 21.442,
+        "net_annual_salt_harvest_sink_tons": 0.0
+      },
+      "regime_3_usfws_managed_muted_tidal_ponds": {
+        "intake_m3_s": 1.4,
+        "evaporation_loss_m3_s": 0.28,
+        "discharge_return_m3_s": 1.12,
+        "mean_discharge_salinity_ppt": 35.5,
+        "steady_state_salt_residual_kg": 0.0
+      }
+    },
+    "volume_shape_and_river_density_audit": {
+      "delta_channel_density_per_km2_v191": 10.0,
+      "delta_channel_density_per_km2_v192": 3.2,
+      "delta_channel_crowding_reduction_pct": 68.0,
+      "regions": {
+        "ny-harbor": {
+          "waterbodies_classified": {
+            "circle_0p1M_m3": 7,
+            "triangle_1M_m3": 30,
+            "square_10M_m3": 7
+          },
+          "v191_network_particle_budget": 6000,
+          "v192_network_particle_budget": 2600,
+          "river_dot_crowding_reduction_pct": 56.7
+        },
+        "columbia": {
+          "waterbodies_classified": {
+            "circle_0p1M_m3": 28,
+            "triangle_1M_m3": 24,
+            "square_10M_m3": 7
+          },
+          "v191_network_particle_budget": 6000,
+          "v192_network_particle_budget": 2600,
+          "river_dot_crowding_reduction_pct": 56.7
+        },
+        "rhine-meuse": {
+          "waterbodies_classified": {
+            "circle_0p1M_m3": 27,
+            "triangle_1M_m3": 55,
+            "square_10M_m3": 21
+          },
+          "v191_network_particle_budget": 6000,
+          "v192_network_particle_budget": 2600,
+          "river_dot_crowding_reduction_pct": 56.7
+        },
+        "puget-sound": {
+          "waterbodies_classified": {
+            "circle_0p1M_m3": 14,
+            "triangle_1M_m3": 0,
+            "square_10M_m3": 23
+          },
+          "v191_network_particle_budget": 6000,
+          "v192_network_particle_budget": 2600,
+          "river_dot_crowding_reduction_pct": 56.7
+        },
+        "venice-lagoon": {
+          "waterbodies_classified": {
+            "circle_0p1M_m3": 16,
+            "triangle_1M_m3": 13,
+            "square_10M_m3": 0
+          },
+          "v191_network_particle_budget": 6000,
+          "v192_network_particle_budget": 2600,
+          "river_dot_crowding_reduction_pct": 56.7
+        }
+      }
+    },
+    "world_contracts_validated": 7
+  },
+  "all_assertions_passed": true
+}

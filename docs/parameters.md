@@ -630,145 +630,177 @@ Every number the model is set with: in each region's settings and among the mode
 | [38](../regions/ny-harbor/tidal.toml#L38) | `network`<br>`theta` | `0.6` | Preissmann time-weighting factor ([dsm2](references.md#dsm2)) |
 | [39](../regions/ny-harbor/tidal.toml#L39) | `network`<br>`manning` | `0.026` | carried over unchanged from Rhine-Meuse and Columbia (regions/rhine-meuse/tidal.toml) |
 | | **`channels[1]`** | | ---- Channels: Lower Bay, Raritan Bay, & Jamaica Bay ---- |
-| [211](../regions/ny-harbor/tidal.toml#L211) | `channels[1]`<br>`half_m` | `3200` | wide Lower NY Bay entrance transect, m ([ncei_cudem](references.md#ncei_cudem)) |
-| [212](../regions/ny-harbor/tidal.toml#L212) | `channels[1]`<br>`top` | `4.5` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [236](../regions/ny-harbor/tidal.toml#L236) | `channels[1]`<br>`half_m` | `3200` | wide Lower NY Bay entrance transect, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [237](../regions/ny-harbor/tidal.toml#L237) | `channels[1]`<br>`top` | `4.5` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
 | | **`channels[2]`** | | See the note on `channels[1]`. |
-| [220](../regions/ny-harbor/tidal.toml#L220) | `channels[2]`<br>`half_m` | `900` | Rockaway Inlet throat half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
-| [221](../regions/ny-harbor/tidal.toml#L221) | `channels[2]`<br>`top` | `4.2` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [245](../regions/ny-harbor/tidal.toml#L245) | `channels[2]`<br>`half_m` | `900` | Rockaway Inlet throat half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [246](../regions/ny-harbor/tidal.toml#L246) | `channels[2]`<br>`top` | `4.2` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
 | | **`channels[3]`** | | See the note on `channels[1]`. |
-| [229](../regions/ny-harbor/tidal.toml#L229) | `channels[3]`<br>`half_m` | `3500` | open Raritan Bay half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
-| [230](../regions/ny-harbor/tidal.toml#L230) | `channels[3]`<br>`top` | `4.5` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [254](../regions/ny-harbor/tidal.toml#L254) | `channels[3]`<br>`half_m` | `3500` | open Raritan Bay half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [255](../regions/ny-harbor/tidal.toml#L255) | `channels[3]`<br>`top` | `4.5` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
 | | **`channels[4]`** | | See the note on `channels[1]`. |
-| [238](../regions/ny-harbor/tidal.toml#L238) | `channels[4]`<br>`half_m` | `2600` | western Raritan Bay half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
-| [239](../regions/ny-harbor/tidal.toml#L239) | `channels[4]`<br>`top` | `4.5` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [263](../regions/ny-harbor/tidal.toml#L263) | `channels[4]`<br>`half_m` | `2600` | western Raritan Bay half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [264](../regions/ny-harbor/tidal.toml#L264) | `channels[4]`<br>`top` | `4.5` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
 | | **`channels[5]`** | | See the note on `channels[1]`. |
-| [247](../regions/ny-harbor/tidal.toml#L247) | `channels[5]`<br>`half_m` | `350` | tidal Raritan channel half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
-| [248](../regions/ny-harbor/tidal.toml#L248) | `channels[5]`<br>`top` | `5.0` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [272](../regions/ny-harbor/tidal.toml#L272) | `channels[5]`<br>`half_m` | `350` | tidal Raritan channel half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [273](../regions/ny-harbor/tidal.toml#L273) | `channels[5]`<br>`top` | `5.0` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
 | | **`channels[6]`** | | ---- Channels: The Narrows & Upper New York Bay (with Governors Island split) ---- |
-| [258](../regions/ny-harbor/tidal.toml#L258) | `channels[6]`<br>`half_m` | `1400` | Verrazzano-Narrows strait half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
-| [259](../regions/ny-harbor/tidal.toml#L259) | `channels[6]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [283](../regions/ny-harbor/tidal.toml#L283) | `channels[6]`<br>`half_m` | `1400` | Verrazzano-Narrows strait half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [284](../regions/ny-harbor/tidal.toml#L284) | `channels[6]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
 | | **`channels[7]`** | | See the note on `channels[1]`. |
-| [267](../regions/ny-harbor/tidal.toml#L267) | `channels[7]`<br>`half_m` | `2200` | Upper Bay main anchorage half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
-| [268](../regions/ny-harbor/tidal.toml#L268) | `channels[7]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [292](../regions/ny-harbor/tidal.toml#L292) | `channels[7]`<br>`half_m` | `2200` | Upper Bay main anchorage half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [293](../regions/ny-harbor/tidal.toml#L293) | `channels[7]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
 | | **`channels[8]`** | | See the note on `channels[1]`. |
-| [276](../regions/ny-harbor/tidal.toml#L276) | `channels[8]`<br>`half_m` | `1100` | Upper Bay north of Governors Island, m ([ncei_cudem](references.md#ncei_cudem)) |
-| [277](../regions/ny-harbor/tidal.toml#L277) | `channels[8]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [301](../regions/ny-harbor/tidal.toml#L301) | `channels[8]`<br>`half_m` | `1100` | Upper Bay north of Governors Island, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [302](../regions/ny-harbor/tidal.toml#L302) | `channels[8]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
 | | **`channels[9]`** | | See the note on `channels[1]`. |
-| [285](../regions/ny-harbor/tidal.toml#L285) | `channels[9]`<br>`half_m` | `420` | Buttermilk Channel east of Governors Island, m ([ncei_cudem](references.md#ncei_cudem)) |
-| [286](../regions/ny-harbor/tidal.toml#L286) | `channels[9]`<br>`bank_m` | `30` | urban pier/island bank threshold, m (FDMR's choice) |
-| [287](../regions/ny-harbor/tidal.toml#L287) | `channels[9]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [310](../regions/ny-harbor/tidal.toml#L310) | `channels[9]`<br>`half_m` | `420` | Buttermilk Channel east of Governors Island, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [311](../regions/ny-harbor/tidal.toml#L311) | `channels[9]`<br>`bank_m` | `30` | urban pier/island bank threshold, m (FDMR's choice) |
+| [312](../regions/ny-harbor/tidal.toml#L312) | `channels[9]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
 | | **`channels[10]`** | | ---- Channels: Kill Van Kull, Arthur Kill, & Newark Bay ---- |
-| [296](../regions/ny-harbor/tidal.toml#L296) | `channels[10]`<br>`dx_m` | `800` | fine strait resolution through Kill Van Kull, m (FDMR's choice) |
-| [297](../regions/ny-harbor/tidal.toml#L297) | `channels[10]`<br>`half_m` | `400` | Kill Van Kull half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
-| [298](../regions/ny-harbor/tidal.toml#L298) | `channels[10]`<br>`bank_m` | `30` | steep industrial bulkhead bank threshold, m (FDMR's choice) |
-| [299](../regions/ny-harbor/tidal.toml#L299) | `channels[10]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [321](../regions/ny-harbor/tidal.toml#L321) | `channels[10]`<br>`dx_m` | `800` | fine strait resolution through Kill Van Kull, m (FDMR's choice) |
+| [322](../regions/ny-harbor/tidal.toml#L322) | `channels[10]`<br>`half_m` | `400` | Kill Van Kull half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [323](../regions/ny-harbor/tidal.toml#L323) | `channels[10]`<br>`bank_m` | `30` | steep industrial bulkhead bank threshold, m (FDMR's choice) |
+| [324](../regions/ny-harbor/tidal.toml#L324) | `channels[10]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
 | | **`channels[11]`** | | See the note on `channels[1]`. |
-| [307](../regions/ny-harbor/tidal.toml#L307) | `channels[11]`<br>`half_m` | `450` | southern Arthur Kill half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
-| [308](../regions/ny-harbor/tidal.toml#L308) | `channels[11]`<br>`bank_m` | `35` | industrial shore bank threshold, m (FDMR's choice) |
-| [309](../regions/ny-harbor/tidal.toml#L309) | `channels[11]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [332](../regions/ny-harbor/tidal.toml#L332) | `channels[11]`<br>`half_m` | `450` | southern Arthur Kill half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [333](../regions/ny-harbor/tidal.toml#L333) | `channels[11]`<br>`bank_m` | `35` | industrial shore bank threshold, m (FDMR's choice) |
+| [334](../regions/ny-harbor/tidal.toml#L334) | `channels[11]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
 | | **`channels[12]`** | | See the note on `channels[1]`. |
-| [317](../regions/ny-harbor/tidal.toml#L317) | `channels[12]`<br>`half_m` | `400` | northern Arthur Kill half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
-| [318](../regions/ny-harbor/tidal.toml#L318) | `channels[12]`<br>`bank_m` | `35` | industrial shore bank threshold, m (FDMR's choice) |
-| [319](../regions/ny-harbor/tidal.toml#L319) | `channels[12]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [342](../regions/ny-harbor/tidal.toml#L342) | `channels[12]`<br>`half_m` | `400` | northern Arthur Kill half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [343](../regions/ny-harbor/tidal.toml#L343) | `channels[12]`<br>`bank_m` | `35` | industrial shore bank threshold, m (FDMR's choice) |
+| [344](../regions/ny-harbor/tidal.toml#L344) | `channels[12]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
 | | **`channels[13]`** | | See the note on `channels[1]`. |
-| [327](../regions/ny-harbor/tidal.toml#L327) | `channels[13]`<br>`dx_m` | `600` | fine junction spacing north of Shooters Island, m (FDMR's choice) |
-| [328](../regions/ny-harbor/tidal.toml#L328) | `channels[13]`<br>`half_m` | `450` | Shooters Island channel half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
-| [329](../regions/ny-harbor/tidal.toml#L329) | `channels[13]`<br>`bank_m` | `30` | island/pier bank threshold, m (FDMR's choice) |
-| [330](../regions/ny-harbor/tidal.toml#L330) | `channels[13]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [352](../regions/ny-harbor/tidal.toml#L352) | `channels[13]`<br>`dx_m` | `600` | fine junction spacing north of Shooters Island, m (FDMR's choice) |
+| [353](../regions/ny-harbor/tidal.toml#L353) | `channels[13]`<br>`half_m` | `450` | Shooters Island channel half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [354](../regions/ny-harbor/tidal.toml#L354) | `channels[13]`<br>`bank_m` | `30` | island/pier bank threshold, m (FDMR's choice) |
+| [355](../regions/ny-harbor/tidal.toml#L355) | `channels[13]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
 | | **`channels[14]`** | | See the note on `channels[1]`. |
-| [338](../regions/ny-harbor/tidal.toml#L338) | `channels[14]`<br>`half_m` | `950` | Newark Bay shipping fairway half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
-| [339](../regions/ny-harbor/tidal.toml#L339) | `channels[14]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [363](../regions/ny-harbor/tidal.toml#L363) | `channels[14]`<br>`half_m` | `950` | Newark Bay shipping fairway half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [364](../regions/ny-harbor/tidal.toml#L364) | `channels[14]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
 | | **`channels[15]`** | | See the note on `channels[1]`. |
-| [347](../regions/ny-harbor/tidal.toml#L347) | `channels[15]`<br>`half_m` | `900` | northern Newark Bay fairway half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
-| [348](../regions/ny-harbor/tidal.toml#L348) | `channels[15]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [372](../regions/ny-harbor/tidal.toml#L372) | `channels[15]`<br>`half_m` | `900` | northern Newark Bay fairway half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [373](../regions/ny-harbor/tidal.toml#L373) | `channels[15]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
 | | **`channels[16]`** | | See the note on `channels[1]`. |
-| [356](../regions/ny-harbor/tidal.toml#L356) | `channels[16]`<br>`half_m` | `250` | tidal Passaic River half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
-| [357](../regions/ny-harbor/tidal.toml#L357) | `channels[16]`<br>`bank_m` | `30` | urban river bank threshold, m (FDMR's choice) |
-| [358](../regions/ny-harbor/tidal.toml#L358) | `channels[16]`<br>`top` | `5.2` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [381](../regions/ny-harbor/tidal.toml#L381) | `channels[16]`<br>`half_m` | `250` | tidal Passaic River half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [382](../regions/ny-harbor/tidal.toml#L382) | `channels[16]`<br>`bank_m` | `30` | urban river bank threshold, m (FDMR's choice) |
+| [383](../regions/ny-harbor/tidal.toml#L383) | `channels[16]`<br>`top` | `5.2` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
 | | **`channels[17]`** | | See the note on `channels[1]`. |
-| [367](../regions/ny-harbor/tidal.toml#L367) | `channels[17]`<br>`half_m` | `300` | tidal Hackensack River half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
-| [368](../regions/ny-harbor/tidal.toml#L368) | `channels[17]`<br>`bank_m` | `30` | marsh/channel bank threshold, m (FDMR's choice) |
-| [369](../regions/ny-harbor/tidal.toml#L369) | `channels[17]`<br>`top` | `5.0` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [392](../regions/ny-harbor/tidal.toml#L392) | `channels[17]`<br>`half_m` | `300` | tidal Hackensack River half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [393](../regions/ny-harbor/tidal.toml#L393) | `channels[17]`<br>`bank_m` | `30` | marsh/channel bank threshold, m (FDMR's choice) |
+| [394](../regions/ny-harbor/tidal.toml#L394) | `channels[17]`<br>`top` | `5.0` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
 | | **`channels[18]`** | | ---- Channels: East River Tidal Strait & Harlem River Loop ---- |
-| [379](../regions/ny-harbor/tidal.toml#L379) | `channels[18]`<br>`dx_m` | `600` | fine resolution across Brooklyn Bridge reach, m (FDMR's choice) |
-| [380](../regions/ny-harbor/tidal.toml#L380) | `channels[18]`<br>`half_m` | `450` | lower East River half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
-| [381](../regions/ny-harbor/tidal.toml#L381) | `channels[18]`<br>`bank_m` | `30` | Manhattan/Brooklyn pier bulkhead threshold, m (FDMR's choice) |
-| [382](../regions/ny-harbor/tidal.toml#L382) | `channels[18]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [404](../regions/ny-harbor/tidal.toml#L404) | `channels[18]`<br>`dx_m` | `600` | fine resolution across Brooklyn Bridge reach, m (FDMR's choice) |
+| [405](../regions/ny-harbor/tidal.toml#L405) | `channels[18]`<br>`half_m` | `450` | lower East River half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [406](../regions/ny-harbor/tidal.toml#L406) | `channels[18]`<br>`bank_m` | `30` | Manhattan/Brooklyn pier bulkhead threshold, m (FDMR's choice) |
+| [407](../regions/ny-harbor/tidal.toml#L407) | `channels[18]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
 | | **`channels[19]`** | | See the note on `channels[1]`. |
-| [390](../regions/ny-harbor/tidal.toml#L390) | `channels[19]`<br>`dx_m` | `600` | fine resolution under Brooklyn & Manhattan Bridges, m (FDMR's choice) |
-| [391](../regions/ny-harbor/tidal.toml#L391) | `channels[19]`<br>`half_m` | `450` | East River half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
-| [392](../regions/ny-harbor/tidal.toml#L392) | `channels[19]`<br>`bank_m` | `30` | Manhattan/Brooklyn bulkhead threshold, m (FDMR's choice) |
-| [393](../regions/ny-harbor/tidal.toml#L393) | `channels[19]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [415](../regions/ny-harbor/tidal.toml#L415) | `channels[19]`<br>`dx_m` | `600` | fine resolution under Brooklyn & Manhattan Bridges, m (FDMR's choice) |
+| [416](../regions/ny-harbor/tidal.toml#L416) | `channels[19]`<br>`half_m` | `450` | East River half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [417](../regions/ny-harbor/tidal.toml#L417) | `channels[19]`<br>`bank_m` | `30` | Manhattan/Brooklyn bulkhead threshold, m (FDMR's choice) |
+| [418](../regions/ny-harbor/tidal.toml#L418) | `channels[19]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
 | | **`channels[20]`** | | See the note on `channels[1]`. |
-| [401](../regions/ny-harbor/tidal.toml#L401) | `channels[20]`<br>`dx_m` | `800` | Williamsburg to Midtown Tunnel spacing, m (FDMR's choice) |
-| [402](../regions/ny-harbor/tidal.toml#L402) | `channels[20]`<br>`half_m` | `500` | East River half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
-| [403](../regions/ny-harbor/tidal.toml#L403) | `channels[20]`<br>`bank_m` | `30` | urban bulkhead threshold, m (FDMR's choice) |
-| [404](../regions/ny-harbor/tidal.toml#L404) | `channels[20]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [426](../regions/ny-harbor/tidal.toml#L426) | `channels[20]`<br>`dx_m` | `800` | Williamsburg to Midtown Tunnel spacing, m (FDMR's choice) |
+| [427](../regions/ny-harbor/tidal.toml#L427) | `channels[20]`<br>`half_m` | `500` | East River half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [428](../regions/ny-harbor/tidal.toml#L428) | `channels[20]`<br>`bank_m` | `30` | urban bulkhead threshold, m (FDMR's choice) |
+| [429](../regions/ny-harbor/tidal.toml#L429) | `channels[20]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
 | | **`channels[21]`** | | See the note on `channels[1]`. |
-| [412](../regions/ny-harbor/tidal.toml#L412) | `channels[21]`<br>`dx_m` | `700` | fine resolution through Roosevelt Island & Hell Gate, m (FDMR's choice) |
-| [413](../regions/ny-harbor/tidal.toml#L413) | `channels[21]`<br>`half_m` | `480` | Hell Gate half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
-| [414](../regions/ny-harbor/tidal.toml#L414) | `channels[21]`<br>`bank_m` | `25` | rocky Hell Gate shore threshold, m (FDMR's choice) |
-| [415](../regions/ny-harbor/tidal.toml#L415) | `channels[21]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [437](../regions/ny-harbor/tidal.toml#L437) | `channels[21]`<br>`dx_m` | `700` | fine resolution through Roosevelt Island & Hell Gate, m (FDMR's choice) |
+| [438](../regions/ny-harbor/tidal.toml#L438) | `channels[21]`<br>`half_m` | `480` | Hell Gate half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [439](../regions/ny-harbor/tidal.toml#L439) | `channels[21]`<br>`bank_m` | `25` | rocky Hell Gate shore threshold, m (FDMR's choice) |
+| [440](../regions/ny-harbor/tidal.toml#L440) | `channels[21]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
 | | **`channels[22]`** | | See the note on `channels[1]`. |
-| [423](../regions/ny-harbor/tidal.toml#L423) | `channels[22]`<br>`half_m` | `850` | upper East River / Rikers channel half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
-| [424](../regions/ny-harbor/tidal.toml#L424) | `channels[22]`<br>`bank_m` | `35` | shore bank threshold, m (FDMR's choice) |
-| [425](../regions/ny-harbor/tidal.toml#L425) | `channels[22]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [448](../regions/ny-harbor/tidal.toml#L448) | `channels[22]`<br>`half_m` | `850` | upper East River / Rikers channel half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [449](../regions/ny-harbor/tidal.toml#L449) | `channels[22]`<br>`bank_m` | `35` | shore bank threshold, m (FDMR's choice) |
+| [450](../regions/ny-harbor/tidal.toml#L450) | `channels[22]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
 | | **`channels[23]`** | | See the note on `channels[1]`. |
-| [433](../regions/ny-harbor/tidal.toml#L433) | `channels[23]`<br>`half_m` | `180` | tidal Bronx River estuary half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
-| [434](../regions/ny-harbor/tidal.toml#L434) | `channels[23]`<br>`bank_m` | `25` | urban river bank threshold, m (FDMR's choice) |
-| [435](../regions/ny-harbor/tidal.toml#L435) | `channels[23]`<br>`top` | `5.0` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [458](../regions/ny-harbor/tidal.toml#L458) | `channels[23]`<br>`half_m` | `180` | tidal Bronx River estuary half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [459](../regions/ny-harbor/tidal.toml#L459) | `channels[23]`<br>`bank_m` | `25` | urban river bank threshold, m (FDMR's choice) |
+| [460](../regions/ny-harbor/tidal.toml#L460) | `channels[23]`<br>`top` | `5.0` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
 | | **`channels[24]`** | | See the note on `channels[1]`. |
-| [444](../regions/ny-harbor/tidal.toml#L444) | `channels[24]`<br>`half_m` | `1300` | Throgs Neck to Stepping Stones / Kings Point half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
-| [445](../regions/ny-harbor/tidal.toml#L445) | `channels[24]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [469](../regions/ny-harbor/tidal.toml#L469) | `channels[24]`<br>`half_m` | `1300` | Throgs Neck to Stepping Stones / Kings Point half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [470](../regions/ny-harbor/tidal.toml#L470) | `channels[24]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
 | | **`channels[25]`** | | See the note on `channels[1]`. |
-| [453](../regions/ny-harbor/tidal.toml#L453) | `channels[25]`<br>`dx_m` | `700` | Harlem River strait spacing, m (FDMR's choice) |
-| [454](../regions/ny-harbor/tidal.toml#L454) | `channels[25]`<br>`half_m` | `180` | narrow Harlem River bulkhead half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
-| [455](../regions/ny-harbor/tidal.toml#L455) | `channels[25]`<br>`bank_m` | `20` | Manhattan/Bronx bulkhead threshold, m (FDMR's choice) |
-| [456](../regions/ny-harbor/tidal.toml#L456) | `channels[25]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [478](../regions/ny-harbor/tidal.toml#L478) | `channels[25]`<br>`dx_m` | `700` | Harlem River strait spacing, m (FDMR's choice) |
+| [479](../regions/ny-harbor/tidal.toml#L479) | `channels[25]`<br>`half_m` | `180` | narrow Harlem River bulkhead half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [480](../regions/ny-harbor/tidal.toml#L480) | `channels[25]`<br>`bank_m` | `20` | Manhattan/Bronx bulkhead threshold, m (FDMR's choice) |
+| [481](../regions/ny-harbor/tidal.toml#L481) | `channels[25]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
 | | **`channels[26]`** | | See the note on `channels[1]`. |
-| [464](../regions/ny-harbor/tidal.toml#L464) | `channels[26]`<br>`dx_m` | `700` | northern Harlem River / Broadway Bridge spacing, m (FDMR's choice) |
-| [465](../regions/ny-harbor/tidal.toml#L465) | `channels[26]`<br>`half_m` | `180` | narrow Spuyten Duyvil cut half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
-| [466](../regions/ny-harbor/tidal.toml#L466) | `channels[26]`<br>`bank_m` | `20` | rock-cut / bulkhead threshold, m (FDMR's choice) |
-| [467](../regions/ny-harbor/tidal.toml#L467) | `channels[26]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [489](../regions/ny-harbor/tidal.toml#L489) | `channels[26]`<br>`dx_m` | `700` | northern Harlem River / Broadway Bridge spacing, m (FDMR's choice) |
+| [490](../regions/ny-harbor/tidal.toml#L490) | `channels[26]`<br>`half_m` | `180` | narrow Spuyten Duyvil cut half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [491](../regions/ny-harbor/tidal.toml#L491) | `channels[26]`<br>`bank_m` | `20` | rock-cut / bulkhead threshold, m (FDMR's choice) |
+| [492](../regions/ny-harbor/tidal.toml#L492) | `channels[26]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
 | | **`channels[27]`** | | ---- Channels: Tidal Hudson River (The Battery to Troy Federal Dam) ---- |
-| [476](../regions/ny-harbor/tidal.toml#L476) | `channels[27]`<br>`half_m` | `1100` | Lower Hudson along Manhattan & Palisades, m ([ncei_cudem](references.md#ncei_cudem)) |
-| [477](../regions/ny-harbor/tidal.toml#L477) | `channels[27]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [501](../regions/ny-harbor/tidal.toml#L501) | `channels[27]`<br>`half_m` | `1100` | Lower Hudson along Manhattan & Palisades, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [502](../regions/ny-harbor/tidal.toml#L502) | `channels[27]`<br>`top` | `4.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
 | | **`channels[28]`** | | See the note on `channels[1]`. |
-| [485](../regions/ny-harbor/tidal.toml#L485) | `channels[28]`<br>`dx_m` | `2000` | Tappan Zee & Haverstraw Bay reach spacing, m (FDMR's choice) |
-| [486](../regions/ny-harbor/tidal.toml#L486) | `channels[28]`<br>`half_m` | `2600` | wide Tappan Zee / Haverstraw Bay half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
-| [487](../regions/ny-harbor/tidal.toml#L487) | `channels[28]`<br>`top` | `5.0` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [510](../regions/ny-harbor/tidal.toml#L510) | `channels[28]`<br>`dx_m` | `2000` | Tappan Zee & Haverstraw Bay reach spacing, m (FDMR's choice) |
+| [511](../regions/ny-harbor/tidal.toml#L511) | `channels[28]`<br>`half_m` | `2600` | wide Tappan Zee / Haverstraw Bay half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [512](../regions/ny-harbor/tidal.toml#L512) | `channels[28]`<br>`top` | `5.0` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
 | | **`channels[29]`** | | See the note on `channels[1]`. |
-| [495](../regions/ny-harbor/tidal.toml#L495) | `channels[29]`<br>`dx_m` | `2500` | Hudson Highlands deep fjord reach spacing, m (FDMR's choice) |
-| [496](../regions/ny-harbor/tidal.toml#L496) | `channels[29]`<br>`half_m` | `1400` | Hudson Highlands half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
-| [497](../regions/ny-harbor/tidal.toml#L497) | `channels[29]`<br>`top` | `5.2` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [520](../regions/ny-harbor/tidal.toml#L520) | `channels[29]`<br>`dx_m` | `2500` | Hudson Highlands deep fjord reach spacing, m (FDMR's choice) |
+| [521](../regions/ny-harbor/tidal.toml#L521) | `channels[29]`<br>`half_m` | `1400` | Hudson Highlands half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [522](../regions/ny-harbor/tidal.toml#L522) | `channels[29]`<br>`top` | `5.2` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
 | | **`channels[30]`** | | See the note on `channels[1]`. |
-| [505](../regions/ny-harbor/tidal.toml#L505) | `channels[30]`<br>`dx_m` | `2500` | mid-upper tidal Hudson spacing, m (FDMR's choice) |
-| [506](../regions/ny-harbor/tidal.toml#L506) | `channels[30]`<br>`half_m` | `1200` | mid-Hudson half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
-| [507](../regions/ny-harbor/tidal.toml#L507) | `channels[30]`<br>`top` | `5.5` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [530](../regions/ny-harbor/tidal.toml#L530) | `channels[30]`<br>`dx_m` | `2500` | mid-upper tidal Hudson spacing, m (FDMR's choice) |
+| [531](../regions/ny-harbor/tidal.toml#L531) | `channels[30]`<br>`half_m` | `1200` | mid-Hudson half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [532](../regions/ny-harbor/tidal.toml#L532) | `channels[30]`<br>`top` | `5.5` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
 | | **`channels[31]`** | | See the note on `channels[1]`. |
-| [516](../regions/ny-harbor/tidal.toml#L516) | `channels[31]`<br>`dx_m` | `2500` | upper tidal Hudson to Troy Federal Dam spacing, m (FDMR's choice) |
-| [517](../regions/ny-harbor/tidal.toml#L517) | `channels[31]`<br>`half_m` | `600` | upper Hudson half-width near Albany/Troy, m ([ncei_cudem](references.md#ncei_cudem)) |
-| [518](../regions/ny-harbor/tidal.toml#L518) | `channels[31]`<br>`top` | `6.5` | upper Hudson freshet bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [541](../regions/ny-harbor/tidal.toml#L541) | `channels[31]`<br>`dx_m` | `2000` | City of Hudson main eastern fairway past Middle Ground Flats, m (FDMR's choice) |
+| [542](../regions/ny-harbor/tidal.toml#L542) | `channels[31]`<br>`half_m` | `650` | eastern navigation channel half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [543](../regions/ny-harbor/tidal.toml#L543) | `channels[31]`<br>`top` | `5.5` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[32]`** | | See the note on `channels[1]`. |
+| [552](../regions/ny-harbor/tidal.toml#L552) | `channels[32]`<br>`dx_m` | `2000` | Athens side channel west of Rogers Island & Middle Ground Flats, m (FDMR's choice) |
+| [553](../regions/ny-harbor/tidal.toml#L553) | `channels[32]`<br>`half_m` | `380` | western side-channel half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [554](../regions/ny-harbor/tidal.toml#L554) | `channels[32]`<br>`top` | `5.5` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[33]`** | | See the note on `channels[1]`. |
+| [563](../regions/ny-harbor/tidal.toml#L563) | `channels[33]`<br>`dx_m` | `2000` | Four Mile Point to Coxsackie reach spacing, m (FDMR's choice) |
+| [564](../regions/ny-harbor/tidal.toml#L564) | `channels[33]`<br>`half_m` | `950` | upper-mid Hudson half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [565](../regions/ny-harbor/tidal.toml#L565) | `channels[33]`<br>`top` | `5.6` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[34]`** | | See the note on `channels[1]`. |
+| [574](../regions/ny-harbor/tidal.toml#L574) | `channels[34]`<br>`dx_m` | `2000` | Coxsackie Island to Stuyvesant reach spacing, m (FDMR's choice) |
+| [575](../regions/ny-harbor/tidal.toml#L575) | `channels[34]`<br>`half_m` | `850` | upper Hudson half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [576](../regions/ny-harbor/tidal.toml#L576) | `channels[34]`<br>`top` | `5.8` | bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[35]`** | | See the note on `channels[1]`. |
+| [585](../regions/ny-harbor/tidal.toml#L585) | `channels[35]`<br>`dx_m` | `2200` | main navigation channel west of Houghtaling/Schodack Island, m (FDMR's choice) |
+| [586](../regions/ny-harbor/tidal.toml#L586) | `channels[35]`<br>`half_m` | `520` | main navigation channel half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [587](../regions/ny-harbor/tidal.toml#L587) | `channels[35]`<br>`top` | `6.2` | upper Hudson freshet ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[36]`** | | See the note on `channels[1]`. |
+| [596](../regions/ny-harbor/tidal.toml#L596) | `channels[36]`<br>`dx_m` | `2200` | Schodack / Houghtaling Island eastern side channel, m (FDMR's choice) |
+| [597](../regions/ny-harbor/tidal.toml#L597) | `channels[36]`<br>`half_m` | `240` | Schodack side-channel half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [598](../regions/ny-harbor/tidal.toml#L598) | `channels[36]`<br>`top` | `6.2` | upper Hudson freshet ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[37]`** | | See the note on `channels[1]`. |
+| [607](../regions/ny-harbor/tidal.toml#L607) | `channels[37]`<br>`dx_m` | `2000` | Castleton / Papscanee to Port of Albany reach spacing, m (FDMR's choice) |
+| [608](../regions/ny-harbor/tidal.toml#L608) | `channels[37]`<br>`half_m` | `500` | Port of Albany approach half-width, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [609](../regions/ny-harbor/tidal.toml#L609) | `channels[37]`<br>`top` | `6.4` | upper Hudson freshet ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| | **`channels[38]`** | | See the note on `channels[1]`. |
+| [618](../regions/ny-harbor/tidal.toml#L618) | `channels[38]`<br>`dx_m` | `2000` | Downtown Albany, Menands & Watervliet to Troy Federal Dam spacing, m (FDMR's choice) |
+| [619](../regions/ny-harbor/tidal.toml#L619) | `channels[38]`<br>`half_m` | `420` | upper Hudson half-width through Albany & Troy, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [620](../regions/ny-harbor/tidal.toml#L620) | `channels[38]`<br>`top` | `6.5` | upper Hudson freshet bankfull ceiling on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
 | | **`pools[1]`** | | ---- Single-Counted Off-Channel Storage Pools (Rule 2: net of 1D fairway surface area) ---- |
-| [526](../regions/ny-harbor/tidal.toml#L526) | `pools[1]`<br>`area_m2` | `36261000` | 51.0 km2 open Jamaica Bay water less 14.739 km2 Rockaway Inlet fairway = 36.261 km2 net ([ncei_cudem](references.md#ncei_cudem)) |
-| [527](../regions/ny-harbor/tidal.toml#L527) | `pools[1]`<br>`bed` | `-2.4` | mean intertidal/subtidal lagoon bed on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
-| [528](../regions/ny-harbor/tidal.toml#L528) | `pools[1]`<br>`opening_m2` | `8000` | wide Grassy Bay / North & Beach Channel mouths, m2 (FDMR's choice) |
+| [628](../regions/ny-harbor/tidal.toml#L628) | `pools[1]`<br>`area_m2` | `36261000` | 51.0 km2 open Jamaica Bay water less 14.739 km2 Rockaway Inlet fairway = 36.261 km2 net ([ncei_cudem](references.md#ncei_cudem)) |
+| [629](../regions/ny-harbor/tidal.toml#L629) | `pools[1]`<br>`bed` | `-2.4` | mean intertidal/subtidal lagoon bed on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [630](../regions/ny-harbor/tidal.toml#L630) | `pools[1]`<br>`opening_m2` | `8000` | wide Grassy Bay / North & Beach Channel mouths, m2 (FDMR's choice) |
 | | **`pools[2]`** | | See the note on `pools[1]`. |
-| [534](../regions/ny-harbor/tidal.toml#L534) | `pools[2]`<br>`area_m2` | `5630000` | 15.8 km2 Newark Bay + port slips less 10.170 km2 modeled fairway = 5.630 km2 net ([ncei_cudem](references.md#ncei_cudem)) |
-| [535](../regions/ny-harbor/tidal.toml#L535) | `pools[2]`<br>`bed` | `-3.8` | lateral shoal & slip mean bed on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
-| [536](../regions/ny-harbor/tidal.toml#L536) | `pools[2]`<br>`opening_m2` | `5000` | lateral exchange opening across dredged fairway edge, m2 (FDMR's choice) |
+| [636](../regions/ny-harbor/tidal.toml#L636) | `pools[2]`<br>`area_m2` | `5630000` | 15.8 km2 Newark Bay + port slips less 10.170 km2 modeled fairway = 5.630 km2 net ([ncei_cudem](references.md#ncei_cudem)) |
+| [637](../regions/ny-harbor/tidal.toml#L637) | `pools[2]`<br>`bed` | `-3.8` | lateral shoal & slip mean bed on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [638](../regions/ny-harbor/tidal.toml#L638) | `pools[2]`<br>`opening_m2` | `5000` | lateral exchange opening across dredged fairway edge, m2 (FDMR's choice) |
 | | **`pools[3]`** | | See the note on `pools[1]`. |
-| [542](../regions/ny-harbor/tidal.toml#L542) | `pools[3]`<br>`area_m2` | `8200000` | net tidal open water and creek prism in Hackensack Meadowlands, m2 ([nhd](references.md#nhd)) |
-| [543](../regions/ny-harbor/tidal.toml#L543) | `pools[3]`<br>`bed` | `-0.9` | shallow tidal marsh/creek bed on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
-| [544](../regions/ny-harbor/tidal.toml#L544) | `pools[3]`<br>`opening_m2` | `3000` | marsh creek mouth conductance area, m2 (FDMR's choice) |
+| [644](../regions/ny-harbor/tidal.toml#L644) | `pools[3]`<br>`area_m2` | `8200000` | net tidal open water and creek prism in Hackensack Meadowlands, m2 ([nhd](references.md#nhd)) |
+| [645](../regions/ny-harbor/tidal.toml#L645) | `pools[3]`<br>`bed` | `-0.9` | shallow tidal marsh/creek bed on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [646](../regions/ny-harbor/tidal.toml#L646) | `pools[3]`<br>`opening_m2` | `3000` | marsh creek mouth conductance area, m2 (FDMR's choice) |
 | | **`pools[4]`** | | See the note on `pools[1]`. |
-| [550](../regions/ny-harbor/tidal.toml#L550) | `pools[4]`<br>`area_m2` | `7400000` | net lateral pier basins and Gowanus/Morris Canal slips off Upper Bay, m2 ([ncei_cudem](references.md#ncei_cudem)) |
-| [551](../regions/ny-harbor/tidal.toml#L551) | `pools[4]`<br>`bed` | `-5.5` | dredged harbor basin mean bed on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
-| [552](../regions/ny-harbor/tidal.toml#L552) | `pools[4]`<br>`opening_m2` | `5000` | open harbor basin mouths, m2 (FDMR's choice) |
+| [652](../regions/ny-harbor/tidal.toml#L652) | `pools[4]`<br>`area_m2` | `7400000` | net lateral pier basins and Gowanus/Morris Canal slips off Upper Bay, m2 ([ncei_cudem](references.md#ncei_cudem)) |
+| [653](../regions/ny-harbor/tidal.toml#L653) | `pools[4]`<br>`bed` | `-5.5` | dredged harbor basin mean bed on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [654](../regions/ny-harbor/tidal.toml#L654) | `pools[4]`<br>`opening_m2` | `5000` | open harbor basin mouths, m2 (FDMR's choice) |
 | | **`pools[5]`** | | See the note on `pools[1]`. |
-| [558](../regions/ny-harbor/tidal.toml#L558) | `pools[5]`<br>`area_m2` | `9503200` | 14.400 km2 Upper East River + Flushing/Bowery/Newtown complex less 4.897 km2 Rikers fairway, m2 ([ncei_cudem](references.md#ncei_cudem)) |
-| [559](../regions/ny-harbor/tidal.toml#L559) | `pools[5]`<br>`bed` | `-2.8` | surveyed Flushing & Bowery Bay subtidal mudflat mean bed on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
-| [560](../regions/ny-harbor/tidal.toml#L560) | `pools[5]`<br>`opening_m2` | `4200` | wide Flushing Bay & Bowery Bay mouths onto Upper East River, m2 (FDMR's choice) |
+| [660](../regions/ny-harbor/tidal.toml#L660) | `pools[5]`<br>`area_m2` | `9503200` | 14.400 km2 Upper East River + Flushing/Bowery/Newtown complex less 4.897 km2 Rikers fairway, m2 ([ncei_cudem](references.md#ncei_cudem)) |
+| [661](../regions/ny-harbor/tidal.toml#L661) | `pools[5]`<br>`bed` | `-2.8` | surveyed Flushing & Bowery Bay subtidal mudflat mean bed on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [662](../regions/ny-harbor/tidal.toml#L662) | `pools[5]`<br>`opening_m2` | `4200` | wide Flushing Bay & Bowery Bay mouths onto Upper East River, m2 (FDMR's choice) |
+| | **`pools[6]`** | | See the note on `pools[1]`. |
+| [669](../regions/ny-harbor/tidal.toml#L669) | `pools[6]`<br>`area_m2` | `26400000` | 58.6 km2 open Tappan Zee + Haverstraw + Croton Bay sheet less 32.2 km2 modeled fairway = 26.4 km2 net ([ncei_cudem](references.md#ncei_cudem)) |
+| [670](../regions/ny-harbor/tidal.toml#L670) | `pools[6]`<br>`bed` | `-3.4` | surveyed Tappan Zee / Haverstraw lateral bay sheet mean bed on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
+| [671](../regions/ny-harbor/tidal.toml#L671) | `pools[6]`<br>`opening_m2` | `14000` | 24 km open lateral bay exchange interface along Hudson thalweg, m2 (FDMR's choice) |
 
 ## Region puget-sound
 
@@ -1959,8 +1991,8 @@ Every number the model is set with: in each region's settings and among the mode
 | [108](../regions/sf-bay-delta/environment.toml#L108) | `contracts.ocean_and_tidal_boundaries.sources[1]`<br>`cadence_minutes` | `6` |  |
 | [122](../regions/sf-bay-delta/environment.toml#L122) | `contracts.river_and_dam_boundaries.sources[1]`<br>`horizon_hours_ahead` | `120` |  |
 | [123](../regions/sf-bay-delta/environment.toml#L123) | `contracts.river_and_dam_boundaries.sources[1]`<br>`cadence_minutes` | `15` |  |
-| [137](../regions/sf-bay-delta/environment.toml#L137) | `contracts.water_quality_and_biology.sources[1]`<br>`horizon_hours_ahead` | `0` |  |
-| [138](../regions/sf-bay-delta/environment.toml#L138) | `contracts.water_quality_and_biology.sources[1]`<br>`cadence_minutes` | `15` |  |
+| [142](../regions/sf-bay-delta/environment.toml#L142) | `contracts.water_quality_and_biology.sources[1]`<br>`horizon_hours_ahead` | `0` |  |
+| [143](../regions/sf-bay-delta/environment.toml#L143) | `contracts.water_quality_and_biology.sources[1]`<br>`cadence_minutes` | `15` |  |
 
 ### exchange.toml
 
@@ -3692,6 +3724,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/fvcom/mesh.py:461](../python/fdmr_plugins/fvcom/mesh.py#L461) | `OKUBO` | `0.0103` | Okubo's K = 0.0103 L^1.15, cm2/s with L in cm (Okubo 1971, [okubo1971](references.md#okubo1971)) |
 | [python/fdmr_plugins/fvcom/mesh.py:462](../python/fdmr_plugins/fvcom/mesh.py#L462) | `ELDER` | `5.93` | Elder's K = 5.93 H u* (Elder 1959, [elder1959](references.md#elder1959); Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
 | [python/fdmr_plugins/fvcom/mesh.py:463](../python/fdmr_plugins/fvcom/mesh.py#L463) | `DRAG` | `0.0025` | bed drag coefficient Cd, u* = sqrt(Cd) \|u\| (Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
+| [python/fdmr_plugins/fvcom/mesh.py:464](../python/fdmr_plugins/fvcom/mesh.py#L464) | `PATCH_SHEAR` | `0.045` | unresolved horizontal shear across a coarsened patch L_patch * \|u\| (Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
 | [python/fdmr_plugins/open_network/__init__.py:78](../python/fdmr_plugins/open_network/__init__.py#L78) | `STATION_OFF_M` | `1500.0` | a station this far off a channel's line, at most, unless inside its section's banks (FDMR's choice, as before #194) |
 | [python/fdmr_plugins/open_network/__init__.py:79](../python/fdmr_plugins/open_network/__init__.py#L79) | `SPIN_UP_S` | `2 * 86_400` | a run's first two days settle its start (FDMR's choice: the network fills from rest in about a tide) |
 | [python/fdmr_plugins/open_network/__init__.py:80](../python/fdmr_plugins/open_network/__init__.py#L80) | `EASE_S` | `6 * 3600` | each set level is eased in from the start's level over this, inside the spin-up (FDMR's choice: half a tide; a 5 m tide set at once on water at rest dried a channel, #195) |
@@ -3886,14 +3919,15 @@ Every number the model is set with: in each region's settings and among the mode
 | [ui/src/compute/outfall.ts:16](../ui/src/compute/outfall.ts#L16) | `CHANNEL_STEP_S` | `900` | Every this many seconds over the window, the channel's water is read. */ |
 | [ui/src/compute/worker.ts:52](../ui/src/compute/worker.ts#L52) | `PARCELS_PER_RELEASE` | `20_000` |  |
 | [ui/src/compute/worker.ts:57](../ui/src/compute/worker.ts#L57) | `PARTICLES_PER_KM2` | `8` | Flow particles per km² of water surface, the same in every reach, so that the water looks the same on both sides of a join: before 26 Nov 2026 the Delta's channels held about six times the Bay's density and its particles ran into the Bay's sparse field in single file. |
-| [ui/src/compute/worker.ts:61](../ui/src/compute/worker.ts#L61) | `DENSE_MESH_KM2` | `750` | Sublinear scaling and cap for large coastal/ocean meshes so decorative ambient markers never force 100k+ per-frame barycentric walks that the screen thins out. Scientific spill parcels (PARCELS_PER_RELEASE) are completely unaffected. |
-| [ui/src/compute/worker.ts:62](../ui/src/compute/worker.ts#L62) | `MAX_MESH_FLOW_PARTICLES` | `10_000` |  |
-| [ui/src/compute/worker.ts:73](../ui/src/compute/worker.ts#L73) | `MIN_COUNTED_WIDTH_M` | `100` | In particle numbers, a channel counts as at least this wide, m, so that the narrow sloughs still show their water moving (issue #3). Drawn, its particles still sit within its own width. |
-| [ui/src/compute/worker.ts:75](../ui/src/compute/worker.ts#L75) | `NETWORK_PARTICLES` | `6_000` | A network without channel widths (an older publication) is seeded by volume, with this many. |
-| [ui/src/compute/worker.ts:81](../ui/src/compute/worker.ts#L81) | `NETWORK_DISPERSION` | `50` | own transport (QUAL) with a pulse released at the network's main inflow (tools/pulse_check.py; docs/history.md, network tracer): at 50 the tracer matches QUAL's arrival, spread and peak at five channels across the network; 10 and 200 are clearly worse, 30 and 80 about as good. |
-| [ui/src/compute/worker.ts:97](../ui/src/compute/worker.ts#L97) | `MESH_DIFFUSIVITY` | `1.1` | along the flow, so as an even spreading this errs toward too much across it. Used only where a mesh publishes no diffusivity of its own: the Bay's publisher now works out the same two parts at every node (fdmr_plugins.fvcom.mesh.diffusivity, geometry `diffusivity_m2s`; #10). |
-| [ui/src/compute/worker.ts:100](../ui/src/compute/worker.ts#L100) | `RIVER_SALINITY_PSU` | `0.1` | River water above the Delta, for the salinity layer: shown in the Venice System's fresh class (below 0.5 psu; layers.ts), as a class, not a measurement. |
-| [ui/src/compute/worker.ts:236](../ui/src/compute/worker.ts#L236) | `AREAS` | `8` | How many areas the engine keeps (fdmr_math::visits::AREAS), and the numbers `Region.visits` gives an area. */ |
-| [ui/src/compute/worker.ts:237](../ui/src/compute/worker.ts#L237) | `VISIT_FIELDS` | `12` |  |
-| [ui/src/compute/worker.ts:1084](../ui/src/compute/worker.ts#L1084) | `BACK_PARCELS` | `4000` | Parcels traced back from a place (FDMR's choice: shares to within about 1.5% at 95%). */ |
-| [ui/src/compute/worker.ts:1086](../ui/src/compute/worker.ts#L1086) | `BACK_LAGS_H` | `[6, 24, 72, 168, 336]` | The hours back a trace shows where the water was (the issue's 1, 3, 7 and 14 days, and 6 h). */ |
+| [ui/src/compute/worker.ts:61](../ui/src/compute/worker.ts#L61) | `CHANNEL_PARTICLES_PER_KM2` | `3.2` | 1D river & channel networks use a lighter per-km² density and gentler minimum counted width so narrow channels flow as readable streams instead of solid ribbons next to open 2D bays (which carry larger-volume ▲ and ■ markers). |
+| [ui/src/compute/worker.ts:65](../ui/src/compute/worker.ts#L65) | `DENSE_MESH_KM2` | `750` | Sublinear scaling and cap for large coastal/ocean meshes so decorative ambient markers never force 100k+ per-frame barycentric walks that the screen thins out. Scientific spill parcels (PARCELS_PER_RELEASE) are completely unaffected. |
+| [ui/src/compute/worker.ts:66](../ui/src/compute/worker.ts#L66) | `MAX_MESH_FLOW_PARTICLES` | `10_000` |  |
+| [ui/src/compute/worker.ts:77](../ui/src/compute/worker.ts#L77) | `MIN_COUNTED_WIDTH_M` | `45` | In particle numbers, a channel counts as at least this wide, m, so that the narrow sloughs still show their water moving (issue #3). Drawn, its particles still sit within its own width. |
+| [ui/src/compute/worker.ts:79](../ui/src/compute/worker.ts#L79) | `NETWORK_PARTICLES` | `2_600` | A network without channel widths (an older publication) is seeded by volume, with this many. |
+| [ui/src/compute/worker.ts:85](../ui/src/compute/worker.ts#L85) | `NETWORK_DISPERSION` | `50` | own transport (QUAL) with a pulse released at the network's main inflow (tools/pulse_check.py; docs/history.md, network tracer): at 50 the tracer matches QUAL's arrival, spread and peak at five channels across the network; 10 and 200 are clearly worse, 30 and 80 about as good. |
+| [ui/src/compute/worker.ts:101](../ui/src/compute/worker.ts#L101) | `MESH_DIFFUSIVITY` | `1.1` | along the flow, so as an even spreading this errs toward too much across it. Used only where a mesh publishes no diffusivity of its own: the Bay's publisher now works out the same two parts at every node (fdmr_plugins.fvcom.mesh.diffusivity, geometry `diffusivity_m2s`; #10). |
+| [ui/src/compute/worker.ts:104](../ui/src/compute/worker.ts#L104) | `RIVER_SALINITY_PSU` | `0.1` | River water above the Delta, for the salinity layer: shown in the Venice System's fresh class (below 0.5 psu; layers.ts), as a class, not a measurement. |
+| [ui/src/compute/worker.ts:240](../ui/src/compute/worker.ts#L240) | `AREAS` | `8` | How many areas the engine keeps (fdmr_math::visits::AREAS), and the numbers `Region.visits` gives an area. */ |
+| [ui/src/compute/worker.ts:241](../ui/src/compute/worker.ts#L241) | `VISIT_FIELDS` | `12` |  |
+| [ui/src/compute/worker.ts:1114](../ui/src/compute/worker.ts#L1114) | `BACK_PARCELS` | `4000` | Parcels traced back from a place (FDMR's choice: shares to within about 1.5% at 95%). */ |
+| [ui/src/compute/worker.ts:1116](../ui/src/compute/worker.ts#L1116) | `BACK_LAGS_H` | `[6, 24, 72, 168, 336]` | The hours back a trace shows where the water was (the issue's 1, 3, 7 and 14 days, and 6 h). */ |

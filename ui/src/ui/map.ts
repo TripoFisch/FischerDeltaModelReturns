@@ -32,7 +32,7 @@ import type { Reach } from "./reach";
 import type { DisplayWater } from "./displayWater";
 import { paletteColour } from "./palette";
 import { basemapUrl } from "./basemap";
-import type { ParticleSink } from "./particleCanvas";
+import { MIN_VISIBLE_LOG_MGL, volumeShapeFor, type ParticleShape, type ParticleSink } from "./particleCanvas";
 
 const MAX_DRAWN_PARCELS = 4000;
 // Screen pixels of a mesh's water per flow particle drawn (about one per 8 x 8 px):
@@ -234,13 +234,14 @@ export function widenView(map: Map, lons: number[], lats: number[]): void {
 
 const waterOpacity = new WeakMap<Map, number>();
 
-/** Set the fill opacity of mesh and pool water blankets (faint over bathymetry/contours), remembered for late-loading reaches. */
+/** Set the fill opacity of mesh water blankets (faint over bathymetry/contours), remembered for late-loading reaches.
+ *  Flooded-island and lake pools (`pools-*`) keep full mapped-water visibility so particles never float on black land. */
 export function setWaterFillOpacity(map: Map, opacity: number): void {
   waterOpacity.set(map, opacity);
   const layers = map.getStyle()?.layers;
   if (!layers) return;
   for (const l of layers) {
-    if (/^(mesh|pools)-/.test(l.id) && l.type === "fill") map.setPaintProperty(l.id, "fill-opacity", opacity);
+    if (/^mesh-/.test(l.id) && l.type === "fill") map.setPaintProperty(l.id, "fill-opacity", opacity);
   }
 }
 
@@ -303,9 +304,9 @@ export const UNMODELLED = "#8a8f96";
 /** Where the flood tide's water was (#110): from the least of it to the most. */
 export const CATCHMENT: [string, string] = ["#fde68a", "#b91c1c"];
 
-/** Water no reach carries (#117) as small grey dots under the particles, so
- * that it is not taken for dry land, nor for water the model follows. */
-export function addUnmodelledWater(map: Map, w: UnmodelledWater): void {
+/** Water no reach carries (#117) as subtle hollow rings under the particles (opt-in via Display -> Show),
+ *  so unmodelled salt ponds and isolated reservoirs are never mistaken for live moving water particles. */
+export function addUnmodelledWater(map: Map, w: UnmodelledWater, visible = false): void {
   if (!w.points.length) return;
   const add = () => {
     if (map.getSource("unmodelled-water")) return;
@@ -318,13 +319,30 @@ export function addUnmodelledWater(map: Map, w: UnmodelledWater): void {
     });
     map.addLayer(
       {
-        id: "unmodelled-water", type: "circle", source: "unmodelled-water",
-        paint: { "circle-color": UNMODELLED, "circle-opacity": 0.55, "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 1, 13, 2.5] },
+        id: "unmodelled-water",
+        type: "circle",
+        source: "unmodelled-water",
+        layout: { visibility: visible ? "visible" : "none" },
+        paint: {
+          "circle-color": "rgba(0,0,0,0)",
+          "circle-stroke-color": UNMODELLED,
+          "circle-stroke-width": 1,
+          "circle-stroke-opacity": 0.55,
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 1.4, 13, 3],
+        },
       },
       map.getLayer("flow") ? "flow" : undefined,
     );
   };
   whenLoaded(map, add);
+}
+
+export function showUnmodelledWater(map: Map, on: boolean): void {
+  whenLoaded(map, () => {
+    if (map.getLayer("unmodelled-water")) {
+      map.setLayoutProperty("unmodelled-water", "visibility", on ? "visible" : "none");
+    }
+  });
 }
 
 /** Where the flood's water was `lag` hours before it crossed the mouth (#110):
@@ -467,11 +485,12 @@ export function drawFrame(
     const col = colour(f.layer, value ? value[i] : NaN);
     return col && fade(col, certainty);
   };
-  const emitFlow = (coords: [number, number], s: number, col: string | undefined) => {
-    if (sink) sink.pushFlow(coords[0], coords[1], s, col);
+  const emitFlow = (coords: [number, number], s: number, col: string | undefined, shape: ParticleShape = 0) => {
+    if (sink) sink.pushFlow(coords[0], coords[1], s, col, shape);
     else pts.push({ type: "Feature", properties: { s, col }, geometry: { type: "Point", coordinates: coords } });
   };
   const emitParcel = (coords: [number, number], logC: number) => {
+    if (!Number.isFinite(logC) || logC < MIN_VISIBLE_LOG_MGL) return;
     if (sink) sink.pushParcel(coords[0], coords[1], logC);
     else ps.push({ type: "Feature", properties: { c: logC }, geometry: { type: "Point", coordinates: coords } });
   };
@@ -483,7 +502,8 @@ export function drawFrame(
   for (const [r, rf] of rivers) {
     const col = paint(rf.particleValue, rf.certainty, rf.particleFlood);
     for (let i = 0; i < rf.particleX.length; i++) {
-      emitFlow(r.place(rf.particleX[i], rf.particleLateral[i], r.halfWidth(rf.particleX[i])), rf.particleSpeed[i], col(i));
+      const hw = r.halfWidth(rf.particleX[i]);
+      emitFlow(r.place(rf.particleX[i], rf.particleLateral[i], hw), rf.particleSpeed[i], col(i), volumeShapeFor("line", hw * 2));
     }
   }
   for (const nf of f.networks) {
@@ -494,13 +514,15 @@ export function drawFrame(
       const e = nf.particleElement[i];
       if (net.hidden.has(e)) continue; // another reach shows that water
       const lateral = ((i * 2654435761) % 1000) / 500 - 1;
+      const inPool = Number.isFinite(nf.particlePool[2 * i]);
       // Pool coordinates are physical positions: only omit unsupported ambient
       // symbols. A channel's lateral rank is drawing-only, so fit it to its banks.
-      const coordinates: [number, number] | null = Number.isFinite(nf.particlePool[2 * i])
+      const coordinates: [number, number] | null = inPool
         ? [nf.particlePool[2 * i], nf.particlePool[2 * i + 1]]
         : networkPoint(net, e, nf.particleFraction[i], lateral, i);
       if (supportUnavailable || !coordinates || !supported(net.id, coordinates)) { support.omitted++; continue; }
-      emitFlow(coordinates, Math.abs(nf.velocity[e] ?? 0), netCol(i));
+      const shape = inPool ? volumeShapeFor("pool", 0) : volumeShapeFor("channel", net.halfWidth(e) * 2);
+      emitFlow(coordinates, Math.abs(nf.velocity[e] ?? 0), netCol(i), shape);
     }
   }
   for (const mf of f.meshes) {
@@ -515,9 +537,11 @@ export function drawFrame(
     const room = m2 / (mpp * mpp) / PX_PER_MESH_PARTICLE;
     const keepEvery = Math.max(1, Math.ceil(mf.particleTriangle.length / Math.max(1, room)));
     for (let i = 0; i < mf.particleTriangle.length; i += keepEvery) {
-      const coordinates = mesh.place(mf.particleTriangle[i], mf.particleWeights[2 * i], mf.particleWeights[2 * i + 1]);
+      const tri = mf.particleTriangle[i], w1 = mf.particleWeights[2 * i], w2 = mf.particleWeights[2 * i + 1];
+      const coordinates = mesh.place(tri, w1, w2);
       if (supportUnavailable || !supported(mesh.id, coordinates)) { support.omitted++; continue; }
-      emitFlow(coordinates, mf.particleSpeed[i], meshCol(i));
+      const meshDepth = typeof mesh.depthAt === "function" ? mesh.depthAt(tri, w1, w2) : 12;
+      emitFlow(coordinates, mf.particleSpeed[i], meshCol(i), volumeShapeFor("mesh", meshDepth));
     }
   }
   const ps: GeoJSON.Feature[] = [];
@@ -538,7 +562,6 @@ export function drawFrame(
       const lateral = ((i * 2654435761) % 1000) / 500 - 1;
       const e = nf.parcelElement[i], fraction = nf.parcelFraction[i];
       const bankPoint = networkPoint(net, e, fraction, lateral, i);
-      // Never hide a modelled tracer just because its carrier is unsupported.
       if (!bankPoint) support.unmatchedParcels++;
       const coordinates = bankPoint ?? net.place(e, fraction, lateral, net.halfWidth(e), i);
       emitParcel(coordinates, Math.log10(Math.max(1e-9, nf.parcelConcentration[i] * 1000)));

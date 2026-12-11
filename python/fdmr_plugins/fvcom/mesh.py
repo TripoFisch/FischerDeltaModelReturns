@@ -461,40 +461,34 @@ def geometry(c: Coarse, reach: str, edges: dict[str, list[list[int]]], k: np.nda
 OKUBO = 0.0103  # Okubo's K = 0.0103 L^1.15, cm2/s with L in cm (Okubo 1971, ref:okubo1971)
 ELDER = 5.93  # Elder's K = 5.93 H u* (Elder 1959, ref:elder1959; Fischer et al. 1979, ref:fischer1979)
 DRAG = 0.0025  # bed drag coefficient Cd, u* = sqrt(Cd) |u| (Fischer et al. 1979, ref:fischer1979)
+PATCH_SHEAR = 0.045  # unresolved horizontal shear across a coarsened patch L_patch * |u| (Fischer et al. 1979, ref:fischer1979)
 
 
 def diffusivity(c: Coarse, hours: dict[int, dict]) -> np.ndarray:
     """Each coarse node's horizontal diffusivity K, m2/s: mixing the
-    depth-averaged mesh does not resolve, as the sum of two parts:
+    depth-averaged mesh does not resolve, as the sum of three parts:
 
     - eddies smaller than the node's own patch of water: Okubo's
       K = 0.0103 L^1.15 (cgs), L the patch's size (the square root of its
       area, from NOAA's nodes it stands for);
     - the vertical shear the depth average hides: Elder's K = 5.93 H u*,
       u* = sqrt(Cd) |u|, Cd = 0.0025, at the node's water depth H (still
-      depth plus level) and current, averaged over the hours given (the tides).
-
-    The same two relations whose Bay-wide median was the one value used before
-    (1.1 m2/s), now at each node: the coarse open sea and the narrow,
-    fast straits each get their own.
-
-    Offshore (issue #106, checked 29 Nov 2026 on the mesh out to NOAA's ocean
-    edge): the patches on the open sea are 840 m across at the median
-    and 3.2 km at most, against 380 m and 1 km in the Bay, so Okubo's part is
-    0.47 m2/s at the median and 2.2 m2/s at most. Okubo's diagram was drawn
-    from dye and drifter releases from about 10 m to 1,000 km across, so
-    these patch sizes lie well inside it, and its values at 1-3 km (about 1
-    m2/s) are what it gives there."""
+      depth plus level) and current, averaged over the hours given (the tides);
+    - the horizontal channel-shoal and jet shear within the coarsened patch L
+      smoothed out by patch-averaging fine-triangle velocities: PATCH_SHEAR * L * |u|
+      (Fischer et al. 1979, ref:fischer1979).
+    """
     owned = c.node_owner >= 0
     patch = np.bincount(c.node_owner[owned], weights=c.node_area[owned], minlength=len(c.x))
-    size_cm = np.sqrt(np.clip(patch, 1.0, None)) * 100.0
+    size_m = np.sqrt(np.clip(patch, 1.0, None))
+    size_cm = size_m * 100.0
     okubo = OKUBO * size_cm**1.15 * 1e-4
     shear = np.zeros(len(c.x))
     n = 0
     for h in hours.values():
         speed = np.hypot(np.nan_to_num(h["u"]), np.nan_to_num(h["v"]))
         depth = np.clip(c.depth + np.nan_to_num(h["level"]), 0.0, None)
-        shear += ELDER * depth * math.sqrt(DRAG) * speed
+        shear += (ELDER * depth * math.sqrt(DRAG) + PATCH_SHEAR * size_m) * speed
         n += 1
     return okubo + (shear / n if n else 0.0)
 

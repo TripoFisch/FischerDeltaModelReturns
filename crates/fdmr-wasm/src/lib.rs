@@ -698,13 +698,13 @@ impl MeshEngine {
             weathering: substance.w,
             parcels: parcels as usize,
         };
-        let view = match view {
-            1 => View::Mean,
-            2 => View::Surface,
-            3 => View::Bed,
-            _ => View::of(&substance.w),
-        };
-        self.core.borrow_mut().add_release_in(r, view)
+        match view {
+            1 => self.core.borrow_mut().add_release_in(r, View::Mean),
+            2 => self.core.borrow_mut().add_release_in(r, View::Surface),
+            3 => self.core.borrow_mut().add_release_in(r, View::Bed),
+            _ if !substance.w.floats => self.core.borrow_mut().add_release_column(r),
+            _ => self.core.borrow_mut().add_release_in(r, View::of(&substance.w)),
+        }
     }
 
     /// Load one day's views file (`<day>.views.fdf`, issue #111): the currents

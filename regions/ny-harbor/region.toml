@@ -40,7 +40,7 @@ maxzoom = 15
 id = "passaic"
 name = "Passaic River, Chatham to Dundee Dam"
 kind = "river-routing"
-mouth = [-74.1480, 40.7980]   # Dundee Dam / tidal network's "passaic-top" junction
+mouth = [-74.14208, 40.79424]   # Belleville / tidal Passaic head (`passaic-top`, junction 17 below)
 bed_slope = 6.94e-04          # NHDPlus V2 slope, length-weighted over 65 flowlines, 83.5 km down from COMID 6250836 (reach 83.0 km; ref:nhdplus), read 2026-12-09
 certainty = { solid_days = 1, floor = 0.2 }   # certainty 1 for a day (release held past last reading), falling to 0.2 at day 14 (specification 8.2)
 

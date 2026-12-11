@@ -127,6 +127,11 @@ quantity = "gauged_river_discharge_and_gate_state"
 unit = "m3/s, fractional_opening"
 datum_or_reference = "UTC, physical structure sill on NAVD88"
 description = "Upstream discharge hydrographs and dated gate/culvert/weir operating states."
+[[contracts.river_and_dam_boundaries.expects]]
+quantity = "south_bay_solar_salt_pond_one_way_sink_and_restoration_regimes"
+unit = "m3/s, kg_NaCl/s"
+datum_or_reference = "NAVD88 intake sills at Newark/Mowry/Westpoint Sloughs"
+description = "Separates South Bay's three hydraulic regimes: (1) active Cargill Newark/Redwood City solar-evaporation salt ponds (~0.55 m3/s one-way estuarine bay-water & dissolved-salt intake sink, 0 hydraulic return, water lost to solar evaporation and ~500,000 t/yr NaCl harvested), (2) breached SBSPRP tidal restoration marshes (two-way tidal prism exchange conserving net salt), and (3) gated USFWS muted-tidal waterfowl ponds."
 
 [contracts.water_quality_and_biology]
 status = "wired"

@@ -1,11 +1,28 @@
 // Direct high-DPI 2D canvas particle renderer: drawing only (specification 8.4).
 // Eliminates per-frame GeoJSON object allocation, worker structured-cloning, and
-// MapLibre geojson-vt quadtree re-tiling while preserving identical colours,
-// zoom-scaled radii, speed-based plain-water opacity, and ring/fill plume styles.
+// MapLibre geojson-vt quadtree re-tiling while supporting volume-tier shapes
+// (circle / triangle / square), zoom-scaled radii, speed-based plain-water opacity,
+// concentration-scaled plume translucency, and sub-detection trace floor cutoff.
 
 import type { Map as MapLibreMap } from "maplibre-gl";
 
 const DEG2RAD = Math.PI / 180;
+
+/** Ambient water-volume marker shape: 0 = circle (~0.1M m³ rivers/sloughs),
+ *  1 = triangle (~1M m³ straits/lakes/shoals), 2 = square (~10M m³ deep bays/shelf). */
+export type ParticleShape = 0 | 1 | 2;
+
+/** Practical fluorometer / visual trace floor: 10^-4 mg/L = 0.1 µg/L (0.1 ppb).
+ *  Parcels diluted below this concentration are omitted visually while remaining
+ *  100% accounted in the compute engine's mass balance. */
+export const MIN_VISIBLE_LOG_MGL = -4.0;
+
+export function volumeShapeFor(kind: "line" | "channel" | "pool" | "mesh", metricM: number): ParticleShape {
+  if (kind === "line") return 0;
+  if (kind === "channel") return Number.isFinite(metricM) && metricM >= 250 ? 1 : 0;
+  if (kind === "pool") return 1;
+  return Number.isFinite(metricM) && metricM >= 8 ? 2 : 1;
+}
 
 export function mercatorX(lon: number, worldPx: number): number {
   return ((lon + 180) / 360) * worldPx;
@@ -59,9 +76,45 @@ export function pollutantHexAt(
   return toHex(r, g, b);
 }
 
+/** Concentration-scaled plume opacity: 0 below the 0.1 ppb trace floor, ramping
+ *  smoothly from faint translucent mist (0.05) at 10^-4 mg/L to 0.88 at >= 1 mg/L. */
+export function pollutantAlphaAt(logMgL: number): number {
+  if (!Number.isFinite(logMgL) || logMgL < MIN_VISIBLE_LOG_MGL) return 0;
+  const norm = Math.max(0, Math.min(1, (logMgL - MIN_VISIBLE_LOG_MGL) / (0 - MIN_VISIBLE_LOG_MGL)));
+  return 0.05 + 0.83 * norm * norm;
+}
+
+function appendShapePath(ctx: CanvasRenderingContext2D, shape: ParticleShape, coords: number[], r: number): void {
+  const tau = Math.PI * 2;
+  if (shape === 0) {
+    for (let j = 0; j < coords.length; j += 2) {
+      const x = coords[j], y = coords[j + 1];
+      ctx.moveTo(x + r, y);
+      ctx.arc(x, y, r, 0, tau);
+    }
+  } else if (shape === 1) {
+    const rt = r * 1.26;
+    const dx = rt * 0.866;
+    const dy = rt * 0.55;
+    for (let j = 0; j < coords.length; j += 2) {
+      const x = coords[j], y = coords[j + 1];
+      ctx.moveTo(x, y - rt);
+      ctx.lineTo(x + dx, y + dy);
+      ctx.lineTo(x - dx, y + dy);
+      ctx.closePath();
+    }
+  } else {
+    const rs = r * 0.96;
+    const side = rs * 2;
+    for (let j = 0; j < coords.length; j += 2) {
+      ctx.rect(coords[j] - rs, coords[j + 1] - rs, side, side);
+    }
+  }
+}
+
 export interface ParticleSink {
   beginFrame(certainty: number, rings: boolean, ringStroke: string): void;
-  pushFlow(lon: number, lat: number, speed: number, col: string | undefined): void;
+  pushFlow(lon: number, lat: number, speed: number, col: string | undefined, shape?: ParticleShape): void;
   pushParcel(lon: number, lat: number, logMgL: number): void;
   endFrame(): void;
 }
@@ -76,6 +129,7 @@ export class ParticleCanvas implements ParticleSink {
   private flowLon = new Float64Array(32768);
   private flowLat = new Float64Array(32768);
   private flowSpeed = new Float32Array(32768);
+  private flowShape = new Uint8Array(32768);
   private flowCol: (string | undefined)[] = new Array(32768);
   private flowCount = 0;
 
@@ -114,29 +168,34 @@ export class ParticleCanvas implements ParticleSink {
     this.ringStroke = ringStroke;
   }
 
-  pushFlow(lon: number, lat: number, speed: number, col: string | undefined): void {
+  pushFlow(lon: number, lat: number, speed: number, col: string | undefined, shape: ParticleShape = 0): void {
     const i = this.flowCount;
     if (i >= this.flowLon.length) {
       const next = this.flowLon.length * 2;
       const nLon = new Float64Array(next);
       const nLat = new Float64Array(next);
       const nSpd = new Float32Array(next);
+      const nShp = new Uint8Array(next);
       nLon.set(this.flowLon);
       nLat.set(this.flowLat);
       nSpd.set(this.flowSpeed);
+      nShp.set(this.flowShape);
       this.flowLon = nLon;
       this.flowLat = nLat;
       this.flowSpeed = nSpd;
+      this.flowShape = nShp;
       this.flowCol.length = next;
     }
     this.flowLon[i] = lon;
     this.flowLat[i] = lat;
     this.flowSpeed[i] = speed;
+    this.flowShape[i] = shape;
     this.flowCol[i] = col;
     this.flowCount = i + 1;
   }
 
   pushParcel(lon: number, lat: number, logMgL: number): void {
+    if (!Number.isFinite(logMgL) || logMgL < MIN_VISIBLE_LOG_MGL) return;
     const i = this.parcelCount;
     if (i >= this.parcelLon.length) {
       const next = this.parcelLon.length * 2;
@@ -187,13 +246,20 @@ export class ParticleCanvas implements ParticleSink {
     const cy0 = mercatorY(center.lat, worldPx) - centerPx.y;
     const pad = 6;
 
-    // 1. Ambient flow particles: batch by style string to minimize state switches.
+    // 1. Ambient flow particles: batch by (colour/speed bucket, volume shape).
     if (this.flowCount > 0) {
-      const r = lerpClamped(zoom, 6, 12, 0.8, 2.5);
-      const tau = Math.PI * 2;
-      const colouredBuckets = new globalThis.Map<string, number[]>();
-      // Quantize plain-water speed alpha into 8 buckets so 15k plain dots take <=8 draw calls.
-      const plainBuckets: number[][] = Array.from({ length: 8 }, () => []);
+      const r = lerpClamped(zoom, 6, 12, 0.85, 2.45);
+      const colouredBuckets: [globalThis.Map<string, number[]>, globalThis.Map<string, number[]>, globalThis.Map<string, number[]>] = [
+        new globalThis.Map(),
+        new globalThis.Map(),
+        new globalThis.Map(),
+      ];
+      // 8 speed-opacity buckets x 3 volume shapes = <= 24 draw calls for 15k markers.
+      const plainBuckets: number[][][] = [
+        Array.from({ length: 8 }, () => []),
+        Array.from({ length: 8 }, () => []),
+        Array.from({ length: 8 }, () => []),
+      ];
 
       for (let i = 0; i < this.flowCount; i++) {
         const lon = this.flowLon[i];
@@ -209,107 +275,100 @@ export class ParticleCanvas implements ParticleSink {
           y = p.y;
         }
         if (x < -pad || x > w + pad || y < -pad || y > h + pad) continue;
+        const shp = (this.flowShape[i] <= 2 ? this.flowShape[i] : 0) as ParticleShape;
         const col = this.flowCol[i];
         if (col !== undefined) {
-          let arr = colouredBuckets.get(col);
+          const cmap = colouredBuckets[shp];
+          let arr = cmap.get(col);
           if (!arr) {
             arr = [];
-            colouredBuckets.set(col, arr);
+            cmap.set(col, arr);
           }
           arr.push(x, y);
         } else {
           const s = this.flowSpeed[i];
           const frac = Number.isFinite(s) ? Math.max(0, Math.min(1, s / 1.5)) : 0;
           const b = Math.min(7, Math.floor(frac * 7.999));
-          plainBuckets[b].push(x, y);
+          plainBuckets[shp][b].push(x, y);
         }
       }
 
       ctx.fillStyle = this.plainColor;
-      for (let b = 0; b < 8; b++) {
-        const coords = plainBuckets[b];
-        if (!coords.length) continue;
-        ctx.globalAlpha = 0.35 + (0.55 * (b + 0.5)) / 8;
-        ctx.beginPath();
-        for (let j = 0; j < coords.length; j += 2) {
-          const x = coords[j], y = coords[j + 1];
-          ctx.moveTo(x + r, y);
-          ctx.arc(x, y, r, 0, tau);
+      for (const shp of [0, 1, 2] as const) {
+        for (let b = 0; b < 8; b++) {
+          const coords = plainBuckets[shp][b];
+          if (!coords.length) continue;
+          ctx.globalAlpha = 0.35 + (0.55 * (b + 0.5)) / 8;
+          ctx.beginPath();
+          appendShapePath(ctx, shp, coords, r);
+          ctx.fill();
         }
-        ctx.fill();
       }
 
-      if (colouredBuckets.size > 0) {
-        ctx.globalAlpha = 0.95;
-        for (const [col, coords] of colouredBuckets) {
+      ctx.globalAlpha = 0.95;
+      for (const shp of [0, 1, 2] as const) {
+        for (const [col, coords] of colouredBuckets[shp]) {
           ctx.fillStyle = col;
           ctx.beginPath();
-          for (let j = 0; j < coords.length; j += 2) {
-            const x = coords[j], y = coords[j + 1];
-            ctx.moveTo(x + r, y);
-            ctx.arc(x, y, r, 0, tau);
-          }
+          appendShapePath(ctx, shp, coords, r);
           ctx.fill();
         }
       }
     }
 
-    // 2. Released pollutant parcels (on top of ambient flow particles).
+    // 2. Released pollutant parcels (concentration-scaled translucency & radius, low-to-high painter order).
     if (this.parcelCount > 0) {
-      const r = lerpClamped(zoom, 6, 12, 1.6, 4.0);
+      const rBase = lerpClamped(zoom, 6, 12, 1.4, 3.3);
       const tau = Math.PI * 2;
-      ctx.globalAlpha = 0.9;
-      if (this.rings) {
-        ctx.strokeStyle = this.ringStroke;
-        ctx.lineWidth = 1.4;
-        ctx.beginPath();
-        for (let i = 0; i < this.parcelCount; i++) {
-          let x: number;
-          let y: number;
-          if (unrotated) {
-            x = mercatorX(this.parcelLon[i], worldPx) - cx0;
-            y = mercatorY(this.parcelLat[i], worldPx) - cy0;
-          } else {
-            const p = this.map.project([this.parcelLon[i], this.parcelLat[i]]);
-            x = p.x;
-            y = p.y;
-          }
-          if (x < -pad || x > w + pad || y < -pad || y > h + pad) continue;
-          ctx.moveTo(x + r, y);
-          ctx.arc(x, y, r, 0, tau);
+      // 17 quantized concentration bands across [MIN_VISIBLE_LOG_MGL (-4.0), 0.0] at 0.25-decade steps.
+      const bandCount = 17;
+      const bandCoords: number[][] = Array.from({ length: bandCount }, () => []);
+      for (let i = 0; i < this.parcelCount; i++) {
+        const logC = this.parcelLogC[i];
+        if (logC < MIN_VISIBLE_LOG_MGL) continue;
+        let x: number;
+        let y: number;
+        if (unrotated) {
+          x = mercatorX(this.parcelLon[i], worldPx) - cx0;
+          y = mercatorY(this.parcelLat[i], worldPx) - cy0;
+        } else {
+          const p = this.map.project([this.parcelLon[i], this.parcelLat[i]]);
+          x = p.x;
+          y = p.y;
         }
-        ctx.stroke();
-      } else {
-        // Quantize log10(mg/L) across [-6, 0] into 24 colour bands for fast batched fills.
-        const bands = new globalThis.Map<string, number[]>();
-        for (let i = 0; i < this.parcelCount; i++) {
-          let x: number;
-          let y: number;
-          if (unrotated) {
-            x = mercatorX(this.parcelLon[i], worldPx) - cx0;
-            y = mercatorY(this.parcelLat[i], worldPx) - cy0;
-          } else {
-            const p = this.map.project([this.parcelLon[i], this.parcelLat[i]]);
-            x = p.x;
-            y = p.y;
+        if (x < -pad || x > w + pad || y < -pad || y > h + pad) continue;
+        const clamped = Math.max(MIN_VISIBLE_LOG_MGL, Math.min(0, logC));
+        const idx = Math.min(bandCount - 1, Math.max(0, Math.round((clamped - MIN_VISIBLE_LOG_MGL) * 4)));
+        bandCoords[idx].push(x, y);
+      }
+
+      // Draw lowest-concentration trace fringes first and bright core last so high-mass cores stand out cleanly.
+      for (let idx = 0; idx < bandCount; idx++) {
+        const coords = bandCoords[idx];
+        if (!coords.length) continue;
+        const q = MIN_VISIBLE_LOG_MGL + idx * 0.25;
+        const alpha = pollutantAlphaAt(q);
+        if (alpha <= 0) continue;
+        const rq = rBase * lerpClamped(q, MIN_VISIBLE_LOG_MGL, 0, 0.58, 1.05);
+        ctx.globalAlpha = alpha;
+        const col = pollutantHexAt(q, this.certainty);
+        if (this.rings) {
+          ctx.strokeStyle = col;
+          ctx.lineWidth = lerpClamped(q, MIN_VISIBLE_LOG_MGL, 0, 0.9, 1.5);
+          ctx.beginPath();
+          for (let j = 0; j < coords.length; j += 2) {
+            const x = coords[j], y = coords[j + 1];
+            ctx.moveTo(x + rq, y);
+            ctx.arc(x, y, rq, 0, tau);
           }
-          if (x < -pad || x > w + pad || y < -pad || y > h + pad) continue;
-          const q = Math.round(Math.max(-6, Math.min(0, this.parcelLogC[i])) * 4) / 4;
-          const col = pollutantHexAt(q, this.certainty);
-          let arr = bands.get(col);
-          if (!arr) {
-            arr = [];
-            bands.set(col, arr);
-          }
-          arr.push(x, y);
-        }
-        for (const [col, coords] of bands) {
+          ctx.stroke();
+        } else {
           ctx.fillStyle = col;
           ctx.beginPath();
           for (let j = 0; j < coords.length; j += 2) {
             const x = coords[j], y = coords[j + 1];
-            ctx.moveTo(x + r, y);
-            ctx.arc(x, y, r, 0, tau);
+            ctx.moveTo(x + rq, y);
+            ctx.arc(x, y, rq, 0, tau);
           }
           ctx.fill();
         }

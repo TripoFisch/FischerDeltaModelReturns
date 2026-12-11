@@ -59,6 +59,14 @@ export class MeshPlace {
     return [w0 * lon[a] + w1 * lon[b] + w2 * lon[c], w0 * lat[a] + w1 * lat[b] + w2 * lat[c]];
   }
 
+  /** Still-water depth (m) at triangle `t` and weights `w1`, `w2`. */
+  depthAt(t: number, w1: number, w2: number): number {
+    const [a, b, c] = this.geometry.triangles[t];
+    const d = this.geometry.depth_m;
+    const w0 = 1 - w1 - w2;
+    return w0 * d[a] + w1 * d[b] + w2 * d[c];
+  }
+
   /** The triangle under a point and its weights there, or null if the point is not on the mesh. */
   locate(lon: number, lat: number): { triangle: number; w1: number; w2: number } | null {
     const g = this.geometry;

@@ -9,7 +9,7 @@
   import text from "../../../text/en.json";
   import type { Catchment, TimeScaleMaps, FloodFile, FloodGauge, FloodLand, Handoff, Index, LineGeometry, MeshGeometry, NetworkGeometry, UnmodelledWater, WhatIfAbout } from "../compute-interface/format";
   import { Reach, linePart } from "./reach";
-  import { addMesh, addPoolWater, addUnmodelledWater, addUnmodelledConnections, showCatchment, showTimeScales, type TimeScaleField, BASE, createMap, drawFrame, keepPopupsClear, PLAIN, setFlavor, setWaterFillOpacity, widenView, type Flavor } from "./map";
+  import { addMesh, addPoolWater, addUnmodelledWater, addUnmodelledConnections, showCatchment, showTimeScales, showUnmodelledWater, type TimeScaleField, BASE, createMap, drawFrame, keepPopupsClear, PLAIN, setFlavor, setWaterFillOpacity, widenView, type Flavor } from "./map";
   import { ParticleCanvas } from "./particleCanvas";
   import { DisplayWater } from "./displayWater";
   import { interfaceGaps, type InterfaceGap } from "./interfaceSupport";
@@ -56,7 +56,7 @@
   let waterSupportState = $state<"loading" | "ready" | "unavailable" | null>(null);
   let supportMismatch = $state(false);
   let missingInterfaces = $state<InterfaceGap[]>([]);
-  const FLOW_PARTICLES = 3000;
+  const FLOW_PARTICLES = 900;
   const NOW_SPEEDUP = 900; // in "Now", 1 s on screen shows 15 min of the water's motion
 
   let mapEl: HTMLDivElement;
@@ -225,6 +225,7 @@
   // narrow screen. Open or hidden is kept between visits, as is each group's
   // folding; at first it is open where there is room for it.
   const MENU_KEY = "fdmr-menu-open";
+  const HEADER_KEY = "fdmr-header-open";
   const GROUPS_KEY = "fdmr-menu-groups";
   const narrow = typeof matchMedia !== "undefined" && matchMedia("(max-width: 700px)").matches;
   function stored(k: string): string | null {
@@ -242,6 +243,11 @@
     }
   }
   let menuOpen = $state(stored(MENU_KEY) === null ? !narrow : stored(MENU_KEY) === "1");
+  let headerOpen = $state(stored(HEADER_KEY) === null ? !narrow : stored(HEADER_KEY) === "1");
+  function setHeader(open: boolean) {
+    headerOpen = open;
+    keep(HEADER_KEY, open ? "1" : "0");
+  }
   let menuButton = $state<HTMLButtonElement | null>(null);
   function setMenu(open: boolean, remember = true) {
     menuOpen = open;
@@ -284,6 +290,12 @@
   let showStations = $state(false);
   let showStructures = $state(false);
   let showLandmarks = $state(true); // on at first: they say where things are
+  let hasUnmodelled = $state(false);
+  let showUnmodelled = $state(false);
+  function toggleUnmodelled(on: boolean) {
+    showUnmodelled = on;
+    if (map) showUnmodelledWater(map, on);
+  }
   const x2 = $derived(overlays?.isohalines.find((h) => h.id === "x2") ?? null);
   const x2Now = $derived(x2 ? isohalineAt(x2, t) : null);
   const x2Label = (km: number) => `X2 · ${km.toFixed(1)} km`;
@@ -779,10 +791,13 @@
             if (sp) spillSites = sp.sites;
           })
           .catch((e) => console.warn("spill sites not shown:", e));
-        // Water no reach carries, as grey dots (unmodelled_water.json, #117), likewise.
+        // Water no reach carries, as opt-in hollow rings (unmodelled_water.json, #117).
         ix.then((x) => (x.unmodelled_water ? fetch(`${cycle}/${x.unmodelled_water}`).then((o) => o.json()) : null))
           .then((w: UnmodelledWater | null) => {
-            if (w) addUnmodelledWater(map, w);
+            if (w && w.points.length) {
+              hasUnmodelled = true;
+              addUnmodelledWater(map, w, showUnmodelled);
+            }
           })
           .catch((e) => console.warn("unmodelled water not shown:", e));
         // The charts' features (charts.json, #108), likewise.
@@ -1020,30 +1035,39 @@
 <div class="app" class:menu-open={menuOpen && ready !== null} style={`--strip-h: ${stripH}px; --dock-h: ${dockH}px`}>
   <div class="map" bind:this={mapEl} class:placing></div>
 
-  <header>
-    <img class="logo" src="./sturgeon-logo.webp" alt="" width="48" height="48" />
-    <div>
-      <h1>{text.title}</h1>
-      <p class="disclaimer">{text.disclaimer}</p>
-      <p class="pages"><a href="/sturgeon/">{text.sturgeon_nav}</a> <a href="/sturgeon/lab-notebook/">{text.notebook_nav}</a> <a href={`validation/?region=${region}`}>{text.review_nav}</a> <a href={`editor/?region=${region}`}>{text.editor_nav}</a></p>
-      {#if releaseName || modelVersion}<p class="release-line"><Version release={releaseName} version={modelVersion} model={versions && versions.list.length > 1 ? versionShown : null} /></p>{/if}
-      {#if waterSupportState === "unavailable"}<p class="release-line" role="status">{text.display_water_unavailable}</p>
-      {:else if supportMismatch}<p class="release-line" title={text.display_water_detail}>{text.display_water_mismatch}</p>{/if}
-      {#if missingInterfaces.length}<p class="release-line" title={text.interface_support_detail}>{text.interface_support_missing}</p>{/if}
-      {#if versionMissing && versionShown}<p class="release-line version-missing">{text.version_missing.replace("{asked}", versionMissing).replace("{shown}", versionShown.name)}</p>{/if}
-      {#if whatifId}
-        <div class="whatif">
-          <strong>{text.whatif_banner.replace("{title}", whatif?.title || whatifId)}</strong>
-          <a href={`?region=${region}`}>{text.whatif_live}</a>
-          {#if whatif}
-            <ul>
-              {#each whatif.edits as e}<li class:not={!e.made}>{e.edit}: {e.made ? e.how : `${text.whatif_not_made} ${e.why}`}</li>{/each}
-              {#each whatif.assumptions as a}<li class="assume">{a}</li>{/each}
-            </ul>
-          {/if}
-        </div>
-      {/if}
+  <header class:collapsed={!headerOpen}>
+    <div class="brand-badge">
+      <button type="button" class="logo-btn" aria-expanded={headerOpen} aria-label={headerOpen ? text.header_collapse : text.header_expand} title={headerOpen ? text.header_collapse : text.header_expand} onclick={() => setHeader(!headerOpen)}>
+        <img class="logo" src="./sturgeon-logo.webp" alt="Sturgeon" width="48" height="48" />
+      </button>
+      <button type="button" class="brand-toggle" class:has-notice={!headerOpen && (waterSupportState === "unavailable" || supportMismatch || missingInterfaces.length > 0)} aria-expanded={headerOpen} aria-label={headerOpen ? text.header_collapse : text.header_expand} title={headerOpen ? text.header_collapse : text.header_expand} onclick={() => setHeader(!headerOpen)}>
+        <span>{headerOpen ? "▴ " + text.header_pop_in : "▾ " + text.header_pop_out}</span>
+      </button>
     </div>
+    {#if headerOpen}
+      <div class="brand-body">
+        <h1>{text.title}</h1>
+        <p class="disclaimer">{text.disclaimer}</p>
+        <p class="pages"><a href="/sturgeon/">{text.sturgeon_nav}</a> <a href="/sturgeon/lab-notebook/">{text.notebook_nav}</a> <a href={`validation/?region=${region}`}>{text.review_nav}</a> <a href={`editor/?region=${region}`}>{text.editor_nav}</a></p>
+        {#if releaseName || modelVersion}<p class="release-line"><Version release={releaseName} version={modelVersion} model={versions && versions.list.length > 1 ? versionShown : null} /></p>{/if}
+        {#if waterSupportState === "unavailable"}<p class="release-line" role="status">{text.display_water_unavailable}</p>
+        {:else if supportMismatch}<p class="release-line" title={text.display_water_detail}>{text.display_water_mismatch}</p>{/if}
+        {#if missingInterfaces.length}<p class="release-line" title={text.interface_support_detail}>{text.interface_support_missing}</p>{/if}
+        {#if versionMissing && versionShown}<p class="release-line version-missing">{text.version_missing.replace("{asked}", versionMissing).replace("{shown}", versionShown.name)}</p>{/if}
+        {#if whatifId}
+          <div class="whatif">
+            <strong>{text.whatif_banner.replace("{title}", whatif?.title || whatifId)}</strong>
+            <a href={`?region=${region}`}>{text.whatif_live}</a>
+            {#if whatif}
+              <ul>
+                {#each whatif.edits as e}<li class:not={!e.made}>{e.edit}: {e.made ? e.how : `${text.whatif_not_made} ${e.why}`}</li>{/each}
+                {#each whatif.assumptions as a}<li class="assume">{a}</li>{/each}
+              </ul>
+            {/if}
+          </div>
+        {/if}
+      </div>
+    {/if}
   </header>
 
   {#if error}
@@ -1162,6 +1186,13 @@
           {/if}
         </section>
       {/if}
+
+      <!-- Compact water-volume shape key above the time strip. -->
+      <div class="volume-key" role="note" aria-label={text.volume_key_label} title={text.volume_key_title}>
+        <span><svg viewBox="0 0 10 10" width="9" height="9" aria-hidden="true"><circle cx="5" cy="5" r="3.6" fill="currentColor" /></svg> {text.volume_tier_small}</span>
+        <span><svg viewBox="0 0 10 10" width="9" height="9" aria-hidden="true"><polygon points="5,1.1 9,8.4 1,8.4" fill="currentColor" /></svg> {text.volume_tier_medium}</span>
+        <span><svg viewBox="0 0 10 10" width="9" height="9" aria-hidden="true"><rect x="1.6" y="1.6" width="6.8" height="6.8" fill="currentColor" /></svg> {text.volume_tier_large}</span>
+      </div>
 
       <!-- The time strip: always there, menu open or hidden. -->
       <div class="strip" role="group" aria-label={text.time_bar} bind:clientHeight={stripH}>
@@ -1375,6 +1406,7 @@
           {:else if layer === "plain"}
             <span class="unit">{text.legend_plain}{floodFile ? ` ${text.legend_flood_red}` : ""}</span>
           {/if}
+          <span class="unit" title={text.volume_key_title}>● {text.volume_tier_small} · ▲ {text.volume_tier_medium} · ■ {text.volume_tier_large}</span>
           {#if ready.depthLayers.length && (layer === "temperature" || layer === "salinity")}
             <div class="row">
               <label class="field" title={text.tip_depth_in_bay}>{text.depth_in_bay}
@@ -1412,7 +1444,7 @@
         </div>
       </details>
 
-      {#if overlays || floodFile}
+      {#if overlays || floodFile || hasUnmodelled}
         <details open={groupOpen.show} ontoggle={(e) => setGroup("show", e.currentTarget.open)}>
           <summary title={text.tip_group_show}>{text.overlays}</summary>
           <div class="group">
@@ -1422,6 +1454,7 @@
               {#if overlays?.landmarks?.length}{@render check(text.overlay_landmarks, text.tip_landmarks, showLandmarks, (on) => toggle("landmarks", on))}{/if}
               {#if overlays?.structures?.length}{@render check(text.overlay_structures, text.tip_structures, showStructures, (on) => toggle("structures", on))}{/if}
               {#if floodFile}{@render check(text.overlay_flood, text.tip_flood, showFlood, toggleFlood)}{/if}
+              {#if hasUnmodelled}{@render check(text.overlay_unmodelled, text.tip_unmodelled, showUnmodelled, toggleUnmodelled)}{/if}
             </div>
             {#if catchment}
               <div class="row">
@@ -1549,8 +1582,16 @@
   .app { position: relative; height: 100%; overflow: hidden; --drawer-w: 21rem; }
   .map { position: absolute; inset: 0; }
   .map.placing { cursor: crosshair; }
-  header { position: absolute; top: 12px; left: 12px; background: var(--ground-veil); padding: 8px 12px; border-radius: 8px; max-width: 28rem; display: flex; gap: 10px; align-items: center; }
-  .logo { width: 48px; height: 48px; border-radius: 50%; background: var(--polar-cathode); flex: none; }
+  header { position: absolute; top: 12px; left: 12px; background: var(--ground-veil); padding: 8px 12px; border-radius: 8px; max-width: 28rem; display: flex; gap: 10px; align-items: flex-start; transition: padding 0.14s ease, border-radius 0.14s ease; }
+  header.collapsed { padding: 5px; border-radius: 28px 28px 12px 12px; max-width: none; gap: 0; }
+  .brand-badge { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: none; }
+  .logo-btn { background: transparent; border: none; padding: 0; border-radius: 50%; display: inline-flex; cursor: pointer; }
+  .logo { width: 48px; height: 48px; border-radius: 50%; background: var(--polar-cathode); flex: none; display: block; }
+  .brand-toggle { font-size: 0.67rem; line-height: 1.1; padding: 2px 7px; border-radius: 999px; white-space: nowrap; opacity: 0.9; }
+  .brand-toggle.has-notice { border-color: var(--warn-on-dark); color: var(--warn-on-dark); }
+  .brand-body { min-width: 0; }
+  .volume-key { align-self: flex-start; background: var(--ground-veil); padding: 3px 9px; border-radius: 999px; display: inline-flex; flex-wrap: wrap; gap: 6px 11px; align-items: center; font-size: 0.71rem; opacity: 0.88; }
+  .volume-key span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
   h1 { font-size: 1.05rem; margin: 0; }
   .disclaimer { font-size: 0.75rem; opacity: 0.8; margin: 4px 0 0; }
   .pages { font-size: 0.75rem; margin: 4px 0 0; display: flex; gap: 0.9rem; flex-wrap: wrap; }

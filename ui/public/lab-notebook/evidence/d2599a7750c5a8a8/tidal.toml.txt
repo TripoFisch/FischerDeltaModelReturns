@@ -42,7 +42,7 @@ manning = 0.026    # carried over unchanged from Rhine-Meuse and Columbia (regio
 [[junctions]]
 id = "sandy-hook"   # 1: Atlantic entrance between Sandy Hook and Ambrose Channel
 lon = -74.00940
-lat = 40.47800
+lat = 40.47854
 stage = { source = "noaa-tides", site = "8531680", forecast_from = { source = "noaa-tides", site = "8531680", quantity = "tide_prediction" } }
 
 [[junctions]]
@@ -75,8 +75,8 @@ lat = 40.49500
 
 [[junctions]]
 id = "raritan-top"   # 7: Tidal Raritan River head near New Brunswick, carrying Bound Brook gauge
-lon = -74.43200
-lat = 40.49600
+lon = -74.43594
+lat = 40.49520
 inflow = { source = "usgs", site = "01403060" }
 
 [[junctions]]
@@ -122,19 +122,19 @@ lat = 40.68200
 
 [[junctions]]
 id = "kearny-point"   # 16: Head of Newark Bay where Passaic and Hackensack Rivers meet
-lon = -74.11500
-lat = 40.71800
+lon = -74.11477
+lat = 40.71735
 
 [[junctions]]
 id = "passaic-top"   # 17: Tidal Passaic River head near Dundee/Belleville (Little Falls + Saddle River)
-lon = -74.14800
-lat = 40.79800
+lon = -74.14208
+lat = 40.79424
 inflow = [{ source = "usgs", site = "01389500" }, { source = "usgs", site = "01391500" }]
 
 [[junctions]]
 id = "hackensack-top"   # 18: Tidal Hackensack River through the Meadowlands (New Milford gauge)
-lon = -74.04200
-lat = 40.83800
+lon = -74.03838
+lat = 40.83727
 inflow = { source = "usgs", site = "01378500" }
 
 # ---- East River (Brooklyn Bridge -> Hell Gate -> Throgs Neck) & Harlem River ----
@@ -164,9 +164,9 @@ lon = -73.87300
 lat = 40.79950
 
 [[junctions]]
-id = "bronx-top"   # 24: Tidal Bronx River head below Bronx Zoo (USGS 01302020)
-lon = -73.87750
-lat = 40.82800
+id = "bronx-top"   # 24: Tidal Bronx River head below Bronx Park / West Farms (USGS 01302020)
+lon = -73.88364
+lat = 40.82969
 inflow = { source = "usgs", site = "01302020" }
 
 [[junctions]]
@@ -197,9 +197,34 @@ lat = 42.35300
 
 [[junctions]]
 id = "green-island"   # 30: Physical head of tide below Federal Dam at Troy (USGS 01358000)
-lon = -73.68910
+lon = -73.68892
 lat = 42.75225
 inflow = { source = "usgs", site = "01358000" }
+
+[[junctions]]
+id = "catskill-rip-van-winkle"   # 31: Upper Hudson bifurcation south of Rogers Island & Middle Ground Flats
+lon = -73.84850
+lat = 42.21400
+
+[[junctions]]
+id = "athens-four-mile"   # 32: Confluence of Hudson East & Athens West channels north of Hudson/Athens
+lon = -73.80185
+lat = 42.30207
+
+[[junctions]]
+id = "stuyvesant-south"   # 33: Upper Hudson split south of Houghtaling / Schodack Island
+lon = -73.78450
+lat = 42.39800
+
+[[junctions]]
+id = "castleton-albany-approach"   # 34: Confluence of Main Navigation Channel & Schodack East Channel at Castleton
+lon = -73.75645
+lat = 42.53241
+
+[[junctions]]
+id = "port-of-albany"   # 35: Port of Albany turning basin & Albany-Rensselaer waterfront
+lon = -73.74950
+lat = 42.63800
 
 # ---- Channels: Lower Bay, Raritan Bay, & Jamaica Bay ----
 [[channels]]
@@ -479,7 +504,7 @@ top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
 [[channels]]
 id = "hudson-tappan-haverstraw"
 names = ["Hudson River"]
-coords = [[-73.9120, 40.9450], [-73.8920, 41.0350], [-73.8880, 41.1150]]
+coords = [[-73.9210, 40.9180], [-73.9025, 40.9750], [-73.8895, 41.0350], [-73.8840, 41.0780], [-73.8920, 41.1250], [-73.9180, 41.1680]]
 from = "spuyten-duyvil"
 to = "haverstraw"
 dx_m = 2000        # Tappan Zee & Haverstraw Bay reach spacing, m (FDMR's choice)
@@ -489,7 +514,7 @@ top = 5.0          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
 [[channels]]
 id = "hudson-highlands"
 names = ["Hudson River"]
-coords = [[-73.9680, 41.2850], [-73.9550, 41.3920], [-73.9820, 41.4550], [-73.9620, 41.5550]]
+coords = [[-73.9615, 41.2280], [-73.9555, 41.2520], [-73.9525, 41.2780], [-73.9780, 41.3020], [-73.9865, 41.3180], [-73.9750, 41.3350], [-73.9565, 41.3750], [-73.9550, 41.3930], [-73.9655, 41.4040], [-73.9830, 41.4550], [-73.9725, 41.5120], [-73.9535, 41.5750], [-73.9465, 41.6450]]
 from = "haverstraw"
 to = "poughkeepsie"
 dx_m = 2500        # Hudson Highlands deep fjord reach spacing, m (FDMR's choice)
@@ -499,24 +524,101 @@ top = 5.2          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
 [[channels]]
 id = "hudson-poughkeepsie-coxsackie"
 names = ["Hudson River"]
-coords = [[-73.9450, 41.8450], [-73.9420, 41.9950], [-73.9050, 42.1450], [-73.8350, 42.2480]]
+coords = [[-73.9445, 41.7750], [-73.9455, 41.8450], [-73.9585, 41.9180], [-73.9435, 41.9950], [-73.9360, 42.0750], [-73.9110, 42.1450], [-73.8760, 42.1850]]
 from = "poughkeepsie"
-to = "coxsackie"
+to = "catskill-rip-van-winkle"
 dx_m = 2500        # mid-upper tidal Hudson spacing, m (FDMR's choice)
 half_m = 1200      # mid-Hudson half-width, m (ref:ncei_cudem)
 top = 5.5          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
 sections_from = "hudson-highlands"
 
 [[channels]]
+id = "hudson-city-east"
+names = ["Hudson River"]
+coords = [[-73.8225, 42.2380], [-73.8020, 42.2620], [-73.7995, 42.2820]]
+from = "catskill-rip-van-winkle"
+to = "athens-four-mile"
+dx_m = 2000        # City of Hudson main eastern fairway past Middle Ground Flats, m (FDMR's choice)
+half_m = 650       # eastern navigation channel half-width, m (ref:ncei_cudem)
+top = 5.5          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+sections_from = "hudson-poughkeepsie-coxsackie"
+
+[[channels]]
+id = "hudson-athens-west"
+names = ["Athens Channel", "Hudson River"]
+coords = [[-73.8350, 42.2420], [-73.8125, 42.2640], [-73.8075, 42.2840]]
+from = "catskill-rip-van-winkle"
+to = "athens-four-mile"
+dx_m = 2000        # Athens side channel west of Rogers Island & Middle Ground Flats, m (FDMR's choice)
+half_m = 380       # western side-channel half-width, m (ref:ncei_cudem)
+top = 5.5          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+sections_from = "hudson-poughkeepsie-coxsackie"
+
+[[channels]]
+id = "hudson-athens-coxsackie"
+names = ["Hudson River"]
+coords = [[-73.7965, 42.3280]]
+from = "athens-four-mile"
+to = "coxsackie"
+dx_m = 2000        # Four Mile Point to Coxsackie reach spacing, m (FDMR's choice)
+half_m = 950       # upper-mid Hudson half-width, m (ref:ncei_cudem)
+top = 5.6          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+sections_from = "hudson-poughkeepsie-coxsackie"
+
+[[channels]]
+id = "hudson-coxsackie-stuyvesant"
+names = ["Hudson River"]
+coords = [[-73.7880, 42.3750]]
+from = "coxsackie"
+to = "stuyvesant-south"
+dx_m = 2000        # Coxsackie Island to Stuyvesant reach spacing, m (FDMR's choice)
+half_m = 850       # upper Hudson half-width, m (ref:ncei_cudem)
+top = 5.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+sections_from = "hudson-athens-coxsackie"
+
+[[channels]]
+id = "hudson-new-baltimore-main"
+names = ["Hudson River"]
+coords = [[-73.7850, 42.4420], [-73.7855, 42.4750], [-73.7760, 42.5050]]
+from = "stuyvesant-south"
+to = "castleton-albany-approach"
+dx_m = 2200        # main navigation channel west of Houghtaling/Schodack Island, m (FDMR's choice)
+half_m = 520       # main navigation channel half-width, m (ref:ncei_cudem)
+top = 6.2          # upper Hudson freshet ceiling on NAVD88, m (ref:ncei_cudem)
+sections_from = "hudson-coxsackie-stuyvesant"
+
+[[channels]]
+id = "hudson-schodack-east"
+names = ["Schodack Creek", "Hudson River"]
+coords = [[-73.7745, 42.4420], [-73.7715, 42.4780], [-73.7630, 42.5080]]
+from = "stuyvesant-south"
+to = "castleton-albany-approach"
+dx_m = 2200        # Schodack / Houghtaling Island eastern side channel, m (FDMR's choice)
+half_m = 240       # Schodack side-channel half-width, m (ref:ncei_cudem)
+top = 6.2          # upper Hudson freshet ceiling on NAVD88, m (ref:ncei_cudem)
+sections_from = "hudson-coxsackie-stuyvesant"
+
+[[channels]]
+id = "hudson-castleton-albany"
+names = ["Hudson River"]
+coords = [[-73.7585, 42.5680], [-73.7580, 42.6020], [-73.7535, 42.6220]]
+from = "castleton-albany-approach"
+to = "port-of-albany"
+dx_m = 2000        # Castleton / Papscanee to Port of Albany reach spacing, m (FDMR's choice)
+half_m = 500       # Port of Albany approach half-width, m (ref:ncei_cudem)
+top = 6.4          # upper Hudson freshet ceiling on NAVD88, m (ref:ncei_cudem)
+sections_from = "hudson-new-baltimore-main"
+
+[[channels]]
 id = "hudson-coxsackie-troy"
 names = ["Hudson River"]
-coords = [[-73.7780, 42.4850], [-73.7580, 42.6150], [-73.7380, 42.6850]]
-from = "coxsackie"
+coords = [[-73.7445, 42.6520], [-73.7335, 42.6750], [-73.7135, 42.7020], [-73.6965, 42.7280]]
+from = "port-of-albany"
 to = "green-island"
-dx_m = 2500        # upper tidal Hudson to Troy Federal Dam spacing, m (FDMR's choice)
-half_m = 600       # upper Hudson half-width near Albany/Troy, m (ref:ncei_cudem)
+dx_m = 2000        # Downtown Albany, Menands & Watervliet to Troy Federal Dam spacing, m (FDMR's choice)
+half_m = 420       # upper Hudson half-width through Albany & Troy, m (ref:ncei_cudem)
 top = 6.5          # upper Hudson freshet bankfull ceiling on NAVD88, m (ref:ncei_cudem)
-sections_from = "hudson-poughkeepsie-coxsackie"
+sections_from = "hudson-castleton-albany"
 
 # ---- Single-Counted Off-Channel Storage Pools (Rule 2: net of 1D fairway surface area) ----
 [[pools]]
@@ -558,6 +660,15 @@ junction = "bronx-mouth"
 area_m2 = 9503200    # 14.400 km2 Upper East River + Flushing/Bowery/Newtown complex less 4.897 km2 Rikers fairway, m2 (ref:ncei_cudem)
 bed = -2.8           # surveyed Flushing & Bowery Bay subtidal mudflat mean bed on NAVD88, m (ref:ncei_cudem)
 opening_m2 = 4200    # wide Flushing Bay & Bowery Bay mouths onto Upper East River, m2 (FDMR's choice)
+
+[[pools]]
+id = "tappan-zee-haverstraw-bay"
+name = "Tappan Zee, Croton Bay & Haverstraw Bay lateral open-water sheet (net of Hudson thalweg fairway)"
+junction = "haverstraw"
+coords = [[-73.932, 41.005], [-73.928, 41.095], [-73.978, 41.225], [-73.942, 41.238], [-73.868, 41.185], [-73.858, 41.085], [-73.862, 41.005]]
+area_m2 = 26400000   # 58.6 km2 open Tappan Zee + Haverstraw + Croton Bay sheet less 32.2 km2 modeled fairway = 26.4 km2 net (ref:ncei_cudem)
+bed = -3.4           # surveyed Tappan Zee / Haverstraw lateral bay sheet mean bed on NAVD88, m (ref:ncei_cudem)
+opening_m2 = 14000   # 24 km open lateral bay exchange interface along Hudson thalweg, m2 (FDMR's choice)
 
 # ---- Held-out interior check stations (never used to force boundaries) ----
 [[stations]]
