@@ -425,9 +425,10 @@ def simulate(d: Driven, every: int = 1, watch=None, salt: dict | None = None, se
         ch_level, ch_area = np.empty((n_rec, nch)), np.empty((n_rec, nch))
         ch_conc = np.empty((n_rec, nch)) if salt is not None else None
     n_pools = len(d.net.pools)
+    gate_cols, pool_cols = element_columns(d)
+    gate_q = np.empty((n_rec, len(d.gates)))
     if n_pools:
-        _, pool_cols = element_columns(d)
-        pool_z, pool_q = np.empty((n_rec, n_pools)), np.empty((n_rec, n_pools))
+        pool_z, pool_q, pool_vol = np.empty((n_rec, n_pools)), np.empty((n_rec, n_pools)), np.empty((n_rec, n_pools))
         pool_c = np.empty((n_rec, n_pools)) if salt is not None else None
     node_z = list(d.run.initial[0])
     for i in range(d.run.steps):
@@ -466,19 +467,23 @@ def simulate(d: Driven, every: int = 1, watch=None, salt: dict | None = None, se
             if carry is not None:
                 for s, where in d.intakes.items():
                     at_i[s][r] = carry.tr.at(*d.stations_x[s]) if s in d.stations_x else carry.at(*where)
-            if n_pools:
+            if n_pools or gate_cols:
                 e = np.array(sv.elements())
-                pool_z[r] = [e[q - 1] for q, _ in pool_cols]
-                pool_q[r] = [e[q] for q, _ in pool_cols]
-                if carry is not None:
-                    pool_c[r] = carry.tr.cp
+                if gate_cols:
+                    gate_q[r] = [float(e[k]) for k in gate_cols]
+                if n_pools:
+                    pool_z[r] = [float(e[q - 1]) for q, _ in pool_cols]
+                    pool_q[r] = [float(e[q]) for q, _ in pool_cols]
+                    pool_vol[r] = [float(e[v]) for _, v in pool_cols]
+                    if carry is not None:
+                        pool_c[r] = carry.tr.cp
         if watch is not None:
             watch(i, sv)
-    out = {"times": times, "node_z": zs, "end_q": qs, "stations": at, "gates": settings}
+    out = {"times": times, "node_z": zs, "end_q": qs, "stations": at, "gates": settings, "gate_q": gate_q}
     if channels:
         out.update(ch_level=ch_level, ch_area=ch_area, **({"ch_conc": ch_conc} if ch_conc is not None else {}))
     if n_pools:
-        out.update(pool_z=pool_z, pool_q=pool_q, **({"pool_c": pool_c} if pool_c is not None else {}))
+        out.update(pool_z=pool_z, pool_q=pool_q, pool_vol=pool_vol, **({"pool_c": pool_c} if pool_c is not None else {}))
     if carry is not None:
         out["stations_c"] = at_c
         out["intakes_c"] = at_i

@@ -1,0 +1,42 @@
+{
+  "phase": "Post-science code and performance audit",
+  "declared_utc": "2026-12-05T21:09:43.375912+00:00",
+  "science_snapshot": "particle-adaptive-20261205k/clouds-attempt2; exact source and results already frozen in particle_adaptive_step/evidence",
+  "candidate": "Batch u/v/level lookup at three nodes; allocation-free three-node compensated transport sampling; move the adaptive test module into its own file. No persistent cache, altered coefficients, tolerance or default.",
+  "tests_before_benchmark": [
+    "Entire native workspace release tests",
+    "Strict entire-workspace Clippy",
+    "Formatting",
+    "WebAssembly target compile",
+    "Bit-level nodal sampling regression across knots, absent intervals and NaN values"
+  ],
+  "benchmark": {
+    "builds": [
+      "frozen",
+      "optimized"
+    ],
+    "fresh_isolated_targets": true,
+    "cases_per_build": 6,
+    "native_executions_total": 12,
+    "sparse": "Original exact-state restart windows at48,72,120h; one parcel,6h,1mm,outer60,exchange300; exact unchanged specifications",
+    "dense": "Original336h Richmond and Chipps seed2027,4096parcels,1mm,outer60,exchange300; plus original336h Richmond seed2027 legacy default",
+    "comparison": "Complete raw JSONL output hashes must match frozen records and each other. No scientific or diagnostic fields are excluded. Compiled identity and process resources are separate receipts, not removed from records.",
+    "metrics": [
+      "Per-child CPU seconds",
+      "Elapsed seconds",
+      "Peak RSS",
+      "Every hourly scalar, coordinate, inventory, visit and advection counter through exact raw-output identity"
+    ],
+    "controls": "Fresh serial builds; one numerical thread per process; identical frozen forcing/specifications; matched baseline and candidate CPU measurements on the same host; no science acceptance claim from performance tests"
+  },
+  "limits": {
+    "cpu_equivalents_max": 4,
+    "memory_GiB_max": 12,
+    "swap_GiB": 0,
+    "build_jobs": 1,
+    "native_case_limit_GiB": 2,
+    "case_timeout_s": 1200,
+    "slice": "fdmr-research-hour.slice"
+  },
+  "acceptance": "All exact-behavior and correctness gates pass. Retain timing regressions and sparse overhead; optimization is not scientific model improvement. No expansion of physical experiments. Default stays legacy."
+}

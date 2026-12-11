@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "question": "Does the recovered raw DSM2 QUAL reference improve the same observed salinity targets, and do independently documented station/boundary conventions explain the large Martinez-to-Emmaton discrepancies?",
+  "classification": "Four reused historical, known-forcing conditional comparisons. The previously named reserved_oct18 case is reused. No untouched validation or as-issued forecast claim.",
+  "events": [
+    {
+      "name": "oct03",
+      "origin": "2026-10-03T08:00:00Z",
+      "end": "2026-10-17T08:00:00Z"
+    },
+    {
+      "name": "reserved_oct18",
+      "origin": "2026-10-18T08:00:00Z",
+      "end": "2026-11-01T08:00:00Z"
+    },
+    {
+      "name": "nov02",
+      "origin": "2026-11-02T08:00:00Z",
+      "end": "2026-11-16T08:00:00Z"
+    },
+    {
+      "name": "storm_nov17",
+      "origin": "2026-11-17T08:00:00Z",
+      "end": "2026-12-01T08:00:00Z"
+    }
+  ],
+  "stations": [
+    "Old R at Bacon Island",
+    "Middle R at Middle River",
+    "San Joaquin R at Prisoners Point",
+    "Sacramento R at Port Chicago",
+    "Sacramento R at Collinsville",
+    "Sacramento R at Emmaton",
+    "San Joaquin R at Antioch",
+    "San Joaquin R at Jersey Point"
+  ],
+  "fixed_groups": {
+    "western": [
+      "Sacramento R at Port Chicago",
+      "Sacramento R at Collinsville",
+      "Sacramento R at Emmaton"
+    ],
+    "interior": [
+      "Old R at Bacon Island",
+      "Middle R at Middle River",
+      "San Joaquin R at Prisoners Point",
+      "San Joaquin R at Antioch",
+      "San Joaquin R at Jersey Point"
+    ]
+  },
+  "reference": {
+    "sha256": "0f9a29d1b8d36550eb7ac2bee583dc7019237a424d77c848dc619bca5b023e1c",
+    "bytes": 11336192,
+    "original_run": "/srv/fdmr-data/scratch/assim192/20261202T0023Z",
+    "initial_clock": "2026-08-04T08:00:00Z",
+    "initial_ec": 0
+  },
+  "hypotheses": [
+    "Shared large errors in our archived-water and own-water paths need a raw QUAL control; they do not establish a shared error in DSM2 QUAL.",
+    "A verified point/depth/time/output-location mismatch may explain apparent transport error and must be resolved before adding mixing or storage parameters.",
+    "Agreement between fresh primary MRZ readings and the frozen input only tests ingestion consistency; depth-averaged boundary representativeness requires separate evidence."
+  ],
+  "compatibility_gates": [
+    "Recovered reference bytes and SHA256 equal the declared file; original run modifier, echo tables, run clock, output units/type/interval and exact station paths are recorded.",
+    "Verify original resolved QUAL concentration/output/scalar tables against the frozen portable closure after documented path relocation; verify channel IDs, station distances and HYDRO history/geometry through original echo and package receipts. Record any unproven link and prohibit independent-model contest claims if it is material.",
+    "Read DSS status explicitly; nonzero read status, unexpected EC units, non-INST-VAL type or non-quarter-hour time convention blocks score interpretation. PST means UTC minus eight hours year-round; no score-selected time shift.",
+    "Prior transport traces and observations must match their hashed receipts. Models must provide every declared timestamp; missing or invalid model output fails rather than winning through selective censoring."
+  ],
+  "panels": {
+    "model_only": [
+      "raw_qual",
+      "archive_prescribed",
+      "ec_free"
+    ],
+    "causal_baselines": [
+      "raw_qual",
+      "archive_prescribed",
+      "ec_free",
+      "persistence",
+      "preceding_25h_mean",
+      "previous_24h_repeat"
+    ]
+  },
+  "baselines": {
+    "persistence": "Latest finite nonnegative frozen target observation at or before the origin, no older than two hours; no future observations.",
+    "preceding_25h_mean": "Mean on the 100 quarter-hour slots ending at the origin; require at least 50 valid observations; constant thereafter.",
+    "previous_24h_repeat": "Repeat the 96 quarter-hour slots from the preceding 24 hours ending at origin. Missing past slots remain missing; no interpolation or future observation access.",
+    "information": "Baselines use latest-revised pre-origin target observations. Free models do not assimilate those targets, but use known future forcing. Baseline causality is event-time only, not a proof of as-issued data availability."
+  },
+  "metrics": {
+    "support": "Within each panel and station, exactly the same finite nonnegative observation mask and all candidate values. Save masks and excluded counts. Do not directly compare aggregates from panels with different support.",
+    "errors": "Quarter-hour MAE/RMSE/bias/centered RMSE, daily mean MAE and relative MAE. Daily means need at least48of96 shared observations. Preserve all eight stations, four events, all daily and regional gains/harms.",
+    "timing": "Reuse the fixed M2-like plus24h/trend diagnostic, minimum672shared samples and amplitude threshold max(5uS/cm,0.1observedSD). No fitted lag correction. Fixed days1-3,4-7,8-14 and archived channel-flow signs >1/<-1m3/s/slack.",
+    "interpretation": "Report raw QUAL relative to each of our two paths separately. Their geometry/history differ, so rawQUAL-versus-ownwater is a whole-path comparison, not an isolated solver effect."
+  },
+  "primary_data_audit": {
+    "interval": "2026-08-04 through2026-12-01 inclusive",
+    "requested": "MRZ100H configured source, active MRZ100E and102E; EMM100E/102E and100H/102H. Current metadata lists MRZ102H ended2008-08-20, so that obsolete series is excluded. Root acquires two bounded chunks per series with raw public bytes and hash manifest. Fixed panels audit hourly aggregation and top/bottom differences without fitting corrections.",
+    "checks": "Preserve source date, duration, unit, flags and retrieval provenance. Check PST/UTC, temperature compensation, depth, station coordinates/history, EC100versus102 identity and Emmaton output channel/distance. Compare raw primary data to frozen screened observations/input on exact timestamps; show missing support and revisions. Never substitute revised observations silently.",
+    "intervention": "Only a correction justified by independent metadata and frozen before its scores may be tested as an observation-operator intervention. Otherwise report concrete remaining evidence needed; no blanket10% boundary change, score-selected shift, new storage coefficient or layer parameter."
+  },
+  "limitations": "Latest-revised observations with incomplete quality assurance, old depth-averaged geometry, EC-volume proxy rather than kg salt, reused cases and known future forcing. Primary source agreement does not validate boundary representation. No whole-ocean re-entry, layer, fish or operational14-day validation.",
+  "resources": {
+    "cpu": 1,
+    "memory_GiB": 8,
+    "parallel_jobs": 1,
+    "initial_timeout_minutes": 20,
+    "work": "DSS extraction and existing-trace scoring; no hydraulic replay expected."
+  }
+}

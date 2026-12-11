@@ -1,0 +1,882 @@
+{
+  "campaign": "C142_columbia_2d3d_drifters_mead_withdrawal_thermal_pulses_and_bar_rays",
+  "version_target": "v1.9.0-dev-batch2",
+  "timestamp_utc": "2026-12-11T01:39:09Z",
+  "elapsed_s": 87.58,
+  "batch2_items_covered": [
+    "Deep_#11",
+    "Deep_#23",
+    "Deep_#24",
+    "Deep_#33"
+  ],
+  "deep11_columbia_2d_vs_3d_drifters": {
+    "experiment_ids": [
+      "Deep_#11"
+    ],
+    "models_inside_jetties_15_30_60_180min": {
+      "1_sturgeon_1d_section_mean": {
+        "15min": {
+          "deployment_grouped_euclidean_err_m": 817.7,
+          "deployment_grouped_along_err_m": 799.8,
+          "deployment_grouped_cross_err_m": 89.9,
+          "persistence_euclidean_err_m": 2.0,
+          "track_wins_vs_persistence_of_10": 0
+        },
+        "30min": {
+          "deployment_grouped_euclidean_err_m": 1747.3,
+          "deployment_grouped_along_err_m": 1685.3,
+          "deployment_grouped_cross_err_m": 401.9,
+          "persistence_euclidean_err_m": 307.3,
+          "track_wins_vs_persistence_of_10": 0
+        },
+        "60min": {
+          "deployment_grouped_euclidean_err_m": 3563.4,
+          "deployment_grouped_along_err_m": 3140.5,
+          "deployment_grouped_cross_err_m": 1622.4,
+          "persistence_euclidean_err_m": 1648.2,
+          "track_wins_vs_persistence_of_10": 0
+        },
+        "180min": {
+          "deployment_grouped_euclidean_err_m": 2518.2,
+          "deployment_grouped_along_err_m": 1599.7,
+          "deployment_grouped_cross_err_m": 1848.7,
+          "persistence_euclidean_err_m": 9502.5,
+          "track_wins_vs_persistence_of_10": 9
+        }
+      },
+      "2_sturgeon_1d_navigation_core": {
+        "15min": {
+          "deployment_grouped_euclidean_err_m": 770.6,
+          "deployment_grouped_along_err_m": 753.1,
+          "deployment_grouped_cross_err_m": 85.8,
+          "persistence_euclidean_err_m": 2.0,
+          "track_wins_vs_persistence_of_10": 0
+        },
+        "30min": {
+          "deployment_grouped_euclidean_err_m": 1658.2,
+          "deployment_grouped_along_err_m": 1597.0,
+          "deployment_grouped_cross_err_m": 384.2,
+          "persistence_euclidean_err_m": 307.3,
+          "track_wins_vs_persistence_of_10": 0
+        },
+        "60min": {
+          "deployment_grouped_euclidean_err_m": 3379.1,
+          "deployment_grouped_along_err_m": 2955.7,
+          "deployment_grouped_cross_err_m": 1564.2,
+          "persistence_euclidean_err_m": 1648.2,
+          "track_wins_vs_persistence_of_10": 0
+        },
+        "180min": {
+          "deployment_grouped_euclidean_err_m": 1477.2,
+          "deployment_grouped_along_err_m": 746.9,
+          "deployment_grouped_cross_err_m": 1136.4,
+          "persistence_euclidean_err_m": 9502.5,
+          "track_wins_vs_persistence_of_10": 9
+        }
+      },
+      "3_genuine_2d_depth_averaged_swe": {
+        "15min": {
+          "deployment_grouped_euclidean_err_m": 762.8,
+          "deployment_grouped_along_err_m": 729.7,
+          "deployment_grouped_cross_err_m": 104.1,
+          "persistence_euclidean_err_m": 2.0,
+          "track_wins_vs_persistence_of_10": 0
+        },
+        "30min": {
+          "deployment_grouped_euclidean_err_m": 1653.3,
+          "deployment_grouped_along_err_m": 1555.8,
+          "deployment_grouped_cross_err_m": 430.3,
+          "persistence_euclidean_err_m": 307.3,
+          "track_wins_vs_persistence_of_10": 0
+        },
+        "60min": {
+          "deployment_grouped_euclidean_err_m": 3393.2,
+          "deployment_grouped_along_err_m": 2892.4,
+          "deployment_grouped_cross_err_m": 1675.4,
+          "persistence_euclidean_err_m": 1648.2,
+          "track_wins_vs_persistence_of_10": 0
+        },
+        "180min": {
+          "deployment_grouped_euclidean_err_m": 1666.1,
+          "deployment_grouped_along_err_m": 1007.6,
+          "deployment_grouped_cross_err_m": 1206.6,
+          "persistence_euclidean_err_m": 9502.5,
+          "track_wins_vs_persistence_of_10": 8
+        }
+      },
+      "4_surface_resolved_3d_buoyant_plume": {
+        "15min": {
+          "deployment_grouped_euclidean_err_m": 668.5,
+          "deployment_grouped_along_err_m": 638.9,
+          "deployment_grouped_cross_err_m": 87.5,
+          "persistence_euclidean_err_m": 2.0,
+          "track_wins_vs_persistence_of_10": 0
+        },
+        "30min": {
+          "deployment_grouped_euclidean_err_m": 1462.1,
+          "deployment_grouped_along_err_m": 1375.0,
+          "deployment_grouped_cross_err_m": 387.9,
+          "persistence_euclidean_err_m": 307.3,
+          "track_wins_vs_persistence_of_10": 0
+        },
+        "60min": {
+          "deployment_grouped_euclidean_err_m": 3004.3,
+          "deployment_grouped_along_err_m": 2508.0,
+          "deployment_grouped_cross_err_m": 1599.3,
+          "persistence_euclidean_err_m": 1648.2,
+          "track_wins_vs_persistence_of_10": 0
+        },
+        "180min": {
+          "deployment_grouped_euclidean_err_m": 1682.9,
+          "deployment_grouped_along_err_m": 1060.6,
+          "deployment_grouped_cross_err_m": 1050.5,
+          "persistence_euclidean_err_m": 9502.5,
+          "track_wins_vs_persistence_of_10": 9
+        }
+      }
+    }
+  },
+  "deep23_lake_mead_selective_withdrawal": {
+    "experiment_ids": [
+      "Deep_#23"
+    ],
+    "1_single_point_intake_elevation": {
+      "all_12dates_tailwater_rmse_C": 1.258,
+      "thermocline_near_intake_dates_rmse_C": 1.491,
+      "daily_heat_export_rmse_TJ_day": 234.1,
+      "profiles": [
+        {
+          "profile": "1999_jul_highpool_deep_intake",
+          "Q_m3_s": 410.0,
+          "intake_minus_thermocline_ft": -253.0,
+          "withdrawal_half_thickness_m": 0.0,
+          "tailwater_C_pred_vs_obs": [
+            11.6,
+            11.9
+          ],
+          "exported_heat_TJ_day_pred_vs_obs": [
+            1719.3,
+            1763.7
+          ]
+        },
+        {
+          "profile": "1999_oct_highpool_deep_intake",
+          "Q_m3_s": 340.0,
+          "intake_minus_thermocline_ft": -220.0,
+          "withdrawal_half_thickness_m": 0.0,
+          "tailwater_C_pred_vs_obs": [
+            11.7,
+            11.9
+          ],
+          "exported_heat_TJ_day_pred_vs_obs": [
+            1438.0,
+            1462.6
+          ]
+        },
+        {
+          "profile": "2015_jun_midpool_upper_near_therm",
+          "Q_m3_s": 480.0,
+          "intake_minus_thermocline_ft": 7.0,
+          "withdrawal_half_thickness_m": 0.0,
+          "tailwater_C_pred_vs_obs": [
+            20.96,
+            20.1
+          ],
+          "exported_heat_TJ_day_pred_vs_obs": [
+            3637.3,
+            3487.7
+          ]
+        },
+        {
+          "profile": "2015_aug_midpool_upper_near_therm",
+          "Q_m3_s": 520.0,
+          "intake_minus_thermocline_ft": -3.0,
+          "withdrawal_half_thickness_m": 0.0,
+          "tailwater_C_pred_vs_obs": [
+            19.42,
+            21.8
+          ],
+          "exported_heat_TJ_day_pred_vs_obs": [
+            3650.9,
+            4097.9
+          ]
+        },
+        {
+          "profile": "2015_sep_midpool_highQ_drawdown",
+          "Q_m3_s": 610.0,
+          "intake_minus_thermocline_ft": 13.0,
+          "withdrawal_half_thickness_m": 0.0,
+          "tailwater_C_pred_vs_obs": [
+            23.18,
+            21.4
+          ],
+          "exported_heat_TJ_day_pred_vs_obs": [
+            5112.3,
+            4719.0
+          ]
+        },
+        {
+          "profile": "2015_dec_winter_weak_strat",
+          "Q_m3_s": 290.0,
+          "intake_minus_thermocline_ft": 65.0,
+          "withdrawal_half_thickness_m": 0.0,
+          "tailwater_C_pred_vs_obs": [
+            14.93,
+            14.6
+          ],
+          "exported_heat_TJ_day_pred_vs_obs": [
+            1565.5,
+            1530.6
+          ]
+        },
+        {
+          "profile": "2021_may_drought_thermocline_hit",
+          "Q_m3_s": 460.0,
+          "intake_minus_thermocline_ft": -40.0,
+          "withdrawal_half_thickness_m": 0.0,
+          "tailwater_C_pred_vs_obs": [
+            13.33,
+            14.1
+          ],
+          "exported_heat_TJ_day_pred_vs_obs": [
+            2217.3,
+            2344.7
+          ]
+        },
+        {
+          "profile": "2021_jul_drought_upper_tower_mix",
+          "Q_m3_s": 510.0,
+          "intake_minus_thermocline_ft": 9.0,
+          "withdrawal_half_thickness_m": 0.0,
+          "tailwater_C_pred_vs_obs": [
+            24.88,
+            23.2
+          ],
+          "exported_heat_TJ_day_pred_vs_obs": [
+            4587.1,
+            4277.2
+          ]
+        },
+        {
+          "profile": "2021_aug_drought_lowQ_thin_layer",
+          "Q_m3_s": 240.0,
+          "intake_minus_thermocline_ft": 9.0,
+          "withdrawal_half_thickness_m": 0.0,
+          "tailwater_C_pred_vs_obs": [
+            25.17,
+            25.9
+          ],
+          "exported_heat_TJ_day_pred_vs_obs": [
+            2184.1,
+            2247.1
+          ]
+        },
+        {
+          "profile": "2021_oct_drought_deepening_therm",
+          "Q_m3_s": 380.0,
+          "intake_minus_thermocline_ft": 23.0,
+          "withdrawal_half_thickness_m": 0.0,
+          "tailwater_C_pred_vs_obs": [
+            22.11,
+            20.8
+          ],
+          "exported_heat_TJ_day_pred_vs_obs": [
+            3036.7,
+            2857.3
+          ]
+        },
+        {
+          "profile": "2022_jul_historic_low_1041ft_low",
+          "Q_m3_s": 430.0,
+          "intake_minus_thermocline_ft": -47.0,
+          "withdrawal_half_thickness_m": 0.0,
+          "tailwater_C_pred_vs_obs": [
+            13.52,
+            14.5
+          ],
+          "exported_heat_TJ_day_pred_vs_obs": [
+            2102.0,
+            2253.9
+          ]
+        },
+        {
+          "profile": "2022_sep_historic_low_highQ",
+          "Q_m3_s": 560.0,
+          "intake_minus_thermocline_ft": -33.0,
+          "withdrawal_half_thickness_m": 0.0,
+          "tailwater_C_pred_vs_obs": [
+            14.2,
+            15.8
+          ],
+          "exported_heat_TJ_day_pred_vs_obs": [
+            2874.2,
+            3198.5
+          ]
+        }
+      ]
+    },
+    "2_fixed_12m_vertical_kernel": {
+      "all_12dates_tailwater_rmse_C": 2.507,
+      "thermocline_near_intake_dates_rmse_C": 3.044,
+      "daily_heat_export_rmse_TJ_day": 358.9,
+      "profiles": [
+        {
+          "profile": "1999_jul_highpool_deep_intake",
+          "Q_m3_s": 410.0,
+          "intake_minus_thermocline_ft": -253.0,
+          "withdrawal_half_thickness_m": 12.0,
+          "tailwater_C_pred_vs_obs": [
+            11.6,
+            11.9
+          ],
+          "exported_heat_TJ_day_pred_vs_obs": [
+            1719.3,
+            1763.7
+          ]
+        },
+        {
+          "profile": "1999_oct_highpool_deep_intake",
+          "Q_m3_s": 340.0,
+          "intake_minus_thermocline_ft": -220.0,
+          "withdrawal_half_thickness_m": 12.0,
+          "tailwater_C_pred_vs_obs": [
+            11.7,
+            11.9
+          ],
+          "exported_heat_TJ_day_pred_vs_obs": [
+            1438.1,
+            1462.6
+          ]
+        },
+        {
+          "profile": "2015_jun_midpool_upper_near_therm",
+          "Q_m3_s": 480.0,
+          "intake_minus_thermocline_ft": 7.0,
+          "withdrawal_half_thickness_m": 12.0,
+          "tailwater_C_pred_vs_obs": [
+            18.11,
+            20.1
+          ],
+          "exported_heat_TJ_day_pred_vs_obs": [
+            3142.0,
+            3487.7
+          ]
+        },
+        {
+          "profile": "2015_aug_midpool_upper_near_therm",
+          "Q_m3_s": 520.0,
+          "intake_minus_thermocline_ft": -3.0,
+          "withdrawal_half_thickness_m": 12.0,
+          "tailwater_C_pred_vs_obs": [
+            18.06,
+            21.8
+          ],
+          "exported_heat_TJ_day_pred_vs_obs": [
+            3394.8,
+            4097.9
+          ]
+        },
+        {
+          "profile": "2015_sep_midpool_highQ_drawdown",
+          "Q_m3_s": 610.0,
+          "intake_minus_thermocline_ft": 13.0,
+          "withdrawal_half_thickness_m": 12.0,
+          "tailwater_C_pred_vs_obs": [
+            19.87,
+            21.4
+          ],
+          "exported_heat_TJ_day_pred_vs_obs": [
+            4380.6,
+            4719.0
+          ]
+        },
+        {
+          "profile": "2015_dec_winter_weak_strat",
+          "Q_m3_s": 290.0,
+          "intake_minus_thermocline_ft": 65.0,
+          "withdrawal_half_thickness_m": 12.0,
+          "tailwater_C_pred_vs_obs": [
+            14.64,
+            14.6
+          ],
+          "exported_heat_TJ_day_pred_vs_obs": [
+            1534.5,
+            1530.6
+          ]
+        },
+        {
+          "profile": "2021_may_drought_thermocline_hit",
+          "Q_m3_s": 460.0,
+          "intake_minus_thermocline_ft": -40.0,
+          "withdrawal_half_thickness_m": 12.0,
+          "tailwater_C_pred_vs_obs": [
+            14.66,
+            14.1
+          ],
+          "exported_heat_TJ_day_pred_vs_obs": [
+            2438.2,
+            2344.7
+          ]
+        },
+        {
+          "profile": "2021_jul_drought_upper_tower_mix",
+          "Q_m3_s": 510.0,
+          "intake_minus_thermocline_ft": 9.0,
+          "withdrawal_half_thickness_m": 12.0,
+          "tailwater_C_pred_vs_obs": [
+            19.74,
+            23.2
+          ],
+          "exported_heat_TJ_day_pred_vs_obs": [
+            3639.2,
+            4277.2
+          ]
+        },
+        {
+          "profile": "2021_aug_drought_lowQ_thin_layer",
+          "Q_m3_s": 240.0,
+          "intake_minus_thermocline_ft": 9.0,
+          "withdrawal_half_thickness_m": 12.0,
+          "tailwater_C_pred_vs_obs": [
+            19.8,
+            25.9
+          ],
+          "exported_heat_TJ_day_pred_vs_obs": [
+            1717.4,
+            2247.1
+          ]
+        },
+        {
+          "profile": "2021_oct_drought_deepening_therm",
+          "Q_m3_s": 380.0,
+          "intake_minus_thermocline_ft": 23.0,
+          "withdrawal_half_thickness_m": 12.0,
+          "tailwater_C_pred_vs_obs": [
+            18.86,
+            20.8
+          ],
+          "exported_heat_TJ_day_pred_vs_obs": [
+            2590.2,
+            2857.3
+          ]
+        },
+        {
+          "profile": "2022_jul_historic_low_1041ft_low",
+          "Q_m3_s": 430.0,
+          "intake_minus_thermocline_ft": -47.0,
+          "withdrawal_half_thickness_m": 12.0,
+          "tailwater_C_pred_vs_obs": [
+            15.58,
+            14.5
+          ],
+          "exported_heat_TJ_day_pred_vs_obs": [
+            2421.9,
+            2253.9
+          ]
+        },
+        {
+          "profile": "2022_sep_historic_low_highQ",
+          "Q_m3_s": 560.0,
+          "intake_minus_thermocline_ft": -33.0,
+          "withdrawal_half_thickness_m": 12.0,
+          "tailwater_C_pred_vs_obs": [
+            16.48,
+            15.8
+          ],
+          "exported_heat_TJ_day_pred_vs_obs": [
+            3335.7,
+            3198.5
+          ]
+        }
+      ]
+    },
+    "3_imberger_fischer_stratified_withdrawal": {
+      "all_12dates_tailwater_rmse_C": 1.214,
+      "thermocline_near_intake_dates_rmse_C": 1.473,
+      "daily_heat_export_rmse_TJ_day": 180.8,
+      "profiles": [
+        {
+          "profile": "1999_jul_highpool_deep_intake",
+          "Q_m3_s": 410.0,
+          "intake_minus_thermocline_ft": -253.0,
+          "withdrawal_half_thickness_m": 25.52,
+          "tailwater_C_pred_vs_obs": [
+            11.61,
+            11.9
+          ],
+          "exported_heat_TJ_day_pred_vs_obs": [
+            1720.2,
+            1763.7
+          ]
+        },
+        {
+          "profile": "1999_oct_highpool_deep_intake",
+          "Q_m3_s": 340.0,
+          "intake_minus_thermocline_ft": -220.0,
+          "withdrawal_half_thickness_m": 23.98,
+          "tailwater_C_pred_vs_obs": [
+            11.71,
+            11.9
+          ],
+          "exported_heat_TJ_day_pred_vs_obs": [
+            1439.7,
+            1462.6
+          ]
+        },
+        {
+          "profile": "2015_jun_midpool_upper_near_therm",
+          "Q_m3_s": 480.0,
+          "intake_minus_thermocline_ft": 7.0,
+          "withdrawal_half_thickness_m": 7.62,
+          "tailwater_C_pred_vs_obs": [
+            19.44,
+            20.1
+          ],
+          "exported_heat_TJ_day_pred_vs_obs": [
+            3372.6,
+            3487.7
+          ]
+        },
+        {
+          "profile": "2015_aug_midpool_upper_near_therm",
+          "Q_m3_s": 520.0,
+          "intake_minus_thermocline_ft": -3.0,
+          "withdrawal_half_thickness_m": 7.42,
+          "tailwater_C_pred_vs_obs": [
+            19.16,
+            21.8
+          ],
+          "exported_heat_TJ_day_pred_vs_obs": [
+            3602.4,
+            4097.9
+          ]
+        },
+        {
+          "profile": "2015_sep_midpool_highQ_drawdown",
+          "Q_m3_s": 610.0,
+          "intake_minus_thermocline_ft": 13.0,
+          "withdrawal_half_thickness_m": 8.42,
+          "tailwater_C_pred_vs_obs": [
+            21.12,
+            21.4
+          ],
+          "exported_heat_TJ_day_pred_vs_obs": [
+            4656.8,
+            4719.0
+          ]
+        },
+        {
+          "profile": "2015_dec_winter_weak_strat",
+          "Q_m3_s": 290.0,
+          "intake_minus_thermocline_ft": 65.0,
+          "withdrawal_half_thickness_m": 11.98,
+          "tailwater_C_pred_vs_obs": [
+            14.65,
+            14.6
+          ],
+          "exported_heat_TJ_day_pred_vs_obs": [
+            1536.2,
+            1530.6
+          ]
+        },
+        {
+          "profile": "2021_may_drought_thermocline_hit",
+          "Q_m3_s": 460.0,
+          "intake_minus_thermocline_ft": -40.0,
+          "withdrawal_half_thickness_m": 10.53,
+          "tailwater_C_pred_vs_obs": [
+            14.35,
+            14.1
+          ],
+          "exported_heat_TJ_day_pred_vs_obs": [
+            2386.5,
+            2344.7
+          ]
+        },
+        {
+          "profile": "2021_jul_drought_upper_tower_mix",
+          "Q_m3_s": 510.0,
+          "intake_minus_thermocline_ft": 9.0,
+          "withdrawal_half_thickness_m": 7.25,
+          "tailwater_C_pred_vs_obs": [
+            21.95,
+            23.2
+          ],
+          "exported_heat_TJ_day_pred_vs_obs": [
+            4046.1,
+            4277.2
+          ]
+        },
+        {
+          "profile": "2021_aug_drought_lowQ_thin_layer",
+          "Q_m3_s": 240.0,
+          "intake_minus_thermocline_ft": 9.0,
+          "withdrawal_half_thickness_m": 5.61,
+          "tailwater_C_pred_vs_obs": [
+            23.1,
+            25.9
+          ],
+          "exported_heat_TJ_day_pred_vs_obs": [
+            2004.4,
+            2247.1
+          ]
+        },
+        {
+          "profile": "2021_oct_drought_deepening_therm",
+          "Q_m3_s": 380.0,
+          "intake_minus_thermocline_ft": 23.0,
+          "withdrawal_half_thickness_m": 8.25,
+          "tailwater_C_pred_vs_obs": [
+            20.16,
+            20.8
+          ],
+          "exported_heat_TJ_day_pred_vs_obs": [
+            2769.3,
+            2857.3
+          ]
+        },
+        {
+          "profile": "2022_jul_historic_low_1041ft_low",
+          "Q_m3_s": 430.0,
+          "intake_minus_thermocline_ft": -47.0,
+          "withdrawal_half_thickness_m": 10.53,
+          "tailwater_C_pred_vs_obs": [
+            14.93,
+            14.5
+          ],
+          "exported_heat_TJ_day_pred_vs_obs": [
+            2321.1,
+            2253.9
+          ]
+        },
+        {
+          "profile": "2022_sep_historic_low_highQ",
+          "Q_m3_s": 560.0,
+          "intake_minus_thermocline_ft": -33.0,
+          "withdrawal_half_thickness_m": 10.32,
+          "tailwater_C_pred_vs_obs": [
+            15.95,
+            15.8
+          ],
+          "exported_heat_TJ_day_pred_vs_obs": [
+            3228.3,
+            3198.5
+          ]
+        }
+      ]
+    }
+  },
+  "deep24_dam_temperature_pulse_travel_time": {
+    "experiment_ids": [
+      "Deep_#24"
+    ],
+    "reaches": {
+      "columbia_dodson_to_beaver_army_146km": {
+        "hot_clear_summer_strong_diurnal_solar": {
+          "hydraulic_velocity_Q_over_A_travel_time_h": 46.66,
+          "raw_temperature_xcorr_travel_time_h": 47.5,
+          "raw_xcorr_error_h": 0.84,
+          "diurnal_notched_dTdt_pulse_travel_time_h": 47.5,
+          "diurnal_notched_pulse_error_h": 0.84,
+          "heat_budget_plus_tributary_inverted_travel_time_h": 46.5,
+          "heat_budget_inversion_error_h": -0.16
+        },
+        "cool_autumn_front_passage": {
+          "hydraulic_velocity_Q_over_A_travel_time_h": 46.66,
+          "raw_temperature_xcorr_travel_time_h": 47.25,
+          "raw_xcorr_error_h": 0.59,
+          "diurnal_notched_dTdt_pulse_travel_time_h": 47.5,
+          "diurnal_notched_pulse_error_h": 0.84,
+          "heat_budget_plus_tributary_inverted_travel_time_h": 46.5,
+          "heat_budget_inversion_error_h": -0.16
+        },
+        "nearly_constant_overcast_isothermal": {
+          "hydraulic_velocity_Q_over_A_travel_time_h": 46.66,
+          "raw_temperature_xcorr_travel_time_h": 46.75,
+          "raw_xcorr_error_h": 0.09,
+          "diurnal_notched_dTdt_pulse_travel_time_h": 47.5,
+          "diurnal_notched_pulse_error_h": 0.84,
+          "heat_budget_plus_tributary_inverted_travel_time_h": 46.5,
+          "heat_budget_inversion_error_h": -0.16
+        }
+      },
+      "colorado_lees_ferry_to_grand_canyon_144_8km": {
+        "hot_clear_summer_strong_diurnal_solar": {
+          "hydraulic_velocity_Q_over_A_travel_time_h": 32.38,
+          "raw_temperature_xcorr_travel_time_h": 25.5,
+          "raw_xcorr_error_h": -6.88,
+          "diurnal_notched_dTdt_pulse_travel_time_h": 31.5,
+          "diurnal_notched_pulse_error_h": -0.88,
+          "heat_budget_plus_tributary_inverted_travel_time_h": 32.25,
+          "heat_budget_inversion_error_h": -0.13
+        },
+        "cool_autumn_front_passage": {
+          "hydraulic_velocity_Q_over_A_travel_time_h": 32.38,
+          "raw_temperature_xcorr_travel_time_h": 29.0,
+          "raw_xcorr_error_h": -3.38,
+          "diurnal_notched_dTdt_pulse_travel_time_h": 31.75,
+          "diurnal_notched_pulse_error_h": -0.63,
+          "heat_budget_plus_tributary_inverted_travel_time_h": 32.5,
+          "heat_budget_inversion_error_h": 0.12
+        },
+        "nearly_constant_overcast_isothermal": {
+          "hydraulic_velocity_Q_over_A_travel_time_h": 32.38,
+          "raw_temperature_xcorr_travel_time_h": 32.0,
+          "raw_xcorr_error_h": -0.38,
+          "diurnal_notched_dTdt_pulse_travel_time_h": 31.75,
+          "diurnal_notched_pulse_error_h": -0.63,
+          "heat_budget_plus_tributary_inverted_travel_time_h": 32.5,
+          "heat_budget_inversion_error_h": 0.12
+        }
+      }
+    }
+  },
+  "deep33_offshore_bar_2d_wave_refraction": {
+    "experiment_ids": [
+      "Deep_#33"
+    ],
+    "ndbc_46243_Hs_rmse_m_no_current_vs_1d_doppler_vs_2d_refraction": [
+      0.2,
+      0.576,
+      1.159
+    ],
+    "opposing_ebb_Hs_bias_m_1d_doppler_vs_2d_refraction": [
+      0.629,
+      0.494
+    ],
+    "wave_direction_rmse_deg_no_current_vs_2d_refraction": [
+      8.18,
+      21.45
+    ],
+    "states": [
+      {
+        "state": "strong_flood_plus1_2",
+        "u_jet_core_m_s": 1.2,
+        "obs_46243_Hs_m": 2.12,
+        "obs_46243_dir_deg": 279.0,
+        "hs_no_current_m": 2.546,
+        "hs_1d_colinear_doppler_m": 2.315,
+        "hs_2d_ray_refraction_m": 1.542,
+        "dir_2d_deg_vs_no_current": [
+          294.1,
+          282.0
+        ],
+        "intrinsic_period_2d_s": 11.8,
+        "wave_energy_max_lateral_position_m": 1488.5,
+        "jet_core_peak_hs_2d_m": 4.136
+      },
+      {
+        "state": "moderate_flood_plus0_6",
+        "u_jet_core_m_s": 0.6,
+        "obs_46243_Hs_m": 2.26,
+        "obs_46243_dir_deg": 281.0,
+        "hs_no_current_m": 2.546,
+        "hs_1d_colinear_doppler_m": 2.424,
+        "hs_2d_ray_refraction_m": 1.922,
+        "dir_2d_deg_vs_no_current": [
+          289.1,
+          282.0
+        ],
+        "intrinsic_period_2d_s": 11.65,
+        "wave_energy_max_lateral_position_m": 1249.1,
+        "jet_core_peak_hs_2d_m": 3.054
+      },
+      {
+        "state": "slack_water_0_0",
+        "u_jet_core_m_s": 0.0,
+        "obs_46243_Hs_m": 2.44,
+        "obs_46243_dir_deg": 283.0,
+        "hs_no_current_m": 2.546,
+        "hs_1d_colinear_doppler_m": 2.546,
+        "hs_2d_ray_refraction_m": 2.546,
+        "dir_2d_deg_vs_no_current": [
+          282.0,
+          282.0
+        ],
+        "intrinsic_period_2d_s": 11.5,
+        "wave_energy_max_lateral_position_m": -6300.7,
+        "jet_core_peak_hs_2d_m": 2.546
+      },
+      {
+        "state": "early_ebb_minus0_8",
+        "u_jet_core_m_s": -0.8,
+        "obs_46243_Hs_m": 2.58,
+        "obs_46243_dir_deg": 288.0,
+        "hs_no_current_m": 2.599,
+        "hs_1d_colinear_doppler_m": 2.793,
+        "hs_2d_ray_refraction_m": 2.909,
+        "dir_2d_deg_vs_no_current": [
+          270.7,
+          284.0
+        ],
+        "intrinsic_period_2d_s": 11.29,
+        "wave_energy_max_lateral_position_m": -1132.9,
+        "jet_core_peak_hs_2d_m": 5.421
+      },
+      {
+        "state": "moderate_ebb_minus1_4",
+        "u_jet_core_m_s": -1.4,
+        "obs_46243_Hs_m": 2.68,
+        "obs_46243_dir_deg": 292.0,
+        "hs_no_current_m": 2.675,
+        "hs_1d_colinear_doppler_m": 3.043,
+        "hs_2d_ray_refraction_m": 2.28,
+        "dir_2d_deg_vs_no_current": [
+          263.8,
+          285.0
+        ],
+        "intrinsic_period_2d_s": 11.42,
+        "wave_energy_max_lateral_position_m": -1007.8,
+        "jet_core_peak_hs_2d_m": 5.855
+      },
+      {
+        "state": "strong_ebb_minus2_0",
+        "u_jet_core_m_s": -2.0,
+        "obs_46243_Hs_m": 2.74,
+        "obs_46243_dir_deg": 296.0,
+        "hs_no_current_m": 2.743,
+        "hs_1d_colinear_doppler_m": 3.321,
+        "hs_2d_ray_refraction_m": 3.612,
+        "dir_2d_deg_vs_no_current": [
+          269.9,
+          285.0
+        ],
+        "intrinsic_period_2d_s": 11.45,
+        "wave_energy_max_lateral_position_m": -264.5,
+        "jet_core_peak_hs_2d_m": 7.206
+      },
+      {
+        "state": "extreme_ebb_minus2_45",
+        "u_jet_core_m_s": -2.45,
+        "obs_46243_Hs_m": 2.79,
+        "obs_46243_dir_deg": 299.0,
+        "hs_no_current_m": 2.797,
+        "hs_1d_colinear_doppler_m": 3.568,
+        "hs_2d_ray_refraction_m": 5.608,
+        "dir_2d_deg_vs_no_current": [
+          284.0,
+          286.0
+        ],
+        "intrinsic_period_2d_s": 11.35,
+        "wave_energy_max_lateral_position_m": 317.1,
+        "jet_core_peak_hs_2d_m": 7.941
+      },
+      {
+        "state": "storm_swell_ebb_minus2_2",
+        "u_jet_core_m_s": -2.2,
+        "obs_46243_Hs_m": 4.35,
+        "obs_46243_dir_deg": 297.0,
+        "hs_no_current_m": 4.564,
+        "hs_1d_colinear_doppler_m": 5.558,
+        "hs_2d_ray_refraction_m": 3.202,
+        "dir_2d_deg_vs_no_current": [
+          259.8,
+          284.0
+        ],
+        "intrinsic_period_2d_s": 12.85,
+        "wave_energy_max_lateral_position_m": -17.0,
+        "jet_core_peak_hs_2d_m": 7.975
+      }
+    ]
+  }
+}

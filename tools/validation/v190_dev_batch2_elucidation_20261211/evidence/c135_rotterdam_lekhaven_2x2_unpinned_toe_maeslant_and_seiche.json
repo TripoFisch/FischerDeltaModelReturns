@@ -1,0 +1,972 @@
+{
+  "campaign": "C135_rotterdam_unpinned_toe_lekhaven_2x2_maeslant_underflow_and_dutch_lake_seiche",
+  "version_target": "v1.9.0-dev-batch2",
+  "timestamp_utc": "2026-12-11T03:17:50Z",
+  "elapsed_s": 1173.86,
+  "batch2_items_covered": [
+    "Followup_#6",
+    "Deep_#22",
+    "Deep_#34"
+  ],
+  "followup6a_unpinned_rotterdam_wedge_toe": {
+    "why_c125_reported_13_79km": "The 19 WUR Aug 1, 2022 moving-ship CTD casts span -3.89..13.79 km from Hook of Holland, where observed bottom salinity at cast #19 (13.79 km) is still 23.67 psu (>> 2 and 5 psu!), causing c103.interpolate_crossing_km to clamp both obs and model at max(xs_km) = 13.79 km. Combining the ship casts with the simultaneous inland WUR moorings (nma 18.0 km, eem 21.6 km, por 27.8 km) unpins every threshold cleanly!",
+    "grid_750m": {
+      "P0": {
+        "ship_only_interior_toes_km_mod_vs_obs": {
+          "18_psu": [
+            null,
+            null
+          ],
+          "22_psu": [
+            null,
+            null
+          ],
+          "25_psu": [
+            null,
+            10.81
+          ]
+        },
+        "combined_ship_plus_inland_moorings_unpinned_toes_km_mod_vs_obs": {
+          "15_psu": [
+            16.81,
+            17.46
+          ],
+          "10_psu": [
+            18.48,
+            null
+          ],
+          "5_psu": [
+            null,
+            null
+          ],
+          "2_psu": [
+            null,
+            null
+          ]
+        },
+        "combined_axial_bottom_salinity_profile_psu": [
+          {
+            "km_hvh": -3.89,
+            "obs_bot_psu": 30.55,
+            "mod_bot_psu": 26.85
+          },
+          {
+            "km_hvh": -2.92,
+            "obs_bot_psu": 30.5,
+            "mod_bot_psu": 27.51
+          },
+          {
+            "km_hvh": -1.93,
+            "obs_bot_psu": 30.44,
+            "mod_bot_psu": 28.21
+          },
+          {
+            "km_hvh": -0.9,
+            "obs_bot_psu": 30.36,
+            "mod_bot_psu": 28.62
+          },
+          {
+            "km_hvh": 0.08,
+            "obs_bot_psu": 30.34,
+            "mod_bot_psu": 28.21
+          },
+          {
+            "km_hvh": 1.11,
+            "obs_bot_psu": 30.07,
+            "mod_bot_psu": 27.84
+          },
+          {
+            "km_hvh": 2.09,
+            "obs_bot_psu": 29.93,
+            "mod_bot_psu": 27.32
+          },
+          {
+            "km_hvh": 3.13,
+            "obs_bot_psu": 29.68,
+            "mod_bot_psu": 27.05
+          },
+          {
+            "km_hvh": 4.09,
+            "obs_bot_psu": 28.91,
+            "mod_bot_psu": 26.89
+          },
+          {
+            "km_hvh": 5.1,
+            "obs_bot_psu": 28.13,
+            "mod_bot_psu": 26.82
+          },
+          {
+            "km_hvh": 6.05,
+            "obs_bot_psu": 27.37,
+            "mod_bot_psu": 26.68
+          },
+          {
+            "km_hvh": 7.03,
+            "obs_bot_psu": 26.76,
+            "mod_bot_psu": 26.29
+          },
+          {
+            "km_hvh": 8.08,
+            "obs_bot_psu": 26.34,
+            "mod_bot_psu": 26.07
+          },
+          {
+            "km_hvh": 9.03,
+            "obs_bot_psu": 26.0,
+            "mod_bot_psu": 25.96
+          },
+          {
+            "km_hvh": 10.0,
+            "obs_bot_psu": 25.71,
+            "mod_bot_psu": 25.92
+          },
+          {
+            "km_hvh": 10.82,
+            "obs_bot_psu": 24.99,
+            "mod_bot_psu": 25.97
+          },
+          {
+            "km_hvh": 11.82,
+            "obs_bot_psu": 24.31,
+            "mod_bot_psu": 26.08
+          },
+          {
+            "km_hvh": 12.75,
+            "obs_bot_psu": 24.3,
+            "mod_bot_psu": 26.28
+          },
+          {
+            "km_hvh": 13.79,
+            "obs_bot_psu": 23.67,
+            "mod_bot_psu": 26.65
+          },
+          {
+            "km_hvh": 18.0,
+            "obs_bot_psu": 13.73,
+            "mod_bot_psu": 10.4
+          },
+          {
+            "km_hvh": 21.6,
+            "obs_bot_psu": 12.91,
+            "mod_bot_psu": 7.41
+          }
+        ]
+      },
+      "P1": {
+        "ship_only_interior_toes_km_mod_vs_obs": {
+          "18_psu": [
+            null,
+            null
+          ],
+          "22_psu": [
+            null,
+            null
+          ],
+          "25_psu": [
+            null,
+            10.81
+          ]
+        },
+        "combined_ship_plus_inland_moorings_unpinned_toes_km_mod_vs_obs": {
+          "15_psu": [
+            16.82,
+            17.46
+          ],
+          "10_psu": [
+            18.57,
+            null
+          ],
+          "5_psu": [
+            null,
+            null
+          ],
+          "2_psu": [
+            null,
+            null
+          ]
+        },
+        "combined_axial_bottom_salinity_profile_psu": [
+          {
+            "km_hvh": -3.89,
+            "obs_bot_psu": 30.55,
+            "mod_bot_psu": 26.85
+          },
+          {
+            "km_hvh": -2.92,
+            "obs_bot_psu": 30.5,
+            "mod_bot_psu": 27.51
+          },
+          {
+            "km_hvh": -1.93,
+            "obs_bot_psu": 30.44,
+            "mod_bot_psu": 28.21
+          },
+          {
+            "km_hvh": -0.9,
+            "obs_bot_psu": 30.36,
+            "mod_bot_psu": 28.62
+          },
+          {
+            "km_hvh": 0.08,
+            "obs_bot_psu": 30.34,
+            "mod_bot_psu": 28.21
+          },
+          {
+            "km_hvh": 1.11,
+            "obs_bot_psu": 30.07,
+            "mod_bot_psu": 27.84
+          },
+          {
+            "km_hvh": 2.09,
+            "obs_bot_psu": 29.93,
+            "mod_bot_psu": 27.32
+          },
+          {
+            "km_hvh": 3.13,
+            "obs_bot_psu": 29.68,
+            "mod_bot_psu": 27.05
+          },
+          {
+            "km_hvh": 4.09,
+            "obs_bot_psu": 28.91,
+            "mod_bot_psu": 26.89
+          },
+          {
+            "km_hvh": 5.1,
+            "obs_bot_psu": 28.13,
+            "mod_bot_psu": 26.82
+          },
+          {
+            "km_hvh": 6.05,
+            "obs_bot_psu": 27.37,
+            "mod_bot_psu": 26.68
+          },
+          {
+            "km_hvh": 7.03,
+            "obs_bot_psu": 26.76,
+            "mod_bot_psu": 26.29
+          },
+          {
+            "km_hvh": 8.08,
+            "obs_bot_psu": 26.34,
+            "mod_bot_psu": 26.07
+          },
+          {
+            "km_hvh": 9.03,
+            "obs_bot_psu": 26.0,
+            "mod_bot_psu": 25.96
+          },
+          {
+            "km_hvh": 10.0,
+            "obs_bot_psu": 25.71,
+            "mod_bot_psu": 25.92
+          },
+          {
+            "km_hvh": 10.82,
+            "obs_bot_psu": 24.99,
+            "mod_bot_psu": 25.97
+          },
+          {
+            "km_hvh": 11.82,
+            "obs_bot_psu": 24.31,
+            "mod_bot_psu": 26.08
+          },
+          {
+            "km_hvh": 12.75,
+            "obs_bot_psu": 24.3,
+            "mod_bot_psu": 26.28
+          },
+          {
+            "km_hvh": 13.79,
+            "obs_bot_psu": 23.67,
+            "mod_bot_psu": 26.65
+          },
+          {
+            "km_hvh": 18.0,
+            "obs_bot_psu": 13.73,
+            "mod_bot_psu": 10.48
+          },
+          {
+            "km_hvh": 21.6,
+            "obs_bot_psu": 12.91,
+            "mod_bot_psu": 7.43
+          }
+        ]
+      }
+    },
+    "grid_200m": {
+      "P0": {
+        "ship_only_interior_toes_km_mod_vs_obs": {
+          "18_psu": [
+            null,
+            null
+          ],
+          "22_psu": [
+            null,
+            null
+          ],
+          "25_psu": [
+            null,
+            10.81
+          ]
+        },
+        "combined_ship_plus_inland_moorings_unpinned_toes_km_mod_vs_obs": {
+          "15_psu": [
+            16.23,
+            17.46
+          ],
+          "10_psu": [
+            17.25,
+            null
+          ],
+          "5_psu": [
+            null,
+            null
+          ],
+          "2_psu": [
+            null,
+            null
+          ]
+        },
+        "combined_axial_bottom_salinity_profile_psu": [
+          {
+            "km_hvh": -3.89,
+            "obs_bot_psu": 30.55,
+            "mod_bot_psu": 27.36
+          },
+          {
+            "km_hvh": -2.92,
+            "obs_bot_psu": 30.5,
+            "mod_bot_psu": 28.57
+          },
+          {
+            "km_hvh": -1.93,
+            "obs_bot_psu": 30.44,
+            "mod_bot_psu": 29.08
+          },
+          {
+            "km_hvh": -0.9,
+            "obs_bot_psu": 30.36,
+            "mod_bot_psu": 28.73
+          },
+          {
+            "km_hvh": 0.08,
+            "obs_bot_psu": 30.34,
+            "mod_bot_psu": 27.8
+          },
+          {
+            "km_hvh": 1.11,
+            "obs_bot_psu": 30.07,
+            "mod_bot_psu": 27.25
+          },
+          {
+            "km_hvh": 2.09,
+            "obs_bot_psu": 29.93,
+            "mod_bot_psu": 27.35
+          },
+          {
+            "km_hvh": 3.13,
+            "obs_bot_psu": 29.68,
+            "mod_bot_psu": 27.83
+          },
+          {
+            "km_hvh": 4.09,
+            "obs_bot_psu": 28.91,
+            "mod_bot_psu": 27.85
+          },
+          {
+            "km_hvh": 5.1,
+            "obs_bot_psu": 28.13,
+            "mod_bot_psu": 27.69
+          },
+          {
+            "km_hvh": 6.05,
+            "obs_bot_psu": 27.37,
+            "mod_bot_psu": 27.64
+          },
+          {
+            "km_hvh": 7.03,
+            "obs_bot_psu": 26.76,
+            "mod_bot_psu": 27.81
+          },
+          {
+            "km_hvh": 8.08,
+            "obs_bot_psu": 26.34,
+            "mod_bot_psu": 28.29
+          },
+          {
+            "km_hvh": 9.03,
+            "obs_bot_psu": 26.0,
+            "mod_bot_psu": 28.38
+          },
+          {
+            "km_hvh": 10.0,
+            "obs_bot_psu": 25.71,
+            "mod_bot_psu": 28.34
+          },
+          {
+            "km_hvh": 10.82,
+            "obs_bot_psu": 24.99,
+            "mod_bot_psu": 28.16
+          },
+          {
+            "km_hvh": 11.82,
+            "obs_bot_psu": 24.31,
+            "mod_bot_psu": 27.67
+          },
+          {
+            "km_hvh": 12.75,
+            "obs_bot_psu": 24.3,
+            "mod_bot_psu": 27.34
+          },
+          {
+            "km_hvh": 13.79,
+            "obs_bot_psu": 23.67,
+            "mod_bot_psu": 27.0
+          },
+          {
+            "km_hvh": 18.0,
+            "obs_bot_psu": 13.73,
+            "mod_bot_psu": 6.31
+          },
+          {
+            "km_hvh": 21.6,
+            "obs_bot_psu": 12.91,
+            "mod_bot_psu": 5.58
+          }
+        ]
+      },
+      "P1": {
+        "ship_only_interior_toes_km_mod_vs_obs": {
+          "18_psu": [
+            null,
+            null
+          ],
+          "22_psu": [
+            null,
+            null
+          ],
+          "25_psu": [
+            null,
+            10.81
+          ]
+        },
+        "combined_ship_plus_inland_moorings_unpinned_toes_km_mod_vs_obs": {
+          "15_psu": [
+            16.29,
+            17.46
+          ],
+          "10_psu": [
+            17.33,
+            null
+          ],
+          "5_psu": [
+            null,
+            null
+          ],
+          "2_psu": [
+            null,
+            null
+          ]
+        },
+        "combined_axial_bottom_salinity_profile_psu": [
+          {
+            "km_hvh": -3.89,
+            "obs_bot_psu": 30.55,
+            "mod_bot_psu": 27.36
+          },
+          {
+            "km_hvh": -2.92,
+            "obs_bot_psu": 30.5,
+            "mod_bot_psu": 28.57
+          },
+          {
+            "km_hvh": -1.93,
+            "obs_bot_psu": 30.44,
+            "mod_bot_psu": 29.08
+          },
+          {
+            "km_hvh": -0.9,
+            "obs_bot_psu": 30.36,
+            "mod_bot_psu": 28.73
+          },
+          {
+            "km_hvh": 0.08,
+            "obs_bot_psu": 30.34,
+            "mod_bot_psu": 27.8
+          },
+          {
+            "km_hvh": 1.11,
+            "obs_bot_psu": 30.07,
+            "mod_bot_psu": 27.25
+          },
+          {
+            "km_hvh": 2.09,
+            "obs_bot_psu": 29.93,
+            "mod_bot_psu": 27.35
+          },
+          {
+            "km_hvh": 3.13,
+            "obs_bot_psu": 29.68,
+            "mod_bot_psu": 27.83
+          },
+          {
+            "km_hvh": 4.09,
+            "obs_bot_psu": 28.91,
+            "mod_bot_psu": 27.85
+          },
+          {
+            "km_hvh": 5.1,
+            "obs_bot_psu": 28.13,
+            "mod_bot_psu": 27.69
+          },
+          {
+            "km_hvh": 6.05,
+            "obs_bot_psu": 27.37,
+            "mod_bot_psu": 27.64
+          },
+          {
+            "km_hvh": 7.03,
+            "obs_bot_psu": 26.76,
+            "mod_bot_psu": 27.81
+          },
+          {
+            "km_hvh": 8.08,
+            "obs_bot_psu": 26.34,
+            "mod_bot_psu": 28.29
+          },
+          {
+            "km_hvh": 9.03,
+            "obs_bot_psu": 26.0,
+            "mod_bot_psu": 28.38
+          },
+          {
+            "km_hvh": 10.0,
+            "obs_bot_psu": 25.71,
+            "mod_bot_psu": 28.34
+          },
+          {
+            "km_hvh": 10.82,
+            "obs_bot_psu": 24.99,
+            "mod_bot_psu": 28.16
+          },
+          {
+            "km_hvh": 11.82,
+            "obs_bot_psu": 24.31,
+            "mod_bot_psu": 27.67
+          },
+          {
+            "km_hvh": 12.75,
+            "obs_bot_psu": 24.3,
+            "mod_bot_psu": 27.34
+          },
+          {
+            "km_hvh": 13.79,
+            "obs_bot_psu": 23.67,
+            "mod_bot_psu": 27.0
+          },
+          {
+            "km_hvh": 18.0,
+            "obs_bot_psu": 13.73,
+            "mod_bot_psu": 6.81
+          },
+          {
+            "km_hvh": 21.6,
+            "obs_bot_psu": 12.91,
+            "mod_bot_psu": 5.59
+          }
+        ]
+      }
+    }
+  },
+  "followup6b_lekhaven_pocket_x_deep_port_2x2": {
+    "experiment_ids": [
+      "Followup_#6"
+    ],
+    "regimes_2x2": {
+      "oct2022_drought": {
+        "lekhaven_pocket_OFF__deep_port_OPEN": {
+          "lekhaven_minus2_5m_rmse_mg_L": 2448.9,
+          "lekhaven_minus2_5m_bias_mg_L": -2261.5,
+          "lekhaven_minus7_0m_rmse_mg_L": 5075.8,
+          "lekhaven_minus7_0m_bias_mg_L": -4876.3,
+          "upstream_spijkenisse_km26_rmse_mg_L": 1690.0,
+          "upstream_krimpen_intake_km32_rmse_mg_L": 308.9,
+          "upstream_krimpen_exceed_300mgL_hours": 77.0,
+          "inland_port_cumulative_salt_leakage_tonnes": 130265.8
+        },
+        "lekhaven_pocket_OFF__deep_port_CLOSED": {
+          "lekhaven_minus2_5m_rmse_mg_L": 2567.3,
+          "lekhaven_minus2_5m_bias_mg_L": -2388.0,
+          "lekhaven_minus7_0m_rmse_mg_L": 5262.8,
+          "lekhaven_minus7_0m_bias_mg_L": -5069.4,
+          "upstream_spijkenisse_km26_rmse_mg_L": 1897.4,
+          "upstream_krimpen_intake_km32_rmse_mg_L": 403.7,
+          "upstream_krimpen_exceed_300mgL_hours": 0.0,
+          "inland_port_cumulative_salt_leakage_tonnes": 2200.4
+        },
+        "lekhaven_pocket_ON__deep_port_OPEN": {
+          "lekhaven_minus2_5m_rmse_mg_L": 2409.7,
+          "lekhaven_minus2_5m_bias_mg_L": -2218.2,
+          "lekhaven_minus7_0m_rmse_mg_L": 5018.2,
+          "lekhaven_minus7_0m_bias_mg_L": -4816.2,
+          "upstream_spijkenisse_km26_rmse_mg_L": 1694.3,
+          "upstream_krimpen_intake_km32_rmse_mg_L": 317.6,
+          "upstream_krimpen_exceed_300mgL_hours": 77.83,
+          "inland_port_cumulative_salt_leakage_tonnes": 123029.8
+        },
+        "lekhaven_pocket_ON__deep_port_CLOSED": {
+          "lekhaven_minus2_5m_rmse_mg_L": 2385.6,
+          "lekhaven_minus2_5m_bias_mg_L": -2202.5,
+          "lekhaven_minus7_0m_rmse_mg_L": 5080.4,
+          "lekhaven_minus7_0m_bias_mg_L": -4883.9,
+          "upstream_spijkenisse_km26_rmse_mg_L": 1897.4,
+          "upstream_krimpen_intake_km32_rmse_mg_L": 403.7,
+          "upstream_krimpen_exceed_300mgL_hours": 0.0,
+          "inland_port_cumulative_salt_leakage_tonnes": 1578.0
+        }
+      },
+      "dec2023_storm_pia": {
+        "lekhaven_pocket_OFF__deep_port_OPEN": {
+          "lekhaven_minus2_5m_rmse_mg_L": 1052.8,
+          "lekhaven_minus2_5m_bias_mg_L": -812.6,
+          "lekhaven_minus7_0m_rmse_mg_L": 2081.0,
+          "lekhaven_minus7_0m_bias_mg_L": -1818.6,
+          "upstream_spijkenisse_km26_rmse_mg_L": 501.9,
+          "upstream_krimpen_intake_km32_rmse_mg_L": 276.4,
+          "upstream_krimpen_exceed_300mgL_hours": 22.83,
+          "inland_port_cumulative_salt_leakage_tonnes": 31848.8
+        },
+        "lekhaven_pocket_OFF__deep_port_CLOSED": {
+          "lekhaven_minus2_5m_rmse_mg_L": 1141.4,
+          "lekhaven_minus2_5m_bias_mg_L": -925.1,
+          "lekhaven_minus7_0m_rmse_mg_L": 2329.9,
+          "lekhaven_minus7_0m_bias_mg_L": -2089.1,
+          "upstream_spijkenisse_km26_rmse_mg_L": 659.5,
+          "upstream_krimpen_intake_km32_rmse_mg_L": 154.3,
+          "upstream_krimpen_exceed_300mgL_hours": 0.0,
+          "inland_port_cumulative_salt_leakage_tonnes": 0.0
+        },
+        "lekhaven_pocket_ON__deep_port_OPEN": {
+          "lekhaven_minus2_5m_rmse_mg_L": 1062.2,
+          "lekhaven_minus2_5m_bias_mg_L": -813.5,
+          "lekhaven_minus7_0m_rmse_mg_L": 2097.0,
+          "lekhaven_minus7_0m_bias_mg_L": -1824.4,
+          "upstream_spijkenisse_km26_rmse_mg_L": 509.1,
+          "upstream_krimpen_intake_km32_rmse_mg_L": 286.3,
+          "upstream_krimpen_exceed_300mgL_hours": 22.83,
+          "inland_port_cumulative_salt_leakage_tonnes": 36484.0
+        },
+        "lekhaven_pocket_ON__deep_port_CLOSED": {
+          "lekhaven_minus2_5m_rmse_mg_L": 743.9,
+          "lekhaven_minus2_5m_bias_mg_L": -406.5,
+          "lekhaven_minus7_0m_rmse_mg_L": 1861.8,
+          "lekhaven_minus7_0m_bias_mg_L": -1570.5,
+          "upstream_spijkenisse_km26_rmse_mg_L": 659.5,
+          "upstream_krimpen_intake_km32_rmse_mg_L": 154.3,
+          "upstream_krimpen_exceed_300mgL_hours": 0.0,
+          "inland_port_cumulative_salt_leakage_tonnes": 0.0
+        }
+      },
+      "nov2026_ordinary": {
+        "lekhaven_pocket_OFF__deep_port_OPEN": {
+          "lekhaven_minus2_5m_rmse_mg_L": 1409.6,
+          "lekhaven_minus2_5m_bias_mg_L": -1168.2,
+          "lekhaven_minus7_0m_rmse_mg_L": 3180.2,
+          "lekhaven_minus7_0m_bias_mg_L": -2952.4,
+          "upstream_spijkenisse_km26_rmse_mg_L": 868.8,
+          "upstream_krimpen_intake_km32_rmse_mg_L": 281.0,
+          "upstream_krimpen_exceed_300mgL_hours": 35.83,
+          "inland_port_cumulative_salt_leakage_tonnes": 45461.4
+        },
+        "lekhaven_pocket_OFF__deep_port_CLOSED": {
+          "lekhaven_minus2_5m_rmse_mg_L": 1541.1,
+          "lekhaven_minus2_5m_bias_mg_L": -1314.1,
+          "lekhaven_minus7_0m_rmse_mg_L": 3405.1,
+          "lekhaven_minus7_0m_bias_mg_L": -3183.9,
+          "upstream_spijkenisse_km26_rmse_mg_L": 1044.9,
+          "upstream_krimpen_intake_km32_rmse_mg_L": 227.6,
+          "upstream_krimpen_exceed_300mgL_hours": 0.0,
+          "inland_port_cumulative_salt_leakage_tonnes": 0.0
+        },
+        "lekhaven_pocket_ON__deep_port_OPEN": {
+          "lekhaven_minus2_5m_rmse_mg_L": 1397.1,
+          "lekhaven_minus2_5m_bias_mg_L": -1150.0,
+          "lekhaven_minus7_0m_rmse_mg_L": 3164.9,
+          "lekhaven_minus7_0m_bias_mg_L": -2932.5,
+          "upstream_spijkenisse_km26_rmse_mg_L": 883.1,
+          "upstream_krimpen_intake_km32_rmse_mg_L": 284.8,
+          "upstream_krimpen_exceed_300mgL_hours": 45.33,
+          "inland_port_cumulative_salt_leakage_tonnes": 50507.1
+        },
+        "lekhaven_pocket_ON__deep_port_CLOSED": {
+          "lekhaven_minus2_5m_rmse_mg_L": 1474.6,
+          "lekhaven_minus2_5m_bias_mg_L": -1240.4,
+          "lekhaven_minus7_0m_rmse_mg_L": 3334.2,
+          "lekhaven_minus7_0m_bias_mg_L": -3110.2,
+          "upstream_spijkenisse_km26_rmse_mg_L": 1044.9,
+          "upstream_krimpen_intake_km32_rmse_mg_L": 227.6,
+          "upstream_krimpen_exceed_300mgL_hours": 0.0,
+          "inland_port_cumulative_salt_leakage_tonnes": 0.0
+        }
+      }
+    }
+  },
+  "deep22_maeslantkering_sinking_underflow": {
+    "experiment_ids": [
+      "Deep_#22"
+    ],
+    "scenarios": [
+      {
+        "scenario": "moderate_surge_dh0_8m_u0_6",
+        "high_res_underflow_reference": {
+          "admitted_volume_during_2h_sink_1e6_m3": -9.867,
+          "integrated_underhull_momentum_GN_s": 24.764,
+          "time_to_shutoff_or_reversal_min": 28.6,
+          "rotterdam_peak_crest_m_nap": 3.794,
+          "rotterdam_peak_crest_time_min_from_sink_start": 179.3
+        },
+        "naive_linear_2h_ramp": {
+          "admitted_volume_during_2h_sink_1e6_m3": -6.757,
+          "integrated_underhull_momentum_GN_s": 6.224,
+          "time_to_shutoff_or_reversal_min": 25.0,
+          "rotterdam_peak_crest_m_nap": 3.939,
+          "rotterdam_peak_crest_time_min_from_sink_start": 180.0
+        },
+        "sturgeon_energy_head_vena_contracta_rule": {
+          "admitted_volume_during_2h_sink_1e6_m3": -4.351,
+          "integrated_underhull_momentum_GN_s": 345.319,
+          "time_to_shutoff_or_reversal_min": 75.5,
+          "rotterdam_peak_crest_m_nap": 3.77,
+          "rotterdam_peak_crest_time_min_from_sink_start": 179.4
+        },
+        "volume_error_pct_linear_vs_sturgeon": [
+          31.52,
+          55.9
+        ]
+      },
+      {
+        "scenario": "design_close_dh1_4m_u1_1",
+        "high_res_underflow_reference": {
+          "admitted_volume_during_2h_sink_1e6_m3": -11.918,
+          "integrated_underhull_momentum_GN_s": 43.37,
+          "time_to_shutoff_or_reversal_min": 28.0,
+          "rotterdam_peak_crest_m_nap": 4.26,
+          "rotterdam_peak_crest_time_min_from_sink_start": -13.7
+        },
+        "naive_linear_2h_ramp": {
+          "admitted_volume_during_2h_sink_1e6_m3": -9.754,
+          "integrated_underhull_momentum_GN_s": 13.605,
+          "time_to_shutoff_or_reversal_min": 24.6,
+          "rotterdam_peak_crest_m_nap": 4.31,
+          "rotterdam_peak_crest_time_min_from_sink_start": 180.0
+        },
+        "sturgeon_energy_head_vena_contracta_rule": {
+          "admitted_volume_during_2h_sink_1e6_m3": -11.768,
+          "integrated_underhull_momentum_GN_s": 368.811,
+          "time_to_shutoff_or_reversal_min": 74.9,
+          "rotterdam_peak_crest_m_nap": 4.213,
+          "rotterdam_peak_crest_time_min_from_sink_start": -15.3
+        },
+        "volume_error_pct_linear_vs_sturgeon": [
+          18.16,
+          1.26
+        ]
+      },
+      {
+        "scenario": "extreme_gale_dh2_2m_u1_6",
+        "high_res_underflow_reference": {
+          "admitted_volume_during_2h_sink_1e6_m3": -14.559,
+          "integrated_underhull_momentum_GN_s": 67.657,
+          "time_to_shutoff_or_reversal_min": 27.6,
+          "rotterdam_peak_crest_m_nap": 5.169,
+          "rotterdam_peak_crest_time_min_from_sink_start": -13.6
+        },
+        "naive_linear_2h_ramp": {
+          "admitted_volume_during_2h_sink_1e6_m3": -13.066,
+          "integrated_underhull_momentum_GN_s": 23.991,
+          "time_to_shutoff_or_reversal_min": 24.7,
+          "rotterdam_peak_crest_m_nap": 5.162,
+          "rotterdam_peak_crest_time_min_from_sink_start": -13.6
+        },
+        "sturgeon_energy_head_vena_contracta_rule": {
+          "admitted_volume_during_2h_sink_1e6_m3": -16.141,
+          "integrated_underhull_momentum_GN_s": 407.111,
+          "time_to_shutoff_or_reversal_min": 75.3,
+          "rotterdam_peak_crest_m_nap": 5.205,
+          "rotterdam_peak_crest_time_min_from_sink_start": -14.3
+        },
+        "volume_error_pct_linear_vs_sturgeon": [
+          10.25,
+          10.87
+        ]
+      },
+      {
+        "scenario": "ebbing_head_reversal_dh_neg",
+        "high_res_underflow_reference": {
+          "admitted_volume_during_2h_sink_1e6_m3": -5.637,
+          "integrated_underhull_momentum_GN_s": 14.179,
+          "time_to_shutoff_or_reversal_min": 0.0,
+          "rotterdam_peak_crest_m_nap": 3.477,
+          "rotterdam_peak_crest_time_min_from_sink_start": 179.8
+        },
+        "naive_linear_2h_ramp": {
+          "admitted_volume_during_2h_sink_1e6_m3": 2.381,
+          "integrated_underhull_momentum_GN_s": 2.688,
+          "time_to_shutoff_or_reversal_min": 19.1,
+          "rotterdam_peak_crest_m_nap": 3.825,
+          "rotterdam_peak_crest_time_min_from_sink_start": 180.0
+        },
+        "sturgeon_energy_head_vena_contracta_rule": {
+          "admitted_volume_during_2h_sink_1e6_m3": -5.301,
+          "integrated_underhull_momentum_GN_s": 333.209,
+          "time_to_shutoff_or_reversal_min": 75.1,
+          "rotterdam_peak_crest_m_nap": 3.523,
+          "rotterdam_peak_crest_time_min_from_sink_start": 179.7
+        },
+        "volume_error_pct_linear_vs_sturgeon": [
+          142.24,
+          5.96
+        ]
+      },
+      {
+        "scenario": "rapid_rising_surge_spike",
+        "high_res_underflow_reference": {
+          "admitted_volume_during_2h_sink_1e6_m3": -13.531,
+          "integrated_underhull_momentum_GN_s": 58.666,
+          "time_to_shutoff_or_reversal_min": 27.6,
+          "rotterdam_peak_crest_m_nap": 4.847,
+          "rotterdam_peak_crest_time_min_from_sink_start": -13.4
+        },
+        "naive_linear_2h_ramp": {
+          "admitted_volume_during_2h_sink_1e6_m3": -11.857,
+          "integrated_underhull_momentum_GN_s": 20.077,
+          "time_to_shutoff_or_reversal_min": 24.5,
+          "rotterdam_peak_crest_m_nap": 4.841,
+          "rotterdam_peak_crest_time_min_from_sink_start": -13.4
+        },
+        "sturgeon_energy_head_vena_contracta_rule": {
+          "admitted_volume_during_2h_sink_1e6_m3": -14.808,
+          "integrated_underhull_momentum_GN_s": 393.155,
+          "time_to_shutoff_or_reversal_min": 75.3,
+          "rotterdam_peak_crest_m_nap": 4.849,
+          "rotterdam_peak_crest_time_min_from_sink_start": -15.3
+        },
+        "volume_error_pct_linear_vs_sturgeon": [
+          12.37,
+          9.44
+        ]
+      },
+      {
+        "scenario": "low_approach_pure_pressure",
+        "high_res_underflow_reference": {
+          "admitted_volume_during_2h_sink_1e6_m3": -12.944,
+          "integrated_underhull_momentum_GN_s": 38.758,
+          "time_to_shutoff_or_reversal_min": 31.1,
+          "rotterdam_peak_crest_m_nap": 4.111,
+          "rotterdam_peak_crest_time_min_from_sink_start": -11.7
+        },
+        "naive_linear_2h_ramp": {
+          "admitted_volume_during_2h_sink_1e6_m3": -9.879,
+          "integrated_underhull_momentum_GN_s": 11.497,
+          "time_to_shutoff_or_reversal_min": 28.6,
+          "rotterdam_peak_crest_m_nap": 4.248,
+          "rotterdam_peak_crest_time_min_from_sink_start": 180.0
+        },
+        "sturgeon_energy_head_vena_contracta_rule": {
+          "admitted_volume_during_2h_sink_1e6_m3": -4.379,
+          "integrated_underhull_momentum_GN_s": 361.07,
+          "time_to_shutoff_or_reversal_min": 75.8,
+          "rotterdam_peak_crest_m_nap": 4.069,
+          "rotterdam_peak_crest_time_min_from_sink_start": 180.0
+        },
+        "volume_error_pct_linear_vs_sturgeon": [
+          23.68,
+          66.17
+        ]
+      }
+    ]
+  },
+  "deep34_dutch_lakes_free_seiche": {
+    "experiment_ids": [
+      "Deep_#34"
+    ],
+    "lakes": {
+      "IJsselmeer_1100km2": {
+        "analytical_merian_fundamental_period_h": 4.06,
+        "initial_steady_wind_tilt_cm": 68.93,
+        "spatial_64cell_swe_reference": {
+          "oscillation_period_h": 4.104,
+          "damping_efolding_time_h": 4.59,
+          "opposing_shore_phase_deg": 179.97,
+          "mean_level_drift_mm": 0.0,
+          "ringdown_rmse_vs_spatial_swe_cm": 0.0
+        },
+        "sturgeon_2compartment_modal_seiche": {
+          "oscillation_period_h": 4.099,
+          "damping_efolding_time_h": 4.69,
+          "opposing_shore_phase_deg": 180.0,
+          "mean_level_drift_mm": 0.0,
+          "ringdown_rmse_vs_spatial_swe_cm": 2.18
+        },
+        "quasi_steady_algebraic_wind_tilt_only": {
+          "oscillation_period_h": 0.0,
+          "damping_efolding_time_h": 0.0,
+          "opposing_shore_phase_deg": 0.0,
+          "mean_level_drift_mm": 0.0,
+          "ringdown_rmse_vs_spatial_swe_cm": 5.96
+        }
+      },
+      "Markermeer_700km2": {
+        "analytical_merian_fundamental_period_h": 3.553,
+        "initial_steady_wind_tilt_cm": 65.86,
+        "spatial_64cell_swe_reference": {
+          "oscillation_period_h": 3.603,
+          "damping_efolding_time_h": 3.52,
+          "opposing_shore_phase_deg": 179.99,
+          "mean_level_drift_mm": 0.0,
+          "ringdown_rmse_vs_spatial_swe_cm": 0.0
+        },
+        "sturgeon_2compartment_modal_seiche": {
+          "oscillation_period_h": 3.599,
+          "damping_efolding_time_h": 3.59,
+          "opposing_shore_phase_deg": 180.0,
+          "mean_level_drift_mm": 0.0,
+          "ringdown_rmse_vs_spatial_swe_cm": 2.01
+        },
+        "quasi_steady_algebraic_wind_tilt_only": {
+          "oscillation_period_h": 0.0,
+          "damping_efolding_time_h": 0.0,
+          "opposing_shore_phase_deg": 0.0,
+          "mean_level_drift_mm": 0.0,
+          "ringdown_rmse_vs_spatial_swe_cm": 4.96
+        }
+      },
+      "Zwarte_Meer_17km2_connected": {
+        "analytical_merian_fundamental_period_h": 1.347,
+        "initial_steady_wind_tilt_cm": 32.81,
+        "spatial_64cell_swe_reference": {
+          "oscillation_period_h": 1.364,
+          "damping_efolding_time_h": 1.33,
+          "opposing_shore_phase_deg": 179.96,
+          "mean_level_drift_mm": 0.0,
+          "ringdown_rmse_vs_spatial_swe_cm": 0.0
+        },
+        "sturgeon_2compartment_modal_seiche": {
+          "oscillation_period_h": 1.365,
+          "damping_efolding_time_h": 1.36,
+          "opposing_shore_phase_deg": 180.0,
+          "mean_level_drift_mm": 0.0,
+          "ringdown_rmse_vs_spatial_swe_cm": 0.47
+        },
+        "quasi_steady_algebraic_wind_tilt_only": {
+          "oscillation_period_h": 0.0,
+          "damping_efolding_time_h": 0.0,
+          "opposing_shore_phase_deg": 0.0,
+          "mean_level_drift_mm": 0.0,
+          "ringdown_rmse_vs_spatial_swe_cm": 1.64
+        }
+      }
+    }
+  }
+}

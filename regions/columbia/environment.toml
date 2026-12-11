@@ -1,0 +1,134 @@
+# Sturgeon World Contract v1 — Lower Columbia River & Estuary (`columbia`)
+# Machine-validated by `python -m fdmr_runner.environment_schema`.
+
+[world_contract]
+schema_version = 1
+region_id = "columbia"
+region_name = "Columbia River estuary, Bonneville Dam and Willamette Falls to the Pacific bar"
+vertical_datum = "NAVD88"
+timezone = "America/Los_Angeles"
+forecast_horizon_hours = 48
+
+[accounting]
+single_counted_runoff_rule = "incremental-catchments-below-gauges-only"
+direct_open_water_rain_separated = true
+single_counted_storage_rule = "fairway-conveyance-plus-disjoint-pool-or-2d-sheet"
+waterbody_four_questions_verified = true
+
+[contracts.subsurface_bathymetry_and_geometry]
+status = "partial"
+warning_if_missing = "The model won't be as good as you want without subsurface bathymetry across bays (Cathlamet, Grays, Baker, Youngs), the offshore Columbia Bar (-13 to -22 m), and rivers/culverts (Multnomah Channel, Dairy Creek culvert vs bridge, Vancouver Lake): wrong depth or borrowed creek sections miscompute tidal discharge correlation (-0.20 vs +0.929 at Port Westward) and culvert velocities."
+[contracts.subsurface_bathymetry_and_geometry.coverage]
+bays_and_sills = "surveyed"
+offshore_and_bars = "surveyed"
+rivers_and_canals = "mixed_surveyed_and_transferred"
+[[contracts.subsurface_bathymetry_and_geometry.sources]]
+provider = "NOAA NCEI + USACE Portland District + USGS"
+dataset_or_adapter = "NOAA NCEI 1/9 arc-sec CUDEM topobathymetry + USGS Willamette field ratings + USACE Dairy Creek/Vancouver Lake structure dimensions"
+vertical_datum = "NAVD88"
+spatial_resolution = "3 m CUDEM transects across mainstem, side bays, and bar; transferred sections on minor sloughs"
+[[contracts.subsurface_bathymetry_and_geometry.expects]]
+quantity = "estuary_bays_and_chutes_bathymetry"
+unit = "m"
+datum_or_reference = "NAVD88"
+description = "Topobathymetric DEM covering North/South shipping channels, Cathlamet/Grays/Youngs/Baker bays, and Sauvie/Vancouver floodplain lakes."
+[[contracts.subsurface_bathymetry_and_geometry.expects]]
+quantity = "columbia_bar_and_shelf_bathymetry"
+unit = "m"
+datum_or_reference = "NAVD88"
+description = "Mouth of the Columbia River (MCR) jetty channel, Clatsop Spit / Peacock Spit shoals, and nearshore shelf."
+[[contracts.subsurface_bathymetry_and_geometry.expects]]
+quantity = "river_cross_sections_and_culvert_geometry"
+unit = "m, m, m"
+datum_or_reference = "NAVD88"
+description = "Surveyed (z_m, width_m, wetted_perimeter_m) tables plus true culvert/bridge barrel dimensions (e.g. Dairy Creek pre-2018 culverts vs 2018 bridge, Vancouver Lake flushing culvert)."
+
+[contracts.weather]
+status = "wired"
+warning_if_missing = "I can't be as good as possible unless you give me coastal & Gorge wind, air temperature, and barometric pressure: offshore gales drive MCR wave-current refraction and bar setup."
+[[contracts.weather.sources]]
+provider = "NOAA NWS + NDBC Buoys (46029 / ASTO3)"
+dataset_or_adapter = "fdmr_adapters.nws + ndbc"
+horizon_hours_ahead = 48
+cadence_minutes = 60
+spatial_binding = "Astoria/MCR bar, Longview, Portland/Troutdale"
+[[contracts.weather.expects]]
+quantity = "wind_10m_u_v_and_air_temperature"
+unit = "m/s, degC"
+datum_or_reference = "10 m anemometer / 2 m air temperature"
+description = "Hourly wind and thermal forcing along the lower Columbia corridor and mouth."
+
+[contracts.precipitation_and_runoff]
+status = "wired"
+warning_if_missing = "I can't be as good as possible unless you give me Coast Range rainfall and rain-on-snow separation for ungauged/lateral lower Columbia tributaries (Youngs, Lewis & Clark, Skipanon at Warrenton, Grays, Elochoman, Kalama, Scappoose, Burnt Bridge Creek)."
+[[contracts.precipitation_and_runoff.sources]]
+provider = "NOAA NWS / ASOS Precipitation + USGS Coast Range Gauges"
+dataset_or_adapter = "fdmr_adapters.nws + fdmr_plugins.open_network catchment runoff"
+horizon_hours_ahead = 48
+cadence_minutes = 60
+spatial_binding = "incremental NHDPlus catchments strictly downstream of gauged tributary heads"
+[[contracts.precipitation_and_runoff.expects]]
+quantity = "incremental_catchment_precipitation"
+unit = "mm/h"
+datum_or_reference = "UTC hourly liquid rain + snowmelt below Bonneville & Willamette Falls"
+description = "Hourly watershed precipitation driving un-meter heads so storm pulses arrive at their true confluences."
+
+[contracts.land_saturation_and_extent]
+status = "partial"
+warning_if_missing = "I can't be as good as possible unless you give me antecedent Coast Range soil saturation and Sturgeon/Vancouver Lake floodplain storage state prior to atmospheric-river Pineapple Express events (such as Feb 1996)."
+[[contracts.land_saturation_and_extent.sources]]
+provider = "NASA SMAP L4 + CUDEM/3DEP Stage-Storage"
+dataset_or_adapter = "fdmr_plugins.river_routing.soil_deficit"
+horizon_hours_ahead = 0
+cadence_minutes = 180
+spatial_binding = "Oregon/Washington Coast Range & Sauvie Island/Vancouver Lake floodplains"
+[[contracts.land_saturation_and_extent.expects]]
+quantity = "soil_water_deficit_mm"
+unit = "mm"
+datum_or_reference = "0..S_max_mm root-zone deficit"
+description = "Antecedent soil storage deficit before winter storm sequences."
+
+[contracts.ocean_and_tidal_boundaries]
+status = "wired"
+warning_if_missing = "I can't be as good as possible unless you give me Pacific Ocean water level (astronomical tide + coastal storm surge) and shelf salinity at the Columbia Bar."
+[[contracts.ocean_and_tidal_boundaries.sources]]
+provider = "NOAA CO-OPS + NOAA SSCOFS (shadow benchmark)"
+dataset_or_adapter = "fdmr_adapters.noaa_coops (9439040 Astoria / Hammond / North Jetty)"
+horizon_hours_ahead = 48
+cadence_minutes = 6
+spatial_binding = "Pacific entrance / Jetty A boundary"
+[[contracts.ocean_and_tidal_boundaries.expects]]
+quantity = "exterior_pacific_water_level"
+unit = "m"
+datum_or_reference = "NAVD88, UTC"
+description = "6-minute total water level plus harmonic + subtidal residual forecast."
+
+[contracts.river_and_dam_boundaries]
+status = "wired"
+warning_if_missing = "I can't be as good as possible unless you give me USACE Bonneville Dam hourly outflow, Willamette Falls inflow, Cowlitz/Lewis/Sandy gauged discharges, and dated culvert states (Vancouver Lake one-way Tideflex gates & Dairy Creek)."
+[[contracts.river_and_dam_boundaries.sources]]
+provider = "USACE CWMS + USGS Water Data + NWRFC"
+dataset_or_adapter = "fdmr_adapters.cwms + fdmr_adapters.usgs"
+horizon_hours_ahead = 48
+cadence_minutes = 15
+spatial_binding = "Bonneville Dam, Willamette (Salem + tributaries), Sandy, Washougal, Lewis, Kalama, Cowlitz, Clatskanie"
+[[contracts.river_and_dam_boundaries.expects]]
+quantity = "dam_and_tributary_discharge"
+unit = "m3/s"
+datum_or_reference = "UTC instantaneous/hourly flow"
+description = "Measured and forecast mainstem dam release and major gauged tributary discharges."
+
+[contracts.water_quality_and_biology]
+status = "partial"
+warning_if_missing = "I can't be as good as possible unless you give me Bonneville/Willamette water temperatures, ocean salt-wedge boundary salinity (SATURN/CMOP), and turbidity/SSC for thermal salmonid & drifter/contaminant transport."
+[[contracts.water_quality_and_biology.sources]]
+provider = "USGS + USACE CWMS + OHSU CMOP/SATURN"
+dataset_or_adapter = "fdmr_adapters.usgs + cwms"
+horizon_hours_ahead = 0
+cadence_minutes = 60
+spatial_binding = "Bonneville forebay/tailwater, Willamette Portland, Saturn-03/Astoria"
+[[contracts.water_quality_and_biology.expects]]
+quantity = "water_temperature_and_salinity"
+unit = "degC, psu"
+datum_or_reference = "Sensor depth on NAVD88"
+description = "River thermal pulses and baroclinic salt-wedge boundary salinity."

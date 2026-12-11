@@ -38,10 +38,11 @@ export class NetworkPlace {
     this.poolRadiusM = (geometry.pools ?? []).map((p) => Math.sqrt(p.area_m2 / Math.PI) * 0.6);
   }
 
-  /** Half a channel's width, m, to spread its particles across: the water's
-   * own width where the geometry gives it. */
+  /** Half a channel's width, m, to spread its particles across: cartographic
+   * `display_width_m` where declared for wide bays/straits, else hydraulic `width_m`. */
   halfWidth(e: number): number {
-    const w = this.geometry.elements[e]?.width_m;
+    const el = this.geometry.elements[e];
+    const w = el?.display_width_m ?? el?.width_m;
     return w && w > 0 ? w / 2 : 25;
   }
 
@@ -64,7 +65,7 @@ export class NetworkPlace {
     return [lon + (r * Math.cos(a)) / (111_195 * kx), lat + (r * Math.sin(a)) / 111_195];
   }
 
-  /** The channel and fraction along it nearest a point, for placing a release. */
+  /** The channel (or off-fairway mapped lake/bay pool) nearest a point, for placing a release. */
   nearest(lon: number, lat: number): { element: number; fraction: number; metres: number } {
     let best = { element: 0, fraction: 0, metres: Infinity };
     this.geometry.lines.forEach((line, e) => {
@@ -77,6 +78,19 @@ export class NetworkPlace {
         if (d < best.metres) best = { element: e, fraction: c[i], metres: d };
       });
     });
+    // If clicked outside the nearest channel's hydraulic width and closer to a mapped pool water point,
+    // place the release directly into that pool (`element = this.channels + p`)!
+    const chHalf = best.element < this.channels ? (this.geometry.elements[best.element]?.width_m ?? 50) / 2 : 25;
+    if (best.metres > Math.max(chHalf, 120) && this.geometry.pools?.length) {
+      this.geometry.pools.forEach((pool, p) => {
+        for (const pt of pool.points ?? []) {
+          const d = metres(pt, [lon, lat]);
+          if (d < best.metres) {
+            best = { element: this.channels + p, fraction: 0, metres: d };
+          }
+        }
+      });
+    }
     return best;
   }
 }

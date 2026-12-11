@@ -168,9 +168,41 @@ quantities = ["level", "salinity"]
 note = "Marsdiep / North Sea outside Den Helder's discharge sluices."
 
 [[block.port]]
-id = "os-stavenisse"
-joins = "boundary:tide:rws-stavenisse"
+id = "os-roompot-buiten"
+joins = "boundary:tide:rws-roompot.buiten"
 role = "takes-level"
 layers = { scheme = "single" }
 quantities = ["level", "salinity"]
-note = "Oosterschelde tidal boundary at Stavenisse, with forecast from Vlissingen."
+note = "Exterior North Sea reference boundary outside Oosterscheldekering at Roompot Buiten, with forecast from Vlissingen."
+
+[[block.port]]
+id = "grevelingen-sea"
+joins = "boundary:tide:rws-stellendam.buitenhaven"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["level", "salinity"]
+note = "North Sea Voordelta outside Brouwerssluis."
+
+[[block.port]]
+id = "dalfsen-vecht"
+joins = "boundary:inflow:rws-dalfsen.vecht"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge"]
+note = "Overijsselse Vecht above Zwolle at Dalfsen."
+
+[[block.port]]
+id = "meppel-diep"
+joins = "boundary:inflow:rws-meppel.diep"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge"]
+note = "Meppelerdiep & Wieden inflow entering Zwarte Meer."
+
+[[block.port]]
+id = "volkerak-north"
+joins = "boundary:inflow:rws-willemstad.volkeraksluizen.schuif2"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge"]
+note = "Measured freshwater flushing let through Volkeraksluizen from Hollandsch Diep into Volkerak-Zoommeer."

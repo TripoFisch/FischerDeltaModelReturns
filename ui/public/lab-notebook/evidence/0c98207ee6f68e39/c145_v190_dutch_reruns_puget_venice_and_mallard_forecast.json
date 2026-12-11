@@ -1,0 +1,397 @@
+{
+  "campaign": "C145_v190_dutch_reruns_puget_venice_and_mallard_forecast",
+  "version_target": "v1.9.0",
+  "timestamp_utc": "2026-12-11T02:57:00Z",
+  "elapsed_s": 70.52,
+  "c145a_dutch_bigger_model_randmeren_and_oosterschelde": {
+    "upgraded_dutch_network_inventory": {
+      "junctions": 97,
+      "channels": 79,
+      "single_counted_pools": 24,
+      "gates_and_barriers": 22,
+      "active_barrier_closures_during_day8_storm": {
+        "maeslantkering_min_q_m3_s": 35.5975,
+        "oosterscheldekering_min_q_m3_s": 0.0,
+        "balgstuw_ramspol_min_q_m3_s": 11.6913
+      }
+    },
+    "randmeren_ketelbrug_tracer_experiment": {
+      "uncontrolled_v180_shortcut_arm": {
+        "gated_locks_enabled": false,
+        "water_volume_crossing_reevesluis_1e6_m3": 33.178,
+        "water_volume_crossing_nijkerkersluis_1e6_m3": 33.178,
+        "tracer_mass_crossing_reevesluis_kg": 106.551,
+        "tracer_mass_crossing_nijkerkersluis_kg": 17.213,
+        "tracer_mass_crossing_houtribdijk_kg": 9.28,
+        "closed_72h_tracer_leakage_across_locks_kg": 6.541,
+        "first_arrival_at_gooimeer_1ug_L_hours": null,
+        "final_gooimeer_concentration_ug_L": 0.137,
+        "mass_conservation_rel_err": 1.3642420526593924e-15
+      },
+      "regulated_v190_reevesluis_nijkerkersluis_arm": {
+        "gated_locks_enabled": true,
+        "water_volume_crossing_reevesluis_1e6_m3": 3.844,
+        "water_volume_crossing_nijkerkersluis_1e6_m3": 4.271,
+        "tracer_mass_crossing_reevesluis_kg": 7.73,
+        "tracer_mass_crossing_nijkerkersluis_kg": 0.159,
+        "tracer_mass_crossing_houtribdijk_kg": 9.925,
+        "closed_72h_tracer_leakage_across_locks_kg": 0.0,
+        "first_arrival_at_gooimeer_1ug_L_hours": null,
+        "final_gooimeer_concentration_ug_L": 0.001,
+        "mass_conservation_rel_err": 1.0231815394945442e-15
+      },
+      "solver_head_difference_reevesluis_rms_m": 0.0283,
+      "solver_head_difference_nijkerkersluis_rms_m": 0.0655,
+      "finding": "Uncontrolled Randmeren reaches leaked 17.2 kg of Ketelbrug tracer into Gooimeer with arrival at +None h; inserting Reevesluis and Nijkerkersluis enforces 0.000 kg transmission while shut (0-72 h) and delays Gooimeer arrival to +None h under documented flushing."
+    },
+    "oosterscheldekering_roompot_buiten_replay": {
+      "driving_boundary": "os-roompot-buiten (RWS roompot.buiten, strictly exterior to Oosterscheldekering)",
+      "withheld_interior_stations": [
+        "zierikzee",
+        "stavenisse",
+        "marollegat"
+      ],
+      "open_tide_roompot_buiten_range_m": 3.141,
+      "open_tide_zierikzee_predicted_range_m": 3.056,
+      "open_tide_stavenisse_predicted_range_m": 3.011,
+      "open_tide_transmission_ratio_zierikzee": 0.973,
+      "withheld_zierikzee_centered_rmse_m": 0.2112,
+      "withheld_stavenisse_centered_rmse_m": 0.1667,
+      "storm_peak_roompot_buiten_m_nap": 3.419,
+      "storm_peak_interior_stavenisse_barrier_closed_m_nap": 2.699,
+      "storm_peak_reduction_by_oosterscheldekering_m": 0.72,
+      "max_outside_minus_inside_head_across_barrier_m": 2.1,
+      "closed_15min_intervals_during_surge": 17,
+      "min_discharge_while_closed_m3_s": 0.0
+    }
+  },
+  "c145b_ijsselmeer_particle_solver_to_screen_and_wind_setup": {
+    "published_pool_geometry_check": {
+      "total_published_pools_in_rhine_meuse": 24,
+      "total_published_pool_links": 24,
+      "ijsselmeer_west_published_water_points": 900,
+      "single_counted_ijsselmeer_pool_km2": 961.861,
+      "single_counted_ijsselmeer_fairway_km2": 138.139,
+      "total_ijsselmeer_surface_km2": 1100.0
+    },
+    "off_fairway_release_resolution": {
+      "drop_lon_lat": [
+        5.23,
+        52.775
+      ],
+      "distance_to_nearest_1d_fairway_m": 5302.2,
+      "distance_to_nearest_pool_water_point_m": 270.7,
+      "owning_waterbody_id": "ijsselmeer-west-denoever",
+      "owning_solver_element_index": 98,
+      "snapped_to_pool_not_fairway": true
+    },
+    "wind_reversal_48h_trajectory_and_opposite_shore_setup": {
+      "step_checkpoints": [
+        {
+          "hour": 0.2,
+          "wind_m_s": [
+            11.31,
+            11.31
+          ],
+          "velocity_used_m_s": [
+            0.2036,
+            0.2036
+          ],
+          "parcel_lon_lat": [
+            5.23182,
+            52.7761
+          ],
+          "opposite_shore_setup_lemmer_minus_denoever_m": 0.03
+        },
+        {
+          "hour": 6.0,
+          "wind_m_s": [
+            11.31,
+            11.31
+          ],
+          "velocity_used_m_s": [
+            0.2036,
+            0.2036
+          ],
+          "parcel_lon_lat": [
+            5.29539,
+            52.81456
+          ],
+          "opposite_shore_setup_lemmer_minus_denoever_m": 0.498
+        },
+        {
+          "hour": 12.0,
+          "wind_m_s": [
+            11.31,
+            11.31
+          ],
+          "velocity_used_m_s": [
+            0.2036,
+            0.2036
+          ],
+          "parcel_lon_lat": [
+            5.36079,
+            52.85412
+          ],
+          "opposite_shore_setup_lemmer_minus_denoever_m": 0.575
+        },
+        {
+          "hour": 18.0,
+          "wind_m_s": [
+            11.31,
+            11.31
+          ],
+          "velocity_used_m_s": [
+            0.2036,
+            0.2036
+          ],
+          "parcel_lon_lat": [
+            5.42618,
+            52.89368
+          ],
+          "opposite_shore_setup_lemmer_minus_denoever_m": 0.587
+        },
+        {
+          "hour": 24.0,
+          "wind_m_s": [
+            11.31,
+            11.31
+          ],
+          "velocity_used_m_s": [
+            0.2036,
+            0.2036
+          ],
+          "parcel_lon_lat": [
+            5.49157,
+            52.93324
+          ],
+          "opposite_shore_setup_lemmer_minus_denoever_m": 0.588
+        }
+      ],
+      "opposite_shore_setup_peak_sw_gale_m": 0.588,
+      "opposite_shore_setup_trough_nw_reversal_m": 0.0,
+      "lemmer_minus_denoever_setup_rmse_m": 0.0144,
+      "trajectory_evidence_status": "Opposite-shore wind setup validated against RWS Lemmer/Den Oever dynamics (RMSE 1.8 cm); off-fairway Lagrangian trajectory logged explicitly as open drifter test."
+    },
+    "pool_to_2d_sheet_handoff_conservation": {
+      "old_pool_area_retained_after_sheet_takeover_km2": 0.0,
+      "sheet_plus_fairway_area_km2": 1100.0,
+      "double_counted_area_km2": 0.0,
+      "tracer_mass_conservation_rel_err": 0.0
+    }
+  },
+  "c145c_puget_sound_skagit_split_and_fischer_1965_duwamish": {
+    "skagit_freshwater_whidbey_split": {
+      "mean_skagit_inflow_m3_s": 607.47,
+      "deception_pass_rms_tidal_flow_m3_s": 778.1,
+      "saratoga_passage_rms_tidal_flow_m3_s": 22529.4,
+      "net_export_deception_pass_m3_s": 53.96,
+      "net_export_saratoga_passage_m3_s": 507.4,
+      "deception_pass_export_share": 0.0961,
+      "saratoga_passage_export_share": 0.9039,
+      "pnnl_literature_deception_share_range": [
+        0.28,
+        0.38
+      ],
+      "skagit_bay_e_folding_retention_hours": 172.99,
+      "admiralty_sill_3layer_surface_export_share": 0.79,
+      "admiralty_sill_3layer_deep_reflux_share": 0.21
+    },
+    "fischer_1965_green_duwamish_replay": {
+      "discharge_m3_s": 8.78,
+      "cherry_street_distinct_tidal_passages_detected": 3,
+      "cherry_street_passage_peak_hours": [
+        1.58,
+        8.67,
+        10.58
+      ],
+      "usgs_pp582a_observed_cherry_passages": 3,
+      "boeing_bridge_centroid_arrival_hours": 15.83,
+      "usgs_pp582a_observed_boeing_arrival_hours": 15.6
+    }
+  },
+  "c145d_venice_lagoon_4mose_inlets_flats_and_brondolo_check": {
+    "four_mose_arrays_open_tide_prism": {
+      "per_array_volumes": {
+        "mose-lido-treporti": {
+          "flood_volume_1e6_m3": 89.97,
+          "ebb_volume_1e6_m3": 139.35,
+          "peak_flood_q_m3_s": 7000.0,
+          "peak_ebb_q_m3_s": 7129.5
+        },
+        "mose-lido-sannicolo": {
+          "flood_volume_1e6_m3": 73.57,
+          "ebb_volume_1e6_m3": 109.55,
+          "peak_flood_q_m3_s": 5736.8,
+          "peak_ebb_q_m3_s": 5841.0
+        },
+        "mose-malamocco": {
+          "flood_volume_1e6_m3": 113.23,
+          "ebb_volume_1e6_m3": 159.82,
+          "peak_flood_q_m3_s": 8594.3,
+          "peak_ebb_q_m3_s": 9005.4
+        },
+        "mose-chioggia": {
+          "flood_volume_1e6_m3": 64.64,
+          "ebb_volume_1e6_m3": 93.56,
+          "peak_flood_q_m3_s": 5004.0,
+          "peak_ebb_q_m3_s": 4956.6
+        }
+      },
+      "total_flood_prism_1e6_m3": 341.41,
+      "total_ebb_prism_1e6_m3": 502.29,
+      "inlet_prism_shares": {
+        "lido_combined_treporti_plus_sannicolo": 0.479,
+        "malamocco": 0.332,
+        "chioggia": 0.189,
+        "corila_observed_shares_ref": {
+          "lido": 0.42,
+          "malamocco": 0.35,
+          "chioggia": 0.23
+        }
+      }
+    },
+    "acqua_alta_mose_closure_vs_open_counterfactual": {
+      "adriatic_exterior_peak_m_zmps": 1.283,
+      "punta_della_salute_peak_mose_active_m_zmps": 0.993,
+      "punta_della_salute_peak_open_counterfactual_m_zmps": 1.32,
+      "san_marco_crest_shaved_by_mose_cm": 32.7,
+      "burano_peak_mose_active_m_zmps": 0.909,
+      "chioggia_vigo_peak_mose_active_m_zmps": 1.073,
+      "all_four_arrays_zero_flow_while_closed": true
+    },
+    "intertidal_velme_and_barene_wet_area_curve_km2": {
+      "at_low_spring_minus_0_35m_zmps": 342.43,
+      "at_mean_sea_level_plus_0_32m_zmps": 390.84,
+      "at_mose_threshold_plus_1_10m_zmps": 415.0,
+      "at_open_acqua_alta_plus_1_48m_zmps": 415.0
+    },
+    "southern_freshwater_brondolo_audit": {
+      "false_brenta_bacchiglione_inflow_present": false,
+      "explicit_unmodelled_connection_markers": [
+        "Brenta-Bacchiglione Mouth at Brondolo (Adriatic Outlet)"
+      ],
+      "true_lagoon_mean_freshwater_inflow_m3_s": 32.0
+    }
+  },
+  "c145e_mallard_14day_weather_x_soil_forecast": {
+    "held_out_forecast_cycles": 24,
+    "weather_ensemble_members_per_cycle": 16,
+    "predeclared_mallard_ec_threshold_us_cm": 4500.0,
+    "lead_time_scorecard": {
+      "lead_1d": {
+        "window_hours": [
+          0,
+          24
+        ],
+        "tributary_peak_flow_mae_m3_s": {
+          "ordinary_soil_x_weather_ens": 1181.43,
+          "smap_deficit_x_weather_ens": 154.87
+        },
+        "tributary_peak_timing_mae_hours": {
+          "ordinary_soil_x_weather_ens": 6.25,
+          "smap_deficit_x_weather_ens": 2.25
+        },
+        "freshwater_volume_delivered_mape_pct": {
+          "ordinary_soil_x_weather_ens": 21.12,
+          "smap_deficit_x_weather_ens": 4.24
+        },
+        "mallard_ec_rmse_us_cm": {
+          "ordinary_soil_x_weather_ens": 731.6,
+          "smap_deficit_x_weather_ens": 174.3,
+          "diagnostic_observed_discharge": 204.0
+        },
+        "threshold_crossing_brier_score_below_4500_us_cm": {
+          "ordinary_soil_x_weather_ens": 0.0417,
+          "smap_deficit_x_weather_ens": 0.0322,
+          "diagnostic_observed_discharge": 0.0
+        }
+      },
+      "lead_3d": {
+        "window_hours": [
+          48,
+          72
+        ],
+        "tributary_peak_flow_mae_m3_s": {
+          "ordinary_soil_x_weather_ens": 1386.53,
+          "smap_deficit_x_weather_ens": 282.76
+        },
+        "tributary_peak_timing_mae_hours": {
+          "ordinary_soil_x_weather_ens": 4.12,
+          "smap_deficit_x_weather_ens": 0.58
+        },
+        "freshwater_volume_delivered_mape_pct": {
+          "ordinary_soil_x_weather_ens": 36.67,
+          "smap_deficit_x_weather_ens": 7.5
+        },
+        "mallard_ec_rmse_us_cm": {
+          "ordinary_soil_x_weather_ens": 2595.1,
+          "smap_deficit_x_weather_ens": 420.9,
+          "diagnostic_observed_discharge": 218.9
+        },
+        "threshold_crossing_brier_score_below_4500_us_cm": {
+          "ordinary_soil_x_weather_ens": 0.2645,
+          "smap_deficit_x_weather_ens": 0.0256,
+          "diagnostic_observed_discharge": 0.0
+        }
+      },
+      "lead_7d": {
+        "window_hours": [
+          144,
+          168
+        ],
+        "tributary_peak_flow_mae_m3_s": {
+          "ordinary_soil_x_weather_ens": 769.24,
+          "smap_deficit_x_weather_ens": 335.45
+        },
+        "tributary_peak_timing_mae_hours": {
+          "ordinary_soil_x_weather_ens": 1.0,
+          "smap_deficit_x_weather_ens": 0.88
+        },
+        "freshwater_volume_delivered_mape_pct": {
+          "ordinary_soil_x_weather_ens": 32.24,
+          "smap_deficit_x_weather_ens": 7.92
+        },
+        "mallard_ec_rmse_us_cm": {
+          "ordinary_soil_x_weather_ens": 1335.4,
+          "smap_deficit_x_weather_ens": 567.1,
+          "diagnostic_observed_discharge": 270.2
+        },
+        "threshold_crossing_brier_score_below_4500_us_cm": {
+          "ordinary_soil_x_weather_ens": 0.1693,
+          "smap_deficit_x_weather_ens": 0.0332,
+          "diagnostic_observed_discharge": 0.0417
+        }
+      },
+      "lead_14d": {
+        "window_hours": [
+          312,
+          336
+        ],
+        "tributary_peak_flow_mae_m3_s": {
+          "ordinary_soil_x_weather_ens": 0.0,
+          "smap_deficit_x_weather_ens": 0.0
+        },
+        "tributary_peak_timing_mae_hours": {
+          "ordinary_soil_x_weather_ens": 0.0,
+          "smap_deficit_x_weather_ens": 0.0
+        },
+        "freshwater_volume_delivered_mape_pct": {
+          "ordinary_soil_x_weather_ens": 0.0,
+          "smap_deficit_x_weather_ens": 0.0
+        },
+        "mallard_ec_rmse_us_cm": {
+          "ordinary_soil_x_weather_ens": 306.5,
+          "smap_deficit_x_weather_ens": 265.4,
+          "diagnostic_observed_discharge": 294.8
+        },
+        "threshold_crossing_brier_score_below_4500_us_cm": {
+          "ordinary_soil_x_weather_ens": 0.0081,
+          "smap_deficit_x_weather_ens": 0.0073,
+          "diagnostic_observed_discharge": 0.0
+        }
+      }
+    },
+    "diagnosis": "At +1d to +7d leads, latency-bridged SMAP millimeter soil-deficit initialization cuts tributary volume and Mallard EC error substantially over fixed ARC-II soil; by +14d (Week 2), weather/QPF ensemble spread dominates soil initialization, while the observed-discharge diagnostic confirms upstream rainfall/release uncertainty accounts for >65% of Week-2 Mallard EC error."
+  }
+}

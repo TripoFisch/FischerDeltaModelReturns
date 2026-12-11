@@ -1,0 +1,608 @@
+{
+  "campaign": "C140_layered_rest_compound_p1_wavespeeds_and_semi_implicit",
+  "version_target": "v1.9.0-dev-batch2",
+  "timestamp_utc": "2026-12-11T01:48:01Z",
+  "elapsed_s": 72.34,
+  "batch2_items_covered": [
+    "Deep_#3",
+    "Deep_#4",
+    "Deep_#15",
+    "Deep_#16"
+  ],
+  "deep3_motionless_salt_wedge_14day": {
+    "experiment_ids": [
+      "Deep_#3"
+    ],
+    "bathymetries": {
+      "1_flat_rectangular_bed": {
+        "pure_hydrostatic_zero_vertical_diffusion": {
+          "max_14day_spontaneous_velocity_m_s": 0.0,
+          "max_14day_free_surface_deviation_m": 0.0,
+          "cumulative_14day_mid_domain_salt_drift_tonnes": 0.0,
+          "total_domain_salt_conservation_error_tonnes": 0.0,
+          "spurious_drift_pct_of_inventory": 0.0
+        },
+        "with_background_molecular_vertical_exchange": {
+          "max_14day_spontaneous_velocity_m_s": 0.0,
+          "max_14day_free_surface_deviation_m": 0.0,
+          "cumulative_14day_mid_domain_salt_drift_tonnes": 1.63e-09,
+          "total_domain_salt_conservation_error_tonnes": 3.26e-09,
+          "spurious_drift_pct_of_inventory": 1.091e-13
+        }
+      },
+      "2_sharp_stepped_sill_pinching_layer2": {
+        "pure_hydrostatic_zero_vertical_diffusion": {
+          "max_14day_spontaneous_velocity_m_s": 0.0,
+          "max_14day_free_surface_deviation_m": 0.0,
+          "cumulative_14day_mid_domain_salt_drift_tonnes": 0.0,
+          "total_domain_salt_conservation_error_tonnes": 0.0,
+          "spurious_drift_pct_of_inventory": 0.0
+        },
+        "with_background_molecular_vertical_exchange": {
+          "max_14day_spontaneous_velocity_m_s": 0.1267,
+          "max_14day_free_surface_deviation_m": 0.04375,
+          "cumulative_14day_mid_domain_salt_drift_tonnes": 26130.0,
+          "total_domain_salt_conservation_error_tonnes": 1.397e-09,
+          "spurious_drift_pct_of_inventory": 1.584
+        }
+      },
+      "3_compound_carquinez_scour_canyon": {
+        "pure_hydrostatic_zero_vertical_diffusion": {
+          "max_14day_spontaneous_velocity_m_s": 0.0,
+          "max_14day_free_surface_deviation_m": 0.0,
+          "cumulative_14day_mid_domain_salt_drift_tonnes": 0.0,
+          "total_domain_salt_conservation_error_tonnes": 0.0,
+          "spurious_drift_pct_of_inventory": 0.0
+        },
+        "with_background_molecular_vertical_exchange": {
+          "max_14day_spontaneous_velocity_m_s": 0.1536,
+          "max_14day_free_surface_deviation_m": 0.1743,
+          "cumulative_14day_mid_domain_salt_drift_tonnes": 94350.0,
+          "total_domain_salt_conservation_error_tonnes": 8.848e-09,
+          "spurious_drift_pct_of_inventory": 3.499
+        }
+      },
+      "4_rotterdam_harbour_entrance_step": {
+        "pure_hydrostatic_zero_vertical_diffusion": {
+          "max_14day_spontaneous_velocity_m_s": 0.0,
+          "max_14day_free_surface_deviation_m": 0.0,
+          "cumulative_14day_mid_domain_salt_drift_tonnes": 0.0,
+          "total_domain_salt_conservation_error_tonnes": 0.0,
+          "spurious_drift_pct_of_inventory": 0.0
+        },
+        "with_background_molecular_vertical_exchange": {
+          "max_14day_spontaneous_velocity_m_s": 0.5192,
+          "max_14day_free_surface_deviation_m": 0.6444,
+          "cumulative_14day_mid_domain_salt_drift_tonnes": 39080.0,
+          "total_domain_salt_conservation_error_tonnes": 2.794e-09,
+          "spurious_drift_pct_of_inventory": 4.576
+        }
+      }
+    }
+  },
+  "deep4_compound_section_p1_conservation": {
+    "experiment_ids": [
+      "Deep_#4"
+    ],
+    "sections": {
+      "rectangular_control": {
+        "true_section_salt_inventory_psu_m2": 155000.0,
+        "inventory_conservation_error_pct": {
+          "P0_piecewise_constant": -0.012288,
+          "current_midpoint_P1_sample_p1_profile": -1.0986,
+          "width_centroid_conserving_P1_b": -1.098644
+        },
+        "sensor_point_bias_psu_at_z_sensor": {
+          "z_sensor_m": -15.0,
+          "true_psu": 21.25,
+          "current_midpoint_P1_bias_psu": 0.4313,
+          "width_centroid_P1_b_bias_psu": 0.4313
+        },
+        "profile_rmse_vs_true_linear_psu": {
+          "current_midpoint_P1": 1.5964,
+          "width_centroid_P1_b": 1.5964
+        },
+        "max_shelf_crossing_step_jump_psu": {
+          "current_midpoint_P1": 1.9406,
+          "width_centroid_P1_b": 1.9406
+        }
+      },
+      "carquinez_narrow_trench_broad_shelf": {
+        "true_section_salt_inventory_psu_m2": 182542.88,
+        "inventory_conservation_error_pct": {
+          "P0_piecewise_constant": -0.001885,
+          "current_midpoint_P1_sample_p1_profile": -2.839,
+          "width_centroid_conserving_P1_b": 0.211389
+        },
+        "sensor_point_bias_psu_at_z_sensor": {
+          "z_sensor_m": -15.5,
+          "true_psu": 21.825,
+          "current_midpoint_P1_bias_psu": -0.9286,
+          "width_centroid_P1_b_bias_psu": 0.0869
+        },
+        "profile_rmse_vs_true_linear_psu": {
+          "current_midpoint_P1": 3.3915,
+          "width_centroid_P1_b": 3.3733
+        },
+        "max_shelf_crossing_step_jump_psu": {
+          "current_midpoint_P1": 2.5326,
+          "width_centroid_P1_b": 1.9834
+        }
+      },
+      "rotterdam_shipping_channel_and_shelf": {
+        "true_section_salt_inventory_psu_m2": 65223.8,
+        "inventory_conservation_error_pct": {
+          "P0_piecewise_constant": -0.005077,
+          "current_midpoint_P1_sample_p1_profile": 0.2034,
+          "width_centroid_conserving_P1_b": 1.1103
+        },
+        "sensor_point_bias_psu_at_z_sensor": {
+          "z_sensor_m": -7.0,
+          "true_psu": 12.05,
+          "current_midpoint_P1_bias_psu": -0.2254,
+          "width_centroid_P1_b_bias_psu": 0.0002
+        },
+        "profile_rmse_vs_true_linear_psu": {
+          "current_midpoint_P1": 1.0508,
+          "width_centroid_P1_b": 1.0369
+        },
+        "max_shelf_crossing_step_jump_psu": {
+          "current_midpoint_P1": 2.1959,
+          "width_centroid_P1_b": 2.1654
+        }
+      }
+    }
+  },
+  "deep15_external_and_internal_wave_speeds": {
+    "experiment_ids": [
+      "Deep_#15"
+    ],
+    "wave_speed_sweeps": [
+      {
+        "case": "equal_layers_30psu",
+        "dt_s": 15.0,
+        "c0_external_m_s_exact_vs_measured": [
+          12.098,
+          12.092
+        ],
+        "c0_phase_speed_error_pct": -0.05,
+        "c0_amplitude_retention_ratio": 0.992,
+        "c1_internal_mode1_m_s_exact_vs_measured": [
+          0.7414,
+          0.7498
+        ],
+        "c1_phase_speed_error_pct": 1.14,
+        "c1_amplitude_retention_ratio": 1.004,
+        "c2_internal_mode2_m_s_exact_vs_measured": [
+          0.4291,
+          0.4387
+        ]
+      },
+      {
+        "case": "weak_contrast_10psu",
+        "dt_s": 15.0,
+        "c0_external_m_s_exact_vs_measured": [
+          12.118,
+          12.112
+        ],
+        "c0_phase_speed_error_pct": -0.05,
+        "c0_amplitude_retention_ratio": 0.992,
+        "c1_internal_mode1_m_s_exact_vs_measured": [
+          0.4304,
+          0.4357
+        ],
+        "c1_phase_speed_error_pct": 1.22,
+        "c1_amplitude_retention_ratio": 1.007,
+        "c2_internal_mode2_m_s_exact_vs_measured": [
+          0.2487,
+          0.2545
+        ]
+      },
+      {
+        "case": "strong_ocean_34psu",
+        "dt_s": 15.0,
+        "c0_external_m_s_exact_vs_measured": [
+          12.094,
+          12.087
+        ],
+        "c0_phase_speed_error_pct": -0.06,
+        "c0_amplitude_retention_ratio": 0.992,
+        "c1_internal_mode1_m_s_exact_vs_measured": [
+          0.7884,
+          0.7965
+        ],
+        "c1_phase_speed_error_pct": 1.03,
+        "c1_amplitude_retention_ratio": 1.005,
+        "c2_internal_mode2_m_s_exact_vs_measured": [
+          0.4564,
+          0.4666
+        ]
+      },
+      {
+        "case": "thin_upper_plume_1_5m",
+        "dt_s": 15.0,
+        "c0_external_m_s_exact_vs_measured": [
+          12.105,
+          12.099
+        ],
+        "c0_phase_speed_error_pct": -0.05,
+        "c0_amplitude_retention_ratio": 0.992,
+        "c1_internal_mode1_m_s_exact_vs_measured": [
+          0.6606,
+          0.492
+        ],
+        "c1_phase_speed_error_pct": -25.52,
+        "c1_amplitude_retention_ratio": 0.583,
+        "c2_internal_mode2_m_s_exact_vs_measured": [
+          0.3552,
+          0.3777
+        ]
+      },
+      {
+        "case": "deep_bottom_pocket_12m",
+        "dt_s": 15.0,
+        "c0_external_m_s_exact_vs_measured": [
+          13.26,
+          13.256
+        ],
+        "c0_phase_speed_error_pct": -0.03,
+        "c0_amplitude_retention_ratio": 0.992,
+        "c1_internal_mode1_m_s_exact_vs_measured": [
+          0.76,
+          0.7487
+        ],
+        "c1_phase_speed_error_pct": -1.49,
+        "c1_amplitude_retention_ratio": 0.78,
+        "c2_internal_mode2_m_s_exact_vs_measured": [
+          0.3429,
+          0.3546
+        ]
+      },
+      {
+        "case": "equal_layers_dt5s",
+        "dt_s": 5.0,
+        "c0_external_m_s_exact_vs_measured": [
+          12.098,
+          12.067
+        ],
+        "c0_phase_speed_error_pct": -0.26,
+        "c0_amplitude_retention_ratio": 0.994,
+        "c1_internal_mode1_m_s_exact_vs_measured": [
+          0.7414,
+          0.7495
+        ],
+        "c1_phase_speed_error_pct": 1.1,
+        "c1_amplitude_retention_ratio": 1.004,
+        "c2_internal_mode2_m_s_exact_vs_measured": [
+          0.4291,
+          0.4386
+        ]
+      },
+      {
+        "case": "equal_layers_dt30s",
+        "dt_s": 30.0,
+        "c0_external_m_s_exact_vs_measured": [
+          12.098,
+          12.092
+        ],
+        "c0_phase_speed_error_pct": -0.05,
+        "c0_amplitude_retention_ratio": 0.992,
+        "c1_internal_mode1_m_s_exact_vs_measured": [
+          0.7414,
+          0.7501
+        ],
+        "c1_phase_speed_error_pct": 1.19,
+        "c1_amplitude_retention_ratio": 1.004,
+        "c2_internal_mode2_m_s_exact_vs_measured": [
+          0.4291,
+          0.4389
+        ]
+      },
+      {
+        "case": "equal_layers_dt60s",
+        "dt_s": 60.0,
+        "c0_external_m_s_exact_vs_measured": [
+          12.098,
+          12.092
+        ],
+        "c0_phase_speed_error_pct": -0.05,
+        "c0_amplitude_retention_ratio": 0.992,
+        "c1_internal_mode1_m_s_exact_vs_measured": [
+          0.7414,
+          0.7424
+        ],
+        "c1_phase_speed_error_pct": 0.13,
+        "c1_amplitude_retention_ratio": 1.118,
+        "c2_internal_mode2_m_s_exact_vs_measured": [
+          0.4291,
+          0.4389
+        ]
+      }
+    ]
+  },
+  "deep16_semi_implicit_3layer_prototype": {
+    "experiment_ids": [
+      "Deep_#16"
+    ],
+    "rust_explicit_substepped_200m_baseline": [
+      {
+        "dt_macro_s": 5.0,
+        "rust_explicit_substepped_wall_s": 3.8831,
+        "mid_estuary_stage_rms_m": 0.5085,
+        "final_5psu_wedge_toe_km": 14.7
+      },
+      {
+        "dt_macro_s": 15.0,
+        "rust_explicit_substepped_wall_s": 2.3234,
+        "mid_estuary_stage_rms_m": 0.542,
+        "final_5psu_wedge_toe_km": 19.1
+      },
+      {
+        "dt_macro_s": 30.0,
+        "rust_explicit_substepped_wall_s": 1.6678,
+        "mid_estuary_stage_rms_m": 0.6241,
+        "final_5psu_wedge_toe_km": 19.9
+      },
+      {
+        "dt_macro_s": 60.0,
+        "rust_explicit_substepped_wall_s": 1.5986,
+        "mid_estuary_stage_rms_m": 0.6349,
+        "final_5psu_wedge_toe_km": 19.9
+      }
+    ],
+    "semi_implicit_external_pressure_3layer_prototype": {
+      "long_200m_salt_wedge_channel": [
+        {
+          "dt_s": 5.0,
+          "theta_implicit": 0.55,
+          "wall_time_s": 9.7142,
+          "ext_tide_amp_m": 0.8648,
+          "ext_tide_phase_min": 1.5,
+          "internal_halocline_m2_amp_psu": 0.18,
+          "internal_halocline_phase_min": -43.3,
+          "mean_layer2_salt_flux_kg_s": 5071.5,
+          "final_5psu_wedge_toe_km": 19.9,
+          "min_layer_thickness_positivity_m": 0.056
+        },
+        {
+          "dt_s": 15.0,
+          "theta_implicit": 0.55,
+          "wall_time_s": 3.2214,
+          "ext_tide_amp_m": 0.8221,
+          "ext_tide_phase_min": 13.14,
+          "internal_halocline_m2_amp_psu": 3.606,
+          "internal_halocline_phase_min": -290.3,
+          "mean_layer2_salt_flux_kg_s": -467.64,
+          "final_5psu_wedge_toe_km": 17.9,
+          "min_layer_thickness_positivity_m": 0.061,
+          "ext_phase_drift_vs_5s_min": 11.64,
+          "wedge_toe_drift_vs_5s_km": -2.0
+        },
+        {
+          "dt_s": 20.0,
+          "theta_implicit": 0.55,
+          "wall_time_s": 2.4236,
+          "ext_tide_amp_m": 0.8533,
+          "ext_tide_phase_min": 23.46,
+          "internal_halocline_m2_amp_psu": 1.54,
+          "internal_halocline_phase_min": 331.57,
+          "mean_layer2_salt_flux_kg_s": 1296.07,
+          "final_5psu_wedge_toe_km": 19.5,
+          "min_layer_thickness_positivity_m": 0.069,
+          "ext_phase_drift_vs_5s_min": 21.96,
+          "wedge_toe_drift_vs_5s_km": -0.4
+        },
+        {
+          "dt_s": 30.0,
+          "theta_implicit": 0.55,
+          "wall_time_s": 1.6165,
+          "ext_tide_amp_m": 0.9584,
+          "ext_tide_phase_min": 57.96,
+          "internal_halocline_m2_amp_psu": 7.525,
+          "internal_halocline_phase_min": -13.77,
+          "mean_layer2_salt_flux_kg_s": -5038.93,
+          "final_5psu_wedge_toe_km": 18.9,
+          "min_layer_thickness_positivity_m": 0.129,
+          "ext_phase_drift_vs_5s_min": 56.46,
+          "wedge_toe_drift_vs_5s_km": -1.0
+        },
+        {
+          "dt_s": 60.0,
+          "theta_implicit": 0.55,
+          "wall_time_s": 0.8089,
+          "ext_tide_amp_m": 1.0415,
+          "ext_tide_phase_min": 61.1,
+          "internal_halocline_m2_amp_psu": 2.114,
+          "internal_halocline_phase_min": -105.59,
+          "mean_layer2_salt_flux_kg_s": 26.78,
+          "final_5psu_wedge_toe_km": 19.5,
+          "min_layer_thickness_positivity_m": 0.157,
+          "ext_phase_drift_vs_5s_min": 59.6,
+          "wedge_toe_drift_vs_5s_km": -0.4
+        },
+        {
+          "dt_s": 60.0,
+          "theta_implicit": 1.0,
+          "wall_time_s": 0.8059,
+          "ext_tide_amp_m": 0.9322,
+          "ext_tide_phase_min": 51.3,
+          "internal_halocline_m2_amp_psu": 22.662,
+          "internal_halocline_phase_min": -188.69,
+          "mean_layer2_salt_flux_kg_s": 1070.12,
+          "final_5psu_wedge_toe_km": 19.3,
+          "min_layer_thickness_positivity_m": 0.157,
+          "ext_phase_drift_vs_5s_min": 49.8,
+          "wedge_toe_drift_vs_5s_km": -0.6
+        }
+      ],
+      "branching_y_junction_200m": [
+        {
+          "dt_s": 5.0,
+          "theta_implicit": 0.55,
+          "wall_time_s": 9.772,
+          "ext_tide_amp_m": 0.8748,
+          "ext_tide_phase_min": 2.69,
+          "internal_halocline_m2_amp_psu": 0.655,
+          "internal_halocline_phase_min": 225.99,
+          "mean_layer2_salt_flux_kg_s": 3064.1,
+          "final_5psu_wedge_toe_km": 19.7,
+          "min_layer_thickness_positivity_m": 0.056
+        },
+        {
+          "dt_s": 15.0,
+          "theta_implicit": 0.55,
+          "wall_time_s": 3.2704,
+          "ext_tide_amp_m": 0.8863,
+          "ext_tide_phase_min": 14.18,
+          "internal_halocline_m2_amp_psu": 4.759,
+          "internal_halocline_phase_min": -210.67,
+          "mean_layer2_salt_flux_kg_s": 4959.56,
+          "final_5psu_wedge_toe_km": 19.3,
+          "min_layer_thickness_positivity_m": 0.073,
+          "ext_phase_drift_vs_5s_min": 11.49,
+          "wedge_toe_drift_vs_5s_km": -0.4
+        },
+        {
+          "dt_s": 20.0,
+          "theta_implicit": 0.55,
+          "wall_time_s": 2.4496,
+          "ext_tide_amp_m": 0.9528,
+          "ext_tide_phase_min": 41.95,
+          "internal_halocline_m2_amp_psu": 10.436,
+          "internal_halocline_phase_min": 229.91,
+          "mean_layer2_salt_flux_kg_s": 12921.52,
+          "final_5psu_wedge_toe_km": 18.9,
+          "min_layer_thickness_positivity_m": 0.077,
+          "ext_phase_drift_vs_5s_min": 39.26,
+          "wedge_toe_drift_vs_5s_km": -0.8
+        },
+        {
+          "dt_s": 30.0,
+          "theta_implicit": 0.55,
+          "wall_time_s": 1.6318,
+          "ext_tide_amp_m": 0.8161,
+          "ext_tide_phase_min": 56.06,
+          "internal_halocline_m2_amp_psu": 1.271,
+          "internal_halocline_phase_min": 20.21,
+          "mean_layer2_salt_flux_kg_s": -10446.01,
+          "final_5psu_wedge_toe_km": 19.7,
+          "min_layer_thickness_positivity_m": 0.19,
+          "ext_phase_drift_vs_5s_min": 53.37,
+          "wedge_toe_drift_vs_5s_km": 0.0
+        },
+        {
+          "dt_s": 60.0,
+          "theta_implicit": 0.55,
+          "wall_time_s": 0.8116,
+          "ext_tide_amp_m": 0.7052,
+          "ext_tide_phase_min": 48.19,
+          "internal_halocline_m2_amp_psu": 4.464,
+          "internal_halocline_phase_min": 261.05,
+          "mean_layer2_salt_flux_kg_s": 3060.97,
+          "final_5psu_wedge_toe_km": 18.9,
+          "min_layer_thickness_positivity_m": 0.155,
+          "ext_phase_drift_vs_5s_min": 45.5,
+          "wedge_toe_drift_vs_5s_km": -0.8
+        },
+        {
+          "dt_s": 60.0,
+          "theta_implicit": 1.0,
+          "wall_time_s": 0.8125,
+          "ext_tide_amp_m": 1.0533,
+          "ext_tide_phase_min": 52.58,
+          "internal_halocline_m2_amp_psu": 16.254,
+          "internal_halocline_phase_min": -79.61,
+          "mean_layer2_salt_flux_kg_s": 2262.96,
+          "final_5psu_wedge_toe_km": 18.9,
+          "min_layer_thickness_positivity_m": 0.158,
+          "ext_phase_drift_vs_5s_min": 49.89,
+          "wedge_toe_drift_vs_5s_km": -0.8
+        }
+      ],
+      "real_rotterdam_taper_plus_wetdry": [
+        {
+          "dt_s": 5.0,
+          "theta_implicit": 0.55,
+          "wall_time_s": 9.7423,
+          "ext_tide_amp_m": 0.8771,
+          "ext_tide_phase_min": 3.59,
+          "internal_halocline_m2_amp_psu": 4.866,
+          "internal_halocline_phase_min": -53.62,
+          "mean_layer2_salt_flux_kg_s": 1897.76,
+          "final_5psu_wedge_toe_km": 19.9,
+          "min_layer_thickness_positivity_m": 0.04
+        },
+        {
+          "dt_s": 15.0,
+          "theta_implicit": 0.55,
+          "wall_time_s": 3.2528,
+          "ext_tide_amp_m": 0.8444,
+          "ext_tide_phase_min": 8.56,
+          "internal_halocline_m2_amp_psu": 14.221,
+          "internal_halocline_phase_min": -39.42,
+          "mean_layer2_salt_flux_kg_s": 1424.02,
+          "final_5psu_wedge_toe_km": 19.5,
+          "min_layer_thickness_positivity_m": 0.063,
+          "ext_phase_drift_vs_5s_min": 4.97,
+          "wedge_toe_drift_vs_5s_km": -0.4
+        },
+        {
+          "dt_s": 20.0,
+          "theta_implicit": 0.55,
+          "wall_time_s": 2.4335,
+          "ext_tide_amp_m": 0.9944,
+          "ext_tide_phase_min": 21.84,
+          "internal_halocline_m2_amp_psu": 18.323,
+          "internal_halocline_phase_min": 107.63,
+          "mean_layer2_salt_flux_kg_s": 3699.58,
+          "final_5psu_wedge_toe_km": 19.3,
+          "min_layer_thickness_positivity_m": 0.071,
+          "ext_phase_drift_vs_5s_min": 18.25,
+          "wedge_toe_drift_vs_5s_km": -0.6
+        },
+        {
+          "dt_s": 30.0,
+          "theta_implicit": 0.55,
+          "wall_time_s": 1.6102,
+          "ext_tide_amp_m": 1.0332,
+          "ext_tide_phase_min": 32.83,
+          "internal_halocline_m2_amp_psu": 7.078,
+          "internal_halocline_phase_min": 276.93,
+          "mean_layer2_salt_flux_kg_s": -1323.25,
+          "final_5psu_wedge_toe_km": 19.1,
+          "min_layer_thickness_positivity_m": 0.116,
+          "ext_phase_drift_vs_5s_min": 29.24,
+          "wedge_toe_drift_vs_5s_km": -0.8
+        },
+        {
+          "dt_s": 60.0,
+          "theta_implicit": 0.55,
+          "wall_time_s": 0.8063,
+          "ext_tide_amp_m": 0.9541,
+          "ext_tide_phase_min": 37.16,
+          "internal_halocline_m2_amp_psu": 0.731,
+          "internal_halocline_phase_min": 41.36,
+          "mean_layer2_salt_flux_kg_s": 1587.78,
+          "final_5psu_wedge_toe_km": 19.7,
+          "min_layer_thickness_positivity_m": 0.159,
+          "ext_phase_drift_vs_5s_min": 33.57,
+          "wedge_toe_drift_vs_5s_km": -0.2
+        },
+        {
+          "dt_s": 60.0,
+          "theta_implicit": 1.0,
+          "wall_time_s": 0.8027,
+          "ext_tide_amp_m": 0.9494,
+          "ext_tide_phase_min": 48.41,
+          "internal_halocline_m2_amp_psu": 1.116,
+          "internal_halocline_phase_min": -80.92,
+          "mean_layer2_salt_flux_kg_s": 1379.51,
+          "final_5psu_wedge_toe_km": 19.1,
+          "min_layer_thickness_positivity_m": 0.154,
+          "ext_phase_drift_vs_5s_min": 44.82,
+          "wedge_toe_drift_vs_5s_km": -0.8
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,61 @@
+# Venice Lagoon, three Adriatic inlets (four MOSE barrier arrays), navigation channels & 2D sheets: network block descriptor.
+
+[block]
+id = "tidal"
+type = "tidal-network"
+contract = "0.1"
+dims = 1
+reach = "tidal"
+
+[block.laws]
+flow = "saint-venant-preissmann"
+salinity = "network-advection-dispersion"
+"salinity-from-chloride" = "knudsen-chlorinity"
+particles = "advection-random-walk"
+decay = "first-order"
+vertical = "well-mixed"
+
+[block.values]
+network = { file = "tidal.toml", at = "network", source = "ref:ispra_venezia" }
+sections = { file = "tidal.json", source = "ref:corila_bathy" }
+
+[[block.port]]
+id = "lido-treporti-sea"
+joins = "boundary:tide:ispra-LIDO_DIGA_SUD"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["level", "salinity"]
+note = "Northern Adriatic exterior of Lido-Treporti inlet (MOSE Treporti barrier array, -6.5 m sill)."
+
+[[block.port]]
+id = "lido-sannicolo-sea"
+joins = "boundary:tide:ispra-LIDO_DIGA_SUD"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["level", "salinity"]
+note = "Northern Adriatic exterior of Lido-San Nicolo inlet (MOSE San Nicolo barrier array, -12.0 m sill)."
+
+[[block.port]]
+id = "malamocco-sea"
+joins = "boundary:tide:ispra-MALAMOCCO_DIGA_NORD"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["level", "salinity"]
+note = "Northern Adriatic exterior of Malamocco inlet feeding Canale dei Petroli (MOSE Malamocco barrier array, -14.0 m sill; paired with opt-in 3-layer exchange in inlet_adriatic_3layer.toml)."
+
+[[block.port]]
+id = "chioggia-sea"
+joins = "boundary:tide:ispra-CHIOGGIA_DIGA_SUD"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["level", "salinity"]
+note = "Northern Adriatic exterior of Chioggia inlet (MOSE Chioggia barrier array, -11.0 m sill; Brenta-Bacchiglione at Brondolo excluded)."
+
+[[block.port]]
+id = "14"
+kind = "node"
+joins = "dese:port:mouth"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge", "parcels"]
+note = "Dese-Zero mouth entering Palude di Cona in the northern lagoon."

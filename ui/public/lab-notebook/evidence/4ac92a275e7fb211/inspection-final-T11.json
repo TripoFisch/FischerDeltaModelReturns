@@ -1,0 +1,314 @@
+{
+  "schema": 1,
+  "inspected_at": "2026-12-06T11:05:39.585691+00:00",
+  "hostname": "bay-model",
+  "system_manager_pid1": "systemd",
+  "uptime_seconds": 194847.44,
+  "service": {
+    "command": [
+      "systemctl",
+      "show",
+      "fdmr-salinity-verification.service",
+      "-p",
+      "ActiveState",
+      "-p",
+      "SubState",
+      "-p",
+      "Result",
+      "-p",
+      "ExecMainStatus",
+      "-p",
+      "ExecMainStartTimestamp",
+      "-p",
+      "ExecMainExitTimestamp",
+      "-p",
+      "User",
+      "-p",
+      "Group",
+      "-p",
+      "Slice",
+      "-p",
+      "CPUQuotaPerSecUSec",
+      "-p",
+      "MemoryMax",
+      "-p",
+      "MemorySwapMax",
+      "-p",
+      "TimeoutStartUSec",
+      "-p",
+      "ProtectSystem",
+      "-p",
+      "ReadWritePaths",
+      "-p",
+      "NoNewPrivileges",
+      "-p",
+      "PrivateTmp",
+      "-p",
+      "ExecStart",
+      "-p",
+      "FragmentPath"
+    ],
+    "returncode": 0,
+    "stdout": "TimeoutStartUSec=3min\nResult=success\nExecMainStartTimestamp=Sun 2026-12-06 11:05:00 UTC\nExecMainExitTimestamp=Sun 2026-12-06 11:05:00 UTC\nExecMainStatus=0\nExecStart={ path=/home/fdmr/venv/bin/python ; argv[]=/home/fdmr/venv/bin/python /srv/fdmr-compute/research/salinity-live-verification-20261206w-v2/source-0947a50229c36e3c7305c8599eb53cc81212a7bb/tools/validation/salinity_live_verification/verify.py --out /srv/fdmr-compute/research/salinity-live-verification-20261206w-v2/captures --frozen-root /srv/fdmr-compute/research/salinity-contest-20261206v --methods /srv/fdmr-compute/research/salinity-contest-20261206v/methods.py ; ignore_errors=no ; start_time=[Sun 2026-12-06 11:05:00 UTC] ; stop_time=[Sun 2026-12-06 11:05:00 UTC] ; pid=225094 ; code=exited ; status=0 }\nSlice=fdmr-research-hour.slice\nCPUQuotaPerSecUSec=1s\nMemoryMax=2147483648\nMemorySwapMax=0\nUser=fdmr\nGroup=fdmr\nReadWritePaths=/srv/fdmr-compute/research/salinity-live-verification-20261206w-v2/captures\nPrivateTmp=yes\nProtectSystem=strict\nNoNewPrivileges=yes\nActiveState=inactive\nSubState=dead\nFragmentPath=/etc/systemd/system/fdmr-salinity-verification.service\n",
+    "stderr": ""
+  },
+  "timer": {
+    "command": [
+      "systemctl",
+      "show",
+      "fdmr-salinity-verification.timer",
+      "-p",
+      "ActiveState",
+      "-p",
+      "NextElapseUSecRealtime",
+      "-p",
+      "LastTriggerUSec",
+      "-p",
+      "Persistent",
+      "-p",
+      "UnitFileState",
+      "-p",
+      "FragmentPath"
+    ],
+    "returncode": 0,
+    "stdout": "NextElapseUSecRealtime=Sun 2026-12-06 12:05:00 UTC\nLastTriggerUSec=Sun 2026-12-06 11:05:00 UTC\nPersistent=yes\nActiveState=active\nFragmentPath=/etc/systemd/system/fdmr-salinity-verification.timer\nUnitFileState=enabled\n",
+    "stderr": ""
+  },
+  "unit_text": {
+    "command": [
+      "systemctl",
+      "cat",
+      "fdmr-salinity-verification.service",
+      "fdmr-salinity-verification.timer"
+    ],
+    "returncode": 0,
+    "stdout": "# /etc/systemd/system/fdmr-salinity-verification.service\n# REVIEW ONLY: install only after source is merged to main and reviewed.\n[Unit]\nDescription=Verify frozen December salinity forecasts against elapsed CDEC observations\n\n[Service]\nType=oneshot\nUser=fdmr\nGroup=fdmr\nSlice=fdmr-research-hour.slice\nEnvironmentFile=/etc/fdmr-research.env\nEnvironment=OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1\nCPUQuota=100%\nMemoryMax=2G\nMemorySwapMax=0\nTimeoutStartSec=180\nWorkingDirectory=/srv/fdmr-compute/research/salinity-live-verification-20261206w-v2\n# Replace /srv/fdmr-compute/research/salinity-live-verification-20261206w-v2/source-0947a50229c36e3c7305c8599eb53cc81212a7bb with a read-only checkout of the reviewed merged commit.\nExecStart=/home/fdmr/venv/bin/python /srv/fdmr-compute/research/salinity-live-verification-20261206w-v2/source-0947a50229c36e3c7305c8599eb53cc81212a7bb/tools/validation/salinity_live_verification/verify.py --out /srv/fdmr-compute/research/salinity-live-verification-20261206w-v2/captures --frozen-root /srv/fdmr-compute/research/salinity-contest-20261206v --methods /srv/fdmr-compute/research/salinity-contest-20261206v/methods.py\nNoNewPrivileges=true\nPrivateTmp=true\nProtectSystem=strict\nReadWritePaths=/srv/fdmr-compute/research/salinity-live-verification-20261206w-v2/captures\n\n\n# /etc/systemd/system/fdmr-salinity-verification.timer\n# REVIEW ONLY. Expiry in plan.json prevents requests at/after Dec 21 08:00 UTC.\n# Calendar bounds also prevent perpetual execution; final eligible run is 07:05 UTC.\n[Unit]\nDescription=Finite hourly frozen salinity observation verification\n\n[Timer]\nOnCalendar=2026-12-06..20 *:05:00 UTC\nOnCalendar=2026-12-21 00..07:05:00 UTC\nAccuracySec=1s\nPersistent=true\nUnit=fdmr-salinity-verification.service\n\n[Install]\nWantedBy=timers.target\n",
+    "stderr": ""
+  },
+  "journal": {
+    "command": [
+      "journalctl",
+      "-u",
+      "fdmr-salinity-verification.service",
+      "--since",
+      "2026-12-06 04:20:00 UTC",
+      "--no-pager",
+      "-o",
+      "short-iso"
+    ],
+    "returncode": 0,
+    "stdout": "2026-12-06T04:24:41+00:00 bay-model systemd[1]: Starting fdmr-salinity-verification.service - Verify frozen December salinity forecasts against elapsed CDEC observations...\n2026-12-06T04:24:41+00:00 bay-model python[210912]: {\"capture\": \"20261206T04\", \"cutoff\": 1796530500, \"cutoff_utc\": \"2026-12-06T04:15:00+00:00\", \"received_at\": 1796531081, \"prediction_sha256\": \"ecc85b3998c408212a811301c0065efac1f691ec21ec98b63bfe0d3b35924e19\", \"qa_version\": \"cdec_exact_blank_flag_range_v1\", \"elapsed_target_times\": 5, \"pending_target_times\": 1263, \"accepted_observations\": 19, \"versions\": {\"original_store_capture\": {\"common_pairs\": 4, \"station_support\": {\"OBI\": {\"n\": 0, \"first\": null, \"last\": null}, \"MDM\": {\"n\": 0, \"first\": null, \"last\": null}, \"PPT\": {\"n\": 0, \"first\": null, \"last\": null}, \"PCT\": {\"n\": 0, \"first\": null, \"last\": null}, \"CSE\": {\"n\": 0, \"first\": null, \"last\": null}, \"EMM\": {\"n\": 0, \"first\": null, \"last\": null}, \"ANH\": {\"n\": 4, \"first\": 1796526900, \"last\": 1796529600}, \"JER\": {\"n\": 0, \"first\": null, \"last\": null}}, \"all\": {\"free\": {\"n\": 4, \"mae\": 181.6763651657492, \"rmse\": 182.31686302834552, \"bias\": 181.6763651657492}, \"once_initialized\": {\"n\": 4, \"mae\": 305.91978602979896, \"rmse\": 306.25819078066684, \"bias\": 305.91978602979896}, \"native_cadence\": {\"n\": 4, \"mae\": 181.6763651657492, \"rmse\": 182.31686302834552, \"bias\": 181.6763651657492}, \"persistence\": {\"n\": 4, \"mae\": 801.25, \"rmse\": 812.4006093055323, \"bias\": 801.25}, \"previous_24h_repeat\": {\"n\": 4, \"mae\": 345.5, \"rmse\": 354.62021938970145, \"bias\": -345.5}, \"preceding_25h_mean\": {\"n\": 4, \"mae\": 433.8425925925926, \"rmse\": 454.10635609674335, \"bias\": 433.8425925925926}}, \"harms\": 63, \"daily_means\": 0}, \"supplemental_preorigin_primary_s6\": {\"common_pairs\": 19, \"station_support\": {\"OBI\": {\"n\": 4, \"first\": 1796526900, \"last\": 1796529600}, \"MDM\": {\"n\": 1, \"first\": 1796526900, \"last\": 1796526900}, \"PPT\": {\"n\": 0, \"first\": null, \"last\": null}, \"PCT\": {\"n\": 4, \"first\": 1796526900, \"last\": 1796529600}, \"CSE\": {\"n\": 4, \"first\": 1796526900, \"last\": 1796529600}, \"EMM\": {\"n\": 1, \"first\": 1796526900, \"last\": 1796526900}, \"ANH\": {\"n\": 4, \"first\": 1796526900, \"last\": 1796529600}, \"JER\": {\"n\": 1, \"first\": 1796526900, \"last\": 1796526900}}, \"all\": {\"free\": {\"n\": 19, \"mae\": 300.96239302908725, \"rmse\": 439.36501496647975, \"bias\": -114.86086086076266}, \"once_initialized\": {\"n\": 19, \"mae\": 316.7969309741764, \"rmse\": 424.4548522767372, \"bias\": -29.859943340236555}, \"native_cadence\": {\"n\": 19, \"mae\": 300.96239302908725, \"rmse\": 439.36501496647975, \"bias\": -114.86086086076266}, \"persistence\": {\"n\": 19, \"mae\": 1320.4736842105262, \"rmse\": 2148.6503597423784, \"bias\": 1320.4736842105262}, \"previous_24h_repeat\": {\"n\": 19, \"mae\": 343.8421052631579, \"rmse\": 434.2204751651303, \"bias\": -343.8421052631579}, \"preceding_25h_mean\": {\"n\": 19, \"mae\": 1351.8761617777873, \"rmse\": 2481.33467443147, \"bias\": 1310.1200077697924}}, \"harms\": 252, \"daily_means\": 0}}, \"status\": \"completed\", \"network_requests\": 1}\n2026-12-06T04:24:41+00:00 bay-model systemd[1]: fdmr-salinity-verification.service: Deactivated successfully.\n2026-12-06T04:24:41+00:00 bay-model systemd[1]: Finished fdmr-salinity-verification.service - Verify frozen December salinity forecasts against elapsed CDEC observations.\n2026-12-06T05:05:00+00:00 bay-model systemd[1]: Starting fdmr-salinity-verification.service - Verify frozen December salinity forecasts against elapsed CDEC observations...\n2026-12-06T05:05:00+00:00 bay-model python[212345]: {\"capture\": \"20261206T05\", \"cutoff\": 1796533200, \"cutoff_utc\": \"2026-12-06T05:00:00+00:00\", \"received_at\": 1796533500, \"prediction_sha256\": \"ecc85b3998c408212a811301c0065efac1f691ec21ec98b63bfe0d3b35924e19\", \"qa_version\": \"cdec_exact_blank_flag_range_v1\", \"elapsed_target_times\": 8, \"pending_target_times\": 1260, \"accepted_observations\": 39, \"versions\": {\"original_store_capture\": {\"common_pairs\": 6, \"station_support\": {\"OBI\": {\"n\": 0, \"first\": null, \"last\": null}, \"MDM\": {\"n\": 0, \"first\": null, \"last\": null}, \"PPT\": {\"n\": 0, \"first\": null, \"last\": null}, \"PCT\": {\"n\": 0, \"first\": null, \"last\": null}, \"CSE\": {\"n\": 0, \"first\": null, \"last\": null}, \"EMM\": {\"n\": 0, \"first\": null, \"last\": null}, \"ANH\": {\"n\": 6, \"first\": 1796526900, \"last\": 1796531400}, \"JER\": {\"n\": 0, \"first\": null, \"last\": null}}, \"all\": {\"free\": {\"n\": 6, \"mae\": 179.5705124214431, \"rmse\": 180.04053379971765, \"bias\": 179.5705124214431}, \"once_initialized\": {\"n\": 6, \"mae\": 302.9182483518594, \"rmse\": 303.18265496144636, \"bias\": 302.9182483518594}, \"native_cadence\": {\"n\": 6, \"mae\": 179.5705124214431, \"rmse\": 180.04053379971765, \"bias\": 179.5705124214431}, \"persistence\": {\"n\": 6, \"mae\": 894.6666666666666, \"rmse\": 911.3063882873495, \"bias\": 894.6666666666666}, \"previous_24h_repeat\": {\"n\": 6, \"mae\": 294.1666666666667, \"rmse\": 310.2866953856277, \"bias\": -294.1666666666667}, \"preceding_25h_mean\": {\"n\": 6, \"mae\": 527.2592592592592, \"rmse\": 555.0254186643272, \"bias\": 527.2592592592592}}, \"harms\": 72, \"daily_means\": 0}, \"supplemental_preorigin_primary_s6\": {\"common_pairs\": 39, \"station_support\": {\"OBI\": {\"n\": 7, \"first\": 1796526900, \"last\": 1796532300}, \"MDM\": {\"n\": 5, \"first\": 1796526900, \"last\": 1796530500}, \"PPT\": {\"n\": 0, \"first\": null, \"last\": null}, \"PCT\": {\"n\": 4, \"first\": 1796526900, \"last\": 1796529600}, \"CSE\": {\"n\": 7, \"first\": 1796526900, \"last\": 1796532300}, \"EMM\": {\"n\": 5, \"first\": 1796526900, \"last\": 1796530500}, \"ANH\": {\"n\": 6, \"first\": 1796526900, \"last\": 1796531400}, \"JER\": {\"n\": 5, \"first\": 1796526900, \"last\": 1796530500}}, \"all\": {\"free\": {\"n\": 39, \"mae\": 226.73782552170692, \"rmse\": 335.4455333936045, \"bias\": -101.88929927721044}, \"once_initialized\": {\"n\": 39, \"mae\": 223.35757966594994, \"rmse\": 320.42158278910927, \"bias\": -33.66906268824351}, \"native_cadence\": {\"n\": 39, \"mae\": 226.73782552170692, \"rmse\": 335.4455333936045, \"bias\": -101.88929927721044}, \"persistence\": {\"n\": 39, \"mae\": 896.2564102564103, \"rmse\": 1630.7065638660738, \"bias\": 896.2564102564103}, \"previous_24h_repeat\": {\"n\": 39, \"mae\": 245.82051282051282, \"rmse\": 342.1714594940783, \"bias\": -245.82051282051282}, \"preceding_25h_mean\": {\"n\": 39, \"mae\": 850.3728470637525, \"rmse\": 1784.780309517722, \"bias\": 795.9243691793396}}, \"harms\": 267, \"daily_means\": 0}}, \"status\": \"completed\", \"network_requests\": 1}\n2026-12-06T05:05:00+00:00 bay-model systemd[1]: fdmr-salinity-verification.service: Deactivated successfully.\n2026-12-06T05:05:00+00:00 bay-model systemd[1]: Finished fdmr-salinity-verification.service - Verify frozen December salinity forecasts against elapsed CDEC observations.\n2026-12-06T06:05:00+00:00 bay-model systemd[1]: Starting fdmr-salinity-verification.service - Verify frozen December salinity forecasts against elapsed CDEC observations...\n2026-12-06T06:05:00+00:00 bay-model systemd[1]: fdmr-salinity-verification.service: Deactivated successfully.\n2026-12-06T06:05:00+00:00 bay-model systemd[1]: Finished fdmr-salinity-verification.service - Verify frozen December salinity forecasts against elapsed CDEC observations.\n2026-12-06T06:05:00+00:00 bay-model python[214955]: {\"capture\": \"20261206T06\", \"cutoff\": 1796536800, \"cutoff_utc\": \"2026-12-06T06:00:00+00:00\", \"received_at\": 1796537100, \"prediction_sha256\": \"ecc85b3998c408212a811301c0065efac1f691ec21ec98b63bfe0d3b35924e19\", \"qa_version\": \"cdec_exact_blank_flag_range_v1\", \"elapsed_target_times\": 12, \"pending_target_times\": 1256, \"accepted_observations\": 63, \"versions\": {\"original_store_capture\": {\"common_pairs\": 8, \"station_support\": {\"OBI\": {\"n\": 0, \"first\": null, \"last\": null}, \"MDM\": {\"n\": 0, \"first\": null, \"last\": null}, \"PPT\": {\"n\": 0, \"first\": null, \"last\": null}, \"PCT\": {\"n\": 0, \"first\": null, \"last\": null}, \"CSE\": {\"n\": 0, \"first\": null, \"last\": null}, \"EMM\": {\"n\": 0, \"first\": null, \"last\": null}, \"ANH\": {\"n\": 8, \"first\": 1796526900, \"last\": 1796533200}, \"JER\": {\"n\": 0, \"first\": null, \"last\": null}}, \"all\": {\"free\": {\"n\": 8, \"mae\": 177.78734265408917, \"rmse\": 178.2663946819061, \"bias\": 177.78734265408917}, \"once_initialized\": {\"n\": 8, \"mae\": 300.68576025301064, \"rmse\": 300.96911427949505, \"bias\": 300.68576025301064}, \"native_cadence\": {\"n\": 8, \"mae\": 177.78734265408917, \"rmse\": 178.2663946819061, \"bias\": 177.78734265408917}, \"persistence\": {\"n\": 8, \"mae\": 972.5, \"rmse\": 993.3743000500868, \"bias\": 972.5}, \"previous_24h_repeat\": {\"n\": 8, \"mae\": 258.125, \"rmse\": 279.28905277507744, \"bias\": -258.125}, \"preceding_25h_mean\": {\"n\": 8, \"mae\": 605.0925925925926, \"rmse\": 638.1013208029154, \"bias\": 605.0925925925926}}, \"harms\": 72, \"daily_means\": 0}, \"supplemental_preorigin_primary_s6\": {\"common_pairs\": 63, \"station_support\": {\"OBI\": {\"n\": 11, \"first\": 1796526900, \"last\": 1796535900}, \"MDM\": {\"n\": 5, \"first\": 1796526900, \"last\": 1796530500}, \"PPT\": {\"n\": 0, \"first\": null, \"last\": null}, \"PCT\": {\"n\": 8, \"first\": 1796526900, \"last\": 1796533200}, \"CSE\": {\"n\": 11, \"first\": 1796526900, \"last\": 1796535900}, \"EMM\": {\"n\": 9, \"first\": 1796526900, \"last\": 1796534100}, \"ANH\": {\"n\": 10, \"first\": 1796526900, \"last\": 1796535000}, \"JER\": {\"n\": 9, \"first\": 1796526900, \"last\": 1796534100}}, \"all\": {\"free\": {\"n\": 63, \"mae\": 276.15301839879464, \"rmse\": 397.3425301072563, \"bias\": 7.390879198280532}, \"once_initialized\": {\"n\": 63, \"mae\": 292.41039350448614, \"rmse\": 423.4864538820556, \"bias\": 79.57379853699774}, \"native_cadence\": {\"n\": 63, \"mae\": 276.15301839879464, \"rmse\": 397.3425301072563, \"bias\": 7.390879198280532}, \"persistence\": {\"n\": 63, \"mae\": 1196.015873015873, \"rmse\": 2065.87325399873, \"bias\": 1196.015873015873}, \"previous_24h_repeat\": {\"n\": 63, \"mae\": 242.3015873015873, \"rmse\": 367.71885827376155, \"bias\": -130.96825396825398}, \"preceding_25h_mean\": {\"n\": 63, \"mae\": 1163.0213802588614, \"rmse\": 2235.4799110235153, \"bias\": 1117.3629623507068}}, \"harms\": 285, \"daily_means\": 0}}, \"status\": \"completed\", \"network_requests\": 1}\n2026-12-06T07:05:00+00:00 bay-model systemd[1]: Starting fdmr-salinity-verification.service - Verify frozen December salinity forecasts against elapsed CDEC observations...\n2026-12-06T07:05:00+00:00 bay-model python[216804]: {\"capture\": \"20261206T07\", \"cutoff\": 1796540400, \"cutoff_utc\": \"2026-12-06T07:00:00+00:00\", \"received_at\": 1796540700, \"prediction_sha256\": \"ecc85b3998c408212a811301c0065efac1f691ec21ec98b63bfe0d3b35924e19\", \"qa_version\": \"cdec_exact_blank_flag_range_v1\", \"elapsed_target_times\": 16, \"pending_target_times\": 1252, \"accepted_observations\": 95, \"versions\": {\"original_store_capture\": {\"common_pairs\": 11, \"station_support\": {\"OBI\": {\"n\": 0, \"first\": null, \"last\": null}, \"MDM\": {\"n\": 0, \"first\": null, \"last\": null}, \"PPT\": {\"n\": 0, \"first\": null, \"last\": null}, \"PCT\": {\"n\": 0, \"first\": null, \"last\": null}, \"CSE\": {\"n\": 0, \"first\": null, \"last\": null}, \"EMM\": {\"n\": 0, \"first\": null, \"last\": null}, \"ANH\": {\"n\": 11, \"first\": 1796526900, \"last\": 1796538600}, \"JER\": {\"n\": 0, \"first\": null, \"last\": null}}, \"all\": {\"free\": {\"n\": 11, \"mae\": 235.2181015059421, \"rmse\": 253.89802835932227, \"bias\": 235.2181015059421}, \"once_initialized\": {\"n\": 11, \"mae\": 357.7315319045433, \"rmse\": 370.1190109707209, \"bias\": 357.7315319045433}, \"native_cadence\": {\"n\": 11, \"mae\": 235.2181015059421, \"rmse\": 253.89802835932227, \"bias\": 235.2181015059421}, \"persistence\": {\"n\": 11, \"mae\": 1086.0, \"rmse\": 1115.183556028497, \"bias\": 1086.0}, \"previous_24h_repeat\": {\"n\": 11, \"mae\": 213.54545454545453, \"rmse\": 243.2766849793573, \"bias\": -161.9090909090909}, \"preceding_25h_mean\": {\"n\": 11, \"mae\": 718.5925925925927, \"rmse\": 761.9801032607791, \"bias\": 718.5925925925927}}, \"harms\": 81, \"daily_means\": 0}, \"supplemental_preorigin_primary_s6\": {\"common_pairs\": 95, \"station_support\": {\"OBI\": {\"n\": 15, \"first\": 1796526900, \"last\": 1796539500}, \"MDM\": {\"n\": 13, \"first\": 1796526900, \"last\": 1796537700}, \"PPT\": {\"n\": 0, \"first\": null, \"last\": null}, \"PCT\": {\"n\": 12, \"first\": 1796526900, \"last\": 1796536800}, \"CSE\": {\"n\": 15, \"first\": 1796526900, \"last\": 1796539500}, \"EMM\": {\"n\": 13, \"first\": 1796526900, \"last\": 1796537700}, \"ANH\": {\"n\": 14, \"first\": 1796526900, \"last\": 1796538600}, \"JER\": {\"n\": 13, \"first\": 1796526900, \"last\": 1796537700}}, \"all\": {\"free\": {\"n\": 95, \"mae\": 295.2593301036063, \"rmse\": 430.48137018717875, \"bias\": 64.11948773385367}, \"once_initialized\": {\"n\": 95, \"mae\": 315.248801439762, \"rmse\": 466.8570075992215, \"bias\": 130.94302120310934}, \"native_cadence\": {\"n\": 95, \"mae\": 295.2593301924757, \"rmse\": 430.48137028846133, \"bias\": 64.11948764498462}, \"persistence\": {\"n\": 95, \"mae\": 1203.6315789473683, \"rmse\": 2071.1447610084215, \"bias\": 1203.0842105263157}, \"previous_24h_repeat\": {\"n\": 95, \"mae\": 222.41052631578947, \"rmse\": 378.8117293798985, \"bias\": -42.78947368421053}, \"preceding_25h_mean\": {\"n\": 95, \"mae\": 1178.0512022877517, \"rmse\": 2222.860907347551, \"bias\": 1139.4614473407373}}, \"harms\": 300, \"daily_means\": 0}}, \"status\": \"completed\", \"network_requests\": 1}\n2026-12-06T07:05:00+00:00 bay-model systemd[1]: fdmr-salinity-verification.service: Deactivated successfully.\n2026-12-06T07:05:00+00:00 bay-model systemd[1]: Finished fdmr-salinity-verification.service - Verify frozen December salinity forecasts against elapsed CDEC observations.\n2026-12-06T08:05:00+00:00 bay-model systemd[1]: Starting fdmr-salinity-verification.service - Verify frozen December salinity forecasts against elapsed CDEC observations...\n2026-12-06T08:05:00+00:00 bay-model python[218130]: {\"capture\": \"20261206T08\", \"cutoff\": 1796544000, \"cutoff_utc\": \"2026-12-06T08:00:00+00:00\", \"received_at\": 1796544300, \"prediction_sha256\": \"ecc85b3998c408212a811301c0065efac1f691ec21ec98b63bfe0d3b35924e19\", \"qa_version\": \"cdec_exact_blank_flag_range_v1\", \"elapsed_target_times\": 20, \"pending_target_times\": 1248, \"accepted_observations\": 123, \"versions\": {\"original_store_capture\": {\"common_pairs\": 15, \"station_support\": {\"OBI\": {\"n\": 0, \"first\": null, \"last\": null}, \"MDM\": {\"n\": 0, \"first\": null, \"last\": null}, \"PPT\": {\"n\": 0, \"first\": null, \"last\": null}, \"PCT\": {\"n\": 0, \"first\": null, \"last\": null}, \"CSE\": {\"n\": 0, \"first\": null, \"last\": null}, \"EMM\": {\"n\": 0, \"first\": null, \"last\": null}, \"ANH\": {\"n\": 15, \"first\": 1796526900, \"last\": 1796542200}, \"JER\": {\"n\": 0, \"first\": null, \"last\": null}}, \"all\": {\"free\": {\"n\": 15, \"mae\": 322.71846400105693, \"rmse\": 372.8454411652968, \"bias\": 322.71846400105693}, \"once_initialized\": {\"n\": 15, \"mae\": 445.06935300844975, \"rmse\": 482.5371224175287, \"bias\": 445.06935300844975}, \"native_cadence\": {\"n\": 15, \"mae\": 322.71846400105693, \"rmse\": 372.8454411652968, \"bias\": 322.71846400105693}, \"persistence\": {\"n\": 15, \"mae\": 1151.4, \"rmse\": 1176.9681105847062, \"bias\": 1151.4}, \"previous_24h_repeat\": {\"n\": 15, \"mae\": 185.8, \"rmse\": 221.58835709486183, \"bias\": -89.53333333333333}, \"preceding_25h_mean\": {\"n\": 15, \"mae\": 783.9925925925928, \"rmse\": 821.0824310465961, \"bias\": 783.9925925925928}}, \"harms\": 81, \"daily_means\": 0}, \"supplemental_preorigin_primary_s6\": {\"common_pairs\": 123, \"station_support\": {\"OBI\": {\"n\": 19, \"first\": 1796526900, \"last\": 1796543100}, \"MDM\": {\"n\": 17, \"first\": 1796526900, \"last\": 1796541300}, \"PPT\": {\"n\": 0, \"first\": null, \"last\": null}, \"PCT\": {\"n\": 16, \"first\": 1796526900, \"last\": 1796540400}, \"CSE\": {\"n\": 19, \"first\": 1796526900, \"last\": 1796543100}, \"EMM\": {\"n\": 17, \"first\": 1796526900, \"last\": 1796541300}, \"ANH\": {\"n\": 18, \"first\": 1796526900, \"last\": 1796542200}, \"JER\": {\"n\": 17, \"first\": 1796526900, \"last\": 1796541300}}, \"all\": {\"free\": {\"n\": 123, \"mae\": 319.7280080401066, \"rmse\": 494.5488777050749, \"bias\": 104.49389252040667}, \"once_initialized\": {\"n\": 123, \"mae\": 341.73918403569525, \"rmse\": 535.1225319113357, \"bias\": 171.5151601935214}, \"native_cadence\": {\"n\": 123, \"mae\": 319.8033494872842, \"rmse\": 494.5537992306404, \"bias\": 104.38648300736044}, \"persistence\": {\"n\": 123, \"mae\": 1195.8455284552845, \"rmse\": 2010.8282785592753, \"bias\": 1194.1056910569105}, \"previous_24h_repeat\": {\"n\": 123, \"mae\": 244.78861788617886, \"rmse\": 445.43864377246575, \"bias\": 21.959349593495936}, \"preceding_25h_mean\": {\"n\": 123, \"mae\": 1170.23652698025, \"rmse\": 2151.3104604329537, \"bias\": 1136.3026914394961}}, \"harms\": 300, \"daily_means\": 0}}, \"status\": \"completed\", \"network_requests\": 1}\n2026-12-06T08:05:00+00:00 bay-model systemd[1]: fdmr-salinity-verification.service: Deactivated successfully.\n2026-12-06T08:05:00+00:00 bay-model systemd[1]: Finished fdmr-salinity-verification.service - Verify frozen December salinity forecasts against elapsed CDEC observations.\n2026-12-06T09:05:00+00:00 bay-model systemd[1]: Starting fdmr-salinity-verification.service - Verify frozen December salinity forecasts against elapsed CDEC observations...\n2026-12-06T09:05:00+00:00 bay-model python[221882]: {\"capture\": \"20261206T09\", \"cutoff\": 1796547600, \"cutoff_utc\": \"2026-12-06T09:00:00+00:00\", \"received_at\": 1796547900, \"prediction_sha256\": \"ecc85b3998c408212a811301c0065efac1f691ec21ec98b63bfe0d3b35924e19\", \"qa_version\": \"cdec_exact_blank_flag_range_v1\", \"elapsed_target_times\": 24, \"pending_target_times\": 1244, \"accepted_observations\": 172, \"versions\": {\"original_store_capture\": {\"common_pairs\": 20, \"station_support\": {\"OBI\": {\"n\": 0, \"first\": null, \"last\": null}, \"MDM\": {\"n\": 0, \"first\": null, \"last\": null}, \"PPT\": {\"n\": 0, \"first\": null, \"last\": null}, \"PCT\": {\"n\": 0, \"first\": null, \"last\": null}, \"CSE\": {\"n\": 0, \"first\": null, \"last\": null}, \"EMM\": {\"n\": 0, \"first\": null, \"last\": null}, \"ANH\": {\"n\": 20, \"first\": 1796526900, \"last\": 1796546700}, \"JER\": {\"n\": 0, \"first\": null, \"last\": null}}, \"all\": {\"free\": {\"n\": 20, \"mae\": 512.2166279318437, \"rmse\": 632.7131259396767, \"bias\": 512.2166279318437}, \"once_initialized\": {\"n\": 20, \"mae\": 635.6950937583958, \"rmse\": 737.1793170778453, \"bias\": 635.6950937583958}, \"native_cadence\": {\"n\": 20, \"mae\": 512.2166279318437, \"rmse\": 632.7131259396767, \"bias\": 512.2166279318437}, \"persistence\": {\"n\": 20, \"mae\": 1164.95, \"rmse\": 1185.8557880282071, \"bias\": 1164.95}, \"previous_24h_repeat\": {\"n\": 20, \"mae\": 198.8, \"rmse\": 229.70459290140457, \"bias\": -7.7}, \"preceding_25h_mean\": {\"n\": 20, \"mae\": 797.5425925925927, \"rmse\": 827.7799432816153, \"bias\": 797.5425925925927}}, \"harms\": 81, \"daily_means\": 0}, \"supplemental_preorigin_primary_s6\": {\"common_pairs\": 172, \"station_support\": {\"OBI\": {\"n\": 23, \"first\": 1796526900, \"last\": 1796546700}, \"MDM\": {\"n\": 21, \"first\": 1796526900, \"last\": 1796544900}, \"PPT\": {\"n\": 20, \"first\": 1796526900, \"last\": 1796544000}, \"PCT\": {\"n\": 20, \"first\": 1796526900, \"last\": 1796544000}, \"CSE\": {\"n\": 23, \"first\": 1796526900, \"last\": 1796546700}, \"EMM\": {\"n\": 21, \"first\": 1796526900, \"last\": 1796544900}, \"ANH\": {\"n\": 23, \"first\": 1796526900, \"last\": 1796546700}, \"JER\": {\"n\": 21, \"first\": 1796526900, \"last\": 1796544900}}, \"all\": {\"free\": {\"n\": 172, \"mae\": 332.0625604791563, \"rmse\": 553.6552182244445, \"bias\": 134.591648027847}, \"once_initialized\": {\"n\": 172, \"mae\": 349.43504314507146, \"rmse\": 594.5685987054027, \"bias\": 197.8943366846131}, \"native_cadence\": {\"n\": 172, \"mae\": 336.85836416944295, \"rmse\": 560.6607163884553, \"bias\": 129.7729119416183}, \"persistence\": {\"n\": 172, \"mae\": 995.0, \"rmse\": 1766.195467730726, \"bias\": 992.546511627907}, \"previous_24h_repeat\": {\"n\": 172, \"mae\": 228.27906976744185, \"rmse\": 432.7894514684081, \"bias\": 59.24418604651163}, \"preceding_25h_mean\": {\"n\": 172, \"mae\": 969.9216852228782, \"rmse\": 1881.2103481306124, \"bias\": 944.1733879418465}}, \"harms\": 315, \"daily_means\": 0}}, \"status\": \"completed\", \"network_requests\": 1}\n2026-12-06T09:05:00+00:00 bay-model systemd[1]: fdmr-salinity-verification.service: Deactivated successfully.\n2026-12-06T09:05:00+00:00 bay-model systemd[1]: Finished fdmr-salinity-verification.service - Verify frozen December salinity forecasts against elapsed CDEC observations.\n2026-12-06T10:05:00+00:00 bay-model systemd[1]: Starting fdmr-salinity-verification.service - Verify frozen December salinity forecasts against elapsed CDEC observations...\n2026-12-06T10:05:00+00:00 bay-model python[224530]: {\"capture\": \"20261206T10\", \"cutoff\": 1796551200, \"cutoff_utc\": \"2026-12-06T10:00:00+00:00\", \"received_at\": 1796551500, \"prediction_sha256\": \"ecc85b3998c408212a811301c0065efac1f691ec21ec98b63bfe0d3b35924e19\", \"qa_version\": \"cdec_exact_blank_flag_range_v1\", \"elapsed_target_times\": 28, \"pending_target_times\": 1240, \"accepted_observations\": 197, \"versions\": {\"original_store_capture\": {\"common_pairs\": 23, \"station_support\": {\"OBI\": {\"n\": 0, \"first\": null, \"last\": null}, \"MDM\": {\"n\": 0, \"first\": null, \"last\": null}, \"PPT\": {\"n\": 0, \"first\": null, \"last\": null}, \"PCT\": {\"n\": 0, \"first\": null, \"last\": null}, \"CSE\": {\"n\": 0, \"first\": null, \"last\": null}, \"EMM\": {\"n\": 0, \"first\": null, \"last\": null}, \"ANH\": {\"n\": 23, \"first\": 1796526900, \"last\": 1796549400}, \"JER\": {\"n\": 0, \"first\": null, \"last\": null}}, \"all\": {\"free\": {\"n\": 23, \"mae\": 652.8663503366591, \"rmse\": 824.6259337134039, \"bias\": 652.8663503366591}, \"once_initialized\": {\"n\": 23, \"mae\": 778.06199722956, \"rmse\": 929.3289339784603, \"bias\": 778.06199722956}, \"native_cadence\": {\"n\": 23, \"mae\": 652.8663503366591, \"rmse\": 824.6259337134039, \"bias\": 652.8663503366591}, \"persistence\": {\"n\": 23, \"mae\": 1134.8260869565217, \"rmse\": 1156.328428597433, \"bias\": 1134.8260869565217}, \"previous_24h_repeat\": {\"n\": 23, \"mae\": 195.0, \"rmse\": 223.7363549397798, \"bias\": 15.434782608695652}, \"preceding_25h_mean\": {\"n\": 23, \"mae\": 767.4186795491142, \"rmse\": 798.8720904290398, \"bias\": 767.4186795491142}}, \"harms\": 90, \"daily_means\": 0}, \"supplemental_preorigin_primary_s6\": {\"common_pairs\": 197, \"station_support\": {\"OBI\": {\"n\": 27, \"first\": 1796526900, \"last\": 1796550300}, \"MDM\": {\"n\": 25, \"first\": 1796526900, \"last\": 1796548500}, \"PPT\": {\"n\": 20, \"first\": 1796526900, \"last\": 1796544000}, \"PCT\": {\"n\": 24, \"first\": 1796526900, \"last\": 1796547600}, \"CSE\": {\"n\": 25, \"first\": 1796526900, \"last\": 1796548500}, \"EMM\": {\"n\": 25, \"first\": 1796526900, \"last\": 1796548500}, \"ANH\": {\"n\": 26, \"first\": 1796526900, \"last\": 1796549400}, \"JER\": {\"n\": 25, \"first\": 1796526900, \"last\": 1796548500}}, \"all\": {\"free\": {\"n\": 197, \"mae\": 356.9025874149511, \"rmse\": 603.695248119255, \"bias\": 175.56912147186952}, \"once_initialized\": {\"n\": 197, \"mae\": 377.3729958042784, \"rmse\": 648.7168394541744, \"bias\": 240.6687636339543}, \"native_cadence\": {\"n\": 197, \"mae\": 381.1265158797732, \"rmse\": 633.2319295694034, \"bias\": 149.8735037714997}, \"persistence\": {\"n\": 197, \"mae\": 927.1928934010152, \"rmse\": 1669.8112890733346, \"bias\": 902.8883248730964}, \"previous_24h_repeat\": {\"n\": 197, \"mae\": 229.0710659898477, \"rmse\": 428.23152450360334, \"bias\": 75.16243654822335}, \"preceding_25h_mean\": {\"n\": 197, \"mae\": 889.8532993722371, \"rmse\": 1767.5810002965716, \"bias\": 863.8061843477252}}, \"harms\": 321, \"daily_means\": 0}}, \"status\": \"completed\", \"network_requests\": 1}\n2026-12-06T10:05:00+00:00 bay-model systemd[1]: fdmr-salinity-verification.service: Deactivated successfully.\n2026-12-06T10:05:00+00:00 bay-model systemd[1]: Finished fdmr-salinity-verification.service - Verify frozen December salinity forecasts against elapsed CDEC observations.\n2026-12-06T11:05:00+00:00 bay-model systemd[1]: Starting fdmr-salinity-verification.service - Verify frozen December salinity forecasts against elapsed CDEC observations...\n2026-12-06T11:05:00+00:00 bay-model python[225094]: {\"capture\": \"20261206T11\", \"cutoff\": 1796554800, \"cutoff_utc\": \"2026-12-06T11:00:00+00:00\", \"received_at\": 1796555100, \"prediction_sha256\": \"ecc85b3998c408212a811301c0065efac1f691ec21ec98b63bfe0d3b35924e19\", \"qa_version\": \"cdec_exact_blank_flag_range_v1\", \"elapsed_target_times\": 32, \"pending_target_times\": 1236, \"accepted_observations\": 223, \"versions\": {\"original_store_capture\": {\"common_pairs\": 27, \"station_support\": {\"OBI\": {\"n\": 0, \"first\": null, \"last\": null}, \"MDM\": {\"n\": 0, \"first\": null, \"last\": null}, \"PPT\": {\"n\": 0, \"first\": null, \"last\": null}, \"PCT\": {\"n\": 0, \"first\": null, \"last\": null}, \"CSE\": {\"n\": 0, \"first\": null, \"last\": null}, \"EMM\": {\"n\": 0, \"first\": null, \"last\": null}, \"ANH\": {\"n\": 27, \"first\": 1796526900, \"last\": 1796553000}, \"JER\": {\"n\": 0, \"first\": null, \"last\": null}}, \"all\": {\"free\": {\"n\": 27, \"mae\": 867.2315903581198, \"rmse\": 1110.8643872283412, \"bias\": 867.2315903581198}, \"once_initialized\": {\"n\": 27, \"mae\": 995.1770421836477, \"rmse\": 1217.7882177878953, \"bias\": 995.1770421836477}, \"native_cadence\": {\"n\": 27, \"mae\": 867.23159035812, \"rmse\": 1110.8643872283415, \"bias\": 867.23159035812}, \"persistence\": {\"n\": 27, \"mae\": 1078.4814814814815, \"rmse\": 1106.4043698529167, \"bias\": 1078.4814814814815}, \"previous_24h_repeat\": {\"n\": 27, \"mae\": 182.5185185185185, \"rmse\": 212.6792054819757, \"bias\": 29.555555555555557}, \"preceding_25h_mean\": {\"n\": 27, \"mae\": 711.0740740740739, \"rmse\": 752.751394918296, \"bias\": 711.0740740740739}}, \"harms\": 108, \"daily_means\": 0}, \"supplemental_preorigin_primary_s6\": {\"common_pairs\": 223, \"station_support\": {\"OBI\": {\"n\": 31, \"first\": 1796526900, \"last\": 1796553900}, \"MDM\": {\"n\": 25, \"first\": 1796526900, \"last\": 1796548500}, \"PPT\": {\"n\": 20, \"first\": 1796526900, \"last\": 1796544000}, \"PCT\": {\"n\": 28, \"first\": 1796526900, \"last\": 1796551200}, \"CSE\": {\"n\": 31, \"first\": 1796526900, \"last\": 1796553900}, \"EMM\": {\"n\": 29, \"first\": 1796526900, \"last\": 1796552100}, \"ANH\": {\"n\": 30, \"first\": 1796526900, \"last\": 1796553000}, \"JER\": {\"n\": 29, \"first\": 1796526900, \"last\": 1796552100}}, \"all\": {\"free\": {\"n\": 223, \"mae\": 441.5028638335568, \"rmse\": 742.4248393029441, \"bias\": 281.31141634123804}, \"once_initialized\": {\"n\": 223, \"mae\": 472.3708845007093, \"rmse\": 799.6030720616787, \"bias\": 351.6052623592122}, \"native_cadence\": {\"n\": 223, \"mae\": 486.1380612161359, \"rmse\": 794.386076490111, \"bias\": 222.54262441960873}, \"persistence\": {\"n\": 223, \"mae\": 913.713004484305, \"rmse\": 1615.6712553552366, \"bias\": 811.8654708520179}, \"previous_24h_repeat\": {\"n\": 223, \"mae\": 229.75336322869956, \"rmse\": 433.1525223559461, \"bias\": 62.66816143497758}, \"preceding_25h_mean\": {\"n\": 223, \"mae\": 837.3446335482554, \"rmse\": 1676.5700327604509, \"bias\": 765.0136444388675}}, \"harms\": 339, \"daily_means\": 0}}, \"status\": \"completed\", \"network_requests\": 1}\n2026-12-06T11:05:00+00:00 bay-model systemd[1]: fdmr-salinity-verification.service: Deactivated successfully.\n2026-12-06T11:05:00+00:00 bay-model systemd[1]: Finished fdmr-salinity-verification.service - Verify frozen December salinity forecasts against elapsed CDEC observations.\n",
+    "stderr": ""
+  },
+  "enabled_timer_symlink": "/etc/systemd/system/fdmr-salinity-verification.timer",
+  "source": {
+    "verify_sha256": "4859829f91ccbefb2d0c2e589901fa5eac23005e07b38dc451d639fcbbbaa8d9",
+    "plan_sha256": "9f59153ba75c34fb8138047959925783dab11854c6033e53e08774dca297d4fb",
+    "verify_stat": {
+      "path": "/srv/fdmr-compute/research/salinity-live-verification-20261206w-v2/source-0947a50229c36e3c7305c8599eb53cc81212a7bb/tools/validation/salinity_live_verification/verify.py",
+      "mode": "0o444",
+      "owner": "root",
+      "group": "root",
+      "bytes": 15866
+    },
+    "captures_stat": {
+      "path": "/srv/fdmr-compute/research/salinity-live-verification-20261206w-v2/captures",
+      "mode": "0o750",
+      "owner": "fdmr",
+      "group": "fdmr",
+      "bytes": 4096
+    }
+  },
+  "frozen_inputs": {
+    "prediction_sha256": {
+      "actual": "ecc85b3998c408212a811301c0065efac1f691ec21ec98b63bfe0d3b35924e19",
+      "expected": "ecc85b3998c408212a811301c0065efac1f691ec21ec98b63bfe0d3b35924e19",
+      "matches": true,
+      "stat": {
+        "path": "/srv/fdmr-compute/research/salinity-contest-20261206v/prospective-results-s5/retrospective.npz",
+        "mode": "0o644",
+        "owner": "root",
+        "group": "root",
+        "bytes": 241804
+      }
+    },
+    "forecast_receipt_sha256": {
+      "actual": "a627558dfa5dbce85e14d172c58047c7e5be205cbea1c7d36e2f41c1b06c0441",
+      "expected": "a627558dfa5dbce85e14d172c58047c7e5be205cbea1c7d36e2f41c1b06c0441",
+      "matches": true,
+      "stat": {
+        "path": "/srv/fdmr-compute/research/salinity-contest-20261206v/prospective-results-s5/prospective-receipt.json",
+        "mode": "0o644",
+        "owner": "root",
+        "group": "root",
+        "bytes": 27261
+      }
+    },
+    "baseline_sha256": {
+      "actual": "f7f406362e4d92b5faf03e3d9ebf6053995707eb5192faa42a8a9c2d10a22af8",
+      "expected": "f7f406362e4d92b5faf03e3d9ebf6053995707eb5192faa42a8a9c2d10a22af8",
+      "matches": true,
+      "stat": {
+        "path": "/srv/fdmr-compute/research/salinity-contest-20261206v/baseline-primary-s6/baselines.npz",
+        "mode": "0o644",
+        "owner": "root",
+        "group": "root",
+        "bytes": 7822
+      }
+    },
+    "baseline_receipt_sha256": {
+      "actual": "0c413e067ced159e9a475341985c06fc6ea46ff8c6d43669ecbeff298716d7b2",
+      "expected": "0c413e067ced159e9a475341985c06fc6ea46ff8c6d43669ecbeff298716d7b2",
+      "matches": true,
+      "stat": {
+        "path": "/srv/fdmr-compute/research/salinity-contest-20261206v/baseline-primary-s6/receipt.json",
+        "mode": "0o644",
+        "owner": "root",
+        "group": "root",
+        "bytes": 2798
+      }
+    },
+    "methods_sha256": {
+      "actual": "643a5987460342ee28ce9d3404ab5e11ecbc2eb7799c8e1d873ca338588ba090",
+      "expected": "643a5987460342ee28ce9d3404ab5e11ecbc2eb7799c8e1d873ca338588ba090",
+      "matches": true,
+      "stat": {
+        "path": "/srv/fdmr-compute/research/salinity-contest-20261206v/methods.py",
+        "mode": "0o644",
+        "owner": "root",
+        "group": "root",
+        "bytes": 5559
+      }
+    }
+  },
+  "plan_times": {
+    "origin": 1796526000,
+    "forecast_end": 1797667200,
+    "stop_after": 1797840000,
+    "provider_delay_hours": 48
+  },
+  "completed_captures": [
+    {
+      "capture": "20261206T04",
+      "complete_sha256": "d042b7f951458110e9014e12dc9badc49650ea0043d3ac759c176966d771ce93",
+      "manifest_valid": true,
+      "attempt": "attempt-001",
+      "identity": {
+        "plan_sha256": "9f59153ba75c34fb8138047959925783dab11854c6033e53e08774dca297d4fb",
+        "code_sha256": "4859829f91ccbefb2d0c2e589901fa5eac23005e07b38dc451d639fcbbbaa8d9",
+        "methods_sha256": "643a5987460342ee28ce9d3404ab5e11ecbc2eb7799c8e1d873ca338588ba090",
+        "qa_version": "cdec_exact_blank_flag_range_v1"
+      },
+      "received_at": 1796531081,
+      "cutoff": 1796530500
+    },
+    {
+      "capture": "20261206T05",
+      "complete_sha256": "43155577f108bce77363649a6ebd4246bcd3f726501fd56677e398f75e0c932c",
+      "manifest_valid": true,
+      "attempt": "attempt-001",
+      "identity": {
+        "plan_sha256": "9f59153ba75c34fb8138047959925783dab11854c6033e53e08774dca297d4fb",
+        "code_sha256": "4859829f91ccbefb2d0c2e589901fa5eac23005e07b38dc451d639fcbbbaa8d9",
+        "methods_sha256": "643a5987460342ee28ce9d3404ab5e11ecbc2eb7799c8e1d873ca338588ba090",
+        "qa_version": "cdec_exact_blank_flag_range_v1"
+      },
+      "received_at": 1796533500,
+      "cutoff": 1796533200
+    },
+    {
+      "capture": "20261206T06",
+      "complete_sha256": "407ac732b7fc874ce6cf905503fbd6c470093bca147c4319645b2890b9b83242",
+      "manifest_valid": true,
+      "attempt": "attempt-001",
+      "identity": {
+        "plan_sha256": "9f59153ba75c34fb8138047959925783dab11854c6033e53e08774dca297d4fb",
+        "code_sha256": "4859829f91ccbefb2d0c2e589901fa5eac23005e07b38dc451d639fcbbbaa8d9",
+        "methods_sha256": "643a5987460342ee28ce9d3404ab5e11ecbc2eb7799c8e1d873ca338588ba090",
+        "qa_version": "cdec_exact_blank_flag_range_v1"
+      },
+      "received_at": 1796537100,
+      "cutoff": 1796536800
+    },
+    {
+      "capture": "20261206T07",
+      "complete_sha256": "af8594485395878a3a827a8cf20d1c8e9b31e1164ecd5f68c6f4c6399a54d579",
+      "manifest_valid": true,
+      "attempt": "attempt-001",
+      "identity": {
+        "plan_sha256": "9f59153ba75c34fb8138047959925783dab11854c6033e53e08774dca297d4fb",
+        "code_sha256": "4859829f91ccbefb2d0c2e589901fa5eac23005e07b38dc451d639fcbbbaa8d9",
+        "methods_sha256": "643a5987460342ee28ce9d3404ab5e11ecbc2eb7799c8e1d873ca338588ba090",
+        "qa_version": "cdec_exact_blank_flag_range_v1"
+      },
+      "received_at": 1796540700,
+      "cutoff": 1796540400
+    },
+    {
+      "capture": "20261206T08",
+      "complete_sha256": "bc58bc12e1505bcec934abba336f928a77a4c5f693bf2cd94c3fb78122576915",
+      "manifest_valid": true,
+      "attempt": "attempt-001",
+      "identity": {
+        "plan_sha256": "9f59153ba75c34fb8138047959925783dab11854c6033e53e08774dca297d4fb",
+        "code_sha256": "4859829f91ccbefb2d0c2e589901fa5eac23005e07b38dc451d639fcbbbaa8d9",
+        "methods_sha256": "643a5987460342ee28ce9d3404ab5e11ecbc2eb7799c8e1d873ca338588ba090",
+        "qa_version": "cdec_exact_blank_flag_range_v1"
+      },
+      "received_at": 1796544300,
+      "cutoff": 1796544000
+    },
+    {
+      "capture": "20261206T09",
+      "complete_sha256": "cc0288eb30b559fe2fb6bdf1473b949fde900b5df2f2d1e69ee11bdb08916ba5",
+      "manifest_valid": true,
+      "attempt": "attempt-001",
+      "identity": {
+        "plan_sha256": "9f59153ba75c34fb8138047959925783dab11854c6033e53e08774dca297d4fb",
+        "code_sha256": "4859829f91ccbefb2d0c2e589901fa5eac23005e07b38dc451d639fcbbbaa8d9",
+        "methods_sha256": "643a5987460342ee28ce9d3404ab5e11ecbc2eb7799c8e1d873ca338588ba090",
+        "qa_version": "cdec_exact_blank_flag_range_v1"
+      },
+      "received_at": 1796547900,
+      "cutoff": 1796547600
+    },
+    {
+      "capture": "20261206T10",
+      "complete_sha256": "27fd4289a789464b031ca48da1e92254a8ba50e6e1dc34001f0100cef0811794",
+      "manifest_valid": true,
+      "attempt": "attempt-001",
+      "identity": {
+        "plan_sha256": "9f59153ba75c34fb8138047959925783dab11854c6033e53e08774dca297d4fb",
+        "code_sha256": "4859829f91ccbefb2d0c2e589901fa5eac23005e07b38dc451d639fcbbbaa8d9",
+        "methods_sha256": "643a5987460342ee28ce9d3404ab5e11ecbc2eb7799c8e1d873ca338588ba090",
+        "qa_version": "cdec_exact_blank_flag_range_v1"
+      },
+      "received_at": 1796551500,
+      "cutoff": 1796551200
+    },
+    {
+      "capture": "20261206T11",
+      "complete_sha256": "a7e5b1ebf3f9c011910c7bc908117a856db922c6b6c77590f3d0faee9d56b3c0",
+      "manifest_valid": true,
+      "attempt": "attempt-001",
+      "identity": {
+        "plan_sha256": "9f59153ba75c34fb8138047959925783dab11854c6033e53e08774dca297d4fb",
+        "code_sha256": "4859829f91ccbefb2d0c2e589901fa5eac23005e07b38dc451d639fcbbbaa8d9",
+        "methods_sha256": "643a5987460342ee28ce9d3404ab5e11ecbc2eb7799c8e1d873ca338588ba090",
+        "qa_version": "cdec_exact_blank_flag_range_v1"
+      },
+      "received_at": 1796555100,
+      "cutoff": 1796554800
+    }
+  ],
+  "failure_receipts": [],
+  "incomplete_attempts": [],
+  "capture_tree_bytes": 2038265,
+  "filesystem_available_bytes": 2008048553984,
+  "local_received_at": "2026-12-06T11:05:47.487973+00:00",
+  "inspection_started_at": "2026-12-06T11:05:46.852342+00:00",
+  "inspector_sha256": "9f79c2907d473f4f939a07816e0c8d6f64845a97429284721639ca1852a90848",
+  "mutations": [],
+  "provider_requests": 0,
+  "capture_invocations": 0
+}

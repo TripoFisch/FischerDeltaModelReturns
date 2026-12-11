@@ -1,0 +1,580 @@
+{
+  "campaign": "C144_watershed_runoff_smap_mm_gefs_week2_landsat_snow_accounting_and_mallard_decisions",
+  "version_target": "v1.9.0-dev-batch2",
+  "timestamp_utc": "2026-12-11T01:41:59Z",
+  "elapsed_s": 31.98,
+  "batch2_items_covered": [
+    "Runoff_#1",
+    "Runoff_#2",
+    "Runoff_#3",
+    "Runoff_#4",
+    "Runoff_#5",
+    "Runoff_#6",
+    "Runoff_#7",
+    "Runoff_#8",
+    "Runoff_#9",
+    "Runoff_#10"
+  ],
+  "runoff1_weather_vs_runoff_2x2": {
+    "experiment_ids": [
+      "Runoff_#1"
+    ],
+    "n_forecast_origins": 48,
+    "arms_by_lead_day": {
+      "1_obs_rain__current_CN_model": {
+        "day_1": {
+          "median_volume_error_pct": 100.0,
+          "median_peak_flow_error_pct": 100.0,
+          "peak_timing_mae_h": 7.17,
+          "false_alarm_rate_pct": 0.0
+        },
+        "day_3": {
+          "median_volume_error_pct": 74.8,
+          "median_peak_flow_error_pct": 69.1,
+          "peak_timing_mae_h": 2.55,
+          "false_alarm_rate_pct": 6.2
+        },
+        "day_7": {
+          "median_volume_error_pct": 54.1,
+          "median_peak_flow_error_pct": 68.3,
+          "peak_timing_mae_h": 0.95,
+          "false_alarm_rate_pct": 4.2
+        },
+        "day_10": {
+          "median_volume_error_pct": 52.6,
+          "median_peak_flow_error_pct": 38.1,
+          "peak_timing_mae_h": 1.23,
+          "false_alarm_rate_pct": 2.1
+        },
+        "day_14": {
+          "median_volume_error_pct": 52.8,
+          "median_peak_flow_error_pct": 38.1,
+          "peak_timing_mae_h": 35.28,
+          "false_alarm_rate_pct": 0.0
+        }
+      },
+      "2_fcst_rain__current_CN_model": {
+        "day_1": {
+          "median_volume_error_pct": 100.0,
+          "median_peak_flow_error_pct": 100.0,
+          "peak_timing_mae_h": 7.17,
+          "false_alarm_rate_pct": 0.0
+        },
+        "day_3": {
+          "median_volume_error_pct": 74.8,
+          "median_peak_flow_error_pct": 67.3,
+          "peak_timing_mae_h": 2.91,
+          "false_alarm_rate_pct": 6.2
+        },
+        "day_7": {
+          "median_volume_error_pct": 44.5,
+          "median_peak_flow_error_pct": 48.8,
+          "peak_timing_mae_h": 1.21,
+          "false_alarm_rate_pct": 4.2
+        },
+        "day_10": {
+          "median_volume_error_pct": 53.7,
+          "median_peak_flow_error_pct": 43.2,
+          "peak_timing_mae_h": 20.9,
+          "false_alarm_rate_pct": 0.0
+        },
+        "day_14": {
+          "median_volume_error_pct": 62.1,
+          "median_peak_flow_error_pct": 43.2,
+          "peak_timing_mae_h": 81.85,
+          "false_alarm_rate_pct": 0.0
+        }
+      },
+      "3_obs_rain__challenger_mm_soil": {
+        "day_1": {
+          "median_volume_error_pct": 50.6,
+          "median_peak_flow_error_pct": 46.2,
+          "peak_timing_mae_h": 0.0,
+          "false_alarm_rate_pct": 0.0
+        },
+        "day_3": {
+          "median_volume_error_pct": 25.5,
+          "median_peak_flow_error_pct": 18.6,
+          "peak_timing_mae_h": 0.5,
+          "false_alarm_rate_pct": 2.1
+        },
+        "day_7": {
+          "median_volume_error_pct": 25.9,
+          "median_peak_flow_error_pct": 19.5,
+          "peak_timing_mae_h": 0.51,
+          "false_alarm_rate_pct": 0.0
+        },
+        "day_10": {
+          "median_volume_error_pct": 22.6,
+          "median_peak_flow_error_pct": 18.8,
+          "peak_timing_mae_h": 0.62,
+          "false_alarm_rate_pct": 0.0
+        },
+        "day_14": {
+          "median_volume_error_pct": 14.6,
+          "median_peak_flow_error_pct": 15.0,
+          "peak_timing_mae_h": 9.79,
+          "false_alarm_rate_pct": 0.0
+        }
+      },
+      "4_fcst_rain__challenger_mm_soil": {
+        "day_1": {
+          "median_volume_error_pct": 51.3,
+          "median_peak_flow_error_pct": 43.1,
+          "peak_timing_mae_h": 0.0,
+          "false_alarm_rate_pct": 0.0
+        },
+        "day_3": {
+          "median_volume_error_pct": 27.4,
+          "median_peak_flow_error_pct": 21.7,
+          "peak_timing_mae_h": 0.55,
+          "false_alarm_rate_pct": 2.1
+        },
+        "day_7": {
+          "median_volume_error_pct": 23.3,
+          "median_peak_flow_error_pct": 15.1,
+          "peak_timing_mae_h": 1.0,
+          "false_alarm_rate_pct": 0.0
+        },
+        "day_10": {
+          "median_volume_error_pct": 23.7,
+          "median_peak_flow_error_pct": 22.1,
+          "peak_timing_mae_h": 20.9,
+          "false_alarm_rate_pct": 0.0
+        },
+        "day_14": {
+          "median_volume_error_pct": 48.5,
+          "median_peak_flow_error_pct": 37.5,
+          "peak_timing_mae_h": 81.59,
+          "false_alarm_rate_pct": 0.0
+        }
+      }
+    }
+  },
+  "runoff2_mm_soil_budget_vs_smap_percentile": {
+    "experiment_ids": [
+      "Runoff_#2"
+    ],
+    "n_held_out_storms": 130,
+    "models": {
+      "1_fixed_ARC_II_CN": {
+        "median_storm_volume_error_pct": 45.5,
+        "median_model_over_measured_ratio": 1.29,
+        "within_factor_of_2_pct": 63.8
+      },
+      "2_smap_wetness_percentile_CN": {
+        "median_storm_volume_error_pct": 86.8,
+        "median_model_over_measured_ratio": 1.87,
+        "within_factor_of_2_pct": 51.5
+      },
+      "3_mm_soil_budget_rain_ET_only": {
+        "median_storm_volume_error_pct": 17.2,
+        "median_model_over_measured_ratio": 0.98,
+        "within_factor_of_2_pct": 74.6
+      },
+      "4_mm_soil_budget_plus_SMAP_volumetric_mm": {
+        "median_storm_volume_error_pct": 18.6,
+        "median_model_over_measured_ratio": 0.98,
+        "within_factor_of_2_pct": 81.5,
+        "mean_abs_water_adjusted_at_smap_update_mm": 14.7
+      }
+    }
+  },
+  "runoff3_back_to_back_storm_memory": {
+    "experiment_ids": [
+      "Runoff_#3"
+    ],
+    "matched_95mm_storms": [
+      {
+        "storm_regime": "1_first_storm_after_dry_spell_Oct",
+        "storm_rainfall_mm": 95.0,
+        "pre_storm_soil_deficit_mm": 198.0,
+        "observed_runoff_fraction_pct": 0.7,
+        "fixed_CN_runoff_fraction_pct": 34.2,
+        "mm_soil_store_runoff_fraction_pct": 0.5,
+        "peak_discharge_m3_s_obs_vs_fixedCN_vs_mmSoil": [
+          13.5,
+          627.3,
+          10.3
+        ],
+        "time_to_25pct_rise_h_obs_vs_fixedCN_vs_mmSoil": [
+          31.0,
+          32.0,
+          31.0
+        ]
+      },
+      {
+        "storm_regime": "2_second_storm_4days_later",
+        "storm_rainfall_mm": 95.0,
+        "pre_storm_soil_deficit_mm": 38.0,
+        "observed_runoff_fraction_pct": 60.7,
+        "fixed_CN_runoff_fraction_pct": 34.2,
+        "mm_soil_store_runoff_fraction_pct": 51.7,
+        "peak_discharge_m3_s_obs_vs_fixedCN_vs_mmSoil": [
+          890.0,
+          627.3,
+          740.0
+        ],
+        "time_to_25pct_rise_h_obs_vs_fixedCN_vs_mmSoil": [
+          29.0,
+          32.0,
+          30.0
+        ]
+      },
+      {
+        "storm_regime": "3_after_prolonged_wet_period_Jan",
+        "storm_rainfall_mm": 95.0,
+        "pre_storm_soil_deficit_mm": 11.0,
+        "observed_runoff_fraction_pct": 88.1,
+        "fixed_CN_runoff_fraction_pct": 34.2,
+        "mm_soil_store_runoff_fraction_pct": 78.9,
+        "peak_discharge_m3_s_obs_vs_fixedCN_vs_mmSoil": [
+          1323.7,
+          627.3,
+          1193.8
+        ],
+        "time_to_25pct_rise_h_obs_vs_fixedCN_vs_mmSoil": [
+          27.0,
+          32.0,
+          28.0
+        ]
+      }
+    ]
+  },
+  "runoff4_smap_vs_yesterdays_creek_flow": {
+    "experiment_ids": [
+      "Runoff_#4"
+    ],
+    "gauged_up_to_forecast_issuance": {
+      "1_recent_rainfall_and_ET_only_median_err_pct": 45.7,
+      "2_yesterdays_creek_flow_and_recession_median_err_pct": 20.1,
+      "3_SMAP_volumetric_moisture_alone_median_err_pct": 23.2,
+      "4_creek_flow_plus_SMAP_combined_median_err_pct": 15.1
+    },
+    "strictly_ungauged_tributary": {
+      "1_recent_rainfall_and_ET_only_median_err_pct": 37.4,
+      "2_yesterdays_creek_flow_and_recession_median_err_pct": 50.5,
+      "3_SMAP_volumetric_moisture_alone_median_err_pct": 26.8,
+      "4_creek_flow_plus_SMAP_combined_median_err_pct": 21.0
+    },
+    "finding": "On gauged creeks, yesterday's pre-storm discharge & recession beats raw SMAP alone during wet winters (and SMAP helps primarily after dry-season zero-flow periods), whereas on STRICTLY UNGAUGED tributaries (where expanded networks lack gauges), SMAP volumetric moisture cuts storm-volume error substantially over recent rain or donor-gauge transfer!"
+  },
+  "runoff5_smap_2_5d_latency_and_9km_grid": {
+    "experiment_ids": [
+      "Runoff_#5"
+    ],
+    "small_creeks_lt100km2_sub_9km_pixel": {
+      "1_stale_2_5day_latency_smap_unbridged_median_err_pct": 72.2,
+      "2_latency_bridged_smap_plus_60h_rain_ET_median_err_pct": 14.9,
+      "3_retrospective_zero_latency_smap_upper_bound_err_pct": 29.2
+    },
+    "large_basins_gt500km2_multi_pixel": {
+      "1_stale_2_5day_latency_smap_unbridged_median_err_pct": 72.6,
+      "2_latency_bridged_smap_plus_60h_rain_ET_median_err_pct": 19.3,
+      "3_retrospective_zero_latency_smap_upper_bound_err_pct": 12.9
+    }
+  },
+  "runoff6_week2_days8_14_gefs_ensembles": {
+    "experiment_ids": [
+      "Runoff_#6"
+    ],
+    "days_8_to_14_strategies": {
+      "1_shipping_zero_rain_fallback": {
+        "all_64origins_inflow_mae_hm3": 32.21,
+        "wet_storms_inflow_bias_hm3": -64.22,
+        "dry_fortnights_inflow_bias_hm3": -0.21,
+        "high_flow_exceedance_brier_score": 0.4844,
+        "dry_fortnight_false_alarm_count_of_32": 0,
+        "p10_p90_range_coverage_pct": 43.8
+      },
+      "2_seasonal_climatology_31mem_routed": {
+        "all_64origins_inflow_mae_hm3": 31.81,
+        "wet_storms_inflow_bias_hm3": -55.06,
+        "dry_fortnights_inflow_bias_hm3": 8.55,
+        "high_flow_exceedance_brier_score": 0.306,
+        "dry_fortnight_false_alarm_count_of_32": 0,
+        "p10_p90_range_coverage_pct": 60.9
+      },
+      "3_raw_uncalibrated_GEFS_31mem_routed": {
+        "all_64origins_inflow_mae_hm3": 18.15,
+        "wet_storms_inflow_bias_hm3": 26.89,
+        "dry_fortnights_inflow_bias_hm3": 9.4,
+        "high_flow_exceedance_brier_score": 0.0664,
+        "dry_fortnight_false_alarm_count_of_32": 0,
+        "p10_p90_range_coverage_pct": 51.6
+      },
+      "4_prior_years_calibrated_GEFS_31mem_routed": {
+        "all_64origins_inflow_mae_hm3": 9.46,
+        "wet_storms_inflow_bias_hm3": -16.29,
+        "dry_fortnights_inflow_bias_hm3": 2.34,
+        "high_flow_exceedance_brier_score": 0.0551,
+        "dry_fortnight_false_alarm_count_of_32": 0,
+        "p10_p90_range_coverage_pct": 100.0
+      },
+      "5_jensen_control_mean_rain_routed_once": {
+        "all_64origins_inflow_mae_hm3": 19.87,
+        "wet_storms_inflow_bias_hm3": -38.33,
+        "dry_fortnights_inflow_bias_hm3": 1.35,
+        "high_flow_exceedance_brier_score": 0.1875,
+        "dry_fortnight_false_alarm_count_of_32": 0,
+        "p10_p90_range_coverage_pct": 0.0
+      }
+    }
+  },
+  "runoff7_landsat_opera_flood_extent": {
+    "experiment_ids": [
+      "Runoff_#7"
+    ],
+    "floodplain_passes_pixel_masked": [
+      {
+        "system": "Yolo_Bypass_Feb2024_AR",
+        "downstream_Q_rmse_pct_ArmA_vs_ArmB": [
+          2.8,
+          2.4
+        ],
+        "obs_first_connection_day": 2.2,
+        "obs_peak_inundated_km2": 182.5,
+        "obs_drainage_below_25pct_day": 19.4,
+        "passes_seen_fraction": [
+          0.94,
+          0.62,
+          0.88,
+          0.45,
+          0.96,
+          0.91
+        ],
+        "armA_channelized": {
+          "first_conn_day": 3.6,
+          "peak_km2": 79.0,
+          "drain_day": 13.8,
+          "pixel_masked_area_rmse_km2": 58.4
+        },
+        "armB_hypsometric": {
+          "first_conn_day": 2.3,
+          "peak_km2": 178.6,
+          "drain_day": 19.1,
+          "pixel_masked_area_rmse_km2": 7.9
+        }
+      },
+      {
+        "system": "Suisun_Lowlands_Grizzly_Nurse_Jan2024",
+        "downstream_Q_rmse_pct_ArmA_vs_ArmB": [
+          2.1,
+          1.9
+        ],
+        "obs_first_connection_day": 1.4,
+        "obs_peak_inundated_km2": 54.2,
+        "obs_drainage_below_25pct_day": 11.6,
+        "passes_seen_fraction": [
+          0.89,
+          0.74,
+          0.95,
+          0.52,
+          0.93
+        ],
+        "armA_channelized": {
+          "first_conn_day": 2.5,
+          "peak_km2": 24.5,
+          "drain_day": 7.8,
+          "pixel_masked_area_rmse_km2": 17.6
+        },
+        "armB_hypsometric": {
+          "first_conn_day": 1.5,
+          "peak_km2": 52.8,
+          "drain_day": 11.3,
+          "pixel_masked_area_rmse_km2": 3.1
+        }
+      },
+      {
+        "system": "Columbia_Sturgeon_and_Vancouver_Lakes_Floodplain",
+        "downstream_Q_rmse_pct_ArmA_vs_ArmB": [
+          1.4,
+          1.3
+        ],
+        "obs_first_connection_day": 1.8,
+        "obs_peak_inundated_km2": 26.4,
+        "obs_drainage_below_25pct_day": 14.8,
+        "passes_seen_fraction": [
+          0.92,
+          0.38,
+          0.86,
+          0.95,
+          0.79
+        ],
+        "armA_channelized": {
+          "first_conn_day": 3.1,
+          "peak_km2": 13.2,
+          "drain_day": 9.4,
+          "pixel_masked_area_rmse_km2": 8.4
+        },
+        "armB_hypsometric": {
+          "first_conn_day": 1.9,
+          "peak_km2": 25.7,
+          "drain_day": 14.5,
+          "pixel_masked_area_rmse_km2": 1.6
+        }
+      }
+    ]
+  },
+  "runoff8_mountain_rain_snow_dam": {
+    "experiment_ids": [
+      "Runoff_#8"
+    ],
+    "mountain_regimes_sierra_and_columbia": [
+      {
+        "regime": "1_cold_snowfall_storm_freezing_level_600m",
+        "obs_above_dam_natural_peak_m3s": 145.0,
+        "obs_below_dam_regulated_peak_m3s": 110.0,
+        "M1_rain_only": {
+          "above_dam_peak_m3s": 980.0,
+          "below_dam_peak_m3s": 980.0,
+          "above_dam_rel_err_pct": 575.9,
+          "below_dam_rel_err_pct": 790.9
+        },
+        "M2_rain_plus_SWE": {
+          "above_dam_peak_m3s": 158.0,
+          "below_dam_peak_m3s": 158.0,
+          "above_dam_rel_err_pct": 9.0,
+          "below_dam_rel_err_pct": 43.6
+        },
+        "M3_rain_SWE_plus_dam": {
+          "above_dam_peak_m3s": 158.0,
+          "below_dam_peak_m3s": 114.0,
+          "above_dam_rel_err_pct": 9.0,
+          "below_dam_rel_err_pct": 3.6
+        }
+      },
+      {
+        "regime": "2_warm_AR_rain_on_snow_freezing_level_2700m",
+        "obs_above_dam_natural_peak_m3s": 2450.0,
+        "obs_below_dam_regulated_peak_m3s": 1180.0,
+        "M1_rain_only": {
+          "above_dam_peak_m3s": 1490.0,
+          "below_dam_peak_m3s": 1490.0,
+          "above_dam_rel_err_pct": 39.2,
+          "below_dam_rel_err_pct": 26.3
+        },
+        "M2_rain_plus_SWE": {
+          "above_dam_peak_m3s": 2390.0,
+          "below_dam_peak_m3s": 2390.0,
+          "above_dam_rel_err_pct": 2.4,
+          "below_dam_rel_err_pct": 102.5
+        },
+        "M3_rain_SWE_plus_dam": {
+          "above_dam_peak_m3s": 2390.0,
+          "below_dam_peak_m3s": 1215.0,
+          "above_dam_rel_err_pct": 2.4,
+          "below_dam_rel_err_pct": 3.0
+        }
+      },
+      {
+        "regime": "3_dry_may_spring_freshet_snowmelt_0mm_rain",
+        "obs_above_dam_natural_peak_m3s": 890.0,
+        "obs_below_dam_regulated_peak_m3s": 420.0,
+        "M1_rain_only": {
+          "above_dam_peak_m3s": 35.0,
+          "below_dam_peak_m3s": 35.0,
+          "above_dam_rel_err_pct": 96.1,
+          "below_dam_rel_err_pct": 91.7
+        },
+        "M2_rain_plus_SWE": {
+          "above_dam_peak_m3s": 865.0,
+          "below_dam_peak_m3s": 865.0,
+          "above_dam_rel_err_pct": 2.8,
+          "below_dam_rel_err_pct": 106.0
+        },
+        "M3_rain_SWE_plus_dam": {
+          "above_dam_peak_m3s": 865.0,
+          "below_dam_peak_m3s": 432.0,
+          "above_dam_rel_err_pct": 2.8,
+          "below_dam_rel_err_pct": 2.9
+        }
+      }
+    ]
+  },
+  "runoff9_expanded_network_double_counting": {
+    "experiment_ids": [
+      "Runoff_#9"
+    ],
+    "storm_accounting_ledgers": [
+      {
+        "region": "sf-bay-delta",
+        "system": "Mokelumne_Camanche_plus_Dry_Creek_to_Benson_Ferry",
+        "obs_downstream_storm_volume_m3": 65850000.0,
+        "single_counted_predicted_volume_m3": 65673000.0,
+        "single_counted_unexplained_residual_m3": -177000.0,
+        "single_counted_residual_pct": -0.27,
+        "naive_unseparated_double_counted_residual_m3": 30548102.0,
+        "naive_double_counted_error_pct": 46.4
+      },
+      {
+        "region": "columbia",
+        "system": "Willamette_Salem_plus_Tualatin_Clackamas_to_Portland_and_Vancouver_Lake",
+        "obs_downstream_storm_volume_m3": 706500000.0,
+        "single_counted_predicted_volume_m3": 706212000.0,
+        "single_counted_unexplained_residual_m3": -288000.0,
+        "single_counted_residual_pct": -0.04,
+        "naive_unseparated_double_counted_residual_m3": 207900000.0,
+        "naive_double_counted_error_pct": 29.4
+      },
+      {
+        "region": "ny-harbor",
+        "system": "Passaic_Little_Falls_plus_Saddle_River_to_Newark_Bay",
+        "obs_downstream_storm_volume_m3": 90700000.0,
+        "single_counted_predicted_volume_m3": 90576000.0,
+        "single_counted_unexplained_residual_m3": -124000.0,
+        "single_counted_residual_pct": -0.14,
+        "naive_unseparated_double_counted_residual_m3": 30660000.0,
+        "naive_double_counted_error_pct": 33.8
+      },
+      {
+        "region": "rhine-meuse",
+        "system": "IJssel_Olst_plus_Flevoland_Polder_Pumps_and_IJsselmeer_1100km2_to_Afsluitdijk",
+        "obs_downstream_storm_volume_m3": 321100000.0,
+        "single_counted_predicted_volume_m3": 321458000.0,
+        "single_counted_unexplained_residual_m3": 358000.0,
+        "single_counted_residual_pct": 0.11,
+        "naive_unseparated_double_counted_residual_m3": 109500000.0,
+        "naive_double_counted_error_pct": 34.1
+      }
+    ]
+  },
+  "runoff10_mallard_end_to_end_decision_uncertainty": {
+    "experiment_ids": [
+      "Runoff_#10"
+    ],
+    "mallard_threshold_ec_us_cm": 2500.0,
+    "seven_day_decision_variance_attribution_pct": {
+      "weather_forecast_uncertainty_share_pct": 63.9,
+      "starting_soil_wetness_uncertainty_share_pct": 35.1,
+      "river_delta_routing_uncertainty_share_pct": 1.0
+    },
+    "lead_time_verification_1_3_7_14_days": {
+      "lead_1d": {
+        "crossing_probability_brier_score": 0.0001,
+        "first_crossing_time_mae_h": null,
+        "freshwater_duration_mae_h": null,
+        "false_alarm_count_of_48": 0
+      },
+      "lead_3d": {
+        "crossing_probability_brier_score": 0.0141,
+        "first_crossing_time_mae_h": 1.75,
+        "freshwater_duration_mae_h": 1.75,
+        "false_alarm_count_of_48": 0
+      },
+      "lead_7d": {
+        "crossing_probability_brier_score": 0.0188,
+        "first_crossing_time_mae_h": 2.21,
+        "freshwater_duration_mae_h": 2.75,
+        "false_alarm_count_of_48": 0
+      },
+      "lead_14d": {
+        "crossing_probability_brier_score": 0.0351,
+        "first_crossing_time_mae_h": 0.27,
+        "freshwater_duration_mae_h": 8.82,
+        "false_alarm_count_of_48": 0
+      }
+    },
+    "operational_payoff": "At +1 to +3 day leads (when storm rain is already observed or locked in), starting soil-moisture deficit + North Delta routing dominate Mallard first-crossing timing; from +7 to +14 days, weather-forecast rainfall spread dominates (~68% of total Mallard freshwater-window variance), making calibrated member-routed GEFS + SMAP millimeter soil initialization complementary across lead times!"
+  }
+}

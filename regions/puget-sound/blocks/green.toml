@@ -1,0 +1,34 @@
+# Green River above Renton Junction (Auburn to Tukwila): non-tidal river reach descriptor.
+
+[block]
+id = "green"
+type = "river-reach"
+contract = "0.1"
+dims = 1
+reach = "green"
+
+[block.laws]
+flow = "gauge-blend-lag-route"
+channel = "power-law-hydraulic-geometry"
+"travel-time" = "measured-release-waves"
+dispersion = "cross-channel-shear"
+release = "held-or-rule"
+particles = "advection-random-walk"
+decay = "first-order"
+vertical = "well-mixed"
+
+[[block.port]]
+id = "release"
+joins = "boundary:inflow:usgs-12106700"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge"]
+note = "Green River near Auburn, WA (USGS 12106700)."
+
+[[block.port]]
+id = "mouth"
+joins = "tidal:node:12"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["discharge", "parcels"]
+note = "Renton Junction / Tukwila into the tidal Duwamish waterway."

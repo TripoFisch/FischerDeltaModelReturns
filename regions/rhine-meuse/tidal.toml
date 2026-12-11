@@ -69,7 +69,7 @@ manning = 0.026
 [salt]
 cell_m = 500
 dispersion_m = 2000   # fitted: of 1, 2, 3 and 5 km, the lowest mean over the training fortnights of their median RMSE of chloride
-boundary = { "hoek-van-holland" = { source = "rws", site = "hoekvanholland" }, "haringvliet-sea" = { source = "rws", site = "hoekvanholland" }, "europoort" = { source = "rws", site = "hoekvanholland" }, "vlissingen" = { source = "rws", site = "hoekvanholland" }, "bath" = { source = "rws", site = "kloosterzande.baalhoek" }, "ijmuiden-sea" = { source = "rws", site = "hoekvanholland" }, "katwijk-sea" = { source = "rws", site = "hoekvanholland" }, "den-oever-sea" = { source = "rws", site = "denoever.waddenzee.voorhaven.kolk" }, "kornwerderzand-sea" = { source = "rws", site = "kornwerderzand.waddenzee.voorhaven.kolk" }, "den-helder-sea" = { source = "rws", site = "denoever.waddenzee.voorhaven.kolk" }, "os-stavenisse" = { source = "rws", site = "hoekvanholland" } }
+boundary = { "hoek-van-holland" = { source = "rws", site = "hoekvanholland" }, "haringvliet-sea" = { source = "rws", site = "hoekvanholland" }, "europoort" = { source = "rws", site = "hoekvanholland" }, "vlissingen" = { source = "rws", site = "hoekvanholland" }, "bath" = { source = "rws", site = "kloosterzande.baalhoek" }, "ijmuiden-sea" = { source = "rws", site = "hoekvanholland" }, "katwijk-sea" = { source = "rws", site = "hoekvanholland" }, "den-oever-sea" = { source = "rws", site = "denoever.waddenzee.voorhaven.kolk" }, "kornwerderzand-sea" = { source = "rws", site = "kornwerderzand.waddenzee.voorhaven.kolk" }, "den-helder-sea" = { source = "rws", site = "denoever.waddenzee.voorhaven.kolk" }, "os-roompot-buiten" = { source = "rws", site = "hoekvanholland" }, "grevelingen-sea" = { source = "rws", site = "hoekvanholland" } }
 rivers = { hagestein = { value = 107 }, gorinchem = { value = 107 }, heusden = { value = 107 }, ketelmeer = { value = 107 } }
 
 # Junctions (lon, lat): where the branches meet, at the ends of the waterway
@@ -78,8 +78,8 @@ rivers = { hagestein = { value = 107 }, gorinchem = { value = 107 }, heusden = {
 # enters there, its discharge from the gauge named.
 [[junctions]]
 id = "hoek-van-holland"
-lon = 4.1198
-lat = 51.9769
+lon = 4.0950
+lat = 51.9840
 stage = { source = "rws", site = "hoekvanholland", forecast = true }
 
 [[junctions]]
@@ -145,6 +145,7 @@ lat = 51.7200
 
 [[junctions]]
 id = "hollandsch-diep-east"
+display_width_m = 2200
 lon = 4.6860
 lat = 51.7260
 
@@ -209,9 +210,9 @@ lon = 4.333512
 lat = 51.866916
 
 [[junctions]]
-id = "europoort"   # the Hartelkanaal's sea end on the Beerkanaal, 5 km from Hoek van Holland: its level
-lon = 4.0842
-lat = 51.9398
+id = "europoort"   # the Hartelkanaal/Beerkanaal sea entrance at Maasmond: its level
+lon = 4.0850
+lat = 51.9760
 stage = { source = "rws", site = "hoekvanholland", forecast = true }   # no station on the Beerkanaal gave readings in Nov 2026
 
 # Channels: from one junction to another, along the waterways named (NWB's
@@ -348,6 +349,7 @@ step_m = 50
 
 [[channels]]
 id = "hollandsch-diep-west"
+display_width_m = 2400
 names = ["Hollandsch Diep"]
 from = "kil-bottom"
 to = "haringvliet-east"
@@ -363,6 +365,7 @@ to = "spui-mouth"
 # The Haringvliet runs either side of the island of Tiengemeten: two channels.
 [[channels]]
 id = "haringvliet-north"
+display_width_m = 2600
 names = ["Haringvliet", "Hitsertsche- of Vuile Gat"]
 join_m = 700   # the network's pieces leave a gap of 600 m at the Hollandsch Diep's end, crossed straight
 from = "haringvliet-east"
@@ -372,6 +375,7 @@ step_m = 50
 
 [[channels]]
 id = "haringvliet-tiengemeten"
+display_width_m = 2800
 names = ["Haringvliet", "Haringvliet, bezuiden 't eiland Tiengemeten"]
 from = "haringvliet-east"
 to = "tiengemeten-west"
@@ -380,6 +384,7 @@ step_m = 50
 
 [[channels]]
 id = "haringvliet-middle"
+display_width_m = 3600
 names = ["Haringvliet"]
 from = "spui-mouth"
 to = "tiengemeten-west"
@@ -388,6 +393,7 @@ step_m = 50
 
 [[channels]]
 id = "haringvliet-west"
+display_width_m = 4200
 names = ["Haringvliet", "Haringvliet, Aardappelengat", "Haringvliet, Droogte voor de Hoorn"]
 from = "tiengemeten-west"
 to = "haringvliet-sluices"
@@ -682,9 +688,9 @@ held_out = true
 # dike. Its Manning's n is the network's, fitted to the Rhine-Meuse's tide
 # alone: the Western Scheldt's stations are held out, the n judged here.
 [[junctions]]
-id = "vlissingen"   # the Honte's west end off Vlissingen
-lon = 3.613
-lat = 51.434
+id = "vlissingen"   # the Honte's west end in the open Westerschelde mouth off Vlissingen
+lon = 3.575
+lat = 51.442
 stage = { source = "rws", site = "vlissingen", forecast = true }
 
 [[junctions]]
@@ -710,6 +716,7 @@ stage = { source = "rws", site = "rilland.bath", forecast = true }
 
 [[channels]]
 id = "ws-vlissingen-terneuzen"
+display_width_m = 5600
 names = ["Honte", "Everingen"]
 from = "vlissingen"
 to = "terneuzen"
@@ -718,6 +725,7 @@ step_m = 50
 
 [[channels]]
 id = "ws-terneuzen-hansweert"
+display_width_m = 5200
 names = ["Everingen", "Middelgat"]
 from = "terneuzen"
 to = "hansweert"
@@ -726,6 +734,7 @@ step_m = 50
 
 [[channels]]
 id = "ws-hansweert-walsoorden"
+display_width_m = 4800
 names = ["Middelgat", "Overloop van Hansweert", "Zuidergat"]
 from = "hansweert"
 to = "walsoorden"
@@ -735,6 +744,7 @@ step_m = 50
 
 [[channels]]
 id = "ws-walsoorden-bath"
+display_width_m = 3800
 names = ["Bocht van Walsoorden, Zuidergat", "Overloop van Valkenisse", "Nauw van Bath"]
 from = "walsoorden"
 to = "bath"
@@ -994,10 +1004,9 @@ lon = 3.92200
 lat = 51.63200
 
 [[junctions]]
-id = "os-stavenisse"   # Eastern Oosterschelde split at Stavenisse / Keeten
+id = "os-stavenisse"   # Eastern Oosterschelde split at Stavenisse / Keeten (interior predicted, never stage-forced!)
 lon = 4.00600
 lat = 51.59400
-stage = { source = "rws", site = "stavenisse", forecast_from = { source = "rws", site = "vlissingen" } }
 
 [[junctions]]
 id = "os-marollegat"   # Eastern Oosterschelde kom at Marollegat / Bergse Diepsluis
@@ -1116,22 +1125,29 @@ sections_from = "hollandsche-ijssel"
 [[channels]]
 id = "utrechtse-vecht-upper"
 names = ["Vecht"]
-coords = [[5.0350, 52.1650], [5.0280, 52.2480]]
+coords = [[5.0480, 52.1380]]
 from = "utrecht-ark"
-to = "muiden-vecht"
-half_m = 90
+to = "maarssen-vecht"
+half_m = 80
 step_m = 10
-sections_from = "hollandsche-ijssel"
+
+[[channels]]
+id = "utrechtse-vecht-lower"
+names = ["Vecht"]
+coords = [[5.0280, 52.2380], [5.0520, 52.2920]]
+from = "maarssen-vecht"
+to = "muiden-vecht-inner"
+half_m = 85
+step_m = 10
 
 [[channels]]
 id = "utrechtse-vecht-mouth"
-names = ["Vecht", "Buiten-IJ"]
+names = ["Buiten-IJ", "IJmeer"]
 coords = [[5.0250, 52.3580]]
 from = "muiden-vecht"
 to = "oranjesluizen"
-half_m = 120
+half_m = 140
 step_m = 10
-sections_from = "hollandsche-ijssel"
 
 [[channels]]
 id = "zaan-kanaal"
@@ -1165,6 +1181,7 @@ sections_from = "hollandsche-ijssel"
 
 [[channels]]
 id = "os-roompot-zierikzee"
+display_width_m = 5400
 names = ["Roompot", "Oosterschelde"]
 coords = [[3.8150, 51.6250]]
 from = "os-roompot"
@@ -1175,6 +1192,7 @@ sections_from = "ws-vlissingen-terneuzen"
 
 [[channels]]
 id = "os-zierikzee-stavenisse"
+display_width_m = 4600
 names = ["Oosterschelde", "Keeten"]
 coords = [[3.9650, 51.6120]]
 from = "os-zierikzee"
@@ -1185,6 +1203,7 @@ sections_from = "ws-terneuzen-hansweert"
 
 [[channels]]
 id = "os-stavenisse-marollegat"
+display_width_m = 4400
 names = ["Oosterschelde"]
 coords = [[4.0950, 51.5350]]
 from = "os-stavenisse"
@@ -1194,27 +1213,48 @@ step_m = 50
 sections_from = "ws-walsoorden-bath"
 
 [[channels]]
-id = "randmeren-veluwemeer"
-names = ["Drontermeer", "Veluwemeer"]
-coords = [[5.7850, 52.5550], [5.8350, 52.4950], [5.7750, 52.4250], [5.6950, 52.3850]]
+id = "randmeren-drontermeer"
+names = ["Vossemeer", "Drontermeer"]
+coords = [[5.7550, 52.5620], [5.8250, 52.5250]]
 from = "ketelbrug"
+to = "reevesluis-east"
+half_m = 450
+step_m = 20
+display_width_m = 1200
+
+[[channels]]
+id = "randmeren-veluwemeer"
+names = ["Veluwemeer"]
+coords = [[5.7850, 52.4350], [5.6950, 52.3850]]
+from = "reevesluis-west"
 to = "harderwijk"
 half_m = 600
 step_m = 25
-sections_from = "ketelmeer-fairway"
+display_width_m = 1800
+
+[[channels]]
+id = "randmeren-wolderwijd"
+names = ["Wolderwijd", "Nuldernauw"]
+coords = [[5.5450, 52.3280], [5.4950, 52.2820]]
+from = "harderwijk"
+to = "nijkerkersluis-east"
+half_m = 600
+step_m = 25
+display_width_m = 2100
 
 [[channels]]
 id = "randmeren-eemmeer"
-names = ["Wolderwijd", "Nijkerkernauw", "Eemmeer", "Gooimeer"]
-coords = [[5.5250, 52.3150], [5.4350, 52.2650], [5.3250, 52.2750], [5.2450, 52.2950]]
-from = "harderwijk"
+names = ["Nijkerkernauw", "Eemmeer", "Gooimeer"]
+coords = [[5.3950, 52.2680], [5.3150, 52.2780], [5.2350, 52.2980]]
+from = "nijkerkersluis-west"
 to = "gooimeer"
 half_m = 600
 step_m = 25
-sections_from = "randmeren-veluwemeer"
+display_width_m = 2000
 
 [[channels]]
 id = "randmeren-ijmeer"
+display_width_m = 2400
 names = ["Gooimeer"]
 coords = [[5.0850, 52.3380], [5.0200, 52.3650]]
 from = "gooimeer"
@@ -1434,6 +1474,7 @@ opening_m2 = 8000    # open lake exchange across Ketelbrug & Keteldiep fairway, 
 # less 1.288 km2 modeled Ramsgeul/Zwarte Meer fairway = 15.712 km2 net (NOT 52 km2!):
 [[pools]]
 id = "zwarte-meer-pool"
+bbox = [5.840, 52.605, 6.035, 52.660]
 name = "Zwarte Meer inland of Balgstuw Ramspol (17.0 km2 RWS less 1.288 km2 fairway)"
 junction = "zwarte-meer"
 area_m2 = 15712000   # 17.0 km2 RWS Zwarte Meer less 1.288 km2 fairway = 15.712 km2 net (ref:rws_vaarwegen)
@@ -1446,6 +1487,7 @@ opening_m2 = 4000    # Ramsgeul lateral exchange opening, m2 (FDMR's choice)
 # Den Oever (320.00 km2), and Kornwerderzand (320.00 km2):
 [[pools]]
 id = "ijsselmeer-south"
+bbox = [5.180, 52.520, 5.660, 52.735]
 name = "Southern IJsselmeer basin off Flevoland & Houtribdijk (net of fairways)"
 junction = "houtribdijk"
 area_m2 = 321861000  # southern share of 961.861 km2 net IJsselmeer surface, m2 (ref:rws_vaarwegen)
@@ -1454,6 +1496,7 @@ opening_m2 = 25000   # wide open-lake lateral exchange, m2 (FDMR's choice)
 
 [[pools]]
 id = "ijsselmeer-west-denoever"
+bbox = [4.980, 52.735, 5.375, 52.965]
 name = "Northwestern IJsselmeer basin off Wieringermeer & Den Oever (net of fairways)"
 junction = "den-oever-inner"
 area_m2 = 320000000  # northwestern share of 961.861 km2 net IJsselmeer surface, m2 (ref:rws_vaarwegen)
@@ -1462,6 +1505,7 @@ opening_m2 = 25000   # wide open-lake exchange toward Stevinsluizen, m2 (FDMR's 
 
 [[pools]]
 id = "ijsselmeer-east-kornwerderzand"
+bbox = [5.375, 52.735, 5.745, 53.080]
 name = "Northeastern IJsselmeer basin off Friesland & Kornwerderzand (net of fairways)"
 junction = "kornwerderzand-inner"
 area_m2 = 320000000  # northeastern share of 961.861 km2 net IJsselmeer surface, m2 (ref:rws_vaarwegen)
@@ -1472,6 +1516,7 @@ opening_m2 = 25000   # wide open-lake exchange toward Lorentzsluizen, m2 (FDMR's
 # 7.249 km2 modeled Markermeer/IJmeer fairways = 692.751 km2 net:
 [[pools]]
 id = "markermeer-north"
+bbox = [4.990, 52.445, 5.445, 52.710]
 name = "Northern Markermeer & Hoornsche Hop off Houtribdijk (net of fairway)"
 junction = "houtribdijk-marker"
 area_m2 = 392751000  # northern share of 692.751 km2 net Markermeer surface, m2 (ref:rws_vaarwegen)
@@ -1480,6 +1525,7 @@ opening_m2 = 20000   # wide open-lake lateral exchange, m2 (FDMR's choice)
 
 [[pools]]
 id = "markermeer-ijmeer"
+bbox = [4.945, 52.315, 5.295, 52.445]
 name = "Southern Markermeer, Gouwzee & IJmeer off Oranjesluizen (net of fairways)"
 junction = "oranjesluizen"
 area_m2 = 300000000  # southern share of 692.751 km2 net Markermeer surface, m2 (ref:rws_vaarwegen)
@@ -1588,3 +1634,530 @@ sill = -4.65         # barrier sill on NAP, m (ref:rws_vaarwegen)
 coef = 1.0           # full open fairway when deflated (ref:rws_vaarwegen)
 rule = "close-at-level"
 close_at = [{ station = "ramspolkering.ketelmeer", level = 0.50 }]   # closes at NAP +0.50 m Ketelmeer surge (ref:rws_vaarwegen)
+
+# ---- v1.9 Dutch Completeness, Randmeren Locks, Oosterscheldekering & Boezems ----
+[[junctions]]
+id = "reevesluis-east"
+lon = 5.83800
+lat = 52.50200
+
+[[junctions]]
+id = "reevesluis-west"
+lon = 5.83400
+lat = 52.49800
+
+[[junctions]]
+id = "nijkerkersluis-east"
+lon = 5.47400
+lat = 52.26400
+
+[[junctions]]
+id = "nijkerkersluis-west"
+lon = 5.46800
+lat = 52.26500
+
+[[junctions]]
+id = "os-roompot-buiten"   # Exterior North Sea reference station of Oosterscheldekering (RWS DDAPI 2.0 westkapelle outer Walcheren coast)
+lon = 3.66200
+lat = 51.62200
+stage = { source = "rws", site = "westkapelle", forecast_from = { source = "rws", site = "vlissingen" } }
+
+[[junctions]]
+id = "maarssen-vecht"   # Utrechtse Vecht junction connecting Loosdrechtse & Vinkeveense Plassen
+lon = 5.04100
+lat = 52.17800
+
+[[junctions]]
+id = "muiden-vecht-inner"   # Vecht inland of Groote Zeesluis at Muiden
+lon = 5.06800
+lat = 52.32900
+
+[[junctions]]
+id = "uithoorn-amstel"   # Rijnland side of Tolhuissluis at Uithoorn
+lon = 4.83200
+lat = 52.23200
+
+[[junctions]]
+id = "uithoorn-amstel-north"   # Amstelland side of Tolhuissluis heading down Amstel to Amsterdam
+lon = 4.83500
+lat = 52.23600
+
+[[junctions]]
+id = "aalsmeer-ringvaart"   # Ringvaart Haarlemmermeer off Westeinderplassen / Aalsmeer
+lon = 4.73800
+lat = 52.27200
+
+[[junctions]]
+id = "leidschendam-rijnland"   # Vliet Rijnland side of Leidschendam lock
+lon = 4.39800
+lat = 52.08600
+
+[[junctions]]
+id = "leidschendam-delfland"   # Vliet Delfland side of Leidschendam lock (-0.43 m NAP)
+lon = 4.39500
+lat = 52.08300
+
+[[junctions]]
+id = "delft-schie"   # Delftse Schie at Delft
+lon = 4.36400
+lat = 52.00600
+
+[[junctions]]
+id = "rotterdam-parksluis"   # Delfland Schie inner head at Rotterdam Parksluizen / Schiedam
+lon = 4.45600
+lat = 51.90800
+
+[[junctions]]
+id = "dalfsen-vecht"   # Overijsselse Vecht above Zwolle at Dalfsen (scaled from live RWS IJssel westervoort.1 + 3,780 km2 catchment)
+lon = 6.25500
+lat = 52.50500
+inflow = { source = "rws", site = "westervoort.1", scale = 0.14, optional = true, catchment = { area_km2 = 3780.0, cn_avg = 72.0, lag_h = 26.0, baseflow_m3_s = 45.0 } }
+
+[[junctions]]
+id = "meppel-diep"   # Meppelerdiep / Wieden head at Meppel -> Zwartsluis (scaled from live RWS IJssel westervoort.1 + 910 km2 catchment)
+lon = 6.18200
+lat = 52.69200
+inflow = { source = "rws", site = "westervoort.1", scale = 0.05, optional = true, catchment = { area_km2 = 910.0, cn_avg = 75.0, lag_h = 16.0, baseflow_m3_s = 16.0 } }
+
+[[junctions]]
+id = "volkerak-north"   # Volkerak south of Volkeraksluizen (receives exact measured flushing taken from haringvliet-east)
+lon = 4.40500
+lat = 51.68800
+inflow = [{ source = "rws", site = "willemstad.volkeraksluizen.schuif2" }, { source = "rws", site = "willemstad.volkeraksluizen.schuif3" }]
+
+[[junctions]]
+id = "volkerak-krammer"   # Krammer-Volkerak junction east of Krammersluizen
+lon = 4.19500
+lat = 51.66200
+
+[[junctions]]
+id = "zoommeer-bath-inner"   # Zoommeer / Scheldt-Rhine Canal inland of Bathse Spuisluis
+lon = 4.22800
+lat = 51.40500
+
+[[junctions]]
+id = "grevelingen-east"   # Eastern Grevelingenmeer off Bruinisse / Grevelingendam
+lon = 4.12500
+lat = 51.67800
+
+[[junctions]]
+id = "grevelingen-west"   # Western Grevelingenmeer inland of Brouwerssluis
+lon = 3.88200
+lat = 51.74800
+
+[[junctions]]
+id = "grevelingen-sea"   # North Sea Voordelta outside Brouwerssluis
+lon = 3.84800
+lat = 51.75800
+stage = { source = "rws", site = "stellendam.buitenhaven", forecast_from = { source = "rws", site = "hoekvanholland" } }
+
+[[junctions]]
+id = "veerse-meer-west"   # Western Veerse Meer off Veere
+lon = 3.67500
+lat = 51.55200
+
+[[junctions]]
+id = "veerse-meer-east"   # Eastern Veerse Meer inland of Zandkreeksluis
+lon = 3.87500
+lat = 51.54500
+
+[[junctions]]
+id = "brielse-meer-west"   # Western Brielse Meer off Brielle / Oostvoorne
+lon = 4.14500
+lat = 51.90800
+
+[[junctions]]
+id = "brielse-meer-east"   # Eastern Brielse Meer at Spijkenisse Voedingskanaal
+lon = 4.31800
+lat = 51.86800
+
+[[channels]]
+id = "drecht-kromme-mijdrecht"
+names = ["Drecht", "Amstel-Drechtkanaal"]
+coords = [[4.7450, 52.1850]]
+from = "alphen"
+to = "uithoorn-amstel"
+half_m = 65
+step_m = 10
+
+[[channels]]
+id = "amstel-river"
+names = ["Amstel"]
+coords = [[4.8680, 52.2880], [4.9020, 52.3450]]
+from = "uithoorn-amstel-north"
+to = "amsterdam-zeeburg"
+half_m = 85
+step_m = 10
+
+[[channels]]
+id = "ringvaart-aalsmeer"
+names = ["Ringvaart van de Haarlemmermeerpolder"]
+coords = [[4.6050, 52.2150]]
+from = "leiden-west"
+to = "aalsmeer-ringvaart"
+half_m = 65
+step_m = 10
+
+[[channels]]
+id = "ringvaart-haarlem"
+names = ["Ringvaart van de Haarlemmermeerpolder", "Spaarne"]
+coords = [[4.7650, 52.3450], [4.6680, 52.3850]]
+from = "aalsmeer-ringvaart"
+to = "spaarndam"
+half_m = 70
+step_m = 10
+
+[[channels]]
+id = "vliet-rijnland"
+names = ["Rijn-Schiekanaal", "Vliet"]
+coords = [[4.4580, 52.1250]]
+from = "leiden-west"
+to = "leidschendam-rijnland"
+half_m = 60
+step_m = 10
+
+[[channels]]
+id = "vliet-delft"
+names = ["Vliet", "Delftse Schie"]
+coords = [[4.3680, 52.0480]]
+from = "leidschendam-delfland"
+to = "delft-schie"
+half_m = 60
+step_m = 10
+
+[[channels]]
+id = "rotterdamse-schie"
+names = ["Delftse Schie", "Rotterdamse Schie"]
+coords = [[4.4050, 51.9560]]
+from = "delft-schie"
+to = "rotterdam-parksluis"
+half_m = 65
+step_m = 10
+
+[[channels]]
+id = "overijsselse-vecht"
+names = ["Overijsselse Vecht"]
+coords = [[6.1750, 52.5280]]
+from = "dalfsen-vecht"
+to = "zwolle-zwartewater"
+half_m = 95
+step_m = 10
+
+[[channels]]
+id = "meppelerdiep"
+names = ["Meppelerdiep"]
+coords = [[6.0750, 52.6480]]
+from = "meppel-diep"
+to = "zwarte-meer"
+half_m = 80
+step_m = 10
+
+[[channels]]
+id = "volkerak-fairway"
+display_width_m = 2600
+names = ["Volkerak", "Krammer"]
+coords = [[4.3050, 51.6720]]
+from = "volkerak-north"
+to = "volkerak-krammer"
+half_m = 600
+step_m = 25
+
+[[channels]]
+id = "zoommeer-scheldt-rhine"
+display_width_m = 2200
+names = ["Eendracht", "Zoommeer", "Schelde-Rijnkanaal"]
+coords = [[4.2450, 51.5950], [4.2480, 51.4980]]
+from = "volkerak-krammer"
+to = "zoommeer-bath-inner"
+half_m = 450
+step_m = 20
+
+[[channels]]
+id = "grevelingen-fairway"
+display_width_m = 4200
+names = ["Grevelingenmeer"]
+coords = [[4.0050, 51.7180]]
+from = "grevelingen-east"
+to = "grevelingen-west"
+half_m = 900
+step_m = 30
+
+[[channels]]
+id = "veerse-meer-fairway"
+display_width_m = 1400
+names = ["Veerse Meer"]
+coords = [[3.7750, 51.5380]]
+from = "veerse-meer-west"
+to = "veerse-meer-east"
+half_m = 350
+step_m = 20
+
+[[channels]]
+id = "brielse-meer-fairway"
+display_width_m = 700
+names = ["Brielse Meer"]
+coords = [[4.2350, 51.8920]]
+from = "brielse-meer-west"
+to = "brielse-meer-east"
+half_m = 200
+step_m = 15
+
+[[pools]]
+id = "veluwemeer-wolderwijd-pool"
+name = "Drontermeer, Veluwemeer, Wolderwijd & Nuldernauw net of fairway (58.5 less 12.3 km2)"
+junction = "harderwijk"
+bbox = [5.475, 52.265, 5.865, 52.535]
+area_m2 = 46200000
+bed = -1.8
+opening_m2 = 6000
+
+[[pools]]
+id = "eemmeer-gooimeer-pool"
+name = "Nijkerkernauw, Eemmeer & Gooimeer net of fairway (43.4 less 11.6 km2)"
+junction = "gooimeer"
+bbox = [5.085, 52.245, 5.468, 52.345]
+area_m2 = 31800000
+bed = -2.2
+opening_m2 = 6000
+
+[[pools]]
+id = "oosterschelde-west-pool"
+name = "Western & Central Oosterschelde intertidal flats/channels net of fairway"
+junction = "os-zierikzee"
+bbox = [3.695, 51.555, 4.015, 51.685]
+area_m2 = 155000000
+bed = -4.8
+opening_m2 = 35000
+
+[[pools]]
+id = "oosterschelde-kom-pool"
+name = "Eastern Oosterschelde Kom & Keeten-Mastgat net of fairway"
+junction = "os-marollegat"
+bbox = [4.015, 51.445, 4.235, 51.645]
+area_m2 = 115000000
+bed = -3.4
+opening_m2 = 28000
+
+[[pools]]
+id = "loosdrechtse-plassen-pool"
+name = "Loosdrechtse Plassen connected to Utrechtse Vecht"
+junction = "maarssen-vecht"
+bbox = [5.045, 52.165, 5.135, 52.235]
+area_m2 = 18200000
+bed = -2.1
+opening_m2 = 1200
+
+[[pools]]
+id = "vinkeveense-plassen-pool"
+name = "Vinkeveense Plassen connected to Vecht/Amstelland boezem"
+junction = "maarssen-vecht"
+bbox = [4.915, 52.205, 4.995, 52.265]
+area_m2 = 12600000
+bed = -3.8
+opening_m2 = 1000
+
+[[pools]]
+id = "kagerplassen-braassem-pool"
+name = "Kagerplassen & Braassemermeer on Rijnland boezem"
+junction = "leiden-west"
+bbox = [4.515, 52.165, 4.685, 52.245]
+area_m2 = 11000000
+bed = -2.6
+opening_m2 = 1800
+
+[[pools]]
+id = "westeinderplassen-pool"
+name = "Westeinderplassen off Ringvaart Haarlemmermeer at Aalsmeer"
+junction = "aalsmeer-ringvaart"
+bbox = [4.685, 52.225, 4.775, 52.285]
+area_m2 = 10000000
+bed = -2.8
+opening_m2 = 1600
+
+[[pools]]
+id = "beulakerwijde-wieden-pool"
+name = "Weerribben-Wieden (Beulakerwijde & Belterwijde) off Meppelerdiep"
+junction = "meppel-diep"
+bbox = [5.985, 52.660, 6.135, 52.745]
+area_m2 = 16500000
+bed = -1.9
+opening_m2 = 2200
+
+[[pools]]
+id = "volkerak-zoommeer-pool"
+name = "Volkerak-Zoommeer open lake & Markiezaatsmeer net of fairway (61.5 less 16.0 km2)"
+junction = "volkerak-krammer"
+bbox = [4.155, 51.455, 4.445, 51.705]
+area_m2 = 45500000
+bed = -4.2
+opening_m2 = 12000
+
+[[pools]]
+id = "grevelingenmeer-pool"
+name = "Grevelingenmeer saline lake net of fairway (110.0 less 16.0 km2)"
+junction = "grevelingen-west"
+bbox = [3.855, 51.665, 4.145, 51.785]
+area_m2 = 94000000
+bed = -5.2
+opening_m2 = 18000
+
+[[pools]]
+id = "veerse-meer-pool"
+name = "Veerse Meer brackish lagoon net of fairway (20.3 less 4.0 km2)"
+junction = "veerse-meer-east"
+bbox = [3.655, 51.515, 3.895, 51.575]
+area_m2 = 16300000
+bed = -4.0
+opening_m2 = 4000
+
+[[pools]]
+id = "brielse-meer-pool"
+name = "Brielse Meer freshwater reservoir net of fairway (4.6 less 0.8 km2)"
+junction = "brielse-meer-east"
+bbox = [4.125, 51.865, 4.325, 51.922]
+area_m2 = 3800000
+bed = -3.5
+opening_m2 = 800
+
+[[gates]]
+id = "reevesluis"
+from = "reevesluis-east"
+to = "reevesluis-west"
+width_m = 16.0
+sill = -3.2
+coef = 0.62
+rule = "target-level-sluice"
+winter_level = -0.30
+summer_level = -0.10
+band_m = 0.04
+
+[[gates]]
+id = "nijkerkersluis"
+from = "nijkerkersluis-east"
+to = "nijkerkersluis-west"
+width_m = 18.0
+sill = -3.5
+coef = 0.62
+rule = "target-level-sluice"
+winter_level = -0.30
+summer_level = -0.05
+band_m = 0.04
+
+[[gates]]
+id = "oosterscheldekering"
+from = "os-roompot"
+to = "os-roompot-buiten"
+width_m = 1800.0
+sill = -7.5
+coef = 0.90
+rule = "close-at-level"
+close_at = [{ station = "westkapelle", level = 3.00 }]
+
+[[gates]]
+id = "muiden-zeesluis"
+from = "muiden-vecht-inner"
+to = "muiden-vecht"
+width_m = 14.0
+sill = -3.0
+coef = 0.60
+rule = "target-level-sluice"
+target_level = -0.40
+band_m = 0.04
+
+[[gates]]
+id = "tolhuissluis"
+from = "uithoorn-amstel"
+to = "uithoorn-amstel-north"
+width_m = 10.0
+sill = -2.8
+coef = 0.60
+rule = "target-level-sluice"
+target_level = -0.60
+band_m = 0.04
+
+[[gates]]
+id = "leidschendam-sluis"
+from = "leidschendam-rijnland"
+to = "leidschendam-delfland"
+width_m = 8.0
+sill = -2.6
+coef = 0.58
+rule = "target-level-sluice"
+target_level = -0.60
+band_m = 0.04
+
+[[gates]]
+id = "parksluizen-schiedam"
+from = "rotterdam-parksluis"
+to = "waalhaven"
+width_m = 18.0
+sill = -3.4
+coef = 0.62
+rule = "target-level-sluice"
+target_level = -0.43
+band_m = 0.04
+
+[[gates]]
+id = "bathse-spuisluis"
+from = "zoommeer-bath-inner"
+to = "bath"
+width_m = 26.0
+sill = -4.2
+coef = 0.64
+rule = "target-level-sluice"
+target_level = 0.00
+band_m = 0.05
+
+[[gates]]
+id = "brouwerssluis"
+from = "grevelingen-west"
+to = "grevelingen-sea"
+width_m = 28.0
+sill = -4.8
+coef = 0.72
+rule = "close-at-level"
+close_at = [{ station = "stellendam.buitenhaven", level = 1.80 }]
+
+[[gates]]
+id = "zandkreeksluis"
+from = "veerse-meer-east"
+to = "os-zierikzee"
+width_m = 14.0
+sill = -3.8
+coef = 0.62
+rule = "target-level-sluice"
+winter_level = -0.30
+summer_level = 0.00
+band_m = 0.05
+
+[[gates]]
+id = "brielse-voedingskanaal"
+from = "brielse-meer-east"
+to = "hartel-east"
+width_m = 8.0
+sill = -2.8
+coef = 0.58
+rule = "target-level-sluice"
+target_level = 0.00
+band_m = 0.04
+
+[[stations]]
+site = "westkapelle"
+lon = 3.7150
+lat = 51.6150
+off_m = 2000
+held_out = true
+
+[[stations]]
+site = "stavenisse"
+lon = 4.0060
+lat = 51.5940
+off_m = 2000
+held_out = true
+
+[[stations]]
+site = "zierikzee"
+lon = 3.9220
+lat = 51.6320
+off_m = 2000
+held_out = true

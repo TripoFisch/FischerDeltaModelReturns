@@ -1,0 +1,90 @@
+{
+  "activated": true,
+  "activated_at": "2026-12-06T08:03:24.004737+00:00",
+  "active_config_sha256": "0e9017b00994e5d68a577fe7c5a7beb8b58bec6c24ec4c01714b6878f3bde701",
+  "archive_bytes": 160707564,
+  "archive_header": {
+    "bounds": [
+      -124.4,
+      44.8,
+      -121.85,
+      46.45
+    ],
+    "center": [
+      -123.125,
+      45.625,
+      0
+    ],
+    "maxzoom": 15,
+    "minzoom": 0,
+    "tile_compression": "gzip",
+    "tile_type": "mvt"
+  },
+  "archive_sha256": "37d151dbf942cb2b1debcc0da55607d5c16c29b63500c0ba078fcc9807ef04c3",
+  "build_config_sha256": "0e9017b00994e5d68a577fe7c5a7beb8b58bec6c24ec4c01714b6878f3bde701",
+  "build_manifest_sha256": "4e45d24649809f69bf05008dd7971eaa7927137dca7a757684ac0554335772f2",
+  "configuration_bytes_changed": false,
+  "coverage": {
+    "basemap_bbox": [
+      -124.4,
+      44.8,
+      -121.85,
+      46.45
+    ],
+    "clearance_km": {
+      "east": 8.516365152123527,
+      "north": 19.83230973013209,
+      "south": 16.111388760277645,
+      "west": 24.365412935225027
+    },
+    "distance_method": "spherical degree distances; longitude uses most poleward model latitude",
+    "geometry": [
+      {
+        "bbox": [
+          -124.083,
+          45.3576,
+          -121.9608,
+          46.271644
+        ],
+        "file": "tidal.json",
+        "points": 1338,
+        "sha256": "9c5d6e8d774dbba8bd84421a1d14ab2cb5b2cbeb49557126d260d0bc374d196e"
+      },
+      {
+        "bbox": [
+          -123.07555,
+          44.944893,
+          -122.611501,
+          45.358268
+        ],
+        "file": "willamette.json",
+        "points": 435,
+        "sha256": "e91a733dbc99b9c7c091a217f8719f1f7a8d4fb2f62a741468807e9e54e10f97"
+      }
+    ],
+    "minimum_margin_km": 5.0,
+    "model_bbox": [
+      -124.083,
+      44.944893,
+      -121.9608,
+      46.271644
+    ],
+    "status": "pass"
+  },
+  "main_verification": {
+    "checked_bytes": 2660245908,
+    "checked_files": 4578,
+    "policy": "exact-main-ancestry-and-source-bytes",
+    "repository": "TripoFisch/FischerDeltaModelReturns",
+    "source_commit": "48d8caff4752a5bdccb03a6e1ed72ba873e3e92b",
+    "verified_at": "2026-12-06T08:03:21.256525+00:00",
+    "verified_main": "48d8caff4752a5bdccb03a6e1ed72ba873e3e92b"
+  },
+  "prepared_at": "20261206T080324.004200Z",
+  "previous_archive": "/srv/fdmr-data/basemap/previous/columbia-20261206T080324.004200Z.pmtiles",
+  "published_geometry": "/srv/fdmr-data/publish/columbia/20261206T0700Z/geometry",
+  "recipe_policy": "exact region, bounds, maxzoom and generator source; unrelated configuration may change",
+  "region": "columbia",
+  "schema": 1,
+  "status": "activated"
+}

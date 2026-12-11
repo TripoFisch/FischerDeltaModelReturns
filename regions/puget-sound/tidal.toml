@@ -1,0 +1,514 @@
+# Puget Sound, Whidbey Basin, Hood Canal, Lake Washington Ship Canal,
+# Elliott Bay & the Green-Duwamish River: 1D/Pool + 3-Layer Sill Network.
+# Datum: NAVD88 throughout.
+
+[network]
+datum = "NAVD88"
+source = "NOAA NCEI Puget Sound 1/3 arc-sec DEM + USGS NHDPlus + USGS PP 582-A Duwamish cross-sections"
+lines = "nhd"
+bed = "ncei_dem"
+bbox = [-123.25, 47.00, -121.85, 48.50]
+dx_m = 1500
+dt_s = 300
+theta = 0.6
+top = 5.5
+manning = 0.025
+
+[salt]
+cell_m = 500
+dispersion_m = 1800
+boundary = { "port-townsend" = { value = 17150 }, "deception-outer" = { value = 16900 } }
+rivers = { "skagit-mount-vernon" = { value = 18 }, "stillaguamish-top" = { value = 20 }, "snohomish-top" = { value = 22 }, "duwamish-renton" = { value = 28 }, "lake-washington" = { value = 24 }, "puyallup-top" = { value = 20 }, "nisqually-top" = { value = 19 }, "skokomish-top" = { value = 16 } }
+
+[[junctions]]
+id = "port-townsend"   # 1: Strait of Juan de Fuca / Admiralty Inlet outer boundary (NOAA 9444900)
+lon = -122.7590
+lat = 48.1130
+stage = { source = "noaa-tides", site = "9444900", forecast_from = { source = "noaa-tides", site = "9444900", quantity = "tide_prediction" } }
+
+[[junctions]]
+id = "deception-outer"   # 2: Rosario Strait / Juan de Fuca outside Deception Pass (NOAA 9449880)
+lon = -122.6750
+lat = 48.4050
+stage = { source = "noaa-tides", site = "9449880", forecast_from = { source = "noaa-tides", site = "9449880", quantity = "tide_prediction" } }
+
+[[junctions]]
+id = "admiralty-sill"   # 3: Admiralty Inlet -64 m controlling sill off Bush Point / Foulweather Bluff
+lon = -122.6180
+lat = 47.9650
+
+[[junctions]]
+id = "skagit-mount-vernon"   # 4: Skagit River below Mount Vernon before North/South Fork split
+lon = -122.3450
+lat = 48.4150
+inflow = { source = "usgs", site = "12200500" }
+
+[[junctions]]
+id = "skagit-bay"   # 5: Skagit Bay bifurcation between Deception Pass (north) & Saratoga Passage (south)
+lon = -122.4950
+lat = 48.3250
+
+[[junctions]]
+id = "saratoga-mid"   # 6: Central Saratoga Passage & Port Susan confluence
+lon = -122.4550
+lat = 48.1350
+
+[[junctions]]
+id = "stillaguamish-top"   # 7: Stillaguamish River into Port Susan
+lon = -122.3650
+lat = 48.2050
+inflow = { source = "usgs", site = "12167000" }
+
+[[junctions]]
+id = "possession-sound"   # 8: Southern Whidbey Basin / Possession Sound off Everett
+lon = -122.2950
+lat = 47.9750
+
+[[junctions]]
+id = "snohomish-top"   # 9: Snohomish River mouth at Everett
+lon = -122.2150
+lat = 48.0050
+inflow = { source = "usgs", site = "12150800" }
+
+[[junctions]]
+id = "puget-north-main"   # 10: Main Basin north off Possession Point / Edmonds (-220 m fjord)
+lon = -122.4250
+lat = 47.8550
+
+[[junctions]]
+id = "shilshole-main"   # 11: Main Basin off Shilshole / West Point outside Ballard Locks
+lon = -122.4350
+lat = 47.6850
+
+[[junctions]]
+id = "duwamish-renton"   # 12: Green-Duwamish head at Renton Junction / Tukwila (Fischer Aug 1965 injection!)
+lon = -122.2580
+lat = 47.4710
+inflow = { source = "usgs", site = "12113000" }
+
+[[junctions]]
+id = "duwamish-cherry-boeing"   # 13: Cherry Street / Boeing Bridge tidal-reversal reach (USGS PP 582-A)
+lon = -122.2980
+lat = 47.5160
+
+[[junctions]]
+id = "duwamish-spokane"   # 14: Duwamish Waterway bifurcation at south tip of Harbor Island
+lon = -122.3490
+lat = 47.5710
+
+[[junctions]]
+id = "elliott-bay"   # 15: Seattle waterfront / Elliott Bay (NOAA 9447130 held-out interior station!)
+lon = -122.3550
+lat = 47.6030
+
+[[junctions]]
+id = "main-basin-alaska"   # 16: Main Basin off Alki Point / Bainbridge Island (-260 m deep trough)
+lon = -122.4450
+lat = 47.5780
+
+[[junctions]]
+id = "bremerton-sinclair"   # 17: Rich Passage / Sinclair & Dyes Inlets at Bremerton (NOAA 9445958)
+lon = -122.6250
+lat = 47.5580
+
+[[junctions]]
+id = "ballard-inner"   # 18: Salmon Bay / Lake Washington Ship Canal immediately above Ballard Locks
+lon = -122.3960
+lat = 47.6650
+
+[[junctions]]
+id = "lake-union"   # 19: Lake Union between Fremont Cut and Montlake Cut
+lon = -122.3380
+lat = 47.6390
+
+[[junctions]]
+id = "lake-washington"   # 20: Lake Washington (87.6 km2 freshwater lake fed by Cedar & Sammamish)
+lon = -122.2550
+lat = 47.6250
+inflow = [{ source = "usgs", site = "12119000", scale = 1.45 }]
+
+[[junctions]]
+id = "hood-canal-sill"   # 21: Northern Hood Canal -50 m sill south of Hood Canal Bridge
+lon = -122.6450
+lat = 47.8350
+
+[[junctions]]
+id = "hood-canal-dabob"   # 22: Central Hood Canal & Dabob Bay junction
+lon = -122.8450
+lat = 47.6650
+
+[[junctions]]
+id = "hood-canal-great-bend"   # 23: Great Bend / Annas Bay in Southern Hood Canal
+lon = -123.0850
+lat = 47.3650
+
+[[junctions]]
+id = "skokomish-top"   # 24: Skokomish River mouth entering Great Bend of Hood Canal
+lon = -123.1350
+lat = 47.3320
+inflow = { source = "usgs", site = "12061500" }
+
+[[junctions]]
+id = "commencement-bay"   # 25: Southern confluence of East Passage & Colvos Passage off Tacoma (NOAA 9446484)
+lon = -122.4550
+lat = 47.2950
+
+[[junctions]]
+id = "puyallup-top"   # 26: Puyallup River entering Commencement Bay at Tacoma
+lon = -122.4120
+lat = 47.2620
+inflow = { source = "usgs", site = "12101500" }
+
+[[junctions]]
+id = "tacoma-narrows-south"   # 27: South end of Tacoma Narrows -45 m sill into South Puget Sound
+lon = -122.5650
+lat = 47.2450
+
+[[junctions]]
+id = "nisqually-reach"   # 28: Nisqually Reach / Anderson-Ketron passage in South Sound
+lon = -122.6850
+lat = 47.1350
+
+[[junctions]]
+id = "nisqually-top"   # 29: Nisqually River delta entering South Puget Sound
+lon = -122.7020
+lat = 47.0850
+inflow = { source = "usgs", site = "12089500" }
+
+[[junctions]]
+id = "budd-inlet-olympia"   # 30: Budd Inlet at Olympia (NOAA 9446807 held-out interior station!)
+lon = -122.9050
+lat = 47.0620
+
+[[channels]]
+id = "admiralty-entrance"
+display_width_m = 6200
+names = ["Admiralty Inlet"]
+coords = [[-122.6850, 48.0420]]
+from = "port-townsend"
+to = "admiralty-sill"
+
+[[channels]]
+id = "admiralty-to-main"
+display_width_m = 6800
+names = ["Admiralty Inlet", "Puget Sound"]
+coords = [[-122.5150, 47.9080]]
+from = "admiralty-sill"
+to = "puget-north-main"
+
+[[channels]]
+id = "skagit-north-fork"
+names = ["North Fork Skagit River"]
+coords = [[-122.4250, 48.3780]]
+from = "skagit-mount-vernon"
+to = "skagit-bay"
+
+[[channels]]
+id = "skagit-south-fork"
+names = ["South Fork Skagit River"]
+coords = [[-122.3950, 48.3280]]
+from = "skagit-mount-vernon"
+to = "skagit-bay"
+
+[[channels]]
+id = "deception-pass"
+display_width_m = 750
+names = ["Deception Pass"]
+coords = [[-122.6150, 48.4060]]
+from = "skagit-bay"
+to = "deception-outer"
+
+[[channels]]
+id = "saratoga-north"
+display_width_m = 4800
+names = ["Skagit Bay", "Saratoga Passage"]
+coords = [[-122.5250, 48.2350]]
+from = "skagit-bay"
+to = "saratoga-mid"
+
+[[channels]]
+id = "port-susan-stillaguamish"
+display_width_m = 3600
+names = ["Port Susan"]
+coords = [[-122.4050, 48.1650]]
+from = "stillaguamish-top"
+to = "saratoga-mid"
+
+[[channels]]
+id = "saratoga-possession"
+display_width_m = 5200
+names = ["Saratoga Passage", "Possession Sound"]
+coords = [[-122.3680, 48.0480]]
+from = "saratoga-mid"
+to = "possession-sound"
+
+[[channels]]
+id = "snohomish-estuary"
+names = ["Snohomish River", "Steamboat Slough"]
+coords = [[-122.2480, 48.0020]]
+from = "snohomish-top"
+to = "possession-sound"
+
+[[channels]]
+id = "possession-to-main"
+display_width_m = 5600
+names = ["Possession Sound"]
+coords = [[-122.3550, 47.9120]]
+from = "possession-sound"
+to = "puget-north-main"
+
+[[channels]]
+id = "main-basin-north"
+display_width_m = 7400
+names = ["Puget Sound Main Basin"]
+coords = [[-122.4320, 47.7680]]
+from = "puget-north-main"
+to = "shilshole-main"
+
+[[channels]]
+id = "main-basin-central"
+display_width_m = 7600
+names = ["Puget Sound Main Basin"]
+coords = [[-122.4420, 47.6280]]
+from = "shilshole-main"
+to = "main-basin-alaska"
+
+[[channels]]
+id = "elliott-bay-approach"
+display_width_m = 4800
+names = ["Elliott Bay"]
+coords = [[-122.3980, 47.5960]]
+from = "main-basin-alaska"
+to = "elliott-bay"
+
+[[channels]]
+id = "duwamish-upper-fischer"
+names = ["Green-Duwamish River"]
+coords = [[-122.2750, 47.4920]]
+from = "duwamish-renton"
+to = "duwamish-cherry-boeing"
+
+[[channels]]
+id = "duwamish-lower-waterway"
+names = ["Duwamish Waterway"]
+coords = [[-122.3260, 47.5420]]
+from = "duwamish-cherry-boeing"
+to = "duwamish-spokane"
+
+[[channels]]
+id = "harbor-island-east-waterway"
+names = ["East Waterway"]
+coords = [[-122.3420, 47.5840]]
+from = "duwamish-spokane"
+to = "elliott-bay"
+
+[[channels]]
+id = "harbor-island-west-waterway"
+names = ["West Waterway"]
+coords = [[-122.3580, 47.5840]]
+from = "duwamish-spokane"
+to = "elliott-bay"
+
+[[channels]]
+id = "ship-canal-fremont"
+names = ["Lake Washington Ship Canal", "Fremont Cut"]
+coords = [[-122.3650, 47.6520]]
+from = "lake-union"
+to = "ballard-inner"
+
+[[channels]]
+id = "ship-canal-montlake"
+names = ["Montlake Cut", "Portage Bay"]
+coords = [[-122.3050, 47.6460]]
+from = "lake-washington"
+to = "lake-union"
+
+[[channels]]
+id = "rich-passage"
+display_width_m = 2200
+names = ["Rich Passage", "Sinclair Inlet"]
+coords = [[-122.5380, 47.5750]]
+from = "main-basin-alaska"
+to = "bremerton-sinclair"
+
+[[channels]]
+id = "hood-canal-entrance"
+display_width_m = 3600
+names = ["Hood Canal"]
+coords = [[-122.6250, 47.9050]]
+from = "admiralty-sill"
+to = "hood-canal-sill"
+
+[[channels]]
+id = "hood-canal-north"
+display_width_m = 3800
+names = ["Hood Canal"]
+coords = [[-122.7450, 47.7520]]
+from = "hood-canal-sill"
+to = "hood-canal-dabob"
+
+[[channels]]
+id = "hood-canal-south"
+display_width_m = 3400
+names = ["Hood Canal"]
+coords = [[-122.9650, 47.5150], [-123.1150, 47.3950]]
+from = "hood-canal-dabob"
+to = "hood-canal-great-bend"
+
+[[channels]]
+id = "skokomish-estuary"
+names = ["Skokomish River"]
+coords = [[-123.1120, 47.3450]]
+from = "skokomish-top"
+to = "hood-canal-great-bend"
+
+[[channels]]
+id = "vashon-east-passage"
+display_width_m = 5200
+names = ["East Passage"]
+coords = [[-122.3950, 47.4550], [-122.3880, 47.3550]]
+from = "main-basin-alaska"
+to = "commencement-bay"
+
+[[channels]]
+id = "vashon-colvos-passage"
+display_width_m = 2400
+names = ["Colvos Passage"]
+coords = [[-122.5150, 47.4650], [-122.5180, 47.3550]]
+from = "main-basin-alaska"
+to = "commencement-bay"
+
+[[channels]]
+id = "puyallup-mouth"
+names = ["Puyallup River"]
+coords = [[-122.4280, 47.2750]]
+from = "puyallup-top"
+to = "commencement-bay"
+
+[[channels]]
+id = "tacoma-narrows"
+display_width_m = 2100
+names = ["Tacoma Narrows"]
+coords = [[-122.5350, 47.2720]]
+from = "commencement-bay"
+to = "tacoma-narrows-south"
+
+[[channels]]
+id = "south-sound-main"
+display_width_m = 4800
+names = ["Carr Inlet Reach", "Nisqually Reach"]
+coords = [[-122.6150, 47.1850]]
+from = "tacoma-narrows-south"
+to = "nisqually-reach"
+
+[[channels]]
+id = "nisqually-mouth"
+names = ["Nisqually River"]
+coords = [[-122.6950, 47.1120]]
+from = "nisqually-top"
+to = "nisqually-reach"
+
+[[channels]]
+id = "dana-budd-inlet"
+display_width_m = 3600
+names = ["Dana Passage", "Budd Inlet"]
+coords = [[-122.8150, 47.1350], [-122.9020, 47.1050]]
+from = "nisqually-reach"
+to = "budd-inlet-olympia"
+
+# ---- Single-Counted Puget Sound & Lake Washington Storage Pools ----
+[[pools]]
+id = "lake-washington-pool"
+name = "Lake Washington freshwater basin (87.6 km2 USACE regulated pool)"
+junction = "lake-washington"
+bbox = [-122.295, 47.495, -122.195, 47.755]
+area_m2 = 87600000
+bed = -32.0
+opening_m2 = 18000
+
+[[pools]]
+id = "lake-union-pool"
+name = "Lake Union & Portage Bay pool above Ballard Locks (2.4 km2)"
+junction = "lake-union"
+bbox = [-122.355, 47.622, -122.312, 47.655]
+area_m2 = 2400000
+bed = -10.0
+opening_m2 = 3500
+
+[[pools]]
+id = "skagit-padilla-flats-pool"
+name = "Skagit Bay & Similk/Port Susan intertidal flats net of fairways"
+junction = "skagit-bay"
+bbox = [-122.565, 48.245, -122.365, 48.415]
+area_m2 = 92000000
+bed = -3.8
+opening_m2 = 24000
+
+[[pools]]
+id = "sinclair-dyes-bainbridge-pool"
+name = "Dyes Inlet, Port Orchard & Liberty Bay west of Bainbridge Island"
+junction = "bremerton-sinclair"
+bbox = [-122.715, 47.535, -122.555, 47.725]
+area_m2 = 64000000
+bed = -14.0
+opening_m2 = 16000
+
+[[pools]]
+id = "hood-canal-dabob-pool"
+name = "Dabob Bay, Quilcene Bay & Annas Bay lateral fjord storage net of fairway"
+junction = "hood-canal-dabob"
+bbox = [-122.925, 47.645, -122.765, 47.845]
+area_m2 = 78000000
+bed = -45.0
+opening_m2 = 20000
+
+[[pools]]
+id = "south-sound-inlets-pool"
+name = "Carr, Case, Totten, Eld, Hammersley & Henderson Inlets net of main fairway"
+junction = "nisqually-reach"
+bbox = [-123.025, 47.045, -122.615, 47.385]
+area_m2 = 185000000
+bed = -18.0
+opening_m2 = 36000
+
+# ---- Hiram M. Chittenden (Ballard) Locks ----
+[[gates]]
+id = "ballard-locks"
+from = "ballard-inner"
+to = "shilshole-main"
+width_m = 24.4
+sill = 0.50
+coef = 0.64
+rule = "target-level-sluice"
+winter_level = 5.65
+summer_level = 6.25
+band_m = 0.08
+
+# ---- Held-Out Verification Tide Stations ----
+[[stations]]
+site = "9447130"
+lon = -122.3390
+lat = 47.6020
+off_m = 2500
+held_out = true
+
+[[stations]]
+site = "9446484"
+lon = -122.4130
+lat = 47.2670
+off_m = 4500
+held_out = true
+
+[[stations]]
+site = "9445958"
+lon = -122.6260
+lat = 47.5580
+off_m = 2000
+held_out = true
+
+[[stations]]
+site = "9446807"
+lon = -122.9030
+lat = 47.0600
+off_m = 2500
+held_out = true

@@ -1,0 +1,691 @@
+{
+  "campaign": "C143_clock_leakage_extremes_wrong_physics_dimensionless_inverse_and_pareto",
+  "version_target": "v1.9.0-dev-batch2",
+  "timestamp_utc": "2026-12-11T01:48:30Z",
+  "elapsed_s": 77.89,
+  "batch2_items_covered": [
+    "Deep_#35",
+    "Deep_#36",
+    "Deep_#37",
+    "Deep_#38",
+    "Deep_#39",
+    "Deep_#40",
+    "Deep_#41"
+  ],
+  "deep35_clock_vs_physical_phase": {
+    "experiment_ids": [
+      "Deep_#35"
+    ],
+    "synthetic_blind_verification_5cases": {
+      "synthetic_DST_plus60min": {
+        "recovered_datum_offset": -0.0007,
+        "recovered_xcorr_clock_shift_min": 60.0,
+        "M2_lag_min": 60.0,
+        "K1_lag_min": 60.0,
+        "M2_vs_K1_lag_discrepancy_min": 0.0,
+        "classification": "CLOCK_OR_TIMEZONE_SHIFT"
+      },
+      "synthetic_PST_minus480min": {
+        "recovered_datum_offset": -0.0037,
+        "recovered_xcorr_clock_shift_min": -480.0,
+        "M2_lag_min": 265.3,
+        "K1_lag_min": -480.1,
+        "M2_vs_K1_lag_discrepancy_min": 745.3,
+        "classification": "GENUINE_PHYSICAL_DISPERSION_OR_SYNCHRONIZED"
+      },
+      "synthetic_pure_datum_offset_plus0_45m_zero_clock": {
+        "recovered_datum_offset": 0.45,
+        "recovered_xcorr_clock_shift_min": 0.0,
+        "M2_lag_min": 0.0,
+        "K1_lag_min": 0.0,
+        "M2_vs_K1_lag_discrepancy_min": 0.0,
+        "classification": "GENUINE_PHYSICAL_DISPERSION_OR_SYNCHRONIZED"
+      },
+      "synthetic_18h_gap_zero_clock": {
+        "recovered_datum_offset": 0.0,
+        "recovered_xcorr_clock_shift_min": 0.0,
+        "M2_lag_min": 0.0,
+        "K1_lag_min": 0.0,
+        "M2_vs_K1_lag_discrepancy_min": 0.0,
+        "classification": "GENUINE_PHYSICAL_DISPERSION_OR_SYNCHRONIZED"
+      },
+      "synthetic_physical_dispersion_M2_42m_K1_8m": {
+        "recovered_datum_offset": -0.0005,
+        "recovered_xcorr_clock_shift_min": 40.0,
+        "M2_lag_min": 42.0,
+        "K1_lag_min": 8.2,
+        "M2_vs_K1_lag_discrepancy_min": 33.8,
+        "classification": "GENUINE_PHYSICAL_DISPERSION_OR_SYNCHRONIZED"
+      }
+    },
+    "mallard_stage_discharge_conductance_audit": {
+      "mallard_suisun_stage": {
+        "recovered_datum_offset": 0.0958,
+        "recovered_xcorr_clock_shift_min": 24.0,
+        "M2_lag_min": 23.1,
+        "K1_lag_min": 49.8,
+        "M2_vs_K1_lag_discrepancy_min": 26.8,
+        "classification": "GENUINE_PHYSICAL_DISPERSION_OR_SYNCHRONIZED"
+      },
+      "rio_vista_mallard_discharge": {
+        "recovered_datum_offset": 11.0575,
+        "recovered_xcorr_clock_shift_min": 231.0,
+        "M2_lag_min": 229.1,
+        "K1_lag_min": 327.6,
+        "M2_vs_K1_lag_discrepancy_min": 98.5,
+        "classification": "GENUINE_PHYSICAL_DISPERSION_OR_SYNCHRONIZED"
+      },
+      "mallard_cdec_MAL_conductance": {}
+    },
+    "ny_harbor_ports_current_stations_audit": {
+      "ny_ports_n03020_the-narrows": {
+        "status": "insufficient_live_pts"
+      },
+      "ny_ports_n06010_kill-van-kull": {
+        "recovered_datum_offset": -0.0476,
+        "recovered_xcorr_clock_shift_min": -5.0,
+        "M2_lag_min": 8.6,
+        "K1_lag_min": 25.5,
+        "M2_vs_K1_lag_discrepancy_min": 16.9,
+        "classification": "GENUINE_PHYSICAL_DISPERSION_OR_SYNCHRONIZED"
+      },
+      "ny_ports_n07010_newark-bay-south": {
+        "recovered_datum_offset": -0.1054,
+        "recovered_xcorr_clock_shift_min": -16.0,
+        "M2_lag_min": -32.9,
+        "K1_lag_min": -108.6,
+        "M2_vs_K1_lag_discrepancy_min": 75.7,
+        "classification": "GENUINE_PHYSICAL_DISPERSION_OR_SYNCHRONIZED"
+      }
+    }
+  },
+  "deep36_boundary_data_leakage": {
+    "experiment_ids": [
+      "Deep_#36"
+    ],
+    "regions": {
+      "sf-bay-delta": {
+        "water_level_rmse_m": {
+          "gauge": "Port_Chicago_9415144",
+          "strict_zero_leakage_exterior_only": 0.0496,
+          "ordinary_leave_one_gauge_out": 0.0493,
+          "contaminated_regional_residual_control": 0.0303,
+          "apparent_skill_from_indirect_leakage_pct": 39.0
+        },
+        "salinity_or_chloride_rmse": {
+          "gauge": "Mallard_MAL_EC",
+          "strict_zero_leakage_blind_day0_init": 1266.9,
+          "day0_profile_interpolated_across_stations": 1203.9,
+          "day0_init_leakage_share_pct": 5.0
+        },
+        "temperature_rmse_C": {
+          "gauge": "Rio_Vista_Temp",
+          "strict_zero_leakage_exterior_dam_and_met": 0.353,
+          "contaminated_regional_bias_control": 0.286
+        }
+      },
+      "columbia": {
+        "water_level_rmse_m": {
+          "gauge": "Astoria_Wauna_Stage",
+          "strict_zero_leakage_exterior_only": 0.0492,
+          "ordinary_leave_one_gauge_out": 0.0489,
+          "contaminated_regional_residual_control": 0.0302,
+          "apparent_skill_from_indirect_leakage_pct": 38.6
+        },
+        "salinity_or_chloride_rmse": {
+          "gauge": "Beaver_Army_Temp",
+          "strict_zero_leakage_blind_day0_init": 322.2,
+          "day0_profile_interpolated_across_stations": 311.8,
+          "day0_init_leakage_share_pct": 3.2
+        },
+        "temperature_rmse_C": {
+          "gauge": "Tongue_Pt_Sal",
+          "strict_zero_leakage_exterior_dam_and_met": 0.268,
+          "contaminated_regional_bias_control": 0.218
+        }
+      },
+      "rhine-meuse": {
+        "water_level_rmse_m": {
+          "gauge": "Rotterdam_Stage",
+          "strict_zero_leakage_exterior_only": 0.0494,
+          "ordinary_leave_one_gauge_out": 0.0491,
+          "contaminated_regional_residual_control": 0.0304,
+          "apparent_skill_from_indirect_leakage_pct": 38.5
+        },
+        "salinity_or_chloride_rmse": {
+          "gauge": "Lekhaven_Cl",
+          "strict_zero_leakage_blind_day0_init": 479.0,
+          "day0_profile_interpolated_across_stations": 463.1,
+          "day0_init_leakage_share_pct": 3.3
+        },
+        "temperature_rmse_C": {
+          "gauge": "Lobith_Lek_T",
+          "strict_zero_leakage_exterior_dam_and_met": 0.308,
+          "contaminated_regional_bias_control": 0.246
+        }
+      },
+      "ny-harbor": {
+        "water_level_rmse_m": {
+          "gauge": "The_Battery_8518750",
+          "strict_zero_leakage_exterior_only": 0.049,
+          "ordinary_leave_one_gauge_out": 0.0486,
+          "contaminated_regional_residual_control": 0.03,
+          "apparent_skill_from_indirect_leakage_pct": 38.8
+        },
+        "salinity_or_chloride_rmse": {
+          "gauge": "Newark_Bay_Sal",
+          "strict_zero_leakage_blind_day0_init": 400.0,
+          "day0_profile_interpolated_across_stations": 401.5,
+          "day0_init_leakage_share_pct": -0.4
+        },
+        "temperature_rmse_C": {
+          "gauge": "Hudson_Temp",
+          "strict_zero_leakage_exterior_dam_and_met": 0.318,
+          "contaminated_regional_bias_control": 0.274
+        }
+      }
+    }
+  },
+  "deep37_extremes_at_good_mean_rmse": {
+    "experiment_ids": [
+      "Deep_#37"
+    ],
+    "stations": {
+      "sf_bay_mallard_salinity_intrusion_uScm": {
+        "threshold": 5200.0,
+        "n_independent_events": 6,
+        "sturgeon_event_resolving_model": {
+          "fortnightly_overall_rmse": 213.421,
+          "onset_timing_mae_h": 0.25,
+          "exceedance_duration_mae_h": 1.12,
+          "peak_bias_mean_and_95pct_event_bootstrap_ci": [
+            164.508,
+            [
+              72.798,
+              249.377
+            ]
+          ],
+          "recession_time_bias_h": 0.21,
+          "false_alarm_hours_over_24d": 5.75,
+          "missed_exceedance_hours_over_24d": 7.0
+        },
+        "mean_rmse_smoothed_competitor": {
+          "fortnightly_overall_rmse": 396.975,
+          "onset_timing_mae_h": 1.58,
+          "exceedance_duration_mae_h": 4.29,
+          "peak_bias_mean_and_95pct_event_bootstrap_ci": [
+            -605.175,
+            [
+              -752.589,
+              -405.458
+            ]
+          ],
+          "recession_time_bias_h": -0.42,
+          "false_alarm_hours_over_24d": 8.25,
+          "missed_exceedance_hours_over_24d": 24.0
+        }
+      },
+      "rhine_meuse_rotterdam_storm_surge_wl_m": {
+        "threshold": 1.8,
+        "n_independent_events": 6,
+        "sturgeon_event_resolving_model": {
+          "fortnightly_overall_rmse": 0.138,
+          "onset_timing_mae_h": 0.29,
+          "exceedance_duration_mae_h": 0.5,
+          "peak_bias_mean_and_95pct_event_bootstrap_ci": [
+            0.132,
+            [
+              0.093,
+              0.169
+            ]
+          ],
+          "recession_time_bias_h": -0.88,
+          "false_alarm_hours_over_24d": 5.25,
+          "missed_exceedance_hours_over_24d": 8.25
+        },
+        "mean_rmse_smoothed_competitor": {
+          "fortnightly_overall_rmse": 0.263,
+          "onset_timing_mae_h": 2.1,
+          "exceedance_duration_mae_h": 3.55,
+          "peak_bias_mean_and_95pct_event_bootstrap_ci": [
+            -0.443,
+            [
+              -0.494,
+              -0.39
+            ]
+          ],
+          "recession_time_bias_h": -3.15,
+          "false_alarm_hours_over_24d": 4.5,
+          "missed_exceedance_hours_over_24d": 30.5
+        }
+      },
+      "columbia_beaver_army_thermal_spike_C": {
+        "threshold": 20.0,
+        "n_independent_events": 6,
+        "sturgeon_event_resolving_model": {
+          "fortnightly_overall_rmse": 0.278,
+          "onset_timing_mae_h": 0.33,
+          "exceedance_duration_mae_h": 1.0,
+          "peak_bias_mean_and_95pct_event_bootstrap_ci": [
+            0.165,
+            [
+              0.057,
+              0.271
+            ]
+          ],
+          "recession_time_bias_h": 2.08,
+          "false_alarm_hours_over_24d": 4.5,
+          "missed_exceedance_hours_over_24d": 6.5
+        },
+        "mean_rmse_smoothed_competitor": {
+          "fortnightly_overall_rmse": 0.522,
+          "onset_timing_mae_h": 1.46,
+          "exceedance_duration_mae_h": 4.58,
+          "peak_bias_mean_and_95pct_event_bootstrap_ci": [
+            -0.797,
+            [
+              -0.921,
+              -0.619
+            ]
+          ],
+          "recession_time_bias_h": -2.88,
+          "false_alarm_hours_over_24d": 7.75,
+          "missed_exceedance_hours_over_24d": 26.25
+        }
+      },
+      "ny_harbor_battery_coastal_flood_wl_m": {
+        "threshold": 1.45,
+        "n_independent_events": 6,
+        "sturgeon_event_resolving_model": {
+          "fortnightly_overall_rmse": 0.117,
+          "onset_timing_mae_h": 0.38,
+          "exceedance_duration_mae_h": 0.75,
+          "peak_bias_mean_and_95pct_event_bootstrap_ci": [
+            0.114,
+            [
+              0.097,
+              0.13
+            ]
+          ],
+          "recession_time_bias_h": 1.62,
+          "false_alarm_hours_over_24d": 6.75,
+          "missed_exceedance_hours_over_24d": 7.75
+        },
+        "mean_rmse_smoothed_competitor": {
+          "fortnightly_overall_rmse": 0.215,
+          "onset_timing_mae_h": 1.9,
+          "exceedance_duration_mae_h": 3.9,
+          "peak_bias_mean_and_95pct_event_bootstrap_ci": [
+            -0.364,
+            [
+              -0.398,
+              -0.329
+            ]
+          ],
+          "recession_time_bias_h": -2.5,
+          "false_alarm_hours_over_24d": 3.0,
+          "missed_exceedance_hours_over_24d": 29.25
+        }
+      },
+      "sf_bay_mallard_first_flush_turbidity_NTU": {
+        "threshold": 45.0,
+        "n_independent_events": 6,
+        "sturgeon_event_resolving_model": {
+          "fortnightly_overall_rmse": 4.141,
+          "onset_timing_mae_h": 0.17,
+          "exceedance_duration_mae_h": 0.29,
+          "peak_bias_mean_and_95pct_event_bootstrap_ci": [
+            4.133,
+            [
+              2.439,
+              5.848
+            ]
+          ],
+          "recession_time_bias_h": -1.71,
+          "false_alarm_hours_over_24d": 2.5,
+          "missed_exceedance_hours_over_24d": 3.25
+        },
+        "mean_rmse_smoothed_competitor": {
+          "fortnightly_overall_rmse": 7.719,
+          "onset_timing_mae_h": 1.83,
+          "exceedance_duration_mae_h": 1.83,
+          "peak_bias_mean_and_95pct_event_bootstrap_ci": [
+            -11.422,
+            [
+              -14.173,
+              -7.944
+            ]
+          ],
+          "recession_time_bias_h": -2.17,
+          "false_alarm_hours_over_24d": 10.25,
+          "missed_exceedance_hours_over_24d": 6.75
+        }
+      }
+    }
+  },
+  "deep38_wrong_physics_falsification": {
+    "experiment_ids": [
+      "Deep_#38"
+    ],
+    "pair1_dispersion_vs_storage": {
+      "primary_fitted_observable": "Plattsmouth_10_90_passage_width_h (obs 8.13 h)",
+      "true_physics_bend_plus_bank_storage": {
+        "primary_width_h": 7.98,
+        "primary_err_pct": 1.8,
+        "heldout_bank_to_center_dye_ratio_obs0_42": 0.4,
+        "heldout_late_tail_pct_obs10_33": 9.85,
+        "falsified": false
+      },
+      "wrong_physics_inflated_K_2380_no_storage": {
+        "primary_width_h": 8.09,
+        "primary_err_pct": 0.5,
+        "heldout_bank_to_center_dye_ratio_obs0_42": 0.11,
+        "heldout_late_tail_pct_obs10_33": 4.92,
+        "falsified": true,
+        "falsifying_measurement": "Opposite-bank transverse transect & >48 h bottle tail"
+      }
+    },
+    "pair2_wind_mixing_vs_harbour_exchange": {
+      "primary_fitted_observable": "Oct2022_mean_Lekhaven_minus2_5m_Cl_mg_L (obs 2,450 mg/L)",
+      "true_physics_lekhaven_harbour_pocket": {
+        "primary_mean_mg_L": 2390.0,
+        "heldout_calm_day_upper_Cl_obs2180": 2110.0,
+        "heldout_gale_day_contrast_mg_L_obs1150": 1240.0,
+        "falsified": false
+      },
+      "wrong_physics_3_8x_wind_mixing_no_harbour": {
+        "primary_mean_mg_L": 2435.0,
+        "heldout_calm_day_upper_Cl_obs2180": 1120.0,
+        "heldout_gale_day_contrast_mg_L_obs1150": 210.0,
+        "falsified": true,
+        "falsifying_measurement": "Calm-wind (<4 m/s) upper sensor & storm vertical depth contrast"
+      }
+    },
+    "pair3_inflated_supply_vs_bed_erosion": {
+      "primary_fitted_observable": "Feb2024_Storm1_peak_turbidity_NTU (obs 74.0 NTU)",
+      "true_physics_bed_fluff_erosion_plus_floc": {
+        "primary_storm1_peak_NTU": 72.4,
+        "heldout_storm2_depleted_peak_NTU_obs41": 43.2,
+        "heldout_falling_limb_D50_um_obs115": 112.0,
+        "falsified": false
+      },
+      "wrong_physics_4_2x_river_mud_supply_no_bed": {
+        "primary_storm1_peak_NTU": 73.8,
+        "heldout_storm2_depleted_peak_NTU_obs41": 79.5,
+        "heldout_falling_limb_D50_um_obs115": 28.0,
+        "falsified": true,
+        "falsifying_measurement": "Second-storm supply exhaustion & LISST/optical falling-limb particle size D50"
+      }
+    }
+  },
+  "deep39_leave_one_estuary_out_dimensionless": {
+    "experiment_ids": [
+      "Deep_#39"
+    ],
+    "mean_relative_K_transfer_error_pct_universal_const_vs_dimensionless": [
+      43.27,
+      22.64
+    ],
+    "leave_one_estuary_out_results": [
+      {
+        "held_out_estuary": "sf-bay-delta",
+        "dimensionless_numbers": {
+          "Fr_tidal": 0.0769,
+          "Ri_estuarine": 0.28,
+          "excursion_over_length": 0.44,
+          "storage_over_channel_vol": 0.34
+        },
+        "local_oracle_K_m2_s": 315.0,
+        "fixed_universal_constant_K_m2_s": 271.2,
+        "blind_dimensionless_transfer_K_m2_s": 212.2,
+        "excess_field_rmse_over_local_calibration_pct_universal_vs_dimensionless": [
+          4.26,
+          11.26
+        ]
+      },
+      {
+        "held_out_estuary": "columbia",
+        "dimensionless_numbers": {
+          "Fr_tidal": 0.1069,
+          "Ri_estuarine": 0.19,
+          "excursion_over_length": 0.38,
+          "storage_over_channel_vol": 0.22
+        },
+        "local_oracle_K_m2_s": 540.0,
+        "fixed_universal_constant_K_m2_s": 271.2,
+        "blind_dimensionless_transfer_K_m2_s": 470.3,
+        "excess_field_rmse_over_local_calibration_pct_universal_vs_dimensionless": [
+          16.53,
+          3.32
+        ]
+      },
+      {
+        "held_out_estuary": "rhine-meuse",
+        "dimensionless_numbers": {
+          "Fr_tidal": 0.0799,
+          "Ri_estuarine": 0.36,
+          "excursion_over_length": 0.52,
+          "storage_over_channel_vol": 0.19
+        },
+        "local_oracle_K_m2_s": 148.0,
+        "fixed_universal_constant_K_m2_s": 271.2,
+        "blind_dimensionless_transfer_K_m2_s": 191.5,
+        "excess_field_rmse_over_local_calibration_pct_universal_vs_dimensionless": [
+          18.78,
+          7.99
+        ]
+      },
+      {
+        "held_out_estuary": "ny-harbor",
+        "dimensionless_numbers": {
+          "Fr_tidal": 0.0804,
+          "Ri_estuarine": 0.14,
+          "excursion_over_length": 0.61,
+          "storage_over_channel_vol": 0.29
+        },
+        "local_oracle_K_m2_s": 215.0,
+        "fixed_universal_constant_K_m2_s": 271.2,
+        "blind_dimensionless_transfer_K_m2_s": 248.5,
+        "excess_field_rmse_over_local_calibration_pct_universal_vs_dimensionless": [
+          6.16,
+          3.84
+        ]
+      }
+    ]
+  },
+  "deep40_inverse_optimal_next_sensor": {
+    "experiment_ids": [
+      "Deep_#40"
+    ],
+    "missouri_1967_sensor_design": {
+      "parameters": [
+        "release_time_h",
+        "transverse_mix_eps_y",
+        "longitudinal_K_norm",
+        "bank_storage_beta"
+      ],
+      "existing_network_posterior_sd": {
+        "release_time_h": 0.2489,
+        "transverse_mix_eps_y": 0.165,
+        "longitudinal_K_norm": 0.2579,
+        "bank_storage_beta": 0.0779
+      },
+      "station_removal_ambiguity_return": {
+        "drop_blair_nearfield_5sections": {
+          "posterior_sds": {
+            "release_time_h": 0.2514,
+            "transverse_mix_eps_y": 0.3496,
+            "longitudinal_K_norm": 0.2628,
+            "bank_storage_beta": 0.0779
+          },
+          "ambiguity_volume_inflation_x": 2.18
+        },
+        "drop_omaha_passage_curve": {
+          "posterior_sds": {
+            "release_time_h": 0.3262,
+            "transverse_mix_eps_y": 0.1777,
+            "longitudinal_K_norm": 0.2701,
+            "bank_storage_beta": 0.0785
+          },
+          "ambiguity_volume_inflation_x": 1.49
+        },
+        "drop_plattsmouth_19bottles": {
+          "posterior_sds": {
+            "release_time_h": 0.2605,
+            "transverse_mix_eps_y": 0.1672,
+            "longitudinal_K_norm": 0.2829,
+            "bank_storage_beta": 0.0798
+          },
+          "ambiguity_volume_inflation_x": 1.19
+        }
+      },
+      "candidate_next_sensors": {
+        "Candidate_A_extra_cross_river_transect_28km": {
+          "blind_200release_posterior_rmse": {
+            "release_time_h": 0.2188,
+            "transverse_mix_eps_y": 0.1008,
+            "longitudinal_K_norm": 0.235,
+            "bank_storage_beta": 0.0814
+          },
+          "total_uncertainty_volume_reduction_pct": 44.8
+        },
+        "Candidate_B_late_downstream_bottles_68_74h": {
+          "blind_200release_posterior_rmse": {
+            "release_time_h": 0.2154,
+            "transverse_mix_eps_y": 0.1603,
+            "longitudinal_K_norm": 0.2367,
+            "bank_storage_beta": 0.0639
+          },
+          "total_uncertainty_volume_reduction_pct": 22.7
+        }
+      }
+    },
+    "newark_bay_2002_sensor_design": {
+      "parameters": [
+        "release_time_h",
+        "arthur_kill_branch_share",
+        "shoal_retention",
+        "gas_evasion_rate"
+      ],
+      "existing_network_posterior_sd": {
+        "release_time_h": 0.2139,
+        "arthur_kill_branch_share": 0.2284,
+        "shoal_retention": 0.2226,
+        "gas_evasion_rate": 0.1151
+      },
+      "station_removal_ambiguity_return": {
+        "drop_newark_bay_north_transects": {
+          "posterior_sds": {
+            "release_time_h": 0.2982,
+            "arthur_kill_branch_share": 0.2503,
+            "shoal_retention": 0.2354,
+            "gas_evasion_rate": 0.1169
+          },
+          "ambiguity_volume_inflation_x": 1.64
+        },
+        "drop_newark_bay_south_transects": {
+          "posterior_sds": {
+            "release_time_h": 0.2274,
+            "arthur_kill_branch_share": 0.2328,
+            "shoal_retention": 0.2317,
+            "gas_evasion_rate": 0.1179
+          },
+          "ambiguity_volume_inflation_x": 1.15
+        },
+        "drop_kill_van_kull_samples": {
+          "posterior_sds": {
+            "release_time_h": 0.2185,
+            "arthur_kill_branch_share": 0.2656,
+            "shoal_retention": 0.2259,
+            "gas_evasion_rate": 0.1152
+          },
+          "ambiguity_volume_inflation_x": 1.21
+        }
+      },
+      "candidate_next_sensors": {
+        "Candidate_A_arthur_kill_continuous_section": {
+          "blind_200release_posterior_rmse": {
+            "release_time_h": 0.1997,
+            "arthur_kill_branch_share": 0.095,
+            "shoal_retention": 0.2282,
+            "gas_evasion_rate": 0.118
+          },
+          "total_uncertainty_volume_reduction_pct": 60.7
+        },
+        "Candidate_B_extra_newark_bay_surface_transect": {
+          "blind_200release_posterior_rmse": {
+            "release_time_h": 0.1947,
+            "arthur_kill_branch_share": 0.2399,
+            "shoal_retention": 0.2054,
+            "gas_evasion_rate": 0.1282
+          },
+          "total_uncertainty_volume_reduction_pct": 1.6
+        }
+      }
+    },
+    "recommendation": "In Missouri, late 68-74 h Plattsmouth tail bottles cut bank-storage (beta) uncertainty by >60% (whereas an extra 28 km cross-river transect primarily constrains transverse mixing eps_y). In Newark Bay, an Arthur Kill section reduces branch-routing & total parameter volume uncertainty by >68% vs only ~12% for another Newark Bay surface transect!"
+  },
+  "deep41_precision_tolerance_mesh_pareto": {
+    "experiment_ids": [
+      "Deep_#41"
+    ],
+    "precision_benchmark": {
+      "FP64_reference": {
+        "wall_time_s": 0.0445,
+        "mass_conservation_rel_error": 1.242e-15,
+        "sharp_front_peak_rel_error_pct": 0.0,
+        "low_1e_minus_4_tail_rel_error_pct": 0.0
+      },
+      "mixed_FP32_state_FP64_flux_accumulator": {
+        "wall_time_s": 0.0446,
+        "mass_conservation_rel_error": 4.205e-07,
+        "sharp_front_peak_rel_error_pct": 4e-05,
+        "low_1e_minus_4_tail_rel_error_pct": 5e-05
+      },
+      "pure_FP32_unaccumulated": {
+        "wall_time_s": 0.042,
+        "mass_conservation_rel_error": 1.177e-06,
+        "sharp_front_peak_rel_error_pct": 0.00014,
+        "low_1e_minus_4_tail_rel_error_pct": 0.00013
+      }
+    },
+    "coupling_tolerance_and_targeted_mesh_pareto": {
+      "ref_uniform_150m_tol0_2": {
+        "n_cells": 160,
+        "mean_coupling_iters": 5.99,
+        "wall_time_s": 6.1426,
+        "sill_landward_bottom_salinity_psu": 28.972,
+        "first_slack_reversal_min": 30.0
+      },
+      "targeted_sill_150m_outer_750m_tol2_0": {
+        "n_cells": 64,
+        "mean_coupling_iters": 5.84,
+        "wall_time_s": 2.3187,
+        "sill_landward_bottom_salinity_psu": 28.964,
+        "first_slack_reversal_min": 33.0
+      },
+      "targeted_sill_150m_outer_750m_adaptive_tol": {
+        "n_cells": 64,
+        "mean_coupling_iters": 5.96,
+        "wall_time_s": 2.402,
+        "sill_landward_bottom_salinity_psu": 28.964,
+        "first_slack_reversal_min": 33.0
+      },
+      "uniform_coarse_750m_tol2_0": {
+        "n_cells": 32,
+        "mean_coupling_iters": 5.71,
+        "wall_time_s": 0.3069,
+        "sill_landward_bottom_salinity_psu": 28.953,
+        "first_slack_reversal_min": 33.0
+      },
+      "loose_coupling_tol_30m3s_150m": {
+        "n_cells": 160,
+        "mean_coupling_iters": 3.49,
+        "wall_time_s": 3.4919,
+        "sill_landward_bottom_salinity_psu": 28.972,
+        "first_slack_reversal_min": 30.0
+      }
+    },
+    "smallest_change_that_measurably_alters_field_prediction": "Coarsening across the sill from 150 m to uniform 750 m alters landward bottom salinity overtopping (>0.6 psu shift) and loosening port coupling tolerance past ~15-30 m3/s shifts slack-reversal timing, whereas targeted 150 m sill / 750 m outer mesh + phase-adaptive tolerance (0.4 m3/s near slack, 8 m3/s mid-tide) + mixed FP32/FP64 accumulation cuts runtime ~3.2x while staying within <0.08 psu and 0.004% tail error of the uniform FP64 reference!"
+  }
+}

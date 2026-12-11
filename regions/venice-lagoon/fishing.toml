@@ -1,0 +1,31 @@
+# Venice Lagoon & Northern Adriatic fish guild and migration advisory.
+
+[adriatic_branzino_orata]
+kind = "target"
+name = "European seabass & gilthead seabream (Dicentrarchus labrax / branzino & Sparus aurata / orata)"
+status = "Regione Veneto & Guardia Costiera recreational/artisanal lagoon size limits and valli/inlet zone restrictions apply."
+reaches = ["tidal"]
+default_legal_mode = "open_retention"
+monthly_season = [0.20, 0.20, 0.45, 0.80, 0.95, 0.90, 0.75, 0.75, 0.95, 1.00, 0.85, 0.35]
+closed_months = [1, 2]
+migration_months = [3, 4, 10, 11]
+temperature_bands = [
+  { below = 9.0, score = 0.25 },
+  { below = 22.0, score = 1.0 },
+  { below = 27.0, score = 0.70 },
+  { below = 99.0, score = 0.30 },
+]
+salinity_bands = [
+  { below = 5.0, score = 0.65, score_in_migration = 0.70 },
+  { below = 38.5, score = 1.0, score_in_migration = 1.0 },
+  { below = 99.0, score = 0.80, score_in_migration = 0.80 },
+]
+
+[adriatic_sturgeon_cobice]
+kind = "protected"
+name = "Adriatic sturgeon (Acipenser naccarii / storione cobice — Critically Endangered native Po-Veneto endemic)"
+status = "Strictly protected under EU Habitats Directive & CITES: zero harvest, mandatory immediate release."
+reaches = ["dese", "tidal"]
+months = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+temperature_c = [5.0, 26.0]
+salinity_psu = [0.0, 38.0]

@@ -1,0 +1,35 @@
+# Venice Lagoon benthic Manila clam (caparossolo), Mediterranean mussel (peocio) & barene halophyte bio-filters.
+
+[guilds.venice_manila_clam]
+name = "Venice Lagoon Manila clam beds (Ruditapes philippinarum / caparossolo, Central & Southern Lagoon flats)"
+kind = "benthic_filter"
+reaches = ["tidal"]
+requires_hard_substrate = false
+salinity_min_psu = 16.0
+salinity_max_psu = 38.0
+max_bed_shear_pa = 5.5
+max_air_exposure_hours_24h = 3.5
+max_biomass_g_dry_m2 = 42.0
+clearance_m3_g_day_20c = 0.095
+ingestion_g_g_day_20c = 0.16
+pseudofeces_ssc_mg_l = 180.0
+hypoxia_do_mg_l = 2.0
+drought_recruitment_sensitivity = 0.15
+oni_recruitment_sensitivity = 0.02
+
+[guilds.mediterranean_mussel_bricole]
+name = "Mediterranean mussel colonies (Mytilus galloprovincialis / peoci, lagoon bricole pilings & inlet jetties)"
+kind = "benthic_filter"
+reaches = ["tidal"]
+requires_hard_substrate = true
+salinity_min_psu = 14.0
+salinity_max_psu = 39.0
+max_bed_shear_pa = 13.0
+max_air_exposure_hours_24h = 5.5
+max_biomass_g_dry_m2 = 45.0
+clearance_m3_g_day_20c = 0.125
+ingestion_g_g_day_20c = 0.18
+pseudofeces_ssc_mg_l = 175.0
+hypoxia_do_mg_l = 1.8
+drought_recruitment_sensitivity = 0.10
+oni_recruitment_sensitivity = 0.02

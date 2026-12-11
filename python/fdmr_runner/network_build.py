@@ -125,7 +125,7 @@ def _top10nl_basins(bbox, functions, tidal, names):
 # `lines`, `bed` and `basins`): each a national adapter's, named by its source,
 # never by a place (#180).
 LINES = {"pdok": _pdok_lines, "nhd": _nhd_lines, "osm": _osm_lines}
-BEDS = {"rws_bathymetry": _rws_bed, "ncei_dem": _ncei_bed}
+BEDS = {"rws_bathymetry": _rws_bed, "ncei_dem": _ncei_bed, "corila_bathymetry": _ncei_bed}
 BASINS = {"top10nl": _top10nl_basins}
 BANKS = ("survey", "land")
 

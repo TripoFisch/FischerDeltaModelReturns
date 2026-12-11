@@ -1,0 +1,20 @@
+# Venice Lagoon 3-Layer Adriatic Inlet & Canale dei Petroli Exchange Block
+# Resolves dense ~37 PSU Northern Adriatic shelf water plunging through Malamocco (-14 m)
+# and Lido-San Nicolo (-12 m) into Canale dei Petroli & Giudecca while fresher Palude di Cona /
+# Marghera surface water exports seaward across the shallow lagoon sheets.
+
+[block]
+id = "venice-inlet-3layer"
+type = "layered-baroclinic-corridor"
+contract = "0.1"
+dims = 2
+layers = 3
+reach = "tidal"
+
+[block.laws]
+flow = "three-layer-hydrostatic-baroclinic"
+salinity = "port-split-minmod-p1-width-centroid"
+mose_closure = "four-array-flap-gate-underflow"
+
+[block.interfaces]
+petroli_and_inlets_m = [-3.0, -9.0]

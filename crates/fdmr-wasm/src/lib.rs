@@ -199,6 +199,7 @@ pub struct RiverFrame {
 #[wasm_bindgen]
 pub struct NetworkEngine {
     core: Shared<NetworkTracer>,
+    n_channels: usize,
 }
 
 #[wasm_bindgen]
@@ -223,6 +224,7 @@ impl NetworkEngine {
         dispersion: f64,
     ) -> Self {
         let ix = |v: &[u32]| v.iter().map(|&i| i as usize).collect::<Vec<_>>();
+        let n_channels = up.len();
         let topo = Topology {
             up: ix(up),
             down: ix(down),
@@ -240,6 +242,7 @@ impl NetworkEngine {
                 u64::from(seed),
                 dispersion,
             )),
+            n_channels,
         }
     }
 
@@ -293,7 +296,7 @@ impl NetworkEngine {
             .map_err(|e| JsError::new(&e.to_string()))
     }
 
-    /// Release `substance` into channel `channel` at `fraction` along it.
+    /// Release `substance` into channel `channel` (or pool `channel - n_channels`) at `fraction` along it.
     #[allow(clippy::too_many_arguments)]
     pub fn add_release(
         &mut self,
@@ -306,8 +309,14 @@ impl NetworkEngine {
         substance: &Substance,
         parcels: u32,
     ) {
+        let idx = channel as usize;
+        let at = if idx >= self.n_channels {
+            Place::Pool(idx - self.n_channels)
+        } else {
+            Place::Channel(idx, fraction.clamp(0.0, 1.0) * length)
+        };
         self.core.borrow_mut().add_release(NetRelease {
-            at: Place::Channel(channel as usize, fraction.clamp(0.0, 1.0) * length),
+            at,
             start,
             duration,
             mass,
@@ -333,9 +342,15 @@ impl NetworkEngine {
         parcels: u32,
         kd: f64,
     ) -> f64 {
+        let idx = channel as usize;
+        let at = if idx >= self.n_channels {
+            Place::Pool(idx - self.n_channels)
+        } else {
+            Place::Channel(idx, fraction.clamp(0.0, 1.0) * length)
+        };
         self.core.borrow_mut().add_bound_release(
             NetRelease {
-                at: Place::Channel(channel as usize, fraction.clamp(0.0, 1.0) * length),
+                at,
                 start,
                 duration,
                 mass,

@@ -1,0 +1,34 @@
+# Fiume Dese above Palude di Cona (Mogliano Veneto to Dese mouth): non-tidal river reach descriptor.
+
+[block]
+id = "dese"
+type = "river-reach"
+contract = "0.1"
+dims = 1
+reach = "dese"
+
+[block.laws]
+flow = "gauge-blend-lag-route"
+channel = "power-law-hydraulic-geometry"
+"travel-time" = "measured-release-waves"
+dispersion = "cross-channel-shear"
+release = "held-or-rule"
+particles = "advection-random-walk"
+decay = "first-order"
+vertical = "well-mixed"
+
+[[block.port]]
+id = "release"
+joins = "boundary:inflow:ispra-DESE_MOGLIANO"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge"]
+note = "Fiume Dese at Mogliano Veneto."
+
+[[block.port]]
+id = "mouth"
+joins = "tidal:node:14"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["discharge", "parcels"]
+note = "Dese mouth into Palude di Cona / northern Venice Lagoon."

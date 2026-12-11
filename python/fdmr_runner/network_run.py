@@ -44,11 +44,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import shutil
 import sys
 import time
 from pathlib import Path
 
+import fdmr_geo
 import numpy as np
 
 from fdmr_plugins import open_network
@@ -281,15 +283,118 @@ def _centered_display_line(coords: list, sections: list) -> list:
     return out
 
 
-def geometry(reach: str, cfg: dict, built: dict, mean_level: np.ndarray) -> tuple[dict, dict]:
-    """The published geometry, and each junction's id there (merged ones
-    sharing one)."""
-    ids = {j["id"]: k + 1 for k, j in enumerate(cfg["junctions"])}
+def _pool_points_from_display_water(
+    region_dir: Path | None,
+    cfg: dict,
+    built_pools: list[dict],
+    pos: dict[str, tuple[float, float]],
+    max_points: int = 900,
+) -> dict[str, list[list[float]]]:
+    """Sample wet (lon, lat) grid points inside `display_water.json` for each pool's basin."""
+    if region_dir is None or not built_pools:
+        return {}
+    dw_path = Path(region_dir) / "display_water.json"
+    if not dw_path.exists():
+        return {}
+    try:
+        dw = json.loads(dw_path.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return {}
+    features = (dw.get("geojson") or {}).get("features") or []
+    all_rings: list[tuple[tuple[float, float, float, float], list[list[float]]]] = []
+    for feat in features:
+        geom = feat.get("geometry") or {}
+        gtype = geom.get("type")
+        polys = [geom.get("coordinates", [])] if gtype == "Polygon" else (geom.get("coordinates", []) if gtype == "MultiPolygon" else [])
+        for poly in polys:
+            if not poly or not poly[0]:
+                continue
+            outer = poly[0]
+            xs = [pt[0] for pt in outer]
+            ys = [pt[1] for pt in outer]
+            all_rings.append(((min(xs), min(ys), max(xs), max(ys)), poly))
+    if not all_rings:
+        return {}
+
+    def _pt_in_ring(x: float, y: float, ring: list) -> bool:
+        inside_r = False
+        for (x0, y0), (x1, y1) in zip(ring, ring[1:]):
+            if (y0 > y) != (y1 > y) and x < x0 + (y - y0) * (x1 - x0) / (y1 - y0):
+                inside_r = not inside_r
+        return inside_r
+
+    cfg_pools = {p["id"]: p for p in cfg.get("pools", [])}
+    out_pts: dict[str, list[list[float]]] = {}
+    for bp in built_pools:
+        pid = bp["id"]
+        cp = cfg_pools.get(pid, {})
+        j_lon, j_lat = pos.get(bp["junction"], (0.0, 0.0))
+        if "bbox" in cp and len(cp["bbox"]) == 4:
+            w, s, e, n = [float(v) for v in cp["bbox"]]
+        else:
+            rad_m = max(1200.0, math.sqrt(max(float(bp.get("area_m2", 1.0)), 1.0) / math.pi) * 1.45)
+            dlat = rad_m / fdmr_geo.M_PER_DEG
+            dlon = dlat / max(math.cos(math.radians(j_lat)), 0.1)
+            w, s, e, n = j_lon - dlon, j_lat - dlat, j_lon + dlon, j_lat + dlat
+        cand_polys = [
+            poly for (rw, rs, re, rn), poly in all_rings
+            if not (re < w or rw > e or rn < s or rs > n)
+        ]
+        if not cand_polys:
+            continue
+        nx_g = ny_g = 36
+        dx = (e - w) / nx_g
+        dy = (n - s) / ny_g
+        pts: list[list[float]] = []
+        for iy in range(ny_g):
+            py = s + (iy + 0.5) * dy
+            for ix_g in range(nx_g):
+                px = w + (ix_g + 0.5) * dx
+                wet = any(
+                    _pt_in_ring(px, py, poly[0]) and not any(_pt_in_ring(px, py, hole) for hole in poly[1:])
+                    for poly in cand_polys
+                )
+                if wet:
+                    pts.append([round(px, 5), round(py, 5)])
+        if len(pts) > max_points:
+            step = len(pts) / max_points
+            pts = [pts[int(i * step)] for i in range(max_points)]
+        if pts:
+            out_pts[pid] = pts
+    return out_pts
+
+
+def _interior_passage_gates(cfg: dict, built: dict) -> list[tuple[int, dict]]:
+    """Regulated interior sluices/locks/culverts between two used non-staged junctions."""
     used = {c[k] for c in built["channels"] for k in ("from", "to")}
     staged = {j["id"] for j in cfg["junctions"] if "stage" in j}
+    out: list[tuple[int, dict]] = []
+    for g_idx, g in enumerate(cfg.get("gates", [])):
+        if g["rule"] != "close-at-level" and g["from"] in used and g["to"] in used and g["to"] not in staged:
+            out.append((g_idx, g))
+    return out
+
+
+def geometry(
+    reach: str,
+    cfg: dict,
+    built: dict,
+    mean_level: np.ndarray,
+    region_dir: Path | None = None,
+) -> tuple[dict, dict]:
+    """The published geometry, and each junction's id there (merged open storm
+    barriers sharing one; regulated interior locks/sluices kept distinct with
+    explicit gate-passage elements so closed structures pass zero parcels)."""
+    ids = {j["id"]: k + 1 for k, j in enumerate(cfg["junctions"])}
+    used = {c[k] for c in built["channels"] for k in ("from", "to")}
+    for p in built.get("pools", []):
+        if p.get("junction"):
+            used.add(p["junction"])
+    passage_gates = _interior_passage_gates(cfg, built)
+    passage_gate_ids = {g["id"] for _, g in passage_gates}
     for g in cfg.get("gates", []):
-        if g["rule"] == "close-at-level" or (g["from"] in used and g["to"] in used and g["to"] not in staged):
-            ids[g["from"]] = ids[g["to"]]  # open water or interior gated connection: one junction in parcel graph
+        if g["rule"] == "close-at-level":
+            ids[g["from"]] = ids[g["to"]]  # open storm barrier: one junction on the map
     kind = {}
     for j in cfg["junctions"]:
         if "stage" in j:
@@ -297,7 +402,7 @@ def geometry(reach: str, cfg: dict, built: dict, mean_level: np.ndarray) -> tupl
         elif "inflow" in j:
             kind[j["id"]] = "flow_boundary"
     for g in cfg.get("gates", []):
-        if ids[g["from"]] != ids[g["to"]]:
+        if ids[g["from"]] != ids[g["to"]] and g["id"] not in passage_gate_ids:
             kind[g["from"]] = "stage_boundary"  # water leaving through sea sluices goes to sea
     pos = {j["id"]: (j["lon"], j["lat"]) for j in cfg["junctions"]}
     nodes, seen = [], set()
@@ -307,15 +412,70 @@ def geometry(reach: str, cfg: dict, built: dict, mean_level: np.ndarray) -> tupl
         seen.add(ids[j["id"]])
         nodes.append({"id": ids[j["id"]], "lon": pos[j["id"]][0], "lat": pos[j["id"]][1], "name": j["id"],
                       **({"kind": kind[j["id"]]} if j["id"] in kind else {})})
+    cfg_channels = {c["id"]: c for c in cfg.get("channels", [])}
     elements, lines = [], []
     for k, c in enumerate(built["channels"]):
         widths = [float(np.interp(mean_level[k], s["z"], s["w"])) for s in c["sections"]]
-        elements.append({"id": k + 1, "name": c["id"], "up": ids[c["from"]], "down": ids[c["to"]], "start_m": 0.0,
-                         "end_m": c["length_m"], "width_m": round(float(np.mean(widths)), 1)})
+        ccfg = cfg_channels.get(c["id"], {})
+        el = {
+            "id": k + 1,
+            "name": c["id"],
+            "up": ids[c["from"]],
+            "down": ids[c["to"]],
+            "start_m": 0.0,
+            "end_m": c["length_m"],
+            "width_m": round(float(np.mean(widths)), 1),
+        }
+        if "display_width_m" in ccfg:
+            el["display_width_m"] = round(float(ccfg["display_width_m"]), 1)
+        elements.append(el)
         lines.append(_centered_display_line(c["coords"], c["sections"]))
+    for _, g in passage_gates:
+        p0, p1 = pos[g["from"]], pos[g["to"]]
+        kx = fdmr_geo.M_PER_DEG * math.cos(math.radians(0.5 * (p0[1] + p1[1])))
+        dist_m = max(25.0, round(math.hypot((p1[0] - p0[0]) * kx, (p1[1] - p0[1]) * fdmr_geo.M_PER_DEG), 1))
+        elements.append({
+            "id": len(elements) + 1,
+            "name": f"gate:{g['id']}",
+            "up": ids[g["from"]],
+            "down": ids[g["to"]],
+            "start_m": 0.0,
+            "end_m": dist_m,
+            "width_m": round(float(g.get("width_m", 20.0)), 1),
+        })
+        lines.append([[round(p0[0], 6), round(p0[1], 6)], [round(p1[0], 6), round(p1[1], 6)]])
     # Each gate at the junction on its network side (#177): the sluices, or a barrier shut only in storms.
     gates = [{"name": g["id"], "node": ids[g["from"]]} for g in cfg.get("gates", []) if g.get("from") in ids]
-    return {"reach": reach, "dims": 1, "network": True, "elements": elements, "nodes": nodes, "lines": lines, "gates": gates}, ids
+    out_geo: dict = {"reach": reach, "dims": 1, "network": True, "elements": elements, "nodes": nodes, "lines": lines, "gates": gates}
+    built_pools = built.get("pools") or []
+    if built_pools:
+        pool_pts = _pool_points_from_display_water(region_dir, cfg, built_pools, pos)
+        pools_geo = []
+        links_geo = []
+        for bp in built_pools:
+            pid = bp["id"]
+            j_id = ids[bp["junction"]]
+            pts = pool_pts.get(pid)
+            if pts:
+                clon = round(sum(pt[0] for pt in pts) / len(pts), 5)
+                clat = round(sum(pt[1] for pt in pts) / len(pts), 5)
+            else:
+                clon, clat = round(pos[bp["junction"]][0], 5), round(pos[bp["junction"]][1], 5)
+            p_entry: dict = {
+                "id": pid,
+                "nodes": [j_id],
+                "area_m2": float(bp["area_m2"]),
+                "bottom_m": float(bp.get("bed", -3.0)),
+                "lon": clon,
+                "lat": clat,
+            }
+            if pts:
+                p_entry["points"] = pts
+            pools_geo.append(p_entry)
+            links_geo.append({"pool": pid, "node": j_id})
+        out_geo["pools"] = pools_geo
+        out_geo["links"] = links_geo
+    return out_geo, ids
 
 
 def run(region_dir: Path, store: Store, out_root: Path, keep: int = 3) -> Path:
@@ -358,17 +518,53 @@ def run(region_dir: Path, store: Store, out_root: Path, keep: int = 3) -> Path:
     keep_rec = t > start
     if not keep_rec.any():
         raise ValueError("the run published no steps")
-    level, area, q = out["ch_level"], out["ch_area"], out["end_q"]
-    geo, ids = geometry(reach, cfg, built, np.nanmean(level[keep_rec], axis=0))
-    bed = np.array([np.mean([s["z"][0] for s in c["sections"]]) for c in built["channels"]])
-    depth = np.clip(level - bed[None, :], 0.0, None)
-    sal = salinity_from_chloride(out["ch_conc"]) if salt else None
+    level_ch, area_ch, q_ch = out["ch_level"], out["ch_area"], out["end_q"]
+    geo, ids = geometry(reach, cfg, built, np.nanmean(level_ch[keep_rec], axis=0), region_dir=region_dir)
+    bed_ch = np.array([np.mean([s["z"][0] for s in c["sections"]]) for c in built["channels"]])
+    depth_ch = np.clip(level_ch - bed_ch[None, :], 0.0, None)
+    sal_ch = salinity_from_chloride(out["ch_conc"]) if salt else None
+
+    # Append any regulated interior gate-passage elements so `n == len(geo["elements"])` matches `.fdf` and `.quality.fdf`
+    passage_gates = _interior_passage_gates(cfg, built)
+    if passage_gates:
+        j_idx_map = {j["id"]: idx for idx, j in enumerate(cfg["junctions"])}
+        gq_all = out.get("gate_q", np.zeros((len(t), len(cfg.get("gates", [])))))
+        g_q_list, g_lvl_list, g_area_list, g_dep_list, g_sal_list = [], [], [], [], []
+        ch_by_node: dict[str, int] = {}
+        for ci, c in enumerate(built["channels"]):
+            ch_by_node.setdefault(c["from"], ci)
+            ch_by_node.setdefault(c["to"], ci)
+        for g_idx, g in passage_gates:
+            gq = gq_all[:, g_idx]
+            g_q_list.append(np.stack([gq, gq], axis=-1)[:, None, :])
+            gl = 0.5 * (out["node_z"][:, j_idx_map[g["from"]]] + out["node_z"][:, j_idx_map[g["to"]]])
+            sill = float(g.get("sill", -3.5))
+            gd = np.maximum(0.25, gl - sill)
+            ga = gd * max(float(g.get("width_m", 20.0)), 2.0)
+            g_lvl_list.append(gl[:, None])
+            g_dep_list.append(gd[:, None])
+            g_area_list.append(ga[:, None])
+            if sal_ch is not None:
+                c_up = ch_by_node.get(g["from"], 0)
+                c_dn = ch_by_node.get(g["to"], c_up)
+                gs = np.where(gq >= 0.0, sal_ch[:, c_up], sal_ch[:, c_dn])
+                g_sal_list.append(gs[:, None])
+        q = np.concatenate([q_ch, *g_q_list], axis=1)
+        level = np.concatenate([level_ch, *g_lvl_list], axis=1)
+        area = np.concatenate([area_ch, *g_area_list], axis=1)
+        depth = np.concatenate([depth_ch, *g_dep_list], axis=1)
+        sal = np.concatenate([sal_ch, *g_sal_list], axis=1) if sal_ch is not None else None
+    else:
+        q, level, area, depth, sal = q_ch, level_ch, area_ch, depth_ch, sal_ch
+
     node_order = [nd["id"] for nd in geo["nodes"]]
     col = {i: k for k, i in enumerate(node_order)}
-    inflow_steps = np.zeros((d.run.steps, len(node_order)))
+    n_pools = len(geo.get("pools", []))
+    inflow_steps = np.zeros((d.run.steps, len(node_order) + n_pools))
     for nd, s in d.run.inflow:
         j = cfg["junctions"][nd]["id"]
-        inflow_steps[:, col[ids[j]]] += np.asarray(s)
+        if ids[j] in col:
+            inflow_steps[:, col[ids[j]]] += np.asarray(s)
     rec_index = np.arange(len(t)) * (STEP_S // dt) + (STEP_S // dt) - 1  # each record's step
 
     stamp = writer.utc(now, "%Y%m%dT%H%MZ")
@@ -396,13 +592,23 @@ def run(region_dir: Path, store: Store, out_root: Path, keep: int = 3) -> Path:
         if sal is not None:
             qf.insert(0, ("salinity", "psu", True, sal[k].ravel().tolist()))
         fdmr_py.write_field_file(str(pub / reach / f"{day}.quality.fdf"), f"{reach}:quality", 1, n, 1, steps_d, a, STEP_S, qf)
-        m = len(node_order)
-        fdmr_py.write_field_file(str(pub / reach / f"{day}.nodes.fdf"), f"{reach}:nodes", 1, m, 1, steps_d, a, STEP_S, [
+        m_nodes = len(node_order)
+        m_tot = m_nodes + n_pools
+        vol_mat = np.full((steps_d, m_tot), np.nan)
+        if n_pools and "pool_vol" in out:
+            vol_mat[:, m_nodes:] = np.maximum(0.0, out["pool_vol"][k])
+        fdmr_py.write_field_file(str(pub / reach / f"{day}.nodes.fdf"), f"{reach}:nodes", 1, m_tot, 1, steps_d, a, STEP_S, [
             ("inflow", "m3/s", True, inflow_steps[rec_index[k]].ravel().tolist()),
-            ("export", "m3/s", True, np.zeros((steps_d, m)).ravel().tolist()),
-            ("withdrawal", "m3/s", True, np.zeros((steps_d, m)).ravel().tolist()),
-            ("volume", "m3", True, np.full((steps_d, m), np.nan).ravel().tolist()),
+            ("export", "m3/s", True, np.zeros((steps_d, m_tot)).ravel().tolist()),
+            ("withdrawal", "m3/s", True, np.zeros((steps_d, m_tot)).ravel().tolist()),
+            ("volume", "m3", True, vol_mat.ravel().tolist()),
         ])
+        if n_pools and "pool_q" in out:
+            # `.links.fdf` convention: positive from pool TO junction (`-pool_q`, where `pool_q` is flow INTO pool)
+            link_q = (-out["pool_q"][k]).ravel().tolist()
+            fdmr_py.write_field_file(str(pub / reach / f"{day}.links.fdf"), f"{reach}:links", 1, n_pools, 1, steps_d, a, STEP_S, [
+                ("flow", "m3/s", False, link_q),
+            ])
         days.append(day)
     # Where the depth-averaged network's well-mixed assumption breaks (#181): Ri_E, and salt reaching a seam.
     vertical = None

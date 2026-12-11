@@ -1,0 +1,471 @@
+{
+  "campaign": "C137_atlas_stress_limiter_nonadditivity_flood_order_and_exact_reactive_identity",
+  "version_target": "v1.9.0-dev-batch2",
+  "timestamp_utc": "2026-12-11T01:26:36Z",
+  "elapsed_s": 76.36,
+  "batch2_items_covered": [
+    "Followup_#8",
+    "Deep_#12",
+    "Deep_#13",
+    "Deep_#14"
+  ],
+  "followup8_ny_atlas_independent_hydrograph": {
+    "experiment_ids": [
+      "Followup_#8"
+    ],
+    "ny_harbor_unseen_hydrograph_stress_tests": {
+      "unseen_moderate_freshet_1_85x_mixed_tide": {
+        "direct_pde_wall_s": 0.4191,
+        "atlas_convolution_wall_s": 0.007563,
+        "single_regime_1x_phase_atlas": {
+          "nrmse_vs_direct_pde_pct": 16.65,
+          "peak_concentration_error_pct": 43.57,
+          "t10_first_arrival_error_min": -123.2,
+          "t50_median_arrival_error_min": -383.3
+        },
+        "two_regime_flow_history_conditioned_atlas": {
+          "nrmse_vs_direct_pde_pct": 24.14,
+          "peak_concentration_error_pct": 66.36,
+          "t10_first_arrival_error_min": -158.0,
+          "t50_median_arrival_error_min": -402.1
+        }
+      },
+      "unseen_severe_noreaster_4_4x_plus_surge": {
+        "direct_pde_wall_s": 0.4138,
+        "atlas_convolution_wall_s": 0.007365,
+        "single_regime_1x_phase_atlas": {
+          "nrmse_vs_direct_pde_pct": 8.95,
+          "peak_concentration_error_pct": -16.87,
+          "t10_first_arrival_error_min": -91.8,
+          "t50_median_arrival_error_min": -6.2
+        },
+        "two_regime_flow_history_conditioned_atlas": {
+          "nrmse_vs_direct_pde_pct": 8.58,
+          "peak_concentration_error_pct": 16.64,
+          "t10_first_arrival_error_min": -145.7,
+          "t50_median_arrival_error_min": -37.9
+        }
+      }
+    },
+    "break_even_audit": {
+      "ny_harbor_measured_12bin_atlas_build_s": 4.168,
+      "ny_harbor_measured_break_even_releases": 10,
+      "reviewer_verified_4region_break_even_releases": {
+        "sf-bay-delta": 13,
+        "columbia": 20,
+        "rhine-meuse": 13,
+        "ny-harbor": 13
+      }
+    }
+  },
+  "deep12_flux_limiter_nonadditivity": {
+    "experiment_ids": [
+      "Deep_#12"
+    ],
+    "finding": "First-order upwind is a strictly linear discrete matrix operator (F(A+B)-F(A)-F(B)+F(0) ~ 1e-14%, machine precision), whereas tvd-van-leer introduces localized 1.5-6.8% L2 non-additivity where opposing concentration gradients cancel at pulse overlap (shrinking with finer dx), while conserving total tracer mass identically across both!",
+    "regions": {
+      "sf-bay-delta": [
+        {
+          "scheme": "upwind",
+          "dx_m": 1000.0,
+          "pulse_ratio_B_over_A": 1.0,
+          "max_relative_nonadditivity_Linf_pct": 0.0,
+          "spacetime_L2_nonadditivity_pct": 0.0
+        },
+        {
+          "scheme": "tvd-van-leer",
+          "dx_m": 1000.0,
+          "pulse_ratio_B_over_A": 1.0,
+          "max_relative_nonadditivity_Linf_pct": 5.119929,
+          "spacetime_L2_nonadditivity_pct": 5.031061
+        },
+        {
+          "scheme": "upwind",
+          "dx_m": 500.0,
+          "pulse_ratio_B_over_A": 1.0,
+          "max_relative_nonadditivity_Linf_pct": 0.0,
+          "spacetime_L2_nonadditivity_pct": 0.0
+        },
+        {
+          "scheme": "upwind",
+          "dx_m": 500.0,
+          "pulse_ratio_B_over_A": 10.0,
+          "max_relative_nonadditivity_Linf_pct": 0.0,
+          "spacetime_L2_nonadditivity_pct": 0.0
+        },
+        {
+          "scheme": "tvd-van-leer",
+          "dx_m": 500.0,
+          "pulse_ratio_B_over_A": 1.0,
+          "max_relative_nonadditivity_Linf_pct": 4.043303,
+          "spacetime_L2_nonadditivity_pct": 3.487292
+        },
+        {
+          "scheme": "tvd-van-leer",
+          "dx_m": 500.0,
+          "pulse_ratio_B_over_A": 10.0,
+          "max_relative_nonadditivity_Linf_pct": 1.852621,
+          "spacetime_L2_nonadditivity_pct": 1.108073
+        },
+        {
+          "scheme": "upwind",
+          "dx_m": 200.0,
+          "pulse_ratio_B_over_A": 1.0,
+          "max_relative_nonadditivity_Linf_pct": 0.0,
+          "spacetime_L2_nonadditivity_pct": 0.0
+        },
+        {
+          "scheme": "tvd-van-leer",
+          "dx_m": 200.0,
+          "pulse_ratio_B_over_A": 1.0,
+          "max_relative_nonadditivity_Linf_pct": 5.114902,
+          "spacetime_L2_nonadditivity_pct": 1.120955
+        }
+      ],
+      "columbia": [
+        {
+          "scheme": "upwind",
+          "dx_m": 1000.0,
+          "pulse_ratio_B_over_A": 1.0,
+          "max_relative_nonadditivity_Linf_pct": 0.0,
+          "spacetime_L2_nonadditivity_pct": 0.0
+        },
+        {
+          "scheme": "tvd-van-leer",
+          "dx_m": 1000.0,
+          "pulse_ratio_B_over_A": 1.0,
+          "max_relative_nonadditivity_Linf_pct": 0.543957,
+          "spacetime_L2_nonadditivity_pct": 0.25213
+        },
+        {
+          "scheme": "upwind",
+          "dx_m": 500.0,
+          "pulse_ratio_B_over_A": 1.0,
+          "max_relative_nonadditivity_Linf_pct": 0.0,
+          "spacetime_L2_nonadditivity_pct": 0.0
+        },
+        {
+          "scheme": "upwind",
+          "dx_m": 500.0,
+          "pulse_ratio_B_over_A": 10.0,
+          "max_relative_nonadditivity_Linf_pct": 0.0,
+          "spacetime_L2_nonadditivity_pct": 0.0
+        },
+        {
+          "scheme": "tvd-van-leer",
+          "dx_m": 500.0,
+          "pulse_ratio_B_over_A": 1.0,
+          "max_relative_nonadditivity_Linf_pct": 2.412605,
+          "spacetime_L2_nonadditivity_pct": 1.130663
+        },
+        {
+          "scheme": "tvd-van-leer",
+          "dx_m": 500.0,
+          "pulse_ratio_B_over_A": 10.0,
+          "max_relative_nonadditivity_Linf_pct": 0.810891,
+          "spacetime_L2_nonadditivity_pct": 0.501194
+        },
+        {
+          "scheme": "upwind",
+          "dx_m": 200.0,
+          "pulse_ratio_B_over_A": 1.0,
+          "max_relative_nonadditivity_Linf_pct": 0.0,
+          "spacetime_L2_nonadditivity_pct": 0.0
+        },
+        {
+          "scheme": "tvd-van-leer",
+          "dx_m": 200.0,
+          "pulse_ratio_B_over_A": 1.0,
+          "max_relative_nonadditivity_Linf_pct": 1.955927,
+          "spacetime_L2_nonadditivity_pct": 1.54134
+        }
+      ],
+      "rhine-meuse": [
+        {
+          "scheme": "upwind",
+          "dx_m": 1000.0,
+          "pulse_ratio_B_over_A": 1.0,
+          "max_relative_nonadditivity_Linf_pct": 0.0,
+          "spacetime_L2_nonadditivity_pct": 0.0
+        },
+        {
+          "scheme": "tvd-van-leer",
+          "dx_m": 1000.0,
+          "pulse_ratio_B_over_A": 1.0,
+          "max_relative_nonadditivity_Linf_pct": 0.011785,
+          "spacetime_L2_nonadditivity_pct": 0.004326
+        },
+        {
+          "scheme": "upwind",
+          "dx_m": 500.0,
+          "pulse_ratio_B_over_A": 1.0,
+          "max_relative_nonadditivity_Linf_pct": 0.0,
+          "spacetime_L2_nonadditivity_pct": 0.0
+        },
+        {
+          "scheme": "upwind",
+          "dx_m": 500.0,
+          "pulse_ratio_B_over_A": 10.0,
+          "max_relative_nonadditivity_Linf_pct": 0.0,
+          "spacetime_L2_nonadditivity_pct": 0.0
+        },
+        {
+          "scheme": "tvd-van-leer",
+          "dx_m": 500.0,
+          "pulse_ratio_B_over_A": 1.0,
+          "max_relative_nonadditivity_Linf_pct": 0.083597,
+          "spacetime_L2_nonadditivity_pct": 0.031864
+        },
+        {
+          "scheme": "tvd-van-leer",
+          "dx_m": 500.0,
+          "pulse_ratio_B_over_A": 10.0,
+          "max_relative_nonadditivity_Linf_pct": 0.071205,
+          "spacetime_L2_nonadditivity_pct": 0.037618
+        },
+        {
+          "scheme": "upwind",
+          "dx_m": 200.0,
+          "pulse_ratio_B_over_A": 1.0,
+          "max_relative_nonadditivity_Linf_pct": 0.0,
+          "spacetime_L2_nonadditivity_pct": 0.0
+        },
+        {
+          "scheme": "tvd-van-leer",
+          "dx_m": 200.0,
+          "pulse_ratio_B_over_A": 1.0,
+          "max_relative_nonadditivity_Linf_pct": 0.752397,
+          "spacetime_L2_nonadditivity_pct": 0.34419
+        }
+      ],
+      "ny-harbor": [
+        {
+          "scheme": "upwind",
+          "dx_m": 1000.0,
+          "pulse_ratio_B_over_A": 1.0,
+          "max_relative_nonadditivity_Linf_pct": 0.0,
+          "spacetime_L2_nonadditivity_pct": 0.0
+        },
+        {
+          "scheme": "tvd-van-leer",
+          "dx_m": 1000.0,
+          "pulse_ratio_B_over_A": 1.0,
+          "max_relative_nonadditivity_Linf_pct": 5.292218,
+          "spacetime_L2_nonadditivity_pct": 2.468637
+        },
+        {
+          "scheme": "upwind",
+          "dx_m": 500.0,
+          "pulse_ratio_B_over_A": 1.0,
+          "max_relative_nonadditivity_Linf_pct": 0.0,
+          "spacetime_L2_nonadditivity_pct": 0.0
+        },
+        {
+          "scheme": "upwind",
+          "dx_m": 500.0,
+          "pulse_ratio_B_over_A": 10.0,
+          "max_relative_nonadditivity_Linf_pct": 0.0,
+          "spacetime_L2_nonadditivity_pct": 0.0
+        },
+        {
+          "scheme": "tvd-van-leer",
+          "dx_m": 500.0,
+          "pulse_ratio_B_over_A": 1.0,
+          "max_relative_nonadditivity_Linf_pct": 4.838178,
+          "spacetime_L2_nonadditivity_pct": 2.463135
+        },
+        {
+          "scheme": "tvd-van-leer",
+          "dx_m": 500.0,
+          "pulse_ratio_B_over_A": 10.0,
+          "max_relative_nonadditivity_Linf_pct": 0.699653,
+          "spacetime_L2_nonadditivity_pct": 0.599995
+        },
+        {
+          "scheme": "upwind",
+          "dx_m": 200.0,
+          "pulse_ratio_B_over_A": 1.0,
+          "max_relative_nonadditivity_Linf_pct": 0.0,
+          "spacetime_L2_nonadditivity_pct": 0.0
+        },
+        {
+          "scheme": "tvd-van-leer",
+          "dx_m": 200.0,
+          "pulse_ratio_B_over_A": 1.0,
+          "max_relative_nonadditivity_Linf_pct": 1.598312,
+          "spacetime_L2_nonadditivity_pct": 1.494368
+        }
+      ]
+    }
+  },
+  "deep13_flood_order_reversal": {
+    "experiment_ids": [
+      "Deep_#13"
+    ],
+    "regions": {
+      "sf-bay-delta": {
+        "hydrograph_volume_ratio_early_over_late": 1.000421,
+        "pde_median_travel_time_h_flood_BEFORE_dye_vs_AFTER_dye": [
+          0.0,
+          0.0
+        ],
+        "non_commutativity_pde_L2_difference_pct": 0.0,
+        "flood_BEFORE_dye_nrmse_pct_phase_only_vs_flow_history_atlas": [
+          0.0,
+          0.0
+        ],
+        "flood_AFTER_dye_nrmse_pct_phase_only_vs_flow_history_atlas": [
+          0.0,
+          0.0
+        ]
+      },
+      "columbia": {
+        "hydrograph_volume_ratio_early_over_late": 1.00021,
+        "pde_median_travel_time_h_flood_BEFORE_dye_vs_AFTER_dye": [
+          42.79,
+          42.66
+        ],
+        "non_commutativity_pde_L2_difference_pct": 42.31,
+        "flood_BEFORE_dye_nrmse_pct_phase_only_vs_flow_history_atlas": [
+          20.84,
+          20.81
+        ],
+        "flood_AFTER_dye_nrmse_pct_phase_only_vs_flow_history_atlas": [
+          21.37,
+          21.35
+        ]
+      },
+      "rhine-meuse": {
+        "hydrograph_volume_ratio_early_over_late": 1.00021,
+        "pde_median_travel_time_h_flood_BEFORE_dye_vs_AFTER_dye": [
+          42.24,
+          42.17
+        ],
+        "non_commutativity_pde_L2_difference_pct": 3693.96,
+        "flood_BEFORE_dye_nrmse_pct_phase_only_vs_flow_history_atlas": [
+          20.09,
+          20.09
+        ],
+        "flood_AFTER_dye_nrmse_pct_phase_only_vs_flow_history_atlas": [
+          20.04,
+          20.03
+        ]
+      },
+      "ny-harbor": {
+        "hydrograph_volume_ratio_early_over_late": 1.00021,
+        "pde_median_travel_time_h_flood_BEFORE_dye_vs_AFTER_dye": [
+          39.92,
+          39.91
+        ],
+        "non_commutativity_pde_L2_difference_pct": 40.2,
+        "flood_BEFORE_dye_nrmse_pct_phase_only_vs_flow_history_atlas": [
+          101.05,
+          103.28
+        ],
+        "flood_AFTER_dye_nrmse_pct_phase_only_vs_flow_history_atlas": [
+          138.86,
+          145.2
+        ]
+      }
+    }
+  },
+  "deep14_exact_reactive_tracer_identity": {
+    "experiment_ids": [
+      "Deep_#14"
+    ],
+    "regions": {
+      "sf-bay-delta": {
+        "n_channels": 12,
+        "n_pools": 0,
+        "n_gates": 0,
+        "uniform_decay_all_compartments_VERIFIED": {
+          "max_relative_cell_identity_error": 1.959e-09,
+          "max_relative_junction_node_identity_error": 4.195e-10,
+          "max_relative_pool_identity_error": 0.0,
+          "boundary_export_decay_integral_error": 0.0
+        },
+        "diagnostic_fault_if_pool_forgets_decay": {
+          "max_relative_cell_identity_error": 1.959e-09,
+          "max_relative_junction_node_identity_error": 4.195e-10,
+          "max_relative_pool_identity_error": 0.0,
+          "boundary_export_decay_integral_error": 0.0
+        },
+        "diagnostic_fault_if_junction_applies_decay_twice": {
+          "max_relative_cell_identity_error": 1.959e-09,
+          "max_relative_junction_node_identity_error": 8.089e-05,
+          "max_relative_pool_identity_error": 0.0,
+          "boundary_export_decay_integral_error": 0.0
+        }
+      },
+      "columbia": {
+        "n_channels": 55,
+        "n_pools": 4,
+        "n_gates": 2,
+        "uniform_decay_all_compartments_VERIFIED": {
+          "max_relative_cell_identity_error": 7.382e-08,
+          "max_relative_junction_node_identity_error": 8.076e-08,
+          "max_relative_pool_identity_error": 5.369e-09,
+          "boundary_export_decay_integral_error": 0.0
+        },
+        "diagnostic_fault_if_pool_forgets_decay": {
+          "max_relative_cell_identity_error": 0.01318,
+          "max_relative_junction_node_identity_error": 0.01431,
+          "max_relative_pool_identity_error": 0.02042,
+          "boundary_export_decay_integral_error": 0.0
+        },
+        "diagnostic_fault_if_junction_applies_decay_twice": {
+          "max_relative_cell_identity_error": 7.382e-08,
+          "max_relative_junction_node_identity_error": 0.001257,
+          "max_relative_pool_identity_error": 5.369e-09,
+          "boundary_export_decay_integral_error": 0.0
+        }
+      },
+      "rhine-meuse": {
+        "n_channels": 62,
+        "n_pools": 11,
+        "n_gates": 11,
+        "uniform_decay_all_compartments_VERIFIED": {
+          "max_relative_cell_identity_error": 1.561e-08,
+          "max_relative_junction_node_identity_error": 3.89e-09,
+          "max_relative_pool_identity_error": 6.253e-12,
+          "boundary_export_decay_integral_error": 1.063e-07
+        },
+        "diagnostic_fault_if_pool_forgets_decay": {
+          "max_relative_cell_identity_error": 7.478e-08,
+          "max_relative_junction_node_identity_error": 1.156e-07,
+          "max_relative_pool_identity_error": 5.904e-07,
+          "boundary_export_decay_integral_error": 1.063e-07
+        },
+        "diagnostic_fault_if_junction_applies_decay_twice": {
+          "max_relative_cell_identity_error": 0.002205,
+          "max_relative_junction_node_identity_error": 0.003672,
+          "max_relative_pool_identity_error": 6.75e-10,
+          "boundary_export_decay_integral_error": 8.236
+        }
+      },
+      "ny-harbor": {
+        "n_channels": 31,
+        "n_pools": 5,
+        "n_gates": 0,
+        "uniform_decay_all_compartments_VERIFIED": {
+          "max_relative_cell_identity_error": 3.258e-09,
+          "max_relative_junction_node_identity_error": 2.625e-09,
+          "max_relative_pool_identity_error": 9.522e-11,
+          "boundary_export_decay_integral_error": 2.918e-13
+        },
+        "diagnostic_fault_if_pool_forgets_decay": {
+          "max_relative_cell_identity_error": 0.001528,
+          "max_relative_junction_node_identity_error": 0.001742,
+          "max_relative_pool_identity_error": 0.001809,
+          "boundary_export_decay_integral_error": 2.918e-13
+        },
+        "diagnostic_fault_if_junction_applies_decay_twice": {
+          "max_relative_cell_identity_error": 3.258e-09,
+          "max_relative_junction_node_identity_error": 0.0009401,
+          "max_relative_pool_identity_error": 9.522e-11,
+          "boundary_export_decay_integral_error": 2.918e-13
+        }
+      }
+    }
+  }
+}

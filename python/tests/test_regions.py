@@ -21,7 +21,7 @@ def test_region_package_is_well_formed(path):
             assert g.site.isalpha() and g.site.isupper()
             assert g.usgs_site or (g.lon is not None and g.lat is not None), g.site
         else:  # another country's agency: placed by its coordinates, its channel given (no USGS measurements)
-            assert g.source == "rws" and g.site == g.site.lower(), g.site
+            assert g.source in {"rws", "ispra"} and g.site == g.site.lower(), g.site
             assert g.lon is not None and g.lat is not None, g.site
             if g.role in ("release", "main"):
                 assert g.channel and g.channel["width_m"] > 0 and g.channel["slope"] > 0, g.site

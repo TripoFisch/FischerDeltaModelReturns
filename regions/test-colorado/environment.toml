@@ -1,0 +1,104 @@
+# Sturgeon World Contract v1 — Colorado River Test Region (`test-colorado`)
+# Minimal non-tidal dam-release verification region enforcing zero regional leakage.
+
+[world_contract]
+schema_version = 1
+region_id = "test-colorado"
+region_name = "Colorado River, Glen Canyon Dam (Lees Ferry) to Grand Canyon"
+vertical_datum = "NAVD88"
+timezone = "America/Phoenix"
+forecast_horizon_hours = 120
+
+[accounting]
+single_counted_runoff_rule = "incremental-catchments-below-gauges-only"
+direct_open_water_rain_separated = true
+single_counted_storage_rule = "fairway-conveyance-plus-disjoint-pool-or-2d-sheet"
+waterbody_four_questions_verified = true
+
+[contracts.subsurface_bathymetry_and_geometry]
+status = "partial"
+warning_if_missing = "The model won't be as good as you want without subsurface bathymetry and river depth cross-sections (pool-rapid thalweg depths & eddy storage zones): gauge-rating wide-channel geometry captures kinematic wave speed and mean travel time, whereas pool-and-rapid dead zones require surveyed canyon bathymetry."
+[contracts.subsurface_bathymetry_and_geometry.coverage]
+bays_and_sills = "not_present_in_domain"
+offshore_and_bars = "not_present_in_domain"
+rivers_and_canals = "gauge_rating_wide_channel"
+[[contracts.subsurface_bathymetry_and_geometry.sources]]
+provider = "USGS Field Measurements + NHDPlus V2"
+dataset_or_adapter = "USGS ADCP/current-meter width-area ratings at 09380000 & 09402500 + NHDPlus slope (1.47e-3)"
+vertical_datum = "NAVD88"
+spatial_resolution = "Reach-integrated gauge hydraulic geometry over 144.8 km"
+[[contracts.subsurface_bathymetry_and_geometry.expects]]
+quantity = "river_depth_and_area_width_rating"
+unit = "m, m2, m"
+datum_or_reference = "Local gauge datum / NAVD88 bed slope"
+description = "Measured wetted area and top width vs discharge plus reach bed slope."
+
+[contracts.weather]
+status = "fallback"
+sources = []
+warning_if_missing = "I can't be as good as possible unless you give me canyon solar radiation, air temperature, and wind if thermal warming below Lees Ferry is scored."
+[[contracts.weather.expects]]
+quantity = "canyon_air_temperature_and_insolation"
+unit = "degC, W/m2"
+datum_or_reference = "2 m above river surface, canyon-shaded irradiance"
+description = "Hourly meteorological forcing for river temperature evolution below Glen Canyon Dam."
+
+[contracts.precipitation_and_runoff]
+status = "fallback"
+sources = []
+warning_if_missing = "I can't be as good as possible unless you give me monsoon flash-flood rainfall on ungauged side canyons between Lees Ferry and Phantom Ranch."
+[[contracts.precipitation_and_runoff.expects]]
+quantity = "incremental_canyon_precipitation"
+unit = "mm/h"
+datum_or_reference = "UTC hourly rainfall"
+description = "Convective rainfall over ungauged side-canyon washes."
+
+[contracts.land_saturation_and_extent]
+status = "not_applicable"
+sources = []
+warning_if_missing = "Bedrock canyon test reach relies on gauged Paria and Little Colorado inflows; soil-deficit module optional unless ungauged washes are enabled."
+[[contracts.land_saturation_and_extent.expects]]
+quantity = "soil_water_deficit_mm"
+unit = "mm"
+datum_or_reference = "0..S_max_mm"
+description = "Catchment deficit if side-canyon rainfall-runoff is enabled."
+
+[contracts.ocean_and_tidal_boundaries]
+status = "not_applicable"
+sources = []
+warning_if_missing = "Non-tidal bedrock river reach above Lake Mead; no ocean or tidal boundary applies."
+[[contracts.ocean_and_tidal_boundaries.expects]]
+quantity = "downstream_free_outflow"
+unit = "m3/s"
+datum_or_reference = "Kinematic/diffusive downstream rating at Grand Canyon (09402500)"
+description = "Non-tidal free river outflow boundary."
+
+[contracts.river_and_dam_boundaries]
+status = "wired"
+warning_if_missing = "I can't be as good as possible unless you give me Glen Canyon Dam hydropeaking release waves at Lees Ferry plus Paria and Little Colorado tributary inflows."
+[[contracts.river_and_dam_boundaries.sources]]
+provider = "USGS Water Data"
+dataset_or_adapter = "fdmr_adapters.usgs (09380000 Lees Ferry, 09382000 Paria, 09402000 Little Colorado, 09402500 Grand Canyon)"
+horizon_hours_ahead = 120
+cadence_minutes = 15
+spatial_binding = "Lees Ferry release and major gauged tributaries"
+[[contracts.river_and_dam_boundaries.expects]]
+quantity = "dam_release_and_tributary_discharge"
+unit = "m3/s"
+datum_or_reference = "UTC 15-minute USGS 00060 discharge"
+description = "Upstream dam release hydrograph and gauged tributary inflows."
+
+[contracts.water_quality_and_biology]
+status = "partial"
+warning_if_missing = "I can't be as good as possible unless you give me Glen Canyon hypolimnetic release temperature and Paria/Little Colorado suspended-sediment loads."
+[[contracts.water_quality_and_biology.sources]]
+provider = "USGS Water Data"
+dataset_or_adapter = "fdmr_adapters.usgs (00010 water temperature)"
+horizon_hours_ahead = 0
+cadence_minutes = 15
+spatial_binding = "Lees Ferry & Grand Canyon USGS stations"
+[[contracts.water_quality_and_biology.expects]]
+quantity = "release_water_temperature"
+unit = "degC"
+datum_or_reference = "Bulk channel temperature"
+description = "Cold hypolimnetic dam release temperature (~8-11 degC)."

@@ -1,0 +1,66 @@
+{
+  "complete": true,
+  "public_evidence_manifest_sha256": "e6ce5388c8e4f2ebd99c402b0554277da45b7b2faa76e003234afc243a072385",
+  "score_sha256": "8dfbb6ae0088173aa55241fc6f74177d83dd127ace6cc5d7b00b478750929ae3",
+  "files": {
+    "README.md": {
+      "sha256": "3dc406200b30cafbb5b02a0e93278118386f99cd9ac63842145d448b9212a318",
+      "bytes": 6312
+    },
+    "review.py": {
+      "sha256": "d1ef5e3e67e2d892140300523915d039c5d213a02d96edc6230734b50ee0c5b8",
+      "bytes": 17816
+    },
+    "check_forcing.py": {
+      "sha256": "e623d8d6941854ddc366801d8e8e490294f5c6cb180039926a7d0d16ffe31c9f",
+      "bytes": 3525
+    },
+    "compute-review.json": {
+      "sha256": "9be6951add57b5eb316db5d447e55eb41fb4aa615c7ffd08880aa84a16a070c2",
+      "bytes": 4796
+    },
+    "initial-public-review.json": {
+      "sha256": "2c6583fa7e46701944261b7120f9340a26690344f5412318b1d2973d9f77f6d3",
+      "bytes": 5340
+    },
+    "public-review.json": {
+      "sha256": "853c3f2bb50bd40c1f6cab5d5d38bcd2cc4eb1e681f4d32db45c4427ac482b2c",
+      "bytes": 6610
+    },
+    "forcing-identity.json": {
+      "sha256": "f870091231bfd384220c09b23d5b29d525a848d9fec4a510570599b77509f907",
+      "bytes": 19762
+    },
+    "repartition-review.json": {
+      "sha256": "4815093caf489f99b47df58e57aa7a905fc97f0d6f711b5e34fc463a95d0e249",
+      "bytes": 647
+    }
+  },
+  "resources": {
+    "limits": {
+      "cpu_count": 1,
+      "memory_gib": 2,
+      "swap_bytes": 0
+    },
+    "forcing_audit": {
+      "cpu_seconds": 2.174,
+      "peak_memory_reported": "31.1M"
+    },
+    "compute_raw_audit": {
+      "cpu_seconds": 8.65,
+      "peak_memory_reported": "901.3M"
+    },
+    "source": "systemd-run completion output; memory values are rounded as reported",
+    "initial_public_only_audit": {
+      "cpu_seconds": 10.305,
+      "peak_memory_reported": "1G"
+    },
+    "final_public_only_audit": {
+      "host": "local Windows",
+      "numerical_threads": 1,
+      "cpu_seconds": null,
+      "peak_memory_bytes": null,
+      "note": "Resource telemetry not recorded; no remote research job or model re-execution."
+    }
+  }
+}

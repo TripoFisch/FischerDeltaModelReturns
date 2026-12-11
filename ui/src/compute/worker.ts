@@ -983,8 +983,9 @@ function build(t: number): void {
       if (pl.burial) ne.set_burial(burial_rate(pl.burial.accretion_m_s, pl.burial.mixed_m));
     }
     for (const r of net.releases) {
-      if (r.kd) ne.add_bound_release(r.element, r.fraction, T.length[r.element], r.start, r.duration, r.mass, r.substance, r.parcels, r.kd);
-      else ne.add_release(r.element, r.fraction, T.length[r.element], r.start, r.duration, r.mass, r.substance, r.parcels);
+      const elLen = r.element < T.length.length ? T.length[r.element] : 0;
+      if (r.kd) ne.add_bound_release(r.element, r.fraction, elLen, r.start, r.duration, r.mass, r.substance, r.parcels, r.kd);
+      else ne.add_release(r.element, r.fraction, elLen, r.start, r.duration, r.mass, r.substance, r.parcels);
     }
     const { owned, cuts } = joinNetwork(net, ne);
     if (net.banks && library) {

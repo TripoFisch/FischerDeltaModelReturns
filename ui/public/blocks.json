@@ -586,6 +586,196 @@
     }
    ]
   },
+  "puget-sound": {
+   "name": "Puget Sound, Elliott Bay & the Green-Duwamish River (Admiralty Inlet & Deception Pass to Olympia)",
+   "blocks": [
+    {
+     "id": "green",
+     "type": "river-reach",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "green",
+     "name": "Green River, Palmer / Howard Hanson Dam past Auburn to Renton Junction",
+     "kind": "river-routing",
+     "file": "regions/puget-sound/blocks/green.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "gauge-blend-lag-route"
+      },
+      {
+       "process": "channel",
+       "name": "power-law-hydraulic-geometry"
+      },
+      {
+       "process": "travel-time",
+       "name": "measured-release-waves"
+      },
+      {
+       "process": "dispersion",
+       "name": "cross-channel-shear"
+      },
+      {
+       "process": "release",
+       "name": "held-or-rule"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [],
+     "ports": [
+      {
+       "id": "release",
+       "joins": "boundary:inflow:usgs-12106700",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ],
+       "note": "Green River near Auburn, WA (USGS 12106700)."
+      },
+      {
+       "id": "mouth",
+       "joins": "tidal:node:12",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "Renton Junction / Tukwila into the tidal Duwamish waterway.",
+       "other": {
+        "block": "tidal",
+        "port": "12"
+       }
+      }
+     ]
+    },
+    {
+     "id": "tidal",
+     "type": "tidal-network",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "tidal",
+     "name": "Puget Sound, Whidbey Basin, Hood Canal, Lake Washington Ship Canal, Elliott Bay & Tidal Duwamish",
+     "kind": "1d-tidal-network",
+     "file": "regions/puget-sound/blocks/tidal.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "saint-venant-preissmann"
+      },
+      {
+       "process": "salinity",
+       "name": "network-advection-dispersion"
+      },
+      {
+       "process": "salinity-from-chloride",
+       "name": "knudsen-chlorinity"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [
+      {
+       "name": "network",
+       "sources": [
+        "ref:nhd",
+        "ref:ncei_cudem"
+       ],
+       "file": "regions/puget-sound/tidal.toml",
+       "at": "network",
+       "summary": "10 entries: datum, source, lines, bed, bbox, dx_m, dt_s, theta, top, manning"
+      },
+      {
+       "name": "sections",
+       "sources": [
+        "ref:ncei_cudem",
+        "ref:fischer1968_pp582a"
+       ],
+       "file": "regions/puget-sound/tidal.json"
+      }
+     ],
+     "ports": [
+      {
+       "id": "port-townsend",
+       "joins": "boundary:tide:noaa-9444900",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "level",
+        "salinity"
+       ],
+       "note": "Admiralty Inlet outer Strait of Juan de Fuca boundary at Port Townsend (paired with opt-in 3-layer -64 m Admiralty glacial-sill exchange in sill_baroclinic_3layer.toml)."
+      },
+      {
+       "id": "deception-outer",
+       "joins": "boundary:tide:noaa-9449880",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "level",
+        "salinity"
+       ],
+       "note": "Rosario Strait exterior boundary outside Deception Pass (-13.5 m rock gorge northern Whidbey exit)."
+      },
+      {
+       "id": "12",
+       "kind": "node",
+       "joins": "green:port:mouth",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "Renton Junction / Tukwila: Hugo Fischer's August 1965 dye-release reach entering the tidal Duwamish.",
+       "supplied": {
+        "discharge": [
+         "boundary:inflow:usgs-12113000"
+        ]
+       },
+       "other": {
+        "block": "green",
+        "port": "mouth"
+       }
+      }
+     ]
+    }
+   ]
+  },
   "rhine-meuse": {
    "name": "Rhine-Meuse delta, Lobith and Eijsden to the North Sea",
    "blocks": [
@@ -1564,7 +1754,7 @@
        ],
        "file": "regions/rhine-meuse/tidal.toml",
        "at": "gates",
-       "summary": "11 entries: haringvliet-sluices, maeslant, stevinsluizen, lorentzsluizen, houtribdijk-sluices, oranjesluizen-spui, ijmuiden-spuisluis, katwijk-uitwatering, den-helder-spuisluis, spaarndam-sluis, balgstuw-ramspol"
+       "summary": "22 entries: haringvliet-sluices, maeslant, stevinsluizen, lorentzsluizen, houtribdijk-sluices, oranjesluizen-spui, ijmuiden-spuisluis, katwijk-uitwatering, den-helder-spuisluis, spaarndam-sluis, balgstuw-ramspol, reevesluis, nijkerkersluis, oosterscheldekering, muiden-zeesluis, tolhuissluis, leidschendam-sluis, parksluizen-schiedam, bathse-spuisluis, brouwerssluis, zandkreeksluis, brielse-voedingskanaal"
       },
       {
        "name": "salt",
@@ -1845,8 +2035,8 @@
        "note": "Marsdiep / North Sea outside Den Helder's discharge sluices."
       },
       {
-       "id": "os-stavenisse",
-       "joins": "boundary:tide:rws-stavenisse",
+       "id": "os-roompot-buiten",
+       "joins": "boundary:tide:rws-roompot.buiten",
        "role": "takes-level",
        "layers": {
         "scheme": "single"
@@ -1855,7 +2045,56 @@
         "level",
         "salinity"
        ],
-       "note": "Oosterschelde tidal boundary at Stavenisse, with forecast from Vlissingen."
+       "note": "Exterior North Sea reference boundary outside Oosterscheldekering at Roompot Buiten, with forecast from Vlissingen."
+      },
+      {
+       "id": "grevelingen-sea",
+       "joins": "boundary:tide:rws-stellendam.buitenhaven",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "level",
+        "salinity"
+       ],
+       "note": "North Sea Voordelta outside Brouwerssluis."
+      },
+      {
+       "id": "dalfsen-vecht",
+       "joins": "boundary:inflow:rws-dalfsen.vecht",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ],
+       "note": "Overijsselse Vecht above Zwolle at Dalfsen."
+      },
+      {
+       "id": "meppel-diep",
+       "joins": "boundary:inflow:rws-meppel.diep",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ],
+       "note": "Meppelerdiep & Wieden inflow entering Zwarte Meer."
+      },
+      {
+       "id": "volkerak-north",
+       "joins": "boundary:inflow:rws-willemstad.volkeraksluizen.schuif2",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ],
+       "note": "Measured freshwater flushing let through Volkeraksluizen from Hollandsch Diep into Volkerak-Zoommeer."
       }
      ]
     },
@@ -5863,6 +6102,215 @@
        "other": {
         "block": "feather",
         "port": "yuba"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "venice-lagoon": {
+   "name": "Venice Lagoon (Laguna di Venezia) & the Four MOSE Storm Barriers",
+   "blocks": [
+    {
+     "id": "dese",
+     "type": "river-reach",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "dese",
+     "name": "Fiume Dese & Zero, Mainland Risorgive to Palude di Cona",
+     "kind": "river-routing",
+     "file": "regions/venice-lagoon/blocks/dese.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "gauge-blend-lag-route"
+      },
+      {
+       "process": "channel",
+       "name": "power-law-hydraulic-geometry"
+      },
+      {
+       "process": "travel-time",
+       "name": "measured-release-waves"
+      },
+      {
+       "process": "dispersion",
+       "name": "cross-channel-shear"
+      },
+      {
+       "process": "release",
+       "name": "held-or-rule"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [],
+     "ports": [
+      {
+       "id": "release",
+       "joins": "boundary:inflow:ispra-DESE_MOGLIANO",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ],
+       "note": "Fiume Dese at Mogliano Veneto."
+      },
+      {
+       "id": "mouth",
+       "joins": "tidal:node:14",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "Dese mouth into Palude di Cona / northern Venice Lagoon.",
+       "other": {
+        "block": "tidal",
+        "port": "14"
+       }
+      }
+     ]
+    },
+    {
+     "id": "tidal",
+     "type": "tidal-network",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "tidal",
+     "name": "Laguna di Venezia: Lido (Treporti & San Nicolo), Malamocco & Chioggia MOSE Inlets, Canal Grande & Basins",
+     "kind": "1d-tidal-network",
+     "file": "regions/venice-lagoon/blocks/tidal.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "saint-venant-preissmann"
+      },
+      {
+       "process": "salinity",
+       "name": "network-advection-dispersion"
+      },
+      {
+       "process": "salinity-from-chloride",
+       "name": "knudsen-chlorinity"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [
+      {
+       "name": "network",
+       "sources": [
+        "ref:ispra_venezia"
+       ],
+       "file": "regions/venice-lagoon/tidal.toml",
+       "at": "network",
+       "summary": "10 entries: datum, source, lines, bed, bbox, dx_m, dt_s, theta, top, manning"
+      },
+      {
+       "name": "sections",
+       "sources": [
+        "ref:corila_bathy"
+       ],
+       "file": "regions/venice-lagoon/tidal.json"
+      }
+     ],
+     "ports": [
+      {
+       "id": "lido-treporti-sea",
+       "joins": "boundary:tide:ispra-LIDO_DIGA_SUD",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "level",
+        "salinity"
+       ],
+       "note": "Northern Adriatic exterior of Lido-Treporti inlet (MOSE Treporti barrier array, -6.5 m sill)."
+      },
+      {
+       "id": "lido-sannicolo-sea",
+       "joins": "boundary:tide:ispra-LIDO_DIGA_SUD",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "level",
+        "salinity"
+       ],
+       "note": "Northern Adriatic exterior of Lido-San Nicolo inlet (MOSE San Nicolo barrier array, -12.0 m sill)."
+      },
+      {
+       "id": "malamocco-sea",
+       "joins": "boundary:tide:ispra-MALAMOCCO_DIGA_NORD",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "level",
+        "salinity"
+       ],
+       "note": "Northern Adriatic exterior of Malamocco inlet feeding Canale dei Petroli (MOSE Malamocco barrier array, -14.0 m sill; paired with opt-in 3-layer exchange in inlet_adriatic_3layer.toml)."
+      },
+      {
+       "id": "chioggia-sea",
+       "joins": "boundary:tide:ispra-CHIOGGIA_DIGA_SUD",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "level",
+        "salinity"
+       ],
+       "note": "Northern Adriatic exterior of Chioggia inlet (MOSE Chioggia barrier array, -11.0 m sill; Brenta-Bacchiglione at Brondolo excluded)."
+      },
+      {
+       "id": "14",
+       "kind": "node",
+       "joins": "dese:port:mouth",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "Dese-Zero mouth entering Palude di Cona in the northern lagoon.",
+       "other": {
+        "block": "dese",
+        "port": "mouth"
        }
       }
      ]

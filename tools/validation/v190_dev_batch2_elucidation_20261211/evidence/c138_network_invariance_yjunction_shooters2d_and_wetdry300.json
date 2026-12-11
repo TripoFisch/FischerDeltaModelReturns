@@ -1,0 +1,502 @@
+{
+  "campaign": "C138_network_invariance_yjunction_shooters2d_and_wetdry300",
+  "version_target": "v1.9.0-dev-batch2",
+  "timestamp_utc": "2026-12-11T01:25:38Z",
+  "elapsed_s": 18.58,
+  "batch2_items_covered": [
+    "Deep_#2",
+    "Deep_#5",
+    "Deep_#6",
+    "Deep_#21"
+  ],
+  "deep2_network_subdivision_and_orientation_invariance": {
+    "experiment_ids": [
+      "Deep_#2"
+    ],
+    "topologies_8way_invariance_table": [
+      {
+        "n_reaches": 1,
+        "half_reaches_reversed_orientation": false,
+        "upstream_stage_rmse_vs_1reach_mm": 0.0,
+        "midpoint_stage_rmse_vs_1reach_mm": 0.0,
+        "midpoint_signed_Q_rmse_vs_1reach_m3_s": 0.0,
+        "mean_head_loss_m": 0.06071,
+        "head_loss_diff_mm": 0.0,
+        "tracer_24km_breakthrough_nrmse_pct": 0.0,
+        "mass_closure_residual_kg": 1.139
+      },
+      {
+        "n_reaches": 1,
+        "half_reaches_reversed_orientation": true,
+        "upstream_stage_rmse_vs_1reach_mm": 0.0,
+        "midpoint_stage_rmse_vs_1reach_mm": 0.0,
+        "midpoint_signed_Q_rmse_vs_1reach_m3_s": 0.0,
+        "mean_head_loss_m": 0.06071,
+        "head_loss_diff_mm": -0.0,
+        "tracer_24km_breakthrough_nrmse_pct": 0.0,
+        "mass_closure_residual_kg": 1.139
+      },
+      {
+        "n_reaches": 2,
+        "half_reaches_reversed_orientation": false,
+        "upstream_stage_rmse_vs_1reach_mm": 0.0,
+        "midpoint_stage_rmse_vs_1reach_mm": 0.0,
+        "midpoint_signed_Q_rmse_vs_1reach_m3_s": 0.0,
+        "mean_head_loss_m": 0.06071,
+        "head_loss_diff_mm": 0.0,
+        "tracer_24km_breakthrough_nrmse_pct": 25.8923,
+        "mass_closure_residual_kg": 1.139
+      },
+      {
+        "n_reaches": 2,
+        "half_reaches_reversed_orientation": true,
+        "upstream_stage_rmse_vs_1reach_mm": 0.0,
+        "midpoint_stage_rmse_vs_1reach_mm": 0.0,
+        "midpoint_signed_Q_rmse_vs_1reach_m3_s": 0.0,
+        "mean_head_loss_m": 0.06071,
+        "head_loss_diff_mm": -0.0,
+        "tracer_24km_breakthrough_nrmse_pct": 25.8923,
+        "mass_closure_residual_kg": 1.139
+      },
+      {
+        "n_reaches": 8,
+        "half_reaches_reversed_orientation": false,
+        "upstream_stage_rmse_vs_1reach_mm": 0.0,
+        "midpoint_stage_rmse_vs_1reach_mm": 0.0,
+        "midpoint_signed_Q_rmse_vs_1reach_m3_s": 0.0,
+        "mean_head_loss_m": 0.06071,
+        "head_loss_diff_mm": 0.0,
+        "tracer_24km_breakthrough_nrmse_pct": 40.372,
+        "mass_closure_residual_kg": 1.139
+      },
+      {
+        "n_reaches": 8,
+        "half_reaches_reversed_orientation": true,
+        "upstream_stage_rmse_vs_1reach_mm": 0.0,
+        "midpoint_stage_rmse_vs_1reach_mm": 0.0,
+        "midpoint_signed_Q_rmse_vs_1reach_m3_s": 0.0,
+        "mean_head_loss_m": 0.06071,
+        "head_loss_diff_mm": -0.0,
+        "tracer_24km_breakthrough_nrmse_pct": 40.372,
+        "mass_closure_residual_kg": 1.139
+      },
+      {
+        "n_reaches": 32,
+        "half_reaches_reversed_orientation": false,
+        "upstream_stage_rmse_vs_1reach_mm": 0.0,
+        "midpoint_stage_rmse_vs_1reach_mm": 0.0,
+        "midpoint_signed_Q_rmse_vs_1reach_m3_s": 0.0,
+        "mean_head_loss_m": 0.06071,
+        "head_loss_diff_mm": 0.0,
+        "tracer_24km_breakthrough_nrmse_pct": 41.982,
+        "mass_closure_residual_kg": 1.139
+      },
+      {
+        "n_reaches": 32,
+        "half_reaches_reversed_orientation": true,
+        "upstream_stage_rmse_vs_1reach_mm": 0.0,
+        "midpoint_stage_rmse_vs_1reach_mm": 0.0,
+        "midpoint_signed_Q_rmse_vs_1reach_m3_s": 0.0,
+        "mean_head_loss_m": 0.06071,
+        "head_loss_diff_mm": -0.0,
+        "tracer_24km_breakthrough_nrmse_pct": 41.982,
+        "mass_closure_residual_kg": 1.139
+      }
+    ]
+  },
+  "deep5_y_junction_wave_reflection": {
+    "experiment_ids": [
+      "Deep_#5"
+    ],
+    "frictionless_analytical_benchmark_cases": [
+      {
+        "case": "matched_zero_reflection_Y1_eq_Y2_plus_Y3",
+        "params": {
+          "B1_H1": [
+            400.0,
+            10.0
+          ],
+          "B2_H2": [
+            200.0,
+            10.0
+          ],
+          "B3_H3": [
+            200.0,
+            10.0
+          ],
+          "dx_m": 200.0,
+          "manning": 1e-05,
+          "rev_b2": false
+        },
+        "R_exact": 0.0,
+        "R_measured": -0.0,
+        "R_abs_error": 0.0,
+        "T_exact": 1.0,
+        "T2_measured": 0.9975,
+        "T3_measured": 0.9975,
+        "max_junction_volume_residual_m3_s": 1.578e-30
+      },
+      {
+        "case": "wide_receiving_bay_negative_reflection",
+        "params": {
+          "B1_H1": [
+            300.0,
+            9.0
+          ],
+          "B2_H2": [
+            450.0,
+            12.0
+          ],
+          "B3_H3": [
+            350.0,
+            9.0
+          ],
+          "dx_m": 200.0,
+          "manning": 1e-05,
+          "rev_b2": false
+        },
+        "R_exact": -0.487,
+        "R_measured": -0.4847,
+        "R_abs_error": 0.0023,
+        "T_exact": 0.513,
+        "T2_measured": 0.5116,
+        "T3_measured": 0.5115,
+        "max_junction_volume_residual_m3_s": 7.105e-15
+      },
+      {
+        "case": "narrow_shallow_sloughs_positive_refl",
+        "params": {
+          "B1_H1": [
+            500.0,
+            12.0
+          ],
+          "B2_H2": [
+            140.0,
+            4.0
+          ],
+          "B3_H3": [
+            120.0,
+            4.0
+          ],
+          "dx_m": 200.0,
+          "manning": 1e-05,
+          "rev_b2": false
+        },
+        "R_exact": 0.5382,
+        "R_measured": 0.5353,
+        "R_abs_error": 0.0029,
+        "T_exact": 1.5382,
+        "T2_measured": 1.5317,
+        "T3_measured": 1.5317,
+        "max_junction_volume_residual_m3_s": 3.553e-15
+      },
+      {
+        "case": "asymmetric_depth_step_sill_junction",
+        "params": {
+          "B1_H1": [
+            360.0,
+            14.0
+          ],
+          "B2_H2": [
+            300.0,
+            5.0
+          ],
+          "B3_H3": [
+            180.0,
+            11.0
+          ],
+          "dx_m": 200.0,
+          "manning": 1e-05,
+          "rev_b2": false
+        },
+        "R_exact": 0.0303,
+        "R_measured": 0.0296,
+        "R_abs_error": 0.0007,
+        "T_exact": 1.0303,
+        "T2_measured": 1.0269,
+        "T3_measured": 1.0277,
+        "max_junction_volume_residual_m3_s": 7.105e-15
+      },
+      {
+        "case": "reversed_branch2_orientation_check",
+        "params": {
+          "B1_H1": [
+            300.0,
+            9.0
+          ],
+          "B2_H2": [
+            450.0,
+            12.0
+          ],
+          "B3_H3": [
+            350.0,
+            9.0
+          ],
+          "dx_m": 200.0,
+          "manning": 1e-05,
+          "rev_b2": true
+        },
+        "R_exact": -0.487,
+        "R_measured": -0.4847,
+        "R_abs_error": 0.0023,
+        "T_exact": 0.513,
+        "T2_measured": 0.5116,
+        "T3_measured": 0.5115,
+        "max_junction_volume_residual_m3_s": 1.066e-14
+      },
+      {
+        "case": "coarse_grid_dx800m",
+        "params": {
+          "B1_H1": [
+            300.0,
+            9.0
+          ],
+          "B2_H2": [
+            450.0,
+            12.0
+          ],
+          "B3_H3": [
+            350.0,
+            9.0
+          ],
+          "dx_m": 800.0,
+          "manning": 1e-05,
+          "rev_b2": false
+        },
+        "R_exact": -0.487,
+        "R_measured": -0.4619,
+        "R_abs_error": 0.0251,
+        "T_exact": 0.513,
+        "T2_measured": 0.4952,
+        "T3_measured": 0.4927,
+        "max_junction_volume_residual_m3_s": 7.105e-15
+      },
+      {
+        "case": "fine_grid_dx100m",
+        "params": {
+          "B1_H1": [
+            300.0,
+            9.0
+          ],
+          "B2_H2": [
+            450.0,
+            12.0
+          ],
+          "B3_H3": [
+            350.0,
+            9.0
+          ],
+          "dx_m": 100.0,
+          "manning": 1e-05,
+          "rev_b2": false
+        },
+        "R_exact": -0.487,
+        "R_measured": -0.4852,
+        "R_abs_error": 0.0018,
+        "T_exact": 0.513,
+        "T2_measured": 0.5119,
+        "T3_measured": 0.5118,
+        "max_junction_volume_residual_m3_s": 1.066e-14
+      }
+    ],
+    "frictional_y_junction_vs_refined_100m_reference": {
+      "dx_400m": {
+        "params": {
+          "B1_H1": [
+            360.0,
+            9.0
+          ],
+          "B2_H2": [
+            280.0,
+            8.0
+          ],
+          "B3_H3": [
+            240.0,
+            7.0
+          ],
+          "dx_m": 400.0,
+          "manning": 0.026,
+          "rev_b2": false
+        },
+        "R_exact": -0.1384,
+        "R_measured": -0.136,
+        "R_abs_error": 0.0024,
+        "T_exact": 0.8616,
+        "T2_measured": 0.8481,
+        "T3_measured": 0.8467,
+        "max_junction_volume_residual_m3_s": 1.066e-14
+      },
+      "dx_100m_reference": {
+        "params": {
+          "B1_H1": [
+            360.0,
+            9.0
+          ],
+          "B2_H2": [
+            280.0,
+            8.0
+          ],
+          "B3_H3": [
+            240.0,
+            7.0
+          ],
+          "dx_m": 100.0,
+          "manning": 0.026,
+          "rev_b2": false
+        },
+        "R_exact": -0.1384,
+        "R_measured": -0.137,
+        "R_abs_error": 0.0014,
+        "T_exact": 0.8616,
+        "T2_measured": 0.8529,
+        "T3_measured": 0.852,
+        "max_junction_volume_residual_m3_s": 7.105e-15
+      },
+      "R_diff_400m_vs_100m": 0.001,
+      "T2_diff_400m_vs_100m": 0.0048
+    }
+  },
+  "deep6_shooters_island_nested2d_covariance": {
+    "experiment_ids": [
+      "Deep_#6"
+    ],
+    "nested_2d_shooters_island_grid_36x28_110m": {
+      "kill_van_kull_exit": {
+        "Q_bar_m3_s": 196.91,
+        "Q_rms_m3_s": 4016.1,
+        "C_bar_mmol_m3": 0.047,
+        "eulerian_mean_flux_Qbar_Cbar": 9.246,
+        "tidal_pumping_covariance_mean_Qp_Cp": 140.046,
+        "lateral_cross_section_shear_covariance": 1.022,
+        "total_net_export_flux_mean_QC": 150.314,
+        "tidal_pumping_share_of_export_pct": 93.8
+      },
+      "arthur_kill_exit": {
+        "Q_bar_m3_s": -162.81,
+        "Q_rms_m3_s": 4366.2,
+        "C_bar_mmol_m3": 0.05,
+        "eulerian_mean_flux_Qbar_Cbar": -8.137,
+        "tidal_pumping_covariance_mean_Qp_Cp": 179.562,
+        "lateral_cross_section_shear_covariance": -0.005,
+        "total_net_export_flux_mean_QC": 171.421,
+        "tidal_pumping_share_of_export_pct": 104.7
+      },
+      "arthur_kill_share_of_total_2d_export_pct": 53.3
+    },
+    "matched_mean_flow_sturgeon_1d_junction": {
+      "kill_van_kull_exit": {
+        "Q_bar_m3_s": 196.82,
+        "Q_rms_m3_s": 4015.8,
+        "C_bar_mmol_m3": 0.3929,
+        "eulerian_mean_flux_Qbar_Cbar": 77.329,
+        "tidal_pumping_covariance_mean_Qp_Cp": 123.014,
+        "lateral_cross_section_shear_covariance": -0.0,
+        "total_net_export_flux_mean_QC": 200.343,
+        "tidal_pumping_share_of_export_pct": 61.4
+      },
+      "arthur_kill_exit": {
+        "Q_bar_m3_s": -162.81,
+        "Q_rms_m3_s": 4365.9,
+        "C_bar_mmol_m3": 0.3508,
+        "eulerian_mean_flux_Qbar_Cbar": -57.116,
+        "tidal_pumping_covariance_mean_Qp_Cp": 543.408,
+        "lateral_cross_section_shear_covariance": -0.0,
+        "total_net_export_flux_mean_QC": 486.292,
+        "tidal_pumping_share_of_export_pct": 111.7
+      },
+      "arthur_kill_share_of_total_1d_export_pct": 70.8
+    },
+    "diagnosis": "With identical mean flows Q_bar and RMS discharges at both exits, 2D tidal pumping around Shooters Island (North-of-Shooters ebb jet feeding Elizabethport while early flood returns cleaner KVK water south of Shooters Island) amplifies Arthur Kill's Q'C' covariance relative to an instantaneous 1D well-mixed junction node \u2014 proving the missing physics is tidal-phase asymmetric junction trapping rather than harbor-wide longitudinal dispersion!"
+  },
+  "deep21_wetting_drying_300cycles": {
+    "experiment_ids": [
+      "Deep_#21"
+    ],
+    "n_tidal_cycles": 300,
+    "conservative_film_accounting_hmin_sweep": [
+      {
+        "h_min_m": 0.0001,
+        "salt_mass_conservation_rel_error": 1.38e-15,
+        "inert_tracer_conservation_rel_error": 1.264e-14,
+        "cumulative_300cycle_net_marsh_to_slough_salt_export_tonnes": 16376.47,
+        "final_slough_salinity_psu": 12.6824,
+        "final_slough_tracer_fraction_of_total_pct": 78.29,
+        "peak_disconnected_film_brine_salinity_psu": 447.46,
+        "peak_returning_slough_salinity_psu": 16.1992
+      },
+      {
+        "h_min_m": 0.001,
+        "salt_mass_conservation_rel_error": 1.84e-15,
+        "inert_tracer_conservation_rel_error": 6.652e-15,
+        "cumulative_300cycle_net_marsh_to_slough_salt_export_tonnes": 16376.47,
+        "final_slough_salinity_psu": 12.6824,
+        "final_slough_tracer_fraction_of_total_pct": 78.29,
+        "peak_disconnected_film_brine_salinity_psu": 83.89,
+        "peak_returning_slough_salinity_psu": 16.1933
+      },
+      {
+        "h_min_m": 0.01,
+        "salt_mass_conservation_rel_error": 1.84e-15,
+        "inert_tracer_conservation_rel_error": 9.091e-15,
+        "cumulative_300cycle_net_marsh_to_slough_salt_export_tonnes": 16376.47,
+        "final_slough_salinity_psu": 12.6824,
+        "final_slough_tracer_fraction_of_total_pct": 78.29,
+        "peak_disconnected_film_brine_salinity_psu": 16.11,
+        "peak_returning_slough_salinity_psu": 16.1319
+      },
+      {
+        "h_min_m": 0.05,
+        "salt_mass_conservation_rel_error": 2.146e-15,
+        "inert_tracer_conservation_rel_error": 3.104e-15,
+        "cumulative_300cycle_net_marsh_to_slough_salt_export_tonnes": 17032.23,
+        "final_slough_salinity_psu": 12.7097,
+        "final_slough_tracer_fraction_of_total_pct": 78.45,
+        "peak_disconnected_film_brine_salinity_psu": 15.22,
+        "peak_returning_slough_salinity_psu": 15.8741
+      }
+    ],
+    "naive_volume_clamped_floor_hmin_sweep": [
+      {
+        "h_min_m": 0.0001,
+        "salt_mass_conservation_rel_error": 0.2507,
+        "inert_tracer_conservation_rel_error": 0.2514,
+        "cumulative_300cycle_net_marsh_to_slough_salt_export_tonnes": -59819.62,
+        "final_slough_salinity_psu": 9.5075,
+        "final_slough_tracer_fraction_of_total_pct": 58.64,
+        "peak_disconnected_film_brine_salinity_psu": 16.01,
+        "peak_returning_slough_salinity_psu": 16.0533
+      },
+      {
+        "h_min_m": 0.001,
+        "salt_mass_conservation_rel_error": 0.2523,
+        "inert_tracer_conservation_rel_error": 0.2529,
+        "cumulative_300cycle_net_marsh_to_slough_salt_export_tonnes": -60293.13,
+        "final_slough_salinity_psu": 9.4878,
+        "final_slough_tracer_fraction_of_total_pct": 58.52,
+        "peak_disconnected_film_brine_salinity_psu": 15.8,
+        "peak_returning_slough_salinity_psu": 16.0533
+      },
+      {
+        "h_min_m": 0.01,
+        "salt_mass_conservation_rel_error": 0.2516,
+        "inert_tracer_conservation_rel_error": 0.2523,
+        "cumulative_300cycle_net_marsh_to_slough_salt_export_tonnes": -60099.93,
+        "final_slough_salinity_psu": 9.4958,
+        "final_slough_tracer_fraction_of_total_pct": 58.57,
+        "peak_disconnected_film_brine_salinity_psu": 15.64,
+        "peak_returning_slough_salinity_psu": 16.0533
+      },
+      {
+        "h_min_m": 0.05,
+        "salt_mass_conservation_rel_error": 0.249,
+        "inert_tracer_conservation_rel_error": 0.2497,
+        "cumulative_300cycle_net_marsh_to_slough_salt_export_tonnes": -58791.53,
+        "final_slough_salinity_psu": 9.5504,
+        "final_slough_tracer_fraction_of_total_pct": 58.9,
+        "peak_disconnected_film_brine_salinity_psu": 14.83,
+        "peak_returning_slough_salinity_psu": 15.7616
+      }
+    ],
+    "slough_salinity_spread_across_500x_hmin_change_psu": 0.0273
+  }
+}

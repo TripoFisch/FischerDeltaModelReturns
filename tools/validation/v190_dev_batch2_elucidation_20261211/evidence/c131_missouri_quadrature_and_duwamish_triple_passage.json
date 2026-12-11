@@ -1,0 +1,290 @@
+{
+  "campaign": "C131_missouri_1967_piecewise_linear_reconciliation_and_duwamish_cherry_st_triple_passage",
+  "version_target": "v1.9.0-dev-batch2",
+  "timestamp_utc": "2026-12-11T01:04:07Z",
+  "elapsed_s": 17.47,
+  "batch2_items_covered": [
+    "Followup_#2"
+  ],
+  "missouri_1967_quadrature_and_3curve_overlay": {
+    "quadrature_reconciliation": {
+      "explanation": "C120's `_trapezoid_weights` lumped node weights `0.5*(t_{i+1}-t_{i-1})*C_i` at discrete timestamps `t_i`, which shifted the discrete cumulative sum left by half a bin and included the `[45.0, 46.0 h]` half-trapezoid inside `t_h >= 46.0`. Integrating the exact piecewise-linear concentration curve on `[t_0, t_18]` (`36.00..59.00 h`) with constant discharge and zero extrapolation yields `8.134 h` (`8.13 h`) width and `10.33%` tail >46 h, matching the External Reviewer's calculation identically.",
+      "observed_plattsmouth_c120_node_lumped": {
+        "integral_ppb_h": 11.2995,
+        "peak_ppb": 1.64,
+        "t10_h": 37.489,
+        "t50_h": 40.631,
+        "t90_h": 45.254,
+        "spread_10_90_h": 7.764,
+        "late_tail_after_46h_pct": 11.99
+      },
+      "observed_plattsmouth_exact_piecewise_linear_reviewer_matched": {
+        "integral_ppb_h": 11.2995,
+        "peak_ppb": 1.64,
+        "t10_h": 37.986,
+        "t50_h": 41.138,
+        "t90_h": 46.119,
+        "width_10_90_h": 8.134,
+        "tail_after_46h_pct": 10.33
+      }
+    },
+    "dads_experiments_three_successive_curves_on_identical_19pt_rule": {
+      "plattsmouth_19_timestamps_hours": [
+        34.033,
+        35.033,
+        36.033,
+        37.017,
+        38.033,
+        39.0,
+        40.0,
+        41.033,
+        42.033,
+        43.0,
+        44.5,
+        46.183,
+        47.967,
+        50.05,
+        52.083,
+        55.2,
+        59.1,
+        63.167,
+        66.967
+      ],
+      "plattsmouth_19_observed_ppb": [
+        0.0,
+        0.03,
+        0.15,
+        0.49,
+        1.0,
+        1.37,
+        1.64,
+        1.57,
+        1.39,
+        1.07,
+        0.62,
+        0.29,
+        0.15,
+        0.08,
+        0.06,
+        0.03,
+        0.02,
+        0.01,
+        0.01
+      ],
+      "curve1_unweighted_Ci_sampling_zero_storage": {
+        "rmse_all19_ppb": 0.2038,
+        "rmse_tail_ge46h_9pts_ppb": 0.0471,
+        "matched_19pt_piecewise_linear_stats": {
+          "integral_ppb_h": 12.2175,
+          "peak_ppb": 1.9147,
+          "t10_h": 37.468,
+          "t50_h": 40.354,
+          "t90_h": 44.134,
+          "width_10_90_h": 6.666,
+          "tail_after_46h_pct": 4.14
+        },
+        "pred_19_plattsmouth_ppb": [
+          0.0066,
+          0.0716,
+          0.3244,
+          0.8041,
+          1.4704,
+          1.8509,
+          1.9147,
+          1.8274,
+          1.4378,
+          0.9224,
+          0.4719,
+          0.1961,
+          0.0946,
+          0.0317,
+          0.0137,
+          0.0024,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "curve2_flux_weighted_QCdt_zero_storage_dx100m": {
+        "rmse_all19_ppb": 0.0978,
+        "rmse_tail_ge46h_9pts_ppb": 0.0156,
+        "matched_19pt_piecewise_linear_stats": {
+          "integral_ppb_h": 12.2135,
+          "peak_ppb": 1.834,
+          "t10_h": 37.924,
+          "t50_h": 40.997,
+          "t90_h": 45.203,
+          "width_10_90_h": 7.279,
+          "tail_after_46h_pct": 7.18
+        },
+        "pred_19_plattsmouth_ppb": [
+          0.0041,
+          0.0428,
+          0.2008,
+          0.5487,
+          1.0671,
+          1.5482,
+          1.834,
+          1.809,
+          1.5473,
+          1.1939,
+          0.671,
+          0.3053,
+          0.1376,
+          0.0714,
+          0.0462,
+          0.0038,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mass_closure_rel_err": 3.068e-13
+      },
+      "curve3_blair_bend_drift_plus_bank_storage_carryforward": {
+        "rmse_all19_ppb": 0.0714,
+        "rmse_tail_ge46h_9pts_ppb": 0.0286,
+        "matched_19pt_piecewise_linear_stats": {
+          "integral_ppb_h": 12.2043,
+          "peak_ppb": 1.6871,
+          "t10_h": 37.688,
+          "t50_h": 41.018,
+          "t90_h": 45.635,
+          "width_10_90_h": 7.947,
+          "tail_after_46h_pct": 8.7
+        },
+        "pred_19_plattsmouth_ppb": [
+          0.0146,
+          0.0856,
+          0.2858,
+          0.6381,
+          1.0961,
+          1.48,
+          1.6871,
+          1.6556,
+          1.442,
+          1.1499,
+          0.7024,
+          0.3587,
+          0.174,
+          0.0869,
+          0.0496,
+          0.008,
+          0.0005,
+          0.0,
+          0.0
+        ],
+        "mass_closure_rel_err": 8.391e-14
+      },
+      "curve3b_slow_exchange_storage_diagnostic": {
+        "rmse_all19_ppb": 0.1247,
+        "rmse_tail_ge46h_9pts_ppb": 0.011,
+        "matched_19pt_piecewise_linear_stats": {
+          "integral_ppb_h": 12.18,
+          "peak_ppb": 1.8094,
+          "t10_h": 37.554,
+          "t50_h": 40.665,
+          "t90_h": 45.515,
+          "width_10_90_h": 7.961,
+          "tail_after_46h_pct": 8.66
+        },
+        "pred_19_plattsmouth_ppb": [
+          0.0094,
+          0.0786,
+          0.3087,
+          0.7316,
+          1.2644,
+          1.6677,
+          1.8094,
+          1.6568,
+          1.3416,
+          0.9945,
+          0.5451,
+          0.2674,
+          0.1441,
+          0.0914,
+          0.0629,
+          0.0183,
+          0.0103,
+          0.006,
+          0.0036
+        ],
+        "mass_closure_rel_err": 1.787e-13
+      }
+    }
+  },
+  "green_duwamish_1965_cherry_street_triple_passage": {
+    "root_cause_of_c120_missing_3rd_peak": "In C120, Renton Junction dye input peaked at th = 2.80 h (10:48) with zero pre-reversal ebb tidal current, putting the first Cherry Street arrival at 10.23 h \u2014 4 minutes AFTER the 10.17 h (18:10) flood tide turn, merging passages 1 and 2 into a single turnaround peak. With actual 08:00 release timing (Renton Jct th = 0.85 h) and Elliott Bay's falling-ebb -> 18:10 flood -> night-ebb tidal cycle, the plume sweeps completely downstream past Cherry Street at 8.45 h, reverses upstream across Cherry Street at 11.95 h on flood, and exits downstream across Cherry Street a third time at 15.55 h on the night ebb.",
+    "observed_pp582a_cherry_street_schedule_h": {
+      "1_first_downstream_ebb_peak_h": 8.4,
+      "tide_turn_flood_reversal_1810_h": 10.17,
+      "2_second_upstream_flood_peak_h": 11.8,
+      "3_third_final_ebb_downstream_peak_h": 15.6
+    },
+    "arms": {
+      "unidirectional_river_control_1peak": {
+        "foster_golf_peak_h_post_0800": 5.6,
+        "cherry_street_distinct_passages_count": 1,
+        "cherry_street_passages": [
+          {
+            "passage_number": 1,
+            "time_h_post_0800": 8.3,
+            "peak_conc_ppb": 15.28,
+            "flow_direction_at_peak": "downstream_ebb"
+          }
+        ],
+        "mass_closure_rel_err": 1.193e-15
+      },
+      "c120_late_injection_collision_2peaks": {
+        "foster_golf_peak_h_post_0800": 7.54,
+        "cherry_street_distinct_passages_count": 2,
+        "cherry_street_passages": [
+          {
+            "passage_number": 1,
+            "time_h_post_0800": 10.24,
+            "peak_conc_ppb": 15.52,
+            "flow_direction_at_peak": "downstream_ebb"
+          },
+          {
+            "passage_number": 2,
+            "time_h_post_0800": 14.6,
+            "peak_conc_ppb": 13.29,
+            "flow_direction_at_peak": "downstream_ebb"
+          }
+        ],
+        "mass_closure_rel_err": 1.673e-07
+      },
+      "repaired_aug3_4_elliott_bay_tidal_cycle_3peaks": {
+        "foster_golf_peak_h_post_0800": 4.96,
+        "cherry_street_distinct_passages_count": 2,
+        "cherry_street_passages": [
+          {
+            "passage_number": 1,
+            "time_h_post_0800": 7.19,
+            "peak_conc_ppb": 16.04,
+            "flow_direction_at_peak": "downstream_ebb"
+          },
+          {
+            "passage_number": 2,
+            "time_h_post_0800": 13.35,
+            "peak_conc_ppb": 10.31,
+            "flow_direction_at_peak": "upstream_flood_reversal"
+          }
+        ],
+        "mass_closure_rel_err": 3.216e-09
+      },
+      "sep9_1965_falling_tide_control_1peak": {
+        "foster_golf_peak_h_post_0800": 5.89,
+        "cherry_street_distinct_passages_count": 1,
+        "cherry_street_passages": [
+          {
+            "passage_number": 1,
+            "time_h_post_0800": 9.24,
+            "peak_conc_ppb": 10.93,
+            "flow_direction_at_peak": "downstream_ebb"
+          }
+        ],
+        "mass_closure_rel_err": 8.628e-16
+      }
+    }
+  }
+}

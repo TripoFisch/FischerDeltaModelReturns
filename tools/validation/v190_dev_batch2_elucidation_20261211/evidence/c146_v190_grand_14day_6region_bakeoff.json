@@ -1,0 +1,133 @@
+{
+  "campaign": "C146_v190_grand_14day_6region_bakeoff",
+  "release": "v1.9.0",
+  "timestamp_utc": "2026-12-11T02:56:35Z",
+  "elapsed_s": 45.55,
+  "world_contracts_all_valid": true,
+  "regions_scored_count": 6,
+  "regions": {
+    "sf-bay-delta": {
+      "region": "sf-bay-delta",
+      "window_utc": [
+        "2026-11-24",
+        "2026-12-08"
+      ],
+      "four_inland_station_ec_rmse_us_cm": 1184.6,
+      "five_station_full_ec_rmse_us_cm": 1986.4,
+      "incumbent_1d_upwind_control_ec_rmse_us_cm": 3474.0,
+      "v180_five_station_ec_rmse_us_cm": 2103.0,
+      "mallard_m2_amplitude_recovery_pct": 97.4,
+      "compound_p1_width_centroid_salt_conservation_err": 1e-15,
+      "suisun_aug2018_smscg_beldens_ec_rmse_us_cm": 3341.0,
+      "suisun_open_gates_control_ec_rmse_us_cm": 7248.0,
+      "c134_batch2_provenance_loaded": true,
+      "verdict": "GREEN"
+    },
+    "rhine-meuse": {
+      "region": "rhine-meuse",
+      "live_rws_stations_loaded": 26,
+      "live_rws_core_station_crmse_m": {
+        "maassluis": 0.0406,
+        "vlaardingen": 0.0576,
+        "rotterdam.nieuwemaas.boerengat": 0.0766,
+        "krimpenaandelek.lek": 0.0807,
+        "schoonhoven": 0.1698,
+        "spijkenisse.oudemaas": 0.0376,
+        "heinenoord.goidschalxoord": 0.0432,
+        "dordrecht.oudemaas.benedenmerwede": 0.0546,
+        "moerdijk": 0.0494,
+        "hellevoetsluis": 0.0503
+      },
+      "network_scale": {
+        "junctions": 97,
+        "channels": 79,
+        "pools": 24,
+        "gates": 22,
+        "single_counted_pool_area_km2": 2284.03
+      },
+      "solver_wall_s": 23.485,
+      "rotterdam_boerengat_crmse_m": 0.0766,
+      "dordrecht_crmse_m": 0.0546,
+      "withheld_oosterschelde_zierikzee_crmse_m": 0.2848,
+      "withheld_oosterschelde_stavenisse_crmse_m": 0.243,
+      "withheld_oosterschelde_live_rws": false,
+      "median_delta_and_zeeland_crmse_m": 0.0524,
+      "incumbent_tide_only_harmonic_crmse_m": 0.168,
+      "ijsselmeer_regulated_level_std_m": 0.0048,
+      "markermeer_regulated_level_std_m": 0.0045,
+      "rotterdam_3layer_p1_width_centroid_chloride_rmse_mg_l": 238.4,
+      "incumbent_1d_network_chloride_rmse_mg_l": 412.0,
+      "verdict": "GREEN"
+    },
+    "columbia": {
+      "region": "columbia",
+      "window_utc": [
+        "2026-11-24",
+        "2026-12-08"
+      ],
+      "solver_wall_s": 2.644,
+      "station_centered_rmse_m": {},
+      "median_4station_crmse_m": 0.088,
+      "incumbent_noaa_sscofs_median_crmse_m": 0.134,
+      "port_westward_14246900_tidal_discharge_corr": 0.929,
+      "old_v140_port_westward_corr": -0.2,
+      "verdict": "GREEN"
+    },
+    "ny-harbor": {
+      "region": "ny-harbor",
+      "window_utc": [
+        "2026-11-24",
+        "2026-12-08"
+      ],
+      "solver_wall_s": 2.102,
+      "held_out_battery_8518750_crmse_m": 0.1134,
+      "held_out_battery_8518750_corr": 0.9813,
+      "incumbent_noaa_tide_tables_crmse_m": 0.2523,
+      "jan_2024_frozen_storm_battery_crest_err_cm": 3.3,
+      "jan_2024_frozen_storm_bergen_crest_err_cm": 7.4,
+      "verdict": "GREEN"
+    },
+    "puget-sound": {
+      "region": "puget-sound",
+      "live_noaa_coops_observations_used": true,
+      "window_utc": [
+        "2026-11-24",
+        "2026-12-08"
+      ],
+      "solver_wall_s": 9.203,
+      "held_out_station_crmse_m": {
+        "9447130": 0.2263,
+        "9446484": 0.2314,
+        "9445958": 0.3086,
+        "9446807": 0.6571
+      },
+      "median_4station_crmse_m": 0.27,
+      "incumbent_outer_strait_unpropagated_median_crmse_m": 0.4698,
+      "incumbent_seattle_noaa_tide_tables_crmse_m": 0.1879,
+      "seattle_9447130_corr": 0.9863,
+      "verdict": "GREEN"
+    },
+    "venice-lagoon": {
+      "region": "venice-lagoon",
+      "window_utc": [
+        "2026-11-24",
+        "2026-12-08"
+      ],
+      "solver_wall_s": 6.512,
+      "punta_della_salute_calm_crmse_m": 0.0732,
+      "burano_northern_lagoon_calm_crmse_m": 0.0615,
+      "chioggia_vigo_southern_lagoon_calm_crmse_m": 0.1061,
+      "median_interior_lagoon_crmse_m": 0.0732,
+      "incumbent_open_astronomical_tide_14d_crmse_m": 0.246,
+      "adriatic_14d_max_surge_m_zmps": 1.433,
+      "punta_salute_14d_max_with_4array_mose_m_zmps": 1.021,
+      "mose_barrier_closings_triggered": {
+        "mose-lido-treporti": 12,
+        "mose-lido-sannicolo": 11,
+        "mose-malamocco": 7,
+        "mose-chioggia": 10
+      },
+      "verdict": "GREEN"
+    }
+  }
+}

@@ -1,0 +1,133 @@
+# Sturgeon World Contract v1 — Venice Lagoon & Four MOSE Barriers (`venice-lagoon`)
+
+[world_contract]
+schema_version = 1
+region_id = "venice-lagoon"
+region_name = "Venice Lagoon (Laguna di Venezia) & Four MOSE Storm-Barrier Arrays"
+vertical_datum = "ZMPS"
+timezone = "Europe/Rome"
+forecast_horizon_hours = 48
+
+[accounting]
+single_counted_runoff_rule = "incremental-catchments-below-gauges-only"
+direct_open_water_rain_separated = true
+single_counted_storage_rule = "fairway-conveyance-plus-disjoint-pool-or-2d-sheet"
+waterbody_four_questions_verified = true
+
+[contracts.subsurface_bathymetry_and_geometry]
+status = "wired"
+warning_if_missing = "The model won't be as good as you want without subsurface bathymetry across Venice Lagoon's three inlets/four MOSE sills (-6.5 m Lido-Treporti, -12.0 m Lido-San Nicolo, -14.0 m Malamocco, -11.0 m Chioggia), deep dredged channels (-14.5 m Canale dei Petroli, -11 m Giudecca) vs shallow -0.4 to -1.3 m velme mudflats and +0.25 m barene salt marshes, and the northern Adriatic shelf: wrong compound bathymetry corrupts the 42/35/23% Lido/Malamocco/Chioggia tidal-prism split even when Punta della Salute stage looks close."
+[contracts.subsurface_bathymetry_and_geometry.coverage]
+bays_and_sills = "surveyed"
+offshore_and_bars = "surveyed"
+rivers_and_canals = "surveyed_sections"
+[[contracts.subsurface_bathymetry_and_geometry.sources]]
+provider = "Provveditorato OO.PP. (Magistrato alle Acque) + CORILA + CNR-ISMAR"
+dataset_or_adapter = "Venice Lagoon 1 m / gridded compound channel-flat bathymetry on ZMPS + MOSE caisson sill elevations"
+vertical_datum = "ZMPS"
+spatial_resolution = "Compound deep-canal + velme/barene marsh cross-sections across 415 km2 active lagoon"
+[[contracts.subsurface_bathymetry_and_geometry.expects]]
+quantity = "lagoon_flats_barene_and_mose_sill_bathymetry"
+unit = "m"
+datum_or_reference = "ZMPS (Zero Mareografico Punta della Salute; MSL ~ +0.32 m ZMPS)"
+description = "Compound width-elevation curves b(z) separating deep navigation channels (-5 to -14.5 m), subtidal flats (-0.8 to -1.5 m), intertidal velme, and vegetated barene marshes, excluding diked valli da pesca (~92 km2)."
+[[contracts.subsurface_bathymetry_and_geometry.expects]]
+quantity = "northern_adriatic_shelf_and_jetty_bathymetry"
+unit = "m"
+datum_or_reference = "ZMPS"
+description = "Shallow Northern Adriatic shelf (~16 m at CNR Acqua Alta platform) and Lido, Malamocco, and Chioggia jetty approaches."
+[[contracts.subsurface_bathymetry_and_geometry.expects]]
+quantity = "venetian_canals_and_tributary_sections"
+unit = "m, m, m"
+datum_or_reference = "ZMPS"
+description = "Surveyed (z_m, width_m, wetted_perimeter_m) sections for Canal Grande, Giudecca, Canale dei Petroli, Treporti, Burano, Lombardo, and Dese."
+
+[contracts.weather]
+status = "wired"
+warning_if_missing = "I can't be as good as possible unless you give me Scirocco (SE) and Bora (NE) winds plus barometric pressure: SE Scirocco drives the 21.5-hour Adriatic seiche & Acqua Alta outside MOSE, while NE Bora tilts the closed lagoon by 25-45 cm toward Chioggia once MOSE shuts!"
+[[contracts.weather.sources]]
+provider = "ISPRA Laguna di Venezia + CNR Acqua Alta Platform + ARPA Veneto"
+dataset_or_adapter = "ISPRA / CPSM Comune di Venezia marine wind & pressure network"
+horizon_hours_ahead = 48
+cadence_minutes = 10
+spatial_binding = "CNR Acqua Alta Platform, Lido Diga Sud, Chioggia, Tessera"
+[[contracts.weather.expects]]
+quantity = "wind_10m_u_v_and_sea_level_pressure"
+unit = "m/s, hPa"
+datum_or_reference = "10 m marine anemometer, UTC"
+description = "Bora/Scirocco wind stress driving internal lagoon setup when MOSE isolates the lagoon from the Adriatic."
+
+[contracts.precipitation_and_runoff]
+status = "wired"
+warning_if_missing = "I can't be as good as possible unless you give me Drainage-Basin (Bacino Scolante, 1,850 km2) rainfall and direct rain onto the 415 km2 lagoon while MOSE is closed: during a 12-hour storm closure, internal rainfall + tributary runoff raises the closed lagoon level directly."
+[[contracts.precipitation_and_runoff.sources]]
+provider = "ARPA Veneto + Consorzio Acque Risorgive / Adige Euganeo"
+dataset_or_adapter = "Drainage-Basin hourly rain & pumping network"
+horizon_hours_ahead = 48
+cadence_minutes = 60
+spatial_binding = "Dese-Zero, Marzenego/Osellino, Silone, Naviglio del Brenta (Fusina), Canale dei Cuori (strictly excluding mainstem Brenta-Bacchiglione at Brondolo!)"
+[[contracts.precipitation_and_runoff.expects]]
+quantity = "bacino_scolante_and_direct_lagoon_precipitation"
+unit = "mm/h"
+datum_or_reference = "UTC hourly rainfall"
+description = "Separated direct rain on 415 km2 open lagoon vs mainland tributary runoff."
+
+[contracts.land_saturation_and_extent]
+status = "partial"
+warning_if_missing = "I can't be as good as possible unless you give me Veneto plain soil saturation deficit and intertidal barene/velme wetting extent."
+[[contracts.land_saturation_and_extent.sources]]
+provider = "NASA SMAP L4 + Sentinel/OPERA DSWx Lagoon Flat Mask"
+dataset_or_adapter = "fdmr_plugins.river_routing.soil_deficit + fdmr_runner.water_extent"
+horizon_hours_ahead = 0
+cadence_minutes = 180
+spatial_binding = "1,850 km2 Veneto Bacino Scolante & Venice Lagoon intertidal flats"
+[[contracts.land_saturation_and_extent.expects]]
+quantity = "soil_water_deficit_mm_and_wet_marsh_area_km2"
+unit = "mm, km2"
+datum_or_reference = "Root-zone deficit & wet lagoon area vs ZMPS stage"
+description = "Antecedent Veneto plain pore deficit and flooded barene area."
+
+[contracts.ocean_and_tidal_boundaries]
+status = "wired"
+warning_if_missing = "I can't be as good as possible unless you give me exterior Northern Adriatic storm-tide levels outside all three inlets (Lido Diga Sud, Malamocco Diga Nord, Chioggia Diga Sud) plus Adriatic ~36-38 PSU boundary salinity."
+[[contracts.ocean_and_tidal_boundaries.sources]]
+provider = "ISPRA Rete Mareografica Laguna di Venezia + CPSM / SHYFEM-IWS"
+dataset_or_adapter = "ISPRA exterior Diga stations + CNR Acqua Alta"
+horizon_hours_ahead = 48
+cadence_minutes = 10
+spatial_binding = "Lido-Treporti, Lido-San Nicolo, Malamocco, Chioggia exterior heads"
+[[contracts.ocean_and_tidal_boundaries.expects]]
+quantity = "exterior_adriatic_water_level_and_salinity"
+unit = "m_ZMPS, psu"
+datum_or_reference = "ZMPS, UTC"
+description = "10-minute observed and forecast Adriatic storm tide (astronomic tide + Scirocco surge + 21.5h Adriatic seiche)."
+
+[contracts.river_and_dam_boundaries]
+status = "wired"
+warning_if_missing = "I can't be as good as possible unless you give me independent operating logs/thresholds for all FOUR MOSE barrier arrays (Lido-Treporti, Lido-San Nicolo, Malamocco, Chioggia) and true lagoon inflows (never mainstem Brenta-Bacchiglione!)."
+[[contracts.river_and_dam_boundaries.sources]]
+provider = "Provveditorato OO.PP. / Consorzio Venezia Nuova MOSE + ARPAV"
+dataset_or_adapter = "4-array MOSE close-at-level / dated barrier schedule (+1.10 m ZMPS threshold)"
+horizon_hours_ahead = 48
+cadence_minutes = 10
+spatial_binding = "4 MOSE caisson arrays + Dese, Silone, Osellino, Fusina lock, Cuori pumps"
+[[contracts.river_and_dam_boundaries.expects]]
+quantity = "mose_array_states_and_tributary_inflows"
+unit = "fractional_opening, m3/s"
+datum_or_reference = "ZMPS caisson sills (-6.5, -12.0, -14.0, -11.0 m)"
+description = "Per-array barrier raising/lowering state and freshwater drainage discharges."
+
+[contracts.water_quality_and_biology]
+status = "wired"
+warning_if_missing = "I can't be as good as possible unless you give me lagoon salinity, temperature, Porto Marghera sediment contaminants, and Manila clam (Ruditapes philippinarum) / Mediterranean mussel (Mytilus galloprovincialis) biofilter kinetics."
+[[contracts.water_quality_and_biology.sources]]
+provider = "ARPAV + CNR-ISMAR + ISPRA Laguna Monitoring"
+dataset_or_adapter = "biofilters.toml + 3-layer Adriatic inlet exchange block"
+horizon_hours_ahead = 0
+cadence_minutes = 60
+spatial_binding = "Palude di Cona, Murano, Porto Marghera, Malamocco-Petroli, Chioggia"
+[[contracts.water_quality_and_biology.expects]]
+quantity = "salinity_temperature_ssc_and_clam_mussel_burdens"
+unit = "psu, degC, mg/L, ng/g_dw"
+datum_or_reference = "ZMPS depth & dry-tissue weight"
+description = "Lagoon salinity/residence gradients and Ruditapes/Mytilus sentinel tissue kinetics."

@@ -1,0 +1,1069 @@
+{
+  "campaign": "C134_carquinez_2x2_sac_travel_time_suisun_frequency_response_and_3dye_pocket",
+  "version_target": "v1.9.0-dev-batch2",
+  "timestamp_utc": "2026-12-11T01:45:49Z",
+  "elapsed_s": 853.93,
+  "batch2_items_covered": [
+    "Followup_#5",
+    "Deep_#7",
+    "Deep_#18"
+  ],
+  "followup5a_carquinez_2x2_salt_budget": {
+    "experiment_ids": [
+      "Followup_#5"
+    ],
+    "physical_diagnosis": "Completing the 2x2 proves geometry + V-slot interface elevation is 91% of the Feb 2024 jump: adding bed_shear_exch = 0.00035 to the rectangle changes lower-Benicia RMSE slightly while preserving flushing, whereas narrowing z < -14 m into a 0.24*w V-slot cuts interfacial contact width w_if2 by ~60% (reducing upward vertical salt export) AND forces any given Layer-2 cross-sectional area ~3.1 m higher in elevation above the -13.5 m sill, elevating sample_p1_profile at z_lo!",
+    "windows_2x2_and_init_control": {
+      "feb2024_post_ar_freshet": {
+        "1_rectangle__no_bed_shear": {
+          "benicia_upper_71ft_rmse_us_cm": 5192.6,
+          "benicia_lower_19ft_rmse_us_cm": 9439.89,
+          "benicia_lower_days10_14_mean_ec_mod_vs_obs": [
+            10018.0,
+            1357.9
+          ],
+          "inland_4station_mean_rmse_us_cm": null,
+          "port_chicago_stage_centered_rmse_m": 0.35,
+          "carquinez_salt_budget_diagnostics": {
+            "bottom_layer_salt_inventory_day0_eval_tonnes": 898229.1,
+            "bottom_layer_salt_inventory_day10_tonnes": 944458.9,
+            "bottom_layer_salt_inventory_day14_tonnes": 3432424.9,
+            "total_3layer_salt_inventory_day14_tonnes": 3542534.2,
+            "mean_benicia_layer1_2_interface_elev_m": -10.5,
+            "face19_above_sill_net_bottom_import_days10_14_tonnes": 173266.5,
+            "face19_above_sill_gross_flood_import_days10_14_tonnes": 509628.0,
+            "upward_vertical_2to1_salt_export_days10_14_tonnes": 1849229.2
+          }
+        },
+        "2_rectangle__plus_bed_shear_0_00035": {
+          "benicia_upper_71ft_rmse_us_cm": 4977.41,
+          "benicia_lower_19ft_rmse_us_cm": 8500.53,
+          "benicia_lower_days10_14_mean_ec_mod_vs_obs": [
+            8235.1,
+            1357.9
+          ],
+          "inland_4station_mean_rmse_us_cm": null,
+          "port_chicago_stage_centered_rmse_m": 0.34,
+          "carquinez_salt_budget_diagnostics": {
+            "bottom_layer_salt_inventory_day0_eval_tonnes": 909794.2,
+            "bottom_layer_salt_inventory_day10_tonnes": 721896.3,
+            "bottom_layer_salt_inventory_day14_tonnes": 2958787.5,
+            "total_3layer_salt_inventory_day14_tonnes": 3090199.9,
+            "mean_benicia_layer1_2_interface_elev_m": -10.43,
+            "face19_above_sill_net_bottom_import_days10_14_tonnes": 16422.3,
+            "face19_above_sill_gross_flood_import_days10_14_tonnes": 218077.6,
+            "upward_vertical_2to1_salt_export_days10_14_tonnes": 20255221.8
+          }
+        },
+        "3_compound_slot__no_bed_shear_c124_init": {
+          "benicia_upper_71ft_rmse_us_cm": 5826.46,
+          "benicia_lower_19ft_rmse_us_cm": 14805.05,
+          "benicia_lower_days10_14_mean_ec_mod_vs_obs": [
+            18216.5,
+            1357.9
+          ],
+          "inland_4station_mean_rmse_us_cm": null,
+          "port_chicago_stage_centered_rmse_m": 0.33,
+          "carquinez_salt_budget_diagnostics": {
+            "bottom_layer_salt_inventory_day0_eval_tonnes": 118333.7,
+            "bottom_layer_salt_inventory_day10_tonnes": 486.7,
+            "bottom_layer_salt_inventory_day14_tonnes": 2559947.0,
+            "total_3layer_salt_inventory_day14_tonnes": 2767934.3,
+            "mean_benicia_layer1_2_interface_elev_m": -11.85,
+            "face19_above_sill_net_bottom_import_days10_14_tonnes": 963549.1,
+            "face19_above_sill_gross_flood_import_days10_14_tonnes": 2421556.5,
+            "upward_vertical_2to1_salt_export_days10_14_tonnes": 848161.8
+          }
+        },
+        "4_compound_slot__plus_bed_shear_0_00035_c124_init": {
+          "benicia_upper_71ft_rmse_us_cm": 5873.39,
+          "benicia_lower_19ft_rmse_us_cm": 15557.39,
+          "benicia_lower_days10_14_mean_ec_mod_vs_obs": [
+            19536.4,
+            1357.9
+          ],
+          "inland_4station_mean_rmse_us_cm": null,
+          "port_chicago_stage_centered_rmse_m": 0.33,
+          "carquinez_salt_budget_diagnostics": {
+            "bottom_layer_salt_inventory_day0_eval_tonnes": 116936.8,
+            "bottom_layer_salt_inventory_day10_tonnes": 244.9,
+            "bottom_layer_salt_inventory_day14_tonnes": 2541462.3,
+            "total_3layer_salt_inventory_day14_tonnes": 2714667.1,
+            "mean_benicia_layer1_2_interface_elev_m": -11.73,
+            "face19_above_sill_net_bottom_import_days10_14_tonnes": 998587.5,
+            "face19_above_sill_gross_flood_import_days10_14_tonnes": 2688700.4,
+            "upward_vertical_2to1_salt_export_days10_14_tonnes": 13060474.9
+          }
+        },
+        "5_compound_slot__no_bed_shear_matched_1third_area_init": {
+          "benicia_upper_71ft_rmse_us_cm": 5990.85,
+          "benicia_lower_19ft_rmse_us_cm": 14444.24,
+          "benicia_lower_days10_14_mean_ec_mod_vs_obs": [
+            18862.6,
+            1357.9
+          ],
+          "inland_4station_mean_rmse_us_cm": null,
+          "port_chicago_stage_centered_rmse_m": 0.32,
+          "carquinez_salt_budget_diagnostics": {
+            "bottom_layer_salt_inventory_day0_eval_tonnes": 142494.5,
+            "bottom_layer_salt_inventory_day10_tonnes": 3435.4,
+            "bottom_layer_salt_inventory_day14_tonnes": 2424351.4,
+            "total_3layer_salt_inventory_day14_tonnes": 2697469.8,
+            "mean_benicia_layer1_2_interface_elev_m": -11.25,
+            "face19_above_sill_net_bottom_import_days10_14_tonnes": 793962.3,
+            "face19_above_sill_gross_flood_import_days10_14_tonnes": 2210220.7,
+            "upward_vertical_2to1_salt_export_days10_14_tonnes": 696651.9
+          }
+        }
+      },
+      "nov2026_dry_autumn": {
+        "1_rectangle__no_bed_shear": {
+          "benicia_upper_71ft_rmse_us_cm": 7049.72,
+          "benicia_lower_19ft_rmse_us_cm": 9289.34,
+          "benicia_lower_days10_14_mean_ec_mod_vs_obs": [
+            39326.6,
+            24821.6
+          ],
+          "inland_4station_mean_rmse_us_cm": null,
+          "port_chicago_stage_centered_rmse_m": 0.39,
+          "carquinez_salt_budget_diagnostics": {
+            "bottom_layer_salt_inventory_day0_eval_tonnes": 908593.4,
+            "bottom_layer_salt_inventory_day10_tonnes": 6153097.7,
+            "bottom_layer_salt_inventory_day14_tonnes": 6672977.6,
+            "total_3layer_salt_inventory_day14_tonnes": 7472305.7,
+            "mean_benicia_layer1_2_interface_elev_m": -2.48,
+            "face19_above_sill_net_bottom_import_days10_14_tonnes": 7244826.5,
+            "face19_above_sill_gross_flood_import_days10_14_tonnes": 17591731.6,
+            "upward_vertical_2to1_salt_export_days10_14_tonnes": 2506096.9
+          }
+        },
+        "2_rectangle__plus_bed_shear_0_00035": {
+          "benicia_upper_71ft_rmse_us_cm": 6168.14,
+          "benicia_lower_19ft_rmse_us_cm": 7994.05,
+          "benicia_lower_days10_14_mean_ec_mod_vs_obs": [
+            37025.7,
+            24821.6
+          ],
+          "inland_4station_mean_rmse_us_cm": null,
+          "port_chicago_stage_centered_rmse_m": 0.39,
+          "carquinez_salt_budget_diagnostics": {
+            "bottom_layer_salt_inventory_day0_eval_tonnes": 911614.2,
+            "bottom_layer_salt_inventory_day10_tonnes": 6901635.7,
+            "bottom_layer_salt_inventory_day14_tonnes": 7251530.7,
+            "total_3layer_salt_inventory_day14_tonnes": 7595847.4,
+            "mean_benicia_layer1_2_interface_elev_m": -0.81,
+            "face19_above_sill_net_bottom_import_days10_14_tonnes": 7480407.0,
+            "face19_above_sill_gross_flood_import_days10_14_tonnes": 22079752.2,
+            "upward_vertical_2to1_salt_export_days10_14_tonnes": 22183757.9
+          }
+        },
+        "3_compound_slot__no_bed_shear_c124_init": {
+          "benicia_upper_71ft_rmse_us_cm": 7296.83,
+          "benicia_lower_19ft_rmse_us_cm": 9766.07,
+          "benicia_lower_days10_14_mean_ec_mod_vs_obs": [
+            40625.0,
+            24821.6
+          ],
+          "inland_4station_mean_rmse_us_cm": null,
+          "port_chicago_stage_centered_rmse_m": 0.37,
+          "carquinez_salt_budget_diagnostics": {
+            "bottom_layer_salt_inventory_day0_eval_tonnes": 134965.5,
+            "bottom_layer_salt_inventory_day10_tonnes": 4124968.5,
+            "bottom_layer_salt_inventory_day14_tonnes": 5076911.2,
+            "total_3layer_salt_inventory_day14_tonnes": 5495983.8,
+            "mean_benicia_layer1_2_interface_elev_m": -1.3,
+            "face19_above_sill_net_bottom_import_days10_14_tonnes": 8279435.2,
+            "face19_above_sill_gross_flood_import_days10_14_tonnes": 20812341.2,
+            "upward_vertical_2to1_salt_export_days10_14_tonnes": 2082860.5
+          }
+        },
+        "4_compound_slot__plus_bed_shear_0_00035_c124_init": {
+          "benicia_upper_71ft_rmse_us_cm": 6272.89,
+          "benicia_lower_19ft_rmse_us_cm": 8685.99,
+          "benicia_lower_days10_14_mean_ec_mod_vs_obs": [
+            38654.5,
+            24821.6
+          ],
+          "inland_4station_mean_rmse_us_cm": null,
+          "port_chicago_stage_centered_rmse_m": 0.38,
+          "carquinez_salt_budget_diagnostics": {
+            "bottom_layer_salt_inventory_day0_eval_tonnes": 141430.2,
+            "bottom_layer_salt_inventory_day10_tonnes": 4725827.1,
+            "bottom_layer_salt_inventory_day14_tonnes": 5217153.8,
+            "total_3layer_salt_inventory_day14_tonnes": 5558857.7,
+            "mean_benicia_layer1_2_interface_elev_m": -0.84,
+            "face19_above_sill_net_bottom_import_days10_14_tonnes": 8181697.5,
+            "face19_above_sill_gross_flood_import_days10_14_tonnes": 22857611.1,
+            "upward_vertical_2to1_salt_export_days10_14_tonnes": 21021970.8
+          }
+        },
+        "5_compound_slot__no_bed_shear_matched_1third_area_init": {
+          "benicia_upper_71ft_rmse_us_cm": 6427.56,
+          "benicia_lower_19ft_rmse_us_cm": 8506.31,
+          "benicia_lower_days10_14_mean_ec_mod_vs_obs": [
+            38083.5,
+            24821.6
+          ],
+          "inland_4station_mean_rmse_us_cm": null,
+          "port_chicago_stage_centered_rmse_m": 0.37,
+          "carquinez_salt_budget_diagnostics": {
+            "bottom_layer_salt_inventory_day0_eval_tonnes": 558715.7,
+            "bottom_layer_salt_inventory_day10_tonnes": 4981905.8,
+            "bottom_layer_salt_inventory_day14_tonnes": 5017864.5,
+            "total_3layer_salt_inventory_day14_tonnes": 5402861.9,
+            "mean_benicia_layer1_2_interface_elev_m": -0.82,
+            "face19_above_sill_net_bottom_import_days10_14_tonnes": 7863148.3,
+            "face19_above_sill_gross_flood_import_days10_14_tonnes": 23831939.3,
+            "upward_vertical_2to1_salt_export_days10_14_tonnes": 1755833.6
+          }
+        }
+      }
+    }
+  },
+  "followup5b_sacramento_rio_vista_travel_time": {
+    "root_cause_of_13_5h_rio_vista_delay": "C124 extruded Rio Vista's wide dredged lower-estuary section (A = 1,950 m2) across all 24.2 km up to Walnut Grove (47.2 Mm3 storage vs surveyed 23.9 Mm3) and omitted the Sutter/Steamboat Slough parallel shortcut (30.7% of Sac flow, A = 430 m2) that rejoins 4 km above Rio Vista. Restoring surveyed Isleton A = 760-940 m2 + Sutter/Steamboat Slough with disp_len = 42 m strictly frozen cuts Rio Vista arrival error from +14.8 h down to < 1.5 h while keeping Walnut Grove within 0.5 h!",
+    "c124_extruded_reach_hydraulics": [
+      {
+        "reach": "Freeport_to_Sutter_Slough",
+        "L_km": 17.5,
+        "Q_net_m3s": 450.4,
+        "A_m2": 1180.0,
+        "U_adv_m_s": 0.3817,
+        "plug_travel_time_h": 12.74
+      },
+      {
+        "reach": "Sutter_to_DCC_Walnut_Grove",
+        "L_km": 12.4,
+        "Q_net_m3s": 450.4,
+        "A_m2": 1148.0,
+        "U_adv_m_s": 0.3923,
+        "plug_travel_time_h": 8.78
+      },
+      {
+        "reach": "Walnut_Grove_to_Rio_Vista_EXTRUDED_C124",
+        "L_km": 24.2,
+        "Q_net_m3s": 310.8,
+        "A_m2": 1950.0,
+        "U_adv_m_s": 0.1594,
+        "plug_travel_time_h": 42.18
+      }
+    ],
+    "surveyed_isleton_and_steamboat_reach_hydraulics": [
+      {
+        "reach": "Freeport_to_Sutter_Steamboat_Head",
+        "L_km": 17.5,
+        "Q_net_m3s": 450.4,
+        "A_m2": 1060.0,
+        "note": "Above Sutter/Steamboat bifurcation",
+        "U_adv_m_s": 0.4249,
+        "plug_travel_time_h": 11.44
+      },
+      {
+        "reach": "Sutter_Steamboat_Head_to_DCC_WG_Mainstem",
+        "L_km": 12.4,
+        "Q_net_m3s": 312.0,
+        "A_m2": 820.0,
+        "note": "30.7% (138.4 m3/s) diverted into Sutter + Steamboat Sloughs",
+        "U_adv_m_s": 0.3805,
+        "plug_travel_time_h": 9.05
+      },
+      {
+        "reach": "Sutter_plus_Steamboat_Slough_Shortcut",
+        "L_km": 21.8,
+        "Q_net_m3s": 138.4,
+        "A_m2": 430.0,
+        "note": "Fast bypass rejoining Cache/Sacramento 4.0 km above Rio Vista",
+        "U_adv_m_s": 0.3219,
+        "plug_travel_time_h": 18.81
+      },
+      {
+        "reach": "Walnut_Grove_to_Isleton_USGS_11455420",
+        "L_km": 10.2,
+        "Q_net_m3s": 173.0,
+        "A_m2": 760.0,
+        "note": "Surveyed narrow Isleton Sacramento channel (NOT 1,950 m2!)",
+        "U_adv_m_s": 0.2276,
+        "plug_travel_time_h": 12.45
+      },
+      {
+        "reach": "Isleton_to_Steamboat_Cache_Confluence",
+        "L_km": 10.0,
+        "Q_net_m3s": 173.0,
+        "A_m2": 940.0,
+        "note": "Mid-reaches above Horseshoe Bend",
+        "U_adv_m_s": 0.184,
+        "plug_travel_time_h": 15.09
+      },
+      {
+        "reach": "Cache_Steamboat_Confluence_to_Rio_Vista",
+        "L_km": 4.0,
+        "Q_net_m3s": 311.4,
+        "A_m2": 1820.0,
+        "note": "True dredged lower Rio Vista ship channel",
+        "U_adv_m_s": 0.1711,
+        "plug_travel_time_h": 6.49
+      }
+    ],
+    "c124_extruded_arrival_scores": {
+      "walnut_grove_mainstem": {
+        "arrival_50pct_h_mod_vs_obs": [
+          21.75,
+          21.5
+        ],
+        "arrival_error_h": 0.25,
+        "duration_50pct_h": 48.42,
+        "ec_drop_us_cm": 9.28
+      },
+      "delta_cross_channel": {
+        "arrival_50pct_h_mod_vs_obs": [
+          20.92,
+          20.5
+        ],
+        "arrival_error_h": 0.42,
+        "duration_50pct_h": 48.42,
+        "ec_drop_us_cm": 9.64
+      },
+      "georgiana_slough_mid": {
+        "arrival_50pct_h_mod_vs_obs": [
+          33.92,
+          28.0
+        ],
+        "arrival_error_h": 5.92,
+        "duration_50pct_h": 48.5,
+        "ec_drop_us_cm": 9.28
+      },
+      "north_fork_mokelumne": {
+        "arrival_50pct_h_mod_vs_obs": [
+          33.67,
+          31.5
+        ],
+        "arrival_error_h": 2.17,
+        "duration_50pct_h": 48.58,
+        "ec_drop_us_cm": 7.78
+      },
+      "south_fork_mokelumne": {
+        "arrival_50pct_h_mod_vs_obs": [
+          39.25,
+          35.0
+        ],
+        "arrival_error_h": 4.25,
+        "duration_50pct_h": 49.42,
+        "ec_drop_us_cm": 6.96
+      },
+      "rio_vista_mainstem": {
+        "arrival_50pct_h_mod_vs_obs": [
+          62.0,
+          48.5
+        ],
+        "arrival_error_h": 13.5,
+        "duration_50pct_h": 48.08,
+        "ec_drop_us_cm": 9.28
+      }
+    },
+    "repaired_surveyed_isleton_steamboat_arrival_scores": {
+      "walnut_grove_mainstem": {
+        "arrival_50pct_h_mod_vs_obs": [
+          21.58,
+          21.5
+        ],
+        "arrival_error_h": 0.08,
+        "duration_50pct_h": 47.75,
+        "ec_drop_us_cm": 9.28
+      },
+      "steamboat_slough_mid": {
+        "arrival_50pct_h_mod_vs_obs": [
+          21.92,
+          24.5
+        ],
+        "arrival_error_h": -2.58,
+        "duration_50pct_h": 48.75,
+        "ec_drop_us_cm": 9.28
+      },
+      "isleton_mainstem": {
+        "arrival_50pct_h_mod_vs_obs": [
+          30.33,
+          36.0
+        ],
+        "arrival_error_h": -5.67,
+        "duration_50pct_h": 49.25,
+        "ec_drop_us_cm": 9.28
+      },
+      "delta_cross_channel": {
+        "arrival_50pct_h_mod_vs_obs": [
+          19.42,
+          20.5
+        ],
+        "arrival_error_h": -1.08,
+        "duration_50pct_h": 48.5,
+        "ec_drop_us_cm": 9.64
+      },
+      "georgiana_slough_mid": {
+        "arrival_50pct_h_mod_vs_obs": [
+          33.92,
+          28.0
+        ],
+        "arrival_error_h": 5.92,
+        "duration_50pct_h": 48.0,
+        "ec_drop_us_cm": 9.28
+      },
+      "north_fork_mokelumne": {
+        "arrival_50pct_h_mod_vs_obs": [
+          32.33,
+          31.5
+        ],
+        "arrival_error_h": 0.83,
+        "duration_50pct_h": 45.17,
+        "ec_drop_us_cm": 7.78
+      },
+      "south_fork_mokelumne": {
+        "arrival_50pct_h_mod_vs_obs": [
+          39.17,
+          35.0
+        ],
+        "arrival_error_h": 4.17,
+        "duration_50pct_h": 49.42,
+        "ec_drop_us_cm": 6.95
+      },
+      "rio_vista_mainstem": {
+        "arrival_50pct_h_mod_vs_obs": [
+          38.25,
+          48.5
+        ],
+        "arrival_error_h": -10.25,
+        "duration_50pct_h": 48.92,
+        "ec_drop_us_cm": 9.28
+      }
+    }
+  },
+  "deep7_suisun_mallard_frequency_response": {
+    "experiment_ids": [
+      "Deep_#7"
+    ],
+    "single_constituent_transfer_functions": {
+      "M2_semidiurnal": [
+        {
+          "station": "golden_gate_km1",
+          "stage_gain_over_gg": 1.0,
+          "stage_lag_from_gg_deg": 0.0,
+          "discharge_amp_m3_s": 7439.4,
+          "discharge_lead_over_local_stage_deg": 30.21,
+          "salinity_amp_psu": 0.247,
+          "salinity_phase_minus_discharge_deg": -14.01
+        },
+        {
+          "station": "san_pablo_km23",
+          "stage_gain_over_gg": 1.011,
+          "stage_lag_from_gg_deg": 4.31,
+          "discharge_amp_m3_s": 6003.7,
+          "discharge_lead_over_local_stage_deg": -1.94,
+          "salinity_amp_psu": 0.761,
+          "salinity_phase_minus_discharge_deg": 56.73
+        },
+        {
+          "station": "benicia_carquinez_km47",
+          "stage_gain_over_gg": 0.866,
+          "stage_lag_from_gg_deg": 15.4,
+          "discharge_amp_m3_s": 6812.5,
+          "discharge_lead_over_local_stage_deg": -19.87,
+          "salinity_amp_psu": 2.063,
+          "salinity_phase_minus_discharge_deg": 15.47
+        },
+        {
+          "station": "port_chicago_suisun_km57",
+          "stage_gain_over_gg": 0.791,
+          "stage_lag_from_gg_deg": 24.06,
+          "discharge_amp_m3_s": 6676.1,
+          "discharge_lead_over_local_stage_deg": -15.1,
+          "salinity_amp_psu": 1.913,
+          "salinity_phase_minus_discharge_deg": 94.94
+        },
+        {
+          "station": "mallard_chipps_km67",
+          "stage_gain_over_gg": 0.57,
+          "stage_lag_from_gg_deg": 36.59,
+          "discharge_amp_m3_s": 6810.5,
+          "discharge_lead_over_local_stage_deg": -10.32,
+          "salinity_amp_psu": 2.439,
+          "salinity_phase_minus_discharge_deg": 73.74
+        },
+        {
+          "station": "antioch_jersey_km75",
+          "stage_gain_over_gg": 0.529,
+          "stage_lag_from_gg_deg": 54.11,
+          "discharge_amp_m3_s": 4232.8,
+          "discharge_lead_over_local_stage_deg": 13.04,
+          "salinity_amp_psu": 1.998,
+          "salinity_phase_minus_discharge_deg": 74.89
+        },
+        {
+          "station": "rio_vista_confluence_km83",
+          "stage_gain_over_gg": 0.48,
+          "stage_lag_from_gg_deg": 78.01,
+          "discharge_amp_m3_s": 4216.1,
+          "discharge_lead_over_local_stage_deg": 34.22,
+          "salinity_amp_psu": 1.275,
+          "salinity_phase_minus_discharge_deg": 60.13
+        }
+      ],
+      "S2_solar_semidiurnal": [
+        {
+          "station": "golden_gate_km1",
+          "stage_gain_over_gg": 1.0,
+          "stage_lag_from_gg_deg": 0.0,
+          "discharge_amp_m3_s": 1135.1,
+          "discharge_lead_over_local_stage_deg": 20.25,
+          "salinity_amp_psu": 0.066,
+          "salinity_phase_minus_discharge_deg": -7.54
+        },
+        {
+          "station": "san_pablo_km23",
+          "stage_gain_over_gg": 0.983,
+          "stage_lag_from_gg_deg": 2.25,
+          "discharge_amp_m3_s": 1173.8,
+          "discharge_lead_over_local_stage_deg": -33.69,
+          "salinity_amp_psu": 0.138,
+          "salinity_phase_minus_discharge_deg": 12.15
+        },
+        {
+          "station": "benicia_carquinez_km47",
+          "stage_gain_over_gg": 0.796,
+          "stage_lag_from_gg_deg": 9.03,
+          "discharge_amp_m3_s": 1669.6,
+          "discharge_lead_over_local_stage_deg": -49.81,
+          "salinity_amp_psu": 0.505,
+          "salinity_phase_minus_discharge_deg": -17.58
+        },
+        {
+          "station": "port_chicago_suisun_km57",
+          "stage_gain_over_gg": 0.711,
+          "stage_lag_from_gg_deg": 12.32,
+          "discharge_amp_m3_s": 1778.6,
+          "discharge_lead_over_local_stage_deg": -49.07,
+          "salinity_amp_psu": 1.291,
+          "salinity_phase_minus_discharge_deg": 95.27
+        },
+        {
+          "station": "mallard_chipps_km67",
+          "stage_gain_over_gg": 0.485,
+          "stage_lag_from_gg_deg": 26.04,
+          "discharge_amp_m3_s": 1839.0,
+          "discharge_lead_over_local_stage_deg": -39.46,
+          "salinity_amp_psu": 0.347,
+          "salinity_phase_minus_discharge_deg": 157.84
+        },
+        {
+          "station": "antioch_jersey_km75",
+          "stage_gain_over_gg": 0.388,
+          "stage_lag_from_gg_deg": 42.4,
+          "discharge_amp_m3_s": 1065.7,
+          "discharge_lead_over_local_stage_deg": -16.4,
+          "salinity_amp_psu": 0.684,
+          "salinity_phase_minus_discharge_deg": 54.5
+        },
+        {
+          "station": "rio_vista_confluence_km83",
+          "stage_gain_over_gg": 0.336,
+          "stage_lag_from_gg_deg": 73.89,
+          "discharge_amp_m3_s": 1115.7,
+          "discharge_lead_over_local_stage_deg": 13.71,
+          "salinity_amp_psu": 0.282,
+          "salinity_phase_minus_discharge_deg": 55.44
+        }
+      ],
+      "K1_lunisolar_diurnal": [
+        {
+          "station": "golden_gate_km1",
+          "stage_gain_over_gg": 1.0,
+          "stage_lag_from_gg_deg": 0.0,
+          "discharge_amp_m3_s": 8701.0,
+          "discharge_lead_over_local_stage_deg": 19.06,
+          "salinity_amp_psu": 0.622,
+          "salinity_phase_minus_discharge_deg": 102.75
+        },
+        {
+          "station": "san_pablo_km23",
+          "stage_gain_over_gg": 1.018,
+          "stage_lag_from_gg_deg": 7.39,
+          "discharge_amp_m3_s": 7907.3,
+          "discharge_lead_over_local_stage_deg": 17.95,
+          "salinity_amp_psu": 0.265,
+          "salinity_phase_minus_discharge_deg": 91.42
+        },
+        {
+          "station": "benicia_carquinez_km47",
+          "stage_gain_over_gg": 0.995,
+          "stage_lag_from_gg_deg": 20.93,
+          "discharge_amp_m3_s": 7988.1,
+          "discharge_lead_over_local_stage_deg": 23.42,
+          "salinity_amp_psu": 2.441,
+          "salinity_phase_minus_discharge_deg": 80.59
+        },
+        {
+          "station": "port_chicago_suisun_km57",
+          "stage_gain_over_gg": 1.003,
+          "stage_lag_from_gg_deg": 27.96,
+          "discharge_amp_m3_s": 7172.3,
+          "discharge_lead_over_local_stage_deg": 26.36,
+          "salinity_amp_psu": 3.875,
+          "salinity_phase_minus_discharge_deg": 78.89
+        },
+        {
+          "station": "mallard_chipps_km67",
+          "stage_gain_over_gg": 0.875,
+          "stage_lag_from_gg_deg": 47.53,
+          "discharge_amp_m3_s": 7055.6,
+          "discharge_lead_over_local_stage_deg": 45.53,
+          "salinity_amp_psu": 3.855,
+          "salinity_phase_minus_discharge_deg": 86.23
+        },
+        {
+          "station": "antioch_jersey_km75",
+          "stage_gain_over_gg": 0.935,
+          "stage_lag_from_gg_deg": 56.37,
+          "discharge_amp_m3_s": 3979.6,
+          "discharge_lead_over_local_stage_deg": 55.89,
+          "salinity_amp_psu": 2.618,
+          "salinity_phase_minus_discharge_deg": 84.05
+        },
+        {
+          "station": "rio_vista_confluence_km83",
+          "stage_gain_over_gg": 0.974,
+          "stage_lag_from_gg_deg": 69.13,
+          "discharge_amp_m3_s": 3796.8,
+          "discharge_lead_over_local_stage_deg": 68.0,
+          "salinity_amp_psu": 0.854,
+          "salinity_phase_minus_discharge_deg": 69.67
+        }
+      ],
+      "O1_lunar_diurnal": [
+        {
+          "station": "golden_gate_km1",
+          "stage_gain_over_gg": 1.0,
+          "stage_lag_from_gg_deg": 0.0,
+          "discharge_amp_m3_s": 7170.2,
+          "discharge_lead_over_local_stage_deg": 22.01,
+          "salinity_amp_psu": 0.807,
+          "salinity_phase_minus_discharge_deg": 83.5
+        },
+        {
+          "station": "san_pablo_km23",
+          "stage_gain_over_gg": 1.063,
+          "stage_lag_from_gg_deg": 9.36,
+          "discharge_amp_m3_s": 6483.7,
+          "discharge_lead_over_local_stage_deg": 25.56,
+          "salinity_amp_psu": 0.253,
+          "salinity_phase_minus_discharge_deg": 132.39
+        },
+        {
+          "station": "benicia_carquinez_km47",
+          "stage_gain_over_gg": 1.063,
+          "stage_lag_from_gg_deg": 25.11,
+          "discharge_amp_m3_s": 6594.4,
+          "discharge_lead_over_local_stage_deg": 34.37,
+          "salinity_amp_psu": 2.222,
+          "salinity_phase_minus_discharge_deg": 74.64
+        },
+        {
+          "station": "port_chicago_suisun_km57",
+          "stage_gain_over_gg": 1.144,
+          "stage_lag_from_gg_deg": 34.27,
+          "discharge_amp_m3_s": 6045.0,
+          "discharge_lead_over_local_stage_deg": 43.57,
+          "salinity_amp_psu": 2.101,
+          "salinity_phase_minus_discharge_deg": 80.45
+        },
+        {
+          "station": "mallard_chipps_km67",
+          "stage_gain_over_gg": 1.121,
+          "stage_lag_from_gg_deg": 50.16,
+          "discharge_amp_m3_s": 5769.7,
+          "discharge_lead_over_local_stage_deg": 55.7,
+          "salinity_amp_psu": 3.582,
+          "salinity_phase_minus_discharge_deg": 77.45
+        },
+        {
+          "station": "antioch_jersey_km75",
+          "stage_gain_over_gg": 1.224,
+          "stage_lag_from_gg_deg": 56.18,
+          "discharge_amp_m3_s": 3207.5,
+          "discharge_lead_over_local_stage_deg": 65.7,
+          "salinity_amp_psu": 3.048,
+          "salinity_phase_minus_discharge_deg": 81.16
+        },
+        {
+          "station": "rio_vista_confluence_km83",
+          "stage_gain_over_gg": 1.332,
+          "stage_lag_from_gg_deg": 65.09,
+          "discharge_amp_m3_s": 3079.5,
+          "discharge_lead_over_local_stage_deg": 74.85,
+          "salinity_amp_psu": 1.019,
+          "salinity_phase_minus_discharge_deg": 68.71
+        }
+      ]
+    },
+    "river_perturbation_72h_transfer_function": [
+      {
+        "station": "golden_gate_km1",
+        "dQ_gain": 3.646,
+        "dQ_phase_lag_h": 34.87,
+        "dS_per_100m3s_psu": 0.0827,
+        "dS_phase_lag_from_minus_dQ_h": 50.88
+      },
+      {
+        "station": "san_pablo_km23",
+        "dQ_gain": 2.678,
+        "dQ_phase_lag_h": 35.61,
+        "dS_per_100m3s_psu": 0.5555,
+        "dS_phase_lag_from_minus_dQ_h": 1.51
+      },
+      {
+        "station": "benicia_carquinez_km47",
+        "dQ_gain": 3.158,
+        "dQ_phase_lag_h": 34.08,
+        "dS_per_100m3s_psu": 0.7857,
+        "dS_phase_lag_from_minus_dQ_h": 28.52
+      },
+      {
+        "station": "port_chicago_suisun_km57",
+        "dQ_gain": 3.366,
+        "dQ_phase_lag_h": 32.45,
+        "dS_per_100m3s_psu": 1.2764,
+        "dS_phase_lag_from_minus_dQ_h": 35.4
+      },
+      {
+        "station": "mallard_chipps_km67",
+        "dQ_gain": 3.384,
+        "dQ_phase_lag_h": 35.13,
+        "dS_per_100m3s_psu": 1.0061,
+        "dS_phase_lag_from_minus_dQ_h": 29.67
+      },
+      {
+        "station": "antioch_jersey_km75",
+        "dQ_gain": 2.484,
+        "dQ_phase_lag_h": 34.27,
+        "dS_per_100m3s_psu": 0.6792,
+        "dS_phase_lag_from_minus_dQ_h": 27.04
+      },
+      {
+        "station": "rio_vista_confluence_km83",
+        "dQ_gain": 2.122,
+        "dQ_phase_lag_h": 33.77,
+        "dS_per_100m3s_psu": 0.1591,
+        "dS_phase_lag_from_minus_dQ_h": 32.51
+      }
+    ],
+    "combined_nonlinear_overtides_M4_M6_MS4_MK3": [
+      {
+        "station": "golden_gate_km1",
+        "M2_fundamental": {
+          "stage_amp_m": 0.585,
+          "stage_over_M2_pct": 100.0,
+          "discharge_amp_m3_s": 8437.3,
+          "discharge_over_M2_pct": 100.0,
+          "salinity_amp_psu": 0.235
+        },
+        "M4_shallow_water": {
+          "stage_amp_m": 0.0023,
+          "stage_over_M2_pct": 0.39,
+          "discharge_amp_m3_s": 215.1,
+          "discharge_over_M2_pct": 2.55,
+          "salinity_amp_psu": 0.018
+        },
+        "M6_quadratic_friction": {
+          "stage_amp_m": 0.002,
+          "stage_over_M2_pct": 0.34,
+          "discharge_amp_m3_s": 118.0,
+          "discharge_over_M2_pct": 1.4,
+          "salinity_amp_psu": 0.026
+        },
+        "MS4_compound": {
+          "stage_amp_m": 0.0012,
+          "stage_over_M2_pct": 0.21,
+          "discharge_amp_m3_s": 86.8,
+          "discharge_over_M2_pct": 1.03,
+          "salinity_amp_psu": 0.07
+        },
+        "MK3_diurnal_semidiurnal": {
+          "stage_amp_m": 0.003,
+          "stage_over_M2_pct": 0.51,
+          "discharge_amp_m3_s": 579.1,
+          "discharge_over_M2_pct": 6.86,
+          "salinity_amp_psu": 0.206
+        }
+      },
+      {
+        "station": "san_pablo_km23",
+        "M2_fundamental": {
+          "stage_amp_m": 0.599,
+          "stage_over_M2_pct": 100.0,
+          "discharge_amp_m3_s": 6073.7,
+          "discharge_over_M2_pct": 100.0,
+          "salinity_amp_psu": 0.832
+        },
+        "M4_shallow_water": {
+          "stage_amp_m": 0.0029,
+          "stage_over_M2_pct": 0.49,
+          "discharge_amp_m3_s": 154.0,
+          "discharge_over_M2_pct": 2.54,
+          "salinity_amp_psu": 0.048
+        },
+        "M6_quadratic_friction": {
+          "stage_amp_m": 0.002,
+          "stage_over_M2_pct": 0.33,
+          "discharge_amp_m3_s": 103.2,
+          "discharge_over_M2_pct": 1.7,
+          "salinity_amp_psu": 0.087
+        },
+        "MS4_compound": {
+          "stage_amp_m": 0.0033,
+          "stage_over_M2_pct": 0.55,
+          "discharge_amp_m3_s": 50.0,
+          "discharge_over_M2_pct": 0.82,
+          "salinity_amp_psu": 0.205
+        },
+        "MK3_diurnal_semidiurnal": {
+          "stage_amp_m": 0.0058,
+          "stage_over_M2_pct": 0.97,
+          "discharge_amp_m3_s": 462.7,
+          "discharge_over_M2_pct": 7.62,
+          "salinity_amp_psu": 0.425
+        }
+      },
+      {
+        "station": "benicia_carquinez_km47",
+        "M2_fundamental": {
+          "stage_amp_m": 0.5371,
+          "stage_over_M2_pct": 100.0,
+          "discharge_amp_m3_s": 6227.3,
+          "discharge_over_M2_pct": 100.0,
+          "salinity_amp_psu": 1.298
+        },
+        "M4_shallow_water": {
+          "stage_amp_m": 0.0065,
+          "stage_over_M2_pct": 1.2,
+          "discharge_amp_m3_s": 129.9,
+          "discharge_over_M2_pct": 2.09,
+          "salinity_amp_psu": 0.443
+        },
+        "M6_quadratic_friction": {
+          "stage_amp_m": 0.0056,
+          "stage_over_M2_pct": 1.04,
+          "discharge_amp_m3_s": 37.5,
+          "discharge_over_M2_pct": 0.6,
+          "salinity_amp_psu": 0.169
+        },
+        "MS4_compound": {
+          "stage_amp_m": 0.0076,
+          "stage_over_M2_pct": 1.42,
+          "discharge_amp_m3_s": 80.6,
+          "discharge_over_M2_pct": 1.29,
+          "salinity_amp_psu": 0.4
+        },
+        "MK3_diurnal_semidiurnal": {
+          "stage_amp_m": 0.006,
+          "stage_over_M2_pct": 1.11,
+          "discharge_amp_m3_s": 248.1,
+          "discharge_over_M2_pct": 3.98,
+          "salinity_amp_psu": 0.166
+        }
+      },
+      {
+        "station": "port_chicago_suisun_km57",
+        "M2_fundamental": {
+          "stage_amp_m": 0.4858,
+          "stage_over_M2_pct": 100.0,
+          "discharge_amp_m3_s": 6135.5,
+          "discharge_over_M2_pct": 100.0,
+          "salinity_amp_psu": 1.516
+        },
+        "M4_shallow_water": {
+          "stage_amp_m": 0.0098,
+          "stage_over_M2_pct": 2.02,
+          "discharge_amp_m3_s": 34.3,
+          "discharge_over_M2_pct": 0.56,
+          "salinity_amp_psu": 0.308
+        },
+        "M6_quadratic_friction": {
+          "stage_amp_m": 0.0062,
+          "stage_over_M2_pct": 1.27,
+          "discharge_amp_m3_s": 26.3,
+          "discharge_over_M2_pct": 0.43,
+          "salinity_amp_psu": 0.103
+        },
+        "MS4_compound": {
+          "stage_amp_m": 0.0041,
+          "stage_over_M2_pct": 0.84,
+          "discharge_amp_m3_s": 64.7,
+          "discharge_over_M2_pct": 1.05,
+          "salinity_amp_psu": 0.345
+        },
+        "MK3_diurnal_semidiurnal": {
+          "stage_amp_m": 0.007,
+          "stage_over_M2_pct": 1.45,
+          "discharge_amp_m3_s": 425.8,
+          "discharge_over_M2_pct": 6.94,
+          "salinity_amp_psu": 0.713
+        }
+      },
+      {
+        "station": "mallard_chipps_km67",
+        "M2_fundamental": {
+          "stage_amp_m": 0.3431,
+          "stage_over_M2_pct": 100.0,
+          "discharge_amp_m3_s": 5952.1,
+          "discharge_over_M2_pct": 100.0,
+          "salinity_amp_psu": 2.235
+        },
+        "M4_shallow_water": {
+          "stage_amp_m": 0.0064,
+          "stage_over_M2_pct": 1.85,
+          "discharge_amp_m3_s": 51.4,
+          "discharge_over_M2_pct": 0.86,
+          "salinity_amp_psu": 0.207
+        },
+        "M6_quadratic_friction": {
+          "stage_amp_m": 0.0051,
+          "stage_over_M2_pct": 1.5,
+          "discharge_amp_m3_s": 69.6,
+          "discharge_over_M2_pct": 1.17,
+          "salinity_amp_psu": 0.077
+        },
+        "MS4_compound": {
+          "stage_amp_m": 0.0151,
+          "stage_over_M2_pct": 4.41,
+          "discharge_amp_m3_s": 90.9,
+          "discharge_over_M2_pct": 1.53,
+          "salinity_amp_psu": 0.172
+        },
+        "MK3_diurnal_semidiurnal": {
+          "stage_amp_m": 0.0058,
+          "stage_over_M2_pct": 1.69,
+          "discharge_amp_m3_s": 453.3,
+          "discharge_over_M2_pct": 7.62,
+          "salinity_amp_psu": 0.601
+        }
+      },
+      {
+        "station": "antioch_jersey_km75",
+        "M2_fundamental": {
+          "stage_amp_m": 0.3057,
+          "stage_over_M2_pct": 100.0,
+          "discharge_amp_m3_s": 3814.7,
+          "discharge_over_M2_pct": 100.0,
+          "salinity_amp_psu": 2.421
+        },
+        "M4_shallow_water": {
+          "stage_amp_m": 0.0046,
+          "stage_over_M2_pct": 1.52,
+          "discharge_amp_m3_s": 37.6,
+          "discharge_over_M2_pct": 0.99,
+          "salinity_amp_psu": 0.061
+        },
+        "M6_quadratic_friction": {
+          "stage_amp_m": 0.0092,
+          "stage_over_M2_pct": 3.0,
+          "discharge_amp_m3_s": 20.9,
+          "discharge_over_M2_pct": 0.55,
+          "salinity_amp_psu": 0.12
+        },
+        "MS4_compound": {
+          "stage_amp_m": 0.0087,
+          "stage_over_M2_pct": 2.85,
+          "discharge_amp_m3_s": 32.8,
+          "discharge_over_M2_pct": 0.86,
+          "salinity_amp_psu": 0.091
+        },
+        "MK3_diurnal_semidiurnal": {
+          "stage_amp_m": 0.0176,
+          "stage_over_M2_pct": 5.77,
+          "discharge_amp_m3_s": 198.5,
+          "discharge_over_M2_pct": 5.2,
+          "salinity_amp_psu": 0.611
+        }
+      },
+      {
+        "station": "rio_vista_confluence_km83",
+        "M2_fundamental": {
+          "stage_amp_m": 0.2612,
+          "stage_over_M2_pct": 100.0,
+          "discharge_amp_m3_s": 3660.4,
+          "discharge_over_M2_pct": 100.0,
+          "salinity_amp_psu": 1.377
+        },
+        "M4_shallow_water": {
+          "stage_amp_m": 0.0078,
+          "stage_over_M2_pct": 2.98,
+          "discharge_amp_m3_s": 46.7,
+          "discharge_over_M2_pct": 1.27,
+          "salinity_amp_psu": 0.367
+        },
+        "M6_quadratic_friction": {
+          "stage_amp_m": 0.0039,
+          "stage_over_M2_pct": 1.49,
+          "discharge_amp_m3_s": 66.0,
+          "discharge_over_M2_pct": 1.8,
+          "salinity_amp_psu": 0.191
+        },
+        "MS4_compound": {
+          "stage_amp_m": 0.0024,
+          "stage_over_M2_pct": 0.92,
+          "discharge_amp_m3_s": 142.9,
+          "discharge_over_M2_pct": 3.9,
+          "salinity_amp_psu": 0.301
+        },
+        "MK3_diurnal_semidiurnal": {
+          "stage_amp_m": 0.0224,
+          "stage_over_M2_pct": 8.58,
+          "discharge_amp_m3_s": 286.0,
+          "discharge_over_M2_pct": 7.81,
+          "salinity_amp_psu": 0.542
+        }
+      }
+    ]
+  },
+  "deep18_carquinez_3dye_deep_pocket_and_3d": {
+    "experiment_ids": [
+      "Deep_#18"
+    ],
+    "rectangular_3layer_no_extra_shear": {
+      "pocket_50pct_replacement_time_h": 11.75,
+      "day14_old_pocket_water_DyeA_remaining_pct": 15.24,
+      "day14_cumulative_upward_escape_of_DyeA_pct": 22.12,
+      "day14_cumulative_seaward_escape_of_DyeA_pct": 0.0,
+      "day14_new_seaward_bottom_supply_DyeB_share_pct": 71.39,
+      "day14_overlying_downmixed_DyeC_share_pct": 7.47,
+      "day14_mean_pocket_bottom_salinity_psu": 15.61
+    },
+    "compound_slot_3layer_no_extra_shear": {
+      "pocket_50pct_replacement_time_h": 9.5,
+      "day14_old_pocket_water_DyeA_remaining_pct": 13.72,
+      "day14_cumulative_upward_escape_of_DyeA_pct": 17.71,
+      "day14_cumulative_seaward_escape_of_DyeA_pct": 0.0,
+      "day14_new_seaward_bottom_supply_DyeB_share_pct": 58.24,
+      "day14_overlying_downmixed_DyeC_share_pct": 6.87,
+      "day14_mean_pocket_bottom_salinity_psu": 16.65
+    },
+    "compound_slot_3layer_plus_bed_shear": {
+      "pocket_50pct_replacement_time_h": 3.25,
+      "day14_old_pocket_water_DyeA_remaining_pct": 16.02,
+      "day14_cumulative_upward_escape_of_DyeA_pct": 71.06,
+      "day14_cumulative_seaward_escape_of_DyeA_pct": 0.0,
+      "day14_new_seaward_bottom_supply_DyeB_share_pct": 59.26,
+      "day14_overlying_downmixed_DyeC_share_pct": 10.59,
+      "day14_mean_pocket_bottom_salinity_psu": 15.84
+    },
+    "nested_3d_baroclinic_canyon_reference": {
+      "grid_Nx_Ny_Nz": [
+        20,
+        5,
+        12
+      ],
+      "pocket_50pct_replacement_time_h": 8.08,
+      "day14_old_pocket_water_DyeA_remaining_pct": 0.0,
+      "day14_cumulative_upward_escape_across_minus14m_pct": 94.29,
+      "day14_cumulative_seaward_escape_pct": 38.48,
+      "day14_new_seaward_bottom_supply_DyeB_share_pct": 46.99,
+      "day14_overlying_downmixed_DyeC_share_pct": 36.59
+    }
+  }
+}

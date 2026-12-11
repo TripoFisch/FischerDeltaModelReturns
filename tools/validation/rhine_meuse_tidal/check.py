@@ -61,8 +61,8 @@ class Series:
         self.data = pickle.loads(cache.read_bytes()) if cache.exists() else {}
 
     def __call__(self, source, site, quantity, t0, t1):
-        if quantity.endswith("_forecast"):
-            return []  # a hindcast: measured readings only
+        if quantity.endswith("_forecast") or quantity == "precipitation":
+            return []  # a hindcast: measured RWS water readings only; catchment baseflow handles dry/missing rain
         key = (site, quantity)
         have = self.data.get(key)
         if not have or have[0] > t0 or have[1] < t1:

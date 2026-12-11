@@ -1,0 +1,155 @@
+# Puget Sound, Whidbey Basin, Hood Canal, Elliott Bay & the Green-Duwamish River:
+# Sturgeon's fifth live region, directly linking Hugo B. Fischer's August 1965
+# USGS Professional Paper 582-A Green-Duwamish dispersion experiments to a full
+# multi-sill fjord and estuarine network. Data only; datum NAVD88 throughout.
+
+id = "puget-sound"
+name = "Puget Sound, Elliott Bay & the Green-Duwamish River (Admiralty Inlet & Deception Pass to Olympia)"
+timezone = "America/Los_Angeles"
+gauge_source = "usgs"
+
+[initial_view]
+lon = -122.3550
+lat = 47.5950
+zoom = 10.6
+
+[basemap]
+bbox = [-123.25, 47.00, -121.85, 48.50]
+maxzoom = 15
+
+[[reaches]]
+id = "green"
+name = "Green River, Palmer / Howard Hanson Dam past Auburn to Renton Junction"
+kind = "river-routing"
+mouth = [-122.2580, 47.4710]
+bed_slope = 8.40e-04
+certainty = { solid_days = 2, floor = 0.2 }
+
+[[reaches]]
+id = "tidal"
+name = "Puget Sound, Whidbey Basin, Hood Canal, Lake Washington Ship Canal, Elliott Bay & Tidal Duwamish"
+kind = "1d-tidal-network"
+network = "tidal"
+certainty = { solid_days = 2, floor = 0.2 }
+maths = { flow = "saint-venant-preissmann", salinity = "network-advection-dispersion", "salinity-from-chloride" = "knudsen-chlorinity" }
+parts = ["flow", "salinity", "salinity-from-chloride", "particles", "decay"]
+
+[[gauges]]
+reach = "green"
+site = "12106700"
+name = "Green River at Purification Plant near Palmer, WA"
+role = "release"
+
+[[gauges]]
+reach = "green"
+site = "12113000"
+name = "Green River near Auburn, WA"
+role = "main"
+
+[[stations]]
+source = "noaa-tides"
+site = "9444900"
+name = "Port Townsend, Admiralty Inlet, WA"
+quantities = ["water_level", "tide_prediction"]
+datum = "NAVD"
+
+[[stations]]
+source = "noaa-tides"
+site = "9449880"
+name = "Friday Harbor / Rosario Strait entrance to Deception Pass, WA"
+quantities = ["water_level", "tide_prediction"]
+datum = "NAVD"
+
+[[stations]]
+source = "noaa-tides"
+site = "9447130"
+name = "Seattle (Elliott Bay / Coleman Dock), WA"
+quantities = ["water_level"]
+datum = "NAVD"
+
+[[stations]]
+source = "noaa-tides"
+site = "9446484"
+name = "Tacoma (Commencement Bay), WA"
+quantities = ["water_level"]
+datum = "NAVD"
+
+[[stations]]
+source = "noaa-tides"
+site = "9445958"
+name = "Bremerton (Sinclair Inlet), WA"
+quantities = ["water_level"]
+datum = "NAVD"
+
+[[stations]]
+source = "noaa-tides"
+site = "9446807"
+name = "Olympia (Budd Inlet, South Puget Sound), WA"
+quantities = ["water_level"]
+datum = "NAVD"
+
+[[stations]]
+source = "usgs"
+site = "12113000"
+name = "Green River near Auburn, WA"
+quantities = ["discharge", "water_temperature"]
+
+[[stations]]
+source = "usgs"
+site = "12200500"
+name = "Skagit River near Mount Vernon, WA"
+quantities = ["discharge"]
+
+[[stations]]
+source = "usgs"
+site = "12167000"
+name = "Stillaguamish River at Arlington, WA"
+quantities = ["discharge"]
+
+[[stations]]
+source = "usgs"
+site = "12150800"
+name = "Snohomish River near Monroe, WA"
+quantities = ["discharge"]
+
+[[stations]]
+source = "usgs"
+site = "12119000"
+name = "Cedar River at Renton, WA (into Lake Washington)"
+quantities = ["discharge"]
+
+[[stations]]
+source = "usgs"
+site = "12101500"
+name = "Puyallup River at Puyallup, WA"
+quantities = ["discharge"]
+
+[[stations]]
+source = "usgs"
+site = "12089500"
+name = "Nisqually River at McKenna, WA"
+quantities = ["discharge"]
+
+[[stations]]
+source = "usgs"
+site = "12061500"
+name = "Skokomish River near Potlatch, WA (into Hood Canal)"
+quantities = ["discharge"]
+
+[[handoffs]]
+from = "green"
+to = "tidal"
+at = "Renton Junction / Tukwila (Hugo Fischer's Aug 17, 1965 dye-injection reach)"
+junction = "duwamish-renton"
+node = 12
+
+[guard]
+words = [
+  "Puget Sound", "Elliott Bay", "Duwamish", "Harbor Island", "Admiralty Inlet",
+  "Deception Pass", "Saratoga Passage", "Whidbey", "Skagit", "Ballard Locks",
+  "Lake Washington", "Hood Canal", "Tacoma Narrows", "Vashon", "Commencement Bay",
+]
+
+[schedule]
+hourly = { minute = 27, skip_hours = [6] }
+nightly = { minute = 27, hours = [6] }

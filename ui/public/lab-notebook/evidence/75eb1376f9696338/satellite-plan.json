@@ -1,0 +1,21 @@
+{
+  "question": "Which independently acquired S1 WTR classes are present over Sutter before and during the reused November budget window?",
+  "product": "OPERA_L3_DSWX-S1_V1",
+  "box": [
+    -121.85,
+    38.75,
+    -121.6,
+    39.16
+  ],
+  "windows_utc": [
+    [
+      "2026-11-01T00:00:00+00:00",
+      "2026-12-02T00:00:00+00:00"
+    ]
+  ],
+  "maximum_tiles": 48,
+  "maximum_attempts": 2,
+  "selection": "All returned latest-processing granules, no image-score selection. If cap exceeded, stop without acquiring selected subset.",
+  "pixel_interpretation": "Raw WTR1openwater and3inundatedvegetation kept separately;0 may include land-cover mask;250/251/255 unknown. No true-dry,depth,connectivity orstorage inference.",
+  "geometry": "Clip independent DWR footprint; if quantitative analysis proceeds, disclose pixel-center boundary uncertainty and every pass missing footprint coverage. No whole-event storage inference from sparse snapshots."
+}

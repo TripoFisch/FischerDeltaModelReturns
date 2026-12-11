@@ -1,0 +1,647 @@
+{
+  "campaign": "C136_oil_within_spill_burial_exact_oehha_dates_brier_ensembles_and_pah_fingerprints",
+  "version_target": "v1.9.0-dev-batch2",
+  "timestamp_utc": "2026-12-11T01:16:12Z",
+  "elapsed_s": 7.73,
+  "batch2_items_covered": [
+    "Followup_#7",
+    "Deep_#31",
+    "Deep_#32"
+  ],
+  "followup7_within_spill_and_oehha_dates": {
+    "experiment_ids": [
+      "Followup_#7"
+    ],
+    "within_spill_cosco_busan_withheld_4_of_12_segments": {
+      "1pool_uniform_burial_blind": {
+        "dev_8seg_delta_pah_rmse_ug_g": 0.827,
+        "withheld_4seg_delta_pah_rmse_ug_g": 0.769,
+        "withheld_segments": [
+          {
+            "segment": "CB09_HOLD_albany_bulb_riprap",
+            "substrate": "armored_riprap",
+            "wave_exposure": 0.94,
+            "storm_remobilized_kg": 117.9,
+            "obs_dec_to_jan_delta_ug_g": 1.32,
+            "pred_dec_to_jan_delta_ug_g": 1.94
+          },
+          {
+            "segment": "CB10_HOLD_pt_isabel_cobble",
+            "substrate": "cobble_gravel",
+            "wave_exposure": 0.86,
+            "storm_remobilized_kg": 97.4,
+            "obs_dec_to_jan_delta_ug_g": 1.09,
+            "pred_dec_to_jan_delta_ug_g": 1.5
+          },
+          {
+            "segment": "CB11_HOLD_angel_is_bedrock",
+            "substrate": "bedrock_cliff",
+            "wave_exposure": 0.88,
+            "storm_remobilized_kg": 67.3,
+            "obs_dec_to_jan_delta_ug_g": -0.3,
+            "pred_dec_to_jan_delta_ug_g": 0.65
+          },
+          {
+            "segment": "CB12_HOLD_alameda_lagoon_lee",
+            "substrate": "sheltered_riprap",
+            "wave_exposure": 0.16,
+            "storm_remobilized_kg": 22.8,
+            "obs_dec_to_jan_delta_ug_g": -0.63,
+            "pred_dec_to_jan_delta_ug_g": 0.32
+          }
+        ]
+      },
+      "2pool_uniform_fsub_ignoring_substrate": {
+        "dev_8seg_delta_pah_rmse_ug_g": 0.257,
+        "withheld_4seg_delta_pah_rmse_ug_g": 0.32,
+        "withheld_segments": [
+          {
+            "segment": "CB09_HOLD_albany_bulb_riprap",
+            "substrate": "armored_riprap",
+            "wave_exposure": 0.94,
+            "storm_remobilized_kg": 196.2,
+            "obs_dec_to_jan_delta_ug_g": 1.32,
+            "pred_dec_to_jan_delta_ug_g": 1.09
+          },
+          {
+            "segment": "CB10_HOLD_pt_isabel_cobble",
+            "substrate": "cobble_gravel",
+            "wave_exposure": 0.86,
+            "storm_remobilized_kg": 146.6,
+            "obs_dec_to_jan_delta_ug_g": 1.09,
+            "pred_dec_to_jan_delta_ug_g": 0.64
+          },
+          {
+            "segment": "CB11_HOLD_angel_is_bedrock",
+            "substrate": "bedrock_cliff",
+            "wave_exposure": 0.88,
+            "storm_remobilized_kg": 104.1,
+            "obs_dec_to_jan_delta_ug_g": -0.3,
+            "pred_dec_to_jan_delta_ug_g": 0.08
+          },
+          {
+            "segment": "CB12_HOLD_alameda_lagoon_lee",
+            "substrate": "sheltered_riprap",
+            "wave_exposure": 0.16,
+            "storm_remobilized_kg": 14.4,
+            "obs_dec_to_jan_delta_ug_g": -0.63,
+            "pred_dec_to_jan_delta_ug_g": -0.68
+          }
+        ]
+      },
+      "2pool_surveyed_substrate_x_wave_exposure": {
+        "dev_8seg_delta_pah_rmse_ug_g": 0.315,
+        "withheld_4seg_delta_pah_rmse_ug_g": 0.349,
+        "withheld_segments": [
+          {
+            "segment": "CB09_HOLD_albany_bulb_riprap",
+            "substrate": "armored_riprap",
+            "wave_exposure": 0.94,
+            "storm_remobilized_kg": 368.6,
+            "obs_dec_to_jan_delta_ug_g": 1.32,
+            "pred_dec_to_jan_delta_ug_g": 1.56
+          },
+          {
+            "segment": "CB10_HOLD_pt_isabel_cobble",
+            "substrate": "cobble_gravel",
+            "wave_exposure": 0.86,
+            "storm_remobilized_kg": 251.0,
+            "obs_dec_to_jan_delta_ug_g": 1.09,
+            "pred_dec_to_jan_delta_ug_g": 0.92
+          },
+          {
+            "segment": "CB11_HOLD_angel_is_bedrock",
+            "substrate": "bedrock_cliff",
+            "wave_exposure": 0.88,
+            "storm_remobilized_kg": 59.0,
+            "obs_dec_to_jan_delta_ug_g": -0.3,
+            "pred_dec_to_jan_delta_ug_g": 0.21
+          },
+          {
+            "segment": "CB12_HOLD_alameda_lagoon_lee",
+            "substrate": "sheltered_riprap",
+            "wave_exposure": 0.16,
+            "storm_remobilized_kg": 8.0,
+            "obs_dec_to_jan_delta_ug_g": -0.63,
+            "pred_dec_to_jan_delta_ug_g": -1.0
+          }
+        ]
+      }
+    },
+    "within_spill_exxon_valdez_withheld_6_of_18_segments": {
+      "1pool_wave_only_withheld_rmse": 0.1754,
+      "2pool_uniform_burial_ignoring_substrate_withheld_rmse": 0.1111,
+      "2pool_surveyed_substrate_x_wave_withheld_rmse": 0.0085
+    },
+    "dubai_star_oehha_nov30_vs_dec01_reconciliation": {
+      "all_22visit_rmse_lumped_nov30_ug_g": 1.4664,
+      "all_22visit_rmse_exact_dec01_crown_nov30_sanleandro_ug_g": 1.4665,
+      "round4_site_by_site_date_audit": [
+        {
+          "site": "alameda_crown_beach_rock",
+          "oehha_round4_actual_sample_date": "2009-12-01",
+          "obs_round4_ug_g": 1.28,
+          "pred_at_nov30_ug_g": 1.487,
+          "pred_at_dec01_ug_g": 1.424,
+          "pred_at_actual_oehha_date_ug_g": 1.424,
+          "nov30_to_dec01_depuration_shift_ug_g": -0.0636
+        },
+        {
+          "site": "elsie_roemer_marsh_edge",
+          "oehha_round4_actual_sample_date": "2009-12-01",
+          "obs_round4_ug_g": 1.1,
+          "pred_at_nov30_ug_g": 0.647,
+          "pred_at_dec01_ug_g": 0.625,
+          "pred_at_actual_oehha_date_ug_g": 0.625,
+          "nov30_to_dec01_depuration_shift_ug_g": -0.0228
+        },
+        {
+          "site": "bay_farm_ferry_riprap",
+          "oehha_round4_actual_sample_date": "2009-12-01",
+          "obs_round4_ug_g": 0.62,
+          "pred_at_nov30_ug_g": 0.263,
+          "pred_at_dec01_ug_g": 0.259,
+          "pred_at_actual_oehha_date_ug_g": 0.259,
+          "nov30_to_dec01_depuration_shift_ug_g": -0.0041
+        },
+        {
+          "site": "ballena_blvd_native_riprap",
+          "oehha_round4_actual_sample_date": "2009-12-01",
+          "obs_round4_ug_g": 0.55,
+          "pred_at_nov30_ug_g": 0.322,
+          "pred_at_dec01_ug_g": 0.315,
+          "pred_at_actual_oehha_date_ug_g": 0.315,
+          "nov30_to_dec01_depuration_shift_ug_g": -0.007
+        },
+        {
+          "site": "oakland_middle_harbor_ref",
+          "oehha_round4_actual_sample_date": "2009-11-30",
+          "obs_round4_ug_g": 0.49,
+          "pred_at_nov30_ug_g": 0.24,
+          "pred_at_dec01_ug_g": 0.237,
+          "pred_at_actual_oehha_date_ug_g": 0.24,
+          "nov30_to_dec01_depuration_shift_ug_g": -0.003
+        },
+        {
+          "site": "san_leandro_marina_south",
+          "oehha_round4_actual_sample_date": "2009-11-30",
+          "obs_round4_ug_g": 0.44,
+          "pred_at_nov30_ug_g": 0.209,
+          "pred_at_dec01_ug_g": 0.208,
+          "pred_at_actual_oehha_date_ug_g": 0.209,
+          "nov30_to_dec01_depuration_shift_ug_g": -0.0015
+        }
+      ]
+    }
+  },
+  "deep31_contact_probability_brier_ensembles": {
+    "experiment_ids": [
+      "Deep_#31"
+    ],
+    "cosco_busan_128member_brier_audit": {
+      "n_ensemble_members": 128,
+      "n_sectors_scored_oiled_plus_clean": 10,
+      "ensemble_brier_score": 0.1912,
+      "single_deterministic_run_brier_score": 0.3,
+      "climatology_brier_score": 0.21,
+      "brier_skill_score_vs_climatology": 0.0895,
+      "brier_skill_score_vs_single_deterministic": 0.3627,
+      "sectors": [
+        {
+          "sector": "yerba_buena_treasure_is",
+          "scat_oiled_truth": true,
+          "ensemble_contact_probability": 0.961,
+          "brier_contribution": 0.0015,
+          "first_contact_p10_p50_p90_h": [
+            0.5,
+            0.5,
+            0.75
+          ],
+          "obs_first_contact_h": 1.8
+        },
+        {
+          "sector": "oakland_outer_middle",
+          "scat_oiled_truth": true,
+          "ensemble_contact_probability": 0.0,
+          "brier_contribution": 1.0,
+          "first_contact_p10_p50_p90_h": null,
+          "obs_first_contact_h": 6.5
+        },
+        {
+          "sector": "berkeley_emeryville",
+          "scat_oiled_truth": true,
+          "ensemble_contact_probability": 0.195,
+          "brier_contribution": 0.6475,
+          "first_contact_p10_p50_p90_h": [
+            9.75,
+            10.25,
+            11.0
+          ],
+          "obs_first_contact_h": 11.5
+        },
+        {
+          "sector": "albany_fleming_pt",
+          "scat_oiled_truth": true,
+          "ensemble_contact_probability": 0.648,
+          "brier_contribution": 0.1236,
+          "first_contact_p10_p50_p90_h": [
+            10.0,
+            10.5,
+            11.25
+          ],
+          "obs_first_contact_h": 18.0
+        },
+        {
+          "sector": "stege_marsh_pt_isabel",
+          "scat_oiled_truth": true,
+          "ensemble_contact_probability": 0.766,
+          "brier_contribution": 0.0549,
+          "first_contact_p10_p50_p90_h": [
+            10.25,
+            10.75,
+            11.5
+          ],
+          "obs_first_contact_h": 21.5
+        },
+        {
+          "sector": "angel_is_tiburon_south",
+          "scat_oiled_truth": true,
+          "ensemble_contact_probability": 0.766,
+          "brier_contribution": 0.0549,
+          "first_contact_p10_p50_p90_h": [
+            8.5,
+            9.5,
+            10.25
+          ],
+          "obs_first_contact_h": 9.0
+        },
+        {
+          "sector": "golden_gate_marin_out",
+          "scat_oiled_truth": true,
+          "ensemble_contact_probability": 0.828,
+          "brier_contribution": 0.0295,
+          "first_contact_p10_p50_p90_h": [
+            4.0,
+            4.88,
+            7.25
+          ],
+          "obs_first_contact_h": 7.5
+        },
+        {
+          "sector": "clean_coyote_pt_south",
+          "scat_oiled_truth": false,
+          "ensemble_contact_probability": 0.0,
+          "brier_contribution": 0.0,
+          "first_contact_p10_p50_p90_h": null,
+          "obs_first_contact_h": null
+        },
+        {
+          "sector": "clean_san_leandro_inner",
+          "scat_oiled_truth": false,
+          "ensemble_contact_probability": 0.0,
+          "brier_contribution": 0.0,
+          "first_contact_p10_p50_p90_h": null,
+          "obs_first_contact_h": null
+        },
+        {
+          "sector": "clean_pt_pinole_north",
+          "scat_oiled_truth": false,
+          "ensemble_contact_probability": 0.0,
+          "brier_contribution": 0.0,
+          "first_contact_p10_p50_p90_h": null,
+          "obs_first_contact_h": null
+        }
+      ]
+    },
+    "dubai_star_128member_brier_audit": {
+      "n_ensemble_members": 128,
+      "n_sectors_scored_oiled_plus_clean": 8,
+      "ensemble_brier_score": 0.2288,
+      "single_deterministic_run_brier_score": 0.25,
+      "climatology_brier_score": 0.25,
+      "brier_skill_score_vs_climatology": 0.0847,
+      "brier_skill_score_vs_single_deterministic": 0.0847,
+      "sectors": [
+        {
+          "sector": "alameda_crown_beach_rock",
+          "scat_oiled_truth": true,
+          "ensemble_contact_probability": 0.078,
+          "brier_contribution": 0.8499,
+          "first_contact_p10_p50_p90_h": [
+            2.5,
+            14.12,
+            14.75
+          ],
+          "obs_first_contact_h": 5.5
+        },
+        {
+          "sector": "elsie_roemer_bird_sanctuary",
+          "scat_oiled_truth": true,
+          "ensemble_contact_probability": 0.992,
+          "brier_contribution": 0.0001,
+          "first_contact_p10_p50_p90_h": [
+            1.75,
+            2.0,
+            2.5
+          ],
+          "obs_first_contact_h": 6.5
+        },
+        {
+          "sector": "bay_farm_island_ferry_riprap",
+          "scat_oiled_truth": true,
+          "ensemble_contact_probability": 0.992,
+          "brier_contribution": 0.0001,
+          "first_contact_p10_p50_p90_h": [
+            2.0,
+            2.25,
+            2.75
+          ],
+          "obs_first_contact_h": 8.0
+        },
+        {
+          "sector": "ballena_blvd_riprap_shore",
+          "scat_oiled_truth": true,
+          "ensemble_contact_probability": 0.023,
+          "brier_contribution": 0.9537,
+          "first_contact_p10_p50_p90_h": [
+            13.25,
+            13.25,
+            13.85
+          ],
+          "obs_first_contact_h": 9.5
+        },
+        {
+          "sector": "san_leandro_marina_south",
+          "scat_oiled_truth": false,
+          "ensemble_contact_probability": 0.0,
+          "brier_contribution": 0.0,
+          "first_contact_p10_p50_p90_h": null,
+          "obs_first_contact_h": null
+        },
+        {
+          "sector": "oakland_middle_harbor_clean",
+          "scat_oiled_truth": false,
+          "ensemble_contact_probability": 0.0,
+          "brier_contribution": 0.0,
+          "first_contact_p10_p50_p90_h": null,
+          "obs_first_contact_h": null
+        },
+        {
+          "sector": "yerba_buena_north_clean",
+          "scat_oiled_truth": false,
+          "ensemble_contact_probability": 0.164,
+          "brier_contribution": 0.0269,
+          "first_contact_p10_p50_p90_h": [
+            9.25,
+            9.75,
+            10.25
+          ],
+          "obs_first_contact_h": null
+        },
+        {
+          "sector": "hunters_point_west_clean",
+          "scat_oiled_truth": false,
+          "ensemble_contact_probability": 0.008,
+          "brier_contribution": 0.0001,
+          "first_contact_p10_p50_p90_h": null,
+          "obs_first_contact_h": null
+        }
+      ]
+    }
+  },
+  "deep32_multigroup_pah_fingerprints": {
+    "experiment_ids": [
+      "Deep_#32"
+    ],
+    "hypotheses": {
+      "H1_nonselective_physical_washoff_only": {
+        "held_out_total_pah_rmse_ug_g": 1.331,
+        "held_out_4group_fingerprint_share_rmse": 0.1964,
+        "held_out_weathering_ratio_23_over_chrysene_rmse": 1.373,
+        "held_out_sites": [
+          {
+            "site": "albany_stege_exposed_riprap_jan14_rebound",
+            "total_pah_ug_g_pred_vs_obs": [
+              1.95,
+              4.18
+            ],
+            "pah_group_shares_G1_G2_G3_G4_pred": [
+              0.036,
+              0.329,
+              0.305,
+              0.33
+            ],
+            "pah_group_shares_G1_G2_G3_G4_obs": [
+              0.24,
+              0.51,
+              0.21,
+              0.04
+            ],
+            "alkyl23_to_chrysene4_weathering_ratio_pred_vs_obs": [
+              1.2,
+              3.57
+            ]
+          },
+          {
+            "site": "yerba_buena_exposed_bedrock_jan14_weathered",
+            "total_pah_ug_g_pred_vs_obs": [
+              1.55,
+              2.12
+            ],
+            "pah_group_shares_G1_G2_G3_G4_pred": [
+              0.036,
+              0.301,
+              0.276,
+              0.387
+            ],
+            "pah_group_shares_G1_G2_G3_G4_obs": [
+              0.05,
+              0.44,
+              0.44,
+              0.07
+            ],
+            "alkyl23_to_chrysene4_weathering_ratio_pred_vs_obs": [
+              1.22,
+              1.11
+            ]
+          },
+          {
+            "site": "oakland_inner_harbor_sheltered_jan14",
+            "total_pah_ug_g_pred_vs_obs": [
+              1.42,
+              1.46
+            ],
+            "pah_group_shares_G1_G2_G3_G4_pred": [
+              0.037,
+              0.287,
+              0.264,
+              0.412
+            ],
+            "pah_group_shares_G1_G2_G3_G4_obs": [
+              0.06,
+              0.43,
+              0.42,
+              0.09
+            ],
+            "alkyl23_to_chrysene4_weathering_ratio_pred_vs_obs": [
+              1.23,
+              1.17
+            ]
+          }
+        ]
+      },
+      "H2_surface_weathering_only_no_burial": {
+        "held_out_total_pah_rmse_ug_g": 1.356,
+        "held_out_4group_fingerprint_share_rmse": 0.2,
+        "held_out_weathering_ratio_23_over_chrysene_rmse": 1.404,
+        "held_out_sites": [
+          {
+            "site": "albany_stege_exposed_riprap_jan14_rebound",
+            "total_pah_ug_g_pred_vs_obs": [
+              1.91,
+              4.18
+            ],
+            "pah_group_shares_G1_G2_G3_G4_pred": [
+              0.03,
+              0.323,
+              0.31,
+              0.336
+            ],
+            "pah_group_shares_G1_G2_G3_G4_obs": [
+              0.24,
+              0.51,
+              0.21,
+              0.04
+            ],
+            "alkyl23_to_chrysene4_weathering_ratio_pred_vs_obs": [
+              1.14,
+              3.57
+            ]
+          },
+          {
+            "site": "yerba_buena_exposed_bedrock_jan14_weathered",
+            "total_pah_ug_g_pred_vs_obs": [
+              1.53,
+              2.12
+            ],
+            "pah_group_shares_G1_G2_G3_G4_pred": [
+              0.033,
+              0.296,
+              0.279,
+              0.392
+            ],
+            "pah_group_shares_G1_G2_G3_G4_obs": [
+              0.05,
+              0.44,
+              0.44,
+              0.07
+            ],
+            "alkyl23_to_chrysene4_weathering_ratio_pred_vs_obs": [
+              1.18,
+              1.11
+            ]
+          },
+          {
+            "site": "oakland_inner_harbor_sheltered_jan14",
+            "total_pah_ug_g_pred_vs_obs": [
+              1.4,
+              1.46
+            ],
+            "pah_group_shares_G1_G2_G3_G4_pred": [
+              0.034,
+              0.284,
+              0.266,
+              0.417
+            ],
+            "pah_group_shares_G1_G2_G3_G4_obs": [
+              0.06,
+              0.43,
+              0.42,
+              0.09
+            ],
+            "alkyl23_to_chrysene4_weathering_ratio_pred_vs_obs": [
+              1.19,
+              1.17
+            ]
+          }
+        ]
+      },
+      "H3_subsurface_burial_plus_surface_weathering": {
+        "held_out_total_pah_rmse_ug_g": 1.343,
+        "held_out_4group_fingerprint_share_rmse": 0.1989,
+        "held_out_weathering_ratio_23_over_chrysene_rmse": 1.38,
+        "held_out_sites": [
+          {
+            "site": "albany_stege_exposed_riprap_jan14_rebound",
+            "total_pah_ug_g_pred_vs_obs": [
+              1.93,
+              4.18
+            ],
+            "pah_group_shares_G1_G2_G3_G4_pred": [
+              0.034,
+              0.328,
+              0.306,
+              0.332
+            ],
+            "pah_group_shares_G1_G2_G3_G4_obs": [
+              0.24,
+              0.51,
+              0.21,
+              0.04
+            ],
+            "alkyl23_to_chrysene4_weathering_ratio_pred_vs_obs": [
+              1.18,
+              3.57
+            ]
+          },
+          {
+            "site": "yerba_buena_exposed_bedrock_jan14_weathered",
+            "total_pah_ug_g_pred_vs_obs": [
+              1.53,
+              2.12
+            ],
+            "pah_group_shares_G1_G2_G3_G4_pred": [
+              0.033,
+              0.296,
+              0.279,
+              0.392
+            ],
+            "pah_group_shares_G1_G2_G3_G4_obs": [
+              0.05,
+              0.44,
+              0.44,
+              0.07
+            ],
+            "alkyl23_to_chrysene4_weathering_ratio_pred_vs_obs": [
+              1.18,
+              1.11
+            ]
+          },
+          {
+            "site": "oakland_inner_harbor_sheltered_jan14",
+            "total_pah_ug_g_pred_vs_obs": [
+              1.4,
+              1.46
+            ],
+            "pah_group_shares_G1_G2_G3_G4_pred": [
+              0.034,
+              0.283,
+              0.265,
+              0.418
+            ],
+            "pah_group_shares_G1_G2_G3_G4_obs": [
+              0.06,
+              0.43,
+              0.42,
+              0.09
+            ],
+            "alkyl23_to_chrysene4_weathering_ratio_pred_vs_obs": [
+              1.2,
+              1.17
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

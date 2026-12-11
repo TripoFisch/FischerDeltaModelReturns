@@ -53,6 +53,9 @@ class Salt:
         self.bc = np.zeros(net.nodes)
         self.boundary = {}
         for j, src in cfg["boundary"].items():
+            if "value" in src:
+                self.boundary[node[j]] = np.full(len(times), float(src["value"]))
+                continue
             rows = series(src["source"], src["site"], "chloride", int(times[0]) - 86_400, int(times[-1]) + 3600)
             if rows and rows[-1][0] < times[-1]:  # past the last reading (a forecast run): held, and said
                 from . import stamp

@@ -1,0 +1,16 @@
+{
+  "repository": "CADWRDeltaModeling/dsm2",
+  "tag": "v8.5.1",
+  "tag_object": "3db4910a72b3f02243c8d17ae16bb427f9d9360a",
+  "commit": "c7e9f0cf812edb0bf42bc299b27d36aa626c5210",
+  "path": "dsm2/src/qual/get_output.f90",
+  "url": "https://github.com/CADWRDeltaModeling/dsm2/blob/c7e9f0cf812edb0bf42bc299b27d36aa626c5210/dsm2/src/qual/get_output.f90#L177",
+  "local_sha256": "49badffcf1c7d9d38f178fa09be420780e94239819c07d6e49d483747427b5d7",
+  "finding": "Channel output returns a channel parcel concentration; node_qual is a separate mixed-node output. The source tag matches the recovered executable version label but is not cryptographic attestation of the exact build.",
+  "storage_source": {
+    "path": "dsm2/src/hydrolib/store_outpaths.f90",
+    "url": "https://github.com/CADWRDeltaModeling/dsm2/blob/c7e9f0cf812edb0bf42bc299b27d36aa626c5210/dsm2/src/hydrolib/store_outpaths.f90#L110",
+    "local_sha256": "035b536411107c024afa7c84515e2545df42a008b2fee0ef149afb64f2907d29",
+    "finding": "Aligned INST-VAL records use current step-end output; PER-AVER and PER-CUM have separate accumulation logic."
+  }
+}

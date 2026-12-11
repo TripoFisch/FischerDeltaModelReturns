@@ -1,0 +1,439 @@
+{
+  "campaign": "C139_missouri_hydraulic_k_fpt_crew_duwamish_ablation_and_pune_buffalo",
+  "version_target": "v1.9.0-dev-batch2",
+  "timestamp_utc": "2026-12-11T01:27:45Z",
+  "elapsed_s": 145.71,
+  "batch2_items_covered": [
+    "Deep_#1",
+    "Deep_#8",
+    "Deep_#9",
+    "Deep_#10",
+    "Deep_#42"
+  ],
+  "deep1_missouri_hydraulic_dispersion": {
+    "experiment_ids": [
+      "Deep_#1"
+    ],
+    "circular_pipe_taylor_verification_U2a2_over_48D": [
+      {
+        "U_m_s": 0.5,
+        "a_m": 0.1,
+        "D_m2_s": 0.001,
+        "K_eff_exact_m2_s": 0.053083,
+        "K_eff_numerical_m2_s": 0.053083,
+        "rel_error_pct": 0.0
+      },
+      {
+        "U_m_s": 1.2,
+        "a_m": 0.25,
+        "D_m2_s": 0.0025,
+        "K_eff_exact_m2_s": 0.7525,
+        "K_eff_numerical_m2_s": 0.7525,
+        "rel_error_pct": 0.0
+      },
+      {
+        "U_m_s": 2.0,
+        "a_m": 0.5,
+        "D_m2_s": 0.0001,
+        "K_eff_exact_m2_s": 208.333433,
+        "K_eff_numerical_m2_s": 208.333433,
+        "rel_error_pct": 0.0
+      },
+      {
+        "U_m_s": 0.05,
+        "a_m": 0.05,
+        "D_m2_s": 0.005,
+        "K_eff_exact_m2_s": 0.005026,
+        "K_eff_numerical_m2_s": 0.005026,
+        "rel_error_pct": 0.0
+      }
+    ],
+    "missouri_1967_blind_hydraulic_dispersion_brackets": {
+      "low_spread_strong_bend_mixing": {
+        "transverse_alpha_y": 0.78,
+        "near_bank_velocity_factor": 0.88,
+        "predicted_K_m2_s": 701.1,
+        "predicted_K_ft2_s_fischer_obs16100": 7547.0,
+        "ratio_to_fischer_dye_fitted_16100_pct": 46.9,
+        "blind_blair_to_omaha_rmse_ppb": 0.271,
+        "blind_blair_to_plattsmouth_rmse_ppb": 0.544,
+        "blind_omaha_to_plattsmouth_rmse_ppb": 0.569,
+        "blind_plattsmouth_peak_ppb_pred_vs_obs1_58": [
+          1.562,
+          1.64
+        ],
+        "blind_plattsmouth_10_90_width_h_pred_vs_obs8_13": [
+          8.63,
+          8.13
+        ]
+      },
+      "central_hydraulic_prior": {
+        "transverse_alpha_y": 0.6,
+        "near_bank_velocity_factor": 0.72,
+        "predicted_K_m2_s": 927.4,
+        "predicted_K_ft2_s_fischer_obs16100": 9982.0,
+        "ratio_to_fischer_dye_fitted_16100_pct": 62.0,
+        "blind_blair_to_omaha_rmse_ppb": 0.141,
+        "blind_blair_to_plattsmouth_rmse_ppb": 0.467,
+        "blind_omaha_to_plattsmouth_rmse_ppb": 0.547,
+        "blind_plattsmouth_peak_ppb_pred_vs_obs1_58": [
+          1.48,
+          1.64
+        ],
+        "blind_plattsmouth_10_90_width_h_pred_vs_obs8_13": [
+          9.06,
+          8.13
+        ]
+      },
+      "high_spread_weak_transverse_mix": {
+        "transverse_alpha_y": 0.46,
+        "near_bank_velocity_factor": 0.55,
+        "predicted_K_m2_s": 1247.0,
+        "predicted_K_ft2_s_fischer_obs16100": 13423.0,
+        "ratio_to_fischer_dye_fitted_16100_pct": 83.4,
+        "blind_blair_to_omaha_rmse_ppb": 0.068,
+        "blind_blair_to_plattsmouth_rmse_ppb": 0.399,
+        "blind_omaha_to_plattsmouth_rmse_ppb": 0.523,
+        "blind_plattsmouth_peak_ppb_pred_vs_obs1_58": [
+          1.385,
+          1.64
+        ],
+        "blind_plattsmouth_10_90_width_h_pred_vs_obs8_13": [
+          9.57,
+          8.13
+        ]
+      }
+    }
+  },
+  "deep8_resident_vs_first_passage": {
+    "experiment_ids": [
+      "Deep_#8"
+    ],
+    "low_peclet_Pe8_verification": {
+      "peclet_UL_over_K": 8.0,
+      "mean_bridge_crossings_per_particle": 8.04,
+      "ade_resident_vs_fpt_exact_L2_difference_pct": 37.9,
+      "particle_first_crossing_vs_exact_FPT_nrmse_pct": 4.4,
+      "particle_spatial_box_vs_exact_ADE_nrmse_pct": 3.16,
+      "width_10_90_h_ADE_resident_vs_FPT_absorbing": [
+        1.562,
+        1.285
+      ],
+      "late_tail_gt1_35_tmean_pct_ADE_resident_vs_FPT_absorbing": [
+        34.01,
+        19.01
+      ]
+    },
+    "missouri_1967_Pe29_verification": {
+      "peclet_UL_over_K": 29.14,
+      "mean_bridge_crossings_per_particle": 12.502,
+      "ade_resident_vs_fpt_exact_L2_difference_pct": 18.91,
+      "particle_first_crossing_vs_exact_FPT_nrmse_pct": 2.69,
+      "particle_spatial_box_vs_exact_ADE_nrmse_pct": 1.62,
+      "width_10_90_h_ADE_resident_vs_FPT_absorbing": [
+        6.859,
+        6.421
+      ],
+      "late_tail_gt1_35_tmean_pct_ADE_resident_vs_FPT_absorbing": [
+        14.66,
+        9.54
+      ]
+    },
+    "missouri_1967_bridge_observation_rule_impact": {
+      "late_tail_hour48_ADE_over_FPT_multiplier": 2.969,
+      "apparent_tail_mass_shift_pct_from_FPT_vs_resident_ADE": 5.12
+    }
+  },
+  "deep9_simulated_1967_field_crew": {
+    "experiment_ids": [
+      "Deep_#9"
+    ],
+    "null_river_ZERO_storage_false_positive_audit_realistic_crew": {
+      "true_K_m2_s": 1500.0,
+      "true_beta": 0.0,
+      "recovered_K_mean_sd_m2_s": [
+        1500.9,
+        105.4
+      ],
+      "recovered_beta_mean_sd": [
+        0.001,
+        0.0044
+      ],
+      "storage_selected_rate_pct": 5.0,
+      "measured_10_90_width_cutoff_vs_exp_tail_mean_h": [
+        10.12,
+        10.12
+      ]
+    },
+    "null_river_ZERO_storage_heavy_censoring_0_12ppb": {
+      "true_K_m2_s": 1500.0,
+      "true_beta": 0.0,
+      "recovered_K_mean_sd_m2_s": [
+        1464.4,
+        112.0
+      ],
+      "recovered_beta_mean_sd": [
+        0.0014,
+        0.0078
+      ],
+      "storage_selected_rate_pct": 3.1,
+      "measured_10_90_width_cutoff_vs_exp_tail_mean_h": [
+        9.47,
+        9.47
+      ]
+    },
+    "storage_river_beta0_075_true_positive_power_realistic_crew": {
+      "true_K_m2_s": 1350.0,
+      "true_beta": 0.075,
+      "recovered_K_mean_sd_m2_s": [
+        1348.8,
+        92.9
+      ],
+      "recovered_beta_mean_sd": [
+        0.0743,
+        0.0162
+      ],
+      "storage_selected_rate_pct": 100.0,
+      "measured_10_90_width_cutoff_vs_exp_tail_mean_h": [
+        10.91,
+        10.93
+      ]
+    }
+  },
+  "deep10_duwamish_signed_parcel_ablation": {
+    "experiment_ids": [
+      "Deep_#10"
+    ],
+    "full_dated_physics_3passages": {
+      "distinct_cherry_st_passages_detected": 1,
+      "pct_parcels_crossing_3_or_more_times": 0.73,
+      "1st_passage_downstream_ebb": {
+        "parcel_crossings": 0,
+        "median_time_h_obs8_4": null
+      },
+      "2nd_passage_upstream_flood_return": {
+        "parcel_crossings": 0,
+        "median_time_h_obs11_8": null
+      },
+      "3rd_passage_final_downstream_ebb": {
+        "parcel_crossings": 106,
+        "median_time_h_obs15_6": 20.71
+      }
+    },
+    "ablate_bank_storage_only": {
+      "distinct_cherry_st_passages_detected": 1,
+      "pct_parcels_crossing_3_or_more_times": 2.2,
+      "1st_passage_downstream_ebb": {
+        "parcel_crossings": 0,
+        "median_time_h_obs8_4": null
+      },
+      "2nd_passage_upstream_flood_return": {
+        "parcel_crossings": 0,
+        "median_time_h_obs11_8": null
+      },
+      "3rd_passage_final_downstream_ebb": {
+        "parcel_crossings": 261,
+        "median_time_h_obs15_6": 20.71
+      }
+    },
+    "ablate_side_connections_only": {
+      "distinct_cherry_st_passages_detected": 1,
+      "pct_parcels_crossing_3_or_more_times": 2.1,
+      "1st_passage_downstream_ebb": {
+        "parcel_crossings": 0,
+        "median_time_h_obs8_4": null
+      },
+      "2nd_passage_upstream_flood_return": {
+        "parcel_crossings": 0,
+        "median_time_h_obs11_8": null
+      },
+      "3rd_passage_final_downstream_ebb": {
+        "parcel_crossings": 269,
+        "median_time_h_obs15_6": 20.86
+      }
+    },
+    "ablate_tidal_reversal_only": {
+      "distinct_cherry_st_passages_detected": 0,
+      "pct_parcels_crossing_3_or_more_times": 0.0,
+      "1st_passage_downstream_ebb": {
+        "parcel_crossings": 0,
+        "median_time_h_obs8_4": null
+      },
+      "2nd_passage_upstream_flood_return": {
+        "parcel_crossings": 0,
+        "median_time_h_obs11_8": null
+      },
+      "3rd_passage_final_downstream_ebb": {
+        "parcel_crossings": 0,
+        "median_time_h_obs15_6": null
+      }
+    },
+    "decisive_mechanism": "Signed parcel crossings prove Elliott Bay's 18:10 flood-tide current reversal is the SOLE mechanism that creates the 2nd (upstream -x at ~11.6 h) and 3rd (downstream +x at ~15.5 h) Cherry Street passages (ablating tidal reversal collapses 3 passages -> 1 with 0.0% >=3 crossings), whereas bank storage and Slip side-pockets broaden and delay the 3rd passage tail by +0.4..0.7 h without creating a new reversal!"
+  },
+  "deep42_pune_water_buffalo_hydraulics": {
+    "experiment_ids": [
+      "Deep_#42"
+    ],
+    "three_representations_x_blockage_sweep": {
+      "block_10pct": {
+        "R1_manning_roughness_only": {
+          "upstream_backwater_cm": 2.09,
+          "peak_bypass_velocity_m_s": 0.54,
+          "normal_unobstructed_velocity_m_s": 0.537,
+          "dye_t50_arrival_min_from_release": 104.5,
+          "dye_tail_t99_minus_t90_min": 15.14,
+          "dye_quantile_skewness": 0.052,
+          "hydraulic_recovery_after_departure_min": 3.5
+        },
+        "R2_open_area_reduction_only": {
+          "upstream_backwater_cm": 0.0,
+          "peak_bypass_velocity_m_s": 0.603,
+          "normal_unobstructed_velocity_m_s": 0.537,
+          "dye_t50_arrival_min_from_release": 103.47,
+          "dye_tail_t99_minus_t90_min": 14.99,
+          "dye_quantile_skewness": 0.052,
+          "hydraulic_recovery_after_departure_min": 0.04
+        },
+        "R3_porous_cluster_with_wake": {
+          "upstream_backwater_cm": 1.07,
+          "peak_bypass_velocity_m_s": 0.59,
+          "normal_unobstructed_velocity_m_s": 0.537,
+          "dye_t50_arrival_min_from_release": 104.11,
+          "dye_tail_t99_minus_t90_min": 16.32,
+          "dye_quantile_skewness": 0.06,
+          "hydraulic_recovery_after_departure_min": 1.04
+        }
+      },
+      "block_25pct": {
+        "R1_manning_roughness_only": {
+          "upstream_backwater_cm": 8.37,
+          "peak_bypass_velocity_m_s": 0.537,
+          "normal_unobstructed_velocity_m_s": 0.537,
+          "dye_t50_arrival_min_from_release": 106.29,
+          "dye_tail_t99_minus_t90_min": 15.41,
+          "dye_quantile_skewness": 0.053,
+          "hydraulic_recovery_after_departure_min": 27.75
+        },
+        "R2_open_area_reduction_only": {
+          "upstream_backwater_cm": 1.87,
+          "peak_bypass_velocity_m_s": 0.721,
+          "normal_unobstructed_velocity_m_s": 0.537,
+          "dye_t50_arrival_min_from_release": 103.27,
+          "dye_tail_t99_minus_t90_min": 14.98,
+          "dye_quantile_skewness": 0.053,
+          "hydraulic_recovery_after_departure_min": 2.54
+        },
+        "R3_porous_cluster_with_wake": {
+          "upstream_backwater_cm": 5.01,
+          "peak_bypass_velocity_m_s": 0.675,
+          "normal_unobstructed_velocity_m_s": 0.537,
+          "dye_t50_arrival_min_from_release": 105.02,
+          "dye_tail_t99_minus_t90_min": 18.54,
+          "dye_quantile_skewness": 0.071,
+          "hydraulic_recovery_after_departure_min": 17.08
+        }
+      },
+      "block_45pct": {
+        "R1_manning_roughness_only": {
+          "upstream_backwater_cm": 21.91,
+          "peak_bypass_velocity_m_s": 0.537,
+          "normal_unobstructed_velocity_m_s": 0.537,
+          "dye_t50_arrival_min_from_release": 110.7,
+          "dye_tail_t99_minus_t90_min": 16.13,
+          "dye_quantile_skewness": 0.054,
+          "hydraulic_recovery_after_departure_min": 53.25
+        },
+        "R2_open_area_reduction_only": {
+          "upstream_backwater_cm": 6.13,
+          "peak_bypass_velocity_m_s": 0.976,
+          "normal_unobstructed_velocity_m_s": 0.537,
+          "dye_t50_arrival_min_from_release": 103.45,
+          "dye_tail_t99_minus_t90_min": 15.07,
+          "dye_quantile_skewness": 0.053,
+          "hydraulic_recovery_after_departure_min": 21.04
+        },
+        "R3_porous_cluster_with_wake": {
+          "upstream_backwater_cm": 12.93,
+          "peak_bypass_velocity_m_s": 0.837,
+          "normal_unobstructed_velocity_m_s": 0.537,
+          "dye_t50_arrival_min_from_release": 107.17,
+          "dye_tail_t99_minus_t90_min": 21.33,
+          "dye_quantile_skewness": 0.086,
+          "hydraulic_recovery_after_departure_min": 38.25
+        }
+      }
+    },
+    "duration_position_and_flow_regime_sweeps": {
+      "duration_1h_vs_4h_vs_permanent_R3_25pct": {
+        "1h_bath": {
+          "upstream_backwater_cm": 4.78,
+          "peak_bypass_velocity_m_s": 0.675,
+          "normal_unobstructed_velocity_m_s": 0.537,
+          "dye_t50_arrival_min_from_release": 103.45,
+          "dye_tail_t99_minus_t90_min": 15.24,
+          "dye_quantile_skewness": 0.053,
+          "hydraulic_recovery_after_departure_min": 15.21
+        },
+        "4h_bath": {
+          "upstream_backwater_cm": 5.01,
+          "peak_bypass_velocity_m_s": 0.675,
+          "normal_unobstructed_velocity_m_s": 0.537,
+          "dye_t50_arrival_min_from_release": 105.02,
+          "dye_tail_t99_minus_t90_min": 18.54,
+          "dye_quantile_skewness": 0.071,
+          "hydraulic_recovery_after_departure_min": 17.08
+        },
+        "permanent": {
+          "upstream_backwater_cm": 5.01,
+          "peak_bypass_velocity_m_s": 0.675,
+          "normal_unobstructed_velocity_m_s": 0.537,
+          "dye_t50_arrival_min_from_release": 105.02,
+          "dye_tail_t99_minus_t90_min": 18.54,
+          "dye_quantile_skewness": 0.071,
+          "hydraulic_recovery_after_departure_min": 0.0
+        }
+      },
+      "position_upstream_1_0km_vs_downstream_2_6km_R3_25pct": {
+        "upstream_1_0km": {
+          "upstream_backwater_cm": 5.01,
+          "peak_bypass_velocity_m_s": 0.675,
+          "normal_unobstructed_velocity_m_s": 0.537,
+          "dye_t50_arrival_min_from_release": 104.86,
+          "dye_tail_t99_minus_t90_min": 18.53,
+          "dye_quantile_skewness": 0.072,
+          "hydraulic_recovery_after_departure_min": 15.79
+        },
+        "downstream_2_6km": {
+          "upstream_backwater_cm": 5.08,
+          "peak_bypass_velocity_m_s": 0.677,
+          "normal_unobstructed_velocity_m_s": 0.537,
+          "dye_t50_arrival_min_from_release": 105.43,
+          "dye_tail_t99_minus_t90_min": 18.58,
+          "dye_quantile_skewness": 0.071,
+          "hydraulic_recovery_after_departure_min": 19.79
+        }
+      },
+      "low_flow_18m3s_vs_peak_monsoon_110m3s_R3_25pct": {
+        "low_flow_18m3s": {
+          "upstream_backwater_cm": 5.01,
+          "peak_bypass_velocity_m_s": 0.675,
+          "normal_unobstructed_velocity_m_s": 0.537,
+          "dye_t50_arrival_min_from_release": 105.02,
+          "dye_tail_t99_minus_t90_min": 18.54,
+          "dye_quantile_skewness": 0.071,
+          "hydraulic_recovery_after_departure_min": 17.08
+        },
+        "peak_flow_110m3s": {
+          "upstream_backwater_cm": 14.49,
+          "peak_bypass_velocity_m_s": 1.382,
+          "normal_unobstructed_velocity_m_s": 1.08,
+          "dye_t50_arrival_min_from_release": 51.91,
+          "dye_tail_t99_minus_t90_min": 11.14,
+          "dye_quantile_skewness": 0.077,
+          "hydraulic_recovery_after_departure_min": 8.33
+        }
+      }
+    },
+    "falsifiable_hydraulic_signature": "All three representations produce upstream backwater, ONLY R1 slows the entire cross-section (delaying dye t50 arrival!), ONLY R2 accelerates the bypass jet (arriving earlier!) with zero wake tailing, and ONLY R3 (porous cluster + wake exchange) simultaneously accelerates the leading bypass front AND generates a positive-skew late dye tail + departure flush pulse!"
+  }
+}

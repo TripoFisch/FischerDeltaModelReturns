@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "declared_at": "2026-12-04T20:36:44.973176+00:00",
+  "classification": "fixed diagnostic on previously used Maryland curves; no calibration or new holdout claim",
+  "cases": [
+    1,
+    2,
+    3,
+    6,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "sites": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "variants": [
+    "measured_bridge_velocity",
+    "dye_centroid_velocity_shape_only"
+  ],
+  "parcels": 4000,
+  "dt_seconds": 60,
+  "seed": 20261204,
+  "horizon_days_after_last_input": 50,
+  "engines": [
+    "segmented_lateral_reset",
+    "persistent_river_tracer"
+  ],
+  "geometry": "Unchanged sparse measured width/depth/velocity proxies and endpoint slopes from field_curve_plan.json; beta=0, no fitted coefficient.",
+  "release": "Same first-site inverse-CDF samples, rounded up onto the common engine clock in both engines; mass remains one unit including censored particles.",
+  "checks": [
+    {
+      "case": 1,
+      "parcels": 4000,
+      "dt_seconds": 30,
+      "seed": 20261204
+    },
+    {
+      "case": 9,
+      "parcels": 4000,
+      "dt_seconds": 30,
+      "seed": 20261204
+    },
+    {
+      "case": 12,
+      "parcels": 4000,
+      "dt_seconds": 30,
+      "seed": 20261204
+    },
+    {
+      "case": 9,
+      "parcels": 4000,
+      "dt_seconds": 60,
+      "seed": 20261205
+    }
+  ],
+  "decision": "Report all sites and both variants, improvement and regression. No storage tuning, bend multiplier, production coefficient selection or Sacramento tracer-skill claim. Native engine versus segmented helper also differs in RNG ordering and segment-crossing timestep treatment; convergence checks bound numerical interpretation."
+}

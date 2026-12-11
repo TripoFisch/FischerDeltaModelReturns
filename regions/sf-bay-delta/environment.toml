@@ -1,0 +1,144 @@
+# Sturgeon World Contract v1 — San Francisco Bay-Delta (`sf-bay-delta`)
+# Machine-validated by `python -m fdmr_runner.environment_schema`.
+
+[world_contract]
+schema_version = 1
+region_id = "sf-bay-delta"
+region_name = "San Francisco Bay-Delta, Shasta Dam to the Golden Gate"
+vertical_datum = "NAVD88"
+timezone = "America/Los_Angeles"
+forecast_horizon_hours = 336
+
+[accounting]
+single_counted_runoff_rule = "incremental-catchments-below-gauges-only"
+direct_open_water_rain_separated = true
+single_counted_storage_rule = "fairway-conveyance-plus-disjoint-pool-or-2d-sheet"
+waterbody_four_questions_verified = true
+
+[contracts.subsurface_bathymetry_and_geometry]
+status = "wired"
+warning_if_missing = "The model won't be as good as you want without subsurface bathymetry across bays and sills, offshore bars, and rivers (river depth & compound cross-sections): flat or synthetic depths miscompute wave speed sqrt(gH), junction flow splits, Carquinez -24 m trench salt-wedge intrusion, and compound-section P1_b(z) sensor salinity."
+[contracts.subsurface_bathymetry_and_geometry.coverage]
+bays_and_sills = "surveyed"
+offshore_and_bars = "surveyed"
+rivers_and_canals = "surveyed_sections"
+[[contracts.subsurface_bathymetry_and_geometry.sources]]
+provider = "NOAA NCEI / DWR / USGS"
+dataset_or_adapter = "Bay-Delta 10 m DEM + Carquinez/Pinole 3-layer compound bathymetry + DSM2/USGS surveyed cross-sections + 3DEP marsh cells"
+vertical_datum = "NAVD88"
+spatial_resolution = "10 m DEM & surveyed channel cross-sections"
+[[contracts.subsurface_bathymetry_and_geometry.expects]]
+quantity = "bay_and_sill_bathymetry"
+unit = "m"
+datum_or_reference = "NAVD88 (negative below datum)"
+description = "2D/3-layer bed & compound width-elevation tables b(z) resolving deep navigation trenches (-24 m Carquinez, -15 m Pinole) separately from broad -2 to -7 m shoals."
+[[contracts.subsurface_bathymetry_and_geometry.expects]]
+quantity = "offshore_and_bar_bathymetry"
+unit = "m"
+datum_or_reference = "NAVD88"
+description = "Golden Gate (-113 m sill) to San Francisco Bar (-11 m horseshoe bar) and outer Gulf of the Farallones shelf bathymetry."
+[[contracts.subsurface_bathymetry_and_geometry.expects]]
+quantity = "river_and_canal_depth_sections"
+unit = "m, m, m"
+datum_or_reference = "NAVD88"
+description = "Monotone elevation tables (z_m, width_m, wetted_perimeter_m) per river/slough reach plus separate marsh/island stage-storage pools."
+
+[contracts.weather]
+status = "partial"
+warning_if_missing = "I can't be as good as possible unless you give me weather over the full 14-day window: NWS gridded forecasts cover ~7 days (+168h), after which heat-flux weather repeats Day 7 and wind-setup/evaporation skill degrades."
+[[contracts.weather.sources]]
+provider = "NOAA National Weather Service & ASOS/NDBC"
+dataset_or_adapter = "fdmr_adapters.nws + asos + ndbc"
+horizon_hours_ahead = 168
+cadence_minutes = 60
+spatial_binding = "catchment centroids & bay weather stations"
+[[contracts.weather.expects]]
+quantity = "wind_10m_u_v"
+unit = "m/s"
+datum_or_reference = "10 m above water/ground, true-north east/north components"
+description = "Hourly 10 m wind vector driving bay wind stress, wave resuspension, surface oil drift, and gas piston velocity."
+[[contracts.weather.expects]]
+quantity = "air_temperature_2m_and_shortwave_radiation"
+unit = "degC, W/m2"
+datum_or_reference = "2 m screen height & downward surface shortwave irradiance"
+description = "Hourly air temperature, relative humidity, and solar radiation for river/estuary heat budget."
+
+[contracts.precipitation_and_runoff]
+status = "partial"
+warning_if_missing = "I can't be as good as possible unless you give me observed and ensemble rainfall across all incremental creeks through Day 14: NWM covers ~18h, NWS QPF covers ~7 days, and Week-2 (Days 8-14) requires member-by-member GEFS routing rather than ensemble-mean rain or zero-rain fallback."
+[[contracts.precipitation_and_runoff.sources]]
+provider = "NOAA NWM + NWS QPF + NOAA GEFS (optional Week-2 ensemble)"
+dataset_or_adapter = "fdmr_runner.virtual + fdmr_runner.rain_ensemble"
+horizon_hours_ahead = 168
+cadence_minutes = 60
+spatial_binding = "incremental NHDPlus catchments strictly below last upstream USGS gauge"
+[[contracts.precipitation_and_runoff.expects]]
+quantity = "incremental_catchment_precipitation"
+unit = "mm/h"
+datum_or_reference = "UTC hourly accumulation over ungauged incremental area_km2"
+description = "Liquid rainfall separated from snowpack storage above freezing level and routed strictly to geographic receiving bay cells (Napa/Sonoma/Petaluma -> San Pablo Bay; Alameda/Guadalupe -> South Bay)."
+
+[contracts.land_saturation_and_extent]
+status = "wired"
+warning_if_missing = "I can't be as good as possible unless you give me antecedent soil-water deficit (mm of remaining pore storage, not raw seasonal wetness percentile!) and floodplain inundation extent: dry vs saturated watersheds produce 3x different storm runoff from the same 60 mm rainstorm."
+[[contracts.land_saturation_and_extent.sources]]
+provider = "NASA SMAP L4 + USGS/OPERA DSWx-HLS (Landsat/Sentinel)"
+dataset_or_adapter = "fdmr_plugins.river_routing.soil_deficit + fdmr_runner.water_extent"
+horizon_hours_ahead = 0
+cadence_minutes = 180
+spatial_binding = "9 km SMAP root-zone/surface grid & 30 m OPERA floodplain polygons (Yolo/Suisun)"
+[[contracts.land_saturation_and_extent.expects]]
+quantity = "soil_water_deficit_mm"
+unit = "mm"
+datum_or_reference = "0..S_max_mm root-zone saturation deficit below field capacity/porosity"
+description = "Physical millimeter water deficit D(t) = (theta_sat - theta(t)) * Z_root assimilated at issue time (accounting for ~2.5-day satellite latency via forward rain/ET balance)."
+[[contracts.land_saturation_and_extent.expects]]
+quantity = "open_water_inundation_area"
+unit = "km2"
+datum_or_reference = "30 m dynamic surface-water mask"
+description = "Observed wet floodplain/marsh footprint checking Yolo Bypass & Suisun Marsh stage-area curves."
+
+[contracts.ocean_and_tidal_boundaries]
+status = "wired"
+warning_if_missing = "I can't be as good as possible unless you give me exterior ocean stage (astronomical tide + subtidal coastal storm surge) and shelf boundary salinity outside Golden Gate."
+[[contracts.ocean_and_tidal_boundaries.sources]]
+provider = "NOAA CO-OPS & WCBOFS / Point Reyes-Golden Gate"
+dataset_or_adapter = "fdmr_adapters.noaa_coops (9414290 / 9415020) + WCBOFS shelf forecast"
+horizon_hours_ahead = 336
+cadence_minutes = 6
+spatial_binding = "exterior Pacific shelf / Golden Gate open boundary"
+[[contracts.ocean_and_tidal_boundaries.expects]]
+quantity = "exterior_water_surface_elevation"
+unit = "m"
+datum_or_reference = "NAVD88, UTC timestamps"
+description = "6-minute observed and forecast total water level (astronomical constituents + coastal surge/upwelling residual)."
+
+[contracts.river_and_dam_boundaries]
+status = "wired"
+warning_if_missing = "I can't be as good as possible unless you give me gauged upstream dam releases, Delta export pumping, and dated gate operations (DCC, Suisun Marsh SMSCG): leaving Suisun gates open vs operated changes Belden's Landing salinity RMSE from 3,341 to 7,248 uS/cm."
+[[contracts.river_and_dam_boundaries.sources]]
+provider = "USGS Water Data + CA DWR CDEC + CNRFC"
+dataset_or_adapter = "fdmr_adapters.usgs + cdec + cnrf"
+horizon_hours_ahead = 120
+cadence_minutes = 15
+spatial_binding = "Keswick/Shasta, Sacramento Freeport, San Joaquin Vernalis, Yolo Verona, SWP/CVP pumps, DCC & SMSCG logs"
+[[contracts.river_and_dam_boundaries.expects]]
+quantity = "gauged_river_discharge_and_gate_state"
+unit = "m3/s, fractional_opening"
+datum_or_reference = "UTC, physical structure sill on NAVD88"
+description = "Upstream discharge hydrographs and dated gate/culvert/weir operating states."
+
+[contracts.water_quality_and_biology]
+status = "wired"
+warning_if_missing = "I can't be as good as possible unless you give me boundary conductance/salinity, release water temperature, SSC, and initialized sentinel bivalve tissue burden (at k_e = 0.029/d, 66.6% of pre-window clam selenium burden survives 14 days)."
+[[contracts.water_quality_and_biology.sources]]
+provider = "CA DWR CDEC + USGS + SFEI RMP"
+dataset_or_adapter = "fdmr_adapters.cdec + usgs + biofilters.toml"
+horizon_hours_ahead = 0
+cadence_minutes = 15
+spatial_binding = "Martinez/Benicia/Mallard/Jersey/Antioch/Emmaton EC + USGS Suisun/Carquinez Potamocorbula stations"
+[[contracts.water_quality_and_biology.expects]]
+quantity = "specific_conductance_temperature_ssc_and_initial_tissue_burden"
+unit = "uS/cm, degC, mg/L, ug/g_dw"
+datum_or_reference = "Sensor depth below water surface or NAVD88 elevation"
+description = "Boundary/verification salinity, temperature, suspended sediment, and pre-window sentinel tissue concentration."

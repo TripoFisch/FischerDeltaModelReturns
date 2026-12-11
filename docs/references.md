@@ -889,7 +889,7 @@ Used in:
 - `regions/ny-harbor/tidal.toml:37`: dt_s = 300         # implicit Preissmann solver timestep, s (ref:dsm2)
 - `regions/ny-harbor/tidal.toml:38`: theta = 0.6        # Preissmann time-weighting factor (ref:dsm2)
 - `regions/rhine-meuse/tidal.toml:44`: theta = 0.6        # the scheme's time weighting, as DWR's HYDRO runs (ref:dsm2)
-- `regions/rhine-meuse/tidal.toml:440`: Gates (fdmr_math::saint_venant::Gate, the device laws as DSM2's; ref:dsm2):
+- `regions/rhine-meuse/tidal.toml:446`: Gates (fdmr_math::saint_venant::Gate, the device laws as DSM2's; ref:dsm2):
 - `regions/sf-bay-delta/dsm2.toml:1`: DSM2 for the Delta reach (specification 7.2; ref:dsm2): DWR's own historical study, run
 - `runner/dsm2/gtm-sediment.patch:6`: FDMR's change to DSM2 v8.5.1's General Transport Model (GTM, ref:dsm2), for suspended
 - `runner/dsm2/gtm-speed.patch:6`: FDMR's speed-up to DSM2 v8.5.1's General Transport Model (GTM, ref:dsm2),
@@ -1528,6 +1528,7 @@ Used in:
 - `crates/fdmr-math/src/thermal.rs:40`: (`0.95 cal/cm²/d/mmHg/(m/s)²` converted strictly to `kPa`; `ref:chapra1997`, `#297`).
 - `python/fdmr_plugins/biology/biofilters.py:15`: ref:presser2013se, ref:chapra1997): tracks water-column clearance, pseudofeces biodeposition,
 - `python/fdmr_plugins/biology/biofilters.py:138`: using exact two-compartment biokinetic uptake & depuration (ref:presser2013se, ref:chapra1997).
+- `python/fdmr_plugins/biology/cohorts.py:9`: present at a specified mark step (Blanchfield et al. 2022, ref:chapra1997).
 - `python/fdmr_plugins/registry.py:77`: "Chapra 1997, Surface Water-Quality Modeling, Lecture 30 (ref:chapra1997); cloud term as QUAL2K (ref:chapra2008qual2k); "
 - `python/fdmr_plugins/registry.py:217`: "Linear equilibrium partitioning as in Chapra 1997 (ref:chapra1997); settling and scour from the sediment run "
 - `python/fdmr_plugins/registry.py:340`: "Plug flow: advection without mixing along the channel (Chapra 1997, ref:chapra1997)", "fdmr_plugins.canal carried")],
@@ -1645,8 +1646,8 @@ Used in:
 - `crates/fdmr-math/src/fate.rs:939`: 136, ref:chow1959; as Arcement and Schneider 1989 summarize it, p. 2,
 - `crates/fdmr-math/src/layered.rs:95`: `ref:chow1959`, ch. 16) from heading deflection `d_theta` between
 - `crates/fdmr-math/src/layered.rs:115`: `ref:chow1959`, ch. 3) and contraction (`0.5 * (1 - A_dn / A_up)`) form-loss
-- `python/fdmr_plugins/layered.py:257`: """Map-derived headland/bend minor-loss coefficient K_bend (#293, ref:chow1959 ch. 16)."""
-- `python/fdmr_plugins/layered.py:270`: """Borda-Carnot sudden expansion and contraction form-loss coefficient (#293, ref:chow1959 ch. 3)."""
+- `python/fdmr_plugins/layered.py:322`: """Map-derived headland/bend minor-loss coefficient K_bend (#293, ref:chow1959 ch. 16)."""
+- `python/fdmr_plugins/layered.py:335`: """Borda-Carnot sudden expansion and contraction form-loss coefficient (#293, ref:chow1959 ch. 3)."""
 - `python/fdmr_plugins/registry.py:66`: "Chow 1959, Open-Channel Hydraulics, chapters 5-6 (ref:chow1959); each region's width, slope and roughness "
 - `python/fdmr_plugins/registry.py:228`: "(ref:chow1959); the composite n of Horton and Einstein (Chow 1959 p. 136, ref:chow1959); each bank "
 - `python/fdmr_plugins/registry.py:228`: "(ref:chow1959); the composite n of Horton and Einstein (Chow 1959 p. 136, ref:chow1959); each bank "
@@ -1672,15 +1673,15 @@ Used in:
 - `regions/ny-harbor/fishing.toml:42`: Strong tidal-strait current feeding window (Hell Gate, Brooklyn Bridge, Narrows), m/s (ref:chow1959).
 - `regions/rhine-meuse/biofilters.toml:14`: Dike-toe and hard shell-reef bed-shear ceiling, Pa (ref:chow1959).
 - `regions/rhine-meuse/biofilters.toml:42`: Sandy-mudflat bed-shear scour ceiling, Pa (ref:chow1959).
-- `regions/rhine-meuse/tidal.toml:472`: ref:chow1959).
-- `regions/rhine-meuse/tidal.toml:1496`: coef = 0.65          # submerged gravity discharge sluice coefficient (ref:chow1959)
-- `regions/rhine-meuse/tidal.toml:1508`: coef = 0.65          # submerged gravity discharge sluice coefficient (ref:chow1959)
-- `regions/rhine-meuse/tidal.toml:1520`: coef = 0.62          # sluice flow coefficient (ref:chow1959)
-- `regions/rhine-meuse/tidal.toml:1532`: coef = 0.62          # sluice discharge coefficient (ref:chow1959)
-- `regions/rhine-meuse/tidal.toml:1544`: coef = 0.65          # sluice discharge coefficient (ref:chow1959)
-- `regions/rhine-meuse/tidal.toml:1555`: coef = 0.62          # sluice discharge coefficient (ref:chow1959)
-- `regions/rhine-meuse/tidal.toml:1566`: coef = 0.62          # sluice discharge coefficient (ref:chow1959)
-- `regions/rhine-meuse/tidal.toml:1577`: coef = 0.60          # sluice discharge coefficient (ref:chow1959)
+- `regions/rhine-meuse/tidal.toml:478`: ref:chow1959).
+- `regions/rhine-meuse/tidal.toml:1542`: coef = 0.65          # submerged gravity discharge sluice coefficient (ref:chow1959)
+- `regions/rhine-meuse/tidal.toml:1554`: coef = 0.65          # submerged gravity discharge sluice coefficient (ref:chow1959)
+- `regions/rhine-meuse/tidal.toml:1566`: coef = 0.62          # sluice flow coefficient (ref:chow1959)
+- `regions/rhine-meuse/tidal.toml:1578`: coef = 0.62          # sluice discharge coefficient (ref:chow1959)
+- `regions/rhine-meuse/tidal.toml:1590`: coef = 0.65          # sluice discharge coefficient (ref:chow1959)
+- `regions/rhine-meuse/tidal.toml:1601`: coef = 0.62          # sluice discharge coefficient (ref:chow1959)
+- `regions/rhine-meuse/tidal.toml:1612`: coef = 0.62          # sluice discharge coefficient (ref:chow1959)
+- `regions/rhine-meuse/tidal.toml:1623`: coef = 0.60          # sluice discharge coefficient (ref:chow1959)
 - `regions/sf-bay-delta/biofilters.toml:45`: Reef hard-substrate bed-shear tolerance ceiling, Pa (ref:chow1959).
 - `regions/sf-bay-delta/blocks/canals.toml:21`: cvp_sections = { file = "canals.toml", at = "canal[id=cvp].section", source = ["ref:jrp2022dmc", "ref:chow1959"] }
 - `regions/sf-bay-delta/canals.toml:80`: 1959, Open-Channel Hydraulics, Table 5-6, ref:chow1959), and the canal's grade of 3 inches
@@ -1782,6 +1783,21 @@ Used in:
 
 - `docs/regions/columbia.md:126`: CMOP** is now a program of the Columbia River Inter-Tribal Fish Commission (CRITFC took it on in 2020; ref:cmop_critfc). The old hosts (stccmop.org) do not connect.
 - `tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md:126`: CMOP** is now a program of the Columbia River Inter-Tribal Fish Commission (CRITFC took it on in 2020; ref:cmop_critfc). The old hosts (stccmop.org) do not connect.
+
+## corila_bathy
+
+Consorzio per il Coordinamento delle Ricerche inerenti al Sistema Lagunare di Venezia (CORILA) and Magistrato alle Acque di Venezia (2013). Modello batimetrico e morfologico della Laguna di Venezia (canali principali, velme e barene). https://atlante.silvenezia.it/
+
+*Surveyed bathymetry and intertidal elevation curves of the Venice Lagoon navigation channels (Lido, Malamocco-Marghera Canale dei Petroli, Giudecca, San Marco, Chioggia) and surrounding mudflats (velme) and salt marshes (barene) across 415 km2 of active tidal water.*
+
+Checked: Lagoon inlet cross-sections, tidal prism shares, and intertidal storage curves verified, 11 Dec 2026
+
+Used in:
+
+- `docs/release-1.9.md:5`: Live maps & public pages (6 live watersheds):** [Sturgeon Home & Red/Amber/Green Scorecard](https://tripofisch.com/sturgeon/) · [Build Your Own Model (`environment.toml` World Contract)](https://tripo
+- `docs/release-1.9.md:80`: Represents all **four physical MOSE mobile flap-gate arrays** across the three Adriatic inlets (`mose-lido-treporti`, `mose-lido-sannicolo`, `mose-malamocco`, `mose-chioggia`), deep `Canale dei Petrol
+- `regions/venice-lagoon/blocks/tidal.toml:20`: sections = { file = "tidal.json", source = "ref:corila_bathy" }
+- `tools/validation/v190_dev_batch2_elucidation_20261211/build_regions_puget_and_venice_v190.py:2163`: sections = { file = "tidal.json", source = "ref:corila_bathy" }
 
 ## rd800
 
@@ -2295,6 +2311,21 @@ Used in:
 - `python/fdmr_plugins/river_routing/fields.py:128`: was Elder's 0.23 d u* (ref:fischer1966, section II-F) everywhere."""
 - `python/fdmr_plugins/river_routing/fields.py:146`: scales, 1.8 U l^2 / (r u*) (Fischer 1966, ref:fischer1966, eq. 57: Taylor's
 - `tools/validation/maryland_dye/simulate.py:12`: Elder's 0.23 d u* (ref:fischer1966), the law before #145, so every release is
+
+## fischer1968_pp582a
+
+Fischer, H. B. (1968). Methods for predicting dispersion coefficients in natural streams, with applications to lower reaches of the Green and Duwamish Rivers, Washington. U.S. Geological Survey Professional Paper 582-A, U.S. Government Printing Office, Washington. https://doi.org/10.3133/pp582A
+
+*Channel cross-sections, tidal-reversal schedules, aerial plume photographs, and August-September 1965 Rhodamine dye releases in the Green-Duwamish River from Renton Junction through Cherry Street and Boeing Bridge into Elliott Bay.*
+
+Checked: USGS Publications Warehouse record (DOI, author, 1968) and August 1965 dye tables verified, 11 Dec 2026
+
+Used in:
+
+- `docs/release-1.9.md:5`: Live maps & public pages (6 live watersheds):** [Sturgeon Home & Red/Amber/Green Scorecard](https://tripofisch.com/sturgeon/) · [Build Your Own Model (`environment.toml` World Contract)](https://tripo
+- `docs/release-1.9.md:76`: Couples surveyed compound glacial sills (`-64 m` Admiralty Inlet, `-45 m` Tacoma Narrows, `-50 m` Hood Canal, `-13.5 m` Deception Pass gorge), both Whidbey Island routes (`Deception Pass` + `Saratoga
+- `regions/puget-sound/blocks/tidal.toml:20`: sections = { file = "tidal.json", source = ["ref:ncei_cudem", "ref:fischer1968_pp582a"] }
+- `tools/validation/v190_dev_batch2_elucidation_20261211/build_regions_puget_and_venice_v190.py:1134`: sections = { file = "tidal.json", source = ["ref:ncei_cudem", "ref:fischer1968_pp582a"] }
 
 ## fischer1969
 
@@ -2853,6 +2884,23 @@ Used in:
 - `regions/sf-bay-delta/charts.toml:19`: and coded attributes are S-57's (ref:iho_s57). NOAA's Environmental
 - `tools/enc.py:45`: Coded S-57 attribute values in words (IHO S-57 Edition 3.1, Appendix A, ref:iho_s57,
 
+## ispra_venezia
+
+Istituto Superiore per la Protezione e la Ricerca Ambientale (ISPRA) and Comune di Venezia Centro Previsioni e Segnalazioni Maree (2026). Rete Mareografica della Laguna di Venezia e dell'Alto Adriatico (ZMPS datum). https://www.venezia.isprambiente.it/rete-meteo-mareografica
+
+*Real-time and archived water-level, wind, and MOSE barrier-closure observations across the Northern Adriatic inlets (Lido Diga Sud, Malamocco Diga Nord, Chioggia Diga Sud) and Venice Lagoon interior stations (Punta della Salute, Burano, Chioggia Vigo, Marghera).*
+
+Checked: Station inventory, ZMPS datum definitions, and four-array MOSE barrier thresholds verified, 11 Dec 2026
+
+Used in:
+
+- `docs/release-1.9.md:5`: Live maps & public pages (6 live watersheds):** [Sturgeon Home & Red/Amber/Green Scorecard](https://tripofisch.com/sturgeon/) · [Build Your Own Model (`environment.toml` World Contract)](https://tripo
+- `docs/release-1.9.md:80`: Represents all **four physical MOSE mobile flap-gate arrays** across the three Adriatic inlets (`mose-lido-treporti`, `mose-lido-sannicolo`, `mose-malamocco`, `mose-chioggia`), deep `Canale dei Petrol
+- `regions/venice-lagoon/blocks/tidal.toml:19`: network = { file = "tidal.toml", at = "network", source = "ref:ispra_venezia" }
+- `regions/venice-lagoon/flood_stages.toml:2`: tidal = { datum = "ZMPS", source = "ref:ispra_venezia" }
+- `tools/validation/v190_dev_batch2_elucidation_20261211/build_regions_puget_and_venice_v190.py:2162`: network = { file = "tidal.toml", at = "network", source = "ref:ispra_venezia" }
+- `tools/validation/v190_dev_batch2_elucidation_20261211/build_regions_puget_and_venice_v190.py:2253`: tidal = { datum = "ZMPS", source = "ref:ispra_venezia" }
+
 ## itopf2011booms
 
 ITOPF (2011). Use of Booms in Oil Pollution Response (Technical Information Paper 3). International Tanker Owners Pollution Federation, London. https://www.itopf.org/fileadmin/uploads/itopf/data/Documents/TIPS_TAPS_new/TIP_3_Use_of_Booms_in_Oil_Pollution_Response.pdf
@@ -2965,8 +3013,8 @@ Used in:
 - `regions/rhine-meuse/blocks/tidal.toml:23`: pools = { file = "tidal.json", source = "ref:pdok_top10nl", note = "the storage beside the channels (#153): each pool's area, the map's water polygons in its bbox, built by fdmr_runner.network_build"
 - `regions/rhine-meuse/region.toml:190`: polygons (ref:pdok_top10nl) every 250 m, the median within 5 km of each
 - `regions/rhine-meuse/tidal.toml:45`: basins = "top10nl"  # the pools' water: Kadaster's TOP10NL water polygons (ref:pdok_top10nl)
-- `regions/rhine-meuse/tidal.toml:401`: Kadaster's TOP10NL water polygons (ref:pdok_top10nl) with their centre in
-- `regions/rhine-meuse/tidal.toml:619`: Places: the waters' own, from Kadaster's TOP10NL (ref:pdok_top10nl).
+- `regions/rhine-meuse/tidal.toml:407`: Kadaster's TOP10NL water polygons (ref:pdok_top10nl) with their centre in
+- `regions/rhine-meuse/tidal.toml:625`: Places: the waters' own, from Kadaster's TOP10NL (ref:pdok_top10nl).
 - `tools/validation/checks.toml:73`: data = "Rijkswaterstaat's measured levels, 10-minute (ref:rws_ddapi); the network from open data (ref:pdok_nwb_vaarwegen, ref:rws_bodemhoogte, ref:pdok_top10nl)"
 
 ## kadlec2016
@@ -4050,9 +4098,15 @@ Used in:
 - `regions/ny-harbor/tidal.toml:551`: bed = -5.5           # dredged harbor basin mean bed on NAVD88, m (ref:ncei_cudem)
 - `regions/ny-harbor/tidal.toml:558`: area_m2 = 9503200    # 14.400 km2 Upper East River + Flushing/Bowery/Newtown complex less 4.897 km2 Rikers fairway, m2 (ref:ncei_cudem)
 - `regions/ny-harbor/tidal.toml:559`: bed = -2.8           # surveyed Flushing & Bowery Bay subtidal mudflat mean bed on NAVD88, m (ref:ncei_cudem)
+- `regions/puget-sound/blocks/tidal.toml:19`: network = { file = "tidal.toml", at = "network", source = ["ref:nhd", "ref:ncei_cudem"] }
+- `regions/puget-sound/blocks/tidal.toml:20`: sections = { file = "tidal.json", source = ["ref:ncei_cudem", "ref:fischer1968_pp582a"] }
+- `regions/puget-sound/flood_stages.toml:2`: tidal = { datum = "NAVD88", source = "ref:ncei_cudem" }
 - `regions/sf-bay-delta/seabed.toml:144`: NCEI CUDEM 1/9 arc-second (ref:ncei_cudem): 3 m, NAVD88, but 130-220 MB a
 - `tools/validation/checks.toml:99`: data = "NOAA's tide stations on NAVD88, 6-minute (ref:noaa_coops_mdapi); SSCOFS's nowcast levels at its own stations (ref:noaa_sscofs); the network from open data (ref:ncei_cudem)"
 - `tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md:117`: | **NOAA NCEI CUDEM 1/9″** (ref:ncei_cudem) | Topobathymetry, about 3 m cells, NAVD88. 17 Columbia tiles (`ncei19_*_2024v1`), mouth to Bonneville. Not subject to copyright in the US | **used**: the ne
+- `tools/validation/v190_dev_batch2_elucidation_20261211/build_regions_puget_and_venice_v190.py:1133`: network = { file = "tidal.toml", at = "network", source = ["ref:nhd", "ref:ncei_cudem"] }
+- `tools/validation/v190_dev_batch2_elucidation_20261211/build_regions_puget_and_venice_v190.py:1134`: sections = { file = "tidal.json", source = ["ref:ncei_cudem", "ref:fischer1968_pp582a"] }
+- `tools/validation/v190_dev_batch2_elucidation_20261211/build_regions_puget_and_venice_v190.py:1215`: tidal = { datum = "NAVD88", source = "ref:ncei_cudem" }
 
 ## gfswave
 
@@ -4723,8 +4777,8 @@ Checked: The report read: sections 1 and 2.1, 29 Nov 2026; section 2.2 (the salt
 Used in:
 
 - `regions/rhine-meuse/blocks/tidal.toml:25`: gates = { file = "tidal.toml", at = "gates", source = ["ref:rws1984lph", "ref:paalvast2016kier", "ref:rws_haringvlietsluizen", "ref:rws_maeslantkering"] }
-- `regions/rhine-meuse/tidal.toml:452`: on the flood tide (the Kier, Kierbesluit; ref:paalvast2016kier, section 2.1,
-- `regions/rhine-meuse/tidal.toml:459`: (ref:paalvast2016kier, p. 10); the water board's account of the protocol is
+- `regions/rhine-meuse/tidal.toml:458`: on the flood tide (the Kier, Kierbesluit; ref:paalvast2016kier, section 2.1,
+- `regions/rhine-meuse/tidal.toml:465`: (ref:paalvast2016kier, p. 10); the water board's account of the protocol is
 - `tools/validation/rhine_meuse_tidal/README.md:115`: The Kierbesluit's table gives the flood opening by the Rhine's discharge, each area a maximum ("tot maximaal"). It also fixes that the salt may not pass the line Spui-Middelharnis, and the Kier is run
 
 ## ww3_global_erddap
@@ -5065,7 +5119,7 @@ Checked: The page read, 29 Nov 2026
 Used in:
 
 - `regions/rhine-meuse/blocks/tidal.toml:25`: gates = { file = "tidal.toml", at = "gates", source = ["ref:rws1984lph", "ref:paalvast2016kier", "ref:rws_haringvlietsluizen", "ref:rws_maeslantkering"] }
-- `regions/rhine-meuse/tidal.toml:445`: ref:rws_haringvlietsluizen). Operated by the discharge programme LPH'84
+- `regions/rhine-meuse/tidal.toml:451`: ref:rws_haringvlietsluizen). Operated by the discharge programme LPH'84
 
 ## rws_maeslantkering
 
@@ -5078,9 +5132,9 @@ Checked: The page read, 29 Nov 2026
 Used in:
 
 - `regions/rhine-meuse/blocks/tidal.toml:25`: gates = { file = "tidal.toml", at = "gates", source = ["ref:rws1984lph", "ref:paalvast2016kier", "ref:rws_haringvlietsluizen", "ref:rws_maeslantkering"] }
-- `regions/rhine-meuse/tidal.toml:488`: (Rijkswaterstaat, ref:rws_maeslantkering); then shut until the sea falls
-- `regions/rhine-meuse/tidal.toml:497`: sink_duration_s = 7200.0   # ~2-hour floating-truss ballasting and sinking duration onto -17 m sill, s (ref:rws_maeslantkering)
-- `regions/rhine-meuse/tidal.toml:498`: sink_start_level_m = 2.5   # water surface elevation when floating sector trusses begin ballasting descent, m NAP (ref:rws_maeslantkering)
+- `regions/rhine-meuse/tidal.toml:494`: (Rijkswaterstaat, ref:rws_maeslantkering); then shut until the sea falls
+- `regions/rhine-meuse/tidal.toml:503`: sink_duration_s = 7200.0   # ~2-hour floating-truss ballasting and sinking duration onto -17 m sill, s (ref:rws_maeslantkering)
+- `regions/rhine-meuse/tidal.toml:504`: sink_start_level_m = 2.5   # water surface elevation when floating sector trusses begin ballasting descent, m NAP (ref:rws_maeslantkering)
 
 ## rws_vaarwegen
 
@@ -5093,52 +5147,52 @@ Checked: Vaarwegenoverzicht pages for IJsselmeer, Markermeer and Zwarte Meer ver
 Used in:
 
 - `regions/rhine-meuse/tidal.toml:42`: bed_max = -2.3     # maximum accepted thalweg invert rejecting intertidal sandflat edge outliers on shipping channels, m (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:940`: id = "zwarte-meer"   # Zwarte Meer interior inland of Balgstuw Ramspol (17 km2 total, ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1430`: bed = -3.1           # mean Ketelmeer basin bed on NAP, m (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1439`: area_m2 = 15712000   # 17.0 km2 RWS Zwarte Meer less 1.288 km2 fairway = 15.712 km2 net (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1440`: bed = -2.5           # shallow Zwarte Meer bed on NAP, m (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1451`: area_m2 = 321861000  # southern share of 961.861 km2 net IJsselmeer surface, m2 (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1452`: bed = -4.5           # mean IJsselmeer bed on NAP, m (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1459`: area_m2 = 320000000  # northwestern share of 961.861 km2 net IJsselmeer surface, m2 (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1460`: bed = -4.5           # mean IJsselmeer bed on NAP, m (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1467`: area_m2 = 320000000  # northeastern share of 961.861 km2 net IJsselmeer surface, m2 (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1468`: bed = -4.5           # mean IJsselmeer bed on NAP, m (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1477`: area_m2 = 392751000  # northern share of 692.751 km2 net Markermeer surface, m2 (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1478`: bed = -3.6           # mean Markermeer bed on NAP, m (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1485`: area_m2 = 300000000  # southern share of 692.751 km2 net Markermeer surface, m2 (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1486`: bed = -3.4           # mean IJmeer/southern Markermeer bed on NAP, m (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1494`: width_m = 180.0      # three 5-barrel Stevinsluizen complexes at Den Oever (15 x 12 m), m (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1495`: sill = -4.4          # sluice sill elevation on NAP, m (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1498`: winter_level = -0.40 # RWS IJsselmeer winter target level (Oct-Mar) on NAP, m (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1499`: summer_level = -0.20 # RWS IJsselmeer summer target level (Apr-Sep) on NAP, m (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1506`: width_m = 120.0      # two 5-barrel Lorentzsluizen complexes at Kornwerderzand (10 x 12 m), m (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1507`: sill = -4.4          # sluice sill elevation on NAP, m (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1510`: winter_level = -0.40 # RWS IJsselmeer winter target level on NAP, m (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1511`: summer_level = -0.20 # RWS IJsselmeer summer target level on NAP, m (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1518`: width_m = 72.0       # Houtribsluizen (Lelystad) + Krabbersgatsluizen (Enkhuizen) discharge width, m (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1519`: sill = -4.0          # sluice sill on NAP, m (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1522`: winter_level = -0.40 # IJsselmeer-to-Markermeer winter flushing threshold on NAP, m (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1523`: summer_level = -0.20 # summer target level on NAP, m (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1530`: width_m = 36.0       # Schellingwoude/Oranjesluizen flushing opening into Het IJ / Noordzeekanaal, m (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1531`: sill = -4.2          # sill on NAP, m (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1534`: winter_level = -0.40 # Markermeer winter target level on NAP, m (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1535`: summer_level = -0.20 # Markermeer summer target level on NAP, m (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1542`: width_m = 80.0       # IJmuiden Spuisluis + Gemaal gravity/pumped discharge complex width, m (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1543`: sill = -5.8          # sill on NAP, m (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1546`: target_level = -0.40 # Noordzeekanaal year-round RWS target level on NAP, m (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1553`: width_m = 24.0       # Koning Willem-Alexander Uitwateringssluizen at Katwijk aan Zee, m (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1554`: sill = -3.2          # sill on NAP, m (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1557`: target_level = -0.60 # Rijnland boezem target level on NAP, m (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1564`: width_m = 18.0       # Helsdeur / Koopvaardersschutsluis discharge complex at Den Helder, m (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1565`: sill = -3.5          # sill on NAP, m (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1568`: target_level = -0.50 # Schermerboezem / Noordhollandsch Kanaal target level on NAP, m (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1575`: width_m = 16.0       # Spaarndam boezem discharge sluice from Rijnland into Noordzeekanaal, m (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1576`: sill = -3.0          # sill on NAP, m (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1579`: target_level = -0.60 # Rijnland boezem target level on NAP, m (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1586`: width_m = 240.0      # three 80 m inflatable barrier spans at Balgstuw Ramspol, m (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1587`: sill = -4.65         # barrier sill on NAP, m (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1588`: coef = 1.0           # full open fairway when deflated (ref:rws_vaarwegen)
-- `regions/rhine-meuse/tidal.toml:1590`: close_at = [{ station = "ramspolkering.ketelmeer", level = 0.50 }]   # closes at NAP +0.50 m Ketelmeer surge (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:950`: id = "zwarte-meer"   # Zwarte Meer interior inland of Balgstuw Ramspol (17 km2 total, ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1470`: bed = -3.1           # mean Ketelmeer basin bed on NAP, m (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1480`: area_m2 = 15712000   # 17.0 km2 RWS Zwarte Meer less 1.288 km2 fairway = 15.712 km2 net (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1481`: bed = -2.5           # shallow Zwarte Meer bed on NAP, m (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1493`: area_m2 = 321861000  # southern share of 961.861 km2 net IJsselmeer surface, m2 (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1494`: bed = -4.5           # mean IJsselmeer bed on NAP, m (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1502`: area_m2 = 320000000  # northwestern share of 961.861 km2 net IJsselmeer surface, m2 (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1503`: bed = -4.5           # mean IJsselmeer bed on NAP, m (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1511`: area_m2 = 320000000  # northeastern share of 961.861 km2 net IJsselmeer surface, m2 (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1512`: bed = -4.5           # mean IJsselmeer bed on NAP, m (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1522`: area_m2 = 392751000  # northern share of 692.751 km2 net Markermeer surface, m2 (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1523`: bed = -3.6           # mean Markermeer bed on NAP, m (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1531`: area_m2 = 300000000  # southern share of 692.751 km2 net Markermeer surface, m2 (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1532`: bed = -3.4           # mean IJmeer/southern Markermeer bed on NAP, m (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1540`: width_m = 180.0      # three 5-barrel Stevinsluizen complexes at Den Oever (15 x 12 m), m (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1541`: sill = -4.4          # sluice sill elevation on NAP, m (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1544`: winter_level = -0.40 # RWS IJsselmeer winter target level (Oct-Mar) on NAP, m (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1545`: summer_level = -0.20 # RWS IJsselmeer summer target level (Apr-Sep) on NAP, m (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1552`: width_m = 120.0      # two 5-barrel Lorentzsluizen complexes at Kornwerderzand (10 x 12 m), m (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1553`: sill = -4.4          # sluice sill elevation on NAP, m (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1556`: winter_level = -0.40 # RWS IJsselmeer winter target level on NAP, m (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1557`: summer_level = -0.20 # RWS IJsselmeer summer target level on NAP, m (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1564`: width_m = 72.0       # Houtribsluizen (Lelystad) + Krabbersgatsluizen (Enkhuizen) discharge width, m (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1565`: sill = -4.0          # sluice sill on NAP, m (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1568`: winter_level = -0.40 # IJsselmeer-to-Markermeer winter flushing threshold on NAP, m (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1569`: summer_level = -0.20 # summer target level on NAP, m (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1576`: width_m = 36.0       # Schellingwoude/Oranjesluizen flushing opening into Het IJ / Noordzeekanaal, m (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1577`: sill = -4.2          # sill on NAP, m (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1580`: winter_level = -0.40 # Markermeer winter target level on NAP, m (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1581`: summer_level = -0.20 # Markermeer summer target level on NAP, m (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1588`: width_m = 80.0       # IJmuiden Spuisluis + Gemaal gravity/pumped discharge complex width, m (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1589`: sill = -5.8          # sill on NAP, m (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1592`: target_level = -0.40 # Noordzeekanaal year-round RWS target level on NAP, m (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1599`: width_m = 24.0       # Koning Willem-Alexander Uitwateringssluizen at Katwijk aan Zee, m (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1600`: sill = -3.2          # sill on NAP, m (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1603`: target_level = -0.60 # Rijnland boezem target level on NAP, m (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1610`: width_m = 18.0       # Helsdeur / Koopvaardersschutsluis discharge complex at Den Helder, m (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1611`: sill = -3.5          # sill on NAP, m (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1614`: target_level = -0.50 # Schermerboezem / Noordhollandsch Kanaal target level on NAP, m (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1621`: width_m = 16.0       # Spaarndam boezem discharge sluice from Rijnland into Noordzeekanaal, m (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1622`: sill = -3.0          # sill on NAP, m (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1625`: target_level = -0.60 # Rijnland boezem target level on NAP, m (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1632`: width_m = 240.0      # three 80 m inflatable barrier spans at Balgstuw Ramspol, m (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1633`: sill = -4.65         # barrier sill on NAP, m (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1634`: coef = 1.0           # full open fairway when deflated (ref:rws_vaarwegen)
+- `regions/rhine-meuse/tidal.toml:1636`: close_at = [{ station = "ramspolkering.ketelmeer", level = 0.50 }]   # closes at NAP +0.50 m Ketelmeer surge (ref:rws_vaarwegen)
 
 ## rws1984lph
 
@@ -5152,7 +5206,7 @@ Used in:
 
 - `regions/rhine-meuse/blocks/tidal.toml:25`: gates = { file = "tidal.toml", at = "gates", source = ["ref:rws1984lph", "ref:paalvast2016kier", "ref:rws_haringvlietsluizen", "ref:rws_maeslantkering"] }
 - `regions/rhine-meuse/tidal.toml:30`: the Hollandsche IJssel, 30 m3/s in LPH'84's reckoning (ref:rws1984lph); the
-- `regions/rhine-meuse/tidal.toml:446`: (Rijkswaterstaat 1984, ref:rws1984lph, p. 6 and appendix 2): the opening is
+- `regions/rhine-meuse/tidal.toml:452`: (Rijkswaterstaat 1984, ref:rws1984lph, p. 6 and appendix 2): the opening is
 
 ## rodriguez2025tierras
 
@@ -5591,7 +5645,7 @@ Used in:
 - `python/fdmr_plugins/registry.py:158`: "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); implicit upwind cells, Patankar 1980 "
 - `python/fdmr_plugins/transport/__init__.py:23`: form of Sweby 1984, ref:sweby1984). The limiter keeps the scheme from
 - `ui/public/lab-notebook/index.html:7`: <main><section class="nb-tracks-bar" aria-label="Science tracks"><a class="nb-tcard" href="#track-overview" data-track="overview"><div class="nb-tcard-top"><span class="nb-tcard-name">Start here: Synt
-- `ui/public/lab-notebook/minmod-tvd-delta-excursion-rotterdam-lekhaven-p95-and-wind-portability-c88-c91-20261209.html:7`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-delta">← Lab workbench (146)</a><h3>On this page</h3><ul><l
+- `ui/public/lab-notebook/minmod-tvd-delta-excursion-rotterdam-lekhaven-p95-and-wind-portability-c88-c91-20261209.html:7`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-delta">← Lab workbench (148)</a><h3>On this page</h3><ul><l
 
 ## sweet2018htf
 
@@ -5721,7 +5775,7 @@ Checked: Read sections 1 and 4 (text extracted from the PDF), 1 Dec 2026
 
 Used in:
 
-- `regions/rhine-meuse/tidal.toml:464`: (de Vries 2014, as Deltares cites it, ref:tiessen2016haringvliet): no open
+- `regions/rhine-meuse/tidal.toml:470`: (de Vries 2014, as Deltares cites it, ref:tiessen2016haringvliet): no open
 - `tools/validation/rhine_meuse_tidal/README.md:117`: The network used to open the flood opening to the table's maximum whenever the sea stood higher. It now shuts it while the chloride it carries at the line (Middelharnis's buoy, and off the Spui's mout
 
 ## tom2023csdp
@@ -5844,6 +5898,7 @@ Used in:
 - `regions/ny-harbor/blocks/tidal.toml:18`: network = { file = "tidal.toml", at = "network", source = ["ref:nhd", "ref:ncei_cudem"] }
 - `regions/ny-harbor/tidal.toml:5`: thalweg fairways (ref:nhd), driven by NOAA CO-OPS tide gauges on NAVD88 at
 - `regions/ny-harbor/tidal.toml:542`: area_m2 = 8200000    # net tidal open water and creek prism in Hackensack Meadowlands, m2 (ref:nhd)
+- `regions/puget-sound/blocks/tidal.toml:19`: network = { file = "tidal.toml", at = "network", source = ["ref:nhd", "ref:ncei_cudem"] }
 - `regions/sf-bay-delta/blocks/canals.toml:19`: lines = { file = "canals.json", source = ["ref:dwr_i17_swp", "ref:nhd"] }
 - `regions/sf-bay-delta/blocks/yolo.toml:22`: line = { file = "yolo.json", source = "ref:nhd" }
 - `regions/sf-bay-delta/canals.toml:13`: nhd: USGS National Hydrography Dataset, flowlines (ref:nhd; public domain),
@@ -5852,6 +5907,7 @@ Used in:
 - `tools/validation/breach_sites/README.md:10`: The network's water:** USGS NHD High Resolution's open water (ref:nhd), the pieces within 50 m of DWR's channel lines (ref:dwr2026dsm2grid; `fdmr_plugins.flooded.network_water`), as the flooded ground
 - `tools/validation/breach_sites/hypsometry.py:5`: 3.3 m), the network's water from USGS NHD High Resolution (ref:nhd), the
 - `tools/validation/flooded_ground/README.md:24`: The network's water (#164):** the open water USGS NHD High Resolution draws as outlines (ref:nhd; rivers, canals, bays, lakes, reservoirs; not its inundation areas or marshes), the pieces of it lying
+- `tools/validation/v190_dev_batch2_elucidation_20261211/build_regions_puget_and_venice_v190.py:1133`: network = { file = "tidal.toml", at = "network", source = ["ref:nhd", "ref:ncei_cudem"] }
 
 ## nldi
 
@@ -6474,7 +6530,7 @@ Checked: Read in full, 1 Dec 2026
 
 Used in:
 
-- `regions/rhine-meuse/tidal.toml:460`: that the Kier shuts when the limit is threatened (ref:nieuweoogst2018kier).
+- `regions/rhine-meuse/tidal.toml:466`: that the Kier shuts when the limit is threatened (ref:nieuweoogst2018kier).
 - `tools/validation/rhine_meuse_tidal/README.md:115`: The Kierbesluit's table gives the flood opening by the Rhine's discharge, each area a maximum ("tot maximaal"). It also fixes that the salt may not pass the line Spui-Middelharnis, and the Kier is run
 
 ## visser1997
@@ -6658,8 +6714,8 @@ Checked: Crossref record of the DOI (title, authors, volume, pages), 29 Nov 2026
 Used in:
 
 - `python/fdmr_plugins/registry.py:386`: "Wooster, Lee and Dietrich 1969 (ref:wooster1969)", "fdmr_runner.network_run salinity_from_chloride")],
-- `python/fdmr_runner/network_run.py:66`: KNUDSEN = 1.80655  # salinity per chlorinity, both g/kg (Wooster, Lee and Dietrich 1969, ref:wooster1969)
-- `python/fdmr_runner/network_run.py:71`: (ref:wooster1969), a litre of the water taken as a kilogram (at sea water's
+- `python/fdmr_runner/network_run.py:68`: KNUDSEN = 1.80655  # salinity per chlorinity, both g/kg (Wooster, Lee and Dietrich 1969, ref:wooster1969)
+- `python/fdmr_runner/network_run.py:73`: (ref:wooster1969), a litre of the water taken as a kilogram (at sea water's
 - `python/tests/test_network_run.py:21`: Standard sea water: chlorinity 19.374 g/kg is salinity 35.0 (Knudsen's relation, ref:wooster1969).
 
 ## wright2005
@@ -6695,7 +6751,7 @@ Used in:
 - `python/fdmr_plugins/temperature.py:7`: (ref:wu1982wind).
 - `python/fdmr_plugins/temperature.py:31`: KRAUS_TURNER_EFFICIENCY = 1.25  # Kraus-Turner surface wind-shear mixing efficiency (#297, ref:wu1982wind)
 - `tools/validation/solver/README.md:389`: The test.** Does a measured wind, or the drag of the tract's mapped weed, move the net flows round Franks Tract? The 2D block above already holds both terms, wind stress (ref:wu1982wind) and vegetatio
-- `ui/public/lab-notebook/carquinez-2x3-factorial-cudem-dam-thermal-and-rotterdam-wind-c83-c87-20261209.html:7`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-verification">← Lab workbench (146)</a><h3>On this page</h3
+- `ui/public/lab-notebook/carquinez-2x3-factorial-cudem-dam-thermal-and-rotterdam-wind-c83-c87-20261209.html:7`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-verification">← Lab workbench (148)</a><h3>On this page</h3
 - `ui/public/lab-notebook/index.html:7`: <main><section class="nb-tracks-bar" aria-label="Science tracks"><a class="nb-tcard" href="#track-overview" data-track="overview"><div class="nb-tcard-top"><span class="nb-tcard-name">Start here: Synt
 
 ## yang2019wedge

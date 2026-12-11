@@ -1,0 +1,11 @@
+{
+  "declared_utc": "2026-12-05T06:11:12.451284+00:00",
+  "reason": "NOAA radar time:mean is verified but timestamp centering remains undocumented. Preserve primary instantaneous scores and report ALL three timing conventions on one stricter common interior mask; do not select best shift. No candidate radar or dye scores inspected.",
+  "operators": {
+    "instantaneous": "original hourly knot",
+    "hour_centered": "piecewise-linear one-hour mean =0.125previous+0.75current+0.125next",
+    "preceding_hour": "piecewise-linear mean =0.5previous+0.5current"
+  },
+  "support": "Require adjacent exact hourly rows and finite/wet original common masks at previous/current/next; all three sensitivities use identical support. This deliberately conservative restriction also requires adjacent radar rows.",
+  "scope": "Timing sensitivity only, unresolved label convention; not forecast skill or a fitted clock correction."
+}

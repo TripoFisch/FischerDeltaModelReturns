@@ -201,13 +201,62 @@ def layer_at(levels: list[float], z: float) -> int:
     return occupied[-1] if occupied else 0
 
 
-def sample_p1_profile(levels: list[float], salinities: list[float], z: float) -> float:
+def _layer_width_centroid(
+    z_bot: float,
+    z_top: float,
+    section_z: list[float] | tuple[float, ...] | None,
+    section_w: list[float] | tuple[float, ...] | None,
+) -> float:
+    """Exact area-weighted vertical centroid `z_bar = (1/A) * int_{z_bot}^{z_top} z * b(z) dz`."""
+    if not section_z or not section_w or len(section_z) != len(section_w) or len(section_z) < 2 or z_top <= z_bot:
+        return 0.5 * (z_top + z_bot)
+
+    def _w_at(zv: float) -> float:
+        if zv <= section_z[0]:
+            return float(section_w[0])
+        if zv >= section_z[-1]:
+            return float(section_w[-1])
+        for idx in range(len(section_z) - 1):
+            z0, z1 = float(section_z[idx]), float(section_z[idx + 1])
+            if z0 <= zv <= z1:
+                if z1 <= z0:
+                    return float(section_w[idx])
+                t = (zv - z0) / (z1 - z0)
+                return float(section_w[idx]) + t * (float(section_w[idx + 1]) - float(section_w[idx]))
+        return float(section_w[-1])
+
+    knots = [z_bot] + [float(zk) for zk in section_z if z_bot < float(zk) < z_top] + [z_top]
+    area_sum = 0.0
+    moment_sum = 0.0
+    for idx in range(len(knots) - 1):
+        za, zb = knots[idx], knots[idx + 1]
+        dz = zb - za
+        if dz <= 1e-12:
+            continue
+        wa, wb = max(0.0, _w_at(za)), max(0.0, _w_at(zb))
+        area_sum += 0.5 * (wa + wb) * dz
+        moment_sum += dz * (za * (2.0 * wa + wb) + zb * (wa + 2.0 * wb)) / 6.0
+    if area_sum <= 1e-12:
+        return 0.5 * (z_top + z_bot)
+    return moment_sum / area_sum
+
+
+def sample_p1_profile(
+    levels: list[float],
+    salinities: list[float],
+    z: float,
+    *,
+    section_z: list[float] | tuple[float, ...] | None = None,
+    section_w: list[float] | tuple[float, ...] | None = None,
+) -> float:
     """Mass-conserving monotone (`Minmod`-limited) piecewise-linear vertical profile sampler.
 
-    In each occupied layer `k` (`z_{k+1} <= z <= z_k`, thickness `h_k = z_k - z_{k+1}`),
-    reconstructs `S_k(z) = S_bar_k + sigma_k * (z - z_mid_k)` around layer midpoint
-    `z_mid_k = 0.5 * (z_k + z_{k+1})` so `integral_{z_{k+1}}^{z_k} S_k(z) dz == h_k * S_bar_k`
-    identically while eliminating artificial step-function jumps as interfaces cross fixed sensors.
+    In each occupied layer `k` (`z_{k+1} <= z <= z_k`), reconstructs
+    `S_k(z) = S_bar_k + sigma_k * (z - z_bar_k)` centered at the exact width-weighted
+    area centroid `z_bar_k = (1/A_k) * int_{z_{k+1}}^{z_k} z b(z) dz` when `(section_z, section_w)`
+    is given (falling back to the rectangular midpoint `0.5 * (z_k + z_{k+1})` otherwise),
+    so `int_{z_{k+1}}^{z_k} S_k(z) b(z) dz == A_k * S_bar_k` holds identically across
+    compound trench-and-shelf cross-sections.
     """
     n = len(salinities)
     occ = [k for k in range(n) if float(levels[k]) - float(levels[k + 1]) > 1e-3]
@@ -217,9 +266,12 @@ def sample_p1_profile(levels: list[float], salinities: list[float], z: float) ->
         return float(salinities[occ[0]])
 
     z_clamped = min(max(float(z), float(levels[occ[-1] + 1])), float(levels[occ[0]]))
-    mids = [0.5 * (float(levels[k]) + float(levels[k + 1])) for k in occ]
+    mids = [
+        _layer_width_centroid(float(levels[k + 1]), float(levels[k]), section_z, section_w)
+        for k in occ
+    ]
     vals = [float(salinities[k]) for k in occ]
-    hs = [float(levels[k]) - float(levels[k + 1]) for k in occ]
+    s_min, s_max = min(vals), max(vals)
 
     def _minmod(a: float, b: float) -> float:
         if a * b <= 0.0:
@@ -227,21 +279,34 @@ def sample_p1_profile(levels: list[float], salinities: list[float], z: float) ->
         return a if abs(a) <= abs(b) else b
 
     slopes = [0.0] * len(occ)
-    for j in range(len(occ)):
+    for j, k in enumerate(occ):
+        z_top_k, z_bot_k = float(levels[k]), float(levels[k + 1])
+        d_top = max(z_top_k - mids[j], 1e-6)
+        d_bot = max(mids[j] - z_bot_k, 1e-6)
         if 0 < j < len(occ) - 1:
             g_up = (vals[j - 1] - vals[j]) / max(mids[j - 1] - mids[j], 1e-3)
             g_dn = (vals[j] - vals[j + 1]) / max(mids[j] - mids[j + 1], 1e-3)
             sig = _minmod(g_up, g_dn)
-            max_sig = 2.0 * min(abs(vals[j] - vals[j - 1]), abs(vals[j + 1] - vals[j])) / max(hs[j], 1e-3)
-            slopes[j] = max(-max_sig, min(max_sig, sig))
+            lo_b = max((s_min - vals[j]) / d_top, (vals[j] - s_max) / d_bot)
+            hi_b = min((s_max - vals[j]) / d_top, (vals[j] - s_min) / d_bot)
+            neighbor_cap = min(abs(vals[j] - vals[j - 1]) / d_top, abs(vals[j + 1] - vals[j]) / d_bot)
+            slopes[j] = max(max(lo_b, -neighbor_cap), min(min(hi_b, neighbor_cap), sig))
         elif j == 0:
             g_dn = (vals[0] - vals[1]) / max(mids[0] - mids[1], 1e-3)
-            max_sig = abs(vals[1] - vals[0]) / max(hs[0], 1e-3)
-            slopes[0] = max(-max_sig, min(max_sig, 0.5 * g_dn))
+            cap = min(
+                (s_max - vals[0]) / d_top if g_dn >= 0 else (vals[0] - s_min) / d_top,
+                (vals[0] - s_min) / d_bot if g_dn >= 0 else (s_max - vals[0]) / d_bot,
+                0.5 * abs(vals[1] - vals[0]) / max(d_top, d_bot),
+            )
+            slopes[0] = max(-cap, min(cap, 0.5 * g_dn))
         else:
             g_up = (vals[j - 1] - vals[j]) / max(mids[j - 1] - mids[j], 1e-3)
-            max_sig = abs(vals[j] - vals[j - 1]) / max(hs[j], 1e-3)
-            slopes[j] = max(-max_sig, min(max_sig, 0.5 * g_up))
+            cap = min(
+                (s_max - vals[j]) / d_top if g_up >= 0 else (vals[j] - s_min) / d_top,
+                (vals[j] - s_min) / d_bot if g_up >= 0 else (s_max - vals[j]) / d_bot,
+                0.5 * abs(vals[j] - vals[j - 1]) / max(d_top, d_bot),
+            )
+            slopes[j] = max(-cap, min(cap, 0.5 * g_up))
 
     # Locate active occupied layer containing `z_clamped`:
     j_hit = len(occ) - 1
@@ -250,7 +315,7 @@ def sample_p1_profile(levels: list[float], salinities: list[float], z: float) ->
             j_hit = j
             break
     val = vals[j_hit] + slopes[j_hit] * (z_clamped - mids[j_hit])
-    return min(max(val, min(vals)), max(vals))
+    return min(max(val, s_min), s_max)
 
 
 def bend_loss_coeff(azimuth_deg: float, upstream_azimuth_deg: float) -> float:

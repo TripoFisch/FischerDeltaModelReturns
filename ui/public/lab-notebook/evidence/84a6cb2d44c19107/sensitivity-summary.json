@@ -1,0 +1,4280 @@
+{
+  "classification": "Post-run numerical sensitivity; no exact or observed reference",
+  "source_sha256": "a9ea36d3576ab75958ef937cb65bb4e230f0debd3bc52f750e2bb8624d64e355",
+  "report_sha256": "d31eeeda1bd6b3dc388f2c8813c8ea1d6cca467ee30a31902a8e6697b99214ea",
+  "comparisons": [
+    {
+      "scheme": "DonorCell",
+      "kind": "exchange_step",
+      "coarse": "primary/tide_top-l1-dt120",
+      "fine": "primary/tide_top-l1-dt60",
+      "same_cell_layer_layout": true,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          72512.52802884579,
+          -79516.5845541954,
+          7004.056523531675
+        ],
+        "salt_psum3": [
+          2175375.8408851624,
+          -2385497.5364074707,
+          210121.69570875168
+        ],
+        "dye_kg": [
+          0.03443914400649284,
+          -0.0016547944654767832,
+          -0.03332097782585208
+        ]
+      },
+      "common_times": 747,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 39461.24964413928,
+          "max_abs": 113816.54881811142
+        },
+        "salt_psum3": {
+          "rms": 1183837.4893217904,
+          "max_abs": 3414496.4643096924
+        },
+        "dye_kg": {
+          "rms": 0.017345875217259877,
+          "max_abs": 0.06746021715897399
+        }
+      },
+      "raw_field_difference": {
+        "gate_volume_m3": {
+          "rms": 473.64970519760726,
+          "max_abs": 1537.725396413356
+        },
+        "gate_salt_psum3": {
+          "rms": 14209.491155920352,
+          "max_abs": 46131.76189124584
+        },
+        "gate_dye_kg": {
+          "rms": 0.019804121049913023,
+          "max_abs": 0.06974000399024582
+        },
+        "gate_face_velocity_ms": {
+          "rms": 0.004250702715329971,
+          "max_abs": 0.01123085572915341
+        },
+        "gate_face_flow_m3s": {
+          "rms": 84.83956417142043,
+          "max_abs": 224.22152619658027
+        }
+      },
+      "cumulative_port_difference": {
+        "rms": 552546.5307196582,
+        "max_abs": 3431730.492618799
+      }
+    },
+    {
+      "scheme": "DonorCell",
+      "kind": "exchange_step",
+      "coarse": "primary/tide_top-l1-dt60",
+      "fine": "primary/tide_top-l1-dt30",
+      "same_cell_layer_layout": true,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          16381.804931640625,
+          -15803.64712190628,
+          -578.1578235626221
+        ],
+        "salt_psum3": [
+          491454.1480369568,
+          -474109.412979126,
+          -17344.73469352722
+        ],
+        "dye_kg": [
+          0.007689481776298024,
+          -0.0013974010658728275,
+          -0.006571006557066994
+        ]
+      },
+      "common_times": 1492,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 9899.011182085898,
+          "max_abs": 29349.563460826874
+        },
+        "salt_psum3": {
+          "rms": 296970.335461775,
+          "max_abs": 880486.903137207
+        },
+        "dye_kg": {
+          "rms": 0.004368032833264053,
+          "max_abs": 0.01759961996385151
+        }
+      },
+      "raw_field_difference": {
+        "gate_volume_m3": {
+          "rms": 157.71789750398128,
+          "max_abs": 577.5068324636668
+        },
+        "gate_salt_psum3": {
+          "rms": 4731.536925129092,
+          "max_abs": 17325.204976022243
+        },
+        "gate_dye_kg": {
+          "rms": 0.004970053383150126,
+          "max_abs": 0.01749215536885984
+        },
+        "gate_face_velocity_ms": {
+          "rms": 0.001100586870557631,
+          "max_abs": 0.003254078101089415
+        },
+        "gate_face_flow_m3s": {
+          "rms": 21.96718220911538,
+          "max_abs": 64.97405372070193
+        }
+      },
+      "cumulative_port_difference": {
+        "rms": 140080.03575850313,
+        "max_abs": 969950.9911174774
+      }
+    },
+    {
+      "scheme": "DonorCell",
+      "kind": "exchange_step",
+      "coarse": "primary/tide_top-l2-dt120",
+      "fine": "primary/tide_top-l2-dt60",
+      "same_cell_layer_layout": true,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          70044.14151966572,
+          -76801.31592941284,
+          6757.1744204461575
+        ],
+        "salt_psum3": [
+          2101324.2456245422,
+          -2304039.4784240723,
+          202715.23261356354
+        ],
+        "dye_kg": [
+          0.03277416263338395,
+          -0.0037599235608229975,
+          -0.030008639314601737
+        ]
+      },
+      "common_times": 747,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 38453.12514723623,
+          "max_abs": 109885.6443309784
+        },
+        "salt_psum3": {
+          "rms": 1153593.754420442,
+          "max_abs": 3296569.3304748535
+        },
+        "dye_kg": {
+          "rms": 0.016928549527551306,
+          "max_abs": 0.06390135695863108
+        }
+      },
+      "raw_field_difference": {
+        "gate_volume_m3": {
+          "rms": 234.9663770928001,
+          "max_abs": 793.4381069159135
+        },
+        "gate_salt_psum3": {
+          "rms": 7048.991312809594,
+          "max_abs": 23803.143206864595
+        },
+        "gate_dye_kg": {
+          "rms": 0.013723985441251453,
+          "max_abs": 0.06800900130022747
+        },
+        "gate_face_velocity_ms": {
+          "rms": 0.004142889493482546,
+          "max_abs": 0.010853788140022198
+        },
+        "gate_face_flow_m3s": {
+          "rms": 41.34533817843898,
+          "max_abs": 108.37965745347765
+        }
+      },
+      "cumulative_port_difference": {
+        "rms": 539808.3638795575,
+        "max_abs": 3362601.4035749435
+      }
+    },
+    {
+      "scheme": "DonorCell",
+      "kind": "exchange_step",
+      "coarse": "primary/tide_top-l2-dt60",
+      "fine": "primary/tide_top-l2-dt30",
+      "same_cell_layer_layout": true,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          15827.556609869003,
+          -15271.976752281189,
+          -555.5798631310463
+        ],
+        "salt_psum3": [
+          474826.6983833313,
+          -458159.3022003174,
+          -16667.395898342133
+        ],
+        "dye_kg": [
+          0.007364065886768856,
+          -0.001842521426858923,
+          -0.006044032135648081
+        ]
+      },
+      "common_times": 1492,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 9646.209783623146,
+          "max_abs": 28334.534420013428
+        },
+        "salt_psum3": {
+          "rms": 289386.2935067474,
+          "max_abs": 850036.0322113037
+        },
+        "dye_kg": {
+          "rms": 0.004269050259354401,
+          "max_abs": 0.016563535726847434
+        }
+      },
+      "raw_field_difference": {
+        "gate_volume_m3": {
+          "rms": 77.84767851711763,
+          "max_abs": 293.67816427443177
+        },
+        "gate_salt_psum3": {
+          "rms": 2335.430355513848,
+          "max_abs": 8810.344928443432
+        },
+        "gate_dye_kg": {
+          "rms": 0.0034442315886265332,
+          "max_abs": 0.017157498332883492
+        },
+        "gate_face_velocity_ms": {
+          "rms": 0.0010727193574930187,
+          "max_abs": 0.0031445406187692593
+        },
+        "gate_face_flow_m3s": {
+          "rms": 10.705867648309582,
+          "max_abs": 31.401641687709912
+        }
+      },
+      "cumulative_port_difference": {
+        "rms": 136775.0947735326,
+        "max_abs": 941850.9120087624
+      }
+    },
+    {
+      "scheme": "DonorCell",
+      "kind": "exchange_step",
+      "coarse": "primary/tide_top-l4-dt120",
+      "fine": "primary/tide_top-l4-dt60",
+      "same_cell_layer_layout": true,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          67066.54820764065,
+          -73516.38836860657,
+          6449.840160667896
+        ],
+        "salt_psum3": [
+          2011996.446258545,
+          -2205491.6510009766,
+          193495.20481586456
+        ],
+        "dye_kg": [
+          0.031234635466040217,
+          -0.00583886497920183,
+          -0.027279737396668224
+        ]
+      },
+      "common_times": 747,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 37199.947907983995,
+          "max_abs": 104981.49599838257
+        },
+        "salt_psum3": {
+          "rms": 1115998.4372395787,
+          "max_abs": 3149444.879928589
+        },
+        "dye_kg": {
+          "rms": 0.016460701501620954,
+          "max_abs": 0.05991801335811431
+        }
+      },
+      "raw_field_difference": {
+        "gate_volume_m3": {
+          "rms": 116.9804887701634,
+          "max_abs": 488.96621962450445
+        },
+        "gate_salt_psum3": {
+          "rms": 3509.4146631033777,
+          "max_abs": 14668.986588865519
+        },
+        "gate_dye_kg": {
+          "rms": 0.009463376114238913,
+          "max_abs": 0.06619279162345659
+        },
+        "gate_face_velocity_ms": {
+          "rms": 0.004008765431746425,
+          "max_abs": 0.010385748012950904
+        },
+        "gate_face_flow_m3s": {
+          "rms": 20.004311741269706,
+          "max_abs": 51.82613995147659
+        }
+      },
+      "cumulative_port_difference": {
+        "rms": 523338.0409802898,
+        "max_abs": 3285348.012798071
+      }
+    },
+    {
+      "scheme": "DonorCell",
+      "kind": "exchange_step",
+      "coarse": "primary/tide_top-l4-dt60",
+      "fine": "primary/tide_top-l4-dt30",
+      "same_cell_layer_layout": true,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          15163.438846468925,
+          -14637.392990112305,
+          -526.0458514988422
+        ],
+        "salt_psum3": [
+          454903.1654205322,
+          -439121.78999328613,
+          -15781.375543117523
+        ],
+        "dye_kg": [
+          0.007227299237737128,
+          -0.0025124657162063357,
+          -0.005728240845883192
+        ]
+      },
+      "common_times": 1492,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 9331.395459372463,
+          "max_abs": 27058.908667564392
+        },
+        "salt_psum3": {
+          "rms": 279941.8637819597,
+          "max_abs": 811767.260269165
+        },
+        "dye_kg": {
+          "rms": 0.004158102606751101,
+          "max_abs": 0.01547768356267909
+        }
+      },
+      "raw_field_difference": {
+        "gate_volume_m3": {
+          "rms": 38.19485237026458,
+          "max_abs": 141.27185482205823
+        },
+        "gate_salt_psum3": {
+          "rms": 1145.8455711091606,
+          "max_abs": 4238.155644983053
+        },
+        "gate_dye_kg": {
+          "rms": 0.002374790348294108,
+          "max_abs": 0.016704519301740106
+        },
+        "gate_face_velocity_ms": {
+          "rms": 0.0010379809032680521,
+          "max_abs": 0.003007489247779327
+        },
+        "gate_face_flow_m3s": {
+          "rms": 5.17982625346024,
+          "max_abs": 15.008817002589183
+        }
+      },
+      "cumulative_port_difference": {
+        "rms": 132847.1728171362,
+        "max_abs": 919142.146374464
+      }
+    },
+    {
+      "scheme": "DonorCell",
+      "kind": "exchange_step",
+      "coarse": "primary/tide_top-l8-dt120",
+      "fine": "primary/tide_top-l8-dt60",
+      "same_cell_layer_layout": true,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          64396.348381876945,
+          -70531.8302936554,
+          6135.481915265322
+        ],
+        "salt_psum3": [
+          1931890.4514274597,
+          -2115954.908996582,
+          184064.45745944977
+        ],
+        "dye_kg": [
+          0.03041665259789106,
+          -0.006762040103058808,
+          -0.02538461420331828
+        ]
+      },
+      "common_times": 747,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 35968.765792074824,
+          "max_abs": 100088.34828567505
+        },
+        "salt_psum3": {
+          "rms": 1079062.973763829,
+          "max_abs": 3002650.4487457275
+        },
+        "dye_kg": {
+          "rms": 0.016082291939528853,
+          "max_abs": 0.05802378207894776
+        }
+      },
+      "raw_field_difference": {
+        "gate_volume_m3": {
+          "rms": 59.33443383908467,
+          "max_abs": 501.3705729432404
+        },
+        "gate_salt_psum3": {
+          "rms": 1780.0330151704675,
+          "max_abs": 15041.117188028991
+        },
+        "gate_dye_kg": {
+          "rms": 0.004602656320891411,
+          "max_abs": 0.03223305554093647
+        },
+        "gate_face_velocity_ms": {
+          "rms": 0.0038765046419202854,
+          "max_abs": 0.00992054857313486
+        },
+        "gate_face_flow_m3s": {
+          "rms": 9.672624633525393,
+          "max_abs": 24.752376267605797
+        }
+      },
+      "cumulative_port_difference": {
+        "rms": 508508.6845424259,
+        "max_abs": 3247706.181162834
+      }
+    },
+    {
+      "scheme": "DonorCell",
+      "kind": "exchange_step",
+      "coarse": "primary/tide_top-l8-dt60",
+      "fine": "primary/tide_top-l8-dt30",
+      "same_cell_layer_layout": true,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          14578.168966293335,
+          -14091.579585552216,
+          -486.5893903672695
+        ],
+        "salt_psum3": [
+          437345.0690612793,
+          -422747.3871307373,
+          -14597.681708335876
+        ],
+        "dye_kg": [
+          0.007156206554897793,
+          -0.00245981992205202,
+          -0.005654865946183918
+        ]
+      },
+      "common_times": 1492,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 9021.393025846124,
+          "max_abs": 25759.15059518814
+        },
+        "salt_psum3": {
+          "rms": 270641.79077282175,
+          "max_abs": 772774.5174407959
+        },
+        "dye_kg": {
+          "rms": 0.004054978981737212,
+          "max_abs": 0.015139631033832757
+        }
+      },
+      "raw_field_difference": {
+        "gate_volume_m3": {
+          "rms": 19.021261084990897,
+          "max_abs": 131.47797979437746
+        },
+        "gate_salt_psum3": {
+          "rms": 570.6378325513354,
+          "max_abs": 3944.3393935486674
+        },
+        "gate_dye_kg": {
+          "rms": 0.0011548129342227192,
+          "max_abs": 0.008149114042663719
+        },
+        "gate_face_velocity_ms": {
+          "rms": 0.0010035153797277548,
+          "max_abs": 0.002867408783639898
+        },
+        "gate_face_flow_m3s": {
+          "rms": 2.5040405464097613,
+          "max_abs": 7.154910411924249
+        }
+      },
+      "cumulative_port_difference": {
+        "rms": 128827.29840869378,
+        "max_abs": 882919.1468729973
+      }
+    },
+    {
+      "scheme": "DonorCell",
+      "kind": "layer_count",
+      "coarse": "primary/tide_top-l1-dt60",
+      "fine": "primary/tide_top-l2-dt60",
+      "same_cell_layer_layout": false,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          -15428.44433939457,
+          16081.516685962677,
+          -653.0723385363817
+        ],
+        "salt_psum3": [
+          -462853.3301925659,
+          482445.5001068115,
+          -19592.170158863068
+        ],
+        "dye_kg": [
+          0.05429144263231933,
+          -0.5288650253554898,
+          0.24687511557667108
+        ]
+      },
+      "common_times": 1492,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 6637.81179791494,
+          "max_abs": 18748.2384929657
+        },
+        "salt_psum3": {
+          "rms": 199134.35393788284,
+          "max_abs": 562447.1542816162
+        },
+        "dye_kg": {
+          "rms": 0.19470217255101396,
+          "max_abs": 0.5585753430850424
+        }
+      },
+      "raw_field_difference": {},
+      "cumulative_port_difference": {
+        "rms": 1921457.728937672,
+        "max_abs": 7599496.03967607
+      }
+    },
+    {
+      "scheme": "DonorCell",
+      "kind": "layer_count",
+      "coarse": "primary/tide_top-l2-dt60",
+      "fine": "primary/tide_top-l4-dt60",
+      "same_cell_layer_layout": false,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          -19767.26896893978,
+          20602.535184383392,
+          -835.2662234455347
+        ],
+        "salt_psum3": [
+          -593018.0690307617,
+          618076.0558624268,
+          -25057.986703395844
+        ],
+        "dye_kg": [
+          -0.18637967123987487,
+          -0.5129099941752031,
+          0.24026681079682533
+        ]
+      },
+      "common_times": 1492,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 8290.566264040037,
+          "max_abs": 23556.843615055084
+        },
+        "salt_psum3": {
+          "rms": 248716.98792075488,
+          "max_abs": 706705.3087768555
+        },
+        "dye_kg": {
+          "rms": 0.15153953130632394,
+          "max_abs": 0.5139831642114334
+        }
+      },
+      "raw_field_difference": {},
+      "cumulative_port_difference": {
+        "rms": 2033333.367357991,
+        "max_abs": 8401416.625637412
+      }
+    },
+    {
+      "scheme": "DonorCell",
+      "kind": "layer_count",
+      "coarse": "primary/tide_top-l4-dt60",
+      "fine": "primary/tide_top-l8-dt60",
+      "same_cell_layer_layout": false,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          -21045.778479337692,
+          21937.83638906479,
+          -892.057903110981
+        ],
+        "salt_psum3": [
+          -631373.3544425964,
+          658135.0913085938,
+          -26761.737092018127
+        ],
+        "dye_kg": [
+          -0.11084784947283133,
+          0.11850467166940248,
+          0.01946076519533335
+        ]
+      },
+      "common_times": 1492,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 8277.98486820935,
+          "max_abs": 24162.87651824951
+        },
+        "salt_psum3": {
+          "rms": 248339.54604681485,
+          "max_abs": 724886.2951965332
+        },
+        "dye_kg": {
+          "rms": 0.06795886358569653,
+          "max_abs": 0.1672765804865346
+        }
+      },
+      "raw_field_difference": {},
+      "cumulative_port_difference": {
+        "rms": 1216944.9239088146,
+        "max_abs": 5740450.38224113
+      }
+    },
+    {
+      "scheme": "DonorCell",
+      "kind": "layer_count",
+      "coarse": "primary/tide_bottom-l1-dt60",
+      "fine": "primary/tide_bottom-l2-dt60",
+      "same_cell_layer_layout": false,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          -15428.44433939457,
+          16081.516685962677,
+          -653.0723385363817
+        ],
+        "salt_psum3": [
+          -462853.3301925659,
+          482445.5001068115,
+          -19592.170158863068
+        ],
+        "dye_kg": [
+          -0.2668004551620129,
+          0.31337284502450125,
+          0.20402388490853696
+        ]
+      },
+      "common_times": 1492,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 6637.81179791494,
+          "max_abs": 18748.2384929657
+        },
+        "salt_psum3": {
+          "rms": 199134.35393788284,
+          "max_abs": 562447.1542816162
+        },
+        "dye_kg": {
+          "rms": 0.18729689958162285,
+          "max_abs": 0.4478715089117564
+        }
+      },
+      "raw_field_difference": {},
+      "cumulative_port_difference": {
+        "rms": 1921457.7289376722,
+        "max_abs": 7599496.03967607
+      }
+    },
+    {
+      "scheme": "DonorCell",
+      "kind": "layer_count",
+      "coarse": "primary/tide_bottom-l2-dt60",
+      "fine": "primary/tide_bottom-l4-dt60",
+      "same_cell_layer_layout": false,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          -19767.26896893978,
+          20602.535184383392,
+          -835.2662234455347
+        ],
+        "salt_psum3": [
+          -593018.0690307617,
+          618076.0558624268,
+          -25057.986703395844
+        ],
+        "dye_kg": [
+          -0.20635702898133346,
+          -0.22522711875515888,
+          0.43158414773616016
+        ]
+      },
+      "common_times": 1492,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 8290.566264040037,
+          "max_abs": 23556.843615055084
+        },
+        "salt_psum3": {
+          "rms": 248716.98792075488,
+          "max_abs": 706705.3087768555
+        },
+        "dye_kg": {
+          "rms": 0.2552493755077746,
+          "max_abs": 0.6445317494750356
+        }
+      },
+      "raw_field_difference": {},
+      "cumulative_port_difference": {
+        "rms": 2033333.3673579928,
+        "max_abs": 8401416.625637412
+      }
+    },
+    {
+      "scheme": "DonorCell",
+      "kind": "layer_count",
+      "coarse": "primary/tide_bottom-l4-dt60",
+      "fine": "primary/tide_bottom-l8-dt60",
+      "same_cell_layer_layout": false,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          -21045.778479337692,
+          21937.83638906479,
+          -892.057903110981
+        ],
+        "salt_psum3": [
+          -631373.3544425964,
+          658135.0913085938,
+          -26761.737092018127
+        ],
+        "dye_kg": [
+          0.05629436875237381,
+          -0.5692310611007354,
+          0.5129366923487311
+        ]
+      },
+      "common_times": 1492,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 8277.98486820935,
+          "max_abs": 24162.87651824951
+        },
+        "salt_psum3": {
+          "rms": 248339.54604681485,
+          "max_abs": 724886.2951965332
+        },
+        "dye_kg": {
+          "rms": 0.2609231129724452,
+          "max_abs": 0.5832231477055938
+        }
+      },
+      "raw_field_difference": {},
+      "cumulative_port_difference": {
+        "rms": 1216944.9239088183,
+        "max_abs": 5740450.38224113
+      }
+    },
+    {
+      "scheme": "DonorCell",
+      "kind": "layer_count",
+      "coarse": "primary/still_homogeneous-l1-dt60",
+      "fine": "primary/still_homogeneous-l2-dt60",
+      "same_cell_layer_layout": false,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "salt_psum3": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dye_kg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "common_times": 61,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 0.0,
+          "max_abs": 0.0
+        },
+        "salt_psum3": {
+          "rms": 0.0,
+          "max_abs": 0.0
+        },
+        "dye_kg": {
+          "rms": 0.0,
+          "max_abs": 0.0
+        }
+      },
+      "raw_field_difference": {},
+      "cumulative_port_difference": {
+        "rms": 0.0,
+        "max_abs": 0.0
+      }
+    },
+    {
+      "scheme": "DonorCell",
+      "kind": "layer_count",
+      "coarse": "primary/still_homogeneous-l2-dt60",
+      "fine": "primary/still_homogeneous-l4-dt60",
+      "same_cell_layer_layout": false,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "salt_psum3": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dye_kg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "common_times": 61,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 0.0,
+          "max_abs": 0.0
+        },
+        "salt_psum3": {
+          "rms": 0.0,
+          "max_abs": 0.0
+        },
+        "dye_kg": {
+          "rms": 0.0,
+          "max_abs": 0.0
+        }
+      },
+      "raw_field_difference": {},
+      "cumulative_port_difference": {
+        "rms": 0.0,
+        "max_abs": 0.0
+      }
+    },
+    {
+      "scheme": "DonorCell",
+      "kind": "layer_count",
+      "coarse": "primary/still_homogeneous-l4-dt60",
+      "fine": "primary/still_homogeneous-l8-dt60",
+      "same_cell_layer_layout": false,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "salt_psum3": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dye_kg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "common_times": 61,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 0.0,
+          "max_abs": 0.0
+        },
+        "salt_psum3": {
+          "rms": 0.0,
+          "max_abs": 0.0
+        },
+        "dye_kg": {
+          "rms": 0.0,
+          "max_abs": 0.0
+        }
+      },
+      "raw_field_difference": {},
+      "cumulative_port_difference": {
+        "rms": 0.0,
+        "max_abs": 0.0
+      }
+    },
+    {
+      "scheme": "DonorCell",
+      "kind": "layer_count",
+      "coarse": "primary/still_stratified-l2-dt60",
+      "fine": "primary/still_stratified-l4-dt60",
+      "same_cell_layer_layout": false,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "salt_psum3": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dye_kg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "common_times": 61,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 0.0,
+          "max_abs": 0.0
+        },
+        "salt_psum3": {
+          "rms": 0.0,
+          "max_abs": 0.0
+        },
+        "dye_kg": {
+          "rms": 0.0,
+          "max_abs": 0.0
+        }
+      },
+      "raw_field_difference": {},
+      "cumulative_port_difference": {
+        "rms": 0.0,
+        "max_abs": 0.0
+      }
+    },
+    {
+      "scheme": "DonorCell",
+      "kind": "layer_count",
+      "coarse": "primary/still_stratified-l4-dt60",
+      "fine": "primary/still_stratified-l8-dt60",
+      "same_cell_layer_layout": false,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "salt_psum3": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dye_kg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "common_times": 61,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 0.0,
+          "max_abs": 0.0
+        },
+        "salt_psum3": {
+          "rms": 0.0,
+          "max_abs": 0.0
+        },
+        "dye_kg": {
+          "rms": 0.0,
+          "max_abs": 0.0
+        }
+      },
+      "raw_field_difference": {},
+      "cumulative_port_difference": {
+        "rms": 0.0,
+        "max_abs": 0.0
+      }
+    },
+    {
+      "scheme": "DonorCell",
+      "kind": "layer_count",
+      "coarse": "primary/density_exchange-l2-dt60",
+      "fine": "primary/density_exchange-l4-dt60",
+      "same_cell_layer_layout": false,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          -936039.7879203558,
+          940419.9287405014,
+          -4380.140821829438
+        ],
+        "salt_psum3": [
+          222110005.25670242,
+          -208276473.44555664,
+          -13833531.810940742
+        ],
+        "dye_kg": [
+          -9.839082193462228e-05,
+          0.00011099923220569963,
+          -1.2608410269112803e-05
+        ]
+      },
+      "common_times": 747,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 302090.89271852106,
+          "max_abs": 1095146.3435792923
+        },
+        "salt_psum3": {
+          "rms": 172429202.589856,
+          "max_abs": 280259410.82502747
+        },
+        "dye_kg": {
+          "rms": 4.756015432830185,
+          "max_abs": 21.59282348590952
+        }
+      },
+      "raw_field_difference": {},
+      "cumulative_port_difference": {
+        "rms": 234563899.58287323,
+        "max_abs": 702379238.5195398
+      }
+    },
+    {
+      "scheme": "DonorCell",
+      "kind": "layer_count",
+      "coarse": "primary/density_exchange-l4-dt60",
+      "fine": "primary/density_exchange-l8-dt60",
+      "same_cell_layer_layout": false,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          1502525.8675304651,
+          -1546116.783911705,
+          43590.916382044554
+        ],
+        "salt_psum3": [
+          212649645.59794998,
+          -219705159.87994385,
+          7055514.2819571495
+        ],
+        "dye_kg": [
+          0.0,
+          2.842170943040401e-14,
+          1.6607663176953124e-18
+        ]
+      },
+      "common_times": 747,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 740698.3770645149,
+          "max_abs": 2148514.669669628
+        },
+        "salt_psum3": {
+          "rms": 127594810.04127775,
+          "max_abs": 251468911.713974
+        },
+        "dye_kg": {
+          "rms": 2.139494218785184,
+          "max_abs": 11.08516205748597
+        }
+      },
+      "raw_field_difference": {},
+      "cumulative_port_difference": {
+        "rms": 220945445.80107856,
+        "max_abs": 650020139.8595676
+      }
+    },
+    {
+      "scheme": "DonorCell",
+      "kind": "exchange_step",
+      "coarse": "primary/tide_mixing-l4-dt60",
+      "fine": "primary/tide_mixing-l4-dt30",
+      "same_cell_layer_layout": true,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          15163.438846468925,
+          -14637.392990112305,
+          -526.0458514988422
+        ],
+        "salt_psum3": [
+          454903.1654205322,
+          -439121.78999328613,
+          -15781.375543117523
+        ],
+        "dye_kg": [
+          0.007242180784199803,
+          -0.0021679163793475453,
+          -0.005757886541573498
+        ]
+      },
+      "common_times": 1492,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 9331.395459372463,
+          "max_abs": 27058.908667564392
+        },
+        "salt_psum3": {
+          "rms": 279941.8637819597,
+          "max_abs": 811767.260269165
+        },
+        "dye_kg": {
+          "rms": 0.004158770263075495,
+          "max_abs": 0.015818404402923036
+        }
+      },
+      "raw_field_difference": {
+        "gate_volume_m3": {
+          "rms": 38.19485237026458,
+          "max_abs": 141.27185482205823
+        },
+        "gate_salt_psum3": {
+          "rms": 1145.8455711091606,
+          "max_abs": 4238.155644983053
+        },
+        "gate_dye_kg": {
+          "rms": 0.0017281456289115567,
+          "max_abs": 0.00948000185399378
+        },
+        "gate_face_velocity_ms": {
+          "rms": 0.0010379809032680521,
+          "max_abs": 0.003007489247779327
+        },
+        "gate_face_flow_m3s": {
+          "rms": 5.17982625346024,
+          "max_abs": 15.008817002589183
+        }
+      },
+      "cumulative_port_difference": {
+        "rms": 132847.1728171362,
+        "max_abs": 919142.146374464
+      }
+    },
+    {
+      "scheme": "DonorCell",
+      "kind": "exchange_step",
+      "coarse": "primary/tide_top-l4-dt30",
+      "fine": "refinement/tide_dt15-l4-dt15",
+      "same_cell_layer_layout": true,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          3309.629056930542,
+          -3348.5280928611755,
+          38.8990304172039
+        ],
+        "salt_psum3": [
+          99288.87162780762,
+          -100455.8424987793,
+          1166.9709162712097
+        ],
+        "dye_kg": [
+          0.002727789835269334,
+          0.000376358839295321,
+          -0.0036731193517027805
+        ]
+      },
+      "common_times": 2982,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 2112.1655713129994,
+          "max_abs": 5969.427885055542
+        },
+        "salt_psum3": {
+          "rms": 63364.96713771212,
+          "max_abs": 179082.83628845215
+        },
+        "dye_kg": {
+          "rms": 0.0012507516052675841,
+          "max_abs": 0.005290791888640456
+        }
+      },
+      "raw_field_difference": {
+        "gate_volume_m3": {
+          "rms": 8.175860741906781,
+          "max_abs": 37.40339590329677
+        },
+        "gate_salt_psum3": {
+          "rms": 245.27582225624002,
+          "max_abs": 1122.1018774956465
+        },
+        "gate_dye_kg": {
+          "rms": 0.0005582879481660166,
+          "max_abs": 0.003923008622622071
+        },
+        "gate_face_velocity_ms": {
+          "rms": 0.0002430622598172005,
+          "max_abs": 0.0006456307552209078
+        },
+        "gate_face_flow_m3s": {
+          "rms": 1.2131234142693013,
+          "max_abs": 3.221354058847794
+        }
+      },
+      "cumulative_port_difference": {
+        "rms": 30387.261057197677,
+        "max_abs": 202564.74629831314
+      }
+    },
+    {
+      "scheme": "DonorCell",
+      "kind": "exchange_step",
+      "coarse": "primary/tide_dx-l4-dt60",
+      "fine": "refinement/tide_dx250-l4-dt30",
+      "same_cell_layer_layout": true,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          15061.367914438248,
+          -15455.111236572266,
+          393.743321955204
+        ],
+        "salt_psum3": [
+          451841.0374908447,
+          -463653.3372955322,
+          11812.299656391144
+        ],
+        "dye_kg": [
+          0.004082700153239749,
+          -0.001396596000656558,
+          -0.0030853044843581756
+        ]
+      },
+      "common_times": 1492,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 9217.473040337762,
+          "max_abs": 26638.02553987503
+        },
+        "salt_psum3": {
+          "rms": 276524.19121166057,
+          "max_abs": 799140.7663726807
+        },
+        "dye_kg": {
+          "rms": 0.0024276707386577806,
+          "max_abs": 0.01191945472997702
+        }
+      },
+      "raw_field_difference": {
+        "gate_volume_m3": {
+          "rms": 19.959020734951153,
+          "max_abs": 99.34528715419583
+        },
+        "gate_salt_psum3": {
+          "rms": 598.770622046977,
+          "max_abs": 2980.3586146384478
+        },
+        "gate_dye_kg": {
+          "rms": 0.0017758781019582975,
+          "max_abs": 0.01181611454789433
+        },
+        "gate_face_velocity_ms": {
+          "rms": 0.0010167705049113776,
+          "max_abs": 0.003134218223091033
+        },
+        "gate_face_flow_m3s": {
+          "rms": 5.073763619855292,
+          "max_abs": 15.625325753415154
+        }
+      },
+      "cumulative_port_difference": {
+        "rms": 129646.03471304823,
+        "max_abs": 849972.152381897
+      }
+    },
+    {
+      "scheme": "DonorCell",
+      "kind": "exchange_step",
+      "coarse": "refinement/tide_dx250-l4-dt30",
+      "fine": "fine_grid/tide_dx250-l4-dt15",
+      "same_cell_layer_layout": true,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          3750.209845304489,
+          -3551.800397872925,
+          -198.40944781899452
+        ],
+        "salt_psum3": [
+          112506.29528045654,
+          -106554.01167297363,
+          -5952.283432006836
+        ],
+        "dye_kg": [
+          0.0013981229901300907,
+          -0.00022346691748520442,
+          -0.0014127695586694244
+        ]
+      },
+      "common_times": 2982,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 2340.4269721359724,
+          "max_abs": 6776.166494369507
+        },
+        "salt_psum3": {
+          "rms": 70212.80916115965,
+          "max_abs": 203284.9945678711
+        },
+        "dye_kg": {
+          "rms": 0.0006622881174331358,
+          "max_abs": 0.0037583009725778993
+        }
+      },
+      "raw_field_difference": {
+        "gate_volume_m3": {
+          "rms": 5.648718733084154,
+          "max_abs": 27.563681148691103
+        },
+        "gate_salt_psum3": {
+          "rms": 169.46156199511967,
+          "max_abs": 826.9104347229004
+        },
+        "gate_dye_kg": {
+          "rms": 0.0004543854785595028,
+          "max_abs": 0.0029428185275173213
+        },
+        "gate_face_velocity_ms": {
+          "rms": 0.00026665117237924696,
+          "max_abs": 0.0008576523622116639
+        },
+        "gate_face_flow_m3s": {
+          "rms": 1.3306865009832023,
+          "max_abs": 4.275556475253296
+        }
+      },
+      "cumulative_port_difference": {
+        "rms": 33401.636698839764,
+        "max_abs": 236960.14649057388
+      }
+    },
+    {
+      "scheme": "DonorCell",
+      "kind": "exchange_step",
+      "coarse": "refinement/tide_dx125-l4-dt60",
+      "fine": "refinement/tide_dx125-l4-dt30",
+      "same_cell_layer_layout": true,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          -962870.2106012106,
+          998020.8881950378,
+          -35150.67759954929
+        ],
+        "salt_psum3": [
+          -28886106.31799698,
+          29940626.646087646,
+          -1054520.3279738426
+        ],
+        "dye_kg": [
+          3.4781653940891775,
+          5.312161132668874,
+          -8.992739342632163
+        ]
+      },
+      "common_times": 1492,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 424755.87725454976,
+          "max_abs": 1229559.6412744522
+        },
+        "salt_psum3": {
+          "rms": 12742676.317635728,
+          "max_abs": 36886789.2381897
+        },
+        "dye_kg": {
+          "rms": 2.862740256315773,
+          "max_abs": 8.992739342632163
+        }
+      },
+      "raw_field_difference": {
+        "gate_volume_m3": {
+          "rms": 45651.37003014094,
+          "max_abs": 297903.49565561867
+        },
+        "gate_salt_psum3": {
+          "rms": 1369541.1009042293,
+          "max_abs": 8937104.869668378
+        },
+        "gate_dye_kg": {
+          "rms": 0.3096588137318545,
+          "max_abs": 2.005397499327205
+        },
+        "gate_face_velocity_ms": {
+          "rms": 0.05572280607760057,
+          "max_abs": 0.27700647026062397
+        },
+        "gate_face_flow_m3s": {
+          "rms": 279.1553541554817,
+          "max_abs": 1446.2766463521627
+        }
+      },
+      "cumulative_port_difference": {
+        "rms": 697437180.9435486,
+        "max_abs": 2253549344.9927855
+      }
+    },
+    {
+      "scheme": "DonorCell",
+      "kind": "exchange_step",
+      "coarse": "refinement/tide_dx125-l4-dt30",
+      "fine": "fine_grid/tide_dx125-l4-dt15",
+      "same_cell_layer_layout": true,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          983235.2761728764,
+          -1016492.4421153069,
+          33257.16594570875
+        ],
+        "salt_psum3": [
+          29497058.28515625,
+          -30494773.264068604,
+          997714.9783649445
+        ],
+        "dye_kg": [
+          -3.4762985708078404,
+          -5.3128837039156505,
+          8.991436313693399
+        ]
+      },
+      "common_times": 2982,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 424441.0151350217,
+          "max_abs": 1229181.7298765182
+        },
+        "salt_psum3": {
+          "rms": 12733230.454052456,
+          "max_abs": 36875451.896240234
+        },
+        "dye_kg": {
+          "rms": 2.8606900485525415,
+          "max_abs": 8.991436313693399
+        }
+      },
+      "raw_field_difference": {
+        "gate_volume_m3": {
+          "rms": 45634.56820497869,
+          "max_abs": 297883.1545012255
+        },
+        "gate_salt_psum3": {
+          "rms": 1369037.0461493596,
+          "max_abs": 8936494.635036713
+        },
+        "gate_dye_kg": {
+          "rms": 0.3102844201370768,
+          "max_abs": 2.0060963206416025
+        },
+        "gate_face_velocity_ms": {
+          "rms": 0.05562303110428903,
+          "max_abs": 0.27464289757875915
+        },
+        "gate_face_flow_m3s": {
+          "rms": 278.55666959402026,
+          "max_abs": 1434.012160523058
+        }
+      },
+      "cumulative_port_difference": {
+        "rms": 697066019.9570478,
+        "max_abs": 2253440906.8487024
+      }
+    },
+    {
+      "scheme": "DonorCell",
+      "kind": "exchange_step",
+      "coarse": "fine_grid/tide_dx125-l4-dt15",
+      "fine": "fine_grid/tide_dx125-l4-dt7.5",
+      "same_cell_layer_layout": true,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          957.8127769231796,
+          -862.7615303993225,
+          -95.05126087367535
+        ],
+        "salt_psum3": [
+          28734.383392333984,
+          -25882.84490966797,
+          -2851.5378255844116
+        ],
+        "dye_kg": [
+          0.00023154682968040685,
+          0.00014812793678053993,
+          -0.00041655570186094337
+        ]
+      },
+      "common_times": 5963,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 585.9316812474833,
+          "max_abs": 1724.9024515151978
+        },
+        "salt_psum3": {
+          "rms": 17577.950432833022,
+          "max_abs": 51747.07261657715
+        },
+        "dye_kg": {
+          "rms": 0.00012971346991704063,
+          "max_abs": 0.000702357035180512
+        }
+      },
+      "raw_field_difference": {
+        "gate_volume_m3": {
+          "rms": 0.8188308791815998,
+          "max_abs": 5.521651016315445
+        },
+        "gate_salt_psum3": {
+          "rms": 24.564926373000777,
+          "max_abs": 165.64953061938286
+        },
+        "gate_dye_kg": {
+          "rms": 8.887927163413706e-05,
+          "max_abs": 0.0005029908398173077
+        },
+        "gate_face_velocity_ms": {
+          "rms": 6.891270564141576e-05,
+          "max_abs": 0.0002442420012436011
+        },
+        "gate_face_flow_m3s": {
+          "rms": 0.3439177866462371,
+          "max_abs": 1.2146291974887617
+        }
+      },
+      "cumulative_port_difference": {
+        "rms": 8746.54693340896,
+        "max_abs": 65416.8933467865
+      }
+    },
+    {
+      "scheme": "DonorCell",
+      "kind": "exchange_step",
+      "coarse": "primary/density_exchange-l2-dt60",
+      "fine": "refinement/density_exchange-l2-dt30",
+      "same_cell_layer_layout": true,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          24481.77661526203,
+          -28946.40344762802,
+          4464.62683069706
+        ],
+        "salt_psum3": [
+          635059.9921417236,
+          -767985.3846130371,
+          132925.39243507385
+        ],
+        "dye_kg": [
+          -1.3169339668871001e-05,
+          1.485724325789306e-05,
+          -1.68790368521871e-06
+        ]
+      },
+      "common_times": 747,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 12311.475163363915,
+          "max_abs": 35558.03961467743
+        },
+        "salt_psum3": {
+          "rms": 343406.69727771974,
+          "max_abs": 995814.4069213867
+        },
+        "dye_kg": {
+          "rms": 0.0029693731935924368,
+          "max_abs": 0.018709628777628495
+        }
+      },
+      "raw_field_difference": {
+        "gate_volume_m3": {
+          "rms": 1620.7102615870178,
+          "max_abs": 9264.141019200906
+        },
+        "gate_salt_psum3": {
+          "rms": 44311.49579956888,
+          "max_abs": 292163.42100557685
+        },
+        "gate_dye_kg": {
+          "rms": 0.0009341076657244689,
+          "max_abs": 0.012939579777887143
+        },
+        "gate_face_velocity_ms": {
+          "rms": 0.0019856604765076083,
+          "max_abs": 0.013024454277100861
+        },
+        "gate_face_flow_m3s": {
+          "rms": 24.022604185135926,
+          "max_abs": 651.7568609051573
+        }
+      },
+      "cumulative_port_difference": {
+        "rms": 142183.8216275841,
+        "max_abs": 882593.3659858704
+      }
+    },
+    {
+      "scheme": "DonorCell",
+      "kind": "exchange_step",
+      "coarse": "refinement/density_exchange-l2-dt30",
+      "fine": "refinement/density_exchange-l2-dt15",
+      "same_cell_layer_layout": true,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          5067.36322593689,
+          -5711.572500705719,
+          644.2092742919922
+        ],
+        "salt_psum3": [
+          138491.85425567627,
+          -159552.646484375,
+          21060.792714595795
+        ],
+        "dye_kg": [
+          -2.409780339685715e-06,
+          2.7186993065697607e-06,
+          -3.089188008326115e-07
+        ]
+      },
+      "common_times": 1492,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 2397.2077140783513,
+          "max_abs": 6717.696105360985
+        },
+        "salt_psum3": {
+          "rms": 66876.7441479236,
+          "max_abs": 194298.69116592407
+        },
+        "dye_kg": {
+          "rms": 0.0021181777873443166,
+          "max_abs": 0.011226769642661338
+        }
+      },
+      "raw_field_difference": {
+        "gate_volume_m3": {
+          "rms": 415.9464363945533,
+          "max_abs": 4106.368695548666
+        },
+        "gate_salt_psum3": {
+          "rms": 11634.603340429856,
+          "max_abs": 127035.46801793575
+        },
+        "gate_dye_kg": {
+          "rms": 0.0005797171486916374,
+          "max_abs": 0.007070175493055331
+        },
+        "gate_face_velocity_ms": {
+          "rms": 0.0007398865542440711,
+          "max_abs": 0.006811780125009048
+        },
+        "gate_face_flow_m3s": {
+          "rms": 16.525015873797397,
+          "max_abs": 1196.491030546768
+        }
+      },
+      "cumulative_port_difference": {
+        "rms": 28700.851439381142,
+        "max_abs": 174137.0272781849
+      }
+    },
+    {
+      "scheme": "DonorCell",
+      "kind": "native_courant",
+      "coarse": "refinement/tide_dx125-l4-dt30",
+      "fine": "fine_cfl/tide_dx125-l4-dt30",
+      "same_cell_layer_layout": true,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          979161.4679547548,
+          -1012950.0056200027,
+          33788.53766694665
+        ],
+        "salt_psum3": [
+          29374844.03863907,
+          -30388500.16874695,
+          1013656.1299991608
+        ],
+        "dye_kg": [
+          -3.4750505669642893,
+          -5.310101547837961,
+          8.987353065754093
+        ]
+      },
+      "common_times": 2982,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 424421.34884642245,
+          "max_abs": 1229287.5755844116
+        },
+        "salt_psum3": {
+          "rms": 12732640.465391867,
+          "max_abs": 36878627.26737976
+        },
+        "dye_kg": {
+          "rms": 2.8592903142497064,
+          "max_abs": 8.987353065754093
+        }
+      },
+      "raw_field_difference": {
+        "gate_volume_m3": {
+          "rms": 45634.57330702564,
+          "max_abs": 297889.6847829093
+        },
+        "gate_salt_psum3": {
+          "rms": 1369037.199210771,
+          "max_abs": 8936690.54348698
+        },
+        "gate_dye_kg": {
+          "rms": 0.3100039200069408,
+          "max_abs": 2.005171826242794
+        },
+        "gate_face_velocity_ms": {
+          "rms": 0.05562349689323163,
+          "max_abs": 0.2752057030878339
+        },
+        "gate_face_flow_m3s": {
+          "rms": 278.55895828046687,
+          "max_abs": 1436.4928958226153
+        }
+      },
+      "cumulative_port_difference": {
+        "rms": 697067092.4714398,
+        "max_abs": 2253471355.92055
+      }
+    },
+    {
+      "scheme": "DonorCell",
+      "kind": "native_courant",
+      "coarse": "fine_grid/tide_dx125-l4-dt15",
+      "fine": "fine_cfl/tide_dx125-l4-dt15",
+      "same_cell_layer_layout": true,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          -166.7974874973297,
+          6.157334327697754,
+          160.64015637338161
+        ],
+        "salt_psum3": [
+          -5003.924705505371,
+          184.7203826904297,
+          4819.204677581787
+        ],
+        "dye_kg": [
+          0.0016038337026572647,
+          0.0026029167917807072,
+          -0.004313860726341545
+        ]
+      },
+      "common_times": 5963,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 62.25526061421714,
+          "max_abs": 237.04643154144287
+        },
+        "salt_psum3": {
+          "rms": 1867.6578193441746,
+          "max_abs": 7111.393203735352
+        },
+        "dye_kg": {
+          "rms": 0.001393560783845128,
+          "max_abs": 0.004313860726341545
+        }
+      },
+      "raw_field_difference": {
+        "gate_volume_m3": {
+          "rms": 2.387372029248838,
+          "max_abs": 23.184266654308885
+        },
+        "gate_salt_psum3": {
+          "rms": 71.62116086873783,
+          "max_abs": 695.5279995687306
+        },
+        "gate_dye_kg": {
+          "rms": 0.0003576066406089185,
+          "max_abs": 0.0018478207552754533
+        },
+        "gate_face_velocity_ms": {
+          "rms": 5.956019673061261e-05,
+          "max_abs": 0.0002655992719663852
+        },
+        "gate_face_flow_m3s": {
+          "rms": 0.2976993145380571,
+          "max_abs": 1.3721163354329917
+        }
+      },
+      "cumulative_port_difference": {
+        "rms": 2683.1745555275907,
+        "max_abs": 19458.206005215645
+      }
+    },
+    {
+      "scheme": "DonorCell",
+      "kind": "cell_length",
+      "coarse": "primary/tide_top-l4-dt60",
+      "fine": "primary/tide_dx-l4-dt60",
+      "same_cell_layer_layout": false,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          -3699.9537957906723,
+          3661.5762877464294,
+          38.37750896811485
+        ],
+        "salt_psum3": [
+          -110998.61389541626,
+          109847.28845214844,
+          1151.3252692222595
+        ],
+        "dye_kg": [
+          -7.465560674765365,
+          -7.345900150128741,
+          15.447391113029823
+        ]
+      },
+      "common_times": 1492,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 2904.1666696634384,
+          "max_abs": 6775.848077774048
+        },
+        "salt_psum3": {
+          "rms": 87125.00008948159,
+          "max_abs": 203275.44258117676
+        },
+        "dye_kg": {
+          "rms": 6.017925764752929,
+          "max_abs": 15.447391113029823
+        }
+      },
+      "raw_field_difference": {},
+      "cumulative_port_difference": {
+        "rms": 69281.93157046095,
+        "max_abs": 351748.49579405785
+      }
+    },
+    {
+      "scheme": "DonorCell",
+      "kind": "cell_length",
+      "coarse": "primary/tide_dx-l4-dt60",
+      "fine": "refinement/tide_dx125-l4-dt60",
+      "same_cell_layer_layout": false,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          -874.9054039716721,
+          1824.7102670669556,
+          -949.8048586845398
+        ],
+        "salt_psum3": [
+          -26247.162128448486,
+          54741.308013916016,
+          -28494.14576625824
+        ],
+        "dye_kg": [
+          -3.683601667599562,
+          -4.597774215478356,
+          8.532009449072689
+        ]
+      },
+      "common_times": 1492,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 1221.9554511075742,
+          "max_abs": 3415.182042121887
+        },
+        "salt_psum3": {
+          "rms": 36658.66353345437,
+          "max_abs": 102455.4612121582
+        },
+        "dye_kg": {
+          "rms": 2.886241000389295,
+          "max_abs": 8.532009449072689
+        }
+      },
+      "raw_field_difference": {},
+      "cumulative_port_difference": {
+        "rms": 51785.87792394155,
+        "max_abs": 288140.990016222
+      }
+    },
+    {
+      "scheme": "DonorCell",
+      "kind": "cell_length",
+      "coarse": "primary/tide_top-l4-dt30",
+      "fine": "refinement/tide_dx250-l4-dt30",
+      "same_cell_layer_layout": false,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          -3802.02472782135,
+          2843.8580412864685,
+          958.1666824221611
+        ],
+        "salt_psum3": [
+          -114060.74182510376,
+          85315.74114990234,
+          28745.000468730927
+        ],
+        "dye_kg": [
+          -7.468705273849863,
+          -7.344784280413191,
+          15.450034049391348
+        ]
+      },
+      "common_times": 2982,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 2984.825006219509,
+          "max_abs": 7121.283326625824
+        },
+        "salt_psum3": {
+          "rms": 89544.7501854337,
+          "max_abs": 213638.49966430664
+        },
+        "dye_kg": {
+          "rms": 6.015173819777686,
+          "max_abs": 15.450034049391348
+        }
+      },
+      "raw_field_difference": {},
+      "cumulative_port_difference": {
+        "rms": 78842.13920577915,
+        "max_abs": 404973.35683977604
+      }
+    },
+    {
+      "scheme": "DonorCell",
+      "kind": "cell_length",
+      "coarse": "refinement/tide_dx250-l4-dt30",
+      "fine": "refinement/tide_dx125-l4-dt30",
+      "same_cell_layer_layout": false,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          -978806.4839196205,
+          1015300.7096986771,
+          -36494.22578018904
+        ],
+        "salt_psum3": [
+          -29364194.517616272,
+          30459021.291397095,
+          -1094826.773396492
+        ],
+        "dye_kg": [
+          -0.20951897366362449,
+          0.7157835131911741,
+          -0.45764458907511596
+        ]
+      },
+      "common_times": 2982,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 424423.7228506311,
+          "max_abs": 1229051.3844742775
+        },
+        "salt_psum3": {
+          "rms": 12732711.6855187,
+          "max_abs": 36871541.534088135
+        },
+        "dye_kg": {
+          "rms": 0.30350621639126474,
+          "max_abs": 0.7957062731432005
+        }
+      },
+      "raw_field_difference": {},
+      "cumulative_port_difference": {
+        "rms": 697078826.5467606,
+        "max_abs": 2253700585.6803436
+      }
+    },
+    {
+      "scheme": "DonorCell",
+      "kind": "cell_length",
+      "coarse": "refinement/tide_dt15-l4-dt15",
+      "fine": "fine_grid/tide_dx250-l4-dt15",
+      "same_cell_layer_layout": false,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          -3361.443939447403,
+          2640.5857362747192,
+          720.8582041859627
+        ],
+        "salt_psum3": [
+          -100843.31817245483,
+          79217.57197570801,
+          21625.74612045288
+        ],
+        "dye_kg": [
+          -7.470034940695002,
+          -7.345384106169972,
+          15.452294399184382
+        ]
+      },
+      "common_times": 5963,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 2811.0810437925797,
+          "max_abs": 6503.985662937164
+        },
+        "salt_psum3": {
+          "rms": 84332.43131358265,
+          "max_abs": 195119.56997680664
+        },
+        "dye_kg": {
+          "rms": 6.0154414576421935,
+          "max_abs": 15.452294399184382
+        }
+      },
+      "raw_field_difference": {},
+      "cumulative_port_difference": {
+        "rms": 76495.32627835663,
+        "max_abs": 392016.23923671246
+      }
+    },
+    {
+      "scheme": "DonorCell",
+      "kind": "cell_length",
+      "coarse": "fine_grid/tide_dx250-l4-dt15",
+      "fine": "fine_grid/tide_dx125-l4-dt15",
+      "same_cell_layer_layout": false,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          678.582407951355,
+          2360.0679812431335,
+          -3038.650386661291
+        ],
+        "salt_psum3": [
+          20357.472259521484,
+          70802.03900146484,
+          -91159.51159954071
+        ],
+        "dye_kg": [
+          -3.687215667461595,
+          -4.596876723806991,
+          8.535204494176952
+        ]
+      },
+      "common_times": 5963,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 1157.9771765882606,
+          "max_abs": 3083.7575319111347
+        },
+        "salt_psum3": {
+          "rms": 34739.31529655538,
+          "max_abs": 92512.72595739365
+        },
+        "dye_kg": {
+          "rms": 2.8838045288338168,
+          "max_abs": 8.535204494176952
+        }
+      },
+      "raw_field_difference": {},
+      "cumulative_port_difference": {
+        "rms": 66493.99138916738,
+        "max_abs": 366910.47128391266
+      }
+    },
+    {
+      "scheme": "DonorCell",
+      "kind": "boundary_tolerance",
+      "coarse": "primary/tide_top-l4-dt60",
+      "fine": "primary/tide_tolerance-l4-dt60",
+      "same_cell_layer_layout": true,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          -1.5185492038726807,
+          1.624359130859375,
+          -0.10580781102180481
+        ],
+        "salt_psum3": [
+          -45.55646514892578,
+          48.73051452636719,
+          -3.1742353439331055
+        ],
+        "dye_kg": [
+          -1.1976165179561349e-05,
+          -1.3917438296928708e-05,
+          2.6674142787896926e-05
+        ]
+      },
+      "common_times": 1492,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 0.714948047182006,
+          "max_abs": 2.0498099327087402
+        },
+        "salt_psum3": {
+          "rms": 21.44844261367852,
+          "max_abs": 61.494049072265625
+        },
+        "dye_kg": {
+          "rms": 9.100217278637849e-06,
+          "max_abs": 2.6709532448876416e-05
+        }
+      },
+      "raw_field_difference": {
+        "gate_volume_m3": {
+          "rms": 0.003932304869098991,
+          "max_abs": 0.029049169272184372
+        },
+        "gate_salt_psum3": {
+          "rms": 0.11796910763138486,
+          "max_abs": 0.8714746534824371
+        },
+        "gate_dye_kg": {
+          "rms": 1.1958811546177626e-06,
+          "max_abs": 6.092010348623944e-06
+        },
+        "gate_face_velocity_ms": {
+          "rms": 7.756957917166113e-08,
+          "max_abs": 1.9838731665777765e-07
+        },
+        "gate_face_flow_m3s": {
+          "rms": 0.0003871553098354323,
+          "max_abs": 0.0009896175200765356
+        }
+      },
+      "cumulative_port_difference": {
+        "rms": 223.1129947742982,
+        "max_abs": 844.1760491132736
+      }
+    },
+    {
+      "scheme": "LimitedLinearMinmod",
+      "kind": "exchange_step",
+      "coarse": "primary/tide_top-l1-dt120",
+      "fine": "primary/tide_top-l1-dt60",
+      "same_cell_layer_layout": true,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          72512.52802932262,
+          -79516.58455228806,
+          7004.056523531675
+        ],
+        "salt_psum3": [
+          2175375.8407936096,
+          -2385497.536468506,
+          210121.69571208954
+        ],
+        "dye_kg": [
+          0.0185674132867355,
+          -0.0009088214687222873,
+          -0.0179103811448158
+        ]
+      },
+      "common_times": 747,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 39461.249644244,
+          "max_abs": 113816.54881715775
+        },
+        "salt_psum3": {
+          "rms": 1183837.4893257474,
+          "max_abs": 3414496.464416504
+        },
+        "dye_kg": {
+          "rms": 0.00995636578049958,
+          "max_abs": 0.05066738315011943
+        }
+      },
+      "raw_field_difference": {
+        "gate_volume_m3": {
+          "rms": 473.6497052021019,
+          "max_abs": 1537.7253964953125
+        },
+        "gate_salt_psum3": {
+          "rms": 14209.49115607762,
+          "max_abs": 46131.76189482212
+        },
+        "gate_dye_kg": {
+          "rms": 0.0317028516972637,
+          "max_abs": 0.11084594612817433
+        },
+        "gate_face_velocity_ms": {
+          "rms": 0.004250702715341861,
+          "max_abs": 0.011230855729396048
+        },
+        "gate_face_flow_m3s": {
+          "rms": 84.8395641716518,
+          "max_abs": 224.2215262014263
+        }
+      },
+      "cumulative_port_difference": {
+        "rms": 552546.5307336187,
+        "max_abs": 3431730.493840933
+      }
+    },
+    {
+      "scheme": "LimitedLinearMinmod",
+      "kind": "exchange_step",
+      "coarse": "primary/tide_top-l1-dt60",
+      "fine": "primary/tide_top-l1-dt30",
+      "same_cell_layer_layout": true,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          16381.804935455322,
+          -15803.647117614746,
+          -578.1578235179186
+        ],
+        "salt_psum3": [
+          491454.1480140686,
+          -474109.4130706787,
+          -17344.73471879959
+        ],
+        "dye_kg": [
+          0.004070569719023531,
+          -0.0010860886250600998,
+          -0.0031123405311603847
+        ]
+      },
+      "common_times": 1492,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 9899.011183421919,
+          "max_abs": 29349.563457489014
+        },
+        "salt_psum3": {
+          "rms": 296970.3354994338,
+          "max_abs": 880486.9032592773
+        },
+        "dye_kg": {
+          "rms": 0.0025115455753694648,
+          "max_abs": 0.013115038636559717
+        }
+      },
+      "raw_field_difference": {
+        "gate_volume_m3": {
+          "rms": 157.71789751458303,
+          "max_abs": 577.506832530722
+        },
+        "gate_salt_psum3": {
+          "rms": 4731.5369254271545,
+          "max_abs": 17325.204974114895
+        },
+        "gate_dye_kg": {
+          "rms": 0.007950155631283123,
+          "max_abs": 0.02846615534083341
+        },
+        "gate_face_velocity_ms": {
+          "rms": 0.00110058687070134,
+          "max_abs": 0.003254078101414329
+        },
+        "gate_face_flow_m3s": {
+          "rms": 21.967182211988003,
+          "max_abs": 64.97405372719118
+        }
+      },
+      "cumulative_port_difference": {
+        "rms": 140080.03573614065,
+        "max_abs": 969950.9903805256
+      }
+    },
+    {
+      "scheme": "LimitedLinearMinmod",
+      "kind": "exchange_step",
+      "coarse": "primary/tide_top-l2-dt120",
+      "fine": "primary/tide_top-l2-dt60",
+      "same_cell_layer_layout": true,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          70044.141518116,
+          -76801.31593990326,
+          6757.1744202673435
+        ],
+        "salt_psum3": [
+          2101324.2456321716,
+          -2304039.4780578613,
+          202715.23261404037
+        ],
+        "dye_kg": [
+          0.01776092922130612,
+          -0.0023465688345236657,
+          -0.015872777891047463
+        ]
+      },
+      "common_times": 747,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 38453.125147852814,
+          "max_abs": 109885.64434194565
+        },
+        "salt_psum3": {
+          "rms": 1153593.7544347486,
+          "max_abs": 3296569.330093384
+        },
+        "dye_kg": {
+          "rms": 0.009671518338939991,
+          "max_abs": 0.04765085971927707
+        }
+      },
+      "raw_field_difference": {
+        "gate_volume_m3": {
+          "rms": 234.96637678951365,
+          "max_abs": 793.4380398336798
+        },
+        "gate_salt_psum3": {
+          "rms": 7048.991303694555,
+          "max_abs": 23803.141196250916
+        },
+        "gate_dye_kg": {
+          "rms": 0.02190784084680348,
+          "max_abs": 0.10770104161208316
+        },
+        "gate_face_velocity_ms": {
+          "rms": 0.004142889493547571,
+          "max_abs": 0.010853788140819824
+        },
+        "gate_face_flow_m3s": {
+          "rms": 41.34533817908982,
+          "max_abs": 108.3796574637779
+        }
+      },
+      "cumulative_port_difference": {
+        "rms": 539808.3638944358,
+        "max_abs": 3362601.403871298
+      }
+    },
+    {
+      "scheme": "LimitedLinearMinmod",
+      "kind": "exchange_step",
+      "coarse": "primary/tide_top-l2-dt60",
+      "fine": "primary/tide_top-l2-dt30",
+      "same_cell_layer_layout": true,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          15827.556611776352,
+          -15271.976744651794,
+          -555.5798628032207
+        ],
+        "salt_psum3": [
+          474826.69831848145,
+          -458159.302444458,
+          -16667.39588689804
+        ],
+        "dye_kg": [
+          0.003920227910821694,
+          -0.0012854927102479152,
+          -0.002871494362921112
+        ]
+      },
+      "common_times": 1492,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 9646.209783165572,
+          "max_abs": 28334.534409999847
+        },
+        "salt_psum3": {
+          "rms": 289386.2934971995,
+          "max_abs": 850036.0324707031
+        },
+        "dye_kg": {
+          "rms": 0.0024446685159141687,
+          "max_abs": 0.01228736838415223
+        }
+      },
+      "raw_field_difference": {
+        "gate_volume_m3": {
+          "rms": 77.84768036276145,
+          "max_abs": 293.67803755775094
+        },
+        "gate_salt_psum3": {
+          "rms": 2335.4304108610177,
+          "max_abs": 8810.341126292944
+        },
+        "gate_dye_kg": {
+          "rms": 0.005494037691091549,
+          "max_abs": 0.027524291765764985
+        },
+        "gate_face_velocity_ms": {
+          "rms": 0.0010727193574381628,
+          "max_abs": 0.003144540617513736
+        },
+        "gate_face_flow_m3s": {
+          "rms": 10.705867647762636,
+          "max_abs": 31.401641664659792
+        }
+      },
+      "cumulative_port_difference": {
+        "rms": 136775.09471677215,
+        "max_abs": 941850.911034584
+      }
+    },
+    {
+      "scheme": "LimitedLinearMinmod",
+      "kind": "exchange_step",
+      "coarse": "primary/tide_top-l4-dt120",
+      "fine": "primary/tide_top-l4-dt60",
+      "same_cell_layer_layout": true,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          67066.54820799828,
+          -73516.38837146759,
+          6449.840160623193
+        ],
+        "salt_psum3": [
+          2011996.4462242126,
+          -2205491.6512145996,
+          193495.2048139572
+        ],
+        "dye_kg": [
+          0.01671233783467141,
+          -0.003596389236446562,
+          -0.01399106840415243
+        ]
+      },
+      "common_times": 747,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 37199.94790829935,
+          "max_abs": 104981.49600124359
+        },
+        "salt_psum3": {
+          "rms": 1115998.4372495122,
+          "max_abs": 3149444.8801116943
+        },
+        "dye_kg": {
+          "rms": 0.009418346631067798,
+          "max_abs": 0.04521216678032758
+        }
+      },
+      "raw_field_difference": {
+        "gate_volume_m3": {
+          "rms": 116.98048891084623,
+          "max_abs": 488.96630019648
+        },
+        "gate_salt_psum3": {
+          "rms": 3509.4146673311334,
+          "max_abs": 14668.989006385207
+        },
+        "gate_dye_kg": {
+          "rms": 0.015064456935574093,
+          "max_abs": 0.1041091525429465
+        },
+        "gate_face_velocity_ms": {
+          "rms": 0.004008765431780481,
+          "max_abs": 0.010385748014192946
+        },
+        "gate_face_flow_m3s": {
+          "rms": 20.004311741439327,
+          "max_abs": 51.826139959246575
+        }
+      },
+      "cumulative_port_difference": {
+        "rms": 523338.0409818783,
+        "max_abs": 3285348.0125472546
+      }
+    },
+    {
+      "scheme": "LimitedLinearMinmod",
+      "kind": "exchange_step",
+      "coarse": "primary/tide_top-l4-dt60",
+      "fine": "primary/tide_top-l4-dt30",
+      "same_cell_layer_layout": true,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          15163.438844203949,
+          -14637.392994880676,
+          -526.045851662755
+        ],
+        "salt_psum3": [
+          454903.16525650024,
+          -439121.7895050049,
+          -15781.37555885315
+        ],
+        "dye_kg": [
+          0.0038207294968151118,
+          -0.0016301150304620649,
+          -0.0026555334077755788
+        ]
+      },
+      "common_times": 1492,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 9331.395459748384,
+          "max_abs": 27058.908674240112
+        },
+        "salt_psum3": {
+          "rms": 279941.86378979974,
+          "max_abs": 811767.2599029541
+        },
+        "dye_kg": {
+          "rms": 0.002385245404844125,
+          "max_abs": 0.011632514925751458
+        }
+      },
+      "raw_field_difference": {
+        "gate_volume_m3": {
+          "rms": 38.19485156022895,
+          "max_abs": 141.2718436587602
+        },
+        "gate_salt_psum3": {
+          "rms": 1145.8455467982715,
+          "max_abs": 4238.155309066176
+        },
+        "gate_dye_kg": {
+          "rms": 0.0037776356377431704,
+          "max_abs": 0.026531661738422585
+        },
+        "gate_face_velocity_ms": {
+          "rms": 0.0010379809032957797,
+          "max_abs": 0.0030074892487723798
+        },
+        "gate_face_flow_m3s": {
+          "rms": 5.179826253597823,
+          "max_abs": 15.008817019586104
+        }
+      },
+      "cumulative_port_difference": {
+        "rms": 132847.17284231292,
+        "max_abs": 919142.1469957829
+      }
+    },
+    {
+      "scheme": "LimitedLinearMinmod",
+      "kind": "exchange_step",
+      "coarse": "primary/tide_top-l8-dt120",
+      "fine": "primary/tide_top-l8-dt60",
+      "same_cell_layer_layout": true,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          64396.34838140011,
+          -70531.83029413223,
+          6135.481915295124
+        ],
+        "salt_psum3": [
+          1931890.4514694214,
+          -2115954.9090270996,
+          184064.45745897293
+        ],
+        "dye_kg": [
+          0.01621958639622001,
+          -0.004269008164183852,
+          -0.012768765230106283
+        ]
+      },
+      "common_times": 747,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 35968.76579228347,
+          "max_abs": 100088.34828710556
+        },
+        "salt_psum3": {
+          "rms": 1079062.9737698226,
+          "max_abs": 3002650.448776245
+        },
+        "dye_kg": {
+          "rms": 0.009258455100118064,
+          "max_abs": 0.04382171981375649
+        }
+      },
+      "raw_field_difference": {
+        "gate_volume_m3": {
+          "rms": 59.33443410222072,
+          "max_abs": 501.37055389699526
+        },
+        "gate_salt_psum3": {
+          "rms": 1780.033023069191,
+          "max_abs": 15041.116616718471
+        },
+        "gate_dye_kg": {
+          "rms": 0.007314164069323745,
+          "max_abs": 0.05087058391175514
+        },
+        "gate_face_velocity_ms": {
+          "rms": 0.003876504641942354,
+          "max_abs": 0.009920548573279703
+        },
+        "gate_face_flow_m3s": {
+          "rms": 9.672624633580464,
+          "max_abs": 24.752376269810014
+        }
+      },
+      "cumulative_port_difference": {
+        "rms": 508508.68454912835,
+        "max_abs": 3247706.1813135147
+      }
+    },
+    {
+      "scheme": "LimitedLinearMinmod",
+      "kind": "exchange_step",
+      "coarse": "primary/tide_top-l8-dt60",
+      "fine": "primary/tide_top-l8-dt30",
+      "same_cell_layer_layout": true,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          14578.16896724701,
+          -14091.579584598541,
+          -486.58939032256603
+        ],
+        "salt_psum3": [
+          437345.0690307617,
+          -422747.3872833252,
+          -14597.681712150574
+        ],
+        "dye_kg": [
+          0.0037767261069907576,
+          -0.0016081479158804868,
+          -0.0026173657225854186
+        ]
+      },
+      "common_times": 1492,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 9021.393025662346,
+          "max_abs": 25759.150592803955
+        },
+        "salt_psum3": {
+          "rms": 270641.79076861835,
+          "max_abs": 772774.5175476074
+        },
+        "dye_kg": {
+          "rms": 0.002340710087520596,
+          "max_abs": 0.011334465844178077
+        }
+      },
+      "raw_field_difference": {
+        "gate_volume_m3": {
+          "rms": 19.021261046371645,
+          "max_abs": 131.47795718815178
+        },
+        "gate_salt_psum3": {
+          "rms": 570.6378313860985,
+          "max_abs": 3944.338715046644
+        },
+        "gate_dye_kg": {
+          "rms": 0.0018338893522825334,
+          "max_abs": 0.01292661619357549
+        },
+        "gate_face_velocity_ms": {
+          "rms": 0.0010035153797101884,
+          "max_abs": 0.0028674087835042217
+        },
+        "gate_face_flow_m3s": {
+          "rms": 2.504040546365987,
+          "max_abs": 7.154910409999758
+        }
+      },
+      "cumulative_port_difference": {
+        "rms": 128827.29838553007,
+        "max_abs": 882919.1464803219
+      }
+    },
+    {
+      "scheme": "LimitedLinearMinmod",
+      "kind": "layer_count",
+      "coarse": "primary/tide_top-l1-dt60",
+      "fine": "primary/tide_top-l2-dt60",
+      "same_cell_layer_layout": false,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          -15428.444341659546,
+          16081.51668214798,
+          -653.0723387598991
+        ],
+        "salt_psum3": [
+          -462853.33013153076,
+          482445.5002593994,
+          -19592.170173168182
+        ],
+        "dye_kg": [
+          0.09366784858641442,
+          -0.3274774567861263,
+          0.14481844076242112
+        ]
+      },
+      "common_times": 1492,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 6637.811798003917,
+          "max_abs": 18748.238487243652
+        },
+        "salt_psum3": {
+          "rms": 199134.35394003827,
+          "max_abs": 562447.1544952393
+        },
+        "dye_kg": {
+          "rms": 0.11655677980700424,
+          "max_abs": 0.34279299314425415
+        }
+      },
+      "raw_field_difference": {},
+      "cumulative_port_difference": {
+        "rms": 1921457.7289891308,
+        "max_abs": 7599496.039829016
+      }
+    },
+    {
+      "scheme": "LimitedLinearMinmod",
+      "kind": "layer_count",
+      "coarse": "primary/tide_top-l2-dt60",
+      "fine": "primary/tide_top-l4-dt60",
+      "same_cell_layer_layout": false,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          -19767.268965363503,
+          20602.535188674927,
+          -835.2662232667208
+        ],
+        "salt_psum3": [
+          -593018.0690307617,
+          618076.0554962158,
+          -25057.986690998077
+        ],
+        "dye_kg": [
+          -0.12178007562017523,
+          -0.19646917168658984,
+          0.13408373569939158
+        ]
+      },
+      "common_times": 1492,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 8290.566263449988,
+          "max_abs": 23556.84361934662
+        },
+        "salt_psum3": {
+          "rms": 248716.98790368528,
+          "max_abs": 706705.3083343506
+        },
+        "dye_kg": {
+          "rms": 0.06330278865426693,
+          "max_abs": 0.19687838083294285
+        }
+      },
+      "raw_field_difference": {},
+      "cumulative_port_difference": {
+        "rms": 2033333.367168362,
+        "max_abs": 8401416.624849677
+      }
+    },
+    {
+      "scheme": "LimitedLinearMinmod",
+      "kind": "layer_count",
+      "coarse": "primary/tide_top-l4-dt60",
+      "fine": "primary/tide_top-l8-dt60",
+      "same_cell_layer_layout": false,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          -21045.77848136425,
+          21937.836386680603,
+          -892.0579032301903
+        ],
+        "salt_psum3": [
+          -631373.3544387817,
+          658135.0916595459,
+          -26761.737102508545
+        ],
+        "dye_kg": [
+          -0.07733721221338197,
+          0.0870548794610988,
+          -0.003994064081240367
+        ]
+      },
+      "common_times": 1492,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 8277.984868450294,
+          "max_abs": 24162.87651491165
+        },
+        "salt_psum3": {
+          "rms": 248339.54605380778,
+          "max_abs": 724886.2955780029
+        },
+        "dye_kg": {
+          "rms": 0.04403522133458236,
+          "max_abs": 0.11608710594917948
+        }
+      },
+      "raw_field_difference": {},
+      "cumulative_port_difference": {
+        "rms": 1216944.9239443191,
+        "max_abs": 5740450.3824852705
+      }
+    },
+    {
+      "scheme": "LimitedLinearMinmod",
+      "kind": "layer_count",
+      "coarse": "primary/tide_bottom-l1-dt60",
+      "fine": "primary/tide_bottom-l2-dt60",
+      "same_cell_layer_layout": false,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          -15428.444341659546,
+          16081.51668214798,
+          -653.0723387598991
+        ],
+        "salt_psum3": [
+          -462853.33013153076,
+          482445.5002593994,
+          -19592.170173168182
+        ],
+        "dye_kg": [
+          -0.21652417836793436,
+          0.1703594025915125,
+          0.14661532357048657
+        ]
+      },
+      "common_times": 1492,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 6637.811798003917,
+          "max_abs": 18748.238487243652
+        },
+        "salt_psum3": {
+          "rms": 199134.35394003827,
+          "max_abs": 562447.1544952393
+        },
+        "dye_kg": {
+          "rms": 0.11554722396817506,
+          "max_abs": 0.2650014132077603
+        }
+      },
+      "raw_field_difference": {},
+      "cumulative_port_difference": {
+        "rms": 1921457.7289891308,
+        "max_abs": 7599496.039829016
+      }
+    },
+    {
+      "scheme": "LimitedLinearMinmod",
+      "kind": "layer_count",
+      "coarse": "primary/tide_bottom-l2-dt60",
+      "fine": "primary/tide_bottom-l4-dt60",
+      "same_cell_layer_layout": false,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          -19767.268965363503,
+          20602.535188674927,
+          -835.2662232667208
+        ],
+        "salt_psum3": [
+          -593018.0690307617,
+          618076.0554962158,
+          -25057.986690998077
+        ],
+        "dye_kg": [
+          -0.1913863124149513,
+          -0.13662733593463106,
+          0.3280136483502645
+        ]
+      },
+      "common_times": 1492,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 8290.566263449988,
+          "max_abs": 23556.84361934662
+        },
+        "salt_psum3": {
+          "rms": 248716.98790368528,
+          "max_abs": 706705.3083343506
+        },
+        "dye_kg": {
+          "rms": 0.15702084323163173,
+          "max_abs": 0.40976608380682933
+        }
+      },
+      "raw_field_difference": {},
+      "cumulative_port_difference": {
+        "rms": 2033333.367168363,
+        "max_abs": 8401416.624849677
+      }
+    },
+    {
+      "scheme": "LimitedLinearMinmod",
+      "kind": "layer_count",
+      "coarse": "primary/tide_bottom-l4-dt60",
+      "fine": "primary/tide_bottom-l8-dt60",
+      "same_cell_layer_layout": false,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          -21045.77848136425,
+          21937.836386680603,
+          -892.0579032301903
+        ],
+        "salt_psum3": [
+          -631373.3544387817,
+          658135.0916595459,
+          -26761.737102508545
+        ],
+        "dye_kg": [
+          0.0944656534585322,
+          -0.3820638941297485,
+          0.2875982406713291
+        ]
+      },
+      "common_times": 1492,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 8277.984868450294,
+          "max_abs": 24162.87651491165
+        },
+        "salt_psum3": {
+          "rms": 248339.54605380778,
+          "max_abs": 724886.2955780029
+        },
+        "dye_kg": {
+          "rms": 0.14301707835938451,
+          "max_abs": 0.39283203182351034
+        }
+      },
+      "raw_field_difference": {},
+      "cumulative_port_difference": {
+        "rms": 1216944.9239443203,
+        "max_abs": 5740450.3824852705
+      }
+    },
+    {
+      "scheme": "LimitedLinearMinmod",
+      "kind": "layer_count",
+      "coarse": "primary/still_homogeneous-l1-dt60",
+      "fine": "primary/still_homogeneous-l2-dt60",
+      "same_cell_layer_layout": false,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "salt_psum3": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dye_kg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "common_times": 61,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 0.0,
+          "max_abs": 0.0
+        },
+        "salt_psum3": {
+          "rms": 0.0,
+          "max_abs": 0.0
+        },
+        "dye_kg": {
+          "rms": 0.0,
+          "max_abs": 0.0
+        }
+      },
+      "raw_field_difference": {},
+      "cumulative_port_difference": {
+        "rms": 0.0,
+        "max_abs": 0.0
+      }
+    },
+    {
+      "scheme": "LimitedLinearMinmod",
+      "kind": "layer_count",
+      "coarse": "primary/still_homogeneous-l2-dt60",
+      "fine": "primary/still_homogeneous-l4-dt60",
+      "same_cell_layer_layout": false,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "salt_psum3": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dye_kg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "common_times": 61,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 0.0,
+          "max_abs": 0.0
+        },
+        "salt_psum3": {
+          "rms": 0.0,
+          "max_abs": 0.0
+        },
+        "dye_kg": {
+          "rms": 0.0,
+          "max_abs": 0.0
+        }
+      },
+      "raw_field_difference": {},
+      "cumulative_port_difference": {
+        "rms": 0.0,
+        "max_abs": 0.0
+      }
+    },
+    {
+      "scheme": "LimitedLinearMinmod",
+      "kind": "layer_count",
+      "coarse": "primary/still_homogeneous-l4-dt60",
+      "fine": "primary/still_homogeneous-l8-dt60",
+      "same_cell_layer_layout": false,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "salt_psum3": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dye_kg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "common_times": 61,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 0.0,
+          "max_abs": 0.0
+        },
+        "salt_psum3": {
+          "rms": 0.0,
+          "max_abs": 0.0
+        },
+        "dye_kg": {
+          "rms": 0.0,
+          "max_abs": 0.0
+        }
+      },
+      "raw_field_difference": {},
+      "cumulative_port_difference": {
+        "rms": 0.0,
+        "max_abs": 0.0
+      }
+    },
+    {
+      "scheme": "LimitedLinearMinmod",
+      "kind": "layer_count",
+      "coarse": "primary/still_stratified-l2-dt60",
+      "fine": "primary/still_stratified-l4-dt60",
+      "same_cell_layer_layout": false,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "salt_psum3": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dye_kg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "common_times": 61,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 0.0,
+          "max_abs": 0.0
+        },
+        "salt_psum3": {
+          "rms": 0.0,
+          "max_abs": 0.0
+        },
+        "dye_kg": {
+          "rms": 0.0,
+          "max_abs": 0.0
+        }
+      },
+      "raw_field_difference": {},
+      "cumulative_port_difference": {
+        "rms": 0.0,
+        "max_abs": 0.0
+      }
+    },
+    {
+      "scheme": "LimitedLinearMinmod",
+      "kind": "layer_count",
+      "coarse": "primary/still_stratified-l4-dt60",
+      "fine": "primary/still_stratified-l8-dt60",
+      "same_cell_layer_layout": false,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "salt_psum3": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dye_kg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "common_times": 61,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 0.0,
+          "max_abs": 0.0
+        },
+        "salt_psum3": {
+          "rms": 0.0,
+          "max_abs": 0.0
+        },
+        "dye_kg": {
+          "rms": 0.0,
+          "max_abs": 0.0
+        }
+      },
+      "raw_field_difference": {},
+      "cumulative_port_difference": {
+        "rms": 0.0,
+        "max_abs": 0.0
+      }
+    },
+    {
+      "scheme": "LimitedLinearMinmod",
+      "kind": "layer_count",
+      "coarse": "primary/density_exchange-l2-dt60",
+      "fine": "primary/density_exchange-l4-dt60",
+      "same_cell_layer_layout": false,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          -800604.4477018118,
+          835095.6163907051,
+          -34491.16869029403
+        ],
+        "salt_psum3": [
+          211524296.33444595,
+          -198108932.06582642,
+          -13415364.268640041
+        ],
+        "dye_kg": [
+          -3.151853957687188e-05,
+          3.555643041863732e-05,
+          -4.037890790546785e-06
+        ]
+      },
+      "common_times": 747,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 318851.66896198544,
+          "max_abs": 1127864.5936636925
+        },
+        "salt_psum3": {
+          "rms": 160237534.94040006,
+          "max_abs": 264281081.85263062
+        },
+        "dye_kg": {
+          "rms": 4.992317805223316,
+          "max_abs": 23.223669685689487
+        }
+      },
+      "raw_field_difference": {},
+      "cumulative_port_difference": {
+        "rms": 220625963.62368882,
+        "max_abs": 664512558.7444296
+      }
+    },
+    {
+      "scheme": "LimitedLinearMinmod",
+      "kind": "layer_count",
+      "coarse": "primary/density_exchange-l4-dt60",
+      "fine": "primary/density_exchange-l8-dt60",
+      "same_cell_layer_layout": false,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          1189806.2973048687,
+          -1263915.5005140305,
+          74109.20320948958
+        ],
+        "salt_psum3": [
+          211290813.9538803,
+          -209683808.79562378,
+          -1607005.158214569
+        ],
+        "dye_kg": [
+          0.0,
+          -7.105427357601002e-14,
+          -1.536922122976303e-25
+        ]
+      },
+      "common_times": 747,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 773797.1410129444,
+          "max_abs": 2232978.5163288116
+        },
+        "salt_psum3": {
+          "rms": 131525255.12628357,
+          "max_abs": 259950251.00205994
+        },
+        "dye_kg": {
+          "rms": 2.6796717363485834,
+          "max_abs": 14.666005458075148
+        }
+      },
+      "raw_field_difference": {},
+      "cumulative_port_difference": {
+        "rms": 223569810.55027705,
+        "max_abs": 666163418.8656139
+      }
+    },
+    {
+      "scheme": "LimitedLinearMinmod",
+      "kind": "exchange_step",
+      "coarse": "primary/tide_mixing-l4-dt60",
+      "fine": "primary/tide_mixing-l4-dt30",
+      "same_cell_layer_layout": true,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          15163.438844203949,
+          -14637.392994880676,
+          -526.045851662755
+        ],
+        "salt_psum3": [
+          454903.16525650024,
+          -439121.7895050049,
+          -15781.37555885315
+        ],
+        "dye_kg": [
+          0.00383484340326401,
+          -0.001460842457738032,
+          -0.0026779603634281557
+        ]
+      },
+      "common_times": 1492,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 9331.395459748384,
+          "max_abs": 27058.908674240112
+        },
+        "salt_psum3": {
+          "rms": 279941.86378979974,
+          "max_abs": 811767.2599029541
+        },
+        "dye_kg": {
+          "rms": 0.002386617863344378,
+          "max_abs": 0.01185397723040893
+        }
+      },
+      "raw_field_difference": {
+        "gate_volume_m3": {
+          "rms": 38.19485156022895,
+          "max_abs": 141.2718436587602
+        },
+        "gate_salt_psum3": {
+          "rms": 1145.8455467982715,
+          "max_abs": 4238.155309066176
+        },
+        "gate_dye_kg": {
+          "rms": 0.0027167431764141743,
+          "max_abs": 0.015633999212999683
+        },
+        "gate_face_velocity_ms": {
+          "rms": 0.0010379809032957797,
+          "max_abs": 0.0030074892487723798
+        },
+        "gate_face_flow_m3s": {
+          "rms": 5.179826253597823,
+          "max_abs": 15.008817019586104
+        }
+      },
+      "cumulative_port_difference": {
+        "rms": 132847.17284231292,
+        "max_abs": 919142.1469957829
+      }
+    },
+    {
+      "scheme": "LimitedLinearMinmod",
+      "kind": "exchange_step",
+      "coarse": "primary/tide_top-l4-dt30",
+      "fine": "refinement/tide_dt15-l4-dt15",
+      "same_cell_layer_layout": true,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          3309.629057765007,
+          -3348.528088569641,
+          38.89903049170971
+        ],
+        "salt_psum3": [
+          99288.87183761597,
+          -100455.84280395508,
+          1166.9709177017212
+        ],
+        "dye_kg": [
+          0.001520761296752049,
+          0.00038321657824536004,
+          -0.002161514182233759
+        ]
+      },
+      "common_times": 2982,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 2112.1655700989136,
+          "max_abs": 5969.42787694931
+        },
+        "salt_psum3": {
+          "rms": 63364.967104991585,
+          "max_abs": 179082.83647155762
+        },
+        "dye_kg": {
+          "rms": 0.0006960536737717999,
+          "max_abs": 0.0035363409313049488
+        }
+      },
+      "raw_field_difference": {
+        "gate_volume_m3": {
+          "rms": 8.175861170747341,
+          "max_abs": 37.40343393012881
+        },
+        "gate_salt_psum3": {
+          "rms": 245.2758351222269,
+          "max_abs": 1122.1030178666115
+        },
+        "gate_dye_kg": {
+          "rms": 0.0008658762952257878,
+          "max_abs": 0.006011553043260065
+        },
+        "gate_face_velocity_ms": {
+          "rms": 0.0002430622596949547,
+          "max_abs": 0.0006456307545726972
+        },
+        "gate_face_flow_m3s": {
+          "rms": 1.2131234136589057,
+          "max_abs": 3.2213540557966667
+        }
+      },
+      "cumulative_port_difference": {
+        "rms": 30387.26106107643,
+        "max_abs": 202564.74669528008
+      }
+    },
+    {
+      "scheme": "LimitedLinearMinmod",
+      "kind": "exchange_step",
+      "coarse": "primary/tide_dx-l4-dt60",
+      "fine": "refinement/tide_dx250-l4-dt30",
+      "same_cell_layer_layout": true,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          15061.367913842201,
+          -15455.111233234406,
+          393.7433218359947
+        ],
+        "salt_psum3": [
+          451841.0373878479,
+          -463653.3370666504,
+          11812.299657821655
+        ],
+        "dye_kg": [
+          0.0004967072363358804,
+          -0.00028214679768989726,
+          -0.0002659824812951683
+        ]
+      },
+      "common_times": 1492,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 9217.473040455385,
+          "max_abs": 26638.025537490845
+        },
+        "salt_psum3": {
+          "rms": 276524.19121368864,
+          "max_abs": 799140.766204834
+        },
+        "dye_kg": {
+          "rms": 0.0004531078300510167,
+          "max_abs": 0.0028092791364286995
+        }
+      },
+      "raw_field_difference": {
+        "gate_volume_m3": {
+          "rms": 19.959020436014814,
+          "max_abs": 99.34539124392904
+        },
+        "gate_salt_psum3": {
+          "rms": 598.7706130839043,
+          "max_abs": 2980.361737444997
+        },
+        "gate_dye_kg": {
+          "rms": 0.0031562728095615687,
+          "max_abs": 0.02450143579480457
+        },
+        "gate_face_velocity_ms": {
+          "rms": 0.0010167705049207642,
+          "max_abs": 0.003134218223076163
+        },
+        "gate_face_flow_m3s": {
+          "rms": 5.073763619901402,
+          "max_abs": 15.625325757351163
+        }
+      },
+      "cumulative_port_difference": {
+        "rms": 129646.03472443447,
+        "max_abs": 849972.1532316208
+      }
+    },
+    {
+      "scheme": "LimitedLinearMinmod",
+      "kind": "exchange_step",
+      "coarse": "refinement/tide_dx250-l4-dt30",
+      "fine": "fine_grid/tide_dx250-l4-dt15",
+      "same_cell_layer_layout": true,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          3750.209847331047,
+          -3551.800397872925,
+          -198.4094475954771
+        ],
+        "salt_psum3": [
+          112506.29541397095,
+          -106554.01168823242,
+          -5952.283432483673
+        ],
+        "dye_kg": [
+          0.00017086284235068305,
+          -7.178638242810731e-05,
+          -0.0001284286916813926
+        ]
+      },
+      "common_times": 2982,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 2340.426972147908,
+          "max_abs": 6776.166491508484
+        },
+        "salt_psum3": {
+          "rms": 70212.80916346454,
+          "max_abs": 203284.99452209473
+        },
+        "dye_kg": {
+          "rms": 0.00011695883680385181,
+          "max_abs": 0.0008057721327787704
+        }
+      },
+      "raw_field_difference": {
+        "gate_volume_m3": {
+          "rms": 5.648718768611681,
+          "max_abs": 27.56367394910194
+        },
+        "gate_salt_psum3": {
+          "rms": 169.46156305464226,
+          "max_abs": 826.9102181866765
+        },
+        "gate_dye_kg": {
+          "rms": 0.0008022208938250102,
+          "max_abs": 0.0062753319919490735
+        },
+        "gate_face_velocity_ms": {
+          "rms": 0.0002666511723929125,
+          "max_abs": 0.0008576523626354221
+        },
+        "gate_face_flow_m3s": {
+          "rms": 1.3306865010525635,
+          "max_abs": 4.27555646587669
+        }
+      },
+      "cumulative_port_difference": {
+        "rms": 33401.63666497016,
+        "max_abs": 236960.1457312107
+      }
+    },
+    {
+      "scheme": "LimitedLinearMinmod",
+      "kind": "exchange_step",
+      "coarse": "refinement/tide_dx125-l4-dt60",
+      "fine": "refinement/tide_dx125-l4-dt30",
+      "same_cell_layer_layout": true,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          -962870.2106010914,
+          998020.8881983757,
+          -35150.67759948969
+        ],
+        "salt_psum3": [
+          -28886106.318069458,
+          29940626.645965576,
+          -1054520.3279781342
+        ],
+        "dye_kg": [
+          0.14817110910436596,
+          0.3719007661592015,
+          -0.526569642527619
+        ]
+      },
+      "common_times": 1492,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 424755.87725655024,
+          "max_abs": 1229559.6412744522
+        },
+        "salt_psum3": {
+          "rms": 12742676.317700557,
+          "max_abs": 36886789.2381897
+        },
+        "dye_kg": {
+          "rms": 0.1514217055115227,
+          "max_abs": 0.526569642527619
+        }
+      },
+      "raw_field_difference": {
+        "gate_volume_m3": {
+          "rms": 45651.37002746695,
+          "max_abs": 297903.49566743325
+        },
+        "gate_salt_psum3": {
+          "rms": 1369541.100824013,
+          "max_abs": 8937104.870022843
+        },
+        "gate_dye_kg": {
+          "rms": 0.24153934666894847,
+          "max_abs": 2.1354565464212794
+        },
+        "gate_face_velocity_ms": {
+          "rms": 0.05572280607798832,
+          "max_abs": 0.2770064702601501
+        },
+        "gate_face_flow_m3s": {
+          "rms": 279.15535415742636,
+          "max_abs": 1446.2766463329338
+        }
+      },
+      "cumulative_port_difference": {
+        "rms": 697437180.952689,
+        "max_abs": 2253549345.01291
+      }
+    },
+    {
+      "scheme": "LimitedLinearMinmod",
+      "kind": "exchange_step",
+      "coarse": "refinement/tide_dx125-l4-dt30",
+      "fine": "fine_grid/tide_dx125-l4-dt15",
+      "same_cell_layer_layout": true,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          983235.2761737108,
+          -1016492.4421095848,
+          33257.16594590247
+        ],
+        "salt_psum3": [
+          29497058.285266876,
+          -30494773.263397217,
+          997714.9783716202
+        ],
+        "dye_kg": [
+          -0.14814604813787807,
+          -0.37192942079163077,
+          0.5265701605093511
+        ]
+      },
+      "common_times": 2982,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 424441.0151369687,
+          "max_abs": 1229181.729874134
+        },
+        "salt_psum3": {
+          "rms": 12733230.454127982,
+          "max_abs": 36875451.89625549
+        },
+        "dye_kg": {
+          "rms": 0.15126389297184306,
+          "max_abs": 0.5265701605093511
+        }
+      },
+      "raw_field_difference": {
+        "gate_volume_m3": {
+          "rms": 45634.56821051799,
+          "max_abs": 297883.1545013599
+        },
+        "gate_salt_psum3": {
+          "rms": 1369037.0463155445,
+          "max_abs": 8936494.635040844
+        },
+        "gate_dye_kg": {
+          "rms": 0.24310062303357574,
+          "max_abs": 2.1695273083291955
+        },
+        "gate_face_velocity_ms": {
+          "rms": 0.05562303110468804,
+          "max_abs": 0.2746428975805901
+        },
+        "gate_face_flow_m3s": {
+          "rms": 278.5566695961189,
+          "max_abs": 1434.0121605441295
+        }
+      },
+      "cumulative_port_difference": {
+        "rms": 697066019.9660401,
+        "max_abs": 2253440906.8682237
+      }
+    },
+    {
+      "scheme": "LimitedLinearMinmod",
+      "kind": "exchange_step",
+      "coarse": "fine_grid/tide_dx125-l4-dt15",
+      "fine": "fine_grid/tide_dx125-l4-dt7.5",
+      "same_cell_layer_layout": true,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          957.8127797842026,
+          -862.7615275382996,
+          -95.05126066505909
+        ],
+        "salt_psum3": [
+          28734.38324356079,
+          -25882.845596313477,
+          -2851.5378217697144
+        ],
+        "dye_kg": [
+          3.5442703711884016e-06,
+          2.612178613359273e-06,
+          -6.793304123675625e-06
+        ]
+      },
+      "common_times": 5963,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 585.9316818973952,
+          "max_abs": 1724.9024505615234
+        },
+        "salt_psum3": {
+          "rms": 17577.95045616281,
+          "max_abs": 51747.07325744629
+        },
+        "dye_kg": {
+          "rms": 2.781179791167749e-06,
+          "max_abs": 2.0835081755876672e-05
+        }
+      },
+      "raw_field_difference": {
+        "gate_volume_m3": {
+          "rms": 0.8188311567036112,
+          "max_abs": 5.521698927273974
+        },
+        "gate_salt_psum3": {
+          "rms": 24.564934697466985,
+          "max_abs": 165.65096782520413
+        },
+        "gate_dye_kg": {
+          "rms": 0.00015426285734487663,
+          "max_abs": 0.0015424961057384223
+        },
+        "gate_face_velocity_ms": {
+          "rms": 6.891270571807998e-05,
+          "max_abs": 0.0002442419986202829
+        },
+        "gate_face_flow_m3s": {
+          "rms": 0.34391778703135883,
+          "max_abs": 1.2146292019615998
+        }
+      },
+      "cumulative_port_difference": {
+        "rms": 8746.546917237905,
+        "max_abs": 65416.89337658882
+      }
+    },
+    {
+      "scheme": "LimitedLinearMinmod",
+      "kind": "exchange_step",
+      "coarse": "primary/density_exchange-l2-dt60",
+      "fine": "refinement/density_exchange-l2-dt30",
+      "same_cell_layer_layout": true,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          19391.984926581383,
+          -27698.924637794495,
+          8306.93971438706
+        ],
+        "salt_psum3": [
+          476800.3228187561,
+          -736991.1525726318,
+          260190.82966899872
+        ],
+        "dye_kg": [
+          -2.475637626866609e-06,
+          2.7929305019824824e-06,
+          -3.172928886664463e-07
+        ]
+      },
+      "common_times": 747,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 12331.252079224872,
+          "max_abs": 35830.569430828094
+        },
+        "salt_psum3": {
+          "rms": 344881.242188663,
+          "max_abs": 991569.8548278809
+        },
+        "dye_kg": {
+          "rms": 0.003013927144089835,
+          "max_abs": 0.017179355255322548
+        }
+      },
+      "raw_field_difference": {
+        "gate_volume_m3": {
+          "rms": 1619.7262500005777,
+          "max_abs": 9196.495429250877
+        },
+        "gate_salt_psum3": {
+          "rms": 44267.7887864989,
+          "max_abs": 292979.8828932643
+        },
+        "gate_dye_kg": {
+          "rms": 0.0011118176312901059,
+          "max_abs": 0.017489174535882057
+        },
+        "gate_face_velocity_ms": {
+          "rms": 0.0019107269000952294,
+          "max_abs": 0.011368030255617806
+        },
+        "gate_face_flow_m3s": {
+          "rms": 22.668798988702445,
+          "max_abs": 608.437386196139
+        }
+      },
+      "cumulative_port_difference": {
+        "rms": 146358.65740480178,
+        "max_abs": 898765.7308807373
+      }
+    },
+    {
+      "scheme": "LimitedLinearMinmod",
+      "kind": "exchange_step",
+      "coarse": "refinement/density_exchange-l2-dt30",
+      "fine": "refinement/density_exchange-l2-dt15",
+      "same_cell_layer_layout": true,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          5378.449308276176,
+          -5416.697491168976,
+          38.24818229675293
+        ],
+        "salt_psum3": [
+          145418.56241226196,
+          -151843.0535583496,
+          6424.491376399994
+        ],
+        "dye_kg": [
+          -3.972652986389768e-07,
+          4.4826472844761156e-07,
+          -5.099927700581175e-08
+        ]
+      },
+      "common_times": 1492,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 2341.3243235149303,
+          "max_abs": 6490.952195286751
+        },
+        "salt_psum3": {
+          "rms": 66031.24569264222,
+          "max_abs": 186192.05584716797
+        },
+        "dye_kg": {
+          "rms": 0.00260300493077018,
+          "max_abs": 0.020669401414224353
+        }
+      },
+      "raw_field_difference": {
+        "gate_volume_m3": {
+          "rms": 404.858009327377,
+          "max_abs": 3506.4177431443095
+        },
+        "gate_salt_psum3": {
+          "rms": 11314.990508015802,
+          "max_abs": 105043.04244232178
+        },
+        "gate_dye_kg": {
+          "rms": 0.0008774254004095622,
+          "max_abs": 0.019035598647986873
+        },
+        "gate_face_velocity_ms": {
+          "rms": 0.000677314746674393,
+          "max_abs": 0.005607409507496216
+        },
+        "gate_face_flow_m3s": {
+          "rms": 14.66988323990205,
+          "max_abs": 1110.3834162115418
+        }
+      },
+      "cumulative_port_difference": {
+        "rms": 31478.76662485118,
+        "max_abs": 169484.94581317902
+      }
+    },
+    {
+      "scheme": "LimitedLinearMinmod",
+      "kind": "native_courant",
+      "coarse": "refinement/tide_dx125-l4-dt30",
+      "fine": "fine_cfl/tide_dx125-l4-dt30",
+      "same_cell_layer_layout": true,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          979161.4679543972,
+          -1012950.0056171417,
+          33788.53766691685
+        ],
+        "salt_psum3": [
+          29374844.038627625,
+          -30388500.168655396,
+          1013656.1300001144
+        ],
+        "dye_kg": [
+          -0.14812315837111872,
+          -0.371855015191477,
+          0.526472580790653
+        ]
+      },
+      "common_times": 2982,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 424421.3488480861,
+          "max_abs": 1229287.5755858421
+        },
+        "salt_psum3": {
+          "rms": 12732640.465450916,
+          "max_abs": 36878627.267440796
+        },
+        "dye_kg": {
+          "rms": 0.15123398612257272,
+          "max_abs": 0.526472580790653
+        }
+      },
+      "raw_field_difference": {
+        "gate_volume_m3": {
+          "rms": 45634.57331138475,
+          "max_abs": 297889.6848317452
+        },
+        "gate_salt_psum3": {
+          "rms": 1369037.1993415472,
+          "max_abs": 8936690.544952577
+        },
+        "gate_dye_kg": {
+          "rms": 0.24296145619885,
+          "max_abs": 2.168365103541584
+        },
+        "gate_face_velocity_ms": {
+          "rms": 0.055623496893601895,
+          "max_abs": 0.27520570308797626
+        },
+        "gate_face_flow_m3s": {
+          "rms": 278.5589582823617,
+          "max_abs": 1436.492895894528
+        }
+      },
+      "cumulative_port_difference": {
+        "rms": 697067092.4806472,
+        "max_abs": 2253471355.940676
+      }
+    },
+    {
+      "scheme": "LimitedLinearMinmod",
+      "kind": "native_courant",
+      "coarse": "fine_grid/tide_dx125-l4-dt15",
+      "fine": "fine_cfl/tide_dx125-l4-dt15",
+      "same_cell_layer_layout": true,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          -166.79748928546906,
+          6.157325744628906,
+          160.64015609025955
+        ],
+        "salt_psum3": [
+          -5003.924694061279,
+          184.7198486328125,
+          4819.204684257507
+        ],
+        "dye_kg": [
+          2.7601520045633654e-05,
+          6.763556726810394e-05,
+          -9.656312629147124e-05
+        ]
+      },
+      "common_times": 5963,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 62.255260270941164,
+          "max_abs": 237.04642295837402
+        },
+        "salt_psum3": {
+          "rms": 1867.657808200291,
+          "max_abs": 7111.392776489258
+        },
+        "dye_kg": {
+          "rms": 2.9014686850698987e-05,
+          "max_abs": 9.656312629147124e-05
+        }
+      },
+      "raw_field_difference": {
+        "gate_volume_m3": {
+          "rms": 2.387375186141201,
+          "max_abs": 23.18425912526436
+        },
+        "gate_salt_psum3": {
+          "rms": 71.62125557769515,
+          "max_abs": 695.5277736335993
+        },
+        "gate_dye_kg": {
+          "rms": 0.00019909149801767523,
+          "max_abs": 0.0010988947831780393
+        },
+        "gate_face_velocity_ms": {
+          "rms": 5.9560196753409476e-05,
+          "max_abs": 0.00026559927126348915
+        },
+        "gate_face_flow_m3s": {
+          "rms": 0.2976993146573488,
+          "max_abs": 1.3721163414832063
+        }
+      },
+      "cumulative_port_difference": {
+        "rms": 2683.174559290413,
+        "max_abs": 19458.20608472824
+      }
+    },
+    {
+      "scheme": "LimitedLinearMinmod",
+      "kind": "cell_length",
+      "coarse": "primary/tide_top-l4-dt60",
+      "fine": "primary/tide_dx-l4-dt60",
+      "same_cell_layer_layout": false,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          -3699.9537967443466,
+          3661.576285839081,
+          38.3775090277195
+        ],
+        "salt_psum3": [
+          -110998.61390304565,
+          109847.28881835938,
+          1151.3252658843994
+        ],
+        "dye_kg": [
+          -4.952838126930907,
+          -5.88446399685919,
+          11.17927154464806
+        ]
+      },
+      "common_times": 1492,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 2904.166669902675,
+          "max_abs": 6775.848080635071
+        },
+        "salt_psum3": {
+          "rms": 87125.00009800297,
+          "max_abs": 203275.44227600098
+        },
+        "dye_kg": {
+          "rms": 3.815147949301119,
+          "max_abs": 11.17927154464806
+        }
+      },
+      "raw_field_difference": {},
+      "cumulative_port_difference": {
+        "rms": 69281.93155732346,
+        "max_abs": 351748.49602365494
+      }
+    },
+    {
+      "scheme": "LimitedLinearMinmod",
+      "kind": "cell_length",
+      "coarse": "primary/tide_dx-l4-dt60",
+      "fine": "refinement/tide_dx125-l4-dt60",
+      "same_cell_layer_layout": false,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          -874.9054036140442,
+          1824.710265636444,
+          -949.8048587739468
+        ],
+        "salt_psum3": [
+          -26247.162090301514,
+          54741.30783081055,
+          -28494.145763397217
+        ],
+        "dye_kg": [
+          -0.5515455241686796,
+          -0.9292551589862796,
+          1.5117534238933672
+        ]
+      },
+      "common_times": 1492,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 1221.9554510119988,
+          "max_abs": 3415.1820425987244
+        },
+        "salt_psum3": {
+          "rms": 36658.66352976927,
+          "max_abs": 102455.46141052246
+        },
+        "dye_kg": {
+          "rms": 0.47283247779467436,
+          "max_abs": 1.5117534238933672
+        }
+      },
+      "raw_field_difference": {},
+      "cumulative_port_difference": {
+        "rms": 51785.87789677328,
+        "max_abs": 288140.99042987823
+      }
+    },
+    {
+      "scheme": "LimitedLinearMinmod",
+      "kind": "cell_length",
+      "coarse": "primary/tide_top-l4-dt30",
+      "fine": "refinement/tide_dx250-l4-dt30",
+      "same_cell_layer_layout": false,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          -3802.0247271060944,
+          2843.8580474853516,
+          958.1666825264692
+        ],
+        "salt_psum3": [
+          -114060.741771698,
+          85315.74125671387,
+          28745.000482559204
+        ],
+        "dye_kg": [
+          -4.956162149191386,
+          -5.883116028626418,
+          11.18166109557454
+        ]
+      },
+      "common_times": 2982,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 2984.825006646229,
+          "max_abs": 7121.2833342552185
+        },
+        "salt_psum3": {
+          "rms": 89544.75019835372,
+          "max_abs": 213638.49983215332
+        },
+        "dye_kg": {
+          "rms": 3.8122831501929184,
+          "max_abs": 11.18166109557454
+        }
+      },
+      "raw_field_difference": {},
+      "cumulative_port_difference": {
+        "rms": 78842.13917260921,
+        "max_abs": 404973.35675132275
+      }
+    },
+    {
+      "scheme": "LimitedLinearMinmod",
+      "kind": "cell_length",
+      "coarse": "refinement/tide_dx250-l4-dt30",
+      "fine": "refinement/tide_dx125-l4-dt30",
+      "same_cell_layer_layout": false,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          -978806.4839185476,
+          1015300.7096972466,
+          -36494.22578009963
+        ],
+        "salt_psum3": [
+          -29364194.517547607,
+          30459021.290863037,
+          -1094826.773399353
+        ],
+        "dye_kg": [
+          -0.4038711223006496,
+          -0.5570722460293883,
+          0.9854497638470434
+        ]
+      },
+      "common_times": 2982,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 424423.7228521682,
+          "max_abs": 1229051.3844747543
+        },
+        "salt_psum3": {
+          "rms": 12732711.685580064,
+          "max_abs": 36871541.53425598
+        },
+        "dye_kg": {
+          "rms": 0.3239959112742602,
+          "max_abs": 0.9854497638470434
+        }
+      },
+      "raw_field_difference": {},
+      "cumulative_port_difference": {
+        "rms": 697078826.5560262,
+        "max_abs": 2253700585.7005363
+      }
+    },
+    {
+      "scheme": "LimitedLinearMinmod",
+      "kind": "cell_length",
+      "coarse": "refinement/tide_dt15-l4-dt15",
+      "fine": "fine_grid/tide_dx250-l4-dt15",
+      "same_cell_layer_layout": false,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          -3361.4439375400543,
+          2640.585738182068,
+          720.8582044392824
+        ],
+        "salt_psum3": [
+          -100843.31819534302,
+          79217.57237243652,
+          21625.74613237381
+        ],
+        "dye_kg": [
+          -4.957512047645788,
+          -5.883571031587091,
+          11.183694181065093
+        ]
+      },
+      "common_times": 5963,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 2811.081043315042,
+          "max_abs": 6503.9856605529785
+        },
+        "salt_psum3": {
+          "rms": 84332.43130063982,
+          "max_abs": 195119.56993103027
+        },
+        "dye_kg": {
+          "rms": 3.8123452152701307,
+          "max_abs": 11.183694181065093
+        }
+      },
+      "raw_field_difference": {},
+      "cumulative_port_difference": {
+        "rms": 76495.3262754353,
+        "max_abs": 392016.2392485142
+      }
+    },
+    {
+      "scheme": "LimitedLinearMinmod",
+      "kind": "cell_length",
+      "coarse": "fine_grid/tide_dx250-l4-dt15",
+      "fine": "fine_grid/tide_dx125-l4-dt15",
+      "same_cell_layer_layout": false,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          678.5824078321457,
+          2360.067985534668,
+          -3038.6503866016865
+        ],
+        "salt_psum3": [
+          20357.47230529785,
+          70802.03915405273,
+          -91159.51159524918
+        ],
+        "dye_kg": [
+          -0.5521880332808783,
+          -0.928929880438591,
+          1.512148353048076
+        ]
+      },
+      "common_times": 5963,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 1157.9771768875007,
+          "max_abs": 3083.7575318813324
+        },
+        "salt_psum3": {
+          "rms": 34739.31530594712,
+          "max_abs": 92512.72595262527
+        },
+        "dye_kg": {
+          "rms": 0.47227671529277243,
+          "max_abs": 1.512148353048076
+        }
+      },
+      "raw_field_difference": {},
+      "cumulative_port_difference": {
+        "rms": 66493.9914076153,
+        "max_abs": 366910.47151732445
+      }
+    },
+    {
+      "scheme": "LimitedLinearMinmod",
+      "kind": "boundary_tolerance",
+      "coarse": "primary/tide_top-l4-dt60",
+      "fine": "primary/tide_tolerance-l4-dt60",
+      "same_cell_layer_layout": true,
+      "owner_final_fine_minus_coarse": {
+        "volume_m3": [
+          -1.5185497999191284,
+          1.624359130859375,
+          -0.10580790042877197
+        ],
+        "salt_psum3": [
+          -45.556480407714844,
+          48.73078918457031,
+          -3.174245834350586
+        ],
+        "dye_kg": [
+          -7.15300464637636e-06,
+          -1.0099671480467975e-05,
+          1.7655726736620636e-05
+        ]
+      },
+      "common_times": 1492,
+      "owner_difference": {
+        "volume_m3": {
+          "rms": 0.7149479546276136,
+          "max_abs": 2.0498104095458984
+        },
+        "salt_psum3": {
+          "rms": 21.448438933230296,
+          "max_abs": 61.494384765625
+        },
+        "dye_kg": {
+          "rms": 5.512032264254399e-06,
+          "max_abs": 1.7655726736620636e-05
+        }
+      },
+      "raw_field_difference": {
+        "gate_volume_m3": {
+          "rms": 0.003925618561962394,
+          "max_abs": 0.02895947126671672
+        },
+        "gate_salt_psum3": {
+          "rms": 0.11776850897457171,
+          "max_abs": 0.8687844127416611
+        },
+        "gate_dye_kg": {
+          "rms": 1.0921883499368325e-06,
+          "max_abs": 6.1856005153515525e-06
+        },
+        "gate_face_velocity_ms": {
+          "rms": 7.75695690168059e-08,
+          "max_abs": 1.9838731685206668e-07
+        },
+        "gate_face_flow_m3s": {
+          "rms": 0.00038715526241620083,
+          "max_abs": 0.000989619797337582
+        }
+      },
+      "cumulative_port_difference": {
+        "rms": 223.11293850460765,
+        "max_abs": 844.1760455369949
+      }
+    }
+  ],
+  "errors": []
+}

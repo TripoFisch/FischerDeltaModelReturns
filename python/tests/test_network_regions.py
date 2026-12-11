@@ -29,7 +29,7 @@ def test_a_network_reads_only_what_its_region_fetches(region_dir, name):
             if "forecast_from" in j["stage"]:
                 read.append(j["stage"]["forecast_from"])
         read += open_network.inflows(j)
-    read += list((cfg.get("salt") or {}).get("boundary", {}).values())
+    read += [b for b in (cfg.get("salt") or {}).get("boundary", {}).values() if "site" in b]
     read += [r for r in (cfg.get("salt") or {}).get("rivers", {}).values() if "site" in r]
     read += [b for st in cfg.get("stations", []) for b in st.get("beside", [])]  # another model beside ours (#194)
     missing = sorted({(s["source"], s["site"]) for s in read} - fetched)

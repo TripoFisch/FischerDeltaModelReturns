@@ -1,0 +1,21 @@
+# Puget Sound 3-Layer Baroclinic Glacial-Sill & Duwamish Salt-Wedge Block
+# Resolves bidirectional estuarine exchange over Admiralty Inlet (-64 m), Tacoma Narrows (-45 m),
+# Hood Canal (-50 m), Whidbey/Skagit surface brackish plume export, and the Lower Duwamish salt wedge.
+
+[block]
+id = "puget-sill-3layer"
+type = "layered-baroclinic-corridor"
+contract = "0.1"
+dims = 2
+layers = 3
+reach = "tidal"
+
+[block.laws]
+flow = "three-layer-hydrostatic-baroclinic"
+salinity = "port-split-minmod-p1-width-centroid"
+entrainment = "richardson-braked-exchange"
+sill_reflux = "admiralty-tacoma-hood-sill-control"
+
+[block.interfaces]
+main_fjord_m = [-15.0, -55.0]
+duwamish_salt_wedge_m = [-2.5, -7.5]

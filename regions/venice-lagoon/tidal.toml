@@ -1,0 +1,480 @@
+# Venice Lagoon (Laguna di Venezia) & Four MOSE Barrier Arrays: tidal network.
+# Datum: ZMPS (Zero Mareografico Punta della Salute; MSL ~ +0.32 m ZMPS, MOSE design closure +1.10 m ZMPS).
+
+[network]
+datum = "ZMPS"
+source = "CORILA / Provveditorato OO.PP. Magistrato alle Acque Bathymetry + ISPRA Mareografico"
+lines = "osm"
+bed = "corila_bathymetry"
+bbox = [12.12, 45.16, 12.62, 45.60]
+dx_m = 1000
+dt_s = 180
+theta = 0.6
+top = 3.0
+manning = 0.026
+
+[salt]
+cell_m = 400
+dispersion_m = 1200
+boundary = { "lido-treporti-sea" = { value = 20450 }, "lido-sannicolo-sea" = { value = 20450 }, "malamocco-sea" = { value = 20500 }, "chioggia-sea" = { value = 20350 } }
+rivers = { "palude-cona" = { value = 35 }, "silone-sile" = { value = 32 }, "osellino-tessera" = { value = 45 }, "fusina-naviglio" = { value = 55 }, "cuori-millecampi" = { value = 65 } }
+
+# ---- Exterior Northern Adriatic Inlet Boundaries (outside the 4 MOSE arrays) ----
+[[junctions]]
+id = "lido-treporti-sea"   # 1: Adriatic outside Lido-Treporti northern barrier array
+lon = 12.4410
+lat = 45.4320
+stage = { source = "ispra", site = "LIDO_DIGA_SUD" }
+
+[[junctions]]
+id = "lido-sannicolo-sea"   # 2: Adriatic outside Lido-San Nicolo southern barrier array
+lon = 12.4350
+lat = 45.4210
+stage = { source = "ispra", site = "LIDO_DIGA_SUD" }
+
+[[junctions]]
+id = "malamocco-sea"   # 3: Adriatic outside Bocca di Malamocco MOSE barrier
+lon = 12.3380
+lat = 45.3340
+stage = { source = "ispra", site = "MALAMOCCO_DIGA_NORD" }
+
+[[junctions]]
+id = "chioggia-sea"   # 4: Adriatic outside Bocca di Chioggia MOSE barrier
+lon = 12.3120
+lat = 45.2320
+stage = { source = "ispra", site = "CHIOGGIA_DIGA_SUD" }
+
+# ---- Lagoon-Side MOSE Barrier Heads ----
+[[junctions]]
+id = "lido-treporti-inner"   # 5: Lagoon side of MOSE Lido-Treporti (21 flap gates, sill -6.5 m)
+lon = 12.4260
+lat = 45.4420
+
+[[junctions]]
+id = "lido-sannicolo-inner"   # 6: Lagoon side of MOSE Lido-San Nicolo (20 flap gates, sill -12.0 m)
+lon = 12.4080
+lat = 45.4260
+
+[[junctions]]
+id = "malamocco-inner"   # 7: Lagoon side of MOSE Malamocco (19 flap gates, sill -14.0 m)
+lon = 12.3080
+lat = 45.3370
+
+[[junctions]]
+id = "chioggia-inner"   # 8: Lagoon side of MOSE Chioggia (18 flap gates, sill -11.0 m)
+lon = 12.2880
+lat = 45.2310
+
+# ---- Historic City of Venice (San Marco, Punta della Salute, Canal Grande & Giudecca) ----
+[[junctions]]
+id = "punta-salute"   # 9: Bacino di San Marco / Punta della Salute bifurcation (Canal Grande vs Giudecca)
+lon = 12.3364
+lat = 45.4310
+
+[[junctions]]
+id = "santa-lucia-tronchetto"   # 10: Western convergence of Canal Grande & Canale della Giudecca
+lon = 12.3120
+lat = 45.4410
+
+[[junctions]]
+id = "murano-fondamente"   # 11: Murano / Canale delle Navi / Marani northern city link
+lon = 12.3540
+lat = 45.4560
+
+# ---- Northern Lagoon (Burano, Torcello, Palude Maggiore, Dese & Silone) ----
+[[junctions]]
+id = "burano-torcello"   # 12: Canale di Burano & Torcello hub
+lon = 12.4180
+lat = 45.4860
+
+[[junctions]]
+id = "sant-erasmo-north"   # 13: Canale di Sant'Erasmo / San Felice eastern northern lagoon
+lon = 12.4480
+lat = 45.4680
+
+[[junctions]]
+id = "palude-cona"   # 14: Dese-Zero estuary at Palude di Cona (node = 14 handoff from `dese`!)
+lon = 12.3920
+lat = 45.5350
+inflow = { source = "ispra", site = "dese_altino", optional = true, catchment = { area_km2 = 285.0, cn_avg = 76.0, lag_h = 9.0, baseflow_m3_s = 8.5 } }
+
+[[junctions]]
+id = "silone-sile"   # 15: Canale Silone / Taglio del Sile controlled northern inflow near Torcello
+lon = 12.4450
+lat = 45.5280
+inflow = { source = "ispra", site = "SILONE_CAPOSILE", optional = true, catchment = { area_km2 = 165.0, cn_avg = 74.0, lag_h = 11.0, baseflow_m3_s = 6.0 } }
+
+[[junctions]]
+id = "osellino-tessera"   # 16: Osellino / Marzenego mainland inflow near Mestre/Tessera
+lon = 12.3120
+lat = 45.4920
+inflow = { source = "ispra", site = "MARZENEGO_MESTRE", optional = true, catchment = { area_km2 = 195.0, cn_avg = 78.0, lag_h = 8.0, baseflow_m3_s = 5.5 } }
+
+# ---- Central Lagoon (Canale dei Petroli, Fusina / Naviglio del Brenta, Porto Marghera, Poveglia) ----
+[[junctions]]
+id = "san-leonardo-petroli"   # 17: Mid-lagoon junction of Canale dei Petroli (Malamocco-Marghera)
+lon = 12.2480
+lat = 45.3820
+
+[[junctions]]
+id = "fusina-naviglio"   # 18: Regulated Naviglio del Brenta lock/weir outflow at Fusina (NOT mainstem Brenta!)
+lon = 12.2540
+lat = 45.4220
+inflow = { source = "ispra", site = "NAVIGLIO_FUSINA", optional = true, catchment = { area_km2 = 145.0, cn_avg = 77.0, lag_h = 8.0, baseflow_m3_s = 6.5, max_flow_m3_s = 22.0 } }
+
+[[junctions]]
+id = "porto-marghera"   # 19: Porto Marghera industrial basin & Canale Vittorio Emanuele III head
+lon = 12.2480
+lat = 45.4560
+
+[[junctions]]
+id = "poveglia-central"   # 20: Central lagoon watershed (Partiacqua) between Lido & Malamocco basins
+lon = 12.3280
+lat = 45.3840
+
+# ---- Southern Lagoon (Pellestrina, Chioggia Vigo, Canale Lombardo, Valle Millecampi) ----
+[[junctions]]
+id = "san-pietro-pellestrina"   # 21: Canale di San Pietro in Volta / Pellestrina watershed
+lon = 12.3050
+lat = 45.2850
+
+[[junctions]]
+id = "chioggia-vigo"   # 22: Chioggia Vigo / Lusenzo historic southern city hub
+lon = 12.2790
+lat = 45.2260
+
+[[junctions]]
+id = "cuori-millecampi"   # 23: Valle Millecampi & Canale dei Cuori western southern lagoon (strictly north of Brondolo!)
+lon = 12.2080
+lat = 45.2580
+inflow = { source = "ispra", site = "CUORI_CA_BIANCA", optional = true, catchment = { area_km2 = 175.0, cn_avg = 78.0, lag_h = 10.0, baseflow_m3_s = 5.5 } }
+
+# ---- Channels ----
+[[channels]]
+id = "canale-treporti"
+display_width_m = 2400
+names = ["Canale di Treporti"]
+coords = [[12.4220, 45.4640]]
+from = "lido-treporti-inner"
+to = "burano-torcello"
+
+[[channels]]
+id = "canale-san-felice"
+display_width_m = 2200
+names = ["Canale di San Felice", "Canale di Sant'Erasmo"]
+coords = [[12.4410, 45.4550]]
+from = "lido-treporti-inner"
+to = "sant-erasmo-north"
+
+[[channels]]
+id = "sant-erasmo-burano"
+display_width_m = 2800
+names = ["Palude della Centrega"]
+coords = [[12.4350, 45.4780]]
+from = "sant-erasmo-north"
+to = "burano-torcello"
+
+[[channels]]
+id = "canale-san-nicolo-san-marco"
+display_width_m = 1600
+names = ["Canale di San Nicolo", "Bacino di San Marco"]
+coords = [[12.3720, 45.4280]]
+from = "lido-sannicolo-inner"
+to = "punta-salute"
+
+[[channels]]
+id = "canale-marani-murano"
+display_width_m = 1800
+names = ["Canale dei Marani"]
+coords = [[12.3820, 45.4440]]
+from = "lido-sannicolo-inner"
+to = "murano-fondamente"
+
+[[channels]]
+id = "murano-burano-gherline"
+display_width_m = 3600
+names = ["Canale di Murano", "Canale Bisatto"]
+coords = [[12.3860, 45.4720]]
+from = "murano-fondamente"
+to = "burano-torcello"
+
+[[channels]]
+id = "burano-palude-cona"
+display_width_m = 3800
+names = ["Canale Dese", "Palude di Cona"]
+coords = [[12.4050, 45.5120]]
+from = "burano-torcello"
+to = "palude-cona"
+
+[[channels]]
+id = "burano-silone"
+display_width_m = 3200
+names = ["Canale Borgognoni", "Canale Silone"]
+coords = [[12.4320, 45.5080]]
+from = "burano-torcello"
+to = "silone-sile"
+
+[[channels]]
+id = "murano-tessera"
+display_width_m = 2800
+names = ["Canale di Tessera", "Palude della Rosa"]
+coords = [[12.3320, 45.4740]]
+from = "murano-fondamente"
+to = "osellino-tessera"
+
+[[channels]]
+id = "canal-grande"
+display_width_m = 120
+names = ["Canal Grande"]
+coords = [[12.3285, 45.4355], [12.3358, 45.4380], [12.3245, 45.4415]]
+from = "punta-salute"
+to = "santa-lucia-tronchetto"
+
+[[channels]]
+id = "canale-giudecca"
+display_width_m = 420
+names = ["Canale della Giudecca"]
+coords = [[12.3220, 45.4285]]
+from = "punta-salute"
+to = "santa-lucia-tronchetto"
+
+[[channels]]
+id = "santa-lucia-murano"
+display_width_m = 1400
+names = ["Canale delle Fondamente Nove", "Canale di Cannaregio"]
+coords = [[12.3320, 45.4510]]
+from = "santa-lucia-tronchetto"
+to = "murano-fondamente"
+
+[[channels]]
+id = "canale-vittorio-emanuele"
+display_width_m = 1200
+names = ["Canale Vittorio Emanuele III"]
+coords = [[12.2780, 45.4480]]
+from = "santa-lucia-tronchetto"
+to = "porto-marghera"
+
+[[channels]]
+id = "marghera-fusina"
+display_width_m = 1600
+names = ["Canale Industriale Ovest", "Canale Malamocco-Marghera Nord"]
+coords = [[12.2510, 45.4380]]
+from = "porto-marghera"
+to = "fusina-naviglio"
+
+[[channels]]
+id = "canale-dei-petroli-lower"
+display_width_m = 2800
+names = ["Canale dei Petroli (Malamocco-Marghera)"]
+coords = [[12.2780, 45.3580]]
+from = "malamocco-inner"
+to = "san-leonardo-petroli"
+
+[[channels]]
+id = "canale-dei-petroli-upper"
+display_width_m = 2600
+names = ["Canale dei Petroli Nord"]
+coords = [[12.2510, 45.4020]]
+from = "san-leonardo-petroli"
+to = "fusina-naviglio"
+
+[[channels]]
+id = "malamocco-poveglia"
+display_width_m = 3600
+names = ["Canale di Santo Spirito", "Canale Orfano"]
+coords = [[12.3180, 45.3620]]
+from = "malamocco-inner"
+to = "poveglia-central"
+
+[[channels]]
+id = "poveglia-punta-salute"
+display_width_m = 3200
+names = ["Canale Orfano", "Canale di San Marco"]
+coords = [[12.3360, 45.4060]]
+from = "poveglia-central"
+to = "punta-salute"
+
+[[channels]]
+id = "poveglia-fusina"
+display_width_m = 3800
+names = ["Laguna Centrale Sheet"]
+coords = [[12.2880, 45.4020]]
+from = "poveglia-central"
+to = "fusina-naviglio"
+
+[[channels]]
+id = "malamocco-pellestrina"
+display_width_m = 3200
+names = ["Canale di San Pietro", "Canale di Pellestrina"]
+coords = [[12.3060, 45.3110]]
+from = "malamocco-inner"
+to = "san-pietro-pellestrina"
+
+[[channels]]
+id = "chioggia-pellestrina"
+display_width_m = 3000
+names = ["Canale di Caroman", "Canale Rocchetta"]
+coords = [[12.2980, 45.2580]]
+from = "chioggia-inner"
+to = "san-pietro-pellestrina"
+
+[[channels]]
+id = "chioggia-vigo-channel"
+display_width_m = 1400
+names = ["Canale di Chioggia", "Canale Lombardo"]
+coords = [[12.2830, 45.2280]]
+from = "chioggia-inner"
+to = "chioggia-vigo"
+
+[[channels]]
+id = "chioggia-millecampi"
+display_width_m = 4200
+names = ["Canale Perognola", "Canale Poco Pesce", "Valle Millecampi"]
+coords = [[12.2450, 45.2420]]
+from = "chioggia-inner"
+to = "cuori-millecampi"
+
+[[channels]]
+id = "millecampi-petroli-watershed"
+display_width_m = 4400
+names = ["Laguna Sud-Centrale Partiacqua"]
+coords = [[12.2250, 45.3180]]
+from = "cuori-millecampi"
+to = "san-leonardo-petroli"
+
+# ---- Single-Counted Venice Lagoon 2D Open-Water & Barene/Velme Pools (total active lagoon = 415.0 km2) ----
+[[pools]]
+id = "laguna-nord-palude-maggiore"
+name = "Northern Lagoon: Palude Maggiore, Palude di Cona & Torcello barene/velme net of channels"
+junction = "burano-torcello"
+bbox = [12.365, 45.475, 12.535, 45.575]
+area_m2 = 98000000
+bed = -0.95
+opening_m2 = 28000
+
+[[pools]]
+id = "laguna-nord-campalto-murano"
+name = "Northern-Central Lagoon: Campalto, Tessera & Murano flats net of channels"
+junction = "murano-fondamente"
+bbox = [12.275, 45.445, 12.395, 45.515]
+area_m2 = 54000000
+bed = -1.10
+opening_m2 = 22000
+
+[[pools]]
+id = "laguna-centrale-poveglia"
+name = "Central Lagoon: Sant'Angelo della Polvere, Poveglia & Malamocco-Lido open sheet net of channels"
+junction = "poveglia-central"
+bbox = [12.245, 45.345, 12.375, 45.428]
+area_m2 = 86000000
+bed = -1.35
+opening_m2 = 30000
+
+[[pools]]
+id = "laguna-centrale-casse-marghera"
+name = "Western Central Lagoon: Fusina, Moranzani & San Leonardo velme flats net of Petroli fairway"
+junction = "san-leonardo-petroli"
+bbox = [12.195, 45.355, 12.275, 45.435]
+area_m2 = 42000000
+bed = -1.15
+opening_m2 = 18000
+
+[[pools]]
+id = "laguna-sud-valle-millecampi"
+name = "Southern Lagoon: Valle Millecampi & Petta di Bo open basin and salt marshes net of channels"
+junction = "cuori-millecampi"
+bbox = [12.165, 45.225, 12.295, 45.345]
+area_m2 = 76000000
+bed = -1.05
+opening_m2 = 25000
+
+# ---- The Four Operable MOSE Mobile Storm-Barrier Arrays (preventive operational closure @ +0.95 m ZMPS for +1.10 m forecast) ----
+[[gates]]
+id = "mose-lido-treporti"
+from = "lido-treporti-inner"
+to = "lido-treporti-sea"
+width_m = 420.0
+sill = -6.5
+coef = 0.92
+rule = "close-at-level"
+close_at = [{ station = "LIDO_DIGA_SUD", level = 0.95 }, { station = "PUNTA_SALUTE", level = 0.95 }]
+
+[[gates]]
+id = "mose-lido-sannicolo"
+from = "lido-sannicolo-inner"
+to = "lido-sannicolo-sea"
+width_m = 400.0
+sill = -12.0
+coef = 0.92
+rule = "close-at-level"
+close_at = [{ station = "LIDO_DIGA_SUD", level = 0.95 }, { station = "PUNTA_SALUTE", level = 0.95 }]
+
+[[gates]]
+id = "mose-malamocco"
+from = "malamocco-inner"
+to = "malamocco-sea"
+width_m = 380.0
+sill = -14.0
+coef = 0.92
+rule = "close-at-level"
+close_at = [{ station = "MALAMOCCO_DIGA_NORD", level = 0.95 }, { station = "PUNTA_SALUTE", level = 0.95 }]
+
+[[gates]]
+id = "mose-chioggia"
+from = "chioggia-inner"
+to = "chioggia-sea"
+width_m = 360.0
+sill = -11.0
+coef = 0.92
+rule = "close-at-level"
+close_at = [{ station = "CHIOGGIA_DIGA_SUD", level = 0.95 }, { station = "PUNTA_SALUTE", level = 0.95 }]
+
+# ---- Exterior Reference & Held-Out Interior Verification Stations ----
+[[stations]]
+site = "LIDO_DIGA_SUD"
+lon = 12.4260
+lat = 45.4420
+off_m = 2000
+held_out = true
+
+[[stations]]
+site = "MALAMOCCO_DIGA_NORD"
+lon = 12.3080
+lat = 45.3370
+off_m = 2000
+held_out = true
+
+[[stations]]
+site = "CHIOGGIA_DIGA_SUD"
+lon = 12.2880
+lat = 45.2310
+off_m = 2000
+held_out = true
+
+[[stations]]
+site = "PUNTA_SALUTE"
+lon = 12.3364
+lat = 45.4310
+off_m = 1000
+held_out = true
+
+[[stations]]
+site = "BURANO"
+lon = 12.4180
+lat = 45.4860
+off_m = 1500
+held_out = true
+
+[[stations]]
+site = "CHIOGGIA_VIGO"
+lon = 12.2790
+lat = 45.2260
+off_m = 1500
+held_out = true
+
+[[stations]]
+site = "MARGHERA"
+lon = 12.2480
+lat = 45.4560
+off_m = 1500
+held_out = true

@@ -40,3 +40,23 @@
     handle_path /sturgeon/ny-harbor/* {
         reverse_proxy 192.168.5.231:8091
     }
+    # Puget Sound, Elliott Bay & Green-Duwamish (v1.9.0 Region #5): opens on Elliott Bay & Duwamish mouth.
+    redir /sturgeon/puget-sound /sturgeon/puget-sound/?region=puget-sound 308
+    @sturgeon_ps_bare {
+        path /sturgeon/puget-sound/
+        not query region=*
+    }
+    redir @sturgeon_ps_bare /sturgeon/puget-sound/?region=puget-sound 302
+    handle_path /sturgeon/puget-sound/* {
+        reverse_proxy 192.168.5.231:8091
+    }
+    # Venice Lagoon & Four MOSE Storm Barriers (v1.9.0 Region #6): opens on San Marco & three Adriatic inlets.
+    redir /sturgeon/venice-lagoon /sturgeon/venice-lagoon/?region=venice-lagoon 308
+    @sturgeon_vl_bare {
+        path /sturgeon/venice-lagoon/
+        not query region=*
+    }
+    redir @sturgeon_vl_bare /sturgeon/venice-lagoon/?region=venice-lagoon 302
+    handle_path /sturgeon/venice-lagoon/* {
+        reverse_proxy 192.168.5.231:8091
+    }

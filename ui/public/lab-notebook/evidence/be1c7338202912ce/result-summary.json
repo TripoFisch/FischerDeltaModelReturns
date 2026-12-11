@@ -1,0 +1,557 @@
+{
+  "source_sha256": "964dc77fb1c6e7b5dffc4672b1916c7a21692cf83b08def5babed1e82304af14",
+  "first_seven": {
+    "coupled15": {
+      "common_samples": 201,
+      "velocity_rms_ms": 1.520734819290773e-05,
+      "velocity_max_ms": 5.253586633759393e-05,
+      "surface_rms_m": 1.1723444095597283e-05,
+      "interface_rms_m": 6.437377724600101e-06
+    },
+    "coupled30": {
+      "common_samples": 201,
+      "velocity_rms_ms": 0.03400272842475736,
+      "velocity_max_ms": 0.1359371693826615,
+      "surface_rms_m": 0.08470296413943611,
+      "interface_rms_m": 0.12458926659731064
+    },
+    "coupled30_equal": {
+      "common_samples": 201,
+      "velocity_rms_ms": 5.891656175003187e-05,
+      "velocity_max_ms": 0.0001908550121465253,
+      "surface_rms_m": 4.271631229212238e-05,
+      "interface_rms_m": 2.3642257091435873e-05
+    },
+    "coupled30_halfcfl": {
+      "common_samples": 201,
+      "velocity_rms_ms": 4.751574406756261e-05,
+      "velocity_max_ms": 0.0002174353465590386,
+      "surface_rms_m": 8.393170480166905e-05,
+      "interface_rms_m": 4.590035927353776e-05
+    },
+    "coupled60": {
+      "common_samples": 201,
+      "velocity_rms_ms": 0.00023498077121154827,
+      "velocity_max_ms": 0.0007167287374032407,
+      "surface_rms_m": 0.00016154586210795837,
+      "interface_rms_m": 8.979627613285744e-05
+    },
+    "replay30": {
+      "common_samples": 201,
+      "velocity_rms_ms": 0.03333610138655515,
+      "velocity_max_ms": 0.1294518200818339,
+      "surface_rms_m": 0.08164463531290841,
+      "interface_rms_m": 0.1255859830246052
+    },
+    "replay30_equal": {
+      "common_samples": 201,
+      "velocity_rms_ms": 2.3413273526933953e-05,
+      "velocity_max_ms": 0.00011165369930367375,
+      "surface_rms_m": 3.7632345907604265e-05,
+      "interface_rms_m": 2.16261935455398e-05
+    }
+  },
+  "full_exposed": {
+    "baseline": {
+      "samples": 2982,
+      "last_time_s": 89424.0,
+      "velocity_rms_ms": 0.055622455468441,
+      "velocity_max_ms": 0.2744783743328412,
+      "surface_rms_m": 0.26538282942623986
+    },
+    "equal": {
+      "samples": 2982,
+      "last_time_s": 89424.0,
+      "velocity_rms_ms": 0.00032912250730508173,
+      "velocity_max_ms": 0.0011014652199408913,
+      "surface_rms_m": 0.00022410127857221376
+    }
+  },
+  "heldout_standalone": {
+    "reversing_ports-baseline": {
+      "same_clock_fine_comparison": {
+        "z_top_m": {
+          "rms": 0.018286540045330528,
+          "max": 0.09904428302906987
+        },
+        "u_ms": {
+          "rms": 0.027430914333276595,
+          "max": 0.22963653151288743
+        },
+        "area_m2": {
+          "rms": 1.8286540045330524,
+          "max": 9.904428302906979
+        },
+        "wet_support_disagreements": 0
+      }
+    },
+    "reversing_ports-equal": {
+      "same_clock_fine_comparison": {
+        "z_top_m": {
+          "rms": 0.017447068109611098,
+          "max": 0.09287230741782726
+        },
+        "u_ms": {
+          "rms": 0.025692196428789033,
+          "max": 0.21164974209694476
+        },
+        "area_m2": {
+          "rms": 1.74470681096111,
+          "max": 9.287230741782707
+        },
+        "wet_support_disagreements": 0
+      }
+    },
+    "reversing_ports-fine": {},
+    "stratified_lake-baseline": {
+      "still_pass": false,
+      "velocity_max_ms": 2.065949971211058,
+      "level_change_max_m": 5.577124536826429
+    },
+    "stratified_lake-equal": {
+      "still_pass": true,
+      "velocity_max_ms": 1.4733595570185264e-13,
+      "level_change_max_m": 5.382361223382759e-13
+    },
+    "wave_mode11_dt37-baseline": {
+      "maximum_surface_perturbation_m": 1.1776328930323214,
+      "amplitude_ratio_max": 1.6990422851954325,
+      "amplitude_ratio_final": 2.824958663878993e-11,
+      "semidiscrete": {
+        "complex_error_relative_initial_max": 2.689933306650484,
+        "phase_error_radians_max": 3.12826851468384,
+        "final_phase_error_radians": -2.610042625772228
+      },
+      "all_resolved_mode_amplitude_max_m": [
+        1.1620278001263072e-07,
+        0.00010785782662389896,
+        3.0747233591501765e-07,
+        0.007247826952536886,
+        1.5836949519210895e-07,
+        0.0006529913157197393,
+        2.768678711578722e-06,
+        8.796672420989768e-05,
+        1.9306643936235058e-07,
+        0.01906309778664138,
+        8.495211425956902e-05,
+        4.866397977834824e-05,
+        2.6503375658919726e-05,
+        0.5646901886739559,
+        4.385072283143145e-06,
+        2.4125112581255574e-05
+      ]
+    },
+    "wave_mode11_dt37-equal": {
+      "maximum_surface_perturbation_m": 0.00015272642629679463,
+      "amplitude_ratio_max": 1.5324989520248329,
+      "amplitude_ratio_final": 1.1853822744977525,
+      "semidiscrete": {
+        "complex_error_relative_initial_max": 2.5283312093681793,
+        "phase_error_radians_max": 3.1322640538308923,
+        "final_phase_error_radians": 0.3401106514378247
+      },
+      "all_resolved_mode_amplitude_max_m": [
+        1.0762688838503674e-10,
+        2.3872169059907335e-14,
+        3.5932028842006897e-12,
+        2.93581272416792e-14,
+        1.1926081327971915e-12,
+        2.6053948511285497e-14,
+        3.6034061627301853e-12,
+        2.4641434355267336e-14,
+        1.6925771945092732e-11,
+        1.3709965662574836e-10,
+        7.66249476010589e-05,
+        5.2997158412598256e-14,
+        5.692902928669077e-12,
+        6.559756034421695e-14,
+        1.818017625380949e-12,
+        5.866242249884843e-14
+      ]
+    },
+    "wave_mode15_dt53-baseline": {
+      "maximum_surface_perturbation_m": 2.7244277527907954,
+      "amplitude_ratio_max": 3.68569407598989,
+      "amplitude_ratio_final": 5.47789291839875e-09,
+      "semidiscrete": {
+        "complex_error_relative_initial_max": 4.6170230340933065,
+        "phase_error_radians_max": 3.1203398818998704,
+        "final_phase_error_radians": -1.0263079588747723
+      },
+      "all_resolved_mode_amplitude_max_m": [
+        2.3180991402261323e-07,
+        0.02882394383736307,
+        4.199173966862402e-06,
+        0.008892365311805844,
+        5.013725560009839e-06,
+        0.005430623339586794,
+        1.314127168755859e-06,
+        0.09238341329489386,
+        7.128410550319307e-07,
+        0.8404216225848635,
+        5.946534577853444e-07,
+        0.8720044944288765,
+        2.0282028652030177e-06,
+        0.051462008452877836,
+        0.000184284703799055,
+        0.017284028023500354
+      ]
+    },
+    "wave_mode15_dt53-equal": {
+      "maximum_surface_perturbation_m": 0.000268478430265986,
+      "amplitude_ratio_max": 2.692326943391374,
+      "amplitude_ratio_final": 2.6923269433913743,
+      "semidiscrete": {
+        "complex_error_relative_initial_max": 3.4511645003987548,
+        "phase_error_radians_max": 3.1366916833027836,
+        "final_phase_error_radians": 0.1740631973604557
+      },
+      "all_resolved_mode_amplitude_max_m": [
+        2.379975256512207e-11,
+        1.8328148317672375e-10,
+        5.045064133474294e-12,
+        1.8206754932346367e-14,
+        6.615721301881843e-12,
+        4.2237524046185114e-14,
+        1.155857258699099e-11,
+        4.516439344404964e-14,
+        2.1313451555905952e-11,
+        8.218736171534036e-14,
+        7.955051033168886e-11,
+        7.669319100315623e-14,
+        2.262278377489091e-09,
+        1.1044948486368823e-13,
+        0.00013461634716924764,
+        1.0845705089977827e-13
+      ]
+    },
+    "wave_mode3_dt17-baseline": {
+      "maximum_surface_perturbation_m": 0.00010651675403096297,
+      "amplitude_ratio_max": 1.0657866977290005,
+      "amplitude_ratio_final": 0.9459692293660548,
+      "semidiscrete": {
+        "complex_error_relative_initial_max": 1.948368512427982,
+        "phase_error_radians_max": 2.4938600084575615,
+        "final_phase_error_radians": -2.4771948007671587
+      },
+      "all_resolved_mode_amplitude_max_m": [
+        4.254890950854431e-14,
+        2.2289229572489412e-14,
+        5.3289334886322934e-05,
+        2.873815808460186e-14,
+        3.019095358331757e-14,
+        2.7665530261048253e-09,
+        3.945268447686322e-14,
+        2.230811197211054e-14,
+        2.235936228922814e-11,
+        8.30540117184963e-14,
+        2.759916278800294e-13,
+        4.704489348393946e-14,
+        5.02225397645467e-14,
+        4.2806701288284337e-14,
+        9.908761861861019e-13,
+        7.02584914424903e-14
+      ]
+    },
+    "wave_mode3_dt17-equal": {
+      "maximum_surface_perturbation_m": 0.00010598884693581567,
+      "amplitude_ratio_max": 1.0608942797653294,
+      "amplitude_ratio_final": 0.9527682426625307,
+      "semidiscrete": {
+        "complex_error_relative_initial_max": 1.9072986437338728,
+        "phase_error_radians_max": 2.3648775004598335,
+        "final_phase_error_radians": -2.3456704606057857
+      },
+      "all_resolved_mode_amplitude_max_m": [
+        2.3263357003974586e-14,
+        3.465727851666698e-14,
+        5.3044713988139955e-05,
+        3.350995983476511e-14,
+        6.391601424979378e-14,
+        2.3959205882049143e-09,
+        2.533327809116683e-14,
+        3.2868692842103127e-14,
+        2.2037862636056515e-11,
+        4.604242961919585e-14,
+        2.2561751767663613e-13,
+        4.493613288806071e-14,
+        5.631325439273547e-14,
+        4.2407584277220495e-14,
+        9.105473883867957e-13,
+        4.843060349448384e-14
+      ]
+    },
+    "wave_variable_cfl-baseline": {
+      "maximum_surface_perturbation_m": 2.057841363035612,
+      "amplitude_ratio_max": 3.521810448600467,
+      "amplitude_ratio_final": 0.006401388407455159,
+      "semidiscrete": {
+        "complex_error_relative_initial_max": 4.44763396553764,
+        "phase_error_radians_max": 3.1407988985313047,
+        "final_phase_error_radians": -1.3953253492675357
+      },
+      "all_resolved_mode_amplitude_max_m": [
+        4.4761764295043286e-07,
+        3.37459096262676e-08,
+        4.340699674410515e-07,
+        0.012969522567515433,
+        7.72518251266161e-07,
+        1.5070089875792402e-07,
+        2.0967309947767038e-07,
+        0.015991071605135,
+        2.025689962229613e-06,
+        1.4771701812657267e-07,
+        0.00017609052242960338,
+        1.0229232388511431,
+        0.0001084884397417464,
+        8.285963144980697e-05,
+        5.474963095234389e-07,
+        0.0033393579525461993
+      ]
+    },
+    "wave_variable_cfl-equal": {
+      "maximum_surface_perturbation_m": 0.00015154026280674753,
+      "amplitude_ratio_max": 1.5156050911878896,
+      "amplitude_ratio_final": 0.9551232412420972,
+      "semidiscrete": {
+        "complex_error_relative_initial_max": 2.4980524233047787,
+        "phase_error_radians_max": 3.1257038579639214,
+        "final_phase_error_radians": 1.7871363993685492
+      },
+      "all_resolved_mode_amplitude_max_m": [
+        1.1769160562127892e-10,
+        1.8303882305062493e-14,
+        5.328774260698184e-12,
+        3.4990338338321736e-14,
+        1.5998598640168416e-12,
+        3.77948385930529e-14,
+        3.03366313223154e-12,
+        3.015853466048609e-14,
+        5.85853006324533e-11,
+        2.5934409389334277e-10,
+        7.578025455921375e-05,
+        4.670724947805104e-14,
+        1.880728177949749e-11,
+        8.81892008417565e-14,
+        4.792458805862683e-12,
+        8.731149461730191e-14
+      ]
+    },
+    "wave_variable_exchange-baseline": {
+      "maximum_surface_perturbation_m": 1.061773560799761,
+      "amplitude_ratio_max": 142.34596713265952,
+      "amplitude_ratio_final": 52.058065793582834,
+      "semidiscrete": {
+        "complex_error_relative_initial_max": 142.02794011898806,
+        "phase_error_radians_max": 3.1379085149436166,
+        "final_phase_error_radians": 2.6001047729497944
+      },
+      "all_resolved_mode_amplitude_max_m": [
+        1.4041860995490592e-05,
+        0.008617727227249563,
+        2.3929527030162737e-05,
+        0.0017100997789402247,
+        3.920112785440127e-05,
+        0.00013988224130949252,
+        0.0001301148058950099,
+        1.3055694585246528e-05,
+        0.0005592527184255481,
+        8.528532476950799e-06,
+        0.007117298356616002,
+        4.961804836916587e-05,
+        0.09850588044747702,
+        0.00046430931950264606,
+        0.5770097249824961,
+        0.00027356942955373284
+      ]
+    },
+    "wave_variable_exchange-equal": {
+      "maximum_surface_perturbation_m": 0.00015698870658116033,
+      "amplitude_ratio_max": 1.5741039066120315,
+      "amplitude_ratio_final": 1.525764229023088,
+      "semidiscrete": {
+        "complex_error_relative_initial_max": 2.533131735263807,
+        "phase_error_radians_max": 3.1190521059845535,
+        "final_phase_error_radians": 2.941398720748978
+      },
+      "all_resolved_mode_amplitude_max_m": [
+        1.0655298784971502e-10,
+        2.2957742146850516e-14,
+        1.7925858894194866e-11,
+        3.108975429655429e-14,
+        3.57437865579279e-12,
+        3.492830166508068e-14,
+        1.458299392979676e-11,
+        6.51181831759791e-14,
+        6.364014116467784e-11,
+        4.769342896753852e-10,
+        7.870519533041387e-05,
+        4.5144829958227586e-14,
+        2.5673959556469864e-11,
+        6.933543090203054e-14,
+        9.866077528328491e-09,
+        5.957183713303207e-14
+      ]
+    },
+    "wave_varying_depth-baseline": {
+      "same_clock_fine_comparison": {
+        "z_top_m": {
+          "rms": 0.3651318251145625,
+          "max": 1.029199075915714
+        },
+        "u_ms": {
+          "rms": 0.19357027036505214,
+          "max": 0.6399265509362106
+        },
+        "area_m2": {
+          "rms": 182.56591255728122,
+          "max": 514.5995379578571
+        },
+        "wet_support_disagreements": 0
+      }
+    },
+    "wave_varying_depth-equal": {
+      "same_clock_fine_comparison": {
+        "z_top_m": {
+          "rms": 0.09480839137261224,
+          "max": 0.34535750146935174
+        },
+        "u_ms": {
+          "rms": 0.07874086898405115,
+          "max": 0.3192405558745304
+        },
+        "area_m2": {
+          "rms": 47.40419568630611,
+          "max": 172.6787507346762
+        },
+        "wet_support_disagreements": 0
+      }
+    },
+    "wave_varying_depth-fine": {},
+    "wet_dry_release-baseline": {
+      "same_clock_fine_comparison": {
+        "z_top_m": {
+          "rms": 0.03146415238459949,
+          "max": 0.21450894946764476
+        },
+        "u_ms": {
+          "rms": 0.17294618669870412,
+          "max": 1.2127373924912885
+        },
+        "area_m2": {
+          "rms": 15.732076192299743,
+          "max": 107.25447473382238
+        },
+        "wet_support_disagreements": 16
+      }
+    },
+    "wet_dry_release-equal": {
+      "same_clock_fine_comparison": {
+        "z_top_m": {
+          "rms": 0.02385723680641441,
+          "max": 0.1479156611642432
+        },
+        "u_ms": {
+          "rms": 0.12316965160063083,
+          "max": 0.8705417009882603
+        },
+        "area_m2": {
+          "rms": 11.928618403207205,
+          "max": 73.9578305821216
+        },
+        "wet_support_disagreements": 10
+      }
+    },
+    "wet_dry_release-fine": {}
+  },
+  "heldout_coupled": {
+    "exposed_equal_full-equal": {
+      "exact_common_samples": 2982,
+      "duration_s": 89424.0,
+      "velocity_rms_ms": 0.00032912250730508173,
+      "velocity_max_ms": 0.0011014652199408913,
+      "surface_rms_m": 0.0002241012785722298,
+      "interface_rms_m": 0.0001244983554311378,
+      "final_dye_by_owner_kg": {
+        "gate": 97.14018556404756,
+        "basins": 2.808953197288031
+      }
+    },
+    "heldout_shallow-baseline": {
+      "exact_common_samples": 228,
+      "duration_s": 12000.0,
+      "velocity_rms_ms": 0.00032912130160124196,
+      "velocity_max_ms": 0.0007092235626465458,
+      "surface_rms_m": 6.997119618046723e-05,
+      "interface_rms_m": 6.247403012473906e-05,
+      "final_dye_by_owner_kg": {
+        "gate": 65.34522147830195,
+        "basins": 34.65477852169807
+      }
+    },
+    "heldout_shallow-equal": {
+      "exact_common_samples": 228,
+      "duration_s": 12000.0,
+      "velocity_rms_ms": 0.00032274376529023647,
+      "velocity_max_ms": 0.0006988077626197756,
+      "surface_rms_m": 6.431468467953862e-05,
+      "interface_rms_m": 6.018473722469157e-05,
+      "final_dye_by_owner_kg": {
+        "gate": 65.34504007025521,
+        "basins": 34.65495992974472
+      }
+    },
+    "heldout_shallow-fine": {
+      "exact_common_samples": 1813,
+      "duration_s": 12000.0,
+      "velocity_rms_ms": 0.0,
+      "velocity_max_ms": 0.0,
+      "surface_rms_m": 0.0,
+      "interface_rms_m": 0.0,
+      "final_dye_by_owner_kg": {
+        "gate": 65.34307449100933,
+        "basins": 34.65692550899087
+      }
+    },
+    "heldout_stronger_tide-baseline": {
+      "exact_common_samples": 326,
+      "duration_s": 12000.0,
+      "velocity_rms_ms": 0.00042441471004169327,
+      "velocity_max_ms": 0.0011405402260446906,
+      "surface_rms_m": 0.00019964605835082238,
+      "interface_rms_m": 0.00013554160732654974,
+      "final_dye_by_owner_kg": {
+        "gate": 88.4443926299792,
+        "basins": 11.555607370020844
+      }
+    },
+    "heldout_stronger_tide-equal": {
+      "exact_common_samples": 326,
+      "duration_s": 12000.0,
+      "velocity_rms_ms": 0.00041064102372662315,
+      "velocity_max_ms": 0.0010728100972592289,
+      "surface_rms_m": 0.00018848360421205558,
+      "interface_rms_m": 0.00012828196550033688,
+      "final_dye_by_owner_kg": {
+        "gate": 88.44294186881865,
+        "basins": 11.557058131181362
+      }
+    },
+    "heldout_stronger_tide-fine": {
+      "exact_common_samples": 2596,
+      "duration_s": 12000.0,
+      "velocity_rms_ms": 0.0,
+      "velocity_max_ms": 0.0,
+      "surface_rms_m": 0.0,
+      "interface_rms_m": 0.0,
+      "final_dye_by_owner_kg": {
+        "gate": 88.42155099133554,
+        "basins": 11.578449008664537
+      }
+    }
+  },
+  "native_completion_count": 21,
+  "all_native_inventory_cfl_gates": true,
+  "coupled_audit_count": 7,
+  "all_coupled_audits_pass": true
+}

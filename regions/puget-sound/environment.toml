@@ -1,0 +1,133 @@
+# Sturgeon World Contract v1 — Puget Sound, Elliott Bay & Green-Duwamish (`puget-sound`)
+
+[world_contract]
+schema_version = 1
+region_id = "puget-sound"
+region_name = "Puget Sound, Elliott Bay & the Green-Duwamish River"
+vertical_datum = "NAVD88"
+timezone = "America/Los_Angeles"
+forecast_horizon_hours = 48
+
+[accounting]
+single_counted_runoff_rule = "incremental-catchments-below-gauges-only"
+direct_open_water_rain_separated = true
+single_counted_storage_rule = "fairway-conveyance-plus-disjoint-pool-or-2d-sheet"
+waterbody_four_questions_verified = true
+
+[contracts.subsurface_bathymetry_and_geometry]
+status = "wired"
+warning_if_missing = "The model won't be as good as you want without subsurface bathymetry across Puget Sound's sills and fjord basins (-64 m Admiralty Inlet, -45 m Tacoma Narrows, -50 m Hood Canal, -28 m Deception Pass vs -260 m Main Basin), offshore Strait of Juan de Fuca approaches, and rivers (Fischer's 1965 Green-Duwamish depths & dredged -15.5 m Harbor Island salt-wedge waterways): missing sill depths destroy reflux, bottom salt exchange, and the Whidbey Island Skagit split."
+[contracts.subsurface_bathymetry_and_geometry.coverage]
+bays_and_sills = "surveyed"
+offshore_and_bars = "surveyed"
+rivers_and_canals = "surveyed_sections"
+[[contracts.subsurface_bathymetry_and_geometry.sources]]
+provider = "NOAA NCEI + USGS PP 582-A + USACE Seattle District"
+dataset_or_adapter = "NOAA Puget Sound 1/3 arc-sec DEM + Hugo Fischer (1968) USGS PP 582-A Green-Duwamish cross-sections + Ballard Locks & Ship Canal soundings"
+vertical_datum = "NAVD88"
+spatial_resolution = "10 m Puget DEM & surveyed Duwamish river sections"
+[[contracts.subsurface_bathymetry_and_geometry.expects]]
+quantity = "fjord_sill_and_basin_bathymetry"
+unit = "m"
+datum_or_reference = "NAVD88"
+description = "Compound width-elevation profiles b(z) resolving controlling glacial sills (-64 m Admiralty, -45 m Tacoma, -50 m Hood, -28 m Deception Pass) and 200-280 m deep fjord troughs."
+[[contracts.subsurface_bathymetry_and_geometry.expects]]
+quantity = "strait_of_juan_de_fuca_and_rosario_approaches"
+unit = "m"
+datum_or_reference = "NAVD88"
+description = "Exterior marine sill approaches at Port Townsend and Rosario Strait / Deception Pass."
+[[contracts.subsurface_bathymetry_and_geometry.expects]]
+quantity = "duwamish_and_puget_river_cross_sections"
+unit = "m, m, m"
+datum_or_reference = "NAVD88"
+description = "Surveyed (z_m, width_m, wetted_perimeter_m) sections from Renton Junction through Cherry St, Boeing Bridge, and Harbor Island East/West Waterways."
+
+[contracts.weather]
+status = "wired"
+warning_if_missing = "I can't be as good as possible unless you give me Puget Sound channelled N/S marine winds and air temperature: southerly gales alter surface plume export out Deception Pass vs Saratoga Passage and drive Hood Canal upwelling."
+[[contracts.weather.sources]]
+provider = "NOAA NWS + NDBC (WPOW1 West Point / SISW1)"
+dataset_or_adapter = "fdmr_adapters.nws + ndbc"
+horizon_hours_ahead = 48
+cadence_minutes = 60
+spatial_binding = "West Point Seattle, Port Townsend, Whidbey NAS, Tacoma"
+[[contracts.weather.expects]]
+quantity = "wind_10m_u_v_and_air_temperature"
+unit = "m/s, degC"
+datum_or_reference = "10 m marine anemometer, UTC"
+description = "Channelled fjord wind stress and surface heat forcing."
+
+[contracts.precipitation_and_runoff]
+status = "wired"
+warning_if_missing = "I can't be as good as possible unless you give me Cascade/Olympic rain-vs-snow separation and urban Puget lowland storm runoff below Mount Vernon, Arlington, Monroe, Auburn, Renton, and Puyallup."
+[[contracts.precipitation_and_runoff.sources]]
+provider = "NOAA NWS / NWRFC + USGS"
+dataset_or_adapter = "fdmr_adapters.nws + incremental lowland catchments"
+horizon_hours_ahead = 48
+cadence_minutes = 60
+spatial_binding = "incremental Puget Sound lowland & urban Elliott Bay/Lake Washington creeks"
+[[contracts.precipitation_and_runoff.expects]]
+quantity = "incremental_lowland_precipitation"
+unit = "mm/h"
+datum_or_reference = "UTC hourly liquid rain below Cascade river gauges"
+description = "Incremental storm rainfall entering Elliott Bay, Duwamish CSO/storm drains, and South Sound inlets."
+
+[contracts.land_saturation_and_extent]
+status = "partial"
+warning_if_missing = "I can't be as good as possible unless you give me antecedent glacial-till soil deficit and Skagit/Nisqually delta flat inundation."
+[[contracts.land_saturation_and_extent.sources]]
+provider = "NASA SMAP L4"
+dataset_or_adapter = "fdmr_plugins.river_routing.soil_deficit"
+horizon_hours_ahead = 0
+cadence_minutes = 180
+spatial_binding = "Puget Lowland & Olympic/Cascade foothill catchments"
+[[contracts.land_saturation_and_extent.expects]]
+quantity = "soil_water_deficit_mm"
+unit = "mm"
+datum_or_reference = "0..S_max_mm root-zone deficit"
+description = "Antecedent soil saturation deficit prior to autumn/winter atmospheric rivers."
+
+[contracts.ocean_and_tidal_boundaries]
+status = "wired"
+warning_if_missing = "I can't be as good as possible unless you give me exterior stage and Pacific water density at BOTH Port Townsend (Admiralty Inlet) and Rosario Strait outside Deception Pass."
+[[contracts.ocean_and_tidal_boundaries.sources]]
+provider = "NOAA CO-OPS + LiveOcean / SSCOFS"
+dataset_or_adapter = "fdmr_adapters.noaa_coops (9444900 Port Townsend & 9449880 Friday Harbor/Rosario)"
+horizon_hours_ahead = 48
+cadence_minutes = 6
+spatial_binding = "Admiralty Inlet entrance & Deception Pass exterior strait"
+[[contracts.ocean_and_tidal_boundaries.expects]]
+quantity = "exterior_strait_water_level_and_salinity"
+unit = "m, psu"
+datum_or_reference = "NAVD88, UTC"
+description = "Mixed semidiurnal/diurnal (M2 + K1) tides and ~30.5-31.5 PSU Strait of Juan de Fuca inflow."
+
+[contracts.river_and_dam_boundaries]
+status = "wired"
+warning_if_missing = "I can't be as good as possible unless you give me gauged Skagit, Snohomish, Stillaguamish, Green-Duwamish, Cedar/Sammamish, Puyallup, Nisqually, and Skokomish discharges plus Ballard Locks seasonal target-level rules."
+[[contracts.river_and_dam_boundaries.sources]]
+provider = "USGS Water Data + USACE Ballard Locks / Howard Hanson"
+dataset_or_adapter = "fdmr_adapters.usgs (12200500, 12167000, 12150800, 12113000, 12119000, 12101500, 12089500, 12061500)"
+horizon_hours_ahead = 48
+cadence_minutes = 15
+spatial_binding = "8 major Puget Sound rivers + Hiram M. Chittenden (Ballard) Locks"
+[[contracts.river_and_dam_boundaries.expects]]
+quantity = "river_discharge_and_lock_level_rule"
+unit = "m3/s, m_NAVD88"
+datum_or_reference = "UTC, NAVD88"
+description = "Freshwater river hydrographs (Skagit provides ~35-45% of all Puget Sound river water!) and Lake Washington +5.65/+6.25 m NAVD88 lock control."
+
+[contracts.water_quality_and_biology]
+status = "wired"
+warning_if_missing = "I can't be as good as possible unless you give me Puget Sound / Duwamish vertical salinity, DO, and benthic Mytilus / Pacific oyster biofilter kinetics (Lower Duwamish Waterway Superfund PCBs/PAHs & 6PPD-quinone urban runoff)."
+[[contracts.water_quality_and_biology.sources]]
+provider = "WA Dept of Ecology Marine Monitoring / WSDOT Ferries + King County + NOAA Mussel Watch"
+dataset_or_adapter = "biofilters.toml + layered sill/salt-wedge block"
+horizon_hours_ahead = 0
+cadence_minutes = 60
+spatial_binding = "Elliott Bay, Lower Duwamish Waterway, Admiralty Inlet, Hood Canal"
+[[contracts.water_quality_and_biology.expects]]
+quantity = "salinity_temperature_do_and_bivalve_tissue"
+unit = "psu, degC, mg/L, ng/g_dw"
+datum_or_reference = "Surface plume (0-5 m) vs deep fjord/wedge bottom layer"
+description = "Baroclinic salinity/DO profiles and sentinel mussel/oyster tissue burdens."

@@ -1,0 +1,134 @@
+# Sturgeon World Contract v1 — New York-New Jersey Harbor (`ny-harbor`)
+# Machine-validated by `python -m fdmr_runner.environment_schema`.
+
+[world_contract]
+schema_version = 1
+region_id = "ny-harbor"
+region_name = "New York-New Jersey Harbor, East & Harlem Rivers, Newark & Raritan Bays, and the tidal Hudson to Troy"
+vertical_datum = "NAVD88"
+timezone = "America/New_York"
+forecast_horizon_hours = 48
+
+[accounting]
+single_counted_runoff_rule = "incremental-catchments-below-gauges-only"
+direct_open_water_rain_separated = true
+single_counted_storage_rule = "fairway-conveyance-plus-disjoint-pool-or-2d-sheet"
+waterbody_four_questions_verified = true
+
+[contracts.subsurface_bathymetry_and_geometry]
+status = "wired"
+warning_if_missing = "The model won't be as good as you want without subsurface bathymetry across bays/straits (Upper Bay, Newark Bay dredged channels vs Western Flats, Hell Gate sill, Shooters Island split), offshore New York Bight/Raritan approaches, and rivers (Hudson to Troy, Passaic, Hackensack, Arthur Kill, Kill Van Kull): wrong cross-sections corrupt the Two-Kills flow split around Staten Island even when Battery tide height looks right."
+[contracts.subsurface_bathymetry_and_geometry.coverage]
+bays_and_sills = "surveyed"
+offshore_and_bars = "surveyed"
+rivers_and_canals = "mixed_surveyed_and_transferred"
+[[contracts.subsurface_bathymetry_and_geometry.sources]]
+provider = "NOAA NCEI + USACE NY District + USGS"
+dataset_or_adapter = "NOAA NCEI 1/9 arc-sec CUDEM topobathymetry on NAVD88 + USGS Passaic field ratings"
+vertical_datum = "NAVD88"
+spatial_resolution = "3 m CUDEM transects across Harbor, Kills, Newark Bay, East/Harlem Rivers, and Hudson"
+[[contracts.subsurface_bathymetry_and_geometry.expects]]
+quantity = "harbor_bays_and_straits_bathymetry"
+unit = "m"
+datum_or_reference = "NAVD88"
+description = "Surveyed compound cross-sections separating -15 m dredged shipping lanes (Ambrose, Kill Van Kull, Port Newark/Elizabeth) from shallow -1.5 to -3 m shoals and Meadowlands marsh pools."
+[[contracts.subsurface_bathymetry_and_geometry.expects]]
+quantity = "ny_bight_and_long_island_sound_approaches"
+unit = "m"
+datum_or_reference = "NAVD88"
+description = "Sandy Hook / Raritan Bay / Ambrose approach and western Long Island Sound (Kings Point / Execution Rocks) bathymetry."
+[[contracts.subsurface_bathymetry_and_geometry.expects]]
+quantity = "tidal_hudson_and_tributary_sections"
+unit = "m, m, m"
+datum_or_reference = "NAVD88"
+description = "Monotone (z_m, width_m, wetted_perimeter_m) tables from The Battery 247 km north to Troy Federal Dam plus Passaic, Hackensack, and Raritan."
+
+[contracts.weather]
+status = "partial"
+warning_if_missing = "I can't be as good as possible unless you give me coastal 10 m wind fields over New York Bight, Raritan Bay, and Long Island Sound: ESE hurricane gales (Sandy) pile +55 cm extra local wind setup into South Amboy/Raritan Bay beyond Sandy Hook/Battery, and +12h/+24h water-level skill requires offshore wind-surge forcing beyond local gauge persistence."
+[[contracts.weather.sources]]
+provider = "NOAA NWS + NDBC / PORTS Met Stations"
+dataset_or_adapter = "fdmr_adapters.nws + noaa_coops met"
+horizon_hours_ahead = 48
+cadence_minutes = 6
+spatial_binding = "The Battery, Robbins Reef, Bergen Point, Kings Point, Ambrose/NY Bight"
+[[contracts.weather.expects]]
+quantity = "wind_10m_u_v_and_barometric_pressure"
+unit = "m/s, hPa"
+datum_or_reference = "10 m marine anemometer, UTC"
+description = "Wind vector and pressure driving Raritan/Newark wind setup, gas piston velocity k_600, and +6..+48h coastal surge."
+
+[contracts.precipitation_and_runoff]
+status = "wired"
+warning_if_missing = "I can't be as good as possible unless you give me urban/piedmont rainfall across incremental NY/NJ metro catchments below Dundee Dam, Oradell, and Bound Brook."
+[[contracts.precipitation_and_runoff.sources]]
+provider = "NOAA NWS / ASOS (KEWR, KJFK, KNYC) + USGS"
+dataset_or_adapter = "fdmr_adapters.nws + open_network incremental catchments"
+horizon_hours_ahead = 48
+cadence_minutes = 60
+spatial_binding = "incremental urban & marsh catchments entering Newark Bay, Arthur Kill, Jamaica Bay, and Harlem/East Rivers"
+[[contracts.precipitation_and_runoff.expects]]
+quantity = "incremental_urban_precipitation"
+unit = "mm/h"
+datum_or_reference = "UTC hourly liquid precipitation"
+description = "Hourly rain driving impervious metro runoff and CSO/stormwater pulses."
+
+[contracts.land_saturation_and_extent]
+status = "partial"
+warning_if_missing = "I can't be as good as possible unless you give me antecedent piedmont soil deficit (Passaic/Raritan/Hudson headwaters) and Hackensack Meadowlands / Jamaica Bay tidal-marsh inundation curves."
+[[contracts.land_saturation_and_extent.sources]]
+provider = "NASA SMAP L4 + CUDEM Marsh Storage Pools"
+dataset_or_adapter = "fdmr_plugins.river_routing.soil_deficit"
+horizon_hours_ahead = 0
+cadence_minutes = 180
+spatial_binding = "NJ/NY piedmont watersheds & Meadowlands/Jamaica Bay wetland storage"
+[[contracts.land_saturation_and_extent.expects]]
+quantity = "soil_water_deficit_mm"
+unit = "mm"
+datum_or_reference = "0..S_max_mm root-zone deficit"
+description = "Antecedent watershed pore deficit prior to nor'easters and tropical remnants."
+
+[contracts.ocean_and_tidal_boundaries]
+status = "wired"
+warning_if_missing = "I can't be as good as possible unless you give me simultaneous exterior stage at BOTH Sandy Hook (Atlantic Bight) and Kings Point (Long Island Sound): the East River is a hydraulic strait driven by the head and phase difference between those two distinct tidal regimes."
+[[contracts.ocean_and_tidal_boundaries.sources]]
+provider = "NOAA CO-OPS + NYOFS / Stevens SFAS (benchmark)"
+dataset_or_adapter = "fdmr_adapters.noaa_coops (8531680 Sandy Hook & 8516945 Kings Point)"
+horizon_hours_ahead = 48
+cadence_minutes = 6
+spatial_binding = "Atlantic entrance (Sandy Hook/Rockaway) and Long Island Sound entrance (Kings Point/Willets Point)"
+[[contracts.ocean_and_tidal_boundaries.expects]]
+quantity = "dual_strait_exterior_water_levels"
+unit = "m"
+datum_or_reference = "NAVD88, UTC (never local EST/EDT without explicit offset)"
+description = "Synchronized 6-minute observed and forecast water levels on common NAVD88 datum at both ends of the harbor/strait system."
+
+[contracts.river_and_dam_boundaries]
+status = "wired"
+warning_if_missing = "I can't be as good as possible unless you give me Hudson discharge at Green Island (Troy), Passaic at Little Falls + Saddle, Hackensack below Oradell, and Raritan at Bound Brook."
+[[contracts.river_and_dam_boundaries.sources]]
+provider = "USGS Water Data"
+dataset_or_adapter = "fdmr_adapters.usgs (01358000, 01389500, 01391500, 01378500, 01403060, 01302020)"
+horizon_hours_ahead = 24
+cadence_minutes = 15
+spatial_binding = "Federal Dam at Troy, Dundee Dam, Oradell Dam, Bound Brook, Bronx River"
+[[contracts.river_and_dam_boundaries.expects]]
+quantity = "gauged_tributary_discharge"
+unit = "m3/s"
+datum_or_reference = "UTC 15-minute discharge"
+description = "Freshwater inflows governing Hudson salt front, Newark Bay stratification, and Passaic/Hackensack flushing."
+
+[contracts.water_quality_and_biology]
+status = "partial"
+warning_if_missing = "I can't be as good as possible unless you give me Hudson/Newark salinity profiles, water temperature, and sediment partition coefficients for Passaic/Newark hydrophobic contaminant and tracer transport."
+[[contracts.water_quality_and_biology.sources]]
+provider = "USGS HRECOS / Hudson Continuous Salinity + NOAA PORTS"
+dataset_or_adapter = "fdmr_adapters.usgs + biofilters.toml"
+horizon_hours_ahead = 0
+cadence_minutes = 15
+spatial_binding = "Hudson salt-front stations (Piermont/West Point/Poughkeepsie) & Newark Bay"
+[[contracts.water_quality_and_biology.expects]]
+quantity = "salinity_temperature_and_tracer_exchange"
+unit = "psu, degC, m/d"
+datum_or_reference = "Surface (1.2 m) vs bottom channel layer on NAVD88"
+description = "Two-layer/three-layer salinity and gas-exchange conditions for estuarine flushing."

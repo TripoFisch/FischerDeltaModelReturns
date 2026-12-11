@@ -1,0 +1,677 @@
+{
+  "schema": 1,
+  "classification": "Measured-stage sensitivity plus source-availability audit; no measured managed outlet inflow or forecast skill",
+  "plan_sha256": "13530f2335e4fb7aa1d4a64b187c9f11c5f5dd374396aae61cb21ba4f6bf2367",
+  "full_result_sha256": "4d64cc87c8713f45a373e9f48b2d07b6b8668a865fd4d52d13674847f4d6f8f3",
+  "windows": {
+    "pre_origin_72h": {
+      "bounds_utc": [
+        "2026-04-05T07:00:00Z",
+        "2026-04-08T07:00:00Z"
+      ],
+      "covered_hours": 68.25,
+      "original_mask_sha256": "d59c720b076bece9562b4f8a426d23cadae801c3085cc6a2cfed09efdce2e6ec",
+      "original_mask_retained": true,
+      "base_residual_m3": {
+        "wilkins_verona": -5570923.875668037,
+        "verona_freeport": -197382.5791695267,
+        "wilkins_freeport": -5768306.454837563
+      },
+      "base_mean_m3s": {
+        "wilkins_verona": -22.673682847651758,
+        "verona_freeport": -0.8033479005678742,
+        "wilkins_freeport": -23.477030748219633
+      },
+      "cases": {
+        "zero_storage": {
+          "storage_change_m3": {
+            "wilkins_verona": 0.0,
+            "verona_freeport": 0.0,
+            "wilkins_freeport": 0.0
+          },
+          "unresolved_residual_m3": {
+            "wilkins_verona": -5570923.875668037,
+            "verona_freeport": -197382.5791695267,
+            "wilkins_freeport": -5768306.454837563
+          },
+          "unresolved_mean_m3s": {
+            "wilkins_verona": -22.673682847651758,
+            "verona_freeport": -0.8033479005678742,
+            "wilkins_freeport": -23.477030748219633
+          },
+          "absolute_mean_residual_reduction_m3s": {
+            "wilkins_verona": 0.0,
+            "verona_freeport": 0.0,
+            "wilkins_freeport": 0.0
+          },
+          "exterior_cancellation_error_m3": 0.0
+        },
+        "width_p10": {
+          "storage_change_m3": {
+            "wilkins_verona": -2351438.7187492936,
+            "verona_freeport": -1065184.7528262064,
+            "wilkins_freeport": -3416623.4715755
+          },
+          "unresolved_residual_m3": {
+            "wilkins_verona": -3219485.156918743,
+            "verona_freeport": 867802.1736566797,
+            "wilkins_freeport": -2351682.9832620635
+          },
+          "unresolved_mean_m3s": {
+            "wilkins_verona": -13.103317691976976,
+            "verona_freeport": 3.531958378741065,
+            "wilkins_freeport": -9.571359313235911
+          },
+          "absolute_mean_residual_reduction_m3s": {
+            "wilkins_verona": 9.57036515567478,
+            "verona_freeport": -2.728610478173191,
+            "wilkins_freeport": 13.90567143498372
+          },
+          "exterior_cancellation_error_m3": 0.0
+        },
+        "width_median": {
+          "storage_change_m3": {
+            "wilkins_verona": -2529372.4335288946,
+            "verona_freeport": -1115869.8002559075,
+            "wilkins_freeport": -3645242.2337848023
+          },
+          "unresolved_residual_m3": {
+            "wilkins_verona": -3041551.442139142,
+            "verona_freeport": 918487.2210863808,
+            "wilkins_freeport": -2123064.221052761
+          },
+          "unresolved_mean_m3s": {
+            "wilkins_verona": -12.379126748633057,
+            "verona_freeport": 3.738246728068298,
+            "wilkins_freeport": -8.640880020564758
+          },
+          "absolute_mean_residual_reduction_m3s": {
+            "wilkins_verona": 10.294556099018699,
+            "verona_freeport": -2.9348988275004237,
+            "wilkins_freeport": 14.836150727654873
+          },
+          "exterior_cancellation_error_m3": 0.0
+        },
+        "width_p90": {
+          "storage_change_m3": {
+            "wilkins_verona": -2961304.345307216,
+            "verona_freeport": -1277370.8964530665,
+            "wilkins_freeport": -4238675.241760283
+          },
+          "unresolved_residual_m3": {
+            "wilkins_verona": -2609619.5303608207,
+            "verona_freeport": 1079988.3172835398,
+            "wilkins_freeport": -1529631.2130772807
+          },
+          "unresolved_mean_m3s": {
+            "wilkins_verona": -10.62116210973065,
+            "verona_freeport": 4.3955568469008535,
+            "wilkins_freeport": -6.225605262829795
+          },
+          "absolute_mean_residual_reduction_m3s": {
+            "wilkins_verona": 12.052520737921107,
+            "verona_freeport": -3.59220894633298,
+            "wilkins_freeport": 17.251425485389838
+          },
+          "exterior_cancellation_error_m3": -2.3283064365386963e-10
+        }
+      },
+      "stage_change_m": {
+        "11390500": {
+          "signed_sum": -0.21945600000000098,
+          "absolute_sum": 0.7315199999999997
+        },
+        "11425500": {
+          "signed_sum": -0.45720000000000116,
+          "absolute_sum": 0.6035040000000018
+        },
+        "11447650": {
+          "signed_sum": 0.18897600000000736,
+          "absolute_sum": 4.0538399999999974
+        }
+      },
+      "old_storage_parity_max_m3": 4.656612873077393e-10,
+      "canal_all_clock_support": false
+    },
+    "release_pulse": {
+      "bounds_utc": [
+        "2026-04-08T07:00:00Z",
+        "2026-04-18T07:00:00Z"
+      ],
+      "covered_hours": 186.0,
+      "original_mask_sha256": "32725ff036ca8f04d8f5e9153ded5deae9580179b43dd734c2cc993f08ba5b25",
+      "original_mask_retained": true,
+      "base_residual_m3": {
+        "wilkins_verona": 14701528.520559017,
+        "verona_freeport": 5760156.300051451,
+        "wilkins_freeport": 20461684.820610467
+      },
+      "base_mean_m3s": {
+        "wilkins_verona": 21.95568775471777,
+        "verona_freeport": 8.602383960650315,
+        "wilkins_freeport": 30.558071715368083
+      },
+      "cases": {
+        "zero_storage": {
+          "storage_change_m3": {
+            "wilkins_verona": 0.0,
+            "verona_freeport": 0.0,
+            "wilkins_freeport": 0.0
+          },
+          "unresolved_residual_m3": {
+            "wilkins_verona": 14701528.520559017,
+            "verona_freeport": 5760156.300051451,
+            "wilkins_freeport": 20461684.820610467
+          },
+          "unresolved_mean_m3s": {
+            "wilkins_verona": 21.95568775471777,
+            "verona_freeport": 8.602383960650315,
+            "wilkins_freeport": 30.558071715368083
+          },
+          "absolute_mean_residual_reduction_m3s": {
+            "wilkins_verona": 0.0,
+            "verona_freeport": 0.0,
+            "wilkins_freeport": 0.0
+          },
+          "exterior_cancellation_error_m3": 0.0
+        },
+        "width_p10": {
+          "storage_change_m3": {
+            "wilkins_verona": 13098830.385497164,
+            "verona_freeport": 14355800.670741215,
+            "wilkins_freeport": 27454631.05623838
+          },
+          "unresolved_residual_m3": {
+            "wilkins_verona": 1602698.1350618526,
+            "verona_freeport": -8595644.370689765,
+            "wilkins_freeport": -6992946.235627912
+          },
+          "unresolved_mean_m3s": {
+            "wilkins_verona": 2.3935157333659687,
+            "verona_freeport": -12.836983827194988,
+            "wilkins_freeport": -10.44346809382902
+          },
+          "absolute_mean_residual_reduction_m3s": {
+            "wilkins_verona": 19.5621720213518,
+            "verona_freeport": -4.2345998665446745,
+            "wilkins_freeport": 20.11460362153906
+          },
+          "exterior_cancellation_error_m3": 0.0
+        },
+        "width_median": {
+          "storage_change_m3": {
+            "wilkins_verona": 14121833.326470416,
+            "verona_freeport": 15006005.075929804,
+            "wilkins_freeport": 29127838.402400218
+          },
+          "unresolved_residual_m3": {
+            "wilkins_verona": 579695.1940886006,
+            "verona_freeport": -9245848.775878353,
+            "wilkins_freeport": -8666153.58178975
+          },
+          "unresolved_mean_m3s": {
+            "wilkins_verona": 0.8657335634537046,
+            "verona_freeport": -13.808017885122988,
+            "wilkins_freeport": -12.94228432166928
+          },
+          "absolute_mean_residual_reduction_m3s": {
+            "wilkins_verona": 21.089954191264063,
+            "verona_freeport": -5.205633924472674,
+            "wilkins_freeport": 17.6157873936988
+          },
+          "exterior_cancellation_error_m3": -1.862645149230957e-09
+        },
+        "width_p90": {
+          "storage_change_m3": {
+            "wilkins_verona": 16552905.45761966,
+            "verona_freeport": 16688321.937689349,
+            "wilkins_freeport": 33241227.39530901
+          },
+          "unresolved_residual_m3": {
+            "wilkins_verona": -1851376.937060643,
+            "verona_freeport": -10928165.637637898,
+            "wilkins_freeport": -12779542.574698541
+          },
+          "unresolved_mean_m3s": {
+            "wilkins_verona": -2.764899846267388,
+            "verona_freeport": -16.320438526938318,
+            "wilkins_freeport": -19.08533837320571
+          },
+          "absolute_mean_residual_reduction_m3s": {
+            "wilkins_verona": 19.19078790845038,
+            "verona_freeport": -7.7180545662880045,
+            "wilkins_freeport": 11.472733342162375
+          },
+          "exterior_cancellation_error_m3": 0.0
+        }
+      },
+      "stage_change_m": {
+        "11390500": {
+          "signed_sum": 1.5788640000000012,
+          "absolute_sum": 3.9075359999999772
+        },
+        "11425500": {
+          "signed_sum": 2.276856000000001,
+          "absolute_sum": 3.867912000000008
+        },
+        "11447650": {
+          "signed_sum": 1.1338559999999944,
+          "absolute_sum": 6.522720000000064
+        }
+      },
+      "old_storage_parity_max_m3": 3.725290298461914e-09,
+      "canal_all_clock_support": false
+    },
+    "later_storm": {
+      "bounds_utc": [
+        "2026-04-20T07:00:00Z",
+        "2026-04-26T07:00:00Z"
+      ],
+      "covered_hours": 123.0,
+      "original_mask_sha256": "9ca9a47f76d9d15ec779a9688d43c0280887ce5cd22b0003f3c7e13880b8a6f2",
+      "original_mask_retained": true,
+      "base_residual_m3": {
+        "wilkins_verona": -16185893.937721543,
+        "verona_freeport": -8984793.839408636,
+        "wilkins_freeport": -25170687.77713018
+      },
+      "base_mean_m3s": {
+        "wilkins_verona": -36.55350934444793,
+        "verona_freeport": -20.290862329287798,
+        "wilkins_freeport": -56.84437167373572
+      },
+      "cases": {
+        "zero_storage": {
+          "storage_change_m3": {
+            "wilkins_verona": 0.0,
+            "verona_freeport": 0.0,
+            "wilkins_freeport": 0.0
+          },
+          "unresolved_residual_m3": {
+            "wilkins_verona": -16185893.937721543,
+            "verona_freeport": -8984793.839408636,
+            "wilkins_freeport": -25170687.77713018
+          },
+          "unresolved_mean_m3s": {
+            "wilkins_verona": -36.55350934444793,
+            "verona_freeport": -20.290862329287798,
+            "wilkins_freeport": -56.84437167373572
+          },
+          "absolute_mean_residual_reduction_m3s": {
+            "wilkins_verona": 0.0,
+            "verona_freeport": 0.0,
+            "wilkins_freeport": 0.0
+          },
+          "exterior_cancellation_error_m3": 0.0
+        },
+        "width_p10": {
+          "storage_change_m3": {
+            "wilkins_verona": 3205011.2919413606,
+            "verona_freeport": 1840512.446967721,
+            "wilkins_freeport": 5045523.738909082
+          },
+          "unresolved_residual_m3": {
+            "wilkins_verona": -19390905.229662903,
+            "verona_freeport": -10825306.286376357,
+            "wilkins_freeport": -30216211.51603926
+          },
+          "unresolved_mean_m3s": {
+            "wilkins_verona": -43.79156555931098,
+            "verona_freeport": -24.447394504011648,
+            "wilkins_freeport": -68.23896006332262
+          },
+          "absolute_mean_residual_reduction_m3s": {
+            "wilkins_verona": -7.238056214863052,
+            "verona_freeport": -4.156532174723851,
+            "wilkins_freeport": -11.394588389586904
+          },
+          "exterior_cancellation_error_m3": 0.0
+        },
+        "width_median": {
+          "storage_change_m3": {
+            "wilkins_verona": 3476067.265890264,
+            "verona_freeport": 1924627.4307374144,
+            "wilkins_freeport": 5400694.696627678
+          },
+          "unresolved_residual_m3": {
+            "wilkins_verona": -19661961.203611806,
+            "verona_freeport": -10909421.27014605,
+            "wilkins_freeport": -30571382.473757856
+          },
+          "unresolved_mean_m3s": {
+            "wilkins_verona": -44.40370642188755,
+            "verona_freeport": -24.63735607530725,
+            "wilkins_freeport": -69.0410624971948
+          },
+          "absolute_mean_residual_reduction_m3s": {
+            "wilkins_verona": -7.850197077439619,
+            "verona_freeport": -4.346493746019452,
+            "wilkins_freeport": -12.19669082345907
+          },
+          "exterior_cancellation_error_m3": 0.0
+        },
+        "width_p90": {
+          "storage_change_m3": {
+            "wilkins_verona": 4087185.4071689546,
+            "verona_freeport": 2151647.044697277,
+            "wilkins_freeport": 6238832.451866232
+          },
+          "unresolved_residual_m3": {
+            "wilkins_verona": -20273079.344890498,
+            "verona_freeport": -11136440.884105913,
+            "wilkins_freeport": -31409520.22899641
+          },
+          "unresolved_mean_m3s": {
+            "wilkins_verona": -45.783828692164626,
+            "verona_freeport": -25.15004716374416,
+            "wilkins_freeport": -70.93387585590878
+          },
+          "absolute_mean_residual_reduction_m3s": {
+            "wilkins_verona": -9.2303193477167,
+            "verona_freeport": -4.859184834456363,
+            "wilkins_freeport": -14.089504182173062
+          },
+          "exterior_cancellation_error_m3": 0.0
+        }
+      },
+      "stage_change_m": {
+        "11390500": {
+          "signed_sum": 0.618743999999996,
+          "absolute_sum": 3.526536000000007
+        },
+        "11425500": {
+          "signed_sum": 0.3810000000000002,
+          "absolute_sum": 1.8135600000000114
+        },
+        "11447650": {
+          "signed_sum": 0.06095999999999435,
+          "absolute_sum": 3.425951999999981
+        }
+      },
+      "old_storage_parity_max_m3": 9.313225746154785e-10,
+      "canal_all_clock_support": false
+    },
+    "november_full": {
+      "bounds_utc": [
+        "2026-11-17T08:00:00Z",
+        "2026-12-01T08:00:00Z"
+      ],
+      "covered_hours": 303.0,
+      "original_mask_sha256": "d609795ce0c8afe1a5c705a60dcbc3768f3b7ddfe7ce954c8bec50743267298e",
+      "original_mask_retained": true,
+      "base_residual_m3": {
+        "wilkins_verona": -66310412.42632155,
+        "verona_freeport": 2963414.6295460463,
+        "wilkins_freeport": -63346997.796775505
+      },
+      "base_mean_m3s": {
+        "wilkins_verona": -60.79062378650674,
+        "verona_freeport": 2.7167350839256015,
+        "wilkins_freeport": -58.07388870258114
+      },
+      "cases": {
+        "zero_storage": {
+          "storage_change_m3": {
+            "wilkins_verona": 0.0,
+            "verona_freeport": 0.0,
+            "wilkins_freeport": 0.0
+          },
+          "unresolved_residual_m3": {
+            "wilkins_verona": -66310412.42632155,
+            "verona_freeport": 2963414.6295460463,
+            "wilkins_freeport": -63346997.796775505
+          },
+          "unresolved_mean_m3s": {
+            "wilkins_verona": -60.79062378650674,
+            "verona_freeport": 2.7167350839256015,
+            "wilkins_freeport": -58.07388870258114
+          },
+          "absolute_mean_residual_reduction_m3s": {
+            "wilkins_verona": 0.0,
+            "verona_freeport": 0.0,
+            "wilkins_freeport": 0.0
+          },
+          "exterior_cancellation_error_m3": 0.0
+        },
+        "width_p10": {
+          "storage_change_m3": {
+            "wilkins_verona": -6879694.974518022,
+            "verona_freeport": -2182771.552848194,
+            "wilkins_freeport": -9062466.527366215
+          },
+          "unresolved_residual_m3": {
+            "wilkins_verona": -59430717.45180353,
+            "verona_freeport": 5146186.18239424,
+            "wilkins_freeport": -54284531.26940929
+          },
+          "unresolved_mean_m3s": {
+            "wilkins_verona": -54.48360602475571,
+            "verona_freeport": 4.717809114772864,
+            "wilkins_freeport": -49.765796909982846
+          },
+          "absolute_mean_residual_reduction_m3s": {
+            "wilkins_verona": 6.30701776175103,
+            "verona_freeport": -2.0010740308472625,
+            "wilkins_freeport": 8.308091792598288
+          },
+          "exterior_cancellation_error_m3": 7.450580596923828e-09
+        },
+        "width_median": {
+          "storage_change_m3": {
+            "wilkins_verona": -7483908.075818435,
+            "verona_freeport": -2284018.887953119,
+            "wilkins_freeport": -9767926.963771554
+          },
+          "unresolved_residual_m3": {
+            "wilkins_verona": -58826504.35050312,
+            "verona_freeport": 5247433.517499166,
+            "wilkins_freeport": -53579070.83300395
+          },
+          "unresolved_mean_m3s": {
+            "wilkins_verona": -53.92968862349021,
+            "verona_freeport": 4.810628453886291,
+            "wilkins_freeport": -49.11906016960392
+          },
+          "absolute_mean_residual_reduction_m3s": {
+            "wilkins_verona": 6.860935163016533,
+            "verona_freeport": -2.0938933699606888,
+            "wilkins_freeport": 8.95482853297722
+          },
+          "exterior_cancellation_error_m3": 0.0
+        },
+        "width_p90": {
+          "storage_change_m3": {
+            "wilkins_verona": -8813265.311483163,
+            "verona_freeport": -2575651.87108599,
+            "wilkins_freeport": -11388917.182569154
+          },
+          "unresolved_residual_m3": {
+            "wilkins_verona": -57497147.11483839,
+            "verona_freeport": 5539066.5006320365,
+            "wilkins_freeport": -51958080.61420635
+          },
+          "unresolved_mean_m3s": {
+            "wilkins_verona": -52.71098928753061,
+            "verona_freeport": 5.077985424121779,
+            "wilkins_freeport": -47.63300386340883
+          },
+          "absolute_mean_residual_reduction_m3s": {
+            "wilkins_verona": 8.079634498976127,
+            "verona_freeport": -2.3612503401961775,
+            "wilkins_freeport": 10.440884839172307
+          },
+          "exterior_cancellation_error_m3": -7.450580596923828e-09
+        }
+      },
+      "stage_change_m": {
+        "11390500": {
+          "signed_sum": -1.5788639999999994,
+          "absolute_sum": 3.950207999999975
+        },
+        "11425500": {
+          "signed_sum": -0.6278880000000018,
+          "absolute_sum": 3.297935999999996
+        },
+        "11447650": {
+          "signed_sum": 0.0944879999999948,
+          "absolute_sum": 18.480023999999997
+        }
+      },
+      "old_storage_parity_max_m3": 1.862645149230957e-09,
+      "canal_all_clock_support": false
+    },
+    "november_transfer": {
+      "bounds_utc": [
+        "2026-11-20T08:00:00Z",
+        "2026-12-01T08:00:00Z"
+      ],
+      "covered_hours": 246.0,
+      "original_mask_sha256": "fe0df4b2e6a903cb74cf08cb4d5ce0c99312e46ca568772f3062750a72ce138c",
+      "original_mask_retained": true,
+      "base_residual_m3": {
+        "wilkins_verona": -61588355.96985986,
+        "verona_freeport": 6040493.081312299,
+        "wilkins_freeport": -55547862.88854756
+      },
+      "base_mean_m3s": {
+        "wilkins_verona": -69.54421405810734,
+        "verona_freeport": 6.820791645564927,
+        "wilkins_freeport": -62.72342241254241
+      },
+      "cases": {
+        "zero_storage": {
+          "storage_change_m3": {
+            "wilkins_verona": 0.0,
+            "verona_freeport": 0.0,
+            "wilkins_freeport": 0.0
+          },
+          "unresolved_residual_m3": {
+            "wilkins_verona": -61588355.96985986,
+            "verona_freeport": 6040493.081312299,
+            "wilkins_freeport": -55547862.88854756
+          },
+          "unresolved_mean_m3s": {
+            "wilkins_verona": -69.54421405810734,
+            "verona_freeport": 6.820791645564927,
+            "wilkins_freeport": -62.72342241254241
+          },
+          "absolute_mean_residual_reduction_m3s": {
+            "wilkins_verona": 0.0,
+            "verona_freeport": 0.0,
+            "wilkins_freeport": 0.0
+          },
+          "exterior_cancellation_error_m3": 0.0
+        },
+        "width_p10": {
+          "storage_change_m3": {
+            "wilkins_verona": -9773214.205501536,
+            "verona_freeport": -3814779.0120267337,
+            "wilkins_freeport": -13587993.217528269
+          },
+          "unresolved_residual_m3": {
+            "wilkins_verona": -51815141.76435833,
+            "verona_freeport": 9855272.093339033,
+            "wilkins_freeport": -41959869.67101929
+          },
+          "unresolved_mean_m3s": {
+            "wilkins_verona": -58.508515994081215,
+            "verona_freeport": 11.128356022288882,
+            "wilkins_freeport": -47.38015997179234
+          },
+          "absolute_mean_residual_reduction_m3s": {
+            "wilkins_verona": 11.035698064026123,
+            "verona_freeport": -4.307564376723955,
+            "wilkins_freeport": 15.343262440750078
+          },
+          "exterior_cancellation_error_m3": 0.0
+        },
+        "width_median": {
+          "storage_change_m3": {
+            "wilkins_verona": -10606284.831852436,
+            "verona_freeport": -3991803.488377073,
+            "wilkins_freeport": -14598088.320229508
+          },
+          "unresolved_residual_m3": {
+            "wilkins_verona": -50982071.138007425,
+            "verona_freeport": 10032296.56968937,
+            "wilkins_freeport": -40949774.568318054
+          },
+          "unresolved_mean_m3s": {
+            "wilkins_verona": -57.56783100497677,
+            "verona_freeport": 11.328248159089172,
+            "wilkins_freeport": -46.2395828458876
+          },
+          "absolute_mean_residual_reduction_m3s": {
+            "wilkins_verona": 11.976383053130574,
+            "verona_freeport": -4.507456513524246,
+            "wilkins_freeport": 16.48383956665482
+          },
+          "exterior_cancellation_error_m3": 0.0
+        },
+        "width_p90": {
+          "storage_change_m3": {
+            "wilkins_verona": -12474921.858599298,
+            "verona_freeport": -4502638.744304519,
+            "wilkins_freeport": -16977560.602903817
+          },
+          "unresolved_residual_m3": {
+            "wilkins_verona": -49113434.11126056,
+            "verona_freeport": 10543131.825616818,
+            "wilkins_freeport": -38570302.28564374
+          },
+          "unresolved_mean_m3s": {
+            "wilkins_verona": -55.457807262037676,
+            "verona_freeport": 11.905072070479696,
+            "wilkins_freeport": -43.55273519155797
+          },
+          "absolute_mean_residual_reduction_m3s": {
+            "wilkins_verona": 14.086406796069667,
+            "verona_freeport": -5.084280424914769,
+            "wilkins_freeport": 19.17068722098444
+          },
+          "exterior_cancellation_error_m3": 0.0
+        }
+      },
+      "stage_change_m": {
+        "11390500": {
+          "signed_sum": -1.9598639999999996,
+          "absolute_sum": 3.258311999999968
+        },
+        "11425500": {
+          "signed_sum": -1.1064240000000019,
+          "absolute_sum": 2.508503999999997
+        },
+        "11447650": {
+          "signed_sum": 0.17373599999999811,
+          "absolute_sum": 15.694152000000003
+        }
+      },
+      "old_storage_parity_max_m3": null,
+      "canal_all_clock_support": false
+    }
+  },
+  "source_availability": {
+    "CDEC_returned_rows": 254,
+    "valid_flow_values": 0,
+    "all_daily_and_antecedent_totals": null,
+    "Sutter_absolute_storage_gate": "failed_no_verified_stage_datum_and_connected_hypsometry"
+  },
+  "validation": {
+    "old_four_window_storage_parity_max_m3": 3.725290298461914e-09,
+    "exterior_cancellation_max_m3": 7.450580596923828e-09,
+    "all_five_original_masks_retained": true,
+    "focused_tests_passed": 8
+  },
+  "november_transfer_interpretation": {
+    "median_mainstem_release_m3": 10606284.831852436,
+    "fraction_of_original_deficit_accounted": 0.1722125012890902,
+    "remaining_deficit_m3": 50982071.138007425,
+    "not_total_storage_bound": true,
+    "forecast_improvement_measured": false
+  },
+  "independent_review": {
+    "reviewer": "plan_bay_ocean",
+    "scope": "Read-only source review before scoring; post-result recomputation of all60 reach/width/window scalar terms, residual-minus-storage signs, per-hour conversion, exterior cancellation, all5 retained masks and canal missing-data gate.",
+    "verdict": "No material correction. Keep all regressions and do not claim matched outlet closure or forecast improvement."
+  }
+}

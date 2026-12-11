@@ -1,0 +1,46 @@
+# Puget Sound, Whidbey Basin, Hood Canal, Elliott Bay & Duwamish: network block descriptor.
+
+[block]
+id = "tidal"
+type = "tidal-network"
+contract = "0.1"
+dims = 1
+reach = "tidal"
+
+[block.laws]
+flow = "saint-venant-preissmann"
+salinity = "network-advection-dispersion"
+"salinity-from-chloride" = "knudsen-chlorinity"
+particles = "advection-random-walk"
+decay = "first-order"
+vertical = "well-mixed"
+
+[block.values]
+network = { file = "tidal.toml", at = "network", source = ["ref:nhd", "ref:ncei_cudem"] }
+sections = { file = "tidal.json", source = ["ref:ncei_cudem", "ref:fischer1968_pp582a"] }
+
+[[block.port]]
+id = "port-townsend"
+joins = "boundary:tide:noaa-9444900"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["level", "salinity"]
+note = "Admiralty Inlet outer Strait of Juan de Fuca boundary at Port Townsend (paired with opt-in 3-layer -64 m Admiralty glacial-sill exchange in sill_baroclinic_3layer.toml)."
+
+[[block.port]]
+id = "deception-outer"
+joins = "boundary:tide:noaa-9449880"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["level", "salinity"]
+note = "Rosario Strait exterior boundary outside Deception Pass (-13.5 m rock gorge northern Whidbey exit)."
+
+[[block.port]]
+id = "12"
+kind = "node"
+joins = "green:port:mouth"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge", "parcels"]
+supplied = { discharge = "boundary:inflow:usgs-12113000" }
+note = "Renton Junction / Tukwila: Hugo Fischer's August 1965 dye-release reach entering the tidal Duwamish."

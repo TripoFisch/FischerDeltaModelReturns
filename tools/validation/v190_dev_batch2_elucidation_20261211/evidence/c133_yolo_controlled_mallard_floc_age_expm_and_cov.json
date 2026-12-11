@@ -1,0 +1,372 @@
+{
+  "campaign": "C133_yolo_controlled_mallard_spinup_16bin_floc_bed_age_expm_and_hypoxia_covariance",
+  "version_target": "v1.9.0-dev-batch2",
+  "timestamp_utc": "2026-12-11T01:05:36Z",
+  "elapsed_s": 105.57,
+  "batch2_items_covered": [
+    "Followup_#4",
+    "Deep_#25",
+    "Deep_#26",
+    "Deep_#27",
+    "Deep_#28"
+  ],
+  "followup4a_yolo_identical_hydraulics_controlled_chemistry": {
+    "yolo_2024": {
+      "shared_hydraulics": {
+        "peak_inflow_m3_s": 1025.1,
+        "max_inundated_area_km2": 179.2,
+        "wet_duration_gt45km2_days": 38.6
+      },
+      "arms_on_identical_hydraulics": {
+        "1_unclosed_mobile_IHg_c117_style": {
+          "inlet_ihg_g": 12745.51,
+          "inlet_mehg_g": 254.91,
+          "outlet_ihg_exported_g": 0.0,
+          "outlet_mehg_exported_g": 2198.48,
+          "gross_locally_methylated_g": 2395.35,
+          "final_ihg_mobile_g": 10670.17,
+          "final_ihg_sediment_g": 0.0,
+          "elemental_hg_closure_residual_g": 3.456e-11,
+          "receding_drainage_locally_formed_mehg_pct": 90.97,
+          "receding_drainage_boundary_imported_mehg_pct": 9.03
+        },
+        "2_closed_mobile_IHg_single_pool": {
+          "inlet_ihg_g": 12745.51,
+          "inlet_mehg_g": 254.91,
+          "outlet_ihg_exported_g": 12359.51,
+          "outlet_mehg_exported_g": 597.41,
+          "gross_locally_methylated_g": 409.98,
+          "final_ihg_mobile_g": 326.26,
+          "final_ihg_sediment_g": 0.0,
+          "elemental_hg_closure_residual_g": 6.185e-11,
+          "receding_drainage_locally_formed_mehg_pct": 61.46,
+          "receding_drainage_boundary_imported_mehg_pct": 38.54
+        },
+        "3_closed_mobile_IHg_plus_settleable_sed": {
+          "inlet_ihg_g": 12745.51,
+          "inlet_mehg_g": 254.91,
+          "outlet_ihg_exported_g": 9440.38,
+          "outlet_mehg_exported_g": 857.89,
+          "gross_locally_methylated_g": 731.62,
+          "final_ihg_mobile_g": 506.99,
+          "final_ihg_sediment_g": 2429.66,
+          "elemental_hg_closure_residual_g": 2.91e-11,
+          "receding_drainage_locally_formed_mehg_pct": 74.84,
+          "receding_drainage_boundary_imported_mehg_pct": 25.16
+        }
+      }
+    },
+    "yolo_2017": {
+      "shared_hydraulics": {
+        "peak_inflow_m3_s": 5635.1,
+        "max_inundated_area_km2": 240.0,
+        "wet_duration_gt45km2_days": 69.64
+      },
+      "arms_on_identical_hydraulics": {
+        "1_unclosed_mobile_IHg_c117_style": {
+          "inlet_ihg_g": 114713.29,
+          "inlet_mehg_g": 2294.27,
+          "outlet_ihg_exported_g": 0.0,
+          "outlet_mehg_exported_g": 31144.71,
+          "gross_locally_methylated_g": 32988.16,
+          "final_ihg_mobile_g": 82045.12,
+          "final_ihg_sediment_g": 0.0,
+          "elemental_hg_closure_residual_g": 1.746e-10,
+          "receding_drainage_locally_formed_mehg_pct": 96.54,
+          "receding_drainage_boundary_imported_mehg_pct": 3.46
+        },
+        "2_closed_mobile_IHg_single_pool": {
+          "inlet_ihg_g": 114713.29,
+          "inlet_mehg_g": 2294.27,
+          "outlet_ihg_exported_g": 112572.76,
+          "outlet_mehg_exported_g": 4287.39,
+          "gross_locally_methylated_g": 2235.84,
+          "final_ihg_mobile_g": 360.56,
+          "final_ihg_sediment_g": 0.0,
+          "elemental_hg_closure_residual_g": 8.877e-10,
+          "receding_drainage_locally_formed_mehg_pct": 51.32,
+          "receding_drainage_boundary_imported_mehg_pct": 48.68
+        },
+        "3_closed_mobile_IHg_plus_settleable_sed": {
+          "inlet_ihg_g": 114713.29,
+          "inlet_mehg_g": 2294.27,
+          "outlet_ihg_exported_g": 97319.07,
+          "outlet_mehg_exported_g": 7703.01,
+          "gross_locally_methylated_g": 6061.24,
+          "final_ihg_mobile_g": 1776.78,
+          "final_ihg_sediment_g": 10129.17,
+          "elemental_hg_closure_residual_g": 1.31e-10,
+          "receding_drainage_locally_formed_mehg_pct": 80.8,
+          "receding_drainage_boundary_imported_mehg_pct": 19.2
+        }
+      }
+    }
+  },
+  "followup4b_mallard_110day_bounded_spinup": {
+    "experiment_ids": [
+      "Followup_#4b"
+    ],
+    "mallard_110day_spinup_by_initial_bed_bound": {
+      "low_3_0_kg_m2": {
+        "initial_oct1_bed_kg_m2": 3.0,
+        "storm2_peak_ssc_mg_L": 95.69,
+        "storm2_peak_origin_shares_pct": {
+          "pre_oct2023_initial_bed_pct": 0.0,
+          "oct_jan_spinup_river_deposited_pct": 0.0,
+          "storm1_jan18_31_river_deposited_pct": 0.0,
+          "storm2_feb1_18_fresh_river_pct": 88.24,
+          "seaward_tidal_background_pct": 11.76
+        },
+        "storm2_peak_actually_rested_on_bed_pct": 34.52,
+        "whole_storm2_export_origin_shares_pct": {
+          "pre_oct2023_initial_bed_pct": 0.0,
+          "oct_jan_spinup_river_deposited_pct": 0.0,
+          "storm1_jan18_31_river_deposited_pct": 1.76,
+          "storm2_feb1_18_fresh_river_pct": 79.39,
+          "seaward_tidal_background_pct": 18.85
+        }
+      },
+      "survey_nominal_8_5_kg_m2": {
+        "initial_oct1_bed_kg_m2": 8.5,
+        "storm2_peak_ssc_mg_L": 95.69,
+        "storm2_peak_origin_shares_pct": {
+          "pre_oct2023_initial_bed_pct": 0.0,
+          "oct_jan_spinup_river_deposited_pct": 0.0,
+          "storm1_jan18_31_river_deposited_pct": 0.0,
+          "storm2_feb1_18_fresh_river_pct": 88.24,
+          "seaward_tidal_background_pct": 11.76
+        },
+        "storm2_peak_actually_rested_on_bed_pct": 34.52,
+        "whole_storm2_export_origin_shares_pct": {
+          "pre_oct2023_initial_bed_pct": 0.0,
+          "oct_jan_spinup_river_deposited_pct": 0.0,
+          "storm1_jan18_31_river_deposited_pct": 1.76,
+          "storm2_feb1_18_fresh_river_pct": 79.39,
+          "seaward_tidal_background_pct": 18.85
+        }
+      },
+      "high_21_0_kg_m2": {
+        "initial_oct1_bed_kg_m2": 21.0,
+        "storm2_peak_ssc_mg_L": 95.69,
+        "storm2_peak_origin_shares_pct": {
+          "pre_oct2023_initial_bed_pct": 0.0,
+          "oct_jan_spinup_river_deposited_pct": 0.0,
+          "storm1_jan18_31_river_deposited_pct": 0.0,
+          "storm2_feb1_18_fresh_river_pct": 88.24,
+          "seaward_tidal_background_pct": 11.76
+        },
+        "storm2_peak_actually_rested_on_bed_pct": 34.52,
+        "whole_storm2_export_origin_shares_pct": {
+          "pre_oct2023_initial_bed_pct": 0.0,
+          "oct_jan_spinup_river_deposited_pct": 0.0,
+          "storm1_jan18_31_river_deposited_pct": 1.76,
+          "storm2_feb1_18_fresh_river_pct": 79.39,
+          "seaward_tidal_background_pct": 18.85
+        }
+      }
+    }
+  },
+  "deep25_mallard_16bin_smoluchowski_flocculation": {
+    "experiment_ids": [
+      "Deep_#25"
+    ],
+    "16bin_smoluchowski_reference": {
+      "mean_ssc_mg_L": 92.31,
+      "peak_ssc_mg_L": 233.16,
+      "mean_ntu": 24.17,
+      "peak_ntu": 105.82,
+      "d50_floc_size_range_um_slack_vs_peak_shear": [
+        9.0,
+        383.5
+      ],
+      "ntu_to_ssc_optical_ratio_range": [
+        0.174,
+        0.782
+      ],
+      "mean_settling_flux_g_m2_s": 0.06696
+    },
+    "1size_mud_vs_16bin_reference": {
+      "ssc_rmse_mg_L": 90.48,
+      "ntu_rmse_vs_16bin_optical": 64.97
+    },
+    "2size_washload_floc_vs_16bin_reference": {
+      "ssc_rmse_mg_L": 65.16,
+      "ntu_rmse_vs_16bin_optical": 36.88
+    }
+  },
+  "deep26_continuous_bed_consolidation_age": {
+    "experiment_ids": [
+      "Deep_#26"
+    ],
+    "consolidation_age_sweep_2kg_m2": {
+      "aged_1.0h": {
+        "continuous_age_first_pulse_and_remaining_kg_m2": [
+          2.0,
+          0.0
+        ],
+        "two_pool_fluff_first_pulse_and_remaining_kg_m2": [
+          2.0,
+          0.0
+        ]
+      },
+      "aged_12.42h": {
+        "continuous_age_first_pulse_and_remaining_kg_m2": [
+          2.0,
+          0.0
+        ],
+        "two_pool_fluff_first_pulse_and_remaining_kg_m2": [
+          1.8946,
+          0.1054
+        ]
+      },
+      "aged_168.0h": {
+        "continuous_age_first_pulse_and_remaining_kg_m2": [
+          0.3063,
+          1.6937
+        ],
+        "two_pool_fluff_first_pulse_and_remaining_kg_m2": [
+          0.4055,
+          1.5945
+        ]
+      },
+      "aged_720.0h": {
+        "continuous_age_first_pulse_and_remaining_kg_m2": [
+          0.0891,
+          1.9109
+        ],
+        "two_pool_fluff_first_pulse_and_remaining_kg_m2": [
+          0.2116,
+          1.7884
+        ]
+      }
+    },
+    "paired_storm_recovery_intervals": {
+      "short_6day_interstorm_gap_144h": {
+        "continuous_age_storm2_eroded_kg_m2": 0.3984,
+        "two_pool_storm2_eroded_kg_m2": 0.4822
+      },
+      "long_45day_interstorm_gap_1080h": {
+        "continuous_age_storm2_eroded_kg_m2": 0.0885,
+        "two_pool_storm2_eroded_kg_m2": 0.2115
+      }
+    }
+  },
+  "deep27_mercury_matrix_exponential_benchmark": {
+    "experiment_ids": [
+      "Deep_#27"
+    ],
+    "expm_stiffness_benchmark": [
+      {
+        "stiffness_k_max_dt": 0.0001,
+        "dt_hours": 0.0059,
+        "sturgeon_split_max_pool_rel_err": 7.04e-10,
+        "sturgeon_split_exported_mehg_rel_err": 9.419e-05,
+        "sturgeon_split_elemental_closure_g": 0.0,
+        "sturgeon_split_all_positive": true,
+        "forward_euler_max_pool_rel_err": 2.988e-09,
+        "forward_euler_all_positive": true,
+        "implicit_be_max_pool_rel_err": 2.988e-09
+      },
+      {
+        "stiffness_k_max_dt": 0.001,
+        "dt_hours": 0.0593,
+        "sturgeon_split_max_pool_rel_err": 7.037e-08,
+        "sturgeon_split_exported_mehg_rel_err": 0.0009408,
+        "sturgeon_split_elemental_closure_g": 0.0,
+        "sturgeon_split_all_positive": true,
+        "forward_euler_max_pool_rel_err": 2.987e-07,
+        "forward_euler_all_positive": true,
+        "implicit_be_max_pool_rel_err": 2.983e-07
+      },
+      {
+        "stiffness_k_max_dt": 0.01,
+        "dt_hours": 0.5926,
+        "sturgeon_split_max_pool_rel_err": 7.008e-06,
+        "sturgeon_split_exported_mehg_rel_err": 0.009306,
+        "sturgeon_split_elemental_closure_g": 0.0,
+        "sturgeon_split_all_positive": true,
+        "forward_euler_max_pool_rel_err": 2.978e-05,
+        "forward_euler_all_positive": true,
+        "implicit_be_max_pool_rel_err": 2.938e-05
+      },
+      {
+        "stiffness_k_max_dt": 0.05,
+        "dt_hours": 2.963,
+        "sturgeon_split_max_pool_rel_err": 0.000172,
+        "sturgeon_split_exported_mehg_rel_err": 0.04437,
+        "sturgeon_split_elemental_closure_g": 2.274e-13,
+        "sturgeon_split_all_positive": true,
+        "forward_euler_max_pool_rel_err": 0.0007345,
+        "forward_euler_all_positive": true,
+        "implicit_be_max_pool_rel_err": 0.0006867
+      },
+      {
+        "stiffness_k_max_dt": 0.25,
+        "dt_hours": 14.8148,
+        "sturgeon_split_max_pool_rel_err": 0.003921,
+        "sturgeon_split_exported_mehg_rel_err": 0.1789,
+        "sturgeon_split_elemental_closure_g": 2.274e-13,
+        "sturgeon_split_all_positive": true,
+        "forward_euler_max_pool_rel_err": 0.01717,
+        "forward_euler_all_positive": true,
+        "implicit_be_max_pool_rel_err": 0.01254
+      },
+      {
+        "stiffness_k_max_dt": 1.0,
+        "dt_hours": 59.2593,
+        "sturgeon_split_max_pool_rel_err": 0.0451,
+        "sturgeon_split_exported_mehg_rel_err": 0.3902,
+        "sturgeon_split_elemental_closure_g": 2.274e-13,
+        "sturgeon_split_all_positive": true,
+        "forward_euler_max_pool_rel_err": 0.2181,
+        "forward_euler_all_positive": true,
+        "implicit_be_max_pool_rel_err": 0.07657
+      },
+      {
+        "stiffness_k_max_dt": 5.0,
+        "dt_hours": 296.2963,
+        "sturgeon_split_max_pool_rel_err": 0.2784,
+        "sturgeon_split_exported_mehg_rel_err": 0.2972,
+        "sturgeon_split_elemental_closure_g": 2.274e-13,
+        "sturgeon_split_all_positive": true,
+        "forward_euler_max_pool_rel_err": 2.345,
+        "forward_euler_all_positive": false,
+        "implicit_be_max_pool_rel_err": 0.09027
+      },
+      {
+        "stiffness_k_max_dt": 25.0,
+        "dt_hours": 1481.4815,
+        "sturgeon_split_max_pool_rel_err": 0.3894,
+        "sturgeon_split_exported_mehg_rel_err": 0.5431,
+        "sturgeon_split_elemental_closure_g": 0.0,
+        "sturgeon_split_all_positive": true,
+        "forward_euler_max_pool_rel_err": 14.0,
+        "forward_euler_all_positive": false,
+        "implicit_be_max_pool_rel_err": 0.09863
+      }
+    ]
+  },
+  "deep28_yolo_hypoxia_residence_covariance": {
+    "experiment_ids": [
+      "Deep_#28"
+    ],
+    "floodplain_mean_tau_days_and_mean_DO_mg_L": [
+      5.19,
+      3.55
+    ],
+    "1_correlated_oldest_water_is_most_hypoxic": {
+      "locally_formed_mehg_g_per_day": 5.14,
+      "exported_mehg_g_per_day": 3.599
+    },
+    "2_scrambled_identical_marginals_200perms": {
+      "locally_formed_mehg_g_per_day": 5.083,
+      "exported_mehg_g_per_day": 4.318
+    },
+    "3_lumped_floodplain_average_conditions": {
+      "locally_formed_mehg_g_per_day": 0.148,
+      "exported_mehg_g_per_day": 0.132
+    },
+    "spatial_covariance_amplification_over_scrambled_x": 0.83,
+    "spatial_covariance_amplification_over_lumped_mean_x": 27.19
+  }
+}

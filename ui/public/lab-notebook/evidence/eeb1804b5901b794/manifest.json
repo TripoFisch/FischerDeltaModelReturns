@@ -1,0 +1,120 @@
+{
+  "scope": "Exact full1345 results, retained development arithmetic correction, native source/tests, and structural failure localization. Coefficients separate. Radar and dye evidence are in coastal_flux_e3_eval/evidence.",
+  "forcing": "Frozen fields-h2/series.npz remains on compute at SHA300054746441f531f7da0dd9a91b52942b61a6e86055198c83be02df9004b86c. This archive supports numerical-result inspection and preserves coefficients/source; it does not alone reconstruct every original source-model field.",
+  "archives": {
+    "numerical-evidence.tar.gz": {
+      "sha256": "f31a4fbc24c23844e2b3e73db91b1b19b7ef1c2e6a33603c1ca51518799c56b3",
+      "bytes": 1256049
+    }
+  },
+  "files_in_archive": {
+    "full-i1\\declaration.json": {
+      "sha256": "5d9a9bce61fb63fac32f1f5572ba6867180d3dd2ed90976fe2d331d8ac8394c6",
+      "bytes": 7550
+    },
+    "full-i1\\results.json": {
+      "sha256": "cc1ffc65e9184142ad94b83a4e6cb111261804bbd1519df7d0b6688ffc39fa02",
+      "bytes": 7569355
+    },
+    "probe-i4\\declaration.json": {
+      "sha256": "c149596b3e25bd8de5daeb6f952d832d454d828d7d674ac7d22bd7c326415184",
+      "bytes": 5165
+    },
+    "probe-i4\\results.json": {
+      "sha256": "832a2fcdad25109554a5983e9bc6f574c9c03711f7188edd3284c637514391fd",
+      "bytes": 78616
+    },
+    "probe-i4\\solutions.npz": {
+      "sha256": "6e2c61f33c23d309d32e825cfa10cb77030d0e90af7d077f0b8a395bfe045643",
+      "bytes": 185197
+    },
+    "probe-i3-results.json": {
+      "sha256": "2be170ba283eb841d1533bf54322bc7cd00f60b308fb85bb76cad7d473040902",
+      "bytes": 78605
+    },
+    "e3-probe-i3.tar.gz": {
+      "sha256": "0592af9db33719afac966433ed897e6c199bcd441bfca008aa75659b6d94ad70",
+      "bytes": 13362
+    },
+    "e3-probe-source-i3.json": {
+      "sha256": "c307ebbaa30016ef8c8c170fafe2e9dee9378a115590925b4695d6e15754b82a",
+      "bytes": 767
+    },
+    "native-i6.tar.gz": {
+      "sha256": "e09fa121e0974fdf4d0817ef6369e6aa5d88a48035c857fb8baba12bae12d58b",
+      "bytes": 295108
+    },
+    "native-i6-source.json": {
+      "sha256": "7a6f418e1d98e01e671e833d20bb87b6ddd2d27ab531ae2baeafb79b09f3d331",
+      "bytes": 10050
+    },
+    "failure-diag-i1-results.json": {
+      "sha256": "99e8f9105970c7272371286160caea6e0a88866253f3c45f39ab8f58dce3da72",
+      "bytes": 126201
+    },
+    "failure-diag-i1-declaration.json": {
+      "sha256": "7a9ae8a03ab99ef4dee88c7b64f54d5e86db9d3c74f79c997d814cc4f5fc494d",
+      "bytes": 4283
+    },
+    "failure-diag-i1-manifest.json": {
+      "sha256": "159461a697e4e5817ead8278f1fd87df27198a148c78aaaef4ad226bda21e77f",
+      "bytes": 929
+    },
+    "failure-diag-i1-launch.json": {
+      "sha256": "062a987f60e72a87d643eae01970f84bcbd7643f60d8388b6f05a01c9191428c",
+      "bytes": 931
+    },
+    "failure-diag-i1.tar.gz": {
+      "sha256": "7cc72aa907e0b90131e0b4091ce490380f6236fb2d3f9b7ac7017f41084787cd",
+      "bytes": 19561
+    },
+    "workspace-tests-i1.log": {
+      "sha256": "90657f90b9a757a8fdeb391a3d18cc3d55d664ef8389acf380ee27070cb0a542",
+      "bytes": 21671
+    },
+    "workspace-tests-i1.sh": {
+      "sha256": "4730ee6167d6a50cbe6b7c38ef6066ab54efd1e9396abb1f623c2661a3b040e2",
+      "bytes": 480
+    },
+    "package_physics.py": {
+      "sha256": "3faf939893a5f2006392ff7671be6e1ebab3f42e3cf1d8f85d004ff38eebc65d",
+      "bytes": 4690
+    },
+    "plot_physics.py": {
+      "sha256": "d62ebd8978946f167c6ba9de6da0e2985375647d4dd12f4a5ffdc6dbdf1d87d8",
+      "bytes": 2325
+    }
+  },
+  "standalone": {
+    "coefficients.npz": {
+      "sha256": "c0478c438aa48b4fb3ccc330c2c25a3069221731810d8bd6897bf17b9485f141",
+      "bytes": 5862383
+    },
+    "full-summary.json": {
+      "sha256": "5edcbe16f9e252701c6170d05c59383a280c5b77caecd55a742f37592c630cca",
+      "bytes": 12641
+    },
+    "physical-checks.png": {
+      "sha256": "f1cd51235363a7c1cb2f3c8bce4b195ee29b5661037641dc481187d23bdaea4b",
+      "bytes": 262598
+    }
+  },
+  "native_tests": {
+    "compute": 94,
+    "format": 11,
+    "math": 114,
+    "total": 219,
+    "workspace_fmt": "pass",
+    "workspace_clippy": "pass",
+    "cpu_seconds": 104.42013,
+    "peak_bytes": 540082176,
+    "cpu_limit": 1,
+    "memory_limit_GiB": 3
+  },
+  "retained_attempts": [
+    "Development i3 passed; NumPy2 F32 endpoint arithmetic was then corrected and i4/full rerun without changed settings or gates.",
+    "Native manufactured trajectory at15s missed the2mm target;7.5s refinement was added, retaining the target and demonstrating second-order error reduction.",
+    "Native launcher i2 failed CRLF shell parsing; i3 clock comparison clippy and i5 iterator clippy failed and were corrected before i6.",
+    "Native i6 tests/builds passed but Python wheel preparation lacked maturin; isolated pip build in binding-i7 succeeded without modifying the operational Python environment."
+  ]
+}

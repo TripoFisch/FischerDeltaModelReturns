@@ -1,0 +1,35 @@
+# Puget Sound, Elliott Bay, Skagit Bay & South Sound benthic bivalve & eelgrass bio-filters.
+
+[guilds.puget_blue_mussel]
+name = "Puget Sound bay mussel beds (Mytilus trossulus, Elliott Bay pilings, Whidbey & WDFW caged sentinels)"
+kind = "benthic_filter"
+reaches = ["tidal"]
+requires_hard_substrate = true
+salinity_min_psu = 10.0
+salinity_max_psu = 33.0
+max_bed_shear_pa = 14.0
+max_air_exposure_hours_24h = 6.0
+max_biomass_g_dry_m2 = 38.0
+clearance_m3_g_day_20c = 0.115
+ingestion_g_g_day_20c = 0.17
+pseudofeces_ssc_mg_l = 165.0
+hypoxia_do_mg_l = 2.0
+drought_recruitment_sensitivity = 0.20
+oni_recruitment_sensitivity = -0.10
+
+[guilds.pacific_and_olympia_oysters]
+name = "Olympia & Pacific oyster beds (Ostrea lurida & Magallana gigas, South Sound & Hood Canal)"
+kind = "benthic_filter"
+reaches = ["tidal"]
+requires_hard_substrate = false
+salinity_min_psu = 14.0
+salinity_max_psu = 33.0
+max_bed_shear_pa = 8.0
+max_air_exposure_hours_24h = 5.0
+max_biomass_g_dry_m2 = 30.0
+clearance_m3_g_day_20c = 0.105
+ingestion_g_g_day_20c = 0.15
+pseudofeces_ssc_mg_l = 150.0
+hypoxia_do_mg_l = 2.2
+drought_recruitment_sensitivity = 0.25
+oni_recruitment_sensitivity = 0.05

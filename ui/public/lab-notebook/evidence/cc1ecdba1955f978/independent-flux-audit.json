@@ -1,0 +1,17 @@
+{
+  "method": "Independent nested-loop sign split and direct numpy signed trapezoid on retained per-crossing traces",
+  "checks": [
+    {
+      "variant": "dsm2",
+      "positive_difference_m3": 1.239776611328125e-05,
+      "negative_difference_m3": 7.152557373046875e-06,
+      "signed_trapezoid_difference_m3": 0.0
+    },
+    {
+      "variant": "ours",
+      "positive_difference_m3": -5.245208740234375e-06,
+      "negative_difference_m3": -3.814697265625e-06,
+      "signed_trapezoid_difference_m3": -1.1920928955078125e-07
+    }
+  ]
+}

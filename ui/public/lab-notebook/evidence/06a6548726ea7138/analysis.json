@@ -1,0 +1,275 @@
+{
+  "schema": 1,
+  "classification": "Prespecified structural diagnosis after the existing two rain-ablation outcomes; not independent forecast validation",
+  "independent_rmse_recomputations": 23,
+  "all_recomputed_rmse_exact": true,
+  "source_plan_sha256": "4f67ef642a88982b4e8c674d6807414715dab323803f359216e458b45822ebe8",
+  "source_data_sha256": "0af768c1b58cf619376877ece490cc9aa8e515c3c05b2ae505dbdf7351d613fd",
+  "matched_comparisons": [
+    {
+      "window": "nov18",
+      "cohort": "cn_and_simple",
+      "matched_hours": 73,
+      "total_hours": 120,
+      "observed_excess_volume_m3": 371563.4669154509,
+      "observed_timing": {
+        "status": "gapped_window",
+        "peak_hour": null,
+        "half_recession_hour": null
+      },
+      "models": {
+        "stage_iv": {
+          "rmse_m3s": 62.63495935394585,
+          "mae_m3s": 44.033841134429586,
+          "bias_m3s": 43.372504173215276,
+          "covered_excess_volume_ratio": 31.676573752915953,
+          "covered_excess_volume_m3": 11769857.563636426
+        },
+        "mrms_daily": {
+          "rmse_m3s": 63.67817584671382,
+          "mae_m3s": 45.96726181175475,
+          "bias_m3s": 45.798420527436306,
+          "covered_excess_volume_ratio": 33.3923797313179,
+          "covered_excess_volume_m3": 12407388.381525712
+        },
+        "mrms_hourly": {
+          "rmse_m3s": 68.15154857560542,
+          "mae_m3s": 34.91484359044385,
+          "bias_m3s": 33.46280950644673,
+          "covered_excess_volume_ratio": 24.667629143678106,
+          "covered_excess_volume_m3": 9165589.805209652
+        },
+        "mrms_hourly_daily_partition": {
+          "rmse_m3s": 68.28852784774377,
+          "mae_m3s": 36.80273901183111,
+          "bias_m3s": 35.85362242113165,
+          "covered_excess_volume_ratio": 26.35860710551892,
+          "covered_excess_volume_m3": 9793895.439188847
+        },
+        "persistence": {
+          "rmse_m3s": 1.583295247367996,
+          "mae_m3s": 1.413864029358641,
+          "bias_m3s": -1.413864029358641,
+          "covered_excess_volume_ratio": 0.0,
+          "covered_excess_volume_m3": 0
+        }
+      }
+    },
+    {
+      "window": "nov18",
+      "cohort": "nwm_raw_matched",
+      "matched_hours": 0,
+      "total_hours": 120,
+      "observed_excess_volume_m3": null,
+      "observed_timing": null,
+      "models": {}
+    },
+    {
+      "window": "nov18",
+      "cohort": "nwm_storm_matched",
+      "matched_hours": 0,
+      "total_hours": 120,
+      "observed_excess_volume_m3": null,
+      "observed_timing": null,
+      "models": {}
+    },
+    {
+      "window": "nov29",
+      "cohort": "cn_and_simple",
+      "matched_hours": 96,
+      "total_hours": 96,
+      "observed_excess_volume_m3": 19511.185124132353,
+      "observed_timing": {
+        "status": "edge_peak",
+        "peak_hour": null,
+        "half_recession_hour": null
+      },
+      "models": {
+        "stage_iv": {
+          "rmse_m3s": 3.085030469074208,
+          "mae_m3s": 1.8138285660000344,
+          "bias_m3s": 1.7832510592856539,
+          "covered_excess_volume_ratio": 32.563732632786625,
+          "covered_excess_volume_m3": 635357.0157310497
+        },
+        "mrms_daily": {
+          "rmse_m3s": 3.268475356177689,
+          "mae_m3s": 2.168742907425313,
+          "bias_m3s": 2.1471411079888596,
+          "covered_excess_volume_ratio": 39.009286812695535,
+          "covered_excess_volume_m3": 761117.4165628775
+        },
+        "mrms_hourly": {
+          "rmse_m3s": 4.585597260952111,
+          "mae_m3s": 2.2283238923531283,
+          "bias_m3s": 2.1471411079888276,
+          "covered_excess_volume_ratio": 39.00928681269497,
+          "covered_excess_volume_m3": 761117.4165628664
+        },
+        "mrms_hourly_daily_partition": {
+          "rmse_m3s": 4.585597260952111,
+          "mae_m3s": 2.2283238923531283,
+          "bias_m3s": 2.1471411079888276,
+          "covered_excess_volume_ratio": 39.00928681269497,
+          "covered_excess_volume_m3": 761117.4165628664
+        },
+        "persistence": {
+          "rmse_m3s": 0.09578803278118121,
+          "mae_m3s": 0.05774571934704,
+          "bias_m3s": -0.05516623160280001,
+          "covered_excess_volume_ratio": 0.0,
+          "covered_excess_volume_m3": 0
+        }
+      }
+    },
+    {
+      "window": "nov29",
+      "cohort": "nwm_raw_matched",
+      "matched_hours": 96,
+      "total_hours": 96,
+      "observed_excess_volume_m3": 19511.185124132353,
+      "observed_timing": {
+        "status": "edge_peak",
+        "peak_hour": null,
+        "half_recession_hour": null
+      },
+      "models": {
+        "stage_iv": {
+          "rmse_m3s": 3.085030469074208,
+          "mae_m3s": 1.8138285660000344,
+          "bias_m3s": 1.7832510592856539,
+          "covered_excess_volume_ratio": 32.563732632786625,
+          "covered_excess_volume_m3": 635357.0157310497
+        },
+        "mrms_daily": {
+          "rmse_m3s": 3.268475356177689,
+          "mae_m3s": 2.168742907425313,
+          "bias_m3s": 2.1471411079888596,
+          "covered_excess_volume_ratio": 39.009286812695535,
+          "covered_excess_volume_m3": 761117.4165628775
+        },
+        "mrms_hourly": {
+          "rmse_m3s": 4.585597260952111,
+          "mae_m3s": 2.2283238923531283,
+          "bias_m3s": 2.1471411079888276,
+          "covered_excess_volume_ratio": 39.00928681269497,
+          "covered_excess_volume_m3": 761117.4165628664
+        },
+        "mrms_hourly_daily_partition": {
+          "rmse_m3s": 4.585597260952111,
+          "mae_m3s": 2.2283238923531283,
+          "bias_m3s": 2.1471411079888276,
+          "covered_excess_volume_ratio": 39.00928681269497,
+          "covered_excess_volume_m3": 761117.4165628664
+        },
+        "persistence": {
+          "rmse_m3s": 0.09578803278118121,
+          "mae_m3s": 0.05774571934704,
+          "bias_m3s": -0.05516623160280001,
+          "covered_excess_volume_ratio": 0.0,
+          "covered_excess_volume_m3": 0
+        },
+        "nwm_raw": {
+          "rmse_m3s": 0.43367838500829076,
+          "mae_m3s": 0.4255918728885304,
+          "bias_m3s": 0.4255918728885304,
+          "covered_excess_volume_ratio": 8.515628336010284,
+          "covered_excess_volume_m3": 166150.0009122038
+        }
+      }
+    },
+    {
+      "window": "nov29",
+      "cohort": "nwm_storm_matched",
+      "matched_hours": 61,
+      "total_hours": 96,
+      "observed_excess_volume_m3": 17086.27196622643,
+      "observed_timing": {
+        "status": "gapped_window",
+        "peak_hour": null,
+        "half_recession_hour": null
+      },
+      "models": {
+        "stage_iv": {
+          "rmse_m3s": 3.870122294986362,
+          "mae_m3s": 2.841767329047922,
+          "bias_m3s": 2.815603525532508,
+          "covered_excess_volume_ratio": 37.18441982916149,
+          "covered_excess_volume_m3": 635343.1101073963
+        },
+        "mrms_daily": {
+          "rmse_m3s": 4.094158961762275,
+          "mae_m3s": 3.3269222597653156,
+          "bias_m3s": 3.3011855012765277,
+          "covered_excess_volume_ratio": 43.425324930295574,
+          "covered_excess_volume_m3": 741976.911980783
+        },
+        "mrms_hourly": {
+          "rmse_m3s": 5.751505804180966,
+          "mae_m3s": 3.4566911292782474,
+          "bias_m3s": 3.336564252380173,
+          "covered_excess_volume_ratio": 43.88002761545224,
+          "covered_excess_volume_m3": 749746.0857231433
+        },
+        "mrms_hourly_daily_partition": {
+          "rmse_m3s": 5.751505804180966,
+          "mae_m3s": 3.4566911292782474,
+          "bias_m3s": 3.336564252380173,
+          "covered_excess_volume_ratio": 43.88002761545224,
+          "covered_excess_volume_m3": 749746.0857231433
+        },
+        "persistence": {
+          "rmse_m3s": 0.11857058976232941,
+          "mae_m3s": 0.07803264131145443,
+          "bias_m3s": -0.07758003597658229,
+          "covered_excess_volume_ratio": 0.0,
+          "covered_excess_volume_m3": 0
+        },
+        "nwm_raw": {
+          "rmse_m3s": 0.4098511681525765,
+          "mae_m3s": 0.3991212975041518,
+          "bias_m3s": 0.3991212975041518,
+          "covered_excess_volume_ratio": 6.126767327553488,
+          "covered_excess_volume_m3": 104683.61283236921
+        },
+        "nwm_storm": {
+          "rmse_m3s": 0.11857058976232938,
+          "mae_m3s": 0.0780326413114544,
+          "bias_m3s": -0.07758003597658227,
+          "covered_excess_volume_ratio": 4.013172077206214e-16,
+          "covered_excess_volume_m3": 6.857014955841123e-12
+        }
+      }
+    }
+  ],
+  "reset_contribution_to_full_generated_volume_first_window_pct": 1.8568607585605523,
+  "configured_area_km2": 842.9,
+  "usgs_reported_area_km2": 839.156147748864,
+  "area_difference_pct": 0.4461448874776508,
+  "findings": [
+    "No area/units or unit-hydrograph conservation defect was found. Every complete generated runoff volume equals the outlet volume when the full modeled tail is retained.",
+    "Raw USGS records contain no estimated or other nonempty qualifiers in these two windows. Requiring four native samples reduces the first comparison from the archived 75 to 73 hours; the second remains 96.",
+    "Fixing the MRMS event partition to its daily counterpart increases total generated water only 1.857% in the first window and has no effect in the second. The reset interaction exists but does not explain the main failure.",
+    "On the complete 96-hour second window, persistence total-flow RMSE is 0.0958 m3/s, raw NWM analysis 0.4337, Stage IV CN 3.0850, and native MRMS CN 4.5856. NWM is much better than CN here but still worse than the simple baseline.",
+    "The NWM storm-anomaly rule has only 61 hours with complete 72-hour history; it is zero throughout those shared hours and exactly equals persistence. Do not assign it a full-window volume or independent storm-response success.",
+    "The first target window is gapped, and the second has its observed maximum on the window edge. Complete observation coverage does not establish a complete storm hydrograph. Peak/recession errors are censored in every comparison.",
+    "The production source priority still uses measured discharge where available. These standalone CN experiments are not an audit showing that the published flow used the excessive fallback everywhere."
+  ],
+  "next_physics": {
+    "candidate": "Continuous deficit-and-constant soil storage with explicit infiltration, percolation, ET and connected impervious area, keeping routing fixed",
+    "independent_inputs_required": [
+      "Catchment soil texture and profile depth; declared published hydraulic-parameter lookup with uncertainty",
+      "Absolute pre-origin soil moisture and supported ET; no percentile-to-CN substitution",
+      "Mapped connected impervious area and source-vintage/coverage checks"
+    ],
+    "acceptance": "Conserve water across continuous event transitions; calibrate only separately declared training events/catchments; beat persistence and NWM on matched independent events in volume and identifiable timing without increasing storage drift",
+    "not_done": "No physical candidate parameterized or promoted from these already-inspected windows; no new loss multiplier fitted."
+  },
+  "source_links": {
+    "usgs_area": "https://waterdata.usgs.gov/monitoring-location/USGS-11329500/",
+    "hec_loss_selection": "https://www.hec.usace.army.mil/confluence/hmsdocs/hmsum/latest/subbasin-elements/selecting-a-loss-method",
+    "hec_continuous_store": "https://www.hec.usace.army.mil/confluence/hmsdocs/hmstrm/canopy-surface-infiltration-and-runoff-volume/infiltration/deficit-and-constant-loss-model",
+    "hec_soil_mapping": "https://www.hec.usace.army.mil/confluence/hmsdocs/hmsguides/applying-loss-methods-in-hec-hms/formatting-gssurgo-data-for-use-within-hec-hms"
+  },
+  "production_change_recommended": false
+}

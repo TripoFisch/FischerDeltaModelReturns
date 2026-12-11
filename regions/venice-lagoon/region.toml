@@ -1,0 +1,153 @@
+# Venice Lagoon (Laguna di Venezia) & the Four MOSE Mobile Storm-Barrier Arrays:
+# Sturgeon's sixth live region. Datum: ZMPS (Zero Mareografico Punta della Salute).
+# Strictly excludes the mainstem Brenta-Bacchiglione river (which discharges directly
+# to the Adriatic Sea at Brondolo south of Chioggia), routing only true Drainage-Basin
+# lagoon tributaries (Dese-Zero, Silone/Sile spillway, Marzenego/Osellino, regulated
+# Naviglio del Brenta at Fusina, and Canale dei Cuori).
+
+id = "venice-lagoon"
+name = "Venice Lagoon (Laguna di Venezia) & the Four MOSE Storm Barriers"
+timezone = "Europe/Rome"
+gauge_source = "ispra"
+
+[initial_view]
+lon = 12.3450
+lat = 45.4320
+zoom = 11.4
+
+[basemap]
+bbox = [12.12, 45.16, 12.62, 45.60]
+maxzoom = 15
+
+[[reaches]]
+id = "dese"
+name = "Fiume Dese & Zero, Mainland Risorgive to Palude di Cona"
+kind = "river-routing"
+mouth = [12.3920, 45.5350]
+bed_slope = 3.20e-04
+certainty = { solid_days = 2, floor = 0.2 }
+
+[[reaches]]
+id = "tidal"
+name = "Laguna di Venezia: Lido (Treporti & San Nicolo), Malamocco & Chioggia MOSE Inlets, Canal Grande & Basins"
+kind = "1d-tidal-network"
+network = "tidal"
+certainty = { solid_days = 2, floor = 0.2 }
+maths = { flow = "saint-venant-preissmann", salinity = "network-advection-dispersion", "salinity-from-chloride" = "knudsen-chlorinity" }
+parts = ["flow", "salinity", "salinity-from-chloride", "particles", "decay"]
+
+[[gauges]]
+reach = "dese"
+site = "dese_mogliano"
+name = "Fiume Dese near Mogliano Veneto"
+role = "release"
+lon = 12.2150
+lat = 45.5750
+channel = { width_m = 18.0, slope = 3.2e-4, manning_n = 0.028 }
+
+[[gauges]]
+reach = "dese"
+site = "dese_altino"
+name = "Fiume Dese above Altino / Palude di Cona"
+role = "main"
+lon = 12.3350
+lat = 45.5450
+channel = { width_m = 24.0, slope = 3.2e-4, manning_n = 0.028 }
+
+[[stations]]
+source = "ispra"
+site = "SILONE_CAPOSILE"
+name = "Canale Silone / Sile Spillway near Caposile"
+quantities = ["discharge"]
+
+[[stations]]
+source = "ispra"
+site = "MARZENEGO_MESTRE"
+name = "Fiume Marzenego / Osellino at Mestre"
+quantities = ["discharge"]
+
+[[stations]]
+source = "ispra"
+site = "NAVIGLIO_FUSINA"
+name = "Naviglio del Brenta regulated lock outflow at Fusina"
+quantities = ["discharge"]
+
+[[stations]]
+source = "ispra"
+site = "CUORI_CA_BIANCA"
+name = "Canale dei Cuori / Valle Millecampi at Ca' Bianca"
+quantities = ["discharge"]
+
+[[stations]]
+source = "ispra"
+site = "PTF_ACQUA_ALTA"
+name = "CNR Acqua Alta Offshore Platform (Northern Adriatic reference)"
+quantities = ["water_level", "wind_speed", "wind_direction"]
+datum = "ZMPS"
+
+[[stations]]
+source = "ispra"
+site = "LIDO_DIGA_SUD"
+name = "Bocca di Lido Diga Sud (Adriatic exterior)"
+quantities = ["water_level"]
+datum = "ZMPS"
+
+[[stations]]
+source = "ispra"
+site = "MALAMOCCO_DIGA_NORD"
+name = "Bocca di Malamocco Diga Nord (Adriatic exterior)"
+quantities = ["water_level"]
+datum = "ZMPS"
+
+[[stations]]
+source = "ispra"
+site = "CHIOGGIA_DIGA_SUD"
+name = "Bocca di Chioggia Diga Sud (Adriatic exterior)"
+quantities = ["water_level"]
+datum = "ZMPS"
+
+[[stations]]
+source = "ispra"
+site = "PUNTA_SALUTE"
+name = "Venezia Punta della Salute (Canal Grande / Giudecca benchmark)"
+quantities = ["water_level"]
+datum = "ZMPS"
+
+[[stations]]
+source = "ispra"
+site = "BURANO"
+name = "Burano (Northern Lagoon interior check)"
+quantities = ["water_level"]
+datum = "ZMPS"
+
+[[stations]]
+source = "ispra"
+site = "CHIOGGIA_VIGO"
+name = "Chioggia Vigo (Southern Lagoon interior check)"
+quantities = ["water_level"]
+datum = "ZMPS"
+
+[[stations]]
+source = "ispra"
+site = "MARGHERA"
+name = "Porto Marghera (Central Lagoon / Vittorio Emanuele III interior check)"
+quantities = ["water_level"]
+datum = "ZMPS"
+
+[[handoffs]]
+from = "dese"
+to = "tidal"
+at = "Palude di Cona, Northern Venice Lagoon"
+junction = "palude-cona"
+node = 14
+
+[guard]
+words = [
+  "Venezia", "Punta della Salute", "Canal Grande", "Giudecca", "MOSE",
+  "Lido", "Treporti", "San Nicolo", "Malamocco", "Chioggia",
+  "Burano", "Torcello", "Murano", "Canale dei Petroli", "Marghera",
+]
+
+[schedule]
+hourly = { minute = 42, skip_hours = [2] }
+nightly = { minute = 42, hours = [2] }

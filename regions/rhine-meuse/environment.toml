@@ -1,0 +1,134 @@
+# Sturgeon World Contract v1 — Rhine-Meuse Delta & Dutch Waters (`rhine-meuse`)
+# Machine-validated by `python -m fdmr_runner.environment_schema`.
+
+[world_contract]
+schema_version = 1
+region_id = "rhine-meuse"
+region_name = "Rhine-Meuse delta, IJsselmeer/Markermeer, Randmeren, Holland Boezems & Zeeland Waters"
+vertical_datum = "NAP"
+timezone = "Europe/Amsterdam"
+forecast_horizon_hours = 48
+
+[accounting]
+single_counted_runoff_rule = "incremental-catchments-below-gauges-only"
+direct_open_water_rain_separated = true
+single_counted_storage_rule = "fairway-conveyance-plus-disjoint-pool-or-2d-sheet"
+waterbody_four_questions_verified = true
+
+[contracts.subsurface_bathymetry_and_geometry]
+status = "partial"
+warning_if_missing = "The model won't be as good as you want without subsurface bathymetry across bays/lakes, offshore approaches, and rivers/canals (river depth & harbour-pocket geometry): borrowed canal sections or missing harbour pockets (-12 m Lekhaven) distort tidal phase, salt-wedge toe intrusion, and sluice/lock exchange."
+[contracts.subsurface_bathymetry_and_geometry.coverage]
+bays_and_sills = "surveyed"
+offshore_and_bars = "shelf_model"
+rivers_and_canals = "mixed_surveyed_and_transferred"
+[[contracts.subsurface_bathymetry_and_geometry.sources]]
+provider = "Rijkswaterstaat + Kadaster PDOK + Copernicus Marine"
+dataset_or_adapter = "RWS bodemhoogte 1 m bathymetry + PDOK TOP10NL water polygons + CMEMS NWS shelf depths + van Mazijk/Visser main-river geometry"
+vertical_datum = "NAP"
+spatial_resolution = "1 m RWS soundings on primary tidal rivers; transferred/ledger depths on secondary boezem canals & lakes"
+[[contracts.subsurface_bathymetry_and_geometry.expects]]
+quantity = "bay_lake_and_harbour_bathymetry"
+unit = "m"
+datum_or_reference = "NAP (Normaal Amsterdams Peil)"
+description = "Bed elevations and stage-area curves for IJsselmeer (-4.5 m), Markermeer (-3.6 m), Randmeren, Zeeland basins, and Rotterdam deep harbour pockets (-12 to -16.5 m)."
+[[contracts.subsurface_bathymetry_and_geometry.expects]]
+quantity = "offshore_north_sea_and_wadden_bathymetry"
+unit = "m"
+datum_or_reference = "NAP / MSL"
+description = "Southern North Sea, Maasgeul approach, Voordelta, and Wadden Sea approaches outside Afsluitdijk & Oosterscheldekering."
+[[contracts.subsurface_bathymetry_and_geometry.expects]]
+quantity = "river_and_boezem_canal_sections"
+unit = "m, m, m"
+datum_or_reference = "NAP"
+description = "Surveyed (z_m, width_m, wetted_perimeter_m) tables for every tidal branch and regional boezem canal."
+
+[contracts.weather]
+status = "wired"
+warning_if_missing = "I can't be as good as possible unless you give me wind and weather across the Dutch lakes and North Sea coast: a 15 m/s SW/NW gale tilts IJsselmeer & Markermeer by 30-70 cm, reversing sluice heads at Den Oever, Kornwerderzand, Houtribdijk, and Balgstuw Ramspol."
+[[contracts.weather.sources]]
+provider = "KNMI / Copernicus / RWS Wind"
+dataset_or_adapter = "RWS coastal/lake wind stations + KNMI HARMONIE-AROME 48h forecast"
+horizon_hours_ahead = 48
+cadence_minutes = 10
+spatial_binding = "Hoek van Holland, IJmuiden, Houtribdijk/Stavoren, Vlissingen"
+[[contracts.weather.expects]]
+quantity = "wind_10m_u_v_and_surface_pressure"
+unit = "m/s, hPa"
+datum_or_reference = "10 m above NAP water surface"
+description = "10-minute/hourly wind vector and barometric pressure driving IJsselmeer/Markermeer wind setup, free seiches, and coastal storm surge."
+
+[contracts.precipitation_and_runoff]
+status = "partial"
+warning_if_missing = "I can't be as good as possible unless you give me regional polder/boezem pumping and ungauged tributary rain (Overijsselse Vecht, Eem, Utrechtse Vecht, Oude Rijn/Gouwe/Schie/Amstel/Zaan polder discharges)."
+[[contracts.precipitation_and_runoff.sources]]
+provider = "KNMI Radar/HARMONIE + RWS / Waterschap gauges"
+dataset_or_adapter = "fdmr_adapters.rws + incremental boezem inflows"
+horizon_hours_ahead = 48
+cadence_minutes = 60
+spatial_binding = "incremental Dutch boezem & regional river catchments"
+[[contracts.precipitation_and_runoff.expects]]
+quantity = "polder_pumping_and_incremental_rainfall"
+unit = "mm/h, m3/s"
+datum_or_reference = "UTC hourly net rainfall (direct open-lake rain minus evaporation separated from polder discharge)"
+description = "Net precipitation on 1,800+ km2 of open lakes separated from polder pumping into boezem canals."
+
+[contracts.land_saturation_and_extent]
+status = "partial"
+warning_if_missing = "I can't be as good as possible unless you give me antecedent soil saturation and controlled polder water-table targets in eastern sandy watersheds (Overijsselse Vecht, Eem, Meuse tributaries)."
+[[contracts.land_saturation_and_extent.sources]]
+provider = "NASA SMAP L4 + PDOK TOP10NL / RWS Floodplain Ledger"
+dataset_or_adapter = "fdmr_plugins.river_routing.soil_deficit"
+horizon_hours_ahead = 0
+cadence_minutes = 180
+spatial_binding = "eastern unconfined catchments & Room-for-the-River floodplains"
+[[contracts.land_saturation_and_extent.expects]]
+quantity = "soil_water_deficit_mm"
+unit = "mm"
+datum_or_reference = "0..S_max_mm root-zone pore deficit"
+description = "Antecedent soil moisture deficit governing fast runoff in non-poldered eastern catchments."
+
+[contracts.ocean_and_tidal_boundaries]
+status = "wired"
+warning_if_missing = "I can't be as good as possible unless you give me exterior North Sea and Wadden Sea storm-tide levels strictly outside every coastal barrier (Hoek van Holland, Roompot Buiten outside Oosterscheldekering, Vlissingen, IJmuiden, Den Helder, Den Oever, Kornwerderzand)."
+[[contracts.ocean_and_tidal_boundaries.sources]]
+provider = "Rijkswaterstaat Waterinfo (DDAPI) + Copernicus Marine NWS"
+dataset_or_adapter = "fdmr_adapters.rws + fdmr_runner.sea"
+horizon_hours_ahead = 48
+cadence_minutes = 10
+spatial_binding = "exterior North Sea & Wadden Sea boundary nodes (including Roompot Buiten outside Oosterscheldekering)"
+[[contracts.ocean_and_tidal_boundaries.expects]]
+quantity = "exterior_sea_level_and_shelf_currents"
+unit = "m, m/s"
+datum_or_reference = "NAP, UTC"
+description = "10-minute measured + 48h RWS astronomical/surge water-level forecast at exterior coastal boundaries."
+
+[contracts.river_and_dam_boundaries]
+status = "wired"
+warning_if_missing = "I can't be as good as possible unless you give me Lobith/Millingen/Arnhem/Westervoort Rhine splits, Eijsden/Megen Meuse inflows, AND every interior barrier/lock rule (Maeslantkering, Haringvliet LPH'84-Kier, Oosterscheldekering, Balgstuw Ramspol, Afsluitdijk, Houtribdijk, Reevesluis, Nijkerkersluis, Oranjesluizen, Katwijk, IJmuiden)."
+[[contracts.river_and_dam_boundaries.sources]]
+provider = "Rijkswaterstaat DDAPI + RWS Operational Barrier Rules"
+dataset_or_adapter = "fdmr_adapters.rws + fdmr_plugins.open_network.rules"
+horizon_hours_ahead = 48
+cadence_minutes = 10
+spatial_binding = "Lobith, Millingen, Pannerden, Arnhem, Westervoort, Hagestein, Eijsden, Megen, plus 15 gated hydraulic structures"
+[[contracts.river_and_dam_boundaries.expects]]
+quantity = "river_discharge_and_structure_operations"
+unit = "m3/s, m2_opening"
+datum_or_reference = "NAP sills & target peilbesluit levels"
+description = "Upstream Rhine/Meuse discharges and gate/sluice/lock operating states."
+
+[contracts.water_quality_and_biology]
+status = "wired"
+warning_if_missing = "I can't be as good as possible unless you give me multi-depth RWS chloride sensors (Hoek van Holland, Lekhaven, Brienenoord, Kinderdijk, Kier buoys) to constrain 3-layer Rotterdam salt intrusion and fresh-water intake closures."
+[[contracts.water_quality_and_biology.sources]]
+provider = "Rijkswaterstaat Waterinfo"
+dataset_or_adapter = "fdmr_adapters.rws (chloride mg/L & water temperature degC)"
+horizon_hours_ahead = 0
+cadence_minutes = 10
+spatial_binding = "multi-depth estuarine chloride & intake monitoring stations"
+[[contracts.water_quality_and_biology.expects]]
+quantity = "chloride_concentration_and_water_temperature"
+unit = "mg/L, degC"
+datum_or_reference = "Sensor depth below water surface / NAP"
+description = "Measured chloride (converted via Knudsen chlorinity to PSU) at sea boundaries, Rotterdam salt-wedge reaches, and Kier salt-limit line."
