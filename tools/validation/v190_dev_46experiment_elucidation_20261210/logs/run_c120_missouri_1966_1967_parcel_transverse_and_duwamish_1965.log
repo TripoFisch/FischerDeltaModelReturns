@@ -1,0 +1,44 @@
+[C120] Running Items #2 & #3: Missouri 1967 Grid x Storage (12 arms) + 2x2 Parcel Sampling/Window Audit ...
+[C120] Running Item #13: Missouri Oct 4 & Dec 6, 1966 Orthogonal Roughness x Rhodamine BA/WT 2x2 ...
+[C120] Running Item #19: Blair 10 Transverse Sections -> Omaha-Plattsmouth Carry-Forward ...
+/srv/fdmr-compute/fdmr/tools/validation/v190_dev_46experiment_elucidation_20261210/run_c120_missouri_1966_1967_parcel_transverse_and_duwamish_1965.py:495: RuntimeWarning: overflow encountered in subtract
+  lap[1:-1] = c[2:] - 2.0 * c[1:-1] + c[:-2]
+/srv/fdmr-compute/fdmr/tools/validation/v190_dev_46experiment_elucidation_20261210/run_c120_missouri_1966_1967_parcel_transverse_and_duwamish_1965.py:495: RuntimeWarning: overflow encountered in add
+  lap[1:-1] = c[2:] - 2.0 * c[1:-1] + c[:-2]
+/srv/fdmr-compute/fdmr/tools/validation/v190_dev_46experiment_elucidation_20261210/run_c120_missouri_1966_1967_parcel_transverse_and_duwamish_1965.py:497: RuntimeWarning: invalid value encountered in add
+  c = c + (rs / np.maximum(u_prof, 0.25)) * lap
+/srv/fdmr-compute/fdmr/tools/validation/v190_dev_46experiment_elucidation_20261210/run_c120_missouri_1966_1967_parcel_transverse_and_duwamish_1965.py:495: RuntimeWarning: invalid value encountered in add
+  lap[1:-1] = c[2:] - 2.0 * c[1:-1] + c[:-2]
+/srv/fdmr-compute/fdmr/tools/validation/v190_dev_46experiment_elucidation_20261210/run_c120_missouri_1966_1967_parcel_transverse_and_duwamish_1965.py:515: RuntimeWarning: overflow encountered in square
+  hold_sq_errs.extend(((pred_c - obs_c) ** 2).tolist())
+/srv/fdmr-compute/fdmr/tools/validation/v190_dev_46experiment_elucidation_20261210/run_c120_missouri_1966_1967_parcel_transverse_and_duwamish_1965.py:519: RuntimeWarning: overflow encountered in square
+  opp_bank_errs.extend(((pred_c[opp_mask] - obs_c[opp_mask]) ** 2).tolist())
+/srv/fdmr-compute/fdmr/tools/validation/v190_dev_46experiment_elucidation_20261210/run_c120_missouri_1966_1967_parcel_transverse_and_duwamish_1965.py:508: RuntimeWarning: invalid value encountered in subtract
+  c = c - (fl[1:] - fl[:-1])
+[C120] Running Item #20: Green-Duwamish 1965 Aerial Plume, Cherry St Reversal, & 8-Station Lateral ...
+Traceback (most recent call last):
+  File "/srv/fdmr-compute/fdmr/tools/validation/v190_dev_46experiment_elucidation_20261210/run_c120_missouri_1966_1967_parcel_transverse_and_duwamish_1965.py", line 764, in <module>
+    main()
+  File "/srv/fdmr-compute/fdmr/tools/validation/v190_dev_46experiment_elucidation_20261210/run_c120_missouri_1966_1967_parcel_transverse_and_duwamish_1965.py", line 758, in main
+    raw = (json.dumps(receipt, indent=2, allow_nan=False) + "\n").encode("utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/encoder.py", line 202, in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/usr/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/usr/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/usr/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/usr/lib/python3.12/json/encoder.py", line 398, in _iterencode_dict
+    yield _floatstr(value)
+          ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/encoder.py", line 240, in floatstr
+    raise ValueError(
+ValueError: Out of range float values are not JSON compliant: nan

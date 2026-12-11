@@ -1,0 +1,13 @@
+[C128] Running Item #23: 4-Region Conservative Travel-Time & Retention Maps (160 unit-tracer runs) ...
+Traceback (most recent call last):
+  File "/srv/fdmr-compute/fdmr/tools/validation/v190_dev_46experiment_elucidation_20261210/run_c128_four_regions_travel_time_maps_and_superposition.py", line 458, in <module>
+    main()
+  File "/srv/fdmr-compute/fdmr/tools/validation/v190_dev_46experiment_elucidation_20261210/run_c128_four_regions_travel_time_maps_and_superposition.py", line 438, in main
+    r23, hyd_cache = run_item23_four_regions_travel_time_and_retention_maps()
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/fdmr-compute/fdmr/tools/validation/v190_dev_46experiment_elucidation_20261210/run_c128_four_regions_travel_time_maps_and_superposition.py", line 234, in run_item23_four_regions_travel_time_and_retention_maps
+    hyd_cache[hk] = _solve_regional_hydraulics(reg_id, t_amp, r_sc, days=4.5)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/fdmr-compute/fdmr/tools/validation/v190_dev_46experiment_elucidation_20261210/run_c128_four_regions_travel_time_maps_and_superposition.py", line 104, in _solve_regional_hydraulics
+    sv.step([], [])
+ValueError: step 0: channel 11 ran dry at point 1

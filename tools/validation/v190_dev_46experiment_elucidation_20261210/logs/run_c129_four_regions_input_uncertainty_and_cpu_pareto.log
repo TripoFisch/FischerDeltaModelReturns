@@ -1,0 +1,12 @@
+[C129] Running Item #41: 4-Region Paired Monte Carlo Missing-Input Uncertainty Attribution ...
+[C129] Running Item #42: 4-Region Accuracy-per-CPU-Hour Pareto Frontier (4 Physics Archetypes) ...
+Traceback (most recent call last):
+  File "/srv/fdmr-compute/fdmr/tools/validation/v190_dev_46experiment_elucidation_20261210/run_c129_four_regions_input_uncertainty_and_cpu_pareto.py", line 414, in <module>
+    main()
+  File "/srv/fdmr-compute/fdmr/tools/validation/v190_dev_46experiment_elucidation_20261210/run_c129_four_regions_input_uncertainty_and_cpu_pareto.py", line 396, in main
+    r42 = run_item42_four_regions_accuracy_per_cpu_hour_pareto()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/fdmr-compute/fdmr/tools/validation/v190_dev_46experiment_elucidation_20261210/run_c129_four_regions_input_uncertainty_and_cpu_pareto.py", line 227, in run_item42_four_regions_accuracy_per_cpu_hour_pareto
+    "conservation_rel_residual": res_e["mass_closure_rel_err"],
+                                 ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'mass_closure_rel_err'

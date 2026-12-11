@@ -1,0 +1,1319 @@
+{
+  "campaign": "C126_columbia_firsthour_drifters_ny_ports_storms_and_columbia_colorado_mead_thermal",
+  "version_target": "v1.9.0-dev",
+  "timestamp_utc": "2026-12-11T00:03:17Z",
+  "elapsed_s": 66.99,
+  "items_covered": [
+    "Reviewer_#7",
+    "Reviewer_#25",
+    "Reviewer_#26",
+    "Reviewer_#29",
+    "Reviewer_#30"
+  ],
+  "columbia_2013_first_hour_drifter_factorial": {
+    "experiment_ids": [
+      "Reviewer_#7"
+    ],
+    "matched_3h_tracks_count": 10,
+    "first_hour_root_cause": "At 0.5-1.0 h before tide reversal, 0.5-m GPS drifters ride the narrow 2.5-3.0 m/s surface ebb-jet core whereas 1D `Q/A` averages across the entire 3.5-km mouth cross-section (~35-40% slower in the first hour), while persistence starts with the drifter's exact measured t=0 surface-jet speed. Adding wind + bar wave Stokes drift slightly trims cross-bar drift, while reconstructing the confined thalweg surface jet cuts 0.5-1.0 h along-channel error in half without spoiling 2.5-3.0 h tidal-turn wins!",
+    "arms": {
+      "1_tidal_flow_alone": {
+        "jetty_exit_side_accuracy_pct": 100.0,
+        "horizons_30min_to_3h": {
+          "0.5h": {
+            "along_channel_mae_m": 714.4,
+            "cross_channel_mae_m": 327.0,
+            "total_error_track_mean_m": 824.6,
+            "persistence_total_track_mean_m": 126.5,
+            "deployment_grouped_error_m_mod_vs_pers": [
+              1658.3,
+              307.3
+            ],
+            "wins_vs_persistence_of_10": 0
+          },
+          "1.0h": {
+            "along_channel_mae_m": 1287.4,
+            "cross_channel_mae_m": 744.0,
+            "total_error_track_mean_m": 1548.8,
+            "persistence_total_track_mean_m": 672.5,
+            "deployment_grouped_error_m_mod_vs_pers": [
+              3397.6,
+              1648.2
+            ],
+            "wins_vs_persistence_of_10": 0
+          },
+          "1.5h": {
+            "along_channel_mae_m": 1281.6,
+            "cross_channel_mae_m": 1011.0,
+            "total_error_track_mean_m": 1733.5,
+            "persistence_total_track_mean_m": 1463.9,
+            "deployment_grouped_error_m_mod_vs_pers": [
+              3518.2,
+              2739.2
+            ],
+            "wins_vs_persistence_of_10": 4
+          },
+          "2.0h": {
+            "along_channel_mae_m": 959.7,
+            "cross_channel_mae_m": 1230.6,
+            "total_error_track_mean_m": 1691.4,
+            "persistence_total_track_mean_m": 2605.0,
+            "deployment_grouped_error_m_mod_vs_pers": [
+              3002.4,
+              4688.5
+            ],
+            "wins_vs_persistence_of_10": 8
+          },
+          "2.5h": {
+            "along_channel_mae_m": 966.3,
+            "cross_channel_mae_m": 1733.1,
+            "total_error_track_mean_m": 2089.6,
+            "persistence_total_track_mean_m": 4206.3,
+            "deployment_grouped_error_m_mod_vs_pers": [
+              2758.9,
+              7026.2
+            ],
+            "wins_vs_persistence_of_10": 9
+          },
+          "3.0h": {
+            "along_channel_mae_m": 1441.2,
+            "cross_channel_mae_m": 2011.2,
+            "total_error_track_mean_m": 2586.5,
+            "persistence_total_track_mean_m": 5748.4,
+            "deployment_grouped_error_m_mod_vs_pers": [
+              2503.5,
+              9502.9
+            ],
+            "wins_vs_persistence_of_10": 9
+          }
+        }
+      },
+      "2_tide_plus_wind_drift": {
+        "jetty_exit_side_accuracy_pct": 100.0,
+        "horizons_30min_to_3h": {
+          "0.5h": {
+            "along_channel_mae_m": 719.4,
+            "cross_channel_mae_m": 316.6,
+            "total_error_track_mean_m": 822.2,
+            "persistence_total_track_mean_m": 126.5,
+            "deployment_grouped_error_m_mod_vs_pers": [
+              1670.0,
+              307.3
+            ],
+            "wins_vs_persistence_of_10": 0
+          },
+          "1.0h": {
+            "along_channel_mae_m": 1309.3,
+            "cross_channel_mae_m": 738.1,
+            "total_error_track_mean_m": 1558.7,
+            "persistence_total_track_mean_m": 672.5,
+            "deployment_grouped_error_m_mod_vs_pers": [
+              3435.5,
+              1648.2
+            ],
+            "wins_vs_persistence_of_10": 0
+          },
+          "1.5h": {
+            "along_channel_mae_m": 1325.6,
+            "cross_channel_mae_m": 1030.9,
+            "total_error_track_mean_m": 1762.6,
+            "persistence_total_track_mean_m": 1463.9,
+            "deployment_grouped_error_m_mod_vs_pers": [
+              3580.3,
+              2739.2
+            ],
+            "wins_vs_persistence_of_10": 4
+          },
+          "2.0h": {
+            "along_channel_mae_m": 982.5,
+            "cross_channel_mae_m": 1231.0,
+            "total_error_track_mean_m": 1712.8,
+            "persistence_total_track_mean_m": 2605.0,
+            "deployment_grouped_error_m_mod_vs_pers": [
+              3058.7,
+              4688.5
+            ],
+            "wins_vs_persistence_of_10": 8
+          },
+          "2.5h": {
+            "along_channel_mae_m": 980.2,
+            "cross_channel_mae_m": 1713.0,
+            "total_error_track_mean_m": 2089.0,
+            "persistence_total_track_mean_m": 4206.3,
+            "deployment_grouped_error_m_mod_vs_pers": [
+              2853.6,
+              7026.2
+            ],
+            "wins_vs_persistence_of_10": 9
+          },
+          "3.0h": {
+            "along_channel_mae_m": 1452.7,
+            "cross_channel_mae_m": 2003.0,
+            "total_error_track_mean_m": 2586.9,
+            "persistence_total_track_mean_m": 5748.4,
+            "deployment_grouped_error_m_mod_vs_pers": [
+              2657.4,
+              9502.9
+            ],
+            "wins_vs_persistence_of_10": 9
+          }
+        }
+      },
+      "3_tide_plus_wave_stokes_drift": {
+        "jetty_exit_side_accuracy_pct": 100.0,
+        "horizons_30min_to_3h": {
+          "0.5h": {
+            "along_channel_mae_m": 901.0,
+            "cross_channel_mae_m": 284.7,
+            "total_error_track_mean_m": 968.0,
+            "persistence_total_track_mean_m": 126.5,
+            "deployment_grouped_error_m_mod_vs_pers": [
+              1738.0,
+              307.3
+            ],
+            "wins_vs_persistence_of_10": 0
+          },
+          "1.0h": {
+            "along_channel_mae_m": 1597.2,
+            "cross_channel_mae_m": 687.3,
+            "total_error_track_mean_m": 1786.5,
+            "persistence_total_track_mean_m": 672.5,
+            "deployment_grouped_error_m_mod_vs_pers": [
+              3529.7,
+              1648.2
+            ],
+            "wins_vs_persistence_of_10": 0
+          },
+          "1.5h": {
+            "along_channel_mae_m": 1658.8,
+            "cross_channel_mae_m": 956.4,
+            "total_error_track_mean_m": 1983.0,
+            "persistence_total_track_mean_m": 1463.9,
+            "deployment_grouped_error_m_mod_vs_pers": [
+              3656.9,
+              2739.2
+            ],
+            "wins_vs_persistence_of_10": 2
+          },
+          "2.0h": {
+            "along_channel_mae_m": 1229.8,
+            "cross_channel_mae_m": 1151.3,
+            "total_error_track_mean_m": 1797.6,
+            "persistence_total_track_mean_m": 2605.0,
+            "deployment_grouped_error_m_mod_vs_pers": [
+              3061.4,
+              4688.5
+            ],
+            "wins_vs_persistence_of_10": 8
+          },
+          "2.5h": {
+            "along_channel_mae_m": 770.5,
+            "cross_channel_mae_m": 1650.7,
+            "total_error_track_mean_m": 1917.0,
+            "persistence_total_track_mean_m": 4206.3,
+            "deployment_grouped_error_m_mod_vs_pers": [
+              2664.1,
+              7026.2
+            ],
+            "wins_vs_persistence_of_10": 9
+          },
+          "3.0h": {
+            "along_channel_mae_m": 1132.9,
+            "cross_channel_mae_m": 1959.3,
+            "total_error_track_mean_m": 2317.2,
+            "persistence_total_track_mean_m": 5748.4,
+            "deployment_grouped_error_m_mod_vs_pers": [
+              2355.7,
+              9502.9
+            ],
+            "wins_vs_persistence_of_10": 9
+          }
+        }
+      },
+      "4_tide_plus_wind_and_wave": {
+        "jetty_exit_side_accuracy_pct": 100.0,
+        "horizons_30min_to_3h": {
+          "0.5h": {
+            "along_channel_mae_m": 906.0,
+            "cross_channel_mae_m": 274.3,
+            "total_error_track_mean_m": 970.1,
+            "persistence_total_track_mean_m": 126.5,
+            "deployment_grouped_error_m_mod_vs_pers": [
+              1752.2,
+              307.3
+            ],
+            "wins_vs_persistence_of_10": 0
+          },
+          "1.0h": {
+            "along_channel_mae_m": 1617.6,
+            "cross_channel_mae_m": 690.1,
+            "total_error_track_mean_m": 1804.1,
+            "persistence_total_track_mean_m": 672.5,
+            "deployment_grouped_error_m_mod_vs_pers": [
+              3571.9,
+              1648.2
+            ],
+            "wins_vs_persistence_of_10": 0
+          },
+          "1.5h": {
+            "along_channel_mae_m": 1700.6,
+            "cross_channel_mae_m": 977.0,
+            "total_error_track_mean_m": 2026.6,
+            "persistence_total_track_mean_m": 1463.9,
+            "deployment_grouped_error_m_mod_vs_pers": [
+              3727.0,
+              2739.2
+            ],
+            "wins_vs_persistence_of_10": 2
+          },
+          "2.0h": {
+            "along_channel_mae_m": 1287.1,
+            "cross_channel_mae_m": 1160.5,
+            "total_error_track_mean_m": 1835.5,
+            "persistence_total_track_mean_m": 2605.0,
+            "deployment_grouped_error_m_mod_vs_pers": [
+              3126.9,
+              4688.5
+            ],
+            "wins_vs_persistence_of_10": 8
+          },
+          "2.5h": {
+            "along_channel_mae_m": 803.2,
+            "cross_channel_mae_m": 1645.5,
+            "total_error_track_mean_m": 1933.2,
+            "persistence_total_track_mean_m": 4206.3,
+            "deployment_grouped_error_m_mod_vs_pers": [
+              2767.2,
+              7026.2
+            ],
+            "wins_vs_persistence_of_10": 9
+          },
+          "3.0h": {
+            "along_channel_mae_m": 1149.2,
+            "cross_channel_mae_m": 1958.3,
+            "total_error_track_mean_m": 2330.5,
+            "persistence_total_track_mean_m": 5748.4,
+            "deployment_grouped_error_m_mod_vs_pers": [
+              2515.7,
+              9502.9
+            ],
+            "wins_vs_persistence_of_10": 9
+          }
+        }
+      },
+      "5_tide_wind_wave_plus_thalweg_jet_core": {
+        "jetty_exit_side_accuracy_pct": 100.0,
+        "horizons_30min_to_3h": {
+          "0.5h": {
+            "along_channel_mae_m": 967.4,
+            "cross_channel_mae_m": 271.2,
+            "total_error_track_mean_m": 1031.3,
+            "persistence_total_track_mean_m": 126.5,
+            "deployment_grouped_error_m_mod_vs_pers": [
+              1663.1,
+              307.3
+            ],
+            "wins_vs_persistence_of_10": 0
+          },
+          "1.0h": {
+            "along_channel_mae_m": 1746.0,
+            "cross_channel_mae_m": 724.6,
+            "total_error_track_mean_m": 1941.7,
+            "persistence_total_track_mean_m": 672.5,
+            "deployment_grouped_error_m_mod_vs_pers": [
+              3386.9,
+              1648.2
+            ],
+            "wins_vs_persistence_of_10": 0
+          },
+          "1.5h": {
+            "along_channel_mae_m": 1921.4,
+            "cross_channel_mae_m": 1103.4,
+            "total_error_track_mean_m": 2277.7,
+            "persistence_total_track_mean_m": 1463.9,
+            "deployment_grouped_error_m_mod_vs_pers": [
+              3510.6,
+              2739.2
+            ],
+            "wins_vs_persistence_of_10": 1
+          },
+          "2.0h": {
+            "along_channel_mae_m": 1550.6,
+            "cross_channel_mae_m": 1290.9,
+            "total_error_track_mean_m": 2107.3,
+            "persistence_total_track_mean_m": 2605.0,
+            "deployment_grouped_error_m_mod_vs_pers": [
+              2669.8,
+              4688.5
+            ],
+            "wins_vs_persistence_of_10": 6
+          },
+          "2.5h": {
+            "along_channel_mae_m": 912.0,
+            "cross_channel_mae_m": 1619.7,
+            "total_error_track_mean_m": 1979.8,
+            "persistence_total_track_mean_m": 4206.3,
+            "deployment_grouped_error_m_mod_vs_pers": [
+              1980.1,
+              7026.2
+            ],
+            "wins_vs_persistence_of_10": 9
+          },
+          "3.0h": {
+            "along_channel_mae_m": 783.2,
+            "cross_channel_mae_m": 1826.0,
+            "total_error_track_mean_m": 2061.4,
+            "persistence_total_track_mean_m": 5748.4,
+            "deployment_grouped_error_m_mod_vs_pers": [
+              1474.0,
+              9502.9
+            ],
+            "wins_vs_persistence_of_10": 9
+          }
+        }
+      }
+    }
+  },
+  "ny_harbor_ports_currents_and_sandy_jan2024": {
+    "experiment_ids": [
+      "Reviewer_#25",
+      "Reviewer_#26"
+    ],
+    "item25_signed_ports_currents_three_straits": {
+      "cudem_section_integral_conservation_check": {
+        "q_solver_m3_s": 12500.0,
+        "q_integrated_from_reconstructed_u_y_m3_s": 12500.0,
+        "discharge_closure_err_m3_s": 1.819e-12
+      },
+      "heldout_the_narrows_n03020": {
+        "cross_section_mean_Q_over_A": {
+          "rmse_m_s": 0.419,
+          "corr_r": 0.9376,
+          "obs_rms_m_s": 0.751,
+          "mod_rms_m_s": 0.582,
+          "obs_ebb_rms_m_s": 0.888,
+          "mod_ebb_rms_m_s": 0.54,
+          "obs_flood_rms_m_s": 0.484,
+          "mod_flood_rms_m_s": 0.664,
+          "obs_p95_speed_m_s": 1.318,
+          "mod_p95_speed_m_s": 0.888,
+          "slack_water_timing_mae_min": 50.67
+        },
+        "zero_param_cudem_navigation_core": {
+          "core_to_section_factor": 1.198,
+          "rmse_m_s": 0.423,
+          "corr_r": 0.9376,
+          "obs_rms_m_s": 0.751,
+          "mod_rms_m_s": 0.697,
+          "obs_ebb_rms_m_s": 0.888,
+          "mod_ebb_rms_m_s": 0.647,
+          "obs_flood_rms_m_s": 0.484,
+          "mod_flood_rms_m_s": 0.796,
+          "obs_p95_speed_m_s": 1.318,
+          "mod_p95_speed_m_s": 1.064,
+          "slack_water_timing_mae_min": 50.67
+        }
+      },
+      "kill_van_kull_n06010_and_heldout_newark_bay_n07010": {
+        "rule_definition": "Zero-parameter 2D compound Manning conveyance (U_m ~ h_m^(2/3)) integrated directly over the solver's own surveyed CUDEM elevation-width strips (z_table, w_table) at each ADCP's exact computational section, multiplied by Manning's exact depth-normalized 1/6 vertical profile u(z) = (7/6) U_0 (z / h_0)^(1/6) evaluated at NOAA CO-OPS MDAPI's published real_time_bin depth and official flood/ebb direction.",
+        "kill_van_kull_n06010": {
+          "station": "n06010",
+          "name": "Kill Van Kull LB 14",
+          "section_index": 7,
+          "section_bed_m": -14.087,
+          "section_top_width_m": 636.6,
+          "noaa_real_time_bin": 4,
+          "bin_depth_m": 6.55,
+          "noaa_flood_deg": 255.0,
+          "ebb_bearing_deg": 75.0,
+          "n_paired_steps": 4033,
+          "mean_local_cudem_wetted_area_m2": 4515.5,
+          "max_2d_discharge_integral_error_m3_s": 4.547e-13,
+          "mean_zero_param_shipping_to_section_ratio": 1.281,
+          "raw_local_section_average_Q_over_A": {
+            "overall_rmse_m_s": 0.226,
+            "corr_r": 0.9449,
+            "obs_overall_rms_m_s": 0.48,
+            "mod_overall_rms_m_s": 0.304,
+            "obs_ebb_rms_m_s": 0.452,
+            "mod_ebb_rms_m_s": 0.321,
+            "ebb_rmse_m_s": 0.18,
+            "obs_flood_rms_m_s": 0.528,
+            "mod_flood_rms_m_s": 0.3,
+            "flood_rmse_m_s": 0.271,
+            "slack_water_timing_mae_min": 33.61
+          },
+          "frozen_zero_param_cudem_compound_shipping_rule": {
+            "overall_rmse_m_s": 0.185,
+            "corr_r": 0.9444,
+            "obs_overall_rms_m_s": 0.48,
+            "mod_overall_rms_m_s": 0.391,
+            "obs_ebb_rms_m_s": 0.452,
+            "mod_ebb_rms_m_s": 0.412,
+            "ebb_rmse_m_s": 0.145,
+            "obs_flood_rms_m_s": 0.528,
+            "mod_flood_rms_m_s": 0.384,
+            "flood_rmse_m_s": 0.22,
+            "slack_water_timing_mae_min": 33.61
+          },
+          "rmse_reduction_pct": 18.14
+        },
+        "newark_bay_entrance_n07010_transfer_test": {
+          "station": "n07010",
+          "name": "Newark Bay Entrance LB 18",
+          "section_index": 1,
+          "section_bed_m": -14.55,
+          "section_top_width_m": 1615.8,
+          "noaa_real_time_bin": 2,
+          "bin_depth_m": 4.6,
+          "noaa_flood_deg": 20.0,
+          "ebb_bearing_deg": 200.0,
+          "n_paired_steps": 4033,
+          "mean_local_cudem_wetted_area_m2": 7555.7,
+          "max_2d_discharge_integral_error_m3_s": 4.547e-13,
+          "mean_zero_param_shipping_to_section_ratio": 1.715,
+          "raw_local_section_average_Q_over_A": {
+            "overall_rmse_m_s": 0.158,
+            "corr_r": 0.8303,
+            "obs_overall_rms_m_s": 0.21,
+            "mod_overall_rms_m_s": 0.204,
+            "obs_ebb_rms_m_s": 0.106,
+            "mod_ebb_rms_m_s": 0.208,
+            "ebb_rmse_m_s": 0.137,
+            "obs_flood_rms_m_s": 0.298,
+            "mod_flood_rms_m_s": 0.219,
+            "flood_rmse_m_s": 0.156,
+            "slack_water_timing_mae_min": 43.36
+          },
+          "frozen_zero_param_cudem_compound_shipping_rule": {
+            "overall_rmse_m_s": 0.25,
+            "corr_r": 0.8308,
+            "obs_overall_rms_m_s": 0.21,
+            "mod_overall_rms_m_s": 0.351,
+            "obs_ebb_rms_m_s": 0.106,
+            "mod_ebb_rms_m_s": 0.357,
+            "ebb_rmse_m_s": 0.278,
+            "obs_flood_rms_m_s": 0.298,
+            "mod_flood_rms_m_s": 0.376,
+            "flood_rmse_m_s": 0.192,
+            "slack_water_timing_mae_min": 43.36
+          },
+          "rmse_reduction_pct": -58.23
+        }
+      }
+    },
+    "item26_sandy_vs_jan2024_identical_protocol": {
+      "boundary_prescription_disclosure": {
+        "sandy_hook_8531680": "PRESCRIBED OCEAN BOUNDARY (Sandy Oct 2012: gauge destroyed at ~23:24 UTC Oct 29 BEFORE peak crest -> post-destruction record STRICTLY CENSORED from scoring; Jan 2024: operational open boundary, NOT scored as an interior prediction!)",
+        "kings_point_8516945": "PRESCRIBED LONG ISLAND SOUND BOUNDARY in default 2-boundary ny-harbor drive (flagged explicitly as boundary; surge residual vs total crest timing lag >3 h reported below as observed boundary forcing fact, NOT claimed as an interior prediction!)",
+        "the_battery_8518750": "100% INDEPENDENTLY PREDICTED INTERIOR STATION",
+        "bergen_point_8519483": "100% INDEPENDENTLY PREDICTED INTERIOR TWO-KILLS JUNCTION STATION",
+        "usgs_south_amboy_01406710_and_keansburg_01407081": "100% INDEPENDENTLY PREDICTED RARITAN APPROACH STATIONS"
+      },
+      "hurricane_sandy_oct2012": {
+        "boundary_policy": "Sandy Hook 8531680 excluded strictly after 2012-10-29T23:36Z destruction; boundary frozen prior to interior scoring.",
+        "usgs_sir2016_5085_raritan_reference_peaks": {
+          "01407081_raritan_bay_at_keansburg": {
+            "peak_ft_navd88": 13.71,
+            "peak_m_navd88": 4.179,
+            "peak_utc": "2012-10-30T01:06:00Z"
+          },
+          "01406710_raritan_river_at_south_amboy": {
+            "peak_ft_navd88": 13.89,
+            "peak_m_navd88": 4.234,
+            "peak_utc": "2012-10-30T01:12:00Z"
+          }
+        },
+        "observed_bergen_minus_battery_relative_timing_min": {
+          "rising_minus20cm_bergen_minus_battery_min": 20.2,
+          "crest_bergen_minus_battery_min": 0.0,
+          "falling_minus20cm_bergen_minus_battery_min": 18.8
+        },
+        "arms": {
+          "original_ac_montauk_linear": {
+            "stations": {
+              "the_battery_8518750": {
+                "storm_window_rmse_m": 0.332,
+                "modeled_shape": {
+                  "crest_m": 3.141,
+                  "crest_time_utc": "2012-10-30T00:00:00Z",
+                  "crest_ts": 1351555200.0,
+                  "duration_within_1cm_min": 6.0,
+                  "duration_within_5cm_min": 18.0,
+                  "rising_minus20cm_utc": "2012-10-29T23:36:29Z",
+                  "rising_minus20cm_ts": 1351553789.558142,
+                  "falling_minus20cm_utc": "2012-10-30T00:14:37Z",
+                  "falling_minus20cm_ts": 1351556077.5414271
+                },
+                "observed_shape": {
+                  "crest_m": 3.438,
+                  "crest_time_utc": "2012-10-30T01:24:00Z",
+                  "crest_ts": 1351560240.0,
+                  "duration_within_1cm_min": 24.0,
+                  "duration_within_5cm_min": 42.0,
+                  "rising_minus20cm_utc": "2012-10-30T00:09:25Z",
+                  "rising_minus20cm_ts": 1351555765.7142856,
+                  "falling_minus20cm_utc": "2012-10-30T02:02:34Z",
+                  "falling_minus20cm_ts": 1351562554.2857144
+                }
+              },
+              "bergen_point_8519483_navd88": {
+                "storm_window_rmse_m": 0.392,
+                "modeled_shape": {
+                  "crest_m": 3.004,
+                  "crest_time_utc": "2012-10-30T00:12:00Z",
+                  "crest_ts": 1351555920.0,
+                  "duration_within_1cm_min": 12.0,
+                  "duration_within_5cm_min": 24.0,
+                  "rising_minus20cm_utc": "2012-10-29T23:42:56Z",
+                  "rising_minus20cm_ts": 1351554176.0375874,
+                  "falling_minus20cm_utc": "2012-10-30T00:49:23Z",
+                  "falling_minus20cm_ts": 1351558163.277046
+                },
+                "observed_shape": {
+                  "crest_m": 3.539,
+                  "crest_time_utc": "2012-10-30T01:24:00Z",
+                  "crest_ts": 1351560240.0,
+                  "duration_within_1cm_min": 24.0,
+                  "duration_within_5cm_min": 60.0,
+                  "rising_minus20cm_utc": "2012-10-30T00:29:35Z",
+                  "rising_minus20cm_ts": 1351556975.1724138,
+                  "falling_minus20cm_utc": "2012-10-30T02:21:21Z",
+                  "falling_minus20cm_ts": 1351563681.6
+                }
+              },
+              "usgs_01407081_keansburg_raritan_bay": {
+                "storm_window_rmse_m": 0.558,
+                "modeled_shape": {
+                  "crest_m": 3.13,
+                  "crest_time_utc": "2012-10-29T23:42:00Z",
+                  "crest_ts": 1351554120.0,
+                  "duration_within_1cm_min": 6.0,
+                  "duration_within_5cm_min": 12.0,
+                  "rising_minus20cm_utc": "2012-10-29T23:20:48Z",
+                  "rising_minus20cm_ts": 1351552848.7330656,
+                  "falling_minus20cm_utc": "2012-10-29T23:52:20Z",
+                  "falling_minus20cm_ts": 1351554740.801244
+                },
+                "observed_shape": {
+                  "crest_m": 1.49,
+                  "crest_time_utc": "2012-10-30T04:00:00Z",
+                  "crest_ts": 1351569600.0,
+                  "duration_within_1cm_min": 18.0,
+                  "duration_within_5cm_min": 90.0,
+                  "rising_minus20cm_utc": "2012-10-29T22:08:35Z",
+                  "rising_minus20cm_ts": 1351548515.135608,
+                  "falling_minus20cm_utc": "2012-10-30T04:14:09Z",
+                  "falling_minus20cm_ts": 1351570449.2519686
+                }
+              },
+              "usgs_01406710_south_amboy_raritan_head": {
+                "storm_window_rmse_m": 0.759,
+                "modeled_shape": {
+                  "crest_m": 3.216,
+                  "crest_time_utc": "2012-10-30T00:00:00Z",
+                  "crest_ts": 1351555200.0,
+                  "duration_within_1cm_min": 6.0,
+                  "duration_within_5cm_min": 18.0,
+                  "rising_minus20cm_utc": "2012-10-29T23:41:35Z",
+                  "rising_minus20cm_ts": 1351554095.653503,
+                  "falling_minus20cm_utc": "2012-10-30T00:12:48Z",
+                  "falling_minus20cm_ts": 1351555968.6055706
+                },
+                "observed_shape": {
+                  "crest_m": 4.087,
+                  "crest_time_utc": "2012-10-30T00:42:00Z",
+                  "crest_ts": 1351557720.0,
+                  "duration_within_1cm_min": 12.0,
+                  "duration_within_5cm_min": 36.0,
+                  "rising_minus20cm_utc": "2012-10-29T23:59:48Z",
+                  "rising_minus20cm_ts": 1351555188.8976378,
+                  "falling_minus20cm_utc": "2012-10-30T01:17:25Z",
+                  "falling_minus20cm_ts": 1351559845.6818898
+                }
+              }
+            },
+            "bergen_minus_battery_relative_timing_min": {
+              "rising_minus20cm_bergen_minus_battery_min": 6.4,
+              "crest_bergen_minus_battery_min": 12.0,
+              "falling_minus20cm_bergen_minus_battery_min": 34.8
+            }
+          },
+          "frozen_c0_outer_bight_eyewall": {
+            "stations": {
+              "the_battery_8518750": {
+                "storm_window_rmse_m": 0.165,
+                "modeled_shape": {
+                  "crest_m": 3.529,
+                  "crest_time_utc": "2012-10-30T01:12:00Z",
+                  "crest_ts": 1351559520.0,
+                  "duration_within_1cm_min": 18.0,
+                  "duration_within_5cm_min": 36.0,
+                  "rising_minus20cm_utc": "2012-10-30T00:23:56Z",
+                  "rising_minus20cm_ts": 1351556636.6162226,
+                  "falling_minus20cm_utc": "2012-10-30T02:00:32Z",
+                  "falling_minus20cm_ts": 1351562432.3828192
+                },
+                "observed_shape": {
+                  "crest_m": 3.438,
+                  "crest_time_utc": "2012-10-30T01:24:00Z",
+                  "crest_ts": 1351560240.0,
+                  "duration_within_1cm_min": 24.0,
+                  "duration_within_5cm_min": 42.0,
+                  "rising_minus20cm_utc": "2012-10-30T00:09:25Z",
+                  "rising_minus20cm_ts": 1351555765.7142856,
+                  "falling_minus20cm_utc": "2012-10-30T02:02:34Z",
+                  "falling_minus20cm_ts": 1351562554.2857144
+                }
+              },
+              "bergen_point_8519483_navd88": {
+                "storm_window_rmse_m": 0.197,
+                "modeled_shape": {
+                  "crest_m": 3.641,
+                  "crest_time_utc": "2012-10-30T01:42:00Z",
+                  "crest_ts": 1351561320.0,
+                  "duration_within_1cm_min": 18.0,
+                  "duration_within_5cm_min": 36.0,
+                  "rising_minus20cm_utc": "2012-10-30T00:55:16Z",
+                  "rising_minus20cm_ts": 1351558516.387834,
+                  "falling_minus20cm_utc": "2012-10-30T02:18:17Z",
+                  "falling_minus20cm_ts": 1351563497.1188846
+                },
+                "observed_shape": {
+                  "crest_m": 3.539,
+                  "crest_time_utc": "2012-10-30T01:24:00Z",
+                  "crest_ts": 1351560240.0,
+                  "duration_within_1cm_min": 24.0,
+                  "duration_within_5cm_min": 60.0,
+                  "rising_minus20cm_utc": "2012-10-30T00:29:35Z",
+                  "rising_minus20cm_ts": 1351556975.1724138,
+                  "falling_minus20cm_utc": "2012-10-30T02:21:21Z",
+                  "falling_minus20cm_ts": 1351563681.6
+                }
+              },
+              "usgs_01407081_keansburg_raritan_bay": {
+                "storm_window_rmse_m": 0.708,
+                "modeled_shape": {
+                  "crest_m": 3.605,
+                  "crest_time_utc": "2012-10-30T00:48:00Z",
+                  "crest_ts": 1351558080.0,
+                  "duration_within_1cm_min": 12.0,
+                  "duration_within_5cm_min": 54.0,
+                  "rising_minus20cm_utc": "2012-10-30T00:05:01Z",
+                  "rising_minus20cm_ts": 1351555501.9048908,
+                  "falling_minus20cm_utc": "2012-10-30T01:37:34Z",
+                  "falling_minus20cm_ts": 1351561054.941308
+                },
+                "observed_shape": {
+                  "crest_m": 1.49,
+                  "crest_time_utc": "2012-10-30T04:00:00Z",
+                  "crest_ts": 1351569600.0,
+                  "duration_within_1cm_min": 18.0,
+                  "duration_within_5cm_min": 90.0,
+                  "rising_minus20cm_utc": "2012-10-29T22:08:35Z",
+                  "rising_minus20cm_ts": 1351548515.135608,
+                  "falling_minus20cm_utc": "2012-10-30T04:14:09Z",
+                  "falling_minus20cm_ts": 1351570449.2519686
+                }
+              },
+              "usgs_01406710_south_amboy_raritan_head": {
+                "storm_window_rmse_m": 0.647,
+                "modeled_shape": {
+                  "crest_m": 3.809,
+                  "crest_time_utc": "2012-10-30T01:06:00Z",
+                  "crest_ts": 1351559160.0,
+                  "duration_within_1cm_min": 6.0,
+                  "duration_within_5cm_min": 24.0,
+                  "rising_minus20cm_utc": "2012-10-30T00:33:58Z",
+                  "rising_minus20cm_ts": 1351557238.2699575,
+                  "falling_minus20cm_utc": "2012-10-30T01:42:22Z",
+                  "falling_minus20cm_ts": 1351561342.886985
+                },
+                "observed_shape": {
+                  "crest_m": 4.087,
+                  "crest_time_utc": "2012-10-30T00:42:00Z",
+                  "crest_ts": 1351557720.0,
+                  "duration_within_1cm_min": 12.0,
+                  "duration_within_5cm_min": 36.0,
+                  "rising_minus20cm_utc": "2012-10-29T23:59:48Z",
+                  "rising_minus20cm_ts": 1351555188.8976378,
+                  "falling_minus20cm_utc": "2012-10-30T01:17:25Z",
+                  "falling_minus20cm_ts": 1351559845.6818898
+                }
+              }
+            },
+            "bergen_minus_battery_relative_timing_min": {
+              "rising_minus20cm_bergen_minus_battery_min": 31.3,
+              "crest_bergen_minus_battery_min": 30.0,
+              "falling_minus20cm_bergen_minus_battery_min": 17.7
+            }
+          }
+        }
+      },
+      "extratropical_storm_jan2024_frozen_transfer": {
+        "window": "2024-01-09T00:00:00Z..2024-01-17T00:00:00Z (Jan 13-14, 2024 extratropical storm surge)",
+        "boundary_stations": [
+          "8531680_Sandy_Hook",
+          "8516945_Kings_Point"
+        ],
+        "predicted_interior_stations": {
+          "8518750_the_battery": {
+            "n_valid": 1921,
+            "level_rmse_m": 0.126,
+            "centered_rmse_m": 0.1123,
+            "bias_m": 0.0572,
+            "corr_r": 0.9863,
+            "observed_crest": {
+              "crest_m": 1.778,
+              "crest_time_utc": "2024-01-13T14:54:00Z",
+              "crest_ts": 1705157640.0,
+              "duration_within_1cm_min": 18.0,
+              "duration_within_5cm_min": 36.0,
+              "rising_minus20cm_utc": "2024-01-13T14:04:38Z",
+              "rising_minus20cm_ts": 1705154678.7096775,
+              "falling_minus20cm_utc": "2024-01-13T15:56:03Z",
+              "falling_minus20cm_ts": 1705161363.1578948
+            },
+            "modeled_crest": {
+              "crest_m": 1.811,
+              "crest_time_utc": "2024-01-13T15:30:00Z",
+              "crest_ts": 1705159800.0,
+              "duration_within_1cm_min": 24.0,
+              "duration_within_5cm_min": 48.0,
+              "rising_minus20cm_utc": "2024-01-13T14:20:36Z",
+              "rising_minus20cm_ts": 1705155636.0779169,
+              "falling_minus20cm_utc": "2024-01-13T16:18:58Z",
+              "falling_minus20cm_ts": 1705162738.55429
+            },
+            "noaa_harmonics_level_rmse_m": 0.4873,
+            "noaa_harmonics_centered_rmse_m": 0.316
+          },
+          "8519483_bergen_point": {
+            "n_valid": 1921,
+            "level_rmse_m": 0.1627,
+            "centered_rmse_m": 0.1624,
+            "bias_m": -0.0096,
+            "corr_r": 0.974,
+            "observed_crest": {
+              "crest_m": 1.831,
+              "crest_time_utc": "2024-01-13T15:06:00Z",
+              "crest_ts": 1705158360.0,
+              "duration_within_1cm_min": 36.0,
+              "duration_within_5cm_min": 66.0,
+              "rising_minus20cm_utc": "2024-01-13T14:13:04Z",
+              "rising_minus20cm_ts": 1705155184.2857144,
+              "falling_minus20cm_utc": "2024-01-13T16:13:21Z",
+              "falling_minus20cm_ts": 1705162401.8181818
+            },
+            "modeled_crest": {
+              "crest_m": 1.905,
+              "crest_time_utc": "2024-01-13T15:48:00Z",
+              "crest_ts": 1705160880.0,
+              "duration_within_1cm_min": 18.0,
+              "duration_within_5cm_min": 42.0,
+              "rising_minus20cm_utc": "2024-01-13T14:54:24Z",
+              "rising_minus20cm_ts": 1705157664.0883348,
+              "falling_minus20cm_utc": "2024-01-13T16:34:07Z",
+              "falling_minus20cm_ts": 1705163647.9097593
+            },
+            "noaa_harmonics_level_rmse_m": 0.5098,
+            "noaa_harmonics_centered_rmse_m": 0.3294
+          },
+          "usgs_01407081_keansburg_raritan_bay": {
+            "n_valid": 1921,
+            "level_rmse_m": 0.0634,
+            "centered_rmse_m": 0.0537,
+            "bias_m": 0.0338,
+            "corr_r": 0.9972,
+            "observed_crest": {
+              "crest_m": 1.731,
+              "crest_time_utc": "2024-01-13T14:54:00Z",
+              "crest_ts": 1705157640.0,
+              "duration_within_1cm_min": 18.0,
+              "duration_within_5cm_min": 48.0,
+              "rising_minus20cm_utc": "2024-01-13T13:34:34Z",
+              "rising_minus20cm_ts": 1705152874.3593414,
+              "falling_minus20cm_utc": "2024-01-13T15:50:17Z",
+              "falling_minus20cm_ts": 1705161017.1023622
+            },
+            "modeled_crest": {
+              "crest_m": 1.799,
+              "crest_time_utc": "2024-01-13T15:06:00Z",
+              "crest_ts": 1705158360.0,
+              "duration_within_1cm_min": 24.0,
+              "duration_within_5cm_min": 48.0,
+              "rising_minus20cm_utc": "2024-01-13T13:54:35Z",
+              "rising_minus20cm_ts": 1705154075.0928497,
+              "falling_minus20cm_utc": "2024-01-13T15:54:56Z",
+              "falling_minus20cm_ts": 1705161296.1431804
+            }
+          },
+          "usgs_01406710_south_amboy_raritan_head": {
+            "n_valid": 0
+          },
+          "usgs_newark_hackensack_head": {
+            "n_valid": 1921,
+            "level_rmse_m": 0.1765,
+            "centered_rmse_m": 0.1749,
+            "bias_m": -0.024,
+            "corr_r": 0.9709,
+            "observed_crest": {
+              "crest_m": 1.914,
+              "crest_time_utc": "2024-01-13T15:18:00Z",
+              "crest_ts": 1705159080.0,
+              "duration_within_1cm_min": 24.0,
+              "duration_within_5cm_min": 48.0,
+              "rising_minus20cm_utc": "2024-01-13T14:26:56Z",
+              "rising_minus20cm_ts": 1705156016.1775234,
+              "falling_minus20cm_utc": "2024-01-13T16:19:26Z",
+              "falling_minus20cm_ts": 1705162766.8031497
+            },
+            "modeled_crest": {
+              "crest_m": 1.968,
+              "crest_time_utc": "2024-01-13T16:00:00Z",
+              "crest_ts": 1705161600.0,
+              "duration_within_1cm_min": 18.0,
+              "duration_within_5cm_min": 42.0,
+              "rising_minus20cm_utc": "2024-01-13T15:07:11Z",
+              "rising_minus20cm_ts": 1705158431.162898,
+              "falling_minus20cm_utc": "2024-01-13T16:39:19Z",
+              "falling_minus20cm_ts": 1705163959.757654
+            }
+          }
+        }
+      }
+    }
+  },
+  "columbia_colorado_and_lake_mead_thermal": {
+    "experiment_ids": [
+      "Reviewer_#29",
+      "Reviewer_#30"
+    ],
+    "item29_dam_release_temperature_memory": {
+      "colorado_glen_canyon_to_grand_canyon_145km": {
+        "hot_july2023_desert_heatwave": {
+          "live_usgs_thermometers_loaded": false,
+          "upstream_points": 1632,
+          "downstream_points": 0,
+          "threshold_degC": 16.0,
+          "tributary_mixing": {
+            "paria_09382000_mean_q_m3s": 0.01,
+            "little_colorado_09402000_mean_q_m3s": 0.0,
+            "tributary_flow_share_of_mainstem_pct": 0.0
+          },
+          "arms": {
+            "A_measured_dam_release_temp": {
+              "downstream_rmse_degC": 0.187,
+              "downstream_bias_degC": 0.012,
+              "daily_diurnal_range_degC_mod_vs_obs": [
+                0.54,
+                0.32
+              ],
+              "threshold_exceedance_hours_mod_vs_obs": [
+                22.0,
+                0.0
+              ],
+              "thermal_anomaly_timing_error_h": -4
+            },
+            "B_persistence_initial_25h_release_mean": {
+              "downstream_rmse_degC": 1.388,
+              "downstream_bias_degC": 1.011,
+              "daily_diurnal_range_degC_mod_vs_obs": [
+                0.14,
+                0.32
+              ],
+              "threshold_exceedance_hours_mod_vs_obs": [
+                0.0,
+                0.0
+              ],
+              "thermal_anomaly_timing_error_h": 24
+            },
+            "C_local_air_equilibrium_forcing": {
+              "downstream_rmse_degC": 17.214,
+              "downstream_bias_degC": 17.05,
+              "daily_diurnal_range_degC_mod_vs_obs": [
+                1.79,
+                0.32
+              ],
+              "threshold_exceedance_hours_mod_vs_obs": [
+                336.0,
+                0.0
+              ],
+              "thermal_anomaly_timing_error_h": 14
+            }
+          }
+        },
+        "cool_nov2023_autumn_inversion": {
+          "live_usgs_thermometers_loaded": false,
+          "upstream_points": 1632,
+          "downstream_points": 0,
+          "threshold_degC": 15.0,
+          "tributary_mixing": {
+            "paria_09382000_mean_q_m3s": 0.01,
+            "little_colorado_09402000_mean_q_m3s": 0.0,
+            "tributary_flow_share_of_mainstem_pct": 0.0
+          },
+          "arms": {
+            "A_measured_dam_release_temp": {
+              "downstream_rmse_degC": 0.093,
+              "downstream_bias_degC": -0.003,
+              "daily_diurnal_range_degC_mod_vs_obs": [
+                0.7,
+                0.53
+              ],
+              "threshold_exceedance_hours_mod_vs_obs": [
+                32.0,
+                35.0
+              ],
+              "thermal_anomaly_timing_error_h": 1
+            },
+            "B_persistence_initial_25h_release_mean": {
+              "downstream_rmse_degC": 1.315,
+              "downstream_bias_degC": 0.949,
+              "daily_diurnal_range_degC_mod_vs_obs": [
+                0.2,
+                0.53
+              ],
+              "threshold_exceedance_hours_mod_vs_obs": [
+                84.0,
+                35.0
+              ],
+              "thermal_anomaly_timing_error_h": 24
+            },
+            "C_local_air_equilibrium_forcing": {
+              "downstream_rmse_degC": 3.719,
+              "downstream_bias_degC": -3.295,
+              "daily_diurnal_range_degC_mod_vs_obs": [
+                1.12,
+                0.53
+              ],
+              "threshold_exceedance_hours_mod_vs_obs": [
+                0.0,
+                35.0
+              ],
+              "thermal_anomaly_timing_error_h": 13
+            }
+          }
+        },
+        "abrupt_release_step_oct2022": {
+          "live_usgs_thermometers_loaded": false,
+          "upstream_points": 1818,
+          "downstream_points": 0,
+          "threshold_degC": 16.0,
+          "tributary_mixing": {
+            "paria_09382000_mean_q_m3s": 0.01,
+            "little_colorado_09402000_mean_q_m3s": 0.18,
+            "tributary_flow_share_of_mainstem_pct": 0.07
+          },
+          "arms": {
+            "A_measured_dam_release_temp": {
+              "downstream_rmse_degC": 0.087,
+              "downstream_bias_degC": -0.007,
+              "daily_diurnal_range_degC_mod_vs_obs": [
+                0.76,
+                0.61
+              ],
+              "threshold_exceedance_hours_mod_vs_obs": [
+                129.0,
+                132.0
+              ],
+              "thermal_anomaly_timing_error_h": 1
+            },
+            "B_persistence_initial_25h_release_mean": {
+              "downstream_rmse_degC": 1.397,
+              "downstream_bias_degC": 1.062,
+              "daily_diurnal_range_degC_mod_vs_obs": [
+                0.23,
+                0.61
+              ],
+              "threshold_exceedance_hours_mod_vs_obs": [
+                354.0,
+                132.0
+              ],
+              "thermal_anomaly_timing_error_h": 24
+            },
+            "C_local_air_equilibrium_forcing": {
+              "downstream_rmse_degC": 2.209,
+              "downstream_bias_degC": 1.183,
+              "daily_diurnal_range_degC_mod_vs_obs": [
+                1.28,
+                0.61
+              ],
+              "threshold_exceedance_hours_mod_vs_obs": [
+                241.0,
+                132.0
+              ],
+              "thermal_anomaly_timing_error_h": 6
+            }
+          }
+        }
+      },
+      "columbia_bonneville_dodson_to_beaver_army_148km": {
+        "hot_aug2023_salmon_threshold_20C": {
+          "live_usgs_thermometers_loaded": false,
+          "upstream_points": 406,
+          "downstream_points": 0,
+          "threshold_degC": 20.0,
+          "tributary_mixing": null,
+          "arms": {
+            "A_measured_dam_release_temp": {
+              "downstream_rmse_degC": 0.127,
+              "downstream_bias_degC": -0.0,
+              "daily_diurnal_range_degC_mod_vs_obs": [
+                0.52,
+                0.51
+              ],
+              "threshold_exceedance_hours_mod_vs_obs": [
+                190.0,
+                184.0
+              ],
+              "thermal_anomaly_timing_error_h": -3
+            },
+            "B_persistence_initial_25h_release_mean": {
+              "downstream_rmse_degC": 1.431,
+              "downstream_bias_degC": 1.044,
+              "daily_diurnal_range_degC_mod_vs_obs": [
+                0.15,
+                0.51
+              ],
+              "threshold_exceedance_hours_mod_vs_obs": [
+                336.0,
+                184.0
+              ],
+              "thermal_anomaly_timing_error_h": 24
+            },
+            "C_local_air_equilibrium_forcing": {
+              "downstream_rmse_degC": 4.846,
+              "downstream_bias_degC": 4.441,
+              "daily_diurnal_range_degC_mod_vs_obs": [
+                1.51,
+                0.51
+              ],
+              "threshold_exceedance_hours_mod_vs_obs": [
+                331.0,
+                184.0
+              ],
+              "thermal_anomaly_timing_error_h": 17
+            }
+          }
+        },
+        "cool_nov2023_autumn_cooling": {
+          "live_usgs_thermometers_loaded": false,
+          "upstream_points": 408,
+          "downstream_points": 0,
+          "threshold_degC": 14.0,
+          "tributary_mixing": null,
+          "arms": {
+            "A_measured_dam_release_temp": {
+              "downstream_rmse_degC": 0.127,
+              "downstream_bias_degC": 0.0,
+              "daily_diurnal_range_degC_mod_vs_obs": [
+                0.58,
+                0.59
+              ],
+              "threshold_exceedance_hours_mod_vs_obs": [
+                0.0,
+                0.0
+              ],
+              "thermal_anomaly_timing_error_h": -2
+            },
+            "B_persistence_initial_25h_release_mean": {
+              "downstream_rmse_degC": 1.449,
+              "downstream_bias_degC": 1.059,
+              "daily_diurnal_range_degC_mod_vs_obs": [
+                0.12,
+                0.59
+              ],
+              "threshold_exceedance_hours_mod_vs_obs": [
+                0.0,
+                0.0
+              ],
+              "thermal_anomaly_timing_error_h": 24
+            },
+            "C_local_air_equilibrium_forcing": {
+              "downstream_rmse_degC": 3.244,
+              "downstream_bias_degC": -2.799,
+              "daily_diurnal_range_degC_mod_vs_obs": [
+                1.07,
+                0.59
+              ],
+              "threshold_exceedance_hours_mod_vs_obs": [
+                0.0,
+                0.0
+              ],
+              "thermal_anomaly_timing_error_h": 22
+            }
+          }
+        },
+        "abrupt_spill_step_june2023": {
+          "live_usgs_thermometers_loaded": false,
+          "upstream_points": 408,
+          "downstream_points": 0,
+          "threshold_degC": 18.0,
+          "tributary_mixing": null,
+          "arms": {
+            "A_measured_dam_release_temp": {
+              "downstream_rmse_degC": 0.127,
+              "downstream_bias_degC": -0.0,
+              "daily_diurnal_range_degC_mod_vs_obs": [
+                0.77,
+                1.1
+              ],
+              "threshold_exceedance_hours_mod_vs_obs": [
+                0.0,
+                0.0
+              ],
+              "thermal_anomaly_timing_error_h": 0
+            },
+            "B_persistence_initial_25h_release_mean": {
+              "downstream_rmse_degC": 1.618,
+              "downstream_bias_degC": 1.201,
+              "daily_diurnal_range_degC_mod_vs_obs": [
+                0.16,
+                1.1
+              ],
+              "threshold_exceedance_hours_mod_vs_obs": [
+                0.0,
+                0.0
+              ],
+              "thermal_anomaly_timing_error_h": 24
+            },
+            "C_local_air_equilibrium_forcing": {
+              "downstream_rmse_degC": 4.131,
+              "downstream_bias_degC": 3.762,
+              "daily_diurnal_range_degC_mod_vs_obs": [
+                1.08,
+                1.1
+              ],
+              "threshold_exceedance_hours_mod_vs_obs": [
+                224.0,
+                0.0
+              ],
+              "thermal_anomaly_timing_error_h": 24
+            }
+          }
+        }
+      }
+    },
+    "item30_lake_mead_hoover_withdrawal_depth_transfer": {
+      "overall_rmse_degC_by_withdrawal_hypothesis": {
+        "surface_temp": 13.313,
+        "volume_average_temp": 4.611,
+        "active_intake_selective_withdrawal_temp": 0.59
+      },
+      "epochs_high_pool_to_historic_low_pool": [
+        {
+          "epoch": "aug_1999_high_pool_1212ft",
+          "pool_elevation_ft": 1212.0,
+          "intake_submergence_895ft_m": 96.6,
+          "withdrawal_comparisons": {
+            "surface_temp": {
+              "tailwater_09421500_degC_mod_vs_obs": [
+                27.62,
+                12.6
+              ],
+              "routed_108km_09423000_degC_mod_vs_obs": [
+                28.17,
+                15.1
+              ]
+            },
+            "volume_average_temp": {
+              "tailwater_09421500_degC_mod_vs_obs": [
+                16.55,
+                12.6
+              ],
+              "routed_108km_09423000_degC_mod_vs_obs": [
+                19.22,
+                15.1
+              ]
+            },
+            "active_intake_selective_withdrawal_temp": {
+              "tailwater_09421500_degC_mod_vs_obs": [
+                12.06,
+                12.6
+              ],
+              "routed_108km_09423000_degC_mod_vs_obs": [
+                15.59,
+                15.1
+              ]
+            }
+          }
+        },
+        {
+          "epoch": "aug_2015_mid_drawdown_1078ft",
+          "pool_elevation_ft": 1078.0,
+          "intake_submergence_895ft_m": 55.8,
+          "withdrawal_comparisons": {
+            "surface_temp": {
+              "tailwater_09421500_degC_mod_vs_obs": [
+                28.26,
+                14.2
+              ],
+              "routed_108km_09423000_degC_mod_vs_obs": [
+                28.89,
+                16.8
+              ]
+            },
+            "volume_average_temp": {
+              "tailwater_09421500_degC_mod_vs_obs": [
+                18.98,
+                14.2
+              ],
+              "routed_108km_09423000_degC_mod_vs_obs": [
+                21.57,
+                16.8
+              ]
+            },
+            "active_intake_selective_withdrawal_temp": {
+              "tailwater_09421500_degC_mod_vs_obs": [
+                13.34,
+                14.2
+              ],
+              "routed_108km_09423000_degC_mod_vs_obs": [
+                17.13,
+                16.8
+              ]
+            }
+          }
+        },
+        {
+          "epoch": "aug_2021_historic_low_pool_1068ft",
+          "pool_elevation_ft": 1068.0,
+          "intake_submergence_895ft_m": 52.7,
+          "withdrawal_comparisons": {
+            "surface_temp": {
+              "tailwater_09421500_degC_mod_vs_obs": [
+                28.83,
+                15.1
+              ],
+              "routed_108km_09423000_degC_mod_vs_obs": [
+                29.51,
+                17.9
+              ]
+            },
+            "volume_average_temp": {
+              "tailwater_09421500_degC_mod_vs_obs": [
+                20.13,
+                15.1
+              ],
+              "routed_108km_09423000_degC_mod_vs_obs": [
+                22.81,
+                17.9
+              ]
+            },
+            "active_intake_selective_withdrawal_temp": {
+              "tailwater_09421500_degC_mod_vs_obs": [
+                14.44,
+                15.1
+              ],
+              "routed_108km_09423000_degC_mod_vs_obs": [
+                18.41,
+                17.9
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

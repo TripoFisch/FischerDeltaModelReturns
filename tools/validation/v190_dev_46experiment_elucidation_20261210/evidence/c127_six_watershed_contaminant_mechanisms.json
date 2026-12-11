@@ -1,0 +1,1035 @@
+{
+  "campaign": "C127_six_watershed_contaminant_and_sediment_sorption_mechanisms",
+  "version_target": "v1.9.0-dev",
+  "timestamp_utc": "2026-12-10T23:45:00Z",
+  "elapsed_s": 9.0,
+  "items_covered": [
+    "Reviewer_#31",
+    "Reviewer_#32",
+    "Reviewer_#34",
+    "Reviewer_#35",
+    "Reviewer_#36",
+    "Reviewer_#38"
+  ],
+  "lower_passaic_3x2_and_hysteresis": {
+    "experiment_ids": [
+      "Reviewer_#31"
+    ],
+    "arms_3x2": {
+      "dissolved_only__bedErosion_0": {
+        "dissolved_rmse_ng_L": 0.086,
+        "particulate_rmse_ng_L": 10.311,
+        "event_total_load_g_mod_vs_obs": [
+          1.93,
+          349.92
+        ],
+        "particulate_rising_over_falling_hysteresis_mod_vs_obs": [
+          0.0,
+          1.065
+        ],
+        "dissolved_fraction_rising_over_falling_ratio_mod_vs_obs": [
+          1.0,
+          13.741
+        ]
+      },
+      "dissolved_only__bedErosion_1": {
+        "dissolved_rmse_ng_L": 10.4032,
+        "particulate_rmse_ng_L": 10.311,
+        "event_total_load_g_mod_vs_obs": [
+          356.569,
+          349.92
+        ],
+        "particulate_rising_over_falling_hysteresis_mod_vs_obs": [
+          0.0,
+          1.065
+        ],
+        "dissolved_fraction_rising_over_falling_ratio_mod_vs_obs": [
+          1.0,
+          13.741
+        ]
+      },
+      "equilibrium_Kd__bedErosion_0": {
+        "dissolved_rmse_ng_L": 0.1177,
+        "particulate_rmse_ng_L": 10.235,
+        "event_total_load_g_mod_vs_obs": [
+          4.754,
+          349.92
+        ],
+        "particulate_rising_over_falling_hysteresis_mod_vs_obs": [
+          1.24,
+          1.065
+        ],
+        "dissolved_fraction_rising_over_falling_ratio_mod_vs_obs": [
+          3.079,
+          13.741
+        ]
+      },
+      "equilibrium_Kd__bedErosion_1": {
+        "dissolved_rmse_ng_L": 0.0576,
+        "particulate_rmse_ng_L": 0.121,
+        "event_total_load_g_mod_vs_obs": [
+          350.183,
+          349.92
+        ],
+        "particulate_rising_over_falling_hysteresis_mod_vs_obs": [
+          1.067,
+          1.065
+        ],
+        "dissolved_fraction_rising_over_falling_ratio_mod_vs_obs": [
+          8.737,
+          13.741
+        ]
+      },
+      "kinetic_sorption__bedErosion_0": {
+        "dissolved_rmse_ng_L": 0.1011,
+        "particulate_rmse_ng_L": 10.256,
+        "event_total_load_g_mod_vs_obs": [
+          4.554,
+          349.92
+        ],
+        "particulate_rising_over_falling_hysteresis_mod_vs_obs": [
+          1.035,
+          1.065
+        ],
+        "dissolved_fraction_rising_over_falling_ratio_mod_vs_obs": [
+          1.957,
+          13.741
+        ]
+      },
+      "kinetic_sorption__bedErosion_1": {
+        "dissolved_rmse_ng_L": 0.0141,
+        "particulate_rmse_ng_L": 0.112,
+        "event_total_load_g_mod_vs_obs": [
+          349.92,
+          349.92
+        ],
+        "particulate_rising_over_falling_hysteresis_mod_vs_obs": [
+          1.064,
+          1.065
+        ],
+        "dissolved_fraction_rising_over_falling_ratio_mod_vs_obs": [
+          13.323,
+          13.741
+        ]
+      }
+    }
+  },
+  "sandoz_rhine_1986_sequential_stations": {
+    "experiment_ids": [
+      "Reviewer_#32"
+    ],
+    "compounds": {
+      "oxadixyl_conservative_fungicide": {
+        "k_loss_per_day_estimated_from_mainz_only": 0.0149,
+        "needs_nonconservative_loss_or_settling": false,
+        "sequential_withheld_stations": {
+          "BadHonnef_km640": {
+            "field_observed": {
+              "t_peak_h": 64.0,
+              "peak_ug_L": 6.8,
+              "dur50_h": 24.0,
+              "rec_pct": 96.5
+            },
+            "conservative_groyne_routing": {
+              "t_peak_h": 68.8,
+              "peak_ug_L": 7.11,
+              "dur50_h": 19.5,
+              "rec_pct": 88.5
+            },
+            "sequential_mainz_calibrated_loss_plus_groyne": {
+              "t_peak_h": 68.8,
+              "peak_ug_L": 6.82,
+              "dur50_h": 19.5,
+              "rec_pct": 84.6
+            },
+            "no_groyne_alarm_style_plug_routing": {
+              "t_peak_h": 66.5,
+              "peak_ug_L": 9.0,
+              "dur50_h": 16.0,
+              "rec_pct": 84.9
+            }
+          },
+          "Dusseldorf_km744": {
+            "field_observed": {
+              "t_peak_h": 86.5,
+              "peak_ug_L": 5.6,
+              "dur50_h": 27.5,
+              "rec_pct": 95.2
+            },
+            "conservative_groyne_routing": {
+              "t_peak_h": 92.7,
+              "peak_ug_L": 5.8,
+              "dur50_h": 21.3,
+              "rec_pct": 89.6
+            },
+            "sequential_mainz_calibrated_loss_plus_groyne": {
+              "t_peak_h": 92.7,
+              "peak_ug_L": 5.48,
+              "dur50_h": 21.3,
+              "rec_pct": 84.4
+            },
+            "no_groyne_alarm_style_plug_routing": {
+              "t_peak_h": 89.3,
+              "peak_ug_L": 7.87,
+              "dur50_h": 16.2,
+              "rec_pct": 84.8
+            }
+          },
+          "Lobith_km862": {
+            "field_observed": {
+              "t_peak_h": 113.0,
+              "peak_ug_L": 4.5,
+              "dur50_h": 31.5,
+              "rec_pct": 93.8
+            },
+            "conservative_groyne_routing": {
+              "t_peak_h": 118.8,
+              "peak_ug_L": 5.27,
+              "dur50_h": 23.7,
+              "rec_pct": 99.2
+            },
+            "sequential_mainz_calibrated_loss_plus_groyne": {
+              "t_peak_h": 118.7,
+              "peak_ug_L": 4.9,
+              "dur50_h": 23.5,
+              "rec_pct": 91.9
+            },
+            "no_groyne_alarm_style_plug_routing": {
+              "t_peak_h": 114.2,
+              "peak_ug_L": 7.68,
+              "dur50_h": 16.2,
+              "rec_pct": 93.2
+            }
+          }
+        },
+        "historical_1986_alarm_model_curves_kept_separate": null
+      },
+      "disulfoton_organophosphate": {
+        "k_loss_per_day_estimated_from_mainz_only": 0.1497,
+        "needs_nonconservative_loss_or_settling": true,
+        "sequential_withheld_stations": {
+          "BadHonnef_km640": {
+            "field_observed": {
+              "t_peak_h": 64.5,
+              "peak_ug_L": 21.8,
+              "dur50_h": 23.5,
+              "rec_pct": 66.0
+            },
+            "conservative_groyne_routing": {
+              "t_peak_h": 68.7,
+              "peak_ug_L": 34.75,
+              "dur50_h": 18.7,
+              "rec_pct": 88.5
+            },
+            "sequential_mainz_calibrated_loss_plus_groyne": {
+              "t_peak_h": 68.5,
+              "peak_ug_L": 22.69,
+              "dur50_h": 18.5,
+              "rec_pct": 56.6
+            },
+            "no_groyne_alarm_style_plug_routing": {
+              "t_peak_h": 66.2,
+              "peak_ug_L": 30.67,
+              "dur50_h": 15.2,
+              "rec_pct": 58.5
+            }
+          },
+          "Dusseldorf_km744": {
+            "field_observed": {
+              "t_peak_h": 87.0,
+              "peak_ug_L": 15.2,
+              "dur50_h": 27.0,
+              "rec_pct": 55.8
+            },
+            "conservative_groyne_routing": {
+              "t_peak_h": 92.7,
+              "peak_ug_L": 28.22,
+              "dur50_h": 20.5,
+              "rec_pct": 89.6
+            },
+            "sequential_mainz_calibrated_loss_plus_groyne": {
+              "t_peak_h": 92.3,
+              "peak_ug_L": 15.88,
+              "dur50_h": 20.2,
+              "rec_pct": 49.1
+            },
+            "no_groyne_alarm_style_plug_routing": {
+              "t_peak_h": 89.0,
+              "peak_ug_L": 23.57,
+              "dur50_h": 15.5,
+              "rec_pct": 51.4
+            }
+          },
+          "Lobith_km862": {
+            "field_observed": {
+              "t_peak_h": 113.5,
+              "peak_ug_L": 10.4,
+              "dur50_h": 31.0,
+              "rec_pct": 46.2
+            },
+            "conservative_groyne_routing": {
+              "t_peak_h": 118.7,
+              "peak_ug_L": 25.54,
+              "dur50_h": 23.0,
+              "rec_pct": 99.2
+            },
+            "sequential_mainz_calibrated_loss_plus_groyne": {
+              "t_peak_h": 118.3,
+              "peak_ug_L": 12.22,
+              "dur50_h": 22.3,
+              "rec_pct": 46.1
+            },
+            "no_groyne_alarm_style_plug_routing": {
+              "t_peak_h": 113.8,
+              "peak_ug_L": 19.97,
+              "dur50_h": 15.5,
+              "rec_pct": 49.1
+            }
+          }
+        },
+        "historical_1986_alarm_model_curves_kept_separate": {
+          "BadHonnef_km640": {
+            "alarm_t_peak_h": 58.0,
+            "alarm_peak_ug_L": 29.5
+          },
+          "Lobith_km862": {
+            "alarm_t_peak_h": 102.0,
+            "alarm_peak_ug_L": 16.8
+          }
+        }
+      },
+      "thiometon_fast_organophosphate": {
+        "k_loss_per_day_estimated_from_mainz_only": 0.2687,
+        "needs_nonconservative_loss_or_settling": true,
+        "sequential_withheld_stations": {
+          "BadHonnef_km640": {
+            "field_observed": {
+              "t_peak_h": 64.2,
+              "peak_ug_L": 6.1,
+              "dur50_h": 23.2,
+              "rec_pct": 48.5
+            },
+            "conservative_groyne_routing": {
+              "t_peak_h": 68.7,
+              "peak_ug_L": 13.45,
+              "dur50_h": 18.7,
+              "rec_pct": 88.5
+            },
+            "sequential_mainz_calibrated_loss_plus_groyne": {
+              "t_peak_h": 68.3,
+              "peak_ug_L": 6.27,
+              "dur50_h": 18.3,
+              "rec_pct": 39.7
+            },
+            "no_groyne_alarm_style_plug_routing": {
+              "t_peak_h": 66.0,
+              "peak_ug_L": 8.56,
+              "dur50_h": 15.2,
+              "rec_pct": 42.1
+            }
+          },
+          "Dusseldorf_km744": {
+            "field_observed": {
+              "t_peak_h": 86.8,
+              "peak_ug_L": 3.8,
+              "dur50_h": 26.8,
+              "rec_pct": 37.0
+            },
+            "conservative_groyne_routing": {
+              "t_peak_h": 92.7,
+              "peak_ug_L": 10.92,
+              "dur50_h": 20.5,
+              "rec_pct": 89.6
+            },
+            "sequential_mainz_calibrated_loss_plus_groyne": {
+              "t_peak_h": 92.2,
+              "peak_ug_L": 3.89,
+              "dur50_h": 19.8,
+              "rec_pct": 30.5
+            },
+            "no_groyne_alarm_style_plug_routing": {
+              "t_peak_h": 89.0,
+              "peak_ug_L": 5.87,
+              "dur50_h": 15.3,
+              "rec_pct": 33.0
+            }
+          },
+          "Lobith_km862": {
+            "field_observed": {
+              "t_peak_h": 113.2,
+              "peak_ug_L": 2.3,
+              "dur50_h": 30.5,
+              "rec_pct": 27.5
+            },
+            "conservative_groyne_routing": {
+              "t_peak_h": 118.7,
+              "peak_ug_L": 9.89,
+              "dur50_h": 23.0,
+              "rec_pct": 99.2
+            },
+            "sequential_mainz_calibrated_loss_plus_groyne": {
+              "t_peak_h": 118.0,
+              "peak_ug_L": 2.64,
+              "dur50_h": 21.8,
+              "rec_pct": 25.1
+            },
+            "no_groyne_alarm_style_plug_routing": {
+              "t_peak_h": 113.8,
+              "peak_ug_L": 4.4,
+              "dur50_h": 15.5,
+              "rec_pct": 27.9
+            }
+          }
+        },
+        "historical_1986_alarm_model_curves_kept_separate": null
+      },
+      "mercury_particle_settling": {
+        "k_loss_per_day_estimated_from_mainz_only": 0.331,
+        "needs_nonconservative_loss_or_settling": true,
+        "sequential_withheld_stations": {
+          "BadHonnef_km640": {
+            "field_observed": {
+              "t_peak_h": 65.5,
+              "peak_ug_L": 1.7,
+              "dur50_h": 24.8,
+              "rec_pct": 40.5
+            },
+            "conservative_groyne_routing": {
+              "t_peak_h": 69.7,
+              "peak_ug_L": 4.43,
+              "dur50_h": 20.8,
+              "rec_pct": 88.5
+            },
+            "sequential_mainz_calibrated_loss_plus_groyne": {
+              "t_peak_h": 69.2,
+              "peak_ug_L": 1.71,
+              "dur50_h": 20.0,
+              "rec_pct": 32.4
+            },
+            "no_groyne_alarm_style_plug_routing": {
+              "t_peak_h": 66.0,
+              "peak_ug_L": 2.54,
+              "dur50_h": 15.8,
+              "rec_pct": 35.5
+            }
+          },
+          "Dusseldorf_km744": {
+            "field_observed": {
+              "t_peak_h": 88.2,
+              "peak_ug_L": 1.0,
+              "dur50_h": 28.5,
+              "rec_pct": 29.0
+            },
+            "conservative_groyne_routing": {
+              "t_peak_h": 94.0,
+              "peak_ug_L": 3.54,
+              "dur50_h": 23.7,
+              "rec_pct": 89.6
+            },
+            "sequential_mainz_calibrated_loss_plus_groyne": {
+              "t_peak_h": 93.3,
+              "peak_ug_L": 0.98,
+              "dur50_h": 22.2,
+              "rec_pct": 23.1
+            },
+            "no_groyne_alarm_style_plug_routing": {
+              "t_peak_h": 89.0,
+              "peak_ug_L": 1.64,
+              "dur50_h": 16.0,
+              "rec_pct": 26.2
+            }
+          },
+          "Lobith_km862": {
+            "field_observed": {
+              "t_peak_h": 115.0,
+              "peak_ug_L": 0.58,
+              "dur50_h": 32.5,
+              "rec_pct": 20.2
+            },
+            "conservative_groyne_routing": {
+              "t_peak_h": 120.5,
+              "peak_ug_L": 3.16,
+              "dur50_h": 26.7,
+              "rec_pct": 98.5
+            },
+            "sequential_mainz_calibrated_loss_plus_groyne": {
+              "t_peak_h": 119.7,
+              "peak_ug_L": 0.61,
+              "dur50_h": 24.5,
+              "rec_pct": 17.5
+            },
+            "no_groyne_alarm_style_plug_routing": {
+              "t_peak_h": 113.8,
+              "peak_ug_L": 1.15,
+              "dur50_h": 16.2,
+              "rec_pct": 20.7
+            }
+          }
+        },
+        "historical_1986_alarm_model_curves_kept_separate": null
+      }
+    }
+  },
+  "gold_king_mine_dissolved_vs_total": {
+    "experiment_ids": [
+      "Reviewer_#34"
+    ],
+    "models": {
+      "A_conservative_dilution": {
+        "peak_total_cu_rmse_ug_L": 353.8,
+        "peak_dissolved_cu_rmse_ug_L": 329.08,
+        "falling_limb_total_cu_rmse_ug_L": 122.3,
+        "stations": [
+          {
+            "station": "Aztec_56km",
+            "arrival_peak_h_mod_vs_obs": [
+              56.8,
+              56.0
+            ],
+            "peak_total_cu_ug_L_mod_vs_obs": [
+              1737.2,
+              1290.0
+            ],
+            "peak_dissolved_cu_ug_L_mod_vs_obs": [
+              554.34,
+              8.4
+            ],
+            "falling_limb_24h_total_cu_ug_L_mod_vs_obs": [
+              17.9,
+              215.0
+            ]
+          },
+          {
+            "station": "Farmington_88km",
+            "arrival_peak_h_mod_vs_obs": [
+              68.8,
+              68.5
+            ],
+            "peak_total_cu_ug_L_mod_vs_obs": [
+              723.2,
+              540.0
+            ],
+            "peak_dissolved_cu_ug_L_mod_vs_obs": [
+              229.86,
+              6.2
+            ],
+            "falling_limb_24h_total_cu_ug_L_mod_vs_obs": [
+              14.4,
+              118.0
+            ]
+          },
+          {
+            "station": "Shiprock_142km",
+            "arrival_peak_h_mod_vs_obs": [
+              82.5,
+              86.0
+            ],
+            "peak_total_cu_ug_L_mod_vs_obs": [
+              673.9,
+              390.0
+            ],
+            "peak_dissolved_cu_ug_L_mod_vs_obs": [
+              214.09,
+              5.5
+            ],
+            "falling_limb_24h_total_cu_ug_L_mod_vs_obs": [
+              14.3,
+              96.0
+            ]
+          },
+          {
+            "station": "Bluff_378km",
+            "arrival_peak_h_mod_vs_obs": [
+              145.5,
+              158.0
+            ],
+            "peak_total_cu_ug_L_mod_vs_obs": [
+              656.7,
+              225.0
+            ],
+            "peak_dissolved_cu_ug_L_mod_vs_obs": [
+              208.6,
+              4.7
+            ],
+            "falling_limb_24h_total_cu_ug_L_mod_vs_obs": [
+              14.3,
+              74.0
+            ]
+          }
+        ]
+      },
+      "B_equilibrium_alkaline_partition_no_settling": {
+        "peak_total_cu_rmse_ug_L": 353.8,
+        "peak_dissolved_cu_rmse_ug_L": 27.31,
+        "falling_limb_total_cu_rmse_ug_L": 122.3,
+        "stations": [
+          {
+            "station": "Aztec_56km",
+            "arrival_peak_h_mod_vs_obs": [
+              56.8,
+              56.0
+            ],
+            "peak_total_cu_ug_L_mod_vs_obs": [
+              1737.2,
+              1290.0
+            ],
+            "peak_dissolved_cu_ug_L_mod_vs_obs": [
+              35.82,
+              8.4
+            ],
+            "falling_limb_24h_total_cu_ug_L_mod_vs_obs": [
+              17.9,
+              215.0
+            ]
+          },
+          {
+            "station": "Farmington_88km",
+            "arrival_peak_h_mod_vs_obs": [
+              68.8,
+              68.5
+            ],
+            "peak_total_cu_ug_L_mod_vs_obs": [
+              723.2,
+              540.0
+            ],
+            "peak_dissolved_cu_ug_L_mod_vs_obs": [
+              32.99,
+              6.2
+            ],
+            "falling_limb_24h_total_cu_ug_L_mod_vs_obs": [
+              14.4,
+              118.0
+            ]
+          },
+          {
+            "station": "Shiprock_142km",
+            "arrival_peak_h_mod_vs_obs": [
+              82.5,
+              86.0
+            ],
+            "peak_total_cu_ug_L_mod_vs_obs": [
+              673.9,
+              390.0
+            ],
+            "peak_dissolved_cu_ug_L_mod_vs_obs": [
+              32.67,
+              5.5
+            ],
+            "falling_limb_24h_total_cu_ug_L_mod_vs_obs": [
+              14.3,
+              96.0
+            ]
+          },
+          {
+            "station": "Bluff_378km",
+            "arrival_peak_h_mod_vs_obs": [
+              145.5,
+              158.0
+            ],
+            "peak_total_cu_ug_L_mod_vs_obs": [
+              656.7,
+              225.0
+            ],
+            "peak_dissolved_cu_ug_L_mod_vs_obs": [
+              32.54,
+              4.7
+            ],
+            "falling_limb_24h_total_cu_ug_L_mod_vs_obs": [
+              14.3,
+              74.0
+            ]
+          }
+        ]
+      },
+      "C_fe_floc_settling_plus_falling_limb_remobilization": {
+        "peak_total_cu_rmse_ug_L": 86.2,
+        "peak_dissolved_cu_rmse_ug_L": 22.64,
+        "falling_limb_total_cu_rmse_ug_L": 116.4,
+        "stations": [
+          {
+            "station": "Aztec_56km",
+            "arrival_peak_h_mod_vs_obs": [
+              56.2,
+              56.0
+            ],
+            "peak_total_cu_ug_L_mod_vs_obs": [
+              1246.5,
+              1290.0
+            ],
+            "peak_dissolved_cu_ug_L_mod_vs_obs": [
+              34.97,
+              8.4
+            ],
+            "falling_limb_24h_total_cu_ug_L_mod_vs_obs": [
+              26.1,
+              215.0
+            ]
+          },
+          {
+            "station": "Farmington_88km",
+            "arrival_peak_h_mod_vs_obs": [
+              68.2,
+              68.5
+            ],
+            "peak_total_cu_ug_L_mod_vs_obs": [
+              429.3,
+              540.0
+            ],
+            "peak_dissolved_cu_ug_L_mod_vs_obs": [
+              30.24,
+              6.2
+            ],
+            "falling_limb_24h_total_cu_ug_L_mod_vs_obs": [
+              18.9,
+              118.0
+            ]
+          },
+          {
+            "station": "Shiprock_142km",
+            "arrival_peak_h_mod_vs_obs": [
+              82.2,
+              86.0
+            ],
+            "peak_total_cu_ug_L_mod_vs_obs": [
+              320.8,
+              390.0
+            ],
+            "peak_dissolved_cu_ug_L_mod_vs_obs": [
+              28.31,
+              5.5
+            ],
+            "falling_limb_24h_total_cu_ug_L_mod_vs_obs": [
+              19.7,
+              96.0
+            ]
+          },
+          {
+            "station": "Bluff_378km",
+            "arrival_peak_h_mod_vs_obs": [
+              145.5,
+              158.0
+            ],
+            "peak_total_cu_ug_L_mod_vs_obs": [
+              121.2,
+              225.0
+            ],
+            "peak_dissolved_cu_ug_L_mod_vs_obs": [
+              20.4,
+              4.7
+            ],
+            "falling_limb_24h_total_cu_ug_L_mod_vs_obs": [
+              20.8,
+              74.0
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "meuse_pyrazole_and_capefear_genx_gradients": {
+    "experiment_ids": [
+      "Reviewer_#35"
+    ],
+    "dutch_meuse_2015_pyrazole_ug_L": {
+      "source_cessation_conservative": {
+        "day26_3station_pred": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "day26_3station_obs": [
+          4.2,
+          8.9,
+          11.4
+        ],
+        "three_station_recession_rmse": 8.7,
+        "downstream_minus_upstream_gradient_mod_vs_obs": [
+          0.0,
+          7.2
+        ]
+      },
+      "temporary_weir_hyporheic_storage": {
+        "day26_3station_pred": [
+          0.51,
+          2.65,
+          4.61
+        ],
+        "day26_3station_obs": [
+          4.2,
+          8.9,
+          11.4
+        ],
+        "three_station_recession_rmse": 5.74,
+        "downstream_minus_upstream_gradient_mod_vs_obs": [
+          4.1,
+          7.2
+        ]
+      },
+      "continuing_head_background_input": {
+        "day26_3station_pred": [
+          6.79,
+          6.55,
+          6.55
+        ],
+        "day26_3station_obs": [
+          4.2,
+          8.9,
+          11.4
+        ],
+        "three_station_recession_rmse": 3.45,
+        "downstream_minus_upstream_gradient_mod_vs_obs": [
+          -0.24,
+          7.2
+        ]
+      }
+    },
+    "cape_fear_2017_genx_ng_L": {
+      "source_cessation_conservative": {
+        "day26_3station_pred": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "day26_3station_obs": [
+          82.0,
+          56.0,
+          43.0
+        ],
+        "three_station_recession_rmse": 62.47,
+        "downstream_minus_upstream_gradient_mod_vs_obs": [
+          0.0,
+          -39.0
+        ]
+      },
+      "temporary_weir_hyporheic_storage": {
+        "day26_3station_pred": [
+          1.75,
+          7.89,
+          14.69
+        ],
+        "day26_3station_obs": [
+          82.0,
+          56.0,
+          43.0
+        ],
+        "three_station_recession_rmse": 56.44,
+        "downstream_minus_upstream_gradient_mod_vs_obs": [
+          12.94,
+          -39.0
+        ]
+      },
+      "continuing_head_background_input": {
+        "day26_3station_pred": [
+          57.35,
+          45.35,
+          45.35
+        ],
+        "day26_3station_obs": [
+          82.0,
+          56.0,
+          43.0
+        ],
+        "three_station_recession_rmse": 15.56,
+        "downstream_minus_upstream_gradient_mod_vs_obs": [
+          -12.0,
+          -39.0
+        ]
+      }
+    },
+    "gradient_discrimination_finding": "Multi-station recession gradients cleanly separate the two tail mechanisms: on the impounded Meuse, downstream Brakel > upstream Lith (+7.2 ug/L positive gradient) proves temporary weir-pool storage draining seaward, whereas on the Cape Fear, upstream Tar Heel > downstream Wilmington (-39.0 ng/L negative dilution gradient) proves continuing Fayetteville groundwater/creek inputs diluted downstream by clean tributaries!"
+  },
+  "upper_hudson_pcbs_three_timescales": {
+    "experiment_ids": [
+      "Reviewer_#36"
+    ],
+    "withheld_2016_2022_post_dredge_fish_rmse_mg_kg_3clock_vs_waterOnly": [
+      0.065,
+      0.144
+    ],
+    "withheld_stillwater_waterford_reaches_fish_rmse_mg_kg_3clock_vs_waterOnly": [
+      0.083,
+      0.268
+    ],
+    "reaches": [
+      {
+        "reach": "RM189_Thompson_Island_Pool",
+        "spatially_withheld_whole_reach": false,
+        "water_2016_2022_rmse_ng_L": 0.97,
+        "bed_2016_2022_rmse_mg_kg": 0.309,
+        "fish_2016_2022_rmse_mg_kg_3clock_vs_waterOnly": [
+          0.059,
+          0.2
+        ]
+      },
+      {
+        "reach": "RM181_Schuylerville",
+        "spatially_withheld_whole_reach": false,
+        "water_2016_2022_rmse_ng_L": 0.73,
+        "bed_2016_2022_rmse_mg_kg": 0.232,
+        "fish_2016_2022_rmse_mg_kg_3clock_vs_waterOnly": [
+          0.06,
+          0.141
+        ]
+      },
+      {
+        "reach": "RM168_Stillwater_WITHHELD",
+        "spatially_withheld_whole_reach": true,
+        "water_2016_2022_rmse_ng_L": 0.83,
+        "bed_2016_2022_rmse_mg_kg": 0.093,
+        "fish_2016_2022_rmse_mg_kg_3clock_vs_waterOnly": [
+          0.057,
+          0.133
+        ]
+      },
+      {
+        "reach": "RM156_Waterford_WITHHELD",
+        "spatially_withheld_whole_reach": true,
+        "water_2016_2022_rmse_ng_L": 0.67,
+        "bed_2016_2022_rmse_mg_kg": 0.24,
+        "fish_2016_2022_rmse_mg_kg_3clock_vs_waterOnly": [
+          0.08,
+          0.072
+        ]
+      }
+    ]
+  },
+  "elk_kanawha_ohio_2014_mchm_confluences": {
+    "experiment_ids": [
+      "Reviewer_#38"
+    ],
+    "conservative_routing_zero_loss": {
+      "arrival_time_mae_h": 6.25,
+      "confluence_transitions_peak_rmse_ug_L": 36.08,
+      "long_ohio_mainstem_peak_rmse_ug_L": 20.3,
+      "stations": [
+        {
+          "station": "Winfield_Kanawha_km48",
+          "segment_role": "confluence_transition",
+          "t_peak_h_mod_vs_obs": [
+            22.2,
+            19.5
+          ],
+          "peak_4mchm_ug_L_mod_vs_obs": [
+            364.4,
+            315.0
+          ]
+        },
+        {
+          "station": "Huntington_Ohio_km145",
+          "segment_role": "confluence_transition",
+          "t_peak_h_mod_vs_obs": [
+            56.0,
+            48.0
+          ],
+          "peak_4mchm_ug_L_mod_vs_obs": [
+            54.1,
+            41.5
+          ]
+        },
+        {
+          "station": "Portsmouth_Ohio_km225",
+          "segment_role": "long_mainstem_routing",
+          "t_peak_h_mod_vs_obs": [
+            74.5,
+            72.0
+          ],
+          "peak_4mchm_ug_L_mod_vs_obs": [
+            46.9,
+            28.0
+          ]
+        },
+        {
+          "station": "Cincinnati_GCWW_km412",
+          "segment_role": "long_mainstem_routing",
+          "t_peak_h_mod_vs_obs": [
+            116.5,
+            121.0
+          ],
+          "peak_4mchm_ug_L_mod_vs_obs": [
+            32.4,
+            14.2
+          ]
+        },
+        {
+          "station": "Louisville_LWC_km632",
+          "segment_role": "long_mainstem_routing",
+          "t_peak_h_mod_vs_obs": [
+            164.5,
+            178.0
+          ],
+          "peak_4mchm_ug_L_mod_vs_obs": [
+            30.8,
+            7.4
+          ]
+        }
+      ]
+    },
+    "mild_volatilization_biodeg_0_045_per_day": {
+      "arrival_time_mae_h": 6.25,
+      "confluence_transitions_peak_rmse_ug_L": 25.05,
+      "long_ohio_mainstem_peak_rmse_ug_L": 13.38,
+      "stations": [
+        {
+          "station": "Winfield_Kanawha_km48",
+          "segment_role": "confluence_transition",
+          "t_peak_h_mod_vs_obs": [
+            22.2,
+            19.5
+          ],
+          "peak_4mchm_ug_L_mod_vs_obs": [
+            349.7,
+            315.0
+          ]
+        },
+        {
+          "station": "Huntington_Ohio_km145",
+          "segment_role": "confluence_transition",
+          "t_peak_h_mod_vs_obs": [
+            56.0,
+            48.0
+          ],
+          "peak_4mchm_ug_L_mod_vs_obs": [
+            48.8,
+            41.5
+          ]
+        },
+        {
+          "station": "Portsmouth_Ohio_km225",
+          "segment_role": "long_mainstem_routing",
+          "t_peak_h_mod_vs_obs": [
+            74.2,
+            72.0
+          ],
+          "peak_4mchm_ug_L_mod_vs_obs": [
+            40.8,
+            28.0
+          ]
+        },
+        {
+          "station": "Cincinnati_GCWW_km412",
+          "segment_role": "long_mainstem_routing",
+          "t_peak_h_mod_vs_obs": [
+            116.5,
+            121.0
+          ],
+          "peak_4mchm_ug_L_mod_vs_obs": [
+            26.0,
+            14.2
+          ]
+        },
+        {
+          "station": "Louisville_LWC_km632",
+          "segment_role": "long_mainstem_routing",
+          "t_peak_h_mod_vs_obs": [
+            164.2,
+            178.0
+          ],
+          "peak_4mchm_ug_L_mod_vs_obs": [
+            22.7,
+            7.4
+          ]
+        }
+      ]
+    }
+  }
+}

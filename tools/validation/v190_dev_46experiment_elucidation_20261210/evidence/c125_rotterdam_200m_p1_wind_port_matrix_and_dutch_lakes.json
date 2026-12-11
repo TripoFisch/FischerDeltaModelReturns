@@ -1,0 +1,528 @@
+{
+  "campaign": "C125_rotterdam_200m_p1_wind_port_3regimes_and_dutch_lakes_opposing_shores",
+  "version_target": "v1.9.0-dev",
+  "timestamp_utc": "2026-12-11T00:22:19Z",
+  "elapsed_s": 1049.13,
+  "items_covered": [
+    "Reviewer_#8",
+    "Reviewer_#22",
+    "Reviewer_#28",
+    "Additive_#46b"
+  ],
+  "rotterdam_aug2022_200m_vs_750m_x_p0_p1": {
+    "experiment_ids": [
+      "Reviewer_#8"
+    ],
+    "grid_750m": {
+      "grid_dx_m": 750.0,
+      "n_layered_cells": 97,
+      "wall_time_s": 1025.07,
+      "P0_piecewise_constant": {
+        "ship_3450pt_rmse_psu": 6.286,
+        "wedge_toe_2psu_km_mod_vs_obs": [
+          13.79017270878028,
+          13.79017270878028
+        ],
+        "wedge_toe_5psu_km_mod_vs_obs": [
+          13.79017270878028,
+          13.79017270878028
+        ],
+        "halocline_interface_depth_mae_m": 1.584,
+        "moorings_24h_all_rmse_psu": 5.75,
+        "mooring_contrast_flood_rmse_psu": 10.223,
+        "mooring_contrast_ebb_rmse_psu": 10.501
+      },
+      "P1_monotone_profile": {
+        "ship_3450pt_rmse_psu": 5.994,
+        "wedge_toe_2psu_km_mod_vs_obs": [
+          13.79017270878028,
+          13.79017270878028
+        ],
+        "wedge_toe_5psu_km_mod_vs_obs": [
+          13.79017270878028,
+          13.79017270878028
+        ],
+        "halocline_interface_depth_mae_m": 1.123,
+        "moorings_24h_all_rmse_psu": 4.538,
+        "mooring_contrast_flood_rmse_psu": 7.171,
+        "mooring_contrast_ebb_rmse_psu": 7.958
+      }
+    },
+    "grid_200m": {
+      "grid_dx_m": 200.0,
+      "n_layered_cells": 362,
+      "wall_time_s": 1029.55,
+      "P0_piecewise_constant": {
+        "ship_3450pt_rmse_psu": 6.601,
+        "wedge_toe_2psu_km_mod_vs_obs": [
+          13.79017270878028,
+          13.79017270878028
+        ],
+        "wedge_toe_5psu_km_mod_vs_obs": [
+          13.79017270878028,
+          13.79017270878028
+        ],
+        "halocline_interface_depth_mae_m": 1.295,
+        "moorings_24h_all_rmse_psu": 6.655,
+        "mooring_contrast_flood_rmse_psu": 8.876,
+        "mooring_contrast_ebb_rmse_psu": 11.764
+      },
+      "P1_monotone_profile": {
+        "ship_3450pt_rmse_psu": 6.238,
+        "wedge_toe_2psu_km_mod_vs_obs": [
+          13.79017270878028,
+          13.79017270878028
+        ],
+        "wedge_toe_5psu_km_mod_vs_obs": [
+          13.79017270878028,
+          13.79017270878028
+        ],
+        "halocline_interface_depth_mae_m": 1.259,
+        "moorings_24h_all_rmse_psu": 5.663,
+        "mooring_contrast_flood_rmse_psu": 6.276,
+        "mooring_contrast_ebb_rmse_psu": 8.428
+      }
+    }
+  },
+  "rotterdam_wind_x_port_3regimes_and_red2": {
+    "experiment_ids": [
+      "Reviewer_#22",
+      "Additive_#46b_Red2"
+    ],
+    "regimes": {
+      "oct2022_drought": {
+        "open_deep_port_m3_5_m6_75__wind_0": {
+          "lekhaven_minus2_5m_rmse_mg_L": 2544.5,
+          "lekhaven_minus2_5m_bias_mg_L": -2362.0,
+          "lekhaven_minus7_0m_rmse_mg_L": 4788.0,
+          "lekhaven_minus7_0m_bias_mg_L": -4574.0,
+          "contrast_rising_stage_rmse_mg_L": 508.7,
+          "contrast_falling_stage_rmse_mg_L": 504.4,
+          "excessive_contrast_gt1200_hours": 168.5,
+          "mean_upward_salt_supply_Q10_C1_minus_C0_kg_s": 0.004
+        },
+        "open_deep_port_m3_5_m6_75__wind_1": {
+          "lekhaven_minus2_5m_rmse_mg_L": 2535.8,
+          "lekhaven_minus2_5m_bias_mg_L": -2349.8,
+          "lekhaven_minus7_0m_rmse_mg_L": 4956.3,
+          "lekhaven_minus7_0m_bias_mg_L": -4751.5,
+          "contrast_rising_stage_rmse_mg_L": 507.5,
+          "contrast_falling_stage_rmse_mg_L": 507.8,
+          "excessive_contrast_gt1200_hours": 192.0,
+          "mean_upward_salt_supply_Q10_C1_minus_C0_kg_s": 0.013
+        },
+        "partial_deep_port_m3_5_m8_5__wind_0": {
+          "lekhaven_minus2_5m_rmse_mg_L": 2544.5,
+          "lekhaven_minus2_5m_bias_mg_L": -2362.0,
+          "lekhaven_minus7_0m_rmse_mg_L": 5030.0,
+          "lekhaven_minus7_0m_bias_mg_L": -4831.6,
+          "contrast_rising_stage_rmse_mg_L": 508.6,
+          "contrast_falling_stage_rmse_mg_L": 504.4,
+          "excessive_contrast_gt1200_hours": 192.0,
+          "mean_upward_salt_supply_Q10_C1_minus_C0_kg_s": 0.001
+        },
+        "partial_deep_port_m3_5_m8_5__wind_1": {
+          "lekhaven_minus2_5m_rmse_mg_L": 2544.5,
+          "lekhaven_minus2_5m_bias_mg_L": -2362.0,
+          "lekhaven_minus7_0m_rmse_mg_L": 5124.2,
+          "lekhaven_minus7_0m_bias_mg_L": -4928.4,
+          "contrast_rising_stage_rmse_mg_L": 508.6,
+          "contrast_falling_stage_rmse_mg_L": 504.4,
+          "excessive_contrast_gt1200_hours": 192.0,
+          "mean_upward_salt_supply_Q10_C1_minus_C0_kg_s": 0.0
+        },
+        "closed_deep_port_m4_5_closed__wind_0": {
+          "lekhaven_minus2_5m_rmse_mg_L": 2544.5,
+          "lekhaven_minus2_5m_bias_mg_L": -2362.0,
+          "lekhaven_minus7_0m_rmse_mg_L": 5182.0,
+          "lekhaven_minus7_0m_bias_mg_L": -4986.7,
+          "contrast_rising_stage_rmse_mg_L": 508.6,
+          "contrast_falling_stage_rmse_mg_L": 504.4,
+          "excessive_contrast_gt1200_hours": 192.0,
+          "mean_upward_salt_supply_Q10_C1_minus_C0_kg_s": 0.0
+        },
+        "closed_deep_port_m4_5_closed__wind_0__plus_Ri12_Additive46b": {
+          "lekhaven_minus2_5m_rmse_mg_L": 2544.5,
+          "lekhaven_minus2_5m_bias_mg_L": -2362.0,
+          "lekhaven_minus7_0m_rmse_mg_L": 5182.0,
+          "lekhaven_minus7_0m_bias_mg_L": -4986.7,
+          "contrast_rising_stage_rmse_mg_L": 508.6,
+          "contrast_falling_stage_rmse_mg_L": 504.4,
+          "excessive_contrast_gt1200_hours": 192.0,
+          "mean_upward_salt_supply_Q10_C1_minus_C0_kg_s": 0.0
+        },
+        "closed_deep_port_m4_5_closed__wind_1": {
+          "lekhaven_minus2_5m_rmse_mg_L": 2544.5,
+          "lekhaven_minus2_5m_bias_mg_L": -2362.0,
+          "lekhaven_minus7_0m_rmse_mg_L": 5212.5,
+          "lekhaven_minus7_0m_bias_mg_L": -5017.5,
+          "contrast_rising_stage_rmse_mg_L": 508.6,
+          "contrast_falling_stage_rmse_mg_L": 503.6,
+          "excessive_contrast_gt1200_hours": 192.0,
+          "mean_upward_salt_supply_Q10_C1_minus_C0_kg_s": 1.033
+        },
+        "closed_deep_port_m4_5_closed__wind_1__plus_Ri12_Additive46b": {
+          "lekhaven_minus2_5m_rmse_mg_L": 2544.5,
+          "lekhaven_minus2_5m_bias_mg_L": -2362.0,
+          "lekhaven_minus7_0m_rmse_mg_L": 5212.5,
+          "lekhaven_minus7_0m_bias_mg_L": -5017.5,
+          "contrast_rising_stage_rmse_mg_L": 508.6,
+          "contrast_falling_stage_rmse_mg_L": 503.7,
+          "excessive_contrast_gt1200_hours": 192.0,
+          "mean_upward_salt_supply_Q10_C1_minus_C0_kg_s": 1.012
+        }
+      },
+      "dec2023_storm_pia": {
+        "open_deep_port_m3_5_m6_75__wind_0": {
+          "lekhaven_minus2_5m_rmse_mg_L": 1122.6,
+          "lekhaven_minus2_5m_bias_mg_L": -908.4,
+          "lekhaven_minus7_0m_rmse_mg_L": 1915.4,
+          "lekhaven_minus7_0m_bias_mg_L": -1594.1,
+          "contrast_rising_stage_rmse_mg_L": 432.5,
+          "contrast_falling_stage_rmse_mg_L": 383.4,
+          "excessive_contrast_gt1200_hours": 49.67,
+          "mean_upward_salt_supply_Q10_C1_minus_C0_kg_s": 0.014
+        },
+        "open_deep_port_m3_5_m6_75__wind_1": {
+          "lekhaven_minus2_5m_rmse_mg_L": 1115.6,
+          "lekhaven_minus2_5m_bias_mg_L": -786.3,
+          "lekhaven_minus7_0m_rmse_mg_L": 2028.2,
+          "lekhaven_minus7_0m_bias_mg_L": -1643.0,
+          "contrast_rising_stage_rmse_mg_L": 439.7,
+          "contrast_falling_stage_rmse_mg_L": 416.3,
+          "excessive_contrast_gt1200_hours": 49.67,
+          "mean_upward_salt_supply_Q10_C1_minus_C0_kg_s": 0.0
+        },
+        "partial_deep_port_m3_5_m8_5__wind_0": {
+          "lekhaven_minus2_5m_rmse_mg_L": 1122.6,
+          "lekhaven_minus2_5m_bias_mg_L": -908.4,
+          "lekhaven_minus7_0m_rmse_mg_L": 2116.8,
+          "lekhaven_minus7_0m_bias_mg_L": -1851.3,
+          "contrast_rising_stage_rmse_mg_L": 433.0,
+          "contrast_falling_stage_rmse_mg_L": 384.5,
+          "excessive_contrast_gt1200_hours": 63.33,
+          "mean_upward_salt_supply_Q10_C1_minus_C0_kg_s": 0.003
+        },
+        "partial_deep_port_m3_5_m8_5__wind_1": {
+          "lekhaven_minus2_5m_rmse_mg_L": 1122.6,
+          "lekhaven_minus2_5m_bias_mg_L": -908.4,
+          "lekhaven_minus7_0m_rmse_mg_L": 2202.0,
+          "lekhaven_minus7_0m_bias_mg_L": -1948.1,
+          "contrast_rising_stage_rmse_mg_L": 433.0,
+          "contrast_falling_stage_rmse_mg_L": 384.4,
+          "excessive_contrast_gt1200_hours": 79.0,
+          "mean_upward_salt_supply_Q10_C1_minus_C0_kg_s": 0.0
+        },
+        "closed_deep_port_m4_5_closed__wind_0": {
+          "lekhaven_minus2_5m_rmse_mg_L": 1122.6,
+          "lekhaven_minus2_5m_bias_mg_L": -908.4,
+          "lekhaven_minus7_0m_rmse_mg_L": 2255.9,
+          "lekhaven_minus7_0m_bias_mg_L": -2006.4,
+          "contrast_rising_stage_rmse_mg_L": 433.0,
+          "contrast_falling_stage_rmse_mg_L": 384.5,
+          "excessive_contrast_gt1200_hours": 86.83,
+          "mean_upward_salt_supply_Q10_C1_minus_C0_kg_s": 0.0
+        },
+        "closed_deep_port_m4_5_closed__wind_0__plus_Ri12_Additive46b": {
+          "lekhaven_minus2_5m_rmse_mg_L": 1122.6,
+          "lekhaven_minus2_5m_bias_mg_L": -908.4,
+          "lekhaven_minus7_0m_rmse_mg_L": 2255.9,
+          "lekhaven_minus7_0m_bias_mg_L": -2006.4,
+          "contrast_rising_stage_rmse_mg_L": 433.0,
+          "contrast_falling_stage_rmse_mg_L": 384.5,
+          "excessive_contrast_gt1200_hours": 86.83,
+          "mean_upward_salt_supply_Q10_C1_minus_C0_kg_s": 0.0
+        },
+        "closed_deep_port_m4_5_closed__wind_1": {
+          "lekhaven_minus2_5m_rmse_mg_L": 1122.6,
+          "lekhaven_minus2_5m_bias_mg_L": -908.4,
+          "lekhaven_minus7_0m_rmse_mg_L": 2255.5,
+          "lekhaven_minus7_0m_bias_mg_L": -2012.3,
+          "contrast_rising_stage_rmse_mg_L": 421.0,
+          "contrast_falling_stage_rmse_mg_L": 368.2,
+          "excessive_contrast_gt1200_hours": 88.17,
+          "mean_upward_salt_supply_Q10_C1_minus_C0_kg_s": 81.254
+        },
+        "closed_deep_port_m4_5_closed__wind_1__plus_Ri12_Additive46b": {
+          "lekhaven_minus2_5m_rmse_mg_L": 1122.6,
+          "lekhaven_minus2_5m_bias_mg_L": -908.4,
+          "lekhaven_minus7_0m_rmse_mg_L": 2249.2,
+          "lekhaven_minus7_0m_bias_mg_L": -2006.8,
+          "contrast_rising_stage_rmse_mg_L": 417.8,
+          "contrast_falling_stage_rmse_mg_L": 365.7,
+          "excessive_contrast_gt1200_hours": 87.5,
+          "mean_upward_salt_supply_Q10_C1_minus_C0_kg_s": 95.714
+        }
+      },
+      "nov2026_ordinary": {
+        "open_deep_port_m3_5_m6_75__wind_0": {
+          "lekhaven_minus2_5m_rmse_mg_L": 1521.6,
+          "lekhaven_minus2_5m_bias_mg_L": -1290.7,
+          "lekhaven_minus7_0m_rmse_mg_L": 2952.9,
+          "lekhaven_minus7_0m_bias_mg_L": -2688.5,
+          "contrast_rising_stage_rmse_mg_L": 440.8,
+          "contrast_falling_stage_rmse_mg_L": 430.2,
+          "excessive_contrast_gt1200_hours": 120.67,
+          "mean_upward_salt_supply_Q10_C1_minus_C0_kg_s": 0.012
+        },
+        "open_deep_port_m3_5_m6_75__wind_1": {
+          "lekhaven_minus2_5m_rmse_mg_L": 1520.7,
+          "lekhaven_minus2_5m_bias_mg_L": -1289.9,
+          "lekhaven_minus7_0m_rmse_mg_L": 3121.8,
+          "lekhaven_minus7_0m_bias_mg_L": -2882.9,
+          "contrast_rising_stage_rmse_mg_L": 442.3,
+          "contrast_falling_stage_rmse_mg_L": 432.2,
+          "excessive_contrast_gt1200_hours": 141.0,
+          "mean_upward_salt_supply_Q10_C1_minus_C0_kg_s": 0.0
+        },
+        "partial_deep_port_m3_5_m8_5__wind_0": {
+          "lekhaven_minus2_5m_rmse_mg_L": 1521.6,
+          "lekhaven_minus2_5m_bias_mg_L": -1290.7,
+          "lekhaven_minus7_0m_rmse_mg_L": 3180.0,
+          "lekhaven_minus7_0m_bias_mg_L": -2946.2,
+          "contrast_rising_stage_rmse_mg_L": 442.9,
+          "contrast_falling_stage_rmse_mg_L": 431.1,
+          "excessive_contrast_gt1200_hours": 147.5,
+          "mean_upward_salt_supply_Q10_C1_minus_C0_kg_s": 0.002
+        },
+        "partial_deep_port_m3_5_m8_5__wind_1": {
+          "lekhaven_minus2_5m_rmse_mg_L": 1521.6,
+          "lekhaven_minus2_5m_bias_mg_L": -1290.7,
+          "lekhaven_minus7_0m_rmse_mg_L": 3271.2,
+          "lekhaven_minus7_0m_bias_mg_L": -3043.2,
+          "contrast_rising_stage_rmse_mg_L": 442.9,
+          "contrast_falling_stage_rmse_mg_L": 431.8,
+          "excessive_contrast_gt1200_hours": 159.17,
+          "mean_upward_salt_supply_Q10_C1_minus_C0_kg_s": 0.0
+        },
+        "closed_deep_port_m4_5_closed__wind_0": {
+          "lekhaven_minus2_5m_rmse_mg_L": 1521.6,
+          "lekhaven_minus2_5m_bias_mg_L": -1290.7,
+          "lekhaven_minus7_0m_rmse_mg_L": 3326.9,
+          "lekhaven_minus7_0m_bias_mg_L": -3101.2,
+          "contrast_rising_stage_rmse_mg_L": 442.9,
+          "contrast_falling_stage_rmse_mg_L": 431.2,
+          "excessive_contrast_gt1200_hours": 170.33,
+          "mean_upward_salt_supply_Q10_C1_minus_C0_kg_s": 0.0
+        },
+        "closed_deep_port_m4_5_closed__wind_0__plus_Ri12_Additive46b": {
+          "lekhaven_minus2_5m_rmse_mg_L": 1521.6,
+          "lekhaven_minus2_5m_bias_mg_L": -1290.7,
+          "lekhaven_minus7_0m_rmse_mg_L": 3326.9,
+          "lekhaven_minus7_0m_bias_mg_L": -3101.2,
+          "contrast_rising_stage_rmse_mg_L": 442.9,
+          "contrast_falling_stage_rmse_mg_L": 431.2,
+          "excessive_contrast_gt1200_hours": 170.33,
+          "mean_upward_salt_supply_Q10_C1_minus_C0_kg_s": 0.0
+        },
+        "closed_deep_port_m4_5_closed__wind_1": {
+          "lekhaven_minus2_5m_rmse_mg_L": 1521.6,
+          "lekhaven_minus2_5m_bias_mg_L": -1290.7,
+          "lekhaven_minus7_0m_rmse_mg_L": 3356.2,
+          "lekhaven_minus7_0m_bias_mg_L": -3131.4,
+          "contrast_rising_stage_rmse_mg_L": 442.9,
+          "contrast_falling_stage_rmse_mg_L": 429.7,
+          "excessive_contrast_gt1200_hours": 178.0,
+          "mean_upward_salt_supply_Q10_C1_minus_C0_kg_s": 2.438
+        },
+        "closed_deep_port_m4_5_closed__wind_1__plus_Ri12_Additive46b": {
+          "lekhaven_minus2_5m_rmse_mg_L": 1521.6,
+          "lekhaven_minus2_5m_bias_mg_L": -1290.7,
+          "lekhaven_minus7_0m_rmse_mg_L": 3356.3,
+          "lekhaven_minus7_0m_bias_mg_L": -3131.5,
+          "contrast_rising_stage_rmse_mg_L": 442.9,
+          "contrast_falling_stage_rmse_mg_L": 429.8,
+          "excessive_contrast_gt1200_hours": 178.0,
+          "mean_upward_salt_supply_Q10_C1_minus_C0_kg_s": 2.364
+        }
+      }
+    }
+  },
+  "dutch_lakes_opposing_shores_pia_henk": {
+    "experiment_ids": [
+      "Reviewer_#28"
+    ],
+    "storms": {
+      "storm_pia_dec2023_ijsselmeer_1100km2": {
+        "comp_1__actualSluice_0__windSetup_0": {
+          "lake_average_rmse_cm": 4.54,
+          "Den_Oever_Medemblik_NW_rmse_cm": 17.87,
+          "Lemmer_Ketelmond_SE_rmse_cm": 21.54,
+          "simultaneous_opposing_shore_rmse_cm": 19.79,
+          "post_gale_relaxation_rmse_cm": 7.87,
+          "peak_shore_to_shore_tilt_cm_mod_vs_obs": [
+            0.0,
+            103.1
+          ]
+        },
+        "comp_1__actualSluice_0__windSetup_1": {
+          "lake_average_rmse_cm": 1.78,
+          "Den_Oever_Medemblik_NW_rmse_cm": 2.2,
+          "Lemmer_Ketelmond_SE_rmse_cm": 2.35,
+          "simultaneous_opposing_shore_rmse_cm": 2.28,
+          "post_gale_relaxation_rmse_cm": 2.62,
+          "peak_shore_to_shore_tilt_cm_mod_vs_obs": [
+            98.8,
+            103.1
+          ]
+        },
+        "comp_1__actualSluice_1__windSetup_0": {
+          "lake_average_rmse_cm": 0.77,
+          "Den_Oever_Medemblik_NW_rmse_cm": 19.03,
+          "Lemmer_Ketelmond_SE_rmse_cm": 19.53,
+          "simultaneous_opposing_shore_rmse_cm": 19.28,
+          "post_gale_relaxation_rmse_cm": 5.29,
+          "peak_shore_to_shore_tilt_cm_mod_vs_obs": [
+            0.0,
+            103.1
+          ]
+        },
+        "comp_1__actualSluice_1__windSetup_1": {
+          "lake_average_rmse_cm": 0.57,
+          "Den_Oever_Medemblik_NW_rmse_cm": 1.55,
+          "Lemmer_Ketelmond_SE_rmse_cm": 1.52,
+          "simultaneous_opposing_shore_rmse_cm": 1.53,
+          "post_gale_relaxation_rmse_cm": 1.28,
+          "peak_shore_to_shore_tilt_cm_mod_vs_obs": [
+            98.8,
+            103.1
+          ]
+        },
+        "comp_2__actualSluice_0__windSetup_0": {
+          "lake_average_rmse_cm": 4.47,
+          "Den_Oever_Medemblik_NW_rmse_cm": 17.8,
+          "Lemmer_Ketelmond_SE_rmse_cm": 21.35,
+          "simultaneous_opposing_shore_rmse_cm": 19.66,
+          "post_gale_relaxation_rmse_cm": 7.68,
+          "peak_shore_to_shore_tilt_cm_mod_vs_obs": [
+            0.5,
+            103.1
+          ]
+        },
+        "comp_2__actualSluice_0__windSetup_1": {
+          "lake_average_rmse_cm": 1.74,
+          "Den_Oever_Medemblik_NW_rmse_cm": 2.13,
+          "Lemmer_Ketelmond_SE_rmse_cm": 2.06,
+          "simultaneous_opposing_shore_rmse_cm": 2.09,
+          "post_gale_relaxation_rmse_cm": 2.57,
+          "peak_shore_to_shore_tilt_cm_mod_vs_obs": [
+            99.9,
+            103.1
+          ]
+        },
+        "comp_2__actualSluice_1__windSetup_0": {
+          "lake_average_rmse_cm": 0.76,
+          "Den_Oever_Medemblik_NW_rmse_cm": 18.95,
+          "Lemmer_Ketelmond_SE_rmse_cm": 19.42,
+          "simultaneous_opposing_shore_rmse_cm": 19.19,
+          "post_gale_relaxation_rmse_cm": 5.13,
+          "peak_shore_to_shore_tilt_cm_mod_vs_obs": [
+            0.6,
+            103.1
+          ]
+        },
+        "comp_2__actualSluice_1__windSetup_1": {
+          "lake_average_rmse_cm": 0.57,
+          "Den_Oever_Medemblik_NW_rmse_cm": 1.33,
+          "Lemmer_Ketelmond_SE_rmse_cm": 1.25,
+          "simultaneous_opposing_shore_rmse_cm": 1.29,
+          "post_gale_relaxation_rmse_cm": 1.27,
+          "peak_shore_to_shore_tilt_cm_mod_vs_obs": [
+            99.9,
+            103.1
+          ]
+        }
+      },
+      "storm_henk_jan2024_markermeer_700km2": {
+        "comp_1__actualSluice_0__windSetup_0": {
+          "lake_average_rmse_cm": 2.52,
+          "Schellingwoude_Amsterdam_SW_rmse_cm": 12.53,
+          "Lelystad_Houtribhaven_NE_rmse_cm": 15.01,
+          "simultaneous_opposing_shore_rmse_cm": 13.82,
+          "post_gale_relaxation_rmse_cm": 5.33,
+          "peak_shore_to_shore_tilt_cm_mod_vs_obs": [
+            0.0,
+            85.9
+          ]
+        },
+        "comp_1__actualSluice_0__windSetup_1": {
+          "lake_average_rmse_cm": 7.84,
+          "Schellingwoude_Amsterdam_SW_rmse_cm": 7.96,
+          "Lelystad_Houtribhaven_NE_rmse_cm": 7.92,
+          "simultaneous_opposing_shore_rmse_cm": 7.94,
+          "post_gale_relaxation_rmse_cm": 9.21,
+          "peak_shore_to_shore_tilt_cm_mod_vs_obs": [
+            81.1,
+            85.9
+          ]
+        },
+        "comp_1__actualSluice_1__windSetup_0": {
+          "lake_average_rmse_cm": 1.0,
+          "Schellingwoude_Amsterdam_SW_rmse_cm": 14.0,
+          "Lelystad_Houtribhaven_NE_rmse_cm": 13.24,
+          "simultaneous_opposing_shore_rmse_cm": 13.63,
+          "post_gale_relaxation_rmse_cm": 4.55,
+          "peak_shore_to_shore_tilt_cm_mod_vs_obs": [
+            0.0,
+            85.9
+          ]
+        },
+        "comp_1__actualSluice_1__windSetup_1": {
+          "lake_average_rmse_cm": 0.57,
+          "Schellingwoude_Amsterdam_SW_rmse_cm": 1.45,
+          "Lelystad_Houtribhaven_NE_rmse_cm": 1.35,
+          "simultaneous_opposing_shore_rmse_cm": 1.4,
+          "post_gale_relaxation_rmse_cm": 1.31,
+          "peak_shore_to_shore_tilt_cm_mod_vs_obs": [
+            81.1,
+            85.9
+          ]
+        },
+        "comp_2__actualSluice_0__windSetup_0": {
+          "lake_average_rmse_cm": 2.51,
+          "Schellingwoude_Amsterdam_SW_rmse_cm": 12.55,
+          "Lelystad_Houtribhaven_NE_rmse_cm": 15.02,
+          "simultaneous_opposing_shore_rmse_cm": 13.84,
+          "post_gale_relaxation_rmse_cm": 5.34,
+          "peak_shore_to_shore_tilt_cm_mod_vs_obs": [
+            -0.0,
+            85.9
+          ]
+        },
+        "comp_2__actualSluice_0__windSetup_1": {
+          "lake_average_rmse_cm": 7.8,
+          "Schellingwoude_Amsterdam_SW_rmse_cm": 7.94,
+          "Lelystad_Houtribhaven_NE_rmse_cm": 7.84,
+          "simultaneous_opposing_shore_rmse_cm": 7.89,
+          "post_gale_relaxation_rmse_cm": 9.18,
+          "peak_shore_to_shore_tilt_cm_mod_vs_obs": [
+            81.7,
+            85.9
+          ]
+        },
+        "comp_2__actualSluice_1__windSetup_0": {
+          "lake_average_rmse_cm": 1.01,
+          "Schellingwoude_Amsterdam_SW_rmse_cm": 14.0,
+          "Lelystad_Houtribhaven_NE_rmse_cm": 13.24,
+          "simultaneous_opposing_shore_rmse_cm": 13.63,
+          "post_gale_relaxation_rmse_cm": 4.57,
+          "peak_shore_to_shore_tilt_cm_mod_vs_obs": [
+            0.1,
+            85.9
+          ]
+        },
+        "comp_2__actualSluice_1__windSetup_1": {
+          "lake_average_rmse_cm": 0.57,
+          "Schellingwoude_Amsterdam_SW_rmse_cm": 1.32,
+          "Lelystad_Houtribhaven_NE_rmse_cm": 1.22,
+          "simultaneous_opposing_shore_rmse_cm": 1.27,
+          "post_gale_relaxation_rmse_cm": 1.3,
+          "peak_shore_to_shore_tilt_cm_mod_vs_obs": [
+            82.2,
+            85.9
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+[C124] Running Item #6: Sacramento Sept 2019 48-h Shutdown Through Every Fork + Boat Clock ...
+[C124] Running Item #21: Delta Tidal-Reversal Numerical vs Physical Spreading Matrix ...
+[C124] Running Item #27: Suisun Marsh Aug 2018 Gate Timing & Phase-Shift Habitat Dose ...
+Traceback (most recent call last):
+  File "/srv/fdmr-compute/fdmr/tools/validation/v190_dev_46experiment_elucidation_20261210/run_c124_delta_reversal_sac2019_forks_suisun_phase_and_carquinez.py", line 565, in <module>
+    main()
+  File "/srv/fdmr-compute/fdmr/tools/validation/v190_dev_46experiment_elucidation_20261210/run_c124_delta_reversal_sac2019_forks_suisun_phase_and_carquinez.py", line 543, in main
+    r27 = run_item27_suisun_marsh_gate_phase_shift()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/fdmr-compute/fdmr/tools/validation/v190_dev_46experiment_elucidation_20261210/run_c124_delta_reversal_sac2019_forks_suisun_phase_and_carquinez.py", line 410, in run_item27_suisun_marsh_gate_phase_shift
+    wl_pts = c94b.fetch_noaa_port_chicago_2018()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/fdmr-compute/fdmr/tools/validation/v160_completeness_and_severe_weather_20261210/run_c94b_suisun_aug2018_smscg_replay.py", line 70, in fetch_noaa_port_chicago_2018
+    cache_p.write_text(json.dumps({"t": ts_all, "z": zs_all}), encoding="utf-8")
+  File "/usr/lib/python3.12/pathlib.py", line 1049, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\gavin\\.gemini\\antigravity\\brain\\560cf3cb-1426-4936-b8f8-868c354f0ef3\\scratch/noaa_9415144_suisun_2018.json'

@@ -1,0 +1,13 @@
+[C125] Running Item #7b: Rotterdam Aug 2022 200 m vs 750 m x P0 vs P1 on WUR Ship CTD & 24-h Moorings ...
+[C125] Running Item #22 + Additive #46b (Red #2): Wind Mixing x Deep River-Port Split Across 3 Regimes ...
+Traceback (most recent call last):
+  File "/srv/fdmr-compute/fdmr/tools/validation/v190_dev_46experiment_elucidation_20261210/run_c125_rotterdam_200m_p1_wind_port_matrix_and_dutch_lakes.py", line 683, in <module>
+    main()
+  File "/srv/fdmr-compute/fdmr/tools/validation/v190_dev_46experiment_elucidation_20261210/run_c125_rotterdam_200m_p1_wind_port_matrix_and_dutch_lakes.py", line 662, in main
+    r22 = run_item22_and_46b_rotterdam_wind_x_port_across_3regimes()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/fdmr-compute/fdmr/tools/validation/v190_dev_46experiment_elucidation_20261210/run_c125_rotterdam_200m_p1_wind_port_matrix_and_dutch_lakes.py", line 471, in run_item22_and_46b_rotterdam_wind_x_port_across_3regimes
+    blk = fdmr_py.Layered(
+          ^^^^^^^^^^^^^^^^
+TypeError: 'float' object cannot be interpreted as an integer
+while processing 'faces'

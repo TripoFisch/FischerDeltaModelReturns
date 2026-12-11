@@ -1,0 +1,12 @@
+[C126] Running Item #7a: Columbia Mouth 2013 First-Hour GPS Drifter Factorial (30-min steps) ...
+[C126] Running Items #25 & #26: NY Harbor Signed PORTS Currents (3 Straits) + Sandy vs Jan 2024 Protocol ...
+Traceback (most recent call last):
+  File "/srv/fdmr-compute/fdmr/tools/validation/v190_dev_46experiment_elucidation_20261210/run_c126_columbia_firsthour_drifters_ny_ports_storms_and_dam_thermal.py", line 635, in <module>
+    main()
+  File "/srv/fdmr-compute/fdmr/tools/validation/v190_dev_46experiment_elucidation_20261210/run_c126_columbia_firsthour_drifters_ny_ports_storms_and_dam_thermal.py", line 614, in main
+    r25_26 = run_items_25_and_26_ny_harbor_ports_currents_and_dual_storms()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/fdmr-compute/fdmr/tools/validation/v190_dev_46experiment_elucidation_20261210/run_c126_columbia_firsthour_drifters_ny_ports_storms_and_dam_thermal.py", line 293, in run_items_25_and_26_ny_harbor_ports_currents_and_dual_storms
+    nar_obs_pts = c102.fetch_noaa_currents_projected("n03020", d0_c, d1_c, flood_deg=342.0)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: fetch_noaa_currents_projected() got an unexpected keyword argument 'flood_deg'

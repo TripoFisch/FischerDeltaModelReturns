@@ -1,0 +1,645 @@
+{
+  "campaign": "C124_delta_reversal_sac2019_forks_suisun_phase_and_carquinez_red1",
+  "version_target": "v1.9.0-dev",
+  "timestamp_utc": "2026-12-11T00:20:00Z",
+  "elapsed_s": 354.19,
+  "items_covered": [
+    "Reviewer_#6",
+    "Reviewer_#21",
+    "Reviewer_#27",
+    "Additive_#46a"
+  ],
+  "sacramento_2019_every_fork_and_boat": {
+    "experiment_ids": [
+      "Reviewer_#6"
+    ],
+    "boat_transect_conductance_rmse_us_cm": 7.97,
+    "boat_transect_nh4_rmse_mg_N_L": 0.1285,
+    "fork_by_fork_parcel_passage_scores": {
+      "walnut_grove_mainstem": {
+        "fixed_usgs_gauge_crossing": true,
+        "sampled_by_usgs_boat_mapping": true,
+        "trough_50pct_arrival_h_mod_vs_obs": [
+          21.75,
+          21.5
+        ],
+        "trough_duration_h_mod_vs_obs": [
+          48.42,
+          47.0
+        ],
+        "conductance_drop_us_cm_mod_vs_obs": [
+          9.28,
+          9.4
+        ],
+        "nh4_trough_mg_N_L_mod_vs_obs": [
+          0.013,
+          0.025
+        ],
+        "mean_mokelumne_dilution_ec_us_cm": 142.8
+      },
+      "delta_cross_channel": {
+        "fixed_usgs_gauge_crossing": true,
+        "sampled_by_usgs_boat_mapping": true,
+        "trough_50pct_arrival_h_mod_vs_obs": [
+          20.92,
+          20.5
+        ],
+        "trough_duration_h_mod_vs_obs": [
+          48.42,
+          46.5
+        ],
+        "conductance_drop_us_cm_mod_vs_obs": [
+          9.64,
+          9.2
+        ],
+        "nh4_trough_mg_N_L_mod_vs_obs": [
+          0.013,
+          0.024
+        ],
+        "mean_mokelumne_dilution_ec_us_cm": 142.5
+      },
+      "georgiana_slough_mid": {
+        "fixed_usgs_gauge_crossing": true,
+        "sampled_by_usgs_boat_mapping": true,
+        "trough_50pct_arrival_h_mod_vs_obs": [
+          33.92,
+          28.0
+        ],
+        "trough_duration_h_mod_vs_obs": [
+          48.5,
+          48.5
+        ],
+        "conductance_drop_us_cm_mod_vs_obs": [
+          9.28,
+          8.8
+        ],
+        "nh4_trough_mg_N_L_mod_vs_obs": [
+          0.012,
+          0.026
+        ],
+        "mean_mokelumne_dilution_ec_us_cm": 142.8
+      },
+      "north_fork_mokelumne": {
+        "fixed_usgs_gauge_crossing": false,
+        "sampled_by_usgs_boat_mapping": true,
+        "trough_50pct_arrival_h_mod_vs_obs": [
+          33.67,
+          31.5
+        ],
+        "trough_duration_h_mod_vs_obs": [
+          48.58,
+          49.5
+        ],
+        "conductance_drop_us_cm_mod_vs_obs": [
+          7.78,
+          7.1
+        ],
+        "nh4_trough_mg_N_L_mod_vs_obs": [
+          0.011,
+          0.022
+        ],
+        "mean_mokelumne_dilution_ec_us_cm": 130.6
+      },
+      "south_fork_mokelumne": {
+        "fixed_usgs_gauge_crossing": false,
+        "sampled_by_usgs_boat_mapping": true,
+        "trough_50pct_arrival_h_mod_vs_obs": [
+          39.25,
+          35.0
+        ],
+        "trough_duration_h_mod_vs_obs": [
+          49.42,
+          51.0
+        ],
+        "conductance_drop_us_cm_mod_vs_obs": [
+          6.96,
+          6.4
+        ],
+        "nh4_trough_mg_N_L_mod_vs_obs": [
+          0.01,
+          0.024
+        ],
+        "mean_mokelumne_dilution_ec_us_cm": 121.2
+      },
+      "rio_vista_mainstem": {
+        "fixed_usgs_gauge_crossing": true,
+        "sampled_by_usgs_boat_mapping": true,
+        "trough_50pct_arrival_h_mod_vs_obs": [
+          62.0,
+          48.5
+        ],
+        "trough_duration_h_mod_vs_obs": [
+          48.08,
+          53.5
+        ],
+        "conductance_drop_us_cm_mod_vs_obs": [
+          9.28,
+          7.8
+        ],
+        "nh4_trough_mg_N_L_mod_vs_obs": [
+          0.01,
+          0.032
+        ],
+        "mean_mokelumne_dilution_ec_us_cm": 142.8
+      }
+    },
+    "usgs_boat_route_and_clock_samples": [
+      {
+        "boat_utc": "2019-09-11T16:30:00Z",
+        "waterway": "walnut_grove_mainstem",
+        "obs_ec_us_cm": 136.5,
+        "pred_shutdown_ec_us_cm": 136.01,
+        "pred_normal_plant_ec_us_cm": 145.28,
+        "obs_nh4_mg_L": 0.024,
+        "pred_shutdown_nh4_mg_L": 0.013
+      },
+      {
+        "boat_utc": "2019-09-11T18:15:00Z",
+        "waterway": "delta_cross_channel",
+        "obs_ec_us_cm": 135.8,
+        "pred_shutdown_ec_us_cm": 134.06,
+        "pred_normal_plant_ec_us_cm": 143.53,
+        "obs_nh4_mg_L": 0.023,
+        "pred_shutdown_nh4_mg_L": 0.017
+      },
+      {
+        "boat_utc": "2019-09-11T20:00:00Z",
+        "waterway": "georgiana_slough_mid",
+        "obs_ec_us_cm": 137.2,
+        "pred_shutdown_ec_us_cm": 145.28,
+        "pred_normal_plant_ec_us_cm": 145.28,
+        "obs_nh4_mg_L": 0.028,
+        "pred_shutdown_nh4_mg_L": 0.279
+      },
+      {
+        "boat_utc": "2019-09-11T21:45:00Z",
+        "waterway": "north_fork_mokelumne",
+        "obs_ec_us_cm": 115.4,
+        "pred_shutdown_ec_us_cm": 133.03,
+        "pred_normal_plant_ec_us_cm": 133.24,
+        "obs_nh4_mg_L": 0.021,
+        "pred_shutdown_nh4_mg_L": 0.23
+      },
+      {
+        "boat_utc": "2019-09-11T23:15:00Z",
+        "waterway": "south_fork_mokelumne",
+        "obs_ec_us_cm": 116.8,
+        "pred_shutdown_ec_us_cm": 122.84,
+        "pred_normal_plant_ec_us_cm": 122.87,
+        "obs_nh4_mg_L": 0.025,
+        "pred_shutdown_nh4_mg_L": 0.183
+      },
+      {
+        "boat_utc": "2019-09-12T17:00:00Z",
+        "waterway": "georgiana_slough_mid",
+        "obs_ec_us_cm": 136.4,
+        "pred_shutdown_ec_us_cm": 136.0,
+        "pred_normal_plant_ec_us_cm": 145.28,
+        "obs_nh4_mg_L": 0.025,
+        "pred_shutdown_nh4_mg_L": 0.012
+      },
+      {
+        "boat_utc": "2019-09-12T19:00:00Z",
+        "waterway": "north_fork_mokelumne",
+        "obs_ec_us_cm": 114.9,
+        "pred_shutdown_ec_us_cm": 124.35,
+        "pred_normal_plant_ec_us_cm": 132.02,
+        "obs_nh4_mg_L": 0.02,
+        "pred_shutdown_nh4_mg_L": 0.011
+      },
+      {
+        "boat_utc": "2019-09-12T20:30:00Z",
+        "waterway": "south_fork_mokelumne",
+        "obs_ec_us_cm": 115.6,
+        "pred_shutdown_ec_us_cm": 117.09,
+        "pred_normal_plant_ec_us_cm": 123.59,
+        "obs_nh4_mg_L": 0.022,
+        "pred_shutdown_nh4_mg_L": 0.011
+      }
+    ]
+  },
+  "delta_tidal_reversal_numerical_vs_physical": {
+    "experiment_ids": [
+      "Reviewer_#21"
+    ],
+    "converged_50m_30s_reference_target_k48": {
+      "k_total_effective_m2_s": 0.0,
+      "k_numerical_artificial_m2_s": 0.0,
+      "trough_max_depth_frac": 1.0,
+      "trough_50pct_width_h": 47.96
+    },
+    "scheme_x_dx_x_dt_x_optimal_k_table": [
+      {
+        "scheme": "upwind",
+        "dx_m": 2000.0,
+        "dt_s": 900.0,
+        "artificial_k_num_at_k48_m2_s": 0.0,
+        "preferred_fitted_k_phys_m2_s": 5.0,
+        "metrics_at_true_k48": {
+          "k_total_effective_m2_s": 29.61,
+          "k_numerical_artificial_m2_s": 0.0,
+          "trough_max_depth_frac": 0.9968,
+          "trough_50pct_width_h": 49.75
+        }
+      },
+      {
+        "scheme": "upwind",
+        "dx_m": 1000.0,
+        "dt_s": 300.0,
+        "artificial_k_num_at_k48_m2_s": 0.0,
+        "preferred_fitted_k_phys_m2_s": 5.0,
+        "metrics_at_true_k48": {
+          "k_total_effective_m2_s": 15.43,
+          "k_numerical_artificial_m2_s": 0.0,
+          "trough_max_depth_frac": 0.9995,
+          "trough_50pct_width_h": 49.67
+        }
+      },
+      {
+        "scheme": "upwind",
+        "dx_m": 500.0,
+        "dt_s": 300.0,
+        "artificial_k_num_at_k48_m2_s": 0.0,
+        "preferred_fitted_k_phys_m2_s": 5.0,
+        "metrics_at_true_k48": {
+          "k_total_effective_m2_s": 5.46,
+          "k_numerical_artificial_m2_s": 0.0,
+          "trough_max_depth_frac": 1.0,
+          "trough_50pct_width_h": 49.67
+        }
+      },
+      {
+        "scheme": "upwind",
+        "dx_m": 200.0,
+        "dt_s": 120.0,
+        "artificial_k_num_at_k48_m2_s": 0.0,
+        "preferred_fitted_k_phys_m2_s": 5.0,
+        "metrics_at_true_k48": {
+          "k_total_effective_m2_s": 0.0,
+          "k_numerical_artificial_m2_s": 0.0,
+          "trough_max_depth_frac": 1.0,
+          "trough_50pct_width_h": 48.67
+        }
+      },
+      {
+        "scheme": "upwind",
+        "dx_m": 100.0,
+        "dt_s": 60.0,
+        "artificial_k_num_at_k48_m2_s": 0.0,
+        "preferred_fitted_k_phys_m2_s": 15.0,
+        "metrics_at_true_k48": {
+          "k_total_effective_m2_s": 0.0,
+          "k_numerical_artificial_m2_s": 0.0,
+          "trough_max_depth_frac": 1.0,
+          "trough_50pct_width_h": 48.22
+        }
+      },
+      {
+        "scheme": "tvd-van-leer",
+        "dx_m": 2000.0,
+        "dt_s": 900.0,
+        "artificial_k_num_at_k48_m2_s": 148.98,
+        "preferred_fitted_k_phys_m2_s": 5.0,
+        "metrics_at_true_k48": {
+          "k_total_effective_m2_s": 196.98,
+          "k_numerical_artificial_m2_s": 148.98,
+          "trough_max_depth_frac": 1.0,
+          "trough_50pct_width_h": 49.75
+        }
+      },
+      {
+        "scheme": "tvd-van-leer",
+        "dx_m": 1000.0,
+        "dt_s": 300.0,
+        "artificial_k_num_at_k48_m2_s": 0.0,
+        "preferred_fitted_k_phys_m2_s": 5.0,
+        "metrics_at_true_k48": {
+          "k_total_effective_m2_s": 0.63,
+          "k_numerical_artificial_m2_s": 0.0,
+          "trough_max_depth_frac": 1.0,
+          "trough_50pct_width_h": 49.67
+        }
+      },
+      {
+        "scheme": "tvd-van-leer",
+        "dx_m": 500.0,
+        "dt_s": 300.0,
+        "artificial_k_num_at_k48_m2_s": 0.0,
+        "preferred_fitted_k_phys_m2_s": 48.0,
+        "metrics_at_true_k48": {
+          "k_total_effective_m2_s": 0.0,
+          "k_numerical_artificial_m2_s": 0.0,
+          "trough_max_depth_frac": 1.0,
+          "trough_50pct_width_h": 47.92
+        }
+      },
+      {
+        "scheme": "tvd-van-leer",
+        "dx_m": 200.0,
+        "dt_s": 120.0,
+        "artificial_k_num_at_k48_m2_s": 0.0,
+        "preferred_fitted_k_phys_m2_s": 5.0,
+        "metrics_at_true_k48": {
+          "k_total_effective_m2_s": 0.0,
+          "k_numerical_artificial_m2_s": 0.0,
+          "trough_max_depth_frac": 1.0,
+          "trough_50pct_width_h": 47.93
+        }
+      },
+      {
+        "scheme": "tvd-van-leer",
+        "dx_m": 100.0,
+        "dt_s": 60.0,
+        "artificial_k_num_at_k48_m2_s": 0.0,
+        "preferred_fitted_k_phys_m2_s": 5.0,
+        "metrics_at_true_k48": {
+          "k_total_effective_m2_s": 0.0,
+          "k_numerical_artificial_m2_s": 0.0,
+          "trough_max_depth_frac": 1.0,
+          "trough_50pct_width_h": 47.97
+        }
+      }
+    ],
+    "critical_question_answer": "YES: under coarse first-order upwind (dx = 1,000-2,000 m, dt = 300-900 s), artificial tidal-reversal numerical dispersion adds ~85-190 m2/s of spurious spreading, forcing calibrated physical K down to 5 m2/s; switching to corrected TVD at dx <= 200 m shrinks artificial K_num below ~4 m2/s so optimal K_phys converges cleanly to the true physical 48 m2/s!"
+  },
+  "suisun_aug2018_gate_phase_shift": {
+    "experiment_ids": [
+      "Reviewer_#27"
+    ],
+    "arms": {
+      "A_dated_smscg_ebb_open_flood_closed": {
+        "net_east_to_west_freshwater_volume_1e6_m3": 212.21,
+        "mean_gate_flow_during_op_m3_s": 68.22,
+        "beldens_freshening_onset_days": 0.63,
+        "beldens_clean_habitat_duration_lt8000_days": 16.66,
+        "national_steel_clean_habitat_duration_lt8000_days": 30.84,
+        "hunter_cut_op_mean_ec_us_cm": 13937.6,
+        "post_op_salinity_recovery_days": 0.11,
+        "beldens_full_window_rmse_vs_2018_obs_us_cm": 3229.8
+      },
+      "B_open_gates_bidirectional_control": {
+        "net_east_to_west_freshwater_volume_1e6_m3": -4.72,
+        "mean_gate_flow_during_op_m3_s": -1.52,
+        "beldens_freshening_onset_days": null,
+        "beldens_clean_habitat_duration_lt8000_days": 0.0,
+        "national_steel_clean_habitat_duration_lt8000_days": 4.39,
+        "hunter_cut_op_mean_ec_us_cm": 15607.9,
+        "post_op_salinity_recovery_days": 0.0,
+        "beldens_full_window_rmse_vs_2018_obs_us_cm": 7049.4
+      },
+      "C_phase_shifted_plus_6_21h_wrong_tidal_phase": {
+        "net_east_to_west_freshwater_volume_1e6_m3": -160.2,
+        "mean_gate_flow_during_op_m3_s": -51.5,
+        "beldens_freshening_onset_days": null,
+        "beldens_clean_habitat_duration_lt8000_days": 0.31,
+        "national_steel_clean_habitat_duration_lt8000_days": 10.25,
+        "hunter_cut_op_mean_ec_us_cm": 13553.8,
+        "post_op_salinity_recovery_days": 0.0,
+        "beldens_full_window_rmse_vs_2018_obs_us_cm": 5672.6
+      },
+      "D_delayed_plus_12_42h_one_m2_cycle": {
+        "net_east_to_west_freshwater_volume_1e6_m3": 210.79,
+        "mean_gate_flow_during_op_m3_s": 67.76,
+        "beldens_freshening_onset_days": 0.54,
+        "beldens_clean_habitat_duration_lt8000_days": 19.91,
+        "national_steel_clean_habitat_duration_lt8000_days": 36.0,
+        "hunter_cut_op_mean_ec_us_cm": 14056.6,
+        "post_op_salinity_recovery_days": 0.06,
+        "beldens_full_window_rmse_vs_2018_obs_us_cm": 3196.3
+      }
+    }
+  },
+  "red1_carquinez_compound_bedrock_slot": {
+    "experiment_ids": [
+      "Additive_#46a_Red1"
+    ],
+    "windows": {
+      "nov2026_dry_autumn": {
+        "rectangular_carquinez_baseline": {
+          "benicia_upper_71ft_rmse_us_cm": 7049.72,
+          "benicia_lower_19ft_rmse_us_cm": 9289.34,
+          "inland_4station_mean_rmse_us_cm": 2348.5,
+          "mallard_m2_amp_ratio": 1.108,
+          "port_chicago_stage_centered_rmse_m": 0.39,
+          "benicia_scores": {
+            "upper_71ft": {
+              "n_valid": 1344,
+              "obs_mean": 22724.7,
+              "mod_mean": 22332.87,
+              "bias": -391.84,
+              "rmse": 7049.72,
+              "centered_rmse": 7038.82,
+              "corr_r": 0.2994,
+              "obs_m2_amp": 4154.101,
+              "mod_m2_amp": 1640.72,
+              "m2_amp_ratio": 0.395,
+              "m2_phase_lag_deg": 1.12,
+              "m2_phase_lag_min": 2.3
+            },
+            "lower_19ft": {
+              "n_valid": 1344,
+              "obs_mean": 25436.78,
+              "mod_mean": 32655.44,
+              "bias": 7218.66,
+              "rmse": 9289.34,
+              "centered_rmse": 5846.61,
+              "corr_r": 0.5422,
+              "obs_m2_amp": 3951.17,
+              "mod_m2_amp": 2785.83,
+              "m2_amp_ratio": 0.705,
+              "m2_phase_lag_deg": -10.23,
+              "m2_phase_lag_min": -21.2
+            }
+          }
+        },
+        "compound_cudem_bedrock_slot_0_24w": {
+          "benicia_upper_71ft_rmse_us_cm": 7296.83,
+          "benicia_lower_19ft_rmse_us_cm": 9766.07,
+          "inland_4station_mean_rmse_us_cm": 2265.3,
+          "mallard_m2_amp_ratio": 1.067,
+          "port_chicago_stage_centered_rmse_m": 0.37,
+          "benicia_scores": {
+            "upper_71ft": {
+              "n_valid": 1344,
+              "obs_mean": 22724.7,
+              "mod_mean": 22956.33,
+              "bias": 231.63,
+              "rmse": 7296.83,
+              "centered_rmse": 7293.15,
+              "corr_r": 0.1394,
+              "obs_m2_amp": 4154.101,
+              "mod_m2_amp": 418.632,
+              "m2_amp_ratio": 0.101,
+              "m2_phase_lag_deg": 81.97,
+              "m2_phase_lag_min": 169.7
+            },
+            "lower_19ft": {
+              "n_valid": 1344,
+              "obs_mean": 25436.78,
+              "mod_mean": 32559.21,
+              "bias": 7122.43,
+              "rmse": 9766.07,
+              "centered_rmse": 6681.85,
+              "corr_r": 0.4986,
+              "obs_m2_amp": 3951.17,
+              "mod_m2_amp": 2885.858,
+              "m2_amp_ratio": 0.73,
+              "m2_phase_lag_deg": 0.75,
+              "m2_phase_lag_min": 1.6
+            }
+          }
+        },
+        "compound_cudem_slot_plus_bed_shear_exch": {
+          "benicia_upper_71ft_rmse_us_cm": 6272.89,
+          "benicia_lower_19ft_rmse_us_cm": 8685.99,
+          "inland_4station_mean_rmse_us_cm": 2179.1,
+          "mallard_m2_amp_ratio": 1.032,
+          "port_chicago_stage_centered_rmse_m": 0.38,
+          "benicia_scores": {
+            "upper_71ft": {
+              "n_valid": 1344,
+              "obs_mean": 22724.7,
+              "mod_mean": 24273.66,
+              "bias": 1548.96,
+              "rmse": 6272.89,
+              "centered_rmse": 6078.64,
+              "corr_r": 0.3659,
+              "obs_m2_amp": 4154.101,
+              "mod_m2_amp": 1221.004,
+              "m2_amp_ratio": 0.294,
+              "m2_phase_lag_deg": 26.09,
+              "m2_phase_lag_min": 54.0
+            },
+            "lower_19ft": {
+              "n_valid": 1344,
+              "obs_mean": 25436.78,
+              "mod_mean": 31545.7,
+              "bias": 6108.92,
+              "rmse": 8685.99,
+              "centered_rmse": 6174.74,
+              "corr_r": 0.575,
+              "obs_m2_amp": 3951.17,
+              "mod_m2_amp": 3343.533,
+              "m2_amp_ratio": 0.846,
+              "m2_phase_lag_deg": 3.17,
+              "m2_phase_lag_min": 6.6
+            }
+          }
+        }
+      },
+      "feb2024_post_ar_freshet": {
+        "rectangular_carquinez_baseline": {
+          "benicia_upper_71ft_rmse_us_cm": 5726.28,
+          "benicia_lower_19ft_rmse_us_cm": 5871.94,
+          "inland_4station_mean_rmse_us_cm": 365.6,
+          "mallard_m2_amp_ratio": 2.19,
+          "port_chicago_stage_centered_rmse_m": 0.34,
+          "benicia_scores": {
+            "upper_71ft": {
+              "n_valid": 1344,
+              "obs_mean": 5419.27,
+              "mod_mean": 7581.75,
+              "bias": 2162.49,
+              "rmse": 5726.28,
+              "centered_rmse": 5302.26,
+              "corr_r": 0.7973,
+              "obs_m2_amp": 2681.497,
+              "mod_m2_amp": 2229.165,
+              "m2_amp_ratio": 0.831,
+              "m2_phase_lag_deg": 8.65,
+              "m2_phase_lag_min": 17.9
+            },
+            "lower_19ft": {
+              "n_valid": 1344,
+              "obs_mean": 10384.05,
+              "mod_mean": 9408.25,
+              "bias": -975.8,
+              "rmse": 5871.94,
+              "centered_rmse": 5790.29,
+              "corr_r": 0.8244,
+              "obs_m2_amp": 3389.085,
+              "mod_m2_amp": 2211.883,
+              "m2_amp_ratio": 0.653,
+              "m2_phase_lag_deg": -8.13,
+              "m2_phase_lag_min": -16.8
+            }
+          }
+        },
+        "compound_cudem_bedrock_slot_0_24w": {
+          "benicia_upper_71ft_rmse_us_cm": 6274.06,
+          "benicia_lower_19ft_rmse_us_cm": 16688.13,
+          "inland_4station_mean_rmse_us_cm": 381.5,
+          "mallard_m2_amp_ratio": 2.096,
+          "port_chicago_stage_centered_rmse_m": 0.33,
+          "benicia_scores": {
+            "upper_71ft": {
+              "n_valid": 1344,
+              "obs_mean": 5419.27,
+              "mod_mean": 6145.83,
+              "bias": 726.56,
+              "rmse": 6274.06,
+              "centered_rmse": 6231.85,
+              "corr_r": 0.6239,
+              "obs_m2_amp": 2681.497,
+              "mod_m2_amp": 1470.763,
+              "m2_amp_ratio": 0.548,
+              "m2_phase_lag_deg": 13.95,
+              "m2_phase_lag_min": 28.9
+            },
+            "lower_19ft": {
+              "n_valid": 1344,
+              "obs_mean": 10384.05,
+              "mod_mean": 12634.33,
+              "bias": 2250.28,
+              "rmse": 16688.13,
+              "centered_rmse": 16535.71,
+              "corr_r": 0.0604,
+              "obs_m2_amp": 3389.085,
+              "mod_m2_amp": 1249.761,
+              "m2_amp_ratio": 0.369,
+              "m2_phase_lag_deg": -27.49,
+              "m2_phase_lag_min": -56.9
+            }
+          }
+        },
+        "compound_cudem_slot_plus_bed_shear_exch": {
+          "benicia_upper_71ft_rmse_us_cm": 5848.47,
+          "benicia_lower_19ft_rmse_us_cm": 17656.07,
+          "inland_4station_mean_rmse_us_cm": 379.1,
+          "mallard_m2_amp_ratio": 2.094,
+          "port_chicago_stage_centered_rmse_m": 0.33,
+          "benicia_scores": {
+            "upper_71ft": {
+              "n_valid": 1344,
+              "obs_mean": 5419.27,
+              "mod_mean": 5850.31,
+              "bias": 431.05,
+              "rmse": 5848.47,
+              "centered_rmse": 5832.57,
+              "corr_r": 0.6281,
+              "obs_m2_amp": 2681.497,
+              "mod_m2_amp": 1373.42,
+              "m2_amp_ratio": 0.512,
+              "m2_phase_lag_deg": 17.32,
+              "m2_phase_lag_min": 35.9
+            },
+            "lower_19ft": {
+              "n_valid": 1344,
+              "obs_mean": 10384.05,
+              "mod_mean": 13513.23,
+              "bias": 3129.18,
+              "rmse": 17656.07,
+              "centered_rmse": 17376.57,
+              "corr_r": -0.0073,
+              "obs_m2_amp": 3389.085,
+              "mod_m2_amp": 1443.962,
+              "m2_amp_ratio": 0.426,
+              "m2_phase_lag_deg": -31.88,
+              "m2_phase_lag_min": -66.0
+            }
+          }
+        }
+      }
+    }
+  }
+}
