@@ -1657,10 +1657,10 @@ lon = 5.46800
 lat = 52.26500
 
 [[junctions]]
-id = "os-roompot-buiten"   # Exterior North Sea reference station of Oosterscheldekering (RWS DDAPI 2.0 westkapelle outer Walcheren coast)
+id = "os-roompot-buiten"   # Exterior North Sea reference station of Oosterscheldekering (RWS DDAPI 2.0 oosterschelde.roompotsluis.buiten)
 lon = 3.66200
 lat = 51.62200
-stage = { source = "rws", site = "westkapelle", forecast_from = { source = "rws", site = "vlissingen" } }
+stage = { source = "rws", site = "oosterschelde.roompotsluis.buiten", forecast_from = { source = "rws", site = "vlissingen" } }
 
 [[junctions]]
 id = "maarssen-vecht"   # Utrechtse Vecht junction connecting Loosdrechtse & Vinkeveense Plassen
@@ -2051,7 +2051,7 @@ width_m = 1800.0
 sill = -7.5
 coef = 0.90
 rule = "close-at-level"
-close_at = [{ station = "westkapelle", level = 3.00 }]
+close_at = [{ station = "oosterschelde.roompotsluis.buiten", level = 3.00 }]
 
 [[gates]]
 id = "muiden-zeesluis"
@@ -2142,7 +2142,7 @@ target_level = 0.00
 band_m = 0.04
 
 [[stations]]
-site = "westkapelle"
+site = "oosterschelde.roompotsluis.binnen"
 lon = 3.7150
 lat = 51.6150
 off_m = 2000
@@ -2156,8 +2156,8 @@ off_m = 2000
 held_out = true
 
 [[stations]]
-site = "zierikzee"
-lon = 3.9220
-lat = 51.6320
-off_m = 2000
+site = "marollegat"
+lon = 4.1850
+lat = 51.4920
+off_m = 3000
 held_out = true

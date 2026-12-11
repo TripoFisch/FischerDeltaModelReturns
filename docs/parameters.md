@@ -1626,7 +1626,7 @@ Every number the model is set with: in each region's settings and among the mode
 | | **`stations[41]`** | | See the note on `stations[1]`. |
 | [2155](../regions/rhine-meuse/tidal.toml#L2155) | `stations[41]`<br>`off_m` | `2000` |  |
 | | **`stations[42]`** | | See the note on `stations[1]`. |
-| [2162](../regions/rhine-meuse/tidal.toml#L2162) | `stations[42]`<br>`off_m` | `2000` |  |
+| [2162](../regions/rhine-meuse/tidal.toml#L2162) | `stations[42]`<br>`off_m` | `3000` |  |
 
 ## Region sf-bay-delta
 

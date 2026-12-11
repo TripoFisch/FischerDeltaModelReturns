@@ -169,11 +169,11 @@ note = "Marsdiep / North Sea outside Den Helder's discharge sluices."
 
 [[block.port]]
 id = "os-roompot-buiten"
-joins = "boundary:tide:rws-roompot.buiten"
+joins = "boundary:tide:rws-oosterschelde.roompotsluis.buiten"
 role = "takes-level"
 layers = { scheme = "single" }
 quantities = ["level", "salinity"]
-note = "Exterior North Sea reference boundary outside Oosterscheldekering at Roompot Buiten, with forecast from Vlissingen."
+note = "Exterior North Sea reference boundary outside Oosterscheldekering at Roompot Buiten (oosterschelde.roompotsluis.buiten), with forecast from Vlissingen."
 
 [[block.port]]
 id = "grevelingen-sea"
