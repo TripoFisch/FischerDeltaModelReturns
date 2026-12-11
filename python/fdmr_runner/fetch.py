@@ -419,7 +419,8 @@ def plan_stations(r: Run) -> None:
                                           PREDICTIONS_AHEAD_S)
                     if f0 is not None:
                         r.attempt(f"noaa {s['site']} {TIDE}", lambda s=s, f0=f0, datum=datum: tides.fetch_predictions(
-                            s["site"], int(f0), int(r.now + PREDICTIONS_AHEAD_S + 4 * DAY), datum=datum))
+                            s["site"], int(f0), int(r.now + PREDICTIONS_AHEAD_S + 4 * DAY), datum=datum,
+                            api_datum=s.get("api_datum"), offset_m=float(s.get("datum_offset_m", 0.0))))
                     continue
                 if p not in OBSERVED:
                     raise ValueError(f"station {s['site']}: NOAA tides measures {sorted(OBSERVED)} and predicts {TIDE}, not {p}")
@@ -429,7 +430,8 @@ def plan_stations(r: Run) -> None:
                     continue
                 f0 = window(cov, r.start)
                 r.attempt(f"noaa {s['site']} {p}", lambda s=s, p=p, f0=f0, datum=datum: tides.fetch_observed(
-                    s["site"], p, int(f0), int(r.now), datum=datum))
+                    s["site"], p, int(f0), int(r.now), datum=datum,
+                    api_datum=s.get("api_datum"), offset_m=float(s.get("datum_offset_m", 0.0))))
         elif s["source"] == CWMS:  # the Corps' series (#194): one quantity each, from where the store's copy ends
             if len(s["quantities"]) != 1:
                 raise ValueError(f"station {s['site']}: a CWMS series is one quantity")

@@ -102,7 +102,7 @@ class Region:
 SECTIONS = {"id", "name", "timezone", "gauge_source", "reaches", "gauges", "stations", "handoffs", "river_temperature",
             "river_swot", "soil_moisture", "basemap", "initial_view", "guard", "versions", "schedule"}
 STATION_KEYS = {"source", "site", "name", "quantities", "reach", "lon", "lat", "duration", "forecasts",
-                "depth_cm", "depth_for", "datum", "cycles"}
+                "depth_cm", "depth_for", "datum", "api_datum", "datum_offset_m", "cycles"}
 
 
 def _gauge_source(d: dict, g: dict) -> str:

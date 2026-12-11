@@ -835,10 +835,14 @@ Every number the model is set with: in each region's settings and among the mode
 | [26](../regions/puget-sound/region.toml#L26) | `reaches[1]`<br>`certainty.floor` | `0.2` |  |
 | [33](../regions/puget-sound/region.toml#L33) | `reaches[2]`<br>`certainty.solid_days` | `2` |  |
 | [33](../regions/puget-sound/region.toml#L33) | `reaches[2]`<br>`certainty.floor` | `0.2` |  |
-| [154](../regions/puget-sound/region.toml#L154) | `schedule`<br>`hourly.minute` | `27` |  |
-| [154](../regions/puget-sound/region.toml#L154) | `schedule`<br>`hourly.skip_hours` | `[6]` |  |
-| [155](../regions/puget-sound/region.toml#L155) | `schedule`<br>`nightly.minute` | `27` |  |
-| [155](../regions/puget-sound/region.toml#L155) | `schedule`<br>`nightly.hours` | `[6]` |  |
+| [56](../regions/puget-sound/region.toml#L56) | `stations[1]`<br>`datum_offset_m` | `1.34` |  |
+| [65](../regions/puget-sound/region.toml#L65) | `stations[2]`<br>`datum_offset_m` | `1.34` |  |
+| [88](../regions/puget-sound/region.toml#L88) | `stations[5]`<br>`datum_offset_m` | `1.36` |  |
+| [97](../regions/puget-sound/region.toml#L97) | `stations[6]`<br>`datum_offset_m` | `1.42` |  |
+| [162](../regions/puget-sound/region.toml#L162) | `schedule`<br>`hourly.minute` | `27` |  |
+| [162](../regions/puget-sound/region.toml#L162) | `schedule`<br>`hourly.skip_hours` | `[6]` |  |
+| [163](../regions/puget-sound/region.toml#L163) | `schedule`<br>`nightly.minute` | `27` |  |
+| [163](../regions/puget-sound/region.toml#L163) | `schedule`<br>`nightly.hours` | `[6]` |  |
 
 ### sill_baroclinic_3layer.toml
 

@@ -60,10 +60,13 @@ class NoaaTidesAdapter:
         if held and held != {datum}:
             raise ValueError(f"NOAA {station} {parameter}: the store holds levels on {sorted(held)}, not {datum}")
 
-    def fetch_predictions(self, station: str, start: int, end: int, datum: str = "MLLW") -> int:
+    def fetch_predictions(self, station: str, start: int, end: int, datum: str = "MLLW",
+                          api_datum: str | None = None, offset_m: float = 0.0) -> int:
         """Store predictions for [start, end] (s since 1970 UTC), on the
-        station's `datum`; returns how many."""
+        station's `datum` (querying CO-OPS on `api_datum` + `offset_m` when a
+        geodetic tie is published separately); returns how many."""
         self._same_datum(station, PARAMETER, datum)
+        q_datum = api_datum or datum
         day = lambda s: datetime.fromtimestamp(s, timezone.utc).strftime("%Y%m%d")  # noqa: E731
         vals: dict[int, Value] = {}
         t = start
@@ -71,7 +74,7 @@ class NoaaTidesAdapter:
             t1 = min(end, t + (CHUNK_DAYS - 1) * 86_400)
             q = urlencode({
                 "product": "predictions", "station": station, "begin_date": day(t), "end_date": day(t1),
-                "datum": datum, "time_zone": "gmt", "units": "metric", "interval": "15", "format": "json",
+                "datum": q_datum, "time_zone": "gmt", "units": "metric", "interval": "15", "format": "json",
                 "application": "fdmr",
             })
             page = self.client.get_json(f"{BASE}?{q}")
@@ -79,15 +82,17 @@ class NoaaTidesAdapter:
                 raise ValueError(f"NOAA tides {station}: {page['error'].get('message', page['error'])}")
             for p in page.get("predictions", []):
                 ts = iso_utc(p["t"])
-                vals[ts] = Value(ts, float(p["v"]), datum)
+                vals[ts] = Value(ts, float(p["v"]) + offset_m, datum)
             t = t1 + 86_400
         return self.store.put_values(SOURCE, station, PARAMETER, "m", [vals[k] for k in sorted(vals)])
 
-    def fetch_observed(self, station: str, product: str, start: int, end: int, datum: str = "MLLW") -> int:
+    def fetch_observed(self, station: str, product: str, start: int, end: int, datum: str = "MLLW",
+                       api_datum: str | None = None, offset_m: float = 0.0) -> int:
         """Store a station's measured `product` (OBSERVED) for [start, end],
         a level on the station's `datum`; returns how many readings."""
         if product == "water_level":
             self._same_datum(station, "water_level", datum)
+        q_datum = api_datum or datum
         day = lambda s: datetime.fromtimestamp(s, timezone.utc).strftime("%Y%m%d")  # noqa: E731
         fields = OBSERVED[product]
         vals: dict[str, dict[int, Value]] = {p: {} for _, p, _, _ in fields}
@@ -97,7 +102,7 @@ class NoaaTidesAdapter:
             q = {"product": product, "station": station, "begin_date": day(t), "end_date": day(t1),
                  "time_zone": "gmt", "units": "metric", "format": "json", "application": "fdmr"}
             if product == "water_level":
-                q["datum"] = datum
+                q["datum"] = q_datum
             page = self.client.get_json(f"{BASE}?{urlencode(q)}")
             if "error" in page:
                 raise ValueError(f"NOAA {station} {product}: {page['error'].get('message', page['error'])}")
@@ -106,7 +111,7 @@ class NoaaTidesAdapter:
                 for f, p, _, (lo, hi) in fields:
                     if row.get(f) in (None, ""):
                         continue
-                    v = float(row[f])
+                    v = float(row[f]) + (offset_m if product == "water_level" else 0.0)
                     if lo <= v <= hi:
                         vals[p][ts] = Value(ts, v, datum if product == "water_level" else None)
             t = t1 + 86_400
