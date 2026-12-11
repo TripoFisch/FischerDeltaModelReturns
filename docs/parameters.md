@@ -3262,18 +3262,18 @@ Every number the model is set with: in each region's settings and among the mode
 | [27](../regions/venice-lagoon/region.toml#L27) | `reaches[1]`<br>`bed_slope` | `0.00032` |  |
 | [28](../regions/venice-lagoon/region.toml#L28) | `reaches[1]`<br>`certainty.solid_days` | `2` |  |
 | [28](../regions/venice-lagoon/region.toml#L28) | `reaches[1]`<br>`certainty.floor` | `0.2` |  |
-| [35](../regions/venice-lagoon/region.toml#L35) | `reaches[2]`<br>`certainty.solid_days` | `2` |  |
-| [35](../regions/venice-lagoon/region.toml#L35) | `reaches[2]`<br>`certainty.floor` | `0.2` |  |
-| [46](../regions/venice-lagoon/region.toml#L46) | `gauges[1]`<br>`channel.width_m` | `18.0` |  |
-| [46](../regions/venice-lagoon/region.toml#L46) | `gauges[1]`<br>`channel.slope` | `0.00032` |  |
-| [46](../regions/venice-lagoon/region.toml#L46) | `gauges[1]`<br>`channel.manning_n` | `0.028` |  |
-| [55](../regions/venice-lagoon/region.toml#L55) | `gauges[2]`<br>`channel.width_m` | `24.0` |  |
-| [55](../regions/venice-lagoon/region.toml#L55) | `gauges[2]`<br>`channel.slope` | `0.00032` |  |
-| [55](../regions/venice-lagoon/region.toml#L55) | `gauges[2]`<br>`channel.manning_n` | `0.028` |  |
-| [152](../regions/venice-lagoon/region.toml#L152) | `schedule`<br>`hourly.minute` | `42` |  |
-| [152](../regions/venice-lagoon/region.toml#L152) | `schedule`<br>`hourly.skip_hours` | `[2]` |  |
-| [153](../regions/venice-lagoon/region.toml#L153) | `schedule`<br>`nightly.minute` | `42` |  |
-| [153](../regions/venice-lagoon/region.toml#L153) | `schedule`<br>`nightly.hours` | `[2]` |  |
+| [36](../regions/venice-lagoon/region.toml#L36) | `reaches[2]`<br>`certainty.solid_days` | `2` |  |
+| [36](../regions/venice-lagoon/region.toml#L36) | `reaches[2]`<br>`certainty.floor` | `0.2` |  |
+| [47](../regions/venice-lagoon/region.toml#L47) | `gauges[1]`<br>`channel.width_m` | `18.0` |  |
+| [47](../regions/venice-lagoon/region.toml#L47) | `gauges[1]`<br>`channel.slope` | `0.00032` |  |
+| [47](../regions/venice-lagoon/region.toml#L47) | `gauges[1]`<br>`channel.manning_n` | `0.028` |  |
+| [56](../regions/venice-lagoon/region.toml#L56) | `gauges[2]`<br>`channel.width_m` | `24.0` |  |
+| [56](../regions/venice-lagoon/region.toml#L56) | `gauges[2]`<br>`channel.slope` | `0.00032` |  |
+| [56](../regions/venice-lagoon/region.toml#L56) | `gauges[2]`<br>`channel.manning_n` | `0.028` |  |
+| [153](../regions/venice-lagoon/region.toml#L153) | `schedule`<br>`hourly.minute` | `42` |  |
+| [153](../regions/venice-lagoon/region.toml#L153) | `schedule`<br>`hourly.skip_hours` | `[2]` |  |
+| [154](../regions/venice-lagoon/region.toml#L154) | `schedule`<br>`nightly.minute` | `42` |  |
+| [154](../regions/venice-lagoon/region.toml#L154) | `schedule`<br>`nightly.hours` | `[2]` |  |
 
 ### tidal.toml
 

@@ -229,6 +229,8 @@ def first_reading(cfg: dict, store: Store, since: int) -> int:
     srcs += [(b, "chloride") for b in (cfg.get("salt") or {}).get("boundary", {}).values()]
     first = since
     for src, q in srcs:
+        if not isinstance(src, dict) or "source" not in src or "site" not in src:
+            continue
         lag_h = src.get("lag_h", 0)
         lag = int(max(lag_h) * 3600) if isinstance(lag_h, list) else int(lag_h * 3600)  # a window of lags: its far end
         vals = store.values(src["source"], src["site"], q, since - lag - 3 * DAY, since + 400 * DAY, present=True)
