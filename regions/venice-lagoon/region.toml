@@ -44,6 +44,9 @@ name = "Fiume Dese near Mogliano Veneto"
 role = "release"
 lon = 12.2150
 lat = 45.5750
+forecast = { source = "ispra" }
+catchment = { area_km2 = 220.0, cn_avg = 76.0, lag_h = 7.0, baseflow_m3_s = 7.4 }
+also_sites = ["DESE_MOGLIANO"]
 channel = { width_m = 18.0, slope = 3.2e-4, manning_n = 0.028 }
 
 [[gauges]]
@@ -53,6 +56,8 @@ name = "Fiume Dese above Altino / Palude di Cona"
 role = "main"
 lon = 12.3350
 lat = 45.5450
+forecast = { source = "ispra" }
+catchment = { area_km2 = 285.0, cn_avg = 76.0, lag_h = 9.0, baseflow_m3_s = 8.5 }
 channel = { width_m = 24.0, slope = 3.2e-4, manning_n = 0.028 }
 
 [[stations]]
@@ -60,52 +65,88 @@ source = "ispra"
 site = "SILONE_CAPOSILE"
 name = "Canale Silone / Sile Spillway near Caposile"
 quantities = ["discharge"]
+forecasts = ["discharge"]
+lon = 12.4450
+lat = 45.5280
+catchment = { area_km2 = 165.0, cn_avg = 74.0, lag_h = 11.0, baseflow_m3_s = 6.0 }
 
 [[stations]]
 source = "ispra"
 site = "MARZENEGO_MESTRE"
 name = "Fiume Marzenego / Osellino at Mestre"
 quantities = ["discharge"]
+forecasts = ["discharge"]
+lon = 12.3112
+lat = 45.4889
+catchment = { area_km2 = 195.0, cn_avg = 78.0, lag_h = 8.0, baseflow_m3_s = 5.5 }
 
 [[stations]]
 source = "ispra"
 site = "NAVIGLIO_FUSINA"
 name = "Naviglio del Brenta regulated lock outflow at Fusina"
 quantities = ["discharge"]
+forecasts = ["discharge"]
+lon = 12.2557
+lat = 45.4222
+catchment = { area_km2 = 145.0, cn_avg = 77.0, lag_h = 8.0, baseflow_m3_s = 6.5, max_flow_m3_s = 22.0 }
 
 [[stations]]
 source = "ispra"
 site = "CUORI_CA_BIANCA"
 name = "Canale dei Cuori / Valle Millecampi at Ca' Bianca"
 quantities = ["discharge"]
+forecasts = ["discharge"]
+lon = 12.2540
+lat = 45.2280
+catchment = { area_km2 = 175.0, cn_avg = 78.0, lag_h = 10.0, baseflow_m3_s = 3.0 }
 
 [[stations]]
 source = "ispra"
 site = "PTF_ACQUA_ALTA"
 name = "CNR Acqua Alta Offshore Platform (Northern Adriatic reference)"
 quantities = ["water_level", "wind_speed", "wind_direction"]
+forecasts = ["water_level"]
 datum = "ZMPS"
+lon = 12.5083
+lat = 45.3142
+ioc_code = "ve19"
+lag_s = -300.0
 
 [[stations]]
 source = "ispra"
 site = "LIDO_DIGA_SUD"
 name = "Bocca di Lido Diga Sud (Adriatic exterior)"
 quantities = ["water_level"]
+forecasts = ["water_level"]
 datum = "ZMPS"
+lon = 12.4265
+lat = 45.4182
+ioc_code = "ve19"
+lag_s = 0.0
 
 [[stations]]
 source = "ispra"
 site = "MALAMOCCO_DIGA_NORD"
 name = "Bocca di Malamocco Diga Nord (Adriatic exterior)"
 quantities = ["water_level"]
+forecasts = ["water_level"]
 datum = "ZMPS"
+lon = 12.3380
+lat = 45.3340
+ioc_code = "ve19"
+lag_s = 240.0
 
 [[stations]]
 source = "ispra"
 site = "CHIOGGIA_DIGA_SUD"
 name = "Bocca di Chioggia Diga Sud (Adriatic exterior)"
 quantities = ["water_level"]
+forecasts = ["water_level"]
 datum = "ZMPS"
+lon = 12.3120
+lat = 45.2320
+ioc_code = "ve19"
+lag_s = 480.0
 
 [[stations]]
 source = "ispra"

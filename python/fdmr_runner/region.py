@@ -52,6 +52,8 @@ class Gauge:
     # Where no channel measurements are published: {width_m, slope, chezy or
     # manning_n, source}, a wide channel (fdmr_plugins.river_routing.channel.wide_channel).
     channel: dict | None = None
+    catchment: dict | None = None
+    also_sites: list[str] | None = None
 
     @property
     def place_site(self) -> str | None:
@@ -102,7 +104,8 @@ class Region:
 SECTIONS = {"id", "name", "timezone", "gauge_source", "reaches", "gauges", "stations", "handoffs", "river_temperature",
             "river_swot", "soil_moisture", "basemap", "initial_view", "guard", "versions", "schedule"}
 STATION_KEYS = {"source", "site", "name", "quantities", "reach", "lon", "lat", "duration", "forecasts",
-                "depth_cm", "depth_for", "datum", "api_datum", "datum_offset_m", "cycles"}
+                "depth_cm", "depth_for", "datum", "api_datum", "datum_offset_m", "cycles",
+                "ioc_code", "lag_s", "catchment", "also_sites"}
 
 
 def _gauge_source(d: dict, g: dict) -> str:

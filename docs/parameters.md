@@ -3300,16 +3300,45 @@ Every number the model is set with: in each region's settings and among the mode
 | [28](../regions/venice-lagoon/region.toml#L28) | `reaches[1]`<br>`certainty.floor` | `0.2` |  |
 | [36](../regions/venice-lagoon/region.toml#L36) | `reaches[2]`<br>`certainty.solid_days` | `2` |  |
 | [36](../regions/venice-lagoon/region.toml#L36) | `reaches[2]`<br>`certainty.floor` | `0.2` |  |
-| [47](../regions/venice-lagoon/region.toml#L47) | `gauges[1]`<br>`channel.width_m` | `18.0` |  |
-| [47](../regions/venice-lagoon/region.toml#L47) | `gauges[1]`<br>`channel.slope` | `0.00032` |  |
-| [47](../regions/venice-lagoon/region.toml#L47) | `gauges[1]`<br>`channel.manning_n` | `0.028` |  |
-| [56](../regions/venice-lagoon/region.toml#L56) | `gauges[2]`<br>`channel.width_m` | `24.0` |  |
-| [56](../regions/venice-lagoon/region.toml#L56) | `gauges[2]`<br>`channel.slope` | `0.00032` |  |
-| [56](../regions/venice-lagoon/region.toml#L56) | `gauges[2]`<br>`channel.manning_n` | `0.028` |  |
-| [153](../regions/venice-lagoon/region.toml#L153) | `schedule`<br>`hourly.minute` | `42` |  |
-| [153](../regions/venice-lagoon/region.toml#L153) | `schedule`<br>`hourly.skip_hours` | `[2]` |  |
-| [154](../regions/venice-lagoon/region.toml#L154) | `schedule`<br>`nightly.minute` | `42` |  |
-| [154](../regions/venice-lagoon/region.toml#L154) | `schedule`<br>`nightly.hours` | `[2]` |  |
+| [48](../regions/venice-lagoon/region.toml#L48) | `gauges[1]`<br>`catchment.area_km2` | `220.0` |  |
+| [48](../regions/venice-lagoon/region.toml#L48) | `gauges[1]`<br>`catchment.cn_avg` | `76.0` |  |
+| [48](../regions/venice-lagoon/region.toml#L48) | `gauges[1]`<br>`catchment.lag_h` | `7.0` |  |
+| [48](../regions/venice-lagoon/region.toml#L48) | `gauges[1]`<br>`catchment.baseflow_m3_s` | `7.4` |  |
+| [50](../regions/venice-lagoon/region.toml#L50) | `gauges[1]`<br>`channel.width_m` | `18.0` |  |
+| [50](../regions/venice-lagoon/region.toml#L50) | `gauges[1]`<br>`channel.slope` | `0.00032` |  |
+| [50](../regions/venice-lagoon/region.toml#L50) | `gauges[1]`<br>`channel.manning_n` | `0.028` |  |
+| [60](../regions/venice-lagoon/region.toml#L60) | `gauges[2]`<br>`catchment.area_km2` | `285.0` |  |
+| [60](../regions/venice-lagoon/region.toml#L60) | `gauges[2]`<br>`catchment.cn_avg` | `76.0` |  |
+| [60](../regions/venice-lagoon/region.toml#L60) | `gauges[2]`<br>`catchment.lag_h` | `9.0` |  |
+| [60](../regions/venice-lagoon/region.toml#L60) | `gauges[2]`<br>`catchment.baseflow_m3_s` | `8.5` |  |
+| [61](../regions/venice-lagoon/region.toml#L61) | `gauges[2]`<br>`channel.width_m` | `24.0` |  |
+| [61](../regions/venice-lagoon/region.toml#L61) | `gauges[2]`<br>`channel.slope` | `0.00032` |  |
+| [61](../regions/venice-lagoon/region.toml#L61) | `gauges[2]`<br>`channel.manning_n` | `0.028` |  |
+| [71](../regions/venice-lagoon/region.toml#L71) | `stations[1]`<br>`catchment.area_km2` | `165.0` |  |
+| [71](../regions/venice-lagoon/region.toml#L71) | `stations[1]`<br>`catchment.cn_avg` | `74.0` |  |
+| [71](../regions/venice-lagoon/region.toml#L71) | `stations[1]`<br>`catchment.lag_h` | `11.0` |  |
+| [71](../regions/venice-lagoon/region.toml#L71) | `stations[1]`<br>`catchment.baseflow_m3_s` | `6.0` |  |
+| [81](../regions/venice-lagoon/region.toml#L81) | `stations[2]`<br>`catchment.area_km2` | `195.0` |  |
+| [81](../regions/venice-lagoon/region.toml#L81) | `stations[2]`<br>`catchment.cn_avg` | `78.0` |  |
+| [81](../regions/venice-lagoon/region.toml#L81) | `stations[2]`<br>`catchment.lag_h` | `8.0` |  |
+| [81](../regions/venice-lagoon/region.toml#L81) | `stations[2]`<br>`catchment.baseflow_m3_s` | `5.5` |  |
+| [91](../regions/venice-lagoon/region.toml#L91) | `stations[3]`<br>`catchment.area_km2` | `145.0` |  |
+| [91](../regions/venice-lagoon/region.toml#L91) | `stations[3]`<br>`catchment.cn_avg` | `77.0` |  |
+| [91](../regions/venice-lagoon/region.toml#L91) | `stations[3]`<br>`catchment.lag_h` | `8.0` |  |
+| [91](../regions/venice-lagoon/region.toml#L91) | `stations[3]`<br>`catchment.baseflow_m3_s` | `6.5` |  |
+| [91](../regions/venice-lagoon/region.toml#L91) | `stations[3]`<br>`catchment.max_flow_m3_s` | `22.0` |  |
+| [101](../regions/venice-lagoon/region.toml#L101) | `stations[4]`<br>`catchment.area_km2` | `175.0` |  |
+| [101](../regions/venice-lagoon/region.toml#L101) | `stations[4]`<br>`catchment.cn_avg` | `78.0` |  |
+| [101](../regions/venice-lagoon/region.toml#L101) | `stations[4]`<br>`catchment.lag_h` | `10.0` |  |
+| [101](../regions/venice-lagoon/region.toml#L101) | `stations[4]`<br>`catchment.baseflow_m3_s` | `3.0` |  |
+| [113](../regions/venice-lagoon/region.toml#L113) | `stations[5]`<br>`lag_s` | `-300.0` |  |
+| [125](../regions/venice-lagoon/region.toml#L125) | `stations[6]`<br>`lag_s` | `0.0` |  |
+| [137](../regions/venice-lagoon/region.toml#L137) | `stations[7]`<br>`lag_s` | `240.0` |  |
+| [149](../regions/venice-lagoon/region.toml#L149) | `stations[8]`<br>`lag_s` | `480.0` |  |
+| [194](../regions/venice-lagoon/region.toml#L194) | `schedule`<br>`hourly.minute` | `42` |  |
+| [194](../regions/venice-lagoon/region.toml#L194) | `schedule`<br>`hourly.skip_hours` | `[2]` |  |
+| [195](../regions/venice-lagoon/region.toml#L195) | `schedule`<br>`nightly.minute` | `42` |  |
+| [195](../regions/venice-lagoon/region.toml#L195) | `schedule`<br>`nightly.hours` | `[2]` |  |
 
 ### tidal.toml
 
@@ -3527,20 +3556,20 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/experiment.py:86](../python/fdmr_runner/experiment.py#L86) | `MIN_STEPS` | `72` | of 96 a day: 18 hours |
 | [python/fdmr_runner/experiment.py:486](../python/fdmr_runner/experiment.py#L486) | `LOWEST_LEAD_DAYS` | `5` | HYDRO's start before the forced tide's lowest water: its stage settles in a few tides |
 | [python/fdmr_runner/experiment.py:487](../python/fdmr_runner/experiment.py#L487) | `LOWEST_AFTER_DAYS` | `2` |  |
-| [python/fdmr_runner/fetch.py:84](../python/fdmr_runner/fetch.py#L84) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/fetch.py:90](../python/fdmr_runner/fetch.py#L90) | `MIN_FRESH_S` | `2 * 3600` | an hourly source is not asked again within this, whatever --fresh says |
-| [python/fdmr_runner/fetch.py:91](../python/fdmr_runner/fetch.py#L91) | `ARCHIVE_EVERY_S` | `20 * 3600` | a source updated about daily is asked at most this often |
-| [python/fdmr_runner/fetch.py:92](../python/fdmr_runner/fetch.py#L92) | `OBSERVED_DAYS` | `21` | the map's and the Bay's stations: the last three weeks |
-| [python/fdmr_runner/fetch.py:93](../python/fdmr_runner/fetch.py#L93) | `TIDE_LEVEL_DAYS` | `35` | a tide gauge's levels: 30 days of tide residual, and some |
-| [python/fdmr_runner/fetch.py:94](../python/fdmr_runner/fetch.py#L94) | `SWOT_EVERY_S` | `12 * 3600` | SWOT's passes come days apart: asked at most twice a day |
-| [python/fdmr_runner/fetch.py:95](../python/fdmr_runner/fetch.py#L95) | `SWOT_DAYS` | `60` |  |
-| [python/fdmr_runner/fetch.py:96](../python/fdmr_runner/fetch.py#L96) | `LAND_DAYS` | `14` | soil moisture, rain and snowmelt: the last fortnight |
-| [python/fdmr_runner/fetch.py:97](../python/fdmr_runner/fetch.py#L97) | `VIRTUAL_DAYS` | `40` | the virtual gauges' catchments: the Delta's 28 days back and a day, and their runoff's spin-up (fdmr_runner.virtual) |
-| [python/fdmr_runner/fetch.py:98](../python/fdmr_runner/fetch.py#L98) | `OPENET_DAYS` | `60` |  |
-| [python/fdmr_runner/fetch.py:99](../python/fdmr_runner/fetch.py#L99) | `SEA_LEVEL_DAYS` | `40` |  |
-| [python/fdmr_runner/fetch.py:100](../python/fdmr_runner/fetch.py#L100) | `SEA_LEVEL_ASK_DAYS` | `10` | the server refuses a longer window over a box |
-| [python/fdmr_runner/fetch.py:101](../python/fdmr_runner/fetch.py#L101) | `NWS_OBSERVED_DAYS` | `7` | the Weather Service's observations: its last week |
-| [python/fdmr_runner/fetch.py:102](../python/fdmr_runner/fetch.py#L102) | `OFS_STATION_DAYS` | `8` | a model's levels at its stations: the network's checks look back 7 days (network_run.CHECK_DAYS) |
+| [python/fdmr_runner/fetch.py:86](../python/fdmr_runner/fetch.py#L86) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/fetch.py:92](../python/fdmr_runner/fetch.py#L92) | `MIN_FRESH_S` | `2 * 3600` | an hourly source is not asked again within this, whatever --fresh says |
+| [python/fdmr_runner/fetch.py:93](../python/fdmr_runner/fetch.py#L93) | `ARCHIVE_EVERY_S` | `20 * 3600` | a source updated about daily is asked at most this often |
+| [python/fdmr_runner/fetch.py:94](../python/fdmr_runner/fetch.py#L94) | `OBSERVED_DAYS` | `21` | the map's and the Bay's stations: the last three weeks |
+| [python/fdmr_runner/fetch.py:95](../python/fdmr_runner/fetch.py#L95) | `TIDE_LEVEL_DAYS` | `35` | a tide gauge's levels: 30 days of tide residual, and some |
+| [python/fdmr_runner/fetch.py:96](../python/fdmr_runner/fetch.py#L96) | `SWOT_EVERY_S` | `12 * 3600` | SWOT's passes come days apart: asked at most twice a day |
+| [python/fdmr_runner/fetch.py:97](../python/fdmr_runner/fetch.py#L97) | `SWOT_DAYS` | `60` |  |
+| [python/fdmr_runner/fetch.py:98](../python/fdmr_runner/fetch.py#L98) | `LAND_DAYS` | `14` | soil moisture, rain and snowmelt: the last fortnight |
+| [python/fdmr_runner/fetch.py:99](../python/fdmr_runner/fetch.py#L99) | `VIRTUAL_DAYS` | `40` | the virtual gauges' catchments: the Delta's 28 days back and a day, and their runoff's spin-up (fdmr_runner.virtual) |
+| [python/fdmr_runner/fetch.py:100](../python/fdmr_runner/fetch.py#L100) | `OPENET_DAYS` | `60` |  |
+| [python/fdmr_runner/fetch.py:101](../python/fdmr_runner/fetch.py#L101) | `SEA_LEVEL_DAYS` | `40` |  |
+| [python/fdmr_runner/fetch.py:102](../python/fdmr_runner/fetch.py#L102) | `SEA_LEVEL_ASK_DAYS` | `10` | the server refuses a longer window over a box |
+| [python/fdmr_runner/fetch.py:103](../python/fdmr_runner/fetch.py#L103) | `NWS_OBSERVED_DAYS` | `7` | the Weather Service's observations: its last week |
+| [python/fdmr_runner/fetch.py:104](../python/fdmr_runner/fetch.py#L104) | `OFS_STATION_DAYS` | `8` | a model's levels at its stations: the network's checks look back 7 days (network_run.CHECK_DAYS) |
 | [python/fdmr_runner/flood.py:48](../python/fdmr_runner/flood.py#L48) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
 | [python/fdmr_runner/flood.py:50](../python/fdmr_runner/flood.py#L50) | `STRETCH_M` | `5000.0` | m along the water a gauge's stages stand for, nearest gauge first (FDMR's choice, listed on the assumptions page) |
 | [python/fdmr_runner/flood.py:51](../python/fdmr_runner/flood.py#L51) | `DATUM_CHECK_M` | `0.3` | m: a gauge's stated datum is used on a level reach only if its observed stage, so put, is within this of the model's mean level (FDMR's choice: three times the model's mean misses at gauges on its own datum, 0.1 m or less, 29 Nov 2026) |

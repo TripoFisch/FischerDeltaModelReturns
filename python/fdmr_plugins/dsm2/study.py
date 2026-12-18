@@ -689,10 +689,14 @@ class ReferenceYear:
         return self._regular[key]
 
     def same_days(self, s: Regular, t0: int, n: int) -> list[float | None]:
-        """`n` steps from t0, copied from the same calendar times in the reference year."""
+        """`n` steps from t0, copied from the same calendar intervals in the reference year.
+        Each DSS regular value is stamped at the end of its interval `[t - step, t]`,
+        so mapping the interval start `t - step` keeps `31DEC 2400` (`01JAN 00:00` PST)
+        on `31DEC` of `self.year` instead of wrapping to `j = -1`."""
         out = []
         for i in range(n):
-            j = (same_day_in(self.year, t0 + i * s.step) - s.t0) // s.step
+            ref_end = same_day_in(self.year, t0 + i * s.step - s.step) + s.step
+            j = (ref_end - s.t0) // s.step
             out.append(s.values[j] if 0 <= j < len(s.values) else None)
         return out
 

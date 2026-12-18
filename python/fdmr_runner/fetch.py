@@ -53,6 +53,8 @@ from fdmr_adapters.cpc import CpcAdapter
 from fdmr_adapters.cwms import SOURCE as CWMS
 from fdmr_adapters.cwms import CwmsAdapter
 from fdmr_adapters.ecostress import EcostressAdapter, LandAsk
+from fdmr_adapters.ispra import SOURCE as ISPRA
+from fdmr_adapters.ispra import IspraAdapter
 from fdmr_adapters.ndbc import SOURCE as NDBC
 from fdmr_adapters.ndbc import NdbcAdapter
 from fdmr_adapters.noaa_ofs_stations import SOURCE as OFS_STATIONS
@@ -109,6 +111,7 @@ HOSTS = {"cdec": "cdec.water.ca.gov", "noaa": "tidesandcurrents.noaa.gov", "nws"
          "ecostress": "earthdata", "opera": "earthdata", "smap": "earthdata", "swot": "earthdata",
          "openet": "openet", "snodas": "nsidc", "cpc": "cpc.ncep.noaa.gov", "usace": "usace",
          "usbr-cvo": "usbr.gov", "cnrfc": "cnrfc.noaa.gov", "rws": "rijkswaterstaat",
+         "ispra": "ioc-sealevelmonitoring.org",
          "cwms": "cwms-data.usace.army.mil", "ofs": "noaa-nos-ofs-pds.s3.amazonaws.com"}
 
 
@@ -802,6 +805,61 @@ def plan_rws(r: Run) -> None:
             r.attempt(f"rws {st['site']} {q} forecast", lambda st=st, q=q: rws.fetch(st["site"], q, int(r.now) - 3 * 3600, int(r.now) + 3 * DAY, forecast=True))
 
 
+def plan_ispra(r: Run) -> None:
+    """Coastal sea-level, wind, and catchment runoff stations configured under
+    the ISPRA source: exterior stations with an `ioc_code` fetch live IOC
+    radar observations (deduplicated through one shared adapter instance) and
+    build harmonic plus subtidal surge forecasts; stations with `catchment`
+    route hourly precipitation. Interior stations without `ioc_code` are left
+    untouched."""
+    if not r.gauges_too:
+        return
+    live = [dict(s) for s in r.region.stations if s["source"] == ISPRA]
+    seen = {s["site"] for s in live}
+    for g in r.region.gauges:
+        if g.source != ISPRA or g.site in seen:
+            continue
+        live.append({
+            "source": g.source,
+            "site": g.site,
+            "quantities": [g.parameter],
+            "forecasts": [g.parameter] if g.forecast and g.forecast.get("source") == ISPRA else [],
+            "lon": g.lon,
+            "lat": g.lat,
+            "catchment": g.catchment,
+            "also_sites": g.also_sites or [],
+        })
+    if not live:
+        return
+    ispra = IspraAdapter(r.store)
+    for st in live:
+        site = st["site"]
+        qs = set(st.get("quantities", []))
+        fcs = set(st.get("forecasts", []))
+        lon, lat = st.get("lon"), st.get("lat")
+        if "water_level" in qs and st.get("ioc_code"):
+            f0 = window(r.store.coverage(ISPRA, site, "water_level"), r.start, after=-1800)
+            lag_s = float(st.get("lag_s", 0.0))
+            ioc_code = st["ioc_code"]
+            r.attempt(f"ispra {site} water_level",
+                      lambda site=site, ioc_code=ioc_code, f0=f0, lag_s=lag_s: ispra.fetch_water_level(site, ioc_code, int(f0), int(r.now), lag_s=lag_s))
+            if "water_level" in fcs:
+                r.attempt(f"ispra {site} water_level forecast",
+                          lambda site=site, lon=lon, lat=lat: ispra.fetch_water_level_forecast(site, lon, lat, int(r.now)))
+        if "wind_speed" in qs and lon is not None and lat is not None:
+            f0 = window(r.store.coverage(ISPRA, site, "wind_speed"), r.start, after=-3600)
+            r.attempt(f"ispra {site} wind",
+                      lambda site=site, lon=lon, lat=lat, f0=f0: ispra.fetch_wind(site, float(lon), float(lat), int(f0), int(r.now)))
+        if "discharge" in qs and st.get("catchment") and lon is not None and lat is not None:
+            f0 = window(r.store.coverage(ISPRA, site, "discharge"), r.start, after=-3600)
+            catchment = dict(st["catchment"])
+            also = tuple(st.get("also_sites") or ())
+            want_fc = "discharge" in fcs
+            r.attempt(f"ispra {site} discharge",
+                      lambda site=site, lon=lon, lat=lat, catchment=catchment, f0=f0, want_fc=want_fc, also=also:
+                      ispra.fetch_discharge(site, float(lon), float(lat), catchment, int(f0), int(r.now), forecast=want_fc, also_sites=also))
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("region")
@@ -833,6 +891,7 @@ def main(argv: list[str] | None = None) -> int:
     plan_depletion(r)
     plan_forecasts(r)
     plan_rws(r)
+    plan_ispra(r)
     took = r.run()
     print("by host: " + ", ".join(f"{h} {len(j)}" for h, j in sorted(r.queues.items(), key=lambda kv: -len(kv[1])))
           + f"; {took:.0f} s", flush=True)
