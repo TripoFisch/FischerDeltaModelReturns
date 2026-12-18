@@ -24,25 +24,25 @@ rivers = { "palude-cona" = { value = 35 }, "silone-sile" = { value = 32 }, "osel
 id = "lido-treporti-sea"   # 1: Adriatic outside Lido-Treporti northern barrier array
 lon = 12.44218
 lat = 45.43131
-stage = { source = "ispra", site = "LIDO_DIGA_SUD" }
+stage = { source = "ispra", site = "LIDO_DIGA_SUD", forecast = true }
 
 [[junctions]]
 id = "lido-sannicolo-sea"   # 2: Adriatic outside Lido-San Nicolo southern barrier array
 lon = 12.4350
 lat = 45.4210
-stage = { source = "ispra", site = "LIDO_DIGA_SUD" }
+stage = { source = "ispra", site = "LIDO_DIGA_SUD", forecast = true }
 
 [[junctions]]
 id = "malamocco-sea"   # 3: Adriatic outside Bocca di Malamocco MOSE barrier
 lon = 12.3380
 lat = 45.3340
-stage = { source = "ispra", site = "MALAMOCCO_DIGA_NORD" }
+stage = { source = "ispra", site = "MALAMOCCO_DIGA_NORD", forecast = true }
 
 [[junctions]]
 id = "chioggia-sea"   # 4: Adriatic outside Bocca di Chioggia MOSE barrier
 lon = 12.3120
 lat = 45.2320
-stage = { source = "ispra", site = "CHIOGGIA_DIGA_SUD" }
+stage = { source = "ispra", site = "CHIOGGIA_DIGA_SUD", forecast = true }
 
 # ---- Lagoon-Side MOSE Barrier Heads ----
 [[junctions]]
