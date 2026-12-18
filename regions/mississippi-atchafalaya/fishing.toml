@@ -1,0 +1,11 @@
+[gulf_red_drum]
+kind = "target"
+name = "Red drum / redfish (Sciaenops ocellatus)"
+status = "LDWF recreational slot and bag limits apply."
+reaches = ["tidal"]
+default_legal_mode = "open_retention"
+monthly_season = [0.60, 0.55, 0.65, 0.80, 0.90, 0.95, 0.95, 0.95, 1.00, 1.00, 0.90, 0.70]
+closed_months = []
+migration_months = [9, 10, 11]
+temperature_bands = [{ below = 12.0, score = 0.55 }, { below = 28.0, score = 1.0 }, { below = 99.0, score = 0.65 }]
+salinity_bands = [{ below = 2.0, score = 0.50, score_in_migration = 0.50 }, { below = 35.0, score = 1.0, score_in_migration = 1.0 }, { below = 99.0, score = 0.75, score_in_migration = 0.75 }]

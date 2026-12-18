@@ -1,0 +1,32 @@
+[block]
+id = "mad"
+type = "river-reach"
+contract = "0.1"
+dims = 1
+reach = "mad"
+
+[block.laws]
+flow = "gauge-blend-lag-route"
+channel = "wide-channel-uniform-flow"
+"travel-time" = "measured-release-waves"
+dispersion = "cross-channel-shear"
+release = "held-or-rule"
+particles = "advection-random-walk"
+decay = "first-order"
+vertical = "well-mixed"
+
+[[block.port]]
+id = "release"
+joins = "boundary:inflow:usgs-11481000"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge"]
+note = "Mad River near Arcata."
+
+[[block.port]]
+id = "mouth"
+joins = "tidal:node:7"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["discharge", "parcels"]
+note = "Mad River Slough overflow/estuarine connection to Arcata Bay."

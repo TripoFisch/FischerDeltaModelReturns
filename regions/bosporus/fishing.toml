@@ -1,0 +1,11 @@
+[atlantic_bonito]
+kind = "target"
+name = "Atlantic bonito (Sarda sarda / palamut — seasonal strait migration)"
+status = "Turkish Ministry of Agriculture seasonal size & catch rules apply."
+reaches = ["tidal"]
+default_legal_mode = "open_retention"
+monthly_season = [0.20, 0.15, 0.30, 0.55, 0.65, 0.50, 0.45, 0.70, 1.00, 1.00, 0.85, 0.45]
+closed_months = [4, 5, 6, 7]
+migration_months = [9, 10, 11]
+temperature_bands = [{ below = 10.0, score = 0.30 }, { below = 22.0, score = 1.0 }, { below = 99.0, score = 0.60 }]
+salinity_bands = [{ below = 14.0, score = 0.55, score_in_migration = 0.60 }, { below = 39.5, score = 1.0, score_in_migration = 1.0 }, { below = 99.0, score = 0.80, score_in_migration = 0.80 }]

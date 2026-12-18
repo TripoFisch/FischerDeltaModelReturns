@@ -160,7 +160,9 @@ def step_benthic_filter(
         theta = 1.05
     tf = theta ** (float(water_temp_c) - 20.0)
     ke = max(clean_params.get("ke_per_day_20c", 0.03), 1e-5) * tf
-    half_life = math.log(2.0) / ke
+    g_som = max(clean_params.get("somatic_growth_per_day", 0.0), 0.0)
+    k_eff = ke + g_som
+    half_life = math.log(2.0) / k_eff
 
     submergence = min(max(1.0 - min(max(float(air_exposure_hours_24h), 0.0), 24.0) / 24.0, 0.0), 1.0)
     s_min = clean_params.get("salinity_min_psu", 0.0)
@@ -192,14 +194,14 @@ def step_benthic_filter(
 
     c0 = max(float(tissue_ug_g_dry), 0.0)
     if dt > 0.0:
-        decay = math.exp(-ke * dt)
-        c_ss = influx / ke
+        decay = math.exp(-k_eff * dt)
+        c_ss = influx / k_eff
         c_new = max(c_ss + (c0 - c_ss) * decay, 0.0)
     else:
         c_new = c0
 
     crit = float(criterion_ug_g_dry)
-    clear_days = math.log(c_new / crit) / ke if crit > 0.0 and c_new > crit else 0.0
+    clear_days = math.log(c_new / crit) / k_eff if crit > 0.0 and c_new > crit else 0.0
     biodeposit = cr_areal * ssc * 0.85
 
     return {

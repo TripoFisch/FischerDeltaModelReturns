@@ -1,0 +1,134 @@
+# Lower Mississippi-Atchafalaya Delta (Old River Control / Simmesport / Baton Rouge
+# to Lake Pontchartrain, Birdsfoot Passes & Atchafalaya Bay):
+# Sturgeon's eighth live region. Datum: NAVD88 throughout.
+
+id = "mississippi-atchafalaya"
+name = "Lower Mississippi-Atchafalaya Delta (Old River to the Gulf)"
+timezone = "America/Chicago"
+gauge_source = "usgs"
+
+[initial_view]
+lon = -90.4200
+lat = 29.8800
+zoom = 8.4
+
+[basemap]
+bbox = [-92.05, 28.80, -88.80, 31.22]
+maxzoom = 13
+
+[[reaches]]
+id = "mississippi_head"
+name = "Lower Mississippi Approach, Old River Control to Baton Rouge"
+kind = "river-routing"
+mouth = [-91.19108, 30.44512]
+bed_slope = 4.5e-5
+certainty = { solid_days = 2, floor = 0.2 }
+maths = { channel = "wide-channel-uniform-flow" }
+
+[[reaches]]
+id = "tidal"
+name = "Lower Mississippi, Bonnet Carre, Lake Pontchartrain, Rigolets, Atchafalaya Basin, Wax Lake & Birdsfoot Passes"
+kind = "1d-tidal-network"
+network = "tidal"
+certainty = { solid_days = 2, floor = 0.2 }
+maths = { flow = "saint-venant-preissmann", salinity = "network-advection-dispersion", "salinity-from-chloride" = "knudsen-chlorinity" }
+parts = ["flow", "salinity", "salinity-from-chloride", "particles", "decay"]
+
+[[gauges]]
+reach = "mississippi_head"
+site = "07374000"
+name = "Mississippi River at Baton Rouge, LA"
+role = "release"
+channel = { width_m = 820.0, slope = 4.5e-5, manning_n = 0.025 }
+
+[[stations]]
+source = "usgs"
+site = "07374000"
+name = "Mississippi River at Baton Rouge, LA"
+quantities = ["discharge"]
+
+[[stations]]
+source = "usgs"
+site = "07374525"
+name = "Mississippi River at Belle Chasse, LA"
+quantities = ["discharge"]
+
+[[stations]]
+source = "usgs"
+site = "07381490"
+name = "Atchafalaya River at Simmesport, LA"
+quantities = ["discharge"]
+
+[[stations]]
+source = "usgs"
+site = "07381590"
+name = "Wax Lake Outlet at Calumet, LA"
+quantities = ["discharge"]
+
+[[stations]]
+source = "usgs"
+site = "07381600"
+name = "Lower Atchafalaya River at Morgan City, LA"
+quantities = ["discharge"]
+
+[[stations]]
+source = "noaa-tides"
+site = "8760922"
+name = "Pilots Station East, Southwest Pass, LA"
+quantities = ["water_level", "tide_prediction"]
+datum = "NAVD"
+api_datum = "MSL"
+datum_offset_m = 0.14
+
+[[stations]]
+source = "noaa-tides"
+site = "8761724"
+name = "Grand Isle, LA"
+quantities = ["water_level", "tide_prediction"]
+datum = "NAVD"
+api_datum = "MSL"
+datum_offset_m = 0.12
+
+[[stations]]
+source = "noaa-tides"
+site = "8761927"
+name = "New Canal Station, Lake Pontchartrain, LA"
+quantities = ["water_level"]
+datum = "NAVD"
+api_datum = "MSL"
+datum_offset_m = 0.13
+
+[[stations]]
+source = "noaa-tides"
+site = "8764227"
+name = "LAWMA, Amerada Pass, Atchafalaya Bay, LA"
+quantities = ["water_level", "tide_prediction"]
+datum = "NAVD"
+api_datum = "MSL"
+datum_offset_m = 0.15
+
+[[stations]]
+source = "noaa-tides"
+site = "8761305"
+name = "Shell Beach, Lake Borgne, LA"
+quantities = ["water_level", "tide_prediction"]
+datum = "NAVD"
+api_datum = "MSL"
+datum_offset_m = 0.14
+
+[[handoffs]]
+from = "mississippi_head"
+to = "tidal"
+at = "Mississippi River at Baton Rouge (below Old River 70/30 latitude split)"
+junction = "baton-rouge"
+node = 1
+
+[guard]
+words = [
+  "Atchafalaya", "Bonnet Carre", "Morganza", "Simmesport", "Pontchartrain",
+  "Rigolets", "Chef Menteur", "Belle Chasse", "Wax Lake", "Southwest Pass", "Plaquemines",
+]
+
+[schedule]
+hourly = { minute = 6, skip_hours = [3] }
+nightly = { minute = 6, hours = [3] }

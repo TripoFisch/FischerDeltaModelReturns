@@ -1511,7 +1511,7 @@ Used in:
 - `crates/fdmr-math/src/biology.rs:327`: released if full biomass (`state == 1.0`) decays in place after chemical herbicide spraying (ref:chapra1997).
 - `crates/fdmr-math/src/biology.rs:632`: dumping the dead organic biomass as an acute BOD pulse into dissolved oxygen (ref:chapra1997).
 - `crates/fdmr-math/src/biology.rs:1070`: `ref:presser2013se`, `ref:chapra1997`): species- and place-blind.
-- `crates/fdmr-math/src/biology.rs:1115`: benthic filter feeder (`ref:presser2013se`, `ref:chapra1997`).
+- `crates/fdmr-math/src/biology.rs:1117`: benthic filter feeder (`ref:presser2013se`, `ref:chapra1997`).
 - `crates/fdmr-math/src/fate.rs:26`: Chapra 1997, ref:chapra1997);
 - `crates/fdmr-math/src/fate.rs:30`: Chapra 1997 Lecture 21, ref:chapra1997), reaeration by O'Connor and
 - `crates/fdmr-math/src/fate.rs:595`: Streeter-Phelps sag over the step (`sag`; Chapra 1997, ref:chapra1997).
@@ -2312,6 +2312,18 @@ Used in:
 - `python/fdmr_plugins/river_routing/fields.py:146`: scales, 1.8 U l^2 / (r u*) (Fischer 1966, ref:fischer1966, eq. 57: Taylor's
 - `tools/validation/maryland_dye/simulate.py:12`: Elder's 0.23 d u* (ref:fischer1966), the law before #145, so every release is
 
+## fischer1967_asce
+
+Fischer, H. B. (1967). The mechanics of dispersion in natural streams. Journal of the Hydraulics Division, ASCE 93(HY6), 187-216. https://doi.org/10.1061/JYCEAJ.0001706
+
+*Demonstrates why transverse velocity shear across real river cross-sections produces longitudinal dispersion coefficients one to two orders of magnitude larger than Elder's (1959) vertical-shear formula.*
+
+Checked: ASCE record and dispersion integral formulation verified, 18 Dec 2026
+
+Used in:
+
+- `docs/release-2.0.0.md:25`: Godfrey & Frederick (1970) 5-stream comparison (`ref:godfrey1970_pp433k`, `ref:fischer1967_asce`: `Copper Creek VA`, `Clinch River TN`, `Powell River TN`, `Coachella Canal CA`, `Atrisco Feeder Canal N
+
 ## fischer1968_pp582a
 
 Fischer, H. B. (1968). Methods for predicting dispersion coefficients in natural streams, with applications to lower reaches of the Green and Duwamish Rivers, Washington. U.S. Geological Survey Professional Paper 582-A, U.S. Government Printing Office, Washington. https://doi.org/10.3133/pp582A
@@ -2381,6 +2393,18 @@ Used in:
 - `docs/design/salt-wedge.md:182`: | `entrainment-velocity` | w_e = E \|Δu\| | E fitted; the Duwamish's w_e was 9e-6 to 3e-5 m/s (Part II, p. 17) | ref:fischer1975pp917 |
 - `docs/design/salt-wedge.md:663`: ref:fischer1975pp917: Fischer (Part I) and Stoner, Haushild and McConnell (Part II), 1975, USGS Professional Paper 917.
 
+## fischer1982_humboldt
+
+Fischer, H. B., and Smith, E. H. (1982). Analysis and interpretation of the dye concentration data gathered in Humboldt Bay. Hugo B. Fischer, Inc., Cadet Hand Library Edmund H. Smith Collection, item 6121, shelf mark Smith GC 309 U6 A63 1982. https://marinescience.ucdavis.edu/sites/g/files/dgvnsk9221/files/inline-files/CHL_Smith_Catalog.pdf#page=7
+
+*Cataloged Humboldt Bay dye-study report establishing Hugo B. Fischer's field interpretation of tidal-prism flushing between Arcata (North) Bay and South Bay.*
+
+Checked: Cadet Hand Library catalog entry p. 7 verified, 18 Dec 2026
+
+Used in:
+
+- `docs/release-2.0.0.md:13`: Region `#7` · Humboldt Bay, Eel & Mad Rivers (`regions/humboldt-bay/`):** Hugo B. Fischer's 1982 dye-study estuary (`ref:fischer1982_humboldt`) — `11` channels, `2` intertidal+subtidal pools (`arcata-
+
 ## fischer1979
 
 Fischer, H. B., List, E. J., Koh, R. C. Y., Imberger, J., and Brooks, N. H. (1979). Mixing in Inland and Coastal Waters. Academic Press, New York. ISBN 0-12-258150-4. https://doi.org/10.1016/C2009-0-22051-4
@@ -2390,7 +2414,7 @@ Checked: Crossref record of the DOI (title, 1979); Open Library ISBN record, 26 
 Used in:
 
 - `contract/x-confluence.toml:6`: throttled by Munk-Anderson bulk Richardson damping (ref:fischer1979,
-- `crates/fdmr-compute/src/mesh/mod.rs:153`: Exchanges vertically across Surface / Mean / Bed views by turbulent mixing ε_v = 0.067 H u* (ref:fischer1979).
+- `crates/fdmr-compute/src/mesh/mod.rs:153`: Exchanges vertically across Surface / Mean / Bed views by turbulent mixing `ε_v` = 0.067 H u* (ref:fischer1979).
 - `crates/fdmr-compute/src/mesh/mod.rs:568`: 1979, ref:fischer1979) whenever layered views cover the time. When no
 - `crates/fdmr-compute/src/mesh/mod.rs:1300`: Fischer et al. (1979, ref:fischer1979) depth-mean vertical eddy diffusivity ε_v = 0.067 H u*.
 - `crates/fdmr-compute/src/network/banks.rs:104`: lateral mixing 0.6 d u* (Fischer et al. 1979, ref:fischer1979), u* by
@@ -2403,7 +2427,7 @@ Used in:
 - `crates/fdmr-math/src/fate.rs:36`: (`bank_meeting_rate`; Fischer et al. 1979, ref:fischer1979).
 - `crates/fdmr-math/src/fate.rs:906`: channels, 0.6 d u* (ref:fischer1979, `transverse_mixing`).
 - `crates/fdmr-math/src/fate.rs:916`: 1979, section 5.1, ref:fischer1979), `d` the depth, m, `u_star` the shear
-- `crates/fdmr-math/src/layered.rs:2253`: Fischer `E_t = alpha * h * u_*` (`ref:fischer1979`), Munk-Anderson Richardson damping
+- `crates/fdmr-math/src/layered.rs:2385`: Fischer `E_t = alpha * h * u_*` (`ref:fischer1979`), Munk-Anderson Richardson damping
 - `crates/fdmr-math/src/tidal_storage.rs:158`: (m²; `#289`, `ref:boon1975`, `ref:fischer1979`), weighting open-water shoal
 - `python/fdmr_plugins/fvcom/mesh.py:462`: ELDER = 5.93  # Elder's K = 5.93 H u* (Elder 1959, ref:elder1959; Fischer et al. 1979, ref:fischer1979)
 - `python/fdmr_plugins/fvcom/mesh.py:463`: DRAG = 0.0025  # bed drag coefficient Cd, u* = sqrt(Cd) |u| (Fischer et al. 1979, ref:fischer1979)
@@ -2524,6 +2548,18 @@ Used in:
 
 - `regions/rhine-meuse/region.toml:56`: Gensen et al. 2022, ref:gensen2022) is not represented; the groyne fields'
 
+## godfrey1970_pp433k
+
+Godfrey, R. G., and Frederick, B. J. (1970). Stream dispersion at selected sites. U.S. Geological Survey Professional Paper 433-K, U.S. Government Printing Office, Washington. https://doi.org/10.3133/pp433K
+
+*Radioisotope dye dispersion surveys across natural streams and canals (Copper Creek VA, Clinch River TN, Powell River TN, Coachella Canal CA, Atrisco Feeder Canal NM) used by Fischer (1967, 1968) to validate transverse-shear longitudinal dispersion.*
+
+Checked: USGS Professional Paper 433-K site hydraulic parameters and observed K values verified, 18 Dec 2026
+
+Used in:
+
+- `docs/release-2.0.0.md:25`: Godfrey & Frederick (1970) 5-stream comparison (`ref:godfrey1970_pp433k`, `ref:fischer1967_asce`: `Copper Creek VA`, `Clinch River TN`, `Powell River TN`, `Coachella Canal CA`, `Atrisco Feeder Canal N
+
 ## godin1972
 
 Godin, G. (1972). The Analysis of Tides. University of Toronto Press, Toronto and Buffalo; xxi + 264 pp.. ISBN 0-8020-1747-9. https://openlibrary.org/isbn/0802017479
@@ -2622,9 +2658,9 @@ Used in:
 - `crates/fdmr-math/src/biology.rs:128`: reaeration (`#278`, `ref:chapra2008qual2k`, `ref:guimaraes2000`).
 - `crates/fdmr-math/src/biology.rs:330`: `#278`, `ref:chapra2008qual2k`, `ref:guimaraes2000`).
 - `crates/fdmr-math/src/fate.rs:309`: `ref:ullrich2001`; Guimaraes et al. 2000, `ref:guimaraes2000`).
-- `crates/fdmr-py/src/lib.rs:2732`: `(water_temp_c, do_mg_l, dt_s)` (`#278`, `ref:ullrich2001`, `ref:guimaraes2000`).
+- `crates/fdmr-py/src/lib.rs:2746`: `(water_temp_c, do_mg_l, dt_s)` (`#278`, `ref:ullrich2001`, `ref:guimaraes2000`).
 - `python/fdmr_plugins/biology/biofilters.py:22`: `Hg -> MeHg` methylation export (`#278`, ref:ullrich2001, ref:guimaraes2000).
-- `python/fdmr_plugins/biology/biofilters.py:238`: below 2 mg O2/L (ref:ullrich2001, ref:guimaraes2000).
+- `python/fdmr_plugins/biology/biofilters.py:240`: below 2 mg O2/L (ref:ullrich2001, ref:guimaraes2000).
 - `python/fdmr_plugins/registry.py:446`: "(ref:epa2001mehg), the share methylated from the region or anaerobic hypoxia transformation below 2 mg O2/L (#278, ref:ullrich2001, ref:guimaraes2000), and any stricter objective the region's; "
 - `substances/substances.toml:328`: sources = ["ref:allison2005", "ref:epa2001mehg", "ref:ullrich2001", "ref:guimaraes2000"]
 - `substances/substances.toml:334`: k20_anoxic_per_day = { value = 0.015, source = "ref:guimaraes2000" }
@@ -3033,7 +3069,7 @@ Checked: Full text read (open access), pp. 5 and 17, 29 Nov 2026
 Used in:
 
 - `python/fdmr_plugins/biology/biofilters.py:21`: ref:kadlec2016), paired honestly with warm stagnant anoxic `DO` drawdown and
-- `python/fdmr_plugins/biology/biofilters.py:236`: Uses Kadlec & Wallace (2009, 2016; ref:kadlec2009, ref:kadlec2016) areal uptake scaled by
+- `python/fdmr_plugins/biology/biofilters.py:238`: Uses Kadlec & Wallace (2009, 2016; ref:kadlec2009, ref:kadlec2016) areal uptake scaled by
 - `regions/columbia/biofilters.toml:114`: Wetland phosphorus areal uptake rate at 20 C, m/yr (Kadlec 2016, ref:kadlec2016).
 - `regions/columbia/biofilters.toml:116`: Temperature factor for wetland phosphorus removal (ref:kadlec2016).
 - `regions/ny-harbor/biofilters.toml:116`: Wetland phosphorus areal uptake rate at 20 C, m/yr (ref:kadlec2016).
@@ -3059,7 +3095,7 @@ Used in:
 
 - `crates/fdmr-math/src/fate.rs:184`: 2009, ref:kadlec2009). 0 where it is not taken up.
 - `python/fdmr_plugins/biology/biofilters.py:20`: + seasonal biomass & temperature-scaled rhizosphere nutrient uptake (ref:kadlec2009,
-- `python/fdmr_plugins/biology/biofilters.py:236`: Uses Kadlec & Wallace (2009, 2016; ref:kadlec2009, ref:kadlec2016) areal uptake scaled by
+- `python/fdmr_plugins/biology/biofilters.py:238`: Uses Kadlec & Wallace (2009, 2016; ref:kadlec2009, ref:kadlec2016) areal uptake scaled by
 - `python/fdmr_plugins/registry.py:239`: "(ref:kadlec2009); each substance's rate and theta in substances/substances.toml",
 - `regions/columbia/biofilters.toml:110`: Wetland oxidized-nitrogen areal uptake rate at 20 C, m/yr (Kadlec and Wallace 2009, ref:kadlec2009).
 - `regions/columbia/biofilters.toml:112`: Temperature factor for wetland nitrate removal (ref:kadlec2009).
@@ -3807,8 +3843,8 @@ Used in:
 - `crates/fdmr-math/src/confluence.rs:64`: Munk–Anderson density-braked transverse diffusivity (m²/s; `ref:munk1948`):
 - `crates/fdmr-math/src/dispersion.rs:161`: `ref_strait_depth_m > 0` (`#289`, `ref:fischer1972`, `ref:munk1948`).
 - `crates/fdmr-math/src/dispersion.rs:181`: `s_fresh` (`#289`, `ref:fischer1972`, `ref:munk1948`) using its exact
-- `crates/fdmr-math/src/layered.rs:657`: Convenience toggle delegating to `set_ri_damping` (`#289`, `ref:munk1948`).
-- `crates/fdmr-math/src/layered.rs:2254`: `E_eff = E_t * (1 + beta * Ri)^(-n_exp)` (`ref:munk1948`) with `Ri = g' * h / u_*^2`
+- `crates/fdmr-math/src/layered.rs:719`: Convenience toggle delegating to `set_ri_damping` (`#289`, `ref:munk1948`).
+- `crates/fdmr-math/src/layered.rs:2386`: `E_eff = E_t * (1 + beta * Ri)^(-n_exp)` (`ref:munk1948`) with `Ri = g' * h / u_*^2`
 
 ## nash1970
 
@@ -4787,6 +4823,18 @@ Used in:
 - `tools/validation/flooded_ground/check.py:16`: (ref:opera_dswx_s1; fetch_water.py, run where the Earthdata token is), each
 - `tools/validation/flooded_ground/fetch_water.py:4`: NASA JPL's OPERA DSWx-S1 (ref:opera_dswx_s1; fdmr_adapters.opera, #14), 30 m,
 
+## ozsoy2001_bosporus
+
+Ozsoy, E., Di Iorio, D., Gregg, M. C., and Backhaus, J. O. (2001). Mixing in the Bosphorus Strait and the high-salinity dense water outflow into the Black Sea. Journal of Marine Systems 31(1-3), 99-135. https://doi.org/10.1016/S0924-7963(01)00049-5
+
+*Two-layer hydraulic control, northern (-60 m) and southern (-32.5 m) sills, Kandilli-Bebek narrows constriction, and Black Sea-Marmara opposing exchange fluxes (~18-20k m3/s surface outflow over ~9-10.5k m3/s Mediterranean undercurrent).*
+
+Checked: Published exchange flux, sill depths, and salinity contrast (~17.6 vs ~38.5 PSU) verified, 18 Dec 2026
+
+Used in:
+
+- `docs/release-2.0.0.md:15`: Region `#9` · Istanbul, the Bosporus & Golden Horn (`regions/bosporus/`):** `10` junctions, `9` channels, `1` lateral embayment pool (`buyukdere-bay`), Open-Meteo Marine steric sea-level + datum-offse
+
 ## paalvast2016kier
 
 Paalvast, P. (2016). Monitoringsplan ecologie project Kierbesluit. Ecoconsult, report 2016-01. https://www.vliz.be/imisdocs/publications/ocrd/301848.pdf
@@ -4939,7 +4987,7 @@ Checked: Full text read (open access), pp. 10-28 and Tables 1-2, 1 Dec 2026
 Used in:
 
 - `crates/fdmr-math/src/biology.rs:1070`: `ref:presser2013se`, `ref:chapra1997`): species- and place-blind.
-- `crates/fdmr-math/src/biology.rs:1115`: benthic filter feeder (`ref:presser2013se`, `ref:chapra1997`).
+- `crates/fdmr-math/src/biology.rs:1117`: benthic filter feeder (`ref:presser2013se`, `ref:chapra1997`).
 - `python/fdmr_plugins/biology/biofilters.py:15`: ref:presser2013se, ref:chapra1997): tracks water-column clearance, pseudofeces biodeposition,
 - `python/fdmr_plugins/biology/biofilters.py:138`: using exact two-compartment biokinetic uptake & depuration (ref:presser2013se, ref:chapra1997).
 - `python/fdmr_plugins/registry.py:448`: "Luoma 2013, ref:presser2013se), against EPA's 2016 criterion (ref:epa2016se) or the North "
@@ -5666,7 +5714,7 @@ Used in:
 - `python/fdmr_plugins/registry.py:158`: "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); implicit upwind cells, Patankar 1980 "
 - `python/fdmr_plugins/transport/__init__.py:23`: form of Sweby 1984, ref:sweby1984). The limiter keeps the scheme from
 - `ui/public/lab-notebook/index.html:7`: <main><section class="nb-tracks-bar" aria-label="Science tracks"><a class="nb-tcard" href="#track-overview" data-track="overview"><div class="nb-tcard-top"><span class="nb-tcard-name">Start here: Synt
-- `ui/public/lab-notebook/minmod-tvd-delta-excursion-rotterdam-lekhaven-p95-and-wind-portability-c88-c91-20261209.html:7`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-delta">← Lab workbench (150)</a><h3>On this page</h3><ul><l
+- `ui/public/lab-notebook/minmod-tvd-delta-excursion-rotterdam-lekhaven-p95-and-wind-portability-c88-c91-20261209.html:7`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-delta">← Lab workbench (152)</a><h3>On this page</h3><ul><l
 
 ## sweet2018htf
 
@@ -5825,6 +5873,18 @@ Used in:
 - `python/fdmr_adapters/cwms.py:14`: References: ref:usace_cwms (references.toml).
 - `regions/columbia/region.toml:187`: Bonneville Dam's hourly mean outflow, the Corps' (ref:usace_cwms): USGS's
 - `tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md:84`: Outflow, hourly:** CWMS Data API (ref:usace_cwms), series `NWDP:BON.Flow-Out.Ave.1Hour.1Hour.CBT-REV`.
+
+## usace_oldriver_2011
+
+U.S. Army Corps of Engineers, Mississippi Valley Division (2011). Mississippi River and Tributaries 2011 Flood Report: Old River Control, Morganza Floodway, and Bonnet Carre Spillway Operations. https://www.mvd.usace.army.mil/Missions/Mississippi-River-Science-Technology/2011-Flood/
+
+*Metered floodway diversion hydrographs and latitude-flow partitioning (70/30 Mississippi/Atchafalaya split at Old River, simultaneous Morganza and Bonnet Carre openings) during the record May 2011 Lower Mississippi flood.*
+
+Checked: USACE Mississippi Valley Division 2011 flood record verified, 18 Dec 2026
+
+Used in:
+
+- `docs/release-2.0.0.md:14`: Region `#8` · Lower Mississippi–Atchafalaya Delta (`regions/mississippi-atchafalaya/`):** `19` junctions, `18` channels, `2` pools (`lake-pontchartrain`, `atchafalaya-swamp-lakes`), Old River `70/30`
 
 ## usace_skipanon
 
@@ -6153,9 +6213,9 @@ Checked: Crossref record of the DOI (title, authors, journal, volume, issue, pag
 Used in:
 
 - `crates/fdmr-math/src/fate.rs:309`: `ref:ullrich2001`; Guimaraes et al. 2000, `ref:guimaraes2000`).
-- `crates/fdmr-py/src/lib.rs:2732`: `(water_temp_c, do_mg_l, dt_s)` (`#278`, `ref:ullrich2001`, `ref:guimaraes2000`).
+- `crates/fdmr-py/src/lib.rs:2746`: `(water_temp_c, do_mg_l, dt_s)` (`#278`, `ref:ullrich2001`, `ref:guimaraes2000`).
 - `python/fdmr_plugins/biology/biofilters.py:22`: `Hg -> MeHg` methylation export (`#278`, ref:ullrich2001, ref:guimaraes2000).
-- `python/fdmr_plugins/biology/biofilters.py:238`: below 2 mg O2/L (ref:ullrich2001, ref:guimaraes2000).
+- `python/fdmr_plugins/biology/biofilters.py:240`: below 2 mg O2/L (ref:ullrich2001, ref:guimaraes2000).
 - `python/fdmr_plugins/registry.py:446`: "(ref:epa2001mehg), the share methylated from the region or anaerobic hypoxia transformation below 2 mg O2/L (#278, ref:ullrich2001, ref:guimaraes2000), and any stricter objective the region's; "
 - `regions/columbia/biofilters.toml:80`: Arrhenius temperature coefficient (ref:ullrich2001).
 - `regions/ny-harbor/biofilters.toml:82`: Arrhenius temperature coefficient (ref:ullrich2001).
@@ -6179,7 +6239,7 @@ Used in:
 - `crates/fdmr-math/src/confluence.rs:35`: Bulk density (kg/m³) combining EOS-80 water density (`ref:unesco1981`) and
 - `crates/fdmr-math/src/layered.rs:22`: ref:unesco1981). A layer is pushed by the difference in pressure between
 - `crates/fdmr-math/src/layered.rs:148`: Seawater 1980 at zero pressure (UNESCO 1981, ref:unesco1981). It gives
-- `crates/fdmr-math/src/layered.rs:2255`: from EOS-80 (`ref:unesco1981`) plus suspended sediment, lateral exchange flow
+- `crates/fdmr-math/src/layered.rs:2387`: from EOS-80 (`ref:unesco1981`) plus suspended sediment, lateral exchange flow
 - `crates/fdmr-math/src/salinity.rs:4`: is the Practical Salinity Scale of 1978 (PSS-78; UNESCO 1981, ref:unesco1981), applied to
 - `crates/fdmr-math/src/salinity.rs:40`: 1-atm Equation of State water density `rho(S, T)` (kg/m³, UNESCO 1981 `ref:unesco1981`),
 - `docs/design/salt-wedge.md:131`: ρ_k: its density, from S_k by UNESCO's equation of state (ref:unesco1981).
@@ -6762,7 +6822,7 @@ Used in:
 
 - `crates/fdmr-math/src/layered.rs:38`: with the drag coefficient of Wu (1982, ref:wu1982wind), as the flooded
 - `crates/fdmr-math/src/layered.rs:405`: Optional Kraus-Turner / Kato-Phillips surface wind-mixing efficiency acting strictly across top interface `0-1` (`0.0` = disabled, `ref:wu1982wind`).
-- `crates/fdmr-math/src/layered.rs:600`: acting strictly across top interface `0-1` (`0.0` = disabled, `ref:wu1982wind`).
+- `crates/fdmr-math/src/layered.rs:612`: acting strictly across top interface `0-1` (`0.0` = disabled, `ref:wu1982wind`).
 - `crates/fdmr-math/src/shallow2d.rs:19`: drag coefficient of Wu (1982, ref:wu1982wind).
 - `crates/fdmr-math/src/thermal.rs:5`: `ref:wu1982wind`), with zero regional or calendar literals.
 - `crates/fdmr-math/src/thermal.rs:43`: Kraus–Turner surface wind-mixing efficiency coefficient (`ref:wu1982wind`, `#297`).
@@ -6772,7 +6832,7 @@ Used in:
 - `python/fdmr_plugins/temperature.py:7`: (ref:wu1982wind).
 - `python/fdmr_plugins/temperature.py:31`: KRAUS_TURNER_EFFICIENCY = 1.25  # Kraus-Turner surface wind-shear mixing efficiency (#297, ref:wu1982wind)
 - `tools/validation/solver/README.md:389`: The test.** Does a measured wind, or the drag of the tract's mapped weed, move the net flows round Franks Tract? The 2D block above already holds both terms, wind stress (ref:wu1982wind) and vegetatio
-- `ui/public/lab-notebook/carquinez-2x3-factorial-cudem-dam-thermal-and-rotterdam-wind-c83-c87-20261209.html:7`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-verification">← Lab workbench (150)</a><h3>On this page</h3
+- `ui/public/lab-notebook/carquinez-2x3-factorial-cudem-dam-thermal-and-rotterdam-wind-c83-c87-20261209.html:7`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-verification">← Lab workbench (152)</a><h3>On this page</h3
 - `ui/public/lab-notebook/index.html:7`: <main><section class="nb-tracks-bar" aria-label="Science tracks"><a class="nb-tcard" href="#track-overview" data-track="overview"><div class="nb-tcard-top"><span class="nb-tcard-name">Start here: Synt
 
 ## yang2019wedge

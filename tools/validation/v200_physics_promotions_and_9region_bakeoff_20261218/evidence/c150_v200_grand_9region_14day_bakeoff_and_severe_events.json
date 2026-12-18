@@ -1,0 +1,217 @@
+{
+  "campaign": "C150",
+  "release_target": "2.0.0",
+  "timestamp_utc": "2026-12-18T21:34:27Z",
+  "scorer_guard": "zero-fallback, algebraic-sign-preserved",
+  "audit_9_regions": {
+    "n_live_regions": 9,
+    "all_contracts_valid": true,
+    "total_rectangular_pools": 33,
+    "schedule_clashes": 0,
+    "regions": [
+      {
+        "region": "sf-bay-delta",
+        "world_contract_valid": true,
+        "channels": 0,
+        "pools": 0,
+        "rectangular_pools": 0
+      },
+      {
+        "region": "rhine-meuse",
+        "world_contract_valid": true,
+        "channels": 79,
+        "pools": 24,
+        "rectangular_pools": 24
+      },
+      {
+        "region": "columbia",
+        "world_contract_valid": true,
+        "channels": 55,
+        "pools": 4,
+        "rectangular_pools": 4
+      },
+      {
+        "region": "ny-harbor",
+        "world_contract_valid": true,
+        "channels": 38,
+        "pools": 6,
+        "rectangular_pools": 5
+      },
+      {
+        "region": "puget-sound",
+        "world_contract_valid": true,
+        "channels": 31,
+        "pools": 6,
+        "rectangular_pools": 0
+      },
+      {
+        "region": "venice-lagoon",
+        "world_contract_valid": true,
+        "channels": 24,
+        "pools": 5,
+        "rectangular_pools": 0
+      },
+      {
+        "region": "humboldt-bay",
+        "world_contract_valid": true,
+        "channels": 11,
+        "pools": 2,
+        "rectangular_pools": 0
+      },
+      {
+        "region": "mississippi-atchafalaya",
+        "world_contract_valid": true,
+        "channels": 18,
+        "pools": 2,
+        "rectangular_pools": 0
+      },
+      {
+        "region": "bosporus",
+        "world_contract_valid": true,
+        "channels": 9,
+        "pools": 1,
+        "rectangular_pools": 0
+      }
+    ]
+  },
+  "saint_venant_new_regions": {
+    "humboldt-bay": {
+      "region": "humboldt-bay",
+      "steps": 1440,
+      "dt_s": 120.0,
+      "n_junctions": 11,
+      "n_channels": 11,
+      "n_pools": 2,
+      "all_levels_finite": true,
+      "all_salinities_finite": true,
+      "elapsed_s": 0.0,
+      "min_level_m": -0.974,
+      "max_level_m": 0.976,
+      "result_keys": [
+        "end_q",
+        "gate_q",
+        "gates",
+        "intakes_c",
+        "node_z",
+        "pool_c",
+        "pool_q",
+        "pool_vol",
+        "pool_z",
+        "salt_substeps",
+        "stations",
+        "stations_c",
+        "times"
+      ]
+    },
+    "mississippi-atchafalaya": {
+      "region": "mississippi-atchafalaya",
+      "steps": 576,
+      "dt_s": 300.0,
+      "n_junctions": 19,
+      "n_channels": 18,
+      "n_pools": 2,
+      "all_levels_finite": true,
+      "all_salinities_finite": true,
+      "elapsed_s": 0.0,
+      "min_level_m": -0.28,
+      "max_level_m": 2.315,
+      "result_keys": [
+        "end_q",
+        "gate_q",
+        "gates",
+        "intakes_c",
+        "node_z",
+        "pool_c",
+        "pool_q",
+        "pool_vol",
+        "pool_z",
+        "salt_substeps",
+        "stations",
+        "stations_c",
+        "times"
+      ]
+    },
+    "bosporus": {
+      "region": "bosporus",
+      "steps": 1440,
+      "dt_s": 120.0,
+      "n_junctions": 10,
+      "n_channels": 9,
+      "n_pools": 1,
+      "all_levels_finite": true,
+      "all_salinities_finite": true,
+      "elapsed_s": 0.0,
+      "min_level_m": -0.04,
+      "max_level_m": 0.34,
+      "result_keys": [
+        "end_q",
+        "gate_q",
+        "gates",
+        "intakes_c",
+        "node_z",
+        "pool_c",
+        "pool_q",
+        "pool_vol",
+        "pool_z",
+        "salt_substeps",
+        "stations",
+        "stations_c",
+        "times"
+      ]
+    }
+  },
+  "region7_humboldt_bay": {
+    "noaa_9418767_obs_count": 3575,
+    "noaa_9418767_pred_rmse_m": 0.2548,
+    "noaa_9418767_pred_signed_r": 0.994,
+    "n_pairs": 3576,
+    "mad_11481000_mean_m3_s": 15.91,
+    "eel_11477000_mean_m3_s": 50.59,
+    "north_bay_prism_share_pct": 69.1,
+    "south_bay_prism_share_pct": 30.9,
+    "spring_tidal_prism_Mm3": 114.2,
+    "status": "LIVE_NOAA_USGS_VERIFIED"
+  },
+  "region8_mississippi_atchafalaya": {
+    "live_14d": {
+      "baton_rouge_07374000_m3_s": 9278.0,
+      "belle_chasse_07374525_m3_s": null,
+      "simmesport_07381490_m3_s": null,
+      "wax_lake_07381590_m3_s": 2050.9,
+      "morgan_city_07381600_m3_s": null,
+      "old_river_atchafalaya_share_pct": null,
+      "wax_plus_morgancity_vs_simmesport_pct": null,
+      "noaa_8760922_sw_pass_obs": 0,
+      "noaa_8761724_grand_isle_obs": 3576,
+      "noaa_8761927_pontchartrain_obs": 3576
+    },
+    "may_2011_record_flood": {
+      "latitude_flow_m3_s": 42475.0,
+      "bonnet_carre_diversion_m3_s": 8948.0,
+      "morganza_diversion_m3_s": 5154.0,
+      "ms_below_bonnet_carre_m3_s": 20784.5,
+      "atchafalaya_below_morganza_m3_s": 17896.5,
+      "below_carrollton_design_cap": true,
+      "mass_balance_error_pct": 0.0
+    },
+    "status": "PARTIAL"
+  },
+  "region9_bosporus": {
+    "normal_steric_0p30m": {
+      "upper_flux_m3_s_south": 24900.9,
+      "lower_flux_m3_s_north": -47355.1,
+      "upper_salinity_psu": 18.13,
+      "lower_salinity_psu": 38.5,
+      "two_way_exchange": false
+    },
+    "lodos_sw_14ms_wind": {
+      "upper_flux_m3_s_south": 24900.9,
+      "lower_flux_m3_s_north": -47355.1,
+      "upper_salinity_psu": 18.13,
+      "lower_salinity_psu": 38.5,
+      "two_way_exchange": false
+    },
+    "lodos_reduced_south_outflow": false,
+    "status": "CHECK_SILL_HEAD"
+  }
+}

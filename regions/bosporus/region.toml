@@ -1,0 +1,99 @@
+# Istanbul, the Bosporus Strait & the Golden Horn (Halic):
+# Sturgeon's ninth live region — classic two-way stratified hydraulic-control strait
+# connecting the brackish Black Sea (~17.6 PSU) to the salty Sea of Marmara (~38.5 PSU).
+# Datum: MSL (Black Sea steric dynamic head ~ +0.30 m above Marmara).
+
+id = "bosporus"
+name = "Istanbul, the Bosporus & Golden Horn (Two-Way Stratified Strait)"
+timezone = "Europe/Istanbul"
+gauge_source = "ispra"
+
+[initial_view]
+lon = 29.0550
+lat = 41.0950
+zoom = 10.7
+
+[basemap]
+bbox = [28.86, 40.92, 29.26, 41.32]
+maxzoom = 14
+
+[[reaches]]
+id = "alibey_kagithane"
+name = "Alibeykoy & Kagithane Streams entering the Golden Horn at Eyupsultan"
+kind = "river-routing"
+mouth = [28.94263, 41.05376]
+bed_slope = 6.5e-4
+certainty = { solid_days = 2, floor = 0.2 }
+maths = { channel = "wide-channel-uniform-flow" }
+
+[[reaches]]
+id = "tidal"
+name = "Bosporus Strait (Black Sea -60 m sill, Kandilli narrows, Golden Horn & Marmara -32.5 m sill)"
+kind = "1d-tidal-network"
+network = "tidal"
+certainty = { solid_days = 2, floor = 0.2 }
+maths = { flow = "saint-venant-preissmann", salinity = "network-advection-dispersion", "salinity-from-chloride" = "knudsen-chlorinity" }
+parts = ["flow", "salinity", "salinity-from-chloride", "particles", "decay"]
+
+[[gauges]]
+reach = "alibey_kagithane"
+site = "alibeykoy_head"
+name = "Alibeykoy Stream above Golden Horn"
+role = "release"
+lon = 28.9420
+lat = 41.0880
+forecast = { source = "ispra" }
+catchment = { area_km2 = 160.0, cn_avg = 82.0, lag_h = 5.0, baseflow_m3_s = 2.8 }
+channel = { width_m = 20.0, slope = 6.5e-4, manning_n = 0.030 }
+
+[[gauges]]
+reach = "alibey_kagithane"
+site = "eyupsultan_halic"
+name = "Alibeykoy & Kagithane confluence at Eyupsultan"
+role = "main"
+lon = 28.9430
+lat = 41.0530
+forecast = { source = "ispra" }
+catchment = { area_km2 = 120.0, cn_avg = 85.0, lag_h = 4.0, baseflow_m3_s = 3.2 }
+channel = { width_m = 30.0, slope = 4.0e-4, manning_n = 0.028 }
+
+[[stations]]
+source = "ispra"
+site = "BLACK_SEA_NORTH"
+name = "Black Sea entrance (Anadolu/Rumeli Kavagi exterior marine head)"
+quantities = ["water_level", "wind_speed", "wind_direction"]
+forecasts = ["water_level"]
+datum = "MSL"
+datum_offset_m = 0.30
+lon = 29.1350
+lat = 41.2580
+marine_level = true
+
+[[stations]]
+source = "ispra"
+site = "MARMARA_SOUTH"
+name = "Sea of Marmara entrance (Yenikapi / Kadikoy exterior marine head)"
+quantities = ["water_level", "wind_speed", "wind_direction"]
+forecasts = ["water_level"]
+datum = "MSL"
+datum_offset_m = 0.00
+lon = 28.9950
+lat = 40.9680
+marine_level = true
+
+[[handoffs]]
+from = "alibey_kagithane"
+to = "tidal"
+at = "Eyupsultan head of the Golden Horn (Halic)"
+junction = "halic-head"
+node = 8
+
+[guard]
+words = [
+  "Bosporus", "Bosphorus", "Golden Horn", "Halic", "Kandilli",
+  "Arnavutkoy", "Sarayburnu", "Yenikapi", "Uskudar", "Anadolu Kavagi", "Marmara",
+]
+
+[schedule]
+hourly = { minute = 30, skip_hours = [4] }
+nightly = { minute = 30, hours = [4] }

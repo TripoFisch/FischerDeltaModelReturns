@@ -388,7 +388,9 @@ area_m2 = 76000000
 bed = -1.05
 opening_m2 = 25000
 
-# ---- The Four Operable MOSE Mobile Storm-Barrier Arrays (preventive operational closure @ +0.95 m ZMPS for +1.10 m forecast) ----
+# ---- The Four Operable MOSE Mobile Storm-Barrier Arrays ----
+# Treporti protects low-lying northern lagoon islands with an earlier asynchronous closure lead (+0.95 m ZMPS)
+# ahead of the deeper San Nicolo, Malamocco, and Chioggia main arrays (+1.10 m ZMPS trigger with 1 h minimum hold).
 [[gates]]
 id = "mose-lido-treporti"
 from = "lido-treporti-inner"
@@ -397,6 +399,7 @@ width_m = 420.0
 sill = -6.5
 coef = 0.92
 rule = "close-at-level"
+min_shut_s = 3600.0
 close_at = [{ station = "LIDO_DIGA_SUD", level = 0.95 }, { station = "PUNTA_SALUTE", level = 0.95 }]
 
 [[gates]]
@@ -407,7 +410,8 @@ width_m = 400.0
 sill = -12.0
 coef = 0.92
 rule = "close-at-level"
-close_at = [{ station = "LIDO_DIGA_SUD", level = 0.95 }, { station = "PUNTA_SALUTE", level = 0.95 }]
+min_shut_s = 3600.0
+close_at = [{ station = "LIDO_DIGA_SUD", level = 1.10 }, { station = "PUNTA_SALUTE", level = 1.05 }]
 
 [[gates]]
 id = "mose-malamocco"
@@ -417,7 +421,8 @@ width_m = 380.0
 sill = -14.0
 coef = 0.92
 rule = "close-at-level"
-close_at = [{ station = "MALAMOCCO_DIGA_NORD", level = 0.95 }, { station = "PUNTA_SALUTE", level = 0.95 }]
+min_shut_s = 3600.0
+close_at = [{ station = "MALAMOCCO_DIGA_NORD", level = 1.10 }, { station = "PUNTA_SALUTE", level = 1.05 }]
 
 [[gates]]
 id = "mose-chioggia"
@@ -427,7 +432,8 @@ width_m = 360.0
 sill = -11.0
 coef = 0.92
 rule = "close-at-level"
-close_at = [{ station = "CHIOGGIA_DIGA_SUD", level = 0.95 }, { station = "PUNTA_SALUTE", level = 0.95 }]
+min_shut_s = 3600.0
+close_at = [{ station = "CHIOGGIA_DIGA_SUD", level = 1.10 }, { station = "PUNTA_SALUTE", level = 1.05 }]
 
 # ---- Exterior Reference & Held-Out Interior Verification Stations ----
 [[stations]]

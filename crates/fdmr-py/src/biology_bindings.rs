@@ -402,6 +402,7 @@ pub(super) fn bio_step_benthic_filter<'py>(
         ingestion_g_g_day_20c: opt_f64(params, "ingestion_g_g_day_20c", 0.12)?,
         ke_per_day_20c: opt_f64(params, "ke_per_day_20c", 0.03)?,
         theta: opt_f64(params, "theta", 1.05)?,
+        somatic_growth_per_day: opt_f64(params, "somatic_growth_per_day", 0.0)?,
     };
     let res = step_benthic_filter(
         tissue_ug_g_dry,

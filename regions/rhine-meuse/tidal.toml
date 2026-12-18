@@ -2050,8 +2050,11 @@ to = "os-roompot-buiten"
 width_m = 1800.0
 sill = -7.5
 coef = 0.90
+open_standing = true
+open_coef = 0.82
+min_shut_s = 3600.0
 rule = "close-at-level"
-close_at = [{ station = "oosterschelde.roompotsluis.buiten", level = 3.00 }]
+close_at = [{ station = "oosterschelde.roompotsluis.buiten", level = 2.75 }]
 
 [[gates]]
 id = "muiden-zeesluis"

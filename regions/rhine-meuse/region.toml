@@ -854,5 +854,5 @@ words = [
 # hourly cycle does all its 6-hourly work too (about 1.5 minutes). The nightly
 # runs at 00:05 Amsterdam time in winter (CET; 01:05 in summer).
 [schedule]
-hourly = { minute = 50 }
-nightly = { minute = 5, hours = [23] }
+hourly = { minute = 48, skip_hours = [23] }
+nightly = { minute = 48, hours = [23] }

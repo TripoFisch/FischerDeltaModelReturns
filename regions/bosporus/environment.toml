@@ -1,0 +1,121 @@
+[world_contract]
+schema_version = 1
+region_id = "bosporus"
+region_name = "Istanbul, the Bosporus & Golden Horn"
+vertical_datum = "MSL"
+timezone = "Europe/Istanbul"
+forecast_horizon_hours = 48
+
+[accounting]
+single_counted_runoff_rule = "incremental-catchments-below-gauges-only"
+direct_open_water_rain_separated = true
+single_counted_storage_rule = "fairway-conveyance-plus-disjoint-pool-or-2d-sheet"
+waterbody_four_questions_verified = true
+
+[contracts.subsurface_bathymetry_and_geometry]
+status = "wired"
+warning_if_missing = "The model won't be as good as you want without subsurface bathymetry across the northern -60 m sill, southern -32.5 m Holmboe sill, and 720 m Kandilli narrows: omitting sill depths eliminates the two-layer Mediterranean undercurrent."
+[contracts.subsurface_bathymetry_and_geometry.coverage]
+bays_and_sills = "surveyed"
+offshore_and_bars = "surveyed"
+rivers_and_canals = "surveyed_sections"
+[[contracts.subsurface_bathymetry_and_geometry.sources]]
+provider = "Ozsoy et al. (2001) & Turkish Navy SHOD"
+dataset_or_adapter = "tidal.json + bosporus_2layer.toml"
+vertical_datum = "MSL"
+spatial_resolution = "Two-sill strait & Golden Horn drowned valley"
+[[contracts.subsurface_bathymetry_and_geometry.expects]]
+quantity = "two_sill_strait_bathymetry"
+unit = "m"
+datum_or_reference = "MSL"
+description = "Northern (-60 m), southern (-32.5 m) sills and deep narrows scour."
+
+[contracts.weather]
+status = "wired"
+warning_if_missing = "I can't be as good as possible unless you give me Poyraz (NE) and Lodos (SW) winds: strong SW Lodos winds block the southward surface flow and trigger Orkoz reversal."
+[[contracts.weather.sources]]
+provider = "Open-Meteo Marine & Weather"
+dataset_or_adapter = "ispra wind adapter"
+horizon_hours_ahead = 96
+cadence_minutes = 60
+spatial_binding = "Northern & southern strait entrances"
+[[contracts.weather.expects]]
+quantity = "wind_10m_u_v"
+unit = "m/s"
+datum_or_reference = "10 m marine anemometer, UTC"
+description = "NE/SW wind forcing controlling upper-layer blocking."
+
+[contracts.precipitation_and_runoff]
+status = "wired"
+warning_if_missing = "I can't be as good as possible unless you give me Istanbul rainfall feeding Alibeykoy & Kagithane into the Golden Horn."
+[[contracts.precipitation_and_runoff.sources]]
+provider = "Open-Meteo Weather"
+dataset_or_adapter = "ispra SCS Curve-Number runoff"
+horizon_hours_ahead = 96
+cadence_minutes = 60
+spatial_binding = "Golden Horn headwater streams"
+[[contracts.precipitation_and_runoff.expects]]
+quantity = "golden_horn_tributary_runoff"
+unit = "m3/s"
+datum_or_reference = "UTC"
+description = "Freshwater headwater inflow driving Golden Horn flushing."
+
+[contracts.land_saturation_and_extent]
+status = "partial"
+warning_if_missing = "I can't be as good as possible unless you give me soil wetness across the Thracian urban-forest headwaters."
+[[contracts.land_saturation_and_extent.sources]]
+provider = "NASA SMAP L4"
+dataset_or_adapter = "fdmr_plugins.river_routing.soil_deficit"
+horizon_hours_ahead = 0
+cadence_minutes = 180
+spatial_binding = "Alibeykoy & Kagithane catchments"
+[[contracts.land_saturation_and_extent.expects]]
+quantity = "soil_water_deficit_mm"
+unit = "mm"
+datum_or_reference = "Root-zone deficit"
+description = "Antecedent headwater wetness."
+
+[contracts.ocean_and_tidal_boundaries]
+status = "wired"
+warning_if_missing = "I can't be as good as possible unless you give me both Black Sea (~17.6 PSU, +0.30 m steric head) and Sea of Marmara (~38.5 PSU) boundary levels and salinities."
+[[contracts.ocean_and_tidal_boundaries.sources]]
+provider = "Open-Meteo Marine"
+dataset_or_adapter = "ispra marine_level"
+horizon_hours_ahead = 96
+cadence_minutes = 60
+spatial_binding = "Northern Black Sea & southern Marmara entrances"
+[[contracts.ocean_and_tidal_boundaries.expects]]
+quantity = "sea_level_height_and_salinity"
+unit = "m_MSL, psu"
+datum_or_reference = "MSL with +0.30 m steric head offset, UTC"
+description = "Barotropic sea-level contrast driving two-way strait exchange."
+
+[contracts.river_and_dam_boundaries]
+status = "wired"
+warning_if_missing = "I can't be as good as possible unless you give me regulated Alibeykoy inflow into the Golden Horn."
+[[contracts.river_and_dam_boundaries.sources]]
+provider = "Open-Meteo SCS runoff"
+dataset_or_adapter = "ispra discharge"
+horizon_hours_ahead = 96
+cadence_minutes = 60
+spatial_binding = "Eyupsultan head of Golden Horn"
+[[contracts.river_and_dam_boundaries.expects]]
+quantity = "discharge"
+unit = "m3/s"
+datum_or_reference = "UTC"
+description = "Tributary inflow into the inner estuary."
+
+[contracts.water_quality_and_biology]
+status = "wired"
+warning_if_missing = "I can't be as good as possible unless you give me two-layer salinity stratification and Mediterranean mussel biofilter kinetics."
+[[contracts.water_quality_and_biology.sources]]
+provider = "Ozsoy et al. (2001) + IMS-METU"
+dataset_or_adapter = "bosporus_2layer.toml + biofilters.toml"
+horizon_hours_ahead = 0
+cadence_minutes = 60
+spatial_binding = "Strait surface/deep layers & Golden Horn"
+[[contracts.water_quality_and_biology.expects]]
+quantity = "two_layer_salinity_and_mussel_clearance"
+unit = "psu, m3/g/day"
+datum_or_reference = "MSL & dry-tissue weight"
+description = "Stratified exchange and benthic mussel biofiltration."

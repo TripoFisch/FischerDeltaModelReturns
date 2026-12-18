@@ -1,0 +1,190 @@
+# Humboldt Bay tidal network: single-counted fairways + intertidal North/South Bay sheets.
+[network]
+datum = "NAVD88"
+source = "NOAA NCEI CUDEM + USGS NHD Humboldt Bay & Hugo B. Fischer (1982)"
+lines = "nhd"
+bed = "ncei_dem"
+bbox = [-124.38, 40.62, -123.94, 41.00]
+dx_m = 600
+dt_s = 120.0
+theta = 0.60
+manning = 0.024
+top = 6.0
+
+[salt]
+dispersion_m = 450.0
+cell_m = 400.0
+boundary = { "ocean-bar" = { value = 33.4 } }
+rivers = { "mad-slough-head" = { value = 0.2 }, "freshwater-eureka" = { value = 0.2 }, "hookton-slough" = { value = 0.5 } }
+
+[[junctions]]
+id = "ocean-bar"
+lon = -124.252
+lat = 40.761
+stage = { source = "noaa-tides", site = "9418767", forecast_from = { source = "noaa-tides", site = "9418767", quantity = "tide_prediction" } }
+
+[[junctions]]
+id = "entrance-bay"
+lon = -124.21928
+lat = 40.76595
+
+[[junctions]]
+id = "samoa-south"
+lon = -124.19650
+lat = 40.78755
+
+[[junctions]]
+id = "eureka-front"
+lon = -124.17019
+lat = 40.80564
+
+[[junctions]]
+id = "woodley-north"
+lon = -124.158
+lat = 40.819
+
+[[junctions]]
+id = "arcata-center"
+lon = -124.132
+lat = 40.844
+
+[[junctions]]
+id = "mad-slough-head"
+lon = -124.13074
+lat = 40.91686
+inflow = { source = "usgs", site = "11481000", scale = 0.25 }
+
+[[junctions]]
+id = "freshwater-eureka"
+lon = -124.115
+lat = 40.822
+inflow = { source = "usgs", site = "11477000", scale = 0.02 }
+
+[[junctions]]
+id = "fields-landing"
+lon = -124.221
+lat = 40.728
+
+[[junctions]]
+id = "south-bay-center"
+lon = -124.233
+lat = 40.696
+
+[[junctions]]
+id = "hookton-slough"
+lon = -124.22151
+lat = 40.67727
+inflow = { source = "usgs", site = "11477000", scale = 0.008 }
+
+[[channels]]
+id = "bar-entrance"
+display_width_m = 450
+names = ["Humboldt Bar & Entrance Channel"]
+coords = [[-124.236, 40.764]]
+from = "ocean-bar"
+to = "entrance-bay"
+
+[[channels]]
+id = "samoa-channel"
+display_width_m = 400
+names = ["Samoa Channel"]
+coords = [[-124.208, 40.779]]
+from = "entrance-bay"
+to = "samoa-south"
+
+[[channels]]
+id = "samoa-woodley"
+display_width_m = 380
+names = ["Samoa Channel North"]
+coords = [[-124.181, 40.809]]
+from = "samoa-south"
+to = "woodley-north"
+
+[[channels]]
+id = "eureka-channel"
+display_width_m = 280
+names = ["Eureka Channel"]
+coords = [[-124.186, 40.795]]
+from = "samoa-south"
+to = "eureka-front"
+
+[[channels]]
+id = "eureka-woodley"
+display_width_m = 240
+names = ["Woodley Island Channel"]
+coords = [[-124.164, 40.812]]
+from = "eureka-front"
+to = "woodley-north"
+
+[[channels]]
+id = "arcata-channel"
+display_width_m = 900
+names = ["Arcata Channel", "North Bay"]
+coords = [[-124.146, 40.831]]
+from = "woodley-north"
+to = "arcata-center"
+
+[[channels]]
+id = "mad-river-slough"
+display_width_m = 220
+names = ["Mad River Slough"]
+coords = [[-124.139, 40.878]]
+from = "arcata-center"
+to = "mad-slough-head"
+
+[[channels]]
+id = "freshwater-slough"
+display_width_m = 200
+names = ["Freshwater Slough", "Eureka Slough"]
+coords = [[-124.122, 40.833]]
+from = "arcata-center"
+to = "freshwater-eureka"
+
+[[channels]]
+id = "fields-landing-ch"
+display_width_m = 460
+names = ["Fields Landing Channel"]
+coords = [[-124.218, 40.747]]
+from = "entrance-bay"
+to = "fields-landing"
+
+[[channels]]
+id = "south-bay-ch"
+display_width_m = 780
+names = ["South Bay Channel"]
+coords = [[-124.228, 40.712]]
+from = "fields-landing"
+to = "south-bay-center"
+
+[[channels]]
+id = "hookton-slough-ch"
+display_width_m = 260
+names = ["Hookton Slough"]
+coords = [[-124.228, 40.684]]
+from = "south-bay-center"
+to = "hookton-slough"
+
+[[pools]]
+id = "arcata-bay-flats"
+name = "Arcata (North) Bay intertidal mudflats & Zostera marina eelgrass beds net of fairways"
+junction = "arcata-center"
+coords = [[-124.172, 40.822], [-124.165, 40.848], [-124.148, 40.868], [-124.118, 40.866], [-124.092, 40.858], [-124.088, 40.838], [-124.104, 40.824], [-124.138, 40.818]]
+area_m2 = 38000000
+bed = -1.8
+opening_m2 = 6500
+
+[[pools]]
+id = "south-bay-flats"
+name = "Hookton & South Bay intertidal mudflats & eelgrass beds net of fairways"
+junction = "south-bay-center"
+coords = [[-124.262, 40.692], [-124.258, 40.716], [-124.236, 40.728], [-124.205, 40.718], [-124.198, 40.695], [-124.212, 40.676], [-124.242, 40.678]]
+area_m2 = 17000000
+bed = -1.9
+opening_m2 = 4200
+
+[[stations]]
+site = "9418767"
+lon = -124.2170
+lat = 40.7667
+off_m = 1500
+held_out = false

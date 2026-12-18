@@ -121,6 +121,11 @@ class SurgeBarrier:
         self.closings = 0
         self.sink_duration_s = max(0.0, float(cfg.get("sink_duration_s", 0.0)))
         self.sink_start_level_m = float(cfg.get("sink_start_level_m", 2.5))
+        self.min_shut_s = max(0.0, float(cfg.get("min_shut_s", 0.0)))
+        self.reopen_margin_m = float(cfg.get("reopen_margin_m", 0.0))
+        self.open_standing = bool(cfg.get("open_standing", False))
+        self.open_coef = float(cfg.get("open_coef", cfg["coef"]))
+        self.open_height_m = float(cfg.get("open_height_m", 100.0))
         self.shut_since_t: float | None = None
 
     def devices(self) -> list[tuple]:
@@ -133,10 +138,14 @@ class SurgeBarrier:
             self.shut = True
             self.closings += 1
             self.shut_since_t = float(t)
-        elif self.shut and node_z[gate.to_node] < node_z[gate.from_node]:
-            self.shut = False
-            self.shut_since_t = None
+        elif self.shut:
+            held_s = 0.0 if self.shut_since_t is None else max(0.0, float(t) - self.shut_since_t)
+            if held_s >= self.min_shut_s and node_z[gate.to_node] < node_z[gate.from_node] - self.reopen_margin_m:
+                self.shut = False
+                self.shut_since_t = None
         if not self.shut:
+            if self.open_standing:
+                return [1.0, *_device(c["width_m"], c["sill"], self.open_height_m, self.open_coef, 1.0, 1.0)]
             return [0.0, *_device(c["width_m"], c["sill"], 100.0, c["coef"], 1.0, 1.0)]
         if self.sink_duration_s > 0.0 and self.shut_since_t is not None:
             elapsed = max(0.0, float(t) - self.shut_since_t)

@@ -267,9 +267,9 @@ Every number the model is set with: in each region's settings and among the mode
 | | **`stations[9]`** | | See the note on `stations[1]`. |
 | [185](../regions/columbia/region.toml#L185) | `stations[9]`<br>`cycles` | `[3, 9, 15, 21]` |  |
 | | **`schedule`** | | The region's own cycle times (fdmr_runner.schedule; runner/README.md "What runs"), UTC. A [schedule] is what makes runner/schedule/install.sh give the region timers. Live since 2 Dec 2026, on the owner's go-ahead (docs/regions/columbia.md, "Its timetable"); checked against the other regions' on 1 Dec 2026 with `python -m fdmr_runner.schedule check` (no two regions start within 5 minutes): - hourly at :35, 15 minutes from the Bay-Delta's :20 and the Rhine-Meuse's :50 (about a minute: fetch, with SSCOFS's newest station file; our solver; publish); - nightly at 09:35, 01:35 Pacific Standard Time, after the region's own midnight and the Bay-Delta's nightly at 08:05; hourly skips 09, which it covers. No delta cycle: SSCOFS's station levels come with the hourly fetch. Reading its fields (#215) would add one at 01, 07, 13 and 19:35, the first free start after each SSCOFS cycle (03, 09, 15 and 21 UTC) lands on NOAA's bucket, about 3 h 25 min later ([noaa_sscofs](references.md#noaa_sscofs)), and after the Bay-Delta's 6-hourly cycle (00, 06, 12, 18:20 to about :42), with hourly skipping those hours too. |
-| [296](../regions/columbia/region.toml#L296) | `schedule`<br>`hourly.minute` | `35` |  |
+| [296](../regions/columbia/region.toml#L296) | `schedule`<br>`hourly.minute` | `36` |  |
 | [296](../regions/columbia/region.toml#L296) | `schedule`<br>`hourly.skip_hours` | `[9]` |  |
-| [297](../regions/columbia/region.toml#L297) | `schedule`<br>`nightly.minute` | `35` |  |
+| [297](../regions/columbia/region.toml#L297) | `schedule`<br>`nightly.minute` | `36` |  |
 | [297](../regions/columbia/region.toml#L297) | `schedule`<br>`nightly.hours` | `[9]` |  |
 
 ### tidal.toml
@@ -871,9 +871,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [65](../regions/puget-sound/region.toml#L65) | `stations[2]`<br>`datum_offset_m` | `1.34` |  |
 | [88](../regions/puget-sound/region.toml#L88) | `stations[5]`<br>`datum_offset_m` | `1.36` |  |
 | [97](../regions/puget-sound/region.toml#L97) | `stations[6]`<br>`datum_offset_m` | `1.42` |  |
-| [162](../regions/puget-sound/region.toml#L162) | `schedule`<br>`hourly.minute` | `27` |  |
+| [162](../regions/puget-sound/region.toml#L162) | `schedule`<br>`hourly.minute` | `24` |  |
 | [162](../regions/puget-sound/region.toml#L162) | `schedule`<br>`hourly.skip_hours` | `[6]` |  |
-| [163](../regions/puget-sound/region.toml#L163) | `schedule`<br>`nightly.minute` | `27` |  |
+| [163](../regions/puget-sound/region.toml#L163) | `schedule`<br>`nightly.minute` | `24` |  |
 | [163](../regions/puget-sound/region.toml#L163) | `schedule`<br>`nightly.hours` | `[6]` |  |
 
 ### sill_baroclinic_3layer.toml
@@ -1132,8 +1132,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [351](../regions/rhine-meuse/region.toml#L351) | `gauges[12]`<br>`channel.slope` | `9.35e-06` | measured: 155 m (152-160), slope Grave (below the weir) to Lith (above it); C: the Grave weir to Megen, 38-44 |
 | [351](../regions/rhine-meuse/region.toml#L351) | `gauges[12]`<br>`channel.chezy` | `41` | measured: 155 m (152-160), slope Grave (below the weir) to Lith (above it); C: the Grave weir to Megen, 38-44 |
 | | **`schedule`** | | This region's own cycle times, in UTC (fdmr_runner.schedule; staggered from the other regions' since 1 Dec 2026). It has no DSM2, Bay or coast, so an hourly cycle does all its 6-hourly work too (about 1.5 minutes). The nightly runs at 00:05 Amsterdam time in winter (CET; 01:05 in summer). |
-| [857](../regions/rhine-meuse/region.toml#L857) | `schedule`<br>`hourly.minute` | `50` |  |
-| [858](../regions/rhine-meuse/region.toml#L858) | `schedule`<br>`nightly.minute` | `5` |  |
+| [857](../regions/rhine-meuse/region.toml#L857) | `schedule`<br>`hourly.minute` | `48` |  |
+| [857](../regions/rhine-meuse/region.toml#L857) | `schedule`<br>`hourly.skip_hours` | `[23]` |  |
+| [858](../regions/rhine-meuse/region.toml#L858) | `schedule`<br>`nightly.minute` | `48` |  |
 | [858](../regions/rhine-meuse/region.toml#L858) | `schedule`<br>`nightly.hours` | `[23]` |  |
 
 ### sea.toml
@@ -1608,61 +1609,63 @@ Every number the model is set with: in each region's settings and among the mode
 | [2050](../regions/rhine-meuse/tidal.toml#L2050) | `gates[14]`<br>`width_m` | `1800.0` |  |
 | [2051](../regions/rhine-meuse/tidal.toml#L2051) | `gates[14]`<br>`sill` | `-7.5` |  |
 | [2052](../regions/rhine-meuse/tidal.toml#L2052) | `gates[14]`<br>`coef` | `0.9` |  |
-| [2054](../regions/rhine-meuse/tidal.toml#L2054) | `gates[14]`<br>`close_at[1].level` | `3.0` |  |
+| [2054](../regions/rhine-meuse/tidal.toml#L2054) | `gates[14]`<br>`open_coef` | `0.82` |  |
+| [2055](../regions/rhine-meuse/tidal.toml#L2055) | `gates[14]`<br>`min_shut_s` | `3600.0` |  |
+| [2057](../regions/rhine-meuse/tidal.toml#L2057) | `gates[14]`<br>`close_at[1].level` | `2.75` |  |
 | | **`gates[15]`** | | See the note on `gates[1]`. |
-| [2060](../regions/rhine-meuse/tidal.toml#L2060) | `gates[15]`<br>`width_m` | `14.0` |  |
-| [2061](../regions/rhine-meuse/tidal.toml#L2061) | `gates[15]`<br>`sill` | `-3.0` | As in `gates[10]`: sill on NAP, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
-| [2062](../regions/rhine-meuse/tidal.toml#L2062) | `gates[15]`<br>`coef` | `0.6` | As in `gates[10]`: sluice discharge coefficient ([chow1959](references.md#chow1959)) |
-| [2064](../regions/rhine-meuse/tidal.toml#L2064) | `gates[15]`<br>`target_level` | `-0.4` | As in `gates[7]`: Noordzeekanaal year-round RWS target level on NAP, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
-| [2065](../regions/rhine-meuse/tidal.toml#L2065) | `gates[15]`<br>`band_m` | `0.04` |  |
+| [2063](../regions/rhine-meuse/tidal.toml#L2063) | `gates[15]`<br>`width_m` | `14.0` |  |
+| [2064](../regions/rhine-meuse/tidal.toml#L2064) | `gates[15]`<br>`sill` | `-3.0` | As in `gates[10]`: sill on NAP, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [2065](../regions/rhine-meuse/tidal.toml#L2065) | `gates[15]`<br>`coef` | `0.6` | As in `gates[10]`: sluice discharge coefficient ([chow1959](references.md#chow1959)) |
+| [2067](../regions/rhine-meuse/tidal.toml#L2067) | `gates[15]`<br>`target_level` | `-0.4` | As in `gates[7]`: Noordzeekanaal year-round RWS target level on NAP, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [2068](../regions/rhine-meuse/tidal.toml#L2068) | `gates[15]`<br>`band_m` | `0.04` |  |
 | | **`gates[16]`** | | See the note on `gates[1]`. |
-| [2071](../regions/rhine-meuse/tidal.toml#L2071) | `gates[16]`<br>`width_m` | `10.0` |  |
-| [2072](../regions/rhine-meuse/tidal.toml#L2072) | `gates[16]`<br>`sill` | `-2.8` |  |
-| [2073](../regions/rhine-meuse/tidal.toml#L2073) | `gates[16]`<br>`coef` | `0.6` | As in `gates[10]`: sluice discharge coefficient ([chow1959](references.md#chow1959)) |
-| [2075](../regions/rhine-meuse/tidal.toml#L2075) | `gates[16]`<br>`target_level` | `-0.6` | As in `gates[8]`: Rijnland boezem target level on NAP, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
-| [2076](../regions/rhine-meuse/tidal.toml#L2076) | `gates[16]`<br>`band_m` | `0.04` |  |
+| [2074](../regions/rhine-meuse/tidal.toml#L2074) | `gates[16]`<br>`width_m` | `10.0` |  |
+| [2075](../regions/rhine-meuse/tidal.toml#L2075) | `gates[16]`<br>`sill` | `-2.8` |  |
+| [2076](../regions/rhine-meuse/tidal.toml#L2076) | `gates[16]`<br>`coef` | `0.6` | As in `gates[10]`: sluice discharge coefficient ([chow1959](references.md#chow1959)) |
+| [2078](../regions/rhine-meuse/tidal.toml#L2078) | `gates[16]`<br>`target_level` | `-0.6` | As in `gates[8]`: Rijnland boezem target level on NAP, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [2079](../regions/rhine-meuse/tidal.toml#L2079) | `gates[16]`<br>`band_m` | `0.04` |  |
 | | **`gates[17]`** | | See the note on `gates[1]`. |
-| [2082](../regions/rhine-meuse/tidal.toml#L2082) | `gates[17]`<br>`width_m` | `8.0` |  |
-| [2083](../regions/rhine-meuse/tidal.toml#L2083) | `gates[17]`<br>`sill` | `-2.6` |  |
-| [2084](../regions/rhine-meuse/tidal.toml#L2084) | `gates[17]`<br>`coef` | `0.58` |  |
-| [2086](../regions/rhine-meuse/tidal.toml#L2086) | `gates[17]`<br>`target_level` | `-0.6` | As in `gates[8]`: Rijnland boezem target level on NAP, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
-| [2087](../regions/rhine-meuse/tidal.toml#L2087) | `gates[17]`<br>`band_m` | `0.04` |  |
+| [2085](../regions/rhine-meuse/tidal.toml#L2085) | `gates[17]`<br>`width_m` | `8.0` |  |
+| [2086](../regions/rhine-meuse/tidal.toml#L2086) | `gates[17]`<br>`sill` | `-2.6` |  |
+| [2087](../regions/rhine-meuse/tidal.toml#L2087) | `gates[17]`<br>`coef` | `0.58` |  |
+| [2089](../regions/rhine-meuse/tidal.toml#L2089) | `gates[17]`<br>`target_level` | `-0.6` | As in `gates[8]`: Rijnland boezem target level on NAP, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [2090](../regions/rhine-meuse/tidal.toml#L2090) | `gates[17]`<br>`band_m` | `0.04` |  |
 | | **`gates[18]`** | | See the note on `gates[1]`. |
-| [2093](../regions/rhine-meuse/tidal.toml#L2093) | `gates[18]`<br>`width_m` | `18.0` | As in `gates[9]`: Helsdeur / Koopvaardersschutsluis discharge complex at Den Helder, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
-| [2094](../regions/rhine-meuse/tidal.toml#L2094) | `gates[18]`<br>`sill` | `-3.4` |  |
-| [2095](../regions/rhine-meuse/tidal.toml#L2095) | `gates[18]`<br>`coef` | `0.62` | As in `gates[5]`: sluice flow coefficient ([chow1959](references.md#chow1959)) |
-| [2097](../regions/rhine-meuse/tidal.toml#L2097) | `gates[18]`<br>`target_level` | `-0.43` |  |
-| [2098](../regions/rhine-meuse/tidal.toml#L2098) | `gates[18]`<br>`band_m` | `0.04` |  |
+| [2096](../regions/rhine-meuse/tidal.toml#L2096) | `gates[18]`<br>`width_m` | `18.0` | As in `gates[9]`: Helsdeur / Koopvaardersschutsluis discharge complex at Den Helder, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [2097](../regions/rhine-meuse/tidal.toml#L2097) | `gates[18]`<br>`sill` | `-3.4` |  |
+| [2098](../regions/rhine-meuse/tidal.toml#L2098) | `gates[18]`<br>`coef` | `0.62` | As in `gates[5]`: sluice flow coefficient ([chow1959](references.md#chow1959)) |
+| [2100](../regions/rhine-meuse/tidal.toml#L2100) | `gates[18]`<br>`target_level` | `-0.43` |  |
+| [2101](../regions/rhine-meuse/tidal.toml#L2101) | `gates[18]`<br>`band_m` | `0.04` |  |
 | | **`gates[19]`** | | See the note on `gates[1]`. |
-| [2104](../regions/rhine-meuse/tidal.toml#L2104) | `gates[19]`<br>`width_m` | `26.0` |  |
-| [2105](../regions/rhine-meuse/tidal.toml#L2105) | `gates[19]`<br>`sill` | `-4.2` | As in `gates[6]`: sill on NAP, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
-| [2106](../regions/rhine-meuse/tidal.toml#L2106) | `gates[19]`<br>`coef` | `0.64` |  |
-| [2108](../regions/rhine-meuse/tidal.toml#L2108) | `gates[19]`<br>`target_level` | `0.0` |  |
-| [2109](../regions/rhine-meuse/tidal.toml#L2109) | `gates[19]`<br>`band_m` | `0.05` | As in `gates[8]`: control band, m (FDMR's choice) |
+| [2107](../regions/rhine-meuse/tidal.toml#L2107) | `gates[19]`<br>`width_m` | `26.0` |  |
+| [2108](../regions/rhine-meuse/tidal.toml#L2108) | `gates[19]`<br>`sill` | `-4.2` | As in `gates[6]`: sill on NAP, m ([rws_vaarwegen](references.md#rws_vaarwegen)) |
+| [2109](../regions/rhine-meuse/tidal.toml#L2109) | `gates[19]`<br>`coef` | `0.64` |  |
+| [2111](../regions/rhine-meuse/tidal.toml#L2111) | `gates[19]`<br>`target_level` | `0.0` |  |
+| [2112](../regions/rhine-meuse/tidal.toml#L2112) | `gates[19]`<br>`band_m` | `0.05` | As in `gates[8]`: control band, m (FDMR's choice) |
 | | **`gates[20]`** | | See the note on `gates[1]`. |
-| [2115](../regions/rhine-meuse/tidal.toml#L2115) | `gates[20]`<br>`width_m` | `28.0` |  |
-| [2116](../regions/rhine-meuse/tidal.toml#L2116) | `gates[20]`<br>`sill` | `-4.8` |  |
-| [2117](../regions/rhine-meuse/tidal.toml#L2117) | `gates[20]`<br>`coef` | `0.72` |  |
-| [2119](../regions/rhine-meuse/tidal.toml#L2119) | `gates[20]`<br>`close_at[1].level` | `1.8` |  |
+| [2118](../regions/rhine-meuse/tidal.toml#L2118) | `gates[20]`<br>`width_m` | `28.0` |  |
+| [2119](../regions/rhine-meuse/tidal.toml#L2119) | `gates[20]`<br>`sill` | `-4.8` |  |
+| [2120](../regions/rhine-meuse/tidal.toml#L2120) | `gates[20]`<br>`coef` | `0.72` |  |
+| [2122](../regions/rhine-meuse/tidal.toml#L2122) | `gates[20]`<br>`close_at[1].level` | `1.8` |  |
 | | **`gates[21]`** | | See the note on `gates[1]`. |
-| [2125](../regions/rhine-meuse/tidal.toml#L2125) | `gates[21]`<br>`width_m` | `14.0` |  |
-| [2126](../regions/rhine-meuse/tidal.toml#L2126) | `gates[21]`<br>`sill` | `-3.8` |  |
-| [2127](../regions/rhine-meuse/tidal.toml#L2127) | `gates[21]`<br>`coef` | `0.62` | As in `gates[5]`: sluice flow coefficient ([chow1959](references.md#chow1959)) |
-| [2129](../regions/rhine-meuse/tidal.toml#L2129) | `gates[21]`<br>`winter_level` | `-0.3` |  |
-| [2130](../regions/rhine-meuse/tidal.toml#L2130) | `gates[21]`<br>`summer_level` | `0.0` |  |
-| [2131](../regions/rhine-meuse/tidal.toml#L2131) | `gates[21]`<br>`band_m` | `0.05` | As in `gates[8]`: control band, m (FDMR's choice) |
+| [2128](../regions/rhine-meuse/tidal.toml#L2128) | `gates[21]`<br>`width_m` | `14.0` |  |
+| [2129](../regions/rhine-meuse/tidal.toml#L2129) | `gates[21]`<br>`sill` | `-3.8` |  |
+| [2130](../regions/rhine-meuse/tidal.toml#L2130) | `gates[21]`<br>`coef` | `0.62` | As in `gates[5]`: sluice flow coefficient ([chow1959](references.md#chow1959)) |
+| [2132](../regions/rhine-meuse/tidal.toml#L2132) | `gates[21]`<br>`winter_level` | `-0.3` |  |
+| [2133](../regions/rhine-meuse/tidal.toml#L2133) | `gates[21]`<br>`summer_level` | `0.0` |  |
+| [2134](../regions/rhine-meuse/tidal.toml#L2134) | `gates[21]`<br>`band_m` | `0.05` | As in `gates[8]`: control band, m (FDMR's choice) |
 | | **`gates[22]`** | | See the note on `gates[1]`. |
-| [2137](../regions/rhine-meuse/tidal.toml#L2137) | `gates[22]`<br>`width_m` | `8.0` |  |
-| [2138](../regions/rhine-meuse/tidal.toml#L2138) | `gates[22]`<br>`sill` | `-2.8` |  |
-| [2139](../regions/rhine-meuse/tidal.toml#L2139) | `gates[22]`<br>`coef` | `0.58` |  |
-| [2141](../regions/rhine-meuse/tidal.toml#L2141) | `gates[22]`<br>`target_level` | `0.0` |  |
-| [2142](../regions/rhine-meuse/tidal.toml#L2142) | `gates[22]`<br>`band_m` | `0.04` |  |
+| [2140](../regions/rhine-meuse/tidal.toml#L2140) | `gates[22]`<br>`width_m` | `8.0` |  |
+| [2141](../regions/rhine-meuse/tidal.toml#L2141) | `gates[22]`<br>`sill` | `-2.8` |  |
+| [2142](../regions/rhine-meuse/tidal.toml#L2142) | `gates[22]`<br>`coef` | `0.58` |  |
+| [2144](../regions/rhine-meuse/tidal.toml#L2144) | `gates[22]`<br>`target_level` | `0.0` |  |
+| [2145](../regions/rhine-meuse/tidal.toml#L2145) | `gates[22]`<br>`band_m` | `0.04` |  |
 | | **`stations[40]`** | | See the note on `stations[1]`. |
-| [2148](../regions/rhine-meuse/tidal.toml#L2148) | `stations[40]`<br>`off_m` | `2000` |  |
+| [2151](../regions/rhine-meuse/tidal.toml#L2151) | `stations[40]`<br>`off_m` | `2000` |  |
 | | **`stations[41]`** | | See the note on `stations[1]`. |
-| [2155](../regions/rhine-meuse/tidal.toml#L2155) | `stations[41]`<br>`off_m` | `2000` |  |
+| [2158](../regions/rhine-meuse/tidal.toml#L2158) | `stations[41]`<br>`off_m` | `2000` |  |
 | | **`stations[42]`** | | See the note on `stations[1]`. |
-| [2162](../regions/rhine-meuse/tidal.toml#L2162) | `stations[42]`<br>`off_m` | `3000` |  |
+| [2165](../regions/rhine-meuse/tidal.toml#L2165) | `stations[42]`<br>`off_m` | `3000` |  |
 
 ## Region sf-bay-delta
 
@@ -3031,11 +3034,11 @@ Every number the model is set with: in each region's settings and among the mode
 | [1010](../regions/sf-bay-delta/region.toml#L1010) | `river_temperature.land`<br>`airport_m` | `2000.0` |  |
 | [1011](../regions/sf-bay-delta/region.toml#L1011) | `river_temperature.land`<br>`days` | `14` |  |
 | | **`schedule`** | | This region's own cycle times, in UTC (fdmr_runner.schedule; staggered from the other regions' since 1 Dec 2026). The 6-hourly `full` cycle (named `delta` before #180) runs DSM2, the Bay and the coast as well (about 22 minutes); in its hours the hourly one is skipped (one fetch, not two, #86). The nightly runs at 00:05 Pacific Standard Time (#9). |
-| [1159](../regions/sf-bay-delta/region.toml#L1159) | `schedule`<br>`hourly.minute` | `20` |  |
-| [1159](../regions/sf-bay-delta/region.toml#L1159) | `schedule`<br>`hourly.skip_hours` | `[0, 6, 12, 18]` |  |
-| [1160](../regions/sf-bay-delta/region.toml#L1160) | `schedule`<br>`full.minute` | `20` |  |
+| [1159](../regions/sf-bay-delta/region.toml#L1159) | `schedule`<br>`hourly.minute` | `18` |  |
+| [1159](../regions/sf-bay-delta/region.toml#L1159) | `schedule`<br>`hourly.skip_hours` | `[0, 6, 8, 12, 18]` |  |
+| [1160](../regions/sf-bay-delta/region.toml#L1160) | `schedule`<br>`full.minute` | `18` |  |
 | [1160](../regions/sf-bay-delta/region.toml#L1160) | `schedule`<br>`full.hours` | `[0, 6, 12, 18]` |  |
-| [1161](../regions/sf-bay-delta/region.toml#L1161) | `schedule`<br>`nightly.minute` | `5` |  |
+| [1161](../regions/sf-bay-delta/region.toml#L1161) | `schedule`<br>`nightly.minute` | `18` |  |
 | [1161](../regions/sf-bay-delta/region.toml#L1161) | `schedule`<br>`nightly.hours` | `[8]` |  |
 
 ### river_breaches.toml
@@ -3203,8 +3206,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [24](../regions/test-colorado/region.toml#L24) | `reaches[1]`<br>`certainty.solid_days` | `5` | as the Sacramento's: about as far as the river forecasts reach, then falling to 0.2 at day 14, every reach's starting floor, set by hand (specification 8.2) |
 | [24](../regions/test-colorado/region.toml#L24) | `reaches[1]`<br>`certainty.floor` | `0.2` | as the Sacramento's: about as far as the river forecasts reach, then falling to 0.2 at day 14, every reach's starting floor, set by hand (specification 8.2) |
 | | **`schedule`** | | This region's own cycle times, in UTC (fdmr_runner.schedule; staggered from the other regions' since 1 Dec 2026): about 15 seconds a cycle. The nightly runs at 00:05 Arizona time (MST all year). |
-| [63](../regions/test-colorado/region.toml#L63) | `schedule`<br>`hourly.minute` | `56` |  |
-| [64](../regions/test-colorado/region.toml#L64) | `schedule`<br>`nightly.minute` | `5` |  |
+| [63](../regions/test-colorado/region.toml#L63) | `schedule`<br>`hourly.minute` | `54` |  |
+| [63](../regions/test-colorado/region.toml#L63) | `schedule`<br>`hourly.skip_hours` | `[7]` |  |
+| [64](../regions/test-colorado/region.toml#L64) | `schedule`<br>`nightly.minute` | `54` |  |
 | [64](../regions/test-colorado/region.toml#L64) | `schedule`<br>`nightly.hours` | `[7]` |  |
 
 ## Region venice-lagoon
@@ -3454,44 +3458,48 @@ Every number the model is set with: in each region's settings and among the mode
 | [387](../regions/venice-lagoon/tidal.toml#L387) | `pools[5]`<br>`area_m2` | `76000000` |  |
 | [388](../regions/venice-lagoon/tidal.toml#L388) | `pools[5]`<br>`bed` | `-1.05` |  |
 | [389](../regions/venice-lagoon/tidal.toml#L389) | `pools[5]`<br>`opening_m2` | `25000` |  |
-| | **`gates[1]`** | | ---- The Four Operable MOSE Mobile Storm-Barrier Arrays (preventive operational closure @ +0.95 m ZMPS for +1.10 m forecast) ---- |
-| [396](../regions/venice-lagoon/tidal.toml#L396) | `gates[1]`<br>`width_m` | `420.0` |  |
-| [397](../regions/venice-lagoon/tidal.toml#L397) | `gates[1]`<br>`sill` | `-6.5` |  |
-| [398](../regions/venice-lagoon/tidal.toml#L398) | `gates[1]`<br>`coef` | `0.92` |  |
-| [400](../regions/venice-lagoon/tidal.toml#L400) | `gates[1]`<br>`close_at[1].level` | `0.95` |  |
-| [400](../regions/venice-lagoon/tidal.toml#L400) | `gates[1]`<br>`close_at[2].level` | `0.95` |  |
+| | **`gates[1]`** | | ---- The Four Operable MOSE Mobile Storm-Barrier Arrays ---- Treporti protects low-lying northern lagoon islands with an earlier asynchronous closure lead (+0.95 m ZMPS) ahead of the deeper San Nicolo, Malamocco, and Chioggia main arrays (+1.10 m ZMPS trigger with 1 h minimum hold). |
+| [398](../regions/venice-lagoon/tidal.toml#L398) | `gates[1]`<br>`width_m` | `420.0` |  |
+| [399](../regions/venice-lagoon/tidal.toml#L399) | `gates[1]`<br>`sill` | `-6.5` |  |
+| [400](../regions/venice-lagoon/tidal.toml#L400) | `gates[1]`<br>`coef` | `0.92` |  |
+| [402](../regions/venice-lagoon/tidal.toml#L402) | `gates[1]`<br>`min_shut_s` | `3600.0` |  |
+| [403](../regions/venice-lagoon/tidal.toml#L403) | `gates[1]`<br>`close_at[1].level` | `0.95` |  |
+| [403](../regions/venice-lagoon/tidal.toml#L403) | `gates[1]`<br>`close_at[2].level` | `0.95` |  |
 | | **`gates[2]`** | | See the note on `gates[1]`. |
-| [406](../regions/venice-lagoon/tidal.toml#L406) | `gates[2]`<br>`width_m` | `400.0` |  |
-| [407](../regions/venice-lagoon/tidal.toml#L407) | `gates[2]`<br>`sill` | `-12.0` |  |
-| [408](../regions/venice-lagoon/tidal.toml#L408) | `gates[2]`<br>`coef` | `0.92` |  |
-| [410](../regions/venice-lagoon/tidal.toml#L410) | `gates[2]`<br>`close_at[1].level` | `0.95` |  |
-| [410](../regions/venice-lagoon/tidal.toml#L410) | `gates[2]`<br>`close_at[2].level` | `0.95` |  |
+| [409](../regions/venice-lagoon/tidal.toml#L409) | `gates[2]`<br>`width_m` | `400.0` |  |
+| [410](../regions/venice-lagoon/tidal.toml#L410) | `gates[2]`<br>`sill` | `-12.0` |  |
+| [411](../regions/venice-lagoon/tidal.toml#L411) | `gates[2]`<br>`coef` | `0.92` |  |
+| [413](../regions/venice-lagoon/tidal.toml#L413) | `gates[2]`<br>`min_shut_s` | `3600.0` |  |
+| [414](../regions/venice-lagoon/tidal.toml#L414) | `gates[2]`<br>`close_at[1].level` | `1.1` |  |
+| [414](../regions/venice-lagoon/tidal.toml#L414) | `gates[2]`<br>`close_at[2].level` | `1.05` |  |
 | | **`gates[3]`** | | See the note on `gates[1]`. |
-| [416](../regions/venice-lagoon/tidal.toml#L416) | `gates[3]`<br>`width_m` | `380.0` |  |
-| [417](../regions/venice-lagoon/tidal.toml#L417) | `gates[3]`<br>`sill` | `-14.0` |  |
-| [418](../regions/venice-lagoon/tidal.toml#L418) | `gates[3]`<br>`coef` | `0.92` |  |
-| [420](../regions/venice-lagoon/tidal.toml#L420) | `gates[3]`<br>`close_at[1].level` | `0.95` |  |
-| [420](../regions/venice-lagoon/tidal.toml#L420) | `gates[3]`<br>`close_at[2].level` | `0.95` |  |
+| [420](../regions/venice-lagoon/tidal.toml#L420) | `gates[3]`<br>`width_m` | `380.0` |  |
+| [421](../regions/venice-lagoon/tidal.toml#L421) | `gates[3]`<br>`sill` | `-14.0` |  |
+| [422](../regions/venice-lagoon/tidal.toml#L422) | `gates[3]`<br>`coef` | `0.92` |  |
+| [424](../regions/venice-lagoon/tidal.toml#L424) | `gates[3]`<br>`min_shut_s` | `3600.0` |  |
+| [425](../regions/venice-lagoon/tidal.toml#L425) | `gates[3]`<br>`close_at[1].level` | `1.1` |  |
+| [425](../regions/venice-lagoon/tidal.toml#L425) | `gates[3]`<br>`close_at[2].level` | `1.05` |  |
 | | **`gates[4]`** | | See the note on `gates[1]`. |
-| [426](../regions/venice-lagoon/tidal.toml#L426) | `gates[4]`<br>`width_m` | `360.0` |  |
-| [427](../regions/venice-lagoon/tidal.toml#L427) | `gates[4]`<br>`sill` | `-11.0` |  |
-| [428](../regions/venice-lagoon/tidal.toml#L428) | `gates[4]`<br>`coef` | `0.92` |  |
-| [430](../regions/venice-lagoon/tidal.toml#L430) | `gates[4]`<br>`close_at[1].level` | `0.95` |  |
-| [430](../regions/venice-lagoon/tidal.toml#L430) | `gates[4]`<br>`close_at[2].level` | `0.95` |  |
+| [431](../regions/venice-lagoon/tidal.toml#L431) | `gates[4]`<br>`width_m` | `360.0` |  |
+| [432](../regions/venice-lagoon/tidal.toml#L432) | `gates[4]`<br>`sill` | `-11.0` |  |
+| [433](../regions/venice-lagoon/tidal.toml#L433) | `gates[4]`<br>`coef` | `0.92` |  |
+| [435](../regions/venice-lagoon/tidal.toml#L435) | `gates[4]`<br>`min_shut_s` | `3600.0` |  |
+| [436](../regions/venice-lagoon/tidal.toml#L436) | `gates[4]`<br>`close_at[1].level` | `1.1` |  |
+| [436](../regions/venice-lagoon/tidal.toml#L436) | `gates[4]`<br>`close_at[2].level` | `1.05` |  |
 | | **`stations[1]`** | | ---- Exterior Reference & Held-Out Interior Verification Stations ---- |
-| [437](../regions/venice-lagoon/tidal.toml#L437) | `stations[1]`<br>`off_m` | `2000` |  |
+| [443](../regions/venice-lagoon/tidal.toml#L443) | `stations[1]`<br>`off_m` | `2000` |  |
 | | **`stations[2]`** | | See the note on `stations[1]`. |
-| [444](../regions/venice-lagoon/tidal.toml#L444) | `stations[2]`<br>`off_m` | `2000` |  |
+| [450](../regions/venice-lagoon/tidal.toml#L450) | `stations[2]`<br>`off_m` | `2000` |  |
 | | **`stations[3]`** | | See the note on `stations[1]`. |
-| [451](../regions/venice-lagoon/tidal.toml#L451) | `stations[3]`<br>`off_m` | `2000` |  |
+| [457](../regions/venice-lagoon/tidal.toml#L457) | `stations[3]`<br>`off_m` | `2000` |  |
 | | **`stations[4]`** | | See the note on `stations[1]`. |
-| [458](../regions/venice-lagoon/tidal.toml#L458) | `stations[4]`<br>`off_m` | `1000` |  |
+| [464](../regions/venice-lagoon/tidal.toml#L464) | `stations[4]`<br>`off_m` | `1000` |  |
 | | **`stations[5]`** | | See the note on `stations[1]`. |
-| [465](../regions/venice-lagoon/tidal.toml#L465) | `stations[5]`<br>`off_m` | `1500` |  |
+| [471](../regions/venice-lagoon/tidal.toml#L471) | `stations[5]`<br>`off_m` | `1500` |  |
 | | **`stations[6]`** | | See the note on `stations[1]`. |
-| [472](../regions/venice-lagoon/tidal.toml#L472) | `stations[6]`<br>`off_m` | `1500` |  |
+| [478](../regions/venice-lagoon/tidal.toml#L478) | `stations[6]`<br>`off_m` | `1500` |  |
 | | **`stations[7]`** | | See the note on `stations[1]`. |
-| [479](../regions/venice-lagoon/tidal.toml#L479) | `stations[7]`<br>`off_m` | `1500` |  |
+| [485](../regions/venice-lagoon/tidal.toml#L485) | `stations[7]`<br>`off_m` | `1500` |  |
 
 ## The model's own constants
 
@@ -3829,6 +3837,11 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_adapters/http.py:35](../python/fdmr_adapters/http.py#L35) | `BACKOFF_S` | `5.0` | first wait before a retry, doubling each time (FDMR's choice) |
 | [python/fdmr_adapters/http.py:36](../python/fdmr_adapters/http.py#L36) | `MAX_WAIT_S` | `120.0` | all the waits for one address, together, at most this (FDMR's choice: a cycle is hourly, #90) |
 | [python/fdmr_adapters/http.py:37](../python/fdmr_adapters/http.py#L37) | `MAX_TIMEOUTS` | `1` | after a timeout one more try, then give up: a server that does not answer costs a whole timeout each try (FDMR's choice) |
+| [python/fdmr_adapters/ispra.py:34](../python/fdmr_adapters/ispra.py#L34) | `STEP_10MIN` | `600` |  |
+| [python/fdmr_adapters/ispra.py:35](../python/fdmr_adapters/ispra.py#L35) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_adapters/ispra.py:36](../python/fdmr_adapters/ispra.py#L36) | `HOUR` | `3_600` | unit: seconds in an hour |
+| [python/fdmr_adapters/ispra.py:37](../python/fdmr_adapters/ispra.py#L37) | `MIN_LEVEL_M` | `-2.5` |  |
+| [python/fdmr_adapters/ispra.py:38](../python/fdmr_adapters/ispra.py#L38) | `MAX_LEVEL_M` | `3.5` |  |
 | [python/fdmr_adapters/mrms.py:35](../python/fdmr_adapters/mrms.py#L35) | `PARAMETER` | `(209, 6, 37)` |  |
 | [python/fdmr_adapters/mrms.py:36](../python/fdmr_adapters/mrms.py#L36) | `HOUR` | `3600` | unit: seconds in an hour |
 | [python/fdmr_adapters/mrms.py:38](../python/fdmr_adapters/mrms.py#L38) | `NO_COVERAGE` | `-3.0` |  |

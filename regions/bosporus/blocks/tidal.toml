@@ -1,0 +1,43 @@
+[block]
+id = "tidal"
+type = "tidal-network"
+contract = "0.1"
+dims = 1
+reach = "tidal"
+
+[block.laws]
+flow = "saint-venant-preissmann"
+salinity = "network-advection-dispersion"
+"salinity-from-chloride" = "knudsen-chlorinity"
+particles = "advection-random-walk"
+decay = "first-order"
+vertical = "well-mixed"
+
+[block.values]
+network = { file = "tidal.toml", at = "network", source = "ref:ozsoy2001_bosporus" }
+sections = { file = "tidal.json", source = "ref:ozsoy2001_bosporus" }
+
+[[block.port]]
+id = "black-sea-north"
+joins = "boundary:tide:ispra-BLACK_SEA_NORTH"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["level", "salinity"]
+note = "Black Sea entrance north of the -60 m sill."
+
+[[block.port]]
+id = "marmara-south"
+joins = "boundary:tide:ispra-MARMARA_SOUTH"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["level", "salinity"]
+note = "Sea of Marmara entrance south of the -32.5 m Holmboe sill."
+
+[[block.port]]
+id = "8"
+kind = "node"
+joins = "alibey_kagithane:port:mouth"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge", "parcels"]
+note = "Golden Horn headwaters."

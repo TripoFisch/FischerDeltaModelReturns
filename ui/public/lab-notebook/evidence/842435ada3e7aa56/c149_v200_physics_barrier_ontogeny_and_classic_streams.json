@@ -1,0 +1,101 @@
+{
+  "campaign": "C149",
+  "release_target": "2.0.0",
+  "timestamp_utc": "2026-12-18T21:34:22Z",
+  "c149a_deep_slot_and_hydrostatic": {
+    "hydrostatic_14d_max_u_m_s": 0.0,
+    "hydrostatic_pass": true,
+    "baseline_slot": {
+      "surface_psu": 0.1854,
+      "mid_psu": 25.2866,
+      "bottom_psu": 25.3206
+    },
+    "slot_shear_promoted": {
+      "surface_psu": 0.3471,
+      "mid_psu": 24.4362,
+      "bottom_psu": 24.4383
+    },
+    "bottom_salt_flushed_psu": 0.8823
+  },
+  "c149b_harbour_pocket_exchange": {
+    "baseline_no_pocket": {
+      "upper_minus2p5m_psu": 4.5997,
+      "mid_psu": 24.2951,
+      "lower_minus7m_psu": 30.7185,
+      "cell5_upper_psu": 5.4509,
+      "cell5_lower_psu": 30.9378
+    },
+    "with_harbour_pocket": {
+      "upper_minus2p5m_psu": 5.2168,
+      "mid_psu": 18.5965,
+      "lower_minus7m_psu": 28.8294,
+      "cell5_upper_psu": 7.0063,
+      "cell5_lower_psu": 29.1053
+    },
+    "upper_layer_salt_gain_psu": 0.6171,
+    "cell5_upper_salt_gain_psu": 1.5554,
+    "lower_layer_delta_psu": -1.8891
+  },
+  "c149c_ontogeny_and_growth_dilution": {
+    "whitefish_350mm_fixed_pelagic_ng_g": 136.27,
+    "whitefish_350mm_ontogenetic_shift_ng_g": 116.11,
+    "ontogenetic_overshoot_reduction_pct": 14.79,
+    "clam_no_growth_ug_g": 10.115,
+    "clam_with_growth_ug_g": 7.518,
+    "clam_effective_half_life_no_growth_d": 23.9,
+    "clam_effective_half_life_with_growth_d": 16.91
+  },
+  "c149d_asynchronous_barriers": {
+    "early_array_close_min": 60.0,
+    "main_array_close_min": 90.0,
+    "async_lead_time_min": 30.0,
+    "open_standing_active": true,
+    "storm_trigger_2p75_closed": true
+  },
+  "c149e_godfrey_frederick_streams": {
+    "sites": [
+      {
+        "site": "Copper Creek, VA",
+        "obs_k_m2_s": 20.0,
+        "elder_k_m2_s": 0.232,
+        "fischer_k_m2_s": 11.494,
+        "obs_over_elder": 86.0,
+        "fischer_over_obs": 0.575
+      },
+      {
+        "site": "Clinch River, TN",
+        "obs_k_m2_s": 14.9,
+        "elder_k_m2_s": 0.461,
+        "fischer_k_m2_s": 235.603,
+        "obs_over_elder": 32.3,
+        "fischer_over_obs": 15.812
+      },
+      {
+        "site": "Powell River, TN",
+        "obs_k_m2_s": 9.5,
+        "elder_k_m2_s": 0.277,
+        "fischer_k_m2_s": 57.555,
+        "obs_over_elder": 34.3,
+        "fischer_over_obs": 6.058
+      },
+      {
+        "site": "Coachella Canal, CA",
+        "obs_k_m2_s": 9.6,
+        "elder_k_m2_s": 0.407,
+        "fischer_k_m2_s": 45.231,
+        "obs_over_elder": 23.6,
+        "fischer_over_obs": 4.712
+      },
+      {
+        "site": "Atrisco Feeder Canal, NM",
+        "obs_k_m2_s": 9.3,
+        "elder_k_m2_s": 0.246,
+        "fischer_k_m2_s": 35.142,
+        "obs_over_elder": 37.8,
+        "fischer_over_obs": 3.779
+      }
+    ],
+    "elder_log10_rmse_decades": 1.597,
+    "fischer_log10_rmse_decades": 0.761
+  }
+}

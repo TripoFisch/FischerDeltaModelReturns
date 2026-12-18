@@ -1,6 +1,205 @@
 {
  "contract": "0.1",
  "regions": {
+  "bosporus": {
+   "name": "Istanbul, the Bosporus & Golden Horn (Two-Way Stratified Strait)",
+   "blocks": [
+    {
+     "id": "alibey_kagithane",
+     "type": "river-reach",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "alibey_kagithane",
+     "name": "Alibeykoy & Kagithane Streams entering the Golden Horn at Eyupsultan",
+     "kind": "river-routing",
+     "file": "regions/bosporus/blocks/alibey_kagithane.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "gauge-blend-lag-route"
+      },
+      {
+       "process": "channel",
+       "name": "wide-channel-uniform-flow"
+      },
+      {
+       "process": "travel-time",
+       "name": "measured-release-waves"
+      },
+      {
+       "process": "dispersion",
+       "name": "cross-channel-shear"
+      },
+      {
+       "process": "release",
+       "name": "held-or-rule"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [],
+     "ports": [
+      {
+       "id": "release",
+       "joins": "boundary:inflow:ispra-alibeykoy_head",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ],
+       "note": "Alibeykoy Stream above Golden Horn."
+      },
+      {
+       "id": "mouth",
+       "joins": "tidal:node:8",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "Alibeykoy and Kagithane inflow into Golden Horn at Eyupsultan.",
+       "other": {
+        "block": "tidal",
+        "port": "8"
+       }
+      }
+     ]
+    },
+    {
+     "id": "tidal",
+     "type": "tidal-network",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "tidal",
+     "name": "Bosporus Strait (Black Sea -60 m sill, Kandilli narrows, Golden Horn & Marmara -32.5 m sill)",
+     "kind": "1d-tidal-network",
+     "file": "regions/bosporus/blocks/tidal.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "saint-venant-preissmann"
+      },
+      {
+       "process": "salinity",
+       "name": "network-advection-dispersion"
+      },
+      {
+       "process": "salinity-from-chloride",
+       "name": "knudsen-chlorinity"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [
+      {
+       "name": "network",
+       "sources": [
+        "ref:ozsoy2001_bosporus"
+       ],
+       "file": "regions/bosporus/tidal.toml",
+       "at": "network",
+       "value": {
+        "datum": "MSL",
+        "source": "Ozsoy et al. (2001) + Turkish Navy SHOD + OpenStreetMap",
+        "lines": "osm",
+        "bed": "ncei_dem",
+        "bbox": [
+         28.86,
+         40.92,
+         29.26,
+         41.32
+        ],
+        "dx_m": 1000,
+        "dt_s": 120.0,
+        "theta": 0.6,
+        "manning": 0.024,
+        "top": 5.0
+       }
+      },
+      {
+       "name": "sections",
+       "sources": [
+        "ref:ozsoy2001_bosporus"
+       ],
+       "file": "regions/bosporus/tidal.json"
+      }
+     ],
+     "ports": [
+      {
+       "id": "black-sea-north",
+       "joins": "boundary:tide:ispra-BLACK_SEA_NORTH",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "level",
+        "salinity"
+       ],
+       "note": "Black Sea entrance north of the -60 m sill."
+      },
+      {
+       "id": "marmara-south",
+       "joins": "boundary:tide:ispra-MARMARA_SOUTH",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "level",
+        "salinity"
+       ],
+       "note": "Sea of Marmara entrance south of the -32.5 m Holmboe sill."
+      },
+      {
+       "id": "8",
+       "kind": "node",
+       "joins": "alibey_kagithane:port:mouth",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "Golden Horn headwaters.",
+       "other": {
+        "block": "alibey_kagithane",
+        "port": "mouth"
+       }
+      }
+     ]
+    }
+   ]
+  },
   "columbia": {
    "name": "Columbia River estuary, Bonneville Dam and Willamette Falls to the sea",
    "blocks": [
@@ -289,6 +488,346 @@
        "other": {
         "block": "tidal",
         "port": "9"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "humboldt-bay": {
+   "name": "Eureka & Humboldt Bay (Arcata Bay, Woodley Island & South Bay)",
+   "blocks": [
+    {
+     "id": "mad",
+     "type": "river-reach",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "mad",
+     "name": "Mad River, Blue Lake & Arcata Bottoms to Pacific / Mad River Slough",
+     "kind": "river-routing",
+     "file": "regions/humboldt-bay/blocks/mad.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "gauge-blend-lag-route"
+      },
+      {
+       "process": "channel",
+       "name": "wide-channel-uniform-flow"
+      },
+      {
+       "process": "travel-time",
+       "name": "measured-release-waves"
+      },
+      {
+       "process": "dispersion",
+       "name": "cross-channel-shear"
+      },
+      {
+       "process": "release",
+       "name": "held-or-rule"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [],
+     "ports": [
+      {
+       "id": "release",
+       "joins": "boundary:inflow:usgs-11481000",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ],
+       "note": "Mad River near Arcata."
+      },
+      {
+       "id": "mouth",
+       "joins": "tidal:node:7",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "Mad River Slough overflow/estuarine connection to Arcata Bay.",
+       "other": {
+        "block": "tidal",
+        "port": "7"
+       }
+      }
+     ]
+    },
+    {
+     "id": "tidal",
+     "type": "tidal-network",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "tidal",
+     "name": "Humboldt Bay: Entrance Jetties, Samoa & Eureka Channels, Arcata Bay & Hookton South Bay",
+     "kind": "1d-tidal-network",
+     "file": "regions/humboldt-bay/blocks/tidal.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "saint-venant-preissmann"
+      },
+      {
+       "process": "salinity",
+       "name": "network-advection-dispersion"
+      },
+      {
+       "process": "salinity-from-chloride",
+       "name": "knudsen-chlorinity"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [
+      {
+       "name": "network",
+       "sources": [
+        "ref:noaa_coops"
+       ],
+       "file": "regions/humboldt-bay/tidal.toml",
+       "at": "network",
+       "summary": "10 entries: datum, source, lines, bed, bbox, dx_m, dt_s, theta, manning, top"
+      },
+      {
+       "name": "sections",
+       "sources": [
+        "ref:fischer1982_humboldt"
+       ],
+       "file": "regions/humboldt-bay/tidal.json"
+      }
+     ],
+     "ports": [
+      {
+       "id": "ocean-bar",
+       "joins": "boundary:tide:noaa-tides-9418767",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "level",
+        "salinity"
+       ],
+       "note": "Pacific entrance outside Humboldt Bay jetties."
+      },
+      {
+       "id": "7",
+       "kind": "node",
+       "joins": "mad:port:mouth",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "Mad River Slough entering Arcata Bay.",
+       "other": {
+        "block": "mad",
+        "port": "mouth"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "mississippi-atchafalaya": {
+   "name": "Lower Mississippi-Atchafalaya Delta (Old River to the Gulf)",
+   "blocks": [
+    {
+     "id": "mississippi_head",
+     "type": "river-reach",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "mississippi_head",
+     "name": "Lower Mississippi Approach, Old River Control to Baton Rouge",
+     "kind": "river-routing",
+     "file": "regions/mississippi-atchafalaya/blocks/mississippi_head.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "gauge-blend-lag-route"
+      },
+      {
+       "process": "channel",
+       "name": "wide-channel-uniform-flow"
+      },
+      {
+       "process": "travel-time",
+       "name": "measured-release-waves"
+      },
+      {
+       "process": "dispersion",
+       "name": "cross-channel-shear"
+      },
+      {
+       "process": "release",
+       "name": "held-or-rule"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [],
+     "ports": [
+      {
+       "id": "release",
+       "joins": "boundary:inflow:usgs-07374000",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge"
+       ],
+       "note": "Mississippi River mainstem below Old River Control."
+      },
+      {
+       "id": "mouth",
+       "joins": "tidal:node:1",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "Mississippi mainstem entering Baton Rouge tidal reach.",
+       "other": {
+        "block": "tidal",
+        "port": "1"
+       }
+      }
+     ]
+    },
+    {
+     "id": "tidal",
+     "type": "tidal-network",
+     "dims": 1,
+     "contract": "0.1",
+     "reach": "tidal",
+     "name": "Lower Mississippi, Bonnet Carre, Lake Pontchartrain, Rigolets, Atchafalaya Basin, Wax Lake & Birdsfoot Passes",
+     "kind": "1d-tidal-network",
+     "file": "regions/mississippi-atchafalaya/blocks/tidal.toml",
+     "laws": [
+      {
+       "process": "flow",
+       "name": "saint-venant-preissmann"
+      },
+      {
+       "process": "salinity",
+       "name": "network-advection-dispersion"
+      },
+      {
+       "process": "salinity-from-chloride",
+       "name": "knudsen-chlorinity"
+      },
+      {
+       "process": "particles",
+       "name": "advection-random-walk"
+      },
+      {
+       "process": "decay",
+       "name": "first-order"
+      },
+      {
+       "process": "vertical",
+       "name": "well-mixed",
+       "profile": true
+      }
+     ],
+     "values": [
+      {
+       "name": "network",
+       "sources": [
+        "ref:usgs_waterdata"
+       ],
+       "file": "regions/mississippi-atchafalaya/tidal.toml",
+       "at": "network",
+       "summary": "10 entries: datum, source, lines, bed, bbox, dx_m, dt_s, theta, manning, top"
+      },
+      {
+       "name": "sections",
+       "sources": [
+        "ref:usace_oldriver_2011"
+       ],
+       "file": "regions/mississippi-atchafalaya/tidal.json"
+      }
+     ],
+     "ports": [
+      {
+       "id": "sw-pass-gulf",
+       "joins": "boundary:tide:noaa-tides-8760922",
+       "role": "takes-level",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "level",
+        "salinity"
+       ],
+       "note": "Gulf of Mexico entrance at Southwest Pass."
+      },
+      {
+       "id": "1",
+       "kind": "node",
+       "joins": "mississippi_head:port:mouth",
+       "role": "takes-flow",
+       "layers": {
+        "scheme": "single"
+       },
+       "quantities": [
+        "discharge",
+        "parcels"
+       ],
+       "note": "Mississippi inflow at Baton Rouge.",
+       "other": {
+        "block": "mississippi_head",
+        "port": "mouth"
        }
       }
      ]

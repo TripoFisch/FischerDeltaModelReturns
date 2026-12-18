@@ -1,0 +1,331 @@
+# Lower Mississippi-Atchafalaya Delta: single-counted 70/30 distributary & floodway network.
+[network]
+datum = "NAVD88"
+source = "USACE New Orleans District + NOAA NCEI Northern Gulf CUDEM + USGS NHD"
+lines = "nhd"
+bed = "ncei_dem"
+bbox = [-92.05, 28.80, -88.80, 31.22]
+dx_m = 3000
+dt_s = 300.0
+theta = 0.60
+manning = 0.025
+top = 14.0
+
+[salt]
+dispersion_m = 600.0
+cell_m = 2000.0
+boundary = { "sw-pass-gulf" = { value = 34.0 }, "south-pass-gulf" = { value = 33.5 }, "pass-a-loutre-gulf" = { value = 32.0 }, "rigolets-borgne" = { value = 12.0 }, "atchafalaya-bay" = { value = 8.0 } }
+rivers = { "baton-rouge" = { value = 0.05 }, "simmesport" = { value = 0.05 } }
+
+[[junctions]]
+id = "baton-rouge"
+lon = -91.19108
+lat = 30.44512
+inflow = { source = "usgs", site = "07374000" }
+
+[[junctions]]
+id = "donaldsonville"
+lon = -90.985
+lat = 30.112
+
+[[junctions]]
+id = "bonnet-carre-river"
+lon = -90.461
+lat = 29.998
+
+[[junctions]]
+id = "bonnet-carre-lake"
+lon = -90.42879
+lat = 30.04349
+
+[[junctions]]
+id = "pontchartrain-center"
+lon = -90.105
+lat = 30.175
+
+[[junctions]]
+id = "rigolets-borgne"
+lon = -89.655
+lat = 30.015
+stage = { source = "noaa-tides", site = "8761305", forecast_from = { source = "noaa-tides", site = "8761305", quantity = "tide_prediction" } }
+
+[[junctions]]
+id = "new-orleans"
+lon = -90.06217
+lat = 29.94889
+
+[[junctions]]
+id = "belle-chasse"
+lon = -89.976
+lat = 29.856
+
+[[junctions]]
+id = "head-of-passes"
+lon = -89.254
+lat = 29.152
+
+[[junctions]]
+id = "sw-pass-gulf"
+lon = -89.407
+lat = 28.932
+stage = { source = "noaa-tides", site = "8760922", forecast_from = { source = "noaa-tides", site = "8760922", quantity = "tide_prediction" } }
+
+[[junctions]]
+id = "south-pass-gulf"
+lon = -89.138
+lat = 28.992
+stage = { source = "noaa-tides", site = "8760922", forecast_from = { source = "noaa-tides", site = "8760922", quantity = "tide_prediction" } }
+
+[[junctions]]
+id = "pass-a-loutre-gulf"
+lon = -89.035
+lat = 29.165
+stage = { source = "noaa-tides", site = "8761724", forecast_from = { source = "noaa-tides", site = "8761724", quantity = "tide_prediction" } }
+
+[[junctions]]
+id = "simmesport"
+lon = -91.797
+lat = 30.982
+inflow = { source = "usgs", site = "07381490" }
+
+[[junctions]]
+id = "morganza-in"
+lon = -91.608
+lat = 30.735
+
+[[junctions]]
+id = "atchafalaya-basin"
+lon = -91.425
+lat = 30.185
+
+[[junctions]]
+id = "cypress-island"
+lon = -91.29738
+lat = 29.74800
+
+[[junctions]]
+id = "wax-lake-calumet"
+lon = -91.375
+lat = 29.698
+
+[[junctions]]
+id = "morgan-city"
+lon = -91.213
+lat = 29.698
+
+[[junctions]]
+id = "atchafalaya-bay"
+lon = -91.383
+lat = 29.45
+stage = { source = "noaa-tides", site = "8764227", forecast_from = { source = "noaa-tides", site = "8764227", quantity = "tide_prediction" } }
+
+[[channels]]
+id = "ms-br-don"
+display_width_m = 820
+names = ["Mississippi River"]
+coords = [[-91.15, 30.28], [-91.08, 30.15]]
+from = "baton-rouge"
+to = "donaldsonville"
+
+[[channels]]
+id = "ms-don-bc"
+display_width_m = 800
+names = ["Mississippi River"]
+coords = [[-90.72, 30.04]]
+from = "donaldsonville"
+to = "bonnet-carre-river"
+
+[[channels]]
+id = "ms-bc-nola"
+display_width_m = 780
+names = ["Mississippi River"]
+coords = [[-90.28, 29.96]]
+from = "bonnet-carre-river"
+to = "new-orleans"
+
+[[channels]]
+id = "ms-nola-bc"
+display_width_m = 760
+names = ["Mississippi River"]
+coords = [[-90.02, 29.9]]
+from = "new-orleans"
+to = "belle-chasse"
+
+[[channels]]
+id = "ms-bc-hop"
+display_width_m = 740
+names = ["Mississippi River"]
+coords = [[-89.82, 29.55], [-89.45, 29.32]]
+from = "belle-chasse"
+to = "head-of-passes"
+
+[[channels]]
+id = "sw-pass"
+display_width_m = 380
+names = ["Southwest Pass"]
+coords = [[-89.33, 29.04]]
+from = "head-of-passes"
+to = "sw-pass-gulf"
+
+[[channels]]
+id = "south-pass"
+display_width_m = 280
+names = ["South Pass"]
+coords = [[-89.19, 29.07]]
+from = "head-of-passes"
+to = "south-pass-gulf"
+
+[[channels]]
+id = "pass-a-loutre"
+display_width_m = 320
+names = ["Pass A Loutre"]
+coords = [[-89.14, 29.16]]
+from = "head-of-passes"
+to = "pass-a-loutre-gulf"
+
+[[channels]]
+id = "bc-pontchartrain"
+display_width_m = 1600
+names = ["Bonnet Carre Spillway"]
+coords = [[-90.448, 30.023]]
+from = "bonnet-carre-river"
+to = "bonnet-carre-lake"
+
+[[channels]]
+id = "pontchartrain-fw"
+display_width_m = 2400
+names = ["Lake Pontchartrain"]
+coords = [[-90.28, 30.055], [-90.113, 30.035]]
+from = "bonnet-carre-lake"
+to = "pontchartrain-center"
+
+[[channels]]
+id = "rigolets-pass"
+display_width_m = 850
+names = ["The Rigolets", "Chef Menteur Pass"]
+coords = [[-89.82, 30.12], [-89.68, 30.08]]
+from = "pontchartrain-center"
+to = "rigolets-borgne"
+
+[[channels]]
+id = "atch-sim-morg"
+display_width_m = 540
+names = ["Atchafalaya River"]
+coords = [[-91.72, 30.86]]
+from = "simmesport"
+to = "morganza-in"
+
+[[channels]]
+id = "atch-morg-basin"
+display_width_m = 1200
+names = ["Atchafalaya Basin"]
+coords = [[-91.52, 30.46]]
+from = "morganza-in"
+to = "atchafalaya-basin"
+
+[[channels]]
+id = "atch-basin-cyp"
+display_width_m = 1100
+names = ["Six Mile Lake", "Grand Lake"]
+coords = [[-91.36, 29.96]]
+from = "atchafalaya-basin"
+to = "cypress-island"
+
+[[channels]]
+id = "wax-lake-outlet"
+display_width_m = 320
+names = ["Wax Lake Outlet"]
+coords = [[-91.34, 29.72]]
+from = "cypress-island"
+to = "wax-lake-calumet"
+
+[[channels]]
+id = "lower-atch-mc"
+display_width_m = 460
+names = ["Lower Atchafalaya River"]
+coords = [[-91.26, 29.72]]
+from = "cypress-island"
+to = "morgan-city"
+
+[[channels]]
+id = "wax-to-bay"
+display_width_m = 550
+names = ["Wax Lake Delta"]
+coords = [[-91.41, 29.57]]
+from = "wax-lake-calumet"
+to = "atchafalaya-bay"
+
+[[channels]]
+id = "mc-to-bay"
+display_width_m = 620
+names = ["Atchafalaya Bay Channel"]
+coords = [[-91.27, 29.57]]
+from = "morgan-city"
+to = "atchafalaya-bay"
+
+[[pools]]
+id = "lake-pontchartrain"
+name = "Lake Pontchartrain open estuary net of spillway & Rigolets fairways"
+junction = "pontchartrain-center"
+coords = [[-90.42, 30.06], [-90.39, 30.22], [-90.24, 30.36], [-90.02, 30.38], [-89.84, 30.25], [-89.76, 30.14], [-89.9, 30.04], [-90.12, 30.01], [-90.3, 30.01]]
+area_m2 = 1630000000
+bed = -3.7
+opening_m2 = 45000
+
+[[pools]]
+id = "atchafalaya-swamp-lakes"
+name = "Atchafalaya Basin Grand & Six Mile Lakes floodplain storage net of fairway"
+junction = "atchafalaya-basin"
+coords = [[-91.62, 30.32], [-91.48, 30.42], [-91.32, 30.32], [-91.22, 30.05], [-91.26, 29.88], [-91.42, 29.86], [-91.56, 30.02], [-91.65, 30.18]]
+area_m2 = 320000000
+bed = -1.8
+opening_m2 = 22000
+
+[[stations]]
+site = "07374525"
+lon = -89.976
+lat = 29.856
+off_m = 4000
+held_out = true
+
+[[stations]]
+site = "07381590"
+lon = -91.375
+lat = 29.698
+off_m = 4000
+held_out = true
+
+[[stations]]
+site = "07381600"
+lon = -91.213
+lat = 29.698
+off_m = 4000
+held_out = true
+
+[[stations]]
+site = "8760922"
+lon = -89.407
+lat = 28.932
+off_m = 4000
+held_out = false
+
+[[stations]]
+site = "8761927"
+lon = -90.113
+lat = 30.027
+off_m = 4000
+held_out = true
+
+[[stations]]
+site = "8761305"
+lon = -89.655
+lat = 30.015
+off_m = 4000
+held_out = false
+
+[[stations]]
+site = "8764227"
+lon = -91.383
+lat = 29.45
+off_m = 4000
+held_out = false

@@ -150,7 +150,7 @@ struct Parcel {
     counted: bool,
     /// The currents it moves in.
     view: View,
-    /// Exchanges vertically across Surface / Mean / Bed views by turbulent mixing ε_v = 0.067 H u* (ref:fischer1979).
+    /// Exchanges vertically across Surface / Mean / Bed views by turbulent mixing `ε_v` = 0.067 H u* (ref:fischer1979).
     vertical_mix: bool,
     /// When it left the mesh (to sea or handed on), s; NaN while it is in the water.
     left: f64,
@@ -560,21 +560,22 @@ impl MeshTracer {
     /// Add a release at a point, moving in `view`. Returns false (and adds
     /// nothing) if the point is not on the mesh.
     pub fn add_release_in(&mut self, r: MeshRelease, view: View) -> bool {
-        self.add_release_inner(r, view, false)
+        self.add_release_inner(&r, view, false)
     }
 
     /// Add a dissolved column release distributed across Surface, Mean and Bed
-    /// views with vertical turbulent eddy exchange ε_v = 0.067 H u* (Fischer et al.
+    /// views with vertical turbulent eddy exchange `ε_v` = 0.067 H u* (Fischer et al.
     /// 1979, ref:fischer1979) whenever layered views cover the time. When no
     /// views are loaded, every parcel falls back cleanly to the depth mean.
     pub fn add_release_column(&mut self, r: MeshRelease) -> bool {
         if r.weathering.floats {
-            return self.add_release_inner(r, View::Surface, false);
+            return self.add_release_inner(&r, View::Surface, false);
         }
-        self.add_release_inner(r, View::Mean, true)
+        self.add_release_inner(&r, View::Mean, true)
     }
 
-    fn add_release_inner(&mut self, r: MeshRelease, view: View, vertical_mix: bool) -> bool {
+    fn add_release_inner(&mut self, r: &MeshRelease, view: View, vertical_mix: bool) -> bool {
+        const LAYERS: [View; 3] = [View::Surface, View::Mean, View::Bed];
         let Some(t) = self.locate(r.x, r.y) else {
             return false;
         };
@@ -582,7 +583,6 @@ impl MeshTracer {
         #[allow(clippy::cast_precision_loss)]
         let each = r.mass / n as f64;
         let [lo, hi] = r.weathering.windage;
-        const LAYERS: [View; 3] = [View::Surface, View::Mean, View::Bed];
         for i in 0..n {
             #[allow(clippy::cast_precision_loss)]
             let born = r.start + r.duration * (i as f64 + 0.5) / n as f64;
@@ -2863,7 +2863,10 @@ mod tests {
             .collect();
         let spread = xs.iter().copied().fold(f64::NEG_INFINITY, f64::max)
             - xs.iter().copied().fold(f64::INFINITY, f64::min);
-        assert!(spread > 300.0, "expected baroclinic shear spread > 300 m, got {spread}");
+        assert!(
+            spread > 300.0,
+            "expected baroclinic shear spread > 300 m, got {spread}"
+        );
         let bal = t.balance();
         let handed_mass: f64 = t.handed.iter().map(|h| h.1).sum();
         assert!((bal.in_water + bal.to_sea + handed_mass - 120.0).abs() < 1e-9);

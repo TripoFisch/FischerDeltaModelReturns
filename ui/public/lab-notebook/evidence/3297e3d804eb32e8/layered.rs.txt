@@ -404,6 +404,14 @@ pub struct Block {
     pub form_drag_max_width_m: f64,
     /// Optional Kraus-Turner / Kato-Phillips surface wind-mixing efficiency acting strictly across top interface `0-1` (`0.0` = disabled, `ref:wu1982wind`).
     pub top_wind_m: f64,
+    /// Opt-in deep-trench bed-shear bottom-entrainment coefficient (`0.0` = disabled; keeps default runs bit-identical).
+    pub slot_shear_ent: f64,
+    /// Minimum local total water depth (m) for deep-trench bed-shear entrainment (`0.0` = all depths when enabled).
+    pub slot_min_depth_m: f64,
+    /// Opt-in lateral cavity tidal-prism exchange entries `(cell_index, cavity_area_m2, exchange_efficiency)`.
+    pub harbour_pockets: Vec<(usize, f64, f64)>,
+    /// Last substep's surface elevation per cell (m) for lateral cavity tidal-prism pumping; allocated only when `harbour_pockets` is non-empty.
+    prev_surface_z: Vec<f64>,
     /// Per face and layer, its velocity, m/s.
     u: Vec<Vec<f64>>,
     /// Per face and layer, the flow over the last substep, m³/s.
@@ -557,6 +565,10 @@ impl Block {
             geom_form_drag: false,
             form_drag_max_width_m: f64::INFINITY,
             top_wind_m: 0.0,
+            slot_shear_ent: 0.0,
+            slot_min_depth_m: 0.0,
+            harbour_pockets: Vec::new(),
+            prev_surface_z: Vec::new(),
             u: vec![vec![0.0; n]; nf],
             q: vec![vec![0.0; n]; nf],
             guess,
@@ -609,6 +621,56 @@ impl Block {
     #[must_use]
     pub fn top_wind_entrainment(&self) -> f64 {
         self.top_wind_m
+    }
+
+    /// Configure opt-in deep-trench bed-shear upward entrainment coefficient `coeff`
+    /// acting on the lowest active interface where total water depth exceeds `min_depth_m`
+    /// (`0.0` = disabled, preserving default baseline bit-identity).
+    pub fn set_slot_shear_entrainment(&mut self, coeff: f64, min_depth_m: f64) {
+        self.slot_shear_ent = if coeff.is_finite() && coeff > 0.0 {
+            coeff
+        } else {
+            0.0
+        };
+        self.slot_min_depth_m = if min_depth_m.is_finite() && min_depth_m > 0.0 {
+            min_depth_m
+        } else {
+            0.0
+        };
+    }
+
+    #[must_use]
+    pub fn slot_shear_entrainment(&self) -> (f64, f64) {
+        (self.slot_shear_ent, self.slot_min_depth_m)
+    }
+
+    /// Configure opt-in lateral cavity tidal-prism exchange pockets
+    /// `(cell_index, cavity_area_m2, exchange_efficiency)`. Invalid indices or
+    /// non-positive areas/efficiencies are rejected.
+    ///
+    /// # Errors
+    /// Returns `BlockError` if any cell index is out of bounds or value is non-finite.
+    pub fn set_harbour_pockets(
+        &mut self,
+        pockets: Vec<(usize, f64, f64)>,
+    ) -> Result<(), BlockError> {
+        let nc = self.cells.len();
+        for &(c, area_m2, alpha) in &pockets {
+            if c >= nc || !area_m2.is_finite() || !alpha.is_finite() || area_m2 < 0.0 || alpha < 0.0
+            {
+                return Err(BlockError(
+                    "valid cell index and finite nonnegative cavity area/efficiency required"
+                        .into(),
+                ));
+            }
+        }
+        self.harbour_pockets = pockets;
+        self.prev_surface_z = if self.harbour_pockets.is_empty() {
+            Vec::new()
+        } else {
+            vec![f64::NAN; nc]
+        };
+        Ok(())
     }
 
     /// Configure an inverted downward-protruding surface ice keel (e.g. Stamukhi ridge `#274`) on `face`.
@@ -714,6 +776,9 @@ impl Block {
         }
         for f in &mut self.u {
             f.fill(0.0);
+        }
+        if !self.prev_surface_z.is_empty() {
+            self.prev_surface_z.fill(level);
         }
         #[cfg(feature = "hydraulic-midpoint")]
         {
@@ -1503,7 +1568,26 @@ impl Block {
                 } else {
                     0.0
                 };
-                let we = ((ent_f * du + w_wind_f) * bi).min(MAX_SHARE * ak1 / h.max(1e-9));
+                let w_slot_f = if self.slot_shear_ent > 0.0 && k + 2 == n {
+                    let h_tot_f =
+                        f64::midpoint(l.levels[0] - l.levels[n], r.levels[0] - r.levels[n]);
+                    if h_tot_f > self.slot_min_depth_m && p.manning > 0.0 {
+                        let rh_b = (ak1 / f64::midpoint(l.perim[k + 1], r.perim[k + 1]).max(1.0))
+                            .max(0.25);
+                        let u_star_b =
+                            G.sqrt() * p.manning * self.u[fi][k + 1].abs() / rh_b.powf(1.0 / 6.0);
+                        let u_star_b2 = u_star_b * u_star_b;
+                        let h_b_f = (ak1 / width.max(1e-6)).max(0.25);
+                        self.slot_shear_ent * u_star_b2 * u_star_b
+                            / (gp_f * h_b_f + u_star_b2 + 1e-6)
+                    } else {
+                        0.0
+                    }
+                } else {
+                    0.0
+                };
+                let we =
+                    ((ent_f * du + w_wind_f + w_slot_f) * bi).min(MAX_SHARE * ak1 / h.max(1e-9));
                 // Layer k (above): stress and the entrained water's momentum.
                 upper[k] = h * (ci + we) / ak;
                 diag[k] += upper[k];
@@ -2066,8 +2150,25 @@ impl Block {
                 } else {
                     0.0
                 };
+                let w_slot_c = if self.slot_shear_ent > 0.0 && k + 2 == n {
+                    let h_tot_c = col.levels[0] - col.levels[n];
+                    if h_tot_c > self.slot_min_depth_m && p.manning > 0.0 {
+                        let u_bot = faces.iter().map(|&fi| self.u[fi][k + 1].abs()).sum::<f64>()
+                            / faces.len().max(1) as f64;
+                        let rh_b = (self.area[c][k + 1] / col.perim[k + 1].max(1.0)).max(0.25);
+                        let u_star_b = G.sqrt() * p.manning * u_bot / rh_b.powf(1.0 / 6.0);
+                        let u_star_b2 = u_star_b * u_star_b;
+                        let h_b_c = (self.area[c][k + 1] / bs).max(0.25);
+                        self.slot_shear_ent * u_star_b2 * u_star_b / (gp * h_b_c + u_star_b2 + 1e-6)
+                    } else {
+                        0.0
+                    }
+                } else {
+                    0.0
+                };
                 // Entrainment: the lower layer's water up, with its salt.
-                let dv = ((ent_coeff * du + w_wind_c) * bi * len * h).min(MAX_SHARE * vb);
+                let dv =
+                    ((ent_coeff * du + w_wind_c + w_slot_c) * bi * len * h).min(MAX_SHARE * vb);
                 if dv > 0.0 {
                     let dm = dv * sb;
                     let dye = dv * (self.tracer[c][k + 1] / vb);
@@ -2095,6 +2196,37 @@ impl Block {
                     let (sk, sb) = (self.salt[c][k] / vk, self.salt[c][k + 1] / vb);
                     let e = (ks * bi * len * h).min(MAX_SHARE * vk * vb / (vk + vb));
                     let dm = e * (sb - sk);
+                    let dye = e * (self.tracer[c][k + 1] / vb - self.tracer[c][k] / vk);
+                    self.salt[c][k] += dm;
+                    self.salt[c][k + 1] -= dm;
+                    self.tracer[c][k] += dye;
+                    self.tracer[c][k + 1] -= dye;
+                }
+            }
+        }
+        // Opt-in lateral cavity tidal-prism exchange (zero ops when empty, preserving baseline identity).
+        if !self.harbour_pockets.is_empty() && n >= 2 {
+            for &(c, area_m2, alpha_h) in &self.harbour_pockets {
+                let z_now = cols[c].levels[0];
+                let z_prev = self.prev_surface_z[c];
+                self.prev_surface_z[c] = z_now;
+                if !z_prev.is_finite() || area_m2 <= 0.0 || alpha_h <= 0.0 {
+                    continue;
+                }
+                let q_prism = alpha_h * area_m2 * (z_now - z_prev).abs() / h.max(1e-9);
+                if q_prism <= 0.0 {
+                    continue;
+                }
+                let len = self.cells[c].length;
+                for k in 0..n - 1 {
+                    let (vk, vb) = (self.area[c][k] * len, self.area[c][k + 1] * len);
+                    if vk < 1e-9 || vb < 1e-9 {
+                        continue;
+                    }
+                    // Upper-column cavity mouth pumping weighted toward top interface k = 0.
+                    let w_k = 1.0 / (1.0 + k as f64);
+                    let e = (q_prism * w_k * h).min(MAX_SHARE * vk * vb / (vk + vb));
+                    let dm = e * (self.salt[c][k + 1] / vb - self.salt[c][k] / vk);
                     let dye = e * (self.tracer[c][k + 1] / vb - self.tracer[c][k] / vk);
                     self.salt[c][k] += dm;
                     self.salt[c][k + 1] -= dm;

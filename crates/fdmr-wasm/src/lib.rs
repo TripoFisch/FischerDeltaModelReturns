@@ -703,7 +703,10 @@ impl MeshEngine {
             2 => self.core.borrow_mut().add_release_in(r, View::Surface),
             3 => self.core.borrow_mut().add_release_in(r, View::Bed),
             _ if !substance.w.floats => self.core.borrow_mut().add_release_column(r),
-            _ => self.core.borrow_mut().add_release_in(r, View::of(&substance.w)),
+            _ => self
+                .core
+                .borrow_mut()
+                .add_release_in(r, View::of(&substance.w)),
         }
     }
 

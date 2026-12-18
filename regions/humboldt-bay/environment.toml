@@ -1,0 +1,121 @@
+[world_contract]
+schema_version = 1
+region_id = "humboldt-bay"
+region_name = "Eureka & Humboldt Bay (Arcata Bay & South Bay)"
+vertical_datum = "NAVD88"
+timezone = "America/Los_Angeles"
+forecast_horizon_hours = 48
+
+[accounting]
+single_counted_runoff_rule = "incremental-catchments-below-gauges-only"
+direct_open_water_rain_separated = true
+single_counted_storage_rule = "fairway-conveyance-plus-disjoint-pool-or-2d-sheet"
+waterbody_four_questions_verified = true
+
+[contracts.subsurface_bathymetry_and_geometry]
+status = "wired"
+warning_if_missing = "The model won't be as good as you want without subsurface bathymetry across the dredged -14.5 m entrance bar/jetties, Samoa & Eureka split around Woodley Island, and shallow Arcata/South Bay intertidal flats (-0.4 to +1.2 m NAVD): flat depths destroy the 68/32% North-to-South Bay tidal prism split."
+[contracts.subsurface_bathymetry_and_geometry.coverage]
+bays_and_sills = "surveyed"
+offshore_and_bars = "surveyed"
+rivers_and_canals = "surveyed_sections"
+[[contracts.subsurface_bathymetry_and_geometry.sources]]
+provider = "NOAA NCEI CUDEM + USACE Hydrographic Surveys"
+dataset_or_adapter = "tidal.json compound channel-flat cross-sections on NAVD88"
+vertical_datum = "NAVD88"
+spatial_resolution = "Entrance bar, Samoa/Eureka fairways & Arcata/South Bay flats"
+[[contracts.subsurface_bathymetry_and_geometry.expects]]
+quantity = "entrance_bar_and_intertidal_flats_bathymetry"
+unit = "m"
+datum_or_reference = "NAVD88"
+description = "Surveyed dredged shipping channels vs shallow intertidal eelgrass flats."
+
+[contracts.weather]
+status = "partial"
+warning_if_missing = "I can't be as good as possible unless you give me coastal North Coast winds and barometric pressure driving shallow Arcata Bay wind setup."
+[[contracts.weather.sources]]
+provider = "NOAA NDBC / NWS Coastal Forecast"
+dataset_or_adapter = "Hourly coastal wind & pressure"
+horizon_hours_ahead = 48
+cadence_minutes = 60
+spatial_binding = "North Spit & Humboldt Bar"
+[[contracts.weather.expects]]
+quantity = "wind_10m_u_v_and_pressure"
+unit = "m/s, hPa"
+datum_or_reference = "10 m marine anemometer, UTC"
+description = "Coastal wind stress driving bay setup and bar wave mixing."
+
+[contracts.precipitation_and_runoff]
+status = "partial"
+warning_if_missing = "I can't be as good as possible unless you give me North Coast rain onto Mad River Slough, Freshwater Creek, Elk River, and Salmon Creek."
+[[contracts.precipitation_and_runoff.sources]]
+provider = "USGS NWIS + NWS QPF"
+dataset_or_adapter = "Gauged Mad/Eel index + coastal QPF"
+horizon_hours_ahead = 48
+cadence_minutes = 15
+spatial_binding = "Arcata, Eureka & Hookton watersheds"
+[[contracts.precipitation_and_runoff.expects]]
+quantity = "tributary_runoff_and_direct_bay_rain"
+unit = "m3/s, mm/h"
+datum_or_reference = "UTC"
+description = "Separated creek runoff and direct rain on intertidal bay flats."
+
+[contracts.land_saturation_and_extent]
+status = "partial"
+warning_if_missing = "I can't be as good as possible unless you give me redwood-coast soil moisture deficit and exposed intertidal mudflat area."
+[[contracts.land_saturation_and_extent.sources]]
+provider = "NASA SMAP L4"
+dataset_or_adapter = "fdmr_plugins.river_routing.soil_deficit"
+horizon_hours_ahead = 0
+cadence_minutes = 180
+spatial_binding = "Humboldt coastal creeks & Arcata Bay flats"
+[[contracts.land_saturation_and_extent.expects]]
+quantity = "soil_water_deficit_mm"
+unit = "mm"
+datum_or_reference = "Root-zone storage deficit"
+description = "Antecedent coastal soil wetness."
+
+[contracts.ocean_and_tidal_boundaries]
+status = "wired"
+warning_if_missing = "I can't be as good as possible unless you give me NOAA 9418767 North Spit observed tides and predictions."
+[[contracts.ocean_and_tidal_boundaries.sources]]
+provider = "NOAA CO-OPS"
+dataset_or_adapter = "noaa-tides 9418767"
+horizon_hours_ahead = 48
+cadence_minutes = 6
+spatial_binding = "North Spit, Humboldt Bay Entrance"
+[[contracts.ocean_and_tidal_boundaries.expects]]
+quantity = "water_level_and_tide_prediction"
+unit = "m_NAVD88"
+datum_or_reference = "NAVD88, UTC"
+description = "Observed and predicted Pacific mixed-semidiurnal tides."
+
+[contracts.river_and_dam_boundaries]
+status = "wired"
+warning_if_missing = "I can't be as good as possible unless you give me live USGS Mad River and Eel River discharges."
+[[contracts.river_and_dam_boundaries.sources]]
+provider = "USGS NWIS"
+dataset_or_adapter = "usgs 11481000, 11477000"
+horizon_hours_ahead = 0
+cadence_minutes = 15
+spatial_binding = "Mad River & Eel coastal index"
+[[contracts.river_and_dam_boundaries.expects]]
+quantity = "discharge"
+unit = "m3/s"
+datum_or_reference = "NAVD88 gauge, UTC"
+description = "Live North Coast freshwater inflow."
+
+[contracts.water_quality_and_biology]
+status = "wired"
+warning_if_missing = "I can't be as good as possible unless you give me coastal salinity, water temperature, and Pacific/Olympia oyster & eelgrass biofilter kinetics."
+[[contracts.water_quality_and_biology.sources]]
+provider = "Humboldt Bay Harbor District / CeNCOOS"
+dataset_or_adapter = "biofilters.toml"
+horizon_hours_ahead = 0
+cadence_minutes = 60
+spatial_binding = "Arcata Bay oyster beds & South Bay eelgrass"
+[[contracts.water_quality_and_biology.expects]]
+quantity = "salinity_and_oyster_clearance"
+unit = "psu, m3/g/day"
+datum_or_reference = "NAVD88 & dry-tissue weight"
+description = "Estuarine salinity and oyster/eelgrass filtration."

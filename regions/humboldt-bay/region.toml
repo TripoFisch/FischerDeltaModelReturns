@@ -1,0 +1,81 @@
+# Humboldt Bay, Arcata Bay, South Bay & Mad River Estuary (Eureka, CA):
+# Sturgeon's seventh live region, directly connecting Hugo B. Fischer, Inc. &
+# Edmund H. Smith's (1982) Humboldt Bay dye study to a live single-counted estuary.
+# Datum: NAVD88 throughout.
+
+id = "humboldt-bay"
+name = "Eureka & Humboldt Bay (Arcata Bay, Woodley Island & South Bay)"
+timezone = "America/Los_Angeles"
+gauge_source = "usgs"
+
+[initial_view]
+lon = -124.1850
+lat = 40.8050
+zoom = 11.4
+
+[basemap]
+bbox = [-124.38, 40.62, -123.94, 41.00]
+maxzoom = 15
+
+[[reaches]]
+id = "mad"
+name = "Mad River, Blue Lake & Arcata Bottoms to Pacific / Mad River Slough"
+kind = "river-routing"
+mouth = [-124.13074, 40.91686]
+bed_slope = 1.4e-3
+certainty = { solid_days = 2, floor = 0.2 }
+maths = { channel = "wide-channel-uniform-flow" }
+
+[[reaches]]
+id = "tidal"
+name = "Humboldt Bay: Entrance Jetties, Samoa & Eureka Channels, Arcata Bay & Hookton South Bay"
+kind = "1d-tidal-network"
+network = "tidal"
+certainty = { solid_days = 2, floor = 0.2 }
+maths = { flow = "saint-venant-preissmann", salinity = "network-advection-dispersion", "salinity-from-chloride" = "knudsen-chlorinity" }
+parts = ["flow", "salinity", "salinity-from-chloride", "particles", "decay"]
+
+[[gauges]]
+reach = "mad"
+site = "11481000"
+name = "Mad River near Arcata, CA"
+role = "release"
+channel = { width_m = 52.0, slope = 1.4e-3, manning_n = 0.032 }
+
+[[stations]]
+source = "noaa-tides"
+site = "9418767"
+name = "North Spit, Humboldt Bay, CA"
+quantities = ["water_level", "tide_prediction"]
+datum = "NAVD"
+api_datum = "MSL"
+datum_offset_m = 1.12
+
+[[stations]]
+source = "usgs"
+site = "11481000"
+name = "Mad River near Arcata, CA"
+quantities = ["discharge"]
+
+[[stations]]
+source = "usgs"
+site = "11477000"
+name = "Eel River at Scotia, CA (regional North Coast inflow index)"
+quantities = ["discharge"]
+
+[[handoffs]]
+from = "mad"
+to = "tidal"
+at = "Mad River Slough northern connection to Arcata Bay"
+junction = "mad-slough-head"
+node = 7
+
+[guard]
+words = [
+  "Humboldt Bay", "Arcata Bay", "North Spit", "Fields Landing",
+  "Hookton", "Woodley Island", "Samoa Channel", "Mad River Slough",
+]
+
+[schedule]
+hourly = { minute = 0, skip_hours = [1] }
+nightly = { minute = 0, hours = [1] }

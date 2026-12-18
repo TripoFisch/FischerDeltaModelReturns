@@ -846,6 +846,13 @@ def plan_ispra(r: Run) -> None:
             if "water_level" in fcs:
                 r.attempt(f"ispra {site} water_level forecast",
                           lambda site=site, lon=lon, lat=lat: ispra.fetch_water_level_forecast(site, lon, lat, int(r.now)))
+        elif "water_level" in qs and st.get("marine_level") and lon is not None and lat is not None:
+            f0 = window(r.store.coverage(ISPRA, site, "water_level"), r.start, after=-3600)
+            offset_m = float(st.get("datum_offset_m", 0.0))
+            want_fc = "water_level" in fcs
+            r.attempt(f"ispra {site} marine water_level",
+                      lambda site=site, lon=lon, lat=lat, f0=f0, offset_m=offset_m, want_fc=want_fc:
+                      ispra.fetch_marine_water_level(site, float(lon), float(lat), int(f0), int(r.now), datum_offset_m=offset_m, forecast=want_fc))
         if "wind_speed" in qs and lon is not None and lat is not None:
             f0 = window(r.store.coverage(ISPRA, site, "wind_speed"), r.start, after=-3600)
             r.attempt(f"ispra {site} wind",

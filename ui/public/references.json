@@ -3949,7 +3949,7 @@
     },
     {
      "file": "crates/fdmr-math/src/biology.rs",
-     "line": 1115,
+     "line": 1117,
      "text": "benthic filter feeder (`ref:presser2013se`, `ref:chapra1997`)."
     },
     {
@@ -6265,6 +6265,25 @@
    ]
   },
   {
+   "key": "fischer1967_asce",
+   "authors": "Fischer, H. B.",
+   "year": 1967,
+   "title": "The mechanics of dispersion in natural streams",
+   "kind": "paper",
+   "in": "Journal of the Hydraulics Division, ASCE 93(HY6), 187-216",
+   "doi": "10.1061/JYCEAJ.0001706",
+   "note": "Demonstrates why transverse velocity shear across real river cross-sections produces longitudinal dispersion coefficients one to two orders of magnitude larger than Elder's (1959) vertical-shear formula.",
+   "checked": "ASCE record and dispersion integral formulation verified, 18 Dec 2026",
+   "citation": "Fischer, H. B. (1967). The mechanics of dispersion in natural streams. Journal of the Hydraulics Division, ASCE 93(HY6), 187-216. https://doi.org/10.1061/JYCEAJ.0001706",
+   "used": [
+    {
+     "file": "docs/release-2.0.0.md",
+     "line": 25,
+     "text": "Godfrey & Frederick (1970) 5-stream comparison (`ref:godfrey1970_pp433k`, `ref:fischer1967_asce`: `Copper Creek VA`, `Clinch River TN`, `Powell River TN`, `Coachella Canal CA`, `Atrisco Feeder Canal N"
+    }
+   ]
+  },
+  {
    "key": "fischer1968_pp582a",
    "authors": "Fischer, H. B.",
    "year": 1968,
@@ -6416,6 +6435,25 @@
    ]
   },
   {
+   "key": "fischer1982_humboldt",
+   "authors": "Fischer, H. B., and Smith, E. H.",
+   "year": 1982,
+   "title": "Analysis and interpretation of the dye concentration data gathered in Humboldt Bay",
+   "kind": "report",
+   "in": "Hugo B. Fischer, Inc., Cadet Hand Library Edmund H. Smith Collection, item 6121, shelf mark Smith GC 309 U6 A63 1982",
+   "url": "https://marinescience.ucdavis.edu/sites/g/files/dgvnsk9221/files/inline-files/CHL_Smith_Catalog.pdf#page=7",
+   "note": "Cataloged Humboldt Bay dye-study report establishing Hugo B. Fischer's field interpretation of tidal-prism flushing between Arcata (North) Bay and South Bay.",
+   "checked": "Cadet Hand Library catalog entry p. 7 verified, 18 Dec 2026",
+   "citation": "Fischer, H. B., and Smith, E. H. (1982). Analysis and interpretation of the dye concentration data gathered in Humboldt Bay. Hugo B. Fischer, Inc., Cadet Hand Library Edmund H. Smith Collection, item 6121, shelf mark Smith GC 309 U6 A63 1982. https://marinescience.ucdavis.edu/sites/g/files/dgvnsk9221/files/inline-files/CHL_Smith_Catalog.pdf#page=7",
+   "used": [
+    {
+     "file": "docs/release-2.0.0.md",
+     "line": 13,
+     "text": "Region `#7` · Humboldt Bay, Eel & Mad Rivers (`regions/humboldt-bay/`):** Hugo B. Fischer's 1982 dye-study estuary (`ref:fischer1982_humboldt`) — `11` channels, `2` intertidal+subtidal pools (`arcata-"
+    }
+   ]
+  },
+  {
    "key": "fischer1979",
    "authors": "Fischer, H. B., List, E. J., Koh, R. C. Y., Imberger, J., and Brooks, N. H.",
    "year": 1979,
@@ -6435,7 +6473,7 @@
     {
      "file": "crates/fdmr-compute/src/mesh/mod.rs",
      "line": 153,
-     "text": "Exchanges vertically across Surface / Mean / Bed views by turbulent mixing ε_v = 0.067 H u* (ref:fischer1979)."
+     "text": "Exchanges vertically across Surface / Mean / Bed views by turbulent mixing `ε_v` = 0.067 H u* (ref:fischer1979)."
     },
     {
      "file": "crates/fdmr-compute/src/mesh/mod.rs",
@@ -6499,7 +6537,7 @@
     },
     {
      "file": "crates/fdmr-math/src/layered.rs",
-     "line": 2253,
+     "line": 2385,
      "text": "Fischer `E_t = alpha * h * u_*` (`ref:fischer1979`), Munk-Anderson Richardson damping"
     },
     {
@@ -6831,6 +6869,26 @@
    ]
   },
   {
+   "key": "godfrey1970_pp433k",
+   "authors": "Godfrey, R. G., and Frederick, B. J.",
+   "year": 1970,
+   "title": "Stream dispersion at selected sites",
+   "kind": "report",
+   "in": "U.S. Geological Survey Professional Paper 433-K, U.S. Government Printing Office, Washington",
+   "doi": "10.3133/pp433K",
+   "url": "https://pubs.usgs.gov/pp/0433k/report.pdf",
+   "note": "Radioisotope dye dispersion surveys across natural streams and canals (Copper Creek VA, Clinch River TN, Powell River TN, Coachella Canal CA, Atrisco Feeder Canal NM) used by Fischer (1967, 1968) to validate transverse-shear longitudinal dispersion.",
+   "checked": "USGS Professional Paper 433-K site hydraulic parameters and observed K values verified, 18 Dec 2026",
+   "citation": "Godfrey, R. G., and Frederick, B. J. (1970). Stream dispersion at selected sites. U.S. Geological Survey Professional Paper 433-K, U.S. Government Printing Office, Washington. https://doi.org/10.3133/pp433K",
+   "used": [
+    {
+     "file": "docs/release-2.0.0.md",
+     "line": 25,
+     "text": "Godfrey & Frederick (1970) 5-stream comparison (`ref:godfrey1970_pp433k`, `ref:fischer1967_asce`: `Copper Creek VA`, `Clinch River TN`, `Powell River TN`, `Coachella Canal CA`, `Atrisco Feeder Canal N"
+    }
+   ]
+  },
+  {
    "key": "godin1972",
    "authors": "Godin, G.",
    "year": 1972,
@@ -7130,7 +7188,7 @@
     },
     {
      "file": "crates/fdmr-py/src/lib.rs",
-     "line": 2732,
+     "line": 2746,
      "text": "`(water_temp_c, do_mg_l, dt_s)` (`#278`, `ref:ullrich2001`, `ref:guimaraes2000`)."
     },
     {
@@ -7140,7 +7198,7 @@
     },
     {
      "file": "python/fdmr_plugins/biology/biofilters.py",
-     "line": 238,
+     "line": 240,
      "text": "below 2 mg O2/L (ref:ullrich2001, ref:guimaraes2000)."
     },
     {
@@ -8102,7 +8160,7 @@
     },
     {
      "file": "python/fdmr_plugins/biology/biofilters.py",
-     "line": 236,
+     "line": 238,
      "text": "Uses Kadlec & Wallace (2009, 2016; ref:kadlec2009, ref:kadlec2016) areal uptake scaled by"
     },
     {
@@ -8192,7 +8250,7 @@
     },
     {
      "file": "python/fdmr_plugins/biology/biofilters.py",
-     "line": 236,
+     "line": 238,
      "text": "Uses Kadlec & Wallace (2009, 2016; ref:kadlec2009, ref:kadlec2016) areal uptake scaled by"
     },
     {
@@ -10141,12 +10199,12 @@
     },
     {
      "file": "crates/fdmr-math/src/layered.rs",
-     "line": 657,
+     "line": 719,
      "text": "Convenience toggle delegating to `set_ri_damping` (`#289`, `ref:munk1948`)."
     },
     {
      "file": "crates/fdmr-math/src/layered.rs",
-     "line": 2254,
+     "line": 2386,
      "text": "`E_eff = E_t * (1 + beta * Ri)^(-n_exp)` (`ref:munk1948`) with `Ri = g' * h / u_*^2`"
     }
    ]
@@ -13081,6 +13139,25 @@
    ]
   },
   {
+   "key": "ozsoy2001_bosporus",
+   "authors": "Ozsoy, E., Di Iorio, D., Gregg, M. C., and Backhaus, J. O.",
+   "year": 2001,
+   "title": "Mixing in the Bosphorus Strait and the high-salinity dense water outflow into the Black Sea",
+   "kind": "paper",
+   "in": "Journal of Marine Systems 31(1-3), 99-135",
+   "doi": "10.1016/S0924-7963(01)00049-5",
+   "note": "Two-layer hydraulic control, northern (-60 m) and southern (-32.5 m) sills, Kandilli-Bebek narrows constriction, and Black Sea-Marmara opposing exchange fluxes (~18-20k m3/s surface outflow over ~9-10.5k m3/s Mediterranean undercurrent).",
+   "checked": "Published exchange flux, sill depths, and salinity contrast (~17.6 vs ~38.5 PSU) verified, 18 Dec 2026",
+   "citation": "Ozsoy, E., Di Iorio, D., Gregg, M. C., and Backhaus, J. O. (2001). Mixing in the Bosphorus Strait and the high-salinity dense water outflow into the Black Sea. Journal of Marine Systems 31(1-3), 99-135. https://doi.org/10.1016/S0924-7963(01)00049-5",
+   "used": [
+    {
+     "file": "docs/release-2.0.0.md",
+     "line": 15,
+     "text": "Region `#9` · Istanbul, the Bosporus & Golden Horn (`regions/bosporus/`):** `10` junctions, `9` channels, `1` lateral embayment pool (`buyukdere-bay`), Open-Meteo Marine steric sea-level + datum-offse"
+    }
+   ]
+  },
+  {
    "key": "paalvast2016kier",
    "authors": "Paalvast, P.",
    "year": 2016,
@@ -13474,7 +13551,7 @@
     },
     {
      "file": "crates/fdmr-math/src/biology.rs",
-     "line": 1115,
+     "line": 1117,
      "text": "benthic filter feeder (`ref:presser2013se`, `ref:chapra1997`)."
     },
     {
@@ -15443,7 +15520,7 @@
     {
      "file": "ui/public/lab-notebook/minmod-tvd-delta-excursion-rotterdam-lekhaven-p95-and-wind-portability-c88-c91-20261209.html",
      "line": 7,
-     "text": "<main><div class=\"nb-entry-shell\"><aside class=\"nb-aside\" aria-label=\"Experiment navigation\"><a class=\"nb-aside-back\" href=\"index.html#track-delta\">← Lab workbench (150)</a><h3>On this page</h3><ul><l"
+     "text": "<main><div class=\"nb-entry-shell\"><aside class=\"nb-aside\" aria-label=\"Experiment navigation\"><a class=\"nb-aside-back\" href=\"index.html#track-delta\">← Lab workbench (152)</a><h3>On this page</h3><ul><l"
     }
    ]
   },
@@ -15809,6 +15886,24 @@
      "file": "tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md",
      "line": 84,
      "text": "Outflow, hourly:** CWMS Data API (ref:usace_cwms), series `NWDP:BON.Flow-Out.Ave.1Hour.1Hour.CBT-REV`."
+    }
+   ]
+  },
+  {
+   "key": "usace_oldriver_2011",
+   "authors": "U.S. Army Corps of Engineers, Mississippi Valley Division",
+   "year": 2011,
+   "title": "Mississippi River and Tributaries 2011 Flood Report: Old River Control, Morganza Floodway, and Bonnet Carre Spillway Operations",
+   "kind": "report",
+   "url": "https://www.mvd.usace.army.mil/Missions/Mississippi-River-Science-Technology/2011-Flood/",
+   "note": "Metered floodway diversion hydrographs and latitude-flow partitioning (70/30 Mississippi/Atchafalaya split at Old River, simultaneous Morganza and Bonnet Carre openings) during the record May 2011 Lower Mississippi flood.",
+   "checked": "USACE Mississippi Valley Division 2011 flood record verified, 18 Dec 2026",
+   "citation": "U.S. Army Corps of Engineers, Mississippi Valley Division (2011). Mississippi River and Tributaries 2011 Flood Report: Old River Control, Morganza Floodway, and Bonnet Carre Spillway Operations. https://www.mvd.usace.army.mil/Missions/Mississippi-River-Science-Technology/2011-Flood/",
+   "used": [
+    {
+     "file": "docs/release-2.0.0.md",
+     "line": 14,
+     "text": "Region `#8` · Lower Mississippi–Atchafalaya Delta (`regions/mississippi-atchafalaya/`):** `19` junctions, `18` channels, `2` pools (`lake-pontchartrain`, `atchafalaya-swamp-lakes`), Old River `70/30` "
     }
    ]
   },
@@ -16824,7 +16919,7 @@
     },
     {
      "file": "crates/fdmr-py/src/lib.rs",
-     "line": 2732,
+     "line": 2746,
      "text": "`(water_temp_c, do_mg_l, dt_s)` (`#278`, `ref:ullrich2001`, `ref:guimaraes2000`)."
     },
     {
@@ -16834,7 +16929,7 @@
     },
     {
      "file": "python/fdmr_plugins/biology/biofilters.py",
-     "line": 238,
+     "line": 240,
      "text": "below 2 mg O2/L (ref:ullrich2001, ref:guimaraes2000)."
     },
     {
@@ -16922,7 +17017,7 @@
     },
     {
      "file": "crates/fdmr-math/src/layered.rs",
-     "line": 2255,
+     "line": 2387,
      "text": "from EOS-80 (`ref:unesco1981`) plus suspended sediment, lateral exchange flow"
     },
     {
@@ -18465,7 +18560,7 @@
     },
     {
      "file": "crates/fdmr-math/src/layered.rs",
-     "line": 600,
+     "line": 612,
      "text": "acting strictly across top interface `0-1` (`0.0` = disabled, `ref:wu1982wind`)."
     },
     {
@@ -18516,7 +18611,7 @@
     {
      "file": "ui/public/lab-notebook/carquinez-2x3-factorial-cudem-dam-thermal-and-rotterdam-wind-c83-c87-20261209.html",
      "line": 7,
-     "text": "<main><div class=\"nb-entry-shell\"><aside class=\"nb-aside\" aria-label=\"Experiment navigation\"><a class=\"nb-aside-back\" href=\"index.html#track-verification\">← Lab workbench (150)</a><h3>On this page</h3"
+     "text": "<main><div class=\"nb-entry-shell\"><aside class=\"nb-aside\" aria-label=\"Experiment navigation\"><a class=\"nb-aside-back\" href=\"index.html#track-verification\">← Lab workbench (152)</a><h3>On this page</h3"
     },
     {
      "file": "ui/public/lab-notebook/index.html",

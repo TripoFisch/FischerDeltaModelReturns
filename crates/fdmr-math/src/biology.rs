@@ -1092,6 +1092,8 @@ pub struct BenthicFilterParams {
     pub ke_per_day_20c: f64,
     /// Arrhenius temperature factor `theta` (`k(T) = k20 * theta^(T - 20)`).
     pub theta: f64,
+    /// Optional seasonal somatic growth-dilution rate `g_som` (`1 / day`, default `0.0`).
+    pub somatic_growth_per_day: f64,
 }
 
 /// Result of advancing a benthic filter-feeder bed over `dt_days`.
@@ -1136,7 +1138,9 @@ pub fn step_benthic_filter(
     };
     let tf = crate::fate::arrhenius(1.0, theta, water_temp_c);
     let ke = (params.ke_per_day_20c.max(1e-5)) * tf;
-    let half_life = std::f64::consts::LN_2 / ke;
+    let g_som = params.somatic_growth_per_day.max(0.0);
+    let k_eff = ke + g_som;
+    let half_life = std::f64::consts::LN_2 / k_eff;
 
     let submergence = (1.0 - air_exposure_hours_24h.clamp(0.0, 24.0) / 24.0).clamp(0.0, 1.0);
     let sal_gate = if salinity_psu < params.salinity_min_psu {
@@ -1178,14 +1182,14 @@ pub fn step_benthic_filter(
 
     let c0 = tissue_ug_g_dry.max(0.0);
     let c_new = if dt > 0.0 {
-        let decay = (-ke * dt).exp();
-        let c_ss = influx / ke;
+        let decay = (-k_eff * dt).exp();
+        let c_ss = influx / k_eff;
         (c_ss + (c0 - c_ss) * decay).max(0.0)
     } else {
         c0
     };
     let clear_days = if criterion_ug_g_dry > 0.0 && c_new > criterion_ug_g_dry {
-        (c_new / criterion_ug_g_dry).ln() / ke
+        (c_new / criterion_ug_g_dry).ln() / k_eff
     } else {
         0.0
     };
@@ -1560,6 +1564,7 @@ mod tests {
             ingestion_g_g_day_20c: 0.15,
             ke_per_day_20c: 0.015,
             theta: 1.05,
+            somatic_growth_per_day: 0.0,
         };
         let exposed = step_benthic_filter(
             1.0, 2.0, 12.0, 20.0, 10.0, 35.0, 7.5, 2.5, 0.0, 5.0, &clam_se, 30.0,

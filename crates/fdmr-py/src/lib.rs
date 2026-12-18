@@ -2554,6 +2554,20 @@ impl PyLayered {
         self.block.top_wind_entrainment()
     }
 
+    fn set_slot_shear_entrainment(&mut self, coeff: f64, min_depth_m: f64) {
+        self.block.set_slot_shear_entrainment(coeff, min_depth_m);
+    }
+
+    fn slot_shear_entrainment(&self) -> (f64, f64) {
+        self.block.slot_shear_entrainment()
+    }
+
+    fn set_harbour_pockets(&mut self, pockets: Vec<(usize, f64, f64)>) -> PyResult<()> {
+        self.block
+            .set_harbour_pockets(pockets)
+            .map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
     fn set_form_drag(&mut self, enabled: bool) {
         self.block.set_form_drag(enabled);
     }

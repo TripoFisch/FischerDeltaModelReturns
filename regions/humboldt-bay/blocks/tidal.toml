@@ -1,0 +1,35 @@
+[block]
+id = "tidal"
+type = "tidal-network"
+contract = "0.1"
+dims = 1
+reach = "tidal"
+
+[block.laws]
+flow = "saint-venant-preissmann"
+salinity = "network-advection-dispersion"
+"salinity-from-chloride" = "knudsen-chlorinity"
+particles = "advection-random-walk"
+decay = "first-order"
+vertical = "well-mixed"
+
+[block.values]
+network = { file = "tidal.toml", at = "network", source = "ref:noaa_coops" }
+sections = { file = "tidal.json", source = "ref:fischer1982_humboldt" }
+
+[[block.port]]
+id = "ocean-bar"
+joins = "boundary:tide:noaa-tides-9418767"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["level", "salinity"]
+note = "Pacific entrance outside Humboldt Bay jetties."
+
+[[block.port]]
+id = "7"
+kind = "node"
+joins = "mad:port:mouth"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge", "parcels"]
+note = "Mad River Slough entering Arcata Bay."

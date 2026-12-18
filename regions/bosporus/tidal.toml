@@ -1,0 +1,152 @@
+# Bosporus & Golden Horn network (paired with opt-in 2-layer exchange in bosporus_2layer.toml).
+[network]
+datum = "MSL"
+source = "Ozsoy et al. (2001) + Turkish Navy SHOD + OpenStreetMap"
+lines = "osm"
+bed = "ncei_dem"
+bbox = [28.86, 40.92, 29.26, 41.32]
+dx_m = 1000
+dt_s = 120.0
+theta = 0.60
+manning = 0.024
+top = 5.0
+
+[salt]
+dispersion_m = 350.0
+cell_m = 500.0
+boundary = { "black-sea-north" = { value = 17.6 }, "marmara-south" = { value = 38.5 } }
+rivers = { "halic-head" = { value = 0.2 } }
+
+[[junctions]]
+id = "black-sea-north"
+lon = 29.128
+lat = 41.232
+stage = { source = "ispra", site = "BLACK_SEA_NORTH" }
+
+[[junctions]]
+id = "anadolu-kavagi"
+lon = 29.084
+lat = 41.178
+
+[[junctions]]
+id = "sariyer-buyukdere"
+lon = 29.062
+lat = 41.158
+
+[[junctions]]
+id = "yenikoy-pasabahce"
+lon = 29.076
+lat = 41.122
+
+[[junctions]]
+id = "kandilli-bebek"
+lon = 29.051
+lat = 41.077
+
+[[junctions]]
+id = "ortakoy-cengelkoy"
+lon = 29.035
+lat = 41.049
+
+[[junctions]]
+id = "sarayburnu-uskudar"
+lon = 28.999
+lat = 41.018
+
+[[junctions]]
+id = "halic-head"
+lon = 28.94263
+lat = 41.05376
+inflow = { source = "ispra", site = "eyupsultan_halic", optional = true, catchment = { area_km2 = 120.0, cn_avg = 85.0, lag_h = 4.0, baseflow_m3_s = 3.2 } }
+
+[[junctions]]
+id = "halic-galata"
+lon = 28.973
+lat = 41.0205
+
+[[junctions]]
+id = "marmara-south"
+lon = 28.988
+lat = 40.985
+stage = { source = "ispra", site = "MARMARA_SOUTH" }
+
+[[channels]]
+id = "bs-kavagi"
+display_width_m = 1700
+names = ["Black Sea Entrance", "Northern Sill"]
+coords = [[29.11, 41.205]]
+from = "black-sea-north"
+to = "anadolu-kavagi"
+
+[[channels]]
+id = "kavagi-sariyer"
+display_width_m = 1450
+names = ["Buyukdere Strait"]
+coords = [[29.075, 41.168]]
+from = "anadolu-kavagi"
+to = "sariyer-buyukdere"
+
+[[channels]]
+id = "sariyer-yenikoy"
+display_width_m = 1350
+names = ["Yenikoy Bend"]
+coords = [[29.068, 41.14]]
+from = "sariyer-buyukdere"
+to = "yenikoy-pasabahce"
+
+[[channels]]
+id = "yenikoy-kandilli"
+display_width_m = 720
+names = ["Kandilli-Bebek Narrows"]
+coords = [[29.066, 41.098]]
+from = "yenikoy-pasabahce"
+to = "kandilli-bebek"
+
+[[channels]]
+id = "kandilli-ortakoy"
+display_width_m = 880
+names = ["Arnavutkoy-Vanikoy Reach"]
+coords = [[29.046, 41.061]]
+from = "kandilli-bebek"
+to = "ortakoy-cengelkoy"
+
+[[channels]]
+id = "ortakoy-sarayburnu"
+display_width_m = 1300
+names = ["Uskudar-Kabatas Reach"]
+coords = [[29.018, 41.033]]
+from = "ortakoy-cengelkoy"
+to = "sarayburnu-uskudar"
+
+[[channels]]
+id = "sarayburnu-marmara"
+display_width_m = 1500
+names = ["Southern Holmboe Sill"]
+coords = [[28.994, 41.002]]
+from = "sarayburnu-uskudar"
+to = "marmara-south"
+
+[[channels]]
+id = "halic-upper"
+display_width_m = 380
+names = ["Golden Horn (Halic)"]
+coords = [[28.952, 41.038], [28.964, 41.028]]
+from = "halic-head"
+to = "halic-galata"
+
+[[channels]]
+id = "halic-mouth"
+display_width_m = 420
+names = ["Galata Mouth"]
+coords = [[28.985, 41.019]]
+from = "halic-galata"
+to = "sarayburnu-uskudar"
+
+[[pools]]
+id = "buyukdere-bay"
+name = "Buyukdere lateral embayment along the northern strait"
+junction = "sariyer-buyukdere"
+coords = [[29.041, 41.158], [29.044, 41.168], [29.055, 41.17], [29.064, 41.165], [29.067, 41.156], [29.056, 41.149], [29.045, 41.151]]
+area_m2 = 6500000
+bed = -14.0
+opening_m2 = 8500

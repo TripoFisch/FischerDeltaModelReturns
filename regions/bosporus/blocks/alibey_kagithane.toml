@@ -1,0 +1,32 @@
+[block]
+id = "alibey_kagithane"
+type = "river-reach"
+contract = "0.1"
+dims = 1
+reach = "alibey_kagithane"
+
+[block.laws]
+flow = "gauge-blend-lag-route"
+channel = "wide-channel-uniform-flow"
+"travel-time" = "measured-release-waves"
+dispersion = "cross-channel-shear"
+release = "held-or-rule"
+particles = "advection-random-walk"
+decay = "first-order"
+vertical = "well-mixed"
+
+[[block.port]]
+id = "release"
+joins = "boundary:inflow:ispra-alibeykoy_head"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge"]
+note = "Alibeykoy Stream above Golden Horn."
+
+[[block.port]]
+id = "mouth"
+joins = "tidal:node:8"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["discharge", "parcels"]
+note = "Alibeykoy and Kagithane inflow into Golden Horn at Eyupsultan."

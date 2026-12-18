@@ -1,0 +1,121 @@
+[world_contract]
+schema_version = 1
+region_id = "mississippi-atchafalaya"
+region_name = "Lower Mississippi-Atchafalaya Delta (Old River to the Gulf)"
+vertical_datum = "NAVD88"
+timezone = "America/Chicago"
+forecast_horizon_hours = 48
+
+[accounting]
+single_counted_runoff_rule = "incremental-catchments-below-gauges-only"
+direct_open_water_rain_separated = true
+single_counted_storage_rule = "fairway-conveyance-plus-disjoint-pool-or-2d-sheet"
+waterbody_four_questions_verified = true
+
+[contracts.subsurface_bathymetry_and_geometry]
+status = "wired"
+warning_if_missing = "The model won't be as good as you want without subsurface bathymetry across the -26 m Mississippi mainstem thalweg, -15.2 m Southwest Pass salt-wedge sill, Wax Lake & Morgan City distributaries, and shallow Lake Pontchartrain (-3.7 m) & Atchafalaya swamp basins."
+[contracts.subsurface_bathymetry_and_geometry.coverage]
+bays_and_sills = "surveyed"
+offshore_and_bars = "surveyed"
+rivers_and_canals = "surveyed_sections"
+[[contracts.subsurface_bathymetry_and_geometry.sources]]
+provider = "USACE New Orleans District + NOAA NCEI CUDEM"
+dataset_or_adapter = "tidal.json deep thalweg + distributary sections"
+vertical_datum = "NAVD88"
+spatial_resolution = "Old River to Head of Passes, Pontchartrain & Atchafalaya Bay"
+[[contracts.subsurface_bathymetry_and_geometry.expects]]
+quantity = "thalweg_and_floodway_bathymetry"
+unit = "m"
+datum_or_reference = "NAVD88"
+description = "Deep navigation passes vs shallow swamp/estuary basins."
+
+[contracts.weather]
+status = "partial"
+warning_if_missing = "I can't be as good as possible unless you give me Gulf coastal winds and storm pressure driving Lake Pontchartrain and Atchafalaya Bay setup."
+[[contracts.weather.sources]]
+provider = "NOAA NDBC / NWS New Orleans"
+dataset_or_adapter = "Coastal marine wind & pressure"
+horizon_hours_ahead = 48
+cadence_minutes = 60
+spatial_binding = "Lake Pontchartrain, Grand Isle & Pilots Station"
+[[contracts.weather.expects]]
+quantity = "wind_10m_u_v_and_pressure"
+unit = "m/s, hPa"
+datum_or_reference = "10 m anemometer, UTC"
+description = "Marine wind stress across Pontchartrain and delta passes."
+
+[contracts.precipitation_and_runoff]
+status = "partial"
+warning_if_missing = "I can't be as good as possible unless you give me local Gulf Coast rainfall over Lake Pontchartrain and the lower Atchafalaya swamp basin."
+[[contracts.precipitation_and_runoff.sources]]
+provider = "NWS QPF / USGS"
+dataset_or_adapter = "Regional precipitation"
+horizon_hours_ahead = 48
+cadence_minutes = 60
+spatial_binding = "Lower Mississippi & Atchafalaya basins"
+[[contracts.precipitation_and_runoff.expects]]
+quantity = "direct_basin_precipitation"
+unit = "mm/h"
+datum_or_reference = "UTC"
+description = "Local storm rainfall separate from Old River mainstem inflows."
+
+[contracts.land_saturation_and_extent]
+status = "partial"
+warning_if_missing = "I can't be as good as possible unless you give me floodplain inundation extent across the Atchafalaya Basin and Bonnet Carre spillway."
+[[contracts.land_saturation_and_extent.sources]]
+provider = "NASA SMAP L4 + OPERA DSWx"
+dataset_or_adapter = "fdmr_runner.water_extent"
+horizon_hours_ahead = 0
+cadence_minutes = 180
+spatial_binding = "Atchafalaya Basin & coastal marshes"
+[[contracts.land_saturation_and_extent.expects]]
+quantity = "wet_floodplain_area_km2"
+unit = "km2"
+datum_or_reference = "Floodplain extent vs NAVD88"
+description = "Inundated swamp storage during floodway diversions."
+
+[contracts.ocean_and_tidal_boundaries]
+status = "wired"
+warning_if_missing = "I can't be as good as possible unless you give me Gulf of Mexico tides at Southwest Pass, Grand Isle, Shell Beach, and Amerada Pass."
+[[contracts.ocean_and_tidal_boundaries.sources]]
+provider = "NOAA CO-OPS"
+dataset_or_adapter = "noaa-tides 8760922, 8761724, 8761305, 8764227"
+horizon_hours_ahead = 48
+cadence_minutes = 6
+spatial_binding = "Delta passes & Gulf bays"
+[[contracts.ocean_and_tidal_boundaries.expects]]
+quantity = "water_level_and_tide_prediction"
+unit = "m_NAVD88"
+datum_or_reference = "NAVD88, UTC"
+description = "Gulf diurnal tide and storm-surge boundary levels."
+
+[contracts.river_and_dam_boundaries]
+status = "wired"
+warning_if_missing = "I can't be as good as possible unless you give me live Old River 70/30 metered discharges at Baton Rouge & Simmesport plus floodway gates."
+[[contracts.river_and_dam_boundaries.sources]]
+provider = "USGS NWIS + USACE Mississippi Valley Division"
+dataset_or_adapter = "usgs 07374000, 07381490, 07374525, 07381590, 07381600"
+horizon_hours_ahead = 0
+cadence_minutes = 15
+spatial_binding = "Baton Rouge, Simmesport, Belle Chasse, Wax Lake & Morgan City"
+[[contracts.river_and_dam_boundaries.expects]]
+quantity = "discharge_and_spillway_state"
+unit = "m3/s"
+datum_or_reference = "NAVD88 gauges, UTC"
+description = "70/30 latitude flow split and distributary discharge checks."
+
+[contracts.water_quality_and_biology]
+status = "wired"
+warning_if_missing = "I can't be as good as possible unless you give me Gulf salinity, river sediment loads, and Eastern oyster reef biofilter kinetics."
+[[contracts.water_quality_and_biology.sources]]
+provider = "USGS / CPRA Louisiana"
+dataset_or_adapter = "biofilters.toml"
+horizon_hours_ahead = 0
+cadence_minutes = 60
+spatial_binding = "Lake Borgne, Barataria & Atchafalaya Bay"
+[[contracts.water_quality_and_biology.expects]]
+quantity = "salinity_and_oyster_clearance"
+unit = "psu, m3/g/day"
+datum_or_reference = "NAVD88 & dry-tissue weight"
+description = "Salt-wedge intrusion and estuarine oyster filtration."

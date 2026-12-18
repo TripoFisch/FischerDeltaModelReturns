@@ -105,7 +105,7 @@ SECTIONS = {"id", "name", "timezone", "gauge_source", "reaches", "gauges", "stat
             "river_swot", "soil_moisture", "basemap", "initial_view", "guard", "versions", "schedule"}
 STATION_KEYS = {"source", "site", "name", "quantities", "reach", "lon", "lat", "duration", "forecasts",
                 "depth_cm", "depth_for", "datum", "api_datum", "datum_offset_m", "cycles",
-                "ioc_code", "lag_s", "catchment", "also_sites"}
+                "ioc_code", "lag_s", "catchment", "also_sites", "marine_level"}
 
 
 def _gauge_source(d: dict, g: dict) -> str:

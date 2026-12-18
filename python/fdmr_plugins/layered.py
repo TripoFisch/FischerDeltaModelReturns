@@ -349,6 +349,9 @@ def configure_hardened_block(
     form_drag: bool = True,
     form_drag_max_width_m: float | None = None,
     top_wind_entrainment: float = 0.0,
+    slot_shear_ent: float = 0.0,
+    slot_min_depth_m: float = 0.0,
+    harbour_pockets: list[tuple[int, float, float]] | None = None,
     min_substep_s: float = 0.25,
     ri_braked_exchange: bool = True,
     ri_alpha_exch: float = 3.33,
@@ -365,6 +368,10 @@ def configure_hardened_block(
         block.set_form_drag_max_width(float(form_drag_max_width_m))
     if top_wind_entrainment > 0.0 and hasattr(block, "set_top_wind_entrainment"):
         block.set_top_wind_entrainment(float(top_wind_entrainment))
+    if slot_shear_ent > 0.0 and hasattr(block, "set_slot_shear_entrainment"):
+        block.set_slot_shear_entrainment(float(slot_shear_ent), float(slot_min_depth_m))
+    if harbour_pockets and hasattr(block, "set_harbour_pockets"):
+        block.set_harbour_pockets([(int(c), float(a), float(al)) for c, a, al in harbour_pockets])
     if hasattr(block, "set_min_substep"):
         block.set_min_substep(float(min_substep_s))
     if hasattr(block, "set_ri_damping"):

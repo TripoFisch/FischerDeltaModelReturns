@@ -1156,6 +1156,6 @@ words = [
 # skipped (one fetch, not two, #86). The nightly runs at 00:05 Pacific
 # Standard Time (#9).
 [schedule]
-hourly = { minute = 20, skip_hours = [0, 6, 12, 18] }
-full = { minute = 20, hours = [0, 6, 12, 18] }
-nightly = { minute = 5, hours = [8] }
+hourly = { minute = 18, skip_hours = [0, 6, 8, 12, 18] }
+full = { minute = 18, hours = [0, 6, 12, 18] }
+nightly = { minute = 18, hours = [8] }

@@ -1,0 +1,20 @@
+[california_halibut]
+kind = "target"
+name = "California halibut (Paralichthys californicus)"
+status = "CDFW recreational size and bag limits apply inside Humboldt Bay."
+reaches = ["tidal"]
+default_legal_mode = "open_retention"
+monthly_season = [0.25, 0.30, 0.50, 0.75, 0.95, 1.00, 1.00, 0.95, 0.80, 0.60, 0.40, 0.25]
+closed_months = []
+migration_months = [5, 6, 7, 8]
+temperature_bands = [{ below = 10.0, score = 0.40 }, { below = 18.0, score = 1.0 }, { below = 99.0, score = 0.70 }]
+salinity_bands = [{ below = 20.0, score = 0.50, score_in_migration = 0.50 }, { below = 35.0, score = 1.0, score_in_migration = 1.0 }, { below = 99.0, score = 0.80, score_in_migration = 0.80 }]
+
+[green_sturgeon_protected]
+kind = "protected"
+name = "Green sturgeon (Acipenser medirostris — Southern DPS ESA Threatened)"
+status = "Strictly prohibited take / immediate release."
+reaches = ["tidal", "mad"]
+months = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+temperature_c = [8.0, 22.0]
+salinity_psu = [0.0, 35.0]

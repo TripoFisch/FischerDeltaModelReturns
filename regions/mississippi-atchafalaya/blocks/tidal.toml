@@ -1,0 +1,35 @@
+[block]
+id = "tidal"
+type = "tidal-network"
+contract = "0.1"
+dims = 1
+reach = "tidal"
+
+[block.laws]
+flow = "saint-venant-preissmann"
+salinity = "network-advection-dispersion"
+"salinity-from-chloride" = "knudsen-chlorinity"
+particles = "advection-random-walk"
+decay = "first-order"
+vertical = "well-mixed"
+
+[block.values]
+network = { file = "tidal.toml", at = "network", source = "ref:usgs_waterdata" }
+sections = { file = "tidal.json", source = "ref:usace_oldriver_2011" }
+
+[[block.port]]
+id = "sw-pass-gulf"
+joins = "boundary:tide:noaa-tides-8760922"
+role = "takes-level"
+layers = { scheme = "single" }
+quantities = ["level", "salinity"]
+note = "Gulf of Mexico entrance at Southwest Pass."
+
+[[block.port]]
+id = "1"
+kind = "node"
+joins = "mississippi_head:port:mouth"
+role = "takes-flow"
+layers = { scheme = "single" }
+quantities = ["discharge", "parcels"]
+note = "Mississippi inflow at Baton Rouge."

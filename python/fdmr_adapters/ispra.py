@@ -260,13 +260,13 @@ class IspraAdapter:
             return 0
         return self.store.put_values(SOURCE, site, "water_level", "m", values)
 
-    def _fetch_marine_surge(self, lon: float, lat: float) -> dict | None:
-        key = (round(lat, 3), round(lon, 3))
+    def _fetch_marine_surge(self, lon: float, lat: float, past_days: int = 3, forecast_days: int = 5) -> dict | None:
+        key = (round(lat, 3), round(lon, 3), int(past_days), int(forecast_days))
         if key in self._marine_cache:
             return self._marine_cache[key]
         url = (
             f"{OPEN_METEO_MARINE}?latitude={lat:.4f}&longitude={lon:.4f}"
-            "&hourly=sea_level_height_msl&past_days=3&forecast_days=5&timeformat=unixtime"
+            f"&hourly=sea_level_height_msl&past_days={int(past_days)}&forecast_days={int(forecast_days)}&timeformat=unixtime"
         )
         try:
             data = self.get_json(url, timeout=20.0)
@@ -276,6 +276,57 @@ class IspraAdapter:
             data = None
         self._marine_cache[key] = data
         return data
+
+    def fetch_marine_water_level(
+        self,
+        site: str,
+        lon: float,
+        lat: float,
+        start: int,
+        now: int,
+        *,
+        datum_offset_m: float = 0.0,
+        forecast: bool = True,
+        ahead_s: int = 4 * DAY,
+    ) -> int:
+        """Fetch Open-Meteo Marine `sea_level_height_msl` plus steric `datum_offset_m`,
+        interpolated onto 10-minute UTC steps for exterior sea boundaries without an active IOC gauge."""
+        past_days = min(92, max(16, int((now - start) // DAY) + 3))
+        fc_days = min(8, max(2, int(math.ceil(ahead_s / DAY)) + 1))
+        data = self._fetch_marine_surge(lon, lat, past_days=past_days, forecast_days=fc_days)
+        if data is None:
+            return 0
+        h = data["hourly"]
+        pts = [
+            (float(t), float(v) + float(datum_offset_m))
+            for t, v in zip(h.get("time") or [], h.get("sea_level_height_msl") or [])
+            if t is not None and v is not None and math.isfinite(float(v))
+        ]
+        if len(pts) < 2:
+            return 0
+        ts = np.array([p[0] for p in pts], dtype=float)
+        ys = np.array([p[1] for p in pts], dtype=float)
+        t_obs0 = max(int(ts[0]), int(start))
+        t_obs1 = min(int(ts[-1]), int(now))
+        n = 0
+        if t_obs1 >= t_obs0:
+            grid_obs = np.arange((t_obs0 // STEP_10MIN) * STEP_10MIN, t_obs1 + STEP_10MIN, STEP_10MIN, dtype=float)
+            vals_obs = np.interp(grid_obs, ts, ys)
+            n += self.store.put_values(
+                SOURCE, site, "water_level", "m",
+                [Value(t=int(gt), value=round(float(gv), 4), qualifier="om:marine") for gt, gv in zip(grid_obs, vals_obs) if start <= gt <= now],
+            )
+        if forecast:
+            t_fc0 = max(int(ts[0]), ((int(now) - 3 * HOUR) // STEP_10MIN) * STEP_10MIN)
+            t_fc1 = min(int(ts[-1]), int(now) + int(ahead_s))
+            if t_fc1 >= t_fc0:
+                grid_fc = np.arange(t_fc0, t_fc1 + STEP_10MIN, STEP_10MIN, dtype=float)
+                vals_fc = np.interp(grid_fc, ts, ys)
+                n += self.store.put_values(
+                    SOURCE, site, "water_level_forecast", "m",
+                    [Value(t=int(gt), value=round(float(gv), 4), qualifier="om:marine_fc") for gt, gv in zip(grid_fc, vals_fc)],
+                )
+        return n
 
     def _fetch_weather(self, fields: str, lon: float, lat: float, past_days: int, forecast_days: int) -> dict | None:
         key = (fields, round(lat, 3), round(lon, 3), past_days)
