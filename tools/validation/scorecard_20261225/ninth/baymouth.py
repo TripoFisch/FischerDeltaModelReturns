@@ -29,19 +29,25 @@ def shoulders(values, step=6):
     return [cross(-1), step * imax, cross(1)]
 
 
-def assess():
+def assess(cases=CASES, read=read, *, widened=False):
     out = {}
     previous = PREVIOUS / "evidence"
     masks = read("weather", previous)
     figure = read("figure18")
     z = figure["plotted_m"]
     assert len(z) == 421 and 0 < figure["max_step_min"] < 25
-    for mode, event, scale in CASES:
+    for mode, event, scale in cases:
         key = f"{mode}_{event}_{scale}"
         row = read("momentum_" + key)
         ref = read(f"inlet_banks_{event}_{scale}", previous)
         assert row["mode"] == mode and row["locations"] == ref["locations"]
-        assert row["ports"] == ref["ports"] and min(row["ports"]) >= 3
+        assert min(row["ports"]) >= 3
+        if widened and "wide" in mode.split("-"):
+            assert (
+                row["ports"][0] > ref["ports"][0] and row["ports"][1] == ref["ports"][1]
+            )
+        else:
+            assert row["ports"] == ref["ports"]
         audit = row["checks"]
         assert (
             audit["lost"] == 0

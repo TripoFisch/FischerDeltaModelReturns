@@ -8,7 +8,7 @@ export function acceleration(direction, transverse, rotation, pressure) {
   return pressure + (rotation ? (direction ? -1 : 1)*coriolis*transverse : 0);
 }
 
-export function solve({ transport, velocity, pressure, rotation, resistance, terrain, ridges, vector, field, depth, nx, ny, dx, dy, sea, tx, ty, dt, probes, dtout, drag, open, active, north, battery, river, discharge }) {
+export function solve({ transport, velocity, pressure, rotation, resistance, terrain, ridges, vector, field, depth, nx, ny, dx, dy, sea, tx, ty, dt, probes, dtout, drag, open, active, north, battery, river, discharge }, oceanFlux = null) {
   const h = Float64Array.from(depth);
   const count = h.length;
   if (nx * ny !== count || dtout % dt !== 0 || tx.length !== sea.length || ty.length !== sea.length) {
@@ -36,6 +36,11 @@ export function solve({ transport, velocity, pressure, rotation, resistance, ter
   }
   const from = Uint32Array.from(a), to = Uint32Array.from(b);
   const vertical = Uint8Array.from(axis), idx = Uint32Array.from(interior);
+  // A radiation law can replace the normal discharge on the ocean faces.
+  // A positive sign denotes the exterior on the low-index side.
+  const exterior = new Uint8Array(count);
+  if (oceanFlux) for (const k of open) exterior[k]=1;
+  const boundary = Int8Array.from(from,(k,i)=>exterior[k]-exterior[to[i]]);
   const q = new Float64Array(from.length);
   const cells=terrain.map(beds => beds && curve(beds));
   const faces=ridges.map(beds => curve(beds));
@@ -157,7 +162,8 @@ export function solve({ transport, velocity, pressure, rotation, resistance, ter
         const body=acceleration(direction,cross,rotation,grad[direction]);
         const bed=resistance?9.81*0.025**2/Math.cbrt(d):drag;
         const loss=(bed+(0.03-bed)*rough)*dt*frictionSpeed/d;
-        const flow=((velocity?axial*section:q[e])+dt*(section*(9.81*(z-r)/dl+body)+force))/(1+loss);
+        const flow=boundary[e] ? oceanFlux(z,r,d,aperture,boundary[e]) :
+          ((velocity?axial*section:q[e])+dt*(section*(9.81*(z-r)/dl+body)+force))/(1+loss);
         // Bound all four outflows by the actual volume, including partly wet cells.
         const rate=0.24*dl/dt;
         q[e]=Math.max(-rate*water[l],Math.min(rate*water[k],flow));

@@ -19,7 +19,7 @@ SOURCE = "https://www.gmrt.org/services/GridServer?minlongitude=-74.39&maxlongit
 HERE = Path(__file__).resolve().parent
 
 
-def domain(scale, mode):
+def domain(scale, mode, east_limit=-73.965):
     with tifffile.TiffFile(DATA / "seventh/harbor.tif") as f:
         meta = f.geotiff_metadata
         sx, sy, _ = meta["ModelPixelScale"]
@@ -30,7 +30,7 @@ def domain(scale, mode):
     i = int((y0 - north) / sy)
     j = scale
     n = int((north - 40.39) / sy) // scale
-    m = (int((-73.965 - x0) / sx) - j) // scale
+    m = (int((east_limit - x0) / sx) - j) // scale
     block = h[i : i + n * scale, j : j + m * scale].reshape(n, scale, m, scale)
     assert np.isfinite(block).all()
     depth = block.mean((1, 3))[::-1]
