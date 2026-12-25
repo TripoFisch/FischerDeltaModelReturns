@@ -14,10 +14,12 @@ SITES = {
 }
 
 
-def sample(early):
+def sample(early, *, window=None, source=source_data, current_dir=None):
     b = experiment(105)
     b.c96.CACHE_DIR = DATA / "cache/c96"
     start, end = ("2026-11-21", "2026-12-07") if early else ("2026-12-09", "2026-12-25")
+    if window:
+        start, end = window
     a, e = stamp(start), stamp(end)
 
     def forcing(src, site, q, t0, t1):
@@ -30,7 +32,7 @@ def sample(early):
                 else b.c96.fetch_usgs_series(site, "00060", start, end)
             )
         else:
-            rows = source_data(src, site, q, t0, t1)
+            rows = source(src, site, q, t0, t1)
         if not rows:
             raise ValueError((site, q))
         return b.c96.densify_for_drive(rows, t0, t1, q, 0.0)
@@ -41,9 +43,10 @@ def sample(early):
     times = np.arange(a + 300, e + 1, 300)
     work = {}
     for sid, (name, old, bin_no, depth, ebb) in SITES.items():
-        raw = json.loads(
-            (DATA / "more" / f"current{sid}_{start.replace('-', '')}.json").read_bytes()
-        )
+        path = DATA / "more" / f"current{sid}_{start.replace('-', '')}.json"
+        if current_dir:
+            path = current_dir / f"{sid}.json"
+        raw = json.loads(path.read_bytes())
         meta = raw["metadata"]
         site = dict(site=sid, lat=float(meta["lat"]), lon=float(meta["lon"]))
         i = d.net.channel_ids.index(name)

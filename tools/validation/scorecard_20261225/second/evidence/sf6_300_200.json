@@ -1,0 +1,87 @@
+{
+  "arm": "sf6_300_200",
+  "release_first_cell_in_reach": 14,
+  "reach_cells": 23,
+  "shooters_into_arthur_kill_advective_mol": {
+    "mean_flow": -0.06987946169044988,
+    "covariance": 0.07586713773541531,
+    "net": 0.005987676044965419
+  },
+  "surface_1_2m_11day_transect_rmse": 0.0558,
+  "domain_comparison_flushing_per_day": {
+    "c106_c119_3element_newark_core": {
+      "elements_counted": [
+        "newark-bay-north",
+        "newark-bay-south",
+        "shooters-bergen",
+        "pool:Newark Bay Shoals"
+      ],
+      "lambda_total_per_day_obs0_29": 0.2746,
+      "lambda_flush_only_per_day_obs0_13": 0.0355,
+      "tau_flush_days_obs7_7": 28.18,
+      "lambda_gas_per_day_obs0_17": 0.2392
+    },
+    "caplow_18box_full_domain": {
+      "elements_counted": [
+        "newark-bay-north",
+        "newark-bay-south",
+        "shooters-bergen",
+        "pool:Newark Bay Shoals",
+        "kill-van-kull",
+        "arthur-kill-north",
+        "arthur-kill-south",
+        "hackensack-river (lower 8 km)",
+        "passaic-river (lower 6 km)"
+      ],
+      "lambda_total_per_day_obs0_29": 0.2869,
+      "lambda_flush_only_per_day_obs0_13": 0.0464,
+      "tau_flush_days_obs7_7": 21.57,
+      "lambda_gas_per_day_obs0_17": 0.2405
+    }
+  },
+  "arthur_kill_front_propagation_km_per_day": {
+    "published_caplow2003_km_d": [
+      1.6,
+      0.47
+    ],
+    "signed_common_state_km_d": 0.2738,
+    "signed_raw_km_d": 0.0772,
+    "old_c119_newark_bay_threshold_uncorrected_km_d": 0.0,
+    "caplow_matched_seaward_peak_1_over_e_uncorrected_km_d": 0.077,
+    "caplow_matched_seaward_peak_1_over_e_common_tidal_state_km_d": 0.274,
+    "daily_common_tidal_state_front_samples_km": [
+      [
+        0.92,
+        0.0
+      ],
+      [
+        2.79,
+        2.657
+      ],
+      [
+        4.0,
+        0.0
+      ],
+      [
+        5.08,
+        0.0
+      ],
+      [
+        6.17,
+        0.0
+      ]
+    ]
+  },
+  "shooters_island_signed_tidal_exchange_and_phase": {
+    "kill_van_kull_rms_discharge_m3_s": 1592.9,
+    "kill_van_kull_net_subtidal_east_m3_s": 150.11,
+    "arthur_kill_north_rms_discharge_m3_s": 789.1,
+    "arthur_kill_north_net_subtidal_south_m3_s": -161.75,
+    "kvk_to_ak_tidal_prism_rms_ratio": 2.02,
+    "kvk_export_share_of_kills_pct": 97.5,
+    "arthur_kill_export_share_of_kills_pct": 2.5,
+    "observed_battery_minus_sandyhook_m2_lag_min": 25.2,
+    "modeled_bergen_pt_minus_arthur_kill_south_m2_lag_min": 26.7
+  },
+  "mass_closure_conservative_mol": 9.847e-10
+}

@@ -1,5 +1,7 @@
 # Sturgeon benchmark reruns · 25 December 2026
 
+**Update.** The [second review](second/README.md) records the approved Columbia promotion, the Mississippi and Zeeland release, and the next tests of all seven amber and two red rows. This page preserves the initial comparison before deployment.
+
 This review covers the eight amber and two red rows on the [v2.0.0 scorecard](https://tripofisch.com/sturgeon/). The comparison starts at [a7d7dea](https://github.com/TripoFisch/FischerDeltaModelReturns/tree/a7d7deafc085d00ae626e831176a8cc961ec7a6d). All ten rows have new runs. The release grades and production forecasts remain unchanged. These are retrospective experiments for an educational model. They do not establish operational forecast skill.
 
 ## Where we stand

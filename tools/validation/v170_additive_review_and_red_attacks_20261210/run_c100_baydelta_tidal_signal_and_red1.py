@@ -482,6 +482,10 @@ def run_coupled_hydraulics(d0_spin: str, d0_eval: str, d1_eval: str, compound_tr
         s_ext = [0.95 * s_gg, 0.99 * s_gg, 1.02 * s_gg]
         s_int0 = blk3.salinities()[0]
         sbv = [s_ext[lk] if gg_inflow_prev[lk] else float(s_int0[lk]) for lk in range(3)]
+        if getattr(experiment, "ocean_donor", False):
+            # The layered solver selects the salt donor at each substep,
+            # including when flow changes sign within a 15-minute interval.
+            sbv = s_ext
         zn3, given = coup3.step(zn3, ("level", za, ifaces, sbv), ("level", zb, ifaces, sbv), {1: s_fresh, 2: 0.22})
         ef3 = sv3.end_flows()
         qr_sv3[k] = -float(given[1])

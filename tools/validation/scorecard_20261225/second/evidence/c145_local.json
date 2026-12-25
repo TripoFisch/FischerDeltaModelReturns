@@ -1,0 +1,169 @@
+{
+  "skagit_freshwater_whidbey_split": {
+    "mean_skagit_inflow_m3_s": 605.4,
+    "deception_pass_rms_tidal_flow_m3_s": 898.0,
+    "saratoga_passage_rms_tidal_flow_m3_s": 32752.0,
+    "net_export_deception_pass_m3_s": 70.2,
+    "net_export_saratoga_passage_m3_s": 448.43,
+    "deception_pass_export_share": 0.1354,
+    "saratoga_passage_export_share": 0.8646,
+    "pnnl_literature_deception_share_range": [
+      0.28,
+      0.38
+    ],
+    "skagit_bay_e_folding_retention_hours": 187.24,
+    "admiralty_sill_3layer_surface_export_share": 0.79,
+    "admiralty_sill_3layer_deep_reflux_share": 0.21
+  },
+  "fischer_1965_green_duwamish_replay": {
+    "discharge_m3_s": 8.78,
+    "cherry_street_distinct_tidal_passages_detected": 3,
+    "cherry_street_passage_peak_hours": [
+      1.58,
+      8.67,
+      10.58
+    ],
+    "usgs_pp582a_observed_cherry_passages": 3,
+    "boeing_bridge_centroid_arrival_hours": 15.83,
+    "usgs_pp582a_observed_boeing_arrival_hours": 15.6
+  },
+  "earlier": {
+    "start": "2026-11-24T00:00:00Z",
+    "n": 0.031,
+    "scores": {
+      "9447130": {
+        "model": {
+          "n": 1344,
+          "observed": 1.6861183035714287,
+          "modeled": 1.7057005063736992,
+          "bias": 0.019582202802270743,
+          "rmse": 0.22574983061394566,
+          "centered": 0.22489891808462728,
+          "m2_amplitude_ratio": 1.2326437267206627,
+          "m2_lag_min": -10.237575973823523
+        },
+        "reference": {
+          "n": 1344,
+          "observed": 1.6861183035714287,
+          "modeled": 1.6954386160714285,
+          "bias": 0.009320312500000096,
+          "rmse": 0.4029850345335863,
+          "centered": 0.402877239159695,
+          "m2_amplitude_ratio": 0.6407978075157834,
+          "m2_lag_min": -42.65274148418513
+        }
+      },
+      "9446484": {
+        "model": {
+          "n": 1344,
+          "observed": 1.7268165922619048,
+          "modeled": 1.7102380147774074,
+          "bias": -0.0165785774844974,
+          "rmse": 0.2272064628346459,
+          "centered": 0.22660081094828818,
+          "m2_amplitude_ratio": 1.2236006202344398,
+          "m2_lag_min": -10.108356910001294
+        },
+        "reference": {
+          "n": 1344,
+          "observed": 1.7268165922619048,
+          "modeled": 1.6954386160714285,
+          "bias": -0.031377976190476095,
+          "rmse": 0.4539369134077627,
+          "centered": 0.4528511278161473,
+          "m2_amplitude_ratio": 0.603194846036332,
+          "m2_lag_min": -44.508945577908364
+        }
+      },
+      "9445958": {
+        "model": {
+          "n": 1344,
+          "observed": 1.744013392857143,
+          "modeled": 1.7144565704760053,
+          "bias": -0.029556822381137538,
+          "rmse": 0.30442627258477145,
+          "centered": 0.3029880355568309,
+          "m2_amplitude_ratio": 1.332768676700736,
+          "m2_lag_min": -6.176635744574499
+        },
+        "reference": {
+          "n": 1344,
+          "observed": 1.744013392857143,
+          "modeled": 1.6954386160714285,
+          "bias": -0.0485747767857143,
+          "rmse": 0.48883170120774155,
+          "centered": 0.4864122975068299,
+          "m2_amplitude_ratio": 0.6198244950806632,
+          "m2_lag_min": -55.78416658930521
+        }
+      }
+    },
+    "inputs": {
+      "9444900": {
+        "max_internal_gap_h": 0.1,
+        "start_hold_h": 0.0,
+        "end_hold_h": 0.0
+      },
+      "9449880": {
+        "max_internal_gap_h": 0.1,
+        "start_hold_h": 0.0,
+        "end_hold_h": 0.0
+      },
+      "12200500": {
+        "max_internal_gap_h": 0.25,
+        "start_hold_h": 0.0,
+        "end_hold_h": 0.0
+      },
+      "12167000": {
+        "max_internal_gap_h": 0.25,
+        "start_hold_h": 0.0,
+        "end_hold_h": 0.0
+      },
+      "12150800": {
+        "max_internal_gap_h": 0.25,
+        "start_hold_h": 0.0,
+        "end_hold_h": 0.0
+      },
+      "12113000": {
+        "max_internal_gap_h": 0.25,
+        "start_hold_h": 0.0,
+        "end_hold_h": 0.0
+      },
+      "12119000": {
+        "max_internal_gap_h": 0.25,
+        "start_hold_h": 0.0,
+        "end_hold_h": 0.0
+      },
+      "12061500": {
+        "max_internal_gap_h": 0.25,
+        "start_hold_h": 0.0,
+        "end_hold_h": 0.0
+      },
+      "12101500": {
+        "max_internal_gap_h": 0.25,
+        "start_hold_h": 0.0,
+        "end_hold_h": 0.0
+      },
+      "12089500": {
+        "max_internal_gap_h": 0.25,
+        "start_hold_h": 0.0,
+        "end_hold_h": 0.0
+      }
+    },
+    "reference": "Port Townsend observed boundary",
+    "median_m": 0.22660081094828818,
+    "reference_m": 0.4528511278161473,
+    "skagit": {
+      "deception_m3s": 139.58586082296708,
+      "saratoga_m3s": 259.8655895400288,
+      "inflow_m3s": 344.4743923744456,
+      "north_net_fraction": 0.349443870327972
+    }
+  },
+  "limited": [
+    "main-basin-north",
+    "main-basin-central",
+    "rich-passage",
+    "tacoma-narrows"
+  ]
+}

@@ -110,6 +110,8 @@ def _build_ny_hydraulics_with_ak_option(
         lambda src, site, qty, ta, tb: c96.densify_for_drive(smap.get((site, qty), []), ta, tb, qty, 1.0 if qty == "discharge" else 0.0),
         t0, steps,
     )
+    if drv.run.dt != dt:
+        raise ValueError("The hydraulic and tracer clocks must agree")
     if ak_north_conveyance_fix:
         import dataclasses
         new_chs = []
@@ -184,7 +186,8 @@ def _build_ny_hydraulics_with_ak_option(
 
 
 def _evaluate_newark_domain_and_front(hyd: dict[str, Any], arm_label: str, ak_baroclinic_boost: bool = False,
-                                       *, legacy_release: bool = False) -> dict[str, Any]:
+                                       *, legacy_release: bool = False, cell_length: float = 200.0,
+                                       metric_grid: bool = False) -> dict[str, Any]:
     drv, ch, nd, pl = hyd["drv"], hyd["ch"], hyd["nd"], hyd["pl"]
     n_pl, dt, steps = hyd["n_pl"], hyd["dt"], hyd["steps"]
     lengths_m, ts_arr = hyd["lengths_m"], hyd["ts_arr"]
@@ -227,7 +230,7 @@ def _evaluate_newark_domain_and_front(hyd: dict[str, Any], arm_label: str, ak_ba
         drv.net.nodes, [c[0] for c in drv.net.channels], [c[1] for c in drv.net.channels],
         lengths_m, disp_vec, pools=n_pl,
         openings=[(k, p[1][0][0]) for k, p in enumerate(drv.net.pools)],
-        boundary_nodes=stage_nodes, cell_length=200.0,
+        boundary_nodes=stage_nodes, cell_length=cell_length,
     )
     tr_vol = transport.Transport(tn, vol_hist[idx0], pool_volume=pvol_hist[idx0], conc=0.0, scheme="tvd-van-leer")
     tr_cons = transport.Transport(tn, vol_hist[idx0], pool_volume=pvol_hist[idx0], conc=0.0, scheme="tvd-van-leer")
@@ -288,6 +291,24 @@ def _evaluate_newark_domain_and_front(hyd: dict[str, Any], arm_label: str, ak_ba
     ak_export_cons_mol = 0.0
     exchange = []
 
+    # On a refined grid count the same physical reaches and sample cell centres.
+    # The original C130 layout stays available as the comparison control.
+    def lower_slice(ci, metres, old):
+        count = round(metres * tn.n[ci] / lengths_m[ci]) if metric_grid else old
+        stop = tn.first[ci] + tn.n[ci]
+        return slice(stop - min(tn.n[ci], count), stop)
+
+    def centres(length, n):
+        if metric_grid:
+            return (np.arange(n) + 0.5) * length / n
+        return np.linspace(0.1, length, n)
+
+    sl_hac_low = lower_slice(i_hac, 8000, 40)
+    sl_pas_low = lower_slice(i_pas, 6000, 30)
+    ak_x_km = np.concatenate([
+        centres(ak_len_n_km, tn.n[i_akn]),
+        ak_len_n_km + centres(ak_len_s_km, tn.n[i_aks]),
+    ])
     for step_rel, k in enumerate(range(idx0, idx1)):
         q_end = qend_hist[k] if k == 0 else (0.6 * qend_hist[k] + 0.4 * qend_hist[k - 1])
         pq_mean = 0.6 * pq_hist[k + 1] + 0.4 * pq_hist[k]
@@ -354,10 +375,6 @@ def _evaluate_newark_domain_and_front(hyd: dict[str, Any], arm_label: str, ak_ba
 
         # Domain B: Caplow 18-Box Full Domain (Newark Bay + Kills + lower 8 km Hackensack + lower 6 km Passaic)
         # Check orientation of Hackensack & Passaic (`head -> newark-bay-north`, so lower boxes are at downstream end!)
-        n_hac_low = min(tn.n[i_hac], 40)
-        n_pas_low = min(tn.n[i_pas], 30)
-        sl_hac_low = slice(tn.first[i_hac] + tn.n[i_hac] - n_hac_low, tn.first[i_hac] + tn.n[i_hac])
-        sl_pas_low = slice(tn.first[i_pas] + tn.n[i_pas] - n_pas_low, tn.first[i_pas] + tn.n[i_pas])
         m_18_v = (
             sum(float(np.sum(tr_vol.c[tn.first[ci]:tn.first[ci]+tn.n[ci]] * tr_vol.v[tn.first[ci]:tn.first[ci]+tn.n[ci]])) for ci in caplow_full_chs)
             + float(np.sum(tr_vol.c[sl_hac_low] * tr_vol.v[sl_hac_low]))
@@ -378,7 +395,8 @@ def _evaluate_newark_domain_and_front(hyd: dict[str, Any], arm_label: str, ak_ba
         inv_18box_cons.append((d_el, m_18_c / mol_diss))
 
         # Arthur Kill front tracking (hourly, Days 0.5..6.5)
-        if 0.5 <= d_el <= 6.5 and step_rel % 12 == 0:
+        elapsed = step_rel if not metric_grid else step_rel + 1
+        if 0.5 <= d_el <= 6.5 and (elapsed * dt) % 3600 == 0:
             c_akn_prof = tr_vol.channel_conc(i_akn)
             c_aks_prof = tr_vol.channel_conc(i_aks)
             if drv.net.channels[i_akn][0] != nd_ep:
@@ -387,10 +405,6 @@ def _evaluate_newark_domain_and_front(hyd: dict[str, Any], arm_label: str, ak_ba
             if drv.net.channels[i_aks][0] != nd_mid_ak:
                 c_aks_prof = c_aks_prof[::-1]
             ak_prof = np.concatenate([c_akn_prof, c_aks_prof])
-            ak_x_km = np.concatenate([
-                np.linspace(0.1, ak_len_n_km, len(c_akn_prof)),
-                ak_len_n_km + np.linspace(0.1, ak_len_s_km, len(c_aks_prof)),
-            ])
 
             # 1. Old C119 metric (`c_NB_south / e`, uncorrected tidal state)
             c0_nb = max(float(np.mean(tr_vol.channel_conc(i_nbs))), 1e-12)

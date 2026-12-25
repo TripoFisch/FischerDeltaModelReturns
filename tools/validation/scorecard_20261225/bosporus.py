@@ -31,6 +31,7 @@ def solve(
     bearings=False,
     observed=False,
     drag=None,
+    geometry=None,
 ):
     cfg = tomllib.loads((REGION / "bosporus_2layer.toml").read_text())["exchange"]
     beds = [-60.0, -68.0, -68.0, -85.0, -85.0, -72.0, -55.0, -32.5, -45.0, -55.0]
@@ -66,6 +67,9 @@ def solve(
         (i, i + 1, 3100.0, angles[i], i - 1, i + 1 if i < 8 else -1) for i in range(9)
     ]
     faces += [(-1, 0, 1550.0, angles[9], -1, 0), (9, -2, 1550.0, angles[10], 8, -1)]
+    index = 3
+    if geometry is not None:
+        cells, faces, index = geometry
     if drag is None:
         drag = cfg["interfacial_drag"]
     blk = fdmr_py.Layered(
@@ -103,7 +107,7 @@ def solve(
         for vi, vo, si, so in ports:
             net += [vi - vo, si - so]
             exchanged += [vi + vo, si + so]
-        q = blk.flows()[3]
+        q = blk.flows()[index]
         samples.append([q[0], -q[1]])
     residual = np.asarray(blk.totals()) - initial - net
     late = np.array(samples[-12 * 3600 // interval :])
@@ -116,7 +120,7 @@ def solve(
         end_south_upper_north_lower=samples[-1],
         mean_last12h=late.mean(axis=0),
         fraction_counterflow=float(np.mean((late > 0).all(axis=1))),
-        end_salinity=blk.salinities()[4],
+        end_salinity=blk.salinities()[index + 1],
         unstable_cell_steps=flags,
         relative_water_salt_error=np.abs(residual) / np.maximum(exchanged, 1.0),
     )

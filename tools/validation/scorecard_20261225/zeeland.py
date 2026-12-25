@@ -20,7 +20,7 @@ WARNING = {
 }
 
 
-def run(period, mode):
+def run(period, mode, *, feedback=None):
     pia = period == "pia"
     start, score, end = map(
         stamp,
@@ -84,6 +84,8 @@ def run(period, mode):
         )
     elif mode == "open":
         gate.rule = SurgeBarrier(dict(gate.cfg, close_at=[]))
+    if feedback is not None:
+        gate.rule = feedback(gate.rule, points)
     sim = open_network.simulate(d)
     t = sim["times"]
     m = t >= score
@@ -100,7 +102,7 @@ def run(period, mode):
             v for ts, v in points(EXTERIOR, "water_level") if score <= ts <= end
         ),
     }
-    for site in INTERIOR:
+    for site in INTERIOR if feedback is None else INTERIOR[1:]:
         obs = interpolate(points(site, "water_level"), t[m])
         mod = sim["stations"][site][m]
         result[site] = dict(

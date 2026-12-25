@@ -28,7 +28,7 @@ def _interp_nans(years: np.ndarray, vals: list[float | None]) -> np.ndarray:
     return np.interp(years.astype(float), ok_x, ok_v, left=0.0)
 
 
-def run_followup3_lake658_equal_fish_recaptures_and_whitefish_chaoborus(*, factorial=False) -> dict[str, Any]:
+def run_followup3_lake658_equal_fish_recaptures_and_whitefish_chaoborus(*, factorial=False, exact_length=False) -> dict[str, Any]:
     """Followup_#3:
     1. Equal-fish-weighted (`1/16` per pike) paired recapture scoring across all 16 tagged Northern Pike (`29` post-2007 events),
        comparing modeled fast VB growth (`L_inf = 745 mm, k = 0.19 /yr`) vs empirical `MOESM7 ED Figure 2` growth (`510 -> 582 mm`
@@ -309,7 +309,12 @@ def run_followup3_lake658_equal_fish_recaptures_and_whitefish_chaoborus(*, facto
                         cs = b_ng / ws
                         wl = abund * np.exp(-0.5 * (((ls - 535.0) / 26.0) ** 2))
                         wl /= max(float(np.sum(wl)), 1e-12)
-                        sy[yi] = float(np.sum(wl * cs))
+                        if exact_length:
+                            if not ls[0] <= 535.0 <= ls[-1] or not np.all(np.diff(ls) > 0.0):
+                                raise ValueError("Cohorts must bracket the 535 mm standard length")
+                            sy[yi] = float(np.interp(535.0, ls, cs))
+                        else:
+                            sy[yi] = float(np.sum(wl * cs))
                 b_ng[1:] = b_ng[:-1]
                 b_ng[0] = 0.0
             return sy

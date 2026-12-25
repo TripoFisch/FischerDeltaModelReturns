@@ -1,0 +1,274 @@
+{
+  "pia_legacy": {
+    "triggers": {},
+    "fallbacks": [
+      "millingenaanderijn",
+      "westervoort.1",
+      "willemstad.volkeraksluizen.schuif2",
+      "willemstad.volkeraksluizen.schuif3"
+    ],
+    "closures": 0,
+    "first_closed": null,
+    "last_closed": null,
+    "closed_steps": 0,
+    "max_abs_q_closed": 0.0,
+    "peak_outside": 3.27,
+    "oosterschelde.roompotsluis.binnen": {
+      "n": 721,
+      "observed": 0.47310679611650486,
+      "modeled": 0.6770356376239601,
+      "bias": 0.20392884150745533,
+      "rmse": 0.538158913050152,
+      "centered": 0.4980241392711282,
+      "observed_peak": 1.83,
+      "modeled_peak": 2.714132032951146
+    },
+    "stavenisse": {
+      "n": 721,
+      "observed": 0.5232177531206657,
+      "modeled": 0.6627700143316203,
+      "bias": 0.13955226121095454,
+      "rmse": 0.5494118673068618,
+      "centered": 0.531393043169105,
+      "observed_peak": 2.13,
+      "modeled_peak": 2.7602626229528093
+    },
+    "marollegat": {
+      "n": 721,
+      "observed": 0.5804715672676838,
+      "modeled": 0.6563421994951617,
+      "bias": 0.07587063222747792,
+      "rmse": 0.9530072463427754,
+      "centered": 0.9499823465450515,
+      "observed_peak": 2.39,
+      "modeled_peak": 2.6765024942938993
+    }
+  },
+  "pia_open": {
+    "triggers": {
+      "stellendam.buitenhaven": 92,
+      "oosterschelde.roompotsluis.buiten": 75
+    },
+    "fallbacks": [
+      "millingenaanderijn",
+      "westervoort.1",
+      "willemstad.volkeraksluizen.schuif2",
+      "willemstad.volkeraksluizen.schuif3"
+    ],
+    "closures": 0,
+    "first_closed": null,
+    "last_closed": null,
+    "closed_steps": 0,
+    "max_abs_q_closed": 0.0,
+    "peak_outside": 3.27,
+    "oosterschelde.roompotsluis.binnen": {
+      "n": 721,
+      "observed": 0.47310679611650486,
+      "modeled": 0.677035637623959,
+      "bias": 0.20392884150745408,
+      "rmse": 0.5381589130501505,
+      "centered": 0.4980241392711273,
+      "observed_peak": 1.83,
+      "modeled_peak": 2.7141320329511447
+    },
+    "stavenisse": {
+      "n": 721,
+      "observed": 0.5232177531206657,
+      "modeled": 0.6627700143316185,
+      "bias": 0.13955226121095285,
+      "rmse": 0.5494118673068603,
+      "centered": 0.531393043169104,
+      "observed_peak": 2.13,
+      "modeled_peak": 2.760262622952809
+    },
+    "marollegat": {
+      "n": 721,
+      "observed": 0.5804715672676838,
+      "modeled": 0.65634219949516,
+      "bias": 0.07587063222747623,
+      "rmse": 0.9530072463427738,
+      "centered": 0.9499823465450499,
+      "observed_peak": 2.39,
+      "modeled_peak": 2.6765024942938886
+    }
+  },
+  "pia_stage": {
+    "triggers": {
+      "stellendam.buitenhaven": 92,
+      "oosterschelde.roompotsluis.buiten": 75
+    },
+    "fallbacks": [
+      "millingenaanderijn",
+      "westervoort.1",
+      "willemstad.volkeraksluizen.schuif2",
+      "willemstad.volkeraksluizen.schuif3"
+    ],
+    "closures": 1,
+    "first_closed": "2023-12-21T19:20:00Z",
+    "last_closed": "2023-12-22T00:45:00Z",
+    "closed_steps": 66,
+    "max_abs_q_closed": 0.0,
+    "peak_outside": 3.27,
+    "oosterschelde.roompotsluis.binnen": {
+      "n": 721,
+      "observed": 0.47310679611650486,
+      "modeled": 0.5466240291768087,
+      "bias": 0.073517233060304,
+      "rmse": 0.30561888313021063,
+      "centered": 0.2966447676412215,
+      "observed_peak": 1.83,
+      "modeled_peak": 2.391859205281328
+    },
+    "stavenisse": {
+      "n": 721,
+      "observed": 0.5232177531206657,
+      "modeled": 0.5329451857033277,
+      "bias": 0.009727432582661939,
+      "rmse": 0.3096841443927286,
+      "centered": 0.30953133337936267,
+      "observed_peak": 2.13,
+      "modeled_peak": 1.6688200073914192
+    },
+    "marollegat": {
+      "n": 721,
+      "observed": 0.5804715672676838,
+      "modeled": 0.5263388156846489,
+      "bias": -0.054132751583034835,
+      "rmse": 0.8607500100088645,
+      "centered": 0.8590461133934021,
+      "observed_peak": 2.39,
+      "modeled_peak": 1.6424942812471537
+    }
+  },
+  "pia_warning": {
+    "triggers": {
+      "stellendam.buitenhaven": 92,
+      "oosterschelde.roompotsluis.buiten": 75
+    },
+    "fallbacks": [
+      "millingenaanderijn",
+      "westervoort.1",
+      "willemstad.volkeraksluizen.schuif2",
+      "willemstad.volkeraksluizen.schuif3"
+    ],
+    "closures": 1,
+    "first_closed": "2023-12-21T17:50:00Z",
+    "last_closed": "2023-12-22T12:20:00Z",
+    "closed_steps": 223,
+    "max_abs_q_closed": 0.0,
+    "peak_outside": 3.27,
+    "oosterschelde.roompotsluis.binnen": {
+      "n": 721,
+      "observed": 0.47310679611650486,
+      "modeled": 0.2924764666456285,
+      "bias": -0.18063032947087634,
+      "rmse": 0.43249263981206565,
+      "centered": 0.3929663695112494,
+      "observed_peak": 1.83,
+      "modeled_peak": 1.6021119222851459
+    },
+    "stavenisse": {
+      "n": 721,
+      "observed": 0.5232177531206657,
+      "modeled": 0.27664983348812877,
+      "bias": -0.24656791963253705,
+      "rmse": 0.5026949215947045,
+      "centered": 0.43807127868098006,
+      "observed_peak": 2.13,
+      "modeled_peak": 1.6291298672100922
+    },
+    "marollegat": {
+      "n": 721,
+      "observed": 0.5804715672676838,
+      "modeled": 0.26413767844071123,
+      "bias": -0.31633388882697255,
+      "rmse": 0.9349671449236315,
+      "centered": 0.8798275017673928,
+      "observed_peak": 2.39,
+      "modeled_peak": 1.5093915602992574
+    }
+  },
+  "ordinary_legacy": {
+    "triggers": {},
+    "fallbacks": [],
+    "closures": 0,
+    "first_closed": null,
+    "last_closed": null,
+    "closed_steps": 0,
+    "max_abs_q_closed": 0.0,
+    "peak_outside": 2.0,
+    "oosterschelde.roompotsluis.binnen": {
+      "n": 3661,
+      "observed": -0.13061185468451245,
+      "modeled": -0.12298633595857375,
+      "bias": 0.007625518725938684,
+      "rmse": 0.18299037602465956,
+      "centered": 0.18283142285123383,
+      "observed_peak": 1.81,
+      "modeled_peak": 1.5462263725381222
+    },
+    "stavenisse": {
+      "n": 3951,
+      "observed": -0.1265907365223994,
+      "modeled": -0.234305982820046,
+      "bias": -0.10771524629764662,
+      "rmse": 0.5907396243049327,
+      "centered": 0.5808362328909676,
+      "observed_peak": 2.09,
+      "modeled_peak": 1.5863849006346866
+    },
+    "marollegat": {
+      "n": 3951,
+      "observed": -0.13235889648190333,
+      "modeled": -0.23176788268945417,
+      "bias": -0.09940898620755088,
+      "rmse": 1.1834246151613792,
+      "centered": 1.179241990954802,
+      "observed_peak": 2.33,
+      "modeled_peak": 1.3454065644014712
+    }
+  },
+  "ordinary_stage": {
+    "triggers": {
+      "stellendam.buitenhaven": 92,
+      "oosterschelde.roompotsluis.buiten": 75
+    },
+    "fallbacks": [],
+    "closures": 0,
+    "first_closed": null,
+    "last_closed": null,
+    "closed_steps": 0,
+    "max_abs_q_closed": 0.0,
+    "peak_outside": 2.0,
+    "oosterschelde.roompotsluis.binnen": {
+      "n": 3661,
+      "observed": -0.13061185468451245,
+      "modeled": -0.12298633595857361,
+      "bias": 0.007625518725938831,
+      "rmse": 0.18299037602465976,
+      "centered": 0.18283142285123402,
+      "observed_peak": 1.81,
+      "modeled_peak": 1.5462263725381216
+    },
+    "stavenisse": {
+      "n": 3951,
+      "observed": -0.1265907365223994,
+      "modeled": -0.23430598282004578,
+      "bias": -0.10771524629764641,
+      "rmse": 0.590739624304933,
+      "centered": 0.5808362328909679,
+      "observed_peak": 2.09,
+      "modeled_peak": 1.5863849006346806
+    },
+    "marollegat": {
+      "n": 3951,
+      "observed": -0.13235889648190333,
+      "modeled": -0.23176788268945409,
+      "bias": -0.09940898620755075,
+      "rmse": 1.183424615161379,
+      "centered": 1.179241990954802,
+      "observed_peak": 2.33,
+      "modeled_peak": 1.3454065644014712
+    }
+  }
+}

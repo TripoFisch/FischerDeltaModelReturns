@@ -31,7 +31,7 @@ def exchange(x, y, v, w, secs, tau):
     return x - dm / v, y + dm / w
 
 
-def replay(period, pocket, deep):
+def replay(period, pocket, deep, *, corridor=None, braked=False, site=SITE):
     cells = [
         (
             [-15.5 + 0.09 * i, -10.0, -4.5, 6.0],
@@ -41,10 +41,14 @@ def replay(period, pocket, deep):
         )
         for i in range(N)
     ]
+    if corridor is not None:
+        cells = corridor
+    n_cells = len(cells)
+    dx = cells[0][3]
     faces = (
-        [(-1, 0, DX, 90.0, -1, 1)]
-        + [(i, i + 1, DX, 90.0, i, i + 2 if i + 2 < N else -1) for i in range(N - 1)]
-        + [(N - 1, -2, DX, 90.0, N - 1, -1)]
+        [(-1, 0, dx, 90.0, -1, 1)]
+        + [(i, i + 1, dx, 90.0, i, i + 2 if i + 2 < n_cells else -1) for i in range(n_cells - 1)]
+        + [(n_cells - 1, -2, dx, 90.0, n_cells - 1, -1)]
     )
     block = fdmr_py.Layered(
         cells,
@@ -61,6 +65,8 @@ def replay(period, pocket, deep):
     block.set_transport_scheme("PortSplitMinmod")
     block.set_ri_damping(9.5, 3.0)
     block.set_geometry_form_drag(True)
+    if braked:
+        block.set_ri_braked_exchange(True)
     block.set_still(0.0, [-3.5, -8.5], [0.25, 4.0, 14.0])
     dock = [0.25, 14.0]
     levels = gauge(period, MOUTH)
@@ -85,9 +91,10 @@ def replay(period, pocket, deep):
             ("level", b, [-3.5, -6.75] if deep else [-4.5, -14.0], [0.16] * 3),
         ]
 
-    sensors = [(LEK, z, SITE) for z in (-250, -500, -700)] + [
-        ("spijkenisse.oudemaas.brug", z, 34) for z in (-250, -450, -900)
-    ]
+    sensors = [(LEK, z, site) for z in (-250, -500, -700)]
+    if corridor is None and site == SITE:
+        sensors += [("spijkenisse.oudemaas.brug", z, 34) for z in (-250, -450, -900)]
+    net = 0.0
     out = []
     maximum = 0.0
     flags = steps = 0
@@ -98,20 +105,21 @@ def replay(period, pocket, deep):
         steps += n
         flags += bad
         if pocket:
-            a = block.areas()[SITE]
-            s = list(block.salinities()[SITE])
+            a = block.areas()[site]
+            s = list(block.salinities()[site])
             for i, j, w, tau, weight in (
                 (0, 0, 1.25e6 * 6.5, 12600, 0.5),
                 (1, 0, 1.25e6 * 6.5, 12600, 0.5),
                 (2, 1, 0.6e6 * 5, 18000, 1.0),
             ):
-                v = a[i] * DX
+                v = a[i] * dx
                 x, y = s[i], dock[j]
                 s[i], dock[j] = exchange(x, y, v, w, weight * DT, tau)
                 maximum = max(maximum, abs((s[i] - x) * v + (dock[j] - y) * w))
-            block.set_cell(SITE, a, s)
+            block.set_cell(site, a, s)
         if k > spin:
             export += ports[1][3] * 1e-3
+            net += ports[1][0] - ports[1][1]
             z, s = block.levels(), block.salinities()
             out.append(
                 [
@@ -128,13 +136,14 @@ def replay(period, pocket, deep):
         )
         result[f"{site}_{depth}"] = stats(observed, np.array(out)[:, j])
         if pocket and j in (0, 2):
-            result[f"dock_{depth}"] = stats(observed, np.array(out)[:, 4 + j // 2])
+            result[f"dock_{depth}"] = stats(observed, np.array(out)[:, len(sensors) + j // 2])
     return dict(
         start=utc(times[0]),
         end=utc(times[-1]),
         scores=result,
         unstable_steps=flags,
-        cell_steps=steps * N,
+        cell_steps=steps * n_cells,
+        mean_upstream_input_m3s=net / (len(out) * DT),
         exchange_residual_psu_m3=maximum,
         salt_out_inland_tonnes=export,
     )

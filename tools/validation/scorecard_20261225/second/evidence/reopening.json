@@ -1,0 +1,78 @@
+{
+  "stage": {
+    "triggers": {
+      "stellendam.buitenhaven": 92,
+      "oosterschelde.roompotsluis.buiten": 75
+    },
+    "fallbacks": [
+      "millingenaanderijn",
+      "westervoort.1",
+      "willemstad.volkeraksluizen.schuif2",
+      "willemstad.volkeraksluizen.schuif3"
+    ],
+    "closures": 1,
+    "first_closed": "2023-12-21T19:20:00Z",
+    "last_closed": "2023-12-22T01:10:00Z",
+    "closed_steps": 71,
+    "max_abs_q_closed": 0.0,
+    "peak_outside": 3.27,
+    "stavenisse": {
+      "n": 721,
+      "observed": 0.5232177531206657,
+      "modeled": 0.53598178320506,
+      "bias": 0.012764030084394223,
+      "rmse": 0.3096112283875635,
+      "centered": 0.3093480115980393,
+      "observed_peak": 2.13,
+      "modeled_peak": 1.6688200073914192
+    },
+    "marollegat": {
+      "n": 721,
+      "observed": 0.5804715672676838,
+      "modeled": 0.529361723993702,
+      "bias": -0.05110984327398188,
+      "rmse": 0.8616190662134853,
+      "centered": 0.8601018539586502,
+      "observed_peak": 2.39,
+      "modeled_peak": 1.6398444502809932
+    }
+  },
+  "warning": {
+    "triggers": {
+      "stellendam.buitenhaven": 92,
+      "oosterschelde.roompotsluis.buiten": 75
+    },
+    "fallbacks": [
+      "millingenaanderijn",
+      "westervoort.1",
+      "willemstad.volkeraksluizen.schuif2",
+      "willemstad.volkeraksluizen.schuif3"
+    ],
+    "closures": 1,
+    "first_closed": "2023-12-21T17:50:00Z",
+    "last_closed": "2023-12-22T01:10:00Z",
+    "closed_steps": 89,
+    "max_abs_q_closed": 0.0,
+    "peak_outside": 3.27,
+    "stavenisse": {
+      "n": 721,
+      "observed": 0.5232177531206657,
+      "modeled": 0.42677724025148517,
+      "bias": -0.09644051286918057,
+      "rmse": 0.33856230821246003,
+      "centered": 0.3245360750666684,
+      "observed_peak": 2.13,
+      "modeled_peak": 1.6478764182603762
+    },
+    "marollegat": {
+      "n": 721,
+      "observed": 0.5804715672676838,
+      "modeled": 0.44305352657022373,
+      "bias": -0.13741804069746003,
+      "rmse": 0.888415308749667,
+      "centered": 0.8777232154339074,
+      "observed_peak": 2.39,
+      "modeled_peak": 1.673760964093383
+    }
+  }
+}

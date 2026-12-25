@@ -182,6 +182,7 @@ def network(
     start=START,
     end=END,
     region=ROOT / "regions/mississippi-atchafalaya",
+    shape_weight=None,
 ):
     from fdmr_plugins import open_network
 
@@ -213,6 +214,8 @@ def network(
                 ss = run.net.channels[i][4]
                 for j, sec in enumerate(ss):
                     fraction = abs(leg - j / (len(ss) - 1))
+                    if shape_weight is not None:
+                        fraction = shape_weight(fraction)
                     ss[j] = rescale(
                         sec, measured["width_m"], measured["depth_m"], fraction
                     )
