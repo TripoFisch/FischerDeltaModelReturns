@@ -247,7 +247,8 @@ class Transport:
 
     def __init__(self, net: Network, volume: np.ndarray, pool_volume: np.ndarray | None = None,
                  conc: float = 0.0, scheme: str = "tvd-van-leer", variance: bool = False,
-                 basin_volume: list | None = None, diffusion: str = "explicit") -> None:
+                 basin_volume: list | None = None, diffusion: str = "explicit",
+                 *, track_boundary_export: bool = False) -> None:
         if scheme not in SCHEMES:
             raise ValueError(f"no advection scheme {scheme!r}")
         if diffusion not in DIFFUSIONS:
@@ -270,6 +271,8 @@ class Transport:
         self.node_concentration_time = np.zeros(net.nodes)
         self.substeps = 0  # the most substeps a step has needed
         self.out = 0.0  # mass that has left: through level boundaries and outflows to outside
+        # Optional gross mass at each level boundary, excluding withdrawals and pools.
+        self.boundary_export = np.zeros(net.nodes) if track_boundary_export else None
         self.inn = 0.0  # mass that has come in
         self.added = 0.0  # mass an analysis has put in (or, below 0, taken out): fdmr_plugins.transport.assimilate (#192)
         # The variance budget (`variance`): the substance's variance (conc^2 m3) each cell has lost
@@ -550,6 +553,8 @@ class Transport:
                                              vb0 + (vb1 - vb0) * ((k + 1) / s))
             self.inn += h * float((np.where(n_in > 0, n_load, 0.0) + b_in * cb).sum())
             self.out += h * float(((np.maximum(-n_in, 0.0) + n_out + b_out) * self.cn).sum())
+            if self.boundary_export is not None:
+                self.boundary_export += h * b_out * self.cn
             v_b = np.maximum(v0 + (v1 - v0) * ((k + 1) / s), MIN_VOLUME)
             c_after_adv = m / v_b
             if imp_diff:

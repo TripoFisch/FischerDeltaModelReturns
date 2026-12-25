@@ -38,6 +38,25 @@ def test_one_concentration_stays_so():
     assert np.allclose(tr.c, 5.0) and np.allclose(tr.cn, 5.0)
 
 
+def test_boundary_export_partition_tracks_reversals_without_changing_transport():
+    net = line(boundary_nodes=[0, 1])
+    volume = np.array([20.0 * 10_000])
+    tracer = Transport(net, volume, conc=1.0, track_boundary_export=True)
+    reference = Transport(net, volume, conc=1.0)
+    start = tracer.mass()
+    for q in (10., -10.):
+        water = steady(net, q, 20., 60., boundary_conc=np.zeros(2))
+        tracer.step(water)
+        reference.step(water)
+        assert tracer.boundary_export.sum() == pytest.approx(tracer.out)
+        assert tracer.mass() + tracer.out == pytest.approx(start)
+        assert np.array_equal(reference.c, tracer.c)
+        if q > 0:
+            assert tracer.boundary_export[0] == 0.
+    assert np.all(tracer.boundary_export > 0.)
+    assert reference.boundary_export is None
+
+
 def test_mass_is_kept():
     net = line(1, lam=50.0)
     tr = Transport(net, np.array([1000.0 * 10_000]))

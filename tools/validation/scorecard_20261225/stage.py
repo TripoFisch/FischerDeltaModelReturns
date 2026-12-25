@@ -42,19 +42,25 @@ def source_data(source, sid, q, start, end):
                 for item in json.loads(f.read_bytes())["data"]:
                     if item["v"] and start <= (t := stamp(item["t"])) < end:
                         series.setdefault(t, float(item["v"]) + offset)
-        elif source == "usgs":
-            f = DATA / "more" / f"fallq{sid}.json"
+    if source == "usgs":
+        for f in (
+            DATA / "more" / f"fallq{sid}.json",
+            DATA / "more" / f"check{sid}.json",
+        ):
             if f.exists():
                 for item in json.loads(f.read_bytes())["features"]:
                     p = item["properties"]
                     if p["unit_of_measure"] != "ft^3/s":
                         raise ValueError("unknown discharge unit")
-                    if p["value"] and start <= (t := stamp(p["time"])) < end:
+                    if (
+                        p["value"] is not None
+                        and start <= (t := stamp(p["time"])) < end
+                    ):
                         series.setdefault(t, 0.028316846592 * float(p["value"]))
     return sorted(series.items())
 
 
-def compare(region, window, n, *, limited=(), errors=None):
+def build(region, window, n, limited=()):
     start = DATES[window]
     stop = start + 14 * DAY
     input_info = {}
@@ -88,6 +94,13 @@ def compare(region, window, n, *, limited=(), errors=None):
             if name not in limited:
                 a, b, length, _, s = drive.net.channels[i]
                 drive.net.channels[i] = (a, b, length, 0.025, s)
+    return drive, input_info
+
+
+def compare(region, window, n, *, limited=(), errors=None):
+    start = DATES[window]
+    stop = start + 14 * DAY
+    drive, input_info = build(region, window, n, limited)
     result = open_network.simulate(drive, every=3)
     after = (result["times"] >= start) & (result["times"] < stop)
     times = result["times"][after]
