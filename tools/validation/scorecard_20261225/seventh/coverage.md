@@ -1,0 +1,5 @@
+# Missing Dutch forcing, before requesting an additional October
+
+The archived 15–25 October 2024 forcing supplied 1,441 missing values out of 1,441 at each of −4.5 and −9 m NAP at Hoek van Holland. The records have quality code 99 and numeric sentinels. The original control itself returned “boundary gap”. Preserve that record as unscored. Do not interpolate across it or use the target to infer boundary values.
+
+The reserved September 2025 window has already run. Its difference RMSE improved from 1,519 to 1,175 mg/L. The October gap leaves only one scorable validation period. Before viewing another outcome, add the same October 15 start in the immediately preceding year, 2023. Only if that input is unavailable use the following year, 2025. Keep the candidate frozen at d1d56f0. Test every scorable period, with the same coverage and score gates and uncropped ten days. Do not drop a scored period for performance. This changes the calendar of the second eligible test and does not validate October 2024.
