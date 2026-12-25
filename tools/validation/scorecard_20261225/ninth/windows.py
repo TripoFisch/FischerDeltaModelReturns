@@ -9,8 +9,8 @@ import periods
 
 OLD = {k: periods.OLD[k] + periods.NEW[k] for k in ("nl", "bay")}
 NL = {"aug23nl": "2023-08-01", "mar25nl": "2025-03-01"}
-BAY = {"may24bay": "2024-05-01","may23bay":"2023-05-01", "nov25bay": "2025-11-01"}
-NEW = {"nl": list(NL), "bay": ["may23bay","nov25bay"]}
+BAY = {"may24bay": "2024-05-01", "may23bay": "2023-05-01", "nov25bay": "2025-11-01"}
+NEW = {"nl": list(NL), "bay": ["may23bay", "nov25bay"]}
 
 
 @contextmanager
