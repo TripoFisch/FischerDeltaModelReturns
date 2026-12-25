@@ -98,15 +98,19 @@ def element_lines(line: Centreline, elements: list[model.Element], max_points: i
     return out
 
 
-def register_river_ends(region_dir: Path, reach: str, lines: list[list[list[float]]]) -> None:
-    """Tie the published polyline to a surveyed fork or model junction.
+def register_river_paths(region_dir: Path, reach: str, lines: list[list[list[float]]]) -> None:
+    """Tie the published polyline to mapped channels and model junctions.
 
     An inflow can cut through the last routed element. Keep its field and
-    chainage intact. Apply only reviewed terminal vertices, before join_at
+    chainage intact. Apply only reviewed vertices before join_at
     computes the handoff on the receiving reach. Never infer a connection
     by looking for nearby water.
     """
+    import hashlib
     import math
+
+    def valid(points):
+        return all(math.isfinite(x) and -180 <= x <= 180 and math.isfinite(y) and -90 <= y <= 90 for x, y in points)
 
     path = region_dir / "river_paths.json"
     if not path.is_file():
@@ -122,10 +126,25 @@ def register_river_ends(region_dir: Path, reach: str, lines: list[list[list[floa
         part = slice(0, len(old)) if side == "start" else slice(-len(old), None)
         if not old or len(old) >= len(segment) or segment[part] != old:
             raise ValueError(f"{reach}: recheck {side} registration against the changed river")
-        if not new or not all(math.isfinite(x) and -180 <= x <= 180 and math.isfinite(y) and -90 <= y <= 90 for x, y in new):
+        if not new or not valid(new):
             raise ValueError(f"{reach}: invalid {side} coordinates")
         segment[part] = new
 
+    # Interior bends are keyed by the routed element, never by proximity.
+    # An edit to grid spacing or the original line invalidates the fit.
+    course = data.get("courses", {}).get(reach)
+    if course:
+        digest = hashlib.sha256(json.dumps(lines, separators=(",", ":")).encode()).hexdigest()
+        if digest != course["source_sha256"]:
+            raise ValueError(f"{reach}: recheck course registration against the changed river")
+        start, end = lines[0][0], lines[-1][-1]
+        for key, path_points in course["segments"].items():
+            i = int(key)
+            if not 0 <= i < len(lines) or len(path_points) < 2 or not valid(path_points):
+                raise ValueError(f"{reach}: invalid registered segment {key}")
+            lines[i] = path_points
+        if lines[0][0] != start or lines[-1][-1] != end or any(a[-1] != b[0] for a, b in zip(lines, lines[1:])):
+            raise ValueError(f"{reach}: disconnected course registration")
 
 
 
@@ -730,7 +749,7 @@ def publish_river(region_dir: Path, region, store: Store, cdir: Path, reach: str
     if own is not None and shear:  # the shear's near field lasts as much longer as its lateral mixing is slower (#178)
         fickian = [round(x * f) for x, f in zip(fickian, own)]
     lines = element_lines(line, els)
-    register_river_ends(region_dir, reach, lines)
+    register_river_paths(region_dir, reach, lines)
     (cdir / "geometry" / f"{reach}.json").write_text(json.dumps({
         "reach": reach,
         "dims": 1,

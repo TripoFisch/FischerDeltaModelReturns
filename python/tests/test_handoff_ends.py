@@ -17,14 +17,15 @@ from fdmr_runner.geometry import along, bridge_to, build_from_line
 from fdmr_runner.publish import drawn_elements
 
 
-@pytest.mark.parametrize("name", ["sf-bay-delta", "rhine-meuse"])
+@pytest.mark.parametrize("name", ["sf-bay-delta", "rhine-meuse", "columbia", "ny-harbor"])
 def test_registered_river_ends_match_the_real_reaches(name, tmp_path):
     from fdmr_plugins.river_routing.model import elements_for
-    from fdmr_runner.publish import element_lines, join_at, register_river_ends
+    from fdmr_runner.publish import element_lines, join_at, register_river_paths
     from fdmr_runner.region import load_region
 
     root = Path(__file__).resolve().parents[2] / "regions" / name
     region = load_region(root)
+    courses = json.loads((root / "river_paths.json").read_bytes()).get("courses", {})
     geometries = {}
     (tmp_path / "geometry").mkdir()
     for reach in region.reaches:
@@ -37,8 +38,11 @@ def test_registered_river_ends_match_the_real_reaches(name, tmp_path):
         elements = elements[:drawn_elements(line, elements, reach.get("drawn_to"))]
         lines = element_lines(line, elements)
         original = json.loads(json.dumps(lines))
-        register_river_ends(root, key, lines)
-        assert len(lines) == len(elements) and lines[1:-1] == original[1:-1]
+        register_river_paths(root, key, lines)
+        assert len(lines) == len(elements)
+        changed = courses.get(key, {}).get("segments", {})
+        for i in range(1, len(lines) - 1):
+            assert lines[i] == changed.get(str(i), original[i])
         assert all(a[-1] == b[0] for a, b in zip(lines, lines[1:]))
         geometries[key] = lines
         geo = {"lines": lines, "elements": [{"start_m": e.start, "end_m": e.end} for e in elements]}
@@ -56,12 +60,29 @@ def test_registered_river_ends_match_the_real_reaches(name, tmp_path):
 
 
 def test_river_registration_refuses_a_changed_source(tmp_path):
-    from fdmr_runner.publish import register_river_ends
+    from fdmr_runner.publish import register_river_paths
 
     asset = {"schema": 1, "reaches": {"r": {"end": {"original": [[4, 52]], "replacement": [[4.001, 52]]}}}}
     (tmp_path / "river_paths.json").write_text(json.dumps(asset))
     with pytest.raises(ValueError, match="recheck end"):
-        register_river_ends(tmp_path, "r", [[[3.99, 52], [4.2, 52]]])
+        register_river_paths(tmp_path, "r", [[[3.99, 52], [4.2, 52]]])
+
+
+def test_course_registration_rejects_stale_or_disconnected_bends(tmp_path):
+    import hashlib
+    from fdmr_runner.publish import register_river_paths
+
+    lines = [[[3.99, 52], [4, 52]], [[4, 52], [4.1, 52]]]
+    course = {"source_sha256": "stale", "segments": {"0": [[3.99, 52], [4.01, 52]]}}
+    path = tmp_path / "river_paths.json"
+    asset = {"schema": 1, "reaches": {}, "courses": {"r": course}}
+    path.write_text(json.dumps(asset))
+    with pytest.raises(ValueError, match="recheck course"):
+        register_river_paths(tmp_path, "r", lines)
+    course["source_sha256"] = hashlib.sha256(json.dumps(lines, separators=(",", ":")).encode()).hexdigest()
+    path.write_text(json.dumps(asset))
+    with pytest.raises(ValueError, match="disconnected"):
+        register_river_paths(tmp_path, "r", lines)
 
 
 def east_line(km: float, lat: float = 38.6) -> Centreline:
