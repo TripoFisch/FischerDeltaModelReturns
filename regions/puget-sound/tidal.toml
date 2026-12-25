@@ -14,6 +14,12 @@ theta = 0.6
 top = 5.5
 manning = 0.025
 
+# Short-lead station levels only. Never change hydraulic forcings or particle velocities.
+[gauge_forecast]
+datum = "NAVD"
+inlet = "9444900"
+sites = ["9447130", "9446484", "9445958"]
+
 [salt]
 cell_m = 500
 dispersion_m = 1800

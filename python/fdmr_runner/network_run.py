@@ -772,6 +772,12 @@ def run(region_dir: Path, store: Store, out_root: Path, keep: int = 3) -> Path:
         "run": {"seconds": round(seconds, 1), "steps": int(steps), "dt_s": dt, "from": writer.utc(t0),
                 "barrier_closings": {g.id: getattr(g.rule, "closings", 0) for g in d.gates if hasattr(g.rule, "closings")}},
     }
+    if "gauge_forecast" in cfg:
+        from .gauge_forecast import build
+
+        forecast = build(store, cfg["gauge_forecast"], int(time.time()) // 60 * 60)
+        if forecast:
+            entry["gauge_forecast"] = forecast
     # The residence and exposure times by tide (#197), as the Delta's publish carries them.
     from .network_timescales import carry
 
