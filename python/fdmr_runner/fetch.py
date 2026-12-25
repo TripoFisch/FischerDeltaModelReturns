@@ -428,7 +428,12 @@ def plan_stations(r: Run) -> None:
                 if p not in OBSERVED:
                     raise ValueError(f"station {s['site']}: NOAA tides measures {sorted(OBSERVED)} and predicts {TIDE}, not {p}")
                 cov = r.store.coverage(TIDES, s["site"], OBSERVED[p][0][1])
-                if held(cov, r.start, r.now - max(r.fresh_s, MIN_FRESH_S)):
+                # Six-minute water levels can have tighter latency requirements
+                # than the two-hour default for ordinary hourly sources.
+                age = max(r.fresh_s, MIN_FRESH_S)
+                if p == "water_level" and "max_hold_s" in s:
+                    age = min(age, s["max_hold_s"])
+                if held(cov, r.start, r.now - age):
                     print(f"noaa {s['site']} {p:26s} held    {s['name']}", flush=True)
                     continue
                 f0 = window(cov, r.start)

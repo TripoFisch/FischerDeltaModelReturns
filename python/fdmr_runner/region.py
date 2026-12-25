@@ -105,7 +105,7 @@ SECTIONS = {"id", "name", "timezone", "gauge_source", "reaches", "gauges", "stat
             "river_swot", "soil_moisture", "basemap", "initial_view", "guard", "versions", "schedule"}
 STATION_KEYS = {"source", "site", "name", "quantities", "reach", "lon", "lat", "duration", "forecasts",
                 "depth_cm", "depth_for", "datum", "api_datum", "datum_offset_m", "cycles",
-                "ioc_code", "lag_s", "catchment", "also_sites", "marine_level"}
+                "ioc_code", "lag_s", "catchment", "also_sites", "marine_level", "max_hold_s"}
 
 
 def _gauge_source(d: dict, g: dict) -> str:
@@ -154,6 +154,8 @@ def load_region(path: str | Path) -> Region:
         region_schedule(p)
     for s in d.get("stations", []):
         odd = set(s) - STATION_KEYS
+        if "max_hold_s" in s and (s.get("source") != "noaa-tides" or type(s["max_hold_s"]) is not int or s["max_hold_s"] <= 0):
+            raise ValueError(f"{p}: max_hold_s requires a positive number of seconds at a NOAA tide station")
         if odd or not {"source", "site", "name", "quantities"} <= set(s):
             raise ValueError(f"{p}: station {s.get('site', s)}: unknown keys {sorted(odd)}" if odd
                              else f"{p}: station {s.get('site', s)} needs source, site, name and quantities")
