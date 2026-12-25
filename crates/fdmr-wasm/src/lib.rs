@@ -990,13 +990,14 @@ impl Region {
         );
     }
 
-    /// What passes the end of river `from` enters network `to` at the head of `channel`.
-    pub fn river_to_network(&mut self, from: u32, to: u32, channel: u32) {
+    /// Enter at the river junction, which may be either end of the tidal channel.
+    pub fn river_to_network(&mut self, from: u32, to: u32, channel: u32, at_m: f64) {
         self.core.set_river_end(
             from as usize,
             RiverEnd::Network {
                 to: to as usize,
                 channel: channel as usize,
+                at_m,
             },
         );
     }

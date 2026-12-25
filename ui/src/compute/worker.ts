@@ -15,6 +15,7 @@
 import init, { Engine, MeshEngine, NetworkEngine, Region, Substance, arrhenius, bacteria_die_off, burial_rate, effective_recovery, evaporated_fraction, oil_emulsion_onset, oxygen_saturation, reaeration } from "./pkg/fdmr_wasm.js";
 import { AHEAD_S, BEHIND_S, DAY, DayFiles, SHOWN_S, dayStart, held, stores } from "./days";
 import { CHANNEL_WINDOW_S, channelTimes, outfallFlows, outfallSaid, type Outfall } from "./outfall";
+import { riverEntry, type RiverEntry } from "./riverEntry";
 import { formatProblem, type FloodFile, type Index, type LineGeometry, type MeshGeometry, type NetworkGeometry, type Waves } from "../compute-interface/format";
 import type { BackLag, BackSource, BackTrace, Frame, Layer, LineFrame, MassBalance, MeshFrame, NetworkFrame, Places, Reply, Request, Risk, SubstanceDef, SubstanceFrame, SubstanceLibrary, TimeScales, Words } from "../compute-interface/messages";
 
@@ -149,8 +150,8 @@ interface Net {
   channels: DayFiles;
   nodeDays: DayFiles;
   linkDays: DayFiles | null;
-  /** Where parcels from each river reach ending here enter: the channel starting at its junction. */
-  entries: Map<string, number>;
+  /** Receiving channel and distance from its head at each river junction. */
+  entries: Map<string, RiverEntry>;
   releases: NetRelease[];
   engine: NetworkEngine | null;
   days: string[];
@@ -672,11 +673,11 @@ async function loadNetwork(cycle: string, id: string, netDays: string[]): Promis
   // A network without pools (the canals) publishes no link files.
   const linkDays = g.links?.length ? files(".links", (e, b) => e.load_links(b)) : null;
   await need(shown(), [channels, nodeDays, ...(linkDays ? [linkDays] : [])]);
-  const entries = new Map<string, number>();
+  const entries = new Map<string, RiverEntry>();
   for (const h of index?.handoffs ?? []) {
     if (h.to !== id || h.node === undefined) continue;
-    const c = g.elements.findIndex((e) => e.up === h.node);
-    if (c >= 0) entries.set(h.from, c);
+    const entry = riverEntry(g.elements, h.node);
+    if (entry) entries.set(h.from, entry);
   }
   const net: Net = {
     id,
@@ -1289,7 +1290,7 @@ function makeRegion(
     const to = netAt.get(h.to);
     const c = nets.find((n) => n.id === h.to)?.entries.get(id);
     if (to === undefined || c === undefined) r.river_lost(from);
-    else r.river_to_network(from, to, c);
+    else r.river_to_network(from, to, c.channel, c.at_m);
   }
   for (const net of nets) {
     const ni = netAt.get(net.id);

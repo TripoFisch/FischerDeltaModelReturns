@@ -79,8 +79,12 @@ pub enum RiverEnd {
     Open,
     /// Into river reach `to`, `at_m` m along it.
     River { to: usize, at_m: f64 },
-    /// Into network `to`, at the head of channel `channel`.
-    Network { to: usize, channel: usize },
+    /// Into network `to`, at the end of the channel incident on the river.
+    Network {
+        to: usize,
+        channel: usize,
+        at_m: f64,
+    },
     /// Where a river divides in two: a share `share_a` (0 to 1) of what passes
     /// enters river `a` at `a_at_m` m along it, the rest river `b` at `b_at_m`,
     /// each parcel cut in two by mass (the measured split of the water).
@@ -554,12 +558,12 @@ impl Region {
                     }
                     self.handed_in += mass;
                 }
-                RiverEnd::Network { to, channel } => {
+                RiverEnd::Network { to, channel, at_m } => {
                     self.networks[to]
                         .tracer
                         .borrow_mut()
                         .add_release(NetRelease {
-                            at: Place::Channel(channel, 0.0),
+                            at: Place::Channel(channel, at_m),
                             start: t,
                             duration: 0.0,
                             mass,
@@ -1370,6 +1374,43 @@ mod tests {
         assert!(kept[2].1 > let_go[2].1 + 400, "{kept:?} {let_go:?}");
     }
 
+    #[test]
+    fn a_river_can_feed_the_far_end_of_a_reversed_tidal_channel() {
+        // Like the Dese at Palude di Cona, the model channel is numbered
+        // from the lagoon towards the river. The flow is towards x = 0.
+        let receiver = shared(network(
+            Topology {
+                up: vec![0],
+                down: vec![1],
+                length: vec![1000.0],
+                nodes: 2,
+                sea: vec![0],
+                pools: 0,
+                link_pool: vec![],
+                link_node: vec![],
+            },
+            &[-10.0],
+            7,
+        ));
+        let mut region = Region::new();
+        let ri = region.add_river(shared(river()));
+        let to = region.add_network(receiver.clone(), false);
+        region.set_river_end(
+            ri,
+            RiverEnd::Network {
+                to,
+                channel: 0,
+                at_m: 1000.0,
+            },
+        );
+        region.hand_out(ri, &[(0.0, 1.0, Weathering::decaying(None))]);
+        region.step_to(100.0);
+        let (elements, fractions) = receiver.borrow().parcels();
+        assert_eq!(elements, vec![0]);
+        assert!((fractions[0] - 0.9).abs() < 1e-4, "{fractions:?}");
+        assert_eq!(region.balance().lost_at_join, 0.0);
+    }
+
     /// The run of `mass_is_conserved_from_the_river_through_the_delta_to_the_bay_and_the_canal`,
     /// keeping the records of the parcels that left a reach or not: each
     /// reading's balance and the records held.
@@ -1393,7 +1434,14 @@ mod tests {
         let di = region.add_network(d.clone(), false);
         let ci = region.add_network(c.clone(), true);
         let bi = region.add_mesh(b.clone());
-        region.set_river_end(ri, RiverEnd::Network { to: di, channel: 0 });
+        region.set_river_end(
+            ri,
+            RiverEnd::Network {
+                to: di,
+                channel: 0,
+                at_m: 0.0,
+            },
+        );
         region.set_outlet(di, 0, ci, 0);
         region.set_junction_out(di, 1, bi, 1.0, 100.0);
         region.set_edge(bi, 7, di);

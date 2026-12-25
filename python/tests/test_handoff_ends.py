@@ -4,6 +4,7 @@ reach where it would stop short, and started at the split that feeds it."""
 
 import json
 import math
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -14,6 +15,53 @@ from fdmr_plugins.river_routing.model import Element
 from fdmr_runner import flood
 from fdmr_runner.geometry import along, bridge_to, build_from_line
 from fdmr_runner.publish import drawn_elements
+
+
+@pytest.mark.parametrize("name", ["sf-bay-delta", "rhine-meuse"])
+def test_registered_river_ends_match_the_real_reaches(name, tmp_path):
+    from fdmr_plugins.river_routing.model import elements_for
+    from fdmr_runner.publish import element_lines, join_at, register_river_ends
+    from fdmr_runner.region import load_region
+
+    root = Path(__file__).resolve().parents[2] / "regions" / name
+    region = load_region(root)
+    geometries = {}
+    (tmp_path / "geometry").mkdir()
+    for reach in region.reaches:
+        if reach["kind"] != "river-routing":
+            continue
+        key = reach["id"]
+        raw = json.loads((root / f"{key}.json").read_bytes())
+        line = Centreline(raw["coords"], raw["chainage_m"])
+        elements = elements_for(raw.get("model_length_m", max(raw["gauges_m"].values(), default=0)))
+        elements = elements[:drawn_elements(line, elements, reach.get("drawn_to"))]
+        lines = element_lines(line, elements)
+        original = json.loads(json.dumps(lines))
+        register_river_ends(root, key, lines)
+        assert len(lines) == len(elements) and lines[1:-1] == original[1:-1]
+        assert all(a[-1] == b[0] for a, b in zip(lines, lines[1:]))
+        geometries[key] = lines
+        geo = {"lines": lines, "elements": [{"start_m": e.start, "end_m": e.end} for e in elements]}
+        (tmp_path / "geometry" / f"{key}.json").write_text(json.dumps(geo))
+    for h in region.handoffs:
+        a, b = h["from"], h["to"]
+        if a not in geometries or b not in geometries:
+            continue
+        assert any(geometries[a][-1][-1] in segment for segment in geometries[b]), (a, b)
+        if h.get("share"):
+            assert join_at(tmp_path, a, b) == 0.0
+    if name == "sf-bay-delta":
+        sac = next(r for r in region.reaches if r["id"] == "river")
+        assert geometries["river"][-1][-1] == sac["drawn_to"]
+
+
+def test_river_registration_refuses_a_changed_source(tmp_path):
+    from fdmr_runner.publish import register_river_ends
+
+    asset = {"schema": 1, "reaches": {"r": {"end": {"original": [[4, 52]], "replacement": [[4.001, 52]]}}}}
+    (tmp_path / "river_paths.json").write_text(json.dumps(asset))
+    with pytest.raises(ValueError, match="recheck end"):
+        register_river_ends(tmp_path, "r", [[[3.99, 52], [4.2, 52]]])
 
 
 def east_line(km: float, lat: float = 38.6) -> Centreline:
