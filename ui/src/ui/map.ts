@@ -467,11 +467,18 @@ export function drawFrame(
   const rings = f.layer !== "contaminant";
   if (sink) sink.beginFrame(c, rings, fade(RING, c));
   const supported = (id: string, p: [number, number]) => !displayWater?.reaches.has(id) || displayWater.contains(p);
-  const networkPoint = (net: NetworkPlace, e: number, fraction: number, lateral: number, seed: number): [number, number] | null => {
-    const p = net.place(e, fraction, lateral, net.halfWidth(e), seed);
-    if (!displayWater?.reaches.has(net.id)) return p;
-    if (e >= net.channels) return displayWater.contains(p) ? p : null;
-    return displayWater.channel(net.place(e, fraction), net.place(e, fraction, -1, net.halfWidth(e)), net.place(e, fraction, 1, net.halfWidth(e)), lateral);
+  const networkPoint = (net: NetworkPlace, e: number, fraction: number, lateral: number, seed: number, ambient = false): [number, number] | null => {
+    if (!displayWater?.reaches.has(net.id) || e >= net.channels) {
+      const p = net.place(e, fraction, lateral, net.halfWidth(e), seed);
+      return supported(net.id, p) ? p : null;
+    }
+    // Only spread ambient markers over a wider bay when the mapped banks
+    // can constrain them. Keep tracer positions and volume tiers unchanged.
+    const span = ambient ? net.geometry.elements[e]?.ambient_width_m : undefined;
+    const hw = span && span > 0 ? span / 2 : net.halfWidth(e);
+    const centre = net.place(e, fraction);
+    const p = displayWater.channel(centre, net.place(e, fraction, -1, hw), net.place(e, fraction, 1, hw), lateral);
+    return !p && ambient && displayWater.onStream(centre) ? centre : p;
   };
   const pts: GeoJSON.Feature[] = [];
   // Each flow particle's colour from the layer (layers.ts), faded with certainty.
@@ -519,8 +526,8 @@ export function drawFrame(
       // symbols. A channel's lateral rank is drawing-only, so fit it to its banks.
       const coordinates: [number, number] | null = inPool
         ? [nf.particlePool[2 * i], nf.particlePool[2 * i + 1]]
-        : networkPoint(net, e, nf.particleFraction[i], lateral, i);
-      if (supportUnavailable || !coordinates || !supported(net.id, coordinates)) { support.omitted++; continue; }
+        : networkPoint(net, e, nf.particleFraction[i], lateral, i, true);
+      if (supportUnavailable || !coordinates || (inPool && !supported(net.id, coordinates))) { support.omitted++; continue; }
       const shape = inPool ? volumeShapeFor("pool", 0) : volumeShapeFor("channel", net.halfWidth(e) * 2);
       emitFlow(coordinates, Math.abs(nf.velocity[e] ?? 0), netCol(i), shape);
     }

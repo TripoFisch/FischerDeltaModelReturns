@@ -9,6 +9,7 @@ export interface DisplayWaterFile {
   reaches: string[];
   coverage_bbox: Box;
   provenance: Record<string, unknown>;
+  waterway_lines?: Point[][];
   unmodelled_connections?: { reach: string; lon: number; lat: number; name: string; detail: string }[];
   geojson: { type: "FeatureCollection"; features: { type: "Feature"; geometry: { type: "Polygon"; coordinates: Polygon } | { type: "MultiPolygon"; coordinates: Polygon[] } }[] };
 }
@@ -71,6 +72,7 @@ class Grid<T extends { box: Box }> {
 export class DisplayWater {
   private rings: Grid<Ring>;
   private edges: Grid<Edge>;
+  private streams: Grid<Edge>;
   readonly reaches: ReadonlySet<string>;
   readonly file: DisplayWaterFile;
   constructor(file: DisplayWaterFile) {
@@ -108,6 +110,28 @@ export class DisplayWater {
     }
     this.rings = new Grid(file.coverage_bbox, indexedRings);
     this.edges = new Grid(file.coverage_bbox, edges);
+    const streams: Edge[] = [];
+    for (const line of file.waterway_lines ?? []) {
+      for (let i = 1; i < line.length; i++) {
+        const a = line[i - 1], b = line[i];
+        streams.push({ a, b, box: box(a, b) });
+      }
+    }
+    this.streams = new Grid(file.coverage_bbox, streams);
+  }
+
+  /** Some small tributaries are mapped as lines only. Two metres cover
+   * tile simplification and rounding. Never infer a bank width from a line. */
+  onStream([x, y]: Point): boolean {
+    const [w, s, e, n] = this.file.coverage_bbox;
+    if (!(w <= x && x <= e && s <= y && y <= n)) return false;
+    const cos = Math.cos(y * Math.PI / 180), dy = 2 / 111195, dx = dy / Math.max(0.01, cos);
+    return this.streams.query([x - dx, y - dy, x + dx, y + dy]).some(({ a, b }) => {
+      const u = (b[0] - a[0]) * cos, v = b[1] - a[1];
+      const px = (x - a[0]) * cos, py = y - a[1];
+      const t = Math.min(1, Math.max(0, (px * u + py * v) / (u * u + v * v || 1)));
+      return Math.hypot(px - u * t, py - v * t) <= dy;
+    });
   }
 
   contains(p: Point): boolean {

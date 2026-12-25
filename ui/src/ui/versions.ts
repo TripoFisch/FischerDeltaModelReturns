@@ -52,11 +52,10 @@ export function ownLayers(entry: ModelVersionEntry, reach: (id: string) => strin
 /** The ledger's kind of cycle for a version (fdmr_runner.ledger): the default's
  * forecasts are kept as `live`, another version's as `live:<id>`. */
 export const ledgerKind = (versions: Versions | null | undefined, id: string) =>
-  !versions || id === versions.default ? "live" : `live:${id}`;
+  !versions || id === versions.default ? "live" : versions.list.find((v) => v.id === id)?.ledger_kind ?? `live:${id}`;
 
 /** The version a ledger kind is, where it is one: `live:<id>` is that version, `live` the default. */
 export function kindVersion(versions: Versions | null | undefined, kind: string): ModelVersionEntry | null {
   if (!versions) return null;
-  const id = kind === "live" ? versions.default : kind.startsWith("live:") ? kind.slice(5) : null;
-  return versions.list.find((v) => v.id === id) ?? null;
+  return versions.list.find((v) => ledgerKind(versions, v.id) === kind) ?? null;
 }

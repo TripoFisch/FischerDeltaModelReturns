@@ -40,5 +40,16 @@ box = [4.13, 51.90, 4.6, 52.05]
 note = "the Nieuwe Waterweg inside Hoek van Holland: the tidal network's"
 
 [[exclude]]
-box = [3.68, 51.47, 4.6, 51.90]
-note = "the Haringvliet behind its sluices, and the lakes behind the Delta Works' dams beside it"
+box = [3.68, 51.47, 4.6, 51.70]
+note = "Eastern Scheldt inside the Roompot barrier"
+
+# Follow the successive seaward entrances in tidal.toml. The former single
+# Roompot longitude removed the open Voordelta all the way to Rotterdam.
+# These are exclusion limits only. The provider wet mask still decides water.
+[[exclude]]
+box = [3.848, 51.70, 4.6, 51.80]
+note = "Grevelingen behind Brouwersdam"
+
+[[exclude]]
+box = [4.0334, 51.80, 4.6, 51.90]
+note = "Haringvliet inland of the Stellendam exterior reference"

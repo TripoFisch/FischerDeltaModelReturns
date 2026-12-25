@@ -39,6 +39,7 @@ import argparse
 import copy
 import json
 import os
+import re
 import resource
 import sys
 import time
@@ -163,7 +164,7 @@ def checks(cfg: dict, hydro_tf: Path, hydro_run: Path, result, points,
     return rows
 
 
-def expand(net, run, op, region_dir: Path, on) -> tuple:
+def expand(net, run, op, region_dir: Path, on, *, native_inflow: str | None = None) -> tuple:
     """Add region water before constructing the solver; move operated flows too."""
     from fdmr_plugins import tidal_network
     from fdmr_plugins.flooded import ground
@@ -171,6 +172,9 @@ def expand(net, run, op, region_dir: Path, on) -> tuple:
 
     rivers, blocks = river_channels.load(region_dir), ground.load(region_dir, on=on)
     notes = []
+    if native_inflow:
+        rivers = [river for river in rivers if river["reach"] != native_inflow]
+        notes.append(f"{native_inflow}: kept the original DSM2 boundary inflow after a dry carried channel")
     for river in rivers:
         old = net.node_ids.index(river["node"])
         notes.extend(tidal_network.add_river(net, run, river))
@@ -191,7 +195,23 @@ def peak_mb() -> int:
     return round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024)
 
 
-def run(cfg: dict, run_dir: Path, days: float, then=None, *, region_dir: Path | None = None) -> dict:
+class DryCarriedRiver(ValueError):
+    def __init__(self, reach: str, error: str):
+        self.reach = reach
+        super().__init__(error)
+
+
+def _dry_river(error, ids, allowed):
+    match = re.fullmatch(r"step \d+: channel (\d+) ran dry at point \d+", str(error))
+    if match and (channel := int(match[1])) < len(ids):
+        key = ids[channel]
+        if isinstance(key, tuple) and len(key) >= 2 and key[0] == "river" and key[1] in allowed:
+            return key[1]
+    return None
+
+
+def run(cfg: dict, run_dir: Path, days: float, then=None, *, region_dir: Path | None = None,
+        native_inflow: str | None = None) -> dict:
     """Solve water and EC on the expanded grid. Optional `then(result, net,
     rivers, ground)` publishes it; publication failure preserves diagnostics."""
     import h5py
@@ -218,7 +238,8 @@ def run(cfg: dict, run_dir: Path, days: float, then=None, *, region_dir: Path | 
     # prepare shares lists with the reference network: expansion must not change
     # its channel order/count used for the common-domain comparison.
     net_op, run_op = copy.deepcopy((net_op, run_op))
-    rivers, blocks, notes = expand(net_op, run_op, op, region_dir, datetime.fromtimestamp(start, timezone.utc).date()) \
+    rivers, blocks, notes = expand(net_op, run_op, op, region_dir, datetime.fromtimestamp(start, timezone.utc).date(),
+                                  native_inflow=native_inflow) \
         if region_dir is not None else ([], [], [])
     op.sections = net_op.channels
     res["initialization"] = notes
@@ -230,7 +251,13 @@ def run(cfg: dict, run_dir: Path, days: float, then=None, *, region_dir: Path | 
                       "gates": len(specs["gates"]) + len(specs["pool_gates"]), "rules": len(op.rules.rules)}
 
     t = time.time()
-    z, q, e, pts = operate.simulate(op, run_op, specs, first, points=True)
+    try:
+        z, q, e, pts = operate.simulate(op, run_op, specs, first, points=True)
+    except ValueError as exc:
+        failed = _dry_river(exc, net_op.channel_ids, cfg.get("shadow", {}).get("retry_native_inflow", []))
+        if failed and not native_inflow:
+            raise DryCarriedRiver(failed, str(exc)) from exc
+        raise
     secs["solver"] = round(time.time() - t)
     ends = np.array([[c[0], c[1]] for c in net.channels])
     res["overall"] = overall(net.channel_ids, z[:, ends], hydro.truth_stage, q[:, :len(net.channels)], hydro.truth_flow)
@@ -304,10 +331,21 @@ def main(argv: list[str] | None = None) -> int:
     def as_version(transport, net, rivers, ground) -> Path:
         from .solver_publish import publish
 
-        return publish(cfg, a.region, a.runs / name, pub, transport, net, rivers, ground, a.versions / version)
+        options = {"native_inflow": result["native_inflow"]} if "native_inflow" in result else {}
+        return publish(cfg, a.region, a.runs / name, pub, transport, net, rivers, ground, a.versions / version, **options)
 
     try:
-        result.update(run(cfg, a.runs / name, days, as_version if version else None, region_dir=a.region))
+        callback = as_version if version else None
+        try:
+            result.update(run(cfg, a.runs / name, days, callback, region_dir=a.region))
+        except DryCarriedRiver as exc:
+            result.update(native_inflow=exc.reach, expanded_run_error=str(exc))
+            print(f"shadow: {exc}. Restarting with the original boundary for {exc.reach}", flush=True)
+        if "native_inflow" in result:
+            # Restart from the original input, gates and inventory for the full
+            # window. Never reuse the failed state or splice two solutions.
+            result.update(run(cfg, a.runs / name, days, callback, region_dir=a.region,
+                              native_inflow=result["native_inflow"]))
         result["ok"] = True
     except Exception as e:  # recorded, never raised: the cycle publishes as it would without the shadow
         traceback.print_exc()

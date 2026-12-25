@@ -3,9 +3,17 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { stripTypeScriptTypes } from "node:module";
 import { DisplayWater, type DisplayWaterFile } from "./displayWater.ts";
-import { cumulative, pointOnLine } from "./reach.ts";
+import { cumulative, nearestOnLine, pointOnLine } from "./reach.ts";
 
 type Point = [number, number];
+test("releases can land between vertices but never past a handoff cut", () => {
+  const line: Point[] = [[4, 52], [4.1, 52], [4.1, 52], [4.2, 52]];
+  const c = cumulative(line);
+  assert.ok(Math.abs(nearestOnLine(line, c, 4.05, 52).fraction - 0.25) < 1e-9);
+  assert.equal(nearestOnLine(line, c, 4.05, 52, 0.4, 1).fraction, 0.4);
+  assert.equal(nearestOnLine(line, c, 4.18, 52, 0, 0.6).fraction, 0.6);
+});
+
 const rect = (w: number, s: number, e: number, n: number): Point[] => [[w, s], [e, s], [e, n], [w, n], [w, s]];
 function water(polygons: Point[][][], bounds: [number, number, number, number] = [-2, -2, 2, 2]) {
   const file: DisplayWaterFile = { schema: 1, scope: "display-only", reaches: ["tidal", "sea"], coverage_bbox: bounds, provenance: {},
@@ -20,6 +28,15 @@ test("islands, disconnected water, coverage and unrecognised schema are not sile
   assert.equal(mask.contains([0.9, 0]), false);
   assert.equal(mask.channel([0, 0], [-1, 0], [1, 0], 0), null);
   assert.throws(() => new DisplayWater({ ...mask.file, schema: 2 } as unknown as DisplayWaterFile));
+});
+
+test("a mapped stream supports only its line and grants no width to adjacent water or pools", () => {
+  const file = water([[rect(0.5, 0.5, 1, 1)]]).file;
+  const mask = new DisplayWater({ ...file, waterway_lines: [[[-1, 0], [0, 0]]] });
+  assert.equal(mask.onStream([-0.4, 0.00001]), true);
+  assert.equal(mask.onStream([-0.4, 0.00003]), false);
+  assert.equal(mask.onStream([0.01, 0]), false);
+  assert.equal(mask.contains([-0.4, 0]), false);
 });
 
 test("lateral ranks span only the centreline's connected wet interval without bank pile-ups", () => {
@@ -86,13 +103,16 @@ test("unsupported mesh ambient symbols are omitted while actual tracer positions
 test("network bank placement preserves particle counts, fractions and concentration; unsupported centres do not teleport", () => {
   const draw = drawFunction(), output: Record<string, any> = {};
   const map = { getSource: (id: string) => ({ setData: (v: unknown) => { output[id] = v; } }), getZoom: () => 18, setPaintProperty: () => {} };
-  const net = { id: "tidal", channels: 1, hidden: new Set(), halfWidth: () => 1, place: (_: number, f: number, lateral = 0): Point => [f, lateral] };
+  const net = { id: "tidal", channels: 1, geometry: { elements: [{ ambient_width_m: 1 }] }, hidden: new Set(), halfWidth: () => 0.05,
+    place: (_: number, f: number, lateral = 0, hw = 0): Point => [f, lateral * hw] };
   const n = { id: "tidal", particleElement: [0, 0, 0], particleFraction: [0.1, 0.2, 0.8], particlePool: [NaN, NaN, NaN, NaN, NaN, NaN], velocity: [1],
     parcelElement: [0, 0], parcelFraction: [0.1, 0.8], parcelConcentration: [0.03, 0.07] };
   const frame = { layer: "plain", certainty: 1, lines: [], meshes: [], networks: [n], particleX: [], parcelX: [] };
   const before = structuredClone(frame), mask = water([[rect(0, -0.1, 0.5, 0.2)]]);
   assert.deepEqual(draw(map, {}, frame, [net], [], new Map(), mask), { omitted: 1, unmatchedParcels: 1 });
   assert.deepEqual(output.flow.features.map((x: any) => x.geometry.coordinates[0]), [0.1, 0.2]);
+  assert.ok(Math.abs(output.flow.features[0].geometry.coordinates[1] + 0.1) < 1e-8);
+  assert.ok(Math.abs(output.pollutant.features[0].geometry.coordinates[1] + 0.05) < 1e-8);
   assert.deepEqual(output.pollutant.features.map((x: any) => x.geometry.coordinates[0]), [0.1, 0.8]);
   assert.equal(output.pollutant.features[1].properties.c, Math.log10(70));
   assert.deepEqual(frame, before);

@@ -18,6 +18,42 @@ from fdmr_runner import sea  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 REGION = ROOT / "regions" / "rhine-meuse"
+
+
+def test_voordelta_retains_offshore_water_but_excludes_inland_basins():
+    cfg = sea.load(REGION)
+    lon = np.array([3.79, 3.97, 3.85, 3.95, 4.12])
+    lat = np.array([51.76, 51.85, 51.63, 51.75, 51.83])
+    assert sea.excluded(cfg, lon, lat).tolist() == [False, False, True, True, True]
+
+
+def test_rhine_mouths_cross_three_distinct_wet_edges_in_both_directions(tmp_path):
+    from fdmr_plugins.roms import mesh
+    from fdmr_runner import handoff, network_run, publish
+    from fdmr_runner.region import load_region
+
+    declaration = next(h for h in load_region(REGION).handoffs if h["to"] == "sea")
+    expected = declaration["expected_channels"]
+    paths = network_run._channel_paths(REGION, "tidal")
+    net = {"nodes": [], "elements": [{"name": n, "up": 0, "down": 1} for n in expected],
+           "lines": [paths["lines"][n] for n in expected]}
+    src = ROOT / "tools/validation/regional_domain_repair/evidence/rhine-static-mask-20261206.nc"
+    m = mesh.build(sea.make_grid(sea.load(REGION), cmems.read(src, ["deptho", "mask"])))
+    geom = mesh.geometry(m, "sea", mesh.edges(m, None))
+    join = handoff.network_to_mesh("tidal", net, "sea", geom, expected)
+    base = tmp_path / "base.json"
+    base.write_text(json.dumps(geom))
+    path = tmp_path / "geometry/sea.json"
+    path.parent.mkdir()
+    path.hardlink_to(base)
+    publish._return_crossings(tmp_path, declaration, net, geom, join)
+    assert join["support"] == "supported" and not join["unsupported"]
+    assert len(join["cuts"]) == len(expected) == 3
+    edges = json.loads(path.read_text())["edges"]
+    assert len(set(map(tuple, edges["tidal"]))) == 3
+    assert "tidal" not in json.loads(base.read_text())["edges"]
+
+
 T0 = 1_800_000_000 // 86_400 * 86_400
 LON = np.linspace(3.0, 3.3, 11)
 LAT = np.linspace(51.6, 51.8, 9)

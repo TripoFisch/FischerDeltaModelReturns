@@ -65,7 +65,7 @@ id = "waal"
 name = "Waal, Millingen to Gorinchem"
 kind = "river-routing"
 line = { source = "pdok", names = ["Waal"], end = [4.975, 51.830], bbox = [4.9, 51.75, 6.1, 51.95], max_snap_m = 600 }
-mouth = [4.975, 51.830]   # where the Waal becomes the Boven-Merwede, at Gorinchem: tidal below
+mouth = [5.001848, 51.820973]   # where the Waal becomes the Boven-Merwede, at Gorinchem: tidal below
 certainty = { solid_days = 1, floor = 0.2 }   # certainty 1 for a day: Rijkswaterstaat's discharge forecasts reached about 27 hours ahead when this was set (27 Nov 2026), and never past what they actually cover; then falling to 0.2 at day 14, every reach's starting floor, set by hand (specification 8.2)
 maths = { channel = "wide-channel-uniform-flow" }   # no field measurements here (the registered alternative)
 # Groyne fields (issue #27; fdmr_plugins.river_routing.storage): the branch's dead-zone ratio beta and its mean
@@ -90,7 +90,7 @@ kind = "river-routing"
 # the weir, where the tide begins, needs the network built again (network_build).
 line = { source = "osm", names = ["Nederrijn", "Lek"], end = [5.091, 51.993], bbox = [5.05, 51.9, 6.0, 52.05], max_snap_m = 600, km_markers = "pdok" }
 top = [5.953, 51.9507]     # the IJsselkop (the Pannerdensch Kanaal's mouth)
-mouth = [5.091, 51.993]    # the tidal network's "hagestein" junction, below the weir
+mouth = [5.086465, 52.000481]    # the tidal network's "hagestein" junction, below the weir
 certainty = { solid_days = 1, floor = 0.2 }
 maths = { channel = "wide-channel-uniform-flow" }   # no field measurements here (the registered alternative)
 # Groyne fields (issue #27; fdmr_plugins.river_routing.storage): the branch's dead-zone ratio beta and its mean
@@ -106,7 +106,7 @@ kind = "river-routing"
 # 2.3 km above its first gauge at Westervoort, whose flow it carries there (#187).
 line = { source = "pdok", names = ["Geldersche IJssel"], end = [5.84, 52.59], bbox = [5.75, 51.9, 6.3, 52.65], max_snap_m = 600 }
 top = [5.953, 51.9507]     # the IJsselkop (the Pannerdensch Kanaal's mouth)
-mouth = [5.84, 52.59]      # the Ketelmeer
+mouth = [5.835395, 52.582935]      # the Ketelmeer
 certainty = { solid_days = 1, floor = 0.2 }
 maths = { channel = "wide-channel-uniform-flow" }   # no field measurements here (the registered alternative)
 # Groyne fields (issue #27; fdmr_plugins.river_routing.storage): the branch's dead-zone ratio beta and its mean
@@ -182,7 +182,7 @@ kind = "river-routing"
 # small tide (since the Haringvliet's sluices) is not represented; moving the
 # network's top up to the weir needs it built again (network_build).
 line = { source = "osm", names = ["Maas", "Bergsche Maas"], end = [5.054, 51.723], bbox = [5.0, 50.74, 6.25, 51.86], max_snap_m = 600, km_markers = "pdok" }
-mouth = [5.054, 51.723]    # the tidal network's "heusden" junction
+mouth = [5.057395, 51.712658]    # the tidal network's "heusden" junction
 certainty = { solid_days = 1, floor = 0.2 }   # as the Rhine branches: Rijkswaterstaat's discharge forecasts reach about a day ahead
 maths = { channel = "wide-channel-uniform-flow" }   # no field measurements here (the registered alternative)
 # Width and slope measured (fdmr_runner.channel_measure, written to maas.json
@@ -823,9 +823,9 @@ node = 6
 [[handoffs]]
 from = "tidal"
 to = "sea"
-at = "where the tidal network's channels enter the sea reach's water (fdmr_runner.handoff): the Nieuwe Waterweg off Hoek van Holland, and the Western Scheldt off Vlissingen once it is in the network (#195)"
-# Existing mouths are checked individually. The corrected provider wet domain
-# exposes gaps here; report unsupported interfaces, never invent extensions.
+at = "Maasmond (Nieuwe Waterweg and Hartelkanaal via Europoort), Western Scheldt off Vlissingen"
+# Each named path must intersect a provider-supported wet boundary.
+reciprocal = true
 expected_channels = ["nieuwe-waterweg-mouth", "hartelkanaal", "ws-vlissingen-terneuzen"]
 
 [[handoffs]]

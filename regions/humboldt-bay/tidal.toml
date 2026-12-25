@@ -15,7 +15,7 @@ top = 6.0
 dispersion_m = 450.0
 cell_m = 400.0
 boundary = { "ocean-bar" = { value = 33.4 } }
-rivers = { "mad-slough-head" = { value = 0.2 }, "freshwater-eureka" = { value = 0.2 }, "hookton-slough" = { value = 0.5 } }
+rivers = { "freshwater-eureka" = { value = 0.2 }, "hookton-slough" = { value = 0.5 } }
 
 [[junctions]]
 id = "ocean-bar"
@@ -52,7 +52,7 @@ lat = 40.844
 id = "mad-slough-head"
 lon = -124.13074
 lat = 40.91686
-inflow = { source = "usgs", site = "11481000", scale = 0.25 }
+# Closed head. No direct river input across the intervening land.
 
 [[junctions]]
 id = "freshwater-eureka"

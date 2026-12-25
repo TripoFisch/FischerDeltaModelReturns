@@ -156,6 +156,7 @@ export interface Index {
 /** One model version (index.json `versions.list`, #172). */
 export interface ModelVersionEntry {
   id: string;
+  ledger_kind?: string;
   name: string;
   about: string;
   /** Its folder, relative to the cycle's: "" for the default, "versions/<id>/" for another. */
@@ -255,7 +256,7 @@ export interface LineGeometry {
 export interface NetworkGeometry {
   /** `width_m`: the channel's mean water-surface width. `display_width_m`: cartographic lateral span across an open bay/lagoon polygon (display-only, never alters hydraulic conveyance or particle mass). `manning`, `dispersion_m`, `bottom_m` (up and down ends): the
    * channel's own values, where published (#177). `name`: the network's own name for it, where it has one. */
-  elements: { id: number; up: number; down: number; start_m?: number; end_m: number; width_m?: number; display_width_m?: number; name?: string; manning?: number; dispersion_m?: number; bottom_m?: [number, number]; bank?: string }[];
+  elements: { id: number; up: number; down: number; start_m?: number; end_m: number; width_m?: number; display_width_m?: number; ambient_width_m?: number; name?: string; manning?: number; dispersion_m?: number; bottom_m?: [number, number]; bank?: string }[];
   nodes: { id: number; lon: number; lat: number; kind?: string; name?: string }[];
   lines: [number, number][][];
   /** `lon`, `lat`: where the pool lies, if published. `points`: places spread

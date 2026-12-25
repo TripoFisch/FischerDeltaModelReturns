@@ -4,7 +4,7 @@
 // latitude using the published channel lines and junction positions.
 
 import type { Cut, NetworkGeometry } from "../compute-interface/format";
-import { cumulative, metres, pointOnLine } from "./reach";
+import { cumulative, metres, nearestOnLine, pointOnLine } from "./reach";
 
 /** The network's own part of a channel: (from, to) as fractions along it. */
 export function ownPart(cut: Cut | undefined): [number, number] {
@@ -72,11 +72,8 @@ export class NetworkPlace {
       if (this.hidden.has(e)) return;
       const c = this.cum[e];
       const [a, b] = ownPart(this.cut.get(e));
-      line.forEach((p, i) => {
-        if (c[i] < a || c[i] > b) return;
-        const d = metres(p, [lon, lat]);
-        if (d < best.metres) best = { element: e, fraction: c[i], metres: d };
-      });
+      const hit = nearestOnLine(line, c, lon, lat, a, b);
+      if (hit.metres < best.metres) best = { element: e, ...hit };
     });
     // If clicked outside the nearest channel's hydraulic width and closer to a mapped pool water point,
     // place the release directly into that pool (`element = this.channels + p`)!

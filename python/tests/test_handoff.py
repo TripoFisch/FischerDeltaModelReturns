@@ -12,6 +12,19 @@ def square_mesh():
     return {"lon": lon, "lat": lat, "x": [v * 1e5 for v in lon], "y": [v * 1e5 for v in lat], "triangles": [[0, 1, 2], [0, 2, 3]]}
 
 
+def test_return_crossing_uses_only_the_intersected_unclaimed_boundary():
+    from fdmr_runner.handoff import return_edges
+
+    net = {"nodes": [{"id": 1}, {"id": 2}], "elements": [{"name": "inlet", "up": 1, "down": 2}],
+           "lines": [[[-121.985, 38.005], [-121.998, 38.005]]]}
+    sea = square_mesh()
+    join = network_to_mesh("tidal", net, "sea", sea, ["inlet"])
+    assert return_edges(net, sea, join, ["inlet"]) == [[1, 2]]
+    sea["edges"] = {"open": [[2, 1]]}
+    assert return_edges(net, sea, join, ["inlet"]) == []
+    assert join["unsupported"][0]["channel"] == "inlet"
+
+
 def test_channels_are_owned_cut_where_they_enter_or_left_alone():
     nodes = [
         {"id": 1, "lon": -121.998, "lat": 38.005},  # in the mesh's water

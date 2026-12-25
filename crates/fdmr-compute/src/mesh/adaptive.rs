@@ -108,7 +108,7 @@ impl MeshTracer {
         self.advection_diagnostics.add(stats);
         // Keep the original start-position diffusion coefficients, RNG draw and
         // final combined walk. Trials above never mutate parcel state or RNG.
-        self.advance_floating(place, dt, now, k, end, None, &mut None, displacement)
+        self.advance_floating(place, dt, now, Some(k), end, None, &mut None, displacement)
     }
 
     fn local_velocity(&self, place: MeshPlace, time: f64) -> Result<(f64, f64), Unsupported> {

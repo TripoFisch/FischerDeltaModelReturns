@@ -1035,10 +1035,9 @@ impl MeshTracer {
         Sample { u, v, h, hx, hy }
     }
 
-    /// One step of `dt` s from `place`: midpoint flow step, the K∇H/H drift and
-    /// the random step (none when `k` is 0).
+    /// Parcel step with uniform diffusivity unless the mesh supplies node values.
     fn advance(&mut self, place: MeshPlace, dt: f64, now: &Now, k: f64, time: f64) -> MeshPlace {
-        self.advance_floating(place, dt, now, k, time, None, &mut None, None)
+        self.advance_floating(place, dt, now, Some(k), time, None, &mut None, None)
     }
 
     /// `advance`, for a floating parcel moving with `windage` of the wind and
@@ -1050,7 +1049,7 @@ impl MeshTracer {
         place: MeshPlace,
         dt: f64,
         now: &Now,
-        k: f64,
+        parcel_k: Option<f64>,
         time: f64,
         drift: Option<(&Drift, f64, bool)>,
         hit: &mut Option<ShoreHit>,
@@ -1093,15 +1092,19 @@ impl MeshTracer {
             };
             (u * dt, v * dt)
         };
-        let (k, kx, ky) = if self.node_k.is_some() {
-            self.diffusivity_at(t, x, y)
-        } else {
-            (k, 0.0, 0.0)
-        };
-        if k > 0.0 {
-            let (rx, ry) = parcel::step_2d(k, kx, ky, s1.h, s1.hx, s1.hy, dt, &mut self.rng);
-            dx += rx;
-            dy += ry;
+        // Flow markers follow currents only. A parcel with zero fallback K
+        // still needs the mesh's local K, so zero cannot signal a marker.
+        if let Some(k) = parcel_k {
+            let (k, kx, ky) = if self.node_k.is_some() {
+                self.diffusivity_at(t, x, y)
+            } else {
+                (k, 0.0, 0.0)
+            };
+            if k > 0.0 {
+                let (rx, ry) = parcel::step_2d(k, kx, ky, s1.h, s1.hx, s1.hy, dt, &mut self.rng);
+                dx += rx;
+                dy += ry;
+            }
         }
         self.walk_hit(t, x, y, dx, dy, time, hit)
     }
@@ -1318,7 +1321,7 @@ impl MeshTracer {
                         p.place,
                         step,
                         here,
-                        k,
+                        Some(k),
                         self.time + dt,
                         Some((d, f64::from(p.windage), !p.weathering.leeway)),
                         &mut hit,
@@ -1513,7 +1516,16 @@ impl MeshTracer {
         let time = self.time;
         for i in 0..self.flow.len() {
             let old = self.flow.age(i, dt);
-            let p = self.advance(self.flow.places[i], dt, now, 0.0, time);
+            let p = self.advance_floating(
+                self.flow.places[i],
+                dt,
+                now,
+                None,
+                time,
+                None,
+                &mut None,
+                None,
+            );
             let renew = match p {
                 MeshPlace::In(..) => old,
                 MeshPlace::Gone(MeshFate::Handoff { id, x, y, .. }) => {
@@ -1939,6 +1951,23 @@ mod tests {
         assert!(t.load_quality(&day(n + 1, 0.0, 0.0, 2)).is_err());
         assert!(t.quality.is_empty());
         t.load_quality(&day(n, 0.0, 0.0, 2)).unwrap();
+    }
+
+    #[test]
+    fn node_diffusivity_does_not_scatter_flow_markers() {
+        for speed in [0.0, 0.125] {
+            let mut t = tracer(speed, 0.0, 0.0);
+            t.set_node_diffusivity(vec![25.0; t.topo.x.len()]);
+            t.seed_flow_particles(1);
+            t.flow.ages[0] = 0.0;
+            t.flow.places[0] = MeshPlace::In(t.locate(150.0, 50.0).unwrap(), 150.0, 50.0);
+            t.step_to(600.0);
+            let MeshPlace::In(_, x, y) = t.flow.places[0] else {
+                panic!("marker left the channel");
+            };
+            assert!((x - 150.0 - 600.0 * f64::from(speed)).abs() < 1e-8);
+            assert!((y - 50.0).abs() < 1e-8);
+        }
     }
 
     #[test]

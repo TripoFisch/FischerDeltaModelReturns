@@ -229,6 +229,9 @@ lat = 42.63800
 # ---- Channels: Lower Bay, Raritan Bay, & Jamaica Bay ----
 [[channels]]
 id = "ambrose-lower-bay"
+# Cartographic spans for ambient dots in open water. Clip to connected
+# banks and retain the channel widths for releases and tracer parcels.
+ambient_width_m = 9000
 names = ["Lower Bay"]
 coords = [[-74.0180, 40.5180], [-74.0320, 40.5560]]
 from = "sandy-hook"
@@ -247,6 +250,7 @@ top = 4.2          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
 
 [[channels]]
 id = "raritan-bay-east"
+ambient_width_m = 8000
 names = ["Raritan Bay"]
 coords = [[-74.0650, 40.4840]]
 from = "sandy-hook"
@@ -256,6 +260,7 @@ top = 4.5          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
 
 [[channels]]
 id = "raritan-bay-west"
+ambient_width_m = 6500
 names = ["Raritan Bay"]
 coords = [[-74.1950, 40.4940]]
 from = "great-kills-fairway"

@@ -19,9 +19,9 @@ maxzoom = 15
 
 [[reaches]]
 id = "mad"
-name = "Mad River, Blue Lake & Arcata Bottoms to Pacific / Mad River Slough"
+name = "Mad River near Arcata to the Pacific"
 kind = "river-routing"
-mouth = [-124.13074, 40.91686]
+mouth = [-124.12096, 40.978825]
 bed_slope = 1.4e-3
 certainty = { solid_days = 2, floor = 0.2 }
 maths = { channel = "wide-channel-uniform-flow" }
@@ -63,12 +63,7 @@ site = "11477000"
 name = "Eel River at Scotia, CA (regional North Coast inflow index)"
 quantities = ["discharge"]
 
-[[handoffs]]
-from = "mad"
-to = "tidal"
-at = "Mad River Slough northern connection to Arcata Bay"
-junction = "mad-slough-head"
-node = 7
+# The Mad River ends in the Pacific. Mad River Slough is a separate tidal arm of Arcata Bay.
 
 [guard]
 words = [

@@ -54,10 +54,8 @@ export class Reach {
     this.geometry.lines.forEach((line, e) => {
       const { start_m, end_m } = this.geometry.elements[e];
       const c = this.cum[e];
-      line.forEach((p, i) => {
-        const d = metres(p, [lon, lat]);
-        if (d < best.metres) best = { x: start_m + c[i] * (end_m - start_m), metres: d };
-      });
+      const hit = nearestOnLine(line, c, lon, lat);
+      if (hit.metres < best.metres) best = { x: start_m + hit.fraction * (end_m - start_m), metres: hit.metres };
     });
     return best;
   }
@@ -84,6 +82,26 @@ export function cumulative(line: [number, number][]): Float64Array {
   for (let i = 1; i < line.length; i++) c[i] = c[i - 1] + metres(line[i - 1], line[i]);
   const total = c[c.length - 1] || 1;
   return c.map((v) => v / total);
+}
+
+/** Project a release onto the closest segment within the part this reach owns. */
+export function nearestOnLine(line: [number, number][], cum: Float64Array, lon: number, lat: number, from = 0, to = 1) {
+  const cos = Math.cos(lat * Math.PI / 180);
+  let fraction = from, distance = Infinity;
+  for (let i = 1; i < line.length; i++) {
+    const start = cum[i - 1], span = cum[i] - start;
+    if (cum[i] < from || start > to || span <= 0) continue;
+    const a = line[i - 1], b = line[i];
+    const u = (b[0] - a[0]) * cos, v = b[1] - a[1];
+    const x = (lon - a[0]) * cos, y = lat - a[1];
+    const t = Math.max(0, (from - start) / span, Math.min(1, (to - start) / span, (x * u + y * v) / (u * u + v * v)));
+    const d = Math.hypot(x - t * u, y - t * v);
+    if (d < distance) {
+      distance = d;
+      fraction = start + t * span;
+    }
+  }
+  return { fraction, metres: distance * M_PER_DEG_LAT };
 }
 
 /** Clip a mapped centreline without discarding bends. A model's nominal width

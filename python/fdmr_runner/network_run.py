@@ -45,6 +45,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import random
 import shutil
 import sys
 import time
@@ -240,6 +241,36 @@ def first_reading(cfg: dict, store: Store, since: int) -> int:
     return first
 
 
+def _ring_tester():
+    # A single shoreline may have tens of thousands of edges. For a pool
+    # sample only edges at its latitude can contribute to the crossing count.
+    bands = {}
+
+    def _pt_in_ring(x: float, y: float, ring: list) -> bool:
+        if id(ring) not in bands:
+            xs, ys = zip(*ring)
+            bottom, top = min(ys), max(ys)
+            height = (top - bottom) or 1.0
+            count = min(512, 1 + len(ring) // 12)
+            rows = [[] for _ in range(count)]
+            scale = count / height
+            for a, b in zip(ring, ring[1:]):
+                lo, hi = sorted((int((a[1] - bottom) * scale), int((b[1] - bottom) * scale)))
+                for k in range(lo, min(hi + 1, count)):
+                    rows[k].append((a, b))
+            bands[id(ring)] = min(xs), max(xs), bottom, top, scale, rows, ring
+        left, right, bottom, top, scale, rows, _ = bands[id(ring)]
+        if x < left or x > right or y < bottom or y >= top:
+            return False
+        inside_r = False
+        for (x0, y0), (x1, y1) in rows[min(len(rows) - 1, int((y - bottom) * scale))]:
+            if (y0 > y) != (y1 > y) and x < x0 + (y - y0) * (x1 - x0) / (y1 - y0):
+                inside_r = not inside_r
+        return inside_r
+
+    return _pt_in_ring
+
+
 def _make_display_water_tester(region_dir: Path | None):
     """Return a fast `(lon, lat) -> bool` tester from `display_water.json`, or `None` if absent."""
     if region_dir is None:
@@ -267,12 +298,7 @@ def _make_display_water_tester(region_dir: Path | None):
     if not all_rings:
         return None
 
-    def _pt_in_ring(x: float, y: float, ring: list) -> bool:
-        inside_r = False
-        for (x0, y0), (x1, y1) in zip(ring, ring[1:]):
-            if (y0 > y) != (y1 > y) and x < x0 + (y - y0) * (x1 - x0) / (y1 - y0):
-                inside_r = not inside_r
-        return inside_r
+    _pt_in_ring = _ring_tester()
 
     def _is_wet(px: float, py: float) -> bool:
         for (rw, rs, re, rn), poly in all_rings:
@@ -377,12 +403,7 @@ def _pool_points_from_display_water(
     if not all_rings:
         return {}
 
-    def _pt_in_ring(x: float, y: float, ring: list) -> bool:
-        inside_r = False
-        for (x0, y0), (x1, y1) in zip(ring, ring[1:]):
-            if (y0 > y) != (y1 > y) and x < x0 + (y - y0) * (x1 - x0) / (y1 - y0):
-                inside_r = not inside_r
-        return inside_r
+    _pt_in_ring = _ring_tester()
 
     cfg_pools = {p["id"]: p for p in cfg.get("pools", [])}
     out_pts: dict[str, list[list[float]]] = {}
@@ -407,7 +428,7 @@ def _pool_points_from_display_water(
             dlon = dlat / max(math.cos(math.radians(j_lat)), 0.1)
             w, s, e, n = j_lon - dlon, j_lat - dlat, j_lon + dlon, j_lat + dlat
         cand_polys = [
-            poly for (rw, rs, re, rn), poly in all_rings
+            ((rw, rs, re, rn), poly) for (rw, rs, re, rn), poly in all_rings
             if not (re < w or rw > e or rn < s or rs > n)
         ]
         if not cand_polys:
@@ -416,18 +437,22 @@ def _pool_points_from_display_water(
         dx = (e - w) / nx_g
         dy = (n - s) / ny_g
         pts: list[list[float]] = []
+        # A fixed sample per cell avoids rows of dots and keeps locations stable
+        # across cycles. Test the rounded coordinates the browser will receive.
+        rng = random.Random(pid)
         for iy in range(ny_g):
-            py = s + (iy + 0.5) * dy
             for ix_g in range(nx_g):
-                px = w + (ix_g + 0.5) * dx
+                px = round(w + (ix_g + rng.random()) * dx, 5)
+                py = round(s + (iy + rng.random()) * dy, 5)
                 if basin_ring is not None and not _pt_in_ring(px, py, basin_ring):
                     continue
                 wet = any(
-                    _pt_in_ring(px, py, poly[0]) and not any(_pt_in_ring(px, py, hole) for hole in poly[1:])
-                    for poly in cand_polys
+                    rw <= px <= re and rs <= py <= rn and _pt_in_ring(px, py, poly[0])
+                    and not any(_pt_in_ring(px, py, hole) for hole in poly[1:])
+                    for (rw, rs, re, rn), poly in cand_polys
                 )
                 if wet:
-                    pts.append([round(px, 5), round(py, 5)])
+                    pts.append([px, py])
         if len(pts) > max_points:
             step = len(pts) / max_points
             pts = [pts[int(i * step)] for i in range(max_points)]
@@ -445,6 +470,23 @@ def _interior_passage_gates(cfg: dict, built: dict) -> list[tuple[int, dict]]:
         if g["rule"] != "close-at-level" and g["from"] in used and g["to"] in used and g["to"] not in staged:
             out.append((g_idx, g))
     return out
+
+
+def _channel_paths(region_dir: Path | None, reach: str) -> dict:
+    """Geographic paths for published positions, distinct from surveyed
+    hydraulic spacing, sections and storage in the network build."""
+    if region_dir is None or not (path := region_dir / f"{reach}_paths.json").exists():
+        return {}
+    paths = json.loads(path.read_text(encoding="utf-8"))
+    if paths["schema"] != 1 or not paths["source"]:
+        raise ValueError(f"invalid channel path file {path}")
+    for key, line in paths["lines"].items():
+        if len(line) < 2 or any(p == q for p, q in zip(line, line[1:])):
+            raise ValueError(f"degenerate channel path {key}")
+    for points in (paths["nodes"].values(), *paths["lines"].values()):
+        if any(not (-180 <= x <= 180 and -90 <= y <= 90) for x, y in points):
+            raise ValueError(f"invalid geographic coordinates in {path}")
+    return paths
 
 
 def geometry(
@@ -477,6 +519,12 @@ def geometry(
         if ids[g["from"]] != ids[g["to"]] and g["id"] not in passage_gate_ids:
             kind[g["from"]] = "stage_boundary"  # water leaving through sea sluices goes to sea
     pos = {j["id"]: (j["lon"], j["lat"]) for j in cfg["junctions"]}
+    paths = _channel_paths(region_dir, reach)
+    routes = paths.get("lines", {})
+    if unknown := paths.get("nodes", {}).keys() - pos.keys():
+        raise ValueError(f"unknown junctions in channel paths: {sorted(unknown)}")
+    hydraulic_pos = pos.copy()
+    pos.update(paths.get("nodes", {}))
     nodes, seen = [], set()
     for j in cfg["junctions"]:
         if j["id"] not in used or ids[j["id"]] in seen:
@@ -501,10 +549,12 @@ def geometry(
         }
         if "display_width_m" in ccfg:
             el["display_width_m"] = round(float(ccfg["display_width_m"]), 1)
+        if "ambient_width_m" in ccfg:
+            el["ambient_width_m"] = round(float(ccfg["ambient_width_m"]), 1)
         elements.append(el)
-        lines.append(_centered_display_line(c["coords"], c["sections"], is_wet=is_wet))
+        lines.append(routes.get(c["id"]) or _centered_display_line(c["coords"], c["sections"], is_wet=is_wet))
     for _, g in passage_gates:
-        p0, p1 = pos[g["from"]], pos[g["to"]]
+        p0, p1 = hydraulic_pos[g["from"]], hydraulic_pos[g["to"]]
         kx = fdmr_geo.M_PER_DEG * math.cos(math.radians(0.5 * (p0[1] + p1[1])))
         dist_m = max(25.0, round(math.hypot((p1[0] - p0[0]) * kx, (p1[1] - p0[1]) * fdmr_geo.M_PER_DEG), 1))
         elements.append({
@@ -516,7 +566,11 @@ def geometry(
             "end_m": dist_m,
             "width_m": round(float(g.get("width_m", 20.0)), 1),
         })
-        lines.append([[round(p0[0], 6), round(p0[1], 6)], [round(p1[0], 6), round(p1[1], 6)]])
+        lines.append(routes.get(elements[-1]["name"]) or [
+            [round(v, 6) for v in pos[g[side]]] for side in ("from", "to")
+        ])
+    if unknown := routes.keys() - {e["name"] for e in elements}:
+        raise ValueError(f"unknown channels in paths: {sorted(unknown)}")
     # Each gate at the junction on its network side (#177): the sluices, or a barrier shut only in storms.
     gates = [{"name": g["id"], "node": ids[g["from"]]} for g in cfg.get("gates", []) if g.get("from") in ids]
     out_geo: dict = {"reach": reach, "dims": 1, "network": True, "elements": elements, "nodes": nodes, "lines": lines, "gates": gates}

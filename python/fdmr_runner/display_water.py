@@ -44,6 +44,14 @@ def validate(data: dict) -> None:
                         raise ValueError("display water needs finite longitude/latitude pairs")
                     if not (w - 1e-6 <= p[0] <= e + 1e-6 and s - 1e-6 <= p[1] <= n + 1e-6):
                         raise ValueError("display water polygon exceeds declared coverage")
+    for line in data.get("waterway_lines", []):
+        if not isinstance(line, list) or len(line) < 2:
+            raise ValueError("mapped waterway requires at least two points")
+        for p in line:
+            if (not isinstance(p, list) or len(p) != 2
+                    or not all(isinstance(v, (int, float)) and math.isfinite(v) for v in p)
+                    or not (w <= p[0] <= e and s <= p[1] <= n)):
+                raise ValueError("invalid mapped waterway coordinate")
     for item in data.get("unmodelled_connections", []):
         if item.get("reach") not in reaches or not item.get("name") or not item.get("detail"):
             raise ValueError("unmodelled connection requires reach, name and explanation")

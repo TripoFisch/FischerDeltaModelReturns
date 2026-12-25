@@ -141,6 +141,51 @@ def network_to_mesh(net_id: str, net: dict, mesh_id: str, mesh: dict, expected_c
             "support_provenance": "Intersection of serialized network and receiving mesh geometry; no endpoint snapping or extension."}
 
 
+def return_edges(net: dict, mesh: dict, join: dict, expected: list[str]) -> list[list[int]]:
+    """Locate the actual boundary segment crossed at each named network cut.
+
+    Only the inside/outside sample pair bracketing that cut qualifies. An
+    open ocean edge or another reach's interface must never be reassigned.
+    """
+    from fdmr_plugins.meshjoin import boundary_edges
+
+    edges = boundary_edges(np.asarray(mesh["triangles"]))
+    taken = {tuple(sorted(e)) for name, group in mesh.get("edges", {}).items()
+             if name != join["from"] for e in group}
+    xy = np.column_stack([mesh["lon"], mesh["lat"]])
+    start, end = xy[edges[:, 0]], xy[edges[:, 1]]
+    vec = end - start
+
+    def cross(a, b):
+        return a[..., 0] * b[..., 1] - a[..., 1] * b[..., 0]
+
+    result = []
+    for cut in join["cuts"]:
+        i = cut["element"]
+        name = net["elements"][i]["name"]
+        if name not in expected:
+            continue
+        pts, _ = sample(net["lines"][i])
+        k = int(np.argmin(np.sum((pts - [cut["lon"], cut["lat"]]) ** 2, axis=1)))
+        j = k + (1 if cut["inside"] == "up" else -1)
+        if not 0 <= j < len(pts):
+            raise ValueError(f"invalid mesh cut for {name}")
+        direction = pts[j] - pts[k]
+        denom = cross(direction, vec)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            along = cross(start - pts[k], vec) / denom
+            across = cross(start - pts[k], direction) / denom
+        hit = (along >= 0) & (along <= 1) & (across >= 0) & (across <= 1)
+        candidates = [tuple(e) for e in edges[hit].tolist() if tuple(e) not in taken]
+        if len(candidates) == 1 and list(candidates[0]) not in result:
+            result.append(list(candidates[0]))
+        else:
+            join["unsupported"].append({"channel": name, "element": i,
+                                        "reason": "no unique receiving edge for the return crossing"})
+            join["support"] = "partial"
+    return result
+
+
 def network_problem(join: dict) -> dict | None:
     """Expose missing declared interfaces through the existing degraded status."""
     if not join.get("unsupported"):

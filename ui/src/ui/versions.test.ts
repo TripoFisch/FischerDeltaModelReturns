@@ -12,6 +12,14 @@ const two: Versions = {
 };
 const CYCLE = "https://example.org/sturgeon/data/sf-bay-delta/current";
 
+test("a native-inflow replay has a separate ledger from the expanded river", () => {
+  const entry = { ...two.list[1], ledger_kind: "live:ours-native-side" };
+  const retry = { ...two, list: [two.list[0], entry] };
+  assert.equal(ledgerKind(retry, "ours"), entry.ledger_kind);
+  assert.equal(kindVersion(retry, entry.ledger_kind), entry);
+  assert.equal(kindVersion(retry, "live:ours"), null);
+});
+
 test("the default is shown unless another is asked for or remembered", () => {
   assert.equal(chooseVersion(two, null, null).entry?.id, "dsm2");
   assert.equal(chooseVersion(two, null, "ours").entry?.id, "ours", "remembered");

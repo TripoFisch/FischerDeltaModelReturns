@@ -612,6 +612,9 @@ held_out = [
 [shadow]
 days = 21
 version = "ours"
+# Only a dry section in this added river may trigger a full-window restart
+# with the original DSM2 inflow at node 446. Record and score it separately.
+retry_native_inflow = ["cosumnes"]
 
 # Where a pool lies, for drawing its water, where the junctions it joins do not
 # say: a pool joined at one point on its edge would otherwise be drawn about

@@ -55,7 +55,7 @@ maxzoom = 15
 id = "willamette"
 name = "Willamette River, Salem to Willamette Falls"
 kind = "river-routing"
-mouth = [-122.6109, 45.3576]   # below Willamette Falls (USGS 14207770): the tidal network's "willamette-falls" junction
+mouth = [-122.611501, 45.358268]   # below Willamette Falls (USGS 14207770): the tidal network's "willamette-falls" junction
 certainty = { solid_days = 1, floor = 0.2 }   # certainty 1 for a day: no river forecast is read here yet (the release held past its last reading); then falling to 0.2 at day 14, every reach's starting floor, set by hand (specification 8.2)
 
 # ---- The tidal water (#194): the Columbia from Bonneville Dam to the sea, the

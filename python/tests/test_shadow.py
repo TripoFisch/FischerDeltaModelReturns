@@ -68,6 +68,30 @@ def test_a_shadow_that_fails_says_so_and_publishes_nothing_else(tmp_path, capsys
     assert "already shadowed" in capsys.readouterr().out
 
 
+def test_only_a_declared_carried_river_can_trigger_a_full_restart(tmp_path, monkeypatch):
+    err = ValueError("step 2583: channel 1 ran dry at point 13")
+    ids = [549, ("river", "side", 42)]
+    assert shadow._dry_river(err, ids, ["side"]) == "side"
+    assert shadow._dry_river(err, ids, []) is None
+    assert shadow._dry_river(err, ids[::-1], ["side"]) is None
+    assert shadow._dry_river(ValueError("singular matrix"), ids, ["side"]) is None
+    rdir, pub = region(tmp_path, days=21)
+    (pub / "reach.json").write_text(json.dumps({"id": "delta", "flow_source": "dsm2 run current"}))
+    calls = []
+
+    def solve(cfg, path, days, then, *, region_dir, native_inflow=None):
+        calls.append((path.name, days, native_inflow))
+        if not native_inflow:
+            raise shadow.DryCarriedRiver("side", str(err))
+        return {"seconds": {}}
+
+    monkeypatch.setattr(shadow, "run", solve)
+    assert shadow.main([str(rdir), str(tmp_path / "runs"), str(pub)]) == 0
+    assert calls == [("current", 21, None), ("current", 21, "side")]
+    result = json.loads((pub / "shadow.json").read_text())
+    assert result["ok"] and result["native_inflow"] == "side" and result["expanded_run_error"] == str(err)
+
+
 def test_no_shadow_without_its_setting_or_for_a_hindcast(tmp_path):
     rdir, pub = region(tmp_path, days=None)
     (pub / "reach.json").write_text(json.dumps({"id": "delta", "flow_source": "dsm2 run R"}), encoding="utf-8")

@@ -132,7 +132,7 @@ def _write_json(path, value):
     path.write_text(json.dumps(value, separators=(",", ":"), allow_nan=False) + "\n", encoding="utf-8")
 
 
-def publish(cfg, region_dir, run_dir, reference_reach, result, net, rivers, ground, out_root) -> Path:
+def publish(cfg, region_dir, run_dir, reference_reach, result, net, rivers, ground, out_root, *, native_inflow=None) -> Path:
     """Build a fresh version from the solver, then atomically point latest at it."""
     from .lock import held
 
@@ -162,6 +162,11 @@ def publish(cfg, region_dir, run_dir, reference_reach, result, net, rivers, grou
              "flow_source": f"our Saint-Venant solver beside reference run {run_dir.name}",
              "maths_chosen": {"flow": "saint-venant-preissmann", "salinity": "network-advection-dispersion"},
              "transport_checks": result.checks, "assumptions": assumptions}
+    if native_inflow:
+        entry["native_inflow"] = native_inflow
+        assumptions.append({"input": native_inflow,
+                            "how": "The carried river ran dry. This run keeps the original DSM2 boundary inflow "
+                                   "and the separate upstream river reach for the full window."})
     banks = sum(bool(e.get("bank")) for e in geo["elements"])
     if banks:
         entry["banks"] = banks

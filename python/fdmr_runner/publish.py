@@ -280,6 +280,23 @@ def version_layers(entry: dict) -> list[str]:
     return [f for f in [*entry.get("fields", []), *entry.get("quality_fields", [])] if f not in bed]
 
 
+def _return_crossings(folder: Path, declaration: dict, net: dict, mesh: dict, join: dict) -> None:
+    """Set the return side on this cycle's geometry only. The source files
+    can be hard-linked into a different cycle or model version."""
+    if not declaration.get("reciprocal"):
+        return
+    from .handoff import return_edges
+
+    edges = return_edges(net, mesh, join, declaration["expected_channels"])
+    mesh["edges"].pop(join["from"], None)
+    if edges:
+        mesh["edges"][join["from"]] = edges
+    path = folder / "geometry" / (join["to"] + ".json")
+    temp = path.with_suffix(".pending")
+    temp.write_text(json.dumps(mesh, separators=(",", ":"), allow_nan=False), encoding="utf-8")
+    os.replace(temp, path)
+
+
 def version_handoffs(region, folder: Path, index: dict, replaced: set[str]) -> None:
     """Recompute joins and validate the actual geometry pair in every version."""
     from .handoff import mesh_to_mesh, network_to_mesh
@@ -311,7 +328,9 @@ def version_handoffs(region, folder: Path, index: dict, replaced: set[str]) -> N
             # Recompute it normally; enforce named mouths whenever declared.
             declaration = next((h for h in region.handoffs if h["from"] == a and h["to"] == b), {})
             expected = {"expected_channels": declaration["expected_channels"]} if "expected_channels" in declaration else {}
-            checked = network_to_mesh(a, geometry(a), b, geometry(b), **expected)
+            net, sea = geometry(a), geometry(b)
+            checked = network_to_mesh(a, net, b, sea, **expected)
+            _return_crossings(folder, declaration, net, sea, checked)
             index["handoffs"][k] = checked
             if problem := network_problem(checked):
                 index.setdefault("problems", []).append(problem)
@@ -328,6 +347,12 @@ def version_handoffs(region, folder: Path, index: dict, replaced: set[str]) -> N
                 join["hidden"] = sorted(set(hidden))
             else:
                 join.pop("hidden", None)
+
+
+def _version_series(vid, own):
+    """A trial with a different river boundary is a separate forecast series."""
+    native = sorted(e["native_inflow"] for e in own if e.get("native_inflow"))
+    return f"live:{vid}" + ("-native-" + "-".join(native) if native else "")
 
 
 def publish_versions(region, region_dir: Path, cdir: Path, index: dict, given: dict[str, list[Path]], store: Store,
@@ -406,7 +431,8 @@ def publish_versions(region, region_dir: Path, cdir: Path, index: dict, given: d
                     db = ledger.connect(ledger_path)
                     try:
                         vindex["version"] = vid  # its record of how it was made says which version it is
-                        kept = ledger.record(db, region_dir, vdir, vindex, store, kind=f"live:{vid}", only=mine)
+                        kind = _version_series(vid, own)
+                        kept = ledger.record(db, region_dir, vdir, vindex, store, kind=kind, only=mine)
                         if kept:
                             # A variant's cadence may initially differ. Keep its
                             # actual default counterpart at the identical issue.
@@ -429,7 +455,16 @@ def publish_versions(region, region_dir: Path, cdir: Path, index: dict, given: d
         if vid != default and vid not in made:
             continue
         reaches, own_ids = (made[vid][1]["reaches"], made[vid][2]) if vid in made else (index["reaches"], replaced)
-        listed.append({"id": vid, "name": v["name"], "about": v["about"],
+        name, about = v["name"], v["about"]
+        for r in reaches:
+            if r["id"] in own_ids and (native := r.get("native_inflow")):
+                name += f" · {native.capitalize()} boundary inflow"
+                about = (f"The expanded {native.capitalize()} channel ran dry. The trial solver and EC transport "
+                         "were rerun for the full window with the original DSM2 inflow at the junction. "
+                         "The upstream river stays separate.")
+        kind = _version_series(vid, [r for r in reaches if r["id"] in own_ids])
+        listed.append({"id": vid, "name": name, "about": about,
+                       **({"ledger_kind": kind} if vid != default and kind != f"live:{vid}" else {}),
                        "path": "" if vid == default else f"versions/{vid}/",
                        **({"release": index["release"]} if index.get("release") else {}),
                        "model_version": index.get("model_version"),
@@ -1208,7 +1243,9 @@ def publish(
             from .handoff import network_problem, network_to_mesh
 
             geo = lambda r: json.loads((cdir / "geometry" / f"{r}.json").read_text(encoding="utf-8"))  # noqa: E731
-            join = network_to_mesh(h["from"], geo(h["from"]), h["to"], geo(h["to"]), h.get("expected_channels"))
+            net, sea = geo(h["from"]), geo(h["to"])
+            join = network_to_mesh(h["from"], net, h["to"], sea, h.get("expected_channels"))
+            _return_crossings(cdir, h, net, sea, join)
             joins.append(join)
             if problem := network_problem(join):
                 problems.append(problem)
