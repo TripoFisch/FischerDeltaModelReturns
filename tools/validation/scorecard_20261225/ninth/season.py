@@ -15,7 +15,7 @@ from traces import pack
 from windows import OLD, source
 
 
-def run(p, method):
+def run(p, method, *, buoyancy=None, stirring_share=None):
     b = benicia.inputs()
     orig = b.run_coupled_hydraulics
     score = bay_data.score
@@ -97,6 +97,8 @@ def run(p, method):
             cost = (
                 np.mean(fresh[max(0, k - 99) : k + 1]) * 9.81 * 0.00076 * (31.6 - 0.14)
             )
+            if buoyancy is not None:
+                cost = buoyancy(k, fresh, cost, width, cube, block, reach, incident)
             ri = cost / np.maximum(watts, 1e-10)
             if "average" in flags or "shelf" in flags:
                 ri = np.full(len(cube), cost / max(watts.mean(), 1e-10))
@@ -108,6 +110,8 @@ def run(p, method):
                 enable = np.maximum(0.0, 1.0 - cost / np.maximum(width * cube, 1e-10))
             else:
                 enable = np.maximum(0.0, 1.0 - ri)
+            if stirring_share is not None:
+                enable = stirring_share(enable, cost, width, cube, watts)
             fractions.append(float(np.mean(enable)))
             old(block, dt * enable, reach, incident, "energy", diag, None)
         elif set(flags) & {

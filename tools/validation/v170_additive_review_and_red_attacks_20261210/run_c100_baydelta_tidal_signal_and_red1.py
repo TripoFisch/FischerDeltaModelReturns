@@ -441,9 +441,14 @@ def run_coupled_hydraulics(d0_spin: str, d0_eval: str, d1_eval: str, compound_tr
     ifaces = [-5.0, -11.5]
     blk3.set_still(float(z_gg[0]), ifaces, [s_fresh] * 3)
     init_areas = blk3.areas()
+    # Optional historical spin-up experiment. Use the same initial front
+    # for the channel and the connected shoal inventories.
+    front_km = 46.5
+    if hasattr(experiment, "initial_intrusion"):
+        front_km = experiment.initial_intrusion(q_sac_tot[:96], q_sjr[:96])
     for ci in range(len(cells_3l)):
         km = (ci + 0.5) * 2.0 if ci < 42 else (66.0 + (ci - 42 + 0.5) * 2.0)
-        fx = 1.0 / (1.0 + math.exp((km - 46.5) / 8.0))
+        fx = 1.0 / (1.0 + math.exp((km - front_km) / 8.0))
         a_cur = [max(float(x), 5.0) for x in init_areas[ci]]
         if not compound_trench:
             w_eff = min(float(widths[ci]), 2400.0)
@@ -461,7 +466,7 @@ def run_coupled_hydraulics(d0_spin: str, d0_eval: str, d1_eval: str, compound_tr
     shoals3 = [
         {
             **sp,
-            "sal": s_fresh + (0.85 * s_ocean - s_fresh) / (1.0 + math.exp((((sp["cell"] + 0.5) * 2.0 if sp["cell"] < 42 else 72.0) - 46.0) / 8.0)),
+            "sal": s_fresh + (0.85 * s_ocean - s_fresh) / (1.0 + math.exp((((sp["cell"] + 0.5) * 2.0 if sp["cell"] < 42 else 72.0) - (front_km - 0.5)) / 8.0)),
             "z_prev": float(z_gg[0]),
         }
         for sp in shoals_spec
