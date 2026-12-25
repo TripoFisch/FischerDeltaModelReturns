@@ -49,6 +49,7 @@ role = "main"
 [[stations]]
 source = "noaa-tides"
 site = "9444900"
+max_hold_s = 1800
 name = "Port Townsend, Admiralty Inlet, WA"
 quantities = ["water_level", "tide_prediction"]
 datum = "NAVD"
@@ -67,34 +68,32 @@ datum_offset_m = 1.34
 [[stations]]
 source = "noaa-tides"
 site = "9447130"
+max_hold_s = 1800
 name = "Seattle (Elliott Bay / Coleman Dock), WA"
-quantities = ["water_level"]
+quantities = ["water_level", "tide_prediction"]
 datum = "NAVD"
 
 [[stations]]
 source = "noaa-tides"
 site = "9446484"
+max_hold_s = 1800
 name = "Tacoma (Commencement Bay), WA"
-quantities = ["water_level"]
+quantities = ["water_level", "tide_prediction"]
 datum = "NAVD"
 
 [[stations]]
 source = "noaa-tides"
 site = "9445958"
+max_hold_s = 1800
 name = "Bremerton (Sinclair Inlet), WA"
-quantities = ["water_level"]
+quantities = ["water_level", "tide_prediction"]
 datum = "NAVD"
 api_datum = "MSL"
 datum_offset_m = 1.36
 
-[[stations]]
-source = "noaa-tides"
-site = "9446807"
-name = "Olympia (Budd Inlet, South Puget Sound), WA"
-quantities = ["water_level"]
-datum = "NAVD"
-api_datum = "MSL"
-datum_offset_m = 1.42
+# NOAA removed station 9446807 on 1996-12-05. Retain the historical
+# comparison location in tidal.toml without polling it for live levels.
+# https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9446807/details.json
 
 [[stations]]
 source = "usgs"
