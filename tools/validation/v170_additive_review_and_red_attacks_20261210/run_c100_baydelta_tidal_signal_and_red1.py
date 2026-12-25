@@ -384,7 +384,9 @@ def score_series(ts: np.ndarray, obs: np.ndarray, mod: np.ndarray) -> dict[str, 
     }
 
 
-def run_coupled_hydraulics(d0_spin: str, d0_eval: str, d1_eval: str, compound_trench: bool = False, bed_shear_exch: float = 0.0) -> dict[str, Any]:
+def run_coupled_hydraulics(d0_spin: str, d0_eval: str, d1_eval: str, compound_trench: bool = False,
+                           bed_shear_exch: float = 0.0, *, experiment=None) -> dict[str, Any]:
+    """An optional replay supplies physics and diagnostic hooks. Defaults reproduce C100."""
     dt = 900.0
     t_spin = datetime.strptime(d0_spin, "%Y-%m-%d").replace(tzinfo=timezone.utc).timestamp()
     t0 = datetime.strptime(d0_eval, "%Y-%m-%d").replace(tzinfo=timezone.utc).timestamp()
@@ -411,6 +413,8 @@ def run_coupled_hydraulics(d0_spin: str, d0_eval: str, d1_eval: str, compound_tr
     }
 
     cells_3l, faces_3l, beds, widths, shoals_spec = build_corridor_with_carquinez_trench(compound_trench)
+    if experiment is not None:
+        experiment.sections(cells_3l, faces_3l, beds, widths)
     blk3 = fdmr_py.Layered(
         cells_3l,
         faces_3l,
@@ -425,6 +429,8 @@ def run_coupled_hydraulics(d0_spin: str, d0_eval: str, d1_eval: str, compound_tr
     )
     blk3.set_transport_scheme("PortSplitMinmod")
     blk3.set_ri_damping(6.0, 2.5)
+    if experiment is not None:
+        experiment.configure(blk3)
 
     doy = datetime.fromtimestamp(0.5 * (t0 + t1), tz=timezone.utc).timetuple().tm_yday
     sav_n = 0.004 + 0.010 * 0.5 * (1.0 - math.cos(2.0 * math.pi * (doy - 35.0) / 365.25))
@@ -500,6 +506,8 @@ def run_coupled_hydraulics(d0_spin: str, d0_eval: str, d1_eval: str, compound_tr
 
         lv_b = [float(x) for x in blk3.levels()[23]]
         s_b = [float(x) for x in blk3.salinities()[23]]
+        if experiment is not None:
+            experiment.sample(k, blk3)
         z_pch_mod[k] = float(blk3.levels()[28][0])
         z_suisun[k] = float(blk3.levels()[29][0])
         h_t = max(lv_b[0] - lv_b[3], 0.5)

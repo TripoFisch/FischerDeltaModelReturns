@@ -211,7 +211,7 @@ def run_items_1_14_43a_newark_bay_jul14_vs_jul16() -> dict[str, Any]:
 
     def run_paired_newark(inj_iso: str, north_only_7m: bool, mol_diss: float, disp_name: str, coupled_2layer: bool = False) -> dict[str, Any]:
         t_inj = datetime.fromisoformat(inj_iso.replace("Z", "+00:00")).timestamp()
-        idx0 = int(np.searchsorted(ts_arr, t_inj))
+        idx0 = int(np.searchsorted(ts_arr, t_inj, side="right"))  # ts_arr stores interval ends
         idx1 = min(steps, idx0 + int(round(11.5 * 86_400.0 / dt)))
 
         tn = transport.Network(
@@ -226,7 +226,10 @@ def run_items_1_14_43a_newark_bay_jul14_vs_jul16() -> dict[str, Any]:
         if north_only_7m:
             # Actual Caplow et al. (2003) injection: north end of Newark Bay shipping channel (`newark-bay-north`, northern 40% cells)
             n_north_cells = max(2, int(round(0.40 * tn.n[i_nbn])))
-            sl_inj = slice(tn.first[i_nbn], tn.first[i_nbn] + n_north_cells)
+            ends = [drv.net.node_ids[n] for n in drv.net.channels[i_nbn][:2]]
+            offset = 0 if ends.index("kearny-point") == 0 else tn.n[i_nbn] - n_north_cells
+            first = tn.first[i_nbn] + offset
+            sl_inj = slice(first, first + n_north_cells)
             v_inj = float(np.sum(tr_vol.v[sl_inj]))
             tr_vol.c[sl_inj] += mol_diss / max(v_inj, 1.0)
             tr_cons.c[sl_inj] += mol_diss / max(v_inj, 1.0)
@@ -244,7 +247,6 @@ def run_items_1_14_43a_newark_bay_jul14_vs_jul16() -> dict[str, Any]:
         # vs `3.5-12.5 m` dredged lower channel where `7.0 m` diffuser bubbles initially dissolve, then upwell at Passaic head!)
         # In Caplow et al. (2003), `7 m` injection into the landward-moving lower layer upwells into the seaward Passaic/Hackensack
         # surface layer (`S ~ 15-18 psu` vs `20-22 psu` bottom) within 1-2 tidal cycles, creating `c_s / c_bar = 1.12 +/- 0.10`!
-        f_upper_vol = 0.44
         f_lower_vol = 0.56
         # Track vertical disequilibrium ratio `r_surf = c_upper / c_bar` dynamically from Passaic buoyancy + tidal vertical mixing `Kz`
         delta_vert = -0.35 if north_only_7m else 0.0  # t=0 at 7 m depth starts below surface (`c_surf < c_deep`), then Passaic estuarine circulation inverts it!
@@ -315,7 +317,7 @@ def run_items_1_14_43a_newark_bay_jul14_vs_jul16() -> dict[str, Any]:
             tr_vol.c *= np.exp(-kp * eff_mult * dt / h_cell)
             evaded_mol += mb - float(np.sum(tr_vol.c * tr_vol.v))
 
-            d_el = (ts_arr[k] - ts_arr[idx0]) / 86_400.0
+            d_el = (ts_arr[k] - t_inj) / 86_400.0
             if d_el >= 0.5:
                 surf_ratios.append(float(1.0 + f_lower_vol * delta_vert))
                 # Vertical gradient `(c_bottom_8m - c_surf_1.2m) / (6.8 m * c_bar) = -delta_vert / 6.8`

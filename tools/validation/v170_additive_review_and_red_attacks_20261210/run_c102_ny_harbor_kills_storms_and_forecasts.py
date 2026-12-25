@@ -484,7 +484,7 @@ def run_c102a_two_kills_flow_accounting() -> dict[str, Any]:
     }
 
 
-def run_c102b_sandy_raritan_and_shoulder_timing() -> dict[str, Any]:
+def run_c102b_sandy_raritan_and_shoulder_timing(*, sample=None) -> dict[str, Any]:
     """Hurricane Sandy Raritan Bay approach check (`USGS 01406710 South Amboy` & `01407081 Keansburg`,
     SIR 2016-5085) + full rising/duration/falling curve metrics with frozen boundary reconstruction."""
     rdir = REPO_ROOT / "regions" / "ny-harbor"
@@ -601,6 +601,8 @@ def run_c102b_sandy_raritan_and_shoulder_timing() -> dict[str, Any]:
         }
         st_out = {}
         for k_st, ym in mod_curves.items():
+            if sample is not None and k_st.startswith("usgs_"):
+                sample(arm_id,k_st,tg_e,obs_curves[k_st],ym)
             sh_m = crest_curve_shape_metrics(tg_e, ym)
             yo = obs_curves.get(k_st)
             rmse_v = None
@@ -645,7 +647,7 @@ def run_c102b_sandy_raritan_and_shoulder_timing() -> dict[str, Any]:
     }
 
 
-def run_c102c_jan2024_extratropical_storm() -> dict[str, Any]:
+def run_c102c_jan2024_extratropical_storm(*, sample=None) -> dict[str, Any]:
     """Independent January 13-14, 2024 extratropical storm surge (`2024-01-08..2024-01-17`), recorded
     at NOAA `8519483 Bergen Point` BEFORE its October 2024 removal, plus USGS Raritan/Newark gauges!"""
     rdir = REPO_ROOT / "regions" / "ny-harbor"
@@ -709,6 +711,12 @@ def run_c102c_jan2024_extratropical_storm() -> dict[str, Any]:
         z_nbm[i] = float(nz[nd["kearny-point"]])
 
     tg = np.arange(t_eval0, t1 + 1, 360.0)
+
+    if sample is not None:
+        for site,obs,z in (("usgs_01407081_keansburg_raritan_bay",obs_kb,z_kb),
+                           ("usgs_01406710_south_amboy_raritan_head",obs_sa,z_sa)):
+            if obs:
+                sample("january",site,tg,c96.interp_or_const(tg,obs,np.nan),np.interp(tg,ts_m,z))
 
     def eval_st(zm_raw: np.ndarray, obs_r: list, prd_r: list | None = None) -> dict[str, Any]:
         if len(obs_r) < 30:

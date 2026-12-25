@@ -183,9 +183,10 @@ def _build_ny_hydraulics_with_ak_option(
     }
 
 
-def _evaluate_newark_domain_and_front(hyd: dict[str, Any], arm_label: str, ak_baroclinic_boost: bool = False) -> dict[str, Any]:
+def _evaluate_newark_domain_and_front(hyd: dict[str, Any], arm_label: str, ak_baroclinic_boost: bool = False,
+                                       *, legacy_release: bool = False) -> dict[str, Any]:
     drv, ch, nd, pl = hyd["drv"], hyd["ch"], hyd["nd"], hyd["pl"]
-    n_ch, n_pl, dt, steps = hyd["n_ch"], hyd["n_pl"], hyd["dt"], hyd["steps"]
+    n_pl, dt, steps = hyd["n_pl"], hyd["dt"], hyd["steps"]
     lengths_m, ts_arr = hyd["lengths_m"], hyd["ts_arr"]
     vol_hist, pvol_hist, pq_hist, qend_hist = hyd["vol_hist"], hyd["pvol_hist"], hyd["pq_hist"], hyd["qend_hist"]
     w_hist, u10_ts, nz_hist = hyd["w_hist"], hyd["u10_ts"], hyd["nz_hist"]
@@ -215,10 +216,10 @@ def _evaluate_newark_domain_and_front(hyd: dict[str, Any], arm_label: str, ak_ba
     i_hac = ch["hackensack-river"]
     i_pas = ch["passaic-river"]
     pl_nb = c119._find_pool_idx(pl, "Newark Bay")
-    pl_hm = c119._find_pool_idx(pl, "Hackensack")
 
     t_inj = datetime.fromisoformat("2002-07-14T15:00:00+00:00").timestamp()
-    idx0 = int(np.searchsorted(ts_arr, t_inj))
+    # History k spans (ts_arr[k] - dt, ts_arr[k]]. Start at the release instant.
+    idx0 = int(np.searchsorted(ts_arr, t_inj, side="left" if legacy_release else "right"))
     idx1 = min(steps, idx0 + int(round(11.5 * 86_400.0 / dt)))
     mol_diss = 0.94
 
@@ -232,7 +233,10 @@ def _evaluate_newark_domain_and_front(hyd: dict[str, Any], arm_label: str, ak_ba
     tr_cons = transport.Transport(tn, vol_hist[idx0], pool_volume=pvol_hist[idx0], conc=0.0, scheme="tvd-van-leer")
 
     n_north_cells = max(2, int(round(0.40 * tn.n[i_nbn])))
-    sl_inj = slice(tn.first[i_nbn], tn.first[i_nbn] + n_north_cells)
+    ends = [drv.net.node_ids[n] for n in drv.net.channels[i_nbn][:2]]
+    offset = 0 if legacy_release or ends.index("kearny-point") == 0 else tn.n[i_nbn] - n_north_cells
+    first = tn.first[i_nbn] + offset
+    sl_inj = slice(first, first+n_north_cells)
     v_inj = float(np.sum(tr_vol.v[sl_inj]))
     tr_vol.c[sl_inj] += mol_diss / max(v_inj, 1.0)
     tr_cons.c[sl_inj] += mol_diss / max(v_inj, 1.0)
@@ -282,6 +286,7 @@ def _evaluate_newark_domain_and_front(hyd: dict[str, Any], arm_label: str, ak_ba
 
     kvk_export_cons_mol = 0.0
     ak_export_cons_mol = 0.0
+    exchange = []
 
     for step_rel, k in enumerate(range(idx0, idx1)):
         q_end = qend_hist[k] if k == 0 else (0.6 * qend_hist[k] + 0.4 * qend_hist[k - 1])
@@ -339,8 +344,9 @@ def _evaluate_newark_domain_and_front(hyd: dict[str, Any], arm_label: str, ak_ba
             q_ak_out = -float(q_end[i_akn, 1])
             c_ak_c = 0.5 * (cn_prev_c[nd_ep] + tr_cons.cn[nd_ep]) if q_ak_out >= 0 else 0.5 * (c_prev_c[tn.last[i_akn]] + tr_cons.c[tn.last[i_akn]])
         ak_export_cons_mol += q_ak_out * c_ak_c * dt
+        exchange.append((q_ak_out,c_ak_c))
 
-        d_el = (ts_arr[k] - ts_arr[idx0]) / 86_400.0
+        d_el = (ts_arr[k] - t_inj) / 86_400.0
 
         # Domain A: 3-element Newark Core (`C106/C119`)
         m_core_v = sum(float(np.sum(tr_vol.c[tn.first[ci]:tn.first[ci]+tn.n[ci]] * tr_vol.v[tn.first[ci]:tn.first[ci]+tn.n[ci]])) for ci in core_chs) + float(tr_vol.cp[pl_nb] * tr_vol.vp[pl_nb])
@@ -452,8 +458,16 @@ def _evaluate_newark_domain_and_front(hyd: dict[str, Any], arm_label: str, ak_ba
 
     tot_cons_exp = max(abs(kvk_export_cons_mol) + abs(ak_export_cons_mol), 1e-9)
 
+    q, concentration = np.asarray(exchange).T
     return {
         "arm": arm_label,
+        "release_first_cell_in_reach": int(offset),
+        "reach_cells": int(tn.n[i_nbn]),
+        "shooters_into_arthur_kill_advective_mol": {
+            "mean_flow": float(q.mean()*concentration.mean()*len(q)*dt),
+            "covariance": float(np.dot(q-q.mean(),concentration-concentration.mean())*dt),
+            "net": float(ak_export_cons_mol),
+        },
         "surface_1_2m_11day_transect_rmse": round(surf_11d_rmse, 4),
         "domain_comparison_flushing_per_day": {
             "c106_c119_3element_newark_core": {
@@ -477,6 +491,8 @@ def _evaluate_newark_domain_and_front(hyd: dict[str, Any], arm_label: str, ak_ba
         },
         "arthur_kill_front_propagation_km_per_day": {
             "published_caplow2003_km_d": [1.60, 0.47],
+            "signed_common_state_km_d": round(fit_front_speed(caplow_tidal_state_corrected_front_pts), 4),
+            "signed_raw_km_d": round(fit_front_speed(caplow_matched_raw_front_pts), 4),
             "old_c119_newark_bay_threshold_uncorrected_km_d": round(abs(fit_front_speed(old_c119_front_pts)), 3),
             "caplow_matched_seaward_peak_1_over_e_uncorrected_km_d": round(abs(fit_front_speed(caplow_matched_raw_front_pts)), 3),
             "caplow_matched_seaward_peak_1_over_e_common_tidal_state_km_d": round(abs(fit_front_speed(caplow_tidal_state_corrected_front_pts)), 3),

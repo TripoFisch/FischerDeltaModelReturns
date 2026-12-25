@@ -1,0 +1,132 @@
+{
+  "window": "2024-01-09T00:00:00Z..2024-01-17T00:00:00Z (Jan 13-14, 2024 extratropical storm surge)",
+  "boundary_stations": [
+    "8531680_Sandy_Hook",
+    "8516945_Kings_Point"
+  ],
+  "predicted_interior_stations": {
+    "8518750_the_battery": {
+      "n_valid": 1921,
+      "level_rmse_m": 0.1315,
+      "centered_rmse_m": 0.1178,
+      "bias_m": 0.0584,
+      "corr_r": 0.9853,
+      "observed_crest": {
+        "crest_m": 1.778,
+        "crest_time_utc": "2024-01-13T14:54:00Z",
+        "crest_ts": 1705157640.0,
+        "duration_within_1cm_min": 18.0,
+        "duration_within_5cm_min": 36.0,
+        "rising_minus20cm_utc": "2024-01-13T14:04:38Z",
+        "rising_minus20cm_ts": 1705154678.7096775,
+        "falling_minus20cm_utc": "2024-01-13T15:56:03Z",
+        "falling_minus20cm_ts": 1705161363.1578948
+      },
+      "modeled_crest": {
+        "crest_m": 1.808,
+        "crest_time_utc": "2024-01-13T15:30:00Z",
+        "crest_ts": 1705159800.0,
+        "duration_within_1cm_min": 24.0,
+        "duration_within_5cm_min": 48.0,
+        "rising_minus20cm_utc": "2024-01-13T14:22:03Z",
+        "rising_minus20cm_ts": 1705155723.358152,
+        "falling_minus20cm_utc": "2024-01-13T16:18:09Z",
+        "falling_minus20cm_ts": 1705162689.1700041
+      },
+      "noaa_harmonics_level_rmse_m": 0.4873,
+      "noaa_harmonics_centered_rmse_m": 0.316
+    },
+    "8519483_bergen_point": {
+      "n_valid": 1921,
+      "level_rmse_m": 0.1925,
+      "centered_rmse_m": 0.1921,
+      "bias_m": -0.0117,
+      "corr_r": 0.9633,
+      "observed_crest": {
+        "crest_m": 1.831,
+        "crest_time_utc": "2024-01-13T15:06:00Z",
+        "crest_ts": 1705158360.0,
+        "duration_within_1cm_min": 36.0,
+        "duration_within_5cm_min": 66.0,
+        "rising_minus20cm_utc": "2024-01-13T14:13:04Z",
+        "rising_minus20cm_ts": 1705155184.2857144,
+        "falling_minus20cm_utc": "2024-01-13T16:13:21Z",
+        "falling_minus20cm_ts": 1705162401.8181818
+      },
+      "modeled_crest": {
+        "crest_m": 1.861,
+        "crest_time_utc": "2024-01-13T15:48:00Z",
+        "crest_ts": 1705160880.0,
+        "duration_within_1cm_min": 24.0,
+        "duration_within_5cm_min": 54.0,
+        "rising_minus20cm_utc": "2024-01-13T14:48:39Z",
+        "rising_minus20cm_ts": 1705157319.4549377,
+        "falling_minus20cm_utc": "2024-01-13T16:39:28Z",
+        "falling_minus20cm_ts": 1705163968.0971472
+      },
+      "noaa_harmonics_level_rmse_m": 0.5098,
+      "noaa_harmonics_centered_rmse_m": 0.3294
+    },
+    "usgs_01407081_keansburg_raritan_bay": {
+      "n_valid": 1921,
+      "level_rmse_m": 0.0691,
+      "centered_rmse_m": 0.0597,
+      "bias_m": 0.0348,
+      "corr_r": 0.9965,
+      "observed_crest": {
+        "crest_m": 1.731,
+        "crest_time_utc": "2024-01-13T14:54:00Z",
+        "crest_ts": 1705157640.0,
+        "duration_within_1cm_min": 18.0,
+        "duration_within_5cm_min": 48.0,
+        "rising_minus20cm_utc": "2024-01-13T13:34:34Z",
+        "rising_minus20cm_ts": 1705152874.3593414,
+        "falling_minus20cm_utc": "2024-01-13T15:50:17Z",
+        "falling_minus20cm_ts": 1705161017.1023622
+      },
+      "modeled_crest": {
+        "crest_m": 1.771,
+        "crest_time_utc": "2024-01-13T15:06:00Z",
+        "crest_ts": 1705158360.0,
+        "duration_within_1cm_min": 24.0,
+        "duration_within_5cm_min": 54.0,
+        "rising_minus20cm_utc": "2024-01-13T13:44:08Z",
+        "rising_minus20cm_ts": 1705153448.122275,
+        "falling_minus20cm_utc": "2024-01-13T15:58:49Z",
+        "falling_minus20cm_ts": 1705161529.2930686
+      }
+    },
+    "usgs_01406710_south_amboy_raritan_head": {
+      "n_valid": 0
+    },
+    "usgs_newark_hackensack_head": {
+      "n_valid": 1921,
+      "level_rmse_m": 0.206,
+      "centered_rmse_m": 0.2043,
+      "bias_m": -0.0262,
+      "corr_r": 0.9601,
+      "observed_crest": {
+        "crest_m": 1.914,
+        "crest_time_utc": "2024-01-13T15:18:00Z",
+        "crest_ts": 1705159080.0,
+        "duration_within_1cm_min": 24.0,
+        "duration_within_5cm_min": 48.0,
+        "rising_minus20cm_utc": "2024-01-13T14:26:56Z",
+        "rising_minus20cm_ts": 1705156016.1775234,
+        "falling_minus20cm_utc": "2024-01-13T16:19:26Z",
+        "falling_minus20cm_ts": 1705162766.8031497
+      },
+      "modeled_crest": {
+        "crest_m": 1.918,
+        "crest_time_utc": "2024-01-13T16:00:00Z",
+        "crest_ts": 1705161600.0,
+        "duration_within_1cm_min": 18.0,
+        "duration_within_5cm_min": 48.0,
+        "rising_minus20cm_utc": "2024-01-13T15:03:36Z",
+        "rising_minus20cm_ts": 1705158216.3409696,
+        "falling_minus20cm_utc": "2024-01-13T16:45:18Z",
+        "falling_minus20cm_ts": 1705164318.522557
+      }
+    }
+  }
+}

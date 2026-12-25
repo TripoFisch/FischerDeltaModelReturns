@@ -139,6 +139,55 @@ def test_a_tide_and_a_river_run_through_a_small_network(region):
     assert q_mouth.mean() == pytest.approx(-500.0, rel=0.15)
 
 
+def test_stage_only_boundary_can_trigger_a_gate(region):
+    path = region / "net.toml"
+    cfg = path.read_text(encoding="utf-8")
+    path.write_text(cfg.replace('station = "mid"', 'station = "sea"'), encoding="utf-8")
+    d = open_network.drive(region, "net", make_series(3.0), 1_800_000_000, 432)
+    assert "sea" not in d.stations and "sea" in d.gate_stages
+    out = open_network.simulate(d)
+    closed = np.asarray(out["gates"]["sluice"])[:, -1] == 0
+    assert closed.any() and not closed.all()
+    assert np.max(np.abs(out["gate_q"][closed])) < 1e-8
+
+
+def test_warning_is_causal_and_retains_head_check():
+    from types import SimpleNamespace
+    gate = SimpleNamespace(from_node=0, to_node=1)
+    cfg = dict(width_m=2., sill=-1., coef=.65, close_at=[], min_shut_s=5,
+               warning_level_m=3., warning_lead_s=10,
+               peak_warnings=[dict(issued_s=5, peak_s=15, level_m=2.9),
+                              dict(issued_s=25, peak_s=30, level_m=3.2),
+                              dict(issued_s=32, peak_s=50, level_m=3.)])
+    r = rules.SurgeBarrier(cfg)
+    def open_at(t, sea=0.):
+        return r.settings(t, [1., sea], {}, gate)[-1]
+    assert open_at(10) and open_at(24)
+    assert not open_at(25) and not open_at(30)
+    assert not open_at(31, 2.) and open_at(32)
+    assert open_at(39) and not open_at(40)
+    assert r.closings == 2
+    with pytest.raises(ValueError):
+        rules.SurgeBarrier(dict(cfg, peak_warnings=[dict(issued_s=31, peak_s=30, level_m=4.)]))
+
+
+def test_opening_calendar_is_opt_in_and_half_open():
+    cfg = dict(width_m=10., sill=-1., coef=.65)
+    def opening(t, **options):
+        return rules.DatedCulvert(dict(cfg, **options)).settings(t, [], {}, None)[-2:]
+    event = dict(start_s=20, end_s=30, fraction=.4)
+    assert opening(20) == [1., 1.]
+    assert opening(20, open_windows=[]) == [0., 0.]
+    assert opening(19, open_windows=[event]) == [0., 0.]
+    assert opening(20, open_windows=[event]) == [.4, .4]
+    assert opening(30, open_windows=[event]) == [0., 0.]
+    assert opening(24, open_windows=[event], closed_windows=[dict(start_s=23, end_s=25)]) == [0., 0.]
+    for bad in ([event,event], [dict(event, fraction=1.1)], [dict(event, end_s=5)],
+                [dict(event, fraction=float("nan"))]):
+        with pytest.raises(ValueError):
+            opening(23, open_windows=bad)
+
+
 def test_a_surge_barrier_shuts_at_its_level_and_opens_when_the_sea_falls(region):
     t0 = 1_800_000_000
     d = open_network.drive(region, "net", make_series(3.0), t0, int(1.5 * 86_400 / 300))

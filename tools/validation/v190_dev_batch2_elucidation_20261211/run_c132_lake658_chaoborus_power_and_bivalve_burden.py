@@ -28,7 +28,7 @@ def _interp_nans(years: np.ndarray, vals: list[float | None]) -> np.ndarray:
     return np.interp(years.astype(float), ok_x, ok_v, left=0.0)
 
 
-def run_followup3_lake658_equal_fish_recaptures_and_whitefish_chaoborus() -> dict[str, Any]:
+def run_followup3_lake658_equal_fish_recaptures_and_whitefish_chaoborus(*, factorial=False) -> dict[str, Any]:
     """Followup_#3:
     1. Equal-fish-weighted (`1/16` per pike) paired recapture scoring across all 16 tagged Northern Pike (`29` post-2007 events),
        comparing modeled fast VB growth (`L_inf = 745 mm, k = 0.19 /yr`) vs empirical `MOESM7 ED Figure 2` growth (`510 -> 582 mm`
@@ -58,7 +58,6 @@ def run_followup3_lake658_equal_fish_recaptures_and_whitefish_chaoborus() -> dic
 
     obs_np_yr = np.array([0.0 if v is None else v for v in raw_np_475], dtype=float)
     obs_lw_yr = np.array([0.0 if v is None else v for v in raw_lw_535], dtype=float)
-    dev_sl = slice(0, 7)
     hold_sl = slice(7, 15)
 
     n_yr = 15
@@ -337,6 +336,11 @@ def run_followup3_lake658_equal_fish_recaptures_and_whitefish_chaoborus() -> dic
         "verbatim_chaoborus_only_M3_with_autumn_spawning_export": fit_m3_wf(chaob_d, ke_10c=0.00042, spawn_loss=0.065),
     }
 
+    if factorial:
+        if any(x is None for x in raw_lw_535[1:]):
+            raise ValueError("Incomplete whitefish observations")
+        wf_comparison["spawn_only"] = fit_m3_wf(chaob_d, ke_10c=0.00022, spawn_loss=0.065)
+        wf_comparison["clearance_only"] = fit_m3_wf(chaob_d, ke_10c=0.00042, spawn_loss=0.)
     return {
         "experiment_ids": ["Followup_#3"],
         "pike_16fish_equal_weight_growth_vs_uptake_audit": pike_growth_x_phys,

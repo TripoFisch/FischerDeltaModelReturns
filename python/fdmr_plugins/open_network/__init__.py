@@ -106,6 +106,7 @@ class Driven:
     dispersion_factor: list = field(default_factory=list)  # each channel's, times the network's dispersion length (#178)
     stations_x: dict = field(default_factory=dict)  # site or intake id -> (channel, distance along it, m)
     controls: dict = field(default_factory=dict)  # gate id -> [(channel, distance along it, m)]: its salt limit's points
+    gate_stages: dict = field(default_factory=dict)  # boundary-only trigger site -> stage node
 
     @property
     def first_gate(self) -> int:
@@ -345,7 +346,13 @@ def drive(region_dir: Path, name: str, series, start: int, steps: int, manning: 
         along[i["id"]] = place_along(built["channels"], {**i, "site": i["id"]})
     controls = {g["id"]: [place_along(built["channels"], {**p, "site": f"{g['id']} salt limit"})
                           for p in g["salt_limit"]["at"]] for g in cfg.get("gates", []) if "salt_limit" in g}
+    triggers = {x["station"] for g in gates for x in g.cfg.get("close_at", [])}
+    # A stage boundary need not also be an interior validation station. Supply
+    # its actual (ramped, datum-adjusted) boundary series to the gate controller.
+    gate_stages = {j["stage"]["site"]: node[j["id"]] for j in cfg["junctions"]
+                   if "stage" in j and j["stage"]["site"] in triggers - stations.keys()}
     return Driven(net, run, gates, stations, built["datum"], notes, read, intakes,
+                  gate_stages=gate_stages,
                   dispersion_factor=[float(own.get(c["id"], {}).get("dispersion_factor", 1.0)) for c in built["channels"]],
                   stations_x=along, controls=controls)
 
@@ -419,6 +426,8 @@ def simulate(d: Driven, every: int = 1, watch=None, salt: dict | None = None, se
     at = {s: np.empty(n_rec) for s in d.stations}
     settings = {g.id: [] for g in d.gates}
     levels = {s: float(d.run.initial[0][0]) for s in d.stations}
+    stage_series = dict(d.run.stage)
+    trigger_series = {s: stage_series[k] for s, k in d.gate_stages.items()}
     nch = len(d.net.channels)
     lengths = np.array([c[2] for c in d.net.channels])
     if channels:
@@ -433,6 +442,8 @@ def simulate(d: Driven, every: int = 1, watch=None, salt: dict | None = None, se
     node_z = list(d.run.initial[0])
     for i in range(d.run.steps):
         t = d.run.t0 + (i + 1) * d.run.dt
+        for site, values in trigger_series.items():
+            levels[site] = float(values[i])
         params = []
         for k, g in enumerate(d.gates):
             if carry is not None and g.id in d.controls:

@@ -183,13 +183,18 @@ coords = [[-89.14, 29.16]]
 from = "head-of-passes"
 to = "pass-a-loutre-gulf"
 
-[[channels]]
+# The control structure is closed in ordinary operation. Do not assume an opening
+# based on river level. Supply dated bay fractions for documented flood operations.
+# https://www.mvn.usace.army.mil/About/Projects/Mississippi-River/Bonnet-Carre-Spillway-Overview/Historic-Operation-of-Bonnet-Carre/
+[[gates]]
 id = "bc-pontchartrain"
-display_width_m = 1600
-names = ["Bonnet Carre Spillway"]
-coords = [[-90.448, 30.023]]
 from = "bonnet-carre-river"
 to = "bonnet-carre-lake"
+rule = "dated-culvert"
+width_m = 1600.0
+sill = -4.5
+coef = 0.65
+open_windows = []
 
 [[channels]]
 id = "pontchartrain-fw"

@@ -46,7 +46,9 @@ step_m = 25
 top = 6.0
 dt_s = 300
 theta = 0.6
-manning = 0.026
+# Pooled effective roughness selected on Nov 24–Dec 8, 2026. Replayed on
+# Dec 11–25 and the independent 2013 drifter release (scorecard_20261225).
+manning = 0.020
 
 # Junctions 1..10 keep their exact positions in the list so `willamette-falls`
 # remains `node = 9` for `region.toml`'s river-to-tidal handoff.
