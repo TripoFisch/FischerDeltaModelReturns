@@ -26,7 +26,7 @@ PERIODS = {
         "oct25",
     ],
 }
-NEW = {"nl": ["oct24nl", "sep25"], "bay": ["apr23", "feb26"]}
+NEW = {"nl": ["oct23nl", "sep25"], "bay": ["apr23", "feb26"]}
 
 
 def read(name, folder=OUT):

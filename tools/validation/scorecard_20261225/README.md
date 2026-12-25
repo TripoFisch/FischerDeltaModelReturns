@@ -1,6 +1,6 @@
 # Sturgeon benchmark reruns · 25 December 2026
 
-The [latest review](sixth/README.md) promotes the layer-energy calculation for Benicia and keeps the earlier Rotterdam and storm benchmarks. Use `python sixth/run_sixth.py preferred rotterdam jan25` or `python sixth/run_sixth.py preferred benicia flood` with the archived inputs. The [second review](second/README.md) records the Columbia promotion and the Mississippi and Zeeland release. The results below preserve the initial comparison before deployment.
+The [latest review](seventh/README.md) promotes density-driven salt spreading at Rotterdam and retains the [sixth review](sixth/README.md) mixing method at Benicia. The revised Sandy inlet did not qualify. Run `python seventh/run_seventh.py preferred rotterdam sep25` or `python seventh/run_seventh.py preferred benicia flood` with the archived inputs. The [second review](second/README.md) records the Columbia promotion and the Mississippi and Zeeland release. The results below preserve the initial comparison before deployment.
 
 This review covers the eight amber and two red rows on the [v2.0.0 scorecard](https://tripofisch.com/sturgeon/). The comparison starts at [a7d7dea](https://github.com/TripoFisch/FischerDeltaModelReturns/tree/a7d7deafc085d00ae626e831176a8cc961ec7a6d). All ten rows have new runs. The release grades and production forecasts remain unchanged. These are retrospective experiments for an educational model. They do not establish operational forecast skill.
 

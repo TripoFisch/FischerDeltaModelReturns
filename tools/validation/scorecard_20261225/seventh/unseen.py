@@ -43,9 +43,9 @@ def replay(group, p, method):
         if p == "oct24nl":
             with external.inputs():
                 gap = rotterdam.run(p, "control")
-                assert gap.get("unavailable") == "boundary gap" and gap["missing"][
-                    -2:
-                ] == [1441, 1441]
+                assert gap.get("unavailable") == "boundary gap" and list(
+                    gap["missing"]
+                )[-2:] == [1441, 1441]
             if method == "base":
                 return gap
             return {**gap, "method": method, "scored": False}
