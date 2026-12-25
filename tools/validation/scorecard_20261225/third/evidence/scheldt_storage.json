@@ -1,0 +1,668 @@
+{
+  "0.0_allocation": {
+    "oosterschelde-west-pool": {
+      "weights": {
+        "os-roompot": 0.3451824845239452,
+        "os-zierikzee": 0.550150013292317,
+        "os-stavenisse": 0.1046675021837378
+      },
+      "area": 124143033.8024,
+      "opening": 35000.0
+    },
+    "oosterschelde-kom-pool": {
+      "weights": {
+        "os-stavenisse": 0.388745193988116,
+        "os-marollegat": 0.611254806011884
+      },
+      "area": 92554311.25,
+      "opening": 28000.0
+    }
+  },
+  "0.0pia": {
+    "triggers": {
+      "stellendam.buitenhaven": 92,
+      "oosterschelde.roompotsluis.buiten": 75
+    },
+    "fallbacks": [
+      "millingenaanderijn",
+      "westervoort.1",
+      "willemstad.volkeraksluizen.schuif2",
+      "willemstad.volkeraksluizen.schuif3"
+    ],
+    "closures": 1,
+    "first_closed": "2023-12-21T19:20:00Z",
+    "last_closed": "2023-12-22T00:05:00Z",
+    "closed_steps": 58,
+    "max_abs_q_closed": 0.0,
+    "peak_outside": 3.27,
+    "oosterschelde.roompotsluis.binnen": {
+      "n": 721,
+      "observed": 0.47310679611650486,
+      "modeled": 0.6196287466893912,
+      "bias": 0.14652195057288628,
+      "rmse": 0.4076361971972159,
+      "centered": 0.38039267509472907,
+      "observed_peak": 1.83,
+      "modeled_peak": 2.1067666182874887
+    },
+    "stavenisse": {
+      "n": 721,
+      "observed": 0.5232177531206657,
+      "modeled": -0.6072469680772908,
+      "bias": -1.1304647211979566,
+      "rmse": 1.8370853083174417,
+      "centered": 1.4480787078617707,
+      "observed_peak": 2.13,
+      "modeled_peak": 1.4025454923315452
+    },
+    "marollegat": {
+      "n": 721,
+      "observed": 0.5804715672676838,
+      "modeled": 0.38449694522527184,
+      "bias": -0.19597462204241192,
+      "rmse": 0.9275978991258358,
+      "centered": 0.9066596991032513,
+      "observed_peak": 2.39,
+      "modeled_peak": 1.3404329282934637
+    }
+  },
+  "0.0_sections": [
+    {
+      "id": "os-roompot-zierikzee",
+      "fraction": 0.0,
+      "shift_m": 12.5,
+      "width_m": 4500.0,
+      "deepest_m": 49.099998474121094,
+      "area_m2": 80573.9658091683,
+      "capped": false
+    },
+    {
+      "id": "os-roompot-zierikzee",
+      "fraction": 0.10000208034284049,
+      "shift_m": 12.5,
+      "width_m": 3225.0,
+      "deepest_m": 36.0,
+      "area_m2": 41268.24980783276,
+      "capped": false
+    },
+    {
+      "id": "os-roompot-zierikzee",
+      "fraction": 0.199997226209546,
+      "shift_m": 12.5,
+      "width_m": 2450.0,
+      "deepest_m": 45.029998779296875,
+      "area_m2": 43117.74958372116,
+      "capped": false
+    },
+    {
+      "id": "os-roompot-zierikzee",
+      "fraction": 0.2999993065523865,
+      "shift_m": 12.5,
+      "width_m": 3250.0,
+      "deepest_m": 27.510000228881836,
+      "area_m2": 44011.7500141263,
+      "capped": false
+    },
+    {
+      "id": "os-roompot-zierikzee",
+      "fraction": 0.400001386895227,
+      "shift_m": 12.5,
+      "width_m": 3525.0,
+      "deepest_m": 27.489999771118164,
+      "area_m2": 45348.74981343746,
+      "capped": true
+    },
+    {
+      "id": "os-roompot-zierikzee",
+      "fraction": 0.4999965327619325,
+      "shift_m": 12.5,
+      "width_m": 3950.0,
+      "deepest_m": 30.950000762939453,
+      "area_m2": 50349.50003027916,
+      "capped": true
+    },
+    {
+      "id": "os-roompot-zierikzee",
+      "fraction": 0.599998613104773,
+      "shift_m": 12.5,
+      "width_m": 3950.0,
+      "deepest_m": 27.649999618530273,
+      "area_m2": 42980.750438570976,
+      "capped": true
+    },
+    {
+      "id": "os-roompot-zierikzee",
+      "fraction": 0.7000006934476135,
+      "shift_m": 12.5,
+      "width_m": 4425.0,
+      "deepest_m": 25.25,
+      "area_m2": 48542.499789595604,
+      "capped": true
+    },
+    {
+      "id": "os-roompot-zierikzee",
+      "fraction": 0.800002773790454,
+      "shift_m": 12.5,
+      "width_m": 6400.0,
+      "deepest_m": 18.90999984741211,
+      "area_m2": 43978.500190377235,
+      "capped": true
+    },
+    {
+      "id": "os-roompot-zierikzee",
+      "fraction": 0.8999979196571595,
+      "shift_m": 12.5,
+      "width_m": 3725.0,
+      "deepest_m": 36.72999954223633,
+      "area_m2": 57327.49983072281,
+      "capped": true
+    },
+    {
+      "id": "os-roompot-zierikzee",
+      "fraction": 1.0,
+      "shift_m": 12.5,
+      "width_m": 3250.0,
+      "deepest_m": 20.940000534057617,
+      "area_m2": 34899.500089883804,
+      "capped": true
+    },
+    {
+      "id": "os-zierikzee-stavenisse",
+      "fraction": 0.0,
+      "shift_m": 12.5,
+      "width_m": 2850.0,
+      "deepest_m": 30.6200008392334,
+      "area_m2": 44866.99997186661,
+      "capped": true
+    },
+    {
+      "id": "os-zierikzee-stavenisse",
+      "fraction": 0.19999442563094888,
+      "shift_m": 12.5,
+      "width_m": 4325.0,
+      "deepest_m": 22.15999984741211,
+      "area_m2": 42348.49992413074,
+      "capped": true
+    },
+    {
+      "id": "os-zierikzee-stavenisse",
+      "fraction": 0.4000027871845256,
+      "shift_m": 12.5,
+      "width_m": 3125.0,
+      "deepest_m": 26.139999389648438,
+      "area_m2": 29760.75001358986,
+      "capped": false
+    },
+    {
+      "id": "os-zierikzee-stavenisse",
+      "fraction": 0.5999972128154745,
+      "shift_m": 12.5,
+      "width_m": 3275.0,
+      "deepest_m": 27.739999771118164,
+      "area_m2": 28419.000110961497,
+      "capped": true
+    },
+    {
+      "id": "os-zierikzee-stavenisse",
+      "fraction": 0.8000055743690512,
+      "shift_m": 12.5,
+      "width_m": 1675.0,
+      "deepest_m": 17.030000686645508,
+      "area_m2": 18254.499913565814,
+      "capped": false
+    },
+    {
+      "id": "os-zierikzee-stavenisse",
+      "fraction": 1.0,
+      "shift_m": 12.5,
+      "width_m": 250.0,
+      "deepest_m": 8.960000038146973,
+      "area_m2": 1472.4999994039536,
+      "capped": false
+    },
+    {
+      "id": "os-stavenisse-marollegat",
+      "fraction": 0.0,
+      "shift_m": 12.5,
+      "width_m": 250.0,
+      "deepest_m": 8.960000038146973,
+      "area_m2": 1472.4999994039536,
+      "capped": false
+    },
+    {
+      "id": "os-stavenisse-marollegat",
+      "fraction": 0.09090743539781107,
+      "shift_m": 12.5,
+      "width_m": 450.0,
+      "deepest_m": 7.840000152587891,
+      "area_m2": 2014.7500157356262,
+      "capped": false
+    },
+    {
+      "id": "os-stavenisse-marollegat",
+      "fraction": 0.18181487079562214,
+      "shift_m": 12.5,
+      "width_m": 1025.0,
+      "deepest_m": 13.479999542236328,
+      "area_m2": 8190.249887108803,
+      "capped": false
+    },
+    {
+      "id": "os-stavenisse-marollegat",
+      "fraction": 0.27272837640145925,
+      "shift_m": 12.5,
+      "width_m": 1350.0,
+      "deepest_m": 11.859999656677246,
+      "area_m2": 6025.249982252717,
+      "capped": false
+    },
+    {
+      "id": "os-stavenisse-marollegat",
+      "fraction": 0.36363581179927035,
+      "shift_m": 12.5,
+      "width_m": 3300.0,
+      "deepest_m": 36.709999084472656,
+      "area_m2": 41539.49966356158,
+      "capped": false
+    },
+    {
+      "id": "os-stavenisse-marollegat",
+      "fraction": 0.45454324719708145,
+      "shift_m": 12.5,
+      "width_m": 3350.0,
+      "deepest_m": 20.309999465942383,
+      "area_m2": 36643.25034613721,
+      "capped": false
+    },
+    {
+      "id": "os-stavenisse-marollegat",
+      "fraction": 0.5454506825948925,
+      "shift_m": 12.5,
+      "width_m": 2750.0,
+      "deepest_m": 24.90999984741211,
+      "area_m2": 29405.00001721084,
+      "capped": false
+    },
+    {
+      "id": "os-stavenisse-marollegat",
+      "fraction": 0.6363641882007296,
+      "shift_m": 12.5,
+      "width_m": 1400.0,
+      "deepest_m": 34.70000076293945,
+      "area_m2": 18975.000106170774,
+      "capped": false
+    },
+    {
+      "id": "os-stavenisse-marollegat",
+      "fraction": 0.7272716235985407,
+      "shift_m": 12.5,
+      "width_m": 2700.0,
+      "deepest_m": 19.989999771118164,
+      "area_m2": 23551.99994444847,
+      "capped": true
+    },
+    {
+      "id": "os-stavenisse-marollegat",
+      "fraction": 0.8181790589963518,
+      "shift_m": 12.5,
+      "width_m": 1975.0,
+      "deepest_m": 18.479999542236328,
+      "area_m2": 11877.250017691404,
+      "capped": false
+    },
+    {
+      "id": "os-stavenisse-marollegat",
+      "fraction": 0.9090864943941629,
+      "shift_m": 12.5,
+      "width_m": 3450.0,
+      "deepest_m": 13.960000038146973,
+      "area_m2": 11518.499954789877,
+      "capped": false
+    },
+    {
+      "id": "os-stavenisse-marollegat",
+      "fraction": 1.0,
+      "shift_m": 12.5,
+      "width_m": 1625.0,
+      "deepest_m": 8.75,
+      "area_m2": 4628.750032186508,
+      "capped": false
+    }
+  ],
+  "0.0ordinary": {
+    "rejected": "step 1814: channel 47 ran dry at point 5"
+  },
+  "1.5_allocation": {
+    "oosterschelde-west-pool": {
+      "weights": {
+        "os-roompot": 0.3451824845239452,
+        "os-zierikzee": 0.550150013292317,
+        "os-stavenisse": 0.1046675021837378
+      },
+      "area": 124143033.8024,
+      "opening": 35000.0
+    },
+    "oosterschelde-kom-pool": {
+      "weights": {
+        "os-stavenisse": 0.388745193988116,
+        "os-marollegat": 0.611254806011884
+      },
+      "area": 92554311.25,
+      "opening": 28000.0
+    }
+  },
+  "1.5pia": {
+    "triggers": {
+      "stellendam.buitenhaven": 92,
+      "oosterschelde.roompotsluis.buiten": 75
+    },
+    "fallbacks": [
+      "millingenaanderijn",
+      "westervoort.1",
+      "willemstad.volkeraksluizen.schuif2",
+      "willemstad.volkeraksluizen.schuif3"
+    ],
+    "closures": 1,
+    "first_closed": "2023-12-21T19:20:00Z",
+    "last_closed": "2023-12-22T00:15:00Z",
+    "closed_steps": 60,
+    "max_abs_q_closed": 0.0,
+    "peak_outside": 3.27,
+    "oosterschelde.roompotsluis.binnen": {
+      "n": 721,
+      "observed": 0.47310679611650486,
+      "modeled": 0.6376716072720205,
+      "bias": 0.1645648111555158,
+      "rmse": 0.4604647759245991,
+      "centered": 0.430053755705773,
+      "observed_peak": 1.83,
+      "modeled_peak": 2.125242915638358
+    },
+    "stavenisse": {
+      "n": 721,
+      "observed": 0.5232177531206657,
+      "modeled": -0.7780230380360594,
+      "bias": -1.301240791156725,
+      "rmse": 2.379035182216769,
+      "centered": 1.991627676463398,
+      "observed_peak": 2.13,
+      "modeled_peak": 1.3472755328767068
+    },
+    "marollegat": {
+      "n": 721,
+      "observed": 0.5804715672676838,
+      "modeled": 0.5031610898151677,
+      "bias": -0.07731047745251607,
+      "rmse": 0.8076514607544076,
+      "centered": 0.8039427667034466,
+      "observed_peak": 2.39,
+      "modeled_peak": 1.429835032212208
+    }
+  },
+  "1.5_sections": [
+    {
+      "id": "os-roompot-zierikzee",
+      "fraction": 0.0,
+      "shift_m": 12.5,
+      "width_m": 4500.0,
+      "deepest_m": 50.599998474121094,
+      "area_m2": 87323.9658091683,
+      "capped": false
+    },
+    {
+      "id": "os-roompot-zierikzee",
+      "fraction": 0.10000208034284049,
+      "shift_m": 12.5,
+      "width_m": 3225.0,
+      "deepest_m": 37.5,
+      "area_m2": 46105.74980783276,
+      "capped": false
+    },
+    {
+      "id": "os-roompot-zierikzee",
+      "fraction": 0.199997226209546,
+      "shift_m": 12.5,
+      "width_m": 2450.0,
+      "deepest_m": 46.529998779296875,
+      "area_m2": 46792.74958372116,
+      "capped": false
+    },
+    {
+      "id": "os-roompot-zierikzee",
+      "fraction": 0.2999993065523865,
+      "shift_m": 12.5,
+      "width_m": 3250.0,
+      "deepest_m": 29.010000228881836,
+      "area_m2": 48886.7500141263,
+      "capped": false
+    },
+    {
+      "id": "os-roompot-zierikzee",
+      "fraction": 0.400001386895227,
+      "shift_m": 12.5,
+      "width_m": 3525.0,
+      "deepest_m": 28.989999771118164,
+      "area_m2": 50636.24981343746,
+      "capped": true
+    },
+    {
+      "id": "os-roompot-zierikzee",
+      "fraction": 0.4999965327619325,
+      "shift_m": 12.5,
+      "width_m": 3950.0,
+      "deepest_m": 32.45000076293945,
+      "area_m2": 56274.50003027916,
+      "capped": true
+    },
+    {
+      "id": "os-roompot-zierikzee",
+      "fraction": 0.599998613104773,
+      "shift_m": 12.5,
+      "width_m": 3950.0,
+      "deepest_m": 29.149999618530273,
+      "area_m2": 48905.750438570976,
+      "capped": true
+    },
+    {
+      "id": "os-roompot-zierikzee",
+      "fraction": 0.7000006934476135,
+      "shift_m": 12.5,
+      "width_m": 4425.0,
+      "deepest_m": 26.75,
+      "area_m2": 55179.999789595604,
+      "capped": true
+    },
+    {
+      "id": "os-roompot-zierikzee",
+      "fraction": 0.800002773790454,
+      "shift_m": 12.5,
+      "width_m": 6400.0,
+      "deepest_m": 20.40999984741211,
+      "area_m2": 53578.500190377235,
+      "capped": true
+    },
+    {
+      "id": "os-roompot-zierikzee",
+      "fraction": 0.8999979196571595,
+      "shift_m": 12.5,
+      "width_m": 3725.0,
+      "deepest_m": 38.22999954223633,
+      "area_m2": 62914.99983072281,
+      "capped": true
+    },
+    {
+      "id": "os-roompot-zierikzee",
+      "fraction": 1.0,
+      "shift_m": 12.5,
+      "width_m": 3250.0,
+      "deepest_m": 22.440000534057617,
+      "area_m2": 39774.500089883804,
+      "capped": true
+    },
+    {
+      "id": "os-zierikzee-stavenisse",
+      "fraction": 0.0,
+      "shift_m": 12.5,
+      "width_m": 2850.0,
+      "deepest_m": 32.1200008392334,
+      "area_m2": 49141.99997186661,
+      "capped": true
+    },
+    {
+      "id": "os-zierikzee-stavenisse",
+      "fraction": 0.19999442563094888,
+      "shift_m": 12.5,
+      "width_m": 4325.0,
+      "deepest_m": 23.65999984741211,
+      "area_m2": 48835.99992413074,
+      "capped": true
+    },
+    {
+      "id": "os-zierikzee-stavenisse",
+      "fraction": 0.4000027871845256,
+      "shift_m": 12.5,
+      "width_m": 3125.0,
+      "deepest_m": 27.639999389648438,
+      "area_m2": 34448.25001358986,
+      "capped": false
+    },
+    {
+      "id": "os-zierikzee-stavenisse",
+      "fraction": 0.5999972128154745,
+      "shift_m": 12.5,
+      "width_m": 3275.0,
+      "deepest_m": 29.239999771118164,
+      "area_m2": 33331.5001109615,
+      "capped": true
+    },
+    {
+      "id": "os-zierikzee-stavenisse",
+      "fraction": 0.8000055743690512,
+      "shift_m": 12.5,
+      "width_m": 1675.0,
+      "deepest_m": 18.530000686645508,
+      "area_m2": 20766.999913565814,
+      "capped": false
+    },
+    {
+      "id": "os-zierikzee-stavenisse",
+      "fraction": 1.0,
+      "shift_m": 12.5,
+      "width_m": 250.0,
+      "deepest_m": 10.460000038146973,
+      "area_m2": 1847.4999994039536,
+      "capped": false
+    },
+    {
+      "id": "os-stavenisse-marollegat",
+      "fraction": 0.0,
+      "shift_m": 12.5,
+      "width_m": 250.0,
+      "deepest_m": 10.460000038146973,
+      "area_m2": 1847.4999994039536,
+      "capped": false
+    },
+    {
+      "id": "os-stavenisse-marollegat",
+      "fraction": 0.09090743539781107,
+      "shift_m": 12.5,
+      "width_m": 450.0,
+      "deepest_m": 9.34000015258789,
+      "area_m2": 2689.750015735626,
+      "capped": false
+    },
+    {
+      "id": "os-stavenisse-marollegat",
+      "fraction": 0.18181487079562214,
+      "shift_m": 12.5,
+      "width_m": 1025.0,
+      "deepest_m": 14.979999542236328,
+      "area_m2": 9727.749887108803,
+      "capped": false
+    },
+    {
+      "id": "os-stavenisse-marollegat",
+      "fraction": 0.27272837640145925,
+      "shift_m": 12.5,
+      "width_m": 1350.0,
+      "deepest_m": 13.359999656677246,
+      "area_m2": 8050.249982252717,
+      "capped": false
+    },
+    {
+      "id": "os-stavenisse-marollegat",
+      "fraction": 0.36363581179927035,
+      "shift_m": 12.5,
+      "width_m": 3300.0,
+      "deepest_m": 38.209999084472656,
+      "area_m2": 46489.49966356158,
+      "capped": false
+    },
+    {
+      "id": "os-stavenisse-marollegat",
+      "fraction": 0.45454324719708145,
+      "shift_m": 12.5,
+      "width_m": 3350.0,
+      "deepest_m": 21.809999465942383,
+      "area_m2": 41668.25034613721,
+      "capped": false
+    },
+    {
+      "id": "os-stavenisse-marollegat",
+      "fraction": 0.5454506825948925,
+      "shift_m": 12.5,
+      "width_m": 2750.0,
+      "deepest_m": 26.40999984741211,
+      "area_m2": 33530.00001721084,
+      "capped": false
+    },
+    {
+      "id": "os-stavenisse-marollegat",
+      "fraction": 0.6363641882007296,
+      "shift_m": 12.5,
+      "width_m": 1400.0,
+      "deepest_m": 36.20000076293945,
+      "area_m2": 21075.000106170774,
+      "capped": false
+    },
+    {
+      "id": "os-stavenisse-marollegat",
+      "fraction": 0.7272716235985407,
+      "shift_m": 12.5,
+      "width_m": 2700.0,
+      "deepest_m": 21.489999771118164,
+      "area_m2": 27601.99994444847,
+      "capped": true
+    },
+    {
+      "id": "os-stavenisse-marollegat",
+      "fraction": 0.8181790589963518,
+      "shift_m": 12.5,
+      "width_m": 1975.0,
+      "deepest_m": 19.979999542236328,
+      "area_m2": 14839.750017691404,
+      "capped": false
+    },
+    {
+      "id": "os-stavenisse-marollegat",
+      "fraction": 0.9090864943941629,
+      "shift_m": 12.5,
+      "width_m": 3450.0,
+      "deepest_m": 15.460000038146973,
+      "area_m2": 16693.499954789877,
+      "capped": false
+    },
+    {
+      "id": "os-stavenisse-marollegat",
+      "fraction": 1.0,
+      "shift_m": 12.5,
+      "width_m": 1625.0,
+      "deepest_m": 10.25,
+      "area_m2": 7066.250032186508,
+      "capped": false
+    }
+  ],
+  "1.5ordinary": {
+    "rejected": "step 1667: no convergence in 40 iterations (last change 7.984e-2, largest at node 69)"
+  }
+}

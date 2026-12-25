@@ -8,7 +8,7 @@ from support import ROOT, save
 LIMITED = ["main-basin-north", "main-basin-central", "rich-passage", "tacoma-narrows"]
 
 
-def run(window, n, limited):
+def run(window, n, limited, *, days=None):
     drive, _ = build("puget-sound", window, n, limited)
     sim = open_network.simulate(drive, channels=True)
     net = drive.net
@@ -78,6 +78,13 @@ def run(window, n, limited):
                 boundary_conc=np.zeros(4),
             )
         )
+        if days is not None and k - k0 + 1 in (14*288, 30*288, 60*288, 75*288):
+            north, south = tracer.boundary_export[2:]
+            days[int((k-k0+1)//288)] = dict(
+                fraction_north_exited=north/(north+south),
+                fraction_retained=tracer.mass()/tracer.inn,
+                budget=(tracer.inn-north-south-tracer.mass())/tracer.inn,
+            )
     north, south = tracer.boundary_export[2:]
     budget = (tracer.inn - north - south - tracer.mass()) / tracer.inn
     if abs(budget) > 1.0e-6:

@@ -223,22 +223,29 @@ def benchmark_bosporus_2layer() -> dict[str, Any]:
     beds = [-60.0, -68.0, -68.0, -85.0, -85.0, -72.0, -55.0, -32.5, -45.0, -55.0]
     widths = [1700.0, 1450.0, 1350.0, 720.0, 880.0, 1100.0, 1300.0, 1250.0, 1800.0, 2600.0]
     cells = [([b, 0.0, 4.0], [w, w, w], [w, w + 2.0 * abs(b), w + 2.0 * (abs(b) + 4.0)], l) for b, w, l in zip(beds, widths, lengths)]
-    faces = [(i, i + 1, lengths[i], 180.0, i - 1 if i > 0 else -1, i + 1 if i < n_cells - 2 else -1) for i in range(n_cells - 1)]
+    faces = [(i, i + 1, lengths[i], 180.0, i - 1 if i > 0 else n_cells - 1, i + 1 if i < n_cells - 2 else n_cells) for i in range(n_cells - 1)]
     faces.append((-1, 0, 1550.0, 180.0, -1, 0))
     faces.append((n_cells - 1, -2, 1550.0, 180.0, n_cells - 2, -1))
 
-    def run_case(head_m: float, wind_n_m_s: float) -> dict[str, float]:
+    def run_case(head_m: float, wind: tuple[float, float]) -> dict[str, Any]:
         blk = fdmr_py.Layered(cells, faces, 2, layers=2, manning=0.024, interfacial=2.2e-3, entrainment=1.8e-4, exchange=2e-6, courant=0.5)
         blk.set_ri_damping(3.33, 0.0)
         blk.set_geometry_form_drag(True)
         blk.set_still(0.15, [-22.0], [17.6, 38.5])
-        b_n = ("level", head_m, [-22.0], [17.6, 38.5])
-        b_s = ("level", 0.0, [-22.0], [17.6, 38.5])
+        # Distinct end pressures. Mean upper thicknesses are profile
+        # constraints (Jarosz et al., doi:10.1029/2010JC006861), not a
+        # simultaneous observation of the assumed head or southwest wind.
+        b_n = ("level", head_m, [head_m - 39.0], [18.0, 33.0])
+        b_s = ("level", 0.0, [-14.0], [24.0, 38.0])
+        flow = []
         for _ in range(96):
-            blk.advance(1800.0, [b_n, b_s], [b_n, b_s], (wind_n_m_s, 0.0), (wind_n_m_s, 0.0))
-        q_mid = blk.flows()[3]  # Kandilli narrows (southward positive = +)
+            blk.advance(1800.0, [b_n, b_s], [b_n, b_s], wind, wind)
+            flow.append(blk.flows()[3])
+        q_mid = np.mean(flow[-24:], axis=0).tolist()
         s_mid = blk.salinities()[4]
         return {
+            "wind_east_north_m_s": wind,
+            "flux_mean_hours": 12,
             "upper_flux_m3_s_south": round(float(q_mid[0]), 1),
             "lower_flux_m3_s_north": round(float(-q_mid[1]), 1),
             "upper_salinity_psu": round(float(s_mid[0]), 2),
@@ -246,13 +253,16 @@ def benchmark_bosporus_2layer() -> dict[str, Any]:
             "two_way_exchange": bool(q_mid[0] > 0.0 and q_mid[1] < 0.0),
         }
 
-    calm = run_case(0.30, 0.0)
-    lodos = run_case(0.30, 14.0)  # Strong northward (SW Lodos) wind opposing southward surface outflow
+    calm = run_case(0.30, (0.0, 0.0))
+    component = 14.0 / math.sqrt(2.0)
+    lodos = run_case(0.30, (component, component))  # From SW, components east then north.
+    northeasterly = run_case(0.30, (-component, -component))
     return {
         "normal_steric_0p30m": calm,
         "lodos_sw_14ms_wind": lodos,
+        "ne_14ms_wind": northeasterly,
         "lodos_reduced_south_outflow": bool(lodos["upper_flux_m3_s_south"] < calm["upper_flux_m3_s_south"]),
-        "status": "TWO_WAY_EXCHANGE_VERIFIED" if calm["two_way_exchange"] else "CHECK_SILL_HEAD",
+        "status": "COUNTERFLOW_ONLY_CHECK_MAGNITUDES" if calm["two_way_exchange"] else "CHECK_SILL_HEAD",
     }
 
 

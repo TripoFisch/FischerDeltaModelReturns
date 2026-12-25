@@ -1,0 +1,579 @@
+{
+  "annual_peak": {
+    "time_series_id": "488016dea9d04af5a188363c78abd68e",
+    "monitoring_location_id": "USGS-01406710",
+    "parameter_code": "00065",
+    "unit_of_measure": "ft",
+    "value": "13.40",
+    "last_modified": "2026-05-05T07:03:45.626244+00:00",
+    "time": "2012-10-30",
+    "water_year": 2013,
+    "year": 2012,
+    "month": 10,
+    "day": 30,
+    "time_of_day": "00:42:00+00:00",
+    "peak_since": null,
+    "qualifier": [
+      "BACKWATER",
+      "GHNOTASSCPKQ"
+    ]
+  },
+  "continuous_peak": [
+    "2012-10-30T00:42:00Z",
+    4.087368000000001
+  ],
+  "gap_checks": {
+    "01407081": 0,
+    "01407600": 0,
+    "01407770": 0
+  },
+  "frozen_01407081": {
+    "plain": {
+      "n": 201,
+      "observed": 0.6025183283582091,
+      "modeled": 0.5119148379842804,
+      "bias": -0.09060349037392869,
+      "rmse": 0.16156077384237713,
+      "centered": 0.13376431204401695,
+      "peak": null
+    },
+    "wind": {
+      "n": 201,
+      "observed": 0.6025183283582091,
+      "modeled": 0.5377432886914824,
+      "bias": -0.06477503966672675,
+      "rmse": 0.14694465681143656,
+      "centered": 0.1318974086235391,
+      "peak": null
+    },
+    "observed": null,
+    "passes": false,
+    "possible": 421,
+    "peak_only": {
+      "model_peak_m": 3.7433332104596606,
+      "time": "2012-10-30T00:48:00Z",
+      "difference_m": -0.4629067895403396,
+      "lag_minutes": -6.0
+    }
+  },
+  "shore_01407081": {
+    "plain": {
+      "n": 201,
+      "observed": 0.6025183283582091,
+      "modeled": 0.5119148379842804,
+      "bias": -0.09060349037392869,
+      "rmse": 0.16156077384237713,
+      "centered": 0.13376431204401695,
+      "peak": null
+    },
+    "wind": {
+      "n": 201,
+      "observed": 0.6025183283582091,
+      "modeled": 0.5198514510060488,
+      "bias": -0.0826668773521601,
+      "rmse": 0.1569262658986541,
+      "centered": 0.1333868071352561,
+      "peak": null
+    },
+    "observed": null,
+    "passes": false,
+    "possible": 421,
+    "peak_only": {
+      "model_peak_m": 3.76373532696553,
+      "time": "2012-10-30T00:48:00Z",
+      "difference_m": -0.4425046730344704,
+      "lag_minutes": -6.0
+    }
+  },
+  "frozen_01406710": {
+    "plain": {
+      "n": 210,
+      "observed": 1.807507542857143,
+      "modeled": 1.7082004082390891,
+      "bias": -0.09930713461805395,
+      "rmse": 0.2514938611826963,
+      "centered": 0.23105682250592174,
+      "peak": 3.727,
+      "peak_time": "2012-10-30T01:12:00Z",
+      "delta_m": -0.3599999999999999,
+      "lag_min": [
+        39.21508975028992,
+        30.0,
+        39.09993542035421
+      ]
+    },
+    "wind": {
+      "n": 210,
+      "observed": 1.807507542857143,
+      "modeled": 1.8392874994052302,
+      "bias": 0.03177995654808717,
+      "rmse": 0.22527495988587715,
+      "centered": 0.22302206597864987,
+      "peak": 4.093,
+      "peak_time": "2012-10-30T01:12:00Z",
+      "delta_m": 0.006000000000000227,
+      "lag_min": [
+        34.45051943063736,
+        30.0,
+        33.12703074614207
+      ]
+    },
+    "observed": {
+      "crest_m": 4.087,
+      "crest_time_utc": "2012-10-30T00:42:00Z",
+      "crest_ts": 1351557720.0,
+      "duration_within_1cm_min": 12.0,
+      "duration_within_5cm_min": 36.0,
+      "rising_minus20cm_utc": "2012-10-29T23:59:48Z",
+      "rising_minus20cm_ts": 1351555188.8976378,
+      "falling_minus20cm_utc": "2012-10-30T01:17:25Z",
+      "falling_minus20cm_ts": 1351559845.6818898
+    },
+    "passes": false,
+    "possible": 421
+  },
+  "shore_01406710": {
+    "plain": {
+      "n": 210,
+      "observed": 1.807507542857143,
+      "modeled": 1.7082004082390891,
+      "bias": -0.09930713461805395,
+      "rmse": 0.2514938611826963,
+      "centered": 0.23105682250592174,
+      "peak": 3.727,
+      "peak_time": "2012-10-30T01:12:00Z",
+      "delta_m": -0.3599999999999999,
+      "lag_min": [
+        39.21508975028992,
+        30.0,
+        39.09993542035421
+      ]
+    },
+    "wind": {
+      "n": 210,
+      "observed": 1.807507542857143,
+      "modeled": 1.855411227115421,
+      "bias": 0.04790368425827809,
+      "rmse": 0.22980468089782013,
+      "centered": 0.22475637565380013,
+      "peak": 4.13,
+      "peak_time": "2012-10-30T01:12:00Z",
+      "delta_m": 0.04300000000000015,
+      "lag_min": [
+        34.06907340288162,
+        30.0,
+        32.889760196208954
+      ]
+    },
+    "observed": {
+      "crest_m": 4.087,
+      "crest_time_utc": "2012-10-30T00:42:00Z",
+      "crest_ts": 1351557720.0,
+      "duration_within_1cm_min": 12.0,
+      "duration_within_5cm_min": 36.0,
+      "rising_minus20cm_utc": "2012-10-29T23:59:48Z",
+      "rising_minus20cm_ts": 1351555188.8976378,
+      "falling_minus20cm_utc": "2012-10-30T01:17:25Z",
+      "falling_minus20cm_ts": 1351559845.6818898
+    },
+    "passes": false,
+    "possible": 421
+  },
+  "references": {
+    "01407081_raritan_bay_at_keansburg": {
+      "peak_ft_navd88": 13.8,
+      "peak_m_navd88": 4.206,
+      "peak_utc": "2012-10-30T00:54:00Z",
+      "source": "https://pubs.usgs.gov/of/2013/1043/pdf/ofr2013-1043.pdf#page=24"
+    },
+    "01406710_raritan_river_at_south_amboy": {
+      "peak_ft_navd88": 13.4,
+      "peak_m_navd88": 4.084,
+      "peak_utc": "2012-10-30T00:42:00Z",
+      "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/peaks/items?monitoring_location_id=USGS-01406710&f=json"
+    }
+  },
+  "dec": {
+    "plain": {
+      "n": 1441,
+      "observed": -0.0852086273421235,
+      "modeled": -0.0492228394850283,
+      "bias": 0.035985787857095226,
+      "rmse": 0.07179083746195014,
+      "centered": 0.0621204267193351,
+      "peak": 1.923,
+      "peak_time": "2022-12-23T12:06:00Z",
+      "delta_m": 0.07299999999999995,
+      "lag_min": [
+        17.168367540836336,
+        6.0,
+        -0.8220322847366333
+      ]
+    },
+    "wind": {
+      "n": 1441,
+      "observed": -0.0852086273421235,
+      "modeled": -0.06138740628946944,
+      "bias": 0.02382122105265409,
+      "rmse": 0.05647034694516986,
+      "centered": 0.05120009288730289,
+      "peak": 1.926,
+      "peak_time": "2022-12-23T12:00:00Z",
+      "delta_m": 0.07599999999999985,
+      "lag_min": [
+        15.800305155913035,
+        0.0,
+        -1.4256062189737955
+      ]
+    },
+    "observed": {
+      "crest_m": 1.85,
+      "crest_time_utc": "2022-12-23T12:00:00Z",
+      "crest_ts": 1671796800.0,
+      "duration_within_1cm_min": 24.0,
+      "duration_within_5cm_min": 72.0,
+      "rising_minus20cm_utc": "2022-12-23T10:43:50Z",
+      "rising_minus20cm_ts": 1671792230.7229779,
+      "falling_minus20cm_utc": "2022-12-23T13:13:21Z",
+      "falling_minus20cm_ts": 1671801201.3779528
+    },
+    "passes": true,
+    "possible": 1441,
+    "shore": {
+      "plain": {
+        "n": 1441,
+        "observed": -0.0852086273421235,
+        "modeled": -0.0492228394850283,
+        "bias": 0.035985787857095226,
+        "rmse": 0.07179083746195014,
+        "centered": 0.0621204267193351,
+        "peak": 1.923,
+        "peak_time": "2022-12-23T12:06:00Z",
+        "delta_m": 0.07299999999999995,
+        "lag_min": [
+          17.168367540836336,
+          6.0,
+          -0.8220322847366333
+        ]
+      },
+      "wind": {
+        "n": 1441,
+        "observed": -0.0852086273421235,
+        "modeled": -0.0639552721109177,
+        "bias": 0.02125335523120582,
+        "rmse": 0.05407476495922623,
+        "centered": 0.04972298358718769,
+        "peak": 1.917,
+        "peak_time": "2022-12-23T12:00:00Z",
+        "delta_m": 0.06699999999999995,
+        "lag_min": [
+          16.643984750906625,
+          0.0,
+          -2.03968288898468
+        ]
+      },
+      "observed": {
+        "crest_m": 1.85,
+        "crest_time_utc": "2022-12-23T12:00:00Z",
+        "crest_ts": 1671796800.0,
+        "duration_within_1cm_min": 24.0,
+        "duration_within_5cm_min": 72.0,
+        "rising_minus20cm_utc": "2022-12-23T10:43:50Z",
+        "rising_minus20cm_ts": 1671792230.7229779,
+        "falling_minus20cm_utc": "2022-12-23T13:13:21Z",
+        "falling_minus20cm_ts": 1671801201.3779528
+      },
+      "passes": true,
+      "possible": 1441
+    }
+  },
+  "jan": {
+    "plain": {
+      "n": 1921,
+      "observed": 0.18147103383654348,
+      "modeled": 0.2162855765089545,
+      "bias": 0.03481454267241103,
+      "rmse": 0.06907113359169811,
+      "centered": 0.05965541982211741,
+      "peak": 1.771,
+      "peak_time": "2024-01-13T15:06:00Z",
+      "delta_m": 0.039999999999999813,
+      "lag_min": [
+        9.562715562184652,
+        12.0,
+        8.53651177485784
+      ]
+    },
+    "wind": {
+      "n": 1921,
+      "observed": 0.18147103383654348,
+      "modeled": 0.21010655971431955,
+      "bias": 0.028635525877776038,
+      "rmse": 0.05564578152094156,
+      "centered": 0.04771225899891536,
+      "peak": 1.755,
+      "peak_time": "2024-01-13T15:06:00Z",
+      "delta_m": 0.0239999999999998,
+      "lag_min": [
+        5.069028162956238,
+        12.0,
+        6.450350046157837
+      ]
+    },
+    "observed": {
+      "crest_m": 1.731,
+      "crest_time_utc": "2024-01-13T14:54:00Z",
+      "crest_ts": 1705157640.0,
+      "duration_within_1cm_min": 18.0,
+      "duration_within_5cm_min": 48.0,
+      "rising_minus20cm_utc": "2024-01-13T13:34:34Z",
+      "rising_minus20cm_ts": 1705152874.3593414,
+      "falling_minus20cm_utc": "2024-01-13T15:50:17Z",
+      "falling_minus20cm_ts": 1705161017.1023622
+    },
+    "passes": true,
+    "possible": 1921,
+    "shore": {
+      "plain": {
+        "n": 1921,
+        "observed": 0.18147103383654348,
+        "modeled": 0.2162855765089545,
+        "bias": 0.03481454267241103,
+        "rmse": 0.06907113359169811,
+        "centered": 0.05965541982211741,
+        "peak": 1.771,
+        "peak_time": "2024-01-13T15:06:00Z",
+        "delta_m": 0.039999999999999813,
+        "lag_min": [
+          9.562715562184652,
+          12.0,
+          8.53651177485784
+        ]
+      },
+      "wind": {
+        "n": 1921,
+        "observed": 0.18147103383654348,
+        "modeled": 0.20738930268695532,
+        "bias": 0.025918268850411836,
+        "rmse": 0.05409569348642742,
+        "centered": 0.04748249565445436,
+        "peak": 1.746,
+        "peak_time": "2024-01-13T15:06:00Z",
+        "delta_m": 0.014999999999999902,
+        "lag_min": [
+          4.725421102841695,
+          12.0,
+          6.379383945465088
+        ]
+      },
+      "observed": {
+        "crest_m": 1.731,
+        "crest_time_utc": "2024-01-13T14:54:00Z",
+        "crest_ts": 1705157640.0,
+        "duration_within_1cm_min": 18.0,
+        "duration_within_5cm_min": 48.0,
+        "rising_minus20cm_utc": "2024-01-13T13:34:34Z",
+        "rising_minus20cm_ts": 1705152874.3593414,
+        "falling_minus20cm_utc": "2024-01-13T15:50:17Z",
+        "falling_minus20cm_ts": 1705161017.1023622
+      },
+      "passes": true,
+      "possible": 1921
+    }
+  },
+  "boundary": {
+    "last_time": "2012-10-29T23:36:00Z",
+    "last_m": 3.175,
+    "hwm_m": 3.449,
+    "frozen_peak_m": 3.514991685702554,
+    "time": "2012-10-30T00:30:00Z"
+  },
+  "all_flows": {
+    "plain": {
+      "n": 210,
+      "observed": 1.807507542857143,
+      "modeled": 1.7081978449386832,
+      "bias": -0.09930969791845953,
+      "rmse": 0.25149233580401154,
+      "centered": 0.23105406048693888,
+      "peak": 3.727,
+      "peak_time": "2012-10-30T01:12:00Z",
+      "delta_m": -0.3599999999999999,
+      "lag_min": [
+        39.2133558789889,
+        30.0,
+        39.09946865638097
+      ]
+    },
+    "wind": {
+      "n": 210,
+      "observed": 1.807507542857143,
+      "modeled": 1.8392849361048245,
+      "bias": 0.03177739324768158,
+      "rmse": 0.22527451806883658,
+      "centered": 0.22302198494661635,
+      "peak": 4.093,
+      "peak_time": "2012-10-30T01:12:00Z",
+      "delta_m": 0.006000000000000227,
+      "lag_min": [
+        34.44814984798431,
+        30.0,
+        33.126576856772104
+      ]
+    },
+    "observed": {
+      "crest_m": 4.087,
+      "crest_time_utc": "2012-10-30T00:42:00Z",
+      "crest_ts": 1351557720.0,
+      "duration_within_1cm_min": 12.0,
+      "duration_within_5cm_min": 36.0,
+      "rising_minus20cm_utc": "2012-10-29T23:59:48Z",
+      "rising_minus20cm_ts": 1351555188.8976378,
+      "falling_minus20cm_utc": "2012-10-30T01:17:25Z",
+      "falling_minus20cm_ts": 1351559845.6818898
+    },
+    "passes": false,
+    "possible": 421,
+    "shore": {
+      "plain": {
+        "n": 210,
+        "observed": 1.807507542857143,
+        "modeled": 1.7081978449386832,
+        "bias": -0.09930969791845953,
+        "rmse": 0.25149233580401154,
+        "centered": 0.23105406048693888,
+        "peak": 3.727,
+        "peak_time": "2012-10-30T01:12:00Z",
+        "delta_m": -0.3599999999999999,
+        "lag_min": [
+          39.2133558789889,
+          30.0,
+          39.09946865638097
+        ]
+      },
+      "wind": {
+        "n": 210,
+        "observed": 1.807507542857143,
+        "modeled": 1.8554086638150153,
+        "bias": 0.047901120957872495,
+        "rmse": 0.22980431730759068,
+        "centered": 0.22475655021419755,
+        "peak": 4.13,
+        "peak_time": "2012-10-30T01:12:00Z",
+        "delta_m": 0.04300000000000015,
+        "lag_min": [
+          34.06673083702723,
+          30.0,
+          32.88930903673172
+        ]
+      },
+      "observed": {
+        "crest_m": 4.087,
+        "crest_time_utc": "2012-10-30T00:42:00Z",
+        "crest_ts": 1351557720.0,
+        "duration_within_1cm_min": 12.0,
+        "duration_within_5cm_min": 36.0,
+        "rising_minus20cm_utc": "2012-10-29T23:59:48Z",
+        "rising_minus20cm_ts": 1351555188.8976378,
+        "falling_minus20cm_utc": "2012-10-30T01:17:25Z",
+        "falling_minus20cm_ts": 1351559845.6818898
+      },
+      "passes": false,
+      "possible": 421
+    }
+  },
+  "high_water": {
+    "plain": {
+      "n": 210,
+      "observed": 1.807507542857143,
+      "modeled": 1.702477514090758,
+      "bias": -0.10503002876638512,
+      "rmse": 0.25261640329388013,
+      "centered": 0.22974712244219428,
+      "peak": 3.667,
+      "peak_time": "2012-10-30T01:12:00Z",
+      "delta_m": -0.41999999999999993,
+      "lag_min": [
+        35.956418724854785,
+        30.0,
+        39.65901115735372
+      ]
+    },
+    "wind": {
+      "n": 210,
+      "observed": 1.807507542857143,
+      "modeled": 1.833564605256899,
+      "bias": 0.02605706239975601,
+      "rmse": 0.21817137632588052,
+      "centered": 0.21660973880927928,
+      "peak": 4.032,
+      "peak_time": "2012-10-30T01:12:00Z",
+      "delta_m": -0.054999999999999716,
+      "lag_min": [
+        29.03970908721288,
+        30.0,
+        33.09020036856334
+      ]
+    },
+    "observed": {
+      "crest_m": 4.087,
+      "crest_time_utc": "2012-10-30T00:42:00Z",
+      "crest_ts": 1351557720.0,
+      "duration_within_1cm_min": 12.0,
+      "duration_within_5cm_min": 36.0,
+      "rising_minus20cm_utc": "2012-10-29T23:59:48Z",
+      "rising_minus20cm_ts": 1351555188.8976378,
+      "falling_minus20cm_utc": "2012-10-30T01:17:25Z",
+      "falling_minus20cm_ts": 1351559845.6818898
+    },
+    "passes": false,
+    "possible": 421,
+    "shore": {
+      "plain": {
+        "n": 210,
+        "observed": 1.807507542857143,
+        "modeled": 1.702477514090758,
+        "bias": -0.10503002876638512,
+        "rmse": 0.25261640329388013,
+        "centered": 0.22974712244219428,
+        "peak": 3.667,
+        "peak_time": "2012-10-30T01:12:00Z",
+        "delta_m": -0.41999999999999993,
+        "lag_min": [
+          35.956418724854785,
+          30.0,
+          39.65901115735372
+        ]
+      },
+      "wind": {
+        "n": 210,
+        "observed": 1.807507542857143,
+        "modeled": 1.84968833296709,
+        "bias": 0.04218079010994693,
+        "rmse": 0.22196625946901322,
+        "centered": 0.21792154847184317,
+        "peak": 4.069,
+        "peak_time": "2012-10-30T01:12:00Z",
+        "delta_m": -0.017999999999999794,
+        "lag_min": [
+          28.738376688957214,
+          30.0,
+          32.83460037310918
+        ]
+      },
+      "observed": {
+        "crest_m": 4.087,
+        "crest_time_utc": "2012-10-30T00:42:00Z",
+        "crest_ts": 1351557720.0,
+        "duration_within_1cm_min": 12.0,
+        "duration_within_5cm_min": 36.0,
+        "rising_minus20cm_utc": "2012-10-29T23:59:48Z",
+        "rising_minus20cm_ts": 1351555188.8976378,
+        "falling_minus20cm_utc": "2012-10-30T01:17:25Z",
+        "falling_minus20cm_ts": 1351559845.6818898
+      },
+      "passes": false,
+      "possible": 421
+    }
+  }
+}

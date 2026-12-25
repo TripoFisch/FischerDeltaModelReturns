@@ -194,7 +194,13 @@ def fetch_usgs_storm_tide_m(site: str, d0: str, d1: str) -> list[tuple[float, fl
     cp = c96.CACHE_DIR / f"usgs_stormtide_{site}_{d0}_{d1}.json"
     if cp.exists() and cp.stat().st_size > 10:
         return [(float(a), float(b)) for a, b in json.loads(cp.read_text(encoding="utf-8"))]
-    for pcd in ("62620", "00065", "72279"):
+    # Gage height alone is not a vertical datum. South Amboy's 2012
+    # gage is tied to NAVD88 in USGS OFR 2013-1043. Keansburg's 72279
+    # is explicitly NOS-averaged tidal elevation on NAVD88.
+    params = ("72279",) if site == "01407081" else ("62620", "72279")
+    if site == "01406710" and d0 == "2012-10-26":
+        params = ("00065",)
+    for pcd in params:
         try:
             raw_pts = _ogc_query("continuous", site, pcd, d0, d1)
         except Exception:
@@ -549,15 +555,41 @@ def run_c102b_sandy_raritan_and_shoulder_timing(*, sample=None) -> dict[str, Any
         "the_battery_8518750": c96.interp_or_const(tg_e, bat_obs, np.nan),
         "bergen_point_8519483_navd88": c96.interp_or_const(tg_e, bp_obs, np.nan),
         "kings_point_8516945_boundary": c96.interp_or_const(tg_e, kp_obs, np.nan),
-        "usgs_01407081_keansburg_raritan_bay": c96.interp_or_const(tg_e, kb_obs, np.nan) if kb_obs else np.full_like(tg_e, np.nan),
-        "usgs_01406710_south_amboy_raritan_head": c96.interp_or_const(tg_e, sa_obs, np.nan) if sa_obs else np.full_like(tg_e, np.nan),
     }
     obs_shapes = {k: crest_curve_shape_metrics(tg_e, v) for k, v in obs_curves.items() if int(np.sum(np.isfinite(v))) > 20}
 
-    # Published USGS SIR 2016-5085 Table 2 peak storm-tide elevations on NAVD88 in case NWIS IV 2012 archive returns partial:
-    usgs_sir2016_5085_published = {
-        "01407081_raritan_bay_at_keansburg": {"peak_ft_navd88": 13.71, "peak_m_navd88": round(13.71 * 0.3048, 3), "peak_utc": "2012-10-30T01:06:00Z"},
-        "01406710_raritan_river_at_south_amboy": {"peak_ft_navd88": 13.89, "peak_m_navd88": round(13.89 * 0.3048, 3), "peak_utc": "2012-10-30T01:12:00Z"},
+    # Never bridge the outage at Keansburg or hold South Amboy past its last
+    # six-minute reading. Keep annual peak metadata out of the scored curve.
+    for key, points in (("usgs_01407081_keansburg_raritan_bay", kb_obs),
+                        ("usgs_01406710_south_amboy_raritan_head", sa_obs)):
+        available = dict(points)
+        values = np.array([available.get(t, np.nan) for t in tg_e])
+        obs_curves[key] = values
+        if np.isfinite(values).sum() < 20:
+            continue
+        i = int(np.nanargmax(values))
+        storm_hour = datetime(2012, 10, 30, 1, tzinfo=timezone.utc).timestamp()
+        if not np.isfinite(values[np.abs(tg_e - storm_hour) <= 3600]).all():
+            continue
+        lo = hi = i
+        while lo and np.isfinite(values[lo-1]):
+            lo -= 1
+        while hi+1 < len(values) and np.isfinite(values[hi+1]):
+            hi += 1
+        if min(i-lo,hi-i) >= 10:
+            obs_shapes[key] = crest_curve_shape_metrics(tg_e[lo:hi+1],values[lo:hi+1])
+
+    reference_peaks = {
+        "01407081_raritan_bay_at_keansburg": {
+            "peak_ft_navd88": 13.8, "peak_m_navd88": round(13.8 * 0.3048, 3),
+            "peak_utc": "2012-10-30T00:54:00Z",
+            "source": "https://pubs.usgs.gov/of/2013/1043/pdf/ofr2013-1043.pdf#page=24",
+        },
+        "01406710_raritan_river_at_south_amboy": {
+            "peak_ft_navd88": 13.40, "peak_m_navd88": round(13.40 * 0.3048, 3),
+            "peak_utc": "2012-10-30T00:42:00Z",
+            "source": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/peaks/items?monitoring_location_id=USGS-01406710&f=json",
+        },
     }
 
     arms_res: dict[str, Any] = {}
@@ -641,7 +673,7 @@ def run_c102b_sandy_raritan_and_shoulder_timing(*, sample=None) -> dict[str, Any
 
     return {
         "boundary_policy": "Sandy Hook 8531680 excluded strictly after 2012-10-29T23:36Z destruction; boundary frozen prior to interior scoring.",
-        "usgs_sir2016_5085_raritan_reference_peaks": usgs_sir2016_5085_published,
+        "usgs_raritan_reference_peaks": reference_peaks,
         "observed_bergen_minus_battery_relative_timing_min": obs_rel,
         "arms": arms_res,
     }

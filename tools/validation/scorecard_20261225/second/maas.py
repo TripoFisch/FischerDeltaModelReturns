@@ -12,7 +12,7 @@ from lekhaven import DX, replay
 from support import DATA, ROOT, save
 
 
-def geometry():
+def geometry(*, endpoint=None):
     # RWS station descriptions give river kilometres 1030.1 and 1005.2.
     # Anchor the mouth, Lekhaven and Krimpen using station coordinates.
     channels = json.loads((ROOT / "regions/rhine-meuse/tidal.json").read_bytes())[
@@ -59,6 +59,10 @@ def geometry():
     start = project(loc("hoekvanholland_z"))
     ref = project(loc("rotterdam.lekhaven_Cl"))
     tail = np.linalg.norm((points[-1][1] - loc("krimpenaandelek.lek_z")) * scale)
+    if endpoint:
+        total = project(loc(endpoint+"_z"))
+        if total<=ref:raise ValueError("boundary is downstream of the dock")
+        tail = 0
     length = 24900.0 + total - ref + tail
     dx = length / round(length / DX)
     mapped = []

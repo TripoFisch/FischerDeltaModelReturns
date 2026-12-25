@@ -60,9 +60,9 @@ def source_data(source, sid, q, start, end):
     return sorted(series.items())
 
 
-def build(region, window, n, limited=()):
+def build(region, window, n, limited=(), *, days=14):
     start = DATES[window]
-    stop = start + 14 * DAY
+    stop = start + days * DAY
     input_info = {}
 
     def forcing(src, sid, q, a, b):
@@ -86,7 +86,7 @@ def build(region, window, n, limited=()):
         "tidal",
         forcing,
         start - 2 * DAY,
-        16 * 288,
+        (days + 2) * 288,
         manning=n,
     )
     if limited:
