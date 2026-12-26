@@ -233,6 +233,13 @@ class Checks(unittest.TestCase):
         self.assertEqual(read("decisions"), r)
         self.assertEqual(r["rotterdam"]["comparisons"], 76)
         self.assertEqual(r["benicia"]["comparisons"], 60)
+        day = r["benicia_final_day"]
+        self.assertEqual(
+            [round(day[k]["bias"]) for k in ("control", "trial")], [522, 1615]
+        )
+        self.assertEqual(
+            [round(day[k]["rmse"]) for k in ("control", "trial")], [2124, 2144]
+        )
         self.assertEqual(sum(len(z["nested"]) for z in r["sandy"].values()), 9)
         self.assertTrue(
             all(

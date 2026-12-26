@@ -122,6 +122,43 @@ def evaluate():
         for rec in run["nested"].values()
     )
     timing_checks(result)
+    result["benicia_final_day"] = day_metrics(result["benicia"])
+    return result
+
+
+def day_metrics(comparison):
+    """Distinguish daily means, bias and RMS error on the same 96 readings."""
+    from math import isclose, sqrt
+    from statistics import mean
+
+    control, trial = [
+        read(f"bay_{name}_flood") for name in ("current", comparison["method"])
+    ]
+    observed = control["trace"]["lower"]["observed"][-96:]
+    assert len(observed) == 96 and all(v is not None for v in observed)
+    result = {"observed_mean": mean(observed), "n": len(observed)}
+    for key, run in [("control", control), ("trial", trial)]:
+        assert observed == run["trace"]["lower"]["observed"][-96:]
+        model = run["trace"]["lower"]["model"][-96:]
+        errors = [m - y for m, y in zip(model, observed, strict=True)]
+        stats = {
+            "modeled": mean(model),
+            "bias": mean(errors),
+            "rmse": sqrt(mean(e * e for e in errors)),
+        }
+        assert all(
+            isclose(x, run["last_day"]["lower"][k], abs_tol=1.0e-9)
+            for k, x in stats.items()
+        )
+        result[key] = stats
+    assert comparison["last_day"] == [
+        result["observed_mean"],
+        result["control"]["modeled"],
+        result["trial"]["modeled"],
+    ]
+    assert ("final day" in comparison["misses"]) == (
+        abs(result["trial"]["bias"]) >= abs(result["control"]["bias"])
+    )
     return result
 
 

@@ -7,7 +7,7 @@ Rotterdam’s new replay passed both independent periods. Benicia came closer to
 | Scorecard row | What changed | Decision |
 | --- | --- | --- |
 | Amber · Rotterdam | On 28 new tides, average peak timing error fell from 128 to 58 minutes. All 28 peaks were still low. | Promote the 29-period historical replay. |
-| Amber · Benicia | The main peak came within 59 µS/cm of the observed maximum. Error over the final day rose 41%. | Keep the existing salt replay. |
+| Amber · Benicia | The main peak came within 59 µS/cm of the observed maximum. The final day’s mean bias rose from +522 to +1,615 µS/cm. | Keep the existing salt replay. |
 | Amber · Hurricane Sandy | At Keansburg, paired error improved in all nine comparisons. Only one met every requirement. | Keep the existing storm model. |
 
 The [scorecard](https://tripofisch.com/sturgeon/#section-bakeoff-release) remains **18 green, 8 amber and 0 red**. Live forecasts are unchanged. The Rotterdam row also covers Lake 658 whitefish recovery, which remains unresolved. See the [promotion checks](protocol.md), [selection record](selection.md) and [previous review](../sixteenth/README.md).
@@ -46,13 +46,15 @@ Restricting all three western crossings to their narrowest surveyed widths left 
 | At the measured peak at 15:00 | 6,743 | 10,240 |
 | At 23:45, measured 313 | 6,669 | 5,396 |
 | Last six hours · deep RMSE | 3,098 | 2,812 |
-| Last day · deep RMSE | 2,678 | 3,772 |
+| Last day · deep mean, measured 2,156 | 2,678 | 3,772 |
+| Last day · deep bias | +522 | +1,615 |
+| Last day · deep RMSE | 2,124 | 2,144 |
 | Five days · deep RMSE | 1,670 | 1,723 |
 | Five days · ebb / flood RMSE | 2,060 / 1,408 | 2,082 / 1,489 |
 | 19 periods · deep RMSE | 7,320 | 4,843 |
 | 19 periods · upper RMSE | 5,364 | 5,919 |
 
-The trial peaked 30 minutes early. It passed the earlier pulse check but still carried over 17 times the measured salt signal at the last sample. Extending the restriction upward to 5 m cut late error to 2,432 µS/cm and made the earlier peaks worse. None of seven full trials qualified. We left both reserve periods unopened.
+The trial peaked 30 minutes early. Between 06:00 and noon, deep conductivity averaged 1,756 µS/cm against 342 measured. It passed the earlier pulse check but still carried over 17 times the measured salt signal at the last sample. Extending the restriction upward to 5 m cut late error to 2,432 µS/cm and made the earlier peaks worse. None of seven full trials qualified. We left both reserve periods unopened.
 
 ## Keansburg · Following the surge around Staten Island
 
