@@ -351,7 +351,7 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         callback = as_version if version else None
-        salt_start = None
+        run_options = {"region_dir": a.region}
         if stations := cfg["shadow"].get("salt_start"):
             from contextlib import closing
             from fdmr_store import Store
@@ -360,17 +360,16 @@ def main(argv: list[str] | None = None) -> int:
                 raise ValueError("a configured salt restart needs the observation store")
             issue = int(datetime.fromisoformat(reach["now"]).timestamp())
             with closing(Store(a.store)) as store:
-                salt_start = salt_inputs(store, stations, issue, int(time.time()))
+                run_options["salt_start"] = salt_inputs(store, stations, issue, int(time.time()))
         try:
-            result.update(run(cfg, a.runs / name, days, callback, region_dir=a.region, salt_start=salt_start))
+            result.update(run(cfg, a.runs / name, days, callback, **run_options))
         except DryCarriedRiver as exc:
             result.update(native_inflow=exc.reach, expanded_run_error=str(exc))
             print(f"shadow: {exc}. Restarting with the original boundary for {exc.reach}", flush=True)
         if "native_inflow" in result:
             # Restart from the original input, gates and inventory for the full
             # window. Never reuse the failed state or splice two solutions.
-            result.update(run(cfg, a.runs / name, days, callback, region_dir=a.region,
-                              native_inflow=result["native_inflow"], salt_start=salt_start))
+            result.update(run(cfg, a.runs / name, days, callback, native_inflow=result["native_inflow"], **run_options))
         result["ok"] = True
     except Exception as e:  # recorded, never raised: the cycle publishes as it would without the shadow
         traceback.print_exc()

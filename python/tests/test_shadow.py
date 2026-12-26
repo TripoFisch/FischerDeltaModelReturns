@@ -105,6 +105,35 @@ def test_only_a_declared_carried_river_can_trigger_a_full_restart(tmp_path, monk
     assert result["ok"] and result["native_inflow"] == "side" and result["expanded_run_error"] == str(err)
 
 
+def test_configured_restart_freezes_the_same_input_on_retry(tmp_path, monkeypatch):
+    from contextlib import closing
+    from types import SimpleNamespace
+    from fdmr_store import Store
+
+    rdir, pub = region(tmp_path)
+    with (rdir / "dsm2.toml").open("a", encoding="utf-8") as f:
+        f.write('salt_start = [{site="test", source="usgs"}]\n')
+    (pub / "reach.json").write_text(json.dumps(
+        {"id": "delta", "flow_source": "dsm2 run current", "now": "1970-01-02T06:00Z"}))
+    path = tmp_path / "store.sqlite"
+    with closing(Store(path)) as store:
+        rows = [SimpleNamespace(t=t, value=500., qualifier=None) for t in (18000, 108000, 108001)]
+        store.put_values("usgs", "test", "specific_conductance", "uS/cm", rows)
+
+    starts = []
+
+    def solve(*args, region_dir, salt_start, native_inflow=None):
+        starts.append(salt_start)
+        if not native_inflow:
+            raise shadow.DryCarriedRiver("side", "dry")
+        return {"seconds": {}}
+
+    monkeypatch.setattr(shadow, "run", solve)
+    assert shadow.main([str(rdir), str(tmp_path / "runs"), str(pub), "--store", str(path)]) == 0
+    assert len(starts) == 2 and starts[0] is starts[1]
+    assert starts[0]["readings"] == {"test": [(108000, 500.)]}
+
+
 def test_no_shadow_without_its_setting_or_for_a_hindcast(tmp_path):
     rdir, pub = region(tmp_path, days=None)
     (pub / "reach.json").write_text(json.dumps({"id": "delta", "flow_source": "dsm2 run R"}), encoding="utf-8")
