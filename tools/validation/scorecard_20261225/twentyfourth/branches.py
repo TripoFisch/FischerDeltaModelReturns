@@ -4,11 +4,9 @@ Inputs are a freshly constructed shadow_transport.Prepared and the matching
 DWR output. The output directory is an isolated, trusted replay workspace.
 """
 from contextlib import ExitStack
-from pathlib import Path
 import hashlib
 import json
 import pickle
-import time
 
 import numpy as np
 
