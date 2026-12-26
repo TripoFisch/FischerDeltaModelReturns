@@ -1,0 +1,221 @@
+"""Offline reproduction of all decisions. Requires only the standard library."""
+
+import json
+import os
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+os.environ.setdefault("FDMR_RESULTS", str(HERE / "evidence"))
+sys.path[1:1] = [
+    str(HERE.parent / x)
+    for x in (
+        "sixteenth",
+        "fifteenth",
+        "fourteenth",
+        "thirteenth",
+        "twelfth",
+        "eleventh",
+        "tenth",
+        "ninth",
+        "eighth",
+        "seventh",
+    )
+]
+from gates import OUT, read
+from verdict import verify
+
+from evaluate17 import score
+from period17 import NEW, OLD
+from wave_check17 import assess
+
+
+def check_reference(group, p, old):
+    assert read(f"{group}_current_{p}", HERE.parent / "sixteenth/evidence") == old, p
+
+
+def traces(group, r, p, old):
+    nl = group == "nl"
+    stats = r["scores" if nl else "all"]
+    field = "trace" if nl else "series"
+    data = r[field]
+    for name in set(stats) - {"gradient"}:
+        assert data[name]["observed"] == old[field][name]["observed"]
+        verify(data[name], stats[name])
+    if nl:
+        y, m = (data["lower"][k] for k in ("observed", "model"))
+        for a, b, i, j, top, est in r["tides"]:
+            assert max(y[a:b]) == y[i] == top and max(m[a:b]) == m[j] == est
+            assert y.index(top, a, b) == i and m.index(est, a, b) == j
+    else:
+        assert data["first"] == old[field]["first"] and data["interval"] == 900
+        if p == "flood":
+            for name in ("upper", "lower"):
+                for key in ("observed", "model"):
+                    assert data[name][key][-480:] == r["trace"][name][key]
+
+    def diff(k):
+        return [
+            a - b if a is not None and b is not None else None
+            for a, b in zip(data["lower"][k], data["upper"][k], strict=True)
+        ]
+
+    verify({k: diff(k) for k in ("observed", "model")}, stats["gradient"])
+
+
+def evaluate():
+    manifest = read("experiments", HERE)
+    result = {
+        "sandy": assess(),
+        "preferred": {"sandy": "unchanged"},
+        "rmse_order": ["original", "previous", "candidate"],
+    }
+    for group, region in (("nl", "rotterdam"), ("bay", "benicia")):
+        config = manifest[group]
+        method = config["selection"]
+        frozen = json.loads((HERE / "frozen.json").read_bytes())
+        assert config["reserved"] == (group in frozen)
+        reserved = NEW[group] if config["reserved"] else []
+        if reserved:
+            assert len(reserved) == 2 and frozen[group] == method
+        assert set(config["runs"][method]) == set(OLD[group] + reserved)
+        for p in OLD[group] + reserved:
+            old = read(f"{group}_current_{p}")
+            if p in OLD[group]:
+                check_reference(group, p, old)
+            for name in ("current", method):
+                traces(group, read(f"{group}_{name}_{p}"), p, old)
+        trials = result[group + "_trials"] = {}
+        for name, names in config["runs"].items():
+            if name in ("base", "current"):
+                continue
+            if name != method:
+                assert not set(names) & set(NEW[group])
+            full = set(OLD[group]) <= set(names)
+            v = score(group, name, partial=not full)
+            trials[name] = dict(
+                full=full,
+                development_periods=len(set(OLD[group]) & set(names)),
+                **{k: x for k, x in v.items() if k not in ("rows", "peaks", "timing")},
+            )
+        dev = score(group, method)
+        if not reserved:
+            # No new data should be opened after a failed development test.
+            assert dev["misses"] and not dev["qualified"]
+            assert all(t["misses"] for t in trials.values() if t["full"])
+            result[region + "_development"] = dev
+            result[region] = dev
+            result["preferred"][region] = "current"
+            continue
+        assert not dev["misses"]
+        result[region + "_development"] = dev
+        final = result[region] = score(group, method, extra=True)
+        assert all(p in final["rows"] for p in NEW[group])
+        assert final["comparisons"] == {"nl": 76, "bay": 66}[group]
+        if group == "nl":
+            assert final["overall"]["n"] > 237
+        result["preferred"][region] = method if final["qualified"] else "current"
+    assert all(
+        not rec["passed"]
+        for k, run in result["sandy"].items()
+        if "sandy" in k
+        for rec in run["nested"].values()
+    )
+    timing_checks(result)
+    return result
+
+
+def timing_checks(result):
+    comparison = result["rotterdam"]
+    assert comparison["comparisons"] == comparison["beats_original"] == 76
+    assert result["rotterdam_development"]["overall"]["n"] == 342
+    assert (
+        comparison["overall"]["n"] == 370 and comparison["groups"]["reserve"]["n"] == 28
+    )
+    assert comparison["returning"]["wins"] == 6
+    assert comparison["residual"]["minutes"] == [-30, -20]
+    from datetime import date, timedelta
+
+    from period17 import PLAN
+
+    screen = read("screen")
+    assert list(screen) == list(PLAN)[: len(screen)]
+    selected = []
+    dates = [
+        date.fromisoformat(read("nl_current_" + p)["start"][:10]) - timedelta(days=1)
+        for p in OLD["nl"]
+    ]
+    import period15
+    import period16
+
+    for name, plan in (("sixteenth", period16.PLAN), ("fifteenth", period15.PLAN)):
+        for k, v in read("screen", HERE.parent / name / "evidence").items():
+            if not v.get("overlap"):
+                dates.append(date.fromisoformat(plan[k]))
+    for p in screen:
+        start = PLAN[p]
+        overlaps = any(abs((d - date.fromisoformat(start)).days) < 10 for d in dates)
+        assert overlaps == screen[p].get("overlap", False)
+        if (
+            screen[p].get("deep_mean", float("inf")) < 11000
+            and min(screen[p].get("coverage", [0])) >= 0.9 * 1152
+        ):
+            selected.append(p)
+            dates.append(date.fromisoformat(start))
+    assert selected == NEW["nl"]
+    assert selected[-1] == list(screen)[-1]
+    full = [v for v in result["nl_trials"].values() if v["full"] and not v["misses"]]
+    best = min(
+        full, key=lambda v: (v["pooled"]["lower"]["rmse"][2], v["overall"]["mae"][1])
+    )
+    assert best["method"] == comparison["method"]
+    for p in OLD["nl"] + NEW["nl"]:
+        curve = read("nl_" + comparison["method"] + "_" + p)["transition"]
+        assert len(curve["length"]) == len(curve["salinity"]) == 1440
+        assert all(55 <= v <= 2640 for v in curve["length"])
+        diag = read("nl_" + comparison["method"] + "_" + p)["restoration"]
+        assert diag["steps"] == 1440 and diag["updates"] >= 0
+        assert max(diag["water"], diag["salt"]) < 1.0e-10
+    for _, _, mode in read("experiments", HERE)["transects"]:
+        h = read(f"transect_{mode}_flood")
+        assert h["index"] == list(range(9, 30)) and len(h["final"]) == 96
+        if mode in ("current", "jet-100"):
+            assert h == read(
+                f"transect_{mode}_flood", HERE.parent / "sixteenth/evidence"
+            )
+    for p in ["jan26", "feb22nl", *NEW["nl"]]:
+        for m in ("current", comparison["method"]):
+            col = read(f"column_{m}_{p}")
+            ref = read(f"nl_{m}_{p}")
+            assert col["start"] == ref["start"]
+            assert [r[-1] for r in col["rows"]] == ref["trace"]["lower"]["model"]
+    disabled = read("bay_jet-0_flood")
+    assert disabled.pop("entrainment") == {
+        "calls": 0,
+        "volume_m3": 0.0,
+        "salt_residual": 0.0,
+    }
+    assert dict(disabled, trial="bottleneck-all") == read("bay_bottleneck-all_flood")
+    errors = []
+    for name, periods in read("experiments", HERE)["bay"]["runs"].items():
+        for p in periods:
+            r = read(f"bay_{name}_{p}")
+            if name not in ("jet-0", "current", "bottleneck-all"):
+                d = r["entrainment"]
+                assert d["calls"] == 1728 and d["volume_m3"] >= 0
+                errors.append(d["salt_residual"])
+    assert max(errors) < 1e-10
+    result["max_exchange_error"] = max(errors)
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Enable assertions to verify this benchmark")
+    r = evaluate()
+    if "--save" in sys.argv:
+        (OUT / "decisions.json").write_text(
+            json.dumps(r, indent=2, allow_nan=False) + "\n", encoding="utf8"
+        )
+    else:
+        assert read("decisions") == r
+    print(r["preferred"])
