@@ -595,6 +595,12 @@ impl Block {
     /// Set additional drag for counterflow across the lowest interface.
     /// The default empty slice disables this experiment. The coefficient
     /// multiplies the same stress on each side of the interface.
+    ///
+    /// # Errors
+    ///
+    /// Returns `BlockError` if a nonempty slice does not have one value per
+    /// face or if any coefficient is negative or non-finite. The previous
+    /// settings are retained on error.
     pub fn set_reversal_drag(&mut self, coefficients: &[f64]) -> Result<(), BlockError> {
         if (!coefficients.is_empty() && coefficients.len() != self.faces.len())
             || coefficients.iter().any(|c| !c.is_finite() || *c < 0.0)
