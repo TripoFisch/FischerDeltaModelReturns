@@ -76,7 +76,7 @@
       {/if}
       <p class="sources">{#each card.links as [name, url]}{#if url.startsWith("https://")}<a href={url}>{name} ↗</a>{/if}{/each}</p>
     </details>
-    <p class="muted">Sturgeon {release} carries forward the 2.1.0 field tests. Smaller errors are better. N/A means we have no fair comparison for that question.</p>
+    <p class="muted">Sturgeon {release} · These tests replay past conditions. Smaller errors are better. N/A means we have no fair comparison for that question.</p>
   </section>
 {:else}
   <p class="muted">The release summary is unavailable here. <a href="/sturgeon/#section-bakeoff-release">See all nine model scorecards</a>.</p>

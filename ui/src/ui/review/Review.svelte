@@ -53,6 +53,14 @@
   const UNITS: Record<string, string> = { discharge: "m³/s", water_temperature: "°C", specific_conductance: "µS/cm", salinity: "psu", ssc: "mg/L" };
   const qName = (q: string) => t(`reading_${q}`) !== `reading_${q}` ? t(`reading_${q}`) : q === "ssc" ? t("review_ssc") : q;
 
+  async function scorecardFile() {
+    // A dated update can add tests after the release. During rollout or on
+    // an older mirror, retain the original release card for this region.
+    const root = "/sturgeon/scorecards/" + release;
+    const updated = await json<ScoreFile>(root + "-20261226.json");
+    return regionScore(updated, selected, release) ? updated : json<ScoreFile>(root + ".json");
+  }
+
   onMount(async () => {
     // The region first (from the address or the path), then only its own files.
     const blocks = await json<{ regions: Record<string, { name: string }> }>(own("blocks.json"));
@@ -64,7 +72,7 @@
       json<{ experiments: { name: string }[] }>(data("experiments/index.json")),
       json<{ regions: Record<string, RegionChecks> }>(own("validation.json")),
       json<EmulatorSkill>(data("validation/emulator.json")),
-      json<ScoreFile>("/sturgeon/scorecards/" + release + ".json"),
+      scorecardFile(),
       tidalRegions.has(selected) ? json<TidalReport>(data("validation/tidal-forecasts.json")) : null,
     ]);
     emulator = emu && Array.isArray(emu.groups) && emu.stations ? emu : null;
