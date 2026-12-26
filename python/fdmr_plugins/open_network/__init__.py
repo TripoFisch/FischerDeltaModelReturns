@@ -123,8 +123,8 @@ def load(region_dir: Path, name: str) -> tuple[dict, dict]:
 def sections_at(built: dict, start: int) -> dict:
     """Use one survey vintage for the entire run, including its warm-up.
 
-    The alternate table may change area and perimeter only. Keeping the
-    grid intact preserves junctions, station assignments and publication IDs.
+    The number and relative positions of sections must stay fixed. A
+    historical route can have a different length on that same grid.
     """
     from datetime import datetime
 
@@ -136,10 +136,24 @@ def sections_at(built: dict, start: int) -> dict:
             if when.tzinfo is None or when.utcoffset().total_seconds() != 0:
                 raise ValueError("section vintage must use UTC")
             prior = vintage["earlier"]
-            if [s["at_m"] for s in prior] != [s["at_m"] for s in c["sections"]]:
+            # If a former length is present, compare positions as fractions
+            # of each route. Never combine old areas with modern distances.
+            old = [s["at_m"] for s in prior]
+            new = [s["at_m"] for s in c["sections"]]
+            if "length_m" in vintage:
+                a, b = vintage["length_m"], c["length_m"]
+                if not (a > 0 and b > 0 and old and new and old[-1] == a and new[-1] == b):
+                    raise ValueError("invalid section vintage length")
+                old = [round(x / a, 8) for x in old]
+                new = [round(x / b, 8) for x in new]
+            if old != new:
                 raise ValueError("section vintages must share the same grid")
             if start < when.timestamp():
                 c = dict(c, sections=prior)
+                if "length_m" in vintage:
+                    c["length_m"] = vintage["length_m"]
+                    if "length_basis" in vintage:
+                        c["length_basis"] = vintage["length_basis"]
         selected.append(c)
     return dict(built, channels=selected)
 

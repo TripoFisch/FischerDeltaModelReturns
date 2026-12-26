@@ -74,7 +74,34 @@ def test_basin_record_does_not_persist_into_forecasts():
     )
     assert first == 0.0 and added[0] == 0.0
     vintage = [c for c in built["channels"] if "section_vintage" in c]
-    assert len(vintage) == 3
+    assert {c["id"] for c in vintage} == {
+        "wax-lake-outlet", "wax-to-bay", "atch-morg-basin", "atch-basin-cyp"
+    }
     for c in vintage:
         for sec in c["sections"]:
             assert all(np.all(np.diff(sec[k]) > 0) for k in ("z", "w", "p"))
+
+
+def test_fork_uses_consistent_storage_length_and_grid_in_each_vintage():
+    folder = Path(__file__).resolve().parents[2] / "regions" / "mississippi-atchafalaya"
+    _, built = op.load(folder, "tidal")
+    at = datetime.fromisoformat("2024-01-01T00:00Z").timestamp()
+
+    def channel(t, name):
+        return next(c for c in op.sections_at(built, t)["channels"] if c["id"] == name)
+
+    for t, distance in ((at - 1, 99896.5), (at, 59271.7)):
+        c = channel(t, "atch-basin-cyp")
+        assert c["length_m"] == distance
+        np.testing.assert_allclose([s["at_m"] for s in c["sections"]], np.linspace(0, distance, 11))
+    before = channel(at-1, "wax-to-bay")
+    after = channel(at, "wax-to-bay")
+    for s in after["sections"]:
+        z, w = np.array(s["z"]), np.array(s["w"])
+        a = np.r_[0, np.cumsum(np.diff(z) * (w[:-1] + w[1:]) / 2)]
+        assert np.all(np.diff(a * (a / s["p"]) ** (2/3)) > 0)
+    assert before["sections"][-1]["w"][-1] < after["sections"][-1]["w"][-1]
+    route = channel(at, "atch-basin-cyp")
+    route["section_vintage"]["earlier"][1]["at_m"] += 500
+    with pytest.raises(ValueError, match="grid"):
+        op.sections_at(built, at)

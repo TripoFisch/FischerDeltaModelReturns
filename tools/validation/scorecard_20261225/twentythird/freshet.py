@@ -8,11 +8,7 @@ from unittest.mock import patch
 import fetch
 
 EARLY = [date(2024, m, 5) for m in (2, 3, 5, 6, 8, 9, 11, 12)]
-LATE = [
-    date(y, m, 13) - timedelta(days=22)
-    for y in (2025, 2026)
-    for m in (4, 5, 6, 7)
-]
+LATE = [date(y, m, 13) - timedelta(days=22) for y in (2025, 2026) for m in (4, 5, 6, 7)]
 
 
 def urls():

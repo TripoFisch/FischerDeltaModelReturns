@@ -4,6 +4,8 @@
 
 ## Forecast checks on 26 December
 
+The [high-flow fork check](twentythird/README.md) tests the hydraulic length of the lake approach and parallel routes through the Wax Lake fan. It includes 98 previously unscored high-flow days.
+
 The [channel and clock audit](twentieth/README.md) records the route repairs, two hydraulic changes, the 2011 flood replay and the first four tidal forecast comparisons. These checks do not change the historical grades.
 
 The [Atchafalaya outlet check](twentyfirst/README.md) covers the Wax Lake section and steady start selected on December 26. It compares both outlets, total flow, water levels and the daily split. The older route audit describes the files before this hydraulic update.
