@@ -2596,6 +2596,21 @@ impl PyLayered {
         self.block.ri_braked_exchange()
     }
 
+    /// Adjust the longitudinal dispersion length between forcing intervals.
+    fn set_dispersion_length(&mut self, metres: f64) -> PyResult<()> {
+        if !metres.is_finite() || metres < 0.0 {
+            return Err(PyValueError::new_err("expected a finite nonnegative length"));
+        }
+        self.block.params.dispersion = metres;
+        Ok(())
+    }
+
+    fn set_reversal_drag(&mut self, coefficients: Vec<f64>) -> PyResult<()> {
+        self.block
+            .set_reversal_drag(&coefficients)
+            .map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
     fn set_face_surface_keel(&mut self, face: usize, draft_m: f64, porosity: f64) -> PyResult<()> {
         self.block
             .set_face_surface_keel(face, draft_m, porosity)

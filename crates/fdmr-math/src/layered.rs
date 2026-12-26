@@ -396,6 +396,8 @@ pub struct Block {
     tracer: Vec<Vec<f64>>,
     ri_alpha_exch: f64,
     ri_beta_ent: f64,
+    // Optional additional bottom-interface stress in two-way flow.
+    reversal_drag: Vec<f64>,
     min_substep_s: f64,
     face_keels: Vec<(f64, f64)>,
     /// Enable pure map-derived tidally symmetric bend and constriction/expansion form drag.
@@ -560,6 +562,7 @@ impl Block {
             tracer: vec![vec![0.0; n]; nc],
             ri_alpha_exch: 0.0,
             ri_beta_ent: 0.0,
+            reversal_drag: Vec::new(),
             min_substep_s: 0.0,
             face_keels: vec![(0.0, 1.0); nf],
             geom_form_drag: false,
@@ -587,6 +590,21 @@ impl Block {
     pub fn set_ri_damping(&mut self, alpha_exch: f64, beta_ent: f64) {
         self.ri_alpha_exch = alpha_exch.max(0.0);
         self.ri_beta_ent = beta_ent.max(0.0);
+    }
+
+    /// Set additional drag for counterflow across the lowest interface.
+    /// The default empty slice disables this experiment. The coefficient
+    /// multiplies the same stress on each side of the interface.
+    pub fn set_reversal_drag(&mut self, coefficients: &[f64]) -> Result<(), BlockError> {
+        if (!coefficients.is_empty() && coefficients.len() != self.faces.len())
+            || coefficients.iter().any(|c| !c.is_finite() || *c < 0.0)
+        {
+            return Err(BlockError(
+                "expected one nonnegative finite drag per face or an empty list".into(),
+            ));
+        }
+        self.reversal_drag = coefficients.to_vec();
+        Ok(())
     }
 
     /// Configure minimum internal substep floor in seconds (`0.0` = unbounded legacy subcycling).
@@ -1547,7 +1565,17 @@ impl Block {
                 let du = (self.u[fi][k] - self.u[fi][k + 1]).abs();
                 let ak = a_face[k].max(H_MIN * width);
                 let ak1 = a_face[k + 1].max(H_MIN * width);
-                let ci = p.interfacial * du * bi;
+                let mut ci = p.interfacial * du * bi;
+                if !self.reversal_drag.is_empty() && k + 2 == n {
+                    let u = self.u[fi][k];
+                    let v = self.u[fi][k + 1];
+                    if u * v < 0.0 {
+                        // Fade to zero at either slack. The factor is bounded
+                        // by one and invariant under reversing the face.
+                        let opposition = -4.0 * u * v / (du * du + 1e-12);
+                        ci += self.reversal_drag[fi] * opposition * du * bi;
+                    }
+                }
                 // Consistent Richardson-braked and donor-volume-bounded momentum entrainment:
                 // matches the exact water/salt entrainment closure so entrained momentum never
                 // uses an undamped coefficient when vertical mass entrainment is Ri-suppressed.
