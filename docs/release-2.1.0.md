@@ -8,6 +8,7 @@ This release records the nine-region model and 18 rounds of validation as a repr
 
 - River paths follow mapped bends while preserving the distances used by the solver. Tidal joins handle reversed channel directions. Updated routing reconnects the Dutch shelf, corrects river entries and keeps mesh and river motion consistent during playback.
 - The Columbia, lower Mississippi and Zeeland work includes fixes for friction, channel placement and barrier behavior. A shoreline can still differ from the hydraulic geometry. The viewer reports unsupported geometry.
+- Newark Bay now counts the fairway and lateral shoals once. The revised fairway occupies 10.332 km² of the 15.8 km² footprint and the remaining 5.468 km² supplies lateral storage.
 - Puget Sound publishes separate one-, two- and three-hour water-level estimates at Seattle, Tacoma and Bremerton. The estimates use fresh gauge data. They do not replace the circulation fields.
 - Prior published forecast cycles keep their original release and source fingerprint. Each region updates on its own schedule.
 

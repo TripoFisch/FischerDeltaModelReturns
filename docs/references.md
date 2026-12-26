@@ -4147,7 +4147,7 @@ Used in:
 - `regions/ny-harbor/tidal.toml:625`: top = 6.5          # upper Hudson freshet bankfull ceiling on NAVD88, m (ref:ncei_cudem)
 - `regions/ny-harbor/tidal.toml:633`: area_m2 = 36261000   # 51.0 km2 open Jamaica Bay water less 14.739 km2 Rockaway Inlet fairway = 36.261 km2 net (ref:ncei_cudem)
 - `regions/ny-harbor/tidal.toml:634`: bed = -2.4           # mean intertidal/subtidal lagoon bed on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:641`: area_m2 = 5630000    # 15.8 km2 Newark Bay + port slips less 10.170 km2 modeled fairway = 5.630 km2 net (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:641`: area_m2 = 5468260    # 15.8 km2 Newark Bay + port slips less 10.331740 km2 fairway at +0.50 m NAVD88 (ref:ncei_cudem)
 - `regions/ny-harbor/tidal.toml:642`: bed = -3.8           # lateral shoal & slip mean bed on NAVD88, m (ref:ncei_cudem)
 - `regions/ny-harbor/tidal.toml:650`: bed = -0.9           # shallow tidal marsh/creek bed on NAVD88, m (ref:ncei_cudem)
 - `regions/ny-harbor/tidal.toml:657`: area_m2 = 7400000    # net lateral pier basins and Gowanus/Morris Canal slips off Upper Bay, m2 (ref:ncei_cudem)

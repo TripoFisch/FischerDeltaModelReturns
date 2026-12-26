@@ -22,10 +22,12 @@ def test_the_live_regions_are_staggered_and_each_has_a_schedule():
     s = schedule.schedules(REGIONS)
     assert {"sf-bay-delta", "rhine-meuse"} <= set(s)
     assert schedule.clashes(s) == []
-    # The Bay-Delta's hourly cycle skips the hours its 6-hourly one does the same work in (#86).
-    bay = s["sf-bay-delta"]
-    assert set(bay["hourly"]["hours"]) & set(bay["full"]["hours"]) == set()
-    assert len(bay["hourly"]["hours"]) + len(bay["full"]["hours"]) == 24
+    # Full and nightly cycles replace the hourly run in their own slots (#86).
+    assert s["sf-bay-delta"]["full"]["hours"] == [0, 6, 12, 18]
+    assert s["sf-bay-delta"]["nightly"]["hours"] == [8]
+    for region, cycles in s.items():
+        hours = [hour for cycle in cycles.values() for hour in cycle["hours"]]
+        assert sorted(hours) == list(range(24)), region
 
 
 def test_hours_skips_and_minutes_are_checked(tmp_path):

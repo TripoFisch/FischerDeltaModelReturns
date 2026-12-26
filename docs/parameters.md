@@ -1179,7 +1179,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [634](../regions/ny-harbor/tidal.toml#L634) | `pools[1]`<br>`bed` | `-2.4` | mean intertidal/subtidal lagoon bed on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
 | [635](../regions/ny-harbor/tidal.toml#L635) | `pools[1]`<br>`opening_m2` | `8000` | wide Grassy Bay / North & Beach Channel mouths, m2 (FDMR's choice) |
 | | **`pools[2]`** | | See the note on `pools[1]`. |
-| [641](../regions/ny-harbor/tidal.toml#L641) | `pools[2]`<br>`area_m2` | `5630000` | 15.8 km2 Newark Bay + port slips less 10.170 km2 modeled fairway = 5.630 km2 net ([ncei_cudem](references.md#ncei_cudem)) |
+| [641](../regions/ny-harbor/tidal.toml#L641) | `pools[2]`<br>`area_m2` | `5468260` | 15.8 km2 Newark Bay + port slips less 10.331740 km2 fairway at +0.50 m NAVD88 ([ncei_cudem](references.md#ncei_cudem)) |
 | [642](../regions/ny-harbor/tidal.toml#L642) | `pools[2]`<br>`bed` | `-3.8` | lateral shoal & slip mean bed on NAVD88, m ([ncei_cudem](references.md#ncei_cudem)) |
 | [643](../regions/ny-harbor/tidal.toml#L643) | `pools[2]`<br>`opening_m2` | `5000` | lateral exchange opening across dredged fairway edge, m2 (FDMR's choice) |
 | | **`pools[3]`** | | See the note on `pools[1]`. |
