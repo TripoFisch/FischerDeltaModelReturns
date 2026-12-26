@@ -10,6 +10,9 @@ dt_s = 300.0
 theta = 0.60
 manning = 0.025
 top = 14.0
+# Fill the basin at its initial inflow and sea level before the tidal run.
+# Only this ungated component is equilibrated. No prescribed outlet ratio.
+steady_from = "simmesport"
 
 [salt]
 dispersion_m = 600.0
@@ -236,6 +239,8 @@ coords = [[-91.36, 29.96]]
 from = "atchafalaya-basin"
 to = "cypress-island"
 
+# This reach and wax-to-bay share the survey section at Calumet.
+# See tools/validation/scorecard_20261225/twentyfirst for the taper and tests.
 [[channels]]
 id = "wax-lake-outlet"
 display_width_m = 320

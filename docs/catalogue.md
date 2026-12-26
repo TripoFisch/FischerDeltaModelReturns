@@ -807,6 +807,10 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/scorecard_20261225/twelfth/protocol.md`](../tools/validation/scorecard_20261225/twelfth/protocol.md)
 - [`tools/validation/scorecard_20261225/twentieth/README.md`](../tools/validation/scorecard_20261225/twentieth/README.md)
 - [`tools/validation/scorecard_20261225/twentieth/protocol.md`](../tools/validation/scorecard_20261225/twentieth/protocol.md)
+- [`tools/validation/scorecard_20261225/twentyfirst/README.md`](../tools/validation/scorecard_20261225/twentyfirst/README.md)
+- [`tools/validation/scorecard_20261225/twentyfirst/protocol.md`](../tools/validation/scorecard_20261225/twentyfirst/protocol.md)
+- [`tools/validation/scorecard_20261225/twentyfirst/scope.md`](../tools/validation/scorecard_20261225/twentyfirst/scope.md)
+- [`tools/validation/scorecard_20261225/twentyfirst/selection.md`](../tools/validation/scorecard_20261225/twentyfirst/selection.md)
 
 ## Validation archive / seamless_day1to14_hefs_csanady_ensembles_c25_20261208
 

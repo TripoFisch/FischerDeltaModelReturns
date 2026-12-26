@@ -36,7 +36,9 @@ datum, times in seconds since 1970 UTC, the network and run of
   The solver's elements are the pools, then the gates.
 - **The start**: every node and point at the mean of the set levels over the
   first day, at rest, each set level eased in from there over its first
-  EASE_S; the run's first `spin_up_s` settle it and are not judged.
+  EASE_S. Optional `steady_from` selects an ungated inflow's connected
+  component for equilibration at its initial discharge (`initial`).
+  The run's first `spin_up_s` settle it and are not judged.
 - **Intakes** (#195): where water is taken in for drinking or for the
   land, placed as stations are; with salt, the run gives each one's
   concentration (`intakes_c`), what is asked of an intake at risk of salt.
@@ -243,6 +245,7 @@ def drive(region_dir: Path, name: str, series, start: int, steps: int, manning: 
         return np.interp(times.astype(float), hr_times, q_tot)
 
     stage, inflow = [], []
+    first_flow = {}
     for j in cfg["junctions"]:
         if "stage" in j:
             stage.append((node[j["id"]], get(j["stage"], "water_level")[1:].tolist()))
@@ -251,6 +254,7 @@ def drive(region_dir: Path, name: str, series, start: int, steps: int, manning: 
                 float(src.get("scale", 1.0)) * (get_catchment_runoff(src) if "catchment" in src else get(src, "discharge"))
                 for src in inflows(j)
             )
+            first_flow[node[j["id"]]] = float(q[0])
             inflow.append((node[j["id"]], (theta * q[1:] + (1 - theta) * q[:-1]).tolist()))
     notes.insert(0, f"levels set at {len(stage)} junctions and river discharges at {len(inflow)}, from their stations' readings")
 
@@ -313,6 +317,16 @@ def drive(region_dir: Path, name: str, series, start: int, steps: int, manning: 
     net = Network(len(junctions), channels, pools, [], junctions, [c["id"] for c in built["channels"]],
                   [p["id"] for p in built.get("pools", [])], [g.id for g in gates])
     run = Run(int(start), dt, steps, theta, stage, inflow, [], (node_z0, chan_init, el_init))
+
+    if "steady_from" in net_cfg:
+        from .initial import equilibrate
+
+        head = net_cfg["steady_from"]
+        if head not in node or node[head] not in first_flow:
+            raise ValueError(f"steady_from must name an inflow junction: {head}")
+        members = [j for j in range(len(node)) if _find(j) == _find(node[head])]
+        days = equilibrate(net, run, gates, members, first_flow)
+        notes.append(f"{head} component initialized at steady flow after {days} days of constant boundary forcing")
 
     stations, along = {}, {}
     for s in cfg.get("stations", []):
