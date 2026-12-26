@@ -30,8 +30,8 @@ test("daily summary separates units, source, date and availability",()=>{
     {...record,point:2,rmse:2}
   ]);
   assert.deepEqual(summary,[
-    {parameter:"discharge",count:2,days:2,stations:1,error:2,compared:1,wins:1,ties:0},
-    {parameter:"water_temperature",count:1,days:1,stations:1,error:2,compared:1,wins:0,ties:1}
+    {parameter:"discharge",count:2,days:2,stations:1,names:["Flow"],heldFlow:false,error:2,compared:1,wins:1,ties:0},
+    {parameter:"water_temperature",count:1,days:1,stations:1,names:["Temperature"],heldFlow:false,error:2,compared:1,wins:0,ties:1}
   ]);
 });
 
@@ -57,4 +57,18 @@ test("model comparisons require both centered errors on the matching station rec
   const rows=levelChecks({region:"columbia",reaches:[{station_checks:[check,second]}]},"columbia");
   assert.equal(rows[0].comparison?.ours_rmse_tide_m,.09);
   assert.equal(rows[1].comparison,null);
+});
+
+test("identify the scored tributary and only its declared last-reading policy",()=>{
+  const run={region:archive.region,reaches:[{assumptions:[
+    {input:"usgs a discharge (main)",how:"held at its last value"},
+  ]}]};
+  const result=nextDay(archive,[record],run)[0];
+  assert.equal(result.heldFlow,true);
+  assert.deepEqual(result.names,["Flow"]);
+  assert.equal(nextDay(archive,[record],{...run,region:"other"})[0].heldFlow,false);
+  const two={...archive,points:[...archive.points,{...archive.points[0],site:"d",name:"Creek"}]};
+  const both=nextDay(two,[record,{...record,point:3}],run)[0];
+  assert.equal(both.heldFlow,false);
+  assert.deepEqual(both.names,["Creek","Flow"]);
 });

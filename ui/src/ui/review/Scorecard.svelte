@@ -16,7 +16,7 @@
   const median = $derived(checks.length ? (checks[Math.floor(checks.length/2)].error +
     checks[Math.floor((checks.length-1)/2)].error)/2 : null);
   const rivals = $derived(checks.filter(r=>r.comparison !== null));
-  const days = $derived(forecasts ? nextDay(forecasts,rows) : []);
+  const days = $derived(forecasts ? nextDay(forecasts,rows,run) : []);
   const primary = $derived(card?.history[0]);
   const known: Record<string,[string,string]> = {
     discharge: ["River flow","m³/s"], specific_conductance: ["Electrical conductivity","µS/cm"],
@@ -137,7 +137,17 @@
       <tbody>
         {#each days as row}
           <tr>
-            <td>{seriesName(row.parameter)}</td>
+            <td>
+              {seriesName(row.parameter)}
+              {#if row.stations <= 2}
+                {#each row.names as name}<span class="gauge">{name}</span>{/each}
+              {:else}
+                <details class="gauges">
+                  <summary>Which stations?</summary>
+                  {#each row.names as name}<span class="gauge">{name}</span>{/each}
+                </details>
+              {/if}
+            </td>
             <td>{row.stations} {row.stations===1?"station":"stations"} · {row.days} {row.days===1?"day":"days"}</td>
             <td>{row.error.toLocaleString("en-US",{maximumSignificantDigits:3})} {known[row.parameter]?.[1] ?? ""}</td>
             <td>{row.compared ? row.wins.toLocaleString("en-US")+" of "+row.compared.toLocaleString("en-US") : "N/A"}{row.ties ? " ("+row.ties+" tied)" : ""}</td>
@@ -145,6 +155,9 @@
         {/each}
       </tbody>
     </table>
+    {#if days.some(row => row.heldFlow)}
+      <p>The current run holds the last measured flow steady at the river gauges listed here. That can produce ties with the no-change forecast. Earlier runs may have used different settings.</p>
+    {/if}
     <p class="muted">Each comparison covers one station on one day. We count wins only on matching readings. A calendar day can include different forecast times. Daily and map errors use root mean square error, which gives larger misses more weight.</p>
   {:else if !rows.length && forecasts.rows.length && forecasts.points.some(p=>p.source==="ispra" && p.parameter==="discharge")}
     <p><strong>N/A · No measured river flow.</strong> This archive estimates past flow from rainfall. Comparing forecasts with those estimates would not tell us how close they were to a gauge.</p>
@@ -172,6 +185,8 @@
   th{background:#e0ece8;color:#1a4036;font-weight:600}
   caption,td:first-child,th:first-child{text-align:left}
   caption{font-weight:600;margin:.5rem 0}
+  .gauge{display:block;color:var(--page-ink-muted);font-size:.92em;margin-top:.22rem}
+  .gauges{margin:.22rem 0 0;font-size:.94em;max-width:26rem;overflow-wrap:anywhere}
   .sources{display:flex;gap:.7rem;flex-wrap:wrap}
   a{color:var(--page-link)}
   @media(max-width:860px){.questions{grid-template-columns:1fr;gap:.6rem}}

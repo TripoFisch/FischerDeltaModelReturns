@@ -27,7 +27,7 @@ export interface RunChecks {
   region?: string;
   release?: string;
   cycle?: string;
-  reaches?: { station_checks?: LevelCheck[] }[];
+  reaches?: { station_checks?: LevelCheck[]; assumptions?: {input?: string; how?: string}[] }[];
 }
 
 // Only the verified tidal boundaries in the 2.1.1 region files. The Venice
@@ -79,10 +79,15 @@ export function measuredRows(f: Forecasts, data: Row[]) {
 
 // Rows group predictions by UTC issue and target dates. A difference of one
 // calendar date does not imply 24 hours of lead. Use complete target dates.
-export function nextDay(f: Forecasts, data: Row[]) {
+export function nextDay(f: Forecasts, data: Row[], run?: RunChecks | null) {
   const end = new Date(f.generated*1000);
   if (!Number.isFinite(end.getTime())) return [];
   const today = end.toISOString().slice(0,10);
+  // Only describe the current run when it explicitly declares this policy
+  // at the same gauge. Earlier issues in the archive can use other settings.
+  const held = new Set(run && run.region === f.region && Array.isArray(run.reaches) ?
+    run.reaches.flatMap(reach => reach.assumptions ?? [])
+      .filter(a => a.how?.startsWith("held at its last value")).map(a => a.input) : []);
   const groups = new Map<string, Row[]>();
   for (const r of measuredRows(f,data)) {
     if (r.kind !== "live" || r.lead_days !== 1 || r.target_day >= today ||
@@ -100,8 +105,12 @@ export function nextDay(f: Forecasts, data: Row[]) {
     const sorted = group.map(r => r.rmse!).sort((a,b)=>a-b);
     const i = Math.floor(sorted.length/2);
     const dates = new Set(group.map(r => r.target_day));
+    const points = [...new Set(group.map(r => r.point))].map(id => f.points[id]);
+    const names = points.map(p => p.name || p.site).sort();
+    const heldFlow = parameter === "discharge" && points.every(p =>
+      held.has([p.source, p.site, "discharge (main)"].join(" ")));
     return { parameter, count: group.length, days: dates.size,
-      stations: new Set(group.map(r => r.point)).size,
+      stations: points.length, names, heldFlow,
       error: sorted.length%2 ? sorted[i] : (sorted[i-1]+sorted[i])/2,
       compared: matched.length, wins: matched.filter(r=>r.rmse! < r.persistence_rmse!).length,
       ties: matched.filter(r=>r.rmse === r.persistence_rmse).length };
