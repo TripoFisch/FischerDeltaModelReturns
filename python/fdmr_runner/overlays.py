@@ -109,6 +109,26 @@ class NetworkValues:
             best = min(best, (off, k))
         return best[1], best[0] / 1000
 
+    def station_channel(self, station: dict) -> tuple[int, float]:
+        """Respect the documented side of a gate, retaining the distance test.
+
+        Channel ids are stable across versions. Array offsets can change.
+        A missing or handed-off channel must not move the station to another
+        water body simply because its centreline happens to pass closer.
+        """
+        target = station.get("model_channel")
+        if target is None:
+            return self.channel_near(station["lon"], station["lat"])
+        if target["reach"] == self.reach:
+            for i, element in enumerate(self.geo.get("elements", [])):
+                if element["id"] != target["id"] or i in self.skip:
+                    continue
+                line = self.geo["lines"][i]
+                if line:
+                    point = (station["lon"], station["lat"])
+                    return i, fdmr_geo.nearest_on_line([tuple(p) for p in line], point)[2] / 1000
+        return -1, math.inf
+
     def at(self, field: str, channel: int, t: int) -> float | None:
         """The field in a channel at time t, linear between steps; None outside."""
         if field not in self.data or self.t0 is None:
@@ -259,7 +279,7 @@ def stations(cfg: dict, cdir: Path, index: dict, store: Store, now: int, lookups
         readings = {}
         near = None
         for lk in lookups:
-            c, d = lk.channel_near(st["lon"], st["lat"])
+            c, d = lk.station_channel(st)
             if d <= MODEL_NEAR_KM and (near is None or d < near[2]):
                 near = (lk, c, d)
         for p, field in SHOWN.items():

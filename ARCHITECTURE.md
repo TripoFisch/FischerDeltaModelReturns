@@ -4,6 +4,21 @@ Sturgeon publishes time-varying water fields. A visitor's browser turns those fi
 
 This guide follows the [v2.1.1 source](docs/release-2.1.1.md). See [what the live model covers](docs/current-model.md), the [complete documentation](docs/README.md) and the [maintenance review](docs/quality/code-review-2.1.md). A change in this checkout reaches the public site only after deployment.
 
+## Delta map and comparison archive
+
+The public Bay–Delta map and editor read `current/versions/ours`. Each
+full cycle computes both the DSM2 reference and Sturgeon. The latter
+uses the gate rules and starts with the reference water, then solves
+flow and transports conductivity on its own network. The publisher
+samples both ends of each channel on UTC quarter hours. A missing
+Sturgeon version does not authorize substituting the reference on the map.
+
+The [version contract](docs/format.md#model-versions-172) keeps the
+reference under `live` and the main solver under `live:ours` for
+historical comparisons. A changed river boundary gets a distinct series.
+Gauge matching respects documented channel ids near gates and the
+existing spatial and ownership checks for both solvers.
+
 ## Follow a forecast
 
 ```mermaid

@@ -3335,14 +3335,14 @@ Every number the model is set with: in each region's settings and among the mode
 | | **`isohalines[2]`** | | X2 as Jassby et al. 1995 define it ([jassby1995](references.md#jassby1995)): where the tidally averaged salinity near the bed falls to 2 psu (issue #111). From the Bay mesh's bed layer (its bottom third, bay.toml [layers]), at the mesh nodes along X2's own axis above, wherever the axis runs in the mesh's water (Martinez to the cut east of Collinsville; past that the network's). Published beside X2 with its mean difference from it: DWR's threshold is surface conductance, so the two differ by the salt wedge. |
 | [56](../regions/sf-bay-delta/overlays.toml#L56) | `isohalines[2]`<br>`threshold` | `2.0` | psu |
 | | **`satellite_temperature`** | | Water temperature seen from orbit (issue #8): NASA's ECOSTRESS on the space station, 70 m pixels, collection ECO_L2T_LSTE version 003 (layer WST) from NASA LP DAAC, downloaded with an Earthdata login token. Passes found over the box (west, south, east, north: the rivers from their dams, the Delta and the Bay) and kept `days`; the water pixels are kept in `cache` beside the store. Checked 26 Nov 2026: tiles over the Delta from the 20th and 21st. |
-| [778](../regions/sf-bay-delta/overlays.toml#L778) | `satellite_temperature`<br>`days` | `14` |  |
+| [781](../regions/sf-bay-delta/overlays.toml#L781) | `satellite_temperature`<br>`days` | `14` |  |
 | | **`water_extent`** | | Where the water is, from Sentinel-1 radar (issues #14 and #15; fdmr_runner.water_extent): NASA JPL's OPERA DSWx-S1 water maps, 30 m, every few days, kept `days`, and the same season (`baseline_window_days` either side of the date) in each of the last `baseline_years` years. Per box and pass: water seen, and new water (water where, in that same season of earlier years, at least `min_prior` passes saw it water less than `new_below` of the time), in patches of at least `min_patch_km2`. Fields and islands are flooded on purpose every winter (first tried on 26 Nov 2026 against the dry autumn alone, the Sutter box's winter flooding, 12 to 93 km2 of water from October, all looked new), so only water the same season has not had is a sign of a breach or a flood. The bypass boxes are drawn round the Yolo Bypass (Fremont Weir to Rio Vista's latitude) and the Sutter Bypass (Tisdale Weir to Fremont Weir), so they take in the fields beside them too. |
-| [941](../regions/sf-bay-delta/overlays.toml#L941) | `water_extent`<br>`days` | `60` |  |
-| [942](../regions/sf-bay-delta/overlays.toml#L942) | `water_extent`<br>`new_below` | `0.2` |  |
-| [943](../regions/sf-bay-delta/overlays.toml#L943) | `water_extent`<br>`min_prior` | `3` |  |
-| [944](../regions/sf-bay-delta/overlays.toml#L944) | `water_extent`<br>`min_patch_km2` | `0.5` |  |
-| [945](../regions/sf-bay-delta/overlays.toml#L945) | `water_extent`<br>`baseline_years` | `2` |  |
-| [946](../regions/sf-bay-delta/overlays.toml#L946) | `water_extent`<br>`baseline_window_days` | `30` |  |
+| [944](../regions/sf-bay-delta/overlays.toml#L944) | `water_extent`<br>`days` | `60` |  |
+| [945](../regions/sf-bay-delta/overlays.toml#L945) | `water_extent`<br>`new_below` | `0.2` |  |
+| [946](../regions/sf-bay-delta/overlays.toml#L946) | `water_extent`<br>`min_prior` | `3` |  |
+| [947](../regions/sf-bay-delta/overlays.toml#L947) | `water_extent`<br>`min_patch_km2` | `0.5` |  |
+| [948](../regions/sf-bay-delta/overlays.toml#L948) | `water_extent`<br>`baseline_years` | `2` |  |
+| [949](../regions/sf-bay-delta/overlays.toml#L949) | `water_extent`<br>`baseline_window_days` | `30` |  |
 
 ### places.toml
 
@@ -4055,9 +4055,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/overlays.py:65](../python/fdmr_runner/overlays.py#L65) | `MIN_CHECK_READINGS` | `24` | a station's check against the model needs this many readings, a day's hourly (FDMR's choice) |
 | [python/fdmr_runner/overlays.py:66](../python/fdmr_runner/overlays.py#L66) | `GATE_DAYS` | `3` | a gate's state is read from its flow over the last this many days (FDMR's choice) |
 | [python/fdmr_runner/overlays.py:67](../python/fdmr_runner/overlays.py#L67) | `DAILY_AGE_DAYS` | `3` | a daily value is posted the day after: one this many days old still counts as latest (FDMR's choice) |
-| [python/fdmr_runner/overlays.py:300](../python/fdmr_runner/overlays.py#L300) | `RESIDUAL_DAYS` | `7` | days of hourly tide residual summarised (FDMR's choice) |
-| [python/fdmr_runner/overlays.py:301](../python/fdmr_runner/overlays.py#L301) | `SLOW_DAYS` | `30` | the residual's slow part: the ocean's state, river set-up and the datum's age |
-| [python/fdmr_runner/overlays.py:302](../python/fdmr_runner/overlays.py#L302) | `MIN_SLOW_DAYS` | `20` | the slow part is given only with at least this many days of hourly residual (FDMR's choice) |
+| [python/fdmr_runner/overlays.py:320](../python/fdmr_runner/overlays.py#L320) | `RESIDUAL_DAYS` | `7` | days of hourly tide residual summarised (FDMR's choice) |
+| [python/fdmr_runner/overlays.py:321](../python/fdmr_runner/overlays.py#L321) | `SLOW_DAYS` | `30` | the residual's slow part: the ocean's state, river set-up and the datum's age |
+| [python/fdmr_runner/overlays.py:322](../python/fdmr_runner/overlays.py#L322) | `MIN_SLOW_DAYS` | `20` | the slow part is given only with at least this many days of hourly residual (FDMR's choice) |
 | [python/fdmr_runner/pool_water.py:39](../python/fdmr_runner/pool_water.py#L39) | `POINT_SPACING_M` | `60.0` | one point per 60 m x 60 m: dots on water, never more than the eye resolves |
 | [python/fdmr_runner/pool_water.py:40](../python/fdmr_runner/pool_water.py#L40) | `MAX_POINTS` | `1500` | per pool: plenty for the particles a pool holds (8 per km2, worker.ts) |
 | [python/fdmr_runner/pool_water.py:42](../python/fdmr_runner/pool_water.py#L42) | `OUTLINE_TOLERANCE_M` | `15.0` | an outline's simplified line keeps within this of the source's |

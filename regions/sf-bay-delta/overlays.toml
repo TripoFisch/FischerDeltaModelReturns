@@ -197,6 +197,9 @@ duration = "H"
 [[stations]]
 site = "MSL"
 name = "Montezuma Slough at Roaring River"
+# dsm2.toml station register, channel 512 at 7,134 ft. The closest line
+# is 529 inside the gated Roaring River intake, across the gate at node 418.
+model_channel = { reach = "delta", id = 512 }
 lat = 38.0934
 lon = -121.8872
 duration = "H"

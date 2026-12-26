@@ -180,7 +180,7 @@ def check_points(region_dir: Path, cdir: Path, index: dict, store: Store) -> lis
     for st in ocfg.get("stations", []):
         near = None
         for lk in lookups:
-            c, d = lk.channel_near(st["lon"], st["lat"])
+            c, d = lk.station_channel(st)
             if d <= MODEL_NEAR_KM and (near is None or d < near[2]):
                 near = (lk, c, d)
         if not near:

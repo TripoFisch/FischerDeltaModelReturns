@@ -889,8 +889,11 @@
       } else error = r.message;
     });
     try {
-      // The main reach: the cycle's first river-routing reach (the publisher's own choice).
-      let index = (await fetch(`${cycle}/index.json`, { cache: "no-store" }).then((r) => r.json())) as Index;
+      const response = await fetch(`${cycle}/index.json`, { cache: "no-store" });
+      if (solverOnly(region) && !response.ok) {
+        throw new Error("The Sturgeon Delta run is unavailable. The map will not switch to DSM2.");
+      }
+      let index = await response.json() as Index;
       // The model version shown (#172): asked for, remembered, else the region's default (versions.ts).
       requireSolver(region, index);
       if (!solverOnly(region) && !whatifId && index.versions?.list?.length) {

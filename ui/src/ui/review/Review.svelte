@@ -57,6 +57,8 @@
     // A dated update can add tests after the release. During rollout or on
     // an older mirror, retain the original release card for this region.
     const root = "/sturgeon/scorecards/" + release;
+    const corrected = await json<ScoreFile>(root + "-20261226d.json");
+    if (regionScore(corrected, selected, release)?.report) return corrected;
     const report = await json<ScoreFile>(root + "-20261226c.json");
     if (regionScore(report, selected, release)?.report) return report;
     const updated = await json<ScoreFile>(root + "-20261226b.json");

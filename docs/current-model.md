@@ -1,12 +1,31 @@
 # What this version actually models
 
+## Public map and evidence update, 26 December 2026
+
+The [regional report cards](https://tripofisch.com/sturgeon/#section-bakeoff-release)
+show gauge counts, error by quantity, matched model comparisons and version
+history. The [Bay–Delta page](https://tripofisch.com/sturgeon/bay-delta/validation/?region=sf-bay-delta)
+compares the Sturgeon Delta solver with DSM2. A smaller error on one
+measurement does not establish better forecasts throughout the network.
+
+The public Delta map uses only Sturgeon water, including the computed
+channel elevations. DSM2 still initializes the solver, drives canal and
+Bay boundary inputs and supplies an independent calculation for comparison.
+The comparison shares initial conditions and inputs. Delta temperature
+and sediment have no Sturgeon fields yet. NOAA supplies the Bay and
+offshore currents. Copernicus supplies the sea off the Rhine–Meuse.
+The other eight tidal networks all use Sturgeon. See the
+[publication policy](format.md#model-versions-172) and
+[high-flow fork evidence](../tools/validation/scorecard_20261225/twentythird/README.md).
+The dated release sections below describe those earlier checkpoints.
+
 ## Sturgeon 2.1.1, 26 December 2026
 
 This [maintenance release](release-2.1.1.md) changes packaging, the viewer and release scenarios at river splits. The field comparisons and calibration remain those of 2.1.0. The [architecture](../ARCHITECTURE.md) and [region inventory](regions/README.md) describe this source revision. Check the build and cycle time in a public viewer to identify its running version.
 
 ## Sturgeon 2.1.0, 25 December 2026
 
-The [release summary](release-2.1.0.md) covers corrected river and tidal joins, map playback and the short-range Puget Sound station forecasts. The [current scorecard](https://tripofisch.com/sturgeon/#section-bakeoff-release) records 18 green, 8 amber and 0 red results. The newest [salt and shoreline experiments](../tools/validation/scorecard_20261225/eighteenth/README.md) remain historical trials. Check the release and source fingerprint on each published forecast.
+The [release summary](release-2.1.0.md) covers corrected river and tidal joins, map playback and the short-range Puget Sound station forecasts. The release tally recorded 18 green, 8 amber and 0 red results. The newest [salt and shoreline experiments](../tools/validation/scorecard_20261225/eighteenth/README.md) remain historical trials. Check the release and source fingerprint on each published forecast.
 
 ## Detailed 2.0.0 baseline
 

@@ -79,7 +79,7 @@ def level_checks(cfg: dict, cdir: Path, index: dict, store: Store, now: int) -> 
     for st in cfg.get("stations", []):
         near = None
         for lk, r in lks:
-            c, d = lk.channel_near(st["lon"], st["lat"])
+            c, d = lk.station_channel(st)
             if d <= MODEL_NEAR_KM and (near is None or d < near[3]):
                 near = (lk, r, c, d)
         if near:

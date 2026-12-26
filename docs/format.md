@@ -284,7 +284,9 @@ Each reach a version publishes itself has its own entry in its index, as a linke
 
 **The prediction ledger.** The default's predictions are kept as before, as kind `live`. Another version's are kept as their own kind, `live:<id>`, at the check points on its own reaches only: elsewhere its water is the default's. The ledger's record of how each cycle was made carries its `version`. So `skill.json`, `validation/forecasts.json` and `validation/series.json` score each version apart, by kind.
 
-**For the Bay-Delta**, the default is `dsm2`, DSM2's run as before, and `ours` is the shadow's water (fdmr_runner.shadow): over the shadow's window (the last week and the forecast), our solver's flows and levels from HYDRO's state there, HYDRO's before it, and DWR's QUAL run on them for EC and salinity. It has no temperature or sediment. The export canals, the Bay and the coast are the default's, joined to DSM2's flows. Our solver becomes the default once it is no worse than DSM2 at the gauges, for flow and salinity, within 5% (#179).
+**For the Bay-Delta**, Sturgeon supplies the public Delta stage, flow, conductivity and salinity. Its transport warms up on HYDRO water and restarts on its own expanded network. The root reference run is retained for the benchmark, initial conditions, canal withdrawals and Bay boundary. Historical forecasts keep the station assignments in effect at issue time. The 5% target for comparison remains an accuracy goal.
+
+A station in `overlays.toml` may specify `model_channel = { reach = "delta", id = 512 }` when a documented station lies beside the wrong side of a gate. Use the reach and stable channel id for tide checks, water quality and new forecast points. Keep the physical coordinates, distance filter and reach ownership rules. Missing channel support means no match. Stations without this setting keep nearest-line placement.
 
 ## Reach geometry (`geometry/<reach>.json`)
 

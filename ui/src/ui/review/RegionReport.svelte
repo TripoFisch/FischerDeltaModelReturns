@@ -22,7 +22,7 @@
     <div><h2>Against other models</h2><p>{report.comparison}</p></div>
     <div><h2>Against earlier versions</h2><p>{report.change}</p></div>
   </div>
-  <p class="guide">Each station counts once in a median. Tide error measures the rise and fall after removing the mean level. The 10 cm target is our reporting yardstick. N/A means there is no suitable test. Open a row for station names, sample sizes and the largest errors first.</p>
+  <p class="guide">The numbers show errors. Smaller is better. Each station counts once in a median. Tide error measures the rise and fall after removing the mean level. The 10 cm target is our reporting yardstick. N/A means there is no suitable test. Open a row for station names, sample sizes and the largest errors first.</p>
   {#each sections as [key, label]}
     {@const items = report.metrics.filter(item=>item.group===key)}
     {#if items.length}
