@@ -26,7 +26,7 @@ Replace the two mounted paths with your local data copies. The server needs `dat
 
 ## Regional scorecards
 
-[Review.svelte](src/ui/review/Review.svelte) serves `validation/?region=columbia` and the other region IDs. [Scorecard.svelte](src/ui/review/Scorecard.svelte) combines the release summary with regional checks. The landing site publishes `/sturgeon/scorecards/2.1.1-20261226b.json` (including the second December 26 outlet check and Morganza replay) and keeps `/sturgeon/scorecards/2.1.1.json` as the original fallback. Both come from `site/sturgeon-results.mjs` in the website repository. Each file supplies field evidence, rival comparisons and version history. The viewer can still show the dynamic checks when that file is unavailable locally.
+[Review.svelte](src/ui/review/Review.svelte) serves `validation/?region=columbia` and the other region IDs. [Scorecard.svelte](src/ui/review/Scorecard.svelte) combines the release summary with regional checks. The landing site publishes `/sturgeon/scorecards/2.1.1-20261226c.json` (regional gauge summaries, matched solver comparisons and the high-flow fork study) and keeps `/sturgeon/scorecards/2.1.1.json` as the original fallback. Both come from `site/sturgeon-results.mjs` in the website repository. Each file supplies field evidence, rival comparisons and version history. The viewer can still show the dynamic checks when that file is unavailable locally.
 
 - `current/index.json` contains station checks for a recent replay. Review the boundary list in [scorecard.ts](src/ui/review/scorecard.ts) when changing regional inputs. Count each gauge once and exclude water levels used to drive the model from the accuracy summary.
 - `validation/forecasts.json` records daily scores. Use archived live forecasts with observations for the next-day summary. For strict advance notice, check publication receipts in the separate matched contest. The calendar-day table includes older runs without receipts. Keep modelled rainfall runoff, historical replays and trial runs out of that summary. A missing match has no score. Expand the daily detail to inspect other lead times and versions where available.
@@ -66,3 +66,21 @@ node tests/benchmark-viewer.mjs --baseline-dir "$base" --output "$base/results.j
 Add `--geometry /path/to/tidal.json` for a real network. Check output equality first. These timings cover drawing data preparation. Use a browser profile to measure frame rate, map tiles, startup and worker stalls. See the [recorded measurements](../docs/quality/code-review-2.1.md).
 - `validation/tidal-forecasts.json` reports flow or level comparisons for regions configured with `tidal_scores.toml`. A matching publication receipt or the first sighting of the live public cycle sets the earliest eligible time. Each target must follow that time and the network’s own clock. Measurements match by exact UTC timestamp. Forecasts of a one-hour change need two future readings. Within a lead range, count only the newest eligible prediction for each gauge and target. Next day means a completed UTC calendar day following publication. It can overlap a lead range. Version details split those same pairs by release, code, region and calibration. Avoid ranking versions on different dates.
 - [Station descriptions](src/ui/review/stations.json) identify the measured boundaries and forecast context. Keep their region keys aligned with the runner configurations. Boundary checks and distant gauges do not validate the interior. [Recovered forecast diagnostics](../tools/validation/scorecard_20261225/twentieth/README.md) appear separately.
+
+## Delta solver and scorecards
+
+The public Bay–Delta map opens only the Sturgeon branch in
+`current/versions/ours`. It ignores old browser choices and rejects a
+missing or incorrect solver identity. The Delta editor uses the same
+geometry. The map omits reference-only scenarios, temperature and sediment.
+The solver uses DWR inputs and gate rules, starts from DSM2 water and
+warms its conductivity transport on the reference run. Stage now comes
+from the solver endpoints at each quarter hour. NOAA still provides
+currents in the Bay and offshore. Keep DSM2 as the separate reference
+for paired tests. See [model versions](../docs/format.md#model-versions-172).
+
+For this region use `live:ours` for the primary daily series. The dated
+report uses identical observations for head-to-head comparisons. Historical
+replays and short samples are labelled separately. No result is implied
+for stations without a supported pair. The Puget Sound three-hour outlook
+appears only on that region’s page while valid predictions remain.

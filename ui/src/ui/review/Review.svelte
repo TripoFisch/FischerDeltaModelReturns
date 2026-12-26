@@ -21,7 +21,7 @@
   import Emulator, { type EmulatorSkill } from "./Emulator.svelte";
   import Series from "./Series.svelte";
   import Version from "../Version.svelte";
-  import { kindVersion, type Versions } from "../versions";
+  import { solverOnly, mapFolder, forecastKind, kindVersion, type Versions } from "../versions";
   import { regionWord } from "../regionText";
 
   let tidal = $state<TidalReport | null>(null);
@@ -57,6 +57,8 @@
     // A dated update can add tests after the release. During rollout or on
     // an older mirror, retain the original release card for this region.
     const root = "/sturgeon/scorecards/" + release;
+    const report = await json<ScoreFile>(root + "-20261226c.json");
+    if (regionScore(report, selected, release)?.report) return report;
     const updated = await json<ScoreFile>(root + "-20261226b.json");
     return regionScore(updated, selected, release) ? updated : json<ScoreFile>(root + ".json");
   }
@@ -68,7 +70,7 @@
     selected = region;
     const [f, ix, exps, val, emu, file, tidalFile] = await Promise.all([
       json<Forecasts>(data("validation/forecasts.json")),
-      json<{ cycle: string; model_version: ModelVersion; release?: string; versions?: Versions }>(data("current/index.json")),
+      json<{ cycle: string; model_version: ModelVersion; release?: string; versions?: Versions }>(data(`${mapFolder(selected)}/index.json`)),
       json<{ experiments: { name: string }[] }>(data("experiments/index.json")),
       json<{ regions: Record<string, RegionChecks> }>(own("validation.json")),
       json<EmulatorSkill>(data("validation/emulator.json")),
@@ -86,7 +88,7 @@
     regions = Object.entries(blocks?.regions ?? {}).map(([id, r]) => [id, r.name]);
     // Show published forecasts first. A longer replay archive is a separate test.
     const daysOf = (k: string) => new Set(all.filter((r) => r.kind === k).map((r) => r.issue_day)).size;
-    kind = daysOf("live") ? "live" : ([...new Set(all.map((r) => r.kind))].sort((a,b) => daysOf(b) - daysOf(a))[0] ?? "live");
+    kind = solverOnly(selected) ? forecastKind(selected) : daysOf("live") ? "live" : ([...new Set(all.map((r) => r.kind))].sort((a,b) => daysOf(b) - daysOf(a))[0] ?? "live");
     const qs = quantities(kind);
     quantity = qs[0]?.[0] ?? null;
     loaded = true;
@@ -148,6 +150,7 @@
   const fmt = (v: number | null, d = 2) => (v === null ? "–" : (Math.abs(v) >= 100 ? Math.round(v).toLocaleString("en-US") : v.toFixed(d)).replace(/^-/, "−"));
   /** A kind of forecast as the buttons name it: a model version's live forecasts by its name, where the region publishes several (#172). */
   function kindLabel(k: string): string {
+    if (solverOnly(selected) && (k === "live" || k === "live:ours")) return k === "live" ? "DSM2 comparison" : "Sturgeon";
     const v = index?.versions && index.versions.list.length > 1 ? kindVersion(index.versions, k) : null;
     if (v) return t("review_kind_version", { name: v.name });
     return k.startsWith("live:") ? t("review_kind_version", { name: k.slice(5) }) : t(`review_kind_${k}`);

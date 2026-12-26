@@ -23,7 +23,7 @@
   import { addOverlays, drawIsohaline, isohalineAt, showOverlay, STRUCTURE_COLOUR, type Overlays, type Station, type Structure } from "./overlays";
   import Version from "./Version.svelte";
   import WhatIfMenu from "./WhatIfMenu.svelte";
-  import { chooseVersion, ownLayers, versionFolder, versionKey, type ModelVersionEntry, type Versions } from "./versions";
+  import { solverOnly, mapFolder, requireSolver, chooseVersion, ownLayers, versionFolder, versionKey, type ModelVersionEntry, type Versions } from "./versions";
   import { certaintyTrack, SPEEDS } from "./timeline";
   import { FramePainter } from "./framePainter";
 
@@ -32,7 +32,7 @@
   // A what-if's own file set (#130), from ?whatif=<id>: beside the live forecast, read the same way.
   const whatifId = /^[0-9]{8}T[0-9]{4}Z-[0-9a-f]{6}$/.test(params.get("whatif") ?? "") ? params.get("whatif") : null;
   // Absolute, because the compute engine's worker resolves URLs from its own script's folder.
-  const cycleRoot = new URL(whatifId ? `data/${region}/whatif/${whatifId}/current` : `data/${region}/current`, location.href).href;
+  const cycleRoot = new URL(whatifId ? `data/${region}/whatif/${whatifId}/current` : `data/${region}/${mapFolder(region)}`, location.href).href;
   /** The folder of the model version shown (#172): the cycle's own for its default, else versions/<id>/ in it. Set once its index is read. */
   let cycle = cycleRoot;
   /** The model versions this cycle publishes, the one shown, and one asked for that it does not publish (versions.ts). */
@@ -892,7 +892,8 @@
       // The main reach: the cycle's first river-routing reach (the publisher's own choice).
       let index = (await fetch(`${cycle}/index.json`, { cache: "no-store" }).then((r) => r.json())) as Index;
       // The model version shown (#172): asked for, remembered, else the region's default (versions.ts).
-      if (!whatifId && index.versions?.list?.length) {
+      requireSolver(region, index);
+      if (!solverOnly(region) && !whatifId && index.versions?.list?.length) {
         versions = index.versions;
         const choice = chooseVersion(index.versions, params.get("version"), stored(versionKey(region)));
         versionMissing = choice.missing;
@@ -1062,6 +1063,7 @@
         {#if waterSupportState === "unavailable"}<p class="release-line" role="status">{text.display_water_unavailable}</p>
         {:else if supportMismatch}<p class="release-line" title={text.display_water_detail}>{text.display_water_mismatch}</p>{/if}
         {#if missingInterfaces.length}<p class="release-line" title={text.interface_support_detail}>{text.interface_support_missing}</p>{/if}
+        {#if solverOnly(region)}<p class="release-line">Delta · Sturgeon solver · Temperature and sediment unavailable</p>{/if}
         {#if versionMissing && versionShown}<p class="release-line version-missing">{text.version_missing.replace("{asked}", versionMissing).replace("{shown}", versionShown.name)}</p>{/if}
         {#if whatifId}
           <div class="whatif">
@@ -1382,6 +1384,7 @@
         </details>
       {/if}
 
+      {#if !solverOnly(region)}
       <!-- The visitors' what-if menu (#159): the runner's ready-made what-ifs, opened when ready. -->
       <details open={groupOpen.whatifs} ontoggle={(e) => setGroup("whatifs", e.currentTarget.open)}>
         <summary title={text.tip_group_whatifs}>{text.group_whatifs}</summary>
@@ -1390,6 +1393,7 @@
         </div>
       </details>
 
+      {/if}
       <details open={groupOpen.water} ontoggle={(e) => setGroup("water", e.currentTarget.open)}>
         <summary title={text.tip_group_water}>{text.group_water}</summary>
         <div class="group">

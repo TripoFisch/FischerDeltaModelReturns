@@ -59,3 +59,17 @@ export function kindVersion(versions: Versions | null | undefined, kind: string)
   if (!versions) return null;
   return versions.list.find((v) => ledgerKind(versions, v.id) === kind) ?? null;
 }
+
+// Archive identity is stable for head-to-head scoring. The public map
+// always opens the solver folder directly, even for old DSM2 bookmarks.
+export const solverOnly = (region: string) => region === "sf-bay-delta";
+export const mapFolder = (region: string) => solverOnly(region) ? "current/versions/ours" : "current";
+export const forecastKind = (region: string) => solverOnly(region) ? "live:ours" : "live";
+
+export function requireSolver(region: string, index: { version?: string; reaches: { id: string; flow_source?: string }[] }) {
+  if (!solverOnly(region)) return;
+  const delta = index.reaches.find(r => r.id === "delta");
+  if (index.version !== "ours" || !delta?.flow_source?.startsWith("our Saint-Venant solver")) {
+    throw new Error("The Sturgeon Delta run is unavailable. DSM2 is reserved for the scorecard.");
+  }
+}

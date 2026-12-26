@@ -1,7 +1,7 @@
 // Which model version a page shows (#172): node --experimental-strip-types --test src/ui/versions.test.ts
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { chooseVersion, kindVersion, ledgerKind, ownLayers, versionFolder, versionKey, type Versions } from "./versions.ts";
+import { forecastKind, mapFolder, requireSolver, chooseVersion, kindVersion, ledgerKind, ownLayers, versionFolder, versionKey, type Versions } from "./versions.ts";
 
 const two: Versions = {
   default: "dsm2",
@@ -65,4 +65,17 @@ test("the ledger keeps the default as live and another version as its own kind",
   assert.equal(kindVersion(two, "live:ours")?.id, "ours");
   assert.equal(kindVersion(two, "hindcast"), null);
   assert.equal(versionKey("rhine-meuse"), "fdmr-version-rhine-meuse");
+});
+
+test("the Delta map and primary forecast scores can only use our water", () => {
+  const bay = "sf-bay-delta";
+  assert.equal(mapFolder(bay), "current/versions/ours");
+  assert.equal(forecastKind(bay), "live:ours");
+  assert.equal(mapFolder("test-river"), "current");
+  assert.equal(forecastKind("test-river"), "live");
+  const reaches = [{id:"delta", flow_source:"our Saint-Venant solver beside reference run A"}];
+  requireSolver(bay, {version:"ours", reaches});
+  assert.throws(() => requireSolver(bay, {version:"dsm2", reaches}));
+  assert.throws(() => requireSolver(bay, {version:"ours", reaches:[{id:"delta", flow_source:"dsm2 run A"}]}));
+  assert.throws(() => requireSolver(bay, {reaches:[]}));
 });

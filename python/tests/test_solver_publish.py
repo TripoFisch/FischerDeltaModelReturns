@@ -53,7 +53,7 @@ def example(tmp):
                         np.tile([-2, 5], (11, 1)), [np.tile([0, 10], (11, 1))],
                         [np.tile([3, 4], (11, 1))])
     ec = np.arange(10).reshape(5, 2) * 100.
-    result = SimpleNamespace(water=water, times=times, channel_ec=ec, pool_ec=ec[:, :1] + 1000,
+    result = SimpleNamespace(water=water, times=times, channel_ec=ec, channel_level=ec / 100 - 6, pool_ec=ec[:, :1] + 1000,
                              basin_ec=[ec + 2000], grid=g, checks={"unaccounted": 0})
     solver = SimpleNamespace(flooded_names=["bank"])
     return base, folder, g, solver, result, [river], [("bank", b)]
@@ -115,7 +115,7 @@ def test_published_day_files_and_failed_replacement(tmp_path, monkeypatch):
     assert reach["certainty"] == [.8, .7, .6]
     assert reach["maths_chosen"]["salinity"] == "network-advection-dispersion"
     assert reach["quality_fields"] == ["ec", "salinity"]
-    assert reach["fields"] == ["flow_up", "flow_down", "area"]
+    assert reach["fields"] == ["flow_up", "flow_down", "area", "level"]
     assert "sediment_checks" not in reach and "timescales" not in reach
     for day, n, t in [("1970-01-01", 1, DAY - 900), ("1970-01-02", 2, DAY)]:
         for kind, width in [("", 2), (".quality", 2), (".nodes", 7), (".links", 4)]:
@@ -125,6 +125,7 @@ def test_published_day_files_and_failed_replacement(tmp_path, monkeypatch):
             if t != DAY:
                 continue
             if not kind:
+                np.testing.assert_allclose(data["level"], [[-2., -1.], [0., 1.]], atol=.001)
                 assert data["flow_up"][:, 1] == pytest.approx([4, 7])
             if kind == ".quality":
                 assert data["ec"][:, 1] == pytest.approx([500, 700], abs=.005)

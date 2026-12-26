@@ -157,7 +157,7 @@ def publish(cfg, region_dir, run_dir, reference_reach, result, net, rivers, grou
     for name, block in ground:
         assumptions.extend({"input": name, "how": s} for s in block.assumptions)
     entry = {"id": rid, "kind": "1d-tidal-network", "dims": 1, "network": True, "layers": 1,
-             "elements": len(geo["elements"]), "fields": ["flow_up", "flow_down", "area"], "quality_fields": ["ec", "salinity"],
+             "elements": len(geo["elements"]), "fields": ["flow_up", "flow_down", "area", "level"], "quality_fields": ["ec", "salinity"],
              "time": {"start": start, "step_s": STEP, "days": days}, "now": reference["now"], "certainty": certainty,
              "flow_source": f"our Saint-Venant solver beside reference run {run_dir.name}",
              "maths_chosen": {"flow": "saint-venant-preissmann", "salinity": "network-advection-dispersion"},
@@ -179,7 +179,7 @@ def publish(cfg, region_dir, run_dir, reference_reach, result, net, rivers, grou
         _write_json(stage / "geometry" / f"{rid}.json", geo)
         reach.write(grid.net, result.water, stage / rid, grid.qext_at, grid.qext_pool, exports, STEP, rid,
                     records=water_rows, quality=(ec_rows, result.channel_ec, result.pool_ec, result.basin_ec),
-                    write_geometry=False)
+                    level=result.channel_level[ec_rows], write_geometry=False)
         _write_json(stage / "reach.json", entry)
         dest = out_root / stamp
         if dest.exists():

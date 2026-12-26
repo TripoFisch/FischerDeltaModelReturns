@@ -1,7 +1,37 @@
 import stations from "./stations.json" with { type: "json" };
 import type { Forecasts, Row } from "./data";
 
+export interface GaugeForecast {
+  issued: string;
+  valid: string[];
+  datum: string;
+  stations: {site: string; level_m: number[]}[];
+}
+
+export interface Measurement {
+  title: string;
+  note: string;
+  summary: string;
+  unit: string;
+  digits: number;
+  group: "map" | "forecast" | "rival" | "context";
+  model?: string;
+  reference?: string;
+  rows: {site:string; name:string; area:string; n:number; error:number; other?:number}[];
+}
+
+export interface RegionalReport {
+  date: string;
+  driver: string;
+  grid: {label:string; value:string; support:string}[];
+  metrics: Measurement[];
+  limits: string[];
+  comparison: string;
+  change: string;
+}
+
 export interface RegionScore {
+  report?: RegionalReport;
   id: string;
   slug: string;
   name: string;
@@ -28,7 +58,7 @@ export interface RunChecks {
   region?: string;
   release?: string;
   cycle?: string;
-  reaches?: { station_checks?: LevelCheck[]; assumptions?: {input?: string; how?: string}[] }[];
+  reaches?: { id?: string; gauge_forecast?: GaugeForecast; station_checks?: LevelCheck[]; assumptions?: {input?: string; how?: string}[] }[];
 }
 
 // Only the verified tidal boundaries in the 2.1.1 region files. The Venice
@@ -68,7 +98,7 @@ export function measuredRows(f: Forecasts, data: Row[]) {
 
 // Rows group predictions by UTC issue and target dates. A difference of one
 // calendar date does not imply 24 hours of lead. Use complete target dates.
-export function nextDay(f: Forecasts, data: Row[], run?: RunChecks | null) {
+export function nextDay(f: Forecasts, data: Row[], run?: RunChecks | null, kind = "live") {
   const end = new Date(f.generated*1000);
   if (!Number.isFinite(end.getTime())) return [];
   const today = end.toISOString().slice(0,10);
@@ -79,7 +109,7 @@ export function nextDay(f: Forecasts, data: Row[], run?: RunChecks | null) {
       .filter(a => a.how?.startsWith("held at its last value")).map(a => a.input) : []);
   const groups = new Map<string, Row[]>();
   for (const r of measuredRows(f,data)) {
-    if (r.kind !== "live" || r.lead_days !== 1 || r.target_day >= today ||
+    if (r.kind !== kind || r.lead_days !== 1 || r.target_day >= today ||
         Date.parse(r.target_day) - Date.parse(r.issue_day) !== 86400000) continue;
     const key = f.points[r.point].parameter;
     const rows = groups.get(key) ?? [];
@@ -112,4 +142,15 @@ export function regionScore(file: ScoreFile | null, region: string, release: str
   if (!card || !Array.isArray(card.history) || !Array.isArray(card.links) ||
       !card.history.every(h => Array.isArray(h.steps) && h.steps.length > 1)) return null;
   return card;
+}
+
+// Suppress expired or malformed point forecasts, including a future issue.
+export function activeLeads(f: GaugeForecast | undefined, now: number) {
+  if (!f || f.datum !== "NAVD" || !Array.isArray(f.stations) || !Array.isArray(f.valid)) return [];
+  const issued = Date.parse(f.issued);
+  if (!Number.isFinite(issued) || issued > now) return [];
+  return f.valid.slice(0,3).flatMap((stamp, i) => {
+    const valid = Date.parse(stamp);
+    return valid > now && valid - issued === (i + 1) * 3600000 ? [{i,valid}] : [];
+  });
 }

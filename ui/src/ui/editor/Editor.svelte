@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { mapFolder } from "../versions";
   // The model editor (#131): the model alone, as its lines, nodes and meshes,
   // with no basemap and no water moving. Every part that computes is a block
   // (docs/contract.md); pick one to change the law it uses for a process,
@@ -236,7 +237,7 @@
     settleRegion(Object.keys(b?.regions ?? {}));
     edits = JSON.parse(localStorage.getItem(store()) ?? "{}");
     editsLoaded = true;
-    const ix = await json<{ cycle: string; model_version: ModelVersion; release?: string; reaches: { id: string; kind?: string; dims?: number }[]; handoffs?: Handoff[]; places?: string }>(data("current/index.json"));
+    const ix = await json<{ cycle: string; model_version: ModelVersion; release?: string; reaches: { id: string; kind?: string; dims?: number }[]; handoffs?: Handoff[]; places?: string }>(data(`${mapFolder(region)}/index.json`));
     blocks = b;
     index = ix;
     resumeJob();
@@ -251,9 +252,9 @@
       return;
     }
     const byReach = new Map(b.regions[region].blocks.filter((x) => x.reach).map((x) => [x.reach!, x.id]));
-    const geoms = await Promise.all(ix.reaches.map(async (r) => [r, await json<LineGeometry | NetworkGeometry | MeshGeometry>(data(`current/geometry/${r.id}.json`))] as const));
+    const geoms = await Promise.all(ix.reaches.map(async (r) => [r, await json<LineGeometry | NetworkGeometry | MeshGeometry>(data(`${mapFolder(region)}/geometry/${r.id}.json`))] as const));
     // The kind of place each network's channels and pools are (places.json, #32), where published.
-    if (ix.places) kinds = (await json<{ reaches?: typeof kinds }>(data(`current/${ix.places}`)))?.reaches ?? {};
+    if (ix.places) kinds = (await json<{ reaches?: typeof kinds }>(data(`${mapFolder(region)}/${ix.places}`)))?.reaches ?? {};
     const feats: Feature[] = [];
     for (const [r, g] of geoms) if (g && byReach.has(r.id)) feats.push(...features(byReach.get(r.id)!, r.id, r.kind ?? "", g));
     reaches = geoms.filter(([r, g]) => g && byReach.has(r.id)).map(([r, g]) => ({ id: r.id, block: byReach.get(r.id)!, kind: r.kind ?? "", g: g! }));

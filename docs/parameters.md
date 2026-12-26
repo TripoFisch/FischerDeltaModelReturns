@@ -3437,12 +3437,12 @@ Every number the model is set with: in each region's settings and among the mode
 | [1010](../regions/sf-bay-delta/region.toml#L1010) | `river_temperature.land`<br>`airport_m` | `2000.0` |  |
 | [1011](../regions/sf-bay-delta/region.toml#L1011) | `river_temperature.land`<br>`days` | `14` |  |
 | | **`schedule`** | | This region's own cycle times, in UTC (fdmr_runner.schedule; staggered from the other regions' since 1 Dec 2026). The 6-hourly `full` cycle (named `delta` before #180) runs DSM2, the Bay and the coast as well (about 22 minutes); in its hours the hourly one is skipped (one fetch, not two, #86). The nightly runs at 00:05 Pacific Standard Time (#9). |
-| [1159](../regions/sf-bay-delta/region.toml#L1159) | `schedule`<br>`hourly.minute` | `18` |  |
-| [1159](../regions/sf-bay-delta/region.toml#L1159) | `schedule`<br>`hourly.skip_hours` | `[0, 6, 8, 12, 18]` |  |
-| [1160](../regions/sf-bay-delta/region.toml#L1160) | `schedule`<br>`full.minute` | `18` |  |
-| [1160](../regions/sf-bay-delta/region.toml#L1160) | `schedule`<br>`full.hours` | `[0, 6, 12, 18]` |  |
-| [1161](../regions/sf-bay-delta/region.toml#L1161) | `schedule`<br>`nightly.minute` | `18` |  |
-| [1161](../regions/sf-bay-delta/region.toml#L1161) | `schedule`<br>`nightly.hours` | `[8]` |  |
+| [1158](../regions/sf-bay-delta/region.toml#L1158) | `schedule`<br>`hourly.minute` | `18` |  |
+| [1158](../regions/sf-bay-delta/region.toml#L1158) | `schedule`<br>`hourly.skip_hours` | `[0, 6, 8, 12, 18]` |  |
+| [1159](../regions/sf-bay-delta/region.toml#L1159) | `schedule`<br>`full.minute` | `18` |  |
+| [1159](../regions/sf-bay-delta/region.toml#L1159) | `schedule`<br>`full.hours` | `[0, 6, 12, 18]` |  |
+| [1160](../regions/sf-bay-delta/region.toml#L1160) | `schedule`<br>`nightly.minute` | `18` |  |
+| [1160](../regions/sf-bay-delta/region.toml#L1160) | `schedule`<br>`nightly.hours` | `[8]` |  |
 
 ### river_breaches.toml
 

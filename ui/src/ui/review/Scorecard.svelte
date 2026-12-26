@@ -1,5 +1,8 @@
 <script lang="ts">
+  import { forecastKind } from "../versions";
   import { cm, levelChecks, nextDay, type RegionScore, type RunChecks } from "./scorecard";
+  import RegionReport from "./RegionReport.svelte";
+  import GaugeOutlook from "./GaugeOutlook.svelte";
   import TidalScores from "./TidalScores.svelte";
   import { tidalRegions, type TidalReport } from "./tidal";
   import type { Forecasts, Row } from "./data";
@@ -19,7 +22,7 @@
   const median = $derived(checks.length ? (checks[Math.floor(checks.length/2)].error +
     checks[Math.floor((checks.length-1)/2)].error)/2 : null);
   const rivals = $derived(checks.filter(r=>r.comparison !== null));
-  const days = $derived(forecasts ? nextDay(forecasts,rows,run) : []);
+  const days = $derived(forecasts ? nextDay(forecasts,rows,run,forecastKind(region)) : []);
   const primary = $derived(card?.history[0]);
   const known: Record<string,[string,string]> = {
     discharge: ["River flow","m³/s"], specific_conductance: ["Electrical conductivity","µS/cm"],
@@ -33,6 +36,9 @@
 
 {#if card}
   <section class="result" aria-label="Release scorecard">
+    {#if card.report}
+      <RegionReport report={card.report} />
+    {:else}
     <div class="questions">
       <div>
         <h2>How close to measurements?</h2>
@@ -56,8 +62,9 @@
         {/if}
       </div>
     </div>
-    <details>
-      <summary>What we tested, earlier results and limits</summary>
+    {/if}
+    <details class="history-report">
+      <summary>Errors by version, earlier trials and sources</summary>
       <p>{card.context}</p>
       <p>{card.limit}</p>
       {#if card.history.length}
@@ -76,10 +83,14 @@
       {/if}
       <p class="sources">{#each card.links as [name, url]}{#if url.startsWith("https://")}<a href={url}>{name} ↗</a>{/if}{/each}</p>
     </details>
-    <p class="muted">Sturgeon {release} · These tests replay past conditions. Smaller errors are better. N/A means we have no fair comparison for that question.</p>
+    <p class="muted">Sturgeon {release} · Smaller errors are better. N/A means we lack a fair comparison. The dated report and the rolling results below may cover different periods.</p>
   </section>
 {:else}
   <p class="muted">The release summary is unavailable here. <a href="/sturgeon/#section-bakeoff-release">See all nine model scorecards</a>.</p>
+{/if}
+
+{#if region === "puget-sound"}
+  <GaugeOutlook forecast={run?.reaches?.find(r => r.id === "tidal")?.gauge_forecast} />
 {/if}
 
 {#if tidalRegions.has(region)}
@@ -139,7 +150,7 @@
   {:else if days.length}
     <p class="muted">{forecasts.window_days} days ending {day(forecasts.generated)} UTC · Archived forecasts from the versions in use at the time.</p>
     <p>We compare each station’s forecast for the next calendar day with its readings. The simple alternative assumes the last reading stays the same. This is a separate test from beating another model.</p>
-    {#if region === "sf-bay-delta"}<p>These are the default forecasts, which use DSM2 for the Delta. The detailed view below also has trial forecasts from Sturgeon’s own solver.</p>{/if}
+    {#if region === "sf-bay-delta"}<p>These are Sturgeon forecasts. Use the matched comparisons above to judge Sturgeon against DSM2 in the Delta.</p>{/if}
     <table class="forecast">
       <thead><tr><th>Measurement</th><th>Coverage</th><th>Median error</th><th>Better than no change</th></tr></thead>
       <tbody>

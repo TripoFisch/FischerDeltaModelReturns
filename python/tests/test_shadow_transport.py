@@ -101,7 +101,8 @@ def test_solver_samples_at_window_start_and_carries_load_from_the_river_head(tmp
     net.flooded = [(1, 1, 10.0, [0.0], [0.03], [(1, [(0, 0)])])] * 2
     run = tidal_network.Run(300, 300, 3, 0.6, [(1, [0] * 3)], [(2, [1] * 3)],
                             qext=np.ones((4, 1)), qext_names=["creek"])
-    points = tidal_network.Points([], [np.ones((4, 2))] * 2, np.zeros((4, 2, 2)), np.full((4, 2), 3000.0))
+    z = [np.array([[i, 99., i + 2] for i in range(4)]), np.zeros((4, 2))]
+    points = tidal_network.Points(z, [np.ones((4, 2))] * 2, np.zeros((4, 2, 2)), np.full((4, 2), 3000.0))
     points.blocks = [tidal_network.BlockWater(np.array([[50], [125], [200], [275]]), np.array([[0], [75], [75], [75]])),
                      tidal_network.BlockWater.empty(4, 1, 1)]
     args = tidefile, 1, net, run, np.empty((3, 0)), points, [], None, None
@@ -114,6 +115,7 @@ def test_solver_samples_at_window_start_and_carries_load_from_the_river_head(tmp
     result = shadow_transport.solve(*args, **kwargs)
     # An off-quarter warm restart is retained. Publication takes exact UTC quarters.
     np.testing.assert_equal(result.times, [300, 900])
+    np.testing.assert_equal(result.channel_level, [[1., 0.], [3., 0.]])
     assert result.channel_ec.shape == (2, 2) and result.pool_ec.shape == (2, 0)
     np.testing.assert_allclose(result.channel_ec[0], [0.9, 9])
     assert result.grid.node_ids[result.grid.qext_at[0]] == ("river", "creek")

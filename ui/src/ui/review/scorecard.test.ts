@@ -1,7 +1,7 @@
 import stations from "./stations.json" with { type: "json" };
 import assert from "node:assert/strict";
 import test from "node:test";
-import { levelChecks, measuredRows, nextDay, regionScore, cm } from "./scorecard.ts";
+import { levelChecks, measuredRows, nextDay, regionScore, cm, activeLeads } from "./scorecard.ts";
 import type { Forecasts, Row } from "./data";
 
 const archive = {
@@ -72,4 +72,15 @@ test("identify the scored tributary and only its declared last-reading policy",(
   const both=nextDay(two,[record,{...record,point:3}],run)[0];
   assert.equal(both.heldFlow,false);
   assert.deepEqual(both.names,["Creek","Flow"]);
+});
+
+test("Puget outlook drops expired hours and rejects future issues or wrong datums", () => {
+  const issued = "2026-12-25T20:00Z";
+  const f = {issued, datum:"NAVD", stations:[], valid:[21,22,23].map(h=>"2026-12-25T"+h+":00Z")};
+  const now = Date.parse(issued);
+  assert.deepEqual(activeLeads(f,now+3600000).map(h=>h.i),[1,2]);
+  assert.deepEqual(activeLeads(f,now-1),[]);
+  assert.deepEqual(activeLeads({...f,datum:"MSL"},now),[]);
+  assert.deepEqual(activeLeads({...f,valid:[f.valid[2]]},now),[]);
+  assert.deepEqual(activeLeads(f,now+10800000),[]);
 });

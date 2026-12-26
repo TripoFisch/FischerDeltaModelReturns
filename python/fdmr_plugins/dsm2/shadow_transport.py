@@ -23,6 +23,7 @@ class Result:
     checks: dict
     stations: list  # QUAL's station names and locations on the solver grid
     station_ec: np.ndarray
+    channel_level: np.ndarray  # m, solver end stages on the same clock as channel_ec
 
 
 @dataclass
@@ -202,5 +203,15 @@ def solve(tidefile, first, net, run, e, points, pool_sizes, qual_main, tool, *, 
 
     sample(0, block)
     _, _, _, check = qd.run(water, src, grid, 0, run.steps, [], start=block, every=water.records, tally=sample)
+    # Match the channel convention used for the gauge check. Use our own
+    # operated endpoints (including the restart), never HYDRO depth or a
+    # node shared across a gate. Store only the sampled records.
+    level = np.empty_like(channel_ec)
+    if len(points.z) != level.shape[1]:
+        raise ValueError("channel stages differ from the solver grid")
+    for c, z in enumerate(points.z):
+        level[:, c] = (z[records, 0] + z[records, -1]) * .5
+    if not np.isfinite(level).all():
+        raise ValueError("nonfinite solver level")
     return Result(grid, water, times, channel_ec, pool_ec, basin_ec,
-                  {**ready.checks, "solver": check}, stations, station_ec)
+                  {**ready.checks, "solver": check}, stations, station_ec, level)

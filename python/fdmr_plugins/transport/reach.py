@@ -130,7 +130,7 @@ def _ec_fields(ec):
 
 
 def write(net: Network, water: State, out_dir: Path, qext_at, qext_pool, exports=None, step: int | None = None,
-          reach: str = "delta", *, records=None, quality=None, write_geometry: bool = True) -> Layout:
+          reach: str = "delta", *, records=None, quality=None, level=None, write_geometry: bool = True) -> Layout:
     """The reach's day files for every UTC day the water covers, every
     `step` s (its own records' step by default), into `out_dir`, with a
     `geometry.json` of its parts; returns its layout. `qext_at`,
@@ -139,6 +139,8 @@ def write(net: Network, water: State, out_dir: Path, qext_at, qext_pool, exports
     of what is taken being withdrawals. `records` may select a regularly
     spaced subset of the water. `quality` is (sample indices at those records,
     channel EC, pool EC, list of basin EC arrays), each array time first.
+    Optional `level` holds solver water elevations in m, one row per selected
+    record and one column per channel, on the same clock as the flow.
     A publisher supplying map geometry can omit the logical geometry file."""
     import fdmr_py
 
@@ -154,6 +156,8 @@ def write(net: Network, water: State, out_dir: Path, qext_at, qext_pool, exports
     records = np.arange(0, water.records, every) if records is None else np.asarray(records, dtype=int)
     if not len(records) or records[0] < 0 or records[-1] >= water.records or np.any(np.diff(records) != every):
         raise ValueError("water records must cover a regular interval at the published step")
+    if level is not None and (level.shape != (len(records), lay.channels) or not np.isfinite(level).all()):
+        raise ValueError("channel levels must be finite and aligned to selected records")
     times = water.t0 + water.dt * records
     for d0 in range(int(times[0]) // DAY * DAY, int(times[-1]) + 1, DAY):
         rows = np.flatnonzero((times >= d0) & (times < d0 + DAY))
@@ -162,6 +166,8 @@ def write(net: Network, water: State, out_dir: Path, qext_at, qext_pool, exports
         t0, n = int(times[rows[0]]), len(rows)
         name = datetime.fromtimestamp(d0, timezone.utc).strftime("%Y-%m-%d")
         ch, jn, lk = _day_fields(net, lay, water, records[rows], qext_at, qext_pool, exports)
+        if level is not None:
+            ch.append(("level", "m", True, level[rows].ravel().tolist()))
         fdmr_py.write_field_file(str(out_dir / f"{name}.fdf"), reach, 1, len(net.up), 1, n, t0, step, ch)
         if quality is not None:
             sample, channel_ec, pool_ec, basin_ec = quality

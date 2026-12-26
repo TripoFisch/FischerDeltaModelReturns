@@ -1125,11 +1125,10 @@ reaches = [
 bbox = [-124.35, 36.65, -120.25, 40.98]   # covers the full published coastal mesh (-124.19344 W, 36.81242 N) plus margin, the tributaries' dams and canals
 maxzoom = 15
 
-# The model versions each cycle publishes side by side (#172; docs/format.md,
-# "Model versions"), in the order the viewer lists them. `default` is the one
-# at the cycle's own paths, which a visitor sees unless they choose another.
-# Our solver becomes the default once it is no worse than DSM2 at the gauges
-# for flow and salinity, within 5% (the owner's rule, 1 Dec 2026, #179).
+# Stable archive identities for matched forecasts. Keep the comparator
+# under live and Sturgeon under live:ours so historical results do not
+# change sides. Only Sturgeon serves the public Delta map (26 Dec 2026).
+# The five percent comparison target still applies to performance claims.
 [versions]
 default = "dsm2"
 
@@ -1138,8 +1137,8 @@ name = "DSM2"
 about = "The Delta's water from the Department of Water Resources' DSM2: HYDRO's flows and levels, QUAL's salinity and temperature, GTM's sediment."
 
 [versions.ours]
-name = "Our solver (trial)"
-about = "The Delta's water and EC from Sturgeon's own solver and transport over the last week and the forecast, including carried rivers and flooded ground. No temperature or sediment yet. Every other reach is the same as DSM2's version."
+name = "Sturgeon"
+about = "Sturgeon computes flows, levels, conductivity and salinity in the Delta. DSM2 provides the initial water and a comparison run. Delta temperature and sediment are unavailable."
 
 # Words that must never appear in engine code (tools/check_seams.py).
 [guard]
