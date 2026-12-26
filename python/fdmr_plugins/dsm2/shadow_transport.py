@@ -170,15 +170,16 @@ def prepare(tidefile, first, net, run, e, points, pool_sizes, qual_main, tool, *
     return Prepared(grid, water, src, block, {"warmup": warm_check, "transfer": restart}, stations)
 
 
-def solve(tidefile, first, net, run, e, points, pool_sizes, qual_main, tool, *, rivers=(), gates=(), step=900):
+def solve(tidefile, first, net, run, e, points, pool_sizes, qual_main, tool, *, rivers=(), gates=(), step=900,
+          salt_start=None):
     """Warm on HYDRO, restart at the same instant and advance on all of the solver's water."""
     ready = prepare(tidefile, first, net, run, e, points, pool_sizes, qual_main, tool,
                     rivers=rivers, gates=gates, step=step)
     grid, water, src, block, stations = ready.grid, ready.water, ready.sources, ready.initial, ready.stations
-    times = grid.t0 + grid.dt * np.arange(water.records, dtype=np.int64)
+    clock = grid.t0 + grid.dt * np.arange(water.records, dtype=np.int64)
     # Keep the restart and every published UTC sample, even if the restart falls between quarters.
-    records = np.flatnonzero((times % step == 0) | (times == grid.t0))
-    times = times[records]
+    records = np.flatnonzero((clock % step == 0) | (clock == grid.t0))
+    times = clock[records]
     row_of = {record: row for row, record in enumerate(records)}
     channel_ec = np.empty((len(times), len(grid.channel_ids)), np.float32)
     pool_ec = np.empty((len(times), grid.net.pools), np.float32)
@@ -188,13 +189,37 @@ def solve(tidefile, first, net, run, e, points, pool_sizes, qual_main, tool, *, 
         shape = (len(times), basin.cells)
         basin_ec.append(np.broadcast_to(np.float32(0), shape) if history.dry else np.empty(shape, np.float32))
 
+    def channel_means(tr):
+        mass = np.bincount(grid.net.channel_of, tr.c * tr.v, len(grid.channel_ids))
+        held = np.bincount(grid.net.channel_of, tr.v, len(grid.channel_ids))
+        return np.divide(mass, held, out=np.zeros_like(mass), where=held > 0)
+
+    # Keep pre-analysis means at the solver step for pairing with observation
+    # timestamps. Initialize before sampling the issue, never before that step.
+    begin, issue = 0, -1
+    if salt_start:
+        from fdmr_plugins.transport import salt_restart
+
+        issue = int(np.searchsorted(clock, salt_start["issue"]))
+        if issue <= 0 or issue >= len(clock) or clock[issue] != salt_start["issue"]:
+            raise ValueError("conductivity initialization must fall on a solver step")
+        begin = max(0, issue - salt_restart.WINDOW // grid.dt)
+        prior = np.empty((issue - begin + 1, len(grid.channel_ids)))
+
     def sample(record, tr, *_):
+        values = None
+        if begin <= record <= issue:
+            values = channel_means(tr)
+            prior[record - begin] = values
+            if record == issue:
+                analysis = salt_restart.initialize(grid, tr, clock[begin:issue+1], prior,
+                                                   salt_start["stations"], salt_start["readings"])
+                ready.checks["salt_start"] = dict(analysis, captured_at=salt_start["captured_at"])
+                values = None
         if record not in row_of:
             return
         i = row_of[record]
-        mass = np.bincount(grid.net.channel_of, tr.c * tr.v, len(grid.channel_ids))
-        held = np.bincount(grid.net.channel_of, tr.v, len(grid.channel_ids))
-        channel_ec[i] = np.divide(mass, held, out=np.zeros_like(mass), where=held > 0)
+        channel_ec[i] = channel_means(tr) if values is None else values
         pool_ec[i] = tr.cp
         station_ec[i] = [tr.cp[x] if c == "pool" else tr.at(c, x) for _, c, x in stations]
         for ec, c in zip(basin_ec, tr.cb):

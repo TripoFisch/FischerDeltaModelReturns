@@ -1,6 +1,6 @@
 """Our own solver beside HYDRO, the DSM2 driver's shadow (#120, #180).
 
-    python -m fdmr_runner.shadow REGION_DIR RUNS_DIR PUBLISHED_DIR [--versions DIR]
+    python -m fdmr_runner.shadow REGION_DIR RUNS_DIR PUBLISHED_DIR [--versions DIR] [--store FILE]
 
 HYDRO stays the default published model while the reach's `flows` (region.toml,
 fdmr_runner.drivers.flows; #126, #180) is "external". This is the DSM2
@@ -210,8 +210,21 @@ def _dry_river(error, ids, allowed):
     return None
 
 
+def salt_inputs(store, stations, issue: int, captured: int) -> dict:
+    """Freeze only readings measured by issue and available before the solve."""
+    from fdmr_plugins.transport.salt_restart import WINDOW
+
+    readings = {}
+    for st in stations:
+        site = st["site"]
+        rows = store.snapshot_values(st["source"], site, "specific_conductance",
+                                     issue - WINDOW + 1, min(issue, captured) + 1, captured)
+        readings[site] = [(t, v) for t, v, _, _ in rows]
+    return dict(issue=issue, captured_at=captured, stations=stations, readings=readings)
+
+
 def run(cfg: dict, run_dir: Path, days: float, then=None, *, region_dir: Path | None = None,
-        native_inflow: str | None = None) -> dict:
+        native_inflow: str | None = None, salt_start=None) -> dict:
     """Solve water and EC on the expanded grid. Optional `then(result, net,
     rivers, ground)` publishes it; publication failure preserves diagnostics."""
     import h5py
@@ -267,7 +280,8 @@ def run(cfg: dict, run_dir: Path, days: float, then=None, *, region_dir: Path | 
     if len(cfg.get("mains", [])) < 2:
         raise ValueError("our transport needs the run's QUAL input main for its source concentrations")
     result = shadow_transport.solve(tf, first, net_op, run_op, e, pts, operate.pool_sizes(net_op, specs),
-                                    run_dir / cfg["mains"][1], tool, rivers=rivers, gates=specs["gates"], step=EC_STEP)
+                                    run_dir / cfg["mains"][1], tool, rivers=rivers, gates=specs["gates"], step=EC_STEP,
+                                    salt_start=salt_start)
     secs["transport"] = round(time.time() - t)
     res["transport"] = result.checks
     del e
@@ -299,6 +313,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("region", type=Path)
     ap.add_argument("runs", type=Path, help="the Delta's run folders (fdmr_runner.delta's WORK_DIR)")
     ap.add_argument("published", type=Path, help="the published run to shadow: its folder, or the `latest` link")
+    ap.add_argument("--store", type=Path, help="current observations for the configured conductivity restart")
     ap.add_argument("--versions", type=Path, help="publish ours as the model version dsm2.toml's [shadow] `version` "
                     "names, into <this folder>/<version> (#172)")
     a = ap.parse_args(argv)
@@ -336,8 +351,18 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         callback = as_version if version else None
+        salt_start = None
+        if stations := cfg["shadow"].get("salt_start"):
+            from contextlib import closing
+            from fdmr_store import Store
+
+            if not a.store or not a.store.is_file():
+                raise ValueError("a configured salt restart needs the observation store")
+            issue = int(datetime.fromisoformat(reach["now"]).timestamp())
+            with closing(Store(a.store)) as store:
+                salt_start = salt_inputs(store, stations, issue, int(time.time()))
         try:
-            result.update(run(cfg, a.runs / name, days, callback, region_dir=a.region))
+            result.update(run(cfg, a.runs / name, days, callback, region_dir=a.region, salt_start=salt_start))
         except DryCarriedRiver as exc:
             result.update(native_inflow=exc.reach, expanded_run_error=str(exc))
             print(f"shadow: {exc}. Restarting with the original boundary for {exc.reach}", flush=True)
@@ -345,7 +370,7 @@ def main(argv: list[str] | None = None) -> int:
             # Restart from the original input, gates and inventory for the full
             # window. Never reuse the failed state or splice two solutions.
             result.update(run(cfg, a.runs / name, days, callback, region_dir=a.region,
-                              native_inflow=result["native_inflow"]))
+                              native_inflow=result["native_inflow"], salt_start=salt_start))
         result["ok"] = True
     except Exception as e:  # recorded, never raised: the cycle publishes as it would without the shadow
         traceback.print_exc()
