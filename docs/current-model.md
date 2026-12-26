@@ -1,6 +1,8 @@
 # What this version actually models
 
-The [source architecture](../ARCHITECTURE.md) and [maintenance review](quality/code-review-2.1.md) track changes after this release. The [region inventory](regions/README.md) follows the checked-out configuration.
+## Sturgeon 2.1.1, 26 December 2026
+
+This [maintenance release](release-2.1.1.md) changes packaging, the viewer and release scenarios at river splits. The field comparisons and calibration remain those of 2.1.0. The [architecture](../ARCHITECTURE.md) and [region inventory](regions/README.md) describe this source revision. Check the build and cycle time in a public viewer to identify its running version.
 
 ## Sturgeon 2.1.0, 25 December 2026
 

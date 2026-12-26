@@ -34,6 +34,7 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`docs/release-1.9.md`](release-1.9.md)
 - [`docs/release-2.0.0.md`](release-2.0.0.md)
 - [`docs/release-2.1.0.md`](release-2.1.0.md)
+- [`docs/release-2.1.1.md`](release-2.1.1.md)
 - [`docs/release-next.md`](release-next.md)
 - [`docs/run-times.md`](run-times.md)
 - [`docs/specification.md`](specification.md)

@@ -1,8 +1,8 @@
-# After Sturgeon 2.1.0
+# After Sturgeon 2.1.1
 
-The [post-release code review](quality/code-review-2.1.md) covers packaging, routing, browser playback, dependencies and performance. These changes remain separate from the field results and release tag.
+The [2.1.1 release](release-2.1.1.md) includes the maintenance changes. The [code review](quality/code-review-2.1.md) covers packaging, routing, browser playback, dependencies and performance. These changes remain separate from the field results and release tag.
 
-[Release 2.1.0](release-2.1.0.md) is the current checkpoint. The outstanding research questions concern December salt supply at Rotterdam, pre-peak and returning deep flow west of Benicia, and the cross-bay difference in crest heights during Hurricane Sandy. The [selection record](../tools/validation/scorecard_20261225/eighteenth/selection.md) lists the failed tests and accepted controls.
+[Release 2.1.0](release-2.1.0.md) remains the field-validation checkpoint. The outstanding research questions concern December salt supply at Rotterdam, pre-peak and returning deep flow west of Benicia, and the cross-bay difference in crest heights during Hurricane Sandy. The [selection record](../tools/validation/scorecard_20261225/eighteenth/selection.md) lists the failed tests and accepted controls.
 
 ## Archived planning notes for 2.0
 

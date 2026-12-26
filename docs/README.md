@@ -6,7 +6,7 @@ Use the [architecture](../ARCHITECTURE.md) to trace a request or decide where a 
 
 | I need to… | Read these |
 | --- | --- |
-| Understand what is live | [Current defaults and limits](current-model.md), [2.1.0 release](release-2.1.0.md), [next work](release-next.md) |
+| Understand what is live | [Current defaults and limits](current-model.md), [2.1.1 release](release-2.1.1.md), [2.1.0 field checkpoint](release-2.1.0.md), [next work](release-next.md) |
 | Trace a forecast | [Data flow and cycle diagrams](how-it-works.md), [regional inputs, reaches and schedules](regions/README.md), [published files](format.md) |
 | Develop or review code | [Local build and checks](../README.md#local-quickstart), [module rules](../seams.toml), [maintenance findings and timings](quality/code-review-2.1.md), [original specification](specification.md) |
 | Work on the map | [Browser build and tests](../ui/README.md), [basemap](basemap.md), [channel paths](channel-paths.md) |

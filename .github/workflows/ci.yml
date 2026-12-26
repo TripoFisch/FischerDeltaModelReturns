@@ -56,8 +56,15 @@ jobs:
       - run: pip install '.[test]' ../crates/fdmr-py ruff
       - run: python -c "import fdmr_py"
       - run: |
-          python -m pip wheel --no-deps --wheel-dir "$RUNNER_TEMP/runner-wheel" .
+          python -m pip wheel --no-deps --wheel-dir "$RUNNER_TEMP/runner-wheel" . ../crates/fdmr-py
           python -I ../tools/check_wheel.py "$RUNNER_TEMP"/runner-wheel/fdmr-*.whl
+      # Retain the exact source and native wheels from the Linux build for packaging.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: runner-wheels
+          path: ${{ runner.temp }}/runner-wheel/*.whl
+          if-no-files-found: error
+          retention-days: 7
       - run: ruff check --select F,E9 . ../tools
       # -rs: every skipped test says why, in the log.
       - run: python -m pytest -q -rs

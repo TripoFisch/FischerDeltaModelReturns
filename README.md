@@ -8,6 +8,12 @@ Where water goes from Shasta Dam through the Delta and the Bay, out past the Gol
 
 ![How the data flows, from public data services through the model runner to a visitor's screen](docs/data-flow.svg)
 
+## Release 2.1.1 · Routing, browser playback and packaging
+
+[Download v2.1.1](https://github.com/TripoFisch/FischerDeltaModelReturns/releases/tag/v2.1.1) · [Release notes](docs/release-2.1.1.md) · [Architecture](ARCHITECTURE.md) · [Measured changes and limitations](docs/quality/code-review-2.1.md)
+
+This patch restores the water backtrace control, fixes worker frame transfers and routes release changes down both measured branches of a river split. It also includes the previously omitted Python plug-ins. The field grades remain unchanged from the 2.1.0 checkpoint.
+
 ## Release 2.1.0 · Nine watersheds and field validation
 
 [Download v2.1.0](https://github.com/TripoFisch/FischerDeltaModelReturns/releases/tag/v2.1.0) · [Release notes](docs/release-2.1.0.md) · [Field checks](tools/validation/scorecard_20261225/eighteenth/README.md) · [Live scorecard](https://tripofisch.com/sturgeon/#section-bakeoff-release)
