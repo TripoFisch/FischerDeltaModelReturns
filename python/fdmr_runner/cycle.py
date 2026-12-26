@@ -18,7 +18,8 @@ nightly; `delta` is read as `full`). The steps, in order:
 4. publish: the rivers, and every driven reach's latest, linked in; and the
    region's other model versions (#172), each reach a version publishes in
    <its folder>/versions/<version>/latest.
-5. Nightly: the nightly regime (hindcast, scores, log), then each driver's
+5. Where configured, preserve and score public tidal forecasts.
+6. Nightly: the nightly regime (hindcast, scores, log), then each driver's
    late steps (a coastal model's own 3D fields), never failing the cycle.
 
 The steps before publish are recorded (#55, #36: whether each worked, how
@@ -162,6 +163,11 @@ def run(mode: str, rdir: Path, data: Path, py: str, asked: int, cmems: str = "",
     r.step(Step("publish", "publish", ctx.m("fdmr_runner.publish", rdir, ctx.store, data / "publish" / ctx.region,
                                             "--calibration", data / "calibration" / f"{ctx.region}.json", *with_, *versions),
                 recorded=False))
+    # Only the publicly activated snapshot is eligible. A gauge outage
+    # must never prevent publication, nor delay the capture of a forecast.
+    if (rdir / "tidal_scores.toml").is_file():
+        r.step(Step("tidal-scores", "score published tidal forecasts",
+                    ctx.m("fdmr_runner.tidal_scores", data, rdir), must_work=False, recorded=False))
     if mode == "nightly":
         r.step(Step("nightly", "nightly regime (hindcast, scores, log)", ctx.m("fdmr_runner.nightly", rdir, ctx.store, data),
                     recorded=False))

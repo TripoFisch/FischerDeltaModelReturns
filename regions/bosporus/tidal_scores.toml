@@ -1,0 +1,25 @@
+# Compare only future readings with these published channel fields.
+
+[[gauges]]
+site = "ista"
+name = "Istanbul"
+channel = "kavagi-sariyer"
+source = "ioc"
+role = "independent"
+measure = "change"
+
+[[gauges]]
+site = "sile"
+name = "Şile · Black Sea"
+channel = "bs-kavagi"
+source = "ioc"
+role = "regional"
+measure = "change"
+
+[[gauges]]
+site = "yalo"
+name = "Yalova · Sea of Marmara"
+channel = "sarayburnu-marmara"
+source = "ioc"
+role = "regional"
+measure = "change"

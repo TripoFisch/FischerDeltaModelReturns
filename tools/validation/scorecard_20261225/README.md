@@ -2,6 +2,10 @@
 
 [Release 2.1.0](../../../docs/release-2.1.0.md) includes the [eighteenth review](eighteenth/README.md) and all earlier results. The scorecard has 18 green, 8 amber and no red rows. The [seventeenth review](seventeenth/README.md) supplied the retained Rotterdam replay. Follow the [current methods](eighteenth/methods.md) to run the preferred methods. The latest three experiments remain unpromoted.
 
+## Forecast checks on 26 December
+
+The [channel and clock audit](twentieth/README.md) records the route repairs, two hydraulic changes, the 2011 flood replay and the first four tidal forecast comparisons. These checks do not change the historical grades.
+
 ## Earlier reviews
 
 The [tenth review](tenth/README.md) promotes new historical methods for Rotterdam and Benicia after 217 tides and 17 conductivity periods. The wider Raritan Bay grid still reverses the observed peak order. Run `python tenth/run_tenth.py preferred rotterdam may25nl` or `python tenth/run_tenth.py preferred benicia jun25bay` with the archives. The [previous review](ninth/README.md) covers salt peaks and storm momentum. The [second review](second/README.md) records the Columbia promotion and the Mississippi and Zeeland release. The results below preserve the initial comparison before deployment.

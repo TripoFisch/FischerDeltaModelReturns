@@ -1,3 +1,4 @@
+import stations from "./stations.json" with { type: "json" };
 import assert from "node:assert/strict";
 import test from "node:test";
 import { levelChecks, measuredRows, nextDay, regionScore, cm } from "./scorecard.ts";
@@ -19,7 +20,7 @@ test("empty and unmeasured comparisons produce no rows or artificial zero error"
   ]),[]);
   assert.equal(cm(0),"0.0 cm");
   assert.equal(cm(undefined),"N/A");
-  assert.equal(regionScore({release:"2.1.0",regions:[]},"columbia","2.1.1"),null);
+  assert.equal(regionScore({release:"2.1.0",regions:[]},stations.sscofs,"2.1.1"),null);
 });
 
 test("daily summary separates units, source, date and availability",()=>{
@@ -37,7 +38,7 @@ test("daily summary separates units, source, date and availability",()=>{
 
 test("do not double count gauges, or score model inputs as independent checks",()=>{
   const a={site:"8761927",level_readings:1400,level_rmse_m:0.149};
-  const region="mississippi-atchafalaya";
+  const region=Object.entries(stations.inputs).find(([,sites])=>sites.includes("8761305"))![0];
   const run={region,reaches:[{station_checks:[{site:a.site},a,a,{...a,site:"8761305"}]}]};
   const checks=levelChecks(run,region);
   assert.equal(checks.length,2);
@@ -54,7 +55,7 @@ test("model comparisons require both centered errors on the matching station rec
   const check={site:"9439040",level_readings:1680,level_rmse_m:.2,
     SSCOFS:{readings:1606,rmse_tide_m:.12,ours_rmse_tide_m:.09}};
   const second={...check,site:"9440569",SSCOFS:{...check.SSCOFS,readings:80}};
-  const rows=levelChecks({region:"columbia",reaches:[{station_checks:[check,second]}]},"columbia");
+  const rows=levelChecks({region:stations.sscofs,reaches:[{station_checks:[check,second]}]},stations.sscofs);
   assert.equal(rows[0].comparison?.ours_rmse_tide_m,.09);
   assert.equal(rows[1].comparison,null);
 });

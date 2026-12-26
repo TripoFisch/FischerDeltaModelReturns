@@ -1,3 +1,4 @@
+import stations from "./stations.json" with { type: "json" };
 import type { Forecasts, Row } from "./data";
 
 export interface RegionScore {
@@ -32,20 +33,8 @@ export interface RunChecks {
 
 // Only the verified tidal boundaries in the 2.1.1 region files. The Venice
 // sites are also tagged held_out in [[stations]], but they set the sea levels.
-const inputs: Record<string, string[]> = {
-  "humboldt-bay": ["9418767"],
-  "mississippi-atchafalaya": ["8760922", "8761305", "8764227"],
-  "venice-lagoon": ["LIDO_DIGA_SUD", "MALAMOCCO_DIGA_NORD", "CHIOGGIA_DIGA_SUD"],
-};
-
-const names: Record<string, string> = {
-  "9418767": "North Spit", "8760922": "Southwest Pass", "8761305": "Shell Beach",
-  "8764227": "Amerada Pass", "8761927": "New Canal Station, Lake Pontchartrain",
-  "9439040": "Astoria", "9440569": "Skamokawa", "9440357": "Kalama", "9439201": "St. Helens",
-  "8518750": "The Battery", "8518979": "Coxsackie",
-  "9447130": "Seattle", "9446484": "Tacoma", "9445958": "Bremerton",
-  LIDO_DIGA_SUD: "Lido", MALAMOCCO_DIGA_NORD: "Malamocco", CHIOGGIA_DIGA_SUD: "Chioggia",
-};
+const inputs: Record<string, string[]> = stations.inputs;
+const names: Record<string, string> = stations.names;
 
 export const cm = (metres?: number) => Number.isFinite(metres) ? `${(metres! * 100).toFixed(1)} cm` : "N/A";
 
@@ -58,7 +47,7 @@ export function levelChecks(run: RunChecks | null, region: string) {
         !Number.isFinite(s.level_rmse_m) || s.level_rmse_m! < 0) return [];
     seen.add(s.site);
     const other = s.SSCOFS;
-    const comparison = region === "columbia" && other && other.readings >= 100 &&
+    const comparison = region === stations.sscofs && other && other.readings >= 100 &&
       Number.isFinite(other.ours_rmse_tide_m) && Number.isFinite(other.rmse_tide_m) &&
       Math.min(other.ours_rmse_tide_m,other.rmse_tide_m) >= 0 ? other : null;
     return [{ site: s.site, name: names[s.site] ?? s.site.replaceAll(".", " ").replace(/^./, c=>c.toUpperCase()),

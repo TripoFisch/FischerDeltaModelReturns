@@ -1,0 +1,55 @@
+{
+  "sscofs": "columbia",
+  "inputs": {
+    "humboldt-bay": [
+      "9418767"
+    ],
+    "mississippi-atchafalaya": [
+      "8760922",
+      "8761305",
+      "8764227"
+    ],
+    "venice-lagoon": [
+      "LIDO_DIGA_SUD",
+      "MALAMOCCO_DIGA_NORD",
+      "CHIOGGIA_DIGA_SUD"
+    ]
+  },
+  "names": {
+    "9418767": "North Spit",
+    "8760922": "Southwest Pass",
+    "8761305": "Shell Beach",
+    "8764227": "Amerada Pass",
+    "8761927": "New Canal Station, Lake Pontchartrain",
+    "9439040": "Astoria",
+    "9440569": "Skamokawa",
+    "9440357": "Kalama",
+    "9439201": "St. Helens",
+    "8518750": "The Battery",
+    "8518979": "Coxsackie",
+    "9447130": "Seattle",
+    "9446484": "Tacoma",
+    "9445958": "Bremerton",
+    "LIDO_DIGA_SUD": "Lido",
+    "MALAMOCCO_DIGA_NORD": "Malamocco",
+    "CHIOGGIA_DIGA_SUD": "Chioggia"
+  },
+  "tidal": {
+    "mississippi-atchafalaya": {
+      "provider": "USGS river flow",
+      "text": "We check the flow leaving each channel against the gauge at its downstream end. These three gauges do not supply the model’s river inputs."
+    },
+    "humboldt-bay": {
+      "provider": "NOAA · Water level",
+      "text": "We check the average water level in Samoa Channel against the North Spit gauge. Earlier readings help drive the model. Later readings test the forecast near the entrance. Accuracy farther inside remains unknown."
+    },
+    "venice-lagoon": {
+      "provider": "IOC radar · Water level",
+      "text": "We check the average water level in the Treporti channel against the Lido inlet radar. Earlier readings help drive the model. Later readings test the forecast near the entrance. Accuracy farther inside remains unknown."
+    },
+    "bosporus": {
+      "provider": "IOC radar · One-hour change in water level",
+      "text": "We compare how far the water rose or fell in one hour. The gauges use different zero points. Only Istanbul checks the strait itself. Şile and Yalova are about 40 km away on either side."
+    }
+  }
+}

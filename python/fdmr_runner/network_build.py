@@ -490,6 +490,40 @@ def pools(cfg: dict, channels: list[dict], basins=None) -> list[dict]:
     return out
 
 
+def check_route(channel: str, line) -> None:
+    """Reject backtracks and crossings before measuring a channel or reusing a cache.
+
+    Integer microdegrees match the saved precision. Sweep the segments west
+    to east and test only those whose bounding boxes can overlap.
+    """
+    pts = [(round(round(x, 6) * 1e6), round(round(y, 6) * 1e6)) for x, y in line]
+    if len(pts) < 2 or len(set(pts)) != len(pts):
+        raise ValueError(f"channel {channel}: repeated or missing point, check endpoints and waypoints")
+
+    def side(a, b, c):
+        return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+
+    segments = []
+    for i, (a, b) in enumerate(zip(pts, pts[1:])):
+        left, right = sorted((a[0], b[0]))
+        low, high = sorted((a[1], b[1]))
+        segments.append((left, right, low, high, i, a, b))
+    active = []
+    for left, right, low, high, i, a, b in sorted(segments):
+        active = [s for s in active if s[0] >= left]
+        for _, bottom, top, j, c, d in active:
+            if top < low or bottom > high:
+                continue
+            if abs(i - j) == 1:
+                # Neighbours share one endpoint, but cannot double back.
+                if side(a, b, c) or side(a, b, d) or (b[0]-a[0])*(d[0]-c[0]) + (b[1]-a[1])*(d[1]-c[1]) > 0:
+                    continue
+            elif side(a, b, c) * side(a, b, d) > 0 or side(c, d, a) * side(c, d, b) > 0:
+                continue
+            raise ValueError(f"channel {channel}: segments {i} and {j} overlap or cross, check waypoints")
+        active.append((right, low, high, i, a, b))
+
+
 def build(region_dir: Path, name: str, sections=None, waterways=None, only: list[str] | None = None, log=None,
           cache: Path | None = None, basins=None) -> dict:
     """The network described in `<name>.toml`: junctions, and each channel's
@@ -527,6 +561,7 @@ def build(region_dir: Path, name: str, sections=None, waterways=None, only: list
         key = json.dumps([ch, a, b, net["dx_m"], net.get("half_m"), net.get("step_m"), net["top"], line_src, bed_src, banks,
                           net.get("bank_m"), "banks_m"], sort_keys=True)
         if ch["id"] in done and done[ch["id"]]["key"] == key:
+            check_route(ch["id"], done[ch["id"]]["channel"]["coords"])
             out["channels"].append(done[ch["id"]]["channel"])
             continue
         if "coords" in ch:
@@ -540,6 +575,7 @@ def build(region_dir: Path, name: str, sections=None, waterways=None, only: list
                 line.extend(piece if not line else piece[1:])
             # The channel runs from junction to junction: its line's ends are moved onto them.
             line = [a, *line[1:-1], b] if len(line) > 2 else [a, b]
+        check_route(ch["id"], line)
         length = fdmr_geo.along(line)[-1]
         dx = ch.get("dx_m", net["dx_m"])
         m = max(2, int(math.ceil(length / dx)) + 1)

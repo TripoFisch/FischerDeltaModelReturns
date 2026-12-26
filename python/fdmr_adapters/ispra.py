@@ -457,3 +457,35 @@ class IspraAdapter:
             if fc_vals:
                 n += self.store.put_values(SOURCE, target_site, "discharge_forecast", "m3/s", fc_vals)
         return n
+
+
+def radar_samples(rows, start, end):
+    """Only original quarter-hour radar readings, on the instrument datum."""
+
+    for row in rows:
+        if not isinstance(row, dict) or row.get("sensor") != "rad":
+            continue
+        try:
+            t = int(
+                datetime.strptime(row["stime"], "%Y-%m-%d %H:%M:%S")
+                .replace(tzinfo=timezone.utc)
+                .timestamp()
+            )
+            v = float(row["slevel"])
+        except (ValueError, TypeError, KeyError):
+            continue
+        if start <= t <= end and t % 900 == 0 and MIN_LEVEL_M <= v <= MAX_LEVEL_M:
+            yield t, v
+
+
+def quarter_hour_radar(site, start, end, get=None):
+    """Fetch one instrument without phase shifting, bucketing or mixing sensors."""
+    def clock(t):
+        return datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
+
+    url = (f"{IOC_BASE}?query=data&code={site}&format=json"
+           f"&timestart={clock(start)}&timestop={clock(end)}")
+    rows = (get or http.get_json)(url, timeout=7, retries=0, max_bytes=3_000_000)
+    if not isinstance(rows, list):
+        raise TypeError("unexpected radar response")
+    return list(radar_samples(rows, start, end))

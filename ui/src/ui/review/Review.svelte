@@ -11,6 +11,7 @@
     byLead, cells, colour, dayAxis, isSkill, legendStops, MEASURES, rows, span, stationSeries, versionsSeen,
     type Cell, type Experiment, type Forecasts, type Measure, type Point, type RegionChecks, type Row, type SeriesFile,
   } from "./data";
+  import { tidalRegions, validTidal, type TidalReport } from "./tidal";
   import Scorecard from "./Scorecard.svelte";
   import { measuredRows, regionScore, type ScoreFile, type RunChecks } from "./scorecard";
   import Matrix from "./Matrix.svelte";
@@ -23,6 +24,7 @@
   import { kindVersion, type Versions } from "../versions";
   import { regionWord } from "../regionText";
 
+  let tidal = $state<TidalReport | null>(null);
   let forecasts = $state<Forecasts | null>(null);
   let all = $state<Row[]>([]);
   const release = "2.1.1";
@@ -56,16 +58,18 @@
     const blocks = await json<{ regions: Record<string, { name: string }> }>(own("blocks.json"));
     settleRegion(Object.keys(blocks?.regions ?? {}));
     selected = region;
-    const [f, ix, exps, val, emu, file] = await Promise.all([
+    const [f, ix, exps, val, emu, file, tidalFile] = await Promise.all([
       json<Forecasts>(data("validation/forecasts.json")),
       json<{ cycle: string; model_version: ModelVersion; release?: string; versions?: Versions }>(data("current/index.json")),
       json<{ experiments: { name: string }[] }>(data("experiments/index.json")),
       json<{ regions: Record<string, RegionChecks> }>(own("validation.json")),
       json<EmulatorSkill>(data("validation/emulator.json")),
       json<ScoreFile>("/sturgeon/scorecards/" + release + ".json"),
+      tidalRegions.has(selected) ? json<TidalReport>(data("validation/tidal-forecasts.json")) : null,
     ]);
     emulator = emu && Array.isArray(emu.groups) && emu.stations ? emu : null;
     scores = file;
+    tidal = validTidal(tidalFile, selected) ? tidalFile : null;
     forecasts = f && f.region === selected && Array.isArray(f.points) && Array.isArray(f.rows) &&
       Array.isArray(f.columns) && Number.isFinite(f.generated) ? f : null;
     all = forecasts ? measuredRows(forecasts, rows(forecasts)) : [];
@@ -202,7 +206,7 @@
       </div>
       <h1>{card?.name ?? regions.find(([id]) => id === selected)?.[1] ?? selected}</h1>
     </header>
-    <Scorecard region={selected} {release} {card} run={index} {forecasts} rows={all} />
+    <Scorecard region={selected} {release} {card} run={index} {tidal} {forecasts} rows={all} />
   {/if}
 
   {#if loaded && forecasts && all.length}

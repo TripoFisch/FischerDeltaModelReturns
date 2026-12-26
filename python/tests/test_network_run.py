@@ -194,3 +194,17 @@ def test_a_channels_own_values_reach_the_solver_and_the_salt(region):
     d = open_network.drive(region, "net", series, now - 86_400, 12, now=now)
     assert [c[3] for c in d.net.channels] == [0.025, 0.04] and d.dispersion_factor == [1.0, 2.5]
     assert any(n.startswith("channel river: its own dispersion_factor 2.5, manning 0.04") for n in d.notes)
+
+
+def test_publication_clock_brackets_odd_quarters():
+    times = np.arange(120, 1900 + 120, 120)
+    x = np.column_stack([times, 2 * times])
+    out = {"times": times, "ch_level": x, "end_q": x[:, :, None], "stations": {"a": times}}
+    target = np.array([900, 1800])
+    network_run._publish_grid(out, target)
+    np.testing.assert_array_equal(out["times"], target)
+    np.testing.assert_array_equal(out["ch_level"][:, 1], target * 2)
+    np.testing.assert_array_equal(out["stations"]["a"], target)
+    np.testing.assert_array_equal(out["end_q"][:, 0, 0], target)
+    with pytest.raises(ValueError, match="bracket"):
+        network_run._on_grid(times, np.array([900, 2700]), x)

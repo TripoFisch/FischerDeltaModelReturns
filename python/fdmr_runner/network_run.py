@@ -605,6 +605,33 @@ def geometry(
     return out_geo, ids
 
 
+def _on_grid(times, target, values):
+    """Sample a time-first array between adjacent solver records, never outside them."""
+    if not len(target) or times[0] > target[0] or times[-1] < target[-1]:
+        raise ValueError("solver records do not bracket the publication clock")
+    right = np.searchsorted(times, target)
+    left = np.where(times[right] == target, right, right - 1)
+    w = (target - times[left]) / np.maximum(times[right] - times[left], 1)
+    w = w.reshape((-1,) + (1,) * (values.ndim - 1))
+    return values[left] * (1 - w) + values[right] * w
+
+
+def _publish_grid(out, target):
+    """Move continuous network fields to the public clock together.
+
+    For example, seven 120-second steps are 14 minutes. A 15-minute
+    header on those records would accumulate over 90 minutes of drift
+    each day. Preserve the native solve and sample at UTC quarter hours.
+    """
+    times = out["times"]
+    for name, item in out.items():
+        if name in ("stations", "stations_c", "intakes_c"):
+            out[name] = {k: _on_grid(times, target, v) for k, v in item.items()}
+        elif name != "times" and isinstance(item, np.ndarray):
+            out[name] = _on_grid(times, target, item)
+    out["times"] = target
+
+
 def run(region_dir: Path, store: Store, out_root: Path, keep: int = 3) -> Path:
     import fdmr_py
 
@@ -634,11 +661,16 @@ def run(region_dir: Path, store: Store, out_root: Path, keep: int = 3) -> Path:
         start = t0 + spin
         if start >= now:
             raise ValueError(f"the store's readings begin {(now - first) / DAY:.1f} days before now: too few to settle a run")
-    steps = (end - t0) // dt
+    if not 0 < dt <= STEP_S:
+        raise ValueError("network dt must be positive and no longer than a publication step")
+    steps = (end - t0 + dt - 1) // dt  # bracket the final quarter hour
+    every = STEP_S // dt if STEP_S % dt == 0 else 1
     series = store_series(store)
     clock = time.monotonic()
     d = open_network.drive(region_dir, name, series, t0, steps, now=now)
-    out = open_network.simulate(d, every=STEP_S // dt, salt=salt, series=series, channels=True)
+    out = open_network.simulate(d, every=every, salt=salt, series=series, channels=True)
+    if STEP_S % dt:
+        _publish_grid(out, np.arange(t0 + STEP_S, end + 1, STEP_S))
     seconds = time.monotonic() - clock
 
     t = out["times"]
@@ -692,7 +724,10 @@ def run(region_dir: Path, store: Store, out_root: Path, keep: int = 3) -> Path:
         j = cfg["junctions"][nd]["id"]
         if ids[j] in col:
             inflow_steps[:, col[ids[j]]] += np.asarray(s)
-    rec_index = np.arange(len(t)) * (STEP_S // dt) + (STEP_S // dt) - 1  # each record's step
+    if STEP_S % dt:
+        inflow = _on_grid(t0 + np.arange(1, steps + 1) * dt, t, inflow_steps)
+    else:
+        inflow = inflow_steps[every - 1::every]
 
     stamp = writer.utc(now, "%Y%m%dT%H%MZ")
     pub = Path(out_root) / stamp
@@ -703,8 +738,8 @@ def run(region_dir: Path, store: Store, out_root: Path, keep: int = 3) -> Path:
     (pub / "geometry" / f"{reach}.json").write_text(json.dumps(geo, separators=(",", ":")), encoding="utf-8")
     n = len(geo["elements"])
     days = []
-    for d0 in range(start, end, DAY):
-        k = np.where((t > d0 - STEP_S) & (t >= d0) & (t < min(d0 + DAY, end + 1)) & keep_rec)[0]
+    for d0 in range(start, end + 1, DAY):
+        k = np.where((t >= d0) & (t < d0 + DAY) & keep_rec)[0]
         if not len(k):
             continue
         a, steps_d = int(t[k[0]]), len(k)
@@ -725,7 +760,7 @@ def run(region_dir: Path, store: Store, out_root: Path, keep: int = 3) -> Path:
         if n_pools and "pool_vol" in out:
             vol_mat[:, m_nodes:] = np.maximum(0.0, out["pool_vol"][k])
         fdmr_py.write_field_file(str(pub / reach / f"{day}.nodes.fdf"), f"{reach}:nodes", 1, m_tot, 1, steps_d, a, STEP_S, [
-            ("inflow", "m3/s", True, inflow_steps[rec_index[k]].ravel().tolist()),
+            ("inflow", "m3/s", True, inflow[k].ravel().tolist()),
             ("export", "m3/s", True, np.zeros((steps_d, m_tot)).ravel().tolist()),
             ("withdrawal", "m3/s", True, np.zeros((steps_d, m_tot)).ravel().tolist()),
             ("volume", "m3", True, vol_mat.ravel().tolist()),

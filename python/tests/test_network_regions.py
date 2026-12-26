@@ -83,3 +83,27 @@ def test_a_handoff_names_its_junction_by_its_place(region_dir, name):
             assert ids.index(h["junction"]) + 1 == h["node"], (region.id, h)
     for c in cfg["channels"]:
         assert c["from"] in ids and c["to"] in ids, (region.id, c["id"])
+
+
+@pytest.mark.parametrize("path", sorted(ROOT.glob("*/tidal.json")), ids=lambda p: p.parent.name)
+def test_tidal_routes_have_no_loops(path):
+    import fdmr_geo
+
+    for c in json.loads(path.read_bytes())["channels"]:
+        network_build.check_route(c["id"], c["coords"])
+        if "route_length_m" in c:
+            distance = round(fdmr_geo.along(list(map(tuple, c["coords"])))[-1], 1)
+            assert c["route_length_m"] == distance
+            assert (c["length_m"] == distance) == (c["length_basis"] == "corrected route")
+
+
+@pytest.mark.parametrize("line", [
+    [(0, 0), (1, 1), (0, 0.0000001)],  # repeated after rounding
+    [(0, 0), (2, 2), (1, 1)],  # partial backtrack
+    [(0, 0), (2, 2), (0, 2), (2, 0)],  # crossing without a shared vertex
+    [(0, 2), (2, 2), (2, 1), (1, 2)],  # touches the middle of an earlier leg
+])
+def test_loop_guard(line):
+    with pytest.raises(ValueError, match="channel example"):
+        network_build.check_route("example", line)
+    network_build.check_route("simple", [(2, 2), (1, 2), (0, 2), (0, 0), (1, 1)])

@@ -1,5 +1,7 @@
 <script lang="ts">
   import { cm, levelChecks, nextDay, type RegionScore, type RunChecks } from "./scorecard";
+  import TidalScores from "./TidalScores.svelte";
+  import { tidalRegions, type TidalReport } from "./tidal";
   import type { Forecasts, Row } from "./data";
 
   interface Props {
@@ -7,10 +9,11 @@
     release: string;
     card: RegionScore | null;
     run: RunChecks | null;
+    tidal: TidalReport | null;
     forecasts: Forecasts | null;
     rows: Row[];
   }
-  let { region, release, card, run, forecasts, rows }: Props = $props();
+  let { region, release, card, run, forecasts, tidal, rows }: Props = $props();
   const levels = $derived(levelChecks(run,region));
   const checks = $derived(levels.filter(r=>!r.input));
   const median = $derived(checks.length ? (checks[Math.floor(checks.length/2)].error +
@@ -79,6 +82,10 @@
   <p class="muted">The release summary is unavailable here. <a href="/sturgeon/#section-bakeoff-release">See all nine model scorecards</a>.</p>
 {/if}
 
+{#if tidalRegions.has(region)}
+  <TidalScores report={tidal} />
+{/if}
+
 {#if levels.length}
   <section class="recent">
     <h2>How closely did the map follow water levels?</h2>
@@ -124,6 +131,7 @@
   </section>
 {/if}
 
+{#if !tidalRegions.has(region) || days.length}
 <section class="recent">
   <h2>How did forecasts for the next day do?</h2>
   {#if !forecasts}
@@ -168,6 +176,7 @@
     <p>There are no completed next-day comparisons for the default live forecast. Other available periods and historical replays appear below.</p>
   {/if}
 </section>
+{/if}
 
 <style>
   .questions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
