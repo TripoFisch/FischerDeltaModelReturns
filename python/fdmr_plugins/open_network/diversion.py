@@ -6,7 +6,7 @@ from math import isfinite
 
 import numpy as np
 
-CFS = 0.3048**3
+CFS = 0.3048**3  # cubic metres per cubic foot, from the exact international foot
 
 
 def series(path):
