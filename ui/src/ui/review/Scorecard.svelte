@@ -129,7 +129,7 @@
   {#if !forecasts}
     <p>The daily score file could not be loaded. The release checks above are separate.</p>
   {:else if days.length}
-    <p class="muted">{forecasts.window_days} days ending {day(forecasts.generated)} UTC · Published forecasts across the versions used at the time.</p>
+    <p class="muted">{forecasts.window_days} days ending {day(forecasts.generated)} UTC · Archived forecasts from the versions in use at the time.</p>
     <p>We compare each station’s forecast for the next calendar day with its readings. The simple alternative assumes the last reading stays the same. This is a separate test from beating another model.</p>
     {#if region === "sf-bay-delta"}<p>These are the default forecasts, which use DSM2 for the Delta. The detailed view below also has trial forecasts from Sturgeon’s own solver.</p>{/if}
     <table class="forecast">
@@ -158,7 +158,7 @@
     {#if days.some(row => row.heldFlow)}
       <p>The current run holds the last measured flow steady at the river gauges listed here. That can produce ties with the no-change forecast. Earlier runs may have used different settings.</p>
     {/if}
-    <p class="muted">Each comparison covers one station on one day. We count wins only on matching readings. A calendar day can include different forecast times. Daily and map errors use root mean square error, which gives larger misses more weight.</p>
+    <p class="muted">Each comparison covers one station on one day. We count wins only on matching readings. We use the model’s UTC dates. Some older runs lack a verified publication time, so “next day” does not guarantee 24 hours of advance notice. Daily and map errors use root mean square error, which gives larger misses more weight.</p>
   {:else if !rows.length && forecasts.rows.length && forecasts.points.some(p=>p.source==="ispra" && p.parameter==="discharge")}
     <p><strong>N/A · No measured river flow.</strong> This archive estimates past flow from rainfall. Comparing forecasts with those estimates would not tell us how close they were to a gauge.</p>
   {:else if !rows.length}
