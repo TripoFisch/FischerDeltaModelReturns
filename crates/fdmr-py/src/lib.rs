@@ -2613,6 +2613,12 @@ impl PyLayered {
             .map_err(|e| PyValueError::new_err(e.to_string()))
     }
 
+    fn set_face_opening(&mut self, face: usize, z: Vec<f64>, widths: Vec<f64>) -> PyResult<()> {
+        self.block
+            .set_face_opening(face, z, widths)
+            .map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
     fn set_reversal_drag(&mut self, coefficients: Vec<f64>) -> PyResult<()> {
         self.block
             .set_reversal_drag(&coefficients)

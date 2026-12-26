@@ -400,6 +400,8 @@ pub struct Block {
     reversal_drag: Vec<f64>,
     // Optional intervening bed high points. Cell volumes stay unchanged.
     face_crests: Vec<Option<f64>>,
+    // Optional surveyed openings. These restrict conveyance, never cell storage.
+    openings: Vec<Option<Section>>,
     min_substep_s: f64,
     face_keels: Vec<(f64, f64)>,
     /// Enable pure map-derived tidally symmetric bend and constriction/expansion form drag.
@@ -566,6 +568,7 @@ impl Block {
             ri_beta_ent: 0.0,
             reversal_drag: Vec::new(),
             face_crests: Vec::new(),
+            openings: Vec::new(),
             min_substep_s: 0.0,
             face_keels: vec![(0.0, 1.0); nf],
             geom_form_drag: false,
@@ -633,7 +636,38 @@ impl Block {
         Ok(())
     }
 
+    /// Restrict a face by a surveyed elevation/width curve in metres.
+    /// Two empty arrays restore its unrestricted aperture. No state is remapped.
+    ///
+    /// # Errors
+    /// Rejects an unknown face or invalid section before changing the block.
+    pub fn set_face_opening(
+        &mut self,
+        fi: usize,
+        z: Vec<f64>,
+        widths: Vec<f64>,
+    ) -> Result<(), BlockError> {
+        if fi >= self.faces.len() {
+            return Err(BlockError("face index outside block".into()));
+        }
+        let opening = if z.is_empty() && widths.is_empty() {
+            None
+        } else {
+            // Only integrated area and top width are used here.
+            let perimeter = vec![0.0; z.len()];
+            Some(Section::new(z, widths, perimeter).map_err(|e| BlockError(e.to_string()))?)
+        };
+        self.openings.resize_with(self.faces.len(), || None);
+        self.openings[fi] = opening;
+        Ok(())
+    }
+
     fn aperture_floor(&self, fi: usize, bed: f64) -> f64 {
+        let bed = self
+            .openings
+            .get(fi)
+            .and_then(Option::as_ref)
+            .map_or(bed, |s| bed.max(s.bed()));
         self.face_crests
             .get(fi)
             .copied()
@@ -1079,13 +1113,18 @@ impl Block {
     /// full sub-sill pocket area at `H_MIN`.
     fn layer_aperture_above(
         &self,
+        fi: usize,
         end: End,
         other: End,
         col: &Column,
         k: usize,
         z_sill: f64,
     ) -> (f64, f64) {
-        if col.levels[k + 1] >= z_sill - 1e-12 {
+        // Preserve the original order of the thin-layer tests, including
+        // the roundoff tolerance at the bed, when no profile is present.
+        let opening = self.openings.get(fi).and_then(Option::as_ref);
+        let unobstructed = col.levels[k + 1] >= z_sill - 1e-12;
+        if unobstructed && opening.is_none() {
             return (col.area[k], col.width[k].max(1e-6));
         }
         let top = col.levels[k];
@@ -1099,9 +1138,11 @@ impl Block {
                 End::Port(_) => None,
             },
         };
-        if let Some(c) = cell_idx {
+        let lo = col.levels[k + 1].max(z_sill);
+        let (area, width) = if unobstructed {
+            (col.area[k], col.width[k].max(1e-6))
+        } else if let Some(c) = cell_idx {
             let sec = &self.cells[c].section;
-            let lo = col.levels[k + 1].max(z_sill);
             let p_hi = sec.props(top);
             let p_lo = sec.props(lo);
             let a_above = (p_hi.area - p_lo.area).max(0.0);
@@ -1109,7 +1150,16 @@ impl Block {
             (a_above, w_eff)
         } else {
             (col.area[k], col.width[k].max(1e-6))
+        };
+        if let Some(section) = opening {
+            let high = section.props(top);
+            let low = section.props(lo);
+            let limit = (high.area - low.area).max(0.0);
+            if limit < area {
+                return (limit, width.min(high.width.max(low.width).max(1e-6)));
+            }
         }
+        (area, width)
     }
 
     /// The column outside a level port, on its cell's section.
@@ -1474,8 +1524,8 @@ impl Block {
             a_face.clear();
             let z_sill = self.aperture_floor(fi, l.levels[n].max(r.levels[n]));
             for k in 0..n {
-                let (al, wl) = self.layer_aperture_above(face.from, face.to, l, k, z_sill);
-                let (ar, wr) = self.layer_aperture_above(face.to, face.from, r, k, z_sill);
+                let (al, wl) = self.layer_aperture_above(fi, face.from, face.to, l, k, z_sill);
+                let (ar, wr) = self.layer_aperture_above(fi, face.to, face.from, r, k, z_sill);
                 a_face.push(if al < H_MIN * wl || ar < H_MIN * wr {
                     al.max(ar)
                 } else {
@@ -1483,8 +1533,8 @@ impl Block {
                 });
             }
             for k in 0..n {
-                let (al, wl) = self.layer_aperture_above(face.from, face.to, l, k, z_sill);
-                let (ar, wr) = self.layer_aperture_above(face.to, face.from, r, k, z_sill);
+                let (al, wl) = self.layer_aperture_above(fi, face.from, face.to, l, k, z_sill);
+                let (ar, wr) = self.layer_aperture_above(fi, face.to, face.from, r, k, z_sill);
                 let thin_l = al < H_MIN * wl;
                 let thin_r = ar < H_MIN * wr;
                 if thin_l && thin_r {
@@ -1734,8 +1784,8 @@ impl Block {
                     (z_sill_q, side(face.from), side(face.to))
                 {
                     (
-                        self.layer_aperture_above(face.from, face.to, lc, k, zs),
-                        self.layer_aperture_above(face.to, face.from, rc, k, zs),
+                        self.layer_aperture_above(fi, face.from, face.to, lc, k, zs),
+                        self.layer_aperture_above(fi, face.to, face.from, rc, k, zs),
                     )
                 } else {
                     (
@@ -2827,6 +2877,75 @@ mod transport_trace;
 #[cfg(test)]
 mod form_drag_tests {
     use super::*;
+
+    #[test]
+    fn surveyed_aperture_conserves_salt_and_water_in_both_directions() {
+        let mut discharges = Vec::new();
+        for reverse in [false, true] {
+            let mut magnitudes = Vec::new();
+            for width in [None, Some(2000.0), Some(300.0), Some(0.0)] {
+                let cells = (0..2)
+                    .map(|_| Cell {
+                        section: Section::rectangular(-25.0, 1000.0, 30.0),
+                        length: 2000.0,
+                    })
+                    .collect();
+                let faces = vec![Face {
+                    from: End::Cell(0),
+                    to: End::Cell(1),
+                    dx: 2000.0,
+                    azimuth: 90.0,
+                    prev: None,
+                    next: None,
+                }];
+                let mut b = Block::new(
+                    Params {
+                        layers: 3,
+                        dispersion: 320.0,
+                        ..Params::default()
+                    },
+                    cells,
+                    faces,
+                    0,
+                )
+                .unwrap();
+                b.set_still(0.0, &[-5.0, -14.0], &[2.0, 8.0, 30.0]).unwrap();
+                b.set_cell(
+                    usize::from(reverse),
+                    &[5000.0, 9000.0, 11000.0],
+                    &[2.0, 8.0, 10.0],
+                )
+                .unwrap();
+                let held = (b.volume(), b.salt());
+                if let Some(w) = width {
+                    b.set_face_opening(0, vec![-25.0, -14.0, 0.0], vec![w, w, 2000.0])
+                        .unwrap();
+                    assert!(b
+                        .set_face_opening(0, vec![-1.0, -1.0], vec![1.0, 1.0])
+                        .is_err());
+                    assert!(b
+                        .set_face_opening(0, vec![0.0, 1.0], vec![1.0, f64::NAN])
+                        .is_err());
+                    assert!(b.set_face_opening(1, vec![], vec![]).is_err());
+                }
+                b.try_advance(1.0, &[], &[], (0.0, 0.0), (0.0, 0.0))
+                    .unwrap();
+                magnitudes.push(b.flows()[0][2].abs());
+                if width == Some(300.0) {
+                    discharges.push(b.flows()[0][2]);
+                }
+                assert!((b.volume() - held.0).abs() < 1e-9 * held.0);
+                assert!((b.salt() - held.1).abs() < 1e-9 * held.1);
+                b.set_face_opening(0, vec![], vec![]).unwrap();
+                assert!(b.openings[0].is_none());
+            }
+            assert_eq!(magnitudes[0], magnitudes[1]);
+            assert!(magnitudes[2] > 0.0 && magnitudes[2] < magnitudes[0]);
+            assert_eq!(magnitudes[3], 0.0);
+        }
+        assert!(discharges[0] * discharges[1] < 0.0);
+        assert!((discharges[0] + discharges[1]).abs() < 1e-10);
+    }
 
     #[test]
     fn intervening_crest_is_symmetric_and_preserves_storage() {
