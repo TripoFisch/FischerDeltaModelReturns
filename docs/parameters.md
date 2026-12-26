@@ -4086,6 +4086,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/soil.py:55](../python/fdmr_runner/soil.py#L55) | `SAMPLE_GRID` | `(3, 2)` | OpenET samples across an area: columns, rows |
 | [python/fdmr_runner/soil.py:56](../python/fdmr_runner/soil.py#L56) | `SAMPLE_SIZE` | `(0.10, 0.08)` | degrees of longitude, latitude: about 8.8 by 8.9 km, 19,000 acres (OpenET allows 50,000 a query) |
 | [python/fdmr_runner/solver_publish.py:18](../python/fdmr_runner/solver_publish.py#L18) | `STEP` | `900` |  |
+| [python/fdmr_runner/tidal_scores.py:23](../python/fdmr_runner/tidal_scores.py#L23) | `HOUR` | `3600` | unit: seconds in an hour |
 | [python/fdmr_runner/trial.py:38](../python/fdmr_runner/trial.py#L38) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/virtual.py:60](../python/fdmr_runner/virtual.py#L60) | `HOUR` | `3600` | unit: seconds in an hour |
 | [python/fdmr_runner/virtual.py:61](../python/fdmr_runner/virtual.py#L61) | `DAY` | `86_400` | unit: seconds in a day |
