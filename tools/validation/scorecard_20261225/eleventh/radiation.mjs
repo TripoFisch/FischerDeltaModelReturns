@@ -1,5 +1,5 @@
 // Depth-limited, stationary wave fields recomputed at each six-minute forcing record.
-// Use only the larger energy where local and measured wind seas overlap.
+// Default to the larger energy where local and measured wind seas overlap.
 import { readFileSync } from 'node:fs';
 import { solve } from '../ninth/momentum.mjs';
 
@@ -60,7 +60,22 @@ export function coastal(cfg, observe = null, incomingFlux = null) {
         const edge = incomingFlux && ((i===0 && px>1e-12) || (j===0 && py>1e-12));
         const hs2=edge ? incomingFlux(index,k,height>0)/cg :
           incoming ? height*height : (px*fromX+py*fromY)/cg+growth*ds;
-        const limited=Math.min(hs2,(w.gamma*h[k])**2);
+        const cap=(w.gamma*h[k])**2;
+        // Optional nested experiment. Propagate only the local energy left
+        // after breaking against the shared limit. Add stress tensors in
+        // their own directions, without sending swell through the wind ray.
+        if(cfg.splitSeas && !height && energy[k]>0) {
+          const local=Math.min(hs2,Math.max(0,cap-energy[k]));
+          flux[k]=cg*local;
+          if(!local) continue;
+          const [a,b,c]=stress(local,n,x,y);
+          xx[k]+=a; yy[k]+=b; xy[k]+=c;
+          energy[k]+=local;
+          checks.maxHs=Math.max(checks.maxHs,Math.sqrt(energy[k]));
+          checks.maximumRatio=Math.max(checks.maximumRatio,Math.sqrt(energy[k])/h[k]);
+          continue;
+        }
+        const limited=Math.min(hs2,cap);
         flux[k]=cg*limited;
         if(limited<=energy[k]) continue;
         energy[k]=limited;

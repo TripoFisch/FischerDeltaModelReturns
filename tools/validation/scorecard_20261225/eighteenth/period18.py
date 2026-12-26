@@ -13,7 +13,7 @@ PRIOR = period17.PRIOR
 WINTER = period17.WINTER
 OLD = {"nl": period17.OLD["nl"] + period17.NEW["nl"], "bay": period17.OLD["bay"]}
 PLAN = json.loads(Path(__file__).with_name("plan.json").read_bytes())
-PLAN.update(json.loads(Path(__file__).with_name('supplement.json').read_bytes()))
+PLAN.update(json.loads(Path(__file__).with_name("supplement.json").read_bytes()))
 path = Path(__file__).with_name("reserve.json")
 NL = json.loads(path.read_bytes()) if path.exists() else {}
 BAY = {"jul23bay": "2023-07-01", "nov24bay": "2024-11-01"}
