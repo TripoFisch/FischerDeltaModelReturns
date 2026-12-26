@@ -6,7 +6,7 @@ import { relative, resolve } from "node:path";
 // The regions' own settings files (regions/<id>/**/*.toml), served at
 // region-data/<id>/..., so the model editor can write a "propose as a change"
 // patch against the very text it changes (#131). Settings only, no code.
-const REGIONS = resolve(__dirname, "../regions");
+const REGIONS = resolve(import.meta.dirname, "../regions");
 function tomls(dir: string): string[] {
   return readdirSync(dir).flatMap((n) => {
     const p = resolve(dir, n);
@@ -48,10 +48,10 @@ export default defineConfig({
     // The map, each region's own review page and model editor (#131), and its help on settings.
     rollupOptions: {
       input: {
-        main: resolve(__dirname, "index.html"),
-        validation: resolve(__dirname, "validation/index.html"),
-        editor: resolve(__dirname, "editor/index.html"),
-        help: resolve(__dirname, "help/index.html"),
+        main: resolve(import.meta.dirname, "index.html"),
+        validation: resolve(import.meta.dirname, "validation/index.html"),
+        editor: resolve(import.meta.dirname, "editor/index.html"),
+        help: resolve(import.meta.dirname, "help/index.html"),
       },
     },
   },

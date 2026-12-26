@@ -50,6 +50,7 @@ from fdmr_plugins.fvcom import extend, fields, mesh
 from fdmr_plugins.fvcom.flux import mesh_outflow
 from fdmr_plugins.fvcom.layout import Layout, read_layout
 
+from . import coastal_grid as grid_cache
 from . import writer
 
 HOUR = 3600
@@ -985,10 +986,9 @@ def extension_hours(cfg: dict, fit: extend.Fit, hours: dict[int, Path], latest: 
 def coast_join(region_dir: Path) -> dict | None:
     """The coastal reach's join, if the region has one (coast.toml [join],
     with the coastal reach's id as `to`)."""
-    p = Path(region_dir) / "coast.toml"
-    if not p.exists():
+    c = grid_cache.load(Path(region_dir))
+    if c is None:
         return None
-    c = tomllib.loads(p.read_text(encoding="utf-8"))
     return {**c["join"], "to": c["reach"]} if "join" in c else None
 
 
@@ -1213,8 +1213,10 @@ def main(argv: list[str] | None = None) -> int:
     if coastal_join:
         if args.coast_grid is None or args.coast_grid.name != "grid.npz" or not args.coast_grid.is_file():
             raise ValueError("the coastal join requires --coast-grid from the coastal grid preflight")
-        from . import coast
-        coastal_grid = coast.cached_grid(coast.load(region_dir), args.coast_grid.parent)
+        coast_cfg = grid_cache.load(region_dir)
+        if coast_cfg is None:
+            raise ValueError("the coastal join requires coast.toml for coastal grid preflight")
+        coastal_grid = grid_cache.cached_grid(coast_cfg, args.coast_grid.parent)
         if coastal_grid is None:
             raise ValueError("coastal grid settings do not match this region; run the coastal grid preflight")
     now = int(time.time())

@@ -113,7 +113,7 @@ function appendShapePath(ctx: CanvasRenderingContext2D, shape: ParticleShape, co
 }
 
 export interface ParticleSink {
-  beginFrame(certainty: number, rings: boolean, ringStroke: string): void;
+  beginFrame(certainty: number, rings: boolean): void;
   pushFlow(lon: number, lat: number, speed: number, col: string | undefined, shape?: ParticleShape): void;
   pushParcel(lon: number, lat: number, logMgL: number): void;
   endFrame(): void;
@@ -140,7 +140,6 @@ export class ParticleCanvas implements ParticleSink {
 
   private certainty = 1;
   private rings = true;
-  private ringStroke = "#ff8c42";
   private onCamera = () => this.paint();
 
   constructor(map: MapLibreMap, plainColor: string) {
@@ -160,12 +159,11 @@ export class ParticleCanvas implements ParticleSink {
     this.paint();
   }
 
-  beginFrame(certainty: number, rings: boolean, ringStroke: string): void {
+  beginFrame(certainty: number, rings: boolean): void {
     this.flowCount = 0;
     this.parcelCount = 0;
     this.certainty = certainty;
     this.rings = rings;
-    this.ringStroke = ringStroke;
   }
 
   pushFlow(lon: number, lat: number, speed: number, col: string | undefined, shape: ParticleShape = 0): void {
@@ -319,7 +317,6 @@ export class ParticleCanvas implements ParticleSink {
     // 2. Released pollutant parcels (concentration-scaled translucency & radius, low-to-high painter order).
     if (this.parcelCount > 0) {
       const rBase = lerpClamped(zoom, 6, 12, 1.4, 3.3);
-      const tau = Math.PI * 2;
       // 17 quantized concentration bands across [MIN_VISIBLE_LOG_MGL (-4.0), 0.0] at 0.25-decade steps.
       const bandCount = 17;
       const bandCoords: number[][] = Array.from({ length: bandCount }, () => []);
@@ -352,24 +349,14 @@ export class ParticleCanvas implements ParticleSink {
         const rq = rBase * lerpClamped(q, MIN_VISIBLE_LOG_MGL, 0, 0.58, 1.05);
         ctx.globalAlpha = alpha;
         const col = pollutantHexAt(q, this.certainty);
+        ctx.beginPath();
+        appendShapePath(ctx, 0, coords, rq);
         if (this.rings) {
           ctx.strokeStyle = col;
           ctx.lineWidth = lerpClamped(q, MIN_VISIBLE_LOG_MGL, 0, 0.9, 1.5);
-          ctx.beginPath();
-          for (let j = 0; j < coords.length; j += 2) {
-            const x = coords[j], y = coords[j + 1];
-            ctx.moveTo(x + rq, y);
-            ctx.arc(x, y, rq, 0, tau);
-          }
           ctx.stroke();
         } else {
           ctx.fillStyle = col;
-          ctx.beginPath();
-          for (let j = 0; j < coords.length; j += 2) {
-            const x = coords[j], y = coords[j + 1];
-            ctx.moveTo(x + rq, y);
-            ctx.arc(x, y, rq, 0, tau);
-          }
           ctx.fill();
         }
       }

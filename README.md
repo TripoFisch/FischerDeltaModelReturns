@@ -1,5 +1,7 @@
 # Fischer Delta Model Returns
 
+[Architecture](ARCHITECTURE.md) · [Documentation](docs/README.md) · [All regions](docs/regions/README.md) · [Browser development](ui/README.md) · [Code review](docs/quality/code-review-2.1.md)
+
 Where water goes from Shasta Dam through the Delta and the Bay, out past the Golden Gate to the shelf break: now, over the last 14 days and over the next 14, shown as moving particles on a map. A free visualization, called **Sturgeon** on TripoFisch.
 
 **Live site: [tripofisch.com/sturgeon](https://tripofisch.com/sturgeon/)** (the project's page; the interactive viewer launches from it). Nine live watersheds run on the same engine today, each governed by a self-diagnosing `environment.toml` World Contract ([Build Your Own Model](https://tripofisch.com/sturgeon/build-a-model/)): the San Francisco Bay-Delta at [tripofisch.com/sturgeon/bay-delta/](https://tripofisch.com/sturgeon/bay-delta/), the Netherlands' 97-junction / 79-channel / 24-pool Rhine-Meuse & IJsselmeer delta at [tripofisch.com/sturgeon/rhine-meuse/](https://tripofisch.com/sturgeon/rhine-meuse/), the Pacific Northwest's Columbia River estuary at [tripofisch.com/sturgeon/columbia/](https://tripofisch.com/sturgeon/columbia/), New York-New Jersey Harbor (opening at the Brooklyn Bridge) at [tripofisch.com/sturgeon/ny-harbor/](https://tripofisch.com/sturgeon/ny-harbor/), #5 Puget Sound, Elliott Bay & Green-Duwamish at [tripofisch.com/sturgeon/puget-sound/](https://tripofisch.com/sturgeon/puget-sound/), #6 Venice Lagoon & Four MOSE Barriers at [tripofisch.com/sturgeon/venice-lagoon/](https://tripofisch.com/sturgeon/venice-lagoon/), **#7 Humboldt Bay, Eel & Mad Rivers** at [tripofisch.com/sturgeon/humboldt-bay/](https://tripofisch.com/sturgeon/humboldt-bay/), **#8 Lower Mississippi-Atchafalaya Delta** at [tripofisch.com/sturgeon/mississippi-atchafalaya/](https://tripofisch.com/sturgeon/mississippi-atchafalaya/), and **#9 Istanbul, the Bosporus & Golden Horn** at [tripofisch.com/sturgeon/bosporus/](https://tripofisch.com/sturgeon/bosporus/). Each region has its own forecast scorecard (`validation/`) and browser model editor (`editor/`), linked from its map, alongside plain-English [Release Notes & the 14-Day Bakeoff Report](https://tripofisch.com/sturgeon/release-notes/) and the [Official Lab Notebook](https://tripofisch.com/sturgeon/lab-notebook/).
@@ -12,6 +14,9 @@ Where water goes from Shasta Dam through the Delta and the Bay, out past the Gol
 
 This checkpoint includes channel and tidal connection fixes, improved playback, separate short-range Puget Sound station forecasts and 18 rounds of benchmark evidence. The scorecard stands at 18 green, 8 amber and 0 red. The latest Rotterdam, Benicia and Keansburg experiments remain research trials. See the [runner guide](runner/README.md) for installation and the [replay instructions](tools/validation/scorecard_20261225/eighteenth/methods.md) for independent checks.
 
+<details>
+<summary>Historical 2.0.0 release and comparisons</summary>
+
 ## Release 2.0.0 — 9 Live Watersheds (`Humboldt Bay`, `Mississippi-Atchafalaya`, `Bosporus`), Opt-In Deep-Slot & Harbour-Pocket Physics, Ontogenetic Diet & Growth Dilution, Asynchronous Surge Barriers & Classic Natural Streams (`C149–C150`)
 
 Tagged release **[`v2.0.0`](https://github.com/TripoFisch/FischerDeltaModelReturns/releases/tag/v2.0.0)** ([`docs/release-2.0.0.md`](docs/release-2.0.0.md), building directly atop immutable **[`v1.9.2`](docs/release-1.9.2.md)** at `e18262ee` through **[`v1.3.0`](docs/release-1.3.md)** at `99634e0f`) expands Sturgeon from **6 to 9 complete, single-counted live watersheds** (`humboldt-bay`, `mississippi-atchafalaya`, `bosporus` — each with dedicated Protomaps `.pmtiles` basemap, real shoreline `display_water.json`, clash-free 6-minute scheduling across 10 regions, and finite 48-h `SaintVenant` checks), promotes opt-in deep-slot bed-shear entrainment (`+0.8823 psu` trench flush, `0.0 m/s` 14-day hydrostatic rest), harbour-pocket tidal-prism exchange (`+0.6171/+1.5554 psu` upper salt gain), ontogenetic whitefish diet shift (`-14.79%` overshoot) and clam somatic growth dilution (`t½ 23.9 -> 16.91 d`), asynchronous `SurgeBarrier` controls (`30.0 min` MOSE lead, standing-pier `Oosterscheldekering`), and Godfrey & Frederick's (1970) 5 classic natural streams (`0.761 vs. 1.597 log10 decades` RMSE), bringing the Official Lab Notebook to **67 studies (`E1 + C1–C150`, Entries `#66` & `#67`)** while preserving byte-exact default `fdmr-math::layered::Block` identity (`baseline-identity-b.csv`). See [`docs/release-2.0.0.md`](docs/release-2.0.0.md) for the complete `C149`–`C150` verification scorecard and [`docs/release-1.9.2.md`](docs/release-1.9.2.md) through [`docs/release-1.8.md`](docs/release-1.8.md) for prior releases:
@@ -23,13 +28,15 @@ Tagged release **[`v2.0.0`](https://github.com/TripoFisch/FischerDeltaModelRetur
   - *North Bay Clam Selenium (`2019–2020` RMP Holdout `-81.3%`), `arctan(ω/ke)/ω` Phase Clock, White Sturgeon (`-21.7%`), 3-Label Mud/`MeHg` Provenance & Breadth Cases 2–18 (`C106, C107, C109–C111, C114–C117`):* colocated Suisun `4.1` & Carquinez `8.1` `2×2` Measured-vs-Sturgeon exposure scored **`2.23–3.28 µg/g` (`r = 0.94–0.96`)**, post-$t_0$ **`2019–2020` SFEI/RMP holdout RMSE fell `8.886 -> 3.185 -> 1.659 µg/g` (`-81.3%`)**, unlocked **western Suisun White Sturgeon muscle Se improved `-21.7%` (`3.380 -> 2.647 µg/g`)**, Palo Alto clam Ag growth dilution cut RMSE **`12.16 -> 2.49 µg/g` (`-79.5%`)**, 60-d 2-class Mallard floc+fluff raised Feb AR `r = 0.086 -> 0.519` (`51.69 -> 45.08 NTU`; `56.1%` fresh Storm-2 washload / `42.2%` pre-Storm-1 mud / `1.7%` Storm-1 fluff), Yolo Bypass trapped **`98.8%` `THg`** while exporting **`3.28×` `MeHg` (`90.71%` locally methylated in-situ)**, 1986 Sandoz Rhine groyne storage cut arrival MAE **`8.0 -> 0.75 h` (`-90.6%`)**, 2010 Lower Columbia Willamette load cut fish liver RMSE **`46.47 -> 22.55 ng/g` (`-51.5%`)**, and Jan 2024 Lower Passaic scour routed `487.5 kg` via Kill Van Kull vs. `0.0 kg` via Arthur Kill (Upper Bay oysters `0.20 -> 3.71 µg/g`).
   - *All 4 Live Watersheds 14-Day Reality & Agency Parity Retained (`C118`):* NY Harbor Jan 2024 storm **`-74.1% / -68.1%` (`+3.3 / +7.4 cm` crests, `0.063 m` Keansburg)**, 14-d Battery **`0.093 m` centered (`-60.3%`)**, KVK/Newark ADCPs **`0.185 / 0.158 m/s`**, Newark `SF₆` `H³` **`11.87 d`**; Netherlands Storm Pia 2-h `Maeslantkering` sinking **`-2.9 cm` Rotterdam peak (`-95.2%`)** & `P1` 3-layer **`470.5 vs. 557.5 mg/L` 1D (`-25.4%` Oct drought)**; Columbia held-out Port Westward **`1,403.7 m³/s` (`r = 0.982`, `-92.2%` vs. `v1.4.0`)**, Dodson→Longview **`0.254 °C`**, 3-h 2D GPS drifters **`+72.1%`**; and SF Bay-Delta **`1,247.0 / 2,102.6 µS/cm`**, Threemile flow **`-67.8%`**, Sac `2019` Walnut Grove EC trough **`50.0 vs. 52.25 h` (`15.0 µS/cm`)**, Richmond tide **`0.0362 m` (`-37.7%` vs. 3D SFBOFS)**, and Feb AR mud **`15.49 NTU`**.
 
+</details>
+
 ## Start here
 
 Read these in order:
 
-1. [What this version actually models](docs/current-model.md): current live defaults across all 9 watersheds, `environment.toml` World Contracts, `scorer_guard` zero-fallback scoring, 3-layer WASM shear dispersion & volume-weighted marker shapes, selectable/opt-in physics blocks, particle mathematics, interface limits, what the `v2.0.0`..`v1.3.0` bakeoffs showed, and what fourteen days does and does not mean. Reviewed 18 December 2026 against code and regional settings.
+1. [What this version actually models](docs/current-model.md): current live defaults across all 9 watersheds, `environment.toml` World Contracts, `scorer_guard` zero-fallback scoring, 3-layer WASM shear dispersion & volume-weighted marker shapes, selectable/opt-in physics blocks, particle mathematics, interface limits, what the `v2.0.0`..`v1.3.0` bakeoffs showed, and what fourteen days does and does not mean. See the 2.1.0 update above the detailed 2.0.0 baseline.
 2. [How it works](docs/how-it-works.md): the data-flow diagram above in words, then diagrams of one cycle, the validation and where it runs, each box naming its code.
-3. [Specification](docs/specification.md), section 4: the architecture and the seams between modules. The rest of the specification says what the app does and why.
+3. [Architecture](ARCHITECTURE.md) explains the current components and interfaces. The [original specification](docs/specification.md) records the design decisions.
 4. [The maths](docs/maths.md), kind of water by kind, each with its sources and the tests that check it.
 5. [Published flow-field format](docs/format.md): what the model runner writes and the viewer reads.
 
@@ -75,7 +82,8 @@ The code is built from separate modules with explicit seams (specification secti
 | `substances/` | The substance library, bank types and kinds of place, shared by every region (`tools/substances.py` checks it) | TOML |
 | `text/` | On-screen words: data only | JSON |
 | `runner/dsm2` | Builds DWR's DSM2 natively on Linux, with our two published GTM patches | Shell, Fortran |
-| `runner/schedule` | The model runner's cycles (systemd timers): rivers and the Rhine-Meuse and Columbia tidal networks hourly; the Delta, the Bay and the coast every 6 hours; a nightly hindcast; the queue of what-ifs | Shell |
+| `runner/schedule` | Cycle lock and timers for all [configured regions](docs/regions/README.md) | Shell and systemd |
+| `runner/compute` | Controlled off-runner jobs, archive verification and resource limits | Python and shell |
 | `runner/web` | The viewer's web server (Caddy) on the model runner, behind tripofisch.com/sturgeon/, with the owner's what-ifs at `/runner/`; `deploy_app.sh` puts a new viewer build live | Caddyfile, shell |
 | `tools/` | Documentation generators, the seam check, a development server, and validation studies (`tools/validation`) | Python |
 | `contract/` | The block contract's registry of quantities ([docs/contract.md](docs/contract.md)) | TOML |
@@ -84,25 +92,29 @@ The code is built from separate modules with explicit seams (specification secti
 
 ## Local quickstart
 
-With Python 3.11 or later, Rust (with the `wasm32-unknown-unknown` target and `wasm-pack`) and Node 20 or later:
+Use Linux for the full runner suite. Its publication and locking tests exercise POSIX facilities. CI uses Python 3.13 (the package requires 3.11+), stable Rust with `wasm-pack` and a current Node 22 release. Node 24 also supports the viewer tests. From the repository root run
 
 ```sh
 python -m venv .venv && . .venv/bin/activate
-pip install -e 'python[test]' ./crates/fdmr-py
+python -m pip install -e './python[test]' ./crates/fdmr-py ruff
+rustup target add wasm32-unknown-unknown
 cd python && python -m pytest -q && cd ..
 wasm-pack build crates/fdmr-wasm --target web --release --out-dir ../../ui/src/compute/pkg
-cd ui && npm ci && npm run build && cd ..
+(cd ui && npm ci && npm run check && npm test && npm run build)
 ```
 
 The viewer reads a published cycle from `data/<region>/current` beside it. To serve a build with the model runner's published files (or a copy of them): `python tools/dev_server.py ui/dist --mount data=/srv/fdmr-data/publish`. Fetching live data and running the models (DSM2 among them) needs the model runner's set-up, in `runner/README.md`.
 
 ## Checks
 
-CI (`.github/workflows/ci.yml`) runs these on every push:
+The [CI workflow](.github/workflows/ci.yml) includes these checks. See the [documentation guide](docs/README.md) for generated files and the [viewer guide](ui/README.md) for browser checks.
 
 ```sh
 # Module seams and documents
 python -I tools/check_seams.py
+python -I tools/docs_index.py --check
+python -I tools/lab_notebook.py --check
+node --test tools/notebook_assets/test_notebook.mjs
 python -I tools/references.py --check   # every ref:<key> names a reference, every reference is cited, the lists are current
 python tools/maths_doc.py --check       # docs/maths.md matches the register of maths
 python tools/params_doc.py --check      # docs/parameters.md matches the code and regions
@@ -124,7 +136,7 @@ cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test --r
 
 # Viewer
 wasm-pack build crates/fdmr-wasm --target web --release --out-dir ../../ui/src/compute/pkg
-cd ui && npx svelte-check --tsconfig ./tsconfig.json && npx vite build
+(cd ui && npm ci && npm run check && npm test && npm run build)
 ```
 
 ## Licence

@@ -2,6 +2,8 @@
 
 Reads seams.toml and fails if:
   - a module depends on another module its `may_use` does not list;
+  - a module is missing, the allowed dependency graph cycles, or a runtime
+    source file lives outside the declared modules and exemptions;
   - a data-only module contains code;
   - an engine module names a place from any region's guard words
     (regions/*/region.toml, [guard] words), so nothing place-specific
@@ -19,9 +21,12 @@ import ast
 import re
 import sys
 import tomllib
+from graphlib import CycleError, TopologicalSorter
 from pathlib import Path
 
-CODE_SUFFIXES = {".rs", ".py", ".ts", ".js", ".svelte", ".c", ".f90", ".for", ".sh"}
+TS_SUFFIXES = {".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".mts", ".cts", ".svelte"}
+CODE_SUFFIXES = TS_SUFFIXES | {".rs", ".py", ".c", ".f90", ".for", ".sh"}
+RUNTIME_ROOTS = ("python", "crates", "ui/src", "runner", "regions", "text", "substances")
 SKIP_DIRS = {"target", "node_modules", "__pycache__", "dist", ".venv", ".claude"}  # .claude: agents' worktrees
 
 
@@ -29,8 +34,12 @@ def files(root: Path, suffixes: set[str]) -> list[Path]:
     """The files under root with these suffixes, skipping SKIP_DIRS below root only:
     a checkout that is itself under .claude/worktrees/ is still checked (#140)."""
     out = []
-    for p in root.rglob("*"):
-        if p.is_file() and p.suffix.lower() in suffixes and not SKIP_DIRS & set(p.relative_to(root).parts):
+    # Prune build trees before descent. Paths above the checkout never count.
+    for p in root.iterdir():
+        if p.is_dir():
+            if p.name not in SKIP_DIRS and not p.is_symlink():
+                out.extend(files(p, suffixes))
+        elif p.suffix.lower() in suffixes and p.is_file():
             out.append(p)
     return out
 
@@ -38,42 +47,109 @@ def files(root: Path, suffixes: set[str]) -> list[Path]:
 def rust_deps(mod: dict, root: Path, by_crate: dict[str, str]) -> set[str]:
     cargo = tomllib.loads((root / mod["path"] / "Cargo.toml").read_text(encoding="utf-8"))
     names: set[str] = set()
-    for section in ("dependencies", "dev-dependencies", "build-dependencies"):
-        names |= set(cargo.get(section, {}))
+    # A dependency keeps its package identity under a local or platform alias.
+    for table in [cargo, *cargo.get("target", {}).values()]:
+        for section in ("dependencies", "dev-dependencies", "build-dependencies"):
+            for alias, spec in table.get(section, {}).items():
+                names.add(spec.get("package", alias) if isinstance(spec, dict) else alias)
     return {by_crate[n] for n in names if n in by_crate}
 
 
-def python_deps(mod: dict, root: Path, by_package: dict[str, str]) -> set[str]:
-    found: set[str] = set()
-    for f in files(root / mod["path"], {".py"}):
-        tree = ast.parse(f.read_text(encoding="utf-8"), filename=str(f))
-        for node in ast.walk(tree):
+def python_imports(
+    root: Path, modules: dict, by_package: dict[str, str],
+) -> tuple[dict[str, set[str]], list[str]]:
+    """Check import directions between files, including lazy relative imports.
+
+    Package initializers are modules too. An imported name can refer to a
+    submodule or to a value defined in its parent. Skip self references and
+    imports of libraries outside the runner.
+    """
+    # Reuse one syntax-tree walk for file cycles and package boundaries.
+    # Retain only dependency names so the tree can be freed after each file.
+    sources = {}
+    packages: dict[str, set[str]] = {}
+    for owner, mod in modules.items():
+        if mod["kind"] != "python" or not (root / mod["path"]).is_dir():
+            continue
+        package = root / mod["path"]
+        packages[owner] = set()
+        for path in files(package, {".py"}):
+            suffix = path.relative_to(package).with_suffix("").parts
+            name = ".".join((mod["package"], *suffix)).removesuffix(".__init__")
+            sources[name] = (owner, path)
+    graph = TopologicalSorter()
+    for name, (owner, path) in sources.items():
+        package = name if path.stem == "__init__" else name.rpartition(".")[0]
+        deps = set()
+        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"), filename=str(path))):
             if isinstance(node, ast.Import):
-                tops = [a.name.split(".")[0] for a in node.names]
-            elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
-                tops = [node.module.split(".")[0]]
-            else:
-                continue
-            found |= {by_package[t] for t in tops if t in by_package}
-    return found
+                deps.update(a.name for a in node.names)
+            elif isinstance(node, ast.ImportFrom):
+                prefix = package.split(".") if node.level else []
+                if node.level > 1:
+                    prefix = prefix[:1 - node.level]
+                base = ".".join([*prefix, node.module or ""]).rstrip(".")
+                for alias in node.names:
+                    child = f"{base}.{alias.name}"
+                    deps.add(child if child in sources else base)
+        for dep in deps:
+            top = dep.partition(".")[0]
+            if top in by_package:
+                packages[owner].add(by_package[top])
+        graph.add(name, *sorted((deps & sources.keys()) - {name}))
+    try:
+        graph.prepare()
+    except CycleError as exc:
+        return packages, ["Python import cycle: " + " -> ".join(exc.args[1])]
+    return packages, []
 
 
-TS_IMPORT = re.compile(r"""(?:import|export)[^'"]*?from\s*['"]([^'"]+)['"]|import\s*\(\s*['"]([^'"]+)['"]""")
+# Static imports (including bare side effects), re-exports and literal
+# import() expressions. Worker creation is a URL at the interface boundary,
+# not a module import. This deliberately does not evaluate computed strings.
+TS_IMPORT = re.compile(
+    r"""(?x) \b(?:import|export)\b[\w$*,\s{}]+?\bfrom\s*['"]([^'"]+)['"] """
+    r"""| \bimport\s*(?:\(\s*)?['"]([^'"]+)['"] """
+)
+TS_COMMENTS = re.compile(r"""(?s)/\*.*?\*/|//[^\n]*|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')""")
 
 
 def ts_deps(mod: dict, root: Path, by_path: dict[str, str]) -> set[str]:
     found: set[str] = set()
     base = root / mod["path"]
-    for f in files(base, {".ts", ".js", ".svelte"}):
-        for m in TS_IMPORT.finditer(f.read_text(encoding="utf-8")):
-            spec = m.group(1) or m.group(2)
-            if not spec.startswith("."):
-                continue
-            target = (f.parent / spec).resolve()
-            for path, name in by_path.items():
-                if target.is_relative_to((root / path).resolve()):
-                    found.add(name)
+    paths = {(root / path).resolve(): name for path, name in by_path.items()}
+    for f in files(base, TS_SUFFIXES):
+        code = TS_COMMENTS.sub(lambda m: m[1] or " ", f.read_text(encoding="utf-8"))
+        for m in TS_IMPORT.finditer(code):
+            spec = m[1] or m[2]
+            if spec.startswith("."):
+                target = (f.parent / spec).resolve()
+                found.update(name for path, name in paths.items() if target.is_relative_to(path))
     return found
+
+
+def module_problems(root: Path, modules: dict, exemptions: dict) -> list[str]:
+    """Keep the allowed dependency graph acyclic and all runtime code covered."""
+    issues = []
+    for name, mod in modules.items():
+        if not (root / mod["path"]).is_dir():
+            issues.append(f"{name}: missing module directory {mod['path']}")
+        for dep in sorted(set(mod["may_use"]) - modules.keys()):
+            issues.append(f"{name}: unknown dependency {dep}")
+    try:
+        TopologicalSorter({n: m["may_use"] for n, m in modules.items()}).prepare()
+    except CycleError as exc:
+        issues.append("cycle in may_use: " + " -> ".join(exc.args[1]))
+    owners = [root / m["path"] for m in modules.values()] + [root / path for path in exemptions]
+    # Setuptools copies modules here when pip builds a wheel in place.
+    owners.append(root / "python" / "build")
+    for base in RUNTIME_ROOTS:
+        folder = root / base
+        if folder.is_dir():
+            for path in files(folder, CODE_SUFFIXES):
+                if not any(path.is_relative_to(owner) for owner in owners):
+                    issues.append(f"unassigned runtime code: {path.relative_to(root).as_posix()}")
+    return issues
 
 
 def model_names_in(f: Path, word_re: re.Pattern) -> list[tuple[int, str]]:
@@ -147,7 +223,8 @@ def model_name_problems(root: Path, modules: dict, cfg: dict) -> list[str]:
 
 def main() -> int:
     root = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).resolve().parents[1])
-    modules: dict[str, dict] = tomllib.loads((root / "seams.toml").read_text(encoding="utf-8"))["modules"]
+    seams = tomllib.loads((root / "seams.toml").read_text(encoding="utf-8"))
+    modules: dict[str, dict] = seams["modules"]
     by_crate = {m["crate"]: n for n, m in modules.items() if m["kind"] == "rust"}
     by_package = {m["package"]: n for n, m in modules.items() if "package" in m}  # Python import names
     by_path = {m["path"]: n for n, m in modules.items()}
@@ -160,17 +237,18 @@ def main() -> int:
     # Data sources are named only through their adapters (#66): a string
     # literal of an adapter's SOURCE in other engine code is a problem, except
     # in the files seams.toml [source_names] allows (the fetch dispatcher).
-    seams = tomllib.loads((root / "seams.toml").read_text(encoding="utf-8"))
     allowed = {root / f for f in seams.get("source_names", {}).get("allowed", [])}
     sources = sorted({m.group(1) for f in (root / "python" / "fdmr_adapters").glob("*.py")
                       for m in re.finditer(r'(?m)^SOURCE = "([a-z0-9-]+)"', f.read_text(encoding="utf-8"))})
     source_re = re.compile(r"""["'](""" + "|".join(re.escape(x) for x in sources) + r""")["']""") if sources else None
 
-    problems: list[str] = []
+    problems = module_problems(root, modules, seams.get("unchecked", {}))
+    python_deps, cycles = python_imports(root, modules, by_package)
+    problems.extend(cycles)
     for name, mod in modules.items():
         path = root / mod["path"]
         if not path.exists():
-            continue  # a module not written yet
+            continue  # module_problems already reports it
         kind = mod["kind"]
         if kind == "data":
             code = files(path, CODE_SUFFIXES)
@@ -178,7 +256,7 @@ def main() -> int:
             continue
         deps = {
             "rust": lambda: rust_deps(mod, root, by_crate),
-            "python": lambda: python_deps(mod, root, by_package),
+            "python": lambda: python_deps[name],
             "ts": lambda: ts_deps(mod, root, by_path),
             "script": lambda: set(),  # shell scripts: no module dependencies, but checked for place names
         }[kind]() - {name}

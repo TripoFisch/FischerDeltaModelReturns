@@ -465,7 +465,7 @@ export function drawFrame(
   if (!sink && (!flow || !pollutant)) return support;
   const c = Math.round(f.certainty * 50) / 50;
   const rings = f.layer !== "contaminant";
-  if (sink) sink.beginFrame(c, rings, fade(RING, c));
+  if (sink) sink.beginFrame(c, rings);
   const supported = (id: string, p: [number, number]) => !displayWater?.reaches.has(id) || displayWater.contains(p);
   const networkPoint = (net: NetworkPlace, e: number, fraction: number, lateral: number, seed: number, ambient = false): [number, number] | null => {
     if (!displayWater?.reaches.has(net.id) || e >= net.channels) {
@@ -489,8 +489,7 @@ export function drawFrame(
   const paint = (value?: Float32Array, certainty: number = f.certainty, over?: Uint8Array) => (i: number): string | undefined => {
     if (red && over && over[i] >= FLOOD_OVER) return fade(FLOOD_WATER, certainty);
     if (!coloured) return undefined;
-    const col = colour(f.layer, value ? value[i] : NaN);
-    return col && fade(col, certainty);
+    return colour(f.layer, value ? value[i] : NaN, certainty);
   };
   const emitFlow = (coords: [number, number], s: number, col: string | undefined, shape: ParticleShape = 0) => {
     if (sink) sink.pushFlow(coords[0], coords[1], s, col, shape);

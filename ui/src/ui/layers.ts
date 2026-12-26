@@ -133,34 +133,41 @@ const channelHex = (v: number) => {
   const n = Math.round(Math.max(0, Math.min(255, v)));
   return byteHex[n] ?? n.toString(16).padStart(2, "0");
 };
-const hex = (c: number[]) => "#" + channelHex(c[0]) + channelHex(c[1]) + channelHex(c[2]);
+const grey = rgb("#9aa7b4");
 
-/** `colour` faded toward neutral as certainty falls (spec 8.4). */
-export function fade(colour: string, certainty: number): string {
-  const a = rgb(colour), b = rgb("#9aa7b4");
+function tint(r: number, g: number, b: number, certainty?: number): string {
+  if (certainty === undefined) return "#" + channelHex(r) + channelHex(g) + channelHex(b);
   const c = Math.max(0, Math.min(1, certainty));
-  return hex(a.map((v, i) => v * c + b[i] * (1 - c)));
+  // Preserve the two rounding steps of fade(colour(...), certainty). Rounding
+  // only at the end changes the visible colour near a channel boundary.
+  return "#" + channelHex(Math.round(r) * c + grey[0] * (1 - c))
+    + channelHex(Math.round(g) * c + grey[1] * (1 - c))
+    + channelHex(Math.round(b) * c + grey[2] * (1 - c));
 }
 
-function along(stops: Stops, x: number): string {
-  if (x <= stops[0][0]) return stops[0][1];
+/** Fade a fixed colour toward neutral as certainty falls (spec 8.4). */
+export function fade(colour: string, certainty: number): string {
+  const a = rgb(colour);
+  return tint(a[0], a[1], a[2], certainty);
+}
+
+/** Interpolate and fade in RGB so the frame loop never has to parse its own hex output. */
+export function colour(layer: Layer, v: number, certainty?: number): string {
+  const fixed = (h: string) => certainty === undefined ? h : fade(h, certainty);
+  if (layer === "plain" || layer === "contaminant") return fixed(NEUTRAL);
+  const s = SCALES[layer];
+  if (!s || !Number.isFinite(v)) return fixed(MISSING);
+  const x = s.at(v), stops = s.stops;
+  if (x <= stops[0][0]) return fixed(stops[0][1]);
   for (let i = 1; i < stops.length; i++) {
     if (x <= stops[i][0]) {
       const [x0, c0] = stops[i - 1], [x1, c1] = stops[i];
       const f = (x - x0) / (x1 - x0);
       const a = rgb(c0), b = rgb(c1);
-      return hex(a.map((v, k) => v + (b[k] - v) * f));
+      return tint(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f, certainty);
     }
   }
-  return stops[stops.length - 1][1];
-}
-
-/** A particle's colour for a value of the layer's field. */
-export function colour(layer: Layer, v: number): string {
-  if (layer === "plain" || layer === "contaminant") return NEUTRAL;
-  const s = SCALES[layer];
-  if (!s || !Number.isFinite(v)) return MISSING;
-  return along(s.stops, s.at(v));
+  return fixed(stops[stops.length - 1][1]);
 }
 
 /** The legend's gradient as a CSS background, and where each tick sits on it (0 to 1). */

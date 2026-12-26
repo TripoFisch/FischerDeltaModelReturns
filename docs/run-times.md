@@ -1,5 +1,7 @@
 # Run times
 
+This page records historical runner measurements. The [maintenance review](quality/code-review-2.1.md) measures the filter, scheduler and viewer separately.
+
 What takes the time on the runner (CT 705), measured on 27 November 2026, to choose what to speed up first. The ranking below is from before any change; the results of the first changes follow it. Each cycle now records, for every step before publish, its time and peak memory (`cycle_steps` in each cycle's index.json, written by `fdmr_runner.stepstat`). Wall-clock times come from the cycles' systemd journal; an experiment's phases come from its own record (`runs[].phases` in `data/sf-bay-delta/experiments/<name>.json`).
 
 **The steps a cycle records now** (`fdmr_runner.cycle` since #180, `runner/schedule/cycle.sh` before; 30 Nov 2026), in order:

@@ -20,3 +20,13 @@ test("certainty fading retains channel rounding, clamps and endpoint colours", (
   assert.equal(fade("#0072B2", 2), "#0072b2");
   assert.equal(fade(MISSING, 1), MISSING);
 });
+
+test("single-pass particle colours preserve the two separate rounding steps", () => {
+  for (const layer of ["speed", "level", "salinity", "mixing", "depth", "temperature", "sediment", "plain", "contaminant"] as const) {
+    for (const c of [-0.1, 0, 0.37, 0.5, 0.99, 1, 1.1]) {
+      for (const v of [NaN, Infinity, -2, 0, 0.001, 0.0789, 0.47, 1.123, 13.3, 18, 54.2, 1000]) {
+        assert.equal(colour(layer, v, c), fade(colour(layer, v), c));
+      }
+    }
+  }
+});

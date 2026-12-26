@@ -2,7 +2,7 @@
 //! (docs/format.md). Shared by the network and mesh tracers.
 
 use fdmr_format::{FieldFile, FormatError};
-use fdmr_math::signal::godin;
+use fdmr_math::signal::GodinFilter;
 use std::cell::RefCell;
 use std::collections::HashMap;
 
@@ -242,7 +242,7 @@ impl Series {
         let Some(first) = self.days.first() else {
             return out;
         };
-        let per_hour = 3600.0 / f64::from(first.step_s);
+        let mut filter = GodinFilter::new(3600.0 / f64::from(first.step_s));
         let cols = self.elements * first.layers as usize;
         let total: usize = self.days.iter().map(|d| d.steps as usize).sum();
         let mut x = vec![0.0; total];
@@ -265,7 +265,7 @@ impl Series {
                 if x.iter().any(|v| !v.is_finite()) {
                     continue;
                 }
-                let m = godin(&x, per_hour);
+                let m = filter.apply(&x);
                 let mut s = 0;
                 for d in &mut out.days {
                     for i in 0..d.steps as usize {
@@ -553,7 +553,7 @@ mod tests {
             let whole: Vec<f64> = (0..5 * per_day)
                 .map(|i| f64::from(x(i, e) as f32))
                 .collect();
-            let want = godin(&whole, 4.0);
+            let want = fdmr_math::signal::godin(&whole, 4.0);
             for i in [0, 150, 240, 300, 479] {
                 let got = m.at(i as f64 * 900.0, "flow").unwrap()[e];
                 assert!(

@@ -14,13 +14,14 @@ import zlib
 
 import numpy as np
 
+from . import baselines
+
 
 def capture(store, point: dict, reach: dict, issue: int, recorded: int) -> dict:
-    from . import contest, ledger
-
+    """Freeze the observations and fitted baselines available at issue time."""
     origin = min(issue, recorded)
     rows = store.snapshot_values(point["source"], point["site"], point["parameter"],
-                                 origin - contest.TIDE_DAYS * contest.DAY,
+                                 origin - baselines.TIDE_DAYS * baselines.DAY,
                                  origin + 1, recorded)
     rows = [list(row) for row in rows if math.isfinite(row[1])]
     unit = store.unit(point["source"], point["site"], point["parameter"])
@@ -30,18 +31,18 @@ def capture(store, point: dict, reach: dict, issue: int, recorded: int) -> dict:
     relation = point.get("relation")
     if relation:
         relation = json.loads(relation) if isinstance(relation, str) else relation
-        values = ledger._related_values(values, relation)
-    tidal = reach.get("kind") in contest.TIDAL_REACHES and point["parameter"] in contest.TIDAL_QUANTITIES
-    fit = contest._fit_tide(times, values, origin) if tidal else None
+        values = baselines.related_values(values, relation)
+    tidal = reach.get("kind") in baselines.TIDAL_REACHES and point["parameter"] in baselines.TIDAL_QUANTITIES
+    fit = baselines.fit_tide(times, values, origin) if tidal else None
     return {"schema": 1, "origin": origin, "captured_at": recorded,
             "availability": "stored by capture; observation timestamps through nominal issue or earlier capture",
             "unit": unit, "relation": relation, "history_count": len(rows),
             "history_sha256": hashlib.sha256(encoded).hexdigest(),
             "history_zlib_hex": zlib.compress(encoded).hex(),
-            "persistence": ledger._persistence(times, values, origin), "tidal": tidal,
+            "persistence": baselines.persistence(times, values, origin), "tidal": tidal,
             "harmonic_coefficients": fit[0].tolist() if fit else None,
             "harmonic_residual": fit[1] if fit else None,
-            "harmonic_frequencies_rad_s": contest.TIDE_FREQUENCIES.tolist()}
+            "harmonic_frequencies_rad_s": baselines.TIDE_FREQUENCIES.tolist()}
 
 
 def predict(state: dict, target: int, published: int | None) -> tuple[float | None, float | None, float | None]:

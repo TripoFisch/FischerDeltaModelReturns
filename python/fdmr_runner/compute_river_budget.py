@@ -8,7 +8,7 @@ import shutil
 import tomllib
 import zipfile
 
-from . import compute_jobs as base
+from . import compute_river_operations as base
 
 
 KIND = "river-budget"

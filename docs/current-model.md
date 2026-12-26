@@ -1,5 +1,7 @@
 # What this version actually models
 
+The [source architecture](../ARCHITECTURE.md) and [maintenance review](quality/code-review-2.1.md) track changes after this release. The [region inventory](regions/README.md) follows the checked-out configuration.
+
 ## Sturgeon 2.1.0, 25 December 2026
 
 The [release summary](release-2.1.0.md) covers corrected river and tidal joins, map playback and the short-range Puget Sound station forecasts. The [current scorecard](https://tripofisch.com/sturgeon/#section-bakeoff-release) records 18 green, 8 amber and 0 red results. The newest [salt and shoreline experiments](../tools/validation/scorecard_20261225/eighteenth/README.md) remain historical trials. Check the release and source fingerprint on each published forecast.

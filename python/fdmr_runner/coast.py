@@ -69,6 +69,7 @@ from fdmr_adapters import noaa_ofs
 from fdmr_plugins.roms import fields, grid, mesh
 
 from . import writer
+from .coastal_grid import cached_grid, grid_settings, load
 
 HOUR = 3600
 DAY = 86_400
@@ -87,11 +88,6 @@ def stamp(t: int) -> str:
 
 def utc(t: float) -> str:
     return datetime.fromtimestamp(int(t), timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
-
-
-def load(region_dir: Path) -> dict | None:
-    p = region_dir / "coast.toml"
-    return tomllib.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
 def archive_url(ofs: str, cycle: int, kind: str, n: int) -> str:
@@ -114,20 +110,11 @@ def deadline_in(minutes: float | None, stop_by: float | None = None) -> float | 
     return min(ends) if ends else None
 
 
-def cached_grid(cfg: dict, work: Path) -> grid.Grid | None:
-    """Read a grid only when its recorded source and window match this region."""
-    path, made_with = work / "grid.npz", work / "grid.settings.json"
-    settings = json.dumps({"ofs": cfg["ofs"], "box": cfg["box"]}, sort_keys=True)
-    if path.exists() and made_with.exists() and made_with.read_text(encoding="utf-8") == settings:
-        return grid.Grid.load(path)
-    return None
-
-
 def prepare_grid(cfg: dict, work: Path, cycle: int, lim: dict | None = None) -> grid.Grid:
     """The box's grid, read once from the model's files (again if the box changes)."""
     work.mkdir(parents=True, exist_ok=True)
     path, made_with = work / "grid.npz", work / "grid.settings.json"
-    settings = json.dumps({"ofs": cfg["ofs"], "box": cfg["box"]}, sort_keys=True)
+    settings = grid_settings(cfg)
     held = cached_grid(cfg, work)
     if held is not None:
         return held

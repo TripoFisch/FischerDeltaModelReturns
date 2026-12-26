@@ -22,13 +22,11 @@ from fdmr_store import Value
 
 from . import baseline_archive, ledger
 
-DAY = 86_400
-HOUR = ledger.HOUR
-TIDE_DAYS = 30
-# M2, S2, K1, O1. A pre-origin window of at least a spring-neap cycle is needed.
-TIDE_FREQUENCIES = 2 * np.pi / (HOUR * np.array([12.4206012, 12, 23.9344721, 25.8193387]))
-TIDAL_REACHES = {"1d-tidal-network", "2d-field", "coastal-field"}
-TIDAL_QUANTITIES = {"water_level", "discharge", "salinity", "specific_conductance"}
+from .baselines import (
+    DAY, HOUR, TIDAL_QUANTITIES, TIDAL_REACHES, TIDE_DAYS,
+    fit_tide as _fit_tide, harmonics as _harmonics,
+)
+
 VERSION_KEYS = ("code", "region", "calibration")
 LEAD_COLUMNS = ("nominal_lead_hours", "pairs", "observations", "min_elapsed_lead_hours", "max_elapsed_lead_hours")
 
@@ -128,30 +126,6 @@ def _version(version: tuple) -> dict:
     if version[-1] is not None:
         result["unfingerprinted_issue"] = version[-1]
     return result
-
-
-def _harmonics(offsets: np.ndarray) -> np.ndarray:
-    phases = np.asarray(offsets).reshape(-1, 1) * TIDE_FREQUENCIES
-    return np.column_stack([np.ones(len(phases)), np.cos(phases), np.sin(phases)])
-
-
-def _fit_tide(mt: np.ndarray, mv: np.ndarray, origin: int) -> tuple[np.ndarray, float | None] | None:
-    start = np.searchsorted(mt, origin - TIDE_DAYS * DAY)
-    end = np.searchsorted(mt, origin, side="right")
-    if end == 0:
-        return None
-    recent = origin - mt[end - 1] <= 6 * HOUR
-    # Hold out the recent sample that will supply the residual correction.
-    last = end - int(recent)
-    history = mt[start:last]
-    if len(history) < 100 or history[-1] - history[0] < 15 * DAY or len(np.unique(history // DAY)) < 15:
-        return None
-    design = _harmonics(history - origin)
-    coefficients, _, rank, singular = np.linalg.lstsq(design, mv[start:last], rcond=None)
-    if rank != design.shape[1] or singular[-1] < singular[0] / 1e6:
-        return None
-    residual = mv[end - 1] - (_harmonics(mt[end - 1] - origin) @ coefficients)[0] if recent else None
-    return coefficients, residual
 
 
 def _metrics(errors: np.ndarray) -> dict:

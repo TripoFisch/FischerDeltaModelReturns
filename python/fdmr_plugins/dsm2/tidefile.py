@@ -77,16 +77,14 @@ Record 0 is the window's start: the solver's starting state.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import numpy as np
 
-from .layout import DSM2_VERSION, TIME_CHUNK, Layout
+from .layout import DSM2_EPOCH as DSM2_EPOCH, DSM2_VERSION, TIME_CHUNK, Layout, copy_attrs, julmin_label
 
 FT = 0.3048
 CFS = FT**3
-DSM2_EPOCH = datetime(1899, 12, 31, tzinfo=timezone.utc)  # julian minute 0 (common/utilities.f90, cdt2jmin)
 
 
 @dataclass
@@ -225,31 +223,6 @@ def from_solver(layout, net, run, e: np.ndarray, points, pool_sizes: list[int] |
     )
 
 
-def _copy_attrs(src, dst) -> None:
-    """Every attribute of src onto dst, with its exact type (DSM2 reads its
-    strings as fixed-length)."""
-    import h5py
-
-    for name in src.attrs:
-        if name in ("DIMENSION_LIST", "REFERENCE_LIST"):
-            continue
-        a = h5py.h5a.open(src.id, name.encode())
-        buf = np.empty(a.shape, dtype=a.dtype)
-        a.read(buf)
-        b = h5py.h5a.create(dst.id, name.encode(), a.get_type(), a.get_space())
-        b.write(buf)
-
-
-def julmin_label(jmin: int) -> tuple[str, str]:
-    """DSM2's two labels for a julian minute: "30NOV2022 2400" (midnight as
-    the day before's 2400) and "2022-12-01 00:00:00"."""
-    t = DSM2_EPOCH + timedelta(minutes=jmin)
-    iso = t.strftime("%Y-%m-%d %H:%M:%S")
-    if t.hour == 0 and t.minute == 0:
-        return (t - timedelta(days=1)).strftime("%d%b%Y").upper() + " 2400", iso
-    return t.strftime("%d%b%Y %H%M").upper(), iso
-
-
 def _shapes(lay: Layout) -> dict:
     """Each dataset's shape past its records: a HYDRO tidefile's own, or what
     HYDRO would write for a layout from the driver (one column of transfers
@@ -314,7 +287,7 @@ def write(layout, out: Path, first: int, rec: Records, source: str, keep_before:
         src = h5py.File(lay.source, "r") if lay.source is not None else None
         try:
             if src is not None:
-                _copy_attrs(src["hydro/data"], data)
+                copy_attrs(src["hydro/data"], data)
             else:
                 data.attrs.create("Start Time", np.array([start], dtype=np.int32))
                 data.attrs.create("Time Interval", np.array([lay.interval], dtype=np.int32))
@@ -333,7 +306,7 @@ def write(layout, out: Path, first: int, rec: Records, source: str, keep_before:
                     ds[k:min(k + 4096, ahead)] = ds0[k:min(k + 4096, ahead)]
                 ds[ahead:] = v.astype(np.float32)
                 if ds0 is not None:
-                    _copy_attrs(ds0, ds)
+                    copy_attrs(ds0, ds)
                     ds.attrs.modify("start_time", np.array([iso.encode()], dtype=ds0.attrs["start_time"].dtype))
                 else:
                     _series_attrs(ds, iso, lay.interval)

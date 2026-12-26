@@ -15,6 +15,7 @@
 import init, { Engine, MeshEngine, NetworkEngine, Region, Substance, arrhenius, bacteria_die_off, burial_rate, effective_recovery, evaporated_fraction, oil_emulsion_onset, oxygen_saturation, reaeration } from "./pkg/fdmr_wasm.js";
 import { AHEAD_S, BEHIND_S, DAY, DayFiles, SHOWN_S, dayStart, held, stores } from "./days";
 import { CHANNEL_WINDOW_S, channelTimes, outfallFlows, outfallSaid, type Outfall } from "./outfall";
+import { frameTransfers } from "./frameTransfers";
 import { riverEntry, type RiverEntry } from "./riverEntry";
 import { formatProblem, type FloodFile, type Index, type LineGeometry, type MeshGeometry, type NetworkGeometry, type Waves } from "../compute-interface/format";
 import type { BackLag, BackSource, BackTrace, Frame, Layer, LineFrame, MassBalance, MeshFrame, NetworkFrame, Places, Reply, Request, Risk, SubstanceDef, SubstanceFrame, SubstanceLibrary, TimeScales, Words } from "../compute-interface/messages";
@@ -1128,42 +1129,49 @@ async function backtrace(r: Extract<Request, { type: "backtrace" }>): Promise<Ba
   const days = (s: DayFiles) => s.all(from - BEHIND_S);
   const tracer = new Substance(NaN); // a conservative tracer: nothing decays backward
   const netEngines = new Map<string, NetworkEngine>();
-  for (const net of nets) {
-    const T = net.topo;
-    const ne = new NetworkEngine(T.up, T.down, T.length, T.nodes, T.sea, T.pools, T.linkPool, T.linkNode, r.t, 2031, NETWORK_DISPERSION);
-    for (const b of days(net.channels)) ne.load_channels(b);
-    for (const b of days(net.nodeDays)) ne.load_nodes(b);
-    if (net.linkDays) for (const b of days(net.linkDays)) ne.load_links(b);
-    joinNetwork(net, ne);
-    if (r.network?.id === net.id) ne.add_release(r.network.element, r.network.fraction, T.length[r.network.element], r.t, 0, 1, tracer, BACK_PARCELS);
-    netEngines.set(net.id, ne);
-  }
   const meshEngines = new Map<string, MeshEngine>();
-  for (const m of meshes) {
-    const me = new MeshEngine(m.x, m.y, m.depth, m.triangles, m.open, m.handoff, m.handoffId, r.t, 2032, MESH_DIFFUSIVITY);
-    if (m.diffusivity) me.set_node_diffusivity(m.diffusivity);
-    for (const b of days(m.days)) me.load_day(b);
-    if (r.mesh?.id === m.id) me.add_release(r.mesh.triangle, r.mesh.w1, r.mesh.w2, r.t, 0, 1, tracer, BACK_PARCELS, 1);
-    meshEngines.set(m.id, me);
+  let reg: Region | undefined;
+  // Track each handle before loading its first file. A failed load must also
+  // release the temporary Wasm engines, without touching the live region.
+  try {
+    for (const net of nets) {
+      const T = net.topo;
+      const ne = new NetworkEngine(T.up, T.down, T.length, T.nodes, T.sea, T.pools, T.linkPool, T.linkNode, r.t, 2031, NETWORK_DISPERSION);
+      netEngines.set(net.id, ne);
+      for (const b of days(net.channels)) ne.load_channels(b);
+      for (const b of days(net.nodeDays)) ne.load_nodes(b);
+      if (net.linkDays) for (const b of days(net.linkDays)) ne.load_links(b);
+      joinNetwork(net, ne);
+      if (r.network?.id === net.id) ne.add_release(r.network.element, r.network.fraction, T.length[r.network.element], r.t, 0, 1, tracer, BACK_PARCELS);
+    }
+    for (const m of meshes) {
+      const me = new MeshEngine(m.x, m.y, m.depth, m.triangles, m.open, m.handoff, m.handoffId, r.t, 2032, MESH_DIFFUSIVITY);
+      meshEngines.set(m.id, me);
+      if (m.diffusivity) me.set_node_diffusivity(m.diffusivity);
+      for (const b of days(m.days)) me.load_day(b);
+      if (r.mesh?.id === m.id) me.add_release(r.mesh.triangle, r.mesh.w1, r.mesh.w2, r.t, 0, 1, tracer, BACK_PARCELS, 1);
+    }
+    reg = makeRegion(netEngines, meshEngines, false);
+    const netOrder = nets.filter((n) => netEngines.has(n.id));
+    const meshOrder = meshes.filter((m) => meshEngines.has(m.id));
+    const lags: BackLag[] = [];
+    const reachedHours = Math.floor((r.t - from) / 3600);
+    const wanted = BACK_LAGS_H.filter((h) => h < reachedHours);
+    const reply = (done: boolean): BackTrace => ({ type: "backtrace", t: r.t, reach: r.network?.id ?? r.mesh?.id ?? "", parcels: BACK_PARCELS, reachedHours, lags: [...lags], done });
+    const hours = [...wanted, reachedHours];
+    for (const [i, h] of hours.entries()) {
+      reg.step_back_to(r.t - h * 3600);
+      lags.push(backLag(h, reg, netOrder, meshOrder, netEngines, meshEngines, r.t));
+      // Each lag as it is done: the nearest are back in seconds, two weeks of the Bay's tides take longer.
+      if (i < hours.length - 1) post(reply(false));
+    }
+    return reply(true);
+  } finally {
+    reg?.free();
+    tracer.free();
+    for (const e of netEngines.values()) e.free();
+    for (const e of meshEngines.values()) e.free();
   }
-  const reg = makeRegion(netEngines, meshEngines, false);
-  const netOrder = nets.filter((n) => netEngines.has(n.id));
-  const meshOrder = meshes.filter((m) => meshEngines.has(m.id));
-  const lags: BackLag[] = [];
-  const reachedHours = Math.floor((r.t - from) / 3600);
-  const wanted = BACK_LAGS_H.filter((h) => h < reachedHours);
-  const reply = (done: boolean): BackTrace => ({ type: "backtrace", t: r.t, reach: r.network?.id ?? r.mesh?.id ?? "", parcels: BACK_PARCELS, reachedHours, lags: [...lags], done });
-  const hours = [...wanted, reachedHours];
-  for (const [i, h] of hours.entries()) {
-    reg.step_back_to(r.t - h * 3600);
-    lags.push(backLag(h, reg, netOrder, meshOrder, netEngines, meshEngines, r.t));
-    // Each lag as it is done: the nearest are back in seconds, two weeks of the Bay's tides take longer.
-    if (i < hours.length - 1) post(reply(false));
-  }
-  reg.free();
-  tracer.free();
-  for (const e of [...netEngines.values(), ...meshEngines.values()]) e.free();
-  return reply(true);
 }
 
 /** The water traced back `hours`: where each parcel is, the shares by area and by source, and their sum. */
@@ -1441,9 +1449,9 @@ function meshFrame(m: Mesh, t: number): MeshFrame {
   };
   const values = f.values;
   f.free();
-  const n = out.particleTriangle.length;
   let shown: Shown = {};
-  if (layer === "speed") shown = { particleValue: Float32Array.from(out.particleSpeed) };
+  // Mesh speeds already have the precision and layout of the colour field.
+  if (layer === "speed") shown = { particleValue: out.particleSpeed };
   else if (FIELD[layer]) shown = { particleValue: values };
   return { ...out, ...shown };
 }
@@ -1576,22 +1584,7 @@ function frame(seq?: number): void {
       for (let i = 0; i < c.length; i++) c[i] *= scale;
     }
   }
-  const transfer: Transferable[] = [f.particleX.buffer, f.particleLateral.buffer, f.particleSpeed.buffer, f.parcelX.buffer, f.parcelConcentration.buffer];
-  for (const l of lineFrames) {
-    transfer.push(l.particleX.buffer, l.particleLateral.buffer, l.particleSpeed.buffer, l.parcelX.buffer, l.parcelConcentration.buffer);
-  }
-  for (const n of networks) {
-    transfer.push(n.velocity.buffer, n.particleElement.buffer, n.particleFraction.buffer, n.particlePool.buffer, n.parcelElement.buffer, n.parcelFraction.buffer, n.parcelConcentration.buffer);
-  }
-  for (const m of meshFrames) {
-    transfer.push(m.particleTriangle.buffer, m.particleWeights.buffer, m.particleSpeed.buffer, m.parcelTriangle.buffer, m.parcelWeights.buffer, m.parcelConcentration.buffer);
-  }
-  for (const x of [f, ...lineFrames, ...networks, ...meshFrames]) {
-    if (x.particleValue) transfer.push(x.particleValue.buffer);
-    if ("particleFlood" in x && x.particleFlood) transfer.push(x.particleFlood.buffer);
-  }
-  if (f.flood) transfer.push(f.flood.categories.buffer, f.flood.land.buffer);
-  post(f, transfer);
+  post(f, frameTransfers(f));
 }
 
 self.addEventListener("message", async (e: MessageEvent<Request>) => {
@@ -1731,6 +1724,6 @@ self.addEventListener("message", async (e: MessageEvent<Request>) => {
     ahead(shown());
     frame(r.seq);
   } catch (err) {
-    post({ type: "error", message: String(err) });
+    post({ type: "error", request: r.type, message: String(err) });
   }
 });

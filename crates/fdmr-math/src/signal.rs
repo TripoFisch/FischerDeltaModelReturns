@@ -109,18 +109,27 @@ pub fn cross_correlation_peak(
 /// it falls in (#70).
 #[must_use]
 pub fn running_mean_held(x: &[f64], w: usize) -> Vec<f64> {
+    let mut out = Vec::new();
+    running_mean_into(x, w, &mut out);
+    out
+}
+
+// Every slot is overwritten, including both held edges. Resizing lets the
+// same two buffers serve a whole grid of time series of equal length.
+fn running_mean_into(x: &[f64], w: usize, out: &mut Vec<f64>) {
     let n = x.len();
     let w = w.max(1);
+    out.resize(n, 0.0);
     if n <= w {
         let m = if n == 0 {
             0.0
         } else {
             x.iter().sum::<f64>() / n as f64
         };
-        return vec![m; n];
+        out.fill(m);
+        return;
     }
     let half = w / 2;
-    let mut out = vec![0.0; n];
     // The window's sum over its finite values, and how many it holds that are not.
     let finite = |v: f64| if v.is_finite() { v } else { 0.0 };
     let mut sum: f64 = x[..w].iter().copied().map(finite).sum();
@@ -143,7 +152,6 @@ pub fn running_mean_held(x: &[f64], w: usize) -> Vec<f64> {
     let (first, last) = (out[half], out[n - half - 1]);
     out[..half].fill(first);
     out[n - half..].fill(last);
-    out
 }
 
 /// Godin's three running means, h (Godin 1972, ref:godin1972).
@@ -163,11 +171,38 @@ fn godin_windows(per_hour: f64) -> [usize; 3] {
 /// samples of either end the value is not a full tidal mean.
 #[must_use]
 pub fn godin(x: &[f64], per_hour: f64) -> Vec<f64> {
-    let mut m = x.to_vec();
-    for w in godin_windows(per_hour) {
-        m = running_mean_held(&m, w);
+    let mut filter = GodinFilter::new(per_hour);
+    filter.apply(x);
+    filter.output
+}
+
+/// Reusable Godin filter for multiple columns sampled at the same rate.
+/// Each call starts a new record. Only storage survives between columns.
+pub struct GodinFilter {
+    windows: [usize; 3],
+    scratch: Vec<f64>,
+    output: Vec<f64>,
+}
+
+impl GodinFilter {
+    /// Set the sampling rate in samples per hour for all three passes.
+    #[must_use]
+    pub fn new(per_hour: f64) -> Self {
+        Self {
+            windows: godin_windows(per_hour),
+            scratch: Vec::new(),
+            output: Vec::new(),
+        }
     }
-    m
+
+    /// Filter one record as in [`godin`]. The next call reuses this output.
+    pub fn apply(&mut self, x: &[f64]) -> &[f64] {
+        let [first, second, third] = self.windows;
+        running_mean_into(x, first, &mut self.output);
+        running_mean_into(&self.output, second, &mut self.scratch);
+        running_mean_into(&self.scratch, third, &mut self.output);
+        &self.output
+    }
 }
 
 /// How many samples at each end of a series [`godin`] cannot fully average:
@@ -183,6 +218,29 @@ pub fn godin_edge(per_hour: f64) -> usize {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn reusing_filter_preserves_gaps_and_held_edges_across_columns() {
+        for rate in [0.5, 1.0, 4.0] {
+            let mut filter = GodinFilter::new(rate);
+            for n in [255, 255, 0, 1, 24, 25, 26, 127, 512] {
+                let mut x: Vec<_> = (0..n).map(|i| f64::from(i).sin()).collect();
+                for gap in [true, false] {
+                    if n > 100 {
+                        x[99] = if gap { f64::NAN } else { -3.0 };
+                    }
+                    let expected = godin_windows(rate)
+                        .into_iter()
+                        .fold(x.clone(), |input, w| running_mean_held(&input, w));
+                    let actual = filter.apply(&x);
+                    assert_eq!(actual.len(), expected.len());
+                    for (a, b) in actual.iter().zip(expected) {
+                        assert_eq!(a.to_bits(), b.to_bits());
+                    }
+                }
+            }
+        }
+    }
 
     #[test]
     fn beyond_the_edge_a_series_filters_as_if_it_went_on() {

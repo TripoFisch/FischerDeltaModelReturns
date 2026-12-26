@@ -706,12 +706,22 @@ def bay_masks(m: Mesh, side: np.ndarray, bays: list[dict]) -> np.ndarray:
     return out
 
 
+def mouth_sides(region_dir: Path, lon: np.ndarray, lat: np.ndarray, x: np.ndarray, y: np.ndarray, tri: np.ndarray) -> tuple[str, np.ndarray] | None:
+    """The mouth's name and each triangle's side of it (True inside: the
+    estuary's), from exchange.toml [mouth], or None without one."""
+    cfg = load(region_dir)
+    if not cfg or "mouth" not in cfg:
+        return None
+    m = Mesh.from_arrays(x, y, lon, lat, tri)
+    mo = cfg["mouth"]
+    side = sides(m, m.lonlat_to_xy(*mo["line"][0]), m.lonlat_to_xy(*mo["line"][1]), m.lonlat_to_xy(*mo["inside"]))
+    return mo.get("name", "the mouth"), side
+
+
 def mouth_areas(region_dir: Path, lon: np.ndarray, lat: np.ndarray, x: np.ndarray, y: np.ndarray, tri: np.ndarray) -> dict | None:
     """The mouth and the bays a mesh reach publishes in its geometry (docs/format.md, `mouth`): the
     mouth's name, "1" for each triangle inside it (#114), and the bays' names with each triangle's
     bay, "1" for the first and "0" for none (#197), from exchange.toml; None without a mouth."""
-    from .waves import mouth_sides
-
     ms = mouth_sides(region_dir, lon, lat, x, y, tri)
     if not ms:
         return None

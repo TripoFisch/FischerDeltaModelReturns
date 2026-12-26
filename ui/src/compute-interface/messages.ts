@@ -399,6 +399,7 @@ export interface Ready {
 
 export interface Failed {
   type: "error";
+  request?: Request["type"];
   message: string;
 }
 

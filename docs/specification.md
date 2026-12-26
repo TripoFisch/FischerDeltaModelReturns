@@ -1,5 +1,7 @@
 # Fischer Delta Model Returns: User and Engineering Specification
 
+For the current implementation see the [architecture](../ARCHITECTURE.md) and [regional inventory](regions/README.md). This specification preserves the original scope and decisions.
+
 Original design: Version 1.0 · 24 November 2026. Implementation reconciliation:
 5 December 2026. Dated decisions and planned features below are historical design
 context, not evidence they are enabled. See [current model status](current-model.md)

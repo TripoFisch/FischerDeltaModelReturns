@@ -45,6 +45,7 @@ from fdmr_store import Store
 
 from . import forecast
 from .region import load_region
+from .river_handoffs import downstream_order, routed_changes, tributary_inflows
 
 from . import writer
 
@@ -656,17 +657,18 @@ def publish_river(region_dir: Path, region, store: Store, cdir: Path, reach: str
                                    f"{rb.level_offset_m:+g} m; the floodplain a pool from {rb.levels[0]:g} m: at most "
                                    f"{-min(sink):.0f} m3/s taken, the floodplain to {max(pool):.2f} m ({vol / 1e6:.1f} million m3); "
                                    "what it took carried down the river"})
-        nxt = next((h["to"] for h in region.handoffs if h["from"] == reach and "node" not in h
-                    and any(r["id"] == h["to"] and r.get("kind") == "river-routing" for r in region.reaches)), None)
-        if nxt and joined is not None and any(mouth):
-            joined.setdefault(nxt, []).append(scenario.Joined(nxt, centreline_join(region_dir, reach, nxt), t0, STEP, mouth, reach))
+        if joined is not None and any(mouth):
+            changes = routed_changes(region, reach, mouth, lambda cfg: split_share(store, cfg, now))
+            # A geometry failure on either branch must leave both untouched.
+            transfers = [scenario.Joined(target, centreline_join(region_dir, reach, target),
+                                         t0, STEP, delta, reach) for target, delta in changes]
+            for transfer in transfers:
+                joined.setdefault(transfer.to, []).append(transfer)
     if changes_only:
         return {}, []
     # A downstream main gauge already holds a tributary's water. Past the
     # last gauge there is no such observation: include the routed mouth flow
     # explicitly (including its what-if change, which reached no gauge here).
-    from .river_handoffs import tributary_inflows
-
     routed_length = geo.get("model_length_m", max(chainage.values()))
     routed, routing_assumptions = tributary_inflows(
         region, reach, max(r.chainage for r in records),
@@ -957,7 +959,9 @@ def split_share(store: Store, cfg: dict, now: int) -> float:
     total = sum(means.values())
     if total <= 0:
         raise ValueError(f"the branches {cfg['of']} carry no water")
-    return round(means[cfg["site"]] / total, 4)
+    # Keep the unrounded fractions for routing. Independent rounding at a
+    # half-step can make two complementary shares fail the sum check.
+    return means[cfg["site"]] / total
 
 
 def join_at(cdir: Path, a: str, b: str) -> float:
@@ -1076,30 +1080,6 @@ def river_changes(region_dir: Path, store: Store, releases: list, calibration: d
     return added
 
 
-def below(region, reach: str) -> str | None:
-    """The river-routing reach a reach joins (a handoff with no DSM2 node), if any."""
-    river = {r["id"] for r in region.reaches if r.get("kind") == "river-routing"}
-    return next((h["to"] for h in region.handoffs if h["from"] == reach and "node" not in h and h["to"] in river), None)
-
-
-def downstream_order(region, reaches) -> list[str]:
-    """The reaches and every river-routing reach below each, upstream first."""
-    chain: set[str] = set()
-    for r in reaches:
-        x, k = r, 0
-        while x and x not in chain and k < 20:
-            chain.add(x)
-            x, k = below(region, x), k + 1
-
-    def hops(r: str) -> int:
-        n, x = 0, below(region, r)
-        while x and n < 20:
-            n, x = n + 1, below(region, x)
-        return n
-
-    return sorted(chain, key=lambda r: (-hops(r), r))
-
-
 def channel_places(geometry: dict, ids: list[int]) -> tuple[list[int], list[int]]:
     """A network's channels by their place in its geometry's `elements`, from
     their ids (DWR's channel numbers); and the ids it does not have."""
@@ -1158,6 +1138,7 @@ def publish(
                 registry.choices(r["kind"], r["maths"])  # an unknown or unregistered choice stops the trial
     reach, now, t0, end, n = cycle_times(region_dir, region, store, days, ahead, as_of)
     hindcast = as_of is not None
+    river_ids = downstream_order(region)
 
     # Built in a folder of its own and renamed into place when whole: a cycle
     # whose "now" has not moved (a gauge that has not reported since) gets a
@@ -1168,23 +1149,15 @@ def publish(
         shutil.rmtree(cdir)
     (cdir / "geometry").mkdir(parents=True)
 
-    # Every river-routing reach, the main one first: each from its own dam's
-    # release (specification 3.13; issue #4). Another reach that cannot be
-    # built this cycle is left out rather than holding back the rest.
+    # Compute tributaries before receiving rivers. Restore the primary river
+    # to the first index position only after all inflows have been routed.
     entries, fetched, newest = [], [], []
-    others = [r["id"] for r in region.reaches if r.get("kind") == "river-routing" and r["id"] != reach]
-
-    def hops(r: str, seen: int = 0) -> int:
-        h = next((x for x in region.handoffs if x["from"] == r and "node" not in x), None)
-        return 1 + hops(h["to"], seen + 1) if h and seen < 10 else 0
-
     weather_cache: dict = {}
     done: dict = {}
     joined: dict = {}  # a what-if's changes handed on at a join, by the river below (#159)
     # Everything that failed or was left out this cycle (#55): published in
     # index.json, and the cycle's status is "degraded" if there is any.
     problems: list[dict] = []
-    river_ids = sorted([reach, *others], key=hops, reverse=True) if reach is not None else []
     for rid in river_ids:  # upstream reaches first
         try:
             entry, issued, read = publish_river(region_dir, region, store, cdir, rid, t0, now, end, ahead, datums, calibration,
@@ -1279,7 +1252,7 @@ def publish(
             j = {"from": h["from"], "to": h["to"], "at_m": join_at(cdir, h["from"], h["to"])}
             if h.get("share"):  # a river dividing in two: the measured share entering this branch
                 try:
-                    j["share"] = split_share(store, h["share"], now)
+                    j["share"] = round(split_share(store, h["share"], now), 4)
                 except ValueError as e:
                     problems.append({"step": f"split {h['from']} to {h['to']}", "error": str(e)[:300]})
                     continue

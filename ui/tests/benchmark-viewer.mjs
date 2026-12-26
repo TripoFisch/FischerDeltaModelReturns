@@ -31,6 +31,7 @@ const candidate = {
   reach: await moduleAt(new URL("../src/ui/reach.ts", import.meta.url), "candidate_reach"),
   layers: await moduleAt(new URL("../src/ui/layers.ts", import.meta.url), "candidate_layers"),
 };
+const canvas = await moduleAt(new URL("../src/ui/particleCanvas.ts", import.meta.url), "particle_canvas");
 async function frameDrawing(path, key, layers) {
   if (path instanceof URL) path = fileURLToPath(path);
   const source = await readFile(path, "utf8");
@@ -41,11 +42,12 @@ async function frameDrawing(path, key, layers) {
   assert.ok(start > 0);
   const body = stripTypeScriptTypes(source.slice(start)).replace("export function", "function");
   const paint = stripTypeScriptTypes(source.match(/function pollutantColour\([\s\S]*?\n}/)[0]);
-  return new Function("colour", "fade", "FLOOD_OVER", "FLOOD_WATER", "POLLUTANT_STOPS", `
+  // The fallback still computes a shape before choosing its GeoJSON sink.
+  return new Function("volumeShapeFor", "MIN_VISIBLE_LOG_MGL", "colour", "fade", "FLOOD_OVER", "FLOOD_WATER", "POLLUTANT_STOPS", `
     const MAX_DRAWN_PARCELS=4000, PX_PER_MESH_PARTICLE=64, RING='#ffcc00';
     let drawnCertainty=1, drawnRings=false;
     ${paint}\n${body}\nreturn drawFrame;
-  `)(layers.colour, layers.fade, layers.FLOOD_OVER, layers.FLOOD_WATER, layers.POLLUTANT_STOPS);
+  `)(canvas.volumeShapeFor, canvas.MIN_VISIBLE_LOG_MGL, layers.colour, layers.fade, layers.FLOOD_OVER, layers.FLOOD_WATER, layers.POLLUTANT_STOPS);
 }
 baseline.draw = await frameDrawing(resolve(args["--baseline-dir"], "map.ts"), "baseline_map", baseline.layers);
 candidate.draw = await frameDrawing(new URL("../src/ui/map.ts", import.meta.url), "candidate_map", candidate.layers);
@@ -89,7 +91,10 @@ if (args["--geometry"]) {
 }
 for (const count of [3000, 30000]) {
   const names = Object.keys(baseline.layers.SCALES);
-  const run = (m) => () => Array.from({ length: count }, (_, i) => m.layers.fade(m.layers.colour(names[i % names.length], ((i * 1471) % 10007) / 101), (i % 101) / 100));
+  const run = (m) => () => Array.from({ length: count }, (_, i) => {
+    const name = names[i % names.length], v = ((i * 1471) % 10007) / 101, certainty = (i % 101) / 100;
+    return m === baseline ? m.layers.fade(m.layers.colour(name, v), certainty) : m.layers.colour(name, v, certainty);
+  });
   compare(`coloured_particles_${count}`, run(baseline), run(candidate), count);
 }
 for (const count of [3000, 30000]) {
@@ -123,7 +128,7 @@ for (const name of ["plain", "contaminant", ...Object.keys(baseline.layers.SCALE
   for (const value of [NaN, -Infinity, Infinity, -1, 0, 0.005, 0.5, 1, 2, 13.3, 18, 20, 30, 34, 1000]) {
     for (const certainty of [NaN, -1, 0, 0.3, 1, 2]) {
       const old = baseline.layers.fade(baseline.layers.colour(name, value), certainty);
-      assert.equal(candidate.layers.fade(candidate.layers.colour(name, value), certainty), old);
+      assert.equal(candidate.layers.colour(name, value, certainty), old);
     }
   }
   assert.deepEqual(candidate.layers.legend(name), baseline.layers.legend(name));

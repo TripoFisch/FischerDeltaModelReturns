@@ -307,6 +307,8 @@ A reach whose quality fields are corrected toward stations also publishes the so
 
 ### Network geometry (1D, version 1.1)
 
+A channel element can carry `ambient_width_m`, a positive width in metres for placing ambient markers across the channel. The [viewer](../ui/src/ui/map.ts) uses half this span on either side of the centreline when present, falling back to the normal channel half-width otherwise. The override leaves the hydraulic area, tracer positions and marker volume class unchanged.
+
 A channel network, such as a tidal delta, is many short channels meeting at junctions. Each element is one channel:
 
 ```json
@@ -430,6 +432,8 @@ Such a handoff may add `hidden`: the network's channels, by their place in its g
 A river reach ends where it hands its water over, so no water is drawn twice and none is left undrawn (#187). One routed on past that place, to a gauge below it, is published only to the element holding it (region.toml `drawn_to`): the Sacramento is routed to Freeport, whose flow DSM2 takes in at its node 330 in Sacramento, 19 km of DWR's channels above the gauge, and is published to node 330. One that would stop short of the next reach is carried on to it (`mouth`, with `top` where a branch starts at the split above its first gauge).
 
 A river reach may also end on another, as a tributary joins a river: `{ "from": "feather", "to": "river", "at_m": 354012.3 }`. Parcels passing its end enter the other reach `at_m` metres along it. A river that divides in two (a bifurcation) has two such handoffs, each with a `share`, the measured part (0 to 1) of its water entering that branch at the cycle's time, the two summing to 1: `{ "from": "bovenrijn", "to": "waal", "at_m": 0.0, "share": 0.66 }`. Each parcel passing its end is cut in two by mass, one part into each branch.
+
+For changed releases, the [runner](../python/fdmr_runner/river_handoffs.py) follows both branches. It uses unrounded discharge fractions for signed flow changes and assigns the remainder to the second branch. The public `share` field retains four-decimal rounding. Missing or inconsistent branch data prevent routing that change. A join downstream of the last receiving gauge already takes the whole tributary flow, including its change, exactly once.
 
 Where a network reach meets a mesh reach that covers some of its water (the Delta and the Bay), the join is a line, the mesh's edge, and runs both ways:
 

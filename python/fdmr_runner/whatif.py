@@ -95,7 +95,6 @@ from __future__ import annotations
 
 import argparse
 import contextlib
-import fcntl
 import hashlib
 import hmac
 import json
@@ -112,6 +111,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from . import DATA
+from .river_handoffs import downstream_order
 
 CODE = Path(os.environ.get("FDMR_ROOT", Path(__file__).resolve().parents[2]))  # the checkout: regions/ is here
 KEY_FILE = Path(os.environ.get("FDMR_WHATIF_KEY", Path.home() / ".config" / "fdmr" / "whatif-key.sha256"))
@@ -723,14 +723,16 @@ def scenario_of(region_dir: Path, edits: list[dict]) -> tuple[list, list[dict], 
             if e["reach"] not in river or not any(g.role == "release" for g in region.gauges_for(e["reach"])):
                 out.append({"edit": label, "made": False, "why": f"{e['reach']} is not a river reach with a release gauge"})
                 continue
-            from .publish import below
-
-            chain, x = [], below(region, e["reach"])
-            while x and x not in chain and len(chain) < 20:  # the rivers it carries on into, at each join (#159)
-                chain.append(x)
-                x = below(region, x)
+            chain = downstream_order(region, [e["reach"]])
+            # A topological order is a route only when the water never divides.
+            branches = any("share" in h and h["from"] in chain and h["to"] in chain for h in region.handoffs)
+            downstream = chain[1:]
             releases.append(Release(e["reach"], float(e["flow_m3s"]), stamp(e["from"]), stamp(e["to"]) if e.get("to") else None))
-            on = f", and on past the join{'s' if len(chain) > 1 else ''} into {', then '.join(chain)}" if chain else ""
+            on = ""
+            if branches:
+                on = f", reaching the downstream branches {', '.join(downstream)}"
+            elif downstream:
+                on = f", and on past the join{'s' if len(downstream) > 1 else ''} into {', then '.join(downstream)}"
             out.append({"edit": label, "made": True, "how": f"from {e['from']} to {e.get('to') or 'the end'}, carried down the river{on}"})
         elif e["change"] == "levee-breach":
             label = f"{e['island']}: levee breached at {e['at']}"
@@ -837,10 +839,7 @@ def run_job(jid: str, jobs: Path = JOBS, data: Path = DATA, code: Path = CODE) -
     region0 = load_region(region_dir)
     fed = {a.site for a in reaches_delta}
     for r in sorted({c.reach for c in releases} | {b.reach for b in cut}):
-        chain, x = [r], publish.below(region0, r)
-        while x and x not in chain:
-            chain.append(x)
-            x = publish.below(region0, x)
+        chain = downstream_order(region0, [r])
         sites = {g.site for y in chain for g in region0.gauges_for(y)}
         if dsm2 and not sites & fed:
             assumptions.append(f"{r}'s change does not reach the Delta's run: none of the gauges below it is one of the Delta's inputs")
@@ -921,6 +920,10 @@ def listing(root: Path, jid: str, about: dict, keep: int = KEEP) -> None:
 @contextlib.contextmanager
 def _no_cycle(lock: Path):
     """Yields whether no cycle is running now (the cycle's lock is free); never holds it past the test."""
+    # Only the queue worker needs POSIX locks. The editor and the scenario
+    # reader can validate a specification on any platform.
+    import fcntl
+
     with open(lock, "a") as f:
         try:
             fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)

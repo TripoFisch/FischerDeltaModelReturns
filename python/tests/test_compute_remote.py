@@ -20,10 +20,10 @@ def no_real_ssh(monkeypatch):
 
 @pytest.fixture
 def bundle_api(monkeypatch):
-    api = types.ModuleType("fdmr_runner.compute")
+    api = types.ModuleType("fdmr_runner.compute_archive")
     api.read_bundle_manifest = lambda path: {"id": JOB}
     api.import_results = lambda archive, destination, expected_job_id: {"id": expected_job_id}
-    monkeypatch.setitem(sys.modules, "fdmr_runner.compute", api)
+    monkeypatch.setitem(sys.modules, "fdmr_runner.compute_archive", api)
     return api
 
 
@@ -76,7 +76,9 @@ def test_job_id_rejected_before_starting_ssh(job):
                                         (json.dumps({"id": "b" * 64, "status": "running"}).encode(), "different job"),
                                         (json.dumps({"id": JOB, "status": "unknown"}).encode(), "invalid job status"),
                                         (json.dumps({"id": JOB, "status": {}}).encode(), "invalid job status"),
-                                        (b"x" * (remote.MAX_REPLY_BYTES + 1), "oversized")])
+                                        # Pytest exports the case name in an environment variable.
+                                        pytest.param(b"x" * (remote.MAX_REPLY_BYTES + 1), "oversized",
+                                                     id="over-reply-limit")])
 def test_status_refuses_invalid_or_wrong_job_response(reply, match, monkeypatch):
     def run(command, **kwargs):
         assert kwargs["stdin"] == subprocess.DEVNULL

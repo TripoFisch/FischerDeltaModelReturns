@@ -4,7 +4,7 @@ version = "2.1.0"
 description = "Fischer Delta Model Returns: model runner, model-kind plug-ins, data adapters and local data store"
 requires-python = ">=3.11"
 license = { text = "GPL-3.0-or-later" }
-dependencies = ["h5py>=3.12", "pypdf>=5", "pyshp>=2.3", "scipy>=1.11", "tifffile>=2024.1"]  # DSM2 and NOAA output (HDF5), Reclamation's Delta Outflow Computation (PDF), DSM2 grid (shapefiles), mesh coarsening, satellite tiles (GeoTIFF)
+dependencies = ["numpy", "h5py>=3.12", "pypdf>=5", "pyshp>=2.3", "scipy>=1.11", "tifffile>=2024.1"]  # DSM2 and NOAA output (HDF5), Reclamation's Delta Outflow Computation (PDF), DSM2 grid (shapefiles), mesh coarsening, satellite tiles (GeoTIFF)
 
 [project.optional-dependencies]
 radar = ["eccodes>=2.50.1"]  # opt-in MRMS GRIB2 collection and ablation
@@ -20,8 +20,11 @@ test = ["pytest>=8", "pandas>=2.2", "pyreadr>=0.5", "openpyxl>=3.1", "eccodes>=2
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
-[tool.setuptools]
-packages = ["fdmr_geo", "fdmr_store", "fdmr_adapters", "fdmr_runner", "fdmr_plugins", "fdmr_plugins.river_routing", "fdmr_plugins.dsm2", "fdmr_plugins.fvcom", "fdmr_plugins.flooded", "fdmr_plugins.canal", "fdmr_plugins.tidal_network", "fdmr_plugins.transport", "fdmr_plugins.open_network"]
+# Include new plug-in packages automatically. CI compares the wheel to the
+# source modules so source-checkout tests cannot hide a missing package.
+[tool.setuptools.packages.find]
+include = ["fdmr_*", "fdmr_*.*"]
+namespaces = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

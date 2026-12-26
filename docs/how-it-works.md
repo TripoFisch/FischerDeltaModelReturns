@@ -1,7 +1,7 @@
 # How it works
 
 For the default/research split, actual particle equations and unresolved interfaces,
-read [current model status](current-model.md), reconciled on 8 December 2026.
+read [current model status](current-model.md) and the [architecture guide](../ARCHITECTURE.md).
 Diagrams describe responsibilities and data paths; they do not certify forecast skill.
 
 How the model gets its data, runs, publishes and checks itself: in block
@@ -68,14 +68,13 @@ current). Read left to right:
 
 ## 2. One cycle
 
-What runs, in order, at each cycle. Each region's timers run `cycle.sh`
-at its own times: hourly (the rivers, and a network built from open data
-where a region has one: the Rhine-Meuse's and Columbia's tidal branches), `full` every six
-hours where a region has reaches an external model drives (the Bay-Delta:
-adds the Delta, its export canals, the Bay and the coast) and nightly (adds
-channel measurements, river calibration, the exchange at the Golden Gate,
-the sea off the Rhine-Meuse and the nightly regime). A cycle that is still
-running when the next is due makes the next wait.
+The [regional timetable](regions/README.md) covers nine public watersheds
+and one test fixture. Each timer starts `cycle.sh`. Hourly cycles route
+rivers and run the configured network drivers. In the Bay–Delta the full
+cycles at 00:18, 06:18, 12:18 and 18:18 UTC include the Delta, canals,
+Bay and coast. Nightly work depends on the region and includes such steps
+as channel measurement, calibration and exchange diagnostics. A cycle
+that still holds the shared lock delays the next one.
 
 The steps are built from the region's reaches (`fdmr_runner.cycle`, #180):
 each reach's driver by its kind and its flow source (`fdmr_runner.drivers`),
@@ -214,8 +213,8 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-  inet(["the internet"]) --> e["CT 703 web edge<br/>tripofisch.com routes"] -->|"/sturgeon/bay-delta/, /sturgeon/rhine-meuse/, /sturgeon/columbia/"| cad["Caddy :8091 on CT 705<br/>runner/web"]
-  cad --> app["the viewer's build: map, validation page, editor<br/>(deploy_app.sh)"]
+  inet(["the internet"]) --> e["CT 703 web edge<br/>tripofisch.com routes"] -->|"nine regional /sturgeon/ routes"| cad["Caddy :8091 on CT 705<br/>runner/web"]
+  cad --> app["the viewer build, map, validation, editor and help<br/>(deploy_app.sh)"]
   cad --> pubd[("/srv/fdmr-data/publish")]
   cad -->|"/runner/, the owner's key only"| wi["what-if endpoint :8092<br/>fdmr_runner.whatif serve"]
   wi --> wq[("/srv/fdmr-data/whatif<br/>the queue")]
@@ -225,5 +224,5 @@ flowchart LR
   run --> dsm[("/srv/fdmr-data/dsm2<br/>DSM2 built from source")]
 ```
 
-Both containers are on the webserver host. The model runner touches no other
-machine.
+Both containers are on the webserver host. The runner fetches external data.
+[Offline compute jobs](../runner/compute/README.md) have a separate lifecycle.

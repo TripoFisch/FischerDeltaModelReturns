@@ -136,13 +136,15 @@ def test_joined_bay_refuses_missing_coastal_grid_before_any_fetch(monkeypatch, t
 
 def test_joined_bay_rejects_stale_grid_settings_before_any_fetch(monkeypatch, tmp_path):
     pytest.importorskip("fdmr_py")
-    from fdmr_runner import bay, coast
+    from fdmr_runner import bay
 
     monkeypatch.setattr(bay, "load", lambda _: {"ofs": "test"})
     monkeypatch.setattr(bay, "coast_join", lambda _: {"inside_m": 7500., "to": "coast"})
-    monkeypatch.setattr(coast, "load", lambda _: {"ofs": "wcofs", "box": [1, 2, 3, 4]})
     monkeypatch.setattr(bay.noaa_ofs, "latest_cycle", lambda *a, **k: pytest.fail("must fail before any fetch"))
     (tmp_path / "grid.npz").write_bytes(b"stale cache must not even be loaded")
     (tmp_path / "grid.settings.json").write_text('{"ofs":"old","box":[1,2,3,4]}', encoding="utf-8")
+    with pytest.raises(ValueError, match="coast.toml"):
+        bay.main([str(tmp_path), str(tmp_path/"work"), "--coast-grid", str(tmp_path/"grid.npz")])
+    (tmp_path / "coast.toml").write_text('ofs = "wcofs"\nbox = [1, 2, 3, 4]\n', encoding="utf-8")
     with pytest.raises(ValueError, match="settings do not match"):
         bay.main([str(tmp_path), str(tmp_path/"work"), "--coast-grid", str(tmp_path/"grid.npz")])

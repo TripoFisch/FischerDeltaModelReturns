@@ -42,7 +42,6 @@ const FONT = ["Noto Sans Regular"];
 const cls = (...c: string[]) => ["in", ["get", "class"], ["literal", c]] as unknown as ExpressionSpecification;
 const polygon = ["==", ["geometry-type"], "Polygon"] as unknown as ExpressionSpecification;
 const point = ["==", ["geometry-type"], "Point"] as unknown as ExpressionSpecification;
-const line = ["==", ["geometry-type"], "LineString"] as unknown as ExpressionSpecification;
 const all = (...f: ExpressionSpecification[]) => ["all", ...f] as unknown as ExpressionSpecification;
 
 /** Every layer this adds, by toggle, and their paint for each style. */

@@ -3911,11 +3911,14 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/backtrace.py:38](../python/fdmr_runner/backtrace.py#L38) | `DISPERSION` | `50.0` | The viewer's network dispersion, m2/s (ui/src/compute/worker.ts NETWORK_DISPERSION). |
 | [python/fdmr_runner/backtrace.py:40](../python/fdmr_runner/backtrace.py#L40) | `WINDOW_M` | `1000.0` | How near the release place the water traced back counts as there, m. |
 | [python/fdmr_runner/backtrace.py:41](../python/fdmr_runner/backtrace.py#L41) | `EARTH_M` | `6_371_000.0` |  |
-| [python/fdmr_runner/bay.py:55](../python/fdmr_runner/bay.py#L55) | `HOUR` | `3600` | unit: seconds in an hour |
-| [python/fdmr_runner/bay.py:56](../python/fdmr_runner/bay.py#L56) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/bay.py:58](../python/fdmr_runner/bay.py#L58) | `ANOMALY_H` | `72` | Hours before the forecast's end over which the extension's non-tidal offset is taken. |
-| [python/fdmr_runner/bay.py:60](../python/fdmr_runner/bay.py#L60) | `MESH_VERSION` | `3` | Raised whenever the coarsening changes, so meshes and hours made the old way are made again. 3: islands kept as holes, narrow water on NOAA's own nodes, the wind kept (#106, #117, #47) |
-| [python/fdmr_runner/bay.py:553](../python/fdmr_runner/bay.py#L553) | `MIN_SPLIT_DAYS` | `5` | a dry or wet split with fewer days than this gives only its count, not a mean (FDMR's choice) |
+| [python/fdmr_runner/baselines.py:15](../python/fdmr_runner/baselines.py#L15) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/baselines.py:16](../python/fdmr_runner/baselines.py#L16) | `HOUR` | `3600` | unit: seconds in an hour |
+| [python/fdmr_runner/baselines.py:17](../python/fdmr_runner/baselines.py#L17) | `TIDE_DAYS` | `30` |  |
+| [python/fdmr_runner/bay.py:56](../python/fdmr_runner/bay.py#L56) | `HOUR` | `3600` | unit: seconds in an hour |
+| [python/fdmr_runner/bay.py:57](../python/fdmr_runner/bay.py#L57) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/bay.py:59](../python/fdmr_runner/bay.py#L59) | `ANOMALY_H` | `72` | Hours before the forecast's end over which the extension's non-tidal offset is taken. |
+| [python/fdmr_runner/bay.py:61](../python/fdmr_runner/bay.py#L61) | `MESH_VERSION` | `3` | Raised whenever the coarsening changes, so meshes and hours made the old way are made again. 3: islands kept as holes, narrow water on NOAA's own nodes, the wind kept (#106, #117, #47) |
+| [python/fdmr_runner/bay.py:554](../python/fdmr_runner/bay.py#L554) | `MIN_SPLIT_DAYS` | `5` | a dry or wet split with fewer days than this gives only its count, not a mean (FDMR's choice) |
 | [python/fdmr_runner/calibrate.py:39](../python/fdmr_runner/calibrate.py#L39) | `STEP` | `900` | s: the published time step, 15 minutes (docs/format.md) |
 | [python/fdmr_runner/calibrate.py:49](../python/fdmr_runner/calibrate.py#L49) | `MIN_PAIR_M` | `40_000` | m: a tracer pair at least this far apart, or weather swamps its travel time (below; FDMR's choice) |
 | [python/fdmr_runner/calibrate.py:50](../python/fdmr_runner/calibrate.py#L50) | `MIN_COVER` | `0.25` | a pair corrects only segments it covers at least this share of |
@@ -3926,22 +3929,20 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/channel_measure.py:44](../python/fdmr_runner/channel_measure.py#L44) | `SNAP_M` | `30.0` | a transect's run of water is taken this far from the line's point at most, m (FDMR's choice: a bridge's width) |
 | [python/fdmr_runner/channel_measure.py:45](../python/fdmr_runner/channel_measure.py#L45) | `TOUCH_M` | `1.0` | runs of water from neighbouring polygons this close are one run, m (the map's pieces share edges) |
 | [python/fdmr_runner/channel_measure.py:46](../python/fdmr_runner/channel_measure.py#L46) | `TILE_KM` | `5.0` | the water polygons are read in boxes this long along the line, km |
-| [python/fdmr_runner/coast.py:73](../python/fdmr_runner/coast.py#L73) | `HOUR` | `3600` | unit: seconds in an hour |
-| [python/fdmr_runner/coast.py:74](../python/fdmr_runner/coast.py#L74) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/coast.py:75](../python/fdmr_runner/coast.py#L75) | `ROMS_EPOCH` | `1_451_606_400` | 2016-01-01T00:00Z: WCOFS's ocean_time is "seconds since 2016-01-01 00:00:00" (its files, read 29 Nov 2026) |
-| [python/fdmr_runner/coast.py:77](../python/fdmr_runner/coast.py#L77) | `ARCHIVE_AFTER_DAYS` | `25` | older than this, an output time is asked of NCEI's archive (CO-OPS keeps about 30 days, #105) |
-| [python/fdmr_runner/coast.py:78](../python/fdmr_runner/coast.py#L78) | `ANOMALY_H` | `72` | hours before the forecast's end over which the extension's non-tidal offset is taken (as the bay's) |
-| [python/fdmr_runner/compute.py:31](../python/fdmr_runner/compute.py#L31) | `MAX_BYTES` | `16 * 1024**3` |  |
-| [python/fdmr_runner/compute.py:32](../python/fdmr_runner/compute.py#L32) | `MAX_FILES` | `50_000` |  |
-| [python/fdmr_runner/compute.py:33](../python/fdmr_runner/compute.py#L33) | `MANIFEST_BYTES` | `4 * 1024**2` |  |
-| [python/fdmr_runner/compute.py:34](../python/fdmr_runner/compute.py#L34) | `CHUNK` | `1024**2` |  |
-| [python/fdmr_runner/compute_jobs.py:26](../python/fdmr_runner/compute_jobs.py#L26) | `ORIGIN` | `1775631600` |  |
-| [python/fdmr_runner/compute_jobs.py:27](../python/fdmr_runner/compute_jobs.py#L27) | `GEOMETRY_CUTOFF` | `1775026800` |  |
+| [python/fdmr_runner/coast.py:74](../python/fdmr_runner/coast.py#L74) | `HOUR` | `3600` | unit: seconds in an hour |
+| [python/fdmr_runner/coast.py:75](../python/fdmr_runner/coast.py#L75) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/coast.py:76](../python/fdmr_runner/coast.py#L76) | `ROMS_EPOCH` | `1_451_606_400` | 2016-01-01T00:00Z: WCOFS's ocean_time is "seconds since 2016-01-01 00:00:00" (its files, read 29 Nov 2026) |
+| [python/fdmr_runner/coast.py:78](../python/fdmr_runner/coast.py#L78) | `ARCHIVE_AFTER_DAYS` | `25` | older than this, an output time is asked of NCEI's archive (CO-OPS keeps about 30 days, #105) |
+| [python/fdmr_runner/coast.py:79](../python/fdmr_runner/coast.py#L79) | `ANOMALY_H` | `72` | hours before the forecast's end over which the extension's non-tidal offset is taken (as the bay's) |
+| [python/fdmr_runner/compute_archive.py:22](../python/fdmr_runner/compute_archive.py#L22) | `MAX_BYTES` | `16 * 1024**3` |  |
+| [python/fdmr_runner/compute_archive.py:23](../python/fdmr_runner/compute_archive.py#L23) | `MAX_FILES` | `50_000` |  |
+| [python/fdmr_runner/compute_archive.py:24](../python/fdmr_runner/compute_archive.py#L24) | `MANIFEST_BYTES` | `4 * 1024**2` |  |
+| [python/fdmr_runner/compute_archive.py:25](../python/fdmr_runner/compute_archive.py#L25) | `CHUNK` | `1024**2` |  |
 | [python/fdmr_runner/compute_remote.py:24](../python/fdmr_runner/compute_remote.py#L24) | `TRANSFER_TIMEOUT_S` | `3600` |  |
 | [python/fdmr_runner/compute_remote.py:25](../python/fdmr_runner/compute_remote.py#L25) | `STATUS_TIMEOUT_S` | `60` |  |
 | [python/fdmr_runner/compute_remote.py:26](../python/fdmr_runner/compute_remote.py#L26) | `MAX_REPLY_BYTES` | `64 * 1024` |  |
-| [python/fdmr_runner/contest.py:25](../python/fdmr_runner/contest.py#L25) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/contest.py:27](../python/fdmr_runner/contest.py#L27) | `TIDE_DAYS` | `30` |  |
+| [python/fdmr_runner/compute_river_operations.py:26](../python/fdmr_runner/compute_river_operations.py#L26) | `ORIGIN` | `1775631600` |  |
+| [python/fdmr_runner/compute_river_operations.py:27](../python/fdmr_runner/compute_river_operations.py#L27) | `GEOMETRY_CUTOFF` | `1775026800` |  |
 | [python/fdmr_runner/delta.py:54](../python/fdmr_runner/delta.py#L54) | `STEP` | `900` | s: the published time step, 15 minutes (docs/format.md) |
 | [python/fdmr_runner/delta.py:55](../python/fdmr_runner/delta.py#L55) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/delta.py:58](../python/fdmr_runner/delta.py#L58) | `BLEND` | `96` | forecasts join the measured series over a day |
@@ -4009,14 +4010,14 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/land.py:37](../python/fdmr_runner/land.py#L37) | `POINT_SPACING_M` | `200.0` | centreline points kept for the bands, about this far apart |
 | [python/fdmr_runner/land.py:43](../python/fdmr_runner/land.py#L43) | `DAY_HOURS` | `(8, 17)` | Local solar hours counted as day and as night when comparing the land's temperature with the airport's (FDMR's choice: well clear of the hours around sunrise and sunset, when the land heats and cools fastest). from 08:00 to 17:00 local solar time |
 | [python/fdmr_runner/land.py:44](../python/fdmr_runner/land.py#L44) | `NIGHT_HOURS` | `(20, 5)` | from 20:00 to 05:00 |
-| [python/fdmr_runner/ledger.py:45](../python/fdmr_runner/ledger.py#L45) | `HOUR` | `3600` | unit: seconds in an hour |
-| [python/fdmr_runner/ledger.py:48](../python/fdmr_runner/ledger.py#L48) | `MATCH_S` | `30 * 60` | a reading counts for a prediction within this of its time |
-| [python/fdmr_runner/ledger.py:49](../python/fdmr_runner/ledger.py#L49) | `WINDOW_DAYS` | `30` | scores cover the last 30 days of kept cycles (FDMR's choice) |
-| [python/fdmr_runner/ledger.py:51](../python/fdmr_runner/ledger.py#L51) | `MODEL_NEAR_KM` | `1.0` | km: a station is compared with a reach it stands within this of (FDMR's choice) |
-| [python/fdmr_runner/ledger.py:494](../python/fdmr_runner/ledger.py#L494) | `CLIM_YEARS` | `15` | the climatology reads up to this many years of a point's record (FDMR's choice) |
-| [python/fdmr_runner/ledger.py:495](../python/fdmr_runner/ledger.py#L495) | `CLIM_MIN_YEARS` | `3` | and is made only where the store holds at least this many years' days |
-| [python/fdmr_runner/ledger.py:496](../python/fdmr_runner/ledger.py#L496) | `CLIM_HALF_WIDTH` | `7` | days either side of the day of the year |
-| [python/fdmr_runner/ledger.py:654](../python/fdmr_runner/ledger.py#L654) | `SERIES_STEPS` | `200` | a station's values are kept to 1/200 of their spread there, or a little finer (FDMR's choice) |
+| [python/fdmr_runner/ledger.py:46](../python/fdmr_runner/ledger.py#L46) | `HOUR` | `3600` | unit: seconds in an hour |
+| [python/fdmr_runner/ledger.py:49](../python/fdmr_runner/ledger.py#L49) | `MATCH_S` | `30 * 60` | a reading counts for a prediction within this of its time |
+| [python/fdmr_runner/ledger.py:50](../python/fdmr_runner/ledger.py#L50) | `WINDOW_DAYS` | `30` | scores cover the last 30 days of kept cycles (FDMR's choice) |
+| [python/fdmr_runner/ledger.py:52](../python/fdmr_runner/ledger.py#L52) | `MODEL_NEAR_KM` | `1.0` | km: a station is compared with a reach it stands within this of (FDMR's choice) |
+| [python/fdmr_runner/ledger.py:482](../python/fdmr_runner/ledger.py#L482) | `CLIM_YEARS` | `15` | the climatology reads up to this many years of a point's record (FDMR's choice) |
+| [python/fdmr_runner/ledger.py:483](../python/fdmr_runner/ledger.py#L483) | `CLIM_MIN_YEARS` | `3` | and is made only where the store holds at least this many years' days |
+| [python/fdmr_runner/ledger.py:484](../python/fdmr_runner/ledger.py#L484) | `CLIM_HALF_WIDTH` | `7` | days either side of the day of the year |
+| [python/fdmr_runner/ledger.py:642](../python/fdmr_runner/ledger.py#L642) | `SERIES_STEPS` | `200` | a station's values are kept to 1/200 of their spread there, or a little finer (FDMR's choice) |
 | [python/fdmr_runner/levels.py:32](../python/fdmr_runner/levels.py#L32) | `WINDOW_DAYS` | `7` | days of the cycle's measured past checked (FDMR's choice) |
 | [python/fdmr_runner/levels.py:33](../python/fdmr_runner/levels.py#L33) | `MODEL_NEAR_KM` | `1.0` | km: a station is checked against a reach it stands within this of (FDMR's choice) |
 | [python/fdmr_runner/levels.py:34](../python/fdmr_runner/levels.py#L34) | `MAX_LAG_S` | `3 * 3600` | s: the largest shift searched when lining the tides up, 3 hours (FDMR's choice) |
@@ -4057,10 +4058,10 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/pool_water.py:39](../python/fdmr_runner/pool_water.py#L39) | `POINT_SPACING_M` | `60.0` | one point per 60 m x 60 m: dots on water, never more than the eye resolves |
 | [python/fdmr_runner/pool_water.py:40](../python/fdmr_runner/pool_water.py#L40) | `MAX_POINTS` | `1500` | per pool: plenty for the particles a pool holds (8 per km2, worker.ts) |
 | [python/fdmr_runner/pool_water.py:42](../python/fdmr_runner/pool_water.py#L42) | `OUTLINE_TOLERANCE_M` | `15.0` | an outline's simplified line keeps within this of the source's |
-| [python/fdmr_runner/publish.py:51](../python/fdmr_runner/publish.py#L51) | `STEP` | `900` | s: the published time step, 15 minutes (docs/format.md) |
-| [python/fdmr_runner/publish.py:52](../python/fdmr_runner/publish.py#L52) | `STALE_REACH_S` | `13 * 3600` | a linked reach (the Delta, the Bay) older than this, two missed 6-hourly runs, is reported (FDMR's choice) |
-| [python/fdmr_runner/publish.py:53](../python/fdmr_runner/publish.py#L53) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/publish.py:66](../python/fdmr_runner/publish.py#L66) | `DRAWN_TO_WITHIN_M` | `1000.0` | a reach's `drawn_to` point must lie this close to its line (FDMR's choice: a node of another model's grid beside the river) |
+| [python/fdmr_runner/publish.py:52](../python/fdmr_runner/publish.py#L52) | `STEP` | `900` | s: the published time step, 15 minutes (docs/format.md) |
+| [python/fdmr_runner/publish.py:53](../python/fdmr_runner/publish.py#L53) | `STALE_REACH_S` | `13 * 3600` | a linked reach (the Delta, the Bay) older than this, two missed 6-hourly runs, is reported (FDMR's choice) |
+| [python/fdmr_runner/publish.py:54](../python/fdmr_runner/publish.py#L54) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/publish.py:67](../python/fdmr_runner/publish.py#L67) | `DRAWN_TO_WITHIN_M` | `1000.0` | a reach's `drawn_to` point must lie this close to its line (FDMR's choice: a node of another model's grid beside the river) |
 | [python/fdmr_runner/rain_ensemble.py:17](../python/fdmr_runner/rain_ensemble.py#L17) | `HOUR` | `3600` | unit: seconds in an hour |
 | [python/fdmr_runner/rain_ensemble.py:18](../python/fdmr_runner/rain_ensemble.py#L18) | `OUTLOOK_HOURS` | `14 * 24` |  |
 | [python/fdmr_runner/reach_slope.py:26](../python/fdmr_runner/reach_slope.py#L26) | `SNAP_EVERY_M` | `1500.0` | a point every 1.5 km along a named-flowline reach: NHDPlus flowlines are a few km long |
@@ -4074,7 +4075,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/river_channels.py:55](../python/fdmr_runner/river_channels.py#L55) | `CELL_DEG` | `0.00003` | the ground's cells, degrees of latitude (about 3.3 m: a levee's crest reads within 0.05 m of 3DEP's at 1 m, fdmr_runner.ground_build) |
 | [python/fdmr_runner/scenario.py:45](../python/fdmr_runner/scenario.py#L45) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/scenario.py:232](../python/fdmr_runner/scenario.py#L232) | `SUB_S` | `60` | s: the pool's step inside each 15-minute step |
-| [python/fdmr_runner/schedule.py:51](../python/fdmr_runner/schedule.py#L51) | `MIN_GAP_MIN` | `5` | minutes between two regions' cycle starts |
+| [python/fdmr_runner/schedule.py:48](../python/fdmr_runner/schedule.py#L48) | `MIN_GAP_MIN` | `5` | minutes between two regions' cycle starts |
 | [python/fdmr_runner/sea.py:58](../python/fdmr_runner/sea.py#L58) | `HOUR` | `3600` | unit: seconds in an hour |
 | [python/fdmr_runner/sea.py:59](../python/fdmr_runner/sea.py#L59) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/shadow.py:54](../python/fdmr_runner/shadow.py#L54) | `DAY` | `86_400` | unit: seconds in a day |
@@ -4150,7 +4151,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/dsm2/study.py:434](../python/fdmr_plugins/dsm2/study.py#L434) | `ACRE_M2` | `4046.8726` | m² per acre (US survey) |
 | [python/fdmr_plugins/dsm2/temperature.py:38](../python/fdmr_plugins/dsm2/temperature.py#L38) | `MPH` | `3600 / 1609.344` | m/s to mph |
 | [python/fdmr_plugins/dsm2/temperature.py:39](../python/fdmr_plugins/dsm2/temperature.py#L39) | `INHG` | `1 / 33.8639` | hPa to inches of mercury |
-| [python/fdmr_plugins/dsm2/tidefile.py:87](../python/fdmr_plugins/dsm2/tidefile.py#L87) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
+| [python/fdmr_plugins/dsm2/tidefile.py:86](../python/fdmr_plugins/dsm2/tidefile.py#L86) | `FT` | `0.3048` | unit: metres in an international foot (exact) |
 | [python/fdmr_plugins/flooded/__init__.py:37](../python/fdmr_plugins/flooded/__init__.py#L37) | `DROP_M` | `0.5` | m: water lies at least this below the bank passed to reach it (FDMR's choice) |
 | [python/fdmr_plugins/flooded/__init__.py:38](../python/fdmr_plugins/flooded/__init__.py#L38) | `NEAR_M` | `250.0` | m: water past a bank belongs to a channel whose mapped water is within this (FDMR's choice for #125's rule, which took DWR's lines as up to 150 m off their channels: that was 3DEP's stretched ground, #164) |
 | [python/fdmr_plugins/flooded/__init__.py:39](../python/fdmr_plugins/flooded/__init__.py#L39) | `ON_LINE_M` | `50.0` | m: mapped water is the network's where a piece of it lies this near a channel's line (FDMR's choice: on true ground DWR's lines lie on their water; a pond inside a levee 80 m from the line is not the network's) |
@@ -4164,9 +4165,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/fvcom/mesh.py:462](../python/fdmr_plugins/fvcom/mesh.py#L462) | `ELDER` | `5.93` | Elder's K = 5.93 H u* (Elder 1959, [elder1959](references.md#elder1959); Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
 | [python/fdmr_plugins/fvcom/mesh.py:463](../python/fdmr_plugins/fvcom/mesh.py#L463) | `DRAG` | `0.0025` | bed drag coefficient Cd, u* = sqrt(Cd) \|u\| (Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
 | [python/fdmr_plugins/fvcom/mesh.py:464](../python/fdmr_plugins/fvcom/mesh.py#L464) | `PATCH_SHEAR` | `0.045` | unresolved horizontal shear across a coarsened patch L_patch * \|u\| (Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
-| [python/fdmr_plugins/open_network/__init__.py:78](../python/fdmr_plugins/open_network/__init__.py#L78) | `STATION_OFF_M` | `1500.0` | a station this far off a channel's line, at most, unless inside its section's banks (FDMR's choice, as before #194) |
-| [python/fdmr_plugins/open_network/__init__.py:79](../python/fdmr_plugins/open_network/__init__.py#L79) | `SPIN_UP_S` | `2 * 86_400` | a run's first two days settle its start (FDMR's choice: the network fills from rest in about a tide) |
-| [python/fdmr_plugins/open_network/__init__.py:80](../python/fdmr_plugins/open_network/__init__.py#L80) | `EASE_S` | `6 * 3600` | each set level is eased in from the start's level over this, inside the spin-up (FDMR's choice: half a tide; a 5 m tide set at once on water at rest dried a channel, #195) |
+| [python/fdmr_plugins/open_network/__init__.py:72](../python/fdmr_plugins/open_network/__init__.py#L72) | `STATION_OFF_M` | `1500.0` | a station this far off a channel's line, at most, unless inside its section's banks (FDMR's choice, as before #194) |
+| [python/fdmr_plugins/open_network/__init__.py:73](../python/fdmr_plugins/open_network/__init__.py#L73) | `SPIN_UP_S` | `2 * 86_400` | a run's first two days settle its start (FDMR's choice: the network fills from rest in about a tide) |
+| [python/fdmr_plugins/open_network/__init__.py:74](../python/fdmr_plugins/open_network/__init__.py#L74) | `EASE_S` | `6 * 3600` | each set level is eased in from the start's level over this, inside the spin-up (FDMR's choice: half a tide; a 5 m tide set at once on water at rest dried a channel, #195) |
 | [python/fdmr_plugins/open_network/rules.py:37](../python/fdmr_plugins/open_network/rules.py#L37) | `WEIR` | `0` | rectangular weir or submerged-orifice device shape in fdmr_math::saint_venant::Gate (FDMR's choice) |
 | [python/fdmr_plugins/open_network/rules.py:38](../python/fdmr_plugins/open_network/rules.py#L38) | `PIPE` | `1` | circular pipe culvert device shape in fdmr_math::saint_venant::Gate (FDMR's choice) |
 | [python/fdmr_plugins/river_routing/calibration.py:30](../python/fdmr_plugins/river_routing/calibration.py#L30) | `DAY` | `86_400` | unit: seconds in a day |
@@ -4336,7 +4337,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [crates/fdmr-math/src/shallow2d.rs:65](../crates/fdmr-math/src/shallow2d.rs#L65) | `COURANT` | `0.5` | The explicit step's Courant number by the fastest wave; the semi-implicit step's by the flow's own speed. |
 | [crates/fdmr-math/src/shallow2d.rs:69](../crates/fdmr-math/src/shallow2d.rs#L69) | `THETA` | `0.55` | The semi-implicit step's free surface is weighted this much at the step's end (Casulli and Cattani 1994, [casulli1994](references.md#casulli1994), take 0.5 to 1; above 0.5 damps the waves the step cannot follow). |
 | [crates/fdmr-math/src/shallow2d.rs:72](../crates/fdmr-math/src/shallow2d.rs#L72) | `WAVE_COURANT` | `5.0` | The semi-implicit step is held to this many cells' travel of the fastest wave, for accuracy: free of it, its stability is the flow's. |
-| [crates/fdmr-math/src/signal.rs:150](../crates/fdmr-math/src/signal.rs#L150) | `GODIN_HOURS` | `[24.0, 24.0, 25.0]` | Godin's three running means, h (Godin 1972, [godin1972](references.md#godin1972)). |
+| [crates/fdmr-math/src/signal.rs:158](../crates/fdmr-math/src/signal.rs#L158) | `GODIN_HOURS` | `[24.0, 24.0, 25.0]` | Godin's three running means, h (Godin 1972, [godin1972](references.md#godin1972)). |
 | [crates/fdmr-math/src/thermal.rs:10](../crates/fdmr-math/src/thermal.rs#L10) | `STEFAN_BOLTZMANN` | `5.670_374e-8` | Stefan–Boltzmann constant, W/(m²·K⁴) (`[chapra1997](references.md#chapra1997)`). |
 | [crates/fdmr-math/src/thermal.rs:13](../crates/fdmr-math/src/thermal.rs#L13) | `WATER_RHO_CP_J_M3_K` | `4_186_000.0` | Volumetric heat capacity of water `rho * c_p`, J/(m³·K) (`[chapra1997](references.md#chapra1997)`). |
 | [crates/fdmr-math/src/thermal.rs:16](../crates/fdmr-math/src/thermal.rs#L16) | `WATER_SHORTWAVE_ALBEDO` | `0.06` | Water shortwave albedo (`[chapra1997](references.md#chapra1997)`, Lecture 30). |
@@ -4361,17 +4362,17 @@ Every number the model is set with: in each region's settings and among the mode
 | [ui/src/compute/outfall.ts:8](../ui/src/compute/outfall.ts#L8) | `OUTFALL_SHARE_SAID` | `0.05` | The share of the channel's flow above which the app says so: specification 3.3's "more than a few percent", taken as 5 % (FDMR's choice). */ |
 | [ui/src/compute/outfall.ts:13](../ui/src/compute/outfall.ts#L13) | `CHANNEL_WINDOW_S` | `25 * 3600` | The channel's flow is averaged over the outfall's run, but no longer than this, s: a tidal day (the M2 tide twice, 2 × 12.42 h, NOAA's tidal constituents; rounded up to 25 h), so a tidal channel's ebb and flood both count. */ |
 | [ui/src/compute/outfall.ts:16](../ui/src/compute/outfall.ts#L16) | `CHANNEL_STEP_S` | `900` | Every this many seconds over the window, the channel's water is read. */ |
-| [ui/src/compute/worker.ts:53](../ui/src/compute/worker.ts#L53) | `PARCELS_PER_RELEASE` | `20_000` |  |
-| [ui/src/compute/worker.ts:58](../ui/src/compute/worker.ts#L58) | `PARTICLES_PER_KM2` | `8` | Flow particles per km² of water surface, the same in every reach, so that the water looks the same on both sides of a join: before 26 Nov 2026 the Delta's channels held about six times the Bay's density and its particles ran into the Bay's sparse field in single file. |
-| [ui/src/compute/worker.ts:62](../ui/src/compute/worker.ts#L62) | `CHANNEL_PARTICLES_PER_KM2` | `3.2` | 1D river & channel networks use a lighter per-km² density and gentler minimum counted width so narrow channels flow as readable streams instead of solid ribbons next to open 2D bays (which carry larger-volume ▲ and ■ markers). |
-| [ui/src/compute/worker.ts:66](../ui/src/compute/worker.ts#L66) | `DENSE_MESH_KM2` | `750` | Sublinear scaling and cap for large coastal/ocean meshes so decorative ambient markers never force 100k+ per-frame barycentric walks that the screen thins out. Scientific spill parcels (PARCELS_PER_RELEASE) are completely unaffected. |
-| [ui/src/compute/worker.ts:67](../ui/src/compute/worker.ts#L67) | `MAX_MESH_FLOW_PARTICLES` | `10_000` |  |
-| [ui/src/compute/worker.ts:78](../ui/src/compute/worker.ts#L78) | `MIN_COUNTED_WIDTH_M` | `45` | In particle numbers, a channel counts as at least this wide, m, so that the narrow sloughs still show their water moving (issue #3). Drawn, its particles still sit within its own width. |
-| [ui/src/compute/worker.ts:80](../ui/src/compute/worker.ts#L80) | `NETWORK_PARTICLES` | `2_600` | A network without channel widths (an older publication) is seeded by volume, with this many. |
-| [ui/src/compute/worker.ts:86](../ui/src/compute/worker.ts#L86) | `NETWORK_DISPERSION` | `50` | own transport (QUAL) with a pulse released at the network's main inflow (tools/pulse_check.py; docs/history.md, network tracer): at 50 the tracer matches QUAL's arrival, spread and peak at five channels across the network; 10 and 200 are clearly worse, 30 and 80 about as good. |
-| [ui/src/compute/worker.ts:102](../ui/src/compute/worker.ts#L102) | `MESH_DIFFUSIVITY` | `1.1` | along the flow, so as an even spreading this errs toward too much across it. Used only where a mesh publishes no diffusivity of its own: the Bay's publisher now works out the same two parts at every node (fdmr_plugins.fvcom.mesh.diffusivity, geometry `diffusivity_m2s`; #10). |
-| [ui/src/compute/worker.ts:105](../ui/src/compute/worker.ts#L105) | `RIVER_SALINITY_PSU` | `0.1` | River water above the Delta, for the salinity layer: shown in the Venice System's fresh class (below 0.5 psu; layers.ts), as a class, not a measurement. |
-| [ui/src/compute/worker.ts:241](../ui/src/compute/worker.ts#L241) | `AREAS` | `8` | How many areas the engine keeps (fdmr_math::visits::AREAS), and the numbers `Region.visits` gives an area. */ |
-| [ui/src/compute/worker.ts:242](../ui/src/compute/worker.ts#L242) | `VISIT_FIELDS` | `12` |  |
-| [ui/src/compute/worker.ts:1115](../ui/src/compute/worker.ts#L1115) | `BACK_PARCELS` | `4000` | Parcels traced back from a place (FDMR's choice: shares to within about 1.5% at 95%). */ |
-| [ui/src/compute/worker.ts:1117](../ui/src/compute/worker.ts#L1117) | `BACK_LAGS_H` | `[6, 24, 72, 168, 336]` | The hours back a trace shows where the water was (the issue's 1, 3, 7 and 14 days, and 6 h). */ |
+| [ui/src/compute/worker.ts:54](../ui/src/compute/worker.ts#L54) | `PARCELS_PER_RELEASE` | `20_000` |  |
+| [ui/src/compute/worker.ts:59](../ui/src/compute/worker.ts#L59) | `PARTICLES_PER_KM2` | `8` | Flow particles per km² of water surface, the same in every reach, so that the water looks the same on both sides of a join: before 26 Nov 2026 the Delta's channels held about six times the Bay's density and its particles ran into the Bay's sparse field in single file. |
+| [ui/src/compute/worker.ts:63](../ui/src/compute/worker.ts#L63) | `CHANNEL_PARTICLES_PER_KM2` | `3.2` | 1D river & channel networks use a lighter per-km² density and gentler minimum counted width so narrow channels flow as readable streams instead of solid ribbons next to open 2D bays (which carry larger-volume ▲ and ■ markers). |
+| [ui/src/compute/worker.ts:67](../ui/src/compute/worker.ts#L67) | `DENSE_MESH_KM2` | `750` | Sublinear scaling and cap for large coastal/ocean meshes so decorative ambient markers never force 100k+ per-frame barycentric walks that the screen thins out. Scientific spill parcels (PARCELS_PER_RELEASE) are completely unaffected. |
+| [ui/src/compute/worker.ts:68](../ui/src/compute/worker.ts#L68) | `MAX_MESH_FLOW_PARTICLES` | `10_000` |  |
+| [ui/src/compute/worker.ts:79](../ui/src/compute/worker.ts#L79) | `MIN_COUNTED_WIDTH_M` | `45` | In particle numbers, a channel counts as at least this wide, m, so that the narrow sloughs still show their water moving (issue #3). Drawn, its particles still sit within its own width. |
+| [ui/src/compute/worker.ts:81](../ui/src/compute/worker.ts#L81) | `NETWORK_PARTICLES` | `2_600` | A network without channel widths (an older publication) is seeded by volume, with this many. |
+| [ui/src/compute/worker.ts:87](../ui/src/compute/worker.ts#L87) | `NETWORK_DISPERSION` | `50` | own transport (QUAL) with a pulse released at the network's main inflow (tools/pulse_check.py; docs/history.md, network tracer): at 50 the tracer matches QUAL's arrival, spread and peak at five channels across the network; 10 and 200 are clearly worse, 30 and 80 about as good. |
+| [ui/src/compute/worker.ts:103](../ui/src/compute/worker.ts#L103) | `MESH_DIFFUSIVITY` | `1.1` | along the flow, so as an even spreading this errs toward too much across it. Used only where a mesh publishes no diffusivity of its own: the Bay's publisher now works out the same two parts at every node (fdmr_plugins.fvcom.mesh.diffusivity, geometry `diffusivity_m2s`; #10). |
+| [ui/src/compute/worker.ts:106](../ui/src/compute/worker.ts#L106) | `RIVER_SALINITY_PSU` | `0.1` | River water above the Delta, for the salinity layer: shown in the Venice System's fresh class (below 0.5 psu; layers.ts), as a class, not a measurement. |
+| [ui/src/compute/worker.ts:242](../ui/src/compute/worker.ts#L242) | `AREAS` | `8` | How many areas the engine keeps (fdmr_math::visits::AREAS), and the numbers `Region.visits` gives an area. */ |
+| [ui/src/compute/worker.ts:243](../ui/src/compute/worker.ts#L243) | `VISIT_FIELDS` | `12` |  |
+| [ui/src/compute/worker.ts:1116](../ui/src/compute/worker.ts#L1116) | `BACK_PARCELS` | `4000` | Parcels traced back from a place (FDMR's choice: shares to within about 1.5% at 95%). */ |
+| [ui/src/compute/worker.ts:1118](../ui/src/compute/worker.ts#L1118) | `BACK_LAGS_H` | `[6, 24, 72, 168, 336]` | The hours back a trace shows where the water was (the issue's 1, 3, 7 and 14 days, and 6 h). */ |

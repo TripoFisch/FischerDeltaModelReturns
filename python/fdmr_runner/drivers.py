@@ -23,6 +23,7 @@ the rivers itself, every cycle (INLINE_KINDS).
 
 from __future__ import annotations
 
+import heapq
 import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -374,28 +375,39 @@ def order(reaches: list[dict], handoffs: list[dict]) -> list[dict]:
     """The reaches in the water's order: each after every reach that hands it
     water ([[handoffs]]), and among those the handoffs leave unordered, the
     cheaper driver's first, then as region.toml lists them."""
-    ids = [r["id"] for r in reaches]
-    pos = {r: i for i, r in enumerate(ids)}
-    after: dict[str, set[str]] = {r: set() for r in ids}
+    pos = {r["id"]: i for i, r in enumerate(reaches)}
+    if len(pos) != len(reaches):
+        raise ValueError("duplicate reach id")
+    # Index both directions once. Multiple handoffs between the same two
+    # reaches represent a single scheduling dependency.
+    pending = [0] * len(reaches)
+    downstream = [set() for _ in reaches]
     for h in handoffs:
-        if h.get("from") in pos and h.get("to") in pos:
-            after[h["to"]].add(h["from"])
-    by_id = {r["id"]: r for r in reaches}
+        source, target = pos.get(h.get("from")), pos.get(h.get("to"))
+        if source is not None and target is not None and target not in downstream[source]:
+            downstream[source].add(target)
+            pending[target] += 1
 
-    def cost(r: str) -> tuple[int, int]:
-        d = driver_of(by_id[r])
-        return (d.cost if d else 0, pos[r])
+    def priority(i: int) -> tuple[int, int]:
+        driver = driver_of(reaches[i])
+        return (driver.cost if driver else 0, i)
 
-    out: list[str] = []
-    left = set(ids)
-    while left:
-        ready = [r for r in left if not (after[r] & left)]
-        if not ready:
-            raise ValueError(f"the handoffs go round in a circle among {sorted(left)}")
-        nxt = min(ready, key=cost)
-        out.append(nxt)
-        left.discard(nxt)
-    return [by_id[r] for r in out]
+    # Newly available reaches compete immediately with any pending ones.
+    # Sorting whole generations would postpone a cheap downstream step.
+    ready = [priority(i) for i, count in enumerate(pending) if not count]
+    heapq.heapify(ready)
+    out = []
+    while ready:
+        _, i = heapq.heappop(ready)
+        out.append(reaches[i])
+        for target in downstream[i]:
+            pending[target] -= 1
+            if pending[target] == 0:
+                heapq.heappush(ready, priority(target))
+    if len(out) < len(reaches):
+        blocked = sorted(rid for rid, i in pos.items() if pending[i])
+        raise ValueError(f"the handoffs go round in a circle among {blocked}")
+    return out
 
 
 def driven(rdir: Path) -> list[tuple[Driver, dict]]:

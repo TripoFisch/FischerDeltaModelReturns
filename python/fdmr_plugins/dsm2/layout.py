@@ -55,7 +55,7 @@ from __future__ import annotations
 
 import time
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import numpy as np
@@ -74,7 +74,8 @@ QUADRATURE_POINTS = 3  # HYDRO's quadrature points in a reach (ref:dsm2, common/
 OBJ_NODE, OBJ_RESERVOIR = 2, 3  # common/constants.f90
 TIME_CHUNK = 16  # records in a data chunk (ref:dsm2, hdf_tidefile/hdf5_modules.f90)
 NAME = 32  # characters in a DSM2 name (ref:dsm2, input_storage/generate.py, DSM2_NAME_LEN)
-EPOCH = int(datetime(1899, 12, 31, tzinfo=timezone.utc).timestamp())  # DSM2's julian minute 0, on its PST clock
+DSM2_EPOCH = datetime(1899, 12, 31, tzinfo=timezone.utc)  # julian minute 0 (common/utilities.f90, cdt2jmin)
+EPOCH = int(DSM2_EPOCH.timestamp())  # DSM2's julian minute 0, on its PST clock
 
 # Each table's record as input_storage lays it out in memory and HDF5 stores
 # it: (record size, "field format offset, ..."), from input_storage/generate.py
@@ -139,6 +140,31 @@ def _dtype(spec: tuple[int, str]) -> np.dtype:
 def _fill(dt: np.dtype):
     """input_storage's fill for each field: -901 for numbers, empty text."""
     return tuple(b"" if dt.fields[n][0].kind == "S" else dt.fields[n][0].type(-901) for n in dt.names)
+
+
+def copy_attrs(src, dst) -> None:
+    """Every attribute of src onto dst, with its exact type (DSM2 reads its
+    strings as fixed-length)."""
+    import h5py
+
+    for name in src.attrs:
+        if name in ("DIMENSION_LIST", "REFERENCE_LIST"):
+            continue
+        a = h5py.h5a.open(src.id, name.encode())
+        buf = np.empty(a.shape, dtype=a.dtype)
+        a.read(buf)
+        b = h5py.h5a.create(dst.id, name.encode(), a.get_type(), a.get_space())
+        b.write(buf)
+
+
+def julmin_label(jmin: int) -> tuple[str, str]:
+    """DSM2's two labels for a julian minute: "30NOV2022 2400" (midnight as
+    the day before's 2400) and "2022-12-01 00:00:00"."""
+    t = DSM2_EPOCH + timedelta(minutes=jmin)
+    iso = t.strftime("%Y-%m-%d %H:%M:%S")
+    if t.hour == 0 and t.minute == 0:
+        return (t - timedelta(days=1)).strftime("%d%b%Y").upper() + " 2400", iso
+    return t.strftime("%d%b%Y %H%M").upper(), iso
 
 
 def julmin(t: int) -> int:
@@ -378,17 +404,13 @@ class Layout:
     def write(self, top, start: int, records: int) -> None:
         """The layout into an open tidefile's `hydro` group, its record 0 at
         julian minute `start`, `records` long."""
-        from .tidefile import julmin_label
-
         label, _ = julmin_label(start)
         if self.source is not None:
             import h5py
 
-            from .tidefile import _copy_attrs
-
             with h5py.File(self.source, "r") as src:
                 h = src["hydro"]
-                _copy_attrs(h, top)
+                copy_attrs(h, top)
                 for group in ("input", "geometry"):
                     src.copy(h[group], top, name=group)
                 top.attrs.modify("Start time", np.array([start], dtype=h.attrs["Start time"].dtype))

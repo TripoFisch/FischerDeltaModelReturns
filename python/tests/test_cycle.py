@@ -221,3 +221,15 @@ def test_whose_flows_are_published_is_the_reachs_own_switch(tmp_path):
         drivers.flows({"id": "n", "flow_source": "dsm2", "flows": "hydro"})
     with pytest.raises(ValueError, match="external flow_source"):
         drivers.flows({"id": "n", "network": "n", "flows": "ours"})
+
+
+def test_ready_steps_compete_by_cost_then_file_order(monkeypatch):
+    from types import SimpleNamespace
+
+    reaches = [{"id": name} for name in ("first", "second", "third", "expensive")]
+    costs = {"first": 2, "second": 2, "third": 1, "expensive": 8}
+    monkeypatch.setattr(drivers, "driver_of", lambda r: SimpleNamespace(cost=costs[r["id"]]))
+    links = [{"from": "first", "to": "third"}] * 2
+    assert [r["id"] for r in drivers.order(reaches, links)] == ["first", "third", "second", "expensive"]
+    with pytest.raises(ValueError, match="duplicate reach"):
+        drivers.order(reaches + [reaches[0]], links)

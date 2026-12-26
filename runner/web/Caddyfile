@@ -1,5 +1,5 @@
 # The viewer's web server on the model runner (CT 705), for the public web edge
-# (CT 703) to forward /sturgeon/bay-delta/ to (specification 9.3). Installed as
+# (CT 703) to forward each regional viewer route to. Installed as
 # /etc/caddy/Caddyfile by runner/web/install.sh. Approved 25 Nov 2026.
 #
 #   /            the app (ui/dist, copied to /srv/fdmr-data/app/current by deploy_app.sh)
@@ -10,8 +10,8 @@
 #                (runner/schedule/fdmr-whatif.service); a what-if's result is
 #                published under /data/<region>/whatif/<id>/
 #
-# The web edge strips its /sturgeon/bay-delta prefix, and the app asks for
-# everything by relative path, so the same files work there and here.
+# The website edge strips /sturgeon/<slug> before forwarding a request.
+# Relative assets, data and basemaps use the same paths in every region.
 {
 	auto_https off
 	admin localhost:2019

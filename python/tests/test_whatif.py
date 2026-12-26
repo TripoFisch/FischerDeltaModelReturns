@@ -291,6 +291,15 @@ def test_a_release_is_changed_only_where_its_change_can_be_carried_on():
     assert out[0]["made"] and "into feather, then river" in out[0]["how"]
 
 
+def test_split_release_reports_each_downstream_branch_without_implying_a_series():
+    edits = [{"change": "dam-release", "reach": "bovenrijn", "flow_m3s": 500., "from": "2026-12-01T00:00Z"}]
+    _, _, out = whatif.scenario_of(ROOT / "regions" / "rhine-meuse", edits)
+    assert out[0]["made"]
+    how = out[0]["how"]
+    assert "then" not in how
+    assert all(reach in how for reach in ("pannerdensch", "waal", "nederrijn", "ijssel"))
+
+
 def test_a_breach_takes_its_island_from_the_regions_islands_file(tmp_path):
     region = tmp_path / "region"
     shutil.copytree(ROOT / "regions" / "test-colorado", region)
@@ -333,7 +342,7 @@ def test_every_release_the_editor_offers_on_the_bay_delta_reaches_the_deltas_run
     # change carries on: Freeport for the Sacramento, a release itself for a one-gauge reach.
     import tomllib
 
-    from fdmr_runner.publish import below
+    from fdmr_runner.river_handoffs import downstream_order
     from fdmr_runner.region import load_region
 
     r = ROOT / "regions" / "sf-bay-delta"
@@ -343,9 +352,7 @@ def test_every_release_the_editor_offers_on_the_bay_delta_reaches_the_deltas_run
     offered = [x for x in sorted(river) if any(g.role == "release" for g in reg.gauges_for(x))]
     assert {"river", "american", "feather", "yuba"} <= set(offered)
     for x in offered:
-        chain = [x]
-        while (nxt := below(reg, chain[-1])) and len(chain) < 10:
-            chain.append(nxt)
+        chain = downstream_order(reg, [x])
         assert any((g.source, g.site, g.parameter) in live for y in chain for g in reg.gauges_for(y)
                    if g.role in ("release", "main")), chain
 

@@ -106,7 +106,7 @@ def submit(host: str, bundle: Path, *, remote_python: str = DEFAULT_PYTHON, queu
     A failed connection can leave the remote receipt uncertain. Retain the
     exact bundle so the same submission can be retried safely.
     """
-    from .compute import read_bundle_manifest
+    from .compute_archive import read_bundle_manifest
 
     command = _command(host, "receive", remote_python, queue)
     bundle = Path(bundle)
@@ -139,7 +139,7 @@ def collect(host: str, job_id: str, destination: Path, *, remote_python: str = D
     The destination must be new. A failed transfer or verification never
     becomes a completed result directory. Existing results are not replaced.
     """
-    from .compute import import_results
+    from .compute_archive import import_results
 
     command = _command(host, "export", remote_python, queue, job_id)
     destination = Path(destination)

@@ -33,6 +33,8 @@ import numpy as np
 
 from fdmr_plugins import transport
 
+from .forcing import on_steps, stamp
+
 
 class Salt:
     def __init__(self, d, cfg: dict, series, volumes: np.ndarray, pool_volumes=None, pool_flows=None):
@@ -47,7 +49,6 @@ class Salt:
                                     pools=len(net.pools), openings=[(k, p[1][0][0]) for k, p in enumerate(net.pools)],
                                     boundary_nodes=stage_nodes, cell_length=cfg.get("cell_m", 500.0))
         times = d.run.t0 + d.run.dt * np.arange(d.run.steps + 1)
-        from . import on_steps
 
         node = {j: k for k, j in enumerate(net.node_ids)}
         self.bc = np.zeros(net.nodes)
@@ -58,7 +59,6 @@ class Salt:
                 continue
             rows = series(src["source"], src["site"], "chloride", int(times[0]) - 86_400, int(times[-1]) + 3600)
             if rows and rows[-1][0] < times[-1]:  # past the last reading (a forecast run): held, and said
-                from . import stamp
 
                 note = f"{src['site']} chloride: held at its last value ({rows[-1][1]:.0f} mg/L) after {stamp(rows[-1][0])}"
                 if note not in d.notes:

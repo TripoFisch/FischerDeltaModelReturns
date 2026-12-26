@@ -1,0 +1,59 @@
+# Working on the Sturgeon viewer
+
+Use the [architecture guide](../ARCHITECTURE.md) for the whole data path and the [format reference](../docs/format.md) for published fields. The viewer is a static build with four entry pages. [Vite](vite.config.ts) builds the map, `validation/`, `editor/` and `help/` with relative URLs. The [public directory](public) also contains reading pages and generated catalogues. The separate website repository owns the landing page and regional route prefixes.
+
+## Build and exercise locally
+
+Run from the repository root with stable Rust, wasm-pack, a current Node 22 release or Node 24, and Python 3.11 or later. Rebuild Wasm after changing any of its Rust dependencies. Use the lockfile for JS dependencies.
+
+```sh
+rustup target add wasm32-unknown-unknown
+wasm-pack build crates/fdmr-wasm --target web --release --out-dir ../../ui/src/compute/pkg
+(cd ui && npm ci && npm run check && npm test && npm run build)
+python tools/dev_server.py ui/dist --bind 127.0.0.1 --mount data=/srv/fdmr-data/publish --mount basemap=/srv/fdmr-data/basemap
+```
+
+Replace the two mounted paths with your local data copies. The server needs `data/<region>/current/` pointing to a complete publication. Open its printed URL with `?region=columbia`. Use the [region list](../docs/regions/README.md) for other IDs. A Vite build on its own contains neither a forecast nor the basemap tiles.
+
+## From a click to a frame
+
+1. [App.svelte](src/ui/App.svelte) coordinates the map, clock, selected field and interaction mode. [timeline.ts](src/ui/timeline.ts) and [navigation.ts](src/ui/navigation.ts) hold reusable behaviour. Put interface text in [en.json](../text/en.json).
+2. [connect.ts](src/compute-interface/connect.ts) creates the worker. [messages.ts](src/compute-interface/messages.ts) defines its requests and replies. [format.ts](src/compute-interface/format.ts) describes data on disk. Changes to these interfaces affect different consumers.
+3. [worker.ts](src/compute/worker.ts) loads fields by day, drives the [Wasm bridge](../crates/fdmr-wasm) and returns frames. [days.ts](src/compute/days.ts) handles day selection. Free temporary Wasm objects even on a failed request. Keep the persistent playback engine alive across a trace.
+4. [frameTransfers.ts](src/compute/frameTransfers.ts) collects transferable buffers. Speed may also be the selected value, so two typed arrays can share one buffer. Transfer it once. The sender loses access after the transfer. Test both an aliased frame and one with independent fields.
+5. [map.ts](src/ui/map.ts) projects water and tracer positions. [layers.ts](src/ui/layers.ts) maps field values and confidence to colours. [particleCanvas.ts](src/ui/particleCanvas.ts) draws markers. Check the GeoJSON path too. A change to ambient support or width must leave tracer locations and mass accounting intact.
+6. The [review](src/ui/review), [editor](src/ui/editor) and [help](src/ui/help) entry points share public data and text. Previewing a model edit locally is separate from sending an authenticated job to the runner.
+
+## Browser checks
+
+[check_viewer.py](../tools/check_viewer.py) runs the built viewer in a fresh desktop context for each public region. Install Python Playwright in a development environment and use a locally installed Chrome or Edge. With the local server running, use the following from the repository root.
+
+```sh
+python -m pip install playwright
+python tools/check_viewer.py --channel chrome --out /tmp/sturgeon-chrome
+python tools/check_viewer.py --channel msedge --out /tmp/sturgeon-edge
+```
+
+Add `--public-data` to read the public regional data and basemaps with the local build, or `--region columbia` to check one region. No runner credentials are needed. This is an opt-in browser test. It verifies local Wasm loading, a moving clock, changing particle pixels, trace cancellation and a complete 4,000-parcel trace in New York and Columbia. It records screenshots and JSON, including any displayed geometry or connection warnings. These warnings need manual interpretation. The coverage threshold assumes the supplied desktop views. Review it if changing their extents or marker sizes.
+
+### Manual checks
+
+- Use a production build in a desktop browser. Confirm the region, current cycle, clock and visible water, then play and pause. Inspect the console and failed requests, including the worker, Wasm and day files. Check a day boundary in both directions and test changing regions.
+- Compare river mouths, islands and coastlines against the basemap at several zooms. Look at speed and a scalar field, flood and ordinary water, and momentary and tidal-average flow. Compare neighbouring particle displacements against the signed field at the same clock time before interpreting a direction change as an error.
+- In **Display → Water**, choose **Where did this come from?** Playback pauses. Try a point without supported water, cancel, try supported water and wait for the trace. Inspect the reported share total and exits. Close it and resume playback. A backtrace is conditional on the published flow history.
+- Exercise **Add pollutant**, time scrubbing, the validation view, editor and help. Use disposable local data for any write tests. A successful rendering check is separate from physical verification.
+
+## Performance comparisons
+
+From `ui/`, save `map.ts`, `layers.ts` and `reach.ts` from the same baseline revision. Run the [deterministic benchmark](tests/benchmark-viewer.mjs) with an optional network geometry file from a published cycle.
+
+```sh
+base=$(mktemp -d)
+for file in map.ts layers.ts reach.ts
+do
+  git show "v2.1.0:ui/src/ui/$file" > "$base/$file"
+done
+node tests/benchmark-viewer.mjs --baseline-dir "$base" --output "$base/results.json"
+```
+
+Add `--geometry /path/to/tidal.json` for a real network. Check output equality first. These timings cover drawing data preparation. Use a browser profile to measure frame rate, map tiles, startup and worker stalls. See the [recorded measurements](../docs/quality/code-review-2.1.md).

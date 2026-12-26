@@ -66,13 +66,7 @@ import fdmr_geo
 from fdmr_plugins.tidal_network import Network, Run, points_from
 
 from . import rules as gate_rules
-
-def stamp(t: float) -> str:
-    """A time as notes give it (UTC)."""
-    import time as _time
-
-    return _time.strftime("%Y-%m-%dT%H:%MZ", _time.gmtime(t))
-
+from .forcing import on_steps, stamp
 
 GAP_S = {"water_level": 6 * 3600, "discharge": 72 * 3600}  # the longest gap in readings drawn across (FDMR's choice: a tide's level cannot be guessed over half a day; a river's flow changes over days, and a gauge may be out for a day or two)
 STATION_OFF_M = 1500.0  # a station this far off a channel's line, at most, unless inside its section's banks (FDMR's choice, as before #194)
@@ -128,22 +122,6 @@ def inflows(junction: dict) -> list[dict]:
     tributaries and above them, #194)."""
     i = junction.get("inflow")
     return [] if i is None else list(i) if isinstance(i, list) else [i]
-
-
-def on_steps(times: np.ndarray, series: list[tuple[int, float]], what: str, max_gap_s: float = 6 * 3600) -> np.ndarray:
-    """A series at the given times, linear between readings; a gap longer than
-    `max_gap_s` about any time, or a time outside the readings, is refused."""
-    if not series:
-        raise ValueError(f"{what}: no readings")
-    t = np.array([s[0] for s in series], dtype=float)
-    v = np.array([s[1] for s in series], dtype=float)
-    if times[0] < t[0] - max_gap_s or times[-1] > t[-1] + max_gap_s:
-        raise ValueError(f"{what}: readings cover {t[0]:.0f}-{t[-1]:.0f}, the run {times[0]:.0f}-{times[-1]:.0f}")
-    i = np.searchsorted(t, times)
-    gap = t[np.clip(i, 0, len(t) - 1)] - t[np.clip(i - 1, 0, len(t) - 1)]
-    if (gap > max_gap_s).any():
-        raise ValueError(f"{what}: a gap of {gap.max() / 3600:.1f} h in the readings")
-    return np.interp(times, t, v)
 
 
 def drive(region_dir: Path, name: str, series, start: int, steps: int, manning: float | None = None,

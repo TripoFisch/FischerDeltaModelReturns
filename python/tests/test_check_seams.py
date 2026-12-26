@@ -84,3 +84,60 @@ def test_a_script_module_is_checked_for_places_and_models(tmp_path):
     (root / "runner" / "cycle.sh").write_text("run dsm2\n", encoding="utf-8")
     r = run(root)
     assert r.returncode == 1 and "external model 'dsm2' named in runner/cycle.sh:1" in r.stdout.replace("\\", "/")
+
+
+def test_unknown_owners_and_module_cycles_cannot_pass(tmp_path):
+    root = checkout(tmp_path / "repo", "X = 1")
+    (root / "python" / "loose.py").write_text("X = 2", encoding="utf-8")
+    bad = SEAMS.replace("may_use = []", 'may_use = ["missing", "geo"]')
+    (root / "seams.toml").write_text(bad, encoding="utf-8")
+    result = run(root)
+    assert result.returncode == 1
+    assert "unknown dependency missing" in result.stdout
+    assert "cycle in may_use" in result.stdout
+    assert "unassigned runtime code: python/loose.py" in result.stdout
+
+
+def test_lazy_import_cycle_names_both_files(tmp_path):
+    root = checkout(tmp_path / "repo", "def run():\n    from . import y")
+    (root / "python/fdmr_geo/y.py").write_text("from fdmr_geo.x import run", encoding="utf-8")
+    result = run(root)
+    assert result.returncode == 1 and "Python import cycle" in result.stdout
+    assert "fdmr_geo.x" in result.stdout and "fdmr_geo.y" in result.stdout
+
+
+def test_browser_side_effects_and_dynamic_imports_cross_a_seam(tmp_path):
+    root = checkout(tmp_path / "repo", "X = 1")
+    entry = root / "ui/src/view/map.svelte"
+    entry.parent.mkdir(parents=True)
+    (root / "ui/src/worker").mkdir()
+    (root / "seams.toml").write_text(SEAMS + """
+[modules.view]
+kind = "ts"
+path = "ui/src/view"
+may_use = []
+[modules.worker]
+kind = "ts"
+path = "ui/src/worker"
+may_use = []
+""", encoding="utf-8")
+    for stmt in ('import "../worker/setup"', 'import("../worker/solver")', 'export{x}from "../worker/x"'):
+        entry.write_text(f"<script>{stmt}</script>", encoding="utf-8")
+        result = run(root)
+        assert result.returncode == 1 and "view: depends on worker" in result.stdout, result.stdout
+    entry.write_text('/* import "../worker/no" */\n// import "../worker/no"', encoding="utf-8")
+    assert run(root).returncode == 0
+
+
+def test_cargo_target_specific_dependency_can_use_a_local_alias(tmp_path):
+    root = checkout(tmp_path / "repo", "X = 1")
+    for crate in ["a", "b"]:
+        path = root / "crates" / crate
+        path.mkdir(parents=True)
+        (path / "Cargo.toml").write_text("", encoding="utf-8")
+        with (root / "seams.toml").open("a", encoding="utf-8") as f:
+            f.write(f'\n[modules.{crate}]\nkind="rust"\npath="crates/{crate}"\ncrate="{crate}"\nmay_use=[]\n')
+    (root / "crates/a/Cargo.toml").write_text(
+        """[target.'cfg(unix)'.dependencies]\nlocal = { package = "b", path = "../b" }""", encoding="utf-8")
+    result = run(root)
+    assert result.returncode == 1 and "a: depends on b" in result.stdout

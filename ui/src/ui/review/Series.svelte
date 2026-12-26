@@ -60,7 +60,6 @@
   // Beyond two days ahead the forecast is kept six-hourly: joined across those steps.
   const fpath = (vs: Sample[]) => path(vs, 6 * 3600 + 60);
 
-  const day = (tt: number) => new Date(tt * 1000).toISOString().slice(0, 10);
   const span = $derived(domain[1] - domain[0]);
   const xTicks = $derived.by(() => {
     const every = span > 20 * DAY ? 5 : span > 8 * DAY ? 2 : 1;

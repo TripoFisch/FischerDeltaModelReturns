@@ -128,6 +128,8 @@ allowed = ["python/fdmr_runner/fetch.py"]
 # Folders the seam check does not scan, each by decision (#89), with why. A
 # folder of code that is in no module above and not listed here is a gap.
 [unchecked]
+"python/tests" = "test fixtures and cross-module regression tests"
+"runner/require_main.py" = "release provenance and deployment checks shared by the installers"
 "ui/public" = "the reading pages: region-aware through ?region= and pages.js; their one default region is pages.js DEFAULT_REGION, as the viewer's is App.svelte's"
 # runner/schedule is a module of its own since #180 (above), checked.
 "runner/dsm2" = "DWR's DSM2 built from its source, for the DSM2 driver (fdmr_runner.drivers): one external model's by nature"
@@ -140,6 +142,13 @@ allowed = ["python/fdmr_runner/fetch.py"]
 [modules.schedule]
 kind = "script"
 path = "runner/schedule"
+engine = true
+may_use = []
+
+# Offline worker setup and resource management.
+[modules.compute_operations]
+kind = "script"
+path = "runner/compute"
 engine = true
 may_use = []
 
@@ -169,7 +178,6 @@ allowed = [
     "python/fdmr_runner/hindcast.py",
     "python/fdmr_runner/nightly.py",
     "python/fdmr_runner/fetch.py",
-    "python/fdmr_runner/ledger.py",
     "python/fdmr_runner/bay.py",
     "python/fdmr_runner/coast.py",
     "python/fdmr_runner/overlays.py",

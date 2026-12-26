@@ -56,27 +56,22 @@ keeps publishing live forecasts, use the [compute-worker setup](compute/README.m
 
 7. The public route: the site's edge proxy (on this project CT 703, shared
    with other sites) sends `/sturgeon/<region>/` to the runner's port 8091.
-   Its Sturgeon lines are copied in `runner/web/edge-route.caddy`, for
-   reference only: the edge's own file is the one in force.
+   Change public paths in the [website edge configuration](https://github.com/TripoFisch/tripofischwebpage/blob/main/deploy/web-edge.Caddyfile).
+   The local `runner/web/edge-route.caddy` is a November snapshot.
 
 ## What runs
 
-Each region runs its own cycles at its own times, staggered so that one
-region's long cycle never holds another's back (1 Dec 2026). A region's
+Staggered starts reduce contention for the shared cycle lock. A region's
 `region.toml` `[schedule]` says when, in UTC, or in the region's own hours
 with `local = true` (`fdmr_runner.schedule`);
 `runner/schedule/install.sh` checks that no two regions start within 5
 minutes of each other and writes one timer per region and kind,
 `fdmr-cycle-<region>-<kind>.timer`, which runs `runner/schedule/cycle.sh
 <kind>:<region>` as the `fdmr` user. `python -m fdmr_runner.schedule table
-regions` prints the timetable. On 1 Dec 2026:
-
-| Region | hourly | full | nightly |
-|---|---|---|---|
-| sf-bay-delta | :20, except 00, 06, 12, 18 | 00, 06, 12, 18 at :20 (about 22 min) | 08:05 (00:05 Pacific Standard Time) |
-| columbia | :35 (about 1 min) | none (open-data tidal network on our solver) | 09:35 (01:35 Pacific Standard Time) |
-| rhine-meuse | :50 (about 1.5 min) | none (no reach an external model's forecast drives) | 23:05 (00:05 in Amsterdam, winter) |
-| test-colorado | :56 (about 15 s) | none | 07:05 (00:05 in Arizona) |
+regions` prints the complete timetable. The [regional schedule and reach inventory](../docs/regions/README.md) is generated from these same files.
+The nine public regions and the Colorado fixture all declare schedules.
+The configured minute is the requested start time. Check the installed
+timers and the publication age on the host to identify delays.
 
 What a region's cycle runs is built from its reaches (#180):
 `runner/schedule/cycle.sh` takes the lock and runs `fdmr_runner.cycle` for

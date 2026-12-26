@@ -40,6 +40,7 @@ import numpy as np
 
 from fdmr_store import Store
 
+from .baselines import persistence as _persistence, related_values as _related_values
 from .region import load_region
 
 HOUR = 3600
@@ -430,13 +431,6 @@ def _matches(db: sqlite3.Connection, store: Store, t_from: int, now: int):
             yield point, kind, cycle, t, float(mv[k]), value, _persistence(mt, mv, cycle), src
 
 
-def _related_values(values, relation: dict) -> np.ndarray:
-    """The same check-point conversion for frozen baselines and verification."""
-    from fdmr_plugins.dsm2.sediment import ssc_from_turbidity
-
-    return np.array([ssc_from_turbidity(v, relation["a"], relation["b"]) for v in values])
-
-
 def _readings(store: Store, source: str, site: str, parameter: str, relation: str | None, t_from: int, now: int):
     """A check point's readings from 30 days before t_from (for persistence) to
     now: (parameter, times, values). A turbidity gauge scored as SSC is turned
@@ -457,12 +451,6 @@ def _nearest(mt: np.ndarray, t: int) -> int | None:
         return None
     k = min(cand, key=lambda k: abs(int(mt[k]) - t))
     return k if abs(int(mt[k]) - t) <= MATCH_S else None
-
-
-def _persistence(mt: np.ndarray, mv: np.ndarray, cycle: int) -> float | None:
-    """Persistence: the last reading at the cycle's time (within 6 hours), held."""
-    c = int(np.searchsorted(mt, cycle, side="right")) - 1
-    return float(mv[c]) if c >= 0 and cycle - int(mt[c]) <= 6 * 3600 else None
 
 
 def score(db: sqlite3.Connection, store: Store, now: int, days: int = WINDOW_DAYS) -> dict:

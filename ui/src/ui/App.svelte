@@ -148,6 +148,7 @@
     siteNote = meshesLoaded < meshesWanted ? text.spill_site_loading : text.spill_site_off_note;
   }
   /** The mesh reaches loaded so far, of those the cycle has: a sea site no mesh holds is beyond this cycle's water. */
+  let networksLoaded = $state(0);
   let meshesLoaded = $state(0);
   let meshesWanted = $state(0);
   let siteNote = $state<string | null>(null);
@@ -177,6 +178,7 @@
   const TRACE_DAYS = 14;
   function startTracing() {
     closeTrace(); // the last trace's water off the map
+    playing = false;
     tracing = true;
     placing = false;
     if (narrow && menuOpen) setMenu(false, false);
@@ -279,6 +281,7 @@
   }
   /** Start placing a release; on a narrow screen the sheet steps aside for the map, without being remembered. */
   function startPlacing() {
+    if (tracing) closeTrace();
     placing = true;
     if (narrow && menuOpen) setMenu(false, false);
   }
@@ -837,6 +840,7 @@
             const place = new NetworkPlace(id, g, [...mine.flatMap((h) => h.owned ?? []), ...drawnBy], mine.flatMap((h) => h.cuts ?? []));
             addPoolWater(map, id, g);
             nets.push(place);
+            networksLoaded++;
             painter.refresh();
             addBanks(id, networkBank(place));
           });
@@ -877,7 +881,12 @@
         const upTo = Math.max(0, r.lags.filter((l) => l.hours <= 72).length - 1);
         showLag(follow ? Math.min(upTo, r.lags.length - 1) : backLag);
       }
-      else error = r.message;
+      else if (r.request === "backtrace") {
+        traceBusy = false;
+        closeTrace();
+        tracing = true;
+        traceNote = r.message;
+      } else error = r.message;
     });
     try {
       // The main reach: the cycle's first river-routing reach (the publisher's own choice).
@@ -963,7 +972,7 @@
           }
           const river = Math.min(reach.nearest(e.lngLat.lng, e.lngLat.lat).metres, ...[...lineReaches.values()].map((l) => l.nearest(e.lngLat.lng, e.lngLat.lat).metres));
           if (pick && best <= MAX_SNAP_M && best <= river) return traceFrom(pick);
-          traceNote = river <= MAX_SNAP_M ? text.back_river_not_yet : null;
+          traceNote = river <= MAX_SNAP_M ? text.back_river_not_yet : text.back_no_water;
           return;
         }
         if (!placing) return;
@@ -1033,7 +1042,7 @@
 {/snippet}
 
 <div class="app" class:menu-open={menuOpen && ready !== null} style={`--strip-h: ${stripH}px; --dock-h: ${dockH}px`}>
-  <div class="map" bind:this={mapEl} class:placing></div>
+  <div class="map" bind:this={mapEl} class:placing={placing || tracing}></div>
 
   <header class:collapsed={!headerOpen}>
     <div class="brand-badge">
@@ -1162,7 +1171,7 @@
                 {#each backtrace.lags as l, i}<button class:on={i === backLag} aria-pressed={i === backLag} onclick={() => showLag(i)}>{ago(l.hours)}</button>{/each}
                 {#if traceBusy}<span class="unit" role="status">{text.back_running}</span>{/if}
               </span>
-              <button onclick={closeTrace}>{text.back_close}</button>
+              <button disabled={traceBusy} onclick={closeTrace}>{text.back_close}</button>
             </div>
             {#if lag}
               <div class="trace-cols">
@@ -1384,6 +1393,10 @@
       <details open={groupOpen.water} ontoggle={(e) => setGroup("water", e.currentTarget.open)}>
         <summary title={text.tip_group_water}>{text.group_water}</summary>
         <div class="group">
+          {#if ready && (ready.networks.length || ready.meshes.length)}
+            <button title={text.tip_back_trace} onclick={startTracing}
+              disabled={tracing || traceBusy || draft !== null || networksLoaded + meshesLoaded === 0}>{text.back_trace}</button>
+          {/if}
           {#if waterSupportState === "ready"}<span class="note">{text.display_water_detail}</span>{/if}
           {#if missingInterfaces.length}
             <span class="note">{text.interface_support_detail}</span>

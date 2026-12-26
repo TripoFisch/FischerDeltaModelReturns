@@ -1,7 +1,7 @@
 # Third-party packages for the scripts in tools/ that the model's own package
 # (python/pyproject.toml) does not already bring (tools/README.md says which
-# script needs which). The checks CI runs need none of these: they use the
-# standard library only.
+# script needs which). See .github/workflows/ci.yml for the test and build dependencies.
+# Optional browser checks use a separate Playwright install (ui/README.md).
 #
 #   pip install -r tools/requirements.txt
 #

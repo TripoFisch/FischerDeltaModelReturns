@@ -10,9 +10,9 @@ A region's `[schedule]` in its region.toml says when each kind of cycle
 runs for it alone, in UTC:
 
     [schedule]
-    hourly = { minute = 20, skip_hours = [0, 6, 12, 18] }
-    full = { minute = 20, hours = [0, 6, 12, 18] }
-    nightly = { minute = 5, hours = [8] }
+    hourly = { minute = 18, skip_hours = [0, 6, 8, 12, 18] }
+    full = { minute = 18, hours = [0, 6, 12, 18] }
+    nightly = { minute = 18, hours = [8] }
 
 `minute` is the minute past the hour; `hours` the hours it runs (every hour
 when left out); `skip_hours` hours it does not (where a heavier cycle does the
@@ -25,12 +25,9 @@ With `local = true` in [schedule], the hours are the region's own (its
 year, summer time or not (#180); the timer says so in its zone. The stagger is
 then checked at every offset from UTC the zone takes in the coming year.
 
-Regions are staggered (1 Dec 2026, the owner's decision): each runs at its own
-times, so one region's long cycle (the Bay-Delta's DSM2, about 22 minutes)
-never holds another's publish back. Two regions may not start within
-MIN_GAP_MIN minutes of each other. They still share the cycle lock
-(/srv/fdmr-data/.cycle.lock), so a cycle that runs long makes the next wait
-its turn rather than run beside it.
+Region starts are staggered by at least MIN_GAP_MIN minutes. The lock
+(/srv/fdmr-data/.cycle.lock) serialises runs, so an unusually long cycle
+can still delay the next one. See docs/regions/README.md for start times.
 
 `units` writes one timer per region and kind, `fdmr-cycle-<region>-<kind>.timer`,
 each starting `fdmr-cycle@<kind>:<region>.service` (runner/schedule/install.sh

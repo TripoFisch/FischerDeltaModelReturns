@@ -1,5 +1,6 @@
 """Tributary discharge must enter once, only where no gauge already holds it."""
 
+from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
@@ -7,7 +8,8 @@ import pytest
 from fdmr_plugins.river_routing import model
 from fdmr_plugins.river_routing.channel import ChannelShape
 from fdmr_runner import scenario
-from fdmr_runner.river_handoffs import tributary_inflows
+from fdmr_runner.region import load_region
+from fdmr_runner.river_handoffs import downstream_order, routed_changes, tributary_inflows
 
 SHAPE = ChannelShape(20, 0.6, 8, 0.3, 1, 1, 10)
 
@@ -235,3 +237,56 @@ to = "main"
         assert arrays["flow"][:, 0] == pytest.approx(100.)
         assert arrays["area"] * arrays["velocity"] == pytest.approx(arrays["flow"], rel=2e-6)
     assert any(a["input"] == "routed tributary: side" for a in entry["assumptions"])
+
+
+def test_every_routed_handoff_runs_after_its_source():
+    roots = sorted((Path(__file__).resolve().parents[2] / "regions").glob("*/region.toml"))
+    assert roots
+    for path in roots:
+        water = load_region(path.parent)
+        order = downstream_order(water)
+        assert set(order) == {r["id"] for r in water.reaches if r.get("kind") == "river-routing"}
+        for h in water.handoffs:
+            if "node" not in h and h["from"] in order and h["to"] in order:
+                assert order.index(h["from"]) < order.index(h["to"]), (path, h)
+
+
+def test_long_chain_cycles_and_tidal_nodes():
+    water = region()
+    water.reaches = [{"id": str(i), "kind": "river-routing"} for i in range(35)]
+    water.handoffs = [{"from": str(i), "to": str(i + 1)} for i in range(34)]
+    water.handoffs.append({"from": "34", "to": "0", "node": 2})
+    assert downstream_order(water, ["0"]) == [str(i) for i in range(35)]
+    water.handoffs[-1].pop("node")
+    with pytest.raises(ValueError, match="routed river cycle"):
+        downstream_order(water)
+
+
+def test_both_branches_receive_their_share_in_either_declaration_order():
+    water = load_region(Path(__file__).resolve().parents[2] / "regions" / "rhine-meuse")
+    order = downstream_order(water, ["bovenrijn"])
+    assert order[:2] == ["bovenrijn", "pannerdensch"]
+    assert set(order[2:]) == {"waal", "nederrijn", "ijssel"}
+    fractions = {"millingenaanderijn": 0.7, "pannerden.pannerdenschkanaal": 0.3,
+                 "arnhem.nederrijn": 0.6, "westervoort.1": 0.4}
+    change = [10., -2., 0.]
+    for _ in range(2):
+        flows = {"bovenrijn": change}
+        for reach in order:
+            flows.update(routed_changes(water, reach, flows[reach], lambda cfg: fractions[cfg["site"]]))
+        assert flows["waal"] == pytest.approx([7., -1.4, 0.])
+        assert flows["nederrijn"] == pytest.approx([1.8, -0.36, 0.])
+        assert flows["ijssel"] == pytest.approx([1.2, -0.24, 0.])
+        assert np.sum([flows[key] for key in order[2:]], axis=0) == pytest.approx(change)
+        water.handoffs.reverse()
+
+
+def test_incomplete_or_bad_split_cannot_silently_redirect_the_whole_change():
+    water = region({"from": "side", "to": "main", "share": {"site": "a"}})
+    with pytest.raises(ValueError, match="two distinct"):
+        routed_changes(water, "side", [1.], lambda _: 1.)
+    water.reaches.append({"id": "other", "kind": "river-routing"})
+    water.handoffs.append({"from": "side", "to": "other", "share": {"site": "b"}})
+    for value in (0.4, float("nan"), float("inf")):
+        with pytest.raises(ValueError, match="inconsistent"):
+            routed_changes(water, "side", [1.], lambda _: value)

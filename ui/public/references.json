@@ -1457,7 +1457,7 @@
    "used": [
     {
      "file": "docs/specification.md",
-     "line": 690,
+     "line": 692,
      "text": "| Shore types and charts | NOAA's Environmental Sensitivity Index shoreline classes, CDFW's statewide layer (ref:cdfw_ds3115); NOAA's electronic navigational charts (ref:noaa_enc) | Stranding (#114); "
     },
     {
@@ -2504,32 +2504,32 @@
     },
     {
      "file": "python/tests/test_whatif.py",
-     "line": 300,
+     "line": 309,
      "text": "area_m2 = { value = 2.5e7, source = \"ref:dwr2026dsm2input\" }"
     },
     {
      "file": "python/tests/test_whatif.py",
-     "line": 301,
+     "line": 310,
      "text": "floor_m = { value = -4.0, source = \"ref:dwr2026dsm2input\" }"
     },
     {
      "file": "python/tests/test_whatif.py",
-     "line": 305,
+     "line": 314,
      "text": "width_m = { value = 100.0, source = \"ref:dwr2026dsm2input\" }"
     },
     {
      "file": "python/tests/test_whatif.py",
-     "line": 306,
+     "line": 315,
      "text": "invert_m = { value = -2.0, source = \"ref:dwr2026dsm2input\" }"
     },
     {
      "file": "python/tests/test_whatif.py",
-     "line": 307,
+     "line": 316,
      "text": "coef = { value = 0.4, source = \"ref:dwr2026dsm2input\" }"
     },
     {
      "file": "python/tests/test_whatif.py",
-     "line": 451,
+     "line": 458,
      "text": "coef = { value = 0.4, source = \"ref:dwr2026dsm2input\" }"
     },
     {
@@ -5042,7 +5042,7 @@
    "used": [
     {
      "file": "python/tests/test_whatif.py",
-     "line": 515,
+     "line": 522,
      "text": "assert b.width_m == pytest.approx(150 * 0.3048)  # the 1986 gap (ref:paterno2003)"
     },
     {
@@ -5119,7 +5119,7 @@
     },
     {
      "file": "docs/specification.md",
-     "line": 533,
+     "line": 535,
      "text": "Built: the second route (#118, #120).** Our own solver, `fdmr_math::saint_venant`, is written from the published equations (Cunge, Holly and Verwey 1980, ref:cunge1980). It runs DWR's Delta network wi"
     },
     {
@@ -5827,7 +5827,7 @@
     },
     {
      "file": "ui/src/compute/worker.ts",
-     "line": 95,
+     "line": 96,
      "text": "Mech. 5: 544-560, ref:elder1959; Fischer et al. 1979, Mixing in Inland and Coastal"
     }
    ]
@@ -6617,7 +6617,7 @@
     },
     {
      "file": "ui/src/compute/worker.ts",
-     "line": 96,
+     "line": 97,
      "text": "Waters, ref:fischer1979)."
     }
    ]
@@ -6912,12 +6912,12 @@
     },
     {
      "file": "crates/fdmr-math/src/signal.rs",
-     "line": 149,
+     "line": 157,
      "text": "Godin's three running means, h (Godin 1972, ref:godin1972)."
     },
     {
      "file": "crates/fdmr-math/src/signal.rs",
-     "line": 161,
+     "line": 169,
      "text": "(Godin 1972, ref:godin1972, *The Analysis of Tides*, University of Toronto Press). The"
     },
     {
@@ -7948,7 +7948,7 @@
    "used": [
     {
      "file": "docs/specification.md",
-     "line": 161,
+     "line": 163,
      "text": "The X2 line (\"Where fresh water meets salt (X2)\" in the menu): a standard Delta measure of how far the sea reaches inland. Jassby et al. (1995, ref:jassby1995) define it at 2 psu near the bed; the lin"
     },
     {
@@ -8657,12 +8657,12 @@
     },
     {
      "file": "python/fdmr_runner/bay.py",
-     "line": 720,
+     "line": 721,
      "text": "ref:kundu1976: its magnitude, 0 to 1, and the angle the mesh's currents"
     },
     {
      "file": "python/fdmr_runner/coast.py",
-     "line": 844,
+     "line": 831,
      "text": "vector difference, complex correlation, ref:kundu1976); each one's mean"
     }
    ]
@@ -8686,7 +8686,7 @@
     },
     {
      "file": "python/fdmr_runner/coast.py",
-     "line": 804,
+     "line": 791,
      "text": "(ref:kurapov2022), so this is a check of how closely it holds to it, not"
     },
     {
@@ -9970,7 +9970,7 @@
    "used": [
     {
      "file": "python/tests/test_whatif.py",
-     "line": 327,
+     "line": 336,
      "text": "assert \"whatif_jones_tract  522.72\" in grid  # million ft2, as DWR's run took it (ref:mierzwa2005jones)"
     },
     {
@@ -10647,12 +10647,12 @@
    "used": [
     {
      "file": "docs/specification.md",
-     "line": 687,
+     "line": 689,
      "text": "| Coastal currents, temperature and salinity, nowcast and forecast | NOAA's West Coast Operational Forecast System (ROMS; ref:wcofs), the region's box cut on CO-OPS's OPeNDAP server for the last 30 da"
     },
     {
      "file": "python/fdmr_runner/coast.py",
-     "line": 76,
+     "line": 77,
      "text": "ARCHIVE = \"https://www.ncei.noaa.gov/thredds/dodsC/model-{ofs}-files\"  # NCEI's OPeNDAP archive: YYYY/MM/<file> (ref:wcofs_ncei)"
     },
     {
@@ -11405,7 +11405,7 @@
    "used": [
     {
      "file": "docs/specification.md",
-     "line": 688,
+     "line": 690,
      "text": "| Waves | NDBC buoys 46237 (the Bar) and 46026 (offshore), measured (ref:ndbc); NOAA's WaveWatch III global forecast through PacIOOS's ERDDAP (ref:ww3_global_erddap) | The Stokes drift for what floats"
     },
     {
@@ -11893,7 +11893,7 @@
    "used": [
     {
      "file": "docs/specification.md",
-     "line": 687,
+     "line": 689,
      "text": "| Coastal currents, temperature and salinity, nowcast and forecast | NOAA's West Coast Operational Forecast System (ROMS; ref:wcofs), the region's box cut on CO-OPS's OPeNDAP server for the last 30 da"
     },
     {
@@ -11945,7 +11945,7 @@
    "used": [
     {
      "file": "docs/specification.md",
-     "line": 687,
+     "line": 689,
      "text": "| Coastal currents, temperature and salinity, nowcast and forecast | NOAA's West Coast Operational Forecast System (ROMS; ref:wcofs), the region's box cut on CO-OPS's OPeNDAP server for the last 30 da"
     },
     {
@@ -12021,7 +12021,7 @@
     },
     {
      "file": "docs/specification.md",
-     "line": 689,
+     "line": 691,
      "text": "| Storm flow at ungauged catchments | NOAA's National Water Model, analysis and 18-hour forecast (ref:nwm), through the Weather Service's NWPS (ref:nwps); the Weather Service's daily precipitation ana"
     },
     {
@@ -12385,7 +12385,7 @@
    "used": [
     {
      "file": "docs/specification.md",
-     "line": 689,
+     "line": 691,
      "text": "| Storm flow at ungauged catchments | NOAA's National Water Model, analysis and 18-hour forecast (ref:nwm), through the Weather Service's NWPS (ref:nwps); the Weather Service's daily precipitation ana"
     },
     {
@@ -12545,7 +12545,7 @@
    "used": [
     {
      "file": "docs/specification.md",
-     "line": 690,
+     "line": 692,
      "text": "| Shore types and charts | NOAA's Environmental Sensitivity Index shoreline classes, CDFW's statewide layer (ref:cdfw_ds3115); NOAA's electronic navigational charts (ref:noaa_enc) | Stranding (#114); "
     },
     {
@@ -12790,7 +12790,7 @@
    "used": [
     {
      "file": "docs/specification.md",
-     "line": 689,
+     "line": 691,
      "text": "| Storm flow at ungauged catchments | NOAA's National Water Model, analysis and 18-hour forecast (ref:nwm), through the Weather Service's NWPS (ref:nwps); the Weather Service's daily precipitation ana"
     },
     {
@@ -12960,7 +12960,7 @@
     },
     {
      "file": "ui/src/compute/worker.ts",
-     "line": 91,
+     "line": 92,
      "text": "K = 0.0103 L^1.15 (cgs), median 0.34 m²/s (Okubo 1971, Deep-Sea Research 18: 789-802; ref:okubo1971);"
     }
    ]
@@ -13238,7 +13238,7 @@
    "used": [
     {
      "file": "docs/specification.md",
-     "line": 688,
+     "line": 690,
      "text": "| Waves | NDBC buoys 46237 (the Bar) and 46026 (offshore), measured (ref:ndbc); NOAA's WaveWatch III global forecast through PacIOOS's ERDDAP (ref:ww3_global_erddap) | The Stokes drift for what floats"
     },
     {
@@ -15573,7 +15573,7 @@
    "used": [
     {
      "file": "docs/specification.md",
-     "line": 285,
+     "line": 287,
      "text": "The stages come from each region's `flood_stages.toml`: the Weather Service's gauges (NWPS) on the rivers and in the Delta; in the Bay, the Weather Service's coastal flood level at San Francisco and N"
     },
     {
@@ -16438,17 +16438,17 @@
     },
     {
      "file": "python/tests/test_whatif.py",
-     "line": 448,
+     "line": 455,
      "text": "at_m = { value = 20000.0, source = \"ref:usgs3dep_image\" }"
     },
     {
      "file": "python/tests/test_whatif.py",
-     "line": 449,
+     "line": 456,
      "text": "crest_m = { value = 30.0, source = \"ref:usgs3dep_image\" }"
     },
     {
      "file": "python/tests/test_whatif.py",
-     "line": 450,
+     "line": 457,
      "text": "width_m = { value = 90.0, source = \"ref:usgs3dep_image\" }"
     },
     {

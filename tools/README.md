@@ -3,7 +3,8 @@
 Scripts that check the repository, write its generated documents, serve the viewer in development, and test the model against measurements. None of them is part of a cycle: the model runner's code is in `python/` and `runner/`.
 
 **Dependencies.**
-- **Standard library:** the checks CI runs need nothing else.
+- The seam and documentation checks use the standard library. The [catalogue and regional guide](../docs/README.md) also need a Git checkout. Run `python -I tools/docs_index.py` to regenerate them or add `--check` to verify them offline.
+- The [full CI workflow](../.github/workflows/ci.yml) also uses the Python test extras, native bindings, Rust, Node and shell tooling. [Check the built wheel](check_wheel.py) against the Python sources after packaging changes.
 - **The model's package** (`python/`, installed with `pip install ./python ./crates/fdmr-py`, as in the runner's `~fdmr/venv`): scripts that import `fdmr_plugins`, `fdmr_runner`, `fdmr_store`, `fdmr_adapters` or `fdmr_py`. This also brings h5py, scipy and tifffile.
 - **Third-party packages** the package does not bring: `pip install -r tools/requirements.txt`.
 
@@ -30,6 +31,7 @@ Every new scientific experiment also needs a [lab notebook record](../docs/lab-n
 
 | Script | Purpose | When it runs | Dependencies |
 |---|---|---|---|
+| [`check_viewer.py`](check_viewer.py) | Desktop playback and trace smoke test for the [built viewer](../ui/README.md) | By hand with local data or explicit `--public-data` | Python Playwright and a browser |
 | `dev_server.py` | Static file server with HTTP Range support (the PMTiles basemap needs it), with `--mount` for the published data | On the runner as `fdmr-dev-server.service` (port 8090); locally by hand | standard library |
 | `mesh_text.py` | A mesh reach's layout as plain text, for `crates/fdmr-compute/examples/bay_release.rs` | By hand | standard library |
 | `network_topology.py` | A network reach's layout as plain text, for `crates/fdmr-compute/examples/delta_release.rs` | By hand; called by `pulse_check.py` | standard library |
