@@ -89,6 +89,18 @@
   <p class="muted">The release summary is unavailable here. <a href="/sturgeon/#section-bakeoff-release">See all nine model scorecards</a>.</p>
 {/if}
 
+{#if region === "sf-bay-delta"}
+  <section>
+    <h2>What changed in the Delta?</h2>
+    <p>In a ten-day replay, starting with observed salt levels near Rush Ranch cut average salinity error
+      across two gauges from 2.94 to 0.90 PSU. DSM2 had 2.97 PSU of error. Carrying the last reading
+      forward did even better overall at 0.74 PSU. These are root mean square errors 6 to 23 hours ahead.</p>
+    <p>Sturgeon now uses the Rush Ranch change. The South Delta trial stayed out because Middle River
+      missed the limit. The earlier forecast scores above still belong to the versions that made them.
+      <a href="/sturgeon/#delta-salt-replay">See the gauges and the comparison with DSM2</a>.</p>
+  </section>
+{/if}
+
 {#if region === "puget-sound"}
   <GaugeOutlook forecast={run?.reaches?.find(r => r.id === "tidal")?.gauge_forecast} />
 {/if}

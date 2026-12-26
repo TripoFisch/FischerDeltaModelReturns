@@ -152,6 +152,12 @@ def publish(cfg, region_dir, run_dir, reference_reach, result, net, rivers, grou
                    and not a.get("input", "").startswith(("weather ", "inflow temperature", "inflow sediment"))]
     assumptions.extend([{"input": "flows", "how": "Our Saint-Venant solver from the reference run's starting water, with operated gates."},
                         {"input": "salinity", "how": "Our network transport carries EC on the solver's water. Salinity is PSS-78 from EC."}])
+    if start_info := result.checks.get("salt_start"):
+        active = [g["site"] for g in start_info["gauges"] if "difference" in g]
+        stations = ", ".join(active) if active else "none with enough usable readings"
+        assumptions.append({"input": "starting conductivity",
+                            "how": "One local adjustment using the preceding 25 hours at " + stations
+                                   + ". The solver carries the salt forward after that."})
     for river in rivers:
         assumptions.extend({"input": river["reach"], "how": s} for s in river.get("assumptions", []))
     for name, block in ground:

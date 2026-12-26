@@ -12,6 +12,19 @@ pytest.importorskip("fdmr_py")  # Godin's filter, as the cycle's net checks use 
 from fdmr_runner import shadow  # noqa: E402
 
 
+def test_salt_inputs_limit_measurement_and_availability_at_capture():
+    class Readings:
+        def snapshot_values(self, source, site, parameter, start, end, captured):
+            assert (source, site, parameter) == ("usgs", "001", "specific_conductance")
+            assert (start, end, captured) == (10_001, 100_001, 101_000)
+            return [(100_000, 480., "", 100_100)]
+
+    stations = [dict(site="001", source="usgs")]
+    data = shadow.salt_inputs(Readings(), stations, 100_000, 101_000)
+    assert data["readings"]["001"] == [(100_000, 480.)]
+    assert data["issue"] < data["captured_at"]
+
+
 def test_ours_less_hydros_means_rms_and_net_flow():
     dt = 300
     t = np.arange(14 * 288) * dt

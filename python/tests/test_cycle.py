@@ -48,7 +48,7 @@ def test_the_bay_deltas_full_cycle_is_as_before(tmp_path):
                                           "--archive-limit", 64, "--store", store, "--bay", bay / "published" / "latest",
                                           "--stop-by", ASKED + 28 * 60)]),
         ("shadow", ["timeout", "900", *_m("fdmr_runner.shadow", rdir, delta / "runs", delta / "published" / "latest",
-                                          "--versions", delta / "versions")]),
+                                          "--versions", delta / "versions", "--store", store)]),
         ("publish", _m("fdmr_runner.publish", rdir, store, d / "publish" / "sf-bay-delta", "--calibration",
                        d / "calibration" / "sf-bay-delta.json",
                        "--with-reach", delta / "published" / "latest", "--with-reach", bay / "published" / "latest",

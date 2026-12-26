@@ -11,7 +11,13 @@ measurement does not establish better forecasts throughout the network.
 The public Delta map uses only Sturgeon water, including the computed
 channel elevations. DSM2 still initializes the solver, drives canal and
 Bay boundary inputs and supplies an independent calculation for comparison.
-The comparison shares initial conditions and inputs. Delta temperature
+The runs share forcing and warm-up inputs. At the start of a forecast,
+Sturgeon uses the preceding 25 hours of USGS First Mallard conductivity
+to update the salt in seven connected Rush Ranch channels once. If readings
+are sparse or fail the range checks it leaves the starting water alone.
+The [December replay](../tools/validation/scorecard_20261225/twentyfourth/)
+tested this at Second Mallard too. The South Delta trial remains off.
+Delta temperature
 and sediment have no Sturgeon fields yet. NOAA supplies the Bay and
 offshore currents. Copernicus supplies the sea off the Rhine–Meuse.
 The other eight tidal networks all use Sturgeon. See the
@@ -42,7 +48,7 @@ Historical experiments and the 67-study `v2.0.0` program (`E1` + `C1–C150`, in
 | --- | --- | --- |
 | Rivers | Gauge-constrained flow interpolation with wave travel adjustments; velocity from flow/area; shear dispersion and configured transient storage | Matching the gauges is not an independent prediction. Gauge sections are not surveyed reach volumes. Causal routing, managed-water accounting and additional storage remain experiments; upper Sacramento closure and spill travel are unresolved. |
 | Rain and runoff | Measured flow first, then the configured NWM storm contribution, then curve-number runoff and a triangular hydrograph where applicable | Missing rain can contribute zero with missing-hours metadata; this is an availability assumption, not an observation of no rain. GEFS collection is available, but the Bay–Delta virtual-gauge GEFS switch remains off. Soil/drainage alternatives have event-dependent regressions. |
-| Delta | DSM2 HYDRO/QUAL remains the default (`flows = "external"`) | Our selectable solver version publishes its own hydraulics and transport, including represented flooded cells. Its transport warms up on HYDRO water, then transfers to the solver's expanded grid. Research salinity assimilation is off. This does not establish better forecasts than raw QUAL or simple baselines. |
+| Delta | The public map shows Sturgeon hydraulics and transport, including represented flooded cells. | The runner still produces the DSM2 reference (`flows = "external"`). Sturgeon warms up on HYDRO water and updates the starting conductivity at Rush Ranch only. |
 | Bay | Coarsened SFBOFS fields, regional discharge/quality corrections, depth means plus published layers and current views | This is a source-model-based carrier, not our own coupled 3D Bay solver. Layered display/particle views do not create density feedback in our 1D hydraulics. |
 | Coast | WCOFS-derived triangular carrier, upper 100 m or full depth where shallower, source layers/views and harmonic/wind extension | The capped offshore carrier is not a full-depth ocean water budget. Source-current error, level mismatch and local continuity at the join remain unresolved. |
 | Habitat and floods | Sourced habitat rules, stage categories, terrain/connected-water diagnostics and satellite comparisons where supported | Habitat scores are not catch probabilities. Gauge stage and a terrain mask are not a validated inundation forecast or surveyed levee crest. Missing depth/stage and unknown water must remain distinguishable from dry ground. |

@@ -107,6 +107,8 @@ def test_published_day_files_and_failed_replacement(tmp_path, monkeypatch):
     _, folder, _, solver, result, rivers, ground = example(tmp_path)
     out = tmp_path / "ours"
     cfg = {"reach": "delta", "exports": {"pumps": "Pumps"}}
+    result.checks["salt_start"] = {"gauges": [{"site": "input-1", "difference": 20.},
+                                               {"site": "input-2", "skipped": "stale"}]}
     args = cfg, tmp_path, tmp_path / "run", folder, result, solver, rivers, ground, out
     pub = solver_publish.publish(*args)
     reach = json.loads((pub / "reach.json").read_text())
@@ -114,6 +116,9 @@ def test_published_day_files_and_failed_replacement(tmp_path, monkeypatch):
     assert reach["time"] == {"start": writer.utc(DAY - 900), "step_s": 900, "days": ["1970-01-01", "1970-01-02"]}
     assert reach["certainty"] == [.8, .7, .6]
     assert reach["maths_chosen"]["salinity"] == "network-advection-dispersion"
+    note = next(a["how"] for a in reach["assumptions"] if a["input"] == "starting conductivity")
+    assert "input-1" in note and "input-2" not in note
+    assert reach["transport_checks"]["salt_start"] == result.checks["salt_start"]
     assert reach["quality_fields"] == ["ec", "salinity"]
     assert reach["fields"] == ["flow_up", "flow_down", "area", "level"]
     assert "sediment_checks" not in reach and "timescales" not in reach

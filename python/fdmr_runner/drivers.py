@@ -279,7 +279,8 @@ def _shadow(ctx: Ctx, reach: dict, mode: str, now: int) -> Step | None:
         return None
     f = d.folder(ctx, reach)
     return Step("shadow", f"shadow (our solver beside {d.name})",
-                ["timeout", "900", *ctx.m(SHADOWS[d.name], ctx.rdir, f / "runs", d.published(ctx, reach), "--versions", f / "versions")],
+                ["timeout", "900", *ctx.m(SHADOWS[d.name], ctx.rdir, f / "runs", d.published(ctx, reach),
+                                            "--versions", f / "versions", "--store", ctx.store)],
                 must_work=False)
 
 

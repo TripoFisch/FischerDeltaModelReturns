@@ -593,28 +593,23 @@ held_out = [
   { name = "San Joaquin R at Prisoners Point", source = "cdec", site = "PPT", duration = "E", parameter = "specific_conductance", channel = 41, distance = 4493 },
 ]
 
-# Our own solver beside HYDRO in every live Delta cycle (fdmr_runner.shadow,
-# #120): over the run's last `days` days, from HYDRO's state there, with DWR's
-# gates operated by DWR's rules, then our own transport on its flows, compared with
-# HYDRO's at every check above and published as shadow.json. HYDRO stays the
-# default published model. 21 days: the run's 14-day forecast and the week of
-# measured inputs before it, so the shadow is judged against what was
-# measured too. Measured on the runner at 14 days (29 Nov 2026,
-# tools/validation/solver/README.md): 73 s and at most 0.84 GB held; 21 days
-# scales to about 110 s and 1.3 GB, well inside the container's 8 GB. No
-# table, no shadow. `version`: the shadow's water is also published as this
-# model version of the region's (region.toml [versions], #172), for a visitor
-# to choose in the viewer: our flows and levels over its days, HYDRO's before
-# them, and our own EC transport on them. Transport warms up on HYDRO water
-# before inventory is transferred onto our expanded solver grid. This is a
-# selectable version, not a change to the default external model or evidence
-# of superior salinity forecasts (docs/current-model.md).
+# The public Delta runs on Sturgeon. The historical runner name "shadow"
+# remains for compatibility. HYDRO supplies the starting state and warm-up
+# water and runs independently for comparison. Sturgeon operates the gates
+# and transports conductivity on its own water for the last 21 days
+# (one week of history plus two weeks of forecasts).
 [shadow]
 days = 21
 version = "ours"
 # Only a dry section in this added river may trigger a full-window restart
 # with the original DSM2 inflow at node 446. Record and score it separately.
 retry_native_inflow = ["cosumnes"]
+# Once at issue, initialize the connected Rush Ranch channels with the
+# preceding tidal day's USGS First Mallard conductivity. Second Mallard
+# is an independent test. See tools/validation/scorecard_20261225/twentyfourth.
+salt_start = [
+  { site = "381142122015801", source = "usgs", channel = 489, length_m = 0, channels = [460, 461, 485, 488, 489, 490, 491] },
+]
 
 # Where a pool lies, for drawing its water, where the junctions it joins do not
 # say: a pool joined at one point on its edge would otherwise be drawn about
