@@ -2,11 +2,13 @@
 
 import sys
 from unittest.mock import patch
+
+import numpy as np
 import oude
 import rhine
-import numpy as np
-from period13 import OLD, source
 from support import save
+
+from period13 import OLD, source
 
 
 def run(p, method, track=False):

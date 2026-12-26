@@ -8,13 +8,17 @@ export function acceleration(direction, transverse, rotation, pressure) {
   return pressure + (rotation ? (direction ? -1 : 1)*coriolis*transverse : 0);
 }
 
-export function solve({ transport, velocity, pressure, rotation, resistance, terrain, ridges, vector, field, depth, nx, ny, dx, dy, sea, tx, ty, dt, probes, dtout, drag, open, active, north, battery, river, discharge }, oceanFlux = null, waveStress = null) {
+export function solve({ transport, velocity, pressure, rotation, resistance, terrain, ridges, vector, field, depth, nx, ny, dx, dy, sea, tx, ty, dt, probes, dtout, drag, open, active, north, battery, river, discharge, section }, oceanFlux = null, waveStress = null) {
   const h = Float64Array.from(depth);
   const count = h.length;
   if (nx * ny !== count || dtout % dt !== 0 || tx.length !== sea.length || ty.length !== sea.length) {
     throw Error('Invalid grid, time step or weather series');
   }
 
+  if (section && (section.length !== sea.length ||
+      section.some(row => row.length !== open.length || !row.every(Number.isFinite)))) {
+    throw Error('Invalid water levels along the nested boundary');
+  }
   const eta = new Float64Array(count).fill(sea[0]);
   const change = new Float64Array(count);
   const a = [], b = [], axis = [], interior = [];
@@ -103,7 +107,15 @@ export function solve({ transport, velocity, pressure, rotation, resistance, ter
       const drivers = field && field.components.map(a=>a[i-1]*(1-p)+a[i]*p);
       const grad=pressure ? pressure.map(w=>w[i-1]*(1-p)+w[i]*p) : [0,0];
       const head = sea[i - 1] * (1 - p) + sea[i] * p;
-      for (const k of open) { eta[k]=head; water[k]=volume(cells[k],head); }
+      if (section) {
+        for (let j=0; j<open.length; j++) {
+          const k=open[j];
+          eta[k]=section[i-1][j]*(1-p)+section[i][j]*p;
+          water[k]=volume(cells[k],eta[k]);
+        }
+      } else {
+        for (const k of open) { eta[k]=head; water[k]=volume(cells[k],head); }
+      }
       const upperBay = battery[i - 1] * (1 - p) + battery[i] * p;
       for (const k of north) { eta[k]=upperBay; water[k]=volume(cells[k],upperBay); }
       const vol = (discharge[i - 1] * (1 - p) + discharge[i] * p) * dt;

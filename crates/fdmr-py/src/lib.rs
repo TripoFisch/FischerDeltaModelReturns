@@ -2599,7 +2599,9 @@ impl PyLayered {
     /// Adjust the longitudinal dispersion length between forcing intervals.
     fn set_dispersion_length(&mut self, metres: f64) -> PyResult<()> {
         if !metres.is_finite() || metres < 0.0 {
-            return Err(PyValueError::new_err("expected a finite nonnegative length"));
+            return Err(PyValueError::new_err(
+                "expected a finite nonnegative length",
+            ));
         }
         self.block.params.dispersion = metres;
         Ok(())
