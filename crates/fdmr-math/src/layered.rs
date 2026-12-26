@@ -398,6 +398,8 @@ pub struct Block {
     ri_beta_ent: f64,
     // Optional additional bottom-interface stress in two-way flow.
     reversal_drag: Vec<f64>,
+    // Optional intervening bed high points. Cell volumes stay unchanged.
+    face_crests: Vec<Option<f64>>,
     min_substep_s: f64,
     face_keels: Vec<(f64, f64)>,
     /// Enable pure map-derived tidally symmetric bend and constriction/expansion form drag.
@@ -563,6 +565,7 @@ impl Block {
             ri_alpha_exch: 0.0,
             ri_beta_ent: 0.0,
             reversal_drag: Vec::new(),
+            face_crests: Vec::new(),
             min_substep_s: 0.0,
             face_keels: vec![(0.0, 1.0); nf],
             geom_form_drag: false,
@@ -611,6 +614,31 @@ impl Block {
         }
         self.reversal_drag = coefficients.to_vec();
         Ok(())
+    }
+
+    /// Set surveyed crest elevations between cell centres in the section datum.
+    /// A missing crest leaves that face unchanged. An empty slice clears all.
+    ///
+    /// # Errors
+    /// Rejects a partial array or a non-finite elevation without changing state.
+    pub fn set_face_crests(&mut self, z: &[Option<f64>]) -> Result<(), BlockError> {
+        if (!z.is_empty() && z.len() != self.faces.len())
+            || z.iter().flatten().any(|a| !a.is_finite())
+        {
+            return Err(BlockError(
+                "expected a finite elevation or None per face, or an empty list".into(),
+            ));
+        }
+        self.face_crests = z.to_vec();
+        Ok(())
+    }
+
+    fn aperture_floor(&self, fi: usize, bed: f64) -> f64 {
+        self.face_crests
+            .get(fi)
+            .copied()
+            .flatten()
+            .map_or(bed, |z| bed.max(z))
     }
 
     /// Configure minimum internal substep floor in seconds (`0.0` = unbounded legacy subcycling).
@@ -1444,7 +1472,7 @@ impl Block {
             wet.clear();
             wet.resize(n, false);
             a_face.clear();
-            let z_sill = l.levels[n].max(r.levels[n]);
+            let z_sill = self.aperture_floor(fi, l.levels[n].max(r.levels[n]));
             for k in 0..n {
                 let (al, wl) = self.layer_aperture_above(face.from, face.to, l, k, z_sill);
                 let (ar, wr) = self.layer_aperture_above(face.to, face.from, r, k, z_sill);
@@ -1467,11 +1495,11 @@ impl Block {
                     continue;
                 }
                 // The level the push is taken at. A layer only pushes and flows
-                // through the aperture standing above `z_sill = max(bed_L, bed_R)`
+                // through the aperture above both beds and any intervening crest
                 // (Krvavica et al., p. 53); below `z_sill`, the sill wall holds it.
                 let zm = if thin_l || thin_r {
                     let (wet_side, dry) = if thin_l { (r, l) } else { (l, r) };
-                    let lo = wet_side.levels[k + 1].max(dry.levels[n]);
+                    let lo = self.aperture_floor(fi, wet_side.levels[k + 1].max(dry.levels[n]));
                     let hi = wet_side.levels[k];
                     if hi - lo < H_MIN {
                         continue;
@@ -1695,7 +1723,9 @@ impl Block {
         ensure_2d(&mut q, nf, n, 0.0);
         for (fi, face) in self.faces.iter().enumerate() {
             let z_sill_q = match (side(face.from), side(face.to)) {
-                (Some(lc), Some(rc)) => Some(lc.levels[n].max(rc.levels[n])),
+                (Some(lc), Some(rc)) => {
+                    Some(self.aperture_floor(fi, lc.levels[n].max(rc.levels[n])))
+                }
                 _ => None,
             };
             for k in 0..n {
@@ -2797,6 +2827,61 @@ mod transport_trace;
 #[cfg(test)]
 mod form_drag_tests {
     use super::*;
+
+    #[test]
+    fn intervening_crest_is_symmetric_and_preserves_storage() {
+        for reverse in [false, true] {
+            let cells = (0..2)
+                .map(|_| Cell {
+                    section: Section::rectangular(-25.0, 1000.0, 6.0),
+                    length: 2000.0,
+                })
+                .collect();
+            let faces = vec![Face {
+                from: End::Cell(0),
+                to: End::Cell(1),
+                dx: 2000.0,
+                azimuth: 90.0,
+                prev: None,
+                next: None,
+            }];
+            let mut blk = Block::new(
+                Params {
+                    layers: 3,
+                    dispersion: 320.0,
+                    ..Params::default()
+                },
+                cells,
+                faces,
+                0,
+            )
+            .unwrap();
+            blk.set_still(0.0, &[-5.0, -14.0], &[2.0, 8.0, 30.0])
+                .unwrap();
+            blk.set_cell(
+                usize::from(reverse),
+                &[5000.0, 9000.0, 11000.0],
+                &[2.0, 8.0, 10.0],
+            )
+            .unwrap();
+            let held = (blk.volume(), blk.salt());
+            blk.set_face_crests(&[Some(-12.0)]).unwrap();
+            assert!(blk.set_face_crests(&[Some(f64::NAN)]).is_err());
+            assert!(blk.set_face_crests(&[None, None]).is_err());
+            assert_eq!(blk.aperture_floor(0, -25.0), -12.0);
+            assert_eq!(blk.aperture_floor(0, -9.0), -9.0);
+            blk.try_advance(5.0, &[], &[], (0.0, 0.0), (0.0, 0.0))
+                .unwrap();
+            assert_eq!(blk.flows()[0][2], 0.0);
+            blk.set_face_crests(&[]).unwrap();
+            blk.try_advance(5.0, &[], &[], (0.0, 0.0), (0.0, 0.0))
+                .unwrap();
+            assert!(blk.flows()[0][2].abs() > 0.0);
+            let after = (blk.volume(), blk.salt());
+            assert!((after.0 - held.0).abs() < 1e-9 * held.0);
+            assert!((after.1 - held.1).abs() < 1e-9 * held.1);
+        }
+    }
 
     #[test]
     fn straight_prismatic_channel_has_zero_form_loss() {

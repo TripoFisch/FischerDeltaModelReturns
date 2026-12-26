@@ -22,7 +22,7 @@ export function stress(hs2,n,x,y) {
   return [e*(n*(1+x*x)-0.5), e*(n*(1+y*y)-0.5), e*n*x*y];
 }
 
-export function coastal(cfg) {
+export function coastal(cfg, observe = null, incomingFlux = null) {
   const {nx,ny,dx,dy,depth,open,waves:w,probes,active} = cfg;
   const cells=depth.length;
   const zeros=()=>new Float64Array(cells);
@@ -36,7 +36,7 @@ export function coastal(cfg) {
 
   // Sweep in the direction of propagation. For a uniform incoming field
   // the upwind weights sum to one. A dry or blocked neighbour supplies zero.
-  function sweep(x,y,period,height,growth,eta) {
+  function sweep(x,y,period,height,growth,eta,index) {
     const ax=Math.abs(x)/dx, ay=Math.abs(y)/dy;
     const ds=1/(ax+ay), px=ax*ds, py=ay*ds;
     const ix=x>=0?1:-1, iy=y>=0?1:-1;
@@ -54,7 +54,12 @@ export function coastal(cfg) {
         // prescribe a buoy value. The local wind sea starts at zero fetch.
         const incoming=height>0 && boundary[k] &&
           ((x<0 && k%nx===nx-1) || (y>0 && (k<nx || !active[k-nx])));
-        const hs2=incoming ? height*height : (px*fromX+py*fromY)/cg+growth*ds;
+        // A nested domain receives the parent's Hs² times group speed
+        // only on inflowing sides. Never add a second local wave growth
+        // increment for the same distance at a prescribed boundary.
+        const edge = incomingFlux && ((i===0 && px>1e-12) || (j===0 && py>1e-12));
+        const hs2=edge ? incomingFlux(index,k,height>0)/cg :
+          incoming ? height*height : (px*fromX+py*fromY)/cg+growth*ds;
         const limited=Math.min(hs2,(w.gamma*h[k])**2);
         flux[k]=cg*limited;
         if(limited<=energy[k]) continue;
@@ -64,6 +69,7 @@ export function coastal(cfg) {
         checks.maximumRatio=Math.max(checks.maximumRatio,Math.sqrt(limited)/h[k]);
       }
     }
+    if (observe) observe(index, height>0, flux);
   }
 
   function update(i,eta,from,to,vertical,faces) {
@@ -79,7 +85,7 @@ export function coastal(cfg) {
     energy.fill(0); xx.fill(0); yy.fill(0); xy.fill(0);
     if(w.offshore && w.height[i]>0) {
       const d=w.bearing[i];
-      sweep(-Math.sin(d),-Math.cos(d),w.period[i],w.height[i],0,eta);
+      sweep(-Math.sin(d),-Math.cos(d),w.period[i],w.height[i],0,eta,i);
     }
     const [vx,vy]=w.wind[i], speed=Math.hypot(vx,vy);
     if(w.local && speed>0.1) {
@@ -87,7 +93,7 @@ export function coastal(cfg) {
       // representative 10 km fetch for period, not for wave height.
       const friction=speed*Math.sqrt(0.001*(1.1+0.035*speed));
       const period=Math.max(1,0.751*Math.cbrt(10000*friction/g**2));
-      sweep(vx/speed,vy/speed,period,0,(0.0413*friction)**2/g,eta);
+      sweep(vx/speed,vy/speed,period,0,(0.0413*friction)**2/g,eta,i);
     }
     for(let j=0;j<checks.probes.length;j++) checks.probes[j].push(Math.sqrt(energy[probes[j]]));
     // -div(S)/rho at each shared momentum face. Neumann continuation

@@ -2607,6 +2607,12 @@ impl PyLayered {
         Ok(())
     }
 
+    fn set_face_crests(&mut self, elevations: Vec<Option<f64>>) -> PyResult<()> {
+        self.block
+            .set_face_crests(&elevations)
+            .map_err(|e| PyValueError::new_err(e.to_string()))
+    }
+
     fn set_reversal_drag(&mut self, coefficients: Vec<f64>) -> PyResult<()> {
         self.block
             .set_reversal_drag(&coefficients)

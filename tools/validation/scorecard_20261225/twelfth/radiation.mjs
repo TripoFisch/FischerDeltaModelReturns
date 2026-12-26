@@ -8,10 +8,11 @@ const cli=process.argv.at(-1)==='--ocean';
 if(cli) process.argv.pop();
 const {coastal}=await import('../eleventh/radiation.mjs');
 
-export function beams(cfg) {
+export function beams(cfg, observe = null, incomingFlux = null) {
   const w=cfg.waves;
   const pair=[-1,1].map(sign=>coastal({...cfg,waves:{...w,
-    bearing:w.bearing.map((a,i)=>a+sign*w.spread[i])}}));
+    bearing:w.bearing.map((a,i)=>a+sign*w.spread[i])}},
+    observe && observe(sign),incomingFlux && incomingFlux(sign)));
   const checks={gaps:w.gaps, fallback:w.fallback, maxHs:0, maximumRatio:0,
     spreadDegrees:w.spread.map(x=>x*180/Math.PI), probes:pair[0].checks.probes.map(()=>[])};
   function update(...args) {
