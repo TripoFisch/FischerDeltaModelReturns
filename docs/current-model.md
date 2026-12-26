@@ -1,5 +1,11 @@
 # What this version actually models
 
+## Sturgeon 2.1.0, 25 December 2026
+
+The [release summary](release-2.1.0.md) covers corrected river and tidal joins, map playback and the short-range Puget Sound station forecasts. The [current scorecard](https://tripofisch.com/sturgeon/#section-bakeoff-release) records 18 green, 8 amber and 0 red results. The newest [salt and shoreline experiments](../tools/validation/scorecard_20261225/eighteenth/README.md) remain historical trials. Check the release and source fingerprint on each published forecast.
+
+## Detailed 2.0.0 baseline
+
 Reviewed against the source and regional settings on **18 December 2026** (Release [`v2.0.0`](release-2.0.0.md), building atop immutable [`v1.9.2`](release-1.9.2.md) at `e18262ee`, [`v1.9.1`](release-1.9.1.md) at `fdbfa7c5`, [`v1.9.0`](release-1.9.md) at `41883730`, [`v1.8.0`](release-1.8.md) at `316a28cb`, [`v1.7.0`](release-1.7.md) at `b5be1f93`, [`v1.6.1`](release-1.6.1.md) at `a63db353`, [`v1.6.0`](release-1.6.md) at `9fa11148`, [`v1.5.0`](release-1.5.md) at `e7f9698e`, [`v1.4.0`](release-1.4.md) at `74ef00c2`, and [`v1.3.0`](release-1.3.md) at `99634e0f`). This
 page separates the default model, selectable alternatives and research across all **nine live watersheds** (`sf-bay-delta` with 3-layer WASM `Surface/Mean/Bed` shear dispersion & South Bay 3-regime salt-pond accounting, `rhine-meuse` at 97 junctions / 79 channels / 24 pools / 22 gates with exterior-driven `oosterschelde.roompotsluis.buiten`, `columbia`, `ny-harbor` at 38 channels / 6 pools including the Haverstraw Bay sheet & braided upper Hudson to Albany/Troy, `#5 puget-sound`, `#6 venice-lagoon`, **`#7 humboldt-bay`**, **`#8 mississippi-atchafalaya`**, and **`#9 bosporus`**), each governed by a machine-checked `environment.toml` World Contract (`fdmr_runner.environment_schema`) and zero-fallback signed observation scoring (`fdmr_runner.scorer_guard`). A feature
 being present in the repository is not proof that a published cycle used it:
