@@ -11,6 +11,8 @@
     byLead, cells, colour, dayAxis, isSkill, legendStops, MEASURES, rows, span, stationSeries, versionsSeen,
     type Cell, type Experiment, type Forecasts, type Measure, type Point, type RegionChecks, type Row, type SeriesFile,
   } from "./data";
+  import Scorecard from "./Scorecard.svelte";
+  import { measuredRows, regionScore, type ScoreFile, type RunChecks } from "./scorecard";
   import Matrix from "./Matrix.svelte";
   import LeadCurve from "./LeadCurve.svelte";
   import Experiments from "./Experiments.svelte";
@@ -23,7 +25,11 @@
 
   let forecasts = $state<Forecasts | null>(null);
   let all = $state<Row[]>([]);
-  let index = $state<{ cycle?: string; model_version?: ModelVersion; release?: string; versions?: Versions } | null>(null);
+  const release = "2.1.1";
+  let scores = $state<ScoreFile | null>(null);
+  let selected = $state("");
+  const card = $derived(regionScore(scores, selected, release));
+  let index = $state<RunChecks & { cycle?: string; model_version?: ModelVersion; release?: string; versions?: Versions } | null>(null);
   let experiments = $state<Experiment[]>([]);
   let checks = $state<RegionChecks | null>(null);
   let emulator = $state<EmulatorSkill | null>(null);
@@ -32,7 +38,7 @@
 
   let kind = $state("live");
   let quantity = $state<string | null>(null);
-  let measure = $state<Measure>("skill_vs_persistence");
+  let measure = $state<Measure>("rmse");
   let point = $state<number | null>(null);
   let target = $state<string | null>(null);
   let hovered = $state<Cell | null>(null);
@@ -49,29 +55,33 @@
     // The region first (from the address or the path), then only its own files.
     const blocks = await json<{ regions: Record<string, { name: string }> }>(own("blocks.json"));
     settleRegion(Object.keys(blocks?.regions ?? {}));
-    const [f, ix, exps, val, emu] = await Promise.all([
+    selected = region;
+    const [f, ix, exps, val, emu, file] = await Promise.all([
       json<Forecasts>(data("validation/forecasts.json")),
       json<{ cycle: string; model_version: ModelVersion; release?: string; versions?: Versions }>(data("current/index.json")),
       json<{ experiments: { name: string }[] }>(data("experiments/index.json")),
       json<{ regions: Record<string, RegionChecks> }>(own("validation.json")),
       json<EmulatorSkill>(data("validation/emulator.json")),
+      json<ScoreFile>("/sturgeon/scorecards/" + release + ".json"),
     ]);
     emulator = emu && Array.isArray(emu.groups) && emu.stations ? emu : null;
-    forecasts = f;
-    all = f ? rows(f) : [];
+    scores = file;
+    forecasts = f && f.region === selected && Array.isArray(f.points) && Array.isArray(f.rows) &&
+      Array.isArray(f.columns) && Number.isFinite(f.generated) ? f : null;
+    all = forecasts ? measuredRows(forecasts, rows(forecasts)) : [];
     index = ix;
     checks = val?.regions[region] ?? null;
     regions = Object.entries(blocks?.regions ?? {}).map(([id, r]) => [id, r.name]);
-    // The kind of forecast with the most days scored: live once it has a window's worth, hindcasts until then.
+    // Show published forecasts first. A longer replay archive is a separate test.
     const daysOf = (k: string) => new Set(all.filter((r) => r.kind === k).map((r) => r.issue_day)).size;
-    kind = [...new Set(all.map((r) => r.kind))].sort((a, b) => daysOf(b) - daysOf(a) || (a === "live" ? -1 : 1))[0] ?? "live";
+    kind = daysOf("live") ? "live" : ([...new Set(all.map((r) => r.kind))].sort((a,b) => daysOf(b) - daysOf(a))[0] ?? "live");
     const qs = quantities(kind);
     quantity = qs[0]?.[0] ?? null;
+    loaded = true;
     if (exps?.experiments?.length) {
       const got = await Promise.all(exps.experiments.map((e) => json<Experiment>(data(`experiments/${e.name}.json`))));
       experiments = got.filter((e): e is Experiment => !!e && Array.isArray(e.stations));
     }
-    loaded = true;
     // An address ending #experiments (the old experiments.html sends its links here, #154):
     // the section is drawn only now, so the browser could not scroll to it on load.
     if (location.hash === "#experiments") { await tick(); document.getElementById("experiments")?.scrollIntoView(); }
@@ -88,8 +98,9 @@
   }
   const qList = $derived(forecasts ? quantities(kind) : []);
   const kinds = $derived([...new Set(all.map((r) => r.kind))].sort().reverse());
-  const hasSource = $derived(all.some((r) => typeof r.skill_vs_source === "number"));
   const scope = $derived(all.filter((r) => r.kind === kind && quantity !== null && quantityOf(forecasts!.points[r.point]) === quantity));
+  const hasSource = $derived(scope.some((r) => typeof r.skill_vs_source === "number"));
+  const hasPersistence = $derived(scope.some((r) => typeof r.skill_vs_persistence === "number"));
   const pointsHere = $derived([...new Set(scope.map((r) => r.point))]);
   const shown = $derived(point === null ? scope : scope.filter((r) => r.point === point));
   const days = $derived(dayAxis(scope));
@@ -102,7 +113,17 @@
     const vs = ls.map((l) => l.value).filter((v): v is number => v !== null);
     return [p, vs.length ? vs.reduce((a, b) => a + b, 0) / vs.length : null];
   })));
-  const ranked = $derived([...pointsHere].sort((a, b) => (overall.get(b) ?? -Infinity) - (overall.get(a) ?? -Infinity)));
+  const ranked = $derived([...pointsHere].sort((a, b) => {
+    const x = overall.get(a), y = overall.get(b);
+    if (x == null || y == null) return Number(x == null) - Number(y == null);
+    return isSkill(measure) ? y - x : Math.abs(x) - Math.abs(y);
+  }));
+  function choose(k: string, q: string | null) {
+    kind = k;
+    quantity = q;
+    point = target = hovered = issue = null;
+    measure = "rmse";
+  }
   const lastTarget = $derived(days.length ? days[days.length - 1] : null);
   const chosenTarget = $derived(target && days.includes(target) ? target : lastTarget);
   const column = $derived(
@@ -166,46 +187,43 @@
     <a href="/sturgeon/lab-notebook/">{t("notebook_nav")}</a>
     <span class="regions">
       {#each regions as [id, name]}
-        <a href={regionLink(id)} class:on={id === region} title={name}>{name.split(",")[0]}</a>
+        {@const item = regionScore(scores, id, release)}
+        <a href={item && location.pathname.startsWith("/sturgeon/") ? "/sturgeon/" + encodeURIComponent(item.slug) + "/validation/?region=" + encodeURIComponent(id) : regionLink(id)} class:on={id === selected} title={name}>{item?.name ?? name.split(",")[0]}</a>
       {/each}
     </span>
   </nav>
 
-  <header class="lede">
-    <h1>{t("review_title")}</h1>
-    <p>{t("review_intro")}</p>
-    {#if index?.model_version}
-      <p class="version">
-        {#if index.release}<Version release={index.release} /> ·{/if}
-        {t("review_version_now", { cycle: index.cycle ?? "", v: short(index.model_version) })}
-        {#if versions.length > 1}
-          {t("review_versions_window", { n: versions.length })}
-          {#each versions as v}<span class="ver">{short(v.v)}: {v.from} to {v.to}</span>{/each}
-        {/if}
-      </p>
-    {/if}
-  </header>
-
   {#if !loaded}
     <p class="note">{t("review_loading")}</p>
-  {:else if !forecasts}
-    <p class="note">{t("review_no_forecasts")}</p>
   {:else}
+    <header class="lede">
+      <div class="score-links"><span>Sturgeon {release} · Model scorecard</span>
+        <a href="/sturgeon/#section-bakeoff-release">Compare all nine models →</a>
+      </div>
+      <h1>{card?.name ?? regions.find(([id]) => id === selected)?.[1] ?? selected}</h1>
+    </header>
+    <Scorecard region={selected} {release} {card} run={index} {forecasts} rows={all} />
+  {/if}
+
+  {#if loaded && forecasts && all.length}
+  <details class="history">
+    <summary>Explore the daily scores by station and forecast date</summary>
+    <p>{t("review_intro")}</p>
     {#if index?.versions && index.versions.list.length > 1}
       <p class="note">{t("review_versions_note", { own: [...new Set(index.versions.list.flatMap((v) => v.own))].map((r) => regionWord(region, `reach_${r}`) ?? r).join(", ") })}</p>
     {/if}
     <section class="controls" aria-label={t("review_controls")}>
       <div class="seg" role="radiogroup" aria-label={t("review_kind")}>
         <span>{t("review_kind")}</span>
-        {#each kinds as k}<button class:on={kind === k} role="radio" aria-checked={kind === k} onclick={() => { kind = k; point = null; }}>{kindLabel(k)}</button>{/each}
+        {#each kinds as k}<button class:on={kind === k} role="radio" aria-checked={kind === k} onclick={() => { choose(k,quantities(k)[0]?.[0] ?? null); }}>{kindLabel(k)}</button>{/each}
       </div>
       <div class="seg" role="radiogroup" aria-label={t("review_quantity")}>
         <span>{t("review_quantity")}</span>
-        {#each qList as [q, n]}<button class:on={quantity === q} role="radio" aria-checked={quantity === q} onclick={() => { quantity = q; point = null; }}>{qName(q)} <small>{n}</small></button>{/each}
+        {#each qList as [q, n]}<button class:on={quantity === q} role="radio" aria-checked={quantity === q} onclick={() => { choose(kind,q); }}>{qName(q)} <small>{n}</small></button>{/each}
       </div>
       <div class="seg" role="radiogroup" aria-label={t("review_measure")}>
         <span>{t("review_measure")}</span>
-        {#each MEASURES.filter((m) => m !== "skill_vs_source" || hasSource) as m}<button class:on={measure === m} role="radio" aria-checked={measure === m} onclick={() => (measure = m)}>{measureText(m)}</button>{/each}
+        {#each MEASURES.filter((m) => (m !== "skill_vs_source" || hasSource) && (m !== "skill_vs_persistence" || hasPersistence)) as m}<button class:on={measure === m} role="radio" aria-checked={measure === m} onclick={() => (measure = m)}>{measureText(m)}</button>{/each}
       </div>
     </section>
 
@@ -304,6 +322,21 @@
         {/each}
       </ul>
     </section>
+  </details>
+  {/if}
+
+  {#if loaded && index?.model_version}
+    <details class="build">
+      <summary>Technical details about the run</summary>
+      <p class="version">
+        {#if index.release}<Version release={index.release} /> ·{/if}
+        {t("review_version_now", { cycle: index.cycle ?? "", v: short(index.model_version) })}
+      </p>
+      {#if versions.length}
+        <p>These identifiers track changes to the code, region and settings. Several can belong to one release.</p>
+        {#each versions as v}<div class="version">{short(v.v)} · {v.from} to {v.to}</div>{/each}
+      {/if}
+    </details>
   {/if}
 
   {#if experiments.length}
@@ -339,14 +372,18 @@
   .top a:hover { text-decoration: underline; }
   .home { font-weight: 700; }
   .here { font-weight: 600; }
-  .regions { margin-left: auto; display: flex; gap: 0.8rem; }
+  .regions { display: flex; flex-wrap:wrap; gap:.45rem .9rem; width:100%; font-size:.83rem; }
+  .score-links { display:flex; gap:.8rem; flex-wrap:wrap; margin-bottom:.8rem; color:var(--page-ink-muted); }
+  .score-links a { color:var(--page-link); }
+  details.build, details.history { border-block-start:1px solid var(--page-line); padding:.95rem 0; }
+  details.build { margin-top:1rem; }
+  summary { cursor:pointer; font-weight:600; color:var(--page-link); }
+  .history > p,.build > p { font-size:.92rem; line-height:1.5; max-width:92ch; }
+  @media(max-width:650px){.shell{padding:0 .9rem 3rem} .lede{padding-top:1rem}}
   .regions a.on { color: var(--page-ink); font-weight: 600; border-bottom: 2px solid var(--phosphor-gridline); }
   .lede { padding: 2.2rem 0 1.2rem; }
-  .lede p { max-width: 72ch; }
   h1 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.1; margin: 0 0 0.8rem; font-weight: 700; letter-spacing: -0.01em; }
-  .lede p { margin: 0 0 0.6rem; line-height: 1.5; }
   .version { font-size: 0.85rem; color: var(--page-ink-muted); }
-  .ver { display: inline-block; margin-right: 0.8rem; font-variant-numeric: tabular-nums; }
   h2 { font-size: 1rem; margin: 0 0 0.2rem; font-weight: 650; }
   h2.big { font-size: 1.45rem; margin-top: 3rem; }
   .sub { margin: 0 0 0.8rem; font-size: 0.84rem; color: var(--page-ink-muted); max-width: 62ch; line-height: 1.45; }

@@ -24,6 +24,13 @@ Replace the two mounted paths with your local data copies. The server needs `dat
 5. [map.ts](src/ui/map.ts) projects water and tracer positions. [layers.ts](src/ui/layers.ts) maps field values and confidence to colours. [particleCanvas.ts](src/ui/particleCanvas.ts) draws markers. Check the GeoJSON path too. A change to ambient support or width must leave tracer locations and mass accounting intact.
 6. The [review](src/ui/review), [editor](src/ui/editor) and [help](src/ui/help) entry points share public data and text. Previewing a model edit locally is separate from sending an authenticated job to the runner.
 
+## Regional scorecards
+
+[Review.svelte](src/ui/review/Review.svelte) serves `validation/?region=columbia` and the other region IDs. [Scorecard.svelte](src/ui/review/Scorecard.svelte) combines three independent sources. The landing site publishes `/sturgeon/scorecards/2.1.1.json` from `site/sturgeon-results.mjs` in the website repository. It supplies the release evidence, rival comparisons and version history. The viewer can still show the two dynamic checks when that file is unavailable locally.
+
+- `current/index.json` contains station checks for a recent replay. Review the boundary list in [scorecard.ts](src/ui/review/scorecard.ts) when changing regional inputs. Count each gauge once and exclude water levels used to drive the model from the accuracy summary.
+- `validation/forecasts.json` records daily scores. Use published forecasts with observations for the next-day summary. Keep modelled rainfall runoff, historical replays and trial runs out of that summary. A missing match has no score. Expand the daily detail to inspect other lead times and versions where available.
+
 ## Browser checks
 
 [check_viewer.py](../tools/check_viewer.py) runs the built viewer in a fresh desktop context for each public region. Install Python Playwright in a development environment and use a locally installed Chrome or Edge. With the local server running, use the following from the repository root.
