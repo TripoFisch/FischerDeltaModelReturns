@@ -1,6 +1,7 @@
 """Optional 1–3 h CO-OPS point levels, independent of the hydraulic fields."""
 
 import numpy as np
+from fdmr_adapters.noaa_tides import SOURCE as TIDE_SOURCE
 
 from .writer import utc
 
@@ -44,7 +45,7 @@ def build(store, cfg, issued):
 
     def series(site, parameter, end):
         rows = store.values(
-            "noaa-tides", site, parameter, cutoff - WINDOW - 900, end + 1, present=True
+            TIDE_SOURCE, site, parameter, cutoff - WINDOW - 900, end + 1, present=True
         )
         return (
             np.asarray(

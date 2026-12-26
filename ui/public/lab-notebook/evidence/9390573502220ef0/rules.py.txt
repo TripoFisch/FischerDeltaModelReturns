@@ -127,6 +127,16 @@ class SurgeBarrier:
         self.open_coef = float(cfg.get("open_coef", cfg["coef"]))
         self.open_height_m = float(cfg.get("open_height_m", 100.0))
         self.shut_since_t: float | None = None
+        # Optional issued peak notices, in UTC seconds. A notice is usable
+        # only after issue, within the configured lead, and through its peak.
+        self.warnings = []
+        for w in cfg.get("peak_warnings", []):
+            issued, peak, level = (float(w[k]) for k in ("issued_s","peak_s","level_m"))
+            lead, threshold = float(cfg["warning_lead_s"]), float(cfg["warning_level_m"])
+            if not np.isfinite([issued,peak,level,lead,threshold]).all() or issued > peak or lead < 0:
+                raise ValueError("invalid peak warning")
+            if level >= threshold:
+                self.warnings.append((max(issued, peak-lead), peak))
 
     def devices(self) -> list[tuple]:
         c = self.cfg
@@ -134,11 +144,12 @@ class SurgeBarrier:
 
     def settings(self, t: float, node_z, levels: dict, gate) -> list[float]:
         c = self.cfg
-        if not self.shut and any(levels.get(x["station"], -1e9) >= x["level"] for x in c["close_at"]):
+        warned = any(start <= t <= peak for start, peak in self.warnings)
+        if not self.shut and (warned or any(levels.get(x["station"], -1e9) >= x["level"] for x in c["close_at"])):
             self.shut = True
             self.closings += 1
             self.shut_since_t = float(t)
-        elif self.shut:
+        elif self.shut and not warned:
             held_s = 0.0 if self.shut_since_t is None else max(0.0, float(t) - self.shut_since_t)
             if held_s >= self.min_shut_s and node_z[gate.to_node] < node_z[gate.from_node] - self.reopen_margin_m:
                 self.shut = False
@@ -249,6 +260,17 @@ class DatedCulvert:
         self.count = float(cfg.get("count", 1.0))
         self.height = 0.0 if self.shape == PIPE else float(cfg.get("height_m", max(1.0, -float(cfg["sill"]) + 2.0)))
         self.closed = [(float(w["start_s"]), float(w["end_s"])) for w in cfg.get("closed_windows", [])]
+        # An explicit opening calendar denotes a normally closed structure.
+        # An empty calendar is deliberately different from an absent calendar.
+        self.openings = None
+        if "open_windows" in cfg:
+            self.openings = sorted((float(w["start_s"]), float(w["end_s"]), float(w.get("fraction", 1)))
+                                   for w in cfg["open_windows"])
+            last = -np.inf
+            for a, b, fraction in self.openings:
+                if not (np.isfinite([a, b, fraction]).all() and last <= a < b and 0 < fraction <= 1):
+                    raise ValueError("expected disjoint finite open_windows with fractions in (0, 1]")
+                last = b
         self.has_pre_pipe = float(cfg.get("pipe_count", 0.0)) > 0.0 and "pipe_until_s" in cfg
         self.pipe_until_s = float(cfg.get("pipe_until_s", -1e18))
         self.pipe_radius_m = float(cfg.get("pipe_radius_m", 0.9144))
@@ -274,11 +296,15 @@ class DatedCulvert:
     def settings(self, t: float, node_z, levels: dict, gate) -> list[float]:
         c = self.cfg
         is_closed = any(t0 <= t <= t1 for t0, t1 in self.closed)
+        fraction = 1.0
+        if self.openings is not None:
+            fraction = next((v for a, b, v in self.openings if a <= t < b), 0.0)
+            is_closed = is_closed or fraction == 0
         use_pre_pipe = (not is_closed) and self.has_pre_pipe and (float(t) < self.pipe_until_s)
-        main_op = 0.0 if (is_closed or use_pre_pipe) else 1.0
+        main_op = 0.0 if (is_closed or use_pre_pipe) else fraction
         out = [1.0, *_device_n(float(c["width_m"]), float(c["sill"]), self.height, self.count, float(c["coef"]), main_op, main_op)]
         if self.has_pre_pipe:
-            pipe_op = 1.0 if use_pre_pipe else 0.0
+            pipe_op = fraction if use_pre_pipe else 0.0
             out.extend(_device_n(self.pipe_radius_m, self.pipe_sill, 0.0, self.pipe_count, self.pipe_coef, pipe_op, pipe_op))
         if self.has_overtop:
             ot_op = 1.0 if ((not is_closed) or self.overtop_when_closed) else 0.0

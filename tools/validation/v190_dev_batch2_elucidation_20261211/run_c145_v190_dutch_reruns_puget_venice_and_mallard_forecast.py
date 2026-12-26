@@ -26,14 +26,12 @@
 
 from __future__ import annotations
 
-import copy
 import hashlib
 import json
 import math
 import sys
 import tempfile
 import time
-import tomllib
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -45,9 +43,7 @@ REPO_ROOT = HERE.parents[2]
 sys.path.insert(0, str(REPO_ROOT / "python"))
 sys.path.insert(0, str(REPO_ROOT / "tools" / "validation" / "v160_completeness_and_severe_weather_20261210"))
 
-import fdmr_py  # noqa: E402
 from fdmr_plugins import open_network  # noqa: E402
-from fdmr_plugins.layered import sample_p1_profile  # noqa: E402
 from fdmr_plugins.river_routing.soil_deficit import (  # noqa: E402
     bridge_smap_latency_deficit,
     deficit_from_smap_volumetric,
@@ -153,7 +149,7 @@ def run_c145a_dutch_bigger_model_randmeren_and_oosterschelde() -> dict[str, Any]
     z_room_in = sim_v19["node_z"][:, j_idx["os-roompot"]]
     z_zier = sim_v19["stations"]["zierikzee"]
     z_stav = sim_v19["stations"]["stavenisse"]
-    z_marol = sim_v19["stations"]["marollegat"]
+    _z_marol = sim_v19["stations"]["marollegat"]
     q_osk = sim_v19["gate_q"][:, g_idx["oosterscheldekering"]]
 
     # Calm spring-tide window (Days 3..6 -> records 288..576) vs Storm closure window (Days 7..8.5 -> records 672..816)
@@ -193,7 +189,7 @@ def run_c145a_dutch_bigger_model_randmeren_and_oosterschelde() -> dict[str, Any]
     q_reeve = sim_v19["gate_q"][:, g_idx["reevesluis"]]
     q_nijkerk = sim_v19["gate_q"][:, g_idx["nijkerkersluis"]]
     q_houtrib = sim_v19["gate_q"][:, g_idx["houtribdijk-sluices"]]
-    q_dronter = 0.5 * (sim_v19["end_q"][:, ch_idx["randmeren-drontermeer"], 0] + sim_v19["end_q"][:, ch_idx["randmeren-drontermeer"], 1])
+    _q_dronter = 0.5 * (sim_v19["end_q"][:, ch_idx["randmeren-drontermeer"], 0] + sim_v19["end_q"][:, ch_idx["randmeren-drontermeer"], 1])
 
     # Explicit mass-conserving 4-compartment Randmeren vs Houtribdijk tracer transport comparison on identical river/wind forcing:
     dt_tr = 900.0

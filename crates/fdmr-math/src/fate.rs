@@ -530,7 +530,11 @@ impl Weathering {
         if known(temp) {
             if let Some((k20, theta)) = l.carrier {
                 let k = arrhenius(k20, theta, temp);
-                self.half_life = (k > 0.0).then(|| std::f64::consts::LN_2 / k);
+                self.half_life = if k > 0.0 {
+                    Some(std::f64::consts::LN_2 / k)
+                } else {
+                    None
+                };
             }
             for (i, a) in l.areal.iter().enumerate() {
                 if a.0 > 0.0 {

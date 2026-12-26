@@ -4,7 +4,7 @@ import { riverEntry } from "./riverEntry.ts";
 
 const channels = [{ up: 10, down: 12, end_m: 300 }, { up: 12, down: 14, end_m: 6415.1 }];
 
-test("Dese enters the Burano–Cona channel at the Cona end", () => {
+test("a terminal junction enters at the downstream end of the last channel", () => {
   assert.deepEqual(riverEntry(channels, 14), { channel: 1, at_m: 6415.1 });
 });
 

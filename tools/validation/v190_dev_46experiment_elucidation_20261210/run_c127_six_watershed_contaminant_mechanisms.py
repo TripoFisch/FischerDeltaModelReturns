@@ -48,7 +48,6 @@ EVIDENCE_DIR = HERE / "evidence"
 if str(REPO_ROOT / "python") not in sys.path:
     sys.path.insert(0, str(REPO_ROOT / "python"))
 
-import fdmr_py  # noqa: E402
 from fdmr_plugins import transport  # noqa: E402
 
 

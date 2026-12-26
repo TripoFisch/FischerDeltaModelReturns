@@ -61,7 +61,8 @@ def geometry(*, endpoint=None):
     tail = np.linalg.norm((points[-1][1] - loc("krimpenaandelek.lek_z")) * scale)
     if endpoint:
         total = project(loc(endpoint+"_z"))
-        if total<=ref:raise ValueError("boundary is downstream of the dock")
+        if total <= ref:
+            raise ValueError("boundary is downstream of the dock")
         tail = 0
     length = 24900.0 + total - ref + tail
     dx = length / round(length / DX)

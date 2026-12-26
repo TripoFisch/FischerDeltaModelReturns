@@ -51,11 +51,9 @@ for _p in (REPO_ROOT / "python",
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
-import fdmr_py  # noqa: E402
 from fdmr_plugins import transport  # noqa: E402
 import run_c94b_suisun_aug2018_smscg_replay as c94b  # noqa: E402
 import run_c100_baydelta_tidal_signal_and_red1 as c100_mod  # noqa: E402
-import run_c106_known_releases_newark_sf6_and_sac_echowater as c106_mod  # noqa: E402
 
 
 def _build_north_delta_fork_network(dx_cell: float = 250.0, disp_len_m: float = 45.0) -> tuple[transport.Network, dict[str, int], np.ndarray]:

@@ -34,7 +34,6 @@ import math
 import struct
 import sys
 import time
-import tomllib
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone

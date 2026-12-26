@@ -21,7 +21,7 @@ Used in:
 - `python/fdmr_runner/delta.py:190`: how += f"; SSC = 10^{r['b']} x turbidity^{r['a']} ({r['area']} relation, Achete et al. 2015, ref:achete2015)"
 - `regions/sf-bay-delta/blocks/delta.toml:36`: sediment = { file = "dsm2.toml", at = "sediment.scalars", source = ["ref:achete2015", "ref:schoellhamer2017"] }
 - `regions/sf-bay-delta/blocks/delta.toml:38`: turbidity_to_ssc = { file = "dsm2.toml", at = "sediment.water", source = "ref:achete2015" }
-- `regions/sf-bay-delta/dsm2.toml:822`: Jaffe (2015, ref:achete2015, section 3.1 and table 1),
+- `regions/sf-bay-delta/dsm2.toml:825`: Jaffe (2015, ref:achete2015, section 3.1 and table 1),
 - `runner/dsm2/gtm-sediment.patch:26`: the set-up of Achete, van der Wegen, Roelvink and Jaffe (2015, ref:achete2015),
 
 ## allen1998fao56
@@ -32,8 +32,8 @@ Checked: FAO's page of the paper, 26 Nov 2026
 
 Used in:
 
-- `crates/fdmr-math/src/fate.rs:850`: The solar constant, W/m² (FAO-56, ref:allen1998fao56).
-- `crates/fdmr-math/src/fate.rs:858`: ref:allen1998fao56). 0 at night.
+- `crates/fdmr-math/src/fate.rs:854`: The solar constant, W/m² (FAO-56, ref:allen1998fao56).
+- `crates/fdmr-math/src/fate.rs:862`: ref:allen1998fao56). 0 at night.
 - `crates/fdmr-math/src/thermal.rs:4`: Pure SI calculation (`ref:allen1998fao56`, `ref:chapra1997`, `ref:chapra2008qual2k`,
 - `crates/fdmr-math/src/thermal.rs:46`: Saturation vapour pressure strictly in **`kPa`** (`#297`, `ref:allen1998fao56`, eq. 11):
 - `python/fdmr_plugins/registry.py:78`: "FAO-56 clear-sky sunlight (ref:allen1998fao56)",
@@ -84,7 +84,7 @@ Checked: Crossref record of the DOI, 29 Nov 2026
 Used in:
 
 - `crates/fdmr-compute/src/backtrace.rs:9`: are (Anderson 1982, ref:anderson1982; Thomson 1987, ref:thomson1987;
-- `crates/fdmr-compute/src/mesh/mod.rs:1366`: ref:anderson1982; the well-mixed condition, Thomson 1987,
+- `crates/fdmr-compute/src/mesh/mod.rs:1369`: ref:anderson1982; the well-mixed condition, Thomson 1987,
 - `python/fdmr_plugins/registry.py:291`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
 - `python/fdmr_plugins/registry.py:379`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
 
@@ -139,7 +139,7 @@ Used in:
 
 - `crates/fdmr-math/src/biology.rs:10`: ref:arcement1989);
 - `crates/fdmr-math/src/biology.rs:314`: Extra Manning roughness `delta n` at full state (`state == 1.0`) (ref:arcement1989).
-- `crates/fdmr-math/src/fate.rs:940`: ref:arcement1989). The bank's n is its type's (substances/banks.toml); a
+- `crates/fdmr-math/src/fate.rs:944`: ref:arcement1989). The bank's n is its type's (substances/banks.toml); a
 - `python/fdmr_plugins/registry.py:229`: "type's n by its material and vegetation, Arcement and Schneider 1989 Tables 1 and 2 (ref:arcement1989); "
 - `python/fdmr_plugins/registry.py:925`: "(extra Manning n, ref:arcement1989; cross-section blockage, ref:chow1959; Beer-Lambert light and "
 - `python/fdmr_runner/network_build.py:302`: `+max_above_m` (`+12 m`) above bankfull `top` (`#295`, `ref:arcement1989`, `ref:chow1959`).
@@ -403,9 +403,9 @@ Checked: Page images read, 29 Nov 2026
 Used in:
 
 - `crates/fdmr-math/src/fate.rs:34`: Mancini 1978, ref:mancini1978, as Bowie et al. 1985 give it, ref:bowie1985);
-- `crates/fdmr-math/src/fate.rs:806`: (ref:bowie1985, p. 126; `arrhenius`).
-- `crates/fdmr-math/src/fate.rs:825`: Mancini's light term for faecal coliform, `k_l`, cm²/cal (ref:bowie1985,
-- `crates/fdmr-math/src/fate.rs:830`: 1985 give it, eqs. 8-10 and 8-13, ref:bowie1985): (0.8 + 0.006 p)
+- `crates/fdmr-math/src/fate.rs:810`: (ref:bowie1985, p. 126; `arrhenius`).
+- `crates/fdmr-math/src/fate.rs:829`: Mancini's light term for faecal coliform, `k_l`, cm²/cal (ref:bowie1985,
+- `crates/fdmr-math/src/fate.rs:834`: 1985 give it, eqs. 8-10 and 8-13, ref:bowie1985): (0.8 + 0.006 p)
 - `python/fdmr_plugins/registry.py:394`: "Chapra 1997 (ref:chapra1997); each rate's theta from Bowie et al. 1985 (ref:bowie1985)",
 - `python/fdmr_plugins/registry.py:408`: "(ref:bowie1985, p. 159)",
 - `python/fdmr_plugins/registry.py:414`: "(ref:bowie1985, p. 126)",
@@ -453,7 +453,7 @@ Checked: EPA NEPIS record and document; title page read, 26 Nov 2026
 Used in:
 
 - `regions/sf-bay-delta/blocks/delta.toml:34`: heat_constants = { file = "dsm2.toml", at = "temperature.scalars", source = "ref:brown1987qual2e" }
-- `regions/sf-bay-delta/dsm2.toml:696`: ref:brown1987qual2e).
+- `regions/sf-bay-delta/dsm2.toml:699`: ref:brown1987qual2e).
 
 ## brownlie1981
 
@@ -477,7 +477,7 @@ Used in:
 
 - `python/fdmr_plugins/registry.py:161`: "scheme's own mixing from dispersion's, Burchard and Rennau 2008 (ref:burchard2008), online as "
 - `python/fdmr_plugins/transport/__init__.py:67`: to mixing its waters (Burchard and Rennau 2008, ref:burchard2008; online,
-- `python/fdmr_plugins/transport/__init__.py:321`: """One substep of the variance budget (Burchard and Rennau 2008, ref:burchard2008; as
+- `python/fdmr_plugins/transport/__init__.py:324`: """One substep of the variance budget (Burchard and Rennau 2008, ref:burchard2008; as
 - `tools/validation/transport/README.md:331`: ref:burchard2008; online, as Schlichting et al. 2023 found more reliable than offline residuals, ref:schlichting2023):
 
 ## cdfg2001stripedbass
@@ -714,8 +714,8 @@ Checked: The report read (chapter 4, the erosion-coefficient calibration), 27 No
 Used in:
 
 - `regions/sf-bay-delta/blocks/delta.toml:37`: sediment_inflows = { file = "dsm2.toml", at = "sediment.inflows", source = ["ref:wright2005", "ref:dwr2019ar"] }
-- `regions/sf-bay-delta/dsm2.toml:863`: DSM2 GTM sediment calibration (ref:dwr2019ar, chapter 4); checked 27 Nov
-- `regions/sf-bay-delta/dsm2.toml:875`: DWR's 20 mg/L in the islands' drainage returns (ref:dwr2019ar, chapter 4; above).
+- `regions/sf-bay-delta/dsm2.toml:866`: DSM2 GTM sediment calibration (ref:dwr2019ar, chapter 4); checked 27 Nov
+- `regions/sf-bay-delta/dsm2.toml:878`: DWR's 20 mg/L in the islands' drainage returns (ref:dwr2019ar, chapter 4; above).
 
 ## dwr2019tulered
 
@@ -1214,7 +1214,7 @@ Checked: Read 30 Nov 2026: the layer's description (survey dates, method, datums
 Used in:
 
 - `regions/sf-bay-delta/dsm2.toml:59`: (ref:dwr2020littlefranks): DWR's table holds 1,654 acre-ft below 0 m, the
-- `regions/sf-bay-delta/dsm2.toml:634`: `cells`, its 50 m bins, ref:dwr2020littlefranks), and McCormack-Williamson
+- `regions/sf-bay-delta/dsm2.toml:637`: `cells`, its 50 m bins, ref:dwr2020littlefranks), and McCormack-Williamson
 
 ## ccr14_565
 
@@ -1514,9 +1514,9 @@ Used in:
 - `crates/fdmr-math/src/biology.rs:1117`: benthic filter feeder (`ref:presser2013se`, `ref:chapra1997`).
 - `crates/fdmr-math/src/fate.rs:26`: Chapra 1997, ref:chapra1997);
 - `crates/fdmr-math/src/fate.rs:30`: Chapra 1997 Lecture 21, ref:chapra1997), reaeration by O'Connor and
-- `crates/fdmr-math/src/fate.rs:595`: Streeter-Phelps sag over the step (`sag`; Chapra 1997, ref:chapra1997).
-- `crates/fdmr-math/src/fate.rs:786`: 1997, ref:chapra1997).
-- `crates/fdmr-math/src/fate.rs:797`: its temperature factor θ: k20 θ^(T - 20) (Chapra 1997, ref:chapra1997).
+- `crates/fdmr-math/src/fate.rs:599`: Streeter-Phelps sag over the step (`sag`; Chapra 1997, ref:chapra1997).
+- `crates/fdmr-math/src/fate.rs:790`: 1997, ref:chapra1997).
+- `crates/fdmr-math/src/fate.rs:801`: its temperature factor θ: k20 θ^(T - 20) (Chapra 1997, ref:chapra1997).
 - `crates/fdmr-math/src/thermal.rs:4`: Pure SI calculation (`ref:allen1998fao56`, `ref:chapra1997`, `ref:chapra2008qual2k`,
 - `crates/fdmr-math/src/thermal.rs:9`: Stefan–Boltzmann constant, W/(m²·K⁴) (`ref:chapra1997`).
 - `crates/fdmr-math/src/thermal.rs:12`: Volumetric heat capacity of water `rho * c_p`, J/(m³·K) (`ref:chapra1997`).
@@ -1604,8 +1604,8 @@ Used in:
 - `crates/fdmr-math/src/biology.rs:249`: (Chapra et al. 2008, ref:chapra2008qual2k).
 - `crates/fdmr-math/src/biology.rs:330`: `#278`, `ref:chapra2008qual2k`, `ref:guimaraes2000`).
 - `crates/fdmr-math/src/fate.rs:32`: QUAL2K gives them (ref:chapra2008qual2k);
-- `crates/fdmr-math/src/fate.rs:805`: ref:chapra2008qual2k). Its temperature factor θ is 1.022 to 1.024
-- `crates/fdmr-math/src/fate.rs:816`: (APHA's equation, QUAL2K eq. 153, ref:chapra2008qual2k). Salt water holds less.
+- `crates/fdmr-math/src/fate.rs:809`: ref:chapra2008qual2k). Its temperature factor θ is 1.022 to 1.024
+- `crates/fdmr-math/src/fate.rs:820`: (APHA's equation, QUAL2K eq. 153, ref:chapra2008qual2k). Salt water holds less.
 - `crates/fdmr-math/src/thermal.rs:4`: Pure SI calculation (`ref:allen1998fao56`, `ref:chapra1997`, `ref:chapra2008qual2k`,
 - `crates/fdmr-math/src/thermal.rs:22`: `ref:chapra2008qual2k`), preventing arid-sky evaporative/longwave cold bias.
 - `crates/fdmr-math/src/thermal.rs:25`: Cloud longwave enhancement coefficient (`1 + 0.17 * C^2`; `ref:chapra2008qual2k`).
@@ -1642,8 +1642,8 @@ Used in:
 - `crates/fdmr-math/src/biology.rs:12`: ref:chow1959; vegetation canopy drag, `ref:schism_vegetation`);
 - `crates/fdmr-math/src/biology.rs:26`: (Chow 1959, ref:chow1959).
 - `crates/fdmr-math/src/biology.rs:316`: Cross-sectional area blockage fraction `delta A / A` at full state (ref:chow1959).
-- `crates/fdmr-math/src/fate.rs:924`: ref:chow1959), the hydraulic radius taken as the depth (a wide channel).
-- `crates/fdmr-math/src/fate.rs:939`: 136, ref:chow1959; as Arcement and Schneider 1989 summarize it, p. 2,
+- `crates/fdmr-math/src/fate.rs:928`: ref:chow1959), the hydraulic radius taken as the depth (a wide channel).
+- `crates/fdmr-math/src/fate.rs:943`: 136, ref:chow1959; as Arcement and Schneider 1989 summarize it, p. 2,
 - `crates/fdmr-math/src/layered.rs:95`: `ref:chow1959`, ch. 16) from heading deflection `d_theta` between
 - `crates/fdmr-math/src/layered.rs:115`: `ref:chow1959`, ch. 3) and contraction (`0.5 * (1 - A_dn / A_up)`) form-loss
 - `python/fdmr_plugins/layered.py:322`: """Map-derived headland/bend minor-loss coefficient K_bend (#293, ref:chow1959 ch. 16)."""
@@ -1663,11 +1663,11 @@ Used in:
 - `regions/columbia/fishing.toml:54`: Active trolling/anchoring tidal current window [min_moving, max_comfortable], m/s (ref:chow1959).
 - `regions/columbia/fishing.toml:103`: Anchor/troll current speed window [min, max], m/s (ref:chow1959).
 - `regions/columbia/fishing.toml:160`: Bottom current speed window moving scent plumes across benthic flats, m/s (ref:chow1959).
-- `regions/columbia/tidal.toml:872`: coef = 0.62          # submerged culvert orifice coefficient (ref:chow1959)
-- `regions/columbia/tidal.toml:882`: coef = 0.85             # clear-span bridge throat discharge coefficient (ref:chow1959)
-- `regions/columbia/tidal.toml:884`: pipe_radius_m = 1.8288  # historical twin 12-ft (3.66 m) diameter Reeder Road culvert radius, m (ref:chow1959)
-- `regions/columbia/tidal.toml:887`: pipe_coef = 0.62        # submerged circular corrugated-metal culvert orifice coefficient (ref:chow1959)
-- `regions/columbia/tidal.toml:891`: overtop_coef = 0.55     # broad-crested gravel/asphalt roadway embankment weir coefficient (ref:chow1959)
+- `regions/columbia/tidal.toml:878`: coef = 0.62          # submerged culvert orifice coefficient (ref:chow1959)
+- `regions/columbia/tidal.toml:888`: coef = 0.85             # clear-span bridge throat discharge coefficient (ref:chow1959)
+- `regions/columbia/tidal.toml:890`: pipe_radius_m = 1.8288  # historical twin 12-ft (3.66 m) diameter Reeder Road culvert radius, m (ref:chow1959)
+- `regions/columbia/tidal.toml:893`: pipe_coef = 0.62        # submerged circular corrugated-metal culvert orifice coefficient (ref:chow1959)
+- `regions/columbia/tidal.toml:897`: overtop_coef = 0.55     # broad-crested gravel/asphalt roadway embankment weir coefficient (ref:chow1959)
 - `regions/ny-harbor/biofilters.toml:16`: Reef shell-matrix bed-shear tolerance in harbor straits, Pa (ref:chow1959).
 - `regions/ny-harbor/biofilters.toml:44`: Soft-sediment bay-floor scour ceiling, Pa (ref:chow1959).
 - `regions/ny-harbor/fishing.toml:42`: Strong tidal-strait current feeding window (Hell Gate, Brooklyn Bridge, Narrows), m/s (ref:chow1959).
@@ -2166,7 +2166,7 @@ Checked: Crossref record of the DOI, 26 Nov 2026
 Used in:
 
 - `python/fdmr_plugins/fvcom/mesh.py:462`: ELDER = 5.93  # Elder's K = 5.93 H u* (Elder 1959, ref:elder1959; Fischer et al. 1979, ref:fischer1979)
-- `ui/src/compute/worker.ts:94`: Mech. 5: 544-560, ref:elder1959; Fischer et al. 1979, Mixing in Inland and Coastal
+- `ui/src/compute/worker.ts:95`: Mech. 5: 544-560, ref:elder1959; Fischer et al. 1979, Mixing in Inland and Coastal
 
 ## usgs_mcr2013_drifters
 
@@ -2404,6 +2404,7 @@ Checked: Cadet Hand Library catalog entry p. 7 verified, 18 Dec 2026
 Used in:
 
 - `docs/release-2.0.0.md:13`: Region `#7` · Humboldt Bay, Eel & Mad Rivers (`regions/humboldt-bay/`):** Hugo B. Fischer's 1982 dye-study estuary (`ref:fischer1982_humboldt`) — `11` channels, `2` intertidal+subtidal pools (`arcata-
+- `regions/humboldt-bay/blocks/tidal.toml:18`: sections = { file = "tidal.json", source = "ref:fischer1982_humboldt" }
 
 ## fischer1979
 
@@ -2416,7 +2417,7 @@ Used in:
 - `contract/x-confluence.toml:6`: throttled by Munk-Anderson bulk Richardson damping (ref:fischer1979,
 - `crates/fdmr-compute/src/mesh/mod.rs:153`: Exchanges vertically across Surface / Mean / Bed views by turbulent mixing `ε_v` = 0.067 H u* (ref:fischer1979).
 - `crates/fdmr-compute/src/mesh/mod.rs:568`: 1979, ref:fischer1979) whenever layered views cover the time. When no
-- `crates/fdmr-compute/src/mesh/mod.rs:1300`: Fischer et al. (1979, ref:fischer1979) depth-mean vertical eddy diffusivity ε_v = 0.067 H u*.
+- `crates/fdmr-compute/src/mesh/mod.rs:1303`: Fischer et al. (1979, ref:fischer1979) depth-mean vertical eddy diffusivity ε_v = 0.067 H u*.
 - `crates/fdmr-compute/src/network/banks.rs:104`: lateral mixing 0.6 d u* (Fischer et al. 1979, ref:fischer1979), u* by
 - `crates/fdmr-math/src/confluence.rs:4`: (`ref:fischer1979`, ch. 5) with Munk and Anderson's Richardson-number stability
 - `crates/fdmr-math/src/confluence.rs:76`: `ref:fischer1979`) between two parallel lane blocks sharing side-port length `dx_m`.
@@ -2425,9 +2426,9 @@ Used in:
 - `crates/fdmr-math/src/dispersion.rs:120`: (`#289`, `ref:fischer1972`, `ref:fischer1979`, ch. 7): captures enhanced
 - `crates/fdmr-math/src/dispersion.rs:144`: for gravitational exchange dispersion (`#289`, `ref:fischer1972`, `ref:fischer1979`, ch. 7):
 - `crates/fdmr-math/src/fate.rs:36`: (`bank_meeting_rate`; Fischer et al. 1979, ref:fischer1979).
-- `crates/fdmr-math/src/fate.rs:906`: channels, 0.6 d u* (ref:fischer1979, `transverse_mixing`).
-- `crates/fdmr-math/src/fate.rs:916`: 1979, section 5.1, ref:fischer1979), `d` the depth, m, `u_star` the shear
-- `crates/fdmr-math/src/layered.rs:2385`: Fischer `E_t = alpha * h * u_*` (`ref:fischer1979`), Munk-Anderson Richardson damping
+- `crates/fdmr-math/src/fate.rs:910`: channels, 0.6 d u* (ref:fischer1979, `transverse_mixing`).
+- `crates/fdmr-math/src/fate.rs:920`: 1979, section 5.1, ref:fischer1979), `d` the depth, m, `u_star` the shear
+- `crates/fdmr-math/src/layered.rs:2499`: Fischer `E_t = alpha * h * u_*` (`ref:fischer1979`), Munk-Anderson Richardson damping
 - `crates/fdmr-math/src/tidal_storage.rs:158`: (m²; `#289`, `ref:boon1975`, `ref:fischer1979`), weighting open-water shoal
 - `python/fdmr_plugins/fvcom/mesh.py:462`: ELDER = 5.93  # Elder's K = 5.93 H u* (Elder 1959, ref:elder1959; Fischer et al. 1979, ref:fischer1979)
 - `python/fdmr_plugins/fvcom/mesh.py:463`: DRAG = 0.0025  # bed drag coefficient Cd, u* = sqrt(Cd) |u| (Fischer et al. 1979, ref:fischer1979)
@@ -2442,7 +2443,7 @@ Used in:
 - `python/fdmr_plugins/stratification.py:75`: WELL_MIXED_BELOW = 0.08  # Ri_E: well mixed below (Fischer et al. 1979, ch. 7; ref:fischer1979)
 - `python/fdmr_runner/exchange.py:21`: 1979, ch. 7, give it, ref:fischer1979): each ebb's water is seeded on the
 - `python/fdmr_runner/exchange.py:695`: LUNAR_DAY_H = 24.84  # two periods of the M2 tide, 12.42 h each (ref:fischer1979)
-- `ui/src/compute/worker.ts:95`: Waters, ref:fischer1979).
+- `ui/src/compute/worker.ts:96`: Waters, ref:fischer1979).
 
 ## flesch1995
 
@@ -2453,7 +2454,7 @@ Checked: Crossref record of the DOI, 29 Nov 2026
 Used in:
 
 - `crates/fdmr-compute/src/backtrace.rs:10`: Flesch, Wilson and Yee 1995, ref:flesch1995). At a junction, water traced
-- `crates/fdmr-compute/src/mesh/mod.rs:1368`: Yee 1995, ref:flesch1995). A parcel that leaves by the open sea came
+- `crates/fdmr-compute/src/mesh/mod.rs:1371`: Yee 1995, ref:flesch1995). A parcel that leaves by the open sea came
 - `python/fdmr_plugins/registry.py:291`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
 - `python/fdmr_plugins/registry.py:379`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
 
@@ -2584,7 +2585,7 @@ Used in:
 - `python/fdmr_runner/delta.py:331`: Godin's filter (ref:godin1972), and the gauge's own tidally filtered flow, each as daily
 - `python/fdmr_runner/experiment.py:13`: (ref:godin1972), then each day's mean, as the agencies filter their gauges.
 - `python/fdmr_runner/isohaline.py:13`: Godin's filter (ref:godin1972), so the position is the tidally averaged one, as the isohaline's
-- `python/fdmr_runner/shadow.py:68`: one's net flow, the mean of its Godin-filtered series (ref:godin1972,
+- `python/fdmr_runner/shadow.py:69`: one's net flow, the mean of its Godin-filtered series (ref:godin1972,
 - `regions/columbia/biofilters.toml:118`: Semidiurnal tidal exchange cycles per solar day (ref:godin1972).
 - `regions/ny-harbor/biofilters.toml:120`: Semidiurnal tidal exchange cycles per solar day (ref:godin1972).
 - `regions/rhine-meuse/biofilters.toml:118`: Semidiurnal North Sea tidal cycles per solar day (ref:godin1972).
@@ -2658,7 +2659,7 @@ Used in:
 - `crates/fdmr-math/src/biology.rs:128`: reaeration (`#278`, `ref:chapra2008qual2k`, `ref:guimaraes2000`).
 - `crates/fdmr-math/src/biology.rs:330`: `#278`, `ref:chapra2008qual2k`, `ref:guimaraes2000`).
 - `crates/fdmr-math/src/fate.rs:309`: `ref:ullrich2001`; Guimaraes et al. 2000, `ref:guimaraes2000`).
-- `crates/fdmr-py/src/lib.rs:2746`: `(water_temp_c, do_mg_l, dt_s)` (`#278`, `ref:ullrich2001`, `ref:guimaraes2000`).
+- `crates/fdmr-py/src/lib.rs:2775`: `(water_temp_c, do_mg_l, dt_s)` (`#278`, `ref:ullrich2001`, `ref:guimaraes2000`).
 - `python/fdmr_plugins/biology/biofilters.py:22`: `Hg -> MeHg` methylation export (`#278`, ref:ullrich2001, ref:guimaraes2000).
 - `python/fdmr_plugins/biology/biofilters.py:240`: below 2 mg O2/L (ref:ullrich2001, ref:guimaraes2000).
 - `python/fdmr_plugins/registry.py:446`: "(ref:epa2001mehg), the share methylated from the region or anaerobic hypoxia transformation below 2 mg O2/L (#278, ref:ullrich2001, ref:guimaraes2000), and any stricter objective the region's; "
@@ -3511,7 +3512,7 @@ Checked: Citation as Bowie et al. 1985 list it, 29 Nov 2026; the paper itself no
 Used in:
 
 - `crates/fdmr-math/src/fate.rs:34`: Mancini 1978, ref:mancini1978, as Bowie et al. 1985 give it, ref:bowie1985);
-- `crates/fdmr-math/src/fate.rs:829`: Bacteria die-off rate, 1/s (Mancini 1978, ref:mancini1978, as Bowie et al.
+- `crates/fdmr-math/src/fate.rs:833`: Bacteria die-off rate, 1/s (Mancini 1978, ref:mancini1978, as Bowie et al.
 - `python/fdmr_plugins/registry.py:422`: "Mancini 1978 (ref:mancini1978), as Bowie et al. 1985 give it, eqs. 8-10 and 8-13 and Table "
 - `regions/columbia/biofilters.toml:62`: Effective water-to-tissue bacterial accumulation rate at 20 C, L/(g dry * day) (ref:mancini1978).
 - `regions/columbia/biofilters.toml:64`: Particulate bacterial assimilation share (ref:mancini1978).
@@ -3843,8 +3844,8 @@ Used in:
 - `crates/fdmr-math/src/confluence.rs:64`: Munk–Anderson density-braked transverse diffusivity (m²/s; `ref:munk1948`):
 - `crates/fdmr-math/src/dispersion.rs:161`: `ref_strait_depth_m > 0` (`#289`, `ref:fischer1972`, `ref:munk1948`).
 - `crates/fdmr-math/src/dispersion.rs:181`: `s_fresh` (`#289`, `ref:fischer1972`, `ref:munk1948`) using its exact
-- `crates/fdmr-math/src/layered.rs:719`: Convenience toggle delegating to `set_ri_damping` (`#289`, `ref:munk1948`).
-- `crates/fdmr-math/src/layered.rs:2386`: `E_eff = E_t * (1 + beta * Ri)^(-n_exp)` (`ref:munk1948`) with `Ri = g' * h / u_*^2`
+- `crates/fdmr-math/src/layered.rs:805`: Convenience toggle delegating to `set_ri_damping` (`#289`, `ref:munk1948`).
+- `crates/fdmr-math/src/layered.rs:2500`: `E_eff = E_t * (1 + beta * Ri)^(-n_exp)` (`ref:munk1948`) with `Ri = g' * h / u_*^2`
 
 ## nash1970
 
@@ -4033,128 +4034,128 @@ Used in:
 - `regions/columbia/flood_stages.toml:19`: beds are CUDEM's (ref:ncei_cudem), its sea level NOAA's on NAVD88.
 - `regions/columbia/flood_stages.toml:21`: tidal = { datum = "NAVD88", source = "ref:ncei_cudem" }
 - `regions/columbia/tidal.toml:11`: 1/9 arc-second topobathymetry (ref:ncei_cudem; NAVD88), sampled across each
-- `regions/columbia/tidal.toml:354`: bed_max = -2.2     # maximum accepted thalweg invert for Ilwaco/Sand Island boat channel without overlapping main Columbia fairway, m (ref:ncei_cudem)
-- `regions/columbia/tidal.toml:364`: bed_max = -2.2     # maximum accepted thalweg invert rejecting US-101 bridge deck and tide-gate LiDAR flat, m (ref:ncei_cudem)
-- `regions/columbia/tidal.toml:376`: bed_max = -2.2     # maximum accepted thalweg invert rejecting Warrenton bridge decks, m (ref:ncei_cudem)
-- `regions/columbia/tidal.toml:387`: bed_max = -2.2     # maximum accepted thalweg invert across US-101 New Youngs Bay Bridge throat without overlapping Desdemona shipping channel, m (ref:ncei_cudem)
-- `regions/columbia/tidal.toml:398`: bed_max = -2.2     # maximum accepted thalweg invert rejecting Youngs River Falls head flat and bridge deck, m (ref:ncei_cudem)
-- `regions/columbia/tidal.toml:409`: bed_max = -2.2     # maximum accepted thalweg invert rejecting bridge deck transects, m (ref:ncei_cudem)
-- `regions/columbia/tidal.toml:563`: bed_max = -2.2     # maximum accepted thalweg invert rejecting slough road crossings, m (ref:ncei_cudem)
-- `regions/columbia/tidal.toml:585`: bed_max = -2.2     # maximum accepted thalweg invert rejecting Kelso/Longview highway bridges, m (ref:ncei_cudem)
-- `regions/columbia/tidal.toml:649`: bed_max = -2.2     # maximum accepted thalweg invert rejecting unpenetrated subaerial LiDAR water surface, m (ref:ncei_cudem)
-- `regions/columbia/tidal.toml:661`: bed_max = -2.2     # maximum accepted thalweg invert rejecting bridge crossings, m (ref:ncei_cudem)
-- `regions/columbia/tidal.toml:673`: bed_max = -2.2     # maximum accepted thalweg invert rejecting bridge crossings, m (ref:ncei_cudem)
-- `regions/columbia/tidal.toml:685`: bed_max = -2.2     # maximum accepted thalweg invert rejecting SR-501 Erwin O. Rieger Memorial Hwy bridge deck, m (ref:ncei_cudem)
-- `regions/columbia/tidal.toml:706`: half_m = 45        # narrow Sauvie Island tidal creek corridor half-width, m (ref:ncei_cudem)
-- `regions/columbia/tidal.toml:708`: top = 6.0          # Sauvie Island bankfull levee/roadway bench on NAVD88, m (ref:ncei_cudem)
-- `regions/columbia/tidal.toml:709`: bed_max = 0.6      # surveyed USACE Section 1135 Dairy Creek thalweg invert ceiling on NAVD88, m (ref:ncei_cudem)
-- `regions/columbia/tidal.toml:752`: bed_max = -2.2     # maximum accepted thalweg invert rejecting SR-14 bridge deck, m (ref:ncei_cudem)
-- `regions/columbia/tidal.toml:825`: bed_max = -2.5     # maximum accepted thalweg invert rejecting bridge decks and unpenetrated subaerial LiDAR water-surface flats, m (ref:ncei_cudem)
-- `regions/columbia/tidal.toml:836`: area_m2 = 40334795   # 44.0 km2 Baker Bay total footprint less 3.602 km2 Ilwaco/Chinook channel fairways = 40.398 km2 net intertidal flat (ref:ncei_cudem)
-- `regions/columbia/tidal.toml:837`: bed = 0.8            # upper intertidal Sand Island/Ilwaco mudflat elevation on NAVD88, m (ref:ncei_cudem)
-- `regions/columbia/tidal.toml:844`: area_m2 = 13486719   # 19.5 km2 Youngs Bay total footprint less 6.240 km2 Youngs/Lewis-Clark channel fairways = 13.260 km2 net intertidal flat (ref:ncei_cudem)
-- `regions/columbia/tidal.toml:845`: bed = 0.8            # upper intertidal Youngs Bay mudflat elevation on NAVD88, m (ref:ncei_cudem)
-- `regions/columbia/tidal.toml:852`: area_m2 = 12201549   # 13.0 km2 Sauvie Island Sturgeon Lake less 0.798 km2 Gilbert & surveyed Dairy Creek fairways = 12.202 km2 net (ref:ncei_cudem)
-- `regions/columbia/tidal.toml:853`: bed = 0.2            # shallow tidal floodplain lake bed on NAVD88, m (ref:ncei_cudem)
-- `regions/columbia/tidal.toml:879`: width_m = 14.0          # reopened Nov 2018 USACE Section 1135 Dairy Creek bridge throat width, m (ref:ncei_cudem)
-- `regions/columbia/tidal.toml:880`: sill = 0.2              # restored Dairy Creek channel invert under Reeder Road bridge on NAVD88, m (ref:ncei_cudem)
-- `regions/columbia/tidal.toml:881`: height_m = 5.5          # full clear-span opening height to Reeder Road low chord, m (ref:ncei_cudem)
-- `regions/columbia/tidal.toml:885`: pipe_sill = 0.3         # historical Reeder Road culvert invert on NAVD88, m (ref:ncei_cudem)
-- `regions/columbia/tidal.toml:888`: overtop_width_m = 45.0  # low-lying Reeder Road embankment overtopping weir crest length across swale, m (ref:ncei_cudem)
-- `regions/columbia/tidal.toml:889`: overtop_sill = 6.7      # Reeder Road roadway crown elevation (~22 ft NAVD88) overtopped in extreme floods, m (ref:ncei_cudem)
+- `regions/columbia/tidal.toml:359`: bed_max = -2.2     # maximum accepted thalweg invert for Ilwaco/Sand Island boat channel without overlapping main Columbia fairway, m (ref:ncei_cudem)
+- `regions/columbia/tidal.toml:369`: bed_max = -2.2     # maximum accepted thalweg invert rejecting US-101 bridge deck and tide-gate LiDAR flat, m (ref:ncei_cudem)
+- `regions/columbia/tidal.toml:381`: bed_max = -2.2     # maximum accepted thalweg invert rejecting Warrenton bridge decks, m (ref:ncei_cudem)
+- `regions/columbia/tidal.toml:392`: bed_max = -2.2     # maximum accepted thalweg invert across US-101 New Youngs Bay Bridge throat without overlapping Desdemona shipping channel, m (ref:ncei_cudem)
+- `regions/columbia/tidal.toml:403`: bed_max = -2.2     # maximum accepted thalweg invert rejecting Youngs River Falls head flat and bridge deck, m (ref:ncei_cudem)
+- `regions/columbia/tidal.toml:414`: bed_max = -2.2     # maximum accepted thalweg invert rejecting bridge deck transects, m (ref:ncei_cudem)
+- `regions/columbia/tidal.toml:569`: bed_max = -2.2     # maximum accepted thalweg invert rejecting slough road crossings, m (ref:ncei_cudem)
+- `regions/columbia/tidal.toml:591`: bed_max = -2.2     # maximum accepted thalweg invert rejecting Kelso/Longview highway bridges, m (ref:ncei_cudem)
+- `regions/columbia/tidal.toml:655`: bed_max = -2.2     # maximum accepted thalweg invert rejecting unpenetrated subaerial LiDAR water surface, m (ref:ncei_cudem)
+- `regions/columbia/tidal.toml:667`: bed_max = -2.2     # maximum accepted thalweg invert rejecting bridge crossings, m (ref:ncei_cudem)
+- `regions/columbia/tidal.toml:679`: bed_max = -2.2     # maximum accepted thalweg invert rejecting bridge crossings, m (ref:ncei_cudem)
+- `regions/columbia/tidal.toml:691`: bed_max = -2.2     # maximum accepted thalweg invert rejecting SR-501 Erwin O. Rieger Memorial Hwy bridge deck, m (ref:ncei_cudem)
+- `regions/columbia/tidal.toml:712`: half_m = 45        # narrow Sauvie Island tidal creek corridor half-width, m (ref:ncei_cudem)
+- `regions/columbia/tidal.toml:714`: top = 6.0          # Sauvie Island bankfull levee/roadway bench on NAVD88, m (ref:ncei_cudem)
+- `regions/columbia/tidal.toml:715`: bed_max = 0.6      # surveyed USACE Section 1135 Dairy Creek thalweg invert ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/columbia/tidal.toml:758`: bed_max = -2.2     # maximum accepted thalweg invert rejecting SR-14 bridge deck, m (ref:ncei_cudem)
+- `regions/columbia/tidal.toml:831`: bed_max = -2.5     # maximum accepted thalweg invert rejecting bridge decks and unpenetrated subaerial LiDAR water-surface flats, m (ref:ncei_cudem)
+- `regions/columbia/tidal.toml:842`: area_m2 = 40334795   # 44.0 km2 Baker Bay total footprint less 3.602 km2 Ilwaco/Chinook channel fairways = 40.398 km2 net intertidal flat (ref:ncei_cudem)
+- `regions/columbia/tidal.toml:843`: bed = 0.8            # upper intertidal Sand Island/Ilwaco mudflat elevation on NAVD88, m (ref:ncei_cudem)
+- `regions/columbia/tidal.toml:850`: area_m2 = 13486719   # 19.5 km2 Youngs Bay total footprint less 6.240 km2 Youngs/Lewis-Clark channel fairways = 13.260 km2 net intertidal flat (ref:ncei_cudem)
+- `regions/columbia/tidal.toml:851`: bed = 0.8            # upper intertidal Youngs Bay mudflat elevation on NAVD88, m (ref:ncei_cudem)
+- `regions/columbia/tidal.toml:858`: area_m2 = 12201549   # 13.0 km2 Sauvie Island Sturgeon Lake less 0.798 km2 Gilbert & surveyed Dairy Creek fairways = 12.202 km2 net (ref:ncei_cudem)
+- `regions/columbia/tidal.toml:859`: bed = 0.2            # shallow tidal floodplain lake bed on NAVD88, m (ref:ncei_cudem)
+- `regions/columbia/tidal.toml:885`: width_m = 14.0          # reopened Nov 2018 USACE Section 1135 Dairy Creek bridge throat width, m (ref:ncei_cudem)
+- `regions/columbia/tidal.toml:886`: sill = 0.2              # restored Dairy Creek channel invert under Reeder Road bridge on NAVD88, m (ref:ncei_cudem)
+- `regions/columbia/tidal.toml:887`: height_m = 5.5          # full clear-span opening height to Reeder Road low chord, m (ref:ncei_cudem)
+- `regions/columbia/tidal.toml:891`: pipe_sill = 0.3         # historical Reeder Road culvert invert on NAVD88, m (ref:ncei_cudem)
+- `regions/columbia/tidal.toml:894`: overtop_width_m = 45.0  # low-lying Reeder Road embankment overtopping weir crest length across swale, m (ref:ncei_cudem)
+- `regions/columbia/tidal.toml:895`: overtop_sill = 6.7      # Reeder Road roadway crown elevation (~22 ft NAVD88) overtopped in extreme floods, m (ref:ncei_cudem)
 - `regions/ny-harbor/blocks/tidal.toml:18`: network = { file = "tidal.toml", at = "network", source = ["ref:nhd", "ref:ncei_cudem"] }
 - `regions/ny-harbor/blocks/tidal.toml:19`: sections = { file = "tidal.json", source = "ref:ncei_cudem", note = "each channel's line and cross-sections, built by fdmr_runner.network_build" }
 - `regions/ny-harbor/flood_stages.toml:5`: tidal = { datum = "NAVD88", source = "ref:ncei_cudem" }
 - `regions/ny-harbor/region.toml:8`: 1/9 arc-second CUDEM topobathymetry on NAVD88 (ref:ncei_cudem), NOAA CO-OPS tide
 - `regions/ny-harbor/tidal.toml:4`: 1/9 arc-second topobathymetry (ref:ncei_cudem; NAVD88) and USGS NHD / navigational
 - `regions/ny-harbor/tidal.toml:36`: bed_max = -2.5     # maximum accepted thalweg invert rejecting highway bridge decks and unpenetrated LiDAR water-surface returns, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:236`: half_m = 3200      # wide Lower NY Bay entrance transect, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:237`: top = 4.5          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:245`: half_m = 900       # Rockaway Inlet throat half-width, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:246`: top = 4.2          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:254`: half_m = 3500      # open Raritan Bay half-width, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:255`: top = 4.5          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:263`: half_m = 2600      # western Raritan Bay half-width, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:264`: top = 4.5          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:272`: half_m = 350       # tidal Raritan channel half-width, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:273`: top = 5.0          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:283`: half_m = 1400      # Verrazzano-Narrows strait half-width, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:284`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:292`: half_m = 2200      # Upper Bay main anchorage half-width, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:293`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:301`: half_m = 1100      # Upper Bay north of Governors Island, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:302`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:310`: half_m = 420       # Buttermilk Channel east of Governors Island, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:312`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:322`: half_m = 400       # Kill Van Kull half-width, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:324`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:332`: half_m = 450       # southern Arthur Kill half-width, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:334`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:342`: half_m = 400       # northern Arthur Kill half-width, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:344`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:353`: half_m = 450       # Shooters Island channel half-width, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:355`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:363`: half_m = 950       # Newark Bay shipping fairway half-width, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:364`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:372`: half_m = 900       # northern Newark Bay fairway half-width, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:373`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:381`: half_m = 250       # tidal Passaic River half-width, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:383`: top = 5.2          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:392`: half_m = 300       # tidal Hackensack River half-width, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:394`: top = 5.0          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:405`: half_m = 450       # lower East River half-width, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:407`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:416`: half_m = 450       # East River half-width, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:418`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:427`: half_m = 500       # East River half-width, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:429`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:438`: half_m = 480       # Hell Gate half-width, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:440`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:448`: half_m = 850       # upper East River / Rikers channel half-width, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:450`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:458`: half_m = 180       # tidal Bronx River estuary half-width, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:460`: top = 5.0          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:469`: half_m = 1300      # Throgs Neck to Stepping Stones / Kings Point half-width, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:470`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:479`: half_m = 180       # narrow Harlem River bulkhead half-width, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:481`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:490`: half_m = 180       # narrow Spuyten Duyvil cut half-width, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:492`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:501`: half_m = 1100      # Lower Hudson along Manhattan & Palisades, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:502`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:511`: half_m = 2600      # wide Tappan Zee / Haverstraw Bay half-width, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:512`: top = 5.0          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:521`: half_m = 1400      # Hudson Highlands half-width, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:522`: top = 5.2          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:531`: half_m = 1200      # mid-Hudson half-width, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:532`: top = 5.5          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:542`: half_m = 650       # eastern navigation channel half-width, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:543`: top = 5.5          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:553`: half_m = 380       # western side-channel half-width, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:554`: top = 5.5          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:564`: half_m = 950       # upper-mid Hudson half-width, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:565`: top = 5.6          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:575`: half_m = 850       # upper Hudson half-width, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:576`: top = 5.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:586`: half_m = 520       # main navigation channel half-width, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:587`: top = 6.2          # upper Hudson freshet ceiling on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:597`: half_m = 240       # Schodack side-channel half-width, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:598`: top = 6.2          # upper Hudson freshet ceiling on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:608`: half_m = 500       # Port of Albany approach half-width, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:609`: top = 6.4          # upper Hudson freshet ceiling on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:619`: half_m = 420       # upper Hudson half-width through Albany & Troy, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:620`: top = 6.5          # upper Hudson freshet bankfull ceiling on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:628`: area_m2 = 36261000   # 51.0 km2 open Jamaica Bay water less 14.739 km2 Rockaway Inlet fairway = 36.261 km2 net (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:629`: bed = -2.4           # mean intertidal/subtidal lagoon bed on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:636`: area_m2 = 5630000    # 15.8 km2 Newark Bay + port slips less 10.170 km2 modeled fairway = 5.630 km2 net (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:637`: bed = -3.8           # lateral shoal & slip mean bed on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:645`: bed = -0.9           # shallow tidal marsh/creek bed on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:652`: area_m2 = 7400000    # net lateral pier basins and Gowanus/Morris Canal slips off Upper Bay, m2 (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:653`: bed = -5.5           # dredged harbor basin mean bed on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:660`: area_m2 = 9503200    # 14.400 km2 Upper East River + Flushing/Bowery/Newtown complex less 4.897 km2 Rikers fairway, m2 (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:661`: bed = -2.8           # surveyed Flushing & Bowery Bay subtidal mudflat mean bed on NAVD88, m (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:669`: area_m2 = 26400000   # 58.6 km2 open Tappan Zee + Haverstraw + Croton Bay sheet less 32.2 km2 modeled fairway = 26.4 km2 net (ref:ncei_cudem)
-- `regions/ny-harbor/tidal.toml:670`: bed = -3.4           # surveyed Tappan Zee / Haverstraw lateral bay sheet mean bed on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:239`: half_m = 3200      # wide Lower NY Bay entrance transect, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:240`: top = 4.5          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:248`: half_m = 900       # Rockaway Inlet throat half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:249`: top = 4.2          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:258`: half_m = 3500      # open Raritan Bay half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:259`: top = 4.5          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:268`: half_m = 2600      # western Raritan Bay half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:269`: top = 4.5          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:277`: half_m = 350       # tidal Raritan channel half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:278`: top = 5.0          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:288`: half_m = 1400      # Verrazzano-Narrows strait half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:289`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:297`: half_m = 2200      # Upper Bay main anchorage half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:298`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:306`: half_m = 1100      # Upper Bay north of Governors Island, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:307`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:315`: half_m = 420       # Buttermilk Channel east of Governors Island, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:317`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:327`: half_m = 400       # Kill Van Kull half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:329`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:337`: half_m = 450       # southern Arthur Kill half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:339`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:347`: half_m = 400       # northern Arthur Kill half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:349`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:358`: half_m = 450       # Shooters Island channel half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:360`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:368`: half_m = 950       # Newark Bay shipping fairway half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:369`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:377`: half_m = 900       # northern Newark Bay fairway half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:378`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:386`: half_m = 250       # tidal Passaic River half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:388`: top = 5.2          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:397`: half_m = 300       # tidal Hackensack River half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:399`: top = 5.0          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:410`: half_m = 450       # lower East River half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:412`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:421`: half_m = 450       # East River half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:423`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:432`: half_m = 500       # East River half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:434`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:443`: half_m = 480       # Hell Gate half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:445`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:453`: half_m = 850       # upper East River / Rikers channel half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:455`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:463`: half_m = 180       # tidal Bronx River estuary half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:465`: top = 5.0          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:474`: half_m = 1300      # Throgs Neck to Stepping Stones / Kings Point half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:475`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:484`: half_m = 180       # narrow Harlem River bulkhead half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:486`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:495`: half_m = 180       # narrow Spuyten Duyvil cut half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:497`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:506`: half_m = 1100      # Lower Hudson along Manhattan & Palisades, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:507`: top = 4.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:516`: half_m = 2600      # wide Tappan Zee / Haverstraw Bay half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:517`: top = 5.0          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:526`: half_m = 1400      # Hudson Highlands half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:527`: top = 5.2          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:536`: half_m = 1200      # mid-Hudson half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:537`: top = 5.5          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:547`: half_m = 650       # eastern navigation channel half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:548`: top = 5.5          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:558`: half_m = 380       # western side-channel half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:559`: top = 5.5          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:569`: half_m = 950       # upper-mid Hudson half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:570`: top = 5.6          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:580`: half_m = 850       # upper Hudson half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:581`: top = 5.8          # bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:591`: half_m = 520       # main navigation channel half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:592`: top = 6.2          # upper Hudson freshet ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:602`: half_m = 240       # Schodack side-channel half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:603`: top = 6.2          # upper Hudson freshet ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:613`: half_m = 500       # Port of Albany approach half-width, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:614`: top = 6.4          # upper Hudson freshet ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:624`: half_m = 420       # upper Hudson half-width through Albany & Troy, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:625`: top = 6.5          # upper Hudson freshet bankfull ceiling on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:633`: area_m2 = 36261000   # 51.0 km2 open Jamaica Bay water less 14.739 km2 Rockaway Inlet fairway = 36.261 km2 net (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:634`: bed = -2.4           # mean intertidal/subtidal lagoon bed on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:641`: area_m2 = 5630000    # 15.8 km2 Newark Bay + port slips less 10.170 km2 modeled fairway = 5.630 km2 net (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:642`: bed = -3.8           # lateral shoal & slip mean bed on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:650`: bed = -0.9           # shallow tidal marsh/creek bed on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:657`: area_m2 = 7400000    # net lateral pier basins and Gowanus/Morris Canal slips off Upper Bay, m2 (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:658`: bed = -5.5           # dredged harbor basin mean bed on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:665`: area_m2 = 9503200    # 14.400 km2 Upper East River + Flushing/Bowery/Newtown complex less 4.897 km2 Rikers fairway, m2 (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:666`: bed = -2.8           # surveyed Flushing & Bowery Bay subtidal mudflat mean bed on NAVD88, m (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:674`: area_m2 = 26400000   # 58.6 km2 open Tappan Zee + Haverstraw + Croton Bay sheet less 32.2 km2 modeled fairway = 26.4 km2 net (ref:ncei_cudem)
+- `regions/ny-harbor/tidal.toml:675`: bed = -3.4           # surveyed Tappan Zee / Haverstraw lateral bay sheet mean bed on NAVD88, m (ref:ncei_cudem)
 - `regions/puget-sound/blocks/tidal.toml:19`: network = { file = "tidal.toml", at = "network", source = ["ref:nhd", "ref:ncei_cudem"] }
 - `regions/puget-sound/blocks/tidal.toml:20`: sections = { file = "tidal.json", source = ["ref:ncei_cudem", "ref:fischer1968_pp582a"] }
 - `regions/puget-sound/flood_stages.toml:2`: tidal = { datum = "NAVD88", source = "ref:ncei_cudem" }
@@ -4260,6 +4261,8 @@ Used in:
 
 - `docs/regions/columbia.md:37`: Nine are live in the box from 45.4 to 46.4 N and 124.2 to 121.9 W (ref:noaa_coops; datums from ref:noaa_coops_mdapi). All report water level every 6 minutes, all have harmonic predictions (37 constitu
 - `python/fdmr_adapters/noaa_tides.py:22`: References: ref:noaa_coops (references.toml).
+- `regions/humboldt-bay/blocks/tidal.toml:17`: network = { file = "tidal.toml", at = "network", source = "ref:noaa_coops" }
+- `regions/humboldt-bay/flood_stages.toml:2`: tidal = { datum = "NAVD", source = "ref:noaa_coops" }
 - `regions/ny-harbor/region.toml:11`: (8518979) held out as interior checks (ref:noaa_coops), and USGS live river inflows
 - `regions/ny-harbor/region.toml:75`: Sea boundaries and interior check tide stations (NOAA CO-OPS on NAVD88, ref:noaa_coops) ----
 - `regions/ny-harbor/tidal.toml:6`: Sandy Hook (8531680) and Kings Point (8516945) (ref:noaa_coops) and USGS live
@@ -4756,7 +4759,7 @@ Checked: Crossref record of the DOI, 26 Nov 2026
 Used in:
 
 - `python/fdmr_plugins/fvcom/mesh.py:461`: OKUBO = 0.0103  # Okubo's K = 0.0103 L^1.15, cm2/s with L in cm (Okubo 1971, ref:okubo1971)
-- `ui/src/compute/worker.ts:90`: K = 0.0103 L^1.15 (cgs), median 0.34 m²/s (Okubo 1971, Deep-Sea Research 18: 789-802; ref:okubo1971);
+- `ui/src/compute/worker.ts:91`: K = 0.0103 L^1.15 (cgs), median 0.34 m²/s (Okubo 1971, Deep-Sea Research 18: 789-802; ref:okubo1971);
 
 ## oltmann1998dye
 
@@ -4803,7 +4806,7 @@ Used in:
 - `regions/rhine-meuse/region.toml:83`: gauge): this reach's line is OpenStreetMap's main stream instead (ref:osm;
 - `regions/rhine-meuse/region.toml:176`: weirs, so this line is OpenStreetMap's main stream (ref:osm; ODbL, so its .json
 - `regions/sf-bay-delta/bay.toml:112`: OpenStreetMap (ref:osm; © OpenStreetMap contributors, ODbL), simplified to
-- `regions/sf-bay-delta/dsm2.toml:627`: hand from the map sources there, 28 Nov 2026: OpenStreetMap elements (ref:osm)
+- `regions/sf-bay-delta/dsm2.toml:630`: hand from the map sources there, 28 Nov 2026: OpenStreetMap elements (ref:osm)
 - `regions/sf-bay-delta/marsh.toml:12`: ref:osm), each of at least `min_km2`. Within each, its tidal ground: the
 - `tools/seabed.py:22`: Which pixels are water comes from the basemap's own OpenStreetMap water (ref:osm; the
 - `tools/validation/gate_coastal_intake/evidence/reference-snapshots/regions/sf-bay-delta/bay.toml:112`: OpenStreetMap (ref:osm; © OpenStreetMap contributors, ODbL), simplified to
@@ -4834,6 +4837,10 @@ Checked: Published exchange flux, sill depths, and salinity contrast (~17.6 vs ~
 Used in:
 
 - `docs/release-2.0.0.md:15`: Region `#9` · Istanbul, the Bosporus & Golden Horn (`regions/bosporus/`):** `10` junctions, `9` channels, `1` lateral embayment pool (`buyukdere-bay`), Open-Meteo Marine steric sea-level + datum-offse
+- `regions/bosporus/blocks/tidal.toml:17`: network = { file = "tidal.toml", at = "network", source = "ref:ozsoy2001_bosporus" }
+- `regions/bosporus/blocks/tidal.toml:18`: sections = { file = "tidal.json", source = "ref:ozsoy2001_bosporus" }
+- `regions/bosporus/bosporus_2layer.toml:1`: Opt-in two-layer hydraulic-control exchange block for the Bosporus Strait (ref:ozsoy2001_bosporus).
+- `regions/bosporus/flood_stages.toml:2`: tidal = { datum = "MSL", source = "ref:ozsoy2001_bosporus" }
 
 ## paalvast2016kier
 
@@ -4900,7 +4907,7 @@ Used in:
 - `regions/rhine-meuse/biofilters.toml:52`: Pseudofeces suspended-sediment threshold, mg/L (ref:partheniades1965).
 - `regions/sf-bay-delta/biofilters.toml:16`: Scour/burial bed-shear ceiling above which unconsolidated clam beds wash out, Pa (ref:partheniades1965).
 - `regions/sf-bay-delta/biofilters.toml:74`: Sand/silt bed-shear scour ceiling, Pa (ref:partheniades1965).
-- `regions/sf-bay-delta/dsm2.toml:829`: in Partheniades' form (ref:partheniades1965)
+- `regions/sf-bay-delta/dsm2.toml:832`: in Partheniades' form (ref:partheniades1965)
 - `runner/dsm2/gtm-sediment.patch:25`: (Partheniades: M (tau_b / tau_ce - 1), ref:partheniades1965) takes no more than is there. This is
 
 ## patankar1980
@@ -5464,7 +5471,7 @@ Used in:
 
 - `python/fdmr_plugins/registry.py:162`: "Schlichting et al. 2023 (ref:schlichting2023)",
 - `python/fdmr_plugins/transport/__init__.py:68`: as Schlichting et al. 2023, ref:schlichting2023). It closes to rounding. A
-- `python/fdmr_plugins/transport/__init__.py:322`: Schlichting et al. 2023 do it online, ref:schlichting2023). The scheme's own mixing in a cell
+- `python/fdmr_plugins/transport/__init__.py:325`: Schlichting et al. 2023 do it online, ref:schlichting2023). The scheme's own mixing in a cell
 - `tools/validation/transport/README.md:331`: ref:burchard2008; online, as Schlichting et al. 2023 found more reliable than offline residuals, ref:schlichting2023):
 
 ## schmalz2014
@@ -5494,7 +5501,7 @@ Used in:
 
 - `python/fdmr_plugins/registry.py:841`: "critical stress rising as the bed erodes (Schoellhamer et al. 2017, ref:schoellhamer2017, p. 807)",
 - `regions/sf-bay-delta/blocks/delta.toml:36`: sediment = { file = "dsm2.toml", at = "sediment.scalars", source = ["ref:achete2015", "ref:schoellhamer2017"] }
-- `regions/sf-bay-delta/dsm2.toml:845`: (ref:schoellhamer2017, Table 3: 0.14 Pa at Franks Tract, 15 cores; 0.11 Pa
+- `regions/sf-bay-delta/dsm2.toml:848`: (ref:schoellhamer2017, Table 3: 0.14 Pa at Franks Tract, 15 cores; 0.11 Pa
 
 ## usgs_sfbay_wq
 
@@ -5563,13 +5570,13 @@ Checked: USGS Publications Warehouse record and water-budget tables verified, 10
 Used in:
 
 - `docs/regions/columbia.md:402`: the region, its network and its Willamette reach, expanded from 10 channels to 34 channels in 1.5.0 (braided Grays Bay/Oneida and Puget Island/Cathlamet splits, NHD Multnomah Channel confined to its C
-- `regions/columbia/tidal.toml:285`: id = "vancouver-lake"   # Vancouver Lake interior (10.5 km2 lake, ref:usgs_sir2014_5201)
-- `regions/columbia/tidal.toml:293`: inflow = { source = "usgs", site = "14211550", scale = 0.42 }   # 72 km2 Burnt Bridge vs 138 km2 urban neighbor Johnson Creek (ref:usgs_sir2014_5201)
-- `regions/columbia/tidal.toml:860`: area_m2 = 7607791    # 10.5 km2 USGS SIR 2014-5201 lake surface less 2.892 km2 channel footprint = 7.608 km2 net (ref:usgs_sir2014_5201)
-- `regions/columbia/tidal.toml:861`: bed = 0.3            # shallow ~1.2-1.5 m Vancouver Lake bed on NAVD88, m (ref:usgs_sir2014_5201)
-- `regions/columbia/tidal.toml:869`: width_m = 3.66       # two 1.83-m (6-ft) diameter tide-gated culverts from Columbia into Vancouver Lake, m (ref:usgs_sir2014_5201)
-- `regions/columbia/tidal.toml:870`: sill = -0.5          # culvert invert elevation on NAVD88, m (ref:usgs_sir2014_5201)
-- `regions/columbia/tidal.toml:871`: height_m = 1.83      # culvert barrel vertical opening, m (ref:usgs_sir2014_5201)
+- `regions/columbia/tidal.toml:287`: id = "vancouver-lake"   # Vancouver Lake interior (10.5 km2 lake, ref:usgs_sir2014_5201)
+- `regions/columbia/tidal.toml:295`: inflow = { source = "usgs", site = "14211550", scale = 0.42 }   # 72 km2 Burnt Bridge vs 138 km2 urban neighbor Johnson Creek (ref:usgs_sir2014_5201)
+- `regions/columbia/tidal.toml:866`: area_m2 = 7607791    # 10.5 km2 USGS SIR 2014-5201 lake surface less 2.892 km2 channel footprint = 7.608 km2 net (ref:usgs_sir2014_5201)
+- `regions/columbia/tidal.toml:867`: bed = 0.3            # shallow ~1.2-1.5 m Vancouver Lake bed on NAVD88, m (ref:usgs_sir2014_5201)
+- `regions/columbia/tidal.toml:875`: width_m = 3.66       # two 1.83-m (6-ft) diameter tide-gated culverts from Columbia into Vancouver Lake, m (ref:usgs_sir2014_5201)
+- `regions/columbia/tidal.toml:876`: sill = -0.5          # culvert invert elevation on NAVD88, m (ref:usgs_sir2014_5201)
+- `regions/columbia/tidal.toml:877`: height_m = 1.83      # culvert barrel vertical opening, m (ref:usgs_sir2014_5201)
 
 ## shepard1968
 
@@ -5714,7 +5721,7 @@ Used in:
 - `python/fdmr_plugins/registry.py:158`: "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); implicit upwind cells, Patankar 1980 "
 - `python/fdmr_plugins/transport/__init__.py:23`: form of Sweby 1984, ref:sweby1984). The limiter keeps the scheme from
 - `ui/public/lab-notebook/index.html:7`: <main><section class="nb-tracks-bar" aria-label="Science tracks"><a class="nb-tcard" href="#track-overview" data-track="overview"><div class="nb-tcard-top"><span class="nb-tcard-name">Start here: Synt
-- `ui/public/lab-notebook/minmod-tvd-delta-excursion-rotterdam-lekhaven-p95-and-wind-portability-c88-c91-20261209.html:7`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-delta">← Lab workbench (152)</a><h3>On this page</h3><ul><l
+- `ui/public/lab-notebook/minmod-tvd-delta-excursion-rotterdam-lekhaven-p95-and-wind-portability-c88-c91-20261209.html:7`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-delta">← Lab workbench (153)</a><h3>On this page</h3><ul><l
 
 ## sweet2018htf
 
@@ -5830,7 +5837,7 @@ Checked: Crossref record of the DOI, 29 Nov 2026
 Used in:
 
 - `crates/fdmr-compute/src/backtrace.rs:9`: are (Anderson 1982, ref:anderson1982; Thomson 1987, ref:thomson1987;
-- `crates/fdmr-compute/src/mesh/mod.rs:1367`: ref:thomson1987; backward-time dispersion models, Flesch, Wilson and
+- `crates/fdmr-compute/src/mesh/mod.rs:1370`: ref:thomson1987; backward-time dispersion models, Flesch, Wilson and
 - `python/fdmr_plugins/registry.py:291`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
 - `python/fdmr_plugins/registry.py:379`: "ref:anderson1982; Thomson 1987, ref:thomson1987; Flesch, Wilson and Yee 1995, ref:flesch1995)",
 
@@ -5885,6 +5892,7 @@ Checked: USACE Mississippi Valley Division 2011 flood record verified, 18 Dec 20
 Used in:
 
 - `docs/release-2.0.0.md:14`: Region `#8` · Lower Mississippi–Atchafalaya Delta (`regions/mississippi-atchafalaya/`):** `19` junctions, `18` channels, `2` pools (`lake-pontchartrain`, `atchafalaya-swamp-lakes`), Old River `70/30`
+- `regions/mississippi-atchafalaya/blocks/tidal.toml:18`: sections = { file = "tidal.json", source = "ref:usace_oldriver_2011" }
 
 ## usace_skipanon
 
@@ -5896,7 +5904,7 @@ Checked: Project location and mouth alignment verified, 10 Dec 2026
 
 Used in:
 
-- `regions/columbia/tidal.toml:225`: id = "warrenton-mouth"   # Columbia mainstem off Warrenton where Skipanon enters directly (ref:usace_skipanon)
+- `regions/columbia/tidal.toml:227`: id = "warrenton-mouth"   # Columbia mainstem off Warrenton where Skipanon enters directly (ref:usace_skipanon)
 
 ## usace_fcr
 
@@ -5978,13 +5986,13 @@ Used in:
 - `regions/columbia/tidal.toml:6`: Lines: the USGS's NHD flowlines by name (ref:nhd; public domain), each
 - `regions/ny-harbor/blocks/tidal.toml:18`: network = { file = "tidal.toml", at = "network", source = ["ref:nhd", "ref:ncei_cudem"] }
 - `regions/ny-harbor/tidal.toml:5`: thalweg fairways (ref:nhd), driven by NOAA CO-OPS tide gauges on NAVD88 at
-- `regions/ny-harbor/tidal.toml:644`: area_m2 = 8200000    # net tidal open water and creek prism in Hackensack Meadowlands, m2 (ref:nhd)
+- `regions/ny-harbor/tidal.toml:649`: area_m2 = 8200000    # net tidal open water and creek prism in Hackensack Meadowlands, m2 (ref:nhd)
 - `regions/puget-sound/blocks/tidal.toml:19`: network = { file = "tidal.toml", at = "network", source = ["ref:nhd", "ref:ncei_cudem"] }
 - `regions/sf-bay-delta/blocks/canals.toml:19`: lines = { file = "canals.json", source = ["ref:dwr_i17_swp", "ref:nhd"] }
 - `regions/sf-bay-delta/blocks/yolo.toml:22`: line = { file = "yolo.json", source = "ref:nhd" }
 - `regions/sf-bay-delta/canals.toml:13`: nhd: USGS National Hydrography Dataset, flowlines (ref:nhd; public domain),
-- `regions/sf-bay-delta/dsm2.toml:620`: 2026; ref:nhd).
-- `regions/sf-bay-delta/dsm2.toml:628`: or the NHD waterbody holding a point (ref:nhd). The tool prints each one's
+- `regions/sf-bay-delta/dsm2.toml:623`: 2026; ref:nhd).
+- `regions/sf-bay-delta/dsm2.toml:631`: or the NHD waterbody holding a point (ref:nhd). The tool prints each one's
 - `tools/validation/breach_sites/README.md:10`: The network's water:** USGS NHD High Resolution's open water (ref:nhd), the pieces within 50 m of DWR's channel lines (ref:dwr2026dsm2grid; `fdmr_plugins.flooded.network_water`), as the flooded ground
 - `tools/validation/breach_sites/hypsometry.py:5`: 3.3 m), the network's water from USGS NHD High Resolution (ref:nhd), the
 - `tools/validation/flooded_ground/README.md:24`: The network's water (#164):** the open water USGS NHD High Resolution draws as outlines (ref:nhd; rivers, canals, bays, lakes, reservoirs; not its inundation areas or marshes), the pieces of it lying
@@ -6106,6 +6114,8 @@ Used in:
 - `regions/columbia/blocks/willamette.toml:23`: gauges = { file = "region.toml", at = "gauges[reach=willamette]", source = "ref:usgs_waterdata" }
 - `regions/columbia/fishing.toml:12`: status = "Joint WDFW/ODFW Compact seasons set by zone and in-season emergency action (Buoy 10 vs Tongue Point-to-Warrior Rock vs upstream; verify daily compact notices before retaining fish, ref:usgs_
 - `regions/columbia/region.toml:74`: Gauges (USGS site numbers, live on 30 Nov 2026; ref:usgs_waterdata).
+- `regions/mississippi-atchafalaya/blocks/tidal.toml:17`: network = { file = "tidal.toml", at = "network", source = "ref:usgs_waterdata" }
+- `regions/mississippi-atchafalaya/flood_stages.toml:2`: tidal = { datum = "NAVD", source = "ref:usgs_waterdata" }
 - `regions/ny-harbor/blocks/passaic.toml:24`: gauges = { file = "region.toml", at = "gauges[reach=passaic]", source = "ref:usgs_waterdata" }
 - `regions/ny-harbor/fishing.toml:7`: status = "NYSDEC & NJDEP slot-size and seasonal rules apply (Hudson River north of George Washington Bridge has distinct spring slot/season and circle-hook bait rules; verify NYSDEC/NJDEP marine & Hud
 - `regions/ny-harbor/region.toml:14`: Bronx River (01302020) (ref:usgs_waterdata).
@@ -6213,7 +6223,7 @@ Checked: Crossref record of the DOI (title, authors, journal, volume, issue, pag
 Used in:
 
 - `crates/fdmr-math/src/fate.rs:309`: `ref:ullrich2001`; Guimaraes et al. 2000, `ref:guimaraes2000`).
-- `crates/fdmr-py/src/lib.rs:2746`: `(water_temp_c, do_mg_l, dt_s)` (`#278`, `ref:ullrich2001`, `ref:guimaraes2000`).
+- `crates/fdmr-py/src/lib.rs:2775`: `(water_temp_c, do_mg_l, dt_s)` (`#278`, `ref:ullrich2001`, `ref:guimaraes2000`).
 - `python/fdmr_plugins/biology/biofilters.py:22`: `Hg -> MeHg` methylation export (`#278`, ref:ullrich2001, ref:guimaraes2000).
 - `python/fdmr_plugins/biology/biofilters.py:240`: below 2 mg O2/L (ref:ullrich2001, ref:guimaraes2000).
 - `python/fdmr_plugins/registry.py:446`: "(ref:epa2001mehg), the share methylated from the region or anaerobic hypoxia transformation below 2 mg O2/L (#278, ref:ullrich2001, ref:guimaraes2000), and any stricter objective the region's; "
@@ -6239,7 +6249,7 @@ Used in:
 - `crates/fdmr-math/src/confluence.rs:35`: Bulk density (kg/m³) combining EOS-80 water density (`ref:unesco1981`) and
 - `crates/fdmr-math/src/layered.rs:22`: ref:unesco1981). A layer is pushed by the difference in pressure between
 - `crates/fdmr-math/src/layered.rs:148`: Seawater 1980 at zero pressure (UNESCO 1981, ref:unesco1981). It gives
-- `crates/fdmr-math/src/layered.rs:2387`: from EOS-80 (`ref:unesco1981`) plus suspended sediment, lateral exchange flow
+- `crates/fdmr-math/src/layered.rs:2501`: from EOS-80 (`ref:unesco1981`) plus suspended sediment, lateral exchange flow
 - `crates/fdmr-math/src/salinity.rs:4`: is the Practical Salinity Scale of 1978 (PSS-78; UNESCO 1981, ref:unesco1981), applied to
 - `crates/fdmr-math/src/salinity.rs:40`: 1-atm Equation of State water density `rho(S, T)` (kg/m³, UNESCO 1981 `ref:unesco1981`),
 - `docs/design/salt-wedge.md:131`: ρ_k: its density, from S_k by UNESCO's equation of state (ref:unesco1981).
@@ -6307,7 +6317,7 @@ Checked: Appendix C and 154.1045 read on eCFR, 29 Nov 2026
 
 Used in:
 
-- `crates/fdmr-math/src/fate.rs:753`: for its effective daily recovery capacity, ref:cfr33part154).
+- `crates/fdmr-math/src/fate.rs:757`: for its effective daily recovery capacity, ref:cfr33part154).
 - `python/fdmr_plugins/registry.py:459`: "effective daily recovery capacity (ref:cfr33part154)",
 - `regions/sf-bay-delta/places.toml:14`: skim_delay_h = { value = 6.0, source = "ref:cfr33part154" }
 - `substances/substances.toml:233`: (ref:cfr33part154, Appendix C 6.2.1). The default wait before they work is
@@ -6795,8 +6805,8 @@ Checked: Crossref record of the DOI (title, authors, volume, pages), 29 Nov 2026
 Used in:
 
 - `python/fdmr_plugins/registry.py:386`: "Wooster, Lee and Dietrich 1969 (ref:wooster1969)", "fdmr_runner.network_run salinity_from_chloride")],
-- `python/fdmr_runner/network_run.py:68`: KNUDSEN = 1.80655  # salinity per chlorinity, both g/kg (Wooster, Lee and Dietrich 1969, ref:wooster1969)
-- `python/fdmr_runner/network_run.py:73`: (ref:wooster1969), a litre of the water taken as a kilogram (at sea water's
+- `python/fdmr_runner/network_run.py:69`: KNUDSEN = 1.80655  # salinity per chlorinity, both g/kg (Wooster, Lee and Dietrich 1969, ref:wooster1969)
+- `python/fdmr_runner/network_run.py:74`: (ref:wooster1969), a litre of the water taken as a kilogram (at sea water's
 - `python/tests/test_network_run.py:21`: Standard sea water: chlorinity 19.374 g/kg is salinity 35.0 (Knudsen's relation, ref:wooster1969).
 
 ## wright2005
@@ -6810,7 +6820,7 @@ Checked: Crossref record of the DOI, 26 Nov 2026
 Used in:
 
 - `regions/sf-bay-delta/blocks/delta.toml:37`: sediment_inflows = { file = "dsm2.toml", at = "sediment.inflows", source = ["ref:wright2005", "ref:dwr2019ar"] }
-- `regions/sf-bay-delta/dsm2.toml:858`: Schoellhamer 2005, ref:wright2005, as cited by Achete et al. 2015, section
+- `regions/sf-bay-delta/dsm2.toml:861`: Schoellhamer 2005, ref:wright2005, as cited by Achete et al. 2015, section
 
 ## wu1982wind
 
@@ -6821,8 +6831,8 @@ Checked: Crossref record of the DOI; the abstract gives C10 = (0.8 + 0.065 U10) 
 Used in:
 
 - `crates/fdmr-math/src/layered.rs:38`: with the drag coefficient of Wu (1982, ref:wu1982wind), as the flooded
-- `crates/fdmr-math/src/layered.rs:405`: Optional Kraus-Turner / Kato-Phillips surface wind-mixing efficiency acting strictly across top interface `0-1` (`0.0` = disabled, `ref:wu1982wind`).
-- `crates/fdmr-math/src/layered.rs:612`: acting strictly across top interface `0-1` (`0.0` = disabled, `ref:wu1982wind`).
+- `crates/fdmr-math/src/layered.rs:411`: Optional Kraus-Turner / Kato-Phillips surface wind-mixing efficiency acting strictly across top interface `0-1` (`0.0` = disabled, `ref:wu1982wind`).
+- `crates/fdmr-math/src/layered.rs:698`: acting strictly across top interface `0-1` (`0.0` = disabled, `ref:wu1982wind`).
 - `crates/fdmr-math/src/shallow2d.rs:19`: drag coefficient of Wu (1982, ref:wu1982wind).
 - `crates/fdmr-math/src/thermal.rs:5`: `ref:wu1982wind`), with zero regional or calendar literals.
 - `crates/fdmr-math/src/thermal.rs:43`: Kraus–Turner surface wind-mixing efficiency coefficient (`ref:wu1982wind`, `#297`).
@@ -6832,7 +6842,7 @@ Used in:
 - `python/fdmr_plugins/temperature.py:7`: (ref:wu1982wind).
 - `python/fdmr_plugins/temperature.py:31`: KRAUS_TURNER_EFFICIENCY = 1.25  # Kraus-Turner surface wind-shear mixing efficiency (#297, ref:wu1982wind)
 - `tools/validation/solver/README.md:389`: The test.** Does a measured wind, or the drag of the tract's mapped weed, move the net flows round Franks Tract? The 2D block above already holds both terms, wind stress (ref:wu1982wind) and vegetatio
-- `ui/public/lab-notebook/carquinez-2x3-factorial-cudem-dam-thermal-and-rotterdam-wind-c83-c87-20261209.html:7`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-verification">← Lab workbench (152)</a><h3>On this page</h3
+- `ui/public/lab-notebook/carquinez-2x3-factorial-cudem-dam-thermal-and-rotterdam-wind-c83-c87-20261209.html:7`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-verification">← Lab workbench (153)</a><h3>On this page</h3
 - `ui/public/lab-notebook/index.html:7`: <main><section class="nb-tracks-bar" aria-label="Science tracks"><a class="nb-tcard" href="#track-overview" data-track="overview"><div class="nb-tcard-top"><span class="nb-tcard-name">Start here: Synt
 
 ## yang2019wedge

@@ -508,7 +508,7 @@ def publish_versions(region, region_dir: Path, cdir: Path, index: dict, given: d
             if r["id"] in own_ids and (native := r.get("native_inflow")):
                 name += f" · {native.capitalize()} boundary inflow"
                 about = (f"The expanded {native.capitalize()} channel ran dry. The trial solver and EC transport "
-                         "were rerun for the full window with the original DSM2 inflow at the junction. "
+                         "were rerun for the full window with the original inflow at the junction. "
                          "The upstream river stays separate.")
         kind = _version_series(vid, [r for r in reaches if r["id"] in own_ids])
         listed.append({"id": vid, "name": name, "about": about,

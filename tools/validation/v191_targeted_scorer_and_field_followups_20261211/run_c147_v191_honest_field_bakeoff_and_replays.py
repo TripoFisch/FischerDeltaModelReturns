@@ -48,7 +48,6 @@ import numpy as np
 REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT / "python"))
 
-from fdmr_plugins import layered as layered_plugin
 from fdmr_plugins import open_network
 from fdmr_plugins.river_routing.soil_deficit import (
     bridge_smap_latency_deficit,
@@ -59,7 +58,6 @@ from fdmr_runner.environment_schema import diagnose_all_regions
 from fdmr_runner.scorer_guard import (
     median_station_score,
     score_paired_series,
-    signed_pearson_r,
 )
 
 EVIDENCE_DIR = Path(__file__).resolve().parent / "evidence"
@@ -625,7 +623,7 @@ def run_c147c_mallard_field_replay(db_path: Path) -> dict[str, Any]:
     # Note: zero synthetic target — every arm is scored strictly against REAL measured `cdec:MAL` conductivity!
     mal_t_raw = np.array([p[0] for p in mal_ec_obs if t_eval0 - 7200 <= p[0] <= t_eval1 + 7200], dtype=float)
     mal_v_raw = np.array([p[1] for p in mal_ec_obs if t_eval0 - 7200 <= p[0] <= t_eval1 + 7200], dtype=float)
-    ec_mal_init = float(np.interp(t_eval0, mal_t_raw, mal_v_raw))
+    _ec_mal_init = float(np.interp(t_eval0, mal_t_raw, mal_v_raw))
 
     def integrate_mallard_ec_from_outflow(t_series: np.ndarray, q_ndo_series: np.ndarray, mrz_series: np.ndarray, ec0: float) -> np.ndarray:
         ec = np.zeros_like(q_ndo_series)

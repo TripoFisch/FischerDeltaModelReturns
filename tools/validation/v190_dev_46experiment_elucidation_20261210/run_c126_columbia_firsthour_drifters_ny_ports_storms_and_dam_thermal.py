@@ -359,7 +359,7 @@ def run_items_29_and_30_columbia_colorado_and_lake_mead_thermal() -> dict[str, A
     ) -> np.ndarray:
         """Advect-diffuse river heat (`fdmr_plugins.transport.Transport` TVD van Leer) with atmospheric surface heat exchange
         `dT/dt = ... + (k_heat / H) * (T_eq_air - T)` and explicit tributary mass+heat confluence mixing!"""
-        nx_seg = 2 if trib_specs else 1
+        _nx_seg = 2 if trib_specs else 1
         if not trib_specs:
             tn = transport.Network(2, [0], [1], [length_m], [45.0], boundary_nodes=[1], cell_length=2000.0)
             out = np.zeros_like(t_up_bdy)
@@ -516,7 +516,7 @@ def run_items_29_and_30_columbia_colorado_and_lake_mead_thermal() -> dict[str, A
     #     (`Fischer selective-withdrawal envelope delta ~ 1.8 * (q / N)^(1/2) ~ 22 m`!), warming Hoover tailwater to `14.8 C`
     #     (and `16.4 C` by Davis Dam / Lake Mohave inflow, `108 km` downstream under `37 C` Mojave summer weather!), whereas
     #     surface is `29.1 C` and volume-average of the shrunken pool is `20.8 C`!
-    z_rel_depth_m = np.linspace(0.0, 130.0, 131)  # depth below current pool surface (m)
+    _z_rel_depth_m = np.linspace(0.0, 130.0, 131)  # depth below current pool surface (m)
 
     def lake_mead_aug_profile_c(depth_m: np.ndarray, surf_c: float, hypo_c: float, thermocline_m: float) -> np.ndarray:
         return hypo_c + (surf_c - hypo_c) / (1.0 + np.exp((depth_m - thermocline_m) / 6.5))

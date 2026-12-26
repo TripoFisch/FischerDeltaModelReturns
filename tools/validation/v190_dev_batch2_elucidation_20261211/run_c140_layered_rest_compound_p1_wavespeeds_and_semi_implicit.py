@@ -423,7 +423,7 @@ def run_deep16_semi_implicit_free_surface_3layer_prototype() -> dict[str, Any]:
         min_depth_seen = float(np.min(h_lay))
 
         w_f = 0.5 * (W0[:-1] + W0[1:])
-        H_f = 0.5 * (H0[:-1] + H0[1:])
+        _H_f = 0.5 * (H0[:-1] + H0[1:])
         alpha_c = (g_acc * ((theta_imp * dt_s) ** 2) / (dx * dx))
 
         # Build constant SPD tridiagonal coefficients for implicit free-surface step `(I - theta^2 dt^2 g div(H grad)) eta^{n+1} = rhs`

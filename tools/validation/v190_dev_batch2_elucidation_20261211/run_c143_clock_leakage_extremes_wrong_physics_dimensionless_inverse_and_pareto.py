@@ -31,7 +31,7 @@ for _p in (
         sys.path.insert(0, str(_p))
 
 import fdmr_py  # noqa: E402
-from fdmr_plugins import open_network, transport  # noqa: E402
+from fdmr_plugins import open_network  # noqa: E402
 import run_c96_us_and_ny_severe_events as c96  # noqa: E402
 import run_c100_baydelta_tidal_signal_and_red1 as c100_mod  # noqa: E402
 import run_c102_ny_harbor_kills_storms_and_forecasts as c102_mod  # noqa: E402
@@ -645,7 +645,7 @@ def run_deep41_precision_tolerance_and_targeted_mesh_pareto() -> dict[str, Any]:
         q_guess = 0.0
         tot_iters = 0
         inland_bot_sals = []
-        slack_reversals = []
+        _slack_reversals = []
         q_hist = []
 
         for k in range(n_steps):

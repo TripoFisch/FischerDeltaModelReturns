@@ -165,7 +165,7 @@ def publish(cfg, region_dir, run_dir, reference_reach, result, net, rivers, grou
     if native_inflow:
         entry["native_inflow"] = native_inflow
         assumptions.append({"input": native_inflow,
-                            "how": "The carried river ran dry. This run keeps the original DSM2 boundary inflow "
+                            "how": "The carried river ran dry. This run keeps the original boundary inflow "
                                    "and the separate upstream river reach for the full window."})
     banks = sum(bool(e.get("bank")) for e in geo["elements"])
     if banks:

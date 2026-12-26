@@ -53,7 +53,7 @@ for _p in (
         sys.path.insert(0, str(_p))
 
 import fdmr_py  # noqa: E402
-from fdmr_plugins import open_network, transport  # noqa: E402
+from fdmr_plugins import open_network  # noqa: E402
 import run_c112_missouri_1967_fischer_dye_and_grid_convergence as c112  # noqa: E402
 import run_c120_missouri_1966_1967_parcel_transverse_and_duwamish_1965 as c120  # noqa: E402
 

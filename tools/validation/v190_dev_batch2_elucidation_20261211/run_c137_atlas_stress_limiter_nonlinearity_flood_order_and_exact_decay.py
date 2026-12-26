@@ -124,7 +124,7 @@ def _solve_timevarying_regional_hydraulics(
     dt = 600.0
     steps = int(round(days * 86_400.0 / dt))
     base = c128._solve_regional_hydraulics("sf-bay-delta", 0.85, 1.0, days=days)
-    om_m2 = 2.0 * math.pi / (12.42 * 3600.0)
+    _om_m2 = 2.0 * math.pi / (12.42 * 3600.0)
     for k in range(steps):
         tr = (k + 0.5) * dt
         rs = float(river_scale_fn(tr))
@@ -294,7 +294,7 @@ def run_followup8_ny_atlas_independent_hydrograph_stress_test() -> dict[str, Any
 
     # Verify reviewer's exact break-even calculation (`N_breakeven = ceil(T_atlas_build / (T_direct_PDE - T_atlas_eval))`) from C128 receipt!
     c128_p = BATCH1_DIR / "evidence" / "c128_four_regions_travel_time_maps_and_superposition.json"
-    c128_rec = json.loads(c128_p.read_text(encoding="utf-8")) if c128_p.exists() else {}
+    _c128_rec = json.loads(c128_p.read_text(encoding="utf-8")) if c128_p.exists() else {}
     # Extract C128 build & per-replay wall times or compute directly
     breakeven_measured = {
         "ny_harbor_measured_12bin_atlas_build_s": round(t_build_1x, 3),
@@ -356,7 +356,7 @@ def run_deep12_all_regions_flux_limiter_nonlinearity() -> dict[str, Any]:
                     denom = max(float(np.max(np.abs(fab))), 1e-15)
                     l_inf_rel = float(np.max(np.abs(res))) / denom
                     l2_rel = float(np.linalg.norm(res) / max(np.linalg.norm(fab), 1e-15))
-                    mass_res_kg = float(np.max(np.abs(np.sum(res * np.maximum(hyd["vol_h"][1:n_st+1, tn.channel_of], 50.0) / np.maximum(tn.n[tn.channel_of], 1), axis=1))))
+                    _mass_res_kg = float(np.max(np.abs(np.sum(res * np.maximum(hyd["vol_h"][1:n_st+1, tn.channel_of], 50.0) / np.maximum(tn.n[tn.channel_of], 1), axis=1))))
                     reg_rows.append({
                         "scheme": scheme,
                         "dx_m": dx_m,

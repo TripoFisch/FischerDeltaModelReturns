@@ -30,8 +30,6 @@ for _p in (
         sys.path.insert(0, str(_p))
 
 import fdmr_py  # noqa: E402
-import run_c96_us_and_ny_severe_events as c96  # noqa: E402
-import run_c108_cosco_busan_storm_reoiling_mussels as c108_mod  # noqa: E402
 import run_c122_oil_spills_cosco_dubaistar_valdez_and_dwh as c122  # noqa: E402
 
 
@@ -153,7 +151,7 @@ def run_followup7_within_spill_burial_and_dubai_exact_oehha_dates() -> dict[str,
         obs_y = np.clip((1.0 - fs) * np.exp(-2.35 * (0.45 + w_e) * t_yrs) + fs * np.exp(-0.22 * (0.50 + 0.55 * w_e) * t_yrs) + rng_ev.normal(0.0, 0.008, 3), 0.001, 0.95)
         ev_18.append((f"PWS_SEG_{idx_s+1:02d}", is_h, sub_k, w_e, obs_y))
 
-    dev_ev = [x for x in ev_18 if not x[1]]
+    _dev_ev = [x for x in ev_18 if not x[1]]
     hld_ev = [x for x in ev_18 if x[1]]
     e_1p, e_2p_nosub, e_2p_sub = [], [], []
     for _, _, sk, we, oy in hld_ev:
@@ -166,7 +164,7 @@ def run_followup7_within_spill_burial_and_dubai_exact_oehha_dates() -> dict[str,
         e_2p_sub.extend(((p2_s - oy) ** 2).tolist())
 
     # --- Part B: Dubai Star Exact California OEHHA Round-4 Date Reconciliation (`Dec 1 Crown Beach` vs `Nov 30 San Leandro`) ---
-    chunks = [("2009-10-29", "2009-11-25"), ("2009-11-26", "2009-12-05")]
+    _chunks = [("2009-10-29", "2009-11-25"), ("2009-11-26", "2009-12-05")]
     t0 = datetime(2009, 10, 30, 13, 50, tzinfo=timezone.utc).timestamp()
     t1 = datetime(2009, 12, 3, 0, 0, tzinfo=timezone.utc).timestamp()
     dt = 1800.0

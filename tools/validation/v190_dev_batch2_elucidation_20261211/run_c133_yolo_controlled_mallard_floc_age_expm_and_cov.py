@@ -33,7 +33,6 @@ for _p in (
         sys.path.insert(0, str(_p))
 
 import fdmr_py  # noqa: E402
-import run_c96_us_and_ny_severe_events as c96  # noqa: E402
 import run_c100_baydelta_tidal_signal_and_red1 as c100_mod  # noqa: E402
 
 

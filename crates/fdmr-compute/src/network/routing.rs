@@ -297,6 +297,30 @@ fn reflect_into(x: f64, lo: f64, hi: f64) -> f64 {
     .clamp(lo, hi)
 }
 
+/// How something leaves a pool.
+#[derive(Debug, Clone, Copy)]
+pub(super) enum PoolExit {
+    /// Through a link, to this junction.
+    Link(usize),
+    Gone(Fate),
+}
+
+/// One of the ways, in proportion to their weights, using `u` in [0, 1).
+pub(super) fn pick<T: Copy>(u: f64, ways: &[(T, f64)]) -> Option<T> {
+    let total: f64 = ways.iter().map(|w| w.1).sum();
+    if total <= 0.0 {
+        return None;
+    }
+    let mut r = u * total;
+    for (p, w) in ways {
+        if r < *w {
+            return Some(*p);
+        }
+        r -= w;
+    }
+    ways.last().map(|w| w.0)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -410,28 +434,4 @@ mod tests {
         assert_eq!(reflect_into(23.0, 10.0, 14.0), 13.0);
         assert_eq!(reflect_into(42.0, 4.0, 4.0), 4.0);
     }
-}
-
-/// How something leaves a pool.
-#[derive(Debug, Clone, Copy)]
-pub(super) enum PoolExit {
-    /// Through a link, to this junction.
-    Link(usize),
-    Gone(Fate),
-}
-
-/// One of the ways, in proportion to their weights, using `u` in [0, 1).
-pub(super) fn pick<T: Copy>(u: f64, ways: &[(T, f64)]) -> Option<T> {
-    let total: f64 = ways.iter().map(|w| w.1).sum();
-    if total <= 0.0 {
-        return None;
-    }
-    let mut r = u * total;
-    for (p, w) in ways {
-        if r < *w {
-            return Some(*p);
-        }
-        r -= w;
-    }
-    ways.last().map(|w| w.0)
 }

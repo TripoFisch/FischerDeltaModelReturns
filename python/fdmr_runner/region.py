@@ -27,6 +27,8 @@ import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from fdmr_adapters.noaa_tides import SOURCE as TIDE_SOURCE
+
 
 @dataclass(frozen=True)
 class Gauge:
@@ -154,7 +156,7 @@ def load_region(path: str | Path) -> Region:
         region_schedule(p)
     for s in d.get("stations", []):
         odd = set(s) - STATION_KEYS
-        if "max_hold_s" in s and (s.get("source") != "noaa-tides" or type(s["max_hold_s"]) is not int or s["max_hold_s"] <= 0):
+        if "max_hold_s" in s and (s.get("source") != TIDE_SOURCE or type(s["max_hold_s"]) is not int or s["max_hold_s"] <= 0):
             raise ValueError(f"{p}: max_hold_s requires a positive number of seconds at a NOAA tide station")
         if odd or not {"source", "site", "name", "quantities"} <= set(s):
             raise ValueError(f"{p}: station {s.get('site', s)}: unknown keys {sorted(odd)}" if odd

@@ -1,4 +1,10 @@
-Sturgeon's next release is milestone 2.0. These notes grow as each piece is merged and deployed; the release is not tagged yet. Everything below is live unless it says otherwise.
+# After Sturgeon 2.1.0
+
+[Release 2.1.0](release-2.1.0.md) is the current checkpoint. The outstanding research questions concern December salt supply at Rotterdam, pre-peak and returning deep flow west of Benicia, and the cross-bay difference in crest heights during Hurricane Sandy. The [selection record](../tools/validation/scorecard_20261225/eighteenth/selection.md) lists the failed tests and accepted controls.
+
+## Archived planning notes for 2.0
+
+These notes describe development before the [2.0.0 release](release-2.0.0.md).
 
 **Live:** [San Francisco Bay-Delta](https://tripofisch.com/sturgeon/bay-delta/), [Rhine-Meuse](https://tripofisch.com/sturgeon/rhine-meuse/) and [Columbia River](https://tripofisch.com/sturgeon/columbia/).
 

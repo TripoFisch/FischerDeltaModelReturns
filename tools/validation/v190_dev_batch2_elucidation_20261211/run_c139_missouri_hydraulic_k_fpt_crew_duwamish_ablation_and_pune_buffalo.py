@@ -33,7 +33,6 @@ for _p in (
 import fdmr_py  # noqa: E402
 from fdmr_plugins import transport  # noqa: E402
 import run_c112_missouri_1967_fischer_dye_and_grid_convergence as c112  # noqa: E402
-import run_c120_missouri_1966_1967_parcel_transverse_and_duwamish_1965 as c120  # noqa: E402
 
 FT_TO_M = 0.3048
 FT2_TO_M2 = 0.3048 * 0.3048
@@ -163,7 +162,7 @@ def run_deep1_missouri_hydraulic_dispersion_prediction() -> dict[str, Any]:
         tr = transport.Transport(tn, vol, conc=0.0, scheme="tvd-van-leer")
         # Release slug at Blair (`cell 2`, `x = 250 m`) at `t_inj_offset = 0.0` (note: Blair injection was at 04:00 Nov 1; check C112 clock origin!)
         # Infer exact Blair release clock offset from `x_omaha / u_bar` vs `t_omaha_peak`:
-        t_travel_om_h = (x_omaha_m / u_bar) / 3600.0
+        _t_travel_om_h = (x_omaha_m / u_bar) / 3600.0
         t_om_obs_med_h = float(np.sum(t_om_s * c_om_v) / np.sum(c_om_v)) / 3600.0
         # Check clock origin of `OMAHA_1967_OBS`: if `t_om_obs_med_h ~ 29 h` vs `7.8 h`, use `OMAHA_1967_OBS` exact zero-time reference (`t_blair_0`)!
         # Let's check: Blair -> Plattsmouth (`54.1 mi = 87.1 km`) takes `~14.3 h` from Blair (`or t_platt - t_omaha = 39.3 km / 1.70 m/s = 6.45 h`? Wait: in C112, hours are hours from Nov 1 00:00 or Blair injection; let's compute Omaha->Plattsmouth reach velocity directly from surveyed A_reach!).
@@ -331,7 +330,7 @@ def run_deep8_resident_concentration_vs_first_passage_distribution() -> dict[str
     # Apply both observation rules directly to the 1967 Omaha->Plattsmouth parcel replay (`beta = 0`, `Q*C*dt` weights)!
     pl_obs = PLATTSMOUTH_1967_OBS
     pl_t = np.array([p[0] * 3600.0 for p in pl_obs])
-    pl_c = np.array([p[1] for p in pl_obs])
+    _pl_c = np.array([p[1] for p in pl_obs])
     # Exact conversion factor `C_resident(L, t) = C_FPT(L, t) * (U * (t - t_om0) / L)` on `[t_om, t_pl]`
     t_adv_s = 39268.0 / 1.11
     om_med_s = float(np.sum([p[0] * 3600.0 * p[1] for p in OMAHA_1967_OBS]) / sum(p[1] for p in OMAHA_1967_OBS))
@@ -362,7 +361,7 @@ def run_deep9_simulated_1967_field_crew_identifiability() -> dict[str, Any]:
       - post-final-bottle tail assumption (`strict cutoff at bottle #19` vs `exponential tail extrapolation`).
     Recover `(K, beta)` blindly via BIC (`Delta_BIC > 4` required to select storage) and report exact parameter RMSE & false-positive storage rate!"""
     L_op = (615.9 - 591.5) * MI_TO_M
-    Q_m3s = 962.8
+    _Q_m3s = 962.8
     U_m_s = 1.045
     dt_f = 60.0
     t_fine_h = np.arange(0.0, 62.0, dt_f / 3600.0)

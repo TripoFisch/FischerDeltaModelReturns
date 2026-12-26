@@ -600,7 +600,7 @@ def run_deep21_wetting_drying_300cycles_minimum_depth_sweep() -> dict[str, Any]:
 
         tot_salt_0 = v_m * s_m + v_slough * s_ch
         tot_tr_0 = v_m * c_m + v_slough * c_ch
-        tot_water_0 = v_m + v_slough
+        _tot_water_0 = v_m + v_slough
         cum_evap_m3 = 0.0
         cum_salt_marsh_to_slough_t = 0.0
         max_marsh_sal_psu = s_m
@@ -608,7 +608,7 @@ def run_deep21_wetting_drying_300cycles_minimum_depth_sweep() -> dict[str, Any]:
         max_return_pulse_psu = s_ch
 
         for k in range(n_steps):
-            t_prev = k * dt
+            _t_prev = k * dt
             t_now = (k + 1) * dt
             # Spring-neap modulated tide (`drops to -0.95 m` -> marsh disconnects completely for ~5.5 hours every tide!)
             amp = 0.85 + 0.20 * math.cos(2.0 * math.pi * t_now / (14.77 * 86_400.0))

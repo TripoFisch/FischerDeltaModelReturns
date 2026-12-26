@@ -271,7 +271,7 @@ def score_rhine_meuse_v190_14day() -> dict[str, Any]:
     cache_nl = Path("/srv/fdmr-data/cache") if Path("/srv/fdmr-data/cache").exists() else (Path("/srv/fdmr-compute/cache/rws_v190") if Path("/srv/fdmr-compute").exists() else (HERE / ".cache_rws"))
     cache_nl.mkdir(parents=True, exist_ok=True)
     t_end = t0 + steps * dt
-    t_eval0 = t0 + 2 * 86_400
+    _t_eval0 = t0 + 2 * 86_400
 
     core_10 = [
         "maassluis",

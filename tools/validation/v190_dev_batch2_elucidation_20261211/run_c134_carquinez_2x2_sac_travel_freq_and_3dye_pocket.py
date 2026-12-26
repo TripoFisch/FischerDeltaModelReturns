@@ -159,7 +159,7 @@ def _run_carquinez_arm_with_diagnostics(
     # Days 10-14 evaluation slice (`last 4 days of 14-day eval window`)
     idx_d10 = max(spin, n_t - int(round(4.0 * 86_400.0 / dt)))
 
-    prev_pocket_bot_salt_kg = None
+    _prev_pocket_bot_salt_kg = None
     for k in range(n_t):
         za, zb = float(z_gg[k - 1] if k > 0 else z_gg[0]), float(z_gg[k])
         s_gg = s_ocean * math.exp(-max(float(q_sac_tot[k]) - 600.0, 0.0) / 13500.0)
@@ -228,7 +228,7 @@ def _run_carquinez_arm_with_diagnostics(
             if dm_t > 0.0:
                 face19_gross_flood_bot_import_t_days10_14 += dm_t
 
-        prev_pocket_bot_salt_kg = b_kg
+        _prev_pocket_bot_salt_kg = b_kg
 
         lv_b = [float(x) for x in lv[23]]
         s_b = [float(x) for x in sal[23]]
@@ -322,7 +322,7 @@ def run_followup5a_carquinez_complete_2x2() -> dict[str, Any]:
 def run_followup5b_sacramento_rio_vista_travel_time_audit_and_repair() -> dict[str, Any]:
     """Locate exactly why C124 hit Walnut Grove within 15 min (21.67 vs 21.50 h) while Rio Vista was +13.5 h late (62.0 vs 48.5 h),
     and test the surveyed Isleton tapered cross-section + Sutter/Steamboat Slough parallel bypass repair with disp_len FROZEN!"""
-    q_fpt = 450.4  # 445 Sac + 5.4 SRWTP pre-shutdown
+    _q_fpt = 450.4  # 445 Sac + 5.4 SRWTP pre-shutdown
 
     # 1. Reach-by-reach analytical & numerical travel-time ledger (`C124` extruded area vs USGS surveyed geometry)
     c124_reaches = [

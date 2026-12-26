@@ -74,7 +74,7 @@ def run_items_4_and_16_lake658_verbatim_nature_and_16pike_recaptures() -> dict[s
             out.append(float(v) if isinstance(v, (int, float)) else None)
         return out
 
-    raw_water = col_vals(1)
+    _raw_water = col_vals(1)
     raw_zoop = col_vals(2)
     raw_chaob = col_vals(3)
     raw_chiro = col_vals(4)
@@ -88,7 +88,7 @@ def run_items_4_and_16_lake658_verbatim_nature_and_16pike_recaptures() -> dict[s
     # Verbatim 2008-2015 recovery vectors (indices 7..14)
     obs_np_yr = np.array([0.0 if v is None else v for v in raw_np_475], dtype=float)
     obs_lw_yr = np.array([0.0 if v is None else v for v in raw_lw_535], dtype=float)
-    dev_mask = np.array([v is not None for v in raw_np_475[:7]], dtype=bool)  # 2002..2007 measured addition points (`2001 = nd` -> 0)
+    _dev_mask = np.array([v is not None for v in raw_np_475[:7]], dtype=bool)  # 2002..2007 measured addition points (`2001 = nd` -> 0)
     dev_sl = slice(0, 7)
     hold_sl = slice(7, 15)  # 2008..2015 (8 recovery years)
 

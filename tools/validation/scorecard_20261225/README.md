@@ -1,6 +1,10 @@
 # Sturgeon benchmark reruns · 25 December 2026
 
-The [latest review](tenth/README.md) promotes new historical methods for Rotterdam and Benicia after 217 tides and 17 conductivity periods. The wider Raritan Bay grid still reverses the observed peak order. Run `python tenth/run_tenth.py preferred rotterdam may25nl` or `python tenth/run_tenth.py preferred benicia jun25bay` with the archives. The [previous review](ninth/README.md) covers salt peaks and storm momentum. The [second review](second/README.md) records the Columbia promotion and the Mississippi and Zeeland release. The results below preserve the initial comparison before deployment.
+[Release 2.1.0](../../../docs/release-2.1.0.md) includes the [eighteenth review](eighteenth/README.md) and all earlier results. The scorecard has 18 green, 8 amber and no red rows. The [seventeenth review](seventeenth/README.md) supplied the retained Rotterdam replay. Follow the [current methods](eighteenth/methods.md) to run the preferred methods. The latest three experiments remain unpromoted.
+
+## Earlier reviews
+
+The [tenth review](tenth/README.md) promotes new historical methods for Rotterdam and Benicia after 217 tides and 17 conductivity periods. The wider Raritan Bay grid still reverses the observed peak order. Run `python tenth/run_tenth.py preferred rotterdam may25nl` or `python tenth/run_tenth.py preferred benicia jun25bay` with the archives. The [previous review](ninth/README.md) covers salt peaks and storm momentum. The [second review](second/README.md) records the Columbia promotion and the Mississippi and Zeeland release. The results below preserve the initial comparison before deployment.
 
 This review covers the eight amber and two red rows on the [v2.0.0 scorecard](https://tripofisch.com/sturgeon/). The comparison starts at [a7d7dea](https://github.com/TripoFisch/FischerDeltaModelReturns/tree/a7d7deafc085d00ae626e831176a8cc961ec7a6d). All ten rows have new runs. The release grades and production forecasts remain unchanged. These are retrospective experiments for an educational model. They do not establish operational forecast skill.
 

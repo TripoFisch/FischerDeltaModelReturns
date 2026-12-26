@@ -798,7 +798,7 @@ def run_runoff10_end_to_end_mallard_salinity_decision_uncertainty() -> dict[str,
         ec_true = mallard_ec_from_delta_outflow(q_true)
 
         # Generate 15 weather members x 5 soil-deficit members x 3 routing lags around forecast origin
-        n_w, n_s = 15, 5
+        n_w, _n_s = 15, 5
         rain_mems = []
         for m in range(n_w):
             # Weather uncertainty grows systematically from Day 1 (`sigma_t = 3 h, sigma_amp = 12%`) to Day 14 (`sigma_t = 28 h, sigma_amp = 45%`)

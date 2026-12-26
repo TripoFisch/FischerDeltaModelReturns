@@ -46,7 +46,9 @@ step_m = 25
 top = 6.0
 dt_s = 300
 theta = 0.6
-manning = 0.026
+# Pooled effective roughness selected on Nov 24–Dec 8, 2026. Replayed on
+# Dec 11–25 and the independent 2013 drifter release (scorecard_20261225).
+manning = 0.020
 
 # Junctions 1..10 keep their exact positions in the list so `willamette-falls`
 # remains `node = 9` for `region.toml`'s river-to-tidal handoff.
@@ -344,6 +346,9 @@ top = 4.0
 
 [[channels]]
 id = "baker-bay-channel"
+# Ambient dots only. The narrow boat channel crosses the wider bay.
+# Limit the spread to 900 m either side, clipped to connected mapped water.
+ambient_width_m = 1800
 names = ["Columbia River", "Ilwaco Channel"]
 coords = [[-123.9480, 46.2450], [-123.9620, 46.2680]]
 from = "baker-bay"
@@ -419,6 +424,7 @@ top = 4.0
 
 [[channels]]
 id = "estuary-cathlamet-prairie"
+ambient_width_m = 4800  # surveyed transect span, clipped at islands
 names = ["Columbia River"]
 coords = [[-123.7045, 46.2420], [-123.6492, 46.2595], [-123.5859, 46.2567], [-123.5209, 46.2658], [-123.4908, 46.2686]]
 from = "tongue-point"
