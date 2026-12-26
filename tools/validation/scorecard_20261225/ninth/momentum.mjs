@@ -8,7 +8,7 @@ export function acceleration(direction, transverse, rotation, pressure) {
   return pressure + (rotation ? (direction ? -1 : 1)*coriolis*transverse : 0);
 }
 
-export function solve({ transport, velocity, pressure, rotation, resistance, terrain, ridges, vector, field, depth, nx, ny, dx, dy, sea, tx, ty, dt, probes, dtout, drag, open, active, north, battery, river, discharge }, oceanFlux = null) {
+export function solve({ transport, velocity, pressure, rotation, resistance, terrain, ridges, vector, field, depth, nx, ny, dx, dy, sea, tx, ty, dt, probes, dtout, drag, open, active, north, battery, river, discharge }, oceanFlux = null, waveStress = null) {
   const h = Float64Array.from(depth);
   const count = h.length;
   if (nx * ny !== count || dtout % dt !== 0 || tx.length !== sea.length || ty.length !== sea.length) {
@@ -93,6 +93,8 @@ export function solve({ transport, velocity, pressure, rotation, resistance, ter
   record();
   const result = [probes.map(k => eta[k])];
   const steps = dtout / dt;
+  // Optional wave radiation stress divergence per unit water density (m²/s²).
+  let waveForce;
   for (let i = 1; i < sea.length; i++) {
     for (let t = 1; t <= steps; t++) {
       const p = t / steps;
@@ -110,6 +112,7 @@ export function solve({ transport, velocity, pressure, rotation, resistance, ter
       net += vol / (dx * dy);
       gross += Math.abs(vol) / (dx * dy);
 
+      if (waveStress && t === 1) waveForce=waveStress(i-1,eta,from,to,vertical,faces);
       if(velocity) old.set(speed);
       if(vector || rotation) {
         u.fill(0); v.fill(0);
@@ -139,7 +142,7 @@ export function solve({ transport, velocity, pressure, rotation, resistance, ter
         const base=direction?wy:wx;
         const local=field ? base + field.west[e]*(drivers[direction]-base)
                            + field.sea[e]*(drivers[direction+2]-base) : base;
-        const force=local*aperture;
+        const force=(waveStress ? local + waveForce[e] : local)*aperture;
         const w=vertical[e]?u:v;
         const cross=(vector || rotation)?0.5*(w[k]+w[l]):0;
         let axial=velocity?old[e]:q[e]/section;
