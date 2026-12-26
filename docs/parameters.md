@@ -849,41 +849,43 @@ Every number the model is set with: in each region's settings and among the mode
 | [20](../regions/mississippi-atchafalaya/tidal.toml#L20) | `salt`<br>`boundary.atchafalaya-bay.value` | `8.0` |  |
 | [21](../regions/mississippi-atchafalaya/tidal.toml#L21) | `salt`<br>`rivers.baton-rouge.value` | `0.05` |  |
 | [21](../regions/mississippi-atchafalaya/tidal.toml#L21) | `salt`<br>`rivers.simmesport.value` | `0.05` |  |
-| [127](../regions/mississippi-atchafalaya/tidal.toml#L127) | `channels[1]`<br>`display_width_m` | `820` |  |
-| [135](../regions/mississippi-atchafalaya/tidal.toml#L135) | `channels[2]`<br>`display_width_m` | `800` |  |
-| [143](../regions/mississippi-atchafalaya/tidal.toml#L143) | `channels[3]`<br>`display_width_m` | `780` |  |
-| [151](../regions/mississippi-atchafalaya/tidal.toml#L151) | `channels[4]`<br>`display_width_m` | `760` |  |
-| [159](../regions/mississippi-atchafalaya/tidal.toml#L159) | `channels[5]`<br>`display_width_m` | `740` |  |
-| [167](../regions/mississippi-atchafalaya/tidal.toml#L167) | `channels[6]`<br>`display_width_m` | `380` |  |
-| [175](../regions/mississippi-atchafalaya/tidal.toml#L175) | `channels[7]`<br>`display_width_m` | `280` |  |
-| [183](../regions/mississippi-atchafalaya/tidal.toml#L183) | `channels[8]`<br>`display_width_m` | `320` |  |
+| [21](../regions/mississippi-atchafalaya/tidal.toml#L21) | `salt`<br>`rivers.morganza-in.value` | `0.05` |  |
+| [98](../regions/mississippi-atchafalaya/tidal.toml#L98) | `junctions[14]`<br>`diversion.lag_h` | `24` | Upstream of the Baton Rouge boundary, so this enters the basin only. USACE 2011 opening record. No inferred operation outside the record. |
+| [130](../regions/mississippi-atchafalaya/tidal.toml#L130) | `channels[1]`<br>`display_width_m` | `820` |  |
+| [138](../regions/mississippi-atchafalaya/tidal.toml#L138) | `channels[2]`<br>`display_width_m` | `800` |  |
+| [146](../regions/mississippi-atchafalaya/tidal.toml#L146) | `channels[3]`<br>`display_width_m` | `780` |  |
+| [154](../regions/mississippi-atchafalaya/tidal.toml#L154) | `channels[4]`<br>`display_width_m` | `760` |  |
+| [162](../regions/mississippi-atchafalaya/tidal.toml#L162) | `channels[5]`<br>`display_width_m` | `740` |  |
+| [170](../regions/mississippi-atchafalaya/tidal.toml#L170) | `channels[6]`<br>`display_width_m` | `380` |  |
+| [178](../regions/mississippi-atchafalaya/tidal.toml#L178) | `channels[7]`<br>`display_width_m` | `280` |  |
+| [186](../regions/mississippi-atchafalaya/tidal.toml#L186) | `channels[8]`<br>`display_width_m` | `320` |  |
 | | **`gates[1]`** | | The control structure is closed in ordinary operation. Do not assume an opening based on river level. Supply dated bay fractions for documented flood operations. https://www.mvn.usace.army.mil/About/Projects/Mississippi-River/Bonnet-Carre-Spillway-Overview/Historic-Operation-of-Bonnet-Carre/ |
-| [197](../regions/mississippi-atchafalaya/tidal.toml#L197) | `gates[1]`<br>`width_m` | `1600.0` |  |
-| [198](../regions/mississippi-atchafalaya/tidal.toml#L198) | `gates[1]`<br>`sill` | `-4.5` |  |
-| [199](../regions/mississippi-atchafalaya/tidal.toml#L199) | `gates[1]`<br>`coef` | `0.65` |  |
-| [204](../regions/mississippi-atchafalaya/tidal.toml#L204) | `channels[9]`<br>`display_width_m` | `2400` |  |
-| [212](../regions/mississippi-atchafalaya/tidal.toml#L212) | `channels[10]`<br>`display_width_m` | `850` |  |
-| [220](../regions/mississippi-atchafalaya/tidal.toml#L220) | `channels[11]`<br>`display_width_m` | `540` |  |
-| [228](../regions/mississippi-atchafalaya/tidal.toml#L228) | `channels[12]`<br>`display_width_m` | `1200` |  |
-| [236](../regions/mississippi-atchafalaya/tidal.toml#L236) | `channels[13]`<br>`display_width_m` | `1100` |  |
+| [200](../regions/mississippi-atchafalaya/tidal.toml#L200) | `gates[1]`<br>`width_m` | `1600.0` |  |
+| [201](../regions/mississippi-atchafalaya/tidal.toml#L201) | `gates[1]`<br>`sill` | `-4.5` |  |
+| [202](../regions/mississippi-atchafalaya/tidal.toml#L202) | `gates[1]`<br>`coef` | `0.65` |  |
+| [207](../regions/mississippi-atchafalaya/tidal.toml#L207) | `channels[9]`<br>`display_width_m` | `2400` |  |
+| [215](../regions/mississippi-atchafalaya/tidal.toml#L215) | `channels[10]`<br>`display_width_m` | `850` |  |
+| [223](../regions/mississippi-atchafalaya/tidal.toml#L223) | `channels[11]`<br>`display_width_m` | `540` |  |
+| [231](../regions/mississippi-atchafalaya/tidal.toml#L231) | `channels[12]`<br>`display_width_m` | `1200` |  |
+| [239](../regions/mississippi-atchafalaya/tidal.toml#L239) | `channels[13]`<br>`display_width_m` | `1100` |  |
 | | **`channels[14]`** | | This reach and wax-to-bay share the survey section at Calumet. See tools/validation/scorecard_20261225/twentyfirst for the taper and tests. |
-| [246](../regions/mississippi-atchafalaya/tidal.toml#L246) | `channels[14]`<br>`display_width_m` | `320` |  |
-| [254](../regions/mississippi-atchafalaya/tidal.toml#L254) | `channels[15]`<br>`display_width_m` | `460` |  |
-| [262](../regions/mississippi-atchafalaya/tidal.toml#L262) | `channels[16]`<br>`display_width_m` | `550` |  |
-| [270](../regions/mississippi-atchafalaya/tidal.toml#L270) | `channels[17]`<br>`display_width_m` | `620` |  |
-| [281](../regions/mississippi-atchafalaya/tidal.toml#L281) | `pools[1]`<br>`area_m2` | `1630000000` |  |
-| [282](../regions/mississippi-atchafalaya/tidal.toml#L282) | `pools[1]`<br>`bed` | `-3.7` |  |
-| [283](../regions/mississippi-atchafalaya/tidal.toml#L283) | `pools[1]`<br>`opening_m2` | `45000` |  |
-| [290](../regions/mississippi-atchafalaya/tidal.toml#L290) | `pools[2]`<br>`area_m2` | `320000000` |  |
-| [291](../regions/mississippi-atchafalaya/tidal.toml#L291) | `pools[2]`<br>`bed` | `-1.8` |  |
-| [292](../regions/mississippi-atchafalaya/tidal.toml#L292) | `pools[2]`<br>`opening_m2` | `22000` |  |
-| [298](../regions/mississippi-atchafalaya/tidal.toml#L298) | `stations[1]`<br>`off_m` | `4000` |  |
-| [305](../regions/mississippi-atchafalaya/tidal.toml#L305) | `stations[2]`<br>`off_m` | `4000` |  |
-| [312](../regions/mississippi-atchafalaya/tidal.toml#L312) | `stations[3]`<br>`off_m` | `4000` |  |
-| [319](../regions/mississippi-atchafalaya/tidal.toml#L319) | `stations[4]`<br>`off_m` | `4000` |  |
-| [326](../regions/mississippi-atchafalaya/tidal.toml#L326) | `stations[5]`<br>`off_m` | `4000` |  |
-| [333](../regions/mississippi-atchafalaya/tidal.toml#L333) | `stations[6]`<br>`off_m` | `4000` |  |
-| [340](../regions/mississippi-atchafalaya/tidal.toml#L340) | `stations[7]`<br>`off_m` | `4000` |  |
+| [249](../regions/mississippi-atchafalaya/tidal.toml#L249) | `channels[14]`<br>`display_width_m` | `320` |  |
+| [257](../regions/mississippi-atchafalaya/tidal.toml#L257) | `channels[15]`<br>`display_width_m` | `460` |  |
+| [265](../regions/mississippi-atchafalaya/tidal.toml#L265) | `channels[16]`<br>`display_width_m` | `550` |  |
+| [273](../regions/mississippi-atchafalaya/tidal.toml#L273) | `channels[17]`<br>`display_width_m` | `620` |  |
+| [284](../regions/mississippi-atchafalaya/tidal.toml#L284) | `pools[1]`<br>`area_m2` | `1630000000` |  |
+| [285](../regions/mississippi-atchafalaya/tidal.toml#L285) | `pools[1]`<br>`bed` | `-3.7` |  |
+| [286](../regions/mississippi-atchafalaya/tidal.toml#L286) | `pools[1]`<br>`opening_m2` | `45000` |  |
+| [293](../regions/mississippi-atchafalaya/tidal.toml#L293) | `pools[2]`<br>`area_m2` | `320000000` |  |
+| [294](../regions/mississippi-atchafalaya/tidal.toml#L294) | `pools[2]`<br>`bed` | `-1.8` |  |
+| [295](../regions/mississippi-atchafalaya/tidal.toml#L295) | `pools[2]`<br>`opening_m2` | `22000` |  |
+| [301](../regions/mississippi-atchafalaya/tidal.toml#L301) | `stations[1]`<br>`off_m` | `4000` |  |
+| [308](../regions/mississippi-atchafalaya/tidal.toml#L308) | `stations[2]`<br>`off_m` | `4000` |  |
+| [315](../regions/mississippi-atchafalaya/tidal.toml#L315) | `stations[3]`<br>`off_m` | `4000` |  |
+| [322](../regions/mississippi-atchafalaya/tidal.toml#L322) | `stations[4]`<br>`off_m` | `4000` |  |
+| [329](../regions/mississippi-atchafalaya/tidal.toml#L329) | `stations[5]`<br>`off_m` | `4000` |  |
+| [336](../regions/mississippi-atchafalaya/tidal.toml#L336) | `stations[6]`<br>`off_m` | `4000` |  |
+| [343](../regions/mississippi-atchafalaya/tidal.toml#L343) | `stations[7]`<br>`off_m` | `4000` |  |
 
 ## Region ny-harbor
 
@@ -4167,9 +4169,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/fvcom/mesh.py:462](../python/fdmr_plugins/fvcom/mesh.py#L462) | `ELDER` | `5.93` | Elder's K = 5.93 H u* (Elder 1959, [elder1959](references.md#elder1959); Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
 | [python/fdmr_plugins/fvcom/mesh.py:463](../python/fdmr_plugins/fvcom/mesh.py#L463) | `DRAG` | `0.0025` | bed drag coefficient Cd, u* = sqrt(Cd) \|u\| (Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
 | [python/fdmr_plugins/fvcom/mesh.py:464](../python/fdmr_plugins/fvcom/mesh.py#L464) | `PATCH_SHEAR` | `0.045` | unresolved horizontal shear across a coarsened patch L_patch * \|u\| (Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
-| [python/fdmr_plugins/open_network/__init__.py:74](../python/fdmr_plugins/open_network/__init__.py#L74) | `STATION_OFF_M` | `1500.0` | a station this far off a channel's line, at most, unless inside its section's banks (FDMR's choice, as before #194) |
-| [python/fdmr_plugins/open_network/__init__.py:75](../python/fdmr_plugins/open_network/__init__.py#L75) | `SPIN_UP_S` | `2 * 86_400` | a run's first two days settle its start (FDMR's choice: the network fills from rest in about a tide) |
-| [python/fdmr_plugins/open_network/__init__.py:76](../python/fdmr_plugins/open_network/__init__.py#L76) | `EASE_S` | `6 * 3600` | each set level is eased in from the start's level over this, inside the spin-up (FDMR's choice: half a tide; a 5 m tide set at once on water at rest dried a channel, #195) |
+| [python/fdmr_plugins/open_network/__init__.py:76](../python/fdmr_plugins/open_network/__init__.py#L76) | `STATION_OFF_M` | `1500.0` | a station this far off a channel's line, at most, unless inside its section's banks (FDMR's choice, as before #194) |
+| [python/fdmr_plugins/open_network/__init__.py:77](../python/fdmr_plugins/open_network/__init__.py#L77) | `SPIN_UP_S` | `2 * 86_400` | a run's first two days settle its start (FDMR's choice: the network fills from rest in about a tide) |
+| [python/fdmr_plugins/open_network/__init__.py:78](../python/fdmr_plugins/open_network/__init__.py#L78) | `EASE_S` | `6 * 3600` | each set level is eased in from the start's level over this, inside the spin-up (FDMR's choice: half a tide; a 5 m tide set at once on water at rest dried a channel, #195) |
 | [python/fdmr_plugins/open_network/rules.py:37](../python/fdmr_plugins/open_network/rules.py#L37) | `WEIR` | `0` | rectangular weir or submerged-orifice device shape in fdmr_math::saint_venant::Gate (FDMR's choice) |
 | [python/fdmr_plugins/open_network/rules.py:38](../python/fdmr_plugins/open_network/rules.py#L38) | `PIPE` | `1` | circular pipe culvert device shape in fdmr_math::saint_venant::Gate (FDMR's choice) |
 | [python/fdmr_plugins/river_routing/calibration.py:30](../python/fdmr_plugins/river_routing/calibration.py#L30) | `DAY` | `86_400` | unit: seconds in a day |

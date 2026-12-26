@@ -18,7 +18,7 @@ steady_from = "simmesport"
 dispersion_m = 600.0
 cell_m = 2000.0
 boundary = { "sw-pass-gulf" = { value = 34.0 }, "south-pass-gulf" = { value = 33.5 }, "pass-a-loutre-gulf" = { value = 32.0 }, "rigolets-borgne" = { value = 12.0 }, "atchafalaya-bay" = { value = 8.0 } }
-rivers = { "baton-rouge" = { value = 0.05 }, "simmesport" = { value = 0.05 } }
+rivers = { "baton-rouge" = { value = 0.05 }, "simmesport" = { value = 0.05 }, "morganza-in" = { value = 0.05 } }
 
 [[junctions]]
 id = "baton-rouge"
@@ -93,6 +93,9 @@ inflow = { source = "usgs", site = "07381490" }
 
 [[junctions]]
 id = "morganza-in"
+# Upstream of the Baton Rouge boundary, so this enters the basin only.
+# USACE 2011 opening record. No inferred operation outside the record.
+diversion = { file = "morganza_2011.csv", lag_h = 24 }
 lon = -91.608
 lat = 30.735
 

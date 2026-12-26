@@ -26,6 +26,8 @@ datum, times in seconds since 1970 UTC, the network and run of
   gap of at most `GAP_S`), a flow
   weighted over the step as the scheme applies it (theta at the step's end,
   the rest at its start).
+  A `diversion` names a dated external flow record and its travel time
+  to an unforced junction. Its integrated volumes enter on the same clock.
 - **Gates**: each joins two junctions as a structure of devices
   (`fdmr_math::saint_venant::Gate`), its settings set before each step by its
   rule (`rules`).
@@ -118,6 +120,30 @@ def load(region_dir: Path, name: str) -> tuple[dict, dict]:
     return cfg, built
 
 
+def sections_at(built: dict, start: int) -> dict:
+    """Use one survey vintage for the entire run, including its warm-up.
+
+    The alternate table may change area and perimeter only. Keeping the
+    grid intact preserves junctions, station assignments and publication IDs.
+    """
+    from datetime import datetime
+
+    selected = []
+    for c in built["channels"]:
+        vintage = c.get("section_vintage")
+        if vintage:
+            when = datetime.fromisoformat(vintage["from_utc"])
+            if when.tzinfo is None or when.utcoffset().total_seconds() != 0:
+                raise ValueError("section vintage must use UTC")
+            prior = vintage["earlier"]
+            if [s["at_m"] for s in prior] != [s["at_m"] for s in c["sections"]]:
+                raise ValueError("section vintages must share the same grid")
+            if start < when.timestamp():
+                c = dict(c, sections=prior)
+        selected.append(c)
+    return dict(built, channels=selected)
+
+
 def inflows(junction: dict) -> list[dict]:
     """A junction's inflow gauges: one, or several whose flows are summed
     (a river with no gauge of its own where it enters, gauged on its
@@ -139,6 +165,7 @@ def drive(region_dir: Path, name: str, series, start: int, steps: int, manning: 
     persisted); a discharge past its last reading and forecast is held at its last value.
     Each is said in the run's `notes`."""
     cfg, built = load(region_dir, name)
+    built = sections_at(built, start)
     net_cfg = cfg["network"]
     dt, theta = float(net_cfg["dt_s"]), float(net_cfg["theta"])
     n = float(manning if manning is not None else net_cfg["manning"])
@@ -256,7 +283,23 @@ def drive(region_dir: Path, name: str, series, start: int, steps: int, manning: 
             )
             first_flow[node[j["id"]]] = float(q[0])
             inflow.append((node[j["id"]], (theta * q[1:] + (1 - theta) * q[:-1]).tolist()))
-    notes.insert(0, f"levels set at {len(stage)} junctions and river discharges at {len(inflow)}, from their stations' readings")
+        if "diversion" in j:
+            from .diversion import route, series as operation_record
+
+            if "inflow" in j or "stage" in j:
+                raise ValueError("a routed diversion needs its own unforced junction")
+            src = j["diversion"]
+            filename = src["file"]
+            if Path(filename).name != filename or not filename.endswith(".csv"):
+                raise ValueError("diversion record must name a local CSV file")
+            lag = float(src.get("lag_h", 0))
+            record = operation_record(Path(region_dir) / filename)
+            initial, added = route(*record, times, lag)
+            if initial or np.any(added):
+                first_flow[node[j["id"]]] = initial
+                inflow.append((node[j["id"]], added.tolist()))
+                notes.append(f"{j['id']} receives the recorded diversion in {filename} with {lag:g} hours of travel")
+    notes.insert(0, f"levels set at {len(stage)} junctions and river discharges at {len(inflow)}, from the configured boundaries")
 
     gates = []
     for k, g in enumerate(cfg.get("gates", [])):

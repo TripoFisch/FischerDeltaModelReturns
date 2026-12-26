@@ -678,6 +678,7 @@ def run(region_dir: Path, store: Store, out_root: Path, keep: int = 3) -> Path:
     if not keep_rec.any():
         raise ValueError("the run published no steps")
     level_ch, area_ch, q_ch = out["ch_level"], out["ch_area"], out["end_q"]
+    built = open_network.sections_at(built, t0)
     geo, ids = geometry(reach, cfg, built, np.nanmean(level_ch[keep_rec], axis=0), region_dir=region_dir)
     bed_ch = np.array([np.mean([s["z"][0] for s in c["sections"]]) for c in built["channels"]])
     depth_ch = np.clip(level_ch - bed_ch[None, :], 0.0, None)
