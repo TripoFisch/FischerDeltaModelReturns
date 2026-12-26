@@ -1,0 +1,775 @@
+{
+  "scope": "Input eligibility and exact retained geometry only; no new hydraulic run or observation score.",
+  "sources": {
+    "docs/design/gate-strait-coast.md": {
+      "sha256": "b6fd9971424a0cf5770d95d7fe2e6d6cdb923ef7398a6bf3529e0a990805bbdd",
+      "bytes": 10646,
+      "retained_snapshot": "evidence/reference-snapshots/docs/design/gate-strait-coast.md"
+    },
+    "regions/sf-bay-delta/bay.toml": {
+      "sha256": "f6eed3e399d3d0cf19a789d56940959495b6c1bb1996043f51df0ab5f613dff6",
+      "bytes": 23722,
+      "retained_snapshot": "evidence/reference-snapshots/regions/sf-bay-delta/bay.toml"
+    },
+    "regions/sf-bay-delta/coast.toml": {
+      "sha256": "b0a01f3a318affcbc13bac2e0041a0298b28133b17f4dd84c265ea3555488027",
+      "bytes": 12112,
+      "retained_snapshot": "evidence/reference-snapshots/regions/sf-bay-delta/coast.toml"
+    },
+    "regions/sf-bay-delta/exchange.toml": {
+      "sha256": "314c201ea96bc820814544a6dac32d0afd3a8ee24c000f1eb2c9d2d0a9eaee83",
+      "bytes": 4640,
+      "retained_snapshot": "evidence/reference-snapshots/regions/sf-bay-delta/exchange.toml"
+    },
+    "tools/validation/gate_operator_ladder/evidence/coarse-mesh.npz": {
+      "sha256": "ead35082c88a79f72e530e7c0cac2695ceabd1a4e0c54f3c1147f35b36398f74",
+      "bytes": 1752158,
+      "retained_snapshot": null
+    },
+    "tools/validation/gate_operator_ladder/evidence/mesh-edges.json": {
+      "sha256": "dbecf885b3fbf953eda23ddd57ace0f02d085f85a17b559e04135cdaac4564b5",
+      "bytes": 2268,
+      "retained_snapshot": null
+    },
+    "tools/validation/gate_operator_ladder/evidence/mesh-source-audit.json": {
+      "sha256": "3d41ab35ad683f8d648198f6f5032fc326971193b9782c34c76665e04ec3bf2d",
+      "bytes": 9396,
+      "retained_snapshot": null
+    },
+    "tools/validation/gate_operator_ladder/evidence/geometry-lineage.json": {
+      "sha256": "232aa7127e3f03aea87c509278c6cccfe7e3319be4b6ce6cae099e297feab3be",
+      "bytes": 588,
+      "retained_snapshot": null
+    },
+    "tools/validation/gate_current_followup/evidence/source-receipts.json": {
+      "sha256": "68da2a319b873aef00454efdf6faa588d3114c07ca127e043b2ca0180d738b43",
+      "bytes": 22417,
+      "retained_snapshot": null
+    },
+    "tools/validation/gate_adcp_benchmark/evidence/usgs-download-receipt.json": {
+      "sha256": "4d6630e808620d2fe14dd0de3e1af54b79c6c04fc761528fc6bbd80d1e481eef",
+      "bytes": 1643,
+      "retained_snapshot": null
+    },
+    "tools/validation/gate_adcp_benchmark/evidence/raw-clock-audit.json": {
+      "sha256": "f4718c8743adf457f44e0a6bc8973f84f561f154fa8cdfcfd52cad01ee2706b4",
+      "bytes": 388721,
+      "retained_snapshot": null
+    },
+    "tools/validation/gate_operator_ladder/evidence/historical-forcing-requests.json": {
+      "sha256": "f0177971cb722fa5e4d17f787c91b4b2d58037534e750a988929ddf13bc52ba8",
+      "bytes": 861,
+      "retained_snapshot": null
+    },
+    "tools/validation/coastal_current_contest/plan.json": {
+      "sha256": "2766074907746275362d3f62cd5360df2f3f43b37fdef45c07072a4a29fa79b7",
+      "bytes": 6826,
+      "retained_snapshot": null
+    },
+    "tools/validation/coastal_join_followup/evidence/seam-ledger.json": {
+      "sha256": "b4605dd395bbe664f2f43496c5144310bf79b2bf7786882f97b717dc4f39ec91",
+      "bytes": 1021727,
+      "retained_snapshot": null
+    },
+    "tools/validation/bay_nearshore_current_contest/evidence/source-operator/source-metadata.json": {
+      "sha256": "d7a53814cd8998f878a8723a6d1defe74bdc1912317caf0cca41d83a332646ba",
+      "bytes": 7279,
+      "retained_snapshot": null
+    }
+  },
+  "retained_inventory_sha256": "664f77f69aca85f7f18f6ae15b8eecc1120137cbdd6bd4cf0f84da874839df2a",
+  "native": {
+    "fields": 20,
+    "first_utc": "2017-02-27T17:00:00+00:00",
+    "last_utc": "2017-02-28T12:00:00+00:00",
+    "common_variables": [
+      "Itime",
+      "Itime2",
+      "Times",
+      "a1u",
+      "a2u",
+      "art1",
+      "art2",
+      "atmos_press",
+      "aw0",
+      "awx",
+      "awy",
+      "h",
+      "iint",
+      "lat",
+      "latc",
+      "lon",
+      "lonc",
+      "nbe",
+      "nbsn",
+      "nbve",
+      "net_heat_flux",
+      "nprocs",
+      "ntsn",
+      "ntve",
+      "nv",
+      "partition",
+      "salinity",
+      "short_wave",
+      "siglay",
+      "siglev",
+      "tauc",
+      "temp",
+      "time",
+      "u",
+      "uwind_speed",
+      "v",
+      "vwind_speed",
+      "wet_cells",
+      "wet_cells_prev_ext",
+      "wet_cells_prev_int",
+      "wet_nodes",
+      "wet_nodes_prev_int",
+      "x",
+      "xc",
+      "y",
+      "yc",
+      "zeta"
+    ],
+    "finite_value_inventory": {
+      "h": {
+        "finite_values": 1082400,
+        "total_values": 1082400,
+        "minimum": 1.0,
+        "maximum": 110.23999786376953
+      },
+      "zeta": {
+        "finite_values": 1082400,
+        "total_values": 1082400,
+        "minimum": -0.9869167804718018,
+        "maximum": 1.7547141313552856
+      },
+      "siglev": {
+        "finite_values": 22730400,
+        "total_values": 22730400,
+        "minimum": -1.0,
+        "maximum": -0.0
+      },
+      "temp": {
+        "finite_values": 21648000,
+        "total_values": 21648000,
+        "minimum": 7.8303327560424805,
+        "maximum": 13.161450386047363
+      },
+      "salinity": {
+        "finite_values": 21648000,
+        "total_values": 21648000,
+        "minimum": -2.4898266559603144e-08,
+        "maximum": 33.483314514160156
+      },
+      "u": {
+        "finite_values": 40905600,
+        "total_values": 40905600,
+        "minimum": -3.652350425720215,
+        "maximum": 1.958865761756897
+      },
+      "v": {
+        "finite_values": 40905600,
+        "total_values": 40905600,
+        "minimum": -2.211048126220703,
+        "maximum": 1.8518059253692627
+      },
+      "uwind_speed": {
+        "finite_values": 2045280,
+        "total_values": 2045280,
+        "minimum": -0.9389702081680298,
+        "maximum": 7.620070457458496
+      },
+      "vwind_speed": {
+        "finite_values": 2045280,
+        "total_values": 2045280,
+        "minimum": -9.336581230163574,
+        "maximum": 0.8650527000427246
+      }
+    },
+    "no_vertical_velocity_variable": true,
+    "datum": "CF geoid labels only; no identified geoid realization, survey epoch or observation datum tie.",
+    "clock": "Actual UTC Itime/Itime2 from 2013-01-01; nominal hourly snapshots, no acquisition integration endpoints."
+  },
+  "modern": {
+    "root": "/srv/fdmr-compute/research/coastal-currents-20261204h",
+    "files": [
+      {
+        "path": "/srv/fdmr-compute/research/coastal-currents-20261204h/results/fields-h2/series.npz",
+        "available": true,
+        "bytes": 187941801,
+        "sha256": "300054746441f531f7da0dd9a91b52942b61a6e86055198c83be02df9004b86c",
+        "members": {
+          "t.npy": {
+            "shape": [
+              337
+            ],
+            "dtype": "int64",
+            "fortran_order": false
+          },
+          "bay_used.npy": {
+            "shape": [
+              8170
+            ],
+            "dtype": "int64",
+            "fortran_order": false
+          },
+          "coast_x.npy": {
+            "shape": [
+              1217
+            ],
+            "dtype": "float64",
+            "fortran_order": false
+          },
+          "coast_y.npy": {
+            "shape": [
+              1217
+            ],
+            "dtype": "float64",
+            "fortran_order": false
+          },
+          "coast_lon.npy": {
+            "shape": [
+              1217
+            ],
+            "dtype": "float64",
+            "fortran_order": false
+          },
+          "coast_lat.npy": {
+            "shape": [
+              1217
+            ],
+            "dtype": "float64",
+            "fortran_order": false
+          },
+          "coast_tri.npy": {
+            "shape": [
+              2243,
+              3
+            ],
+            "dtype": "int64",
+            "fortran_order": false
+          },
+          "coast_depth.npy": {
+            "shape": [
+              1217
+            ],
+            "dtype": "float64",
+            "fortran_order": false
+          },
+          "coast_join.npy": {
+            "shape": [
+              66,
+              2
+            ],
+            "dtype": "int64",
+            "fortran_order": false
+          },
+          "coast_open.npy": {
+            "shape": [
+              94,
+              2
+            ],
+            "dtype": "int64",
+            "fortran_order": false
+          },
+          "full_bay_x.npy": {
+            "shape": [
+              8429
+            ],
+            "dtype": "float64",
+            "fortran_order": false
+          },
+          "full_bay_y.npy": {
+            "shape": [
+              8429
+            ],
+            "dtype": "float64",
+            "fortran_order": false
+          },
+          "full_bay_lon.npy": {
+            "shape": [
+              8429
+            ],
+            "dtype": "float64",
+            "fortran_order": false
+          },
+          "full_bay_lat.npy": {
+            "shape": [
+              8429
+            ],
+            "dtype": "float64",
+            "fortran_order": false
+          },
+          "full_bay_tri.npy": {
+            "shape": [
+              13163,
+              3
+            ],
+            "dtype": "int64",
+            "fortran_order": false
+          },
+          "full_bay_depth.npy": {
+            "shape": [
+              8429
+            ],
+            "dtype": "float64",
+            "fortran_order": false
+          },
+          "coast_raw_u.npy": {
+            "shape": [
+              337,
+              1217
+            ],
+            "dtype": "float32",
+            "fortran_order": false
+          },
+          "coast_raw_v.npy": {
+            "shape": [
+              337,
+              1217
+            ],
+            "dtype": "float32",
+            "fortran_order": false
+          },
+          "coast_raw_level.npy": {
+            "shape": [
+              337,
+              1217
+            ],
+            "dtype": "float32",
+            "fortran_order": false
+          },
+          "coast_raw_u_views.npy": {
+            "shape": [
+              337,
+              2,
+              1217
+            ],
+            "dtype": "float32",
+            "fortran_order": false
+          },
+          "coast_raw_v_views.npy": {
+            "shape": [
+              337,
+              2,
+              1217
+            ],
+            "dtype": "float32",
+            "fortran_order": false
+          },
+          "coast_raw_u_top.npy": {
+            "shape": [
+              337,
+              1217
+            ],
+            "dtype": "float32",
+            "fortran_order": false
+          },
+          "coast_raw_v_top.npy": {
+            "shape": [
+              337,
+              1217
+            ],
+            "dtype": "float32",
+            "fortran_order": false
+          },
+          "coast_control_u.npy": {
+            "shape": [
+              337,
+              1217
+            ],
+            "dtype": "float32",
+            "fortran_order": false
+          },
+          "coast_control_v.npy": {
+            "shape": [
+              337,
+              1217
+            ],
+            "dtype": "float32",
+            "fortran_order": false
+          },
+          "coast_control_level.npy": {
+            "shape": [
+              337,
+              1217
+            ],
+            "dtype": "float32",
+            "fortran_order": false
+          },
+          "coast_control_u_views.npy": {
+            "shape": [
+              337,
+              2,
+              1217
+            ],
+            "dtype": "float32",
+            "fortran_order": false
+          },
+          "coast_control_v_views.npy": {
+            "shape": [
+              337,
+              2,
+              1217
+            ],
+            "dtype": "float32",
+            "fortran_order": false
+          },
+          "coast_control_u_top.npy": {
+            "shape": [
+              337,
+              1217
+            ],
+            "dtype": "float32",
+            "fortran_order": false
+          },
+          "coast_control_v_top.npy": {
+            "shape": [
+              337,
+              1217
+            ],
+            "dtype": "float32",
+            "fortran_order": false
+          },
+          "coast_E1_u.npy": {
+            "shape": [
+              337,
+              1217
+            ],
+            "dtype": "float32",
+            "fortran_order": false
+          },
+          "coast_E1_v.npy": {
+            "shape": [
+              337,
+              1217
+            ],
+            "dtype": "float32",
+            "fortran_order": false
+          },
+          "coast_E1_level.npy": {
+            "shape": [
+              337,
+              1217
+            ],
+            "dtype": "float32",
+            "fortran_order": false
+          },
+          "coast_E1_u_views.npy": {
+            "shape": [
+              337,
+              2,
+              1217
+            ],
+            "dtype": "float32",
+            "fortran_order": false
+          },
+          "coast_E1_v_views.npy": {
+            "shape": [
+              337,
+              2,
+              1217
+            ],
+            "dtype": "float32",
+            "fortran_order": false
+          },
+          "coast_E1_u_top.npy": {
+            "shape": [
+              337,
+              1217
+            ],
+            "dtype": "float32",
+            "fortran_order": false
+          },
+          "coast_E1_v_top.npy": {
+            "shape": [
+              337,
+              1217
+            ],
+            "dtype": "float32",
+            "fortran_order": false
+          },
+          "bay_raw_u.npy": {
+            "shape": [
+              337,
+              8429
+            ],
+            "dtype": "float32",
+            "fortran_order": false
+          },
+          "bay_raw_v.npy": {
+            "shape": [
+              337,
+              8429
+            ],
+            "dtype": "float32",
+            "fortran_order": false
+          },
+          "bay_raw_level.npy": {
+            "shape": [
+              337,
+              8429
+            ],
+            "dtype": "float32",
+            "fortran_order": false
+          },
+          "bay_raw_u_views.npy": {
+            "shape": [
+              337,
+              2,
+              8429
+            ],
+            "dtype": "float32",
+            "fortran_order": false
+          },
+          "bay_raw_v_views.npy": {
+            "shape": [
+              337,
+              2,
+              8429
+            ],
+            "dtype": "float32",
+            "fortran_order": false
+          },
+          "bay_control_u.npy": {
+            "shape": [
+              337,
+              8429
+            ],
+            "dtype": "float32",
+            "fortran_order": false
+          },
+          "bay_control_v.npy": {
+            "shape": [
+              337,
+              8429
+            ],
+            "dtype": "float32",
+            "fortran_order": false
+          },
+          "bay_control_level.npy": {
+            "shape": [
+              337,
+              8429
+            ],
+            "dtype": "float32",
+            "fortran_order": false
+          },
+          "bay_control_u_views.npy": {
+            "shape": [
+              337,
+              2,
+              8429
+            ],
+            "dtype": "float32",
+            "fortran_order": false
+          },
+          "bay_control_v_views.npy": {
+            "shape": [
+              337,
+              2,
+              8429
+            ],
+            "dtype": "float32",
+            "fortran_order": false
+          }
+        },
+        "clock": {
+          "member": "t",
+          "count": 337,
+          "first": 1795219200.0,
+          "last": 1796428800.0
+        }
+      },
+      {
+        "path": "/srv/fdmr-compute/research/coastal-currents-20261204h/results/fields-h2/branches/control/geometry/bay.json",
+        "available": true,
+        "bytes": 701257,
+        "sha256": "d1f129edcc89156c97da6b7adb027f7f223af2f7abd03277205867b693da294b",
+        "keys": [
+          "depth_m",
+          "diffusivity_m2s",
+          "dims",
+          "edges",
+          "lat",
+          "lon",
+          "mouth",
+          "reach",
+          "storage",
+          "triangles",
+          "x",
+          "y"
+        ],
+        "array_lengths": {
+          "lon": 8170,
+          "lat": 8170,
+          "x": 8170,
+          "y": 8170,
+          "depth_m": 8170,
+          "triangles": 12656,
+          "diffusivity_m2s": 8170,
+          "storage": 86
+        }
+      },
+      {
+        "path": "/srv/fdmr-compute/research/coastal-currents-20261204h/results/fields-h2/branches/control/geometry/coast.json",
+        "available": true,
+        "bytes": 95527,
+        "sha256": "9a63412a938b98d2af39d0c123d761717e29942084f7961b39c97d3dd769a89d",
+        "keys": [
+          "depth_m",
+          "diffusivity_m2s",
+          "dims",
+          "edges",
+          "lat",
+          "lon",
+          "reach",
+          "triangles",
+          "x",
+          "y"
+        ],
+        "array_lengths": {
+          "lon": 1217,
+          "lat": 1217,
+          "x": 1217,
+          "y": 1217,
+          "depth_m": 1217,
+          "triangles": 2243,
+          "diffusivity_m2s": 1217
+        }
+      }
+    ],
+    "interpretation": "Separate November/December 2026 development archive. Not historical February 2017 forcing."
+  },
+  "cuts": {
+    "historical_SFBOFS_open_boundary": {
+      "edges": 46,
+      "vertices": 46,
+      "bbox_lonlat": [
+        -123.0228271484375,
+        37.591819763183594,
+        -122.5260009765625,
+        37.99569320678711
+      ],
+      "source_depth_range_m": [
+        16.957000732421875,
+        79.7699818875994
+      ],
+      "length_in_source_metric_coordinates_m": 75664.47677809242,
+      "lineage": "2017 native geometry; production coarsening with declared modern metric-coordinate bridge"
+    },
+    "historical_coarse_delta_classification": {
+      "edges": 16,
+      "vertices": 19,
+      "bbox_lonlat": [
+        -121.80125427246094,
+        38.01736068725586,
+        -121.79058837890625,
+        38.06656265258789
+      ],
+      "source_depth_range_m": [
+        1.034999966621399,
+        10.644335119697931
+      ],
+      "length_in_source_metric_coordinates_m": 6095.147930466317,
+      "lineage": "2017 operator-ladder classification; not a complete Gate ownership cut"
+    },
+    "modern_Bay_to_coast": {
+      "edges": 66,
+      "vertices": 67,
+      "bbox_lonlat": [
+        -122.95009,
+        37.6438,
+        -122.4942,
+        38.03066
+      ],
+      "source_depth_range_m": [
+        7.66,
+        68.2
+      ],
+      "length_in_source_metric_coordinates_m": 94799.04996026929,
+      "lineage": "2026 serialized development geometry"
+    },
+    "modern_coast_to_Bay": {
+      "edges": 66,
+      "vertices": 67,
+      "bbox_lonlat": [
+        -122.95009,
+        37.6438,
+        -122.4942,
+        38.03066
+      ],
+      "source_depth_range_m": [
+        7.66,
+        68.2
+      ],
+      "length_in_source_metric_coordinates_m": 94799.04996026929,
+      "lineage": "2026 serialized development geometry"
+    },
+    "modern_coast_outer_boundary": {
+      "edges": 94,
+      "vertices": 95,
+      "bbox_lonlat": [
+        -124.19344,
+        36.81242,
+        -122.37777,
+        38.47873
+      ],
+      "source_depth_range_m": [
+        15.0,
+        100.0
+      ],
+      "length_in_source_metric_coordinates_m": 365204.9814442315,
+      "lineage": "2026 serialized development geometry"
+    },
+    "modern_Bay_to_Delta": {
+      "edges": 36,
+      "vertices": 56,
+      "bbox_lonlat": [
+        -122.10263,
+        38.01736,
+        -121.79059,
+        38.21253
+      ],
+      "source_depth_range_m": [
+        1.03,
+        10.64
+      ],
+      "length_in_source_metric_coordinates_m": 11627.526245318048,
+      "lineage": "2026 serialized development geometry"
+    }
+  },
+  "modern_seam_exact_coordinate_bijection": true,
+  "existing_Gate_reference": {
+    "name": "the Golden Gate",
+    "line_lonlat": [
+      [
+        -122.4768,
+        37.8085
+      ],
+      [
+        -122.479,
+        37.829
+      ]
+    ],
+    "inside_lonlat": [
+      -122.42,
+      37.83
+    ],
+    "scope": "Existing map-chosen parcel diagnostic line under the bridge, not surveyed replacement-port geometry."
+  },
+  "gate_ports": {
+    "Bay_Gate_cut": "NOT DECLARED",
+    "Gate_coast_cut": "NOT DECLARED",
+    "parent_cell_removal_map": "NOT DECLARED",
+    "wet_face_and_layer_overlap_map": "NOT DECLARED"
+  },
+  "eligibility": {
+    "historical_prescribed_boundary_diagnostic": "conditional: source fields are retained; cuts, remapping, initialization/spinup, datum treatment and density/heat convention must be frozen",
+    "historical_two_way_replacement": "unavailable: source fields have no responsive Bay/coast hydraulic dynamics",
+    "historical_WCOFS_or_DSM2_substitution": "not admitted: no matched 2017 coastal forcing or crossing-hour series retained here",
+    "independent_forecast_skill": "not admitted: February cohort already exposed; retrospective source availability and observation operators remain conditional"
+  },
+  "inventory_source_sha256": "f072755ea44ecface430409156c7986322c61f145183d2d7c5be504c7f72783c"
+}

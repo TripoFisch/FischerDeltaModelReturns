@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "input_sha256": "c6536fbe5bc4248aecfad9816d4852b771a0d439a9acf37e295e7a9c5fbdec86",
+  "audit_source_sha256": "5dbaa10cc652fc5259872db3462a5d1f0e0b942fa78c3bd0a9e2b3fe81f349bc",
+  "cases": 4,
+  "samples_per_triangle": 125751,
+  "rows": [
+    {
+      "label": "hour_336",
+      "triangle": 1996,
+      "independent_gradient_s_inv": 0.0015226955079541249,
+      "independent_ratio": 2.4371775086032508,
+      "reported_gradient_s_inv": 0.001522695507954121,
+      "difference_s_inv": 3.903127820947816e-18,
+      "barycentric_maximum": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rejection_confirmed": true
+    },
+    {
+      "label": "interval_335_0.25",
+      "triangle": 1996,
+      "independent_gradient_s_inv": 0.001677821756729107,
+      "independent_ratio": 2.456305931976711,
+      "reported_gradient_s_inv": 0.0016778217567291053,
+      "difference_s_inv": 1.734723475976807e-18,
+      "barycentric_maximum": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rejection_confirmed": true
+    },
+    {
+      "label": "interval_335_0.5",
+      "triangle": 1996,
+      "independent_gradient_s_inv": 0.001626059194440288,
+      "independent_ratio": 2.450249798420462,
+      "reported_gradient_s_inv": 0.001626059194440288,
+      "difference_s_inv": 0.0,
+      "barycentric_maximum": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rejection_confirmed": true
+    },
+    {
+      "label": "interval_335_0.75",
+      "triangle": 1996,
+      "independent_gradient_s_inv": 0.0015743512631325,
+      "independent_ratio": 2.443885364543554,
+      "reported_gradient_s_inv": 0.001574351263132499,
+      "difference_s_inv": 1.0842021724855044e-18,
+      "barycentric_maximum": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rejection_confirmed": true
+    }
+  ],
+  "method": "Separate Cartesian 2x2 gradient solves at 125751 barycentric points per retained triangle; no producer imports or stationary-polynomial extrema.",
+  "limitation": "Checks rejected slices, not the entire assembled field or all-time maximum. A sampled lower bound above the retained limit is sufficient to confirm rejection."
+}

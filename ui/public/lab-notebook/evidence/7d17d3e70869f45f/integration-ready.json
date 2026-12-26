@@ -1,0 +1,47 @@
+{
+  "status": "staged-only, not activated",
+  "compute_root": "/srv/fdmr-compute/research/basemap-coverage-20261206a",
+  "ct705_staging": "/srv/fdmr-data/basemap-staged-20261206",
+  "verified_ct_copies": [
+    {
+      "region": "columbia",
+      "archive_bytes": 160707564,
+      "archive_sha256": "37d151dbf942cb2b1debcc0da55607d5c16c29b63500c0ba078fcc9807ef04c3",
+      "build_manifest_sha256": "4e45d24649809f69bf05008dd7971eaa7927137dca7a757684ac0554335772f2",
+      "build_config_sha256": "0e9017b00994e5d68a577fe7c5a7beb8b58bec6c24ec4c01714b6878f3bde701",
+      "active_config_sha256": "0e9017b00994e5d68a577fe7c5a7beb8b58bec6c24ec4c01714b6878f3bde701",
+      "recipe_match": true
+    },
+    {
+      "region": "rhine-meuse",
+      "archive_bytes": 1366748363,
+      "archive_sha256": "e962742b59114c9c2bcfea03400b54af9bb57418380dafe26b3fe3685cbbf633",
+      "build_manifest_sha256": "c4091c8012b3ab56894a49909b26e6c2e16835da11769d1371ee65d89d0b2521",
+      "build_config_sha256": "31d4dbf3af36e5a5510105835b308cc66b1755f635a0ad9ef4688d3bac44c817",
+      "active_config_sha256": "783bf0c6dc2a9dc348d9acd847cbbbf9bbabd8900ebf4458bc1d550c01f831ca",
+      "recipe_match": true
+    },
+    {
+      "region": "sf-bay-delta",
+      "archive_bytes": 482305979,
+      "archive_sha256": "32e3dec36f94b3db2e34374aacf4a44efb6667008fe654cd1beb7c63ec61ac4c",
+      "build_manifest_sha256": "3e215344b25af2bdb765caa81ffd139744cec960d5f304cc6519ba52c9372bd0",
+      "build_config_sha256": "69c32f3b9b7d1431ea4ad8109098458a3e352acc3b34acdb6344a1a0b595aa44",
+      "active_config_sha256": "69c32f3b9b7d1431ea4ad8109098458a3e352acc3b34acdb6344a1a0b595aa44",
+      "recipe_match": true
+    }
+  ],
+  "reviewed_source_hashes": {
+    "runner/web/deploy_basemap.py": "f397a3f53b514cabde1b6507e7c741a507c74f57b2b02aecf0a3f3439d319344",
+    "python/tests/test_basemap.py": "7540ef0b2329ee8532039a799d6869b4aeaa5166e24e3beca8fe4e56bfc58a24",
+    "docs/basemap.md": "93a366660d7cbb3f4913cccc6f40f01ad4ebc08b1dae32d662c45957fd8ac8a0"
+  },
+  "tests": {
+    "basemap": 22,
+    "main_deployment": 32,
+    "total_passed": 54,
+    "existing_skipped": 3
+  },
+  "independent_review": "UI agent reviewed promoter; no blocker",
+  "staged_verification_sha256": "cfcbe61b6ca18a7e95af6084f173fe7e71adf333cf10632cb2405acc9269c04d"
+}

@@ -1,0 +1,146 @@
+{
+  "classification": "New primary metadata and operating-document audit; no qualified new discharge values or current gate rating obtained.",
+  "requests": 15,
+  "http_successes": 14,
+  "network_failures": 1,
+  "eligible_new_flow_products": 0,
+  "sources": {
+    "wdl_RCS": {
+      "name": "wdl_RCS",
+      "url": "https://wdl.water.ca.gov/WaterDataLibrary/StationDetails.aspx?Station=A02939Q&source=map",
+      "requested_utc": "2026-12-06T04:37:26.373610+00:00",
+      "status": 200,
+      "final_url": "https://wdl.water.ca.gov/WaterDataLibrary/StationDetails.aspx?Station=A02939Q&source=map",
+      "content_type": "text/html; charset=utf-8",
+      "path": "wdl_RCS.html",
+      "bytes": 118210,
+      "sha256": "866fea53d44e077ee8a14991d7551ea66f57760554576b1ead698736c609a971"
+    },
+    "wdl_home": {
+      "name": "wdl_home",
+      "url": "https://wdl.water.ca.gov/WaterDataLibrary/",
+      "requested_utc": "2026-12-06T04:37:48.747581+00:00",
+      "status": 200,
+      "final_url": "https://wdl.water.ca.gov/WaterDataLibrary/",
+      "content_type": "text/html; charset=utf-8",
+      "path": "wdl_home.html",
+      "bytes": 72327,
+      "sha256": "54752aa406dd62f323ed8f698b20a494600046658abd862a2c69d1d04f4d9794"
+    },
+    "cdec_NIC": {
+      "name": "cdec_NIC",
+      "url": "https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=NIC",
+      "requested_utc": "2026-12-06T04:37:48.956480+00:00",
+      "status": 200,
+      "final_url": "https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=NIC",
+      "content_type": "text/html;charset=UTF-8",
+      "path": "cdec_NIC.html",
+      "bytes": 76993,
+      "sha256": "e3e11ded8ed1cb42e7fb2b3f60054f76a3d85c1672e40f91bee18dd9085d98be"
+    },
+    "cdec_BPG": {
+      "name": "cdec_BPG",
+      "url": "https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=BPG",
+      "requested_utc": "2026-12-06T04:37:49.138881+00:00",
+      "status": 200,
+      "final_url": "https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=BPG",
+      "content_type": "text/html;charset=UTF-8",
+      "path": "cdec_BPG.html",
+      "bytes": 74698,
+      "sha256": "d44412f549d799b4ce93d0ce127c5a9e9cf687d6a867e8f8263f55978080b257"
+    },
+    "cdec_BRW": {
+      "name": "cdec_BRW",
+      "url": "https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=BRW",
+      "requested_utc": "2026-12-06T04:37:49.265078+00:00",
+      "status": 200,
+      "final_url": "https://cdec.water.ca.gov/dynamicapp/staMeta?station_id=BRW",
+      "content_type": "text/html;charset=UTF-8",
+      "path": "cdec_BRW.html",
+      "bytes": 77867,
+      "sha256": "fbd8a800f36695ce50fcdc925edcbaec79a4ac50f45e2ce7cdb717f40db89376"
+    },
+    "usgs_bear_location": {
+      "name": "usgs_bear_location",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/monitoring-locations/items/USGS-11424000?f=json",
+      "requested_utc": "2026-12-06T04:37:49.358763+00:00",
+      "status": 200,
+      "final_url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/monitoring-locations/items/USGS-11424000?f=json",
+      "content_type": "application/json; charset=utf-8",
+      "path": "usgs_bear_location.json",
+      "bytes": 2615,
+      "sha256": "53ead351aa55ec842b2dedbc29e143390a6b957ff5b9e47a90500779a610c3d0"
+    },
+    "sites_rd108_2026": {
+      "name": "sites_rd108_2026",
+      "url": "https://sitesproject.org/wp-content/uploads/2025/12/02-09-Operations-Agreement-with-Reclamation-District-108-11.20.26.pdf",
+      "requested_utc": "2026-12-06T04:37:49.517319+00:00",
+      "status": 200,
+      "final_url": "https://sitesproject.org/wp-content/uploads/2025/12/02-09-Operations-Agreement-with-Reclamation-District-108-11.20.26.pdf",
+      "content_type": "application/pdf",
+      "path": "sites_rd108_2026.pdf",
+      "bytes": 783679,
+      "sha256": "d4b4f5173a6a345f72c522172fc738d46808fe69af893e6ad4942d00291475eb"
+    },
+    "delta_operations_2023_2025": {
+      "name": "delta_operations_2023_2025",
+      "url": "https://www.deltacouncil.ca.gov/pdf/science-program/review-documents/2024-02-28-appendix-d-north-delta-food-subsidies-operations-and-monitoring-plan.pdf",
+      "requested_utc": "2026-12-06T04:37:49.649867+00:00",
+      "status": 200,
+      "final_url": "https://www.deltacouncil.ca.gov/pdf/science-program/review-documents/2024-02-28-appendix-d-north-delta-food-subsidies-operations-and-monitoring-plan.pdf",
+      "content_type": "application/pdf",
+      "path": "delta_operations_2023_2025.pdf",
+      "bytes": 5241381,
+      "sha256": "47723a9bf5367d5421fb3c37de1cf5c3bf8df3749602d7e56bcbb0b82eaa8cb2"
+    },
+    "knights_bathymetry_metadata": {
+      "name": "knights_bathymetry_metadata",
+      "url": "https://gis.water.ca.gov/arcgis/rest/services/Elevation/i06_Singlebeam_Bathymetry/FeatureServer/56?f=pjson",
+      "requested_utc": "2026-12-06T04:37:50.872049+00:00",
+      "error": "TimeoutError: The read operation timed out"
+    },
+    "feather_winter_diversion": {
+      "name": "feather_winter_diversion",
+      "url": "https://www.waterboards.ca.gov/waterrights/water_issues/programs/ceqa/docs/2024/a031191-pis.pdf",
+      "requested_utc": "2026-12-06T04:38:20.963327+00:00",
+      "status": 200,
+      "final_url": "https://www.waterboards.ca.gov/waterrights/water_issues/programs/ceqa/docs/2024/a031191-pis.pdf",
+      "content_type": "application/pdf",
+      "path": "feather_winter_diversion.pdf",
+      "bytes": 2165329,
+      "sha256": "c348f4045ca8b2c52f9ec8dc869818c1983fc14d2308ab998d48bdc3b359e171"
+    }
+  },
+  "RCS_primary": {
+    "station": "WDL A02939Q / CDEC RCS",
+    "identity": "Ridge Cut Slough at Knights Landing; 38.793509, -121.725458",
+    "metadata": "Stream Flow Rate raw point data and daily means, combined source, 2006-12-06 through 2026-12-02; Mean Velocity raw point data over the same dates. This is positive evidence that a contemporary primary product is offered.",
+    "quality_document": "Public CDCodePopup.aspx retrieved; code 1 good, 2 good edited, 10 good measurement, 15 provisional, 20 dry/no flow, 70 estimated, 110 estimated flow under backwater, 140 not checked, 150 extrapolated rating, 151 missing, 170 unreliable. No codes assigned to unavailable values.",
+    "acquisition": "Two POST replays of the published raw-flow trace control returned HTTP 200 HTML with empty station/output fields, no observations. The second used the published final client state. Preserve both failures. Browser export fallback unavailable in this chat. The failed replay does not establish absence of data or a provider outage.",
+    "gate": "Raw trace units, record-level quality and export clock not verified; no alternate RCS series scored or substituted. Original signed flow remains. Mirrors are not independent truth.",
+    "orientation": "Original ledger orientation is retained. Fresh metadata confirms the station identity; it does not independently certify the raw export velocity/flow sign convention. No new sign or rating is imposed."
+  },
+  "KLG_KNL": {
+    "new_document": "Sites/RD108 November 2026 board attachment, visually watermarked DRAFT, PDF page 23 / printed page 21, Table B.1.",
+    "finding": "Describes KLOG slides, flaps and fish screens; intended one-way CBD-to-Sacramento discharge. Ridge Cut is hydraulically connected about 1,800 feet upstream with no separating gate/weir. This corroborates the internal-outlet topology, not executed agreement or current hardware-channel mapping.",
+    "operating_evidence": "DWR 2023-2025 North Delta Food Subsidies plan, pages 36, 44, 46 and 50: KLOG controls CBD elevation; RD108 and GCID move Sacramento water through Colusa; some recycling pumping is explicit. The 27-foot future action target and contractor NAVD88 stage/flow sites are planned operating/monitoring specifications, not 2026 actual hydrographs or a KLG/KNL zero tie.",
+    "still_missing": [
+      "dated common reference for KLG/KNL",
+      "CDEC channel-to-slide/flap mapping",
+      "current independent gate discharge/rating",
+      "current connected stage-volume geometry"
+    ],
+    "geometry_request": "DWR Knights Landing 2010 wet-section metadata endpoint timed out; indexed description refers to historical NAVD88 sections, not a current connected stage-volume survey. No new geometry used."
+  },
+  "lower_Feather_Bear": {
+    "FSB": "Prior primary metadata identifies Boyd Landing / above Star Bend as one gauge, with stage-computed discharge. Yuba is upstream; Bear is downstream. Retired FBL is not another source.",
+    "NIC": "Current CDEC metadata offers stage, not discharge. NAVD88 transition is documented in 2016; stages below an 18.60-foot recordable floor are not displayed. No stage-to-flow estimate made.",
+    "BPG": "CDEC confirms flow ended 2025-08-25 because rating is not maintained. Sensor stage floor 44.02 feet is documented. Its current stage or old rating cannot replace a 2026 mouth-flow boundary.",
+    "BRW_USGS": "CDEC BRW at Wheatland is a USGS/DWR flow mirror; original diagnostic uses USGS 11424000. CDEC BRW metadata lists 71.92 ft NGVD29 zero while current USGS location lists 72.71 ft NAVD88 altitude; these are different references, not an established 0.79-foot error or correction.",
+    "intermediate_withdrawals": "State Water Board proposed Garden Highway winter-diversion study documents an existing Feather intake and upstream FSB compliance control, with other intervening water-right diversions explicitly recognized. The proposed 86-cfs rate and 4,320-acre-foot seasonal amount are authorization/design quantities, never observed 2026 withdrawals. An omitted exterior withdrawal has the wrong sign to remove a negative budget residual. A transfer inside the expanded control volume cancels when both ends are included.",
+    "production_distinction": "Root separately found published Feather model omitted downstream Bear base discharge. This diagnostic already includes the Bear gauge volume. Repairing publication cannot be credited as reducing this observed budget residual."
+  },
+  "uncertainty": "No primary source supplies a calibrated continuous-error bound for these exact masks. Required single-boundary corrections are diagnostic scales, not estimates, feasible-flow limits, probability intervals or applied calibration. Verona-only explanation is algebraically inconsistent with both adjacent observed residuals under every retained storage case.",
+  "independence": "No new contemporary independent event was eligible or attempted. All five masks and annual operations records were already exposed.",
+  "production_changed": false
+}

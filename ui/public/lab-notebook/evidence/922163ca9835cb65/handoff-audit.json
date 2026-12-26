@@ -1,0 +1,120 @@
+{
+  "before": {
+    "from": "tidal",
+    "to": "sea",
+    "owned": [],
+    "cuts": [
+      {
+        "element": 0,
+        "at": 0.0371,
+        "inside": "up",
+        "x": 282452.7,
+        "y": 5779466.2,
+        "lon": 4.12101,
+        "lat": 51.97595,
+        "channel_id": 1,
+        "channel_name": "nieuwe-waterweg-mouth",
+        "receiving_xy_in_mesh": true
+      },
+      {
+        "element": 9,
+        "at": 0.1265,
+        "inside": "up",
+        "x": 282459.5,
+        "y": 5774969.7,
+        "lon": 4.12111,
+        "lat": 51.93552,
+        "channel_id": 10,
+        "channel_name": "hartelkanaal",
+        "receiving_xy_in_mesh": true
+      },
+      {
+        "element": 25,
+        "at": 0.108,
+        "inside": "up",
+        "x": 249225.9,
+        "y": 5719627.5,
+        "lon": 3.63623,
+        "lat": 51.43781,
+        "channel_id": 26,
+        "channel_name": "ws-vlissingen-terneuzen",
+        "receiving_xy_in_mesh": true
+      }
+    ],
+    "junctions": [],
+    "support": "supported",
+    "unsupported": [],
+    "support_provenance": "Intersection of serialized network and receiving mesh geometry; no endpoint snapping or extension."
+  },
+  "after": {
+    "from": "tidal",
+    "to": "sea",
+    "owned": [],
+    "cuts": [],
+    "junctions": [],
+    "support": "unsupported",
+    "unsupported": [
+      {
+        "channel": "nieuwe-waterweg-mouth",
+        "element": 0,
+        "reason": "channel does not connect to provider-supported receiving mesh"
+      },
+      {
+        "channel": "hartelkanaal",
+        "element": 9,
+        "reason": "channel does not connect to provider-supported receiving mesh"
+      },
+      {
+        "channel": "ws-vlissingen-terneuzen",
+        "element": 25,
+        "reason": "channel does not connect to provider-supported receiving mesh"
+      }
+    ],
+    "support_provenance": "Intersection of serialized network and receiving mesh geometry; no endpoint snapping or extension."
+  },
+  "same_cut_channels": false,
+  "gaps": [
+    {
+      "channel": "nieuwe-waterweg-mouth",
+      "original_inside_endpoint": [
+        4.1198,
+        51.9769
+      ],
+      "distance_to_supported_mesh_m": 2026.0445646993035,
+      "nearest_mesh_lonlat": [
+        4.102536652683547,
+        51.9916740289688
+      ]
+    },
+    {
+      "channel": "hartelkanaal",
+      "original_inside_endpoint": [
+        4.0842,
+        51.9398
+      ],
+      "distance_to_supported_mesh_m": 5191.694550001063,
+      "nearest_mesh_lonlat": [
+        4.084199999999999,
+        51.98649000000001
+      ]
+    },
+    {
+      "channel": "ws-vlissingen-terneuzen",
+      "original_inside_endpoint": [
+        3.613,
+        51.434
+      ],
+      "distance_to_supported_mesh_m": 174.57615000009537,
+      "nearest_mesh_lonlat": [
+        3.6129999999999995,
+        51.43243
+      ]
+    }
+  ],
+  "scope": "Geometry ownership/transfer check, not a test of flow or salt continuity between prescribed models.",
+  "source_sha256": {
+    "rhine-meuse-geometry-tidal.json": "25ee5c3c26d1b259d59b6bf42b7c7826c11ced24bf6a41f71bebc8fa9b773cde",
+    "rhine-meuse-geometry-sea.json": "3835b674df084180575ac43171ae1add583dae87888d5932dff15f758001a59e",
+    "candidate-local-final/candidate-mesh.npz": "64bec59533c259991edade08d6a81077b8f346d9d07196cbdd3bba1f520759d2"
+  }
+}

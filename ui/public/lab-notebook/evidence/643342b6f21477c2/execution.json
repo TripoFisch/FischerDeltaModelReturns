@@ -1,0 +1,28 @@
+{
+  "unit": "fdmr-coastal-e4-probe-i1.service",
+  "invocation_id": "21304cf4f18c40fa8cf029905f5f09a8",
+  "result": "success",
+  "meaning": "Program completed; scientific development gate FAILED. No full/native/dye run authorized by this result.",
+  "ExecMainStatus": 0,
+  "start_utc": "2026-12-05T08:21:23Z",
+  "exit_utc": "2026-12-05T08:21:27Z",
+  "CPUUsageNSec": 3208972000,
+  "MemoryPeak_bytes": 502784000,
+  "CPUQuotaPerSecUSec": "1s",
+  "MemoryMax_bytes": 2147483648,
+  "MemorySwapMax_bytes": 0,
+  "TimeoutStartUSec": "5min",
+  "slice": "fdmr-research-hour.slice",
+  "environment_file": "/etc/fdmr-research.env",
+  "remote_output": "/srv/fdmr-compute/research/coastal-conservation-20261204i/e4-probe-i1/results",
+  "archive_sha256": "b7d1167d67db3179154d7e4393b445293f0da2b2b47467e5b444681d6ba73e00",
+  "plan_sha256": "b5c8a6764115aaa43789dd2095708b646ce4db8f941aa53f850276c4d5d58936",
+  "local_validation": {
+    "command": "venv/Scripts/python.exe -m pytest tools/validation/coastal_flux_e4/test_method.py -q",
+    "passed": 7,
+    "elapsed_s": 0.37,
+    "ruff": "E4,E7,E9,F pass"
+  },
+  "services_changed": false,
+  "production_changed": false
+}

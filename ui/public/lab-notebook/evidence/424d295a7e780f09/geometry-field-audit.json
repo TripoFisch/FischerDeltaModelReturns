@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "classification": "source-domain correction, not observed forecast skill",
+  "static_source_sha256": "b5a753d3c0d2c2894ac03262ab2ba54467a3b93691108a0cadc155ecae911350",
+  "original_grid_sha256": "123eb0778d8b259e8b4eac31752e2fa5f067d6c95f4bab6fa83b02bccf5ae826",
+  "dynamic_sources": {
+    "currents": {
+      "file": "currents_20261205T00_20261212T00_1796512040.nc",
+      "sha256": "86c889162c1fc3e25e3798780a08f9a87d11d2120d4548f57048573ac7ed2987"
+    },
+    "salinity": {
+      "file": "salinity_20261205T00_20261212T00_1796512064.nc",
+      "sha256": "700cf549ac62f0527f55d79ad27001d9cf3955f40e89627d1551bea6564a109d"
+    },
+    "temperature": {
+      "file": "temperature_20261205T00_20261212T00_1796512080.nc",
+      "sha256": "052e4f7769a8a60386b6378caa0317756313ffefd9f58bbb4562b9d231ff6d23"
+    },
+    "level": {
+      "file": "level_20261205T00_20261212T00_1796512096.nc",
+      "sha256": "b6bf31392dc18e0196b06bdfb7a6b970663845a00edd607781ec76e07d4c69ef"
+    }
+  },
+  "bathymetry_unchanged": true,
+  "before": {
+    "nodes": 2770,
+    "triangles": 5246,
+    "area_km2": 8203.86649193262,
+    "basemap_water_km2": 6249.097032088276,
+    "basemap_nonwater_km2": 1954.769459844344
+  },
+  "after": {
+    "nodes": 2013,
+    "triangles": 3748,
+    "area_km2": 5861.2586428701115,
+    "basemap_water_km2": 5849.8092609437535,
+    "basemap_nonwater_km2": 11.449381926358
+  },
+  "point_checks": [
+    {
+      "name": "Zierikzee",
+      "lon": 3.92,
+      "lat": 51.651,
+      "before_in_mesh": true,
+      "after_in_mesh": false,
+      "expected_provider_support": false
+    },
+    {
+      "name": "Kerkwerve",
+      "lon": 3.9,
+      "lat": 51.685,
+      "before_in_mesh": true,
+      "after_in_mesh": false,
+      "expected_provider_support": false
+    },
+    {
+      "name": "Steenbergen",
+      "lon": 4.319,
+      "lat": 51.584,
+      "before_in_mesh": true,
+      "after_in_mesh": false,
+      "expected_provider_support": false
+    },
+    {
+      "name": "Roosendaal",
+      "lon": 4.458,
+      "lat": 51.532,
+      "before_in_mesh": true,
+      "after_in_mesh": false,
+      "expected_provider_support": false
+    },
+    {
+      "name": "Grevelingen unsupported enclosed water",
+      "lon": 3.935,
+      "lat": 51.735,
+      "before_in_mesh": true,
+      "after_in_mesh": false,
+      "expected_provider_support": false
+    },
+    {
+      "name": "North Sea",
+      "lon": 3.5,
+      "lat": 51.85,
+      "before_in_mesh": true,
+      "after_in_mesh": true,
+      "expected_provider_support": true
+    },
+    {
+      "name": "North Sea west of Schouwen",
+      "lon": 3.5,
+      "lat": 51.7,
+      "before_in_mesh": true,
+      "after_in_mesh": true,
+      "expected_provider_support": true
+    }
+  ],
+  "hours": 169,
+  "start_s": 1796428800,
+  "end_s": 1797033600,
+  "before_nonfinite_node_hours": {
+    "u": 127933,
+    "v": 127933,
+    "level": 115089,
+    "temperature": 127933,
+    "salinity": 127933,
+    "temperature_top": 127933,
+    "u_top": 127933,
+    "v_top": 127933
+  },
+  "after_nonfinite_node_hours": {
+    "u": 0,
+    "v": 0,
+    "level": 0,
+    "temperature": 0,
+    "salinity": 0,
+    "temperature_top": 0,
+    "u_top": 0,
+    "v_top": 0
+  },
+  "common_supported_node_fields_bitwise_equal": {
+    "u": true,
+    "v": true,
+    "level": true,
+    "temperature": true,
+    "salinity": true,
+    "temperature_top": true,
+    "u_top": true,
+    "v_top": true
+  },
+  "connected_components": 1,
+  "masked_provider_centres_inside_mesh": 0,
+  "mesh_indices_rebuilt": true,
+  "published": null,
+  "limitations": [
+    "Provider mask resolves approximately 1.5\u00c3\u0192\u00c2\u00a2\u00c3\u00a2\u00e2\u20ac\u0161\u00c2\u00ac\u00c3\u00a2\u00e2\u201a\u00ac\u00c5\u201c2 km support, not narrow waterways or exact banks.",
+    "Grevelingen is real water but unsupported by this sea product; removing false support does not add a model for it.",
+    "No closed salt budget is claimed for a prescribed ocean field. All common supported node values remain identical.",
+    "Basemap nonwater area is a cartographic overlap diagnostic, not surveyed coastline error."
+  ]
+}

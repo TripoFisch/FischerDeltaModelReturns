@@ -1,6 +1,0 @@
-{
-  "declared_utc": "2026-12-06T00:23:10.679935+00:00",
-  "canonical_plan_sha256": "1d534a734cf287eb0937ec07ed9a705094fc371f980d8b55c8b139ad13083066",
-  "change": "Before uniform development/full outcomes, replace repeated full argmin index lists in each receipt with SHA256 of exact little-endian int64 arrays and per-time counts. Internal argmin arrays, solve inputs, dual/slack maps, candidate coefficients and all acceptance computations are unchanged. Original 17-case source-r4 retains complete index lists. Recompute the same indices from exact compact inputs for verification. This prevents hundreds of megabytes of repeated progress JSON while retaining deterministic row-map identity.",
-  "scope": "Metadata only. No changed algorithm, constraints, objective, solver setting, gate or support."
-}
