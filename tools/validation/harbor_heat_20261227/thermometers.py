@@ -1,6 +1,5 @@
 """Screen three New York thermometers and compare daily habitat inputs on shared hours."""
 import argparse
-from collections import Counter
 from datetime import date, timedelta
 from itertools import combinations
 from math import ceil, sqrt

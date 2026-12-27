@@ -654,6 +654,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/particle_timestep_repair/storage/rejected-build-cache/INVALID.md`](../tools/validation/particle_timestep_repair/storage/rejected-build-cache/INVALID.md)
 - [`tools/validation/particle_timestep_repair/trajectory_diagnostic/README.md`](../tools/validation/particle_timestep_repair/trajectory_diagnostic/README.md)
 
+## Validation archive / pompton_20261227
+
+- [`tools/validation/pompton_20261227/README.md`](../tools/validation/pompton_20261227/README.md)
+- [`tools/validation/pompton_20261227/protocol.md`](../tools/validation/pompton_20261227/protocol.md)
+
 ## Validation archive / port_split_and_confluence
 
 - [`tools/validation/port_split_and_confluence/RESULTS.md`](../tools/validation/port_split_and_confluence/RESULTS.md)
@@ -1068,6 +1073,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/terrain_profile_gorge_amazon_overbank_vs_ai_c39_20261208/PRE_REGISTRATION.md`](../tools/validation/terrain_profile_gorge_amazon_overbank_vs_ai_c39_20261208/PRE_REGISTRATION.md)
 - [`tools/validation/terrain_profile_gorge_amazon_overbank_vs_ai_c39_20261208/RESULTS.md`](../tools/validation/terrain_profile_gorge_amazon_overbank_vs_ai_c39_20261208/RESULTS.md)
+
+## Validation archive / thermal_reproduction_20261227
+
+- [`tools/validation/thermal_reproduction_20261227/README.md`](../tools/validation/thermal_reproduction_20261227/README.md)
+- [`tools/validation/thermal_reproduction_20261227/protocol.md`](../tools/validation/thermal_reproduction_20261227/protocol.md)
 
 ## Validation archive / threebar_directional_surfacejet_waves_c14_20261208
 

@@ -1,0 +1,77 @@
+{
+  "id": "pompton-source-20261227",
+  "title": "Can a missing tributary explain the large Passaic River errors?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "The Pompton Plains gauge drains 355 of the 762 square miles above Little Falls. The earlier test used only Chatham, which covers 100 square miles.",
+  "question": "Can earlier Pompton River flow forecasts be verified and combined without counting any upstream water twice?",
+  "physics": "The tributary could supply a substantial share of river flow. Basin area alone cannot quantify that share or explain a forecast miss.",
+  "prediction": "Neither period had enough 48-hour coverage to rank an adjustment.",
+  "decision": "Stop this comparison. Test shorter, fully supported intervals separately before considering a change to the river forecast.",
+  "method": [
+    "Check river order and station identities before matching prior tributary forecast issues to Little Falls in October, November and December."
+  ],
+  "measured": [
+    "Basin areas, input issue ages and support at the start and through the following 48 hours. No new forecast ranking."
+  ],
+  "results": [
+    "The Pompton Plains gauge drains 355 of the 762 square miles above Little Falls. The earlier test used only Chatham, which covers 100 square miles.",
+    "Only 6 of 61 October and November starts and 3 of 10 December starts had eligible earlier Pompton forecasts covering 48 hours.",
+    "Pine Brook and Pompton Plains drain separate areas. Adding their upstream gauges again would double count water."
+  ],
+  "limitations": [
+    "Archive issue times could be verified. The exact arrival of these earlier forecasts at Sturgeon could not be confirmed."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Replay from the archived measurements and file receipts. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/pompton_20261227/protocol.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/pompton_20261227/README.md"
+    },
+    {
+      "label": "Gauge and basin receipts",
+      "path": "tools/validation/pompton_20261227/gauges.json"
+    },
+    {
+      "label": "Original upstream discharges and receipts",
+      "path": "tools/validation/pompton_20261227/upstream.json"
+    },
+    {
+      "label": "Coverage by start",
+      "path": "tools/validation/pompton_20261227/support.json"
+    },
+    {
+      "label": "Basin checks",
+      "path": "tools/validation/pompton_20261227/basin_order.py"
+    },
+    {
+      "label": "Issue checks",
+      "path": "tools/validation/pompton_20261227/tributaries.py"
+    },
+    {
+      "label": "Regression tests",
+      "path": "python/tests/test_pompton.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new Pompton observations."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Stop this comparison. Test shorter, fully supported intervals separately before considering a change to the river forecast."
+    }
+  ],
+  "source_commit": "68beb78f869f153742be27a519d3bf39f9c14b03"
+}
