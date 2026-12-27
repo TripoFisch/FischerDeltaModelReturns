@@ -1,0 +1,46 @@
+{
+  "id": "satellite-glint-20261127",
+  "title": "Can satellite water colour verify the sediment model?",
+  "date": "2026-11-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "reject",
+  "summary": "The median satellite reading was 1.81 times the gauge value. Only 54% were within a factor of two. The apparent improvement on 40 selected matchups used a cutoff chosen on this sample.",
+  "question": "Is the satellite measurement reliable enough to judge the water near gauges?",
+  "physics": "These field associations do not isolate a causal mechanism.",
+  "prediction": "The study did not verify a forecast issued to anglers.",
+  "decision": "Withhold the satellite comparison until a separate season tests the screening rule.",
+  "method": [
+    "Match the archived satellite passes to station turbidity and separate viewing conditions in an exploratory check."
+  ],
+  "measured": [
+    "126 matchups. Median ratio and fraction within a factor of two."
+  ],
+  "results": [
+    "The median satellite reading was 1.81 times the gauge value. Only 54% were within a factor of two. The apparent improvement on 40 selected matchups used a cutoff chosen on this sample."
+  ],
+  "limitations": [
+    "This checks an observation source. The result gives no score for sediment transport."
+  ],
+  "reproduction": [
+    "Use the attached report and aggregate tables. Follow the original data permissions. Some individual survey and catch records are held outside the repository."
+  ],
+  "evidence": [
+    {
+      "label": "Field report, results and methods",
+      "path": "tools/validation/satellite_turbidity/README.md"
+    },
+    {
+      "label": "Hls check",
+      "path": "tools/validation/satellite_turbidity/hls_check.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Reconstructed on 27 December 2026 from project archive 51db67e0. Original dates follow the surviving study notes where given. No new field observations were collected."
+    }
+  ]
+}

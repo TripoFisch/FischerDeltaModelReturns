@@ -1,0 +1,50 @@
+{
+  "id": "green-sturgeon-range-20261201",
+  "title": "Does the green sturgeon flag miss fresh water?",
+  "date": "2026-12-01",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "summary": "The survey reported 63% in fresh water, below the earlier 8.8 PSU lower limit.",
+  "question": "Do survey catches extend below the earlier salinity cutoff?",
+  "physics": "These field associations do not isolate a causal mechanism.",
+  "prediction": "The study did not verify a forecast issued to anglers.",
+  "decision": "The historical rule expanded the flag to include fresh water while retaining its temperature bounds.",
+  "method": [
+    "Compare measured salinity at detections with the range from tracked fish. Separate green from white sturgeon."
+  ],
+  "measured": [
+    "Share of 126 green sturgeon in fresh water."
+  ],
+  "results": [
+    "The survey reported 63% in fresh water, below the earlier 8.8 PSU lower limit."
+  ],
+  "limitations": [
+    "This is an occurrence flag. It does not estimate abundance or daily fishing success."
+  ],
+  "reproduction": [
+    "Use the attached report and aggregate tables. Follow the original data permissions. Some individual survey and catch records are held outside the repository."
+  ],
+  "evidence": [
+    {
+      "label": "Field report, results and methods",
+      "path": "tools/validation/fish_history/README.md"
+    },
+    {
+      "label": "Machine-readable results",
+      "path": "tools/validation/fish_history/results.json"
+    },
+    {
+      "label": "Rules check",
+      "path": "tools/validation/fish_history/rules_check.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Reconstructed on 27 December 2026 from project archive 51db67e0. Original dates follow the surviving study notes where given. No new field observations were collected."
+    }
+  ]
+}

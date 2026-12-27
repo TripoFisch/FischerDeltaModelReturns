@@ -12,6 +12,15 @@ missing evidence and invalid records. Public evidence is copied byte for byte;
 manifest.json records its SHA-256 hashes. Large native archives stay on compute;
 publish compact receipts and state that access limitation.
 
+## Experiment first
+
+Record every study, including operational and reporting checks. Put routine
+tests on the page for the question they support. Write a running record
+before inspecting results. No model change is selected without an experiment.
+Log the decision even when a candidate fails or data never arrive. Retrospective
+pages disclose their reconstruction date and cannot establish prior registration.
+See [the working rules](../../AGENTS.md) and [the reconstruction audit](../quality/experiment-audit-20261227.md).
+
 ## One page per scientific experiment
 
 Group its fixed controls, variants and sensitivity cases on one page. Give a

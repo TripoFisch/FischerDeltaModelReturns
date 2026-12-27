@@ -1,0 +1,65 @@
+{
+  "id": "issued-horizons-20261227",
+  "title": "How far ahead can we check a forecast?",
+  "date": "2026-12-27",
+  "phase": "Forecast verification",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "retain",
+  "summary": "All nine regions have some post-publication measurements. Five have measured series through day 14.",
+  "question": "How close were issued forecasts to measurements on each of the first 14 days and how many days can we compare fairly with DSM2?",
+  "physics": "No change to physics.",
+  "prediction": "The archive measures completed predictions. Its changing support means day-to-day differences here need not reflect forecast degradation alone.",
+  "decision": "Publish elapsed day and support counts. Keep short checks and complete two-week runs distinct.",
+  "method": [
+    "Use verified publication, matched targets, distinct observations and equal station weights within each quantity. Keep replays and the prior-reading control separate."
+  ],
+  "measured": [
+    "Daily root mean square errors by region and quantity, issue dates and station coverage. Match competitors on the same samples."
+  ],
+  "results": [
+    "All nine regions have some post-publication measurements. Five have measured series through day 14.",
+    "The eligible observations produced 1,589 station, day and comparison rows. Four regions only had short tidal matches. Rainfall-derived discharge in Venice and the Bosporus was excluded. The independent extraction reproduced exactly the same measurement-only file.",
+    "On all eligible issues the Delta had paired DSM2 results through the fourteenth day for six flow, two salinity and 23 conductivity records. The five-day limit belonged to a separate set of historical salt replays."
+  ],
+  "limitations": [
+    "Published versions may differ from the current model.",
+    "Errors mix the versions people actually received. There are no inferred zero errors or wins from a missing rival."
+  ],
+  "reproduction": [
+    "Run python -I tools/validation/forecast_horizons/report.py --check in the model repository. The attached instructions describe the separate read-only extraction. It depends on the operational observations and forecasts at this cutoff."
+  ],
+  "evidence": [
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/forecast_horizons/protocol.md"
+    },
+    {
+      "label": "Daily station errors and samples",
+      "path": "tools/validation/forecast_horizons/stations.json"
+    },
+    {
+      "label": "Read-only forecast matching",
+      "path": "tools/validation/forecast_horizons/score.py"
+    },
+    {
+      "label": "Audit and aggregate",
+      "path": "tools/validation/forecast_horizons/report.py"
+    },
+    {
+      "label": "Findings and reproduction",
+      "path": "tools/validation/forecast_horizons/README.md"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Scope and metrics fixed before extracting daily scores from the nine forecast archives."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Verification completed on 27 December 2026 UTC. Publish elapsed day and support counts. Keep short checks and complete two-week runs distinct."
+    }
+  ]
+}

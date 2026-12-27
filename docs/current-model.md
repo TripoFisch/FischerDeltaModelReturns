@@ -3,8 +3,11 @@
 ## Public map and evidence update, 27 December 2026
 
 The [regional report cards](https://tripofisch.com/sturgeon/#section-bakeoff-release)
-show gauge counts, error by quantity, matched model comparisons and version
-history. The [Bay–Delta page](https://tripofisch.com/sturgeon/bay-delta/validation/?region=sf-bay-delta)
+show gauge counts, error by quantity, matched model comparisons and
+[errors by forecast day](../tools/validation/forecast_horizons/README.md).
+Five regions have complete 14-day checks for at least one quantity. The
+[release notes](release-next.md) carry development history. The
+[experiment audit](quality/experiment-audit-20261227.md) links the decisions. The [Bay–Delta page](https://tripofisch.com/sturgeon/bay-delta/validation/?region=sf-bay-delta)
 compares the Sturgeon Delta solver with DSM2. A smaller error on one
 measurement does not establish better forecasts throughout the network.
 
@@ -13,7 +16,7 @@ channel elevations. DSM2 still initializes the solver, drives canal and
 Bay boundary inputs and supplies an independent calculation for comparison.
 The runs share forcing and warm-up inputs. The
 [latest replay](../tools/validation/scorecard_20261225/thirtyfirst/)
-compares ten primary and twenty repeat starts. Across 6–119 hours,
+compares ten primary and twenty repeat starts plus four short checks. Across 6–119 hours,
 Sturgeon had lower error than DSM2 in 30 of 31 salt series.
 Eighteen wins exceeded 5%, up from 16. At 14 records away from starting gauges
 Sturgeon won 13. It beat the last reading in only 7 of 24 complete

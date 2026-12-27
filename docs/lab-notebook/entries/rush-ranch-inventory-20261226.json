@@ -1,0 +1,67 @@
+{
+  "id": "rush-ranch-inventory-20261226",
+  "title": "How much salt was missing at the start at Rush Ranch?",
+  "date": "2026-12-26",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "retain",
+  "summary": "The pooled error fell from 2.944 to 0.904 PSU. DSM2 scored 2.972 and the last reading scored 0.736. Second Mallard improved without supplying the starting estimate.",
+  "question": "Does a single estimate of stored salt improve the next tide at a separate marsh gauge?",
+  "physics": "Too little salt was present at the start. The depletion mechanism remains unresolved.",
+  "prediction": "These are historical replays with shared inputs and overlapping measurements. A win over DSM2 on these samples does not establish skill in forecasts issued in advance.",
+  "decision": "Keep the one-time Rush Ranch restart. Keep later measurements out of the forecast.",
+  "method": [
+    "Initialize conductivity on specified channels once and conserve the recorded change in salt inventory. Score First and Second Mallard separately and together."
+  ],
+  "measured": [
+    "359 matched salinity pairs at 6–23 hours. Root mean square error in practical salinity units (PSU)."
+  ],
+  "results": [
+    "The pooled error fell from 2.944 to 0.904 PSU. DSM2 scored 2.972 and the last reading scored 0.736. Second Mallard improved without supplying the starting estimate."
+  ],
+  "limitations": [
+    "The early gain shrank after one day and holding the last reading was closer.",
+    "The archived review is in tools/validation/scorecard_20261225/twentyfourth at 0b9dcf6d3fb4d3220d89c1031c261d497786eb84. This identifies the report revision. Further diagnostics are dated separately."
+  ],
+  "reproduction": [
+    "Start with the attached report for review 24 and the exact files in its reproduction section. Use its gauge and time filters. Raw archives and production inputs may require the original compute environment. The attached files preserve the comparison criteria and results."
+  ],
+  "evidence": [
+    {
+      "label": "Field report, results and methods",
+      "path": "tools/validation/scorecard_20261225/twentyfourth/README.md"
+    },
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/scorecard_20261225/twentyfourth/protocol.md"
+    },
+    {
+      "label": "Selection and checks",
+      "path": "tools/validation/scorecard_20261225/twentyfourth/selection.md"
+    },
+    {
+      "label": "Run settings and inventory checks",
+      "path": "tools/validation/scorecard_20261225/twentyfourth/inventory.json"
+    },
+    {
+      "label": "Paired gauge observations and predictions",
+      "path": "tools/validation/scorecard_20261225/twentyfourth/matched.csv.gz"
+    },
+    {
+      "label": "Score",
+      "path": "tools/validation/scorecard_20261225/twentyfourth/score.py"
+    },
+    {
+      "label": "Replay",
+      "path": "tools/validation/scorecard_20261225/twentyfourth/replay.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Retrospective write-up on 27 December 2026 from preserved reports and evidence. The study date identifies the original review. This page was added later and is not evidence of advance registration."
+    }
+  ]
+}

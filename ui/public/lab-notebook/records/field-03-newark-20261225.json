@@ -1,0 +1,47 @@
+{
+  "id": "field-03-newark-20261225",
+  "title": "Newark Bay dye transport · Validation",
+  "date": "2026-12-25",
+  "phase": "Coupling and restart",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "summary": "The fine grid gave a front speed of 0.141 km per day against 1.60 in the field.",
+  "question": "Does the observed release location and mixing explain how quickly the tracer leaves?",
+  "physics": "The evidence constrains the mechanism only for the stated sites and conditions. The fine grid gave a front speed of 0.141 km per day against 1.60 in the field.",
+  "prediction": "This review concerns a historical reconstruction. A result on these dates does not establish skill for forecasts issued in advance.",
+  "decision": "The new junction calculation conserves mass but misses the transport.",
+  "method": [
+    "From the original study report. The July 2002 SF₆ replay now tests simultaneous conservative diffusion at seven junctions. Each end cell exchanges with a common concentration determined by its volume and conductance. The test separates gas loss from hydrodynamic flushing and compares fronts at a common tidal state over the same field domain."
+  ],
+  "measured": [
+    "Tracer movement and loss over time"
+  ],
+  "results": [
+    "The fine grid gave a front speed of 0.141 km per day against 1.60 in the field.",
+    "Tracer mass closed within 2 × 10⁻⁹ mol on both grids. Both fronts were too slow. The next comparison should isolate residual exchange at Shooters Island using concurrent currents through the branches."
+  ],
+  "limitations": [
+    "Retrospective entry. Comparisons share inputs and may reuse dates from preceding work. Only windows explicitly withheld in the source are independent. The color labels in that report belong to its original scorecard."
+  ],
+  "reproduction": [
+    "Open the attached field report for review 3. Use the Newark tracer row and the corresponding regional section. Follow the listed commands and archived data requirements. The original report identifies the controls."
+  ],
+  "evidence": [
+    {
+      "label": "Field report, results and methods",
+      "path": "tools/validation/scorecard_20261225/third/README.md"
+    },
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/scorecard_20261225/third/protocol.md"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Retrospective write-up on 27 December 2026 from preserved reports and evidence. The study date identifies the original review. This page was added later and is not evidence of advance registration."
+    }
+  ]
+}

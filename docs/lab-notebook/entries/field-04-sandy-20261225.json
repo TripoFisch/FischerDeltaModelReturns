@@ -1,0 +1,52 @@
+{
+  "id": "field-04-sandy-20261225",
+  "title": "Raritan Bay · Crest timing",
+  "date": "2026-12-25",
+  "phase": "Bay and offshore evidence assessment",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "South Amboy peak delay fell from 30 to 6 minutes. Both later storms passed at Keansburg.",
+  "question": "Can the tested change explain the observed timing and height of the storm tide without moving the error to another gauge?",
+  "physics": "The evidence constrains the mechanism only for the stated sites and conditions. South Amboy peak delay fell from 30 to 6 minutes. Both later storms passed at Keansburg.",
+  "prediction": "This review concerns a historical reconstruction. A result on these dates does not establish skill for forecasts issued in advance.",
+  "decision": "Hold the change. Sandy at Keansburg peaked 24 minutes early and 51 cm low.",
+  "method": [
+    "From the original study report. The Sandy Hook gauge stopped at 23:36 UTC on October 29, 2012 at 3.175 m. A high-water mark supplies 27.4 cm of additional rise. It does not provide the crest time. We tested a linear rise, constant deceleration and a half sine wave. Each starts from the final hour’s measured slope and the remaining rise, without shifting a station clock. Discrete sampling can fall just short of the mark. The tail reuses the earlier coastal estimate. These are sensitivity cases for a missing record."
+  ],
+  "measured": [
+    "Peak water levels and timing at the available Raritan Bay stations during Hurricane Sandy. Additional storms are identified in the report."
+  ],
+  "results": [
+    "South Amboy peak delay fell from 30 to 6 minutes. Both later storms passed at Keansburg.",
+    "The South Amboy crest occurred at 00:42 UTC on October 30. The six-minute series reached 4.087 m. Each comparison uses the same 210 paired values out of 421 possible times, including both crossings 20 cm below the crest. Positive times mean late. Peak and crossing limits were 15 and 30 minutes, with a 10 cm height limit and lower paired root mean square error than the original run without wind.",
+    "The earlier no-wind reference was 25.15 cm. The solver reproduced every imposed stage at the prescribed step. One-minute integration left the original peak 30 minutes late. The half wave moved the entrance peak from 00:30 to 00:20 and removed the second high point. The resulting South Amboy peak was 3.995 m at 00:48, 9.2 cm low. Changing the shape of the recession can move the maximum back outside tolerance."
+  ],
+  "limitations": [
+    "Retrospective entry. Comparisons share inputs and may reuse dates from preceding work. Only windows explicitly withheld in the source are independent. The color labels in that report belong to its original scorecard."
+  ],
+  "reproduction": [
+    "Open the attached field report for review 4. Use the Hurricane Sandy row and the corresponding regional section. Follow the listed commands and archived data requirements. The original report identifies the controls."
+  ],
+  "evidence": [
+    {
+      "label": "Field report, results and methods",
+      "path": "tools/validation/scorecard_20261225/fourth/README.md"
+    },
+    {
+      "label": "Holdout",
+      "path": "tools/validation/scorecard_20261225/fourth/holdout.md"
+    },
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/scorecard_20261225/fourth/protocol.md"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Retrospective write-up on 27 December 2026 from preserved reports and evidence. The study date identifies the original review. This page was added later and is not evidence of advance registration."
+    }
+  ]
+}

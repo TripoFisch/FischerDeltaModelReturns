@@ -1,0 +1,56 @@
+{
+  "id": "field-15-benicia-20261225",
+  "title": "Benicia · Sill openings",
+  "date": "2026-12-25",
+  "phase": "Bay and offshore evidence assessment",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "Deep error fell 22% over 19 periods. Error rose 14% in the six hours after 18:00 UTC.",
+  "question": "Can the tested exchange mechanism improve the deep reading without spoiling the upper sensor or other tides?",
+  "physics": "The evidence constrains the mechanism only for the stated sites and conditions. Deep error fell 22% over 19 periods. Error rose 14% in the six hours after 18:00 UTC.",
+  "prediction": "This review concerns a historical reconstruction. A result on these dates does not establish skill for forecasts issued in advance.",
+  "decision": "Keep the previous salt replay.",
+  "method": [
+    "From the original study report. We used the NOAA elevation grid to estimate the width available to each layer at six crossings. The solver can restrict conveyance without removing the water and salt held behind each sill. The table shows the best pooled deep result, using the narrowest connected width at each depth."
+  ],
+  "measured": [
+    "Electrical conductivity as a salt indicator at the Benicia sensors. Keep depth and time windows separate."
+  ],
+  "results": [
+    "Deep error fell 22% over 19 periods. Error rose 14% in the six hours after 18:00 UTC.",
+    "A second width estimate reached 10,601 µS/cm at the observed crest but ended the day at 8,367. The last reading alone hides how long the water stayed salty. Both trials failed the late flushing checks. We left the two reserved observation windows unopened.",
+    "The modeled deep flow across the eastern sill was almost blocked while water still entered from the west. At 16:30 the western deep flow was about 84 m³/s inland while just 7 m³/s entered from the east. The next test should resolve exchange between the shallow passage and the deeper pocket at the bridge. The USGS bridge sensors measure conductivity, so the direction of the current remains a model diagnostic."
+  ],
+  "limitations": [
+    "Retrospective entry. Comparisons share inputs and may reuse dates from preceding work. Only windows explicitly withheld in the source are independent. The color labels in that report belong to its original scorecard."
+  ],
+  "reproduction": [
+    "Open the attached field report for review 15. Use the Benicia row and the corresponding regional section. Follow the listed commands and archived data requirements. The original report identifies the controls."
+  ],
+  "evidence": [
+    {
+      "label": "Field report, results and methods",
+      "path": "tools/validation/scorecard_20261225/fifteenth/README.md"
+    },
+    {
+      "label": "Methods",
+      "path": "tools/validation/scorecard_20261225/fifteenth/methods.md"
+    },
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/scorecard_20261225/fifteenth/protocol.md"
+    },
+    {
+      "label": "Selection and checks",
+      "path": "tools/validation/scorecard_20261225/fifteenth/selection.md"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Retrospective write-up on 27 December 2026 from preserved reports and evidence. The study date identifies the original review. This page was added later and is not evidence of advance registration."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "river-joins-20261225",
+  "title": "Do reversed channels and shelf crossings receive particles at the correct end?",
+  "date": "2026-12-25",
+  "phase": "Coupling and restart",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "summary": "The Dutch network distinguishes three shelf cuts. The Dese joins at the far end of Burano. The Sacramento route terminates at node 330. The Mad River and Mad River Slough have no direct transfer.",
+  "question": "Can particles cross real connected ends without an artificial route across land?",
+  "physics": "This check isolates the stated mechanism or implementation. Other processes are held outside its scope.",
+  "prediction": "No independent forecast skill is inferred.",
+  "decision": "Keep the documented end mappings. Report a missing or ambiguous join as a failure.",
+  "method": [
+    "Review f5f1d9a3, 5e61f383 and a7d7deaf. Trace joins in both directions, check terminal orientation and test the original vertex before registering bends."
+  ],
+  "measured": [
+    "See the measured quantities, checks and units in the result and attached evidence."
+  ],
+  "results": [
+    "The Dutch network distinguishes three shelf cuts. The Dese joins at the far end of Burano. The Sacramento route terminates at node 330. The Mad River and Mad River Slough have no direct transfer."
+  ],
+  "limitations": [
+    "Mapped bends leave hydraulic chainage unchanged. A valid particle crossing does not test tidal exchange across the cut."
+  ],
+  "reproduction": [
+    "Use the linked report and checks for the specified revision. The retained source is an audit trail. Exact input files and the original browser session may be unavailable."
+  ],
+  "evidence": [
+    {
+      "label": "Channel paths",
+      "path": "docs/channel-paths.md"
+    },
+    {
+      "label": "Test handoff ends",
+      "path": "python/tests/test_handoff_ends.py"
+    },
+    {
+      "label": "Test sea",
+      "path": "python/tests/test_sea.py"
+    },
+    {
+      "label": "Test handoff",
+      "path": "python/tests/test_handoff.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Retrospective write-up on 27 December 2026 from preserved reports and evidence. The study date identifies the original review. This page was added later and is not evidence of advance registration."
+    }
+  ]
+}

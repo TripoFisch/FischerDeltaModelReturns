@@ -1,0 +1,71 @@
+{
+  "id": "junction-121-pulse-20261227",
+  "title": "Can the missing pulse pass from 259 through 258?",
+  "date": "2026-12-27",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "The range rose from 14.84 to 26.39 against 55.50 observed. Late error rose from 16.53 to 21.93 µS/cm. Victoria Canal lost another 9%.",
+  "question": "Will keeping two streams distinct through junction 121 restore the Middle River peak?",
+  "physics": "A larger early pulse did not restore the complete tidal cycle.",
+  "prediction": "These are historical replays with shared inputs and overlapping measurements. A win over DSM2 on these samples does not establish skill in forecasts issued in advance.",
+  "decision": "Stop after the primary test. Keep the earlier split.",
+  "method": [
+    "Compare the two-stream rising-water trial with the existing split. Test the high, low and later errors before extending validation."
+  ],
+  "measured": [
+    "Typical 6–23 hour conductivity range and 48–119 hour error in µS/cm."
+  ],
+  "results": [
+    "The range rose from 14.84 to 26.39 against 55.50 observed. Late error rose from 16.53 to 21.93 µS/cm. Victoria Canal lost another 9%."
+  ],
+  "limitations": [
+    "The new trial also worsened the trough.",
+    "The archived review is in tools/validation/scorecard_20261225/twentyeighth at 66a4048dafe1c4bdd18ffe4d593449c4c13968e3. This identifies the report revision. Further diagnostics are dated separately."
+  ],
+  "reproduction": [
+    "Start with the attached report for review 28 and the exact files in its reproduction section. Use its gauge and time filters. Raw archives and production inputs may require the original compute environment. The attached files preserve the comparison criteria and results."
+  ],
+  "evidence": [
+    {
+      "label": "Field report, results and methods",
+      "path": "tools/validation/scorecard_20261225/twentyeighth/README.md"
+    },
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/scorecard_20261225/twentyeighth/protocol.md"
+    },
+    {
+      "label": "Run settings and inventory checks",
+      "path": "tools/validation/scorecard_20261225/twentyeighth/inventory.json"
+    },
+    {
+      "label": "Paired gauge observations and predictions",
+      "path": "tools/validation/scorecard_20261225/twentyeighth/matched.csv.gz"
+    },
+    {
+      "label": "Pulse",
+      "path": "tools/validation/scorecard_20261225/twentyeighth/pulse.md"
+    },
+    {
+      "label": "Pulse",
+      "path": "tools/validation/scorecard_20261225/twentyeighth/pulse.py"
+    },
+    {
+      "label": "Pulse matched.csv",
+      "path": "tools/validation/scorecard_20261225/twentyeighth/pulse-matched.csv.gz"
+    },
+    {
+      "label": "Pulse inventory",
+      "path": "tools/validation/scorecard_20261225/twentyeighth/pulse-inventory.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Retrospective write-up on 27 December 2026 from preserved reports and evidence. The study date identifies the original review. This page was added later and is not evidence of advance registration."
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "delta-connected-start-20261227",
+  "title": "How far should a starting measurement travel?",
+  "date": "2026-12-27",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "retain",
+  "summary": "On 23,192 matched hours the number of lower errors rose from 18 to 28 of 31 against DSM2 and from five to six of 24 against holding steady. An earlier 30-win trial failed at Montezuma Slough.",
+  "question": "Can connected channels share a measured starting inventory without damaging other branches?",
+  "physics": "The effects remained local enough to protect Montezuma. Water was unchanged.",
+  "prediction": "These are historical replays with shared inputs and overlapping measurements. A win over DSM2 on these samples does not establish skill in forecasts issued in advance.",
+  "decision": "Use the branch limits and preceding-tide exchange. Reject the earlier western reach extension.",
+  "method": [
+    "Test regional groups separately. Limit western updates before the junction, retain the 491 return and check the combined settings on four sets of starts."
+  ],
+  "measured": [
+    "One vote per record against DSM2 and against holding the last reading. Inspect each lead band and the transported inventory."
+  ],
+  "results": [
+    "On 23,192 matched hours the number of lower errors rose from 18 to 28 of 31 against DSM2 and from five to six of 24 against holding steady. An earlier 30-win trial failed at Montezuma Slough."
+  ],
+  "limitations": [
+    "The largest degradation was 3.88% at Hunter Cut. Seven series lacked a complete last reading.",
+    "The archived review is in tools/validation/scorecard_20261225/twentyeighth at 66a4048dafe1c4bdd18ffe4d593449c4c13968e3. This identifies the report revision. Further diagnostics are dated separately."
+  ],
+  "reproduction": [
+    "Start with the attached report for review 28 and the exact files in its reproduction section. Use its gauge and time filters. Raw archives and production inputs may require the original compute environment. The attached files preserve the comparison criteria and results."
+  ],
+  "evidence": [
+    {
+      "label": "Field report, results and methods",
+      "path": "tools/validation/scorecard_20261225/twentyeighth/README.md"
+    },
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/scorecard_20261225/twentyeighth/protocol.md"
+    },
+    {
+      "label": "Run settings and inventory checks",
+      "path": "tools/validation/scorecard_20261225/twentyeighth/inventory.json"
+    },
+    {
+      "label": "Paired gauge observations and predictions",
+      "path": "tools/validation/scorecard_20261225/twentyeighth/matched.csv.gz"
+    },
+    {
+      "label": "Regional",
+      "path": "tools/validation/scorecard_20261225/twentyeighth/regional.md"
+    },
+    {
+      "label": "Junctions",
+      "path": "tools/validation/scorecard_20261225/twentyeighth/junctions.md"
+    },
+    {
+      "label": "Follow up",
+      "path": "tools/validation/scorecard_20261225/twentyeighth/follow-up.md"
+    },
+    {
+      "label": "Decisions",
+      "path": "tools/validation/scorecard_20261225/twentyeighth/decisions.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Retrospective write-up on 27 December 2026 from preserved reports and evidence. The study date identifies the original review. This page was added later and is not evidence of advance registration."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "fish-seasonality-20261201",
+  "title": "What do long-running fish surveys say about the fishing calendar?",
+  "date": "2026-12-01",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "summary": "Striped bass and shad peaked in June. Fall-run Chinook peaked in October, with relative scores of 0.10 in August, 0.55 in September and 0.40 in November.",
+  "question": "Do adult-size catches support the same monthly pattern for striped bass, American shad and fall-run Chinook?",
+  "physics": "These field associations do not isolate a causal mechanism.",
+  "prediction": "The study did not verify a forecast issued to anglers.",
+  "decision": "The December 1 record adopted the three species-specific seasonal curves.",
+  "method": [
+    "Compare survey occurrence by month relative to the peak. Use the LTMR survey source and withhold angler data with unresolved permission. Keep gear and size restrictions visible."
+  ],
+  "measured": [
+    "The archive contains 783,398 samples across the survey series, 1959–2026. The eligible species counts are much smaller."
+  ],
+  "results": [
+    "Striped bass and shad peaked in June. Fall-run Chinook peaked in October, with relative scores of 0.10 in August, 0.55 in September and 0.40 in November."
+  ],
+  "limitations": [
+    "These data set the curves. Agreement on the same data is not an independent prediction test."
+  ],
+  "reproduction": [
+    "Use the attached report and aggregate tables. Follow the original data permissions. Some individual survey and catch records are held outside the repository."
+  ],
+  "evidence": [
+    {
+      "label": "Field report, results and methods",
+      "path": "tools/validation/fish_history/README.md"
+    },
+    {
+      "label": "Machine-readable results",
+      "path": "tools/validation/fish_history/results.json"
+    },
+    {
+      "label": "Rules check",
+      "path": "tools/validation/fish_history/rules_check.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Reconstructed on 27 December 2026 from project archive 51db67e0. Original dates follow the surviving study notes where given. No new field observations were collected."
+    }
+  ]
+}

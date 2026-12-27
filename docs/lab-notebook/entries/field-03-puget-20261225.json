@@ -1,0 +1,48 @@
+{
+  "id": "field-03-puget-20261225",
+  "title": "Puget Sound tide forecasts · Validation",
+  "date": "2026-12-25",
+  "phase": "Forecast verification",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "retain",
+  "summary": "Three-hour centred error fell from 8.78 to 6.03 cm with a one-hour reporting delay.",
+  "question": "How far ahead can the observed water level improve a local prediction?",
+  "physics": "The evidence constrains the mechanism only for the stated sites and conditions. Three-hour centred error fell from 8.78 to 6.03 cm with a one-hour reporting delay.",
+  "prediction": "The finding applies to short-range point predictions at three gauges. It cannot be extended to the whole Sound or longer leads.",
+  "decision": "Publish short-range point forecasts at three stations.",
+  "method": [
+    "From the original study report. The earlier approach carried the last Port Townsend residual inland. It passed 67 of 72 comparisons. We fixed the next method and evaluation windows before obtaining the eight confirmation windows. Each covers the 5th through 18th of February, May, August or November in 2024 or 2026. Each station has 336 hourly targets per window."
+  ],
+  "measured": [
+    "Water-level changes at the available Puget Sound gauges"
+  ],
+  "results": [
+    "Three-hour centred error fell from 8.78 to 6.03 cm with a one-hour reporting delay.",
+    "At each issue time, the model uses the preceding 72 hours available at each gauge to estimate the mean error plus daily and 12.4206-hour oscillations. It adds the average of the latest hour’s remaining anomalies at the local gauge and Port Townsend to the local tide and fitted correction. The live product uses a 30-minute cutoff. A gap over 12 minutes at that cutoff, inadequate history or missing tide predictions can suppress a forecast. Missing Port Townsend data suppress all three.",
+    "Each cell is the median over 24 station and window pairs. Both errors had to beat the local NOAA tide prediction on the same hours with at least 90% coverage in every case. The research implementation and the release arithmetic using quarter-hour tide predictions each passed 144 of 144. Minimum coverage was 335 of 336. Another 72 of 72 passed with a 90-minute delay, including 6.29 cm centred at three hours. Each window supplies several correlated tests. The count measures consistency across the planned cases."
+  ],
+  "limitations": [
+    "Retrospective entry. Comparisons share inputs and may reuse dates from preceding work. Only windows explicitly withheld in the source are independent. The color labels in that report belong to its original scorecard."
+  ],
+  "reproduction": [
+    "Open the attached field report for review 3. Use the Puget row and the corresponding regional section. Follow the listed commands and archived data requirements. The original report identifies the controls."
+  ],
+  "evidence": [
+    {
+      "label": "Field report, results and methods",
+      "path": "tools/validation/scorecard_20261225/third/README.md"
+    },
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/scorecard_20261225/third/protocol.md"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Retrospective write-up on 27 December 2026 from preserved reports and evidence. The study date identifies the original review. This page was added later and is not evidence of advance registration."
+    }
+  ]
+}

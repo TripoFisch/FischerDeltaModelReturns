@@ -132,3 +132,19 @@ def test_restored_observations_and_rejected_candidate_have_honest_public_badges(
         page = files[f"{name}.html"].decode("utf-8")
         assert f'>{label}</span>' in page
         assert '>Local / Mixed</span>' not in page
+
+
+def test_recent_studies_have_notebook_evidence():
+    """A page can be valid while an entire new study is absent."""
+    entries = [json.loads(path.read_bytes()) for path in (ROOT / notebook.ENTRIES).glob("*.json")]
+    sources = {item["path"] for entry in entries for item in entry["evidence"]}
+    reviews = ROOT / "tools/validation/scorecard_20261225"
+    required = {
+        path.relative_to(ROOT).as_posix()
+        for folder in [reviews, *reviews.iterdir(), ROOT / "tools/validation/forecast_horizons"]
+        if folder.is_dir()
+        for path in folder.iterdir()
+        if path.name in {"README.md", "protocol.md", "selection.md", "fortnight.md"}
+    }
+    assert required
+    assert not required - sources, f"Missing experiment evidence: {sorted(required - sources)}"

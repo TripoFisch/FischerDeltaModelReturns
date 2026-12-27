@@ -1,0 +1,5 @@
+# Methods selected before loading the new windows
+
+- Rotterdam uses the local trial in rhine.py. It retains the fourth review’s freshwater signal, face mixing and 220 m²/s sensitivity value. It replaces the generic salt pocket with the two mapped Botlek and city harbour volumes. Each equivalent closed arm starts at the upstream background. The main channel retains the same initial layers. The 28 original comparisons are all better than the half-cell reference.
+- Benicia uses the column trial in flushing.py. Its upper interface resists mixing when the whole column is stratified. Its shoal exchange uses a constant reference inventory and the tidal change for the exchanged volume. The two layers exchange equal and opposite salt. It is the only trial that improved both the late-flood reading and the lower-sensor error in each of the winter and summer checks so far.
+- Run the new dates against the same original controls and the last review’s dispersion and mixed trials. No further changes to these methods may use the new observations to claim independent skill. Only completely supported windows count. Record gaps and failures unchanged.

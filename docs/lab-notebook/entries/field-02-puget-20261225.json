@@ -1,0 +1,44 @@
+{
+  "id": "field-02-puget-20261225",
+  "title": "Puget Sound tide forecasts · Follow-up",
+  "date": "2026-12-25",
+  "phase": "Forecast verification",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "summary": "A three-hour correction reduced December median centred error from 13.51 to 6.56 cm against tide tables.",
+  "question": "How far ahead can the observed water level improve a local prediction?",
+  "physics": "The evidence constrains the mechanism only for the stated sites and conditions. A three-hour correction reduced December median centred error from 13.51 to 6.56 cm against tide tables.",
+  "prediction": "This review concerns a historical reconstruction. A result on these dates does not establish skill for forecasts issued in advance.",
+  "decision": "Keep the limits from this follow-up visible. By 12 hours this correction lost to the tables. It estimates gauge levels only.",
+  "method": [
+    "From the original study report. I separated the astronomical tide from the non-tidal water-level change at Port Townsend. The hydraulic version runs twice with identical river flows, once with observed inlet levels and once with astronomical inlet predictions. The difference is added to each station's own tide prediction. A simpler alternative adds the inlet residual directly. Both avoid changing channel drag to match a tide phase error. Each fortnight uses 1,344 paired quarter hours at each of Seattle, Tacoma and Bremerton. Olympia had no comparable record."
+  ],
+  "measured": [
+    "Water-level changes at the available Puget Sound gauges"
+  ],
+  "results": [
+    "A three-hour correction reduced December median centred error from 13.51 to 6.56 cm against tide tables.",
+    "The columns above use observations through the time being estimated. For a forecast check, I held the last Port Townsend residual at or before simulated issue time, excluding samples over 12 minutes old. The hydraulic field and tracer transport are unchanged.",
+    "The one- to six-hour results justify a prospective gauge-only test. Do not extend the correction unchanged to later leads. December's centred error exceeded the table at both 12 and 24 hours."
+  ],
+  "limitations": [
+    "Retrospective entry. Comparisons share inputs and may reuse dates from preceding work. Only windows explicitly withheld in the source are independent. The color labels in that report belong to its original scorecard."
+  ],
+  "reproduction": [
+    "Open the attached field report for review 2. Use the Puget tides row and the corresponding regional section. Follow the listed commands and archived data requirements. The original report identifies the controls."
+  ],
+  "evidence": [
+    {
+      "label": "Field report, results and methods",
+      "path": "tools/validation/scorecard_20261225/second/README.md"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Retrospective write-up on 27 December 2026 from preserved reports and evidence. The study date identifies the original review. This page was added later and is not evidence of advance registration."
+    }
+  ]
+}

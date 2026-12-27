@@ -1,0 +1,52 @@
+{
+  "id": "field-05-benicia-20261225",
+  "title": "Benicia · Late flood flushing",
+  "date": "2026-12-25",
+  "phase": "Bay and offshore evidence assessment",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "summary": "24 of 24 errors fell, including both sensors and their difference over the last five flood days.",
+  "question": "Can the tested exchange mechanism improve the deep reading without spoiling the upper sensor or other tides?",
+  "physics": "The evidence constrains the mechanism only for the stated sites and conditions. 24 of 24 errors fell, including both sensors and their difference over the last five flood days.",
+  "prediction": "This review concerns a historical reconstruction. A result on these dates does not establish skill for forecasts issued in advance.",
+  "decision": "Use the new mixing rule in historical replays. Port Chicago tide timing remains open.",
+  "method": [
+    "From the original study report. In the old shoal exchange each step conserved salt against that step's water volume. Changing the volume between steps without accounting for salt in the added or removed water changed the inventory. The new exchange uses a fixed reference volume for stored salt. Rising and falling water still drive the exchanged volume. The vertical mixing calculation starts with the bed and middle layer. When a fresh surface overlies salty bottom water, the density difference across the full column now limits mixing at the upper interface."
+  ],
+  "measured": [
+    "Electrical conductivity as a salt indicator at the Benicia sensors. Keep depth and time windows separate."
+  ],
+  "results": [
+    "24 of 24 errors fell, including both sensors and their difference over the last five flood days.",
+    "We ran the full Bay network with the surveyed channel sections, USGS sensor elevations, four days of warm-up and 14 days of scoring. Local conductivity was used only to evaluate the model. The original control is the full-volume reference. The previous mixing trial and the new column calculation use the same surveyed sections. Units are µS/cm.",
+    "The selected method beat the previous mixing trial in 8 of 24 comparisons. That trial often matched seasonal conductivity more closely, including both sensors in both new periods, but its late-flood upper error exceeded the control. Keeping the previous vertical rule and changing shoal inventory alone gave 2,891 µS/cm late upper error. Restricting added mixing to the bed improved the flood and raised the summer lower error to 8,719. The column rule passed both, although summer and winter lower improvements were small."
+  ],
+  "limitations": [
+    "Retrospective entry. Comparisons share inputs and may reuse dates from preceding work. Only windows explicitly withheld in the source are independent. The color labels in that report belong to its original scorecard."
+  ],
+  "reproduction": [
+    "Open the attached field report for review 5. Use the Benicia row and the corresponding regional section. Follow the listed commands and archived data requirements. The original report identifies the controls."
+  ],
+  "evidence": [
+    {
+      "label": "Field report, results and methods",
+      "path": "tools/validation/scorecard_20261225/fifth/README.md"
+    },
+    {
+      "label": "Finalists",
+      "path": "tools/validation/scorecard_20261225/fifth/finalists.md"
+    },
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/scorecard_20261225/fifth/protocol.md"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Retrospective write-up on 27 December 2026 from preserved reports and evidence. The study date identifies the original review. This page was added later and is not evidence of advance registration."
+    }
+  ]
+}

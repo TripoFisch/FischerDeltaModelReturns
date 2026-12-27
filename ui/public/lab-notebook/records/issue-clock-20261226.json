@@ -1,0 +1,63 @@
+{
+  "id": "issue-clock-20261226",
+  "title": "Which regional forecasts could actually be scored?",
+  "date": "2026-12-26",
+  "phase": "Forecast verification",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "summary": "Seven 120-second steps gave 840 seconds instead of 900. All eight repaired publishers wrote 96 records per complete day for 15 days. The archive yielded 21 Mississippi matches, four at Lido, one at North Spit and none at Istanbul.",
+  "question": "Do the saved sample times and publication times support genuine forecasts in Mississippi, Venice, Humboldt and the Bosporus?",
+  "physics": "This tested the sample clock and eligibility only.",
+  "prediction": "The result applies to the named test windows. A separate comparison is needed to establish forecast skill outside them.",
+  "decision": "Keep the UTC sampling and publication checks. Exclude recovered diagnostics and distant Bosporus proxies from ordinary forecast scores.",
+  "method": [
+    "Read field headers, compare native steps with UTC quarter hours and require measurements after publication. Recover older runs only where start time and both midnight anchors agree."
+  ],
+  "measured": [
+    "Quarter-hour records on complete days, downstream flow and level matches, use of proxy sites and recoverability."
+  ],
+  "results": [
+    "Seven 120-second steps gave 840 seconds instead of 900. All eight repaired publishers wrote 96 records per complete day for 15 days. The archive yielded 21 Mississippi matches, four at Lido, one at North Spit and none at Istanbul."
+  ],
+  "limitations": [
+    "Lido and North Spit also supply earlier inputs. There are too few pairs for a claim about predictive accuracy.",
+    "The archived review is in tools/validation/scorecard_20261225/twentieth at 09721bf23058941a2616acc7e4a097abdddda46f. This identifies the report revision. Further diagnostics are dated separately."
+  ],
+  "reproduction": [
+    "Start with the attached report for review 20 and the exact files in its reproduction section. Use its gauge and time filters. Raw archives and production inputs may require the original compute environment. The attached files preserve the comparison criteria and results."
+  ],
+  "evidence": [
+    {
+      "label": "Field report, results and methods",
+      "path": "tools/validation/scorecard_20261225/twentieth/README.md"
+    },
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/scorecard_20261225/twentieth/protocol.md"
+    },
+    {
+      "label": "Check clock",
+      "path": "tools/validation/scorecard_20261225/twentieth/check_clock.py"
+    },
+    {
+      "label": "Recover",
+      "path": "tools/validation/scorecard_20261225/twentieth/recover.py"
+    },
+    {
+      "label": "Replay scores",
+      "path": "tools/validation/scorecard_20261225/twentieth/replay_scores.py"
+    },
+    {
+      "label": "Machine-readable results",
+      "path": "tools/validation/scorecard_20261225/twentieth/results.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Retrospective write-up on 27 December 2026 from preserved reports and evidence. The study date identifies the original review. This page was added later and is not evidence of advance registration."
+    }
+  ]
+}

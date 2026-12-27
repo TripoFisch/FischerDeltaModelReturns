@@ -1,6 +1,6 @@
 # Fischer Delta Model Returns
 
-[Architecture](ARCHITECTURE.md) · [Documentation](docs/README.md) · [All regions](docs/regions/README.md) · [Browser development](ui/README.md) · [Code review](docs/quality/code-review-2.1.md)
+[Architecture](ARCHITECTURE.md) · [Experiment audit](docs/quality/experiment-audit-20261227.md) · [Forecast errors through day 14](tools/validation/forecast_horizons/README.md) · [Documentation](docs/README.md) · [All regions](docs/regions/README.md) · [Browser development](ui/README.md) · [Code review](docs/quality/code-review-2.1.md)
 
 Where water goes from Shasta Dam through the Delta and the Bay, out past the Golden Gate to the shelf break: now, over the last 14 days and over the next 14, shown as moving particles on a map. A free visualization, called **Sturgeon** on TripoFisch.
 

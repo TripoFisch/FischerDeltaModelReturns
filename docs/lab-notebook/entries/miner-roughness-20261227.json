@@ -1,0 +1,71 @@
+{
+  "id": "miner-roughness-20261227",
+  "title": "Is Miner Slough resistance causing false reversals?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "December 15–25 error fell from 50.84 to 47.57 m³/s and wrong signs from 257 to 248. Bias worsened from −17.95 to −20.50. Earlier bias worsened from −14.13 to −17.43.",
+  "question": "Does added resistance reduce the tidal swing without losing the downstream mean?",
+  "physics": "Damping tides in this way also reduces too much downstream flow.",
+  "prediction": "The result applies to the named test windows. A separate comparison is needed to establish forecast skill outside them.",
+  "decision": "Reject the roughness change. Retain the earlier water solution.",
+  "method": [
+    "Raise Manning roughness by 25% in channels 388–390 and compare the same quarter hours in two December windows. Check salt on the resulting water."
+  ],
+  "measured": [
+    "Wrong signs, signed mean error and discharge root mean square error in m³/s."
+  ],
+  "results": [
+    "December 15–25 error fell from 50.84 to 47.57 m³/s and wrong signs from 257 to 248. Bias worsened from −17.95 to −20.50. Earlier bias worsened from −14.13 to −17.43."
+  ],
+  "limitations": [
+    "Both measured periods flowed downstream. Other seasons can genuinely reverse.",
+    "The archived review is in tools/validation/scorecard_20261225/thirtieth at ee2af56327d861faa542d3ab9766b108c54dbc2a. This identifies the report revision. Further diagnostics are dated separately."
+  ],
+  "reproduction": [
+    "Start with the attached report for review 30 and the exact files in its reproduction section. Use its gauge and time filters. Raw archives and production inputs may require the original compute environment. The attached files preserve the comparison criteria and results."
+  ],
+  "evidence": [
+    {
+      "label": "Field report, results and methods",
+      "path": "tools/validation/scorecard_20261225/thirtieth/README.md"
+    },
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/scorecard_20261225/thirtieth/protocol.md"
+    },
+    {
+      "label": "Selection and checks",
+      "path": "tools/validation/scorecard_20261225/thirtieth/selection.md"
+    },
+    {
+      "label": "Run settings and inventory checks",
+      "path": "tools/validation/scorecard_20261225/thirtieth/inventory.json"
+    },
+    {
+      "label": "Paired gauge observations and predictions",
+      "path": "tools/validation/scorecard_20261225/thirtieth/matched.csv.gz"
+    },
+    {
+      "label": "Fork check",
+      "path": "tools/validation/scorecard_20261225/thirtieth/fork-check.md"
+    },
+    {
+      "label": "All flow and water-level scores",
+      "path": "tools/validation/scorecard_20261225/thirtieth/water-scores.csv"
+    },
+    {
+      "label": "Water scores",
+      "path": "tools/validation/scorecard_20261225/thirtieth/water-scores.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Retrospective write-up on 27 December 2026 from preserved reports and evidence. The study date identifies the original review. This page was added later and is not evidence of advance registration."
+    }
+  ]
+}

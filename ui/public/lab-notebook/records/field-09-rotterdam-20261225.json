@@ -1,0 +1,60 @@
+{
+  "id": "field-09-rotterdam-20261225",
+  "title": "Rotterdam · Chloride peaks",
+  "date": "2026-12-25",
+  "phase": "Coupling and restart",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "summary": "Average deep peak error fell from 1,161 to 1,132 mg/L across 196 tides.",
+  "question": "Does the tested change improve the depth and timing of salt intrusion at Lekhaven on the comparison periods?",
+  "physics": "The evidence constrains the mechanism only for the stated sites and conditions. Average deep peak error fell from 1,161 to 1,132 mg/L across 196 tides.",
+  "prediction": "This review concerns a historical reconstruction. A result on these dates does not establish skill for forecasts issued in advance.",
+  "decision": "Promote the historical replay. The salt wedge is still too weak.",
+  "method": [
+    "From the original study report. The previous replay underestimated 145 of 170 deep peaks. At the seaward boundary the deepest measured chloride value is at 9 m below datum. Extrapolating the measured gradient farther down raised peaks, but several trials made the vertical contrast worse. We also tested channel width, stratification, friction and shear. Two of nine full trials passed development. Another 27 were screened on shorter sets."
+  ],
+  "measured": [
+    "Chloride concentration against measurements at several depths in the Rotterdam waterway. Check the periods and depth exclusions in the report."
+  ],
+  "results": [
+    "Average deep peak error fell from 1,161 to 1,132 mg/L across 196 tides.",
+    "The selected trial increases the mixing length multiplying the magnitude of the layer flow from 220 to 330 m. Faster currents now exchange more salt between neighbouring cells in either direction. The separate correction for internal waves at slack water stays in place. The coefficient is calibrated. It cannot establish how much of the real transport comes from lateral currents. The boundary profile, harbour storage, side branch, vertical mixing and sensor elevations are unchanged.",
+    "The trial beat all 60 original scores and 44 of 60 previous scores. Peak timing uses each complete low-water interval at the mouth, including flat peaks. The new timing errors averaged 204 minutes in August 2023 and 198 minutes in March 2025. The Rijkswaterstaat observations show an average peak of 2,372 mg/L over the 196 tides. The new method reached 1,265 mg/L and undershot 170 times. The measured August side branch lacked a middle sensor, so the previous interpolation between depths was retained. The separate Lake 658 test remains unresolved."
+  ],
+  "limitations": [
+    "Retrospective entry. Comparisons share inputs and may reuse dates from preceding work. Only windows explicitly withheld in the source are independent. The color labels in that report belong to its original scorecard."
+  ],
+  "reproduction": [
+    "Open the attached field report for review 9. Use the Rotterdam row and the corresponding regional section. Follow the listed commands and archived data requirements. The original report identifies the controls."
+  ],
+  "evidence": [
+    {
+      "label": "Field report, results and methods",
+      "path": "tools/validation/scorecard_20261225/ninth/README.md"
+    },
+    {
+      "label": "Bay selection",
+      "path": "tools/validation/scorecard_20261225/ninth/bay_selection.md"
+    },
+    {
+      "label": "Coverage",
+      "path": "tools/validation/scorecard_20261225/ninth/coverage.md"
+    },
+    {
+      "label": "Nl selection",
+      "path": "tools/validation/scorecard_20261225/ninth/nl_selection.md"
+    },
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/scorecard_20261225/ninth/protocol.md"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Retrospective write-up on 27 December 2026 from preserved reports and evidence. The study date identifies the original review. This page was added later and is not evidence of advance registration."
+    }
+  ]
+}

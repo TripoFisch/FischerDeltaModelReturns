@@ -1,0 +1,60 @@
+{
+  "id": "field-07-sandy-20261225",
+  "title": "Raritan Bay · Inlet and surge propagation",
+  "date": "2026-12-25",
+  "phase": "Bay and offshore evidence assessment",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "On the finer grid, Keansburg was 17 cm low and South Amboy 37 cm high. Flooding the banks left both about 23 cm off.",
+  "question": "Can the tested change explain the observed timing and height of the storm tide without moving the error to another gauge?",
+  "physics": "The evidence constrains the mechanism only for the stated sites and conditions. On the finer grid, Keansburg was 17 cm low and South Amboy 37 cm high. Flooding the banks left both about 23 cm off.",
+  "prediction": "This review concerns a historical reconstruction. A result on these dates does not establish skill for forecasts issued in advance.",
+  "decision": "Keep the previous storm replay. The height limit is 10 cm and the Keansburg crest record has a gap.",
+  "method": [
+    "From the original study report. The previous coastal cut closed the Narrows. We extended the depth grid to the Battery, moved the Atlantic opening east of the Sandy Hook peninsula, and tested NOAA Battery levels and Raritan flow separately. The signed errors below compare each event peak with the gauge. Negative times mean early."
+  ],
+  "measured": [
+    "Peak water levels and timing at the available Raritan Bay stations during Hurricane Sandy. Additional storms are identified in the report."
+  ],
+  "results": [
+    "On the finer grid, Keansburg was 17 cm low and South Amboy 37 cm high. Flooding the banks left both about 23 cm off.",
+    "On the 372 m river run, the prescribed sea level peaked at 00:18 UTC on 30 October 2012, the simulated Sandy Hook station at 00:30 and the mid-bay point at 00:42. Both grading sites peaked at 00:48. The model can reproduce much of the timing while exaggerating the increase toward South Amboy. Adding river flow shifted the peaks by less than a millimetre.",
+    "The finer floodable grid brought the Keansburg sampling point within 167 m of the gauge. Its crest was 24.5 cm low. That cell sometimes dries, so we kept the submerged point 896 m away for the main comparison. Changing the sampling distance alone cannot explain the missing height. These are local-inertia experiments with approximate wetting and no added wave correction."
+  ],
+  "limitations": [
+    "Retrospective entry. Comparisons share inputs and may reuse dates from preceding work. Only windows explicitly withheld in the source are independent. The color labels in that report belong to its original scorecard."
+  ],
+  "reproduction": [
+    "Open the attached field report for review 7. Use the Hurricane Sandy row and the corresponding regional section. Follow the listed commands and archived data requirements. The original report identifies the controls."
+  ],
+  "evidence": [
+    {
+      "label": "Field report, results and methods",
+      "path": "tools/validation/scorecard_20261225/seventh/README.md"
+    },
+    {
+      "label": "Bay selection",
+      "path": "tools/validation/scorecard_20261225/seventh/bay_selection.md"
+    },
+    {
+      "label": "Coverage",
+      "path": "tools/validation/scorecard_20261225/seventh/coverage.md"
+    },
+    {
+      "label": "Nl selection",
+      "path": "tools/validation/scorecard_20261225/seventh/nl_selection.md"
+    },
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/scorecard_20261225/seventh/protocol.md"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Retrospective write-up on 27 December 2026 from preserved reports and evidence. The study date identifies the original review. This page was added later and is not evidence of advance registration."
+    }
+  ]
+}

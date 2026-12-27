@@ -1,0 +1,60 @@
+{
+  "id": "field-11-sandy-20261225",
+  "title": "Raritan Bay · Wave amplification",
+  "date": "2026-12-25",
+  "phase": "Bay and offshore evidence assessment",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "Waves raised Keansburg by 5.8 cm and South Amboy by 4.7 cm on the finer grid with the Sandy Hook correction.",
+  "question": "Can the tested change explain the observed timing and height of the storm tide without moving the error to another gauge?",
+  "physics": "The evidence constrains the mechanism only for the stated sites and conditions. Waves raised Keansburg by 5.8 cm and South Amboy by 4.7 cm on the finer grid with the Sandy Hook correction.",
+  "prediction": "This review concerns a historical reconstruction. A result on these dates does not establish skill for forecasts issued in advance.",
+  "decision": "Keep the current storm model.",
+  "method": [
+    "From the original study report. We applied the force from wave radiation stress inside the two-dimensional momentum equations. Local wind waves grow over open water following the USACE fetch relation. Offshore height, direction and period come from NDBC buoy 44065. Wave energy travels across wet cells with depth-dependent group velocity. Dry ridges block it. The larger of the local and incoming energies sets the radiation stress so overlapping wind seas are counted once. Wave height never enters the station scores."
+  ],
+  "measured": [
+    "Peak water levels and timing at the available Raritan Bay stations during Hurricane Sandy. Additional storms are identified in the report."
+  ],
+  "results": [
+    "Waves raised Keansburg by 5.8 cm and South Amboy by 4.7 cm on the finer grid with the Sandy Hook correction.",
+    "The differences use separate maxima from the USGS crest table. Each simulation in the table uses the same method to correct the offshore level from Sandy Hook. Neither validation gauge drives the correction. On the fine grid Keansburg remained 29 cm low and 12 minutes early. South Amboy was 5 cm high and 12 minutes late. Its paired RMSE worsened from 16.5 to 17.5 cm. Halving the time step on the coarse grid changed both crests by less than 1 mm. Reducing the height limit from 60% to 45% of water depth left the order reversed.",
+    "Holding the offshore levels fixed instead shows why the boundary matters. Adding waves to the 233 m grid then raised Keansburg from 3.875 to 4.141 m, only 6.6 cm low and six minutes late. South Amboy rose from 4.091 to 4.325 m, 24 cm high and 24 minutes late. Sandy Hook RMSE reached 25.7 cm compared with 7.9 cm when corrected. No case reversed the order. Sandy Hook failed before the crest and its continuation is uncertain. Separating the incoming water level from wave setup is the next priority. Relative volume imbalance was below 1 in 10¹³ across all 12 runs."
+  ],
+  "limitations": [
+    "Retrospective entry. Comparisons share inputs and may reuse dates from preceding work. Only windows explicitly withheld in the source are independent. The color labels in that report belong to its original scorecard."
+  ],
+  "reproduction": [
+    "Open the attached field report for review 11. Use the Hurricane Sandy row and the corresponding regional section. Follow the listed commands and archived data requirements. The original report identifies the controls."
+  ],
+  "evidence": [
+    {
+      "label": "Field report, results and methods",
+      "path": "tools/validation/scorecard_20261225/eleventh/README.md"
+    },
+    {
+      "label": "Bay selection",
+      "path": "tools/validation/scorecard_20261225/eleventh/bay_selection.md"
+    },
+    {
+      "label": "Coverage",
+      "path": "tools/validation/scorecard_20261225/eleventh/coverage.md"
+    },
+    {
+      "label": "Nl selection",
+      "path": "tools/validation/scorecard_20261225/eleventh/nl_selection.md"
+    },
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/scorecard_20261225/eleventh/protocol.md"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Retrospective write-up on 27 December 2026 from preserved reports and evidence. The study date identifies the original review. This page was added later and is not evidence of advance registration."
+    }
+  ]
+}

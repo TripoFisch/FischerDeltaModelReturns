@@ -1,0 +1,46 @@
+{
+  "id": "tidal-registration-20261225",
+  "title": "Can the current markers follow mapped water?",
+  "date": "2026-12-25",
+  "phase": "Whole-system quality assessment",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "summary": "The Dutch ribbons and approximate lake polygons were removed. Columbia streams with no mapped bank get two metres of positional tolerance and no lateral spread. Mapped bay spans end at the first bank or island.",
+  "question": "Why did offshore markers jitter while broad estuaries had gaps or false jets?",
+  "physics": "This check isolates the stated mechanism or implementation. Other processes are held outside its scope.",
+  "prediction": "No independent forecast skill is inferred.",
+  "decision": "Keep the limited display support. Preserve modeled pollutant locations and hydraulic volume.",
+  "method": [
+    "Review the motion and display changes at f5f1d9a3. Separate current markers from dispersion, clip ambient placement to mapped banks and check stream-only placement against the channel paths."
+  ],
+  "measured": [
+    "See the measured quantities, checks and units in the result and attached evidence."
+  ],
+  "results": [
+    "The Dutch ribbons and approximate lake polygons were removed. Columbia streams with no mapped bank get two metres of positional tolerance and no lateral spread. Mapped bay spans end at the first bank or island."
+  ],
+  "limitations": [
+    "The visual registration offers no new water or velocity measurements. No quantitative before-and-after jitter series survives."
+  ],
+  "reproduction": [
+    "Use the linked report and checks for the specified revision. The retained source is an audit trail. Exact input files and the original browser session may be unavailable."
+  ],
+  "evidence": [
+    {
+      "label": "Channel paths",
+      "path": "docs/channel-paths.md"
+    },
+    {
+      "label": "Test network regions",
+      "path": "python/tests/test_network_regions.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Retrospective write-up on 27 December 2026 from preserved reports and evidence. The study date identifies the original review. This page was added later and is not evidence of advance registration."
+    }
+  ]
+}

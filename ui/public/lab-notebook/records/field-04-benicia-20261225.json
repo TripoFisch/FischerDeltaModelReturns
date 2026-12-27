@@ -1,0 +1,52 @@
+{
+  "id": "field-04-benicia-20261225",
+  "title": "Benicia · Vertical salt transport",
+  "date": "2026-12-25",
+  "phase": "Bay and offshore evidence assessment",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "Both Benicia sensors and their difference improved in five full windows.",
+  "question": "Can the tested exchange mechanism improve the deep reading without spoiling the upper sensor or other tides?",
+  "physics": "The evidence constrains the mechanism only for the stated sites and conditions. Both Benicia sensors and their difference improved in five full windows.",
+  "prediction": "This review concerns a historical reconstruction. A result on these dates does not establish skill for forecasts issued in advance.",
+  "decision": "Hold the change. Upper sensor error rose from 1,327 to 2,845 µS/cm over the final five flood days.",
+  "method": [
+    "From the original study report. We used the full initial water volume, unchanged ocean salt donor and four days of warm-up for each coupled Bay replay. The original flood and autumn controls reproduced the previous scores. All new full-domain variants use the connected surveyed sections from cells 18 to 28, USGS sensor heights of 71 and 19 ft above the bed and fixed elevations. The conversion uses the station bed depth and the Martinez datum. The reference retains its original relative sampling heights."
+  ],
+  "measured": [
+    "Electrical conductivity as a salt indicator at the Benicia sensors. Keep depth and time windows separate."
+  ],
+  "results": [
+    "Both Benicia sensors and their difference improved in five full windows.",
+    "The remap integrates salt over the actual overlap of old and new layers. A layer that shrinks passes its salt to the layers occupying its former area. The mixed trial adds tidal exchange limited by stable stratification. The table compares that trial to the original control. Each entry is paired conductivity RMSE in µS/cm. The last column measures the simultaneous lower minus upper reading. Fewer pairs can be available there than at either sensor.",
+    "The end of the flood matters because a good fortnight can conceal salt left behind as the river freshens. The simple remap reduced late upper error to 1,049 µS/cm. It increased deep winter and summer error. The following checks use every independent period and the late flood subset. Counts include three comparisons per period. Cases share observations and are not independent statistical trials."
+  ],
+  "limitations": [
+    "Retrospective entry. Comparisons share inputs and may reuse dates from preceding work. Only windows explicitly withheld in the source are independent. The color labels in that report belong to its original scorecard."
+  ],
+  "reproduction": [
+    "Open the attached field report for review 4. Use the Bay–Delta row and the corresponding regional section. Follow the listed commands and archived data requirements. The original report identifies the controls."
+  ],
+  "evidence": [
+    {
+      "label": "Field report, results and methods",
+      "path": "tools/validation/scorecard_20261225/fourth/README.md"
+    },
+    {
+      "label": "Holdout",
+      "path": "tools/validation/scorecard_20261225/fourth/holdout.md"
+    },
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/scorecard_20261225/fourth/protocol.md"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Retrospective write-up on 27 December 2026 from preserved reports and evidence. The study date identifies the original review. This page was added later and is not evidence of advance registration."
+    }
+  ]
+}

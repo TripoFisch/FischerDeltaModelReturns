@@ -69,6 +69,7 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`docs/quality/bay-offshore-status-20261204.md`](quality/bay-offshore-status-20261204.md)
 - [`docs/quality/code-review-2.1.md`](quality/code-review-2.1.md)
 - [`docs/quality/elevation-structure-program-20261206.md`](quality/elevation-structure-program-20261206.md)
+- [`docs/quality/experiment-audit-20261227.md`](quality/experiment-audit-20261227.md)
 - [`docs/quality/flow-marker-design-20261204.md`](quality/flow-marker-design-20261204.md)
 - [`docs/quality/gate-budget-navigation-20261206.md`](quality/gate-budget-navigation-20261206.md)
 - [`docs/quality/interface-restart-river-results.md`](quality/interface-restart-river-results.md)
@@ -116,6 +117,7 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 ## Project
 
+- [`AGENTS.md`](../AGENTS.md)
 - [`ARCHITECTURE.md`](../ARCHITECTURE.md)
 - [`README.md`](../README.md)
 
@@ -316,6 +318,12 @@ Use release notes and archived trials as records of their own dates. The [archit
 ## Validation archive / flooded_ground
 
 - [`tools/validation/flooded_ground/README.md`](../tools/validation/flooded_ground/README.md)
+
+## Validation archive / forecast_horizons
+
+- [`tools/validation/forecast_horizons/README.md`](../tools/validation/forecast_horizons/README.md)
+- [`tools/validation/forecast_horizons/fortnight.md`](../tools/validation/forecast_horizons/fortnight.md)
+- [`tools/validation/forecast_horizons/protocol.md`](../tools/validation/forecast_horizons/protocol.md)
 
 ## Validation archive / frankstract_biosidecar_multiclock_c5_20261208
 

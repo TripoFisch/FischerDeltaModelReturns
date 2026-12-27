@@ -1,0 +1,954 @@
+# What can be drawn over the water (specification 3.5, 5.3). Each overlay is
+# switched on and off by the visitor; this file says what each one is here.
+
+# X2: how far the sea reaches inland. Jassby et al. (1995) define it as the
+# distance from the Golden Gate, along the axis of the estuary, to where the
+# daily averaged salinity 1 m above the bed is 2 (psu). DWR's operational
+# daily X2 (CDEC "CX2") places it where surface specific conductance is
+# 2.64 mS/cm, interpolated between Martinez (56 km), Port Chicago (64),
+# Chipps Island / Mallard (74) and Collinsville (81). We follow DWR: QUAL's
+# conductance matches the stations' east of Martinez to a few per cent
+# (checked 25 Nov 2026), while NOAA's Bay salinity reads far too salty there
+# (issue #6). DSM2 begins at Martinez, so an X2 west of it is not placed.
+#   Jassby, A.D., et al. 1995. Isohaline position as a habitat indicator for
+#   estuarine populations. Ecological Applications 5(1): 272-289. ref:jassby1995
+#   Mueller-Solger, A. 2012. Notes on estimating X2 (draft, IEP), which
+#   records CDEC's CX2 method and these station distances. ref:muellersolger2012
+# Every station's source unless it names its own: no source is assumed in the engine (#66).
+default_source = "cdec"
+
+[[isohalines]]
+id = "x2"
+reach = "delta"
+field = "ec"
+threshold = 2640.0  # uS/cm, DWR's CX2 threshold
+# Checked every day against the same position worked out from the stations'
+# measured surface conductance, by CX2's method (linear between the stations
+# either side), over the anchors and Port Chicago at its place on our axis.
+# CDEC's own CX2 is posted only between 56 and 81 km (its "v" flag), and the
+# autumn's X2 lies beyond Collinsville, so Emmaton (92 km) is included.
+check = { source = "cdec", parameter = "specific_conductance", also = ["PCT"] }
+# Distances from the Golden Gate (km) at stations on the axis. The axis is the
+# network's shortest path from the first to the last; between anchors,
+# distance along it is scaled to these. Coordinates: CDEC station metadata.
+# Port Chicago is not an anchor: it was moved upstream in 2019 (CDEC).
+anchors = [
+  { site = "MRZ", name = "Martinez", lon = -122.140488, lat = 38.027637, km = 56 },
+  { site = "MAL", name = "Mallard Island (Chipps Island)", lon = -121.920090, lat = 38.042805, km = 74 },
+  { site = "CLL", name = "Collinsville", lon = -121.850123, lat = 38.073981, km = 81 },
+  { site = "EMM", name = "Emmaton", lon = -121.738924, lat = 38.084272, km = 92 },
+  { site = "RVB", name = "Rio Vista Bridge", lon = -121.686355, lat = 38.159737, km = 100 },
+]
+
+# X2 as Jassby et al. 1995 define it (ref:jassby1995): where the tidally
+# averaged salinity near the bed falls to 2 psu (issue #111). From the Bay
+# mesh's bed layer (its bottom third, bay.toml [layers]), at the mesh nodes
+# along X2's own axis above, wherever the axis runs in the mesh's water (Martinez
+# to the cut east of Collinsville; past that the network's). Published beside
+# X2 with its mean difference from it: DWR's threshold is surface conductance,
+# so the two differ by the salt wedge.
+[[isohalines]]
+id = "x2_bed"
+reach = "bay"
+along = "x2"
+field = "salinity"
+layer = "bed"
+threshold = 2.0  # psu
+
+# Stations shown with their latest readings: water temperature, conductance
+# (surface and near the bed), dissolved oxygen, turbidity and flow, whichever
+# each measures. All are asked of CDEC in one request per duration. `duration`
+# is H where the station posts hourly values, E (every 15 minutes) where it
+# posts only those. Names and coordinates: CDEC's station pages, 25 Nov 2026.
+
+[[stations]]
+site = "KWK"
+name = "Sacramento River at Keswick"
+lat = 40.600983
+lon = -122.444458
+duration = "H"
+
+[[stations]]
+site = "BND"
+name = "Sacramento River at Bend Bridge"
+lat = 40.288486
+lon = -122.186661
+duration = "H"
+
+[[stations]]
+site = "RDB"
+name = "Sacramento River at Red Bluff Diversion Dam"
+lat = 40.154362
+lon = -122.20195
+duration = "H"
+
+[[stations]]
+site = "WLK"
+name = "Sacramento River below Wilkins Slough"
+lat = 39.009895
+lon = -121.824692
+duration = "H"
+
+[[stations]]
+site = "FPT"
+name = "Sacramento River at Freeport"
+lat = 38.456112
+lon = -121.5003
+duration = "E"
+
+[[stations]]
+site = "SRH"
+name = "Sacramento River at Hood"
+lat = 38.367981
+lon = -121.519958
+duration = "H"
+
+[[stations]]
+site = "SDC"
+name = "Sacramento River above Delta Cross Channel"
+lat = 38.257
+lon = -121.518
+duration = "E"
+
+[[stations]]
+site = "DLC"
+name = "Delta Cross Channel"
+lat = 38.245
+lon = -121.505
+duration = "E"
+
+[[stations]]
+site = "GSS"
+name = "Georgiana Slough at Sacramento River"
+lat = 38.237
+lon = -121.518
+duration = "E"
+
+[[stations]]
+site = "LIB"
+name = "Cache Slough at Liberty Island"
+lat = 38.2421
+lon = -121.6849
+duration = "E"
+
+[[stations]]
+site = "RVB"
+name = "Sacramento River at Rio Vista Bridge"
+lat = 38.159737
+lon = -121.686355
+duration = "H"
+
+[[stations]]
+site = "EMM"
+name = "Emmaton"
+lat = 38.084272
+lon = -121.738924
+duration = "H"
+
+[[stations]]
+site = "CLL"
+name = "Collinsville"
+lat = 38.073981
+lon = -121.850123
+duration = "H"
+
+[[stations]]
+site = "MAL"
+name = "Sacramento River at Mallard Island"
+lat = 38.042805
+lon = -121.92009
+duration = "H"
+
+[[stations]]
+site = "PCT"
+name = "Port Chicago"
+lat = 38.056788
+lon = -121.999971
+duration = "H"
+
+[[stations]]
+site = "MRZ"
+name = "Martinez"
+lat = 38.027637
+lon = -122.140488
+duration = "H"
+
+[[stations]]
+site = "GZL"
+name = "Grizzly Bay"
+lat = 38.12425
+lon = -122.038117
+duration = "E"
+
+[[stations]]
+site = "HUN"
+name = "Hunter Cut at Montezuma Slough"
+lat = 38.156
+lon = -122.0527
+duration = "H"
+
+[[stations]]
+site = "BDL"
+name = "Beldon Landing"
+lat = 38.1869
+lon = -121.9708
+duration = "H"
+
+[[stations]]
+site = "MSL"
+name = "Montezuma Slough at Roaring River"
+# dsm2.toml station register, channel 512 at 7,134 ft. The closest line
+# is 529 inside the gated Roaring River intake, across the gate at node 418.
+model_channel = { reach = "delta", id = 512 }
+lat = 38.0934
+lon = -121.8872
+duration = "H"
+
+[[stations]]
+site = "ANH"
+name = "San Joaquin River at Antioch"
+lat = 38.01783
+lon = -121.802963
+duration = "H"
+
+[[stations]]
+site = "SJJ"
+name = "San Joaquin River at Jersey Point"
+lat = 38.052
+lon = -121.689
+duration = "E"
+
+[[stations]]
+site = "FAL"
+name = "False River near Oakley"
+lat = 38.0558
+lon = -121.6669
+duration = "E"
+
+[[stations]]
+site = "DSJ"
+name = "Dutch Slough at Jersey Island"
+lat = 38.013
+lon = -121.671
+duration = "E"
+
+[[stations]]
+site = "HOL"
+name = "Holland Cut near Bethel Island"
+lat = 38.0164
+lon = -121.5819
+duration = "E"
+
+[[stations]]
+site = "PPT"
+name = "San Joaquin River at Prisoners Point"
+lat = 38.066
+lon = -121.562
+duration = "H"
+
+[[stations]]
+site = "OBI"
+name = "Old River at Bacon Island"
+lat = 37.969227
+lon = -121.574174
+duration = "H"
+
+[[stations]]
+site = "MDM"
+name = "Middle River at Middle River"
+lat = 37.943
+lon = -121.534
+duration = "H"
+
+[[stations]]
+site = "TRN"
+name = "Turner Cut near Holt"
+lat = 37.9928
+lon = -121.4542
+duration = "E"
+
+[[stations]]
+site = "OH4"
+name = "Old River at Highway 4"
+lat = 37.891109
+lon = -121.569168
+duration = "H"
+
+[[stations]]
+site = "VCU"
+name = "Victoria Canal near Byron"
+lat = 37.8717
+lon = -121.5283
+duration = "E"
+
+[[stations]]
+site = "GLC"
+name = "Grant Line Canal"
+lat = 37.8196
+lon = -121.5485
+duration = "H"
+
+[[stations]]
+site = "OLD"
+name = "Old River near Tracy"
+lat = 37.80481
+lon = -121.449562
+duration = "H"
+
+[[stations]]
+site = "MSD"
+name = "San Joaquin River at Mossdale Bridge"
+lat = 37.786
+lon = -121.306
+duration = "H"
+
+[[stations]]
+site = "VNS"
+name = "San Joaquin River near Vernalis"
+lat = 37.676041
+lon = -121.266327
+duration = "H"
+
+# The Delta's other rivers (issue #4): their CDEC river stations, names and
+# coordinates from CDEC's station pages, 26 Nov 2026. Orange Blossom Bridge
+# (OBB) on the Stanislaus is left out: CDEC's coordinates for it lie in the Delta.
+[[stations]]
+site = "GRL"
+name = "Feather River near Gridley"
+lat = 39.366577
+lon = -121.647369
+duration = "H"
+
+[[stations]]
+site = "FSB"
+name = "Feather River at Boyd's Landing above Star Bend"
+lat = 39.045498
+lon = -121.610435
+duration = "H"
+
+[[stations]]
+site = "YRE"
+name = "Yuba River below Englebright Dam"
+lat = 39.235171
+lon = -121.274126
+duration = "H"
+
+[[stations]]
+site = "MCC"
+name = "Cosumnes River at McConnell"
+lat = 38.357666
+lon = -121.343735
+duration = "H"
+
+[[stations]]
+site = "LGN"
+name = "Tuolumne River below La Grange Dam"
+lat = 37.666321
+lon = -120.442139
+duration = "H"
+
+[[stations]]
+site = "MSN"
+name = "Merced River near Snelling"
+lat = 37.502
+lon = -120.451
+duration = "H"
+
+[[stations]]
+site = "MST"
+name = "Merced River near Stevinson"
+lat = 37.371
+lon = -120.931
+duration = "H"
+
+# Stations of other agencies (issue #8; each checked against its own live data,
+# 26 Nov 2026; positions from NDBC's station pages, CO-OPS's station
+# metadata, USGS's site service and CeNCOOS's ERDDAP). Shown with their latest
+# readings and the value of whichever model covers them, and checked against
+# it each cycle.
+[[stations]]
+source = "ndbc"
+site = "SCQC1"
+name = "China Camp (SF Bay estuarine reserve)"
+lat = 38.001
+lon = -122.460
+
+[[stations]]
+source = "ndbc"
+site = "FFFC1"
+name = "First Mallard, Rush Ranch (SF Bay estuarine reserve)"
+lat = 38.195
+lon = -122.033
+
+[[stations]]
+source = "ndbc"
+site = "RYEC1"
+name = "Second Mallard, Rush Ranch (SF Bay estuarine reserve)"
+lat = 38.184
+lon = -122.014
+
+[[stations]]
+source = "ndbc"
+kind = "weather"
+site = "SFXC1"
+name = "Rush Ranch weather (SF Bay estuarine reserve)"
+lat = 38.200
+lon = -122.026
+
+[[stations]]
+source = "usgs"
+site = "381142122015801"
+name = "First Mallard Branch near Fairfield (USGS)"
+lat = 38.19489444
+lon = -122.0328139
+measures = ["water_temperature", "specific_conductance", "discharge"]
+
+# NOAA's other tide stations round the Bay and on the coast (26 Nov 2026,
+# CO-OPS station list and each one's latest data): water level for the tide
+# residual (measured less NOAA's prediction, both above MLLW: the storm surge
+# and the river's set-up), and wind and air pressure over the water (Point
+# Reyes has no wind sensor). Positions: CO-OPS's station metadata.
+[[stations]]
+source = "noaa-tides"
+site = "9414290"
+name = "San Francisco, Golden Gate (NOAA)"
+lat = 37.806305
+lon = -122.46589
+products = ["water_level", "wind", "air_pressure"]  # it offers no water temperature
+
+[[stations]]
+source = "noaa-tides"
+site = "9415020"
+name = "Point Reyes (NOAA)"
+lat = 37.994167
+lon = -122.97361
+products = ["water_level", "air_pressure"]
+
+[[stations]]
+source = "noaa-tides"
+site = "9414523"
+name = "Redwood City (NOAA)"
+lat = 37.506813
+lon = -122.21191
+products = ["water_level", "wind", "air_pressure"]
+
+[[stations]]
+source = "noaa-tides"
+site = "9415102"
+name = "Martinez-Amorco Pier (NOAA)"
+lat = 38.0346
+lon = -122.1252
+products = ["water_level", "wind", "air_pressure"]
+
+# The ocean off the Golden Gate (NDBC's standard files: wind, air pressure,
+# air and sea-surface temperature): the weather coming ashore, and upwelling,
+# which turns the alongshore wind into cold water at the coast. NOAA's daily
+# upwelling index (CUTI, oceanview.pfeg.noaa.gov erdCUTIdaily) was checked on
+# 26 Nov 2026 and runs two months behind (newest 27 Sep), so it is not used.
+# Positions: NDBC's active station list.
+[[stations]]
+source = "ndbc"
+kind = "weather"
+site = "46026"
+name = "San Francisco buoy, 18 nmi west (NDBC 46026)"
+lat = 37.75
+lon = -122.838
+
+[[stations]]
+source = "ndbc"
+kind = "weather"
+site = "46012"
+name = "Half Moon Bay buoy (NDBC 46012)"
+lat = 37.356
+lon = -122.881
+
+[[stations]]
+source = "ndbc"
+kind = "weather"
+site = "46013"
+name = "Bodega Bay buoy (NDBC 46013)"
+lat = 38.235
+lon = -123.317
+
+[[stations]]
+source = "noaa-tides"
+site = "9414750"
+name = "Alameda (NOAA)"
+lat = 37.771954
+lon = -122.30026
+products = ["water_temperature", "water_level", "wind", "air_pressure"]
+
+[[stations]]
+source = "noaa-tides"
+site = "9414863"
+name = "Richmond (NOAA)"
+lat = 37.9283
+lon = -122.4000
+products = ["water_temperature", "water_level", "wind", "air_pressure"]
+
+[[stations]]
+source = "noaa-tides"
+site = "9415144"
+name = "Port Chicago (NOAA)"
+lat = 38.056
+lon = -122.0395
+products = ["water_temperature", "water_level", "wind", "air_pressure"]
+
+[[stations]]
+source = "erddap:erddap.cencoos.org"
+server = "https://erddap.cencoos.org/erddap"
+site = "exploratorium-seabird"
+name = "Exploratorium, Pier 15 (CeNCOOS)"
+lat = 37.8025
+lon = -122.3967
+
+[[stations]]
+source = "erddap:erddap.cencoos.org"
+server = "https://erddap.cencoos.org/erddap"
+site = "tiburon-water-tibc1"
+name = "Tiburon pier (CeNCOOS; not reporting since 24 Sep 2026)"
+lat = 37.8915
+lon = -122.4467
+
+# Dams, pumping plants and gates (specification 3.5), with their latest
+# readings from CDEC: what each one releases, pumps or lets through. `show`
+# names the readings, `duration` the CDEC series (H hourly, D daily; a daily
+# value is the day's mean and is posted the next day). Sensors and units
+# checked on CDEC 25 Nov 2026. A gate's `state` is read from the flow through
+# it by the Delta model's own rule for it (dsm2.toml [[live_gate]]); the
+# reading it rests on must be among those shown.
+# No live data was found for the Montezuma Slough Salinity Control Gates or the
+# South Delta temporary barriers; they are not shown until a source is.
+
+# The dams whose releases start the Delta's other rivers (issue #4). Sensors
+# and coordinates from CDEC's station pages, 26 Nov 2026.
+[[structures]]
+id = "nimbus"
+kind = "dam"
+name = "Nimbus Dam (the American's release)"
+site = "NAT"
+lat = 38.636145
+lon = -121.220039
+duration = "H"
+show = ["reservoir_outflow"]
+
+[[structures]]
+id = "thermalito"
+kind = "dam"
+name = "Thermalito (the Feather's total release)"
+site = "THA"
+lat = 39.45
+lon = -121.633
+duration = "H"
+show = ["regulated_release"]
+
+[[structures]]
+id = "camanche"
+kind = "dam"
+name = "Camanche Dam (the Mokelumne's release)"
+site = "CMN"
+lat = 38.225
+lon = -121.021
+duration = "D"   # its event series posts only when the release changes; the daily mean is always there
+show = ["reservoir_outflow", "reservoir_inflow", "reservoir_storage"]
+storage_report = true
+
+[[structures]]
+id = "new_hogan"
+kind = "dam"
+name = "New Hogan Dam (the Calaveras's release)"
+site = "NHG"
+lat = 38.152
+lon = -120.812
+duration = "H"
+show = ["reservoir_outflow", "reservoir_inflow", "reservoir_storage"]
+storage_report = true  # no snow sensor stands in the Calaveras's basin
+
+[[structures]]
+id = "shasta"
+kind = "dam"
+name = "Shasta Dam"
+site = "SHA"
+lat = 40.718
+lon = -122.42
+duration = "H"
+show = ["reservoir_outflow", "reservoir_inflow", "reservoir_storage"]
+daily = ["reservoir_outflow", "reservoir_inflow"]  # hourly values swing with power peaking and storage-derived inflow
+storage_report = true
+snow = ["SACRAMENTO RIVER"]
+
+[[structures]]
+id = "keswick"
+kind = "dam"
+name = "Keswick Dam (the release into the river)"
+site = "KES"
+lat = 40.612104
+lon = -122.445699
+duration = "H"
+show = ["reservoir_outflow"]
+
+[[structures]]
+id = "banks"
+kind = "pumps"
+name = "Harvey O. Banks Pumping Plant (State Water Project)"
+site = "HRO"
+lat = 37.798
+lon = -121.623
+duration = "D"
+show = ["pumping"]
+
+[[structures]]
+id = "jones"
+kind = "pumps"
+name = "Jones (Tracy) Pumping Plant (Central Valley Project)"
+site = "TRP"
+lat = 37.800
+lon = -121.585
+duration = "D"
+show = ["pumping"]
+
+[[structures]]
+id = "rock_slough"
+kind = "pumps"
+name = "Contra Costa Water District, Rock Slough Pumping Plant"
+site = "INB"
+lat = 37.996
+lon = -121.702
+duration = "D"
+show = ["pumping"]
+
+[[structures]]
+id = "barker_slough"
+kind = "pumps"
+name = "Barker Slough Pumping Plant (North Bay Aqueduct)"
+site = "BKS"
+lat = 38.2759
+lon = -121.7965
+duration = "D"
+show = ["pumping"]
+
+[[structures]]
+id = "clifton_court"
+kind = "gate"
+name = "Clifton Court Forebay intake gates"
+site = "CLC"
+lat = 37.8298
+lon = -121.5574
+duration = "D"
+show = ["reservoir_inflow", "reservoir_storage"]
+# Not a live gate position: DWR opens and closes these with the tide. The
+# Delta model holds them open (dsm2.toml [[fixed]]).
+model_note = "held_open"
+
+[[structures]]
+id = "delta_cross_channel"
+kind = "gate"
+name = "Delta Cross Channel gates"
+site = "DLC"
+lat = 38.245
+lon = -121.505
+duration = "H"
+show = ["discharge"]
+state = { live_gate = "DLC" }  # the Delta model's own rule for it (dsm2.toml)
+
+# Landmarks (specification 3.5, 3.6): a fixed list of named places on the
+# water, from the top of the river to the sea, for reading arrival times off
+# and finding one's way. Each stands where an agency's station is, so its
+# position has a source: `at` names a station or structure above (and takes
+# its coordinates), or the coordinates are given with their station here,
+# fetched 25 Nov 2026 from USGS (monitoring-locations), NOAA CO-OPS (station
+# metadata) and CDEC (station pages). The runner ties each to the nearest
+# piece of the model (overlays.json `model`), which the arrival times will use.
+
+[[landmarks]]
+id = "keswick"
+name = "Keswick"
+at = "KWK"
+
+[[landmarks]]
+id = "bend_bridge"
+name = "Bend Bridge, near Red Bluff"
+lat = 40.288460  # USGS 11377100, Sacramento R above Bend Bridge
+lon = -122.186631
+
+[[landmarks]]
+id = "hamilton_city"
+name = "Hamilton City"
+lat = 39.750923  # CDEC HMC, Sacramento R at Hamilton City
+lon = -121.997879
+
+[[landmarks]]
+id = "colusa"
+name = "Colusa"
+lat = 39.214034  # USGS 11389500, Sacramento R at Colusa
+lon = -122.000221
+
+[[landmarks]]
+id = "verona"
+name = "Verona (the Feather River joins)"
+lat = 38.774323  # USGS 11425500, Sacramento R at Verona
+lon = -121.598259
+
+[[landmarks]]
+id = "sacramento"
+name = "Sacramento (I Street Bridge)"
+lat = 38.588673  # CDEC IST, Sacramento River at I Street Bridge
+lon = -121.504967
+
+[[landmarks]]
+id = "freeport"
+name = "Freeport"
+at = "FPT"
+
+[[landmarks]]
+id = "rio_vista"
+name = "Rio Vista"
+at = "RVB"
+
+[[landmarks]]
+id = "stockton"
+name = "Stockton"
+lat = 37.963  # CDEC RRI, San Joaquin R at Rough and Ready Island
+lon = -121.365
+
+[[landmarks]]
+id = "barker_slough"
+name = "North Bay Aqueduct intake"
+at = "barker_slough"
+
+[[landmarks]]
+id = "rock_slough"
+name = "Contra Costa intake, Rock Slough"
+# Where the Delta model takes this water: DSM2 grid node 206, at the head of
+# Rock Slough off Old River (DWR's georeferenced grid, 2026-04-16). The
+# pumping plant (CDEC INB, drawn with the structures) is 5.8 km down the
+# canal, beyond the model (issue #5).
+lat = 37.97602
+lon = -121.64105
+
+[[landmarks]]
+id = "state_pumps"
+name = "State pumps (Clifton Court Forebay)"
+at = "clifton_court"
+
+[[landmarks]]
+id = "federal_pumps"
+name = "Federal pumps (Jones)"
+at = "jones"
+
+[[landmarks]]
+id = "antioch"
+name = "Antioch"
+at = "ANH"
+
+[[landmarks]]
+id = "chipps_island"
+name = "Chipps Island"
+at = "MAL"
+
+[[landmarks]]
+id = "martinez"
+name = "Martinez"
+at = "MRZ"
+
+[[landmarks]]
+id = "carquinez"
+name = "Carquinez Strait (Davis Point)"
+lat = 38.056694  # NOAA 9415141, Davis Point
+lon = -122.25961
+
+[[landmarks]]
+id = "richmond"
+name = "Richmond"
+lat = 37.9283  # NOAA 9414863, Richmond
+lon = -122.4
+
+[[landmarks]]
+id = "golden_gate"
+name = "Golden Gate"
+lat = 37.806305  # NOAA 9414290, San Francisco (the Presidio tide gauge)
+lon = -122.46589
+
+# Water temperature seen from orbit (issue #8): NASA's ECOSTRESS on the space
+# station, 70 m pixels, collection ECO_L2T_LSTE version 003 (layer WST) from
+# NASA LP DAAC, downloaded with an Earthdata login token. Passes found over the
+# box (west, south, east, north: the rivers from their dams, the Delta and the
+# Bay) and kept `days`; the water pixels are kept in `cache` beside the store.
+# Checked 26 Nov 2026: tiles over the Delta from the 20th and 21st.
+[satellite_temperature]
+source = "NASA ECOSTRESS ECO_L2T_LSTE v003 (LP DAAC), water-surface temperature"
+box = [-123.0, 37.2, -120.3, 40.7]
+days = 14
+cache = "ecostress"
+
+# A storage reservoir's hourly release swings with its power plant (Folsom
+# 118 to 2,135 cfs within a day, 25-26 Nov 2026) and CDEC's hourly inflow is
+# worked out from the change in storage, so it swings too, even below zero
+# (Shasta -1,136 cfs); their daily means are what DWR's own report shows
+# (Folsom 1,316 cfs released), so those are shown (`daily`). Storage is hourly.
+# The reservoirs above each river's first dam (issue #13): storage, inflow and
+# release from each one's own CDEC sensors (15, 76, 23; hourly, or daily where
+# `daily` says so: checked 26 Nov 2026), its capacity and the historical
+# average storage for the date from DWR's daily reservoir report (`RES`,
+# `storage_report`), and the snowpack of its basin group from DWR's reviewed
+# snow sensor values (`PAGE6`, `snow`). Positions and operators: CDEC's station
+# pages. Kept as the record of what fed the rivers, for the validation work
+# (#9), and later perhaps for release forecasts.
+[[structures]]
+id = "trinity"
+kind = "dam"
+name = "Trinity Dam (its water is sent on into the Sacramento at Keswick)"
+site = "CLE"
+lat = 40.801
+lon = -122.762
+duration = "H"
+show = ["reservoir_outflow", "reservoir_inflow", "reservoir_storage"]
+daily = ["reservoir_outflow", "reservoir_inflow"]  # hourly values swing with power peaking and storage-derived inflow
+storage_report = true
+snow = ["TRINITY RIVER"]
+
+[[structures]]
+id = "oroville"
+kind = "dam"
+name = "Oroville Dam (the Feather)"
+site = "ORO"
+lat = 39.54
+lon = -121.493
+duration = "H"
+show = ["reservoir_outflow", "reservoir_inflow", "reservoir_storage"]
+daily = ["reservoir_outflow", "reservoir_inflow"]  # hourly values swing with power peaking and storage-derived inflow
+storage_report = true
+snow = ["FEATHER RIVER"]
+
+[[structures]]
+id = "new_bullards_bar"
+kind = "dam"
+name = "New Bullards Bar Dam (the Yuba)"
+site = "BUL"
+lat = 39.393
+lon = -121.14
+duration = "H"
+show = ["reservoir_outflow", "reservoir_inflow", "reservoir_storage"]
+daily = ["reservoir_outflow", "reservoir_inflow"]  # hourly values swing with power peaking and storage-derived inflow
+storage_report = true
+snow = ["YUBA & AMERICAN RIVERS"]
+
+[[structures]]
+id = "folsom"
+kind = "dam"
+name = "Folsom Dam (the American)"
+site = "FOL"
+lat = 38.683
+lon = -121.183
+duration = "H"
+show = ["reservoir_outflow", "reservoir_inflow", "reservoir_storage"]
+daily = ["reservoir_outflow", "reservoir_inflow"]  # hourly values swing with power peaking and storage-derived inflow
+storage_report = true
+snow = ["YUBA & AMERICAN RIVERS"]
+
+[[structures]]
+id = "pardee"
+kind = "dam"
+name = "Pardee Dam (the Mokelumne, above Camanche)"
+site = "PAR"
+lat = 38.25
+lon = -120.85
+duration = "H"
+show = ["reservoir_storage"]  # its inflow and release are not reported live
+storage_report = true
+snow = ["MOKELUMNE & STANISLAUS RIVERS"]
+
+[[structures]]
+id = "new_melones"
+kind = "dam"
+name = "New Melones Dam (the Stanislaus)"
+site = "NML"
+lat = 37.9481
+lon = -120.525
+duration = "H"
+show = ["reservoir_outflow", "reservoir_inflow", "reservoir_storage"]
+daily = ["reservoir_outflow", "reservoir_inflow"]  # hourly values swing with power peaking and storage-derived inflow
+storage_report = true
+snow = ["MOKELUMNE & STANISLAUS RIVERS"]
+
+[[structures]]
+id = "don_pedro"
+kind = "dam"
+name = "Don Pedro Dam (the Tuolumne)"
+site = "DNP"
+lat = 37.702
+lon = -120.421
+duration = "H"
+show = ["reservoir_outflow", "reservoir_inflow", "reservoir_storage"]
+daily = ["reservoir_outflow", "reservoir_inflow"]
+storage_report = true
+snow = ["TUOLUMNE & MERCED RIVERS"]
+
+[[structures]]
+id = "mcclure"
+kind = "dam"
+name = "New Exchequer Dam, Lake McClure (the Merced)"
+site = "EXC"
+lat = 37.585
+lon = -120.27
+duration = "H"
+show = ["reservoir_outflow", "reservoir_inflow", "reservoir_storage"]
+daily = ["reservoir_outflow", "reservoir_inflow"]
+storage_report = true
+snow = ["TUOLUMNE & MERCED RIVERS"]
+
+[[structures]]
+id = "millerton"
+kind = "dam"
+name = "Friant Dam, Millerton Lake (the San Joaquin)"
+site = "MIL"
+lat = 37.001
+lon = -119.705
+duration = "H"
+show = ["reservoir_outflow", "reservoir_inflow", "reservoir_storage"]
+daily = ["reservoir_outflow", "reservoir_inflow"]
+storage_report = true
+snow = ["SAN JOAQUIN RIVER"]
+
+# The ocean's state at the model's edge (issue #18; fdmr_runner.ocean): NOAA
+# CPC's El Nino indices (weekly Nino regions, the Oceanic Nino Index), and
+# satellite altimetry's sea level anomaly (NOAA CoastWatch's blended daily
+# product, 0.25 degree, one day behind: checked 26 Nov 2026) averaged over a
+# box 15 to 100 km off the Golden Gate (altimetry is unreliable right at the
+# coast). With the tide residual's 30-day mean at the coast's gauges.
+[ocean_state]
+enso = true
+
+[ocean_state.sea_level]
+server = "https://coastwatch.noaa.gov/erddap"
+dataset = "noaacwBLENDEDsshDaily"
+variable = "sla"
+box = [-123.75, 37.25, -122.75, 38.25]
+site = "offshore-golden-gate"
+
+# Where the water is, from Sentinel-1 radar (issues #14 and #15;
+# fdmr_runner.water_extent): NASA JPL's OPERA DSWx-S1 water maps, 30 m, every
+# few days, kept `days`, and the same season (`baseline_window_days` either
+# side of the date) in each of the last `baseline_years` years. Per box and
+# pass: water seen, and new water (water where, in that same season of earlier
+# years, at least `min_prior` passes saw it water less than `new_below` of the
+# time), in patches of at least `min_patch_km2`. Fields and islands are
+# flooded on purpose every winter (first tried on 26 Nov 2026 against the dry
+# autumn alone, the Sutter box's winter flooding, 12 to 93 km2 of water from
+# October, all looked new), so only water the same season has not had is a
+# sign of a breach or a flood. The bypass boxes are drawn round the Yolo Bypass (Fremont
+# Weir to Rio Vista's latitude) and the Sutter Bypass (Tisdale Weir to Fremont
+# Weir), so they take in the fields beside them too.
+[water_extent]
+cache = "opera"
+days = 60
+new_below = 0.2
+min_prior = 3
+min_patch_km2 = 0.5
+baseline_years = 2
+baseline_window_days = 30
+areas = [
+  { name = "delta", box = [-121.95, 37.65, -121.20, 38.55] },
+  { name = "yolo bypass", box = [-121.70, 38.25, -121.52, 38.78] },
+  { name = "sutter bypass", box = [-121.82, 38.78, -121.60, 39.15] },
+]

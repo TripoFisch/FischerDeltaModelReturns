@@ -1,0 +1,48 @@
+{
+  "id": "field-03-benicia-20261225",
+  "title": "Benicia salt and the water level at Port Chicago · Validation",
+  "date": "2026-12-25",
+  "phase": "Bay and offshore evidence assessment",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "retain",
+  "summary": "A common height reference nearly halved Port Chicago flood error. Stronger mixing helped autumn salt and hurt flood salt.",
+  "question": "Can the reach geometry reproduce measured salinity without shifting the average water level?",
+  "physics": "The evidence constrains the mechanism only for the stated sites and conditions. A common height reference nearly halved Port Chicago flood error. Stronger mixing helped autumn salt and hurt flood salt.",
+  "prediction": "This review concerns a historical reconstruction. A result on these dates does not establish skill for forecasts issued in advance.",
+  "decision": "Keep the datum correction in the comparison. Hold the salt changes.",
+  "method": [
+    "From the original study report. San Francisco and Port Chicago have different mean sea levels relative to NAVD88, 0.969 and 1.116 m. Adding the measured 0.147 m difference to the inland record expresses both elevations relative to the inlet. This corrects the comparison without tuning the model clock or removing a fitted bias."
+  ],
+  "measured": [
+    "Conductivity at the Benicia sensors and level differences near Port Chicago"
+  ],
+  "results": [
+    "A common height reference nearly halved Port Chicago flood error. Stronger mixing helped autumn salt and hurt flood salt.",
+    "Port Chicago still leads by roughly 24 and 18 minutes. Additional intertidal storage worsened the level errors. At Benicia, the new rectangular control retained the actual initial volume instead of the earlier 84% assumption. The same transport substeps and donor rule apply throughout.",
+    "One mixing coefficient cannot be selected from these results. The next discriminating observation is the salinity profile through the trench and across both instrument depths during a flush and recovery."
+  ],
+  "limitations": [
+    "Retrospective entry. Comparisons share inputs and may reuse dates from preceding work. Only windows explicitly withheld in the source are independent. The color labels in that report belong to its original scorecard."
+  ],
+  "reproduction": [
+    "Open the attached field report for review 3. Use the Bay–Delta row and the corresponding regional section. Follow the listed commands and archived data requirements. The original report identifies the controls."
+  ],
+  "evidence": [
+    {
+      "label": "Field report, results and methods",
+      "path": "tools/validation/scorecard_20261225/third/README.md"
+    },
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/scorecard_20261225/third/protocol.md"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Retrospective write-up on 27 December 2026 from preserved reports and evidence. The study date identifies the original review. This page was added later and is not evidence of advance registration."
+    }
+  ]
+}

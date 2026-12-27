@@ -1,0 +1,67 @@
+{
+  "id": "middle-river-banks-20261227",
+  "title": "Do the banks explain the smaller tidal swing?",
+  "date": "2026-12-27",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "Error fell from 14.21 to 11.69 at 6–23 hours and from 15.03 to 11.34 at 24–47 hours. At 48–119 hours it rose from 16.52 to 17.81 µS/cm.",
+  "question": "Can tidal bank storage recover the missing conductivity range without adding long-term drift?",
+  "physics": "An improved early swing came at the cost of excess salt later.",
+  "prediction": "These are historical replays with shared inputs and overlapping measurements. A win over DSM2 on these samples does not establish skill in forecasts issued in advance.",
+  "decision": "Reject this bank treatment. Retain the earlier split.",
+  "method": [
+    "Test the bank and Victoria Canal alternatives independently of the western mixing change. Check early swings and long leads separately."
+  ],
+  "measured": [
+    "Middle River root mean square conductivity error at three lead bands in µS/cm."
+  ],
+  "results": [
+    "Error fell from 14.21 to 11.69 at 6–23 hours and from 15.03 to 11.34 at 24–47 hours. At 48–119 hours it rose from 16.52 to 17.81 µS/cm."
+  ],
+  "limitations": [
+    "The first two days alone give the wrong selection.",
+    "The archived review is in tools/validation/scorecard_20261225/twentysixth at d22d7b4f267cb4df757acf889cf891f5c038f7c9. This identifies the report revision. Further diagnostics are dated separately."
+  ],
+  "reproduction": [
+    "Start with the attached report for review 26 and the exact files in its reproduction section. Use its gauge and time filters. Raw archives and production inputs may require the original compute environment. The attached files preserve the comparison criteria and results."
+  ],
+  "evidence": [
+    {
+      "label": "Field report, results and methods",
+      "path": "tools/validation/scorecard_20261225/twentysixth/README.md"
+    },
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/scorecard_20261225/twentysixth/protocol.md"
+    },
+    {
+      "label": "Selection and checks",
+      "path": "tools/validation/scorecard_20261225/twentysixth/selection.md"
+    },
+    {
+      "label": "Run settings and inventory checks",
+      "path": "tools/validation/scorecard_20261225/twentysixth/inventory.json"
+    },
+    {
+      "label": "Paired gauge observations and predictions",
+      "path": "tools/validation/scorecard_20261225/twentysixth/matched.csv.gz"
+    },
+    {
+      "label": "Banks",
+      "path": "tools/validation/scorecard_20261225/twentysixth/banks.py"
+    },
+    {
+      "label": "Decisions",
+      "path": "tools/validation/scorecard_20261225/twentysixth/decisions.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Retrospective write-up on 27 December 2026 from preserved reports and evidence. The study date identifies the original review. This page was added later and is not evidence of advance registration."
+    }
+  ]
+}

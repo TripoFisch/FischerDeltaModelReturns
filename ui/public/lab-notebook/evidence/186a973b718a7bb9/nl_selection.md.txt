@@ -1,0 +1,7 @@
+# Rotterdam selection before requesting June 2024 and November 2025
+
+Freeze city-means-unequal-side-branch-layer-local in phase.py, intrusion.py and basins.py. Divide the existing city pool among three entrances. Keep the Botlek area together. Extend the Oude Maas boundary to the water-level station and supply available bridge measurements at different depths, using the prior branch fallback only where depths are missing. Integrate the observed ocean concentration profile over the inlet section, without extrapolating higher concentrations below the deepest sensor. Use simulated interface depths for the internal wave speed and layer kinetic energy for vertical stirring.
+
+Across eleven periods the trial beat all 44 original errors, including both former validation windows, and 35 of 44 previous errors. Upper, middle, lower and difference RMSE fell from 721, 788, 963 and 640 mg/L to 685, 765, 877 and 586 mg/L. The mean absolute bias of the difference fell from 187 to 181 mg/L. The maximum deep chloride concentration arrived 116 minutes away from the measured peak on average over 142 tides, down from 145. September 2025 improved from 123 to 112 minutes. Both timing checks use exactly the previous tide intervals, including flat periods.
+
+Require the [protocol](protocol.md) on both reserved windows without choosing another trial. Report any failures. The elevations and widths of individual port entrances remain approximate.

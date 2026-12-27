@@ -1,0 +1,59 @@
+{
+  "id": "field-09-sandy-20261225",
+  "title": "Raritan Bay · Reversed amplification",
+  "date": "2026-12-25",
+  "phase": "Bay and offshore evidence assessment",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "South Amboy peaked 12 cm below Keansburg in the observations and 22 cm above in the fine-grid momentum trial.",
+  "question": "Can the tested change explain the observed timing and height of the storm tide without moving the error to another gauge?",
+  "physics": "The evidence constrains the mechanism only for the stated sites and conditions. South Amboy peaked 12 cm below Keansburg in the observations and 22 cm above in the fine-grid momentum trial.",
+  "prediction": "This review concerns a historical reconstruction. A result on these dates does not establish skill for forecasts issued in advance.",
+  "decision": "Hold. Neither the spatial order nor the timing at South Amboy passed.",
+  "method": [
+    "From the original study report. The USGS crest table places both stations on NAVD 88. The comparison uses total storm tide, including the astronomical tide. Keansburg peaked at 4.206 m at 00:54 UTC on 30 October 2012. South Amboy reached 4.087 m 12 minutes earlier. Comparing the two separate maxima gives a difference of −11.9 cm for South Amboy minus Keansburg."
+  ],
+  "measured": [
+    "Peak water levels and timing at the available Raritan Bay stations during Hurricane Sandy. Additional storms are identified in the report."
+  ],
+  "results": [
+    "South Amboy peaked 12 cm below Keansburg in the observations and 22 cm above in the fine-grid momentum trial.",
+    "Spatial wind with pressure and rotation put South Amboy within 1 mm of its peak but 18 minutes late. Keansburg was 36 cm low. Adding advection left Keansburg 38 cm low and South Amboy 5 cm low, still 18 minutes late. Halving the coarse time step changed both peak heights by less than 1 mm. The separate December 2022 and January 2024 rotation and advection tests at Keansburg were each 8.7 cm high. December missed the paired RMSE check and January was 30 minutes late."
+  ],
+  "limitations": [
+    "Retrospective entry. Comparisons share inputs and may reuse dates from preceding work. Only windows explicitly withheld in the source are independent. The color labels in that report belong to its original scorecard."
+  ],
+  "reproduction": [
+    "Open the attached field report for review 9. Use the Hurricane Sandy row and the corresponding regional section. Follow the listed commands and archived data requirements. The original report identifies the controls."
+  ],
+  "evidence": [
+    {
+      "label": "Field report, results and methods",
+      "path": "tools/validation/scorecard_20261225/ninth/README.md"
+    },
+    {
+      "label": "Bay selection",
+      "path": "tools/validation/scorecard_20261225/ninth/bay_selection.md"
+    },
+    {
+      "label": "Coverage",
+      "path": "tools/validation/scorecard_20261225/ninth/coverage.md"
+    },
+    {
+      "label": "Nl selection",
+      "path": "tools/validation/scorecard_20261225/ninth/nl_selection.md"
+    },
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/scorecard_20261225/ninth/protocol.md"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Retrospective write-up on 27 December 2026 from preserved reports and evidence. The study date identifies the original review. This page was added later and is not evidence of advance registration."
+    }
+  ]
+}

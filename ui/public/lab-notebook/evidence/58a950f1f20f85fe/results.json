@@ -1,0 +1,2933 @@
+{
+ "made": "2026-11-30",
+ "by": "tools/validation/fish_history/rules_check.py",
+ "rules": "regions/sf-bay-delta/fishing.toml",
+ "thresholds": {
+  "present": 0.5,
+  "absent": 0.1,
+  "band_gap": 0.3
+ },
+ "sources": {
+  "ltmrdata-github": {
+   "samples": 783398,
+   "catch_rows": 597579,
+   "years": [
+    "1959",
+    "2026"
+   ]
+  }
+ },
+ "species": {
+  "white_sturgeon": {
+   "name": "White sturgeon",
+   "kind": "target",
+   "data_species": "white_sturgeon",
+   "presence": {
+    "source": "ltmrdata-github",
+    "reaches": [
+     "delta",
+     "bay"
+    ],
+    "rule_months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "samples": 430851,
+    "years": [
+     "1959",
+     "2026"
+    ],
+    "months": [
+     {
+      "month": 1,
+      "samples": 31925,
+      "with_catch": 123,
+      "with_adult_size": 1,
+      "fo": 0.00385,
+      "fo_adult_size": 3e-05
+     },
+     {
+      "month": 2,
+      "samples": 30141,
+      "with_catch": 76,
+      "with_adult_size": 4,
+      "fo": 0.00252,
+      "fo_adult_size": 0.00013
+     },
+     {
+      "month": 3,
+      "samples": 37665,
+      "with_catch": 200,
+      "with_adult_size": 3,
+      "fo": 0.00531,
+      "fo_adult_size": 8e-05
+     },
+     {
+      "month": 4,
+      "samples": 42564,
+      "with_catch": 221,
+      "with_adult_size": 7,
+      "fo": 0.00519,
+      "fo_adult_size": 0.00016
+     },
+     {
+      "month": 5,
+      "samples": 46901,
+      "with_catch": 265,
+      "with_adult_size": 11,
+      "fo": 0.00565,
+      "fo_adult_size": 0.00023
+     },
+     {
+      "month": 6,
+      "samples": 46517,
+      "with_catch": 234,
+      "with_adult_size": 11,
+      "fo": 0.00503,
+      "fo_adult_size": 0.00024
+     },
+     {
+      "month": 7,
+      "samples": 40065,
+      "with_catch": 122,
+      "with_adult_size": 6,
+      "fo": 0.00305,
+      "fo_adult_size": 0.00015
+     },
+     {
+      "month": 8,
+      "samples": 29421,
+      "with_catch": 120,
+      "with_adult_size": 4,
+      "fo": 0.00408,
+      "fo_adult_size": 0.00014
+     },
+     {
+      "month": 9,
+      "samples": 28868,
+      "with_catch": 176,
+      "with_adult_size": 6,
+      "fo": 0.0061,
+      "fo_adult_size": 0.00021
+     },
+     {
+      "month": 10,
+      "samples": 31938,
+      "with_catch": 190,
+      "with_adult_size": 9,
+      "fo": 0.00595,
+      "fo_adult_size": 0.00028
+     },
+     {
+      "month": 11,
+      "samples": 31347,
+      "with_catch": 199,
+      "with_adult_size": 8,
+      "fo": 0.00635,
+      "fo_adult_size": 0.00026
+     },
+     {
+      "month": 12,
+      "samples": 33499,
+      "with_catch": 190,
+      "with_adult_size": 1,
+      "fo": 0.00567,
+      "fo_adult_size": 3e-05
+     }
+    ],
+    "fo": {
+     "peak": 0.00635,
+     "samples_with_catch": 2116,
+     "relative": [
+      0.606,
+      0.397,
+      0.836,
+      0.817,
+      0.89,
+      0.792,
+      0.48,
+      0.643,
+      0.961,
+      0.937,
+      1.0,
+      0.893
+     ],
+     "rule_relative": [
+      0.719,
+      0.882,
+      1.0,
+      0.699,
+      0.34,
+      0.19,
+      null,
+      null,
+      null,
+      0.549,
+      0.895,
+      0.85
+     ],
+     "mean_in_rule_months": 0.0049,
+     "mean_outside": null,
+     "against_rule": {
+      "n": 9,
+      "bias": -0.116,
+      "rmse": 0.352,
+      "correlation": -0.155,
+      "willmott": 0.154
+     },
+     "disagree": [
+      "month 2: occurrence 0.40 of the peak, rule 0.88",
+      "month 5: occurrence 0.89 of the peak, rule 0.34",
+      "month 6: occurrence 0.79 of the peak, rule 0.19",
+      "month 10: occurrence 0.94 of the peak, rule 0.55"
+     ]
+    },
+    "fo_adult_size": {
+     "peak": 0.00028,
+     "samples_with_catch": 71,
+     "relative": [
+      0.107,
+      0.464,
+      0.286,
+      0.571,
+      0.821,
+      0.857,
+      0.536,
+      0.5,
+      0.75,
+      1.0,
+      0.929,
+      0.107
+     ],
+     "rule_relative": [
+      0.719,
+      0.882,
+      1.0,
+      0.699,
+      0.34,
+      0.19,
+      null,
+      null,
+      null,
+      0.549,
+      0.895,
+      0.85
+     ],
+     "mean_in_rule_months": 0.00016,
+     "mean_outside": null,
+     "against_rule": {
+      "n": 9,
+      "bias": 0.109,
+      "rmse": 0.528,
+      "correlation": -0.543,
+      "willmott": 0.156
+     },
+     "disagree": [
+      "month 1: occurrence 0.11 of the peak, rule 0.72",
+      "month 2: occurrence 0.46 of the peak, rule 0.88",
+      "month 3: occurrence 0.29 of the peak, rule 1.00",
+      "month 5: occurrence 0.82 of the peak, rule 0.34",
+      "month 6: occurrence 0.86 of the peak, rule 0.19",
+      "month 10: occurrence 1.00 of the peak, rule 0.55",
+      "month 12: occurrence 0.11 of the peak, rule 0.85"
+     ]
+    }
+   },
+   "salvage": {
+    "source": "ltmrdata-github",
+    "samples": 337109,
+    "years": [
+     "1993",
+     "2026"
+    ],
+    "samples_with_catch": 540,
+    "too_few": false,
+    "months": [
+     {
+      "month": 1,
+      "samples": 29067,
+      "with_catch": 49,
+      "fo": 0.001686
+     },
+     {
+      "month": 2,
+      "samples": 25116,
+      "with_catch": 30,
+      "fo": 0.001194
+     },
+     {
+      "month": 3,
+      "samples": 26531,
+      "with_catch": 22,
+      "fo": 0.000829
+     },
+     {
+      "month": 4,
+      "samples": 21530,
+      "with_catch": 17,
+      "fo": 0.00079
+     },
+     {
+      "month": 5,
+      "samples": 21574,
+      "with_catch": 9,
+      "fo": 0.000417
+     },
+     {
+      "month": 6,
+      "samples": 26256,
+      "with_catch": 32,
+      "fo": 0.001219
+     },
+     {
+      "month": 7,
+      "samples": 35681,
+      "with_catch": 110,
+      "fo": 0.003083
+     },
+     {
+      "month": 8,
+      "samples": 35795,
+      "with_catch": 88,
+      "fo": 0.002458
+     },
+     {
+      "month": 9,
+      "samples": 32606,
+      "with_catch": 45,
+      "fo": 0.00138
+     },
+     {
+      "month": 10,
+      "samples": 28806,
+      "with_catch": 62,
+      "fo": 0.002152
+     },
+     {
+      "month": 11,
+      "samples": 25905,
+      "with_catch": 44,
+      "fo": 0.001699
+     },
+     {
+      "month": 12,
+      "samples": 28242,
+      "with_catch": 32,
+      "fo": 0.001133
+     }
+    ],
+    "relative": [
+     0.547,
+     0.387,
+     0.269,
+     0.256,
+     0.135,
+     0.395,
+     1.0,
+     0.797,
+     0.448,
+     0.698,
+     0.551,
+     0.367
+    ],
+    "months_met": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "disagree": []
+   },
+   "salinity_bands": {
+    "all sizes": {
+     "source": "ltmrdata-github",
+     "field": "salinity_psu",
+     "stage": "all sizes",
+     "groups": {
+      "migration months": {
+       "samples": 120291,
+       "fish": 1658.0,
+       "samples_with_catch": 946,
+       "too_few": false,
+       "bands": [
+        {
+         "from": null,
+         "below": 0.5,
+         "score": 0.7,
+         "samples": 62654,
+         "with_catch": 448,
+         "fish": 854.0,
+         "catch_per_sample": 0.01363,
+         "relative_catch": 0.651,
+         "relative_score": 0.7
+        },
+        {
+         "from": 0.5,
+         "below": 10.0,
+         "score": 1.0,
+         "samples": 32009,
+         "with_catch": 384,
+         "fish": 670.0,
+         "catch_per_sample": 0.02093,
+         "relative_catch": 1.0,
+         "relative_score": 1.0
+        },
+        {
+         "from": 10.0,
+         "below": 16.0,
+         "score": 0.7,
+         "samples": 7831,
+         "with_catch": 69,
+         "fish": 85.0,
+         "catch_per_sample": 0.01085,
+         "relative_catch": 0.518,
+         "relative_score": 0.7
+        },
+        {
+         "from": 16.0,
+         "below": 25.0,
+         "score": 0.4,
+         "samples": 9312,
+         "with_catch": 34,
+         "fish": 38.0,
+         "catch_per_sample": 0.00408,
+         "relative_catch": 0.195,
+         "relative_score": 0.4
+        },
+        {
+         "from": 25.0,
+         "below": 99.0,
+         "score": 0.2,
+         "samples": 8483,
+         "with_catch": 11,
+         "fish": 11.0,
+         "catch_per_sample": 0.0013,
+         "relative_catch": 0.062,
+         "relative_score": 0.2
+        }
+       ],
+       "against_rule": {
+        "n": 5,
+        "bias": 0.115,
+        "rmse": 0.139,
+        "correlation": 0.985,
+        "willmott": 0.949
+       },
+       "disagree": []
+      },
+      "other months": {
+       "samples": 104249,
+       "fish": 896.0,
+       "samples_with_catch": 617,
+       "too_few": false,
+       "bands": [
+        {
+         "from": null,
+         "below": 0.5,
+         "score": 0.4,
+         "samples": 47868,
+         "with_catch": 203,
+         "fish": 360.0,
+         "catch_per_sample": 0.00752,
+         "relative_catch": 0.541,
+         "relative_score": 0.4
+        },
+        {
+         "from": 0.5,
+         "below": 10.0,
+         "score": 1.0,
+         "samples": 31086,
+         "with_catch": 322,
+         "fish": 432.0,
+         "catch_per_sample": 0.0139,
+         "relative_catch": 1.0,
+         "relative_score": 1.0
+        },
+        {
+         "from": 10.0,
+         "below": 16.0,
+         "score": 0.7,
+         "samples": 7488,
+         "with_catch": 55,
+         "fish": 65.0,
+         "catch_per_sample": 0.00868,
+         "relative_catch": 0.624,
+         "relative_score": 0.7
+        },
+        {
+         "from": 16.0,
+         "below": 25.0,
+         "score": 0.4,
+         "samples": 8032,
+         "with_catch": 25,
+         "fish": 27.0,
+         "catch_per_sample": 0.00336,
+         "relative_catch": 0.242,
+         "relative_score": 0.4
+        },
+        {
+         "from": 25.0,
+         "below": 99.0,
+         "score": 0.2,
+         "samples": 9775,
+         "with_catch": 12,
+         "fish": 12.0,
+         "catch_per_sample": 0.00123,
+         "relative_catch": 0.088,
+         "relative_score": 0.2
+        }
+       ],
+       "against_rule": {
+        "n": 5,
+        "bias": 0.041,
+        "rmse": 0.112,
+        "correlation": 0.946,
+        "willmott": 0.964
+       },
+       "disagree": []
+      }
+     }
+    },
+    "adult-size": {
+     "source": "ltmrdata-github",
+     "field": "salinity_psu",
+     "stage": "adult-size",
+     "groups": {
+      "migration months": {
+       "samples": 120291,
+       "fish": 24.0,
+       "samples_with_catch": 24,
+       "too_few": true,
+       "bands": [
+        {
+         "from": null,
+         "below": 0.5,
+         "score": 0.7,
+         "samples": 62654,
+         "with_catch": 5,
+         "fish": 5.0,
+         "catch_per_sample": 8e-05,
+         "relative_catch": 0.125,
+         "relative_score": 0.7
+        },
+        {
+         "from": 0.5,
+         "below": 10.0,
+         "score": 1.0,
+         "samples": 32009,
+         "with_catch": 6,
+         "fish": 6.0,
+         "catch_per_sample": 0.00019,
+         "relative_catch": 0.297,
+         "relative_score": 1.0
+        },
+        {
+         "from": 10.0,
+         "below": 16.0,
+         "score": 0.7,
+         "samples": 7831,
+         "with_catch": 5,
+         "fish": 5.0,
+         "catch_per_sample": 0.00064,
+         "relative_catch": 1.0,
+         "relative_score": 0.7
+        },
+        {
+         "from": 16.0,
+         "below": 25.0,
+         "score": 0.4,
+         "samples": 9312,
+         "with_catch": 5,
+         "fish": 5.0,
+         "catch_per_sample": 0.00054,
+         "relative_catch": 0.844,
+         "relative_score": 0.4
+        },
+        {
+         "from": 25.0,
+         "below": 99.0,
+         "score": 0.2,
+         "samples": 8483,
+         "with_catch": 3,
+         "fish": 3.0,
+         "catch_per_sample": 0.00035,
+         "relative_catch": 0.547,
+         "relative_score": 0.2
+        }
+       ],
+       "against_rule": {
+        "n": 5,
+        "bias": 0.037,
+        "rmse": 0.496,
+        "correlation": -0.347,
+        "willmott": 0.176
+       },
+       "disagree": []
+      },
+      "other months": {
+       "samples": 104249,
+       "fish": 24.0,
+       "samples_with_catch": 24,
+       "too_few": true,
+       "bands": [
+        {
+         "from": null,
+         "below": 0.5,
+         "score": 0.4,
+         "samples": 47868,
+         "with_catch": 0,
+         "fish": 0.0,
+         "catch_per_sample": 0.0,
+         "relative_catch": 0.0,
+         "relative_score": 0.4
+        },
+        {
+         "from": 0.5,
+         "below": 10.0,
+         "score": 1.0,
+         "samples": 31086,
+         "with_catch": 12,
+         "fish": 12.0,
+         "catch_per_sample": 0.00039,
+         "relative_catch": 0.639,
+         "relative_score": 1.0
+        },
+        {
+         "from": 10.0,
+         "below": 16.0,
+         "score": 0.7,
+         "samples": 7488,
+         "with_catch": 2,
+         "fish": 2.0,
+         "catch_per_sample": 0.00027,
+         "relative_catch": 0.443,
+         "relative_score": 0.7
+        },
+        {
+         "from": 16.0,
+         "below": 25.0,
+         "score": 0.4,
+         "samples": 8032,
+         "with_catch": 4,
+         "fish": 4.0,
+         "catch_per_sample": 0.0005,
+         "relative_catch": 0.82,
+         "relative_score": 0.4
+        },
+        {
+         "from": 25.0,
+         "below": 99.0,
+         "score": 0.2,
+         "samples": 9775,
+         "with_catch": 6,
+         "fish": 6.0,
+         "catch_per_sample": 0.00061,
+         "relative_catch": 1.0,
+         "relative_score": 0.2
+        }
+       ],
+       "against_rule": {
+        "n": 5,
+        "bias": -0.04,
+        "rmse": 0.484,
+        "correlation": -0.187,
+        "willmott": 0.306
+       },
+       "disagree": []
+      }
+     }
+    }
+   },
+   "caught_temperature": {
+    "source": "ltmrdata-github",
+    "range": [
+     9.0,
+     24.0
+    ],
+    "fish": 3167.0,
+    "temperature_of_catch": [
+     5.0,
+     25.9
+    ],
+    "share_of_fish_outside": 0.107
+   }
+  },
+  "green_sturgeon": {
+   "name": "Green sturgeon",
+   "kind": "protected",
+   "data_species": "green_sturgeon",
+   "presence": {
+    "source": "ltmrdata-github",
+    "reaches": [
+     "delta",
+     "bay"
+    ],
+    "rule_months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "samples": 430851,
+    "years": [
+     "1959",
+     "2026"
+    ],
+    "months": [
+     {
+      "month": 1,
+      "samples": 31925,
+      "with_catch": 10,
+      "with_adult_size": 0,
+      "fo": 0.00031,
+      "fo_adult_size": 0.0
+     },
+     {
+      "month": 2,
+      "samples": 30141,
+      "with_catch": 8,
+      "with_adult_size": 0,
+      "fo": 0.00027,
+      "fo_adult_size": 0.0
+     },
+     {
+      "month": 3,
+      "samples": 37665,
+      "with_catch": 9,
+      "with_adult_size": 0,
+      "fo": 0.00024,
+      "fo_adult_size": 0.0
+     },
+     {
+      "month": 4,
+      "samples": 42564,
+      "with_catch": 18,
+      "with_adult_size": 0,
+      "fo": 0.00042,
+      "fo_adult_size": 0.0
+     },
+     {
+      "month": 5,
+      "samples": 46901,
+      "with_catch": 13,
+      "with_adult_size": 1,
+      "fo": 0.00028,
+      "fo_adult_size": 2e-05
+     },
+     {
+      "month": 6,
+      "samples": 46517,
+      "with_catch": 19,
+      "with_adult_size": 3,
+      "fo": 0.00041,
+      "fo_adult_size": 6e-05
+     },
+     {
+      "month": 7,
+      "samples": 40065,
+      "with_catch": 9,
+      "with_adult_size": 0,
+      "fo": 0.00022,
+      "fo_adult_size": 0.0
+     },
+     {
+      "month": 8,
+      "samples": 29421,
+      "with_catch": 12,
+      "with_adult_size": 0,
+      "fo": 0.00041,
+      "fo_adult_size": 0.0
+     },
+     {
+      "month": 9,
+      "samples": 28868,
+      "with_catch": 14,
+      "with_adult_size": 0,
+      "fo": 0.00048,
+      "fo_adult_size": 0.0
+     },
+     {
+      "month": 10,
+      "samples": 31938,
+      "with_catch": 15,
+      "with_adult_size": 0,
+      "fo": 0.00047,
+      "fo_adult_size": 0.0
+     },
+     {
+      "month": 11,
+      "samples": 31347,
+      "with_catch": 6,
+      "with_adult_size": 0,
+      "fo": 0.00019,
+      "fo_adult_size": 0.0
+     },
+     {
+      "month": 12,
+      "samples": 33499,
+      "with_catch": 9,
+      "with_adult_size": 0,
+      "fo": 0.00027,
+      "fo_adult_size": 0.0
+     }
+    ],
+    "fo": {
+     "peak": 0.00048,
+     "samples_with_catch": 142,
+     "relative": [
+      0.646,
+      0.562,
+      0.5,
+      0.875,
+      0.583,
+      0.854,
+      0.458,
+      0.854,
+      1.0,
+      0.979,
+      0.396,
+      0.562
+     ],
+     "rule_relative": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mean_in_rule_months": 0.00033,
+     "mean_outside": null,
+     "against_rule": {
+      "n": 12,
+      "bias": 0.311,
+      "rmse": 0.371,
+      "correlation": null,
+      "willmott": 0.457
+     },
+     "disagree": []
+    },
+    "fo_adult_size": {
+     "peak": 6e-05,
+     "samples_with_catch": 4,
+     "too_few": true,
+     "disagree": []
+    }
+   },
+   "salvage": {
+    "source": "ltmrdata-github",
+    "samples": 337109,
+    "years": [
+     "1993",
+     "2026"
+    ],
+    "samples_with_catch": 128,
+    "too_few": false,
+    "months": [
+     {
+      "month": 1,
+      "samples": 29067,
+      "with_catch": 12,
+      "fo": 0.000413
+     },
+     {
+      "month": 2,
+      "samples": 25116,
+      "with_catch": 9,
+      "fo": 0.000358
+     },
+     {
+      "month": 3,
+      "samples": 26531,
+      "with_catch": 9,
+      "fo": 0.000339
+     },
+     {
+      "month": 4,
+      "samples": 21530,
+      "with_catch": 4,
+      "fo": 0.000186
+     },
+     {
+      "month": 5,
+      "samples": 21574,
+      "with_catch": 3,
+      "fo": 0.000139
+     },
+     {
+      "month": 6,
+      "samples": 26256,
+      "with_catch": 8,
+      "fo": 0.000305
+     },
+     {
+      "month": 7,
+      "samples": 35681,
+      "with_catch": 16,
+      "fo": 0.000448
+     },
+     {
+      "month": 8,
+      "samples": 35795,
+      "with_catch": 12,
+      "fo": 0.000335
+     },
+     {
+      "month": 9,
+      "samples": 32606,
+      "with_catch": 17,
+      "fo": 0.000521
+     },
+     {
+      "month": 10,
+      "samples": 28806,
+      "with_catch": 11,
+      "fo": 0.000382
+     },
+     {
+      "month": 11,
+      "samples": 25905,
+      "with_catch": 14,
+      "fo": 0.00054
+     },
+     {
+      "month": 12,
+      "samples": 28242,
+      "with_catch": 13,
+      "fo": 0.00046
+     }
+    ],
+    "relative": [
+     0.765,
+     0.663,
+     0.628,
+     0.344,
+     0.257,
+     0.565,
+     0.83,
+     0.62,
+     0.965,
+     0.707,
+     1.0,
+     0.852
+    ],
+    "months_met": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "disagree": [],
+    "against_rule": {
+     "n": 12,
+     "bias": 0.317,
+     "rmse": 0.383,
+     "correlation": null,
+     "willmott": 0.424
+    }
+   },
+   "ranges": {
+    "all sizes": {
+     "source": "ltmrdata-github",
+     "ranges": {
+      "temperature_c": [
+       11.9,
+       21.9
+      ],
+      "salinity_psu": [
+       0.0,
+       32.1
+      ]
+     },
+     "stage": "all sizes",
+     "samples": 222885,
+     "fish": 126.0,
+     "share_of_fish_beyond": {
+      "temperature_c_below": 0.2063,
+      "temperature_c_above": 0.0317,
+      "salinity_psu_below": 0.0,
+      "salinity_psu_above": 0.0079
+     },
+     "share_of_samples_inside": 0.6774,
+     "share_of_fish_inside": 0.754,
+     "share_of_fish_in_rule_months": 1.0
+    },
+    "adult-size": {
+     "source": "ltmrdata-github",
+     "ranges": {
+      "temperature_c": [
+       11.9,
+       21.9
+      ],
+      "salinity_psu": [
+       0.0,
+       32.1
+      ]
+     },
+     "stage": "adult-size",
+     "samples": 222885,
+     "fish": 2.0,
+     "share_of_fish_beyond": {
+      "temperature_c_below": 0.0,
+      "temperature_c_above": 0.0,
+      "salinity_psu_below": 0.0,
+      "salinity_psu_above": 0.0
+     },
+     "share_of_samples_inside": 0.6774,
+     "share_of_fish_inside": 1.0,
+     "share_of_fish_in_rule_months": 1.0
+    }
+   }
+  },
+  "striped_bass": {
+   "name": "Striped bass",
+   "kind": "target",
+   "data_species": "striped_bass",
+   "presence": {
+    "source": "ltmrdata-github",
+    "reaches": [
+     "river",
+     "delta",
+     "bay"
+    ],
+    "rule_months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "samples": 445069,
+    "years": [
+     "1959",
+     "2026"
+    ],
+    "months": [
+     {
+      "month": 1,
+      "samples": 33311,
+      "with_catch": 4726,
+      "with_adult_size": 107,
+      "fo": 0.14188,
+      "fo_adult_size": 0.00321
+     },
+     {
+      "month": 2,
+      "samples": 31224,
+      "with_catch": 3887,
+      "with_adult_size": 96,
+      "fo": 0.12449,
+      "fo_adult_size": 0.00307
+     },
+     {
+      "month": 3,
+      "samples": 38798,
+      "with_catch": 3947,
+      "with_adult_size": 94,
+      "fo": 0.10173,
+      "fo_adult_size": 0.00242
+     },
+     {
+      "month": 4,
+      "samples": 43498,
+      "with_catch": 5968,
+      "with_adult_size": 243,
+      "fo": 0.1372,
+      "fo_adult_size": 0.00559
+     },
+     {
+      "month": 5,
+      "samples": 47850,
+      "with_catch": 11809,
+      "with_adult_size": 538,
+      "fo": 0.24679,
+      "fo_adult_size": 0.01124
+     },
+     {
+      "month": 6,
+      "samples": 47446,
+      "with_catch": 17449,
+      "with_adult_size": 658,
+      "fo": 0.36777,
+      "fo_adult_size": 0.01387
+     },
+     {
+      "month": 7,
+      "samples": 40968,
+      "with_catch": 13768,
+      "with_adult_size": 90,
+      "fo": 0.33607,
+      "fo_adult_size": 0.0022
+     },
+     {
+      "month": 8,
+      "samples": 30325,
+      "with_catch": 6689,
+      "with_adult_size": 40,
+      "fo": 0.22058,
+      "fo_adult_size": 0.00132
+     },
+     {
+      "month": 9,
+      "samples": 29826,
+      "with_catch": 6042,
+      "with_adult_size": 36,
+      "fo": 0.20257,
+      "fo_adult_size": 0.00121
+     },
+     {
+      "month": 10,
+      "samples": 33547,
+      "with_catch": 5587,
+      "with_adult_size": 41,
+      "fo": 0.16654,
+      "fo_adult_size": 0.00122
+     },
+     {
+      "month": 11,
+      "samples": 33055,
+      "with_catch": 5144,
+      "with_adult_size": 60,
+      "fo": 0.15562,
+      "fo_adult_size": 0.00182
+     },
+     {
+      "month": 12,
+      "samples": 35221,
+      "with_catch": 5881,
+      "with_adult_size": 135,
+      "fo": 0.16697,
+      "fo_adult_size": 0.00383
+     }
+    ],
+    "fo": {
+     "peak": 0.36777,
+     "samples_with_catch": 90897,
+     "relative": [
+      0.386,
+      0.338,
+      0.277,
+      0.373,
+      0.671,
+      1.0,
+      0.914,
+      0.6,
+      0.551,
+      0.453,
+      0.423,
+      0.454
+     ],
+     "rule_relative": [
+      0.23,
+      0.22,
+      0.17,
+      0.4,
+      0.81,
+      1.0,
+      0.16,
+      0.1,
+      0.09,
+      0.09,
+      0.13,
+      0.28
+     ],
+     "mean_in_rule_months": 0.19735,
+     "mean_outside": null,
+     "against_rule": {
+      "n": 12,
+      "bias": -0.23,
+      "rmse": 0.335,
+      "correlation": 0.552,
+      "willmott": 0.634
+     },
+     "disagree": [
+      "month 7: occurrence 0.91 of the peak, rule 0.16",
+      "month 8: occurrence 0.60 of the peak, rule 0.10",
+      "month 9: occurrence 0.55 of the peak, rule 0.09",
+      "month 10: occurrence 0.45 of the peak, rule 0.09"
+     ]
+    },
+    "fo_adult_size": {
+     "peak": 0.01387,
+     "samples_with_catch": 2138,
+     "relative": [
+      0.231,
+      0.221,
+      0.174,
+      0.403,
+      0.81,
+      1.0,
+      0.159,
+      0.095,
+      0.087,
+      0.088,
+      0.131,
+      0.276
+     ],
+     "rule_relative": [
+      0.23,
+      0.22,
+      0.17,
+      0.4,
+      0.81,
+      1.0,
+      0.16,
+      0.1,
+      0.09,
+      0.09,
+      0.13,
+      0.28
+     ],
+     "mean_in_rule_months": 0.00425,
+     "mean_outside": null,
+     "against_rule": {
+      "n": 12,
+      "bias": 0.0,
+      "rmse": 0.003,
+      "correlation": 1.0,
+      "willmott": 1.0
+     },
+     "disagree": []
+    }
+   },
+   "salvage": {
+    "source": "ltmrdata-github",
+    "samples": 337109,
+    "years": [
+     "1993",
+     "2026"
+    ],
+    "samples_with_catch": 154807,
+    "too_few": false,
+    "months": [
+     {
+      "month": 1,
+      "samples": 29067,
+      "with_catch": 15011,
+      "fo": 0.516428
+     },
+     {
+      "month": 2,
+      "samples": 25116,
+      "with_catch": 13304,
+      "fo": 0.529702
+     },
+     {
+      "month": 3,
+      "samples": 26531,
+      "with_catch": 10412,
+      "fo": 0.392447
+     },
+     {
+      "month": 4,
+      "samples": 21530,
+      "with_catch": 3952,
+      "fo": 0.183558
+     },
+     {
+      "month": 5,
+      "samples": 21574,
+      "with_catch": 5510,
+      "fo": 0.2554
+     },
+     {
+      "month": 6,
+      "samples": 26256,
+      "with_catch": 17469,
+      "fo": 0.665334
+     },
+     {
+      "month": 7,
+      "samples": 35681,
+      "with_catch": 24674,
+      "fo": 0.691516
+     },
+     {
+      "month": 8,
+      "samples": 35795,
+      "with_catch": 18110,
+      "fo": 0.505937
+     },
+     {
+      "month": 9,
+      "samples": 32606,
+      "with_catch": 12872,
+      "fo": 0.394774
+     },
+     {
+      "month": 10,
+      "samples": 28806,
+      "with_catch": 8770,
+      "fo": 0.30445
+     },
+     {
+      "month": 11,
+      "samples": 25905,
+      "with_catch": 11386,
+      "fo": 0.439529
+     },
+     {
+      "month": 12,
+      "samples": 28242,
+      "with_catch": 13337,
+      "fo": 0.47224
+     }
+    ],
+    "relative": [
+     0.747,
+     0.766,
+     0.568,
+     0.265,
+     0.369,
+     0.962,
+     1.0,
+     0.732,
+     0.571,
+     0.44,
+     0.636,
+     0.683
+    ],
+    "months_met": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "disagree": []
+   },
+   "salinity_bands": {
+    "all sizes": {
+     "source": "ltmrdata-github",
+     "field": "salinity_psu",
+     "stage": "all sizes",
+     "groups": {
+      "migration months": {
+       "samples": 64734,
+       "fish": 431362.5,
+       "samples_with_catch": 20437,
+       "too_few": false,
+       "bands": [
+        {
+         "from": null,
+         "below": 0.5,
+         "score": 1.0,
+         "samples": 36841,
+         "with_catch": 12844,
+         "fish": 285403.0,
+         "catch_per_sample": 7.74689,
+         "relative_catch": 1.0,
+         "relative_score": 1.0
+        },
+        {
+         "from": 0.5,
+         "below": 99.0,
+         "score": 0.5,
+         "samples": 27892,
+         "with_catch": 7593,
+         "fish": 145959.5,
+         "catch_per_sample": 5.23303,
+         "relative_catch": 0.676,
+         "relative_score": 0.5
+        }
+       ],
+       "against_rule": {
+        "n": 2,
+        "bias": -0.088,
+        "rmse": 0.124,
+        "correlation": null,
+        "willmott": 0.913
+       },
+       "disagree": []
+      },
+      "other months": {
+       "samples": 161684,
+       "fish": 440638.0,
+       "samples_with_catch": 35496,
+       "too_few": false,
+       "bands": [
+        {
+         "from": null,
+         "below": 0.5,
+         "score": 0.5,
+         "samples": 75547,
+         "with_catch": 12082,
+         "fish": 173794.0,
+         "catch_per_sample": 2.30048,
+         "relative_catch": 0.743,
+         "relative_score": 0.5
+        },
+        {
+         "from": 0.5,
+         "below": 99.0,
+         "score": 1.0,
+         "samples": 86136,
+         "with_catch": 23414,
+         "fish": 266844.0,
+         "catch_per_sample": 3.09794,
+         "relative_catch": 1.0,
+         "relative_score": 1.0
+        }
+       ],
+       "against_rule": {
+        "n": 2,
+        "bias": -0.121,
+        "rmse": 0.172,
+        "correlation": null,
+        "willmott": 0.813
+       },
+       "disagree": []
+      }
+     }
+    },
+    "adult-size": {
+     "source": "ltmrdata-github",
+     "field": "salinity_psu",
+     "stage": "adult-size",
+     "groups": {
+      "migration months": {
+       "samples": 64734,
+       "fish": 150.2,
+       "samples_with_catch": 139,
+       "too_few": false,
+       "bands": [
+        {
+         "from": null,
+         "below": 0.5,
+         "score": 1.0,
+         "samples": 36841,
+         "with_catch": 29,
+         "fish": 35.0,
+         "catch_per_sample": 0.00095,
+         "relative_catch": 0.23,
+         "relative_score": 1.0
+        },
+        {
+         "from": 0.5,
+         "below": 99.0,
+         "score": 0.5,
+         "samples": 27892,
+         "with_catch": 110,
+         "fish": 115.2,
+         "catch_per_sample": 0.00413,
+         "relative_catch": 1.0,
+         "relative_score": 0.5
+        }
+       ],
+       "against_rule": {
+        "n": 2,
+        "bias": 0.135,
+        "rmse": 0.649,
+        "correlation": null,
+        "willmott": 0.0
+       },
+       "disagree": [
+        "migration months, -0.5: relative catch 0.23, relative score 1.00",
+        "migration months, 0.5-99.0: relative catch 1.00, relative score 0.50"
+       ]
+      },
+      "other months": {
+       "samples": 161684,
+       "fish": 369.3,
+       "samples_with_catch": 335,
+       "too_few": false,
+       "bands": [
+        {
+         "from": null,
+         "below": 0.5,
+         "score": 0.5,
+         "samples": 75547,
+         "with_catch": 62,
+         "fish": 66.0,
+         "catch_per_sample": 0.00087,
+         "relative_catch": 0.247,
+         "relative_score": 0.5
+        },
+        {
+         "from": 0.5,
+         "below": 99.0,
+         "score": 1.0,
+         "samples": 86136,
+         "with_catch": 273,
+         "fish": 303.3,
+         "catch_per_sample": 0.00352,
+         "relative_catch": 1.0,
+         "relative_score": 1.0
+        }
+       ],
+       "against_rule": {
+        "n": 2,
+        "bias": 0.127,
+        "rmse": 0.179,
+        "correlation": null,
+        "willmott": 0.922
+       },
+       "disagree": []
+      }
+     }
+    }
+   }
+  },
+  "american_shad": {
+   "name": "American shad",
+   "kind": "target",
+   "data_species": "american_shad",
+   "presence": {
+    "source": "ltmrdata-github",
+    "reaches": [
+     "river",
+     "american",
+     "feather",
+     "delta"
+    ],
+    "rule_months": [
+     1,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "samples": 280924,
+    "years": [
+     "1959",
+     "2026"
+    ],
+    "months": [
+     {
+      "month": 1,
+      "samples": 21106,
+      "with_catch": 696,
+      "with_adult_size": 2,
+      "fo": 0.03298,
+      "fo_adult_size": 9e-05
+     },
+     {
+      "month": 2,
+      "samples": 19985,
+      "with_catch": 334,
+      "with_adult_size": 0,
+      "fo": 0.01671,
+      "fo_adult_size": 0.0
+     },
+     {
+      "month": 3,
+      "samples": 25443,
+      "with_catch": 293,
+      "with_adult_size": 0,
+      "fo": 0.01152,
+      "fo_adult_size": 0.0
+     },
+     {
+      "month": 4,
+      "samples": 27018,
+      "with_catch": 220,
+      "with_adult_size": 1,
+      "fo": 0.00814,
+      "fo_adult_size": 4e-05
+     },
+     {
+      "month": 5,
+      "samples": 27620,
+      "with_catch": 676,
+      "with_adult_size": 40,
+      "fo": 0.02448,
+      "fo_adult_size": 0.00145
+     },
+     {
+      "month": 6,
+      "samples": 29872,
+      "with_catch": 3155,
+      "with_adult_size": 61,
+      "fo": 0.10562,
+      "fo_adult_size": 0.00204
+     },
+     {
+      "month": 7,
+      "samples": 27642,
+      "with_catch": 5737,
+      "with_adult_size": 33,
+      "fo": 0.20755,
+      "fo_adult_size": 0.00119
+     },
+     {
+      "month": 8,
+      "samples": 20137,
+      "with_catch": 4220,
+      "with_adult_size": 24,
+      "fo": 0.20956,
+      "fo_adult_size": 0.00119
+     },
+     {
+      "month": 9,
+      "samples": 18302,
+      "with_catch": 4251,
+      "with_adult_size": 7,
+      "fo": 0.23227,
+      "fo_adult_size": 0.00038
+     },
+     {
+      "month": 10,
+      "samples": 21088,
+      "with_catch": 3735,
+      "with_adult_size": 2,
+      "fo": 0.17711,
+      "fo_adult_size": 9e-05
+     },
+     {
+      "month": 11,
+      "samples": 21170,
+      "with_catch": 2581,
+      "with_adult_size": 3,
+      "fo": 0.12192,
+      "fo_adult_size": 0.00014
+     },
+     {
+      "month": 12,
+      "samples": 21541,
+      "with_catch": 1693,
+      "with_adult_size": 1,
+      "fo": 0.07859,
+      "fo_adult_size": 5e-05
+     }
+    ],
+    "fo": {
+     "peak": 0.23227,
+     "samples_with_catch": 27591,
+     "relative": [
+      0.142,
+      0.072,
+      0.05,
+      0.035,
+      0.105,
+      0.455,
+      0.894,
+      0.902,
+      1.0,
+      0.763,
+      0.525,
+      0.338
+     ],
+     "rule_relative": [
+      0.04,
+      0.0,
+      0.0,
+      0.02,
+      0.71,
+      1.0,
+      0.58,
+      0.58,
+      0.19,
+      0.04,
+      0.07,
+      0.03
+     ],
+     "mean_in_rule_months": 0.11982,
+     "mean_outside": 0.01412,
+     "against_rule": {
+      "n": 12,
+      "bias": -0.168,
+      "rmse": 0.444,
+      "correlation": 0.289,
+      "willmott": 0.576
+     },
+     "disagree": [
+      "month 5: occurrence 0.11 of the peak, rule 0.71",
+      "month 6: occurrence 0.45 of the peak, rule 1.00",
+      "month 7: occurrence 0.89 of the peak, rule 0.58",
+      "month 8: occurrence 0.90 of the peak, rule 0.58",
+      "month 9: occurrence 1.00 of the peak, rule 0.19",
+      "month 10: occurrence 0.76 of the peak, rule 0.04",
+      "month 11: occurrence 0.52 of the peak, rule 0.07",
+      "month 12: occurrence 0.34 of the peak, rule 0.03"
+     ]
+    },
+    "fo_adult_size": {
+     "peak": 0.00204,
+     "samples_with_catch": 174,
+     "relative": [
+      0.044,
+      0.0,
+      0.0,
+      0.02,
+      0.711,
+      1.0,
+      0.583,
+      0.583,
+      0.186,
+      0.044,
+      0.069,
+      0.025
+     ],
+     "rule_relative": [
+      0.04,
+      0.0,
+      0.0,
+      0.02,
+      0.71,
+      1.0,
+      0.58,
+      0.58,
+      0.19,
+      0.04,
+      0.07,
+      0.03
+     ],
+     "mean_in_rule_months": 0.00067,
+     "mean_outside": 0.0,
+     "against_rule": {
+      "n": 12,
+      "bias": -0.0,
+      "rmse": 0.003,
+      "correlation": 1.0,
+      "willmott": 1.0
+     },
+     "disagree": []
+    }
+   },
+   "salvage": {
+    "source": "ltmrdata-github",
+    "samples": 337109,
+    "years": [
+     "1993",
+     "2026"
+    ],
+    "samples_with_catch": 128927,
+    "too_few": false,
+    "months": [
+     {
+      "month": 1,
+      "samples": 29067,
+      "with_catch": 18480,
+      "fo": 0.635773
+     },
+     {
+      "month": 2,
+      "samples": 25116,
+      "with_catch": 8959,
+      "fo": 0.356705
+     },
+     {
+      "month": 3,
+      "samples": 26531,
+      "with_catch": 2932,
+      "fo": 0.110512
+     },
+     {
+      "month": 4,
+      "samples": 21530,
+      "with_catch": 790,
+      "fo": 0.036693
+     },
+     {
+      "month": 5,
+      "samples": 21574,
+      "with_catch": 767,
+      "fo": 0.035552
+     },
+     {
+      "month": 6,
+      "samples": 26256,
+      "with_catch": 4330,
+      "fo": 0.164915
+     },
+     {
+      "month": 7,
+      "samples": 35681,
+      "with_catch": 16592,
+      "fo": 0.465009
+     },
+     {
+      "month": 8,
+      "samples": 35795,
+      "with_catch": 18449,
+      "fo": 0.515407
+     },
+     {
+      "month": 9,
+      "samples": 32606,
+      "with_catch": 13187,
+      "fo": 0.404435
+     },
+     {
+      "month": 10,
+      "samples": 28806,
+      "with_catch": 10966,
+      "fo": 0.380685
+     },
+     {
+      "month": 11,
+      "samples": 25905,
+      "with_catch": 14729,
+      "fo": 0.568577
+     },
+     {
+      "month": 12,
+      "samples": 28242,
+      "with_catch": 18746,
+      "fo": 0.663763
+     }
+    ],
+    "relative": [
+     0.958,
+     0.537,
+     0.166,
+     0.055,
+     0.054,
+     0.248,
+     0.701,
+     0.776,
+     0.609,
+     0.574,
+     0.857,
+     1.0
+    ],
+    "months_met": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "disagree": []
+   },
+   "salinity_bands": {
+    "all sizes": {
+     "source": "ltmrdata-github",
+     "field": "salinity_psu",
+     "stage": "all sizes",
+     "groups": {
+      "all months": {
+       "samples": 130013,
+       "fish": 233650.0,
+       "samples_with_catch": 19482,
+       "too_few": false,
+       "bands": [
+        {
+         "from": null,
+         "below": 0.5,
+         "score": 1.0,
+         "samples": 102629,
+         "with_catch": 14409,
+         "fish": 193444.0,
+         "catch_per_sample": 1.88489,
+         "relative_catch": 1.0,
+         "relative_score": 1.0
+        },
+        {
+         "from": 0.5,
+         "below": 99.0,
+         "score": 0.2,
+         "samples": 27384,
+         "with_catch": 5073,
+         "fish": 40206.0,
+         "catch_per_sample": 1.46823,
+         "relative_catch": 0.779,
+         "relative_score": 0.2
+        }
+       ],
+       "against_rule": {
+        "n": 2,
+        "bias": -0.289,
+        "rmse": 0.409,
+        "correlation": null,
+        "willmott": 0.513
+       },
+       "disagree": [
+        "all months, 0.5-99.0: relative catch 0.78, relative score 0.20"
+       ]
+      },
+      "season months": {
+       "samples": 54319,
+       "fish": 130660.0,
+       "samples_with_catch": 9694,
+       "too_few": false,
+       "bands": [
+        {
+         "from": null,
+         "below": 0.5,
+         "score": 1.0,
+         "samples": 42282,
+         "with_catch": 8104,
+         "fish": 113897.0,
+         "catch_per_sample": 2.69375,
+         "relative_catch": 1.0,
+         "relative_score": 1.0
+        },
+        {
+         "from": 0.5,
+         "below": 99.0,
+         "score": 0.2,
+         "samples": 12037,
+         "with_catch": 1590,
+         "fish": 16763.0,
+         "catch_per_sample": 1.39262,
+         "relative_catch": 0.517,
+         "relative_score": 0.2
+        }
+       ],
+       "against_rule": {
+        "n": 2,
+        "bias": -0.159,
+        "rmse": 0.224,
+        "correlation": null,
+        "willmott": 0.885
+       },
+       "disagree": [
+        "season months, 0.5-99.0: relative catch 0.52, relative score 0.20"
+       ]
+      }
+     }
+    },
+    "adult-size": {
+     "source": "ltmrdata-github",
+     "field": "salinity_psu",
+     "stage": "adult-size",
+     "groups": {
+      "all months": {
+       "samples": 130013,
+       "fish": 28.1,
+       "samples_with_catch": 28,
+       "too_few": true,
+       "bands": [
+        {
+         "from": null,
+         "below": 0.5,
+         "score": 1.0,
+         "samples": 102629,
+         "with_catch": 21,
+         "fish": 21.1,
+         "catch_per_sample": 0.00021,
+         "relative_catch": 0.808,
+         "relative_score": 1.0
+        },
+        {
+         "from": 0.5,
+         "below": 99.0,
+         "score": 0.2,
+         "samples": 27384,
+         "with_catch": 7,
+         "fish": 7.0,
+         "catch_per_sample": 0.00026,
+         "relative_catch": 1.0,
+         "relative_score": 0.2
+        }
+       ],
+       "against_rule": {
+        "n": 2,
+        "bias": -0.304,
+        "rmse": 0.582,
+        "correlation": null,
+        "willmott": -0.0
+       },
+       "disagree": []
+      },
+      "season months": {
+       "samples": 54319,
+       "fish": 18.0,
+       "samples_with_catch": 18,
+       "too_few": true,
+       "bands": [
+        {
+         "from": null,
+         "below": 0.5,
+         "score": 1.0,
+         "samples": 42282,
+         "with_catch": 15,
+         "fish": 15.0,
+         "catch_per_sample": 0.00035,
+         "relative_catch": 1.0,
+         "relative_score": 1.0
+        },
+        {
+         "from": 0.5,
+         "below": 99.0,
+         "score": 0.2,
+         "samples": 12037,
+         "with_catch": 3,
+         "fish": 3.0,
+         "catch_per_sample": 0.00025,
+         "relative_catch": 0.714,
+         "relative_score": 0.2
+        }
+       ],
+       "against_rule": {
+        "n": 2,
+        "bias": -0.257,
+        "rmse": 0.363,
+        "correlation": null,
+        "willmott": 0.634
+       },
+       "disagree": []
+      }
+     }
+    }
+   },
+   "temperature_bands": {
+    "all sizes": {
+     "source": "ltmrdata-github",
+     "field": "temperature_c",
+     "stage": "all sizes",
+     "groups": {
+      "all months": {
+       "samples": 274567,
+       "fish": 311464.0,
+       "samples_with_catch": 27026,
+       "too_few": false,
+       "bands": [
+        {
+         "from": null,
+         "below": 16.0,
+         "score": 0.5,
+         "samples": 124829,
+         "with_catch": 5630,
+         "fish": 30154.0,
+         "catch_per_sample": 0.24156,
+         "relative_catch": 0.093,
+         "relative_score": 0.5
+        },
+        {
+         "from": 16.0,
+         "below": 20.0,
+         "score": 1.0,
+         "samples": 62142,
+         "with_catch": 6133,
+         "fish": 60948.0,
+         "catch_per_sample": 0.98079,
+         "relative_catch": 0.378,
+         "relative_score": 1.0
+        },
+        {
+         "from": 20.0,
+         "below": 24.0,
+         "score": 0.7,
+         "samples": 74730,
+         "with_catch": 13698,
+         "fish": 194001.0,
+         "catch_per_sample": 2.59603,
+         "relative_catch": 1.0,
+         "relative_score": 0.7
+        },
+        {
+         "from": 24.0,
+         "below": 99.0,
+         "score": 0.3,
+         "samples": 12866,
+         "with_catch": 1565,
+         "fish": 26361.0,
+         "catch_per_sample": 2.04889,
+         "relative_catch": 0.789,
+         "relative_score": 0.3
+        }
+       ],
+       "against_rule": {
+        "n": 4,
+        "bias": 0.06,
+        "rmse": 0.469,
+        "correlation": -0.141,
+        "willmott": 0.289
+       },
+       "disagree": [
+        "all months, -16.0: relative catch 0.09, relative score 0.50",
+        "all months, 16.0-20.0: relative catch 0.38, relative score 1.00",
+        "all months, 20.0-24.0: relative catch 1.00, relative score 0.70",
+        "all months, 24.0-99.0: relative catch 0.79, relative score 0.30"
+       ]
+      },
+      "season months": {
+       "samples": 100688,
+       "fish": 181200.0,
+       "samples_with_catch": 13297,
+       "too_few": false,
+       "bands": [
+        {
+         "from": null,
+         "below": 16.0,
+         "score": 0.5,
+         "samples": 4070,
+         "with_catch": 38,
+         "fish": 42.0,
+         "catch_per_sample": 0.01032,
+         "relative_catch": 0.004,
+         "relative_score": 0.5
+        },
+        {
+         "from": 16.0,
+         "below": 20.0,
+         "score": 1.0,
+         "samples": 26261,
+         "with_catch": 1344,
+         "fish": 6763.0,
+         "catch_per_sample": 0.25753,
+         "relative_catch": 0.101,
+         "relative_score": 1.0
+        },
+        {
+         "from": 20.0,
+         "below": 24.0,
+         "score": 0.7,
+         "samples": 58392,
+         "with_catch": 10424,
+         "fish": 148940.0,
+         "catch_per_sample": 2.55069,
+         "relative_catch": 1.0,
+         "relative_score": 0.7
+        },
+        {
+         "from": 24.0,
+         "below": 99.0,
+         "score": 0.3,
+         "samples": 11965,
+         "with_catch": 1491,
+         "fish": 25455.0,
+         "catch_per_sample": 2.12746,
+         "relative_catch": 0.834,
+         "relative_score": 0.3
+        }
+       ],
+       "against_rule": {
+        "n": 4,
+        "bias": 0.14,
+        "rmse": 0.598,
+        "correlation": -0.351,
+        "willmott": 0.237
+       },
+       "disagree": [
+        "season months, -16.0: relative catch 0.00, relative score 0.50",
+        "season months, 16.0-20.0: relative catch 0.10, relative score 1.00",
+        "season months, 20.0-24.0: relative catch 1.00, relative score 0.70",
+        "season months, 24.0-99.0: relative catch 0.83, relative score 0.30"
+       ]
+      }
+     }
+    },
+    "adult-size": {
+     "source": "ltmrdata-github",
+     "field": "temperature_c",
+     "stage": "adult-size",
+     "groups": {
+      "all months": {
+       "samples": 274567,
+       "fish": 176.1,
+       "samples_with_catch": 171,
+       "too_few": false,
+       "bands": [
+        {
+         "from": null,
+         "below": 16.0,
+         "score": 0.5,
+         "samples": 124829,
+         "with_catch": 12,
+         "fish": 12.0,
+         "catch_per_sample": 0.0001,
+         "relative_catch": 0.082,
+         "relative_score": 0.5
+        },
+        {
+         "from": 16.0,
+         "below": 20.0,
+         "score": 1.0,
+         "samples": 62142,
+         "with_catch": 61,
+         "fish": 64.1,
+         "catch_per_sample": 0.00103,
+         "relative_catch": 0.844,
+         "relative_score": 1.0
+        },
+        {
+         "from": 20.0,
+         "below": 24.0,
+         "score": 0.7,
+         "samples": 74730,
+         "with_catch": 89,
+         "fish": 91.0,
+         "catch_per_sample": 0.00122,
+         "relative_catch": 1.0,
+         "relative_score": 0.7
+        },
+        {
+         "from": 24.0,
+         "below": 99.0,
+         "score": 0.3,
+         "samples": 12866,
+         "with_catch": 9,
+         "fish": 9.0,
+         "catch_per_sample": 0.0007,
+         "relative_catch": 0.574,
+         "relative_score": 0.3
+        }
+       ],
+       "against_rule": {
+        "n": 4,
+        "bias": 0.0,
+        "rmse": 0.302,
+        "correlation": 0.54,
+        "willmott": 0.681
+       },
+       "disagree": [
+        "all months, -16.0: relative catch 0.08, relative score 0.50",
+        "all months, 20.0-24.0: relative catch 1.00, relative score 0.70"
+       ]
+      },
+      "season months": {
+       "samples": 100688,
+       "fish": 161.0,
+       "samples_with_catch": 156,
+       "too_few": false,
+       "bands": [
+        {
+         "from": null,
+         "below": 16.0,
+         "score": 0.5,
+         "samples": 4070,
+         "with_catch": 6,
+         "fish": 6.0,
+         "catch_per_sample": 0.00147,
+         "relative_catch": 0.653,
+         "relative_score": 0.5
+        },
+        {
+         "from": 16.0,
+         "below": 20.0,
+         "score": 1.0,
+         "samples": 26261,
+         "with_catch": 56,
+         "fish": 59.0,
+         "catch_per_sample": 0.00225,
+         "relative_catch": 1.0,
+         "relative_score": 1.0
+        },
+        {
+         "from": 20.0,
+         "below": 24.0,
+         "score": 0.7,
+         "samples": 58392,
+         "with_catch": 86,
+         "fish": 88.0,
+         "catch_per_sample": 0.00151,
+         "relative_catch": 0.671,
+         "relative_score": 0.7
+        },
+        {
+         "from": 24.0,
+         "below": 99.0,
+         "score": 0.3,
+         "samples": 11965,
+         "with_catch": 8,
+         "fish": 8.0,
+         "catch_per_sample": 0.00067,
+         "relative_catch": 0.298,
+         "relative_score": 0.3
+        }
+       ],
+       "against_rule": {
+        "n": 4,
+        "bias": -0.031,
+        "rmse": 0.078,
+        "correlation": 0.961,
+        "willmott": 0.976
+       },
+       "disagree": []
+      }
+     }
+    }
+   }
+  },
+  "fall_run_chinook": {
+   "name": "Chinook salmon, fall run",
+   "kind": "target",
+   "data_species": "chinook_salmon",
+   "presence": {
+    "source": "ltmrdata-github",
+    "reaches": [
+     "river",
+     "american",
+     "feather",
+     "mokelumne",
+     "san_joaquin",
+     "delta"
+    ],
+    "rule_months": [
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "samples": 281397,
+    "years": [
+     "1959",
+     "2026"
+    ],
+    "months": [
+     {
+      "month": 1,
+      "samples": 21143,
+      "with_catch": 5139,
+      "with_adult_size": 1,
+      "fo": 0.24306,
+      "fo_adult_size": 5e-05
+     },
+     {
+      "month": 2,
+      "samples": 20030,
+      "with_catch": 6783,
+      "with_adult_size": 5,
+      "fo": 0.33864,
+      "fo_adult_size": 0.00025
+     },
+     {
+      "month": 3,
+      "samples": 25506,
+      "with_catch": 7928,
+      "with_adult_size": 0,
+      "fo": 0.31083,
+      "fo_adult_size": 0.0
+     },
+     {
+      "month": 4,
+      "samples": 27083,
+      "with_catch": 10875,
+      "with_adult_size": 1,
+      "fo": 0.40154,
+      "fo_adult_size": 4e-05
+     },
+     {
+      "month": 5,
+      "samples": 27698,
+      "with_catch": 10736,
+      "with_adult_size": 1,
+      "fo": 0.38761,
+      "fo_adult_size": 4e-05
+     },
+     {
+      "month": 6,
+      "samples": 29915,
+      "with_catch": 4108,
+      "with_adult_size": 3,
+      "fo": 0.13732,
+      "fo_adult_size": 0.0001
+     },
+     {
+      "month": 7,
+      "samples": 27665,
+      "with_catch": 448,
+      "with_adult_size": 1,
+      "fo": 0.01619,
+      "fo_adult_size": 4e-05
+     },
+     {
+      "month": 8,
+      "samples": 20152,
+      "with_catch": 85,
+      "with_adult_size": 3,
+      "fo": 0.00422,
+      "fo_adult_size": 0.00015
+     },
+     {
+      "month": 9,
+      "samples": 18319,
+      "with_catch": 90,
+      "with_adult_size": 12,
+      "fo": 0.00491,
+      "fo_adult_size": 0.00066
+     },
+     {
+      "month": 10,
+      "samples": 21114,
+      "with_catch": 198,
+      "with_adult_size": 26,
+      "fo": 0.00938,
+      "fo_adult_size": 0.00123
+     },
+     {
+      "month": 11,
+      "samples": 21203,
+      "with_catch": 627,
+      "with_adult_size": 11,
+      "fo": 0.02957,
+      "fo_adult_size": 0.00052
+     },
+     {
+      "month": 12,
+      "samples": 21569,
+      "with_catch": 2825,
+      "with_adult_size": 8,
+      "fo": 0.13098,
+      "fo_adult_size": 0.00037
+     }
+    ],
+    "fo": {
+     "peak": 0.40154,
+     "samples_with_catch": 49842,
+     "relative": [
+      0.605,
+      0.843,
+      0.774,
+      1.0,
+      0.965,
+      0.342,
+      0.04,
+      0.011,
+      0.012,
+      0.023,
+      0.074,
+      0.326
+     ],
+     "rule_relative": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      0.0,
+      0.1,
+      0.55,
+      1.0,
+      0.4,
+      0.3
+     ],
+     "mean_in_rule_months": 0.03581,
+     "mean_outside": 0.26217,
+     "against_rule": {
+      "n": 6,
+      "bias": 0.311,
+      "rmse": 0.476,
+      "correlation": -0.146,
+      "willmott": 0.144
+     },
+     "disagree": [
+      "month 9: occurrence 0.01 of the peak, rule 0.55",
+      "month 10: occurrence 0.02 of the peak, rule 1.00",
+      "month 11: occurrence 0.07 of the peak, rule 0.40"
+     ]
+    },
+    "fo_adult_size": {
+     "peak": 0.00123,
+     "samples_with_catch": 72,
+     "relative": [
+      0.041,
+      0.203,
+      0.0,
+      0.033,
+      0.033,
+      0.081,
+      0.033,
+      0.122,
+      0.537,
+      1.0,
+      0.423,
+      0.301
+     ],
+     "rule_relative": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      0.0,
+      0.1,
+      0.55,
+      1.0,
+      0.4,
+      0.3
+     ],
+     "mean_in_rule_months": 0.00059,
+     "mean_outside": 7e-05,
+     "against_rule": {
+      "n": 6,
+      "bias": -0.011,
+      "rmse": 0.019,
+      "correlation": 0.999,
+      "willmott": 0.999
+     },
+     "disagree": []
+    }
+   },
+   "salvage": {
+    "source": "ltmrdata-github",
+    "samples": 337109,
+    "years": [
+     "1993",
+     "2026"
+    ],
+    "samples_with_catch": 42008,
+    "too_few": false,
+    "months": [
+     {
+      "month": 1,
+      "samples": 29067,
+      "with_catch": 4442,
+      "fo": 0.152819
+     },
+     {
+      "month": 2,
+      "samples": 25116,
+      "with_catch": 4587,
+      "fo": 0.182633
+     },
+     {
+      "month": 3,
+      "samples": 26531,
+      "with_catch": 6514,
+      "fo": 0.245524
+     },
+     {
+      "month": 4,
+      "samples": 21530,
+      "with_catch": 9893,
+      "fo": 0.459498
+     },
+     {
+      "month": 5,
+      "samples": 21574,
+      "with_catch": 9691,
+      "fo": 0.449198
+     },
+     {
+      "month": 6,
+      "samples": 26256,
+      "with_catch": 4565,
+      "fo": 0.173865
+     },
+     {
+      "month": 7,
+      "samples": 35681,
+      "with_catch": 254,
+      "fo": 0.007119
+     },
+     {
+      "month": 8,
+      "samples": 35795,
+      "with_catch": 28,
+      "fo": 0.000782
+     },
+     {
+      "month": 9,
+      "samples": 32606,
+      "with_catch": 78,
+      "fo": 0.002392
+     },
+     {
+      "month": 10,
+      "samples": 28806,
+      "with_catch": 78,
+      "fo": 0.002708
+     },
+     {
+      "month": 11,
+      "samples": 25905,
+      "with_catch": 162,
+      "fo": 0.006254
+     },
+     {
+      "month": 12,
+      "samples": 28242,
+      "with_catch": 1716,
+      "fo": 0.060761
+     }
+    ],
+    "relative": [
+     0.333,
+     0.397,
+     0.534,
+     1.0,
+     0.978,
+     0.378,
+     0.015,
+     0.002,
+     0.005,
+     0.006,
+     0.014,
+     0.132
+    ],
+    "months_met": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "disagree": []
+   },
+   "temperature_bands": {
+    "all sizes": {
+     "source": "ltmrdata-github",
+     "field": "temperature_c",
+     "stage": "all sizes",
+     "groups": {
+      "all months": {
+       "samples": 275030,
+       "fish": 823741.0,
+       "samples_with_catch": 49005,
+       "too_few": false,
+       "bands": [
+        {
+         "from": null,
+         "below": 18.9,
+         "score": 1.0,
+         "samples": 169536,
+         "with_catch": 41220,
+         "fish": 729073.0,
+         "catch_per_sample": 4.3004,
+         "relative_catch": 1.0,
+         "relative_score": 1.0
+        },
+        {
+         "from": 18.9,
+         "below": 21.0,
+         "score": 0.5,
+         "samples": 39544,
+         "with_catch": 4925,
+         "fish": 60904.0,
+         "catch_per_sample": 1.54016,
+         "relative_catch": 0.358,
+         "relative_score": 0.5
+        },
+        {
+         "from": 21.0,
+         "below": 99.0,
+         "score": 0.1,
+         "samples": 65950,
+         "with_catch": 2860,
+         "fish": 33764.0,
+         "catch_per_sample": 0.51196,
+         "relative_catch": 0.119,
+         "relative_score": 0.1
+        }
+       ],
+       "against_rule": {
+        "n": 3,
+        "bias": 0.041,
+        "rmse": 0.083,
+        "correlation": 0.981,
+        "willmott": 0.987
+       },
+       "disagree": []
+      },
+      "season months": {
+       "samples": 39138,
+       "fish": 368.0,
+       "samples_with_catch": 287,
+       "too_few": false,
+       "bands": [
+        {
+         "from": null,
+         "below": 18.9,
+         "score": 1.0,
+         "samples": 17162,
+         "with_catch": 181,
+         "fish": 234.0,
+         "catch_per_sample": 0.01363,
+         "relative_catch": 1.0,
+         "relative_score": 1.0
+        },
+        {
+         "from": 18.9,
+         "below": 21.0,
+         "score": 0.5,
+         "samples": 11895,
+         "with_catch": 89,
+         "fish": 116.0,
+         "catch_per_sample": 0.00975,
+         "relative_catch": 0.715,
+         "relative_score": 0.5
+        },
+        {
+         "from": 21.0,
+         "below": 99.0,
+         "score": 0.1,
+         "samples": 10081,
+         "with_catch": 17,
+         "fish": 18.0,
+         "catch_per_sample": 0.00179,
+         "relative_catch": 0.131,
+         "relative_score": 0.1
+        }
+       ],
+       "against_rule": {
+        "n": 3,
+        "bias": -0.082,
+        "rmse": 0.125,
+        "correlation": 0.966,
+        "willmott": 0.971
+       },
+       "disagree": []
+      }
+     }
+    },
+    "adult-size": {
+     "source": "ltmrdata-github",
+     "field": "temperature_c",
+     "stage": "adult-size",
+     "groups": {
+      "all months": {
+       "samples": 275030,
+       "fish": 73.0,
+       "samples_with_catch": 71,
+       "too_few": false,
+       "bands": [
+        {
+         "from": null,
+         "below": 18.9,
+         "score": 1.0,
+         "samples": 169536,
+         "with_catch": 46,
+         "fish": 48.0,
+         "catch_per_sample": 0.00028,
+         "relative_catch": 0.737,
+         "relative_score": 1.0
+        },
+        {
+         "from": 18.9,
+         "below": 21.0,
+         "score": 0.5,
+         "samples": 39544,
+         "with_catch": 15,
+         "fish": 15.0,
+         "catch_per_sample": 0.00038,
+         "relative_catch": 1.0,
+         "relative_score": 0.5
+        },
+        {
+         "from": 21.0,
+         "below": 99.0,
+         "score": 0.1,
+         "samples": 65950,
+         "with_catch": 10,
+         "fish": 10.0,
+         "catch_per_sample": 0.00015,
+         "relative_catch": 0.395,
+         "relative_score": 0.1
+        }
+       ],
+       "against_rule": {
+        "n": 3,
+        "bias": -0.177,
+        "rmse": 0.368,
+        "correlation": 0.51,
+        "willmott": 0.664
+       },
+       "disagree": [
+        "all months, 18.9-21.0: relative catch 1.00, relative score 0.50"
+       ]
+      },
+      "season months": {
+       "samples": 39138,
+       "fish": 39.0,
+       "samples_with_catch": 38,
+       "too_few": false,
+       "bands": [
+        {
+         "from": null,
+         "below": 18.9,
+         "score": 1.0,
+         "samples": 17162,
+         "with_catch": 20,
+         "fish": 21.0,
+         "catch_per_sample": 0.00122,
+         "relative_catch": 1.0,
+         "relative_score": 1.0
+        },
+        {
+         "from": 18.9,
+         "below": 21.0,
+         "score": 0.5,
+         "samples": 11895,
+         "with_catch": 13,
+         "fish": 13.0,
+         "catch_per_sample": 0.00109,
+         "relative_catch": 0.893,
+         "relative_score": 0.5
+        },
+        {
+         "from": 21.0,
+         "below": 99.0,
+         "score": 0.1,
+         "samples": 10081,
+         "with_catch": 5,
+         "fish": 5.0,
+         "catch_per_sample": 0.0005,
+         "relative_catch": 0.41,
+         "relative_score": 0.1
+        }
+       ],
+       "against_rule": {
+        "n": 3,
+        "bias": -0.234,
+        "rmse": 0.289,
+        "correlation": 0.914,
+        "willmott": 0.824
+       },
+       "disagree": [
+        "season months, 18.9-21.0: relative catch 0.89, relative score 0.50",
+        "season months, 21.0-99.0: relative catch 0.41, relative score 0.10"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "winter_run_chinook": {
+   "name": "Chinook salmon, winter run",
+   "kind": "protected",
+   "data_species": "chinook_salmon",
+   "not_tested": "the runs are not told apart in these data (the surveys' Chinook are mostly juveniles of every run; the anglers' are mostly fall run)"
+  },
+  "spring_run_chinook": {
+   "name": "Chinook salmon, spring run",
+   "kind": "protected",
+   "data_species": "chinook_salmon",
+   "not_tested": "the runs are not told apart in these data (the surveys' Chinook are mostly juveniles of every run; the anglers' are mostly fall run)"
+  }
+ },
+ "findings": [
+  {
+   "species": "white_sturgeon",
+   "check": "presence, adult-size",
+   "source": "ltmrdata-github",
+   "text": "month 1: occurrence 0.11 of the peak, rule 0.72"
+  },
+  {
+   "species": "white_sturgeon",
+   "check": "presence, adult-size",
+   "source": "ltmrdata-github",
+   "text": "month 2: occurrence 0.46 of the peak, rule 0.88"
+  },
+  {
+   "species": "white_sturgeon",
+   "check": "presence, adult-size",
+   "source": "ltmrdata-github",
+   "text": "month 3: occurrence 0.29 of the peak, rule 1.00"
+  },
+  {
+   "species": "white_sturgeon",
+   "check": "presence, adult-size",
+   "source": "ltmrdata-github",
+   "text": "month 5: occurrence 0.82 of the peak, rule 0.34"
+  },
+  {
+   "species": "white_sturgeon",
+   "check": "presence, adult-size",
+   "source": "ltmrdata-github",
+   "text": "month 6: occurrence 0.86 of the peak, rule 0.19"
+  },
+  {
+   "species": "white_sturgeon",
+   "check": "presence, adult-size",
+   "source": "ltmrdata-github",
+   "text": "month 10: occurrence 1.00 of the peak, rule 0.55"
+  },
+  {
+   "species": "white_sturgeon",
+   "check": "presence, adult-size",
+   "source": "ltmrdata-github",
+   "text": "month 12: occurrence 0.11 of the peak, rule 0.85"
+  },
+  {
+   "species": "striped_bass",
+   "check": "salinity, adult-size",
+   "source": "ltmrdata-github",
+   "text": "migration months, -0.5: relative catch 0.23, relative score 1.00"
+  },
+  {
+   "species": "striped_bass",
+   "check": "salinity, adult-size",
+   "source": "ltmrdata-github",
+   "text": "migration months, 0.5-99.0: relative catch 1.00, relative score 0.50"
+  },
+  {
+   "species": "fall_run_chinook",
+   "check": "temperature, adult-size",
+   "source": "ltmrdata-github",
+   "text": "season months, 18.9-21.0: relative catch 0.89, relative score 0.50"
+  },
+  {
+   "species": "fall_run_chinook",
+   "check": "temperature, adult-size",
+   "source": "ltmrdata-github",
+   "text": "season months, 21.0-99.0: relative catch 0.41, relative score 0.10"
+  }
+ ],
+ "withheld": [
+  {
+   "source": "cdfw-cvas",
+   "terms": "CC BY on the portal, but the metadata asks users to contact the project's lead before use",
+   "why": "its terms do not let what is made from it be published yet: kept outside the repository"
+  }
+ ]
+}

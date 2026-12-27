@@ -4,6 +4,24 @@ The [2.1.1 release](release-2.1.1.md) includes the maintenance changes. The [cod
 
 [Release 2.1.0](release-2.1.0.md) remains the field-validation checkpoint. The outstanding research questions concern December salt supply at Rotterdam, pre-peak and returning deep flow west of Benicia, and the cross-bay difference in crest heights during Hurricane Sandy. The [selection record](../tools/validation/scorecard_20261225/eighteenth/selection.md) lists the failed tests and accepted controls.
 
+## December 26–27, 2026 · live changes after the tag
+
+The [channel and timing checks](../tools/validation/scorecard_20261225/twentieth/)
+covered ten loops and eight field publishers. The Atchafalaya changes include
+the [high-flow fork](../tools/validation/scorecard_20261225/twentythird/)
+and [Morganza](../tools/validation/scorecard_20261225/twentysecond/).
+The map now displays Sturgeon in the Delta. DSM2 remains a comparison,
+warm-up and boundary source. Both calculations use the same corrected main
+channel for the Montezuma gauge.
+
+The [development record](https://tripofisch.com/sturgeon/release-notes/#post-211)
+compares all seven salt configurations on the same 23,192 pairs. They cover
+the Railroad Cut split, marsh mixing, returning salt, connected starts,
+Grizzly Bay and the Old River approach. The [issued record](../tools/validation/forecast_horizons/README.md)
+checks actual predictions over days 1–14. The [reconstruction audit](quality/experiment-audit-20261227.md)
+lists the experiments, evidence and open questions. All changes here retain
+the 2.1.1 release label. They do not rewrite the release archive.
+
 ## Archived planning notes for 2.0
 
 These notes describe development before the [2.0.0 release](release-2.0.0.md).

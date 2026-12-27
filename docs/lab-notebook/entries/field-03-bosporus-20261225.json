@@ -1,0 +1,47 @@
+{
+  "id": "field-03-bosporus-20261225",
+  "title": "Bosporus exchange between layers · Validation",
+  "date": "2026-12-25",
+  "phase": "Coupling and restart",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "retain",
+  "summary": "Southwest wind now reduces southward flow. The bottom layer still lacks northward transport.",
+  "question": "Can the modeled currents reproduce the directions and speeds measured near the surface and at depth?",
+  "physics": "The evidence constrains the mechanism only for the stated sites and conditions. Southwest wind now reduces southward flow. The bottom layer still lacks northward transport.",
+  "prediction": "This review concerns a historical reconstruction. A result on these dates does not establish skill for forecasts issued in advance.",
+  "decision": "Retain the wind correction in the benchmark. Reject the candidate sections.",
+  "method": [
+    "From the original study report. C150 now applies wind from the southwest as equal positive east and north components, uses separate end profiles, connects the neighbouring port faces and averages the final 12 hours. In the simplified channel the calm southward surface flow of 31,897 m³/s fell to 30,278 in a 14 m/s southwest wind and rose to 33,452 with the opposite wind. The lower flow was still southward in calm conditions."
+  ],
+  "measured": [
+    "Current vectors and the direction of exchange at depth"
+  ],
+  "results": [
+    "Southwest wind now reduces southward flow. The bottom layer still lacks northward transport.",
+    "The coarse route introduced a section just 4 m deep at its deepest point. Refining the route moved that limiting depth to about 20 m. The fine calm run still flagged 70 unstable cell steps, despite relative water and salt errors below 10⁻¹⁰. These sensitivities rule out using the grid as a replacement. The regional comparison is a scale estimate. Validation needs simultaneous end pressures and two-layer current profiles."
+  ],
+  "limitations": [
+    "Retrospective entry. Comparisons share inputs and may reuse dates from preceding work. Only windows explicitly withheld in the source are independent. The color labels in that report belong to its original scorecard."
+  ],
+  "reproduction": [
+    "Open the attached field report for review 3. Use the Bosporus row and the corresponding regional section. Follow the listed commands and archived data requirements. The original report identifies the controls."
+  ],
+  "evidence": [
+    {
+      "label": "Field report, results and methods",
+      "path": "tools/validation/scorecard_20261225/third/README.md"
+    },
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/scorecard_20261225/third/protocol.md"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Retrospective write-up on 27 December 2026 from preserved reports and evidence. The study date identifies the original review. This page was added later and is not evidence of advance registration."
+    }
+  ]
+}

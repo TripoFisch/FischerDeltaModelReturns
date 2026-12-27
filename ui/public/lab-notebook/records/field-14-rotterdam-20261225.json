@@ -1,0 +1,56 @@
+{
+  "id": "field-14-rotterdam-20261225",
+  "title": "Rotterdam · Retreat of high flow",
+  "date": "2026-12-25",
+  "phase": "Coupling and restart",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "February deep chloride error fell by 15%. The difference between deep and surface readings got worse.",
+  "question": "Does the tested change improve the depth and timing of salt intrusion at Lekhaven on the comparison periods?",
+  "physics": "The evidence constrains the mechanism only for the stated sites and conditions. February deep chloride error fell by 15%. The difference between deep and surface readings got worse.",
+  "prediction": "This review concerns a historical reconstruction. A result on these dates does not establish skill for forecasts issued in advance.",
+  "decision": "Keep the previous 19-period replay.",
+  "method": [
+    "From the original study report. The old rule selected a single mixing length for ten days from the first two days of observations. In February 2024, salinity at the mouth rose as the river level difference fell. The trial adjusted mixing gradually using the latest four tides at Hoek van Holland. Its mixing length rose from 55 to 440 m, allowing salt to return upriver."
+  ],
+  "measured": [
+    "Chloride concentration against measurements at several depths in the Rotterdam waterway. Check the periods and depth exclusions in the report."
+  ],
+  "results": [
+    "February deep chloride error fell by 15%. The difference between deep and surface readings got worse.",
+    "February beat both controls, including the earlier 213.85 mg/L result. But the model returned too much salt near the bed relative to the surface late in the period. The timing penalty adds up to 20 minutes of absolute error over 287 tides. Both regressions count under the agreed checks. All 76 comparisons on the original 19 periods still beat the original benchmark. Timing on the five complete tides after the barriers reopened held at 124 minutes.",
+    "The next test should trace the returning salt at multiple depths between the mouth and Lekhaven, especially during the final two days of February’s replay. That would help separate a delayed front from a front that arrives concentrated near the bed."
+  ],
+  "limitations": [
+    "Retrospective entry. Comparisons share inputs and may reuse dates from preceding work. Only windows explicitly withheld in the source are independent. The color labels in that report belong to its original scorecard."
+  ],
+  "reproduction": [
+    "Open the attached field report for review 14. Use the Rotterdam row and the corresponding regional section. Follow the listed commands and archived data requirements. The original report identifies the controls."
+  ],
+  "evidence": [
+    {
+      "label": "Field report, results and methods",
+      "path": "tools/validation/scorecard_20261225/fourteenth/README.md"
+    },
+    {
+      "label": "Methods",
+      "path": "tools/validation/scorecard_20261225/fourteenth/methods.md"
+    },
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/scorecard_20261225/fourteenth/protocol.md"
+    },
+    {
+      "label": "Selection and checks",
+      "path": "tools/validation/scorecard_20261225/fourteenth/selection.md"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Retrospective write-up on 27 December 2026 from preserved reports and evidence. The study date identifies the original review. This page was added later and is not evidence of advance registration."
+    }
+  ]
+}

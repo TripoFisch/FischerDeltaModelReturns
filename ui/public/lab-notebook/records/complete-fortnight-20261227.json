@@ -1,0 +1,66 @@
+{
+  "id": "complete-fortnight-20261227",
+  "title": "How does the same set of forecasts age over two weeks?",
+  "date": "2026-12-27",
+  "phase": "Forecast verification",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "retain",
+  "summary": "Seven Delta issue dates had all 14 days at 23 conductivity, two salinity and five flow gauges.",
+  "question": "Can we follow forecasts that had a full 14 days to verify and show the historical spread of their errors?",
+  "physics": "No change to the physics.",
+  "prediction": "The evidence is about past forecasts. Changes made since those issues have not earned a new two-week score.",
+  "decision": "Publish the same-start daily comparison, historical error ranges and missing measurements. No model selection follows from a ranking alone.",
+  "method": [
+    "Use only issues published at least 14 days before the cutoff and inside the 30-day window. Keep the earliest eligible issue per UTC date at each physical station before requiring all 14 days. Use verified future observations only."
+  ],
+  "measured": [
+    "Daily station error, signed 10th and 90th percentiles and comparison on shared issues. Count observed days separately from stated forecast reach."
+  ],
+  "results": [
+    "Seven Delta issue dates had all 14 days at 23 conductivity, two salinity and five flow gauges.",
+    "Typical Delta conductivity error rose from 38.95 to 134.77 µS/cm from day 1 to day 14. DSM2 scored 37.06 and 128.74. Sturgeon was closer at 10 of 23 and 7 of 23 respectively.",
+    "Typical flow error on the Willamette rose from 52.63 to 1,017.42 m³/s. The Rhine and Meuse branches rose from 29.47 to 117.96. The Passaic rose from 2.13 to 122.94. The Green rose from 11.71 to 19.43. These are different rivers with very different discharges.",
+    "All 1,512 complete station-day comparison rows reproduce from the issue counts and squared errors. Five regions support this comparison, with 39 measured series."
+  ],
+  "limitations": [
+    "Overlapping observations and issue dates do not constitute independent events.",
+    "Only two dates qualify on the Green and four on the Passaic. No percentile range is shown there. A reading during day 14 need not be exactly 336 hours ahead."
+  ],
+  "reproduction": [
+    "Run python -I tools/validation/forecast_horizons/report.py --check in the model repository. The attached instructions describe the separate read-only extraction. It depends on the operational observations and forecasts at this cutoff."
+  ],
+  "evidence": [
+    {
+      "label": "Fortnight",
+      "path": "tools/validation/forecast_horizons/fortnight.md"
+    },
+    {
+      "label": "Daily station errors and samples",
+      "path": "tools/validation/forecast_horizons/stations.json"
+    },
+    {
+      "label": "Read-only forecast matching",
+      "path": "tools/validation/forecast_horizons/score.py"
+    },
+    {
+      "label": "Audit and aggregate",
+      "path": "tools/validation/forecast_horizons/report.py"
+    },
+    {
+      "label": "Findings and reproduction",
+      "path": "tools/validation/forecast_horizons/README.md"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026. Added after the first coverage count and before evaluating complete two-week cohorts."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Verification completed on 27 December 2026 UTC. Publish the same-start daily comparison, historical error ranges and missing measurements. No model selection follows from a ranking alone."
+    }
+  ]
+}

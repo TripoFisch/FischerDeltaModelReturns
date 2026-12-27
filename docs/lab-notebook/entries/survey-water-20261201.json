@@ -1,0 +1,54 @@
+{
+  "id": "survey-water-20261201",
+  "title": "How close was the water where fish were sampled?",
+  "date": "2026-12-01",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "Depth-mean salinity error was 0.538 PSU against 67,320 surface samples, 0.294 against 1,048 column readings and 0.626 against 2,944 bottom readings. Temperature was unavailable.",
+  "question": "Can independent water measurements at survey tows verify modeled fish habitat?",
+  "physics": "These field associations do not isolate a causal mechanism.",
+  "prediction": "The study did not verify a forecast issued to anglers.",
+  "decision": "Retain the salinity benchmark as a historical check. Keep Bay and temperature gaps explicit.",
+  "method": [
+    "Pair each reading within 1,500 m by time and reach. Compare the historical Delta calculation with surface, water-column and bottom readings separately. Preserve missing temperature, missing reaches and the 2019 forebay failure in the account."
+  ],
+  "measured": [
+    "157,713 eligible readings in 2015–24 and 71,312 salinity pairs over ten historical runs."
+  ],
+  "results": [
+    "Depth-mean salinity error was 0.538 PSU against 67,320 surface samples, 0.294 against 1,048 column readings and 0.626 against 2,944 bottom readings. Temperature was unavailable."
+  ],
+  "limitations": [
+    "These historical HYDRO and QUAL runs predate the Sturgeon-only Delta display. They cannot validate today’s Sturgeon forecasts or fish locations."
+  ],
+  "reproduction": [
+    "Use the attached report and aggregate tables. Follow the original data permissions. Some individual survey and catch records are held outside the repository."
+  ],
+  "evidence": [
+    {
+      "label": "Field report, results and methods",
+      "path": "tools/validation/survey_wq/README.md"
+    },
+    {
+      "label": "Machine-readable results",
+      "path": "tools/validation/survey_wq/results.json"
+    },
+    {
+      "label": "Compare",
+      "path": "tools/validation/survey_wq/compare.py"
+    },
+    {
+      "label": "Historical",
+      "path": "tools/validation/survey_wq/historical.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Reconstructed on 27 December 2026 from project archive 51db67e0. Original dates follow the surviving study notes where given. No new field observations were collected."
+    }
+  ]
+}

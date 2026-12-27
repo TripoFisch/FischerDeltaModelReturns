@@ -1,0 +1,60 @@
+{
+  "id": "field-08-sandy-20261225",
+  "title": "Raritan Bay · Floodplain storage",
+  "date": "2026-12-25",
+  "phase": "Bay and offshore evidence assessment",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "The finer grid put Keansburg 24 cm low and South Amboy 21 cm high.",
+  "question": "Can the tested change explain the observed timing and height of the storm tide without moving the error to another gauge?",
+  "physics": "The evidence constrains the mechanism only for the stated sites and conditions. The finer grid put Keansburg 24 cm low and South Amboy 21 cm high.",
+  "prediction": "This review concerns a historical reconstruction. A result on these dates does not establish skill for forecasts issued in advance.",
+  "decision": "Keep the earlier storm replay. Both miss the 10 cm height limit.",
+  "method": [
+    "From the original study report. We kept the same Atlantic, Battery and Raritan inputs. The previous calculation assigned each grid cell a single elevation. The trial integrates volume across the elevations of the underlying GMRT terrain pixels. At each cell boundary it uses the higher of the two adjacent pixel elevations to compute how much of that opening carries flow. This follows the general subgrid approach described by the US Army Corps of Engineers. The solver still uses one water level per cell. It cannot resolve isolated depressions, individual barriers or storm drains within a cell."
+  ],
+  "measured": [
+    "Peak water levels and timing at the available Raritan Bay stations during Hurricane Sandy. Additional storms are identified in the report."
+  ],
+  "results": [
+    "The finer grid put Keansburg 24 cm low and South Amboy 21 cm high.",
+    "Storage counts simulated water over pixels at or above the terrain zero across the active domain, including tidal flats. It is sensitive to the elevation reference and is unverified. The finer grid peaked at 3.545 m at the modeled Hook, 3.967 m at Keansburg and 4.299 m at South Amboy. The latter two peaks differ by 33 cm in the wrong direction. The published Keansburg peak was 4.206 m and the paired South Amboy peak was 4.087 m. Halving the 372 m grid time step changed the two heights by less than a millimetre.",
+    "The spatial sensitivity interpolated stress from Robbins Reef, Bergen Point and offshore buoy 44065 by inverse squared distance. Their exposure and instrument heights can differ. Even this run missed South Amboy’s 15-minute limit. Using the regular wind and resolved openings, Keansburg peaked 10.8 cm high in December 2022 and 11.7 cm high in January 2024. The January peak was 30 minutes late."
+  ],
+  "limitations": [
+    "Retrospective entry. Comparisons share inputs and may reuse dates from preceding work. Only windows explicitly withheld in the source are independent. The color labels in that report belong to its original scorecard."
+  ],
+  "reproduction": [
+    "Open the attached field report for review 8. Use the Hurricane Sandy row and the corresponding regional section. Follow the listed commands and archived data requirements. The original report identifies the controls."
+  ],
+  "evidence": [
+    {
+      "label": "Field report, results and methods",
+      "path": "tools/validation/scorecard_20261225/eighth/README.md"
+    },
+    {
+      "label": "Bay selection",
+      "path": "tools/validation/scorecard_20261225/eighth/bay_selection.md"
+    },
+    {
+      "label": "Coverage",
+      "path": "tools/validation/scorecard_20261225/eighth/coverage.md"
+    },
+    {
+      "label": "Nl selection",
+      "path": "tools/validation/scorecard_20261225/eighth/nl_selection.md"
+    },
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/scorecard_20261225/eighth/protocol.md"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Retrospective write-up on 27 December 2026 from preserved reports and evidence. The study date identifies the original review. This page was added later and is not evidence of advance registration."
+    }
+  ]
+}

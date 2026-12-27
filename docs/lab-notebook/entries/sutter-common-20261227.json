@@ -1,0 +1,54 @@
+{
+  "id": "sutter-common-20261227",
+  "title": "Is the excessive tide local to Sutter Slough?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "In the later period Sutter varied by 12.43 m³/s at the gauge and 53.27 in Sturgeon. Steamboat varied by 68.44 and 67.33. The Sacramento series varied by 118.51 and 133.67.",
+  "question": "Does the large flow swing persist at nearby gauges when their timestamps match?",
+  "physics": "The mismatch is concentrated at Sutter. Uniform damping would also change the much closer Steamboat series.",
+  "prediction": "No new forecast was selected.",
+  "decision": "Retain the control. Focus the next hydraulic experiment on the fork and compare velocity and elevation together.",
+  "method": [
+    "Intersect all three quarter-hour series within each period. Use the same timestamps for observed discharge, Sturgeon and DSM2. Compute population standard deviations around each series mean."
+  ],
+  "measured": [
+    "560 matching times for December 5–10 and 955 for December 15–25 at Sutter, Steamboat and the Sacramento at the Delta Cross Channel."
+  ],
+  "results": [
+    "In the later period Sutter varied by 12.43 m³/s at the gauge and 53.27 in Sturgeon. Steamboat varied by 68.44 and 67.33. The Sacramento series varied by 118.51 and 133.67."
+  ],
+  "limitations": [
+    "Standard deviation includes other changes in the river. It is not a fitted tidal amplitude. The ZIP file for the full rerun is in the repository."
+  ],
+  "reproduction": [
+    "Run python verify_diagnostics.py with the neighboring water-trials.zip in the thirtyfirst directory. The attached CSV preserves all station summaries."
+  ],
+  "evidence": [
+    {
+      "label": "Sutter common",
+      "path": "tools/validation/scorecard_20261225/thirtyfirst/sutter-common.csv"
+    },
+    {
+      "label": "Sutter hold",
+      "path": "tools/validation/scorecard_20261225/thirtyfirst/sutter-hold.csv"
+    },
+    {
+      "label": "All flow and water-level scores",
+      "path": "tools/validation/scorecard_20261225/thirtyfirst/water-scores.csv"
+    },
+    {
+      "label": "Verify diagnostics",
+      "path": "tools/validation/scorecard_20261225/thirtyfirst/verify_diagnostics.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Retrospective write-up on 27 December 2026 from preserved reports and evidence. The study date identifies the original review. This page was added later and is not evidence of advance registration."
+    }
+  ]
+}

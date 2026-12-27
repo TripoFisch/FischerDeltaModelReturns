@@ -1,0 +1,48 @@
+{
+  "id": "field-03-sandy-20261225",
+  "title": "Hurricane Sandy in Raritan Bay · Validation",
+  "date": "2026-12-25",
+  "phase": "Bay and offshore evidence assessment",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "summary": "The South Amboy height was within 1 cm, but timing missed and the Keansburg peak was 46 cm low.",
+  "question": "Can the model reproduce both crest time and height at the shoreline?",
+  "physics": "The evidence constrains the mechanism only for the stated sites and conditions. The South Amboy height was within 1 cm, but timing missed and the Keansburg peak was 46 cm low.",
+  "prediction": "This review concerns a historical reconstruction. A result on these dates does not establish skill for forecasts issued in advance.",
+  "decision": "Retain the corrected references and outage checks. Hold the storm model.",
+  "method": [
+    "From the original study report. The previous peak metadata in C102 put the South Amboy crest at the model’s own time. The USGS annual peak for 01406710 gives 13.40 ft at 00:42 on 30 October 2012. The six-minute record reached 13.41 ft (4.087 m) at that time. USGS Open-File Report 2013–1043 supplies the vertical reference and Keansburg peak. The revised benchmark restricts generic gauge height to the documented station and event, scores only matched times and refuses to infer a crest across an outage."
+  ],
+  "measured": [
+    "Observed storm tide peaks and timing at the available stations"
+  ],
+  "results": [
+    "The South Amboy height was within 1 cm, but timing missed and the Keansburg peak was 46 cm low.",
+    "The limits were 10 cm in peak height, 15 minutes at the peak and 30 minutes on each crossing 20 cm below the crest, plus lower paired RMSE and continuous crest coverage. Robbins Reef wind raised the South Amboy maximum from 3.727 to 4.093 m at 01:12. Both later storms met the criteria with the same wind treatment. Sandy failed.",
+    "Sandy Hook stopped at 23:36 on October 29. The NOAA high-water mark constrained the reconstructed boundary peak from 3.515 to 3.449 m. It cannot supply the missing peak time. Adding upstream flows and changing the shoreline wind projection also left the lag. At Keansburg the continuous series is missing around the peak. The independently reported 4.206 m at 00:54 allows a peak-only comparison with 3.743 m at 00:48. The alternative wind projection still missed by 44 cm. No interior observation was used to shift the boundary in time."
+  ],
+  "limitations": [
+    "Retrospective entry. Comparisons share inputs and may reuse dates from preceding work. Only windows explicitly withheld in the source are independent. The color labels in that report belong to its original scorecard."
+  ],
+  "reproduction": [
+    "Open the attached field report for review 3. Use the Hurricane Sandy row and the corresponding regional section. Follow the listed commands and archived data requirements. The original report identifies the controls."
+  ],
+  "evidence": [
+    {
+      "label": "Field report, results and methods",
+      "path": "tools/validation/scorecard_20261225/third/README.md"
+    },
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/scorecard_20261225/third/protocol.md"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Retrospective write-up on 27 December 2026 from preserved reports and evidence. The study date identifies the original review. This page was added later and is not evidence of advance registration."
+    }
+  ]
+}

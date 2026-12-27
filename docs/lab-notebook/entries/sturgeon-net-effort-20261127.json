@@ -1,0 +1,58 @@
+{
+  "id": "sturgeon-net-effort-20261127",
+  "title": "Which sturgeon habitat rules can the net sets test?",
+  "date": "2026-11-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "The survey had 4,047 sets with effort. Only 170 had salinity, all in 2021–22, spanning 8.30–29.40. There were no sets in the freshest band.",
+  "question": "Do reported catches support the white sturgeon salinity bands once effort is counted?",
+  "physics": "These field associations do not isolate a causal mechanism.",
+  "prediction": "The study did not verify a forecast issued to anglers.",
+  "decision": "Do not extrapolate to fresh water or all seasons from this sample.",
+  "method": [
+    "Group CDFW trammel-net sets by measured salinity. Normalize by net length and fishing time. Resample sampling days together, since many sets share conditions."
+  ],
+  "measured": [
+    "Catch per 100 net-fathom-hours and occurrence. The archived data citation is Stompe and Hobbs, California Department of Fish and Wildlife Adult Sturgeon Study, version 2."
+  ],
+  "results": [
+    "The survey had 4,047 sets with effort. Only 170 had salinity, all in 2021–22, spanning 8.30–29.40. There were no sets in the freshest band."
+  ],
+  "limitations": [
+    "Almost all sets were in August through October. Survey nets and angler effort have different selectivity."
+  ],
+  "reproduction": [
+    "Use the attached report and aggregate tables. Follow the original data permissions. Some individual survey and catch records are held outside the repository."
+  ],
+  "evidence": [
+    {
+      "label": "Field report, results and methods",
+      "path": "tools/validation/cdfw_sturgeon/README.md"
+    },
+    {
+      "label": "Results",
+      "path": "tools/validation/cdfw_sturgeon/results.md"
+    },
+    {
+      "label": "Machine-readable results",
+      "path": "tools/validation/cdfw_sturgeon/results.json"
+    },
+    {
+      "label": "Analyze",
+      "path": "tools/validation/cdfw_sturgeon/analyze.py"
+    },
+    {
+      "label": "Build sets",
+      "path": "tools/validation/cdfw_sturgeon/build_sets.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Reconstructed on 27 December 2026 from project archive 51db67e0. Original dates follow the surviving study notes where given. No new field observations were collected."
+    }
+  ]
+}

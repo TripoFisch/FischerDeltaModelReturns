@@ -1,0 +1,43 @@
+{
+  "id": "field-01-columbia-20261225",
+  "title": "Columbia tide propagation · Initial comparison",
+  "date": "2026-12-25",
+  "phase": "Bay and offshore evidence assessment",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "retain",
+  "summary": "Median centered stage error fell from 15.3 to 8.6 cm. Three-hour drifter error fell 22%.",
+  "question": "Does the tidal range and timing improve along the estuary?",
+  "physics": "The evidence constrains the mechanism only for the stated sites and conditions. Median centered stage error fell from 15.3 to 8.6 cm. Three-hour drifter error fell 22%.",
+  "prediction": "This review concerns a historical reconstruction. A result on these dates does not establish skill for forecasts issued in advance.",
+  "decision": "Keep the roughness change on this branch. Check forecast leads before regrading.",
+  "method": [
+    "From the original study report. I selected one network-wide Manning roughness per region on November 24–December 8 and withheld December 11–25 UTC. For each period, two days precede scoring. Each station uses the same 1,344 quarter-hour timestamps for each comparison. Gaps over 30 minutes in scoring series are excluded. The models are forced by observed boundaries. The NOAA SSCOFS comparison uses the matched model archive with unknown issue leads. Puget's comparator is the observed Port Townsend boundary. The two comparisons answer different questions."
+  ],
+  "measured": [
+    "Tidal height errors at the Columbia gauges after removing the mean height"
+  ],
+  "results": [
+    "Median centered stage error fell from 15.3 to 8.6 cm. Three-hour drifter error fell 22%.",
+    "Puget. Raising roughness everywhere from 0.025 to 0.031 reduced median centered error by 4.7 cm. The middle 95% of paired daily changes was −5.5 to −4.0 cm. It also reduced export through Deception Pass. Limiting the change to the two main-basin reaches, Rich Passage and Tacoma Narrows gave 22.7 vs 24.4 cm earlier and 19.6 vs 20.9 cm later. I explored this option after viewing the holdout, so it still needs a fresh test period. The separate C145 idealized dye case retains all three Cherry Street passages. Olympia is excluded for lack of a comparable series."
+  ],
+  "limitations": [
+    "Retrospective entry. Comparisons share inputs and may reuse dates from preceding work. Only windows explicitly withheld in the source are independent. The color labels in that report belong to its original scorecard."
+  ],
+  "reproduction": [
+    "Open the attached field report for review 1. Use the Columbia row and the corresponding regional section. Follow the listed commands and archived data requirements. The original report identifies the controls."
+  ],
+  "evidence": [
+    {
+      "label": "Field report, results and methods",
+      "path": "tools/validation/scorecard_20261225/README.md"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Retrospective write-up on 27 December 2026 from preserved reports and evidence. The study date identifies the original review. This page was added later and is not evidence of advance registration."
+    }
+  ]
+}

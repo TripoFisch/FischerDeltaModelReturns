@@ -1,0 +1,59 @@
+{
+  "id": "martinez-inlet-20261227",
+  "title": "Can a tidal inlet replace the flat Martinez forecast?",
+  "date": "2026-12-27",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "The short tide beat DSM2 at 31 of 31 records on both main groups, with only 11 primary wins above 5%. It worsened Grizzly Bay by 16.36% on the later sample.",
+  "question": "Does a short-lived conductivity tide close the remaining western gaps?",
+  "physics": "An imposed inlet tide can help some starts while harming others.",
+  "prediction": "These are historical replays with shared inputs and overlapping measurements. A win over DSM2 on these samples does not establish skill in forecasts issued in advance.",
+  "decision": "Reject all three for operational use. Keep the fixed inlet and test frozen future predictions separately.",
+  "method": [
+    "Fit the preceding six days against predicted flow and displacement at 441. Compare the bounded tide, a short trend and a decaying tide with the constant inlet. Check the small later sample separately."
+  ],
+  "measured": [
+    "Record wins, station error by lead time and transport budgets."
+  ],
+  "results": [
+    "The short tide beat DSM2 at 31 of 31 records on both main groups, with only 11 primary wins above 5%. It worsened Grizzly Bay by 16.36% on the later sample."
+  ],
+  "limitations": [
+    "The later check is small. The historical input can predate a start by several days.",
+    "The archived review is in tools/validation/scorecard_20261225/twentyninth at 2f9b82989580663dd3de371fb3b02817e87ceab7. This identifies the report revision. Further diagnostics are dated separately."
+  ],
+  "reproduction": [
+    "Start with the attached report for review 29 and the exact files in its reproduction section. Use its gauge and time filters. Raw archives and production inputs may require the original compute environment. The attached files preserve the comparison criteria and results."
+  ],
+  "evidence": [
+    {
+      "label": "Field report, results and methods",
+      "path": "tools/validation/scorecard_20261225/twentyninth/README.md"
+    },
+    {
+      "label": "Paired.csv",
+      "path": "tools/validation/scorecard_20261225/twentyninth/paired.csv.gz"
+    },
+    {
+      "label": "Budgets",
+      "path": "tools/validation/scorecard_20261225/twentyninth/budgets.json"
+    },
+    {
+      "label": "Inlet",
+      "path": "tools/validation/scorecard_20261225/twentyninth/inlet.py"
+    },
+    {
+      "label": "Verification script",
+      "path": "tools/validation/scorecard_20261225/twentyninth/audit.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Retrospective write-up on 27 December 2026 from preserved reports and evidence. The study date identifies the original review. This page was added later and is not evidence of advance registration."
+    }
+  ]
+}

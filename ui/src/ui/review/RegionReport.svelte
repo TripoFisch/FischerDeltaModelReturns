@@ -20,7 +20,6 @@
   </div>
   <div class="comparisons">
     <div><h2>Against other models</h2><p>{report.comparison}</p></div>
-    <div><h2>Against earlier versions</h2><p>{report.change}</p></div>
   </div>
   <p class="guide">The numbers show errors. Smaller is better. Each station counts once in a median. Tide error measures the rise and fall after removing the mean level. The 10 cm target is our reporting yardstick. N/A means there is no suitable test. Open a row for station names, sample sizes and the largest errors first.</p>
   {#each sections as [key, label]}
@@ -28,17 +27,22 @@
     {#if items.length}
       <h3>{label}</h3>
       {#each items as item}
+        {@const historic = item.reference === "Earlier"}
         <details>
-          <summary><b>{item.title}</b> · {item.summary}</summary>
-          <p>{item.note}</p>
+          <summary><b>{item.title}</b>{#if !historic} · {item.summary}{/if}</summary>
+          {#if historic}
+            <p>Errors against outlet measurements in the high-flow replay.</p>
+          {:else}
+            <p>{item.note}</p>
+          {/if}
           <div class="scroll">
             <table>
-              <thead><tr><th>Location</th><th>Pairs</th><th>{item.model ?? "Error"} ({item.unit})</th>{#if item.reference}<th>{item.reference} ({item.unit})</th>{/if}</tr></thead>
+              <thead><tr><th>Location</th><th>Pairs</th><th>{historic ? "Sturgeon" : item.model ?? "Error"} ({item.unit})</th>{#if item.reference && !historic}<th>{item.reference} ({item.unit})</th>{/if}</tr></thead>
               <tbody>{#each item.rows as row}
                 <tr><th scope="row">{row.name}<span>{row.area}{row.site && row.site!==row.name ? " · "+row.site : ""}</span></th>
                   <td>{row.n.toLocaleString("en-US")}</td>
                   <td>{format(row.error,item.digits)}</td>
-                  {#if item.reference}<td>{row.other===undefined ? "—" : format(row.other,item.digits)}</td>{/if}
+                  {#if item.reference && !historic}<td>{row.other===undefined ? "—" : format(row.other,item.digits)}</td>{/if}
                 </tr>
               {/each}</tbody>
             </table>

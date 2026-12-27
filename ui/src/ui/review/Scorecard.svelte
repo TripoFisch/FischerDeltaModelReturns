@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ForecastDays from "./ForecastDays.svelte";
   import { forecastKind } from "../versions";
   import { cm, levelChecks, nextDay, type RegionScore, type RunChecks } from "./scorecard";
   import RegionReport from "./RegionReport.svelte";
@@ -23,7 +24,6 @@
     checks[Math.floor((checks.length-1)/2)].error)/2 : null);
   const rivals = $derived(checks.filter(r=>r.comparison !== null));
   const days = $derived(forecasts ? nextDay(forecasts,rows,run,forecastKind(region)) : []);
-  const primary = $derived(card?.history[0]);
   const known: Record<string,[string,string]> = {
     discharge: ["River flow","m³/s"], specific_conductance: ["Electrical conductivity","µS/cm"],
     "ssc (from turbidity_fnu)": ["Sediment estimated from cloudiness (FNU)","mg/L"],
@@ -50,39 +50,9 @@
         <strong>{card.rival}</strong>
         <p>{card.comparison}</p>
       </div>
-      <div>
-        <h2>Did Sturgeon improve?</h2>
-        {#if primary}
-          <strong>{primary.steps[0].value} → {primary.steps[1].value}</strong>
-          <p>{card.change} · {primary.steps[1].delta}</p>
-          <p>{primary.steps[0].name} → {primary.steps[1].name}</p>
-        {:else}
-          <strong>N/A</strong>
-          <p>{card.change}</p>
-        {/if}
-      </div>
     </div>
     {/if}
-    <details class="history-report">
-      <summary>Errors by version, earlier trials and sources</summary>
-      <p>{card.context}</p>
-      <p>{card.limit}</p>
-      {#if card.history.length}
-        <p>Compare steps within each test. Percentages show the change in error from the previous step. A trial is an experiment.</p>
-        {#each card.history as history}
-          <table>
-            <caption>{history.title}</caption>
-            <thead><tr><th>Version or trial</th><th>Error</th><th>Change</th></tr></thead>
-            <tbody>
-              {#each history.steps as step}
-                <tr><td>{step.name}</td><td>{step.value}</td><td>{step.delta || "Starting point"}</td></tr>
-              {/each}
-            </tbody>
-          </table>
-        {/each}
-      {/if}
-      <p class="sources">{#each card.links as [name, url]}{#if url.startsWith("https://")}<a href={url}>{name} ↗</a>{/if}{/each}</p>
-    </details>
+    <ForecastDays {region} slug={card.slug} />
     <p class="muted">Sturgeon {release} · Smaller errors are better. N/A means we lack a fair comparison. The dated report and the rolling results below may cover different periods.</p>
   </section>
 {:else}
@@ -91,19 +61,16 @@
 
 {#if region === "sf-bay-delta"}
   <section>
-    <h2>What changed in the Delta?</h2>
-    <p>Across ten December replays, Sturgeon came closer than DSM2 on 30 of 31 salt records.
-      The number of wins by more than 5% rose from 16 to 18. We won 13 of 14 comparisons
-      away from starting gauges. DSM2 still edged us at Port Chicago.</p>
-    <p>Holding the last reading beat Sturgeon on 17 of 24 complete records.
-      At Old River’s Highway 4 gauge, our conductivity error fell from 95 to 78 µS/cm.
-      At nearby Bacon Island, which supplies no starting readings, it fell from 108 to 99.
-      Holding steady scored 15 and 20 respectively. Smaller errors are better.</p>
-    <p>From December 15 to 25, both models predicted 20 spells of upstream flow
-      at Sutter Slough. The gauge recorded none. We kept the existing flow calculation.</p>
-    <p>These replays compare root mean square errors 6 to 119 hours ahead for salt.
-      The forecasts above keep their original scores.
-      <a href="/sturgeon/#delta-salt-replay">See the gauges and the comparison with DSM2</a>.</p>
+    <h2>Delta salt and flow at the gauges</h2>
+    <p>On ten historical starts at 6–119 hours, Sturgeon had lower salt error than DSM2
+      in 30 of 31 records. Eighteen differences exceeded 5%. Away from the starting gauges
+      Sturgeon was closer in 13 of 14. DSM2 was closer at Port Chicago.</p>
+    <p>The last reading beat Sturgeon in 17 of 24 complete records. At Old River’s Highway 4
+      gauge our conductivity error was 78 µS/cm, compared with 15 for the last reading.
+      At Bacon Island those errors were 99 and 20 µS/cm.</p>
+    <p>At Sutter Slough, Sturgeon predicted 20 periods of upstream flow during December 15–25.
+      The gauge recorded none.
+      <a href="/sturgeon/#delta-salt-replay">Check all the Delta gauges</a>.</p>
   </section>
 {/if}
 
@@ -208,7 +175,7 @@
 {/if}
 
 <style>
-  .questions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+  .questions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
   .questions div{background:white;border:1px solid var(--page-line);border-top:3px solid #287052;padding:1.1rem;border-radius:8px}
   h2{font-size:1.24rem;line-height:1.25;margin:0 0 .45rem}
   .questions h2{font-size:.94rem;font-weight:600}
@@ -221,11 +188,9 @@
   table{background:white;border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.45;margin:.75rem 0;font-variant-numeric:tabular-nums}
   th,td{border-bottom:1px solid var(--page-line);padding:.52rem .85rem;text-align:right}
   th{background:#e0ece8;color:#1a4036;font-weight:600}
-  caption,td:first-child,th:first-child{text-align:left}
-  caption{font-weight:600;margin:.5rem 0}
+  td:first-child,th:first-child{text-align:left}
   .gauge{display:block;color:var(--page-ink-muted);font-size:.92em;margin-top:.22rem}
   .gauges{margin:.22rem 0 0;font-size:.94em;max-width:26rem;overflow-wrap:anywhere}
-  .sources{display:flex;gap:.7rem;flex-wrap:wrap}
   a{color:var(--page-link)}
   @media(max-width:860px){.questions{grid-template-columns:1fr;gap:.6rem}}
   @media(max-width:580px){th,td{padding:.41rem .28rem;overflow-wrap:anywhere}table{table-layout:fixed;font-size:.78rem}th:first-child{width:30%}}

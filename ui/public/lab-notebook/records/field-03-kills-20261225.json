@@ -1,0 +1,47 @@
+{
+  "id": "field-03-kills-20261225",
+  "title": "New York tidal current direction · Validation",
+  "date": "2026-12-25",
+  "phase": "Coupling and restart",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "summary": "Adding the local velocity trend cut wrong directions at Newark but increased them in October at Kill Van Kull.",
+  "question": "Do the modeled channel currents reverse when the meters do?",
+  "physics": "The evidence constrains the mechanism only for the stated sites and conditions. Adding the local velocity trend cut wrong directions at Newark but increased them in October at Kill Van Kull.",
+  "prediction": "This review concerns a historical reconstruction. A result on these dates does not establish skill for forecasts issued in advance.",
+  "decision": "Keep the channel discharges unchanged.",
+  "method": [
+    "From the original study report. We retained separate ebb and flood factors and added the change in section velocity over the previous half hour. Coefficients came from November 23 to December 7 and stayed fixed for both test windows. The conversion estimates a current-meter bin. It leaves hydraulic discharge unchanged."
+  ],
+  "measured": [
+    "Velocity and flow direction in the two tidal passages"
+  ],
+  "results": [
+    "Adding the local velocity trend cut wrong directions at Newark but increased them in October at Kill Van Kull.",
+    "At Newark in December, even excluding observed speeds below 5 cm/s, wrong directions fell from 301 to 223. The October deterioration at Kill Van Kull rules out adopting this conversion throughout the network."
+  ],
+  "limitations": [
+    "Retrospective entry. Comparisons share inputs and may reuse dates from preceding work. Only windows explicitly withheld in the source are independent. The color labels in that report belong to its original scorecard."
+  ],
+  "reproduction": [
+    "Open the attached field report for review 3. Use the Two Kills row and the corresponding regional section. Follow the listed commands and archived data requirements. The original report identifies the controls."
+  ],
+  "evidence": [
+    {
+      "label": "Field report, results and methods",
+      "path": "tools/validation/scorecard_20261225/third/README.md"
+    },
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/scorecard_20261225/third/protocol.md"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Retrospective write-up on 27 December 2026 from preserved reports and evidence. The study date identifies the original review. This page was added later and is not evidence of advance registration."
+    }
+  ]
+}
