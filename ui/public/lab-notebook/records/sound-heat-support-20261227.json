@@ -1,0 +1,61 @@
+{
+  "id": "sound-heat-support-20261227",
+  "title": "Which Puget Sound thermometers can check a two-week water outlook?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "Only Tacoma had enough qualifying hourly temperatures for this test of six Puget Sound gauges.",
+  "question": "Where do independent water temperatures and comparable NOAA forecasts exist for the protected Chinook habitat screen?",
+  "physics": "The station data support a local temperature comparison. They cannot establish conditions in the rivers or at the locks.",
+  "prediction": "This was a measurement and forecast availability check only.",
+  "decision": "Use Tacoma for a separately registered two-week study and NOAA comparison.",
+  "method": [
+    "Verify six tide stations, their temperature histories, actual coordinates and the vertical and time support of two original SSCOFS forecasts."
+  ],
+  "measured": [
+    "Valid hourly observations and gaps, sensor geometry, model station distance, profile support and forecast reach."
+  ],
+  "results": [
+    "Only Tacoma had enough qualifying hourly temperatures for this test of six Puget Sound gauges.",
+    "The thermometer had 722 of 744 August 2026 hours and all 600 in December 1–25. Port Townsend and Friday Harbor had gaps across the required months.",
+    "The closest NOAA forecast point at Tacoma was 17.7 m from the gauge with layers on either side of its nominal depth."
+  ],
+  "limitations": [
+    "A tide station can lack water temperature. Historical thermometer values can be revised."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/sound_heat_20261227/protocol.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/sound_heat_20261227/README.md"
+    },
+    {
+      "label": "NOAA site and clock screen",
+      "path": "tools/validation/sound_heat_20261227/sound_source.py"
+    },
+    {
+      "label": "Positions, sensors and response receipts",
+      "path": "tools/validation/sound_heat_20261227/inventory.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new study results. Prior evidence is listed in the attached plan."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Use Tacoma for a separately registered two-week study and NOAA comparison."
+    }
+  ],
+  "source_commit": "e769a47a8c9d7c9760d98f2b88f7ff90ee4ef1dd"
+}

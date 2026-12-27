@@ -148,6 +148,13 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/backtrace/README.md`](../tools/validation/backtrace/README.md)
 
+## Validation archive / ballard_passage_20261227
+
+- [`tools/validation/ballard_passage_20261227/README.md`](../tools/validation/ballard_passage_20261227/README.md)
+- [`tools/validation/ballard_passage_20261227/protocol.md`](../tools/validation/ballard_passage_20261227/protocol.md)
+- [`tools/validation/ballard_passage_20261227/replay.md`](../tools/validation/ballard_passage_20261227/replay.md)
+- [`tools/validation/ballard_passage_20261227/sockeye.md`](../tools/validation/ballard_passage_20261227/sockeye.md)
+
 ## Validation archive / bay_current_diagnosis
 
 - [`tools/validation/bay_current_diagnosis/README.md`](../tools/validation/bay_current_diagnosis/README.md)
@@ -1056,6 +1063,15 @@ Use release notes and archived trials as records of their own dates. The [archit
 ## Validation archive / solver
 
 - [`tools/validation/solver/README.md`](../tools/validation/solver/README.md)
+
+## Validation archive / sound_heat_20261227
+
+- [`tools/validation/sound_heat_20261227/README.md`](../tools/validation/sound_heat_20261227/README.md)
+- [`tools/validation/sound_heat_20261227/geometry.md`](../tools/validation/sound_heat_20261227/geometry.md)
+- [`tools/validation/sound_heat_20261227/habitat.md`](../tools/validation/sound_heat_20261227/habitat.md)
+- [`tools/validation/sound_heat_20261227/memory.md`](../tools/validation/sound_heat_20261227/memory.md)
+- [`tools/validation/sound_heat_20261227/official.md`](../tools/validation/sound_heat_20261227/official.md)
+- [`tools/validation/sound_heat_20261227/protocol.md`](../tools/validation/sound_heat_20261227/protocol.md)
 
 ## Validation archive / spill_crosscheck
 

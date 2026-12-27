@@ -1,0 +1,6387 @@
+{
+  "training": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014
+  ],
+  "test": [
+    2015,
+    2017,
+    2018,
+    2019
+  ],
+  "dates": [
+    "06-12",
+    "06-13",
+    "06-14",
+    "06-15",
+    "06-16",
+    "06-17",
+    "06-18",
+    "06-19",
+    "06-20",
+    "06-21",
+    "06-22",
+    "06-23",
+    "06-24",
+    "06-25",
+    "06-26",
+    "06-27",
+    "06-28",
+    "06-29",
+    "06-30",
+    "07-01",
+    "07-02",
+    "07-03",
+    "07-04",
+    "07-05",
+    "07-06",
+    "07-07",
+    "07-08",
+    "07-09",
+    "07-10",
+    "07-11",
+    "07-12",
+    "07-13",
+    "07-14",
+    "07-15",
+    "07-16",
+    "07-17",
+    "07-18",
+    "07-19",
+    "07-20",
+    "07-21",
+    "07-22",
+    "07-23",
+    "07-24",
+    "07-25",
+    "07-26",
+    "07-27",
+    "07-28",
+    "07-29",
+    "07-30",
+    "07-31"
+  ],
+  "calendar": [
+    811.5333333,
+    891.05,
+    1024.24,
+    1079.56,
+    1221.28,
+    1449.36,
+    1684.32,
+    1748.68,
+    2146.2,
+    2604.52,
+    2787.6,
+    2986.72,
+    3063.4,
+    2991.84,
+    2906.8,
+    3089.84,
+    3246.56,
+    3393.64,
+    3393.76,
+    3346.8,
+    3647.8,
+    3571.0,
+    3960.56,
+    4288.52,
+    4220.64,
+    3950.2,
+    3844.64,
+    3580.64,
+    3384.92,
+    3518.04,
+    3517.0,
+    3403.36,
+    3069.6,
+    2721.96,
+    2358.68,
+    1917.56,
+    1651.88,
+    1522.72,
+    1386.2,
+    1257.6,
+    1218.2,
+    1134.72,
+    1053.04,
+    986.36,
+    941.48,
+    801.84,
+    776.44,
+    688.64,
+    631.05,
+    591.3333333
+  ],
+  "timing": {
+    "by_share": {
+      "10": {
+        "method": {
+          "even": "06-16",
+          "calendar": "06-20"
+        },
+        "observed": {
+          "2015": "06-24",
+          "2017": "06-20",
+          "2018": "06-27",
+          "2019": "06-26"
+        },
+        "mae": {
+          "even": 8.25,
+          "calendar": 4.25
+        }
+      },
+      "50": {
+        "method": {
+          "even": "07-06",
+          "calendar": "07-05"
+        },
+        "observed": {
+          "2015": "07-07",
+          "2017": "07-03",
+          "2018": "07-06",
+          "2019": "07-07"
+        },
+        "mae": {
+          "even": 1.25,
+          "calendar": 1.75
+        }
+      },
+      "90": {
+        "method": {
+          "even": "07-26",
+          "calendar": "07-19"
+        },
+        "observed": {
+          "2015": "07-23",
+          "2017": "07-16",
+          "2018": "07-23",
+          "2019": "07-20"
+        },
+        "mae": {
+          "even": 5.5,
+          "calendar": 3.0
+        }
+      }
+    },
+    "error_days": {
+      "10": {
+        "even": [
+          -8,
+          -4,
+          -11,
+          -10
+        ],
+        "calendar": [
+          -4,
+          0,
+          -7,
+          -6
+        ]
+      },
+      "50": {
+        "even": [
+          -1,
+          3,
+          0,
+          -1
+        ],
+        "calendar": [
+          -2,
+          2,
+          -1,
+          -2
+        ]
+      },
+      "90": {
+        "even": [
+          3,
+          10,
+          3,
+          6
+        ],
+        "calendar": [
+          -4,
+          3,
+          -4,
+          -1
+        ]
+      }
+    },
+    "passed": false
+  },
+  "delays": {
+    "3": {
+      "runs": [
+        {
+          "year": 2015,
+          "start": "06-25",
+          "total": {
+            "held": 6342.0,
+            "calendar": 49852.6,
+            "recent": 8719.2971978,
+            "observed": 14058.0
+          },
+          "cutoff": "06-22",
+          "recent": 2386,
+          "reference": 13641.96,
+          "scale": 0.1749016,
+          "predictions": [
+            {
+              "date": "06-25",
+              "lead": 1,
+              "held": 453,
+              "calendar": 2991.84,
+              "recent": 523.2774645,
+              "observed": 561
+            },
+            {
+              "date": "06-26",
+              "lead": 2,
+              "held": 453,
+              "calendar": 2906.8,
+              "recent": 508.4038364,
+              "observed": 832
+            },
+            {
+              "date": "06-27",
+              "lead": 3,
+              "held": 453,
+              "calendar": 3089.84,
+              "recent": 540.4178168,
+              "observed": 1110
+            },
+            {
+              "date": "06-28",
+              "lead": 4,
+              "held": 453,
+              "calendar": 3246.56,
+              "recent": 567.8283883,
+              "observed": 1207
+            },
+            {
+              "date": "06-29",
+              "lead": 5,
+              "held": 453,
+              "calendar": 3393.64,
+              "recent": 593.5529088,
+              "observed": 746
+            },
+            {
+              "date": "06-30",
+              "lead": 6,
+              "held": 453,
+              "calendar": 3393.76,
+              "recent": 593.573897,
+              "observed": 992
+            },
+            {
+              "date": "07-01",
+              "lead": 7,
+              "held": 453,
+              "calendar": 3346.8,
+              "recent": 585.36052,
+              "observed": 1221
+            },
+            {
+              "date": "07-02",
+              "lead": 8,
+              "held": 453,
+              "calendar": 3647.8,
+              "recent": 638.0058877,
+              "observed": 1161
+            },
+            {
+              "date": "07-03",
+              "lead": 9,
+              "held": 453,
+              "calendar": 3571.0,
+              "recent": 624.5734484,
+              "observed": 923
+            },
+            {
+              "date": "07-04",
+              "lead": 10,
+              "held": 453,
+              "calendar": 3960.56,
+              "recent": 692.7080977,
+              "observed": 930
+            },
+            {
+              "date": "07-05",
+              "lead": 11,
+              "held": 453,
+              "calendar": 4288.52,
+              "recent": 750.0688112,
+              "observed": 890
+            },
+            {
+              "date": "07-06",
+              "lead": 12,
+              "held": 453,
+              "calendar": 4220.64,
+              "recent": 738.1964938,
+              "observed": 1035
+            },
+            {
+              "date": "07-07",
+              "lead": 13,
+              "held": 453,
+              "calendar": 3950.2,
+              "recent": 690.8961176,
+              "observed": 1616
+            },
+            {
+              "date": "07-08",
+              "lead": 14,
+              "held": 453,
+              "calendar": 3844.64,
+              "recent": 672.4335096,
+              "observed": 834
+            }
+          ]
+        },
+        {
+          "year": 2015,
+          "start": "07-02",
+          "total": {
+            "held": 10444.0,
+            "calendar": 50678.88,
+            "recent": 12763.9299592,
+            "observed": 13326.0
+          },
+          "cutoff": "06-29",
+          "recent": 5460,
+          "reference": 21678.8,
+          "scale": 0.251859,
+          "predictions": [
+            {
+              "date": "07-02",
+              "lead": 1,
+              "held": 746,
+              "calendar": 3647.8,
+              "recent": 918.7311106,
+              "observed": 1161
+            },
+            {
+              "date": "07-03",
+              "lead": 2,
+              "held": 746,
+              "calendar": 3571.0,
+              "recent": 899.3883425,
+              "observed": 923
+            },
+            {
+              "date": "07-04",
+              "lead": 3,
+              "held": 746,
+              "calendar": 3960.56,
+              "recent": 997.5025186,
+              "observed": 930
+            },
+            {
+              "date": "07-05",
+              "lead": 4,
+              "held": 746,
+              "calendar": 4288.52,
+              "recent": 1080.1021828,
+              "observed": 890
+            },
+            {
+              "date": "07-06",
+              "lead": 5,
+              "held": 746,
+              "calendar": 4220.64,
+              "recent": 1063.0059966,
+              "observed": 1035
+            },
+            {
+              "date": "07-07",
+              "lead": 6,
+              "held": 746,
+              "calendar": 3950.2,
+              "recent": 994.8932598,
+              "observed": 1616
+            },
+            {
+              "date": "07-08",
+              "lead": 7,
+              "held": 746,
+              "calendar": 3844.64,
+              "recent": 968.3070281,
+              "observed": 834
+            },
+            {
+              "date": "07-09",
+              "lead": 8,
+              "held": 746,
+              "calendar": 3580.64,
+              "recent": 901.8162629,
+              "observed": 995
+            },
+            {
+              "date": "07-10",
+              "lead": 9,
+              "held": 746,
+              "calendar": 3384.92,
+              "recent": 852.5224274,
+              "observed": 1119
+            },
+            {
+              "date": "07-11",
+              "lead": 10,
+              "held": 746,
+              "calendar": 3518.04,
+              "recent": 886.0498921,
+              "observed": 1315
+            },
+            {
+              "date": "07-12",
+              "lead": 11,
+              "held": 746,
+              "calendar": 3517.0,
+              "recent": 885.7879587,
+              "observed": 824
+            },
+            {
+              "date": "07-13",
+              "lead": 12,
+              "held": 746,
+              "calendar": 3403.36,
+              "recent": 857.1667066,
+              "observed": 325
+            },
+            {
+              "date": "07-14",
+              "lead": 13,
+              "held": 746,
+              "calendar": 3069.6,
+              "recent": 773.1062605,
+              "observed": 611
+            },
+            {
+              "date": "07-15",
+              "lead": 14,
+              "held": 746,
+              "calendar": 2721.96,
+              "recent": 685.550012,
+              "observed": 748
+            }
+          ]
+        },
+        {
+          "year": 2015,
+          "start": "07-09",
+          "total": {
+            "held": 14490.0,
+            "calendar": 34508.36,
+            "recent": 9338.342111,
+            "observed": 10691.0
+          },
+          "cutoff": "07-06",
+          "recent": 7152,
+          "reference": 26429.08,
+          "scale": 0.270611,
+          "predictions": [
+            {
+              "date": "07-09",
+              "lead": 1,
+              "held": 1035,
+              "calendar": 3580.64,
+              "recent": 968.9606025,
+              "observed": 995
+            },
+            {
+              "date": "07-10",
+              "lead": 2,
+              "held": 1035,
+              "calendar": 3384.92,
+              "recent": 915.9966158,
+              "observed": 1119
+            },
+            {
+              "date": "07-11",
+              "lead": 3,
+              "held": 1035,
+              "calendar": 3518.04,
+              "recent": 952.0203533,
+              "observed": 1315
+            },
+            {
+              "date": "07-12",
+              "lead": 4,
+              "held": 1035,
+              "calendar": 3517.0,
+              "recent": 951.7389179,
+              "observed": 824
+            },
+            {
+              "date": "07-13",
+              "lead": 5,
+              "held": 1035,
+              "calendar": 3403.36,
+              "recent": 920.9866829,
+              "observed": 325
+            },
+            {
+              "date": "07-14",
+              "lead": 6,
+              "held": 1035,
+              "calendar": 3069.6,
+              "recent": 830.6675526,
+              "observed": 611
+            },
+            {
+              "date": "07-15",
+              "lead": 7,
+              "held": 1035,
+              "calendar": 2721.96,
+              "recent": 736.5923415,
+              "observed": 748
+            },
+            {
+              "date": "07-16",
+              "lead": 8,
+              "held": 1035,
+              "calendar": 2358.68,
+              "recent": 638.2847742,
+              "observed": 608
+            },
+            {
+              "date": "07-17",
+              "lead": 9,
+              "held": 1035,
+              "calendar": 1917.56,
+              "recent": 518.912846,
+              "observed": 953
+            },
+            {
+              "date": "07-18",
+              "lead": 10,
+              "held": 1035,
+              "calendar": 1651.88,
+              "recent": 447.0169132,
+              "observed": 595
+            },
+            {
+              "date": "07-19",
+              "lead": 11,
+              "held": 1035,
+              "calendar": 1522.72,
+              "recent": 412.0647953,
+              "observed": 969
+            },
+            {
+              "date": "07-20",
+              "lead": 12,
+              "held": 1035,
+              "calendar": 1386.2,
+              "recent": 375.1209804,
+              "observed": 458
+            },
+            {
+              "date": "07-21",
+              "lead": 13,
+              "held": 1035,
+              "calendar": 1257.6,
+              "recent": 340.3204046,
+              "observed": 436
+            },
+            {
+              "date": "07-22",
+              "lead": 14,
+              "held": 1035,
+              "calendar": 1218.2,
+              "recent": 329.6583309,
+              "observed": 735
+            }
+          ]
+        },
+        {
+          "year": 2015,
+          "start": "07-16",
+          "total": {
+            "held": 4550.0,
+            "calendar": 17695.36,
+            "recent": 4935.274302,
+            "observed": 8239.0
+          },
+          "cutoff": "07-13",
+          "recent": 7028,
+          "reference": 25198.8,
+          "scale": 0.2789022,
+          "predictions": [
+            {
+              "date": "07-16",
+              "lead": 1,
+              "held": 325,
+              "calendar": 2358.68,
+              "recent": 657.8409702,
+              "observed": 608
+            },
+            {
+              "date": "07-17",
+              "lead": 2,
+              "held": 325,
+              "calendar": 1917.56,
+              "recent": 534.811645,
+              "observed": 953
+            },
+            {
+              "date": "07-18",
+              "lead": 3,
+              "held": 325,
+              "calendar": 1651.88,
+              "recent": 460.7129165,
+              "observed": 595
+            },
+            {
+              "date": "07-19",
+              "lead": 4,
+              "held": 325,
+              "calendar": 1522.72,
+              "recent": 424.6899122,
+              "observed": 969
+            },
+            {
+              "date": "07-20",
+              "lead": 5,
+              "held": 325,
+              "calendar": 1386.2,
+              "recent": 386.614188,
+              "observed": 458
+            },
+            {
+              "date": "07-21",
+              "lead": 6,
+              "held": 325,
+              "calendar": 1257.6,
+              "recent": 350.7473689,
+              "observed": 436
+            },
+            {
+              "date": "07-22",
+              "lead": 7,
+              "held": 325,
+              "calendar": 1218.2,
+              "recent": 339.7586234,
+              "observed": 735
+            },
+            {
+              "date": "07-23",
+              "lead": 8,
+              "held": 325,
+              "calendar": 1134.72,
+              "recent": 316.4758703,
+              "observed": 650
+            },
+            {
+              "date": "07-24",
+              "lead": 9,
+              "held": 325,
+              "calendar": 1053.04,
+              "recent": 293.695141,
+              "observed": 661
+            },
+            {
+              "date": "07-25",
+              "lead": 10,
+              "held": 325,
+              "calendar": 986.36,
+              "recent": 275.0979443,
+              "observed": 438
+            },
+            {
+              "date": "07-26",
+              "lead": 11,
+              "held": 325,
+              "calendar": 941.48,
+              "recent": 262.580815,
+              "observed": 377
+            },
+            {
+              "date": "07-27",
+              "lead": 12,
+              "held": 325,
+              "calendar": 801.84,
+              "recent": 223.6349159,
+              "observed": 609
+            },
+            {
+              "date": "07-28",
+              "lead": 13,
+              "held": 325,
+              "calendar": 776.44,
+              "recent": 216.5508008,
+              "observed": 423
+            },
+            {
+              "date": "07-29",
+              "lead": 14,
+              "held": 325,
+              "calendar": 688.64,
+              "recent": 192.0631903,
+              "observed": 327
+            }
+          ]
+        },
+        {
+          "year": 2017,
+          "start": "06-25",
+          "total": {
+            "held": 31220.0,
+            "calendar": 49852.6,
+            "recent": 56419.6267545,
+            "observed": 67091.0
+          },
+          "cutoff": "06-22",
+          "recent": 15439,
+          "reference": 13641.96,
+          "scale": 1.1317289,
+          "predictions": [
+            {
+              "date": "06-25",
+              "lead": 1,
+              "held": 2230,
+              "calendar": 2991.84,
+              "recent": 3385.9517078,
+              "observed": 3482
+            },
+            {
+              "date": "06-26",
+              "lead": 2,
+              "held": 2230,
+              "calendar": 2906.8,
+              "recent": 3289.7094846,
+              "observed": 4319
+            },
+            {
+              "date": "06-27",
+              "lead": 3,
+              "held": 2230,
+              "calendar": 3089.84,
+              "recent": 3496.8611373,
+              "observed": 4665
+            },
+            {
+              "date": "06-28",
+              "lead": 4,
+              "held": 2230,
+              "calendar": 3246.56,
+              "recent": 3674.225686,
+              "observed": 3614
+            },
+            {
+              "date": "06-29",
+              "lead": 5,
+              "held": 2230,
+              "calendar": 3393.64,
+              "recent": 3840.6803685,
+              "observed": 5585
+            },
+            {
+              "date": "06-30",
+              "lead": 6,
+              "held": 2230,
+              "calendar": 3393.76,
+              "recent": 3840.816176,
+              "observed": 3877
+            },
+            {
+              "date": "07-01",
+              "lead": 7,
+              "held": 2230,
+              "calendar": 3346.8,
+              "recent": 3787.6701882,
+              "observed": 4481
+            },
+            {
+              "date": "07-02",
+              "lead": 8,
+              "held": 2230,
+              "calendar": 3647.8,
+              "recent": 4128.3205786,
+              "observed": 6286
+            },
+            {
+              "date": "07-03",
+              "lead": 9,
+              "held": 2230,
+              "calendar": 3571.0,
+              "recent": 4041.4038012,
+              "observed": 5411
+            },
+            {
+              "date": "07-04",
+              "lead": 10,
+              "held": 2230,
+              "calendar": 3960.56,
+              "recent": 4482.2801005,
+              "observed": 7466
+            },
+            {
+              "date": "07-05",
+              "lead": 11,
+              "held": 2230,
+              "calendar": 4288.52,
+              "recent": 4853.4419013,
+              "observed": 5562
+            },
+            {
+              "date": "07-06",
+              "lead": 12,
+              "held": 2230,
+              "calendar": 4220.64,
+              "recent": 4776.6201455,
+              "observed": 2126
+            },
+            {
+              "date": "07-07",
+              "lead": 13,
+              "held": 2230,
+              "calendar": 3950.2,
+              "recent": 4470.5553894,
+              "observed": 5496
+            },
+            {
+              "date": "07-08",
+              "lead": 14,
+              "held": 2230,
+              "calendar": 3844.64,
+              "recent": 4351.0900897,
+              "observed": 4721
+            }
+          ]
+        },
+        {
+          "year": 2017,
+          "start": "07-02",
+          "total": {
+            "held": 78190.0,
+            "calendar": 50678.88,
+            "recent": 67335.5748252,
+            "observed": 59007.0
+          },
+          "cutoff": "06-29",
+          "recent": 28804,
+          "reference": 21678.8,
+          "scale": 1.3286713,
+          "predictions": [
+            {
+              "date": "07-02",
+              "lead": 1,
+              "held": 5585,
+              "calendar": 3647.8,
+              "recent": 4846.7272727,
+              "observed": 6286
+            },
+            {
+              "date": "07-03",
+              "lead": 2,
+              "held": 5585,
+              "calendar": 3571.0,
+              "recent": 4744.6853147,
+              "observed": 5411
+            },
+            {
+              "date": "07-04",
+              "lead": 3,
+              "held": 5585,
+              "calendar": 3960.56,
+              "recent": 5262.2825175,
+              "observed": 7466
+            },
+            {
+              "date": "07-05",
+              "lead": 4,
+              "held": 5585,
+              "calendar": 4288.52,
+              "recent": 5698.0335664,
+              "observed": 5562
+            },
+            {
+              "date": "07-06",
+              "lead": 5,
+              "held": 5585,
+              "calendar": 4220.64,
+              "recent": 5607.8433566,
+              "observed": 2126
+            },
+            {
+              "date": "07-07",
+              "lead": 6,
+              "held": 5585,
+              "calendar": 3950.2,
+              "recent": 5248.5174825,
+              "observed": 5496
+            },
+            {
+              "date": "07-08",
+              "lead": 7,
+              "held": 5585,
+              "calendar": 3844.64,
+              "recent": 5108.2629371,
+              "observed": 4721
+            },
+            {
+              "date": "07-09",
+              "lead": 8,
+              "held": 5585,
+              "calendar": 3580.64,
+              "recent": 4757.4937063,
+              "observed": 4777
+            },
+            {
+              "date": "07-10",
+              "lead": 9,
+              "held": 5585,
+              "calendar": 3384.92,
+              "recent": 4497.4461538,
+              "observed": 4795
+            },
+            {
+              "date": "07-11",
+              "lead": 10,
+              "held": 5585,
+              "calendar": 3518.04,
+              "recent": 4674.3188811,
+              "observed": 3525
+            },
+            {
+              "date": "07-12",
+              "lead": 11,
+              "held": 5585,
+              "calendar": 3517.0,
+              "recent": 4672.9370629,
+              "observed": 2772
+            },
+            {
+              "date": "07-13",
+              "lead": 12,
+              "held": 5585,
+              "calendar": 3403.36,
+              "recent": 4521.9468531,
+              "observed": 2271
+            },
+            {
+              "date": "07-14",
+              "lead": 13,
+              "held": 5585,
+              "calendar": 3069.6,
+              "recent": 4078.4895105,
+              "observed": 1684
+            },
+            {
+              "date": "07-15",
+              "lead": 14,
+              "held": 5585,
+              "calendar": 2721.96,
+              "recent": 3616.5902098,
+              "observed": 2115
+            }
+          ]
+        },
+        {
+          "year": 2017,
+          "start": "07-09",
+          "total": {
+            "held": 29764.0,
+            "calendar": 34508.36,
+            "recent": 45972.2717264,
+            "observed": 30390.0
+          },
+          "cutoff": "07-06",
+          "recent": 35209,
+          "reference": 26429.08,
+          "scale": 1.3322068,
+          "predictions": [
+            {
+              "date": "07-09",
+              "lead": 1,
+              "held": 2126,
+              "calendar": 3580.64,
+              "recent": 4770.1529437,
+              "observed": 4777
+            },
+            {
+              "date": "07-10",
+              "lead": 2,
+              "held": 2126,
+              "calendar": 3384.92,
+              "recent": 4509.4134294,
+              "observed": 4795
+            },
+            {
+              "date": "07-11",
+              "lead": 3,
+              "held": 2126,
+              "calendar": 3518.04,
+              "recent": 4686.7567982,
+              "observed": 3525
+            },
+            {
+              "date": "07-12",
+              "lead": 4,
+              "held": 2126,
+              "calendar": 3517.0,
+              "recent": 4685.3713031,
+              "observed": 2772
+            },
+            {
+              "date": "07-13",
+              "lead": 5,
+              "held": 2126,
+              "calendar": 3403.36,
+              "recent": 4533.9793228,
+              "observed": 2271
+            },
+            {
+              "date": "07-14",
+              "lead": 6,
+              "held": 2126,
+              "calendar": 3069.6,
+              "recent": 4089.3419824,
+              "observed": 1684
+            },
+            {
+              "date": "07-15",
+              "lead": 7,
+              "held": 2126,
+              "calendar": 2721.96,
+              "recent": 3626.2136117,
+              "observed": 2115
+            },
+            {
+              "date": "07-16",
+              "lead": 8,
+              "held": 2126,
+              "calendar": 2358.68,
+              "recent": 3142.2495267,
+              "observed": 1407
+            },
+            {
+              "date": "07-17",
+              "lead": 9,
+              "held": 2126,
+              "calendar": 1917.56,
+              "recent": 2554.5864646,
+              "observed": 1240
+            },
+            {
+              "date": "07-18",
+              "lead": 10,
+              "held": 2126,
+              "calendar": 1651.88,
+              "recent": 2200.6457629,
+              "observed": 1344
+            },
+            {
+              "date": "07-19",
+              "lead": 11,
+              "held": 2126,
+              "calendar": 1522.72,
+              "recent": 2028.5779331,
+              "observed": 1318
+            },
+            {
+              "date": "07-20",
+              "lead": 12,
+              "held": 2126,
+              "calendar": 1386.2,
+              "recent": 1846.7050612,
+              "observed": 1302
+            },
+            {
+              "date": "07-21",
+              "lead": 13,
+              "held": 2126,
+              "calendar": 1257.6,
+              "recent": 1675.3832672,
+              "observed": 995
+            },
+            {
+              "date": "07-22",
+              "lead": 14,
+              "held": 2126,
+              "calendar": 1218.2,
+              "recent": 1622.8943194,
+              "observed": 845
+            }
+          ]
+        },
+        {
+          "year": 2017,
+          "start": "07-16",
+          "total": {
+            "held": 31794.0,
+            "calendar": 17695.36,
+            "recent": 19913.1436227,
+            "observed": 13180.0
+          },
+          "cutoff": "07-13",
+          "recent": 28357,
+          "reference": 25198.8,
+          "scale": 1.1253314,
+          "predictions": [
+            {
+              "date": "07-16",
+              "lead": 1,
+              "held": 2271,
+              "calendar": 2358.68,
+              "recent": 2654.296584,
+              "observed": 1407
+            },
+            {
+              "date": "07-17",
+              "lead": 2,
+              "held": 2271,
+              "calendar": 1917.56,
+              "recent": 2157.8904122,
+              "observed": 1240
+            },
+            {
+              "date": "07-18",
+              "lead": 3,
+              "held": 2271,
+              "calendar": 1651.88,
+              "recent": 1858.9123752,
+              "observed": 1344
+            },
+            {
+              "date": "07-19",
+              "lead": 4,
+              "held": 2271,
+              "calendar": 1522.72,
+              "recent": 1713.5645761,
+              "observed": 1318
+            },
+            {
+              "date": "07-20",
+              "lead": 5,
+              "held": 2271,
+              "calendar": 1386.2,
+              "recent": 1559.9343381,
+              "observed": 1302
+            },
+            {
+              "date": "07-21",
+              "lead": 6,
+              "held": 2271,
+              "calendar": 1257.6,
+              "recent": 1415.2167246,
+              "observed": 995
+            },
+            {
+              "date": "07-22",
+              "lead": 7,
+              "held": 2271,
+              "calendar": 1218.2,
+              "recent": 1370.8786688,
+              "observed": 845
+            },
+            {
+              "date": "07-23",
+              "lead": 8,
+              "held": 2271,
+              "calendar": 1134.72,
+              "recent": 1276.9360065,
+              "observed": 790
+            },
+            {
+              "date": "07-24",
+              "lead": 9,
+              "held": 2271,
+              "calendar": 1053.04,
+              "recent": 1185.0189406,
+              "observed": 495
+            },
+            {
+              "date": "07-25",
+              "lead": 10,
+              "held": 2271,
+              "calendar": 986.36,
+              "recent": 1109.9818452,
+              "observed": 266
+            },
+            {
+              "date": "07-26",
+              "lead": 11,
+              "held": 2271,
+              "calendar": 941.48,
+              "recent": 1059.4769735,
+              "observed": 949
+            },
+            {
+              "date": "07-27",
+              "lead": 12,
+              "held": 2271,
+              "calendar": 801.84,
+              "recent": 902.3357017,
+              "observed": 742
+            },
+            {
+              "date": "07-28",
+              "lead": 13,
+              "held": 2271,
+              "calendar": 776.44,
+              "recent": 873.752285,
+              "observed": 710
+            },
+            {
+              "date": "07-29",
+              "lead": 14,
+              "held": 2271,
+              "calendar": 688.64,
+              "recent": 774.9481912,
+              "observed": 777
+            }
+          ]
+        },
+        {
+          "year": 2018,
+          "start": "06-25",
+          "total": {
+            "held": 1372.0,
+            "calendar": 49852.6,
+            "recent": 2631.1374612,
+            "observed": 15178.0
+          },
+          "cutoff": "06-22",
+          "recent": 720,
+          "reference": 13641.96,
+          "scale": 0.0527783,
+          "predictions": [
+            {
+              "date": "06-25",
+              "lead": 1,
+              "held": 98,
+              "calendar": 2991.84,
+              "recent": 157.9043481,
+              "observed": 354
+            },
+            {
+              "date": "06-26",
+              "lead": 2,
+              "held": 98,
+              "calendar": 2906.8,
+              "recent": 153.416078,
+              "observed": 748
+            },
+            {
+              "date": "06-27",
+              "lead": 3,
+              "held": 98,
+              "calendar": 3089.84,
+              "recent": 163.0766254,
+              "observed": 1388
+            },
+            {
+              "date": "06-28",
+              "lead": 4,
+              "held": 98,
+              "calendar": 3246.56,
+              "recent": 171.3480468,
+              "observed": 937
+            },
+            {
+              "date": "06-29",
+              "lead": 5,
+              "held": 98,
+              "calendar": 3393.64,
+              "recent": 179.110685,
+              "observed": 611
+            },
+            {
+              "date": "06-30",
+              "lead": 6,
+              "held": 98,
+              "calendar": 3393.76,
+              "recent": 179.1170184,
+              "observed": 962
+            },
+            {
+              "date": "07-01",
+              "lead": 7,
+              "held": 98,
+              "calendar": 3346.8,
+              "recent": 176.6385475,
+              "observed": 640
+            },
+            {
+              "date": "07-02",
+              "lead": 8,
+              "held": 98,
+              "calendar": 3647.8,
+              "recent": 192.5248278,
+              "observed": 1120
+            },
+            {
+              "date": "07-03",
+              "lead": 9,
+              "held": 98,
+              "calendar": 3571.0,
+              "recent": 188.4714513,
+              "observed": 2325
+            },
+            {
+              "date": "07-04",
+              "lead": 10,
+              "held": 98,
+              "calendar": 3960.56,
+              "recent": 209.0317814,
+              "observed": 2108
+            },
+            {
+              "date": "07-05",
+              "lead": 11,
+              "held": 98,
+              "calendar": 4288.52,
+              "recent": 226.3409657,
+              "observed": 765
+            },
+            {
+              "date": "07-06",
+              "lead": 12,
+              "held": 98,
+              "calendar": 4220.64,
+              "recent": 222.758372,
+              "observed": 1404
+            },
+            {
+              "date": "07-07",
+              "lead": 13,
+              "held": 98,
+              "calendar": 3950.2,
+              "recent": 208.4849978,
+              "observed": 751
+            },
+            {
+              "date": "07-08",
+              "lead": 14,
+              "held": 98,
+              "calendar": 3844.64,
+              "recent": 202.9137162,
+              "observed": 1065
+            }
+          ]
+        },
+        {
+          "year": 2018,
+          "start": "07-02",
+          "total": {
+            "held": 8554.0,
+            "calendar": 50678.88,
+            "recent": 11218.6996107,
+            "observed": 15327.0
+          },
+          "cutoff": "06-29",
+          "recent": 4799,
+          "reference": 21678.8,
+          "scale": 0.2213683,
+          "predictions": [
+            {
+              "date": "07-02",
+              "lead": 1,
+              "held": 611,
+              "calendar": 3647.8,
+              "recent": 807.5074358,
+              "observed": 1120
+            },
+            {
+              "date": "07-03",
+              "lead": 2,
+              "held": 611,
+              "calendar": 3571.0,
+              "recent": 790.5063472,
+              "observed": 2325
+            },
+            {
+              "date": "07-04",
+              "lead": 3,
+              "held": 611,
+              "calendar": 3960.56,
+              "recent": 876.7425983,
+              "observed": 2108
+            },
+            {
+              "date": "07-05",
+              "lead": 4,
+              "held": 611,
+              "calendar": 4288.52,
+              "recent": 949.3425596,
+              "observed": 765
+            },
+            {
+              "date": "07-06",
+              "lead": 5,
+              "held": 611,
+              "calendar": 4220.64,
+              "recent": 934.3160765,
+              "observed": 1404
+            },
+            {
+              "date": "07-07",
+              "lead": 6,
+              "held": 611,
+              "calendar": 3950.2,
+              "recent": 874.4492223,
+              "observed": 751
+            },
+            {
+              "date": "07-08",
+              "lead": 7,
+              "held": 611,
+              "calendar": 3844.64,
+              "recent": 851.0815802,
+              "observed": 1065
+            },
+            {
+              "date": "07-09",
+              "lead": 8,
+              "held": 611,
+              "calendar": 3580.64,
+              "recent": 792.640338,
+              "observed": 1034
+            },
+            {
+              "date": "07-10",
+              "lead": 9,
+              "held": 611,
+              "calendar": 3384.92,
+              "recent": 749.3141262,
+              "observed": 693
+            },
+            {
+              "date": "07-11",
+              "lead": 10,
+              "held": 611,
+              "calendar": 3518.04,
+              "recent": 778.7826799,
+              "observed": 1089
+            },
+            {
+              "date": "07-12",
+              "lead": 11,
+              "held": 611,
+              "calendar": 3517.0,
+              "recent": 778.5524568,
+              "observed": 1201
+            },
+            {
+              "date": "07-13",
+              "lead": 12,
+              "held": 611,
+              "calendar": 3403.36,
+              "recent": 753.3961585,
+              "observed": 504
+            },
+            {
+              "date": "07-14",
+              "lead": 13,
+              "held": 611,
+              "calendar": 3069.6,
+              "recent": 679.5122608,
+              "observed": 716
+            },
+            {
+              "date": "07-15",
+              "lead": 14,
+              "held": 611,
+              "calendar": 2721.96,
+              "recent": 602.5557706,
+              "observed": 552
+            }
+          ]
+        },
+        {
+          "year": 2018,
+          "start": "07-09",
+          "total": {
+            "held": 19656.0,
+            "calendar": 34508.36,
+            "recent": 12174.3151347,
+            "observed": 8619.0
+          },
+          "cutoff": "07-06",
+          "recent": 9324,
+          "reference": 26429.08,
+          "scale": 0.3527932,
+          "predictions": [
+            {
+              "date": "07-09",
+              "lead": 1,
+              "held": 1404,
+              "calendar": 3580.64,
+              "recent": 1263.2254834,
+              "observed": 1034
+            },
+            {
+              "date": "07-10",
+              "lead": 2,
+              "held": 1404,
+              "calendar": 3384.92,
+              "recent": 1194.1767962,
+              "observed": 693
+            },
+            {
+              "date": "07-11",
+              "lead": 3,
+              "held": 1404,
+              "calendar": 3518.04,
+              "recent": 1241.1406284,
+              "observed": 1089
+            },
+            {
+              "date": "07-12",
+              "lead": 4,
+              "held": 1404,
+              "calendar": 3517.0,
+              "recent": 1240.7737235,
+              "observed": 1201
+            },
+            {
+              "date": "07-13",
+              "lead": 5,
+              "held": 1404,
+              "calendar": 3403.36,
+              "recent": 1200.682303,
+              "observed": 504
+            },
+            {
+              "date": "07-14",
+              "lead": 6,
+              "held": 1404,
+              "calendar": 3069.6,
+              "recent": 1082.9340408,
+              "observed": 716
+            },
+            {
+              "date": "07-15",
+              "lead": 7,
+              "held": 1404,
+              "calendar": 2721.96,
+              "recent": 960.2890089,
+              "observed": 552
+            },
+            {
+              "date": "07-16",
+              "lead": 8,
+              "held": 1404,
+              "calendar": 2358.68,
+              "recent": 832.1262912,
+              "observed": 287
+            },
+            {
+              "date": "07-17",
+              "lead": 9,
+              "held": 1404,
+              "calendar": 1917.56,
+              "recent": 676.5021499,
+              "observed": 122
+            },
+            {
+              "date": "07-18",
+              "lead": 10,
+              "held": 1404,
+              "calendar": 1651.88,
+              "recent": 582.7720496,
+              "observed": 512
+            },
+            {
+              "date": "07-19",
+              "lead": 11,
+              "held": 1404,
+              "calendar": 1522.72,
+              "recent": 537.2052784,
+              "observed": 396
+            },
+            {
+              "date": "07-20",
+              "lead": 12,
+              "held": 1404,
+              "calendar": 1386.2,
+              "recent": 489.0419492,
+              "observed": 518
+            },
+            {
+              "date": "07-21",
+              "lead": 13,
+              "held": 1404,
+              "calendar": 1257.6,
+              "recent": 443.6727423,
+              "observed": 462
+            },
+            {
+              "date": "07-22",
+              "lead": 14,
+              "held": 1404,
+              "calendar": 1218.2,
+              "recent": 429.7726898,
+              "observed": 533
+            }
+          ]
+        },
+        {
+          "year": 2018,
+          "start": "07-16",
+          "total": {
+            "held": 7056.0,
+            "calendar": 17695.36,
+            "recent": 4450.0331889,
+            "observed": 5330.0
+          },
+          "cutoff": "07-13",
+          "recent": 6337,
+          "reference": 25198.8,
+          "scale": 0.2514802,
+          "predictions": [
+            {
+              "date": "07-16",
+              "lead": 1,
+              "held": 504,
+              "calendar": 2358.68,
+              "recent": 593.1613871,
+              "observed": 287
+            },
+            {
+              "date": "07-17",
+              "lead": 2,
+              "held": 504,
+              "calendar": 1917.56,
+              "recent": 482.2284283,
+              "observed": 122
+            },
+            {
+              "date": "07-18",
+              "lead": 3,
+              "held": 504,
+              "calendar": 1651.88,
+              "recent": 415.415161,
+              "observed": 512
+            },
+            {
+              "date": "07-19",
+              "lead": 4,
+              "held": 504,
+              "calendar": 1522.72,
+              "recent": 382.9339746,
+              "observed": 396
+            },
+            {
+              "date": "07-20",
+              "lead": 5,
+              "held": 504,
+              "calendar": 1386.2,
+              "recent": 348.6018937,
+              "observed": 518
+            },
+            {
+              "date": "07-21",
+              "lead": 6,
+              "held": 504,
+              "calendar": 1257.6,
+              "recent": 316.2615363,
+              "observed": 462
+            },
+            {
+              "date": "07-22",
+              "lead": 7,
+              "held": 504,
+              "calendar": 1218.2,
+              "recent": 306.3532152,
+              "observed": 533
+            },
+            {
+              "date": "07-23",
+              "lead": 8,
+              "held": 504,
+              "calendar": 1134.72,
+              "recent": 285.3596457,
+              "observed": 607
+            },
+            {
+              "date": "07-24",
+              "lead": 9,
+              "held": 504,
+              "calendar": 1053.04,
+              "recent": 264.8187406,
+              "observed": 288
+            },
+            {
+              "date": "07-25",
+              "lead": 10,
+              "held": 504,
+              "calendar": 986.36,
+              "recent": 248.0500389,
+              "observed": 373
+            },
+            {
+              "date": "07-26",
+              "lead": 11,
+              "held": 504,
+              "calendar": 941.48,
+              "recent": 236.7636062,
+              "observed": 559
+            },
+            {
+              "date": "07-27",
+              "lead": 12,
+              "held": 504,
+              "calendar": 801.84,
+              "recent": 201.646907,
+              "observed": 310
+            },
+            {
+              "date": "07-28",
+              "lead": 13,
+              "held": 504,
+              "calendar": 776.44,
+              "recent": 195.2593092,
+              "observed": 190
+            },
+            {
+              "date": "07-29",
+              "lead": 14,
+              "held": 504,
+              "calendar": 688.64,
+              "recent": 173.179345,
+              "observed": 173
+            }
+          ]
+        },
+        {
+          "year": 2019,
+          "start": "06-25",
+          "total": {
+            "held": 1442.0,
+            "calendar": 49852.6,
+            "recent": 1754.0916408,
+            "observed": 8769.0
+          },
+          "cutoff": "06-22",
+          "recent": 480,
+          "reference": 13641.96,
+          "scale": 0.0351856,
+          "predictions": [
+            {
+              "date": "06-25",
+              "lead": 1,
+              "held": 103,
+              "calendar": 2991.84,
+              "recent": 105.2695654,
+              "observed": 414
+            },
+            {
+              "date": "06-26",
+              "lead": 2,
+              "held": 103,
+              "calendar": 2906.8,
+              "recent": 102.2773854,
+              "observed": 1293
+            },
+            {
+              "date": "06-27",
+              "lead": 3,
+              "held": 103,
+              "calendar": 3089.84,
+              "recent": 108.7177502,
+              "observed": 1026
+            },
+            {
+              "date": "06-28",
+              "lead": 4,
+              "held": 103,
+              "calendar": 3246.56,
+              "recent": 114.2320312,
+              "observed": 282
+            },
+            {
+              "date": "06-29",
+              "lead": 5,
+              "held": 103,
+              "calendar": 3393.64,
+              "recent": 119.4071233,
+              "observed": 374
+            },
+            {
+              "date": "06-30",
+              "lead": 6,
+              "held": 103,
+              "calendar": 3393.76,
+              "recent": 119.4113456,
+              "observed": 587
+            },
+            {
+              "date": "07-01",
+              "lead": 7,
+              "held": 103,
+              "calendar": 3346.8,
+              "recent": 117.7590317,
+              "observed": 1441
+            },
+            {
+              "date": "07-02",
+              "lead": 8,
+              "held": 103,
+              "calendar": 3647.8,
+              "recent": 128.3498852,
+              "observed": 404
+            },
+            {
+              "date": "07-03",
+              "lead": 9,
+              "held": 103,
+              "calendar": 3571.0,
+              "recent": 125.6476342,
+              "observed": 737
+            },
+            {
+              "date": "07-04",
+              "lead": 10,
+              "held": 103,
+              "calendar": 3960.56,
+              "recent": 139.3545209,
+              "observed": 467
+            },
+            {
+              "date": "07-05",
+              "lead": 11,
+              "held": 103,
+              "calendar": 4288.52,
+              "recent": 150.8939771,
+              "observed": 126
+            },
+            {
+              "date": "07-06",
+              "lead": 12,
+              "held": 103,
+              "calendar": 4220.64,
+              "recent": 148.5055813,
+              "observed": 240
+            },
+            {
+              "date": "07-07",
+              "lead": 13,
+              "held": 103,
+              "calendar": 3950.2,
+              "recent": 138.9899985,
+              "observed": 457
+            },
+            {
+              "date": "07-08",
+              "lead": 14,
+              "held": 103,
+              "calendar": 3844.64,
+              "recent": 135.2758108,
+              "observed": 921
+            }
+          ]
+        },
+        {
+          "year": 2019,
+          "start": "07-02",
+          "total": {
+            "held": 5236.0,
+            "calendar": 50678.88,
+            "recent": 8233.4361385,
+            "observed": 7374.0
+          },
+          "cutoff": "06-29",
+          "recent": 3522,
+          "reference": 21678.8,
+          "scale": 0.1624629,
+          "predictions": [
+            {
+              "date": "07-02",
+              "lead": 1,
+              "held": 374,
+              "calendar": 3647.8,
+              "recent": 592.6320461,
+              "observed": 404
+            },
+            {
+              "date": "07-03",
+              "lead": 2,
+              "held": 374,
+              "calendar": 3571.0,
+              "recent": 580.1548979,
+              "observed": 737
+            },
+            {
+              "date": "07-04",
+              "lead": 3,
+              "held": 374,
+              "calendar": 3960.56,
+              "recent": 643.4439323,
+              "observed": 467
+            },
+            {
+              "date": "07-05",
+              "lead": 4,
+              "held": 374,
+              "calendar": 4288.52,
+              "recent": 696.7252542,
+              "observed": 126
+            },
+            {
+              "date": "07-06",
+              "lead": 5,
+              "held": 374,
+              "calendar": 4220.64,
+              "recent": 685.6972748,
+              "observed": 240
+            },
+            {
+              "date": "07-07",
+              "lead": 6,
+              "held": 374,
+              "calendar": 3950.2,
+              "recent": 641.760817,
+              "observed": 457
+            },
+            {
+              "date": "07-08",
+              "lead": 7,
+              "held": 374,
+              "calendar": 3844.64,
+              "recent": 624.6112368,
+              "observed": 921
+            },
+            {
+              "date": "07-09",
+              "lead": 8,
+              "held": 374,
+              "calendar": 3580.64,
+              "recent": 581.7210399,
+              "observed": 937
+            },
+            {
+              "date": "07-10",
+              "lead": 9,
+              "held": 374,
+              "calendar": 3384.92,
+              "recent": 549.9238076,
+              "observed": 1139
+            },
+            {
+              "date": "07-11",
+              "lead": 10,
+              "held": 374,
+              "calendar": 3518.04,
+              "recent": 571.5508644,
+              "observed": 266
+            },
+            {
+              "date": "07-12",
+              "lead": 11,
+              "held": 374,
+              "calendar": 3517.0,
+              "recent": 571.3819031,
+              "observed": 133
+            },
+            {
+              "date": "07-13",
+              "lead": 12,
+              "held": 374,
+              "calendar": 3403.36,
+              "recent": 552.9196229,
+              "observed": 325
+            },
+            {
+              "date": "07-14",
+              "lead": 13,
+              "held": 374,
+              "calendar": 3069.6,
+              "recent": 498.6960164,
+              "observed": 580
+            },
+            {
+              "date": "07-15",
+              "lead": 14,
+              "held": 374,
+              "calendar": 2721.96,
+              "recent": 442.2174253,
+              "observed": 642
+            }
+          ]
+        },
+        {
+          "year": 2019,
+          "start": "07-09",
+          "total": {
+            "held": 3360.0,
+            "calendar": 34508.36,
+            "recent": 5225.3978088,
+            "observed": 6462.0
+          },
+          "cutoff": "07-06",
+          "recent": 4002,
+          "reference": 26429.08,
+          "scale": 0.1514241,
+          "predictions": [
+            {
+              "date": "07-09",
+              "lead": 1,
+              "held": 240,
+              "calendar": 3580.64,
+              "recent": 542.1952365,
+              "observed": 937
+            },
+            {
+              "date": "07-10",
+              "lead": 2,
+              "held": 240,
+              "calendar": 3384.92,
+              "recent": 512.558509,
+              "observed": 1139
+            },
+            {
+              "date": "07-11",
+              "lead": 3,
+              "held": 240,
+              "calendar": 3518.04,
+              "recent": 532.716087,
+              "observed": 266
+            },
+            {
+              "date": "07-12",
+              "lead": 4,
+              "held": 240,
+              "calendar": 3517.0,
+              "recent": 532.5586059,
+              "observed": 133
+            },
+            {
+              "date": "07-13",
+              "lead": 5,
+              "held": 240,
+              "calendar": 3403.36,
+              "recent": 515.3507697,
+              "observed": 325
+            },
+            {
+              "date": "07-14",
+              "lead": 6,
+              "held": 240,
+              "calendar": 3069.6,
+              "recent": 464.8114577,
+              "observed": 580
+            },
+            {
+              "date": "07-15",
+              "lead": 7,
+              "held": 240,
+              "calendar": 2721.96,
+              "recent": 412.170379,
+              "observed": 642
+            },
+            {
+              "date": "07-16",
+              "lead": 8,
+              "held": 240,
+              "calendar": 2358.68,
+              "recent": 357.1610272,
+              "observed": 933
+            },
+            {
+              "date": "07-17",
+              "lead": 9,
+              "held": 240,
+              "calendar": 1917.56,
+              "recent": 290.3648224,
+              "observed": 430
+            },
+            {
+              "date": "07-18",
+              "lead": 10,
+              "held": 240,
+              "calendar": 1651.88,
+              "recent": 250.134464,
+              "observed": 133
+            },
+            {
+              "date": "07-19",
+              "lead": 11,
+              "held": 240,
+              "calendar": 1522.72,
+              "recent": 230.5765256,
+              "observed": 106
+            },
+            {
+              "date": "07-20",
+              "lead": 12,
+              "held": 240,
+              "calendar": 1386.2,
+              "recent": 209.9041056,
+              "observed": 200
+            },
+            {
+              "date": "07-21",
+              "lead": 13,
+              "held": 240,
+              "calendar": 1257.6,
+              "recent": 190.4309647,
+              "observed": 311
+            },
+            {
+              "date": "07-22",
+              "lead": 14,
+              "held": 240,
+              "calendar": 1218.2,
+              "recent": 184.4648546,
+              "observed": 327
+            }
+          ]
+        },
+        {
+          "year": 2019,
+          "start": "07-16",
+          "total": {
+            "held": 4550.0,
+            "calendar": 17695.36,
+            "recent": 2933.9180469,
+            "observed": 2980.0
+          },
+          "cutoff": "07-13",
+          "recent": 4178,
+          "reference": 25198.8,
+          "scale": 0.1658015,
+          "predictions": [
+            {
+              "date": "07-16",
+              "lead": 1,
+              "held": 325,
+              "calendar": 2358.68,
+              "recent": 391.0727908,
+              "observed": 933
+            },
+            {
+              "date": "07-17",
+              "lead": 2,
+              "held": 325,
+              "calendar": 1917.56,
+              "recent": 317.9344127,
+              "observed": 430
+            },
+            {
+              "date": "07-18",
+              "lead": 3,
+              "held": 325,
+              "calendar": 1651.88,
+              "recent": 273.884258,
+              "observed": 133
+            },
+            {
+              "date": "07-19",
+              "lead": 4,
+              "held": 325,
+              "calendar": 1522.72,
+              "recent": 252.4693303,
+              "observed": 106
+            },
+            {
+              "date": "07-20",
+              "lead": 5,
+              "held": 325,
+              "calendar": 1386.2,
+              "recent": 229.8341032,
+              "observed": 200
+            },
+            {
+              "date": "07-21",
+              "lead": 6,
+              "held": 325,
+              "calendar": 1257.6,
+              "recent": 208.5120244,
+              "observed": 311
+            },
+            {
+              "date": "07-22",
+              "lead": 7,
+              "held": 325,
+              "calendar": 1218.2,
+              "recent": 201.9794435,
+              "observed": 327
+            },
+            {
+              "date": "07-23",
+              "lead": 8,
+              "held": 325,
+              "calendar": 1134.72,
+              "recent": 188.1383304,
+              "observed": 133
+            },
+            {
+              "date": "07-24",
+              "lead": 9,
+              "held": 325,
+              "calendar": 1053.04,
+              "recent": 174.5956601,
+              "observed": 221
+            },
+            {
+              "date": "07-25",
+              "lead": 10,
+              "held": 325,
+              "calendar": 986.36,
+              "recent": 163.540013,
+              "observed": 52
+            },
+            {
+              "date": "07-26",
+              "lead": 11,
+              "held": 325,
+              "calendar": 941.48,
+              "recent": 156.0988396,
+              "observed": 30
+            },
+            {
+              "date": "07-27",
+              "lead": 12,
+              "held": 325,
+              "calendar": 801.84,
+              "recent": 132.9463117,
+              "observed": 15
+            },
+            {
+              "date": "07-28",
+              "lead": 13,
+              "held": 325,
+              "calendar": 776.44,
+              "recent": 128.7349525,
+              "observed": 52
+            },
+            {
+              "date": "07-29",
+              "lead": 14,
+              "held": 325,
+              "calendar": 688.64,
+              "recent": 114.1775767,
+              "observed": 37
+            }
+          ]
+        }
+      ],
+      "overall": {
+        "n": 224,
+        "dates": 140,
+        "held": {
+          "rmse": 1135.5592726,
+          "bias": -125.0044643,
+          "p10": -1290,
+          "p90": 953,
+          "mae": 738.1919643,
+          "limits": [
+            -5236,
+            3901
+          ],
+          "year_rmse": {
+            "2015": 432.6532346,
+            "2017": 2037.3467953,
+            "2018": 793.6895309,
+            "2019": 435.9651239
+          }
+        },
+        "calendar": {
+          "rmse": 2061.24234,
+          "bias": 1450.5348214,
+          "p10": -367.44,
+          "p90": 3078.36,
+          "mae": 1774.9544643,
+          "limits": [
+            -3505.44,
+            4162.52
+          ],
+          "year_rmse": {
+            "2015": 2134.4865653,
+            "2017": 1297.4074579,
+            "2018": 2128.1332515,
+            "2019": 2495.3215807
+          }
+        },
+        "recent": {
+          "rmse": 779.268807,
+          "bias": -53.582636,
+          "p10": -782.8829816,
+          "p90": 680.3832672,
+          "mae": 502.8455875,
+          "limits": [
+            -2983.7198995,
+            3481.8433566
+          ],
+          "year_rmse": {
+            "2015": 337.260482,
+            "2017": 1325.3729111,
+            "2018": 630.4621206,
+            "2019": 401.495981
+          }
+        }
+      },
+      "daily": {
+        "1": {
+          "n": 16,
+          "dates": 16,
+          "held": {
+            "rmse": 850.0176469,
+            "bias": -395.625,
+            "p10": -1252,
+            "p90": 370,
+            "mae": 582.0,
+            "limits": [
+              -2651,
+              864
+            ],
+            "year_rmse": {
+              "2015": 257.6713022,
+              "2017": 1567.8968397,
+              "2018": 356.5830899,
+              "2019": 488.1326664
+            }
+          },
+          "calendar": {
+            "rmse": 2259.6321547,
+            "bias": 1597.24,
+            "p10": -1196.36,
+            "p90": 2643.64,
+            "mae": 2137.83,
+            "limits": [
+              -2638.2,
+              3243.8
+            ],
+            "year_rmse": {
+              "2015": 2336.8553666,
+              "2017": 1544.1282442,
+              "2018": 2455.870824,
+              "2019": 2558.7542583
+            }
+          },
+          "recent": {
+            "rmse": 534.008599,
+            "bias": -98.8183157,
+            "p10": -541.9272092,
+            "p90": 306.1613871,
+            "mae": 351.4628745,
+            "limits": [
+              -1439.2727273,
+              1247.296584
+            ],
+            "year_rmse": {
+              "2015": 125.7769623,
+              "2017": 953.4839942,
+              "2018": 265.6991835,
+              "2019": 380.9371443
+            }
+          }
+        },
+        "2": {
+          "n": 16,
+          "dates": 16,
+          "held": {
+            "rmse": 1104.9876979,
+            "bias": -540.5625,
+            "p10": -2089,
+            "p90": 711,
+            "mae": 827.8125,
+            "limits": [
+              -2669,
+              1031
+            ],
+            "year_rmse": {
+              "2015": 379.6083508,
+              "2017": 1773.4654634,
+              "2018": 1001.4665496,
+              "2019": 769.2683212
+            }
+          },
+          "calendar": {
+            "rmse": 1933.0204791,
+            "bias": 1252.6325,
+            "p10": -1412.2,
+            "p90": 2691.92,
+            "mae": 1835.4175,
+            "limits": [
+              -1840.0,
+              2834.0
+            ],
+            "year_rmse": {
+              "2015": 2084.5544176,
+              "2017": 1398.8675777,
+              "2018": 2042.2660478,
+              "2019": 2114.9998723
+            }
+          },
+          "recent": {
+            "rmse": 693.0644119,
+            "bias": -336.590504,
+            "p10": -1190.7226146,
+            "p90": 501.1767962,
+            "mae": 559.0024586,
+            "limits": [
+              -1534.4936528,
+              917.8904122
+            ],
+            "year_rmse": {
+              "2015": 283.444819,
+              "2017": 779.0212968,
+              "2018": 878.7979734,
+              "2019": 679.5970072
+            }
+          }
+        },
+        "3": {
+          "n": 16,
+          "dates": 16,
+          "held": {
+            "rmse": 1054.8470564,
+            "bias": -594.3125,
+            "p10": -1881,
+            "p90": 315,
+            "mae": 773.5625,
+            "limits": [
+              -2435,
+              927
+            ],
+            "year_rmse": {
+              "2015": 392.6846699,
+              "2017": 1752.4208969,
+              "2018": 1000.549599,
+              "2019": 473.8454389
+            }
+          },
+          "calendar": {
+            "rmse": 2191.0824291,
+            "bias": 1308.8925,
+            "p10": -1575.16,
+            "p90": 3252.04,
+            "mae": 1944.8375,
+            "limits": [
+              -3505.44,
+              3493.56
+            ],
+            "year_rmse": {
+              "2015": 2183.7147773,
+              "2017": 1927.6979247,
+              "2018": 1839.0078626,
+              "2019": 2708.6508466
+            }
+          },
+          "recent": {
+            "rmse": 877.743305,
+            "bias": -339.2747829,
+            "p10": -1231.2574017,
+            "p90": 514.9123752,
+            "mae": 649.3193576,
+            "limits": [
+              -2203.7174825,
+              1161.7567982
+            ],
+            "year_rmse": {
+              "2015": 345.9652071,
+              "2017": 1399.6189444,
+              "2018": 873.0560499,
+              "2019": 490.7965546
+            }
+          }
+        },
+        "4": {
+          "n": 16,
+          "dates": 16,
+          "held": {
+            "rmse": 571.3735643,
+            "bias": -167.0,
+            "p10": -839,
+            "p90": 248,
+            "mae": 426.0,
+            "limits": [
+              -1384,
+              953
+            ],
+            "year_rmse": {
+              "2015": 511.9836423,
+              "2017": 900.2096978,
+              "2018": 441.732385,
+              "2019": 195.5473089
+            }
+          },
+          "calendar": {
+            "rmse": 2366.1499795,
+            "bias": 1824.825,
+            "p10": -367.44,
+            "p90": 3523.52,
+            "mae": 2029.94,
+            "limits": [
+              -1273.48,
+              4162.52
+            ],
+            "year_rmse": {
+              "2015": 2411.87676,
+              "2017": 767.0884471,
+              "2018": 2468.9377545,
+              "2019": 3145.3831365
+            }
+          },
+          "recent": {
+            "rmse": 599.6767227,
+            "bias": 127.1211287,
+            "p10": -639.1716117,
+            "p90": 570.7252542,
+            "mae": 393.3670845,
+            "limits": [
+              -765.6519532,
+              1913.3713031
+            ],
+            "year_rmse": {
+              "2015": 435.1062778,
+              "2017": 979.7440153,
+              "2018": 394.3214941,
+              "2019": 365.7094993
+            }
+          }
+        },
+        "5": {
+          "n": 16,
+          "dates": 16,
+          "held": {
+            "rmse": 1291.5182926,
+            "bias": 25.375,
+            "p10": -793,
+            "p90": 969,
+            "mae": 761.75,
+            "limits": [
+              -3355,
+              3459
+            ],
+            "year_rmse": {
+              "2015": 415.6798648,
+              "2017": 2458.6933522,
+              "2018": 652.3446175,
+              "2019": 169.0022189
+            }
+          },
+          "calendar": {
+            "rmse": 2483.1778616,
+            "bias": 1974.46,
+            "p10": 84.2,
+            "p90": 3185.64,
+            "mae": 2248.38,
+            "limits": [
+              -2191.36,
+              3980.64
+            ],
+            "year_rmse": {
+              "2015": 2621.8388256,
+              "2017": 1618.5567791,
+              "2018": 2491.8169028,
+              "2019": 2993.6220231
+            }
+          },
+          "recent": {
+            "rmse": 1171.5265305,
+            "bias": 293.474837,
+            "p10": -469.6839235,
+            "p90": 2262.9793228,
+            "mae": 705.1894315,
+            "limits": [
+              -1744.3196315,
+              3481.8433566
+            ],
+            "year_rmse": {
+              "2015": 309.9679466,
+              "2017": 2255.7420993,
+              "2018": 479.8940816,
+              "2019": 274.1291132
+            }
+          }
+        },
+        "6": {
+          "n": 16,
+          "dates": 16,
+          "held": {
+            "rmse": 679.2336214,
+            "bias": -131.4375,
+            "p10": -870,
+            "p90": 688,
+            "mae": 503.3125,
+            "limits": [
+              -1647,
+              1276
+            ],
+            "year_rmse": {
+              "2015": 556.6682136,
+              "2017": 1065.8412171,
+              "2018": 557.0466767,
+              "2019": 298.7226975
+            }
+          },
+          "calendar": {
+            "rmse": 2121.965528,
+            "bias": 1634.4775,
+            "p10": -483.24,
+            "p90": 3199.2,
+            "mae": 1888.1075,
+            "limits": [
+              -1545.8,
+              3493.2
+            ],
+            "year_rmse": {
+              "2015": 2117.5859639,
+              "2017": 1073.7626201,
+              "2018": 2362.2420313,
+              "2019": 2606.4586922
+            }
+          },
+          "recent": {
+            "rmse": 693.0648174,
+            "bias": 44.8769941,
+            "p10": -621.1067402,
+            "p90": 420.2167246,
+            "mae": 420.1692983,
+            "limits": [
+              -782.8829816,
+              2405.3419824
+            ],
+            "year_rmse": {
+              "2015": 387.3108529,
+              "2017": 1227.2743187,
+              "2018": 442.7261466,
+              "2019": 262.9391064
+            }
+          }
+        },
+        "7": {
+          "n": 16,
+          "dates": 16,
+          "held": {
+            "rmse": 872.2391086,
+            "bias": -211.9375,
+            "p10": -1338,
+            "p90": 864,
+            "mae": 641.9375,
+            "limits": [
+              -2251,
+              1426
+            ],
+            "year_rmse": {
+              "2015": 460.4446221,
+              "2017": 1400.6332496,
+              "2018": 553.765519,
+              "2019": 750.1768125
+            }
+          },
+          "calendar": {
+            "rmse": 1900.7676095,
+            "bias": 1419.0875,
+            "p10": -876.36,
+            "p90": 2923.64,
+            "mae": 1670.4075,
+            "limits": [
+              -1134.2,
+              3010.64
+            ],
+            "year_rmse": {
+              "2015": 2104.3395146,
+              "2017": 800.3273035,
+              "2018": 2248.9658852,
+              "2019": 2079.676389
+            }
+          },
+          "recent": {
+            "rmse": 620.2425902,
+            "bias": -102.9421024,
+            "p10": -693.3298118,
+            "p90": 525.8786688,
+            "mae": 473.8110092,
+            "limits": [
+              -1323.2409683,
+              1511.2136117
+            ],
+            "year_rmse": {
+              "2015": 380.2702351,
+              "2017": 893.1676445,
+              "2018": 345.8806173,
+              "2019": 690.518782
+            }
+          }
+        },
+        "8": {
+          "n": 16,
+          "dates": 16,
+          "held": {
+            "rmse": 1226.5789569,
+            "bias": -231.1875,
+            "p10": -1022,
+            "p90": 1117,
+            "mae": 824.1875,
+            "limits": [
+              -4056,
+              1481
+            ],
+            "year_rmse": {
+              "2015": 461.3076522,
+              "2017": 2225.6640582,
+              "2018": 787.6723621,
+              "2019": 480.8021943
+            }
+          },
+          "calendar": {
+            "rmse": 1993.3956181,
+            "bias": 1297.3975,
+            "p10": -1196.36,
+            "p90": 2643.64,
+            "mae": 1776.7175,
+            "limits": [
+              -2638.2,
+              3243.8
+            ],
+            "year_rmse": {
+              "2015": 2010.5684762,
+              "2017": 1534.2671859,
+              "2018": 2088.3902024,
+              "2019": 2266.4442035
+            }
+          },
+          "recent": {
+            "rmse": 796.65068,
+            "bias": -185.7122501,
+            "p10": -927.4751722,
+            "p90": 545.1262912,
+            "mae": 542.3041162,
+            "limits": [
+              -2157.6794214,
+              1735.2495267
+            ],
+            "year_rmse": {
+              "2015": 313.9910679,
+              "2017": 1405.7167723,
+              "2018": 574.2560127,
+              "2019": 366.3457668
+            }
+          }
+        },
+        "9": {
+          "n": 16,
+          "dates": 16,
+          "held": {
+            "rmse": 1195.099682,
+            "bias": -195.125,
+            "p10": -2227,
+            "p90": 1282,
+            "mae": 837.125,
+            "limits": [
+              -3181,
+              1776
+            ],
+            "year_rmse": {
+              "2015": 346.2834821,
+              "2017": 1915.8570536,
+              "2018": 1290.0031977,
+              "2019": 508.4528002
+            }
+          },
+          "calendar": {
+            "rmse": 1731.3993576,
+            "bias": 1134.63,
+            "p10": -1410.08,
+            "p90": 2691.92,
+            "mae": 1540.89,
+            "limits": [
+              -1840.0,
+              2834.0
+            ],
+            "year_rmse": {
+              "2015": 1818.6786963,
+              "2017": 1239.3972125,
+              "2018": 1775.4063761,
+              "2019": 1998.8020138
+            }
+          },
+          "recent": {
+            "rmse": 801.1849941,
+            "bias": -247.762649,
+            "p10": -1369.5961988,
+            "p90": 690.0189406,
+            "mae": 574.6903592,
+            "limits": [
+              -2136.5285487,
+              1314.5864646
+            ],
+            "year_rmse": {
+              "2015": 347.6396195,
+              "2017": 1020.8569624,
+              "2018": 1104.0760306,
+              "2019": 430.8171948
+            }
+          }
+        },
+        "10": {
+          "n": 16,
+          "dates": 16,
+          "held": {
+            "rmse": 1627.114989,
+            "bias": -153.0625,
+            "p10": -2010,
+            "p90": 2005,
+            "mae": 1002.8125,
+            "limits": [
+              -5236,
+              2060
+            ],
+            "year_rmse": {
+              "2015": 435.2180488,
+              "2017": 3012.0941635,
+              "2018": 1127.0990418,
+              "2019": 239.8635029
+            }
+          },
+          "calendar": {
+            "rmse": 2020.6085302,
+            "bias": 1224.2725,
+            "p10": -6.96,
+            "p90": 3252.04,
+            "mae": 1663.3225,
+            "limits": [
+              -3505.44,
+              3493.56
+            ],
+            "year_rmse": {
+              "2015": 1965.6661199,
+              "2017": 1795.9584251,
+              "2018": 1658.8965293,
+              "2019": 2547.5846747
+            }
+          },
+          "recent": {
+            "rmse": 997.1276927,
+            "bias": -197.9802594,
+            "p10": -1898.9682186,
+            "p90": 856.6457629,
+            "mae": 629.8482445,
+            "limits": [
+              -2983.7198995,
+              1149.3188811
+            ],
+            "year_rmse": {
+              "2015": 268.6734615,
+              "2017": 1708.0446165,
+              "2018": 964.7455956,
+              "2019": 238.1567487
+            }
+          }
+        },
+        "11": {
+          "n": 16,
+          "dates": 16,
+          "held": {
+            "rmse": 1214.3805777,
+            "bias": 90.8125,
+            "p10": -667,
+            "p90": 1322,
+            "mae": 745.0625,
+            "limits": [
+              -3332,
+              2813
+            ],
+            "year_rmse": {
+              "2015": 225.8943337,
+              "2017": 2313.8572233,
+              "2018": 673.0672329,
+              "2019": 202.2319213
+            }
+          },
+          "calendar": {
+            "rmse": 2128.0409423,
+            "bias": 1506.3675,
+            "p10": -7.52,
+            "p90": 3523.52,
+            "mae": 1666.4925,
+            "limits": [
+              -1273.48,
+              4162.52
+            ],
+            "year_rmse": {
+              "2015": 2203.8279594,
+              "2017": 744.772304,
+              "2018": 2190.5957009,
+              "2019": 2811.40179
+            }
+          },
+          "recent": {
+            "rmse": 601.8730585,
+            "bias": 52.2343627,
+            "p10": -556.9352047,
+            "p90": 710.5779331,
+            "mae": 402.6326938,
+            "limits": [
+              -708.5580987,
+              1900.9370629
+            ],
+            "year_rmse": {
+              "2015": 294.3921966,
+              "2017": 1076.1903244,
+              "2018": 384.8346093,
+              "2019": 236.7586488
+            }
+          }
+        },
+        "12": {
+          "n": 16,
+          "dates": 16,
+          "held": {
+            "rmse": 1048.7601609,
+            "bias": 377.875,
+            "p10": -582,
+            "p90": 1529,
+            "mae": 666.5,
+            "limits": [
+              -1306,
+              3314
+            ],
+            "year_rmse": {
+              "2015": 482.0658669,
+              "2017": 1871.5120224,
+              "2018": 796.8244788,
+              "2019": 172.3876446
+            }
+          },
+          "calendar": {
+            "rmse": 2104.8631372,
+            "bias": 1679.01,
+            "p10": 84.2,
+            "p90": 3185.64,
+            "mae": 1679.01,
+            "limits": [
+              59.84,
+              3980.64
+            ],
+            "year_rmse": {
+              "2015": 2265.13493,
+              "2017": 1191.6822526,
+              "2018": 2081.7917238,
+              "2019": 2614.764938
+            }
+          },
+          "recent": {
+            "rmse": 951.5141267,
+            "bias": 285.5528667,
+            "p10": -385.3650841,
+            "p90": 2250.9468531,
+            "mae": 557.4397167,
+            "limits": [
+              -1181.241628,
+              2650.6201455
+            ],
+            "year_rmse": {
+              "2015": 362.8597887,
+              "2017": 1761.7434569,
+              "2018": 606.2402966,
+              "2019": 136.3158161
+            }
+          }
+        },
+        "13": {
+          "n": 16,
+          "dates": 16,
+          "held": {
+            "rmse": 1436.365944,
+            "bias": 183.75,
+            "p10": -1163,
+            "p90": 1561,
+            "mae": 923.25,
+            "limits": [
+              -3266,
+              3901
+            ],
+            "year_rmse": {
+              "2015": 659.3934713,
+              "2017": 2720.3142741,
+              "2018": 596.5303848,
+              "2019": 248.6573948
+            }
+          },
+          "calendar": {
+            "rmse": 1824.2897956,
+            "bias": 1295.335,
+            "p10": 66.44,
+            "p90": 3199.2,
+            "mae": 1488.56,
+            "limits": [
+              -1545.8,
+              3493.2
+            ],
+            "year_rmse": {
+              "2015": 1753.079433,
+              "2017": 1046.7518848,
+              "2018": 2046.4117886,
+              "2019": 2226.0626268
+            }
+          },
+          "recent": {
+            "rmse": 734.5452518,
+            "bias": 7.0522049,
+            "p10": -925.1038824,
+            "p90": 680.3832672,
+            "mae": 428.2884932,
+            "limits": [
+              -1025.4446106,
+              2394.4895105
+            ],
+            "year_rmse": {
+              "2015": 483.1851327,
+              "2017": 1348.5967583,
+              "2018": 272.03742,
+              "2019": 179.0012877
+            }
+          }
+        },
+        "14": {
+          "n": 16,
+          "dates": 16,
+          "held": {
+            "rmse": 1249.8094855,
+            "bias": 192.375,
+            "p10": -967,
+            "p90": 1494,
+            "mae": 819.375,
+            "limits": [
+              -2491,
+              3470
+            ],
+            "year_rmse": {
+              "2015": 242.4711323,
+              "2017": 2351.5408778,
+              "2018": 672.0810963,
+              "2019": 455.9224166
+            }
+          },
+          "calendar": {
+            "rmse": 1617.7050721,
+            "bias": 1158.86,
+            "p10": -88.36,
+            "p90": 2923.64,
+            "mae": 1279.45,
+            "limits": [
+              -876.36,
+              3010.64
+            ],
+            "year_rmse": {
+              "2015": 1825.1532142,
+              "2017": 566.4567549,
+              "2018": 1814.5597662,
+              "2019": 1877.0173535
+            }
+          },
+          "recent": {
+            "rmse": 539.0498937,
+            "bias": -51.3884349,
+            "p10": -785.7241892,
+            "p90": 777.8943194,
+            "mae": 352.3130876,
+            "limits": [
+              -862.0862838,
+              1501.5902098
+            ],
+            "year_rmse": {
+              "2015": 230.4959561,
+              "2017": 865.553332,
+              "2018": 434.8576078,
+              "2019": 413.3848766
+            }
+          }
+        }
+      },
+      "bands": {
+        "1-3": {
+          "n": 48,
+          "dates": 48,
+          "held": {
+            "rmse": 1009.32818,
+            "bias": -510.1666667,
+            "p10": -1881,
+            "p90": 382,
+            "mae": 727.7916667,
+            "limits": [
+              -2669,
+              1031
+            ],
+            "year_rmse": {
+              "2015": 348.6632807,
+              "2017": 1700.4371252,
+              "2018": 842.8495813,
+              "2019": 592.8959296
+            }
+          },
+          "calendar": {
+            "rmse": 2132.5530754,
+            "bias": 1386.255,
+            "p10": -1412.2,
+            "p90": 2834.0,
+            "mae": 1972.695,
+            "limits": [
+              -3505.44,
+              3493.56
+            ],
+            "year_rmse": {
+              "2015": 2204.1529252,
+              "2017": 1638.8188656,
+              "2018": 2127.9177642,
+              "2019": 2473.6772373
+            }
+          },
+          "recent": {
+            "rmse": 715.5270255,
+            "bias": -258.2278675,
+            "p10": -1224.9233746,
+            "p90": 501.1767962,
+            "mae": 519.9282302,
+            "limits": [
+              -2203.7174825,
+              1247.296584
+            ],
+            "year_rmse": {
+              "2015": 268.2366705,
+              "2017": 1076.2495215,
+              "2018": 731.461733,
+              "2019": 531.6159196
+            }
+          }
+        },
+        "4-7": {
+          "n": 64,
+          "dates": 64,
+          "held": {
+            "rmse": 896.7506098,
+            "bias": -121.25,
+            "p10": -864,
+            "p90": 864,
+            "mae": 583.25,
+            "limits": [
+              -3355,
+              3459
+            ],
+            "year_rmse": {
+              "2015": 489.08224,
+              "2017": 1577.445839,
+              "2018": 556.245955,
+              "2019": 423.9106628
+            }
+          },
+          "calendar": {
+            "rmse": 2229.377336,
+            "bias": 1713.2125,
+            "p10": -367.44,
+            "p90": 3199.2,
+            "mae": 1959.20875,
+            "limits": [
+              -2191.36,
+              4162.52
+            ],
+            "year_rmse": {
+              "2015": 2323.9838339,
+              "2017": 1118.2174084,
+              "2018": 2394.9342413,
+              "2019": 2737.4207153
+            }
+          },
+          "recent": {
+            "rmse": 805.7801027,
+            "bias": 90.6327143,
+            "p10": -635.63948,
+            "p90": 595.9866829,
+            "mae": 498.1342059,
+            "limits": [
+              -1744.3196315,
+              3481.8433566
+            ],
+            "year_rmse": {
+              "2015": 380.7928405,
+              "2017": 1445.0105059,
+              "2018": 418.7563768,
+              "2019": 434.4086125
+            }
+          }
+        },
+        "8-14": {
+          "n": 112,
+          "dates": 112,
+          "held": {
+            "rmse": 1297.2526636,
+            "bias": 37.9196429,
+            "p10": -967,
+            "p90": 1322,
+            "mae": 831.1875,
+            "limits": [
+              -5236,
+              3901
+            ],
+            "year_rmse": {
+              "2015": 430.8031536,
+              "2017": 2374.9630599,
+              "2018": 882.3975861,
+              "2019": 356.0779409
+            }
+          },
+          "calendar": {
+            "rmse": 1925.6998244,
+            "bias": 1327.9817857,
+            "p10": 59.84,
+            "p90": 3078.36,
+            "mae": 1584.9203571,
+            "limits": [
+              -3505.44,
+              4162.52
+            ],
+            "year_rmse": {
+              "2015": 1985.878243,
+              "2017": 1225.1473994,
+              "2018": 1959.5325169,
+              "2019": 2355.5918626
+            }
+          },
+          "recent": {
+            "rmse": 789.9887127,
+            "bias": -48.2863085,
+            "p10": -708.5580987,
+            "p90": 710.5779331,
+            "mae": 498.216673,
+            "limits": [
+              -2983.7198995,
+              2650.6201455
+            ],
+            "year_rmse": {
+              "2015": 337.3339538,
+              "2017": 1350.4193213,
+              "2018": 682.2461207,
+              "2019": 305.683424
+            }
+          }
+        }
+      },
+      "totals": {
+        "held": {
+          "rmse": 12572.5136483,
+          "bias": -1750.0625,
+          "p10": -13806.0,
+          "p90": 18614.0,
+          "mae": 8741.1875,
+          "limits": [
+            -35871.0,
+            19183.0
+          ]
+        },
+        "calendar": {
+          "rmse": 26900.986438,
+          "bias": 20307.4875,
+          "p10": -8328.12,
+          "p90": 41083.6,
+          "mae": 23503.3025,
+          "limits": [
+            -17238.4,
+            43304.88
+          ]
+        },
+        "recent": {
+          "rmse": 6856.3069287,
+          "bias": -750.1569044,
+          "p10": -10671.3732455,
+          "p90": 8328.5748252,
+          "mae": 5132.4995854,
+          "limits": [
+            -12546.8625388,
+            15582.2717264
+          ]
+        }
+      },
+      "passed": false,
+      "failures": [
+        "2017 week two vs calendar"
+      ]
+    },
+    "7": {
+      "runs": [
+        {
+          "year": 2015,
+          "start": "06-25",
+          "total": {
+            "held": 2996.0,
+            "calendar": 49852.6,
+            "recent": 4685.128739,
+            "observed": 14058.0
+          },
+          "cutoff": "06-18",
+          "recent": 767,
+          "reference": 8161.3433333,
+          "scale": 0.0939796,
+          "predictions": [
+            {
+              "date": "06-25",
+              "lead": 1,
+              "held": 214,
+              "calendar": 2991.84,
+              "recent": 281.1720064,
+              "observed": 561
+            },
+            {
+              "date": "06-26",
+              "lead": 2,
+              "held": 214,
+              "calendar": 2906.8,
+              "recent": 273.1799789,
+              "observed": 832
+            },
+            {
+              "date": "06-27",
+              "lead": 3,
+              "held": 214,
+              "calendar": 3089.84,
+              "recent": 290.3820098,
+              "observed": 1110
+            },
+            {
+              "date": "06-28",
+              "lead": 4,
+              "held": 214,
+              "calendar": 3246.56,
+              "recent": 305.1104969,
+              "observed": 1207
+            },
+            {
+              "date": "06-29",
+              "lead": 5,
+              "held": 214,
+              "calendar": 3393.64,
+              "recent": 318.9330204,
+              "observed": 746
+            },
+            {
+              "date": "06-30",
+              "lead": 6,
+              "held": 214,
+              "calendar": 3393.76,
+              "recent": 318.944298,
+              "observed": 992
+            },
+            {
+              "date": "07-01",
+              "lead": 7,
+              "held": 214,
+              "calendar": 3346.8,
+              "recent": 314.5310147,
+              "observed": 1221
+            },
+            {
+              "date": "07-02",
+              "lead": 8,
+              "held": 214,
+              "calendar": 3647.8,
+              "recent": 342.8188823,
+              "observed": 1161
+            },
+            {
+              "date": "07-03",
+              "lead": 9,
+              "held": 214,
+              "calendar": 3571.0,
+              "recent": 335.601247,
+              "observed": 923
+            },
+            {
+              "date": "07-04",
+              "lead": 10,
+              "held": 214,
+              "calendar": 3960.56,
+              "recent": 372.2119504,
+              "observed": 930
+            },
+            {
+              "date": "07-05",
+              "lead": 11,
+              "held": 214,
+              "calendar": 4288.52,
+              "recent": 403.0335088,
+              "observed": 890
+            },
+            {
+              "date": "07-06",
+              "lead": 12,
+              "held": 214,
+              "calendar": 4220.64,
+              "recent": 396.6541717,
+              "observed": 1035
+            },
+            {
+              "date": "07-07",
+              "lead": 13,
+              "held": 214,
+              "calendar": 3950.2,
+              "recent": 371.2383215,
+              "observed": 1616
+            },
+            {
+              "date": "07-08",
+              "lead": 14,
+              "held": 214,
+              "calendar": 3844.64,
+              "recent": 361.3178321,
+              "observed": 834
+            }
+          ]
+        },
+        {
+          "year": 2015,
+          "start": "07-02",
+          "total": {
+            "held": 7854.0,
+            "calendar": 50678.88,
+            "recent": 9340.0420231,
+            "observed": 13326.0
+          },
+          "cutoff": "06-25",
+          "recent": 3378,
+          "reference": 18328.96,
+          "scale": 0.1842985,
+          "predictions": [
+            {
+              "date": "07-02",
+              "lead": 1,
+              "held": 561,
+              "calendar": 3647.8,
+              "recent": 672.2841012,
+              "observed": 1161
+            },
+            {
+              "date": "07-03",
+              "lead": 2,
+              "held": 561,
+              "calendar": 3571.0,
+              "recent": 658.1299757,
+              "observed": 923
+            },
+            {
+              "date": "07-04",
+              "lead": 3,
+              "held": 561,
+              "calendar": 3960.56,
+              "recent": 729.9253029,
+              "observed": 930
+            },
+            {
+              "date": "07-05",
+              "lead": 4,
+              "held": 561,
+              "calendar": 4288.52,
+              "recent": 790.3678419,
+              "observed": 890
+            },
+            {
+              "date": "07-06",
+              "lead": 5,
+              "held": 561,
+              "calendar": 4220.64,
+              "recent": 777.8576591,
+              "observed": 1035
+            },
+            {
+              "date": "07-07",
+              "lead": 6,
+              "held": 561,
+              "calendar": 3950.2,
+              "recent": 728.0159704,
+              "observed": 1616
+            },
+            {
+              "date": "07-08",
+              "lead": 7,
+              "held": 561,
+              "calendar": 3844.64,
+              "recent": 708.5614197,
+              "observed": 834
+            },
+            {
+              "date": "07-09",
+              "lead": 8,
+              "held": 561,
+              "calendar": 3580.64,
+              "recent": 659.9066134,
+              "observed": 995
+            },
+            {
+              "date": "07-10",
+              "lead": 9,
+              "held": 561,
+              "calendar": 3384.92,
+              "recent": 623.8357092,
+              "observed": 1119
+            },
+            {
+              "date": "07-11",
+              "lead": 10,
+              "held": 561,
+              "calendar": 3518.04,
+              "recent": 648.3695267,
+              "observed": 1315
+            },
+            {
+              "date": "07-12",
+              "lead": 11,
+              "held": 561,
+              "calendar": 3517.0,
+              "recent": 648.1778562,
+              "observed": 824
+            },
+            {
+              "date": "07-13",
+              "lead": 12,
+              "held": 561,
+              "calendar": 3403.36,
+              "recent": 627.2341737,
+              "observed": 325
+            },
+            {
+              "date": "07-14",
+              "lead": 13,
+              "held": 561,
+              "calendar": 3069.6,
+              "recent": 565.7227033,
+              "observed": 611
+            },
+            {
+              "date": "07-15",
+              "lead": 14,
+              "held": 561,
+              "calendar": 2721.96,
+              "recent": 501.6531696,
+              "observed": 748
+            }
+          ]
+        },
+        {
+          "year": 2015,
+          "start": "07-09",
+          "total": {
+            "held": 16254.0,
+            "calendar": 34508.36,
+            "recent": 10894.2058631,
+            "observed": 10691.0
+          },
+          "cutoff": "07-02",
+          "recent": 7269,
+          "reference": 23025.2,
+          "scale": 0.3156976,
+          "predictions": [
+            {
+              "date": "07-09",
+              "lead": 1,
+              "held": 1161,
+              "calendar": 3580.64,
+              "recent": 1130.3993954,
+              "observed": 995
+            },
+            {
+              "date": "07-10",
+              "lead": 2,
+              "held": 1161,
+              "calendar": 3384.92,
+              "recent": 1068.6110644,
+              "observed": 1119
+            },
+            {
+              "date": "07-11",
+              "lead": 3,
+              "held": 1161,
+              "calendar": 3518.04,
+              "recent": 1110.6367267,
+              "observed": 1315
+            },
+            {
+              "date": "07-12",
+              "lead": 4,
+              "held": 1161,
+              "calendar": 3517.0,
+              "recent": 1110.3084012,
+              "observed": 824
+            },
+            {
+              "date": "07-13",
+              "lead": 5,
+              "held": 1161,
+              "calendar": 3403.36,
+              "recent": 1074.4325278,
+              "observed": 325
+            },
+            {
+              "date": "07-14",
+              "lead": 6,
+              "held": 1161,
+              "calendar": 3069.6,
+              "recent": 969.0653024,
+              "observed": 611
+            },
+            {
+              "date": "07-15",
+              "lead": 7,
+              "held": 1161,
+              "calendar": 2721.96,
+              "recent": 859.3161944,
+              "observed": 748
+            },
+            {
+              "date": "07-16",
+              "lead": 8,
+              "held": 1161,
+              "calendar": 2358.68,
+              "recent": 744.6295763,
+              "observed": 608
+            },
+            {
+              "date": "07-17",
+              "lead": 9,
+              "held": 1161,
+              "calendar": 1917.56,
+              "recent": 605.3690582,
+              "observed": 953
+            },
+            {
+              "date": "07-18",
+              "lead": 10,
+              "held": 1161,
+              "calendar": 1651.88,
+              "recent": 521.4945243,
+              "observed": 595
+            },
+            {
+              "date": "07-19",
+              "lead": 11,
+              "held": 1161,
+              "calendar": 1522.72,
+              "recent": 480.7190244,
+              "observed": 969
+            },
+            {
+              "date": "07-20",
+              "lead": 12,
+              "held": 1161,
+              "calendar": 1386.2,
+              "recent": 437.6199903,
+              "observed": 458
+            },
+            {
+              "date": "07-21",
+              "lead": 13,
+              "held": 1161,
+              "calendar": 1257.6,
+              "recent": 397.021281,
+              "observed": 436
+            },
+            {
+              "date": "07-22",
+              "lead": 14,
+              "held": 1161,
+              "calendar": 1218.2,
+              "recent": 384.5827962,
+              "observed": 735
+            }
+          ]
+        },
+        {
+          "year": 2015,
+          "start": "07-16",
+          "total": {
+            "held": 13930.0,
+            "calendar": 17695.36,
+            "recent": 4661.9730408,
+            "observed": 8239.0
+          },
+          "cutoff": "07-09",
+          "recent": 7223,
+          "reference": 27416.2,
+          "scale": 0.2634574,
+          "predictions": [
+            {
+              "date": "07-16",
+              "lead": 1,
+              "held": 995,
+              "calendar": 2358.68,
+              "recent": 621.411634,
+              "observed": 608
+            },
+            {
+              "date": "07-17",
+              "lead": 2,
+              "held": 995,
+              "calendar": 1917.56,
+              "recent": 505.1953181,
+              "observed": 953
+            },
+            {
+              "date": "07-18",
+              "lead": 3,
+              "held": 995,
+              "calendar": 1651.88,
+              "recent": 435.1999635,
+              "observed": 595
+            },
+            {
+              "date": "07-19",
+              "lead": 4,
+              "held": 995,
+              "calendar": 1522.72,
+              "recent": 401.1718094,
+              "observed": 969
+            },
+            {
+              "date": "07-20",
+              "lead": 5,
+              "held": 995,
+              "calendar": 1386.2,
+              "recent": 365.204609,
+              "observed": 458
+            },
+            {
+              "date": "07-21",
+              "lead": 6,
+              "held": 995,
+              "calendar": 1257.6,
+              "recent": 331.3239909,
+              "observed": 436
+            },
+            {
+              "date": "07-22",
+              "lead": 7,
+              "held": 995,
+              "calendar": 1218.2,
+              "recent": 320.9437705,
+              "observed": 735
+            },
+            {
+              "date": "07-23",
+              "lead": 8,
+              "held": 995,
+              "calendar": 1134.72,
+              "recent": 298.9503491,
+              "observed": 650
+            },
+            {
+              "date": "07-24",
+              "lead": 9,
+              "held": 995,
+              "calendar": 1053.04,
+              "recent": 277.4311509,
+              "observed": 661
+            },
+            {
+              "date": "07-25",
+              "lead": 10,
+              "held": 995,
+              "calendar": 986.36,
+              "recent": 259.8638134,
+              "observed": 438
+            },
+            {
+              "date": "07-26",
+              "lead": 11,
+              "held": 995,
+              "calendar": 941.48,
+              "recent": 248.0398465,
+              "observed": 377
+            },
+            {
+              "date": "07-27",
+              "lead": 12,
+              "held": 995,
+              "calendar": 801.84,
+              "recent": 211.2506591,
+              "observed": 609
+            },
+            {
+              "date": "07-28",
+              "lead": 13,
+              "held": 995,
+              "calendar": 776.44,
+              "recent": 204.5588419,
+              "observed": 423
+            },
+            {
+              "date": "07-29",
+              "lead": 14,
+              "held": 995,
+              "calendar": 688.64,
+              "recent": 181.4272846,
+              "observed": 327
+            }
+          ]
+        },
+        {
+          "year": 2017,
+          "start": "06-25",
+          "total": {
+            "held": 27496.0,
+            "calendar": 49852.6,
+            "recent": 60027.0666471,
+            "observed": 67091.0
+          },
+          "cutoff": "06-18",
+          "recent": 9827,
+          "reference": 8161.3433333,
+          "scale": 1.204091,
+          "predictions": [
+            {
+              "date": "06-25",
+              "lead": 1,
+              "held": 1964,
+              "calendar": 2991.84,
+              "recent": 3602.4475971,
+              "observed": 3482
+            },
+            {
+              "date": "06-26",
+              "lead": 2,
+              "held": 1964,
+              "calendar": 2906.8,
+              "recent": 3500.051699,
+              "observed": 4319
+            },
+            {
+              "date": "06-27",
+              "lead": 3,
+              "held": 1964,
+              "calendar": 3089.84,
+              "recent": 3720.4485144,
+              "observed": 4665
+            },
+            {
+              "date": "06-28",
+              "lead": 4,
+              "held": 1964,
+              "calendar": 3246.56,
+              "recent": 3909.1536549,
+              "observed": 3614
+            },
+            {
+              "date": "06-29",
+              "lead": 5,
+              "held": 1964,
+              "calendar": 3393.64,
+              "recent": 4086.2513581,
+              "observed": 5585
+            },
+            {
+              "date": "06-30",
+              "lead": 6,
+              "held": 1964,
+              "calendar": 3393.76,
+              "recent": 4086.395849,
+              "observed": 3877
+            },
+            {
+              "date": "07-01",
+              "lead": 7,
+              "held": 1964,
+              "calendar": 3346.8,
+              "recent": 4029.851736,
+              "observed": 4481
+            },
+            {
+              "date": "07-02",
+              "lead": 8,
+              "held": 1964,
+              "calendar": 3647.8,
+              "recent": 4392.283125,
+              "observed": 6286
+            },
+            {
+              "date": "07-03",
+              "lead": 9,
+              "held": 1964,
+              "calendar": 3571.0,
+              "recent": 4299.8089367,
+              "observed": 5411
+            },
+            {
+              "date": "07-04",
+              "lead": 10,
+              "held": 1964,
+              "calendar": 3960.56,
+              "recent": 4768.874624,
+              "observed": 7466
+            },
+            {
+              "date": "07-05",
+              "lead": 11,
+              "held": 1964,
+              "calendar": 4288.52,
+              "recent": 5163.7683061,
+              "observed": 5562
+            },
+            {
+              "date": "07-06",
+              "lead": 12,
+              "held": 1964,
+              "calendar": 4220.64,
+              "recent": 5082.0346095,
+              "observed": 2126
+            },
+            {
+              "date": "07-07",
+              "lead": 13,
+              "held": 1964,
+              "calendar": 3950.2,
+              "recent": 4756.4002413,
+              "observed": 5496
+            },
+            {
+              "date": "07-08",
+              "lead": 14,
+              "held": 1964,
+              "calendar": 3844.64,
+              "recent": 4629.2963961,
+              "observed": 4721
+            }
+          ]
+        },
+        {
+          "year": 2017,
+          "start": "07-02",
+          "total": {
+            "held": 48748.0,
+            "calendar": 50678.88,
+            "recent": 55113.9898303,
+            "observed": 59007.0
+          },
+          "cutoff": "06-25",
+          "recent": 19933,
+          "reference": 18328.96,
+          "scale": 1.087514,
+          "predictions": [
+            {
+              "date": "07-02",
+              "lead": 1,
+              "held": 3482,
+              "calendar": 3647.8,
+              "recent": 3967.0334487,
+              "observed": 6286
+            },
+            {
+              "date": "07-03",
+              "lead": 2,
+              "held": 3482,
+              "calendar": 3571.0,
+              "recent": 3883.512376,
+              "observed": 5411
+            },
+            {
+              "date": "07-04",
+              "lead": 3,
+              "held": 3482,
+              "calendar": 3960.56,
+              "recent": 4307.164317,
+              "observed": 7466
+            },
+            {
+              "date": "07-05",
+              "lead": 4,
+              "held": 3482,
+              "calendar": 4288.52,
+              "recent": 4663.8253976,
+              "observed": 5562
+            },
+            {
+              "date": "07-06",
+              "lead": 5,
+              "held": 3482,
+              "calendar": 4220.64,
+              "recent": 4590.0049495,
+              "observed": 2126
+            },
+            {
+              "date": "07-07",
+              "lead": 6,
+              "held": 3482,
+              "calendar": 3950.2,
+              "recent": 4295.8976723,
+              "observed": 5496
+            },
+            {
+              "date": "07-08",
+              "lead": 7,
+              "held": 3482,
+              "calendar": 3844.64,
+              "recent": 4181.099698,
+              "observed": 4721
+            },
+            {
+              "date": "07-09",
+              "lead": 8,
+              "held": 3482,
+              "calendar": 3580.64,
+              "recent": 3893.9960107,
+              "observed": 4777
+            },
+            {
+              "date": "07-10",
+              "lead": 9,
+              "held": 3482,
+              "calendar": 3384.92,
+              "recent": 3681.1477771,
+              "observed": 4795
+            },
+            {
+              "date": "07-11",
+              "lead": 10,
+              "held": 3482,
+              "calendar": 3518.04,
+              "recent": 3825.9176364,
+              "observed": 3525
+            },
+            {
+              "date": "07-12",
+              "lead": 11,
+              "held": 3482,
+              "calendar": 3517.0,
+              "recent": 3824.7866218,
+              "observed": 2772
+            },
+            {
+              "date": "07-13",
+              "lead": 12,
+              "held": 3482,
+              "calendar": 3403.36,
+              "recent": 3701.2015346,
+              "observed": 2271
+            },
+            {
+              "date": "07-14",
+              "lead": 13,
+              "held": 3482,
+              "calendar": 3069.6,
+              "recent": 3338.232873,
+              "observed": 1684
+            },
+            {
+              "date": "07-15",
+              "lead": 14,
+              "held": 3482,
+              "calendar": 2721.96,
+              "recent": 2960.1695175,
+              "observed": 2115
+            }
+          ]
+        },
+        {
+          "year": 2017,
+          "start": "07-09",
+          "total": {
+            "held": 88004.0,
+            "calendar": 34508.36,
+            "recent": 49198.5274273,
+            "observed": 30390.0
+          },
+          "cutoff": "07-02",
+          "recent": 32827,
+          "reference": 23025.2,
+          "scale": 1.4256988,
+          "predictions": [
+            {
+              "date": "07-09",
+              "lead": 1,
+              "held": 6286,
+              "calendar": 3580.64,
+              "recent": 5104.9141497,
+              "observed": 4777
+            },
+            {
+              "date": "07-10",
+              "lead": 2,
+              "held": 6286,
+              "calendar": 3384.92,
+              "recent": 4825.8763807,
+              "observed": 4795
+            },
+            {
+              "date": "07-11",
+              "lead": 3,
+              "held": 6286,
+              "calendar": 3518.04,
+              "recent": 5015.6654049,
+              "observed": 3525
+            },
+            {
+              "date": "07-12",
+              "lead": 4,
+              "held": 6286,
+              "calendar": 3517.0,
+              "recent": 5014.1826781,
+              "observed": 2772
+            },
+            {
+              "date": "07-13",
+              "lead": 5,
+              "held": 6286,
+              "calendar": 3403.36,
+              "recent": 4852.1662665,
+              "observed": 2271
+            },
+            {
+              "date": "07-14",
+              "lead": 6,
+              "held": 6286,
+              "calendar": 3069.6,
+              "recent": 4376.3250352,
+              "observed": 1684
+            },
+            {
+              "date": "07-15",
+              "lead": 7,
+              "held": 6286,
+              "calendar": 2721.96,
+              "recent": 3880.6951045,
+              "observed": 2115
+            },
+            {
+              "date": "07-16",
+              "lead": 8,
+              "held": 6286,
+              "calendar": 2358.68,
+              "recent": 3362.7672446,
+              "observed": 1407
+            },
+            {
+              "date": "07-17",
+              "lead": 9,
+              "held": 6286,
+              "calendar": 1917.56,
+              "recent": 2733.8629901,
+              "observed": 1240
+            },
+            {
+              "date": "07-18",
+              "lead": 10,
+              "held": 6286,
+              "calendar": 1651.88,
+              "recent": 2355.083333,
+              "observed": 1344
+            },
+            {
+              "date": "07-19",
+              "lead": 11,
+              "held": 6286,
+              "calendar": 1522.72,
+              "recent": 2170.9400761,
+              "observed": 1318
+            },
+            {
+              "date": "07-20",
+              "lead": 12,
+              "held": 6286,
+              "calendar": 1386.2,
+              "recent": 1976.303676,
+              "observed": 1302
+            },
+            {
+              "date": "07-21",
+              "lead": 13,
+              "held": 6286,
+              "calendar": 1257.6,
+              "recent": 1792.9588103,
+              "observed": 995
+            },
+            {
+              "date": "07-22",
+              "lead": 14,
+              "held": 6286,
+              "calendar": 1218.2,
+              "recent": 1736.7862776,
+              "observed": 845
+            }
+          ]
+        },
+        {
+          "year": 2017,
+          "start": "07-16",
+          "total": {
+            "held": 66878.0,
+            "calendar": 17695.36,
+            "recent": 22951.0036489,
+            "observed": 13180.0
+          },
+          "cutoff": "07-09",
+          "recent": 35559,
+          "reference": 27416.2,
+          "scale": 1.2970069,
+          "predictions": [
+            {
+              "date": "07-16",
+              "lead": 1,
+              "held": 4777,
+              "calendar": 2358.68,
+              "recent": 3059.2241857,
+              "observed": 1407
+            },
+            {
+              "date": "07-17",
+              "lead": 2,
+              "held": 4777,
+              "calendar": 1917.56,
+              "recent": 2487.0885112,
+              "observed": 1240
+            },
+            {
+              "date": "07-18",
+              "lead": 3,
+              "held": 4777,
+              "calendar": 1651.88,
+              "recent": 2142.4997235,
+              "observed": 1344
+            },
+            {
+              "date": "07-19",
+              "lead": 4,
+              "held": 4777,
+              "calendar": 1522.72,
+              "recent": 1974.978315,
+              "observed": 1318
+            },
+            {
+              "date": "07-20",
+              "lead": 5,
+              "held": 4777,
+              "calendar": 1386.2,
+              "recent": 1797.9109359,
+              "observed": 1302
+            },
+            {
+              "date": "07-21",
+              "lead": 6,
+              "held": 4777,
+              "calendar": 1257.6,
+              "recent": 1631.1158512,
+              "observed": 995
+            },
+            {
+              "date": "07-22",
+              "lead": 7,
+              "held": 4777,
+              "calendar": 1218.2,
+              "recent": 1580.0137802,
+              "observed": 845
+            },
+            {
+              "date": "07-23",
+              "lead": 8,
+              "held": 4777,
+              "calendar": 1134.72,
+              "recent": 1471.7396459,
+              "observed": 790
+            },
+            {
+              "date": "07-24",
+              "lead": 9,
+              "held": 4777,
+              "calendar": 1053.04,
+              "recent": 1365.800124,
+              "observed": 495
+            },
+            {
+              "date": "07-25",
+              "lead": 10,
+              "held": 4777,
+              "calendar": 986.36,
+              "recent": 1279.3157053,
+              "observed": 266
+            },
+            {
+              "date": "07-26",
+              "lead": 11,
+              "held": 4777,
+              "calendar": 941.48,
+              "recent": 1221.1060366,
+              "observed": 949
+            },
+            {
+              "date": "07-27",
+              "lead": 12,
+              "held": 4777,
+              "calendar": 801.84,
+              "recent": 1039.991996,
+              "observed": 742
+            },
+            {
+              "date": "07-28",
+              "lead": 13,
+              "held": 4777,
+              "calendar": 776.44,
+              "recent": 1007.0480212,
+              "observed": 710
+            },
+            {
+              "date": "07-29",
+              "lead": 14,
+              "held": 4777,
+              "calendar": 688.64,
+              "recent": 893.1708173,
+              "observed": 777
+            }
+          ]
+        },
+        {
+          "year": 2018,
+          "start": "06-25",
+          "total": {
+            "held": 1092.0,
+            "calendar": 49852.6,
+            "recent": 1759.2139203,
+            "observed": 15178.0
+          },
+          "cutoff": "06-18",
+          "recent": 288,
+          "reference": 8161.3433333,
+          "scale": 0.0352883,
+          "predictions": [
+            {
+              "date": "06-25",
+              "lead": 1,
+              "held": 78,
+              "calendar": 2991.84,
+              "recent": 105.5769724,
+              "observed": 354
+            },
+            {
+              "date": "06-26",
+              "lead": 2,
+              "held": 78,
+              "calendar": 2906.8,
+              "recent": 102.5760547,
+              "observed": 748
+            },
+            {
+              "date": "06-27",
+              "lead": 3,
+              "held": 78,
+              "calendar": 3089.84,
+              "recent": 109.0352266,
+              "observed": 1388
+            },
+            {
+              "date": "06-28",
+              "lead": 4,
+              "held": 78,
+              "calendar": 3246.56,
+              "recent": 114.5656103,
+              "observed": 937
+            },
+            {
+              "date": "06-29",
+              "lead": 5,
+              "held": 78,
+              "calendar": 3393.64,
+              "recent": 119.7558147,
+              "observed": 611
+            },
+            {
+              "date": "06-30",
+              "lead": 6,
+              "held": 78,
+              "calendar": 3393.76,
+              "recent": 119.7600493,
+              "observed": 962
+            },
+            {
+              "date": "07-01",
+              "lead": 7,
+              "held": 78,
+              "calendar": 3346.8,
+              "recent": 118.1029103,
+              "observed": 640
+            },
+            {
+              "date": "07-02",
+              "lead": 8,
+              "held": 78,
+              "calendar": 3647.8,
+              "recent": 128.7246912,
+              "observed": 1120
+            },
+            {
+              "date": "07-03",
+              "lead": 9,
+              "held": 78,
+              "calendar": 3571.0,
+              "recent": 126.0145491,
+              "observed": 2325
+            },
+            {
+              "date": "07-04",
+              "lead": 10,
+              "held": 78,
+              "calendar": 3960.56,
+              "recent": 139.7614625,
+              "observed": 2108
+            },
+            {
+              "date": "07-05",
+              "lead": 11,
+              "held": 78,
+              "calendar": 4288.52,
+              "recent": 151.3346161,
+              "observed": 765
+            },
+            {
+              "date": "07-06",
+              "lead": 12,
+              "held": 78,
+              "calendar": 4220.64,
+              "recent": 148.9392457,
+              "observed": 1404
+            },
+            {
+              "date": "07-07",
+              "lead": 13,
+              "held": 78,
+              "calendar": 3950.2,
+              "recent": 139.3958756,
+              "observed": 751
+            },
+            {
+              "date": "07-08",
+              "lead": 14,
+              "held": 78,
+              "calendar": 3844.64,
+              "recent": 135.6708418,
+              "observed": 1065
+            }
+          ]
+        },
+        {
+          "year": 2018,
+          "start": "07-02",
+          "total": {
+            "held": 4956.0,
+            "calendar": 50678.88,
+            "recent": 4653.4312389,
+            "observed": 15327.0
+          },
+          "cutoff": "06-25",
+          "recent": 1683,
+          "reference": 18328.96,
+          "scale": 0.0918219,
+          "predictions": [
+            {
+              "date": "07-02",
+              "lead": 1,
+              "held": 354,
+              "calendar": 3647.8,
+              "recent": 334.9479403,
+              "observed": 1120
+            },
+            {
+              "date": "07-03",
+              "lead": 2,
+              "held": 354,
+              "calendar": 3571.0,
+              "recent": 327.8960181,
+              "observed": 2325
+            },
+            {
+              "date": "07-04",
+              "lead": 3,
+              "held": 354,
+              "calendar": 3960.56,
+              "recent": 363.6661589,
+              "observed": 2108
+            },
+            {
+              "date": "07-05",
+              "lead": 4,
+              "held": 354,
+              "calendar": 4288.52,
+              "recent": 393.7800704,
+              "observed": 765
+            },
+            {
+              "date": "07-06",
+              "lead": 5,
+              "held": 354,
+              "calendar": 4220.64,
+              "recent": 387.5471996,
+              "observed": 1404
+            },
+            {
+              "date": "07-07",
+              "lead": 6,
+              "held": 354,
+              "calendar": 3950.2,
+              "recent": 362.714884,
+              "observed": 751
+            },
+            {
+              "date": "07-08",
+              "lead": 7,
+              "held": 354,
+              "calendar": 3844.64,
+              "recent": 353.0221638,
+              "observed": 1065
+            },
+            {
+              "date": "07-09",
+              "lead": 8,
+              "held": 354,
+              "calendar": 3580.64,
+              "recent": 328.7811813,
+              "observed": 1034
+            },
+            {
+              "date": "07-10",
+              "lead": 9,
+              "held": 354,
+              "calendar": 3384.92,
+              "recent": 310.8097983,
+              "observed": 693
+            },
+            {
+              "date": "07-11",
+              "lead": 10,
+              "held": 354,
+              "calendar": 3518.04,
+              "recent": 323.0331301,
+              "observed": 1089
+            },
+            {
+              "date": "07-12",
+              "lead": 11,
+              "held": 354,
+              "calendar": 3517.0,
+              "recent": 322.9376353,
+              "observed": 1201
+            },
+            {
+              "date": "07-13",
+              "lead": 12,
+              "held": 354,
+              "calendar": 3403.36,
+              "recent": 312.5029942,
+              "observed": 504
+            },
+            {
+              "date": "07-14",
+              "lead": 13,
+              "held": 354,
+              "calendar": 3069.6,
+              "recent": 281.8565156,
+              "observed": 716
+            },
+            {
+              "date": "07-15",
+              "lead": 14,
+              "held": 354,
+              "calendar": 2721.96,
+              "recent": 249.935549,
+              "observed": 552
+            }
+          ]
+        },
+        {
+          "year": 2018,
+          "start": "07-09",
+          "total": {
+            "held": 15680.0,
+            "calendar": 34508.36,
+            "recent": 9600.8092942,
+            "observed": 8619.0
+          },
+          "cutoff": "07-02",
+          "recent": 6406,
+          "reference": 23025.2,
+          "scale": 0.2782169,
+          "predictions": [
+            {
+              "date": "07-09",
+              "lead": 1,
+              "held": 1120,
+              "calendar": 3580.64,
+              "recent": 996.1945972,
+              "observed": 1034
+            },
+            {
+              "date": "07-10",
+              "lead": 2,
+              "held": 1120,
+              "calendar": 3384.92,
+              "recent": 941.7419836,
+              "observed": 693
+            },
+            {
+              "date": "07-11",
+              "lead": 3,
+              "held": 1120,
+              "calendar": 3518.04,
+              "recent": 978.7782186,
+              "observed": 1089
+            },
+            {
+              "date": "07-12",
+              "lead": 4,
+              "held": 1120,
+              "calendar": 3517.0,
+              "recent": 978.4888731,
+              "observed": 1201
+            },
+            {
+              "date": "07-13",
+              "lead": 5,
+              "held": 1120,
+              "calendar": 3403.36,
+              "recent": 946.8723034,
+              "observed": 504
+            },
+            {
+              "date": "07-14",
+              "lead": 6,
+              "held": 1120,
+              "calendar": 3069.6,
+              "recent": 854.0146275,
+              "observed": 716
+            },
+            {
+              "date": "07-15",
+              "lead": 7,
+              "held": 1120,
+              "calendar": 2721.96,
+              "recent": 757.2953008,
+              "observed": 552
+            },
+            {
+              "date": "07-16",
+              "lead": 8,
+              "held": 1120,
+              "calendar": 2358.68,
+              "recent": 656.2246617,
+              "observed": 287
+            },
+            {
+              "date": "07-17",
+              "lead": 9,
+              "held": 1120,
+              "calendar": 1917.56,
+              "recent": 533.4976183,
+              "observed": 122
+            },
+            {
+              "date": "07-18",
+              "lead": 10,
+              "held": 1120,
+              "calendar": 1651.88,
+              "recent": 459.5809496,
+              "observed": 512
+            },
+            {
+              "date": "07-19",
+              "lead": 11,
+              "held": 1120,
+              "calendar": 1522.72,
+              "recent": 423.6464535,
+              "observed": 396
+            },
+            {
+              "date": "07-20",
+              "lead": 12,
+              "held": 1120,
+              "calendar": 1386.2,
+              "recent": 385.6642809,
+              "observed": 518
+            },
+            {
+              "date": "07-21",
+              "lead": 13,
+              "held": 1120,
+              "calendar": 1257.6,
+              "recent": 349.8855862,
+              "observed": 462
+            },
+            {
+              "date": "07-22",
+              "lead": 14,
+              "held": 1120,
+              "calendar": 1218.2,
+              "recent": 338.92384,
+              "observed": 533
+            }
+          ]
+        },
+        {
+          "year": 2018,
+          "start": "07-16",
+          "total": {
+            "held": 14476.0,
+            "calendar": 17695.36,
+            "recent": 6100.6464324,
+            "observed": 5330.0
+          },
+          "cutoff": "07-09",
+          "recent": 9452,
+          "reference": 27416.2,
+          "scale": 0.3447597,
+          "predictions": [
+            {
+              "date": "07-16",
+              "lead": 1,
+              "held": 1034,
+              "calendar": 2358.68,
+              "recent": 813.1777329,
+              "observed": 287
+            },
+            {
+              "date": "07-17",
+              "lead": 2,
+              "held": 1034,
+              "calendar": 1917.56,
+              "recent": 661.0973483,
+              "observed": 122
+            },
+            {
+              "date": "07-18",
+              "lead": 3,
+              "held": 1034,
+              "calendar": 1651.88,
+              "recent": 569.5015998,
+              "observed": 512
+            },
+            {
+              "date": "07-19",
+              "lead": 4,
+              "held": 1034,
+              "calendar": 1522.72,
+              "recent": 524.9724411,
+              "observed": 396
+            },
+            {
+              "date": "07-20",
+              "lead": 5,
+              "held": 1034,
+              "calendar": 1386.2,
+              "recent": 477.9058513,
+              "observed": 518
+            },
+            {
+              "date": "07-21",
+              "lead": 6,
+              "held": 1034,
+              "calendar": 1257.6,
+              "recent": 433.569758,
+              "observed": 462
+            },
+            {
+              "date": "07-22",
+              "lead": 7,
+              "held": 1034,
+              "calendar": 1218.2,
+              "recent": 419.9862271,
+              "observed": 533
+            },
+            {
+              "date": "07-23",
+              "lead": 8,
+              "held": 1034,
+              "calendar": 1134.72,
+              "recent": 391.2056901,
+              "observed": 607
+            },
+            {
+              "date": "07-24",
+              "lead": 9,
+              "held": 1034,
+              "calendar": 1053.04,
+              "recent": 363.0457204,
+              "observed": 288
+            },
+            {
+              "date": "07-25",
+              "lead": 10,
+              "held": 1034,
+              "calendar": 986.36,
+              "recent": 340.0571458,
+              "observed": 373
+            },
+            {
+              "date": "07-26",
+              "lead": 11,
+              "held": 1034,
+              "calendar": 941.48,
+              "recent": 324.5843319,
+              "observed": 559
+            },
+            {
+              "date": "07-27",
+              "lead": 12,
+              "held": 1034,
+              "calendar": 801.84,
+              "recent": 276.4420919,
+              "observed": 310
+            },
+            {
+              "date": "07-28",
+              "lead": 13,
+              "held": 1034,
+              "calendar": 776.44,
+              "recent": 267.6851963,
+              "observed": 190
+            },
+            {
+              "date": "07-29",
+              "lead": 14,
+              "held": 1034,
+              "calendar": 688.64,
+              "recent": 237.4152975,
+              "observed": 173
+            }
+          ]
+        },
+        {
+          "year": 2019,
+          "start": "06-25",
+          "total": {
+            "held": 826.0,
+            "calendar": 49852.6,
+            "recent": 989.5578301,
+            "observed": 8769.0
+          },
+          "cutoff": "06-18",
+          "recent": 162,
+          "reference": 8161.3433333,
+          "scale": 0.0198497,
+          "predictions": [
+            {
+              "date": "06-25",
+              "lead": 1,
+              "held": 59,
+              "calendar": 2991.84,
+              "recent": 59.387047,
+              "observed": 414
+            },
+            {
+              "date": "06-26",
+              "lead": 2,
+              "held": 59,
+              "calendar": 2906.8,
+              "recent": 57.6990308,
+              "observed": 1293
+            },
+            {
+              "date": "06-27",
+              "lead": 3,
+              "held": 59,
+              "calendar": 3089.84,
+              "recent": 61.332315,
+              "observed": 1026
+            },
+            {
+              "date": "06-28",
+              "lead": 4,
+              "held": 59,
+              "calendar": 3246.56,
+              "recent": 64.4431558,
+              "observed": 282
+            },
+            {
+              "date": "06-29",
+              "lead": 5,
+              "held": 59,
+              "calendar": 3393.64,
+              "recent": 67.3626458,
+              "observed": 374
+            },
+            {
+              "date": "06-30",
+              "lead": 6,
+              "held": 59,
+              "calendar": 3393.76,
+              "recent": 67.3650277,
+              "observed": 587
+            },
+            {
+              "date": "07-01",
+              "lead": 7,
+              "held": 59,
+              "calendar": 3346.8,
+              "recent": 66.4328871,
+              "observed": 1441
+            },
+            {
+              "date": "07-02",
+              "lead": 8,
+              "held": 59,
+              "calendar": 3647.8,
+              "recent": 72.4076388,
+              "observed": 404
+            },
+            {
+              "date": "07-03",
+              "lead": 9,
+              "held": 59,
+              "calendar": 3571.0,
+              "recent": 70.8831839,
+              "observed": 737
+            },
+            {
+              "date": "07-04",
+              "lead": 10,
+              "held": 59,
+              "calendar": 3960.56,
+              "recent": 78.6158226,
+              "observed": 467
+            },
+            {
+              "date": "07-05",
+              "lead": 11,
+              "held": 59,
+              "calendar": 4288.52,
+              "recent": 85.1257215,
+              "observed": 126
+            },
+            {
+              "date": "07-06",
+              "lead": 12,
+              "held": 59,
+              "calendar": 4220.64,
+              "recent": 83.7783257,
+              "observed": 240
+            },
+            {
+              "date": "07-07",
+              "lead": 13,
+              "held": 59,
+              "calendar": 3950.2,
+              "recent": 78.41018,
+              "observed": 457
+            },
+            {
+              "date": "07-08",
+              "lead": 14,
+              "held": 59,
+              "calendar": 3844.64,
+              "recent": 76.3148485,
+              "observed": 921
+            }
+          ]
+        },
+        {
+          "year": 2019,
+          "start": "07-02",
+          "total": {
+            "held": 5796.0,
+            "calendar": 50678.88,
+            "recent": 2657.1285921,
+            "observed": 7374.0
+          },
+          "cutoff": "06-25",
+          "recent": 961,
+          "reference": 18328.96,
+          "scale": 0.0524307,
+          "predictions": [
+            {
+              "date": "07-02",
+              "lead": 1,
+              "held": 414,
+              "calendar": 3647.8,
+              "recent": 191.256667,
+              "observed": 404
+            },
+            {
+              "date": "07-03",
+              "lead": 2,
+              "held": 414,
+              "calendar": 3571.0,
+              "recent": 187.2299901,
+              "observed": 737
+            },
+            {
+              "date": "07-04",
+              "lead": 3,
+              "held": 414,
+              "calendar": 3960.56,
+              "recent": 207.6548893,
+              "observed": 467
+            },
+            {
+              "date": "07-05",
+              "lead": 4,
+              "held": 414,
+              "calendar": 4288.52,
+              "recent": 224.8500581,
+              "observed": 126
+            },
+            {
+              "date": "07-06",
+              "lead": 5,
+              "held": 414,
+              "calendar": 4220.64,
+              "recent": 221.2910629,
+              "observed": 240
+            },
+            {
+              "date": "07-07",
+              "lead": 6,
+              "held": 414,
+              "calendar": 3950.2,
+              "recent": 207.1117074,
+              "observed": 457
+            },
+            {
+              "date": "07-08",
+              "lead": 7,
+              "held": 414,
+              "calendar": 3844.64,
+              "recent": 201.5771239,
+              "observed": 921
+            },
+            {
+              "date": "07-09",
+              "lead": 8,
+              "held": 414,
+              "calendar": 3580.64,
+              "recent": 187.735422,
+              "observed": 937
+            },
+            {
+              "date": "07-10",
+              "lead": 9,
+              "held": 414,
+              "calendar": 3384.92,
+              "recent": 177.4736875,
+              "observed": 1139
+            },
+            {
+              "date": "07-11",
+              "lead": 10,
+              "held": 414,
+              "calendar": 3518.04,
+              "recent": 184.4532609,
+              "observed": 266
+            },
+            {
+              "date": "07-12",
+              "lead": 11,
+              "held": 414,
+              "calendar": 3517.0,
+              "recent": 184.3987329,
+              "observed": 133
+            },
+            {
+              "date": "07-13",
+              "lead": 12,
+              "held": 414,
+              "calendar": 3403.36,
+              "recent": 178.4405094,
+              "observed": 325
+            },
+            {
+              "date": "07-14",
+              "lead": 13,
+              "held": 414,
+              "calendar": 3069.6,
+              "recent": 160.9412427,
+              "observed": 580
+            },
+            {
+              "date": "07-15",
+              "lead": 14,
+              "held": 414,
+              "calendar": 2721.96,
+              "recent": 142.714238,
+              "observed": 642
+            }
+          ]
+        },
+        {
+          "year": 2019,
+          "start": "07-09",
+          "total": {
+            "held": 5656.0,
+            "calendar": 34508.36,
+            "recent": 8103.5866147,
+            "observed": 6462.0
+          },
+          "cutoff": "07-02",
+          "recent": 5407,
+          "reference": 23025.2,
+          "scale": 0.2348297,
+          "predictions": [
+            {
+              "date": "07-09",
+              "lead": 1,
+              "held": 404,
+              "calendar": 3580.64,
+              "recent": 840.8404913,
+              "observed": 937
+            },
+            {
+              "date": "07-10",
+              "lead": 2,
+              "held": 404,
+              "calendar": 3384.92,
+              "recent": 794.8796293,
+              "observed": 1139
+            },
+            {
+              "date": "07-11",
+              "lead": 3,
+              "held": 404,
+              "calendar": 3518.04,
+              "recent": 826.1401543,
+              "observed": 266
+            },
+            {
+              "date": "07-12",
+              "lead": 4,
+              "held": 404,
+              "calendar": 3517.0,
+              "recent": 825.8959314,
+              "observed": 133
+            },
+            {
+              "date": "07-13",
+              "lead": 5,
+              "held": 404,
+              "calendar": 3403.36,
+              "recent": 799.2098883,
+              "observed": 325
+            },
+            {
+              "date": "07-14",
+              "lead": 6,
+              "held": 404,
+              "calendar": 3069.6,
+              "recent": 720.8331393,
+              "observed": 580
+            },
+            {
+              "date": "07-15",
+              "lead": 7,
+              "held": 404,
+              "calendar": 2721.96,
+              "recent": 639.1969546,
+              "observed": 642
+            },
+            {
+              "date": "07-16",
+              "lead": 8,
+              "held": 404,
+              "calendar": 2358.68,
+              "recent": 553.888034,
+              "observed": 933
+            },
+            {
+              "date": "07-17",
+              "lead": 9,
+              "held": 404,
+              "calendar": 1917.56,
+              "recent": 450.2999722,
+              "observed": 430
+            },
+            {
+              "date": "07-18",
+              "lead": 10,
+              "held": 404,
+              "calendar": 1651.88,
+              "recent": 387.9104268,
+              "observed": 133
+            },
+            {
+              "date": "07-19",
+              "lead": 11,
+              "held": 404,
+              "calendar": 1522.72,
+              "recent": 357.5798273,
+              "observed": 106
+            },
+            {
+              "date": "07-20",
+              "lead": 12,
+              "held": 404,
+              "calendar": 1386.2,
+              "recent": 325.5208815,
+              "observed": 200
+            },
+            {
+              "date": "07-21",
+              "lead": 13,
+              "held": 404,
+              "calendar": 1257.6,
+              "recent": 295.3217866,
+              "observed": 311
+            },
+            {
+              "date": "07-22",
+              "lead": 14,
+              "held": 404,
+              "calendar": 1218.2,
+              "recent": 286.0694978,
+              "observed": 327
+            }
+          ]
+        },
+        {
+          "year": 2019,
+          "start": "07-16",
+          "total": {
+            "held": 13118.0,
+            "calendar": 17695.36,
+            "recent": 2507.5128428,
+            "observed": 2980.0
+          },
+          "cutoff": "07-09",
+          "recent": 3885,
+          "reference": 27416.2,
+          "scale": 0.1417045,
+          "predictions": [
+            {
+              "date": "07-16",
+              "lead": 1,
+              "held": 937,
+              "calendar": 2358.68,
+              "recent": 334.2356636,
+              "observed": 933
+            },
+            {
+              "date": "07-17",
+              "lead": 2,
+              "held": 937,
+              "calendar": 1917.56,
+              "recent": 271.7269571,
+              "observed": 430
+            },
+            {
+              "date": "07-18",
+              "lead": 3,
+              "held": 937,
+              "calendar": 1651.88,
+              "recent": 234.078895,
+              "observed": 133
+            },
+            {
+              "date": "07-19",
+              "lead": 4,
+              "held": 937,
+              "calendar": 1522.72,
+              "recent": 215.7763366,
+              "observed": 106
+            },
+            {
+              "date": "07-20",
+              "lead": 5,
+              "held": 937,
+              "calendar": 1386.2,
+              "recent": 196.4308329,
+              "observed": 200
+            },
+            {
+              "date": "07-21",
+              "lead": 6,
+              "held": 937,
+              "calendar": 1257.6,
+              "recent": 178.2076291,
+              "observed": 311
+            },
+            {
+              "date": "07-22",
+              "lead": 7,
+              "held": 937,
+              "calendar": 1218.2,
+              "recent": 172.6244702,
+              "observed": 327
+            },
+            {
+              "date": "07-23",
+              "lead": 8,
+              "held": 937,
+              "calendar": 1134.72,
+              "recent": 160.7949752,
+              "observed": 133
+            },
+            {
+              "date": "07-24",
+              "lead": 9,
+              "held": 937,
+              "calendar": 1053.04,
+              "recent": 149.2205484,
+              "observed": 221
+            },
+            {
+              "date": "07-25",
+              "lead": 10,
+              "held": 937,
+              "calendar": 986.36,
+              "recent": 139.7716897,
+              "observed": 52
+            },
+            {
+              "date": "07-26",
+              "lead": 11,
+              "held": 937,
+              "calendar": 941.48,
+              "recent": 133.41199,
+              "observed": 30
+            },
+            {
+              "date": "07-27",
+              "lead": 12,
+              "held": 937,
+              "calendar": 801.84,
+              "recent": 113.6243681,
+              "observed": 15
+            },
+            {
+              "date": "07-28",
+              "lead": 13,
+              "held": 937,
+              "calendar": 776.44,
+              "recent": 110.0250728,
+              "observed": 52
+            },
+            {
+              "date": "07-29",
+              "lead": 14,
+              "held": 937,
+              "calendar": 688.64,
+              "recent": 97.5834142,
+              "observed": 37
+            }
+          ]
+        }
+      ],
+      "overall": {
+        "n": 224,
+        "dates": 140,
+        "held": {
+          "rmse": 1804.7874937,
+          "bias": 213.1205357,
+          "p10": -1402,
+          "p90": 3459,
+          "mae": 1199.78125,
+          "limits": [
+            -5502,
+            5441
+          ],
+          "year_rmse": {
+            "2015": 583.0486074,
+            "2017": 3412.2534605,
+            "2018": 854.2225789,
+            "2019": 562.0640692
+          }
+        },
+        "calendar": {
+          "rmse": 2061.24234,
+          "bias": 1450.5348214,
+          "p10": -367.44,
+          "p90": 3078.36,
+          "mae": 1774.9544643,
+          "limits": [
+            -3505.44,
+            4162.52
+          ],
+          "year_rmse": {
+            "2015": 2134.4865653,
+            "2017": 1297.4074579,
+            "2018": 2128.1332515,
+            "2019": 2495.3215807
+          }
+        },
+        "recent": {
+          "rmse": 838.0562396,
+          "bias": -146.3266786,
+          "p10": -944.5514856,
+          "p90": 749.4325278,
+          "mae": 580.5281712,
+          "limits": [
+            -3158.835683,
+            2956.0346095
+          ],
+          "year_rmse": {
+            "2015": 461.6071488,
+            "2017": 1361.8488687,
+            "2018": 733.9966484,
+            "2019": 450.4314176
+          }
+        }
+      },
+      "daily": {
+        "1": {
+          "n": 16,
+          "dates": 16,
+          "held": {
+            "rmse": 1277.1311111,
+            "bias": -57.5,
+            "p10": -1518,
+            "p90": 1509,
+            "mae": 842.375,
+            "limits": [
+              -2804,
+              3370
+            ],
+            "year_rmse": {
+              "2015": 405.5040074,
+              "2017": 2439.2991309,
+              "2018": 554.1518294,
+              "2019": 320.2459992
+            }
+          },
+          "calendar": {
+            "rmse": 2259.6321547,
+            "bias": 1597.24,
+            "p10": -1196.36,
+            "p90": 2643.64,
+            "mae": 2137.83,
+            "limits": [
+              -2638.2,
+              3243.8
+            ],
+            "year_rmse": {
+              "2015": 2336.8553666,
+              "2017": 1544.1282442,
+              "2018": 2455.870824,
+              "2019": 2558.7542583
+            }
+          },
+          "recent": {
+            "rmse": 792.9468058,
+            "bias": -165.3435231,
+            "p10": -785.0520597,
+            "p90": 526.1777329,
+            "mae": 512.29036,
+            "limits": [
+              -2318.9665513,
+              1652.2241857
+            ],
+            "year_rmse": {
+              "2015": 289.6807743,
+              "2017": 1434.3540305,
+              "2018": 488.9562844,
+              "2019": 367.0066259
+            }
+          }
+        },
+        "2": {
+          "n": 16,
+          "dates": 16,
+          "held": {
+            "rmse": 1420.5893363,
+            "bias": -202.4375,
+            "p10": -1971,
+            "p90": 1491,
+            "mae": 1072.1875,
+            "limits": [
+              -2355,
+              3537
+            ],
+            "year_rmse": {
+              "2015": 359.3382807,
+              "2017": 2449.5160747,
+              "2018": 1156.2670539,
+              "2019": 778.517662
+            }
+          },
+          "calendar": {
+            "rmse": 1933.0204791,
+            "bias": 1252.6325,
+            "p10": -1412.2,
+            "p90": 2691.92,
+            "mae": 1835.4175,
+            "limits": [
+              -1840.0,
+              2834.0
+            ],
+            "year_rmse": {
+              "2015": 2084.5544176,
+              "2017": 1398.8675777,
+              "2018": 2042.2660478,
+              "2019": 2114.9998723
+            }
+          },
+          "recent": {
+            "rmse": 861.4943969,
+            "bias": -408.2817303,
+            "p10": -1527.487624,
+            "p90": 539.0973483,
+            "mae": 666.5072582,
+            "limits": [
+              -1997.1039819,
+              1247.0885112
+            ],
+            "year_rmse": {
+              "2015": 382.5911733,
+              "2017": 1067.7169413,
+              "2018": 1090.584122,
+              "2019": 702.0834591
+            }
+          }
+        },
+        "3": {
+          "n": 16,
+          "dates": 16,
+          "held": {
+            "rmse": 1774.2670846,
+            "bias": -256.1875,
+            "p10": -2701,
+            "p90": 2761,
+            "mae": 1267.3125,
+            "limits": [
+              -3984,
+              3433
+            ],
+            "year_rmse": {
+              "2015": 529.7860417,
+              "2017": 3262.5245976,
+              "2018": 1125.3955971,
+              "2019": 633.1188672
+            }
+          },
+          "calendar": {
+            "rmse": 2191.0824291,
+            "bias": 1308.8925,
+            "p10": -1575.16,
+            "p90": 3252.04,
+            "mae": 1944.8375,
+            "limits": [
+              -3505.44,
+              3493.56
+            ],
+            "year_rmse": {
+              "2015": 2183.7147773,
+              "2017": 1927.6979247,
+              "2018": 1839.0078626,
+              "2019": 2708.6508466
+            }
+          },
+          "recent": {
+            "rmse": 1132.6113012,
+            "bias": -427.3056612,
+            "p10": -1744.3338411,
+            "p90": 798.4997235,
+            "mae": 803.2913834,
+            "limits": [
+              -3158.835683,
+              1490.6654049
+            ],
+            "year_rmse": {
+              "2015": 441.3343215,
+              "2017": 1852.707852,
+              "2018": 1083.2712859,
+              "2019": 574.8516253
+            }
+          }
+        },
+        "4": {
+          "n": 16,
+          "dates": 16,
+          "held": {
+            "rmse": 1474.5209815,
+            "bias": 171.125,
+            "p10": -1650,
+            "p90": 3459,
+            "mae": 999.375,
+            "limits": [
+              -2080,
+              3514
+            ],
+            "year_rmse": {
+              "2015": 549.6669446,
+              "2017": 2800.0793292,
+              "2018": 574.5448198,
+              "2019": 473.4646238
+            }
+          },
+          "calendar": {
+            "rmse": 2366.1499795,
+            "bias": 1824.825,
+            "p10": -367.44,
+            "p90": 3523.52,
+            "mae": 2029.94,
+            "limits": [
+              -1273.48,
+              4162.52
+            ],
+            "year_rmse": {
+              "2015": 2411.87676,
+              "2017": 767.0884471,
+              "2018": 2468.9377545,
+              "2019": 3145.3831365
+            }
+          },
+          "recent": {
+            "rmse": 750.4238447,
+            "bias": 25.616942,
+            "p10": -898.1746024,
+            "p90": 692.8959314,
+            "mae": 538.2727851,
+            "limits": [
+              -901.8895031,
+              2242.1826781
+            ],
+            "year_rmse": {
+              "2015": 554.0154775,
+              "2017": 1260.2417392,
+              "2018": 469.1342168,
+              "2019": 370.5596883
+            }
+          }
+        },
+        "5": {
+          "n": 16,
+          "dates": 16,
+          "held": {
+            "rmse": 1720.3270765,
+            "bias": 363.5,
+            "p10": -1050,
+            "p90": 3475,
+            "mae": 1179.125,
+            "limits": [
+              -3621,
+              4015
+            ],
+            "year_rmse": {
+              "2015": 611.3438067,
+              "2017": 3284.2893828,
+              "2018": 712.7939744,
+              "2019": 411.9802787
+            }
+          },
+          "calendar": {
+            "rmse": 2483.1778616,
+            "bias": 1974.46,
+            "p10": 84.2,
+            "p90": 3185.64,
+            "mae": 2248.38,
+            "limits": [
+              -2191.36,
+              3980.64
+            ],
+            "year_rmse": {
+              "2015": 2621.8388256,
+              "2017": 1618.5567791,
+              "2018": 2491.8169028,
+              "2019": 2993.6220231
+            }
+          },
+          "recent": {
+            "rmse": 1055.8227874,
+            "bias": 190.9460578,
+            "p10": -1016.4528004,
+            "p90": 2464.0049495,
+            "mae": 710.0035511,
+            "limits": [
+              -1498.7486419,
+              2581.1662665
+            ],
+            "year_rmse": {
+              "2015": 452.4291345,
+              "2017": 1951.019915,
+              "2018": 606.679603,
+              "2019": 282.517366
+            }
+          }
+        },
+        "6": {
+          "n": 16,
+          "dates": 16,
+          "held": {
+            "rmse": 1725.9767706,
+            "bias": 206.6875,
+            "p10": -1913,
+            "p90": 3782,
+            "mae": 1180.1875,
+            "limits": [
+              -2014,
+              4602
+            ],
+            "year_rmse": {
+              "2015": 763.7555237,
+              "2017": 3286.2475941,
+              "2018": 597.8011793,
+              "2019": 419.3700633
+            }
+          },
+          "calendar": {
+            "rmse": 2121.965528,
+            "bias": 1634.4775,
+            "p10": -483.24,
+            "p90": 3199.2,
+            "mae": 1888.1075,
+            "limits": [
+              -1545.8,
+              3493.2
+            ],
+            "year_rmse": {
+              "2015": 2117.5859639,
+              "2017": 1073.7626201,
+              "2018": 2362.2420313,
+              "2019": 2606.4586922
+            }
+          },
+          "recent": {
+            "rmse": 857.6114856,
+            "bias": -53.2712005,
+            "p10": -887.9840296,
+            "p90": 636.1158512,
+            "mae": 575.1149261,
+            "limits": [
+              -1200.1023277,
+              2692.3250352
+            ],
+            "year_rmse": {
+              "2015": 587.5132855,
+              "2017": 1511.4024687,
+              "2018": 469.0388528,
+              "2019": 304.1103624
+            }
+          }
+        },
+        "7": {
+          "n": 16,
+          "dates": 16,
+          "held": {
+            "rmse": 1696.4250831,
+            "bias": 126.1875,
+            "p10": -1382,
+            "p90": 3932,
+            "mae": 1180.6875,
+            "limits": [
+              -2517,
+              4171
+            ],
+            "year_rmse": {
+              "2015": 575.9225208,
+              "2017": 3190.9354036,
+              "2018": 590.5484739,
+              "2019": 805.5614502
+            }
+          },
+          "calendar": {
+            "rmse": 1900.7676095,
+            "bias": 1419.0875,
+            "p10": -876.36,
+            "p90": 2923.64,
+            "mae": 1670.4075,
+            "limits": [
+              -1134.2,
+              3010.64
+            ],
+            "year_rmse": {
+              "2015": 2104.3395146,
+              "2017": 800.3273035,
+              "2018": 2248.9658852,
+              "2019": 2079.676389
+            }
+          },
+          "recent": {
+            "rmse": 726.2599928,
+            "bias": -201.1093278,
+            "p10": -906.4689853,
+            "p90": 735.0137802,
+            "mae": 553.2743752,
+            "limits": [
+              -1374.5671129,
+              1765.6951045
+            ],
+            "year_rmse": {
+              "2015": 505.2857397,
+              "2017": 1018.9395899,
+              "2018": 456.6747433,
+              "2019": 779.5581575
+            }
+          }
+        },
+        "8": {
+          "n": 16,
+          "dates": 16,
+          "held": {
+            "rmse": 2020.3760634,
+            "bias": 106.9375,
+            "p10": -1295,
+            "p90": 3987,
+            "mae": 1371.5625,
+            "limits": [
+              -4322,
+              4879
+            ],
+            "year_rmse": {
+              "2015": 614.4100829,
+              "2017": 3874.8393192,
+              "2018": 778.5213549,
+              "2019": 574.1974834
+            }
+          },
+          "calendar": {
+            "rmse": 1993.3956181,
+            "bias": 1297.3975,
+            "p10": -1196.36,
+            "p90": 2643.64,
+            "mae": 1776.7175,
+            "limits": [
+              -2638.2,
+              3243.8
+            ],
+            "year_rmse": {
+              "2015": 2010.5684762,
+              "2017": 1534.2671859,
+              "2018": 2088.3902024,
+              "2019": 2266.4442035
+            }
+          },
+          "recent": {
+            "rmse": 868.1146679,
+            "bias": -280.1341412,
+            "p10": -991.2753088,
+            "p90": 681.7396459,
+            "mae": 676.5286541,
+            "limits": [
+              -1893.716875,
+              1955.7672446
+            ],
+            "year_rmse": {
+              "2015": 480.5235212,
+              "2017": 1471.024652,
+              "2018": 644.7585508,
+              "2019": 451.6218953
+            }
+          }
+        },
+        "9": {
+          "n": 16,
+          "dates": 16,
+          "held": {
+            "rmse": 2040.0271751,
+            "bias": 143.0,
+            "p10": -2247,
+            "p90": 4282,
+            "mae": 1398.25,
+            "limits": [
+              -3447,
+              5046
+            ],
+            "year_rmse": {
+              "2015": 492.1547013,
+              "2017": 3788.2521695,
+              "2018": 1295.8057339,
+              "2019": 612.0949681
+            }
+          },
+          "calendar": {
+            "rmse": 1731.3993576,
+            "bias": 1134.63,
+            "p10": -1410.08,
+            "p90": 2691.92,
+            "mae": 1540.89,
+            "limits": [
+              -1840.0,
+              2834.0
+            ],
+            "year_rmse": {
+              "2015": 1818.6786963,
+              "2017": 1239.3972125,
+              "2018": 1775.4063761,
+              "2019": 1998.8020138
+            }
+          },
+          "recent": {
+            "rmse": 896.3086278,
+            "bias": -340.4936205,
+            "p10": -1113.8522229,
+            "p90": 870.800124,
+            "mae": 699.4319237,
+            "limits": [
+              -2198.9854509,
+              1493.8629901
+            ],
+            "year_rmse": {
+              "2015": 463.1946954,
+              "2017": 1168.9024599,
+              "2018": 1135.4039494,
+              "2019": 586.047959
+            }
+          }
+        },
+        "10": {
+          "n": 16,
+          "dates": 16,
+          "held": {
+            "rmse": 2281.3216975,
+            "bias": 185.0625,
+            "p10": -2030,
+            "p90": 4511,
+            "mae": 1458.5625,
+            "limits": [
+              -5502,
+              4942
+            ],
+            "year_rmse": {
+              "2015": 654.1744798,
+              "2017": 4331.4644752,
+              "2018": 1169.1567474,
+              "2019": 511.1345224
+            }
+          },
+          "calendar": {
+            "rmse": 2020.6085302,
+            "bias": 1224.2725,
+            "p10": -6.96,
+            "p90": 3252.04,
+            "mae": 1663.3225,
+            "limits": [
+              -3505.44,
+              3493.56
+            ],
+            "year_rmse": {
+              "2015": 1965.6661199,
+              "2017": 1795.9584251,
+              "2018": 1658.8965293,
+              "2019": 2547.5846747
+            }
+          },
+          "recent": {
+            "rmse": 965.0605779,
+            "bias": -299.6678124,
+            "p10": -1968.2385375,
+            "p90": 1011.083333,
+            "mae": 633.1676613,
+            "limits": [
+              -2697.125376,
+              1013.3157053
+            ],
+            "year_rmse": {
+              "2015": 445.1570656,
+              "2017": 1534.1231162,
+              "2018": 1056.4683117,
+              "2019": 239.8829585
+            }
+          }
+        },
+        "11": {
+          "n": 16,
+          "dates": 16,
+          "held": {
+            "rmse": 1881.8761749,
+            "bias": 428.9375,
+            "p10": -847,
+            "p90": 3828,
+            "mae": 1196.1875,
+            "limits": [
+              -3598,
+              4968
+            ],
+            "year_rmse": {
+              "2015": 486.0383215,
+              "2017": 3632.6406373,
+              "2018": 696.2720374,
+              "2019": 498.7241221
+            }
+          },
+          "calendar": {
+            "rmse": 2128.0409423,
+            "bias": 1506.3675,
+            "p10": -7.52,
+            "p90": 3523.52,
+            "mae": 1666.4925,
+            "limits": [
+              -1273.48,
+              4162.52
+            ],
+            "year_rmse": {
+              "2015": 2203.8279594,
+              "2017": 744.772304,
+              "2018": 2190.5957009,
+              "2019": 2811.40179
+            }
+          },
+          "recent": {
+            "rmse": 492.010428,
+            "bias": -52.0880884,
+            "p10": -613.6653839,
+            "p90": 852.9400761,
+            "mae": 378.5718057,
+            "limits": [
+              -878.0623647,
+              1052.7866218
+            ],
+            "year_rmse": {
+              "2015": 361.627855,
+              "2017": 719.113451,
+              "2018": 548.4737349,
+              "2019": 139.9097795
+            }
+          }
+        },
+        "12": {
+          "n": 16,
+          "dates": 16,
+          "held": {
+            "rmse": 1724.5819421,
+            "bias": 716.0,
+            "p10": -821,
+            "p90": 4035,
+            "mae": 1046.0,
+            "limits": [
+              -1326,
+              4984
+            ],
+            "year_rmse": {
+              "2015": 585.8630386,
+              "2017": 3263.9793964,
+              "2018": 816.6021063,
+              "2019": 482.7996479
+            }
+          },
+          "calendar": {
+            "rmse": 2104.8631372,
+            "bias": 1679.01,
+            "p10": 84.2,
+            "p90": 3185.64,
+            "mae": 1679.01,
+            "limits": [
+              59.84,
+              3980.64
+            ],
+            "year_rmse": {
+              "2015": 2265.13493,
+              "2017": 1191.6822526,
+              "2018": 2081.7917238,
+              "2019": 2614.764938
+            }
+          },
+          "recent": {
+            "rmse": 924.8786111,
+            "bias": 182.0752193,
+            "p10": -638.3458283,
+            "p90": 1430.2015346,
+            "mae": 553.5386856,
+            "limits": [
+              -1255.0607543,
+              2956.0346095
+            ],
+            "year_rmse": {
+              "2015": 405.4166916,
+              "2017": 1682.7879931,
+              "2018": 638.4527148,
+              "2019": 133.5731573
+            }
+          }
+        },
+        "13": {
+          "n": 16,
+          "dates": 16,
+          "held": {
+            "rmse": 2027.483323,
+            "bias": 521.875,
+            "p10": -1402,
+            "p90": 4067,
+            "mae": 1344.75,
+            "limits": [
+              -3532,
+              5291
+            ],
+            "year_rmse": {
+              "2015": 839.7786911,
+              "2017": 3880.8181483,
+              "2018": 657.5091254,
+              "2019": 494.4274466
+            }
+          },
+          "calendar": {
+            "rmse": 1824.2897956,
+            "bias": 1295.335,
+            "p10": 66.44,
+            "p90": 3199.2,
+            "mae": 1488.56,
+            "limits": [
+              -1545.8,
+              3493.2
+            ],
+            "year_rmse": {
+              "2015": 1753.079433,
+              "2017": 1046.7518848,
+              "2018": 2046.4117886,
+              "2019": 2226.0626268
+            }
+          },
+          "recent": {
+            "rmse": 638.0088926,
+            "bias": -85.8310907,
+            "p10": -739.5997587,
+            "p90": 797.9588103,
+            "mae": 446.4498374,
+            "limits": [
+              -1244.7616785,
+              1654.232873
+            ],
+            "year_rmse": {
+              "2015": 632.5973344,
+              "2017": 1001.058189,
+              "2018": 381.1642696,
+              "2019": 283.9688404
+            }
+          }
+        },
+        "14": {
+          "n": 16,
+          "dates": 16,
+          "held": {
+            "rmse": 1933.7707336,
+            "bias": 530.5,
+            "p10": -987,
+            "p90": 4000,
+            "mae": 1260.375,
+            "limits": [
+              -2757,
+              5441
+            ],
+            "year_rmse": {
+              "2015": 511.6319478,
+              "2017": 3710.6003221,
+              "2018": 724.4416816,
+              "2019": 634.6174044
+            }
+          },
+          "calendar": {
+            "rmse": 1617.7050721,
+            "bias": 1158.86,
+            "p10": -88.36,
+            "p90": 2923.64,
+            "mae": 1279.45,
+            "limits": [
+              -876.36,
+              3010.64
+            ],
+            "year_rmse": {
+              "2015": 1825.1532142,
+              "2017": 566.4567549,
+              "2018": 1814.5597662,
+              "2019": 1877.0173535
+            }
+          },
+          "recent": {
+            "rmse": 495.2545904,
+            "bias": -133.6855239,
+            "p10": -844.6851515,
+            "p90": 845.1695175,
+            "mae": 380.9511894,
+            "limits": [
+              -929.3291582,
+              891.7862776
+            ],
+            "year_rmse": {
+              "2015": 327.1463071,
+              "2017": 618.7688357,
+              "2018": 499.1769484,
+              "2019": 491.9666994
+            }
+          }
+        }
+      },
+      "bands": {
+        "1-3": {
+          "n": 48,
+          "dates": 48,
+          "held": {
+            "rmse": 1505.2310592,
+            "bias": -172.0416667,
+            "p10": -1971,
+            "p90": 1509,
+            "mae": 1060.625,
+            "limits": [
+              -3984,
+              3537
+            ],
+            "year_rmse": {
+              "2015": 437.5045714,
+              "2017": 2744.3503178,
+              "2018": 984.9793568,
+              "2019": 608.1356071
+            }
+          },
+          "calendar": {
+            "rmse": 2132.5530754,
+            "bias": 1386.255,
+            "p10": -1412.2,
+            "p90": 2834.0,
+            "mae": 1972.695,
+            "limits": [
+              -3505.44,
+              3493.56
+            ],
+            "year_rmse": {
+              "2015": 2204.1529252,
+              "2017": 1638.8188656,
+              "2018": 2127.9177642,
+              "2019": 2473.6772373
+            }
+          },
+          "recent": {
+            "rmse": 940.5221231,
+            "bias": -333.6436382,
+            "p10": -1527.487624,
+            "p90": 560.1401543,
+            "mae": 660.6963339,
+            "limits": [
+              -3158.835683,
+              1652.2241857
+            ],
+            "year_rmse": {
+              "2015": 376.4159668,
+              "2017": 1486.5976071,
+              "2018": 931.2945567,
+              "2019": 565.1163414
+            }
+          }
+        },
+        "4-7": {
+          "n": 64,
+          "dates": 64,
+          "held": {
+            "rmse": 1657.6030322,
+            "bias": 216.875,
+            "p10": -1382,
+            "p90": 3475,
+            "mae": 1134.84375,
+            "limits": [
+              -3621,
+              4602
+            ],
+            "year_rmse": {
+              "2015": 630.6513002,
+              "2017": 3146.763933,
+              "2018": 621.3474773,
+              "2019": 551.9730519
+            }
+          },
+          "calendar": {
+            "rmse": 2229.377336,
+            "bias": 1713.2125,
+            "p10": -367.44,
+            "p90": 3199.2,
+            "mae": 1959.20875,
+            "limits": [
+              -2191.36,
+              4162.52
+            ],
+            "year_rmse": {
+              "2015": 2323.9838339,
+              "2017": 1118.2174084,
+              "2018": 2394.9342413,
+              "2019": 2737.4207153
+            }
+          },
+          "recent": {
+            "rmse": 857.4451502,
+            "bias": -9.4543821,
+            "p10": -898.1746024,
+            "p90": 735.0137802,
+            "mae": 594.1664094,
+            "limits": [
+              -1498.7486419,
+              2692.3250352
+            ],
+            "year_rmse": {
+              "2015": 527.2833229,
+              "2017": 1476.2505936,
+              "2018": 504.1568012,
+              "2019": 478.8853146
+            }
+          }
+        },
+        "8-14": {
+          "n": 112,
+          "dates": 112,
+          "held": {
+            "rmse": 1993.3409746,
+            "bias": 376.0446429,
+            "p10": -1295,
+            "p90": 4000,
+            "mae": 1296.5267857,
+            "limits": [
+              -5502,
+              5441
+            ],
+            "year_rmse": {
+              "2015": 608.7603915,
+              "2017": 3794.8416587,
+              "2018": 907.1858567,
+              "2019": 547.0231779
+            }
+          },
+          "calendar": {
+            "rmse": 1925.6998244,
+            "bias": 1327.9817857,
+            "p10": 59.84,
+            "p90": 3078.36,
+            "mae": 1584.9203571,
+            "limits": [
+              -3505.44,
+              4162.52
+            ],
+            "year_rmse": {
+              "2015": 1985.878243,
+              "2017": 1225.1473994,
+              "2018": 1959.5325169,
+              "2019": 2355.5918626
+            }
+          },
+          "recent": {
+            "rmse": 778.1058792,
+            "bias": -144.2607226,
+            "p10": -883.0039893,
+            "p90": 845.1695175,
+            "mae": 538.3771082,
+            "limits": [
+              -2697.125376,
+              2956.0346095
+            ],
+            "year_rmse": {
+              "2015": 454.4947723,
+              "2017": 1231.5885316,
+              "2018": 748.7027013,
+              "2019": 371.2997347
+            }
+          }
+        }
+      },
+      "totals": {
+        "held": {
+          "rmse": 23318.4402231,
+          "bias": 2983.6875,
+          "p10": -14086.0,
+          "p90": 53698.0,
+          "mae": 15630.1875,
+          "limits": [
+            -39595.0,
+            57614.0
+          ]
+        },
+        "calendar": {
+          "rmse": 26900.986438,
+          "bias": 20307.4875,
+          "p10": -8328.12,
+          "p90": 41083.6,
+          "mae": 23503.3025,
+          "limits": [
+            -17238.4,
+            43304.88
+          ]
+        },
+        "recent": {
+          "rmse": 7953.3651388,
+          "bias": -2048.5735009,
+          "p10": -10673.5687611,
+          "p90": 9771.0036489,
+          "mae": 6070.670911,
+          "limits": [
+            -13418.7860797,
+            18808.5274273
+          ]
+        }
+      },
+      "passed": true,
+      "failures": []
+    }
+  },
+  "passed": false
+}

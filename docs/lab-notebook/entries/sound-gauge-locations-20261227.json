@@ -1,0 +1,65 @@
+{
+  "id": "sound-gauge-locations-20261227",
+  "title": "Where do our Puget Sound tide checks actually sample the water?",
+  "date": "2026-12-27",
+  "phase": "Bay and offshore evidence assessment",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "The historical Budd Inlet comparison is 4.3 km from the retired gauge. It is excluded from live polling and the three-station outlook.",
+  "question": "Does the Budd Inlet station offset affect tide scoring, map labels, protected habitat inputs or the boundary forcing?",
+  "physics": "The station assignment reads a section. It does not steer the channel hydraulics. The Friday Harbor boundary is a separate proxy that does affect the water.",
+  "prediction": "No measured live tide result was shown to depend on the retired location. No improvement claimed.",
+  "decision": "Keep Budd Inlet out of comparisons until corrected. Seek independent phase checks near Deception Pass before moving any boundary.",
+  "method": [
+    "Trace the region and forecast readers against original NOAA station coordinates and mapped water. Keep physical boundaries distinct from observation points."
+  ],
+  "measured": [
+    "Six gauge positions and four verification tolerances, operational consumers and any affected comparison. No changes to the hydraulic network."
+  ],
+  "results": [
+    "The historical Budd Inlet comparison is 4.3 km from the retired gauge. It is excluded from live polling and the three-station outlook.",
+    "The three active comparison points selected the same level sections at their NOAA positions. Using the actual retired gauge would change section 15 to 13.",
+    "Friday Harbor supplies the Deception Pass outer stage from 29.4 km away. The gauge lies outside the mapped extent."
+  ],
+  "limitations": [
+    "One invalid display polygon was omitted. A straight line outside mapped water does not establish hydraulic disconnection."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Geometry",
+      "path": "tools/validation/sound_heat_20261227/geometry.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/sound_heat_20261227/README.md"
+    },
+    {
+      "label": "Position and solver checks",
+      "path": "tools/validation/sound_heat_20261227/sound_locations.py"
+    },
+    {
+      "label": "NOAA details, distances and model points",
+      "path": "tools/validation/sound_heat_20261227/locations.json"
+    },
+    {
+      "label": "Gauge tests",
+      "path": "python/tests/test_sound_heat.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new study results. Prior evidence is listed in the attached plan."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep Budd Inlet out of comparisons until corrected. Seek independent phase checks near Deception Pass before moving any boundary."
+    }
+  ],
+  "source_commit": "e769a47a8c9d7c9760d98f2b88f7ff90ee4ef1dd"
+}

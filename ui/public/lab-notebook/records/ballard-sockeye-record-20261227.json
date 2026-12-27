@@ -1,0 +1,61 @@
+{
+  "id": "ballard-sockeye-record-20261227",
+  "title": "Does the public sockeye chart agree with reported years and totals?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "Nine early sockeye series agreed with annual totals to within ten fish. None of the six years from 2020 through 2025 met the stated June–July agreement rule.",
+  "question": "Can the historical series support a separate test of daily sockeye passage through the locks?",
+  "physics": "The daily numbers expand sampled passages. They are separate from catches or final counts at spawning sites.",
+  "prediction": "Modern coverage failed before any recent forecast was calculated.",
+  "decision": "Stop the modern study. Limit further historical work to a separately registered question.",
+  "method": [
+    "Check field definitions, year order, dates, missing values, original agency totals and seasonal coverage. Exclude the current season and all historical averages."
+  ],
+  "measured": [
+    "Published counts by historical year, dates of coverage and discrepancies with the annual summaries. This is a different species from Chinook."
+  ],
+  "results": [
+    "Nine early sockeye series agreed with annual totals to within ten fish. None of the six years from 2020 through 2025 met the stated June–July agreement rule.",
+    "The 2016 sum was short by 37,046 fish. The 2022 record ended July 19. Different reporting windows or revisions could affect the comparison.",
+    "Counting later dates brought 2024 within 1%. That uses a different period."
+  ],
+  "limitations": [
+    "The chart labels nine prior years. Earlier year offsets are inferred from their names and checked against the published annual table. Exact effort and publication times are unavailable."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Sockeye",
+      "path": "tools/validation/ballard_passage_20261227/sockeye.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/ballard_passage_20261227/README.md"
+    },
+    {
+      "label": "Historical extraction and totals",
+      "path": "tools/validation/ballard_passage_20261227/lock_history.py"
+    },
+    {
+      "label": "Daily estimates, exclusions and receipts",
+      "path": "tools/validation/ballard_passage_20261227/counts.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new study results. Prior evidence is listed in the attached plan."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Stop the modern study. Limit further historical work to a separately registered question."
+    }
+  ],
+  "source_commit": "e769a47a8c9d7c9760d98f2b88f7ff90ee4ef1dd"
+}

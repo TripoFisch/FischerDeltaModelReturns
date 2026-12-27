@@ -1,0 +1,65 @@
+{
+  "id": "ballard-sockeye-passage-20261227",
+  "title": "How much did earlier sockeye passage tell us about the next two weeks?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "Using an earlier week of sockeye passage cut the average miss in the next two-week total from 8,741 fish holding steady to 5,132, but failed one annual test.",
+  "question": "How well do actual counts at Ballard follow a seasonal calendar, and does adjusting it with a recent week help?",
+  "physics": "Counts reflect estimated sockeye passage at the locks and fishway. This tests seasonal timing and earlier reported volume.",
+  "prediction": "Four earlier seasons and 16 overlapping starts are insufficient for modern validation. This historical calculation has no matched outside forecast.",
+  "decision": "Reject adoption. Seek independent modern daily records and reporting dates.",
+  "method": [
+    "Use a fixed five-year calendar, holding and earlier counts at two assumed reporting delays. Keep all later annual totals outside the forecasts."
+  ],
+  "measured": [
+    "Daily and fortnightly errors for 16 starts in four earlier years, and timing of passage. The modern validation period failed coverage."
+  ],
+  "results": [
+    "Using an earlier week of sockeye passage cut the average miss in the next two-week total from 8,741 fish holding steady to 5,132, but failed one annual test.",
+    "With three days of reporting delay, second-week daily error fell from 1,297 fish holding to 790. The unadjusted calendar missed by 1,926.",
+    "In 2017 the adjusted second week was 10.23% worse than the calendar. The seven-day delay passed, but both delays were required. The seasonal midpoint test also failed."
+  ],
+  "limitations": [
+    "The quality screen used annual totals. Only 2015 and 2017–19 were tested. No indication of Chinook movement or catch success follows."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Replay",
+      "path": "tools/validation/ballard_passage_20261227/replay.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/ballard_passage_20261227/README.md"
+    },
+    {
+      "label": "Calendar and reporting cutoffs",
+      "path": "tools/validation/ballard_passage_20261227/lock_passage.py"
+    },
+    {
+      "label": "Daily predictions and measured errors",
+      "path": "tools/validation/ballard_passage_20261227/passage.json"
+    },
+    {
+      "label": "Controls, exclusions and reproduction tests",
+      "path": "python/tests/test_ballard_passage.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new study results. Prior evidence is listed in the attached plan."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject adoption. Seek independent modern daily records and reporting dates."
+    }
+  ],
+  "source_commit": "e769a47a8c9d7c9760d98f2b88f7ff90ee4ef1dd"
+}

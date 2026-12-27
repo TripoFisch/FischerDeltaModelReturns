@@ -1,0 +1,64 @@
+{
+  "id": "sound-heat-habitat-20261227",
+  "title": "Do Tacoma temperatures test the protected Chinook rule?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "All 49 distinct complete Tacoma dates fell inside the Chinook temperature limits. The trial could not test detection of excursions.",
+  "question": "How often do the measured water and predicted daily means fall on different sides of the rule’s temperature limits?",
+  "physics": "Water temperature at a single station cannot describe the full protected habitat screen. Salinity is also required.",
+  "prediction": "Neither temperature limit had enough crossing dates to assess discrimination.",
+  "decision": "Do not infer fish presence or recommend a forecast change.",
+  "method": [
+    "Use only complete dates and paired readings, test both delay assumptions and keep the agency comparison on its original horizon."
+  ],
+  "measured": [
+    "Count temperature excursions, false alarms, misses and distinct dates on either side of each limit. Do not infer fish presence or catches."
+  ],
+  "results": [
+    "All 49 distinct complete Tacoma dates fell inside the Chinook temperature limits. The trial could not test detection of excursions.",
+    "All 1,226 distinct hourly readings in the replay were also inside the 4 to 18.5 °C range. Zero classifications were wrong at either delay."
+  ],
+  "limitations": [
+    "No count of returning fish or angling success was tested. The Seattle passage evidence covers a different location and species."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Habitat",
+      "path": "tools/validation/sound_heat_20261227/habitat.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/sound_heat_20261227/README.md"
+    },
+    {
+      "label": "Paired dates and inclusive limits",
+      "path": "tools/validation/sound_heat_20261227/tacoma_heat.py"
+    },
+    {
+      "label": "Measured temperature categories",
+      "path": "tools/validation/sound_heat_20261227/scores.json"
+    },
+    {
+      "label": "Thermal and station checks",
+      "path": "python/tests/test_sound_heat.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new study results. Prior evidence is listed in the attached plan."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Do not infer fish presence or recommend a forecast change."
+    }
+  ],
+  "source_commit": "e769a47a8c9d7c9760d98f2b88f7ff90ee4ef1dd"
+}

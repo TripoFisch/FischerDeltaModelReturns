@@ -167,6 +167,8 @@ def test_recent_studies_have_notebook_evidence():
                        ROOT / "tools/validation/hudson_bass_heat_20261227",
                        ROOT / "tools/validation/red_drum_20261227",
                        ROOT / "tools/validation/morgan_heat_20261227",
+                       ROOT / "tools/validation/sound_heat_20261227",
+                       ROOT / "tools/validation/ballard_passage_20261227",
                        ROOT / "tools/validation/newberg_portability_20261227"]
         if folder.is_dir()
         for path in folder.iterdir()
@@ -180,7 +182,7 @@ def test_recent_studies_have_notebook_evidence():
                          "golden-horn.md", "barriers.md", "reopening.md",
                          "entrance.md", "fish.md", "missing.md", "variant.md",
                          "heating.md", "airport.md", "habitat.md", "agency.md", "arrival.md", "daily.md",
-                         "interviews.md", "boats.md", "decay.md", "budget.md", "adjustment.md", "water.md", "trawls.md", "weather.md", "initial.md", "forward.md"}
+                         "interviews.md", "boats.md", "decay.md", "budget.md", "adjustment.md", "water.md", "trawls.md", "weather.md", "initial.md", "forward.md", "geometry.md", "sockeye.md"}
     }
     assert required
     assert not required - sources, f"Missing experiment evidence: {sorted(required - sources)}"
