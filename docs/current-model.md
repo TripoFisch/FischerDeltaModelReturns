@@ -1,6 +1,6 @@
 # What this version actually models
 
-## Public map and evidence update, 26 December 2026
+## Public map and evidence update, 27 December 2026
 
 The [regional report cards](https://tripofisch.com/sturgeon/#section-bakeoff-release)
 show gauge counts, error by quantity, matched model comparisons and version
@@ -11,14 +11,25 @@ measurement does not establish better forecasts throughout the network.
 The public Delta map uses only Sturgeon water, including the computed
 channel elevations. DSM2 still initializes the solver, drives canal and
 Bay boundary inputs and supplies an independent calculation for comparison.
-The runs share forcing and warm-up inputs. At the start of a forecast,
-Sturgeon uses the preceding 25 hours of USGS First Mallard conductivity
-to update the salt in seven connected Rush Ranch channels once. If readings
-are sparse or fail the range checks it leaves the starting water alone.
-The [December replay](../tools/validation/scorecard_20261225/twentyfourth/)
-tested this at Second Mallard too. The South Delta trial remains off.
-Delta temperature
-and sediment have no Sturgeon fields yet. NOAA supplies the Bay and
+The runs share forcing and warm-up inputs. The
+[extended replay](../tools/validation/scorecard_20261225/twentyfifth/)
+tests two changes to conductivity. Each starting adjustment uses the
+preceding 25 hours and runs once, before forecast transport.
+
+* USGS First Mallard supplies the starting correction for 13 channels,
+  including six feeding the original seven Rush Ranch channels. Sparse
+  or implausible readings skip this correction. Across the two Mallard
+  gauges, salinity RMSE at 48–119 hours fell from 2.14 to 1.45 PSU.
+  The last reading did better at 0.73.
+* Old River at Highway 4 and Victoria Canal supply starting corrections
+  for the South Delta. When Railroad Cut feeds both branches of Middle
+  River, the plume preferentially enters channel 144. Missing either
+  usable gauge disables both corrections and the preferential split.
+  Neither Middle River nor Bacon Island supplies input. At Middle River
+  conductivity RMSE at 6–23 hours fell from 18.81 to 14.21 µS/cm.
+  The typical swing still reached only 14.85 of the observed 55.50 µS/cm.
+
+Delta temperature and sediment have no Sturgeon fields yet. NOAA supplies the Bay and
 offshore currents. Copernicus supplies the sea off the Rhine–Meuse.
 The other eight tidal networks all use Sturgeon. See the
 [publication policy](format.md#model-versions-172) and

@@ -57,8 +57,11 @@ def _weights(net, indices, anchor, length):
     return cells, (np.exp(-d / length) if length else np.ones_like(d))
 
 
-def initialize(grid, tr, times, history, stations, readings):
+def initialize(grid, tr, times, history, stations, readings, *, split=None):
     """Apply the increment to wet channel cells and book EC times volume."""
+    required = set(split["requires"]) if split else set()
+    if split and (not required or not required.issubset({s["site"] for s in stations})):
+        raise ValueError("junction split requires configured starting gauges")
     occupied = set()
     updates = []
     logs = []
@@ -82,8 +85,19 @@ def initialize(grid, tr, times, history, stations, readings):
         raw = 0.9 * report["difference"] * weights
         inc = np.where(tr.v[cells] > 0, np.clip(raw, -2*original/3, 2*original), 0.)
         logs[-1].update(added=float(inc @ tr.v[cells]), limited=int(np.sum(inc != raw)))
-        updates.append((cells, inc))
-    for cells, inc in updates:
+        updates.append((cells, inc, logs[-1]))
+    # The split and its two starting corrections were tested together.
+    # Keep the independent marsh update even if either river gauge fails.
+    if split and required.issubset({entry["site"] for _, _, entry in updates}):
+        from .split import JunctionSplit
+        tr.split = JunctionSplit(grid, split["tributary"], split["preferred"], split["other"])
+    for cells, inc, entry in updates:
+        if entry["site"] in required and tr.split is None:
+            entry.pop("difference")
+            entry.pop("added")
+            entry.pop("limited")
+            entry["skipped"] = "incomplete set of split gauges"
+            continue
         tr.c[cells] += inc
     added = tr.mass() - before
     if not math.isclose(added, sum(v.get("added", 0.) for v in logs), abs_tol=1e-11 * max(1., before)):

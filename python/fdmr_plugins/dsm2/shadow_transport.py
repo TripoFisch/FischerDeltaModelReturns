@@ -213,7 +213,8 @@ def solve(tidefile, first, net, run, e, points, pool_sizes, qual_main, tool, *, 
             prior[record - begin] = values
             if record == issue:
                 analysis = salt_restart.initialize(grid, tr, clock[begin:issue+1], prior,
-                                                   salt_start["stations"], salt_start["readings"])
+                                                   salt_start["stations"], salt_start["readings"],
+                                                   split=salt_start.get("split"))
                 ready.checks["salt_start"] = dict(analysis, captured_at=salt_start["captured_at"])
                 values = None
         if record not in row_of:
@@ -228,6 +229,9 @@ def solve(tidefile, first, net, run, e, points, pool_sizes, qual_main, tool, *, 
 
     sample(0, block)
     _, _, _, check = qd.run(water, src, grid, 0, run.steps, [], start=block, every=water.records, tally=sample)
+    if block.split is not None:
+        ready.checks["salt_split"] = dict(salt_start["split"], seconds=float(block.split.seconds),
+                                          shifted=float(block.split.shifted), unit="uS/cm m3")
     # Match the channel convention used for the gauge check. Use our own
     # operated endpoints (including the restart), never HYDRO depth or a
     # node shared across a gate. Store only the sampled records.

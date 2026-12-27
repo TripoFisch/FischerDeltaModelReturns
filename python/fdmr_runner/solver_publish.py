@@ -158,6 +158,10 @@ def publish(cfg, region_dir, run_dir, reference_reach, result, net, rivers, grou
         assumptions.append({"input": "starting conductivity",
                             "how": "One local adjustment using the preceding 25 hours at " + stations
                                    + ". The solver carries the salt forward after that."})
+    if split := result.checks.get("salt_split"):
+        assumptions.append({"input": "conductivity at the split",
+                            "how": f"When both outlets draw, water from channel {split['tributary']} "
+                                   f"preferentially enters channel {split['preferred']}. Total flow and salt are conserved."})
     for river in rivers:
         assumptions.extend({"input": river["reach"], "how": s} for s in river.get("assumptions", []))
     for name, block in ground:

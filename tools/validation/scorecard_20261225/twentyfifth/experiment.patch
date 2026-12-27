@@ -1,0 +1,24 @@
+diff --git a/python/fdmr_plugins/transport/__init__.py b/python/fdmr_plugins/transport/__init__.py
+--- a/python/fdmr_plugins/transport/__init__.py
++++ b/python/fdmr_plugins/transport/__init__.py
+@@ -383,2 +383,9 @@
+     def step(self, w: Water) -> int:
++        if getattr(self, "cut", None):
++            if self.variance:
++                raise ValueError("variance budget is unavailable in the private trial")
++            return self.cut.advance(self, w, Transport._cut_step)
++        return self._cut_step(w)
++
++    def _cut_step(self, w: Water) -> int:
+         """Carry the substance over one step; returns the substeps used.
+@@ -538,8 +545,10 @@
+             f_first, f_last = face_end[:n_c], face_end[n_c:]
+             dm[net.first] += np.where(qu > 0, qu * self.cn[net.up], qu * f_first)
+             dm[net.last] -= np.where(qd > 0, qd * f_last, qd * self.cn[net.down])
+             if self.split is not None:
+                 self.split.route(dm, q_into_node, w_in_all, face_end, self.cn, h)
++            if getattr(self, "cut", None):
++                self.cut.route(dm, q_into_node, w_in_all, face_end, self.cn, h)
+             m = self.c * np.maximum(v0 + (v1 - v0) * (k / s), MIN_VOLUME) + h * dm
+             # Pools.
+             if net.pools:

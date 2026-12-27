@@ -361,6 +361,8 @@ def main(argv: list[str] | None = None) -> int:
             issue = int(datetime.fromisoformat(reach["now"]).timestamp())
             with closing(Store(a.store)) as store:
                 run_options["salt_start"] = salt_inputs(store, stations, issue, int(time.time()))
+            if split := cfg["shadow"].get("salt_split"):
+                run_options["salt_start"]["split"] = split
         try:
             result.update(run(cfg, a.runs / name, days, callback, **run_options))
         except DryCarriedRiver as exc:

@@ -604,11 +604,16 @@ version = "ours"
 # Only a dry section in this added river may trigger a full-window restart
 # with the original DSM2 inflow at node 446. Record and score it separately.
 retry_native_inflow = ["cosumnes"]
-# Once at issue, initialize the connected Rush Ranch channels with the
-# preceding tidal day's USGS First Mallard conductivity. Second Mallard
-# is an independent test. See tools/validation/scorecard_20261225/twentyfourth.
+# Railroad Cut carries an incompletely mixed plume to Middle River only
+# on a split. Never change water flow or adjust the Middle River gauge.
+salt_split = { tributary = 258, preferred = 144, other = 145, requires = ["OH4", "VCU"] }
+# The river pair must both pass their starting checks. First Mallard
+# supplies an independent update to the marsh and its approaches.
+# See tools/validation/scorecard_20261225/twentyfifth.
 salt_start = [
-  { site = "381142122015801", source = "usgs", channel = 489, length_m = 0, channels = [460, 461, 485, 488, 489, 490, 491] },
+  { site = "OH4", source = "cdec", channel = 90, length_m = 10000, channels = [84, 85, 86, 88, 89, 90, 91, 92, 94, 95, 96, 97, 101, 102, 104, 105, 106, 107, 108, 111] },
+  { site = "VCU", source = "cdec", channel = 229, length_m = 15000, channels = [135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 226, 227, 228, 229, 230, 231, 147, 148, 149, 150, 151] },
+  { site = "381142122015801", source = "usgs", channel = 489, length_m = 0, channels = [458, 459, 460, 461, 462, 463, 485, 488, 489, 490, 491, 516, 517] },
 ]
 
 # Where a pool lies, for drawing its water, where the junctions it joins do not

@@ -92,11 +92,12 @@
 {#if region === "sf-bay-delta"}
   <section>
     <h2>What changed in the Delta?</h2>
-    <p>In a ten-day replay, starting with observed salt levels near Rush Ranch cut average salinity error
-      across two gauges from 2.94 to 0.90 PSU. DSM2 had 2.97 PSU of error. Carrying the last reading
-      forward did even better overall at 0.74 PSU. These are root mean square errors 6 to 23 hours ahead.</p>
-    <p>Sturgeon now uses the Rush Ranch change. The South Delta trial stayed out because Middle River
-      missed the limit. The earlier forecast scores above still belong to the versions that made them.
+    <p>At Rush Ranch, Sturgeon now estimates the starting salt in the channels feeding the marsh too.
+      In ten December replays, salinity error at 48–119 hours fell from 2.14 to 1.45 PSU across two gauges.
+      DSM2 scored 3.12 PSU. Holding the last reading steady did best at 0.73 PSU.</p>
+    <p>At Middle River, the new treatment of flow from Railroad Cut brought conductivity error at 6–23 hours
+      down from 18.81 to 14.21 µS/cm. DSM2 scored 17.77. We still miss much of the tidal swing.</p>
+    <p>These are root mean square errors. The forecasts above keep their original scores.
       <a href="/sturgeon/#delta-salt-replay">See the gauges and the comparison with DSM2</a>.</p>
   </section>
 {/if}

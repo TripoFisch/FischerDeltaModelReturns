@@ -265,6 +265,7 @@ class Transport:
         self.vp = np.zeros(net.pools) if pool_volume is None else np.asarray(pool_volume, dtype=float).copy()
         self.cp = np.full(net.pools, float(conc))
         self.cn = np.full(net.nodes, float(conc))
+        self.split = None
         # Integral of the actual mixed node concentration over the last step.
         # Drivers multiply this by individual constant withdrawal flows to give
         # each connected store exactly what the transport substeps removed.
@@ -387,6 +388,8 @@ class Transport:
         the node mixture consumed by outflows at each numerical substep. It is
         a diagnostic of this step, not an additional water or substance store.
         """
+        if self.split is not None and self.variance:
+            raise ValueError("variance accounting requires a completely mixed junction")
         net = self.net
         self.node_concentration_time = np.zeros(net.nodes)
         nch = len(net.n)
@@ -535,6 +538,8 @@ class Transport:
             f_first, f_last = face_end[:n_c], face_end[n_c:]
             dm[net.first] += np.where(qu > 0, qu * self.cn[net.up], qu * f_first)
             dm[net.last] -= np.where(qd > 0, qd * f_last, qd * self.cn[net.down])
+            if self.split is not None:
+                self.split.route(dm, q_into_node, w_in_all, face_end, self.cn, h)
             m = self.c * np.maximum(v0 + (v1 - v0) * (k / s), MIN_VOLUME) + h * dm
             # Pools.
             if net.pools:

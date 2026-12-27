@@ -36,13 +36,16 @@ def grid_and_block():
     return g, Transport(net, [200., 400., 200.], conc=500.)
 
 
-def test_only_validated_marsh_channels_enabled():
-    folder = Path(__file__).resolve().parents[2] / "regions/sf-bay-delta"
-    config = tomllib.loads((folder / "dsm2.toml").read_text(encoding="utf-8"))
-    assert config["shadow"]["salt_start"] == [
-        dict(site="381142122015801", source="usgs", channel=489, length_m=0,
-             channels=[460, 461, 485, 488, 489, 490, 491])
-    ]
+def test_deployed_reaches_match_both_frozen_trials():
+    import json
+
+    root = Path(__file__).resolve().parents[2]
+    folder = root / "regions/sf-bay-delta"
+    config = tomllib.loads((folder / "dsm2.toml").read_text(encoding="utf-8"))["shadow"]
+    evidence = root / "tools/validation/scorecard_20261225/twentyfifth/selection.md"
+    frozen = json.loads(evidence.read_text(encoding="utf-8").split("```json")[1].split("```")[0])
+    assert config["salt_start"] == frozen["south"] + frozen["marsh"]
+    assert config["salt_split"] == dict(tributary=258, preferred=144, other=145, requires=["OH4", "VCU"])
 
 
 def test_only_the_connected_water_changes_and_the_increment_is_booked():
