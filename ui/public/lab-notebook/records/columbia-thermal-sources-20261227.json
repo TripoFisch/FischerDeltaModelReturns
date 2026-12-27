@@ -1,0 +1,64 @@
+{
+  "id": "columbia-thermal-sources-20261227",
+  "title": "Where can we verify salmon habitat temperatures in the Columbia?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "Only Longview among eight NOAA stations had usable thermometer readings in two or more Augusts. Columbia’s 06 UTC tide publication carried depth without temperature.",
+  "question": "Can the model be checked against an independent river thermometer and a published temperature forecast at the same place?",
+  "physics": "The Longview sensor is near the model station, with roughly three metres of water over it at mean sea level.",
+  "prediction": "This check establishes where we can test a temperature forecast.",
+  "decision": "Test at Longview. Keep Dodson separate and leave missing river temperatures unfilled.",
+  "method": [
+    "Check eight NOAA gauges, a separate river boundary near Bonneville and the competing station products. Preserve actual sensor and issue information."
+  ],
+  "measured": [
+    "Hourly temperature support, coverage by season, location and depth, original issue and forecast reach. No fishing or model change."
+  ],
+  "results": [
+    "Only Longview among eight NOAA stations had usable thermometer readings in two or more Augusts. Columbia’s 06 UTC tide publication carried depth without temperature.",
+    "Longview supplied 743, 744, zero and 744 usable hours in August 2023–26 and 600 in December 1–25. Astoria supplied only August 2023. Dodson has a separate upstream record."
+  ],
+  "limitations": [
+    "Empty products can reflect a gap or quality review. One site cannot represent conditions throughout the estuary."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Original operational files remain under separate custody."
+  ],
+  "evidence": [
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/columbia_thermal_20261227/protocol.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/columbia_thermal_20261227/README.md"
+    },
+    {
+      "label": "Station and source inventory",
+      "path": "tools/validation/columbia_thermal_20261227/inventory.json"
+    },
+    {
+      "label": "Gauge and forecast checks",
+      "path": "tools/validation/columbia_thermal_20261227/intake_columbia.py"
+    },
+    {
+      "label": "Offline tests",
+      "path": "python/tests/test_columbia_thermal_study.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new temperature results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Test at Longview. Keep Dodson separate and leave missing river temperatures unfilled."
+    }
+  ],
+  "source_commit": "48a71d3e28902bc7a3cc823ea84191e0f7748a43"
+}

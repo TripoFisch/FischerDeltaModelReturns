@@ -1,0 +1,81 @@
+{
+  "id": "longview-temperature-memory-20261227",
+  "title": "How far ahead does the Longview thermometer help?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "The adjusted seasonal forecast helped in December’s second week and hurt in August. Keep it out of the live map.",
+  "question": "Can a local seasonal curve and the last three days improve a 14-day temperature forecast?",
+  "physics": "This is a local measurement adjustment. No transport or heat exchange was inferred.",
+  "prediction": "The short August benefit fell below 5% and disappeared with a six-hour delay. Both delay tests failed.",
+  "decision": "Reject the adjustment for deployment. Investigate changes between temperature bands separately.",
+  "method": [
+    "Use the previous ten years and only earlier hourly readings at Longview. Test summer and winter with two reporting delays."
+  ],
+  "measured": [
+    "Daily temperature errors, historical spread and agreement with each existing Chinook temperature band."
+  ],
+  "results": [
+    "The adjusted seasonal forecast helped in December’s second week and hurt in August. Keep it out of the live map.",
+    "At two hours of reporting delay the second-week error fell from 1.256 to 0.746 °C in December and rose from 0.466 to 0.617 °C in August versus holding the last reading.",
+    "Day 14 was also mixed. Errors were 0.576 °C in December and 0.732 °C in August. All ten starts supported fourteen days."
+  ],
+  "limitations": [
+    "Starts overlap. Archive readings can be revised and their original reporting times are unknown. No fish movements or catch rates were tested."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Original operational files remain under separate custody."
+  ],
+  "evidence": [
+    {
+      "label": "Memory",
+      "path": "tools/validation/columbia_thermal_20261227/memory.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/columbia_thermal_20261227/README.md"
+    },
+    {
+      "label": "Station and source inventory",
+      "path": "tools/validation/columbia_thermal_20261227/inventory.json"
+    },
+    {
+      "label": "Gauge and forecast checks",
+      "path": "tools/validation/columbia_thermal_20261227/intake_columbia.py"
+    },
+    {
+      "label": "Hourly inputs and vertical profiles",
+      "path": "tools/validation/columbia_thermal_20261227/windows.json"
+    },
+    {
+      "label": "Profile and calendar extraction",
+      "path": "tools/validation/columbia_thermal_20261227/longview_sources.py"
+    },
+    {
+      "label": "Paired forecasts and decision rules",
+      "path": "tools/validation/columbia_thermal_20261227/longview.py"
+    },
+    {
+      "label": "Daily scores and uncertainty",
+      "path": "tools/validation/columbia_thermal_20261227/scores.json"
+    },
+    {
+      "label": "Offline tests",
+      "path": "python/tests/test_columbia_thermal_study.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new temperature results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject the adjustment for deployment. Investigate changes between temperature bands separately."
+    }
+  ],
+  "source_commit": "48a71d3e28902bc7a3cc823ea84191e0f7748a43"
+}

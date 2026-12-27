@@ -290,6 +290,14 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/columbia_barwaves_plume/RESULTS.md`](../tools/validation/columbia_barwaves_plume/RESULTS.md)
 
+## Validation archive / columbia_thermal_20261227
+
+- [`tools/validation/columbia_thermal_20261227/README.md`](../tools/validation/columbia_thermal_20261227/README.md)
+- [`tools/validation/columbia_thermal_20261227/changes.md`](../tools/validation/columbia_thermal_20261227/changes.md)
+- [`tools/validation/columbia_thermal_20261227/memory.md`](../tools/validation/columbia_thermal_20261227/memory.md)
+- [`tools/validation/columbia_thermal_20261227/official.md`](../tools/validation/columbia_thermal_20261227/official.md)
+- [`tools/validation/columbia_thermal_20261227/protocol.md`](../tools/validation/columbia_thermal_20261227/protocol.md)
+
 ## Validation archive / coupled_551delta_carquinez_prism_c21_20261208
 
 - [`tools/validation/coupled_551delta_carquinez_prism_c21_20261208/PRE_REGISTRATION.md`](../tools/validation/coupled_551delta_carquinez_prism_c21_20261208/PRE_REGISTRATION.md)

@@ -1,0 +1,85 @@
+{
+  "id": "longview-forecast-comparison-20261227",
+  "title": "How does a Longview temperature replay compare with NOAA?",
+  "date": "2026-12-27",
+  "phase": "Forecast verification",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "A local temperature replay came closer than the archived NOAA profile in both seasons. Holding the last reading beat the replay in three of four checks.",
+  "question": "What happens over NOAA’s actual forecast window when station, issue time and measurement match?",
+  "physics": "The model point is 239 metres away. Bounds across all ten layers account for uncertain sensor immersion only.",
+  "prediction": "Only August at a two-hour delay passed. There is no issued Sturgeon temperature forecast here to rank.",
+  "decision": "Decline the forward trial and keep the comparison in the research record.",
+  "method": [
+    "Read the original forecast profiles. Check publication times, interpolate at nominal sensor immersion and test sensitivity over the entire predicted profile."
+  ],
+  "measured": [
+    "Overlap and gaps, temperature error and spread by lead time, bounds on the effect of uncertain sensor depth."
+  ],
+  "results": [
+    "A local temperature replay came closer than the archived NOAA profile in both seasons. Holding the last reading beat the replay in three of four checks.",
+    "For 414 August hours the two-hour delay replay missed by 0.465 °C, holding by 0.490 °C and the estimated NOAA value by 1.411 °C. For 275 December hours the corresponding errors were 0.368, 0.294 and 2.270 °C.",
+    "The three-day horizon left 68 or 69 hourly targets per cycle after the file modification time. Days 4 to 14 have no comparison here."
+  ],
+  "limitations": [
+    "Temperature at a nominal 3.004 m depth approximates the sensor. Nominal cycles match, but we cannot reconstruct the precise historical delivery times of the readings."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Original operational files remain under separate custody."
+  ],
+  "evidence": [
+    {
+      "label": "Official",
+      "path": "tools/validation/columbia_thermal_20261227/official.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/columbia_thermal_20261227/README.md"
+    },
+    {
+      "label": "Station and source inventory",
+      "path": "tools/validation/columbia_thermal_20261227/inventory.json"
+    },
+    {
+      "label": "Gauge and forecast checks",
+      "path": "tools/validation/columbia_thermal_20261227/intake_columbia.py"
+    },
+    {
+      "label": "Hourly inputs and vertical profiles",
+      "path": "tools/validation/columbia_thermal_20261227/windows.json"
+    },
+    {
+      "label": "Profile and calendar extraction",
+      "path": "tools/validation/columbia_thermal_20261227/longview_sources.py"
+    },
+    {
+      "label": "Paired forecasts and decision rules",
+      "path": "tools/validation/columbia_thermal_20261227/longview.py"
+    },
+    {
+      "label": "Daily scores and uncertainty",
+      "path": "tools/validation/columbia_thermal_20261227/scores.json"
+    },
+    {
+      "label": "Offline tests",
+      "path": "python/tests/test_columbia_thermal_study.py"
+    },
+    {
+      "label": "Local replay plan",
+      "path": "tools/validation/columbia_thermal_20261227/memory.md"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new temperature results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Decline the forward trial and keep the comparison in the research record."
+    }
+  ],
+  "source_commit": "48a71d3e28902bc7a3cc823ea84191e0f7748a43"
+}

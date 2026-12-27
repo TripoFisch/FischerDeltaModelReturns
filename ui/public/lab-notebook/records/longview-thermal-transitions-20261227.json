@@ -1,0 +1,85 @@
+{
+  "id": "longview-thermal-transitions-20261227",
+  "title": "Can a repeating day predict changes in Chinook water conditions?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "Repeating the previous day missed all 711 second-week warming pairs in the qualifying June and July tests. Those represented 393 different target hours.",
+  "question": "Does retaining the daily cycle improve Longview water temperature and catch transitions across 20.5 °C?",
+  "physics": "A repeated day preserves clock time but cannot represent sustained heat arriving from upstream or the atmosphere.",
+  "prediction": "A few short-term improvements did not extend to the second week. The two directions of change had uneven support.",
+  "decision": "Reject daily repetition. Test drivers of warming on fresh evidence.",
+  "method": [
+    "Hold the last complete day by clock hour and compare with three frozen controls in two calendar windows with no overlap with the earlier test."
+  ],
+  "measured": [
+    "Temperature error, observed changes, missed and false high hours and data gaps from day one to day fourteen."
+  ],
+  "results": [
+    "Repeating the previous day missed all 711 second-week warming pairs in the qualifying June and July tests. Those represented 393 different target hours.",
+    "At a two-hour delay the adjusted seasonal estimate missed 445 such pairs. During September and October cooling the repeated day stayed too hot in 584 of 792 pairs and the adjusted estimate missed none.",
+    "Early 2025 had only three valid starts. Two early years and three late years qualified. Temperature error failed the test at both delays."
+  ],
+  "limitations": [
+    "The 20.5 °C boundary describes one water condition. These are overlapping historical estimates with assumed reporting delays. Fish response is untested."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Original operational files remain under separate custody."
+  ],
+  "evidence": [
+    {
+      "label": "Changes",
+      "path": "tools/validation/columbia_thermal_20261227/changes.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/columbia_thermal_20261227/README.md"
+    },
+    {
+      "label": "Window rules",
+      "path": "tools/validation/columbia_thermal_20261227/memory.md"
+    },
+    {
+      "label": "Independent seasonal readings",
+      "path": "tools/validation/columbia_thermal_20261227/seasonal-inputs.json"
+    },
+    {
+      "label": "Daily and transition errors",
+      "path": "tools/validation/columbia_thermal_20261227/seasonal-scores.json"
+    },
+    {
+      "label": "Seasonal test",
+      "path": "tools/validation/columbia_thermal_20261227/thermal_changes.py"
+    },
+    {
+      "label": "Shared local methods",
+      "path": "tools/validation/columbia_thermal_20261227/longview.py"
+    },
+    {
+      "label": "Calendar definitions",
+      "path": "tools/validation/columbia_thermal_20261227/longview_sources.py"
+    },
+    {
+      "label": "Source checks",
+      "path": "tools/validation/columbia_thermal_20261227/intake_columbia.py"
+    },
+    {
+      "label": "Offline tests",
+      "path": "python/tests/test_columbia_thermal_study.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new temperature results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject daily repetition. Test drivers of warming on fresh evidence."
+    }
+  ],
+  "source_commit": "48a71d3e28902bc7a3cc823ea84191e0f7748a43"
+}
