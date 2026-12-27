@@ -152,11 +152,26 @@ def publish(cfg, region_dir, run_dir, reference_reach, result, net, rivers, grou
                    and not a.get("input", "").startswith(("weather ", "inflow temperature", "inflow sediment"))]
     assumptions.extend([{"input": "flows", "how": "Our Saint-Venant solver from the reference run's starting water, with operated gates."},
                         {"input": "salinity", "how": "Our network transport carries EC on the solver's water. Salinity is PSS-78 from EC."}])
+    for source, report in result.checks.get("salt_supply", {}).items():
+        if "observed" in report:
+            assumptions.append({"input": "starting river conductivity",
+                                "how": f"The {source} input stayed flat for at least 25 hours. "
+                                       f"After issue the model uses the 25-hour mean at {report['site']} "
+                                       "as an estimate of incoming conductivity."})
     if start_info := result.checks.get("salt_start"):
-        active = [g["site"] for g in start_info["gauges"] if "difference" in g]
+        active = []
+        for gauge in start_info["gauges"]:
+            if "difference" not in gauge:
+                continue
+            names = [gauge["site"], *(m["site"] for m in gauge.get("confirm", []))]
+            note = " + ".join(names)
+            if "window_end" in gauge:
+                hours = (start_info["issue"] - gauge["window_end"]) // 3600
+                note += f" (window ends {hours} h before issue)"
+            active.append(note)
         stations = ", ".join(active) if active else "none with enough usable readings"
         assumptions.append({"input": "starting conductivity",
-                            "how": "One local adjustment using the preceding 25 hours at " + stations
+                            "how": "One local adjustment from 25 hours of readings at " + stations
                                    + ". The solver carries the salt forward after that."})
         if any("tidal_lengths_m" in g for g in start_info["gauges"]):
             assumptions.append({"input": "marsh branches",

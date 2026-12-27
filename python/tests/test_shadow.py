@@ -25,6 +25,17 @@ def test_salt_inputs_limit_measurement_and_availability_at_capture():
     assert data["issue"] < data["captured_at"]
 
 
+def test_delayed_station_uses_a_full_day_already_in_store_at_issue():
+    class Readings:
+        def snapshot_values(self, source, site, parameter, start, end, captured):
+            assert (start, end, captured) == (88_401, 178_401, 200_000)
+            return []
+
+    stations = [dict(site="GZL", source="cdec", lag_hours=6)]
+    data = shadow.salt_inputs(Readings(), stations, 200_000, 202_000)
+    assert data["readings"] == {"GZL": []}
+
+
 def test_ours_less_hydros_means_rms_and_net_flow():
     dt = 300
     t = np.arange(14 * 288) * dt

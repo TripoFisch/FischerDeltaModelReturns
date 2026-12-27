@@ -212,14 +212,20 @@ def _dry_river(error, ids, allowed):
 
 def salt_inputs(store, stations, issue: int, captured: int) -> dict:
     """Freeze only readings measured by issue and available before the solve."""
-    from fdmr_plugins.transport.salt_restart import WINDOW
+    from fdmr_plugins.transport.salt_restart import WINDOW, lag_seconds
 
     readings = {}
     for st in stations:
-        site = st["site"]
-        rows = store.snapshot_values(st["source"], site, "specific_conductance",
-                                     issue - WINDOW + 1, min(issue, captured) + 1, captured)
-        readings[site] = [(t, v) for t, v, _, _ in rows]
+        lag = lag_seconds(st)
+        end = issue - lag
+        available = min(issue, captured) if lag else captured
+        for meter in [st, *st.get("confirm", [])]:
+            site = meter["site"]
+            if site in readings:
+                raise ValueError("duplicate conductivity input")
+            rows = store.snapshot_values(meter["source"], site, "specific_conductance",
+                                         end - WINDOW + 1, min(end, captured) + 1, available)
+            readings[site] = [(t, v) for t, v, _, _ in rows]
     return dict(issue=issue, captured_at=captured, stations=stations, readings=readings)
 
 

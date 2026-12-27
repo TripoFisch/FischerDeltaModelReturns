@@ -92,14 +92,14 @@
 {#if region === "sf-bay-delta"}
   <section>
     <h2>What changed in the Delta?</h2>
-    <p>Sturgeon was closer than DSM2 in 28 of 31 salt records across ten December replays,
-      up from 18. Ten wins exceeded 5%. Simply holding the last reading beat Sturgeon in
-      18 of the 24 records with complete starting data.</p>
-    <p>At Rush Ranch, estimating mixing in each channel lowered salinity error at two gauges
-      from 1.14 to 1.03 PSU on days 3–5. DSM2 scored 3.12 PSU. The marsh still runs too fresh.</p>
-    <p>At Middle River, conductivity error at 6–23 hours was 14.21 µS/cm against DSM2 at 17.77.
-      Both models miss much of the tidal swing. A faster stream through Railroad Cut captured
-      more of the peak but left too much salt after two days, so we held that change back.</p>
+    <p>Sturgeon came closer than DSM2 in 30 of 31 salt records across ten December replays,
+      up from 28. Sixteen wins exceeded 5%. Holding the last reading beat Sturgeon in
+      17 of the 24 records with complete starting data.</p>
+    <p>At Mossdale, estimating incoming salt when the upstream input stayed flat helped
+      cut our error from 108 to 78 µS/cm. Holding steady scored 100 and DSM2 scored 114.</p>
+    <p>Among the 14 records away from starting gauges, Sturgeon won 13 comparisons.
+      DSM2 still edged us at Port Chicago. Both models predicted too many flow reversals
+      at Sutter Slough.</p>
     <p>These are root mean square errors. The forecasts above keep their original scores.
       <a href="/sturgeon/#delta-salt-replay">See the gauges and the comparison with DSM2</a>.</p>
   </section>

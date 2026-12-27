@@ -625,9 +625,19 @@ salt_start = [
   { site = "DSJ", source = "cdec", channel = 274, length_m = 10000, channels = [263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 49] },
   { site = "FAL", source = "cdec", channel = 279, length_m = 10000, channels = [276, 277, 278, 279, 280, 48, 83] },
   { site = "PPT", source = "cdec", channel = 42, length_m = 10000, channels = [33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47] },
-  { site = "DLC", source = "cdec", channel = 365, length_m = 3000, channels = [365] },
+  { site = "DLC", source = "cdec", channel = 365, length_m = 0, channels = [365, 330, 331] },
   { site = "LIB", source = "cdec", channel = 404, length_m = 10000, channels = [399, 400, 401, 402, 403, 404, 405] },
-  { site = "MSD", source = "cdec", channel = 6, length_m = 10000, channels = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+  # Only estimate incoming EC from Mossdale if the supplied Vernalis
+  # value has been flat for 25 hours and stays flat through the forecast.
+  { site = "MSD", source = "cdec", channel = 6, length_m = 0, channels = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 17], held_inflow = "vernalis" },
+  # Use the last full tidal day ending six hours before issue on the
+  # Grizzly Bay shoals. The CDEC reports can arrive several hours late.
+  { site = "GZL", source = "cdec", channel = 572, length_m = 0, channels = [572, 573], lag_hours = 6 },
+  # Require the same sign at Hood, Walnut Grove and Georgiana. Keep the
+  # lower river update below Freeport and out of the gated channel.
+  { site = "SRH", source = "cdec", channel = 417, length_m = 0, channels = [415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 379, 380, 381, 383, 366, 367, 368, 369, 370, 371, 372, 373, 374], confirm = [{ site = "SDC", source = "cdec", channel = 421 }, { site = "GSS", source = "cdec", channel = 366 }] },
+  # Carry the Turner Cut start to the adjoining San Joaquin junction.
+  { site = "TRN", source = "cdec", channel = 172, length_m = 0, channels = [172, 25, 26, 27] },
 ]
 
 # Where a pool lies, for drawing its water, where the junctions it joins do not

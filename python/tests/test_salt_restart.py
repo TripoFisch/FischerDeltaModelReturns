@@ -47,7 +47,16 @@ def test_deployed_reaches_match_frozen_replay():
     import runpy
     trial = runpy.run_path(str(evidence.parents[1] / "twentyeighth/trials.py"))
     additions = trial["settings"]()["banks"]
-    assert config["salt_start"] == frozen["south"] + frozen["marsh"] + additions
+    grizzly = dict(site="GZL", source="cdec", channel=572, channels=[572, 573], length_m=0, lag_hours=6)
+    old = {s["site"]: s for s in additions}
+    old["DLC"].update(length_m=0, channels=[365, 330, 331])
+    old["MSD"].update(length_m=0, channels=[*range(1, 11), 17], held_inflow="vernalis")
+    lower = dict(site="SRH", source="cdec", channel=417, length_m=0,
+                 channels=[*range(415, 425), 379, 380, 381, 383, *range(366, 375)],
+                 confirm=[dict(site="SDC", source="cdec", channel=421),
+                          dict(site="GSS", source="cdec", channel=366)])
+    cut = dict(site="TRN", source="cdec", channel=172, channels=[172, 25, 26, 27], length_m=0)
+    assert config["salt_start"] == frozen["south"] + frozen["marsh"] + additions + [grizzly, lower, cut]
     channels = [c for g in config["salt_start"] for c in g["channels"]]
     assert len(channels) == len(set(channels))
     assert not {"MDM", "OBI", "RYEC1", "FFFC1"} & {g["site"] for g in config["salt_start"]}
@@ -84,6 +93,71 @@ def test_cell_bound_and_dry_missing_fallback():
     salt_restart.initialize(grid, tr, CLOCK, history, [PATCH], {"test": readings(200)})
     assert tr.c[0] == pytest.approx(25/3)
     assert tr.c[1] == 975.
+
+
+def test_river_fallback_preserves_history_and_changing_inputs():
+    config = [dict(PATCH, held_inflow="river")]
+    t = np.arange(325)*300
+    k = len(CLOCK)-1
+    obs = {"test": readings(600) + [(ISSUE+1, 9999.)]}
+    def run(x, values=obs):
+        return salt_restart.held_source(t, k, {"river": x}, config, values)
+    x = np.full(len(t), 500.)
+    sources, checks = run(x)
+    assert checks["river"]["observed"] == 600
+    np.testing.assert_equal(x, 500.)
+    np.testing.assert_equal(sources["river"][:k+1], 500.)
+    np.testing.assert_equal(sources["river"][k+1:], 600.)
+    for values in ({}, {"test": readings(1900)}, {"test": readings(600)[:-4]}):
+        assert run(x, values)[0]["river"] is x
+    for i in [k-5, k+5]:
+        moving = x.copy()
+        moving[i] += 1
+        assert run(moving)[0]["river"] is moving
+
+
+def test_lag_pairs_like_hours_and_preserves_the_unlagged_start():
+    g, tr = grid_and_block()
+    times = np.arange(31 * 12 + 1) * 300
+    past = np.full((len(times), 3), 500.)
+    past[len(CLOCK):, 0] = 900.
+    past[:72, 1] = 900.
+    delayed = dict(PATCH, lag_hours=6)
+    other = dict(site="fresh", channel=20, channels=[20], length_m=0)
+    values = {"test": readings(600.) + [(times[-1], 1500.)],
+              "fresh": [(int(t), 400.) for t in times[84::12]]}
+    result = salt_restart.initialize(g, tr, times, past, [delayed, other], values)
+    assert result["issue"] == times[-1]
+    assert result["gauges"][0]["window_end"] == ISSUE
+    assert [g["hours"] for g in result["gauges"]] == [25, 25]
+    np.testing.assert_equal(tr.c, [590., 590., 410., 410., 410., 410., 500., 500.])
+    assert tr.added == result["added"] == -18_000
+    short = salt_restart.initialize(g, tr, times[1:], past[1:], [delayed], values)
+    assert short["added"] == 0 and "skipped" in short["gauges"][0]
+    for lag in (-1, 1.5, 26, True):
+        with pytest.raises(ValueError, match="lag"):
+            salt_restart.lag_seconds(dict(lag_hours=lag))
+
+
+@pytest.mark.parametrize("x, y, expected", [
+    (600, 520, 518), (400, 450, 455), (520, 600, 518), (400, 550, 500),
+    (500, 580, 500), (600, None, 500), (None, 550, 500),
+])
+def test_common_reach_requires_agreement_and_uses_the_smaller_discrepancy(x, y, expected):
+    grid, tr = grid_and_block()
+    st = dict(PATCH, channels=[10, 20], confirm=[dict(site="other", channel=20)])
+    values = {s: readings(v) for s, v in [("test", x), ("other", y)] if v is not None}
+    history = np.full((len(CLOCK), 3), 500.)
+    result = salt_restart.initialize(grid, tr, CLOCK, history, [st], values)
+    np.testing.assert_equal(tr.c[:6], expected)
+    np.testing.assert_equal(tr.c[6:], 500.)
+    assert result["added"] == tr.added == 600 * (expected - 500)
+    report = result["gauges"][0]
+    assert ("difference" in report) == (expected != 500)
+    assert report["confirm"][0]["site"] == "other"
+    for bad in (dict(site="test", channel=20), dict(site="far", channel=30)):
+        with pytest.raises(ValueError, match="confirmation"):
+            salt_restart.initialize(grid, tr, CLOCK, history, [dict(st, confirm=[bad])], values)
 
 
 def test_once_at_issue_then_transport_carries_salt(monkeypatch):

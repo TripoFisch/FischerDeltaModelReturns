@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import numpy as np
 
@@ -203,8 +203,16 @@ def solve(tidefile, first, net, run, e, points, pool_sizes, qual_main, tool, *, 
         issue = int(np.searchsorted(clock, salt_start["issue"]))
         if issue <= 0 or issue >= len(clock) or clock[issue] != salt_start["issue"]:
             raise ValueError("conductivity initialization must fall on a solver step")
-        begin = max(0, issue - salt_restart.WINDOW // grid.dt)
+        lag = max((salt_restart.lag_seconds(s) for s in salt_start["stations"]), default=0)
+        begin = max(0, issue - (salt_restart.WINDOW + lag) // grid.dt)
         prior = np.empty((issue - begin + 1, len(grid.channel_ids)))
+        # The transport driver materializes external concentrations before
+        # stepping. Set only the forecast tail of the private source here.
+        inflows, status = salt_restart.held_source(clock, issue, src.conc, salt_start["stations"],
+                                                  salt_start["readings"])
+        if status:
+            src = replace(src, conc=inflows)
+            ready.checks["salt_supply"] = status
 
     def sample(record, tr, *_):
         values = None
@@ -216,7 +224,8 @@ def solve(tidefile, first, net, run, e, points, pool_sizes, qual_main, tool, *, 
                                                    salt_start["stations"], salt_start["readings"],
                                                    split=salt_start.get("split"))
                 if approach := salt_start.get("approach"):
-                    window = slice(begin, issue+1)
+                    # The marsh mixing calculation always uses the most recent tide.
+                    window = slice(max(0, issue - salt_restart.WINDOW // grid.dt), issue+1)
                     salt_approach.extend(grid, tr, water.volume[window], water.flow[window],
                                          salt_start["stations"], analysis, approach)
                 ready.checks["salt_start"] = dict(analysis, captured_at=salt_start["captured_at"])
