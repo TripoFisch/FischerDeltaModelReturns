@@ -1,0 +1,586 @@
+[
+  {
+    "time": "2026-12-27T11:35:16.061225+00:00",
+    "release": "cbefe667bea525a1cdcd551303cfdfd1941287a6",
+    "regions": {
+      "sf-bay-delta": {
+        "cycle": "20261227T1015Z",
+        "issue": "2026-12-27T10:15Z",
+        "index": "4bb82b374cc30b3aa7eca6fe78d9efdf5170463997a684d34a8fae0bba3dc695",
+        "version": {
+          "code": "b6e330c399ce",
+          "region": "b2a2e87f70eb",
+          "calibration": "dbb6684c6b74"
+        },
+        "expected": {
+          "code": "75d68fbdeed1",
+          "region": "b2a2e87f70eb"
+        },
+        "new": false
+      },
+      "columbia": {
+        "cycle": "20261227T1000Z",
+        "issue": "2026-12-27T10:00Z",
+        "index": "d66b62b5abab3aecfeea8b00b7e6ec8004c9f5b9ad7e60bb23954358d39c3304",
+        "version": {
+          "code": "b6e330c399ce",
+          "region": "b5a97fe10f58",
+          "calibration": "b0507052f2d0"
+        },
+        "expected": {
+          "code": "75d68fbdeed1",
+          "region": "b5a97fe10f58"
+        },
+        "new": false
+      },
+      "puget-sound": {
+        "cycle": "20261227T1045Z",
+        "issue": "2026-12-27T10:45Z",
+        "index": "ef093fb9c669c6a26122a763414713c5cf87d23801018989a47a17d474ffe22e",
+        "version": {
+          "code": "75d68fbdeed1",
+          "region": "b66b5517b5db",
+          "calibration": "433fce41e085"
+        },
+        "expected": {
+          "code": "75d68fbdeed1",
+          "region": "b66b5517b5db"
+        },
+        "new": true,
+        "habitat": {
+          "days": [
+            "2026-12-27",
+            "2026-12-28",
+            "2026-12-29"
+          ],
+          "counts": {
+            "protected": 3
+          },
+          "mismatches": [],
+          "sha256": "d98545fad0fdef1463266b82f0fc8a65d799b094fa813ea27d703fd0b0bb30b8"
+        }
+      },
+      "ny-harbor": {
+        "cycle": "20261227T1015Z",
+        "issue": "2026-12-27T10:15Z",
+        "index": "42917f81d46e488ff70159c73df1dbaba02cba2ae53831002dcd49a4435e9173",
+        "version": {
+          "code": "b6e330c399ce",
+          "region": "d5a218174286",
+          "calibration": "a02414fcb773"
+        },
+        "expected": {
+          "code": "75d68fbdeed1",
+          "region": "d5a218174286"
+        },
+        "new": false
+      },
+      "rhine-meuse": {
+        "cycle": "20261227T1015Z",
+        "issue": "2026-12-27T10:15Z",
+        "index": "b502b57ca393609f22b553b0af45970fbf322f61451b663cbc517075d4ed99c3",
+        "version": {
+          "code": "b6e330c399ce",
+          "region": "6f6c07db799a",
+          "calibration": "c7fdb2450521"
+        },
+        "expected": {
+          "code": "75d68fbdeed1",
+          "region": "6f6c07db799a"
+        },
+        "new": false
+      },
+      "bosporus": {
+        "cycle": "20261227T1100Z",
+        "issue": "2026-12-27T11:00Z",
+        "index": "b68fc2e81f0b8ec380bb49ffa93bb252cc7f462ba523f9fdf87f252e8b57d4d1",
+        "version": {
+          "code": "75d68fbdeed1",
+          "region": "69109d180d74",
+          "calibration": "c5b37e16c039"
+        },
+        "expected": {
+          "code": "75d68fbdeed1",
+          "region": "69109d180d74"
+        },
+        "new": true,
+        "tidal_now": 1798371000,
+        "salt": {
+          "total": 9,
+          "valid": 9,
+          "low": 0.20389804244041443,
+          "median": 17.599802017211914,
+          "high": 17.600000381469727,
+          "file": "2026-12-27.quality.fdf",
+          "hash": "75a2b7be986cfd3dae49e3ee9e1b39bafa2f6bb9499429d47efad47a7e9c39e5",
+          "time": 1798371000,
+          "unit": "psu",
+          "ok": true
+        },
+        "runoff": {
+          "total": 192,
+          "valid": 192,
+          "low": 3.2000136375427246,
+          "median": 3.2135246992111206,
+          "high": 3.605309247970581,
+          "ok": true,
+          "grid": true,
+          "notes": [
+            "eyupsultan_halic discharge comes from modelled rainfall and runoff."
+          ],
+          "unit": "m3/s",
+          "files": {
+            "2026-12-27.nodes.fdf": "55447ecf62ba3b370c0b170b77e87b6bc08f26424922e11e22a60fb0f480e164",
+            "2026-12-28.nodes.fdf": "5e00a07cd3d82b679c43bba8e96a955db9f2234f5ddbfdd9e1e4401bffec3878",
+            "2026-12-29.nodes.fdf": "26a207270239667b9c8d0cdc48acfd5ad0725f31d44c6bfa4441384959223fa2"
+          },
+          "geometry": "f779c2c36d76e4b03f8fe0c13e641aa1c013a52e645a02200cebfc00f6da427f"
+        },
+        "habitat": {
+          "days": [
+            "2026-12-27",
+            "2026-12-28",
+            "2026-12-29"
+          ],
+          "counts": {
+            "missing": 3
+          },
+          "mismatches": [],
+          "sha256": "a99187c5b5680833af2bcb7d2c6fd4cfc655b951f4e44c2f64b9d63f6efa4b4a"
+        }
+      },
+      "mississippi-atchafalaya": {
+        "cycle": "20261227T1015Z",
+        "issue": "2026-12-27T10:15Z",
+        "index": "50f7c24bbdd89c2eac8939418924d6c0344d59d7216b80d92b383d9a2ddaee56",
+        "version": {
+          "code": "b6e330c399ce",
+          "region": "52eca87a5c07",
+          "calibration": "efa96a40f109"
+        },
+        "expected": {
+          "code": "75d68fbdeed1",
+          "region": "02a3db991cf8"
+        },
+        "new": false
+      },
+      "humboldt-bay": {
+        "cycle": "20261227T1045Z",
+        "issue": "2026-12-27T10:45Z",
+        "index": "244ead7d23aaa56326ebada47e8a75306fe0f3b2dbd3d8e705fa00286484b257",
+        "version": {
+          "code": "b6e330c399ce",
+          "region": "c157fbb2bd3a",
+          "calibration": "78e5655ee39b"
+        },
+        "expected": {
+          "code": "75d68fbdeed1",
+          "region": "4946b5bb26ce"
+        },
+        "new": false
+      },
+      "venice-lagoon": {
+        "cycle": "20261227T1000Z",
+        "issue": "2026-12-27T10:00Z",
+        "index": "c30a5d2952105d5f6e8c3c31772440ad1142c20c8f2b1230b13998bbbf908d08",
+        "version": {
+          "code": "b6e330c399ce",
+          "region": "2025f3f73f99",
+          "calibration": "7b1d1f3b9397"
+        },
+        "expected": {
+          "code": "75d68fbdeed1",
+          "region": "2025f3f73f99"
+        },
+        "new": false
+      }
+    }
+  },
+  {
+    "time": "2026-12-27T11:45:01.843774+00:00",
+    "release": "cbefe667bea525a1cdcd551303cfdfd1941287a6",
+    "regions": {
+      "sf-bay-delta": {
+        "cycle": "20261227T1015Z",
+        "issue": "2026-12-27T10:15Z",
+        "index": "4bb82b374cc30b3aa7eca6fe78d9efdf5170463997a684d34a8fae0bba3dc695",
+        "version": {
+          "code": "b6e330c399ce",
+          "region": "b2a2e87f70eb",
+          "calibration": "dbb6684c6b74"
+        },
+        "expected": {
+          "code": "75d68fbdeed1",
+          "region": "b2a2e87f70eb"
+        },
+        "new": false
+      },
+      "columbia": {
+        "cycle": "20261227T1100Z",
+        "issue": "2026-12-27T11:00Z",
+        "index": "2f6f374ba6ac8518155e073cbfe237aaf90fb0ee7e146c0877911140b31e98da",
+        "version": {
+          "code": "75d68fbdeed1",
+          "region": "b5a97fe10f58",
+          "calibration": "b0507052f2d0"
+        },
+        "expected": {
+          "code": "75d68fbdeed1",
+          "region": "b5a97fe10f58"
+        },
+        "new": true,
+        "habitat": {
+          "days": [
+            "2026-12-27",
+            "2026-12-28",
+            "2026-12-29"
+          ],
+          "counts": {
+            "closed": 6,
+            "missing": 3,
+            "protected": 3
+          },
+          "mismatches": [],
+          "sha256": "07a6efd5ec4a3a4725a7995cfc08908aa58f232cff71bd6145f5424e348227c5"
+        }
+      },
+      "ny-harbor": {
+        "cycle": "20261227T1015Z",
+        "issue": "2026-12-27T10:15Z",
+        "index": "42917f81d46e488ff70159c73df1dbaba02cba2ae53831002dcd49a4435e9173",
+        "version": {
+          "code": "b6e330c399ce",
+          "region": "d5a218174286",
+          "calibration": "a02414fcb773"
+        },
+        "expected": {
+          "code": "75d68fbdeed1",
+          "region": "d5a218174286"
+        },
+        "new": false
+      },
+      "rhine-meuse": {
+        "cycle": "20261227T1015Z",
+        "issue": "2026-12-27T10:15Z",
+        "index": "b502b57ca393609f22b553b0af45970fbf322f61451b663cbc517075d4ed99c3",
+        "version": {
+          "code": "b6e330c399ce",
+          "region": "6f6c07db799a",
+          "calibration": "c7fdb2450521"
+        },
+        "expected": {
+          "code": "75d68fbdeed1",
+          "region": "6f6c07db799a"
+        },
+        "new": false
+      },
+      "mississippi-atchafalaya": {
+        "cycle": "20261227T1015Z",
+        "issue": "2026-12-27T10:15Z",
+        "index": "50f7c24bbdd89c2eac8939418924d6c0344d59d7216b80d92b383d9a2ddaee56",
+        "version": {
+          "code": "b6e330c399ce",
+          "region": "52eca87a5c07",
+          "calibration": "efa96a40f109"
+        },
+        "expected": {
+          "code": "75d68fbdeed1",
+          "region": "02a3db991cf8"
+        },
+        "new": false
+      },
+      "humboldt-bay": {
+        "cycle": "20261227T1045Z",
+        "issue": "2026-12-27T10:45Z",
+        "index": "244ead7d23aaa56326ebada47e8a75306fe0f3b2dbd3d8e705fa00286484b257",
+        "version": {
+          "code": "b6e330c399ce",
+          "region": "c157fbb2bd3a",
+          "calibration": "78e5655ee39b"
+        },
+        "expected": {
+          "code": "75d68fbdeed1",
+          "region": "4946b5bb26ce"
+        },
+        "new": false
+      },
+      "venice-lagoon": {
+        "cycle": "20261227T1100Z",
+        "issue": "2026-12-27T11:00Z",
+        "index": "5450905c4d38c2adae05c4b8c61d4c32f8774d0c0c1e6fe1305f7a895ddd1777",
+        "version": {
+          "code": "75d68fbdeed1",
+          "region": "2025f3f73f99",
+          "calibration": "7b1d1f3b9397"
+        },
+        "expected": {
+          "code": "75d68fbdeed1",
+          "region": "2025f3f73f99"
+        },
+        "new": true,
+        "habitat": {
+          "days": [
+            "2026-12-27",
+            "2026-12-28",
+            "2026-12-29"
+          ],
+          "counts": {
+            "missing": 3,
+            "protected": 3
+          },
+          "mismatches": [],
+          "sha256": "6e2fdb2b9602f8d28aa1c7fa328bfdb9a1e7c47f1e9f589a9242bd7f9bbc997a"
+        }
+      }
+    }
+  },
+  {
+    "time": "2026-12-27T12:07:23.307845+00:00",
+    "release": "cbefe667bea525a1cdcd551303cfdfd1941287a6",
+    "regions": {
+      "sf-bay-delta": {
+        "cycle": "20261227T1015Z",
+        "issue": "2026-12-27T10:15Z",
+        "index": "4bb82b374cc30b3aa7eca6fe78d9efdf5170463997a684d34a8fae0bba3dc695",
+        "version": {
+          "code": "b6e330c399ce",
+          "region": "b2a2e87f70eb",
+          "calibration": "dbb6684c6b74"
+        },
+        "expected": {
+          "code": "75d68fbdeed1",
+          "region": "b2a2e87f70eb"
+        },
+        "new": false
+      },
+      "ny-harbor": {
+        "cycle": "20261227T1015Z",
+        "issue": "2026-12-27T10:15Z",
+        "index": "42917f81d46e488ff70159c73df1dbaba02cba2ae53831002dcd49a4435e9173",
+        "version": {
+          "code": "b6e330c399ce",
+          "region": "d5a218174286",
+          "calibration": "a02414fcb773"
+        },
+        "expected": {
+          "code": "75d68fbdeed1",
+          "region": "d5a218174286"
+        },
+        "new": false
+      },
+      "rhine-meuse": {
+        "cycle": "20261227T1115Z",
+        "issue": "2026-12-27T11:15Z",
+        "index": "ef07578c6369c6b9603c27ae1b4fce335e753776ec84438096e28cec7a13983f",
+        "version": {
+          "code": "75d68fbdeed1",
+          "region": "6f6c07db799a",
+          "calibration": "c7fdb2450521"
+        },
+        "expected": {
+          "code": "75d68fbdeed1",
+          "region": "6f6c07db799a"
+        },
+        "new": true
+      },
+      "mississippi-atchafalaya": {
+        "cycle": "20261227T1115Z",
+        "issue": "2026-12-27T11:15Z",
+        "index": "93c90dcc0b9352e056b151d91ebd258661b2351383173e3ebd8dd2d1605820f4",
+        "version": {
+          "code": "75d68fbdeed1",
+          "region": "02a3db991cf8",
+          "calibration": "efa96a40f109"
+        },
+        "expected": {
+          "code": "75d68fbdeed1",
+          "region": "02a3db991cf8"
+        },
+        "new": true,
+        "tidal_now": 1798369200,
+        "salt": {
+          "total": 18,
+          "valid": 18,
+          "low": 0.05000000074505806,
+          "median": 0.05000000074505806,
+          "high": 1.6497595310211182,
+          "file": "2026-12-27.quality.fdf",
+          "hash": "9085871445c359e02dd3ef10283b1ba38c7ce68db5175868c23c0e43bc2a4a33",
+          "time": 1798369200,
+          "unit": "psu",
+          "ok": true
+        },
+        "habitat": {
+          "days": [
+            "2026-12-27",
+            "2026-12-28",
+            "2026-12-29"
+          ],
+          "counts": {
+            "missing": 3
+          },
+          "mismatches": [],
+          "sha256": "589032b948e14f314ee4a1be6c4682a1b442ca1e259e4c6fefddaef1482e203f"
+        }
+      },
+      "humboldt-bay": {
+        "cycle": "20261227T1145Z",
+        "issue": "2026-12-27T11:45Z",
+        "index": "85d99f770fb38274f35dc21f71233ca786a987601a781e6c4b33719657dfb30f",
+        "version": {
+          "code": "75d68fbdeed1",
+          "region": "4946b5bb26ce",
+          "calibration": "78e5655ee39b"
+        },
+        "expected": {
+          "code": "75d68fbdeed1",
+          "region": "4946b5bb26ce"
+        },
+        "new": true,
+        "tidal_now": 1798371900,
+        "salt": {
+          "total": 11,
+          "valid": 11,
+          "low": 14.424569129943848,
+          "median": 32.54639434814453,
+          "high": 33.39999771118164,
+          "file": "2026-12-27.quality.fdf",
+          "hash": "7d52f9e32c1ddf584907431827563e0534de0ed779a7e187150663181bc1a6e5",
+          "time": 1798371900,
+          "unit": "psu",
+          "ok": true
+        },
+        "habitat": {
+          "days": [
+            "2026-12-27",
+            "2026-12-28",
+            "2026-12-29"
+          ],
+          "counts": {
+            "missing": 3,
+            "protected": 3
+          },
+          "mismatches": [],
+          "sha256": "45485f67d022a4b76c4dc645a58cb40371e092db1b4af038ac7728c15a2032b2"
+        }
+      }
+    }
+  },
+  {
+    "time": "2026-12-27T12:25:24.485159+00:00",
+    "release": "cbefe667bea525a1cdcd551303cfdfd1941287a6",
+    "regions": {
+      "sf-bay-delta": {
+        "cycle": "20261227T1015Z",
+        "issue": "2026-12-27T10:15Z",
+        "index": "4bb82b374cc30b3aa7eca6fe78d9efdf5170463997a684d34a8fae0bba3dc695",
+        "version": {
+          "code": "b6e330c399ce",
+          "region": "b2a2e87f70eb",
+          "calibration": "dbb6684c6b74"
+        },
+        "expected": {
+          "code": "75d68fbdeed1",
+          "region": "b2a2e87f70eb"
+        },
+        "new": false
+      },
+      "ny-harbor": {
+        "cycle": "20261227T1115Z",
+        "issue": "2026-12-27T11:15Z",
+        "index": "e02479e90baf011a044a42cc5f658e14cd8b68b860ea8a54ad132cc24bf5cb65",
+        "version": {
+          "code": "75d68fbdeed1",
+          "region": "d5a218174286",
+          "calibration": "a02414fcb773"
+        },
+        "expected": {
+          "code": "75d68fbdeed1",
+          "region": "d5a218174286"
+        },
+        "new": true,
+        "habitat": {
+          "days": [
+            "2026-12-27",
+            "2026-12-28",
+            "2026-12-29"
+          ],
+          "counts": {
+            "missing": 3,
+            "protected": 3
+          },
+          "mismatches": [],
+          "sha256": "92fff684a09c6c26ccdcef73d8b45ec9f34f72c04e01a2c3ba31bdd710dc2669"
+        }
+      }
+    }
+  },
+  {
+    "time": "2026-12-27T12:29:45.283487+00:00",
+    "release": "cbefe667bea525a1cdcd551303cfdfd1941287a6",
+    "regions": {
+      "sf-bay-delta": {
+        "cycle": "20261227T1015Z",
+        "issue": "2026-12-27T10:15Z",
+        "index": "4bb82b374cc30b3aa7eca6fe78d9efdf5170463997a684d34a8fae0bba3dc695",
+        "version": {
+          "code": "b6e330c399ce",
+          "region": "b2a2e87f70eb",
+          "calibration": "dbb6684c6b74"
+        },
+        "expected": {
+          "code": "75d68fbdeed1",
+          "region": "b2a2e87f70eb"
+        },
+        "new": false
+      }
+    }
+  },
+  {
+    "time": "2026-12-27T12:43:54.861939+00:00",
+    "release": "cbefe667bea525a1cdcd551303cfdfd1941287a6",
+    "regions": {
+      "sf-bay-delta": {
+        "cycle": "20261227T1115Z",
+        "issue": "2026-12-27T11:15Z",
+        "index": "cc22d3692104c0265d43e1b060d2aaa39feafa487b8ab87a746e4ab47788c893",
+        "version": {
+          "code": "75d68fbdeed1",
+          "region": "b2a2e87f70eb",
+          "calibration": "dbb6684c6b74"
+        },
+        "expected": {
+          "code": "75d68fbdeed1",
+          "region": "b2a2e87f70eb"
+        },
+        "new": true,
+        "habitat": {
+          "days": [
+            "2026-12-27",
+            "2026-12-28",
+            "2026-12-29",
+            "2026-12-30",
+            "2026-12-31",
+            "2027-01-01",
+            "2027-01-02",
+            "2027-01-03",
+            "2027-01-04",
+            "2027-01-05",
+            "2027-01-06",
+            "2027-01-07",
+            "2027-01-08",
+            "2027-01-09",
+            "2027-01-10"
+          ],
+          "counts": {
+            "positive": 45,
+            "protected": 45,
+            "closed": 15
+          },
+          "mismatches": [],
+          "sha256": "892d2ca1964a810dfe36eb38f98d298fd600f3777b5fcf00d1e4d30360a84ca9"
+        }
+      }
+    }
+  }
+]

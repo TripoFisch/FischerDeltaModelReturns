@@ -1,0 +1,69 @@
+{
+  "id": "red-drum-trawls-20261227",
+  "title": "How many Lake Borgne trawls can test the red drum season?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "Only nine of 1,649 eligible Lake Borgne trawls recorded red drum.",
+  "question": "Does the Gulf survey have enough consistent ten-minute tows with red drum detections at both early and later dates?",
+  "physics": "These tows measure catches in a particular net. They cannot establish abundance or absence in the modeled channels.",
+  "prediction": "Neither observation period met the required support. No forecast ranked.",
+  "decision": "Stop before ranking the calendar. Seek a survey with gear better suited to larger red drum.",
+  "method": [
+    "Keep the six named Lake Borgne stations separate from other estuaries. Check dates, species lists and tow records."
+  ],
+  "measured": [
+    "Eligible tows, detections, station overlap, observation years and missing support."
+  ],
+  "results": [
+    "Only nine of 1,649 eligible Lake Borgne trawls recorded red drum.",
+    "Six detections on five dates in the early period and three on three dates later fell below the required 15 detections on ten dates in each.",
+    "The nearest survey location was 2.55 km from the modeled network. None qualified as a channel measurement."
+  ],
+  "limitations": [
+    "The count excludes 45 tows with gear notes, two with conflicting species totals and one failing taxon checks. No cross-estuary pooling."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Trawls",
+      "path": "tools/validation/red_drum_20261227/trawls.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/red_drum_20261227/README.md"
+    },
+    {
+      "label": "Lake Borgne extraction",
+      "path": "tools/validation/red_drum_20261227/lake_borgne.py"
+    },
+    {
+      "label": "Archived tows",
+      "path": "tools/validation/red_drum_20261227/tows.json"
+    },
+    {
+      "label": "Coverage and removals",
+      "path": "tools/validation/red_drum_20261227/support.json"
+    },
+    {
+      "label": "Support checks",
+      "path": "python/tests/test_red_drum.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the Louisiana evidence."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Stop before ranking the calendar. Seek a survey with gear better suited to larger red drum."
+    }
+  ],
+  "source_commit": "11c863166e44e9f8962b2b91627f192134bc7b5d"
+}

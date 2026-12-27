@@ -1,0 +1,72 @@
+{
+  "id": "red-drum-water-20261227",
+  "title": "Where can we measure both temperature and salt on the Louisiana network?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "Morgan City had 600 of 600 December temperature hours, but neither it nor Baton Rouge had a matching practical salinity series under the tested code.",
+  "question": "Which stations can verify river or estuary heat and salinity for red drum habitat without confusing neighboring waters?",
+  "physics": "The two eligible gauges measure river temperatures. Specific conductance is separate from measured practical salinity.",
+  "prediction": "Only coverage was tested. No forecast score or catch inference follows.",
+  "decision": "Advance Morgan City to a separate temperature study. Leave live salt and habitat fields unchanged.",
+  "method": [
+    "Check instrument inventories, channel geometry, observation times, units and flag coverage in cold and warm months."
+  ],
+  "measured": [
+    "Matched station locations, hours of temperature and salinity, metadata and exclusions."
+  ],
+  "results": [
+    "Morgan City had 600 of 600 December temperature hours, but neither it nor Baton Rouge had a matching practical salinity series under the tested code.",
+    "A Caernarvon sensor passed the distance check but measured the outfall channel. We excluded it. Five NOAA locations lacked a verified connection under the screen."
+  ],
+  "limitations": [
+    "Six invalid polygons were excluded. Missing map support cannot establish a physical obstruction. Sensor depth remains uncertain."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Water",
+      "path": "tools/validation/red_drum_20261227/water.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/red_drum_20261227/README.md"
+    },
+    {
+      "label": "Station screens",
+      "path": "tools/validation/red_drum_20261227/river_stations.py"
+    },
+    {
+      "label": "Station receipts and distances",
+      "path": "tools/validation/red_drum_20261227/sites.json"
+    },
+    {
+      "label": "Hourly screening",
+      "path": "tools/validation/red_drum_20261227/river_coverage.py"
+    },
+    {
+      "label": "Coverage and flags",
+      "path": "tools/validation/red_drum_20261227/coverage.json"
+    },
+    {
+      "label": "Regression tests",
+      "path": "python/tests/test_red_drum.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the Louisiana evidence."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Advance Morgan City to a separate temperature study. Leave live salt and habitat fields unchanged."
+    }
+  ],
+  "source_commit": "11c863166e44e9f8962b2b91627f192134bc7b5d"
+}

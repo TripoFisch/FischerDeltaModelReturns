@@ -1,0 +1,56 @@
+{
+  "id": "red-drum-sources-20261227",
+  "title": "Can we check red drum habitat against real Louisiana fish surveys?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "The Louisiana survey archive includes dated trawls with red drum counts, explicit zeroes and tow duration.",
+  "question": "Are there dated red drum samples with gear, zero catches and local water measurements in the modeled estuaries?",
+  "physics": "NOAA flags possible temperature errors in these older trawl records.",
+  "prediction": "Gear-specific survey encounters cannot estimate angler success.",
+  "decision": "Check the six Lake Borgne trawl sites separately. Keep the public fishing advice unchanged.",
+  "method": [
+    "Screen public source descriptions, data dictionaries and archive coverage. Keep surveys, locations and angler reports distinct."
+  ],
+  "measured": [
+    "Accessible effort and catch records, geography, season coverage, candidate controls and material gaps."
+  ],
+  "results": [
+    "The Louisiana survey archive includes dated trawls with red drum counts, explicit zeroes and tow duration.",
+    "Six sites are in Lake Borgne. They can inform a regional survey test if there are enough detections. We could not verify a comparable individual trip series or complete gill-net archive."
+  ],
+  "limitations": [
+    "The survey covered 1986–2007. The accessible merged archive lacks an independent list of all attempted visits."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/red_drum_20261227/protocol.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/red_drum_20261227/README.md"
+    },
+    {
+      "label": "Source receipts and survey sites",
+      "path": "tools/validation/red_drum_20261227/tows.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the Louisiana evidence."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Check the six Lake Borgne trawl sites separately. Keep the public fishing advice unchanged."
+    }
+  ],
+  "source_commit": "11c863166e44e9f8962b2b91627f192134bc7b5d"
+}

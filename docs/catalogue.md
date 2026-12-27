@@ -518,6 +518,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/hudson_bass_20261227/interviews.md`](../tools/validation/hudson_bass_20261227/interviews.md)
 - [`tools/validation/hudson_bass_20261227/protocol.md`](../tools/validation/hudson_bass_20261227/protocol.md)
 
+## Validation archive / hudson_bass_heat_20261227
+
+- [`tools/validation/hudson_bass_heat_20261227/README.md`](../tools/validation/hudson_bass_heat_20261227/README.md)
+- [`tools/validation/hudson_bass_heat_20261227/protocol.md`](../tools/validation/hudson_bass_heat_20261227/protocol.md)
+
 ## Validation archive / humboldt_habitat_20261227
 
 - [`tools/validation/humboldt_habitat_20261227/README.md`](../tools/validation/humboldt_habitat_20261227/README.md)
@@ -538,6 +543,7 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 ## Validation archive / issued_water_20261227
 
+- [`tools/validation/issued_water_20261227/README.md`](../tools/validation/issued_water_20261227/README.md)
 - [`tools/validation/issued_water_20261227/protocol.md`](../tools/validation/issued_water_20261227/protocol.md)
 
 ## Validation archive / land_drains
@@ -690,6 +696,13 @@ Use release notes and archived trials as records of their own dates. The [archit
 ## Validation archive / realshoreline_esi_hfradar_plumes_c20_20261208
 
 - [`tools/validation/realshoreline_esi_hfradar_plumes_c20_20261208/RESULTS.md`](../tools/validation/realshoreline_esi_hfradar_plumes_c20_20261208/RESULTS.md)
+
+## Validation archive / red_drum_20261227
+
+- [`tools/validation/red_drum_20261227/README.md`](../tools/validation/red_drum_20261227/README.md)
+- [`tools/validation/red_drum_20261227/protocol.md`](../tools/validation/red_drum_20261227/protocol.md)
+- [`tools/validation/red_drum_20261227/trawls.md`](../tools/validation/red_drum_20261227/trawls.md)
+- [`tools/validation/red_drum_20261227/water.md`](../tools/validation/red_drum_20261227/water.md)
 
 ## Validation archive / regional_domain_repair
 

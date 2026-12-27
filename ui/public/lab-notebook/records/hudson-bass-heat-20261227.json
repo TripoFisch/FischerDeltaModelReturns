@@ -1,0 +1,73 @@
+{
+  "id": "hudson-bass-heat-20261227",
+  "title": "Did earlier harbor temperatures help predict striped bass encounters?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "Anglers reported striped bass on 428 of 997 qualifying trips. Combining the calendar with earlier harbor temperature ratings predicted about 241.",
+  "question": "Does a regional temperature signal add to the calendar on measured fishing trips, from the next day through two weeks?",
+  "physics": "At least two thermometers contributed. Their ratings disagreed on 22 to 37 of 186 fishing dates, depending on lead and delay.",
+  "prediction": "Neither delay improved on the flat control by interview or by date in any lead band.",
+  "decision": "Reject the persistent harbor temperature adjustment for predicting striped bass encounters. Keep the fishing model unchanged.",
+  "method": [
+    "Combine prior temperature ratings from multiple harbor stations. Compare seasonal weights with and without that regional signal on identically screened dates."
+  ],
+  "measured": [
+    "Boat encounters, supported dates, station disagreements and probability errors at simulated daily lead times when coverage permits."
+  ],
+  "results": [
+    "Anglers reported striped bass on 428 of 997 qualifying trips. Combining the calendar with earlier harbor temperature ratings predicted about 241.",
+    "The earlier flat rate predicted 242 and the calendar alone 240. The combined method had slightly smaller errors than the calendar on days 4–7, but the flat rate did better in all three lead bands.",
+    "At a two-hour delay, day 14 errors in the daily encounter rate ranged from 77 percentage points too low to 29 too high across the middle 80% of dates."
+  ],
+  "limitations": [
+    "The dates and observed seasonal shift were already known. These were retrospective calculations with assumed reporting delays. No competing trip forecast or contemporaneous last interview was verified."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/hudson_bass_heat_20261227/protocol.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/hudson_bass_heat_20261227/README.md"
+    },
+    {
+      "label": "Cutoffs and survey reconstruction",
+      "path": "tools/validation/hudson_bass_heat_20261227/harbor_signal.py"
+    },
+    {
+      "label": "Coverage at both delays",
+      "path": "tools/validation/hudson_bass_heat_20261227/coverage.json"
+    },
+    {
+      "label": "Scoring and decision rules",
+      "path": "tools/validation/hudson_bass_heat_20261227/regional_trip.py"
+    },
+    {
+      "label": "Aggregate results",
+      "path": "tools/validation/hudson_bass_heat_20261227/scores.json"
+    },
+    {
+      "label": "Trial checks",
+      "path": "python/tests/test_hudson_bass_heat.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the relationship between prior harbor conditions and reported fish."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject the persistent harbor temperature adjustment for predicting striped bass encounters. Keep the fishing model unchanged."
+    }
+  ],
+  "source_commit": "11c863166e44e9f8962b2b91627f192134bc7b5d"
+}
