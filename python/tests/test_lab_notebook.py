@@ -181,6 +181,7 @@ def test_recent_studies_have_notebook_evidence():
                        ROOT / "tools/validation/harbor_encounters_20261227",
                        ROOT / "tools/validation/lagoon_habitat_20261227",
                        ROOT / "tools/validation/gulf_river_20261227",
+                       ROOT / "tools/validation/willamette_extension_20261227",
                        ROOT / "tools/validation/newberg_portability_20261227"]
         if folder.is_dir()
         for path in folder.iterdir()

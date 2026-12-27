@@ -1,0 +1,64 @@
+{
+  "id": "willamette-extension-route-20261227",
+  "title": "Is the unnamed reach at Salem on the Willamette?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "The named upstream and downstream reaches linked back to Salem on the Willamette River.",
+  "question": "Do adjacent linked reaches confirm which river supplies this forecast?",
+  "physics": "The two consistent main river links resolve the unnamed reach independently of distance.",
+  "prediction": "This check establishes river identity only.",
+  "decision": "Use the original Salem reach ID for the historical extension. Do not substitute another reach.",
+  "method": [
+    "Follow the official links from Salem to named river sections. Check back links, stream order and identity."
+  ],
+  "measured": [
+    "Neighbour IDs, river names, missing links, river order and reach identity."
+  ],
+  "results": [
+    "The named upstream and downstream reaches linked back to Salem on the Willamette River.",
+    "The primary links agreed in order and direction. A second incoming branch identified the same river but reported order three on the return link and seven from Salem."
+  ],
+  "limitations": [
+    "The secondary branch has inconsistent order metadata."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Route",
+      "path": "tools/validation/willamette_extension_20261227/route.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/willamette_extension_20261227/README.md"
+    },
+    {
+      "label": "Gauges, links, archive and clocks",
+      "path": "tools/validation/willamette_extension_20261227/upper_reaches.py"
+    },
+    {
+      "label": "Reach records and sample checks",
+      "path": "tools/validation/willamette_extension_20261227/sources.json"
+    },
+    {
+      "label": "Offline checks",
+      "path": "python/tests/test_willamette_extension.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new study results. Prior evidence is listed in the attached plan."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Use the original Salem reach ID for the historical extension. Do not substitute another reach."
+    }
+  ],
+  "source_commit": "da5cd9c48fcc55d40393c8d88c4f4413dddd9913"
+}

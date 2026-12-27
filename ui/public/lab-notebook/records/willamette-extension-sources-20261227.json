@@ -1,0 +1,68 @@
+{
+  "id": "willamette-extension-sources-20261227",
+  "title": "Can we follow both tributary forecasts through the end of week two?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "Both upstream reaches supplied four forecasts through day 30. All 30 member and mean checks agreed with the archive within 0.006 ft³/s.",
+  "question": "Can NOAA’s weather-driven long-range flows extend the upstream inputs that stop close to day ten?",
+  "physics": "The gauges identify upstream inputs. Newberg still has no verified downstream forecast match.",
+  "prediction": "No errors were used to select these sources.",
+  "decision": "Test one extension of both upstream bulletins through day 14. Keep the earlier independent test sealed.",
+  "method": [
+    "Check exact upstream gauge and reach identities, forecasts, archives, and timing without using new observations or sealed outcomes."
+  ],
+  "measured": [
+    "Two upstream gauge links, twelve archive member files, and timing for ten older starts with both cutoffs."
+  ],
+  "results": [
+    "Both upstream reaches supplied four forecasts through day 30. All 30 member and mean checks agreed with the archive within 0.006 ft³/s.",
+    "Salem and McMinnville were 417 and 1,677 metres from their forecast reach coordinates. A separate check resolved Salem’s missing reach name. All ten earlier origin times allowed an extension."
+  ],
+  "limitations": [
+    "Gauge links cannot guarantee local accuracy. Delivery checks apply separately to each source file."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/willamette_extension_20261227/protocol.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/willamette_extension_20261227/README.md"
+    },
+    {
+      "label": "Gauges, links, archive and clocks",
+      "path": "tools/validation/willamette_extension_20261227/upper_reaches.py"
+    },
+    {
+      "label": "Reach records and sample checks",
+      "path": "tools/validation/willamette_extension_20261227/sources.json"
+    },
+    {
+      "label": "Archived sample receipts",
+      "path": "tools/validation/gulf_river_20261227/archive.json"
+    },
+    {
+      "label": "Offline checks",
+      "path": "python/tests/test_willamette_extension.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new study results. Prior evidence is listed in the attached plan."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Test one extension of both upstream bulletins through day 14. Keep the earlier independent test sealed."
+    }
+  ],
+  "source_commit": "da5cd9c48fcc55d40393c8d88c4f4413dddd9913"
+}

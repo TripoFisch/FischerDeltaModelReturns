@@ -1282,6 +1282,13 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/wave8_wave9_patched_rebakeoff_20261209/RESULTS.md`](../tools/validation/wave8_wave9_patched_rebakeoff_20261209/RESULTS.md)
 
+## Validation archive / willamette_extension_20261227
+
+- [`tools/validation/willamette_extension_20261227/README.md`](../tools/validation/willamette_extension_20261227/README.md)
+- [`tools/validation/willamette_extension_20261227/extension.md`](../tools/validation/willamette_extension_20261227/extension.md)
+- [`tools/validation/willamette_extension_20261227/protocol.md`](../tools/validation/willamette_extension_20261227/protocol.md)
+- [`tools/validation/willamette_extension_20261227/route.md`](../tools/validation/willamette_extension_20261227/route.md)
+
 ## Validation archive / willamette_heat_20261227
 
 - [`tools/validation/willamette_heat_20261227/README.md`](../tools/validation/willamette_heat_20261227/README.md)
