@@ -1,0 +1,88 @@
+{
+  "id": "passaic-chatham-signal-20261227",
+  "title": "Does the forecast change at Chatham carry down the Passaic?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "While the Chatham forecast lasted, Pine Brook error dropped from 3.29 to 1.74 m³/s and Little Falls from 8.81 to 8.02.",
+  "question": "Do fixed travel times improve forecasts at Pine Brook and Little Falls?",
+  "physics": "The model shifts a change over each measured river distance but leaves tributary variations unresolved.",
+  "prediction": "Through final arrival both controls were beaten on both splits. Continuing the change failed the later error checks.",
+  "decision": "Reject indefinite continuation. Test how to end a short forecast on later starts.",
+  "method": [
+    "Propagate the earlier upstream NOAA forecast change over the mapped reach. Compare with the unchanged original forecast and its last measurement."
+  ],
+  "measured": [
+    "Errors and spread at all 14 days, before and after the final signal reaches each gauge, and by early and later starts."
+  ],
+  "results": [
+    "While the Chatham forecast lasted, Pine Brook error dropped from 3.29 to 1.74 m³/s and Little Falls from 8.81 to 8.02.",
+    "Continuing the final change increased errors on days 6–10 in the earlier half at both gauges. The two age requirements chose the same inputs."
+  ],
+  "limitations": [
+    "NOAA issue times are preserved. The original delivery times of those bulletins are unknown. The archived conditions overlap and do not represent independent floods."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Original operational files remain under separate custody."
+  ],
+  "evidence": [
+    {
+      "label": "Passaic",
+      "path": "tools/validation/green_passaic_20261227/passaic.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/green_passaic_20261227/README.md"
+    },
+    {
+      "label": "Source inventory and clocks",
+      "path": "tools/validation/green_passaic_20261227/inventory.json"
+    },
+    {
+      "label": "Selected historical forecasts",
+      "path": "tools/validation/green_passaic_20261227/forecasts.json"
+    },
+    {
+      "label": "Station and input checks",
+      "path": "tools/validation/green_passaic_20261227/intake_rivers.py"
+    },
+    {
+      "label": "Original paired readings",
+      "path": "tools/validation/green_passaic_20261227/pairs.json"
+    },
+    {
+      "label": "Read-only extraction",
+      "path": "tools/validation/green_passaic_20261227/extract_rivers.py"
+    },
+    {
+      "label": "Earlier errors and decisions",
+      "path": "tools/validation/green_passaic_20261227/results.json"
+    },
+    {
+      "label": "Frozen travel and comparison rules",
+      "path": "tools/validation/green_passaic_20261227/river_trial.py"
+    },
+    {
+      "label": "Offline checks without live data",
+      "path": "python/tests/test_green_passaic.py"
+    },
+    {
+      "label": "Matching rules",
+      "path": "tools/validation/green_passaic_20261227/matched.md"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new river results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject indefinite continuation. Test how to end a short forecast on later starts."
+    }
+  ],
+  "source_commit": "d7311609dd183e500ced58816b25f62d5afa3014"
+}

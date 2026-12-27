@@ -1,0 +1,93 @@
+{
+  "id": "green-release-signal-20261227",
+  "title": "Can a forecast below Howard Hanson Dam help at Auburn?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "The Green replay increased error through the final arrival at Auburn from 19.57 to 20.84 m³/s. Older forecast inputs gave 20.42.",
+  "question": "Does a predicted change below the dam help downstream despite uncertain diversions?",
+  "physics": "Routing only the change below the dam omits part of the distance to Palmer and cannot account for changing withdrawals or local inflows.",
+  "prediction": "Both issue delays failed. The first start was worse through the final arrival with both delays.",
+  "decision": "Reject this release adjustment. Keep the issued model.",
+  "method": [
+    "Use the below-dam river forecast as a separate upstream driver. Compare against the original forecast and holding the last reading at Auburn."
+  ],
+  "measured": [
+    "Discharge error by lead and start, before and after the final forecast reaches Auburn, including sensitivity to issue delay."
+  ],
+  "results": [
+    "The Green replay increased error through the final arrival at Auburn from 19.57 to 20.84 m³/s. Older forecast inputs gave 20.42.",
+    "Days 6–10 worsened from 18.67 to 31.09. The apparent day-14 gain disappeared when we used forecasts at least six hours old."
+  ],
+  "limitations": [
+    "NOAA issue times are preserved. The original delivery times of those bulletins are unknown. The archived conditions overlap and do not represent independent floods.",
+    "Only two starts. The ten-hour lag covers the mapped reach below Palmer."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Original operational files remain under separate custody."
+  ],
+  "evidence": [
+    {
+      "label": "Green",
+      "path": "tools/validation/green_passaic_20261227/green.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/green_passaic_20261227/README.md"
+    },
+    {
+      "label": "Source inventory and clocks",
+      "path": "tools/validation/green_passaic_20261227/inventory.json"
+    },
+    {
+      "label": "Selected historical forecasts",
+      "path": "tools/validation/green_passaic_20261227/forecasts.json"
+    },
+    {
+      "label": "Station and input checks",
+      "path": "tools/validation/green_passaic_20261227/intake_rivers.py"
+    },
+    {
+      "label": "Original paired readings",
+      "path": "tools/validation/green_passaic_20261227/pairs.json"
+    },
+    {
+      "label": "Read-only extraction",
+      "path": "tools/validation/green_passaic_20261227/extract_rivers.py"
+    },
+    {
+      "label": "Earlier errors and decisions",
+      "path": "tools/validation/green_passaic_20261227/results.json"
+    },
+    {
+      "label": "Frozen travel and comparison rules",
+      "path": "tools/validation/green_passaic_20261227/river_trial.py"
+    },
+    {
+      "label": "Offline checks without live data",
+      "path": "python/tests/test_green_passaic.py"
+    },
+    {
+      "label": "Matching rules",
+      "path": "tools/validation/green_passaic_20261227/matched.md"
+    },
+    {
+      "label": "Shared travel method",
+      "path": "tools/validation/green_passaic_20261227/passaic.md"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new river results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject this release adjustment. Keep the issued model."
+    }
+  ],
+  "source_commit": "d7311609dd183e500ced58816b25f62d5afa3014"
+}

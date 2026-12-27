@@ -454,6 +454,16 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/grand_last14days_all_published_regions_c34_20261208/PRE_REGISTRATION.md`](../tools/validation/grand_last14days_all_published_regions_c34_20261208/PRE_REGISTRATION.md)
 - [`tools/validation/grand_last14days_all_published_regions_c34_20261208/RESULTS.md`](../tools/validation/grand_last14days_all_published_regions_c34_20261208/RESULTS.md)
 
+## Validation archive / green_passaic_20261227
+
+- [`tools/validation/green_passaic_20261227/README.md`](../tools/validation/green_passaic_20261227/README.md)
+- [`tools/validation/green_passaic_20261227/aligned.md`](../tools/validation/green_passaic_20261227/aligned.md)
+- [`tools/validation/green_passaic_20261227/green.md`](../tools/validation/green_passaic_20261227/green.md)
+- [`tools/validation/green_passaic_20261227/matched.md`](../tools/validation/green_passaic_20261227/matched.md)
+- [`tools/validation/green_passaic_20261227/passaic.md`](../tools/validation/green_passaic_20261227/passaic.md)
+- [`tools/validation/green_passaic_20261227/protocol.md`](../tools/validation/green_passaic_20261227/protocol.md)
+- [`tools/validation/green_passaic_20261227/transition.md`](../tools/validation/green_passaic_20261227/transition.md)
+
 ## Validation archive / guardrail_sweep_froude_ice_biosidecar_c23_20261208
 
 - [`tools/validation/guardrail_sweep_froude_ice_biosidecar_c23_20261208/PRE_REGISTRATION.md`](../tools/validation/guardrail_sweep_froude_ice_biosidecar_c23_20261208/PRE_REGISTRATION.md)

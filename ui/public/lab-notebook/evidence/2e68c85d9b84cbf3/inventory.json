@@ -1,0 +1,739 @@
+{
+  "clocks": {
+    "ny-harbor": [
+      [
+        1796882400,
+        1796885080,
+        1796885082
+      ],
+      [
+        1796960700,
+        1796962400,
+        1796962401
+      ],
+      [
+        1797043500,
+        1797045209,
+        1797045210
+      ],
+      [
+        1797137100,
+        1797138752,
+        1797138753
+      ]
+    ],
+    "puget-sound": [
+      [
+        1796968800,
+        1796972893,
+        1796972894
+      ],
+      [
+        1797039900,
+        1797042506,
+        1797042507
+      ]
+    ]
+  },
+  "sites": {
+    "CAMN4": {
+      "usgs": "01379500",
+      "region": "ny-harbor",
+      "role": "input",
+      "latest": {
+        "points": 12,
+        "field": "secondary",
+        "issue": 1798333200,
+        "created": 1798333783,
+        "first": 1798351200,
+        "last": 1798588800,
+        "after_capture": 11,
+        "hours_after_capture": 63.14361111111111
+      },
+      "archive_issues": 6,
+      "starts": [
+        {
+          "issue": 1796882400,
+          "origin": 1796882400,
+          "published": 1796885082,
+          "exact_issue": false,
+          "age_checks": {
+            "1": {
+              "issued": 1796829780,
+              "valid": true,
+              "n": 12,
+              "first": 1796839200,
+              "last": 1797076800,
+              "future": 9,
+              "hours": 54.0,
+              "brackets_48h": true
+            },
+            "6": {
+              "issued": 1796829780,
+              "valid": true,
+              "n": 12,
+              "first": 1796839200,
+              "last": 1797076800,
+              "future": 9,
+              "hours": 54.0,
+              "brackets_48h": true
+            }
+          },
+          "supported": true
+        },
+        {
+          "issue": 1796960700,
+          "origin": 1796960700,
+          "published": 1796962401,
+          "exact_issue": false,
+          "age_checks": {
+            "1": {
+              "issued": 1796911020,
+              "valid": true,
+              "n": 12,
+              "first": 1796925600,
+              "last": 1797163200,
+              "future": 10,
+              "hours": 56.25,
+              "brackets_48h": true
+            },
+            "6": {
+              "issued": 1796911020,
+              "valid": true,
+              "n": 12,
+              "first": 1796925600,
+              "last": 1797163200,
+              "future": 10,
+              "hours": 56.25,
+              "brackets_48h": true
+            }
+          },
+          "supported": true
+        },
+        {
+          "issue": 1797043500,
+          "origin": 1797043500,
+          "published": 1797045210,
+          "exact_issue": false,
+          "age_checks": {
+            "1": {
+              "issued": 1796999100,
+              "valid": true,
+              "n": 12,
+              "first": 1797012000,
+              "last": 1797249600,
+              "future": 10,
+              "hours": 57.25,
+              "brackets_48h": true
+            },
+            "6": {
+              "issued": 1796999100,
+              "valid": true,
+              "n": 12,
+              "first": 1797012000,
+              "last": 1797249600,
+              "future": 10,
+              "hours": 57.25,
+              "brackets_48h": true
+            }
+          },
+          "supported": true
+        },
+        {
+          "issue": 1797137100,
+          "origin": 1797137100,
+          "published": 1797138753,
+          "exact_issue": false,
+          "age_checks": {
+            "1": {
+              "issued": 1797088320,
+              "valid": true,
+              "n": 12,
+              "first": 1797098400,
+              "last": 1797336000,
+              "future": 10,
+              "hours": 55.25,
+              "brackets_48h": true
+            },
+            "6": {
+              "issued": 1797088320,
+              "valid": true,
+              "n": 12,
+              "first": 1797098400,
+              "last": 1797336000,
+              "future": 10,
+              "hours": 55.25,
+              "brackets_48h": true
+            }
+          },
+          "supported": true
+        }
+      ],
+      "supported": 4,
+      "input_candidate": true
+    },
+    "PINN4": {
+      "usgs": "01381900",
+      "region": "ny-harbor",
+      "role": "target",
+      "latest": {
+        "points": 12,
+        "field": "secondary",
+        "issue": 1798333200,
+        "created": 1798333795,
+        "first": 1798351200,
+        "last": 1798588800,
+        "after_capture": 11,
+        "hours_after_capture": 63.14361111111111
+      },
+      "archive_issues": 6,
+      "starts": [
+        {
+          "issue": 1796882400,
+          "origin": 1796882400,
+          "published": 1796885082,
+          "exact_issue": false,
+          "age_checks": {
+            "1": {
+              "issued": 1796829780,
+              "valid": true,
+              "n": 12,
+              "first": 1796839200,
+              "last": 1797076800,
+              "future": 9,
+              "hours": 54.0,
+              "brackets_48h": true
+            },
+            "6": {
+              "issued": 1796829780,
+              "valid": true,
+              "n": 12,
+              "first": 1796839200,
+              "last": 1797076800,
+              "future": 9,
+              "hours": 54.0,
+              "brackets_48h": true
+            }
+          },
+          "supported": true
+        },
+        {
+          "issue": 1796960700,
+          "origin": 1796960700,
+          "published": 1796962401,
+          "exact_issue": false,
+          "age_checks": {
+            "1": {
+              "issued": 1796911020,
+              "valid": true,
+              "n": 12,
+              "first": 1796925600,
+              "last": 1797163200,
+              "future": 10,
+              "hours": 56.25,
+              "brackets_48h": true
+            },
+            "6": {
+              "issued": 1796911020,
+              "valid": true,
+              "n": 12,
+              "first": 1796925600,
+              "last": 1797163200,
+              "future": 10,
+              "hours": 56.25,
+              "brackets_48h": true
+            }
+          },
+          "supported": true
+        },
+        {
+          "issue": 1797043500,
+          "origin": 1797043500,
+          "published": 1797045210,
+          "exact_issue": false,
+          "age_checks": {
+            "1": {
+              "issued": 1796999100,
+              "valid": true,
+              "n": 12,
+              "first": 1797012000,
+              "last": 1797249600,
+              "future": 10,
+              "hours": 57.25,
+              "brackets_48h": true
+            },
+            "6": {
+              "issued": 1796999100,
+              "valid": true,
+              "n": 12,
+              "first": 1797012000,
+              "last": 1797249600,
+              "future": 10,
+              "hours": 57.25,
+              "brackets_48h": true
+            }
+          },
+          "supported": true
+        },
+        {
+          "issue": 1797137100,
+          "origin": 1797137100,
+          "published": 1797138753,
+          "exact_issue": false,
+          "age_checks": {
+            "1": {
+              "issued": 1797088320,
+              "valid": true,
+              "n": 12,
+              "first": 1797098400,
+              "last": 1797336000,
+              "future": 10,
+              "hours": 55.25,
+              "brackets_48h": true
+            },
+            "6": {
+              "issued": 1797088320,
+              "valid": true,
+              "n": 12,
+              "first": 1797098400,
+              "last": 1797336000,
+              "future": 10,
+              "hours": 55.25,
+              "brackets_48h": true
+            }
+          },
+          "supported": true
+        }
+      ],
+      "supported": 4,
+      "input_candidate": false
+    },
+    "LTFN4": {
+      "usgs": "01389500",
+      "region": "ny-harbor",
+      "role": "target",
+      "latest": {
+        "points": 12,
+        "field": "secondary",
+        "issue": 1798333200,
+        "created": 1798333790,
+        "first": 1798351200,
+        "last": 1798588800,
+        "after_capture": 11,
+        "hours_after_capture": 63.14333333333333
+      },
+      "archive_issues": 6,
+      "starts": [
+        {
+          "issue": 1796882400,
+          "origin": 1796882400,
+          "published": 1796885082,
+          "exact_issue": false,
+          "age_checks": {
+            "1": {
+              "issued": 1796829780,
+              "valid": true,
+              "n": 12,
+              "first": 1796839200,
+              "last": 1797076800,
+              "future": 9,
+              "hours": 54.0,
+              "brackets_48h": true
+            },
+            "6": {
+              "issued": 1796829780,
+              "valid": true,
+              "n": 12,
+              "first": 1796839200,
+              "last": 1797076800,
+              "future": 9,
+              "hours": 54.0,
+              "brackets_48h": true
+            }
+          },
+          "supported": true
+        },
+        {
+          "issue": 1796960700,
+          "origin": 1796960700,
+          "published": 1796962401,
+          "exact_issue": false,
+          "age_checks": {
+            "1": {
+              "issued": 1796911020,
+              "valid": true,
+              "n": 12,
+              "first": 1796925600,
+              "last": 1797163200,
+              "future": 10,
+              "hours": 56.25,
+              "brackets_48h": true
+            },
+            "6": {
+              "issued": 1796911020,
+              "valid": true,
+              "n": 12,
+              "first": 1796925600,
+              "last": 1797163200,
+              "future": 10,
+              "hours": 56.25,
+              "brackets_48h": true
+            }
+          },
+          "supported": true
+        },
+        {
+          "issue": 1797043500,
+          "origin": 1797043500,
+          "published": 1797045210,
+          "exact_issue": false,
+          "age_checks": {
+            "1": {
+              "issued": 1796999100,
+              "valid": true,
+              "n": 12,
+              "first": 1797012000,
+              "last": 1797249600,
+              "future": 10,
+              "hours": 57.25,
+              "brackets_48h": true
+            },
+            "6": {
+              "issued": 1796999100,
+              "valid": true,
+              "n": 12,
+              "first": 1797012000,
+              "last": 1797249600,
+              "future": 10,
+              "hours": 57.25,
+              "brackets_48h": true
+            }
+          },
+          "supported": true
+        },
+        {
+          "issue": 1797137100,
+          "origin": 1797137100,
+          "published": 1797138753,
+          "exact_issue": false,
+          "age_checks": {
+            "1": {
+              "issued": 1797088320,
+              "valid": true,
+              "n": 12,
+              "first": 1797098400,
+              "last": 1797336000,
+              "future": 10,
+              "hours": 55.25,
+              "brackets_48h": true
+            },
+            "6": {
+              "issued": 1797088320,
+              "valid": true,
+              "n": 12,
+              "first": 1797098400,
+              "last": 1797336000,
+              "future": 10,
+              "hours": 55.25,
+              "brackets_48h": true
+            }
+          },
+          "supported": true
+        }
+      ],
+      "supported": 4,
+      "input_candidate": false
+    },
+    "GPUW1": {
+      "usgs": "12106700",
+      "region": "puget-sound",
+      "role": "input",
+      "latest": {
+        "points": 0
+      },
+      "archive_issues": 0,
+      "starts": [
+        {
+          "issue": 1796968800,
+          "origin": 1796968800,
+          "published": 1796972894,
+          "exact_issue": false,
+          "age_checks": {
+            "1": null,
+            "6": null
+          },
+          "supported": false
+        },
+        {
+          "issue": 1797039900,
+          "origin": 1797039900,
+          "published": 1797042507,
+          "exact_issue": false,
+          "age_checks": {
+            "1": null,
+            "6": null
+          },
+          "supported": false
+        }
+      ],
+      "supported": 0,
+      "input_candidate": false
+    },
+    "AUBW1": {
+      "usgs": "12113000",
+      "region": "puget-sound",
+      "role": "target",
+      "latest": {
+        "points": 39,
+        "field": "primary",
+        "issue": 1798321560,
+        "created": 1798322126,
+        "first": 1798329600,
+        "last": 1799150400,
+        "after_capture": 37,
+        "hours_after_capture": 219.1375
+      },
+      "archive_issues": 13,
+      "starts": [
+        {
+          "issue": 1796968800,
+          "origin": 1796968800,
+          "published": 1796972894,
+          "exact_issue": false,
+          "age_checks": {
+            "1": {
+              "issued": 1796948700,
+              "valid": true,
+              "n": 38,
+              "first": 1796968800,
+              "last": 1797768000,
+              "future": 37,
+              "hours": 222.0,
+              "brackets_48h": true
+            },
+            "6": {
+              "issued": 1796942940,
+              "valid": true,
+              "n": 39,
+              "first": 1796947200,
+              "last": 1797768000,
+              "future": 37,
+              "hours": 222.0,
+              "brackets_48h": true
+            }
+          },
+          "supported": true
+        },
+        {
+          "issue": 1797039900,
+          "origin": 1797039900,
+          "published": 1797042507,
+          "exact_issue": false,
+          "age_checks": {
+            "1": {
+              "issued": 1797029340,
+              "valid": true,
+              "n": 39,
+              "first": 1797033600,
+              "last": 1797854400,
+              "future": 38,
+              "hours": 226.25,
+              "brackets_48h": true
+            },
+            "6": {
+              "issued": 1797004980,
+              "valid": true,
+              "n": 40,
+              "first": 1797012000,
+              "last": 1797854400,
+              "future": 38,
+              "hours": 226.25,
+              "brackets_48h": true
+            }
+          },
+          "supported": true
+        }
+      ],
+      "supported": 2,
+      "input_candidate": false
+    },
+    "HAHW1": {
+      "usgs": "12105900",
+      "region": "puget-sound",
+      "role": "different upstream site",
+      "latest": {
+        "points": 39,
+        "field": "secondary",
+        "issue": 1798321560,
+        "created": 1798322194,
+        "first": 1798329600,
+        "last": 1799150400,
+        "after_capture": 37,
+        "hours_after_capture": 219.1375
+      },
+      "archive_issues": 13,
+      "starts": [
+        {
+          "issue": 1796968800,
+          "origin": 1796968800,
+          "published": 1796972894,
+          "exact_issue": false,
+          "age_checks": {
+            "1": {
+              "issued": 1796948700,
+              "valid": true,
+              "n": 38,
+              "first": 1796968800,
+              "last": 1797768000,
+              "future": 37,
+              "hours": 222.0,
+              "brackets_48h": true
+            },
+            "6": {
+              "issued": 1796942940,
+              "valid": true,
+              "n": 39,
+              "first": 1796947200,
+              "last": 1797768000,
+              "future": 37,
+              "hours": 222.0,
+              "brackets_48h": true
+            }
+          },
+          "supported": true
+        },
+        {
+          "issue": 1797039900,
+          "origin": 1797039900,
+          "published": 1797042507,
+          "exact_issue": false,
+          "age_checks": {
+            "1": {
+              "issued": 1797029340,
+              "valid": true,
+              "n": 39,
+              "first": 1797033600,
+              "last": 1797854400,
+              "future": 38,
+              "hours": 226.25,
+              "brackets_48h": true
+            },
+            "6": {
+              "issued": 1797004980,
+              "valid": true,
+              "n": 40,
+              "first": 1797012000,
+              "last": 1797854400,
+              "future": 38,
+              "hours": 226.25,
+              "brackets_48h": true
+            }
+          },
+          "supported": true
+        }
+      ],
+      "supported": 2,
+      "input_candidate": false
+    }
+  },
+  "xml_counts": {
+    "HAHW1": 37,
+    "GPUW1": 0
+  },
+  "bulletins": {
+    "PHI": "ERROR: Could not Find: HMLPHI",
+    "SEW": "ERROR: Could not Find: HMLSEW"
+  },
+  "receipts": {
+    "CAMN4.json": {
+      "url": "https://api.water.noaa.gov/nwps/v1/gauges/CAMN4",
+      "retrieved": 1798361483,
+      "sha256": "58176ca02f5f0f595341bc0404d6ce9bf0daf80aff107d1b04a2e38dd5918fb3"
+    },
+    "CAMN4-fc.json": {
+      "url": "https://api.water.noaa.gov/nwps/v1/gauges/CAMN4/stageflow/forecast",
+      "retrieved": 1798361483,
+      "sha256": "b66edcd2c5b39c92a62ede707dd7a5ba7478e740855817aca5539f8fac63be03"
+    },
+    "PINN4.json": {
+      "url": "https://api.water.noaa.gov/nwps/v1/gauges/PINN4",
+      "retrieved": 1798361483,
+      "sha256": "a47e8bf0363fd537c80865b8aa4acbd9cc364cd9baa751ce2b00c0a92e4e6327"
+    },
+    "PINN4-fc.json": {
+      "url": "https://api.water.noaa.gov/nwps/v1/gauges/PINN4/stageflow/forecast",
+      "retrieved": 1798361483,
+      "sha256": "de3979a12ba765881d261fdf13c3129ce6b8ee74c852779fc378f4ccf9cb9bbc"
+    },
+    "LTFN4.json": {
+      "url": "https://api.water.noaa.gov/nwps/v1/gauges/LTFN4",
+      "retrieved": 1798361484,
+      "sha256": "691de1476d649f2894191f1cd032956de479bf183ab649dac75a1ed3946de8bd"
+    },
+    "LTFN4-fc.json": {
+      "url": "https://api.water.noaa.gov/nwps/v1/gauges/LTFN4/stageflow/forecast",
+      "retrieved": 1798361484,
+      "sha256": "7aa62fe63939fddb053dfaba0e4bee3620817e8bbfb3bee02a3597897c166a6f"
+    },
+    "hml-nj.csv": {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/hml.py?station=CAMN4,PINN4,LTFN4&sts=2026-12-08T00:00Z&ets=2026-12-14T00:00Z&fmt=csv&kind=forecasts&tz=UTC",
+      "retrieved": 1798361484,
+      "sha256": "207247794e15c6c1479d89f159215aebdcb801992117e306db7906da451d9761"
+    },
+    "GPUW1.json": {
+      "url": "https://api.water.noaa.gov/nwps/v1/gauges/GPUW1",
+      "retrieved": 1798361504,
+      "sha256": "a4724a653d1f0870d657e22c9d9a4596d87ae377a2bed3790f0cf1c3ede11cbd"
+    },
+    "GPUW1-fc.json": {
+      "url": "https://api.water.noaa.gov/nwps/v1/gauges/GPUW1/stageflow/forecast",
+      "retrieved": 1798361504,
+      "sha256": "cb622847bbffafd7faf02156546e469937debd7104dbf67d9d85162e243f3d9d"
+    },
+    "AUBW1.json": {
+      "url": "https://api.water.noaa.gov/nwps/v1/gauges/AUBW1",
+      "retrieved": 1798361505,
+      "sha256": "21fc396b86380b35e93d593a9d9dbc4cbd2929bf035531662b788dc4caaa7ced"
+    },
+    "AUBW1-fc.json": {
+      "url": "https://api.water.noaa.gov/nwps/v1/gauges/AUBW1/stageflow/forecast",
+      "retrieved": 1798361505,
+      "sha256": "60631080aeb0f32d55d8edfcb61f12c3b2958b781288e6e09eb7b36df9e0f396"
+    },
+    "HAHW1.json": {
+      "url": "https://api.water.noaa.gov/nwps/v1/gauges/HAHW1",
+      "retrieved": 1798361505,
+      "sha256": "3ab434fe157e87fe2dccfed15c8bc5dd9c958c293a09dbbffe7348995a559fcb"
+    },
+    "HAHW1-fc.json": {
+      "url": "https://api.water.noaa.gov/nwps/v1/gauges/HAHW1/stageflow/forecast",
+      "retrieved": 1798361505,
+      "sha256": "4a59af92927f952c6c78654dfbe9291c12257110a6b6b8f77b0c27dbd4bee1da"
+    },
+    "hml-wa.csv": {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/hml.py?station=GPUW1,AUBW1,HAHW1&sts=2026-12-08T00:00Z&ets=2026-12-14T00:00Z&fmt=csv&kind=forecasts&tz=UTC",
+      "retrieved": 1798361506,
+      "sha256": "f1cb79156d31a357a4c4a81d1b9f39823f85b870a800bb84dfac6ac4aa209a53"
+    },
+    "palmer-qr.xml": {
+      "url": "https://www.nwrfc.noaa.gov/xml/xml.cgi?id=GPUW1&pe=QR&dtype=b&numdays=10",
+      "retrieved": 1798361509,
+      "sha256": "0ca4e766b4361d683c3fb7f34df6703c67a0b17961fa1dd518fffe9b46c8a1ab"
+    },
+    "hanson-qr.xml": {
+      "url": "https://www.nwrfc.noaa.gov/xml/xml.cgi?id=HAHW1&pe=QR&dtype=b&numdays=10",
+      "retrieved": 1798361510,
+      "sha256": "0e38e40bf0dad3f6ac36c49eb8aaa88029fadb5c57293c5c6704de5f32337645"
+    },
+    "bulletin-PHI.txt": {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?limit=999&pil=HMLPHI&fmt=text&sdate=2026-12-09&edate=2026-12-13",
+      "retrieved": 1798361543,
+      "sha256": "a9befb3485275b89b7340dfb30b13d6426a51693e265f83729bf899be2fb1e16"
+    },
+    "bulletin-SEW.txt": {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?limit=999&pil=HMLSEW&fmt=text&sdate=2026-12-09&edate=2026-12-13",
+      "retrieved": 1798361543,
+      "sha256": "73c55b93da9568e2fab08a9d066f3614102a0357ac85779fce3bc7c16161b1cc"
+    }
+  }
+}

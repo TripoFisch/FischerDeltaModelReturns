@@ -1,0 +1,69 @@
+{
+  "id": "green-passaic-inputs-20261227",
+  "title": "Can the Green and Passaic use actual river forecasts?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "All four original Passaic starts had at least two days of discharge forecasts at Chatham. No comparable forecast was found at Palmer on the Green.",
+  "question": "Which upstream discharges can replace the held input, and which downstream stations have independent forecasts?",
+  "physics": "Require exact gauge identity. The water below a dam, inflow to a reservoir and the release gauge used by the model are different quantities or sites.",
+  "prediction": "Availability cannot establish accuracy.",
+  "decision": "Use Chatham in a replay and consider the below-dam Green station only in its own separate experiment.",
+  "method": [
+    "Verify gauge identity, physical quantity and forecast times at two Green and three Passaic sites. Check both nominal one-hour and conservative six-hour issue delays at all previously scored starts."
+  ],
+  "measured": [
+    "Official identities and units, eligible issue and target times, missing coverage and uninterrupted lead at each site. Do not evaluate errors yet."
+  ],
+  "results": [
+    "All four original Passaic starts had at least two days of discharge forecasts at Chatham. No comparable forecast was found at Palmer on the Green.",
+    "A station below Howard Hanson Dam had forecasts at a different point. At Auburn the first field was discharge and the second was river height. The Passaic files used the opposite order.",
+    "At capture the three Passaic sites had about 63 hours of forecasts left and Auburn had 219. No official issue matched a saved Sturgeon start exactly."
+  ],
+  "limitations": [
+    "NOAA issue times are preserved. The original delivery times of those bulletins are unknown. The archived conditions overlap and do not represent independent floods."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Original operational files remain under separate custody."
+  ],
+  "evidence": [
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/green_passaic_20261227/protocol.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/green_passaic_20261227/README.md"
+    },
+    {
+      "label": "Source inventory and clocks",
+      "path": "tools/validation/green_passaic_20261227/inventory.json"
+    },
+    {
+      "label": "Selected historical forecasts",
+      "path": "tools/validation/green_passaic_20261227/forecasts.json"
+    },
+    {
+      "label": "Station and input checks",
+      "path": "tools/validation/green_passaic_20261227/intake_rivers.py"
+    },
+    {
+      "label": "Offline checks without live data",
+      "path": "python/tests/test_green_passaic.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new river results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Use Chatham in a replay and consider the below-dam Green station only in its own separate experiment."
+    }
+  ],
+  "source_commit": "d7311609dd183e500ced58816b25f62d5afa3014"
+}

@@ -1,0 +1,94 @@
+{
+  "id": "passaic-forecast-end-20261227",
+  "title": "When should we stop using a short river forecast?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "Changing flows helped again in the first two to three days. The proposed transition back to the issued model was worse than continuing the final change.",
+  "question": "Can a 12-hour return to the original model preserve the first gains without a long error after the forecast ends?",
+  "physics": "Measured changes at a downstream gauge cannot reveal future runoff from intervening tributaries. The experiment used earlier Chatham forecasts and fixed travel times.",
+  "prediction": "Both time splits improved before the last arrival. The transition did not pass the full comparison at either site.",
+  "decision": "Reject the twelve-hour transition. Preserve the short-range evidence separately.",
+  "method": [
+    "Leave the incoming forecast unchanged through its final arrival. Test a fixed transition on later issued forecasts at both Passaic gauges."
+  ],
+  "measured": [
+    "Control errors, historical spread by day, missing observations, timing and errors after the signal ends."
+  ],
+  "results": [
+    "Changing flows helped again in the first two to three days. The proposed transition back to the issued model was worse than continuing the final change.",
+    "Across ten new starts with a six-hour input delay, error through the last signal fell from 11.36 to 7.67 m³/s at Pine Brook and from 26.67 to 24.15 at Little Falls.",
+    "After that, the transition missed by 50.86 at Pine Brook and 123.06 at Little Falls. Continuing the change gave 48.79 and 120.59. Separating the 148 fallback pairs per site under the one-hour rule from the later group left both decisions unchanged."
+  ],
+  "limitations": [
+    "NOAA issue times are preserved. The original delivery times of those bulletins are unknown. The archived conditions overlap and do not represent independent floods.",
+    "The 740 paired readings at each gauge reach day 13 at most. December 14–23 starts can overlap the earlier comparison targets."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Original operational files remain under separate custody."
+  ],
+  "evidence": [
+    {
+      "label": "Transition",
+      "path": "tools/validation/green_passaic_20261227/transition.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/green_passaic_20261227/README.md"
+    },
+    {
+      "label": "Input parser and units",
+      "path": "tools/validation/green_passaic_20261227/intake_rivers.py"
+    },
+    {
+      "label": "Travel calculation",
+      "path": "tools/validation/green_passaic_20261227/river_trial.py"
+    },
+    {
+      "label": "Later upstream and comparison issues",
+      "path": "tools/validation/green_passaic_20261227/later-inputs.json"
+    },
+    {
+      "label": "Original matched measurements and controls",
+      "path": "tools/validation/green_passaic_20261227/later-pairs.json"
+    },
+    {
+      "label": "Independent clock extraction",
+      "path": "tools/validation/green_passaic_20261227/extract_later.py"
+    },
+    {
+      "label": "Later decisions and errors",
+      "path": "tools/validation/green_passaic_20261227/later-results.json"
+    },
+    {
+      "label": "Later comparison",
+      "path": "tools/validation/green_passaic_20261227/later.py"
+    },
+    {
+      "label": "Offline checks without live data",
+      "path": "python/tests/test_green_passaic.py"
+    },
+    {
+      "label": "Original travel protocol",
+      "path": "tools/validation/green_passaic_20261227/passaic.md"
+    },
+    {
+      "label": "Matching rules",
+      "path": "tools/validation/green_passaic_20261227/matched.md"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new river results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject the twelve-hour transition. Preserve the short-range evidence separately."
+    }
+  ],
+  "source_commit": "d7311609dd183e500ced58816b25f62d5afa3014"
+}

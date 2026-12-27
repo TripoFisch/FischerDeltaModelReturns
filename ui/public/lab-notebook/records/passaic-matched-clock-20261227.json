@@ -1,0 +1,90 @@
+{
+  "id": "passaic-matched-clock-20261227",
+  "title": "Can we test the Passaic at NOAA’s own issue times?",
+  "date": "2026-12-27",
+  "phase": "Forecast verification",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "NOAA was closer over the three-day comparison at both gauges. The historical trial beat holding the last reading at both.",
+  "question": "How does the trial compare against an official downstream forecast for exactly the same start and gauge?",
+  "physics": "The trial used only a previous Chatham forecast and a time-stamped measurement that Sturgeon had already saved at the downstream gauge. The official downstream forecast was used only to measure relative accuracy.",
+  "prediction": "The matched replay showed a gap at Little Falls even before the upstream driver ran out.",
+  "decision": "Withhold the trial. Check the missing tributaries and the weather inputs across the basin.",
+  "method": [
+    "Replay the fixed travel rule with earlier captured flow readings and older upstream forecasts. Test only at the official issue and target times."
+  ],
+  "measured": [
+    "Exact matched readings, support, error spread and skill against the official and last-reading controls on the same samples."
+  ],
+  "results": [
+    "NOAA was closer over the three-day comparison at both gauges. The historical trial beat holding the last reading at both.",
+    "On 120 matched discharge readings per site, official, trial and held errors were 14.21, 19.85 and 25.14 m³/s at Pine Brook. At Little Falls they were 18.17, 47.32 and 51.89.",
+    "At Pine Brook the first day favoured the trial, 4.76 against 13.56. The third day favoured NOAA, 15.28 against 30.02. At Little Falls NOAA was closer on all three days."
+  ],
+  "limitations": [
+    "NOAA issue times are preserved. The original delivery times of those bulletins are unknown. The archived conditions overlap and do not represent independent floods.",
+    "NOAA issued its forecasts. Sturgeon was replayed at those issue times with earlier captured readings. The comparison does not measure the public map’s performance."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Original operational files remain under separate custody."
+  ],
+  "evidence": [
+    {
+      "label": "Aligned",
+      "path": "tools/validation/green_passaic_20261227/aligned.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/green_passaic_20261227/README.md"
+    },
+    {
+      "label": "Input parser and units",
+      "path": "tools/validation/green_passaic_20261227/intake_rivers.py"
+    },
+    {
+      "label": "Travel calculation",
+      "path": "tools/validation/green_passaic_20261227/river_trial.py"
+    },
+    {
+      "label": "Later upstream and comparison issues",
+      "path": "tools/validation/green_passaic_20261227/later-inputs.json"
+    },
+    {
+      "label": "Original matched measurements and controls",
+      "path": "tools/validation/green_passaic_20261227/later-pairs.json"
+    },
+    {
+      "label": "Independent clock extraction",
+      "path": "tools/validation/green_passaic_20261227/extract_later.py"
+    },
+    {
+      "label": "Later decisions and errors",
+      "path": "tools/validation/green_passaic_20261227/later-results.json"
+    },
+    {
+      "label": "Later comparison",
+      "path": "tools/validation/green_passaic_20261227/later.py"
+    },
+    {
+      "label": "Offline checks without live data",
+      "path": "python/tests/test_green_passaic.py"
+    },
+    {
+      "label": "Original travel protocol",
+      "path": "tools/validation/green_passaic_20261227/passaic.md"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new river results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Withhold the trial. Check the missing tributaries and the weather inputs across the basin."
+    }
+  ],
+  "source_commit": "d7311609dd183e500ced58816b25f62d5afa3014"
+}
