@@ -563,6 +563,15 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/network_salt_units_20261227/protocol.md`](../tools/validation/network_salt_units_20261227/protocol.md)
 - [`tools/validation/network_salt_units_20261227/replay.md`](../tools/validation/network_salt_units_20261227/replay.md)
 
+## Validation archive / network_weather_20261227
+
+- [`tools/validation/network_weather_20261227/README.md`](../tools/validation/network_weather_20261227/README.md)
+- [`tools/validation/network_weather_20261227/barriers.md`](../tools/validation/network_weather_20261227/barriers.md)
+- [`tools/validation/network_weather_20261227/golden-horn.md`](../tools/validation/network_weather_20261227/golden-horn.md)
+- [`tools/validation/network_weather_20261227/paired.md`](../tools/validation/network_weather_20261227/paired.md)
+- [`tools/validation/network_weather_20261227/protocol.md`](../tools/validation/network_weather_20261227/protocol.md)
+- [`tools/validation/network_weather_20261227/reopening.md`](../tools/validation/network_weather_20261227/reopening.md)
+
 ## Validation archive / newberg_portability_20261227
 
 - [`tools/validation/newberg_portability_20261227/README.md`](../tools/validation/newberg_portability_20261227/README.md)

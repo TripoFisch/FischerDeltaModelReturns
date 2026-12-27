@@ -59,7 +59,8 @@ lat = 41.018
 id = "halic-head"
 lon = 28.94263
 lat = 41.05376
-inflow = { source = "ispra", site = "eyupsultan_halic", optional = true, catchment = { area_km2 = 120.0, cn_avg = 85.0, lag_h = 4.0, baseflow_m3_s = 3.2 } }
+# Weather is routed once in the adapter with the catchment in region.toml.
+inflow = { source = "ispra", site = "eyupsultan_halic", forecast = true, modelled_runoff = true }
 
 [[junctions]]
 id = "halic-galata"

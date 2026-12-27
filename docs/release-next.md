@@ -33,6 +33,15 @@ salinity in those three map files. It reproduced the same flows and
 depths on the historical drivers. The assumed inlet values still need
 checks against measurements. Previous issues remain archived as sent.
 
+## December 27, 2026 · weather-driven freshwater
+
+The [river input checks](../tools/validation/network_weather_20261227/README.md)
+found six rivers at zero flow. The Golden Horn now reads the runoff
+that Sturgeon already calculates from rainfall. The value is modelled
+and its agreement with actual flow remains unknown. The five Venice
+changes affected barrier operations and stayed out of the release.
+The earlier files remain available exactly as issued.
+
 ## Archived planning notes for 2.0
 
 These notes describe development before the [2.0.0 release](release-2.0.0.md).

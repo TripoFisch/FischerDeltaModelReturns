@@ -1,0 +1,120 @@
+{
+  "bosporus": {
+    "files": {
+      "region.toml": "ad2a891d99a472ded190f7615deae44380716d8acb0c2022696806f42fff9ebc",
+      "tidal.toml": "6f7d97b57bb1153b7606919e569fb6bc49b99031ac247d12d7ae843a1ba0cbe1",
+      "tidal.json": "91094d2b1983df5f1c6231d503de317487bea14131ca954274e653cf30242b39"
+    },
+    "inputs": {
+      "halic-head": {
+        "source": "ispra",
+        "site": "eyupsultan_halic",
+        "optional": true,
+        "catchment": {
+          "area_km2": 120.0,
+          "cn_avg": 85.0,
+          "lag_h": 4.0,
+          "baseflow_m3_s": 3.2
+        }
+      }
+    }
+  },
+  "venice-lagoon": {
+    "files": {
+      "region.toml": "a820665a8efe960e741d2130d0269743e4804eb4a8602a54b0b0c5d697b6d641",
+      "tidal.toml": "58f9d36a80a98b50f59e8c0af3727590c551089be6939b393dadad4f5512307d",
+      "tidal.json": "1970f0753e06bcdc18cc68d8614ff1404dbead911a0144642f1d347924a659ea"
+    },
+    "inputs": {
+      "palude-cona": {
+        "source": "ispra",
+        "site": "dese_altino",
+        "optional": true,
+        "catchment": {
+          "area_km2": 285.0,
+          "cn_avg": 76.0,
+          "lag_h": 9.0,
+          "baseflow_m3_s": 8.5
+        }
+      },
+      "silone-sile": {
+        "source": "ispra",
+        "site": "SILONE_CAPOSILE",
+        "optional": true,
+        "catchment": {
+          "area_km2": 165.0,
+          "cn_avg": 74.0,
+          "lag_h": 11.0,
+          "baseflow_m3_s": 6.0
+        }
+      },
+      "osellino-tessera": {
+        "source": "ispra",
+        "site": "MARZENEGO_MESTRE",
+        "optional": true,
+        "catchment": {
+          "area_km2": 195.0,
+          "cn_avg": 78.0,
+          "lag_h": 8.0,
+          "baseflow_m3_s": 5.5
+        }
+      },
+      "fusina-naviglio": {
+        "source": "ispra",
+        "site": "NAVIGLIO_FUSINA",
+        "optional": true,
+        "catchment": {
+          "area_km2": 145.0,
+          "cn_avg": 77.0,
+          "lag_h": 8.0,
+          "baseflow_m3_s": 6.5,
+          "max_flow_m3_s": 22.0
+        }
+      },
+      "cuori-millecampi": {
+        "source": "ispra",
+        "site": "CUORI_CA_BIANCA",
+        "optional": true,
+        "catchment": {
+          "area_km2": 175.0,
+          "cn_avg": 78.0,
+          "lag_h": 10.0,
+          "baseflow_m3_s": 5.5
+        }
+      }
+    }
+  },
+  "rhine-meuse": {
+    "files": {
+      "region.toml": "ac2871db1ef1f46ca69d7ba70a0c635bf5d7d21a656ef638dca441cf444a6e5e",
+      "tidal.toml": "69f5821ee0591ab667befc703ce8a715103430929047c926ab8a95864c608ea3",
+      "tidal.json": "d835f4850555cb25714b56a12ef4cb2cab19dd74db6a9d1cb61921495148f821"
+    },
+    "inputs": {
+      "dalfsen-vecht": {
+        "source": "rws",
+        "site": "westervoort.1",
+        "scale": 0.14,
+        "optional": true,
+        "catchment": {
+          "area_km2": 3780.0,
+          "cn_avg": 72.0,
+          "lag_h": 26.0,
+          "baseflow_m3_s": 45.0
+        }
+      },
+      "meppel-diep": {
+        "source": "rws",
+        "site": "westervoort.1",
+        "scale": 0.05,
+        "optional": true,
+        "catchment": {
+          "area_km2": 910.0,
+          "cn_avg": 75.0,
+          "lag_h": 16.0,
+          "baseflow_m3_s": 16.0
+        }
+      }
+    }
+  }
+}

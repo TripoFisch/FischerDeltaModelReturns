@@ -1,0 +1,78 @@
+{
+  "id": "network-weather-routes-20261227",
+  "title": "Can six silent rivers use their existing weather forecasts?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "reject",
+  "summary": "All six rivers received the right modelled flows. The five Venice inputs also changed when a barrier closed, so the combined repair failed.",
+  "question": "Can the Golden Horn and Venice receive exactly one routed flow without disrupting tides, salt or barriers?",
+  "physics": "The flows matched independent interpolation at every step. The same sea levels drove both runs. Small changes in lagoon levels crossed a control threshold.",
+  "prediction": "Seven days of warm-up, 420 historical quarter hours and 192 future quarter hours tested delivery and sensitivity. No forecast skill was scored.",
+  "decision": "Do not release the combined repair. Check the Golden Horn separately and trace all four Venice barriers.",
+  "method": [
+    "Compare the released tidal input paths to the already computed runoff series through a seven-day warm-up, historical drivers and a 48-hour forecast sensitivity check using one frozen archive."
+  ],
+  "measured": [
+    "Matched source, flow, timing, volume, file delivery, salinity, levels, available interior observations and gate behavior."
+  ],
+  "results": [
+    "All six rivers received the right modelled flows. The five Venice inputs also changed when a barrier closed, so the combined repair failed.",
+    "Over the 48-hour extension the added water amounted to 578,345 m³ in the Golden Horn and 5,097,600 m³ in Venice. The largest change in channel salinity was 1.61 and 7.49 respectively.",
+    "An extra closure occurred at Chioggia on 20 December during warm-up. No interior Venice water-level series met the comparison requirements."
+  ],
+  "limitations": [
+    "The store was sampled later than the issued files. The snapshot cannot reconstruct the exact inputs available at a past issue.",
+    "Public gauge files were unavailable. The three boundary series use a shared radar and cannot validate lagoon levels."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Original driver records stay outside the repository."
+  ],
+  "evidence": [
+    {
+      "label": "Paired",
+      "path": "tools/validation/network_weather_20261227/paired.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/network_weather_20261227/README.md"
+    },
+    {
+      "label": "All water and gate checks",
+      "path": "tools/validation/network_weather_20261227/paired.json"
+    },
+    {
+      "label": "Paired simulation",
+      "path": "tools/validation/network_weather_20261227/paired.py"
+    },
+    {
+      "label": "Matched input coverage",
+      "path": "tools/validation/network_weather_20261227/inventory.json"
+    },
+    {
+      "label": "Interior gauge coverage",
+      "path": "tools/validation/network_weather_20261227/coverage.json"
+    },
+    {
+      "label": "Coverage query",
+      "path": "tools/validation/network_weather_20261227/tide_support.py"
+    },
+    {
+      "label": "Municipal retrieval",
+      "path": "tools/validation/network_weather_20261227/municipal.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new catchment driver results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Do not release the combined repair. Check the Golden Horn separately and trace all four Venice barriers."
+    }
+  ],
+  "source_commit": "d69ad29fce422a1f01d8dda2f08b080d84a97fee"
+}

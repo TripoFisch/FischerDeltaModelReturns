@@ -1,0 +1,70 @@
+{
+  "id": "network-weather-reopening-20261227",
+  "title": "Can a barrier reopen safely in the simulation while its closing signal is active?",
+  "date": "2026-12-27",
+  "phase": "Whole-system quality assessment",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "reject",
+  "summary": "Waiting for the close signal to clear reduced rapid repeats from nine to six with routed water, but it increased the average duration error from 161.7 to 164.5 minutes.",
+  "question": "Does requiring the close signal to clear reduce spurious repeat operations without degrading hydraulic duration at each inlet?",
+  "physics": "A clear closing signal removes one cause of immediate reversal. The thresholds alone do not explain actual barrier management.",
+  "prediction": "Operation durations come from the Venice Lagoon Authority for 20–22 December. These warm-up events were already known when this diagnostic was registered.",
+  "decision": "Reject the new reopening rule and keep Venice unchanged. Seek actual operating notices and independent observations on different dates.",
+  "method": [
+    "Compare four combinations of river inputs and control logic against the three dated operations in the Venice Lagoon Authority register. Hold the time step and all existing thresholds fixed."
+  ],
+  "measured": [
+    "Absolute duration error, operation counts, short reopenings, changed timing, stage, flow, depth and salt, with the new rule confined to simulation."
+  ],
+  "results": [
+    "Waiting for the close signal to clear reduced rapid repeats from nine to six with routed water, but it increased the average duration error from 161.7 to 164.5 minutes.",
+    "Without the new rivers, error fell from 168.5 to 164.7 minutes overall but grew at Lido and Malamocco.",
+    "On 22 December the model missed both the Malamocco and Chioggia operations under either rule."
+  ],
+  "limitations": [
+    "Hydraulic duration is an estimate based on the authority's published correction. A single Lido duration covers both barrier arrays.",
+    "The pilot did not test an independent forecast."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Original driver records stay outside the repository."
+  ],
+  "evidence": [
+    {
+      "label": "Reopening",
+      "path": "tools/validation/network_weather_20261227/reopening.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/network_weather_20261227/README.md"
+    },
+    {
+      "label": "Four-way comparison",
+      "path": "tools/validation/network_weather_20261227/reopening.json"
+    },
+    {
+      "label": "Isolated control experiment",
+      "path": "tools/validation/network_weather_20261227/reopening.py"
+    },
+    {
+      "label": "Original trace",
+      "path": "tools/validation/network_weather_20261227/barriers.json"
+    },
+    {
+      "label": "Initial joint comparison",
+      "path": "tools/validation/network_weather_20261227/paired.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new catchment driver results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject the new reopening rule and keep Venice unchanged. Seek actual operating notices and independent observations on different dates."
+    }
+  ],
+  "source_commit": "d69ad29fce422a1f01d8dda2f08b080d84a97fee"
+}

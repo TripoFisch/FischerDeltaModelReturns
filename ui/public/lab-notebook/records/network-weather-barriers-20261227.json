@@ -1,0 +1,66 @@
+{
+  "id": "network-weather-barriers-20261227",
+  "title": "Why did the Venice barrier sequence change?",
+  "date": "2026-12-27",
+  "phase": "Whole-system quality assessment",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "Chioggia reopened with the lagoon still above its closing threshold. With freshwater it closed again three minutes later.",
+  "question": "Did routing freshwater change a real lagoon operation or only the model’s threshold timing?",
+  "physics": "The controller can reopen on a change in the water-level difference across the barrier while its original closing signal remains active.",
+  "prediction": "No forecast accuracy, fish response, last-reading or competitor result can be inferred from this test.",
+  "decision": "Keep the five Venice routes out of production. Test whether requiring the trigger to clear reduces repeat closures.",
+  "method": [
+    "Replay both inputs at every native step, trace close and reopen decisions and look for independently documented operations on 20 December."
+  ],
+  "measured": [
+    "Gate thresholds, trigger levels, flow direction implied by the heads, count and timing of operations, exact reproduction and source support."
+  ],
+  "results": [
+    "Chioggia reopened with the lagoon still above its closing threshold. With freshwater it closed again three minutes later.",
+    "On 20 December, the routed simulation reopened Chioggia at 06:54 UTC. At 06:57 the modelled Punta Salute level was 1.0556 m against the 1.05 m trigger.",
+    "The Venice Lagoon Authority recorded one operation for all three inlets that morning. The simulation produced eight rapid repeat closures across the window before routing and nine afterward."
+  ],
+  "limitations": [
+    "The authority supplies closure durations. The exact timing of individual movements remains unknown.",
+    "The affected day was in warm-up and informed this diagnosis."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Original driver records stay outside the repository."
+  ],
+  "evidence": [
+    {
+      "label": "Barriers",
+      "path": "tools/validation/network_weather_20261227/barriers.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/network_weather_20261227/README.md"
+    },
+    {
+      "label": "All transition times, levels and thresholds",
+      "path": "tools/validation/network_weather_20261227/barriers.json"
+    },
+    {
+      "label": "Trace and control reproduction",
+      "path": "tools/validation/network_weather_20261227/barriers.py"
+    },
+    {
+      "label": "Reference simulation",
+      "path": "tools/validation/network_weather_20261227/paired.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new catchment driver results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep the five Venice routes out of production. Test whether requiring the trigger to clear reduces repeat closures."
+    }
+  ],
+  "source_commit": "d69ad29fce422a1f01d8dda2f08b080d84a97fee"
+}

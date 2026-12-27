@@ -1,0 +1,1291 @@
+{
+  "captured": 1798366106,
+  "sha256": "4244441b84e310eae62fbd91882243b2ee7da9ce4946092d28af5de8119c4262",
+  "regions": {
+    "sf-bay-delta": {
+      "kind": "separate"
+    },
+    "ny-harbor": {
+      "kind": "no tidal catchment"
+    },
+    "puget-sound": {
+      "kind": "no tidal catchment"
+    },
+    "columbia": {
+      "kind": "no tidal catchment"
+    },
+    "humboldt-bay": {
+      "kind": "no tidal catchment"
+    },
+    "mississippi-atchafalaya": {
+      "kind": "no tidal catchment"
+    },
+    "venice-lagoon": {
+      "cycle": "20261227T0900Z",
+      "now": 1798363800,
+      "sha256": "1c34594cbbb13c56294ae1ff9bd040cf7bf000a5d96bc0f4e519c4a57583275a",
+      "geometry_sha256": "60a56cd1c3970b99c0dcd3d7c2ffdbf7ce36e9c45b19fc2ec0d04cf730ffa793",
+      "missing": [],
+      "notes": [
+        {
+          "input": "the tidal network's forcing",
+          "how": "dese_altino precipitation: no precipitation readings; catchment held at baseflow (0.0 m3/s)"
+        },
+        {
+          "input": "the tidal network's forcing",
+          "how": "SILONE_CAPOSILE precipitation: no precipitation readings; catchment held at baseflow (0.0 m3/s)"
+        },
+        {
+          "input": "the tidal network's forcing",
+          "how": "MARZENEGO_MESTRE precipitation: no precipitation readings; catchment held at baseflow (0.0 m3/s)"
+        },
+        {
+          "input": "the tidal network's forcing",
+          "how": "NAVIGLIO_FUSINA precipitation: no precipitation readings; catchment held at baseflow (0.0 m3/s)"
+        },
+        {
+          "input": "the tidal network's forcing",
+          "how": "CUORI_CA_BIANCA precipitation: no precipitation readings; catchment held at baseflow (0.0 m3/s)"
+        }
+      ],
+      "files": [
+        {
+          "name": "2026-12-26.nodes.fdf",
+          "sha256": "f8a70280e2bf59849a8db07a9aea79f469d3738c25f9bfc9a3c177c6353f5c6e",
+          "first": 1798243200,
+          "steps": 96,
+          "dt": 900
+        },
+        {
+          "name": "2026-12-27.nodes.fdf",
+          "sha256": "e0d69422e50464fe9ecb8bfc8713aa30f8df8621f4aa5da4da4c8c7e9a1ff703",
+          "first": 1798329600,
+          "steps": 96,
+          "dt": 900
+        },
+        {
+          "name": "2026-12-28.nodes.fdf",
+          "sha256": "3e2b8b6dcfe34111ce14d57abeab3549f0f6921568e6d33baf347dcee78be335",
+          "first": 1798416000,
+          "steps": 96,
+          "dt": 900
+        },
+        {
+          "name": "2026-12-29.nodes.fdf",
+          "sha256": "4a49684e1cbc9e5cc762b7050ba1328b0bfe96555ba77d411837f80b1649138f",
+          "first": 1798502400,
+          "steps": 39,
+          "dt": 900
+        }
+      ],
+      "complete_grid": true,
+      "junctions": {
+        "palude-cona": {
+          "site": "dese_altino",
+          "source": "ispra",
+          "scale": 1.0,
+          "tidal_assumptions": {
+            "area_km2": 285.0,
+            "cn_avg": 76.0,
+            "lag_h": 9.0,
+            "baseflow_m3_s": 8.5
+          },
+          "routed_assumptions": {
+            "area_km2": 285.0,
+            "cn_avg": 76.0,
+            "lag_h": 9.0,
+            "baseflow_m3_s": 8.5
+          },
+          "source_mismatch": false,
+          "historical_discharge_rows": 671,
+          "rain_rows": 0,
+          "after_issue_routed": {
+            "n": 48,
+            "missing": 0,
+            "low": 8.5,
+            "median": 8.5,
+            "high": 8.5,
+            "exact_zeros": 0
+          },
+          "before": {
+            "n": 96,
+            "missing": 0,
+            "low": 0.0,
+            "median": 0.0,
+            "high": 0.0,
+            "exact_zeros": 96
+          },
+          "after": {
+            "n": 192,
+            "missing": 0,
+            "low": 0.0,
+            "median": 0.0,
+            "high": 0.0,
+            "exact_zeros": 192
+          },
+          "zero_baseflow_note": true,
+          "literal_zero": true,
+          "disconnected": true,
+          "proxy": false
+        },
+        "silone-sile": {
+          "site": "SILONE_CAPOSILE",
+          "source": "ispra",
+          "scale": 1.0,
+          "tidal_assumptions": {
+            "area_km2": 165.0,
+            "cn_avg": 74.0,
+            "lag_h": 11.0,
+            "baseflow_m3_s": 6.0
+          },
+          "routed_assumptions": {
+            "area_km2": 165.0,
+            "cn_avg": 74.0,
+            "lag_h": 11.0,
+            "baseflow_m3_s": 6.0
+          },
+          "source_mismatch": false,
+          "historical_discharge_rows": 671,
+          "rain_rows": 0,
+          "after_issue_routed": {
+            "n": 48,
+            "missing": 0,
+            "low": 6.0,
+            "median": 6.0,
+            "high": 6.0,
+            "exact_zeros": 0
+          },
+          "before": {
+            "n": 96,
+            "missing": 0,
+            "low": 0.0,
+            "median": 0.0,
+            "high": 0.0,
+            "exact_zeros": 96
+          },
+          "after": {
+            "n": 192,
+            "missing": 0,
+            "low": 0.0,
+            "median": 0.0,
+            "high": 0.0,
+            "exact_zeros": 192
+          },
+          "zero_baseflow_note": true,
+          "literal_zero": true,
+          "disconnected": true,
+          "proxy": false
+        },
+        "osellino-tessera": {
+          "site": "MARZENEGO_MESTRE",
+          "source": "ispra",
+          "scale": 1.0,
+          "tidal_assumptions": {
+            "area_km2": 195.0,
+            "cn_avg": 78.0,
+            "lag_h": 8.0,
+            "baseflow_m3_s": 5.5
+          },
+          "routed_assumptions": {
+            "area_km2": 195.0,
+            "cn_avg": 78.0,
+            "lag_h": 8.0,
+            "baseflow_m3_s": 5.5
+          },
+          "source_mismatch": false,
+          "historical_discharge_rows": 671,
+          "rain_rows": 0,
+          "after_issue_routed": {
+            "n": 48,
+            "missing": 0,
+            "low": 5.5,
+            "median": 5.5,
+            "high": 5.5,
+            "exact_zeros": 0
+          },
+          "before": {
+            "n": 96,
+            "missing": 0,
+            "low": 0.0,
+            "median": 0.0,
+            "high": 0.0,
+            "exact_zeros": 96
+          },
+          "after": {
+            "n": 192,
+            "missing": 0,
+            "low": 0.0,
+            "median": 0.0,
+            "high": 0.0,
+            "exact_zeros": 192
+          },
+          "zero_baseflow_note": true,
+          "literal_zero": true,
+          "disconnected": true,
+          "proxy": false
+        },
+        "fusina-naviglio": {
+          "site": "NAVIGLIO_FUSINA",
+          "source": "ispra",
+          "scale": 1.0,
+          "tidal_assumptions": {
+            "area_km2": 145.0,
+            "cn_avg": 77.0,
+            "lag_h": 8.0,
+            "baseflow_m3_s": 6.5,
+            "max_flow_m3_s": 22.0
+          },
+          "routed_assumptions": {
+            "area_km2": 145.0,
+            "cn_avg": 77.0,
+            "lag_h": 8.0,
+            "baseflow_m3_s": 6.5,
+            "max_flow_m3_s": 22.0
+          },
+          "source_mismatch": false,
+          "historical_discharge_rows": 671,
+          "rain_rows": 0,
+          "after_issue_routed": {
+            "n": 48,
+            "missing": 0,
+            "low": 6.5,
+            "median": 6.5,
+            "high": 6.5,
+            "exact_zeros": 0
+          },
+          "before": {
+            "n": 96,
+            "missing": 0,
+            "low": 0.0,
+            "median": 0.0,
+            "high": 0.0,
+            "exact_zeros": 96
+          },
+          "after": {
+            "n": 192,
+            "missing": 0,
+            "low": 0.0,
+            "median": 0.0,
+            "high": 0.0,
+            "exact_zeros": 192
+          },
+          "zero_baseflow_note": true,
+          "literal_zero": true,
+          "disconnected": true,
+          "proxy": false
+        },
+        "cuori-millecampi": {
+          "site": "CUORI_CA_BIANCA",
+          "source": "ispra",
+          "scale": 1.0,
+          "tidal_assumptions": {
+            "area_km2": 175.0,
+            "cn_avg": 78.0,
+            "lag_h": 10.0,
+            "baseflow_m3_s": 5.5
+          },
+          "routed_assumptions": {
+            "area_km2": 175.0,
+            "cn_avg": 78.0,
+            "lag_h": 10.0,
+            "baseflow_m3_s": 3.0
+          },
+          "source_mismatch": true,
+          "historical_discharge_rows": 671,
+          "rain_rows": 0,
+          "after_issue_routed": {
+            "n": 48,
+            "missing": 0,
+            "low": 3.0,
+            "median": 3.0,
+            "high": 3.0,
+            "exact_zeros": 0
+          },
+          "before": {
+            "n": 96,
+            "missing": 0,
+            "low": 0.0,
+            "median": 0.0,
+            "high": 0.0,
+            "exact_zeros": 96
+          },
+          "after": {
+            "n": 192,
+            "missing": 0,
+            "low": 0.0,
+            "median": 0.0,
+            "high": 0.0,
+            "exact_zeros": 192
+          },
+          "zero_baseflow_note": true,
+          "literal_zero": true,
+          "disconnected": true,
+          "proxy": false
+        }
+      }
+    },
+    "bosporus": {
+      "cycle": "20261227T0900Z",
+      "now": 1798363800,
+      "sha256": "eb4ae690d30c4f2c2df00029f1f1b007f25a695937f21549c7b4b98e9414e71f",
+      "geometry_sha256": "f779c2c36d76e4b03f8fe0c13e641aa1c013a52e645a02200cebfc00f6da427f",
+      "missing": [],
+      "notes": [
+        {
+          "input": "the tidal network's forcing",
+          "how": "eyupsultan_halic precipitation: no precipitation readings; catchment held at baseflow (0.0 m3/s)"
+        }
+      ],
+      "files": [
+        {
+          "name": "2026-12-26.nodes.fdf",
+          "sha256": "7719f27fb1a61cd3a80a1f664f70a72e85aa45553696e86188936a6e49d6f126",
+          "first": 1798243200,
+          "steps": 96,
+          "dt": 900
+        },
+        {
+          "name": "2026-12-27.nodes.fdf",
+          "sha256": "b784f693924787fbcb11a4b2619701d6be55a738209739407b8b5a5e9544d10a",
+          "first": 1798329600,
+          "steps": 96,
+          "dt": 900
+        },
+        {
+          "name": "2026-12-28.nodes.fdf",
+          "sha256": "a58b1612f832db31d6179907c6aa413feae154e3e99cd1263ebfd8720bd17de8",
+          "first": 1798416000,
+          "steps": 96,
+          "dt": 900
+        },
+        {
+          "name": "2026-12-29.nodes.fdf",
+          "sha256": "dba0cef5cfef1a4d1f21a3b1cb4facfce130fb35885ea1e7a71902bd5056bc1b",
+          "first": 1798502400,
+          "steps": 39,
+          "dt": 900
+        }
+      ],
+      "complete_grid": true,
+      "junctions": {
+        "halic-head": {
+          "site": "eyupsultan_halic",
+          "source": "ispra",
+          "scale": 1.0,
+          "tidal_assumptions": {
+            "area_km2": 120.0,
+            "cn_avg": 85.0,
+            "lag_h": 4.0,
+            "baseflow_m3_s": 3.2
+          },
+          "routed_assumptions": {
+            "area_km2": 120.0,
+            "cn_avg": 85.0,
+            "lag_h": 4.0,
+            "baseflow_m3_s": 3.2
+          },
+          "source_mismatch": false,
+          "historical_discharge_rows": 587,
+          "rain_rows": 0,
+          "after_issue_routed": {
+            "n": 48,
+            "missing": 0,
+            "low": 3.2,
+            "median": 3.2235500000000004,
+            "high": 3.8155,
+            "exact_zeros": 0
+          },
+          "before": {
+            "n": 96,
+            "missing": 0,
+            "low": 0.0,
+            "median": 0.0,
+            "high": 0.0,
+            "exact_zeros": 96
+          },
+          "after": {
+            "n": 192,
+            "missing": 0,
+            "low": 0.0,
+            "median": 0.0,
+            "high": 0.0,
+            "exact_zeros": 192
+          },
+          "zero_baseflow_note": true,
+          "literal_zero": true,
+          "disconnected": true,
+          "proxy": false
+        }
+      }
+    },
+    "rhine-meuse": {
+      "cycle": "20261227T0915Z",
+      "now": 1798363800,
+      "sha256": "7a2dbad04e8323d1d6caa26a045e94a4c9ebc7c32bcc62b8665f611591c7eb42",
+      "geometry_sha256": "80f721ff5891161d0b56cb259cdaa66897256eeb993151f922c1610fafa16939",
+      "missing": [],
+      "notes": [
+        {
+          "input": "the tidal network's forcing",
+          "how": "westervoort.1 discharge: held at its last value (299 m3/s) after 2026-12-28T03:30Z"
+        },
+        {
+          "input": "the tidal network's forcing",
+          "how": "westervoort.1 precipitation: no precipitation readings; catchment held at baseflow (0.0 m3/s)"
+        },
+        {
+          "input": "the tidal network's forcing",
+          "how": "westervoort.1 precipitation: no precipitation readings; catchment held at baseflow (0.0 m3/s)"
+        }
+      ],
+      "files": [
+        {
+          "name": "2026-12-26.nodes.fdf",
+          "sha256": "5f09735bb7ac47103c69558bd48eee30fadb2034a5db3c02dac9fd370afdfbc5",
+          "first": 1798243200,
+          "steps": 96,
+          "dt": 900
+        },
+        {
+          "name": "2026-12-27.nodes.fdf",
+          "sha256": "fbbf9170326635a91f42b9729d29396f08176d6b38f72366799ec30c07e791bd",
+          "first": 1798329600,
+          "steps": 96,
+          "dt": 900
+        },
+        {
+          "name": "2026-12-28.nodes.fdf",
+          "sha256": "c3a301fd9b69f320fe1a4227f0b0b3502018d51110ab63eef2f97fc535b36d08",
+          "first": 1798416000,
+          "steps": 96,
+          "dt": 900
+        },
+        {
+          "name": "2026-12-29.nodes.fdf",
+          "sha256": "80c83849d5f84a295f557babdb5ae6c547c34da5699121537182556d49b27733",
+          "first": 1798502400,
+          "steps": 39,
+          "dt": 900
+        }
+      ],
+      "complete_grid": true,
+      "junctions": {
+        "dalfsen-vecht": {
+          "site": "westervoort.1",
+          "source": "rws",
+          "scale": 0.14,
+          "tidal_assumptions": {
+            "area_km2": 3780.0,
+            "cn_avg": 72.0,
+            "lag_h": 26.0,
+            "baseflow_m3_s": 45.0
+          },
+          "routed_assumptions": null,
+          "source_mismatch": false,
+          "historical_discharge_rows": 4015,
+          "rain_rows": 0,
+          "after_issue_routed": {
+            "n": 0,
+            "missing": 0
+          },
+          "before": {
+            "n": 96,
+            "missing": 0,
+            "low": -0.006961673032492399,
+            "median": -0.006961673032492399,
+            "high": 0.0011356782633811235,
+            "exact_zeros": 0
+          },
+          "after": {
+            "n": 192,
+            "missing": 0,
+            "low": -0.01047000102698803,
+            "median": -0.004667161381803453,
+            "high": 0.003958667628467083,
+            "exact_zeros": 0
+          },
+          "zero_baseflow_note": true,
+          "literal_zero": false,
+          "disconnected": false,
+          "proxy": true
+        },
+        "meppel-diep": {
+          "site": "westervoort.1",
+          "source": "rws",
+          "scale": 0.05,
+          "tidal_assumptions": {
+            "area_km2": 910.0,
+            "cn_avg": 75.0,
+            "lag_h": 16.0,
+            "baseflow_m3_s": 16.0
+          },
+          "routed_assumptions": null,
+          "source_mismatch": false,
+          "historical_discharge_rows": 4015,
+          "rain_rows": 0,
+          "after_issue_routed": {
+            "n": 0,
+            "missing": 0
+          },
+          "before": {
+            "n": 96,
+            "missing": 0,
+            "low": -0.006961673032492399,
+            "median": -0.006961673032492399,
+            "high": 0.0011356782633811235,
+            "exact_zeros": 0
+          },
+          "after": {
+            "n": 192,
+            "missing": 0,
+            "low": -0.01047000102698803,
+            "median": -0.004667161381803453,
+            "high": 0.003958667628467083,
+            "exact_zeros": 0
+          },
+          "zero_baseflow_note": true,
+          "literal_zero": false,
+          "disconnected": false,
+          "proxy": true
+        }
+      }
+    }
+  },
+  "drivers": [
+    {
+      "source": "ispra",
+      "site": "eyupsultan_halic",
+      "quantity": "discharge",
+      "n": 587,
+      "missing": 0,
+      "low": 3.2,
+      "median": 3.2,
+      "high": 36.3857,
+      "exact_zeros": 0,
+      "time": [
+        1796252400,
+        1798362000
+      ],
+      "fetched": [
+        1797631342,
+        1798363857
+      ],
+      "units": [
+        "m3/s"
+      ],
+      "qualifiers": {
+        "om:scs": 587
+      },
+      "max_gap": 3600,
+      "sha256": "722289097539235938e57dd636a21599f3a0bee7da541942feea419d8b8e7315"
+    },
+    {
+      "source": "ispra",
+      "site": "eyupsultan_halic",
+      "quantity": "discharge_forecast",
+      "n": 51,
+      "missing": 0,
+      "low": 3.2,
+      "median": 3.2202,
+      "high": 3.8155,
+      "exact_zeros": 0,
+      "time": [
+        1798358400,
+        1798538400
+      ],
+      "fetched": [
+        1798363858,
+        1798363858
+      ],
+      "units": [
+        "m3/s"
+      ],
+      "qualifiers": {
+        "om:scs_fc": 51
+      },
+      "max_gap": 3600,
+      "sha256": "43e8de592e7ffe26ac1af7ebab4927eba2719114490874a009ecd2fead8e355f"
+    },
+    {
+      "source": "ispra",
+      "site": "eyupsultan_halic",
+      "quantity": "precipitation",
+      "n": 0,
+      "missing": 0
+    },
+    {
+      "source": "ispra",
+      "site": "eyupsultan_halic",
+      "quantity": "precipitation_forecast",
+      "n": 0,
+      "missing": 0
+    },
+    {
+      "source": "ispra",
+      "site": "CUORI_CA_BIANCA",
+      "quantity": "discharge",
+      "n": 671,
+      "missing": 0,
+      "low": 3.0,
+      "median": 3.0,
+      "high": 12.9539,
+      "exact_zeros": 0,
+      "time": [
+        1795950000,
+        1798362000
+      ],
+      "fetched": [
+        1796973010,
+        1798364588
+      ],
+      "units": [
+        "m3/s"
+      ],
+      "qualifiers": {
+        "unlabelled": 356,
+        "om:scs": 315
+      },
+      "max_gap": 3600,
+      "sha256": "280c3cd3e5dcc2e9b6ee8b21056583ce5bc68f026fc5d676c3c8a1d7f1499aff"
+    },
+    {
+      "source": "ispra",
+      "site": "CUORI_CA_BIANCA",
+      "quantity": "discharge_forecast",
+      "n": 51,
+      "missing": 0,
+      "low": 3.0,
+      "median": 3.0,
+      "high": 3.0,
+      "exact_zeros": 0,
+      "time": [
+        1798358400,
+        1798538400
+      ],
+      "fetched": [
+        1798364588,
+        1798364588
+      ],
+      "units": [
+        "m3/s"
+      ],
+      "qualifiers": {
+        "om:scs_fc": 51
+      },
+      "max_gap": 3600,
+      "sha256": "2237bae1f7bf52444122a11c73256dc8d404e22a1e36f8167a6b7f29a8ba1d78"
+    },
+    {
+      "source": "ispra",
+      "site": "CUORI_CA_BIANCA",
+      "quantity": "precipitation",
+      "n": 0,
+      "missing": 0
+    },
+    {
+      "source": "ispra",
+      "site": "CUORI_CA_BIANCA",
+      "quantity": "precipitation_forecast",
+      "n": 0,
+      "missing": 0
+    },
+    {
+      "source": "ispra",
+      "site": "MARZENEGO_MESTRE",
+      "quantity": "discharge",
+      "n": 671,
+      "missing": 0,
+      "low": 5.5,
+      "median": 6.0,
+      "high": 20.9907,
+      "exact_zeros": 0,
+      "time": [
+        1795950000,
+        1798362000
+      ],
+      "fetched": [
+        1796973010,
+        1798364585
+      ],
+      "units": [
+        "m3/s"
+      ],
+      "qualifiers": {
+        "unlabelled": 356,
+        "om:scs": 315
+      },
+      "max_gap": 3600,
+      "sha256": "3dcbd64e24b38870b5cf039d8f1492a7a2faa7e8760afd3aa97673bc1987b7e7"
+    },
+    {
+      "source": "ispra",
+      "site": "MARZENEGO_MESTRE",
+      "quantity": "discharge_forecast",
+      "n": 51,
+      "missing": 0,
+      "low": 5.5,
+      "median": 5.5,
+      "high": 5.5,
+      "exact_zeros": 0,
+      "time": [
+        1798358400,
+        1798538400
+      ],
+      "fetched": [
+        1798364585,
+        1798364585
+      ],
+      "units": [
+        "m3/s"
+      ],
+      "qualifiers": {
+        "om:scs_fc": 51
+      },
+      "max_gap": 3600,
+      "sha256": "576890ee86bcbaab30c59cf296f70607dcb142405f3470ce6a2838c02ba5cd04"
+    },
+    {
+      "source": "ispra",
+      "site": "MARZENEGO_MESTRE",
+      "quantity": "precipitation",
+      "n": 0,
+      "missing": 0
+    },
+    {
+      "source": "ispra",
+      "site": "MARZENEGO_MESTRE",
+      "quantity": "precipitation_forecast",
+      "n": 0,
+      "missing": 0
+    },
+    {
+      "source": "ispra",
+      "site": "NAVIGLIO_FUSINA",
+      "quantity": "discharge",
+      "n": 671,
+      "missing": 0,
+      "low": 4.0,
+      "median": 4.0,
+      "high": 18.7619,
+      "exact_zeros": 0,
+      "time": [
+        1795950000,
+        1798362000
+      ],
+      "fetched": [
+        1796973010,
+        1798364586
+      ],
+      "units": [
+        "m3/s"
+      ],
+      "qualifiers": {
+        "unlabelled": 356,
+        "om:scs": 315
+      },
+      "max_gap": 3600,
+      "sha256": "42864d3e0d8653353d67d2f98df38cdfbc13efe6b4f5e2758d3dc50f393623b7"
+    },
+    {
+      "source": "ispra",
+      "site": "NAVIGLIO_FUSINA",
+      "quantity": "discharge_forecast",
+      "n": 51,
+      "missing": 0,
+      "low": 6.5,
+      "median": 6.5,
+      "high": 6.5,
+      "exact_zeros": 0,
+      "time": [
+        1798358400,
+        1798538400
+      ],
+      "fetched": [
+        1798364586,
+        1798364586
+      ],
+      "units": [
+        "m3/s"
+      ],
+      "qualifiers": {
+        "om:scs_fc": 51
+      },
+      "max_gap": 3600,
+      "sha256": "35d213bf031b57081255d3d5ed517afda158a5617f8f622f553883bd6d04a01c"
+    },
+    {
+      "source": "ispra",
+      "site": "NAVIGLIO_FUSINA",
+      "quantity": "precipitation",
+      "n": 0,
+      "missing": 0
+    },
+    {
+      "source": "ispra",
+      "site": "NAVIGLIO_FUSINA",
+      "quantity": "precipitation_forecast",
+      "n": 0,
+      "missing": 0
+    },
+    {
+      "source": "ispra",
+      "site": "SILONE_CAPOSILE",
+      "quantity": "discharge",
+      "n": 671,
+      "missing": 0,
+      "low": 6.0,
+      "median": 8.5,
+      "high": 13.6647,
+      "exact_zeros": 0,
+      "time": [
+        1795950000,
+        1798362000
+      ],
+      "fetched": [
+        1796973010,
+        1798364582
+      ],
+      "units": [
+        "m3/s"
+      ],
+      "qualifiers": {
+        "unlabelled": 356,
+        "om:scs": 315
+      },
+      "max_gap": 3600,
+      "sha256": "032cdd2e60a3c0bfa36bb19b30188a962ffe745a627b5406fac7f3fdd42a081f"
+    },
+    {
+      "source": "ispra",
+      "site": "SILONE_CAPOSILE",
+      "quantity": "discharge_forecast",
+      "n": 51,
+      "missing": 0,
+      "low": 6.0,
+      "median": 6.0,
+      "high": 6.0,
+      "exact_zeros": 0,
+      "time": [
+        1798358400,
+        1798538400
+      ],
+      "fetched": [
+        1798364583,
+        1798364583
+      ],
+      "units": [
+        "m3/s"
+      ],
+      "qualifiers": {
+        "om:scs_fc": 51
+      },
+      "max_gap": 3600,
+      "sha256": "afa14fe67a4c13dc9fe16c4740dd55ef2d87e819b7c44b4b769b81a459b9ee60"
+    },
+    {
+      "source": "ispra",
+      "site": "SILONE_CAPOSILE",
+      "quantity": "precipitation",
+      "n": 0,
+      "missing": 0
+    },
+    {
+      "source": "ispra",
+      "site": "SILONE_CAPOSILE",
+      "quantity": "precipitation_forecast",
+      "n": 0,
+      "missing": 0
+    },
+    {
+      "source": "ispra",
+      "site": "dese_altino",
+      "quantity": "discharge",
+      "n": 671,
+      "missing": 0,
+      "low": 8.5,
+      "median": 10.5,
+      "high": 31.0964,
+      "exact_zeros": 0,
+      "time": [
+        1795950000,
+        1798362000
+      ],
+      "fetched": [
+        1796973010,
+        1798364611
+      ],
+      "units": [
+        "m3/s"
+      ],
+      "qualifiers": {
+        "unlabelled": 356,
+        "om:scs": 315
+      },
+      "max_gap": 3600,
+      "sha256": "bde7f8e5272319f3ef4c3d996ac98605eaefa716dfcbb78f5b35ea58765fbbe3"
+    },
+    {
+      "source": "ispra",
+      "site": "dese_altino",
+      "quantity": "discharge_forecast",
+      "n": 51,
+      "missing": 0,
+      "low": 8.5,
+      "median": 8.5,
+      "high": 8.5,
+      "exact_zeros": 0,
+      "time": [
+        1798358400,
+        1798538400
+      ],
+      "fetched": [
+        1798364612,
+        1798364612
+      ],
+      "units": [
+        "m3/s"
+      ],
+      "qualifiers": {
+        "om:scs_fc": 51
+      },
+      "max_gap": 3600,
+      "sha256": "ba11de26671d32b014886f146a68eaefc3f136a02a2c777fa157714d33fa3628"
+    },
+    {
+      "source": "ispra",
+      "site": "dese_altino",
+      "quantity": "precipitation",
+      "n": 0,
+      "missing": 0
+    },
+    {
+      "source": "ispra",
+      "site": "dese_altino",
+      "quantity": "precipitation_forecast",
+      "n": 0,
+      "missing": 0
+    },
+    {
+      "source": "rws",
+      "site": "westervoort.1",
+      "quantity": "discharge",
+      "n": 4015,
+      "missing": 0,
+      "low": 148.91,
+      "median": 247.19,
+      "high": 357.64,
+      "exact_zeros": 0,
+      "time": [
+        1795947000,
+        1798363800
+      ],
+      "fetched": [
+        1795947844,
+        1798365030
+      ],
+      "units": [
+        "m3/s"
+      ],
+      "qualifiers": {
+        "Ongecontroleerd:00": 3995,
+        "Ongecontroleerd:25": 20
+      },
+      "max_gap": 4800,
+      "sha256": "5fe689f78a6d8837544bf0ee91d772a45dc17559166bda779420b689c5c303bb"
+    },
+    {
+      "source": "rws",
+      "site": "westervoort.1",
+      "quantity": "discharge_forecast",
+      "n": 0,
+      "missing": 0
+    },
+    {
+      "source": "rws",
+      "site": "westervoort.1",
+      "quantity": "precipitation",
+      "n": 0,
+      "missing": 0
+    },
+    {
+      "source": "rws",
+      "site": "westervoort.1",
+      "quantity": "precipitation_forecast",
+      "n": 0,
+      "missing": 0
+    },
+    {
+      "source": "ispra",
+      "site": "BLACK_SEA_NORTH",
+      "quantity": "water_level",
+      "n": 2445,
+      "missing": 0,
+      "low": -0.23,
+      "median": -0.1233,
+      "high": 0.1,
+      "exact_zeros": 29,
+      "time": [
+        1796897400,
+        1798363800
+      ],
+      "fetched": [
+        1797631335,
+        1798363844
+      ],
+      "units": [
+        "m"
+      ],
+      "qualifiers": {
+        "om:marine": 2445
+      },
+      "max_gap": 600,
+      "sha256": "a25e2cc371894bddddd6afe63c1d79da64fe64d00842cbad22a1e8a5ad03cd0d"
+    },
+    {
+      "source": "ispra",
+      "site": "BLACK_SEA_NORTH",
+      "quantity": "water_level_forecast",
+      "n": 306,
+      "missing": 0,
+      "low": -0.09,
+      "median": -0.01,
+      "high": 0.07,
+      "exact_zeros": 2,
+      "time": [
+        1798355400,
+        1798538400
+      ],
+      "fetched": [
+        1798363845,
+        1798363845
+      ],
+      "units": [
+        "m"
+      ],
+      "qualifiers": {
+        "om:marine_fc": 306
+      },
+      "max_gap": 600,
+      "sha256": "7102744e825e91dc6d573a8114189429e5ee29208ce648779115dc34ca7dcedd"
+    },
+    {
+      "source": "ispra",
+      "site": "MARMARA_SOUTH",
+      "quantity": "water_level",
+      "n": 2445,
+      "missing": 0,
+      "low": -0.53,
+      "median": -0.4233,
+      "high": -0.21,
+      "exact_zeros": 0,
+      "time": [
+        1796897400,
+        1798363800
+      ],
+      "fetched": [
+        1797631338,
+        1798363849
+      ],
+      "units": [
+        "m"
+      ],
+      "qualifiers": {
+        "om:marine": 2445
+      },
+      "max_gap": 600,
+      "sha256": "e7b79ee256c2fa1222090d5c9319fc4645253a1b7a721bb24e9c569e2aba32a3"
+    },
+    {
+      "source": "ispra",
+      "site": "MARMARA_SOUTH",
+      "quantity": "water_level_forecast",
+      "n": 306,
+      "missing": 0,
+      "low": -0.4,
+      "median": -0.32,
+      "high": -0.26,
+      "exact_zeros": 0,
+      "time": [
+        1798355400,
+        1798538400
+      ],
+      "fetched": [
+        1798363849,
+        1798363849
+      ],
+      "units": [
+        "m"
+      ],
+      "qualifiers": {
+        "om:marine_fc": 306
+      },
+      "max_gap": 600,
+      "sha256": "fd68bded282edb701d1f451f610851d17af2f00362cb3d260ab64cba05e97f70"
+    },
+    {
+      "source": "ispra",
+      "site": "LIDO_DIGA_SUD",
+      "quantity": "water_level",
+      "n": 2414,
+      "missing": 0,
+      "low": -0.5074,
+      "median": 0.2802,
+      "high": 1.0628,
+      "exact_zeros": 1,
+      "time": [
+        1796897400,
+        1798364400
+      ],
+      "fetched": [
+        1796973010,
+        1798364596
+      ],
+      "units": [
+        "m"
+      ],
+      "qualifiers": {
+        "unlabelled": 555,
+        "ioc:rad": 1859
+      },
+      "max_gap": 15600,
+      "sha256": "b4ae1df7d90f8acd3e3b6824d6becf95a23e465294aec6e8512557acdc9b2fa2"
+    },
+    {
+      "source": "ispra",
+      "site": "LIDO_DIGA_SUD",
+      "quantity": "water_level_forecast",
+      "n": 306,
+      "missing": 0,
+      "low": -0.2869,
+      "median": 0.3473,
+      "high": 0.6119,
+      "exact_zeros": 0,
+      "time": [
+        1798355400,
+        1798538400
+      ],
+      "fetched": [
+        1798364599,
+        1798364599
+      ],
+      "units": [
+        "m"
+      ],
+      "qualifiers": {
+        "ioc:harm+surge": 306
+      },
+      "max_gap": 600,
+      "sha256": "0f4d2e1f55f8c3ebdc637112b4fe13098cc4e0470010f6095fccd92dbcba431a"
+    },
+    {
+      "source": "ispra",
+      "site": "MALAMOCCO_DIGA_NORD",
+      "quantity": "water_level",
+      "n": 2413,
+      "missing": 0,
+      "low": -0.5215,
+      "median": 0.2807,
+      "high": 1.0606,
+      "exact_zeros": 0,
+      "time": [
+        1796897400,
+        1798364400
+      ],
+      "fetched": [
+        1796973010,
+        1798364600
+      ],
+      "units": [
+        "m"
+      ],
+      "qualifiers": {
+        "unlabelled": 555,
+        "ioc:rad": 1858
+      },
+      "max_gap": 16200,
+      "sha256": "abf5d7393991964b8b749937ca0798721e123bdc961885ab1c7dbb3c9b1d5687"
+    },
+    {
+      "source": "ispra",
+      "site": "MALAMOCCO_DIGA_NORD",
+      "quantity": "water_level_forecast",
+      "n": 306,
+      "missing": 0,
+      "low": -0.2816,
+      "median": 0.345,
+      "high": 0.616,
+      "exact_zeros": 0,
+      "time": [
+        1798355400,
+        1798538400
+      ],
+      "fetched": [
+        1798364602,
+        1798364602
+      ],
+      "units": [
+        "m"
+      ],
+      "qualifiers": {
+        "ioc:harm+surge": 306
+      },
+      "max_gap": 600,
+      "sha256": "e220f1d6c8ff74d828664ca4354ec40c9ff2d8416203dea0e2b3877f79b0da20"
+    },
+    {
+      "source": "ispra",
+      "site": "CHIOGGIA_DIGA_SUD",
+      "quantity": "water_level",
+      "n": 2413,
+      "missing": 0,
+      "low": -0.5198,
+      "median": 0.2821,
+      "high": 1.0633,
+      "exact_zeros": 1,
+      "time": [
+        1796897400,
+        1798364400
+      ],
+      "fetched": [
+        1796973010,
+        1798364604
+      ],
+      "units": [
+        "m"
+      ],
+      "qualifiers": {
+        "unlabelled": 555,
+        "ioc:rad": 1858
+      },
+      "max_gap": 15600,
+      "sha256": "5891d4a79973be355d2b3133cfef4edbd6d233bc3b981a9f1d9e88064b02b2dd"
+    },
+    {
+      "source": "ispra",
+      "site": "CHIOGGIA_DIGA_SUD",
+      "quantity": "water_level_forecast",
+      "n": 306,
+      "missing": 0,
+      "low": -0.2867,
+      "median": 0.34455,
+      "high": 0.6127,
+      "exact_zeros": 0,
+      "time": [
+        1798355400,
+        1798538400
+      ],
+      "fetched": [
+        1798364606,
+        1798364606
+      ],
+      "units": [
+        "m"
+      ],
+      "qualifiers": {
+        "ioc:harm+surge": 306
+      },
+      "max_gap": 600,
+      "sha256": "3458546c3d0511fb008361997a12be1ad46d2cec4a5b6b62ee332ff7a1a4f3d3"
+    }
+  ]
+}

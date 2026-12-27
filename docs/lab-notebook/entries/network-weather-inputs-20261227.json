@@ -1,0 +1,70 @@
+{
+  "id": "network-weather-inputs-20261227",
+  "title": "Does rain reach the tidal rivers?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "Six rivers had zero inflow for all 192 forecast times even though the rainfall model had calculated discharge for those sites.",
+  "question": "Why did the Golden Horn receive zero water, and which other catchments have the same problem?",
+  "physics": "The weather adapter routes rainfall to discharge. The tidal network requested raw precipitation and found none.",
+  "prediction": "No forecast accuracy, fish response, last-reading or competitor result can be inferred from this test.",
+  "decision": "Test the six routed inputs once at their existing junctions. Hold the two Dutch proxy sites for separate evidence.",
+  "method": [
+    "Trace all catchment inputs through the real collection and simulation code. Compare recorded driver availability to one issued inflow file per affected region without examining forecast outcomes."
+  ],
+  "measured": [
+    "Routed runoff, rainfall, forecast support, units, history, model assumptions, 24 hours before issue and up to 48 hours after issue."
+  ],
+  "results": [
+    "Six rivers had zero inflow for all 192 forecast times even though the rainfall model had calculated discharge for those sites.",
+    "One Golden Horn and five Venice sites asked for a precipitation series the adapter did not store. The configured base flow also had a different name from the one read by the model.",
+    "Two additional Rhine–Meuse tributaries showed the same dry-flow warning. Their reference gauge is on a different river."
+  ],
+  "limitations": [
+    "The store was sampled later than the issued files. The snapshot cannot reconstruct the exact inputs available at a past issue.",
+    "An issued model node is not a gauge measurement."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Original driver records stay outside the repository."
+  ],
+  "evidence": [
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/network_weather_20261227/protocol.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/network_weather_20261227/README.md"
+    },
+    {
+      "label": "Nine-region input audit",
+      "path": "tools/validation/network_weather_20261227/inventory.json"
+    },
+    {
+      "label": "Original settings and source hashes",
+      "path": "tools/validation/network_weather_20261227/original.json"
+    },
+    {
+      "label": "Frozen driver selection",
+      "path": "tools/validation/network_weather_20261227/snapshot.py"
+    },
+    {
+      "label": "Audit script",
+      "path": "tools/validation/network_weather_20261227/inventory.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new catchment driver results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Test the six routed inputs once at their existing junctions. Hold the two Dutch proxy sites for separate evidence."
+    }
+  ],
+  "source_commit": "d69ad29fce422a1f01d8dda2f08b080d84a97fee"
+}

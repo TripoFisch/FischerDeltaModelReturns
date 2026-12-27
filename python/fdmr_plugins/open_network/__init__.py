@@ -26,6 +26,8 @@ datum, times in seconds since 1970 UTC, the network and run of
   gap of at most `GAP_S`), a flow
   weighted over the step as the scheme applies it (theta at the step's end,
   the rest at its start).
+  For `modelled_runoff` the weather adapter already routed the rain
+  into discharge. Never apply a second catchment calculation.
   A `diversion` names a dated external flow record and its travel time
   to an unforced junction. Its integrated volumes enter on the same clock.
 - **Gates**: each joins two junctions as a structure of devices
@@ -163,7 +165,11 @@ def inflows(junction: dict) -> list[dict]:
     (a river with no gauge of its own where it enters, gauged on its
     tributaries and above them, #194)."""
     i = junction.get("inflow")
-    return [] if i is None else list(i) if isinstance(i, list) else [i]
+    sources = [] if i is None else list(i) if isinstance(i, list) else [i]
+    for src in sources:
+        if src.get("modelled_runoff") and "catchment" in src:
+            raise ValueError("choose stored runoff or local catchment routing, not both")
+    return sources
 
 
 def drive(region_dir: Path, name: str, series, start: int, steps: int, manning: float | None = None,
@@ -205,6 +211,14 @@ def drive(region_dir: Path, name: str, series, start: int, steps: int, manning: 
         lag = int(src.get("lag_h", 0) * 3600)  # a gauge upstream: its readings arrive this much later
         rows = series(src["source"], src["site"], quantity, int(times[0]) - 2 * 86_400 - lag, int(times[-1]) + 3600 - lag)
         rows = [(t + lag, v) for t, v in rows]
+        if quantity == "discharge" and src.get("modelled_runoff"):
+            # The weather adapter can be ahead of the sea-level clock.
+            # Only its forecast may extend a run beyond the join.
+            if now is not None:
+                rows = [(t, v) for t, v in rows if t <= now]
+            if not rows:
+                raise ValueError(f"{src['site']}: no routed discharge history")
+            notes.append(f"{src['site']} discharge comes from modelled rainfall and runoff.")
         if src.get("forecast"):
             last = rows[-1][0] if rows else -1
             rows = rows + [r for r in series(src["source"], src["site"], f"{quantity}_forecast", last, int(times[-1]) + 3600)

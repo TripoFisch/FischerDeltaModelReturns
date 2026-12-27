@@ -126,22 +126,18 @@ Every number the model is set with: in each region's settings and among the mode
 | [19](../regions/bosporus/tidal.toml#L19) | `salt`<br>`boundary.black-sea-north.salinity_psu` | `17.6` | Fixed salinity assumptions. Convert once to chloride on entry to the network. |
 | [19](../regions/bosporus/tidal.toml#L19) | `salt`<br>`boundary.marmara-south.salinity_psu` | `38.5` | Fixed salinity assumptions. Convert once to chloride on entry to the network. |
 | [20](../regions/bosporus/tidal.toml#L20) | `salt`<br>`rivers.halic-head.salinity_psu` | `0.2` | Fixed salinity assumptions. Convert once to chloride on entry to the network. |
-| [62](../regions/bosporus/tidal.toml#L62) | `junctions[8]`<br>`inflow.catchment.area_km2` | `120.0` |  |
-| [62](../regions/bosporus/tidal.toml#L62) | `junctions[8]`<br>`inflow.catchment.cn_avg` | `85.0` |  |
-| [62](../regions/bosporus/tidal.toml#L62) | `junctions[8]`<br>`inflow.catchment.lag_h` | `4.0` |  |
-| [62](../regions/bosporus/tidal.toml#L62) | `junctions[8]`<br>`inflow.catchment.baseflow_m3_s` | `3.2` |  |
-| [77](../regions/bosporus/tidal.toml#L77) | `channels[1]`<br>`display_width_m` | `1700` |  |
-| [85](../regions/bosporus/tidal.toml#L85) | `channels[2]`<br>`display_width_m` | `1450` |  |
-| [93](../regions/bosporus/tidal.toml#L93) | `channels[3]`<br>`display_width_m` | `1350` |  |
-| [101](../regions/bosporus/tidal.toml#L101) | `channels[4]`<br>`display_width_m` | `720` |  |
-| [109](../regions/bosporus/tidal.toml#L109) | `channels[5]`<br>`display_width_m` | `880` |  |
-| [117](../regions/bosporus/tidal.toml#L117) | `channels[6]`<br>`display_width_m` | `1300` |  |
-| [125](../regions/bosporus/tidal.toml#L125) | `channels[7]`<br>`display_width_m` | `1500` |  |
-| [133](../regions/bosporus/tidal.toml#L133) | `channels[8]`<br>`display_width_m` | `380` |  |
-| [141](../regions/bosporus/tidal.toml#L141) | `channels[9]`<br>`display_width_m` | `420` |  |
-| [152](../regions/bosporus/tidal.toml#L152) | `pools[1]`<br>`area_m2` | `6500000` |  |
-| [153](../regions/bosporus/tidal.toml#L153) | `pools[1]`<br>`bed` | `-14.0` |  |
-| [154](../regions/bosporus/tidal.toml#L154) | `pools[1]`<br>`opening_m2` | `8500` |  |
+| [78](../regions/bosporus/tidal.toml#L78) | `channels[1]`<br>`display_width_m` | `1700` |  |
+| [86](../regions/bosporus/tidal.toml#L86) | `channels[2]`<br>`display_width_m` | `1450` |  |
+| [94](../regions/bosporus/tidal.toml#L94) | `channels[3]`<br>`display_width_m` | `1350` |  |
+| [102](../regions/bosporus/tidal.toml#L102) | `channels[4]`<br>`display_width_m` | `720` |  |
+| [110](../regions/bosporus/tidal.toml#L110) | `channels[5]`<br>`display_width_m` | `880` |  |
+| [118](../regions/bosporus/tidal.toml#L118) | `channels[6]`<br>`display_width_m` | `1300` |  |
+| [126](../regions/bosporus/tidal.toml#L126) | `channels[7]`<br>`display_width_m` | `1500` |  |
+| [134](../regions/bosporus/tidal.toml#L134) | `channels[8]`<br>`display_width_m` | `380` |  |
+| [142](../regions/bosporus/tidal.toml#L142) | `channels[9]`<br>`display_width_m` | `420` |  |
+| [153](../regions/bosporus/tidal.toml#L153) | `pools[1]`<br>`area_m2` | `6500000` |  |
+| [154](../regions/bosporus/tidal.toml#L154) | `pools[1]`<br>`bed` | `-14.0` |  |
+| [155](../regions/bosporus/tidal.toml#L155) | `pools[1]`<br>`opening_m2` | `8500` |  |
 
 ## Region columbia
 
@@ -4192,9 +4188,9 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/fvcom/mesh.py:462](../python/fdmr_plugins/fvcom/mesh.py#L462) | `ELDER` | `5.93` | Elder's K = 5.93 H u* (Elder 1959, [elder1959](references.md#elder1959); Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
 | [python/fdmr_plugins/fvcom/mesh.py:463](../python/fdmr_plugins/fvcom/mesh.py#L463) | `DRAG` | `0.0025` | bed drag coefficient Cd, u* = sqrt(Cd) \|u\| (Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
 | [python/fdmr_plugins/fvcom/mesh.py:464](../python/fdmr_plugins/fvcom/mesh.py#L464) | `PATCH_SHEAR` | `0.045` | unresolved horizontal shear across a coarsened patch L_patch * \|u\| (Fischer et al. 1979, [fischer1979](references.md#fischer1979)) |
-| [python/fdmr_plugins/open_network/__init__.py:76](../python/fdmr_plugins/open_network/__init__.py#L76) | `STATION_OFF_M` | `1500.0` | a station this far off a channel's line, at most, unless inside its section's banks (FDMR's choice, as before #194) |
-| [python/fdmr_plugins/open_network/__init__.py:77](../python/fdmr_plugins/open_network/__init__.py#L77) | `SPIN_UP_S` | `2 * 86_400` | a run's first two days settle its start (FDMR's choice: the network fills from rest in about a tide) |
-| [python/fdmr_plugins/open_network/__init__.py:78](../python/fdmr_plugins/open_network/__init__.py#L78) | `EASE_S` | `6 * 3600` | each set level is eased in from the start's level over this, inside the spin-up (FDMR's choice: half a tide; a 5 m tide set at once on water at rest dried a channel, #195) |
+| [python/fdmr_plugins/open_network/__init__.py:78](../python/fdmr_plugins/open_network/__init__.py#L78) | `STATION_OFF_M` | `1500.0` | a station this far off a channel's line, at most, unless inside its section's banks (FDMR's choice, as before #194) |
+| [python/fdmr_plugins/open_network/__init__.py:79](../python/fdmr_plugins/open_network/__init__.py#L79) | `SPIN_UP_S` | `2 * 86_400` | a run's first two days settle its start (FDMR's choice: the network fills from rest in about a tide) |
+| [python/fdmr_plugins/open_network/__init__.py:80](../python/fdmr_plugins/open_network/__init__.py#L80) | `EASE_S` | `6 * 3600` | each set level is eased in from the start's level over this, inside the spin-up (FDMR's choice: half a tide; a 5 m tide set at once on water at rest dried a channel, #195) |
 | [python/fdmr_plugins/open_network/diversion.py:9](../python/fdmr_plugins/open_network/diversion.py#L9) | `CFS` | `0.3048**3` | cubic metres per cubic foot, from the exact international foot |
 | [python/fdmr_plugins/open_network/rules.py:37](../python/fdmr_plugins/open_network/rules.py#L37) | `WEIR` | `0` | rectangular weir or submerged-orifice device shape in fdmr_math::saint_venant::Gate (FDMR's choice) |
 | [python/fdmr_plugins/open_network/rules.py:38](../python/fdmr_plugins/open_network/rules.py#L38) | `PIPE` | `1` | circular pipe culvert device shape in fdmr_math::saint_venant::Gate (FDMR's choice) |
