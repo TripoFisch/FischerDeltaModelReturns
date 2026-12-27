@@ -1,0 +1,61 @@
+{
+  "id": "pompton-imports-20261227",
+  "title": "Do the Pompton checks depend on test order?",
+  "date": "2026-12-27",
+  "phase": "Whole-system quality assessment",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "summary": "A shared helper directory disappeared when Pompton ran immediately before the flow checks. All five orders now pass.",
+  "question": "Why did the staged regression report five setup errors after the same checks passed in the larger suite?",
+  "physics": "A Python test fixture supplies the required directory only during the flow tests.",
+  "prediction": "No forecast calculation or result changed.",
+  "decision": "Keep the scoped fixture. Preserve the original tests and research scripts.",
+  "method": [
+    "Repeat both orders in isolation. Check each published replay independently. Compare an explicit test import path to the original fixture without altering any model results."
+  ],
+  "measured": [
+    "Pass and failure counts by order, standalone commands and agreement with all archived results."
+  ],
+  "results": [
+    "A shared helper directory disappeared when Pompton ran immediately before the flow checks. All five orders now pass.",
+    "Before the fix the affected order passed two tests then had five setup errors. Reversing it passed seven. The repair passes all seven either way.",
+    "Three standalone replay commands matched the archived results and left all six JSON files unchanged."
+  ],
+  "limitations": [
+    "The experiment tests these three modules and published commands. Other test interactions are outside scope."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/runner_imports_20261227/protocol.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/runner_imports_20261227/README.md"
+    },
+    {
+      "label": "Run the five test orders",
+      "path": "tools/validation/runner_imports_20261227/check_orders.py"
+    },
+    {
+      "label": "Test environment",
+      "path": "python/tests/conftest.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the reproduction checks."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep the scoped fixture. Preserve the original tests and research scripts."
+    }
+  ],
+  "source_commit": "c0992092dba56e9cf40cfc0ba4414fa82eaa43da"
+}

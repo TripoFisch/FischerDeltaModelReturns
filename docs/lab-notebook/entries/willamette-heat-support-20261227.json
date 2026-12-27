@@ -1,0 +1,85 @@
+{
+  "id": "willamette-heat-support-20261227",
+  "title": "Can we verify a two-week temperature outlook at Portland?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "reject",
+  "summary": "Portland had two weeks of later temperature observations for all 35 starts. Only six had a usable record of the starting conditions.",
+  "question": "Which lower Willamette measurements, forecast cycles and original inputs can be matched? What can explain the store gaps?",
+  "physics": "The Willamette thermometer is 34 metres from the modelled channel. The closest coastal model point is 259 metres away, with no verified matching sensor depth.",
+  "prediction": "No water forecast was scored. The regional river forecast supplies height and flow. A direct temperature comparison and a held reading score remain unavailable.",
+  "decision": "Stop both temperature replays. Seek observations archived as they arrived before testing weather or modifying habitat.",
+  "method": [
+    "Check site identity, clocks, flags, official forecasts and earlier inputs. Test only the availability of those inputs and examine the older December discrepancies separately."
+  ],
+  "measured": [
+    "Exact hourly coverage, prior versions, both reporting delays, 14 complete target days, station offsets, weather overlap and times of retrieval."
+  ],
+  "results": [
+    "Portland had two weeks of later temperature observations for all 35 starts. Only six had a usable record of the starting conditions.",
+    "All six starts were in October through December. Both the annual test and the separate transfer of issued weather forecasts fell short on seasonal coverage.",
+    "Thirty-three missing local hours had newer agency versions dated after a subsequent reading reached the model. We cannot tell when the first versions appeared."
+  ],
+  "limitations": [
+    "Revision times can make previously available observations impossible to reconstruct. One thermometer cannot describe the entire tidal channel."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/willamette_heat_20261227/protocol.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/willamette_heat_20261227/README.md"
+    },
+    {
+      "label": "Gauge and forecast coverage code",
+      "path": "tools/validation/willamette_heat_20261227/portland.py"
+    },
+    {
+      "label": "Gauge, forecast and location receipts",
+      "path": "tools/validation/willamette_heat_20261227/site.json"
+    },
+    {
+      "label": "Read-only timing query",
+      "path": "tools/validation/willamette_heat_20261227/portland_timing.py"
+    },
+    {
+      "label": "Observed and fetched times",
+      "path": "tools/validation/willamette_heat_20261227/timing.json"
+    },
+    {
+      "label": "December overlap",
+      "path": "tools/validation/willamette_heat_20261227/mismatch.json"
+    },
+    {
+      "label": "Source observations and versions",
+      "path": "tools/validation/willamette_heat_20261227/temperatures.json"
+    },
+    {
+      "label": "All 35 clocks and exclusions",
+      "path": "tools/validation/willamette_heat_20261227/clocks.json"
+    },
+    {
+      "label": "Offline tests",
+      "path": "python/tests/test_willamette_heat.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new study results. Prior evidence is listed in the attached plan."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Stop both temperature replays. Seek observations archived as they arrived before testing weather or modifying habitat."
+    }
+  ],
+  "source_commit": "c0992092dba56e9cf40cfc0ba4414fa82eaa43da"
+}

@@ -228,6 +228,13 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/buoy10_confirmation_20261227/oregon.md`](../tools/validation/buoy10_confirmation_20261227/oregon.md)
 - [`tools/validation/buoy10_confirmation_20261227/protocol.md`](../tools/validation/buoy10_confirmation_20261227/protocol.md)
 
+## Validation archive / buoy10_returns_20261227
+
+- [`tools/validation/buoy10_returns_20261227/README.md`](../tools/validation/buoy10_returns_20261227/README.md)
+- [`tools/validation/buoy10_returns_20261227/paired.md`](../tools/validation/buoy10_returns_20261227/paired.md)
+- [`tools/validation/buoy10_returns_20261227/protocol.md`](../tools/validation/buoy10_returns_20261227/protocol.md)
+- [`tools/validation/buoy10_returns_20261227/return-rate.md`](../tools/validation/buoy10_returns_20261227/return-rate.md)
+
 ## Validation archive / cdfw_sturgeon
 
 - [`tools/validation/cdfw_sturgeon/README.md`](../tools/validation/cdfw_sturgeon/README.md)
@@ -657,6 +664,16 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md`](../tools/validation/notebook_source_snapshots/pre-regional-repair-20261206/columbia.md)
 
+## Validation archive / observations_cards_20261227
+
+- [`tools/validation/observations_cards_20261227/README.md`](../tools/validation/observations_cards_20261227/README.md)
+- [`tools/validation/observations_cards_20261227/protocol.md`](../tools/validation/observations_cards_20261227/protocol.md)
+
+## Validation archive / observations_release_20261227
+
+- [`tools/validation/observations_release_20261227/README.md`](../tools/validation/observations_release_20261227/README.md)
+- [`tools/validation/observations_release_20261227/protocol.md`](../tools/validation/observations_release_20261227/protocol.md)
+
 ## Validation archive / offshore_subsurface_shelf_and_backwardsource_c31_20261208
 
 - [`tools/validation/offshore_subsurface_shelf_and_backwardsource_c31_20261208/PRE_REGISTRATION.md`](../tools/validation/offshore_subsurface_shelf_and_backwardsource_c31_20261208/PRE_REGISTRATION.md)
@@ -684,6 +701,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/particle_timestep_repair/storage/README.md`](../tools/validation/particle_timestep_repair/storage/README.md)
 - [`tools/validation/particle_timestep_repair/storage/rejected-build-cache/INVALID.md`](../tools/validation/particle_timestep_repair/storage/rejected-build-cache/INVALID.md)
 - [`tools/validation/particle_timestep_repair/trajectory_diagnostic/README.md`](../tools/validation/particle_timestep_repair/trajectory_diagnostic/README.md)
+
+## Validation archive / passage_analogues_20261227
+
+- [`tools/validation/passage_analogues_20261227/README.md`](../tools/validation/passage_analogues_20261227/README.md)
+- [`tools/validation/passage_analogues_20261227/protocol.md`](../tools/validation/passage_analogues_20261227/protocol.md)
 
 ## Validation archive / pompton_20261227
 
@@ -818,6 +840,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 ## Validation archive / rotterdam_saltwedge_harbours_c2_20261208
 
 - [`tools/validation/rotterdam_saltwedge_harbours_c2_20261208/RESULTS.md`](../tools/validation/rotterdam_saltwedge_harbours_c2_20261208/RESULTS.md)
+
+## Validation archive / runner_imports_20261227
+
+- [`tools/validation/runner_imports_20261227/README.md`](../tools/validation/runner_imports_20261227/README.md)
+- [`tools/validation/runner_imports_20261227/protocol.md`](../tools/validation/runner_imports_20261227/protocol.md)
 
 ## Validation archive / runoff_closure
 
@@ -1128,6 +1155,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/terrain_profile_gorge_amazon_overbank_vs_ai_c39_20261208/PRE_REGISTRATION.md`](../tools/validation/terrain_profile_gorge_amazon_overbank_vs_ai_c39_20261208/PRE_REGISTRATION.md)
 - [`tools/validation/terrain_profile_gorge_amazon_overbank_vs_ai_c39_20261208/RESULTS.md`](../tools/validation/terrain_profile_gorge_amazon_overbank_vs_ai_c39_20261208/RESULTS.md)
 
+## Validation archive / thermal_gaps_20261227
+
+- [`tools/validation/thermal_gaps_20261227/README.md`](../tools/validation/thermal_gaps_20261227/README.md)
+- [`tools/validation/thermal_gaps_20261227/protocol.md`](../tools/validation/thermal_gaps_20261227/protocol.md)
+
 ## Validation archive / thermal_reproduction_20261227
 
 - [`tools/validation/thermal_reproduction_20261227/README.md`](../tools/validation/thermal_reproduction_20261227/README.md)
@@ -1216,6 +1248,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 ## Validation archive / wave8_wave9_patched_rebakeoff_20261209
 
 - [`tools/validation/wave8_wave9_patched_rebakeoff_20261209/RESULTS.md`](../tools/validation/wave8_wave9_patched_rebakeoff_20261209/RESULTS.md)
+
+## Validation archive / willamette_heat_20261227
+
+- [`tools/validation/willamette_heat_20261227/README.md`](../tools/validation/willamette_heat_20261227/README.md)
+- [`tools/validation/willamette_heat_20261227/protocol.md`](../tools/validation/willamette_heat_20261227/protocol.md)
 
 ## Validation archive / zero_retune_blind_3estuary_tournament_c26_20261208
 

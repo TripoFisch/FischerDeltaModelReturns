@@ -1,0 +1,65 @@
+{
+  "id": "buoy10-paired-reports-20261227",
+  "title": "Why did two reports of the same salmon fishery give different answers?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "summary": "In 2024, Oregon reported more Chinook per hundred anglers on 12 of 14 shared dates. Matching the days did not resolve the disagreement.",
+  "question": "Does the disagreement remain when we use common dates and the same number of votes per day?",
+  "physics": "The reports still differed on the same dates with the same weighting. The samples can include different boats, fishing locations and retention practices.",
+  "prediction": "A measurement check on two already evaluated predictions. Opposite rankings remained after date matching.",
+  "decision": "Keep the two reporting programs separate. Identify the sampled population before changing any fishing guidance.",
+  "method": [
+    "Separate sampled anglers from estimated trips and compare the earlier predictions on identical calendar dates. Use 2024 for the shared angler measure."
+  ],
+  "measured": [
+    "Distinct dates by week, catch rates, signed differences where units match, sensitivity to omitting one date and the same two methods at all 14 leads."
+  ],
+  "results": [
+    "In 2024, Oregon reported more Chinook per hundred anglers on 12 of 14 shared dates. Matching the days did not resolve the disagreement.",
+    "With equal weight per day, Washington reported 12.01 kept fish per hundred anglers and Oregon 21.81. Omitting one date left a difference between 8.67 and 10.62.",
+    "On days 11–14, adding the expected salmon return raised Washington error from 5.25 to 6.92. Oregon error fell from 8.88 to 7.24."
+  ],
+  "limitations": [
+    "Only 2024 used angler counts on both sides. The comparison cannot establish the cause of the difference or which sample represents the entire fishery."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Paired",
+      "path": "tools/validation/buoy10_returns_20261227/paired.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/buoy10_returns_20261227/README.md"
+    },
+    {
+      "label": "Match dates without mixing units",
+      "path": "tools/validation/buoy10_returns_20261227/paired_reports.py"
+    },
+    {
+      "label": "Rates by date group and all daily errors",
+      "path": "tools/validation/buoy10_returns_20261227/paired.json"
+    },
+    {
+      "label": "Coverage, calibration and measurement checks",
+      "path": "python/tests/test_buoy10_returns.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new study results. Prior evidence is listed in the attached plan."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep the two reporting programs separate. Identify the sampled population before changing any fishing guidance."
+    }
+  ],
+  "source_commit": "c0992092dba56e9cf40cfc0ba4414fa82eaa43da"
+}

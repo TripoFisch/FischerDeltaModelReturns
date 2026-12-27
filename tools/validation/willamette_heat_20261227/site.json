@@ -1,0 +1,111 @@
+{
+  "site": "14211720",
+  "name": "WILLAMETTE RIVER AT PORTLAND, OR",
+  "category": "ST-TS",
+  "xy": [
+    -122.669166666667,
+    45.5175
+  ],
+  "elevation_ft": 1.55,
+  "datum": "NGVD29",
+  "station": {
+    "offset_m": 34.12,
+    "reach": "willamette-milwaukie-multnomah"
+  },
+  "nwps": {
+    "pedts": "HGIFZ",
+    "issuedTime": "2026-12-27T01:45:00Z",
+    "wfo": "PQR",
+    "timeZone": "PST8PDT",
+    "primaryName": "Stage",
+    "primaryUnits": "ft",
+    "secondaryName": "Flow",
+    "secondaryUnits": "kcfs"
+  },
+  "receipts": {
+    "14211720.json": {
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/monitoring-locations/items/USGS-14211720?f=json",
+      "sha256": "8eba36179fb6cf0263bb2b7144a2e8f4b9433b551d68ec7c5ca9d49bbb6ffebd",
+      "retrieved": 1798379203,
+      "modified": null
+    },
+    "PRTO3-fc.json": {
+      "url": "https://api.water.noaa.gov/nwps/v1/gauges/PRTO3/stageflow/forecast",
+      "sha256": "cdae41557ada21f5d87d5a8d361cb237253f97c421ae12d37e568498c9464dfd",
+      "retrieved": 1798379266,
+      "modified": null
+    }
+  },
+  "sscofs": {
+    "sscofs-20260801-03.nc": {
+      "receipt": {
+        "url": "https://noaa-nos-ofs-pds.s3.amazonaws.com/sscofs/netcdf/2026/08/01/sscofs.t03z.20260801.stations.forecast.nc",
+        "sha256": "d761bd8b0f9d9eb1a944587358fd48f773603f2116ae964bba3d9e5b20b346ee",
+        "retrieved": 1798362669,
+        "modified": [
+          "Sat, 01 Aug 2026 06:30:50 GMT"
+        ]
+      },
+      "count": 320,
+      "ready": 1785565850,
+      "end": 1785812400,
+      "code": "wrap",
+      "nearest_m": 259.2,
+      "index": 315,
+      "lat_lon": [
+        45.5191764831543,
+        -122.66685485839844
+      ],
+      "within": true,
+      "immersion_verified": false,
+      "bathymetry_m": 8.360818862915039,
+      "sigma": [
+        -0.015811387449502945,
+        -0.060532741248607635,
+        -0.1268797367811203,
+        -0.20864948630332947,
+        -0.30326777696609497,
+        -0.4091556668281555,
+        -0.5252099633216858,
+        -0.650601863861084,
+        -0.7846783399581909,
+        -0.926907479763031
+      ]
+    },
+    "sscofs-20261201-03.nc": {
+      "receipt": {
+        "url": "https://noaa-nos-ofs-pds.s3.amazonaws.com/sscofs/netcdf/2026/12/01/sscofs.t03z.20261201.stations.forecast.nc",
+        "sha256": "92da6c5aa3dac2423951c6c08dbf46a659300ce40ae55e4c4cc21f538c740a7a",
+        "retrieved": 1798362672,
+        "modified": [
+          "Tue, 01 Dec 2026 07:07:35 GMT"
+        ]
+      },
+      "count": 320,
+      "ready": 1796108855,
+      "end": 1796353200,
+      "code": "wrap",
+      "nearest_m": 259.2,
+      "index": 315,
+      "lat_lon": [
+        45.5191764831543,
+        -122.66685485839844
+      ],
+      "within": true,
+      "immersion_verified": false,
+      "bathymetry_m": 8.360818862915039,
+      "sigma": [
+        -0.015811387449502945,
+        -0.060532741248607635,
+        -0.1268797367811203,
+        -0.20864948630332947,
+        -0.30326777696609497,
+        -0.4091556668281555,
+        -0.5252099633216858,
+        -0.650601863861084,
+        -0.7846783399581909,
+        -0.926907479763031
+      ]
+    }
+  }
+}
