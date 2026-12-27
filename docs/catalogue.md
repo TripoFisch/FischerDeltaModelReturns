@@ -504,6 +504,15 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/guardrail_sweep_froude_ice_biosidecar_c23_20261208/PRE_REGISTRATION.md`](../tools/validation/guardrail_sweep_froude_ice_biosidecar_c23_20261208/PRE_REGISTRATION.md)
 - [`tools/validation/guardrail_sweep_froude_ice_biosidecar_c23_20261208/RESULTS.md`](../tools/validation/guardrail_sweep_froude_ice_biosidecar_c23_20261208/RESULTS.md)
 
+## Validation archive / gulf_river_20261227
+
+- [`tools/validation/gulf_river_20261227/README.md`](../tools/validation/gulf_river_20261227/README.md)
+- [`tools/validation/gulf_river_20261227/archive.md`](../tools/validation/gulf_river_20261227/archive.md)
+- [`tools/validation/gulf_river_20261227/gauges.md`](../tools/validation/gulf_river_20261227/gauges.md)
+- [`tools/validation/gulf_river_20261227/matched.md`](../tools/validation/gulf_river_20261227/matched.md)
+- [`tools/validation/gulf_river_20261227/nwm.md`](../tools/validation/gulf_river_20261227/nwm.md)
+- [`tools/validation/gulf_river_20261227/protocol.md`](../tools/validation/gulf_river_20261227/protocol.md)
+
 ## Validation archive / habitat_scorecard_20261227
 
 - [`tools/validation/habitat_scorecard_20261227/README.md`](../tools/validation/habitat_scorecard_20261227/README.md)

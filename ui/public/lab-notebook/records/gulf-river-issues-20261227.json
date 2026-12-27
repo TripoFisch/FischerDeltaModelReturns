@@ -1,0 +1,65 @@
+{
+  "id": "gulf-river-issues-20261227",
+  "title": "Which Mississippi and Atchafalaya sites have usable external flow forecasts?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "None of the five configured river sites qualified through the stage bulletin service. All 224 available flow entries were missing values.",
+  "question": "Can we verify issued flow at the two network inputs and three downstream checks?",
+  "physics": "River height cannot substitute for a discharge measurement without a verified relation.",
+  "prediction": "No matching flow forecast was available for scoring from these bulletins.",
+  "decision": "Leave this source out of flow comparisons. Test NOAA’s separate river reach service.",
+  "method": [
+    "Match public National Weather Service forecasts to each configured flow gauge. Keep stage, flow, upstream and target sites separate."
+  ],
+  "measured": [
+    "Exact station identities, discharge units, issue times, number of forecasts and time remaining at retrieval."
+  ],
+  "results": [
+    "None of the five configured river sites qualified through the stage bulletin service. All 224 available flow entries were missing values.",
+    "The 275-station listing identified three exact station IDs. Baton Rouge and Belle Chasse returned empty forecasts. Simmesport supplied 56 water levels.",
+    "BTRL1 and MCGL1 lacked USGS IDs. There was no listing within one kilometre of the configured Wax Lake Outlet position."
+  ],
+  "limitations": [
+    "The bounded station query succeeded after two statewide timeouts. This is one capture of the service."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/gulf_river_20261227/protocol.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/gulf_river_20261227/README.md"
+    },
+    {
+      "label": "Station and reach checks",
+      "path": "tools/validation/gulf_river_20261227/gulf_products.py"
+    },
+    {
+      "label": "Gauge inventory and receipts",
+      "path": "tools/validation/gulf_river_20261227/bulletins.json"
+    },
+    {
+      "label": "Offline checks",
+      "path": "python/tests/test_gulf_river.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new study results. Prior evidence is listed in the attached plan."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Leave this source out of flow comparisons. Test NOAA’s separate river reach service."
+    }
+  ],
+  "source_commit": "e9276b787dab32a64798438127ec063095722b6a"
+}

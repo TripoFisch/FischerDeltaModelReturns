@@ -1,0 +1,73 @@
+{
+  "id": "gulf-river-national-water-20261227",
+  "title": "Does the National Water Model forecast flows at the Louisiana gauges?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "NOAA issued 30 days of streamflow guidance at reaches linked to Baton Rouge, Simmesport and Belle Chasse.",
+  "question": "Can we use reach forecasts for the exact upstream and downstream stations where the stage bulletins lacked flow?",
+  "physics": "These are river reach estimates. Tides and regulated flows can affect how well they represent the gauge.",
+  "prediction": "Forecast availability establishes the length of a possible comparison. Accuracy still needs actual measurements.",
+  "decision": "Check archived members against the issued values before scoring.",
+  "method": [
+    "Trace agency gauge links to operational forecast reaches and inspect coverage and original delivery times. Keep branch and product identities separate."
+  ],
+  "measured": [
+    "Discharge units, warnings, forecast time, lead coverage, source receipts and historical availability."
+  ],
+  "results": [
+    "NOAA issued 30 days of streamflow guidance at reaches linked to Baton Rouge, Simmesport and Belle Chasse.",
+    "Each had four members and a mean at 120 six-hour times. The first target was already past. The short product retained 16 hourly points. The two medium requests were empty.",
+    "NOAA identified all three USGS gauges. Reach coordinates were 1.91, 15.16 and 5.21 km from gauge coordinates respectively."
+  ],
+  "limitations": [
+    "Missing responses describe this retrieval only. The short product failed the required duration."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Nwm",
+      "path": "tools/validation/gulf_river_20261227/nwm.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/gulf_river_20261227/README.md"
+    },
+    {
+      "label": "Station and reach checks",
+      "path": "tools/validation/gulf_river_20261227/gulf_products.py"
+    },
+    {
+      "label": "Gauge inventory and receipts",
+      "path": "tools/validation/gulf_river_20261227/bulletins.json"
+    },
+    {
+      "label": "Issued reach forecasts",
+      "path": "tools/validation/gulf_river_20261227/nwm.json"
+    },
+    {
+      "label": "Historical directory listings",
+      "path": "tools/validation/gulf_river_20261227/listing.json"
+    },
+    {
+      "label": "Offline checks",
+      "path": "python/tests/test_gulf_river.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new study results. Prior evidence is listed in the attached plan."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Check archived members against the issued values before scoring."
+    }
+  ],
+  "source_commit": "e9276b787dab32a64798438127ec063095722b6a"
+}

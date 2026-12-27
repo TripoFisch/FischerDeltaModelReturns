@@ -1,0 +1,68 @@
+{
+  "id": "gulf-river-members-20261227",
+  "title": "Can we recover the original 30-day river forecasts?",
+  "date": "2026-12-27",
+  "phase": "Forecast verification",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "All 60 archived National Water Model comparisons matched the public forecast within 0.057 ft³/s.",
+  "question": "Do all four archived National Water Model forecasts and their mean match the public numbers on the same river reaches?",
+  "physics": "These comparisons validate reading the streamflow field, unit conversion and ensemble averaging.",
+  "prediction": "Forecast reconstruction alone cannot quantify predictive skill.",
+  "decision": "Exclude elapsed leads. Require a delivery check for every member in the daily test.",
+  "method": [
+    "Check the first two targets, day 14 and day 30 from one issue against the operational forecast feed. Check an older file and original publication times."
+  ],
+  "measured": [
+    "Differences in cubic feet per second, archive timing, gauge identifiers and missing values."
+  ],
+  "results": [
+    "All 60 archived National Water Model comparisons matched the public forecast within 0.057 ft³/s.",
+    "Member numbers, flow units, reference times, targets and reach identifiers matched. Only 12 of the 17 files had future targets at archive publication."
+  ],
+  "limitations": [
+    "The older extra sample checked format and timing. Its original public feed was unavailable."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Archive",
+      "path": "tools/validation/gulf_river_20261227/archive.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/gulf_river_20261227/README.md"
+    },
+    {
+      "label": "File checks and comparison",
+      "path": "tools/validation/gulf_river_20261227/gulf_members.py"
+    },
+    {
+      "label": "Archive reference samples",
+      "path": "tools/validation/gulf_river_20261227/archive.json"
+    },
+    {
+      "label": "Issued reach forecasts",
+      "path": "tools/validation/gulf_river_20261227/nwm.json"
+    },
+    {
+      "label": "Offline checks",
+      "path": "python/tests/test_gulf_river.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new study results. Prior evidence is listed in the attached plan."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Exclude elapsed leads. Require a delivery check for every member in the daily test."
+    }
+  ],
+  "source_commit": "e9276b787dab32a64798438127ec063095722b6a"
+}

@@ -1,0 +1,64 @@
+{
+  "id": "gulf-river-availability-20261227",
+  "title": "Can recent Louisiana flows support a two-week test?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "Baton Rouge qualified for six complete starts and Belle Chasse for seven. Simmesport had three. Only five supported upstream routing.",
+  "question": "Which dates have a usable discharge version from before initialization and 14 following daily observations?",
+  "physics": "Matching the discharge station and timestamp avoids mixing heights, flows or tidal phases.",
+  "prediction": "No accuracy results were used to choose the start dates.",
+  "decision": "Test each qualifying gauge separately. Defer routing and Simmesport.",
+  "method": [
+    "Check eight historical starts from September through December at the three identified sites using two-hour and six-hour delays."
+  ],
+  "measured": [
+    "Hours, revisions, prior change, exact daily targets and shared starts. No predicted values used."
+  ],
+  "results": [
+    "Baton Rouge qualified for six complete starts and Belle Chasse for seven. Simmesport had three. Only five supported upstream routing.",
+    "Exact usable hours numbered 2,880 at Baton Rouge, 2,835 at Simmesport and 2,866 at Belle Chasse. Two latency assumptions and a prior daily difference were required at each start."
+  ],
+  "limitations": [
+    "USGS provisional values can change. A source version dated before a start cannot prove local delivery."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Gauges",
+      "path": "tools/validation/gulf_river_20261227/gauges.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/gulf_river_20261227/README.md"
+    },
+    {
+      "label": "Version and coverage checks",
+      "path": "tools/validation/gulf_river_20261227/gulf_versions.py"
+    },
+    {
+      "label": "Exact-hour readings and eligible starts",
+      "path": "tools/validation/gulf_river_20261227/discharge.json"
+    },
+    {
+      "label": "Offline checks",
+      "path": "python/tests/test_gulf_river.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new study results. Prior evidence is listed in the attached plan."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Test each qualifying gauge separately. Defer routing and Simmesport."
+    }
+  ],
+  "source_commit": "e9276b787dab32a64798438127ec063095722b6a"
+}
