@@ -1,0 +1,73 @@
+{
+  "id": "striped-bass-salinity-support-20261227",
+  "title": "Can we check the striped bass salinity rule at the same locations?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "Neither survey had enough comparable fresh and saltier samples with large striped bass in both later periods.",
+  "question": "How often did a station and gear sample both fresh and saltier water in the same calendar month across different years?",
+  "physics": "Surface salinity during sampling can differ from conditions at the depth of a net.",
+  "prediction": "An association or forecast comparison could not be justified from this coverage.",
+  "decision": "Leave the salinity effect unconfirmed. Seek paired water measurements before changing it.",
+  "method": [
+    "Audit surface salinity within the original Bay survey samples. Check how many detections could support a comparison holding location, season and method fixed."
+  ],
+  "measured": [
+    "Missing readings, salinity coverage, overlap around the fresh water boundary and supported detections by survey and period."
+  ],
+  "results": [
+    "Neither survey had enough comparable fresh and saltier samples with large striped bass in both later periods.",
+    "For matched station, method and month groups the Bay Study had seven positive samples in 2006–15 and ten in 2016–25. The Delta program had none and then 48.",
+    "The Delta program source omits conductivity before June 2019. Six recent surface values were outside the allowed range."
+  ],
+  "limitations": [
+    "Missing salinity cannot be counted as fresh water. A reading at capture cannot be used as a forecast input from two weeks earlier."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Original survey files stay outside the repository."
+  ],
+  "evidence": [
+    {
+      "label": "Salinity",
+      "path": "tools/validation/striped_bass_20261227/salinity.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/striped_bass_20261227/README.md"
+    },
+    {
+      "label": "Data receipts and support by gear",
+      "path": "tools/validation/striped_bass_20261227/inventory.json"
+    },
+    {
+      "label": "Identity and exclusion checks",
+      "path": "tools/validation/striped_bass_20261227/bass_samples.py"
+    },
+    {
+      "label": "Salinity coverage and matching",
+      "path": "tools/validation/striped_bass_20261227/salt-support.json"
+    },
+    {
+      "label": "Surface water audit",
+      "path": "tools/validation/striped_bass_20261227/bass_salt.py"
+    },
+    {
+      "label": "Offline survey checks",
+      "path": "python/tests/test_striped_bass_study.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new fish survey results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Leave the salinity effect unconfirmed. Seek paired water measurements before changing it."
+    }
+  ],
+  "source_commit": "714714e4ad1587cd01b1d2a3422587ff30f2db25"
+}

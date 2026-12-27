@@ -1,0 +1,97 @@
+{
+  "id": "striped-bass-recent-rates-20261227",
+  "title": "Can recent surveys correct an outdated striped bass forecast?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "Updating the detection rate brought the latest Delta program estimate from 464.3 positive samples to 125.7, against 109 recorded. The additional benefit of month was small.",
+  "question": "How much of the error comes from using old encounter rates, and how much information does the season add?",
+  "physics": "The adjustment tracks encounter rates with a ten-year window. Changes can reflect gear, locations or abundance.",
+  "prediction": "Both Delta program periods improved against old calendars. The broader Bay Study failed the probability tests.",
+  "decision": "Keep the recent rates as a local research result. Do not change public predictions.",
+  "method": [
+    "Keep the original calendar shape, renew encounter rates annually using ten prior years, and repeat with an extra year of reporting delay."
+  ],
+  "measured": [
+    "Expected and observed survey detections, coverage, Brier score, log loss, ranking and sensitivity to missing years and fractional counts."
+  ],
+  "results": [
+    "Updating the detection rate brought the latest Delta program estimate from 464.3 positive samples to 125.7, against 109 recorded. The additional benefit of month was small.",
+    "The latest Bay Study expectation fell from 47.2 to 33.9 against 31 recorded. A flat recent rate gave smaller squared errors there.",
+    "The earlier Delta program decade still expected 194.5 positives against 107. The old calendar shape failed to beat a flat recent rate consistently with either reporting delay."
+  ],
+  "limitations": [
+    "The periods were examined in the first test. Fresh evidence is required before drawing a general conclusion about the season."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Original survey files stay outside the repository."
+  ],
+  "evidence": [
+    {
+      "label": "Renewal",
+      "path": "tools/validation/striped_bass_20261227/renewal.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/striped_bass_20261227/README.md"
+    },
+    {
+      "label": "Data receipts and support by gear",
+      "path": "tools/validation/striped_bass_20261227/inventory.json"
+    },
+    {
+      "label": "Identity and exclusion checks",
+      "path": "tools/validation/striped_bass_20261227/bass_samples.py"
+    },
+    {
+      "label": "Geographic sensitivity",
+      "path": "tools/validation/striped_bass_20261227/footprint.json"
+    },
+    {
+      "label": "Location checks",
+      "path": "tools/validation/striped_bass_20261227/bass_locations.py"
+    },
+    {
+      "label": "Aggregate training and evaluation counts",
+      "path": "tools/validation/striped_bass_20261227/calendar-inputs.json"
+    },
+    {
+      "label": "Construct target and station-day controls",
+      "path": "tools/validation/striped_bass_20261227/bass_calendar_inputs.py"
+    },
+    {
+      "label": "Seasonal controls and trial",
+      "path": "tools/validation/striped_bass_20261227/bass_calendar.py"
+    },
+    {
+      "label": "Scores and sensitivity by year",
+      "path": "tools/validation/striped_bass_20261227/calendar-results.json"
+    },
+    {
+      "label": "Updated rate procedure",
+      "path": "tools/validation/striped_bass_20261227/bass_renewal.py"
+    },
+    {
+      "label": "Results at two reporting delays",
+      "path": "tools/validation/striped_bass_20261227/renewal-results.json"
+    },
+    {
+      "label": "Offline survey checks",
+      "path": "python/tests/test_striped_bass_study.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new fish survey results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep the recent rates as a local research result. Do not change public predictions."
+    }
+  ],
+  "source_commit": "714714e4ad1587cd01b1d2a3422587ff30f2db25"
+}

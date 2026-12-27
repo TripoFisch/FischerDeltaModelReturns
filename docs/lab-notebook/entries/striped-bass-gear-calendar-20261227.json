@@ -1,0 +1,89 @@
+{
+  "id": "striped-bass-gear-calendar-20261227",
+  "title": "Does one striped bass season fit two Bay surveys?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "Learning separate seasons for each survey and net missed the total detections by more than 25% in both surveys and both decades.",
+  "question": "Can a calendar for each survey and gear predict encounters better than sharing the same season across the Bay?",
+  "physics": "The trial uses survey method and month. No observed future water conditions enter it.",
+  "prediction": "On 52,604 later samples the separate calendars failed to improve both probability scores consistently over the shared shape and constant rate.",
+  "decision": "Reject a change to the fishing rules based on these separate calendars. Test whether the overall detection rate has shifted.",
+  "method": [
+    "Freeze estimates in 2004 and assess two subsequent decades separately. Check the influence of expanded counts, sampling years and prior station readings."
+  ],
+  "measured": [
+    "Observed and predicted positive samples, squared probability error, log loss, ranking, coverage and timing of the held control."
+  ],
+  "results": [
+    "Learning separate seasons for each survey and net missed the total detections by more than 25% in both surveys and both decades.",
+    "For 2016–25 the separate calendars expected 46.9 positive samples in the Bay Study and 492 in the Delta program. The surveys recorded 31 and 109 respectively.",
+    "For the same decade on matched day-14 samples the separate calendar beat holding a months-old station observation, with squared probability errors of 0.00411 versus 0.00783 and 0.00656 versus 0.00790."
+  ],
+  "limitations": [
+    "This is a historical refit. The deployed monthly factors already use these survey years. Calendar predictions repeat across days 1–14. Actual reporting delays are unknown."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Original survey files stay outside the repository."
+  ],
+  "evidence": [
+    {
+      "label": "Calendar",
+      "path": "tools/validation/striped_bass_20261227/calendar.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/striped_bass_20261227/README.md"
+    },
+    {
+      "label": "Data receipts and support by gear",
+      "path": "tools/validation/striped_bass_20261227/inventory.json"
+    },
+    {
+      "label": "Identity and exclusion checks",
+      "path": "tools/validation/striped_bass_20261227/bass_samples.py"
+    },
+    {
+      "label": "Geographic sensitivity",
+      "path": "tools/validation/striped_bass_20261227/footprint.json"
+    },
+    {
+      "label": "Location checks",
+      "path": "tools/validation/striped_bass_20261227/bass_locations.py"
+    },
+    {
+      "label": "Aggregate training and evaluation counts",
+      "path": "tools/validation/striped_bass_20261227/calendar-inputs.json"
+    },
+    {
+      "label": "Construct target and station-day controls",
+      "path": "tools/validation/striped_bass_20261227/bass_calendar_inputs.py"
+    },
+    {
+      "label": "Seasonal controls and trial",
+      "path": "tools/validation/striped_bass_20261227/bass_calendar.py"
+    },
+    {
+      "label": "Scores and sensitivity by year",
+      "path": "tools/validation/striped_bass_20261227/calendar-results.json"
+    },
+    {
+      "label": "Offline survey checks",
+      "path": "python/tests/test_striped_bass_study.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new fish survey results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject a change to the fishing rules based on these separate calendars. Test whether the overall detection rate has shifted."
+    }
+  ],
+  "source_commit": "714714e4ad1587cd01b1d2a3422587ff30f2db25"
+}

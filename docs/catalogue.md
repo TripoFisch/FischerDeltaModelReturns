@@ -988,6 +988,16 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/strait_velocity_dip_multitime_backtrace_c35_20261208/PRE_REGISTRATION.md`](../tools/validation/strait_velocity_dip_multitime_backtrace_c35_20261208/PRE_REGISTRATION.md)
 - [`tools/validation/strait_velocity_dip_multitime_backtrace_c35_20261208/RESULTS.md`](../tools/validation/strait_velocity_dip_multitime_backtrace_c35_20261208/RESULTS.md)
 
+## Validation archive / striped_bass_20261227
+
+- [`tools/validation/striped_bass_20261227/README.md`](../tools/validation/striped_bass_20261227/README.md)
+- [`tools/validation/striped_bass_20261227/calendar.md`](../tools/validation/striped_bass_20261227/calendar.md)
+- [`tools/validation/striped_bass_20261227/measured.md`](../tools/validation/striped_bass_20261227/measured.md)
+- [`tools/validation/striped_bass_20261227/protocol.md`](../tools/validation/striped_bass_20261227/protocol.md)
+- [`tools/validation/striped_bass_20261227/renewal.md`](../tools/validation/striped_bass_20261227/renewal.md)
+- [`tools/validation/striped_bass_20261227/salinity.md`](../tools/validation/striped_bass_20261227/salinity.md)
+- [`tools/validation/striped_bass_20261227/spatial.md`](../tools/validation/striped_bass_20261227/spatial.md)
+
 ## Validation archive / survey_wq
 
 - [`tools/validation/survey_wq/README.md`](../tools/validation/survey_wq/README.md)

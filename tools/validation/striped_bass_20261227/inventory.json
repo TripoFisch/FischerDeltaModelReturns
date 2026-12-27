@@ -1,0 +1,1100 @@
+{
+  "receipts": {
+    "Baystudy.rda": {
+      "name": "Baystudy.rda",
+      "url": "https://raw.githubusercontent.com/sbashevkin/LTMRdata/3e1b1a3a0f81e4e0f6ffd3d3da471513c5e1ba2b/data/Baystudy.rda",
+      "sha256": "1a1af2a7412733d81a7bfced0df5d32795678fa45a010b2ea072dbc88883ad8e",
+      "retrieved": 1798363706,
+      "date": [
+        "Sun, 27 Dec 2026 09:28:26 GMT"
+      ],
+      "modified": null
+    },
+    "DJFMP.rda": {
+      "name": "DJFMP.rda",
+      "url": "https://raw.githubusercontent.com/sbashevkin/LTMRdata/3e1b1a3a0f81e4e0f6ffd3d3da471513c5e1ba2b/data/DJFMP.rda",
+      "sha256": "689bc6eb7cd1458251741d4523132017fe374812ef2dcd670ab5ea42ab16ebc1",
+      "retrieved": 1798363707,
+      "date": [
+        "Sun, 27 Dec 2026 09:28:27 GMT"
+      ],
+      "modified": null
+    }
+  },
+  "pandas": "3.1.2",
+  "pyreadr": "0.5.9",
+  "surveys": {
+    "Baystudy": {
+      "records": 868814,
+      "samples": 46895,
+      "missing_clock": 0,
+      "conflicting_clock": 0,
+      "missing_station_or_method": 0,
+      "repeated_id_conflicts": 0,
+      "counts": {
+        "other": 42410,
+        "empty": 4224,
+        "detected": 261
+      },
+      "striped_bass_lines": 55482,
+      "unknown_size": 0,
+      "unknown_quantity": 0,
+      "recorded_large_samples": 261,
+      "recorded_large_fractional_samples": 2,
+      "ambiguous_samples": 0,
+      "positive_and_ambiguous": 0,
+      "empty_samples": 4224,
+      "conflicting_empty": 0,
+      "fractional_lines": 7124,
+      "reaches": {
+        "bay": {
+          "periods": [
+            {
+              "years": [
+                1980,
+                2005
+              ],
+              "n": 20991,
+              "positive": 135,
+              "fractional_positive": 2,
+              "empty": 1248,
+              "uncertain": 0,
+              "excluded": 0,
+              "stations": 43,
+              "dates": 1489,
+              "positive_dates": 122
+            },
+            {
+              "years": [
+                2006,
+                2015
+              ],
+              "n": 9427,
+              "positive": 40,
+              "fractional_positive": 0,
+              "empty": 710,
+              "uncertain": 0,
+              "excluded": 0,
+              "stations": 40,
+              "dates": 613,
+              "positive_dates": 39
+            },
+            {
+              "years": [
+                2016,
+                2025
+              ],
+              "n": 7555,
+              "positive": 31,
+              "fractional_positive": 0,
+              "empty": 523,
+              "uncertain": 0,
+              "excluded": 0,
+              "stations": 40,
+              "dates": 533,
+              "positive_dates": 28
+            }
+          ],
+          "eligible": true,
+          "methods": {
+            "Midwater trawl": [
+              {
+                "years": [
+                  1980,
+                  2005
+                ],
+                "n": 10213,
+                "positive": 124,
+                "fractional_positive": 2,
+                "empty": 792,
+                "uncertain": 0,
+                "excluded": 0,
+                "stations": 43,
+                "dates": 1429,
+                "positive_dates": 112
+              },
+              {
+                "years": [
+                  2006,
+                  2015
+                ],
+                "n": 4714,
+                "positive": 35,
+                "fractional_positive": 0,
+                "empty": 512,
+                "uncertain": 0,
+                "excluded": 0,
+                "stations": 40,
+                "dates": 613,
+                "positive_dates": 34
+              },
+              {
+                "years": [
+                  2016,
+                  2025
+                ],
+                "n": 3453,
+                "positive": 23,
+                "fractional_positive": 0,
+                "empty": 256,
+                "uncertain": 0,
+                "excluded": 0,
+                "stations": 40,
+                "dates": 465,
+                "positive_dates": 22
+              }
+            ],
+            "Otter trawl": [
+              {
+                "years": [
+                  1980,
+                  2005
+                ],
+                "n": 10778,
+                "positive": 11,
+                "fractional_positive": 0,
+                "empty": 456,
+                "uncertain": 0,
+                "excluded": 0,
+                "stations": 43,
+                "dates": 1488,
+                "positive_dates": 11
+              },
+              {
+                "years": [
+                  2006,
+                  2015
+                ],
+                "n": 4713,
+                "positive": 5,
+                "fractional_positive": 0,
+                "empty": 198,
+                "uncertain": 0,
+                "excluded": 0,
+                "stations": 40,
+                "dates": 613,
+                "positive_dates": 5
+              },
+              {
+                "years": [
+                  2016,
+                  2025
+                ],
+                "n": 4102,
+                "positive": 8,
+                "fractional_positive": 0,
+                "empty": 267,
+                "uncertain": 0,
+                "excluded": 0,
+                "stations": 40,
+                "dates": 533,
+                "positive_dates": 8
+              }
+            ]
+          }
+        },
+        "delta": {
+          "periods": [
+            {
+              "years": [
+                1980,
+                2005
+              ],
+              "n": 3802,
+              "positive": 39,
+              "fractional_positive": 0,
+              "empty": 370,
+              "uncertain": 0,
+              "excluded": 0,
+              "stations": 12,
+              "dates": 354,
+              "positive_dates": 33
+            },
+            {
+              "years": [
+                2006,
+                2015
+              ],
+              "n": 2774,
+              "positive": 13,
+              "fractional_positive": 0,
+              "empty": 658,
+              "uncertain": 0,
+              "excluded": 0,
+              "stations": 12,
+              "dates": 140,
+              "positive_dates": 12
+            },
+            {
+              "years": [
+                2016,
+                2025
+              ],
+              "n": 2346,
+              "positive": 3,
+              "fractional_positive": 0,
+              "empty": 715,
+              "uncertain": 0,
+              "excluded": 0,
+              "stations": 12,
+              "dates": 182,
+              "positive_dates": 2
+            }
+          ],
+          "eligible": false,
+          "methods": {
+            "Midwater trawl": [
+              {
+                "years": [
+                  1980,
+                  2005
+                ],
+                "n": 1802,
+                "positive": 37,
+                "fractional_positive": 0,
+                "empty": 257,
+                "uncertain": 0,
+                "excluded": 0,
+                "stations": 12,
+                "dates": 332,
+                "positive_dates": 33
+              },
+              {
+                "years": [
+                  2006,
+                  2015
+                ],
+                "n": 1372,
+                "positive": 13,
+                "fractional_positive": 0,
+                "empty": 501,
+                "uncertain": 0,
+                "excluded": 0,
+                "stations": 12,
+                "dates": 135,
+                "positive_dates": 12
+              },
+              {
+                "years": [
+                  2016,
+                  2025
+                ],
+                "n": 1073,
+                "positive": 3,
+                "fractional_positive": 0,
+                "empty": 451,
+                "uncertain": 0,
+                "excluded": 0,
+                "stations": 12,
+                "dates": 161,
+                "positive_dates": 2
+              }
+            ],
+            "Otter trawl": [
+              {
+                "years": [
+                  1980,
+                  2005
+                ],
+                "n": 2000,
+                "positive": 2,
+                "fractional_positive": 0,
+                "empty": 113,
+                "uncertain": 0,
+                "excluded": 0,
+                "stations": 12,
+                "dates": 352,
+                "positive_dates": 2
+              },
+              {
+                "years": [
+                  2006,
+                  2015
+                ],
+                "n": 1402,
+                "positive": 0,
+                "fractional_positive": 0,
+                "empty": 157,
+                "uncertain": 0,
+                "excluded": 0,
+                "stations": 12,
+                "dates": 140,
+                "positive_dates": 0
+              },
+              {
+                "years": [
+                  2016,
+                  2025
+                ],
+                "n": 1273,
+                "positive": 0,
+                "fractional_positive": 0,
+                "empty": 264,
+                "uncertain": 0,
+                "excluded": 0,
+                "stations": 12,
+                "dates": 182,
+                "positive_dates": 0
+              }
+            ]
+          }
+        },
+        "river": {
+          "periods": [
+            {
+              "years": [
+                1980,
+                2005
+              ],
+              "n": 0,
+              "positive": 0,
+              "fractional_positive": 0,
+              "empty": 0,
+              "uncertain": 0,
+              "excluded": 0,
+              "stations": 0,
+              "dates": 0,
+              "positive_dates": 0
+            },
+            {
+              "years": [
+                2006,
+                2015
+              ],
+              "n": 0,
+              "positive": 0,
+              "fractional_positive": 0,
+              "empty": 0,
+              "uncertain": 0,
+              "excluded": 0,
+              "stations": 0,
+              "dates": 0,
+              "positive_dates": 0
+            },
+            {
+              "years": [
+                2016,
+                2025
+              ],
+              "n": 0,
+              "positive": 0,
+              "fractional_positive": 0,
+              "empty": 0,
+              "uncertain": 0,
+              "excluded": 0,
+              "stations": 0,
+              "dates": 0,
+              "positive_dates": 0
+            }
+          ],
+          "eligible": false,
+          "methods": {
+            "Midwater trawl": [
+              {
+                "years": [
+                  1980,
+                  2005
+                ],
+                "n": 0,
+                "positive": 0,
+                "fractional_positive": 0,
+                "empty": 0,
+                "uncertain": 0,
+                "excluded": 0,
+                "stations": 0,
+                "dates": 0,
+                "positive_dates": 0
+              },
+              {
+                "years": [
+                  2006,
+                  2015
+                ],
+                "n": 0,
+                "positive": 0,
+                "fractional_positive": 0,
+                "empty": 0,
+                "uncertain": 0,
+                "excluded": 0,
+                "stations": 0,
+                "dates": 0,
+                "positive_dates": 0
+              },
+              {
+                "years": [
+                  2016,
+                  2025
+                ],
+                "n": 0,
+                "positive": 0,
+                "fractional_positive": 0,
+                "empty": 0,
+                "uncertain": 0,
+                "excluded": 0,
+                "stations": 0,
+                "dates": 0,
+                "positive_dates": 0
+              }
+            ],
+            "Otter trawl": [
+              {
+                "years": [
+                  1980,
+                  2005
+                ],
+                "n": 0,
+                "positive": 0,
+                "fractional_positive": 0,
+                "empty": 0,
+                "uncertain": 0,
+                "excluded": 0,
+                "stations": 0,
+                "dates": 0,
+                "positive_dates": 0
+              },
+              {
+                "years": [
+                  2006,
+                  2015
+                ],
+                "n": 0,
+                "positive": 0,
+                "fractional_positive": 0,
+                "empty": 0,
+                "uncertain": 0,
+                "excluded": 0,
+                "stations": 0,
+                "dates": 0,
+                "positive_dates": 0
+              },
+              {
+                "years": [
+                  2016,
+                  2025
+                ],
+                "n": 0,
+                "positive": 0,
+                "fractional_positive": 0,
+                "empty": 0,
+                "uncertain": 0,
+                "excluded": 0,
+                "stations": 0,
+                "dates": 0,
+                "positive_dates": 0
+              }
+            ]
+          }
+        }
+      },
+      "samples_sha256": "30b08325c6b90b05d2fb2e70623783f309b9339a739ef86ae139c32eaa6103ea"
+    },
+    "DJFMP": {
+      "records": 2252438,
+      "samples": 226691,
+      "missing_clock": 520,
+      "conflicting_clock": 0,
+      "missing_station_or_method": 0,
+      "repeated_id_conflicts": 0,
+      "counts": {
+        "other": 172398,
+        "empty": 52405,
+        "outside": 537,
+        "uncertain": 71,
+        "detected": 1276,
+        "catch_conflict": 4
+      },
+      "striped_bass_lines": 91776,
+      "unknown_size": 71,
+      "unknown_quantity": 0,
+      "recorded_large_samples": 1276,
+      "recorded_large_fractional_samples": 134,
+      "ambiguous_samples": 71,
+      "positive_and_ambiguous": 0,
+      "empty_samples": 52449,
+      "conflicting_empty": 4,
+      "fractional_lines": 11108,
+      "reaches": {
+        "bay": {
+          "periods": [
+            {
+              "years": [
+                1980,
+                2005
+              ],
+              "n": 34134,
+              "positive": 1029,
+              "fractional_positive": 134,
+              "empty": 563,
+              "uncertain": 47,
+              "excluded": 49,
+              "stations": 17,
+              "dates": 3317,
+              "positive_dates": 638
+            },
+            {
+              "years": [
+                2006,
+                2015
+              ],
+              "n": 17543,
+              "positive": 107,
+              "fractional_positive": 0,
+              "empty": 1327,
+              "uncertain": 3,
+              "excluded": 3,
+              "stations": 15,
+              "dates": 1837,
+              "positive_dates": 94
+            },
+            {
+              "years": [
+                2016,
+                2025
+              ],
+              "n": 18079,
+              "positive": 109,
+              "fractional_positive": 0,
+              "empty": 1714,
+              "uncertain": 1,
+              "excluded": 1,
+              "stations": 12,
+              "dates": 1860,
+              "positive_dates": 103
+            }
+          ],
+          "eligible": true,
+          "methods": {
+            "Beach seine": [
+              {
+                "years": [
+                  1980,
+                  2005
+                ],
+                "n": 1600,
+                "positive": 1,
+                "fractional_positive": 0,
+                "empty": 322,
+                "uncertain": 0,
+                "excluded": 0,
+                "stations": 9,
+                "dates": 428,
+                "positive_dates": 1
+              },
+              {
+                "years": [
+                  2006,
+                  2015
+                ],
+                "n": 1957,
+                "positive": 1,
+                "fractional_positive": 0,
+                "empty": 214,
+                "uncertain": 0,
+                "excluded": 0,
+                "stations": 9,
+                "dates": 514,
+                "positive_dates": 1
+              },
+              {
+                "years": [
+                  2016,
+                  2025
+                ],
+                "n": 1532,
+                "positive": 2,
+                "fractional_positive": 0,
+                "empty": 207,
+                "uncertain": 0,
+                "excluded": 0,
+                "stations": 9,
+                "dates": 426,
+                "positive_dates": 2
+              }
+            ],
+            "Kodiak trawl": [
+              {
+                "years": [
+                  1980,
+                  2005
+                ],
+                "n": 0,
+                "positive": 0,
+                "fractional_positive": 0,
+                "empty": 0,
+                "uncertain": 0,
+                "excluded": 0,
+                "stations": 0,
+                "dates": 0,
+                "positive_dates": 0
+              },
+              {
+                "years": [
+                  2006,
+                  2015
+                ],
+                "n": 0,
+                "positive": 0,
+                "fractional_positive": 0,
+                "empty": 0,
+                "uncertain": 0,
+                "excluded": 0,
+                "stations": 0,
+                "dates": 0,
+                "positive_dates": 0
+              },
+              {
+                "years": [
+                  2016,
+                  2025
+                ],
+                "n": 0,
+                "positive": 0,
+                "fractional_positive": 0,
+                "empty": 0,
+                "uncertain": 0,
+                "excluded": 0,
+                "stations": 0,
+                "dates": 0,
+                "positive_dates": 0
+              }
+            ],
+            "Midwater trawl": [
+              {
+                "years": [
+                  1980,
+                  2005
+                ],
+                "n": 32534,
+                "positive": 1028,
+                "fractional_positive": 134,
+                "empty": 241,
+                "uncertain": 47,
+                "excluded": 49,
+                "stations": 8,
+                "dates": 3099,
+                "positive_dates": 637
+              },
+              {
+                "years": [
+                  2006,
+                  2015
+                ],
+                "n": 15586,
+                "positive": 106,
+                "fractional_positive": 0,
+                "empty": 1113,
+                "uncertain": 3,
+                "excluded": 3,
+                "stations": 6,
+                "dates": 1507,
+                "positive_dates": 93
+              },
+              {
+                "years": [
+                  2016,
+                  2025
+                ],
+                "n": 16547,
+                "positive": 107,
+                "fractional_positive": 0,
+                "empty": 1507,
+                "uncertain": 1,
+                "excluded": 1,
+                "stations": 3,
+                "dates": 1698,
+                "positive_dates": 101
+              }
+            ]
+          }
+        },
+        "delta": {
+          "periods": [
+            {
+              "years": [
+                1980,
+                2005
+              ],
+              "n": 55577,
+              "positive": 18,
+              "fractional_positive": 0,
+              "empty": 12693,
+              "uncertain": 18,
+              "excluded": 20,
+              "stations": 63,
+              "dates": 3844,
+              "positive_dates": 18
+            },
+            {
+              "years": [
+                2006,
+                2015
+              ],
+              "n": 46776,
+              "positive": 11,
+              "fractional_positive": 0,
+              "empty": 16512,
+              "uncertain": 0,
+              "excluded": 0,
+              "stations": 68,
+              "dates": 2533,
+              "positive_dates": 10
+            },
+            {
+              "years": [
+                2016,
+                2025
+              ],
+              "n": 39841,
+              "positive": 2,
+              "fractional_positive": 0,
+              "empty": 17415,
+              "uncertain": 1,
+              "excluded": 1,
+              "stations": 118,
+              "dates": 2458,
+              "positive_dates": 2
+            }
+          ],
+          "eligible": false,
+          "methods": {
+            "Beach seine": [
+              {
+                "years": [
+                  1980,
+                  2005
+                ],
+                "n": 20550,
+                "positive": 0,
+                "fractional_positive": 0,
+                "empty": 2987,
+                "uncertain": 16,
+                "excluded": 16,
+                "stations": 49,
+                "dates": 2675,
+                "positive_dates": 0
+              },
+              {
+                "years": [
+                  2006,
+                  2015
+                ],
+                "n": 14882,
+                "positive": 0,
+                "fractional_positive": 0,
+                "empty": 2407,
+                "uncertain": 0,
+                "excluded": 0,
+                "stations": 66,
+                "dates": 1674,
+                "positive_dates": 0
+              },
+              {
+                "years": [
+                  2016,
+                  2025
+                ],
+                "n": 8892,
+                "positive": 0,
+                "fractional_positive": 0,
+                "empty": 1840,
+                "uncertain": 0,
+                "excluded": 0,
+                "stations": 116,
+                "dates": 1522,
+                "positive_dates": 0
+              }
+            ],
+            "Kodiak trawl": [
+              {
+                "years": [
+                  1980,
+                  2005
+                ],
+                "n": 21503,
+                "positive": 6,
+                "fractional_positive": 0,
+                "empty": 5861,
+                "uncertain": 2,
+                "excluded": 4,
+                "stations": 2,
+                "dates": 1827,
+                "positive_dates": 6
+              },
+              {
+                "years": [
+                  2006,
+                  2015
+                ],
+                "n": 24830,
+                "positive": 2,
+                "fractional_positive": 0,
+                "empty": 9440,
+                "uncertain": 0,
+                "excluded": 0,
+                "stations": 2,
+                "dates": 1804,
+                "positive_dates": 2
+              },
+              {
+                "years": [
+                  2016,
+                  2025
+                ],
+                "n": 22946,
+                "positive": 1,
+                "fractional_positive": 0,
+                "empty": 10408,
+                "uncertain": 1,
+                "excluded": 1,
+                "stations": 2,
+                "dates": 1847,
+                "positive_dates": 1
+              }
+            ],
+            "Midwater trawl": [
+              {
+                "years": [
+                  1980,
+                  2005
+                ],
+                "n": 13524,
+                "positive": 12,
+                "fractional_positive": 0,
+                "empty": 3845,
+                "uncertain": 0,
+                "excluded": 0,
+                "stations": 13,
+                "dates": 1376,
+                "positive_dates": 12
+              },
+              {
+                "years": [
+                  2006,
+                  2015
+                ],
+                "n": 7064,
+                "positive": 9,
+                "fractional_positive": 0,
+                "empty": 4665,
+                "uncertain": 0,
+                "excluded": 0,
+                "stations": 1,
+                "dates": 694,
+                "positive_dates": 8
+              },
+              {
+                "years": [
+                  2016,
+                  2025
+                ],
+                "n": 8003,
+                "positive": 1,
+                "fractional_positive": 0,
+                "empty": 5167,
+                "uncertain": 0,
+                "excluded": 0,
+                "stations": 1,
+                "dates": 811,
+                "positive_dates": 1
+              }
+            ]
+          }
+        },
+        "river": {
+          "periods": [
+            {
+              "years": [
+                1980,
+                2005
+              ],
+              "n": 6963,
+              "positive": 0,
+              "fractional_positive": 0,
+              "empty": 1012,
+              "uncertain": 0,
+              "excluded": 0,
+              "stations": 9,
+              "dates": 2054,
+              "positive_dates": 0
+            },
+            {
+              "years": [
+                2006,
+                2015
+              ],
+              "n": 4187,
+              "positive": 0,
+              "fractional_positive": 0,
+              "empty": 689,
+              "uncertain": 1,
+              "excluded": 1,
+              "stations": 9,
+              "dates": 1208,
+              "positive_dates": 0
+            },
+            {
+              "years": [
+                2016,
+                2025
+              ],
+              "n": 2979,
+              "positive": 0,
+              "fractional_positive": 0,
+              "empty": 480,
+              "uncertain": 0,
+              "excluded": 0,
+              "stations": 10,
+              "dates": 936,
+              "positive_dates": 0
+            }
+          ],
+          "eligible": false,
+          "methods": {
+            "Beach seine": [
+              {
+                "years": [
+                  1980,
+                  2005
+                ],
+                "n": 6963,
+                "positive": 0,
+                "fractional_positive": 0,
+                "empty": 1012,
+                "uncertain": 0,
+                "excluded": 0,
+                "stations": 9,
+                "dates": 2054,
+                "positive_dates": 0
+              },
+              {
+                "years": [
+                  2006,
+                  2015
+                ],
+                "n": 4187,
+                "positive": 0,
+                "fractional_positive": 0,
+                "empty": 689,
+                "uncertain": 1,
+                "excluded": 1,
+                "stations": 9,
+                "dates": 1208,
+                "positive_dates": 0
+              },
+              {
+                "years": [
+                  2016,
+                  2025
+                ],
+                "n": 2979,
+                "positive": 0,
+                "fractional_positive": 0,
+                "empty": 480,
+                "uncertain": 0,
+                "excluded": 0,
+                "stations": 10,
+                "dates": 936,
+                "positive_dates": 0
+              }
+            ],
+            "Kodiak trawl": [
+              {
+                "years": [
+                  1980,
+                  2005
+                ],
+                "n": 0,
+                "positive": 0,
+                "fractional_positive": 0,
+                "empty": 0,
+                "uncertain": 0,
+                "excluded": 0,
+                "stations": 0,
+                "dates": 0,
+                "positive_dates": 0
+              },
+              {
+                "years": [
+                  2006,
+                  2015
+                ],
+                "n": 0,
+                "positive": 0,
+                "fractional_positive": 0,
+                "empty": 0,
+                "uncertain": 0,
+                "excluded": 0,
+                "stations": 0,
+                "dates": 0,
+                "positive_dates": 0
+              },
+              {
+                "years": [
+                  2016,
+                  2025
+                ],
+                "n": 0,
+                "positive": 0,
+                "fractional_positive": 0,
+                "empty": 0,
+                "uncertain": 0,
+                "excluded": 0,
+                "stations": 0,
+                "dates": 0,
+                "positive_dates": 0
+              }
+            ],
+            "Midwater trawl": [
+              {
+                "years": [
+                  1980,
+                  2005
+                ],
+                "n": 0,
+                "positive": 0,
+                "fractional_positive": 0,
+                "empty": 0,
+                "uncertain": 0,
+                "excluded": 0,
+                "stations": 0,
+                "dates": 0,
+                "positive_dates": 0
+              },
+              {
+                "years": [
+                  2006,
+                  2015
+                ],
+                "n": 0,
+                "positive": 0,
+                "fractional_positive": 0,
+                "empty": 0,
+                "uncertain": 0,
+                "excluded": 0,
+                "stations": 0,
+                "dates": 0,
+                "positive_dates": 0
+              },
+              {
+                "years": [
+                  2016,
+                  2025
+                ],
+                "n": 0,
+                "positive": 0,
+                "fractional_positive": 0,
+                "empty": 0,
+                "uncertain": 0,
+                "excluded": 0,
+                "stations": 0,
+                "dates": 0,
+                "positive_dates": 0
+              }
+            ]
+          }
+        }
+      },
+      "samples_sha256": "7871e9924719924a3ab4ca116940029957f90363412b33fb06c9620723295960"
+    }
+  }
+}

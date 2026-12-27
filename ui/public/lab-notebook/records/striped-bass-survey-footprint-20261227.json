@@ -1,0 +1,72 @@
+{
+  "id": "striped-bass-survey-footprint-20261227",
+  "title": "How much of the Bay do these striped bass surveys represent?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "Removing a two-kilometre band around the survey boundary left two of 109 recent Delta program detections in the Bay reach. All 31 Bay Study detections remained.",
+  "question": "Could a small set of sampling stations account for what looks like an estuary-wide seasonal pattern?",
+  "physics": "The difference in sampling locations can affect the apparent season. Coarse boxes mark the study areas.",
+  "prediction": "Only the Bay Study passed the geographic support checks.",
+  "decision": "Limit Delta program conclusions to the surveyed sites. Keep separate survey results.",
+  "method": [
+    "Compare where each survey samples and detects large striped bass. Check concentrations at stations and exposure to the Bay and Delta boundary."
+  ],
+  "measured": [
+    "Station shares, detections by subarea and gear, and coverage after excluding boundary sites or the busiest positive station."
+  ],
+  "results": [
+    "Removing a two-kilometre band around the survey boundary left two of 109 recent Delta program detections in the Bay reach. All 31 Bay Study detections remained.",
+    "One Delta program station accounted for 56 of 109 positive Bay samples in 2016–25. Midwater trawls across three station codes accounted for 107. The Bay Study found large striped bass in five Bay areas."
+  ],
+  "limitations": [
+    "An exclusion distance checks sensitivity to classification. It cannot identify the precise channel, determine where fish move or correct a model boundary."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Original survey files stay outside the repository."
+  ],
+  "evidence": [
+    {
+      "label": "Spatial",
+      "path": "tools/validation/striped_bass_20261227/spatial.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/striped_bass_20261227/README.md"
+    },
+    {
+      "label": "Data receipts and support by gear",
+      "path": "tools/validation/striped_bass_20261227/inventory.json"
+    },
+    {
+      "label": "Identity and exclusion checks",
+      "path": "tools/validation/striped_bass_20261227/bass_samples.py"
+    },
+    {
+      "label": "Geographic sensitivity",
+      "path": "tools/validation/striped_bass_20261227/footprint.json"
+    },
+    {
+      "label": "Location checks",
+      "path": "tools/validation/striped_bass_20261227/bass_locations.py"
+    },
+    {
+      "label": "Offline survey checks",
+      "path": "python/tests/test_striped_bass_study.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new fish survey results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Limit Delta program conclusions to the surveyed sites. Keep separate survey results."
+    }
+  ],
+  "source_commit": "714714e4ad1587cd01b1d2a3422587ff30f2db25"
+}

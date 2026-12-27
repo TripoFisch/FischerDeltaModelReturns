@@ -1,0 +1,72 @@
+{
+  "id": "striped-bass-measured-lengths-20261227",
+  "title": "Did the Bay Study nets actually contain striped bass that large?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "summary": "All 261 Bay Study samples classified as positive had a directly measured striped bass at least 457 mm long. There were no missed positive samples.",
+  "question": "Are the encounters derived from expanded counts also in the measured length records?",
+  "physics": "This verifies a measurement classification against the individual fish length table.",
+  "prediction": "The test does not validate a forecast.",
+  "decision": "Retain the Bay Study binary detection label for research. Keep abundance estimates separate.",
+  "method": [
+    "Match the Bay Study’s direct measurements by sample ID and compare every positive sample with the original classification."
+  ],
+  "measured": [
+    "Measured individual fish, large fish, mismatched sample IDs and inconsistent quantities in each reach and period."
+  ],
+  "results": [
+    "All 261 Bay Study samples classified as positive had a directly measured striped bass at least 457 mm long. There were no missed positive samples.",
+    "Of 69,932 measured striped bass in 1980–2025, 285 met this size cutoff. The two tables agreed on sample identity in both reaches and all three periods."
+  ],
+  "limitations": [
+    "The two tables come from the same surveys. The Delta program did not have a second measurement table in this check."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Original survey files stay outside the repository."
+  ],
+  "evidence": [
+    {
+      "label": "Measured",
+      "path": "tools/validation/striped_bass_20261227/measured.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/striped_bass_20261227/README.md"
+    },
+    {
+      "label": "Data receipts and support by gear",
+      "path": "tools/validation/striped_bass_20261227/inventory.json"
+    },
+    {
+      "label": "Identity and exclusion checks",
+      "path": "tools/validation/striped_bass_20261227/bass_samples.py"
+    },
+    {
+      "label": "Measurements by period",
+      "path": "tools/validation/striped_bass_20261227/length-check.json"
+    },
+    {
+      "label": "Sample ID reconciliation",
+      "path": "tools/validation/striped_bass_20261227/bass_lengths.py"
+    },
+    {
+      "label": "Offline survey checks",
+      "path": "python/tests/test_striped_bass_study.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new fish survey results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Retain the Bay Study binary detection label for research. Keep abundance estimates separate."
+    }
+  ],
+  "source_commit": "714714e4ad1587cd01b1d2a3422587ff30f2db25"
+}
