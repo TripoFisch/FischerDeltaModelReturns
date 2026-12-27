@@ -1,0 +1,64 @@
+{
+  "id": "longview-weather-sources-20261227",
+  "title": "Can we reconstruct two weeks of weather for the Columbia thermometer?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "All twelve historical starts had two full weeks of weather and water measurements. NOAA's water model overlapped 825 measured hours at this site.",
+  "question": "Can a historical water-temperature trial at Longview use real weather forecasts available at issue time?",
+  "physics": "Longview 9440422 is a point in the Columbia. A half-degree air grid cannot resolve every local weather feature.",
+  "prediction": "This verifies source timing and coverage only. Local water readings came from a potentially revised archive.",
+  "decision": "Use these fixed dates in a separate heat trial. Leave production unchanged.",
+  "method": [
+    "Check original six-hour weather messages, thermometer coverage and station forecasts at twelve fixed starts in four seasons."
+  ],
+  "measured": [
+    "Cycle, original availability, exact thermometer hours, matched NOAA support, grid and site checks."
+  ],
+  "results": [
+    "All twelve historical starts had two full weeks of weather and water measurements. NOAA's water model overlapped 825 measured hours at this site.",
+    "All 708 GEFS control messages and their indexes predated the start by at least nine hours. All 4,032 hourly water targets were available per assumed delay."
+  ],
+  "limitations": [
+    "Source modification times do not prove local delivery at the time. Nearby river points may differ."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Original driver records stay outside the repository."
+  ],
+  "evidence": [
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/longview_weather_20261227/protocol.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/longview_weather_20261227/README.md"
+    },
+    {
+      "label": "Original source receipts and inputs",
+      "path": "tools/validation/longview_weather_20261227/inputs.json"
+    },
+    {
+      "label": "Weather capture",
+      "path": "tools/validation/longview_weather_20261227/air_archive.py"
+    },
+    {
+      "label": "Station and grid checks",
+      "path": "tools/validation/longview_weather_20261227/weather_inputs.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new Columbia weather results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Use these fixed dates in a separate heat trial. Leave production unchanged."
+    }
+  ],
+  "source_commit": "c06ce12d3a7f62bdaaf8f634cac55d2d48cf6eeb"
+}

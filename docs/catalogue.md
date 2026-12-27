@@ -524,6 +524,14 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/long_reruns/README.md`](../tools/validation/long_reruns/README.md)
 
+## Validation archive / longview_weather_20261227
+
+- [`tools/validation/longview_weather_20261227/README.md`](../tools/validation/longview_weather_20261227/README.md)
+- [`tools/validation/longview_weather_20261227/airport.md`](../tools/validation/longview_weather_20261227/airport.md)
+- [`tools/validation/longview_weather_20261227/habitat.md`](../tools/validation/longview_weather_20261227/habitat.md)
+- [`tools/validation/longview_weather_20261227/heating.md`](../tools/validation/longview_weather_20261227/heating.md)
+- [`tools/validation/longview_weather_20261227/protocol.md`](../tools/validation/longview_weather_20261227/protocol.md)
+
 ## Validation archive / ltsv2_anderson_coupled_speedup_c18_20261208
 
 - [`tools/validation/ltsv2_anderson_coupled_speedup_c18_20261208/RESULTS.md`](../tools/validation/ltsv2_anderson_coupled_speedup_c18_20261208/RESULTS.md)

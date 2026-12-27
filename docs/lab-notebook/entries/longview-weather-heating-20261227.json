@@ -1,0 +1,69 @@
+{
+  "id": "longview-weather-heating-20261227",
+  "title": "Can a weather forecast improve the water temperature used for Chinook habitat?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "At a two-hour reporting delay, weather increased second-week error from 0.69 to 0.94 °C. Holding the last reading gave 1.24 °C.",
+  "question": "Does heat from a real 14-day air forecast improve Columbia river temperature at Longview, including the first three days when NOAA also forecasts water?",
+  "physics": "An air anomaly acting through one mixed water column does not capture all the river's heat sources.",
+  "prediction": "This is a historical point replay. NOAA issued its forecasts at the time. The test does not prove a live win.",
+  "decision": "Reject the atmospheric term for operational use. Investigate the cold weather input and daily habitat implications.",
+  "method": [
+    "Compare one fixed heat budget with persistence, calendar, memory alone and matched NOAA predictions, separating four months and two reporting delays."
+  ],
+  "measured": [
+    "Daily errors and signed spread through 336 hours, agreement with the habitat temperature bands and a matched 72-hour NOAA test."
+  ],
+  "results": [
+    "At a two-hour reporting delay, weather increased second-week error from 0.69 to 0.94 °C. Holding the last reading gave 1.24 °C.",
+    "At 825 common hours the trial had 0.456 °C error against NOAA's 1.724 °C. The simpler hold was slightly closer at 0.450 °C.",
+    "Second-week error rose against memory alone for every month and both reporting delays. Only October's middle 80% narrowed."
+  ],
+  "limitations": [
+    "Overlapping starts are not independent. Calendar and local readings may have been revised. The NOAA depth match is approximate."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Original driver records stay outside the repository."
+  ],
+  "evidence": [
+    {
+      "label": "Heating",
+      "path": "tools/validation/longview_weather_20261227/heating.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/longview_weather_20261227/README.md"
+    },
+    {
+      "label": "All fourteen days",
+      "path": "tools/validation/longview_weather_20261227/scores.json"
+    },
+    {
+      "label": "Heat model and decisions",
+      "path": "tools/validation/longview_weather_20261227/longview_air.py"
+    },
+    {
+      "label": "Fixed inputs",
+      "path": "tools/validation/longview_weather_20261227/inputs.json"
+    },
+    {
+      "label": "Air normals",
+      "path": "tools/validation/longview_weather_20261227/normals.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new Columbia weather results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject the atmospheric term for operational use. Investigate the cold weather input and daily habitat implications."
+    }
+  ],
+  "source_commit": "c06ce12d3a7f62bdaaf8f634cac55d2d48cf6eeb"
+}

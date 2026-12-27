@@ -1,0 +1,60 @@
+{
+  "id": "longview-weather-air-20261227",
+  "title": "Is the weather input too cold at the river?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "summary": "The weather grid was cooler than Kelso airport in every lead group. Only March and May met both the size and data requirements.",
+  "question": "Does the forecast air used at Longview consistently run cooler than measurements at the nearby Kelso airport?",
+  "physics": "Airport and grid conditions differ. This test cannot attribute all of the difference to the forecast.",
+  "prediction": "Measurements at the airport were verification targets only. No future measurement entered the water forecast.",
+  "decision": "Withhold the proposed correction. Only two months cleared a three-month requirement.",
+  "method": [
+    "Compare the same twelve forecast weather fields to routine METAR reports at their actual minute. No future air enters a prediction."
+  ],
+  "measured": [
+    "Weather bias, RMSE, signed spread and coverage in each month at three lead ranges."
+  ],
+  "results": [
+    "The weather grid was cooler than Kelso airport in every lead group. Only March and May met both the size and data requirements.",
+    "Week two averaged 2.21 °C too cold in March and 1.94 °C in May. July fell short on reporting hours and October missed by 0.70 °C."
+  ],
+  "limitations": [
+    "The airport is 4.45 km from the water sensor and the archive has limited quality screening."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Original driver records stay outside the repository."
+  ],
+  "evidence": [
+    {
+      "label": "Airport",
+      "path": "tools/validation/longview_weather_20261227/airport.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/longview_weather_20261227/README.md"
+    },
+    {
+      "label": "Forecast air errors",
+      "path": "tools/validation/longview_weather_20261227/airport.json"
+    },
+    {
+      "label": "Actual-minute matching",
+      "path": "tools/validation/longview_weather_20261227/airport_check.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new Columbia weather results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Withhold the proposed correction. Only two months cleared a three-month requirement."
+    }
+  ],
+  "source_commit": "c06ce12d3a7f62bdaaf8f634cac55d2d48cf6eeb"
+}

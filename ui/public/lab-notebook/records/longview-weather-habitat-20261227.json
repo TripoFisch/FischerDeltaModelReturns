@@ -1,0 +1,65 @@
+{
+  "id": "longview-weather-habitat-20261227",
+  "title": "Does weather improve the daily habitat band for Columbia Chinook?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "summary": "Fewer wrong hours did not reliably translate to fewer wrong days. July 2026 improved from ten wrong days to eight, yet July 2023 went from seven to nine with a two-hour delay.",
+  "question": "Do fewer hourly temperature mistakes mean fewer wrong daily habitat categories?",
+  "physics": "The actual fall Chinook rule acts on daily average temperatures. A single thermometer measures only part of the habitat.",
+  "prediction": "Insufficient crossings for a firm decision. Neither the temperature multiplier nor its error measures fish or catch.",
+  "decision": "Keep the habitat model unchanged. Seek independent warm transitions and upstream heat observations.",
+  "method": [
+    "Run the actual temperature rule on complete UTC dates in July and October, comparing 2026 with earlier 2023 cases. Check official forecasts on complete common dates."
+  ],
+  "measured": [
+    "Coverage, unique dates and class support, missed and false warm days, mean-temperature RMSE and signed spread."
+  ],
+  "results": [
+    "Fewer wrong hours did not reliably translate to fewer wrong days. July 2026 improved from ten wrong days to eight, yet July 2023 went from seven to nine with a two-hour delay.",
+    "Each group covered 39 daily predictions. No window included enough distinct warm and cool dates across both thresholds.",
+    "SSCOFS had six complete common dates in each 2026 month. Its operational product did not exist in 2023."
+  ],
+  "limitations": [
+    "Complete forecast dates end at date plus thirteen. The earlier observations also contributed to a later seasonal reference."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Original driver records stay outside the repository."
+  ],
+  "evidence": [
+    {
+      "label": "Habitat",
+      "path": "tools/validation/longview_weather_20261227/habitat.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/longview_weather_20261227/README.md"
+    },
+    {
+      "label": "Daily comparisons",
+      "path": "tools/validation/longview_weather_20261227/daily.json"
+    },
+    {
+      "label": "Earlier weather and water",
+      "path": "tools/validation/longview_weather_20261227/earlier.json"
+    },
+    {
+      "label": "Temperature rule check",
+      "path": "tools/validation/longview_weather_20261227/daily_habitat.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new Columbia weather results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep the habitat model unchanged. Seek independent warm transitions and upstream heat observations."
+    }
+  ],
+  "source_commit": "c06ce12d3a7f62bdaaf8f634cac55d2d48cf6eeb"
+}
