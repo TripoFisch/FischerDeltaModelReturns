@@ -555,6 +555,10 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/nearshore_join/README.md`](../tools/validation/nearshore_join/README.md)
 - [`tools/validation/nearshore_join/RESULTS.md`](../tools/validation/nearshore_join/RESULTS.md)
 
+## Validation archive / network_salt_units_20261227
+
+- [`tools/validation/network_salt_units_20261227/protocol.md`](../tools/validation/network_salt_units_20261227/protocol.md)
+
 ## Validation archive / newberg_portability_20261227
 
 - [`tools/validation/newberg_portability_20261227/README.md`](../tools/validation/newberg_portability_20261227/README.md)

@@ -1,0 +1,54 @@
+{
+  "id": "network-salt-dimensions-20261227",
+  "title": "Do tidal salt values reach the map in the units the region intended?",
+  "date": "2026-12-27",
+  "phase": "Whole-system quality assessment",
+  "status": "running",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "Study registered. No result has been selected.",
+  "question": "Do the regional salt inputs, tidal solver and published salinity agree on units?",
+  "physics": "No physical change proposed.",
+  "prediction": "No gain claimed.",
+  "decision": "Keep current settings while gathering evidence.",
+  "method": [
+    "Trace all regional salt sources, isolate the existing conversion and verify one already published frame per active tidal network without reading later measurements."
+  ],
+  "measured": [
+    "Input roles and units, conversion checks, published range, timing, file integrity and uncertainty in the intended concentration."
+  ],
+  "results": [
+    "Study registered. No result has been selected."
+  ],
+  "limitations": [
+    "Past forecasts and modern source files may describe different versions. Daily angler effort is a separate observation requirement."
+  ],
+  "reproduction": [
+    "Follow the attached protocol on the frozen forecast receipt and the specified model revision. Live data and source availability can change."
+  ],
+  "evidence": [
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/network_salt_units_20261227/protocol.md"
+    },
+    {
+      "label": "Published issue and salinity range",
+      "path": "tools/validation/network_salt_units_20261227/issued.json"
+    },
+    {
+      "label": "Read-only field sampler",
+      "path": "tools/validation/network_salt_units_20261227/issued_fields.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new network salt results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Read one issue-time frame per open tidal network at 09:46 UTC. Retained identity and range only. Unit checks pending."
+    }
+  ]
+}
