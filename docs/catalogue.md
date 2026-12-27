@@ -208,6 +208,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/bonneville_20261227/temperature.md`](../tools/validation/bonneville_20261227/temperature.md)
 - [`tools/validation/bonneville_20261227/thermometers.md`](../tools/validation/bonneville_20261227/thermometers.md)
 
+## Validation archive / bonneville_returns_20261227
+
+- [`tools/validation/bonneville_returns_20261227/README.md`](../tools/validation/bonneville_returns_20261227/README.md)
+- [`tools/validation/bonneville_returns_20261227/protocol.md`](../tools/validation/bonneville_returns_20261227/protocol.md)
+
 ## Validation archive / breach_sites
 
 - [`tools/validation/breach_sites/README.md`](../tools/validation/breach_sites/README.md)
@@ -1293,6 +1298,13 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/willamette_heat_20261227/README.md`](../tools/validation/willamette_heat_20261227/README.md)
 - [`tools/validation/willamette_heat_20261227/protocol.md`](../tools/validation/willamette_heat_20261227/protocol.md)
+
+## Validation archive / willamette_seasons_20261227
+
+- [`tools/validation/willamette_seasons_20261227/README.md`](../tools/validation/willamette_seasons_20261227/README.md)
+- [`tools/validation/willamette_seasons_20261227/availability.md`](../tools/validation/willamette_seasons_20261227/availability.md)
+- [`tools/validation/willamette_seasons_20261227/confirmation.md`](../tools/validation/willamette_seasons_20261227/confirmation.md)
+- [`tools/validation/willamette_seasons_20261227/protocol.md`](../tools/validation/willamette_seasons_20261227/protocol.md)
 
 ## Validation archive / zero_retune_blind_3estuary_tournament_c26_20261208
 

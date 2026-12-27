@@ -1,0 +1,64 @@
+{
+  "id": "willamette-seasonal-inputs-20261227",
+  "title": "Can we check Willamette flow across summer and autumn?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "None of twelve fixed starts combined all river measurements and both upstream forecasts at both delays.",
+  "question": "Do earlier river observations and weather bulletins support twelve starts outside the December event?",
+  "physics": "Gaps in flow and available bulletins prevent full comparison on these fixed dates.",
+  "prediction": "No error scores were calculated in this screen.",
+  "decision": "Keep the failure. Check a separate rule requiring every day and at least 51 of 56 readings.",
+  "method": [
+    "Require both original bulletin selections, historical observation versions, two assumed reporting lags and complete six-hourly targets."
+  ],
+  "measured": [
+    "Twelve nonoverlapping fortnights in June through November 2026. Require eight with complete data and four per block."
+  ],
+  "results": [
+    "None of twelve fixed starts combined all river measurements and both upstream forecasts at both delays.",
+    "4,013 Newberg flow measurements were on exact hours. Only two starts had 56 of 56 targets and both lacked at least one required bulletin."
+  ],
+  "limitations": [
+    "USGS versions and original bulletin timestamps cannot prove local receipt."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/willamette_seasons_20261227/protocol.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/willamette_seasons_20261227/README.md"
+    },
+    {
+      "label": "Bulletins and gauge versions",
+      "path": "tools/validation/willamette_seasons_20261227/support.json"
+    },
+    {
+      "label": "Observation and issue checks",
+      "path": "tools/validation/willamette_seasons_20261227/season_cases.py"
+    },
+    {
+      "label": "Offline checks",
+      "path": "python/tests/test_willamette_seasons.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new study results. Prior evidence is listed in the attached plan."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep the failure. Check a separate rule requiring every day and at least 51 of 56 readings."
+    }
+  ],
+  "source_commit": "d3c7d7a58e553bc375a945265d0a8a873b2ec40d"
+}

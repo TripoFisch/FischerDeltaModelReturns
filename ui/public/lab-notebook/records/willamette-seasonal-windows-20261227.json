@@ -1,0 +1,68 @@
+{
+  "id": "willamette-seasonal-windows-20261227",
+  "title": "Which independent two-week periods have enough measurements at Newberg?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "Ten nonoverlapping fortnights qualified with 540 measured times, five starts each in summer and autumn.",
+  "question": "Can we verify every day of a forecast when a few six-hour readings are missing?",
+  "physics": "The samples preserve each start and each six-hour observation, with no invented values.",
+  "prediction": "Selection used clocks and data coverage only.",
+  "decision": "Test the exact December calculation on these independent dates.",
+  "method": [
+    "Use all covered midnight starts outside December with the same input cutoffs. Select the earliest eligible disjoint intervals before reading scores."
+  ],
+  "measured": [
+    "Require 51 of 56 targets, every day represented, all input clocks and at least eight nonoverlapping periods."
+  ],
+  "results": [
+    "Ten nonoverlapping fortnights qualified with 540 measured times, five starts each in summer and autumn.",
+    "141 starts had full request coverage, 20 of them had all measured targets and 94 met the revised thresholds with both input choices."
+  ],
+  "limitations": [
+    "Disjoint dates avoid counting an observation twice. Adjacent starts can share weather patterns."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Availability",
+      "path": "tools/validation/willamette_seasons_20261227/availability.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/willamette_seasons_20261227/README.md"
+    },
+    {
+      "label": "Bulletins and gauge versions",
+      "path": "tools/validation/willamette_seasons_20261227/support.json"
+    },
+    {
+      "label": "Eligible intervals",
+      "path": "tools/validation/willamette_seasons_20261227/windows.json"
+    },
+    {
+      "label": "Date and coverage selection",
+      "path": "tools/validation/willamette_seasons_20261227/season_windows.py"
+    },
+    {
+      "label": "Offline checks",
+      "path": "python/tests/test_willamette_seasons.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new study results. Prior evidence is listed in the attached plan."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Test the exact December calculation on these independent dates."
+    }
+  ],
+  "source_commit": "d3c7d7a58e553bc375a945265d0a8a873b2ec40d"
+}

@@ -1,0 +1,73 @@
+{
+  "id": "bonneville-preseason-passage-20261227",
+  "title": "Can expected salmon returns improve two weeks of actual fish counts?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "summary": "Adding the expected Columbia salmon return increased week two passage error from 3,893 to 4,362 adults a day.",
+  "question": "Can a spring estimate for returning Chinook help forecast how many adults cross Bonneville Dam each day in the fall?",
+  "physics": "Adults expected at the river mouth are a different population from the fish counted at the dam. The historical ratio cannot isolate survival.",
+  "prediction": "The annual input lost to the earlier count method and the local calendar. The result concerns passage only.",
+  "decision": "Reject scaling passage by this river-wide forecast. Leave the public fishing rules alone.",
+  "method": [
+    "Use only prior forecast years for the ratio between river returns and passage. Repeat the original daily count test under two reporting delays."
+  ],
+  "measured": [
+    "Four fall seasons, daily leads 1 through 14, counts at the dam, signed error spread, fortnight totals and the separate last observed count."
+  ],
+  "results": [
+    "Adding the expected Columbia salmon return increased week two passage error from 3,893 to 4,362 adults a day.",
+    "Only 2024 improved among four years. The count adjustment worsened the average two-week total miss from 20,104 to 24,678 adults. A longer reporting delay also failed.",
+    "Day 14 average bias fell from +582 to +254 adults, but root mean square error rose from 3,746 to 4,325. We tested 324 starts covering 376 different dates."
+  ],
+  "limitations": [
+    "These archived counts may have been revised and the study years were already used. No matching issued daily passage forecast was identified."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/bonneville_returns_20261227/protocol.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bonneville_returns_20261227/README.md"
+    },
+    {
+      "label": "Return forecast checks",
+      "path": "tools/validation/buoy10_returns_20261227/support.json"
+    },
+    {
+      "label": "Prior count experiment",
+      "path": "tools/validation/passage_analogues_20261227/README.md"
+    },
+    {
+      "label": "Passage method",
+      "path": "tools/validation/bonneville_returns_20261227/passage_returns.py"
+    },
+    {
+      "label": "Daily errors and season totals",
+      "path": "tools/validation/bonneville_returns_20261227/passage.json"
+    },
+    {
+      "label": "Offline checks",
+      "path": "python/tests/test_bonneville_returns.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new study results. Prior evidence is listed in the attached plan."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject scaling passage by this river-wide forecast. Leave the public fishing rules alone."
+    }
+  ],
+  "source_commit": "d3c7d7a58e553bc375a945265d0a8a873b2ec40d"
+}

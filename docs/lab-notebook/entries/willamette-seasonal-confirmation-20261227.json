@@ -1,0 +1,85 @@
+{
+  "id": "willamette-seasonal-confirmation-20261227",
+  "title": "Does longer weather guidance help Newberg outside a December storm?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "summary": "On day 14, the longer forecast missed by 69.72 m³/s against 57.80 holding the last flow and 70.80 with bulletins alone.",
+  "question": "Does a longer river forecast still reduce day 14 error in summer and autumn?",
+  "physics": "The same forecast extension helped the December storm more than ordinary summer and autumn flows.",
+  "prediction": "The improvement on one storm did not hold across seasons. This was a separate replay with no matching issued Sturgeon or direct competitor forecast.",
+  "decision": "Reject general use of the extension. Keep the original bulletin trial sealed and unchanged.",
+  "method": [
+    "Keep the same ensemble, lag, receipt checks and translation. Test every previously selected nonoverlapping window with both delay rules."
+  ],
+  "measured": [
+    "Six-hourly discharges at all available targets, scores by day and start, two seasonal blocks and signed errors."
+  ],
+  "results": [
+    "On day 14, the longer forecast missed by 69.72 m³/s against 57.80 holding the last flow and 70.80 with bulletins alone.",
+    "Four of ten starts improved in the last four days. The extension increased summer error from 17.26 to 18.47 m³/s. It lowered autumn error from 54.63 to 52.70, behind 49.60 holding.",
+    "All 760 ensemble files qualified. Both reporting delay tests failed on 540 measurements. The primary day 14 middle 80% went from −103 to +5 m³/s."
+  ],
+  "limitations": [
+    "Only two monthly blocks on one river were evaluated. Measurements are provisional."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Confirmation",
+      "path": "tools/validation/willamette_seasons_20261227/confirmation.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/willamette_seasons_20261227/README.md"
+    },
+    {
+      "label": "Bulletins and gauge versions",
+      "path": "tools/validation/willamette_seasons_20261227/support.json"
+    },
+    {
+      "label": "Eligible intervals",
+      "path": "tools/validation/willamette_seasons_20261227/windows.json"
+    },
+    {
+      "label": "Archive chunk verification",
+      "path": "tools/validation/willamette_seasons_20261227/season_ranges.py"
+    },
+    {
+      "label": "Historical guidance",
+      "path": "tools/validation/willamette_seasons_20261227/season_guidance.py"
+    },
+    {
+      "label": "Receipts and flows",
+      "path": "tools/validation/willamette_seasons_20261227/members.json"
+    },
+    {
+      "label": "Flow comparisons",
+      "path": "tools/validation/willamette_seasons_20261227/season_score.py"
+    },
+    {
+      "label": "Errors on every lead",
+      "path": "tools/validation/willamette_seasons_20261227/results.json"
+    },
+    {
+      "label": "Offline checks",
+      "path": "python/tests/test_willamette_seasons.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new study results. Prior evidence is listed in the attached plan."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject general use of the extension. Keep the original bulletin trial sealed and unchanged."
+    }
+  ],
+  "source_commit": "d3c7d7a58e553bc375a945265d0a8a873b2ec40d"
+}
