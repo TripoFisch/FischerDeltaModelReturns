@@ -56,7 +56,18 @@ def test_deployed_reaches_match_frozen_replay():
                  confirm=[dict(site="SDC", source="cdec", channel=421),
                           dict(site="GSS", source="cdec", channel=366)])
     cut = dict(site="TRN", source="cdec", channel=172, channels=[172, 25, 26, 27], length_m=0)
-    assert config["salt_start"] == frozen["south"] + frozen["marsh"] + additions + [grizzly, lower, cut]
+    # The new replay only extends the Highway 4 footprint. Keep the earlier
+    # control intact, including all other gauges and the independent checks.
+    prior = frozen["south"] + frozen["marsh"] + additions + [grizzly, lower, cut]
+    directory = evidence.parents[1]
+    control = json.loads((directory / "thirtieth/inventory.json").read_bytes())
+    selected = json.loads((directory / "thirtyfirst/inventory.json").read_bytes())
+    assert prior == control["settings"]
+    assert prior[0]["site"] == "OH4"
+    parallel = list(range(236, 245)) + [232, 255, 257, 252, 253, 254]
+    river = dict(prior[0], length_m=20000, channels=prior[0]["channels"] + parallel)
+    assert config["salt_start"] == selected["settings"] == [river, *prior[1:]]
+    assert not set(river["channels"]).intersection({233, 234, 235, 245, 246, 247})
     channels = [c for g in config["salt_start"] for c in g["channels"]]
     assert len(channels) == len(set(channels))
     assert not {"MDM", "OBI", "RYEC1", "FFFC1"} & {g["site"] for g in config["salt_start"]}
