@@ -1,0 +1,73 @@
+{
+  "id": "field-release-20261227",
+  "title": "Did the corrected habitat report reach all nine regions?",
+  "date": "2026-12-27",
+  "phase": "Whole-system quality assessment",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "summary": "Both browsers opened all nine regional reviews and matched 144 habitat rows to eight reports. The Rhine–Meuse had no report.",
+  "question": "Can visitors see the correct water source, missing inputs and measured forecast errors while earlier issues and experiment records stay intact?",
+  "physics": "The delivery checks keep the three salt corrections and the modelled Golden Horn inflow separate from their field accuracy.",
+  "prediction": "The displayed issues predate deployment. New calculations require a separate check.",
+  "decision": "Published the verified runner, viewer and 338-entry notebook. Preserve the prior applications and all issued data.",
+  "method": [
+    "Verify one release candidate against the previous publication. Check code, regional settings, records and public reports in two browsers."
+  ],
+  "measured": [
+    "Exact source and asset identity, publication time, prior evidence hashes and regional tables."
+  ],
+  "results": [
+    "Both browsers opened all nine regional reviews and matched 144 habitat rows to eight reports. The Rhine–Meuse had no report.",
+    "Sturgeon’s Delta files supplied the Bay report. Eighteen open rows identified missing water inputs. Only the Bay–Delta had positive ratings.",
+    "The browser checks matched 170 measured forecast rows and 54 rows without measurements. All 284 prior notebook records and evidence stayed intact."
+  ],
+  "limitations": [
+    "No open zero scores occurred in this sample. Site data and timing change with new publications."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. The live website changes as new issues arrive. Compare against the recorded cycle and file hashes."
+  ],
+  "evidence": [
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/field_release_20261227/protocol.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/field_release_20261227/README.md"
+    },
+    {
+      "label": "Chrome receipts",
+      "path": "tools/validation/field_release_20261227/chrome.json"
+    },
+    {
+      "label": "Edge receipts",
+      "path": "tools/validation/field_release_20261227/msedge.json"
+    },
+    {
+      "label": "Browser checks",
+      "path": "tools/validation/field_release_20261227/public_reports.py"
+    },
+    {
+      "label": "Regional measurements",
+      "path": "tools/validation/field_release_20261227/forecast-days.json"
+    },
+    {
+      "label": "Shared measurements",
+      "path": "tools/validation/field_release_20261227/shared-days.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the release checks."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Published the verified runner, viewer and 338-entry notebook. Preserve the prior applications and all issued data."
+    }
+  ],
+  "source_commit": "cbefe667bea525a1cdcd551303cfdfd1941287a6"
+}

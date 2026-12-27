@@ -359,6 +359,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/field_outlook_20261227/shared.md`](../tools/validation/field_outlook_20261227/shared.md)
 - [`tools/validation/field_outlook_20261227/thermal-cycle.md`](../tools/validation/field_outlook_20261227/thermal-cycle.md)
 
+## Validation archive / field_release_20261227
+
+- [`tools/validation/field_release_20261227/README.md`](../tools/validation/field_release_20261227/README.md)
+- [`tools/validation/field_release_20261227/protocol.md`](../tools/validation/field_release_20261227/protocol.md)
+
 ## Validation archive / fish_history
 
 - [`tools/validation/fish_history/README.md`](../tools/validation/fish_history/README.md)
@@ -476,6 +481,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/guardrail_sweep_froude_ice_biosidecar_c23_20261208/PRE_REGISTRATION.md`](../tools/validation/guardrail_sweep_froude_ice_biosidecar_c23_20261208/PRE_REGISTRATION.md)
 - [`tools/validation/guardrail_sweep_froude_ice_biosidecar_c23_20261208/RESULTS.md`](../tools/validation/guardrail_sweep_froude_ice_biosidecar_c23_20261208/RESULTS.md)
+
+## Validation archive / habitat_scorecard_20261227
+
+- [`tools/validation/habitat_scorecard_20261227/README.md`](../tools/validation/habitat_scorecard_20261227/README.md)
+- [`tools/validation/habitat_scorecard_20261227/protocol.md`](../tools/validation/habitat_scorecard_20261227/protocol.md)
 
 ## Validation archive / hefs_sacramento
 

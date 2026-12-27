@@ -155,6 +155,8 @@ def test_recent_studies_have_notebook_evidence():
                        ROOT / "tools/validation/network_weather_20261227",
                        ROOT / "tools/validation/humboldt_habitat_20261227",
                        ROOT / "tools/validation/longview_weather_20261227",
+                       ROOT / "tools/validation/field_release_20261227",
+                       ROOT / "tools/validation/habitat_scorecard_20261227",
                        ROOT / "tools/validation/newberg_portability_20261227"]
         if folder.is_dir()
         for path in folder.iterdir()

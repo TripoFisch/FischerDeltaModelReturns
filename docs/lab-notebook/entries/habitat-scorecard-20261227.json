@@ -1,0 +1,61 @@
+{
+  "id": "habitat-scorecard-20261227",
+  "title": "What can the scorecard tell us about fish?",
+  "date": "2026-12-27",
+  "phase": "Whole-system quality assessment",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "summary": "All nine regional cards describe fish habitat limits. Eight link to habitat reports. One region had usable target ratings. No issued catch score is available.",
+  "question": "Can a visitor distinguish a measured fish outcome from a habitat rating, see missing inputs in each region and compare like forecasts?",
+  "physics": "The historical surveys test timing and sampling coverage. No habitat weights changed.",
+  "prediction": "A public catch forecast has no paired score here. The checks measure presentation only.",
+  "decision": "Published the regional descriptions, fish evidence and release notes on tripofisch.com.",
+  "method": [
+    "Check the nine public cards against water and field data, separate reported effort from habitat, and test the two desktop browsers and Markdown."
+  ],
+  "measured": [
+    "Regional reports, observed fish samples, matched model and persistence comparisons, source links and browser results."
+  ],
+  "results": [
+    "All nine regional cards describe fish habitat limits. Eight link to habitat reports. One region had usable target ratings. No issued catch score is available.",
+    "Chrome and Edge each displayed all 224 forecast day rows, 72 station ranges and 278 short or map results. Both forecast input tables stayed unchanged.",
+    "The first link check found a missing ice study page. The C23 report contains the result and the revised links passed."
+  ],
+  "limitations": [
+    "No reader comprehension study was performed. The website may change after this audit."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. The live website changes as new issues arrive. Compare against the recorded cycle and file hashes."
+  ],
+  "evidence": [
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/habitat_scorecard_20261227/protocol.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/habitat_scorecard_20261227/README.md"
+    },
+    {
+      "label": "Check the measurements",
+      "path": "tools/validation/habitat_scorecard_20261227/verify_card.py"
+    },
+    {
+      "label": "Observed values and source hashes",
+      "path": "tools/validation/habitat_scorecard_20261227/evidence.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the scorecard verification."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Published the regional descriptions, fish evidence and release notes on tripofisch.com."
+    }
+  ],
+  "source_commit": "cbefe667bea525a1cdcd551303cfdfd1941287a6"
+}
