@@ -1,0 +1,55 @@
+{
+  "id": "willamette-forecast-prospective-20261227",
+  "title": "Can the Newberg adjustment work before the river changes?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "running",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "Prospective study registered for the first eligible Columbia cycle. The measurements will take two weeks to arrive.",
+  "question": "Will the fixed travel times help on the next two weeks of unseen Willamette flow?",
+  "physics": "No physical change proposed.",
+  "prediction": "No gain claimed.",
+  "decision": "Keep current settings through the trial. A successful result allows a larger independent test.",
+  "method": [
+    "Seal one private prediction using two captured upstream forecasts and the original Sturgeon baseline. Compare all three curves on common future observations."
+  ],
+  "measured": [
+    "Daily and grouped Newberg discharge errors, start times and observation coverage. No scoring until January 12, 2027 UTC."
+  ],
+  "results": [
+    "Awaiting a sealed forecast and future observations."
+  ],
+  "limitations": [
+    "One start cannot establish seasonal skill. Only targets and measurements after both publication and sealing count."
+  ],
+  "reproduction": [
+    "Use the original upstream responses with seal.py and the first eligible Columbia ledger cycle. Preserve both issue clocks."
+  ],
+  "evidence": [
+    {
+      "label": "Prospective",
+      "path": "tools/validation/river_forcing_20261227/prospective.md"
+    },
+    {
+      "label": "Upstream driver receipts",
+      "path": "tools/validation/river_forcing_20261227/sources.json"
+    },
+    {
+      "label": "Prospective forecast generator",
+      "path": "tools/validation/river_forcing_20261227/seal.py"
+    },
+    {
+      "label": "Translation rule",
+      "path": "tools/validation/river_forcing_20261227/travel.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. The protocol was recorded before inspecting outcomes for this question."
+    }
+  ],
+  "source_commit": "5d1ece07f7f177b3ca485f0a8d2efd9f9adec423"
+}

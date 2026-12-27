@@ -608,6 +608,13 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/river_causal/README.md`](../tools/validation/river_causal/README.md)
 
+## Validation archive / river_forcing_20261227
+
+- [`tools/validation/river_forcing_20261227/README.md`](../tools/validation/river_forcing_20261227/README.md)
+- [`tools/validation/river_forcing_20261227/prospective.md`](../tools/validation/river_forcing_20261227/prospective.md)
+- [`tools/validation/river_forcing_20261227/protocol.md`](../tools/validation/river_forcing_20261227/protocol.md)
+- [`tools/validation/river_forcing_20261227/travel.md`](../tools/validation/river_forcing_20261227/travel.md)
+
 ## Validation archive / river_handoff_repair
 
 - [`tools/validation/river_handoff_repair/README.md`](../tools/validation/river_handoff_repair/README.md)

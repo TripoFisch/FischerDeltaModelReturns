@@ -4290,6 +4290,8 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_adapters/noaa_tides.py:39](../python/fdmr_adapters/noaa_tides.py#L39) | `CHUNK_DAYS` | `30` | the API serves 15-minute predictions, and 6-minute readings, a month at a time |
 | [python/fdmr_adapters/nwps.py:26](../python/fdmr_adapters/nwps.py#L26) | `MISSING` | `-9999` |  |
 | [python/fdmr_adapters/nwps.py:104](../python/fdmr_adapters/nwps.py#L104) | `CFS` | `0.028316846592` |  |
+| [python/fdmr_adapters/nwrfc.py:23](../python/fdmr_adapters/nwrfc.py#L23) | `DAY` | `86400` | unit: seconds in a day |
+| [python/fdmr_adapters/nwrfc.py:24](../python/fdmr_adapters/nwrfc.py#L24) | `STEP` | `21600` |  |
 | [python/fdmr_adapters/nws_precip.py:29](../python/fdmr_adapters/nws_precip.py#L29) | `INCH_MM` | `25.4` |  |
 | [python/fdmr_adapters/nws_precip.py:30](../python/fdmr_adapters/nws_precip.py#L30) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_adapters/nws_precip.py:32](../python/fdmr_adapters/nws_precip.py#L32) | `EARTH_R` | `6_371_200.0` | the grid's own sphere (its crs attribute) |

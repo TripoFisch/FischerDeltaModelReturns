@@ -1,0 +1,69 @@
+{
+  "id": "willamette-issued-drivers-20261227",
+  "title": "Can an issued forecast supply the Willamette’s changing flow?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "Five of the six river gauges had matching flow forecasts. Newberg had no verified USGS identifier or forecast in the response.",
+  "question": "Which river stations have an exact forecast match that Sturgeon can use before measurements arrive?",
+  "physics": "Salem and the South Yamhill are upstream of Newberg. The other three supported stations join farther down the river.",
+  "prediction": "Station coverage and time checks establish input availability only.",
+  "decision": "Use the two upstream curves in a separate historical experiment. Keep the adapter disabled on the public network.",
+  "method": [
+    "Check station identifiers, units and vintage. Exercise the existing adapter in isolation and reject unsupported inputs."
+  ],
+  "measured": [
+    "Eligible discharge points, gaps, vintage and the first and last lead at each station. No scores on future observations."
+  ],
+  "results": [
+    "Five of the six river gauges had matching flow forecasts. Newberg had no verified USGS identifier or forecast in the response.",
+    "Each supported site supplied 37 future points, about 220 hours of guidance. Both live and historical calls in isolated storage returned the expected published curves.",
+    "The 37 Bonneville predictions reported inflow. There were no matching forecast releases. Substituting inflow would lose the effect of reservoir operations."
+  ],
+  "limitations": [
+    "The source sample is a single capture. A missing forecast here cannot establish that a provider never issues one."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Raw histories stay with their custodians."
+  ],
+  "evidence": [
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/river_forcing_20261227/protocol.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/river_forcing_20261227/README.md"
+    },
+    {
+      "label": "NOAA capture times, units and checksums",
+      "path": "tools/validation/river_forcing_20261227/sources.json"
+    },
+    {
+      "label": "Station checks and adapter exercise",
+      "path": "tools/validation/river_forcing_20261227/sources.py"
+    },
+    {
+      "label": "Northwest flow adapter",
+      "path": "python/fdmr_adapters/nwrfc.py"
+    },
+    {
+      "label": "Offline tests",
+      "path": "python/tests/test_nwrfc.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. The protocol was recorded before inspecting outcomes for this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Use the two upstream curves in a separate historical experiment. Keep the adapter disabled on the public network."
+    }
+  ],
+  "source_commit": "5d1ece07f7f177b3ca485f0a8d2efd9f9adec423"
+}
