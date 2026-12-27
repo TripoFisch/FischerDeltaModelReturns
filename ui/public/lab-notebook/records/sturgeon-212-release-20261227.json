@@ -1,0 +1,53 @@
+{
+  "id": "sturgeon-212-release-20261227",
+  "title": "Can all nine watersheds and their evidence ship as Sturgeon 2.1.2?",
+  "date": "2026-12-27",
+  "phase": "Whole-system quality assessment",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "All nine local scorecards opened in Chrome and Edge. The 2.1.2 card preserves the measured values from the preceding revision.",
+  "question": "Can both repositories publish the same patch, preserve the measured record and retire superseded runner copies after verification?",
+  "physics": "No model settings changed during packaging.",
+  "prediction": "This checks access to existing measurements and makes no new skill claim.",
+  "decision": "Proceed to packaging. Require passing build checks and live verification before removing old runner copies. See the GitHub release for deployment results.",
+  "method": [
+    "Check version, package inputs, generated records, website, compatibility with older cards, runner and browser delivery. Publish commit-specific receipts with the release."
+  ],
+  "measured": [
+    "All nine regions, historical scores, 410 prior records, package and viewer consistency, site tests, checksums and deployment checks."
+  ],
+  "results": [
+    "All nine local scorecards opened in Chrome and Edge. The 2.1.2 card preserves the measured values from the preceding revision.",
+    "62 viewer tests, 36 website tests and seven deployment and report checks passed. Both browsers showed 224 forecast-day rows, 72 station ranges and six fish examples.",
+    "The runner now checks the live viewer before retiring older builds. The final installation and retention checks require Linux."
+  ],
+  "limitations": [
+    "Local browser tests do not verify a public deployment. Earlier issues retain their own version and settings. No two-week catch prediction is established."
+  ],
+  "reproduction": [
+    "Follow the attached report at the paired release tags. The final verification receipt belongs to the GitHub package."
+  ],
+  "evidence": [
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/release_212_20261227/protocol.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/release_212_20261227/README.md"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new study results. Prior evidence is listed in the attached plan."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Proceed to packaging. Require passing build checks and live verification before removing old runner copies. See the GitHub release for deployment results."
+    }
+  ],
+  "source_commit": "d72d97831c027a286f9c8e47f032a264ab7fcd7c"
+}

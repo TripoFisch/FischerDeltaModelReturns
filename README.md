@@ -8,6 +8,12 @@ Where water goes from Shasta Dam through the Delta and the Bay, out past the Gol
 
 ![How the data flows, from public data services through the model runner to a visitor's screen](docs/data-flow.svg)
 
+## Release 2.1.2 · Forecasts, habitats and field checks
+
+[Download v2.1.2](https://github.com/TripoFisch/FischerDeltaModelReturns/releases/tag/v2.1.2) · [Release notes](docs/release-2.1.2.md) · [Regional scorecards](https://tripofisch.com/sturgeon/) · [Lab notebook](docs/lab-notebook/README.md)
+
+The Delta map and Bay habitat reports use Sturgeon. See how issued forecasts compare with measurements out to day 14 where available, which comparisons have matching times, and where habitat inputs are missing. No region has a verified two-week catch forecast.
+
 ## Release 2.1.1 · Routing, browser playback and packaging
 
 [Download v2.1.1](https://github.com/TripoFisch/FischerDeltaModelReturns/releases/tag/v2.1.1) · [Release notes](docs/release-2.1.1.md) · [Architecture](ARCHITECTURE.md) · [Measured changes and limitations](docs/quality/code-review-2.1.md)

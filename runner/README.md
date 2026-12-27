@@ -474,6 +474,12 @@ rebuilds the engine's WebAssembly and
 the viewer, and puts the viewer live (`runner/web/deploy_app.sh`). The app step
 rechecks source identity and every artifact byte against the build's
 `.release.json` SHA-256 manifest, which also records its verified source commit.
+After the live copy passes, `runner/web/retire_viewers.py` retires other
+timestamped viewer builds with release manifests. Run it only under the
+deployment lock. Keep no permanent runner rollback. For a staged switch,
+verify the live site first, then remove the superseded code and release
+staging files. Never prune model data, observations, issued cycles or
+configuration. Tagged source and packages remain on GitHub.
 It stops at the first failure; a later UI build failure does not undo an already
 installed Python/native update. The cycles pick up the
 new Python code on their next run. After a change to the schedule or the web

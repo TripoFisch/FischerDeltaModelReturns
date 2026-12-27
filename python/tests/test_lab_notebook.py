@@ -184,6 +184,7 @@ def test_recent_studies_have_notebook_evidence():
                        ROOT / "tools/validation/willamette_extension_20261227",
                        ROOT / "tools/validation/willamette_seasons_20261227",
                        ROOT / "tools/validation/bonneville_returns_20261227",
+                       ROOT / "tools/validation/release_212_20261227",
                        ROOT / "tools/validation/newberg_portability_20261227"]
         if folder.is_dir()
         for path in folder.iterdir()

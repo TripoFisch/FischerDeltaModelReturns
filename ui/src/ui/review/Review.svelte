@@ -12,6 +12,7 @@
     type Cell, type Experiment, type Forecasts, type Measure, type Point, type RegionChecks, type Row, type SeriesFile,
   } from "./data";
   import { tidalRegions, validTidal, type TidalReport } from "./tidal";
+  import pkg from "../../../package.json";
   import Scorecard from "./Scorecard.svelte";
   import { measuredRows, regionScore, type ScoreFile, type RunChecks } from "./scorecard";
   import Matrix from "./Matrix.svelte";
@@ -27,7 +28,7 @@
   let tidal = $state<TidalReport | null>(null);
   let forecasts = $state<Forecasts | null>(null);
   let all = $state<Row[]>([]);
-  const release = "2.1.1";
+  const release = pkg.version;
   let scores = $state<ScoreFile | null>(null);
   let selected = $state("");
   const card = $derived(regionScore(scores, selected, release));
@@ -53,16 +54,8 @@
   const UNITS: Record<string, string> = { discharge: "m³/s", water_temperature: "°C", specific_conductance: "µS/cm", salinity: "psu", ssc: "mg/L" };
   const qName = (q: string) => t(`reading_${q}`) !== `reading_${q}` ? t(`reading_${q}`) : q === "ssc" ? t("review_ssc") : q;
 
-  async function scorecardFile() {
-    // A dated update can add tests after the release. During rollout or on
-    // an older mirror, retain the original release card for this region.
-    const root = "/sturgeon/scorecards/" + release;
-    const corrected = await json<ScoreFile>(root + "-20261226d.json");
-    if (regionScore(corrected, selected, release)?.report) return corrected;
-    const report = await json<ScoreFile>(root + "-20261226c.json");
-    if (regionScore(report, selected, release)?.report) return report;
-    const updated = await json<ScoreFile>(root + "-20261226b.json");
-    return regionScore(updated, selected, release) ? updated : json<ScoreFile>(root + ".json");
+  function scorecardFile() {
+    return json<ScoreFile>("/sturgeon/scorecards/" + release + ".json");
   }
 
   onMount(async () => {
