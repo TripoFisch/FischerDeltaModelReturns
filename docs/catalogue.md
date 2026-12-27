@@ -183,6 +183,16 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/blooms/README.md`](../tools/validation/blooms/README.md)
 - [`tools/validation/blooms/results.md`](../tools/validation/blooms/results.md)
 
+## Validation archive / bonneville_20261227
+
+- [`tools/validation/bonneville_20261227/README.md`](../tools/validation/bonneville_20261227/README.md)
+- [`tools/validation/bonneville_20261227/paired.md`](../tools/validation/bonneville_20261227/paired.md)
+- [`tools/validation/bonneville_20261227/passage-heat.md`](../tools/validation/bonneville_20261227/passage-heat.md)
+- [`tools/validation/bonneville_20261227/protocol.md`](../tools/validation/bonneville_20261227/protocol.md)
+- [`tools/validation/bonneville_20261227/spring.md`](../tools/validation/bonneville_20261227/spring.md)
+- [`tools/validation/bonneville_20261227/temperature.md`](../tools/validation/bonneville_20261227/temperature.md)
+- [`tools/validation/bonneville_20261227/thermometers.md`](../tools/validation/bonneville_20261227/thermometers.md)
+
 ## Validation archive / breach_sites
 
 - [`tools/validation/breach_sites/README.md`](../tools/validation/breach_sites/README.md)

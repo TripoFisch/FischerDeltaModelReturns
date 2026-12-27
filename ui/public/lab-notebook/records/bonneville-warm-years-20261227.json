@@ -1,0 +1,79 @@
+{
+  "id": "bonneville-warm-years-20261227",
+  "title": "Do years with similar water temperatures predict salmon passage better?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "Weighting years by similar temperature failed the 5% and support checks. In the later falls only 234 of 510 starts had enough thermal information.",
+  "question": "Does weighting past years by water temperature improve adult Chinook count estimates?",
+  "physics": "Similar recent water temperatures alone do not reliably identify years with similar passage.",
+  "prediction": "No consistent improvement was observed across seasons.",
+  "decision": "Reject the temperature-weighted count adjustment.",
+  "method": [
+    "Apply the same forecast adjustment to two calendars, with and without similarity to recent temperature. Retain all missing cases."
+  ],
+  "measured": [
+    "Adult Chinook counts with delayed project temperature and the identical historical count controls."
+  ],
+  "results": [
+    "Weighting years by similar temperature failed the 5% and support checks. In the later falls only 234 of 510 starts had enough thermal information.",
+    "In later April–May runs the week-two count error rose from 1,731 to 1,748 adults per day. In fall it fell from 4,023 to 4,012.",
+    "All original comparison scores reproduced on the exact same samples. Missing temperatures fell back to the unweighted calculation."
+  ],
+  "limitations": [
+    "The count results were already known when this follow-up was selected.",
+    "These tests use historical counts and an assumed reporting delay. They cannot establish skill on issued forecasts. Multiple forecasts use the same days.",
+    "Adult passage through a dam does not establish location in the estuary, size of the catch or effort per fish. No matching competitor issue was available."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Raw histories stay with their custodians."
+  ],
+  "evidence": [
+    {
+      "label": "Passage heat",
+      "path": "tools/validation/bonneville_20261227/passage-heat.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bonneville_20261227/README.md"
+    },
+    {
+      "label": "DART source receipts and daily errors",
+      "path": "tools/validation/bonneville_20261227/runs.json"
+    },
+    {
+      "label": "Generate historical count forecasts",
+      "path": "tools/validation/bonneville_20261227/passage.py"
+    },
+    {
+      "label": "Verify timing and counts",
+      "path": "tools/validation/bonneville_20261227/report.py"
+    },
+    {
+      "label": "Temperature and fish checks",
+      "path": "tools/validation/bonneville_20261227/thermal.json"
+    },
+    {
+      "label": "Water and fish experiments",
+      "path": "tools/validation/bonneville_20261227/thermal.py"
+    },
+    {
+      "label": "Thermal checks and selection",
+      "path": "tools/validation/bonneville_20261227/check_thermal.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new cross-region results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject the temperature-weighted count adjustment."
+    }
+  ],
+  "source_commit": "65b30af961d2510f8bf8a4ffc2d13bc20105bfaf"
+}

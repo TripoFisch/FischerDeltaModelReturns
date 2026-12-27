@@ -1,0 +1,66 @@
+{
+  "id": "bonneville-chinook-20261227",
+  "title": "How closely can we predict when adult Chinook pass Bonneville?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "On the six later fall runs the existing seasonal weights placed the midpoint within 1.5 days on average. They placed the 10% date 16.3 days early and the 90% date 23.8 days late.",
+  "question": "Do the two Columbia seasonal curves describe passage dates, and can recent counts improve a two-week forecast at the dam?",
+  "physics": "The shape of a habitat multiplier can be compared with the timing of passage. It is not an observed count.",
+  "prediction": "Ten falls supported a historical check. Performance varied by lead and year. The full spring test lacked usable years.",
+  "decision": "Keep the release unchanged. Reject this count adjustment for use across seasons.",
+  "method": [
+    "Compare calendar, seasonal and delayed count forecasts separately in spring and fall. Reserve 2020–25 as the later group."
+  ],
+  "measured": [
+    "Daily adult Chinook passage at Bonneville Dam, excluding jacks. Missing count years do not qualify."
+  ],
+  "results": [
+    "On the six later fall runs the existing seasonal weights placed the midpoint within 1.5 days on average. They placed the 10% date 16.3 days early and the 90% date 23.8 days late.",
+    "The recent count adjustment lowered days 1–3 fall error from 3,942 to 3,573 adults per day in 2020–25. On days 8–14 it missed by 4,023 versus 3,897 using the prior calendar. It improved on calendar in just two of six later falls.",
+    "Thirteen of 21 full spring runs were incomplete or invalid. No spring test year met the combined observation and prior-history requirements. A separate study covers only April and May."
+  ],
+  "limitations": [
+    "These tests use historical counts and an assumed reporting delay. They cannot establish skill on issued forecasts. Multiple forecasts use the same days.",
+    "Adult passage through a dam does not establish location in the estuary, size of the catch or effort per fish. No matching competitor issue was available."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Raw histories stay with their custodians."
+  ],
+  "evidence": [
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/bonneville_20261227/protocol.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bonneville_20261227/README.md"
+    },
+    {
+      "label": "DART source receipts and daily errors",
+      "path": "tools/validation/bonneville_20261227/runs.json"
+    },
+    {
+      "label": "Generate historical count forecasts",
+      "path": "tools/validation/bonneville_20261227/passage.py"
+    },
+    {
+      "label": "Verify timing and counts",
+      "path": "tools/validation/bonneville_20261227/report.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new cross-region results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep the release unchanged. Reject this count adjustment for use across seasons."
+    }
+  ],
+  "source_commit": "65b30af961d2510f8bf8a4ffc2d13bc20105bfaf"
+}

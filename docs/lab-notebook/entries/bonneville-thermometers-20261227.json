@@ -1,0 +1,87 @@
+{
+  "id": "bonneville-thermometers-20261227",
+  "title": "Can direct thermometer records verify spring and fall habitat temperature?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "summary": "Where records overlap, the forebay monitor differed from the adult-count file by about 0.03 °C. The project thermometer differed by 0.52 °C in April–May and 0.71 °C in fall.",
+  "question": "Does the same prespecified temperature method work at the dam and forebay, including an unseen year?",
+  "physics": "Temperatures recorded at different sites should be evaluated separately.",
+  "prediction": "The sampled spring result does not establish accuracy through the fall transition.",
+  "decision": "Withhold both changes. Test the effect of scoring each measured day independently.",
+  "method": [
+    "Keep scroll-case and water-quality observations separate. Test the same temperature prediction and reserve 2026 as an additional forward check."
+  ],
+  "measured": [
+    "Bonneville daily temperatures and the Chinook temperature bands through day 14."
+  ],
+  "results": [
+    "Where records overlap, the forebay monitor differed from the adult-count file by about 0.03 °C. The project thermometer differed by 0.52 °C in April–May and 0.71 °C in fall.",
+    "The forebay passed April–May checks through 2026. Day 14 in 2026 scored 0.74 °C against 0.95 °C for the calendar and 2.06 °C held. No full fall comparison qualified there.",
+    "At the project instrument, only three earlier falls and one later fall had enough fully measured blocks. Neither 2026 season qualified."
+  ],
+  "limitations": [
+    "The 2026 check was reserved for this study. Input revisions may postdate the measurement.",
+    "These tests use historical counts and an assumed reporting delay. They cannot establish skill on issued forecasts. Multiple forecasts use the same days.",
+    "Adult passage through a dam does not establish location in the estuary, size of the catch or effort per fish. No matching competitor issue was available."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Raw histories stay with their custodians."
+  ],
+  "evidence": [
+    {
+      "label": "Thermometers",
+      "path": "tools/validation/bonneville_20261227/thermometers.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bonneville_20261227/README.md"
+    },
+    {
+      "label": "DART source receipts and daily errors",
+      "path": "tools/validation/bonneville_20261227/runs.json"
+    },
+    {
+      "label": "Generate historical count forecasts",
+      "path": "tools/validation/bonneville_20261227/passage.py"
+    },
+    {
+      "label": "Verify timing and counts",
+      "path": "tools/validation/bonneville_20261227/report.py"
+    },
+    {
+      "label": "Temperature and fish checks",
+      "path": "tools/validation/bonneville_20261227/thermal.json"
+    },
+    {
+      "label": "Water and fish experiments",
+      "path": "tools/validation/bonneville_20261227/thermal.py"
+    },
+    {
+      "label": "Thermal checks and selection",
+      "path": "tools/validation/bonneville_20261227/check_thermal.py"
+    },
+    {
+      "label": "Instrument measurements and error summaries",
+      "path": "tools/validation/bonneville_20261227/instruments.json"
+    },
+    {
+      "label": "Separate instrument test",
+      "path": "tools/validation/bonneville_20261227/instruments.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new cross-region results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Withhold both changes. Test the effect of scoring each measured day independently."
+    }
+  ],
+  "source_commit": "65b30af961d2510f8bf8a4ffc2d13bc20105bfaf"
+}

@@ -1,0 +1,95 @@
+{
+  "id": "bonneville-measured-days-20261227",
+  "title": "What if one missing thermometer reading no longer removes three weeks of forecasts?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "The unchanged temperature forecast passed the paired-day comparison in all four historical groups. Its additional 2026 fall check failed.",
+  "question": "Does the registered water temperature prediction still hold up when each lead is verified on measured days?",
+  "physics": "Evaluating individual leads recovered measurements at the dam without inventing temperature readings.",
+  "prediction": "Removing unnecessary exclusions gave a clearer test and still left one season short of the criterion.",
+  "decision": "Keep the method in research. Do not change operational water or habitat predictions.",
+  "method": [
+    "Keep the entire forecast method frozen. Compare identical measured targets on the project scroll-case sensor, one lead at a time."
+  ],
+  "measured": [
+    "Each lead requires at least 80% matched observations within the year and run. Retain the original cross-season and year guards."
+  ],
+  "results": [
+    "The unchanged temperature forecast passed the paired-day comparison in all four historical groups. Its additional 2026 fall check failed.",
+    "On days 8–14 in 2020–25 it scored 0.71 °C in April–May and 0.76 °C in fall. Calendar alone scored 0.86 and 0.88 °C.",
+    "Across fall 2026, days 8–14 missed by 0.678 °C, slightly above the 0.667 °C calendar error. Holding the last reading missed by 1.629 °C. The candidate correctly classified 203 of 278 middle-band pairs."
+  ],
+  "limitations": [
+    "This follow-up reused years examined for coverage, including 2026. No unseen confirmation is claimed.",
+    "These tests use historical counts and an assumed reporting delay. They cannot establish skill on issued forecasts. Multiple forecasts use the same days.",
+    "Adult passage through a dam does not establish location in the estuary, size of the catch or effort per fish. No matching competitor issue was available."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Raw histories stay with their custodians."
+  ],
+  "evidence": [
+    {
+      "label": "Paired",
+      "path": "tools/validation/bonneville_20261227/paired.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bonneville_20261227/README.md"
+    },
+    {
+      "label": "DART source receipts and daily errors",
+      "path": "tools/validation/bonneville_20261227/runs.json"
+    },
+    {
+      "label": "Generate historical count forecasts",
+      "path": "tools/validation/bonneville_20261227/passage.py"
+    },
+    {
+      "label": "Verify timing and counts",
+      "path": "tools/validation/bonneville_20261227/report.py"
+    },
+    {
+      "label": "Temperature and fish checks",
+      "path": "tools/validation/bonneville_20261227/thermal.json"
+    },
+    {
+      "label": "Water and fish experiments",
+      "path": "tools/validation/bonneville_20261227/thermal.py"
+    },
+    {
+      "label": "Thermal checks and selection",
+      "path": "tools/validation/bonneville_20261227/check_thermal.py"
+    },
+    {
+      "label": "Instrument measurements and error summaries",
+      "path": "tools/validation/bonneville_20261227/instruments.json"
+    },
+    {
+      "label": "Separate instrument test",
+      "path": "tools/validation/bonneville_20261227/instruments.py"
+    },
+    {
+      "label": "Per-lead thermometer study",
+      "path": "tools/validation/bonneville_20261227/paired.py"
+    },
+    {
+      "label": "Measured-day error and support records",
+      "path": "tools/validation/bonneville_20261227/paired.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new cross-region results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep the method in research. Do not change operational water or habitat predictions."
+    }
+  ],
+  "source_commit": "65b30af961d2510f8bf8a4ffc2d13bc20105bfaf"
+}
