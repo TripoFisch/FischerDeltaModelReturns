@@ -8,10 +8,11 @@ the step, the rivers' inflows, and what passes each gate.
   neighbouring cells, as QUAL's; ref:dsm2), times a channel's own factor
   where the region gives one (#178, `fdmr_plugins.carve`).
 - **Level boundaries** (the sea) bring in water at the concentration
-  measured there (`boundary`: station per junction); water leaving there
+  measured there or assumed fixed (`boundary` per junction). Water leaving there
   carries the node's mix.
 - **Rivers** bring in water at a concentration (`rivers`: a station's
-  measured series, or a fixed value with its source).
+  measured series, or a fixed value with its source). Use `chloride_mg_l`
+  or `salinity_psu` for new fixed inputs. Legacy `value` is chloride.
 - **Gates** join two junctions with no channel between: what passes one is a
   flow out of one node and into the other, carrying the mix of the node it
   left as that node stood a step before (a gate onto a level boundary brings
@@ -29,11 +30,45 @@ the step, the rivers' inflows, and what passes each gate.
 
 from __future__ import annotations
 
+import math
+
 import numpy as np
 
 from fdmr_plugins import transport
 
 from .forcing import on_steps, stamp
+
+
+# The same approximation is used when publishing salinity from mg/L of
+# chloride. Keep the two directions together so a boundary round-trips.
+KNUDSEN = 1.80655  # salinity per chlorinity, both g/kg (Wooster, Lee and Dietrich 1969, ref:wooster1969)
+
+
+def fixed_chloride(src: dict) -> float | None:
+    """Return the fixed concentration in mg/L or None for a measured series.
+
+    The network mixes chloride. One litre is approximated by one kilogram
+    in both directions. A legacy ``value`` is always chloride, even for a
+    low number. Only an explicit ``salinity_psu`` requests conversion.
+    """
+    fixed = [key for key in ("value", "chloride_mg_l", "salinity_psu") if key in src]
+    if "unit" in src or "units" in src:
+        raise ValueError("use an explicit salt concentration key, not a separate unit")
+    if not fixed:
+        if all(isinstance(src.get(k), str) and src[k].strip() for k in ("source", "site")):
+            return None
+        raise ValueError("salt requires a chloride station or a fixed concentration")
+    if len(fixed) != 1 or "site" in src:
+        raise ValueError("ambiguous salt input: specify just one fixed concentration or station")
+    key = fixed[0]
+    value = src[key]
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0:
+        raise ValueError(f"{key} must be finite and nonnegative")
+    if key == "salinity_psu":
+        value = value * 1000.0 / KNUDSEN
+        if not math.isfinite(value):
+            raise ValueError("salinity_psu exceeds the representable chloride range")
+    return float(value)
 
 
 class Salt:
@@ -54,8 +89,9 @@ class Salt:
         self.bc = np.zeros(net.nodes)
         self.boundary = {}
         for j, src in cfg["boundary"].items():
-            if "value" in src:
-                self.boundary[node[j]] = np.full(len(times), float(src["value"]))
+            concentration = fixed_chloride(src)
+            if concentration is not None:
+                self.boundary[node[j]] = np.full(len(times), concentration)
                 continue
             rows = series(src["source"], src["site"], "chloride", int(times[0]) - 86_400, int(times[-1]) + 3600)
             if rows and rows[-1][0] < times[-1]:  # past the last reading (a forecast run): held, and said
@@ -67,8 +103,9 @@ class Salt:
             self.boundary[node[j]] = on_steps(times, rows, f"{src['site']} chloride", max_gap_s=24 * 3600)
         self.river_c = {}
         for j, src in cfg["rivers"].items():
-            if "value" in src:
-                self.river_c[node[j]] = np.full(len(times), float(src["value"]))
+            concentration = fixed_chloride(src)
+            if concentration is not None:
+                self.river_c[node[j]] = np.full(len(times), concentration)
             else:
                 rows = series(src["source"], src["site"], "chloride", int(times[0]) - 86_400, int(times[-1]) + 3600)
                 self.river_c[node[j]] = on_steps(times, rows, f"{src['site']} chloride", max_gap_s=48 * 3600)

@@ -1,0 +1,70 @@
+{
+  "id": "network-salt-replay-20261227",
+  "title": "Do corrected salt units leave tides and river flows unchanged?",
+  "date": "2026-12-27",
+  "phase": "Whole-system quality assessment",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "reject",
+  "summary": "The water moved identically. The compact files missed the salt precision limit in two of three regions.",
+  "question": "When two runs see the same water, does the expected salinity scaling survive transport, pooling and publication?",
+  "physics": "Levels, flows, areas, depths and geometry matched exactly. The transport calculation passed. Rounding a wide range of values into a compact daily file caused the failures.",
+  "prediction": "Historical replay of measured and modelled drivers with seven days of warm-up and two days of comparison. No forecast accuracy claim.",
+  "decision": "Do not publish the unit change with the original compact encoding. Test the existing 32-bit format under the same limit.",
+  "method": [
+    "Repeat three regional solves on the same frozen historical drivers, allowing seven days for initial adjustment and two comparison days. Inspect every quarter hour and read back daily fields."
+  ],
+  "measured": [
+    "Paired flow, depth, level, area, salt and pool checks with source receipts and file readback."
+  ],
+  "results": [
+    "The water moved identically. The compact files missed the salt precision limit in two of three regions.",
+    "Across 7,104 channel and 960 pool values, the largest difference from the expected factor of 553.54 was below one trillionth using the unrounded factor.",
+    "Maximum file errors were 0.0001973 in Humboldt Bay, 0.0001325 in the Bosporus and 0.0000711 in Mississippi–Atchafalaya. The required tolerance was 0.0001."
+  ],
+  "limitations": [
+    "The Golden Horn had no precipitation and the driver supplied zero runoff. Review that separate forcing issue.",
+    "No station evaluation or operational start selection ran in this replay."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Original driver records stay outside the repository."
+  ],
+  "evidence": [
+    {
+      "label": "Replay",
+      "path": "tools/validation/network_salt_units_20261227/replay.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/network_salt_units_20261227/README.md"
+    },
+    {
+      "label": "Paired replay and inputs",
+      "path": "tools/validation/network_salt_units_20261227/replay.json"
+    },
+    {
+      "label": "Read-only driver selection",
+      "path": "tools/validation/network_salt_units_20261227/drivers.py"
+    },
+    {
+      "label": "Comparison code",
+      "path": "tools/validation/network_salt_units_20261227/replay.py"
+    },
+    {
+      "label": "Original inlet controls",
+      "path": "tools/validation/network_salt_units_20261227/original.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new network salt results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Do not publish the unit change with the original compact encoding. Test the existing 32-bit format under the same limit."
+    }
+  ],
+  "source_commit": "2ed46c9b2ff207db2016f5c91cc039b53dd7b121"
+}

@@ -1,0 +1,134 @@
+{
+  "regions": {
+    "sf-bay-delta": {
+      "kind": "separate"
+    },
+    "columbia": {
+      "kind": "unchanged",
+      "sha256": "0b95e6d8747465e6ead72ef7037a43100197cdfc50b813dd0ea30b66bd6b7f4f"
+    },
+    "puget-sound": {
+      "kind": "unchanged",
+      "sha256": "9ac5984557177367150121c312c411cdebdfa48a405ad1ab541d9d9dfea82b9e"
+    },
+    "ny-harbor": {
+      "kind": "unchanged",
+      "sha256": "40da4bc66453fd09d2ad147bebad98e045032959b06d8c73b8dcc8286af87700"
+    },
+    "rhine-meuse": {
+      "kind": "unchanged",
+      "sha256": "69f5821ee0591ab667befc703ce8a715103430929047c926ab8a95864c608ea3"
+    },
+    "bosporus": {
+      "kind": "explicit",
+      "sha256": "6f7d97b57bb1153b7606919e569fb6bc49b99031ac247d12d7ae843a1ba0cbe1",
+      "sources": {
+        "black-sea-north": {
+          "role": "boundary",
+          "assumed_psu": 17.6,
+          "chloride_mg_l": 9742.326534001273,
+          "maximum_error": 0.0
+        },
+        "marmara-south": {
+          "role": "boundary",
+          "assumed_psu": 38.5,
+          "chloride_mg_l": 21311.339293127785,
+          "maximum_error": 0.0
+        },
+        "halic-head": {
+          "role": "rivers",
+          "assumed_psu": 0.2,
+          "chloride_mg_l": 110.70825606819628,
+          "maximum_error": 0.0
+        }
+      }
+    },
+    "mississippi-atchafalaya": {
+      "kind": "explicit",
+      "sha256": "024124a7d672b82714b59304071690bd67d740aea0b4ffce04e834835d4e4cfd",
+      "sources": {
+        "sw-pass-gulf": {
+          "role": "boundary",
+          "assumed_psu": 34.0,
+          "chloride_mg_l": 18820.40353159337,
+          "maximum_error": 0.0
+        },
+        "south-pass-gulf": {
+          "role": "boundary",
+          "assumed_psu": 33.5,
+          "chloride_mg_l": 18543.632891422876,
+          "maximum_error": 0.0
+        },
+        "pass-a-loutre-gulf": {
+          "role": "boundary",
+          "assumed_psu": 32.0,
+          "chloride_mg_l": 17713.320970911405,
+          "maximum_error": 0.0
+        },
+        "rigolets-borgne": {
+          "role": "boundary",
+          "assumed_psu": 12.0,
+          "chloride_mg_l": 6642.4953640917765,
+          "maximum_error": 0.0
+        },
+        "atchafalaya-bay": {
+          "role": "boundary",
+          "assumed_psu": 8.0,
+          "chloride_mg_l": 4428.330242727851,
+          "maximum_error": 0.0
+        },
+        "baton-rouge": {
+          "role": "rivers",
+          "assumed_psu": 0.05,
+          "chloride_mg_l": 27.67706401704907,
+          "maximum_error": 0.0
+        },
+        "simmesport": {
+          "role": "rivers",
+          "assumed_psu": 0.05,
+          "chloride_mg_l": 27.67706401704907,
+          "maximum_error": 0.0
+        },
+        "morganza-in": {
+          "role": "rivers",
+          "assumed_psu": 0.05,
+          "chloride_mg_l": 27.67706401704907,
+          "maximum_error": 0.0
+        }
+      }
+    },
+    "humboldt-bay": {
+      "kind": "explicit",
+      "sha256": "912e1b9f247a217dd9451d22f8282610118fd14a1f0ef9a1d91fdf18d2380521",
+      "sources": {
+        "ocean-bar": {
+          "role": "boundary",
+          "assumed_psu": 33.4,
+          "chloride_mg_l": 18488.27876338878,
+          "maximum_error": 0.0
+        },
+        "freshwater-eureka": {
+          "role": "rivers",
+          "assumed_psu": 0.2,
+          "chloride_mg_l": 110.70825606819628,
+          "maximum_error": 0.0
+        },
+        "hookton-slough": {
+          "role": "rivers",
+          "assumed_psu": 0.5,
+          "chloride_mg_l": 276.7706401704907,
+          "maximum_error": 0.0
+        }
+      }
+    },
+    "venice-lagoon": {
+      "kind": "unchanged",
+      "sha256": "58f9d36a80a98b50f59e8c0af3727590c551089be6939b393dadad4f5512307d"
+    }
+  },
+  "measured_fixture_mg_l": [
+    200.0,
+    500.0
+  ],
+  "reference_psu": 35.0000997
+}

@@ -3,15 +3,15 @@
   "title": "Do tidal salt values reach the map in the units the region intended?",
   "date": "2026-12-27",
   "phase": "Whole-system quality assessment",
-  "status": "running",
+  "status": "completed",
   "physics_verdict": "diagnostic",
   "prediction_verdict": "not-evaluated",
   "decision_verdict": "followup",
-  "summary": "Study registered. No result has been selected.",
+  "summary": "Three regions treated fixed salinities as chloride. They displayed nearly fresh water even near the ocean.",
   "question": "Do the regional salt inputs, tidal solver and published salinity agree on units?",
-  "physics": "No physical change proposed.",
-  "prediction": "No gain claimed.",
-  "decision": "Keep current settings while gathering evidence.",
+  "physics": "The writer correctly converted 19,374 mg/L to 35.0001. The error occurred upstream when fixed values such as 33.4 were treated as mg/L.",
+  "prediction": "Tidal input units and present concentrations remain separate questions. This experiment did not score a forecast, fish response, held reading or competitor.",
+  "decision": "Flag earlier tidal salinities in these three regions as unreliable. Test explicit inlet units separately.",
   "method": [
     "Trace all regional salt sources, isolate the existing conversion and verify one already published frame per active tidal network without reading later measurements."
   ],
@@ -19,13 +19,15 @@
     "Input roles and units, conversion checks, published range, timing, file integrity and uncertainty in the intended concentration."
   ],
   "results": [
-    "Study registered. No result has been selected."
+    "Three regions treated fixed salinities as chloride. They displayed nearly fresh water even near the ocean.",
+    "The published maxima were 0.06033 in Humboldt Bay, 0.03180 in the Bosporus and 0.00186 in the Mississippi–Atchafalaya tidal network. These came from one December 27 issue per region.",
+    "The separate Bay–Delta path, two networks without salinity and three chloride-based controls accounted for all six other regions."
   ],
   "limitations": [
-    "Past forecasts and modern source files may describe different versions. Daily angler effort is a separate observation requirement."
+    "The historical measurements and the regional source definitions establish the scale. They do not validate each assumed inlet value."
   ],
   "reproduction": [
-    "Follow the attached protocol on the frozen forecast receipt and the specified model revision. Live data and source availability can change."
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Original driver records stay outside the repository."
   ],
   "evidence": [
     {
@@ -39,6 +41,22 @@
     {
       "label": "Read-only field sampler",
       "path": "tools/validation/network_salt_units_20261227/issued_fields.py"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/network_salt_units_20261227/README.md"
+    },
+    {
+      "label": "Frozen sources",
+      "path": "tools/validation/network_salt_units_20261227/original.json"
+    },
+    {
+      "label": "Audit of nine regions",
+      "path": "tools/validation/network_salt_units_20261227/audit.json"
+    },
+    {
+      "label": "Unit trace",
+      "path": "tools/validation/network_salt_units_20261227/salt_audit.py"
     }
   ],
   "history": [
@@ -49,6 +67,11 @@
     {
       "date": "2026-12-27",
       "note": "Read one issue-time frame per open tidal network at 09:46 UTC. Retained identity and range only. Unit checks pending."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Flag earlier tidal salinities in these three regions as unreliable. Test explicit inlet units separately."
     }
-  ]
+  ],
+  "source_commit": "7f54b23ca960b07977ba0bc4afe02470f05f650f"
 }

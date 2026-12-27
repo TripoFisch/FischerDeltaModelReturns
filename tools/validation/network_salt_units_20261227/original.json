@@ -1,0 +1,253 @@
+{
+  "revision": "7f54b23ca960b07977ba0bc4afe02470f05f650f",
+  "first_revision": "e0c60849c1550f180cc94c6794e9f2ee58848e97",
+  "regions": {
+    "sf-bay-delta": {
+      "kind": "separate"
+    },
+    "columbia": {
+      "sha256": "0b95e6d8747465e6ead72ef7037a43100197cdfc50b813dd0ea30b66bd6b7f4f",
+      "kind": "open",
+      "fixed_or_observed": null
+    },
+    "puget-sound": {
+      "sha256": "9ac5984557177367150121c312c411cdebdfa48a405ad1ab541d9d9dfea82b9e",
+      "kind": "open",
+      "fixed_or_observed": {
+        "cell_m": 500,
+        "dispersion_m": 1800,
+        "boundary": {
+          "port-townsend": {
+            "value": 17150
+          },
+          "deception-outer": {
+            "value": 16900
+          }
+        },
+        "rivers": {
+          "skagit-mount-vernon": {
+            "value": 18
+          },
+          "stillaguamish-top": {
+            "value": 20
+          },
+          "snohomish-top": {
+            "value": 22
+          },
+          "duwamish-renton": {
+            "value": 28
+          },
+          "lake-washington": {
+            "value": 24
+          },
+          "puyallup-top": {
+            "value": 20
+          },
+          "nisqually-top": {
+            "value": 19
+          },
+          "skokomish-top": {
+            "value": 16
+          }
+        }
+      }
+    },
+    "ny-harbor": {
+      "sha256": "40da4bc66453fd09d2ad147bebad98e045032959b06d8c73b8dcc8286af87700",
+      "kind": "open",
+      "fixed_or_observed": null
+    },
+    "rhine-meuse": {
+      "sha256": "69f5821ee0591ab667befc703ce8a715103430929047c926ab8a95864c608ea3",
+      "kind": "open",
+      "fixed_or_observed": {
+        "cell_m": 500,
+        "dispersion_m": 2000,
+        "boundary": {
+          "hoek-van-holland": {
+            "source": "rws",
+            "site": "hoekvanholland"
+          },
+          "haringvliet-sea": {
+            "source": "rws",
+            "site": "hoekvanholland"
+          },
+          "europoort": {
+            "source": "rws",
+            "site": "hoekvanholland"
+          },
+          "vlissingen": {
+            "source": "rws",
+            "site": "hoekvanholland"
+          },
+          "bath": {
+            "source": "rws",
+            "site": "kloosterzande.baalhoek"
+          },
+          "ijmuiden-sea": {
+            "source": "rws",
+            "site": "hoekvanholland"
+          },
+          "katwijk-sea": {
+            "source": "rws",
+            "site": "hoekvanholland"
+          },
+          "den-oever-sea": {
+            "source": "rws",
+            "site": "denoever.waddenzee.voorhaven.kolk"
+          },
+          "kornwerderzand-sea": {
+            "source": "rws",
+            "site": "kornwerderzand.waddenzee.voorhaven.kolk"
+          },
+          "den-helder-sea": {
+            "source": "rws",
+            "site": "denoever.waddenzee.voorhaven.kolk"
+          },
+          "os-roompot-buiten": {
+            "source": "rws",
+            "site": "hoekvanholland"
+          },
+          "grevelingen-sea": {
+            "source": "rws",
+            "site": "hoekvanholland"
+          }
+        },
+        "rivers": {
+          "hagestein": {
+            "value": 107
+          },
+          "gorinchem": {
+            "value": 107
+          },
+          "heusden": {
+            "value": 107
+          },
+          "ketelmeer": {
+            "value": 107
+          }
+        }
+      }
+    },
+    "bosporus": {
+      "sha256": "85b29435c2286f466cdf5351297184f67772354aa9f670b292d5c44e4cd7160d",
+      "kind": "open",
+      "fixed_or_observed": {
+        "dispersion_m": 350.0,
+        "cell_m": 500.0,
+        "boundary": {
+          "black-sea-north": {
+            "value": 17.6
+          },
+          "marmara-south": {
+            "value": 38.5
+          }
+        },
+        "rivers": {
+          "halic-head": {
+            "value": 0.2
+          }
+        }
+      },
+      "same_as_original": true
+    },
+    "mississippi-atchafalaya": {
+      "sha256": "86d6bfd4ed93c20841336c050721c045cecdc16cb08aff7ea19e9bb93781fa78",
+      "kind": "open",
+      "fixed_or_observed": {
+        "dispersion_m": 600.0,
+        "cell_m": 2000.0,
+        "boundary": {
+          "sw-pass-gulf": {
+            "value": 34.0
+          },
+          "south-pass-gulf": {
+            "value": 33.5
+          },
+          "pass-a-loutre-gulf": {
+            "value": 32.0
+          },
+          "rigolets-borgne": {
+            "value": 12.0
+          },
+          "atchafalaya-bay": {
+            "value": 8.0
+          }
+        },
+        "rivers": {
+          "baton-rouge": {
+            "value": 0.05
+          },
+          "simmesport": {
+            "value": 0.05
+          },
+          "morganza-in": {
+            "value": 0.05
+          }
+        }
+      },
+      "same_as_original": false
+    },
+    "humboldt-bay": {
+      "sha256": "7eef43d3f7f8127f1c16d798acb409a38c11399484dacbe0d14312ca22fbc1a4",
+      "kind": "open",
+      "fixed_or_observed": {
+        "dispersion_m": 450.0,
+        "cell_m": 400.0,
+        "boundary": {
+          "ocean-bar": {
+            "value": 33.4
+          }
+        },
+        "rivers": {
+          "freshwater-eureka": {
+            "value": 0.2
+          },
+          "hookton-slough": {
+            "value": 0.5
+          }
+        }
+      },
+      "same_as_original": false
+    },
+    "venice-lagoon": {
+      "sha256": "58f9d36a80a98b50f59e8c0af3727590c551089be6939b393dadad4f5512307d",
+      "kind": "open",
+      "fixed_or_observed": {
+        "cell_m": 400,
+        "dispersion_m": 1200,
+        "boundary": {
+          "lido-treporti-sea": {
+            "value": 20450
+          },
+          "lido-sannicolo-sea": {
+            "value": 20450
+          },
+          "malamocco-sea": {
+            "value": 20500
+          },
+          "chioggia-sea": {
+            "value": 20350
+          }
+        },
+        "rivers": {
+          "palude-cona": {
+            "value": 35
+          },
+          "silone-sile": {
+            "value": 32
+          },
+          "osellino-tessera": {
+            "value": 45
+          },
+          "fusina-naviglio": {
+            "value": 55
+          },
+          "cuori-millecampi": {
+            "value": 65
+          }
+        }
+      }
+    }
+  }
+}

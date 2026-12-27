@@ -12,10 +12,12 @@ manning = 0.024
 top = 5.0
 
 [salt]
+publish_salinity_f32 = true  # preserve 0.0001 psu through the daily file
+# Fixed salinity assumptions. Convert once to chloride on entry to the network.
 dispersion_m = 350.0
 cell_m = 500.0
-boundary = { "black-sea-north" = { value = 17.6 }, "marmara-south" = { value = 38.5 } }
-rivers = { "halic-head" = { value = 0.2 } }
+boundary = { "black-sea-north" = { salinity_psu = 17.6 }, "marmara-south" = { salinity_psu = 38.5 } }
+rivers = { "halic-head" = { salinity_psu = 0.2 } }
 
 [[junctions]]
 id = "black-sea-north"

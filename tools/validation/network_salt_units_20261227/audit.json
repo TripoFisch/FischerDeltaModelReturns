@@ -1,0 +1,346 @@
+{
+  "reference_psu": 35.0000997,
+  "regions": {
+    "sf-bay-delta": {
+      "cycle": "20261227T0815Z",
+      "status": "separate solver"
+    },
+    "columbia": {
+      "cycle": "20261227T0900Z",
+      "status": "no salinity"
+    },
+    "puget-sound": {
+      "cycle": "20261227T0845Z",
+      "status": "sampled",
+      "published": {
+        "n": 32,
+        "low": 0.02902965061366558,
+        "median": 0.13589025661349297,
+        "high": 18.618629455566406
+      },
+      "boundary": {
+        "port-townsend": {
+          "fixed": 17150,
+          "solver_mg_l": 17150.0,
+          "equivalent_psu": 30.982332500000002
+        },
+        "deception-outer": {
+          "fixed": 16900,
+          "solver_mg_l": 16900.0,
+          "equivalent_psu": 30.530695000000005
+        }
+      },
+      "rivers": {
+        "skagit-mount-vernon": {
+          "fixed": 18,
+          "solver_mg_l": 18.0,
+          "equivalent_psu": 0.0325179
+        },
+        "stillaguamish-top": {
+          "fixed": 20,
+          "solver_mg_l": 20.0,
+          "equivalent_psu": 0.036131
+        },
+        "snohomish-top": {
+          "fixed": 22,
+          "solver_mg_l": 22.0,
+          "equivalent_psu": 0.039744100000000004
+        },
+        "duwamish-renton": {
+          "fixed": 28,
+          "solver_mg_l": 28.0,
+          "equivalent_psu": 0.05058340000000001
+        },
+        "lake-washington": {
+          "fixed": 24,
+          "solver_mg_l": 24.0,
+          "equivalent_psu": 0.043357200000000005
+        },
+        "puyallup-top": {
+          "fixed": 20,
+          "solver_mg_l": 20.0,
+          "equivalent_psu": 0.036131
+        },
+        "nisqually-top": {
+          "fixed": 19,
+          "solver_mg_l": 19.0,
+          "equivalent_psu": 0.03432445
+        },
+        "skokomish-top": {
+          "fixed": 16,
+          "solver_mg_l": 16.0,
+          "equivalent_psu": 0.0289048
+        }
+      }
+    },
+    "ny-harbor": {
+      "cycle": "20261227T0815Z",
+      "status": "no salinity"
+    },
+    "rhine-meuse": {
+      "cycle": "20261227T0815Z",
+      "status": "sampled",
+      "published": {
+        "n": 91,
+        "low": 0.04438285157084465,
+        "median": 0.19332674145698547,
+        "high": 24.44623374938965
+      },
+      "boundary": {
+        "hoek-van-holland": {
+          "observed": "chloride",
+          "source": "rws",
+          "site": "hoekvanholland"
+        },
+        "haringvliet-sea": {
+          "observed": "chloride",
+          "source": "rws",
+          "site": "hoekvanholland"
+        },
+        "europoort": {
+          "observed": "chloride",
+          "source": "rws",
+          "site": "hoekvanholland"
+        },
+        "vlissingen": {
+          "observed": "chloride",
+          "source": "rws",
+          "site": "hoekvanholland"
+        },
+        "bath": {
+          "observed": "chloride",
+          "source": "rws",
+          "site": "kloosterzande.baalhoek"
+        },
+        "ijmuiden-sea": {
+          "observed": "chloride",
+          "source": "rws",
+          "site": "hoekvanholland"
+        },
+        "katwijk-sea": {
+          "observed": "chloride",
+          "source": "rws",
+          "site": "hoekvanholland"
+        },
+        "den-oever-sea": {
+          "observed": "chloride",
+          "source": "rws",
+          "site": "denoever.waddenzee.voorhaven.kolk"
+        },
+        "kornwerderzand-sea": {
+          "observed": "chloride",
+          "source": "rws",
+          "site": "kornwerderzand.waddenzee.voorhaven.kolk"
+        },
+        "den-helder-sea": {
+          "observed": "chloride",
+          "source": "rws",
+          "site": "denoever.waddenzee.voorhaven.kolk"
+        },
+        "os-roompot-buiten": {
+          "observed": "chloride",
+          "source": "rws",
+          "site": "hoekvanholland"
+        },
+        "grevelingen-sea": {
+          "observed": "chloride",
+          "source": "rws",
+          "site": "hoekvanholland"
+        }
+      },
+      "rivers": {
+        "hagestein": {
+          "fixed": 107,
+          "solver_mg_l": 107.0,
+          "equivalent_psu": 0.19330085
+        },
+        "gorinchem": {
+          "fixed": 107,
+          "solver_mg_l": 107.0,
+          "equivalent_psu": 0.19330085
+        },
+        "heusden": {
+          "fixed": 107,
+          "solver_mg_l": 107.0,
+          "equivalent_psu": 0.19330085
+        },
+        "ketelmeer": {
+          "fixed": 107,
+          "solver_mg_l": 107.0,
+          "equivalent_psu": 0.19330085
+        }
+      }
+    },
+    "bosporus": {
+      "cycle": "20261227T0900Z",
+      "status": "sampled",
+      "published": {
+        "n": 9,
+        "low": 0.0004132379253860563,
+        "median": 0.03179192543029785,
+        "high": 0.03179527819156647
+      },
+      "boundary": {
+        "black-sea-north": {
+          "fixed": 17.6,
+          "solver_mg_l": 17.6,
+          "equivalent_psu": 0.03179528
+        },
+        "marmara-south": {
+          "fixed": 38.5,
+          "solver_mg_l": 38.5,
+          "equivalent_psu": 0.06955217500000001
+        }
+      },
+      "rivers": {
+        "halic-head": {
+          "fixed": 0.2,
+          "solver_mg_l": 0.2,
+          "equivalent_psu": 0.00036131
+        }
+      }
+    },
+    "mississippi-atchafalaya": {
+      "cycle": "20261227T0815Z.r2",
+      "status": "sampled",
+      "published": {
+        "n": 18,
+        "low": 9.032749949255958e-05,
+        "median": 9.032749949255958e-05,
+        "high": 0.0018615568988025188
+      },
+      "boundary": {
+        "sw-pass-gulf": {
+          "fixed": 34.0,
+          "solver_mg_l": 34.0,
+          "equivalent_psu": 0.061422700000000004
+        },
+        "south-pass-gulf": {
+          "fixed": 33.5,
+          "solver_mg_l": 33.5,
+          "equivalent_psu": 0.06051942500000001
+        },
+        "pass-a-loutre-gulf": {
+          "fixed": 32.0,
+          "solver_mg_l": 32.0,
+          "equivalent_psu": 0.0578096
+        },
+        "rigolets-borgne": {
+          "fixed": 12.0,
+          "solver_mg_l": 12.0,
+          "equivalent_psu": 0.021678600000000003
+        },
+        "atchafalaya-bay": {
+          "fixed": 8.0,
+          "solver_mg_l": 8.0,
+          "equivalent_psu": 0.0144524
+        }
+      },
+      "rivers": {
+        "baton-rouge": {
+          "fixed": 0.05,
+          "solver_mg_l": 0.05,
+          "equivalent_psu": 9.03275e-05
+        },
+        "simmesport": {
+          "fixed": 0.05,
+          "solver_mg_l": 0.05,
+          "equivalent_psu": 9.03275e-05
+        },
+        "morganza-in": {
+          "fixed": 0.05,
+          "solver_mg_l": 0.05,
+          "equivalent_psu": 9.03275e-05
+        }
+      }
+    },
+    "humboldt-bay": {
+      "cycle": "20261227T0845Z",
+      "status": "sampled",
+      "published": {
+        "n": 11,
+        "low": 0.016888407990336418,
+        "median": 0.05281302332878113,
+        "high": 0.06033315509557724
+      },
+      "boundary": {
+        "ocean-bar": {
+          "fixed": 33.4,
+          "solver_mg_l": 33.4,
+          "equivalent_psu": 0.06033877000000001
+        }
+      },
+      "rivers": {
+        "freshwater-eureka": {
+          "fixed": 0.2,
+          "solver_mg_l": 0.2,
+          "equivalent_psu": 0.00036131
+        },
+        "hookton-slough": {
+          "fixed": 0.5,
+          "solver_mg_l": 0.5,
+          "equivalent_psu": 0.000903275
+        }
+      }
+    },
+    "venice-lagoon": {
+      "cycle": "20261227T0900Z",
+      "status": "sampled",
+      "published": {
+        "n": 24,
+        "low": 30.211898803710938,
+        "median": 35.6221981048584,
+        "high": 36.886474609375
+      },
+      "boundary": {
+        "lido-treporti-sea": {
+          "fixed": 20450,
+          "solver_mg_l": 20450.0,
+          "equivalent_psu": 36.9439475
+        },
+        "lido-sannicolo-sea": {
+          "fixed": 20450,
+          "solver_mg_l": 20450.0,
+          "equivalent_psu": 36.9439475
+        },
+        "malamocco-sea": {
+          "fixed": 20500,
+          "solver_mg_l": 20500.0,
+          "equivalent_psu": 37.034275
+        },
+        "chioggia-sea": {
+          "fixed": 20350,
+          "solver_mg_l": 20350.0,
+          "equivalent_psu": 36.763292500000006
+        }
+      },
+      "rivers": {
+        "palude-cona": {
+          "fixed": 35,
+          "solver_mg_l": 35.0,
+          "equivalent_psu": 0.06322925
+        },
+        "silone-sile": {
+          "fixed": 32,
+          "solver_mg_l": 32.0,
+          "equivalent_psu": 0.0578096
+        },
+        "osellino-tessera": {
+          "fixed": 45,
+          "solver_mg_l": 45.0,
+          "equivalent_psu": 0.08129475000000001
+        },
+        "fusina-naviglio": {
+          "fixed": 55,
+          "solver_mg_l": 55.0,
+          "equivalent_psu": 0.09936025000000001
+        },
+        "cuori-millecampi": {
+          "fixed": 65,
+          "solver_mg_l": 65.0,
+          "equivalent_psu": 0.11742575000000001
+        }
+      }
+    }
+  }
+}

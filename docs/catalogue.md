@@ -557,7 +557,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 ## Validation archive / network_salt_units_20261227
 
+- [`tools/validation/network_salt_units_20261227/README.md`](../tools/validation/network_salt_units_20261227/README.md)
+- [`tools/validation/network_salt_units_20261227/conversion.md`](../tools/validation/network_salt_units_20261227/conversion.md)
+- [`tools/validation/network_salt_units_20261227/precision.md`](../tools/validation/network_salt_units_20261227/precision.md)
 - [`tools/validation/network_salt_units_20261227/protocol.md`](../tools/validation/network_salt_units_20261227/protocol.md)
+- [`tools/validation/network_salt_units_20261227/replay.md`](../tools/validation/network_salt_units_20261227/replay.md)
 
 ## Validation archive / newberg_portability_20261227
 

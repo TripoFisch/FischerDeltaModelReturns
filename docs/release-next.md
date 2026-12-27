@@ -22,6 +22,17 @@ checks actual predictions over days 1–14. The [reconstruction audit](quality/e
 lists the experiments, evidence and open questions. All changes here retain
 the 2.1.1 release label. They do not rewrite the release archive.
 
+## December 27, 2026 · tidal salinity correction
+
+The [nine-region audit and paired tests](../tools/validation/network_salt_units_20261227/README.md)
+identified incorrect salt units in Humboldt Bay, the Bosporus and the
+Mississippi–Atchafalaya network. Earlier tidal salinities there were
+much too low and are unreliable for habitat analysis. The correction
+converts fixed salinities to chloride on entry and retains 32-bit
+salinity in those three map files. It reproduced the same flows and
+depths on the historical drivers. The assumed inlet values still need
+checks against measurements. Previous issues remain archived as sent.
+
 ## Archived planning notes for 2.0
 
 These notes describe development before the [2.0.0 release](release-2.0.0.md).

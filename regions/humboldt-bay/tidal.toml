@@ -12,10 +12,12 @@ manning = 0.024
 top = 6.0
 
 [salt]
+publish_salinity_f32 = true  # preserve 0.0001 psu through the daily file
+# Fixed salinity assumptions. Convert once to chloride on entry to the network.
 dispersion_m = 450.0
 cell_m = 400.0
-boundary = { "ocean-bar" = { value = 33.4 } }
-rivers = { "freshwater-eureka" = { value = 0.2 }, "hookton-slough" = { value = 0.5 } }
+boundary = { "ocean-bar" = { salinity_psu = 33.4 } }
+rivers = { "freshwater-eureka" = { salinity_psu = 0.2 }, "hookton-slough" = { salinity_psu = 0.5 } }
 
 [[junctions]]
 id = "ocean-bar"

@@ -121,27 +121,27 @@ Every number the model is set with: in each region's settings and among the mode
 | [10](../regions/bosporus/tidal.toml#L10) | `network`<br>`theta` | `0.6` |  |
 | [11](../regions/bosporus/tidal.toml#L11) | `network`<br>`manning` | `0.024` |  |
 | [12](../regions/bosporus/tidal.toml#L12) | `network`<br>`top` | `5.0` |  |
-| [15](../regions/bosporus/tidal.toml#L15) | `salt`<br>`dispersion_m` | `350.0` |  |
-| [16](../regions/bosporus/tidal.toml#L16) | `salt`<br>`cell_m` | `500.0` |  |
-| [17](../regions/bosporus/tidal.toml#L17) | `salt`<br>`boundary.black-sea-north.value` | `17.6` |  |
-| [17](../regions/bosporus/tidal.toml#L17) | `salt`<br>`boundary.marmara-south.value` | `38.5` |  |
-| [18](../regions/bosporus/tidal.toml#L18) | `salt`<br>`rivers.halic-head.value` | `0.2` |  |
-| [60](../regions/bosporus/tidal.toml#L60) | `junctions[8]`<br>`inflow.catchment.area_km2` | `120.0` |  |
-| [60](../regions/bosporus/tidal.toml#L60) | `junctions[8]`<br>`inflow.catchment.cn_avg` | `85.0` |  |
-| [60](../regions/bosporus/tidal.toml#L60) | `junctions[8]`<br>`inflow.catchment.lag_h` | `4.0` |  |
-| [60](../regions/bosporus/tidal.toml#L60) | `junctions[8]`<br>`inflow.catchment.baseflow_m3_s` | `3.2` |  |
-| [75](../regions/bosporus/tidal.toml#L75) | `channels[1]`<br>`display_width_m` | `1700` |  |
-| [83](../regions/bosporus/tidal.toml#L83) | `channels[2]`<br>`display_width_m` | `1450` |  |
-| [91](../regions/bosporus/tidal.toml#L91) | `channels[3]`<br>`display_width_m` | `1350` |  |
-| [99](../regions/bosporus/tidal.toml#L99) | `channels[4]`<br>`display_width_m` | `720` |  |
-| [107](../regions/bosporus/tidal.toml#L107) | `channels[5]`<br>`display_width_m` | `880` |  |
-| [115](../regions/bosporus/tidal.toml#L115) | `channels[6]`<br>`display_width_m` | `1300` |  |
-| [123](../regions/bosporus/tidal.toml#L123) | `channels[7]`<br>`display_width_m` | `1500` |  |
-| [131](../regions/bosporus/tidal.toml#L131) | `channels[8]`<br>`display_width_m` | `380` |  |
-| [139](../regions/bosporus/tidal.toml#L139) | `channels[9]`<br>`display_width_m` | `420` |  |
-| [150](../regions/bosporus/tidal.toml#L150) | `pools[1]`<br>`area_m2` | `6500000` |  |
-| [151](../regions/bosporus/tidal.toml#L151) | `pools[1]`<br>`bed` | `-14.0` |  |
-| [152](../regions/bosporus/tidal.toml#L152) | `pools[1]`<br>`opening_m2` | `8500` |  |
+| [17](../regions/bosporus/tidal.toml#L17) | `salt`<br>`dispersion_m` | `350.0` | Fixed salinity assumptions. Convert once to chloride on entry to the network. |
+| [18](../regions/bosporus/tidal.toml#L18) | `salt`<br>`cell_m` | `500.0` | Fixed salinity assumptions. Convert once to chloride on entry to the network. |
+| [19](../regions/bosporus/tidal.toml#L19) | `salt`<br>`boundary.black-sea-north.salinity_psu` | `17.6` | Fixed salinity assumptions. Convert once to chloride on entry to the network. |
+| [19](../regions/bosporus/tidal.toml#L19) | `salt`<br>`boundary.marmara-south.salinity_psu` | `38.5` | Fixed salinity assumptions. Convert once to chloride on entry to the network. |
+| [20](../regions/bosporus/tidal.toml#L20) | `salt`<br>`rivers.halic-head.salinity_psu` | `0.2` | Fixed salinity assumptions. Convert once to chloride on entry to the network. |
+| [62](../regions/bosporus/tidal.toml#L62) | `junctions[8]`<br>`inflow.catchment.area_km2` | `120.0` |  |
+| [62](../regions/bosporus/tidal.toml#L62) | `junctions[8]`<br>`inflow.catchment.cn_avg` | `85.0` |  |
+| [62](../regions/bosporus/tidal.toml#L62) | `junctions[8]`<br>`inflow.catchment.lag_h` | `4.0` |  |
+| [62](../regions/bosporus/tidal.toml#L62) | `junctions[8]`<br>`inflow.catchment.baseflow_m3_s` | `3.2` |  |
+| [77](../regions/bosporus/tidal.toml#L77) | `channels[1]`<br>`display_width_m` | `1700` |  |
+| [85](../regions/bosporus/tidal.toml#L85) | `channels[2]`<br>`display_width_m` | `1450` |  |
+| [93](../regions/bosporus/tidal.toml#L93) | `channels[3]`<br>`display_width_m` | `1350` |  |
+| [101](../regions/bosporus/tidal.toml#L101) | `channels[4]`<br>`display_width_m` | `720` |  |
+| [109](../regions/bosporus/tidal.toml#L109) | `channels[5]`<br>`display_width_m` | `880` |  |
+| [117](../regions/bosporus/tidal.toml#L117) | `channels[6]`<br>`display_width_m` | `1300` |  |
+| [125](../regions/bosporus/tidal.toml#L125) | `channels[7]`<br>`display_width_m` | `1500` |  |
+| [133](../regions/bosporus/tidal.toml#L133) | `channels[8]`<br>`display_width_m` | `380` |  |
+| [141](../regions/bosporus/tidal.toml#L141) | `channels[9]`<br>`display_width_m` | `420` |  |
+| [152](../regions/bosporus/tidal.toml#L152) | `pools[1]`<br>`area_m2` | `6500000` |  |
+| [153](../regions/bosporus/tidal.toml#L153) | `pools[1]`<br>`bed` | `-14.0` |  |
+| [154](../regions/bosporus/tidal.toml#L154) | `pools[1]`<br>`opening_m2` | `8500` |  |
 
 ## Region columbia
 
@@ -723,31 +723,31 @@ Every number the model is set with: in each region's settings and among the mode
 | [10](../regions/humboldt-bay/tidal.toml#L10) | `network`<br>`theta` | `0.6` |  |
 | [11](../regions/humboldt-bay/tidal.toml#L11) | `network`<br>`manning` | `0.024` |  |
 | [12](../regions/humboldt-bay/tidal.toml#L12) | `network`<br>`top` | `6.0` |  |
-| [15](../regions/humboldt-bay/tidal.toml#L15) | `salt`<br>`dispersion_m` | `450.0` |  |
-| [16](../regions/humboldt-bay/tidal.toml#L16) | `salt`<br>`cell_m` | `400.0` |  |
-| [17](../regions/humboldt-bay/tidal.toml#L17) | `salt`<br>`boundary.ocean-bar.value` | `33.4` |  |
-| [18](../regions/humboldt-bay/tidal.toml#L18) | `salt`<br>`rivers.freshwater-eureka.value` | `0.2` |  |
-| [18](../regions/humboldt-bay/tidal.toml#L18) | `salt`<br>`rivers.hookton-slough.value` | `0.5` |  |
-| [61](../regions/humboldt-bay/tidal.toml#L61) | `junctions[8]`<br>`inflow.scale` | `0.02` |  |
-| [77](../regions/humboldt-bay/tidal.toml#L77) | `junctions[11]`<br>`inflow.scale` | `0.008` |  |
-| [81](../regions/humboldt-bay/tidal.toml#L81) | `channels[1]`<br>`display_width_m` | `450` |  |
-| [89](../regions/humboldt-bay/tidal.toml#L89) | `channels[2]`<br>`display_width_m` | `400` |  |
-| [97](../regions/humboldt-bay/tidal.toml#L97) | `channels[3]`<br>`display_width_m` | `380` |  |
-| [105](../regions/humboldt-bay/tidal.toml#L105) | `channels[4]`<br>`display_width_m` | `280` |  |
-| [113](../regions/humboldt-bay/tidal.toml#L113) | `channels[5]`<br>`display_width_m` | `240` |  |
-| [121](../regions/humboldt-bay/tidal.toml#L121) | `channels[6]`<br>`display_width_m` | `900` |  |
-| [129](../regions/humboldt-bay/tidal.toml#L129) | `channels[7]`<br>`display_width_m` | `220` |  |
-| [137](../regions/humboldt-bay/tidal.toml#L137) | `channels[8]`<br>`display_width_m` | `200` |  |
-| [145](../regions/humboldt-bay/tidal.toml#L145) | `channels[9]`<br>`display_width_m` | `460` |  |
-| [153](../regions/humboldt-bay/tidal.toml#L153) | `channels[10]`<br>`display_width_m` | `780` |  |
-| [161](../regions/humboldt-bay/tidal.toml#L161) | `channels[11]`<br>`display_width_m` | `260` |  |
-| [172](../regions/humboldt-bay/tidal.toml#L172) | `pools[1]`<br>`area_m2` | `38000000` |  |
-| [173](../regions/humboldt-bay/tidal.toml#L173) | `pools[1]`<br>`bed` | `-1.8` |  |
-| [174](../regions/humboldt-bay/tidal.toml#L174) | `pools[1]`<br>`opening_m2` | `6500` |  |
-| [181](../regions/humboldt-bay/tidal.toml#L181) | `pools[2]`<br>`area_m2` | `17000000` |  |
-| [182](../regions/humboldt-bay/tidal.toml#L182) | `pools[2]`<br>`bed` | `-1.9` |  |
-| [183](../regions/humboldt-bay/tidal.toml#L183) | `pools[2]`<br>`opening_m2` | `4200` |  |
-| [189](../regions/humboldt-bay/tidal.toml#L189) | `stations[1]`<br>`off_m` | `1500` |  |
+| [17](../regions/humboldt-bay/tidal.toml#L17) | `salt`<br>`dispersion_m` | `450.0` | Fixed salinity assumptions. Convert once to chloride on entry to the network. |
+| [18](../regions/humboldt-bay/tidal.toml#L18) | `salt`<br>`cell_m` | `400.0` | Fixed salinity assumptions. Convert once to chloride on entry to the network. |
+| [19](../regions/humboldt-bay/tidal.toml#L19) | `salt`<br>`boundary.ocean-bar.salinity_psu` | `33.4` | Fixed salinity assumptions. Convert once to chloride on entry to the network. |
+| [20](../regions/humboldt-bay/tidal.toml#L20) | `salt`<br>`rivers.freshwater-eureka.salinity_psu` | `0.2` | Fixed salinity assumptions. Convert once to chloride on entry to the network. |
+| [20](../regions/humboldt-bay/tidal.toml#L20) | `salt`<br>`rivers.hookton-slough.salinity_psu` | `0.5` | Fixed salinity assumptions. Convert once to chloride on entry to the network. |
+| [63](../regions/humboldt-bay/tidal.toml#L63) | `junctions[8]`<br>`inflow.scale` | `0.02` |  |
+| [79](../regions/humboldt-bay/tidal.toml#L79) | `junctions[11]`<br>`inflow.scale` | `0.008` |  |
+| [83](../regions/humboldt-bay/tidal.toml#L83) | `channels[1]`<br>`display_width_m` | `450` |  |
+| [91](../regions/humboldt-bay/tidal.toml#L91) | `channels[2]`<br>`display_width_m` | `400` |  |
+| [99](../regions/humboldt-bay/tidal.toml#L99) | `channels[3]`<br>`display_width_m` | `380` |  |
+| [107](../regions/humboldt-bay/tidal.toml#L107) | `channels[4]`<br>`display_width_m` | `280` |  |
+| [115](../regions/humboldt-bay/tidal.toml#L115) | `channels[5]`<br>`display_width_m` | `240` |  |
+| [123](../regions/humboldt-bay/tidal.toml#L123) | `channels[6]`<br>`display_width_m` | `900` |  |
+| [131](../regions/humboldt-bay/tidal.toml#L131) | `channels[7]`<br>`display_width_m` | `220` |  |
+| [139](../regions/humboldt-bay/tidal.toml#L139) | `channels[8]`<br>`display_width_m` | `200` |  |
+| [147](../regions/humboldt-bay/tidal.toml#L147) | `channels[9]`<br>`display_width_m` | `460` |  |
+| [155](../regions/humboldt-bay/tidal.toml#L155) | `channels[10]`<br>`display_width_m` | `780` |  |
+| [163](../regions/humboldt-bay/tidal.toml#L163) | `channels[11]`<br>`display_width_m` | `260` |  |
+| [174](../regions/humboldt-bay/tidal.toml#L174) | `pools[1]`<br>`area_m2` | `38000000` |  |
+| [175](../regions/humboldt-bay/tidal.toml#L175) | `pools[1]`<br>`bed` | `-1.8` |  |
+| [176](../regions/humboldt-bay/tidal.toml#L176) | `pools[1]`<br>`opening_m2` | `6500` |  |
+| [183](../regions/humboldt-bay/tidal.toml#L183) | `pools[2]`<br>`area_m2` | `17000000` |  |
+| [184](../regions/humboldt-bay/tidal.toml#L184) | `pools[2]`<br>`bed` | `-1.9` |  |
+| [185](../regions/humboldt-bay/tidal.toml#L185) | `pools[2]`<br>`opening_m2` | `4200` |  |
+| [191](../regions/humboldt-bay/tidal.toml#L191) | `stations[1]`<br>`off_m` | `1500` |  |
 
 ## Region mississippi-atchafalaya
 
@@ -840,52 +840,52 @@ Every number the model is set with: in each region's settings and among the mode
 | [10](../regions/mississippi-atchafalaya/tidal.toml#L10) | `network`<br>`theta` | `0.6` |  |
 | [11](../regions/mississippi-atchafalaya/tidal.toml#L11) | `network`<br>`manning` | `0.025` |  |
 | [12](../regions/mississippi-atchafalaya/tidal.toml#L12) | `network`<br>`top` | `14.0` |  |
-| [18](../regions/mississippi-atchafalaya/tidal.toml#L18) | `salt`<br>`dispersion_m` | `600.0` |  |
-| [19](../regions/mississippi-atchafalaya/tidal.toml#L19) | `salt`<br>`cell_m` | `2000.0` |  |
-| [20](../regions/mississippi-atchafalaya/tidal.toml#L20) | `salt`<br>`boundary.sw-pass-gulf.value` | `34.0` |  |
-| [20](../regions/mississippi-atchafalaya/tidal.toml#L20) | `salt`<br>`boundary.south-pass-gulf.value` | `33.5` |  |
-| [20](../regions/mississippi-atchafalaya/tidal.toml#L20) | `salt`<br>`boundary.pass-a-loutre-gulf.value` | `32.0` |  |
-| [20](../regions/mississippi-atchafalaya/tidal.toml#L20) | `salt`<br>`boundary.rigolets-borgne.value` | `12.0` |  |
-| [20](../regions/mississippi-atchafalaya/tidal.toml#L20) | `salt`<br>`boundary.atchafalaya-bay.value` | `8.0` |  |
-| [21](../regions/mississippi-atchafalaya/tidal.toml#L21) | `salt`<br>`rivers.baton-rouge.value` | `0.05` |  |
-| [21](../regions/mississippi-atchafalaya/tidal.toml#L21) | `salt`<br>`rivers.simmesport.value` | `0.05` |  |
-| [21](../regions/mississippi-atchafalaya/tidal.toml#L21) | `salt`<br>`rivers.morganza-in.value` | `0.05` |  |
-| [98](../regions/mississippi-atchafalaya/tidal.toml#L98) | `junctions[14]`<br>`diversion.lag_h` | `24` | Upstream of the Baton Rouge boundary, so this enters the basin only. USACE 2011 opening record. No inferred operation outside the record. |
-| [130](../regions/mississippi-atchafalaya/tidal.toml#L130) | `channels[1]`<br>`display_width_m` | `820` |  |
-| [138](../regions/mississippi-atchafalaya/tidal.toml#L138) | `channels[2]`<br>`display_width_m` | `800` |  |
-| [146](../regions/mississippi-atchafalaya/tidal.toml#L146) | `channels[3]`<br>`display_width_m` | `780` |  |
-| [154](../regions/mississippi-atchafalaya/tidal.toml#L154) | `channels[4]`<br>`display_width_m` | `760` |  |
-| [162](../regions/mississippi-atchafalaya/tidal.toml#L162) | `channels[5]`<br>`display_width_m` | `740` |  |
-| [170](../regions/mississippi-atchafalaya/tidal.toml#L170) | `channels[6]`<br>`display_width_m` | `380` |  |
-| [178](../regions/mississippi-atchafalaya/tidal.toml#L178) | `channels[7]`<br>`display_width_m` | `280` |  |
-| [186](../regions/mississippi-atchafalaya/tidal.toml#L186) | `channels[8]`<br>`display_width_m` | `320` |  |
+| [20](../regions/mississippi-atchafalaya/tidal.toml#L20) | `salt`<br>`dispersion_m` | `600.0` | Fixed salinity assumptions. Convert once to chloride on entry to the network. |
+| [21](../regions/mississippi-atchafalaya/tidal.toml#L21) | `salt`<br>`cell_m` | `2000.0` | Fixed salinity assumptions. Convert once to chloride on entry to the network. |
+| [22](../regions/mississippi-atchafalaya/tidal.toml#L22) | `salt`<br>`boundary.sw-pass-gulf.salinity_psu` | `34.0` | Fixed salinity assumptions. Convert once to chloride on entry to the network. |
+| [22](../regions/mississippi-atchafalaya/tidal.toml#L22) | `salt`<br>`boundary.south-pass-gulf.salinity_psu` | `33.5` | Fixed salinity assumptions. Convert once to chloride on entry to the network. |
+| [22](../regions/mississippi-atchafalaya/tidal.toml#L22) | `salt`<br>`boundary.pass-a-loutre-gulf.salinity_psu` | `32.0` | Fixed salinity assumptions. Convert once to chloride on entry to the network. |
+| [22](../regions/mississippi-atchafalaya/tidal.toml#L22) | `salt`<br>`boundary.rigolets-borgne.salinity_psu` | `12.0` | Fixed salinity assumptions. Convert once to chloride on entry to the network. |
+| [22](../regions/mississippi-atchafalaya/tidal.toml#L22) | `salt`<br>`boundary.atchafalaya-bay.salinity_psu` | `8.0` | Fixed salinity assumptions. Convert once to chloride on entry to the network. |
+| [23](../regions/mississippi-atchafalaya/tidal.toml#L23) | `salt`<br>`rivers.baton-rouge.salinity_psu` | `0.05` | Fixed salinity assumptions. Convert once to chloride on entry to the network. |
+| [23](../regions/mississippi-atchafalaya/tidal.toml#L23) | `salt`<br>`rivers.simmesport.salinity_psu` | `0.05` | Fixed salinity assumptions. Convert once to chloride on entry to the network. |
+| [23](../regions/mississippi-atchafalaya/tidal.toml#L23) | `salt`<br>`rivers.morganza-in.salinity_psu` | `0.05` | Fixed salinity assumptions. Convert once to chloride on entry to the network. |
+| [100](../regions/mississippi-atchafalaya/tidal.toml#L100) | `junctions[14]`<br>`diversion.lag_h` | `24` | Upstream of the Baton Rouge boundary, so this enters the basin only. USACE 2011 opening record. No inferred operation outside the record. |
+| [132](../regions/mississippi-atchafalaya/tidal.toml#L132) | `channels[1]`<br>`display_width_m` | `820` |  |
+| [140](../regions/mississippi-atchafalaya/tidal.toml#L140) | `channels[2]`<br>`display_width_m` | `800` |  |
+| [148](../regions/mississippi-atchafalaya/tidal.toml#L148) | `channels[3]`<br>`display_width_m` | `780` |  |
+| [156](../regions/mississippi-atchafalaya/tidal.toml#L156) | `channels[4]`<br>`display_width_m` | `760` |  |
+| [164](../regions/mississippi-atchafalaya/tidal.toml#L164) | `channels[5]`<br>`display_width_m` | `740` |  |
+| [172](../regions/mississippi-atchafalaya/tidal.toml#L172) | `channels[6]`<br>`display_width_m` | `380` |  |
+| [180](../regions/mississippi-atchafalaya/tidal.toml#L180) | `channels[7]`<br>`display_width_m` | `280` |  |
+| [188](../regions/mississippi-atchafalaya/tidal.toml#L188) | `channels[8]`<br>`display_width_m` | `320` |  |
 | | **`gates[1]`** | | The control structure is closed in ordinary operation. Do not assume an opening based on river level. Supply dated bay fractions for documented flood operations. https://www.mvn.usace.army.mil/About/Projects/Mississippi-River/Bonnet-Carre-Spillway-Overview/Historic-Operation-of-Bonnet-Carre/ |
-| [200](../regions/mississippi-atchafalaya/tidal.toml#L200) | `gates[1]`<br>`width_m` | `1600.0` |  |
-| [201](../regions/mississippi-atchafalaya/tidal.toml#L201) | `gates[1]`<br>`sill` | `-4.5` |  |
-| [202](../regions/mississippi-atchafalaya/tidal.toml#L202) | `gates[1]`<br>`coef` | `0.65` |  |
-| [207](../regions/mississippi-atchafalaya/tidal.toml#L207) | `channels[9]`<br>`display_width_m` | `2400` |  |
-| [215](../regions/mississippi-atchafalaya/tidal.toml#L215) | `channels[10]`<br>`display_width_m` | `850` |  |
-| [223](../regions/mississippi-atchafalaya/tidal.toml#L223) | `channels[11]`<br>`display_width_m` | `540` |  |
-| [231](../regions/mississippi-atchafalaya/tidal.toml#L231) | `channels[12]`<br>`display_width_m` | `1200` |  |
-| [239](../regions/mississippi-atchafalaya/tidal.toml#L239) | `channels[13]`<br>`display_width_m` | `1100` |  |
+| [202](../regions/mississippi-atchafalaya/tidal.toml#L202) | `gates[1]`<br>`width_m` | `1600.0` |  |
+| [203](../regions/mississippi-atchafalaya/tidal.toml#L203) | `gates[1]`<br>`sill` | `-4.5` |  |
+| [204](../regions/mississippi-atchafalaya/tidal.toml#L204) | `gates[1]`<br>`coef` | `0.65` |  |
+| [209](../regions/mississippi-atchafalaya/tidal.toml#L209) | `channels[9]`<br>`display_width_m` | `2400` |  |
+| [217](../regions/mississippi-atchafalaya/tidal.toml#L217) | `channels[10]`<br>`display_width_m` | `850` |  |
+| [225](../regions/mississippi-atchafalaya/tidal.toml#L225) | `channels[11]`<br>`display_width_m` | `540` |  |
+| [233](../regions/mississippi-atchafalaya/tidal.toml#L233) | `channels[12]`<br>`display_width_m` | `1200` |  |
+| [241](../regions/mississippi-atchafalaya/tidal.toml#L241) | `channels[13]`<br>`display_width_m` | `1100` |  |
 | | **`channels[14]`** | | This reach and wax-to-bay share the survey section at Calumet. See tools/validation/scorecard_20261225/twentyfirst for the taper and tests. |
-| [249](../regions/mississippi-atchafalaya/tidal.toml#L249) | `channels[14]`<br>`display_width_m` | `320` |  |
-| [257](../regions/mississippi-atchafalaya/tidal.toml#L257) | `channels[15]`<br>`display_width_m` | `460` |  |
-| [265](../regions/mississippi-atchafalaya/tidal.toml#L265) | `channels[16]`<br>`display_width_m` | `550` |  |
-| [273](../regions/mississippi-atchafalaya/tidal.toml#L273) | `channels[17]`<br>`display_width_m` | `620` |  |
-| [284](../regions/mississippi-atchafalaya/tidal.toml#L284) | `pools[1]`<br>`area_m2` | `1630000000` |  |
-| [285](../regions/mississippi-atchafalaya/tidal.toml#L285) | `pools[1]`<br>`bed` | `-3.7` |  |
-| [286](../regions/mississippi-atchafalaya/tidal.toml#L286) | `pools[1]`<br>`opening_m2` | `45000` |  |
-| [293](../regions/mississippi-atchafalaya/tidal.toml#L293) | `pools[2]`<br>`area_m2` | `320000000` |  |
-| [294](../regions/mississippi-atchafalaya/tidal.toml#L294) | `pools[2]`<br>`bed` | `-1.8` |  |
-| [295](../regions/mississippi-atchafalaya/tidal.toml#L295) | `pools[2]`<br>`opening_m2` | `22000` |  |
-| [301](../regions/mississippi-atchafalaya/tidal.toml#L301) | `stations[1]`<br>`off_m` | `4000` |  |
-| [308](../regions/mississippi-atchafalaya/tidal.toml#L308) | `stations[2]`<br>`off_m` | `4000` |  |
-| [315](../regions/mississippi-atchafalaya/tidal.toml#L315) | `stations[3]`<br>`off_m` | `4000` |  |
-| [322](../regions/mississippi-atchafalaya/tidal.toml#L322) | `stations[4]`<br>`off_m` | `4000` |  |
-| [329](../regions/mississippi-atchafalaya/tidal.toml#L329) | `stations[5]`<br>`off_m` | `4000` |  |
-| [336](../regions/mississippi-atchafalaya/tidal.toml#L336) | `stations[6]`<br>`off_m` | `4000` |  |
-| [343](../regions/mississippi-atchafalaya/tidal.toml#L343) | `stations[7]`<br>`off_m` | `4000` |  |
+| [251](../regions/mississippi-atchafalaya/tidal.toml#L251) | `channels[14]`<br>`display_width_m` | `320` |  |
+| [259](../regions/mississippi-atchafalaya/tidal.toml#L259) | `channels[15]`<br>`display_width_m` | `460` |  |
+| [267](../regions/mississippi-atchafalaya/tidal.toml#L267) | `channels[16]`<br>`display_width_m` | `550` |  |
+| [275](../regions/mississippi-atchafalaya/tidal.toml#L275) | `channels[17]`<br>`display_width_m` | `620` |  |
+| [286](../regions/mississippi-atchafalaya/tidal.toml#L286) | `pools[1]`<br>`area_m2` | `1630000000` |  |
+| [287](../regions/mississippi-atchafalaya/tidal.toml#L287) | `pools[1]`<br>`bed` | `-3.7` |  |
+| [288](../regions/mississippi-atchafalaya/tidal.toml#L288) | `pools[1]`<br>`opening_m2` | `45000` |  |
+| [295](../regions/mississippi-atchafalaya/tidal.toml#L295) | `pools[2]`<br>`area_m2` | `320000000` |  |
+| [296](../regions/mississippi-atchafalaya/tidal.toml#L296) | `pools[2]`<br>`bed` | `-1.8` |  |
+| [297](../regions/mississippi-atchafalaya/tidal.toml#L297) | `pools[2]`<br>`opening_m2` | `22000` |  |
+| [303](../regions/mississippi-atchafalaya/tidal.toml#L303) | `stations[1]`<br>`off_m` | `4000` |  |
+| [310](../regions/mississippi-atchafalaya/tidal.toml#L310) | `stations[2]`<br>`off_m` | `4000` |  |
+| [317](../regions/mississippi-atchafalaya/tidal.toml#L317) | `stations[3]`<br>`off_m` | `4000` |  |
+| [324](../regions/mississippi-atchafalaya/tidal.toml#L324) | `stations[4]`<br>`off_m` | `4000` |  |
+| [331](../regions/mississippi-atchafalaya/tidal.toml#L331) | `stations[5]`<br>`off_m` | `4000` |  |
+| [338](../regions/mississippi-atchafalaya/tidal.toml#L338) | `stations[6]`<br>`off_m` | `4000` |  |
+| [345](../regions/mississippi-atchafalaya/tidal.toml#L345) | `stations[7]`<br>`off_m` | `4000` |  |
 
 ## Region ny-harbor
 
@@ -4058,11 +4058,10 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_runner/network_build.py:80](../python/fdmr_runner/network_build.py#L80) | `LEVELS` | `24` | rows in a section's table (FDMR's choice: rows every 0.5-1.5 m over a channel's depth) |
 | [python/fdmr_runner/network_build.py:81](../python/fdmr_runner/network_build.py#L81) | `OVERBANK_MAX_M` | `12.0` | maximum elevation band above bankfull `top` sampled for canyon/floodplain `Profile(z)`, m (#295) |
 | [python/fdmr_runner/network_build.py:82](../python/fdmr_runner/network_build.py#L82) | `OVERBANK_LEVELS` | `13` | rows in an overbank `Profile(z)` table from `top` to `top + OVERBANK_MAX_M` (#295) |
-| [python/fdmr_runner/network_run.py:63](../python/fdmr_runner/network_run.py#L63) | `STEP_S` | `900` | published every 15 minutes, as the Delta's network (FDMR's choice) |
-| [python/fdmr_runner/network_run.py:64](../python/fdmr_runner/network_run.py#L64) | `DAY` | `86_400` | unit: seconds in a day |
-| [python/fdmr_runner/network_run.py:65](../python/fdmr_runner/network_run.py#L65) | `DAYS_BACK` | `14` |  |
-| [python/fdmr_runner/network_run.py:68](../python/fdmr_runner/network_run.py#L68) | `CHECK_DAYS` | `7` | each run is checked against the stations over its last week (FDMR's choice: tools/validation/rhine_meuse_tidal judges fortnights) |
-| [python/fdmr_runner/network_run.py:69](../python/fdmr_runner/network_run.py#L69) | `KNUDSEN` | `1.80655` | salinity per chlorinity, both g/kg (Wooster, Lee and Dietrich 1969, [wooster1969](references.md#wooster1969)) |
+| [python/fdmr_runner/network_run.py:64](../python/fdmr_runner/network_run.py#L64) | `STEP_S` | `900` | published every 15 minutes, as the Delta's network (FDMR's choice) |
+| [python/fdmr_runner/network_run.py:65](../python/fdmr_runner/network_run.py#L65) | `DAY` | `86_400` | unit: seconds in a day |
+| [python/fdmr_runner/network_run.py:66](../python/fdmr_runner/network_run.py#L66) | `DAYS_BACK` | `14` |  |
+| [python/fdmr_runner/network_run.py:69](../python/fdmr_runner/network_run.py#L69) | `CHECK_DAYS` | `7` | each run is checked against the stations over its last week (FDMR's choice: tools/validation/rhine_meuse_tidal judges fortnights) |
 | [python/fdmr_runner/network_run.py:85](../python/fdmr_runner/network_run.py#L85) | `BESIDE_GAP_S` | `1800` | a reading is scored beside another model only where that model's levels lie at most this far apart round it |
 | [python/fdmr_runner/nightly.py:48](../python/fdmr_runner/nightly.py#L48) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_runner/nightly.py:49](../python/fdmr_runner/nightly.py#L49) | `KEEP_LOGS` | `120` | nightly review logs kept: the last 120 nights |
@@ -4199,6 +4198,7 @@ Every number the model is set with: in each region's settings and among the mode
 | [python/fdmr_plugins/open_network/diversion.py:9](../python/fdmr_plugins/open_network/diversion.py#L9) | `CFS` | `0.3048**3` | cubic metres per cubic foot, from the exact international foot |
 | [python/fdmr_plugins/open_network/rules.py:37](../python/fdmr_plugins/open_network/rules.py#L37) | `WEIR` | `0` | rectangular weir or submerged-orifice device shape in fdmr_math::saint_venant::Gate (FDMR's choice) |
 | [python/fdmr_plugins/open_network/rules.py:38](../python/fdmr_plugins/open_network/rules.py#L38) | `PIPE` | `1` | circular pipe culvert device shape in fdmr_math::saint_venant::Gate (FDMR's choice) |
+| [python/fdmr_plugins/open_network/salt.py:44](../python/fdmr_plugins/open_network/salt.py#L44) | `KNUDSEN` | `1.80655` | The same approximation is used when publishing salinity from mg/L of chloride. Keep the two directions together so a boundary round-trips. salinity per chlorinity, both g/kg (Wooster, Lee and Dietrich 1969, [wooster1969](references.md#wooster1969)) |
 | [python/fdmr_plugins/river_routing/calibration.py:30](../python/fdmr_plugins/river_routing/calibration.py#L30) | `DAY` | `86_400` | unit: seconds in a day |
 | [python/fdmr_plugins/river_routing/calibration.py:31](../python/fdmr_plugins/river_routing/calibration.py#L31) | `SCALE_LIMITS` | `(0.3, 3.0)` | a correction outside this says the data is wrong, not the river |
 | [python/fdmr_plugins/river_routing/calibration.py:32](../python/fdmr_plugins/river_routing/calibration.py#L32) | `MAX_SPREAD` | `0.4` | the middle half of the events must lie within this fraction of their median |

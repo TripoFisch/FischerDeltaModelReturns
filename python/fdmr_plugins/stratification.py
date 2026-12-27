@@ -280,7 +280,8 @@ def check(times, q, area, width, salinity, names: list[str], ups: list, downs: l
     return ri, out
 
 
-def add_to_days(pub: Path, reach: str, days: list[str], ri: np.ndarray, times: np.ndarray) -> None:
+def add_to_days(pub: Path, reach: str, days: list[str], ri: np.ndarray, times: np.ndarray,
+                *, salinity_f32: bool = False) -> None:
     """Ri_E written into each day's quality file as `ri_e` (up to RI_CAP), its records matched by time."""
     import fdmr_py
 
@@ -298,5 +299,6 @@ def add_to_days(pub: Path, reach: str, days: list[str], ri: np.ndarray, times: n
         vals[ok] = ri[k[ok]]
         vals = np.clip(np.where(np.isinf(vals), RI_CAP, vals), 0.0, RI_CAP)  # past RI_CAP (or past measure): written as RI_CAP
         fdmr_py.write_field_file(str(p), r, dims, n, layers, steps, t0, step,
-                                 [(name, unit, True, list(v)) for name, unit, v in flds]
+                                 [(name, unit, not (salinity_f32 and name == "salinity"), list(v))
+                                  for name, unit, v in flds]
                                  + [("ri_e", "1", True, vals.ravel().tolist())])

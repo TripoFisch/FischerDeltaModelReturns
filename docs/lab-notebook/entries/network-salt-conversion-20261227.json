@@ -1,0 +1,68 @@
+{
+  "id": "network-salt-conversion-20261227",
+  "title": "Can fixed salinities reach the water without shrinking?",
+  "date": "2026-12-27",
+  "phase": "Whole-system quality assessment",
+  "status": "completed",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "All 14 inlet assumptions round-tripped through the solver and field conversion. The five other open tidal configurations retained their original file hashes.",
+  "question": "Can we correct the three regional salt scales and preserve every measured and fixed chloride control?",
+  "physics": "Only a salinity input uses the inverse publication conversion. The model still transports chloride and never infers a unit from the number.",
+  "prediction": "Tidal input units and present concentrations remain separate questions. This experiment did not score a forecast, fish response, held reading or competitor.",
+  "decision": "Keep explicit units for the paired simulation and file tests. This isolated check alone cannot justify publication.",
+  "method": [
+    "Declare fixed salinities explicitly, invert the existing field conversion once, and compare the concentrations seen by both inflow paths and the writer with the frozen regional settings."
+  ],
+  "measured": [
+    "Reference seawater, round-trip precision, initial conditions, unaffected controls and invalid unit handling."
+  ],
+  "results": [
+    "All 14 inlet assumptions round-tripped through the solver and field conversion. The five other open tidal configurations retained their original file hashes.",
+    "The observed chloride fixture stayed at 200 and 500 mg/L. All three input paths returned the specified salinity within 0.0000000001."
+  ],
+  "limitations": [
+    "River concentrations remain assumptions. The density approximation limits conversion between salinity and actual chloride."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Original driver records stay outside the repository."
+  ],
+  "evidence": [
+    {
+      "label": "Conversion",
+      "path": "tools/validation/network_salt_units_20261227/conversion.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/network_salt_units_20261227/README.md"
+    },
+    {
+      "label": "All inlet checks",
+      "path": "tools/validation/network_salt_units_20261227/conversion.json"
+    },
+    {
+      "label": "Reference settings",
+      "path": "tools/validation/network_salt_units_20261227/original.json"
+    },
+    {
+      "label": "Source test",
+      "path": "tools/validation/network_salt_units_20261227/verify_sources.py"
+    },
+    {
+      "label": "Shared diagnostic",
+      "path": "tools/validation/network_salt_units_20261227/salt_audit.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new network salt results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep explicit units for the paired simulation and file tests. This isolated check alone cannot justify publication."
+    }
+  ],
+  "source_commit": "2ed46c9b2ff207db2016f5c91cc039b53dd7b121"
+}

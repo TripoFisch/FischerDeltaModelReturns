@@ -15,10 +15,12 @@ top = 14.0
 steady_from = "simmesport"
 
 [salt]
+publish_salinity_f32 = true  # preserve 0.0001 psu through the daily file
+# Fixed salinity assumptions. Convert once to chloride on entry to the network.
 dispersion_m = 600.0
 cell_m = 2000.0
-boundary = { "sw-pass-gulf" = { value = 34.0 }, "south-pass-gulf" = { value = 33.5 }, "pass-a-loutre-gulf" = { value = 32.0 }, "rigolets-borgne" = { value = 12.0 }, "atchafalaya-bay" = { value = 8.0 } }
-rivers = { "baton-rouge" = { value = 0.05 }, "simmesport" = { value = 0.05 }, "morganza-in" = { value = 0.05 } }
+boundary = { "sw-pass-gulf" = { salinity_psu = 34.0 }, "south-pass-gulf" = { salinity_psu = 33.5 }, "pass-a-loutre-gulf" = { salinity_psu = 32.0 }, "rigolets-borgne" = { salinity_psu = 12.0 }, "atchafalaya-bay" = { salinity_psu = 8.0 } }
+rivers = { "baton-rouge" = { salinity_psu = 0.05 }, "simmesport" = { salinity_psu = 0.05 }, "morganza-in" = { salinity_psu = 0.05 } }
 
 [[junctions]]
 id = "baton-rouge"

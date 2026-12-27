@@ -55,6 +55,7 @@ import fdmr_geo
 import numpy as np
 
 from fdmr_plugins import open_network
+from fdmr_plugins.open_network.salt import KNUDSEN
 from fdmr_store import Store
 
 from . import writer
@@ -66,7 +67,6 @@ DAYS_BACK = 14
 AHEAD_S = 2 * DAY  # the sea's forecast reaches about 48 hours; the run stops at its end, or here
 SALT_SPIN_UP_S = 7 * DAY  # chloride settles from the rivers' water in about a week (tools/validation/rhine_meuse_tidal)
 CHECK_DAYS = 7  # each run is checked against the stations over its last week (FDMR's choice: tools/validation/rhine_meuse_tidal judges fortnights)
-KNUDSEN = 1.80655  # salinity per chlorinity, both g/kg (Wooster, Lee and Dietrich 1969, ref:wooster1969)
 
 
 def salinity_from_chloride(cl_mg_l):
@@ -738,6 +738,8 @@ def run(region_dir: Path, store: Store, out_root: Path, keep: int = 3) -> Path:
     (pub / reach).mkdir()
     (pub / "geometry" / f"{reach}.json").write_text(json.dumps(geo, separators=(",", ":")), encoding="utf-8")
     n = len(geo["elements"])
+    # Keep the same precision if the stratification pass re-opens the daily file.
+    salinity_f32 = bool(salt and salt.get("publish_salinity_f32", False))
     days = []
     for d0 in range(start, end + 1, DAY):
         k = np.where((t >= d0) & (t < d0 + DAY) & keep_rec)[0]
@@ -753,7 +755,7 @@ def run(region_dir: Path, store: Store, out_root: Path, keep: int = 3) -> Path:
         ])
         qf = [("depth", "m", True, depth[k].ravel().tolist())]
         if sal is not None:
-            qf.insert(0, ("salinity", "psu", True, sal[k].ravel().tolist()))
+            qf.insert(0, ("salinity", "psu", not salinity_f32, sal[k].ravel().tolist()))
         fdmr_py.write_field_file(str(pub / reach / f"{day}.quality.fdf"), f"{reach}:quality", 1, n, 1, steps_d, a, STEP_S, qf)
         m_nodes = len(node_order)
         m_tot = m_nodes + n_pools
@@ -786,7 +788,7 @@ def run(region_dir: Path, store: Store, out_root: Path, keep: int = 3) -> Path:
                 t[keep_rec], q[keep_rec].mean(axis=2), area[keep_rec], [e["width_m"] for e in els], sal[keep_rec],
                 [e["name"] for e in els], [e["up"] for e in els], [e["down"] for e in els], [e["end_m"] for e in els],
                 stratification.seams(region_dir, block), node_ids, stratification.vertical_of(region_dir, block))
-            stratification.add_to_days(pub, reach, days, ri, t[keep_rec])
+            stratification.add_to_days(pub, reach, days, ri, t[keep_rec], salinity_f32=salinity_f32)
         except Exception as e:  # noqa: BLE001
             print(f"vertical checks (#181) FAILED: {type(e).__name__}: {e}", flush=True)
             vertical = None
