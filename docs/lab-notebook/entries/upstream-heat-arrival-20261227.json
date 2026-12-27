@@ -1,0 +1,69 @@
+{
+  "id": "upstream-heat-arrival-20261227",
+  "title": "Does upstream water improve a two-week temperature forecast at Longview?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "Adding Dodson lowered first-three-day error at Longview from 0.405 to 0.324 °C in fall at a two-hour delay. The week-two change was only 1.072 to 1.032 °C.",
+  "question": "Can measured heat farther up the Columbia reduce forecast error beyond the information in the local thermometer?",
+  "physics": "Both water movement and common weather could explain the signal. The regression does not measure travel time.",
+  "prediction": "The upstream signal helped on shorter leads, but it missed the required week-two improvement in both seasons at both reporting delays.",
+  "decision": "Reject the two-week change. Retain the existing model and check the short range against the original NOAA forecasts.",
+  "method": [
+    "Fit both models on earlier years and compare identical Longview hours in later spring and fall windows. Keep simple local forecasts as separate controls."
+  ],
+  "measured": [
+    "Errors by season, year and lead through day 14, their spread and crossings of the two temperature thresholds."
+  ],
+  "results": [
+    "Adding Dodson lowered first-three-day error at Longview from 0.405 to 0.324 °C in fall at a two-hour delay. The week-two change was only 1.072 to 1.032 °C.",
+    "Early summer error fell from 0.470 to 0.440 °C over the first three days and from 0.908 to 0.906 °C in the second week.",
+    "On day 14 the two-station forecast ran 0.93 °C too cold on average in fall."
+  ],
+  "limitations": [
+    "Replays use archived observations. Starts overlap and the years have been examined in prior research."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Replay from the archived station inputs and file receipts. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Arrival",
+      "path": "tools/validation/upstream_heat_20261227/arrival.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/upstream_heat_20261227/README.md"
+    },
+    {
+      "label": "Fits and hourly forecast errors",
+      "path": "tools/validation/upstream_heat_20261227/arrival.json"
+    },
+    {
+      "label": "Calculation",
+      "path": "tools/validation/upstream_heat_20261227/arrival.py"
+    },
+    {
+      "label": "Sample",
+      "path": "tools/validation/upstream_heat_20261227/coverage.json"
+    },
+    {
+      "label": "Offline checks",
+      "path": "python/tests/test_upstream_heat.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new Columbia upstream results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject the two-week change. Retain the existing model and check the short range against the original NOAA forecasts."
+    }
+  ],
+  "source_commit": "3804fc5d00aa0c262fcef6d8e9d047573f22be8c"
+}

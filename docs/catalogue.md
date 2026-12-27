@@ -522,6 +522,10 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/interface_budget/README.md`](../tools/validation/interface_budget/README.md)
 - [`tools/validation/interface_budget/RESULTS.md`](../tools/validation/interface_budget/RESULTS.md)
 
+## Validation archive / issued_water_20261227
+
+- [`tools/validation/issued_water_20261227/protocol.md`](../tools/validation/issued_water_20261227/protocol.md)
+
 ## Validation archive / land_drains
 
 - [`tools/validation/land_drains/land_salt_191.md`](../tools/validation/land_drains/land_salt_191.md)
@@ -1073,6 +1077,14 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/twoway_flow_to_biosidecar_scour_timing_enso_c40_20261208/PRE_REGISTRATION.md`](../tools/validation/twoway_flow_to_biosidecar_scour_timing_enso_c40_20261208/PRE_REGISTRATION.md)
 - [`tools/validation/twoway_flow_to_biosidecar_scour_timing_enso_c40_20261208/RESULTS.md`](../tools/validation/twoway_flow_to_biosidecar_scour_timing_enso_c40_20261208/RESULTS.md)
+
+## Validation archive / upstream_heat_20261227
+
+- [`tools/validation/upstream_heat_20261227/README.md`](../tools/validation/upstream_heat_20261227/README.md)
+- [`tools/validation/upstream_heat_20261227/agency.md`](../tools/validation/upstream_heat_20261227/agency.md)
+- [`tools/validation/upstream_heat_20261227/arrival.md`](../tools/validation/upstream_heat_20261227/arrival.md)
+- [`tools/validation/upstream_heat_20261227/daily.md`](../tools/validation/upstream_heat_20261227/daily.md)
+- [`tools/validation/upstream_heat_20261227/protocol.md`](../tools/validation/upstream_heat_20261227/protocol.md)
 
 ## Validation archive / v140_grand_14day_multiclimate_bakeoff_20261209
 

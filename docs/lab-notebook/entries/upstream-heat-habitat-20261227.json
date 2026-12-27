@@ -1,0 +1,65 @@
+{
+  "id": "upstream-heat-habitat-20261227",
+  "title": "Does the upstream thermometer help identify warm days for Chinook?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "The fall temperature category was wrong on 20 of 177 predictions in the next three full days with upstream water, versus 24 with local information and 41 with holding.",
+  "question": "How often does the forecast put the daily temperature in the right band at Longview?",
+  "physics": "The study tests the fall Chinook temperature factor at one gauge.",
+  "prediction": "Lower hourly temperature error did not reliably reduce wrong daily categories or false alarms.",
+  "decision": "Keep the habitat model unchanged. Do not convert the thermal result to a fish or catch forecast.",
+  "method": [
+    "Keep the paired replays fixed and evaluate the fall Chinook temperature rule on the same full UTC dates for forecasts and observations."
+  ],
+  "measured": [
+    "Wrong categories, missed hot days, false alarms and unique dates on both sides of the thresholds. No fish or fishing outcomes."
+  ],
+  "results": [
+    "The fall temperature category was wrong on 20 of 177 predictions in the next three full days with upstream water, versus 24 with local information and 41 with holding.",
+    "At the two-hour delay the upstream estimate raised two false hot alarms versus one with the local fit. In early summer it missed 68 of 288 second-week bands versus 66 locally.",
+    "Only five distinct hot dates qualified in the second week of fall. The study required ten."
+  ],
+  "limitations": [
+    "A complete date needs twenty shared thermometer readings. The sample has no fish counts, locations, angler effort or catches."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Replay from the archived station inputs and file receipts. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Daily",
+      "path": "tools/validation/upstream_heat_20261227/daily.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/upstream_heat_20261227/README.md"
+    },
+    {
+      "label": "Band outcomes",
+      "path": "tools/validation/upstream_heat_20261227/daily.json"
+    },
+    {
+      "label": "Daily comparison",
+      "path": "tools/validation/upstream_heat_20261227/habitat.py"
+    },
+    {
+      "label": "Shared temperature factor evaluation",
+      "path": "tools/validation/longview_weather_20261227/daily_habitat.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new Columbia upstream results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep the habitat model unchanged. Do not convert the thermal result to a fish or catch forecast."
+    }
+  ],
+  "source_commit": "3804fc5d00aa0c262fcef6d8e9d047573f22be8c"
+}

@@ -1,0 +1,69 @@
+{
+  "id": "upstream-heat-sources-20261227",
+  "title": "Can an upstream thermometer help us test Columbia habitat forecasts?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "Both thermometers supported 48 early summer starts and 59 fall starts with two weeks of measured targets per start.",
+  "question": "Is there enough measured river temperature at both Dodson and Longview to test the arrival of heat between them?",
+  "physics": "The two stations cover different reaches of the Columbia. This check establishes overlapping measurements.",
+  "prediction": "The paired records support a historical comparison. No prediction was ranked in this study.",
+  "decision": "Test the addition of Dodson on the preselected starts, keeping two and six hour reporting delays separate.",
+  "method": [
+    "Check the USGS river thermometer against the archive requirements for 13 years of paired warming and cooling windows."
+  ],
+  "measured": [
+    "Station identity, approved upstream hours, recent paired histories, fourteen days of target coverage and prior years available."
+  ],
+  "results": [
+    "Both thermometers supported 48 early summer starts and 59 fall starts with two weeks of measured targets per start.",
+    "Six earlier years qualified for fitting. Only three starts qualified in early summer 2025, below the minimum of six.",
+    "Approval filters excluded 625 provisional Dodson hours in fall."
+  ],
+  "limitations": [
+    "Archive approval and timestamps cannot establish the exact data available to a forecaster in earlier years."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Replay from the archived station inputs and file receipts. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/upstream_heat_20261227/protocol.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/upstream_heat_20261227/README.md"
+    },
+    {
+      "label": "USGS data and source receipts",
+      "path": "tools/validation/upstream_heat_20261227/dodson.json"
+    },
+    {
+      "label": "Longview observations",
+      "path": "tools/validation/columbia_thermal_20261227/seasonal-inputs.json"
+    },
+    {
+      "label": "Years and starts",
+      "path": "tools/validation/upstream_heat_20261227/coverage.json"
+    },
+    {
+      "label": "Observation checks",
+      "path": "tools/validation/upstream_heat_20261227/paired_sources.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new Columbia upstream results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Test the addition of Dodson on the preselected starts, keeping two and six hour reporting delays separate."
+    }
+  ],
+  "source_commit": "3804fc5d00aa0c262fcef6d8e9d047573f22be8c"
+}
