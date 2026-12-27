@@ -88,13 +88,15 @@ def rmse(xs):
 
 def metrics(pairs, lo, hi):
     selected = [p for p in pairs if lo <= p[1] <= hi]
+    # Explicit products give identical squared residuals across the checked
+    # platforms. The power operator varied by one float step in two errors.
     result = {}
     for k in ["model", "held", "trial"]:
         by_start = defaultdict(list)
         for issue, day, errors in selected:
-            by_start[issue].append(errors[k] ** 2)
+            by_start[issue].append(errors[k] * errors[k])
         scores = [rmse(vals) for vals in by_start.values()]
-        result[k] = dict(rmse=rmse([e[k] ** 2 for _, _, e in selected]),
+        result[k] = dict(rmse=rmse([e[k] * e[k] for _, _, e in selected]),
                          range=[min(scores), median(scores), max(scores)])
     return dict(days=[lo, hi], n=len(selected), starts=len(by_start), **result)
 

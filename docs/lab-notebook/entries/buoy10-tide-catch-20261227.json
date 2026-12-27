@@ -1,0 +1,82 @@
+{
+  "id": "buoy10-tide-catch-20261227",
+  "title": "Does the predicted tide add useful information for anglers?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "summary": "Adding forecast tidal range reduced Chinook errors by about 10–20% against the stronger of two calendar controls. The same adjustment failed for coho.",
+  "question": "Does a forecast of tidal range help explain the rate of retained Chinook or coho beyond a calendar?",
+  "physics": "The local tide was estimated before each target day. One gauge cannot resolve the conditions at individual angling sites.",
+  "prediction": "The Chinook result qualifies for independent testing. It is a retrospective fit on retained catch, with no observed bite probabilities.",
+  "decision": "Keep the Chinook estimate in research. Reject the coho change. Make no operational or fishing guidance change.",
+  "method": [
+    "Run only if the tide driver qualifies. Test one fitted range response per species and lead on later summers."
+  ],
+  "measured": [
+    "Effort-weighted errors on common dates against flat and weekly controls."
+  ],
+  "results": [
+    "Adding forecast tidal range reduced Chinook errors by about 10–20% against the stronger of two calendar controls. The same adjustment failed for coho.",
+    "On days 11–14 the Chinook error fell from 10.04 to 8.18 per 100 anglers in 2020–22 and from 9.20 to 8.31 in 2023–25.",
+    "Coho error in 2020–22 rose from 9.26 to 11.08 on days 11–14. The training association between range and catch differed by species."
+  ],
+  "limitations": [
+    "The published records are subject to change. Fishing effort, access, gear and regulations can change independently of habitat.",
+    "Forecast leads share target dates. No published competitor or captured last-catch alternative was available."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Raw histories stay with their custodians."
+  ],
+  "evidence": [
+    {
+      "label": "Tide catch",
+      "path": "tools/validation/buoy10_20261227/tide-catch.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/buoy10_20261227/README.md"
+    },
+    {
+      "label": "Agency data checks and reading rules",
+      "path": "tools/validation/buoy10_20261227/intake.py"
+    },
+    {
+      "label": "Survey inventory and capture receipts",
+      "path": "tools/validation/buoy10_20261227/inventory.json"
+    },
+    {
+      "label": "Calendar and heat controls",
+      "path": "tools/validation/buoy10_20261227/rates.py"
+    },
+    {
+      "label": "Washington rates, coverage and errors",
+      "path": "tools/validation/buoy10_20261227/weeks.json"
+    },
+    {
+      "label": "Tide forecast and fish comparison",
+      "path": "tools/validation/buoy10_20261227/tide.py"
+    },
+    {
+      "label": "Daily range accuracy and receipts",
+      "path": "tools/validation/buoy10_20261227/tide.json"
+    },
+    {
+      "label": "Fishery errors by species, period and lead",
+      "path": "tools/validation/buoy10_20261227/tide-catch.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new fish results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep the Chinook estimate in research. Reject the coho change. Make no operational or fishing guidance change."
+    }
+  ],
+  "source_commit": "ef376c39577853bb8c33d691f632f17e6943a254"
+}

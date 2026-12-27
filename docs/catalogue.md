@@ -197,6 +197,16 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/breach_sites/README.md`](../tools/validation/breach_sites/README.md)
 
+## Validation archive / buoy10_20261227
+
+- [`tools/validation/buoy10_20261227/README.md`](../tools/validation/buoy10_20261227/README.md)
+- [`tools/validation/buoy10_20261227/protocol.md`](../tools/validation/buoy10_20261227/protocol.md)
+- [`tools/validation/buoy10_20261227/temperature.md`](../tools/validation/buoy10_20261227/temperature.md)
+- [`tools/validation/buoy10_20261227/tide-catch.md`](../tools/validation/buoy10_20261227/tide-catch.md)
+- [`tools/validation/buoy10_20261227/tide.md`](../tools/validation/buoy10_20261227/tide.md)
+- [`tools/validation/buoy10_20261227/timing.md`](../tools/validation/buoy10_20261227/timing.md)
+- [`tools/validation/buoy10_20261227/weeks.md`](../tools/validation/buoy10_20261227/weeks.md)
+
 ## Validation archive / cdfw_sturgeon
 
 - [`tools/validation/cdfw_sturgeon/README.md`](../tools/validation/cdfw_sturgeon/README.md)
@@ -514,6 +524,11 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/nearshore_join/README.md`](../tools/validation/nearshore_join/README.md)
 - [`tools/validation/nearshore_join/RESULTS.md`](../tools/validation/nearshore_join/RESULTS.md)
+
+## Validation archive / newberg_portability_20261227
+
+- [`tools/validation/newberg_portability_20261227/README.md`](../tools/validation/newberg_portability_20261227/README.md)
+- [`tools/validation/newberg_portability_20261227/protocol.md`](../tools/validation/newberg_portability_20261227/protocol.md)
 
 ## Validation archive / notebook_source_snapshots
 

@@ -1,0 +1,68 @@
+{
+  "id": "newberg-replay-precision-20261227",
+  "title": "Can two systems reproduce the Newberg error calculations?",
+  "date": "2026-12-27",
+  "phase": "Whole-system quality assessment",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "summary": "Linux reproduced ten one-step floating-point discrepancies. Explicit multiplication for squared errors reproduced every saved field exactly on both Linux and Windows.",
+  "question": "Why did the same archived forecast test pass locally and fail in GitHub Actions?",
+  "physics": "No hydrology or forecast inputs changed.",
+  "prediction": "The identical 951 verification pairs give the same decisions in both age checks.",
+  "decision": "Keep the arithmetic repair and strict comparison. Preserve the original scorer and all saved receipts.",
+  "method": [
+    "Use the original receipt on both systems and verify all numbers and decisions against the frozen controls."
+  ],
+  "measured": [
+    "Maximum difference in the reported error statistics and exact agreement of all controls and decisions."
+  ],
+  "results": [
+    "Linux reproduced ten one-step floating-point discrepancies. Explicit multiplication for squared errors reproduced every saved field exactly on both Linux and Windows.",
+    "The previous operation matched on Windows. More precise summation alone left the differences unchanged on Linux."
+  ],
+  "limitations": [
+    "Reproduction was checked with Python 3.13.5 on Linux and Python 3.14.7 on Windows."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Raw histories stay with their custodians."
+  ],
+  "evidence": [
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/newberg_portability_20261227/protocol.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/newberg_portability_20261227/README.md"
+    },
+    {
+      "label": "Portability comparison",
+      "path": "tools/validation/newberg_portability_20261227/probe.py"
+    },
+    {
+      "label": "Original scorer",
+      "path": "tools/validation/newberg_portability_20261227/original/travel.py"
+    },
+    {
+      "label": "Corrected scorer",
+      "path": "tools/validation/river_forcing_20261227/travel.py"
+    },
+    {
+      "label": "Frozen receipt",
+      "path": "tools/validation/river_forcing_20261227/results.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new reproducibility checks."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep the arithmetic repair and strict comparison. Preserve the original scorer and all saved receipts."
+    }
+  ],
+  "source_commit": "ef376c39577853bb8c33d691f632f17e6943a254"
+}

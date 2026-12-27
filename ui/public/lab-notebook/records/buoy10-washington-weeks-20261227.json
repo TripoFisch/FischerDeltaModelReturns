@@ -1,0 +1,69 @@
+{
+  "id": "buoy10-washington-weeks-20261227",
+  "title": "What does a monthly fishing calendar miss in August?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "no-gain",
+  "decision_verdict": "reject",
+  "summary": "Moving from a monthly to a weekly rate failed to improve both later periods for either species.",
+  "question": "Is reported catch per angler more predictable by week than by month at Buoy 10?",
+  "physics": "The weekly comparison isolates broad calendar timing and leaves tides, temperature and local access unmodelled.",
+  "prediction": "The calendar alone missed variations within and across seasons.",
+  "decision": "Retain both controls for research and reject weekly guidance alone.",
+  "method": [
+    "Train on earlier Washington seasons and hold out two later three-year groups. Use only days with effort."
+  ],
+  "measured": [
+    "Daily retained Chinook and coho per 100 anglers and forecast error by year."
+  ],
+  "results": [
+    "Moving from a monthly to a weekly rate failed to improve both later periods for either species.",
+    "Chinook error per 100 reported anglers changed from 10.45 to 10.04 in 2020–22 and 9.20 to 9.28 in 2023–25.",
+    "Coho changed from 9.27 to 9.26 and 14.61 to 14.69. The training period covered 111 dates. The two later groups had 44 and 54."
+  ],
+  "limitations": [
+    "The published records are subject to change. Fishing effort, access, gear and regulations can change independently of habitat."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Raw histories stay with their custodians."
+  ],
+  "evidence": [
+    {
+      "label": "Weeks",
+      "path": "tools/validation/buoy10_20261227/weeks.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/buoy10_20261227/README.md"
+    },
+    {
+      "label": "Agency data checks and reading rules",
+      "path": "tools/validation/buoy10_20261227/intake.py"
+    },
+    {
+      "label": "Survey inventory and capture receipts",
+      "path": "tools/validation/buoy10_20261227/inventory.json"
+    },
+    {
+      "label": "Calendar and heat controls",
+      "path": "tools/validation/buoy10_20261227/rates.py"
+    },
+    {
+      "label": "Washington rates, coverage and errors",
+      "path": "tools/validation/buoy10_20261227/weeks.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new fish results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Retain both controls for research and reject weekly guidance alone."
+    }
+  ],
+  "source_commit": "ef376c39577853bb8c33d691f632f17e6943a254"
+}

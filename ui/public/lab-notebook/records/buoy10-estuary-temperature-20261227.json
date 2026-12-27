@@ -1,0 +1,74 @@
+{
+  "id": "buoy10-estuary-temperature-20261227",
+  "title": "Does local water temperature help anticipate Chinook catch rates?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "summary": "The habitat temperature response more than doubled day-one retained Chinook error in 2020–22, from 10.45 to 21.72 per 100 reported anglers.",
+  "question": "Can the current Chinook temperature response add information about retained fish beyond a seasonal calendar?",
+  "physics": "An adult thermal tolerance band at one station represents only part of the local water conditions.",
+  "prediction": "One better season with no temperature variation across bands does not support a catch adjustment.",
+  "decision": "Reject both thermal catch adjustments. Preserve the separate habitat investigation.",
+  "method": [
+    "Compare temperature alone and temperature by week with flat and weekly controls on common Washington dates. Use only delayed Astoria measurements."
+  ],
+  "measured": [
+    "Daily and grouped errors per 100 reported anglers from one to fourteen days ahead, data gaps and whole years held aside."
+  ],
+  "results": [
+    "The habitat temperature response more than doubled day-one retained Chinook error in 2020–22, from 10.45 to 21.72 per 100 reported anglers.",
+    "The later group lacked Astoria temperature observations in 2024 and 2025. All 20 supported dates in 2023 used the same thermal score on day one.",
+    "Both thermal approaches missed the lead and error tests."
+  ],
+  "limitations": [
+    "The published records are subject to change. Fishing effort, access, gear and regulations can change independently of habitat.",
+    "This screen used revised historical temperatures with a two-day delay. Historical delivery times are unknown."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Raw histories stay with their custodians."
+  ],
+  "evidence": [
+    {
+      "label": "Temperature",
+      "path": "tools/validation/buoy10_20261227/temperature.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/buoy10_20261227/README.md"
+    },
+    {
+      "label": "Agency data checks and reading rules",
+      "path": "tools/validation/buoy10_20261227/intake.py"
+    },
+    {
+      "label": "Survey inventory and capture receipts",
+      "path": "tools/validation/buoy10_20261227/inventory.json"
+    },
+    {
+      "label": "Calendar and heat controls",
+      "path": "tools/validation/buoy10_20261227/rates.py"
+    },
+    {
+      "label": "Washington rates, coverage and errors",
+      "path": "tools/validation/buoy10_20261227/weeks.json"
+    },
+    {
+      "label": "Water temperature coverage, comparison and NOAA receipts",
+      "path": "tools/validation/buoy10_20261227/temperature.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new fish results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject both thermal catch adjustments. Preserve the separate habitat investigation."
+    }
+  ],
+  "source_commit": "ef376c39577853bb8c33d691f632f17e6943a254"
+}
