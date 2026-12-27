@@ -1,0 +1,65 @@
+{
+  "id": "humboldt-habitat-variant-20261227",
+  "title": "Which Delta water does the fish report read?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "summary": "The Bay fish report used the DSM2 comparison. Sturgeon's own Delta lacked water temperature for four species with 15 daily records apiece in the same cycle.",
+  "question": "Does the habitat page use the same Bay–Delta water as the public Sturgeon map?",
+  "physics": "The data source is corrected without changing either solver or estimating missing heat.",
+  "prediction": "Fewer supported reaches are a coverage difference. No comparison with fish or competitor forecast was made.",
+  "decision": "Retain Sturgeon-only selection for the Bay reader. Withhold results when its files cannot be matched. Deployment is separate.",
+  "method": [
+    "Compare both indexes and browser requests on matching issues. Check the behavior for an unavailable Sturgeon variant and mismatched issue."
+  ],
+  "measured": [
+    "Reader source, cycle, available fields, changed support, and two-browser responses to deliberate gaps."
+  ],
+  "results": [
+    "The Bay fish report used the DSM2 comparison. Sturgeon's own Delta lacked water temperature for four species with 15 daily records apiece in the same cycle.",
+    "White sturgeon and striped bass kept Delta scores. Other reaches remained visible where usable.",
+    "Both desktop browsers requested the Sturgeon files only and showed no scores for a missing or mismatched publication."
+  ],
+  "limitations": [
+    "The browser replay used isolated issue files. The forecast cycle time can precede the actual publication time."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Original driver records stay outside the repository."
+  ],
+  "evidence": [
+    {
+      "label": "Variant",
+      "path": "tools/validation/humboldt_habitat_20261227/variant.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/humboldt_habitat_20261227/README.md"
+    },
+    {
+      "label": "Matched cycle and coverage",
+      "path": "tools/validation/humboldt_habitat_20261227/candidate.json"
+    },
+    {
+      "label": "Browser requests and rows",
+      "path": "tools/validation/humboldt_habitat_20261227/browsers.json"
+    },
+    {
+      "label": "Reproduction",
+      "path": "tools/validation/humboldt_habitat_20261227/check_fish_report.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new Humboldt water results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Retain Sturgeon-only selection for the Bay reader. Withhold results when its files cannot be matched. Deployment is separate."
+    }
+  ],
+  "source_commit": "93d1287a1ea43464a6ada6508c29091f4e0bf1c7"
+}

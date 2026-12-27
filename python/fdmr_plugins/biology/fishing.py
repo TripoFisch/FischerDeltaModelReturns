@@ -211,6 +211,18 @@ def evaluate_spawning_and_bite(
             "prey_tissue_warnings": tissue_warnings,
         }
 
+    def advisory(score: int, state: str, signals: list[str], **extra: Any) -> dict[str, Any]:
+        # Preserve independent water and tissue warnings, even without a habitat rating.
+        available = habitat_top_score is not None
+        return {
+            "bite_score": score if available else None,
+            "bite_state": state if available else "habitat_unavailable",
+            "retention_allowed_anywhere": any_retention,
+            "active_cues": signals if available else ["No habitat score is available for this day.", *signals],
+            "prey_tissue_warnings": tissue_warnings,
+            **extra,
+        }
+
     base = (float(habitat_top_score or 0) / 100.0) * min(max(climate_mult, 0.5), 1.35)
     active_cues: list[str] = []
     bite_mult = 1.0
@@ -220,13 +232,10 @@ def evaluate_spawning_and_bite(
     if ssc_mg_l is not None and optic and len(optic) == 3:
         ssc_v = float(ssc_mg_l)
         if ssc_v >= float(optic[2]):
-            return spawning_track, {
-                "bite_score": int(round(12 * min(base, 1.0))),
-                "bite_state": "mud_blowout_lockout",
-                "retention_allowed_anywhere": any_retention,
-                "active_cues": [f"High turbidity ({ssc_v:.0f} mg/L >= {optic[2]:.0f} mg/L blowout limit) shuts down strike window."],
-                "prey_tissue_warnings": tissue_warnings,
-            }
+            return spawning_track, advisory(
+                int(round(12 * min(base, 1.0))), "mud_blowout_lockout",
+                [f"High turbidity ({ssc_v:.0f} mg/L >= {optic[2]:.0f} mg/L blowout limit) shuts down strike window."],
+            )
         if float(optic[0]) <= ssc_v <= float(optic[1]):
             bite_mult *= 1.20
             active_cues.append(f"Water clarity in prime ambush strike band ({ssc_v:.0f} mg/L).")
@@ -262,13 +271,10 @@ def evaluate_spawning_and_bite(
     # 4. Dissolved oxygen & cold-front shock gate.
     min_do = float(cues.get("min_do_mg_l", 5.0))
     if do_mg_l < min_do:
-        return spawning_track, {
-            "bite_score": int(round(10 * min(base, 1.0))),
-            "bite_state": "hypoxia_or_thermal_stress",
-            "retention_allowed_anywhere": any_retention,
-            "active_cues": [f"Dissolved oxygen ({do_mg_l:.1f} mg/L) below active feeding threshold ({min_do:.1f} mg/L)."],
-            "prey_tissue_warnings": tissue_warnings,
-        }
+        return spawning_track, advisory(
+            int(round(10 * min(base, 1.0))), "hypoxia_or_thermal_stress",
+            [f"Dissolved oxygen ({do_mg_l:.1f} mg/L) below active feeding threshold ({min_do:.1f} mg/L)."],
+        )
     if delta_temp_24h_c <= -2.0:
         bite_mult *= 0.72
         active_cues.append(f"Rapid 24-h cold-front water drop ({delta_temp_24h_c:.1f} C) slowing metabolism.")
@@ -283,14 +289,7 @@ def evaluate_spawning_and_bite(
     else:
         state = "slow_off_niche"
 
-    return spawning_track, {
-        "bite_score": raw_bite,
-        "bite_state": state,
-        "retention_allowed_anywhere": any_retention,
-        "active_cues": active_cues,
-        "prey_guild": cues.get("primary_prey_guild"),
-        "prey_tissue_warnings": tissue_warnings,
-    }
+    return spawning_track, advisory(raw_bite, state, active_cues, prey_guild=cues.get("primary_prey_guild"))
 
 
 def forecast(

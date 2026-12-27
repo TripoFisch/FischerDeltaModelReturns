@@ -22,6 +22,17 @@ checks actual predictions over days 1–14. The [reconstruction audit](quality/e
 lists the experiments, evidence and open questions. All changes here retain
 the 2.1.1 release label. They do not rewrite the release archive.
 
+## December 27, 2026 · fish habitat reports
+
+The [field and reader checks](../tools/validation/humboldt_habitat_20261227/README.md)
+found that the Bay fish report read the DSM2 comparison. It now requests
+Sturgeon's own output and identifies missing fields by reach. A missing
+habitat estimate on an open day gives a null `bite_score` and
+`habitat_unavailable` state in new reports. Numeric zeros, closures
+and protections keep their meanings. Previously issued files keep their
+original values. Neither tested temperature shortcut qualified for use
+in Humboldt Bay. These changes leave habitat weights unchanged.
+
 ## December 27, 2026 · tidal salinity correction
 
 The [nine-region audit and paired tests](../tools/validation/network_salt_units_20261227/README.md)

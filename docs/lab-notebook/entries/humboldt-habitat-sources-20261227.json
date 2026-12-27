@@ -1,0 +1,61 @@
+{
+  "id": "humboldt-habitat-sources-20261227",
+  "title": "Where in Humboldt Bay can we check temperature and salt?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "Mad River Slough had 108,477 simultaneous measurements of temperature and practical salinity. The bay entrance still has a thermometer but the interior archive ends in 2019.",
+  "question": "Can we compare the water conditions used by the halibut and green sturgeon rules with actual measurements?",
+  "physics": "The entrance and north slough connect to the mapped network. Hookton requires independent shoreline confirmation.",
+  "prediction": "NOAA's two 72-hour files offer no matching interior point. No competition or forecast score is possible here.",
+  "decision": "Use the north slough and entrance for a historical spatial check. Keep Hookton outside the comparison.",
+  "method": [
+    "Check the USGS interior archive, the North Spit thermometer, station locations, sampling dates and source quality before choosing any model."
+  ],
+  "measured": [
+    "Location, water body, sensor depth, dates, salinity and temperature quantities, sampling support and access to actual issued predictions."
+  ],
+  "results": [
+    "Mad River Slough had 108,477 simultaneous measurements of temperature and practical salinity. The bay entrance still has a thermometer but the interior archive ends in 2019.",
+    "35 of 41 complete months passed at Mad River Slough. Hookton had 31, but its connection crossed 7.2 m outside mapped water.",
+    "Three of four recent Augusts passed at North Spit. The nearest NOAA West Coast forecast station in both samples was 4.32 km away, offshore."
+  ],
+  "limitations": [
+    "One-metre sampling in the slough differs from the fixed entrance elevation. A mapped gap is not proof of land."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Original driver records stay outside the repository."
+  ],
+  "evidence": [
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/humboldt_habitat_20261227/protocol.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/humboldt_habitat_20261227/README.md"
+    },
+    {
+      "label": "Coverage and source receipts",
+      "path": "tools/validation/humboldt_habitat_20261227/inventory.json"
+    },
+    {
+      "label": "Station and geometry checks",
+      "path": "tools/validation/humboldt_habitat_20261227/humboldt_water.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new Humboldt water results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Use the north slough and entrance for a historical spatial check. Keep Hookton outside the comparison."
+    }
+  ],
+  "source_commit": "93d1287a1ea43464a6ada6508c29091f4e0bf1c7"
+}

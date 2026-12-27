@@ -1,0 +1,1562 @@
+{
+  "kind": "observed drivers, simultaneous reconstruction",
+  "period": [
+    "2016-03-01T00:00:00+00:00",
+    "2019-08-31T23:00:00+00:00"
+  ],
+  "groups": {
+    "early_other": {
+      "clock_hours": 9456,
+      "available_water": {
+        "hours": 9218,
+        "bias": -1.5735951399435886,
+        "mae": 2.491321327836841,
+        "p90": 5.299999999999999,
+        "wrong": 2589,
+        "hot": 1181,
+        "missed": 1181,
+        "false_hot": 0,
+        "below8": 395,
+        "above22": 9
+      },
+      "entrance": {
+        "hours": 9108,
+        "bias": -1.5442577953447518,
+        "mae": 2.471574440052701,
+        "p90": 5.299999999999999,
+        "wrong": 2575,
+        "hot": 1170,
+        "missed": 1170,
+        "false_hot": 0,
+        "below8": 395,
+        "above22": 9
+      },
+      "exchange": {
+        "hours": 9108,
+        "bias": -1.920232390611456,
+        "mae": 2.4424597987920382,
+        "p90": 5.49713049395946,
+        "wrong": 1901,
+        "hot": 1170,
+        "missed": 1170,
+        "false_hot": 0,
+        "below8": 395,
+        "above22": 9
+      },
+      "supported": true,
+      "exchange_improves": false,
+      "entrance_pass": false,
+      "exchange_pass": false
+    },
+    "early_may_aug": {
+      "clock_hours": 5904,
+      "available_water": {
+        "hours": 5771,
+        "bias": -6.6053197019580665,
+        "mae": 6.6053197019580665,
+        "p90": 8.799999999999999,
+        "wrong": 4597,
+        "hot": 4473,
+        "missed": 4473,
+        "false_hot": 0,
+        "below8": 0,
+        "above22": 72
+      },
+      "entrance": {
+        "hours": 5487,
+        "bias": -6.665245124840531,
+        "mae": 6.665245124840531,
+        "p90": 8.8,
+        "wrong": 4559,
+        "hot": 4450,
+        "missed": 4450,
+        "false_hot": 0,
+        "below8": 0,
+        "above22": 72
+      },
+      "exchange": {
+        "hours": 5487,
+        "bias": -6.938882445131449,
+        "mae": 6.938882445131449,
+        "p90": 8.485254547461132,
+        "wrong": 4507,
+        "hot": 4450,
+        "missed": 4450,
+        "false_hot": 0,
+        "below8": 0,
+        "above22": 72
+      },
+      "supported": true,
+      "exchange_improves": false,
+      "entrance_pass": false,
+      "exchange_pass": false
+    },
+    "late_other": {
+      "clock_hours": 8688,
+      "available_water": {
+        "hours": 4494,
+        "bias": -2.1504672897196264,
+        "mae": 2.4382287494437027,
+        "p90": 5.100000000000001,
+        "wrong": 680,
+        "hot": 413,
+        "missed": 413,
+        "false_hot": 0,
+        "below8": 56,
+        "above22": 0
+      },
+      "entrance": {
+        "hours": 4490,
+        "bias": -2.1492650334075725,
+        "mae": 2.43728285077951,
+        "p90": 5.100000000000001,
+        "wrong": 679,
+        "hot": 412,
+        "missed": 412,
+        "false_hot": 0,
+        "below8": 56,
+        "above22": 0
+      },
+      "exchange": {
+        "hours": 4490,
+        "bias": -2.5735147689490336,
+        "mae": 2.7202853651969385,
+        "p90": 5.490070540324629,
+        "wrong": 970,
+        "hot": 412,
+        "missed": 412,
+        "false_hot": 0,
+        "below8": 56,
+        "above22": 0
+      },
+      "supported": false,
+      "exchange_improves": false,
+      "entrance_pass": false,
+      "exchange_pass": false
+    },
+    "late_may_aug": {
+      "clock_hours": 5904,
+      "available_water": {
+        "hours": 2897,
+        "bias": -6.345495340006904,
+        "mae": 6.345495340006904,
+        "p90": 8.599999999999998,
+        "wrong": 1942,
+        "hot": 1856,
+        "missed": 1856,
+        "false_hot": 0,
+        "below8": 0,
+        "above22": 58
+      },
+      "entrance": {
+        "hours": 2893,
+        "bias": -6.345869339785689,
+        "mae": 6.345869339785689,
+        "p90": 8.599999999999998,
+        "wrong": 1939,
+        "hot": 1853,
+        "missed": 1853,
+        "false_hot": 0,
+        "below8": 0,
+        "above22": 58
+      },
+      "exchange": {
+        "hours": 2893,
+        "bias": -6.540681777888663,
+        "mae": 6.540681777888663,
+        "p90": 8.361776187141857,
+        "wrong": 1853,
+        "hot": 1853,
+        "missed": 1853,
+        "false_hot": 0,
+        "below8": 0,
+        "above22": 58
+      },
+      "supported": false,
+      "exchange_improves": false,
+      "entrance_pass": false,
+      "exchange_pass": false
+    }
+  },
+  "months": {
+    "201603": {
+      "water": {
+        "usable": 738,
+        "excluded": {
+          "flagged_or_empty": 6
+        },
+        "file": "north-water-201603-h.json"
+      },
+      "air": {
+        "usable": 743,
+        "excluded": {
+          "flagged_or_empty": 1
+        },
+        "file": "north-air-201603-h.json"
+      }
+    },
+    "201604": {
+      "water": {
+        "usable": 719,
+        "excluded": {
+          "flagged_or_empty": 1
+        },
+        "file": "north-water-201604-h.json"
+      },
+      "air": {
+        "usable": 720,
+        "excluded": {},
+        "file": "north-air-201604-h.json"
+      },
+      "clock_hours": 720,
+      "mad_hours": 720,
+      "water_pairs": 719,
+      "paired": 719
+    },
+    "201605": {
+      "water": {
+        "usable": 720,
+        "excluded": {
+          "flagged_or_empty": 24
+        },
+        "file": "north-water-201605-h.json"
+      },
+      "air": {
+        "usable": 528,
+        "excluded": {
+          "flagged_or_empty": 216
+        },
+        "file": "north-air-201605-h.json"
+      },
+      "clock_hours": 744,
+      "mad_hours": 743,
+      "water_pairs": 719,
+      "paired": 441
+    },
+    "201606": {
+      "water": {
+        "usable": 715,
+        "excluded": {
+          "flagged_or_empty": 5
+        },
+        "file": "north-water-201606-h.json"
+      },
+      "air": {
+        "usable": 720,
+        "excluded": {},
+        "file": "north-air-201606-h.json"
+      },
+      "clock_hours": 720,
+      "mad_hours": 696,
+      "water_pairs": 691,
+      "paired": 691
+    },
+    "201607": {
+      "water": {
+        "usable": 744,
+        "excluded": {},
+        "file": "north-water-201607-h.json"
+      },
+      "air": {
+        "usable": 738,
+        "excluded": {
+          "flagged_or_empty": 6
+        },
+        "file": "north-air-201607-h.json"
+      },
+      "clock_hours": 744,
+      "mad_hours": 744,
+      "water_pairs": 744,
+      "paired": 738
+    },
+    "201608": {
+      "water": {
+        "usable": 744,
+        "excluded": {},
+        "file": "north-water-201608-h.json"
+      },
+      "air": {
+        "usable": 744,
+        "excluded": {},
+        "file": "north-air-201608-h.json"
+      },
+      "clock_hours": 744,
+      "mad_hours": 701,
+      "water_pairs": 701,
+      "paired": 701
+    },
+    "201609": {
+      "water": {
+        "usable": 717,
+        "excluded": {
+          "flagged_or_empty": 3
+        },
+        "file": "north-water-201609-h.json"
+      },
+      "air": {
+        "usable": 705,
+        "excluded": {
+          "flagged_or_empty": 15
+        },
+        "file": "north-air-201609-h.json"
+      },
+      "clock_hours": 720,
+      "mad_hours": 720,
+      "water_pairs": 717,
+      "paired": 704
+    },
+    "201610": {
+      "water": {
+        "usable": 727,
+        "excluded": {
+          "flagged_or_empty": 17
+        },
+        "file": "north-water-201610-h.json"
+      },
+      "air": {
+        "usable": 727,
+        "excluded": {
+          "flagged_or_empty": 17
+        },
+        "file": "north-air-201610-h.json"
+      },
+      "clock_hours": 744,
+      "mad_hours": 744,
+      "water_pairs": 727,
+      "paired": 638
+    },
+    "201611": {
+      "water": {
+        "usable": 720,
+        "excluded": {},
+        "file": "north-water-201611-h.json"
+      },
+      "air": {
+        "usable": 719,
+        "excluded": {
+          "flagged_or_empty": 1
+        },
+        "file": "north-air-201611-h.json"
+      },
+      "clock_hours": 720,
+      "mad_hours": 720,
+      "water_pairs": 720,
+      "paired": 719
+    },
+    "201612": {
+      "water": {
+        "usable": 740,
+        "excluded": {
+          "flagged_or_empty": 4
+        },
+        "file": "north-water-201612-h.json"
+      },
+      "air": {
+        "usable": 741,
+        "excluded": {
+          "flagged_or_empty": 3
+        },
+        "file": "north-air-201612-h.json"
+      },
+      "clock_hours": 744,
+      "mad_hours": 700,
+      "water_pairs": 696,
+      "paired": 693
+    },
+    "201701": {
+      "water": {
+        "usable": 743,
+        "excluded": {
+          "flagged_or_empty": 1
+        },
+        "file": "north-water-201701-h.json"
+      },
+      "air": {
+        "usable": 743,
+        "excluded": {
+          "flagged_or_empty": 1
+        },
+        "file": "north-air-201701-h.json"
+      },
+      "clock_hours": 744,
+      "mad_hours": 744,
+      "water_pairs": 743,
+      "paired": 742
+    },
+    "201702": {
+      "water": {
+        "usable": 672,
+        "excluded": {},
+        "file": "north-water-201702-h.json"
+      },
+      "air": {
+        "usable": 671,
+        "excluded": {
+          "flagged_or_empty": 1
+        },
+        "file": "north-air-201702-h.json"
+      },
+      "clock_hours": 672,
+      "mad_hours": 671,
+      "water_pairs": 671,
+      "paired": 670
+    },
+    "201703": {
+      "water": {
+        "usable": 741,
+        "excluded": {
+          "flagged_or_empty": 3
+        },
+        "file": "north-water-201703-h.json"
+      },
+      "air": {
+        "usable": 744,
+        "excluded": {},
+        "file": "north-air-201703-h.json"
+      },
+      "clock_hours": 744,
+      "mad_hours": 719,
+      "water_pairs": 716,
+      "paired": 716
+    },
+    "201704": {
+      "water": {
+        "usable": 720,
+        "excluded": {},
+        "file": "north-water-201704-h.json"
+      },
+      "air": {
+        "usable": 720,
+        "excluded": {},
+        "file": "north-air-201704-h.json"
+      },
+      "clock_hours": 720,
+      "mad_hours": 720,
+      "water_pairs": 720,
+      "paired": 720
+    },
+    "201705": {
+      "water": {
+        "usable": 743,
+        "excluded": {
+          "flagged_or_empty": 1
+        },
+        "file": "north-water-201705-h.json"
+      },
+      "air": {
+        "usable": 744,
+        "excluded": {},
+        "file": "north-air-201705-h.json"
+      },
+      "clock_hours": 744,
+      "mad_hours": 743,
+      "water_pairs": 742,
+      "paired": 742
+    },
+    "201706": {
+      "water": {
+        "usable": 720,
+        "excluded": {},
+        "file": "north-water-201706-h.json"
+      },
+      "air": {
+        "usable": 720,
+        "excluded": {},
+        "file": "north-air-201706-h.json"
+      },
+      "clock_hours": 720,
+      "mad_hours": 696,
+      "water_pairs": 696,
+      "paired": 696
+    },
+    "201707": {
+      "water": {
+        "usable": 743,
+        "excluded": {
+          "flagged_or_empty": 1
+        },
+        "file": "north-water-201707-h.json"
+      },
+      "air": {
+        "usable": 744,
+        "excluded": {},
+        "file": "north-air-201707-h.json"
+      },
+      "clock_hours": 744,
+      "mad_hours": 736,
+      "water_pairs": 735,
+      "paired": 735
+    },
+    "201708": {
+      "water": {
+        "usable": 744,
+        "excluded": {},
+        "file": "north-water-201708-h.json"
+      },
+      "air": {
+        "usable": 744,
+        "excluded": {},
+        "file": "north-air-201708-h.json"
+      },
+      "clock_hours": 744,
+      "mad_hours": 743,
+      "water_pairs": 743,
+      "paired": 743
+    },
+    "201709": {
+      "water": {
+        "usable": 720,
+        "excluded": {},
+        "file": "north-water-201709-h.json"
+      },
+      "air": {
+        "usable": 719,
+        "excluded": {
+          "flagged_or_empty": 1
+        },
+        "file": "north-air-201709-h.json"
+      },
+      "clock_hours": 720,
+      "mad_hours": 608,
+      "water_pairs": 608,
+      "paired": 607
+    },
+    "201710": {
+      "water": {
+        "usable": 744,
+        "excluded": {},
+        "file": "north-water-201710-h.json"
+      },
+      "air": {
+        "usable": 744,
+        "excluded": {},
+        "file": "north-air-201710-h.json"
+      },
+      "clock_hours": 744,
+      "mad_hours": 744,
+      "water_pairs": 744,
+      "paired": 744
+    },
+    "201711": {
+      "water": {
+        "usable": 720,
+        "excluded": {},
+        "file": "north-water-201711-h.json"
+      },
+      "air": {
+        "usable": 719,
+        "excluded": {
+          "flagged_or_empty": 1
+        },
+        "file": "north-air-201711-h.json"
+      },
+      "clock_hours": 720,
+      "mad_hours": 713,
+      "water_pairs": 713,
+      "paired": 712
+    },
+    "201712": {
+      "water": {
+        "usable": 743,
+        "excluded": {
+          "flagged_or_empty": 1
+        },
+        "file": "north-water-201712-h.json"
+      },
+      "air": {
+        "usable": 744,
+        "excluded": {},
+        "file": "north-air-201712-h.json"
+      },
+      "clock_hours": 744,
+      "mad_hours": 725,
+      "water_pairs": 724,
+      "paired": 724
+    },
+    "201801": {
+      "water": {
+        "usable": 743,
+        "excluded": {
+          "flagged_or_empty": 1
+        },
+        "file": "north-water-201801-h.json"
+      },
+      "air": {
+        "usable": 744,
+        "excluded": {},
+        "file": "north-air-201801-h.json"
+      },
+      "clock_hours": 744,
+      "mad_hours": 743,
+      "water_pairs": 742,
+      "paired": 742
+    },
+    "201802": {
+      "water": {
+        "usable": 672,
+        "excluded": {},
+        "file": "north-water-201802-h.json"
+      },
+      "air": {
+        "usable": 672,
+        "excluded": {},
+        "file": "north-air-201802-h.json"
+      },
+      "clock_hours": 672,
+      "mad_hours": 140,
+      "water_pairs": 140,
+      "paired": 140
+    },
+    "201803": {
+      "water": {
+        "usable": 744,
+        "excluded": {},
+        "file": "north-water-201803-h.json"
+      },
+      "air": {
+        "usable": 744,
+        "excluded": {},
+        "file": "north-air-201803-h.json"
+      },
+      "clock_hours": 744,
+      "mad_hours": 725,
+      "water_pairs": 725,
+      "paired": 725
+    },
+    "201804": {
+      "water": {
+        "usable": 718,
+        "excluded": {
+          "flagged_or_empty": 2
+        },
+        "file": "north-water-201804-h.json"
+      },
+      "air": {
+        "usable": 720,
+        "excluded": {},
+        "file": "north-air-201804-h.json"
+      },
+      "clock_hours": 720,
+      "mad_hours": 719,
+      "water_pairs": 717,
+      "paired": 717
+    },
+    "201805": {
+      "water": {
+        "usable": 744,
+        "excluded": {},
+        "file": "north-water-201805-h.json"
+      },
+      "air": {
+        "usable": 744,
+        "excluded": {},
+        "file": "north-air-201805-h.json"
+      },
+      "clock_hours": 744,
+      "mad_hours": 743,
+      "water_pairs": 743,
+      "paired": 743
+    },
+    "201806": {
+      "water": {
+        "usable": 719,
+        "excluded": {
+          "flagged_or_empty": 1
+        },
+        "file": "north-water-201806-h.json"
+      },
+      "air": {
+        "usable": 718,
+        "excluded": {
+          "flagged_or_empty": 2
+        },
+        "file": "north-air-201806-h.json"
+      },
+      "clock_hours": 720,
+      "mad_hours": 670,
+      "water_pairs": 669,
+      "paired": 667
+    },
+    "201807": {
+      "water": {
+        "usable": 744,
+        "excluded": {},
+        "file": "north-water-201807-h.json"
+      },
+      "air": {
+        "usable": 744,
+        "excluded": {},
+        "file": "north-air-201807-h.json"
+      },
+      "clock_hours": 744,
+      "mad_hours": 744,
+      "water_pairs": 744,
+      "paired": 744
+    },
+    "201808": {
+      "water": {
+        "usable": 742,
+        "excluded": {
+          "flagged_or_empty": 2
+        },
+        "file": "north-water-201808-h.json"
+      },
+      "air": {
+        "usable": 742,
+        "excluded": {
+          "flagged_or_empty": 2
+        },
+        "file": "north-air-201808-h.json"
+      },
+      "clock_hours": 744,
+      "mad_hours": 743,
+      "water_pairs": 741,
+      "paired": 739
+    },
+    "201809": {
+      "water": {
+        "usable": 718,
+        "excluded": {
+          "flagged_or_empty": 2
+        },
+        "file": "north-water-201809-h.json"
+      },
+      "air": {
+        "usable": 718,
+        "excluded": {
+          "flagged_or_empty": 2
+        },
+        "file": "north-air-201809-h.json"
+      },
+      "clock_hours": 720,
+      "mad_hours": 692,
+      "water_pairs": 690,
+      "paired": 688
+    },
+    "201810": {
+      "water": {
+        "usable": 744,
+        "excluded": {},
+        "file": "north-water-201810-h.json"
+      },
+      "air": {
+        "usable": 743,
+        "excluded": {
+          "flagged_or_empty": 1
+        },
+        "file": "north-air-201810-h.json"
+      },
+      "clock_hours": 744,
+      "mad_hours": 744,
+      "water_pairs": 744,
+      "paired": 743
+    },
+    "201811": {
+      "water": {
+        "usable": 719,
+        "excluded": {
+          "flagged_or_empty": 1
+        },
+        "file": "north-water-201811-h.json"
+      },
+      "air": {
+        "usable": 719,
+        "excluded": {
+          "flagged_or_empty": 1
+        },
+        "file": "north-air-201811-h.json"
+      },
+      "clock_hours": 720,
+      "mad_hours": 720,
+      "water_pairs": 719,
+      "paired": 718
+    },
+    "201812": {
+      "water": {
+        "usable": 17,
+        "excluded": {},
+        "file": "north-water-201812-h.json"
+      },
+      "air": {
+        "usable": 709,
+        "excluded": {
+          "flagged_or_empty": 35
+        },
+        "file": "north-air-201812-h.json"
+      },
+      "clock_hours": 744,
+      "mad_hours": 718,
+      "water_pairs": 17,
+      "paired": 17
+    },
+    "201901": {
+      "water": {
+        "usable": 0,
+        "excluded": {
+          "empty_product": 1
+        },
+        "file": "north-water-201901-6.json"
+      },
+      "air": {
+        "usable": 743,
+        "excluded": {
+          "flagged_or_empty": 1
+        },
+        "file": "north-air-201901-h.json"
+      },
+      "clock_hours": 744,
+      "mad_hours": 744,
+      "water_pairs": 0,
+      "paired": 0
+    },
+    "201902": {
+      "water": {
+        "usable": 0,
+        "excluded": {
+          "empty_product": 1
+        },
+        "file": "north-water-201902-6.json"
+      },
+      "air": {
+        "usable": 672,
+        "excluded": {},
+        "file": "north-air-201902-h.json"
+      },
+      "clock_hours": 672,
+      "mad_hours": 671,
+      "water_pairs": 0,
+      "paired": 0
+    },
+    "201903": {
+      "water": {
+        "usable": 0,
+        "excluded": {
+          "empty_product": 1
+        },
+        "file": "north-water-201903-6.json"
+      },
+      "air": {
+        "usable": 743,
+        "excluded": {
+          "flagged_or_empty": 1
+        },
+        "file": "north-air-201903-h.json"
+      },
+      "clock_hours": 744,
+      "mad_hours": 727,
+      "water_pairs": 0,
+      "paired": 0
+    },
+    "201904": {
+      "water": {
+        "usable": 0,
+        "excluded": {
+          "empty_product": 1
+        },
+        "file": "north-water-201904-6.json"
+      },
+      "air": {
+        "usable": 162,
+        "excluded": {},
+        "file": "north-air-201904-h.json"
+      },
+      "clock_hours": 720,
+      "mad_hours": 719,
+      "water_pairs": 0,
+      "paired": 0
+    },
+    "201905": {
+      "water": {
+        "usable": 0,
+        "excluded": {
+          "empty_product": 1
+        },
+        "file": "north-water-201905-6.json"
+      },
+      "air": {
+        "usable": 0,
+        "excluded": {
+          "empty_product": 1
+        },
+        "file": "north-air-201905-6.json"
+      },
+      "clock_hours": 744,
+      "mad_hours": 744,
+      "water_pairs": 0,
+      "paired": 0
+    },
+    "201906": {
+      "water": {
+        "usable": 0,
+        "excluded": {
+          "empty_product": 1
+        },
+        "file": "north-water-201906-6.json"
+      },
+      "air": {
+        "usable": 0,
+        "excluded": {
+          "empty_product": 1
+        },
+        "file": "north-air-201906-6.json"
+      },
+      "clock_hours": 720,
+      "mad_hours": 694,
+      "water_pairs": 0,
+      "paired": 0
+    },
+    "201907": {
+      "water": {
+        "usable": 0,
+        "excluded": {
+          "empty_product": 1
+        },
+        "file": "north-water-201907-6.json"
+      },
+      "air": {
+        "usable": 0,
+        "excluded": {
+          "empty_product": 1
+        },
+        "file": "north-air-201907-6.json"
+      },
+      "clock_hours": 744,
+      "mad_hours": 744,
+      "water_pairs": 0,
+      "paired": 0
+    },
+    "201908": {
+      "water": {
+        "usable": 0,
+        "excluded": {
+          "empty_product": 1
+        },
+        "file": "north-water-201908-6.json"
+      },
+      "air": {
+        "usable": 0,
+        "excluded": {
+          "empty_product": 1
+        },
+        "file": "north-air-201908-6.json"
+      },
+      "clock_hours": 744,
+      "mad_hours": 742,
+      "water_pairs": 0,
+      "paired": 0
+    },
+    "201909": {
+      "water": {
+        "usable": 360,
+        "excluded": {
+          "flagged_or_empty": 359
+        },
+        "file": "north-water-201909-h.json"
+      },
+      "air": {
+        "usable": 0,
+        "excluded": {
+          "empty_product": 1
+        },
+        "file": "north-air-201909-6.json"
+      }
+    }
+  },
+  "advance": [],
+  "receipts": {
+    "north-water-201603-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20160301&end_date=20160331&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "93fb5e58d2ad453376e2c5b37289ca824bcf0578274ff3e7c90f4e2f7ec9981e",
+      "retrieved": 1798367701,
+      "modified": null
+    },
+    "north-air-201603-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20160301&end_date=20160331&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "d1e77bc86bfe676c6daf852657ec47c0670cec0c8edc101c4b7ae30b14123763",
+      "retrieved": 1798367702,
+      "modified": null
+    },
+    "north-water-201604-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20160401&end_date=20160430&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "fd74c1f14facdd992c7632bad94321ba13d189485e26d5ab90101fb1711b1df6",
+      "retrieved": 1798367702,
+      "modified": null
+    },
+    "north-air-201604-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20160401&end_date=20160430&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "20ed29041b31e7ef0d1785041e8032259598b57de07b8e13262d7c65c4f15306",
+      "retrieved": 1798367702,
+      "modified": null
+    },
+    "north-water-201605-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20160501&end_date=20160531&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "c5358311863057af174ad576b2c66668ec5191eae9fe76233eb0bd96cac0aa76",
+      "retrieved": 1798367703,
+      "modified": null
+    },
+    "north-air-201605-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20160501&end_date=20160531&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "e1788d252ea9f4e2323b5086af737e1caa81cbbdf295f344eb52f21aaabf819a",
+      "retrieved": 1798367703,
+      "modified": null
+    },
+    "north-water-201606-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20160601&end_date=20160630&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "5ad7ea08d1edb9ba745b259310eb2ae7e25a114f12aef4075549ed358519682c",
+      "retrieved": 1798367703,
+      "modified": null
+    },
+    "north-air-201606-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20160601&end_date=20160630&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "7e9acf09c982ef61434ce163a0e2983fdd24c0cbb9e09c4f3acf2d36f8219027",
+      "retrieved": 1798367704,
+      "modified": null
+    },
+    "north-water-201607-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20160701&end_date=20160731&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "41376af59840c52ac1fa0c0d7e7c543de2a53672018cee62fc449f301107a35f",
+      "retrieved": 1798367704,
+      "modified": null
+    },
+    "north-air-201607-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20160701&end_date=20160731&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "d89468b703d7c0bd26a33807431022ec1f3f999f04f28c6ffaf0620e5f9e4607",
+      "retrieved": 1798367704,
+      "modified": null
+    },
+    "north-water-201608-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20160801&end_date=20160831&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "3bd3e92cc375835d45834c43235601612aaa87f8ffaaad7cafb8602bb478232f",
+      "retrieved": 1798367707,
+      "modified": null
+    },
+    "north-air-201608-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20160801&end_date=20160831&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "c69caad916a950c3c431bcedd6ae634e1039a515790efdb90b8d2a7a9bac231a",
+      "retrieved": 1798367707,
+      "modified": null
+    },
+    "north-water-201609-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20160901&end_date=20160930&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "9357b0349d6791e7db3bfff4f1a65cea4a5293f6cb91067d11b8374149aec87a",
+      "retrieved": 1798367707,
+      "modified": null
+    },
+    "north-air-201609-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20160901&end_date=20160930&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "519eedcb2a9c5daae19b8de23eeca5fcd27420a1c31d8fa86cc466526bcebadc",
+      "retrieved": 1798367708,
+      "modified": null
+    },
+    "north-water-201610-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20161001&end_date=20161031&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "f71fd520683f377454785c423b2d7c6d62a41a8fd5159d8711796f2efcd01016",
+      "retrieved": 1798367708,
+      "modified": null
+    },
+    "north-air-201610-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20161001&end_date=20161031&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "f0eafb46906d6f228cd94ac0f5df0d2c28e05434bdaa117dd20a31c327eb641d",
+      "retrieved": 1798367708,
+      "modified": null
+    },
+    "north-water-201611-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20161101&end_date=20161130&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "c80dbb8b865eb21a4fa43b66a89f0d2f7bc4388e56159f87a5109b1f2151d303",
+      "retrieved": 1798367709,
+      "modified": null
+    },
+    "north-air-201611-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20161101&end_date=20161130&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "1c2d7685d4bc9c7a0cfb528b738fdedbc4ba49d84a58a015176a126a58dfb2ec",
+      "retrieved": 1798367709,
+      "modified": null
+    },
+    "north-water-201612-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20161201&end_date=20161231&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "73083c611ad443f2ef14dc6a3e8ca64de8dab8db02ad9e6cad12305ab503a1a1",
+      "retrieved": 1798367710,
+      "modified": null
+    },
+    "north-air-201612-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20161201&end_date=20161231&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "7c1c5fc30f8d089e5b14785bb3b7a872e87e7733fb2c32aef92bb152f1583e31",
+      "retrieved": 1798367710,
+      "modified": null
+    },
+    "north-water-201701-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20170101&end_date=20170131&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "be9600485b48c219d720c95c90233efc6776fec3293e53b612d912ce67165ac2",
+      "retrieved": 1798367712,
+      "modified": null
+    },
+    "north-air-201701-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20170101&end_date=20170131&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "8b812fd0752ade9f3539f6a871cb5ef50bb76255cf38fdcd41a6d5eb08316048",
+      "retrieved": 1798367713,
+      "modified": null
+    },
+    "north-water-201702-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20170201&end_date=20170228&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "8fb2506ea395c4454129c8170b660266a1139e93638024999384733aca59b13e",
+      "retrieved": 1798367713,
+      "modified": null
+    },
+    "north-air-201702-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20170201&end_date=20170228&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "d859fe67248e9470667bb1e233652a73512f46813c4851993a79178a0c751d56",
+      "retrieved": 1798367713,
+      "modified": null
+    },
+    "north-water-201703-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20170301&end_date=20170331&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "021b0de1c30ce04fc4210994a4872193d155f0aa6dda9fee03782114b35c9f4c",
+      "retrieved": 1798367714,
+      "modified": null
+    },
+    "north-air-201703-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20170301&end_date=20170331&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "d85f341d1b1d0386ed06efe508f42ed8dc3398f606f07e1302ca589eb57ddbc9",
+      "retrieved": 1798367714,
+      "modified": null
+    },
+    "north-water-201704-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20170401&end_date=20170430&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "59550d9bd7015341187493e820592f9bef43ef0663cf7aeb9db29801bec0c69e",
+      "retrieved": 1798367714,
+      "modified": null
+    },
+    "north-air-201704-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20170401&end_date=20170430&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "34127e39ed289889d56c4faa73f2176829d3760da55c7b6d4ca5e667a806bd14",
+      "retrieved": 1798367715,
+      "modified": null
+    },
+    "north-water-201705-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20170501&end_date=20170531&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "9ee2cca7a8f7e55da9d103bbddfe76aa6c68737385906b7a4fb82089b70f6e8f",
+      "retrieved": 1798367715,
+      "modified": null
+    },
+    "north-air-201705-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20170501&end_date=20170531&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "323f76de57ea295e54b254ce6ac731f42a38701aa6ee168573ba87b474af116f",
+      "retrieved": 1798367715,
+      "modified": null
+    },
+    "north-water-201706-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20170601&end_date=20170630&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "6791bf8b3772a8d573cf56e28b337780da01b5303a08821df68e71edb0b8c5a4",
+      "retrieved": 1798367718,
+      "modified": null
+    },
+    "north-air-201706-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20170601&end_date=20170630&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "d664487f3805c60afbaac8ee0d806252fd72ba51a464476651be8cb32c72def4",
+      "retrieved": 1798367718,
+      "modified": null
+    },
+    "north-water-201707-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20170701&end_date=20170731&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "568e6e3f9eab6479b4e62d497857263874efb322a9b69947ac69b4771781d8f4",
+      "retrieved": 1798367718,
+      "modified": null
+    },
+    "north-air-201707-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20170701&end_date=20170731&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "b3d1fc8dd44b1675193d840758b369b1656a8c613c94dd5dbe7727527cab24f0",
+      "retrieved": 1798367719,
+      "modified": null
+    },
+    "north-water-201708-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20170801&end_date=20170831&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "a512e527af28739756c365939a2bc6ba22f8cb2d47db3c81dd1f459c2af7ef1c",
+      "retrieved": 1798367719,
+      "modified": null
+    },
+    "north-air-201708-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20170801&end_date=20170831&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "db4095726b06a372f30065f746b9336453ed5d435a3fb8352d9a94f0e35c34d9",
+      "retrieved": 1798367719,
+      "modified": null
+    },
+    "north-water-201709-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20170901&end_date=20170930&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "dfa082a16d06dfc3dba333311bd90fc9aa29bf454ee5b86e84fd3249b05ad0c9",
+      "retrieved": 1798367720,
+      "modified": null
+    },
+    "north-air-201709-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20170901&end_date=20170930&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "d4ce069589ca4c7c2d3afb90a348aa8810cad20dd273a8fd9f2a3d8165ae97d3",
+      "retrieved": 1798367720,
+      "modified": null
+    },
+    "north-water-201710-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20171001&end_date=20171031&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "c803a04cdb99d53ef6b9d87e9041b4cc948ac095cbb23c261825d62ff081b154",
+      "retrieved": 1798367720,
+      "modified": null
+    },
+    "north-air-201710-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20171001&end_date=20171031&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "0c6947fa47c56d584bd6679f9d58fdd951de59cbcd14adeda726e253d8c3b061",
+      "retrieved": 1798367721,
+      "modified": null
+    },
+    "north-water-201711-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20171101&end_date=20171130&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "affb85131496974f225b91ef2b495b279c294f924ecba26a22b0c79e7f1fde7f",
+      "retrieved": 1798367725,
+      "modified": null
+    },
+    "north-air-201711-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20171101&end_date=20171130&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "44179491c2b5fc67aa3052f143f33ebac9846e1b21d81f4ebfdcc464ad56e25a",
+      "retrieved": 1798367725,
+      "modified": null
+    },
+    "north-water-201712-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20171201&end_date=20171231&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "8b9f12f29d10084e465bc8d0de3e2b33e1df63acbf1ec3dcee518397c32a0d7a",
+      "retrieved": 1798367726,
+      "modified": null
+    },
+    "north-air-201712-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20171201&end_date=20171231&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "834a7e92de6cbfc0f0ccc0b0c81370a2a648378c32325a3a43a91d66759884ff",
+      "retrieved": 1798367726,
+      "modified": null
+    },
+    "north-water-201801-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20180101&end_date=20180131&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "08361dd70c1898d1f7c37141dd47ad8539cb44cb521ad6bd44ddb99bb3821fe2",
+      "retrieved": 1798367727,
+      "modified": null
+    },
+    "north-air-201801-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20180101&end_date=20180131&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "54cd9a73851ce5227da08172e03f197415515ebaed08d3bf22ee0f4c708831f8",
+      "retrieved": 1798367727,
+      "modified": null
+    },
+    "north-water-201802-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20180201&end_date=20180228&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "823d007a0ae545351614e8f2c31ff3a455205da985862d44fa12785690a760ad",
+      "retrieved": 1798367727,
+      "modified": null
+    },
+    "north-air-201802-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20180201&end_date=20180228&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "478d2ab16a385c0beae1391805422ff293d4e74c3452f8097fd7207e82dbb22e",
+      "retrieved": 1798367728,
+      "modified": null
+    },
+    "north-water-201803-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20180301&end_date=20180331&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "15ef050f04ea22e7aa46f40675098596567c7afb639db757c9020d9ee436f3de",
+      "retrieved": 1798367728,
+      "modified": null
+    },
+    "north-air-201803-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20180301&end_date=20180331&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "cd61588f10a79b43ca613b4ffb3b828503ab1eb24643c451ac4cd12c2331ea6e",
+      "retrieved": 1798367729,
+      "modified": null
+    },
+    "north-water-201804-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20180401&end_date=20180430&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "bdeb45296a621f4ca491aa967f050d60f810eb06a3985e183e031e255ff386a4",
+      "retrieved": 1798367735,
+      "modified": null
+    },
+    "north-air-201804-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20180401&end_date=20180430&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "ecdcb54088b44452826478dcc4adc730f93bd904f7870a5fb09da5b87b22b4f0",
+      "retrieved": 1798367735,
+      "modified": null
+    },
+    "north-water-201805-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20180501&end_date=20180531&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "84eabad8474bd1b06c6bd46d6a2f986cda96500905ff6e1da638b0175b018270",
+      "retrieved": 1798367736,
+      "modified": null
+    },
+    "north-air-201805-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20180501&end_date=20180531&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "6b23c295a171ec69644062020f2892e3751d6dbb0af9fc87c38adc06a00174e1",
+      "retrieved": 1798367736,
+      "modified": null
+    },
+    "north-water-201806-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20180601&end_date=20180630&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "27b63ddf37e5dbb1c5be2c8d80f5023f883ee51383682d225b047fe749efaabb",
+      "retrieved": 1798367737,
+      "modified": null
+    },
+    "north-air-201806-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20180601&end_date=20180630&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "e66f3cdf901a9426ec1c926d0125046e0cc8e6997e0e3ec2f3c46384b3f08fb9",
+      "retrieved": 1798367738,
+      "modified": null
+    },
+    "north-water-201807-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20180701&end_date=20180731&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "66bb0d9a35715f527c6e5af3a2cffc3501f103a0e1704101ba90249ae6dc103d",
+      "retrieved": 1798367738,
+      "modified": null
+    },
+    "north-air-201807-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20180701&end_date=20180731&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "a94f93a14e7d120f1af75a63e867035ad445dce3a0a0256b764783b897a057b6",
+      "retrieved": 1798367739,
+      "modified": null
+    },
+    "north-water-201808-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20180801&end_date=20180831&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "7d953169dd17690435041f50b795fb0fc7dfa96bac062da66a82ea0afc0d39b9",
+      "retrieved": 1798367739,
+      "modified": null
+    },
+    "north-air-201808-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20180801&end_date=20180831&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "cceb1417aaace8125959d7d3f3a973a2301f0280c3f1b0e07191195ee882aa1d",
+      "retrieved": 1798367740,
+      "modified": null
+    },
+    "north-water-201809-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20180901&end_date=20180930&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "a3e384cea864f6c8d29c15f70783292bba5f96f3b0c10eeb23563d522475abdc",
+      "retrieved": 1798367746,
+      "modified": null
+    },
+    "north-air-201809-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20180901&end_date=20180930&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "9975d72fccb51151d82e4c14c23b084a69c818dedf7ac1989f81a55296705257",
+      "retrieved": 1798367747,
+      "modified": null
+    },
+    "north-water-201810-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20181001&end_date=20181031&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "0b8d170402a8532a735bd0105253961571ee77f0a3826bfb5b511fd428b39a50",
+      "retrieved": 1798367747,
+      "modified": null
+    },
+    "north-air-201810-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20181001&end_date=20181031&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "0ee9e427f2002233f4b780c87f1f3920785c789ea99fb5b47e08de0427d2e116",
+      "retrieved": 1798367747,
+      "modified": null
+    },
+    "north-water-201811-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20181101&end_date=20181130&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "c9f7cdea7e7eb0231fa75a5040001d5e8050232ad507e6fa5ff12817124a45da",
+      "retrieved": 1798367748,
+      "modified": null
+    },
+    "north-air-201811-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20181101&end_date=20181130&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "d0b67450a2a43879938743aede9fedb8250f28236771c55d3bac6e889c6b6be1",
+      "retrieved": 1798367748,
+      "modified": null
+    },
+    "north-water-201812-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20181201&end_date=20181231&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "c76f6b5c400724bc96884e555740ef7523866f34b2e293c5b305dcc3a623269f",
+      "retrieved": 1798367749,
+      "modified": null
+    },
+    "north-air-201812-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20181201&end_date=20181231&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "8d9afed69c47a9d1b3ea215c593252d6ed504d40b809befc1cd3a6f761025a2e",
+      "retrieved": 1798367749,
+      "modified": null
+    },
+    "north-water-201901-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20190101&end_date=20190131&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f",
+      "retrieved": 1798367749,
+      "modified": null
+    },
+    "north-air-201901-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20190101&end_date=20190131&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "1c0906211b35e40cdd1adc96c15d9129b5e1d4ecad0e4197fc57ee8a04cc4235",
+      "retrieved": 1798367750,
+      "modified": null
+    },
+    "north-water-201902-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20190201&end_date=20190228&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f",
+      "retrieved": 1798367755,
+      "modified": null
+    },
+    "north-air-201902-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20190201&end_date=20190228&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "379778aacf723a7931ed8912b5491b021ca82e82f0345c102c612606692c0f40",
+      "retrieved": 1798367755,
+      "modified": null
+    },
+    "north-water-201903-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20190301&end_date=20190331&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f",
+      "retrieved": 1798367756,
+      "modified": null
+    },
+    "north-air-201903-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20190301&end_date=20190331&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "8d224861f90d2b1e9b98d9eaede271dcadfcd7e7162b71796e114d910ae14e80",
+      "retrieved": 1798367757,
+      "modified": null
+    },
+    "north-water-201904-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20190401&end_date=20190430&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f",
+      "retrieved": 1798367757,
+      "modified": null
+    },
+    "north-air-201904-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20190401&end_date=20190430&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "ca083063fecb86d813f0cc08313014c373002eeca9dabf48c99812eca71bfe88",
+      "retrieved": 1798367758,
+      "modified": null
+    },
+    "north-water-201905-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20190501&end_date=20190531&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f",
+      "retrieved": 1798367758,
+      "modified": null
+    },
+    "north-air-201905-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20190501&end_date=20190531&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f",
+      "retrieved": 1798367759,
+      "modified": null
+    },
+    "north-water-201906-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20190601&end_date=20190630&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f",
+      "retrieved": 1798367759,
+      "modified": null
+    },
+    "north-air-201906-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20190601&end_date=20190630&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f",
+      "retrieved": 1798367760,
+      "modified": null
+    },
+    "north-water-201907-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20190701&end_date=20190731&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f",
+      "retrieved": 1798367767,
+      "modified": null
+    },
+    "north-air-201907-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20190701&end_date=20190731&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f",
+      "retrieved": 1798367767,
+      "modified": null
+    },
+    "north-water-201908-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20190801&end_date=20190831&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f",
+      "retrieved": 1798367768,
+      "modified": null
+    },
+    "north-air-201908-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20190801&end_date=20190831&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f",
+      "retrieved": 1798367769,
+      "modified": null
+    },
+    "north-water-201909-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20190901&end_date=20190930&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "99d41ea199239b9b546e3ea4a95ceff5e1c586d308389a919d7ebbecb92acbcc",
+      "retrieved": 1798367769,
+      "modified": null
+    },
+    "north-air-201909-h.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20190901&end_date=20190930&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon&interval=h",
+      "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f",
+      "retrieved": 1798367770,
+      "modified": null
+    },
+    "north-water-201901-6.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20190101&end_date=20190131&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon",
+      "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f",
+      "retrieved": 1798367793,
+      "modified": null
+    },
+    "north-water-201902-6.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20190201&end_date=20190228&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon",
+      "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f",
+      "retrieved": 1798367794,
+      "modified": null
+    },
+    "north-water-201903-6.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20190301&end_date=20190331&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon",
+      "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f",
+      "retrieved": 1798367794,
+      "modified": null
+    },
+    "north-water-201904-6.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20190401&end_date=20190430&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon",
+      "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f",
+      "retrieved": 1798367794,
+      "modified": null
+    },
+    "north-water-201905-6.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20190501&end_date=20190531&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon",
+      "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f",
+      "retrieved": 1798367795,
+      "modified": null
+    },
+    "north-air-201905-6.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20190501&end_date=20190531&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon",
+      "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f",
+      "retrieved": 1798367795,
+      "modified": null
+    },
+    "north-water-201906-6.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20190601&end_date=20190630&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon",
+      "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f",
+      "retrieved": 1798367796,
+      "modified": null
+    },
+    "north-air-201906-6.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20190601&end_date=20190630&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon",
+      "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f",
+      "retrieved": 1798367796,
+      "modified": null
+    },
+    "north-water-201907-6.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20190701&end_date=20190731&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon",
+      "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f",
+      "retrieved": 1798367796,
+      "modified": null
+    },
+    "north-air-201907-6.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20190701&end_date=20190731&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon",
+      "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f",
+      "retrieved": 1798367797,
+      "modified": null
+    },
+    "north-water-201908-6.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20190801&end_date=20190831&station=9418767&product=water_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon",
+      "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f",
+      "retrieved": 1798367802,
+      "modified": null
+    },
+    "north-air-201908-6.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20190801&end_date=20190831&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon",
+      "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f",
+      "retrieved": 1798367802,
+      "modified": null
+    },
+    "north-air-201909-6.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20190901&end_date=20190930&station=9418767&product=air_temperature&time_zone=gmt&units=metric&format=json&application=sturgeon",
+      "sha256": "500bdf8b7540e3b178fa94711e95e7bd7633578dac4778da5faed9dc45cbfb0f",
+      "retrieved": 1798367803,
+      "modified": null
+    }
+  }
+}

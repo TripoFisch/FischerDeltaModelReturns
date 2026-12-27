@@ -1,0 +1,65 @@
+{
+  "id": "humboldt-habitat-entrance-20261227",
+  "title": "Would an entrance thermometer recognize warm water inside Humboldt Bay?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "reject",
+  "summary": "Both estimates missed every one of the 4,450 warm hours in the first two summers at Mad River Slough.",
+  "question": "Can the bay entrance and local air measurements describe the hours when the northern slough crosses the temperature bands used in the habitat model?",
+  "physics": "Neither the entrance alone nor a box relaxing toward local air captured the warm interior water.",
+  "prediction": "These are simultaneous comparisons using final observations. No future lead, fish catch or issued skill was scored.",
+  "decision": "Reject both temperature shortcuts. Test local heating, depth and residence with independent data.",
+  "method": [
+    "Compare simultaneous slough observations with the entrance reading and a fixed heat exchange model. Keep the two periods and warm season separate."
+  ],
+  "measured": [
+    "Usable hours, temperature bias, mean and 90th percentile absolute error, missed warm events, false alarms and temperature band agreement."
+  ],
+  "results": [
+    "Both estimates missed every one of the 4,450 warm hours in the first two summers at Mad River Slough.",
+    "The entrance alone missed by 6.67 °C on average in May through August 2016–17. Adding air increased the error to 6.94 °C.",
+    "Late groups covered only 49.0% and 51.7% of clock hours. Neither qualified."
+  ],
+  "limitations": [
+    "The 2019 entrance water record was unavailable through August. The temperature categories refer to water only."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Original driver records stay outside the repository."
+  ],
+  "evidence": [
+    {
+      "label": "Entrance",
+      "path": "tools/validation/humboldt_habitat_20261227/entrance.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/humboldt_habitat_20261227/README.md"
+    },
+    {
+      "label": "Paired hours and errors",
+      "path": "tools/validation/humboldt_habitat_20261227/heat.json"
+    },
+    {
+      "label": "Heat budget and comparison",
+      "path": "tools/validation/humboldt_habitat_20261227/humboldt_heat.py"
+    },
+    {
+      "label": "Water sources",
+      "path": "tools/validation/humboldt_habitat_20261227/inventory.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new Humboldt water results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject both temperature shortcuts. Test local heating, depth and residence with independent data."
+    }
+  ],
+  "source_commit": "93d1287a1ea43464a6ada6508c29091f4e0bf1c7"
+}

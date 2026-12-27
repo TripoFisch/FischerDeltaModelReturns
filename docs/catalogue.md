@@ -494,6 +494,15 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/history/README.md`](../tools/validation/history/README.md)
 
+## Validation archive / humboldt_habitat_20261227
+
+- [`tools/validation/humboldt_habitat_20261227/README.md`](../tools/validation/humboldt_habitat_20261227/README.md)
+- [`tools/validation/humboldt_habitat_20261227/entrance.md`](../tools/validation/humboldt_habitat_20261227/entrance.md)
+- [`tools/validation/humboldt_habitat_20261227/fish.md`](../tools/validation/humboldt_habitat_20261227/fish.md)
+- [`tools/validation/humboldt_habitat_20261227/missing.md`](../tools/validation/humboldt_habitat_20261227/missing.md)
+- [`tools/validation/humboldt_habitat_20261227/protocol.md`](../tools/validation/humboldt_habitat_20261227/protocol.md)
+- [`tools/validation/humboldt_habitat_20261227/variant.md`](../tools/validation/humboldt_habitat_20261227/variant.md)
+
 ## Validation archive / ice_stamukhi_tupperware_c7_20261208
 
 - [`tools/validation/ice_stamukhi_tupperware_c7_20261208/RESULTS.md`](../tools/validation/ice_stamukhi_tupperware_c7_20261208/RESULTS.md)

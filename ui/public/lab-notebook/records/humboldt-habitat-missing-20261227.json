@@ -1,0 +1,73 @@
+{
+  "id": "humboldt-habitat-missing-20261227",
+  "title": "Does missing habitat look like poor fishing?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "summary": "All 18 open target days without input support in six regions received a zero feeding score. The revised calculation marks those cases unavailable.",
+  "question": "Can we report a missing water estimate without labelling it a poor day, while leaving supported scores and protections intact?",
+  "physics": "This is a reporting correction. It leaves water, habitat values, closures and warnings intact.",
+  "prediction": "The published examples count model outputs. They cannot establish predictive skill.",
+  "decision": "Retain explicit missing estimates in new advisories and the reader. Leave earlier issues intact. Deployment is separate.",
+  "method": [
+    "Count current issues in every region and compare controlled calendar, missing, closure and numeric cases. Replay the reading page in two desktop browsers."
+  ],
+  "measured": [
+    "Species-days by support, missing advisories reported as numbers, unchanged supported values, warnings, closures and pages with explicit gaps."
+  ],
+  "results": [
+    "All 18 open target days without input support in six regions received a zero feeding score. The revised calculation marks those cases unavailable.",
+    "Across 12 targets and two water clarity settings, 226 open missing cases now return no score. The 226 zeros, 226 positive inputs and 186 closed cases retained their original results.",
+    "Chrome and Edge replayed 144 daily rows and the Rhine's empty report. Actual zeros and missing estimates remain distinct."
+  ],
+  "limitations": [
+    "A check of current outputs cannot count all past affected days. Supported habitat scores are not catch probabilities."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Original driver records stay outside the repository."
+  ],
+  "evidence": [
+    {
+      "label": "Missing",
+      "path": "tools/validation/humboldt_habitat_20261227/missing.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/humboldt_habitat_20261227/README.md"
+    },
+    {
+      "label": "Control",
+      "path": "tools/validation/humboldt_habitat_20261227/control.json"
+    },
+    {
+      "label": "Candidate",
+      "path": "tools/validation/humboldt_habitat_20261227/candidate.json"
+    },
+    {
+      "label": "Comparison",
+      "path": "tools/validation/humboldt_habitat_20261227/humboldt_compare.py"
+    },
+    {
+      "label": "Desktop replay",
+      "path": "tools/validation/humboldt_habitat_20261227/browsers.json"
+    },
+    {
+      "label": "Reader checks",
+      "path": "tools/validation/humboldt_habitat_20261227/check_fish_report.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new Humboldt water results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Retain explicit missing estimates in new advisories and the reader. Leave earlier issues intact. Deployment is separate."
+    }
+  ],
+  "source_commit": "93d1287a1ea43464a6ada6508c29091f4e0bf1c7"
+}
