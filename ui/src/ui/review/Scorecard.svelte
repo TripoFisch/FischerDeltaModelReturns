@@ -92,15 +92,17 @@
 {#if region === "sf-bay-delta"}
   <section>
     <h2>What changed in the Delta?</h2>
-    <p>Sturgeon came closer than DSM2 in 30 of 31 salt records across ten December replays,
-      up from 28. Sixteen wins exceeded 5%. Holding the last reading beat Sturgeon in
-      17 of the 24 records with complete starting data.</p>
-    <p>At Mossdale, estimating incoming salt when the upstream input stayed flat helped
-      cut our error from 108 to 78 µS/cm. Holding steady scored 100 and DSM2 scored 114.</p>
-    <p>Among the 14 records away from starting gauges, Sturgeon won 13 comparisons.
-      DSM2 still edged us at Port Chicago. Both models predicted too many flow reversals
-      at Sutter Slough.</p>
-    <p>These are root mean square errors. The forecasts above keep their original scores.
+    <p>Across ten December replays, Sturgeon came closer than DSM2 on 30 of 31 salt records.
+      The number of wins by more than 5% rose from 16 to 18. We won 13 of 14 comparisons
+      away from starting gauges. DSM2 still edged us at Port Chicago.</p>
+    <p>Holding the last reading beat Sturgeon on 17 of 24 complete records.
+      At Old River’s Highway 4 gauge, our conductivity error fell from 95 to 78 µS/cm.
+      At nearby Bacon Island, which supplies no starting readings, it fell from 108 to 99.
+      Holding steady scored 15 and 20 respectively. Smaller errors are better.</p>
+    <p>From December 15 to 25, both models predicted 20 spells of upstream flow
+      at Sutter Slough. The gauge recorded none. We kept the existing flow calculation.</p>
+    <p>These replays compare root mean square errors 6 to 119 hours ahead for salt.
+      The forecasts above keep their original scores.
       <a href="/sturgeon/#delta-salt-replay">See the gauges and the comparison with DSM2</a>.</p>
   </section>
 {/if}

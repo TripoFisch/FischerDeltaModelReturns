@@ -616,7 +616,10 @@ salt_approach = { site = "381142122015801", from_up = [522], from_down = [515], 
 # supplies an independent update to the marsh and its approaches.
 # See tools/validation/scorecard_20261225/twentyfifth.
 salt_start = [
-  { site = "OH4", source = "cdec", channel = 90, length_m = 10000, channels = [84, 85, 86, 88, 89, 90, 91, 92, 94, 95, 96, 97, 101, 102, 104, 105, 106, 107, 108, 111] },
+  # Seed both Old River paths and West Canal from the previous tidal day.
+  # Stop before the Middle River crossing. Extending into 233–235 and
+  # 245–247 hurt early forecasts there (see thirtyfirst/selection.md).
+  { site = "OH4", source = "cdec", channel = 90, length_m = 20000, channels = [84, 85, 86, 88, 89, 90, 91, 92, 94, 95, 96, 97, 101, 102, 104, 105, 106, 107, 108, 111, 236, 237, 238, 239, 240, 241, 242, 243, 244, 232, 255, 257, 252, 253, 254] },
   { site = "VCU", source = "cdec", channel = 229, length_m = 15000, channels = [135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 226, 227, 228, 229, 230, 231, 147, 148, 149, 150, 151] },
   { site = "381142122015801", source = "usgs", channel = 489, length_m = 0, channels = [458, 459, 460, 461, 462, 463, 485, 488, 489, 490, 491, 516, 517] },
   # Independent starts along connected branches, listed in the latest replay.

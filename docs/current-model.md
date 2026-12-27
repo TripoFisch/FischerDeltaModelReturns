@@ -12,10 +12,10 @@ The public Delta map uses only Sturgeon water, including the computed
 channel elevations. DSM2 still initializes the solver, drives canal and
 Bay boundary inputs and supplies an independent calculation for comparison.
 The runs share forcing and warm-up inputs. The
-[latest replay](../tools/validation/scorecard_20261225/thirtieth/)
+[latest replay](../tools/validation/scorecard_20261225/thirtyfirst/)
 compares ten primary and twenty repeat starts. Across 6–119 hours,
-Sturgeon had lower error than DSM2 in 30 of 31 salt series, up from 28.
-Sixteen wins exceeded 5%. At 14 records away from starting gauges
+Sturgeon had lower error than DSM2 in 30 of 31 salt series.
+Eighteen wins exceeded 5%, up from 16. At 14 records away from starting gauges
 Sturgeon won 13. It beat the last reading in only 7 of 24 complete
 comparisons. These historical periods overlap.
 
@@ -26,9 +26,13 @@ comparisons. These historical periods overlap.
   Turner Cut and the Cross Channel include adjacent water. If the
   Vernalis salt supply is flat throughout the preceding tidal day and
   forecast, Mossdale can supply a proxy after issue.
-* Old River
-  at Highway 4 and Victoria Canal must both be valid to initialize the
-  South Delta pair and use the preferred channel at junction 121.
+* Old River at Highway 4 and Victoria Canal must both be valid to
+  initialize the South Delta pair and use the preferred channel at
+  junction 121. The Highway 4 correction tapers over 20 km along the
+  connected branches of Old River. Including the parallel channel and
+  the West Canal approach reduced error at Highway 4 and Bacon Island.
+  Holding steady still beat both models there. The Sutter Slough
+  discharge tests did not qualify for a change to the water solver.
   Antioch, Emmaton, Dutch Slough, False River, Prisoners Point, Delta
   Cross Channel, Liberty Island and Mossdale supply separate starting
   estimates on connected reaches. The two western updates stop before
