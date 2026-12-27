@@ -1,0 +1,77 @@
+{
+  "id": "fish-thermal-inputs-20261227",
+  "title": "Can we test water temperature at fish survey sites?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "We found 100,808 finite temperature readings in 102,601 Delta survey rows. Neither the historical Delta run nor today's Delta channels provide temperature to pair with them.",
+  "question": "Which temperature inputs and observations exist for an independent comparison?",
+  "physics": "The earlier heat-budget test demonstrated a possible mechanism in short windows. It does not supply the daily thermal field for a decade.",
+  "prediction": "There are no matched temperatures in the original ten-year comparison. Its 71,312 salt matches cannot verify thermal habitat.",
+  "decision": "Retain the temperature gap on the card. Test Sturgeon heat transport with independent historical weather and water data before filling it.",
+  "method": [
+    "Match the survey source inventory with archived weather, water temperatures, historical calculations and fields on the public forecast. Preserve existing geographic limits and seasons."
+  ],
+  "measured": [
+    "Matched temperatures by window, site and depth where available. Record explicit gaps before proposing a temperature calculation."
+  ],
+  "results": [
+    "We found 100,808 finite temperature readings in 102,601 Delta survey rows. Neither the historical Delta run nor today's Delta channels provide temperature to pair with them.",
+    "From January 2015 through November 2024 there were 98,580 surface temperatures, 1,178 bottom readings and 1,050 water-column values, before matching.",
+    "The operational observation database contained none of the five checked temperature and weather quantities in this historical period. Dedicated research archives are separate."
+  ],
+  "limitations": [
+    "The survey counts precede geographic and time matching. Future tests must preserve survey position, sampling depth and distance limits.",
+    "No inference from the absence of old readings in today's store to the availability of other archives."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Raw histories stay with their custodians."
+  ],
+  "evidence": [
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/field_outlook_20261227/protocol.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/field_outlook_20261227/README.md"
+    },
+    {
+      "label": "Fields, species and survey coverage",
+      "path": "tools/validation/field_outlook_20261227/inventory.json"
+    },
+    {
+      "label": "Inventory script",
+      "path": "tools/validation/field_outlook_20261227/inventory.py"
+    },
+    {
+      "label": "Original issue assumptions and historical weather",
+      "path": "tools/validation/field_outlook_20261227/inputs.json"
+    },
+    {
+      "label": "Input audit script",
+      "path": "tools/validation/field_outlook_20261227/inputs.py"
+    },
+    {
+      "label": "Original survey match and exclusions",
+      "path": "tools/validation/survey_wq/README.md"
+    },
+    {
+      "label": "Limited heat test",
+      "path": "tools/validation/shallow_bay_heat_wind_surface_mixing_c30_20261208/RESULTS.md"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new cross-region results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Retain the temperature gap on the card. Test Sturgeon heat transport with independent historical weather and water data before filling it."
+    }
+  ]
+}

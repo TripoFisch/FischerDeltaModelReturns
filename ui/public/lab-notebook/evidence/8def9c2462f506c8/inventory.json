@@ -1,0 +1,1543 @@
+{
+  "parameters": {
+    "above_top_of_conservation": 4,
+    "air_pressure": 29,
+    "air_temperature": 37,
+    "chloride": 20,
+    "cloud_cover": 33,
+    "datum": 32,
+    "delta_exports": 1,
+    "delta_inflow": 1,
+    "dew_point": 36,
+    "discharge": 166,
+    "discharge_forecast": 20,
+    "discharge_tidally_filtered": 16,
+    "dissolved_oxygen": 23,
+    "evapotranspiration": 6,
+    "gage_height": 83,
+    "land_surface_temperature": 35,
+    "ndcu": 1,
+    "ndoi": 1,
+    "net_outflow": 1,
+    "precipitation": 15,
+    "precipitation_24h": 22,
+    "precipitation_normal_24h": 22,
+    "pumping": 4,
+    "regulated_release": 1,
+    "reservoir_capacity": 12,
+    "reservoir_inflow": 12,
+    "reservoir_outflow": 13,
+    "reservoir_storage": 13,
+    "reservoir_storage_average": 12,
+    "salinity": 4,
+    "sea_level_anomaly": 1,
+    "slope": 38,
+    "snow_april1_average": 119,
+    "snow_percent_april1": 21,
+    "snow_percent_normal": 4,
+    "snow_stations": 21,
+    "snow_water_equivalent": 162,
+    "snowmelt_24h": 17,
+    "soil_moisture_rootzone": 17,
+    "soil_moisture_rootzone_percentile": 17,
+    "soil_moisture_surface": 17,
+    "soil_wetness_rootzone": 17,
+    "specific_conductance": 61,
+    "specific_conductance_bottom": 5,
+    "specific_conductance_lower": 5,
+    "specific_conductance_upper": 5,
+    "sst_anomaly": 5,
+    "suspended_sediment_lower": 1,
+    "suspended_sediment_upper": 1,
+    "tide_prediction": 20,
+    "top_of_conservation": 4,
+    "turbidity_fnu": 27,
+    "turbidity_fnu_bgc": 1,
+    "turbidity_fnu_median": 1,
+    "turbidity_ntu": 15,
+    "water_level": 85,
+    "water_level_forecast": 11,
+    "water_temperature": 98,
+    "water_temperature_lower": 5,
+    "water_temperature_upper": 5,
+    "wave_direction": 4,
+    "wave_height": 5,
+    "wave_period_mean": 3,
+    "wave_period_peak": 1,
+    "width": 38,
+    "wind_direction": 42,
+    "wind_gust": 9,
+    "wind_speed": 51,
+    "wse": 38
+  },
+  "regions": {
+    "bosporus": {
+      "calendar_days": 3,
+      "dates": [
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29"
+      ],
+      "fishing_sha256": "12d941d7b48b99e0f417c709d5c38eeae40e4a4a7c2858c5485da693ffdd023d",
+      "index_sha256": "a804bf721d7779b4be24c75427fb6eaf125a4699b1e5fa536af53e87ea006364",
+      "issue": "20261227T0600Z",
+      "origin": "2026-12-27T06:00Z",
+      "reaches": {
+        "alibey_kagithane": {
+          "assumptions": [
+            {
+              "how": "ISPRA / IOC harmonic and marine surge forecast, joined over a day, to 2027-01-02T23:00Z, then held",
+              "input": "ispra alibeykoy_head discharge (release)",
+              "last_reading": 1798351200
+            },
+            {
+              "how": "ISPRA / IOC harmonic and marine surge forecast, joined over a day, to 2027-01-02T23:00Z, then held",
+              "input": "ispra eyupsultan_halic discharge (main)",
+              "last_reading": 1798351200
+            }
+          ],
+          "kind": "river-routing",
+          "last_day": "2027-01-10",
+          "quality": []
+        },
+        "tidal": {
+          "assumptions": [],
+          "kind": "1d-tidal-network",
+          "last_day": "2026-12-29",
+          "quality": [
+            "salinity",
+            "ri_e",
+            "depth"
+          ]
+        }
+      },
+      "species": {
+        "atlantic_bonito": {
+          "kind": "target",
+          "positive_days": 0,
+          "reaches": {
+            "tidal": {
+              "positive_days": 0,
+              "reported_days": 0,
+              "scored_days": 0
+            }
+          },
+          "required": [
+            "salinity",
+            "temperature"
+          ],
+          "scored_days": 0
+        }
+      },
+      "version": {
+        "calibration": "c5b37e16c039",
+        "code": "b6e330c399ce",
+        "region": "f44eb6a88be9"
+      }
+    },
+    "columbia": {
+      "calendar_days": 3,
+      "dates": [
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29"
+      ],
+      "fishing_sha256": "5ac687a26ee5b38aa2573ea2052b07ce184e0aa9d07a3753abaec3773083b1bb",
+      "index_sha256": "2578acda99fc502951a44ee1e526d148500de2b280e83f2816b87d5ec50c3fb2",
+      "issue": "20261227T0600Z",
+      "origin": "2026-12-27T06:00Z",
+      "reaches": {
+        "tidal": {
+          "assumptions": [],
+          "kind": "1d-tidal-network",
+          "last_day": "2026-12-29",
+          "quality": [
+            "depth"
+          ]
+        },
+        "willamette": {
+          "assumptions": [
+            {
+              "how": "held at its last value (the reach's top: no forecast or release schedule is published for it)",
+              "input": "usgs 14191000 discharge (release)",
+              "last_reading": 1798351200
+            },
+            {
+              "how": "held at its last value",
+              "input": "usgs 14197900 discharge (main)",
+              "last_reading": 1798351200
+            }
+          ],
+          "kind": "river-routing",
+          "last_day": "2027-01-10",
+          "quality": []
+        }
+      },
+      "species": {
+        "columbia_steelhead_wild": {
+          "kind": "protected",
+          "positive_days": null,
+          "reaches": {
+            "tidal": {
+              "positive_days": null,
+              "reported_days": 0,
+              "scored_days": null
+            },
+            "willamette": {
+              "positive_days": null,
+              "reported_days": 0,
+              "scored_days": null
+            }
+          },
+          "required": [
+            "temperature",
+            "salinity"
+          ],
+          "scored_days": null
+        },
+        "columbia_white_sturgeon": {
+          "kind": "target",
+          "positive_days": 0,
+          "reaches": {
+            "tidal": {
+              "positive_days": 0,
+              "reported_days": 0,
+              "scored_days": 0
+            },
+            "willamette": {
+              "positive_days": 0,
+              "reported_days": 0,
+              "scored_days": 0
+            }
+          },
+          "required": [
+            "salinity",
+            "temperature"
+          ],
+          "scored_days": 0
+        },
+        "fall_chinook_buoy10": {
+          "kind": "target",
+          "positive_days": 0,
+          "reaches": {
+            "tidal": {
+              "positive_days": 0,
+              "reported_days": 0,
+              "scored_days": 0
+            },
+            "willamette": {
+              "positive_days": 0,
+              "reported_days": 0,
+              "scored_days": 0
+            }
+          },
+          "required": [
+            "salinity",
+            "temperature"
+          ],
+          "scored_days": 0
+        },
+        "spring_chinook_columbia": {
+          "kind": "target",
+          "positive_days": 0,
+          "reaches": {
+            "tidal": {
+              "positive_days": 0,
+              "reported_days": 0,
+              "scored_days": 0
+            },
+            "willamette": {
+              "positive_days": 0,
+              "reported_days": 0,
+              "scored_days": 0
+            }
+          },
+          "required": [
+            "salinity",
+            "temperature"
+          ],
+          "scored_days": 0
+        }
+      },
+      "version": {
+        "calibration": "333a1c805e74",
+        "code": "b6e330c399ce",
+        "region": "b5a97fe10f58"
+      }
+    },
+    "humboldt-bay": {
+      "calendar_days": 3,
+      "dates": [
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29"
+      ],
+      "fishing_sha256": "22293b880457272f5f1e249a68e29970b65f87229db9c477e0b6a161baa481de",
+      "index_sha256": "f8c8cb2d2c540b6a313de397473588602427a415b0f323629156dc405ac98e70",
+      "issue": "20261227T0645Z",
+      "origin": "2026-12-27T06:45Z",
+      "reaches": {
+        "mad": {
+          "assumptions": [
+            {
+              "how": "held at its last value (no forecast is published for this gauge)",
+              "input": "usgs 11481000 discharge (release)",
+              "last_reading": 1798353900
+            }
+          ],
+          "kind": "river-routing",
+          "last_day": "2027-01-10",
+          "quality": []
+        },
+        "tidal": {
+          "assumptions": [],
+          "kind": "1d-tidal-network",
+          "last_day": "2026-12-29",
+          "quality": [
+            "salinity",
+            "ri_e",
+            "depth"
+          ]
+        }
+      },
+      "species": {
+        "california_halibut": {
+          "kind": "target",
+          "positive_days": 0,
+          "reaches": {
+            "tidal": {
+              "positive_days": 0,
+              "reported_days": 0,
+              "scored_days": 0
+            }
+          },
+          "required": [
+            "salinity",
+            "temperature"
+          ],
+          "scored_days": 0
+        },
+        "green_sturgeon_protected": {
+          "kind": "protected",
+          "positive_days": null,
+          "reaches": {
+            "mad": {
+              "positive_days": null,
+              "reported_days": 0,
+              "scored_days": null
+            },
+            "tidal": {
+              "positive_days": null,
+              "reported_days": 0,
+              "scored_days": null
+            }
+          },
+          "required": [
+            "temperature",
+            "salinity"
+          ],
+          "scored_days": null
+        }
+      },
+      "version": {
+        "calibration": "78e5655ee39b",
+        "code": "b6e330c399ce",
+        "region": "c157fbb2bd3a"
+      }
+    },
+    "mississippi-atchafalaya": {
+      "calendar_days": 3,
+      "dates": [
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29"
+      ],
+      "fishing_sha256": "0de85b9d6afa8b5677dceb422d48e4293abbf9b5cb402f4b20f46cae2990d685",
+      "index_sha256": "b58758481f9d73cd958b061c046cddf806f06464e55ef89f08b4e460fc0b8779",
+      "issue": "20261227T0615Z",
+      "origin": "2026-12-27T06:15Z",
+      "reaches": {
+        "mississippi_head": {
+          "assumptions": [
+            {
+              "how": "held at its last value (no forecast is published for this gauge)",
+              "input": "usgs 07374000 discharge (release)",
+              "last_reading": 1798352100
+            }
+          ],
+          "kind": "river-routing",
+          "last_day": "2027-01-10",
+          "quality": []
+        },
+        "tidal": {
+          "assumptions": [],
+          "kind": "1d-tidal-network",
+          "last_day": "2026-12-29",
+          "quality": [
+            "salinity",
+            "ri_e",
+            "depth"
+          ]
+        }
+      },
+      "species": {
+        "gulf_red_drum": {
+          "kind": "target",
+          "positive_days": 0,
+          "reaches": {
+            "tidal": {
+              "positive_days": 0,
+              "reported_days": 0,
+              "scored_days": 0
+            }
+          },
+          "required": [
+            "salinity",
+            "temperature"
+          ],
+          "scored_days": 0
+        }
+      },
+      "version": {
+        "calibration": "efa96a40f109",
+        "code": "b6e330c399ce",
+        "region": "52eca87a5c07"
+      }
+    },
+    "ny-harbor": {
+      "calendar_days": 3,
+      "dates": [
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29"
+      ],
+      "fishing_sha256": "11ee1547fa37b88758edb5a93bbffa7293ad00f4eadd8cc54a0fe7dd7a3755fd",
+      "index_sha256": "1f92021d0175f876b23fbbd6e90ad30a3a927855976c5c1a07910ac95aaee7ed",
+      "issue": "20261227T0515Z",
+      "origin": "2026-12-27T05:15Z",
+      "reaches": {
+        "passaic": {
+          "assumptions": [
+            {
+              "how": "held at its last value (the reach's top: no forecast or release schedule is published for it)",
+              "input": "usgs 01379500 discharge (release)",
+              "last_reading": 1798348500
+            },
+            {
+              "how": "held at its last value",
+              "input": "usgs 01381900 discharge (main)",
+              "last_reading": 1798348500
+            },
+            {
+              "how": "held at its last value",
+              "input": "usgs 01389500 discharge (main)",
+              "last_reading": 1798348500
+            }
+          ],
+          "kind": "river-routing",
+          "last_day": "2027-01-10",
+          "quality": []
+        },
+        "tidal": {
+          "assumptions": [],
+          "kind": "1d-tidal-network",
+          "last_day": "2026-12-29",
+          "quality": [
+            "depth"
+          ]
+        }
+      },
+      "species": {
+        "atlantic_sturgeon_hudson": {
+          "kind": "protected",
+          "positive_days": null,
+          "reaches": {
+            "tidal": {
+              "positive_days": null,
+              "reported_days": 0,
+              "scored_days": null
+            }
+          },
+          "required": [
+            "temperature",
+            "salinity"
+          ],
+          "scored_days": null
+        },
+        "hudson_striped_bass": {
+          "kind": "target",
+          "positive_days": 0,
+          "reaches": {
+            "tidal": {
+              "positive_days": 0,
+              "reported_days": 0,
+              "scored_days": 0
+            }
+          },
+          "required": [
+            "salinity",
+            "temperature"
+          ],
+          "scored_days": 0
+        }
+      },
+      "version": {
+        "calibration": "a02414fcb773",
+        "code": "b6e330c399ce",
+        "region": "d5a218174286"
+      }
+    },
+    "puget-sound": {
+      "calendar_days": 3,
+      "dates": [
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29"
+      ],
+      "fishing_sha256": "997883672f43f340e319dfe8ecbd74e8e496e1e06b8287ce8229fe6250a26179",
+      "index_sha256": "edd75f4a57dda0420cc42cd94d24ee971c6e5c0a23c9c9998265792f50dd1aae",
+      "issue": "20261227T0545Z",
+      "origin": "2026-12-27T05:45Z",
+      "reaches": {
+        "green": {
+          "assumptions": [
+            {
+              "how": "held at its last value (the reach's top: no forecast or release schedule is published for it)",
+              "input": "usgs 12106700 discharge (release)",
+              "last_reading": 1798350300
+            },
+            {
+              "how": "held at its last value",
+              "input": "usgs 12113000 discharge (main)",
+              "last_reading": 1798350300
+            }
+          ],
+          "kind": "river-routing",
+          "last_day": "2027-01-10",
+          "quality": []
+        },
+        "tidal": {
+          "assumptions": [],
+          "kind": "1d-tidal-network",
+          "last_day": "2026-12-29",
+          "quality": [
+            "salinity",
+            "ri_e",
+            "depth"
+          ]
+        }
+      },
+      "species": {
+        "puget_chinook_salmon": {
+          "kind": "protected",
+          "positive_days": null,
+          "reaches": {
+            "green": {
+              "positive_days": null,
+              "reported_days": 0,
+              "scored_days": null
+            },
+            "tidal": {
+              "positive_days": null,
+              "reported_days": 0,
+              "scored_days": null
+            }
+          },
+          "required": [
+            "temperature",
+            "salinity"
+          ],
+          "scored_days": null
+        }
+      },
+      "version": {
+        "calibration": "433fce41e085",
+        "code": "b6e330c399ce",
+        "region": "b66b5517b5db"
+      }
+    },
+    "rhine-meuse": {
+      "calendar_days": 0,
+      "index_sha256": "58370b94c4d5866fedefeed07a2d1eee450b31a44cd7d883ba667ab14af90e48",
+      "issue": "20261227T0630Z",
+      "origin": "2026-12-27T06:30Z",
+      "reaches": {
+        "bovenrijn": {
+          "assumptions": [
+            {
+              "how": "Rijkswaterstaat's forecast, joined over a day, to 2026-12-29T06:00Z, then held",
+              "input": "rws lobith.bovenrijn.tolkamer discharge (release)",
+              "last_reading": 1798353000
+            }
+          ],
+          "kind": "river-routing",
+          "last_day": "2027-01-10",
+          "quality": []
+        },
+        "ijssel": {
+          "assumptions": [
+            {
+              "how": "held at its last value (no forecast is published for this gauge)",
+              "input": "rws westervoort.1 discharge (release)",
+              "last_reading": 1798353000
+            },
+            {
+              "how": "held at its last value (no forecast is published for this gauge)",
+              "input": "rws olst discharge (main)",
+              "last_reading": 1798353000
+            },
+            {
+              "how": "Rijkswaterstaat's forecast, joined over a day, then held",
+              "input": "rws lobith.bovenrijn.tolkamer discharge (groyne fields)",
+              "last_reading": 1798353000
+            }
+          ],
+          "kind": "river-routing",
+          "last_day": "2027-01-10",
+          "quality": []
+        },
+        "maas": {
+          "assumptions": [
+            {
+              "how": "Rijkswaterstaat's forecast, joined over a day, to 2026-12-29T06:00Z, then held",
+              "input": "rws eijsden.grens discharge (release)",
+              "last_reading": 1798350600
+            },
+            {
+              "how": "held at its last value (no forecast is published for this gauge)",
+              "input": "rws venlo discharge (main)",
+              "last_reading": 1798353000
+            },
+            {
+              "how": "Rijkswaterstaat's forecast, joined over a day, to 2026-12-29T06:00Z, then held",
+              "input": "rws megen.maas discharge (main)",
+              "last_reading": 1798353000
+            }
+          ],
+          "kind": "river-routing",
+          "last_day": "2027-01-10",
+          "quality": []
+        },
+        "nederrijn": {
+          "assumptions": [
+            {
+              "how": "held at its last value (no forecast is published for this gauge)",
+              "input": "rws arnhem.nederrijn discharge (release)",
+              "last_reading": 1798353000
+            },
+            {
+              "how": "Rijkswaterstaat's forecast, joined over a day, to 2026-12-29T06:00Z, then held",
+              "input": "rws driel.boven discharge (main)",
+              "last_reading": 1798353000
+            },
+            {
+              "how": "Rijkswaterstaat's forecast, joined over a day, to 2026-12-29T06:00Z, then held",
+              "input": "rws hagestein.boven discharge (main)",
+              "last_reading": 1798353000
+            },
+            {
+              "how": "Rijkswaterstaat's forecast, joined over a day, then held",
+              "input": "rws lobith.bovenrijn.tolkamer discharge (groyne fields)",
+              "last_reading": 1798353000
+            }
+          ],
+          "kind": "river-routing",
+          "last_day": "2027-01-10",
+          "quality": []
+        },
+        "pannerdensch": {
+          "assumptions": [
+            {
+              "how": "held at its last value (no forecast is published for this gauge)",
+              "input": "rws pannerden.pannerdenschkanaal discharge (release)",
+              "last_reading": 1798353000
+            }
+          ],
+          "kind": "river-routing",
+          "last_day": "2027-01-10",
+          "quality": []
+        },
+        "sea": {
+          "assumptions": [],
+          "kind": "coastal-field",
+          "last_day": "2027-01-02",
+          "quality": [
+            "temperature",
+            "salinity",
+            "depth"
+          ]
+        },
+        "tidal": {
+          "assumptions": [],
+          "kind": "1d-tidal-network",
+          "last_day": "2026-12-29",
+          "quality": [
+            "salinity",
+            "ri_e",
+            "depth"
+          ]
+        },
+        "waal": {
+          "assumptions": [
+            {
+              "how": "held at its last value (no forecast is published for this gauge)",
+              "input": "rws millingenaanderijn discharge (release)",
+              "last_reading": 1798353000
+            },
+            {
+              "how": "held at its last value (no forecast is published for this gauge)",
+              "input": "rws tiel.waal discharge (main)",
+              "last_reading": 1798353000
+            },
+            {
+              "how": "Rijkswaterstaat's forecast, joined over a day, then held",
+              "input": "rws lobith.bovenrijn.tolkamer discharge (groyne fields)",
+              "last_reading": 1798353000
+            }
+          ],
+          "kind": "river-routing",
+          "last_day": "2027-01-10",
+          "quality": []
+        }
+      },
+      "species": {},
+      "version": {
+        "calibration": "c7fdb2450521",
+        "code": "b6e330c399ce",
+        "region": "6f6c07db799a"
+      }
+    },
+    "sf-bay-delta": {
+      "calendar_days": 15,
+      "dates": [
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03",
+        "2027-01-04",
+        "2027-01-05",
+        "2027-01-06",
+        "2027-01-07",
+        "2027-01-08",
+        "2027-01-09",
+        "2027-01-10"
+      ],
+      "fishing_sha256": "28b22bb676361e7863f42fbc7150bce8c50d7692115365dde34f4fce14332c5a",
+      "index_sha256": "a5f78d7f4918120fd4adb9be3ab82230121b287e005607fa527d0e56695f7a66",
+      "issue": "20261227T0515Z.r2",
+      "origin": "2026-12-27T05:15Z",
+      "reaches": {
+        "american": {
+          "assumptions": [
+            {
+              "how": "flood-control rule: storage stays below its top of conservation over the inflow forecast, so the release is held, to 2027-01-05T12:00Z, then held",
+              "input": "usgs 11446500 discharge (release)",
+              "last_reading": 1798348500
+            },
+            {
+              "how": "held at its last 25 h mean past its last reading",
+              "input": "release temperature",
+              "last_reading": null
+            },
+            {
+              "how": "Weather Service forecast joined over a day, then its last day again; air pressure held at its 25 h mean",
+              "input": "weather (nearest airport's)",
+              "last_reading": null
+            }
+          ],
+          "kind": "river-routing",
+          "last_day": "2027-01-10",
+          "quality": [
+            "temperature"
+          ]
+        },
+        "bay": {
+          "assumptions": [
+            {
+              "how": "each station's misfit spread along the water; past the last measured day, held at each station's mean misfit over its last three days",
+              "input": "the Bay's salinity and temperature correction",
+              "last_reading": null
+            }
+          ],
+          "kind": "2d-field",
+          "last_day": "2027-01-10",
+          "quality": [
+            "temperature",
+            "salinity",
+            "depth"
+          ]
+        },
+        "bear": {
+          "assumptions": [
+            {
+              "how": "held at its last value (the reach's top: no forecast or release schedule is published for it)",
+              "input": "usgs 11424000 discharge (release)",
+              "last_reading": 1798348500
+            }
+          ],
+          "kind": "river-routing",
+          "last_day": "2027-01-10",
+          "quality": []
+        },
+        "cache": {
+          "assumptions": [
+            {
+              "how": "held at its last value (the reach's top: no forecast or release schedule is published for it)",
+              "input": "usgs 11451000 discharge (release)",
+              "last_reading": 1798348500
+            },
+            {
+              "how": "River Forecast Center RMSC1, joined over a day, to 2027-01-05T12:00Z, then held",
+              "input": "usgs 11451800 discharge (main)",
+              "last_reading": 1798348500
+            },
+            {
+              "how": "River Forecast Center YLOC1, joined over a day, to 2027-01-05T12:00Z, then held",
+              "input": "usgs 11452500 discharge (main)",
+              "last_reading": 1798348500
+            }
+          ],
+          "kind": "river-routing",
+          "last_day": "2027-01-10",
+          "quality": []
+        },
+        "calaveras": {
+          "assumptions": [
+            {
+              "how": "flood-control rule: storage reaches its top of conservation, so the release rises to at least the inflow, to 2027-01-05T12:00Z, then held",
+              "input": "cdec NHG reservoir_outflow (release)",
+              "last_reading": 1798347600
+            },
+            {
+              "how": "an estimate: the National Water Model's storm part (its flow above its own least of the 72 hours before) at NHDPlus flowline 24703576, its analysis and then its forecast, to 27 Dec 17:00 UTC; after it, NRCS curve-number storm runoff of its 261 km² from the Weather Service's measured rain (latest bucket ends 26 Dec 12:00 UTC), its forecast rain to 03 Jan 06:00 UTC, zero rain for 169 model hours without either input; the average ground condition (curve number 78)",
+              "input": "virtual gauge Valley-floor drainage into the Calaveras at Stockton",
+              "last_reading": null
+            },
+            {
+              "how": "held at its last 25 h mean past its last reading",
+              "input": "release temperature",
+              "last_reading": null
+            },
+            {
+              "how": "Weather Service forecast joined over a day, then its last day again; air pressure held at its 25 h mean",
+              "input": "weather (nearest airport's)",
+              "last_reading": null
+            }
+          ],
+          "kind": "river-routing",
+          "last_day": "2027-01-10",
+          "quality": [
+            "temperature"
+          ]
+        },
+        "canals": {
+          "assumptions": [],
+          "kind": "canal-network",
+          "last_day": "2027-01-10",
+          "quality": [
+            "ec",
+            "salinity",
+            "ri_e",
+            "temperature",
+            "ssc"
+          ]
+        },
+        "coast": {
+          "assumptions": [],
+          "kind": "coastal-field",
+          "last_day": "2027-01-10",
+          "quality": [
+            "temperature",
+            "salinity",
+            "depth"
+          ]
+        },
+        "cosumnes": {
+          "assumptions": [
+            {
+              "how": "River Forecast Center MHBC1, joined over a day, to 2027-01-05T12:00Z, then held",
+              "input": "usgs 11335000 discharge (release)",
+              "last_reading": 1798348500
+            },
+            {
+              "how": "River Forecast Center MCNC1, joined over a day, to 2027-01-05T12:00Z, then held",
+              "input": "cdec MCC discharge (main)",
+              "last_reading": 1798348500
+            }
+          ],
+          "kind": "river-routing",
+          "last_day": "2027-01-10",
+          "quality": []
+        },
+        "delta": {
+          "assumptions": [
+            {
+              "how": "forecast FPOC1 to 05JAN2027",
+              "input": "usgs 11447650 discharge",
+              "last_reading": 1798348500
+            },
+            {
+              "how": "forecast VNSC1 to 05JAN2027",
+              "input": "usgs 11303500 discharge",
+              "last_reading": 1798350300
+            },
+            {
+              "how": "an estimate: the National Water Model's storm part (its flow above its own least of the 72 hours before) at NHDPlus flowline 15036559, its analysis and then its forecast, to 27 Dec 17:00 UTC, the curve number before it; after it, NRCS curve-number storm runoff of its 133 km² from the Weather Service's measured rain (latest bucket ends 26 Dec 12:00 UTC), its forecast rain to 03 Jan 06:00 UTC, zero rain for 1480 model hours without either input, zero rain for 240 missing hours in the preceding 10-day runoff initialization; the average ground condition (curve number 79)",
+              "input": "virtual gauge Dry Creek, into Putah Creek (added to /FILL+CHAN/BYOLO040/FLOW//15MIN/)",
+              "last_reading": null
+            },
+            {
+              "how": "held + virtual gauge dry-creek-putah",
+              "input": "usgs 11453000 discharge",
+              "last_reading": 1798349400
+            },
+            {
+              "how": "held",
+              "input": "cdec LIS discharge",
+              "last_reading": 1798351200
+            },
+            {
+              "how": "an estimate: the National Water Model's storm part (its flow above its own least of the 72 hours before) at NHDPlus flowline 3952113, its analysis and then its forecast, to 27 Dec 17:00 UTC, the curve number before it; after it, NRCS curve-number storm runoff of its 397 km² from the Weather Service's measured rain (latest bucket ends 26 Dec 12:00 UTC), its forecast rain to 03 Jan 06:00 UTC, zero rain for 1480 model hours without either input, zero rain for 240 missing hours in the preceding 10-day runoff initialization; the average ground condition (curve number 80)",
+              "input": "virtual gauge Laguna Creek, into the Cosumnes (added to /FILL+CHAN/RCSM075/FLOW//15MIN/)",
+              "last_reading": null
+            },
+            {
+              "how": "an estimate: the National Water Model's storm part (its flow above its own least of the 72 hours before) at NHDPlus flowline 3951897, its analysis and then its forecast, to 27 Dec 17:00 UTC, the curve number before it; after it, NRCS curve-number storm runoff of its 100 km² from the Weather Service's measured rain (latest bucket ends 26 Dec 12:00 UTC), its forecast rain to 03 Jan 06:00 UTC, zero rain for 1480 model hours without either input, zero rain for 240 missing hours in the preceding 10-day runoff initialization; the average ground condition (curve number 80)",
+              "input": "virtual gauge Badger Creek, into the Cosumnes (added to /FILL+CHAN/RCSM075/FLOW//15MIN/)",
+              "last_reading": null
+            },
+            {
+              "how": "held + virtual gauge laguna-creek + virtual gauge badger-creek",
+              "input": "usgs 11335000 discharge",
+              "last_reading": 1798349400
+            },
+            {
+              "how": "usgs 11329500 measurements where available, with gaps and later steps from an estimate: the National Water Model's storm part (its flow above its own least of the 72 hours before) at NHDPlus flowline 3953331, its analysis and then its forecast, to 27 Dec 17:00 UTC, the curve number before it; after it, NRCS curve-number storm runoff of its 843 km² from the Weather Service's measured rain (latest bucket ends 26 Dec 12:00 UTC), its forecast rain to 03 Jan 06:00 UTC, zero rain for 1480 model hours without either input, zero rain for 240 missing hours in the preceding 10-day runoff initialization; the average ground condition (curve number 77)",
+              "input": "virtual gauge Dry Creek, into the Mokelumne (added to /FILL+CHAN/RMKL070/FLOW//15MIN/)",
+              "last_reading": 1798349400
+            },
+            {
+              "how": "held + virtual gauge dry-creek-mokelumne",
+              "input": "cdec CMN reservoir_outflow",
+              "last_reading": 1798012800
+            },
+            {
+              "how": "an estimate: the National Water Model's storm part (its flow above its own least of the 72 hours before) at NHDPlus flowline 24703576, its analysis and then its forecast, to 27 Dec 17:00 UTC, the curve number before it; after it, NRCS curve-number storm runoff of its 261 km² from the Weather Service's measured rain (latest bucket ends 26 Dec 12:00 UTC), its forecast rain to 03 Jan 06:00 UTC, zero rain for 1480 model hours without either input, zero rain for 240 missing hours in the preceding 10-day runoff initialization; the average ground condition (curve number 78)",
+              "input": "virtual gauge Valley-floor drainage into the Calaveras at Stockton (added to /FILL+CHAN/RCAL009/FLOW//15MIN/)",
+              "last_reading": null
+            },
+            {
+              "how": "held + virtual gauge calaveras-stockton",
+              "input": "cdec NHG reservoir_outflow",
+              "last_reading": 1798351200
+            },
+            {
+              "how": "Our Saint-Venant solver from the reference run's starting water, with operated gates.",
+              "input": "flows",
+              "last_reading": null
+            },
+            {
+              "how": "When the tide reverses, part of the water that left the marsh can return. The preceding tide sets the volume held in the approach.",
+              "input": "marsh return flow",
+              "last_reading": null
+            }
+          ],
+          "kind": "1d-tidal-network",
+          "last_day": "2027-01-10",
+          "quality": [
+            "ec",
+            "salinity"
+          ]
+        },
+        "feather": {
+          "assumptions": [
+            {
+              "how": "flood-control rule: storage stays below its top of conservation over the inflow forecast, so the release is held, to 2027-01-05T12:00Z, then held",
+              "input": "cdec THA regulated_release (release)",
+              "last_reading": 1798347600
+            },
+            {
+              "how": "River Forecast Center GRIC1, joined over a day, to 2027-01-05T12:00Z, then held",
+              "input": "cdec GRL discharge (main)",
+              "last_reading": 1798348500
+            },
+            {
+              "how": "held at its last value",
+              "input": "cdec FSB discharge (main)",
+              "last_reading": 1798348500
+            },
+            {
+              "how": "held at its last 25 h mean past its last reading",
+              "input": "release temperature",
+              "last_reading": null
+            },
+            {
+              "how": "Weather Service forecast joined over a day, then its last day again; air pressure held at its 25 h mean",
+              "input": "weather (nearest airport's)",
+              "last_reading": null
+            }
+          ],
+          "kind": "river-routing",
+          "last_day": "2027-01-10",
+          "quality": [
+            "temperature"
+          ]
+        },
+        "merced": {
+          "assumptions": [
+            {
+              "how": "held at its last value (the reach's top: no forecast or release schedule is published for it)",
+              "input": "cdec MSN discharge (release)",
+              "last_reading": 1798348500
+            },
+            {
+              "how": "River Forecast Center STVC1, joined over a day, to 2027-01-05T12:00Z, then held",
+              "input": "cdec MST discharge (main)",
+              "last_reading": 1798348500
+            }
+          ],
+          "kind": "river-routing",
+          "last_day": "2027-01-10",
+          "quality": []
+        },
+        "mokelumne": {
+          "assumptions": [
+            {
+              "how": "held at its last value (the reach's top: no forecast or release schedule is published for it)",
+              "input": "cdec CMN reservoir_outflow (release)",
+              "last_reading": 1798012800
+            }
+          ],
+          "kind": "river-routing",
+          "last_day": "2027-01-10",
+          "quality": []
+        },
+        "putah": {
+          "assumptions": [
+            {
+              "how": "held at its last value (no forecast is published for this gauge)",
+              "input": "cdec PTF discharge (release)",
+              "last_reading": 1798348500
+            }
+          ],
+          "kind": "river-routing",
+          "last_day": "2027-01-10",
+          "quality": []
+        },
+        "river": {
+          "assumptions": [
+            {
+              "how": "flood-control rule: storage stays below its top of conservation over the inflow forecast, so the release is held, to 2027-01-05T12:00Z, then held",
+              "input": "usgs 11370500 discharge (release)",
+              "last_reading": 1798348500
+            },
+            {
+              "how": "River Forecast Center BDBC1, joined over a day, to 2027-01-05T12:00Z, then held",
+              "input": "usgs 11377100 discharge (main)",
+              "last_reading": 1798348500
+            },
+            {
+              "how": "River Forecast Center CLUC1, joined over a day, to 2027-01-05T12:00Z, then held",
+              "input": "usgs 11389500 discharge (main)",
+              "last_reading": 1798348500
+            },
+            {
+              "how": "River Forecast Center WLKC1, joined over a day, to 2027-01-05T12:00Z, then held",
+              "input": "usgs 11390500 discharge (main)",
+              "last_reading": 1798348500
+            },
+            {
+              "how": "River Forecast Center VONC1, joined over a day, to 2027-01-05T12:00Z, then held",
+              "input": "usgs 11425500 discharge (main)",
+              "last_reading": 1798348500
+            },
+            {
+              "how": "River Forecast Center FPOC1, joined over a day, to 2027-01-05T12:00Z, then held",
+              "input": "usgs 11447650 discharge (main)",
+              "last_reading": 1798348500
+            },
+            {
+              "how": "held at its last 25 h mean past its last reading",
+              "input": "release temperature",
+              "last_reading": null
+            },
+            {
+              "how": "Weather Service forecast joined over a day, then its last day again; air pressure held at its 25 h mean",
+              "input": "weather (nearest airport's)",
+              "last_reading": null
+            }
+          ],
+          "kind": "river-routing",
+          "last_day": "2027-01-10",
+          "quality": [
+            "temperature"
+          ]
+        },
+        "san_joaquin": {
+          "assumptions": [
+            {
+              "how": "held at its last value (the reach's top: no forecast or release schedule is published for it)",
+              "input": "usgs 11273400 discharge (release)",
+              "last_reading": 1798348500
+            },
+            {
+              "how": "River Forecast Center NWMC1, joined over a day, to 2027-01-05T12:00Z, then held",
+              "input": "usgs 11274000 discharge (main)",
+              "last_reading": 1798348500
+            },
+            {
+              "how": "River Forecast Center CRDC1, joined over a day, to 2027-01-05T12:00Z, then held",
+              "input": "usgs 11274550 discharge (main)",
+              "last_reading": 1798348500
+            },
+            {
+              "how": "River Forecast Center VNSC1, joined over a day, to 2027-01-05T12:00Z, then held",
+              "input": "usgs 11303500 discharge (main)",
+              "last_reading": 1798348500
+            },
+            {
+              "how": "held at its last 25 h mean past its last reading",
+              "input": "release temperature",
+              "last_reading": null
+            },
+            {
+              "how": "Weather Service forecast joined over a day, then its last day again; air pressure held at its 25 h mean",
+              "input": "weather (nearest airport's)",
+              "last_reading": null
+            }
+          ],
+          "kind": "river-routing",
+          "last_day": "2027-01-10",
+          "quality": [
+            "temperature"
+          ]
+        },
+        "stanislaus": {
+          "assumptions": [
+            {
+              "how": "River Forecast Center OBBC1, joined over a day, to 2027-01-05T12:00Z, then held",
+              "input": "cdec OBB discharge (release)",
+              "last_reading": 1798348500
+            },
+            {
+              "how": "River Forecast Center RIPC1, joined over a day, to 2027-01-05T12:00Z, then held",
+              "input": "usgs 11303000 discharge (main)",
+              "last_reading": 1798348500
+            },
+            {
+              "how": "held at its last 25 h mean past its last reading",
+              "input": "release temperature",
+              "last_reading": null
+            },
+            {
+              "how": "Weather Service forecast joined over a day, then its last day again; air pressure held at its 25 h mean",
+              "input": "weather (nearest airport's)",
+              "last_reading": null
+            }
+          ],
+          "kind": "river-routing",
+          "last_day": "2027-01-10",
+          "quality": [
+            "temperature"
+          ]
+        },
+        "tuolumne": {
+          "assumptions": [
+            {
+              "how": "held at its last value (the reach's top: no forecast or release schedule is published for it)",
+              "input": "usgs 11289650 discharge (release)",
+              "last_reading": 1798348500
+            },
+            {
+              "how": "River Forecast Center MDSC1, joined over a day, to 2027-01-05T12:00Z, then held",
+              "input": "usgs 11290000 discharge (main)",
+              "last_reading": 1798348500
+            },
+            {
+              "how": "held at its last 25 h mean past its last reading",
+              "input": "release temperature",
+              "last_reading": null
+            },
+            {
+              "how": "Weather Service forecast joined over a day, then its last day again; air pressure held at its 25 h mean",
+              "input": "weather (nearest airport's)",
+              "last_reading": null
+            }
+          ],
+          "kind": "river-routing",
+          "last_day": "2027-01-10",
+          "quality": [
+            "temperature"
+          ]
+        },
+        "yolo": {
+          "assumptions": [
+            {
+              "how": "held at its last value (the reach's top: no forecast or release schedule is published for it)",
+              "input": "usgs 11453000 discharge (release)",
+              "last_reading": 1798348500
+            }
+          ],
+          "kind": "river-routing",
+          "last_day": "2027-01-10",
+          "quality": []
+        },
+        "yuba": {
+          "assumptions": [
+            {
+              "how": "follows the River Forecast Center's release forecast NBBC1R upstream (its changes added to today's release), to 2027-01-05T12:00Z, then held",
+              "input": "cdec YRE discharge (release)",
+              "last_reading": 1798348500
+            },
+            {
+              "how": "River Forecast Center MRYC1, joined over a day, to 2027-01-05T12:00Z, then held",
+              "input": "usgs 11421000 discharge (main)",
+              "last_reading": 1798348500
+            }
+          ],
+          "kind": "river-routing",
+          "last_day": "2027-01-10",
+          "quality": []
+        }
+      },
+      "species": {
+        "american_shad": {
+          "kind": "target",
+          "positive_days": 15,
+          "reaches": {
+            "american": {
+              "positive_days": 15,
+              "reported_days": 15,
+              "scored_days": 15
+            },
+            "delta": {
+              "positive_days": 0,
+              "reported_days": 0,
+              "scored_days": 0
+            },
+            "feather": {
+              "positive_days": 15,
+              "reported_days": 15,
+              "scored_days": 15
+            },
+            "river": {
+              "positive_days": 15,
+              "reported_days": 15,
+              "scored_days": 15
+            }
+          },
+          "required": [
+            "salinity",
+            "temperature"
+          ],
+          "scored_days": 15
+        },
+        "fall_run_chinook": {
+          "kind": "target",
+          "positive_days": 0,
+          "reaches": {
+            "american": {
+              "positive_days": 0,
+              "reported_days": 15,
+              "scored_days": 15
+            },
+            "delta": {
+              "positive_days": 0,
+              "reported_days": 0,
+              "scored_days": 0
+            },
+            "feather": {
+              "positive_days": 0,
+              "reported_days": 15,
+              "scored_days": 15
+            },
+            "mokelumne": {
+              "positive_days": 0,
+              "reported_days": 0,
+              "scored_days": 0
+            },
+            "river": {
+              "positive_days": 0,
+              "reported_days": 15,
+              "scored_days": 15
+            },
+            "san_joaquin": {
+              "positive_days": 0,
+              "reported_days": 15,
+              "scored_days": 15
+            }
+          },
+          "required": [
+            "temperature"
+          ],
+          "scored_days": 15
+        },
+        "green_sturgeon": {
+          "kind": "protected",
+          "positive_days": null,
+          "reaches": {
+            "bay": {
+              "positive_days": null,
+              "reported_days": 15,
+              "scored_days": null
+            },
+            "delta": {
+              "positive_days": null,
+              "reported_days": 0,
+              "scored_days": null
+            }
+          },
+          "required": [
+            "temperature",
+            "salinity"
+          ],
+          "scored_days": null
+        },
+        "spring_run_chinook": {
+          "kind": "protected",
+          "positive_days": null,
+          "reaches": {
+            "delta": {
+              "positive_days": null,
+              "reported_days": 0,
+              "scored_days": null
+            },
+            "feather": {
+              "positive_days": null,
+              "reported_days": 0,
+              "scored_days": null
+            },
+            "river": {
+              "positive_days": null,
+              "reported_days": 0,
+              "scored_days": null
+            }
+          },
+          "required": [
+            "temperature"
+          ],
+          "scored_days": null
+        },
+        "striped_bass": {
+          "kind": "target",
+          "positive_days": 15,
+          "reaches": {
+            "bay": {
+              "positive_days": 15,
+              "reported_days": 15,
+              "scored_days": 15
+            },
+            "delta": {
+              "positive_days": 15,
+              "reported_days": 15,
+              "scored_days": 15
+            },
+            "river": {
+              "positive_days": 15,
+              "reported_days": 15,
+              "scored_days": 15
+            }
+          },
+          "required": [
+            "salinity"
+          ],
+          "scored_days": 15
+        },
+        "white_sturgeon": {
+          "kind": "target",
+          "positive_days": 15,
+          "reaches": {
+            "bay": {
+              "positive_days": 15,
+              "reported_days": 15,
+              "scored_days": 15
+            },
+            "delta": {
+              "positive_days": 15,
+              "reported_days": 15,
+              "scored_days": 15
+            }
+          },
+          "required": [
+            "salinity"
+          ],
+          "scored_days": 15
+        },
+        "winter_run_chinook": {
+          "kind": "protected",
+          "positive_days": null,
+          "reaches": {
+            "delta": {
+              "positive_days": null,
+              "reported_days": 0,
+              "scored_days": null
+            },
+            "river": {
+              "positive_days": null,
+              "reported_days": 15,
+              "scored_days": null
+            }
+          },
+          "required": [
+            "temperature"
+          ],
+          "scored_days": null
+        }
+      },
+      "version": {
+        "calibration": "10a26844e2df",
+        "code": "b6e330c399ce",
+        "region": "b2a2e87f70eb"
+      }
+    },
+    "venice-lagoon": {
+      "calendar_days": 3,
+      "dates": [
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29"
+      ],
+      "fishing_sha256": "9841feb50aa1feca5c96efde853b6de2d44280b8d8391346a7f96cf419e04f7d",
+      "index_sha256": "0d661a57f109106461a5bc4b0a36b2bf0e8d996959fe29a182980a2c002b1824",
+      "issue": "20261227T0600Z",
+      "origin": "2026-12-27T06:00Z",
+      "reaches": {
+        "dese": {
+          "assumptions": [
+            {
+              "how": "ISPRA / IOC harmonic and marine surge forecast, joined over a day, to 2027-01-02T23:00Z, then held",
+              "input": "ispra dese_mogliano discharge (release)",
+              "last_reading": 1798351200
+            },
+            {
+              "how": "ISPRA / IOC harmonic and marine surge forecast, joined over a day, to 2027-01-02T23:00Z, then held",
+              "input": "ispra dese_altino discharge (main)",
+              "last_reading": 1798351200
+            }
+          ],
+          "kind": "river-routing",
+          "last_day": "2027-01-10",
+          "quality": []
+        },
+        "tidal": {
+          "assumptions": [],
+          "kind": "1d-tidal-network",
+          "last_day": "2026-12-29",
+          "quality": [
+            "salinity",
+            "ri_e",
+            "depth"
+          ]
+        }
+      },
+      "species": {
+        "adriatic_branzino_orata": {
+          "kind": "target",
+          "positive_days": 0,
+          "reaches": {
+            "tidal": {
+              "positive_days": 0,
+              "reported_days": 0,
+              "scored_days": 0
+            }
+          },
+          "required": [
+            "salinity",
+            "temperature"
+          ],
+          "scored_days": 0
+        },
+        "adriatic_sturgeon_cobice": {
+          "kind": "protected",
+          "positive_days": null,
+          "reaches": {
+            "dese": {
+              "positive_days": null,
+              "reported_days": 0,
+              "scored_days": null
+            },
+            "tidal": {
+              "positive_days": null,
+              "reported_days": 0,
+              "scored_days": null
+            }
+          },
+          "required": [
+            "temperature",
+            "salinity"
+          ],
+          "scored_days": null
+        }
+      },
+      "version": {
+        "calibration": "7b1d1f3b9397",
+        "code": "b6e330c399ce",
+        "region": "2025f3f73f99"
+      }
+    }
+  },
+  "survey": {
+    "delta_window": {
+      "2015": {
+        "rows": 7413,
+        "salinity_psu": 2716,
+        "temperature_c": 7251
+      },
+      "2016": {
+        "rows": 7130,
+        "salinity_psu": 2515,
+        "temperature_c": 6967
+      },
+      "2017": {
+        "rows": 11634,
+        "salinity_psu": 2608,
+        "temperature_c": 11475
+      },
+      "2018": {
+        "rows": 11680,
+        "salinity_psu": 2382,
+        "temperature_c": 11519
+      },
+      "2019": {
+        "rows": 11321,
+        "salinity_psu": 7796,
+        "temperature_c": 11160
+      },
+      "2020": {
+        "rows": 9606,
+        "salinity_psu": 9604,
+        "temperature_c": 9422
+      },
+      "2021": {
+        "rows": 9944,
+        "salinity_psu": 9942,
+        "temperature_c": 9729
+      },
+      "2022": {
+        "rows": 11591,
+        "salinity_psu": 11587,
+        "temperature_c": 11387
+      },
+      "2023": {
+        "rows": 11455,
+        "salinity_psu": 11446,
+        "temperature_c": 11234
+      },
+      "2024": {
+        "rows": 10827,
+        "salinity_psu": 10819,
+        "temperature_c": 10664
+      }
+    },
+    "source_sha256": "8f7010ea004d5ef7f110dfe4229da8520adda60979e635a919f309a238fc436b",
+    "temperature_by_position": {
+      "bottom": 1178,
+      "column": 1050,
+      "surface": 98580
+    }
+  }
+}

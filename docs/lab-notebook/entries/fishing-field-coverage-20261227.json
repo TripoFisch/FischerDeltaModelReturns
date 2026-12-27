@@ -1,0 +1,70 @@
+{
+  "id": "fishing-field-coverage-20261227",
+  "title": "What does a fishing rating actually predict?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "Only the Bay–Delta publication scored any target fish. Four target species had numeric ratings and three had a positive value.",
+  "question": "Can any issued rating be checked against real fish and effort, and what happens when water data are missing?",
+  "physics": "Several regions lack water properties required by the habitat rules. A missing reach is different from a computed zero.",
+  "prediction": "No verified catch rate or probability is available from the forecast archive.",
+  "decision": "Show missing habitat support. Require measured fish and matching effort to judge a bite forecast.",
+  "method": [
+    "Inventory the nine publications, fishing logic, species, observation records and quality controls. Keep proxy fields separate from measured fish."
+  ],
+  "measured": [
+    "Supported locations, measurements, forecast days and meaning of each rating."
+  ],
+  "results": [
+    "Only the Bay–Delta publication scored any target fish. Four target species had numeric ratings and three had a positive value.",
+    "The eight target rules in six other regions all need temperature and salt. None had a scored location. Puget Sound had only a protected species rule. The Rhine had no fishing output.",
+    "Striped bass and white sturgeon had Delta ratings from season and salinity. That reach had no temperature. A missing temperature check can leave a rating without any warning about thermal conditions.",
+    "Of 4,047 effort-recorded white sturgeon net sets, 3,889 had temperature and 170 had salinity. All but 19 took place from August through October."
+  ],
+  "limitations": [
+    "This covers one publication per region. The season can also exclude protected species. Existing surveys informed some rules and cannot serve as fresh validation.",
+    "We used no restricted angler records. Daily catches and fishing effort remain a gap."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Raw histories stay with their custodians."
+  ],
+  "evidence": [
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/field_outlook_20261227/protocol.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/field_outlook_20261227/README.md"
+    },
+    {
+      "label": "Fields, species and survey coverage",
+      "path": "tools/validation/field_outlook_20261227/inventory.json"
+    },
+    {
+      "label": "Inventory script",
+      "path": "tools/validation/field_outlook_20261227/inventory.py"
+    },
+    {
+      "label": "CDFW net sets and sampling effort",
+      "path": "tools/validation/cdfw_sturgeon/results.md"
+    },
+    {
+      "label": "Fish survey terms and seasonal tests",
+      "path": "tools/validation/fish_history/README.md"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new cross-region results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Show missing habitat support. Require measured fish and matching effort to judge a bite forecast."
+    }
+  ]
+}

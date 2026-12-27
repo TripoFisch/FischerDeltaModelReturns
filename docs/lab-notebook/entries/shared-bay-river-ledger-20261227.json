@@ -1,0 +1,70 @@
+{
+  "id": "shared-bay-river-ledger-20261227",
+  "title": "Did we overlook the river temperatures on the Bay–Delta map?",
+  "date": "2026-12-27",
+  "phase": "Forecast verification",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "retain",
+  "summary": "The shared ledger adds 33 full two-week checks. The previous Delta results are unchanged.",
+  "question": "Which published non-Delta fields are shared by both map variants and how accurately did they predict measurements?",
+  "physics": "The publication stores only the replacement channels with the Delta solver. Rivers, Bay and coast are common to both versions.",
+  "prediction": "The comparison with the Bay input measures the effect of our adjustments to NOAA. The original Delta branch was excluded.",
+  "decision": "Include shared water forecasts on the regional and public report cards, separately from Delta results.",
+  "method": [
+    "Audit the shared forecast ledger separately from both Delta solvers. Preserve the previous comparisons."
+  ],
+  "measured": [
+    "Prediction error in real units against field readings by day, gauge and original publication."
+  ],
+  "results": [
+    "The shared ledger adds 33 full two-week checks. The previous Delta results are unchanged.",
+    "On 15 upstream flow gauges, typical error rose from 1.53 to 6.99 m³/s. On four river temperature gauges it rose from 0.31 to 1.05 °C. Only one beat holding steady on day 14.",
+    "On 12 Bay temperature gauges, typical error rose from 0.38 to 1.27 °C. At the two Bay salinity gauges it rose from 1.25 to 1.58 PSU.",
+    "On its own matching sample, the Bay adjustment beat the original NOAA input at 10 of 12 temperature gauges and both salinity gauges on days 1 and 2. No native comparison is available after that."
+  ],
+  "limitations": [
+    "Only matching published reach records qualify. 7,006 prospective rows lacked confirmed shared support or a unique match. The offshore buoy lacks a complete run.",
+    "Starts overlap and span earlier code versions. Source comparisons use every matching issue in the native period, separately from the full two-week set."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Raw histories stay with their custodians."
+  ],
+  "evidence": [
+    {
+      "label": "Shared",
+      "path": "tools/validation/field_outlook_20261227/shared.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/field_outlook_20261227/README.md"
+    },
+    {
+      "label": "Shared readings by station and day",
+      "path": "tools/validation/field_outlook_20261227/shared.json"
+    },
+    {
+      "label": "Publication and pairing check",
+      "path": "tools/validation/field_outlook_20261227/shared.py"
+    },
+    {
+      "label": "Companion report builder",
+      "path": "tools/validation/field_outlook_20261227/water_report.py"
+    },
+    {
+      "label": "Original clock and lead calculations",
+      "path": "tools/validation/forecast_horizons/score.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new cross-region results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Include shared water forecasts on the regional and public report cards, separately from Delta results."
+    }
+  ]
+}

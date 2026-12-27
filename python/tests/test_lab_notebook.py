@@ -141,10 +141,12 @@ def test_recent_studies_have_notebook_evidence():
     reviews = ROOT / "tools/validation/scorecard_20261225"
     required = {
         path.relative_to(ROOT).as_posix()
-        for folder in [reviews, *reviews.iterdir(), ROOT / "tools/validation/forecast_horizons"]
+        for folder in [reviews, *reviews.iterdir(), ROOT / "tools/validation/forecast_horizons",
+                       ROOT / "tools/validation/field_outlook_20261227"]
         if folder.is_dir()
         for path in folder.iterdir()
-        if path.name in {"README.md", "protocol.md", "selection.md", "fortnight.md"}
+        if path.name in {"README.md", "protocol.md", "selection.md", "fortnight.md",
+                         "thermal-cycle.md", "flow-memory.md", "shared.md"}
     }
     assert required
     assert not required - sources, f"Missing experiment evidence: {sorted(required - sources)}"

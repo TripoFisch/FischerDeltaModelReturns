@@ -311,6 +311,14 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/extension_velocity_spindown/RESULTS.md`](../tools/validation/extension_velocity_spindown/RESULTS.md)
 
+## Validation archive / field_outlook_20261227
+
+- [`tools/validation/field_outlook_20261227/README.md`](../tools/validation/field_outlook_20261227/README.md)
+- [`tools/validation/field_outlook_20261227/flow-memory.md`](../tools/validation/field_outlook_20261227/flow-memory.md)
+- [`tools/validation/field_outlook_20261227/protocol.md`](../tools/validation/field_outlook_20261227/protocol.md)
+- [`tools/validation/field_outlook_20261227/shared.md`](../tools/validation/field_outlook_20261227/shared.md)
+- [`tools/validation/field_outlook_20261227/thermal-cycle.md`](../tools/validation/field_outlook_20261227/thermal-cycle.md)
+
 ## Validation archive / fish_history
 
 - [`tools/validation/fish_history/README.md`](../tools/validation/fish_history/README.md)

@@ -1,0 +1,73 @@
+{
+  "id": "rivers-weather-reach-20261227",
+  "title": "Where does the river forecast lose the coming weather?",
+  "date": "2026-12-27",
+  "phase": "Forecast verification",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "summary": "The Willamette, Green and Passaic starts held every one of 36 discharge inputs at the latest reading.",
+  "question": "How far do upstream flow and weather forecasts drive each river, and where do the errors grow?",
+  "physics": "Continuing a flow reading misses future storms or release changes. A named forecast may also end before the river projection.",
+  "prediction": "These are issued forecasts on the captured last-reading sample, which has fewer dates than the forecast-only report.",
+  "decision": "Prioritize archived weather, discharge forecasts and actual release schedules. Check the short memory of the rising river separately.",
+  "method": [
+    "Check the same issued forecasts against the last reading where both were captured. Trace the actual source and continuation rules."
+  ],
+  "measured": [
+    "River discharge RMSE, issue dates, day bands and measurement coverage."
+  ],
+  "results": [
+    "The Willamette, Green and Passaic starts held every one of 36 discharge inputs at the latest reading.",
+    "All ten Willamette forecasts had larger errors in days 11–14 than day 1. The common-sample RMSE rose from 49.27 to 948.27 m³/s. No single start supplied more than 24% of late squared error.",
+    "Both Passaic stations worsened on four of four starts. One start contributed about two thirds of late squared error. The Green had only two starts.",
+    "The Dutch branches had 60 input entries with forecast continuation and 40 held values. The Delta included rain estimates for small tributaries."
+  ],
+  "limitations": [
+    "Dates overlap. The input notes identify what each issue used. They do not establish whether another provider offered a forecast."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Raw histories stay with their custodians."
+  ],
+  "evidence": [
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/field_outlook_20261227/protocol.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/field_outlook_20261227/README.md"
+    },
+    {
+      "label": "Original issue assumptions and historical weather",
+      "path": "tools/validation/field_outlook_20261227/inputs.json"
+    },
+    {
+      "label": "Input audit script",
+      "path": "tools/validation/field_outlook_20261227/inputs.py"
+    },
+    {
+      "label": "RMSE by station and lead period",
+      "path": "tools/validation/field_outlook_20261227/river-bands.json"
+    },
+    {
+      "label": "Compute periods from daily scores",
+      "path": "tools/validation/field_outlook_20261227/bands.py"
+    },
+    {
+      "label": "Original daily scores",
+      "path": "tools/validation/forecast_horizons/stations.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new cross-region results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Prioritize archived weather, discharge forecasts and actual release schedules. Check the short memory of the rising river separately."
+    }
+  ]
+}
