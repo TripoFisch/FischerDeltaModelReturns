@@ -1,0 +1,4 @@
+# The sealed forecast hashes the exact script. Preserve its redundant BANDS import.
+# Only this archived file has the exception. test_morgan_heat checks its original hash.
+[lint.per-file-ignores]
+"morgan_exchange.py" = ["F401"]

@@ -1,0 +1,445 @@
+{
+  "site": "07381600",
+  "units": "degC",
+  "quantity": "UTC daily mean water temperature",
+  "prepared": 1798376673,
+  "input": 1798372800,
+  "first": 1798416000,
+  "end_exclusive": 1799625600,
+  "issue_air": 1798329600,
+  "gap_hours": 12,
+  "last_download": 1798376526,
+  "sha256_lf": {
+    "forward.md": "417c48062f753a1a89ca3cb8730b1c92e1138b615ce4566d1e79faa382732588",
+    "early_water.py": "a853b0f8d96d21f24f468c9ddd3eb8e60a9e3b27a27898073314ca796ea67ea4",
+    "early_weather.py": "7d281cb0a506944ca309497c360e2f64ec52779581ecb4d6c4931e747c0b928c",
+    "prior.json": "833667bac058000097947d9ea5efe128360d5509114e2ce22efd1bd024564b52",
+    "prior_air.json": "97f28b532a05471bce9d9b7b397d6207cbd51dd8fcd59b995ab073a2046fb06e",
+    "memory.json": "e70c32a3a14667eaff8e7fcf29dead433ff0173af618c6136a0a7a60607cfda5",
+    "initial.json": "1ce8578a5b33a2d25a988cba58a7afbf930e210aab470627f018a3fcc906eb9c",
+    "air.json": "0ea20beb7c49d9bfb275441649ad310012e59bfe907d7426be2ed49e4c694d65",
+    "exchange.json": "824a6771c4575697370492ffd5fab9b7fa6f059e5e769d24791328a662cee010",
+    "preserve.py": "545874b7e2c4b7084f71070da667548f9f94e1ce0169b9b95bced2f0b88888e0",
+    "morgan_water.py": "66ddf97096c837e22ced300306f51624cb3ec4e99cce954f6c4267ce8a41c104",
+    "morgan_memory.py": "38c114069aed378f819f7c5eabad65e27772cc3548580af0d1e5bff9dfc2814d",
+    "morgan_air.py": "cd1ef721eab3c0f2c9e03f97a042769eda40fbca3c77a85f915d95f9df601a9e",
+    "morgan_exchange.py": "47ce5790aab126627cdd3fee74368daca5f4c1a3f82e5a0a95b3e25c0a1934ed",
+    "morgan_start.py": "752ddcda5ce2852f6991efde2aa493e1b98555ab47c58a16473d7b93c3cf5648"
+  },
+  "delays": {
+    "2": {
+      "history": {
+        "count": 72,
+        "last": 1798365600,
+        "held": 9.8,
+        "anomaly": -0.52200483
+      },
+      "change": -0.1,
+      "rows": [
+        {
+          "lead": 1,
+          "target": 1798416000,
+          "hours_to_noon": 22.924166667,
+          "predictions": {
+            "held": 9.8,
+            "season": 10.446016694,
+            "fixed": 9.962881805,
+            "weather": 9.878766754,
+            "unforced": 9.94255325,
+            "start_only": 9.814219482,
+            "start_weather": 9.786175134
+          }
+        },
+        {
+          "lead": 2,
+          "target": 1798502400,
+          "hours_to_noon": 46.924166667,
+          "predictions": {
+            "held": 9.8,
+            "season": 10.346381517,
+            "fixed": 9.896552604,
+            "weather": 9.70250757,
+            "unforced": 9.860827419,
+            "start_only": 9.762610901,
+            "start_weather": 9.673460129
+          }
+        },
+        {
+          "lead": 3,
+          "target": 1798588800,
+          "hours_to_noon": 70.924166667,
+          "predictions": {
+            "held": 9.8,
+            "season": 10.243583374,
+            "fixed": 9.824764416,
+            "weather": 9.550572768,
+            "unforced": 9.775301546,
+            "start_only": 9.70175401,
+            "start_weather": 9.556041863
+          }
+        },
+        {
+          "lead": 4,
+          "target": 1798675200,
+          "hours_to_noon": 94.924166667,
+          "predictions": {
+            "held": 9.8,
+            "season": 10.158046038,
+            "fixed": 9.768099295,
+            "weather": 9.51547565,
+            "unforced": 9.706422066,
+            "start_only": 9.639862981,
+            "start_weather": 9.506317764
+          }
+        },
+        {
+          "lead": 5,
+          "target": 1798761600,
+          "hours_to_noon": 118.924166667,
+          "predictions": {
+            "held": 9.8,
+            "season": 10.073493145,
+            "fixed": 9.710428247,
+            "weather": 9.616166047,
+            "unforced": 9.63793447,
+            "start_only": 9.57960098,
+            "start_weather": 9.563429146
+          }
+        },
+        {
+          "lead": 6,
+          "target": 1798848000,
+          "hours_to_noon": 142.924166667,
+          "predictions": {
+            "held": 9.8,
+            "season": 9.989373838,
+            "fixed": 9.651337624,
+            "weather": 9.77307778,
+            "unforced": 9.569308982,
+            "start_only": 9.520244635,
+            "start_weather": 9.679022098
+          }
+        },
+        {
+          "lead": 7,
+          "target": 1798934400,
+          "hours_to_noon": 166.924166667,
+          "predictions": {
+            "held": 9.8,
+            "season": 9.906745427,
+            "fixed": 9.59201249,
+            "weather": 9.948168795,
+            "unforced": 9.501623238,
+            "start_only": 9.457475302,
+            "start_weather": 9.820433615
+          }
+        },
+        {
+          "lead": 8,
+          "target": 1799020800,
+          "hours_to_noon": 190.924166667,
+          "predictions": {
+            "held": 9.8,
+            "season": 9.834148495,
+            "fixed": 9.541112372,
+            "weather": 10.073126771,
+            "unforced": 9.443437429,
+            "start_only": 9.399757915,
+            "start_weather": 9.929985304
+          }
+        },
+        {
+          "lead": 9,
+          "target": 1799107200,
+          "hours_to_noon": 214.924166667,
+          "predictions": {
+            "held": 9.8,
+            "season": 9.750040466,
+            "fixed": 9.477205439,
+            "weather": 9.9467793,
+            "unforced": 9.373227886,
+            "start_only": 9.330173321,
+            "start_weather": 9.827194114
+          }
+        },
+        {
+          "lead": 10,
+          "target": 1799193600,
+          "hours_to_noon": 238.924166667,
+          "predictions": {
+            "held": 9.8,
+            "season": 9.671573167,
+            "fixed": 9.417546628,
+            "weather": 9.700270902,
+            "unforced": 9.308164673,
+            "start_only": 9.26370493,
+            "start_weather": 9.61153276
+          }
+        },
+        {
+          "lead": 11,
+          "target": 1799280000,
+          "hours_to_noon": 262.924166667,
+          "predictions": {
+            "held": 9.8,
+            "season": 9.604609267,
+            "fixed": 9.368094612,
+            "weather": 9.546592931,
+            "unforced": 9.254128044,
+            "start_only": 9.208032466,
+            "start_weather": 9.471616678
+          }
+        },
+        {
+          "lead": 12,
+          "target": 1799366400,
+          "hours_to_noon": 286.924166667,
+          "predictions": {
+            "held": 9.8,
+            "season": 9.537984709,
+            "fixed": 9.317774717,
+            "weather": 9.511015021,
+            "unforced": 9.199970905,
+            "start_only": 9.152292008,
+            "start_weather": 9.436213821
+          }
+        },
+        {
+          "lead": 13,
+          "target": 1799452800,
+          "hours_to_noon": 310.924166667,
+          "predictions": {
+            "held": 9.8,
+            "season": 9.464770423,
+            "fixed": 9.259741095,
+            "weather": 9.339319323,
+            "unforced": 9.138780543,
+            "start_only": 9.090600096,
+            "start_weather": 9.275422718
+          }
+        },
+        {
+          "lead": 14,
+          "target": 1799539200,
+          "hours_to_noon": 334.924166667,
+          "predictions": {
+            "held": 9.8,
+            "season": 9.395825457,
+            "fixed": 9.204930281,
+            "weather": 9.121943472,
+            "unforced": 9.081431782,
+            "start_only": 9.032014283,
+            "start_weather": 9.069674215
+          }
+        }
+      ]
+    },
+    "6": {
+      "history": {
+        "count": 72,
+        "last": 1798351200,
+        "held": 9.8,
+        "anomaly": -0.471460795
+      },
+      "change": -0.1,
+      "rows": [
+        {
+          "lead": 1,
+          "target": 1798416000,
+          "hours_to_noon": 22.924166667,
+          "predictions": {
+            "held": 9.8,
+            "season": 10.446016694,
+            "fixed": 10.014826088,
+            "weather": 9.927515486,
+            "unforced": 9.991301983,
+            "start_only": 9.815944818,
+            "start_weather": 9.801021812
+          }
+        },
+        {
+          "lead": 2,
+          "target": 1798502400,
+          "hours_to_noon": 46.924166667,
+          "predictions": {
+            "held": 9.8,
+            "season": 10.346381517,
+            "fixed": 9.944915993,
+            "weather": 9.749522198,
+            "unforced": 9.907842048,
+            "start_only": 9.785333634,
+            "start_weather": 9.721073405
+          }
+        },
+        {
+          "lead": 3,
+          "target": 1798588800,
+          "hours_to_noon": 70.924166667,
+          "predictions": {
+            "held": 9.8,
+            "season": 10.243583374,
+            "fixed": 9.869793767,
+            "weather": 9.595914978,
+            "unforced": 9.820643757,
+            "start_only": 9.735615875,
+            "start_weather": 9.615696308
+          }
+        },
+        {
+          "lead": 4,
+          "target": 1798675200,
+          "hours_to_noon": 94.924166667,
+          "predictions": {
+            "held": 9.8,
+            "season": 10.158046038,
+            "fixed": 9.810024447,
+            "weather": 9.559204935,
+            "unforced": 9.75015135,
+            "start_only": 9.673227883,
+            "start_weather": 9.556105817
+          }
+        },
+        {
+          "lead": 5,
+          "target": 1798761600,
+          "hours_to_noon": 118.924166667,
+          "predictions": {
+            "held": 9.8,
+            "season": 10.073493145,
+            "fixed": 9.749463195,
+            "weather": 9.658339781,
+            "unforced": 9.680108204,
+            "start_only": 9.618112929,
+            "start_weather": 9.603244919
+          }
+        },
+        {
+          "lead": 6,
+          "target": 1798848000,
+          "hours_to_noon": 142.924166667,
+          "predictions": {
+            "held": 9.8,
+            "season": 9.989373838,
+            "fixed": 9.687681612,
+            "weather": 9.813751298,
+            "unforced": 9.609982499,
+            "start_only": 9.559132654,
+            "start_weather": 9.71019437
+          }
+        },
+        {
+          "lead": 7,
+          "target": 1798934400,
+          "hours_to_noon": 166.924166667,
+          "predictions": {
+            "held": 9.8,
+            "season": 9.906745427,
+            "fixed": 9.625851025,
+            "weather": 9.987395462,
+            "unforced": 9.540849906,
+            "start_only": 9.496581147,
+            "start_weather": 9.847095336
+          }
+        },
+        {
+          "lead": 8,
+          "target": 1799020800,
+          "hours_to_noon": 190.924166667,
+          "predictions": {
+            "held": 9.8,
+            "season": 9.834148495,
+            "fixed": 9.572618172,
+            "weather": 10.110958057,
+            "unforced": 9.481268715,
+            "start_only": 9.437820354,
+            "start_weather": 9.955785601
+          }
+        },
+        {
+          "lead": 9,
+          "target": 1799107200,
+          "hours_to_noon": 214.924166667,
+          "predictions": {
+            "held": 9.8,
+            "season": 9.750040466,
+            "fixed": 9.506539317,
+            "weather": 9.98326484,
+            "unforced": 9.409713427,
+            "start_only": 9.36792342,
+            "start_weather": 9.855931476
+          }
+        },
+        {
+          "lead": 10,
+          "target": 1799193600,
+          "hours_to_noon": 238.924166667,
+          "predictions": {
+            "held": 9.8,
+            "season": 9.671573167,
+            "fixed": 9.44485831,
+            "weather": 9.735458568,
+            "unforced": 9.343352339,
+            "start_only": 9.30088962,
+            "start_weather": 9.643590743
+          }
+        },
+        {
+          "lead": 11,
+          "target": 1799280000,
+          "hours_to_noon": 262.924166667,
+          "predictions": {
+            "held": 9.8,
+            "season": 9.604609267,
+            "fixed": 9.393523502,
+            "weather": 9.580528891,
+            "unforced": 9.288064004,
+            "start_only": 9.245040032,
+            "start_weather": 9.504954976
+          }
+        },
+        {
+          "lead": 12,
+          "target": 1799366400,
+          "hours_to_noon": 286.924166667,
+          "predictions": {
+            "held": 9.8,
+            "season": 9.537984709,
+            "fixed": 9.34145061,
+            "weather": 9.543743802,
+            "unforced": 9.232699685,
+            "start_only": 9.187716202,
+            "start_weather": 9.468595407
+          }
+        },
+        {
+          "lead": 13,
+          "target": 1799452800,
+          "hours_to_noon": 310.924166667,
+          "predictions": {
+            "held": 9.8,
+            "season": 9.464770423,
+            "fixed": 9.281784838,
+            "weather": 9.370883866,
+            "unforced": 9.170345086,
+            "start_only": 9.12498874,
+            "start_weather": 9.308124064
+          }
+        },
+        {
+          "lead": 14,
+          "target": 1799539200,
+          "hours_to_noon": 334.924166667,
+          "predictions": {
+            "held": 9.8,
+            "season": 9.395825457,
+            "fixed": 9.22545439,
+            "weather": 9.152385192,
+            "unforced": 9.111873502,
+            "start_only": 9.065500668,
+            "start_weather": 9.102855195
+          }
+        }
+      ]
+    }
+  }
+}

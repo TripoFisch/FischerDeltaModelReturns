@@ -1,0 +1,81 @@
+{
+  "id": "morgan-heat-forward-20261227",
+  "title": "Can we prepare a real two-week temperature outlook before the first target date?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "running",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "We saved a real two-week research outlook for Morgan City at 13:04:33 UTC on December 27, before any of its target days began.",
+  "question": "Did all required readings arrive in time to freeze a two-week Morgan City experiment?",
+  "physics": "The calculation carries the latest thermal state across the 12 hours between the input cutoff and midnight. It uses the frozen fourth-quarter weights.",
+  "prediction": "Pending. Preserve the estimates and controls unchanged. A winter example cannot validate summer.",
+  "decision": "Keep the experiment open. Check all dates together no earlier than January 12, 2027 at 00 UTC. Do not change public forecasts.",
+  "method": [
+    "Check the registered water cutoff first, then only if supported gather weather and save predictions before the first target."
+  ],
+  "measured": [
+    "Current sensor coverage and input ages, then only when complete the 14 future temperature estimates and controls."
+  ],
+  "results": [
+    "We saved a real two-week research outlook for Morgan City at 13:04:33 UTC on December 27, before any of its target days began.",
+    "Both histories contained 72 hourly readings. All 60 weather fields passed. The noon water reading was excluded because its version arrived after the cutoff.",
+    "Daily targets span December 28 through January 10. Their midpoints fall 22.92 to 334.92 hours after preparation. No outcomes have been scored."
+  ],
+  "limitations": [
+    "One prospective example, with no matched external temperature forecast. A river temperature alone does not predict catches."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Forward",
+      "path": "tools/validation/morgan_heat_20261227/forward.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/morgan_heat_20261227/README.md"
+    },
+    {
+      "label": "Water cutoff",
+      "path": "tools/validation/morgan_heat_20261227/early_water.py"
+    },
+    {
+      "label": "Pre-target readings",
+      "path": "tools/validation/morgan_heat_20261227/prior.json"
+    },
+    {
+      "label": "Air cutoff",
+      "path": "tools/validation/morgan_heat_20261227/early_weather.py"
+    },
+    {
+      "label": "Forecast weather",
+      "path": "tools/validation/morgan_heat_20261227/prior_air.json"
+    },
+    {
+      "label": "Preservation and offline check",
+      "path": "tools/validation/morgan_heat_20261227/preserve.py"
+    },
+    {
+      "label": "Unscored forecasts",
+      "path": "tools/validation/morgan_heat_20261227/outlook.json"
+    },
+    {
+      "label": "Time and checksum",
+      "path": "tools/validation/morgan_heat_20261227/sealed.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December UTC. Registered after the preceding screens and before this experiment. The attached plan identifies earlier evidence."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Inputs and predictions sealed before the first target. Keep the experiment open. Check all dates together no earlier than January 12, 2027 at 00 UTC. Do not change public forecasts."
+    }
+  ],
+  "source_commit": "280a3d8a70ca86bfc3253cc2f10c9665e46719f2"
+}

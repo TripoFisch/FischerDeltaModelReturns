@@ -587,6 +587,16 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/matched_contest/README.md`](../tools/validation/matched_contest/README.md)
 
+## Validation archive / morgan_heat_20261227
+
+- [`tools/validation/morgan_heat_20261227/README.md`](../tools/validation/morgan_heat_20261227/README.md)
+- [`tools/validation/morgan_heat_20261227/forward.md`](../tools/validation/morgan_heat_20261227/forward.md)
+- [`tools/validation/morgan_heat_20261227/heating.md`](../tools/validation/morgan_heat_20261227/heating.md)
+- [`tools/validation/morgan_heat_20261227/initial.md`](../tools/validation/morgan_heat_20261227/initial.md)
+- [`tools/validation/morgan_heat_20261227/memory.md`](../tools/validation/morgan_heat_20261227/memory.md)
+- [`tools/validation/morgan_heat_20261227/protocol.md`](../tools/validation/morgan_heat_20261227/protocol.md)
+- [`tools/validation/morgan_heat_20261227/weather.md`](../tools/validation/morgan_heat_20261227/weather.md)
+
 ## Validation archive / mudflat_storage_vs_channel_flow_c29_20261208
 
 - [`tools/validation/mudflat_storage_vs_channel_flow_c29_20261208/PRE_REGISTRATION.md`](../tools/validation/mudflat_storage_vs_channel_flow_c29_20261208/PRE_REGISTRATION.md)

@@ -1,0 +1,73 @@
+{
+  "id": "morgan-heat-source-20261227",
+  "title": "What could a two-week water temperature forecast use at Morgan City?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "Of 35 historical starts at Morgan City, 25 had both earlier thermometer readings and complete measurements over the following two weeks.",
+  "question": "Which original observations and competitor forecasts can support a historical temperature check on the lower Atchafalaya?",
+  "physics": "USGS 07381600 measures temperature on the lower Atchafalaya. This screen cannot establish conditions in the marsh.",
+  "prediction": "No year-round comparison or matched competing water temperature forecast was supported.",
+  "decision": "Stop the full-year test. Register a separate April to December prediction study.",
+  "method": [
+    "Verify measurement versions and reporting delays before checking the next 14 days of measured water. Screen agency forecasts for an actual location and quantity match."
+  ],
+  "measured": [
+    "Input availability, subsequent observations, historical training support and other forecast coverage."
+  ],
+  "results": [
+    "Of 35 historical starts at Morgan City, 25 had both earlier thermometer readings and complete measurements over the following two weeks.",
+    "None qualified in January through March. The remaining quarters had 8, 9 and 8 starts. Seven earlier years had enough observations for training.",
+    "NOAA’s closest listed Gulf station was 3.66 km away, outside the 1 km limit. The river forecast at MCGL1 was for stage."
+  ],
+  "limitations": [
+    "Later data versions cannot stand in for what the forecaster could have seen. The existing model does not issue water temperatures at this site."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/morgan_heat_20261227/protocol.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/morgan_heat_20261227/README.md"
+    },
+    {
+      "label": "USGS version checks",
+      "path": "tools/validation/morgan_heat_20261227/morgan_water.py"
+    },
+    {
+      "label": "Hourly readings and source receipts",
+      "path": "tools/validation/morgan_heat_20261227/temperatures.json"
+    },
+    {
+      "label": "Eligible dates",
+      "path": "tools/validation/morgan_heat_20261227/support.json"
+    },
+    {
+      "label": "NOAA location and variable check",
+      "path": "tools/validation/morgan_heat_20261227/gulf_match.py"
+    },
+    {
+      "label": "Agency stations and times",
+      "path": "tools/validation/morgan_heat_20261227/agencies.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the Morgan City temperature history."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Stop the full-year test. Register a separate April to December prediction study."
+    }
+  ],
+  "source_commit": "280a3d8a70ca86bfc3253cc2f10c9665e46719f2"
+}

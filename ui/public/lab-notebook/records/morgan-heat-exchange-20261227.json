@@ -1,0 +1,61 @@
+{
+  "id": "morgan-heat-exchange-20261227",
+  "title": "Did forecast air temperature narrow the river's two-week errors?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "Adding issued weather to a heat budget lowered week-two river error from 1.11 to 1.03 °C at two hours of delay.",
+  "question": "How much error does issued weather remove from a heat calculation at Morgan City?",
+  "physics": "A single 11.40 m mixed layer exchanges heat with the air. It omits upstream heat and separate radiation, rain and evaporation.",
+  "prediction": "The air input helped relative to the same equation without weather. Early and seasonal losses prevent deployment.",
+  "decision": "Keep the operational forecasts unchanged. Test whether recent changes improve the starting temperature.",
+  "method": [
+    "Use the same gauge, starts, quarter checks and cutoffs as the water-only study. Compare identical heat budgets with and without forecast weather."
+  ],
+  "measured": [
+    "Two-week temperature error and its spread, threshold mistakes and support across three quarters of 2026."
+  ],
+  "results": [
+    "Adding issued weather to a heat budget lowered week-two river error from 1.11 to 1.03 °C at two hours of delay.",
+    "Weather helped on average in each time band at both reporting delays. Day one was still worse than simply holding the last reading.",
+    "The weather calculation lost to holding on July through September starts and to fixed memory in week two on October through December starts."
+  ],
+  "limitations": [
+    "The water predictions are replays of dates used for earlier tests. No outside water forecast was matched."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Heating",
+      "path": "tools/validation/morgan_heat_20261227/heating.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/morgan_heat_20261227/README.md"
+    },
+    {
+      "label": "Thermal response",
+      "path": "tools/validation/morgan_heat_20261227/morgan_exchange.py"
+    },
+    {
+      "label": "Predictions, controls and errors",
+      "path": "tools/validation/morgan_heat_20261227/exchange.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December UTC. Registered after the preceding screens and before this experiment. The attached plan identifies earlier evidence."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep the operational forecasts unchanged. Test whether recent changes improve the starting temperature."
+    }
+  ],
+  "source_commit": "280a3d8a70ca86bfc3253cc2f10c9665e46719f2"
+}

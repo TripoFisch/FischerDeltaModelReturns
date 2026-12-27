@@ -1,0 +1,64 @@
+{
+  "id": "morgan-heat-weather-20261227",
+  "title": "Was two-week weather available for the Morgan City water tests?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "All 25 Morgan City starts had complete earlier weather forecasts. We verified 1,450 temperature fields and their source times.",
+  "question": "Which of the 25 eligible river starts had a complete earlier temperature forecast and a local reference?",
+  "physics": "Coarse forecast air temperatures can drive a heat calculation but do not directly measure the river.",
+  "prediction": "This screen measured availability only. The weather service is an input source here.",
+  "decision": "Keep every eligible start for a separate test of weather in the river heat budget.",
+  "method": [
+    "Recover the original GEFS issue and a historical air normal before inspecting weather-driven predictions."
+  ],
+  "measured": [
+    "Agency clocks, lead coverage, earlier weather availability, missing intervals and distance to reference stations."
+  ],
+  "results": [
+    "All 25 Morgan City starts had complete earlier weather forecasts. We verified 1,450 temperature fields and their source times.",
+    "All were available at least four hours and 38 minutes before the relevant river start. Franklin 3 NW, 35.2 km away, was the closest complete standard reference."
+  ],
+  "limitations": [
+    "The source dates cannot prove a local download occurred then. The reference search used a modern station list."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Weather",
+      "path": "tools/validation/morgan_heat_20261227/weather.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/morgan_heat_20261227/README.md"
+    },
+    {
+      "label": "Weather collection",
+      "path": "tools/validation/morgan_heat_20261227/capture_air.py"
+    },
+    {
+      "label": "GRIB and normal checks",
+      "path": "tools/validation/morgan_heat_20261227/morgan_air.py"
+    },
+    {
+      "label": "Issued air temperature and receipts",
+      "path": "tools/validation/morgan_heat_20261227/air.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December UTC. Registered after the preceding screens and before this experiment. The attached plan identifies earlier evidence."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep every eligible start for a separate test of weather in the river heat budget."
+    }
+  ],
+  "source_commit": "280a3d8a70ca86bfc3253cc2f10c9665e46719f2"
+}
