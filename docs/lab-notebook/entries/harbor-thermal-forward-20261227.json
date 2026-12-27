@@ -1,0 +1,73 @@
+{
+  "id": "harbor-thermal-forward-20261227",
+  "title": "Can we predict the next two weeks of water temperature at The Battery?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "running",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "We froze a two-week research outlook at The Battery at 14:45:46 UTC on December 27, before the first target date.",
+  "question": "How does the New York research estimate compare with actual water and with holding the last reading?",
+  "physics": "One thermometer can test local temperature. It cannot describe an entire estuary.",
+  "prediction": "Pending. The next 14 days and all controls are preserved with their historical error ranges.",
+  "decision": "Keep the experiment open. Do not obtain outcomes until January 12, 2027 UTC. No change to production.",
+  "method": [
+    "Seal one outlook and its controls before the first target. Do not score until January 12 UTC."
+  ],
+  "measured": [
+    "Measured daily means through January 10, historical spread, temperature errors, habitat rating errors and missing dates."
+  ],
+  "results": [
+    "We froze a two-week research outlook at The Battery at 14:45:46 UTC on December 27, before the first target date.",
+    "Both input histories had 72 hours, ending at 12 and 08 UTC. The observation file arrived at 14:44:56 UTC.",
+    "Daily estimates span December 28 through January 10, with midpoints 21.24 to 333.24 hours ahead. Their errors are unknown."
+  ],
+  "limitations": [
+    "One winter start. No matched external forecast. The two reporting delays use overlapping observations."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Forward",
+      "path": "tools/validation/harbor_forecast_20261227/forward.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/harbor_forecast_20261227/README.md"
+    },
+    {
+      "label": "Forecast and seal verification",
+      "path": "tools/validation/harbor_forecast_20261227/battery_outlook.py"
+    },
+    {
+      "label": "Thermometer receipt and observations",
+      "path": "tools/validation/harbor_forecast_20261227/intake.json"
+    },
+    {
+      "label": "Temperature predictions and controls",
+      "path": "tools/validation/harbor_forecast_20261227/outlook.json"
+    },
+    {
+      "label": "Sealed digest",
+      "path": "tools/validation/harbor_forecast_20261227/sealed.json"
+    },
+    {
+      "label": "Offline checks",
+      "path": "python/tests/test_harbor_forecast.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new study results. Prior evidence is listed in the attached plan."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Inputs frozen before first target. Keep the experiment open. Do not obtain outcomes until January 12, 2027 UTC. No change to production."
+    }
+  ],
+  "source_commit": "7f5a3a1ccf79411e114f0e226b02d141c2c3f7b2"
+}

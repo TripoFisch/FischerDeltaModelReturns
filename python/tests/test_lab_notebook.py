@@ -177,6 +177,7 @@ def test_recent_studies_have_notebook_evidence():
                        ROOT / "tools/validation/buoy10_returns_20261227",
                        ROOT / "tools/validation/thermal_gaps_20261227",
                        ROOT / "tools/validation/willamette_heat_20261227",
+                       ROOT / "tools/validation/harbor_forecast_20261227",
                        ROOT / "tools/validation/newberg_portability_20261227"]
         if folder.is_dir()
         for path in folder.iterdir()

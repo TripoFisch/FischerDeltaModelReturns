@@ -1,0 +1,65 @@
+{
+  "id": "harbor-thermal-tendency-20261227",
+  "title": "Do recent changes improve a three-day water temperature forecast?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "summary": "Giving recent changes more weight improved three-day water temperature at The Battery and Sandy Hook at both reporting delays.",
+  "question": "Can a local warming or cooling signal improve short forecasts while preserving week two?",
+  "physics": "Recent hours help account for local warming and cooling. No new physical heat flux or fish response was tested.",
+  "prediction": "The historical replay passed for two of three sites. All earlier control scores were reproduced.",
+  "decision": "Test the morning timing at The Battery and Sandy Hook only. Do not change the public forecast.",
+  "method": [
+    "Fit only on 2010–19 and replay 2021–25 against three controls at two assumed thermometer delays. Keep each station independent."
+  ],
+  "measured": [
+    "Daily temperature error and spread, years, seasons, early and late leads and striped bass temperature rating errors."
+  ],
+  "results": [
+    "Giving recent changes more weight improved three-day water temperature at The Battery and Sandy Hook at both reporting delays.",
+    "At two hours of delay the fitted error fell from 0.466 to 0.356 °C at The Battery and 1.030 to 0.893 °C at Sandy Hook. Both also missed fewer temperature ratings.",
+    "Bergen had only one qualifying spring year. Its fall error at six hours of delay was 0.646 °C against 0.502 °C holding the last reading. All later leads remained identical to the prior fitted method."
+  ],
+  "limitations": [
+    "These dates were already examined in a prior replay. They are not independent confirmation. No matching external temperature forecast."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Recent",
+      "path": "tools/validation/harbor_forecast_20261227/recent.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/harbor_forecast_20261227/README.md"
+    },
+    {
+      "label": "Three-day adjustment",
+      "path": "tools/validation/harbor_forecast_20261227/harbor_tendency.py"
+    },
+    {
+      "label": "Fits, common starts and errors",
+      "path": "tools/validation/harbor_forecast_20261227/tendency.json"
+    },
+    {
+      "label": "Offline checks",
+      "path": "python/tests/test_harbor_forecast.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new study results. Prior evidence is listed in the attached plan."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Test the morning timing at The Battery and Sandy Hook only. Do not change the public forecast."
+    }
+  ],
+  "source_commit": "7f5a3a1ccf79411e114f0e226b02d141c2c3f7b2"
+}

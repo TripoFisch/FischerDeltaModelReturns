@@ -1,0 +1,65 @@
+{
+  "id": "harbor-thermal-competitor-20261227",
+  "title": "Does NOAA issue a comparable harbor temperature forecast?",
+  "date": "2026-12-27",
+  "phase": "Forecast verification",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "None of eight NOAA New York station forecast files had a water temperature field.",
+  "question": "Which of the three harbor thermometers can be checked against another operational forecast at the same depths and times?",
+  "physics": "A velocity or water level is not a water temperature measurement.",
+  "prediction": "N/A for this variable in the sampled forecasts. No result against another system.",
+  "decision": "Do not score a temperature comparison on these files. Retain the source inventory.",
+  "method": [
+    "Check the NOAA product specification and public archives in four seasons before attempting to score anyone."
+  ],
+  "measured": [
+    "Match variable, depth, station, issue, availability and target hours for the following UTC day."
+  ],
+  "results": [
+    "None of eight NOAA New York station forecast files had a water temperature field.",
+    "January, April, July and October 2025 each had four station forecast cycles on the fifth. The sampled 17 and 23 UTC cycles each contained 45 positions and a 54-hour time axis.",
+    "The recorded fields were water level, wind and water velocity. Neither bottom depths nor station names identify a temperature sensor."
+  ],
+  "limitations": [
+    "Only the named products and dates were checked. Creation times cannot establish delivery times."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/harbor_forecast_20261227/protocol.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/harbor_forecast_20261227/README.md"
+    },
+    {
+      "label": "Forecast header check",
+      "path": "tools/validation/harbor_forecast_20261227/nyofs_headers.py"
+    },
+    {
+      "label": "Station inventory and receipts",
+      "path": "tools/validation/harbor_forecast_20261227/nyofs.json"
+    },
+    {
+      "label": "Offline checks",
+      "path": "python/tests/test_harbor_forecast.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new study results. Prior evidence is listed in the attached plan."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Do not score a temperature comparison on these files. Retain the source inventory."
+    }
+  ],
+  "source_commit": "7f5a3a1ccf79411e114f0e226b02d141c2c3f7b2"
+}

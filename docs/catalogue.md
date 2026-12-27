@@ -509,6 +509,14 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/habitat_scorecard_20261227/README.md`](../tools/validation/habitat_scorecard_20261227/README.md)
 - [`tools/validation/habitat_scorecard_20261227/protocol.md`](../tools/validation/habitat_scorecard_20261227/protocol.md)
 
+## Validation archive / harbor_forecast_20261227
+
+- [`tools/validation/harbor_forecast_20261227/README.md`](../tools/validation/harbor_forecast_20261227/README.md)
+- [`tools/validation/harbor_forecast_20261227/forward.md`](../tools/validation/harbor_forecast_20261227/forward.md)
+- [`tools/validation/harbor_forecast_20261227/morning.md`](../tools/validation/harbor_forecast_20261227/morning.md)
+- [`tools/validation/harbor_forecast_20261227/protocol.md`](../tools/validation/harbor_forecast_20261227/protocol.md)
+- [`tools/validation/harbor_forecast_20261227/recent.md`](../tools/validation/harbor_forecast_20261227/recent.md)
+
 ## Validation archive / harbor_heat_20261227
 
 - [`tools/validation/harbor_heat_20261227/README.md`](../tools/validation/harbor_heat_20261227/README.md)

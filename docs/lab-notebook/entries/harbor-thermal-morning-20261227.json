@@ -1,0 +1,65 @@
+{
+  "id": "harbor-thermal-morning-20261227",
+  "title": "Do morning readings support a two-week outlook at the harbor?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "summary": "Only The Battery passed both reporting delays with a morning cutoff.",
+  "question": "Does the earlier cutoff retain the short-term gain at The Battery and Sandy Hook?",
+  "physics": "The earlier water observations leave ten hours from the reference clock to the first full target day.",
+  "prediction": "The short-range change held up at The Battery. Later leads stayed identical to fitted decay.",
+  "decision": "Prepare a separate prospective experiment only at The Battery. Keep the earlier morning approach off the live map.",
+  "method": [
+    "Repeat the archived comparisons from morning observations with all three controls refitted or recomputed, including the ten-hour gap before midnight."
+  ],
+  "measured": [
+    "Spread, error, coverage, rating misses and year and season checks on the same dates for each method."
+  ],
+  "results": [
+    "Only The Battery passed both reporting delays with a morning cutoff.",
+    "Its early RMSE at two hours of delay was 0.399 °C versus 0.502 °C fitted and 0.533 °C holding. Its day 14 error was 0.963 °C versus 2.133 °C holding.",
+    "Sandy Hook had smaller early errors but missed the temperature rating 72 times at the longer delay. Holding missed 68 times."
+  ],
+  "limitations": [
+    "Overlapping starts, shared observations and revised archives limit the conclusion. Habitat categories are not catch forecasts."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Morning",
+      "path": "tools/validation/harbor_forecast_20261227/morning.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/harbor_forecast_20261227/README.md"
+    },
+    {
+      "label": "Morning replay",
+      "path": "tools/validation/harbor_forecast_20261227/harbor_morning.py"
+    },
+    {
+      "label": "All leads and failures",
+      "path": "tools/validation/harbor_forecast_20261227/morning.json"
+    },
+    {
+      "label": "Offline checks",
+      "path": "python/tests/test_harbor_forecast.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new study results. Prior evidence is listed in the attached plan."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Prepare a separate prospective experiment only at The Battery. Keep the earlier morning approach off the live map."
+    }
+  ],
+  "source_commit": "7f5a3a1ccf79411e114f0e226b02d141c2c3f7b2"
+}

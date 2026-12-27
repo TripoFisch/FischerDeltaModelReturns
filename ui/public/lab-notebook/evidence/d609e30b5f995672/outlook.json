@@ -1,0 +1,485 @@
+{
+  "site": "8518750",
+  "units": "degC",
+  "target": "Water temperature, UTC daily mean",
+  "prepared": 1798382746,
+  "prepared_utc": "2026-12-27T14:45:46+00:00",
+  "received": 1798382696,
+  "reference": 1798380000,
+  "sha256_lf": {
+    "forward.md": "1ddf071ef0bf05eb350d65fa89d9330a3a640bda77bdff0f650f077079e7684a",
+    "morning.md": "3fe81f132530ab1a48ce047c3c4a376e55d47d8976a96bc6fcada32a11585e16",
+    "recent.md": "3253ccebe24bf37ac7ae178bdbc186d9a530f332d5f28ed1165b240b1efbc285",
+    "harbor_morning.py": "f13f973df3e48a6f53bb2d62a435bec937a55e42f3ac9f9e4c9f5778ec9983b1",
+    "harbor_tendency.py": "12ed6a336743a8e628889629e68890e698ba60da56f1b1487a2049e5dd1ee64c",
+    "battery_outlook.py": "6a61641363ab0c4a9d8199749289fecd6fa2ffcbd3be6b201b15b9168de9b556",
+    "intake.json": "dbd821c91835945024068ecd1035cc40c7cbc0676eac9a762bca1c408f686ff7",
+    "morning.json": "defb4ad4f301a1fe8008e70e0f8e19a2e751c0af5821314aab581ed63c39e680",
+    "../harbor_heat_20261227/stations.json": "9b197aa7610541cf30b7982db14b8ccfbb4186f17dc6297b2d8e1a2ad973f321",
+    "../harbor_heat_20261227/local_decay.py": "92002a6a3a94208a6cf7aeaf7281cc4bfd2a362afdd57e36a53bfda80c0904a8",
+    "../harbor_heat_20261227/thermometers.py": "5e240f72e6c526cbcbba8d526881623bad10125e1dc27f339447059e14dd89c0",
+    "../columbia_thermal_20261227/intake_columbia.py": "54099c4d7dc555a22d3c0d65ba541a2d009bd926030a577c5764a7ba4ed9d005"
+  },
+  "delays": {
+    "2": {
+      "hours": 72,
+      "latest": "2026-12-27T12:00:00+00:00",
+      "rows": [
+        {
+          "day": 1,
+          "date": "2026-12-28",
+          "hours_to_noon": 21.237222,
+          "predictions": {
+            "held": 8.6,
+            "seasonal": 6.44326812,
+            "fixed": 8.82975928,
+            "fitted": 8.96287376,
+            "trial": 8.54658986
+          },
+          "past_trial_errors": [
+            -0.35185392,
+            0.26760532
+          ]
+        },
+        {
+          "day": 2,
+          "date": "2026-12-29",
+          "hours_to_noon": 45.237222,
+          "predictions": {
+            "held": 8.6,
+            "seasonal": 6.325157,
+            "fixed": 8.5471301,
+            "fitted": 8.80403873,
+            "trial": 8.37968739
+          },
+          "past_trial_errors": [
+            -0.54990198,
+            0.49102817
+          ]
+        },
+        {
+          "day": 3,
+          "date": "2026-12-30",
+          "hours_to_noon": 69.237222,
+          "predictions": {
+            "held": 8.6,
+            "seasonal": 6.18860145,
+            "fixed": 8.2573979,
+            "fitted": 8.62156,
+            "trial": 8.18807723
+          },
+          "past_trial_errors": [
+            -0.70237718,
+            0.59768132
+          ]
+        },
+        {
+          "day": 4,
+          "date": "2026-12-31",
+          "hours_to_noon": 93.237222,
+          "predictions": {
+            "held": 8.6,
+            "seasonal": 6.04501812,
+            "fixed": 7.97119749,
+            "fitted": 8.42625407,
+            "trial": 8.42625407
+          },
+          "past_trial_errors": [
+            -0.8933224,
+            0.77317302
+          ]
+        },
+        {
+          "day": 5,
+          "date": "2027-01-01",
+          "hours_to_noon": 117.237222,
+          "predictions": {
+            "held": 8.6,
+            "seasonal": 5.88860145,
+            "fixed": 7.68199537,
+            "fitted": 8.21825805,
+            "trial": 8.21825805
+          },
+          "past_trial_errors": [
+            -0.92133808,
+            0.85395073
+          ]
+        },
+        {
+          "day": 6,
+          "date": "2027-01-02",
+          "hours_to_noon": 141.237222,
+          "predictions": {
+            "held": 8.6,
+            "seasonal": 5.73046256,
+            "fixed": 7.40022489,
+            "fitted": 8.00876805,
+            "trial": 8.00876805
+          },
+          "past_trial_errors": [
+            -0.96853327,
+            1.01141319
+          ]
+        },
+        {
+          "day": 7,
+          "date": "2027-01-03",
+          "hours_to_noon": 165.237222,
+          "predictions": {
+            "held": 8.6,
+            "seasonal": 5.58062923,
+            "fixed": 7.13528278,
+            "fitted": 7.8123678,
+            "trial": 7.8123678
+          },
+          "past_trial_errors": [
+            -1.05511454,
+            1.07870555
+          ]
+        },
+        {
+          "day": 8,
+          "date": "2027-01-04",
+          "hours_to_noon": 189.237222,
+          "predictions": {
+            "held": 8.6,
+            "seasonal": 5.43818478,
+            "fixed": 6.88566484,
+            "fitted": 7.62518915,
+            "trial": 7.62518915
+          },
+          "past_trial_errors": [
+            -1.10934806,
+            0.99350468
+          ]
+        },
+        {
+          "day": 9,
+          "date": "2027-01-05",
+          "hours_to_noon": 213.237222,
+          "predictions": {
+            "held": 8.6,
+            "seasonal": 5.31760145,
+            "fixed": 6.66529626,
+            "fitted": 7.46746252,
+            "trial": 7.46746252
+          },
+          "past_trial_errors": [
+            -1.1699325,
+            0.95261132
+          ]
+        },
+        {
+          "day": 10,
+          "date": "2027-01-06",
+          "hours_to_noon": 237.237222,
+          "predictions": {
+            "held": 8.6,
+            "seasonal": 5.19556763,
+            "fixed": 6.45035611,
+            "fitted": 7.31422199,
+            "trial": 7.31422199
+          },
+          "past_trial_errors": [
+            -1.12874753,
+            0.92952147
+          ]
+        },
+        {
+          "day": 11,
+          "date": "2027-01-07",
+          "hours_to_noon": 261.237222,
+          "predictions": {
+            "held": 8.6,
+            "seasonal": 5.0627343,
+            "fixed": 6.23102114,
+            "fitted": 7.15299094,
+            "trial": 7.15299094
+          },
+          "past_trial_errors": [
+            -1.18009562,
+            0.98230172
+          ]
+        },
+        {
+          "day": 12,
+          "date": "2027-01-08",
+          "hours_to_noon": 285.237222,
+          "predictions": {
+            "held": 8.6,
+            "seasonal": 4.94712319,
+            "fixed": 6.03487159,
+            "fitted": 7.0096781,
+            "trial": 7.0096781
+          },
+          "past_trial_errors": [
+            -1.19179351,
+            1.08105743
+          ]
+        },
+        {
+          "day": 13,
+          "date": "2027-01-09",
+          "hours_to_noon": 309.237222,
+          "predictions": {
+            "held": 8.6,
+            "seasonal": 4.83421618,
+            "fixed": 5.84697823,
+            "fitted": 6.86426738,
+            "trial": 6.86426738
+          },
+          "past_trial_errors": [
+            -1.19257474,
+            1.12036422
+          ]
+        },
+        {
+          "day": 14,
+          "date": "2027-01-10",
+          "hours_to_noon": 333.237222,
+          "predictions": {
+            "held": 8.6,
+            "seasonal": 4.73146618,
+            "fixed": 5.67441123,
+            "fitted": 6.72848393,
+            "trial": 6.72848393
+          },
+          "past_trial_errors": [
+            -1.20854748,
+            1.13187479
+          ]
+        }
+      ]
+    },
+    "6": {
+      "hours": 72,
+      "latest": "2026-12-27T08:00:00+00:00",
+      "rows": [
+        {
+          "day": 1,
+          "date": "2026-12-28",
+          "hours_to_noon": 21.237222,
+          "predictions": {
+            "held": 8.6,
+            "seasonal": 6.44326812,
+            "fixed": 8.86374098,
+            "fitted": 9.02172589,
+            "trial": 8.58331614
+          },
+          "past_trial_errors": [
+            -0.33386301,
+            0.31680274
+          ]
+        },
+        {
+          "day": 2,
+          "date": "2026-12-29",
+          "hours_to_noon": 45.237222,
+          "predictions": {
+            "held": 8.6,
+            "seasonal": 6.325157,
+            "fixed": 8.5787692,
+            "fitted": 8.86144247,
+            "trial": 8.34415923
+          },
+          "past_trial_errors": [
+            -0.548552,
+            0.49484763
+          ]
+        },
+        {
+          "day": 3,
+          "date": "2026-12-30",
+          "hours_to_noon": 69.237222,
+          "predictions": {
+            "held": 8.6,
+            "seasonal": 6.18860145,
+            "fixed": 8.28685588,
+            "fitted": 8.67767366,
+            "trial": 8.18563475
+          },
+          "past_trial_errors": [
+            -0.72808885,
+            0.62220128
+          ]
+        },
+        {
+          "day": 4,
+          "date": "2026-12-31",
+          "hours_to_noon": 93.237222,
+          "predictions": {
+            "held": 8.6,
+            "seasonal": 6.04501812,
+            "fixed": 7.99862472,
+            "fitted": 8.48093984,
+            "trial": 8.48093984
+          },
+          "past_trial_errors": [
+            -0.87412537,
+            0.78686665
+          ]
+        },
+        {
+          "day": 5,
+          "date": "2027-01-01",
+          "hours_to_noon": 117.237222,
+          "predictions": {
+            "held": 8.6,
+            "seasonal": 5.88860145,
+            "fixed": 7.70753185,
+            "fitted": 8.27165612,
+            "trial": 8.27165612
+          },
+          "past_trial_errors": [
+            -0.96078644,
+            0.88856561
+          ]
+        },
+        {
+          "day": 6,
+          "date": "2027-01-02",
+          "hours_to_noon": 141.237222,
+          "predictions": {
+            "held": 8.6,
+            "seasonal": 5.73046256,
+            "fixed": 7.42400095,
+            "fitted": 8.06090488,
+            "trial": 8.06090488
+          },
+          "past_trial_errors": [
+            -0.99953164,
+            1.00062351
+          ]
+        },
+        {
+          "day": 7,
+          "date": "2027-01-03",
+          "hours_to_noon": 165.237222,
+          "predictions": {
+            "held": 8.6,
+            "seasonal": 5.58062923,
+            "fixed": 7.15741979,
+            "fitted": 7.8636623,
+            "trial": 7.8636623
+          },
+          "past_trial_errors": [
+            -1.0632946,
+            1.08051026
+          ]
+        },
+        {
+          "day": 8,
+          "date": "2027-01-04",
+          "hours_to_noon": 189.237222,
+          "predictions": {
+            "held": 8.6,
+            "seasonal": 5.43818478,
+            "fixed": 6.90627579,
+            "fitted": 7.6761488,
+            "trial": 7.6761488
+          },
+          "past_trial_errors": [
+            -1.11107548,
+            1.01158288
+          ]
+        },
+        {
+          "day": 9,
+          "date": "2027-01-05",
+          "hours_to_noon": 213.237222,
+          "predictions": {
+            "held": 8.6,
+            "seasonal": 5.31760145,
+            "fixed": 6.68448634,
+            "fitted": 7.51856832,
+            "trial": 7.51856832
+          },
+          "past_trial_errors": [
+            -1.18889842,
+            0.95549152
+          ]
+        },
+        {
+          "day": 10,
+          "date": "2027-01-06",
+          "hours_to_noon": 237.237222,
+          "predictions": {
+            "held": 8.6,
+            "seasonal": 5.19556763,
+            "fixed": 6.46822328,
+            "fitted": 7.36537411,
+            "trial": 7.36537411
+          },
+          "past_trial_errors": [
+            -1.14692856,
+            0.94227733
+          ]
+        },
+        {
+          "day": 11,
+          "date": "2027-01-07",
+          "hours_to_noon": 261.237222,
+          "predictions": {
+            "held": 8.6,
+            "seasonal": 5.0627343,
+            "fixed": 6.2476566,
+            "fitted": 7.2041335,
+            "trial": 7.2041335
+          },
+          "past_trial_errors": [
+            -1.20159171,
+            0.97602984
+          ]
+        },
+        {
+          "day": 12,
+          "date": "2027-01-08",
+          "hours_to_noon": 285.237222,
+          "predictions": {
+            "held": 8.6,
+            "seasonal": 4.94712319,
+            "fixed": 6.05036024,
+            "fitted": 7.06039088,
+            "trial": 7.06039088
+          },
+          "past_trial_errors": [
+            -1.20096126,
+            1.10820936
+          ]
+        },
+        {
+          "day": 13,
+          "date": "2027-01-09",
+          "hours_to_noon": 309.237222,
+          "predictions": {
+            "held": 8.6,
+            "seasonal": 4.83421618,
+            "fixed": 5.86139914,
+            "fitted": 6.91421487,
+            "trial": 6.91421487
+          },
+          "past_trial_errors": [
+            -1.19659719,
+            1.13931285
+          ]
+        },
+        {
+          "day": 14,
+          "date": "2027-01-10",
+          "hours_to_noon": 333.237222,
+          "predictions": {
+            "held": 8.6,
+            "seasonal": 4.73146618,
+            "fixed": 5.687838,
+            "fitted": 6.77745298,
+            "trial": 6.77745298
+          },
+          "past_trial_errors": [
+            -1.23116135,
+            1.13778179
+          ]
+        }
+      ]
+    }
+  }
+}
