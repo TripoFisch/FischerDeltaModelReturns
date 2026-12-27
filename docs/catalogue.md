@@ -826,6 +826,7 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/scorecard_20261225/twentyfourth/README.md`](../tools/validation/scorecard_20261225/twentyfourth/README.md)
 - [`tools/validation/scorecard_20261225/twentyfourth/protocol.md`](../tools/validation/scorecard_20261225/twentyfourth/protocol.md)
 - [`tools/validation/scorecard_20261225/twentyfourth/selection.md`](../tools/validation/scorecard_20261225/twentyfourth/selection.md)
+- [`tools/validation/scorecard_20261225/twentyninth/README.md`](../tools/validation/scorecard_20261225/twentyninth/README.md)
 - [`tools/validation/scorecard_20261225/twentysecond/README.md`](../tools/validation/scorecard_20261225/twentysecond/README.md)
 - [`tools/validation/scorecard_20261225/twentysecond/protocol.md`](../tools/validation/scorecard_20261225/twentysecond/protocol.md)
 - [`tools/validation/scorecard_20261225/twentysecond/second.md`](../tools/validation/scorecard_20261225/twentysecond/second.md)

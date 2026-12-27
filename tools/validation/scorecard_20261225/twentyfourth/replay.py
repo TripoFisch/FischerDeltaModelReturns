@@ -52,7 +52,11 @@ def prepare(region, case, work):
     class Ready(Exception):
         pass
 
-    def cache(*args, **kwargs):
+    def cache(*args, salt_start=None, **kwargs):
+        # solve() takes a forecast restart. prepare() only constructs the
+        # common water and warm state. Each trial applies its own restart.
+        if salt_start is not None:
+            raise ValueError("a common replay cannot include a forecast salt start")
         raise Ready(shadow_transport.prepare(*args, **kwargs))
 
     with patch.object(shadow_transport, "solve", cache), patch.object(operate, "series_on_steps", relocate):

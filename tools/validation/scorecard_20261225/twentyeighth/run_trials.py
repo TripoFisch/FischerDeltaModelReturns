@@ -29,10 +29,13 @@ def previous(root):
             (root / "selection.md").read_text(encoding="utf-8").split("```json")[1:]]
 
 
-def forecast(work, a, base, day, issue, sites, arm, ledger):
+def forecast(work, a, base, day, issue, sites, arm, ledger, *, forecast_sources=None, hours=120):
     g, water = a.grid, a.water
     with (work / f"state-{day}.pkl").open("rb") as f:
         tr = pickle.load(f)
+    # Older warm states predate split routing. A fresh run has no split before issue.
+    if not hasattr(tr, "split"):
+        tr.split = None
     start = (ISSUES[day] - g.t0) // g.dt
     first = (issue - g.t0) // g.dt
     assert g.t0 + first * g.dt == issue and start <= first
@@ -67,7 +70,7 @@ def forecast(work, a, base, day, issue, sites, arm, ledger):
         for channel in SHOAL:
             tr.net.dispersion[g.channel_ids.index(channel)] *= .5
     assert abs(tr.mass() - obj["added"] - before) < 1e-9 * before
-    last = min(first + 120*12, water.records-1)
+    last = min(first + hours*12, water.records-1)
     rows = []
     port = 0.
 
@@ -79,7 +82,10 @@ def forecast(work, a, base, day, issue, sites, arm, ledger):
             assert np.isfinite(v).all() and np.min(v) > 0
             rows.append(v)
 
-    _, _, _, check = qd.run(water, a.sources, g, first, last, [], start=tr, every=last+1, tally=tally)
+    # Apply an experimental inlet only to steps after the forecast begins.
+    # The checkpoint, the intervening tide and all initial readings stay paired.
+    sources = a.sources if forecast_sources is None else forecast_sources
+    _, _, _, check = qd.run(water, sources, g, first, last, [], start=tr, every=last+1, tally=tally)
     reconcile(check, port)
     assert str(base["water_hash"]) == water_hash(water)
     budget = dict(added=obj["added"], before=before, solver=check, gauges=obj["gauges"])
