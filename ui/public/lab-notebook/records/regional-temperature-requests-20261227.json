@@ -1,0 +1,74 @@
+{
+  "id": "regional-temperature-requests-20261227",
+  "title": "Do the nine models request readings from working thermometers?",
+  "date": "2026-12-27",
+  "phase": "Whole-system quality assessment",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "Thirty-one of 32 requested thermometers had enough recorded hours. Only Bay–Delta specified river releases and weather zones together.",
+  "question": "Which explicit requests for measured water temperature have serviceable station data, and which reaches actually publish a temperature?",
+  "physics": "A thermometer needs a connection to the modeled water and the right transport and weather inputs. An observation count alone cannot supply a habitat field.",
+  "prediction": "This checks availability only. There was no separation of forecasts by lead and no comparison of errors.",
+  "decision": "Prioritize local river boundary and weather studies. Investigate gaps in the Willamette record before using its history.",
+  "method": [
+    "Compare the nine regional configurations to instrument metadata and December observations. Identify separately which regions publish modeled temperatures."
+  ],
+  "measured": [
+    "Requested station and variable identity, measurement availability, actual regional fields and remaining input gaps. No forecast ranking."
+  ],
+  "results": [
+    "Thirty-one of 32 requested thermometers had enough recorded hours. Only Bay–Delta specified river releases and weather zones together.",
+    "Sixteen USGS, 13 California and two Dutch stations met the 480 of 600 hour threshold. Auburn had no USGS temperature series.",
+    "At Portland the current source had 599 hours, the store had 567 and 566 were shared. Four regions had no explicit temperature station requests.",
+    "Seven river releases serve the Bay–Delta. The internal Delta still lacks a Sturgeon channel temperature."
+  ],
+  "limitations": [
+    "One 25-day period and one set of regional publications. CDEC and Dutch readings verified in the store only. Other observation sources can enter separately."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Requested",
+      "path": "tools/validation/auburn_temperature_20261227/requested.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/auburn_temperature_20261227/README.md"
+    },
+    {
+      "label": "Read-only temperature count",
+      "path": "tools/validation/auburn_temperature_20261227/station_counts.py"
+    },
+    {
+      "label": "Stored hours and missing times",
+      "path": "tools/validation/auburn_temperature_20261227/counts.json"
+    },
+    {
+      "label": "Regional checks and source matching",
+      "path": "tools/validation/auburn_temperature_20261227/regional.py"
+    },
+    {
+      "label": "Regional fields, sensors and receipts",
+      "path": "tools/validation/auburn_temperature_20261227/regional.json"
+    },
+    {
+      "label": "Timing and station tests",
+      "path": "python/tests/test_auburn_temperature.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new study results. Prior evidence is listed in the attached plan."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Prioritize local river boundary and weather studies. Investigate gaps in the Willamette record before using its history."
+    }
+  ],
+  "source_commit": "54dbb2bdb3759c959bc4f57ace7514b3f1c16b03"
+}

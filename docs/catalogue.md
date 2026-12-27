@@ -144,6 +144,14 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/assimilation/diagnose_transport_connectivity.md`](../tools/validation/assimilation/diagnose_transport_connectivity.md)
 - [`tools/validation/assimilation/transport_followup.md`](../tools/validation/assimilation/transport_followup.md)
 
+## Validation archive / auburn_temperature_20261227
+
+- [`tools/validation/auburn_temperature_20261227/README.md`](../tools/validation/auburn_temperature_20261227/README.md)
+- [`tools/validation/auburn_temperature_20261227/alternate.md`](../tools/validation/auburn_temperature_20261227/alternate.md)
+- [`tools/validation/auburn_temperature_20261227/protocol.md`](../tools/validation/auburn_temperature_20261227/protocol.md)
+- [`tools/validation/auburn_temperature_20261227/requested.md`](../tools/validation/auburn_temperature_20261227/requested.md)
+- [`tools/validation/auburn_temperature_20261227/tukwila.md`](../tools/validation/auburn_temperature_20261227/tukwila.md)
+
 ## Validation archive / backtrace
 
 - [`tools/validation/backtrace/README.md`](../tools/validation/backtrace/README.md)

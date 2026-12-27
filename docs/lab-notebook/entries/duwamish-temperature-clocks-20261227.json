@@ -1,0 +1,65 @@
+{
+  "id": "duwamish-temperature-clocks-20261227",
+  "title": "Which weather forecasts line up with earlier Duwamish readings?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "Only nine of 35 Tukwila starts had both the original input history and two weeks of measurements.",
+  "question": "Can the Tukwila thermometer support 14-day water forecasts using only versions that existed at each start?",
+  "physics": "The weather sample misses the first half of the year. A forecast at the nearest coastal point would describe different water.",
+  "prediction": "Neither the year-round nor the fixed weather comparison reached its minimum. No error or competitor ranking.",
+  "decision": "Stop the weather transfer. Preserve first-seen water readings before attempting a prospective test.",
+  "method": [
+    "Check daily targets and earlier water versions at both assumed reporting delays. Match only the 25 established weather issue dates and screen agency station distances."
+  ],
+  "measured": [
+    "Eligible starts in each quarter, version exclusions, comparable forecast availability and seven-year training coverage."
+  ],
+  "results": [
+    "Only nine of 35 Tukwila starts had both the original input history and two weeks of measurements.",
+    "Thirty-one had enough later measurements. Eleven had usable inputs at both two and six hours of assumed delay. Earlier versions were often lost to revisions.",
+    "Nine of 25 earlier weather starts matched. The nearest of 320 NOAA forecast stations was 11.51 km away on both checks."
+  ],
+  "limitations": [
+    "Later revisions remove evidence of the initial version. Archive change times do not establish delivery times."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Tukwila",
+      "path": "tools/validation/auburn_temperature_20261227/tukwila.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/auburn_temperature_20261227/README.md"
+    },
+    {
+      "label": "Forecast timing tests",
+      "path": "tools/validation/auburn_temperature_20261227/tukwila_clock.py"
+    },
+    {
+      "label": "Hourly water observations and source versions",
+      "path": "tools/validation/auburn_temperature_20261227/temperatures.json"
+    },
+    {
+      "label": "Input and outcome coverage by start",
+      "path": "tools/validation/auburn_temperature_20261227/clocks.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new study results. Prior evidence is listed in the attached plan."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Stop the weather transfer. Preserve first-seen water readings before attempting a prospective test."
+    }
+  ],
+  "source_commit": "54dbb2bdb3759c959bc4f57ace7514b3f1c16b03"
+}

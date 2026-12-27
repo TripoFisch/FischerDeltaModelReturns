@@ -1,0 +1,146 @@
+{
+  "site": "12113000",
+  "name": "GREEN RIVER NEAR AUBURN, WA",
+  "xy": [
+    -122.204008194294,
+    47.3123228109699
+  ],
+  "requested": [
+    "discharge",
+    "water_temperature"
+  ],
+  "chainage": 46980.0,
+  "publication": "20261227T0545Z",
+  "fields": [],
+  "available": {
+    "series.json": [],
+    "all.json": [
+      {
+        "id": "2528ecfbfc104a889182675bbdfd08c0",
+        "monitoring_location_id": "USGS-12113000",
+        "parameter_code": "00065",
+        "parameter_name": "Gage height",
+        "unit_of_measure": "ft",
+        "statistic_id": "00003"
+      },
+      {
+        "id": "45679625c808404186ccc40c5272725b",
+        "monitoring_location_id": "USGS-12113000",
+        "parameter_code": "00060",
+        "parameter_name": "Discharge",
+        "unit_of_measure": "ft^3/s",
+        "statistic_id": "00011"
+      },
+      {
+        "id": "4aa3f6b2363245ab9ab694d6fc502222",
+        "monitoring_location_id": "USGS-12113000",
+        "parameter_code": "00060",
+        "parameter_name": "Discharge",
+        "unit_of_measure": "ft^3/s",
+        "statistic_id": "00003"
+      },
+      {
+        "id": "6648f9bc20494e95bd0f09402065f0f7",
+        "monitoring_location_id": "USGS-12113000",
+        "parameter_code": "63680",
+        "parameter_name": "Turbidity, FNU",
+        "unit_of_measure": "_FNU",
+        "statistic_id": "00011"
+      },
+      {
+        "id": "75b94bcd785a4a0bbe0e229d2a4b29eb",
+        "monitoring_location_id": "USGS-12113000",
+        "parameter_code": "00065",
+        "parameter_name": "Gage height",
+        "unit_of_measure": "ft",
+        "statistic_id": "00011"
+      },
+      {
+        "id": "a1d50178c8dc4d36b28e2ff15456800d",
+        "monitoring_location_id": "USGS-12113000",
+        "parameter_code": "00060",
+        "parameter_name": "Discharge",
+        "unit_of_measure": "ft^3/s",
+        "statistic_id": null
+      },
+      {
+        "id": "aa974bb573d94816ad4da42e2d9c34df",
+        "monitoring_location_id": "USGS-12113000",
+        "parameter_code": "00065",
+        "parameter_name": "Gage height",
+        "unit_of_measure": "ft",
+        "statistic_id": null
+      },
+      {
+        "id": "eefbef8901e244be9a78c906ab430c3b",
+        "monitoring_location_id": "USGS-12113000",
+        "parameter_code": "72322",
+        "parameter_name": "Surface velocity",
+        "unit_of_measure": "ft/s",
+        "statistic_id": "00011"
+      }
+    ],
+    "nearby.json": []
+  },
+  "nwps": {
+    "pedts": "QRIFZ",
+    "issuedTime": "2026-12-26T21:46:00Z",
+    "wfo": "SEW",
+    "timeZone": "PST8PDT",
+    "primaryName": "River Discharge",
+    "primaryUnits": "kcfs",
+    "secondaryName": "Stage",
+    "secondaryUnits": "ft"
+  },
+  "receipts": {
+    "12113000.json": {
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/monitoring-locations/items/USGS-12113000?f=json",
+      "sha256": "c4ee0345a28a432f0e5e04177d820ee8f117878b1c45da513a5cd9bd9cfb97d4",
+      "retrieved": 1798378231,
+      "modified": null
+    },
+    "series.json": {
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/time-series-metadata/items?monitoring_location_id=USGS-12113000&parameter_code=00010&limit=100&f=json",
+      "sha256": "89b8143e667f51c4fd130bf19fc0b43e297e76738c9b5faa9f9eb997f9582242",
+      "retrieved": 1798378231,
+      "modified": null
+    },
+    "all.json": {
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/time-series-metadata/items?monitoring_location_id=USGS-12113000&limit=500&f=json",
+      "sha256": "641ada28f0930b85af6a66ff03735cc0319320e314dc499014b48333a11c3b63",
+      "retrieved": 1798378243,
+      "modified": null
+    },
+    "nearby.json": {
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/time-series-metadata/items?bbox=-122.23,47.28,-122.18,47.34&parameter_code=00010&limit=500&f=json",
+      "sha256": "ec3503d7bf99c5053a806f6429b57ad197fec6bc7e0afc6ba56bb6fb403e0908",
+      "retrieved": 1798378243,
+      "modified": null
+    },
+    "temp-2015-07-01.csv": {
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?f=csv&limit=10000&monitoring_location_id=USGS-12113000&parameter_code=00010&time=2015-07-01T00%3A00%3A00Z%2F2015-09-30T23%3A59%3A59Z",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retrieved": 1798378243,
+      "modified": null
+    },
+    "temp-2023-07-01.csv": {
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?f=csv&limit=10000&monitoring_location_id=USGS-12113000&parameter_code=00010&time=2023-07-01T00%3A00%3A00Z%2F2023-09-30T23%3A59%3A59Z",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retrieved": 1798378244,
+      "modified": null
+    },
+    "temp-2026-10-01.csv": {
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?f=csv&limit=10000&monitoring_location_id=USGS-12113000&parameter_code=00010&time=2026-10-01T00%3A00%3A00Z%2F2026-12-25T23%3A59%3A59Z",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retrieved": 1798378244,
+      "modified": null
+    },
+    "AUBW1-fc.json": {
+      "url": "https://api.water.noaa.gov/nwps/v1/gauges/AUBW1/stageflow/forecast",
+      "sha256": "60631080aeb0f32d55d8edfcb61f12c3b2958b781288e6e09eb7b36df9e0f396",
+      "retrieved": 1798361505,
+      "modified": null
+    }
+  },
+  "supported": false
+}

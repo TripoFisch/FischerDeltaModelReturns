@@ -1,0 +1,657 @@
+{
+  "receipts": {
+    "green.json": {
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/time-series-metadata/items?bbox=-122.39,47.16,-121.78,47.62&parameter_code=00010&limit=10000&f=json",
+      "sha256": "22ea7cd79078da35ee927917c3df13539ed2eae565d79aa1e1e7835d766c63d6",
+      "retrieved": 1798378384,
+      "modified": null
+    },
+    "12113390.json": {
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/monitoring-locations/items/USGS-12113390?f=json",
+      "sha256": "f94ee880ecdddab52ee8e4a8b20387a8bc9539dadb484d31a891e5963c4c3ff1",
+      "retrieved": 1798378418,
+      "modified": null
+    },
+    "12113415.json": {
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/monitoring-locations/items/USGS-12113415?f=json",
+      "sha256": "11dbe49eedf5637a522e6b2cf10cfe6ca6df9720e18d050e002eb0e57360451d",
+      "retrieved": 1798378419,
+      "modified": null
+    },
+    "king.html": {
+      "url": "https://green2.kingcounty.gov/hydrology/DataDownload.aspx?G_ID=1677&Parameter=Stream+Flow",
+      "sha256": "afb22709660b2e66248da94fed07ca22242326fe3d4e7a8e4e9fa7d1610c1efc",
+      "retrieved": 1798378419,
+      "modified": null
+    },
+    "golf-2025-01.csv": {
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?f=csv&limit=10000&monitoring_location_id=USGS-12113390&parameter_code=00010&time=2025-01-01T00%3A00%3A00Z%2F2025-01-31T23%3A59%3A59Z",
+      "sha256": "9c253c00ff156c0688e69ea3c3c258e72f6188aad37ccee7735a7cbee7ad5fc3",
+      "retrieved": 1798378448,
+      "modified": null
+    },
+    "golf-2025-07.csv": {
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?f=csv&limit=10000&monitoring_location_id=USGS-12113390&parameter_code=00010&time=2025-07-01T00%3A00%3A00Z%2F2025-07-31T23%3A59%3A59Z",
+      "sha256": "41985754baf7e6da1d21e94eca27be48a192e1db159d92d756df7eafdb254082",
+      "retrieved": 1798378449,
+      "modified": null
+    },
+    "golf-2026-07.csv": {
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?f=csv&limit=10000&monitoring_location_id=USGS-12113390&parameter_code=00010&time=2026-07-01T00%3A00%3A00Z%2F2026-07-31T23%3A59%3A59Z",
+      "sha256": "2268cbd74fa6153770b38193ac11d2470e7a5c9725c26ffa4a220654419128a6",
+      "retrieved": 1798378449,
+      "modified": null
+    },
+    "golf-2026-12.csv": {
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?f=csv&limit=10000&monitoring_location_id=USGS-12113390&parameter_code=00010&time=2026-12-01T00%3A00%3A00Z%2F2026-12-25T23%3A59%3A59Z",
+      "sha256": "a3350a3c06c721d5c2c1dc6ff167aa69e077d9241d821da99b70403d3211a64f",
+      "retrieved": 1798378450,
+      "modified": null
+    }
+  },
+  "catalogue": 83,
+  "candidates": [
+    {
+      "site": "12113390",
+      "series": "03d43f4e21964d388b81cd20a07b4556",
+      "xy": [
+        -122.258733333333,
+        47.4789861111111
+      ],
+      "offset_m": 35.17,
+      "channel": "duwamish-upper-fischer",
+      "start": "2013-11-27T08:00:00+00:00",
+      "end": "2026-12-26T18:45:00+00:00",
+      "sublocation": null,
+      "name": "DUWAMISH RIVER AT GOLF COURSE AT TUKWILA, WA",
+      "eligible": true
+    },
+    {
+      "site": "12117000",
+      "series": "0538c77f4ed947f9afba05ea3e6a8f4e",
+      "xy": [
+        -121.84620107488779,
+        47.3864653927044
+      ],
+      "offset_m": 8211.74,
+      "channel": "green",
+      "start": "2018-09-30T00:15:00+00:00",
+      "end": "2026-12-26T17:15:00+00:00",
+      "sublocation": null,
+      "eligible": false
+    },
+    {
+      "site": "473145122185901",
+      "series": "05752e199f4a47ce89221229d989796d",
+      "xy": [
+        -122.31638888888888,
+        47.52908055555555
+      ],
+      "offset_m": 118.05,
+      "channel": "duwamish-lower-waterway",
+      "start": "2024-02-20T20:00:00+00:00",
+      "end": "2026-03-30T19:45:00+00:00",
+      "sublocation": null,
+      "eligible": false
+    },
+    {
+      "site": "473344122203901",
+      "series": "0989c623a01345c69d15a163ed05e255",
+      "xy": [
+        -122.34403888888889,
+        47.56211944444444
+      ],
+      "offset_m": 224.96,
+      "channel": "duwamish-lower-waterway",
+      "start": "2024-05-07T17:45:00+00:00",
+      "end": "2026-04-03T16:45:00+00:00",
+      "sublocation": null,
+      "eligible": false
+    },
+    {
+      "site": "12113415",
+      "series": "09a6e21d67df4a27840b40da7f981d44",
+      "xy": [
+        -122.288141666667,
+        47.5005055555556
+      ],
+      "offset_m": 2.18,
+      "channel": "duwamish-upper-fischer",
+      "start": "2015-07-15T07:00:00+00:00",
+      "end": "2019-09-13T20:15:00+00:00",
+      "sublocation": null,
+      "name": "DUWAMISH R AT E MARGINAL WAY BR AT DUWAMISH, WA",
+      "eligible": false
+    },
+    {
+      "site": "12101100",
+      "series": "0d9eefd87d87460e8cbedd06032cc750",
+      "xy": [
+        -122.228174612936,
+        47.2381564461036
+      ],
+      "offset_m": 7559.4,
+      "channel": "green",
+      "start": "2010-05-29T07:00:00+00:00",
+      "end": "2026-12-27T10:45:00+00:00",
+      "sublocation": null,
+      "eligible": false
+    },
+    {
+      "site": "473256122203601",
+      "series": "10b93ebd3b3f411099e0d30a5902e285",
+      "xy": [
+        -122.34344444444444,
+        47.548833333333334
+      ],
+      "offset_m": 261.4,
+      "channel": "duwamish-lower-waterway",
+      "start": "2020-10-02T18:30:00+00:00",
+      "end": "2022-09-08T20:45:00+00:00",
+      "sublocation": null,
+      "eligible": false
+    },
+    {
+      "site": "473254122203601",
+      "series": "133a6ee5f8334622b5ca93671f05f1e6",
+      "xy": [
+        -122.34322222222222,
+        47.548361111111106
+      ],
+      "offset_m": 258.03,
+      "channel": "duwamish-lower-waterway",
+      "start": "2020-10-02T20:30:00+00:00",
+      "end": "2022-09-08T19:30:00+00:00",
+      "sublocation": null,
+      "eligible": false
+    },
+    {
+      "site": "12116500",
+      "series": "16a84976f9a549ce912b9ee4438fbb3e",
+      "xy": [
+        -121.79203346313918,
+        47.417021507184025
+      ],
+      "offset_m": 12652.73,
+      "channel": "green",
+      "start": "2007-10-01T08:00:00+00:00",
+      "end": "2026-12-26T16:00:00+00:00",
+      "sublocation": null,
+      "eligible": false
+    },
+    {
+      "site": "473205122193101",
+      "series": "309e67727ea94beba31dbaa345c34bce",
+      "xy": [
+        -122.32531944444445,
+        47.53465
+      ],
+      "offset_m": 98.26,
+      "channel": "duwamish-lower-waterway",
+      "start": "2024-01-31T19:45:00+00:00",
+      "end": "2026-03-30T16:30:00+00:00",
+      "sublocation": null,
+      "eligible": false
+    },
+    {
+      "site": "12102012",
+      "series": "314127d002684fd1ab6867ea2612ad60",
+      "xy": [
+        -122.322972222222,
+        47.1920277777778
+      ],
+      "offset_m": 15562.9,
+      "channel": "green",
+      "start": "2012-06-29T07:00:00+00:00",
+      "end": "2012-08-08T06:45:00+00:00",
+      "sublocation": null,
+      "eligible": false
+    },
+    {
+      "site": "471216122203900",
+      "series": "4280b82c74854dd98f5bf0f7992c5217",
+      "xy": [
+        -122.34411666666666,
+        47.20448888888889
+      ],
+      "offset_m": 15557.77,
+      "channel": "green",
+      "start": "2024-12-20T18:15:00+00:00",
+      "end": "2026-03-19T23:01:06+00:00",
+      "sublocation": null,
+      "eligible": false
+    },
+    {
+      "site": "473208122194401",
+      "series": "45a94db6ec414d02a3fe8a79abbd5bb3",
+      "xy": [
+        -122.32878055555555,
+        47.53545
+      ],
+      "offset_m": 224.36,
+      "channel": "duwamish-lower-waterway",
+      "start": "2024-07-29T20:00:00+00:00",
+      "end": "2026-03-31T20:45:00+00:00",
+      "sublocation": null,
+      "eligible": false
+    },
+    {
+      "site": "473253122203201",
+      "series": "4c5654f04e044224a8a22772c9b8eb9b",
+      "xy": [
+        -122.344369,
+        47.5479
+      ],
+      "offset_m": 356.99,
+      "channel": "duwamish-lower-waterway",
+      "start": "2024-11-07T00:00:00+00:00",
+      "end": "2026-04-03T17:45:00+00:00",
+      "sublocation": null,
+      "eligible": false
+    },
+    {
+      "site": "12102078",
+      "series": "52ca8401ce74455698dbcba388f8d895",
+      "xy": [
+        -122.3417673271908,
+        47.20090471999479
+      ],
+      "offset_m": 15721.73,
+      "channel": "green",
+      "start": "2022-10-21T21:15:00+00:00",
+      "end": "2026-12-26T17:30:00+00:00",
+      "sublocation": null,
+      "eligible": false
+    },
+    {
+      "site": "12100490",
+      "series": "535333c9298a4d568a00a5308bc3632c",
+      "xy": [
+        -122.2078761041852,
+        47.274794973218185
+      ],
+      "offset_m": 3292.35,
+      "channel": "green",
+      "start": "2010-05-27T07:00:00+00:00",
+      "end": "2026-12-27T10:45:00+00:00",
+      "sublocation": null,
+      "eligible": false
+    },
+    {
+      "site": "12102075",
+      "series": "6e0056518ead44e7acf721112124cc03",
+      "xy": [
+        -122.33732267371597,
+        47.197571436227456
+      ],
+      "offset_m": 15769.91,
+      "channel": "green",
+      "start": "2015-09-30T16:45:00+00:00",
+      "end": "2022-10-20T19:15:00+00:00",
+      "sublocation": null,
+      "eligible": false
+    },
+    {
+      "site": "12119000",
+      "series": "6f457a70f79a4e2ebe278e9ebca7200b",
+      "xy": [
+        -122.20345473813,
+        47.4825999269035
+      ],
+      "offset_m": 3477.62,
+      "channel": "green",
+      "start": "2007-10-01T08:00:00+00:00",
+      "end": "2026-12-26T16:15:00+00:00",
+      "sublocation": null,
+      "eligible": false
+    },
+    {
+      "site": "473333122203701",
+      "series": "70319dcd773b471fb56bc8ca674337bc",
+      "xy": [
+        -122.34361944444444,
+        47.559149999999995
+      ],
+      "offset_m": 115.25,
+      "channel": "duwamish-lower-waterway",
+      "start": "2024-02-20T22:30:00+00:00",
+      "end": "2026-04-01T16:15:00+00:00",
+      "sublocation": null,
+      "eligible": false
+    },
+    {
+      "site": "473254122203201",
+      "series": "78a9db5d1dab4ddb8817ba5e2af33b71",
+      "xy": [
+        -122.34231944444444,
+        47.54823888888889
+      ],
+      "offset_m": 202.41,
+      "channel": "duwamish-lower-waterway",
+      "start": "2024-07-31T23:45:00+00:00",
+      "end": "2026-04-03T17:30:00+00:00",
+      "sublocation": null,
+      "eligible": false
+    },
+    {
+      "site": "473202122193101",
+      "series": "793616e62d304f339a5b3ef7e497c515",
+      "xy": [
+        -122.32535555555555,
+        47.53402777777777
+      ],
+      "offset_m": 149.6,
+      "channel": "duwamish-lower-waterway",
+      "start": "2024-07-30T22:00:00+00:00",
+      "end": "2026-03-30T18:30:00+00:00",
+      "sublocation": null,
+      "eligible": false
+    },
+    {
+      "site": "473256122202901",
+      "series": "7d3bee9228dd4b44bbb072db527d60e8",
+      "xy": [
+        -122.34163888888888,
+        47.54902777777777
+      ],
+      "offset_m": 124.22,
+      "channel": "duwamish-lower-waterway",
+      "start": null,
+      "end": null,
+      "sublocation": null,
+      "eligible": false
+    },
+    {
+      "site": "12117600",
+      "series": "7f136a30e17242e8a06f59fb361eb4d5",
+      "xy": [
+        -121.983447957596,
+        47.3795458229604
+      ],
+      "offset_m": 6985.78,
+      "channel": "green",
+      "start": "2007-10-01T08:00:00+00:00",
+      "end": "2026-12-26T16:45:00+00:00",
+      "sublocation": null,
+      "eligible": false
+    },
+    {
+      "site": "473333122203301",
+      "series": "81aa376b7e674466af4d1bb58204c84e",
+      "xy": [
+        -122.34256111111111,
+        47.559238888888885
+      ],
+      "offset_m": 187.56,
+      "channel": "duwamish-lower-waterway",
+      "start": "2024-01-18T20:15:00+00:00",
+      "end": "2026-04-01T16:30:00+00:00",
+      "sublocation": null,
+      "eligible": false
+    },
+    {
+      "site": "473225122200901",
+      "series": "8978d2a9ac21404e85604bb8893938b0",
+      "xy": [
+        -122.3360111111111,
+        47.54035
+      ],
+      "offset_m": 239.44,
+      "channel": "duwamish-lower-waterway",
+      "start": "2024-05-07T23:00:00+00:00",
+      "end": "2026-03-31T18:00:00+00:00",
+      "sublocation": null,
+      "eligible": false
+    },
+    {
+      "site": "473255122203501",
+      "series": "954fea5a6a424eee9e3844f0e1372bbd",
+      "xy": [
+        -122.34303888888888,
+        47.54872777777778
+      ],
+      "offset_m": 233.45,
+      "channel": "duwamish-lower-waterway",
+      "start": "2020-10-02T18:45:00+00:00",
+      "end": "2022-09-07T18:15:00+00:00",
+      "sublocation": null,
+      "eligible": false
+    },
+    {
+      "site": "473255122203301",
+      "series": "959ea210e4c84933be536c9b6da7c816",
+      "xy": [
+        -122.34275,
+        47.54855555555555
+      ],
+      "offset_m": 217.45,
+      "channel": "duwamish-lower-waterway",
+      "start": "2020-10-02T19:45:00+00:00",
+      "end": "2022-09-08T16:30:00+00:00",
+      "sublocation": null,
+      "eligible": false
+    },
+    {
+      "site": "473345122202601",
+      "series": "ab26c68eb9f84ef6bfc0cdf02f44051c",
+      "xy": [
+        -122.3406111111111,
+        47.56248055555555
+      ],
+      "offset_m": 482.15,
+      "channel": "duwamish-lower-waterway",
+      "start": "2024-05-07T20:45:00+00:00",
+      "end": "2026-04-28T19:00:00+00:00",
+      "sublocation": null,
+      "eligible": false
+    },
+    {
+      "site": "12116400",
+      "series": "b04533555c4c4666ba0af68771a07ca4",
+      "xy": [
+        -121.781498116552,
+        47.4187138771906
+      ],
+      "offset_m": 13133.38,
+      "channel": "green",
+      "start": "2018-10-12T22:45:00+00:00",
+      "end": "2026-12-26T16:45:00+00:00",
+      "sublocation": null,
+      "eligible": false
+    },
+    {
+      "site": "12117500",
+      "series": "b89221a6607d49d2be12fec08df6947e",
+      "xy": [
+        -121.95453784714435,
+        47.39368647599721
+      ],
+      "offset_m": 8041.87,
+      "channel": "green",
+      "start": "2018-09-04T22:15:00+00:00",
+      "end": "2026-12-26T16:45:00+00:00",
+      "sublocation": null,
+      "eligible": false
+    },
+    {
+      "site": "12101102",
+      "series": "be5c2c767033493993959bf60938d6c9",
+      "xy": [
+        -122.236111111111,
+        47.2355555555556
+      ],
+      "offset_m": 8089.9,
+      "channel": "green",
+      "start": "2016-06-08T07:00:00+00:00",
+      "end": "2026-12-27T10:30:00+00:00",
+      "sublocation": null,
+      "eligible": false
+    },
+    {
+      "site": "473205122194701",
+      "series": "c62a67074632445b961e40a16da5e8c4",
+      "xy": [
+        -122.32968055555556,
+        47.53478055555556
+      ],
+      "offset_m": 324.65,
+      "channel": "duwamish-lower-waterway",
+      "start": "2024-02-07T21:30:00+00:00",
+      "end": "2026-08-19T19:45:00+00:00",
+      "sublocation": null,
+      "eligible": false
+    },
+    {
+      "site": "473157122193801",
+      "series": "d649b98f6fb1417d95efd2d842ae4392",
+      "xy": [
+        -122.32721944444444,
+        47.53261111111111
+      ],
+      "offset_m": 360.3,
+      "channel": "duwamish-lower-waterway",
+      "start": "2024-02-07T22:15:00+00:00",
+      "end": "2024-11-04T22:00:00+00:00",
+      "sublocation": null,
+      "eligible": false
+    },
+    {
+      "site": "473255122203401",
+      "series": "e06dc46586fa40b6a1fdcdc84adca73e",
+      "xy": [
+        -122.3430361111111,
+        47.548716666666664
+      ],
+      "offset_m": 233.5,
+      "channel": "duwamish-lower-waterway",
+      "start": "2020-10-02T18:15:00+00:00",
+      "end": "2022-09-07T16:15:00+00:00",
+      "sublocation": null,
+      "eligible": false
+    },
+    {
+      "site": "12098700",
+      "series": "e3b6416e61004c3b9c5b50118af6a680",
+      "xy": [
+        -122.002611379487,
+        47.169824009869
+      ],
+      "offset_m": 11474.91,
+      "channel": "green",
+      "start": "2010-05-28T07:00:00+00:00",
+      "end": "2024-09-30T16:45:00+00:00",
+      "sublocation": null,
+      "eligible": false
+    },
+    {
+      "site": "473254122203401",
+      "series": "e8e0d8440a7e4738a1ed4daf71b6f28a",
+      "xy": [
+        -122.34277777777777,
+        47.54855555555555
+      ],
+      "offset_m": 219.43,
+      "channel": "duwamish-lower-waterway",
+      "start": "2020-10-02T18:30:00+00:00",
+      "end": "2022-09-08T15:15:00+00:00",
+      "sublocation": null,
+      "eligible": false
+    },
+    {
+      "site": "473238122195201",
+      "series": "ecf75285633048f3a7517c9062e34436",
+      "xy": [
+        -122.33101944444444,
+        47.54396944444444
+      ],
+      "offset_m": 309.53,
+      "channel": "duwamish-lower-waterway",
+      "start": "2024-02-06T21:15:00+00:00",
+      "end": "2026-08-19T19:00:00+00:00",
+      "sublocation": null,
+      "eligible": false
+    },
+    {
+      "site": "473203122193101",
+      "series": "f830af67a1d743dd83d200b2c724e350",
+      "xy": [
+        -122.32522222222222,
+        47.53409166666666
+      ],
+      "offset_m": 137.65,
+      "channel": "duwamish-lower-waterway",
+      "start": "2024-12-10T21:30:00+00:00",
+      "end": "2026-08-19T19:30:00+00:00",
+      "sublocation": null,
+      "eligible": false
+    },
+    {
+      "site": "473255122203701",
+      "series": "f93e392bae314522bd47f15cd3dbe416",
+      "xy": [
+        -122.34358333333333,
+        47.54858333333333
+      ],
+      "offset_m": 276.85,
+      "channel": "duwamish-lower-waterway",
+      "start": "2020-10-02T21:00:00+00:00",
+      "end": "2022-09-08T17:45:00+00:00",
+      "sublocation": null,
+      "eligible": false
+    }
+  ],
+  "selected": {
+    "site": "12113390",
+    "series": "03d43f4e21964d388b81cd20a07b4556",
+    "xy": [
+      -122.258733333333,
+      47.4789861111111
+    ],
+    "offset_m": 35.17,
+    "channel": "duwamish-upper-fischer",
+    "start": "2013-11-27T08:00:00+00:00",
+    "end": "2026-12-26T18:45:00+00:00",
+    "sublocation": null,
+    "name": "DUWAMISH RIVER AT GOLF COURSE AT TUKWILA, WA",
+    "eligible": true
+  },
+  "windows": {
+    "2025-01": {
+      "expected": 744,
+      "present": 717,
+      "status": {
+        "Approved": 717,
+        "off_hour": 2260
+      },
+      "ok": true
+    },
+    "2025-07": {
+      "expected": 744,
+      "present": 741,
+      "status": {
+        "Approved": 741,
+        "off_hour": 2233
+      },
+      "ok": true
+    },
+    "2026-07": {
+      "expected": 744,
+      "present": 720,
+      "status": {
+        "Approved": 720,
+        "off_hour": 2256
+      },
+      "ok": true
+    },
+    "2026-12": {
+      "expected": 600,
+      "present": 600,
+      "status": {
+        "Provisional": 600,
+        "off_hour": 1800
+      },
+      "ok": true
+    }
+  },
+  "eligible": true
+}
