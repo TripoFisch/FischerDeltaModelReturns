@@ -1,0 +1,69 @@
+{
+  "id": "delta-thermal-availability-20261227",
+  "title": "Can we test a weather-driven temperature forecast in the Delta?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "The current weather store cannot recreate a fair two-week temperature test at any of 17 completed starts.",
+  "question": "Which thermometers and forecasts can we reconstruct as they were known at the start of each day?",
+  "physics": "Six study gauges and five inflow sites were checked. One missing receipt does not imply that a thermometer was offline.",
+  "prediction": "Forecast error cannot be estimated from these overwritten inputs.",
+  "decision": "Use an independent, time-stamped snapshot for a new prospective experiment.",
+  "method": [
+    "Check the six configured study sites, five inflow thermometers and the Delta weather inputs at 31 daily starts. Apply both measurement and receipt cutoffs. Exclude Martinez."
+  ],
+  "measured": [
+    "Hourly support, contiguous forecast lead, eligible gauges and starts with a full two weeks elapsed."
+  ],
+  "results": [
+    "The current weather store cannot recreate a fair two-week temperature test at any of 17 completed starts.",
+    "At 31 daily origins, no intact set of four hourly forecast variables could be verified as received on time. Data are replaced during later updates.",
+    "At Old River 19 starts had recent readings with receipt times in place. Ignoring write times would count 30. The other five gauges had no fully verified starts, despite 17 to 30 each by measurement time alone."
+  ],
+  "limitations": [
+    "The query cutoff was 08:00 UTC. This inventory concerns the runner’s stored versions only. Martinez was excluded."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Input snapshots stay private."
+  ],
+  "evidence": [
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/delta_thermal_20261227/protocol.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/delta_thermal_20261227/README.md"
+    },
+    {
+      "label": "Coverage and receipt",
+      "path": "tools/validation/delta_thermal_20261227/availability.json"
+    },
+    {
+      "label": "Read-only query",
+      "path": "tools/validation/delta_thermal_20261227/capture.py"
+    },
+    {
+      "label": "Issue-time coverage",
+      "path": "tools/validation/delta_thermal_20261227/availability.py"
+    },
+    {
+      "label": "Offline tests",
+      "path": "python/tests/test_delta_thermal_study.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new thermal results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Use an independent, time-stamped snapshot for a new prospective experiment."
+    }
+  ],
+  "source_commit": "655be17056a5ff3effa822545798df178f2385a2"
+}

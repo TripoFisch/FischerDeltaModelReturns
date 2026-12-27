@@ -207,6 +207,12 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/buoy10_20261227/timing.md`](../tools/validation/buoy10_20261227/timing.md)
 - [`tools/validation/buoy10_20261227/weeks.md`](../tools/validation/buoy10_20261227/weeks.md)
 
+## Validation archive / buoy10_confirmation_20261227
+
+- [`tools/validation/buoy10_confirmation_20261227/README.md`](../tools/validation/buoy10_confirmation_20261227/README.md)
+- [`tools/validation/buoy10_confirmation_20261227/oregon.md`](../tools/validation/buoy10_confirmation_20261227/oregon.md)
+- [`tools/validation/buoy10_confirmation_20261227/protocol.md`](../tools/validation/buoy10_confirmation_20261227/protocol.md)
+
 ## Validation archive / cdfw_sturgeon
 
 - [`tools/validation/cdfw_sturgeon/README.md`](../tools/validation/cdfw_sturgeon/README.md)
@@ -288,6 +294,12 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/coupled_551delta_carquinez_prism_c21_20261208/PRE_REGISTRATION.md`](../tools/validation/coupled_551delta_carquinez_prism_c21_20261208/PRE_REGISTRATION.md)
 - [`tools/validation/coupled_551delta_carquinez_prism_c21_20261208/RESULTS.md`](../tools/validation/coupled_551delta_carquinez_prism_c21_20261208/RESULTS.md)
+
+## Validation archive / delta_thermal_20261227
+
+- [`tools/validation/delta_thermal_20261227/README.md`](../tools/validation/delta_thermal_20261227/README.md)
+- [`tools/validation/delta_thermal_20261227/prospective.md`](../tools/validation/delta_thermal_20261227/prospective.md)
+- [`tools/validation/delta_thermal_20261227/protocol.md`](../tools/validation/delta_thermal_20261227/protocol.md)
 
 ## Validation archive / depth_sheared_plumes_20k_c9_20261208
 

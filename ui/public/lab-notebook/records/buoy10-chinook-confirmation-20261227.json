@@ -1,0 +1,66 @@
+{
+  "id": "buoy10-chinook-confirmation-20261227",
+  "title": "Does the Chinook tide effect hold up in another summer?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "Despite better tide estimates, catch error in Washington improved by only 2–3.4% against the stronger calendar in August 2026. The target was 5% in every lead band.",
+  "question": "Can the unchanged tide adjustment improve the retained catch estimate in Washington’s reserved 2026 season?",
+  "physics": "At Astoria the daily water range improved on holding the last complete range at 13 of 14 leads. The exception was day 13.",
+  "prediction": "All four catch lead bands missed the registered gain in a new summer.",
+  "decision": "Withhold the tide adjustment. Test independent evidence of differences in fish availability between years before further development.",
+  "method": [
+    "Reconstruct the earlier predictors from 2014–19 only. Verify the daily water range and score against two calendars on the same Washington days."
+  ],
+  "measured": [
+    "Range error, error per 100 anglers, spread, coverage and changes when individual dates are left out."
+  ],
+  "results": [
+    "Despite better tide estimates, catch error in Washington improved by only 2–3.4% against the stronger calendar in August 2026. The target was 5% in every lead band.",
+    "The 21 dates covered 2,901 reported anglers. Days 11–14 missed by 18.13 kept Chinook per 100 anglers versus 18.49 using the August average and 18.98 using weekly averages. The tide estimate ran low by 14.94 on average.",
+    "No single date explained the failure. Omitting each day in turn left all 21 checks below target."
+  ],
+  "limitations": [
+    "These are historical estimates on revised data. The same dates enter several lead windows and the states can sample the same fishery. No comparable issued angler estimate or dated last catch reading was available.",
+    "Kept fish depend on sampling, effort and retention rules as well as fish availability. No individual catch probability can be inferred."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Raw histories stay with their custodians."
+  ],
+  "evidence": [
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/buoy10_confirmation_20261227/protocol.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/buoy10_confirmation_20261227/README.md"
+    },
+    {
+      "label": "Matched daily errors by lead and year",
+      "path": "tools/validation/buoy10_confirmation_20261227/results.json"
+    },
+    {
+      "label": "Confirmation and transfer checks",
+      "path": "tools/validation/buoy10_confirmation_20261227/verify.py"
+    },
+    {
+      "label": "Checks without raw data",
+      "path": "python/tests/test_buoy10_confirmation.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new fish results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Withhold the tide adjustment. Test independent evidence of differences in fish availability between years before further development."
+    }
+  ],
+  "source_commit": "655be17056a5ff3effa822545798df178f2385a2"
+}

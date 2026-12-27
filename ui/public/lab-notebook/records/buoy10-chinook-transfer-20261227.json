@@ -1,0 +1,70 @@
+{
+  "id": "buoy10-chinook-transfer-20261227",
+  "title": "Does Washington’s tide signal transfer to Oregon?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "Only one of four Oregon summers passed. The tide estimate reduced error enough in 2024, the only year scored using sampled anglers.",
+  "question": "Can the same pre-season model describe kept Chinook in Oregon without local fitting?",
+  "physics": "The daily tide range beat carrying forward the last full range at 13 or more leads in each year. That check cannot resolve fish abundance.",
+  "prediction": "Changes in year and reporting method limited transfer. The tide adjustment did not meet the required gain across all years.",
+  "decision": "Reject transfer across the two states. Keep the reporting methods separate.",
+  "method": [
+    "Use each Oregon daily boat table separately. Retain the frozen Washington training and two calendar controls."
+  ],
+  "measured": [
+    "Prediction errors by year, daily support, and the difference between a sampled angler and an estimated trip."
+  ],
+  "results": [
+    "Only one of four Oregon summers passed. The tide estimate reduced error enough in 2024, the only year scored using sampled anglers.",
+    "The other years reported estimated trips. The tide adjustment hurt in 2023. It fell short of the required improvement in 2025 and 2026. These decisions survived removal of each date in turn.",
+    "On the 21 days in 2026, the long lead estimate averaged 25.67 fewer kept Chinook per 100 trips than Oregon reported. Error at days 11–14 was 27.40 compared with 28.20 using the August average."
+  ],
+  "limitations": [
+    "These are historical estimates on revised data. The same dates enter several lead windows and the states can sample the same fishery. No comparable issued angler estimate or dated last catch reading was available.",
+    "Kept fish depend on sampling, effort and retention rules as well as fish availability. No individual catch probability can be inferred."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Recompute derived results from the saved receipts. Raw histories stay with their custodians."
+  ],
+  "evidence": [
+    {
+      "label": "Oregon",
+      "path": "tools/validation/buoy10_confirmation_20261227/oregon.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/buoy10_confirmation_20261227/README.md"
+    },
+    {
+      "label": "Shared decision thresholds",
+      "path": "tools/validation/buoy10_confirmation_20261227/protocol.md"
+    },
+    {
+      "label": "Matched daily errors by lead and year",
+      "path": "tools/validation/buoy10_confirmation_20261227/results.json"
+    },
+    {
+      "label": "Confirmation and transfer checks",
+      "path": "tools/validation/buoy10_confirmation_20261227/verify.py"
+    },
+    {
+      "label": "Checks without raw data",
+      "path": "python/tests/test_buoy10_confirmation.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new fish results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject transfer across the two states. Keep the reporting methods separate."
+    }
+  ],
+  "source_commit": "655be17056a5ff3effa822545798df178f2385a2"
+}
