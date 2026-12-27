@@ -1,0 +1,65 @@
+{
+  "id": "lagoon-fish-occurrences-20261227",
+  "title": "Can a Venice Lagoon fish sample be matched to a water measurement?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "None of the 242 fish samples matched a shallow water observation by station, date and position.",
+  "question": "How many actual samples of each target have clear counts and water from that station and date?",
+  "physics": "Each recorded replicate covers 150 square metres. Multiple replicates may share a site and date.",
+  "prediction": "No valid occurrence or fishing comparison. The matching requirements failed for each species.",
+  "decision": "Keep the occurrence test unscored and do not recalibrate fishing weights.",
+  "method": [
+    "Match explicit counts and zeros to measured shallow water. Preserve separate replicates, effort and missing species."
+  ],
+  "measured": [
+    "Samples, effort, years, locations, dates, positive detections, known zeros and joint coverage."
+  ],
+  "results": [
+    "None of the 242 fish samples matched a shallow water observation by station, date and position.",
+    "Seabream occurred in seven samples in each period. Seabass appeared in two later samples on one date. No Adriatic sturgeon entry was identified.",
+    "All three species lacked explicit zeros. The missing rows prevent a comparison of success and failure."
+  ],
+  "limitations": [
+    "The absence of an entry does not establish absence of the fish. Samples are not recreational trips."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Occurrence",
+      "path": "tools/validation/lagoon_habitat_20261227/occurrence.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/lagoon_habitat_20261227/README.md"
+    },
+    {
+      "label": "Survey alignment and missingness",
+      "path": "tools/validation/lagoon_habitat_20261227/lagoon_samples.py"
+    },
+    {
+      "label": "Aggregated detections and effort",
+      "path": "tools/validation/lagoon_habitat_20261227/occurrence.json"
+    },
+    {
+      "label": "Offline checks",
+      "path": "python/tests/test_lagoon_habitat.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new study results. Prior evidence is listed in the attached plan."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep the occurrence test unscored and do not recalibrate fishing weights."
+    }
+  ],
+  "source_commit": "22d54cfc9ffc6381be1101120cd405f5f053aca3"
+}

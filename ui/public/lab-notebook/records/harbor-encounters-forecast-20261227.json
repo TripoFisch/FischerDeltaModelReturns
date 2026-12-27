@@ -1,0 +1,73 @@
+{
+  "id": "harbor-encounters-forecast-20261227",
+  "title": "Do predictions of harbor water help explain striped bass encounters?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "summary": "A better temperature estimate left most of the miss in striped bass encounters. We expected 258 on the first three days compared with 407 reported on 944 trips.",
+  "question": "Can the two local temperature forecasts improve a regional estimate of the share of boat anglers encountering striped bass?",
+  "physics": "The Battery and Sandy Hook describe two water locations. The actual fishing locations are unknown.",
+  "prediction": "This retrospective comparison does not support treating a regional temperature improvement as a better fishing forecast.",
+  "decision": "Keep the fishing model unchanged. Inspect the kinds of encounters in a separate experiment.",
+  "method": [
+    "Combine two station ratings without inferring fishing locations. Keep NOAA survey interviews in memory and use identical trips for all four alternatives."
+  ],
+  "measured": [
+    "Trip and date Brier scores, lead days 1–14, year-to-year agreement, observed and expected encounters, bias and spread."
+  ],
+  "results": [
+    "A better temperature estimate left most of the miss in striped bass encounters. We expected 258 on the first three days compared with 407 reported on 944 trips.",
+    "The two-hour trial reduced the interview Brier score from 0.27331 holding the water rating to 0.27101. On days 4–7 it increased the score from 0.27176 to 0.27255.",
+    "Both delays failed the required 2% improvement. A day 14 estimate expected 249 encounters. Week two performed worse than holding the water rating with equal weight per date."
+  ],
+  "limitations": [
+    "These trips were previously studied. Simulated timing and possibly revised water records cannot establish issued forecast skill. Other trip forecasts and holding the latest interview are unverified."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/harbor_encounters_20261227/protocol.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/harbor_encounters_20261227/README.md"
+    },
+    {
+      "label": "Regional water preparation",
+      "path": "tools/validation/harbor_encounters_20261227/forecast_region.py"
+    },
+    {
+      "label": "Matching and score checks",
+      "path": "tools/validation/harbor_encounters_20261227/score_interviews.py"
+    },
+    {
+      "label": "Coverage",
+      "path": "tools/validation/harbor_encounters_20261227/coverage.json"
+    },
+    {
+      "label": "Scores and failure conditions",
+      "path": "tools/validation/harbor_encounters_20261227/scores.json"
+    },
+    {
+      "label": "Offline checks",
+      "path": "python/tests/test_harbor_encounters.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new study results. Prior evidence is listed in the attached plan."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep the fishing model unchanged. Inspect the kinds of encounters in a separate experiment."
+    }
+  ],
+  "source_commit": "22d54cfc9ffc6381be1101120cd405f5f053aca3"
+}

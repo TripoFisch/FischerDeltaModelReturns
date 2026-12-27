@@ -1,0 +1,65 @@
+{
+  "id": "harbor-encounters-mix-20261227",
+  "title": "Did striped bass encounters rise on comparable fishing trips?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "The rise in reported striped bass encounters came mainly from trips with only released bass in the screened sample.",
+  "question": "How much did retained and release-only encounters change after matching the month, interview state and fishing time?",
+  "physics": "Reported releases and retained catches measure different aspects of the sampled trips. Neither establishes population change.",
+  "prediction": "No forecasts scored. The comparison depends on which interviews can be used.",
+  "decision": "Keep release-only reports separate in future diagnoses. Do not adjust fish abundance or published ratings from this change.",
+  "method": [
+    "Compare common groups in two periods. Check equal date weights, support and ranges for missing outcomes. Do not use a dock as a fishing location."
+  ],
+  "measured": [
+    "Kept and release-only shares, duration, encounter changes in percentage points and sample coverage."
+  ],
+  "results": [
+    "The rise in reported striped bass encounters came mainly from trips with only released bass in the screened sample.",
+    "After matching month, state of interview and fishing time, release-only encounters rose 19.04 percentage points. Trips with retained bass fell 1.68 points. The total rose 17.36 points.",
+    "Date weighting preserved that broad result. The ranges for shared or otherwise unresolved catch records overlap across the periods."
+  ],
+  "limitations": [
+    "The state of interview does not locate the fish. Exclusions, sampling, regulation and reporting changes could affect these counts."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Mix",
+      "path": "tools/validation/harbor_encounters_20261227/mix.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/harbor_encounters_20261227/README.md"
+    },
+    {
+      "label": "Grouped interview check",
+      "path": "tools/validation/harbor_encounters_20261227/interview_mix.py"
+    },
+    {
+      "label": "Sample counts and sensitivity",
+      "path": "tools/validation/harbor_encounters_20261227/mix.json"
+    },
+    {
+      "label": "Offline checks",
+      "path": "python/tests/test_harbor_encounters.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new study results. Prior evidence is listed in the attached plan."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep release-only reports separate in future diagnoses. Do not adjust fish abundance or published ratings from this change."
+    }
+  ],
+  "source_commit": "22d54cfc9ffc6381be1101120cd405f5f053aca3"
+}

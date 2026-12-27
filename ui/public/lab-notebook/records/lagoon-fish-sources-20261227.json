@@ -1,0 +1,65 @@
+{
+  "id": "lagoon-fish-sources-20261227",
+  "title": "Do Venice Lagoon surveys measure the fish that Sturgeon describes?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "Venice Lagoon fish records give species counts and the area sampled. They cannot establish an angler catch rate.",
+  "question": "Do the agency surveys identify seabass, seabream and sturgeon with enough information to count successful and unsuccessful samples?",
+  "physics": "Fish sampling with survey equipment and recreational fishing count different outcomes.",
+  "prediction": "No forecast comparison in this inventory.",
+  "decision": "Check only explicit species records with known effort in the separate sample study.",
+  "method": [
+    "Check the original reports and headers for species, effort and explicit non-detections. Separate fish sampling from recreation."
+  ],
+  "measured": [
+    "Years, locations, sampling unit, effort and identifiable zero catches by species."
+  ],
+  "results": [
+    "Venice Lagoon fish records give species counts and the area sampled. They cannot establish an angler catch rate.",
+    "The 2011 and 2014 tables contain separate seabass and seabream columns. Three later files cover 2018–19, 2021 and 2024 with explicit species and replicate fields.",
+    "Counting methods and layouts differ. No assurance was found that every missing species row is a zero."
+  ],
+  "limitations": [
+    "Gear and reporting may have changed. Missing rows cannot be converted to non-detections."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Fish",
+      "path": "tools/validation/lagoon_habitat_20261227/fish.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/lagoon_habitat_20261227/README.md"
+    },
+    {
+      "label": "Source headers and checksums",
+      "path": "tools/validation/lagoon_habitat_20261227/inventory.json"
+    },
+    {
+      "label": "Original metadata reader",
+      "path": "tools/validation/lagoon_habitat_20261227/veneto_sources.py"
+    },
+    {
+      "label": "Offline checks",
+      "path": "python/tests/test_lagoon_habitat.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new study results. Prior evidence is listed in the attached plan."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Check only explicit species records with known effort in the separate sample study."
+    }
+  ],
+  "source_commit": "22d54cfc9ffc6381be1101120cd405f5f053aca3"
+}

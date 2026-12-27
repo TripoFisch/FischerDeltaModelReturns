@@ -1,0 +1,65 @@
+{
+  "id": "lagoon-habitat-sources-20261227",
+  "title": "Which water observations can test Venice Lagoon habitat?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "The Veneto agency publishes temperature and practical salinity in the same probe rows for Venice Lagoon.",
+  "question": "Can measured salt and temperature support a check of the water that seabass and seabream encounter?",
+  "physics": "These are local survey measurements of water properties. The clocks lack a verified time zone.",
+  "prediction": "Survey visits alone do not establish daily or forecast accuracy.",
+  "decision": "Check spatial support in the separate paired survey study. Do not fill the entire lagoon from one station.",
+  "method": [
+    "Inspect public regional water records, source documentation, station and time metadata before measuring coverage."
+  ],
+  "measured": [
+    "Access, named locations, depths, cadence and support for either daily or spatial tests."
+  ],
+  "results": [
+    "The Veneto agency publishes temperature and practical salinity in the same probe rows for Venice Lagoon.",
+    "Fifteen annual files from 2011 through 2025 were inventoried. The eight from 2018 onward share consistent columns for date, time, station, depth and readings.",
+    "One documented five-minute CNR series ran from November 2023 through July 2024. It could not support a two-year daily test."
+  ],
+  "limitations": [
+    "Annual files may be revised. A survey time cannot be assumed to be UTC or the time of public delivery."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/lagoon_habitat_20261227/protocol.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/lagoon_habitat_20261227/README.md"
+    },
+    {
+      "label": "Source headers and checksums",
+      "path": "tools/validation/lagoon_habitat_20261227/inventory.json"
+    },
+    {
+      "label": "Original metadata reader",
+      "path": "tools/validation/lagoon_habitat_20261227/veneto_sources.py"
+    },
+    {
+      "label": "Offline checks",
+      "path": "python/tests/test_lagoon_habitat.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new study results. Prior evidence is listed in the attached plan."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Check spatial support in the separate paired survey study. Do not fill the entire lagoon from one station."
+    }
+  ],
+  "source_commit": "22d54cfc9ffc6381be1101120cd405f5f053aca3"
+}

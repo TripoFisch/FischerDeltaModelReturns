@@ -509,6 +509,12 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/habitat_scorecard_20261227/README.md`](../tools/validation/habitat_scorecard_20261227/README.md)
 - [`tools/validation/habitat_scorecard_20261227/protocol.md`](../tools/validation/habitat_scorecard_20261227/protocol.md)
 
+## Validation archive / harbor_encounters_20261227
+
+- [`tools/validation/harbor_encounters_20261227/README.md`](../tools/validation/harbor_encounters_20261227/README.md)
+- [`tools/validation/harbor_encounters_20261227/mix.md`](../tools/validation/harbor_encounters_20261227/mix.md)
+- [`tools/validation/harbor_encounters_20261227/protocol.md`](../tools/validation/harbor_encounters_20261227/protocol.md)
+
 ## Validation archive / harbor_forecast_20261227
 
 - [`tools/validation/harbor_forecast_20261227/README.md`](../tools/validation/harbor_forecast_20261227/README.md)
@@ -575,6 +581,16 @@ Use release notes and archived trials as records of their own dates. The [archit
 
 - [`tools/validation/issued_water_20261227/README.md`](../tools/validation/issued_water_20261227/README.md)
 - [`tools/validation/issued_water_20261227/protocol.md`](../tools/validation/issued_water_20261227/protocol.md)
+
+## Validation archive / lagoon_habitat_20261227
+
+- [`tools/validation/lagoon_habitat_20261227/README.md`](../tools/validation/lagoon_habitat_20261227/README.md)
+- [`tools/validation/lagoon_habitat_20261227/fish.md`](../tools/validation/lagoon_habitat_20261227/fish.md)
+- [`tools/validation/lagoon_habitat_20261227/heating.md`](../tools/validation/lagoon_habitat_20261227/heating.md)
+- [`tools/validation/lagoon_habitat_20261227/occurrence.md`](../tools/validation/lagoon_habitat_20261227/occurrence.md)
+- [`tools/validation/lagoon_habitat_20261227/pairs.md`](../tools/validation/lagoon_habitat_20261227/pairs.md)
+- [`tools/validation/lagoon_habitat_20261227/protocol.md`](../tools/validation/lagoon_habitat_20261227/protocol.md)
+- [`tools/validation/lagoon_habitat_20261227/weather.md`](../tools/validation/lagoon_habitat_20261227/weather.md)
 
 ## Validation archive / land_drains
 

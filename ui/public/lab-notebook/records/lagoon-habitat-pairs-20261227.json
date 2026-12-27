@@ -1,0 +1,65 @@
+{
+  "id": "lagoon-habitat-pairs-20261227",
+  "title": "Could Venice Lagoon share one water temperature and salinity?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "Shallow readings at different sites gave different habitat ratings in 65 of 590 recent pairs, even within an hour and 0.10 m in depth.",
+  "question": "How different are shallow water readings and model habitat factors at nearby times around the lagoon?",
+  "physics": "At these sampled times, local heat and salt differed more than the specified tolerances.",
+  "prediction": "This tests agreement of water measurements and input ratings. It cannot measure a catch forecast.",
+  "decision": "Keep site differences. Do not substitute one reading for the entire lagoon.",
+  "method": [
+    "Match agency probe readings by site, date, time and depth in two periods. Check spatial support before measuring differences."
+  ],
+  "measured": [
+    "Coverage, temperature and salinity differences, seasonal habitat thresholds and disagreement rates by pair and by date."
+  ],
+  "results": [
+    "Shallow readings at different sites gave different habitat ratings in 65 of 590 recent pairs, even within an hour and 0.10 m in depth.",
+    "In 2022–25 the root mean squared difference was 1.01 °C and 3.35 PSU. In 2018–21 it was 1.01 °C and 3.97 PSU across 432 pairs.",
+    "Both periods failed even with equal weight per survey date. We selected 1,102 unique station and date measurements from 12,844 probe rows."
+  ],
+  "limitations": [
+    "Repeated stations and dates are dependent. The depth sign is recorded but the vertical datum remains uncertain."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Pairs",
+      "path": "tools/validation/lagoon_habitat_20261227/pairs.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/lagoon_habitat_20261227/README.md"
+    },
+    {
+      "label": "Shallow sample comparison",
+      "path": "tools/validation/lagoon_habitat_20261227/lagoon_pairs.py"
+    },
+    {
+      "label": "Matched survey evidence",
+      "path": "tools/validation/lagoon_habitat_20261227/pairs.json"
+    },
+    {
+      "label": "Offline checks",
+      "path": "python/tests/test_lagoon_habitat.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new study results. Prior evidence is listed in the attached plan."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep site differences. Do not substitute one reading for the entire lagoon."
+    }
+  ],
+  "source_commit": "22d54cfc9ffc6381be1101120cd405f5f053aca3"
+}
