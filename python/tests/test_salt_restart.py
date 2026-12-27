@@ -36,7 +36,7 @@ def grid_and_block():
     return g, Transport(net, [200., 400., 200.], conc=500.)
 
 
-def test_deployed_reaches_match_both_frozen_trials():
+def test_deployed_reaches_match_frozen_replay():
     import json
 
     root = Path(__file__).resolve().parents[2]
@@ -44,10 +44,17 @@ def test_deployed_reaches_match_both_frozen_trials():
     config = tomllib.loads((folder / "dsm2.toml").read_text(encoding="utf-8"))["shadow"]
     evidence = root / "tools/validation/scorecard_20261225/twentyfifth/selection.md"
     frozen = json.loads(evidence.read_text(encoding="utf-8").split("```json")[1].split("```")[0])
-    assert config["salt_start"] == frozen["south"] + frozen["marsh"]
+    import runpy
+    trial = runpy.run_path(str(evidence.parents[1] / "twentyeighth/trials.py"))
+    additions = trial["settings"]()["banks"]
+    assert config["salt_start"] == frozen["south"] + frozen["marsh"] + additions
+    channels = [c for g in config["salt_start"] for c in g["channels"]]
+    assert len(channels) == len(set(channels))
+    assert not {"MDM", "OBI", "RYEC1", "FFFC1"} & {g["site"] for g in config["salt_start"]}
     assert config["salt_split"] == dict(tributary=258, preferred=144, other=145, requires=["OH4", "VCU"])
     assert config["salt_approach"] == dict(site="381142122015801", from_up=[522], from_down=[515],
-                                           mixing=522, return_flow=dict(branch=491, hours=6))
+                                           mixing=522, tidal_mixing=trial["TIDAL"],
+                                           return_flow=dict(branch=491, hours=6))
 
 
 def test_only_the_connected_water_changes_and_the_increment_is_booked():
@@ -156,6 +163,16 @@ def test_fading_approaches_face_the_marsh_without_changing_water():
     assert changed.split is None and changed.tidal_return is not None
     np.testing.assert_equal(changed.c, tr.c)
     assert run(extra, {})[0].tidal_return is None
+    flows[1::2, 0] = -.03
+    tidal = dict(config, tidal_mixing=[10, 30])
+    changed, report = run(tidal, {"test": readings(600)})
+    np.testing.assert_equal(changed.net.dispersion, [50., 50., 1.])
+    assert report["tidal_lengths_m"] == {"10": 50., "30": 1.}
+    np.testing.assert_equal(changed.c, tr.c)
+    assert run(tidal, {})[0].net is net and np.all(net.dispersion == 1)
+    for branches in ([20], [10, 10]):
+        with pytest.raises(ValueError, match="tidal mixing"):
+            run(dict(config, tidal_mixing=branches), {"test": readings(600)})
     for bad in [dict(config, from_down=[20]), dict(config, from_up=[10]), dict(config, mixing=10)]:
         with pytest.raises(ValueError):
             run(bad, {"test": readings(600)})

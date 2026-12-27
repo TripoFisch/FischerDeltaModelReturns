@@ -611,7 +611,7 @@ salt_split = { tributary = 258, preferred = 144, other = 145, requires = ["OH4",
 # Use the pre-issue tide to estimate mixing in the long western approach.
 # A share of existing water at the 491 mouth can return with the next tide.
 # See tools/validation/scorecard_20261225/twentyseventh.
-salt_approach = { site = "381142122015801", from_up = [522], from_down = [515], mixing = 522, return_flow = { branch = 491, hours = 6 } }
+salt_approach = { site = "381142122015801", from_up = [522], from_down = [515], mixing = 522, tidal_mixing = [461, 462, 463, 528, 489, 490], return_flow = { branch = 491, hours = 6 } }
 # The river pair must both pass their starting checks. First Mallard
 # supplies an independent update to the marsh and its approaches.
 # See tools/validation/scorecard_20261225/twentyfifth.
@@ -619,6 +619,15 @@ salt_start = [
   { site = "OH4", source = "cdec", channel = 90, length_m = 10000, channels = [84, 85, 86, 88, 89, 90, 91, 92, 94, 95, 96, 97, 101, 102, 104, 105, 106, 107, 108, 111] },
   { site = "VCU", source = "cdec", channel = 229, length_m = 15000, channels = [135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 226, 227, 228, 229, 230, 231, 147, 148, 149, 150, 151] },
   { site = "381142122015801", source = "usgs", channel = 489, length_m = 0, channels = [458, 459, 460, 461, 462, 463, 485, 488, 489, 490, 491, 516, 517] },
+  # Independent starts along connected branches, listed in the latest replay.
+  { site = "ANH", source = "cdec", channel = 51, length_m = 3000, channels = [50, 51, 52] },
+  { site = "EMM", source = "cdec", channel = 495, length_m = 3000, channels = [432, 433, 494, 495] },
+  { site = "DSJ", source = "cdec", channel = 274, length_m = 10000, channels = [263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 49] },
+  { site = "FAL", source = "cdec", channel = 279, length_m = 10000, channels = [276, 277, 278, 279, 280, 48, 83] },
+  { site = "PPT", source = "cdec", channel = 42, length_m = 10000, channels = [33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47] },
+  { site = "DLC", source = "cdec", channel = 365, length_m = 3000, channels = [365] },
+  { site = "LIB", source = "cdec", channel = 404, length_m = 10000, channels = [399, 400, 401, 402, 403, 404, 405] },
+  { site = "MSD", source = "cdec", channel = 6, length_m = 10000, channels = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
 ]
 
 # Where a pool lies, for drawing its water, where the junctions it joins do not

@@ -12,27 +12,31 @@ The public Delta map uses only Sturgeon water, including the computed
 channel elevations. DSM2 still initializes the solver, drives canal and
 Bay boundary inputs and supplies an independent calculation for comparison.
 The runs share forcing and warm-up inputs. The
-[latest replay](../tools/validation/scorecard_20261225/twentyseventh/)
-checks salt retention and the size of the tidal swing. Each starting adjustment uses the
-preceding 25 hours and runs once, before forecast transport.
+[latest replay](../tools/validation/scorecard_20261225/twentyeighth/)
+compares ten primary and twenty repeat starts. Across 6–119 hours,
+Sturgeon had lower error than DSM2 in 28 of 31 salt series, up from 18.
+Ten wins exceeded 5%. At 19 series away from the starting gauges
+Sturgeon won 16. It beat the last reading in only 6 of 24 complete
+comparisons. These historical periods overlap.
 
-* USGS First Mallard supplies the starting correction for 13 channels.
-  It tapers into two more channels feeding Rush Ranch. The preceding
-  tide sets a mixing length and a return volume in the western approach
-  (522) at the mouth of channel 491. Some water that leaves on the ebb
-  can now return on the flood. Sparse or implausible readings skip the
-  whole marsh update. Across both Mallard gauges salinity RMSE at 48–119
-  hours fell from 1.21 to 1.14 PSU against DSM2 at 3.12. The last reading
-  did better at 0.73. Error rose slightly over the first two days.
-* Old River at Highway 4 and Victoria Canal supply starting corrections
-  for the South Delta. When Railroad Cut feeds both branches of Middle
-  River, the plume preferentially enters channel 144. Missing either
-  usable gauge disables both corrections and the preferential split.
-  Neither Middle River nor Bacon Island supplies input. At Middle River
-  conductivity RMSE at 6–23 hours fell from 18.81 to 14.21 µS/cm.
-  The typical swing still reached only 14.84 of the observed 55.50 µS/cm.
-  Letting the upper banks drain on the ebb increased the swing to 24.12
-  but worsened days three to five. The trial stays out of the forecast.
+* The preceding 25 hours determine each starting adjustment. Old River
+  at Highway 4 and Victoria Canal must both be valid to initialize the
+  South Delta pair and use the preferred channel at junction 121.
+  Antioch, Emmaton, Dutch Slough, False River, Prisoners Point, Delta
+  Cross Channel, Liberty Island and Mossdale supply separate starting
+  estimates on connected reaches. The two western updates stop before
+  the channels join the water feeding Montezuma Slough.
+* USGS First Mallard starts the marsh gradient. The preceding tide
+  sets mixing along Hunter Cut and the Mallard channels as well as the
+  western approach. The return of water from channel 491 remains active.
+  Sparse or implausible starting data skip the corresponding change.
+  Across both Mallard gauges salinity RMSE at 48–119 hours fell from
+  1.14 to 1.03 PSU. DSM2 scored 3.12. The last reading scored 0.73.
+* Neither Middle River nor Bacon Island supplies input. Middle River
+  conductivity error was 14.21 µS/cm at 6–23 hours against 17.77 for
+  DSM2. The typical range was still 14.84 of the measured 55.50.
+  A fast central stream through channels 259 and 258 carried a larger
+  pulse but worsened days three to five. It stays out of the forecast.
 
 Delta temperature and sediment have no Sturgeon fields yet. NOAA supplies the Bay and
 offshore currents. Copernicus supplies the sea off the Rhine–Meuse.

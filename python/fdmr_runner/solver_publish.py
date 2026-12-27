@@ -158,6 +158,9 @@ def publish(cfg, region_dir, run_dir, reference_reach, result, net, rivers, grou
         assumptions.append({"input": "starting conductivity",
                             "how": "One local adjustment using the preceding 25 hours at " + stations
                                    + ". The solver carries the salt forward after that."})
+        if any("tidal_lengths_m" in g for g in start_info["gauges"]):
+            assumptions.append({"input": "marsh branches",
+                                "how": "The preceding tide sets mixing separately in Hunter Cut and the Mallard channels."})
         if any("mix_length" in g for g in start_info["gauges"]):
             assumptions.append({"input": "marsh mixing",
                                 "how": "The starting salt adjustment fades along two channels feeding the marsh. "

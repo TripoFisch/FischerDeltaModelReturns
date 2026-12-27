@@ -62,6 +62,14 @@ def extend(grid, tr, volumes, flows, stations, analysis, config):
         raise ValueError("mixing channel must be a salt approach")
     j = index(channel)
     length = mixing_length(net, j, volumes[:, j], flows[:, j])
+    # Estimate mixing separately for each reversing branch. The outer
+    # end of a feeder may touch the marsh without sharing its salt start.
+    tidal = {}
+    for branch in config.get("tidal_mixing", []):
+        k = index(branch)
+        if branch == channel or branch in tidal or not ({net.up[k], net.down[k]} & nodes):
+            raise ValueError("repeated or disconnected tidal mixing channel")
+        tidal[branch] = mixing_length(net, k, volumes[:, k], flows[:, k])
     before = tr.mass()
     for sl, inc, load, limited in updates:
         tr.c[sl] += inc
@@ -75,6 +83,10 @@ def extend(grid, tr, volumes, flows, stations, analysis, config):
     tr.net.dispersion = net.dispersion.copy()
     tr.net.dispersion[j] = length
     report["mix_length"] = length
+    if tidal:
+        for branch, value in tidal.items():
+            tr.net.dispersion[index(branch)] = value
+        report["tidal_lengths_m"] = {str(k): v for k, v in tidal.items()}
     if exchange := config.get("return_flow"):
         if exchange["branch"] not in [grid.channel_ids[i] for i in base]:
             raise ValueError("return branch must belong to the corrected marsh")
