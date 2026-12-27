@@ -162,6 +162,10 @@ def publish(cfg, region_dir, run_dir, reference_reach, result, net, rivers, grou
             assumptions.append({"input": "marsh mixing",
                                 "how": "The starting salt adjustment fades along two channels feeding the marsh. "
                                        "The preceding tide sets the mixing length in the western approach."})
+        if any("return_volume_m3" in g for g in start_info["gauges"]):
+            assumptions.append({"input": "marsh return flow",
+                                "how": "When the tide reverses, part of the water that left the marsh can "
+                                       "return. The preceding tide sets the volume held in the approach."})
     if split := result.checks.get("salt_split"):
         assumptions.append({"input": "conductivity at the split",
                             "how": f"When both outlets draw, water from channel {split['tributary']} "

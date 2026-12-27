@@ -47,7 +47,7 @@ def test_deployed_reaches_match_both_frozen_trials():
     assert config["salt_start"] == frozen["south"] + frozen["marsh"]
     assert config["salt_split"] == dict(tributary=258, preferred=144, other=145, requires=["OH4", "VCU"])
     assert config["salt_approach"] == dict(site="381142122015801", from_up=[522], from_down=[515],
-                                           mixing=522)
+                                           mixing=522, return_flow=dict(branch=491, hours=6))
 
 
 def test_only_the_connected_water_changes_and_the_increment_is_booked():
@@ -148,6 +148,14 @@ def test_fading_approaches_face_the_marsh_without_changing_water():
     assert np.all(net.dispersion == 1) and np.all(volumes == 200)
     quiet, skipped = run(config, {})
     assert "mix_length" not in skipped and quiet.net is net and np.all(quiet.c == 500.)
+    extra = dict(config, return_flow=dict(branch=10, hours=6))
+    assert run(extra, {"test": readings(600)})[0].tidal_return is None  # constant water
+    volumes[0, 0] = 100.
+    changed, report = run(extra, {"test": readings(600)})
+    assert report["return_volume_m3"] == pytest.approx(volumes[:, 0].mean()-100)
+    assert changed.split is None and changed.tidal_return is not None
+    np.testing.assert_equal(changed.c, tr.c)
+    assert run(extra, {})[0].tidal_return is None
     for bad in [dict(config, from_down=[20]), dict(config, from_up=[10]), dict(config, mixing=10)]:
         with pytest.raises(ValueError):
             run(bad, {"test": readings(600)})
@@ -164,3 +172,62 @@ def test_tidal_excursion_ignores_the_mean_flow():
     assert mixing_length(net, 0, volume, flow*0) == 5.
     with pytest.raises(ValueError):
         mixing_length(net, 0, volume*0, flow)
+
+
+@pytest.mark.parametrize("uniform", [False, True])
+def test_return_at_reversal_keeps_water_and_salt(uniform):
+    from fdmr_plugins.transport import Water
+    from fdmr_plugins.transport.tidal_return import TidalReturn
+
+    # Closed loop, third reach brings the same water back. Flip the
+    # digitisation of the approach so both ports are downstream ends.
+    net = Network(3, [0, 2, 2], [1, 1, 0], [200]*3, [0]*3, cell_length=100)
+    grid = SimpleNamespace(net=net, channel_ids=[10, 20, 30])
+    wet = np.full(3, 200.)
+    tr = Transport(net, wet, conc=500., scheme="upwind")
+    if not uniform:
+        tr.c[:2] = 900.
+    start = tr.mass()
+    past = np.array([[100., 200., 200.], [400., 200., 200.]])
+    pocket = tr.tidal_return = TidalReturn(grid, tr, past, 10, 20, 6)
+    assert pocket.store == 100.
+    for direction in (1, -1, 0, -1, 1):
+        before = pocket.edge.copy()
+        q = np.array([[1., 1.], [-1., -1.], [1., 1.]])*direction
+        tr.step(Water(20., wet, q))
+        assert tr.mass() == pytest.approx(start, rel=1e-13)
+        assert tr.added == tr.inn == tr.out == 0.
+        assert np.all(tr.v == 100.) and np.all(wet == 200.)
+        if uniform:
+            np.testing.assert_allclose(tr.c, 500.)
+        elif direction == 1:
+            assert pocket.edge.mean() > before.mean()
+        elif direction == -1:
+            assert pocket.edge.mean() < before.mean()
+    with pytest.raises(ValueError, match="available water"):
+        tr.step(Water(20., wet/2, q))
+
+
+def test_return_exchanges_only_the_throughflow():
+    from fdmr_plugins.transport.tidal_return import TidalReturn
+
+    grid, tr = grid_and_block()
+    volumes = np.array([[100., 400., 200.], [200., 400., 200.]])
+    pocket = TidalReturn(grid, tr, volumes, 10, 20, 6)
+    flow = np.zeros(6)
+    flow[[3, 1]] = [2., -3.]
+    face = np.full(6, 700.)
+    rate = np.zeros_like(tr.c)
+    supply = np.zeros(5)
+    pocket.route(rate, flow, supply, face, 10.)
+    supply[1] = 6.
+    pocket.route(rate, abs(flow), supply, face, 10.)
+    assert not rate.any() and np.all(pocket.edge == 500.)
+    pocket.route(rate, flow, supply, face, 10.)
+    gain = 200*(1-np.exp(-10/50))
+    assert np.count_nonzero(rate) == 1
+    assert rate[2] == pytest.approx(-gain*50/10)
+    np.testing.assert_allclose(pocket.edge, 500.+gain)
+    for other in (10, 30):
+        with pytest.raises(ValueError):
+            TidalReturn(grid, tr, volumes, 10, other, 6)

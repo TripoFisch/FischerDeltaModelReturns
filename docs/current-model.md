@@ -12,16 +12,18 @@ The public Delta map uses only Sturgeon water, including the computed
 channel elevations. DSM2 still initializes the solver, drives canal and
 Bay boundary inputs and supplies an independent calculation for comparison.
 The runs share forcing and warm-up inputs. The
-[latest replay](../tools/validation/scorecard_20261225/twentysixth/)
+[latest replay](../tools/validation/scorecard_20261225/twentyseventh/)
 checks salt retention and the size of the tidal swing. Each starting adjustment uses the
 preceding 25 hours and runs once, before forecast transport.
 
 * USGS First Mallard supplies the starting correction for 13 channels.
   It tapers into two more channels feeding Rush Ranch. The preceding
-  tide sets a mixing length in the western approach. Sparse or implausible
-  readings skip both changes. Across the two Mallard gauges, salinity
-  RMSE at 48–119 hours fell from 1.45 to 1.21 PSU against DSM2 at 3.12.
-  The last reading did better at 0.73.
+  tide sets a mixing length and a return volume in the western approach
+  (522) at the mouth of channel 491. Some water that leaves on the ebb
+  can now return on the flood. Sparse or implausible readings skip the
+  whole marsh update. Across both Mallard gauges salinity RMSE at 48–119
+  hours fell from 1.21 to 1.14 PSU against DSM2 at 3.12. The last reading
+  did better at 0.73. Error rose slightly over the first two days.
 * Old River at Highway 4 and Victoria Canal supply starting corrections
   for the South Delta. When Railroad Cut feeds both branches of Middle
   River, the plume preferentially enters channel 144. Missing either
@@ -29,8 +31,8 @@ preceding 25 hours and runs once, before forecast transport.
   Neither Middle River nor Bacon Island supplies input. At Middle River
   conductivity RMSE at 6–23 hours fell from 18.81 to 14.21 µS/cm.
   The typical swing still reached only 14.84 of the observed 55.50 µS/cm.
-  A bank storage experiment nearly doubled the swing but increased
-  error on days three to five. It remains out of the forecast.
+  Letting the upper banks drain on the ebb increased the swing to 24.12
+  but worsened days three to five. The trial stays out of the forecast.
 
 Delta temperature and sediment have no Sturgeon fields yet. NOAA supplies the Bay and
 offshore currents. Copernicus supplies the sea off the Rhine–Meuse.

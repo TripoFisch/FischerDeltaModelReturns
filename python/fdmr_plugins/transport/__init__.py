@@ -245,6 +245,8 @@ def _limiter(r: np.ndarray) -> np.ndarray:
 class Transport:
     """A substance in the network's cells, nodes and pools."""
 
+    tidal_return = None  # Also the default for older warm-start checkpoints.
+
     def __init__(self, net: Network, volume: np.ndarray, pool_volume: np.ndarray | None = None,
                  conc: float = 0.0, scheme: str = "tvd-van-leer", variance: bool = False,
                  basin_volume: list | None = None, diffusion: str = "explicit",
@@ -388,6 +390,12 @@ class Transport:
         the node mixture consumed by outflows at each numerical substep. It is
         a diagnostic of this step, not an additional water or substance store.
         """
+        if self.tidal_return is not None:
+            return self.tidal_return.advance(self, w)
+        return self._advance(w)
+
+    def _advance(self, w: Water) -> int:
+        """Advance the mobile water, including any routed junction fluxes."""
         if self.split is not None and self.variance:
             raise ValueError("variance accounting requires a completely mixed junction")
         net = self.net
@@ -540,6 +548,8 @@ class Transport:
             dm[net.last] -= np.where(qd > 0, qd * f_last, qd * self.cn[net.down])
             if self.split is not None:
                 self.split.route(dm, q_into_node, w_in_all, face_end, self.cn, h)
+            if self.tidal_return is not None:
+                self.tidal_return.route(dm, q_into_node, w_in_all, face_end, h)
             m = self.c * np.maximum(v0 + (v1 - v0) * (k / s), MIN_VOLUME) + h * dm
             # Pools.
             if net.pools:

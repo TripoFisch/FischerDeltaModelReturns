@@ -609,8 +609,9 @@ retry_native_inflow = ["cosumnes"]
 salt_split = { tributary = 258, preferred = 144, other = 145, requires = ["OH4", "VCU"] }
 # Taper the First Mallard increment at the two ends facing the marsh.
 # Use the pre-issue tide to estimate mixing in the long western approach.
-# See tools/validation/scorecard_20261225/twentysixth.
-salt_approach = { site = "381142122015801", from_up = [522], from_down = [515], mixing = 522 }
+# A share of existing water at the 491 mouth can return with the next tide.
+# See tools/validation/scorecard_20261225/twentyseventh.
+salt_approach = { site = "381142122015801", from_up = [522], from_down = [515], mixing = 522, return_flow = { branch = 491, hours = 6 } }
 # The river pair must both pass their starting checks. First Mallard
 # supplies an independent update to the marsh and its approaches.
 # See tools/validation/scorecard_20261225/twentyfifth.

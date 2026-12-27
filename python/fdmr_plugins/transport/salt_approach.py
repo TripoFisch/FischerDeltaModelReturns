@@ -4,6 +4,8 @@ import math
 
 import numpy as np
 
+from .tidal_return import TidalReturn
+
 
 def mixing_length(net, j, volume, flow):
     """Estimate a mixing length from the preceding tidal day's velocity."""
@@ -23,7 +25,7 @@ def extend(grid, tr, volumes, flows, stations, analysis, config):
     """Taper a valid starting increment from the marsh to its neighbours.
 
     The declared ends must face the original set of corrected channels.
-    Only the tracer's own dispersion array changes. Water, grid geometry
+    Only this tracer's mixing and storage change. Water, grid geometry
     and any other tracers on the same network keep their original values.
     """
     site = config["site"]
@@ -73,3 +75,10 @@ def extend(grid, tr, volumes, flows, stations, analysis, config):
     tr.net.dispersion = net.dispersion.copy()
     tr.net.dispersion[j] = length
     report["mix_length"] = length
+    if exchange := config.get("return_flow"):
+        if exchange["branch"] not in [grid.channel_ids[i] for i in base]:
+            raise ValueError("return branch must belong to the corrected marsh")
+        pocket = TidalReturn(grid, tr, volumes, approach=channel, **exchange)
+        if pocket.store > 0:
+            tr.tidal_return = pocket
+            report["return_volume_m3"] = pocket.store
