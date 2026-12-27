@@ -363,6 +363,8 @@ def main(argv: list[str] | None = None) -> int:
                 run_options["salt_start"] = salt_inputs(store, stations, issue, int(time.time()))
             if split := cfg["shadow"].get("salt_split"):
                 run_options["salt_start"]["split"] = split
+            if approach := cfg["shadow"].get("salt_approach"):
+                run_options["salt_start"]["approach"] = approach
         try:
             result.update(run(cfg, a.runs / name, days, callback, **run_options))
         except DryCarriedRiver as exc:

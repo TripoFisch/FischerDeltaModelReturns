@@ -607,6 +607,10 @@ retry_native_inflow = ["cosumnes"]
 # Railroad Cut carries an incompletely mixed plume to Middle River only
 # on a split. Never change water flow or adjust the Middle River gauge.
 salt_split = { tributary = 258, preferred = 144, other = 145, requires = ["OH4", "VCU"] }
+# Taper the First Mallard increment at the two ends facing the marsh.
+# Use the pre-issue tide to estimate mixing in the long western approach.
+# See tools/validation/scorecard_20261225/twentysixth.
+salt_approach = { site = "381142122015801", from_up = [522], from_down = [515], mixing = 522 }
 # The river pair must both pass their starting checks. First Mallard
 # supplies an independent update to the marsh and its approaches.
 # See tools/validation/scorecard_20261225/twentyfifth.

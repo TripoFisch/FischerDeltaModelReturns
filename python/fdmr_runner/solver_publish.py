@@ -158,6 +158,10 @@ def publish(cfg, region_dir, run_dir, reference_reach, result, net, rivers, grou
         assumptions.append({"input": "starting conductivity",
                             "how": "One local adjustment using the preceding 25 hours at " + stations
                                    + ". The solver carries the salt forward after that."})
+        if any("mix_length" in g for g in start_info["gauges"]):
+            assumptions.append({"input": "marsh mixing",
+                                "how": "The starting salt adjustment fades along two channels feeding the marsh. "
+                                       "The preceding tide sets the mixing length in the western approach."})
     if split := result.checks.get("salt_split"):
         assumptions.append({"input": "conductivity at the split",
                             "how": f"When both outlets draw, water from channel {split['tributary']} "

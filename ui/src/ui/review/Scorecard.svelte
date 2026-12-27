@@ -92,11 +92,11 @@
 {#if region === "sf-bay-delta"}
   <section>
     <h2>What changed in the Delta?</h2>
-    <p>At Rush Ranch, Sturgeon now estimates the starting salt in the channels feeding the marsh too.
-      In ten December replays, salinity error at 48–119 hours fell from 2.14 to 1.45 PSU across two gauges.
+    <p>At Rush Ranch, Sturgeon still loses salt too quickly. Accounting for mixing in a channel feeding
+      the marsh cut salinity error on days 3–5 from 1.45 to 1.21 PSU across two gauges in ten December replays.
       DSM2 scored 3.12 PSU. Holding the last reading steady did best at 0.73 PSU.</p>
-    <p>At Middle River, the new treatment of flow from Railroad Cut brought conductivity error at 6–23 hours
-      down from 18.81 to 14.21 µS/cm. DSM2 scored 17.77. We still miss much of the tidal swing.</p>
+    <p>At Middle River, conductivity error at 6–23 hours was 14.21 µS/cm against DSM2 at 17.77.
+      A trial captured more of the tidal swing but made days 3–5 worse. We kept the previous river settings.</p>
     <p>These are root mean square errors. The forecasts above keep their original scores.
       <a href="/sturgeon/#delta-salt-replay">See the gauges and the comparison with DSM2</a>.</p>
   </section>

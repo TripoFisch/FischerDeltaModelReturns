@@ -46,6 +46,8 @@ def test_deployed_reaches_match_both_frozen_trials():
     frozen = json.loads(evidence.read_text(encoding="utf-8").split("```json")[1].split("```")[0])
     assert config["salt_start"] == frozen["south"] + frozen["marsh"]
     assert config["salt_split"] == dict(tributary=258, preferred=144, other=145, requires=["OH4", "VCU"])
+    assert config["salt_approach"] == dict(site="381142122015801", from_up=[522], from_down=[515],
+                                           mixing=522)
 
 
 def test_only_the_connected_water_changes_and_the_increment_is_booked():
@@ -106,7 +108,59 @@ def test_once_at_issue_then_transport_carries_salt(monkeypatch):
     assert out.checks["salt_start"]["added"] == pytest.approx(18_000.)
     assert out.checks["solver"]["assimilated"] == pytest.approx(18_000.)
     assert abs(out.checks["solver"]["unaccounted"]) < 1e-7
+    # The channel is quiet before issue. Future flow must not set the mixing length.
+    ext = dict(site="test", from_up=[20], from_down=[], mixing=20)
+    updated = shadow.solve(*args, salt_start=dict(data, approach=ext))
+    assert updated.checks["salt_start"]["gauges"][0]["mix_length"] == 0.
+    assert updated.checks["solver"]["assimilated"] == pytest.approx(27_000.)
+    np.testing.assert_equal(updated.channel_ec[updated.times==ISSUE], [[590., 545.]])
+    np.testing.assert_equal(updated.channel_level, ref.channel_level)
     skipped = shadow.solve(*args, salt_start=dict(data, readings={}))
     np.testing.assert_equal(skipped.channel_ec, ref.channel_ec)
     with pytest.raises(ValueError, match="solver step"):
         shadow.solve(*args, salt_start=dict(data, issue=ISSUE+1))
+
+
+def test_fading_approaches_face_the_marsh_without_changing_water():
+    from fdmr_plugins.transport.salt_approach import extend
+
+    net = Network(4, [1, 2, 0], [2, 3, 1], [200]*3, [1]*3, cell_length=100)
+    grid = SimpleNamespace(net=net, channel_ids=[10, 20, 30])
+    history = np.full((len(CLOCK), 3), 500.)
+    volumes = np.full_like(history, 200.)
+    flows = np.zeros((*history.shape, 2))
+    flows[::2, 1] = .08
+    config = dict(site="test", from_up=[20], from_down=[30], mixing=20)
+
+    def run(config, obs):
+        tr = Transport(net, volumes[0], conc=500.)
+        start = tr.mass()
+        info = salt_restart.initialize(grid, tr, CLOCK, history, [PATCH], obs)
+        extend(grid, tr, volumes, flows, [PATCH], info, config)
+        assert tr.added == pytest.approx(tr.mass()-start)
+        assert info["gauges"][0].get("added", 0.) == info["added"] == tr.added
+        return tr, info["gauges"][0]
+
+    tr, entry = run(config, {"test": readings(600)})
+    np.testing.assert_allclose(tr.c, [590., 590., 567.5, 522.5, 522.5, 567.5])
+    np.testing.assert_equal(tr.net.dispersion, [1., 50., 1.])
+    assert entry["mix_length"] == 50.
+    assert np.all(net.dispersion == 1) and np.all(volumes == 200)
+    quiet, skipped = run(config, {})
+    assert "mix_length" not in skipped and quiet.net is net and np.all(quiet.c == 500.)
+    for bad in [dict(config, from_down=[20]), dict(config, from_up=[10]), dict(config, mixing=10)]:
+        with pytest.raises(ValueError):
+            run(bad, {"test": readings(600)})
+
+
+def test_tidal_excursion_ignores_the_mean_flow():
+    from fdmr_plugins.transport.salt_approach import mixing_length
+
+    net = SimpleNamespace(length=[1000], dispersion=[5.])
+    volume = np.full(2, 1000.)
+    flow = np.array([[-.01, -.01], [.01, .01]])
+    for offset in (0., 1.):
+        assert mixing_length(net, 0, volume, flow + offset) == pytest.approx(.01*44712/(2*np.pi))
+    assert mixing_length(net, 0, volume, flow*0) == 5.
+    with pytest.raises(ValueError):
+        mixing_length(net, 0, volume*0, flow)

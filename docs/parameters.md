@@ -2315,45 +2315,48 @@ Every number the model is set with: in each region's settings and among the mode
 | [609](../regions/sf-bay-delta/dsm2.toml#L609) | `shadow`<br>`salt_split.tributary` | `258` | Railroad Cut carries an incompletely mixed plume to Middle River only on a split. Never change water flow or adjust the Middle River gauge. |
 | [609](../regions/sf-bay-delta/dsm2.toml#L609) | `shadow`<br>`salt_split.preferred` | `144` | Railroad Cut carries an incompletely mixed plume to Middle River only on a split. Never change water flow or adjust the Middle River gauge. |
 | [609](../regions/sf-bay-delta/dsm2.toml#L609) | `shadow`<br>`salt_split.other` | `145` | Railroad Cut carries an incompletely mixed plume to Middle River only on a split. Never change water flow or adjust the Middle River gauge. |
-| [613](../regions/sf-bay-delta/dsm2.toml#L613) | `shadow`<br>`salt_start[1].length_m` | `10000` | The river pair must both pass their starting checks. First Mallard supplies an independent update to the marsh and its approaches. See tools/validation/scorecard_20261225/twentyfifth. |
-| [613](../regions/sf-bay-delta/dsm2.toml#L613) | `shadow`<br>`salt_start[2].length_m` | `15000` | The river pair must both pass their starting checks. First Mallard supplies an independent update to the marsh and its approaches. See tools/validation/scorecard_20261225/twentyfifth. |
-| [613](../regions/sf-bay-delta/dsm2.toml#L613) | `shadow`<br>`salt_start[3].length_m` | `0` | The river pair must both pass their starting checks. First Mallard supplies an independent update to the marsh and its approaches. See tools/validation/scorecard_20261225/twentyfifth. |
+| [613](../regions/sf-bay-delta/dsm2.toml#L613) | `shadow`<br>`salt_approach.from_up` | `[522]` | Taper the First Mallard increment at the two ends facing the marsh. Use the pre-issue tide to estimate mixing in the long western approach. See tools/validation/scorecard_20261225/twentysixth. |
+| [613](../regions/sf-bay-delta/dsm2.toml#L613) | `shadow`<br>`salt_approach.from_down` | `[515]` | Taper the First Mallard increment at the two ends facing the marsh. Use the pre-issue tide to estimate mixing in the long western approach. See tools/validation/scorecard_20261225/twentysixth. |
+| [613](../regions/sf-bay-delta/dsm2.toml#L613) | `shadow`<br>`salt_approach.mixing` | `522` | Taper the First Mallard increment at the two ends facing the marsh. Use the pre-issue tide to estimate mixing in the long western approach. See tools/validation/scorecard_20261225/twentysixth. |
+| [617](../regions/sf-bay-delta/dsm2.toml#L617) | `shadow`<br>`salt_start[1].length_m` | `10000` | The river pair must both pass their starting checks. First Mallard supplies an independent update to the marsh and its approaches. See tools/validation/scorecard_20261225/twentyfifth. |
+| [617](../regions/sf-bay-delta/dsm2.toml#L617) | `shadow`<br>`salt_start[2].length_m` | `15000` | The river pair must both pass their starting checks. First Mallard supplies an independent update to the marsh and its approaches. See tools/validation/scorecard_20261225/twentyfifth. |
+| [617](../regions/sf-bay-delta/dsm2.toml#L617) | `shadow`<br>`salt_start[3].length_m` | `0` | The river pair must both pass their starting checks. First Mallard supplies an independent update to the marsh and its approaches. See tools/validation/scorecard_20261225/twentyfifth. |
 | | **`pool_water`** | | Where each pool's water is mapped, so the map draws what is in a pool on its water (fdmr_runner.pool_water, which writes pool_water.json). Each chosen by hand from the map sources there, 28 Nov 2026: OpenStreetMap elements ([osm](references.md#osm)) or the NHD waterbody holding a point ([nhd](references.md#nhd)). The tool prints each one's mapped area beside DSM2's. Mildred Island, Little Franks Tract, Decker Island, Tule Red and Yolo Flyway have no outline of their own in either source (Mildred and Little Franks lie inside larger river areas; the last three are restorations newer than the maps): they keep a disc about their size. But Little Franks Tract, whose water is the cells of its 2020 survey (#168: `cells`, its 50 m bins, [dwr2020littlefranks](references.md#dwr2020littlefranks)), and McCormack-Williamson Tract, a tidal pool when tidal_pools is set (#163), the cells of its ground block at or below 1.46 m NAVD88, the pool's starting level: the tide's mean level outside, the tract being open to it since 2024 (tidal_pools.toml). |
-| [647](../regions/sf-bay-delta/dsm2.toml#L647) | `pool_water`<br>`mccormack_williamson.below_m` | `1.46` | 3DEP cells at or below 1.46 m |
+| [651](../regions/sf-bay-delta/dsm2.toml#L651) | `pool_water`<br>`mccormack_williamson.below_m` | `1.46` | 3DEP cells at or below 1.46 m |
 | | **`temperature.scalars`** | | QUAL's heat-budget constants: the Delta's place (degrees, west positive, and the Pacific time zone's meridian), elevation (ft), and QUAL2E's textbook values for dust in the air and evaporation (ft/hr/inHg, and per mph of wind; [brown1987qual2e](references.md#brown1987qual2e)). |
-| [703](../regions/sf-bay-delta/dsm2.toml#L703) | `temperature.scalars`<br>`long_std_merid` | `120.0` |  |
-| [704](../regions/sf-bay-delta/dsm2.toml#L704) | `temperature.scalars`<br>`elev` | `5.0` |  |
-| [705](../regions/sf-bay-delta/dsm2.toml#L705) | `temperature.scalars`<br>`dust_attcoeff` | `0.06` |  |
-| [706](../regions/sf-bay-delta/dsm2.toml#L706) | `temperature.scalars`<br>`evapcoeff_a` | `0.00068` |  |
-| [707](../regions/sf-bay-delta/dsm2.toml#L707) | `temperature.scalars`<br>`evapcoeff_b` | `0.00027` |  |
+| [707](../regions/sf-bay-delta/dsm2.toml#L707) | `temperature.scalars`<br>`long_std_merid` | `120.0` |  |
+| [708](../regions/sf-bay-delta/dsm2.toml#L708) | `temperature.scalars`<br>`elev` | `5.0` |  |
+| [709](../regions/sf-bay-delta/dsm2.toml#L709) | `temperature.scalars`<br>`dust_attcoeff` | `0.06` |  |
+| [710](../regions/sf-bay-delta/dsm2.toml#L710) | `temperature.scalars`<br>`evapcoeff_a` | `0.00068` |  |
+| [711](../regions/sf-bay-delta/dsm2.toml#L711) | `temperature.scalars`<br>`evapcoeff_b` | `0.00027` |  |
 | | **`sediment`** | | Suspended sediment (issue #16): DSM2's General Transport Model on HYDRO's flows (fdmr_plugins.dsm2.sediment, runner/dsm2/gtm-sediment.patch). One class of mud, with the calibrated values of Achete, van der Wegen, Roelvink and Jaffe (2015, [achete2015](references.md#achete2015), section 3.1 and table 1), whose Delta model is the closest published to this one: settling velocity ws        0.25 mm/s   (their sensitivity range 0.15-0.38) critical shear for erosion  0.25 Pa     (range 0.125-0.5; the parameter their results were most sensitive to; replaced below by the Delta's own cores) erosion rate M              1e-4 kg/m2/s (range 2.5e-5 to 1e-2; least sensitive), in Partheniades' form ([partheniades1965](references.md#partheniades1965)) deposition at any shear stress (their section 2.1), and a bed that starts bare (their section 3.4: mud laid everywhere at the start takes years to rework). GTM's grain size only enters through its formulas the settings replace; it is the Stokes diameter of that settling velocity in 10 degC water, sqrt(18 nu ws / ((s - 1) g)) = 0.019 mm, so GTM's own sums agree. |
-| [839](../regions/sf-bay-delta/dsm2.toml#L839) | `sediment`<br>`diameter_mm` | `0.019` |  |
-| [843](../regions/sf-bay-delta/dsm2.toml#L843) | `sediment.scalars`<br>`ero_coef` | `0.0001` | Achete et al.'s erosion rate M, kg/m2/s (above). |
-| [845](../regions/sf-bay-delta/dsm2.toml#L845) | `sediment.scalars`<br>`sed_settling` | `0.00025` | Achete et al.'s settling velocity ws, m/s (above). |
-| [853](../regions/sf-bay-delta/dsm2.toml#L853) | `sediment.scalars`<br>`sed_tau_erosion` | `0.13` | The bed's critical shear stress for erosion: 0.13 Pa, the mean of Schoellhamer et al.'s erosion-chamber cores in the Delta's own bed ([schoellhamer2017](references.md#schoellhamer2017), Table 3: 0.14 Pa at Franks Tract, 15 cores; 0.11 Pa in upper Cache Slough, 10 cores; (15 x 0.14 + 10 x 0.11) / 25 = 0.128), in place of Achete et al.'s 0.25 Pa (calibrated for the whole Bay-Delta). Checked 27 Nov 2026 over 14 days against all five sediment checks below: better at every one (#24). |
-| [857](../regions/sf-bay-delta/dsm2.toml#L857) | `sediment.scalars`<br>`sed_bed_initial` | `0.0` | A bare bed at the start, kg/m2 (Achete et al., above). |
-| [879](../regions/sf-bay-delta/dsm2.toml#L879) | `sediment.constants`<br>`drainage` | `20` | DWR's 20 mg/L in the islands' drainage returns ([dwr2019ar](references.md#dwr2019ar), chapter 4; above). |
+| [843](../regions/sf-bay-delta/dsm2.toml#L843) | `sediment`<br>`diameter_mm` | `0.019` |  |
+| [847](../regions/sf-bay-delta/dsm2.toml#L847) | `sediment.scalars`<br>`ero_coef` | `0.0001` | Achete et al.'s erosion rate M, kg/m2/s (above). |
+| [849](../regions/sf-bay-delta/dsm2.toml#L849) | `sediment.scalars`<br>`sed_settling` | `0.00025` | Achete et al.'s settling velocity ws, m/s (above). |
+| [857](../regions/sf-bay-delta/dsm2.toml#L857) | `sediment.scalars`<br>`sed_tau_erosion` | `0.13` | The bed's critical shear stress for erosion: 0.13 Pa, the mean of Schoellhamer et al.'s erosion-chamber cores in the Delta's own bed ([schoellhamer2017](references.md#schoellhamer2017), Table 3: 0.14 Pa at Franks Tract, 15 cores; 0.11 Pa in upper Cache Slough, 10 cores; (15 x 0.14 + 10 x 0.11) / 25 = 0.128), in place of Achete et al.'s 0.25 Pa (calibrated for the whole Bay-Delta). Checked 27 Nov 2026 over 14 days against all five sediment checks below: better at every one (#24). |
+| [861](../regions/sf-bay-delta/dsm2.toml#L861) | `sediment.scalars`<br>`sed_bed_initial` | `0.0` | A bare bed at the start, kg/m2 (Achete et al., above). |
+| [883](../regions/sf-bay-delta/dsm2.toml#L883) | `sediment.constants`<br>`drainage` | `20` | DWR's 20 mg/L in the islands' drainage returns ([dwr2019ar](references.md#dwr2019ar), chapter 4; above). |
 | | **`sediment.water[1]`** | | Where each series comes from. Turbidity becomes SSC through Achete et al.'s relation for that part of the Delta (section 4.5), log10(SSC) = a log10(T) + b: north a = 0.85, b = 0.35; southern a = 1.16, b = 0.27. The relations are USGS's (personal communication to the authors, 2014) and the paper does not say whether its turbidity was FNU or NTU; each gauge's own unit is named below, and both are read as the paper's turbidity. Of USGS's Delta gauges only Freeport reports turbidity live (checked 26 Nov 2026: its "BGC PROJECT" sensor); the rest come from CDEC. The sea end uses USGS's own continuous SSC at Benicia Bridge, 4 km up from DSM2's Martinez boundary: the mean of its sensors 71 ft and 19 ft above the bed. |
-| [896](../regions/sf-bay-delta/dsm2.toml#L896) | `sediment.water[1]`<br>`relation.a` | `0.85` |  |
-| [896](../regions/sf-bay-delta/dsm2.toml#L896) | `sediment.water[1]`<br>`relation.b` | `0.35` |  |
+| [900](../regions/sf-bay-delta/dsm2.toml#L900) | `sediment.water[1]`<br>`relation.a` | `0.85` |  |
+| [900](../regions/sf-bay-delta/dsm2.toml#L900) | `sediment.water[1]`<br>`relation.b` | `0.35` |  |
 | | **`sediment.water[2]`** | | See the note on `sediment.water[1]`. |
-| [905](../regions/sf-bay-delta/dsm2.toml#L905) | `sediment.water[2]`<br>`relation.a` | `1.16` |  |
-| [905](../regions/sf-bay-delta/dsm2.toml#L905) | `sediment.water[2]`<br>`relation.b` | `0.27` |  |
+| [909](../regions/sf-bay-delta/dsm2.toml#L909) | `sediment.water[2]`<br>`relation.a` | `1.16` |  |
+| [909](../regions/sf-bay-delta/dsm2.toml#L909) | `sediment.water[2]`<br>`relation.b` | `0.27` |  |
 | | **`sediment_checks[1]`** | | Measured turbidity to check GTM's SSC against, through the same relations for each station's part of the Delta (Achete et al. 2015, section 4.5: central/western a = 0.91, b = 0.29; central/eastern a = 0.72, b = 0.26; eastern a = 0.914, b = 0.29). Which part each station is in is FDMR's reading of the paper's areas, not the paper's own list. Rio Vista and Mallard Island are two of the paper's own three check stations. |
-| [931](../regions/sf-bay-delta/dsm2.toml#L931) | `sediment_checks[1]`<br>`relation.a` | `0.85` |  |
-| [931](../regions/sf-bay-delta/dsm2.toml#L931) | `sediment_checks[1]`<br>`relation.b` | `0.35` |  |
+| [935](../regions/sf-bay-delta/dsm2.toml#L935) | `sediment_checks[1]`<br>`relation.a` | `0.85` |  |
+| [935](../regions/sf-bay-delta/dsm2.toml#L935) | `sediment_checks[1]`<br>`relation.b` | `0.35` |  |
 | | **`sediment_checks[2]`** | | See the note on `sediment_checks[1]`. |
-| [942](../regions/sf-bay-delta/dsm2.toml#L942) | `sediment_checks[2]`<br>`relation.a` | `0.91` |  |
-| [942](../regions/sf-bay-delta/dsm2.toml#L942) | `sediment_checks[2]`<br>`relation.b` | `0.29` |  |
+| [946](../regions/sf-bay-delta/dsm2.toml#L946) | `sediment_checks[2]`<br>`relation.a` | `0.91` |  |
+| [946](../regions/sf-bay-delta/dsm2.toml#L946) | `sediment_checks[2]`<br>`relation.b` | `0.29` |  |
 | | **`sediment_checks[3]`** | | See the note on `sediment_checks[1]`. |
-| [953](../regions/sf-bay-delta/dsm2.toml#L953) | `sediment_checks[3]`<br>`relation.a` | `0.72` |  |
-| [953](../regions/sf-bay-delta/dsm2.toml#L953) | `sediment_checks[3]`<br>`relation.b` | `0.26` |  |
+| [957](../regions/sf-bay-delta/dsm2.toml#L957) | `sediment_checks[3]`<br>`relation.a` | `0.72` |  |
+| [957](../regions/sf-bay-delta/dsm2.toml#L957) | `sediment_checks[3]`<br>`relation.b` | `0.26` |  |
 | | **`sediment_checks[4]`** | | See the note on `sediment_checks[1]`. |
-| [964](../regions/sf-bay-delta/dsm2.toml#L964) | `sediment_checks[4]`<br>`relation.a` | `1.16` |  |
-| [964](../regions/sf-bay-delta/dsm2.toml#L964) | `sediment_checks[4]`<br>`relation.b` | `0.27` |  |
+| [968](../regions/sf-bay-delta/dsm2.toml#L968) | `sediment_checks[4]`<br>`relation.a` | `1.16` |  |
+| [968](../regions/sf-bay-delta/dsm2.toml#L968) | `sediment_checks[4]`<br>`relation.b` | `0.27` |  |
 | | **`sediment_checks[5]`** | | See the note on `sediment_checks[1]`. |
-| [975](../regions/sf-bay-delta/dsm2.toml#L975) | `sediment_checks[5]`<br>`relation.a` | `0.914` |  |
-| [975](../regions/sf-bay-delta/dsm2.toml#L975) | `sediment_checks[5]`<br>`relation.b` | `0.29` |  |
+| [979](../regions/sf-bay-delta/dsm2.toml#L979) | `sediment_checks[5]`<br>`relation.a` | `0.914` |  |
+| [979](../regions/sf-bay-delta/dsm2.toml#L979) | `sediment_checks[5]`<br>`relation.b` | `0.29` |  |
 
 ### emulator.toml
 

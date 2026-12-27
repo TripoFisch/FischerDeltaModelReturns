@@ -198,7 +198,7 @@ def solve(tidefile, first, net, run, e, points, pool_sizes, qual_main, tool, *, 
     # timestamps. Initialize before sampling the issue, never before that step.
     begin, issue = 0, -1
     if salt_start:
-        from fdmr_plugins.transport import salt_restart
+        from fdmr_plugins.transport import salt_approach, salt_restart
 
         issue = int(np.searchsorted(clock, salt_start["issue"]))
         if issue <= 0 or issue >= len(clock) or clock[issue] != salt_start["issue"]:
@@ -215,6 +215,10 @@ def solve(tidefile, first, net, run, e, points, pool_sizes, qual_main, tool, *, 
                 analysis = salt_restart.initialize(grid, tr, clock[begin:issue+1], prior,
                                                    salt_start["stations"], salt_start["readings"],
                                                    split=salt_start.get("split"))
+                if approach := salt_start.get("approach"):
+                    window = slice(begin, issue+1)
+                    salt_approach.extend(grid, tr, water.volume[window], water.flow[window],
+                                         salt_start["stations"], analysis, approach)
                 ready.checks["salt_start"] = dict(analysis, captured_at=salt_start["captured_at"])
                 values = None
         if record not in row_of:
