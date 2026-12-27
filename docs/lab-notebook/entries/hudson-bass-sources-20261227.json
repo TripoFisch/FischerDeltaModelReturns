@@ -1,0 +1,85 @@
+{
+  "id": "hudson-bass-sources-20261227",
+  "title": "Can New York’s striped bass calendar be checked against fish measurements?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "The New York shore sample had 12 positive striped bass interviews on just four days in 2014–19. It needed 15 positive trips to qualify.",
+  "question": "Which surveys or catches give us dates with real effort and both striped bass detections and non-detections?",
+  "physics": "The survey identifies the estuary, not individual fishing locations.",
+  "prediction": "Too few earlier positive shore trips supported a test of the seasonal prediction.",
+  "decision": "Stop the shore comparison. Screen individual private and rental boat trips separately.",
+  "method": [
+    "Audit dated, located evidence from state and federal fisheries programs and the Hudson River Park survey. Keep gear, size classes and effort separate."
+  ],
+  "measured": [
+    "Coverage by period, gear and size class, samples with and without detections and the scope for testing through day 14."
+  ],
+  "results": [
+    "The New York shore sample had 12 positive striped bass interviews on just four days in 2014–19. It needed 15 positive trips to qualify.",
+    "The first screen had 142 interviews. Checking for planned additional hours left 125 earlier and 186 later interviews. The later sample had 19 positives.",
+    "The public survey dictionary provides an estuary code and an interview date. Missing catch detail never counted as a zero."
+  ],
+  "limitations": [
+    "Other sources included two years of tracked adult movements and seven eligible annual park files. Neither met the eight-year rule."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Replay from the archived measurements and file receipts. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/hudson_bass_20261227/protocol.md"
+    },
+    {
+      "label": "Eligibility for the NOAA interviews",
+      "path": "tools/validation/hudson_bass_20261227/interviews.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/hudson_bass_20261227/README.md"
+    },
+    {
+      "label": "First screen before checking completion",
+      "path": "tools/validation/hudson_bass_20261227/initial-support.json"
+    },
+    {
+      "label": "Initial monthly data",
+      "path": "tools/validation/hudson_bass_20261227/initial-monthly.json"
+    },
+    {
+      "label": "Completed shore interviews",
+      "path": "tools/validation/hudson_bass_20261227/monthly.json"
+    },
+    {
+      "label": "Coverage and exclusions",
+      "path": "tools/validation/hudson_bass_20261227/support.json"
+    },
+    {
+      "label": "Source and reduction checks",
+      "path": "tools/validation/hudson_bass_20261227/interviews.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new Hudson striped bass results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "The public survey dictionary identifies Hudson and Raritan trips. Recorded the interview sample rules before reading trip or catch files."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Initial development screen found 12 positive interviews on four days, short of 15. Added a check for incomplete beach interviews using ADD_HRS after finding the field while checking boat duration. Preserve that initial result even if counts change."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Stop the shore comparison. Screen individual private and rental boat trips separately."
+    }
+  ],
+  "source_commit": "2c413af12eb527d4f11546e4c291d5fca22b6455"
+}

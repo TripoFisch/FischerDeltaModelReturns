@@ -1,0 +1,65 @@
+{
+  "id": "harbor-heat-sources-20261227",
+  "title": "Can one thermometer represent the water in New York Harbor?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "The Battery and Sandy Hook gave different striped bass temperature ratings on 38.4% of 474 shared summer dates in 2021–25.",
+  "question": "How often do the same hours at three stations give different temperatures and striped bass habitat factors?",
+  "physics": "Station temperatures differ by season and location. The measurements do not describe the full water column between gauges.",
+  "prediction": "Use the overlap as a test of physical support only.",
+  "decision": "Keep the sites separate and test local heat forecasts at each one.",
+  "method": [
+    "Check the three mapped NOAA stations on shared hours and days, separately by season and period. Leave boat and survey records out."
+  ],
+  "measured": [
+    "Temperature and daily overlap, error in °C and fraction of days in different temperature bands."
+  ],
+  "results": [
+    "The Battery and Sandy Hook gave different striped bass temperature ratings on 38.4% of 474 shared summer dates in 2021–25.",
+    "Their daily mean temperature difference had an RMS of 1.81 °C. None of the three pairs met the substitution thresholds in every season.",
+    "Each site supplied enough history to test a separate local temperature forecast."
+  ],
+  "limitations": [
+    "Bergen Point and Sandy Hook lacked enough paired recent years outside fall. No fish or fishing records enter this study."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Replay from the archived measurements and file receipts. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Study plan and decision rules",
+      "path": "tools/validation/harbor_heat_20261227/protocol.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/harbor_heat_20261227/README.md"
+    },
+    {
+      "label": "Three hourly series and receipts",
+      "path": "tools/validation/harbor_heat_20261227/stations.json"
+    },
+    {
+      "label": "Matched daily support",
+      "path": "tools/validation/harbor_heat_20261227/support.json"
+    },
+    {
+      "label": "Archive checks",
+      "path": "tools/validation/harbor_heat_20261227/thermometers.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new harbor temperature results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep the sites separate and test local heat forecasts at each one."
+    }
+  ],
+  "source_commit": "2c413af12eb527d4f11546e4c291d5fca22b6455"
+}

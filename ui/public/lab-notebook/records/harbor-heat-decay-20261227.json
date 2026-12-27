@@ -1,0 +1,69 @@
+{
+  "id": "harbor-heat-decay-20261227",
+  "title": "How quickly does the harbor forget a warm or cold spell?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "Day 14 errors at The Battery fell from 2.067 °C with holding to 0.956 °C with fitted decay. The first three days put 43 dates in the wrong band, up from 41.",
+  "question": "Do local thermometer forecasts come closer than a held reading across three sites and fourteen days?",
+  "physics": "Local heat memory captures some seasonal change. It does not resolve tides, currents, atmospheric heat fluxes or stratification.",
+  "prediction": "The second week improved over holding at all three sites. Neither decay rule passed across leads and sites.",
+  "decision": "Keep the trial out of production. Retain the separate station checks for future comparisons.",
+  "method": [
+    "Fit a separate seasonal decay rate at each site using 2010–19. Compare against the last observed temperature, the seasonal average and a fixed two-week decay on the same 2021–25 dates."
+  ],
+  "measured": [
+    "Daily RMSE, signed error range, thermal categories, annual repeats and missing starts at two reporting delays."
+  ],
+  "results": [
+    "Day 14 errors at The Battery fell from 2.067 °C with holding to 0.956 °C with fitted decay. The first three days put 43 dates in the wrong band, up from 41.",
+    "At Bergen Point the first three days were worse than holding at the six-hour delay. Only one spring supplied enough starts there.",
+    "The fitted local approach fell short of the required improvement over fixed decay."
+  ],
+  "limitations": [
+    "Reported data may have been revised. The replay excludes incomplete starts. No matching issued comparator was scored. Thermal ratings alone do not predict fish."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Replay from the archived measurements and file receipts. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Decay",
+      "path": "tools/validation/harbor_heat_20261227/decay.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/harbor_heat_20261227/README.md"
+    },
+    {
+      "label": "All lead days and fitted rates",
+      "path": "tools/validation/harbor_heat_20261227/decay.json"
+    },
+    {
+      "label": "Historical trial",
+      "path": "tools/validation/harbor_heat_20261227/local_decay.py"
+    },
+    {
+      "label": "Hourly observations",
+      "path": "tools/validation/harbor_heat_20261227/stations.json"
+    },
+    {
+      "label": "Offline checks",
+      "path": "python/tests/test_harbor_heat.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new harbor temperature results."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep the trial out of production. Retain the separate station checks for future comparisons."
+    }
+  ],
+  "source_commit": "2c413af12eb527d4f11546e4c291d5fca22b6455"
+}

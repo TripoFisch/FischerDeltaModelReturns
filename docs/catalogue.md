@@ -487,6 +487,12 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/habitat_scorecard_20261227/README.md`](../tools/validation/habitat_scorecard_20261227/README.md)
 - [`tools/validation/habitat_scorecard_20261227/protocol.md`](../tools/validation/habitat_scorecard_20261227/protocol.md)
 
+## Validation archive / harbor_heat_20261227
+
+- [`tools/validation/harbor_heat_20261227/README.md`](../tools/validation/harbor_heat_20261227/README.md)
+- [`tools/validation/harbor_heat_20261227/decay.md`](../tools/validation/harbor_heat_20261227/decay.md)
+- [`tools/validation/harbor_heat_20261227/protocol.md`](../tools/validation/harbor_heat_20261227/protocol.md)
+
 ## Validation archive / hefs_sacramento
 
 - [`tools/validation/hefs_sacramento/README.md`](../tools/validation/hefs_sacramento/README.md)
@@ -503,6 +509,14 @@ Use release notes and archived trials as records of their own dates. The [archit
 ## Validation archive / history
 
 - [`tools/validation/history/README.md`](../tools/validation/history/README.md)
+
+## Validation archive / hudson_bass_20261227
+
+- [`tools/validation/hudson_bass_20261227/README.md`](../tools/validation/hudson_bass_20261227/README.md)
+- [`tools/validation/hudson_bass_20261227/boats.md`](../tools/validation/hudson_bass_20261227/boats.md)
+- [`tools/validation/hudson_bass_20261227/calendar.md`](../tools/validation/hudson_bass_20261227/calendar.md)
+- [`tools/validation/hudson_bass_20261227/interviews.md`](../tools/validation/hudson_bass_20261227/interviews.md)
+- [`tools/validation/hudson_bass_20261227/protocol.md`](../tools/validation/hudson_bass_20261227/protocol.md)
 
 ## Validation archive / humboldt_habitat_20261227
 
