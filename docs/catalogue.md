@@ -659,6 +659,13 @@ Use release notes and archived trials as records of their own dates. The [archit
 - [`tools/validation/pompton_20261227/README.md`](../tools/validation/pompton_20261227/README.md)
 - [`tools/validation/pompton_20261227/protocol.md`](../tools/validation/pompton_20261227/protocol.md)
 
+## Validation archive / pompton_flow_20261227
+
+- [`tools/validation/pompton_flow_20261227/README.md`](../tools/validation/pompton_flow_20261227/README.md)
+- [`tools/validation/pompton_flow_20261227/adjustment.md`](../tools/validation/pompton_flow_20261227/adjustment.md)
+- [`tools/validation/pompton_flow_20261227/budget.md`](../tools/validation/pompton_flow_20261227/budget.md)
+- [`tools/validation/pompton_flow_20261227/protocol.md`](../tools/validation/pompton_flow_20261227/protocol.md)
+
 ## Validation archive / port_split_and_confluence
 
 - [`tools/validation/port_split_and_confluence/RESULTS.md`](../tools/validation/port_split_and_confluence/RESULTS.md)

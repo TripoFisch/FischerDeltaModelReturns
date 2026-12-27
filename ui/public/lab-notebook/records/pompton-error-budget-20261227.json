@@ -1,0 +1,64 @@
+{
+  "id": "pompton-error-budget-20261227",
+  "title": "Which part of the river accounts for the largest misses at Little Falls?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "The measured difference between upstream and downstream flow accounted for 93% of squared error in December and 31% in autumn.",
+  "question": "Can the errors be traced to a forecast at one of the upstream gauges, or to the remaining difference between measured inflow and outflow?",
+  "physics": "The measured difference includes travel time, unmeasured runoff, operations and gauge error. We cannot isolate withdrawals or storage from it.",
+  "prediction": "No prospective forecast was tested. Later readings only explain the recorded errors.",
+  "decision": "Do not tune a branch or local runoff from this evidence. No term dominated both periods.",
+  "method": [
+    "Account for the original two-branch misses using exact discharge measurements at the fixed departure and arrival times. Use later observations only to verify the errors."
+  ],
+  "measured": [
+    "Signed and RMS errors at both inputs and the outlet, cancellation, coverage, and sensitivity to overlapping dates."
+  ],
+  "results": [
+    "The measured difference between upstream and downstream flow accounted for 93% of squared error in December and 31% in autumn.",
+    "Both upstream measurements were available on every matched pair. In December the Pine Brook forecast was high, partly offsetting the difference between gauges."
+  ],
+  "limitations": [
+    "Several starts predict the same target hour. Giving each hour equal weight still produced no common priority."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Replay from the archived measurements and file receipts. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Budget",
+      "path": "tools/validation/pompton_flow_20261227/budget.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/pompton_flow_20261227/README.md"
+    },
+    {
+      "label": "Measured upstream flow",
+      "path": "tools/validation/pompton_flow_20261227/incoming.json"
+    },
+    {
+      "label": "Split by target and lead",
+      "path": "tools/validation/pompton_flow_20261227/budget.json"
+    },
+    {
+      "label": "Accounting code",
+      "path": "tools/validation/pompton_flow_20261227/components.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new Pompton observations."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Do not tune a branch or local runoff from this evidence. No term dominated both periods."
+    }
+  ],
+  "source_commit": "511ae26e598d03b74908300d948636552164c830"
+}

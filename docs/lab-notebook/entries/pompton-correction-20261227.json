@@ -1,0 +1,65 @@
+{
+  "id": "pompton-correction-20261227",
+  "title": "How long should the latest Little Falls reading influence a forecast?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "The available measurements could not support a seasonal test of the temporary correction. NOAA was closer on the September dates we could score.",
+  "question": "Does fading the difference between the measured river and the two incoming forecasts help on earlier, untested months?",
+  "physics": "An initial difference between the measured and transferred flow can change in time. A twelve-hour decay is an assumption.",
+  "prediction": "Neither delay met coverage or accuracy requirements. The largest individual start error exceeded 52 m³/s at both delays.",
+  "decision": "Reject the fading correction. Preserve contemporary readings for future comparisons.",
+  "method": [
+    "Repeat the matched comparison from April through September using a fixed twelve-hour decay of the initial flow error. Require a source timestamp before each issue."
+  ],
+  "measured": [
+    "Same-clock errors, competing forecasts, holding and two controls at two assumed delays, missing measurements and dates."
+  ],
+  "results": [
+    "The available measurements could not support a seasonal test of the temporary correction. NOAA was closer on the September dates we could score.",
+    "No spring start had a verified earlier reading. Only 24 summer starts qualified with a two-hour delay and 23 with a six-hour delay.",
+    "With a six-hour delay the adjustment missed by 18.01 m³/s, NOAA by 12.50 and holding by 18.79. Only three starts beat both controls."
+  ],
+  "limitations": [
+    "The source file had later modifications to the spring readings. Seasonal performance and leads beyond 42 hours remain untested."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Replay from the archived measurements and file receipts. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Adjustment",
+      "path": "tools/validation/pompton_flow_20261227/adjustment.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/pompton_flow_20261227/README.md"
+    },
+    {
+      "label": "Earlier forecasts and measurements",
+      "path": "tools/validation/pompton_flow_20261227/earlier.json"
+    },
+    {
+      "label": "Earlier replay and completeness",
+      "path": "tools/validation/pompton_flow_20261227/correction.json"
+    },
+    {
+      "label": "Correction and tests",
+      "path": "tools/validation/pompton_flow_20261227/correction.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "27 December 2026 UTC. Question and comparison registered before reviewing the new Pompton observations."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject the fading correction. Preserve contemporary readings for future comparisons."
+    }
+  ],
+  "source_commit": "511ae26e598d03b74908300d948636552164c830"
+}
