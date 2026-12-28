@@ -1,0 +1,14 @@
+# Does a fortnight of tidal history predict a fortnight of marsh salt?
+
+Registered December 28, 2026 UTC before this local test on the dedicated research guest and workstation. Control is Sturgeon 2.1.2 at `511623e1969e0cfd3aa880995c5d1310c82f4379` plus the earlier local watershed repairs, including the local station check, one-issue reader corrected pool accounting, signed wave travel and the complete mean hold. Source and input hashes accompany the results.
+
+Can the previous spring and neap pattern help First and Second Mallard salinity through day fourteen?
+
+Report MAE and RMS hourly and of daily means in PSU for each branch, every complete lead day, days 1–2, 3–5, 6–10, 11–14 and the whole window. Compare each alternative against holding steady, positive and adverse days, and report day 14 separately. Record historical absolute error percentiles. Check that post-issue edits cannot change a fit.
+
+Require lower RMS and MAE in each branch overall, in week two and at day fourteen, and no supported lead band more than five percent worse. A difference below 0.01 PSU is inconclusive. Do not substitute a station baseline for spatial salt transport.
+
+Use the two unflagged historical NDBC reserve series in bay_mallard_sensors_20261228/rushgauge.npz from first available record to December 3 2026 at 08 UTC, before any protected work. Compare hourly at exact UTC hours. No use of the provisional USGS values. Evaluate daily starts each at 08 UTC with a full 14 days of historical time before and after, issue excluded from targets. Keep incomplete days separate. Use only measurements at or before each start. Repeat the eligibility check with receipt timestamps. Each day's effective support requires 18 of 24 matching observations. Report raw attempted starts and all valid days plus the fully supported 14-day subset. Overlapping histories are not independent events.
+Compare last value (latest at most three hours old), trailing 25 hourly observation mean, a short two-day harmonic fit and a two-week harmonic fit. For salinity fit a constant plus the first two lunar harmonics over 49 hours, or a constant plus M2 12.4206 h, S2 12 h, K1 23.9345 h and O1 25.8193 h on 14 days. For temperature include 24 h heating and 12.4206 h in both fits. Keep the same constant, no trend extrapolation, nonnegative salinity. Require full rank, at least 90 percent hourly history and no gap over three hours in each period. Score all on the same supported starts. No optimization from outcomes, no spatial redistribution or edits to issued predictions. These are separate station benchmarks. The matching solver and competitor clocks for every start are absent.
+
+No online edits, no change to issued predictions, no opening protected forward tests. Use existing published evidence and local copies only. Record failures and limits. Stop on a mismatch in source, units, timestamps or coverage. No production promotion from a diagnostic or a synthetic check.

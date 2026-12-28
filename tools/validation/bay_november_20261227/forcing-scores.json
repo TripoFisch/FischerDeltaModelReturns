@@ -1,0 +1,1173 @@
+{
+  "sha256": {
+    "forcing.py": "e72d063a40c946dd075c587e0390b6077c43948ad85d757409be523fed612eb1",
+    "hydro.py": "e05f1be20b3100c71173530c763a4957533ae9243db47dc8e3bd8e1620ec64ae",
+    "forcing.json": "10292141b5f46bb2a76fac04fbea73fa2b20afedaad11593c58a0c8607a81080",
+    "held.npz": "159b818bc68d9466b75c127da159c62b992e06df083e80fd9cdfde7c679fe531"
+  },
+  "all_pre_origin_samples_identical": 2065,
+  "balance": {
+    "unclosed": {
+      "mean": 0.00012016528854248648,
+      "rms": 0.007248999763205809,
+      "peak": 0.44834140971924086
+    },
+    "lateral": {
+      "mean": 2.849346025691795,
+      "rms": 3.056023141132953,
+      "peak": 4.614056774415076
+    },
+    "storage_rate": {
+      "mean": 0.8691044778070618,
+      "rms": 136.47651843380618,
+      "peak": 291.9927083333333
+    },
+    "net_m3": 1038897.293427866,
+    "volume_change_m3": 1038753.671875
+  },
+  "1-14": {
+    "FPT": {
+      "n": 1229,
+      "Sturgeon": {
+        "mean": 146.96142255801848,
+        "rms": 223.3233548262633,
+        "peak": 466.1214716665987,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "DSM2": {
+        "mean": 146.98128344024778,
+        "rms": 223.31889805247584,
+        "peak": 466.145844899994,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "hold": {
+        "mean": 87.66425677486555,
+        "rms": 157.48107266422997,
+        "peak": 409.46160172032006,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "tidal_mean": {
+        "mean": -7.496372094110246,
+        "rms": 108.35503422349711,
+        "peak": 347.740962173538,
+        "false_negative": 0,
+        "false_positive": 0
+      }
+    },
+    "11447650": {
+      "n": 1328,
+      "Sturgeon": {
+        "mean": 137.71537535076848,
+        "rms": 218.46206780602841,
+        "peak": 466.1214716665987,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "DSM2": {
+        "mean": 137.74847233490112,
+        "rms": 218.45519190594155,
+        "peak": 466.145844899994,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "hold": {
+        "mean": 82.71099278988723,
+        "rms": 152.91448648291333,
+        "peak": 409.46160172032006,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "tidal_mean": {
+        "mean": -10.903481036377046,
+        "rms": 109.0073129653335,
+        "peak": 347.740962173538,
+        "false_negative": 0,
+        "false_positive": 0
+      }
+    },
+    "SUT": {
+      "n": 1323,
+      "Sturgeon": {
+        "mean": 28.560147215391606,
+        "rms": 52.250906327299276,
+        "peak": 125.81687613325276,
+        "false_negative": 29,
+        "false_positive": 0
+      },
+      "DSM2": {
+        "mean": 28.571905186746978,
+        "rms": 52.24115645162489,
+        "peak": 125.80589039275634,
+        "false_negative": 29,
+        "false_positive": 0
+      },
+      "hold": {
+        "mean": 12.697012889004409,
+        "rms": 21.538450959799874,
+        "peak": 45.137053467648,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "tidal_mean": {
+        "mean": -7.2333092120987965,
+        "rms": 41.797877035170764,
+        "peak": 131.04036057896855,
+        "false_negative": 80,
+        "false_positive": 0
+      }
+    },
+    "SSS": {
+      "n": 1327,
+      "Sturgeon": {
+        "mean": 21.405296765517196,
+        "rms": 53.97060309424725,
+        "peak": 170.2081372679198,
+        "false_negative": 35,
+        "false_positive": 175
+      },
+      "DSM2": {
+        "mean": 21.40877335810789,
+        "rms": 53.988372041453275,
+        "peak": 170.25366784581396,
+        "false_negative": 36,
+        "false_positive": 176
+      },
+      "hold": {
+        "mean": 64.07649997071974,
+        "rms": 94.62161050269042,
+        "peak": 221.777542508544,
+        "false_negative": 0,
+        "false_positive": 247
+      },
+      "tidal_mean": {
+        "mean": -12.73118065327622,
+        "rms": 36.41489638679917,
+        "peak": 118.10232894513719,
+        "false_negative": 89,
+        "false_positive": 54
+      }
+    },
+    "SDC": {
+      "n": 1251,
+      "Sturgeon": {
+        "mean": 74.48401566828502,
+        "rms": 128.86131207138192,
+        "peak": 322.42052441536026,
+        "false_negative": 13,
+        "false_positive": 48
+      },
+      "DSM2": {
+        "mean": 74.58178864425034,
+        "rms": 128.81726844705716,
+        "peak": 322.46116006832557,
+        "false_negative": 13,
+        "false_positive": 48
+      },
+      "hold": {
+        "mean": 81.07287471630737,
+        "rms": 142.2214735947865,
+        "peak": 343.4833491609601,
+        "false_negative": 0,
+        "false_positive": 55
+      },
+      "tidal_mean": {
+        "mean": -5.234495726609304,
+        "rms": 81.01474513141395,
+        "peak": 253.90089515699947,
+        "false_negative": 20,
+        "false_positive": 40
+      }
+    },
+    "Mallard": {
+      "n": 1328,
+      "Sturgeon": {
+        "mean": -2.28210011580481,
+        "rms": 17.377047917863454,
+        "peak": 60.46207255212143,
+        "false_negative": 599,
+        "false_positive": 552
+      },
+      "DSM2": {
+        "mean": -2.2836725132361906,
+        "rms": 17.37235389375967,
+        "peak": 60.45840492417817,
+        "false_negative": 599,
+        "false_positive": 552
+      },
+      "hold": {
+        "mean": 0.010717542622392391,
+        "rms": 11.218458110558961,
+        "peak": 49.75411530447361,
+        "false_negative": 0,
+        "false_positive": 714
+      },
+      "tidal_mean": {
+        "mean": -2.2114225010199546,
+        "rms": 17.356911387332467,
+        "peak": 60.463526905453946,
+        "false_negative": 599,
+        "false_positive": 552
+      }
+    },
+    "sum": {
+      "n": 1246,
+      "Sturgeon": {
+        "mean": 127.03211301609447,
+        "rms": 219.23687952088912,
+        "peak": 536.4445952514315,
+        "false_negative": 31,
+        "false_positive": 28
+      },
+      "DSM2": {
+        "mean": 127.06610559288313,
+        "rms": 219.23114426085164,
+        "peak": 536.5198385287415,
+        "false_negative": 31,
+        "false_positive": 28
+      },
+      "hold": {
+        "mean": 156.39114840487866,
+        "rms": 248.0851292794677,
+        "peak": 600.8834846822401,
+        "false_negative": 0,
+        "false_positive": 31
+      },
+      "tidal_mean": {
+        "mean": -24.12796244886711,
+        "rms": 132.9738169972432,
+        "peak": 420.32848937852856,
+        "false_negative": 75,
+        "false_positive": 13
+      }
+    },
+    "old_inlet": {
+      "mean": 515.0169388531023,
+      "rms": 525.1279166361086,
+      "peak": 682.5641476592971
+    },
+    "new_inlet": {
+      "mean": 363.3674388378625,
+      "rms": 363.3674388378626,
+      "peak": 363.36743883786255
+    }
+  },
+  "1-2": {
+    "FPT": {
+      "n": 123,
+      "Sturgeon": {
+        "mean": -21.055277423794838,
+        "rms": 44.230081842927795,
+        "peak": 107.20847237320476,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "DSM2": {
+        "mean": -20.72266714870162,
+        "rms": 43.891260562378406,
+        "peak": 106.9896880403573,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "hold": {
+        "mean": -54.60777245221465,
+        "rms": 76.07296342200709,
+        "peak": 152.91097159679998,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "tidal_mean": {
+        "mean": -136.83900009195415,
+        "rms": 156.12941715258,
+        "peak": 288.18529045792155,
+        "false_negative": 0,
+        "false_positive": 0
+      }
+    },
+    "11447650": {
+      "n": 192,
+      "Sturgeon": {
+        "mean": -33.31634117787248,
+        "rms": 56.258886652197475,
+        "peak": 136.5207870455485,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "DSM2": {
+        "mean": -33.00393354429425,
+        "rms": 56.00809547641033,
+        "peak": 138.0623666448758,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "hold": {
+        "mean": -33.09531445440001,
+        "rms": 72.33566497896538,
+        "peak": 152.91097159679998,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "tidal_mean": {
+        "mean": -126.75146279360023,
+        "rms": 146.37540483870072,
+        "peak": 288.18529045792155,
+        "false_negative": 0,
+        "false_positive": 0
+      }
+    },
+    "SUT": {
+      "n": 187,
+      "Sturgeon": {
+        "mean": 1.7814945892000418,
+        "rms": 19.750128988476643,
+        "peak": 50.18006579488316,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "DSM2": {
+        "mean": 1.8888778893220113,
+        "rms": 19.47851327630912,
+        "peak": 47.97527032421705,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "hold": {
+        "mean": -2.009436119122143,
+        "rms": 15.226960072100004,
+        "peak": 31.488333410303994,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "tidal_mean": {
+        "mean": -21.405595903009644,
+        "rms": 36.46014358079118,
+        "peak": 88.78449599109187,
+        "false_negative": 5,
+        "false_positive": 0
+      }
+    },
+    "SSS": {
+      "n": 191,
+      "Sturgeon": {
+        "mean": -11.019072505928312,
+        "rms": 32.39294095125211,
+        "peak": 79.12228232882495,
+        "false_negative": 3,
+        "false_positive": 9
+      },
+      "DSM2": {
+        "mean": -10.949421826961968,
+        "rms": 32.451534304810345,
+        "peak": 80.40582416383651,
+        "false_negative": 4,
+        "false_positive": 10
+      },
+      "hold": {
+        "mean": 45.85001532765285,
+        "rms": 79.95212344068989,
+        "peak": 211.78169566156802,
+        "false_negative": 0,
+        "false_positive": 26
+      },
+      "tidal_mean": {
+        "mean": -30.60912503101697,
+        "rms": 43.88517175333112,
+        "peak": 87.82577002077043,
+        "false_negative": 7,
+        "false_positive": 4
+      }
+    },
+    "SDC": {
+      "n": 135,
+      "Sturgeon": {
+        "mean": -39.1603357754854,
+        "rms": 70.18730030250188,
+        "peak": 160.74359332258604,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "DSM2": {
+        "mean": -38.12539587788638,
+        "rms": 69.53997022956577,
+        "peak": 156.0916116145395,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "hold": {
+        "mean": -8.039886887935976,
+        "rms": 46.06081320212045,
+        "peak": 87.78222443519996,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "tidal_mean": {
+        "mean": -94.3480296539418,
+        "rms": 119.27471515620479,
+        "peak": 226.39782820875547,
+        "false_negative": 0,
+        "false_positive": 0
+      }
+    },
+    "Mallard": {
+      "n": 192,
+      "Sturgeon": {
+        "mean": -1.3649687338180543,
+        "rms": 14.223526168062929,
+        "peak": 40.48418985494148,
+        "false_negative": 87,
+        "false_positive": 84
+      },
+      "DSM2": {
+        "mean": -1.3629146135026364,
+        "rms": 14.21437249173446,
+        "peak": 40.48921918269001,
+        "false_negative": 87,
+        "false_positive": 84
+      },
+      "hold": {
+        "mean": 0.5118343763292003,
+        "rms": 8.018834945348518,
+        "peak": 29.365985758233606,
+        "false_negative": 0,
+        "false_positive": 103
+      },
+      "tidal_mean": {
+        "mean": -1.3294159299060093,
+        "rms": 14.204998687188464,
+        "peak": 40.475982533774484,
+        "false_negative": 87,
+        "false_positive": 84
+      }
+    },
+    "sum": {
+      "n": 130,
+      "Sturgeon": {
+        "mean": -44.630110836448125,
+        "rms": 84.90089062177529,
+        "peak": 218.20793563067025,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "DSM2": {
+        "mean": -44.062211647461815,
+        "rms": 84.48462745692242,
+        "peak": 217.1706521991576,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "hold": {
+        "mean": 17.888405457857022,
+        "rms": 106.85470165198474,
+        "peak": 267.8490519137281,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "tidal_mean": {
+        "mean": -153.50999926361254,
+        "rms": 188.11524966757767,
+        "peak": 348.95519325900773,
+        "false_negative": 6,
+        "false_positive": 0
+      }
+    },
+    "old_inlet": {
+      "mean": 474.31666790193935,
+      "rms": 478.52548872588466,
+      "peak": 574.3640388663991
+    },
+    "new_inlet": {
+      "mean": 363.3674388378626,
+      "rms": 363.36743883786255,
+      "peak": 363.36743883786255
+    }
+  },
+  "3-5": {
+    "FPT": {
+      "n": 285,
+      "Sturgeon": {
+        "mean": -14.391554899345737,
+        "rms": 52.96618372346092,
+        "peak": 158.58509680456217,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "DSM2": {
+        "mean": -14.448302179727918,
+        "rms": 52.97516015000116,
+        "peak": 158.620144935487,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "hold": {
+        "mean": -34.75222257011876,
+        "rms": 82.76218027522923,
+        "peak": 185.75851364352002,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "tidal_mean": {
+        "mean": -124.59737474203565,
+        "rms": 152.30425637151268,
+        "peak": 347.740962173538,
+        "false_negative": 0,
+        "false_positive": 0
+      }
+    },
+    "11447650": {
+      "n": 288,
+      "Sturgeon": {
+        "mean": -14.560963763036304,
+        "rms": 52.78551781294507,
+        "peak": 158.58509680456217,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "DSM2": {
+        "mean": -14.61708743553103,
+        "rms": 52.794418160969485,
+        "peak": 158.620144935487,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "hold": {
+        "mean": -35.048980224480005,
+        "rms": 82.5827335500822,
+        "peak": 185.75851364352002,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "tidal_mean": {
+        "mean": -123.66807223019133,
+        "rms": 151.5530164853083,
+        "peak": 347.740962173538,
+        "false_negative": 0,
+        "false_positive": 0
+      }
+    },
+    "SUT": {
+      "n": 288,
+      "Sturgeon": {
+        "mean": 1.47487136531895,
+        "rms": 30.815876959891934,
+        "peak": 115.08849156804324,
+        "false_negative": 7,
+        "false_positive": 0
+      },
+      "DSM2": {
+        "mean": 1.4415500511197068,
+        "rms": 30.806224471752245,
+        "peak": 115.08484087774099,
+        "false_negative": 7,
+        "false_positive": 0
+      },
+      "hold": {
+        "mean": -5.078646100752003,
+        "rms": 13.24421710826487,
+        "peak": 29.90259000115202,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "tidal_mean": {
+        "mean": -25.948075558714315,
+        "rms": 46.90649409597515,
+        "peak": 131.04036057896855,
+        "false_negative": 28,
+        "false_positive": 0
+      }
+    },
+    "SSS": {
+      "n": 288,
+      "Sturgeon": {
+        "mean": -10.51030327817652,
+        "rms": 35.125911937214006,
+        "peak": 107.10052428258012,
+        "false_negative": 13,
+        "false_positive": 13
+      },
+      "DSM2": {
+        "mean": -10.562133734474498,
+        "rms": 35.14681353432339,
+        "peak": 107.15280026655151,
+        "false_negative": 13,
+        "false_positive": 13
+      },
+      "hold": {
+        "mean": 39.729322347647994,
+        "rms": 72.99831974141705,
+        "peak": 204.67416716697602,
+        "false_negative": 0,
+        "false_positive": 31
+      },
+      "tidal_mean": {
+        "mean": -36.27129766758396,
+        "rms": 48.09079493882446,
+        "peak": 107.06120166948095,
+        "false_negative": 34,
+        "false_positive": 3
+      }
+    },
+    "SDC": {
+      "n": 288,
+      "Sturgeon": {
+        "mean": -17.470556952855183,
+        "rms": 60.74798820115459,
+        "peak": 148.0536867774712,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "DSM2": {
+        "mean": -17.492963176936044,
+        "rms": 60.766707173871986,
+        "peak": 148.10140774417277,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "hold": {
+        "mean": 5.804953551360027,
+        "rms": 76.99397294067631,
+        "peak": 246.63973381632007,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "tidal_mean": {
+        "mean": -77.1625214806542,
+        "rms": 111.84602958078172,
+        "peak": 253.90089515699947,
+        "false_negative": 8,
+        "false_positive": 0
+      }
+    },
+    "Mallard": {
+      "n": 288,
+      "Sturgeon": {
+        "mean": -1.835509037809776,
+        "rms": 17.65902160270661,
+        "peak": 54.64544952839102,
+        "false_negative": 122,
+        "false_positive": 125
+      },
+      "DSM2": {
+        "mean": -1.8361474949656456,
+        "rms": 17.654984902612387,
+        "peak": 54.64132718587707,
+        "false_negative": 122,
+        "false_positive": 125
+      },
+      "hold": {
+        "mean": 0.2440636873555202,
+        "rms": 11.340407812163699,
+        "peak": 43.8075775201536,
+        "false_negative": 0,
+        "false_positive": 163
+      },
+      "tidal_mean": {
+        "mean": -1.776797172400628,
+        "rms": 17.646479706205138,
+        "peak": 54.643579373056546,
+        "false_negative": 122,
+        "false_positive": 125
+      }
+    },
+    "sum": {
+      "n": 288,
+      "Sturgeon": {
+        "mean": -26.505988865712748,
+        "rms": 95.31251439909236,
+        "peak": 205.5225762611215,
+        "false_negative": 8,
+        "false_positive": 0
+      },
+      "DSM2": {
+        "mean": -26.613546860290835,
+        "rms": 95.35892417755358,
+        "peak": 205.5561624475888,
+        "false_negative": 8,
+        "false_positive": 0
+      },
+      "hold": {
+        "mean": 40.45562979825605,
+        "rms": 144.93178390542502,
+        "peak": 415.32318896486413,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "tidal_mean": {
+        "mean": -139.3818947069525,
+        "rms": 189.12724390071125,
+        "peak": 420.32848937852856,
+        "false_negative": 30,
+        "false_positive": 0
+      }
+    },
+    "old_inlet": {
+      "mean": 460.83764371777846,
+      "rms": 466.2455998750641,
+      "peak": 574.2725621783851
+    },
+    "new_inlet": {
+      "mean": 363.36743883786255,
+      "rms": 363.3674388378626,
+      "peak": 363.36743883786255
+    }
+  },
+  "6-10": {
+    "FPT": {
+      "n": 462,
+      "Sturgeon": {
+        "mean": 167.90499119010647,
+        "rms": 236.59466417152538,
+        "peak": 466.1214716665987,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "DSM2": {
+        "mean": 167.90481484963732,
+        "rms": 236.59920709058218,
+        "peak": 466.145844899994,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "hold": {
+        "mean": 136.7207226200104,
+        "rms": 172.48310626305243,
+        "peak": 363.58831024128006,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "tidal_mean": {
+        "mean": 36.59534519828568,
+        "rms": 74.2938761646419,
+        "peak": 194.71158240389403,
+        "false_negative": 0,
+        "false_positive": 0
+      }
+    },
+    "11447650": {
+      "n": 480,
+      "Sturgeon": {
+        "mean": 169.02375378132675,
+        "rms": 236.36957398156153,
+        "peak": 466.1214716665987,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "DSM2": {
+        "mean": 169.02434651490447,
+        "rms": 236.37452948780805,
+        "peak": 466.145844899994,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "hold": {
+        "mean": 133.09212865392,
+        "rms": 169.75747850913473,
+        "peak": 363.58831024128006,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "tidal_mean": {
+        "mean": 38.309577495563154,
+        "rms": 74.98016243895925,
+        "peak": 194.71158240389403,
+        "false_negative": 0,
+        "false_positive": 0
+      }
+    },
+    "SUT": {
+      "n": 480,
+      "Sturgeon": {
+        "mean": 30.28233351865894,
+        "rms": 60.719441004821356,
+        "peak": 125.81687613325276,
+        "false_negative": 22,
+        "false_positive": 0
+      },
+      "DSM2": {
+        "mean": 30.288347850970535,
+        "rms": 60.728194152932524,
+        "peak": 125.80589039275634,
+        "false_negative": 22,
+        "false_positive": 0
+      },
+      "hold": {
+        "mean": 18.9179542672416,
+        "rms": 22.129847772036346,
+        "peak": 43.183191052800005,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "tidal_mean": {
+        "mean": -0.21569893596350578,
+        "rms": 45.02684510852101,
+        "peak": 119.82269831495442,
+        "false_negative": 39,
+        "false_positive": 0
+      }
+    },
+    "SSS": {
+      "n": 480,
+      "Sturgeon": {
+        "mean": 24.800632585402457,
+        "rms": 55.750633348839,
+        "peak": 170.10653545576037,
+        "false_negative": 19,
+        "false_positive": 57
+      },
+      "DSM2": {
+        "mean": 24.808769198352252,
+        "rms": 55.76820710096519,
+        "peak": 170.1611783604304,
+        "false_negative": 19,
+        "false_positive": 57
+      },
+      "hold": {
+        "mean": 70.69578020815679,
+        "rms": 100.21296290231699,
+        "peak": 221.777542508544,
+        "false_negative": 0,
+        "false_positive": 94
+      },
+      "tidal_mean": {
+        "mean": -4.487065846857425,
+        "rms": 31.10260981017501,
+        "peak": 106.22997909854283,
+        "false_negative": 41,
+        "false_positive": 19
+      }
+    },
+    "SDC": {
+      "n": 478,
+      "Sturgeon": {
+        "mean": 93.45336178207289,
+        "rms": 133.25194551522108,
+        "peak": 322.42052441536026,
+        "false_negative": 13,
+        "false_positive": 30
+      },
+      "DSM2": {
+        "mean": 93.4399226131041,
+        "rms": 133.24137445966653,
+        "peak": 322.46116006832557,
+        "false_negative": 13,
+        "false_positive": 30
+      },
+      "hold": {
+        "mean": 112.64962888628169,
+        "rms": 163.86297247129744,
+        "peak": 339.5189906380801,
+        "false_negative": 0,
+        "false_positive": 37
+      },
+      "tidal_mean": {
+        "mean": 26.483130584064675,
+        "rms": 56.868461738697796,
+        "peak": 196.44692051382123,
+        "false_negative": 12,
+        "false_positive": 22
+      }
+    },
+    "Mallard": {
+      "n": 480,
+      "Sturgeon": {
+        "mean": -3.1139925655069556,
+        "rms": 20.031960532770636,
+        "peak": 60.46207255212143,
+        "false_negative": 223,
+        "false_positive": 192
+      },
+      "DSM2": {
+        "mean": -3.1169204387308733,
+        "rms": 20.027590034457695,
+        "peak": 60.45840492417817,
+        "false_negative": 223,
+        "false_positive": 192
+      },
+      "hold": {
+        "mean": -0.5448338264591999,
+        "rms": 13.744502386123227,
+        "peak": 49.75411530447361,
+        "false_negative": 0,
+        "false_positive": 250
+      },
+      "tidal_mean": {
+        "mean": -3.0587229970158494,
+        "rms": 20.012068385371908,
+        "peak": 60.463526905453946,
+        "false_negative": 223,
+        "false_positive": 192
+      }
+    },
+    "sum": {
+      "n": 478,
+      "Sturgeon": {
+        "mean": 148.87315716494416,
+        "rms": 232.42187360382508,
+        "peak": 536.4445952514315,
+        "false_negative": 23,
+        "false_positive": 19
+      },
+      "DSM2": {
+        "mean": 148.87375562931874,
+        "rms": 232.43569960020653,
+        "peak": 536.5198385287415,
+        "false_negative": 23,
+        "false_positive": 19
+      },
+      "hold": {
+        "mean": 201.96896047320269,
+        "rms": 279.87735899689,
+        "peak": 578.7113938007041,
+        "false_negative": 0,
+        "false_positive": 22
+      },
+      "tidal_mean": {
+        "mean": 22.043740296550343,
+        "rms": 100.06420335516975,
+        "peak": 256.3855272794289,
+        "false_negative": 32,
+        "false_positive": 4
+      }
+    },
+    "old_inlet": {
+      "mean": 504.57762817720123,
+      "rms": 521.5042792877405,
+      "peak": 682.5641476592971
+    },
+    "new_inlet": {
+      "mean": 363.3674388378626,
+      "rms": 363.3674388378626,
+      "peak": 363.36743883786255
+    }
+  },
+  "11-14": {
+    "FPT": {
+      "n": 359,
+      "Sturgeon": {
+        "mean": 305.66817454990485,
+        "rms": 309.5182364892919,
+        "peak": 448.3284613173162,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "DSM2": {
+        "mean": 305.66748486920574,
+        "rms": 309.5180648268582,
+        "peak": 448.31300657380655,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "hold": {
+        "mean": 170.4611063230396,
+        "rms": 197.9766500269396,
+        "peak": 409.46160172032006,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "tidal_mean": {
+        "mean": 73.03999450562966,
+        "rms": 79.51962346909897,
+        "peak": 202.05832032784969,
+        "false_negative": 0,
+        "false_positive": 0
+      }
+    },
+    "11447650": {
+      "n": 368,
+      "Sturgeon": {
+        "mean": 305.28508619752637,
+        "rms": 309.0644664515226,
+        "peak": 448.3284613173162,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "DSM2": {
+        "mean": 305.2846775965542,
+        "rms": 309.0645595171729,
+        "peak": 448.31300657380655,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "hold": {
+        "mean": 169.57712867115134,
+        "rms": 196.78944456890824,
+        "peak": 409.46160172032006,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "tidal_mean": {
+        "mean": 73.5985479469764,
+        "rms": 79.96079752731698,
+        "peak": 202.05832032784969,
+        "false_negative": 0,
+        "false_positive": 0
+      }
+    },
+    "SUT": {
+      "n": 368,
+      "Sturgeon": {
+        "mean": 61.11862020547427,
+        "rms": 63.75643703675576,
+        "peak": 91.78930802218389,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "DSM2": {
+        "mean": 61.12455710210519,
+        "rms": 63.7629512908362,
+        "peak": 91.82703985764977,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "hold": {
+        "mean": 25.967240856438266,
+        "rms": 27.819288330252053,
+        "peak": 45.137053467648,
+        "false_negative": 0,
+        "false_positive": 0
+      },
+      "tidal_mean": {
+        "mean": 5.461303251163858,
+        "rms": 35.199492499352225,
+        "peak": 79.95786485500264,
+        "false_negative": 8,
+        "false_positive": 0
+      }
+    },
+    "SSS": {
+      "n": 368,
+      "Sturgeon": {
+        "mean": 58.78297652063935,
+        "rms": 70.28003866444617,
+        "peak": 170.2081372679198,
+        "false_negative": 0,
+        "false_positive": 96
+      },
+      "DSM2": {
+        "mean": 58.78931281380021,
+        "rms": 70.28885739220594,
+        "peak": 170.25366784581396,
+        "false_negative": 0,
+        "false_positive": 96
+      },
+      "hold": {
+        "mean": 83.95691086284104,
+        "rms": 108.15745324038909,
+        "peak": 221.60764142899203,
+        "false_negative": 0,
+        "false_positive": 96
+      },
+      "tidal_mean": {
+        "mean": 4.217368176039239,
+        "rms": 26.652423066761674,
+        "peak": 118.10232894513719,
+        "false_negative": 7,
+        "false_positive": 28
+      }
+    },
+    "SDC": {
+      "n": 350,
+      "Sturgeon": {
+        "mean": 168.07703543230443,
+        "rms": 173.68188817105894,
+        "peak": 306.5258809211707,
+        "false_negative": 0,
+        "false_positive": 18
+      },
+      "DSM2": {
+        "mean": 168.06410406675906,
+        "rms": 173.67123182809735,
+        "peak": 306.55751752890006,
+        "false_negative": 0,
+        "false_positive": 18
+      },
+      "hold": {
+        "mean": 134.25486219867872,
+        "rms": 173.00204489463886,
+        "peak": 343.4833491609601,
+        "false_negative": 0,
+        "false_positive": 18
+      },
+      "tidal_mean": {
+        "mean": 45.00714176154114,
+        "rms": 57.11190489199968,
+        "peak": 183.30543719558474,
+        "false_negative": 0,
+        "false_positive": 18
+      }
+    },
+    "Mallard": {
+      "n": 368,
+      "Sturgeon": {
+        "mean": -2.0250323982694756,
+        "rms": 14.719998959404888,
+        "peak": 48.562403225778766,
+        "false_negative": 167,
+        "false_positive": 151
+      },
+      "DSM2": {
+        "mean": -2.027459789794103,
+        "rms": 14.716163943937005,
+        "peak": 48.56348912345754,
+        "false_negative": 167,
+        "false_positive": 151
+      },
+      "hold": {
+        "mean": 0.29127878013412184,
+        "rms": 8.577060830671156,
+        "peak": 39.5600505313536,
+        "false_negative": 0,
+        "false_positive": 198
+      },
+      "tidal_mean": {
+        "mean": -1.906566844004231,
+        "rms": 14.69063327532578,
+        "peak": 48.363540673135944,
+        "false_negative": 167,
+        "false_positive": 151
+      }
+    },
+    "sum": {
+      "n": 350,
+      "Sturgeon": {
+        "mean": 287.30366541506845,
+        "rms": 295.2666460845058,
+        "peak": 522.2991294391494,
+        "false_negative": 0,
+        "false_positive": 9
+      },
+      "DSM2": {
+        "mean": 287.3014325367195,
+        "rms": 295.2686400720657,
+        "peak": 522.3802643250834,
+        "false_negative": 0,
+        "false_positive": 9
+      },
+      "hold": {
+        "mean": 240.98712489962503,
+        "rms": 301.0001953691766,
+        "peak": 600.8834846822401,
+        "false_negative": 0,
+        "false_positive": 9
+      },
+      "tidal_mean": {
+        "mean": 55.70839001952131,
+        "rms": 81.83287812708325,
+        "peak": 285.96314580397404,
+        "false_negative": 7,
+        "false_positive": 9
+      }
+    },
+    "old_inlet": {
+      "mean": 592.26954251079,
+      "rms": 592.278353475493,
+      "peak": 611.1599005971091
+    },
+    "new_inlet": {
+      "mean": 363.36743883786266,
+      "rms": 363.3674388378626,
+      "peak": 363.36743883786255
+    }
+  }
+}

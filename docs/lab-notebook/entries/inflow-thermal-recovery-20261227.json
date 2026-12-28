@@ -1,0 +1,95 @@
+{
+  "id": "inflow-thermal-recovery-20261227",
+  "title": "Can we reproduce the inflow temperature gains on the recovered dates?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "summary": "The daily and lunar change estimate reduced first-day temperature error from 0.386 to 0.257 °C across 846 pairs.",
+  "question": "Does the previous first-day method beat both holds at the six temperature inputs using the other historical store?",
+  "physics": "Repeating the temperature cycle from the last known reading helped in each of these earlier periods.",
+  "prediction": "First-day RMS error fell from 0.527 to 0.348. The pool passed the historical comparison criteria.",
+  "decision": "Keep this as a research candidate pending evidence from actual forecast issues.",
+  "method": [
+    "Use only the earlier registered three-event checks with the recovered thermometer archive. Keep the daily and lunar cycles and latest-reading anchor fixed."
+  ],
+  "measured": [
+    "Show MAE and RMS by site, clock and event with one vote per eligible station and start. Report strictly timely support using the same gates."
+  ],
+  "results": [
+    "The daily and lunar change estimate reduced first-day temperature error from 0.386 to 0.257 °C across 846 pairs.",
+    "The previous 25-hour mean missed by 0.364. All three event averages improved."
+  ],
+  "limitations": [
+    "Overlapping historical estimates on three events. Measurement times do not prove receipt by issue. No same-issue external comparator."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_thermometers_20261227/inflow-thermal-recovery-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_thermometers_20261227/README.md"
+    },
+    {
+      "label": "Recover (py)",
+      "path": "tools/validation/bay_thermometers_20261227/recover.py"
+    },
+    {
+      "label": "Recovered (py)",
+      "path": "tools/validation/bay_thermometers_20261227/recovered.py"
+    },
+    {
+      "label": "Recovered (json)",
+      "path": "tools/validation/bay_thermometers_20261227/recovered.json"
+    },
+    {
+      "label": "Sweep (py)",
+      "path": "tools/validation/bay_thermometers_20261227/sweep.py"
+    },
+    {
+      "label": "Verify (py)",
+      "path": "tools/validation/bay_thermometers_20261227/verify.py"
+    },
+    {
+      "label": "Water Sep03 (json)",
+      "path": "tools/validation/bay_thermometers_20261227/water-sep03.json"
+    },
+    {
+      "label": "Water Sep03 (npz)",
+      "path": "tools/validation/bay_thermometers_20261227/water-sep03.npz"
+    },
+    {
+      "label": "Water Oct03 (json)",
+      "path": "tools/validation/bay_thermometers_20261227/water-oct03.json"
+    },
+    {
+      "label": "Water Oct03 (npz)",
+      "path": "tools/validation/bay_thermometers_20261227/water-oct03.npz"
+    },
+    {
+      "label": "Water Nov02 (json)",
+      "path": "tools/validation/bay_thermometers_20261227/water-nov02.json"
+    },
+    {
+      "label": "Water Nov02 (npz)",
+      "path": "tools/validation/bay_thermometers_20261227/water-nov02.npz"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep this as a research candidate pending evidence from actual forecast issues."
+    }
+  ]
+}

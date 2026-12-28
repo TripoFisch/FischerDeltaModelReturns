@@ -1,0 +1,84 @@
+{
+  "id": "verona-tributary-arrival-20261227",
+  "title": "How does the Feather River change what reaches Verona?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "Adding Feather and Bear flows helped Verona in April and November, but worsened the first transit from May through October.",
+  "question": "Can measured flow changes from Wilkins Slough, the Feather and the Bear reduce Verona error during the next river transit?",
+  "physics": "Discharge at FSB already includes Yuba. The Bear enters below it. Flow translation does not describe all lower-reach storage.",
+  "prediction": "A good storm response coexists with warm-season timing errors.",
+  "decision": "Reject a year-round tributary correction. Investigate how the lower Feather attenuates quick changes.",
+  "method": [
+    "Compare holding measured Verona flow with Wilkins changes alone, Wilkins plus FSB and Wilkins plus FSB and Bear. Add differences since one travel time before issue, waiting for no future observation. Require a separate Wilkins-only panel if tributaries are missing."
+  ],
+  "measured": [
+    "Judge the complete route against holding and Wilkins alone through the main-stem transit. Require lower RMS and MAE in each supported period, no supported lead-group RMS loss above five percent, and nonnegative predictions. Check the first 12 hours separately."
+  ],
+  "results": [
+    "Adding Feather and Bear flows helped Verona in April and November, but worsened the first transit from May through October.",
+    "Against Wilkins alone, RMS fell from 31.75 to 14.60 m³/s in April and from 8.98 to 8.51 in November. Warm-season RMS rose from 5.63 to 7.76 across 10,748 pairs. Holding scored 6.28. The Feather alone accounted for nearly all of that loss.",
+    "Up to 67.37% higher RMS at short leads fails the timing test. Estimates and gaps were excluded, including 328 April readings at Verona."
+  ],
+  "limitations": [
+    "The old Gridley geometry represents the lower Feather only approximately. Unmeasured storage and diversions remain. Six-hour starts overlap and historical telemetry may have arrived later. No common provider issue was available."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_confluence_20261227/verona-tributary-arrival-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_confluence_20261227/README.md"
+    },
+    {
+      "label": "Joining the two reaches",
+      "path": "tools/validation/bay_confluence_20261227/network.py"
+    },
+    {
+      "label": "Matched station scores",
+      "path": "tools/validation/bay_confluence_20261227/assessment.py"
+    },
+    {
+      "label": "Lead bands and missing observations",
+      "path": "tools/validation/bay_confluence_20261227/assessment.json"
+    },
+    {
+      "label": "Offline verification",
+      "path": "tools/validation/bay_confluence_20261227/verify.py"
+    },
+    {
+      "label": "Historical gauge readings",
+      "path": "tools/validation/bay_confluence_20261227/junctionflow.npz"
+    },
+    {
+      "label": "Input clocks and receipts",
+      "path": "tools/validation/bay_confluence_20261227/junctionflow.json"
+    },
+    {
+      "label": "Archive reader",
+      "path": "tools/validation/bay_confluence_20261227/junctions.py"
+    },
+    {
+      "label": "Geometry comparison",
+      "path": "tools/validation/bay_confluence_20261227/sections.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject a year-round tributary correction. Investigate how the lower Feather attenuates quick changes."
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "freeport-outage-forecast-20261228",
+  "title": "What did the outage cost across the next fortnight?",
+  "date": "2026-12-28",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "summary": "Against later agreeing readings the trial cut daily RMS from 1.906 to 1.126 °C and day-14 error from 2.14 to 1.46.",
+  "question": "Does the indicated reading improve the daily estimates without moving the error onto other targets?",
+  "physics": "An abrupt starting disagreement can affect the whole forecast window.",
+  "prediction": "The error improvement depends on one previously identified event.",
+  "decision": "Retain as an offline diagnostic. Keep automatic switching disabled.",
+  "method": [
+    "Repeat all July 1 to November 19 daily 08 UTC issues from the continuity study. Compare the prior-only continuity estimate against latest and 25-hour mean. Match hourly values exactly. Require at least 18 per day against each of CDEC, USGS and the consensus of agreeing pairs. Include 14-day disjoint subset, week two, day 14 and both source orders. Compare coverage, RMS, bias, MAE and maximum supported lead loss."
+  ],
+  "measured": [
+    "Require lower overall, second-week and day-14 RMS and MAE than holding for the changed source and no lead-band or subset RMS increase over five percent for either initial source. Report any losses versus the 25-hour mean. Do not change the operational temperature source on a single episode."
+  ],
+  "results": [
+    "Against later agreeing readings the trial cut daily RMS from 1.906 to 1.126 °C and day-14 error from 2.14 to 1.46.",
+    "Only July 15 at 08 UTC changed. The same event also appears in the disjoint subset. USGS-start results were unchanged."
+  ],
+  "limitations": [
+    "A single known July episode changed one daily start. Independence and historical delivery of the measurements are unverified."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_outage_continuity_20261228/freeport-outage-forecast-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_outage_continuity_20261228/README.md"
+    },
+    {
+      "label": "Outage diagnostic",
+      "path": "tools/validation/bay_outage_continuity_20261228/outage.py"
+    },
+    {
+      "label": "Readings and daily comparisons",
+      "path": "tools/validation/bay_outage_continuity_20261228/outage.json"
+    },
+    {
+      "label": "Synthetic controls",
+      "path": "tools/validation/bay_outage_continuity_20261228/test_outage.py"
+    },
+    {
+      "label": "Reproduction",
+      "path": "tools/validation/bay_outage_continuity_20261228/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered on December 28 before testing this question."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Results checked on 28 December UTC. Retain as an offline diagnostic. Keep automatic switching disabled."
+    }
+  ]
+}

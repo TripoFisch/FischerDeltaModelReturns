@@ -1,0 +1,75 @@
+{
+  "id": "bridge-thermal-supply-20261227",
+  "title": "Does a tidal and daily temperature estimate help at either bridge depth?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "The two-depth temperature missed by 1.277 °C on average. Holding the latest pair missed by 0.868.",
+  "question": "Does adding the solar and tidal cycles improve on holding the water temperature fixed?",
+  "physics": "The weekly oscillations did little to capture cooling.",
+  "prediction": "Starting from a full day’s mean lost to the last reading across all four lead groups.",
+  "decision": "Reject this bridge temperature method.",
+  "method": [
+    "At USGS 11455780 use water temperature in °C at the two depths and their simultaneous mean. Use a trailing 25-hour average as control and last reading for persistence. Add M2 and the 24-hour solar cycle to the 25-hour mean after a joint fit of an intercept, linear trend and harmonics on seven days. Do not extrapolate the trend. Clip to the pre-issue range."
+  ],
+  "measured": [
+    "Judge the paired average, report each depth too. This is a local input trial. The Delta temperature setting actually uses a separate Martinez gauge."
+  ],
+  "results": [
+    "The two-depth temperature missed by 1.277 °C on average. Holding the latest pair missed by 0.868.",
+    "The average of the previous 25 hours missed by 1.274. Neither depth improved in absolute error."
+  ],
+  "limitations": [
+    "Only one historical event, with revised observations, overlapping starts and no matched competing forecast. Availability by issue time is unverified."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_section_20261227/bridge-thermal-supply-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_section_20261227/README.md"
+    },
+    {
+      "label": "Habitat (py)",
+      "path": "tools/validation/bay_section_20261227/habitat.py"
+    },
+    {
+      "label": "Habitat (json)",
+      "path": "tools/validation/bay_section_20261227/habitat.json"
+    },
+    {
+      "label": "Section Inputs (json)",
+      "path": "tools/validation/bay_section_20261227/section-inputs.json"
+    },
+    {
+      "label": "Section Inputs (npz)",
+      "path": "tools/validation/bay_section_20261227/section-inputs.npz"
+    },
+    {
+      "label": "Sources (py)",
+      "path": "tools/validation/bay_section_20261227/sources.py"
+    },
+    {
+      "label": "Verify (py)",
+      "path": "tools/validation/bay_section_20261227/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject this bridge temperature method."
+    }
+  ]
+}

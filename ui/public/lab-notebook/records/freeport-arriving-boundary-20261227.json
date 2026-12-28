@@ -1,0 +1,92 @@
+{
+  "id": "freeport-arriving-boundary-20261227",
+  "title": "What does a moving Sacramento inflow do inside the Delta?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "All three moving inflows improved on the supplied input at Freeport but lost to keeping the last complete 25-hour mean over this storm.",
+  "question": "Does replacing a constant future Freeport mean with delayed upstream changes improve observed discharge at channel 414?",
+  "physics": "The inputs preserve the earlier tidal block estimates and timed changes, then hold different flows at the boundary.",
+  "prediction": "The supplied inflow remained better early in the event. Keeping the final translated flow indefinitely ran high later.",
+  "decision": "Reject a full-period replacement of the Freeport boundary.",
+  "method": [
+    "Run the full 553-channel hydraulic solution for all three fixed inputs and compare with both recorded Sturgeon controls. Use USGS 11447650 as primary and CDEC FPT to check common measurements without counting them twice."
+  ],
+  "measured": [
+    "Check the timing and amount of added water and score the primary station over the full period and lead groups. Keep all original hours before issue exact."
+  ],
+  "results": [
+    "All three moving inflows improved on the supplied input at Freeport but lost to keeping the last complete 25-hour mean over this storm.",
+    "USGS RMS was 218.46 m³/s for original Sturgeon and DSM2, 152.91 for holding the raw gauge and 109.01 for the fixed mean. Verona, adding Fair Oaks and the full relay gave 113.98, 113.70 and 128.81 over 1,328 pairs.",
+    "The fixed mean had lower mean absolute error at 87.94 versus 101.43, 101.14 and 115.00. All 1,229 CDEC samples with simultaneous USGS records agreed."
+  ],
+  "limitations": [
+    "One previously studied storm with revised observations. Altering upstream flow breaks the equal-input comparison to DSM2. This test cannot demonstrate an issued forecast win."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_inlet_20261227/freeport-arriving-boundary-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_inlet_20261227/README.md"
+    },
+    {
+      "label": "Hydraulic replay",
+      "path": "tools/validation/bay_inlet_20261227/solve.py"
+    },
+    {
+      "label": "Measures and balances",
+      "path": "tools/validation/bay_inlet_20261227/response.py"
+    },
+    {
+      "label": "Full scores",
+      "path": "tools/validation/bay_inlet_20261227/response.json"
+    },
+    {
+      "label": "Offline checks",
+      "path": "tools/validation/bay_inlet_20261227/verify.py"
+    },
+    {
+      "label": "Verona receipt",
+      "path": "tools/validation/bay_inlet_20261227/inlet-verona.json"
+    },
+    {
+      "label": "Verona water samples",
+      "path": "tools/validation/bay_inlet_20261227/inlet-verona.npz"
+    },
+    {
+      "label": "American receipt",
+      "path": "tools/validation/bay_inlet_20261227/inlet-american.json"
+    },
+    {
+      "label": "American water samples",
+      "path": "tools/validation/bay_inlet_20261227/inlet-american.npz"
+    },
+    {
+      "label": "Combined receipt",
+      "path": "tools/validation/bay_inlet_20261227/inlet-combined.json"
+    },
+    {
+      "label": "Combined water samples",
+      "path": "tools/validation/bay_inlet_20261227/inlet-combined.npz"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject a full-period replacement of the Freeport boundary."
+    }
+  ]
+}

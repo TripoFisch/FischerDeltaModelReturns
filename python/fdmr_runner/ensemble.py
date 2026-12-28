@@ -127,7 +127,10 @@ def route_river(length: float, gauges: Sequence[RiverGauge], probes: Mapping[str
         )
         for name, e in probe_indices.items():
             k, downstream_weight, _ = place[e]
-            last = targets[-1] - (segment_total[k] - travel[e] if downstream_weight else 0)
+            # Above the first gauge the upstream sample is back-projected.
+            # Below the last gauge neither sample needs any future input.
+            lookahead = max(0.0, -travel[e], segment_total[k] - travel[e] if downstream_weight else 0.0)
+            last = targets[-1] - lookahead
             for t in targets[1:]:
                 if t > last:
                     break

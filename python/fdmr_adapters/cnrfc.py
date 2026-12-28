@@ -21,9 +21,9 @@ import csv
 import io
 import re
 import zipfile
-from pathlib import Path
 from calendar import timegm
 from collections.abc import Iterable
+from pathlib import Path
 from time import strptime
 
 from fdmr_store import Store, Value
@@ -34,6 +34,7 @@ from .units import KCFS, iso_utc
 BASE = "https://www.cnrfc.noaa.gov"
 INDEX = f"{BASE}/deterministicHourlyProductCSV.php"
 SOURCE = "cnrfc"
+MAX_GAP_S = 3600  # hourly product, never interpolate across a missing forecast hour
 
 
 def _get(url: str) -> bytes:
@@ -130,13 +131,35 @@ class CnrfcAdapter:
 FORECAST_WHO = "River Forecast Center {point}"
 
 
+def live_series(store: Store, point: str, now: int, end: int) -> list[Value]:
+    """Use one issue throughout. Pointwise upserts can leave older hours in gaps.
+
+    Each native file labels its samples with the issue in sortable UTC order.
+    Untagged stores remain readable only when no issued values are present.
+    """
+    rows = store.values(SOURCE, point, "discharge", now - 86_400, end)
+    tags = {v.qualifier for v in rows if v.qualifier}
+    if not tags:
+        return rows
+    for tag in sorted(tags, reverse=True):
+        if not re.fullmatch(r"[0-9]{10}", tag):
+            continue
+        try:
+            issued = issue_time(tag)
+        except ValueError:
+            continue
+        if issued <= now:
+            return [v for v in rows if v.qualifier == tag]
+    return []
+
+
 def river_forecast(store, spec: dict, site: str, now: int, end: int, hindcast: bool) -> list[tuple[int, float]] | None:
     """A River Forecast Center forecast at `spec["point"]`: live, the latest
     fetched, from a day before `now` to a day past `end`; in a hindcast, the
     issue that was in force at `now`, if it was archived beside the store
     (`spec["group"]`, archived_issue). One rule for every reach (#74)."""
     if not hindcast:
-        fv = store.values(SOURCE, spec["point"], "discharge", now - 86_400, end + 86_400)
+        fv = live_series(store, spec["point"], now, end + 86_400)
         return [(v.t, v.value) for v in fv] or None
     if store.folder is None or not spec.get("group"):
         return None
@@ -147,6 +170,11 @@ def river_forecast(store, spec: dict, site: str, now: int, end: int, hindcast: b
     return [(v.t, v.value) for v in got.get(spec["point"], [])] or None
 
 
-def forecast_issued(store, spec: dict, site: str, parameter: str) -> tuple[int, int] | None:
+def forecast_issued(store, spec: dict, site: str, parameter: str, *, now: int | None = None) -> tuple[int, int] | None:
     """The forecast in use's newest value and when it was fetched (Store.latest), at its point."""
-    return store.latest(SOURCE, spec["point"], "discharge")
+    if now is None:
+        return store.latest(SOURCE, spec["point"], "discharge")
+    rows = live_series(store, spec["point"], now, now + 16 * 86_400)
+    if not rows:
+        return None
+    return store.latest(SOURCE, spec["point"], "discharge", qualifier=rows[-1].qualifier)

@@ -1,0 +1,83 @@
+{
+  "id": "mallard-flow-phase-20261228",
+  "title": "When does salt change relative to the reported flow?",
+  "date": "2026-12-28",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "Mean salinity rose during positive reported flow and fell during negative flow. Too few individual hours agreed with that pattern to establish direction.",
+  "question": "Does First Mallard salt rise on the same reported flow sign at both nearby stations?",
+  "physics": "The salt change at one gauge cannot establish the instrument's orientation.",
+  "prediction": "The registered direction test failed.",
+  "decision": "Leave both the observation convention and solver flow unchanged.",
+  "method": [
+    "Take exactly consecutive hourly samples at the first branch on the common provisional USGS conductance, discharge and unflagged reserve salinity clock. Form signed concentration changes and the mean of endpoint reported flows. Separate positive and negative intervals with consistent signs at both ends, excluding slack crossings. Compare conditional changes, sign agreement and the 12.4206-hour phase offset relative to the tide of modeled channel 489 flow in the previously scored November 19 issue. Repeat the conditional statistics for the first and second week separately."
+  ],
+  "measured": [
+    "Report missing, crossing and near-zero change counts. Require 24 intervals in each sign in both weeks, and at least two thirds in a common change direction with opposite behavior on the other sign in both sensors. Never choose direction or change salts based on this association. No independent metadata or water balance means no orientation decision."
+  ],
+  "results": [
+    "Mean salinity rose during positive reported flow and fell during negative flow. Too few individual hours agreed with that pattern to establish direction.",
+    "Across 313 paired hours the reported discharge peak led model flow by 5.73 hours. During the first week conductivity rose and fell equally often on sustained positive flows."
+  ],
+  "limitations": [
+    "The USGS readings are provisional and lack confirmed historical delivery times. Shared instrumentation or processing is possible. Only one sufficiently long month overlaps USGS and the reserve."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_mallard_provisional_20261228/mallard-flow-phase-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_mallard_provisional_20261228/README.md"
+    },
+    {
+      "label": "Flagged series extraction",
+      "path": "tools/validation/bay_mallard_provisional_20261228/extract.py"
+    },
+    {
+      "label": "Provisional observations",
+      "path": "tools/validation/bay_mallard_provisional_20261228/provisional.npz"
+    },
+    {
+      "label": "Flags and hashes",
+      "path": "tools/validation/bay_mallard_provisional_20261228/provisional.json"
+    },
+    {
+      "label": "Reserve comparison",
+      "path": "tools/validation/bay_mallard_provisional_20261228/paired_rush.py"
+    },
+    {
+      "label": "Paired months",
+      "path": "tools/validation/bay_mallard_provisional_20261228/paired_rush.json"
+    },
+    {
+      "label": "Offline check",
+      "path": "tools/validation/bay_mallard_provisional_20261228/verify.py"
+    },
+    {
+      "label": "Flow association",
+      "path": "tools/validation/bay_mallard_provisional_20261228/flow_phase.py"
+    },
+    {
+      "label": "Direction and timing",
+      "path": "tools/validation/bay_mallard_provisional_20261228/flow_phase.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered on December 28 before testing this question."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Results checked on 28 December UTC. Leave both the observation convention and solver flow unchanged."
+    }
+  ]
+}

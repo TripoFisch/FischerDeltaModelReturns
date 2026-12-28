@@ -164,6 +164,32 @@ def stamp(t: str | int) -> int:
 # --- Check points --------------------------------------------------------------------------
 
 
+def _station_element(gauge, overlay, geometry) -> int | None:
+    """Find the observed station on this issue's river, independent of its survey.
+
+    An explicit station check may never quietly revert to the survey position.
+    Require one matching source and site and a nearby section of the right reach.
+    """
+    from fdmr_geo import nearest_on_line
+
+    from . import overlays
+    from .geometry import MAX_SNAP_M
+
+    sites = [s for s in overlay.get("stations", []) if s["site"] == gauge.site
+             and overlays.station_source(overlay, s) == gauge.source]
+    lines = geometry.get("lines") or []
+    if len(sites) != 1 or not lines or len(lines) != len(geometry["elements"]):
+        return None
+    station = sites[0]
+    if station.get("lon") is None or station.get("lat") is None:
+        return None
+    point = (station["lon"], station["lat"])
+    distance, element = min(((nearest_on_line(line, point)[2], i)
+                             for i, line in enumerate(lines) if len(line) >= 2),
+                            default=(float("inf"), None))
+    return element if distance <= MAX_SNAP_M else None
+
+
 def check_points(region_dir: Path, cdir: Path, index: dict, store: Store) -> list[dict]:
     """Where predictions can be checked, each {reach, source, site, parameter,
     field, element, name}: `field` is the published field (`flow` meaning the
@@ -201,9 +227,14 @@ def check_points(region_dir: Path, cdir: Path, index: dict, store: Store) -> lis
         x = at.get(g.site, at.get(g.usgs_site or ""))
         if x is None:
             continue
-        els = json.loads((cdir / "geometry" / f"{g.reach}.json").read_text(encoding="utf-8"))["elements"]
-        # A gauge below where the reach is drawn to (region.toml `drawn_to`, #187) is not on it.
-        k = next((i for i, e in enumerate(els) if e["start_m"] <= x < e["end_m"]), len(els) - 1 if abs(x - els[-1]["end_m"]) <= 1 else None)
+        geometry = json.loads((cdir / "geometry" / f"{g.reach}.json").read_text(encoding="utf-8"))
+        els = geometry["elements"]
+        if g.flow_check_at_station:
+            k = _station_element(g, ocfg, geometry)
+        else:
+            # A gauge below where the reach is drawn to (region.toml `drawn_to`, #187) is not on it.
+            k = next((i for i, e in enumerate(els) if e["start_m"] <= x < e["end_m"]),
+                     len(els) - 1 if abs(x - els[-1]["end_m"]) <= 1 else None)
         if k is not None:
             points.append({"reach": g.reach, "source": g.source, "site": g.site, "parameter": g.parameter,
                            "field": "flow", "element": k, "name": g.name})

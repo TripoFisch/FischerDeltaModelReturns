@@ -1,0 +1,155 @@
+{
+  "id": "miner-season-discharge-20261227",
+  "title": "Can bends in Miner Slough help Sutter in three other seasons?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "Three other windows reduced pooled Sutter RMS from 33.36 to 32.53 and 32.85 m³/s with bend resistance, but mean bias worsened in every window.",
+  "question": "Does the November improvement hold outside the storm across all three earlier windows?",
+  "physics": "Extra drag reduces the excessive tide and worsens the seasonal flow deficit.",
+  "prediction": "The November storm gain failed the September checks.",
+  "decision": "Reject the fixed Miner resistance addition.",
+  "method": [
+    "Compare Sutter and Steamboat, false upstream samples, fitted 12.4206-hour amplitudes and mean biases on the paired clocks against observed flow, original Sturgeon, DSM2 and held reading. Report unsupported station periods and aggregate errors over observations. Reuse the original bend law, fixed map checks, and fully recomputed initial hydraulic radii."
+  ],
+  "measured": [
+    "Require full RMS, MAE, absolute bias, false upstream counts and tide amplitude accuracy no worse in any supported event and pooled improvement at Sutter at both spacings. Both sloughs must satisfy the five percent RMS and five percentage point direction guard per supported band."
+  ],
+  "results": [
+    "Three other windows reduced pooled Sutter RMS from 33.36 to 32.53 and 32.85 m³/s with bend resistance, but mean bias worsened in every window.",
+    "DSM2 scored 33.22 and holding steady 31.16. The five-width trial reduced false upstream readings from 571 to 567. Both resolutions increased September error."
+  ],
+  "limitations": [
+    "Three conditional historical events, uneven gauge coverage and no verified real-time receipt sequence. The regional boundaries mix historical observations and other inputs."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_miner_seasons_20261227/miner-season-discharge-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_miner_seasons_20261227/README.md"
+    },
+    {
+      "label": "Seasonal replay",
+      "path": "tools/validation/bay_miner_seasons_20261227/trial.py"
+    },
+    {
+      "label": "Shared receipt checks",
+      "path": "tools/validation/bay_miner_seasons_20261227/salt_bends.py"
+    },
+    {
+      "label": "Offline verification",
+      "path": "tools/validation/bay_miner_seasons_20261227/verify.py"
+    },
+    {
+      "label": "Historical extraction",
+      "path": "tools/validation/bay_miner_seasons_20261227/sensors.py"
+    },
+    {
+      "label": "Sensor coverage",
+      "path": "tools/validation/bay_miner_seasons_20261227/seasonbend-sensors.json"
+    },
+    {
+      "label": "Measurement archive",
+      "path": "tools/validation/bay_miner_seasons_20261227/seasonbend-sensors.npz"
+    },
+    {
+      "label": "Flow comparisons",
+      "path": "tools/validation/bay_miner_seasons_20261227/seasonal_flow.py"
+    },
+    {
+      "label": "All flow scores",
+      "path": "tools/validation/bay_miner_seasons_20261227/seasonal_flow.json"
+    },
+    {
+      "label": "sep03 control receipt and salt",
+      "path": "tools/validation/bay_miner_seasons_20261227/seasonbend-sep03-control.json"
+    },
+    {
+      "label": "sep03 control water",
+      "path": "tools/validation/bay_miner_seasons_20261227/seasonbend-sep03-control.npz"
+    },
+    {
+      "label": "sep03 miner5 receipt and salt",
+      "path": "tools/validation/bay_miner_seasons_20261227/seasonbend-sep03-miner5.json"
+    },
+    {
+      "label": "sep03 miner5 water",
+      "path": "tools/validation/bay_miner_seasons_20261227/seasonbend-sep03-miner5.npz"
+    },
+    {
+      "label": "sep03 miner10 receipt and salt",
+      "path": "tools/validation/bay_miner_seasons_20261227/seasonbend-sep03-miner10.json"
+    },
+    {
+      "label": "sep03 miner10 water",
+      "path": "tools/validation/bay_miner_seasons_20261227/seasonbend-sep03-miner10.npz"
+    },
+    {
+      "label": "oct03 control receipt and salt",
+      "path": "tools/validation/bay_miner_seasons_20261227/seasonbend-oct03-control.json"
+    },
+    {
+      "label": "oct03 control water",
+      "path": "tools/validation/bay_miner_seasons_20261227/seasonbend-oct03-control.npz"
+    },
+    {
+      "label": "oct03 miner5 receipt and salt",
+      "path": "tools/validation/bay_miner_seasons_20261227/seasonbend-oct03-miner5.json"
+    },
+    {
+      "label": "oct03 miner5 water",
+      "path": "tools/validation/bay_miner_seasons_20261227/seasonbend-oct03-miner5.npz"
+    },
+    {
+      "label": "oct03 miner10 receipt and salt",
+      "path": "tools/validation/bay_miner_seasons_20261227/seasonbend-oct03-miner10.json"
+    },
+    {
+      "label": "oct03 miner10 water",
+      "path": "tools/validation/bay_miner_seasons_20261227/seasonbend-oct03-miner10.npz"
+    },
+    {
+      "label": "nov02 control receipt and salt",
+      "path": "tools/validation/bay_miner_seasons_20261227/seasonbend-nov02-control.json"
+    },
+    {
+      "label": "nov02 control water",
+      "path": "tools/validation/bay_miner_seasons_20261227/seasonbend-nov02-control.npz"
+    },
+    {
+      "label": "nov02 miner5 receipt and salt",
+      "path": "tools/validation/bay_miner_seasons_20261227/seasonbend-nov02-miner5.json"
+    },
+    {
+      "label": "nov02 miner5 water",
+      "path": "tools/validation/bay_miner_seasons_20261227/seasonbend-nov02-miner5.npz"
+    },
+    {
+      "label": "nov02 miner10 receipt and salt",
+      "path": "tools/validation/bay_miner_seasons_20261227/seasonbend-nov02-miner10.json"
+    },
+    {
+      "label": "nov02 miner10 water",
+      "path": "tools/validation/bay_miner_seasons_20261227/seasonbend-nov02-miner10.npz"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Results checked on 28 December UTC. Reject the fixed Miner resistance addition."
+    }
+  ]
+}

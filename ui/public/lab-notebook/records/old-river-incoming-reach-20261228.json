@@ -1,0 +1,120 @@
+{
+  "id": "old-river-incoming-reach-20261228",
+  "title": "Can a measured tidal excursion carry the Old River start into connected feeders?",
+  "date": "2026-12-28",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "summary": "Widening the salt update into reversing feeders reduced Bacon Island error by only 0.2%.",
+  "question": "Does replacing a sharp salt boundary with a flow-supported transition improve Old River without damaging the neighboring channels?",
+  "method": [
+    "Keep the current wet-cell inventory and change only the initial tracer in a connected feeder beyond an existing update. A sharp end to a correction can import the old concentration on the next tide. Use the largest uninterrupted volume flowing toward the junction during the preceding 25 hours. Taper the adjacent corrected end's increment linearly to zero over that volume in the feeder, capped at one channel. Require both flow directions during history. At shared ends average the incident corrected ends. At two corrected ends limit each taper to half the reach. Preserve clipping and all flow, mixing and geometry. No station multiplier, lead correction or tuning. Book additions and removals explicitly. No change to the pre-existing tapered approaches or their memory. Extend the 35-channel OH4 start only. Skip all other configured initialization footprints and approaches. The blind primary is Bacon Island. Guard Highway 4, Victoria Canal and the held sites."
+  ],
+  "measured": [
+    "Require a gain exceeding five percent in primary full-window RMS across all supported starts on their matched samples, better pooled MAE, no loss of primary full-window RMS in any supported event, no more than five percent harm at any supported site and band and no loss of prior hold victories. Require at least two distinct supported starts and 24 matched observations per site and band for decisions. Show smaller samples separately. Guard the other original verification stations. Even success only qualifies a candidate for independent follow-up without matching operational controls."
+  ],
+  "results": [
+    "There were 1,650 matched readings on two supported dates. Each improved slightly without a loss to the guard gauges. The pooled change failed the required 5% gain.",
+    "September RMS changed from 44.63 to 44.62 versus 41.36 for holding. November 19 changed from 171.22 to 170.80 versus 19.72."
+  ],
+  "limitations": [
+    "Highway 4 was unavailable for the October 3 and November 2 starts. Their controls remain visible. Neither counted as a successful update.",
+    "These are historical experiments with no matched DSM2 forecast. The early periods used observed boundary conditions. The November 19 archive is sparse and ends after 332 hours. Measurement times alone do not establish real-time availability."
+  ],
+  "reproduction": [
+    "Use the frozen plan and field report in tools/validation/bay_tidal_flux_20261228. The reports can be checked from the archived arrays with Python, NumPy and pytest. The full runs also require the private offline packages and matching compiled solver."
+  ],
+  "physics": "The inflow volume measured during the preceding tidal day limits the added reach. The tracer change was explicitly counted and water stayed identical.",
+  "prediction": "Bacon Island RMS fell from 84.02 to 83.85 µS/cm. Absolute error fell from 63.91 to 63.82. Holding the last reading still won on both starts.",
+  "decision": "Reject the wider Old River initialization. Nothing was deployed.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "no-gain",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before examining new results."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Completed on the research guest. Reject the wider Old River initialization."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_tidal_flux_20261228/old-river-incoming-reach-plan.md"
+    },
+    {
+      "label": "Field report and reproduction guide",
+      "path": "tools/validation/bay_tidal_flux_20261228/README.md"
+    },
+    {
+      "label": "Inputs, code and test receipts",
+      "path": "tools/validation/bay_tidal_flux_20261228/receipts.json"
+    },
+    {
+      "label": "test_tidal_flux.py",
+      "path": "tools/validation/bay_tidal_flux_20261228/test_tidal_flux.py"
+    },
+    {
+      "label": "warm.py",
+      "path": "tools/validation/bay_tidal_flux_20261228/warm.py"
+    },
+    {
+      "label": "ports.py",
+      "path": "tools/validation/bay_tidal_flux_20261228/ports.py"
+    },
+    {
+      "label": "replay.py",
+      "path": "tools/validation/bay_tidal_flux_20261228/replay.py"
+    },
+    {
+      "label": "tidal_feeder.py",
+      "path": "tools/validation/bay_tidal_flux_20261228/tidal_feeder.py"
+    },
+    {
+      "label": "extract.py",
+      "path": "tools/validation/bay_tidal_flux_20261228/extract.py"
+    },
+    {
+      "label": "score.py",
+      "path": "tools/validation/bay_tidal_flux_20261228/score.py"
+    },
+    {
+      "label": "Matched scores at every gauge and lead band",
+      "path": "tools/validation/bay_tidal_flux_20261228/scores.json"
+    },
+    {
+      "label": "nov02-river.json",
+      "path": "tools/validation/bay_tidal_flux_20261228/nov02-river.json"
+    },
+    {
+      "label": "nov02-river.npz",
+      "path": "tools/validation/bay_tidal_flux_20261228/nov02-river.npz"
+    },
+    {
+      "label": "nov19-river.json",
+      "path": "tools/validation/bay_tidal_flux_20261228/nov19-river.json"
+    },
+    {
+      "label": "nov19-river.npz",
+      "path": "tools/validation/bay_tidal_flux_20261228/nov19-river.npz"
+    },
+    {
+      "label": "oct03-river.json",
+      "path": "tools/validation/bay_tidal_flux_20261228/oct03-river.json"
+    },
+    {
+      "label": "oct03-river.npz",
+      "path": "tools/validation/bay_tidal_flux_20261228/oct03-river.npz"
+    },
+    {
+      "label": "sep03-river.json",
+      "path": "tools/validation/bay_tidal_flux_20261228/sep03-river.json"
+    },
+    {
+      "label": "sep03-river.npz",
+      "path": "tools/validation/bay_tidal_flux_20261228/sep03-river.npz"
+    }
+  ]
+}

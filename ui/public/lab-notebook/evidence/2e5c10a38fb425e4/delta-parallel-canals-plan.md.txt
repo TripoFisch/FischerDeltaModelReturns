@@ -1,0 +1,11 @@
+# Can a divided canal explain the Victoria Canal salinity error?
+
+Registered on December 28, 2026 UTC before inspecting the new calculations.
+
+Does resolving the two sides of the berm at Victoria Canal improve the monitored branch without harming nearby channels?
+
+Resolve the two channels visible in the Delta DEM at 228-230 through the original network. Use the existing end junctions, adding separate paths through the two intermediate drain nodes. Infer representative storage and wide-channel conveyance fractions at 1 m NAVD88 from perpendicular profiles. Repeat at 0 m as sensitivity. Split farm inputs and withdrawals by storage in the absence of branch-specific records. Preserve the original flow, volume and branchwise continuity with a common conveyance correction along the path. Compare the repaired control, a velocity-neutral split, split branches with full mixing at internal nodes and branches kept separate between outer junctions. Use the original station chainage. Score the southern side in the published monitoring plan as primary and the combined section as sensitivity. No tuning, no new salt or water sources. Check the separate paths as an end member, since an opening can be submerged.
+
+Check matched errors, hold and 25-hour mean on the same records as the other river tests. Require lower full-period RMSE at Victoria Canal on every eligible start, no other station over 1 percent worse, no negative or nonfinite values, and relative budget residual below 1 ppm. Require improvement beyond neutral splitting, robust to the vertical reference, validated path connectivity and monitoring location before recommending adoption. Treat ambiguous bed separation and unknown withdrawals as research limitations.
+
+Offline study of historical settings on the locally repaired solver. Use the four frozen 2026 historical dates, September 3, October 3 and November 2 (observed boundary conditions) and November 19 (sparse), at most 336 hours, the last 332 hours. Use the paired old-river and reserve-only controls in bay_tidal_flux_20261228. No current-forecast claim. No matching DSM2 forecasts for those periods. Do not open the protected data. Keep live settings unchanged. Dated external surveys for spatial context do not supply observed future states. Use no post-issue target readings for any candidate inputs.

@@ -1,0 +1,91 @@
+{
+  "id": "mallard-paired-tides-20261228",
+  "title": "Does the reserve see the same First Mallard salt pulse?",
+  "date": "2026-12-28",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "No unflagged USGS values survived the historical selection. The intended timing comparison had zero pairs.",
+  "question": "Can the nearby station verify the timing and direction of salinity changes independently of the discharge comparison?",
+  "physics": "Nearby instruments could reflect the same variability. Their independence is uncertain.",
+  "prediction": "The frozen rule cannot establish agreement.",
+  "decision": "Keep the empty comparison and examine provisional evidence separately.",
+  "method": [
+    "Require at least 72 exact hourly pairs spanning at least seven days per month. Use unflagged measurements and one exact observation per hour in each record. Separate conductivity and salinity units, use within-station standardized timing, no unverified salinity conversion. Compare First Mallard reserve to USGS and Second Mallard reserve to USGS on both pairwise and common clocks. Compare temperature separately when available."
+  ],
+  "measured": [
+    "Report paired correlations for values and first hourly differences on consecutive hours, 12.4206-hour amplitude and phase relative to USGS with linear trend and 23.9345-hour tide. Show spans and holes. Require positive aligned change correlation above 0.5 and absolute tidal phase disagreement below one hour across at least two supported months before suggesting the reserve as a timing check. No substitution or correction from apparent agreement."
+  ],
+  "results": [
+    "No unflagged USGS values survived the historical selection. The intended timing comparison had zero pairs.",
+    "The two reserve gauges had 1,247 and 1,257 exact hourly readings. USGS had 2,655 conductivity measurements, all marked provisional."
+  ],
+  "limitations": [
+    "The lines are schematic, widths are nominal and the overlay does not establish the meter's positive direction. Historical receipt times are incomplete."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_mallard_sensors_20261228/mallard-paired-tides-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_mallard_sensors_20261228/README.md"
+    },
+    {
+      "label": "Map extraction and projection",
+      "path": "tools/validation/bay_mallard_sensors_20261228/marsh_map.py"
+    },
+    {
+      "label": "Nearby channel lines",
+      "path": "tools/validation/bay_mallard_sensors_20261228/subset.json"
+    },
+    {
+      "label": "Distances and bearings",
+      "path": "tools/validation/bay_mallard_sensors_20261228/marsh_map.json"
+    },
+    {
+      "label": "Gauge extraction",
+      "path": "tools/validation/bay_mallard_sensors_20261228/rush.py"
+    },
+    {
+      "label": "Measurement flags",
+      "path": "tools/validation/bay_mallard_sensors_20261228/rushgauge.json"
+    },
+    {
+      "label": "Unflagged series",
+      "path": "tools/validation/bay_mallard_sensors_20261228/rushgauge.npz"
+    },
+    {
+      "label": "Offline verification",
+      "path": "tools/validation/bay_mallard_sensors_20261228/verify.py"
+    },
+    {
+      "label": "Timing analysis",
+      "path": "tools/validation/bay_mallard_sensors_20261228/salt_clock.py"
+    },
+    {
+      "label": "Monthly coverage",
+      "path": "tools/validation/bay_mallard_sensors_20261228/salt_clock.json"
+    },
+    {
+      "label": "Synthetic tests",
+      "path": "tools/validation/bay_mallard_sensors_20261228/test_salt_clock.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered on December 28 before testing this question."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Results checked on 28 December UTC. Keep the empty comparison and examine provisional evidence separately."
+    }
+  ]
+}

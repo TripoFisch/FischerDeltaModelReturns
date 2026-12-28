@@ -1,0 +1,103 @@
+{
+  "id": "sutter-wave-duration-20261227",
+  "title": "Will a finite flood wave help Sutter and Steamboat together?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "The relay lowered combined branch RMS from 132.97 under the mean and 126.67 under frozen inputs to 118.42 m³/s. Sutter lost ground against frozen inputs.",
+  "question": "Can the finite incoming hydrographs improve all three branches without harming Freeport or First Mallard?",
+  "physics": "Changing the river boundary improved the sum without resolving local flow direction.",
+  "prediction": "The joint branch and lead checks failed.",
+  "decision": "Keep the alternatives out of operational forecasts.",
+  "method": [
+    "Run all three alternatives through the hydraulic solver. Measure Sutter 379, Steamboat 383, Sacramento 421, their sum, Freeport 414 and First Mallard 489 on the exact historical station clock, requiring the two Freeport gauges to agree on common readings."
+  ],
+  "measured": [
+    "Require full-window RMS and MAE reductions separately at all three channels, their sum and USGS Freeport against both 25-hour mean and frozen terminal inflow. Require no supported band with RMS more than five percent worse or wrong sign more than five points worse, including First Mallard. Record losses against original and station persistence as well."
+  ],
+  "results": [
+    "The relay lowered combined branch RMS from 132.97 under the mean and 126.67 under frozen inputs to 118.42 m³/s. Sutter lost ground against frozen inputs.",
+    "Sutter RMS rose from 35.92 to 39.54. Holding the reading gave 21.54. Freeport fell from 113.70 to 94.03 but lost 27.07% on days 3–5. First Mallard still had 1,151 sign disagreements."
+  ],
+  "limitations": [
+    "These overlapping measurement-time starts lack verified receipt times. The transition time is assumed. Different river inputs preclude a claim against DSM2. The full hydraulic comparison covers one development storm."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_finite_wave_20261227/sutter-wave-duration-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_finite_wave_20261227/README.md"
+    },
+    {
+      "label": "Incoming wave calculation",
+      "path": "tools/validation/bay_finite_wave_20261227/finite.py"
+    },
+    {
+      "label": "Average discharge checks",
+      "path": "tools/validation/bay_finite_wave_20261227/blocks.py"
+    },
+    {
+      "label": "Across seasons",
+      "path": "tools/validation/bay_finite_wave_20261227/blocks.json"
+    },
+    {
+      "label": "Offline verification",
+      "path": "tools/validation/bay_finite_wave_20261227/verify.py"
+    },
+    {
+      "label": "Water solver experiment",
+      "path": "tools/validation/bay_finite_wave_20261227/solve.py"
+    },
+    {
+      "label": "Branch comparison",
+      "path": "tools/validation/bay_finite_wave_20261227/forecast.py"
+    },
+    {
+      "label": "Discharge and budget results",
+      "path": "tools/validation/bay_finite_wave_20261227/forecast.json"
+    },
+    {
+      "label": "Water run pulse.json",
+      "path": "tools/validation/bay_finite_wave_20261227/finite-pulse.json"
+    },
+    {
+      "label": "Water run pulse.npz",
+      "path": "tools/validation/bay_finite_wave_20261227/finite-pulse.npz"
+    },
+    {
+      "label": "Water run recent.json",
+      "path": "tools/validation/bay_finite_wave_20261227/finite-recent.json"
+    },
+    {
+      "label": "Water run recent.npz",
+      "path": "tools/validation/bay_finite_wave_20261227/finite-recent.npz"
+    },
+    {
+      "label": "Water run relay.json",
+      "path": "tools/validation/bay_finite_wave_20261227/finite-relay.json"
+    },
+    {
+      "label": "Water run relay.npz",
+      "path": "tools/validation/bay_finite_wave_20261227/finite-relay.npz"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep the alternatives out of operational forecasts."
+    }
+  ]
+}

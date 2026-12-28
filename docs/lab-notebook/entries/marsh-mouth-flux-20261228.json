@@ -1,0 +1,103 @@
+{
+  "id": "marsh-mouth-flux-20261228",
+  "title": "Which channel end supplies the salt at each Mallard branch?",
+  "date": "2026-12-28",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "Node 399 supplied about 87% of the water entering Second Mallard on both starts. It was the fresher supply on average.",
+  "question": "Do alternating inflows at the two ends carry different concentrations after the reserve start?",
+  "physics": "Both ends reversed. The separate water residual exceeded one part per million at Second Mallard.",
+  "prediction": "Sampling preserved the prior errors, including a loss against holding.",
+  "decision": "Use the supply path as a diagnostic. Keep water and tracer settings unchanged.",
+  "method": [
+    "Report incoming and outgoing water volumes and flow-weighted conductance at each end for each start in lead bands 0–48, 48–120, 120–240, 240 hours through end and overall. Report head versus tail separation and local EC-volume residual. No proxy from mean channel concentrations."
+  ],
+  "measured": [
+    "Accept a local accounting diagnosis only if the absolute cumulative residual remains below one part per million of the largest initial, final or through inventory, with both directions supported before comparing concentrations. Report one-sided and weak flows."
+  ],
+  "results": [
+    "Node 399 supplied about 87% of the water entering Second Mallard on both starts. It was the fresher supply on average.",
+    "During the first 48 hours on November 19 the direction of the salt difference reversed. Inflow from 399 was 2,285 µS/cm higher."
+  ],
+  "limitations": [
+    "Four retrospective replays on the two historical inputs. No verified operational receipt history or matching DSM2 at these stations. A local water budget reaches 3.57 parts per million even though tracer accounting closes."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_marsh_flux_20261228/marsh-mouth-flux-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_marsh_flux_20261228/README.md"
+    },
+    {
+      "label": "End flux monitor",
+      "path": "tools/validation/bay_marsh_flux_20261228/track.py"
+    },
+    {
+      "label": "Water and salt accounting",
+      "path": "tools/validation/bay_marsh_flux_20261228/balance.py"
+    },
+    {
+      "label": "Lead scores and budgets",
+      "path": "tools/validation/bay_marsh_flux_20261228/balance.json"
+    },
+    {
+      "label": "Tests",
+      "path": "tools/validation/bay_marsh_flux_20261228/test_flux.py"
+    },
+    {
+      "label": "Verification",
+      "path": "tools/validation/bay_marsh_flux_20261228/verify.py"
+    },
+    {
+      "label": "flux-nov02-double json",
+      "path": "tools/validation/bay_marsh_flux_20261228/flux-nov02-double.json"
+    },
+    {
+      "label": "flux-nov02-double npz",
+      "path": "tools/validation/bay_marsh_flux_20261228/flux-nov02-double.npz"
+    },
+    {
+      "label": "flux-nov02-reserve json",
+      "path": "tools/validation/bay_marsh_flux_20261228/flux-nov02-reserve.json"
+    },
+    {
+      "label": "flux-nov02-reserve npz",
+      "path": "tools/validation/bay_marsh_flux_20261228/flux-nov02-reserve.npz"
+    },
+    {
+      "label": "flux-nov19-double json",
+      "path": "tools/validation/bay_marsh_flux_20261228/flux-nov19-double.json"
+    },
+    {
+      "label": "flux-nov19-double npz",
+      "path": "tools/validation/bay_marsh_flux_20261228/flux-nov19-double.npz"
+    },
+    {
+      "label": "flux-nov19-reserve json",
+      "path": "tools/validation/bay_marsh_flux_20261228/flux-nov19-reserve.json"
+    },
+    {
+      "label": "flux-nov19-reserve npz",
+      "path": "tools/validation/bay_marsh_flux_20261228/flux-nov19-reserve.npz"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered on December 28 before testing this question."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Results checked on 28 December UTC. Use the supply path as a diagnostic. Keep water and tracer settings unchanged."
+    }
+  ]
+}

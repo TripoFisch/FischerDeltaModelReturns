@@ -11,13 +11,12 @@ Two ways, in this order:
   reservoir's storage now (CDEC), its top of conservation (ref:usace_fcr; the US Army Corps
   of Engineers' daily report: the most it may hold, the rest kept for
   floods; held at the latest day's value) and its forecast inflow (the River
-  Forecast Center), storage is stepped on with today's release. Once it would
-  reach the top of conservation, the release must rise to at least the
-  inflow, as the rule requires (no more water may be stored). The rise over
-  today's release is added to the gauge below; until then the release is
-  held. Encroached space is not evacuated faster than inflow: how fast an
-  operator draws it down is set by its Water Control Manual and channel
-  capacities, not modelled here.
+  Forecast Center), advance storage from the issue time. Pass only the
+  excess during a step that fills the pool. Once full, pass all inflow
+  above today's release. Add the increase to the downstream gauge.
+  A drop in inflow can reopen space. Keep any initial excess until this
+  happens, since operator drawdown schedules are unavailable. Stop the
+  calculation at the first missing inflow and hold the last release.
 
 Either way the gauge's release never falls below today's (the rule only ever
 forces releases up), and how it was made is recorded for the cycle's
@@ -27,7 +26,6 @@ assumptions.
 from __future__ import annotations
 
 import numpy as np
-
 from fdmr_adapters import cnrfc
 from fdmr_store import Store
 
@@ -41,10 +39,12 @@ STORAGE_AGE_DAYS = 2  # the reservoir's storage, reported hourly or daily, still
 
 
 def _forecast_grid(store: Store, point: str, t0: int, step: int, n: int, now: int) -> np.ndarray | None:
-    fv = store.values(cnrfc.SOURCE, point, "discharge", now - DAY, t0 + (n + 1) * step)
+    # Include the next hourly value for a final partial hour on the river grid.
+    end = t0 + (n - 1) * step
+    fv = cnrfc.live_series(store, point, now, end + cnrfc.MAX_GAP_S + 1)
     if not fv:
         return None
-    return np.array([np.nan if v is None else v for v in on_grid([(v.t, v.value) for v in fv], t0, step, n)], dtype=float)
+    return np.array([np.nan if v is None else v for v in on_grid([(v.t, v.value) for v in fv], t0, step, n, cnrfc.MAX_GAP_S)], dtype=float)
 
 
 def rule_forecast(store: Store, rule: dict, gauge_now: float, t0: int, step: int, n: int, i_now: int, now: int) -> tuple[list | None, dict]:
@@ -76,23 +76,32 @@ def rule_forecast(store: Store, rule: dict, gauge_now: float, t0: int, step: int
     r0 = release.value
     space0 = toc.value - s
     least = space0
-    reached_at = None
-    for i in range(i_now, n):
-        q_in = inflow[i] if np.isfinite(inflow[i]) else None
-        if q_in is None:
-            out[i] = None
-            continue
-        r = max(r0, q_in) if s >= toc.value else r0
-        s = min(s + (q_in - r) * step, toc.value) if s >= toc.value else s + (q_in - r) * step
+    reached_at = now if space0 <= 0 else None
+    # Storage is known at issue. Each subsequent release is the mean over
+    # the interval ending at i. Anchor the issue to the measured river so
+    # the standard forecast join cannot subtract a second offset.
+    out[i_now] = gauge_now
+    for i in range(i_now + 1, n):
+        if not np.isfinite(inflow[i]):
+            break  # Storage after a gap cannot be reconstructed from later inflows.
+        net = float(inflow[i]) - r0
+        room = max(0.0, toc.value - s)
+        retained = min(net * step, room)
+        if reached_at is None and net > 0 and net * step >= room:
+            reached_at = round(t0 + (i - 1) * step + room / net)
+        # Pass just the excess on the crossing step. Existing encroachment
+        # remains until a lower inflow actually creates space.
+        extra = (net * step - retained) / step
+        s += retained
         least = min(least, toc.value - s)
-        if s >= toc.value and reached_at is None:
-            reached_at = int(t0 + i * step)
-        out[i] = gauge_now + (r - r0)
+        out[i] = gauge_now + extra
+    if i_now + 1 >= n or out[i_now + 1] is None:
+        return None, {"how": "held: no continuous forecast inflow from the start of the flood-control rule"}
     ends = max((i for i in range(i_now, n) if out[i] is not None), default=None)
     rec = {"how": ("flood-control rule: storage reaches its top of conservation, so the release rises to at least the inflow"
-                   if reached_at else "flood-control rule: storage stays below its top of conservation over the inflow forecast, so the release is held"),
+                   if reached_at is not None else "flood-control rule: storage stays below its top of conservation over the inflow forecast, so the release is held"),
            "reservoir": site, "flood_space_m3": round(space0), "least_flood_space_m3": round(least),
            "inflow_forecast": rule["inflow"]["point"], "top_of_conservation_from": toc.t,
-           **({"reaches_top_at": reached_at} if reached_at else {}),
+           **({"reaches_top_at": reached_at} if reached_at is not None else {}),
            **({"forecast_ends": int(t0 + ends * step)} if ends is not None else {})}
     return out, rec

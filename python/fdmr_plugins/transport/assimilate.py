@@ -207,6 +207,14 @@ def snapshot(tr: Transport) -> Transport:
         setattr(out, name, [values.copy() for values in getattr(tr, name)])
     if hasattr(tr, "node_concentration_time"):
         out.node_concentration_time = tr.node_concentration_time.copy()
+    # A second forecast must start with the saved tide, even if another
+    # branch has already exchanged water at the mouth. Share only geometry.
+    if getattr(tr, "tidal_return", None) is not None:
+        out.tidal_return = copy.copy(tr.tidal_return)
+        out.tidal_return.edge = tr.tidal_return.edge.copy()
+    if getattr(tr, "split", None) is not None:
+        # Ports and cells are immutable. Activity counters belong to each run.
+        out.split = copy.copy(tr.split)
     if getattr(tr, "_land_restart", None) is not None:
         out._land_restart = tr._land_restart.copy()
     return out

@@ -1,0 +1,13 @@
+# Is the saved channel-end series the same simulation as the December trial?
+
+Registered December 27, 2026 UTC before this local test on the dedicated research guest and workstation. Control is Sturgeon 2.1.2 at `511623e1969e0cfd3aa880995c5d1310c82f4379` plus the earlier local watershed repairs, including the local station check, one-issue reader corrected pool accounting, signed wave travel and the complete mean hold. Source and input hashes accompany the results.
+
+Can we attach the recently located water levels to the original flow trial without mixing releases or clocks?
+
+Confirm site identifiers, units and elevation definition against the water field writer. Require sorted unique timestamps, no interpolation, use 379 and 383 only and original times inside the later December window. Compare the mean of both end flows to each archived reference and Sturgeon trial on every common timestamp. Check measured discharge at the same times against the earlier sensor extraction. Record all missing support.
+
+Require known units, at least 288 pairs spanning 72 hours, identical clocks on the common window and no model discharge differences above 1e-5 m³/s before treating this as the original trial. Otherwise label the publication separately. Stop on clock or observation identity failure.
+
+Use only the paired December 15–25, 2026 UTC observations already exposed by bay_fork_stage_20261227, thirtieth and thirtyfirst water-trials, and amber30/sutter-ends.zip identified in bay_sutter_levels_20261227. No external or future data. Archive generated from 20261227T0415Z channel fields at the common root and versions/ours. The label ref identifies the root, and does not independently prove a specific provider. Do not call it DSM2 unless independently confirmed by metadata or identical flow throughout the matched window. Observations are a historical reconstruction. This later publication is a distinct hindcast unless each time, endpoint-derived mean and site exactly matches the trial to the published precision 1e-5 m³/s. Never substitute its levels into a different case. No forecast claims or promotion on one historical case. Report discrepancies and do not use unknown fields. Store raw compressed numeric arrays only for the supported channels and dates. Keep output and hashes isolated.
+
+No online edits, no change to issued predictions, no opening protected forward tests. Use existing published evidence and local copies only. Record failures and limits. Stop on a mismatch in source, units, timestamps or coverage. No production promotion from a diagnostic or a synthetic check.

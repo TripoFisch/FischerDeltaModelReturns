@@ -465,6 +465,9 @@ fn structure(devices: Vec<DeviceSpec>, settings: i64) -> Structure {
     }
 }
 
+// Duration, both end flows per channel, and element summary at an accepted substep.
+type FlowPart = (f64, Vec<f64>, Vec<f64>);
+
 /// A network built from its specs, its state, and its forcing's series,
 /// stepped one step at a time.
 struct Run {
@@ -484,6 +487,7 @@ struct Run {
     before: Option<Forcing>,
     /// Steps that needed parts.
     in_parts: usize,
+    flow_parts: Vec<FlowPart>,
     max_dz: f64,
     threads: usize,
 }
@@ -716,6 +720,7 @@ impl Run {
             next: 0,
             before: None,
             in_parts: 0,
+            flow_parts: Vec::new(),
             max_dz: 0.0,
             threads: 1,
         })
@@ -758,9 +763,12 @@ impl Run {
                 .ok_or_else(|| err(format!("no node {n}")))? += v;
         }
         let before = self.before.take().unwrap_or_else(|| f.clone());
-        let (taken, _) = self
-            .net
-            .step_adaptive_fast(
+        let parts = &mut self.flow_parts;
+        parts.clear();
+        let dt = self.dt;
+        let net = &self.net;
+        let (taken, _) = net
+            .step_adaptive_fast_observed(
                 &mut self.state,
                 &mut self.ws,
                 self.dt,
@@ -770,6 +778,12 @@ impl Run {
                 HALVINGS,
                 self.max_dz,
                 self.threads,
+                &mut |seconds, end| {
+                    if seconds < dt {
+                        let q = end.q.iter().flat_map(|c| [c[0], c[c.len() - 1]]).collect();
+                        parts.push((seconds, q, net.element_summary(end)));
+                    }
+                },
             )
             .map_err(|e| err(format!("step {i}: {e}")))?;
         if taken > 1 {
@@ -1830,6 +1844,7 @@ impl SaintVenant {
         self.run.before = b;
         self.run.next = n;
         self.run.in_parts = p;
+        self.run.flow_parts.clear();
         Ok(())
     }
 
@@ -1850,6 +1865,13 @@ impl SaintVenant {
         inflow: Vec<(usize, f64)>,
     ) -> PyResult<usize> {
         self.run.step(&params, &inflow)
+    }
+
+    /// Accepted substeps of the last successful divided step, or an empty
+    /// list after an ordinary step or restore. Each row contains seconds,
+    /// end flows and element values in `end_flows()` and `elements()` order.
+    fn flow_parts(&self) -> Vec<FlowPart> {
+        self.run.flow_parts.clone()
     }
 
     /// Steps taken so far.

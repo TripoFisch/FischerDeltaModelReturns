@@ -1,0 +1,239 @@
+{
+  "when_utc": "2026-12-28",
+  "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+  "dependencies": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "rasterio": "1.5.2",
+    "shapely": "2.2.0",
+    "pyproj": "3.8.0",
+    "PIL": "13.0.0",
+    "h5py": "3.16.0",
+    "pytest": "9.2.0"
+  },
+  "datasets": {
+    "t11.tif": {
+      "url": "https://data.cnra.ca.gov/dataset/f902e012-7d8d-429c-8a1a-2bf5b4312532/resource/55d469b0-a073-4839-8b94-368dc5b6d4af/download/dem_north_delta_2m_20201130.zip",
+      "zip_sha": "285f7357b34cdb5e74a93432dcae8c2cec4447ceeafb6ecf87847bb486f88fe9",
+      "sha256": "13925930ac7b12ea4cfdce1d1aad93a209dc542f50a3336a2a5dfe7ae3021106"
+    },
+    "t19.tif": {
+      "url": "https://data.cnra.ca.gov/dataset/f902e012-7d8d-429c-8a1a-2bf5b4312532/resource/b7cbf9e7-253d-4085-94f2-465faa7b6aaa/download/dem_montezuma_sl_2m_20210831.zip",
+      "zip_sha": "9680600f76f4125eb1f4880e1486f3e919cdb5638508d409a4f5d0a5909c39b4",
+      "sha256": "43fcc164f6abcc0921877e99629dd5624b27bc8f673ebc5150975217cb8e3079"
+    },
+    "t20.tif": {
+      "url": "https://data.cnra.ca.gov/dataset/f902e012-7d8d-429c-8a1a-2bf5b4312532/resource/75d279f6-1f1a-434b-b79d-5b26c3566d8e/download/dem_omr_sjr_2m_20200625.zip",
+      "zip_sha": "cd7918e9bd2e19cb4d6e8b86d4a1789ba11ba095afba49db03e644418c908aec",
+      "sha256": "d55b6d6ee9e3621eeb6c72f5889995588f2e867da26b520d797dd3832839ee8c"
+    },
+    "grid.tif": {
+      "url": "https://data.cnra.ca.gov/dataset/f902e012-7d8d-429c-8a1a-2bf5b4312532/resource/d10040a8-4880-4f0e-90e7-86f57556bd9d/download/dem_delta_10m_20250312.zip",
+      "zip_sha": "6cdda568e4d5ecd7d42d3c425a1e108fe487417eb8ca6b13319e967df3c7d06a",
+      "sha256": "472d144e728cc990112827af816c11ae41f986343beecf7921aeb253d8fbc408"
+    },
+    "solano.tif": {
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/CA_SolanoCounty_A23/TIFF/USGS_1M_10_x58y423_CA_SolanoCounty_A23.tif",
+      "sha256": "961ce29b3e21b4fb9a884de963229c09ab1bef6aa284998deab5f6a7b17928f2"
+    },
+    "extract.zip": {
+      "source": "See bay_channel_shapes_20261228, same geometry archive.",
+      "sha256": "f6688061a9652f22e9724947c50f14d38b72a279355635c71a6ad5d2491c406b"
+    }
+  },
+  "inputs": {
+    "input/study.tar": "275d3f1e25b8c425829ff9684c1eb5f6a6f4a36c69625b4e631da5ebb8b42c39",
+    "input/code.tar": "839ce58035c7c5d9e7c43c059a3e305f187504984f8a5d0b67a43abc20cc5829",
+    "native/fdmr_py.so": "9cda9f2108ea6126aee7da22ddaec8d97d08677871024d743bb9a403629d486c",
+    "src/Cargo.lock": "a82b9cbec0a57078d7ed6ce8f73eb31d51e4cd6768edd8b21602e7caf41899ab",
+    "sep03": {
+      "water": {
+        "basin_flow": [
+          "5c6d334556b6d7fda27c27919dc869f714b5293c3c3c05ca93f0a9ddabcbd460",
+          "ca578b92aca61eeeb942ecae28fb0053929037e544a87027a7ccc4ebe0d8dbee"
+        ],
+        "basin_volume": [
+          "7f65900b9dc37ada3a2ef6aa1c2b9070159081e8183af15fc44f9ce2d6a81ed4",
+          "f01b3113f0801dbb45803825d949764914889ce1fa6f139ab07023d8b7602e01"
+        ],
+        "flow": "ad336a16b42ed74c0e2225b1e343f3255d3b2f236f92ae2bb2b15acdbcaac855",
+        "opening_flow": "abab9217cd149df9fdc77c15379f6e73e94af158d2fbd75239318416cf884e6a",
+        "pool_volume": "9c82e4682ec182e87d0d677c3bcd7b088a5501ad0876bebdcfd249ef7f94b4cb",
+        "qext": "ccd84c1104c617f32cc57c39446d08f0fdc53aa8eabe4fa5b67757172bf507eb",
+        "volume": "49958cd38cf1ed5b94463c870e0ac72616f398b08a67393699d14520d84dea5b"
+      },
+      "restart": "82cd6bb7f505cf0c183519eeecaef0f74dd76701dc28ac3b550e95b68d70c0b1",
+      "statefile": "743740c3c4a14165087a2e45b4ccaea10b92cd17fe21ae65dc8925db1c5dc55c"
+    },
+    "oct03": {
+      "water": {
+        "basin_flow": [
+          "5c6d334556b6d7fda27c27919dc869f714b5293c3c3c05ca93f0a9ddabcbd460",
+          "ca578b92aca61eeeb942ecae28fb0053929037e544a87027a7ccc4ebe0d8dbee"
+        ],
+        "basin_volume": [
+          "7f65900b9dc37ada3a2ef6aa1c2b9070159081e8183af15fc44f9ce2d6a81ed4",
+          "f01b3113f0801dbb45803825d949764914889ce1fa6f139ab07023d8b7602e01"
+        ],
+        "flow": "88026d9dd6902c0b81d7910b668f9365d82c8eba3e86b1429bae2eee1a470bbe",
+        "opening_flow": "91a46e93764cf14ac0193ab84a0852984d5172947846ddf67170e0a79845e3f8",
+        "pool_volume": "c61ee1c10342e17046dfde0ee5068959683cf33e0acc450af5ee60388633f76a",
+        "qext": "2554ae81be5892c88f977eeebdd151704c3fe9f15c35ed865f91b735312d0a9e",
+        "volume": "fa38a747a424c2645289119045c0425255f2cf04a2a8de77089d0d2718658d1f"
+      },
+      "restart": "90879a945d15df238f31eeac1fcdfb572c30fe2e803e4c181e6b7c67eb085ab8",
+      "statefile": "232c68716d21e821de934bb2d1854dfec4b0f388fc020496241c9dfe728538d1"
+    },
+    "nov02": {
+      "water": {
+        "basin_flow": [
+          "5c6d334556b6d7fda27c27919dc869f714b5293c3c3c05ca93f0a9ddabcbd460",
+          "ca578b92aca61eeeb942ecae28fb0053929037e544a87027a7ccc4ebe0d8dbee"
+        ],
+        "basin_volume": [
+          "7f65900b9dc37ada3a2ef6aa1c2b9070159081e8183af15fc44f9ce2d6a81ed4",
+          "f01b3113f0801dbb45803825d949764914889ce1fa6f139ab07023d8b7602e01"
+        ],
+        "flow": "d6cc169cb350a0328fe1e07c6ff07af651e3fd455b2b675d0fc3040eaadf7abd",
+        "opening_flow": "96c863cf3a41ea8263f56b1440c9a2e36d928f66dc21b29d3d841a2b31b596c1",
+        "pool_volume": "2cd3de7db3ec35eb38caebd629f5f4912cdc22943f94874f857c184d2188cb91",
+        "qext": "7fa4e7862a78b83a3e985036071923732f72ffb0331866dd424d40f2bff52dbf",
+        "volume": "ecd3ac6469b0871acc9bbe70830d07ff156049102b00401946f0fb714483a6ab"
+      },
+      "restart": "a8829b4e85534c805a894279cfccf464d2d14e1ac1070c33d8b667bc0b9e8f0a",
+      "statefile": "3bab3c3fe18df1b885202254340e6355ea107fa8accce016122c96f4e20a2f43"
+    },
+    "nov19": {
+      "water": {
+        "basin_flow": [
+          "5c6d334556b6d7fda27c27919dc869f714b5293c3c3c05ca93f0a9ddabcbd460",
+          "ca578b92aca61eeeb942ecae28fb0053929037e544a87027a7ccc4ebe0d8dbee"
+        ],
+        "basin_volume": [
+          "7f65900b9dc37ada3a2ef6aa1c2b9070159081e8183af15fc44f9ce2d6a81ed4",
+          "f01b3113f0801dbb45803825d949764914889ce1fa6f139ab07023d8b7602e01"
+        ],
+        "flow": "7c46c57100d7eacc84debb0b16c54c12099336db7de2dd7e14a2c7b4088dff7e",
+        "opening_flow": "63e8b1e5e317d86b61ae6bf3bc1891d6f5cf3228c49506943cae04e25f550e22",
+        "pool_volume": "956262f9867080384574002d4b2fcfedfadccf3c56ea4e5386147e22f95414b4",
+        "qext": "269a10d99b754c9d4a09fb52cc0191831527be0d22641ee4d1177d93c6143bd5",
+        "volume": "8e6dad49a92c020d2dc850ab48e0e200bd02bad13944f29cf6893b138948119d"
+      },
+      "restart": "a99dc63fd7dcf9a619dbd234e2451533172bdc7287460356863949d7e494ebbd",
+      "statefile": "3202b9f0bf764a677382091f6a7bf244697e0e39740ae5bc096ae07af788956b"
+    },
+    "frozen-20261204": "8984f98b26ec424b139b47cc23db3db5671a54d2d238b6a55eb5cb676a98a7dd",
+    "nov19-frozen": "2460462eefff785752b40921a5aad86901ff680839238d56c0a8a725ea8e995d",
+    "dependencies": {
+      "bay_tidal_flux_20261228/adaptive.py": "e77dc96382fa21a425740bb15c0d8dd77dddd28fbaa0d81f1315fda8ba0932b9",
+      "bay_tidal_flux_20261228/arrival.py": "7ddc820292c8d3f0f246f8d267f44a73a08ac822fd75907b7ce7ebfa4912079d",
+      "bay_tidal_flux_20261228/budget.py": "e0c2436b5d3246b8831ce0fc589b34775c978c6493c752de13de3eecc1662cfd",
+      "bay_tidal_flux_20261228/early.py": "3c3f5be2a412aa061e56b5d11f600877e80b05d2c5b5ae51132a2a13c45876df",
+      "bay_tidal_flux_20261228/extract.py": "14a5638ff5a687d612906a1827164b3decabbc62ff820abcf91fff4ef0a40a92",
+      "bay_tidal_flux_20261228/follow.py": "ec188bd601733ef06150d8ce99baad4446e75266d1a1cca7c52556029be1e54a",
+      "bay_tidal_flux_20261228/isolate.py": "396e7a2b00059f48ba9f36bc0bdab10c23f132d21aa915f2e170798583eab99e",
+      "bay_tidal_flux_20261228/judge.py": "7062dcb0efd58c51979b40c87675c75d23f44f315c6d6f578415b76c4603b4f8",
+      "bay_tidal_flux_20261228/ports.py": "64d6477d69222a97e6f64a1f512a5e63e67b78907bb900277bcf5f6a5f82d7d1",
+      "bay_tidal_flux_20261228/precision.py": "7671581bb6a50453a99559483d2ee64ba6976052f193bb6fabeba20024309383",
+      "bay_tidal_flux_20261228/replay.py": "9ef60e29e3b0df36ea4a5ccf93f0b1609335cbae6c8dbee816a7975e91df959e",
+      "bay_tidal_flux_20261228/score.py": "bdffa0a15d34c0ee41d9ac84053fd5c404d9eabf8ecd5fac2617805d9e83dcc1",
+      "bay_tidal_flux_20261228/stations_report.py": "6b1a92f6280cac6b9c0a559228a8f0edd12bcf74745c75ecb367ff187a68bf29",
+      "bay_tidal_flux_20261228/test_tidal_flux.py": "35b3bb31b60af61b218210ed27e2362b0c8b8d7425f24ebd7389588b8f21e4f3",
+      "bay_tidal_flux_20261228/tidal_feeder.py": "fcb5bffec2c72f755dac376ffcbb757664374e7811421ced8c34d588ab094d28",
+      "bay_tidal_flux_20261228/warm.py": "0079ac80a34c8640b250507e9d2c674d15cbb8090f532e81f6e2dd0bfb1897f1",
+      "bay_channel_shapes_20261228/atlas.py": "57b866ff58bff1e9030d32991a8b33750b809ef84f8f4c8e2cc0bcc4d388a6ce",
+      "bay_channel_shapes_20261228/check_shapes.py": "79f41504de636362d64474b6eaa66807759caa165d8d4d00f87f307f5858dbdf",
+      "bay_channel_shapes_20261228/forks.py": "7e0ec370376386ab5318ff427e3f8e0d281c339a1e608ef93fb670b0b1376a63",
+      "bay_channel_shapes_20261228/group_limiter.py": "305a7b61e70a6bb3948cdf3c25669220ac510d28e455027f1f75fd62c9841de0",
+      "bay_channel_shapes_20261228/lanes.py": "a1a080bb8642bca6c91e3f8b1e2eb796095b6d6fc0cac4a9924c365ca22d5328",
+      "bay_channel_shapes_20261228/parallel.py": "fa0a778ed0231a2d1689a1b136c2e29c88a23c5896ca27a8b6a5c899a3e59e81",
+      "bay_channel_shapes_20261228/parallel_survey.py": "ea43ad126bcb70780fa615ede5aeefaf403e9dc9727cbb48804d4740161abea4",
+      "bay_channel_shapes_20261228/rebuild.py": "e1b71b8e5bd83247d7a8d41b5deb932620a21969cc5b4f57b8c798af1c6cfa6a",
+      "bay_channel_shapes_20261228/report.py": "f5a4dbdfbddfef78811b76b7bfe382efc48d37c67b049483f3bb8416cb1d1a4d",
+      "bay_channel_shapes_20261228/run_grouped.py": "1a08b20fd2113517b6bec6f9c056984e2afb60a882851a46048abc54b72b501c",
+      "bay_channel_shapes_20261228/run_parallel.py": "575adfd742a2d0b316ac5525b3272c813b639ac2a2b3d25ceba5dbc673bfa445",
+      "bay_channel_shapes_20261228/run_reach.py": "8a5ca8032867213b65815e8cfe02d3ab01313253f9e37966083ab90a21a7dc59",
+      "bay_channel_shapes_20261228/survey.py": "2b163c9df9187cdb125d695117dde1b490a2c000bf0594c164caaa807016fda7",
+      "bay_channel_shapes_20261228/test_channel_shapes.py": "147a274618ded5004b5ed4a6d77d8675d64b7a6c653db31f07df6359a5048b11",
+      "bay_november_20261227/water.npz": "92ffea610a8dfd9bf655193d522fa36028bdf47f7bf97535fdb7244972d2af9e",
+      "bay_clock_20261227/history.csv": "4b22d3bdae34c3d0d4f232fb99fb2d90461d2354b164bf3609cfe93db6ac8bfc",
+      "bay_fork_water_20261227/forkcase-original.npz": "e767585eeb58e5b9f6ddfe410715ade2a93784e5cbdd11c0c01f7fc04619fe08"
+    }
+  },
+  "verification": {
+    "replays": 52,
+    "duplicate_replays": "All gauge predictions, supply matrices, staggered diagnostics and bank or junction traces reproduced exactly in a second run.",
+    "repeat_batches": [
+      "sep03-river identical",
+      "oct03-river identical",
+      "nov02-river identical",
+      "nov19-river identical",
+      "nov02-marsh identical",
+      "nov19-marsh identical"
+    ],
+    "maximum_relative_residual": 3.801335095726817e-08,
+    "max_bank_exchange_error": 6.42468523717999e-16,
+    "steady_2d": 32,
+    "with_and_without_draw_2d": 48,
+    "varying_2d": 8,
+    "forcing": "Same historical baseline as bay_channel_shapes_20261228. No future gauge data used for state updates."
+  },
+  "evidence": {
+    "README.md": "e154f3623ba62c9e465b038c14844b0147ecedc888a8455803f607c7b6526ded",
+    "SSS-6-plan.npz": "92faff0f37abf4001a91b2ffaef7883d5c3c9053b7c86834ac33bfbdbb35b859",
+    "SSS-8-plan.npz": "9ad851f24e41551b0f83900d4a0937270b2ebd8f3ba77b400da7253251596ac5",
+    "SUT-6-plan.npz": "bc3d9107fa0bb22c17db07926fc53f517d73cdcda7bc15852dbfa5cf53fd5dae",
+    "SUT-8-plan.npz": "88322d2df3175952fbc8afa15f6d673f0de328aaa31b96db3e6fa22f4a50142c",
+    "arms.json": "866f18e9f6f883917bf7523a2f7db999007415217c8e1cdf80c8b662562df903",
+    "atlas_pressure.py": "1fe26d5032ad820e20e114506bd72fa21f4f6412ffdfbdb780889e21a2686962",
+    "bacon-supply-ledger-plan.md": "9b592bd52a4123909885d84a38d41d408b4dd5e59aa87052308317f09f4f22d2",
+    "check_forks.py": "2a27b91864d52c944fa3685ce36de0001803cbc343c03fe563f34f36fa14d1e2",
+    "chords.json": "4c80062d2073a1bc41070f64951154be77eeb05cbd91739d8d294fb45c5044bb",
+    "crossing.py": "b0e1de1f35175ad250fe58e3e2ee0080f5388b2b527d1cc81eb0e837250b54aa",
+    "fork-current.png": "4ad75754121f50c80be7d8c6e467826cfcbdf932e386029cfeb575580970bddd",
+    "head.py": "a0896316e65912a86371205c542bf6077d3f1a2008d290eb30f5c1ce55d9ca08",
+    "heads.json": "d36d3757a4cc337fa138ce372bf8819c84682c0793d0b608a408433146d5b704",
+    "holland-junction-stagger-plan.md": "2e0e4d1d9f1982d67a3c5a3269127169728d731d039a4e1397dc8595d6d1cbfe",
+    "holland-pathways-plan.md": "ccc4216ca023364f6adf775190f14c7c43eb0f0170f4ba0e61e2aa13e45ba247",
+    "holland.py": "f5eba89fc7765f8d3923e27f753693562b0ac180ccbb6dbc7fabfca78cd81f6f",
+    "junctions.npz": "3202b9f0bf764a677382091f6a7bf244697e0e39740ae5bc096ae07af788956b",
+    "make_fields.py": "34ecf476a35b0fd88da8c0703c0a1bfebc451c715a14ebf380e15c5197f84aba",
+    "mallard-wet-storage-plan.md": "e14c4b226bc68a822dff2e5c78ecbd86090c0d18ed5b427e91bc952cfd0d5727",
+    "marsh-geometry.json": "d4120977c4b82bb1456e90858e52c7c7b770eba3486a7a7a7b61902b87bbbaeb",
+    "marsh.py": "b3b16161d8568477acc798b94346edbc6db0a3ac8b1e3ce3136959b36e744385",
+    "marsh_banks.py": "b5d12ae66e2157e4793b04114bf70796a4f64a1b00aee68d26b87ebff8e7edcb",
+    "matched.md": "b872d0808811516a96c90f3d6d76be17ab89a7c22f9c4d59a68625d3fdafb367",
+    "nov02-marsh.npz": "0cd3cc9221f6ad9213973705d593d473eb9e0627546082dd01bd8e7b50dff382",
+    "nov02-river.npz": "9207f4c8d116981411601b5b9e87f9eb667928f296dd63c3204b0a0709ad3415",
+    "nov02-stagger.npz": "9eb87b1e44bfb0f91f63030d93c0261d48852bd0d59fbf2d61dddc3cb2a7e21d",
+    "nov02-supply.npz": "ad1e16a733d3f0b7ee7d4a7a9972782e9a04b44417c27e9f6e49c308745588a3",
+    "nov19-marsh.npz": "d628a9fc693ba806d2c0bb1f6441581a6ceaa141e1d7732601fa27b07826c2a1",
+    "nov19-river.npz": "842f7e5382f1412be69a3f4c6a4472356328502ee6ba8e1eaeb7cd6471053c7e",
+    "nov19-stagger.npz": "4459cf18c11113341d6068453cbba7c6547399b76a5ae9cb37e9e239ff97958a",
+    "nov19-supply.npz": "8587d5276a76a24291323d4bbf6bb09414192f694a30df0c1bdaf12df10a8f20",
+    "oct03-river.npz": "a5a4558b80281842489f938e0b6083988afcd961a762ccf2b278b92a88503371",
+    "oct03-stagger.npz": "ff991bb37253acad33facd4c29edeaaf0d985e226bb26d0e6a70af05f414ad0e",
+    "oct03-supply.npz": "6de8c32a96ccfe6a3f7e6ebae4b26b1a110b2cd559ca65aa44deab3b1351a848",
+    "patch_flow.py": "a480872ec93eb06977fb49d5856d736708465b7f8e3384d6adf242918ca2319a",
+    "paths.json": "19ced651c950c5ccc97ac265cc6de0dfc00f6f9f4639cfd1c741bd73c4f58444",
+    "planar.json": "fb1435357fadd524fb51434dc1cf7d244f0c2e35b0a1ca2ebd5688f4d275af07",
+    "rising.json": "c37b13020aef1522825bdcdea647a103332eb63b02503c633b4bf835029fd2da",
+    "salt-paths.png": "8f7a4981a8f27c796d8e47e5d88e8a2097e6c2493e8733ce00f1ddac45c78c8f",
+    "scores.json": "066511441affad2b59de0d328d28b56578a28cd809050d8f638bbb876dfecb91",
+    "sep03-river.npz": "87e5fb19fa7454fe702bd1ba2d5e44ad1e07745fbf411c66fdafc845f0388d25",
+    "sep03-stagger.npz": "baf359ec50635086dcf25053454e4935ff1a82b042a5581b187540d3bb1ca7c7",
+    "sep03-supply.npz": "1bbc6508007beea4f85fc4a83f78a311404f1c2c88df32caa378bbfe82953ce8",
+    "slough-approach-head-plan.md": "204e9b5b7b32b45dfe492634f6444a146c8fcaf9d6b09afb6cad4571c0c4b9b5",
+    "slough-crossing-current-plan.md": "ee202cf37e81240ecfabfb8568637e79239e7170ae9a94fb7e6f0a66e11a53fa",
+    "slough-planar-momentum-plan.md": "ca6a9ac8505edf31b6ce6c95637b6e5a10e0c4196086ea15bdec4000afd422be",
+    "stagger.json": "89a51c1effc449b393c4b0d2432fced657ef4867dca66face0d117a3eb33b28f",
+    "stagger.py": "d6d9c2d8cc3888faad83d25a6d79956517988c0b71a7f46991a3d555595e9889",
+    "station_table.py": "227f8d84493972193ba18e9c382bb3ecd6752f254662486f9128bc13a31d1ab7",
+    "supply.json": "d2e75c45c966b6acfb2292602e516006394a6c49b6887a2cef337e07fe14dea2",
+    "supply.py": "048de0b8d3be82971c120b9461e38cdfcad76030fb2e19315036a717381dfc90",
+    "terrain.py": "13d9b60e617d0a785474f562dc18b08806cdade76808bae1f24688a1ad33f7ad",
+    "test_fork_pressure.py": "afa13e4f6f760f625e98bb280d27e207afc757ee318a94c49670821569ac68ff",
+    "transport.json": "7d1b77c81ce9f5ba6a739cafc48990203435c2d5fd998641f8d37fc65e8e59a6",
+    "transport_trials.py": "e84e26a7ff6aee69f8fec953606cfb9be42928a215789eba8675f3d3d5f99921"
+  }
+}

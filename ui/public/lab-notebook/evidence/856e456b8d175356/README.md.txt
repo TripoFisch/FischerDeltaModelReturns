@@ -1,0 +1,9 @@
+# The missing interval at Freeport
+
+Two studies registered December 28, 2026 UTC. We replayed 20,539 exact pairs of CDEC FPT and USGS 11447650 water temperatures. The [earlier comparison](../bay_temperature_pair_20261227/README.md) found one episode with sustained disagreement. This new check traced each disagreement back to the most recent agreement and required both instruments to have continuous hourly coverage through the transition.
+
+Both thermometers read about 21.1 °C at 19:15 UTC on July 14. The next pair at 20:45 read 6.39 and 21.3. CDEC had no intervening readings and USGS had five. The **90-minute gap** exceeded the predeclared hour. The previous variation rule selected USGS at 24 of the 65 conflicting times and the new rule abstained at all 65. The order of the inputs never changed the decision. Historical arrival could not be established for any paired instant.
+
+At 142 attempted daily 08 UTC starts from July 1 to November 19, the rule left both series untouched. The 1,393 qualifying daily pairs against CDEC gave 2.046 °C RMS for the last CDEC reading versus 1.615 for the preceding 25-hour mean. Against USGS on the same hours they gave 1.899 and 1.412. The separate USGS-start panel had 1,526 qualifying daily pairs. No automated choice is supported. Preserve the raw data and investigate whether an instrument with **its own uninterrupted history** could be a useful reference through a gap in the other.
+
+Use Sturgeon 2.1.2 base `511623e1969e0cfd3aa880995c5d1310c82f4379` and the previous paired-thermometer evidence. From the model directory run `PYTHONPATH=python python -B tools/validation/bay_thermal_consensus_20261228/verify.py` and `python -B -m pytest -q tools/validation/bay_thermal_consensus_20261228/test_continuity.py`. The results include the full onset and cutoff evidence, lead bands and disjoint subset. Both machines verified both files and passed 97 checks. The guest took 13 seconds at 100,450,304 bytes peak memory.

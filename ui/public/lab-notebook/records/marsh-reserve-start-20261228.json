@@ -1,0 +1,91 @@
+{
+  "id": "marsh-reserve-start-20261228",
+  "title": "Can a reserve salinity gauge supply a missing restart?",
+  "date": "2026-12-28",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "Using the reserve at First Mallard on November 2 reduced free RMS from 2.535 to 1.126 PSU. Holding still did better at 1.117.",
+  "question": "Can the observed salinity history at First Mallard start the model on both dates, including the one missing USGS?",
+  "physics": "Past salinity could initialize the existing approach with a checked inverse conversion.",
+  "prediction": "Evidence for a reliable substitute is insufficient.",
+  "decision": "Reject automatic reserve substitution.",
+  "method": [
+    "Keep the same site and model path. Invert the project's monotonic PSS-78 branch for positive reserve salinity by bisection, require recovery within 1e-8 PSU and do not convert missing values. Compare with the USGS run where available and report the omission otherwise. Test future observation invariance, receipt coverage and failure on implausible readings."
+  ],
+  "measured": [
+    "Both branches must beat holding and free at both starts, with no greater than five percent RMS loss in any supported band or held site and no such loss against the existing start where available. This is a local research substitute only."
+  ],
+  "results": [
+    "Using the reserve at First Mallard on November 2 reduced free RMS from 2.535 to 1.126 PSU. Holding still did better at 1.117.",
+    "At Second Mallard on days 11–14 error increased from 1.233 to 2.594 PSU. The November 19 results closely followed the USGS treatment."
+  ],
+  "limitations": [
+    "No matched DSM2 run or verified historical delivery clock. Isolated component on historical water. First Mallard projections fall outside nominal half width. November 2 used observed future boundaries."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_marsh_restart_20261228/marsh-reserve-start-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_marsh_restart_20261228/README.md"
+    },
+    {
+      "label": "Issue-only updates",
+      "path": "tools/validation/bay_marsh_restart_20261228/initialize.py"
+    },
+    {
+      "label": "Replay",
+      "path": "tools/validation/bay_marsh_restart_20261228/solve.py"
+    },
+    {
+      "label": "Paired comparisons",
+      "path": "tools/validation/bay_marsh_restart_20261228/branch_score.py"
+    },
+    {
+      "label": "Results",
+      "path": "tools/validation/bay_marsh_restart_20261228/branch_score.json"
+    },
+    {
+      "label": "Tests",
+      "path": "tools/validation/bay_marsh_restart_20261228/test_wetstart.py"
+    },
+    {
+      "label": "Reproduction",
+      "path": "tools/validation/bay_marsh_restart_20261228/verify.py"
+    },
+    {
+      "label": "wetstart-nov02-reserve json",
+      "path": "tools/validation/bay_marsh_restart_20261228/wetstart-nov02-reserve.json"
+    },
+    {
+      "label": "wetstart-nov02-reserve npz",
+      "path": "tools/validation/bay_marsh_restart_20261228/wetstart-nov02-reserve.npz"
+    },
+    {
+      "label": "wetstart-nov19-reserve json",
+      "path": "tools/validation/bay_marsh_restart_20261228/wetstart-nov19-reserve.json"
+    },
+    {
+      "label": "wetstart-nov19-reserve npz",
+      "path": "tools/validation/bay_marsh_restart_20261228/wetstart-nov19-reserve.npz"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered on December 28 before testing this question."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Results checked on 28 December UTC. Reject automatic reserve substitution."
+    }
+  ]
+}

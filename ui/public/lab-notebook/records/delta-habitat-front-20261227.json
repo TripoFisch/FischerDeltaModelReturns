@@ -1,0 +1,63 @@
+{
+  "id": "delta-habitat-front-20261227",
+  "title": "Can we locate the low-salinity habitat boundary between Mallard Island and Emmaton?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "No day out of 120 possibilities had 18 simultaneous readings across all three anchors.",
+  "question": "How often do Sturgeon and DSM2 put the surface conductivity transition in the same reach as measured by the habitat monitoring gauges?",
+  "physics": "The meters measure a changing water mass on different schedules.",
+  "prediction": "A simultaneous crossing could not be scored.",
+  "decision": "Keep the exact test empty and separately test an hourly daily-average comparison.",
+  "method": [
+    "Use only the archived December first, late, gap and evening development cohorts. Require simultaneous matched MAL, CLL and EMM readings at the same issue and measured second. Use the three surface anchors from overlays.toml at 74, 81 and 92 km. Use the existing 2640 µS/cm threshold and the first downward crossing, linearly interpolated. Do not substitute CSE for CLL. Compare the paired Sturgeon and DSM2 results and a hold only if all three readings are known at issue."
+  ],
+  "measured": [
+    "Average matched observations and both hourly target values on the identical support of each 24-hour lead bin with at least 18 common hours. Use complete days starting at lead 24, 48, 72 and 96, exclude the partial first day. Classify upstream, downstream, first reach and second reach. Report agreement, false or missed crossings, nonmonotone profiles and matched distance MAE only if all three have a crossing. Tabulate missing cases and the time offset between target and measurement."
+  ],
+  "results": [
+    "No day out of 120 possibilities had 18 simultaneous readings across all three anchors.",
+    "Mallard Island and Collinsville usually reported 15 minutes earlier than Emmaton."
+  ],
+  "limitations": [
+    "The finding applies to the matched hourly archive. Full sensor feeds can have more samples."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_port_20261227/delta-habitat-front-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_port_20261227/README.md"
+    },
+    {
+      "label": "Habitat (py)",
+      "path": "tools/validation/bay_port_20261227/habitat.py"
+    },
+    {
+      "label": "Habitat (json)",
+      "path": "tools/validation/bay_port_20261227/habitat.json"
+    },
+    {
+      "label": "Match (py)",
+      "path": "tools/validation/bay_port_20261227/match.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep the exact test empty and separately test an hourly daily-average comparison."
+    }
+  ]
+}

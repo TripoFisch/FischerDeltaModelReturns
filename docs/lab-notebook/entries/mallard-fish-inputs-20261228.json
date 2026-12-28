@@ -1,0 +1,76 @@
+{
+  "id": "mallard-fish-inputs-20261228",
+  "title": "Which daily sturgeon habitat inputs would we get wrong?",
+  "date": "2026-12-28",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "All four methods missed all 31 First Mallard and nine Second Mallard cases outside green sturgeon temperature and salinity bounds.",
+  "question": "Do the rolling station predictions retain measured daily salinity bands and temperature flags used by the local sturgeon outlook?",
+  "physics": "Daily means can cross a habitat boundary even when short oscillations are predicted.",
+  "prediction": "These histories cannot validate habitat classifications.",
+  "decision": "Keep habitat rules unchanged and examine the temperature errors separately.",
+  "method": [
+    "On jointly supported days use observed and predicted daily means for each station. Apply the exact white sturgeon salinity bands and temperature bounds and green sturgeon temperature and salinity bounds in regions/sf-bay-delta/fishing.toml. Use 24-hour windows after each issue, not calendar-day production tiles. Count classes, missed days within bounds and false predictions within bounds, plus white-band disagreements. Report by lead and by station."
+  ],
+  "measured": [
+    "Require both classes represented with five or more observed days each and both errors no worse than holding, with at least one improving, in each station and week before calling an improvement. No inference of occupancy, survey detections, catch or legal access. No model change."
+  ],
+  "results": [
+    "All four methods missed all 31 First Mallard and nine Second Mallard cases outside green sturgeon temperature and salinity bounds.",
+    "The second week accounted for 28 misses. The white sturgeon checks saw only one observed class for each input."
+  ],
+  "limitations": [
+    "Overlapping development starts lack historical receipt evidence. Neither the solver nor DSM2 has a matching set of forecasts for these starts.",
+    "Repeated target dates count once per lead. No evidence of fish presence or catch."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_mallard_outlook_20261228/mallard-fish-inputs-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_mallard_outlook_20261228/README.md"
+    },
+    {
+      "label": "Rolling forecasts",
+      "path": "tools/validation/bay_mallard_outlook_20261228/outlook.py"
+    },
+    {
+      "label": "Hourly and daily errors",
+      "path": "tools/validation/bay_mallard_outlook_20261228/outlook.json"
+    },
+    {
+      "label": "Synthetic checks",
+      "path": "tools/validation/bay_mallard_outlook_20261228/test_outlook.py"
+    },
+    {
+      "label": "Verification",
+      "path": "tools/validation/bay_mallard_outlook_20261228/verify.py"
+    },
+    {
+      "label": "Input classification",
+      "path": "tools/validation/bay_mallard_outlook_20261228/fish_inputs.py"
+    },
+    {
+      "label": "Class counts",
+      "path": "tools/validation/bay_mallard_outlook_20261228/fish_inputs.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered on December 28 before testing this question."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Results checked on 28 December UTC. Keep habitat rules unchanged and examine the temperature errors separately."
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "id": "marsh-water-closure-20261228",
+  "title": "Does tighter hydraulic convergence fix the small water imbalance at Mallard?",
+  "date": "2026-12-28",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "summary": "Tightening the flow solver increased water-balance flags from 497 to 880 in the two November replays.",
+  "question": "Can the unexplained water in the two marsh branches account for their large errors in salt?",
+  "method": [
+    "At every 300-second step after each November start, compare stored water change to the weighted flows at both ends in channels 489 and 490. Compare all 553 channels too. Identify the worst step, the first 25 hours, every complete 25-hour window and the partial end. Compare the current tolerance of 0.0001 m to the native solver default of 0.000001 m in the same expanded driver. Repeat the tracer forecast at both sensors and eight guard gauges on the same dates. Reuse the original control runs. Report time cost and unchanged source hashes."
+  ],
+  "measured": [
+    "Count failure above one part per million of summed inflow, outflow or maximum endpoint inventory, whichever is greatest, for a block. Require all flagged marsh blocks to clear, fewer network flags, no new marsh flags and a closed tracer budget. Claim a material contribution to the errors only with at least 5 percent lower pooled RMS at each marsh station with no event loss and no guard regression above 5 percent. Sensitivity only. A change in default precision also requires independent verification and performance testing."
+  ],
+  "results": [
+    "Under the original tolerance, 199 and 298 of 7,742 channel periods exceeded 1 ppm. Under the tighter tolerance the counts were 424 and 456. Flagged marsh periods rose from three to five.",
+    "At First Mallard RMS remained near 1.109 PSU and at Second near 1.611. The tighter runs took 208 and 266 seconds including initialization, simulated water, transport and scoring inputs."
+  ],
+  "limitations": [
+    "The first November 2 attempt stopped before simulation while printing a compound channel name. The run was repeated with a text label. Timing is an end-to-end cost under shared load.",
+    "These are historical experiments with no matched DSM2 forecast. The early periods used observed boundary conditions. The November 19 archive is sparse and ends after 332 hours. Measurement times alone do not establish real-time availability."
+  ],
+  "reproduction": [
+    "Use the frozen plan and field report in tools/validation/bay_tidal_flux_20261228. The reports can be checked from the archived arrays with Python, NumPy and pytest. The full runs also require the private offline packages and matching compiled solver."
+  ],
+  "physics": "The imbalance moved to different periods when convergence changed. Hundreds of channels crossed the threshold together. This suggests a shared time-step issue.",
+  "prediction": "At each marsh sensor the change in pooled RMS was less than 0.00001 PSU.",
+  "decision": "Keep the original tolerance. Examine how partially completed steps are handed to transport. Nothing was deployed.",
+  "physics_verdict": "rejected",
+  "prediction_verdict": "no-gain",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before examining new results."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Completed on the research guest. Keep the original tolerance. Examine how partially completed steps are handed to transport."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_tidal_flux_20261228/marsh-water-closure-plan.md"
+    },
+    {
+      "label": "Field report and reproduction guide",
+      "path": "tools/validation/bay_tidal_flux_20261228/README.md"
+    },
+    {
+      "label": "Inputs, code and test receipts",
+      "path": "tools/validation/bay_tidal_flux_20261228/receipts.json"
+    },
+    {
+      "label": "test_tidal_flux.py",
+      "path": "tools/validation/bay_tidal_flux_20261228/test_tidal_flux.py"
+    },
+    {
+      "label": "warm.py",
+      "path": "tools/validation/bay_tidal_flux_20261228/warm.py"
+    },
+    {
+      "label": "ports.py",
+      "path": "tools/validation/bay_tidal_flux_20261228/ports.py"
+    },
+    {
+      "label": "replay.py",
+      "path": "tools/validation/bay_tidal_flux_20261228/replay.py"
+    },
+    {
+      "label": "tidal_feeder.py",
+      "path": "tools/validation/bay_tidal_flux_20261228/tidal_feeder.py"
+    },
+    {
+      "label": "extract.py",
+      "path": "tools/validation/bay_tidal_flux_20261228/extract.py"
+    },
+    {
+      "label": "score.py",
+      "path": "tools/validation/bay_tidal_flux_20261228/score.py"
+    },
+    {
+      "label": "precision.py",
+      "path": "tools/validation/bay_tidal_flux_20261228/precision.py"
+    },
+    {
+      "label": "follow.py",
+      "path": "tools/validation/bay_tidal_flux_20261228/follow.py"
+    },
+    {
+      "label": "Tighter solver and guard gauges",
+      "path": "tools/validation/bay_tidal_flux_20261228/precision-scores.json"
+    },
+    {
+      "label": "nov02-marsh.json",
+      "path": "tools/validation/bay_tidal_flux_20261228/nov02-marsh.json"
+    },
+    {
+      "label": "nov02-marsh.npz",
+      "path": "tools/validation/bay_tidal_flux_20261228/nov02-marsh.npz"
+    },
+    {
+      "label": "nov02-precision.json",
+      "path": "tools/validation/bay_tidal_flux_20261228/nov02-precision.json"
+    },
+    {
+      "label": "nov02-precision.npz",
+      "path": "tools/validation/bay_tidal_flux_20261228/nov02-precision.npz"
+    },
+    {
+      "label": "nov19-marsh.json",
+      "path": "tools/validation/bay_tidal_flux_20261228/nov19-marsh.json"
+    },
+    {
+      "label": "nov19-marsh.npz",
+      "path": "tools/validation/bay_tidal_flux_20261228/nov19-marsh.npz"
+    },
+    {
+      "label": "nov19-precision.json",
+      "path": "tools/validation/bay_tidal_flux_20261228/nov19-precision.json"
+    },
+    {
+      "label": "nov19-precision.npz",
+      "path": "tools/validation/bay_tidal_flux_20261228/nov19-precision.npz"
+    }
+  ]
+}

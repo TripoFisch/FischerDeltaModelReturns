@@ -1,0 +1,266 @@
+--- a/crates/fdmr-math/src/saint_venant/mod.rs
++++ b/crates/fdmr-math/src/saint_venant/mod.rs
+@@ -1713,14 +1713,51 @@
+         max_dz: f64,
+         threads: usize,
+     ) -> Result<(usize, usize), StepError> {
++        self.step_adaptive_fast_observed(
++            state,
++            ws,
++            dt,
++            before,
++            after,
++            set,
++            halvings,
++            max_dz,
++            threads,
++            &mut |_, _| {},
++        )
++    }
++
++    /// As [`Self::step_adaptive_fast`], visiting each accepted interval in time
++    /// order. A whole step that is retried contributes nothing to the integral.
++    /// Only use the recorded intervals after the entire step succeeds.
++    ///
++    /// # Errors
++    /// As for [`Self::step_adaptive_fast`].
++    #[allow(clippy::too_many_arguments)]
++    pub fn step_adaptive_fast_observed(
++        &self,
++        state: &mut State,
++        ws: &mut Workspace,
++        dt: f64,
++        before: &Forcing,
++        after: &Forcing,
++        set: &Settings,
++        halvings: u32,
++        max_dz: f64,
++        threads: usize,
++        accepted: &mut impl FnMut(f64, &State),
++    ) -> Result<(usize, usize), StepError> {
+         match self.step_fast(state, ws, dt, after, set, max_dz, threads) {
+-            Ok(iters) => Ok((1, iters)),
++            Ok(iters) => {
++                accepted(dt, state);
++                Ok((1, iters))
++            }
+             Err(e) if halvings == 0 => Err(e),
+             Err(_) => {
+                 let saved = ws.old.clone();
+                 state.copy_from(&saved);
+                 let mid = Forcing::between(before, after, 0.5);
+-                let (a_steps, a_it) = self.step_adaptive_fast(
++                let (a_steps, a_it) = self.step_adaptive_fast_observed(
+                     state,
+                     ws,
+                     dt / 2.0,
+@@ -1730,8 +1767,9 @@
+                     halvings - 1,
+                     max_dz,
+                     threads,
++                    accepted,
+                 )?;
+-                let (b_steps, b_it) = self.step_adaptive_fast(
++                let (b_steps, b_it) = self.step_adaptive_fast_observed(
+                     state,
+                     ws,
+                     dt / 2.0,
+@@ -1741,6 +1779,7 @@
+                     halvings - 1,
+                     max_dz,
+                     threads,
++                    accepted,
+                 )?;
+                 Ok((a_steps + b_steps, a_it + b_it))
+             }
+--- a/crates/fdmr-py/src/lib.rs
++++ b/crates/fdmr-py/src/lib.rs
+@@ -465,6 +465,9 @@
+     }
+ }
+ 
++// Duration, both end flows per channel, and element summary at an accepted substep.
++type FlowPart = (f64, Vec<f64>, Vec<f64>);
++
+ /// A network built from its specs, its state, and its forcing's series,
+ /// stepped one step at a time.
+ struct Run {
+@@ -484,6 +487,7 @@
+     before: Option<Forcing>,
+     /// Steps that needed parts.
+     in_parts: usize,
++    flow_parts: Vec<FlowPart>,
+     max_dz: f64,
+     threads: usize,
+ }
+@@ -716,6 +720,7 @@
+             next: 0,
+             before: None,
+             in_parts: 0,
++            flow_parts: Vec::new(),
+             max_dz: 0.0,
+             threads: 1,
+         })
+@@ -758,9 +763,12 @@
+                 .ok_or_else(|| err(format!("no node {n}")))? += v;
+         }
+         let before = self.before.take().unwrap_or_else(|| f.clone());
+-        let (taken, _) = self
+-            .net
+-            .step_adaptive_fast(
++        let parts = &mut self.flow_parts;
++        parts.clear();
++        let dt = self.dt;
++        let net = &self.net;
++        let (taken, _) = net
++            .step_adaptive_fast_observed(
+                 &mut self.state,
+                 &mut self.ws,
+                 self.dt,
+@@ -770,6 +778,12 @@
+                 HALVINGS,
+                 self.max_dz,
+                 self.threads,
++                &mut |seconds, end| {
++                    if seconds < dt {
++                        let q = end.q.iter().flat_map(|c| [c[0], c[c.len() - 1]]).collect();
++                        parts.push((seconds, q, net.element_summary(end)));
++                    }
++                },
+             )
+             .map_err(|e| err(format!("step {i}: {e}")))?;
+         if taken > 1 {
+@@ -1830,6 +1844,7 @@
+         self.run.before = b;
+         self.run.next = n;
+         self.run.in_parts = p;
++        self.run.flow_parts.clear();
+         Ok(())
+     }
+ 
+@@ -1850,6 +1865,13 @@
+         inflow: Vec<(usize, f64)>,
+     ) -> PyResult<usize> {
+         self.run.step(&params, &inflow)
++    }
++
++    /// Accepted substeps of the last successful divided step, or an empty
++    /// list after an ordinary step or restore. Each row contains seconds,
++    /// end flows and element values in end_flows() and elements() order.
++    fn flow_parts(&self) -> Vec<FlowPart> {
++        self.run.flow_parts.clone()
+     }
+ 
+     /// Steps taken so far.
+--- a/python/fdmr_plugins/dsm2/operate.py
++++ b/python/fdmr_plugins/dsm2/operate.py
+@@ -544,6 +544,7 @@
+     es: np.ndarray | None = None
+     flat: np.ndarray | None = None
+     blocks: list = []
++    flow_parts = {}
+     if points:
+         p0 = sv.points()
+         flat = np.empty((run.steps + 1, len(p0)), dtype=np.float32)
+@@ -569,7 +570,13 @@
+             inflow.append((nd, given))
+             if points and run.qext is not None:
+                 run.qext[i + 1, op.qext_columns[name]] = given
+-        sv.step(params, inflow)
++        parts = sv.step(params, inflow)
++        # Older bindings only expose end states. Preserve that interface for
++        # old wheels while recording the accepted intervals when available.
++        if points and parts > 1 and hasattr(sv, "flow_parts"):
++            flow_parts[i + 1] = sv.flow_parts()
++            if len(flow_parts[i + 1]) != parts:
++                raise ValueError("incomplete flow history for divided step")
+         op.rules.after_step()
+         zs[i] = sv.node_levels()
+         qs[i] = sv.end_flows()
+@@ -591,6 +598,7 @@
+         return out
+     pts = points_from(flat, op.sections)
+     pts.blocks = [b for b, _ in blocks]
++    pts.flow_parts = flow_parts
+     return (*out, pts)
+ 
+ 
+--- a/python/fdmr_plugins/tidal_network/__init__.py
++++ b/python/fdmr_plugins/tidal_network/__init__.py
+@@ -375,6 +375,8 @@
+     # Per flooded area (#174), with a stepped run's points (`fdmr_plugins.dsm2.operate.simulate`): its
+     # water cell by cell, and what each face passed over each step (`BlockWater`).
+     blocks: list = field(default_factory=list)
++    # Only subdivided time steps need the internal flows. Keys are end records.
++    flow_parts: dict = field(default_factory=dict)
+ 
+ 
+ @dataclass
+--- a/python/fdmr_plugins/transport/state.py
++++ b/python/fdmr_plugins/transport/state.py
+@@ -5,7 +5,8 @@
+ gives, at its start and at each step's end, every channel's points (levels,
+ flows) and the water it holds, and each pool's level, openings' flows and
+ water (`simulate(..., every=1, points=True)`; gates operated,
+-`fdmr_plugins.dsm2.operate.simulate`). Over each step:
++`fdmr_plugins.dsm2.operate.simulate`). Over each step, weighting the means of accepted subdivisions by their
++duration when the stepped solver supplies them:
+ 
+ - a channel's end flows are the step's means as the solver's scheme weights
+   them, theta at the step's end and 1 - theta at its start, so that its water
+@@ -81,6 +82,23 @@
+         b = min(a + CHUNK, n)
+         out[a:b] = theta * np.asarray(now[a:b], dtype=float) + (1.0 - theta) * np.asarray(now[a - 1:b - 1], dtype=float)
+     return out
++
++
++def _part_weights(parts, dt: float, theta: float):
++    """Integrate the scheme over the accepted intervals, including unequal parts.
++
++    An internal endpoint is the right side of one interval and the left side
++    of the next. Direct sources into pools use only right endpoints.
++    """
++    seconds, flows, elements = zip(*parts)
++    widths = np.asarray(seconds, dtype=float) / dt
++    if len(parts) < 2 or not np.all(widths > 0) or not np.isclose(widths.sum(), 1., rtol=1e-12, atol=0):
++        raise ValueError("invalid durations for divided step")
++    right = theta * widths
++    right[:-1] += (1. - theta) * widths[1:]
++    left = (1. - theta) * widths[0]
++    times = np.cumsum(widths)
++    return left, right @ np.asarray(flows), right @ np.asarray(elements), right @ times, widths @ times
+ 
+ 
+ def from_solver(net, run, e: np.ndarray, points, pool_sizes: list[int] | None = None,
+@@ -109,6 +127,20 @@
+     qext = _blended(qx, theta, dtype)
+     at_pool = where >= 0
+     qext[:, at_pool] = np.asarray(qx, dtype=float)[:, at_pool]  # into a pool: as the pool took it
++    # Without subdivision the original vectorized blend stays bit-for-bit
++    # unchanged. The time integral of an adaptive step needs its inner states.
++    parts = {}
++    for i, rows in getattr(points, "flow_parts", {}).items():
++        if not 1 <= i < n:
++            raise ValueError("divided step outside the kept records")
++        left, ends, el, node_weight, pool_weight = _part_weights(rows, run.dt, theta)
++        prev = np.array([[q[i-1, 0], q[i-1, -1]] for q in points.q], dtype=float).reshape(-1, 2)
++        flow[i] = left * prev + ends.reshape(prev.shape)
++        parts[i] = left, el
++        # Forcings vary linearly between records. The solver holds the first
++        # forcing through its first step. A pool uses the right-end value.
++        old = np.asarray(qx[max(1, i-1)], dtype=float)
++        qext[i] = old + np.where(at_pool, pool_weight, node_weight) * (qx[i] - old)
+     pool_volume = np.empty((n, len(net.pools)), dtype=dtype)
+     cols = _opening_columns(net)
+     opening_flow = np.zeros((n, sum(len(c) for c in cols)), dtype=dtype)
+@@ -119,6 +151,10 @@
+         start = run.initial[2][p]
+         mine = [_blended(np.concatenate([[start[1 + j]], e[:, off + 1 + j]]), theta, dtype) for j in range(k)]
+         for j, m in enumerate(mine):
++            for i, (left, el) in parts.items():
++                index = off + 1 + j
++                prev = start[1 + j] if i == 1 else e[i-2, index]
++                m[i] = left * prev + el[index]
+             opening_flow[:, cols[p][j]] = m
+         pool_volume[1:, p] = e[:, off + size]
+         # The water at the start: the first step's, less what came in over it.

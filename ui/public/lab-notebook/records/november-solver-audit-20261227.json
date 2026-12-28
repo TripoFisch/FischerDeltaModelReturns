@@ -1,0 +1,71 @@
+{
+  "id": "november-solver-audit-20261227",
+  "title": "Can the current solver reproduce the archived November Delta storm?",
+  "date": "2026-12-27",
+  "phase": "Coupling and restart",
+  "status": "completed",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "summary": "The own-water replay reproduced the archived hydraulics and free conductivity predictions exactly. The gauge archive provided only 58 of the earlier 111 withheld station-days.",
+  "question": "Do the current local solver and earlier November inputs still yield a reproducible water and conductivity replay?",
+  "physics": "Both branches closed the conductivity-volume ledger within 0.000012 percent of final content.",
+  "prediction": "The historical observation inputs differ, so changes in initialized scores cannot be credited to the model.",
+  "decision": "Retain the hydraulic replay as a control. Exclude unmatched observation comparisons from model selection.",
+  "method": [
+    "Use the archived November 19 12 UTC storm replay, its own-grid 21-day driver and the original withheld stations. Verify the materialized research inputs before and after. Use the same untouched model geometry from that study as a control, with the current solver. Analyze both the freely running and the once-initialized branches. Compare the original published own-water summary on identical paired support. Other input changes must be reported."
+  ],
+  "measured": [
+    "Check 332-hour coverage, station-days, paired daily means and absolute error, changed inputs or outputs, water and conductivity diagnostics where exported, runtime and memory. Stop if outside the numerical budget or the historical inputs cannot be validated."
+  ],
+  "results": [
+    "The own-water replay reproduced the archived hydraulics and free conductivity predictions exactly. The gauge archive provided only 58 of the earlier 111 withheld station-days.",
+    "Eight analysis gauges contributed instead of 34. Port Chicago worsened after initialization. None of the four sites reporting in the final 20 hours improved."
+  ],
+  "limitations": [
+    "One previously examined storm. The 332-hour horizon is four hours short of two weeks. The gauge archive lacks three of the eight withheld stations at the required coverage."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_marsh_20261227/november-solver-audit-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_marsh_20261227/README.md"
+    },
+    {
+      "label": "Current replay and paired station days",
+      "path": "tools/validation/bay_marsh_20261227/november.json"
+    },
+    {
+      "label": "Matched support audit",
+      "path": "tools/validation/bay_marsh_20261227/storm.py"
+    },
+    {
+      "label": "Reproducibility and conservation results",
+      "path": "tools/validation/bay_marsh_20261227/storm.json"
+    },
+    {
+      "label": "Archived experimental driver",
+      "path": "tools/validation/assimilation/forecast_origin.py"
+    },
+    {
+      "label": "Original published control",
+      "path": "tools/validation/assimilation/own-forecast-origin-results.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Retain the hydraulic replay as a control. Exclude unmatched observation comparisons from model selection."
+    }
+  ]
+}

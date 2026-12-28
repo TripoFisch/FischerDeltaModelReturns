@@ -1,0 +1,75 @@
+{
+  "id": "sacramento-tide-growth-20261227",
+  "title": "Where does the Sacramento water-level tide start to diverge?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "On the shared clock the relative amplitude error grew inland from 1.066 times the boundary ratio at Rio Vista to 1.495 above the Delta Cross Channel.",
+  "question": "Do increasing amplitude and timing errors align with particular stretches and with divergence in the local discharge?",
+  "physics": "The fork area shows a stronger discrepancy than the estuary entrance. This does not isolate a cause.",
+  "prediction": "The shared-input solutions also overpredicted the Sutter flow tide.",
+  "decision": "Investigate the gate timing and missing records separately before any change.",
+  "method": [
+    "Recover original DSM2 channel levels at both ends with bed correction. Use the confirmed assignments from dsm2.toml, including existing Freeport 414 and Sacramento 421. Score each range and the available common clock across the river. Include exact stage boundary and FPT and SDC checks against the previous hydraulic experiment. Keep endpoints as a sensitivity. If other gauge pairs are available, measure ratios of observed and predicted semidiurnal amplitudes relative to Martinez to separate input bias and river response."
+  ],
+  "measured": [
+    "Use exact observations and no interpolation for scoring. Report error growth and phase shifts when more than one supported location can be matched. Do not turn the series into a reach correction. Require consistency of the computed FPT and SDC reference with the archived November replay to use it as a partial hydraulic benchmark."
+  ],
+  "results": [
+    "On the shared clock the relative amplitude error grew inland from 1.066 times the boundary ratio at Rio Vista to 1.495 above the Delta Cross Channel.",
+    "At the cross channel itself the ratio was 1.615. The flow archive there lacked 98.5 consecutive hours between readings. Freeport and Sacramento matched the earlier extraction."
+  ],
+  "limitations": [
+    "The shared clock contains 802 times from one historical event. Gauge and channel averages may differ. Observation revisions are possible and the original time of receipt is unknown."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_martinez_head_20261227/sacramento-tide-growth-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_martinez_head_20261227/README.md"
+    },
+    {
+      "label": "Archived forcing and records",
+      "path": "tools/validation/bay_martinez_head_20261227/estuary.npz"
+    },
+    {
+      "label": "Input receipt",
+      "path": "tools/validation/bay_martinez_head_20261227/estuary.json"
+    },
+    {
+      "label": "Extraction",
+      "path": "tools/validation/bay_martinez_head_20261227/extract.py"
+    },
+    {
+      "label": "River comparison",
+      "path": "tools/validation/bay_martinez_head_20261227/growth.py"
+    },
+    {
+      "label": "All gauge scores",
+      "path": "tools/validation/bay_martinez_head_20261227/growth.json"
+    },
+    {
+      "label": "Offline check",
+      "path": "tools/validation/bay_martinez_head_20261227/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Investigate the gate timing and missing records separately before any change."
+    }
+  ]
+}

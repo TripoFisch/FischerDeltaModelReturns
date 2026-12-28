@@ -1,0 +1,71 @@
+{
+  "id": "watershed-delayed-sun-20261228",
+  "title": "Can delayed solar heating improve the fourteen-day temperature estimates?",
+  "date": "2026-12-28",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "summary": "The delayed solar estimate cut overall daily RMS to 1.227 °C for inflows, 0.909 inside the Delta and 1.193 in the marsh.",
+  "question": "Can a physical sign and storage constraint on the seasonal signal reduce the cost of extrapolating a partial year?",
+  "physics": "The physical sign constraint and lag help on average. Clear skies do not describe individual weather events.",
+  "prediction": "The seasonal checks still fail.",
+  "decision": "Keep the estimate in research. Preserve the operational boundary inputs.",
+  "method": [
+    "Use the same clocks and common donor panel. Compare the lagged clear-sky potential method with the sinusoid, weekly cycles and holding across the watershed. Retain donor response and lag diagnostics."
+  ],
+  "measured": [
+    "As well as the half-year tests against holding and cycles, require lower overall, second week and day 14 daily RMS than the same 180-day annual sinusoid in each group with no more than five percent harm at any supported station. Require independent, multi-season confirmation before any use."
+  ],
+  "results": [
+    "The delayed solar estimate cut overall daily RMS to 1.227 °C for inflows, 0.909 inside the Delta and 1.193 in the marsh.",
+    "Day-14 RMS was lower than the sinusoid in all three groups. July and September still lost to holding inside the Delta."
+  ],
+  "limitations": [
+    "The starts overlap. The marsh supplied only two months and the earlier Freeport disagreement remains in the data. No issue-qualified receipt support or matched competitor series."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_seasonal_heat_20261228/watershed-delayed-sun-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_seasonal_heat_20261228/README.md"
+    },
+    {
+      "label": "Fitted seasonal response",
+      "path": "tools/validation/bay_seasonal_heat_20261228/sunshine.py"
+    },
+    {
+      "label": "Matched scoring",
+      "path": "tools/validation/bay_seasonal_heat_20261228/summer.py"
+    },
+    {
+      "label": "Coverage, fits and results",
+      "path": "tools/validation/bay_seasonal_heat_20261228/summer.json"
+    },
+    {
+      "label": "Checks",
+      "path": "tools/validation/bay_seasonal_heat_20261228/test_sunshine.py"
+    },
+    {
+      "label": "Reproduction",
+      "path": "tools/validation/bay_seasonal_heat_20261228/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered on December 28 before testing this question."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Results checked on 28 December UTC. Keep the estimate in research. Preserve the operational boundary inputs."
+    }
+  ]
+}

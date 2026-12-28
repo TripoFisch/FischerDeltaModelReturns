@@ -1,0 +1,125 @@
+{
+  "id": "holland-pathways-20261228",
+  "title": "Does the island at Holland Cut separate the salt supplies to junction 97?",
+  "date": "2026-12-28",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "summary": "Dividing the mapped island changed Bacon Island error by less than 0.003 µS/cm.",
+  "question": "Can a deep channel and a parallel route explain the mean salt surplus at Bacon Island?",
+  "method": [
+    "Map 115, 117 and their junctions on the 10 m DWR bed and verify path continuity, splits and merges before selecting a topology. Use the elevation grid to estimate area and conveyance fractions, retain the common entry and exit budgets and existing historical stations. Compare neutral subdivision to physically unequal velocities over separated and connected sections with a terrain sensitivity. Preserve all salt in the network. Trace the resulting conductivity in 115, at junction 97 and at Bacon Island relative to a control. Keep the original branch labels. If the map contradicts two continuous paths, restrict separation to the documented divided part and state uncertainty."
+  ],
+  "measured": [
+    "Compare matched whole-window errors, 25-hour blocks, lead bands, holding steady and the prior 25-hour mean. Require improved Bacon error on all starts, no station worse by over 1 percent, neutral agreement within 1e-5, no negative concentration or relative residual above 1 ppm. No adoption without robustness to terrain uncertainty and credible connections."
+  ],
+  "results": [
+    "106 of 198 transects had a crest at or above +1 m and 62 reached +1.7 m. At the higher level the estimated west side held 47.2% of water and took 48.8% of throughflow.",
+    "Whole-period Bacon error was 44.63, 192.55, 123.73 and 171.21 µS/cm. The average error within each 25-hour block accounted for 98.6% to 99.8% of squared error.",
+    "Near slack the paths sometimes carried simultaneous opposite flows. Signed total water still agreed at every step. Neutral concentrations agreed within 1.2e-11."
+  ],
+  "limitations": [
+    "The crest tests bracket exchange at fixed levels. The October and November 2 observer initially assumed a split was present. Both were rerun after correcting the missing-branch case.",
+    "Use the locally repaired historical baseline and the verified matched station arrays from bay_tidal_flux_20261228. September 3, October 3, November 2, 2026 336 h runs use observed future boundary conditions. November 19 is sparse and ends at 332 h. For marsh use only both November reserve cases. Require identical control water and starts before changing anything. Use no future sensor data to choose a parameter or update the state. No matched DSM2 salt forecasts. Preserve protected holdouts and live settings."
+  ],
+  "reproduction": [
+    "Use the frozen plan and field report in tools/validation/bay_fork_pressure_20261228. The scores can be checked from the archived arrays with Python, NumPy and pytest. Mapping dependencies are in receipts.json. The full runs also require the private offline packages and matching compiled solver."
+  ],
+  "physics": "The divided troughs return to shared water. A separate western drainage ditch lies behind a ridge.",
+  "prediction": "No division met the four-start rule. Holding the latest reading beat the model at Bacon on every start.",
+  "decision": "Reject the change to operational salt transport. Trace actual water and salt at the adjoining junctions. Nothing was deployed.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "no-gain",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before examining new results."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Completed on the research guest. Reject the change to operational salt transport. Trace actual water and salt at the adjoining junctions."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_fork_pressure_20261228/holland-pathways-plan.md"
+    },
+    {
+      "label": "Field report, sources and reproduction guide",
+      "path": "tools/validation/bay_fork_pressure_20261228/README.md"
+    },
+    {
+      "label": "Inputs and numerical checks",
+      "path": "tools/validation/bay_fork_pressure_20261228/receipts.json"
+    },
+    {
+      "label": "test_fork_pressure.py",
+      "path": "tools/validation/bay_fork_pressure_20261228/test_fork_pressure.py"
+    },
+    {
+      "label": "transport_trials.py",
+      "path": "tools/validation/bay_fork_pressure_20261228/transport_trials.py"
+    },
+    {
+      "label": "terrain.py",
+      "path": "tools/validation/bay_fork_pressure_20261228/terrain.py"
+    },
+    {
+      "label": "make_fields.py",
+      "path": "tools/validation/bay_fork_pressure_20261228/make_fields.py"
+    },
+    {
+      "label": "check_forks.py",
+      "path": "tools/validation/bay_fork_pressure_20261228/check_forks.py"
+    },
+    {
+      "label": "station_table.py",
+      "path": "tools/validation/bay_fork_pressure_20261228/station_table.py"
+    },
+    {
+      "label": "holland.py",
+      "path": "tools/validation/bay_fork_pressure_20261228/holland.py"
+    },
+    {
+      "label": "atlas_pressure.py",
+      "path": "tools/validation/bay_fork_pressure_20261228/atlas_pressure.py"
+    },
+    {
+      "label": "Full matched scores, biases and observation counts",
+      "path": "tools/validation/bay_fork_pressure_20261228/scores.json"
+    },
+    {
+      "label": "transport.json",
+      "path": "tools/validation/bay_fork_pressure_20261228/transport.json"
+    },
+    {
+      "label": "Station errors by time ahead",
+      "path": "tools/validation/bay_fork_pressure_20261228/matched.md"
+    },
+    {
+      "label": "paths.json",
+      "path": "tools/validation/bay_fork_pressure_20261228/paths.json"
+    },
+    {
+      "label": "Holland Cut and the marsh bank masks",
+      "path": "tools/validation/bay_fork_pressure_20261228/salt-paths.png"
+    },
+    {
+      "label": "nov02-river.npz",
+      "path": "tools/validation/bay_fork_pressure_20261228/nov02-river.npz"
+    },
+    {
+      "label": "nov19-river.npz",
+      "path": "tools/validation/bay_fork_pressure_20261228/nov19-river.npz"
+    },
+    {
+      "label": "oct03-river.npz",
+      "path": "tools/validation/bay_fork_pressure_20261228/oct03-river.npz"
+    },
+    {
+      "label": "sep03-river.npz",
+      "path": "tools/validation/bay_fork_pressure_20261228/sep03-river.npz"
+    }
+  ]
+}

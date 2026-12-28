@@ -1,0 +1,75 @@
+{
+  "id": "mallard-provisional-pair-20261228",
+  "title": "Do provisional USGS readings follow the nearby reserve gauge?",
+  "date": "2026-12-28",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "First Mallard's November hourly salinity and conductivity changes correlated at 0.979, with a fitted tidal peak difference of three minutes.",
+  "question": "Can a limited provisional comparison tell whether the two records at First Mallard vary together?",
+  "physics": "The two records follow very similar variations. That cannot establish independent validation.",
+  "prediction": "This is a provisional timing check with insufficient supported months.",
+  "decision": "Do not substitute sensors or count them as independent confirmations.",
+  "method": [
+    "Keep only exactly Provisional USGS rows for discharge, specific conductance and temperature. Repeat the frozen monthly comparison to each reserve monitor, also common triples. Use both original temperature units and separate standardized comparisons for conductance and salinity. Preserve every unsupported month and report any scale or time ambiguity."
+  ],
+  "measured": [
+    "Apply the original two-month rule. Report raw and consecutive-change correlations, fitted 12.4206-hour amplitudes, relative phase and support for each month. Reject automatic substitution regardless of association or timing."
+  ],
+  "results": [
+    "First Mallard's November hourly salinity and conductivity changes correlated at 0.979, with a fitted tidal peak difference of three minutes.",
+    "Temperature changes correlated at 0.965. December had 52 hours, below the requirement for a second month."
+  ],
+  "limitations": [
+    "The USGS readings are provisional and lack confirmed historical delivery times. Shared instrumentation or processing is possible. Only one sufficiently long month overlaps USGS and the reserve."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_mallard_provisional_20261228/mallard-provisional-pair-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_mallard_provisional_20261228/README.md"
+    },
+    {
+      "label": "Flagged series extraction",
+      "path": "tools/validation/bay_mallard_provisional_20261228/extract.py"
+    },
+    {
+      "label": "Provisional observations",
+      "path": "tools/validation/bay_mallard_provisional_20261228/provisional.npz"
+    },
+    {
+      "label": "Flags and hashes",
+      "path": "tools/validation/bay_mallard_provisional_20261228/provisional.json"
+    },
+    {
+      "label": "Reserve comparison",
+      "path": "tools/validation/bay_mallard_provisional_20261228/paired_rush.py"
+    },
+    {
+      "label": "Paired months",
+      "path": "tools/validation/bay_mallard_provisional_20261228/paired_rush.json"
+    },
+    {
+      "label": "Offline check",
+      "path": "tools/validation/bay_mallard_provisional_20261228/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered on December 28 before testing this question."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Results checked on 28 December UTC. Do not substitute sensors or count them as independent confirmations."
+    }
+  ]
+}

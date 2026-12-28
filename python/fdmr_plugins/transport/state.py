@@ -5,7 +5,8 @@ Our solver (fdmr_math::saint_venant through `fdmr_plugins.tidal_network`)
 gives, at its start and at each step's end, every channel's points (levels,
 flows) and the water it holds, and each pool's level, openings' flows and
 water (`simulate(..., every=1, points=True)`; gates operated,
-`fdmr_plugins.dsm2.operate.simulate`). Over each step:
+`fdmr_plugins.dsm2.operate.simulate`). Over each step, weighting the means of accepted subdivisions by their
+duration when the stepped solver supplies them:
 
 - a channel's end flows are the step's means as the solver's scheme weights
   them, theta at the step's end and 1 - theta at its start, so that its water
@@ -83,6 +84,23 @@ def _blended(now, theta: float, dtype) -> np.ndarray:
     return out
 
 
+def _part_weights(parts, dt: float, theta: float):
+    """Integrate the scheme over the accepted intervals, including unequal parts.
+
+    An internal endpoint is the right side of one interval and the left side
+    of the next. Direct sources into pools use only right endpoints.
+    """
+    seconds, flows, elements = zip(*parts)
+    widths = np.asarray(seconds, dtype=float) / dt
+    if len(parts) < 2 or not np.all(widths > 0) or not np.isclose(widths.sum(), 1., rtol=1e-12, atol=0):
+        raise ValueError("invalid durations for divided step")
+    right = theta * widths
+    right[:-1] += (1. - theta) * widths[1:]
+    left = (1. - theta) * widths[0]
+    times = np.cumsum(widths)
+    return left, right @ np.asarray(flows), right @ np.asarray(elements), right @ times, widths @ times
+
+
 def from_solver(net, run, e: np.ndarray, points, pool_sizes: list[int] | None = None,
                 qext_pool: np.ndarray | None = None, dtype=np.float32) -> State:
     """The water of a solver run with every step kept (`points`, every=1).
@@ -109,6 +127,20 @@ def from_solver(net, run, e: np.ndarray, points, pool_sizes: list[int] | None = 
     qext = _blended(qx, theta, dtype)
     at_pool = where >= 0
     qext[:, at_pool] = np.asarray(qx, dtype=float)[:, at_pool]  # into a pool: as the pool took it
+    # Without subdivision the original vectorized blend stays bit-for-bit
+    # unchanged. The time integral of an adaptive step needs its inner states.
+    parts = {}
+    for i, rows in getattr(points, "flow_parts", {}).items():
+        if not 1 <= i < n:
+            raise ValueError("divided step outside the kept records")
+        left, ends, el, node_weight, pool_weight = _part_weights(rows, run.dt, theta)
+        prev = np.array([[q[i-1, 0], q[i-1, -1]] for q in points.q], dtype=float).reshape(-1, 2)
+        flow[i] = left * prev + ends.reshape(prev.shape)
+        parts[i] = left, el
+        # Forcings vary linearly between records. The solver holds the first
+        # forcing through its first step. A pool uses the right-end value.
+        old = np.asarray(qx[max(1, i-1)], dtype=float)
+        qext[i] = old + np.where(at_pool, pool_weight, node_weight) * (qx[i] - old)
     pool_volume = np.empty((n, len(net.pools)), dtype=dtype)
     cols = _opening_columns(net)
     opening_flow = np.zeros((n, sum(len(c) for c in cols)), dtype=dtype)
@@ -119,6 +151,10 @@ def from_solver(net, run, e: np.ndarray, points, pool_sizes: list[int] | None = 
         start = run.initial[2][p]
         mine = [_blended(np.concatenate([[start[1 + j]], e[:, off + 1 + j]]), theta, dtype) for j in range(k)]
         for j, m in enumerate(mine):
+            for i, (left, el) in parts.items():
+                index = off + 1 + j
+                prev = start[1 + j] if i == 1 else e[i-2, index]
+                m[i] = left * prev + el[index]
             opening_flow[:, cols[p][j]] = m
         pool_volume[1:, p] = e[:, off + size]
         # The water at the start: the first step's, less what came in over it.

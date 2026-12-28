@@ -168,6 +168,28 @@ def capture(db, data: Path, region: str, gauges, cdir: Path | None = None):
     return True
 
 
+def backfill(db, data: Path, region: str, gauges, now: int) -> int:
+    """Recover skipped cycles only while both their fields and live receipt exist.
+
+    Capture current first. Never treat the discovery time of an old folder as
+    an issue time. A bad or rotating folder must not block the new score.
+    """
+    from .publish import CYCLE
+
+    recovered = 0
+    for folder in (data / "publish" / region).iterdir():
+        if not CYCLE.fullmatch(folder.name) or folder.is_symlink() or not folder.is_dir():
+            continue
+        try:
+            index = json.loads((folder / "index.json").read_bytes())
+            if ledger.stamp(index["now"]) < now - WINDOW - 2 * DAY:
+                continue
+            recovered += int(capture(db, data, region, gauges, folder))
+        except (OSError, KeyError, ValueError, TypeError, sqlite3.Error) as err:
+            print(f"{region}: skipping incomplete tidal cycle {folder.name}: {err}", file=sys.stderr)
+    return recovered
+
+
 def refresh_radar(db, gauges, now, get=None):
     from fdmr_adapters.ispra import quarter_hour_radar
 
@@ -222,7 +244,31 @@ def pairs(g, values, obs, clock, start, now):
         yield t, scale * p, scale * v
 
 
-def summarize(rows):
+def daily(rows, now):
+    """Summarize the same deduplicated pairs by UTC target day, newest first."""
+    by_day = {}
+    for t, (forecast, observed, issue) in rows.items():
+        day = t // DAY * DAY
+        by_day.setdefault(day, []).append((issue["published"], t, forecast - observed))
+    result = []
+    for day, pairs_on_day in sorted(by_day.items(), reverse=True):
+        issued, targets, errors = zip(*pairs_on_day, strict=True)
+        n = len(errors)
+        result.append({
+            "day": day,
+            "partial": day < now - WINDOW or day + DAY > now,
+            "first_issue": min(issued),
+            "last_issue": max(issued),
+            "first_target": min(targets),
+            "last_target": max(targets),
+            "n": n,
+            "bias": round(math.fsum(errors) / n, 3),
+            "rmse": round(math.sqrt(math.fsum(e * e for e in errors) / n), 3),
+        })
+    return result
+
+
+def summarize(rows, now=None):
     if not rows:
         return None
     # Split the same pairs by the issuing version. Different windows
@@ -246,6 +292,7 @@ def summarize(rows):
     p, v, issue = rows[t]
     return {
         "n": len(rows),
+        **({"daily": daily(rows, now)} if now is not None else {}),
         "versions": list(groups.values()),
         "days": len({t // DAY for t in rows}),
         "rmse": round(math.sqrt(square / len(rows)), 3),
@@ -273,6 +320,9 @@ def score(db, store, region, now, sites):
         (start - 2 * DAY, now),
     )
     for cycle, published, clock, proof, version, raw in issues:
+        if proof not in {"current", "receipt", "recovered"} or published >= now:
+            continue
+        clock = max(published, clock)
         issue = {
             "cycle": cycle,
             "published": published,
@@ -308,7 +358,7 @@ def score(db, store, region, now, sites):
             {
                 **vars(g),
                 "last_reading": max(obs[g.site], default=None),
-                "scores": {k: summarize(v) for k, v in bands[g.site].items()},
+                "scores": {k: summarize(v, None if k == "recovered" else now) for k, v in bands[g.site].items()},
             }
             for g in sites
         ],
@@ -321,6 +371,7 @@ def update(data, region_dir):
     with closing(archive(data, region)) as db:
         capture(db, data, region, gauges)
         now = int(time.time())
+        backfill(db, data, region, gauges, now)
         with db:
             db.execute("DELETE FROM issues WHERE clock<?", (now - WINDOW - 2 * DAY,))
             db.execute("DELETE FROM radar WHERE t<?", (now - WINDOW - HOUR,))

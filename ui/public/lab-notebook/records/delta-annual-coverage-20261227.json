@@ -1,0 +1,79 @@
+{
+  "id": "delta-annual-coverage-20261227",
+  "title": "Do we have a full seasonal cycle at the Delta thermometers?",
+  "date": "2026-12-27",
+  "phase": "Forecast verification",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "Only two of eight starts had a long enough temperature history. We needed four.",
+  "question": "Can this historical snapshot support an annual fit and prove which observations had arrived when the forecast began?",
+  "physics": "A short autumn record cannot identify a full seasonal cycle.",
+  "prediction": "Only historical simulations on the measurement clock were possible.",
+  "decision": "Keep the seasonal comparison exploratory and preserve the receipt caveat.",
+  "method": [
+    "Verify archive and earlier references, extract only the named station clocks, compare with the prior samples and count eligible station issues. Repeat both the short and long training rules with a positive recorded receipt no later than issue."
+  ],
+  "measured": [
+    "Report availability with and without the receipt rule by start and thermometer. If records are unavailable, report the limitation. No forecast claim from measurement times."
+  ],
+  "results": [
+    "Only two of eight starts had a long enough temperature history. We needed four.",
+    "Five inflows and four interior sites qualified on November 2. All twelve qualified on November 19. Stored receipt times could not verify even the shorter training history in any of 96 attempts."
+  ],
+  "limitations": [
+    "Two November starts qualify. The historical measurement clock cannot prove when observers first had the data. There is no matched outside forecast."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_thermal_year_20261227/delta-annual-coverage-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_thermal_year_20261227/README.md"
+    },
+    {
+      "label": "Archive reader",
+      "path": "tools/validation/bay_thermal_year_20261227/thermometers.py"
+    },
+    {
+      "label": "Station series",
+      "path": "tools/validation/bay_thermal_year_20261227/annualheat.npz"
+    },
+    {
+      "label": "Archive receipt",
+      "path": "tools/validation/bay_thermal_year_20261227/annualheat.json"
+    },
+    {
+      "label": "Seasonal estimates",
+      "path": "tools/validation/bay_thermal_year_20261227/cycles.py"
+    },
+    {
+      "label": "Scoring",
+      "path": "tools/validation/bay_thermal_year_20261227/audit.py"
+    },
+    {
+      "label": "Paired results",
+      "path": "tools/validation/bay_thermal_year_20261227/thermalscore.json"
+    },
+    {
+      "label": "Offline verification",
+      "path": "tools/validation/bay_thermal_year_20261227/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep the seasonal comparison exploratory and preserve the receipt caveat."
+    }
+  ]
+}

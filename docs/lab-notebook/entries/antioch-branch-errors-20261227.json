@@ -1,0 +1,100 @@
+{
+  "id": "antioch-branch-errors-20261227",
+  "title": "Why does the salt forecast miss at Antioch and Jersey Point?",
+  "date": "2026-12-27",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "summary": "After the initial update Antioch beat holding in one of four periods. Jersey Point beat it in all four.",
+  "question": "Are the conductivity errors at Antioch and Jersey Point mostly from the daily level, tidal fluctuations or the starting inventory? How do they compare with Emmaton and Collinsville?",
+  "physics": "The mean miss changes sign in the storm. One salt offset would hurt at least one case.",
+  "prediction": "The initial update helps the two San Joaquin sites, with losses elsewhere. See the field report for all five stations.",
+  "decision": "Separate front motion from the local tidal response. Leave the startup rules unchanged.",
+  "method": [
+    "Reproduce the four paired solutions and record the previously unavailable free and initialized concentrations at quarter-hour gauges. Decompose squared error into daily bias and within-day residual on identical supported pairs. Compare the two trajectories with each other and with holding the pre-issue reading."
+  ],
+  "measured": [
+    "Report absolute daily error, RMS at observed instants and the fraction of squared error from each component. Call a mechanism persistent only if it dominates in at least three supported events. Report changes of sign and all gauge losses."
+  ],
+  "results": [
+    "After the initial update Antioch beat holding in one of four periods. Jersey Point beat it in all four.",
+    "At Antioch the daily mean accounts for 84%, 64%, 39% and 70% of squared error in date order. The update reduces daily absolute error from 1517 to 892, 1550 to 671, 792 to 645 and 1103 to 977 µS/cm. By days 11–14 signed errors average +1353, +886, +748 and −1623 µS/cm.",
+    "Jersey Point falls from 342 to 92, 455 to 71, 211 to 88 and 300 to 228 µS/cm. Variation within the day dominates three periods here and at Emmaton. At Port Chicago the free run does better than the update in three periods. All original water, prediction and mass checks matched."
+  ],
+  "limitations": [
+    "The first three replays use some later boundary information. The storm has 332 hours and gaps including the end at Port Chicago. All four use historical initial conditions. No matching two-week DSM2 conductivity series was available."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_antioch_20261227/antioch-branch-errors-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_antioch_20261227/README.md"
+    },
+    {
+      "label": "Probe extraction and control checks",
+      "path": "tools/validation/bay_antioch_20261227/transect.py"
+    },
+    {
+      "label": "Scoring by forecast day",
+      "path": "tools/validation/bay_antioch_20261227/transect_scores.py"
+    },
+    {
+      "label": "Daily and quarter-hour errors",
+      "path": "tools/validation/bay_antioch_20261227/transect_scores.json"
+    },
+    {
+      "label": "Offline verification",
+      "path": "tools/validation/bay_antioch_20261227/verify.py"
+    },
+    {
+      "label": "sep03 input and prediction hashes",
+      "path": "tools/validation/bay_antioch_20261227/transect-sep03.json"
+    },
+    {
+      "label": "sep03 probe and observation arrays",
+      "path": "tools/validation/bay_antioch_20261227/transect-sep03.npz"
+    },
+    {
+      "label": "oct03 input and prediction hashes",
+      "path": "tools/validation/bay_antioch_20261227/transect-oct03.json"
+    },
+    {
+      "label": "oct03 probe and observation arrays",
+      "path": "tools/validation/bay_antioch_20261227/transect-oct03.npz"
+    },
+    {
+      "label": "nov02 input and prediction hashes",
+      "path": "tools/validation/bay_antioch_20261227/transect-nov02.json"
+    },
+    {
+      "label": "nov02 probe and observation arrays",
+      "path": "tools/validation/bay_antioch_20261227/transect-nov02.npz"
+    },
+    {
+      "label": "nov19 input and prediction hashes",
+      "path": "tools/validation/bay_antioch_20261227/transect-nov19.json"
+    },
+    {
+      "label": "nov19 probe and observation arrays",
+      "path": "tools/validation/bay_antioch_20261227/transect-nov19.npz"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Separate front motion from the local tidal response. Leave the startup rules unchanged."
+    }
+  ]
+}

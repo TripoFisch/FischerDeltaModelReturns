@@ -86,6 +86,30 @@ def net_flux(tw: np.ndarray, ta: np.ndarray, td: np.ndarray, wind_10m: np.ndarra
     return (1 - ALBEDO) * rs + sky - back - conduction - evaporation
 
 
+def _tributary_mix(inflows, i, flow, area, dx, speed):
+    """Return simultaneous incoming fractions and update the local turnover.
+
+    The routed discharge already includes the tributaries. Water whose
+    temperature is unknown retains the upstream temperature. If measured
+    tributaries exceed the routed flow, a fixed-volume balance requires the
+    surplus to leave at the mixed temperature. Use their full turnover for
+    stability without changing the prescribed hydraulic field.
+    """
+    groups = {}
+    for e, q, temp in inflows:
+        if q[i] > 0 and np.isfinite(q[i]) and np.isfinite(temp[i]):
+            groups.setdefault(e, []).append((float(q[i]), float(temp[i])))
+    mix = []
+    for e, streams in groups.items():
+        side = math.fsum(q for q, _ in streams)
+        total = max(side, float(flow[e]))
+        heat_flow = math.fsum(q * value for q, value in streams)
+        volume = max(float(area[e]) * dx[e], 1.0)
+        speed[e] = total * dx[e] / volume
+        mix.append((e, (total - side) / total, heat_flow / total))
+    return mix
+
+
 def run(
     lengths: Sequence[float],
     velocity: np.ndarray,  # [step, element], m/s
@@ -105,22 +129,34 @@ def run(
     t = np.array(initial, dtype=float)
     out[0] = t
     for i in range(1, steps):
-        u = np.clip(velocity[i - 1], 0, None)
+        u = np.maximum(np.asarray(velocity[i - 1], dtype=float), 0.0)
+        sources = _tributary_mix(inflows, i - 1, flow[i - 1], area[i - 1], dx, u) if inflows else ()
         sub = max(1, int(math.ceil(float(np.max(u * step / dx)) / 0.9)))
         dt = step / sub
         h = np.clip(depth[i - 1], 0.05, None)
         for _ in range(sub):
             up = np.concatenate([[boundary[i - 1]], t[:-1]])
+            # One advected mixture per junction. Sequential additions would
+            # count the same water twice and make stream order matter.
+            for e, main_fraction, side_temperature in sources:
+                up[e] = main_fraction * up[e] + side_temperature
             t = t - u * dt / dx * (t - up)
             t = t + dt * net_flux(t, weather["air_temperature"][i - 1], weather["dew_point"][i - 1],
                                   weather["wind_speed"][i - 1], weather["sunlight"][i - 1],
                                   weather["cloud_cover"][i - 1] if "cloud_cover" in weather else 0.0) / (RHO_CP * h)
-            for e, q, temp in inflows:
-                if np.isfinite(temp[i - 1]) and q[i - 1] > 0:
-                    vol = area[i - 1][e] * dx[e]
-                    t[e] += dt * q[i - 1] * (temp[i - 1] - t[e]) / max(vol, 1.0)
         out[i] = t
     return out
+
+
+def _at_station(model: np.ndarray, centres: np.ndarray, x: float) -> np.ndarray:
+    """Sample at the thermometer, extending the outermost value at each end."""
+    j = int(np.searchsorted(centres, x))
+    if j == 0 or j == len(centres):
+        return model[:, 0 if j == 0 else -1]
+    if centres[j] == x:
+        return model[:, j]
+    weight = (x - centres[j - 1]) / (centres[j] - centres[j - 1])
+    return model[:, j - 1] + weight * (model[:, j] - model[:, j - 1])
 
 
 def correct(model: np.ndarray, x_el: np.ndarray, t: np.ndarray, stations: Sequence[tuple[float, np.ndarray]],
@@ -131,8 +167,7 @@ def correct(model: np.ndarray, x_el: np.ndarray, t: np.ndarray, stations: Sequen
     reading its misfit fades over `hold_s` (e-folding)."""
     xs, cols = [], []
     for x, meas in sorted(stations, key=lambda s: s[0]):
-        e = int(np.clip(np.searchsorted(x_el, x), 0, len(x_el) - 1))
-        d = meas - model[:, e]
+        d = meas - _at_station(model, x_el, x)
         ok = np.isfinite(d)
         if not ok.any():
             continue  # a station with no reading in the window corrects nothing
@@ -159,7 +194,9 @@ def reach_temperature(field, shapes, step: int, top, weather: dict, inflows: lis
     then corrected toward `stations` ((chainage m, readings per step)) by
     `correct`. Returns (temperature [step, element], checks): each station's
     misfit before the correction, and its miss when the correction is made
-    from the other stations alone (left out), over the past steps. With
+    from the other stations alone (left out), over the past steps. This
+    omits that station from both initialization and correction, conditional
+    on the same prescribed release, tributaries, weather and flow. With
     `with_source`, also the temperature before the correction, the source it
     corrects (#103): (temperature, checks, uncorrected)."""
     import numpy as np
@@ -173,24 +210,39 @@ def reach_temperature(field, shapes, step: int, top, weather: dict, inflows: lis
     width = np.stack([shapes[j].width(np.maximum(q[:, j], 1e-3)) for j in range(len(els))], axis=1)
     depth = a / np.clip(width, 1.0, None)
     n = q.shape[0]
-    initial = np.full(len(els), top[0])
-    at0 = [(x, m[0]) for x, m in stations if np.isfinite(m[0])]
-    if at0:
-        xs, vs = zip(*sorted(at0))
-        initial = np.interp(x_el, xs, vs)
+    # The publisher already clips observations. Keep this boundary explicit
+    # for offline callers that also hold observations used for verification.
+    past = np.arange(n) <= i_now
+    stations = [(x, np.where(past, m, np.nan)) for x, m in stations]
 
+    def starting_profile(given):
+        at0 = [(x, m[0]) for x, m in given if np.isfinite(m[0])]
+        if not at0:
+            return np.full(len(els), top[0])
+        xs, vs = zip(*sorted(at0))
+        return np.interp(x_el, xs, vs)
+
+    initial = starting_profile(stations)
     model = run(lengths, u, depth, q, a, step, top, initial, weather, inflows)
     out = correct(model, x_el, times, stations)
 
     checks = []
-    past = np.arange(n) <= i_now
     for k, (x, meas) in enumerate(stations):
-        e = int(np.clip(np.searchsorted(x_el, x), 0, len(els) - 1))
         ok = past & np.isfinite(meas)
         if not ok.any():
             continue
-        loo = correct(model, x_el, times, [s for j, s in enumerate(stations) if j != k])
-        d0, d1 = meas[ok] - model[ok, e], meas[ok] - loo[ok, e]
+        others = [s for j, s in enumerate(stations) if j != k]
+        # Only repeat the historical integration when omission changes the
+        # initial state. Future steps do not enter these checks.
+        stop = min(n, i_now + 1)
+        seed = starting_profile(others) if np.isfinite(meas[0]) else initial
+        source = model[:stop]
+        if not np.array_equal(seed, initial):
+            source = run(lengths, u[:stop], depth[:stop], q[:stop], a[:stop], step,
+                         top[:stop], seed, weather, inflows)
+        loo = correct(source, x_el, times[:stop], [(pos, m[:stop]) for pos, m in others])
+        d0 = meas[ok] - _at_station(model, x_el, x)[ok]
+        d1 = meas[ok] - _at_station(loo, x_el, x)[ok[:stop]]
         checks.append({"station": names[k], "km": round(x / 1000, 1), "readings": int(ok.sum()),
                        "mean_misfit": round(float(d0.mean()), 2), "rms_misfit": round(float(np.sqrt((d0 ** 2).mean())), 2),
                        "left_out_mean": round(float(d1.mean()), 2), "left_out_rms": round(float(np.sqrt((d1 ** 2).mean())), 2)})

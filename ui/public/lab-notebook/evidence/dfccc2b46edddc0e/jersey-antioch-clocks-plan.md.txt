@@ -1,0 +1,13 @@
+# Are the San Joaquin comparison stations using the intended readings?
+
+Registered December 27, 2026 UTC before this local test on the dedicated research guest and workstation. Control is Sturgeon 2.1.2 at `511623e1969e0cfd3aa880995c5d1310c82f4379` plus the earlier local watershed repairs, including the local station check, one-issue reader corrected pool accounting, signed wave travel and the complete mean hold. Source and input hashes accompany the results.
+
+Do the measurement clocks and station identifiers match at Antioch, Jersey Point and Emmaton?
+
+The overlays use SJJ at Jersey Point while the conductivity check uses JER. Antioch is marked hourly on one list and event-based on another. Count actual raw CDEC conductivity pairs, differences between simultaneous SJJ and JER values, coverage and the fraction of verifications with a raw reading exactly on the model timestamp.
+
+Keep the gauges distinct. Compare raw clock and stored verification series on common times and report missing support or disagreements. Do not fill gaps or replace either gauge based on fit.
+
+Use only previously examined September 3, October 3 and November 2 conditional Sturgeon water and November 19 storm replay, 2026. The first three span 336 hours with some historical boundary information. The last covers 332 hours with archived inputs that may have been revised. Require the same 553-channel solution, matched mass checks, stage and starting state as in bay_seasons_20261227 and bay_marsh_20261227. Read the two immutable packages only, checking all 53 file receipts before and after. Use strictly the original one-time pre-issue analysis and the free model, with all comparison gauges excluded from the update. Respect the original raw measurement clock and the same paired verification-day rule of at least 48 observed quarter-hour samples. Require exact recorded predictions at all control points, identical water hashes, and sub-ppm unaccounted fractions. No modification to published inputs. No same-issue DSM2 EC comparison identified for these four cases. Holding uses the original last verified reading within six hours of issue when available. Preserve missing periods and score weeks, days 1–2, 3–5, 6–10, 11–14 and stations separately. These tests are diagnostic and neither tune coefficients nor select a winning location. Historical analysis does not represent the independent local starting rules in the current shadow solver.
+
+No online edits, no change to issued predictions, no opening protected forward tests. Use existing published evidence and local copies only. Record failures and limits. Stop on a mismatch in source, units, timestamps or coverage. No production promotion from a diagnostic or a synthetic check.

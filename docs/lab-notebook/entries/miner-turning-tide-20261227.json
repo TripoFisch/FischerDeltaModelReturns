@@ -1,0 +1,99 @@
+{
+  "id": "miner-turning-tide-20261227",
+  "title": "Does the mapped path in Miner Slough explain excessive flow at Sutter?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "summary": "Miner Slough bend resistance reduced Sutter RMS from 52.25 to 50.73 and 51.33 m³/s. The original DSM2 result was 52.24. Holding steady scored 21.54.",
+  "question": "Can bend losses along the dominant path through 388 reduce Sutter's false upstream flows without sacrificing its mean or a neighbor?",
+  "physics": "The simulated tide at Sutter remained about 2.8 times the measured amplitude.",
+  "prediction": "This case passed the screening rules but the sign of the original bias differs from December.",
+  "decision": "Keep the Miner cases for separate seasonal and transport tests. Leave the default unchanged.",
+  "method": [
+    "Compare both Miner sensitivity cases against original water, DSM2 and holding. Check signed mean bias, RMS, MAE, directions and fitted semidiurnal amplitude at Sutter, Steamboat, SDC, GSS, FPT, GES, DLC, their available upstream sum and First Mallard. Compare available level changes at SDC, GSS, FPT and DLC after removing means."
+  ],
+  "measured": [
+    "Require fewer false upstream readings at Sutter, lower full RMS and MAE and closer amplitude and absolute bias at both spacings. Require no supported losses and both water checks. Preserve the results even if the original bias is opposite to December's."
+  ],
+  "results": [
+    "Miner Slough bend resistance reduced Sutter RMS from 52.25 to 50.73 and 51.33 m³/s. The original DSM2 result was 52.24. Holding steady scored 21.54.",
+    "Both resolutions reduced bias and mean absolute error and removed one of the 29 false upstream readings. No protected neighbor breached the loss limit. Both water budgets closed."
+  ],
+  "limitations": [
+    "One historical storm, a later map archive and incomplete receipt timing. The original roughness might already include bend losses. This sensitivity needs separate salt and seasonal tests."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_slough_bends_20261227/miner-turning-tide-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_slough_bends_20261227/README.md"
+    },
+    {
+      "label": "Map extraction",
+      "path": "tools/validation/bay_slough_bends_20261227/lines.py"
+    },
+    {
+      "label": "Archived slough paths",
+      "path": "tools/validation/bay_slough_bends_20261227/lines.json"
+    },
+    {
+      "label": "Resistance calculation",
+      "path": "tools/validation/bay_slough_bends_20261227/bends.py"
+    },
+    {
+      "label": "Straight and curved tests",
+      "path": "tools/validation/bay_slough_bends_20261227/test_bends.py"
+    },
+    {
+      "label": "Trial solver",
+      "path": "tools/validation/bay_slough_bends_20261227/solve.py"
+    },
+    {
+      "label": "Comparison",
+      "path": "tools/validation/bay_slough_bends_20261227/turns.py"
+    },
+    {
+      "label": "Scores and loss checks",
+      "path": "tools/validation/bay_slough_bends_20261227/turns.json"
+    },
+    {
+      "label": "Verification",
+      "path": "tools/validation/bay_slough_bends_20261227/verify.py"
+    },
+    {
+      "label": "miner5 water",
+      "path": "tools/validation/bay_slough_bends_20261227/curves-miner5.npz"
+    },
+    {
+      "label": "miner5 receipt and geometry",
+      "path": "tools/validation/bay_slough_bends_20261227/curves-miner5.json"
+    },
+    {
+      "label": "miner10 water",
+      "path": "tools/validation/bay_slough_bends_20261227/curves-miner10.npz"
+    },
+    {
+      "label": "miner10 receipt and geometry",
+      "path": "tools/validation/bay_slough_bends_20261227/curves-miner10.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep the Miner cases for separate seasonal and transport tests. Leave the default unchanged."
+    }
+  ]
+}

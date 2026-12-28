@@ -1,0 +1,425 @@
+{
+  "n": 449,
+  "first": 1797782400,
+  "last": 1798185600,
+  "common": 512,
+  "coverage": {
+    "own": {
+      "n": 512,
+      "first": 1797782400,
+      "last": 1798242300,
+      "missing": 544
+    },
+    "ref": {
+      "n": 1056,
+      "first": 1797292800,
+      "last": 1798242300,
+      "missing": 0
+    }
+  },
+  "matches": {
+    "own_SUT": {
+      "n": 512,
+      "max": 34.63544496548847,
+      "over": 512
+    },
+    "own_SSS": {
+      "n": 512,
+      "max": 57.491521916967685,
+      "over": 512
+    },
+    "ref_SUT": {
+      "n": 1056,
+      "max": 33.365583469415185,
+      "over": 1056
+    },
+    "ref_SSS": {
+      "n": 1056,
+      "max": 52.953219171250964,
+      "over": 1056
+    }
+  },
+  "levels": {
+    "measured": {
+      "stage": {
+        "mean": -2.4726570704346472e-17,
+        "sd": 0.05847153059242203,
+        "residual": 0.02394859493222936,
+        "12.4206": {
+          "amplitude": 0.05018057646207526,
+          "peak_hour": 10.306874371918529
+        },
+        "23.9345": {
+          "amplitude": 0.05195869021666867,
+          "peak_hour": 13.474790443009521
+        }
+      },
+      "rms": 0.0
+    },
+    "own": {
+      "stage": {
+        "mean": 1.9781256563477176e-18,
+        "sd": 0.04072978623059801,
+        "residual": 0.017163156100201228,
+        "12.4206": {
+          "amplitude": 0.033864017357336254,
+          "peak_hour": 9.754125769377561
+        },
+        "23.9345": {
+          "amplitude": 0.03692117279886585,
+          "peak_hour": 12.665356920092023
+        }
+      },
+      "rms": 0.022865299121154942
+    },
+    "ref": {
+      "stage": {
+        "mean": 9.890628281738588e-19,
+        "sd": 0.04073478792074607,
+        "residual": 0.01716412510490902,
+        "12.4206": {
+          "amplitude": 0.033862748015832854,
+          "peak_hour": 9.754182275550761
+        },
+        "23.9345": {
+          "amplitude": 0.03692956149195354,
+          "peak_hour": 12.665630771836609
+        }
+      },
+      "rms": 0.02286382160622384
+    }
+  },
+  "sites": {
+    "SUT": {
+      "own": {
+        "stage_cycle": {
+          "mean": 1.6669380043556536,
+          "sd": 0.31448774749273317,
+          "residual": 0.1057425959484931,
+          "12.4206": {
+            "amplitude": 0.2419604053021556,
+            "peak_hour": 6.210715540030952
+          },
+          "23.9345": {
+            "amplitude": 0.3327941926755418,
+            "peak_hour": 6.338341674714914
+          }
+        },
+        "flow_cycle": {
+          "mean": 52.120304551680796,
+          "sd": 57.95954807581759,
+          "residual": 26.444726613785793,
+          "12.4206": {
+            "amplitude": 54.59376716021304,
+            "peak_hour": 10.676008742092177
+          },
+          "23.9345": {
+            "amplitude": 44.162838194459724,
+            "peak_hour": 14.187958761060626
+          }
+        },
+        "stage": {
+          "ratio": 1.385907080921588,
+          "hours": -0.4800478545013229
+        },
+        "flow": {
+          "ratio": 4.6867722003986545,
+          "hours": -1.9051359984745382
+        },
+        "velocity": {
+          "ratio": 3.3484857059617146,
+          "hours": -1.8969828480082889
+        },
+        "discharge_per_m": {
+          "ratio": 225.6309956665735,
+          "hours": 4.4652932020612255
+        },
+        "stage_rms": 0.10324682189956087,
+        "flow_rms": 52.41759384859195,
+        "flow_bias": -14.578230201281068,
+        "velocity_rms": 0.18067368210463067,
+        "negative": 108,
+        "both_positive": 108,
+        "observed_negative": 0,
+        "velocity_negative": 0,
+        "up_rms": 51.82729009826601,
+        "down_rms": 53.014798806126954,
+        "endpoint_difference_rms": 1.6903263779827284,
+        "endpoint_sign_disagreement": 4
+      },
+      "ref": {
+        "stage_cycle": {
+          "mean": 1.6669788732295048,
+          "sd": 0.3145032467481972,
+          "residual": 0.10572347631431345,
+          "12.4206": {
+            "amplitude": 0.24191918695781955,
+            "peak_hour": 6.21061721033671
+          },
+          "23.9345": {
+            "amplitude": 0.33286357786382265,
+            "peak_hour": 6.338823018650804
+          }
+        },
+        "flow_cycle": {
+          "mean": 52.130640615084786,
+          "sd": 57.96423501345192,
+          "residual": 26.4507652196467,
+          "12.4206": {
+            "amplitude": 54.6008532230944,
+            "peak_hour": 10.67458513431421
+          },
+          "23.9345": {
+            "amplitude": 44.16060836617522,
+            "peak_hour": 14.186178689780235
+          }
+        },
+        "stage": {
+          "ratio": 1.3856709894205517,
+          "hours": -0.480146184195565
+        },
+        "flow": {
+          "ratio": 4.6873805255656125,
+          "hours": -1.9065596062525039
+        },
+        "velocity": {
+          "ratio": 3.348746124241795,
+          "hours": -1.8983071074345723
+        },
+        "discharge_per_m": {
+          "ratio": 225.69872985152875,
+          "hours": 4.463967923977499
+        },
+        "stage_rms": 0.10324838895886737,
+        "flow_rms": 52.4242525816029,
+        "flow_bias": -14.567894137877074,
+        "velocity_rms": 0.18068981320976832,
+        "negative": 108,
+        "both_positive": 108,
+        "observed_negative": 0,
+        "velocity_negative": 0,
+        "up_rms": 51.833672336686995,
+        "down_rms": 53.021724946297816,
+        "endpoint_difference_rms": 1.6901992240525106,
+        "endpoint_sign_disagreement": 4
+      },
+      "observations": {
+        "stage": {
+          "mean": 1.9715332917594657,
+          "sd": 0.23836866230903656,
+          "residual": 0.08249487487682666,
+          "12.4206": {
+            "amplitude": 0.17458631147281456,
+            "peak_hour": 6.690763394532275
+          },
+          "23.9345": {
+            "amplitude": 0.2568628211523574,
+            "peak_hour": 7.266323941427794
+          }
+        },
+        "flow": {
+          "mean": 66.69853475296186,
+          "sd": 13.202891996345041,
+          "residual": 4.45869516589968,
+          "12.4206": {
+            "amplitude": 11.648478915951863,
+            "peak_hour": 0.1605447405667135
+          },
+          "23.9345": {
+            "amplitude": 12.296499466886887,
+            "peak_hour": 15.614055944569163
+          }
+        },
+        "velocity": {
+          "mean": 0.26255567037861915,
+          "sd": 0.06191480805277573,
+          "residual": 0.02026775878717017,
+          "12.4206": {
+            "amplitude": 0.054867349502973506,
+            "peak_hour": 0.3113196284046089
+          },
+          "23.9345": {
+            "amplitude": 0.05815925748186115,
+            "peak_hour": 16.317620735590868
+          }
+        },
+        "discharge_per_m": {
+          "ratio": 66.72045945461015,
+          "hours": 5.890381346034438
+        }
+      }
+    },
+    "SSS": {
+      "own": {
+        "stage_cycle": {
+          "mean": 1.6357215103965028,
+          "sd": 0.3225578418228776,
+          "residual": 0.10569209171846541,
+          "12.4206": {
+            "amplitude": 0.25158509481791297,
+            "peak_hour": 5.950393767926665
+          },
+          "23.9345": {
+            "amplitude": 0.33812336288203254,
+            "peak_hour": 5.923256127141264
+          }
+        },
+        "flow_cycle": {
+          "mean": 42.43181924040705,
+          "sd": 75.29416415318205,
+          "residual": 31.534624632396635,
+          "12.4206": {
+            "amplitude": 73.53201241688211,
+            "peak_hour": 9.777545566868632
+          },
+          "23.9345": {
+            "amplitude": 56.974336381855146,
+            "peak_hour": 13.30164117100913
+          }
+        },
+        "stage": {
+          "ratio": 1.2995751107948361,
+          "hours": -0.2396478100985462
+        },
+        "flow": {
+          "ratio": 0.9708789490979015,
+          "hours": -0.41538565008038475
+        },
+        "velocity": {
+          "ratio": 1.0822334521160586,
+          "hours": -0.4746068101545031
+        },
+        "discharge_per_m": {
+          "ratio": 292.2749158494528,
+          "hours": 3.8271517989419657
+        },
+        "stage_rms": 0.08278228283705784,
+        "flow_rms": 23.50445033913765,
+        "flow_bias": -8.291977780364162,
+        "velocity_rms": 0.0863028415300393,
+        "negative": 160,
+        "both_positive": 33,
+        "observed_negative": 136,
+        "velocity_negative": 123,
+        "up_rms": 22.27111600508994,
+        "down_rms": 25.556373343904188,
+        "endpoint_difference_rms": 9.403452037971325,
+        "endpoint_sign_disagreement": 7
+      },
+      "ref": {
+        "stage_cycle": {
+          "mean": 1.6357546067715754,
+          "sd": 0.3225778604660946,
+          "residual": 0.10568205810052154,
+          "12.4206": {
+            "amplitude": 0.2515462824986471,
+            "peak_hour": 5.950269478320923
+          },
+          "23.9345": {
+            "amplitude": 0.33819202400324405,
+            "peak_hour": 5.923725361766965
+          }
+        },
+        "flow_cycle": {
+          "mean": 42.44811422668215,
+          "sd": 75.300965551135,
+          "residual": 31.53786631662816,
+          "12.4206": {
+            "amplitude": 73.5460287946799,
+            "peak_hour": 9.77679330238064
+          },
+          "23.9345": {
+            "amplitude": 56.97329657167008,
+            "peak_hour": 13.300402430138574
+          }
+        },
+        "stage": {
+          "ratio": 1.299374623861591,
+          "hours": -0.2397720997042887
+        },
+        "flow": {
+          "ratio": 0.9710640141559517,
+          "hours": -0.41613791456837745
+        },
+        "velocity": {
+          "ratio": 1.082436962788425,
+          "hours": -0.4753760043569688
+        },
+        "discharge_per_m": {
+          "ratio": 292.3757332612358,
+          "hours": 3.8265238240597164
+        },
+        "stage_rms": 0.08278817750875277,
+        "flow_rms": 23.522592188507428,
+        "flow_bias": -8.275682794089064,
+        "velocity_rms": 0.08636361180431296,
+        "negative": 160,
+        "both_positive": 33,
+        "observed_negative": 136,
+        "velocity_negative": 123,
+        "up_rms": 22.286363676827538,
+        "down_rms": 25.576322088988274,
+        "endpoint_difference_rms": 9.402719925832729,
+        "endpoint_sign_disagreement": 7
+      },
+      "observations": {
+        "stage": {
+          "mean": 1.748839216035635,
+          "sd": 0.2532199080086536,
+          "residual": 0.08556606147125773,
+          "12.4206": {
+            "amplitude": 0.19359026864098716,
+            "peak_hour": 6.190041578025212
+          },
+          "23.9345": {
+            "amplitude": 0.26505246776279195,
+            "peak_hour": 6.516040253020823
+          }
+        },
+        "flow": {
+          "mean": 50.723797020771215,
+          "sd": 78.13893176011086,
+          "residual": 31.8039306602661,
+          "12.4206": {
+            "amplitude": 75.73757004949469,
+            "peak_hour": 10.192931216949017
+          },
+          "23.9345": {
+            "amplitude": 60.427836995710514,
+            "peak_hour": 14.525345040878337
+          }
+        },
+        "velocity": {
+          "mean": 0.2133735768374165,
+          "sd": 0.2683826320349097,
+          "residual": 0.10071113090526251,
+          "12.4206": {
+            "amplitude": 0.25533773862285625,
+            "peak_hour": 10.437590864926173
+          },
+          "23.9345": {
+            "amplitude": 0.22058015767501535,
+            "peak_hour": 14.39420892145216
+          }
+        },
+        "discharge_per_m": {
+          "ratio": 391.2261219594147,
+          "hours": 4.002889638923804
+        }
+      }
+    }
+  },
+  "inputs": {
+    "tools/validation/scorecard_20261225/thirtieth/water-trials.zip": "fab66aea6c7767d7b1d8c0adb68c7a79a1ebb38a7f8bc56b3d6732a5e5784a49",
+    "tools/validation/scorecard_20261225/thirtyfirst/water-trials.zip": "bafae41353ec7ed6fd1a01fcc336e35b845f1d1ee07fbb936cf9484ba9cce3d0",
+    "tools/validation/watershed_flow_20261227/indicators.csv": "c5289c571464f2a67605b4c419c6ba39ff9f69fa08abefe9d9302d514df51f5b",
+    "tools/validation/bay_sutter_levels_20261227/december.json": "fdd1ef37edc9ac34e3dad60c0f8878b9d04544311d20e56af9c5183227680926",
+    "tools/validation/bay_sutter_publication_20261227/sloughs.npz": "224eabe072aefc1e26ec924e56366145e763bfa54316c2b84d161b8277c9524b",
+    "tools/validation/bay_sutter_publication_20261227/sloughs.json": "0a8c6d95e7a9f9d312d6a57502325f9f4a973cc1efd55aa778caa8b5b4be6df0",
+    "tools/validation/bay_sutter_publication_20261227/published.py": "a24f66d4c5e69af485b8e2a91a98bb383bef177156416395250bceb1d3d6b3e0",
+    "tools/validation/bay_sutter_publication_20261227/recover.py": "9af5ffde4b9acfa89e103972fa58748ed90eeba076033f7beaa38a8c25e6a879",
+    "tools/validation/bay_fork_stage_20261227/fork.py": "4670803c0263b838e9fc4bfdaf34ed08687340ede8d3140dd970fa36d49a1f97",
+    "python/fdmr_plugins/dsm2/fields.py": "328f2b29ef3bb7fa7c55e1d3ff28c7d00eea5a7e7057a84e34f0016c3114c20c",
+    "python/fdmr_runner/ledger.py": "17b339938d9d037c14e0f3a589ec99d696f20d9fd64952e339b65142c633ff58"
+  }
+}

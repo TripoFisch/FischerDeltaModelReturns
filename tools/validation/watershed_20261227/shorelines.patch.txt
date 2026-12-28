@@ -1,0 +1,227 @@
+diff --git a/python/fdmr_runner/display_water.py b/python/fdmr_runner/display_water.py
+index d44cc4fb..8a204a67 100644
+--- a/python/fdmr_runner/display_water.py
++++ b/python/fdmr_runner/display_water.py
+@@ -7,6 +7,8 @@ import math
+ import shutil
+ from pathlib import Path
+ 
++import tomllib
++
+ 
+ def validate(data: dict) -> None:
+     if data.get("schema") != 1 or data.get("scope") != "display-only":
+@@ -82,6 +84,22 @@ def publish(region_dir: Path, cycle_dir: Path, index: dict) -> None:
+     # the asset above, and refuse a missing mask target in live or mixed cycles.
+     if index.get("hindcast") and masked.isdisjoint(declared):
+         return
++    if not masked <= declared and (region_dir / "region.toml").is_file():
++        # The Bay–Delta asset covers both the routed rivers and the externally
++        # supplied meshes. River-only replays and cycles awaiting a mesh can
++        # use the same banks. Check against the full registry before subsetting
++        # so a misspelled reach can never silently disappear.
++        config = tomllib.loads((region_dir / "region.toml").read_text(encoding="utf8"))
++        known = {r["id"] for r in config["reaches"]}
++        rivers = {r["id"] for r in config["reaches"] if r["kind"] == "river-routing"}
++        if masked <= known and declared <= known and rivers & declared & masked and rivers <= masked:
++            data["reaches"] = [r for r in data["reaches"] if r in declared]
++            data["unmodelled_connections"] = [
++                c for c in data.get("unmodelled_connections", []) if c["reach"] in declared
++            ]
++            (cycle_dir / "display_water.json").write_text(json.dumps(data, separators=(",", ":")), encoding="utf8")
++            index["display_water"] = "display_water.json"
++            return
+     if not masked <= declared:
+         raise ValueError("display water names a reach absent from this cycle")
+     shutil.copyfile(source, Path(cycle_dir) / "display_water.json")
+diff --git a/ui/src/compute-interface/format.ts b/ui/src/compute-interface/format.ts
+index 3c55c66e..4748c22f 100644
+--- a/ui/src/compute-interface/format.ts
++++ b/ui/src/compute-interface/format.ts
+@@ -246,6 +246,8 @@ export interface FloodLand {
+ 
+ /** A river reach (`geometry/<reach>.json`, dims 1). */
+ export interface LineGeometry {
++  /** Published reach id. Legacy geometry may only supply the coordinates. */
++  reach?: string;
+   /** `width_m`: the water's surface width there; `fickian_m`: how far below a release Fischer's dispersion holds. */
+   elements: { start_m: number; end_m: number; width_m?: number; fickian_m?: number }[];
+   /** One polyline per element, (lon, lat), upstream to downstream. */
+diff --git a/ui/src/ui/App.svelte b/ui/src/ui/App.svelte
+index 936d472d..f19e35c3 100644
+--- a/ui/src/ui/App.svelte
++++ b/ui/src/ui/App.svelte
+@@ -571,7 +571,8 @@
+   const drawn = new Set<string>();
+   const painter = new FramePainter<Frame>((f) => {
+     if (map && reach) {
+-      const s = drawFrame(map, reach, f, nets, meshes, lineReaches, displayWater, waterSupportState === "unavailable", particleCanvas);
++      const noBanks = waterSupportState === "loading" || waterSupportState === "unavailable";
++      const s = drawFrame(map, reach, f, nets, meshes, lineReaches, displayWater, noBanks, particleCanvas);
+       supportMismatch = s.omitted > 0 || s.unmatchedParcels > 0;
+     }
+   });
+diff --git a/ui/src/ui/displayWater.test.ts b/ui/src/ui/displayWater.test.ts
+index b47dcb93..e4ecca4c 100644
+--- a/ui/src/ui/displayWater.test.ts
++++ b/ui/src/ui/displayWater.test.ts
+@@ -117,3 +117,42 @@ test("network bank placement preserves particle counts, fractions and concentrat
+   assert.equal(output.pollutant.features[1].properties.c, Math.log10(70));
+   assert.deepEqual(frame, before);
+ });
++
++test("river dots respect the connected bank, missing support and tracer chainage", () => {
++  const draw = drawFunction();
++  const river = { geometry: { reach: "river" }, halfWidth: () => 1,
++    place: (x: number, y = 0, width = 0) => [x, width * y] };
++  const mask = water([[rect(0, -0.1, 0.5, 0.1)], [rect(0, 0.4, 0.5, 0.9)]]);
++  mask.reaches.add("river");
++  const f = { particleX: [0.1, 0.7], particleLateral: [0.8, 0.2], particleSpeed: [1, 1],
++    parcelX: [0.7], parcelConcentration: [0.01], certainty: 1, layer: "plain", networks: [], lines: [], meshes: [] };
++  const before = structuredClone(f), points: Point[] = [], tracers: Point[] = [];
++  const sink = { beginFrame() {}, endFrame() {},
++    pushFlow(x: number, y: number) { points.push([x, y]); },
++    pushParcel(x: number, y: number) { tracers.push([x, y]); } };
++  assert.deepEqual(draw({}, river, f, [], [], new Map(), mask, false, sink), { omitted: 1, unmatchedParcels: 1 });
++  assert.equal(points.length, 1);
++  assert.ok(Math.abs(points[0][1] - 0.08) < 1e-8);
++  assert.deepEqual(tracers, [[0.7, -1]]);
++  assert.equal(draw({}, river, f, [], [], new Map(), undefined, true, sink).omitted, 2);
++  assert.equal(points.length, 1);
++  assert.deepEqual(tracers[1], tracers[0]);
++  assert.deepEqual(f, before);
++});
++
++test("a stream crossing needs a single continuous nearby course and no intervening bank", () => {
++  const m = 1 / 111195;
++  const check = (streams: Point[][], barrier = false) => {
++    const polygons = [[rect(1, 1, 1.5, 1.5)]];
++    if (barrier) polygons.push([rect(-10*m, 3*m, 10*m, 5*m)]);
++    const mask = new DisplayWater({ ...water(polygons).file, waterway_lines: streams });
++    return mask.streamCrossing([0,0], [0,-40*m], [0,40*m]);
++  };
++  const near: Point[] = [[-15*m, 11*m], [15*m, 11*m]];
++  assert.ok(Math.abs(check([near])![1] / m - 11) < 1e-8);
++  assert.equal(check([near], true), null);
++  assert.equal(check([near, [[-20*m,-15*m],[20*m,-15*m]]]), null);
++  assert.equal(check([[[-20*m,30*m],[20*m,30*m]]]), null);
++  assert.equal(check([[[-2*m,11*m],[20*m,11*m]]]), null);
++  assert.equal(check([[[-9*m,-10*m],[9*m,30*m]]]), null);
++});
+diff --git a/ui/src/ui/displayWater.ts b/ui/src/ui/displayWater.ts
+index 52d7d805..038bbe68 100644
+--- a/ui/src/ui/displayWater.ts
++++ b/ui/src/ui/displayWater.ts
+@@ -134,6 +134,37 @@ export class DisplayWater {
+     });
+   }
+ 
++  /** Only the ambient symbol may follow a detailed stream across the
++   * routed river's section. Reject branches, short fragments and banks. */
++  streamCrossing(centre: Point, left: Point, right: Point): Point | null {
++    const cos = Math.cos(centre[1] * Math.PI / 180);
++    const d = sub(right, left);
++    const span = Math.hypot(d[0] * cos, d[1]) * 111195;
++    if (!span || this.contains(centre)) return null;
++    let hit: Point | null = null;
++    for (const { a, b } of this.streams.query(box(left, right))) {
++      const v = sub(b, a), q = sub(a, left), den = cross(d, v);
++      if (Math.abs(den) < 1e-24) continue;
++      const t = cross(q, v) / den, u = cross(q, d) / den;
++      if (t < 0 || t > 1 || u < 0 || u > 1) continue;
++      const length = Math.hypot(v[0] * cos, v[1]) * 111195;
++      // Same segment for at least 10 m on each side, within 45 degrees
++      // of the flow direction. A second crossing is always ambiguous.
++      if (hit || Math.abs(t - 0.5) * span > 25 || Math.min(u, 1-u) * length < 10 ||
++          Math.abs(den * cos) * 111195 ** 2 < Math.SQRT1_2 * span * length) return null;
++      hit = [left[0] + t*d[0], left[1] + t*d[1]];
++    }
++    if (!hit) return null;
++    const step = sub(hit, centre);
++    for (const {a, b} of this.edges.query(box(centre, hit))) {
++      const v = sub(b, a), q = sub(a, centre), den = cross(step, v);
++      if (Math.abs(den) < 1e-24) continue;
++      const t = cross(q, v) / den, u = cross(q, step) / den;
++      if (t >= 0 && t <= 1 && u >= 0 && u <= 1) return null;
++    }
++    return hit;
++  }
++
+   contains(p: Point): boolean {
+     const px = p[0], py = p[1];
+     if (!Number.isFinite(px) || !Number.isFinite(py)) return false;
+diff --git a/ui/src/ui/map.ts b/ui/src/ui/map.ts
+index 99f18b0c..7181f2a3 100644
+--- a/ui/src/ui/map.ts
++++ b/ui/src/ui/map.ts
+@@ -506,10 +506,25 @@ export function drawFrame(
+     ...f.lines.flatMap((lf) => (lines.has(lf.id) ? [[lines.get(lf.id)!, lf] as [Reach, typeof lf]] : [])),
+   ];
+   for (const [r, rf] of rivers) {
++    if (!rf.particleX.length) continue;
+     const col = paint(rf.particleValue, rf.certainty, rf.particleFlood);
++    const banks = displayWater?.reaches.has(r.geometry.reach ?? "") ? displayWater : undefined;
+     for (let i = 0; i < rf.particleX.length; i++) {
+-      const hw = r.halfWidth(rf.particleX[i]);
+-      emitFlow(r.place(rf.particleX[i], rf.particleLateral[i], hw), rf.particleSpeed[i], col(i), volumeShapeFor("line", hw * 2));
++      const x = rf.particleX[i], hw = r.halfWidth(x), lateral = rf.particleLateral[i];
++      if (supportUnavailable) { support.omitted++; continue; }
++      let position: [number, number] | null;
++      if (banks) {
++        const centre = r.place(x);
++        const left = r.place(x, -1, hw), right = r.place(x, 1, hw);
++        position = banks.channel(centre, left, right, lateral);
++        // Some narrow tributaries have only a mapped line. That establishes
++        // location, never a width or a path across to a nearby branch.
++        if (!position) position = banks.onStream(centre) ? centre : banks.streamCrossing(centre, left, right);
++      } else {
++        position = r.place(x, lateral, hw);
++      }
++      if (!position) { support.omitted++; continue; }
++      emitFlow(position, rf.particleSpeed[i], col(i), volumeShapeFor("line", hw * 2));
+     }
+   }
+   for (const nf of f.networks) {
+@@ -556,7 +571,9 @@ export function drawFrame(
+     const every = Math.max(1, Math.ceil(n / MAX_DRAWN_PARCELS));
+     for (let i = 0; i < n; i += every) {
+       const lateral = ((i * 2654435761) % 1000) / 500 - 1; // a steady spread across the channel
+-      emitParcel(r.place(rf.parcelX[i], lateral, r.halfWidth(rf.parcelX[i])), Math.log10(Math.max(1e-9, rf.parcelConcentration[i] * 1000)));
++      const position = r.place(rf.parcelX[i], lateral, r.halfWidth(rf.parcelX[i]));
++      if (!supported(r.geometry.reach ?? "", position)) support.unmatchedParcels++;
++      emitParcel(position, Math.log10(Math.max(1e-9, rf.parcelConcentration[i] * 1000)));
+     }
+   }
+   for (const nf of f.networks) {
+--- /dev/null
++++ b/python/tests/test_bay_banks.py
+@@ -0,0 +1,29 @@
++"""The SF bank asset is reusable by river replays and the complete nine-region cycle."""
++
++import json
++from pathlib import Path
++
++import pytest
++from fdmr_runner import display_water
++from fdmr_runner.region import load_region
++
++
++def test_sacramento_and_delta_support_full_and_river_only(tmp_path):
++    region = Path(__file__).resolve().parents[2] / "regions/sf-bay-delta"
++    reaches = load_region(region).reaches
++    index = {"reaches": reaches}
++    display_water.publish(region, tmp_path, index)
++    file = tmp_path / index["display_water"]
++    assert file.read_bytes() == (region / "display_water.json").read_bytes()
++    full = json.loads(file.read_bytes())
++    assert set(full["reaches"]) == {r["id"] for r in reaches} - {"canals"}
++    assert set(full["provenance"]["geometry_sha256"]) == set(full["reaches"])
++    rivers = [r for r in reaches if r["kind"] == "river-routing"]
++    replay = {"reaches": rivers, "hindcast": {"as_of": "2026-12-01T00:00:00Z"}}
++    display_water.publish(region, tmp_path, replay)
++    subset = json.loads(file.read_bytes())
++    display_water.validate(subset)
++    assert set(subset["reaches"]) == {r["id"] for r in rivers}
++    assert full["geojson"] == subset["geojson"]
++    with pytest.raises(ValueError, match="absent"):
++        display_water.publish(region, tmp_path, {"reaches": [{"id": "typo"}, *rivers]})

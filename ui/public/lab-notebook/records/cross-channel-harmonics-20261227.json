@@ -1,0 +1,75 @@
+{
+  "id": "cross-channel-harmonics-20261227",
+  "title": "Can a week of flow separate tidal slack from closure?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "A weekly tidal fit recognized the storm pulse but missed 389 active windows overall. It also indicated activity in 17 quiet windows.",
+  "question": "Does a causal weekly fit to the tidal flow reduce the cost of holding an inferred opening?",
+  "physics": "Harmonics cannot capture every change in gate operations and river flow.",
+  "prediction": "The seasonal imbalance and absence of independently dated gate movements limit interpretation.",
+  "decision": "Reject the weekly condition and retain the missed events.",
+  "method": [
+    "Use a trailing week with at least 90 percent hourly coverage and 6 days span. Fit constant, linear drift, 12.4206-hour and 23.9345-hour sine and cosine terms by ordinary least squares. Apply only where the earlier eight-hour extension qualified and the fitted magnitude at the last measurement is below the gate threshold. Require at least two strong predictions at hourly intervals in the following eight. Leave unsupported cases at the current rule."
+  ],
+  "measured": [
+    "Compare against the same two controls. Require lower total errors than both and no increase in either error type from current overall or in any month with both classes and 96 starts. Report storm issue, overlapping hours, eligibility, and history changes. Test the fit on a synthetic oscillation, true stop and missing week."
+  ],
+  "results": [
+    "A weekly tidal fit recognized the storm pulse but missed 389 active windows overall. It also indicated activity in 17 quiet windows.",
+    "The total of 406 mistakes exceeded the 79 from the eight-hour extension. October and November both saw more false openings than under the existing rule."
+  ],
+  "limitations": [
+    "The 3,011 measurement-time starts overlap. No starts had confirmed receipt times. The gate movement is inferred from activity without independent operational evidence."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_gate_tide_20261227/cross-channel-harmonics-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_gate_tide_20261227/README.md"
+    },
+    {
+      "label": "Causal predictions",
+      "path": "tools/validation/bay_gate_tide_20261227/slack_tide.py"
+    },
+    {
+      "label": "Class errors and changed hours",
+      "path": "tools/validation/bay_gate_tide_20261227/slack_tide.json"
+    },
+    {
+      "label": "Synthetic checks",
+      "path": "tools/validation/bay_gate_tide_20261227/test_slack_tide.py"
+    },
+    {
+      "label": "Offline verifier",
+      "path": "tools/validation/bay_gate_tide_20261227/verify.py"
+    },
+    {
+      "label": "Earlier measurements",
+      "path": "tools/validation/bay_cross_channel_20261227/gatehistory.npz"
+    },
+    {
+      "label": "Archive receipt",
+      "path": "tools/validation/bay_cross_channel_20261227/gatehistory.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject the weekly condition and retain the missed events."
+    }
+  ]
+}

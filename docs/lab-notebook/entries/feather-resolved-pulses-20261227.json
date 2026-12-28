@@ -1,0 +1,88 @@
+{
+  "id": "feather-resolved-pulses-20261227",
+  "title": "Can identifiable release changes improve the Gridley forecast?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "summary": "Six large hourly release increments cut April three-hour error to 1.20 m³/s against 4.89 for holding steady. November contained no qualifying release changes.",
+  "question": "Is the arrival of a clear upstream release change more reliable than passing every small wiggle downstream?",
+  "physics": "The upstream signal is physically interpretable and uses the existing wave detector’s thresholds. Six increments may belong to fewer distinct events.",
+  "prediction": "The large April reduction has no independent active-event repeat and no contemporaneous provider comparison.",
+  "decision": "Retain the pulse predictor as an experiment only. Require an independent release event and paired provider input before enabling it.",
+  "method": [
+    "Repeat the exact hourly release comparison with the existing river calibration event thresholds, 10 m³/s and 8 percent on an hourly increment. Propagate only increments crossing both limits that have yet to arrive using the fixed three-hour lag. Hold the measured station when no such pulse exists. No future release or flow measurement in the predictor."
+  ],
+  "measured": [
+    "Count active starts, changes, mean errors and RMSE at 1, 2, 3, 6, 24 and 48 hours on the original supports. Compare with holding still and the unfiltered predictor. Report missing events as missing evidence."
+  ],
+  "results": [
+    "Six large hourly release increments cut April three-hour error to 1.20 m³/s against 4.89 for holding steady. November contained no qualifying release changes.",
+    "The changes affected just seven of 550 April starts at the three-hour lead. April 24-hour error fell from 20.30 to 18.49 m³/s. The November method reverted to the last reading throughout."
+  ],
+  "limitations": [
+    "Only the saved historical periods were used. The original hourly GRIC1 forecasts for the ten Gridley issues were unavailable. Revised observations may differ from those originally received.",
+    "These records overlap and have been examined before. A causal observation-time replay cannot establish what was available at the original publication time."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_clock_20261227/feather-resolved-pulses-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_clock_20261227/README.md"
+    },
+    {
+      "label": "Pulse method",
+      "path": "tools/validation/bay_clock_20261227/pulses.py"
+    },
+    {
+      "label": "Paired lead times",
+      "path": "tools/validation/bay_clock_20261227/pulses.json"
+    },
+    {
+      "label": "Archive receipts",
+      "path": "tools/validation/bay_clock_20261227/history-source.json"
+    },
+    {
+      "label": "Hourly and quarter-hourly records",
+      "path": "tools/validation/bay_clock_20261227/history.csv"
+    },
+    {
+      "label": "Historical extraction",
+      "path": "tools/validation/bay_clock_20261227/history_source.py"
+    },
+    {
+      "label": "Release and fork diagnostic",
+      "path": "tools/validation/bay_clock_20261227/history.py"
+    },
+    {
+      "label": "Flow results",
+      "path": "tools/validation/bay_clock_20261227/history.json"
+    },
+    {
+      "label": "Research environment and checks",
+      "path": "tools/validation/bay_clock_20261227/runtime.json"
+    },
+    {
+      "label": "Portable verification",
+      "path": "tools/validation/bay_clock_20261227/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Retain the pulse predictor as an experiment only. Require an independent release event and paired provider input before enabling it."
+    }
+  ]
+}

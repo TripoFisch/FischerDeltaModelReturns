@@ -1,0 +1,75 @@
+{
+  "id": "marsh-transfer-neighbors-20261228",
+  "title": "Does the regional temperature change transfer to other waterways?",
+  "date": "2026-12-28",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "summary": "Transferring the temperature change to other stations lowered daily RMS from 1.505 to 0.978 °C inside the Delta and 1.493 to 1.042 at its inflows.",
+  "question": "Does the same estimate work at independent thermometers, including the six river inputs upstream of the Delta?",
+  "physics": "Independent target temperatures provide some support for a regional seasonal component.",
+  "prediction": "The pooled improvement did not establish the minimum coverage at every site.",
+  "decision": "Keep the estimate experimental until more sites and seasons can be tested.",
+  "method": [
+    "Repeat the temperature test for every interior thermometer and inflow in the annual study. Always remove the target from the donor list. Apply the same target clock and screening to all. Compare joint-measurement daily RMS and MAE per site and for the two groups with equal station-day weights overall, each week and on day 14. Report ineligible stations."
+  ],
+  "measured": [
+    "Require at least 14 common starts per site, lower error overall and in week two for both groups, and no site losing more than five percent RMS relative to holding. Do not select a new donor set based on the results."
+  ],
+  "results": [
+    "Transferring the temperature change to other stations lowered daily RMS from 1.505 to 0.978 °C inside the Delta and 1.493 to 1.042 at its inflows.",
+    "On day 14 the corresponding errors fell from 2.286 to 1.318 and 2.128 to 1.293 °C. OH4 lacked eligible starts. BDL and FPT supplied only nine and eight."
+  ],
+  "limitations": [
+    "The 25 daily issues overlap and cover a single autumn. No start qualifies by receipt times. No full matching forecast sequence from DSM2 or the current solver."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_marsh_cooling_20261228/marsh-transfer-neighbors-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_marsh_cooling_20261228/README.md"
+    },
+    {
+      "label": "Seasonal transfer",
+      "path": "tools/validation/bay_marsh_cooling_20261228/cooling.py"
+    },
+    {
+      "label": "Hourly and daily results",
+      "path": "tools/validation/bay_marsh_cooling_20261228/cooling.json"
+    },
+    {
+      "label": "Synthetic checks",
+      "path": "tools/validation/bay_marsh_cooling_20261228/test_cooling.py"
+    },
+    {
+      "label": "Offline reproduction",
+      "path": "tools/validation/bay_marsh_cooling_20261228/verify.py"
+    },
+    {
+      "label": "Leave one station out",
+      "path": "tools/validation/bay_marsh_cooling_20261228/neighbors.py"
+    },
+    {
+      "label": "Results at the twelve sites",
+      "path": "tools/validation/bay_marsh_cooling_20261228/neighbors.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered on December 28 before testing this question."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Results checked on 28 December UTC. Keep the estimate experimental until more sites and seasons can be tested."
+    }
+  ]
+}

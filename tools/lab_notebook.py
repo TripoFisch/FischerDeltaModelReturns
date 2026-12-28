@@ -140,17 +140,94 @@ def track_for_phase(phase: str) -> tuple[str, str, str]:
     return slug, phase, ""
 
 
-def shell(title: str, body: str, nav_stats: str = "", active: str = "index", scripts: str = "") -> str:
+PUBLIC_ROOT = "https://tripofisch.com/sturgeon/lab-notebook/"
+
+
+def discovery(title: str, page: str, summary: str) -> str:
+    """Publish the same identity in HTML, sharing metadata and the static site map."""
+    url = PUBLIC_ROOT + page
+    name = f"{title} · Sturgeon lab notebook"
+    description = " ".join(summary.split())
+    if len(description) > 205:
+        description = description[:202].rsplit(" ", 1)[0].rstrip(".,:") + "…"
+    org = {"@type": "Organization", "@id": "https://tripofisch.com/#organization", "name": "TripoFisch"}
+    image = "https://tripofisch.com/assets/tripofisch.png"
+    entry = page not in ("", "coverage.html")
+    links = [("TripoFisch", "https://tripofisch.com/"), ("Sturgeon", "https://tripofisch.com/sturgeon/"),
+             ("Lab notebook", PUBLIC_ROOT)]
+    if page:
+        links.append((title, url))
+    subject = {
+        "@type": "Article" if entry else ("WebPage" if page else "CollectionPage"),
+        "url": url, "name": title, "description": description, "publisher": org,
+        "isPartOf": {"@id": "https://tripofisch.com/#website"}, "inLanguage": "en",
+    }
+    if entry:
+        subject.update(headline=title, mainEntityOfPage=url, author=org,
+                       encoding={"@type": "MediaObject", "encodingFormat": "application/json",
+                                 "contentUrl": PUBLIC_ROOT + "records/" + page.removesuffix(".html") + ".json"})
+    crumbs = {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": label, "item": href}
+        for i, (label, href) in enumerate(links, 1)]}
+    structured = json.dumps({"@context": "https://schema.org", "@graph": [subject, crumbs]},
+                            ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    alternate = page.replace(".html", ".md") if page else "index.md"
+    tags = [
+        f'<title>{esc(name)}</title>', f'<meta name="description" content="{esc(description)}">',
+        f'<link rel="canonical" href="{url}">',
+        '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">',
+        '<meta property="og:site_name" content="TripoFisch">',
+        f'<meta property="og:type" content="{"article" if entry else "website"}">',
+        f'<meta property="og:url" content="{url}">', '<meta name="twitter:card" content="summary">',
+        f'<link rel="alternate" type="text/markdown" href="{PUBLIC_ROOT}{alternate}">',
+        f'<script type="application/ld+json">{structured}</script>',
+    ]
+    for key, value in (("title", name), ("description", description), ("image", image), ("image:alt", "TripoFisch logo")):
+        tags.extend([f'<meta property="og:{key}" content="{esc(value)}">',
+                     f'<meta name="twitter:{key}" content="{esc(value)}">'])
+    return "\n".join(tags)
+
+
+def publish_index(files: dict[str, bytes], entries: list[dict], groups: list[dict]) -> None:
+    """Text views and a sitemap within the notebook's separately deployed path."""
+    urls = [PUBLIC_ROOT, PUBLIC_ROOT + "coverage.html"]
+    guide = ["# Sturgeon lab notebook", "", "Follow each study from question to evidence and decision.",
+             "Research results can describe a rejected trial. Check the decision before using a result.", "",
+             f"[Coverage]({urls[1]}) · [Evidence manifest]({PUBLIC_ROOT}manifest.json)",
+             f"[Regional forecast scores](https://tripofisch.com/sturgeon/) · [Source]({REPO})", "", "## Experiments", ""]
+    for e in sorted(entries, key=lambda x: (x["date"], x["id"]), reverse=True):
+        slug = e["id"]
+        url = PUBLIC_ROOT + slug + ".html"
+        urls.append(url)
+        guide.append(f"- [{e['title']}]({url}) · {e['date']} · {e['status']}")
+        lines = [f"# {e['title']}", "", f"[Sturgeon lab notebook]({url}) · {e['phase']} · {e['date']} · {e['status']}",
+                 "", e["summary"], ""]
+        for key in ("question", "method", "measured", "results", "physics", "prediction", "decision", "limitations", "reproduction"):
+            paragraphs = e[key] if isinstance(e[key], list) else [e[key]]
+            lines.extend([f"## {key.capitalize()}", "", "\n\n".join(paragraphs), ""])
+        lines.extend(["## Record history", "", *[f"- {h['date']} · {h['note']}" for h in e["history"]], "",
+                      f"[Evidence and original files]({url}#evidence) · [Record]({PUBLIC_ROOT}records/{slug}.json)", ""])
+        files[f"{slug}.md"] = "\n".join(lines).encode()
+    files["index.md"] = ("\n".join(guide) + "\n").encode()
+    files["coverage.md"] = ("# Notebook coverage\n\n" + "\n\n".join(
+        f"## {g['area']}\n\n{g['status']}" for g in groups) + "\n").encode()
+    files["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+                            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                            + "".join(f"  <url><loc>{url}</loc></url>\n" for url in urls) + "</urlset>\n").encode()
+
+
+def shell(title: str, body: str, nav_stats: str = "", active: str = "index", scripts: str = "", *,
+          page: str = "", summary: str = "Read the experiments behind Sturgeon’s river, estuary and ocean forecasts, with measurements, limitations, decisions and reproducible evidence.") -> str:
     idx_cls = ' class="active"' if active == "index" else ""
     cov_cls = ' class="active"' if active == "coverage" else ""
     stats_html = f'<span class="nb-nav-stats">{nav_stats}</span>' if nav_stats else ""
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)} · Sturgeon lab notebook</title><link rel="stylesheet" href="palette.css"><link rel="stylesheet" href="notebook.css"></head>
+{discovery(title, page, summary)}<link rel="stylesheet" href="palette.css"><link rel="stylesheet" href="notebook.css"></head>
 <body><nav class="nb-nav" aria-label="Site">
 <div class="nb-nav-left"><a class="nb-brand" href="index.html"><span class="nb-brand-dot" aria-hidden="true"></span>Sturgeon · Lab Notebook</a><a href="/sturgeon/">← Sturgeon</a><a href="index.html"{idx_cls}>Workbench</a><a href="coverage.html"{cov_cls}>Coverage</a><a href="/sturgeon/bay-delta/">Explore model</a><a href="/sturgeon/bay-delta/validation/">Forecast scorecard</a></div>
 <div class="nb-nav-right">{stats_html}</div></nav>
-<main>{body}</main><footer><span>Sturgeon · Research experiments &amp; decisions. Physics verdict ≠ forecast verdict; completed ≠ deployed.</span><span><a href="coverage.html">Coverage &amp; backfill</a> · <a href="manifest.json">Evidence manifest (SHA-256)</a></span></footer>{scripts}</body></html>
+<main>{body}</main><footer><span>Sturgeon · Research experiments &amp; decisions. Physics verdict ≠ forecast verdict; completed ≠ deployed.</span><span><a href="coverage.html">Coverage &amp; backfill</a> · <a href="index.md">Study index in Markdown</a> · <a href="manifest.json">Evidence manifest (SHA-256)</a></span></footer>{scripts}</body></html>
 '''
 
 
@@ -175,7 +252,11 @@ def build(root: Path = ROOT) -> dict[str, bytes]:
         evidence_rows = []
         figures = []
         for item in entry["evidence"]:
-            source = evidence_file(root, item["path"])
+            # Some early studies cited working code. Preserve its tested bytes
+            # when that module changes without rewriting the original record.
+            archived = f"docs/lab-notebook/snapshots/{entry['id']}/{item['path']}"
+            name = archived if (root / archived).is_file() else item["path"]
+            source = evidence_file(root, name)
             data = source.read_bytes()
             sha = digest(data)
             # Supporting prose and code are readable as plain text in any browser.
@@ -187,7 +268,7 @@ def build(root: Path = ROOT) -> dict[str, bytes]:
             if not checksum_list and source.suffix not in {".md", ".json", ".toml", ".py", ".sh", ".rs", ".log", ".sha256", ".png", ".csv", ".txt", ".gz", ".npz"}:
                 raise ValueError(f"Unsupported public evidence type: {source}")
             files[public] = data
-            record["evidence"].append({"source": item["path"], "url": public, "sha256": sha})
+            record["evidence"].append({"source": name, "url": public, "sha256": sha})
             ext_tag = source.suffix.lstrip(".").upper() or "FILE"
             evidence_rows.append(
                 f'<tr><td><span class="b b-muted">{esc(ext_tag)}</span> <a href="{esc(public)}">{esc(item["label"])}</a></td>'
@@ -319,7 +400,8 @@ def build(root: Path = ROOT) -> dict[str, bytes]:
             pager = f'<nav class="nb-pager" aria-label="Track navigation">{prev_link}<a href="index.html#track-{slug}">All in {esc(track_title)}</a>{next_link}</nav>'
 
             article = f'<div class="nb-article">{head}{verdicts}{figs_html}{prose_grid}{meta_grid}{pager}</div>'
-            files[f'{entry["id"]}.html'] = shell(entry["title"], f'<div class="nb-entry-shell">{aside}{article}</div>', nav_stats=status_bits, active="entry").encode()
+            files[f'{entry["id"]}.html'] = shell(entry["title"], f'<div class="nb-entry-shell">{aside}{article}</div>', nav_stats=status_bits, active="entry",
+                page=f'{entry["id"]}.html', summary=entry["summary"]).encode()
 
     # Build full-width 6-track selector strip + 2-pane Master-Detail Workbench
     spotlight = next((e for e in entries if e["id"] == SPOTLIGHT_ID), entries[0])
@@ -446,8 +528,10 @@ def build(root: Path = ROOT) -> dict[str, bytes]:
         '<a href="index.html" style="font-size:12.5px;font-weight:600">← Back to workbench</a></header>'
         f'<div class="nb-cov-grid">{cov_cards}</div>'
     )
-    files["coverage.html"] = shell("Coverage and backfill", cov_body, nav_stats=status_bits, active="coverage").encode()
+    files["coverage.html"] = shell("Coverage and backfill", cov_body, nav_stats=status_bits, active="coverage",
+        page="coverage.html", summary="See which Sturgeon studies have complete evidence, reconstructed records or gaps in the experiment history.").encode()
     files["coverage.json"] = coverage
+    publish_index(files, entries, groups)
     files["manifest.json"] = (json.dumps({"schema": 1, "entries": manifest, "coverage_sha256": digest(coverage),
                                           "files": {name: digest(data) for name, data in sorted(files.items())}}, indent=2) + "\n").encode()
     return files

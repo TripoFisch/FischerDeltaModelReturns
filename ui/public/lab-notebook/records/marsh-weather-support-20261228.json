@@ -1,0 +1,75 @@
+{
+  "id": "marsh-weather-support-20261228",
+  "title": "Do we have weather for the missed marsh cooling?",
+  "date": "2026-12-28",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "Rush Ranch has measured air temperatures for the full history and future of all 25 starts. None of the regional weather forecast records was issued early enough.",
+  "question": "Can the archive support an issue-time test of the weather influence at the two Mallard stations?",
+  "physics": "Measured local air supports a heat response diagnostic.",
+  "prediction": "The historical archive cannot substantiate a matched air forecast.",
+  "decision": "Use future observed air only in an explicitly labeled hindcast.",
+  "method": [
+    "Check the existing nov19-frozen gauges.sqlite file with its original database digest before and after reading. Select only configured regional weather sites SFXC1, KSUU and USW00023202, plus configured MTR 116,114 forecast metadata. Restrict datetimes from April 1 at 07 UTC through December 3 2026 at 08 UTC. Record identifiers, units, flags, first and last timestamps, support and receipt coverage. Keep unflagged observed air temperature in °C with time and receipt only. Inventory table names and clock columns for archived local weather forecasts. No queries of other stores or operational forecast ledgers."
+  ],
+  "measured": [
+    "Report complete or missing issue coverage on the unchanged 25 starts and dates for the two reserve stations. Require 18 occupied hours per day. Distinguish a record with a historical observation timestamp from a genuine forecast issued before the start. A second-stage weather test must have a separate plan."
+  ],
+  "results": [
+    "Rush Ranch has measured air temperatures for the full history and future of all 25 starts. None of the regional weather forecast records was issued early enough.",
+    "Neither nearby airport source covered both periods for a single start. No complete prior period could be verified by receipt times."
+  ],
+  "limitations": [
+    "The archive may have replaced earlier updates. This says nothing about when the original provider published them."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_marsh_air_20261228/marsh-weather-support-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_marsh_air_20261228/README.md"
+    },
+    {
+      "label": "Extraction",
+      "path": "tools/validation/bay_marsh_air_20261228/extract_air.py"
+    },
+    {
+      "label": "Metadata and hashes",
+      "path": "tools/validation/bay_marsh_air_20261228/thermallag.json"
+    },
+    {
+      "label": "Historical air readings",
+      "path": "tools/validation/bay_marsh_air_20261228/thermallag.npz"
+    },
+    {
+      "label": "Eligibility",
+      "path": "tools/validation/bay_marsh_air_20261228/weather_check.py"
+    },
+    {
+      "label": "Results",
+      "path": "tools/validation/bay_marsh_air_20261228/weather_check.json"
+    },
+    {
+      "label": "Checks",
+      "path": "tools/validation/bay_marsh_air_20261228/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered on December 28 before testing this question."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Results checked on 28 December UTC. Use future observed air only in an explicitly labeled hindcast."
+    }
+  ]
+}

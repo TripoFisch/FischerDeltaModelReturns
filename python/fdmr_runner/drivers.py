@@ -24,10 +24,13 @@ the rivers itself, every cycle (INLINE_KINDS).
 from __future__ import annotations
 
 import heapq
-import tomllib
+import json
+from collections.abc import Callable
 from dataclasses import dataclass, field
+from datetime import datetime
 from pathlib import Path
-from typing import Callable
+
+import tomllib
 
 # Kinds of reach fdmr_runner.publish runs itself, in every cycle.
 INLINE_KINDS = ("river-routing",)
@@ -216,7 +219,7 @@ def _ofs_coast(ctx: Ctx, reach: dict, now: int) -> Step:
 
 
 def _cmems_sea(ctx: Ctx, reach: dict, now: int) -> Step:
-    # The sea off a region's coast from Copernicus Marine (#148), nightly: the
+    # Check the age of the last complete fetch on the regional cycle. The
     # model renews its 7-day forecast once a day. The toolbox runs as its own
     # program from a venv of its own, with the account's credentials it keeps
     # itself; without it the step is left out. Its fetching stops starting
@@ -224,6 +227,18 @@ def _cmems_sea(ctx: Ctx, reach: dict, now: int) -> Step:
     # cycle; 35 minutes stops it whatever.
     d = DRIVER["cmems-sea"]
     f = d.folder(ctx, reach)
+    receipt = d.published(ctx, reach) / "reach.json"
+    if receipt.is_file():
+        cfg = tomllib.loads((ctx.rdir / "sea.toml").read_text(encoding="utf-8"))
+        try:
+            entry = json.loads(receipt.read_bytes())
+            checked = datetime.fromisoformat(entry["now"].replace("Z", "+00:00"))
+            age = now - checked.timestamp()
+            if (checked.tzinfo and entry.get("sea_checked") == int(checked.timestamp())
+                    and 0 <= age < float(cfg.get("refresh_h", 20)) * 3600):
+                return Step(reach["id"], d.label, None, skip="all sea fields recently checked")
+        except (KeyError, ValueError, TypeError, AttributeError, OSError):
+            pass  # A missing or malformed receipt cannot defer the next check.
     if not ctx.cmems or not Path(ctx.cmems).exists():
         return Step(reach["id"], d.label, None, skip=f"no Copernicus Marine toolbox at {ctx.cmems}")
     left = _left(ctx, now, 35)
@@ -312,7 +327,7 @@ DRIVERS: tuple[Driver, ...] = (
            MODES, 1, _open_network, step_name="network", folder_name="network", one_per_region=True,
            after=(_timescales,)),
     Driver("canals", "canal-network", lambda r: True, "canals", "canals.toml", ("full",), 2, _canals),
-    Driver("cmems-sea", "coastal-field", _source("cmems:"), "sea (Copernicus Marine)", "sea.toml", ("nightly",), 3,
+    Driver("cmems-sea", "coastal-field", _source("cmems:"), "sea (Copernicus Marine)", "sea.toml", MODES, 3,
            _cmems_sea, publish_when_held=True),
     Driver("ofs-field", "2d-field", _source("noaa-ofs:"), "field (NOAA)", "bay.toml", ("full",), 4, _ofs_field,
            before=(_coast_grid,), after=(_exchange,)),

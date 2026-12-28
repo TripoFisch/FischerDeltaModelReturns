@@ -1,0 +1,13 @@
+# How long does the last forecast value help when a provider file stops early?
+
+Registered December 27, 2026 UTC before this local test on the dedicated research guest and workstation. Control is Sturgeon 2.1.2 at `511623e1969e0cfd3aa880995c5d1310c82f4379` plus the earlier local watershed repairs, including the local station check, one-issue reader corrected pool accounting, signed wave travel and the complete mean hold. Source and input hashes accompany the results.
+
+After the first 15 supplied hours in the archived fixture, how close is the river forcing carried on by the regular forecast code?
+
+Test the existing provider tail from the normal station input code against holding the observation at issue, at hourly USGS timestamps beyond supplied support through December 3 at 08 UTC. Include separate days, the final partial day and the periods 16–24, 25–48, 49–72, 73–120, 121–168 and later. Verify that only values available in the stored file enter the model and that the final held input is the last blended forecast. Do not extend CNRFC scores beyond actual provider hours or assume the fixture is a complete product.
+
+Give RMS, MAE, bias and pair count by station and period. Require six retained hours on the first partial day, twelve in each other day and report any missing days. Describe whether the hold is low or high as flow changes. This comparison is a station forcing sensitivity to an incomplete input, not a measurement of full routed or issued forecast accuracy.
+
+Use only the existing Upper Sacramento zip fixture for the November 24, 2026 18 UTC CNRFC issue and the published region's configured stations. Gauge measurements must come from the local nov19-frozen historical study package, via read-only immutable SQLite. Confirm all 53 hashes before and after reading. Bound the study from seven days before that issue through December 3 at 08 UTC, the end of the open storm case. Require discharge in m³/s and correct station identity. Never fill verification gaps or infer issue-time availability from the measurement clock. Historical gauges may have later revisions. This is one forecast and a reconstructed handoff. No claim on a new as-issued Sturgeon forecast, independent replication, lower Sacramento or Feather provider performance. Leave all public and protected work alone.
+
+No online edits, no change to issued predictions, no opening protected forward tests. Use existing published evidence and local copies only. Record failures and limits. Stop on a mismatch in source, units, timestamps or coverage. No production promotion from a diagnostic or a synthetic check.

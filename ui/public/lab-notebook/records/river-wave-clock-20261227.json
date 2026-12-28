@@ -1,0 +1,76 @@
+{
+  "id": "river-wave-clock-20261227",
+  "title": "Do river pulses pass gauges and mouths at the correct time?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "summary": "Corrected a timing error below the last river gauge. The controlled Feather pulse now takes 6.24 hours from Boyd’s Landing to the final cell instead of appearing there immediately.",
+  "question": "Does the reach beyond the last gauge advance its hydrograph, and does a gauge between grid edges anchor the clock correctly at Gridley?",
+  "physics": "Integrate wave travel across true gauge boundaries, including parts of a cell, and time each tributary from its confluence.",
+  "prediction": "This restores wave propagation in controlled cases. The historical forecast errors remain unchanged.",
+  "decision": "Retain the shared clock locally for rivers, scenarios and ensemble coverage. No release or deployment.",
+  "method": [
+    "Replay the current and corrected routing kernels with analytic constant-speed ramps and isolated pulses, using real Feather gauge distances plus single-gauge, short, confluence and non-Bay reaches. Integrate travel from gauge positions to cell centres across segment boundaries. Hold water speeds, gauge values and shapes fixed. Compare local workstation and isolated Linux research runs."
+  ],
+  "measured": [
+    "Check arrival in seconds, no early peaks below the last gauge, full pulse volume, consistency at internal gauge centres and tributary joins, unchanged constant fields and scenario travel times. Recheck matched historical Feather scores separately. Report any remaining mismatch between measurement and survey location."
+  ],
+  "results": [
+    "Corrected a timing error below the last river gauge. The controlled Feather pulse now takes 6.24 hours from Boyd’s Landing to the final cell instead of appearing there immediately.",
+    "All 29 routed test geometries matched the analytic clock. The combined release and tributary pulse delivered the same 16,200 m³. The revised suite passed 202 tests twice on the research guest.",
+    "The imposed Gridley difference still gives 7.81 m³/s of error by day two. Changing travel time cannot remove a constant flow deficit."
+  ],
+  "limitations": [
+    "Only the saved historical periods were used. The original hourly GRIC1 forecasts for the ten Gridley issues were unavailable. Revised observations may differ from those originally received."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_clock_20261227/river-wave-clock-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_clock_20261227/README.md"
+    },
+    {
+      "label": "Timing method",
+      "path": "tools/validation/bay_clock_20261227/wave_clock.py"
+    },
+    {
+      "label": "Original timing",
+      "path": "tools/validation/bay_clock_20261227/wave_clock-control.json"
+    },
+    {
+      "label": "Revised timing",
+      "path": "tools/validation/bay_clock_20261227/wave_clock.json"
+    },
+    {
+      "label": "Routing changes and regression tests",
+      "path": "tools/validation/bay_clock_20261227/wave.patch.txt"
+    },
+    {
+      "label": "Research environment and checks",
+      "path": "tools/validation/bay_clock_20261227/runtime.json"
+    },
+    {
+      "label": "Portable verification",
+      "path": "tools/validation/bay_clock_20261227/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Retain the shared clock locally for rivers, scenarios and ensemble coverage. No release or deployment."
+    }
+  ]
+}

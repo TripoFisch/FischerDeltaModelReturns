@@ -191,12 +191,14 @@ class Store:
         return row[0] if row else None
 
     @_locked
-    def latest(self, source: str, site: str, parameter: str) -> tuple[int, int] | None:
-        """(time of the latest value, when it was fetched), or None."""
+    def latest(self, source: str, site: str, parameter: str, *, qualifier: str | None = None) -> tuple[int, int] | None:
+        """(latest target, fetch time), optionally within one tagged issue."""
+        match = " AND o.qualifier=?" if qualifier is not None else ""
+        args = (source, site, parameter)
         row = self._db.execute(
             "SELECT o.t, o.fetched_at FROM obs o JOIN series s ON s.id = o.series_id "
-            "WHERE s.source=? AND s.site=? AND s.parameter=? ORDER BY o.t DESC LIMIT 1",
-            (source, site, parameter),
+            "WHERE s.source=? AND s.site=? AND s.parameter=?" + match + " ORDER BY o.t DESC LIMIT 1",
+            (*args, qualifier) if match else args,
         ).fetchone()
         return (row[0], row[1]) if row else None
 

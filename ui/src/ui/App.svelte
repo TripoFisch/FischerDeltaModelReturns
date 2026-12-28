@@ -571,7 +571,8 @@
   const drawn = new Set<string>();
   const painter = new FramePainter<Frame>((f) => {
     if (map && reach) {
-      const s = drawFrame(map, reach, f, nets, meshes, lineReaches, displayWater, waterSupportState === "unavailable", particleCanvas);
+      const noBanks = waterSupportState === "loading" || waterSupportState === "unavailable";
+      const s = drawFrame(map, reach, f, nets, meshes, lineReaches, displayWater, noBanks, particleCanvas);
       supportMismatch = s.omitted > 0 || s.unmatchedParcels > 0;
     }
   });
@@ -750,7 +751,8 @@
   }
 
   onMount(async () => {
-    document.title = text.title; // the page title comes from the text files too
+    // Keep the geographic title supplied by a regional entry page.
+    if (!document.querySelector('link[rel="canonical"]')) document.title = text.title;
     engine.onReply((r) => {
       if (r.type === "ready") {
         // Channels a mesh reach tracks (index.json handoffs) are left to it.

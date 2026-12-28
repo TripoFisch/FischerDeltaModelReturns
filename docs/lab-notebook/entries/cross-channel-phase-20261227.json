@@ -1,0 +1,75 @@
+{
+  "id": "cross-channel-phase-20261227",
+  "title": "Can the previous tide distinguish slack from a real stop?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "Checking the preceding lunar day made 171 errors against subsequent activity, compared with 632 for the current rule and 79 for the eight-hour extension.",
+  "question": "Does a similar lull one lunar day earlier discriminate between tidal slack and a gate that stays quiet?",
+  "physics": "Tidal repetition gives some evidence for slack but a single previous tide can differ materially.",
+  "prediction": "This check missed 154 active windows and failed the quiet-period requirement.",
+  "decision": "Reject the prior-day condition as a replacement.",
+  "method": [
+    "Extend an open run only if the earlier eight-hour extension qualified and the previous lunar day also shows slack and recovery. Sample the observed discharge one lunar day (twice 12.4206 hours) earlier at the last observation, then every hour through eight hours later. Require both bracketing readings no more than an hour apart, linearly interpolated. Require predicted initial magnitude below the gate threshold and at least two strong future estimates. Use current rule for all unsupported extensions. Score identical labels and starts, report changed cases, monthly false opens and false shuts and storm issue."
+  ],
+  "measured": [
+    "Compare against the truncated current rule and unconditional slack extension. Require fewer total mistakes than each alternative and neither type more frequent than the current rule overall or in any month with both classes and 96 starts. Check future mutation, missing support and abbreviated records."
+  ],
+  "results": [
+    "Checking the preceding lunar day made 171 errors against subsequent activity, compared with 632 for the current rule and 79 for the eight-hour extension.",
+    "False openings dropped from 45 with the extension to 17. The current rule had six. The preceding day also missed the storm pulse at issue."
+  ],
+  "limitations": [
+    "The 3,011 measurement-time starts overlap. No starts had confirmed receipt times. The gate movement is inferred from activity without independent operational evidence."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_gate_tide_20261227/cross-channel-phase-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_gate_tide_20261227/README.md"
+    },
+    {
+      "label": "Causal predictions",
+      "path": "tools/validation/bay_gate_tide_20261227/slack_tide.py"
+    },
+    {
+      "label": "Class errors and changed hours",
+      "path": "tools/validation/bay_gate_tide_20261227/slack_tide.json"
+    },
+    {
+      "label": "Synthetic checks",
+      "path": "tools/validation/bay_gate_tide_20261227/test_slack_tide.py"
+    },
+    {
+      "label": "Offline verifier",
+      "path": "tools/validation/bay_gate_tide_20261227/verify.py"
+    },
+    {
+      "label": "Earlier measurements",
+      "path": "tools/validation/bay_cross_channel_20261227/gatehistory.npz"
+    },
+    {
+      "label": "Archive receipt",
+      "path": "tools/validation/bay_cross_channel_20261227/gatehistory.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject the prior-day condition as a replacement."
+    }
+  ]
+}

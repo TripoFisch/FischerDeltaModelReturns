@@ -2,6 +2,7 @@ import { defineConfig, type Plugin } from "vite";
 import { svelte } from "@sveltejs/vite-plugin-svelte";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { relative, resolve } from "node:path";
+import { regionalPages } from "./discovery.mjs";
 
 // The regions' own settings files (regions/<id>/**/*.toml), served at
 // region-data/<id>/..., so the model editor can write a "propose as a change"
@@ -37,7 +38,14 @@ const regionData: Plugin = {
 // Served under /sturgeon/ (specification section 9.3).
 export default defineConfig({
   base: "./",
-  plugins: [svelte(), regionData],
+  plugins: [svelte(), regionData, {
+    name: "sturgeon-regional-html",
+    apply: "build",
+    writeBundle(options) {
+      if (!options.dir) throw Error("Regional discovery needs a build directory");
+      regionalPages(options.dir);
+    },
+  }],
   worker: { format: "es" },
   // On-screen words live in /text, outside this folder (specification 4.2).
   server: { fs: { allow: [".."] } },

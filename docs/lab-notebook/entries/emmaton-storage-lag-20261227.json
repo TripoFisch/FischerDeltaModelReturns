@@ -1,0 +1,61 @@
+{
+  "id": "emmaton-storage-lag-20261227",
+  "title": "Could a single slow water volume explain the Emmaton tide?",
+  "date": "2026-12-27",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "reject",
+  "summary": "A single well-mixed volume cannot explain both the delay and the weakening of Emmaton's dominant twice-daily tide across seasons.",
+  "question": "Would exchange with one well-mixed volume delay and weaken the semidiurnal conductivity tide by the amounts seen at the gauge?",
+  "physics": "The first-order response fails a necessary condition in September. The October result is borderline.",
+  "prediction": "This is a signal check using target observations. It cannot improve those forecasts retrospectively.",
+  "decision": "Reject a single storage correction for Emmaton. Check bank sampling and transport separately.",
+  "method": [
+    "Fit the M2 conductivity oscillation on the exact supported timestamps for the measured, initialized and free series. Include an intercept, weekly linear trend, S2, K1 and O1 as nuisance terms across the event. Compare the observed to modeled amplitude ratio and phase lag with the one-volume relationship. A first-order storage response predicts a lag from zero to one quarter cycle and an amplitude ratio equal to the cosine of that lag."
+  ],
+  "measured": [
+    "Require at least ten eligible days, at least 75 percent of expected timestamps, full rank and a positive measured and modeled M2 amplitude above 10 µS/cm. Report signed lag, amplitude ratio and departure from that relation also at Antioch, Jersey Point, Collinsville and Port Chicago. Treat simple storage as plausible for further study only if all three historical full events at Emmaton have positive lag below a quarter cycle and predicted ratio within 0.20 of measurement. Include the storm period when eligible. No parameter fitting or change to the model."
+  ],
+  "results": [
+    "A single well-mixed volume cannot explain both the delay and the weakening of Emmaton's dominant twice-daily tide across seasons.",
+    "Measured amplitudes were 0.164, 0.486, 0.360 and 0.453 times the initialized simulation. Observed lags of 0.94, 1.61, 2.35 and 2.62 hours imply ratios of 0.889, 0.685, 0.374 and 0.242. September and the storm missed the 0.20 tolerance.",
+    "Collinsville met the rule four times, Antioch twice in three eligible cases and Jersey Point once in four. The measured oscillation at Port Chicago led the model and was stronger in eligible periods."
+  ],
+  "limitations": [
+    "The first three replays use some later boundary information. The storm has 332 hours and gaps including the end at Port Chicago. All four use historical initial conditions. No matching two-week DSM2 conductivity series was available.",
+    "The short records limit the separation of nearby tidal frequencies. Passing this screen does not prove storage."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_antioch_20261227/emmaton-storage-lag-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_antioch_20261227/README.md"
+    },
+    {
+      "label": "Harmonic method",
+      "path": "tools/validation/bay_antioch_20261227/exchange.py"
+    },
+    {
+      "label": "Supported fits and phase lags",
+      "path": "tools/validation/bay_antioch_20261227/exchange.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject a single storage correction for Emmaton. Check bank sampling and transport separately."
+    }
+  ]
+}

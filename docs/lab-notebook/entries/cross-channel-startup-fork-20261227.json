@@ -1,0 +1,87 @@
+{
+  "id": "cross-channel-startup-fork-20261227",
+  "title": "Does a continuous opening prevent false Sutter reversals?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "Six new false reversals at Sutter persisted when the model stayed open through initialization instead of reopening at issue.",
+  "question": "Are the early flow errors at Sutter caused by suddenly reopening a previously closed gate?",
+  "physics": "The abrupt reopening alone cannot account for the adverse upstream response.",
+  "prediction": "Six overlapping comparisons breached the limit against the original control for each alternative.",
+  "decision": "Retain existing gate operation and pursue local flow partition and storage evidence.",
+  "method": [
+    "Recheck SUT and SSS, SDC and their sum, Freeport, Georgiana Slough, GES and First Mallard, plus stage at GSS, SDC and FPT. Report changes at Sutter and count direction errors and water budgets."
+  ],
+  "measured": [
+    "Require fewer false upstream readings and lower RMS and mean absolute flow error at SUT against both controls, first eight hours and all times. Require no supported neighbor loss over five percent in RMS or five percentage points in direction accuracy."
+  ],
+  "results": [
+    "Six new false reversals at Sutter persisted when the model stayed open through initialization instead of reopening at issue.",
+    "The earlier expiration avoided those reversals but raised eight-hour Sutter RMS error from 26.41 to 33.24 m³/s. Both storage checks passed."
+  ],
+  "limitations": [
+    "A single historical event and a 98.5-hour gap cannot resolve the actual movement of the gate. The receipt clock is incomplete. The alternative runs use a different gate history from DSM2."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_gate_inertia_20261227/cross-channel-startup-fork-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_gate_inertia_20261227/README.md"
+    },
+    {
+      "label": "Hydraulics",
+      "path": "tools/validation/bay_gate_inertia_20261227/solve.py"
+    },
+    {
+      "label": "Analysis",
+      "path": "tools/validation/bay_gate_inertia_20261227/inertia.py"
+    },
+    {
+      "label": "Matched results",
+      "path": "tools/validation/bay_gate_inertia_20261227/inertia.json"
+    },
+    {
+      "label": "Verification",
+      "path": "tools/validation/bay_gate_inertia_20261227/verify.py"
+    },
+    {
+      "label": "Earlier controls",
+      "path": "tools/validation/bay_gate_wave_20261227/opening.json"
+    },
+    {
+      "label": "Continuous water",
+      "path": "tools/validation/bay_gate_inertia_20261227/inertia-continuous.npz"
+    },
+    {
+      "label": "Continuous receipt",
+      "path": "tools/validation/bay_gate_inertia_20261227/inertia-continuous.json"
+    },
+    {
+      "label": "Expire water",
+      "path": "tools/validation/bay_gate_inertia_20261227/inertia-expire.npz"
+    },
+    {
+      "label": "Expire receipt",
+      "path": "tools/validation/bay_gate_inertia_20261227/inertia-expire.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Retain existing gate operation and pursue local flow partition and storage evidence."
+    }
+  ]
+}

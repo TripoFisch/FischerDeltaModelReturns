@@ -1,0 +1,69 @@
+{
+  "id": "feather-release-routing-20261227",
+  "title": "Why does the Feather lose flow below Thermalito?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "summary": "Gridley lost to holding the last observation on every day of all ten complete starts. The river reader could combine hours from different forecast issues.",
+  "question": "Can a fault in release, forecast joining, gauge placement or routing account for the persistent low forecast near Gridley?",
+  "physics": "Gridley’s forcing point is within 15 m of the mapped station. The check remains at cell 12. Using a consistent input cycle prevents spurious flow changes.",
+  "prediction": "Historical errors are unchanged. The influence of the input defect on the ten starts is unresolved.",
+  "decision": "Keep the single-issue reader, hourly gap checks, issue-specific provenance and observation cutoff locally. Do not infer an accuracy gain.",
+  "method": [
+    "Trace the Feather discharge path from source through the forecast transition and water balance to station and downstream output. Compare the retained configuration with a physically supported repair if a defect is found."
+  ],
+  "measured": [
+    "Actual paired RMSE by lead at Gridley, Boyd’s Landing and Bend Bridge versus holding the last reading where retained. Check input availability, signed errors, water closure, clock and station identity. Use separate controlled process tests when full runs are absent."
+  ],
+  "results": [
+    "Gridley lost to holding the last observation on every day of all ten complete starts. The river reader could combine hours from different forecast issues.",
+    "Day 14 flow error was 7.88 m³/s at Gridley against 0.92 holding steady. The corresponding comparisons were 12.42 against 12.32 at Boyd’s Landing and 55.62 against 58.38 at Bend Bridge.",
+    "The original reader filled a missing hour with an older 12 m³/s value and took a future 91 m³/s value at the tail. The repaired reader isolates one available issue. The Feather publication test excluded a 4,000 m³/s observation arriving one minute beyond the cutoff."
+  ],
+  "limitations": [
+    "The original issue files for the ten Gridley starts are unavailable locally. These checks cannot establish a new forecast score.",
+    "The same five Windows publication tests fail before and after the changes. The Feather publication test passes. Recheck the platform-specific suite on Linux before deployment."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/watershed_flow_20261227/feather-release-routing-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/watershed_flow_20261227/README.md"
+    },
+    {
+      "label": "Errors and controlled runs",
+      "path": "tools/validation/watershed_flow_20261227/feather.json"
+    },
+    {
+      "label": "Replay and water balance",
+      "path": "tools/validation/watershed_flow_20261227/feather.py"
+    },
+    {
+      "label": "Local code changes and regression tests",
+      "path": "tools/validation/watershed_flow_20261227/feather.patch.txt"
+    },
+    {
+      "label": "Offline reproduction and benchmark checks",
+      "path": "tools/validation/watershed_flow_20261227/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep the single-issue reader, hourly gap checks, issue-specific provenance and observation cutoff locally. Do not infer an accuracy gain."
+    }
+  ]
+}

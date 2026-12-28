@@ -375,6 +375,8 @@ class Points:
     # Per flooded area (#174), with a stepped run's points (`fdmr_plugins.dsm2.operate.simulate`): its
     # water cell by cell, and what each face passed over each step (`BlockWater`).
     blocks: list = field(default_factory=list)
+    # Only subdivided time steps need the internal flows. Keys are end records.
+    flow_parts: dict = field(default_factory=dict)
 
 
 @dataclass

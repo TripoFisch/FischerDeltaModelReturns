@@ -1,0 +1,103 @@
+{
+  "id": "sutter-wave-continuity-20261227",
+  "title": "How much water does each tail assumption add or remove?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "summary": "The three inflows added 5.14, 36.62 and 12.17 million cubic metres above the constant mean. Local storage residual RMS stayed below 0.01 m³/s.",
+  "question": "Does limiting the wave duration preserve pre-issue state, complete measured transit and a closed local water balance at the split?",
+  "physics": "The local budget passes. It does not establish whole-system water closure.",
+  "prediction": "Volume closure alone does not demonstrate skill.",
+  "decision": "Retain the verified hydrographs for the separate transport test.",
+  "method": [
+    "Reconstruct block means independently from the same gauge inputs, verify continuity at each transition and linear volume bounds on constant and pulse examples. Check five-minute integration at solver theta. Check all retained pre-issue samples. Use half the four end channels, all 415–420 and laterals at 335–341 to check stored water."
+  ],
+  "measured": [
+    "Require no change in the retained pre-issue states, nonnegative channel water volumes, consistent inflows and local residual RMS under 0.01 m³/s with absolute peak under 1. Separate boundary volumes from storage. No inference of a whole-system mass budget."
+  ],
+  "results": [
+    "The three inflows added 5.14, 36.62 and 12.17 million cubic metres above the constant mean. Local storage residual RMS stayed below 0.01 m³/s.",
+    "All 2,065 pre-issue records agreed. The three residuals were 0.00727, 0.00870 and 0.00938 m³/s, with peaks below 0.451. Signed pulse volumes and independently computed input blocks agreed."
+  ],
+  "limitations": [
+    "These overlapping measurement-time starts lack verified receipt times. The transition time is assumed. Different river inputs preclude a claim against DSM2. The full hydraulic comparison covers one development storm."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_finite_wave_20261227/sutter-wave-continuity-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_finite_wave_20261227/README.md"
+    },
+    {
+      "label": "Incoming wave calculation",
+      "path": "tools/validation/bay_finite_wave_20261227/finite.py"
+    },
+    {
+      "label": "Average discharge checks",
+      "path": "tools/validation/bay_finite_wave_20261227/blocks.py"
+    },
+    {
+      "label": "Across seasons",
+      "path": "tools/validation/bay_finite_wave_20261227/blocks.json"
+    },
+    {
+      "label": "Offline verification",
+      "path": "tools/validation/bay_finite_wave_20261227/verify.py"
+    },
+    {
+      "label": "Water solver experiment",
+      "path": "tools/validation/bay_finite_wave_20261227/solve.py"
+    },
+    {
+      "label": "Branch comparison",
+      "path": "tools/validation/bay_finite_wave_20261227/forecast.py"
+    },
+    {
+      "label": "Discharge and budget results",
+      "path": "tools/validation/bay_finite_wave_20261227/forecast.json"
+    },
+    {
+      "label": "Water run pulse.json",
+      "path": "tools/validation/bay_finite_wave_20261227/finite-pulse.json"
+    },
+    {
+      "label": "Water run pulse.npz",
+      "path": "tools/validation/bay_finite_wave_20261227/finite-pulse.npz"
+    },
+    {
+      "label": "Water run recent.json",
+      "path": "tools/validation/bay_finite_wave_20261227/finite-recent.json"
+    },
+    {
+      "label": "Water run recent.npz",
+      "path": "tools/validation/bay_finite_wave_20261227/finite-recent.npz"
+    },
+    {
+      "label": "Water run relay.json",
+      "path": "tools/validation/bay_finite_wave_20261227/finite-relay.json"
+    },
+    {
+      "label": "Water run relay.npz",
+      "path": "tools/validation/bay_finite_wave_20261227/finite-relay.npz"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Retain the verified hydrographs for the separate transport test."
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "id": "slough-network-bends-20261227",
+  "title": "Does applying the same bend rule across the sloughs protect the flow split?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "Applying the rule throughout the sloughs lowered Sutter RMS to 49.23 and 50.31 m³/s but weakened the Steamboat flow tide further.",
+  "question": "Can a common mechanism across all 16 channels improve both sloughs rather than shifting the simulated tide between them?",
+  "physics": "The wider treatment damps the slough where the original oscillation is already too small.",
+  "prediction": "A gain over the whole storm concealed losses early in the event.",
+  "decision": "Reject the all-channel change.",
+  "method": [
+    "Compare both local-network cases to the original control at the same flow, stage and storage checks as the Miner study. Compare the two spatial scopes at each spacing. Report sites with adverse changes and the largest loss."
+  ],
+  "measured": [
+    "Require reduced full RMS and MAE and closer semidiurnal flow amplitude at both Sutter and Steamboat, fewer false upstream flows at Sutter, no increase in absolute mean bias, no protected losses and passing budgets at both spacings."
+  ],
+  "results": [
+    "Applying the rule throughout the sloughs lowered Sutter RMS to 49.23 and 50.31 m³/s but weakened the Steamboat flow tide further.",
+    "The five-width treatment increased Steamboat error by 5.62 percent in days one and two. Both resolutions passed the two water budgets."
+  ],
+  "limitations": [
+    "One historical storm, a later map archive and incomplete receipt timing. The original roughness might already include bend losses. This sensitivity needs separate salt and seasonal tests."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_slough_bends_20261227/slough-network-bends-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_slough_bends_20261227/README.md"
+    },
+    {
+      "label": "Map extraction",
+      "path": "tools/validation/bay_slough_bends_20261227/lines.py"
+    },
+    {
+      "label": "Archived slough paths",
+      "path": "tools/validation/bay_slough_bends_20261227/lines.json"
+    },
+    {
+      "label": "Resistance calculation",
+      "path": "tools/validation/bay_slough_bends_20261227/bends.py"
+    },
+    {
+      "label": "Straight and curved tests",
+      "path": "tools/validation/bay_slough_bends_20261227/test_bends.py"
+    },
+    {
+      "label": "Trial solver",
+      "path": "tools/validation/bay_slough_bends_20261227/solve.py"
+    },
+    {
+      "label": "Comparison",
+      "path": "tools/validation/bay_slough_bends_20261227/turns.py"
+    },
+    {
+      "label": "Scores and loss checks",
+      "path": "tools/validation/bay_slough_bends_20261227/turns.json"
+    },
+    {
+      "label": "Verification",
+      "path": "tools/validation/bay_slough_bends_20261227/verify.py"
+    },
+    {
+      "label": "slough5 water",
+      "path": "tools/validation/bay_slough_bends_20261227/curves-slough5.npz"
+    },
+    {
+      "label": "slough5 receipt and geometry",
+      "path": "tools/validation/bay_slough_bends_20261227/curves-slough5.json"
+    },
+    {
+      "label": "slough10 water",
+      "path": "tools/validation/bay_slough_bends_20261227/curves-slough10.npz"
+    },
+    {
+      "label": "slough10 receipt and geometry",
+      "path": "tools/validation/bay_slough_bends_20261227/curves-slough10.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject the all-channel change."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# Does the Emmaton map location improve the exact conductivity sample?
+
+Registered December 27, 2026 UTC before this local test on the dedicated research guest and workstation. Control is Sturgeon 2.1.2 at `511623e1969e0cfd3aa880995c5d1310c82f4379` plus the earlier local watershed repairs, including the local station check, one-issue reader corrected pool accounting, signed wave travel and the complete mean hold. Source and input hashes accompany the results.
+
+Was the apparent gain from shifting about 270 metres upstream an artifact of interpolating across the last quarter of the reach?
+
+Use the coordinates frozen by the previous gauge projection on the identical channel. Sample both the free and initialized simulations using native point interpolation at the projected location, the cell containing the projection and the original output. Include the same two diagnostics at Antioch and Port Chicago. Preserve all endpoints and samples. Verify identical controls and the earlier quarter-point estimate.
+
+Compare daily absolute error, signed bias, quarter-hour RMS and within-day RMS in each event, each week and the original lead bands. Compare with holding on shared support. Test whether the exact projected point improves all four events in daily MAE with no increase in any event's quarter-hour RMS, separately for each model state and site. No recommendation for relabeling without independent gauge identity and spatial support.
+
+Use the four already open development events in bay_antioch_20261227 and reproduce their controls first. September 3, October 3 and November 2, 2026 are 336 hour conditional hindcasts with some future river inputs. November 19, 2026 starts at 12 UTC, uses archived inputs subject to revision and has 332 hours. Repeat the two 53-file integrity checks before and after. Require exact 553-channel water and control predictions, mass ledgers and held stations with an unaccounted fraction under one part per million. No comparison gauge in the update. Keep the same 48 paired quarter hours per day and six-hour maximum age for the pre-issue reading. Preserve absent comparisons. No same-time DSM2 run has been identified for all four events with this operator and this water. Retain the DSM2 reference output in the region. Never use measured skill to select a location or replace the reference or a published comparison. No changes to the issued or protected runs.
+
+No online edits, no change to issued predictions, no opening protected forward tests. Use existing published evidence and local copies only. Record failures and limits. Stop on a mismatch in source, units, timestamps or coverage. No production promotion from a diagnostic or a synthetic check.

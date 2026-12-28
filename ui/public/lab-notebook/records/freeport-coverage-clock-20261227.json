@@ -1,0 +1,79 @@
+{
+  "id": "freeport-coverage-clock-20261227",
+  "title": "Do missing Freeport readings change the sign of the tidal-mean error?",
+  "date": "2026-12-27",
+  "phase": "Forecast verification",
+  "status": "completed",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "summary": "Only 185 complete windows survived with the CDEC feed. They were concentrated between hours 57.75 and 103.75.",
+  "question": "The error has opposite signs after restricting to complete 25-hour windows. Can we separate tidal averaging from changes in time support?",
+  "physics": "Temporal selection accounts for the sign change. The two Freeport identifiers are effectively duplicates on their shared times.",
+  "prediction": "These are the same predictions evaluated on different supports. There is no forecast gain.",
+  "decision": "Always report the supported time span and number of matched readings with the filtered error.",
+  "method": [
+    "Use the original November hydraulic replay and post-origin observations. Inspect the availability of all three branch flows and both Freeport identifiers at the same instant. Compare the primary CDEC gauge to USGS on common samples before substitution. Evaluate each upstream identifier separately. Compute raw bias on the exact quarter hours represented by each smoothing window, and use fixed 90 and 100 percent coverage tests with 101 timestamps and trapezoid weights. Include no estimate for a gap. Keep identical observation and forecast weights."
+  ],
+  "measured": [
+    "Report numbers of surviving centers, first and last supported leads, bias and RMS before and after filtering, with the same samples and weights. Guard against using USGS if direct comparison on common times has RMS above 2 m³/s. No lag or model adjustment."
+  ],
+  "results": [
+    "Only 185 complete windows survived with the CDEC feed. They were concentrated between hours 57.75 and 103.75.",
+    "The available USGS record matched CDEC exactly on 1,229 observations. It supported 921 complete windows, changing the apparent summed bias from −22.69 to +121.05 m³/s."
+  ],
+  "limitations": [
+    "Adjacent 25-hour windows overlap. These are not independent events or independent upstream stations."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_november_20261227/freeport-coverage-clock-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_november_20261227/README.md"
+    },
+    {
+      "label": "Hydraulic driver",
+      "path": "tools/validation/bay_november_20261227/capture.py"
+    },
+    {
+      "label": "Forcing and network receipt",
+      "path": "tools/validation/bay_november_20261227/hydro.json"
+    },
+    {
+      "label": "Paired reaches",
+      "path": "tools/validation/bay_november_20261227/water.npz"
+    },
+    {
+      "label": "Flow diagnostic",
+      "path": "tools/validation/bay_november_20261227/hydro.py"
+    },
+    {
+      "label": "Common checks",
+      "path": "tools/validation/bay_november_20261227/verify.py"
+    },
+    {
+      "label": "Time support calculation",
+      "path": "tools/validation/bay_november_20261227/coverage.py"
+    },
+    {
+      "label": "Window comparisons",
+      "path": "tools/validation/bay_november_20261227/coverage.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Always report the supported time span and number of matched readings with the filtered error."
+    }
+  ]
+}

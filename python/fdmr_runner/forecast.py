@@ -37,6 +37,11 @@ def on_grid(
     return out
 
 
+def _first_supplied(values: Sequence[float | None], i_now: int) -> int | None:
+    """Index that sets the forecast offset, even if the issue hour is absent."""
+    return next((i for i in range(i_now, len(values)) if values[i] is not None), None)
+
+
 def extend(
     measured: Sequence[float | None],
     forecast: Sequence[float | None] | None,
@@ -57,9 +62,8 @@ def extend(
         return out, None
     last, end = m_now, None
     if forecast is not None:
-        f_now = forecast[i_now] if i_now < len(forecast) else None
-        if f_now is None:
-            f_now = next((v for v in forecast[i_now + 1 :] if v is not None), None)
+        first = _first_supplied(forecast, i_now)
+        f_now = forecast[first] if first is not None else None
         offset = m_now - f_now if f_now is not None else 0.0
         for i in range(i_now + 1, min(n, len(forecast))):
             f = forecast[i]
@@ -75,6 +79,35 @@ def extend(
         else:
             last = out[i]
     return out, end
+
+
+def river_join(
+    measured: Sequence[float | None],
+    supplied: Sequence[float | None],
+    routed: Sequence[float | None],
+    i_now: int,
+    step: int,
+    blend_s: int,
+) -> dict:
+    """Record the discharge inputs that distinguish a provider offset from a real trend.
+
+    Use the same issue anchor as extend, including a delayed first forecast.
+    The supplied value can be missing at the end of the blend. Preserve that
+    absence separately from the value carried forward on the routing grid.
+    """
+    anchor = next((v for v in reversed(measured[:i_now + 1]) if v is not None), None)
+    first = _first_supplied(supplied, i_now)
+    if first is None or anchor is None:
+        return {}
+    end = min(i_now + blend_s // step, len(routed) - 1)
+    return {
+        "measured_m3_s": anchor,
+        "forecast_anchor_m3_s": supplied[first],
+        "anchor_lead_s": (first - i_now) * step,
+        "check_lead_s": (end - i_now) * step,
+        "forecast_at_check_m3_s": supplied[end] if end < len(supplied) else None,
+        "joined_at_check_m3_s": routed[end],
+    }
 
 
 def extend_provenance(
@@ -228,16 +261,16 @@ def river_forecast(store, spec: dict | None, site: str, t0: int, step: int, n: i
     pts = mod.river_forecast(store, spec, site, now, end, hindcast)
     if not pts:
         return None, None
-    return on_grid(pts, t0, step, n), mod.FORECAST_WHO.format(**spec)
+    return on_grid(pts, t0, step, n, getattr(mod, "MAX_GAP_S", None)), mod.FORECAST_WHO.format(**spec)
 
 
-def forecast_issued(store, spec: dict, site: str, parameter: str):
+def forecast_issued(store, spec: dict, site: str, parameter: str, *, now: int | None = None):
     """The forecast in use's newest value and its fetch time (Store.latest):
     the adapter's own `forecast_issued` where it keeps its forecast apart,
     else the gauge's `<parameter>_forecast` series."""
     mod = adapter(spec["source"])
     if mod is not None and hasattr(mod, "forecast_issued"):
-        return mod.forecast_issued(store, spec, site, parameter)
+        return mod.forecast_issued(store, spec, site, parameter, now=now)
     return store.latest(spec["source"], site, f"{parameter}_forecast")
 
 
@@ -256,4 +289,4 @@ def cnrfc_forecast(store, fc: dict, t0: int, step: int, n: int, now: int, end: i
     from fdmr_adapters import cnrfc
 
     pts = cnrfc.river_forecast(store, fc, fc.get("point", ""), now, end, hindcast)
-    return on_grid(pts, t0, step, n) if pts else None
+    return on_grid(pts, t0, step, n, cnrfc.MAX_GAP_S) if pts else None

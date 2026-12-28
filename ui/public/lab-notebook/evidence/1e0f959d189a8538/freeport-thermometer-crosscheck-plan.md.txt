@@ -1,0 +1,14 @@
+# Why is the Freeport water-temperature error so large?
+
+Registered December 27, 2026 UTC before this local test on the dedicated research guest and workstation. Control is Sturgeon 2.1.2 at `511623e1969e0cfd3aa880995c5d1310c82f4379` plus the earlier local watershed repairs, including the local station check, one-issue reader corrected pool accounting, signed wave travel and the complete mean hold. Source and input hashes accompany the results.
+
+Do simultaneous water temperatures from CDEC and USGS disagree at Freeport, or does the large error appear in both feeds?
+
+Read USGS water temperature at 11447650 on the frozen clock. Verify source, unit and raw qualifiers. Exclude explicit estimates. Count exact matches, paired differences and missing records by month. Check for a Celsius to Fahrenheit interpretation only if the recorded units disagree. Inspect absolute differences above the existing three-degree CDEC spike threshold and same-series steps larger than that within an hour. Report long runs and status at every earlier issue including the largest error. Do not remove or replace observations.
+
+Report at least 24 common readings to make a monthly comparison. Require independent evidence to attribute a sensor problem. Keep observer time and actual availability separate.
+
+Use only the verified, read-only nov19-frozen archive and the water records from bay_thermal_year_20261227. Use April 1, 2026 07 UTC through December 3, 2026 08 UTC for the two Freeport thermometers, the eight earlier fixed starts and temperatures in degC. All other sites limited to the already extracted twelve. Compare only identical measured UTC timestamps, label any matching feeds as potentially redundant and keep both series intact. CDEC FPT and USGS 11447650 are registered at Freeport. A difference alone cannot reveal which is accurate. Respect sensor identity, reported qualifiers and clock gaps. No external source, reissue or change to any protected window.
+At the eight preselected starts use a seven-day history with at least 126 occupied hours and last value within two hours of issue. Repeat the registered first-day and week-one, week-two comparisons on eligible station-days (18 measured hours minimum). Give each station-day one vote. Preserve all measurement-clock results and receipt limitations. Use identical targets for competing alternatives. No external temperature forecast is available on matched issues. Report missing and adverse cases as well as gains. This is a data quality and ecological input test, never a water or fish safety standard.
+
+No online edits, no change to issued predictions, no opening protected forward tests. Use existing published evidence and local copies only. Record failures and limits. Stop on a mismatch in source, units, timestamps or coverage. No production promotion from a diagnostic or a synthetic check.

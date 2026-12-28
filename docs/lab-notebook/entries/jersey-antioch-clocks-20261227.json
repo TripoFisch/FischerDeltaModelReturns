@@ -1,0 +1,59 @@
+{
+  "id": "jersey-antioch-clocks-20261227",
+  "title": "Are the San Joaquin comparison stations using the intended readings?",
+  "date": "2026-12-27",
+  "phase": "Forecast verification",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "All populated verification values match the archived conductivity reading at the same station and second. No SJJ record could establish equivalence with JER.",
+  "question": "Do the measurement clocks and station identifiers match at Antioch, Jersey Point and Emmaton?",
+  "physics": "The largest phase differences are not explained by a mismatch between the stored observation and verification clocks.",
+  "prediction": "No clock adjustment tested.",
+  "decision": "Retain JER as a distinct station. Leave the clocks intact.",
+  "method": [
+    "The overlays use SJJ at Jersey Point while the conductivity check uses JER. Antioch is marked hourly on one list and event-based on another. Count actual raw CDEC conductivity pairs, differences between simultaneous SJJ and JER values, coverage and the fraction of verifications with a raw reading exactly on the model timestamp."
+  ],
+  "measured": [
+    "Keep the gauges distinct. Compare raw clock and stored verification series on common times and report missing support or disagreements. Do not fill gaps or replace either gauge based on fit."
+  ],
+  "results": [
+    "All populated verification values match the archived conductivity reading at the same station and second. No SJJ record could establish equivalence with JER.",
+    "Antioch contributed 1344, 1344, 1341 and 964 readings. Jersey Point contributed 1341, 1343, 1344 and 1328. Antioch had a typical 15-minute interval despite an hourly designation on one list."
+  ],
+  "limitations": [
+    "This checks historical copies, not the original instrument clock or the current feed."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_antioch_20261227/jersey-antioch-clocks-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_antioch_20261227/README.md"
+    },
+    {
+      "label": "Clock and direction checks",
+      "path": "tools/validation/bay_antioch_20261227/directions.py"
+    },
+    {
+      "label": "All clocks and conditional errors",
+      "path": "tools/validation/bay_antioch_20261227/directions.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Retain JER as a distinct station. Leave the clocks intact."
+    }
+  ]
+}

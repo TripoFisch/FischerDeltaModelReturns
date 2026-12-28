@@ -1,0 +1,91 @@
+{
+  "id": "cross-channel-wave-20261227",
+  "title": "What would keeping the cross-channel gate open do to the water?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "Opening for eight hours lowered flow RMS error at the Delta Cross Channel from 186.32 to 69.82 m³/s in those hours. Water-level error there rose from 3.23 to 12.38 cm.",
+  "question": "Does an open gate under measured slack improve the next eight hours of discharge through the Delta Cross Channel?",
+  "physics": "A closed gate misses the observed pulse. Extending the opening into later quiet periods moves excessive water.",
+  "prediction": "The short opening helps flow on the development event, with substantial adverse stage and Sutter errors.",
+  "decision": "Keep both alternatives out of the model. Test initialization without the abrupt reopening.",
+  "method": [
+    "Run all 553 channels with the unaltered, eight-hour and held positions. Record gate inputs, both ends of 365 and local water level. Check both ends separately from the original gauge operator. Compare the short high-flow portion and the later observed quiet periods separately as well as all common timestamps."
+  ],
+  "measured": [
+    "Require lower RMS and mean absolute errors during the first eight hours and over all paired times, and no more than five percent increase in supported band RMS or five percentage points in direction errors. Separate missing data, model response and real operating evidence."
+  ],
+  "results": [
+    "Opening for eight hours lowered flow RMS error at the Delta Cross Channel from 186.32 to 69.82 m³/s in those hours. Water-level error there rose from 3.23 to 12.38 cm.",
+    "Over 934 paired readings flow RMS fell from 36.66 to 19.17. A sustained opening raised it to 174.88. Original DSM2 scored 36.64 and the last reading 36.85."
+  ],
+  "limitations": [
+    "One historical storm with a 98.5-hour gap, uncertain operation timing and no confirmed receipt clock. Changing gate forcing prevents a direct competitive comparison to the archived DSM2 case."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_gate_wave_20261227/cross-channel-wave-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_gate_wave_20261227/README.md"
+    },
+    {
+      "label": "Hydraulic replay",
+      "path": "tools/validation/bay_gate_wave_20261227/solve.py"
+    },
+    {
+      "label": "Paired analysis",
+      "path": "tools/validation/bay_gate_wave_20261227/opening.py"
+    },
+    {
+      "label": "Scores and budgets",
+      "path": "tools/validation/bay_gate_wave_20261227/opening.json"
+    },
+    {
+      "label": "Offline verifier",
+      "path": "tools/validation/bay_gate_wave_20261227/verify.py"
+    },
+    {
+      "label": "Control water",
+      "path": "tools/validation/bay_gate_wave_20261227/opening-control.npz"
+    },
+    {
+      "label": "Control receipt",
+      "path": "tools/validation/bay_gate_wave_20261227/opening-control.json"
+    },
+    {
+      "label": "Brief water",
+      "path": "tools/validation/bay_gate_wave_20261227/opening-brief.npz"
+    },
+    {
+      "label": "Brief receipt",
+      "path": "tools/validation/bay_gate_wave_20261227/opening-brief.json"
+    },
+    {
+      "label": "Held water",
+      "path": "tools/validation/bay_gate_wave_20261227/opening-held.npz"
+    },
+    {
+      "label": "Held receipt",
+      "path": "tools/validation/bay_gate_wave_20261227/opening-held.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep both alternatives out of the model. Test initialization without the abrupt reopening."
+    }
+  ]
+}

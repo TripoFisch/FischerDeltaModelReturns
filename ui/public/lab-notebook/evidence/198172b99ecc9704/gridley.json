@@ -1,0 +1,759 @@
+{
+  "geometry_only": {
+    "cycle": "20261225T0545Z",
+    "locations": {
+      "11370500": {
+        "role": "release",
+        "flow_element": 0,
+        "flow_chain_m": 0,
+        "comparison": "temperature location KWK",
+        "comparison_nearest_element": 0,
+        "projected_chain_m": 178.6,
+        "registration_distance_m": 185.2,
+        "distance_to_assigned_element_m": 48.8,
+        "distance_to_any_element_m": 48.8,
+        "example_forcing_only": [
+          "flood-control rule: storage stays below its top of conservation over the inflow forecast, so the release is held, to 2027-01-03T12:00Z, then held"
+        ]
+      },
+      "11377100": {
+        "role": "main",
+        "flow_element": 65,
+        "flow_chain_m": 65190.3,
+        "comparison": "temperature location BND",
+        "comparison_nearest_element": 65,
+        "projected_chain_m": 65979.1,
+        "registration_distance_m": 787.8,
+        "distance_to_assigned_element_m": 38.1,
+        "distance_to_any_element_m": 38.1,
+        "example_forcing_only": [
+          "River Forecast Center BDBC1, joined over a day, to 2027-01-03T12:00Z, then held"
+        ]
+      },
+      "THA": {
+        "role": "release",
+        "flow_element": 0,
+        "flow_chain_m": 0,
+        "comparison": "configured gauge",
+        "comparison_nearest_element": 0,
+        "projected_chain_m": 0.0,
+        "registration_distance_m": 330.0,
+        "distance_to_assigned_element_m": 330.0,
+        "distance_to_any_element_m": 330.0,
+        "example_forcing_only": [
+          "flood-control rule: storage stays below its top of conservation over the inflow forecast, so the release is held, to 2027-01-03T12:00Z, then held"
+        ]
+      },
+      "GRL": {
+        "role": "main",
+        "flow_element": 11,
+        "flow_chain_m": 11335.6,
+        "comparison": "temperature location GRL",
+        "comparison_nearest_element": 12,
+        "projected_chain_m": 12196.2,
+        "registration_distance_m": 742.5,
+        "distance_to_assigned_element_m": 177.7,
+        "distance_to_any_element_m": 46.8,
+        "example_forcing_only": [
+          "River Forecast Center GRIC1, joined over a day, to 2027-01-03T12:00Z, then held"
+        ]
+      },
+      "FSB": {
+        "role": "main",
+        "flow_element": 60,
+        "flow_chain_m": 61008.6,
+        "comparison": "configured gauge",
+        "comparison_nearest_element": 60,
+        "projected_chain_m": 60931.0,
+        "registration_distance_m": 136.7,
+        "distance_to_assigned_element_m": 112.5,
+        "distance_to_any_element_m": 112.5,
+        "example_forcing_only": [
+          "held at its last value"
+        ]
+      }
+    },
+    "future_discharge_check_element": 12,
+    "forecast_point_to_grl_m": 14.8
+  },
+  "issued_m3_s": {
+    "GRL": [
+      {
+        "day": 1,
+        "pairs": 240,
+        "model": 4.7482,
+        "hold": 0.5338,
+        "signed_p10_p90": [
+          -7.3276,
+          -1.0578
+        ],
+        "better": 0,
+        "worse": 10,
+        "drop_one_start_model_minus_hold_range": [
+          4.1023,
+          4.2631
+        ]
+      },
+      {
+        "day": 2,
+        "pairs": 230,
+        "model": 7.8757,
+        "hold": 0.5897,
+        "signed_p10_p90": [
+          -8.5388,
+          -7.3356
+        ],
+        "better": 0,
+        "worse": 10,
+        "drop_one_start_model_minus_hold_range": [
+          7.1825,
+          7.4099
+        ]
+      },
+      {
+        "day": 3,
+        "pairs": 40,
+        "model": 7.771,
+        "hold": 0.8587,
+        "signed_p10_p90": [
+          -8.4889,
+          -7.224
+        ],
+        "better": 0,
+        "worse": 10,
+        "drop_one_start_model_minus_hold_range": [
+          6.8087,
+          7.3788
+        ]
+      },
+      {
+        "day": 4,
+        "pairs": 40,
+        "model": 7.741,
+        "hold": 0.6799,
+        "signed_p10_p90": [
+          -8.4282,
+          -7.1725
+        ],
+        "better": 0,
+        "worse": 10,
+        "drop_one_start_model_minus_hold_range": [
+          6.9711,
+          7.2547
+        ]
+      },
+      {
+        "day": 5,
+        "pairs": 40,
+        "model": 7.7598,
+        "hold": 0.448,
+        "signed_p10_p90": [
+          -8.2018,
+          -7.2026
+        ],
+        "better": 0,
+        "worse": 10,
+        "drop_one_start_model_minus_hold_range": [
+          7.248,
+          7.4339
+        ]
+      },
+      {
+        "day": 6,
+        "pairs": 40,
+        "model": 7.6915,
+        "hold": 0.4404,
+        "signed_p10_p90": [
+          -8.1023,
+          -7.1601
+        ],
+        "better": 0,
+        "worse": 10,
+        "drop_one_start_model_minus_hold_range": [
+          7.1935,
+          7.3921
+        ]
+      },
+      {
+        "day": 7,
+        "pairs": 40,
+        "model": 7.6313,
+        "hold": 0.392,
+        "signed_p10_p90": [
+          -8.005,
+          -7.2888
+        ],
+        "better": 0,
+        "worse": 10,
+        "drop_one_start_model_minus_hold_range": [
+          7.1828,
+          7.3582
+        ]
+      },
+      {
+        "day": 8,
+        "pairs": 40,
+        "model": 7.5654,
+        "hold": 0.4045,
+        "signed_p10_p90": [
+          -7.945,
+          -7.1106
+        ],
+        "better": 0,
+        "worse": 10,
+        "drop_one_start_model_minus_hold_range": [
+          7.1175,
+          7.2661
+        ]
+      },
+      {
+        "day": 9,
+        "pairs": 40,
+        "model": 7.5462,
+        "hold": 0.4394,
+        "signed_p10_p90": [
+          -7.938,
+          -7.1411
+        ],
+        "better": 0,
+        "worse": 10,
+        "drop_one_start_model_minus_hold_range": [
+          7.0541,
+          7.1852
+        ]
+      },
+      {
+        "day": 10,
+        "pairs": 40,
+        "model": 7.5774,
+        "hold": 0.3624,
+        "signed_p10_p90": [
+          -8.111,
+          -7.2857
+        ],
+        "better": 0,
+        "worse": 10,
+        "drop_one_start_model_minus_hold_range": [
+          7.1433,
+          7.268
+        ]
+      },
+      {
+        "day": 11,
+        "pairs": 40,
+        "model": 7.549,
+        "hold": 0.3564,
+        "signed_p10_p90": [
+          -7.9084,
+          -7.1443
+        ],
+        "better": 0,
+        "worse": 10,
+        "drop_one_start_model_minus_hold_range": [
+          7.1182,
+          7.2393
+        ]
+      },
+      {
+        "day": 12,
+        "pairs": 40,
+        "model": 7.5968,
+        "hold": 0.3882,
+        "signed_p10_p90": [
+          -8.089,
+          -7.1376
+        ],
+        "better": 0,
+        "worse": 10,
+        "drop_one_start_model_minus_hold_range": [
+          7.1462,
+          7.2559
+        ]
+      },
+      {
+        "day": 13,
+        "pairs": 40,
+        "model": 7.6504,
+        "hold": 0.4567,
+        "signed_p10_p90": [
+          -8.1681,
+          -7.147
+        ],
+        "better": 0,
+        "worse": 10,
+        "drop_one_start_model_minus_hold_range": [
+          7.1018,
+          7.2822
+        ]
+      },
+      {
+        "day": 14,
+        "pairs": 40,
+        "model": 7.8839,
+        "hold": 0.9226,
+        "signed_p10_p90": [
+          -8.397,
+          -7.2791
+        ],
+        "better": 0,
+        "worse": 10,
+        "drop_one_start_model_minus_hold_range": [
+          6.8867,
+          7.2666
+        ]
+      }
+    ],
+    "FSB": [
+      {
+        "day": 1,
+        "pairs": 240,
+        "model": 2.1237,
+        "hold": 2.1671,
+        "signed_p10_p90": [
+          -0.5266,
+          0.6142
+        ],
+        "better": 8,
+        "worse": 2,
+        "drop_one_start_model_minus_hold_range": [
+          -0.055,
+          -0.0394
+        ]
+      },
+      {
+        "day": 2,
+        "pairs": 230,
+        "model": 4.0921,
+        "hold": 4.1978,
+        "signed_p10_p90": [
+          -0.0965,
+          10.7978
+        ],
+        "better": 10,
+        "worse": 0,
+        "drop_one_start_model_minus_hold_range": [
+          -0.111,
+          -0.098
+        ]
+      },
+      {
+        "day": 3,
+        "pairs": 40,
+        "model": 6.6987,
+        "hold": 6.8115,
+        "signed_p10_p90": [
+          0.5019,
+          12.2128
+        ],
+        "better": 9,
+        "worse": 1,
+        "drop_one_start_model_minus_hold_range": [
+          -0.1519,
+          -0.0858
+        ]
+      },
+      {
+        "day": 4,
+        "pairs": 40,
+        "model": 9.8261,
+        "hold": 9.937,
+        "signed_p10_p90": [
+          -13.8224,
+          13.6029
+        ],
+        "better": 8,
+        "worse": 2,
+        "drop_one_start_model_minus_hold_range": [
+          -0.1543,
+          -0.0863
+        ]
+      },
+      {
+        "day": 5,
+        "pairs": 40,
+        "model": 10.8228,
+        "hold": 10.9088,
+        "signed_p10_p90": [
+          -13.5206,
+          13.977
+        ],
+        "better": 7,
+        "worse": 3,
+        "drop_one_start_model_minus_hold_range": [
+          -0.12,
+          -0.0586
+        ]
+      },
+      {
+        "day": 6,
+        "pairs": 40,
+        "model": 11.5801,
+        "hold": 11.6458,
+        "signed_p10_p90": [
+          -13.2041,
+          13.8951
+        ],
+        "better": 6,
+        "worse": 4,
+        "drop_one_start_model_minus_hold_range": [
+          -0.0932,
+          -0.0375
+        ]
+      },
+      {
+        "day": 7,
+        "pairs": 40,
+        "model": 12.4032,
+        "hold": 12.4501,
+        "signed_p10_p90": [
+          -13.2625,
+          14.2836
+        ],
+        "better": 5,
+        "worse": 5,
+        "drop_one_start_model_minus_hold_range": [
+          -0.0703,
+          -0.0169
+        ]
+      },
+      {
+        "day": 8,
+        "pairs": 40,
+        "model": 13.1307,
+        "hold": 13.1605,
+        "signed_p10_p90": [
+          -13.4589,
+          14.3519
+        ],
+        "better": 4,
+        "worse": 6,
+        "drop_one_start_model_minus_hold_range": [
+          -0.0502,
+          0.0016
+        ]
+      },
+      {
+        "day": 9,
+        "pairs": 40,
+        "model": 13.1612,
+        "hold": 13.1634,
+        "signed_p10_p90": [
+          -14.5628,
+          14.9694
+        ],
+        "better": 4,
+        "worse": 6,
+        "drop_one_start_model_minus_hold_range": [
+          -0.0206,
+          0.0337
+        ]
+      },
+      {
+        "day": 10,
+        "pairs": 40,
+        "model": 12.7382,
+        "hold": 12.7203,
+        "signed_p10_p90": [
+          -14.5554,
+          14.9697
+        ],
+        "better": 3,
+        "worse": 7,
+        "drop_one_start_model_minus_hold_range": [
+          0.0014,
+          0.0584
+        ]
+      },
+      {
+        "day": 11,
+        "pairs": 40,
+        "model": 11.8682,
+        "hold": 11.8197,
+        "signed_p10_p90": [
+          -14.2484,
+          14.9311
+        ],
+        "better": 3,
+        "worse": 7,
+        "drop_one_start_model_minus_hold_range": [
+          0.0354,
+          0.093
+        ]
+      },
+      {
+        "day": 12,
+        "pairs": 40,
+        "model": 10.4983,
+        "hold": 10.3892,
+        "signed_p10_p90": [
+          -14.2791,
+          0.9502
+        ],
+        "better": 3,
+        "worse": 7,
+        "drop_one_start_model_minus_hold_range": [
+          0.1027,
+          0.1205
+        ]
+      },
+      {
+        "day": 13,
+        "pairs": 40,
+        "model": 11.0572,
+        "hold": 10.95,
+        "signed_p10_p90": [
+          -15.0975,
+          1.3184
+        ],
+        "better": 3,
+        "worse": 7,
+        "drop_one_start_model_minus_hold_range": [
+          0.1005,
+          0.1191
+        ]
+      },
+      {
+        "day": 14,
+        "pairs": 40,
+        "model": 12.4236,
+        "hold": 12.3179,
+        "signed_p10_p90": [
+          -17.9688,
+          1.661
+        ],
+        "better": 3,
+        "worse": 7,
+        "drop_one_start_model_minus_hold_range": [
+          0.0994,
+          0.1175
+        ]
+      }
+    ],
+    "11377100": [
+      {
+        "day": 1,
+        "pairs": 240,
+        "model": 5.4644,
+        "hold": 3.6771,
+        "signed_p10_p90": [
+          -10.8441,
+          0.8378
+        ],
+        "better": 3,
+        "worse": 7,
+        "drop_one_start_model_minus_hold_range": [
+          0.9425,
+          3.1919
+        ]
+      },
+      {
+        "day": 2,
+        "pairs": 230,
+        "model": 8.759,
+        "hold": 5.9057,
+        "signed_p10_p90": [
+          -14.618,
+          0.0937
+        ],
+        "better": 5,
+        "worse": 5,
+        "drop_one_start_model_minus_hold_range": [
+          1.5864,
+          4.851
+        ]
+      },
+      {
+        "day": 3,
+        "pairs": 40,
+        "model": 9.4928,
+        "hold": 6.688,
+        "signed_p10_p90": [
+          -15.0178,
+          -1.0446
+        ],
+        "better": 3,
+        "worse": 7,
+        "drop_one_start_model_minus_hold_range": [
+          1.7236,
+          4.8027
+        ]
+      },
+      {
+        "day": 4,
+        "pairs": 40,
+        "model": 9.7949,
+        "hold": 7.335,
+        "signed_p10_p90": [
+          -15.4281,
+          -2.4978
+        ],
+        "better": 3,
+        "worse": 7,
+        "drop_one_start_model_minus_hold_range": [
+          1.457,
+          4.2021
+        ]
+      },
+      {
+        "day": 5,
+        "pairs": 40,
+        "model": 9.9413,
+        "hold": 8.389,
+        "signed_p10_p90": [
+          -15.268,
+          -2.9737
+        ],
+        "better": 3,
+        "worse": 7,
+        "drop_one_start_model_minus_hold_range": [
+          0.3787,
+          3.6432
+        ]
+      },
+      {
+        "day": 6,
+        "pairs": 40,
+        "model": 10.3894,
+        "hold": 8.7454,
+        "signed_p10_p90": [
+          -15.8845,
+          -2.8948
+        ],
+        "better": 4,
+        "worse": 6,
+        "drop_one_start_model_minus_hold_range": [
+          0.6203,
+          3.7924
+        ]
+      },
+      {
+        "day": 7,
+        "pairs": 40,
+        "model": 10.2419,
+        "hold": 8.9208,
+        "signed_p10_p90": [
+          -15.0787,
+          -3.2108
+        ],
+        "better": 3,
+        "worse": 7,
+        "drop_one_start_model_minus_hold_range": [
+          0.4056,
+          3.5505
+        ]
+      },
+      {
+        "day": 8,
+        "pairs": 40,
+        "model": 10.4357,
+        "hold": 9.3077,
+        "signed_p10_p90": [
+          -15.5632,
+          -3.5981
+        ],
+        "better": 3,
+        "worse": 7,
+        "drop_one_start_model_minus_hold_range": [
+          -0.0099,
+          3.1872
+        ]
+      },
+      {
+        "day": 9,
+        "pairs": 40,
+        "model": 10.5672,
+        "hold": 10.2164,
+        "signed_p10_p90": [
+          -15.86,
+          -3.8939
+        ],
+        "better": 3,
+        "worse": 7,
+        "drop_one_start_model_minus_hold_range": [
+          -0.8361,
+          3.0439
+        ]
+      },
+      {
+        "day": 10,
+        "pairs": 40,
+        "model": 11.7061,
+        "hold": 10.0764,
+        "signed_p10_p90": [
+          -15.423,
+          -2.2531
+        ],
+        "better": 2,
+        "worse": 8,
+        "drop_one_start_model_minus_hold_range": [
+          0.7117,
+          4.1578
+        ]
+      },
+      {
+        "day": 11,
+        "pairs": 40,
+        "model": 11.468,
+        "hold": 10.2268,
+        "signed_p10_p90": [
+          -15.1553,
+          -2.9379
+        ],
+        "better": 2,
+        "worse": 8,
+        "drop_one_start_model_minus_hold_range": [
+          0.4619,
+          3.6935
+        ]
+      },
+      {
+        "day": 12,
+        "pairs": 40,
+        "model": 11.4195,
+        "hold": 10.3292,
+        "signed_p10_p90": [
+          -14.8311,
+          -2.9379
+        ],
+        "better": 2,
+        "worse": 8,
+        "drop_one_start_model_minus_hold_range": [
+          0.3401,
+          3.5507
+        ]
+      },
+      {
+        "day": 13,
+        "pairs": 40,
+        "model": 11.3514,
+        "hold": 13.1129,
+        "signed_p10_p90": [
+          -14.6164,
+          -6.4046
+        ],
+        "better": 4,
+        "worse": 6,
+        "drop_one_start_model_minus_hold_range": [
+          -2.6073,
+          0.0509
+        ]
+      },
+      {
+        "day": 14,
+        "pairs": 40,
+        "model": 55.6247,
+        "hold": 58.3809,
+        "signed_p10_p90": [
+          -29.0581,
+          -9.1132
+        ],
+        "better": 3,
+        "worse": 7,
+        "drop_one_start_model_minus_hold_range": [
+          -3.2718,
+          1.1244
+        ]
+      }
+    ]
+  }
+}

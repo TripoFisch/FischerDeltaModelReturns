@@ -1,0 +1,92 @@
+{
+  "id": "feather-pulse-storage-20261227",
+  "title": "Does temporary storage in the lower Feather soften the sharp waves at Verona?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "summary": "Allowing the Feather and Bear to store water cut warm-season Verona RMS from 6.24 to 4.93 m³/s during the first transit. November mean absolute error slightly worsened.",
+  "question": "Is the quick response of the Feather and Bear responsible for the warm-season Verona losses?",
+  "physics": "The three reaches spread a pulse. Including the junctions reduced the excessively sharp warm-season response.",
+  "prediction": "The storage hypothesis failed the November absolute-error criterion.",
+  "decision": "Retain the controlled experiment only. Do not change routine routing.",
+  "method": [
+    "Use a cascade of three linear reservoirs per side path as specified below. Compare with moving the entire hydrograph unchanged and leaving off the tributaries. Inspect first twelve hours, Wilkins transit and all lead bands separately in the three archives."
+  ],
+  "measured": [
+    "Require reduced RMS and MAE through the Wilkins transit over pure translation in every supported archive, and no greater than five percent lead-group RMS regression against holding or Wilkins alone, including full-span starts. Any negative predicted discharge or fewer than four supported starts or 24 pairs per first-transit group blocks adoption."
+  ],
+  "results": [
+    "Allowing the Feather and Bear to store water cut warm-season Verona RMS from 6.24 to 4.93 m³/s during the first transit. November mean absolute error slightly worsened.",
+    "April RMS fell from 14.80 to 13.22 and mean absolute error from 9.27 to 8.42. November changed from 10.34 to 10.32 and 7.13 to 7.19. April hours 13–24 lost against translation even with the better early response.",
+    "All five alternatives shared 641, 8,819 and 931 first-transit comparisons. The storage requirements reduced the number of usable starts and no negative predicted flow occurred."
+  ],
+  "limitations": [
+    "The longer warmup discards starts after gaps. Overlapping starts and revised measurements cannot verify as-issued skill. Historical Gridley geometry remains an upstream proxy. No matching competitor forecast at Verona."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_feather_storage_20261227/feather-pulse-storage-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_feather_storage_20261227/README.md"
+    },
+    {
+      "label": "Lag and storage calculations",
+      "path": "tools/validation/bay_feather_storage_20261227/routing.py"
+    },
+    {
+      "label": "Matched comparison",
+      "path": "tools/validation/bay_feather_storage_20261227/matched.py"
+    },
+    {
+      "label": "Scores and receipts",
+      "path": "tools/validation/bay_feather_storage_20261227/matched.json"
+    },
+    {
+      "label": "Reproduction checks",
+      "path": "tools/validation/bay_feather_storage_20261227/verify.py"
+    },
+    {
+      "label": "Trajectories for april-0",
+      "path": "tools/validation/bay_feather_storage_20261227/storage-april-0.npz"
+    },
+    {
+      "label": "Trajectories for november-0",
+      "path": "tools/validation/bay_feather_storage_20261227/storage-november-0.npz"
+    },
+    {
+      "label": "Trajectories for warm-0",
+      "path": "tools/validation/bay_feather_storage_20261227/storage-warm-0.npz"
+    },
+    {
+      "label": "Trajectories for warm-1",
+      "path": "tools/validation/bay_feather_storage_20261227/storage-warm-1.npz"
+    },
+    {
+      "label": "Trajectories for warm-2",
+      "path": "tools/validation/bay_feather_storage_20261227/storage-warm-2.npz"
+    },
+    {
+      "label": "Trajectories for warm-3",
+      "path": "tools/validation/bay_feather_storage_20261227/storage-warm-3.npz"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Retain the controlled experiment only. Do not change routine routing."
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "id": "delta-temperature-memory-20261227",
+  "title": "How quickly does a local temperature anomaly fade?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "summary": "Letting anomalies fade improved the inflow estimate but worsened interior temperatures in the second week.",
+  "question": "Does gradual relaxation of the residual to the annual cycle improve the temperature prediction?",
+  "physics": "The memory of local heat anomalies differs among stations.",
+  "prediction": "The annual and short cycles alone were closer at interior sites in week two.",
+  "decision": "Do not change temperature forecasts.",
+  "method": [
+    "Use the fixed short-cycle and annual terms with the preceding residual-memory rule. Compare against the same terms without decay, persistence and short cycles alone. Report the fitted daily persistence range. Confirm a post-issue measurement sentinel cannot alter predictions."
+  ],
+  "measured": [
+    "Require lower second-week MAE and RMS in each group than the annual rule, the short-cycle rule and persistence, and no first-day regression over five percent. Retain failed fits and site-level losses."
+  ],
+  "results": [
+    "Letting anomalies fade improved the inflow estimate but worsened interior temperatures in the second week.",
+    "Daily persistence ranged from 0.790 to 0.990. Week-two mean absolute and RMS errors reached 0.515 and 0.631 °C outside and 0.514 and 0.626 °C inside. Day 14 mean absolute errors were 0.527 and 0.436 °C. Changing later observations left estimates intact."
+  ],
+  "limitations": [
+    "Two November starts qualify. The historical measurement clock cannot prove when observers first had the data. There is no matched outside forecast."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_thermal_year_20261227/delta-temperature-memory-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_thermal_year_20261227/README.md"
+    },
+    {
+      "label": "Archive reader",
+      "path": "tools/validation/bay_thermal_year_20261227/thermometers.py"
+    },
+    {
+      "label": "Station series",
+      "path": "tools/validation/bay_thermal_year_20261227/annualheat.npz"
+    },
+    {
+      "label": "Archive receipt",
+      "path": "tools/validation/bay_thermal_year_20261227/annualheat.json"
+    },
+    {
+      "label": "Seasonal estimates",
+      "path": "tools/validation/bay_thermal_year_20261227/cycles.py"
+    },
+    {
+      "label": "Scoring",
+      "path": "tools/validation/bay_thermal_year_20261227/audit.py"
+    },
+    {
+      "label": "Paired results",
+      "path": "tools/validation/bay_thermal_year_20261227/thermalscore.json"
+    },
+    {
+      "label": "Offline verification",
+      "path": "tools/validation/bay_thermal_year_20261227/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Do not change temperature forecasts."
+    }
+  ]
+}

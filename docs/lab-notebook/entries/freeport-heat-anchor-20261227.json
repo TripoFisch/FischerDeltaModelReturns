@@ -1,0 +1,75 @@
+{
+  "id": "freeport-heat-anchor-20261227",
+  "title": "Can a recent median avoid carrying a faulty temperature into a forecast?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "At Freeport a six-hour median barely changed the error. The cold episode lasted longer.",
+  "question": "Can a bounded short-window median reduce temperature error when the most recent reading is unrepresentative?",
+  "physics": "Recent history may be entirely within one sensor disagreement.",
+  "prediction": "Improvements do not extend to every station.",
+  "decision": "Reject the six-hour substitution.",
+  "method": [
+    "Apply one identical rule across all twelve sites. Compare against carrying the last reading, the earlier 25-hour mean and the anchored short cycles. For each recorded start use the median of all readings in the six hours ending at the latest observation when at least four distinct hours have readings. Compare the median alone and a daily and lunar forecast anchored to the median residual over those same readings. Keep all targets unmodified. Score the two Freeport predictions independently against the simultaneous USGS measuring clock too, when supported."
+  ],
+  "measured": [
+    "Require lower overall and week-two RMS and MAE than latest at both groups, both at Freeport and away from it. Require no site RMS or MAE loss above five percent for sites with at least 14 days. No replacement if a gain comes from one unusual event or if first-day skill is lost."
+  ],
+  "results": [
+    "At Freeport a six-hour median barely changed the error. The cold episode lasted longer.",
+    "Across 83 days mean absolute error changed from 3.257 to 3.247 °C. Adding daily and tidal changes to a median residual gave 3.166 °C. USGS RMS changed from 6.332 to 6.086 °C. BDL mean absolute error rose 15.4% across days."
+  ],
+  "limitations": [
+    "This is a historical measurement-time comparison. Original receipt times cannot be confirmed. The feeds may not be independent. No outside forecast was available on the same issues."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_freeport_heat_20261227/freeport-heat-anchor-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_freeport_heat_20261227/README.md"
+    },
+    {
+      "label": "Archive reader",
+      "path": "tools/validation/bay_freeport_heat_20261227/station.py"
+    },
+    {
+      "label": "USGS observations",
+      "path": "tools/validation/bay_freeport_heat_20261227/freeheat.npz"
+    },
+    {
+      "label": "Receipt",
+      "path": "tools/validation/bay_freeport_heat_20261227/freeheat.json"
+    },
+    {
+      "label": "Paired analysis",
+      "path": "tools/validation/bay_freeport_heat_20261227/crosscheck.py"
+    },
+    {
+      "label": "Results",
+      "path": "tools/validation/bay_freeport_heat_20261227/crosscheck.json"
+    },
+    {
+      "label": "Verification",
+      "path": "tools/validation/bay_freeport_heat_20261227/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject the six-hour substitution."
+    }
+  ]
+}

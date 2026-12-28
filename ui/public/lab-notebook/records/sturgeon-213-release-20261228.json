@@ -1,0 +1,48 @@
+{
+  "id": "sturgeon-213-release-20261228",
+  "title": "Can the 2.1.3 viewer keep all nine report cards and the existing forecast record intact?",
+  "date": "2026-12-28",
+  "phase": "Whole-system quality assessment",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "The 2.1.3 compatibility file retains all nine measured comparisons. All 639 earlier records matched their archived hashes.",
+  "question": "Can we ship the tested Bay–Delta and regional repairs while preserving all nine measured reports, historical forecast identifiers and previous experiments?",
+  "physics": "No new hydraulic or ecological parameter is selected by this release check.",
+  "prediction": "Do not reassign older measurements to a new forecast. This test makes no new skill claim.",
+  "decision": "Proceed with release verification. Require independent deployment and service checks. The GitHub release holds the final delivery results.",
+  "method": [
+    "Freeze the 2.1.2 comparison file, all existing experiment records and the supported regions. Confirm that the new compatibility file changes the release identifier alone. Verify release numbers, the branches retained in the production configuration and the supplied notebook sources. Keep the deployment receipts separate from scientific predictions."
+  ],
+  "measured": [
+    "Require the nine regional comparisons and previous snapshots to survive without changed values. Record failures. Require build, source, viewer and service checks before retiring the previous deployment. No held-out or live forecast edits."
+  ],
+  "results": [
+    "All five Rust packages, both Python declarations and the viewer declare 2.1.3. The nine region identifiers resolve to model configurations.",
+    "The new report has the same measured values as 2.1.2. Only the release field changed. The prior file still has SHA-256 ad8f91a1786e0c6658d4fb5b7bd6ee0cde64c71b2d56f4d5b534add669aa7f30.",
+    "All 639 prior experiment records matched the pre-release manifest. The seven new fork and salt studies before this check were part of that manifest. No failed hydraulic or marsh treatment was promoted."
+  ],
+  "limitations": [
+    "A successful installation cannot validate forecast skill. No new observed samples or biological outcomes enter this test."
+  ],
+  "reproduction": [
+    "Run python tools/validation/release_213_20261228/compatibility.py WEBSITE from the 2.1.3 checkout against the corresponding built site. Run python -I tools/lab_notebook.py --check. These checks do not require private readings."
+  ],
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered the compatibility checks before changing the release identifier."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "The cross-repository comparison and historical record checks passed. No forecast was regraded."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Release compatibility checks",
+      "path": "tools/validation/release_213_20261228/compatibility.py"
+    }
+  ]
+}

@@ -18,7 +18,7 @@ Used in:
 - `python/fdmr_plugins/registry.py:210`: "Achete, van der Wegen, Roelvink and Jaffe 2015 (set-up and calibrated values; ref:achete2015); Partheniades 1965 "
 - `python/fdmr_plugins/registry.py:218`: "(ref:achete2015, runner/dsm2/gtm-sediment.patch)",
 - `python/fdmr_plugins/registry.py:245`: "Settling at ws / depth as the channels' (ref:achete2015); burial by accretion over the mixed "
-- `python/fdmr_runner/delta.py:190`: how += f"; SSC = 10^{r['b']} x turbidity^{r['a']} ({r['area']} relation, Achete et al. 2015, ref:achete2015)"
+- `python/fdmr_runner/delta.py:199`: how += f"; SSC = 10^{r['b']} x turbidity^{r['a']} ({r['area']} relation, Achete et al. 2015, ref:achete2015)"
 - `regions/sf-bay-delta/blocks/delta.toml:36`: sediment = { file = "dsm2.toml", at = "sediment.scalars", source = ["ref:achete2015", "ref:schoellhamer2017"] }
 - `regions/sf-bay-delta/blocks/delta.toml:38`: turbidity_to_ssc = { file = "dsm2.toml", at = "sediment.water", source = "ref:achete2015" }
 - `regions/sf-bay-delta/dsm2.toml:852`: Jaffe (2015, ref:achete2015, section 3.1 and table 1),
@@ -1656,7 +1656,7 @@ Used in:
 - `python/fdmr_plugins/registry.py:338`: "Continuity in a channel without gains or losses (Chow 1959, ch. 1, ref:chow1959)", "fdmr_plugins.canal, fdmr_runner.canals")],
 - `python/fdmr_plugins/registry.py:925`: "(extra Manning n, ref:arcement1989; cross-section blockage, ref:chow1959; Beer-Lambert light and "
 - `python/fdmr_plugins/river_routing/channel.py:147`: (wide channel: hydraulic radius taken as depth; Chow 1959, ref:chow1959,
-- `python/fdmr_plugins/river_routing/model.py:26`: WAVE_TO_WATER = 1.5  # a flood wave's speed over the water's, 3/2 in a wide channel with Chezy friction (kinematic wave, c = dQ/dA; e.g. Chow 1959, ref:chow1959); refitted nightly per segment
+- `python/fdmr_plugins/river_routing/model.py:27`: WAVE_TO_WATER = 1.5  # a flood wave's speed over the water's, 3/2 in a wide channel with Chezy friction (kinematic wave, c = dQ/dA; e.g. Chow 1959, ref:chow1959); refitted nightly per segment
 - `python/fdmr_runner/network_build.py:302`: `+max_above_m` (`+12 m`) above bankfull `top` (`#295`, `ref:arcement1989`, `ref:chow1959`).
 - `regions/columbia/biofilters.toml:14`: Lateral bay sand/mudflat bed-shear scour ceiling outside the fierce mainstem thalweg, Pa (ref:chow1959).
 - `regions/columbia/biofilters.toml:42`: Sand-bar margin bed-shear scour ceiling, Pa (ref:chow1959).
@@ -2582,7 +2582,7 @@ Used in:
 - `python/fdmr_plugins/measures.py:236`: """Godin's filter (ref:godin1972), the engine's own (fdmr_py.godin): the
 - `python/fdmr_plugins/registry.py:333`: "(Godin 1972, ref:godin1972); the wind term as the bay's (ref:largier1993; ref:csanady1982)",
 - `python/fdmr_plugins/registry.py:350`: "surface conductance (ref:swrcb_d1641); Godin's tidal filter (ref:godin1972)",
-- `python/fdmr_runner/delta.py:331`: Godin's filter (ref:godin1972), and the gauge's own tidally filtered flow, each as daily
+- `python/fdmr_runner/delta.py:340`: Godin's filter (ref:godin1972), and the gauge's own tidally filtered flow, each as daily
 - `python/fdmr_runner/experiment.py:13`: (ref:godin1972), then each day's mean, as the agencies filter their gauges.
 - `python/fdmr_runner/isohaline.py:13`: Godin's filter (ref:godin1972), so the position is the tidally averaged one, as the isohaline's
 - `python/fdmr_runner/shadow.py:69`: one's net flow, the mean of its Godin-filtered series (ref:godin1972,
@@ -2659,7 +2659,7 @@ Used in:
 - `crates/fdmr-math/src/biology.rs:128`: reaeration (`#278`, `ref:chapra2008qual2k`, `ref:guimaraes2000`).
 - `crates/fdmr-math/src/biology.rs:330`: `#278`, `ref:chapra2008qual2k`, `ref:guimaraes2000`).
 - `crates/fdmr-math/src/fate.rs:309`: `ref:ullrich2001`; Guimaraes et al. 2000, `ref:guimaraes2000`).
-- `crates/fdmr-py/src/lib.rs:2775`: `(water_temp_c, do_mg_l, dt_s)` (`#278`, `ref:ullrich2001`, `ref:guimaraes2000`).
+- `crates/fdmr-py/src/lib.rs:2797`: `(water_temp_c, do_mg_l, dt_s)` (`#278`, `ref:ullrich2001`, `ref:guimaraes2000`).
 - `python/fdmr_plugins/biology/biofilters.py:22`: `Hg -> MeHg` methylation export (`#278`, ref:ullrich2001, ref:guimaraes2000).
 - `python/fdmr_plugins/biology/biofilters.py:240`: below 2 mg O2/L (ref:ullrich2001, ref:guimaraes2000).
 - `python/fdmr_plugins/registry.py:446`: "(ref:epa2001mehg), the share methylated from the region or anaerobic hypoxia transformation below 2 mg O2/L (#278, ref:ullrich2001, ref:guimaraes2000), and any stricter objective the region's; "
@@ -3576,7 +3576,7 @@ Checked: The dissertation read (pp. 24 and 31), 27 Nov 2026
 Used in:
 
 - `regions/sf-bay-delta/blocks/putah.toml:25`: channel = { file = "region.toml", at = "gauges[reach=putah].channel", source = "ref:mcconnell2023" }
-- `regions/sf-bay-delta/region.toml:712`: Lower Putah Creek's channel (McConnell 2023, ref:mcconnell2023, UC Davis):
+- `regions/sf-bay-delta/region.toml:715`: Lower Putah Creek's channel (McConnell 2023, ref:mcconnell2023, UC Davis):
 
 ## mcenroe1985
 
@@ -5720,8 +5720,9 @@ Used in:
 - `docs/design/salt-wedge.md:676`: ref:vanleer1974, ref:sweby1984: the flux limiter.
 - `python/fdmr_plugins/registry.py:158`: "van Leer 1974 (ref:vanleer1974); Sweby 1984 (ref:sweby1984); implicit upwind cells, Patankar 1980 "
 - `python/fdmr_plugins/transport/__init__.py:23`: form of Sweby 1984, ref:sweby1984). The limiter keeps the scheme from
-- `ui/public/lab-notebook/index.html:7`: <main><section class="nb-tracks-bar" aria-label="Science tracks"><a class="nb-tcard" href="#track-overview" data-track="overview"><div class="nb-tcard-top"><span class="nb-tcard-name">Start here: Synt
-- `ui/public/lab-notebook/minmod-tvd-delta-excursion-rotterdam-lekhaven-p95-and-wind-portability-c88-c91-20261209.html:7`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-delta">← Lab workbench (411)</a><h3>On this page</h3><ul><l
+- `ui/public/lab-notebook/index.html:24`: <main><section class="nb-tracks-bar" aria-label="Science tracks"><a class="nb-tcard" href="#track-overview" data-track="overview"><div class="nb-tcard-top"><span class="nb-tcard-name">Start here: Synt
+- `ui/public/lab-notebook/minmod-tvd-delta-excursion-rotterdam-lekhaven-p95-and-wind-portability-c88-c91-20261209.html:24`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-delta">← Lab workbench (640)</a><h3>On this page</h3><ul><l
+- `ui/public/lab-notebook/minmod-tvd-delta-excursion-rotterdam-lekhaven-p95-and-wind-portability-c88-c91-20261209.md:5`: Executed four Wave-2 follow-up experiments (C88-C91) testing the specific numerical and physical hypotheses raised by C83-C86 across 5-climate California and Rotterdam suites. (1) C88 added 2nd-order
 
 ## sweet2018htf
 
@@ -6223,7 +6224,7 @@ Checked: Crossref record of the DOI (title, authors, journal, volume, issue, pag
 Used in:
 
 - `crates/fdmr-math/src/fate.rs:309`: `ref:ullrich2001`; Guimaraes et al. 2000, `ref:guimaraes2000`).
-- `crates/fdmr-py/src/lib.rs:2775`: `(water_temp_c, do_mg_l, dt_s)` (`#278`, `ref:ullrich2001`, `ref:guimaraes2000`).
+- `crates/fdmr-py/src/lib.rs:2797`: `(water_temp_c, do_mg_l, dt_s)` (`#278`, `ref:ullrich2001`, `ref:guimaraes2000`).
 - `python/fdmr_plugins/biology/biofilters.py:22`: `Hg -> MeHg` methylation export (`#278`, ref:ullrich2001, ref:guimaraes2000).
 - `python/fdmr_plugins/biology/biofilters.py:240`: below 2 mg O2/L (ref:ullrich2001, ref:guimaraes2000).
 - `python/fdmr_plugins/registry.py:446`: "(ref:epa2001mehg), the share methylated from the region or anaerobic hypoxia transformation below 2 mg O2/L (#278, ref:ullrich2001, ref:guimaraes2000), and any stricter objective the region's; "
@@ -6842,8 +6843,9 @@ Used in:
 - `python/fdmr_plugins/temperature.py:7`: (ref:wu1982wind).
 - `python/fdmr_plugins/temperature.py:31`: KRAUS_TURNER_EFFICIENCY = 1.25  # Kraus-Turner surface wind-shear mixing efficiency (#297, ref:wu1982wind)
 - `tools/validation/solver/README.md:389`: The test.** Does a measured wind, or the drag of the tract's mapped weed, move the net flows round Franks Tract? The 2D block above already holds both terms, wind stress (ref:wu1982wind) and vegetatio
-- `ui/public/lab-notebook/carquinez-2x3-factorial-cudem-dam-thermal-and-rotterdam-wind-c83-c87-20261209.html:7`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-verification">← Lab workbench (411)</a><h3>On this page</h3
-- `ui/public/lab-notebook/index.html:7`: <main><section class="nb-tracks-bar" aria-label="Science tracks"><a class="nb-tcard" href="#track-overview" data-track="overview"><div class="nb-tcard-top"><span class="nb-tcard-name">Start here: Synt
+- `ui/public/lab-notebook/carquinez-2x3-factorial-cudem-dam-thermal-and-rotterdam-wind-c83-c87-20261209.html:24`: <main><div class="nb-entry-shell"><aside class="nb-aside" aria-label="Experiment navigation"><a class="nb-aside-back" href="index.html#track-verification">← Lab workbench (640)</a><h3>On this page</h3
+- `ui/public/lab-notebook/carquinez-2x3-factorial-cudem-dam-thermal-and-rotterdam-wind-c83-c87-20261209.md:5`: Executed five multi-climate post-v1.4.0 physics and attribution campaigns (C83-C87) across California, the Columbia River, Rotterdam, and Istanbul's Bosphorus. (1) C84 filled the missing cell in the 2
+- `ui/public/lab-notebook/index.html:24`: <main><section class="nb-tracks-bar" aria-label="Science tracks"><a class="nb-tcard" href="#track-overview" data-track="overview"><div class="nb-tcard-top"><span class="nb-tcard-name">Start here: Synt
 
 ## yang2019wedge
 

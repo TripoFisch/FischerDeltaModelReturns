@@ -17,7 +17,9 @@ forecast, and its daily forecast its last). Hours wanted are fetched in runs
 of at most `window_days` days a call, each kind in its own file
 (fetched.json lists them); the newest file holding an hour is its source. No
 call starts after `[budget] fetch_min` minutes or `--stop-by`; what is left
-is fetched by the next run, and this one publishes with what it holds.
+is fetched by the next run. Preserve the previous publication until all
+four fields cover the common window. Freshness describes a successful
+check of the provider, not the issue time of a new ocean simulation.
 
 **The grid** is the model's own, cut to the box: its explicit static
 sea mask at the surface defines water, with a finite positive bed, less the `[[exclude]]` boxes (water another reach of
@@ -47,11 +49,10 @@ import json
 import os
 import sys
 import time
-import tomllib
 from pathlib import Path
 
 import numpy as np
-
+import tomllib
 from fdmr_adapters import cmems
 from fdmr_plugins.roms import fields, grid, mesh
 
@@ -120,7 +121,7 @@ def prepare_grid(cfg: dict, work: Path, cmd: str, run=None) -> grid.Grid:
     settings = {"schema": 2, "box": list(box(cfg)), "static": st, "exclude": cfg.get("exclude", [])}
     receipt = work / "grid.settings.json"
     static = work / "static-wet-v2.nc"
-    digest = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()  # noqa: E731
+    digest = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
     if path.exists() and static.exists() and receipt.exists():
         saved = json.loads(receipt.read_text(encoding="utf-8"))
         if saved.get("settings") == settings and saved.get("static_sha256") == digest(static) and saved.get("grid_sha256") == digest(path):
@@ -152,7 +153,8 @@ def wanted(cfg: dict, now: int, end: int) -> np.ndarray:
 def fresh(entry: dict, t: int, now: int, refresh_s: float) -> bool:
     """Whether a fetched file still stands for hour t: always for an hour
     more than a day before now; later, if fetched within refresh_s."""
-    return entry["t0"] <= t <= entry["t1"] and (t < now - DAY or entry["fetched"] >= now - refresh_s)
+    return (entry["t0"] <= t <= entry["t1"] and entry["fetched"] <= now
+            and (t < now - DAY or entry["fetched"] > now - refresh_s))
 
 
 def to_fetch(cfg: dict, done: list[dict], hours: np.ndarray, now: int) -> list[tuple[str, int, int]]:
@@ -184,13 +186,19 @@ def fetch(cfg: dict, work: Path, cmd: str, todo: list[tuple[str, int, int]], dea
             print(f"sea: out of time, {len(todo) - n} fetches left for the next run", flush=True)
             break
         ds = cfg["datasets"][kind]
-        name = f"{kind}_{time.strftime('%Y%m%dT%H', time.gmtime(t0))}_{time.strftime('%Y%m%dT%H', time.gmtime(t1))}_{int(time.time())}.nc"
+        name = f"{kind}_{time.strftime('%Y%m%dT%H', time.gmtime(t0))}_{time.strftime('%Y%m%dT%H', time.gmtime(t1))}_{time.time_ns()}.nc"
         depth = (0.0, float(cfg["max_depth_m"])) if ds.get("3d", True) else None
         t = time.time()
         try:
             cmems.subset(cmd, ds["id"], ds["variables"], box(cfg), work / "files" / name, t0, t1, depth,
                          **({"run": run} if run else {}))
-        except cmems.Failed as e:
+            # A catalogue can briefly lead the subset service. A short file
+            # must not become a cache hit for times it does not contain.
+            times = cmems.read(work / "files" / name, []).get("time")
+            if not np.array_equal(times, np.arange(t0, t1 + 1, HOUR)):
+                raise ValueError("subset does not contain the requested hourly times")
+        except (cmems.Failed, ValueError, OSError, KeyError) as e:
+            (work / "files" / name).unlink(missing_ok=True)
             print(f"sea: {kind} {cmems.iso(t0)} to {cmems.iso(t1)} FAILED: {e}", flush=True)
             continue
         size = (work / "files" / name).stat().st_size
@@ -198,26 +206,31 @@ def fetch(cfg: dict, work: Path, cmd: str, todo: list[tuple[str, int, int]], dea
         done.append({"kind": kind, "file": name, "t0": t0, "t1": t1, "fetched": int(now if now is not None else time.time()),
                      "bytes": size})
         n += 1
-        (work / "fetched.json").write_text(json.dumps(done, indent=0), encoding="utf-8")
+        save_ledger(work, done)
     return n
+
+
+def save_ledger(work: Path, done: list[dict]) -> None:
+    pending = work / "fetched.pending.json"
+    pending.write_text(json.dumps(done, indent=0), encoding="utf-8")
+    pending.replace(work / "fetched.json")
 
 
 def prune(cfg: dict, work: Path, hours: np.ndarray, now: int) -> None:
     """Drop files none of whose wanted hours they are the source of."""
     done = ledger(work)
-    keep, used = [], set()
+    used = set()
     refresh_s = float(cfg.get("refresh_h", 20)) * HOUR
     for t in hours:
         for kind in KINDS:
             src = source(done, kind, int(t), now, refresh_s, any_age=True)
             if src:
                 used.add(src["file"])
+    keep = [e for e in done if e["file"] in used]
+    save_ledger(work, keep)
     for e in done:
-        if e["file"] in used:
-            keep.append(e)
-        else:
+        if e["file"] not in used:
             (work / "files" / e["file"]).unlink(missing_ok=True)
-    (work / "fetched.json").write_text(json.dumps(keep, indent=0), encoding="utf-8")
 
 
 def source(done: list[dict], kind: str, t: int, now: int, refresh_s: float, any_age: bool = False) -> dict | None:
@@ -248,7 +261,7 @@ def column_mean(a: np.ndarray, w: np.ndarray) -> np.ndarray:
 
 def hour_fields(g: grid.Grid, w: np.ndarray, cur: dict, sal: dict, tem: dict, lev: dict) -> dict[str, np.ndarray]:
     """One hour's fields on the grid (module docstring), NaN off the water."""
-    land = lambda a: np.where(g.mask, a, np.nan).astype(np.float32)  # noqa: E731
+    land = lambda a: np.where(g.mask, a, np.nan).astype(np.float32)
     out = {"u": land(column_mean(cur["uo"], w)), "v": land(column_mean(cur["vo"], w)), "level": land(lev["zos"]),
            "temperature": land(column_mean(tem["thetao"], w)), "salinity": land(column_mean(sal["so"], w)),
            "temperature_top": land(tem["thetao"][0]), "u_top": land(cur["uo"][0]), "v_top": land(cur["vo"][0])}
@@ -317,26 +330,43 @@ def run_once(region_dir: Path, work: Path, out: Path | None, cmd: str, deadline:
     work.mkdir(parents=True, exist_ok=True)
     g = prepare_grid(cfg, work, cmd, run)
     if end is None:
-        _, end = cmems.time_range(cmd, cfg["datasets"]["currents"]["id"], **({"run": run} if run else {}))
+        end = min(cmems.time_range(cmd, cfg["datasets"][k]["id"], **({"run": run} if run else {}))[1]
+                  for k in KINDS)
     end = end // HOUR * HOUR
+    current = now // HOUR * HOUR
+    previous = out / "latest" / "reach.json" if out else None
+    old = json.loads(previous.read_bytes()) if previous and previous.is_file() else {}
+    if end < current or end < old.get("sea_end", 0):
+        print("sea: common coverage has retreated, retaining previous publication")
+        return None
     hours = wanted(cfg, now, end)
     todo = to_fetch(cfg, ledger(work), hours, now)
     t0 = time.time()
     n = fetch(cfg, work, cmd, todo, deadline, run, now)
     print(f"sea: {n} of {len(todo)} fetches in {time.time() - t0:.0f} s", flush=True)
-    prune(cfg, work, hours, now)
-    if out is None:
+    if out is None or n != len(todo):
         return None
+    # Publication age follows the oldest selected forecast input. On retry
+    # keep successful windows but do not stamp them with the retry time.
+    done = ledger(work)
+    refresh_s = float(cfg.get("refresh_h", 20)) * HOUR
+    used = [source(done, k, int(t), now, refresh_s) for t in hours if t >= current for k in KINDS]
+    if any(e is None or not 0 <= now - e["fetched"] < refresh_s for e in used):
+        return None
+    latest = min(e["fetched"] for e in used) // HOUR * HOUR
+    from .coast import publish, stamp
+
+    if latest <= old.get("sea_checked", -1) or (previous and previous.is_file() and previous.resolve().parent.name == stamp(latest)):
+        return None  # never rebuild the folder currently pointed to by latest
     m = mesh.build(g)
     got = assemble(cfg, work, g, m, hours, now)
-    if not got:
-        print("sea: no hour held by every kind; nothing published")
+    if len(got) != len(hours):
+        print("sea: incomplete common time axis, retaining previous publication")
         return None
-    from .coast import publish
-
-    latest = max(e["fetched"] for e in ledger(work)) // HOUR * HOUR
     out.mkdir(parents=True, exist_ok=True)
-    pub = publish(cfg, Path(region_dir), m, mesh.edges(m, None), got, now, latest, out, keep)
+    pub = publish(cfg, Path(region_dir), m, mesh.edges(m, None), got, latest, latest, out, keep,
+                  extras={"sea_checked": latest, "sea_end": end})
+    prune(cfg, work, hours, now)
     print(f"sea: published {pub} ({len(got)} hours, {len(m.x)} nodes)", flush=True)
     return pub
 

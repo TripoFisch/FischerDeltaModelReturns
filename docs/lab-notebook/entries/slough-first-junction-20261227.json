@@ -1,0 +1,87 @@
+{
+  "id": "slough-first-junction-20261227",
+  "title": "Which branches carry the tide back into Sutter and Steamboat?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "Channel 380 contributed 146.3 percent of the simulated Sutter oscillation, partly cancelled by 378 at −44.6 percent.",
+  "question": "Which outgoing water path, withdrawal or storage change contributes most to the simulated 12.4206-hour flow oscillation at each slough entrance?",
+  "physics": "The decomposition retains channel storage, external flows and signed cancellation.",
+  "prediction": "The budget describes where the models move water. It cannot verify the individual paths.",
+  "decision": "Trace the dominant channels before changing a branch.",
+  "method": [
+    "Use the downstream node at 379 and 383. Decompose midpoint discharge as half channel storage change plus all other incident outflows minus lateral inflows. Report each term's projection on the entrance harmonic divided by its squared amplitude, retaining negative offsets. Compare Sturgeon and DSM2, full paired periods and first and second weeks. Check all five-minute continuity residuals independently."
+  ],
+  "measured": [
+    "Require peak under 1 and RMS below 0.01 m³/s and projections summing within one percent including the residual. A dominant path must contribute over half in both weeks and both models. Do not infer a true exchange measurement from budget closure."
+  ],
+  "results": [
+    "Channel 380 contributed 146.3 percent of the simulated Sutter oscillation, partly cancelled by 378 at −44.6 percent.",
+    "At Steamboat, channel 384 contributed 108.5 percent. Both dominant paths held in both weeks and in the DSM2 replay."
+  ],
+  "limitations": [
+    "The same historical storm underlies all comparisons. The last day is partial, receipt times are uncertain and the paths lack independent flow measurements."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_slough_prism_20261227/slough-first-junction-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_slough_prism_20261227/README.md"
+    },
+    {
+      "label": "Hydraulic capture",
+      "path": "tools/validation/bay_slough_prism_20261227/capture_prism.py"
+    },
+    {
+      "label": "Water samples",
+      "path": "tools/validation/bay_slough_prism_20261227/prism.npz"
+    },
+    {
+      "label": "Data receipt",
+      "path": "tools/validation/bay_slough_prism_20261227/prism.json"
+    },
+    {
+      "label": "Gauge bounds",
+      "path": "tools/validation/bay_slough_prism_20261227/sample.py"
+    },
+    {
+      "label": "Gauge scores",
+      "path": "tools/validation/bay_slough_prism_20261227/sample.json"
+    },
+    {
+      "label": "Budget projections",
+      "path": "tools/validation/bay_slough_prism_20261227/partition.py"
+    },
+    {
+      "label": "All paths",
+      "path": "tools/validation/bay_slough_prism_20261227/partition.json"
+    },
+    {
+      "label": "Synthetic reversal",
+      "path": "tools/validation/bay_slough_prism_20261227/test_partition.py"
+    },
+    {
+      "label": "Offline check",
+      "path": "tools/validation/bay_slough_prism_20261227/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Trace the dominant channels before changing a branch."
+    }
+  ]
+}

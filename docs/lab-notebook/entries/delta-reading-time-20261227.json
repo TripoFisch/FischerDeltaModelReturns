@@ -1,0 +1,63 @@
+{
+  "id": "delta-reading-time-20261227",
+  "title": "Compare Delta conductivity forecasts at the time a gauge actually reported",
+  "date": "2026-12-27",
+  "phase": "Forecast verification",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "summary": "Correcting a 15-minute difference in reporting time left the primary result at 30 of 31 against DSM2 and seven of 24 against a constant reading.",
+  "question": "Does pairing both models to the measurement instant change the ranking versus each other and a constant reading?",
+  "physics": "Matching both models to a reading’s time removes one source of tide mismatch.",
+  "prediction": "Only a later Collinsville result against DSM2 and an evening Prisoners Point comparison with persistence reversed.",
+  "decision": "Retain the time check as research. Seek output at the actual instrument time.",
+  "method": [
+    "Use the already-scored thirtyfirst December first, late, gap and evening starts across every station. Original targets use the closest gauge sample within half an hour. For the same forecasts and sites use an exact output or interpolate the two forecasts independently between consecutive available hourly targets from the same issue, publication and channel to the actual measured second. Never interpolate observations, fill a missing hour, extrapolate, alter last readings, or mix forecasts."
+  ],
+  "measured": [
+    "Report exclusions by reason, original and aligned RMSE for each site, same records, counts beating DSM2 and persistence with full support, rank changes and lead bands. Use original 6–23, 24–47 and 48–119 hour target bins for like coverage and check which readings fall outside their nominal bands. Keep operational scores unaltered."
+  ],
+  "results": [
+    "Correcting a 15-minute difference in reporting time left the primary result at 30 of 31 against DSM2 and seven of 24 against a constant reading.",
+    "Of 23,192 primary comparisons, 11,666 required interpolation and 200 lacked a bracket. At Port Chicago, error fell for both models. DSM2 retained its narrow advantage."
+  ],
+  "limitations": [
+    "Interpolation smooths short-lived features. Results use development cases and fixed nominal bands."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_port_20261227/delta-reading-time-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_port_20261227/README.md"
+    },
+    {
+      "label": "Align (py)",
+      "path": "tools/validation/bay_port_20261227/align.py"
+    },
+    {
+      "label": "Align (json)",
+      "path": "tools/validation/bay_port_20261227/align.json"
+    },
+    {
+      "label": "Match (py)",
+      "path": "tools/validation/bay_port_20261227/match.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Retain the time check as research. Seek output at the actual instrument time."
+    }
+  ]
+}

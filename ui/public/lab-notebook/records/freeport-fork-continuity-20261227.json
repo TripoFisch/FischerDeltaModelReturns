@@ -1,0 +1,80 @@
+{
+  "id": "freeport-fork-continuity-20261227",
+  "title": "What water reaches the fork from Freeport?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "The three downstream gauges carried 12.72 m³/s more than Freeport on average in the earlier filtered sample with a three-hour lead.",
+  "question": "Can the earlier frozen observations establish a shared measured upstream supply for the Sutter, Steamboat and Sacramento branches?",
+  "physics": "The summed gauge values include real storage, intervening inflows and possible measurement differences. They cannot establish a missing water source.",
+  "prediction": "These are observed flows from a different period. They cannot verify the December predictions.",
+  "decision": "Keep measured differences as diagnostics. Do not inject an artificial lateral inflow.",
+  "method": [
+    "Use simultaneous pre-December 5 observations at Freeport and the three downstream gauges from the historical November 19 archive. Inspect station identity, units and coverage first. Compare centered 24.8412 hour means on exact shared quarter-hour samples. Compare with a fixed upstream lead of three hours, reporting zero and six hours separately."
+  ],
+  "measured": [
+    "Report common sample count, gap rate, mean, signed residual and variability of the summed downstream flow minus Freeport. Record the distinction between tidal signal, gauge datum, rough travel and lateral storage. Check the dated archive for separate upstream station support."
+  ],
+  "results": [
+    "The three downstream gauges carried 12.72 m³/s more than Freeport on average in the earlier filtered sample with a three-hour lead.",
+    "There were 1,779 simultaneous observations and 1,309 supported tidal-day averages. The two Freeport sources agreed to within 0.001 m³/s RMS. They are effectively the same record.",
+    "The mean discrepancy was 12.24 m³/s without a lag and 9.87 at six hours."
+  ],
+  "limitations": [
+    "These records overlap and have been examined before. A causal observation-time replay cannot establish what was available at the original publication time."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_clock_20261227/freeport-fork-continuity-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_clock_20261227/README.md"
+    },
+    {
+      "label": "Archive receipts",
+      "path": "tools/validation/bay_clock_20261227/history-source.json"
+    },
+    {
+      "label": "Hourly and quarter-hourly records",
+      "path": "tools/validation/bay_clock_20261227/history.csv"
+    },
+    {
+      "label": "Historical extraction",
+      "path": "tools/validation/bay_clock_20261227/history_source.py"
+    },
+    {
+      "label": "Release and fork diagnostic",
+      "path": "tools/validation/bay_clock_20261227/history.py"
+    },
+    {
+      "label": "Flow results",
+      "path": "tools/validation/bay_clock_20261227/history.json"
+    },
+    {
+      "label": "Research environment and checks",
+      "path": "tools/validation/bay_clock_20261227/runtime.json"
+    },
+    {
+      "label": "Portable verification",
+      "path": "tools/validation/bay_clock_20261227/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep measured differences as diagnostics. Do not inject an artificial lateral inflow."
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "id": "salt-hour-coverage-20261227",
+  "title": "Can hourly salt gauges contribute without giving dense gauges more weight?",
+  "date": "2026-12-27",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "physics_verdict": "supported",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "summary": "Equal hourly weights let 17 gauges contribute instead of eight. Overall withheld daily mean absolute error fell from 747.5 to 730.6 µS/cm.",
+  "question": "The current initializer measures each gauge against the combined observation clock. Does dividing the same tidal day into equal hourly intervals remove dependence on the reporting rate of unrelated stations?",
+  "physics": "Independent hourly support prevents the reporting frequency of an unrelated gauge from excluding a valid tidal cycle. The analysis-adjusted conductivity-volume balance closed within 0.0000024 percent.",
+  "prediction": "Same unmodified water and observations, identical free branch and 58 scored withheld station-days. The initialization still loses to holding steady late.",
+  "decision": "Keep the trial available for independent tests. Leave operational settings unchanged.",
+  "method": [
+    "Trial only. Within each of the preceding 25 right-closed hours, average model and observations at the exact common times for each individual gauge. Weight each occupied hour equally. Require the existing minimum coverage fraction of the full 25 hours. Preserve station placement, simultaneous measurement matching, error covariance, innovation limits and observation cutoff. Check dense, sparse, clustered, missing and staggered readings. Apply once at issue to the same November 19 12 UTC storm as the previous audit."
+  ],
+  "measured": [
+    "Compare against the archived free branch, original initialized solver and supported six-hour hold on identical daily means. Count used stations, station-day MAE and bias for all eight withheld sites with missing support explicit, lead groups 1–2, 3–5, 6–10, 11–14 and partial last day. Check EC-volume closure and hash identity of the unmodified water, free solver and input observations."
+  ],
+  "results": [
+    "Equal hourly weights let 17 gauges contribute instead of eight. Overall withheld daily mean absolute error fell from 747.5 to 730.6 µS/cm.",
+    "Collinsville, days 1–2 and days 11–14 worsened. None of the measured sites or registered lead groups crossed the five percent regression threshold."
+  ],
+  "limitations": [
+    "This is one previously seen storm. Five of eight withheld sites reported enough samples. Equal hours can still miss parts of the tide."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_november_20261227/salt-hour-coverage-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_november_20261227/README.md"
+    },
+    {
+      "label": "Observation extraction",
+      "path": "tools/validation/bay_november_20261227/gauges.py"
+    },
+    {
+      "label": "Observation checks and last readings",
+      "path": "tools/validation/bay_november_20261227/gauges.json"
+    },
+    {
+      "label": "Matched daily means",
+      "path": "tools/validation/bay_november_20261227/skill.py"
+    },
+    {
+      "label": "Initialization and hold benchmarks",
+      "path": "tools/validation/bay_november_20261227/skill.json"
+    },
+    {
+      "label": "Hourly initialization trial",
+      "path": "tools/validation/bay_november_20261227/hourly.py"
+    },
+    {
+      "label": "Coverage and cutoff tests",
+      "path": "tools/validation/bay_november_20261227/hour_cases.py"
+    },
+    {
+      "label": "Trial results",
+      "path": "tools/validation/bay_november_20261227/hourly.json"
+    },
+    {
+      "label": "Paired skill",
+      "path": "tools/validation/bay_november_20261227/skill-hourly.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep the trial available for independent tests. Leave operational settings unchanged."
+    }
+  ]
+}

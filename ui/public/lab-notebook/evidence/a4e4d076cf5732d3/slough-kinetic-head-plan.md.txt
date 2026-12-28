@@ -1,0 +1,13 @@
+# Can a common water level hide an energy imbalance at the forks?
+
+Registered December 27, 2026 UTC before this local test on the dedicated research guest and workstation. Control is Sturgeon 2.1.2 at `511623e1969e0cfd3aa880995c5d1310c82f4379` plus the earlier local watershed repairs, including the local station check, one-issue reader corrected pool accounting, signed wave travel and the complete mean hold. Source and input hashes accompany the results.
+
+Does the model supply an appreciable kinetic head increase across a zero-length junction while water levels remain equal?
+
+For the seven nodes use the instantaneous Sturgeon endpoint flows, water surface and wetted area. Compute the flow-weighted mean velocity head for entering and leaving branches separately, and their difference, referenced to common stage. Require absolute net flow mismatch below one percent of total entering flow to minimize external-flow effects for this diagnostic. Report excluded samples. For each channel compare the RMS of velocity head at its end to the RMS of the stage drop along that channel. At the Sutter and Steamboat entrances and their first junctions separate measured downstream, wrong upstream and measured upstream quarter hours.
+
+Report absolute and relative scales. Flag physically important cases if positive outgoing excess exceeds one centimetre in at least five percent of supported samples and its RMS exceeds ten percent of the local reach drop for at least one incident channel. Require at least 24 samples in a group. This is a plug-velocity diagnostic, no measured energy or contraction data. No calibration or operational recommendation.
+
+Use local nov19-frozen development case, November 19 2026 noon UTC through December 3 at 08 UTC. Re-extract Sturgeon using original inputs and native solver because the prism test lacked internal levels, sections and the missing third junction. Match all 53 inputs before and after and full water digest with bay_november_20261227. Keep the same measurement clock with gaps, held reading and paired DSM2 in bay_slough_prism_20261227. Use complete incidence of nodes 300 through 304 plus 339, 340. Require positive areas, finite velocities, identical earlier state and intersection fields. Stop or flag excluded junctions with reservoirs, prescribed stages or missing branches. No geometry or solver change. No independent as-of receipt or measured energy values. No competitor claim from a diagnostic.
+
+No online edits, no change to issued predictions, no opening protected forward tests. Use existing published evidence and local copies only. Record failures and limits. Stop on a mismatch in source, units, timestamps or coverage. No production promotion from a diagnostic or a synthetic check.

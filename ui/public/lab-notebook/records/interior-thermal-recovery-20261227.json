@@ -1,0 +1,95 @@
+{
+  "id": "interior-thermal-recovery-20261227",
+  "title": "Does the temperature estimate transfer to earlier interior observations?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "summary": "Interior temperature error fell from 0.254 to 0.192 °C against the last reading across 817 pairs.",
+  "question": "Can the recovered historical data reproduce the interior temperature improvement?",
+  "physics": "The daily cycle was useful beyond the six inflows. Each thermometer supplied its own starting state.",
+  "prediction": "All six sites improved across their available dates. RMS fell from 0.353 to 0.281.",
+  "decision": "Keep for independent local checks. No routed temperature claim.",
+  "method": [
+    "Apply the same frozen method to the six interior thermometers. Test the first 24 hours with only measurements available by observation time and repeat with receipt time filtering."
+  ],
+  "measured": [
+    "Check early gains against both holds at each clock and station, including Mallard Island and Beldon Landing. Keep historical results separate from routed predictions."
+  ],
+  "results": [
+    "Interior temperature error fell from 0.254 to 0.192 °C against the last reading across 817 pairs.",
+    "Old River at Highway 4 contributed no October cases and one November case."
+  ],
+  "limitations": [
+    "Overlapping historical estimates on three events. Measurement times do not prove receipt by issue. No same-issue external comparator."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_thermometers_20261227/interior-thermal-recovery-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_thermometers_20261227/README.md"
+    },
+    {
+      "label": "Recover (py)",
+      "path": "tools/validation/bay_thermometers_20261227/recover.py"
+    },
+    {
+      "label": "Recovered (py)",
+      "path": "tools/validation/bay_thermometers_20261227/recovered.py"
+    },
+    {
+      "label": "Recovered (json)",
+      "path": "tools/validation/bay_thermometers_20261227/recovered.json"
+    },
+    {
+      "label": "Sweep (py)",
+      "path": "tools/validation/bay_thermometers_20261227/sweep.py"
+    },
+    {
+      "label": "Verify (py)",
+      "path": "tools/validation/bay_thermometers_20261227/verify.py"
+    },
+    {
+      "label": "Water Sep03 (json)",
+      "path": "tools/validation/bay_thermometers_20261227/water-sep03.json"
+    },
+    {
+      "label": "Water Sep03 (npz)",
+      "path": "tools/validation/bay_thermometers_20261227/water-sep03.npz"
+    },
+    {
+      "label": "Water Oct03 (json)",
+      "path": "tools/validation/bay_thermometers_20261227/water-oct03.json"
+    },
+    {
+      "label": "Water Oct03 (npz)",
+      "path": "tools/validation/bay_thermometers_20261227/water-oct03.npz"
+    },
+    {
+      "label": "Water Nov02 (json)",
+      "path": "tools/validation/bay_thermometers_20261227/water-nov02.json"
+    },
+    {
+      "label": "Water Nov02 (npz)",
+      "path": "tools/validation/bay_thermometers_20261227/water-nov02.npz"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep for independent local checks. No routed temperature claim."
+    }
+  ]
+}

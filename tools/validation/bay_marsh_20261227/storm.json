@@ -1,0 +1,346 @@
+{
+  "sha256": {
+    "own-forecast-origin-results.json": "74e023e15321175bdb6ffdc3763be8083541dc9b6ec1927c17250aebba410ef9",
+    "november.json": "9de14b5484b262b3d0b6618b5f436b6e86f6ab9a44857bdd2219ce5f3b888474",
+    "storm.py": "dfbf585affae36e9e3632ce01128e716e0a69590a6c72554662f46095a43830e"
+  },
+  "unchanged": {
+    "origin": true,
+    "end": true,
+    "forecast_hours": true,
+    "hydraulics": true,
+    "settings": true,
+    "given": true,
+    "held_out": true,
+    "not_placed": true,
+    "tidefile_sha256": false,
+    "observation_store_sha256": false,
+    "region_sha256": false,
+    "effective_inputs_sha256": false,
+    "archived_inputs_sha256": false,
+    "own_water_sha256": true,
+    "prediction_sha256": false
+  },
+  "changed_region_sha256": [
+    "ground/north_of_mokelumne.json"
+  ],
+  "changed_effective_inputs_sha256": [
+    "analysis_observations",
+    "verification_observations"
+  ],
+  "changed_archived_inputs_sha256": [
+    "bndryinput.dss",
+    "config.inp",
+    "dicufile.dss",
+    "dicufile_ece.dss",
+    "eventsinput.dss",
+    "forebay_guard.inp",
+    "gatefile.dss",
+    "hydro.inp",
+    "nullzoneinput.dss",
+    "potwsinput.dss",
+    "qual_ec.inp",
+    "qual_temp.inp",
+    "reservoir_std_delta_grid.inp",
+    "smcdfileec.dss",
+    "sscdfile.dss",
+    "temp_inputs.inp",
+    "temp_live.dss",
+    "temp_outputs.inp",
+    "tidal_pools_grid.inp",
+    "tidal_pools_ic.inp"
+  ],
+  "changed_prediction_sha256": [
+    "assimilated"
+  ],
+  "mass": {
+    "free_mass_check": {
+      "mass_start": 8630695561360.015,
+      "mass_end": 9636487854672.176,
+      "in": 188891498815724.97,
+      "out": 187885705412954.5,
+      "unaccounted": -1109458.3125,
+      "substeps_most": 18,
+      "quantity": "EC * water volume",
+      "units": "uS/cm*m3",
+      "interval": {
+        "begin_record": 0,
+        "end_record": 6048,
+        "begin_time": 1794470400,
+        "end_time": 1796284800,
+        "time_units": "unix_seconds_utc",
+        "record_zero_time": 1794470400,
+        "step_s": 300,
+        "flux_interval": "(begin,end]"
+      },
+      "normalized_residual_units": "1",
+      "unaccounted_over_mass": -1.1513098228646527e-07,
+      "unaccounted_over_throughput": -2.944600416501393e-09
+    },
+    "analysis_mass_check": {
+      "mass_start": 8353967288379.599,
+      "mass_end": 9531613872642.18,
+      "in": 140273297676214.31,
+      "out": 138812854642911.39,
+      "unaccounted": 227077.056640625,
+      "substeps_most": 18,
+      "assimilated": -282796676117.4004,
+      "quantity": "EC * water volume",
+      "units": "uS/cm*m3",
+      "interval": {
+        "begin_record": 1761,
+        "end_record": 6048,
+        "begin_time": 1794998700,
+        "end_time": 1796284800,
+        "time_units": "unix_seconds_utc",
+        "record_zero_time": 1794470400,
+        "step_s": 300,
+        "flux_interval": "(begin,end]"
+      },
+      "normalized_residual_units": "1",
+      "unaccounted_over_mass": 2.3823568566115116e-08,
+      "unaccounted_over_throughput": 8.136450151814411e-10
+    }
+  },
+  "hours": 332.0,
+  "analysis": {
+    "initial_state_sha256": "ce53c1313f6921e485322e2e50a08bca8139ba3fcbdce921fb8d3183be029fa3",
+    "branch_state_sha256": "36da663928121fd32f5901568a3dd0a7c15830cfd88896726c8151fba6a07c65",
+    "free_final_state_sha256": "ded8af2e4b5580e3e37aef2879c404e9b7bbb80e5333156e8e4efe29b13c46ad",
+    "analysis_final_state_sha256": "a095cfe84288675a993a1491730052d43fae2e5cd7ac0cc8ccf30f2b14e6ca82",
+    "branch_record": 1761,
+    "branch_time": 1794998700,
+    "identical_before_analysis": true,
+    "compared_pre_analysis_samples": 100,
+    "analysis_observation_cutoff": 1795089600
+  },
+  "held_out": {
+    "Sacramento R at Port Chicago": {
+      "days": 7,
+      "free_mae": 1144.143223367643,
+      "assimilated_mae": 1191.614367128251,
+      "full_days": 7,
+      "partial_days": []
+    },
+    "Sacramento R at Collinsville": {
+      "days": 14,
+      "free_mae": 1191.5954234919604,
+      "assimilated_mae": 1142.711293149702,
+      "full_days": 13,
+      "partial_days": [
+        {
+          "lead_day": 13,
+          "available_hours": 20.0
+        }
+      ]
+    },
+    "Sacramento R at Emmaton": {
+      "days": 13,
+      "free_mae": 502.74992175059964,
+      "assimilated_mae": 465.60001216280983,
+      "full_days": 12,
+      "partial_days": [
+        {
+          "lead_day": 13,
+          "available_hours": 20.0
+        }
+      ]
+    },
+    "San Joaquin R at Antioch": {
+      "days": 10,
+      "free_mae": 1102.565657323045,
+      "assimilated_mae": 977.03018969733,
+      "full_days": 9,
+      "partial_days": [
+        {
+          "lead_day": 13,
+          "available_hours": 20.0
+        }
+      ]
+    },
+    "San Joaquin R at Jersey Point": {
+      "days": 14,
+      "free_mae": 300.033397085735,
+      "assimilated_mae": 228.05218761909023,
+      "full_days": 13,
+      "partial_days": [
+        {
+          "lead_day": 13,
+          "available_hours": 20.0
+        }
+      ]
+    }
+  },
+  "by_day": [
+    {
+      "lead_day": 0,
+      "n": 5,
+      "free_rel_error": 0.158,
+      "assimilated_rel_error": 0.0996,
+      "free_rel_bias": 0.0966,
+      "assimilated_rel_bias": -0.0142,
+      "skill": 0.3695,
+      "better_share": 0.4,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "lead_day": 1,
+      "n": 5,
+      "free_rel_error": 0.3039,
+      "assimilated_rel_error": 0.1856,
+      "free_rel_bias": 0.2756,
+      "assimilated_rel_bias": 0.148,
+      "skill": 0.3895,
+      "better_share": 0.8,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "lead_day": 2,
+      "n": 5,
+      "free_rel_error": 0.3207,
+      "assimilated_rel_error": 0.2018,
+      "free_rel_bias": 0.3043,
+      "assimilated_rel_bias": 0.1807,
+      "skill": 0.3708,
+      "better_share": 0.8,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "lead_day": 3,
+      "n": 5,
+      "free_rel_error": 0.2495,
+      "assimilated_rel_error": 0.1575,
+      "free_rel_bias": 0.2458,
+      "assimilated_rel_bias": 0.1375,
+      "skill": 0.369,
+      "better_share": 0.6,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "lead_day": 4,
+      "n": 5,
+      "free_rel_error": 0.297,
+      "assimilated_rel_error": 0.198,
+      "free_rel_bias": 0.297,
+      "assimilated_rel_bias": 0.198,
+      "skill": 0.3334,
+      "better_share": 1.0,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "lead_day": 5,
+      "n": 5,
+      "free_rel_error": 0.3189,
+      "assimilated_rel_error": 0.232,
+      "free_rel_bias": 0.3189,
+      "assimilated_rel_bias": 0.232,
+      "skill": 0.2724,
+      "better_share": 1.0,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "lead_day": 6,
+      "n": 5,
+      "free_rel_error": 0.3093,
+      "assimilated_rel_error": 0.2369,
+      "free_rel_bias": 0.3093,
+      "assimilated_rel_bias": 0.2369,
+      "skill": 0.2339,
+      "better_share": 1.0,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "lead_day": 7,
+      "n": 2,
+      "free_rel_error": 0.214,
+      "assimilated_rel_error": 0.1263,
+      "free_rel_bias": 0.214,
+      "assimilated_rel_bias": 0.1263,
+      "skill": 0.41,
+      "better_share": 1.0,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "lead_day": 8,
+      "n": 3,
+      "free_rel_error": 0.0754,
+      "assimilated_rel_error": 0.0783,
+      "free_rel_bias": 0.0754,
+      "assimilated_rel_bias": 0.0058,
+      "skill": -0.0391,
+      "better_share": 0.333,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "lead_day": 9,
+      "n": 3,
+      "free_rel_error": 0.0815,
+      "assimilated_rel_error": 0.1287,
+      "free_rel_bias": -0.0664,
+      "assimilated_rel_bias": -0.1287,
+      "skill": -0.5797,
+      "better_share": 0.333,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "lead_day": 10,
+      "n": 3,
+      "free_rel_error": 0.3812,
+      "assimilated_rel_error": 0.4229,
+      "free_rel_bias": -0.3812,
+      "assimilated_rel_bias": -0.4229,
+      "skill": -0.1094,
+      "better_share": 0.0,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "lead_day": 11,
+      "n": 4,
+      "free_rel_error": 0.4513,
+      "assimilated_rel_error": 0.4865,
+      "free_rel_bias": -0.4513,
+      "assimilated_rel_bias": -0.4865,
+      "skill": -0.0781,
+      "better_share": 0.0,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "lead_day": 12,
+      "n": 4,
+      "free_rel_error": 0.4981,
+      "assimilated_rel_error": 0.5305,
+      "free_rel_bias": -0.4981,
+      "assimilated_rel_bias": -0.5305,
+      "skill": -0.065,
+      "better_share": 0.0,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "lead_day": 13,
+      "n": 4,
+      "free_rel_error": 0.4841,
+      "assimilated_rel_error": 0.5155,
+      "free_rel_bias": -0.4841,
+      "assimilated_rel_bias": -0.5155,
+      "skill": -0.0647,
+      "better_share": 0.0,
+      "available_hours": 20.0,
+      "full_day": false
+    }
+  ],
+  "station_days": 58,
+  "identical_support": false
+}

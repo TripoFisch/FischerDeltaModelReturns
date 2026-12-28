@@ -1,0 +1,91 @@
+{
+  "id": "freeport-storm-mean-20261227",
+  "title": "Can a measured tidal mean protect Sacramento flows from the wrong storm forecast?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "Holding the Sacramento inlet at the last tidal mean reduced summed flow error from 219.24 to 132.97 m³/s overall. It more than doubled error in the first two days.",
+  "question": "Do the late errors propagate from the prescribed Sacramento inflow? What is the cost of keeping a complete pre-origin tidal mean instead?",
+  "physics": "Changing one upstream input removed 181 million m³ from the archived forecast. The downstream response is real in this model. This does not support a constant replacement.",
+  "prediction": "Days 1–5 worsened. Days 6–14 improved. DSM2 retains its original forcing and is not a fair competitor for this alternative.",
+  "decision": "Reject the constant replacement. Investigate how much of the later inflow forecast can be supported by upstream storage and travel.",
+  "method": [
+    "Use the same published November storm and the same network with one change. Keep the last complete 25-hour USGS Freeport mean after November 19 at 12 UTC at the Sacramento inflow. Replace only the post-origin forcing, retain its conversion and exact model accounting, other flows and rules. Compare Sturgeon on original forcing, this controlled alternative, original DSM2 and last gauge reading on identical times at FPT, 11447650, SUT, SSS, SDC and First Mallard."
+  ],
+  "measured": [
+    "Report pre-origin hydraulic identity, applied volumes, five-minute local storage and node closure, and quarter-hour error, bias and false reversals across all common samples and by fixed lead groups 1–2, 3–5, 6–10 and 11–14 days. Count gaps. Explicitly test adverse short-lead results and track the remote tidal response."
+  ],
+  "results": [
+    "Holding the Sacramento inlet at the last tidal mean reduced summed flow error from 219.24 to 132.97 m³/s overall. It more than doubled error in the first two days.",
+    "The fixed inflow reduced late error but caused 80 false negative flows at Sutter. All 2,065 archived samples through issue matched."
+  ],
+  "limitations": [
+    "This sensitivity was chosen after identifying a high-flow error. It needs separate low-flow and rising-flow tests."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_november_20261227/freeport-storm-mean-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_november_20261227/README.md"
+    },
+    {
+      "label": "Hydraulic driver",
+      "path": "tools/validation/bay_november_20261227/capture.py"
+    },
+    {
+      "label": "Forcing and network receipt",
+      "path": "tools/validation/bay_november_20261227/hydro.json"
+    },
+    {
+      "label": "Paired reaches",
+      "path": "tools/validation/bay_november_20261227/water.npz"
+    },
+    {
+      "label": "Flow diagnostic",
+      "path": "tools/validation/bay_november_20261227/hydro.py"
+    },
+    {
+      "label": "Common checks",
+      "path": "tools/validation/bay_november_20261227/verify.py"
+    },
+    {
+      "label": "Boundary trial",
+      "path": "tools/validation/bay_november_20261227/hold_trial.py"
+    },
+    {
+      "label": "Forced volumes",
+      "path": "tools/validation/bay_november_20261227/forcing.json"
+    },
+    {
+      "label": "Trial water",
+      "path": "tools/validation/bay_november_20261227/held.npz"
+    },
+    {
+      "label": "Score computation",
+      "path": "tools/validation/bay_november_20261227/forcing.py"
+    },
+    {
+      "label": "Results by horizon",
+      "path": "tools/validation/bay_november_20261227/forcing-scores.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject the constant replacement. Investigate how much of the later inflow forecast can be supported by upstream storage and travel."
+    }
+  ]
+}

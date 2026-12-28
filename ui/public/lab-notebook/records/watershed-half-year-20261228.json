@@ -1,0 +1,71 @@
+{
+  "id": "watershed-half-year-20261228",
+  "title": "Can six months of thermometers extend the seasonal correction to summer?",
+  "date": "2026-12-28",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "summary": "Fitting six months of history lowered day-14 daily RMS compared with holding from 1.921 to 1.600 °C for inflows, 1.548 to 1.218 inside the Delta and 2.123 to 1.626 in the marsh.",
+  "question": "Do seasonal shifts from a shorter history improve the weekly cycling estimate from midsummer through late autumn?",
+  "physics": "The shared seasonal change does not transfer equally across months.",
+  "prediction": "The pooled gains fail the monthly and marsh coverage tests.",
+  "decision": "Keep the short-history estimate experimental.",
+  "method": [
+    "Compare the 180-day annual sinusoid with unchanged measurements and weekly cycles at all 14 target stations and on the disjoint subset."
+  ],
+  "measured": [
+    "Require lower daily RMS and MAE versus holding and weekly cycles overall and in week two, no more than five percent RMS harm in any month, lead band or station with at least 30 pairs, and improvement on the disjoint subset. At least four supported months for each group including a warm season. No forecast skill claim without historical receipts."
+  ],
+  "results": [
+    "Fitting six months of history lowered day-14 daily RMS compared with holding from 1.921 to 1.600 °C for inflows, 1.548 to 1.218 inside the Delta and 2.123 to 1.626 in the marsh.",
+    "In July the interior error rose to 0.899 from 0.688 °C. September also failed the monthly limit."
+  ],
+  "limitations": [
+    "The starts overlap. The marsh supplied only two months and the earlier Freeport disagreement remains in the data. No issue-qualified receipt support or matched competitor series."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_seasonal_heat_20261228/watershed-half-year-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_seasonal_heat_20261228/README.md"
+    },
+    {
+      "label": "Fitted seasonal response",
+      "path": "tools/validation/bay_seasonal_heat_20261228/sunshine.py"
+    },
+    {
+      "label": "Matched scoring",
+      "path": "tools/validation/bay_seasonal_heat_20261228/summer.py"
+    },
+    {
+      "label": "Coverage, fits and results",
+      "path": "tools/validation/bay_seasonal_heat_20261228/summer.json"
+    },
+    {
+      "label": "Checks",
+      "path": "tools/validation/bay_seasonal_heat_20261228/test_sunshine.py"
+    },
+    {
+      "label": "Reproduction",
+      "path": "tools/validation/bay_seasonal_heat_20261228/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered on December 28 before testing this question."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Results checked on 28 December UTC. Keep the short-history estimate experimental."
+    }
+  ]
+}

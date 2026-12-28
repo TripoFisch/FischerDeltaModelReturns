@@ -1,0 +1,84 @@
+{
+  "id": "inlet-tidal-stratification-20261227",
+  "title": "Does the changing contrast between surface and deep water matter during the tide?",
+  "date": "2026-12-27",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "Changing the depth difference with the tide raised inland absolute error to 800 µS/cm, versus 776 with the fixed difference and 748 for the original.",
+  "question": "Can a tide-dependent vertical contrast improve on both the fixed contrast and the single-depth boundary?",
+  "physics": "The changing contrast reduced salt on incoming water despite a similar average over time.",
+  "prediction": "The main and neighboring tests fail on the same 58 station-days.",
+  "decision": "Reject this inlet change.",
+  "method": [
+    "Replace the previous weekly mean difference with an intercept, M2 and K1 sine and cosine fit to the same pairs at their actual times. Require full rank, bound the contrast by its measured training range and evaluate it at five-minute steps. Keep the layer weights equal."
+  ],
+  "measured": [
+    "Apply the same inflow and gauge checks. Also require lower paired daily absolute error than the fixed contrast to justify adding tidal dependence."
+  ],
+  "results": [
+    "Changing the depth difference with the tide raised inland absolute error to 800 µS/cm, versus 776 with the fixed difference and 748 for the original.",
+    "The last reading scored 793. Port Chicago lost 33% against the original."
+  ],
+  "limitations": [
+    "The relative layer volumes and Martinez sampling depth are unverified. Only five inland stations contributed, and the final day is partial.",
+    "Only one historical event, with revised observations, overlapping starts and no matched competing forecast. Availability by issue time is unverified."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_section_20261227/inlet-tidal-stratification-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_section_20261227/README.md"
+    },
+    {
+      "label": "Section (py)",
+      "path": "tools/validation/bay_section_20261227/section.py"
+    },
+    {
+      "label": "Ledger (py)",
+      "path": "tools/validation/bay_section_20261227/ledger.py"
+    },
+    {
+      "label": "Ledger (json)",
+      "path": "tools/validation/bay_section_20261227/ledger.json"
+    },
+    {
+      "label": "Section Mean (json)",
+      "path": "tools/validation/bay_section_20261227/section-mean.json"
+    },
+    {
+      "label": "Section Mean (npz)",
+      "path": "tools/validation/bay_section_20261227/section-mean.npz"
+    },
+    {
+      "label": "Section Tide (json)",
+      "path": "tools/validation/bay_section_20261227/section-tide.json"
+    },
+    {
+      "label": "Section Tide (npz)",
+      "path": "tools/validation/bay_section_20261227/section-tide.npz"
+    },
+    {
+      "label": "Verify (py)",
+      "path": "tools/validation/bay_section_20261227/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject this inlet change."
+    }
+  ]
+}

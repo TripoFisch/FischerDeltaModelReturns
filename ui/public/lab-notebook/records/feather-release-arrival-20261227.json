@@ -1,0 +1,80 @@
+{
+  "id": "feather-release-arrival-20261227",
+  "title": "Can observed releases explain Gridley’s persistent flow difference?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "summary": "Passing observed release changes to Gridley cut three-hour error from 4.89 to 1.50 m³/s in April. November changed from 1.79 to 1.80.",
+  "question": "Do changes measured below Thermalito appear at Gridley, and can a causal release signal improve over holding the station reading?",
+  "physics": "Use the existing river level as the starting point. Only a change that has already left the dam can supply information beyond persistence.",
+  "prediction": "Passing every small release change failed to improve both periods.",
+  "decision": "Do not replace the existing provider forecast. Test whether identifiable release events are more reliable.",
+  "method": [
+    "Use the frozen April river operations inputs and the separately archived November 19 historical gauge database on the research guest. Check timing and units. Compare the measured release and Gridley station over a fixed three-hour transit, the approximate time to travel 12 km at 1.1 m/s. Use only measured changes already upstream by the cutoff. Report travel sensitivity at 1, 2, 3, 4 and 6 hours without selecting the best lag."
+  ],
+  "measured": [
+    "Compare holding the latest reading, carrying the change in the last three hours of release to the measured station anchor, and simple delayed absolute release. Use exact hourly supports at 1, 2, 3, 6, 24 and 48-hour leads. Record response, gaps, counts, biases, RMSE and the spread of flow between release and gauge. Keep Boyd’s Landing context separate because Yuba joins upstream."
+  ],
+  "results": [
+    "Passing observed release changes to Gridley cut three-hour error from 4.89 to 1.50 m³/s in April. November changed from 1.79 to 1.80.",
+    "The three-hour test used 550 and 750 common starts. Copying the entire delayed release instead scored 6.59 and 10.34 m³/s. The mean difference between release and station cannot be used as a permanent offset."
+  ],
+  "limitations": [
+    "Only the saved historical periods were used. The original hourly GRIC1 forecasts for the ten Gridley issues were unavailable. Revised observations may differ from those originally received.",
+    "These records overlap and have been examined before. A causal observation-time replay cannot establish what was available at the original publication time."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_clock_20261227/feather-release-arrival-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_clock_20261227/README.md"
+    },
+    {
+      "label": "Archive receipts",
+      "path": "tools/validation/bay_clock_20261227/history-source.json"
+    },
+    {
+      "label": "Hourly and quarter-hourly records",
+      "path": "tools/validation/bay_clock_20261227/history.csv"
+    },
+    {
+      "label": "Historical extraction",
+      "path": "tools/validation/bay_clock_20261227/history_source.py"
+    },
+    {
+      "label": "Release and fork diagnostic",
+      "path": "tools/validation/bay_clock_20261227/history.py"
+    },
+    {
+      "label": "Flow results",
+      "path": "tools/validation/bay_clock_20261227/history.json"
+    },
+    {
+      "label": "Research environment and checks",
+      "path": "tools/validation/bay_clock_20261227/runtime.json"
+    },
+    {
+      "label": "Portable verification",
+      "path": "tools/validation/bay_clock_20261227/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Do not replace the existing provider forecast. Test whether identifiable release events are more reliable."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# Does a last low flow falsely close the gate during slack tide?
+
+Registered December 27, 2026 UTC before this local test on the dedicated research guest and workstation. Control is Sturgeon 2.1.2 at `511623e1969e0cfd3aa880995c5d1310c82f4379` plus the earlier local watershed repairs, including the local station check, one-issue reader corrected pool accounting, signed wave travel and the complete mean hold. Source and input hashes accompany the results.
+
+Can cautious persistence through slack reduce false shut indications without costing true closure time?
+
+Compare current states_by_rule on strictly truncated observations to a candidate that keeps an already inferred open gate until eight hours since the last strong reading. Require a preceding pair of strong observations within eight hours, no observation gap longer than one hour afterward and most recent measurement within an hour. During an actual gap mark the diagnosis unknown and leave the baseline as control. Test every UTC hour with at least two preceding days available and again using stored receipt cutoff. Freeze before scoring, use original 30 m³/s threshold and no optimization.
+
+Measure near-term evidence by two or more strong readings during the following eight hours versus no strong readings at all, excluding singletons or incomplete hourly support. These are flow proxies, not labels for physical gate states. Count misleading shut and open indications separately by calendar month and through the storm. Require fewer errors overall and neither type worse in each month with both classes and 96 supported starts. Test source histories, changed future values, outages and true closures synthetically.
+
+Only existing read-only nov19-frozen records April 1, 2026 at 07 UTC to December 3 at 08 UTC. CDEC DLC discharge in m³/s and water surface in m. Keep qualifiers and receipt clock. Never verify through a later archive or retrieve a missing reading. The main storm is the earlier November 19 noon UTC sparse development run. Its post-issue measurements must agree exactly with bay_martinez_head_20261227. Compare archived gate settings with stored flow as evidence, never as independent operational truth. Report unknowns, stale inputs and incomplete windows. Preserve issued data. No promotion of an operating rule from a hydraulic proxy. Pre-issue and measurement-time tests separate. Stop on wrong source, units, cutoff or materialization hash.
+
+No online edits, no change to issued predictions, no opening protected forward tests. Use existing published evidence and local copies only. Record failures and limits. Stop on a mismatch in source, units, timestamps or coverage. No production promotion from a diagnostic or a synthetic check.

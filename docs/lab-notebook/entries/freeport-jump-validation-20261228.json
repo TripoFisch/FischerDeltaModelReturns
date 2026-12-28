@@ -1,0 +1,79 @@
+{
+  "id": "freeport-jump-validation-20261228",
+  "title": "Would avoiding a suspect starting temperature help on the same forecasts?",
+  "date": "2026-12-28",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "reject",
+  "summary": "None of 142 attempted starts changed. On 1,393 matched daily means against CDEC the last reading scored 2.046 °C RMS and the prior mean 1.615.",
+  "question": "Does choosing the continuous series for the starting value only reduce errors over fourteen days without making the other feed worse?",
+  "physics": "The missing interval includes the start of the apparent jump.",
+  "prediction": "Abstention retained the original errors.",
+  "decision": "Reject automatic selection from the paired continuity test.",
+  "method": [
+    "Repeat the 08 UTC July 1 through November 19 starts, the 14 lead days, and the every-14-days subset of the seasonal heat study. On exact shared hourly measurements require 18 per day. Compare each original latest reading and previous 25-hour mean on its own clock with a last-reading switch only under the above warning. Do not substitute any past samples for fitting. Score against CDEC and USGS separately and the mean of agreeing readings. Report issue support, common target counts, RMS, MAE, bias and adverse leads."
+  ],
+  "measured": [
+    "Require lower RMS and MAE versus original latest and 25-hour mean for affected starting sources on all three targets overall and week two, no more than five percent regression for either starting source on supported lead bands or the spaced subset. Retain limitations on independent episodes and historical availability."
+  ],
+  "results": [
+    "None of 142 attempted starts changed. On 1,393 matched daily means against CDEC the last reading scored 2.046 °C RMS and the prior mean 1.615.",
+    "The two errors against USGS on the same hours were 1.899 and 1.412 °C."
+  ],
+  "limitations": [
+    "One known disagreement. No evidence of independent instrumentation or confirmed receipt times."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_thermal_consensus_20261228/freeport-jump-validation-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_thermal_consensus_20261228/README.md"
+    },
+    {
+      "label": "Continuity check",
+      "path": "tools/validation/bay_thermal_consensus_20261228/continuity.py"
+    },
+    {
+      "label": "Paired evaluation",
+      "path": "tools/validation/bay_thermal_consensus_20261228/evidence.py"
+    },
+    {
+      "label": "Episode and counts",
+      "path": "tools/validation/bay_thermal_consensus_20261228/evidence.json"
+    },
+    {
+      "label": "Synthetic tests",
+      "path": "tools/validation/bay_thermal_consensus_20261228/test_continuity.py"
+    },
+    {
+      "label": "Reproduction",
+      "path": "tools/validation/bay_thermal_consensus_20261228/verify.py"
+    },
+    {
+      "label": "Common daily forecasts",
+      "path": "tools/validation/bay_thermal_consensus_20261228/impact.py"
+    },
+    {
+      "label": "Errors and controls",
+      "path": "tools/validation/bay_thermal_consensus_20261228/impact.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered on December 28 before testing this question."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Results checked on 28 December UTC. Reject automatic selection from the paired continuity test."
+    }
+  ]
+}

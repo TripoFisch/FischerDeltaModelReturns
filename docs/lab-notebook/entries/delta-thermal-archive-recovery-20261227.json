@@ -1,0 +1,95 @@
+{
+  "id": "delta-thermal-archive-recovery-20261227",
+  "title": "Can the larger storm archive recover the missing temperature checks?",
+  "date": "2026-12-27",
+  "phase": "Forecast verification",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "The second archive recovered 846 inflow and 817 interior station and issue pairs with adequate thermometer coverage.",
+  "question": "The three seasonal salinity windows contained no thermometer readings. Does a second local snapshot contain them on those exact dates?",
+  "physics": "The second snapshot contained the measurements needed for a historical test.",
+  "prediction": "No evidence of timely receipt survived for a complete qualifying case.",
+  "decision": "Use only for retrospective comparisons.",
+  "method": [
+    "Use the larger November storm archive for the same periods. Keep the empty original records. Count available measurements and receipt-qualified cases separately."
+  ],
+  "measured": [
+    "Compare eligible six-hourly, one-day periods across inflows and interior thermometers. Flag even partial records that cannot test a full window."
+  ],
+  "results": [
+    "The second archive recovered 846 inflow and 817 interior station and issue pairs with adequate thermometer coverage.",
+    "No training history passed the strict arrival-time check."
+  ],
+  "limitations": [
+    "Overlapping historical estimates on three events. Measurement times do not prove receipt by issue. No same-issue external comparator."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_thermometers_20261227/delta-thermal-archive-recovery-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_thermometers_20261227/README.md"
+    },
+    {
+      "label": "Recover (py)",
+      "path": "tools/validation/bay_thermometers_20261227/recover.py"
+    },
+    {
+      "label": "Recovered (py)",
+      "path": "tools/validation/bay_thermometers_20261227/recovered.py"
+    },
+    {
+      "label": "Recovered (json)",
+      "path": "tools/validation/bay_thermometers_20261227/recovered.json"
+    },
+    {
+      "label": "Sweep (py)",
+      "path": "tools/validation/bay_thermometers_20261227/sweep.py"
+    },
+    {
+      "label": "Verify (py)",
+      "path": "tools/validation/bay_thermometers_20261227/verify.py"
+    },
+    {
+      "label": "Water Sep03 (json)",
+      "path": "tools/validation/bay_thermometers_20261227/water-sep03.json"
+    },
+    {
+      "label": "Water Sep03 (npz)",
+      "path": "tools/validation/bay_thermometers_20261227/water-sep03.npz"
+    },
+    {
+      "label": "Water Oct03 (json)",
+      "path": "tools/validation/bay_thermometers_20261227/water-oct03.json"
+    },
+    {
+      "label": "Water Oct03 (npz)",
+      "path": "tools/validation/bay_thermometers_20261227/water-oct03.npz"
+    },
+    {
+      "label": "Water Nov02 (json)",
+      "path": "tools/validation/bay_thermometers_20261227/water-nov02.json"
+    },
+    {
+      "label": "Water Nov02 (npz)",
+      "path": "tools/validation/bay_thermometers_20261227/water-nov02.npz"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Use only for retrospective comparisons."
+    }
+  ]
+}

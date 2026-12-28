@@ -124,3 +124,8 @@ tools/validation/gate_native_midpoint/** -text whitespace=cr-at-eol
 tools/validation/salinity_followup_20261206/** -text whitespace=cr-at-eol
 # Preserve the captured river issues and notebook receipt checksums.
 tools/validation/river_forcing_20261227/*.json -text whitespace=cr-at-eol
+
+# Retain the exact bytes of the December gauge and marsh input receipts.
+tools/validation/bay_marsh_20261227/extract.json -text whitespace=cr-at-eol
+tools/validation/bay_sutter_publication_20261227/sloughs.json -text whitespace=cr-at-eol
+tools/validation/watershed_20261227/gridley.json -text whitespace=cr-at-eol

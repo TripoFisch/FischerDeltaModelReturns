@@ -1,0 +1,67 @@
+{
+  "id": "feather-storage-join-20261227",
+  "title": "Does spreading the flow only below the Bear junction work better?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "Spreading tributary flows only below the Bear junction lowered first-transit RMS in April but raised it in May through October and in November.",
+  "question": "Do we lose the signal too early by smoothing each incoming creek before it meets the Feather?",
+  "physics": "The translated upper reaches preserve a front before the downstream storage smooths it. This does not establish a unique location for real storage.",
+  "prediction": "The common comparisons did not support a change across seasons.",
+  "decision": "Reject this alternative and preserve the timing evidence.",
+  "method": [
+    "Keep the original three fixed travel times. Translate each of the two upstream paths to the confluence first. Then run the two shared downstream reservoirs with those original times. The translation is evaluated at exact shifted times using the last available value after issue. Require adjacent quarter-hour records for interpolation and never extrapolate an unavailable past. Hold the full signal only after the corresponding lag has elapsed. No derivative change here."
+  ],
+  "measured": [
+    "Check pressure to introduce a signal before the physical tributary can arrive. Require the same support and loss rules as the section test, report the common and changed start counts and compare the output before and after the join."
+  ],
+  "results": [
+    "Spreading tributary flows only below the Bear junction lowered first-transit RMS in April but raised it in May through October and in November.",
+    "April RMS changed from 13.22 to 11.88 m³/s, but hours 1–6 lost 5.62%. Warm-season RMS rose from 4.93 to 5.06. November rose from 10.32 to 10.36. More issue times passed warmup under this rule."
+  ],
+  "limitations": [
+    "The historical Gridley section represents a different part of the river. Calibration sites, retrodicted measurements and overlapping starts limit the conclusions. No common provider issue was available."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_feather_shapes_20261227/feather-storage-join-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_feather_shapes_20261227/README.md"
+    },
+    {
+      "label": "Routing alternatives",
+      "path": "tools/validation/bay_feather_shapes_20261227/variations.py"
+    },
+    {
+      "label": "Common support",
+      "path": "tools/validation/bay_feather_shapes_20261227/results.py"
+    },
+    {
+      "label": "All lead intervals",
+      "path": "tools/validation/bay_feather_shapes_20261227/results.json"
+    },
+    {
+      "label": "Offline verification",
+      "path": "tools/validation/bay_feather_shapes_20261227/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject this alternative and preserve the timing evidence."
+    }
+  ]
+}

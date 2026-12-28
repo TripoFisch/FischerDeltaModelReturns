@@ -133,7 +133,9 @@ def main() -> int:
     args = parser.parse_args()
     files = inventory()
     files.update([CATALOGUE.as_posix(), REGIONS.as_posix()])
-    pages = [Path(p) for p in sorted(files) if p.endswith(".md") and (ROOT / p).is_file()]
+    # The public notebook is a generated mirror with its own index and link checks.
+    pages = [Path(p) for p in sorted(files) if p.endswith(".md")
+             and not p.startswith("ui/public/lab-notebook/") and (ROOT / p).is_file()]
     generated = {CATALOGUE: catalogue(sorted(set(pages) | {REGIONS}, key=Path.as_posix)), REGIONS: regional_guide()}
     errors = []
     for page, text in generated.items():

@@ -1,0 +1,87 @@
+{
+  "id": "mallard-section-variation-20261228",
+  "title": "Can location along the branch explain the missing salinity tide?",
+  "date": "2026-12-28",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "Even choosing the most favorable value in each sampled range left errors above holding at both branches on both runs.",
+  "question": "Would an alternative location within these two channels suffice to recover the observed salinity variation?",
+  "physics": "Along-channel positioning alone is insufficient in these sampled profiles.",
+  "prediction": "Even an optimistic diagnostic failed the error test.",
+  "decision": "Do not move the station to match the data.",
+  "method": [
+    "Compare the concentration profile at quarter-channel intervals to each exact sensor value. Use the nearest attainable error within the interval spanned at each time as an optimistic lower bound, including the projected gauge position. Report cases outside that interval on each side. Compare the fitted 12.4206-hour amplitude and timing at the fixed projected point, other samples and observed series by event. Include a trend and a 23.9345-hour term. Require three days and 288 pairs for a fit."
+  ],
+  "measured": [
+    "Do not identify a best gauge position from target data. If even this optimistic bound loses to holding the issue observation or the sampled tidal swings all miss by over 20 percent, flag location as insufficient for this event. Compare both reserve branches and retain the original solver checks."
+  ],
+  "results": [
+    "Even choosing the most favorable value in each sampled range left errors above holding at both branches on both runs.",
+    "At First Mallard the initialized lower bounds were 2.195 and 1.500 PSU. At its projected position the modeled semidiurnal amplitudes were only 23% and 11% of measured."
+  ],
+  "limitations": [
+    "The historical controls predate the branch restart work and use different boundary treatments. The first branch projection is uncertain. No matched DSM2 or historical delivery evidence."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_mallard_sections_20261228/mallard-section-variation-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_mallard_sections_20261228/README.md"
+    },
+    {
+      "label": "Passive capture",
+      "path": "tools/validation/bay_mallard_sections_20261228/capture.py"
+    },
+    {
+      "label": "Position and lead scores",
+      "path": "tools/validation/bay_mallard_sections_20261228/sections.py"
+    },
+    {
+      "label": "Paired errors",
+      "path": "tools/validation/bay_mallard_sections_20261228/sections.json"
+    },
+    {
+      "label": "Checks",
+      "path": "tools/validation/bay_mallard_sections_20261228/test_sections.py"
+    },
+    {
+      "label": "Offline reproduction",
+      "path": "tools/validation/bay_mallard_sections_20261228/verify.py"
+    },
+    {
+      "label": "nov02 npz",
+      "path": "tools/validation/bay_mallard_sections_20261228/branchsalt-nov02.npz"
+    },
+    {
+      "label": "nov02 json",
+      "path": "tools/validation/bay_mallard_sections_20261228/branchsalt-nov02.json"
+    },
+    {
+      "label": "nov19 npz",
+      "path": "tools/validation/bay_mallard_sections_20261228/branchsalt-nov19.npz"
+    },
+    {
+      "label": "nov19 json",
+      "path": "tools/validation/bay_mallard_sections_20261228/branchsalt-nov19.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered on December 28 before testing this question."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Results checked on 28 December UTC. Do not move the station to match the data."
+    }
+  ]
+}

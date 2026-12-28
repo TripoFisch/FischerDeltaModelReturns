@@ -1,0 +1,1212 @@
+{
+  "case": "storm_nov17",
+  "start": 1794902400,
+  "end": 1796112000,
+  "archive": "c6ccfbc2763efdbd0a3c9bcc99995066b4a16feaab415a6599b2f9deab9fa874",
+  "water": {
+    "flow": "a752d17d50cef9351460a1e7e968bd09cd89b0d9a21d1cd036862f1ec8ccd39c",
+    "volume": "7f30af87f664119514931e4a5c2efb9828d940f0a0f68cc8f5525753de525bee",
+    "pool_volume": "95fec45fb29ceb4457b81bb9f47aa0044b2fd5c8a3ad307653edc0b5f1a951df",
+    "opening_flow": "e131276465bfa97721e60ea66a2143b025fa81f2f1240b28bb2f3e66c076f6e7",
+    "qext": "c839d7b41406935ad6abefa93baaf43d0e303896f9153195955f491a6a5632ed",
+    "basin_volume": [
+      "7f65900b9dc37ada3a2ef6aa1c2b9070159081e8183af15fc44f9ce2d6a81ed4",
+      "f01b3113f0801dbb45803825d949764914889ce1fa6f139ab07023d8b7602e01"
+    ],
+    "basin_flow": [
+      "5c6d334556b6d7fda27c27919dc869f714b5293c3c3c05ca93f0a9ddabcbd460",
+      "ca578b92aca61eeeb942ecae28fb0053929037e544a87027a7ccc4ebe0d8dbee"
+    ]
+  },
+  "warmup": {
+    "mass_start": 9459714878696.543,
+    "mass_end": 10623183049631.95,
+    "in": 53412585040719.95,
+    "out": 52249115191341.79,
+    "unaccounted": -1678442.7578125,
+    "substeps_most": 15
+  },
+  "branch": "07b6a45101920c9673521c2960a1686934f752899448744972ff80a0cff690f5",
+  "free_origin": "71f0a2f0c7f763a7297e7ec426bb23dbf6562bfd45b494dd074a40eb21017c41",
+  "checks": {
+    "free": {
+      "origin_hash": "71f0a2f0c7f763a7297e7ec426bb23dbf6562bfd45b494dd074a40eb21017c41",
+      "forecast": {
+        "check": {
+          "mass_start": 9874458187452.332,
+          "mass_end": 8854495797306.75,
+          "in": 122215809476614.38,
+          "out": 123235771909583.69,
+          "unaccounted": 42823.734375,
+          "substeps_most": 17
+        },
+        "residual": 1.6772176643834724e-10
+      },
+      "final": "c597b2e95a9e23300f33c190008eb74fc6a59066765e17a05284154ad70e89ab"
+    },
+    "original": {
+      "analysis": {
+        "record": 2016,
+        "gauges": [
+          {
+            "name": "Sacramento R at Mallard Island",
+            "readings": 94,
+            "model": 10726.65,
+            "measured": 10584.82,
+            "innovation": -0.013436
+          },
+          {
+            "name": "Grizzly Bay",
+            "readings": 100,
+            "model": 16838.34,
+            "measured": 16596.33,
+            "innovation": -0.014564
+          },
+          {
+            "name": "Hunter Cut at Montezuma Slough",
+            "readings": 100,
+            "model": 15451.97,
+            "measured": 13025.64,
+            "innovation": -0.172031
+          },
+          {
+            "name": "Montezuma Slough at Beldon Landing",
+            "readings": 0,
+            "left_out": "too few readings"
+          },
+          {
+            "name": "Montezuma Slough at Roaring River",
+            "readings": 100,
+            "model": 7743.16,
+            "measured": 7583.9,
+            "innovation": -0.021056
+          },
+          {
+            "name": "Montezuma Slough at National Steel",
+            "readings": 100,
+            "model": 7966.08,
+            "measured": 7249.26,
+            "innovation": -0.095551
+          },
+          {
+            "name": "Sacramento R near Sherman Island",
+            "readings": 99,
+            "model": 2993.25,
+            "measured": 2570.21,
+            "innovation": -0.158075
+          },
+          {
+            "name": "Threemile Slough at San Joaquin R",
+            "readings": 100,
+            "model": 918.94,
+            "measured": 591.77,
+            "innovation": -0.510003
+          },
+          {
+            "name": "Sacramento R at Rio Vista Bridge",
+            "readings": 100,
+            "model": 281.59,
+            "measured": 166.82,
+            "innovation": -0.999756
+          },
+          {
+            "name": "Cache Slough at Liberty Island",
+            "readings": 100,
+            "model": 163.11,
+            "measured": 174.66,
+            "innovation": 0.168014
+          },
+          {
+            "name": "Georgiana Slough at Sacramento R",
+            "readings": 100,
+            "model": 150.21,
+            "measured": 159.28,
+            "innovation": 0.166025
+          },
+          {
+            "name": "Sacramento R at Hood",
+            "readings": 100,
+            "model": 150.41,
+            "measured": 156.6,
+            "innovation": 0.115799
+          },
+          {
+            "name": "False River near Oakley",
+            "readings": 100,
+            "model": 936.96,
+            "measured": 685.53,
+            "innovation": -0.357261
+          },
+          {
+            "name": "Dutch Slough at Jersey Island",
+            "readings": 100,
+            "model": 1036.61,
+            "measured": 717.13,
+            "innovation": -0.417185
+          },
+          {
+            "name": "Holland Cut near Bethel Island",
+            "readings": 99,
+            "model": 615.38,
+            "measured": 418.71,
+            "innovation": -0.480624
+          },
+          {
+            "name": "Old R at Highway 4",
+            "readings": 100,
+            "model": 588.16,
+            "measured": 424.89,
+            "innovation": -0.407155
+          },
+          {
+            "name": "Turner Cut near Holt",
+            "readings": 100,
+            "model": 341.86,
+            "measured": 291.46,
+            "innovation": -0.233674
+          },
+          {
+            "name": "Victoria Canal near Byron",
+            "readings": 100,
+            "model": 470.22,
+            "measured": 360.45,
+            "innovation": -0.351681
+          },
+          {
+            "name": "Victoria Island",
+            "readings": 100,
+            "model": 461.76,
+            "measured": 339.0,
+            "innovation": -0.414527
+          },
+          {
+            "name": "West Canal at Clifton Court Intake",
+            "readings": 100,
+            "model": 543.81,
+            "measured": 453.87,
+            "innovation": -0.226466
+          },
+          {
+            "name": "Old R at Clifton Court Intake",
+            "readings": 100,
+            "model": 534.61,
+            "measured": 455.75,
+            "innovation": -0.200224
+          },
+          {
+            "name": "Old R upstream of Mountain House Creek",
+            "readings": 72,
+            "model": 661.07,
+            "measured": 618.15,
+            "innovation": -0.079573
+          },
+          {
+            "name": "Old R above Doughty Cut",
+            "readings": 100,
+            "model": 483.65,
+            "measured": 573.82,
+            "innovation": 0.211098
+          },
+          {
+            "name": "Union Island",
+            "readings": 100,
+            "model": 485.29,
+            "measured": 564.49,
+            "innovation": 0.186944
+          },
+          {
+            "name": "Old R near Tracy",
+            "readings": 100,
+            "model": 679.79,
+            "measured": 660.65,
+            "innovation": -0.033575
+          },
+          {
+            "name": "Old R at Tracy Wildlife Association",
+            "readings": 100,
+            "model": 667.42,
+            "measured": 675.68,
+            "innovation": 0.014446
+          },
+          {
+            "name": "Doughty Cut above Grant Line Canal",
+            "readings": 100,
+            "model": 547.65,
+            "measured": 548.39,
+            "innovation": 0.001647
+          },
+          {
+            "name": "Grant Line Canal East",
+            "readings": 99,
+            "model": 540.84,
+            "measured": 595.59,
+            "innovation": 0.117049
+          },
+          {
+            "name": "Grant Line Canal",
+            "readings": 100,
+            "model": 528.27,
+            "measured": 513.51,
+            "innovation": -0.035078
+          },
+          {
+            "name": "Middle R at Undine Road",
+            "readings": 100,
+            "model": 495.92,
+            "measured": 567.31,
+            "innovation": 0.165788
+          },
+          {
+            "name": "Middle R at Tracy Blvd",
+            "readings": 100,
+            "model": 483.99,
+            "measured": 343.54,
+            "innovation": -0.455348
+          },
+          {
+            "name": "Tom Paine Slough near Pescadero",
+            "readings": 100,
+            "model": 3359.5,
+            "measured": 2938.62,
+            "innovation": -0.138257
+          },
+          {
+            "name": "San Joaquin R at Mossdale Bridge",
+            "readings": 100,
+            "model": 491.22,
+            "measured": 577.77,
+            "innovation": 0.199851
+          },
+          {
+            "name": "San Joaquin R at Garwood Bridge",
+            "readings": 100,
+            "model": 436.34,
+            "measured": 563.9,
+            "innovation": 0.321558
+          },
+          {
+            "name": "Rough and Ready Island",
+            "readings": 100,
+            "model": 324.22,
+            "measured": 410.94,
+            "innovation": 0.326994
+          }
+        ],
+        "used": 34,
+        "salt_added": -324563343778.6875
+      },
+      "earlier_gate_match": [],
+      "window": {
+        "check": {
+          "mass_start": 10623183049631.95,
+          "mass_end": 9549894843673.645,
+          "in": 6768272053226.516,
+          "out": 7516996870621.547,
+          "unaccounted": -44784.5859375,
+          "substeps_most": 15,
+          "assimilated": -324563343778.6875
+        },
+        "residual": 1.7748408335038957e-09
+      },
+      "origin_hash": "b47392b686a3d894a8a9b906fee5b3f246f3d91c96045230d22245b7e39c3373",
+      "forecast": {
+        "check": {
+          "mass_start": 9549894843673.645,
+          "mass_end": 8730634041417.578,
+          "in": 122215809476614.38,
+          "out": 123035070319221.84,
+          "unaccounted": 40351.40625,
+          "substeps_most": 17
+        },
+        "residual": 1.583645352220332e-10
+      },
+      "final": "63a8c8174998d9d6f7865e9af41d1661a3d1827e75e30a27f7277675336ee7f7"
+    },
+    "hours": {
+      "analysis": {
+        "record": 2016,
+        "gauges": [
+          {
+            "name": "Sacramento R at Mallard Island",
+            "readings": 94,
+            "model": 10726.65,
+            "measured": 10584.82,
+            "innovation": -0.013436,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Grizzly Bay",
+            "readings": 100,
+            "model": 16838.34,
+            "measured": 16596.33,
+            "innovation": -0.014564,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Hunter Cut at Montezuma Slough",
+            "readings": 100,
+            "model": 15451.97,
+            "measured": 13025.64,
+            "innovation": -0.172031,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Montezuma Slough at Beldon Landing",
+            "readings": 0,
+            "left_out": "too few hours",
+            "occupied_hours": 0
+          },
+          {
+            "name": "Montezuma Slough at Roaring River",
+            "readings": 100,
+            "model": 7743.16,
+            "measured": 7583.9,
+            "innovation": -0.021056,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Montezuma Slough at National Steel",
+            "readings": 100,
+            "model": 7966.08,
+            "measured": 7249.26,
+            "innovation": -0.095551,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Sacramento R near Sherman Island",
+            "readings": 99,
+            "model": 2993.25,
+            "measured": 2570.21,
+            "innovation": -0.158075,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Threemile Slough at San Joaquin R",
+            "readings": 100,
+            "model": 918.94,
+            "measured": 591.77,
+            "innovation": -0.510003,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Sacramento R at Rio Vista Bridge",
+            "readings": 100,
+            "model": 281.59,
+            "measured": 166.82,
+            "innovation": -0.999756,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Cache Slough at Liberty Island",
+            "readings": 100,
+            "model": 163.11,
+            "measured": 174.66,
+            "innovation": 0.168014,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Georgiana Slough at Sacramento R",
+            "readings": 100,
+            "model": 150.21,
+            "measured": 159.28,
+            "innovation": 0.166025,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Sacramento R at Hood",
+            "readings": 100,
+            "model": 150.41,
+            "measured": 156.6,
+            "innovation": 0.115799,
+            "occupied_hours": 25
+          },
+          {
+            "name": "False River near Oakley",
+            "readings": 100,
+            "model": 936.96,
+            "measured": 685.53,
+            "innovation": -0.357261,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Dutch Slough at Jersey Island",
+            "readings": 100,
+            "model": 1036.61,
+            "measured": 717.13,
+            "innovation": -0.417185,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Holland Cut near Bethel Island",
+            "readings": 99,
+            "model": 615.38,
+            "measured": 418.71,
+            "innovation": -0.480624,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Old R at Highway 4",
+            "readings": 100,
+            "model": 588.16,
+            "measured": 424.89,
+            "innovation": -0.407155,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Turner Cut near Holt",
+            "readings": 100,
+            "model": 341.86,
+            "measured": 291.46,
+            "innovation": -0.233674,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Victoria Canal near Byron",
+            "readings": 100,
+            "model": 470.22,
+            "measured": 360.45,
+            "innovation": -0.351681,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Victoria Island",
+            "readings": 100,
+            "model": 461.76,
+            "measured": 339.0,
+            "innovation": -0.414527,
+            "occupied_hours": 25
+          },
+          {
+            "name": "West Canal at Clifton Court Intake",
+            "readings": 100,
+            "model": 543.81,
+            "measured": 453.87,
+            "innovation": -0.226466,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Old R at Clifton Court Intake",
+            "readings": 100,
+            "model": 534.61,
+            "measured": 455.75,
+            "innovation": -0.200224,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Old R upstream of Mountain House Creek",
+            "readings": 72,
+            "model": 661.07,
+            "measured": 618.15,
+            "innovation": -0.079573,
+            "occupied_hours": 19
+          },
+          {
+            "name": "Old R above Doughty Cut",
+            "readings": 100,
+            "model": 483.65,
+            "measured": 573.82,
+            "innovation": 0.211098,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Union Island",
+            "readings": 100,
+            "model": 485.29,
+            "measured": 564.49,
+            "innovation": 0.186944,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Old R near Tracy",
+            "readings": 100,
+            "model": 679.79,
+            "measured": 660.65,
+            "innovation": -0.033575,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Old R at Tracy Wildlife Association",
+            "readings": 100,
+            "model": 667.42,
+            "measured": 675.68,
+            "innovation": 0.014446,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Doughty Cut above Grant Line Canal",
+            "readings": 100,
+            "model": 547.65,
+            "measured": 548.39,
+            "innovation": 0.001647,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Grant Line Canal East",
+            "readings": 99,
+            "model": 540.84,
+            "measured": 595.59,
+            "innovation": 0.117049,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Grant Line Canal",
+            "readings": 100,
+            "model": 528.27,
+            "measured": 513.51,
+            "innovation": -0.035078,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Middle R at Undine Road",
+            "readings": 100,
+            "model": 495.92,
+            "measured": 567.31,
+            "innovation": 0.165788,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Middle R at Tracy Blvd",
+            "readings": 100,
+            "model": 483.99,
+            "measured": 343.54,
+            "innovation": -0.455348,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Tom Paine Slough near Pescadero",
+            "readings": 100,
+            "model": 3359.5,
+            "measured": 2938.62,
+            "innovation": -0.138257,
+            "occupied_hours": 25
+          },
+          {
+            "name": "San Joaquin R at Mossdale Bridge",
+            "readings": 100,
+            "model": 491.22,
+            "measured": 577.77,
+            "innovation": 0.199851,
+            "occupied_hours": 25
+          },
+          {
+            "name": "San Joaquin R at Garwood Bridge",
+            "readings": 100,
+            "model": 436.34,
+            "measured": 563.9,
+            "innovation": 0.321558,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Rough and Ready Island",
+            "readings": 100,
+            "model": 324.22,
+            "measured": 410.94,
+            "innovation": 0.326994,
+            "occupied_hours": 25
+          }
+        ],
+        "used": 34,
+        "salt_added": -324563343778.6875
+      },
+      "earlier_gate_match": [
+        true
+      ],
+      "window": {
+        "check": {
+          "mass_start": 10623183049631.95,
+          "mass_end": 9549894843673.645,
+          "in": 6768272053226.516,
+          "out": 7516996870621.547,
+          "unaccounted": -44784.5859375,
+          "substeps_most": 15,
+          "assimilated": -324563343778.6875
+        },
+        "residual": 1.7748408335038957e-09
+      },
+      "origin_hash": "b47392b686a3d894a8a9b906fee5b3f246f3d91c96045230d22245b7e39c3373",
+      "reuse": "original",
+      "forecast": {
+        "check": {
+          "mass_start": 9549894843673.645,
+          "mass_end": 8730634041417.578,
+          "in": 122215809476614.38,
+          "out": 123035070319221.84,
+          "unaccounted": 40351.40625,
+          "substeps_most": 17
+        },
+        "residual": 1.583645352220332e-10
+      },
+      "final": "63a8c8174998d9d6f7865e9af41d1661a3d1827e75e30a27f7277675336ee7f7"
+    },
+    "reduced": {
+      "analysis": {
+        "record": 2016,
+        "gauges": [
+          {
+            "name": "Sacramento R at Mallard Island",
+            "readings": 94,
+            "model": 10726.65,
+            "measured": 10584.82,
+            "innovation": -0.013436
+          },
+          {
+            "name": "Grizzly Bay",
+            "readings": 25,
+            "left_out": "too few readings"
+          },
+          {
+            "name": "Hunter Cut at Montezuma Slough",
+            "readings": 100,
+            "model": 15451.97,
+            "measured": 13025.64,
+            "innovation": -0.172031
+          },
+          {
+            "name": "Montezuma Slough at Beldon Landing",
+            "readings": 0,
+            "left_out": "too few readings"
+          },
+          {
+            "name": "Montezuma Slough at Roaring River",
+            "readings": 100,
+            "model": 7743.16,
+            "measured": 7583.9,
+            "innovation": -0.021056
+          },
+          {
+            "name": "Montezuma Slough at National Steel",
+            "readings": 25,
+            "left_out": "too few readings"
+          },
+          {
+            "name": "Sacramento R near Sherman Island",
+            "readings": 99,
+            "model": 2993.25,
+            "measured": 2570.21,
+            "innovation": -0.158075
+          },
+          {
+            "name": "Threemile Slough at San Joaquin R",
+            "readings": 25,
+            "left_out": "too few readings"
+          },
+          {
+            "name": "Sacramento R at Rio Vista Bridge",
+            "readings": 100,
+            "model": 281.59,
+            "measured": 166.82,
+            "innovation": -0.999756
+          },
+          {
+            "name": "Cache Slough at Liberty Island",
+            "readings": 25,
+            "left_out": "too few readings"
+          },
+          {
+            "name": "Georgiana Slough at Sacramento R",
+            "readings": 100,
+            "model": 150.21,
+            "measured": 159.28,
+            "innovation": 0.166025
+          },
+          {
+            "name": "Sacramento R at Hood",
+            "readings": 25,
+            "left_out": "too few readings"
+          },
+          {
+            "name": "False River near Oakley",
+            "readings": 100,
+            "model": 936.96,
+            "measured": 685.53,
+            "innovation": -0.357261
+          },
+          {
+            "name": "Dutch Slough at Jersey Island",
+            "readings": 25,
+            "left_out": "too few readings"
+          },
+          {
+            "name": "Holland Cut near Bethel Island",
+            "readings": 99,
+            "model": 615.38,
+            "measured": 418.71,
+            "innovation": -0.480624
+          },
+          {
+            "name": "Old R at Highway 4",
+            "readings": 25,
+            "left_out": "too few readings"
+          },
+          {
+            "name": "Turner Cut near Holt",
+            "readings": 100,
+            "model": 341.86,
+            "measured": 291.46,
+            "innovation": -0.233674
+          },
+          {
+            "name": "Victoria Canal near Byron",
+            "readings": 25,
+            "left_out": "too few readings"
+          },
+          {
+            "name": "Victoria Island",
+            "readings": 100,
+            "model": 461.76,
+            "measured": 339.0,
+            "innovation": -0.414527
+          },
+          {
+            "name": "West Canal at Clifton Court Intake",
+            "readings": 25,
+            "left_out": "too few readings"
+          },
+          {
+            "name": "Old R at Clifton Court Intake",
+            "readings": 100,
+            "model": 534.61,
+            "measured": 455.75,
+            "innovation": -0.200224
+          },
+          {
+            "name": "Old R upstream of Mountain House Creek",
+            "readings": 18,
+            "left_out": "too few readings"
+          },
+          {
+            "name": "Old R above Doughty Cut",
+            "readings": 100,
+            "model": 483.65,
+            "measured": 573.82,
+            "innovation": 0.211098
+          },
+          {
+            "name": "Union Island",
+            "readings": 25,
+            "left_out": "too few readings"
+          },
+          {
+            "name": "Old R near Tracy",
+            "readings": 100,
+            "model": 679.79,
+            "measured": 660.65,
+            "innovation": -0.033575
+          },
+          {
+            "name": "Old R at Tracy Wildlife Association",
+            "readings": 25,
+            "left_out": "too few readings"
+          },
+          {
+            "name": "Doughty Cut above Grant Line Canal",
+            "readings": 100,
+            "model": 547.65,
+            "measured": 548.39,
+            "innovation": 0.001647
+          },
+          {
+            "name": "Grant Line Canal East",
+            "readings": 25,
+            "left_out": "too few readings"
+          },
+          {
+            "name": "Grant Line Canal",
+            "readings": 100,
+            "model": 528.27,
+            "measured": 513.51,
+            "innovation": -0.035078
+          },
+          {
+            "name": "Middle R at Undine Road",
+            "readings": 25,
+            "left_out": "too few readings"
+          },
+          {
+            "name": "Middle R at Tracy Blvd",
+            "readings": 100,
+            "model": 483.99,
+            "measured": 343.54,
+            "innovation": -0.455348
+          },
+          {
+            "name": "Tom Paine Slough near Pescadero",
+            "readings": 25,
+            "left_out": "too few readings"
+          },
+          {
+            "name": "San Joaquin R at Mossdale Bridge",
+            "readings": 100,
+            "model": 491.22,
+            "measured": 577.77,
+            "innovation": 0.199851
+          },
+          {
+            "name": "San Joaquin R at Garwood Bridge",
+            "readings": 25,
+            "left_out": "too few readings"
+          },
+          {
+            "name": "Rough and Ready Island",
+            "readings": 100,
+            "model": 324.22,
+            "measured": 410.94,
+            "innovation": 0.326994
+          }
+        ],
+        "used": 18,
+        "salt_added": -381134598488.41016
+      },
+      "earlier_gate_match": [],
+      "window": {
+        "check": {
+          "mass_start": 10623183049631.95,
+          "mass_end": 9493323588963.922,
+          "in": 6768272053226.516,
+          "out": 7516996870621.547,
+          "unaccounted": -44784.5859375,
+          "substeps_most": 15,
+          "assimilated": -381134598488.41016
+        },
+        "residual": 1.7708706233711349e-09
+      },
+      "origin_hash": "5de109b23a1233bef697048485e300b3601d1c2f222f1cc259e1daf57baca686",
+      "forecast": {
+        "check": {
+          "mass_start": 9493323588963.922,
+          "mass_end": 8740853299042.032,
+          "in": 122215809476614.38,
+          "out": 122968279808636.44,
+          "unaccounted": 42100.171875,
+          "substeps_most": 17
+        },
+        "residual": 1.6530783550794622e-10
+      },
+      "final": "9bdefb917d294d6163848982481ed7eb9ef083149e63ebad0dac1aad76d1b089"
+    },
+    "reduced_hours": {
+      "analysis": {
+        "record": 2016,
+        "gauges": [
+          {
+            "name": "Sacramento R at Mallard Island",
+            "readings": 94,
+            "model": 10726.65,
+            "measured": 10584.82,
+            "innovation": -0.013436,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Grizzly Bay",
+            "readings": 25,
+            "model": 16833.36,
+            "measured": 16588.8,
+            "innovation": -0.014723,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Hunter Cut at Montezuma Slough",
+            "readings": 100,
+            "model": 15451.97,
+            "measured": 13025.64,
+            "innovation": -0.172031,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Montezuma Slough at Beldon Landing",
+            "readings": 0,
+            "left_out": "too few hours",
+            "occupied_hours": 0
+          },
+          {
+            "name": "Montezuma Slough at Roaring River",
+            "readings": 100,
+            "model": 7743.16,
+            "measured": 7583.9,
+            "innovation": -0.021056,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Montezuma Slough at National Steel",
+            "readings": 25,
+            "model": 7968.81,
+            "measured": 7253.6,
+            "innovation": -0.095291,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Sacramento R near Sherman Island",
+            "readings": 99,
+            "model": 2993.25,
+            "measured": 2570.21,
+            "innovation": -0.158075,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Threemile Slough at San Joaquin R",
+            "readings": 25,
+            "model": 917.17,
+            "measured": 591.16,
+            "innovation": -0.509077,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Sacramento R at Rio Vista Bridge",
+            "readings": 100,
+            "model": 281.59,
+            "measured": 166.82,
+            "innovation": -0.999756,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Cache Slough at Liberty Island",
+            "readings": 25,
+            "model": 163.12,
+            "measured": 174.48,
+            "innovation": 0.165561,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Georgiana Slough at Sacramento R",
+            "readings": 100,
+            "model": 150.21,
+            "measured": 159.28,
+            "innovation": 0.166025,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Sacramento R at Hood",
+            "readings": 25,
+            "model": 150.33,
+            "measured": 156.88,
+            "innovation": 0.122412,
+            "occupied_hours": 25
+          },
+          {
+            "name": "False River near Oakley",
+            "readings": 100,
+            "model": 936.96,
+            "measured": 685.53,
+            "innovation": -0.357261,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Dutch Slough at Jersey Island",
+            "readings": 25,
+            "model": 1037.04,
+            "measured": 717.4,
+            "innovation": -0.417211,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Holland Cut near Bethel Island",
+            "readings": 99,
+            "model": 615.38,
+            "measured": 418.71,
+            "innovation": -0.480624,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Old R at Highway 4",
+            "readings": 25,
+            "model": 588.3,
+            "measured": 424.64,
+            "innovation": -0.408221,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Turner Cut near Holt",
+            "readings": 100,
+            "model": 341.86,
+            "measured": 291.46,
+            "innovation": -0.233674,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Victoria Canal near Byron",
+            "readings": 25,
+            "model": 470.14,
+            "measured": 360.4,
+            "innovation": -0.351675,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Victoria Island",
+            "readings": 100,
+            "model": 461.76,
+            "measured": 339.0,
+            "innovation": -0.414527,
+            "occupied_hours": 25
+          },
+          {
+            "name": "West Canal at Clifton Court Intake",
+            "readings": 25,
+            "model": 543.97,
+            "measured": 453.6,
+            "innovation": -0.227588,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Old R at Clifton Court Intake",
+            "readings": 100,
+            "model": 534.61,
+            "measured": 455.75,
+            "innovation": -0.200224,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Old R upstream of Mountain House Creek",
+            "readings": 18,
+            "model": 660.77,
+            "measured": 618.33,
+            "innovation": -0.078683,
+            "occupied_hours": 18
+          },
+          {
+            "name": "Old R above Doughty Cut",
+            "readings": 100,
+            "model": 483.65,
+            "measured": 573.82,
+            "innovation": 0.211098,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Union Island",
+            "readings": 25,
+            "model": 485.64,
+            "measured": 564.48,
+            "innovation": 0.186022,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Old R near Tracy",
+            "readings": 100,
+            "model": 679.79,
+            "measured": 660.65,
+            "innovation": -0.033575,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Old R at Tracy Wildlife Association",
+            "readings": 25,
+            "model": 667.74,
+            "measured": 677.24,
+            "innovation": 0.016591,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Doughty Cut above Grant Line Canal",
+            "readings": 100,
+            "model": 547.65,
+            "measured": 548.39,
+            "innovation": 0.001647,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Grant Line Canal East",
+            "readings": 25,
+            "model": 540.81,
+            "measured": 595.92,
+            "innovation": 0.117803,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Grant Line Canal",
+            "readings": 100,
+            "model": 528.27,
+            "measured": 513.51,
+            "innovation": -0.035078,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Middle R at Undine Road",
+            "readings": 25,
+            "model": 496.25,
+            "measured": 567.32,
+            "innovation": 0.16497,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Middle R at Tracy Blvd",
+            "readings": 100,
+            "model": 483.99,
+            "measured": 343.54,
+            "innovation": -0.455348,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Tom Paine Slough near Pescadero",
+            "readings": 25,
+            "model": 3359.95,
+            "measured": 2938.76,
+            "innovation": -0.138343,
+            "occupied_hours": 25
+          },
+          {
+            "name": "San Joaquin R at Mossdale Bridge",
+            "readings": 100,
+            "model": 491.22,
+            "measured": 577.77,
+            "innovation": 0.199851,
+            "occupied_hours": 25
+          },
+          {
+            "name": "San Joaquin R at Garwood Bridge",
+            "readings": 25,
+            "model": 436.51,
+            "measured": 564.56,
+            "innovation": 0.322467,
+            "occupied_hours": 25
+          },
+          {
+            "name": "Rough and Ready Island",
+            "readings": 100,
+            "model": 324.22,
+            "measured": 410.94,
+            "innovation": 0.326994,
+            "occupied_hours": 25
+          }
+        ],
+        "used": 34,
+        "salt_added": -324894253375.25977
+      },
+      "earlier_gate_match": [
+        true
+      ],
+      "window": {
+        "check": {
+          "mass_start": 10623183049631.95,
+          "mass_end": 9549563934077.072,
+          "in": 6768272053226.516,
+          "out": 7516996870621.547,
+          "unaccounted": -44784.5859375,
+          "substeps_most": 15,
+          "assimilated": -324894253375.25977
+        },
+        "residual": 1.7748175582767848e-09
+      },
+      "origin_hash": "26a4b176738c1b2e7e07d87636bbd80ef1015570099004d1239f5021ba809e0c",
+      "forecast": {
+        "check": {
+          "mass_start": 9549563934077.072,
+          "mass_end": 8730633738001.106,
+          "in": 122215809476614.38,
+          "out": 123034739713050.56,
+          "unaccounted": 40360.21875,
+          "substeps_most": 17
+        },
+        "residual": 1.5839953230475736e-10
+      },
+      "final": "6e5fa05c0fc4bec7f59ece13bf796578512fa94f9a8d119481138d337c448da4"
+    }
+  },
+  "sha256": {
+    "advance.py": "2c40b3847c6df11aa4950e7249f8130a9165858d59a1ec82b42863bc73803411",
+    "archive_cases.py": "721c0fdcda3858f0e23a8360ba45f20c5ebc63dbde6448aeb4dc4c8b5fd494f2",
+    "occupied.py": "33ddca5bd3eaaafb0c05152c5cd46db6e46a8b00449b67cc6be4c2d2ae56d3cc",
+    "forecast_origin.py": "e631cb5d35d28eea3bec73d253975c876cd83a28bdc916235cd43d725ece711a",
+    "capture.py": "deb81a9759e087a51aac68a91b4c5e02a89b9578cd6fe654a46777d633c321a6",
+    "cadence-storm_nov17.npz": "b6a90a5b71aea880c0d99f49297e498a308f587ecbce1b098386cd961d27a34c",
+    "assimilate.py": "9f30238249e4aef0d0e175d549db5ca89634d1dfd34546e29aafd60d70dc8201"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "id": "feather-diurnal-heat-20261227",
+  "title": "Does yesterday’s heating along the Feather improve the next four hours?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "summary": "Repeating the previous day’s change in downstream heating reduced 4.5-hour error from 0.253 to 0.167 °C on 1,353 common pairs.",
+  "question": "The release-change trial helps more at night. Does the previous day’s same-hour downstream warming explain the remaining daytime miss?",
+  "physics": "A repeating solar cycle is plausible, but weather and changing discharge can break that pattern.",
+  "prediction": "Short-horizon results reuse the archive that suggested the test. No operational claim.",
+  "decision": "Keep the daily heating comparison as a research benchmark only.",
+  "method": [
+    "Keep the previous Gridley observation anchors and 4.5-hour provisional transit. At time t define the observed reach temperature difference D as Gridley(t) minus Thermalito(t−4.5 h). In addition to carrying the release change, add the change in D over the same hours one day earlier. Do not fit a coefficient. All predictors must be measured by origin. Compare to freezing Gridley and to the release-change rule on strictly common pairs."
+  ],
+  "measured": [
+    "Use the same 1, 2, 3, 4 and 4.5 hour targets, fixed 08–20 Pacific standard clock grouping and two chronological blocks. Report all counts, bias and RMS and preserve losses. Add the remaining third thermometer as context only. Check warm and cool daily changes are not implicitly selected by requiring simultaneous support."
+  ],
+  "results": [
+    "Repeating the previous day’s change in downstream heating reduced 4.5-hour error from 0.253 to 0.167 °C on 1,353 common pairs.",
+    "The simple hold scored 0.446. The extra term worsened the one-hour comparison at night and in the later block."
+  ],
+  "limitations": [
+    "The added terms require more observations. Missing coverage changed the support and is reported separately."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_seasons_20261227/feather-diurnal-heat-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_seasons_20261227/README.md"
+    },
+    {
+      "label": "Offline verification",
+      "path": "tools/validation/bay_seasons_20261227/verify.py"
+    },
+    {
+      "label": "Historical gauge extraction",
+      "path": "tools/validation/bay_seasons_20261227/temperature_source.py"
+    },
+    {
+      "label": "Feather temperatures",
+      "path": "tools/validation/bay_seasons_20261227/thermometers.csv"
+    },
+    {
+      "label": "Advection check",
+      "path": "tools/validation/bay_seasons_20261227/temperatures.py"
+    },
+    {
+      "label": "All leads",
+      "path": "tools/validation/bay_seasons_20261227/temperatures.json"
+    },
+    {
+      "label": "Diurnal projection",
+      "path": "tools/validation/bay_seasons_20261227/diurnal.py"
+    },
+    {
+      "label": "Paired errors and omitted changes",
+      "path": "tools/validation/bay_seasons_20261227/diurnal.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep the daily heating comparison as a research benchmark only."
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "id": "sutter-fork-memory-20261227",
+  "title": "Can the previous tide correct how water divides at Sutter Slough?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "summary": "The trial removed all 356 false upstream samples at Sutter but more than doubled flow error at Steamboat Slough.",
+  "question": "Does a change in the split alone explain false reversals without worsening Steamboat Slough?",
+  "physics": "Redistributing a fixed total around the closed seven-channel loop balances every node. Both branches already carry too little water on average.",
+  "prediction": "Steamboat missed the 5 percent limit in both periods even though Sutter improved.",
+  "decision": "Reject the split adjustment. Do not correct a single gauge by moving the error to the next branch.",
+  "method": [
+    "Fit the preceding 25 hours of Sutter discharge to a mean and two tidal cycles of 12.4206 and 23.9345 hours. Test the discharge this implies in a closed loop through channels 379, 380, 381, 382 and back through 384, 383 and 419. Use equal changes at both ends of each channel. Leave combined transport unchanged."
+  ],
+  "measured": [
+    "Require at least 80 prior quarter hours available before each window, most recent within three hours. Verify all junctions balance and check both branches and four other gauges. Use the flow, bias, reversal and 5 percent guards of the Sutter flow study."
+  ],
+  "results": [
+    "The trial removed all 356 false upstream samples at Sutter but more than doubled flow error at Steamboat Slough.",
+    "The 25-hour fit used 94 prior readings in each window. Sutter error dropped from 45.23 to 8.17 and 50.84 to 8.70 m³/s. Steamboat error rose from 25.88 to 60.62 and 26.52 to 58.64.",
+    "The two 24-hour lag comparisons scored 4.87 and 7.06 against 8.77 and 9.02 m³/s for the fitted tide on the same subsets."
+  ],
+  "limitations": [
+    "The two December hindcasts were already known. A historical lag uses an earlier timestamp without a telemetry delay. Neither provides an independent issued forecast.",
+    "The circulation tests preserve junction flow but have no stage or momentum response."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/watershed_flow_20261227/sutter-fork-memory-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/watershed_flow_20261227/README.md"
+    },
+    {
+      "label": "Station and channel results",
+      "path": "tools/validation/watershed_flow_20261227/sutter.json"
+    },
+    {
+      "label": "Fork replay",
+      "path": "tools/validation/watershed_flow_20261227/sutter.py"
+    },
+    {
+      "label": "Pre-issue flow and availability",
+      "path": "tools/validation/watershed_flow_20261227/prior.csv"
+    },
+    {
+      "label": "Discharge, stage and velocity in SI units",
+      "path": "tools/validation/watershed_flow_20261227/indicators.csv"
+    },
+    {
+      "label": "Channel connections",
+      "path": "tools/validation/watershed_flow_20261227/junctions.csv"
+    },
+    {
+      "label": "Input hashes",
+      "path": "tools/validation/watershed_flow_20261227/sources.json"
+    },
+    {
+      "label": "Historical extraction",
+      "path": "tools/validation/watershed_flow_20261227/extract.py"
+    },
+    {
+      "label": "Offline reproduction and benchmark checks",
+      "path": "tools/validation/watershed_flow_20261227/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject the split adjustment. Do not correct a single gauge by moving the error to the next branch."
+    }
+  ]
+}

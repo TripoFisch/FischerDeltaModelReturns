@@ -1,0 +1,84 @@
+{
+  "id": "inlet-mean-stratification-20261227",
+  "title": "Does a measured weekly depth contrast improve salt delivery into the Delta?",
+  "date": "2026-12-27",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "The weekly depth difference reduced inland absolute error from 885 to 776 µS/cm versus the single-depth tide. The original input still did better at 748.",
+  "question": "Does accounting for a saltier lower layer help at the inland gauges without setting an arbitrary load?",
+  "physics": "The depth correction restored much of the incoming salt but its assumed flow shares are unmeasured.",
+  "prediction": "Both absolute and RMS errors exceeded the original on 58 station-days.",
+  "decision": "Reject the weekly correction.",
+  "method": [
+    "Treat Martinez as the upper layer. At each step after issue add half the signed mean lower-minus-upper difference measured during the previous week at Benicia Bridge. This is an idealized two-layer cross section with equal throughflow."
+  ],
+  "measured": [
+    "Compare the conductivity carried by incoming water and the withheld daily station errors. Check that the difference in the transport ledger agrees with the independently integrated perturbation."
+  ],
+  "results": [
+    "The weekly depth difference reduced inland absolute error from 885 to 776 µS/cm versus the single-depth tide. The original input still did better at 748.",
+    "Port Chicago was 17% worse than the original. Both mass ledgers closed within 0.13 parts per million."
+  ],
+  "limitations": [
+    "The relative layer volumes and Martinez sampling depth are unverified. Only five inland stations contributed, and the final day is partial.",
+    "Only one historical event, with revised observations, overlapping starts and no matched competing forecast. Availability by issue time is unverified."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_section_20261227/inlet-mean-stratification-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_section_20261227/README.md"
+    },
+    {
+      "label": "Section (py)",
+      "path": "tools/validation/bay_section_20261227/section.py"
+    },
+    {
+      "label": "Ledger (py)",
+      "path": "tools/validation/bay_section_20261227/ledger.py"
+    },
+    {
+      "label": "Ledger (json)",
+      "path": "tools/validation/bay_section_20261227/ledger.json"
+    },
+    {
+      "label": "Section Mean (json)",
+      "path": "tools/validation/bay_section_20261227/section-mean.json"
+    },
+    {
+      "label": "Section Mean (npz)",
+      "path": "tools/validation/bay_section_20261227/section-mean.npz"
+    },
+    {
+      "label": "Section Tide (json)",
+      "path": "tools/validation/bay_section_20261227/section-tide.json"
+    },
+    {
+      "label": "Section Tide (npz)",
+      "path": "tools/validation/bay_section_20261227/section-tide.npz"
+    },
+    {
+      "label": "Verify (py)",
+      "path": "tools/validation/bay_section_20261227/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject the weekly correction."
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "id": "cross-channel-water-budget-20261227",
+  "title": "Does changing the gate keep the split hydraulically consistent?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "All three hydraulic runs closed both local budgets within tolerance and retained positive channel storage.",
+  "question": "Does the changed gate preserve the starting water and close the two local storage budgets?",
+  "physics": "Flow first changed five minutes after issue. All pre-issue samples matched.",
+  "prediction": "Mass balance checks do not demonstrate improved skill.",
+  "decision": "Retain the measured budget checks for later studies. Keep existing settings.",
+  "method": [
+    "Use the earlier midpoint budget spanning Freeport to 379,383,421 with prior lateral checks. Also check 365 directly with both weighted end flows and the actual change in channel storage throughout. Compare positive and negative cumulative volumes and net volume moved through the channel. Record timing of any actual change."
+  ],
+  "measured": [
+    "Require identical archived states through issue, positive channel storage, no unrecorded change in forcing prescription. Require midpoint residual RMS below 0.01 m³/s and peak below 1. Use the same bounds for the 365 volume balance. Abort on a source mismatch. Local closure cannot certify all external inputs."
+  ],
+  "results": [
+    "All three hydraulic runs closed both local budgets within tolerance and retained positive channel storage.",
+    "Net channel transport rose from −2,921 to 2,167,332 and 121,951,007 m³. The largest RMS imbalances were below 0.000322 m³/s at the gate and 0.00806 at the fork."
+  ],
+  "limitations": [
+    "One historical storm with a 98.5-hour gap, uncertain operation timing and no confirmed receipt clock. Changing gate forcing prevents a direct competitive comparison to the archived DSM2 case."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_gate_wave_20261227/cross-channel-water-budget-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_gate_wave_20261227/README.md"
+    },
+    {
+      "label": "Hydraulic replay",
+      "path": "tools/validation/bay_gate_wave_20261227/solve.py"
+    },
+    {
+      "label": "Paired analysis",
+      "path": "tools/validation/bay_gate_wave_20261227/opening.py"
+    },
+    {
+      "label": "Scores and budgets",
+      "path": "tools/validation/bay_gate_wave_20261227/opening.json"
+    },
+    {
+      "label": "Offline verifier",
+      "path": "tools/validation/bay_gate_wave_20261227/verify.py"
+    },
+    {
+      "label": "Control water",
+      "path": "tools/validation/bay_gate_wave_20261227/opening-control.npz"
+    },
+    {
+      "label": "Control receipt",
+      "path": "tools/validation/bay_gate_wave_20261227/opening-control.json"
+    },
+    {
+      "label": "Brief water",
+      "path": "tools/validation/bay_gate_wave_20261227/opening-brief.npz"
+    },
+    {
+      "label": "Brief receipt",
+      "path": "tools/validation/bay_gate_wave_20261227/opening-brief.json"
+    },
+    {
+      "label": "Held water",
+      "path": "tools/validation/bay_gate_wave_20261227/opening-held.npz"
+    },
+    {
+      "label": "Held receipt",
+      "path": "tools/validation/bay_gate_wave_20261227/opening-held.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Retain the measured budget checks for later studies. Keep existing settings."
+    }
+  ]
+}

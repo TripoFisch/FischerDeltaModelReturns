@@ -1,0 +1,87 @@
+{
+  "id": "mallard-tributary-taper-20261228",
+  "title": "Can the Second Mallard start follow the inflow through 491?",
+  "date": "2026-12-28",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "Fading the correction through 491 lowered the November 19 Second Mallard RMS from 1.607 to 1.411 PSU. On November 2 it rose from 1.615 to 1.631.",
+  "question": "Does a change that fades along the continuous upstream channel preserve the salt contrast for more than one tide?",
+  "physics": "Changing the supply gradient reached both branches and preserved the total budget.",
+  "prediction": "The early losses and errors relative to holding fail the tests.",
+  "decision": "Reject the short taper.",
+  "method": [
+    "Interpolate linearly between the second gauge correction at the near end of 491 and the original first gauge correction at node 425. Leave 522 unchanged. Apply this to cell centers before forecasting."
+  ],
+  "measured": [
+    "Use the common tests and specifically check the initial 48 hours and any tradeoff at the other branch."
+  ],
+  "results": [
+    "Fading the correction through 491 lowered the November 19 Second Mallard RMS from 1.607 to 1.411 PSU. On November 2 it rose from 1.615 to 1.631.",
+    "On November 2 the first two days at First Mallard worsened from 0.834 to 1.214."
+  ],
+  "limitations": [
+    "Historical starts with unverified issue receipts. One window used future boundary observations. Both gauges supplied the local starts. No paired DSM2 series."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_mallard_supply_20261228/mallard-tributary-taper-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_mallard_supply_20261228/README.md"
+    },
+    {
+      "label": "Spatial corrections",
+      "path": "tools/validation/bay_mallard_supply_20261228/path_start.py"
+    },
+    {
+      "label": "Comparisons",
+      "path": "tools/validation/bay_mallard_supply_20261228/supply_score.py"
+    },
+    {
+      "label": "Results",
+      "path": "tools/validation/bay_mallard_supply_20261228/supply_score.json"
+    },
+    {
+      "label": "Synthetic checks",
+      "path": "tools/validation/bay_mallard_supply_20261228/test_supply.py"
+    },
+    {
+      "label": "Verification",
+      "path": "tools/validation/bay_mallard_supply_20261228/verify.py"
+    },
+    {
+      "label": "supply-nov02-short json",
+      "path": "tools/validation/bay_mallard_supply_20261228/supply-nov02-short.json"
+    },
+    {
+      "label": "supply-nov02-short npz",
+      "path": "tools/validation/bay_mallard_supply_20261228/supply-nov02-short.npz"
+    },
+    {
+      "label": "supply-nov19-short json",
+      "path": "tools/validation/bay_mallard_supply_20261228/supply-nov19-short.json"
+    },
+    {
+      "label": "supply-nov19-short npz",
+      "path": "tools/validation/bay_mallard_supply_20261228/supply-nov19-short.npz"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered on December 28 before testing this question."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Results checked on 28 December UTC. Reject the short taper."
+    }
+  ]
+}

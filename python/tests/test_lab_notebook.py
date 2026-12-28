@@ -2,8 +2,10 @@
 import hashlib
 import importlib.util
 import json
+import re
 from html.parser import HTMLParser
 from pathlib import Path
+from xml.etree import ElementTree
 
 import pytest
 
@@ -185,6 +187,62 @@ def test_recent_studies_have_notebook_evidence():
                        ROOT / "tools/validation/willamette_seasons_20261227",
                        ROOT / "tools/validation/bonneville_returns_20261227",
                        ROOT / "tools/validation/release_212_20261227",
+                       ROOT / "tools/validation/watershed_20261227",
+                       ROOT / "tools/validation/watershed_flow_20261227",
+                       ROOT / "tools/validation/bay_clock_20261227",
+                       ROOT / "tools/validation/bay_marsh_20261227",
+                       ROOT / "tools/validation/bay_november_20261227",
+                       ROOT / "tools/validation/bay_seasons_20261227",
+                       ROOT / "tools/validation/bay_port_20261227",
+                       ROOT / "tools/validation/bay_martinez_20261227",
+                       ROOT / "tools/validation/bay_flood_20261227",
+                       ROOT / "tools/validation/bay_section_20261227",
+                       ROOT / "tools/validation/bay_thermometers_20261227",
+                       ROOT / "tools/validation/bay_antioch_20261227",
+                       ROOT / "tools/validation/bay_emmaton_20261227",
+                       ROOT / "tools/validation/bay_cadence_20261227",
+                       ROOT / "tools/validation/bay_sacramento_20261227",
+                       ROOT / "tools/validation/bay_arrivals_20261227",
+                       ROOT / "tools/validation/bay_wilkins_20261227",
+                       ROOT / "tools/validation/bay_confluence_20261227",
+                       ROOT / "tools/validation/bay_inlet_20261227",
+                       ROOT / "tools/validation/bay_feather_storage_20261227",
+                       ROOT / "tools/validation/bay_feather_shapes_20261227",
+                       ROOT / "tools/validation/bay_thermal_year_20261227",
+                       ROOT / "tools/validation/bay_freeport_heat_20261227",
+                       ROOT / "tools/validation/bay_temperature_pair_20261227",
+                       ROOT / "tools/validation/bay_finite_wave_20261227",
+                       ROOT / "tools/validation/bay_inlet_salt_20261227",
+                       ROOT / "tools/validation/bay_fork_stage_20261227",
+                       ROOT / "tools/validation/bay_sutter_levels_20261227",
+                       ROOT / "tools/validation/bay_fork_water_20261227",
+                       ROOT / "tools/validation/bay_sutter_publication_20261227",
+                       ROOT / "tools/validation/bay_martinez_head_20261227",
+                       ROOT / "tools/validation/bay_cross_channel_20261227",
+                       ROOT / "tools/validation/bay_gate_wave_20261227",
+                       ROOT / "tools/validation/bay_gate_tide_20261227",
+                       ROOT / "tools/validation/bay_gate_inertia_20261227",
+                       ROOT / "tools/validation/bay_slough_prism_20261227",
+                       ROOT / "tools/validation/bay_slough_energy_20261227",
+                       ROOT / "tools/validation/bay_slough_bends_20261227",
+                       ROOT / "tools/validation/bay_miner_seasons_20261227",
+                       ROOT / "tools/validation/bay_mallard_sensors_20261228",
+                       ROOT / "tools/validation/bay_mallard_provisional_20261228",
+                       ROOT / "tools/validation/bay_mallard_sections_20261228",
+                       ROOT / "tools/validation/bay_mallard_outlook_20261228",
+                       ROOT / "tools/validation/bay_marsh_restart_20261228",
+                       ROOT / "tools/validation/bay_marsh_cooling_20261228",
+                       ROOT / "tools/validation/bay_marsh_air_20261228",
+                       ROOT / "tools/validation/bay_marsh_heat_exchange_20261228",
+                       ROOT / "tools/validation/bay_marsh_flux_20261228",
+                       ROOT / "tools/validation/bay_seasonal_heat_20261228",
+                       ROOT / "tools/validation/bay_thermal_consensus_20261228",
+                       ROOT / "tools/validation/bay_mallard_supply_20261228",
+                       ROOT / "tools/validation/bay_outage_continuity_20261228",
+                       ROOT / "tools/validation/bay_delta_signal_20261228",
+                       ROOT / "tools/validation/bay_tidal_flux_20261228",
+                       ROOT / "tools/validation/bay_channel_shapes_20261228",
+                       ROOT / "tools/validation/bay_fork_pressure_20261228",
                        ROOT / "tools/validation/newberg_portability_20261227"]
         if folder.is_dir()
         for path in folder.iterdir()
@@ -203,3 +261,32 @@ def test_recent_studies_have_notebook_evidence():
     }
     assert required
     assert not required - sources, f"Missing experiment evidence: {sorted(required - sources)}"
+
+def test_public_search_and_reader_views_share_the_same_record():
+    files = notebook.build()
+    root = notebook.PUBLIC_ROOT
+    urls = [node.text for node in ElementTree.fromstring(files["sitemap.xml"]).findall(".//{*}loc")]
+    pages = [name for name in files if name.endswith(".html")]
+    assert len(set(urls)) == len(urls) == len(pages)
+    for file in pages:
+        url = root + ("" if file == "index.html" else file)
+        assert url in urls
+        head = files[file].decode().split("</head>")[0]
+        assert head.count('rel="canonical"') == 1 and f'rel="canonical" href="{url}"' in head
+        assert f'property="og:url" content="{url}"' in head
+        markdown = file.removesuffix(".html") + ".md"
+        assert files[markdown].startswith(b"# ") and f'href="{root}{markdown}"' in head
+        scripts = re.findall(r'<script type="application/ld\+json">(.*?)</script>', head)
+        assert len(scripts) == 1
+        subject, crumbs = json.loads(scripts[0])["@graph"]
+        assert subject["url"] == crumbs["itemListElement"][-1]["item"] == url
+        if subject["@type"] == "Article":
+            assert subject["encoding"]["contentUrl"].removeprefix(root) in files
+            assert url.encode() in files["index.md"]
+
+
+def test_original_forecast_eligibility_source_stays_frozen():
+    manifest = json.loads(notebook.build()["manifest.json"])
+    record = next(e for e in manifest["entries"] if e["id"] == "forecast-eligibility-20261226")
+    source = next(e for e in record["evidence"] if e["source"].endswith("/tidal_scores.py"))
+    assert source["sha256"] == "c54ebb739b7cfd9a7b4fc7f642753326d03625ba9847ac1e1217e43293ff5481"

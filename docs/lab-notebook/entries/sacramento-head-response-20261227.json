@@ -1,0 +1,99 @@
+{
+  "id": "sacramento-head-response-20261227",
+  "title": "Can the tidal height difference across the fork explain upstream flow at Sutter?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "Both solvers exaggerated the tide in the level difference by about 58 percent. All false Sutter reversals occurred on a rising downstream level.",
+  "question": "Is the oscillating Freeport to Sacramento level difference excessive, particularly when the solver sends water up Sutter Slough?",
+  "physics": "The changing level difference is too large. Unknown gauge datums prevent interpreting absolute gradients.",
+  "prediction": "The original Sutter flow tide was 2.92 times measured while Steamboat was only 0.75 times measured.",
+  "decision": "Retain both measured levels as checks and avoid rescaling the entire flow tide.",
+  "method": [
+    "Use simultaneous discharge observations at SUT, SSS, SDC and FPT with corresponding FPT and SDC measured water levels. Report simulated minus observed difference in demeaned levels across the two stations. Separate false negative Sutter samples, true reversals, other times and rising versus falling SDC level using adjacent quarter hours. Compare the semidiurnal amplitude and timing of the head variation, each branch discharge and the discharge sum to the observations."
+  ],
+  "measured": [
+    "Screen for overlarge oscillating head when its amplitude exceeds the observation by 20 percent. If branch amplitude exceeds twice measured despite a good head cycle, retain local response as a separate possible explanation. Report counts and errors for every method. Correlation alone cannot identify hydraulic cause."
+  ],
+  "results": [
+    "Both solvers exaggerated the tide in the level difference by about 58 percent. All false Sutter reversals occurred on a rising downstream level.",
+    "The measured amplitude was 11.93 cm on 1,208 common samples. Sturgeon gave 18.80, DSM2 18.81 and the two changed boundaries 19.39 and 19.21 cm."
+  ],
+  "limitations": [
+    "One historical event with measured levels only on the main stem. Elevation offsets differ. The altered river inputs cannot be used for a competitive claim."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_fork_water_20261227/sacramento-head-response-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_fork_water_20261227/README.md"
+    },
+    {
+      "label": "Level capture",
+      "path": "tools/validation/bay_fork_water_20261227/levels.py"
+    },
+    {
+      "label": "Prior readings",
+      "path": "tools/validation/bay_fork_water_20261227/holds.py"
+    },
+    {
+      "label": "Prior snapshot",
+      "path": "tools/validation/bay_fork_water_20261227/forkholds.json"
+    },
+    {
+      "label": "Diagnostics",
+      "path": "tools/validation/bay_fork_water_20261227/hydrometry.py"
+    },
+    {
+      "label": "Paired station scores",
+      "path": "tools/validation/bay_fork_water_20261227/hydrometry.json"
+    },
+    {
+      "label": "Offline verification",
+      "path": "tools/validation/bay_fork_water_20261227/verify.py"
+    },
+    {
+      "label": "Level evidence forkcase-american.json",
+      "path": "tools/validation/bay_fork_water_20261227/forkcase-american.json"
+    },
+    {
+      "label": "Level evidence forkcase-american.npz",
+      "path": "tools/validation/bay_fork_water_20261227/forkcase-american.npz"
+    },
+    {
+      "label": "Level evidence forkcase-original.json",
+      "path": "tools/validation/bay_fork_water_20261227/forkcase-original.json"
+    },
+    {
+      "label": "Level evidence forkcase-original.npz",
+      "path": "tools/validation/bay_fork_water_20261227/forkcase-original.npz"
+    },
+    {
+      "label": "Level evidence forkcase-relay.json",
+      "path": "tools/validation/bay_fork_water_20261227/forkcase-relay.json"
+    },
+    {
+      "label": "Level evidence forkcase-relay.npz",
+      "path": "tools/validation/bay_fork_water_20261227/forkcase-relay.npz"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Retain both measured levels as checks and avoid rescaling the entire flow tide."
+    }
+  ]
+}

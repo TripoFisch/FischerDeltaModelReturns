@@ -1,0 +1,67 @@
+{
+  "id": "mallard-long-salt-20261228",
+  "title": "Does a fortnight of tidal history predict a fortnight of marsh salt?",
+  "date": "2026-12-28",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "summary": "The 25-hour mean cut daily salinity RMS error from 1.059 to 0.852 PSU at First Mallard and 0.970 to 0.735 at Second.",
+  "question": "Can the previous spring and neap pattern help First and Second Mallard salinity through day fourteen?",
+  "physics": "Averaging across two tidal cycles reduces sensitivity to the point on the tide at issue.",
+  "prediction": "The mean is a useful additional station comparison on 25 measurement-time starts.",
+  "decision": "Keep the mean as a research benchmark alongside holding steady. Leave transport unchanged.",
+  "method": [
+    "Report MAE and RMS hourly and of daily means in PSU for each branch, every complete lead day, days 1–2, 3–5, 6–10, 11–14 and the whole window. Compare each alternative against holding steady, positive and adverse days, and report day 14 separately. Record historical absolute error percentiles. Check that post-issue edits cannot change a fit."
+  ],
+  "measured": [
+    "Require lower RMS and MAE in each branch overall, in week two and at day fourteen, and no supported lead band more than five percent worse. A difference below 0.01 PSU is inconclusive. Do not substitute a station baseline for spatial salt transport."
+  ],
+  "results": [
+    "The 25-hour mean cut daily salinity RMS error from 1.059 to 0.852 PSU at First Mallard and 0.970 to 0.735 at Second.",
+    "At day 14 it reduced errors from 1.502 to 1.271 and 1.256 to 1.101 PSU. The fortnight harmonic fit lost overall at both sites."
+  ],
+  "limitations": [
+    "Overlapping development starts lack historical receipt evidence. Neither the solver nor DSM2 has a matching set of forecasts for these starts."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_mallard_outlook_20261228/mallard-long-salt-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_mallard_outlook_20261228/README.md"
+    },
+    {
+      "label": "Rolling forecasts",
+      "path": "tools/validation/bay_mallard_outlook_20261228/outlook.py"
+    },
+    {
+      "label": "Hourly and daily errors",
+      "path": "tools/validation/bay_mallard_outlook_20261228/outlook.json"
+    },
+    {
+      "label": "Synthetic checks",
+      "path": "tools/validation/bay_mallard_outlook_20261228/test_outlook.py"
+    },
+    {
+      "label": "Verification",
+      "path": "tools/validation/bay_mallard_outlook_20261228/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered on December 28 before testing this question."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Results checked on 28 December UTC. Keep the mean as a research benchmark alongside holding steady. Leave transport unchanged."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "upper-sacramento-join-20261227",
+  "title": "Does joining the river forecast to the last reading help?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "summary": "The one-day handoff slightly improved the station input at Bend Bridge and Colusa and worsened it at Wilkins Slough.",
+  "question": "At the three main-stem Sacramento gauges does the existing one-day handoff from observation to CNRFC improve accuracy?",
+  "physics": "Joining preserves the initial discharge but can shift the next hours away from later readings.",
+  "prediction": "The rule did not clear all three sites and the window lacks nine hours of the first day.",
+  "decision": "Leave the existing join in place. Do not infer a new blending duration.",
+  "method": [
+    "Use the published river forcing path at its 900-second clock, with no observations past issue, the configured one-day blend, and only the archived issue from the three-site forecast experiment. Reconstruct the forcing at the stations only. Check the in-memory store and adapter against a direct independent calculation of the joins. Compare at common native hours with unshifted CNRFC and the one-hour freshness hold. If model input histories lack an observation at issue, report the actual age. Explicitly check invariance to later observations."
+  ],
+  "measured": [
+    "Report initial mismatch, exact routing input at 1, 6, 12, 24 and 48 hours, daily RMS, bias, absolute error, integrated volume change and any gaps. Report each gauge individually. Highlight losses. Require non-inferior overall RMS through hour 24 at all three sites to recommend further study of this join. No fitting of a decay time."
+  ],
+  "results": [
+    "The one-day handoff slightly improved the station input at Bend Bridge and Colusa and worsened it at Wilkins Slough.",
+    "On the 15 available hours RMS changed from 1.986 to 1.985, 1.128 to 1.080 and 0.481 to 0.537 m³/s. Integrated input changed by +63, −4268 and −4216 m³. There is no native 24-hour value to test.",
+    "The station code matched a separate reconstruction and gave identical results when later observations changed."
+  ],
+  "limitations": [
+    "The archived issue has only 15 future hours. The provider's full forecast horizon is unknown here. The input comparison uses a historical station record whose issue-time availability could not be confirmed.",
+    "The station input is only one part of the routing calculation."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_sacramento_20261227/upper-sacramento-join-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_sacramento_20261227/README.md"
+    },
+    {
+      "label": "Native and joined forecast inputs",
+      "path": "tools/validation/bay_sacramento_20261227/comparison.py"
+    },
+    {
+      "label": "Paired USGS and forecast values",
+      "path": "tools/validation/bay_sacramento_20261227/comparison.json"
+    },
+    {
+      "label": "Offline checks",
+      "path": "tools/validation/bay_sacramento_20261227/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Leave the existing join in place. Do not infer a new blending duration."
+    }
+  ]
+}

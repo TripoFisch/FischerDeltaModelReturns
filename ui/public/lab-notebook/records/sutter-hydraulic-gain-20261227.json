@@ -1,0 +1,71 @@
+{
+  "id": "sutter-hydraulic-gain-20261227",
+  "title": "Does the river level or the conversion from level to flow account for the Sutter tide error?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "The Sutter flow tide was 5.26 and 4.71 times the measured amplitude in Sturgeon. At Steamboat the factors were 1.08 and 0.98.",
+  "question": "Do Sturgeon and DSM2 reproduce the observed rise and fall of the water even when the predicted discharge tide is too large?",
+  "physics": "Similar measured level amplitudes can accompany very different velocity responses.",
+  "prediction": "Missing modelled levels prevent the planned hydraulic attribution.",
+  "decision": "Recover stage on the same solver clock before changing branch resistance.",
+  "method": [
+    "Use sensor-confirmed stage and discharge for each model and each site on common timestamps. Measure stage RMS after removing each mean, semidiurnal stage and flow amplitudes, their timing, flow amplitude per metre of local stage and seasonal differences between the two periods. Compare the measured and modelled oscillating Sutter minus Steamboat stage only when both archives contain simultaneous paired stages. If target water stages or datum offsets cannot be confirmed, mark the unsupported comparison missing."
+  ],
+  "measured": [
+    "Treat a flow amplitude ratio above two accompanied by a stage amplitude within 20 percent of observed and a phase error within one hour at that site in both periods as a reason for a future branch-response study. Treat strong level errors or missing support separately. A diagnostic difference alone does not support a hydraulic change."
+  ],
+  "results": [
+    "The Sutter flow tide was 5.26 and 4.71 times the measured amplitude in Sturgeon. At Steamboat the factors were 1.08 and 0.98.",
+    "The two measured stage tides had similar amplitude. The Sutter flow peaked 1.81 and 1.41 hours early in Sturgeon. No simulated stage series at either site was available in the paired trial file."
+  ],
+  "limitations": [
+    "The short tide fits combine nearby frequencies. Velocity and discharge may share information. There are no paired model levels at these gauges in the trial archive. No issued forecast was tested."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_fork_stage_20261227/sutter-hydraulic-gain-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_fork_stage_20261227/README.md"
+    },
+    {
+      "label": "Paired sensors and model output",
+      "path": "tools/validation/bay_fork_stage_20261227/fork.py"
+    },
+    {
+      "label": "All paired diagnostics",
+      "path": "tools/validation/bay_fork_stage_20261227/fork.json"
+    },
+    {
+      "label": "Offline verification",
+      "path": "tools/validation/bay_fork_stage_20261227/verify.py"
+    },
+    {
+      "label": "Station readings",
+      "path": "tools/validation/watershed_flow_20261227/indicators.csv"
+    },
+    {
+      "label": "Station provenance",
+      "path": "tools/validation/watershed_flow_20261227/sources.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Recover stage on the same solver clock before changing branch resistance."
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "feather-single-reservoir-20261227",
+  "title": "Does using the actual junctions help compared with one storage time?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "One reservoir per tributary was slightly better in warm water but worse in April and November than representing each reach.",
+  "question": "At fixed mean lag, is the topology of the lower Feather needed to account for dispersion?",
+  "physics": "Equal mean travel time does not guarantee equal response near the start of a pulse.",
+  "prediction": "A single storage time failed to generalize.",
+  "decision": "Reject the one-stage substitution.",
+  "method": [
+    "Replace the three reservoirs per side stream with one using the sum of the same three times. This preserves the ideal impulse mean, with a broader response and less delay at onset. Keep the identical spinup, sources, masks and anchor."
+  ],
+  "measured": [
+    "Require a decrease in both RMS and MAE during the first transit relative to the three-reservoir version across all periods. Check for later losses above five percent, mixed seasonal behavior, negative predictions and low support. Do not select an event-specific reservoir count."
+  ],
+  "results": [
+    "One reservoir per tributary was slightly better in warm water but worse in April and November than representing each reach.",
+    "First-transit RMS changed from 13.22 to 16.26 m³/s in April, 4.93 to 4.89 in May through October and 10.32 to 10.37 in November. The corresponding absolute errors changed from 8.42 to 9.91, 3.45 to 3.44 and 7.19 to 7.21."
+  ],
+  "limitations": [
+    "The longer warmup discards starts after gaps. Overlapping starts and revised measurements cannot verify as-issued skill. Historical Gridley geometry remains an upstream proxy. No matching competitor forecast at Verona."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_feather_storage_20261227/feather-single-reservoir-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_feather_storage_20261227/README.md"
+    },
+    {
+      "label": "Lag and storage calculations",
+      "path": "tools/validation/bay_feather_storage_20261227/routing.py"
+    },
+    {
+      "label": "Matched comparison",
+      "path": "tools/validation/bay_feather_storage_20261227/matched.py"
+    },
+    {
+      "label": "Scores and receipts",
+      "path": "tools/validation/bay_feather_storage_20261227/matched.json"
+    },
+    {
+      "label": "Reproduction checks",
+      "path": "tools/validation/bay_feather_storage_20261227/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject the one-stage substitution."
+    }
+  ]
+}

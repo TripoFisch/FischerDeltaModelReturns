@@ -1,0 +1,75 @@
+{
+  "id": "sutter-published-clock-20261227",
+  "title": "Is the saved channel-end series the same simulation as the December trial?",
+  "date": "2026-12-27",
+  "phase": "Forecast verification",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "Every saved channel flow differed from the December trial. There were 449 common quarter hours with both outputs and all sensor readings.",
+  "question": "Can we attach the recently located water levels to the original flow trial without mixing releases or clocks?",
+  "physics": "Level and discharge have to come from the same water solution.",
+  "prediction": "The new archive cannot supply the missing trial levels.",
+  "decision": "Keep this snapshot separate from the development replay.",
+  "method": [
+    "Confirm site identifiers, units and elevation definition against the water field writer. Require sorted unique timestamps, no interpolation, use 379 and 383 only and original times inside the later December window. Compare the mean of both end flows to each archived reference and Sturgeon trial on every common timestamp. Check measured discharge at the same times against the earlier sensor extraction. Record all missing support."
+  ],
+  "measured": [
+    "Require known units, at least 288 pairs spanning 72 hours, identical clocks on the common window and no model discharge differences above 1e-5 m³/s before treating this as the original trial. Otherwise label the publication separately. Stop on clock or observation identity failure."
+  ],
+  "results": [
+    "Every saved channel flow differed from the December trial. There were 449 common quarter hours with both outputs and all sensor readings.",
+    "Sturgeon had 512 recorded times, the root 1,056. Their differences from the trial reached 57.49 and 52.95 m³/s respectively at Steamboat."
+  ],
+  "limitations": [
+    "This is a separate publication covering only part of one earlier historical case. The root series cannot be independently identified as DSM2. No issued skill or absolute elevation comparison."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_sutter_publication_20261227/sutter-published-clock-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_sutter_publication_20261227/README.md"
+    },
+    {
+      "label": "Numeric extraction",
+      "path": "tools/validation/bay_sutter_publication_20261227/recover.py"
+    },
+    {
+      "label": "Two sloughs",
+      "path": "tools/validation/bay_sutter_publication_20261227/sloughs.npz"
+    },
+    {
+      "label": "Source receipt",
+      "path": "tools/validation/bay_sutter_publication_20261227/sloughs.json"
+    },
+    {
+      "label": "Matched analysis",
+      "path": "tools/validation/bay_sutter_publication_20261227/published.py"
+    },
+    {
+      "label": "Results",
+      "path": "tools/validation/bay_sutter_publication_20261227/published.json"
+    },
+    {
+      "label": "Offline verification",
+      "path": "tools/validation/bay_sutter_publication_20261227/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep this snapshot separate from the development replay."
+    }
+  ]
+}

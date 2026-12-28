@@ -1,0 +1,67 @@
+{
+  "id": "gridley-solar-transit-20261227",
+  "title": "Can the daily heating pattern improve the Feather travel estimate?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "At 4.5 hours a daily heating wave raised Gridley temperature RMS error from 0.164 to 0.183 °C against yesterday’s change along the reach.",
+  "question": "Does fitting a week of reach heating reduce Gridley errors compared with repeating yesterday’s heating?",
+  "physics": "Carrying the release signal helps. A smooth daily pattern misses timing along the reach.",
+  "prediction": "Both absolute and RMS errors rose at the full travel time.",
+  "decision": "Reject the daily-only substitution.",
+  "method": [
+    "Use the historical Feather thermometers from the prior November 1 through December 3 08 UTC study. Preserve Thermalito’s 4.5-hour travel time. Fit only the 24-hour oscillation, intercept and nuisance slope of observed Gridley minus lagged source temperature on the previous seven days through issue. Carry the already observed release change forward and add only the fitted solar change. No tidal terms in this upstream comparison."
+  ],
+  "measured": [
+    "Compare Gridley targets at 1, 2, 3, 4 and 4.5 hours with holding, carrying the release alone, and repeating the earlier same-hour reach change. Separate day, night and the two periods split on November 17 UTC. Report both MAE and RMS and exact pair counts."
+  ],
+  "results": [
+    "At 4.5 hours a daily heating wave raised Gridley temperature RMS error from 0.164 to 0.183 °C against yesterday’s change along the reach.",
+    "It improved at night but missed more in daytime on the same 1,137 targets."
+  ],
+  "limitations": [
+    "Travel time is assumed. The two chronological groups are from one historical event without verified issue-time receipts or a matched competitor."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_thermometers_20261227/gridley-solar-transit-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_thermometers_20261227/README.md"
+    },
+    {
+      "label": "Feather (py)",
+      "path": "tools/validation/bay_thermometers_20261227/feather.py"
+    },
+    {
+      "label": "Feather (json)",
+      "path": "tools/validation/bay_thermometers_20261227/feather.json"
+    },
+    {
+      "label": "Duration (py)",
+      "path": "tools/validation/bay_thermometers_20261227/duration.py"
+    },
+    {
+      "label": "Verify (py)",
+      "path": "tools/validation/bay_thermometers_20261227/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject the daily-only substitution."
+    }
+  ]
+}

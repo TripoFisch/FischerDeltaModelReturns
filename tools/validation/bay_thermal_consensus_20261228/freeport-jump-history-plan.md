@@ -1,0 +1,14 @@
+# Can the last agreement distinguish a jump from two flat thermometers?
+
+Registered December 28, 2026 UTC before this local test on the dedicated research guest and workstation. Control is Sturgeon 2.1.2 at `511623e1969e0cfd3aa880995c5d1310c82f4379` plus the earlier local watershed repairs, including the local station check, one-issue reader corrected pool accounting, signed wave travel and the complete mean hold. Source and input hashes accompany the results.
+
+Does tracing the previous agreement help during a sustained disagreement when neither reading varies?
+
+Replay each exact paired instant. Compare with prior varying-source warnings. Count selections, unassessed times and disagreements, delays and reversals of sensor order. Check strict receipt support. Test a common physical drop, isolated jump, both jumping, telemetry gap, expiry, missing receipts and future poisoning. Leave unresolved cases unchanged.
+
+Require exact invariance under reversal, no alarm during normal agreement and no change after losing evidence. Require at least three independent episodes and issue-time verification for automatic selection. No production change.
+
+Use only earlier temperature studies and the verified July disagreement between Freeport thermometers as a development example. This is a known event. No inference of the true sensor or cause. No change to stored readings. Compare only water temperatures in °C at the two Freeport sources USGS 11447650 and CDEC FPT for the thermal pair period starting April 1 at 07 UTC and ending December 3 at 08 UTC. Use the 2026 historical samples with the exact paired clock, same thresholds as bay_temperature_pair_20261227, measured first and a separate historical receipt check. Never select a default from a single failure. No external deployments or operational forecast claims. Preserve unscored and adverse cases.
+Apply the earlier weekly overlap and median agreement tests. On a sustained warning at the most recent paired timestamp, trace the same-sign disagreement backwards no more than a day to the most recent agreeing pair. Require that pair within one hour of the start of disagreement, a continuous paired record with no gap over one hour and a unique source within 3 °C of its pre-episode value throughout. Its mate must have a step over 3 °C into the episode. Immediately defer on a new large change at the continuous thermometer or after a day without agreement. This is a continuity check for a co-located pair. A real water front could change both instruments together. Keep it distinct from a rate bound applied to all streams.
+
+No online edits, no change to issued predictions, no opening protected forward tests. Use existing published evidence and local copies only. Record failures and limits. Stop on a mismatch in source, units, timestamps or coverage. No production promotion from a diagnostic or a synthetic check.

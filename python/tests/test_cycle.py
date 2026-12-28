@@ -87,7 +87,7 @@ def test_the_bay_deltas_nightly_and_hourly_cycles_are_as_before(tmp_path):
     assert hourly[1][1].count("--with-reach") == 4  # a reach not run this hour is still published, its latest
 
 
-def test_the_rhine_meuses_cycles_are_as_before(tmp_path):
+def test_rhine_cycles_check_sea_age_before_publishing(tmp_path):
     rdir, d, store = REGIONS / "rhine-meuse", tmp_path, tmp_path / "store" / "fdmr.sqlite"
     network, sea = d / "network" / "rhine-meuse", d / "sea" / "rhine-meuse"
     tool = tmp_path / "copernicusmarine"
@@ -96,6 +96,8 @@ def test_the_rhine_meuses_cycles_are_as_before(tmp_path):
     assert hourly == [
         ("fetch", _m("fdmr_runner.fetch", rdir, store, "--days", 16, "--no-measurements", "--pause", 1)),
         ("network", ["timeout", "600", *_m("fdmr_runner.network_run", rdir, store, network / "published")]),
+        ("sea", ["timeout", "2100", *_m("fdmr_runner.sea", rdir, sea, "--publish", sea / "published",
+                                           "--cmems", str(tool), "--stop-by", ASKED + 30 * 60)]),
         ("publish", _m("fdmr_runner.publish", rdir, store, d / "publish" / "rhine-meuse", "--calibration",
                        d / "calibration" / "rhine-meuse.json", "--with-reach", network / "published" / "latest")),
     ]

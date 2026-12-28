@@ -1,0 +1,87 @@
+{
+  "id": "mallard-november-flow-20261227",
+  "title": "Does the First Mallard flow discrepancy repeat in the earlier storm?",
+  "date": "2026-12-27",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "summary": "Both models disagreed with the discharge sign at 1,151 of 1,328 times. Negating the comparisons reduced that to 177.",
+  "question": "Is the relation between the mapped gauge and channel 489 stable on an earlier independent water simulation?",
+  "physics": "The model balances water across 398. Channel 488 supplied 55.8 percent of modeled inflow from that fork into 489.",
+  "prediction": "The alternative sign is an interpretation test. It does not establish a forecast improvement.",
+  "decision": "Keep the solver direction. Require an independent gauge direction and location check before any sign correction.",
+  "method": [
+    "Use the same November 19 own hydraulic replay and DSM2 reference as the slough study. Clip to the identical post-origin interval and compare channel 489 ends and their mean with available USGS discharge, diagnostics for both sign conventions. Check node 398 with 488 and 490 flows and lateral inputs and compare how much of the return is supplied by 488."
+  ],
+  "measured": [
+    "Score exact quarter hours against observations and issue-time persistence within six hours, separately report missing coverage, flow balance and branch volumes. Use volume continuity to check signs."
+  ],
+  "results": [
+    "Both models disagreed with the discharge sign at 1,151 of 1,328 times. Negating the comparisons reduced that to 177.",
+    "Sturgeon’s original RMS error was 17.38 m³/s, DSM2’s 17.37 and holding steady gave 11.22."
+  ],
+  "limitations": [
+    "A sign mismatch may involve orientation, different cross sections or timing. No station direction is verified here."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_november_20261227/mallard-november-flow-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_november_20261227/README.md"
+    },
+    {
+      "label": "Hydraulic driver",
+      "path": "tools/validation/bay_november_20261227/capture.py"
+    },
+    {
+      "label": "Forcing and network receipt",
+      "path": "tools/validation/bay_november_20261227/hydro.json"
+    },
+    {
+      "label": "Paired reaches",
+      "path": "tools/validation/bay_november_20261227/water.npz"
+    },
+    {
+      "label": "Flow diagnostic",
+      "path": "tools/validation/bay_november_20261227/hydro.py"
+    },
+    {
+      "label": "Common checks",
+      "path": "tools/validation/bay_november_20261227/verify.py"
+    },
+    {
+      "label": "Observation extraction",
+      "path": "tools/validation/bay_november_20261227/gauges.py"
+    },
+    {
+      "label": "Observation checks and last readings",
+      "path": "tools/validation/bay_november_20261227/gauges.json"
+    },
+    {
+      "label": "Marsh calculation",
+      "path": "tools/validation/bay_november_20261227/mallard.py"
+    },
+    {
+      "label": "Balances and observations",
+      "path": "tools/validation/bay_november_20261227/mallard.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep the solver direction. Require an independent gauge direction and location check before any sign correction."
+    }
+  ]
+}

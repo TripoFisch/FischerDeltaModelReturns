@@ -1,0 +1,99 @@
+{
+  "id": "slough-turning-loss-20261227",
+  "title": "How much additional resistance do the bends suggest?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "All 16 channels passed the directed map and length checks. At five widths the equivalent roughness in Miner Slough ranged from 0.03078 to 0.03370, against 0.03000 originally.",
+  "question": "Do locally archived slough lines support a reproducible bend-loss sensitivity at both sampling lengths?",
+  "physics": "A physical energy-loss mechanism constrains the size of the sensitivity. Existing resistance may include some of that loss.",
+  "prediction": "The mapped lines do not measure actual roughness.",
+  "decision": "Use both resolutions as diagnostics and retain the archived geometry.",
+  "method": [
+    "Check every map line against the hydraulic system. Report path length, nominal width, cumulative turn loss, coefficient and relative resistance change. Check a straight channel, rotation, reverse traversal and a right angle against the reference formula. Confirm the starting network differs only in specified roughness."
+  ],
+  "measured": [
+    "Report gaps and halt any case with no supported bends. Keep both resolutions. Never treat mapped width as a measured wetted width or a change in length."
+  ],
+  "results": [
+    "All 16 channels passed the directed map and length checks. At five widths the equivalent roughness in Miner Slough ranged from 0.03078 to 0.03370, against 0.03000 originally.",
+    "At ten widths the range was 0.03038 to 0.03234. The reference-stage approximation increases resistance less than the earlier uniform 25 percent trial."
+  ],
+  "limitations": [
+    "One historical storm, a later map archive and incomplete receipt timing. The original roughness might already include bend losses. This sensitivity needs separate salt and seasonal tests."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_slough_bends_20261227/slough-turning-loss-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_slough_bends_20261227/README.md"
+    },
+    {
+      "label": "Map extraction",
+      "path": "tools/validation/bay_slough_bends_20261227/lines.py"
+    },
+    {
+      "label": "Archived slough paths",
+      "path": "tools/validation/bay_slough_bends_20261227/lines.json"
+    },
+    {
+      "label": "Resistance calculation",
+      "path": "tools/validation/bay_slough_bends_20261227/bends.py"
+    },
+    {
+      "label": "Straight and curved tests",
+      "path": "tools/validation/bay_slough_bends_20261227/test_bends.py"
+    },
+    {
+      "label": "Trial solver",
+      "path": "tools/validation/bay_slough_bends_20261227/solve.py"
+    },
+    {
+      "label": "Comparison",
+      "path": "tools/validation/bay_slough_bends_20261227/turns.py"
+    },
+    {
+      "label": "Scores and loss checks",
+      "path": "tools/validation/bay_slough_bends_20261227/turns.json"
+    },
+    {
+      "label": "Verification",
+      "path": "tools/validation/bay_slough_bends_20261227/verify.py"
+    },
+    {
+      "label": "slough5 water",
+      "path": "tools/validation/bay_slough_bends_20261227/curves-slough5.npz"
+    },
+    {
+      "label": "slough5 receipt and geometry",
+      "path": "tools/validation/bay_slough_bends_20261227/curves-slough5.json"
+    },
+    {
+      "label": "slough10 water",
+      "path": "tools/validation/bay_slough_bends_20261227/curves-slough10.npz"
+    },
+    {
+      "label": "slough10 receipt and geometry",
+      "path": "tools/validation/bay_slough_bends_20261227/curves-slough10.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Use both resolutions as diagnostics and retain the archived geometry."
+    }
+  ]
+}

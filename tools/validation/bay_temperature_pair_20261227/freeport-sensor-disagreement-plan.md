@@ -1,0 +1,13 @@
+# Can paired thermometers flag a stalled water reading?
+
+Registered December 27, 2026 UTC before this local test on the dedicated research guest and workstation. Control is Sturgeon 2.1.2 at `511623e1969e0cfd3aa880995c5d1310c82f4379` plus the earlier local watershed repairs, including the local station check, one-issue reader corrected pool accounting, signed wave travel and the complete mean hold. Source and input hashes accompany the results.
+
+Can a warning recognize persistent sensor disagreement without blaming a specific provider or rejecting real temperature changes?
+
+Apply both ways on the latest common sample only when both latest valid observations have exactly the same timestamp. Require 126 shared occupied hours over the past seven days, typical absolute difference at most 3 °C over that history and difference strictly above 3 °C at the final pair. Distinguish sustained disagreement when the final four hours each contain at least one paired sample and every difference exceeds that limit with the same sign. Report whether exactly one series was constant in that span. Give an explicit unassessed state on stale or missing pairs. No inference about which instrument is accurate. Check every common sample as well as issue starts and count recovery delays.
+
+Keep only a research diagnostic if it identifies the known persistent episode, clears at first agreement, is symmetric under source exchange, rejects gaps and passes synthetic cases of co-occurring abrupt cooling, delayed receipt, missingness, duplicate times, constant peers and a reversal of disagreement. Perturb later observations and confirm issue decisions are unchanged.
+
+Frozen Freeport CDEC FPT and USGS 11447650 water temperatures from bay_thermal_year_20261227 and bay_freeport_heat_20261227. Use April 1 at 07 UTC through December 3 at 08 UTC, 2026. July episode already examined. This is a development case. Do not infer operational availability from measurement times or change any archive. Include the eight fixed starts and all six-hour starts with a full following day from May 15 at 00 UTC. Require 126 occupied hours of primary history during seven days and latest observation at most two hours old. No other source, no new holdout, no external forecast on these issues. Record hashes, missing support and adverse outcomes. No forecast promotion without independent episodes and verifiable receipt times.
+
+No online edits, no change to issued predictions, no opening protected forward tests. Use existing published evidence and local copies only. Record failures and limits. Stop on a mismatch in source, units, timestamps or coverage. No production promotion from a diagnostic or a synthetic check.

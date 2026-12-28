@@ -1,0 +1,71 @@
+{
+  "id": "freeport-jump-history-20261228",
+  "title": "Can the last agreement distinguish a jump from two flat thermometers?",
+  "date": "2026-12-28",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "The rule abstained at all 65 conflicting pairs. The first discrepancy followed a 90-minute gap in paired observations.",
+  "question": "Does tracing the previous agreement help during a sustained disagreement when neither reading varies?",
+  "physics": "Requiring continuous paired measurements prevents attribution when one feed stops.",
+  "prediction": "The rule could not identify the affected feed.",
+  "decision": "Preserve both readings. Check the uninterrupted instrument separately.",
+  "method": [
+    "Replay each exact paired instant. Compare with prior varying-source warnings. Count selections, unassessed times and disagreements, delays and reversals of sensor order. Check strict receipt support. Test a common physical drop, isolated jump, both jumping, telemetry gap, expiry, missing receipts and future poisoning. Leave unresolved cases unchanged."
+  ],
+  "measured": [
+    "Require exact invariance under reversal, no alarm during normal agreement and no change after losing evidence. Require at least three independent episodes and issue-time verification for automatic selection. No production change."
+  ],
+  "results": [
+    "The rule abstained at all 65 conflicting pairs. The first discrepancy followed a 90-minute gap in paired observations.",
+    "Both gauges had been near 21.1 °C. At the next pair CDEC read 6.39 and USGS 21.3. Only USGS had five intervening readings."
+  ],
+  "limitations": [
+    "One known disagreement. No evidence of independent instrumentation or confirmed receipt times."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_thermal_consensus_20261228/freeport-jump-history-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_thermal_consensus_20261228/README.md"
+    },
+    {
+      "label": "Continuity check",
+      "path": "tools/validation/bay_thermal_consensus_20261228/continuity.py"
+    },
+    {
+      "label": "Paired evaluation",
+      "path": "tools/validation/bay_thermal_consensus_20261228/evidence.py"
+    },
+    {
+      "label": "Episode and counts",
+      "path": "tools/validation/bay_thermal_consensus_20261228/evidence.json"
+    },
+    {
+      "label": "Synthetic tests",
+      "path": "tools/validation/bay_thermal_consensus_20261228/test_continuity.py"
+    },
+    {
+      "label": "Reproduction",
+      "path": "tools/validation/bay_thermal_consensus_20261228/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered on December 28 before testing this question."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Results checked on 28 December UTC. Preserve both readings. Check the uninterrupted instrument separately."
+    }
+  ]
+}

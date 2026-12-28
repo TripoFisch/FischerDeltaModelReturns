@@ -1,0 +1,121 @@
+{
+  "id": "mallard-wet-storage-20261228",
+  "title": "Can the tide leave water and salt on the marsh and return them later?",
+  "date": "2026-12-28",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "summary": "Adding connected bank water helped both marsh gauges in one run and hurt both in the other.",
+  "question": "How much connected marsh is available at the two Mallard branches and does filling and draining it help both salinity gauges?",
+  "method": [
+    "Seek finer public topography. Determine usable resolution, datum and flooding connectivity around 489 and 490. Mask levees and unrelated water. Combine uncertainty in terrain level with actual model tide. Try explicitly filling and draining conservative bank storage within the existing water accounting. Keep throughflow unchanged. Avoid double counting wet volume. Compare to neutral storage and the reserve-only repaired solver. Document limitations if surveyed channel bathymetry or datum transformation is missing."
+  ],
+  "measured": [
+    "Compare all matched gauges, both November starts, days three to five and the full lead bands, versus hold and 25-hour mean. Require lower full-window error at both marsh gauges on both starts and no other station over 1 percent worse. Keep tracer error below 1 ppm, verify nonnegative inventories, wet/dry reversibility, no duplicated storage and the original water balance. No promotion without verified bank geometry, tidal connection and datum."
+  ],
+  "results": [
+    "Combined 2 m bathymetry and 1 m bank elevations cover 90% and 96% of the two corridors. At +2 m the connected banks span 25,036 and 54,616 square meters.",
+    "First Mallard error moved from 1.126 to 1.129 and from 1.092 to 1.087. Second Mallard moved from 1.614 to 1.615 and from 1.607 to 1.603 in practical salinity.",
+    "On days three to five, Second improved by 0.004 and 0.005. First changed in opposite directions. Both terrain shifts and the state grid alone also failed the full-window rule."
+  ],
+  "limitations": [
+    "Lidar water is flat. Only bank elevations above 0.5 m contribute. The reach-average curve omits lateral travel time and unverified openings.",
+    "Use the locally repaired historical baseline and the verified matched station arrays from bay_tidal_flux_20261228. September 3, October 3, November 2, 2026 336 h runs use observed future boundary conditions. November 19 is sparse and ends at 332 h. For marsh use only both November reserve cases. Require identical control water and starts before changing anything. Use no future sensor data to choose a parameter or update the state. No matched DSM2 salt forecasts. Preserve protected holdouts and live settings."
+  ],
+  "reproduction": [
+    "Use the frozen plan and field report in tools/validation/bay_fork_pressure_20261228. The scores can be checked from the archived arrays with Python, NumPy and pytest. Mapping dependencies are in receipts.json. The full runs also require the private offline packages and matching compiled solver."
+  ],
+  "physics": "Connected ground grows sharply with tide. The bank can hold and return salt while preserving the original volume.",
+  "prediction": "Both gauges lost to holding the last reading on both starts. The full-window criterion failed.",
+  "decision": "Keep the original forecast. Obtain local water levels and drainage times before coupling marsh storage. Nothing was deployed.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before examining new results."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Completed on the research guest. Keep the original forecast. Obtain local water levels and drainage times before coupling marsh storage."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_fork_pressure_20261228/mallard-wet-storage-plan.md"
+    },
+    {
+      "label": "Field report, sources and reproduction guide",
+      "path": "tools/validation/bay_fork_pressure_20261228/README.md"
+    },
+    {
+      "label": "Inputs and numerical checks",
+      "path": "tools/validation/bay_fork_pressure_20261228/receipts.json"
+    },
+    {
+      "label": "test_fork_pressure.py",
+      "path": "tools/validation/bay_fork_pressure_20261228/test_fork_pressure.py"
+    },
+    {
+      "label": "transport_trials.py",
+      "path": "tools/validation/bay_fork_pressure_20261228/transport_trials.py"
+    },
+    {
+      "label": "terrain.py",
+      "path": "tools/validation/bay_fork_pressure_20261228/terrain.py"
+    },
+    {
+      "label": "make_fields.py",
+      "path": "tools/validation/bay_fork_pressure_20261228/make_fields.py"
+    },
+    {
+      "label": "check_forks.py",
+      "path": "tools/validation/bay_fork_pressure_20261228/check_forks.py"
+    },
+    {
+      "label": "station_table.py",
+      "path": "tools/validation/bay_fork_pressure_20261228/station_table.py"
+    },
+    {
+      "label": "marsh.py",
+      "path": "tools/validation/bay_fork_pressure_20261228/marsh.py"
+    },
+    {
+      "label": "marsh_banks.py",
+      "path": "tools/validation/bay_fork_pressure_20261228/marsh_banks.py"
+    },
+    {
+      "label": "atlas_pressure.py",
+      "path": "tools/validation/bay_fork_pressure_20261228/atlas_pressure.py"
+    },
+    {
+      "label": "Full matched scores, biases and observation counts",
+      "path": "tools/validation/bay_fork_pressure_20261228/scores.json"
+    },
+    {
+      "label": "transport.json",
+      "path": "tools/validation/bay_fork_pressure_20261228/transport.json"
+    },
+    {
+      "label": "Station errors by time ahead",
+      "path": "tools/validation/bay_fork_pressure_20261228/matched.md"
+    },
+    {
+      "label": "marsh-geometry.json",
+      "path": "tools/validation/bay_fork_pressure_20261228/marsh-geometry.json"
+    },
+    {
+      "label": "Holland Cut and the marsh bank masks",
+      "path": "tools/validation/bay_fork_pressure_20261228/salt-paths.png"
+    },
+    {
+      "label": "nov02-marsh.npz",
+      "path": "tools/validation/bay_fork_pressure_20261228/nov02-marsh.npz"
+    },
+    {
+      "label": "nov19-marsh.npz",
+      "path": "tools/validation/bay_fork_pressure_20261228/nov19-marsh.npz"
+    }
+  ]
+}

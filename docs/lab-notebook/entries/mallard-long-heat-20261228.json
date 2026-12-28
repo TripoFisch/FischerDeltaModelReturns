@@ -1,0 +1,67 @@
+{
+  "id": "mallard-long-heat-20261228",
+  "title": "Does the same time horizon work for marsh temperature?",
+  "date": "2026-12-28",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "reject",
+  "summary": "Holding the latest temperature beat all three alternatives overall at both stations.",
+  "question": "Does daily heating and the tidal cycle give better temperature predictions at these two branches than the latest reading?",
+  "physics": "Daily heating and tides alone miss changes in the daily mean.",
+  "prediction": "No trial reduced daily error across both sites.",
+  "decision": "Reject the harmonic temperature substitution. Test the seasonal cooling signal.",
+  "method": [
+    "Repeat the same rolling paired hourly and daily score on water temperature in °C. Use 24 h and 12.4206 h thermal harmonics. Evaluate error separately in each week, days one to fourteen and day 14. Check constant input, missing data and the two analytic oscillations."
+  ],
+  "measured": [
+    "Require lower overall, week-two and day-14 RMS and MAE in each branch, no supported band above a five percent loss, and treat a gain below 0.1 °C as inconclusive. No skill claim without true receipt history."
+  ],
+  "results": [
+    "Holding the latest temperature beat all three alternatives overall at both stations.",
+    "Day-14 daily RMS errors for holding were 2.117 and 1.774 °C. Using the fortnight of tidal and solar history gave 2.776 and 2.469 °C."
+  ],
+  "limitations": [
+    "Overlapping development starts lack historical receipt evidence. Neither the solver nor DSM2 has a matching set of forecasts for these starts."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_mallard_outlook_20261228/mallard-long-heat-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_mallard_outlook_20261228/README.md"
+    },
+    {
+      "label": "Rolling forecasts",
+      "path": "tools/validation/bay_mallard_outlook_20261228/outlook.py"
+    },
+    {
+      "label": "Hourly and daily errors",
+      "path": "tools/validation/bay_mallard_outlook_20261228/outlook.json"
+    },
+    {
+      "label": "Synthetic checks",
+      "path": "tools/validation/bay_mallard_outlook_20261228/test_outlook.py"
+    },
+    {
+      "label": "Verification",
+      "path": "tools/validation/bay_mallard_outlook_20261228/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered on December 28 before testing this question."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Results checked on 28 December UTC. Reject the harmonic temperature substitution. Test the seasonal cooling signal."
+    }
+  ]
+}

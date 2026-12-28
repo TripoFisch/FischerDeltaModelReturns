@@ -1,6 +1,6 @@
 # Working on Sturgeon
 
-Every change needs an experiment in the [lab notebook](docs/lab-notebook/README.md). Group routine implementation and regression checks with the question they test. Give a new question or separately chosen follow-up its own page.
+Every science, model or validation change needs an experiment in the [lab notebook](docs/lab-notebook/README.md). Group routine implementation and regression checks with the question they test. Give a new question or separately chosen follow-up its own page. Keep website-only work such as search visibility, crawler settings and page metadata outside the science notebook.
 
 1. Before inspecting new results, create a dated running record in `docs/lab-notebook/entries/`. Link the frozen question, control, candidates, scope, selection and stop rules, observations, issue-time cutoff, held-out periods and input receipts. Record what can actually be reproduced.
 2. Match competing models at the same site, quantity, issue, target and measured time. Separate actual forecasts from replays, held readings and diagnostic runs. Report missing support, adverse changes and uncertainty alongside gains.

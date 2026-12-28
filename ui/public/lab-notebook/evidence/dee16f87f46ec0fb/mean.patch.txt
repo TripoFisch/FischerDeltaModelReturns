@@ -1,0 +1,117 @@
+diff --git a/python/fdmr_plugins/river_routing/calibration.py b/python/fdmr_plugins/river_routing/calibration.py
+index fd76d476..e4f428b8 100644
+--- a/python/fdmr_plugins/river_routing/calibration.py
++++ b/python/fdmr_plugins/river_routing/calibration.py
+@@ -79,19 +79,21 @@ class TracerEvent:
+ def running_mean(x: Sequence[float | None], w: int) -> list[float | None]:
+     """Centred running mean over w samples; None where fewer than 80% are present."""
+     out: list[float | None] = [None] * len(x)
++    if w < 1:
++        raise ValueError("running mean requires a positive window")
++    # Emit on the last sample of each full window. For even widths, store
++    # the result at the later of the two central samples, as before.
+     h = w // 2
+     s, c = 0.0, 0
+-    # A plain sliding sum over the present values.
+-    vals = [(v if v is not None else 0.0, v is not None) for v in x]
+-    for i in range(min(len(x), w)):
+-        s += vals[i][0]
+-        c += vals[i][1]
+-    for i in range(h, len(x) - (w - h)):
+-        if c >= 0.8 * w:
+-            out[i] = s / c
+-        lo, hi = i - h, i - h + w
+-        s += vals[hi][0] - vals[lo][0]
+-        c += vals[hi][1] - vals[lo][1]
++    for i, value in enumerate(x):
++        if value is not None:
++            s += value
++            c += 1
++        if i >= w and (old := x[i - w]) is not None:
++            s -= old
++            c -= 1
++        if i >= w - 1 and c >= 0.8 * w:
++            out[i - w + 1 + h] = s / c
+     return out
+ 
+ 
+diff --git a/python/fdmr_runner/delta.py b/python/fdmr_runner/delta.py
+index b11d670e..6560186e 100644
+--- a/python/fdmr_runner/delta.py
++++ b/python/fdmr_runner/delta.py
+@@ -157,8 +157,17 @@ def carried_on(store: Store, f: dict, t0: int, n: int, now: int, use_river_forec
+ 
+         fcg = cnrfc_forecast(store, fc, t0, STEP, n, now, t0 + n * STEP, hindcast)
+         if fcg is not None:
+-            g, last = extend(g, fcg, i_now, n, BLEND)
+-            how = f"{'archived ' if hindcast else ''}forecast {fc['point']} to {dss.label(t0 + last * STEP)[0] if last else 'now'}"
++            extended, last = extend(g, fcg, i_now, n, BLEND)
++            if last is not None:
++                g = extended
++                how = f"{'archived ' if hindcast else ''}forecast {fc['point']} to {dss.label(t0 + last * STEP)[0]}"
++    if how == "held" and f.get("average_h"):
++        # Missing forecast hours are not gaps in a tide record. Including
++        # them in centred windows progressively drops one side of the tide
++        # and can freeze a partial-cycle mean for the whole forecast.
++        width = int(f["average_h"] * 3600 / STEP)
++        observed = running_mean(g[: i_now + 1], width)
++        return filled(observed + [None] * (n - len(observed))), f"held at its last {f['average_h']} h mean"
+     if how == "held" and f.get("hold") == "mean_25h":
+         # A tidal signal held at one moment would freeze half a tide: hold its
+         # mean over the last 25 hours instead.
+--- /dev/null
++++ b/python/tests/test_tidal_mean_hold.py
+@@ -0,0 +1,53 @@
++"""A tidal input must never be held at the mean of a truncated tide."""
++
++import math
++
++import pytest
++from fdmr_plugins.river_routing.calibration import running_mean
++from fdmr_runner import delta
++from fdmr_store import Store, Value
++
++
++def test_all_complete_windows_and_only_complete_windows():
++    assert running_mean([1, 2, 3], 3) == [None, 2, None]
++    assert running_mean([1, 2, 3, 4, 5], 4) == [None, None, 2.5, 3.5, None]
++    assert running_mean([1, 2], 3) == [None, None]
++    assert running_mean([1, 2, 3], 1) == [1, 2, 3]
++    assert running_mean([1, 2, None, None, 5], 5) == [None] * 5
++    assert running_mean([1, 2, None, 4, 5], 5) == [None, None, 3, None, None]
++    with pytest.raises(ValueError):
++        running_mean([1], 0)
++
++
++@pytest.mark.parametrize("phase", [0, 12, 25, 51, 74])
++@pytest.mark.parametrize("supply", ["absent", "past_only"])
++def test_unforecast_tide_keeps_last_full_mean(phase, supply):
++    store = Store()
++    now = 1796472000
++    h = delta.STEP
++    record = [
++        Value(now + j * h, 300 + 100 * math.sin((j + phase) * math.tau / 100))
++        for j in range(-299, 1)
++    ]
++    # Including this report would contaminate both the final window and the hold.
++    store.put_values(
++        "usgs", "point", "discharge", "m3/s", record + [Value(now + h, 4000.0)]
++    )
++    if supply == "past_only":
++        store.put_values(
++            "cnrfc", "point", "discharge", "m3/s", [Value(now, 123.0, "2026120512")]
++        )
++    feed = {
++        "source": "usgs",
++        "site": "point",
++        "parameter": "discharge",
++        "average_h": 25,
++        "forecast": {"source": "cnrfc", "point": "point", "group": "example"},
++    }
++    series, how = delta.carried_on(store, feed, now - 299 * h, 500, now, True)
++    assert "held" in how and "25 h" in how
++    assert series == pytest.approx([300.0] * 500)
++    raw = dict(feed)
++    raw.pop("average_h")
++    values, _ = delta.carried_on(store, raw, now - 299 * h, 500, now, False)
++    assert values[-1] == pytest.approx(record[-1].value)

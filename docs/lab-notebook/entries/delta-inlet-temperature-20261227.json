@@ -1,0 +1,75 @@
+{
+  "id": "delta-inlet-temperature-20261227",
+  "title": "How well do we know the water temperature entering the Delta?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "The six inputs averaged 1.145 °C absolute error with cycles against 1.148 for the 25-hour mean and 0.816 for the last reading.",
+  "question": "How close are the six configured temperature inputs to later measurements over the same historical forecast?",
+  "physics": "Starting too warm concealed much of the changing temperature pattern.",
+  "prediction": "Tidal and solar terms alone failed to beat holding the last reading.",
+  "decision": "Test a start anchored at the latest reading.",
+  "method": [
+    "Take all six temperature.water entries in the local Bay dsm2.toml. Compare the runner's carried_on 25-hour mean and last measurement with a bounded M2 plus solar cycle on each observed station. Fit an intercept, linear trend and these two cycles over the previous 168 hours, retain only the cycles on top of the existing 25-hour hold. Freeze inputs at issue."
+  ],
+  "measured": [
+    "Report coverage, station-level °C errors and signed bias on actual clocks. Summarize MAE and RMS with equal weight per site. Compare lead days 1–2, 3–5, 6–10, 11–14. Never count interpolated readings as later truth."
+  ],
+  "results": [
+    "The six inputs averaged 1.145 °C absolute error with cycles against 1.148 for the 25-hour mean and 0.816 for the last reading.",
+    "There were 5,653 matching temperatures. At the Mokelumne input the original estimate missed by 1.59 °C."
+  ],
+  "limitations": [
+    "Only one historical event, with revised observations, overlapping starts and no matched competing forecast. Availability by issue time is unverified."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_section_20261227/delta-inlet-temperature-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_section_20261227/README.md"
+    },
+    {
+      "label": "Habitat (py)",
+      "path": "tools/validation/bay_section_20261227/habitat.py"
+    },
+    {
+      "label": "Habitat (json)",
+      "path": "tools/validation/bay_section_20261227/habitat.json"
+    },
+    {
+      "label": "Section Inputs (json)",
+      "path": "tools/validation/bay_section_20261227/section-inputs.json"
+    },
+    {
+      "label": "Section Inputs (npz)",
+      "path": "tools/validation/bay_section_20261227/section-inputs.npz"
+    },
+    {
+      "label": "Sources (py)",
+      "path": "tools/validation/bay_section_20261227/sources.py"
+    },
+    {
+      "label": "Verify (py)",
+      "path": "tools/validation/bay_section_20261227/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Test a start anchored at the latest reading."
+    }
+  ]
+}

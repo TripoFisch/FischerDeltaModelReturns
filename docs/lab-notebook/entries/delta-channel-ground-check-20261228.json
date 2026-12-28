@@ -1,0 +1,81 @@
+{
+  "id": "delta-channel-ground-check-20261228",
+  "title": "What shape are the actual channels at the weak Delta gauges?",
+  "date": "2026-12-28",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "summary": "Two salt gauges sit on S-bends. At Victoria a single model link represents two canals. The Emmaton bed follows the model trace where the display polygon is missing.",
+  "question": "Do measured banks, channel curvature and cross sections support treating these as simple single channels?",
+  "method": [
+    "Inspect mapped banks, existing directed traces where available, physical aerial or government mapping, gauge locations and DWR cross-section profiles. Focus on Bacon Island, Highway 4, Victoria Canal, Middle River, Emmaton, Holland Cut and First and Second Mallard, with Collinsville and Port Chicago as successful comparisons. Check reach length, nearby branches, tidal depth variation and available cross-section geometry. Separate real mapping, solver data and uncertainty. Document data provenance, dates and limits. Rebuild the repaired historical water fields for subsequent tests and require exact water hashes."
+  ],
+  "measured": [
+    "Do not change paths from the map alone. Use direct geometry or label missing support. Choose a local physical model only where the geometry supports the mechanism. Do not infer actual velocities, sensor depths or a surveyed thalweg from imagery."
+  ],
+  "results": [
+    "Bacon Island and Highway 4 each reverse direction between successive turns. First and Second Mallard have multiple sharp turns and narrow channels.",
+    "At Emmaton all 20 axis points sampled below 0 m NAVD88. None fell inside the regional display polygon. At Victoria 4 of 20 fell inside that polygon.",
+    "The Collinsville trace doubles back despite an open estuary. Exclude that apparent turn from local bend forcing."
+  ],
+  "limitations": [
+    "Ten-metre terrain can miss narrow channels and gaps. Reference planes at 0 and 1 m are assumptions. Mapped water is display evidence.",
+    "Maps show physical context. They cannot establish measured flow, salinity or model skill."
+  ],
+  "reproduction": [
+    "Use the frozen plan and field report in tools/validation/bay_channel_shapes_20261228. The scores can be checked from the archived arrays with Python, NumPy and pytest. Mapping dependencies are in receipts.json. The full runs also require the private offline packages and matching compiled solver."
+  ],
+  "physics": "Bed sections support distinct transport paths in the broader rivers. A station coordinate can describe the bank or the facility.",
+  "prediction": "The four repaired water fields reproduced their archived digests. This is a geometry check.",
+  "decision": "Use the surveyed shapes to choose trials and keep existing water paths. Nothing was deployed.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before examining new results."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Completed on the research guest. Use the surveyed shapes to choose trials and keep existing water paths."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_channel_shapes_20261228/delta-channel-ground-check-plan.md"
+    },
+    {
+      "label": "Field report, sources and reproduction guide",
+      "path": "tools/validation/bay_channel_shapes_20261228/README.md"
+    },
+    {
+      "label": "Inputs and numerical checks",
+      "path": "tools/validation/bay_channel_shapes_20261228/receipts.json"
+    },
+    {
+      "label": "test_channel_shapes.py",
+      "path": "tools/validation/bay_channel_shapes_20261228/test_channel_shapes.py"
+    },
+    {
+      "label": "survey.py",
+      "path": "tools/validation/bay_channel_shapes_20261228/survey.py"
+    },
+    {
+      "label": "atlas.py",
+      "path": "tools/validation/bay_channel_shapes_20261228/atlas.py"
+    },
+    {
+      "label": "rebuild.py",
+      "path": "tools/validation/bay_channel_shapes_20261228/rebuild.py"
+    },
+    {
+      "label": "Ten Delta reaches on the California terrain grid",
+      "path": "tools/validation/bay_channel_shapes_20261228/channel-atlas.png"
+    },
+    {
+      "label": "sections.json",
+      "path": "tools/validation/bay_channel_shapes_20261228/sections.json"
+    }
+  ]
+}

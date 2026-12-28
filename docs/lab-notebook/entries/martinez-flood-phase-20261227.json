@@ -1,0 +1,87 @@
+{
+  "id": "martinez-flood-phase-20261227",
+  "title": "Which side of the tide carries the conductivity error?",
+  "date": "2026-12-27",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "summary": "Incoming flow sampled water 1,867 µS/cm fresher than the mean measured over time. This effect persisted in the second week.",
+  "question": "Is the sea measurement itself lower during the model’s incoming water, and is the relationship stable through time?",
+  "physics": "Water weighting and time weighting give different concentrations. The strongest incoming currents coincide with relatively fresh readings.",
+  "prediction": "A better signal at one meter can still deliver too little salt to the modeled reach.",
+  "decision": "Test how much deep water actually enters before changing the coastal input.",
+  "method": [
+    "Split original reading times at MRZ by modeled incoming and outgoing boundary flux. Compare measured incoming and outgoing conductivity, time mean, water-weighted mean, phase of peaks, covariance and the fraction of incoming volume covered. Repeat for original, two-component, four-component and diagnostic inventory branches. Use the independent stage exchange calculation. Also compare pre-issue readings with modeled flow over the preceding seven days."
+  ],
+  "measured": [
+    "Use exact input timestamps for point comparisons and integrated five-minute values for boundary loads. Report coverage and grouped mean, bias, RMSE and covariance at measured times. Compare the first 72 hours with the second week. Explain missing inputs and distinguish observations at a single station from cross-section transport. Do not tune a shift or new forecast constant."
+  ],
+  "results": [
+    "Incoming flow sampled water 1,867 µS/cm fresher than the mean measured over time. This effect persisted in the second week.",
+    "On 148 incoming hours the four-frequency model reduced RMS error from 4,189 to 1,917. The inland forecasts nevertheless lost accuracy."
+  ],
+  "limitations": [
+    "The modeled direction is not independently measured. Available readings covered 93.5% of incoming flow on the hourly grid."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_flood_20261227/martinez-flood-phase-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_flood_20261227/README.md"
+    },
+    {
+      "label": "Inflow (py)",
+      "path": "tools/validation/bay_flood_20261227/inflow.py"
+    },
+    {
+      "label": "Inflow (json)",
+      "path": "tools/validation/bay_flood_20261227/inflow.json"
+    },
+    {
+      "label": "Four (py)",
+      "path": "tools/validation/bay_flood_20261227/four.py"
+    },
+    {
+      "label": "Verify (py)",
+      "path": "tools/validation/bay_flood_20261227/verify.py"
+    },
+    {
+      "label": "Mrz Resolved (npz)",
+      "path": "tools/validation/bay_flood_20261227/mrz-resolved.npz"
+    },
+    {
+      "label": "Mrz Resolved (json)",
+      "path": "tools/validation/bay_flood_20261227/mrz-resolved.json"
+    },
+    {
+      "label": "Mrz Fixed (npz)",
+      "path": "tools/validation/bay_flood_20261227/mrz-fixed.npz"
+    },
+    {
+      "label": "Mrz Fixed (json)",
+      "path": "tools/validation/bay_flood_20261227/mrz-fixed.json"
+    },
+    {
+      "label": "Seasons (py)",
+      "path": "tools/validation/bay_flood_20261227/seasons.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Test how much deep water actually enters before changing the coastal input."
+    }
+  ]
+}

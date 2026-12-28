@@ -246,6 +246,8 @@ export interface FloodLand {
 
 /** A river reach (`geometry/<reach>.json`, dims 1). */
 export interface LineGeometry {
+  /** Published reach id. Legacy geometry may only supply the coordinates. */
+  reach?: string;
   /** `width_m`: the water's surface width there; `fickian_m`: how far below a release Fischer's dispersion holds. */
   elements: { start_m: number; end_m: number; width_m?: number; fickian_m?: number }[];
   /** One polyline per element, (lon, lat), upstream to downstream. */

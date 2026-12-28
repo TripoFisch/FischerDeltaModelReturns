@@ -7,6 +7,8 @@ import math
 import shutil
 from pathlib import Path
 
+import tomllib
+
 
 def validate(data: dict) -> None:
     if data.get("schema") != 1 or data.get("scope") != "display-only":
@@ -82,6 +84,22 @@ def publish(region_dir: Path, cycle_dir: Path, index: dict) -> None:
     # the asset above, and refuse a missing mask target in live or mixed cycles.
     if index.get("hindcast") and masked.isdisjoint(declared):
         return
+    if not masked <= declared and (region_dir / "region.toml").is_file():
+        # The Bay–Delta asset covers both the routed rivers and the externally
+        # supplied meshes. River-only replays and cycles awaiting a mesh can
+        # use the same banks. Check against the full registry before subsetting
+        # so a misspelled reach can never silently disappear.
+        config = tomllib.loads((region_dir / "region.toml").read_text(encoding="utf8"))
+        known = {r["id"] for r in config["reaches"]}
+        rivers = {r["id"] for r in config["reaches"] if r["kind"] == "river-routing"}
+        if masked <= known and declared <= known and rivers & declared & masked and rivers <= masked:
+            data["reaches"] = [r for r in data["reaches"] if r in declared]
+            data["unmodelled_connections"] = [
+                c for c in data.get("unmodelled_connections", []) if c["reach"] in declared
+            ]
+            (cycle_dir / "display_water.json").write_text(json.dumps(data, separators=(",", ":")), encoding="utf8")
+            index["display_water"] = "display_water.json"
+            return
     if not masked <= declared:
         raise ValueError("display water names a reach absent from this cycle")
     shutil.copyfile(source, Path(cycle_dir) / "display_water.json")

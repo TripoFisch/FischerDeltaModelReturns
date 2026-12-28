@@ -1,0 +1,75 @@
+{
+  "id": "feather-storage-budget-20261227",
+  "title": "Does splitting the branches preserve the combined water balance?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "summary": "The two separate paths agreed with the four-state junction within 5 × 10⁻¹³ m³/s at both tested time steps.",
+  "question": "Can we compute the two paths independently without adding flow twice through the common lower river?",
+  "physics": "Independent integration verified signed linear superposition through the two common downstream reaches.",
+  "prediction": "The synthetic calculation tests water accounting only.",
+  "decision": "Keep the conservation and missing-data controls.",
+  "method": [
+    "Compare both branches individually with an independent four-state network driven by the same signed, staggered triangular inputs. Use a linear ODE with both upstream storages feeding the third which then feeds the fourth. Check the solution and signed volume remaining in storage on a second implementation, both at a partial time and after recession. Include equal K, different K, step sizes 300 and 900 s, a missing pre-issue knot and an after-issue sentinel."
+  ],
+  "measured": [
+    "Require discharge agreement to 1e-6 m³/s, maximum historical exterior residual below 0.001 m³ per interval and relative integrated synthetic closure to 1e-8. Require a reset through missing support, no use of later measurements, and no claim of actual measured storage."
+  ],
+  "results": [
+    "The two separate paths agreed with the four-state junction within 5 × 10⁻¹³ m³/s at both tested time steps.",
+    "The net 13,500 m³ pulse closed including water left in storage. No historical interval exceeded 3.44 × 10⁻⁹ m³ of imbalance. One missing knot required a restart. Future observation changes left predictions identical."
+  ],
+  "limitations": [
+    "Unknown real water exchanges are outside this check."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_feather_storage_20261227/feather-storage-budget-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_feather_storage_20261227/README.md"
+    },
+    {
+      "label": "Independent junction integration",
+      "path": "tools/validation/bay_feather_storage_20261227/budget.py"
+    },
+    {
+      "label": "Synthetic residuals",
+      "path": "tools/validation/bay_feather_storage_20261227/budget.json"
+    },
+    {
+      "label": "Lag and storage calculations",
+      "path": "tools/validation/bay_feather_storage_20261227/routing.py"
+    },
+    {
+      "label": "Matched comparison",
+      "path": "tools/validation/bay_feather_storage_20261227/matched.py"
+    },
+    {
+      "label": "Scores and receipts",
+      "path": "tools/validation/bay_feather_storage_20261227/matched.json"
+    },
+    {
+      "label": "Reproduction checks",
+      "path": "tools/validation/bay_feather_storage_20261227/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep the conservation and missing-data controls."
+    }
+  ]
+}

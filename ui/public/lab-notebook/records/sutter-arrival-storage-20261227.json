@@ -1,0 +1,69 @@
+{
+  "id": "sutter-arrival-storage-20261227",
+  "title": "Does the altered inflow still close the balance at the river split?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "summary": "All three runs preserved the sampled pre-issue state and passed the local water balance checks.",
+  "question": "Do these hydrographs preserve the local water budget and the upstream initialization?",
+  "physics": "The midpoint control volume closes below the declared thresholds while inflow differs after issue.",
+  "prediction": "Local closure establishes numerical consistency, with no independent skill inference.",
+  "decision": "Keep the balance and time-alignment checks for subsequent trials.",
+  "method": [
+    "Recompute the midpoint control volume from half the four end channels and all channels 415–420. Sum all external contributions at nodes 335–341. Match original step-mean transport and compare every retained pre-issue discharge, volume and lateral at five-minute steps."
+  ],
+  "measured": [
+    "Require identical pre-issue samples, nonnegative channel storage and flow-boundary volume integrated with the solver weighting. Require storage residual below 0.01 m³/s RMS and 1 m³/s peak. Distinguish local consistency from a basin-wide mass budget."
+  ],
+  "results": [
+    "All three runs preserved the sampled pre-issue state and passed the local water balance checks.",
+    "Relative to original forcing, Verona removed 115.22 million m³, Verona plus Fair Oaks removed 115.98 million and the full route removed 85.36 million. Storage residuals were 0.00726 to 0.00744 m³/s RMS and stayed below 0.452 at peak.",
+    "All 2,065 saved times through issue matched for flows, stored water and laterals. All saved channel volumes stayed positive."
+  ],
+  "limitations": [
+    "One previously studied storm with revised observations. Altering upstream flow breaks the equal-input comparison to DSM2. This test cannot demonstrate an issued forecast win.",
+    "The check covers only the river fork."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_inlet_20261227/sutter-arrival-storage-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_inlet_20261227/README.md"
+    },
+    {
+      "label": "Hydraulic replay",
+      "path": "tools/validation/bay_inlet_20261227/solve.py"
+    },
+    {
+      "label": "Measures and balances",
+      "path": "tools/validation/bay_inlet_20261227/response.py"
+    },
+    {
+      "label": "Full scores",
+      "path": "tools/validation/bay_inlet_20261227/response.json"
+    },
+    {
+      "label": "Offline checks",
+      "path": "tools/validation/bay_inlet_20261227/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep the balance and time-alignment checks for subsequent trials."
+    }
+  ]
+}

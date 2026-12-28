@@ -1,0 +1,71 @@
+{
+  "id": "gridley-temperature-transit-20261227",
+  "title": "Can upstream water temperature anticipate changes at Gridley?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "summary": "Carrying the already observed upstream change reduced 4.5-hour Gridley temperature error from 0.452 to 0.252 °C on 1,409 matched pairs.",
+  "question": "How much of the next few hours of temperature change at Gridley can be detected at Thermalito during the archived November period?",
+  "physics": "The observed temperature signal is consistent with travel slower than a discharge wave. The 4.5-hour delay is approximate.",
+  "prediction": "A short historical projection with revised observations. We cannot confirm when each measurement arrived.",
+  "decision": "Keep this as a diagnostic for the river heating model. Require independent flow conditions and receipt times before use.",
+  "method": [
+    "Use only previously collected historical CDEC FTA, FOW and GRL water temperatures through December 3 08 UTC, November 1 onward. A provisional 4.5-hour transport delay follows from the earlier three-hour release wave time and the model’s 1.5 wave-to-water speed ratio. Compare the last local reading, the local reading 24 hours before target, and carrying the observed release temperature change to the station. For 1, 2, 3, 4 and 4.5 hours use the change in release temperature between issue minus 4.5 hours and target minus 4.5 hours. Check exact half-hour matches only. If only hourly observations are supported, use the longer five-hour travel bracket on the same five leads rounded to the hour. Never use a release measured after the origin."
+  ],
+  "measured": [
+    "Report gauge coverage and ranges, hourly bias and RMS, day and night in fixed UTC blocks and skill on November 1–16 and November 17 through December 3. Also show baseline diurnal temperatures at the intermediate site. Keep all usable observations, name any missing sensor or truncation. No extrapolation across a gap."
+  ],
+  "results": [
+    "Carrying the already observed upstream change reduced 4.5-hour Gridley temperature error from 0.452 to 0.252 °C on 1,409 matched pairs.",
+    "All five leads improved in both chronological groups. The night result improved more than the day result."
+  ],
+  "limitations": [
+    "Overlapping targets, one November period, incomplete weather evidence. Temperature is just one part of fish habitat."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_seasons_20261227/gridley-temperature-transit-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_seasons_20261227/README.md"
+    },
+    {
+      "label": "Offline verification",
+      "path": "tools/validation/bay_seasons_20261227/verify.py"
+    },
+    {
+      "label": "Historical gauge extraction",
+      "path": "tools/validation/bay_seasons_20261227/temperature_source.py"
+    },
+    {
+      "label": "Feather temperatures",
+      "path": "tools/validation/bay_seasons_20261227/thermometers.csv"
+    },
+    {
+      "label": "Advection check",
+      "path": "tools/validation/bay_seasons_20261227/temperatures.py"
+    },
+    {
+      "label": "All leads",
+      "path": "tools/validation/bay_seasons_20261227/temperatures.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep this as a diagnostic for the river heating model. Require independent flow conditions and receipt times before use."
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "id": "slough-connector-tide-20261227",
+  "title": "Where does the lower Sutter tidal flow go?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "At the lower fork the connector to Steamboat contributed 58.6 percent of the projected Sutter flow tide. Miner Slough contributed 114 percent, with offsetting storage and branch terms.",
+  "question": "Does most of the tide entering Sutter reach the Steamboat junction through 382?",
+  "physics": "The two branches provide substantial and partially opposing tidal pathways.",
+  "prediction": "Both models show excessive Sutter amplitude and similar flow errors.",
+  "decision": "Check resistance derived from the mapped paths. Leave exchange unchanged.",
+  "method": [
+    "Extend the 379 to 380 to 381 budget through the next junction at 302 and into 382. Account for every other channel and lateral flow at both 301 and 302, plus storage along the intervening reaches. Orient positive out of the upstream end of the volume. Also compare the opposing projections of the two ends of 382 relative to Sutter and Steamboat on their respective measured quarter hours. Report full-period and weekly contributions from both models."
+  ],
+  "measured": [
+    "Require peak below 1 m³/s, RMS below 0.01 m³/s on every five-minute interval as an aggregate RMS check and signed projection sum within one percent including residual. A majority requires over half of the inlet tide in both models and both weeks. Report observed flow and amplitude errors at the two entrances using unchanged controls."
+  ],
+  "results": [
+    "At the lower fork the connector to Steamboat contributed 58.6 percent of the projected Sutter flow tide. Miner Slough contributed 114 percent, with offsetting storage and branch terms.",
+    "Both paths contributed over half in each week in both models. The connector opposed Steamboat's tide by 61.2 percent. Budget RMS errors were below 0.0011 m³/s."
+  ],
+  "limitations": [
+    "The model supplies branch directions and water levels. Independent measurements are available only at selected gauges. One historical development case cannot establish future performance."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_slough_energy_20261227/slough-connector-tide-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_slough_energy_20261227/README.md"
+    },
+    {
+      "label": "Endpoint and survey capture",
+      "path": "tools/validation/bay_slough_energy_20261227/capture_heads.py"
+    },
+    {
+      "label": "Water fields",
+      "path": "tools/validation/bay_slough_energy_20261227/heads.npz"
+    },
+    {
+      "label": "Surveys and receipt",
+      "path": "tools/validation/bay_slough_energy_20261227/heads.json"
+    },
+    {
+      "label": "Area reconstruction",
+      "path": "tools/validation/bay_slough_energy_20261227/reach.py"
+    },
+    {
+      "label": "Offline verification",
+      "path": "tools/validation/bay_slough_energy_20261227/verify.py"
+    },
+    {
+      "label": "Fork budget",
+      "path": "tools/validation/bay_slough_energy_20261227/bridge.py"
+    },
+    {
+      "label": "All projections",
+      "path": "tools/validation/bay_slough_energy_20261227/bridge.json"
+    },
+    {
+      "label": "Gauge scores",
+      "path": "tools/validation/bay_slough_prism_20261227/sample.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Check resistance derived from the mapped paths. Leave exchange unchanged."
+    }
+  ]
+}

@@ -117,3 +117,42 @@ test("network bank placement preserves particle counts, fractions and concentrat
   assert.equal(output.pollutant.features[1].properties.c, Math.log10(70));
   assert.deepEqual(frame, before);
 });
+
+test("river dots respect the connected bank, missing support and tracer chainage", () => {
+  const draw = drawFunction();
+  const river = { geometry: { reach: "river" }, halfWidth: () => 1,
+    place: (x: number, y = 0, width = 0) => [x, width * y] };
+  const mask = water([[rect(0, -0.1, 0.5, 0.1)], [rect(0, 0.4, 0.5, 0.9)]]);
+  mask.reaches.add("river");
+  const f = { particleX: [0.1, 0.7], particleLateral: [0.8, 0.2], particleSpeed: [1, 1],
+    parcelX: [0.7], parcelConcentration: [0.01], certainty: 1, layer: "plain", networks: [], lines: [], meshes: [] };
+  const before = structuredClone(f), points: Point[] = [], tracers: Point[] = [];
+  const sink = { beginFrame() {}, endFrame() {},
+    pushFlow(x: number, y: number) { points.push([x, y]); },
+    pushParcel(x: number, y: number) { tracers.push([x, y]); } };
+  assert.deepEqual(draw({}, river, f, [], [], new Map(), mask, false, sink), { omitted: 1, unmatchedParcels: 1 });
+  assert.equal(points.length, 1);
+  assert.ok(Math.abs(points[0][1] - 0.08) < 1e-8);
+  assert.deepEqual(tracers, [[0.7, -1]]);
+  assert.equal(draw({}, river, f, [], [], new Map(), undefined, true, sink).omitted, 2);
+  assert.equal(points.length, 1);
+  assert.deepEqual(tracers[1], tracers[0]);
+  assert.deepEqual(f, before);
+});
+
+test("a stream crossing needs a single continuous nearby course and no intervening bank", () => {
+  const m = 1 / 111195;
+  const check = (streams: Point[][], barrier = false) => {
+    const polygons = [[rect(1, 1, 1.5, 1.5)]];
+    if (barrier) polygons.push([rect(-10*m, 3*m, 10*m, 5*m)]);
+    const mask = new DisplayWater({ ...water(polygons).file, waterway_lines: streams });
+    return mask.streamCrossing([0,0], [0,-40*m], [0,40*m]);
+  };
+  const near: Point[] = [[-15*m, 11*m], [15*m, 11*m]];
+  assert.ok(Math.abs(check([near])![1] / m - 11) < 1e-8);
+  assert.equal(check([near], true), null);
+  assert.equal(check([near, [[-20*m,-15*m],[20*m,-15*m]]]), null);
+  assert.equal(check([[[-20*m,30*m],[20*m,30*m]]]), null);
+  assert.equal(check([[[-2*m,11*m],[20*m,11*m]]]), null);
+  assert.equal(check([[[-9*m,-10*m],[9*m,30*m]]]), null);
+});

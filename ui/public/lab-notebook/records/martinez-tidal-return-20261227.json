@@ -1,0 +1,91 @@
+{
+  "id": "martinez-tidal-return-20261227",
+  "title": "Return the missing tide to the Martinez salt input",
+  "date": "2026-12-27",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "summary": "Repeating the previous lunar day raised Martinez RMS error from 4,166 to 4,770 µS/cm and inland daily error from 747.5 to 830.9.",
+  "question": "Does repeating the last lunar day of the salt signal improve water quality inland as well as at Martinez?",
+  "physics": "Repeating a concentration pattern changes its alignment with incoming water. The budget verified the lower incoming load.",
+  "prediction": "Both the boundary and withheld station criteria failed.",
+  "decision": "Reject simple tide repetition for the sea input.",
+  "method": [
+    "November 19, 2026 at 12 UTC. Keep the original 553-channel control, all flows and all analysis settings. Change only incoming conductivity at node 361 after origin. Cycle the last 24 hours 50 minutes of the pre-issue, hourly-held boundary values on the five-minute solver clock. Preserve the last tidal-day mean by repeating whole samples without a fitted offset or multiplier."
+  ],
+  "measured": [
+    "Test against MRZ at exact matching times and against all 58 eligible withheld station-day means through the end of the archived 332 hours. Compare initialization, free branch and persistence. Score MAE, RMSE, signed bias, lead bands 1–2, 3–5, 6–10, 11–14, day 14, and station regressions. Count flood exchange and incoming salt load separately. Require unaccounted salt below one part per million. Disclose partial coverage."
+  ],
+  "results": [
+    "Repeating the previous lunar day raised Martinez RMS error from 4,166 to 4,770 µS/cm and inland daily error from 747.5 to 830.9.",
+    "The mean input rose slightly, but the concentration weighted by incoming water fell from 23,376 to 20,565. Port Chicago error rose 58%."
+  ],
+  "limitations": [
+    "One sparse historical event, 58 measured station-days and a partial final day. Uncertain issue-time revisions."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_martinez_20261227/martinez-tidal-return-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_martinez_20261227/README.md"
+    },
+    {
+      "label": "Sea (py)",
+      "path": "tools/validation/bay_martinez_20261227/sea.py"
+    },
+    {
+      "label": "Carry (py)",
+      "path": "tools/validation/bay_martinez_20261227/carry.py"
+    },
+    {
+      "label": "Carry (json)",
+      "path": "tools/validation/bay_martinez_20261227/carry.json"
+    },
+    {
+      "label": "Verify (py)",
+      "path": "tools/validation/bay_martinez_20261227/verify.py"
+    },
+    {
+      "label": "Repeat (json)",
+      "path": "tools/validation/bay_martinez_20261227/repeat.json"
+    },
+    {
+      "label": "Repeat (npz)",
+      "path": "tools/validation/bay_martinez_20261227/repeat.npz"
+    },
+    {
+      "label": "Harmonic (json)",
+      "path": "tools/validation/bay_martinez_20261227/harmonic.json"
+    },
+    {
+      "label": "Harmonic (npz)",
+      "path": "tools/validation/bay_martinez_20261227/harmonic.npz"
+    },
+    {
+      "label": "Observed (json)",
+      "path": "tools/validation/bay_martinez_20261227/observed.json"
+    },
+    {
+      "label": "Observed (npz)",
+      "path": "tools/validation/bay_martinez_20261227/observed.npz"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject simple tide repetition for the sea input."
+    }
+  ]
+}

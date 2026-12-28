@@ -11,6 +11,11 @@
   const unit = $derived(flow ? "m³/s" : "cm");
   const formatter = new Intl.DateTimeFormat("en-GB", {day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"UTC"});
   const date = (t: number) => formatter.format(t*1000);
+  const day = (t: number) => new Date(t * 1000).toISOString().slice(0, 10);
+  const span = (a: number, b: number) => a === b ? date(a) : date(a) + " – " + date(b);
+  const days = $derived((report?.stations ?? []).flatMap(s =>
+    (s.scores[lead]?.daily ?? []).map(d => ({ station: s, ...d }))
+  ).sort((a,b) => b.day - a.day));
   const amount = (x: number) => x.toLocaleString("en-US",{maximumFractionDigits:flow ? 0 : 2});
 </script>
 
@@ -34,6 +39,29 @@
       <p class="notice">An earlier forecast saved values every 14 minutes under a 15-minute label. We reconstructed the times from its solver records and estimated the values between samples. This check covers the first six hours and stays separate from the corrected forecasts.</p>
     {:else if lead === "next_day"}
       <p>Only completed UTC days count. The forecast had to be public on the previous calendar day.</p>
+    {/if}
+    {#if days.length}
+      <details>
+        <summary>Daily errors by gauge · {new Set(days.map(d => d.day)).size} measured days</summary>
+        <p>Each row groups readings by the day they were measured in UTC. Smaller errors are better. A positive bias means the forecast was too high. Partial days touch the edge of the scoring window. Missing hours never count as matches.</p>
+        <div class="scroll">
+          <table aria-label="Daily forecast errors">
+            <thead><tr><th>Measured day</th><th>Gauge and role</th><th>Forecasts issued (UTC)</th><th>Readings (UTC)</th><th>Pairs</th><th>Error ({unit})</th><th>Bias ({unit})</th></tr></thead>
+            <tbody>
+              {#each days as d}
+                <tr>
+                  <td>{day(d.day)}{d.partial ? " · partial" : ""}</td>
+                  <td>{d.station.name}<br/><span>{d.station.role === "regional" ? "regional comparison" : d.station.role}{d.station.measure === "change" ? " · hourly change" : ""}</span></td>
+                  <td>{span(d.first_issue, d.last_issue)}</td><td>{span(d.first_target, d.last_target)}</td>
+                  <td>{d.n}</td><td>{amount(d.rmse)}</td><td>{amount(d.bias)}</td>
+                </tr>
+              {/each}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    {:else if lead !== "recovered" && report.stations.some(s => s.scores[lead])}
+      <p class="muted">This saved report has totals only. Daily errors need the original forecasts and matching readings.</p>
     {/if}
     {#if report.stations.some(s => s.scores[lead])}
       <div class="scroll">

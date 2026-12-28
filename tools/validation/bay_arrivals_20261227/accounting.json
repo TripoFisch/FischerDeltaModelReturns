@@ -1,0 +1,63 @@
+{
+  "tests": [
+    {
+      "step": 300.0,
+      "lag": 2175.0,
+      "offset": 105.0,
+      "integrated": 2151.5625,
+      "uniform": 2118.75,
+      "expected": 2151.5625,
+      "terminal_flow": 0.125,
+      "truncated": true
+    },
+    {
+      "step": 900.0,
+      "lag": 6975.0,
+      "offset": 1215.0,
+      "integrated": 5400.0,
+      "uniform": 5399.999999999999,
+      "expected": 5400.0,
+      "terminal_flow": 2.0,
+      "in_transit_change_m3": 900.0
+    },
+    {
+      "step": 1800.0,
+      "lag": 14850.0,
+      "offset": 4230.0,
+      "integrated": 10800.0,
+      "uniform": 10800.0,
+      "expected": 10800.0,
+      "terminal_flow": 2.0,
+      "in_transit_change_m3": 1800.0
+    },
+    {
+      "step": 300.0,
+      "lag": 2475.0,
+      "offset": 105.0,
+      "integrated": 1800.0,
+      "uniform": 1800.0,
+      "expected": 1800.0,
+      "terminal_flow": 2.0,
+      "in_transit_change_m3": 300.0
+    }
+  ],
+  "network": {
+    "11377100": {
+      "net": 5400.0,
+      "upstream": 7200.0,
+      "side": -1800.0
+    },
+    "11389500": {
+      "net": 5400.0,
+      "upstream": 7200.0,
+      "side": -1800.0
+    },
+    "11390500": {
+      "net": 5400.0,
+      "upstream": 7200.0,
+      "side": -1800.0
+    }
+  },
+  "gap_check": true,
+  "sha256": "5e939422e1629511337f9e55ddcc5074a1a61ca36ddaf7634268251ce709b537"
+}

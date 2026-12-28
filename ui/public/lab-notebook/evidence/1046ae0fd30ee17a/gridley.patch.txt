@@ -1,0 +1,145 @@
+diff --git a/python/fdmr_runner/ledger.py b/python/fdmr_runner/ledger.py
+index 174560cb..6b89f901 100644
+--- a/python/fdmr_runner/ledger.py
++++ b/python/fdmr_runner/ledger.py
+@@ -164,6 +164,32 @@ def stamp(t: str | int) -> int:
+ # --- Check points --------------------------------------------------------------------------
+ 
+ 
++def _station_element(gauge, overlay, geometry) -> int | None:
++    """Find the observed station on this issue's river, independent of its survey.
++
++    An explicit station check may never quietly revert to the survey position.
++    Require one matching source and site and a nearby section of the right reach.
++    """
++    from fdmr_geo import nearest_on_line
++
++    from . import overlays
++    from .geometry import MAX_SNAP_M
++
++    sites = [s for s in overlay.get("stations", []) if s["site"] == gauge.site
++             and overlays.station_source(overlay, s) == gauge.source]
++    lines = geometry.get("lines") or []
++    if len(sites) != 1 or not lines or len(lines) != len(geometry["elements"]):
++        return None
++    station = sites[0]
++    if station.get("lon") is None or station.get("lat") is None:
++        return None
++    point = (station["lon"], station["lat"])
++    distance, element = min(((nearest_on_line(line, point)[2], i)
++                             for i, line in enumerate(lines) if len(line) >= 2),
++                            default=(float("inf"), None))
++    return element if distance <= MAX_SNAP_M else None
++
++
+ def check_points(region_dir: Path, cdir: Path, index: dict, store: Store) -> list[dict]:
+     """Where predictions can be checked, each {reach, source, site, parameter,
+     field, element, name}: `field` is the published field (`flow` meaning the
+@@ -201,9 +227,14 @@ def check_points(region_dir: Path, cdir: Path, index: dict, store: Store) -> lis
+         x = at.get(g.site, at.get(g.usgs_site or ""))
+         if x is None:
+             continue
+-        els = json.loads((cdir / "geometry" / f"{g.reach}.json").read_text(encoding="utf-8"))["elements"]
+-        # A gauge below where the reach is drawn to (region.toml `drawn_to`, #187) is not on it.
+-        k = next((i for i, e in enumerate(els) if e["start_m"] <= x < e["end_m"]), len(els) - 1 if abs(x - els[-1]["end_m"]) <= 1 else None)
++        geometry = json.loads((cdir / "geometry" / f"{g.reach}.json").read_text(encoding="utf-8"))
++        els = geometry["elements"]
++        if g.flow_check_at_station:
++            k = _station_element(g, ocfg, geometry)
++        else:
++            # A gauge below where the reach is drawn to (region.toml `drawn_to`, #187) is not on it.
++            k = next((i for i, e in enumerate(els) if e["start_m"] <= x < e["end_m"]),
++                     len(els) - 1 if abs(x - els[-1]["end_m"]) <= 1 else None)
+         if k is not None:
+             points.append({"reach": g.reach, "source": g.source, "site": g.site, "parameter": g.parameter,
+                            "field": "flow", "element": k, "name": g.name})
+diff --git a/python/fdmr_runner/region.py b/python/fdmr_runner/region.py
+index f384a4a5..b174d65e 100644
+--- a/python/fdmr_runner/region.py
++++ b/python/fdmr_runner/region.py
+@@ -56,6 +56,9 @@ class Gauge:
+     channel: dict | None = None
+     catchment: dict | None = None
+     also_sites: list[str] | None = None
++    # Use the mapped observation point for scoring when the channel survey
++    # and the live instrument occupy different sections of the same river.
++    flow_check_at_station: bool = False
+ 
+     @property
+     def place_site(self) -> str | None:
+diff --git a/regions/sf-bay-delta/region.toml b/regions/sf-bay-delta/region.toml
+index e79bb45a..3919a41e 100644
+--- a/regions/sf-bay-delta/region.toml
++++ b/regions/sf-bay-delta/region.toml
+@@ -490,6 +490,9 @@ role = "main"
+ source = "cdec"
+ duration = "E"
+ usgs_site = "11407150"
++# Retain the USGS channel measurements. Score discharge at the mapped
++# CDEC GRL station, also the location of GRIC1, one model cell downstream.
++flow_check_at_station = true
+ forecast = { source = "cnrfc", group = "FeatherYuba", point = "GRIC1" }
+ 
+ [[gauges]]
+--- /dev/null
++++ b/python/tests/test_gridley_check.py
+@@ -0,0 +1,59 @@
++"""A proxy for channel shape must not also choose the discharge measurement site."""
++
++import json
++from pathlib import Path
++
++import tomllib
++from fdmr_runner import ledger, overlays
++from fdmr_runner.region import load_region
++
++REGION = Path(__file__).resolve().parents[2] / "regions/sf-bay-delta"
++
++
++def test_grl_uses_dwr_station_without_moving_the_survey(tmp_path, monkeypatch):
++    region = load_region(REGION)
++    (gauge,) = (g for g in region.gauges if g.flow_check_at_station)
++    assert gauge.site == "GRL" and gauge.place_site == "11407150"
++    axis = json.loads((REGION / "feather.json").read_bytes())
++    # Partition the real axis at the archived element boundary.
++    assert axis["gauges_m"]["GRL"] == 11335.6
++    split = 12028.9
++    points = list(zip(axis["coords"], axis["chainage_m"], strict=True))
++    lines = [[p for p, x in points if x <= split], [p for p, x in points if x > split]]
++    geo = {
++        "elements": [
++            {"start_m": 0, "end_m": split},
++            {"start_m": split, "end_m": 20000},
++        ],
++        "lines": lines,
++    }
++    geom = tmp_path / "geometry"
++    geom.mkdir()
++    (geom / "feather.json").write_text(json.dumps(geo), encoding="utf8")
++    monkeypatch.setattr(overlays, "model_lookups", lambda *_a, **_kw: [])
++    pts = ledger.check_points(
++        REGION, tmp_path, {"reaches": [{"id": "feather", "dims": 1}]}, None
++    )
++    assert [(p["site"], p["element"]) for p in pts] == [("GRL", 1)]
++    forecast = tomllib.loads((REGION / "flood_stages.toml").read_text("utf8"))
++    ref = next(
++        i
++        for group in forecast.values()
++        if isinstance(group, list)
++        for i in group
++        if isinstance(i, dict) and i.get("id") == gauge.forecast["point"]
++    )
++    cfg = overlays.load(REGION)
++    station = next(s for s in cfg["stations"] if s["site"] == gauge.site)
++    assert (
++        abs(ref["lon"] - station["lon"]) < 0.0002
++        and abs(ref["lat"] - station["lat"]) < 0.0002
++    )
++    for group in (
++        [],
++        [station, station],
++        [dict(station, source="usgs")],
++        [dict(station, lat=40.0)],
++    ):
++        assert ledger._station_element(gauge, dict(cfg, stations=group), geo) is None
++    assert ledger._station_element(gauge, cfg, dict(geo, lines=[])) is None

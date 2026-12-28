@@ -506,10 +506,25 @@ export function drawFrame(
     ...f.lines.flatMap((lf) => (lines.has(lf.id) ? [[lines.get(lf.id)!, lf] as [Reach, typeof lf]] : [])),
   ];
   for (const [r, rf] of rivers) {
+    if (!rf.particleX.length) continue;
     const col = paint(rf.particleValue, rf.certainty, rf.particleFlood);
+    const banks = displayWater?.reaches.has(r.geometry.reach ?? "") ? displayWater : undefined;
     for (let i = 0; i < rf.particleX.length; i++) {
-      const hw = r.halfWidth(rf.particleX[i]);
-      emitFlow(r.place(rf.particleX[i], rf.particleLateral[i], hw), rf.particleSpeed[i], col(i), volumeShapeFor("line", hw * 2));
+      const x = rf.particleX[i], hw = r.halfWidth(x), lateral = rf.particleLateral[i];
+      if (supportUnavailable) { support.omitted++; continue; }
+      let position: [number, number] | null;
+      if (banks) {
+        const centre = r.place(x);
+        const left = r.place(x, -1, hw), right = r.place(x, 1, hw);
+        position = banks.channel(centre, left, right, lateral);
+        // Some narrow tributaries have only a mapped line. That establishes
+        // location, never a width or a path across to a nearby branch.
+        if (!position) position = banks.onStream(centre) ? centre : banks.streamCrossing(centre, left, right);
+      } else {
+        position = r.place(x, lateral, hw);
+      }
+      if (!position) { support.omitted++; continue; }
+      emitFlow(position, rf.particleSpeed[i], col(i), volumeShapeFor("line", hw * 2));
     }
   }
   for (const nf of f.networks) {
@@ -556,7 +571,9 @@ export function drawFrame(
     const every = Math.max(1, Math.ceil(n / MAX_DRAWN_PARCELS));
     for (let i = 0; i < n; i += every) {
       const lateral = ((i * 2654435761) % 1000) / 500 - 1; // a steady spread across the channel
-      emitParcel(r.place(rf.parcelX[i], lateral, r.halfWidth(rf.parcelX[i])), Math.log10(Math.max(1e-9, rf.parcelConcentration[i] * 1000)));
+      const position = r.place(rf.parcelX[i], lateral, r.halfWidth(rf.parcelX[i]));
+      if (!supported(r.geometry.reach ?? "", position)) support.unmatchedParcels++;
+      emitParcel(position, Math.log10(Math.max(1e-9, rf.parcelConcentration[i] * 1000)));
     }
   }
   for (const nf of f.networks) {

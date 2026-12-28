@@ -1,0 +1,164 @@
+{
+  "id": "holland-cut-arrival-20261228",
+  "title": "Can a tide of Holland Cut readings improve the downstream Old River prediction?",
+  "date": "2026-12-28",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "summary": "Holland Cut readings improved Bacon Island on all four starts, but they made Highway 4 worse during the first two days in September.",
+  "question": "Is the starting water between Holland Cut and Bacon Island better estimated by advecting the sensor record through actual reversals?",
+  "method": [
+    "Rebuild the same forecast from 25 hours before each issue. Admit Holland Cut only if it passes the existing 25-hour support rule. During those hours use every positive reading at its actual sampled step through issue only. Set the containing wet cell toward that reading within the usual factor-of-three cap. Measure the amount of EC-volume added or removed at each insertion. Evolve it with the usual mixing, storage and signed flows. Then apply the normal OH4 and VCU procedure to the resulting prior, with neither if one is missing. Keep Holland active even on those dates as it has its own input. No further readings. Use the four unextended Old River controls, check the input gauge separately and score Bacon Island and all existing guards in the same bands and against the same simple references."
+  ],
+  "measured": [
+    "Require two or more supported starts, a pooled Bacon Island RMS gain over 5 percent, smaller MAE, no event primary loss, no site or band more than 5 percent worse and no lost wins against the last reading. Minimum 24 readings per score. No blanket replacement without new independent data."
+  ],
+  "results": [
+    "Bacon Island RMS fell from 44.63 to 44.57, 192.55 to 190.26, 123.73 to 116.90 and 171.22 to 161.69 µS/cm in chronological order. Highway 4 went from 8.97 to 10.43 over the first 48 hours of the September replay.",
+    "The effect at Holland Cut itself had the same sign on all four starts. That is an input site. The downstream Bacon Island record did not enter the start."
+  ],
+  "limitations": [
+    "October and early November had no joint river correction. Holland Cut met the 25-hour support check on all four starts. Sample counts varied from 306 to 1,344.",
+    "These are historical experiments with no matched DSM2 forecast. The early periods used observed boundary conditions. The November 19 archive is sparse and ends after 332 hours. Measurement times alone do not establish real-time availability."
+  ],
+  "reproduction": [
+    "Use the frozen plan and field report in tools/validation/bay_tidal_flux_20261228. The reports can be checked from the archived arrays with Python, NumPy and pytest. The full runs also require the private offline packages and matching compiled solver."
+  ],
+  "physics": "The measured water on channel 117 reached the river through the modeled exchange. Each pre-issue insertion was booked explicitly and the original river controls repeated exactly. There were no insertions after issue.",
+  "prediction": "Pooled Bacon Island RMS dropped 2.7%, from 137.52 to 133.81 µS/cm, over 4,337 readings. Mean absolute error fell from 121.03 to 116.75. Holding steady still won on all four starts.",
+  "decision": "Do not promote the Holland Cut insertion. Check the timing of flow from the cut to Highway 4. Nothing was deployed.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before examining new results."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Completed on the research guest. Do not promote the Holland Cut insertion. Check the timing of flow from the cut to Highway 4."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_tidal_flux_20261228/holland-cut-arrival-plan.md"
+    },
+    {
+      "label": "Field report and reproduction guide",
+      "path": "tools/validation/bay_tidal_flux_20261228/README.md"
+    },
+    {
+      "label": "Inputs, code and test receipts",
+      "path": "tools/validation/bay_tidal_flux_20261228/receipts.json"
+    },
+    {
+      "label": "test_tidal_flux.py",
+      "path": "tools/validation/bay_tidal_flux_20261228/test_tidal_flux.py"
+    },
+    {
+      "label": "warm.py",
+      "path": "tools/validation/bay_tidal_flux_20261228/warm.py"
+    },
+    {
+      "label": "ports.py",
+      "path": "tools/validation/bay_tidal_flux_20261228/ports.py"
+    },
+    {
+      "label": "replay.py",
+      "path": "tools/validation/bay_tidal_flux_20261228/replay.py"
+    },
+    {
+      "label": "tidal_feeder.py",
+      "path": "tools/validation/bay_tidal_flux_20261228/tidal_feeder.py"
+    },
+    {
+      "label": "extract.py",
+      "path": "tools/validation/bay_tidal_flux_20261228/extract.py"
+    },
+    {
+      "label": "score.py",
+      "path": "tools/validation/bay_tidal_flux_20261228/score.py"
+    },
+    {
+      "label": "early.py",
+      "path": "tools/validation/bay_tidal_flux_20261228/early.py"
+    },
+    {
+      "label": "arrival.py",
+      "path": "tools/validation/bay_tidal_flux_20261228/arrival.py"
+    },
+    {
+      "label": "follow.py",
+      "path": "tools/validation/bay_tidal_flux_20261228/follow.py"
+    },
+    {
+      "label": "Holland Cut and guard gauges",
+      "path": "tools/validation/bay_tidal_flux_20261228/arrival-scores.json"
+    },
+    {
+      "label": "nov02-arrival.json",
+      "path": "tools/validation/bay_tidal_flux_20261228/nov02-arrival.json"
+    },
+    {
+      "label": "nov02-arrival.npz",
+      "path": "tools/validation/bay_tidal_flux_20261228/nov02-arrival.npz"
+    },
+    {
+      "label": "nov02-river.json",
+      "path": "tools/validation/bay_tidal_flux_20261228/nov02-river.json"
+    },
+    {
+      "label": "nov02-river.npz",
+      "path": "tools/validation/bay_tidal_flux_20261228/nov02-river.npz"
+    },
+    {
+      "label": "nov19-arrival.json",
+      "path": "tools/validation/bay_tidal_flux_20261228/nov19-arrival.json"
+    },
+    {
+      "label": "nov19-arrival.npz",
+      "path": "tools/validation/bay_tidal_flux_20261228/nov19-arrival.npz"
+    },
+    {
+      "label": "nov19-river.json",
+      "path": "tools/validation/bay_tidal_flux_20261228/nov19-river.json"
+    },
+    {
+      "label": "nov19-river.npz",
+      "path": "tools/validation/bay_tidal_flux_20261228/nov19-river.npz"
+    },
+    {
+      "label": "oct03-arrival.json",
+      "path": "tools/validation/bay_tidal_flux_20261228/oct03-arrival.json"
+    },
+    {
+      "label": "oct03-arrival.npz",
+      "path": "tools/validation/bay_tidal_flux_20261228/oct03-arrival.npz"
+    },
+    {
+      "label": "oct03-river.json",
+      "path": "tools/validation/bay_tidal_flux_20261228/oct03-river.json"
+    },
+    {
+      "label": "oct03-river.npz",
+      "path": "tools/validation/bay_tidal_flux_20261228/oct03-river.npz"
+    },
+    {
+      "label": "sep03-arrival.json",
+      "path": "tools/validation/bay_tidal_flux_20261228/sep03-arrival.json"
+    },
+    {
+      "label": "sep03-arrival.npz",
+      "path": "tools/validation/bay_tidal_flux_20261228/sep03-arrival.npz"
+    },
+    {
+      "label": "sep03-river.json",
+      "path": "tools/validation/bay_tidal_flux_20261228/sep03-river.json"
+    },
+    {
+      "label": "sep03-river.npz",
+      "path": "tools/validation/bay_tidal_flux_20261228/sep03-river.npz"
+    }
+  ]
+}

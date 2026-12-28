@@ -1,0 +1,64 @@
+{
+  "id": "antioch-nearby-water-20261227",
+  "title": "Could the modeled station location explain the salt errors?",
+  "date": "2026-12-27",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "At Jersey Point, Emmaton, Collinsville and Port Chicago most readings lie outside the range of the local probes in at least three periods.",
+  "question": "How much can conductivity vary within the channel that represents each withheld site?",
+  "physics": "Station placement warrants a check, but the sampled range misses much of the observed signal.",
+  "prediction": "At each time the range includes both endpoints, three interior samples and the original station. It is an optimistic diagnostic bound.",
+  "decision": "Keep the gauge definitions. Check geometry independently and examine what water reaches each channel.",
+  "method": [
+    "Add passive samples at both endpoints and every quarter of the assigned channel for Antioch, Jersey Point and Emmaton. Include Collinsville and Port Chicago as controls. Preserve the original point, compare simultaneous station readings with the sampled envelope, and record the channel identifiers, distances and directions."
+  ],
+  "measured": [
+    "Compute the daily and timestamp distance outside the range as a diagnostic bound only. At least three supported periods with fewer than half the readings inside the local range would point beyond station placement alone. No searching for a new station by observed skill."
+  ],
+  "results": [
+    "At Jersey Point, Emmaton, Collinsville and Port Chicago most readings lie outside the range of the local probes in at least three periods.",
+    "In chronological order the probes cover 38%, 91%, 76% and 58% of readings at Antioch. Jersey Point covers 34%, 33%, 17% and 23%. Emmaton covers 9%, 29%, 27% and 17%. Port Chicago covers 21%, 4%, 13% and 51%. Collinsville covers 30%, 37%, 33% and 28%."
+  ],
+  "limitations": [
+    "The first three replays use some later boundary information. The storm has 332 hours and gaps including the end at Port Chicago. All four use historical initial conditions. No matching two-week DSM2 conductivity series was available.",
+    "Five additional probes may miss local extrema. Choosing a point after seeing the measurement would use future information."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_antioch_20261227/antioch-nearby-water-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_antioch_20261227/README.md"
+    },
+    {
+      "label": "Probe extraction and control checks",
+      "path": "tools/validation/bay_antioch_20261227/transect.py"
+    },
+    {
+      "label": "Scoring by forecast day",
+      "path": "tools/validation/bay_antioch_20261227/transect_scores.py"
+    },
+    {
+      "label": "Daily and quarter-hour errors",
+      "path": "tools/validation/bay_antioch_20261227/transect_scores.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep the gauge definitions. Check geometry independently and examine what water reaches each channel."
+    }
+  ]
+}

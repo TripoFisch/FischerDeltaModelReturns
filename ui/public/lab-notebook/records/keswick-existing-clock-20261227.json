@@ -1,0 +1,67 @@
+{
+  "id": "keswick-existing-clock-20261227",
+  "title": "Does the historical Keswick wave time hold up across the year?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "The historical 470-minute delay helped Bend Bridge RMS over 12 hours but missed the November absolute-error test.",
+  "question": "Does using the previously documented 7 h 50 min release travel time improve the Bend Bridge response compared to the current section-based clock?",
+  "physics": "A release wave and a parcel of dissolved salt travel differently. This comparison covers discharge.",
+  "prediction": "The historical delay failed the requirement to beat holding on both measures in both seasons.",
+  "decision": "Reject a fixed replacement for the wave clock.",
+  "method": [
+    "Use only observed changes at Keswick, without tributaries. Translate them to Bend Bridge using the 470-minute historical delay reported in the river_operations field report. Preserve each anchor and compare with the current clock and holding. Do not scan lags. Include early and late hours."
+  ],
+  "measured": [
+    "Compare the first 12 hours, each lead group and fixed starts. Require RMS and MAE improvements over the current timing and holding in both months, with no band losing over five percent and no negative forecasts. This historical clock cannot establish solute travel time or justify retuning elsewhere."
+  ],
+  "results": [
+    "The historical 470-minute delay helped Bend Bridge RMS over 12 hours but missed the November absolute-error test.",
+    "Holding, the section clock and the historical delay gave April RMS of 18.56, 22.22 and 14.22 m³/s and November RMS of 7.62, 7.58 and 7.33. November mean absolute error was 3.17, 3.45 and 3.29. The fixed delay lost to the section clock on two of four fixed starts."
+  ],
+  "limitations": [
+    "These historical readings may have been revised or unavailable at issue. The overlapping starts and previously studied periods limit transfer. No rating of issued two-week forecasts follows from this test."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_arrivals_20261227/keswick-existing-clock-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_arrivals_20261227/README.md"
+    },
+    {
+      "label": "Incoming waves and gauge times",
+      "path": "tools/validation/bay_arrivals_20261227/signals.py"
+    },
+    {
+      "label": "Matched comparison",
+      "path": "tools/validation/bay_arrivals_20261227/rolling.py"
+    },
+    {
+      "label": "All paired errors and lead intervals",
+      "path": "tools/validation/bay_arrivals_20261227/rolling.json"
+    },
+    {
+      "label": "Offline checks",
+      "path": "tools/validation/bay_arrivals_20261227/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject a fixed replacement for the wave clock."
+    }
+  ]
+}

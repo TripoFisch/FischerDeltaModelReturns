@@ -1,0 +1,428 @@
+{
+  "checks": {
+    "60": {
+      "original": [
+        {
+          "name": "hourly",
+          "readings": 25,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "short",
+          "readings": 12,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "half",
+          "readings": 13,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "fault",
+          "readings": 25,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "low",
+          "readings": 25,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "missing",
+          "readings": 12,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "neighbour",
+          "readings": 100,
+          "model": 1000.0,
+          "measured": 1000.0,
+          "innovation": 0.0
+        }
+      ],
+      "original_alone": [
+        {
+          "name": "hourly",
+          "readings": 25,
+          "model": 1000.0,
+          "measured": 1100.0,
+          "innovation": 0.105361
+        },
+        {
+          "name": "short",
+          "readings": 12,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "half",
+          "readings": 13,
+          "model": 1000.0,
+          "measured": 1075.0,
+          "innovation": 0.080043
+        },
+        {
+          "name": "fault",
+          "readings": 25,
+          "model": 1000.0,
+          "measured": 4000.0,
+          "left_out": "beyond the largest innovation"
+        },
+        {
+          "name": "low",
+          "readings": 25,
+          "model": 90.0,
+          "measured": 90.0,
+          "left_out": "at or below the base"
+        },
+        {
+          "name": "missing",
+          "readings": 12,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "neighbour",
+          "readings": 0,
+          "left_out": "too few readings"
+        }
+      ],
+      "independent": [
+        {
+          "name": "hourly",
+          "readings": 25,
+          "model": 1000.0,
+          "measured": 1100.0,
+          "innovation": 0.105361,
+          "occupied_hours": 25
+        },
+        {
+          "name": "short",
+          "readings": 12,
+          "left_out": "too few hours",
+          "occupied_hours": 12
+        },
+        {
+          "name": "half",
+          "readings": 13,
+          "model": 1000.0,
+          "measured": 1075.0,
+          "innovation": 0.080043,
+          "occupied_hours": 13
+        },
+        {
+          "name": "fault",
+          "readings": 25,
+          "model": 1000.0,
+          "measured": 4000.0,
+          "left_out": "beyond the largest innovation",
+          "occupied_hours": 25
+        },
+        {
+          "name": "low",
+          "readings": 25,
+          "model": 90.0,
+          "measured": 90.0,
+          "left_out": "at or below the base",
+          "occupied_hours": 25
+        },
+        {
+          "name": "missing",
+          "readings": 12,
+          "left_out": "too few hours",
+          "occupied_hours": 12
+        },
+        {
+          "name": "neighbour",
+          "readings": 100,
+          "model": 1000.0,
+          "measured": 1000.0,
+          "innovation": 0.0,
+          "occupied_hours": 25
+        }
+      ]
+    },
+    "300": {
+      "original": [
+        {
+          "name": "hourly",
+          "readings": 25,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "short",
+          "readings": 12,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "half",
+          "readings": 13,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "fault",
+          "readings": 25,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "low",
+          "readings": 25,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "missing",
+          "readings": 12,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "neighbour",
+          "readings": 100,
+          "model": 1000.0,
+          "measured": 1000.0,
+          "innovation": 0.0
+        }
+      ],
+      "original_alone": [
+        {
+          "name": "hourly",
+          "readings": 25,
+          "model": 1000.0,
+          "measured": 1100.0,
+          "innovation": 0.105361
+        },
+        {
+          "name": "short",
+          "readings": 12,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "half",
+          "readings": 13,
+          "model": 1000.0,
+          "measured": 1075.0,
+          "innovation": 0.080043
+        },
+        {
+          "name": "fault",
+          "readings": 25,
+          "model": 1000.0,
+          "measured": 4000.0,
+          "left_out": "beyond the largest innovation"
+        },
+        {
+          "name": "low",
+          "readings": 25,
+          "model": 90.0,
+          "measured": 90.0,
+          "left_out": "at or below the base"
+        },
+        {
+          "name": "missing",
+          "readings": 12,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "neighbour",
+          "readings": 0,
+          "left_out": "too few readings"
+        }
+      ],
+      "independent": [
+        {
+          "name": "hourly",
+          "readings": 25,
+          "model": 1000.0,
+          "measured": 1100.0,
+          "innovation": 0.105361,
+          "occupied_hours": 25
+        },
+        {
+          "name": "short",
+          "readings": 12,
+          "left_out": "too few hours",
+          "occupied_hours": 12
+        },
+        {
+          "name": "half",
+          "readings": 13,
+          "model": 1000.0,
+          "measured": 1075.0,
+          "innovation": 0.080043,
+          "occupied_hours": 13
+        },
+        {
+          "name": "fault",
+          "readings": 25,
+          "model": 1000.0,
+          "measured": 4000.0,
+          "left_out": "beyond the largest innovation",
+          "occupied_hours": 25
+        },
+        {
+          "name": "low",
+          "readings": 25,
+          "model": 90.0,
+          "measured": 90.0,
+          "left_out": "at or below the base",
+          "occupied_hours": 25
+        },
+        {
+          "name": "missing",
+          "readings": 12,
+          "left_out": "too few hours",
+          "occupied_hours": 12
+        },
+        {
+          "name": "neighbour",
+          "readings": 100,
+          "model": 1000.0,
+          "measured": 1000.0,
+          "innovation": 0.0,
+          "occupied_hours": 25
+        }
+      ]
+    },
+    "900": {
+      "original": [
+        {
+          "name": "hourly",
+          "readings": 25,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "short",
+          "readings": 12,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "half",
+          "readings": 13,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "fault",
+          "readings": 25,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "low",
+          "readings": 25,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "missing",
+          "readings": 12,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "neighbour",
+          "readings": 100,
+          "model": 1000.0,
+          "measured": 1000.0,
+          "innovation": 0.0
+        }
+      ],
+      "original_alone": [
+        {
+          "name": "hourly",
+          "readings": 25,
+          "model": 1000.0,
+          "measured": 1100.0,
+          "innovation": 0.105361
+        },
+        {
+          "name": "short",
+          "readings": 12,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "half",
+          "readings": 13,
+          "model": 1000.0,
+          "measured": 1075.0,
+          "innovation": 0.080043
+        },
+        {
+          "name": "fault",
+          "readings": 25,
+          "model": 1000.0,
+          "measured": 4000.0,
+          "left_out": "beyond the largest innovation"
+        },
+        {
+          "name": "low",
+          "readings": 25,
+          "model": 90.0,
+          "measured": 90.0,
+          "left_out": "at or below the base"
+        },
+        {
+          "name": "missing",
+          "readings": 12,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "neighbour",
+          "readings": 0,
+          "left_out": "too few readings"
+        }
+      ],
+      "independent": [
+        {
+          "name": "hourly",
+          "readings": 25,
+          "model": 1000.0,
+          "measured": 1100.0,
+          "innovation": 0.105361,
+          "occupied_hours": 25
+        },
+        {
+          "name": "short",
+          "readings": 12,
+          "left_out": "too few hours",
+          "occupied_hours": 12
+        },
+        {
+          "name": "half",
+          "readings": 13,
+          "model": 1000.0,
+          "measured": 1075.0,
+          "innovation": 0.080043,
+          "occupied_hours": 13
+        },
+        {
+          "name": "fault",
+          "readings": 25,
+          "model": 1000.0,
+          "measured": 4000.0,
+          "left_out": "beyond the largest innovation",
+          "occupied_hours": 25
+        },
+        {
+          "name": "low",
+          "readings": 25,
+          "model": 90.0,
+          "measured": 90.0,
+          "left_out": "at or below the base",
+          "occupied_hours": 25
+        },
+        {
+          "name": "missing",
+          "readings": 12,
+          "left_out": "too few hours",
+          "occupied_hours": 12
+        },
+        {
+          "name": "neighbour",
+          "readings": 100,
+          "model": 1000.0,
+          "measured": 1000.0,
+          "innovation": 0.0,
+          "occupied_hours": 25
+        }
+      ]
+    }
+  },
+  "sha256": {
+    "synthetic.py": "007182e9c2875b77769ad0f63754866a2c6da34cf7971562cb43c4f86f0b0372",
+    "occupied.py": "33ddca5bd3eaaafb0c05152c5cd46db6e46a8b00449b67cc6be4c2d2ae56d3cc"
+  }
+}

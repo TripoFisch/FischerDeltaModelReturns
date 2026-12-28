@@ -1,0 +1,55 @@
+{
+  "python": "3.13.5",
+  "numpy": "2.5.5",
+  "shapely": "2.2.0",
+  "release": "2.1.2",
+  "system": "Linux",
+  "host_type": "Proxmox research guest",
+  "sha256": {
+    "native/fdmr_py.so": "1570ea445cdcbcd2622dd22c73c901a0005afd3e8142ceff73384baed0629d29",
+    "original_routing.py": "7999544bdd7ae4710ee7f9f7f5d9bebb1e498e96f5d70399ea9f65bcf2e5465b",
+    "src/Cargo.lock": "a82b9cbec0a57078d7ed6ce8f73eb31d51e4cd6768edd8b21602e7caf41899ab",
+    "src/python/fdmr_plugins/river_routing/model.py": "555df1f1eae4d368187fee831b165a452b5fb919cdb2347e32b46a43f6849055",
+    "src/python/fdmr_runner/scenario.py": "eb363cc2d0a82032c88ba0b2d53df8eb42d16171dc9460442a417bc275947e99",
+    "src/python/fdmr_runner/ensemble.py": "8707ed6d78b8b0aa9641b0912a7871dbb47899655aedad3f8de263d8c9467da6",
+    "src/python/fdmr_runner/delta.py": "4c1e77b3d830d1411b35e1364cdddf3bc3c1135a8ced7ae8d470a3988f8f82fd",
+    "src/python/fdmr_plugins/river_routing/calibration.py": "6ac312a789376f37de603297ffedcac777c61455a7eb185b917505eae1c05f9e",
+    "complete-test.log": "097200cc9586dbd81faa03058b54724700df7f3a54096c0e3d0a0bc365005f7a"
+  },
+  "checks": {
+    "linux_original": 153,
+    "linux_new": 202,
+    "linux_repeat": 202,
+    "physics_replays_verified": [
+      "river clock",
+      "measured Gridley releases",
+      "Freeport averaging",
+      "tidal diagnostics",
+      "pulse-only arrivals",
+      "mean interpolation",
+      "April budgets"
+    ],
+    "clock_patch_task_peak_bytes": 214339584,
+    "april_comparison_peak_bytes": 82771968,
+    "final_test_peak_bytes": 220147712
+  },
+  "pytest_files": [
+    "tidal_mean_hold",
+    "calibration",
+    "dsm2",
+    "hindcast_forecast",
+    "dsm2_forecast_coverage",
+    "river_wave_clock",
+    "publish_cycle",
+    "publish_fickian",
+    "solver_publish",
+    "cycle",
+    "feather_forcing",
+    "model",
+    "river_handoffs",
+    "wave",
+    "whatif",
+    "ensemble_readiness",
+    "hefs"
+  ]
+}

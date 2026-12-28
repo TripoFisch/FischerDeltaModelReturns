@@ -1,0 +1,103 @@
+{
+  "id": "delta-thermal-tide-component-20261227",
+  "title": "How much of the first-day gain comes from the lunar tide?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "summary": "Dropping M2 raised first-day absolute error from 0.257 to 0.262 °C at the inflows. Two periods favored dropping it.",
+  "question": "Does the lunar term add predictive value beyond the daily cycle?",
+  "physics": "The evidence cannot isolate a lunar effect across all sites.",
+  "prediction": "The full method missed the consistency requirement in both groups.",
+  "decision": "Do not require a lunar term at every thermometer.",
+  "method": [
+    "On all original rolling first-day pairs drop only the M2 terms, recomputing the daily terms, intercept and linear nuisance slope on the same previous measurements. The change is still anchored at the latest observation. Check the original combined predictions against their preserved scores."
+  ],
+  "measured": [
+    "Require lower pooled absolute and RMS errors for retaining M2 in each group plus a lower absolute error in at least two events. Show every site and all groups whether or not they agree."
+  ],
+  "results": [
+    "Dropping M2 raised first-day absolute error from 0.257 to 0.262 °C at the inflows. Two periods favored dropping it.",
+    "The difference inside the Delta was under 0.001 °C. The daily-only fit had slightly lower RMS there."
+  ],
+  "limitations": [
+    "Overlapping historical estimates on three events. Measurement times do not prove receipt by issue. No same-issue external comparator."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_thermometers_20261227/delta-thermal-tide-component-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_thermometers_20261227/README.md"
+    },
+    {
+      "label": "Recover (py)",
+      "path": "tools/validation/bay_thermometers_20261227/recover.py"
+    },
+    {
+      "label": "Recovered (py)",
+      "path": "tools/validation/bay_thermometers_20261227/recovered.py"
+    },
+    {
+      "label": "Recovered (json)",
+      "path": "tools/validation/bay_thermometers_20261227/recovered.json"
+    },
+    {
+      "label": "Sweep (py)",
+      "path": "tools/validation/bay_thermometers_20261227/sweep.py"
+    },
+    {
+      "label": "Verify (py)",
+      "path": "tools/validation/bay_thermometers_20261227/verify.py"
+    },
+    {
+      "label": "Water Sep03 (json)",
+      "path": "tools/validation/bay_thermometers_20261227/water-sep03.json"
+    },
+    {
+      "label": "Water Sep03 (npz)",
+      "path": "tools/validation/bay_thermometers_20261227/water-sep03.npz"
+    },
+    {
+      "label": "Water Oct03 (json)",
+      "path": "tools/validation/bay_thermometers_20261227/water-oct03.json"
+    },
+    {
+      "label": "Water Oct03 (npz)",
+      "path": "tools/validation/bay_thermometers_20261227/water-oct03.npz"
+    },
+    {
+      "label": "Water Nov02 (json)",
+      "path": "tools/validation/bay_thermometers_20261227/water-nov02.json"
+    },
+    {
+      "label": "Water Nov02 (npz)",
+      "path": "tools/validation/bay_thermometers_20261227/water-nov02.npz"
+    },
+    {
+      "label": "Duration (py)",
+      "path": "tools/validation/bay_thermometers_20261227/duration.py"
+    },
+    {
+      "label": "Duration (json)",
+      "path": "tools/validation/bay_thermometers_20261227/duration.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Do not require a lunar term at every thermometer."
+    }
+  ]
+}

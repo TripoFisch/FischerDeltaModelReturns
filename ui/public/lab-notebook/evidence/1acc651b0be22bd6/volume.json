@@ -1,0 +1,87 @@
+{
+  "cases": [
+    {
+      "step": 900.0,
+      "volume_m3": {
+        "11425500": {
+          "expected": 3600.0,
+          "received": 3600.0
+        },
+        "11446500": {
+          "expected": -7200.0,
+          "received": -7200.0
+        },
+        "FSB": {
+          "expected": 10800.0,
+          "received": 10800.0
+        },
+        "11424000": {
+          "expected": -3600.0,
+          "received": -3600.0
+        },
+        "11390500": {
+          "expected": 7200.0,
+          "received": 7200.0
+        },
+        "11389500": {
+          "expected": 14400.0,
+          "received": 14400.0
+        },
+        "together": {
+          "expected": 25200.0,
+          "received": 25200.0
+        },
+        "constant": {
+          "expected": 0.0,
+          "received": 0.0
+        }
+      },
+      "missing": true,
+      "unchanged_after_issue": true
+    },
+    {
+      "step": 1800.0,
+      "volume_m3": {
+        "11425500": {
+          "expected": 7200.0,
+          "received": 7200.0
+        },
+        "11446500": {
+          "expected": -14400.0,
+          "received": -14400.0
+        },
+        "FSB": {
+          "expected": 21600.0,
+          "received": 21600.0
+        },
+        "11424000": {
+          "expected": -7200.0,
+          "received": -7200.0
+        },
+        "11390500": {
+          "expected": 14400.0,
+          "received": 14400.0
+        },
+        "11389500": {
+          "expected": 28800.0,
+          "received": 28800.0
+        },
+        "together": {
+          "expected": 50400.0,
+          "received": 50400.0
+        },
+        "constant": {
+          "expected": 0.0,
+          "received": 0.0
+        }
+      },
+      "missing": true,
+      "unchanged_after_issue": true
+    }
+  ],
+  "inputs": {
+    "volume.py": "b075df09053e3940ddf98a975ace3348baaf467f4a6464e82768e3f28d7425bb",
+    "network.py": "13492bd68f4cd8a267089cb397f3cd6d2532697886fbfd061bccf66c5125c576",
+    "incoming.py": "e45c2e40dda9b02817ed9f4d89bd979a3c53683558966b375558a19afbbfccfb"
+  }
+}

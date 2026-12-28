@@ -1,0 +1,75 @@
+{
+  "id": "sutter-published-stage-20261227",
+  "title": "What do the recorded water levels say about the Sutter reversals?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "Sturgeon exaggerated the Sutter flow tide by a factor of 4.69 and the level tide by 1.39. At Steamboat those ratios were 0.97 and 1.30.",
+  "question": "On its own observed clock, does the archived publication have the correct local water-level cycle while getting the Sutter flow cycle wrong?",
+  "physics": "Both the local stage cycle and the way it drives each branch need examination.",
+  "prediction": "The two sites differ too much for a shared scaling rule.",
+  "decision": "Keep the signed flow and observation convention. Test river and local response separately.",
+  "method": [
+    "Treat the two saved series as separately labeled model outputs. Use exact observed timestamps at both sites jointly. Repeat the 12.4206 and 23.9345 hour regression with intercept and trend from bay_fork_stage. For the paired observations compare stage with each mean removed, flow with its signed bias retained, measured velocity sign, amplitude and phase, flow amplitude per metre of level and the demeaned difference between the sites. Compare derived flow over channel average area with measured index velocity as context only."
+  ],
+  "measured": [
+    "Require verified units and clocks, both gauges with 288 samples and 72 hours. Test whether flow amplitude exceeds twice the measured value while the level amplitude is within 20 percent and timing within one hour. Compare both gauges, both outputs, and distinguish storage-related flow differences between channel ends from a midpoint failure. Report missing model targets, no fitted replacements."
+  ],
+  "results": [
+    "Sturgeon exaggerated the Sutter flow tide by a factor of 4.69 and the level tide by 1.39. At Steamboat those ratios were 0.97 and 1.30.",
+    "All 108 Sutter upstream predictions disagreed with both measured indicators. The two channel ends differed by only 1.69 m³/s RMS. Local water levels also failed the amplitude screen."
+  ],
+  "limitations": [
+    "This is a separate publication covering only part of one earlier historical case. The root series cannot be independently identified as DSM2. No issued skill or absolute elevation comparison."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_sutter_publication_20261227/sutter-published-stage-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_sutter_publication_20261227/README.md"
+    },
+    {
+      "label": "Numeric extraction",
+      "path": "tools/validation/bay_sutter_publication_20261227/recover.py"
+    },
+    {
+      "label": "Two sloughs",
+      "path": "tools/validation/bay_sutter_publication_20261227/sloughs.npz"
+    },
+    {
+      "label": "Source receipt",
+      "path": "tools/validation/bay_sutter_publication_20261227/sloughs.json"
+    },
+    {
+      "label": "Matched analysis",
+      "path": "tools/validation/bay_sutter_publication_20261227/published.py"
+    },
+    {
+      "label": "Results",
+      "path": "tools/validation/bay_sutter_publication_20261227/published.json"
+    },
+    {
+      "label": "Offline verification",
+      "path": "tools/validation/bay_sutter_publication_20261227/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep the signed flow and observation convention. Test river and local response separately."
+    }
+  ]
+}

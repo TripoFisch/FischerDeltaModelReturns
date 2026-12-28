@@ -1,0 +1,80 @@
+{
+  "id": "delta-sturgeon-temperature-input-20261227",
+  "title": "Are the temperature flags for sturgeon right on the right days?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "summary": "Better temperature estimates still missed 13 of 30 inflow days and all seven interior days outside the green sturgeon temperature range.",
+  "question": "Do errors in the daily temperature forecast change the existing sturgeon temperature flags?",
+  "physics": "The configured temperature intervals are only one component of the fishing model.",
+  "prediction": "Small average errors still cross important thresholds.",
+  "decision": "Keep the current temperature flags. Check more seasons before revising them.",
+  "method": [
+    "Apply the inclusive green sturgeon thermal interval and white sturgeon historical catch range from regions/sf-bay-delta/fishing.toml to each eligible paired daily mean. Compare the measured classification with each forecast. Score the range alone, independent of salinity, geography, season or other species filters."
+  ],
+  "measured": [
+    "Report missed and false outside-range flags, balanced error if both statuses occur, counts and ordinary accuracy for each group and week. Compare only common support. Require lower balanced and ordinary errors in both groups than holding to support a claim, with at least ten actual days in each status and no adverse ordinary error. These checks cannot verify fish presence or endorse a fishing location."
+  ],
+  "results": [
+    "Better temperature estimates still missed 13 of 30 inflow days and all seven interior days outside the green sturgeon temperature range.",
+    "Adding seasonal and shorter cycles raised false outside flags from nine to fourteen at inflows. Fading anomalies gave nine. White sturgeon had no outside days. In the broader short-cycle test missed inflow flags fell from 31 to 28 and false flags rose from 41 to 51."
+  ],
+  "limitations": [
+    "Two November starts qualify. The historical measurement clock cannot prove when observers first had the data. There is no matched outside forecast.",
+    "There are no fish observations in this comparison."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_thermal_year_20261227/delta-sturgeon-temperature-input-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_thermal_year_20261227/README.md"
+    },
+    {
+      "label": "Archive reader",
+      "path": "tools/validation/bay_thermal_year_20261227/thermometers.py"
+    },
+    {
+      "label": "Station series",
+      "path": "tools/validation/bay_thermal_year_20261227/annualheat.npz"
+    },
+    {
+      "label": "Archive receipt",
+      "path": "tools/validation/bay_thermal_year_20261227/annualheat.json"
+    },
+    {
+      "label": "Seasonal estimates",
+      "path": "tools/validation/bay_thermal_year_20261227/cycles.py"
+    },
+    {
+      "label": "Scoring",
+      "path": "tools/validation/bay_thermal_year_20261227/audit.py"
+    },
+    {
+      "label": "Paired results",
+      "path": "tools/validation/bay_thermal_year_20261227/thermalscore.json"
+    },
+    {
+      "label": "Offline verification",
+      "path": "tools/validation/bay_thermal_year_20261227/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep the current temperature flags. Check more seasons before revising them."
+    }
+  ]
+}

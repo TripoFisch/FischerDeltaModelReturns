@@ -1,0 +1,91 @@
+{
+  "id": "delta-tidal-sampling-20261227",
+  "title": "Counting occupied time at each salinity gauge",
+  "date": "2026-12-27",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "summary": "Independent time coverage left all 336 complete-event predictions unchanged. On 58 sparse station-days average absolute error fell from 747.50 to 730.66 µS/cm.",
+  "question": "Can an individual gauge cover a tidal day fairly even when other gauges record more often?",
+  "physics": "A second sensor reporting more often should not disqualify a complete hourly record. The correction preserves the original averages and all four transport budgets.",
+  "prediction": "The test passed the historical screen. All improvement comes from a single sparse archive.",
+  "decision": "Keep the time-coverage rule as a prospective research candidate. Derive the sample clock generically before wider testing.",
+  "method": [
+    "Compare the original conductivity initialization with a change only to the minimum coverage rule. Count occupied hours on each gauge separately over the last 25 hours through origin. Require the configured minimum fraction, keep the original sample means, innovation caps, base, gain, and all other inputs. Compare against the previous hourly-weighted trial and holding a reading at most six hours old. Test mixed cadence, bursts, sparse and future-only data."
+  ],
+  "measured": [
+    "Use all 112 withheld gauge-days from each September 3, October 3 and November 2 conditional replay and the same 58 from November 19, 2026. Report daily mean absolute error in µS/cm by case, withheld site, days 1–2, 3–5, 6–10, 11–14 and day 14. Require identical water, free predictions and preanalysis state, no missing pairs, and absolute mass residual fraction below one part per million."
+  ],
+  "results": [
+    "Independent time coverage left all 336 complete-event predictions unchanged. On 58 sparse station-days average absolute error fell from 747.50 to 730.66 µS/cm.",
+    "Across all 394 daily pairs error fell from 567.75 to 565.27, against 571.71 for holding a reading. Holding steady still won on root mean square error. Collinsville and the earliest and latest days worsened."
+  ],
+  "limitations": [
+    "Reused seasonal boundaries, partial last day, no independent new storm. The largest group loss was 2.20 percent."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_port_20261227/delta-tidal-sampling-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_port_20261227/README.md"
+    },
+    {
+      "label": "Gates (py)",
+      "path": "tools/validation/bay_port_20261227/gates.py"
+    },
+    {
+      "label": "Gates (json)",
+      "path": "tools/validation/bay_port_20261227/gates.json"
+    },
+    {
+      "label": "Sampling (json)",
+      "path": "tools/validation/bay_port_20261227/sampling.json"
+    },
+    {
+      "label": "Capture (py)",
+      "path": "tools/validation/bay_port_20261227/capture.py"
+    },
+    {
+      "label": "Sampling (py)",
+      "path": "tools/validation/bay_port_20261227/sampling.py"
+    },
+    {
+      "label": "Verify (py)",
+      "path": "tools/validation/bay_port_20261227/verify.py"
+    },
+    {
+      "label": "Sep03 Trial (json)",
+      "path": "tools/validation/bay_port_20261227/sep03-trial.json"
+    },
+    {
+      "label": "Oct03 Trial (json)",
+      "path": "tools/validation/bay_port_20261227/oct03-trial.json"
+    },
+    {
+      "label": "Nov02 Trial (json)",
+      "path": "tools/validation/bay_port_20261227/nov02-trial.json"
+    },
+    {
+      "label": "Nov19 Trial (json)",
+      "path": "tools/validation/bay_port_20261227/nov19-trial.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep the time-coverage rule as a prospective research candidate. Derive the sample clock generically before wider testing."
+    }
+  ]
+}

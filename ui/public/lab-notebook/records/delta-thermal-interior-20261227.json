@@ -1,0 +1,104 @@
+{
+  "id": "delta-thermal-interior-20261227",
+  "title": "Can the same temperature method help at Delta and marsh thermometers?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "summary": "Six additional Delta stations averaged 0.133 °C absolute error for the first day, versus 0.147 for holding and 0.183 for yesterday’s mean.",
+  "question": "Does the one-day change from the last reading transfer to different water bodies in the same event?",
+  "physics": "The new sites support a daily signal, but it differs by place and time.",
+  "prediction": "The 300 eligible site and issue pairs passed the overall criteria. Two clocks lost narrowly to persistence.",
+  "decision": "Keep the short-range approach for further study.",
+  "method": [
+    "Run the earlier temperature method unchanged at all six independent dsm2.toml temperature check locations including Beldon Landing. Issue every six hours with seven prior days and a full day to score. Test on the raw temperatures at that same site. These local fits never enter channel transport."
+  ],
+  "measured": [
+    "Require lower MAE and RMS across eligible starts than both controls, four or more gauges with eight starts each and no site over 5% worse in mean absolute error than holding. Show changes by clock and gauge, and missed cases."
+  ],
+  "results": [
+    "Six additional Delta stations averaged 0.133 °C absolute error for the first day, versus 0.147 for holding and 0.183 for yesterday’s mean.",
+    "Mallard Island gained 25% against holding. Beldon Landing lost 3%, and Rio Vista lost 36% at 12 UTC."
+  ],
+  "limitations": [
+    "Each location used its own pre-issue measurements. No channel transport was tested.",
+    "Only one historical event, with revised observations, overlapping starts and no matched competing forecast. Availability by issue time is unverified."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_section_20261227/delta-thermal-interior-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_section_20261227/README.md"
+    },
+    {
+      "label": "Habitat (py)",
+      "path": "tools/validation/bay_section_20261227/habitat.py"
+    },
+    {
+      "label": "Habitat (json)",
+      "path": "tools/validation/bay_section_20261227/habitat.json"
+    },
+    {
+      "label": "Section Inputs (json)",
+      "path": "tools/validation/bay_section_20261227/section-inputs.json"
+    },
+    {
+      "label": "Section Inputs (npz)",
+      "path": "tools/validation/bay_section_20261227/section-inputs.npz"
+    },
+    {
+      "label": "Sources (py)",
+      "path": "tools/validation/bay_section_20261227/sources.py"
+    },
+    {
+      "label": "Verify (py)",
+      "path": "tools/validation/bay_section_20261227/verify.py"
+    },
+    {
+      "label": "Thermal Phase (py)",
+      "path": "tools/validation/bay_section_20261227/thermal_phase.py"
+    },
+    {
+      "label": "Thermal Phase (json)",
+      "path": "tools/validation/bay_section_20261227/thermal_phase.json"
+    },
+    {
+      "label": "Starts (py)",
+      "path": "tools/validation/bay_section_20261227/starts.py"
+    },
+    {
+      "label": "Starts (json)",
+      "path": "tools/validation/bay_section_20261227/starts.json"
+    },
+    {
+      "label": "Interior (py)",
+      "path": "tools/validation/bay_section_20261227/interior.py"
+    },
+    {
+      "label": "Section Interior (json)",
+      "path": "tools/validation/bay_section_20261227/section-interior.json"
+    },
+    {
+      "label": "Section Interior (npz)",
+      "path": "tools/validation/bay_section_20261227/section-interior.npz"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep the short-range approach for further study."
+    }
+  ]
+}

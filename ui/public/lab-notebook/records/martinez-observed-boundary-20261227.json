@@ -1,0 +1,91 @@
+{
+  "id": "martinez-observed-boundary-20261227",
+  "title": "What if the Martinez conductivity forecast were known?",
+  "date": "2026-12-27",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "Supplying future measurements raised inland error to 863.1 µS/cm from 747.5. Port Chicago error rose 76%.",
+  "question": "How much inland error remains when given the future Martinez gauge record?",
+  "physics": "The timing of incoming water and its concentration changes the imported amount, even if the time average rises.",
+  "prediction": "This test uses future data and earns no forecast credit.",
+  "decision": "Check exchange timing and vertical representativeness before changing the sea boundary.",
+  "method": [
+    "Diagnostic only. Repeat exactly the November 19, 2026 12 UTC control from nov19-frozen on the local guest. Replace only incoming concentration at 361 after the origin with each actual hourly MRZ value from bay_port_20261227, holding between readings. Use the original boundary until the first reading. Report gaps. Future information is deliberately used in this sensitivity experiment only."
+  ],
+  "measured": [
+    "Keep all original 58 matched withheld gauge-days and observations, body of water, initial state and station clocks. Compare with original, preissue constant hold and both forecast candidates. Record effect of concentration on incoming mass via the existing continuity calculation, phase effects, site error, lead groups and mass closure below one part per million."
+  ],
+  "results": [
+    "Supplying future measurements raised inland error to 863.1 µS/cm from 747.5. Port Chicago error rose 76%.",
+    "At Martinez, the mean over time was 23,788 but the incoming-water mean was 21,173. The reduction in incoming conductivity times volume matched the transport ledger."
+  ],
+  "limitations": [
+    "An hourly held point measurement with gaps cannot establish the cross-sectional concentration. The input experiment cannot isolate every flow error."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_martinez_20261227/martinez-observed-boundary-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_martinez_20261227/README.md"
+    },
+    {
+      "label": "Sea (py)",
+      "path": "tools/validation/bay_martinez_20261227/sea.py"
+    },
+    {
+      "label": "Carry (py)",
+      "path": "tools/validation/bay_martinez_20261227/carry.py"
+    },
+    {
+      "label": "Carry (json)",
+      "path": "tools/validation/bay_martinez_20261227/carry.json"
+    },
+    {
+      "label": "Verify (py)",
+      "path": "tools/validation/bay_martinez_20261227/verify.py"
+    },
+    {
+      "label": "Repeat (json)",
+      "path": "tools/validation/bay_martinez_20261227/repeat.json"
+    },
+    {
+      "label": "Repeat (npz)",
+      "path": "tools/validation/bay_martinez_20261227/repeat.npz"
+    },
+    {
+      "label": "Harmonic (json)",
+      "path": "tools/validation/bay_martinez_20261227/harmonic.json"
+    },
+    {
+      "label": "Harmonic (npz)",
+      "path": "tools/validation/bay_martinez_20261227/harmonic.npz"
+    },
+    {
+      "label": "Observed (json)",
+      "path": "tools/validation/bay_martinez_20261227/observed.json"
+    },
+    {
+      "label": "Observed (npz)",
+      "path": "tools/validation/bay_martinez_20261227/observed.npz"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Check exchange timing and vertical representativeness before changing the sea boundary."
+    }
+  ]
+}

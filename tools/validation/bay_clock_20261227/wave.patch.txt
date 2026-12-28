@@ -1,0 +1,287 @@
+diff --git a/python/fdmr_plugins/river_routing/model.py b/python/fdmr_plugins/river_routing/model.py
+index a87f48b2..2050043d 100644
+--- a/python/fdmr_plugins/river_routing/model.py
++++ b/python/fdmr_plugins/river_routing/model.py
+@@ -18,6 +18,7 @@ wave scale on that travel time, and a water factor on the water velocity.
+ 
+ from __future__ import annotations
+ 
++from bisect import bisect_right
+ from collections.abc import Sequence
+ from dataclasses import dataclass
+ 
+@@ -101,55 +102,82 @@ def at(series: Sequence[float], x: float) -> float:
+     return series[i] * (1 - f) + series[i + 1] * f
+ 
+ 
+-def _waves(els: list[Element], gs: Sequence[GaugeRecord], flows: list[list[float]], ws: list[float], wf: list[float]):
+-    """Which pair of gauges each element lies between, how far along, and its
+-    channel shape there; the wave's travel time from each segment's upstream
+-    gauge to each element, the sum over the elements on the way of length /
+-    (1.5 x water velocity) at that segment's typical flow; each segment's
+-    whole; and each element's time from the first gauge."""
+-    place = []
+-    for e in els:
+-        k = max(0, min(len(gs) - 2, sum(1 for g in gs[1:-1] if g.chainage <= e.mid)))
++@dataclass(frozen=True)
++class WaveClock:
++    """Time coordinate in seconds, integrated along the river from its first gauge."""
++
++    positions: list[float]
++    seconds: list[float]
++
++    def __call__(self, x: float) -> float:
++        # Boundaries include every gauge, even a gauge beyond the drawn mouth.
++        j = max(0, min(bisect_right(self.positions, x) - 1, len(self.positions) - 2))
++        a, b = self.positions[j], self.positions[j + 1]
++        return self.seconds[j] + (self.seconds[j + 1] - self.seconds[j]) * ((x - a) / (b - a))
++
++
++def _wave_geometry(els: list[Element], gs: Sequence[GaugeRecord], flows: list[list[float]], ws: list[float], wf: list[float]):
++    """Use the same signed time coordinate for routing, scenarios and ensemble coverage."""
++    stations = [g.chainage for g in gs]
++    typical = [sorted(q)[len(q) // 2] for q in flows]
++
++    def section(x: float):
++        k = max(0, min(len(gs) - 2, bisect_right(stations, x) - 1))
+         up, down = gs[k], gs[min(k + 1, len(gs) - 1)]
+         span = down.chainage - up.chainage
+-        f = 0.0 if span <= 0 else min(1.0, max(0.0, (e.mid - up.chainage) / span))
+-        place.append((k, f, between(up.shape, down.shape, f)))
+-    typical = [sorted(q)[len(q) // 2] for q in flows]
+-    travel_to = [0.0] * len(els)
+-    from_first = [0.0] * len(els)
+-    seg_total: dict[int, float] = {}
+-    for idx, (k, f, shape) in enumerate(place):
++        f = 0.0 if span <= 0 else min(1.0, max(0.0, (x - up.chainage) / span))
++        return k, f, between(up.shape, down.shape, f)
++
++    # Integrate inverse celerity over cells split at gauge positions. A short
++    # segment can fit entirely inside a single cell and still contributes time.
++    edges = sorted({els[0].start, *(el.end for el in els), *stations})
++    elapsed = [0.0]
++    for a, b in zip(edges[:-1], edges[1:], strict=True):
++        k, f, shape = section((a + b) / 2)
+         q = max(MIN_WAVE_FLOW, typical[k] * (1 - f) + typical[min(k + 1, len(gs) - 1)] * f)
+         c = WAVE_TO_WATER * shape.velocity(q) * wf[k]
+-        dt = els[idx].length / c * ws[k]
+-        prev = travel_to[idx - 1] if idx > 0 and place[idx - 1][0] == k else 0.0
+-        travel_to[idx] = prev + dt
+-        from_first[idx] = (from_first[idx - 1] if idx else 0.0) + dt
+-        seg_total[k] = travel_to[idx]
+-    return place, travel_to, seg_total, from_first
++        elapsed.append(elapsed[-1] + (b - a) * ws[k] / c)
++    origin = elapsed[edges.index(stations[0])]
++    clock = WaveClock(edges, [t - origin for t in elapsed])
++    place = [section(e.mid) for e in els]
++    travel = [clock(e.mid) - clock(stations[k]) for e, (k, _, _) in zip(els, place, strict=True)]
++    # Past the last gauge travel exceeds the gauge-to-gauge time. The
++    # downstream record then contributes its *earlier*, delayed value.
++    total = {k: clock(x) - clock(stations[k]) for k, x in enumerate(stations[1:])}
++    return place, travel, total or {0: 0.0}, clock
+ 
+ 
+-def travel_times(
++def _waves(els: list[Element], gs: Sequence[GaugeRecord], flows: list[list[float]], ws: list[float], wf: list[float]):
++    """Legacy diagnostics interpolate the fourth result at cell ends from chainage zero."""
++    place, travel, total, clock = _wave_geometry(els, gs, flows, ws, wf)
++    start = clock(0.0)
++    return place, travel, total, [clock(el.end) - start for el in els]
++
++
++def wave_clock(
+     length: float,
+     gauges: Sequence[GaugeRecord],
+     element_m: float = 1000.0,
+     wave_scale: Sequence[float] | None = None,
+     water_factor: Sequence[float] | None = None,
+-) -> list[float]:
+-    """The wave's travel time, s, from the first gauge to each gauge (in the
+-    order given), as `build` moves a change down the river: a change in the
+-    release reaches a gauge this long after it leaves (a what-if's changed
+-    release, #130)."""
++) -> WaveClock:
++    """The time coordinate used by build, including partial cells and tributary joins."""
+     gs = sorted(gauges, key=lambda g: g.chainage)
+     ws = list(wave_scale) if wave_scale else [1.0] * max(1, len(gs) - 1)
+     wf = list(water_factor) if water_factor else [1.0] * max(1, len(gs) - 1)
+-    els = elements_for(length, element_m)
+-    _, _, _, from_first = _waves(els, gs, [filled(g.flow) for g in gs], ws, wf)
+-    out = []
+-    for g in gauges:
+-        past = [k for k, e in enumerate(els) if e.end <= g.chainage + 1e-6]
+-        out.append(from_first[past[-1]] if past and g.chainage > gs[0].chainage else 0.0)
+-    return out
++    return _wave_geometry(elements_for(length, element_m), gs, [filled(g.flow) for g in gs], ws, wf)[3]
++
++
++def travel_times(
++    length: float,
++    gauges: Sequence[GaugeRecord],
++    element_m: float = 1000.0,
++    wave_scale: Sequence[float] | None = None,
++    water_factor: Sequence[float] | None = None,
++) -> list[float]:
++    """Travel time from the first gauge to each station in the original input order."""
++    clock = wave_clock(length, gauges, element_m, wave_scale, water_factor)
++    return [clock(g.chainage) for g in gauges]
+ 
+ 
+ def build(
+@@ -180,14 +208,14 @@ def build(
+     n = len(flows[0])
+     els = elements_for(length, element_m)
+ 
+-    place, travel_to, seg_total, _ = _waves(els, gs, flows, ws, wf)
++    place, travel_to, seg_total, clock = _wave_geometry(els, gs, flows, ws, wf)
+ 
+-    # Each inflow from its joining element down, delayed by the wave's travel from there.
++    # Time a tributary from its actual join, including the first partial cell.
+     joined = []
+     for x, series in inflows:
+         ej = next((e for e, el in enumerate(els) if el.mid >= x), None)
+         if ej is not None:
+-            joined.append((ej, filled(series)))
++            joined.append((ej, clock(x), filled(series)))
+ 
+     flow = [[0.0] * len(els) for _ in range(n)]
+     area = [[0.0] * len(els) for _ in range(n)]
+@@ -196,7 +224,7 @@ def build(
+         up, down = flows[k], flows[min(k + 1, len(gs) - 1)]
+         t_up = travel_to[e] / step
+         t_down = (seg_total.get(k, 0.0) - travel_to[e]) / step
+-        here = [(s, (travel_to[e] - travel_to[ej]) / step) for ej, s in joined if e >= ej]
++        here = [(s, (clock(els[e].mid) - start) / step) for ej, start, s in joined if e >= ej]
+         for i in range(n):
+             q = (1 - f) * at(up, i - t_up) + f * at(down, i + t_down) + sum(at(s, i - lag) for s, lag in here)
+             q = max(q, 1e-3)
+diff --git a/python/fdmr_runner/ensemble.py b/python/fdmr_runner/ensemble.py
+index aff9d8ca..b7e396de 100644
+--- a/python/fdmr_runner/ensemble.py
++++ b/python/fdmr_runner/ensemble.py
+@@ -127,7 +127,10 @@ def route_river(length: float, gauges: Sequence[RiverGauge], probes: Mapping[str
+         )
+         for name, e in probe_indices.items():
+             k, downstream_weight, _ = place[e]
+-            last = targets[-1] - (segment_total[k] - travel[e] if downstream_weight else 0)
++            # Above the first gauge the upstream sample is back-projected.
++            # Below the last gauge neither sample needs any future input.
++            lookahead = max(0.0, -travel[e], segment_total[k] - travel[e] if downstream_weight else 0.0)
++            last = targets[-1] - lookahead
+             for t in targets[1:]:
+                 if t > last:
+                     break
+diff --git a/python/fdmr_runner/scenario.py b/python/fdmr_runner/scenario.py
+index cc9067eb..5e982e32 100644
+--- a/python/fdmr_runner/scenario.py
++++ b/python/fdmr_runner/scenario.py
+@@ -138,26 +138,10 @@ def carried_on(records: list, gauges: list, changes: list[Release], t0: int, ste
+     from fdmr_plugins.river_routing import model
+ 
+     n = len(records[0].flow)
+-    # The wave's travel time to each gauge, and to the reach's end: a gauge there, flowing as the last.
+-    gs = sorted(range(len(records)), key=lambda i: records[i].chainage)
+-    last = records[gs[-1]]
+-    ends = list(records)
+-    if length > last.chainage + 1.0:
+-        ends.append(model.GaugeRecord(length, last.shape, last.flow))
+-    more = len(ends) - len(records)
+-    ws = list(wave_scale) + [wave_scale[-1]] * more if wave_scale else None
+-    wf = list(water_factor) + [water_factor[-1]] * more if water_factor else None
+-    lag = model.travel_times(length, ends, wave_scale=ws, water_factor=wf)
+-    lag_end = lag[-1] if more else lag[gs[-1]]
+-    xs = sorted((r.chainage, t) for r, t in zip(ends, lag))
+-
+-    def lag_at(x: float) -> float:  # the travel time at a place along the reach, linear between gauges
+-        if x <= xs[0][0]:
+-            return xs[0][1]
+-        for (x0, a), (x1, b) in zip(xs, xs[1:]):
+-            if x <= x1:
+-                return a + (b - a) * (x - x0) / (x1 - x0) if x1 > x0 else b
+-        return xs[-1][1]
++    # Anchor releases, individual joins and the mouth on the field's clock.
++    lag_at = model.wave_clock(length, records, wave_scale=wave_scale, water_factor=water_factor)
++    lag = [lag_at(r.chainage) for r in records]
++    lag_end = lag_at(length)
+ 
+     parts: list[tuple[float, float, list[float]]] = []  # (from chainage, its travel time, change there)
+     if changes:
+--- /dev/null
++++ b/python/tests/test_river_wave_clock.py
+@@ -0,0 +1,76 @@
++"""Wave travel is anchored to stations, not the sequence of containing cells."""
++
++import numpy as np
++import pytest
++from fdmr_plugins.river_routing import model
++from fdmr_runner import ensemble
++from fdmr_store import Value
++
++SHAPE = model.ChannelShape(1.0, 1.0, 1.0, 0.0, 1.0, 1.0, 1)  # 1 m/s water, 1.5 m/s wave
++
++
++def test_ramp_from_downstream_gauge_is_delayed_beyond_it():
++    t = np.arange(120)
++    x = [0.0, 4500.0, 18100.0]
++    gs = [model.GaugeRecord(a, SHAPE, (50 + t - a / 1350).tolist()) for a in x]
++    field = model.build(35000, gs, 0, 900)
++    for k, e in enumerate(field.elements):
++        assert field.flow[60][k] == pytest.approx(110 - e.mid / 1350, abs=1e-10)
++    assert field.flow[60][4] == gs[1].flow[60]
++    assert model.travel_times(35000, list(reversed(gs))) == pytest.approx(
++        [a / 1.5 for a in reversed(x)]
++    )
++
++
++def test_pulse_and_join_keep_their_volume_and_origin():
++    n = 150
++    pulse = [9.0 if i == 30 else 0.0 for i in range(n)]
++    q = [40.0 + a for a in pulse]
++    gs = [
++        model.GaugeRecord(0.0, SHAPE, [40.0] * n),
++        model.GaugeRecord(4500.0, SHAPE, q),
++    ]
++    f = model.build(18000.0, gs, 0, 900, inflows=[(7225.0, pulse)])
++    for k, e in enumerate(f.elements[4:], start=4):
++        v = np.asarray(f.flow)[:, k] - 40.0
++        origins = [4500.0] if e.mid < 7225 else [4500.0, 7225.0]
++        assert v.sum() * 900 == pytest.approx(8100.0 * len(origins))
++        mean_time = (np.arange(n) - 30) @ v * 900 / v.sum()
++        assert mean_time == pytest.approx((e.mid - np.mean(origins)) / 1.5, abs=1e-8)
++        assert np.array(f.area)[:, k] * np.array(f.velocity)[:, k] == pytest.approx(
++            v + 40.0
++        )
++
++
++def test_subcell_segment_speed_and_nondrawn_gauge():
++    # The first two stations occupy a single kilometre. The last lies beyond the draw limit.
++    gs = [model.GaugeRecord(x, SHAPE, [40.0] * 8) for x in (100.0, 350.0, 3600.0)]
++    clock = model.wave_clock(3000, gs, wave_scale=[2.0, 0.5], water_factor=[1.0, 0.5])
++    assert clock(100.0) == pytest.approx(0.0)
++    assert clock(350.0) == pytest.approx(500 / 1.5)
++    assert clock(3600.0) == pytest.approx((500 + 3250) / 1.5)
++    assert clock(1100.0) - clock(350.0) == pytest.approx(500.0)
++
++
++def test_single_gauge_above_and_below_respects_native_horizon():
++    issue = 1795089600
++    targets = [issue + 3600 * i for i in range(13)]
++    src = ensemble.Series(issue, issue, (1, 2), {t: (40.0, 50.0) for t in targets})
++    g = ensemble.RiverGauge(6500.0, SHAPE, [Value(issue, 40.0)], src)
++    r = ensemble.route_river(
++        10000,
++        [g],
++        {"above": 500.0, "on": 6500.0, "below": 9500.0},
++        targets[-1],
++        warmup=3600,
++    )
++    # Above needs data 4000 seconds ahead. The on-gauge and downstream points do not.
++    assert max(r["above"].values) == targets[-3]
++    assert max(r["on"].values) == max(r["below"].values) == targets[-1]
++
++
++def test_existing_hindcast_scripts_still_receive_times_at_element_ends():
++    gauges = [model.GaugeRecord(250.0, SHAPE, [40.0])]
++    cells = model.elements_for(4000)
++    _, _, _, ends = model._waves(cells, gauges, [[40.0]], [1.0], [1.0])
++    assert ends == pytest.approx([e.end / 1.5 for e in cells])

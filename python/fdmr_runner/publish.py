@@ -567,7 +567,7 @@ def publish_river(region_dir: Path, region, store: Store, cdir: Path, reach: str
     readings: list[tuple[str, int]] = []  # each gauge's newest reading used, by its source (#80)
     for g in gauges:
         shape = shapes[g.site]
-        vals = store.values(g.source, g.site, g.parameter, t0, now + STEP)
+        vals = store.values(g.source, g.site, g.parameter, t0, now + 1)
         if not vals:
             raise ValueError(f"gauge {g.site} has no discharge in the store")
         measured = regular([(v.t, v.value) for v in vals], t0, STEP, i_now + 1)
@@ -598,7 +598,9 @@ def publish_river(region_dir: Path, region, store: Store, cdir: Path, reach: str
         else:
             how = (f"{who}, joined over a day" +
                    (f", to {utc(t0 + fc_end * STEP)}, then held" if fc_end is not None else ", which covers nothing ahead: held"))
-        assumed.append({"input": f"{g.source} {g.site} {g.parameter} ({g.role})", "how": how, "last_reading": last_t})
+        join = forecast.river_join(measured, fc, flow, i_now, STEP, BLEND_S) if fc_end is not None else {}
+        assumed.append({"input": f"{g.source} {g.site} {g.parameter} ({g.role})", "how": how, "last_reading": last_t,
+                        **({"discharge_join": join} if join else {})})
         records.append(model.GaugeRecord(chainage[g.site], shape, flow))
 
     # Virtual gauges: estimated storm inflow where an ungauged catchment joins below the last gauge (#116).
@@ -794,7 +796,7 @@ def publish_river(region_dir: Path, region, store: Store, cdir: Path, reach: str
             )
     # When each forecast used was fetched, by its own source (the store keeps
     # fetch times, not the agencies' issue times).
-    issues = [(g.forecast["source"], forecast.forecast_issued(store, g.forecast, g.site, g.parameter)) for g in gauges if g.forecast]
+    issues = [(g.forecast["source"], forecast.forecast_issued(store, g.forecast, g.site, g.parameter, now=now)) for g in gauges if g.forecast]
     entry = {
         "id": reach, "kind": "river-routing", "dims": 1, "elements": len(els), "layers": 1,
         "fields": ["flow", "area", "velocity", "volume", "dispersion", *(["lateral_mixing"] if lateral is not None else []),

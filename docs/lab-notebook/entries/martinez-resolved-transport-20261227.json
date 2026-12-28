@@ -1,0 +1,83 @@
+{
+  "id": "martinez-resolved-transport-20261227",
+  "title": "Does the spring and neap signal improve inland conductivity?",
+  "date": "2026-12-27",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "Four tidal frequencies cut Martinez RMS error from 4,166 to 1,965 µS/cm. Inland daily error rose from 747.5 to 884.8.",
+  "question": "Can the more accurate four-constituent boundary model improve the salt forecast at withheld stations?",
+  "physics": "The modeled flux depends on which concentrations coincide with incoming water. The transport ledger confirmed the change.",
+  "prediction": "The gauge result passed but the withheld inland sites failed.",
+  "decision": "Reject the direct boundary replacement.",
+  "method": [
+    "Use the fixed 28-day M2, S2, K1 and O1 model of martinez-spring-neap and its fixed 25-hour recent mean. Hold instantaneous values on the five-minute clock. Replace only the future incoming conductivity at node 361. No refitting using inland results."
+  ],
+  "measured": [
+    "Score the same 306 measured coastal hours, and every one of 58 withheld station-days against original, free, initialized, last reading and two-constituent estimates. Report daily MAE, 1–2, 3–5, 6–10, 11–14 and final partial day, individual sites and budgets. Require lower coastal RMSE, lower overall inland MAE and no lead or station MAE loss over five percent for further study as a forecast. Require salt residual below one ppm, unchanged control water and analysis. No matched agency predictions assumed. One sparse event cannot justify operational rollout."
+  ],
+  "results": [
+    "Four tidal frequencies cut Martinez RMS error from 4,166 to 1,965 µS/cm. Inland daily error rose from 747.5 to 884.8.",
+    "Port Chicago error rose 92%. Less salt entered with the incoming water, despite almost no change to the mean over time."
+  ],
+  "limitations": [
+    "One sparse event with revised inputs and a partial last day. The longer fit also used a different observation history."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_flood_20261227/martinez-resolved-transport-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_flood_20261227/README.md"
+    },
+    {
+      "label": "Inflow (py)",
+      "path": "tools/validation/bay_flood_20261227/inflow.py"
+    },
+    {
+      "label": "Inflow (json)",
+      "path": "tools/validation/bay_flood_20261227/inflow.json"
+    },
+    {
+      "label": "Four (py)",
+      "path": "tools/validation/bay_flood_20261227/four.py"
+    },
+    {
+      "label": "Verify (py)",
+      "path": "tools/validation/bay_flood_20261227/verify.py"
+    },
+    {
+      "label": "Mrz Resolved (npz)",
+      "path": "tools/validation/bay_flood_20261227/mrz-resolved.npz"
+    },
+    {
+      "label": "Mrz Resolved (json)",
+      "path": "tools/validation/bay_flood_20261227/mrz-resolved.json"
+    },
+    {
+      "label": "Mrz Fixed (npz)",
+      "path": "tools/validation/bay_flood_20261227/mrz-fixed.npz"
+    },
+    {
+      "label": "Mrz Fixed (json)",
+      "path": "tools/validation/bay_flood_20261227/mrz-fixed.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject the direct boundary replacement."
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "id": "delta-thermal-start-clock-20261227",
+  "title": "Does the one-day temperature gain survive other issue times?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "research",
+  "summary": "Across 223 additional first-day forecasts at six sites, temperature error fell from 0.238 to 0.186 °C against the last observation.",
+  "question": "Is the apparent gain from anticipating the temperature cycle confined to forecasts starting before sunrise?",
+  "physics": "The apparent gain extends beyond the early morning issue.",
+  "prediction": "Each site improved across the new clocks together, with local reversals by time of day.",
+  "decision": "Keep for independent tests. Do not activate at all stations.",
+  "method": [
+    "Use the previous six-inlet first-day comparison unchanged. Test the other three six-hourly UTC starts (18, 00, 06) each day inside the same archived window. The original 12 UTC score is the reference only."
+  ],
+  "measured": [
+    "Judge each clock on MAE and root mean of the mean squared errors against holding and the 25-hour mean. Inspect station MAE within and across clocks. Report incomplete clocks and adverse cases."
+  ],
+  "results": [
+    "Across 223 additional first-day forecasts at six sites, temperature error fell from 0.238 to 0.186 °C against the last observation.",
+    "The new method beat both controls at all three clocks on average. At 06 UTC Freeport lost 6% and Rough and Ready Island lost 14% to holding."
+  ],
+  "limitations": [
+    "Only one historical event, with revised observations, overlapping starts and no matched competing forecast. Availability by issue time is unverified."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_section_20261227/delta-thermal-start-clock-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_section_20261227/README.md"
+    },
+    {
+      "label": "Habitat (py)",
+      "path": "tools/validation/bay_section_20261227/habitat.py"
+    },
+    {
+      "label": "Habitat (json)",
+      "path": "tools/validation/bay_section_20261227/habitat.json"
+    },
+    {
+      "label": "Section Inputs (json)",
+      "path": "tools/validation/bay_section_20261227/section-inputs.json"
+    },
+    {
+      "label": "Section Inputs (npz)",
+      "path": "tools/validation/bay_section_20261227/section-inputs.npz"
+    },
+    {
+      "label": "Sources (py)",
+      "path": "tools/validation/bay_section_20261227/sources.py"
+    },
+    {
+      "label": "Verify (py)",
+      "path": "tools/validation/bay_section_20261227/verify.py"
+    },
+    {
+      "label": "Thermal Phase (py)",
+      "path": "tools/validation/bay_section_20261227/thermal_phase.py"
+    },
+    {
+      "label": "Thermal Phase (json)",
+      "path": "tools/validation/bay_section_20261227/thermal_phase.json"
+    },
+    {
+      "label": "Starts (py)",
+      "path": "tools/validation/bay_section_20261227/starts.py"
+    },
+    {
+      "label": "Starts (json)",
+      "path": "tools/validation/bay_section_20261227/starts.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep for independent tests. Do not activate at all stations."
+    }
+  ]
+}

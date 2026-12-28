@@ -1,0 +1,75 @@
+{
+  "id": "martinez-head-input-20261227",
+  "title": "Is the large north Delta level swing already in the Martinez tide?",
+  "date": "2026-12-27",
+  "phase": "Bay and offshore evidence assessment",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "The Martinez boundary had 97.1% of the measured semidiurnal amplitude and peaked seven minutes early.",
+  "question": "Is the water-surface variation imposed at the seaward boundary large enough to explain SDC's excess tide before it enters the river?",
+  "physics": "Excess amplitude at the entrance cannot explain the larger variation inside the river on this record.",
+  "prediction": "The measured boundary was incomplete.",
+  "decision": "Do not substitute a reconstructed tide. Inspect the inland response.",
+  "method": [
+    "Compare the frozen boundary series, verified against the original tidefile, to the exact CDEC MRZ gauge after issue and its last prior value within six hours. Inspect cadence, common coverage, level residual, mean offset, stage amplitude and timing, and support for a direct boundary counterfactual. Also inventory water observations at the already mapped channels between Martinez and Freeport, including Georgiana, Rio Vista, Hood, the cross channel, the Sacramento and western stations with confirmed placement. Keep archived level data separate from forecasts."
+  ],
+  "measured": [
+    "Consider a controlled substitution only with 95 percent coverage of quarter hours after issue, both forecast endpoints present within one observation interval, no gap over one hour, a common stage datum with median absolute offset of the signed differences under 0.5 m, verified exact level assignment, and a real discrepancy above a millimetre. If already observed, skip a duplicate solution."
+  ],
+  "results": [
+    "The Martinez boundary had 97.1% of the measured semidiurnal amplitude and peaked seven minutes early.",
+    "The gauge supported 986 of 1,328 quarter hours. The median level difference was 11.12 cm. Coverage failed the 95% rule."
+  ],
+  "limitations": [
+    "The shared clock contains 802 times from one historical event. Gauge and channel averages may differ. Observation revisions are possible and the original time of receipt is unknown."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_martinez_head_20261227/martinez-head-input-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_martinez_head_20261227/README.md"
+    },
+    {
+      "label": "Archived forcing and records",
+      "path": "tools/validation/bay_martinez_head_20261227/estuary.npz"
+    },
+    {
+      "label": "Input receipt",
+      "path": "tools/validation/bay_martinez_head_20261227/estuary.json"
+    },
+    {
+      "label": "Extraction",
+      "path": "tools/validation/bay_martinez_head_20261227/extract.py"
+    },
+    {
+      "label": "River comparison",
+      "path": "tools/validation/bay_martinez_head_20261227/growth.py"
+    },
+    {
+      "label": "All gauge scores",
+      "path": "tools/validation/bay_martinez_head_20261227/growth.json"
+    },
+    {
+      "label": "Offline check",
+      "path": "tools/validation/bay_martinez_head_20261227/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Do not substitute a reconstructed tide. Inspect the inland response."
+    }
+  ]
+}

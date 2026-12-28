@@ -1,0 +1,71 @@
+{
+  "id": "river-heat-confluence-20261227",
+  "title": "Does tributary heat mix in the same proportion as the water?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "supported",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "retain",
+  "summary": "The revised balance mixed 10 and 18 °C water in equal flows to 14 °C. Reordering tributaries no longer changed the result.",
+  "question": "The advection step carries the full local river flow, after which tributary heat is applied separately. Can that order distort branch fractions or generate water outside its source temperatures?",
+  "physics": "Simultaneous incoming heat fluxes conserve energy on the test volumes. The stability step uses the full incoming turnover.",
+  "prediction": "Numerical correctness only. No forecast gain has been measured.",
+  "decision": "Retain the conservative heat update locally.",
+  "method": [
+    "Isolate tributary mixing with no surface flux and fixed control volumes. Compare the current step to combining all known inflow temperatures simultaneously with the remaining main flow. Use downstream discharge including routed inflows. When tributary flow exceeds discharge, assume a local perfectly mixed loss of the excess and report that limitation. Keep discharge and water ledgers unchanged. Use incoming turnover for stability. Test unequal, multiple and dominant tributaries, reversed iteration order, missing observations and no-tributary controls."
+  ],
+  "measured": [
+    "Require the exact one-step finite-volume heat balance on constant geometry, a steady mixing limit within numerical error, boundedness and order independence in all supported tests. Check a range of travel steps. Require unaltered weather-only output, original flow and station inputs and passing river and non-Bay regressions. Capture source hashes, run times and previous control."
+  ],
+  "results": [
+    "The revised balance mixed 10 and 18 °C water in equal flows to 14 °C. Reordering tributaries no longer changed the result.",
+    "The previous calculation reached 31.26 °C with no source warmer than 18 °C. The new result stayed within the source temperatures across all 15 tests."
+  ],
+  "limitations": [
+    "When side inflow exceeds local discharge, the excess is assumed to leave at mixed temperature. Heat exchange with a changing local storage volume is unresolved."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_seasons_20261227/river-heat-confluence-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_seasons_20261227/README.md"
+    },
+    {
+      "label": "Offline verification",
+      "path": "tools/validation/bay_seasons_20261227/verify.py"
+    },
+    {
+      "label": "Thermal controls and tests",
+      "path": "tools/validation/bay_seasons_20261227/thermal.py"
+    },
+    {
+      "label": "Original results",
+      "path": "tools/validation/bay_seasons_20261227/thermal-control.json"
+    },
+    {
+      "label": "Repaired results",
+      "path": "tools/validation/bay_seasons_20261227/thermal.json"
+    },
+    {
+      "label": "Local changes and regression tests",
+      "path": "tools/validation/bay_seasons_20261227/temperature.patch.txt"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Retain the conservative heat update locally."
+    }
+  ]
+}

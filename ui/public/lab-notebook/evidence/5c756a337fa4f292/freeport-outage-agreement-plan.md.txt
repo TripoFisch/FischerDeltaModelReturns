@@ -1,0 +1,14 @@
+# Does the other instrument bridge the Freeport outage?
+
+Registered December 28, 2026 UTC before this local test on the dedicated research guest and workstation. Control is Sturgeon 2.1.2 at `511623e1969e0cfd3aa880995c5d1310c82f4379` plus the earlier local watershed repairs, including the local station check, one-issue reader corrected pool accounting, signed wave travel and the complete mean hold. Source and input hashes accompany the results.
+
+Can an uninterrupted temperature record resolve a disagreement that began during a gap in its companion?
+
+Compare the continuity decision with both earlier rules on each time. Check for changes when the input order is reversed, future values are poisoned, measurements are delayed and a new gap occurs. Report choice and abstention counts. Verify synthetic controls including a genuine common step and a second instrument that also loses coverage.
+
+Any selection outside the disagreement, with insufficient history, or with both series interrupted fails. Require at least three independent events, supported receipt times and confirmation of sensor independence before any automatic application.
+
+The earlier paired-continuity rule abstained for the full July 14 disagreement at Freeport. A 90-minute gap in CDEC was bracketed by agreeing readings before and a large disagreement immediately after, while USGS had five intervening readings. This is explicitly a known failure and development case, not an independent confirmation. Use the same Freeport CDEC FPT and USGS 11447650 records, windows and verification clocks as bay_thermal_consensus_20261228. Review every exact common time in April 1 07 UTC to December 3 08 UTC. No examination of protected future data or intervention in issued forecasts. No same-issue third model or independent sensor.
+Use the unchanged sustained disagreement, same direction, seven-day support and 24-hour expiry rules. For gaps in joint observations test the candidate reference instrument's own continuity instead of requiring joint samples throughout the outage. It must have a maximum one-hour gap since the last agreement, remain within 3 °C of its own last agreeing value and have no step over 3 °C. The other must have an actual observation gap longer than an hour after agreement, a step over 3 °C on resumption and remain inconsistent. Require the same pair clock after resumption with no joint gap over one hour. Do not select a source if the two series both jump, both stop or any condition fails. Verify leading and trailing gaps, sensor symmetry and expiry before considering the method. Enforce exactly the same limits for either input orientation.
+
+No online edits, no change to issued predictions, no opening protected forward tests. Use existing published evidence and local copies only. Record failures and limits. Stop on a mismatch in source, units, timestamps or coverage. No production promotion from a diagnostic or a synthetic check.

@@ -1,0 +1,179 @@
+{
+  "area": "river",
+  "runs": {
+    "control": {
+      "added": 0.0,
+      "area": "river",
+      "before": 11733500508962.195,
+      "budget": {
+        "in": 128980847871739.5,
+        "mass_end": 9416002947117.428,
+        "mass_start": 11733500508962.195,
+        "out": 131298345511645.42,
+        "substeps_most": 16,
+        "unaccounted": 78061.15625
+      },
+      "case": "nov02",
+      "fringe": {
+        "added": 0.0,
+        "endpoints": []
+      },
+      "minimum": 0.33821039080286114,
+      "sha256": "040a858af772f5720d4743649a390b94baf02c0592d9d4593663fcc860638660",
+      "source": "62e1434cbb7189398fb36fc3e63963972cb4ca7366dbd3e3ccb2e74c8994a8d9",
+      "start": {
+        "added": 0.0,
+        "gauges": [
+          {
+            "channel": 90,
+            "hours": 0,
+            "site": "OH4",
+            "skipped": "insufficient or stale readings"
+          },
+          {
+            "channel": 229,
+            "hours": 25,
+            "model": 466.3146916468273,
+            "observed": 373.16666666666663,
+            "site": "VCU",
+            "skipped": "incomplete set of split gauges"
+          }
+        ],
+        "issue": 1793606400,
+        "unit": "uS/cm m3"
+      },
+      "stations": [
+        "OH4",
+        "VCU",
+        "Old R at Bacon Island",
+        "Middle R at Middle River",
+        "San Joaquin R at Prisoners Point",
+        "Sacramento R at Port Chicago",
+        "Sacramento R at Collinsville",
+        "Sacramento R at Emmaton",
+        "San Joaquin R at Antioch",
+        "San Joaquin R at Jersey Point"
+      ],
+      "supported": false,
+      "targets": {
+        "Old River": [
+          84,
+          85,
+          86,
+          88,
+          89,
+          90,
+          91,
+          92,
+          94,
+          95,
+          96,
+          97,
+          101,
+          102,
+          104,
+          105,
+          106,
+          107,
+          108,
+          111,
+          236,
+          237,
+          238,
+          239,
+          240,
+          241,
+          242,
+          243,
+          244,
+          232,
+          255,
+          257,
+          252,
+          253,
+          254
+        ]
+      },
+      "trial": false
+    }
+  },
+  "sha256": "a0953078c67d127be274624015496b600ab1f180be8b745b91be0ad30cea48d3",
+  "warm": {
+    "branch": "50abcc58a059d8c578490d63a997b562d89faa6ce9ba70dab4f2274368365f93",
+    "cache": "4018996ce0e33dc66dd67cfa1e3120280390f8d23a6ecb54566244b466196d5f",
+    "case": "nov02",
+    "end": 1794816000,
+    "issue": 2016,
+    "names": [
+      "Sacramento R at Mallard Island",
+      "Grizzly Bay",
+      "Hunter Cut at Montezuma Slough",
+      "Montezuma Slough at Beldon Landing",
+      "Montezuma Slough at Roaring River",
+      "Montezuma Slough at National Steel",
+      "Sacramento R near Sherman Island",
+      "Threemile Slough at San Joaquin R",
+      "Sacramento R at Rio Vista Bridge",
+      "Cache Slough at Liberty Island",
+      "Georgiana Slough at Sacramento R",
+      "Sacramento R at Hood",
+      "False River near Oakley",
+      "Dutch Slough at Jersey Island",
+      "Holland Cut near Bethel Island",
+      "Old R at Highway 4",
+      "Turner Cut near Holt",
+      "Victoria Canal near Byron",
+      "Victoria Island",
+      "West Canal at Clifton Court Intake",
+      "Old R at Clifton Court Intake",
+      "Old R upstream of Mountain House Creek",
+      "Old R above Doughty Cut",
+      "Union Island",
+      "Old R near Tracy",
+      "Old R at Tracy Wildlife Association",
+      "Doughty Cut above Grant Line Canal",
+      "Grant Line Canal East",
+      "Grant Line Canal",
+      "Middle R at Undine Road",
+      "Middle R at Tracy Blvd",
+      "Tom Paine Slough near Pescadero",
+      "San Joaquin R at Mossdale Bridge",
+      "San Joaquin R at Garwood Bridge",
+      "Rough and Ready Island",
+      "Old R at Bacon Island",
+      "Middle R at Middle River",
+      "San Joaquin R at Prisoners Point",
+      "Sacramento R at Port Chicago",
+      "Sacramento R at Collinsville",
+      "Sacramento R at Emmaton",
+      "San Joaquin R at Antioch",
+      "San Joaquin R at Jersey Point"
+    ],
+    "origin": 1793606400,
+    "package": "ba6a3d45769870e54bde48b8a6b4accc971be631803d1089169caeee9924f874",
+    "sources": {
+      "dsm2.toml": "9850a61d3d2b61e9e993e49e75c38d76dc80adedb0008c2f56bdc6ce688cf234",
+      "forecast_origin.py": "e631cb5d35d28eea3bec73d253975c876cd83a28bdc916235cd43d725ece711a",
+      "nov02.json": "95ca3535f71ed65cec28894f6bf5bf731da015076eddca026b5e2039e4ea80a1",
+      "qual_driver.py": "506543c22aedea5569c7bacd7370fb7e1104a2c251ef4a9d8fcbf71aa89bf6ce",
+      "warm.py": "0079ac80a34c8640b250507e9d2c674d15cbb8090f532e81f6e2dd0bfb1897f1"
+    },
+    "state": "62e1434cbb7189398fb36fc3e63963972cb4ca7366dbd3e3ccb2e74c8994a8d9",
+    "truth": "119e19822a2f97772cb105770900cce3349eb3673a816090192ef4886f453e94",
+    "water": {
+      "basin_flow": [
+        "5c6d334556b6d7fda27c27919dc869f714b5293c3c3c05ca93f0a9ddabcbd460",
+        "ca578b92aca61eeeb942ecae28fb0053929037e544a87027a7ccc4ebe0d8dbee"
+      ],
+      "basin_volume": [
+        "7f65900b9dc37ada3a2ef6aa1c2b9070159081e8183af15fc44f9ce2d6a81ed4",
+        "f01b3113f0801dbb45803825d949764914889ce1fa6f139ab07023d8b7602e01"
+      ],
+      "flow": "749bd08b0527215cd529b00e9304b50b65e0dee7ecb3f845db90ae5161bfc5eb",
+      "opening_flow": "35382b6297b28dec67975215eaf59d10c42b3cb332d4f458c7c4ba9923a2fd86",
+      "pool_volume": "2cd3de7db3ec35eb38caebd629f5f4912cdc22943f94874f857c184d2188cb91",
+      "qext": "f8f7b1e8392ebb6ef4889165b3c8522f18dbef295d15e483c2ac8394a33562c6",
+      "volume": "ecd3ac6469b0871acc9bbe70830d07ff156049102b00401946f0fb714483a6ab"
+    }
+  }
+}

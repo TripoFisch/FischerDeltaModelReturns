@@ -544,6 +544,7 @@ def simulate(op: Operated, run: Run, specs: dict, first: int, watch=None, points
     es: np.ndarray | None = None
     flat: np.ndarray | None = None
     blocks: list = []
+    flow_parts = {}
     if points:
         p0 = sv.points()
         flat = np.empty((run.steps + 1, len(p0)), dtype=np.float32)
@@ -569,7 +570,13 @@ def simulate(op: Operated, run: Run, specs: dict, first: int, watch=None, points
             inflow.append((nd, given))
             if points and run.qext is not None:
                 run.qext[i + 1, op.qext_columns[name]] = given
-        sv.step(params, inflow)
+        parts = sv.step(params, inflow)
+        # Older bindings only expose end states. Preserve that interface for
+        # old wheels while recording the accepted intervals when available.
+        if points and parts > 1 and hasattr(sv, "flow_parts"):
+            flow_parts[i + 1] = sv.flow_parts()
+            if len(flow_parts[i + 1]) != parts:
+                raise ValueError("incomplete flow history for divided step")
         op.rules.after_step()
         zs[i] = sv.node_levels()
         qs[i] = sv.end_flows()
@@ -591,6 +598,7 @@ def simulate(op: Operated, run: Run, specs: dict, first: int, watch=None, points
         return out
     pts = points_from(flat, op.sections)
     pts.blocks = [b for b, _ in blocks]
+    pts.flow_parts = flow_parts
     return (*out, pts)
 
 

@@ -1,0 +1,75 @@
+{
+  "id": "freeport-thermometer-crosscheck-20261227",
+  "title": "Why is the Freeport water-temperature error so large?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "All 65 of the 20,539 matched Freeport readings more than 3 °C apart came from one episode on July 14 and 15.",
+  "question": "Do simultaneous water temperatures from CDEC and USGS disagree at Freeport, or does the large error appear in both feeds?",
+  "physics": "One unusually cold value persisted through an entire forecast start. The pair cannot establish the cause.",
+  "prediction": "A single episode dominates the July error.",
+  "decision": "Preserve both feeds. Test a paired warning before changing any inputs.",
+  "method": [
+    "Read USGS water temperature at 11447650 on the frozen clock. Verify source, unit and raw qualifiers. Exclude explicit estimates. Count exact matches, paired differences and missing records by month. Check for a Celsius to Fahrenheit interpretation only if the recorded units disagree. Inspect absolute differences above the existing three-degree CDEC spike threshold and same-series steps larger than that within an hour. Report long runs and status at every earlier issue including the largest error. Do not remove or replace observations."
+  ],
+  "measured": [
+    "Report at least 24 common readings to make a monthly comparison. Require independent evidence to attribute a sensor problem. Keep observer time and actual availability separate."
+  ],
+  "results": [
+    "All 65 of the 20,539 matched Freeport readings more than 3 °C apart came from one episode on July 14 and 15.",
+    "CDEC remained at 6.39 °C while USGS averaged 21.46 °C. Both use Celsius. By 13:15 UTC on July 15 CDEC had returned to 21.5 °C."
+  ],
+  "limitations": [
+    "This is a historical measurement-time comparison. Original receipt times cannot be confirmed. The feeds may not be independent. No outside forecast was available on the same issues."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_freeport_heat_20261227/freeport-thermometer-crosscheck-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_freeport_heat_20261227/README.md"
+    },
+    {
+      "label": "Archive reader",
+      "path": "tools/validation/bay_freeport_heat_20261227/station.py"
+    },
+    {
+      "label": "USGS observations",
+      "path": "tools/validation/bay_freeport_heat_20261227/freeheat.npz"
+    },
+    {
+      "label": "Receipt",
+      "path": "tools/validation/bay_freeport_heat_20261227/freeheat.json"
+    },
+    {
+      "label": "Paired analysis",
+      "path": "tools/validation/bay_freeport_heat_20261227/crosscheck.py"
+    },
+    {
+      "label": "Results",
+      "path": "tools/validation/bay_freeport_heat_20261227/crosscheck.json"
+    },
+    {
+      "label": "Verification",
+      "path": "tools/validation/bay_freeport_heat_20261227/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Preserve both feeds. Test a paired warning before changing any inputs."
+    }
+  ]
+}

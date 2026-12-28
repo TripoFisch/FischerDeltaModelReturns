@@ -157,8 +157,17 @@ def carried_on(store: Store, f: dict, t0: int, n: int, now: int, use_river_forec
 
         fcg = cnrfc_forecast(store, fc, t0, STEP, n, now, t0 + n * STEP, hindcast)
         if fcg is not None:
-            g, last = extend(g, fcg, i_now, n, BLEND)
-            how = f"{'archived ' if hindcast else ''}forecast {fc['point']} to {dss.label(t0 + last * STEP)[0] if last else 'now'}"
+            extended, last = extend(g, fcg, i_now, n, BLEND)
+            if last is not None:
+                g = extended
+                how = f"{'archived ' if hindcast else ''}forecast {fc['point']} to {dss.label(t0 + last * STEP)[0]}"
+    if how == "held" and f.get("average_h"):
+        # Missing forecast hours are not gaps in a tide record. Including
+        # them in centred windows progressively drops one side of the tide
+        # and can freeze a partial-cycle mean for the whole forecast.
+        width = int(f["average_h"] * 3600 / STEP)
+        observed = running_mean(g[: i_now + 1], width)
+        return filled(observed + [None] * (n - len(observed))), f"held at its last {f['average_h']} h mean"
     if how == "held" and f.get("hold") == "mean_25h":
         # A tidal signal held at one moment would freeze half a tide: hold its
         # mean over the last 25 hours instead.

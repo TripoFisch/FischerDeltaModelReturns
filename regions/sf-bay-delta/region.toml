@@ -490,6 +490,9 @@ role = "main"
 source = "cdec"
 duration = "E"
 usgs_site = "11407150"
+# Retain the USGS channel measurements. Score discharge at the mapped
+# CDEC GRL station, also the location of GRIC1, one model cell downstream.
+flow_check_at_station = true
 forecast = { source = "cnrfc", group = "FeatherYuba", point = "GRIC1" }
 
 [[gauges]]

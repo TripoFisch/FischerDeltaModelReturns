@@ -1,0 +1,90 @@
+{
+  "id": "slough-approach-head-20261228",
+  "title": "How fast is the river crossing each slough entrance?",
+  "date": "2026-12-28",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "summary": "The Sacramento approaches both forks at about 0.45 m/s. Sutter goes wrong near slack water.",
+  "question": "Can main river speed, local acceleration and pressure across the bend plausibly affect the two differently?",
+  "method": [
+    "Compare signed upstream and bypass discharges at both fork nodes divided by area. Prefer synchronized endpoint area if recoverable, also report reach area as a proxy. Give median and tails of speed, direction and velocity head U²/(2g). Compute the head difference associated with a change of speed, separate from the full velocity head. Determine bank side and local signed curvature along the main channel using the archived map. Report a first-order bend head for the branch bank relative to midstream, with sensitivity to the measuring distance. Compare to the modelled stage difference along the entire slough reach and to times of right and wrong flow direction at both stations. Check the same times with DSM2. Distinguish observed flow from simulated speed. No free coefficients or tuning."
+  ],
+  "measured": [
+    "Reject any vacuum inference from speed alone. Document sign and scale, uncertainty, gauge support and the relative roles of head, inertia and loss. Reject quantitative attribution from a sign alone or if curvature changes sign with scale. Do not add a pressure correction based on this screen."
+  ],
+  "results": [
+    "The simulated approach and continuing speeds were 0.450 and 0.417 m/s at Sutter and 0.431 and 0.385 m/s at Steamboat.",
+    "At 200 m the mapped bends suggest a bank rise of 2.65 mm at Sutter and 0.61 mm at Steamboat. The bend radius depends on the length used.",
+    "Sutter and Steamboat discharge errors were 52.25 and 53.97 m³/s against 52.24 and 53.99 for DSM2 at 1,323 and 1,327 matched quarter hours.",
+    "During 29 false Sutter reversals, the main approach ran upstream 20 times. Median speed fell to 0.041 m/s and kinetic head to 0.086 mm. The junction level was rising 27 times."
+  ],
+  "limitations": [
+    "The gauge comparison uses slough reach transport. The instantaneous mouth alone has 28 false upstream samples at Sutter. Speeds are modeled section averages.",
+    "Use the November 19 2026 noon UTC through December 3 08 UTC historical water records in bay_november_20261227 and bay_fork_water_20261227, their SHA-256 receipts, the same-clock discharge readings in bay_clock_20261227, and the earlier channel-map receipt. Use no later observations for tuning or state updates. Diagnostic replay, no live skill inference. Do not open the protected archive. No observations of pressure at the mouths. Do not deploy."
+  ],
+  "reproduction": [
+    "Use the frozen plan and field report in tools/validation/bay_fork_pressure_20261228. The scores can be checked from the archived arrays with Python, NumPy and pytest. Mapping dependencies are in receipts.json. The full runs also require the private offline packages and matching compiled solver."
+  ],
+  "physics": "The full kinetic head is about one centimeter. The change along the main river is much smaller. The outer bank can be higher on a bend.",
+  "prediction": "Both solvers have nearly the same errors and both reproduce the 29 spurious Sutter reversals.",
+  "decision": "Keep the current solver. Test changing pressure and branch draw separately. Nothing was deployed.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before examining new results."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Completed on the research guest. Keep the current solver. Test changing pressure and branch draw separately."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_fork_pressure_20261228/slough-approach-head-plan.md"
+    },
+    {
+      "label": "Field report, sources and reproduction guide",
+      "path": "tools/validation/bay_fork_pressure_20261228/README.md"
+    },
+    {
+      "label": "Inputs and numerical checks",
+      "path": "tools/validation/bay_fork_pressure_20261228/receipts.json"
+    },
+    {
+      "label": "test_fork_pressure.py",
+      "path": "tools/validation/bay_fork_pressure_20261228/test_fork_pressure.py"
+    },
+    {
+      "label": "head.py",
+      "path": "tools/validation/bay_fork_pressure_20261228/head.py"
+    },
+    {
+      "label": "terrain.py",
+      "path": "tools/validation/bay_fork_pressure_20261228/terrain.py"
+    },
+    {
+      "label": "make_fields.py",
+      "path": "tools/validation/bay_fork_pressure_20261228/make_fields.py"
+    },
+    {
+      "label": "check_forks.py",
+      "path": "tools/validation/bay_fork_pressure_20261228/check_forks.py"
+    },
+    {
+      "label": "junctions.npz",
+      "path": "tools/validation/bay_fork_pressure_20261228/junctions.npz"
+    },
+    {
+      "label": "chords.json",
+      "path": "tools/validation/bay_fork_pressure_20261228/chords.json"
+    },
+    {
+      "label": "heads.json",
+      "path": "tools/validation/bay_fork_pressure_20261228/heads.json"
+    }
+  ]
+}

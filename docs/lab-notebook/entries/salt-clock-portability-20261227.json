@@ -1,0 +1,69 @@
+{
+  "id": "salt-clock-portability-20261227",
+  "title": "Does the gauge coverage rule survive a change in model step or neighbouring gauges?",
+  "date": "2026-12-27",
+  "phase": "Forecast verification",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "summary": "With the current shared count a gauge with all 25 hourly readings loses eligibility as soon as a neighbour reports every 15 minutes. Counting occupied hours independently preserves the same innovation.",
+  "question": "Can the same independent-hour calculation work with other model clocks and preserve the original safety checks?",
+  "physics": "A different gauge's reporting frequency cannot change how many hours this station covered.",
+  "prediction": "The rule resolves an eligibility inconsistency. Only a matched replay can test its effect on predictions.",
+  "decision": "Retain the independent-hour implementation for controlled studies. Keep the operating rule unchanged.",
+  "method": [
+    "Build a research-only analysis using the ordinary station sampler and innovation rule with a physical step duration and at most one coverage vote per hour. Exercise the same measurements on one-, five- and fifteen-minute model steps. Include a full hourly gauge with one quarter-hour neighbour, partial coverage at 12 and 13 hours, an excessive reading, below-base readings, a missing model sample, and future changes. Also compare the production-size five-minute replay with the prior fixed-step bay_port method before relying on the new method."
+  ],
+  "measured": [
+    "Require identical decisions and innovations under clock changes for the same physical support, no future sensitivity, acceptance at 13 hours and refusal at 12 of 25. Preserve the station mean and fault exclusions. Require agreement with the earlier research implementation at the existing clock on the three full and three thinned cases. Keep experimental if the skill tests are inconclusive."
+  ],
+  "results": [
+    "With the current shared count a gauge with all 25 hourly readings loses eligibility as soon as a neighbour reports every 15 minutes. Counting occupied hours independently preserves the same innovation.",
+    "The new rule admitted 13 hours and declined 12 on the one-, five- and fifteen-minute model clocks. A missing model value dropped the thirteenth hour. The excessive reading and the below-base pair stayed excluded. Later readings made no difference. The full-hour innovation remained 0.105361.",
+    "On all three historical schedules and their reduced versions, the portable calculation agreed with the earlier five-minute research method."
+  ],
+  "limitations": [
+    "These are reused historical periods with some later boundary information. The forecast comparisons pair each model and hold on the same clocks. The available evidence does not establish skill against an independent DSM2 forecast with this update.",
+    "The 25-hour rule assumes a regular model step that divides the hour. One occupied hour does not guarantee uniform sampling within that hour."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_cadence_20261227/salt-clock-portability-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_cadence_20261227/README.md"
+    },
+    {
+      "label": "Controlled clock changes",
+      "path": "tools/validation/bay_cadence_20261227/synthetic.py"
+    },
+    {
+      "label": "Station decisions by step",
+      "path": "tools/validation/bay_cadence_20261227/synthetic.json"
+    },
+    {
+      "label": "Independent coverage test",
+      "path": "tools/validation/bay_cadence_20261227/occupied.py"
+    },
+    {
+      "label": "Replay and matching logic",
+      "path": "tools/validation/bay_cadence_20261227/advance.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Retain the independent-hour implementation for controlled studies. Keep the operating rule unchanged."
+    }
+  ]
+}

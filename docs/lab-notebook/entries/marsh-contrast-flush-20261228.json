@@ -1,0 +1,103 @@
+{
+  "id": "marsh-contrast-flush-20261228",
+  "title": "How fast is a separate Second Mallard correction flushed out?",
+  "date": "2026-12-28",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "The change applied at Second Mallard fell below ten percent in 23.5 and 28 hours. The largest remaining difference there after two days was under 2.06 percent.",
+  "question": "How long does the added contrast survive in each branch, and which end of Second Mallard carries the adjustment out?",
+  "physics": "The two runs matched in water and the differential tracer budget closed. Only one window met the short-memory rule.",
+  "prediction": "Neither start established reliable multiday salinity.",
+  "decision": "Test the gradient along the inflow path. Leave the isolated channel correction off.",
+  "method": [
+    "Subtract the single-start solution from the double-start solution on identical water. Follow the signed EC-volume change at 490 and 489, cumulative incoming and outgoing change by end and the time to first fall below 50 and 10 percent of the original absolute difference at 490. Include later resurgence, largest absolute difference after 48 and 120 hours, and reversal of sign. Do not count recirculated flow as unique water."
+  ],
+  "measured": [
+    "Require the differential budget to close within 0.01 percent of the absolute starting difference and matching clocks. Flag a short memory if the difference falls below ten percent before one lunar day and stays under ten percent after 48 hours. Do not change the transport law."
+  ],
+  "results": [
+    "The change applied at Second Mallard fell below ten percent in 23.5 and 28 hours. The largest remaining difference there after two days was under 2.06 percent.",
+    "The net contrast left mainly through 398 toward First Mallard, where the largest response reached about one fifth of the original change."
+  ],
+  "limitations": [
+    "Four retrospective replays on the two historical inputs. No verified operational receipt history or matching DSM2 at these stations. A local water budget reaches 3.57 parts per million even though tracer accounting closes."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_marsh_flux_20261228/marsh-contrast-flush-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_marsh_flux_20261228/README.md"
+    },
+    {
+      "label": "End flux monitor",
+      "path": "tools/validation/bay_marsh_flux_20261228/track.py"
+    },
+    {
+      "label": "Water and salt accounting",
+      "path": "tools/validation/bay_marsh_flux_20261228/balance.py"
+    },
+    {
+      "label": "Lead scores and budgets",
+      "path": "tools/validation/bay_marsh_flux_20261228/balance.json"
+    },
+    {
+      "label": "Tests",
+      "path": "tools/validation/bay_marsh_flux_20261228/test_flux.py"
+    },
+    {
+      "label": "Verification",
+      "path": "tools/validation/bay_marsh_flux_20261228/verify.py"
+    },
+    {
+      "label": "flux-nov02-double json",
+      "path": "tools/validation/bay_marsh_flux_20261228/flux-nov02-double.json"
+    },
+    {
+      "label": "flux-nov02-double npz",
+      "path": "tools/validation/bay_marsh_flux_20261228/flux-nov02-double.npz"
+    },
+    {
+      "label": "flux-nov02-reserve json",
+      "path": "tools/validation/bay_marsh_flux_20261228/flux-nov02-reserve.json"
+    },
+    {
+      "label": "flux-nov02-reserve npz",
+      "path": "tools/validation/bay_marsh_flux_20261228/flux-nov02-reserve.npz"
+    },
+    {
+      "label": "flux-nov19-double json",
+      "path": "tools/validation/bay_marsh_flux_20261228/flux-nov19-double.json"
+    },
+    {
+      "label": "flux-nov19-double npz",
+      "path": "tools/validation/bay_marsh_flux_20261228/flux-nov19-double.npz"
+    },
+    {
+      "label": "flux-nov19-reserve json",
+      "path": "tools/validation/bay_marsh_flux_20261228/flux-nov19-reserve.json"
+    },
+    {
+      "label": "flux-nov19-reserve npz",
+      "path": "tools/validation/bay_marsh_flux_20261228/flux-nov19-reserve.npz"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered on December 28 before testing this question."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Results checked on 28 December UTC. Test the gradient along the inflow path. Leave the isolated channel correction off."
+    }
+  ]
+}

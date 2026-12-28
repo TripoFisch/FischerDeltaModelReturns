@@ -134,6 +134,37 @@ export class DisplayWater {
     });
   }
 
+  /** Only the ambient symbol may follow a detailed stream across the
+   * routed river's section. Reject branches, short fragments and banks. */
+  streamCrossing(centre: Point, left: Point, right: Point): Point | null {
+    const cos = Math.cos(centre[1] * Math.PI / 180);
+    const d = sub(right, left);
+    const span = Math.hypot(d[0] * cos, d[1]) * 111195;
+    if (!span || this.contains(centre)) return null;
+    let hit: Point | null = null;
+    for (const { a, b } of this.streams.query(box(left, right))) {
+      const v = sub(b, a), q = sub(a, left), den = cross(d, v);
+      if (Math.abs(den) < 1e-24) continue;
+      const t = cross(q, v) / den, u = cross(q, d) / den;
+      if (t < 0 || t > 1 || u < 0 || u > 1) continue;
+      const length = Math.hypot(v[0] * cos, v[1]) * 111195;
+      // Same segment for at least 10 m on each side, within 45 degrees
+      // of the flow direction. A second crossing is always ambiguous.
+      if (hit || Math.abs(t - 0.5) * span > 25 || Math.min(u, 1-u) * length < 10 ||
+          Math.abs(den * cos) * 111195 ** 2 < Math.SQRT1_2 * span * length) return null;
+      hit = [left[0] + t*d[0], left[1] + t*d[1]];
+    }
+    if (!hit) return null;
+    const step = sub(hit, centre);
+    for (const {a, b} of this.edges.query(box(centre, hit))) {
+      const v = sub(b, a), q = sub(a, centre), den = cross(step, v);
+      if (Math.abs(den) < 1e-24) continue;
+      const t = cross(q, v) / den, u = cross(q, step) / den;
+      if (t >= 0 && t <= 1 && u >= 0 && u <= 1) return null;
+    }
+    return hit;
+  }
+
   contains(p: Point): boolean {
     const px = p[0], py = p[1];
     if (!Number.isFinite(px) || !Number.isFinite(py)) return false;

@@ -1,0 +1,75 @@
+{
+  "id": "gridley-sunlight-path-20261227",
+  "title": "Does the sunlight a water parcel receives explain the afternoon misses?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "Explicit sunlight along the path reduced daytime RMS error from 0.185 to 0.176 °C. At night it increased from 0.141 to 0.172.",
+  "question": "Can explicit day length and solar exposure explain the part of Gridley heating missed by a smooth daily cycle?",
+  "physics": "Day length explains some heating. Clear-sky sunlight alone cannot track cooling overnight.",
+  "prediction": "The first chronological group and night checks failed.",
+  "decision": "Keep the earlier approach for research. Reject this substitution.",
+  "method": [
+    "Use river_routing.heat.sunlight with the configured Gridley coordinates, clear sky and sea-level reference. Integrate nine half-hour midpoint values over the 4.5-hour travel path. In each prior seven-day window fit a constant and a nonnegative response to this mean radiation for Gridley minus the release 4.5 hours earlier. Predict the change in that difference, anchored to the last reading. Future calendar sunlight is known at issue. No future measured weather or temperature enters."
+  ],
+  "measured": [
+    "Compare the same exact pairs, earlier same-day-clock method, daily sine wave, travel alone and holding. Report individual lead, day, night, first and second periods with their MAE and RMS. Report the response distribution and how often it reaches zero."
+  ],
+  "results": [
+    "Explicit sunlight along the path reduced daytime RMS error from 0.185 to 0.176 °C. At night it increased from 0.141 to 0.172.",
+    "Overall 4.5-hour RMS was 0.174 against 0.164 for the prior same-clock comparison."
+  ],
+  "limitations": [
+    "Travel time is assumed. The two chronological groups are from one historical event without verified issue-time receipts or a matched competitor."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_thermometers_20261227/gridley-sunlight-path-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_thermometers_20261227/README.md"
+    },
+    {
+      "label": "Feather (py)",
+      "path": "tools/validation/bay_thermometers_20261227/feather.py"
+    },
+    {
+      "label": "Feather (json)",
+      "path": "tools/validation/bay_thermometers_20261227/feather.json"
+    },
+    {
+      "label": "Duration (py)",
+      "path": "tools/validation/bay_thermometers_20261227/duration.py"
+    },
+    {
+      "label": "Verify (py)",
+      "path": "tools/validation/bay_thermometers_20261227/verify.py"
+    },
+    {
+      "label": "Path Sun (py)",
+      "path": "tools/validation/bay_thermometers_20261227/path_sun.py"
+    },
+    {
+      "label": "Path Sun (json)",
+      "path": "tools/validation/bay_thermometers_20261227/path_sun.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep the earlier approach for research. Reject this substitution."
+    }
+  ]
+}

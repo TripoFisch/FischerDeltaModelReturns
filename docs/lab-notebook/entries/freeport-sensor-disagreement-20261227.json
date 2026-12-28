@@ -1,0 +1,71 @@
+{
+  "id": "freeport-sensor-disagreement-20261227",
+  "title": "Can paired thermometers flag a stalled water reading?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "summary": "A symmetric warning detected 54 of 65 differences over 3 °C after an initial eleven readings and cleared at the first agreement.",
+  "question": "Can a warning recognize persistent sensor disagreement without blaming a specific provider or rejecting real temperature changes?",
+  "physics": "Stalled readings can occur on both feeds at once. A disagreement does not identify a bad instrument.",
+  "prediction": "This test diagnoses input disagreement only.",
+  "decision": "Keep the warning as a research tool with an explicit unknown state.",
+  "method": [
+    "Apply both ways on the latest common sample only when both latest valid observations have exactly the same timestamp. Require 126 shared occupied hours over the past seven days, typical absolute difference at most 3 °C over that history and difference strictly above 3 °C at the final pair. Distinguish sustained disagreement when the final four hours each contain at least one paired sample and every difference exceeds that limit with the same sign. Report whether exactly one series was constant in that span. Give an explicit unassessed state on stale or missing pairs. No inference about which instrument is accurate. Check every common sample as well as issue starts and count recovery delays."
+  ],
+  "measured": [
+    "Keep only a research diagnostic if it identifies the known persistent episode, clears at first agreement, is symmetric under source exchange, rejects gaps and passes synthetic cases of co-occurring abrupt cooling, delayed receipt, missingness, duplicate times, constant peers and a reversal of disagreement. Perturb later observations and confirm issue decisions are unchanged."
+  ],
+  "results": [
+    "A symmetric warning detected 54 of 65 differences over 3 °C after an initial eleven readings and cleared at the first agreement.",
+    "Both sources were flat in 30 of the 54 windows. The warning matched when the feeds changed places and when later values were altered. We could assess 658 of 813 starts using observation times."
+  ],
+  "limitations": [
+    "The episode was already known. Independence of the feeds is unclear. Stored receipt times support none of 813 scheduled issues, so this is a historical measurement-time check. No matched outside forecast."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_temperature_pair_20261227/freeport-sensor-disagreement-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_temperature_pair_20261227/README.md"
+    },
+    {
+      "label": "Warning calculation",
+      "path": "tools/validation/bay_temperature_pair_20261227/paired.py"
+    },
+    {
+      "label": "Symmetry and gap tests",
+      "path": "tools/validation/bay_temperature_pair_20261227/test_paired.py"
+    },
+    {
+      "label": "Scoring",
+      "path": "tools/validation/bay_temperature_pair_20261227/agreement.py"
+    },
+    {
+      "label": "Measurements and errors",
+      "path": "tools/validation/bay_temperature_pair_20261227/agreement.json"
+    },
+    {
+      "label": "Offline checks",
+      "path": "tools/validation/bay_temperature_pair_20261227/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep the warning as a research tool with an explicit unknown state."
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "mallard-branch-gradient-20261228",
+  "title": "How different is the tide at Second Mallard?",
+  "date": "2026-12-28",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "Second Mallard averaged 0.318 PSU fresher in October and 0.678 PSU fresher in November than First Mallard.",
+  "question": "Is there a stable temporal and salinity difference between the two reserve sites, even without a usable USGS salt reading?",
+  "physics": "A repeatable mean difference coexists with different short-term variations.",
+  "prediction": "Matched observations establish a target for the model, without scoring it.",
+  "decision": "Retain the stations as separate checks and compare the simulated gradient.",
+  "method": [
+    "Compare First and Second Mallard reserve observations on the same exact hourly clocks for salinity and temperature in their shared units. Per UTC month report mean, RMS and median signed Second minus First difference, signs, timing and the same harmonic fit used in the prior study. Compare both to the provisional USGS series only as a check on timing. Count missing hours and avoid bridging gaps."
+  ],
+  "measured": [
+    "Require 72 observations over seven days in each month and at least two months with the same mean gradient sign and consistent hourly phase lead within one hour across months before describing a repeated pattern. A gradient alone cannot set the measurement convention at either branch."
+  ],
+  "results": [
+    "Second Mallard averaged 0.318 PSU fresher in October and 0.678 PSU fresher in November than First Mallard.",
+    "The salt tide peaked within 0.29 hours of First Mallard, yet correlations of hourly changes were −0.115 and 0.134. December had insufficient support."
+  ],
+  "limitations": [
+    "The common clock starts in October. Neither sensor establishes exchange through a particular channel."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_mallard_provisional_20261228/mallard-branch-gradient-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_mallard_provisional_20261228/README.md"
+    },
+    {
+      "label": "Flagged series extraction",
+      "path": "tools/validation/bay_mallard_provisional_20261228/extract.py"
+    },
+    {
+      "label": "Provisional observations",
+      "path": "tools/validation/bay_mallard_provisional_20261228/provisional.npz"
+    },
+    {
+      "label": "Flags and hashes",
+      "path": "tools/validation/bay_mallard_provisional_20261228/provisional.json"
+    },
+    {
+      "label": "Reserve comparison",
+      "path": "tools/validation/bay_mallard_provisional_20261228/paired_rush.py"
+    },
+    {
+      "label": "Paired months",
+      "path": "tools/validation/bay_mallard_provisional_20261228/paired_rush.json"
+    },
+    {
+      "label": "Offline check",
+      "path": "tools/validation/bay_mallard_provisional_20261228/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered on December 28 before testing this question."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Results checked on 28 December UTC. Retain the stations as separate checks and compare the simulated gradient."
+    }
+  ]
+}

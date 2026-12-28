@@ -1,0 +1,79 @@
+{
+  "id": "delta-salt-wave-budget-20261227",
+  "title": "Does the changed discharge preserve the common salt starting point and budget?",
+  "date": "2026-12-27",
+  "phase": "Coupling and restart",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "summary": "All three experiments reproduced the saved water fields and original starting analysis. Absolute unaccounted fractions stayed below 0.000000144.",
+  "question": "Can only the future boundary change while concentrations, measured comparisons and hydraulic support remain identical through the starting time?",
+  "physics": "The conductivity-volume ledgers include the initial adjustment separately.",
+  "prediction": "This accounting check cannot establish predictive accuracy.",
+  "decision": "Retain the matched transport records for research.",
+  "method": [
+    "Verify each supplied flow and external-source clock, exact saved hydraulic fields, native driver and frozen manifest. Compare analysis statistics and restart hashes. Check both conductivity-volume ledgers, including assimilation separately."
+  ],
+  "measured": [
+    "Require identical branch point, observations, hydraulic prehistory and analysis increments. Check the one-part-per-million accounting limit separately for each branch. No inference of a physical mass of dissolved salts from conductivity alone."
+  ],
+  "results": [
+    "All three experiments reproduced the saved water fields and original starting analysis. Absolute unaccounted fractions stayed below 0.000000144.",
+    "All 378 effective inputs matched. Starting state and cutoff hashes agreed and all 166 daily comparisons had identical support."
+  ],
+  "limitations": [
+    "One storm with revised historical measurements and incomplete station coverage. Day 14 has 20 hours. Changed river forcing cannot demonstrate a competitive win against DSM2."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_inlet_salt_20261227/delta-salt-wave-budget-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_inlet_salt_20261227/README.md"
+    },
+    {
+      "label": "Transport trial",
+      "path": "tools/validation/bay_inlet_salt_20261227/transport.py"
+    },
+    {
+      "label": "Matched scoring",
+      "path": "tools/validation/bay_inlet_salt_20261227/budgets.py"
+    },
+    {
+      "label": "Full results",
+      "path": "tools/validation/bay_inlet_salt_20261227/budgets.json"
+    },
+    {
+      "label": "Offline checks",
+      "path": "tools/validation/bay_inlet_salt_20261227/verify.py"
+    },
+    {
+      "label": "Transport evidence saltwave-american",
+      "path": "tools/validation/bay_inlet_salt_20261227/saltwave-american.json"
+    },
+    {
+      "label": "Transport evidence saltwave-mean",
+      "path": "tools/validation/bay_inlet_salt_20261227/saltwave-mean.json"
+    },
+    {
+      "label": "Transport evidence saltwave-relay",
+      "path": "tools/validation/bay_inlet_salt_20261227/saltwave-relay.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Retain the matched transport records for research."
+    }
+  ]
+}

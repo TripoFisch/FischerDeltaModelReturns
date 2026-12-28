@@ -1713,14 +1713,51 @@ impl Network {
         max_dz: f64,
         threads: usize,
     ) -> Result<(usize, usize), StepError> {
+        self.step_adaptive_fast_observed(
+            state,
+            ws,
+            dt,
+            before,
+            after,
+            set,
+            halvings,
+            max_dz,
+            threads,
+            &mut |_, _| {},
+        )
+    }
+
+    /// As [`Self::step_adaptive_fast`], visiting each accepted interval in time
+    /// order. A whole step that is retried contributes nothing to the integral.
+    /// Only use the recorded intervals after the entire step succeeds.
+    ///
+    /// # Errors
+    /// As for [`Self::step_adaptive_fast`].
+    #[allow(clippy::too_many_arguments)]
+    pub fn step_adaptive_fast_observed(
+        &self,
+        state: &mut State,
+        ws: &mut Workspace,
+        dt: f64,
+        before: &Forcing,
+        after: &Forcing,
+        set: &Settings,
+        halvings: u32,
+        max_dz: f64,
+        threads: usize,
+        accepted: &mut impl FnMut(f64, &State),
+    ) -> Result<(usize, usize), StepError> {
         match self.step_fast(state, ws, dt, after, set, max_dz, threads) {
-            Ok(iters) => Ok((1, iters)),
+            Ok(iters) => {
+                accepted(dt, state);
+                Ok((1, iters))
+            }
             Err(e) if halvings == 0 => Err(e),
             Err(_) => {
                 let saved = ws.old.clone();
                 state.copy_from(&saved);
                 let mid = Forcing::between(before, after, 0.5);
-                let (a_steps, a_it) = self.step_adaptive_fast(
+                let (a_steps, a_it) = self.step_adaptive_fast_observed(
                     state,
                     ws,
                     dt / 2.0,
@@ -1730,8 +1767,9 @@ impl Network {
                     halvings - 1,
                     max_dz,
                     threads,
+                    accepted,
                 )?;
-                let (b_steps, b_it) = self.step_adaptive_fast(
+                let (b_steps, b_it) = self.step_adaptive_fast_observed(
                     state,
                     ws,
                     dt / 2.0,
@@ -1741,6 +1779,7 @@ impl Network {
                     halvings - 1,
                     max_dz,
                     threads,
+                    accepted,
                 )?;
                 Ok((a_steps + b_steps, a_it + b_it))
             }

@@ -1,6 +1,6 @@
-# After Sturgeon 2.1.2
+# After Sturgeon 2.1.3
 
-The [2.1.2 release](release-2.1.2.md) covers the Delta solver, regional checks, fish habitat, salinity units and weather inputs. Extend the archive of genuinely issued forecasts, verify missing habitat inputs and test fish outcomes separately from water conditions.
+The [2.1.3 release](release-2.1.3.md) covers river travel time, heat, Delta transport, shorelines and forecast history. Follow the [fork and salt results](../tools/validation/bay_fork_pressure_20261228/README.md) upstream. Separate initial inventory from returning tidal water at Holland Cut, predict the Sutter and Steamboat split from measured stage timing and verify marsh drainage times. Keep collecting issued forecasts through day 14 and test fish outcomes separately from water conditions.
 
 [Release 2.1.0](release-2.1.0.md) remains the field-validation checkpoint. The outstanding research questions concern December salt supply at Rotterdam, pre-peak and returning deep flow west of Benicia, and the cross-bay difference in crest heights during Hurricane Sandy. The [selection record](../tools/validation/scorecard_20261225/eighteenth/selection.md) lists the failed tests and accepted controls.
 

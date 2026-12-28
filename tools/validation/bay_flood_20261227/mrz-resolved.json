@@ -1,0 +1,2131 @@
+{
+  "origin": 1795089600,
+  "end": 1796284800,
+  "prediction_sha256": {
+    "records": "db29208b77008ed3a5972d19f4758e52b94a1e779a38142791d783806bdbf621",
+    "free": "e86b3ac9865b083f2060863f06cd86517bc1c348ff32173ff29618622c21e8c0",
+    "assimilated": "017d6da4e6126537690aeab074a7ddcb50d7ffa23dea31ff8c00f602f769afa8"
+  },
+  "pairing": {
+    "initial_state_sha256": "ce53c1313f6921e485322e2e50a08bca8139ba3fcbdce921fb8d3183be029fa3",
+    "branch_state_sha256": "36da663928121fd32f5901568a3dd0a7c15830cfd88896726c8151fba6a07c65",
+    "free_final_state_sha256": "999d4a4d64bb49e4213416cf132cb039f5bf34d333e47623bebeef1aad58c676",
+    "analysis_final_state_sha256": "3b13953c6563a9a6e1d5a47aa2ee2ee7788010f152e33a74f832260b0d54492f",
+    "branch_record": 1761,
+    "branch_time": 1794998700,
+    "identical_before_analysis": true,
+    "compared_pre_analysis_samples": 100,
+    "analysis_observation_cutoff": 1795089600
+  },
+  "free_mass_check": {
+    "mass_start": 8630695561360.015,
+    "mass_end": 8386262488380.921,
+    "in": 176905792560412.47,
+    "out": 177150224489946.62,
+    "unaccounted": -1143444.9375,
+    "substeps_most": 18,
+    "quantity": "EC * water volume",
+    "units": "uS/cm*m3",
+    "interval": {
+      "begin_record": 0,
+      "end_record": 6048,
+      "begin_time": 1794470400,
+      "end_time": 1796284800,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1794470400,
+      "step_s": 300,
+      "flux_interval": "(begin,end]"
+    },
+    "normalized_residual_units": "1",
+    "unaccounted_over_mass": -1.3248583840904445e-07,
+    "unaccounted_over_throughput": -3.229559398611667e-09
+  },
+  "analysis_mass_check": {
+    "mass_start": 8353967288379.599,
+    "mass_end": 8281386707749.359,
+    "in": 128287591420901.81,
+    "out": 128077375518505.36,
+    "unaccounted": 193090.712890625,
+    "substeps_most": 18,
+    "assimilated": -282796676117.4004,
+    "quantity": "EC * water volume",
+    "units": "uS/cm*m3",
+    "interval": {
+      "begin_record": 1761,
+      "end_record": 6048,
+      "begin_time": 1794998700,
+      "end_time": 1796284800,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1794470400,
+      "step_s": 300,
+      "flux_interval": "(begin,end]"
+    },
+    "normalized_residual_units": "1",
+    "unaccounted_over_mass": 2.311365441413865e-08,
+    "unaccounted_over_throughput": 7.531868148593903e-10
+  },
+  "held_out": [
+    "Old R at Bacon Island",
+    "Middle R at Middle River",
+    "San Joaquin R at Prisoners Point",
+    "Sacramento R at Port Chicago",
+    "Sacramento R at Collinsville",
+    "Sacramento R at Emmaton",
+    "San Joaquin R at Antioch",
+    "San Joaquin R at Jersey Point"
+  ],
+  "rows": [
+    {
+      "gauge": "Grizzly Bay",
+      "group": "given",
+      "lead_day": 0,
+      "measured": 16311.434782608696,
+      "assimilated": 16050.41339201936,
+      "free": 16331.369158419922,
+      "samples": 92,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Grizzly Bay",
+      "group": "given",
+      "lead_day": 1,
+      "measured": 16134.40625,
+      "assimilated": 15841.931092999876,
+      "free": 16073.827273707486,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Grizzly Bay",
+      "group": "given",
+      "lead_day": 2,
+      "measured": 15799.65625,
+      "assimilated": 15540.22713864904,
+      "free": 15744.089391408452,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Grizzly Bay",
+      "group": "given",
+      "lead_day": 3,
+      "measured": 15692.875,
+      "assimilated": 15128.088773188307,
+      "free": 15311.223117268928,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Grizzly Bay",
+      "group": "given",
+      "lead_day": 4,
+      "measured": 15436.708333333334,
+      "assimilated": 14699.237939703458,
+      "free": 14863.148063092523,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Grizzly Bay",
+      "group": "given",
+      "lead_day": 5,
+      "measured": 15463.489583333334,
+      "assimilated": 14354.885503871677,
+      "free": 14500.249880941114,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Grizzly Bay",
+      "group": "given",
+      "lead_day": 6,
+      "measured": 15760.59375,
+      "assimilated": 14130.53116581678,
+      "free": 14259.18923190436,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Grizzly Bay",
+      "group": "given",
+      "lead_day": 7,
+      "measured": 15902.231578947369,
+      "assimilated": 13991.17066729526,
+      "free": 14106.696720889006,
+      "samples": 95,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Grizzly Bay",
+      "group": "given",
+      "lead_day": 8,
+      "measured": 15721.71875,
+      "assimilated": 13805.679709508579,
+      "free": 13914.142028285607,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Grizzly Bay",
+      "group": "given",
+      "lead_day": 9,
+      "measured": 15598.168421052631,
+      "assimilated": 13470.258780907006,
+      "free": 13576.728464880776,
+      "samples": 95,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Grizzly Bay",
+      "group": "given",
+      "lead_day": 10,
+      "measured": 15645.760416666666,
+      "assimilated": 13044.706186540867,
+      "free": 13151.039707726348,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Grizzly Bay",
+      "group": "given",
+      "lead_day": 11,
+      "measured": 16477.135802469136,
+      "assimilated": 12735.680024636455,
+      "free": 12839.42163597935,
+      "samples": 81,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Grizzly Bay",
+      "group": "given",
+      "lead_day": 12,
+      "measured": 16518.6404494382,
+      "assimilated": 12445.380627680313,
+      "free": 12546.559694180301,
+      "samples": 89,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Grizzly Bay",
+      "group": "given",
+      "lead_day": 13,
+      "measured": 15876.875,
+      "assimilated": 12274.776512653647,
+      "free": 12371.292827459922,
+      "samples": 80,
+      "available_hours": 20.0,
+      "full_day": false
+    },
+    {
+      "gauge": "Cache Slough at Liberty Island",
+      "group": "given",
+      "lead_day": 0,
+      "measured": 184.23655913978496,
+      "assimilated": 168.651163876472,
+      "free": 160.43138356408005,
+      "samples": 93,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Cache Slough at Liberty Island",
+      "group": "given",
+      "lead_day": 1,
+      "measured": 197.16666666666666,
+      "assimilated": 169.59179470859036,
+      "free": 161.68260419072422,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Cache Slough at Liberty Island",
+      "group": "given",
+      "lead_day": 2,
+      "measured": 201.88541666666666,
+      "assimilated": 172.92902074800972,
+      "free": 166.56338557832424,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Cache Slough at Liberty Island",
+      "group": "given",
+      "lead_day": 3,
+      "measured": 205.55208333333334,
+      "assimilated": 177.48963627841763,
+      "free": 172.23928015261606,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Cache Slough at Liberty Island",
+      "group": "given",
+      "lead_day": 4,
+      "measured": 208.32291666666666,
+      "assimilated": 182.95206930986737,
+      "free": 178.56816543325462,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Cache Slough at Liberty Island",
+      "group": "given",
+      "lead_day": 5,
+      "measured": 209.05208333333334,
+      "assimilated": 189.12583016986264,
+      "free": 185.47992947863767,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Cache Slough at Liberty Island",
+      "group": "given",
+      "lead_day": 6,
+      "measured": 210.10416666666666,
+      "assimilated": 195.72248502053466,
+      "free": 192.72543400542335,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Cache Slough at Liberty Island",
+      "group": "given",
+      "lead_day": 7,
+      "measured": 213.54166666666666,
+      "assimilated": 200.27274323339324,
+      "free": 197.7723529184038,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Cache Slough at Liberty Island",
+      "group": "given",
+      "lead_day": 8,
+      "measured": 216.58333333333334,
+      "assimilated": 200.86643632658334,
+      "free": 198.76573913384905,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Cache Slough at Liberty Island",
+      "group": "given",
+      "lead_day": 9,
+      "measured": 219.65625,
+      "assimilated": 196.503754903569,
+      "free": 194.7716460372889,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Cache Slough at Liberty Island",
+      "group": "given",
+      "lead_day": 10,
+      "measured": 221.46875,
+      "assimilated": 195.2157557552191,
+      "free": 193.73056922996474,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Cache Slough at Liberty Island",
+      "group": "given",
+      "lead_day": 11,
+      "measured": 224.79166666666666,
+      "assimilated": 195.11865586092995,
+      "free": 193.8101974460892,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Cache Slough at Liberty Island",
+      "group": "given",
+      "lead_day": 12,
+      "measured": 229.53125,
+      "assimilated": 195.01568961810918,
+      "free": 193.86642498939918,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Cache Slough at Liberty Island",
+      "group": "given",
+      "lead_day": 13,
+      "measured": 233.15,
+      "assimilated": 194.35786755244666,
+      "free": 193.36659764070686,
+      "samples": 80,
+      "available_hours": 20.0,
+      "full_day": false
+    },
+    {
+      "gauge": "Georgiana Slough at Sacramento R",
+      "group": "given",
+      "lead_day": 0,
+      "measured": 177.03125,
+      "assimilated": 164.6817932163134,
+      "free": 159.2218030656942,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Georgiana Slough at Sacramento R",
+      "group": "given",
+      "lead_day": 1,
+      "measured": 175.46875,
+      "assimilated": 170.4035627780248,
+      "free": 170.3632130520066,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Georgiana Slough at Sacramento R",
+      "group": "given",
+      "lead_day": 2,
+      "measured": 195.94791666666666,
+      "assimilated": 175.19034394252876,
+      "free": 175.19034394252876,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Georgiana Slough at Sacramento R",
+      "group": "given",
+      "lead_day": 3,
+      "measured": 190.32291666666666,
+      "assimilated": 181.12173506541228,
+      "free": 181.12173506541228,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Georgiana Slough at Sacramento R",
+      "group": "given",
+      "lead_day": 4,
+      "measured": 188.57291666666666,
+      "assimilated": 184.89134498949556,
+      "free": 184.891345012532,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Georgiana Slough at Sacramento R",
+      "group": "given",
+      "lead_day": 5,
+      "measured": 190.32291666666666,
+      "assimilated": 188.6948519355664,
+      "free": 188.69483573780505,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Georgiana Slough at Sacramento R",
+      "group": "given",
+      "lead_day": 6,
+      "measured": 202.88541666666666,
+      "assimilated": 190.3736846923915,
+      "free": 190.37368018900875,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Georgiana Slough at Sacramento R",
+      "group": "given",
+      "lead_day": 7,
+      "measured": 199.72916666666666,
+      "assimilated": 186.30546666161027,
+      "free": 186.3054666169237,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Georgiana Slough at Sacramento R",
+      "group": "given",
+      "lead_day": 8,
+      "measured": 207.57291666666666,
+      "assimilated": 170.25671898997453,
+      "free": 170.25671898997453,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Georgiana Slough at Sacramento R",
+      "group": "given",
+      "lead_day": 9,
+      "measured": 207.92708333333334,
+      "assimilated": 168.76806083835405,
+      "free": 168.76806083835405,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Georgiana Slough at Sacramento R",
+      "group": "given",
+      "lead_day": 10,
+      "measured": 212.80208333333334,
+      "assimilated": 168.91029555497616,
+      "free": 168.91029555497616,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Georgiana Slough at Sacramento R",
+      "group": "given",
+      "lead_day": 11,
+      "measured": 219.53125,
+      "assimilated": 169.32030258270586,
+      "free": 169.32030258270586,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Georgiana Slough at Sacramento R",
+      "group": "given",
+      "lead_day": 12,
+      "measured": 220.51063829787233,
+      "assimilated": 169.27625333585658,
+      "free": 169.27625333585658,
+      "samples": 94,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Georgiana Slough at Sacramento R",
+      "group": "given",
+      "lead_day": 13,
+      "measured": 219.225,
+      "assimilated": 169.23059504719745,
+      "free": 169.23059504719745,
+      "samples": 80,
+      "available_hours": 20.0,
+      "full_day": false
+    },
+    {
+      "gauge": "False River near Oakley",
+      "group": "given",
+      "lead_day": 1,
+      "measured": 532.3015873015873,
+      "assimilated": 614.7076775093333,
+      "free": 793.4427365253481,
+      "samples": 63,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "False River near Oakley",
+      "group": "given",
+      "lead_day": 2,
+      "measured": 537.0526315789474,
+      "assimilated": 620.0056229277685,
+      "free": 788.1324732442671,
+      "samples": 95,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "False River near Oakley",
+      "group": "given",
+      "lead_day": 3,
+      "measured": 574.375,
+      "assimilated": 647.5465089086382,
+      "free": 807.3463189022523,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "False River near Oakley",
+      "group": "given",
+      "lead_day": 4,
+      "measured": 617.7083333333334,
+      "assimilated": 700.2871208911778,
+      "free": 855.7467020001508,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "False River near Oakley",
+      "group": "given",
+      "lead_day": 5,
+      "measured": 702.1263157894737,
+      "assimilated": 771.5980385556509,
+      "free": 923.8530438462038,
+      "samples": 95,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "False River near Oakley",
+      "group": "given",
+      "lead_day": 6,
+      "measured": 836.0416666666666,
+      "assimilated": 832.9650336625497,
+      "free": 979.5371166694971,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "False River near Oakley",
+      "group": "given",
+      "lead_day": 7,
+      "measured": 879.8020833333334,
+      "assimilated": 856.8658498734522,
+      "free": 994.2557960008908,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "False River near Oakley",
+      "group": "given",
+      "lead_day": 8,
+      "measured": 907.8631578947368,
+      "assimilated": 821.0379343727726,
+      "free": 945.4508020617684,
+      "samples": 95,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "False River near Oakley",
+      "group": "given",
+      "lead_day": 9,
+      "measured": 899.9895833333334,
+      "assimilated": 729.1359234357,
+      "free": 837.2056052439416,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "False River near Oakley",
+      "group": "given",
+      "lead_day": 10,
+      "measured": 1061.96875,
+      "assimilated": 632.3508061691831,
+      "free": 724.7232549293694,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "False River near Oakley",
+      "group": "given",
+      "lead_day": 11,
+      "measured": 1001.4947368421052,
+      "assimilated": 561.0496714894617,
+      "free": 641.5318659095636,
+      "samples": 95,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "False River near Oakley",
+      "group": "given",
+      "lead_day": 12,
+      "measured": 996.1458333333334,
+      "assimilated": 518.7860025349854,
+      "free": 590.9682544323169,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "False River near Oakley",
+      "group": "given",
+      "lead_day": 13,
+      "measured": 996.0375,
+      "assimilated": 502.0007745466008,
+      "free": 569.0679263405785,
+      "samples": 80,
+      "available_hours": 20.0,
+      "full_day": false
+    },
+    {
+      "gauge": "Dutch Slough at Jersey Island",
+      "group": "given",
+      "lead_day": 0,
+      "measured": 701.6947368421053,
+      "assimilated": 770.7805244901137,
+      "free": 1053.2511969820266,
+      "samples": 95,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Dutch Slough at Jersey Island",
+      "group": "given",
+      "lead_day": 1,
+      "measured": 696.2291666666666,
+      "assimilated": 774.037944019207,
+      "free": 1041.3373113910654,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Dutch Slough at Jersey Island",
+      "group": "given",
+      "lead_day": 2,
+      "measured": 682.3229166666666,
+      "assimilated": 786.4032875494071,
+      "free": 1036.4161064219763,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Dutch Slough at Jersey Island",
+      "group": "given",
+      "lead_day": 3,
+      "measured": 686.9375,
+      "assimilated": 789.8637195183061,
+      "free": 1020.1177282563625,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Dutch Slough at Jersey Island",
+      "group": "given",
+      "lead_day": 4,
+      "measured": 694.3958333333334,
+      "assimilated": 785.2922398776072,
+      "free": 995.8919263036495,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Dutch Slough at Jersey Island",
+      "group": "given",
+      "lead_day": 5,
+      "measured": 721.3020833333334,
+      "assimilated": 780.2227165157828,
+      "free": 972.2386233375377,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Dutch Slough at Jersey Island",
+      "group": "given",
+      "lead_day": 6,
+      "measured": 767.03125,
+      "assimilated": 779.0293651504745,
+      "free": 954.5553779155688,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Dutch Slough at Jersey Island",
+      "group": "given",
+      "lead_day": 7,
+      "measured": 801.4895833333334,
+      "assimilated": 776.8233890299443,
+      "free": 939.3538018942781,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Dutch Slough at Jersey Island",
+      "group": "given",
+      "lead_day": 8,
+      "measured": 831.6354166666666,
+      "assimilated": 775.3197002455512,
+      "free": 926.6563504723689,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Dutch Slough at Jersey Island",
+      "group": "given",
+      "lead_day": 9,
+      "measured": 844.2872340425532,
+      "assimilated": 770.6903434777901,
+      "free": 911.3840413434168,
+      "samples": 94,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Dutch Slough at Jersey Island",
+      "group": "given",
+      "lead_day": 10,
+      "measured": 911.2659574468086,
+      "assimilated": 760.5787137399611,
+      "free": 891.7514810024253,
+      "samples": 94,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Dutch Slough at Jersey Island",
+      "group": "given",
+      "lead_day": 11,
+      "measured": 923.4883720930233,
+      "assimilated": 735.6433633236212,
+      "free": 857.0966248572131,
+      "samples": 86,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Dutch Slough at Jersey Island",
+      "group": "given",
+      "lead_day": 12,
+      "measured": 934.1123595505618,
+      "assimilated": 712.1451166627628,
+      "free": 824.5221450685004,
+      "samples": 89,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Dutch Slough at Jersey Island",
+      "group": "given",
+      "lead_day": 13,
+      "measured": 928.4805194805194,
+      "assimilated": 690.9209074784026,
+      "free": 795.9862333221259,
+      "samples": 77,
+      "available_hours": 20.0,
+      "full_day": false
+    },
+    {
+      "gauge": "Holland Cut near Bethel Island",
+      "group": "given",
+      "lead_day": 1,
+      "measured": 386.5079365079365,
+      "assimilated": 415.50186959989446,
+      "free": 572.2242333620045,
+      "samples": 63,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Holland Cut near Bethel Island",
+      "group": "given",
+      "lead_day": 2,
+      "measured": 389.5208333333333,
+      "assimilated": 411.226919152786,
+      "free": 553.2146020316591,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Holland Cut near Bethel Island",
+      "group": "given",
+      "lead_day": 3,
+      "measured": 394.38947368421054,
+      "assimilated": 408.74152925910295,
+      "free": 535.1072448296813,
+      "samples": 95,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Holland Cut near Bethel Island",
+      "group": "given",
+      "lead_day": 4,
+      "measured": 393.1458333333333,
+      "assimilated": 410.97517526088086,
+      "free": 524.9824750006759,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Holland Cut near Bethel Island",
+      "group": "given",
+      "lead_day": 5,
+      "measured": 398.88421052631577,
+      "assimilated": 419.21821936927154,
+      "free": 524.7466944852546,
+      "samples": 95,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Holland Cut near Bethel Island",
+      "group": "given",
+      "lead_day": 6,
+      "measured": 408.6666666666667,
+      "assimilated": 432.4923132856266,
+      "free": 532.2717326594706,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Holland Cut near Bethel Island",
+      "group": "given",
+      "lead_day": 7,
+      "measured": 404.93684210526317,
+      "assimilated": 445.6293525668986,
+      "free": 541.3466283782334,
+      "samples": 95,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Holland Cut near Bethel Island",
+      "group": "given",
+      "lead_day": 8,
+      "measured": 405.4166666666667,
+      "assimilated": 456.54599900166954,
+      "free": 548.414369492698,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Holland Cut near Bethel Island",
+      "group": "given",
+      "lead_day": 9,
+      "measured": 409.1458333333333,
+      "assimilated": 460.8252219308919,
+      "free": 548.2303017972953,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Holland Cut near Bethel Island",
+      "group": "given",
+      "lead_day": 10,
+      "measured": 427.33684210526314,
+      "assimilated": 456.7423996832588,
+      "free": 539.0179538925294,
+      "samples": 95,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Holland Cut near Bethel Island",
+      "group": "given",
+      "lead_day": 11,
+      "measured": 437.2083333333333,
+      "assimilated": 446.07522167837647,
+      "free": 522.7840568361192,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Holland Cut near Bethel Island",
+      "group": "given",
+      "lead_day": 12,
+      "measured": 463.70526315789476,
+      "assimilated": 431.8773838896102,
+      "free": 502.85768275637406,
+      "samples": 95,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Holland Cut near Bethel Island",
+      "group": "given",
+      "lead_day": 13,
+      "measured": 470.5875,
+      "assimilated": 417.5462839447138,
+      "free": 483.37463468314365,
+      "samples": 80,
+      "available_hours": 20.0,
+      "full_day": false
+    },
+    {
+      "gauge": "Turner Cut near Holt",
+      "group": "given",
+      "lead_day": 1,
+      "measured": 290.9193548387097,
+      "assimilated": 288.91154845108935,
+      "free": 331.57550439065756,
+      "samples": 62,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Turner Cut near Holt",
+      "group": "given",
+      "lead_day": 2,
+      "measured": 292.6145833333333,
+      "assimilated": 286.88313726952,
+      "free": 327.8993098280157,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Turner Cut near Holt",
+      "group": "given",
+      "lead_day": 3,
+      "measured": 277.3229166666667,
+      "assimilated": 280.4792938544368,
+      "free": 319.37325089549756,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Turner Cut near Holt",
+      "group": "given",
+      "lead_day": 4,
+      "measured": 276.9583333333333,
+      "assimilated": 273.87259278061896,
+      "free": 310.5835949500724,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Turner Cut near Holt",
+      "group": "given",
+      "lead_day": 5,
+      "measured": 267.8958333333333,
+      "assimilated": 269.0039735774911,
+      "free": 303.61870566426467,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Turner Cut near Holt",
+      "group": "given",
+      "lead_day": 6,
+      "measured": 256.8958333333333,
+      "assimilated": 266.2429937215929,
+      "free": 299.04584826964384,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Turner Cut near Holt",
+      "group": "given",
+      "lead_day": 7,
+      "measured": 257.875,
+      "assimilated": 265.3614542874453,
+      "free": 296.7189910680058,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Turner Cut near Holt",
+      "group": "given",
+      "lead_day": 8,
+      "measured": 261.2736842105263,
+      "assimilated": 267.4683636789291,
+      "free": 297.6411848724142,
+      "samples": 95,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Turner Cut near Holt",
+      "group": "given",
+      "lead_day": 9,
+      "measured": 262.8645833333333,
+      "assimilated": 270.9706318843832,
+      "free": 300.14060124692884,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Turner Cut near Holt",
+      "group": "given",
+      "lead_day": 10,
+      "measured": 259.5104166666667,
+      "assimilated": 274.79588268359066,
+      "free": 303.04839850166,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Turner Cut near Holt",
+      "group": "given",
+      "lead_day": 11,
+      "measured": 258.8333333333333,
+      "assimilated": 278.50844776291495,
+      "free": 305.8660569872081,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Turner Cut near Holt",
+      "group": "given",
+      "lead_day": 12,
+      "measured": 266.9270833333333,
+      "assimilated": 281.386016914722,
+      "free": 307.8288104054718,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Turner Cut near Holt",
+      "group": "given",
+      "lead_day": 13,
+      "measured": 274.8625,
+      "assimilated": 282.87249541537903,
+      "free": 308.458051433053,
+      "samples": 80,
+      "available_hours": 20.0,
+      "full_day": false
+    },
+    {
+      "gauge": "Victoria Canal near Byron",
+      "group": "given",
+      "lead_day": 1,
+      "measured": 326.38709677419354,
+      "assimilated": 360.30876895220734,
+      "free": 429.7819384747832,
+      "samples": 62,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Victoria Canal near Byron",
+      "group": "given",
+      "lead_day": 2,
+      "measured": 314.5520833333333,
+      "assimilated": 352.02193630173775,
+      "free": 425.3470741947369,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Victoria Canal near Byron",
+      "group": "given",
+      "lead_day": 3,
+      "measured": 306.5416666666667,
+      "assimilated": 344.51938478011044,
+      "free": 419.5265046241395,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Victoria Canal near Byron",
+      "group": "given",
+      "lead_day": 4,
+      "measured": 303.375,
+      "assimilated": 341.0489105458688,
+      "free": 414.7642395061146,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Victoria Canal near Byron",
+      "group": "given",
+      "lead_day": 5,
+      "measured": 295.3854166666667,
+      "assimilated": 340.0974067101695,
+      "free": 411.8288618753227,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Victoria Canal near Byron",
+      "group": "given",
+      "lead_day": 6,
+      "measured": 288.9263157894737,
+      "assimilated": 340.135984429113,
+      "free": 409.7631586231143,
+      "samples": 95,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Victoria Canal near Byron",
+      "group": "given",
+      "lead_day": 7,
+      "measured": 282.4791666666667,
+      "assimilated": 339.15589473495316,
+      "free": 406.818087963634,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Victoria Canal near Byron",
+      "group": "given",
+      "lead_day": 8,
+      "measured": 278.21875,
+      "assimilated": 338.1086343618514,
+      "free": 403.8116828308786,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Victoria Canal near Byron",
+      "group": "given",
+      "lead_day": 9,
+      "measured": 277.9895833333333,
+      "assimilated": 337.60408559906136,
+      "free": 401.31317542939814,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Victoria Canal near Byron",
+      "group": "given",
+      "lead_day": 10,
+      "measured": 274.3333333333333,
+      "assimilated": 337.2999390020769,
+      "free": 399.03255788771736,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Victoria Canal near Byron",
+      "group": "given",
+      "lead_day": 11,
+      "measured": 273.3541666666667,
+      "assimilated": 336.77226767160533,
+      "free": 396.4939578882592,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Victoria Canal near Byron",
+      "group": "given",
+      "lead_day": 12,
+      "measured": 272.28125,
+      "assimilated": 335.9505081905043,
+      "free": 393.59596457891985,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Victoria Canal near Byron",
+      "group": "given",
+      "lead_day": 13,
+      "measured": 274.8875,
+      "assimilated": 335.3567661527255,
+      "free": 391.0945457427996,
+      "samples": 80,
+      "available_hours": 20.0,
+      "full_day": false
+    },
+    {
+      "gauge": "Sacramento R at Port Chicago",
+      "group": "held_out",
+      "lead_day": 0,
+      "measured": 18550.472527472528,
+      "assimilated": 14862.698774517292,
+      "free": 14975.618048069193,
+      "samples": 91,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Sacramento R at Port Chicago",
+      "group": "held_out",
+      "lead_day": 1,
+      "measured": 16491.925531914894,
+      "assimilated": 14060.35917462901,
+      "free": 14238.370024909924,
+      "samples": 94,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Sacramento R at Port Chicago",
+      "group": "held_out",
+      "lead_day": 2,
+      "measured": 15942.0625,
+      "assimilated": 13737.813984775501,
+      "free": 13926.918389967997,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Sacramento R at Port Chicago",
+      "group": "held_out",
+      "lead_day": 3,
+      "measured": 15805.393617021276,
+      "assimilated": 13673.858832734535,
+      "free": 13847.247515516294,
+      "samples": 94,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Sacramento R at Port Chicago",
+      "group": "held_out",
+      "lead_day": 4,
+      "measured": 15728.613636363636,
+      "assimilated": 14043.326778956822,
+      "free": 14184.067726393712,
+      "samples": 88,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Sacramento R at Port Chicago",
+      "group": "held_out",
+      "lead_day": 5,
+      "measured": 16268.452631578948,
+      "assimilated": 14500.396943769274,
+      "free": 14611.354873509237,
+      "samples": 95,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Sacramento R at Port Chicago",
+      "group": "held_out",
+      "lead_day": 6,
+      "measured": 18134.513513513513,
+      "assimilated": 16062.995114966563,
+      "free": 16132.4196130448,
+      "samples": 74,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Sacramento R at Collinsville",
+      "group": "held_out",
+      "lead_day": 0,
+      "measured": 6419.191489361702,
+      "assimilated": 5967.497352397103,
+      "free": 6342.1925879404325,
+      "samples": 94,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Sacramento R at Collinsville",
+      "group": "held_out",
+      "lead_day": 1,
+      "measured": 5423.770833333333,
+      "assimilated": 5354.090135698915,
+      "free": 5678.987973572508,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Sacramento R at Collinsville",
+      "group": "held_out",
+      "lead_day": 2,
+      "measured": 4731.308510638298,
+      "assimilated": 4880.479975314389,
+      "free": 5156.388594845866,
+      "samples": 94,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Sacramento R at Collinsville",
+      "group": "held_out",
+      "lead_day": 3,
+      "measured": 4999.458333333333,
+      "assimilated": 4798.412955342476,
+      "free": 5042.4151551768255,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Sacramento R at Collinsville",
+      "group": "held_out",
+      "lead_day": 4,
+      "measured": 4529.757894736842,
+      "assimilated": 4997.179074317119,
+      "free": 5222.32132873482,
+      "samples": 95,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Sacramento R at Collinsville",
+      "group": "held_out",
+      "lead_day": 5,
+      "measured": 4499.611111111111,
+      "assimilated": 5199.802414086807,
+      "free": 5409.05213625258,
+      "samples": 90,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Sacramento R at Collinsville",
+      "group": "held_out",
+      "lead_day": 6,
+      "measured": 5312.526315789473,
+      "assimilated": 5762.111608044968,
+      "free": 5957.117307179093,
+      "samples": 95,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Sacramento R at Collinsville",
+      "group": "held_out",
+      "lead_day": 7,
+      "measured": 5147.042105263158,
+      "assimilated": 5726.673741930507,
+      "free": 5906.1313962503555,
+      "samples": 95,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Sacramento R at Collinsville",
+      "group": "held_out",
+      "lead_day": 8,
+      "measured": 5194.244680851064,
+      "assimilated": 5232.861612718107,
+      "free": 5395.251882914509,
+      "samples": 94,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Sacramento R at Collinsville",
+      "group": "held_out",
+      "lead_day": 9,
+      "measured": 4960.852631578948,
+      "assimilated": 4397.2337437322885,
+      "free": 4540.802658468475,
+      "samples": 95,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Sacramento R at Collinsville",
+      "group": "held_out",
+      "lead_day": 10,
+      "measured": 5716.553191489362,
+      "assimilated": 3620.898308467449,
+      "free": 3745.495136109065,
+      "samples": 94,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Sacramento R at Collinsville",
+      "group": "held_out",
+      "lead_day": 11,
+      "measured": 6257.085106382979,
+      "assimilated": 3105.6096917147743,
+      "free": 3214.107517423712,
+      "samples": 94,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Sacramento R at Collinsville",
+      "group": "held_out",
+      "lead_day": 12,
+      "measured": 6236.631578947368,
+      "assimilated": 2648.8833949409395,
+      "free": 2741.099473810232,
+      "samples": 95,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Sacramento R at Collinsville",
+      "group": "held_out",
+      "lead_day": 13,
+      "measured": 6030.2875,
+      "assimilated": 2521.727929622726,
+      "free": 2603.5309546035687,
+      "samples": 80,
+      "available_hours": 20.0,
+      "full_day": false
+    },
+    {
+      "gauge": "Sacramento R at Emmaton",
+      "group": "held_out",
+      "lead_day": 0,
+      "measured": 1221.28125,
+      "assimilated": 1482.0904753715567,
+      "free": 1621.5107820356088,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Sacramento R at Emmaton",
+      "group": "held_out",
+      "lead_day": 1,
+      "measured": 697.6458333333334,
+      "assimilated": 1121.4143218866257,
+      "free": 1229.591707336306,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Sacramento R at Emmaton",
+      "group": "held_out",
+      "lead_day": 2,
+      "measured": 587.7604166666666,
+      "assimilated": 896.238007966274,
+      "free": 980.5891912714904,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Sacramento R at Emmaton",
+      "group": "held_out",
+      "lead_day": 3,
+      "measured": 640.1354166666666,
+      "assimilated": 855.5308228978107,
+      "free": 930.310388333391,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Sacramento R at Emmaton",
+      "group": "held_out",
+      "lead_day": 4,
+      "measured": 746.7604166666666,
+      "assimilated": 1001.6962502343735,
+      "free": 1082.0655498263168,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Sacramento R at Emmaton",
+      "group": "held_out",
+      "lead_day": 5,
+      "measured": 870.5104166666666,
+      "assimilated": 1236.4369518100154,
+      "free": 1326.8728290890883,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Sacramento R at Emmaton",
+      "group": "held_out",
+      "lead_day": 6,
+      "measured": 1063.9493670886077,
+      "assimilated": 1666.6422289074042,
+      "free": 1774.4546062980621,
+      "samples": 79,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Sacramento R at Emmaton",
+      "group": "held_out",
+      "lead_day": 8,
+      "measured": 1366.7586206896551,
+      "assimilated": 1245.1056800412925,
+      "free": 1319.3150047182005,
+      "samples": 58,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Sacramento R at Emmaton",
+      "group": "held_out",
+      "lead_day": 9,
+      "measured": 1073.8936170212767,
+      "assimilated": 812.940336897239,
+      "free": 865.685334494483,
+      "samples": 94,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Sacramento R at Emmaton",
+      "group": "held_out",
+      "lead_day": 10,
+      "measured": 1405.1739130434783,
+      "assimilated": 575.2383111386109,
+      "free": 610.4587664778954,
+      "samples": 92,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Sacramento R at Emmaton",
+      "group": "held_out",
+      "lead_day": 11,
+      "measured": 1453.9893617021276,
+      "assimilated": 465.0766385944105,
+      "free": 491.3332413632799,
+      "samples": 94,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Sacramento R at Emmaton",
+      "group": "held_out",
+      "lead_day": 12,
+      "measured": 1271.9574468085107,
+      "assimilated": 399.2849825614276,
+      "free": 419.83032546752014,
+      "samples": 94,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "Sacramento R at Emmaton",
+      "group": "held_out",
+      "lead_day": 13,
+      "measured": 1053.474358974359,
+      "assimilated": 391.18922556461877,
+      "free": 409.5756223348377,
+      "samples": 78,
+      "available_hours": 20.0,
+      "full_day": false
+    },
+    {
+      "gauge": "San Joaquin R at Antioch",
+      "group": "held_out",
+      "lead_day": 0,
+      "measured": 4045.8478260869565,
+      "assimilated": 3787.7111740857213,
+      "free": 4177.717477356829,
+      "samples": 92,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "San Joaquin R at Antioch",
+      "group": "held_out",
+      "lead_day": 1,
+      "measured": 3108.3125,
+      "assimilated": 3423.8444987159983,
+      "free": 3786.5930229545716,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "San Joaquin R at Antioch",
+      "group": "held_out",
+      "lead_day": 2,
+      "measured": 2713.7708333333335,
+      "assimilated": 3376.4923635674772,
+      "free": 3714.4252596713923,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "San Joaquin R at Antioch",
+      "group": "held_out",
+      "lead_day": 3,
+      "measured": 2725.1875,
+      "assimilated": 3442.900156086418,
+      "free": 3755.0008209149805,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "San Joaquin R at Antioch",
+      "group": "held_out",
+      "lead_day": 4,
+      "measured": 2781.09375,
+      "assimilated": 3616.975228043522,
+      "free": 3900.026387569111,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "San Joaquin R at Antioch",
+      "group": "held_out",
+      "lead_day": 5,
+      "measured": 2957.9583333333335,
+      "assimilated": 3852.6605203907034,
+      "free": 4105.811766346183,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "San Joaquin R at Antioch",
+      "group": "held_out",
+      "lead_day": 6,
+      "measured": 3678.3544303797466,
+      "assimilated": 4529.340593756179,
+      "free": 4755.439890881707,
+      "samples": 79,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "San Joaquin R at Antioch",
+      "group": "held_out",
+      "lead_day": 11,
+      "measured": 4170.623188405797,
+      "assimilated": 2390.9588069955203,
+      "free": 2534.2202763270416,
+      "samples": 69,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "San Joaquin R at Antioch",
+      "group": "held_out",
+      "lead_day": 12,
+      "measured": 3913.9014084507044,
+      "assimilated": 2048.744933498343,
+      "free": 2179.7772456167604,
+      "samples": 71,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "San Joaquin R at Antioch",
+      "group": "held_out",
+      "lead_day": 13,
+      "measured": 3687.1846153846154,
+      "assimilated": 1935.9951601951036,
+      "free": 2055.137283879535,
+      "samples": 65,
+      "available_hours": 20.0,
+      "full_day": false
+    },
+    {
+      "gauge": "San Joaquin R at Jersey Point",
+      "group": "held_out",
+      "lead_day": 0,
+      "measured": 852.4895833333334,
+      "assimilated": 850.0677825585286,
+      "free": 1088.018028157038,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "San Joaquin R at Jersey Point",
+      "group": "held_out",
+      "lead_day": 1,
+      "measured": 690.5416666666666,
+      "assimilated": 776.7648707765993,
+      "free": 980.7745323685339,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "San Joaquin R at Jersey Point",
+      "group": "held_out",
+      "lead_day": 2,
+      "measured": 675.3854166666666,
+      "assimilated": 777.2545522493116,
+      "free": 966.4413361297939,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "San Joaquin R at Jersey Point",
+      "group": "held_out",
+      "lead_day": 3,
+      "measured": 724.8229166666666,
+      "assimilated": 820.505229007183,
+      "free": 1002.2203714675371,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "San Joaquin R at Jersey Point",
+      "group": "held_out",
+      "lead_day": 4,
+      "measured": 787.5208333333334,
+      "assimilated": 907.6626525683049,
+      "free": 1086.4422544340523,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "San Joaquin R at Jersey Point",
+      "group": "held_out",
+      "lead_day": 5,
+      "measured": 914.3020833333334,
+      "assimilated": 1014.5438352802512,
+      "free": 1189.764653460892,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "San Joaquin R at Jersey Point",
+      "group": "held_out",
+      "lead_day": 6,
+      "measured": 1060.1354166666667,
+      "assimilated": 1103.6709225920354,
+      "free": 1271.6185470808587,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "San Joaquin R at Jersey Point",
+      "group": "held_out",
+      "lead_day": 7,
+      "measured": 1112.6770833333333,
+      "assimilated": 1130.4371317432465,
+      "free": 1286.914683407874,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "San Joaquin R at Jersey Point",
+      "group": "held_out",
+      "lead_day": 8,
+      "measured": 1139.4895833333333,
+      "assimilated": 1057.8021485488498,
+      "free": 1198.1134537249293,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "San Joaquin R at Jersey Point",
+      "group": "held_out",
+      "lead_day": 9,
+      "measured": 1115.6979166666667,
+      "assimilated": 917.6403917929383,
+      "free": 1039.0802393517538,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "San Joaquin R at Jersey Point",
+      "group": "held_out",
+      "lead_day": 10,
+      "measured": 1334.625,
+      "assimilated": 784.9468032948192,
+      "free": 889.4145776060269,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "San Joaquin R at Jersey Point",
+      "group": "held_out",
+      "lead_day": 11,
+      "measured": 1284.21875,
+      "assimilated": 689.6380137944501,
+      "free": 781.1380207541271,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "San Joaquin R at Jersey Point",
+      "group": "held_out",
+      "lead_day": 12,
+      "measured": 1250.875,
+      "assimilated": 626.9104187055017,
+      "free": 708.4008665345549,
+      "samples": 96,
+      "available_hours": 24.0,
+      "full_day": true
+    },
+    {
+      "gauge": "San Joaquin R at Jersey Point",
+      "group": "held_out",
+      "lead_day": 13,
+      "measured": 1212.4,
+      "assimilated": 601.8443725450051,
+      "free": 676.9874687867266,
+      "samples": 80,
+      "available_hours": 20.0,
+      "full_day": false
+    }
+  ],
+  "analysis": [
+    {
+      "record": 2064,
+      "gauges": [
+        {
+          "name": "Sacramento R at Mallard Island",
+          "readings": 23,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "Grizzly Bay",
+          "readings": 100,
+          "model": 16506.89,
+          "measured": 15992.37,
+          "innovation": -0.031862
+        },
+        {
+          "name": "Hunter Cut at Montezuma Slough",
+          "readings": 22,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "Montezuma Slough at Beldon Landing",
+          "readings": 0,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "Montezuma Slough at Roaring River",
+          "readings": 25,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "Montezuma Slough at National Steel",
+          "readings": 0,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "Sacramento R near Sherman Island",
+          "readings": 0,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "Threemile Slough at San Joaquin R",
+          "readings": 0,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "Sacramento R at Rio Vista Bridge",
+          "readings": 25,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "Cache Slough at Liberty Island",
+          "readings": 100,
+          "model": 161.11,
+          "measured": 176.22,
+          "innovation": 0.220901
+        },
+        {
+          "name": "Georgiana Slough at Sacramento R",
+          "readings": 100,
+          "model": 152.64,
+          "measured": 170.41,
+          "innovation": 0.290798
+        },
+        {
+          "name": "Sacramento R at Hood",
+          "readings": 25,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "False River near Oakley",
+          "readings": 99,
+          "model": 964.02,
+          "measured": 661.22,
+          "innovation": -0.431481
+        },
+        {
+          "name": "Dutch Slough at Jersey Island",
+          "readings": 100,
+          "model": 1067.86,
+          "measured": 708.37,
+          "innovation": -0.464304
+        },
+        {
+          "name": "Holland Cut near Bethel Island",
+          "readings": 99,
+          "model": 600.85,
+          "measured": 384.51,
+          "innovation": -0.565565
+        },
+        {
+          "name": "Old R at Highway 4",
+          "readings": 25,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "Turner Cut near Holt",
+          "readings": 100,
+          "model": 335.57,
+          "measured": 280.61,
+          "innovation": -0.265668
+        },
+        {
+          "name": "Victoria Canal near Byron",
+          "readings": 99,
+          "model": 454.21,
+          "measured": 341.17,
+          "innovation": -0.384395
+        },
+        {
+          "name": "Victoria Island",
+          "readings": 0,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "West Canal at Clifton Court Intake",
+          "readings": 0,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "Old R at Clifton Court Intake",
+          "readings": 0,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "Old R upstream of Mountain House Creek",
+          "readings": 0,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "Old R above Doughty Cut",
+          "readings": 0,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "Union Island",
+          "readings": 0,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "Old R near Tracy",
+          "readings": 25,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "Old R at Tracy Wildlife Association",
+          "readings": 0,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "Doughty Cut above Grant Line Canal",
+          "readings": 0,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "Grant Line Canal East",
+          "readings": 0,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "Grant Line Canal",
+          "readings": 25,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "Middle R at Undine Road",
+          "readings": 0,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "Middle R at Tracy Blvd",
+          "readings": 0,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "Tom Paine Slough near Pescadero",
+          "readings": 0,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "San Joaquin R at Mossdale Bridge",
+          "readings": 25,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "San Joaquin R at Garwood Bridge",
+          "readings": 0,
+          "left_out": "too few readings"
+        },
+        {
+          "name": "Rough and Ready Island",
+          "readings": 0,
+          "left_out": "too few readings"
+        }
+      ],
+      "used": 8,
+      "salt_added": -282796676117.4004
+    }
+  ],
+  "own_water_sha256": {
+    "flow": "b6bdf786e16c06a1dd09d9b5d58c4855d7abb6f440dc1e1e648b0a05443335c2",
+    "volume": "8e6dad49a92c020d2dc850ab48e0e200bd02bad13944f29cf6893b138948119d",
+    "pool_volume": "956262f9867080384574002d4b2fcfedfadccf3c56ea4e5386147e22f95414b4",
+    "opening_flow": "3eee1e1202ea06ae1df92637a321d3cbf70afb3bb59fad47c7b9d5dd5275c82e",
+    "qext": "f78d229ae909242877fa55431f44e569910177a1e30b90f102cd03c4d2ef6ed3",
+    "basin_volume": [
+      "7f65900b9dc37ada3a2ef6aa1c2b9070159081e8183af15fc44f9ce2d6a81ed4",
+      "f01b3113f0801dbb45803825d949764914889ce1fa6f139ab07023d8b7602e01"
+    ],
+    "basin_flow": [
+      "5c6d334556b6d7fda27c27919dc869f714b5293c3c3c05ca93f0a9ddabcbd460",
+      "ca578b92aca61eeeb942ecae28fb0053929037e544a87027a7ccc4ebe0d8dbee"
+    ]
+  },
+  "sha256": {
+    "four.py": "5387c02eb11bb7cda3d64eb2f213528a7c39302111647d63288f83042201088e",
+    "november.json": "9de14b5484b262b3d0b6618b5f436b6e86f6ab9a44857bdd2219ce5f3b888474",
+    "forecast_origin.py": "e631cb5d35d28eea3bec73d253975c876cd83a28bdc916235cd43d725ece711a",
+    "mrz-resolved.npz": "1122e08b31a0ba48a31729e30b1019e7079e21b17467f4716be429745646b212",
+    "boundary.py": "1133c6380076909c16329fe5ecea89722a18f0980645c78d942eb96f26e687b1",
+    "nov19-profile.npz": "024bf1668253c125e9533a013bc5fd2ffd9258adeabd595809bf6e38efe625b3",
+    "spring.py": "dcb3af2d343952591fd6069b4343d35da93e5046d35f2304be6f8ca259fe9b64",
+    "hours.py": "b5679063b2e718b22216343cfe63a46e658916af72d5589f2b8013000e9a23cd"
+  },
+  "mode": "mrz-resolved"
+}

@@ -8,6 +8,12 @@ Where water goes from Shasta Dam through the Delta and the Bay, out past the Gol
 
 ![How the data flows, from public data services through the model runner to a visitor's screen](docs/data-flow.svg)
 
+## Release 2.1.3 · River timing, shorelines and forecast history
+
+[Download v2.1.3](https://github.com/TripoFisch/FischerDeltaModelReturns/releases/tag/v2.1.3) · [Technical notes](docs/release-2.1.3.md) · [Current field results](https://tripofisch.com/sturgeon/) · [Bay and Delta tests](tools/validation/bay_fork_pressure_20261228/README.md)
+
+The map follows more of the Bay shoreline. River forecasts, alternative scenarios and ensembles use the same travel times. Daily checks recover eligible missing records while the original fields and issue receipts still exist. The regional report cards keep their measured history. See the lab notebook for the limits of the new channel and marsh calculations.
+
 ## Release 2.1.2 · Forecasts, habitats and field checks
 
 [Download v2.1.2](https://github.com/TripoFisch/FischerDeltaModelReturns/releases/tag/v2.1.2) · [Release notes](docs/release-2.1.2.md) · [Regional scorecards](https://tripofisch.com/sturgeon/) · [Lab notebook](docs/lab-notebook/README.md)

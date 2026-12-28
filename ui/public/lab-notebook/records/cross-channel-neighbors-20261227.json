@@ -1,0 +1,91 @@
+{
+  "id": "cross-channel-neighbors-20261227",
+  "title": "What changes upstream and in Georgiana Slough when the gate is open?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "The short opening raised Sutter's false upstream readings from 29 to 36. Sustaining it raised them to 88.",
+  "question": "Can changing this gate alone remove the excessive tide at Sutter without sending the error into another branch?",
+  "physics": "The partition between neighboring branches changed. The gate does not resolve the excessive tidal swing at Sutter.",
+  "prediction": "Six comparisons exceeded the loss rule for the short opening and 25 for the held opening, including overlapping periods.",
+  "decision": "Reject the change on the full river checks.",
+  "method": [
+    "Compare measured signed flows at SUT, SSS, SDC, GSS, GES, FPT and summed Sutter, Steamboat, Sacramento flow, plus available local levels at SDC, GSS, DLC and FPT. Compare semidiurnal magnitudes and crest offsets on the full paired clock. Use 489 First Mallard as an additional distant control on the previously verified clock."
+  ],
+  "measured": [
+    "Require lower full RMS and MAE at Sutter with fewer false upstream readings. Require no supported neighboring band losing more than five percent RMS or five percentage points in direction and no loss of local stage amplitude accuracy beyond 20 percent. Check the largest adverse changes."
+  ],
+  "results": [
+    "The short opening raised Sutter's false upstream readings from 29 to 36. Sustaining it raised them to 88.",
+    "Steamboat's RMS improved from 53.97 to 53.80 and 46.68 m³/s. Sutter worsened from 52.25 to 52.70 and 57.53. The upstream sum concealed some of these losses."
+  ],
+  "limitations": [
+    "One historical storm with a 98.5-hour gap, uncertain operation timing and no confirmed receipt clock. Changing gate forcing prevents a direct competitive comparison to the archived DSM2 case."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_gate_wave_20261227/cross-channel-neighbors-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_gate_wave_20261227/README.md"
+    },
+    {
+      "label": "Hydraulic replay",
+      "path": "tools/validation/bay_gate_wave_20261227/solve.py"
+    },
+    {
+      "label": "Paired analysis",
+      "path": "tools/validation/bay_gate_wave_20261227/opening.py"
+    },
+    {
+      "label": "Scores and budgets",
+      "path": "tools/validation/bay_gate_wave_20261227/opening.json"
+    },
+    {
+      "label": "Offline verifier",
+      "path": "tools/validation/bay_gate_wave_20261227/verify.py"
+    },
+    {
+      "label": "Control water",
+      "path": "tools/validation/bay_gate_wave_20261227/opening-control.npz"
+    },
+    {
+      "label": "Control receipt",
+      "path": "tools/validation/bay_gate_wave_20261227/opening-control.json"
+    },
+    {
+      "label": "Brief water",
+      "path": "tools/validation/bay_gate_wave_20261227/opening-brief.npz"
+    },
+    {
+      "label": "Brief receipt",
+      "path": "tools/validation/bay_gate_wave_20261227/opening-brief.json"
+    },
+    {
+      "label": "Held water",
+      "path": "tools/validation/bay_gate_wave_20261227/opening-held.npz"
+    },
+    {
+      "label": "Held receipt",
+      "path": "tools/validation/bay_gate_wave_20261227/opening-held.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject the change on the full river checks."
+    }
+  ]
+}

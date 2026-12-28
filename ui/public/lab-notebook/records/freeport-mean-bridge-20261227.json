@@ -1,0 +1,103 @@
+{
+  "id": "freeport-mean-bridge-20261227",
+  "title": "Can two complete tides meet at the Freeport boundary?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "summary": "Joining two complete means removed the artificial pulse in all 25 synthetic issue phases with both tidal and mean-only forecasts.",
+  "question": "Can a join between complete observed and forecast mean flows prevent a tide leaking into freshwater while preserving a true trend?",
+  "physics": "Independent means prevent the final observed tidal phase from setting a freshwater offset. Full support ends before the final forecast sample.",
+  "prediction": "Synthetic results alone cannot show whether the provider forecast starts from the right flow or how this affects the branches.",
+  "decision": "Keep this trial out of the operational provider path until a matched provider archive and a changing-flow test are available.",
+  "method": [
+    "Retain only complete-window time spans on each side of issue. Use the existing minimum sample fraction within the measured history, require contiguous forecast support, and interpolate between adjacent supported 25-hour mean centres across the join. Never take future observations. Compare providers with no tide and with the same tide, along with an ongoing linear trend and a changing forecast."
+  ],
+  "measured": [
+    "Use the original 25-phase constant tests and a synthetic continuous ramp. Check identity through the supported linear portion, no tidal contamination, rejected short or gappy forecasts and unchanged unrelated raw forecasts. Report the first and last represented centres and peak phase error."
+  ],
+  "results": [
+    "Joining two complete means removed the artificial pulse in all 25 synthetic issue phases with both tidal and mean-only forecasts.",
+    "A continuous trend passed to within floating point precision on the supported centres. The trial refused an incomplete first forecast window and an unsupported measurement history."
+  ],
+  "limitations": [
+    "The synthetic forecast has known semantics. The actual Freeport issue inputs were unavailable."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_clock_20261227/freeport-mean-bridge-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_clock_20261227/README.md"
+    },
+    {
+      "label": "Mean bridge calculation",
+      "path": "tools/validation/bay_clock_20261227/bridge.py"
+    },
+    {
+      "label": "Synthetic results",
+      "path": "tools/validation/bay_clock_20261227/bridge.json"
+    },
+    {
+      "label": "Controlled and historical method",
+      "path": "tools/validation/bay_clock_20261227/freeport.py"
+    },
+    {
+      "label": "Baseline",
+      "path": "tools/validation/bay_clock_20261227/freeport-control.json"
+    },
+    {
+      "label": "Repaired hold",
+      "path": "tools/validation/bay_clock_20261227/freeport.json"
+    },
+    {
+      "label": "Window and hold changes",
+      "path": "tools/validation/bay_clock_20261227/mean.patch.txt"
+    },
+    {
+      "label": "Archive receipts",
+      "path": "tools/validation/bay_clock_20261227/history-source.json"
+    },
+    {
+      "label": "Hourly and quarter-hourly records",
+      "path": "tools/validation/bay_clock_20261227/history.csv"
+    },
+    {
+      "label": "Historical extraction",
+      "path": "tools/validation/bay_clock_20261227/history_source.py"
+    },
+    {
+      "label": "Release and fork diagnostic",
+      "path": "tools/validation/bay_clock_20261227/history.py"
+    },
+    {
+      "label": "Flow results",
+      "path": "tools/validation/bay_clock_20261227/history.json"
+    },
+    {
+      "label": "Research environment and checks",
+      "path": "tools/validation/bay_clock_20261227/runtime.json"
+    },
+    {
+      "label": "Portable verification",
+      "path": "tools/validation/bay_clock_20261227/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep this trial out of the operational provider path until a matched provider archive and a changing-flow test are available."
+    }
+  ]
+}

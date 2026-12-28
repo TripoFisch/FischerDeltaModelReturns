@@ -1,0 +1,460 @@
+{
+  "mode": "double",
+  "case": "nov19",
+  "origin": 1795089600,
+  "end": 1796284800,
+  "station": {
+    "site": "381142122015801",
+    "source": "usgs",
+    "channel": 489,
+    "length_m": 0,
+    "channels": [
+      458,
+      459,
+      460,
+      461,
+      462,
+      463,
+      485,
+      488,
+      489,
+      490,
+      491,
+      516,
+      517
+    ]
+  },
+  "approach": {
+    "site": "381142122015801",
+    "from_up": [
+      522
+    ],
+    "from_down": [
+      515
+    ],
+    "mixing": 522,
+    "tidal_mixing": [
+      461,
+      462,
+      463,
+      528,
+      489,
+      490
+    ],
+    "return_flow": {
+      "branch": 491,
+      "hours": 6
+    }
+  },
+  "before": "36da663928121fd32f5901568a3dd0a7c15830cfd88896726c8151fba6a07c65",
+  "start": {
+    "issue": 1795089600,
+    "gauges": [
+      {
+        "site": "381142122015801",
+        "channel": 489,
+        "hours": 25,
+        "observed": 10441.256137016762,
+        "model": 8999.840633931772,
+        "difference": 1441.4155030849906,
+        "added": 28849996768.293102,
+        "limited": 0,
+        "mix_length": 1682.0058649786615,
+        "tidal_lengths_m": {
+          "461": 819.6072,
+          "462": 599.6940000000001,
+          "463": 584.4540000000001,
+          "528": 92.964,
+          "489": 246.6594,
+          "490": 306.5556279975008
+        },
+        "return_volume_m3": 111857.875
+      }
+    ],
+    "added": 27956973015.014267,
+    "unit": "uS/cm m3",
+    "received_checks": [
+      {
+        "hours": 0,
+        "skipped": "insufficient or stale readings"
+      },
+      {
+        "hours": 0,
+        "skipped": "insufficient or stale readings"
+      }
+    ],
+    "second": {
+      "hours": 25,
+      "observed": 9235.65223343576,
+      "model": 11594.936216133367,
+      "difference": -2359.283982697607
+    },
+    "replacement": -363522647.2534408,
+    "independent": 27956973015.015167,
+    "path_delta": {
+      "491": -529501106.0244956
+    }
+  },
+  "budget": {
+    "mass_start": 8630695561360.015,
+    "mass_end": 9697175561934.068,
+    "in": 188891498815706.4,
+    "out": 187852974677442.53,
+    "unaccounted": -1110704.8267669678,
+    "substeps_most": 18,
+    "assimilated": 27956973015.014267,
+    "quantity": "EC * water volume",
+    "units": "uS/cm*m3",
+    "interval": {
+      "begin_record": 0,
+      "end_record": 6048,
+      "begin_time": 1794470400,
+      "end_time": 1796284800,
+      "time_units": "unix_seconds_utc",
+      "record_zero_time": 1794470400,
+      "step_s": 300,
+      "flux_interval": "(begin,end]"
+    },
+    "normalized_residual_units": "1",
+    "unaccounted_over_mass": -1.1453900361740398e-07,
+    "unaccounted_over_throughput": -2.948164883398524e-09
+  },
+  "held": {
+    "Old R at Bacon Island": [],
+    "Middle R at Middle River": [],
+    "San Joaquin R at Prisoners Point": [],
+    "Sacramento R at Port Chicago": [
+      {
+        "day": 1,
+        "actual": 18550.472527472528,
+        "predicted": 15924.89267903224
+      },
+      {
+        "day": 2,
+        "actual": 16491.925531914894,
+        "predicted": 15320.906789865714
+      },
+      {
+        "day": 3,
+        "actual": 15942.0625,
+        "predicted": 15288.085717258009
+      },
+      {
+        "day": 4,
+        "actual": 15805.393617021276,
+        "predicted": 15657.10333790268
+      },
+      {
+        "day": 5,
+        "actual": 15728.613636363636,
+        "predicted": 16572.447012193526
+      },
+      {
+        "day": 6,
+        "actual": 16268.452631578948,
+        "predicted": 17489.550299279523
+      },
+      {
+        "day": 7,
+        "actual": 18134.513513513513,
+        "predicted": 19473.904390828746
+      }
+    ],
+    "Sacramento R at Collinsville": [
+      {
+        "day": 1,
+        "actual": 6419.191489361702,
+        "predicted": 6342.24045130727
+      },
+      {
+        "day": 2,
+        "actual": 5423.770833333333,
+        "predicted": 5682.477633399565
+      },
+      {
+        "day": 3,
+        "actual": 4731.308510638298,
+        "predicted": 5173.1767036487245
+      },
+      {
+        "day": 4,
+        "actual": 4999.458333333333,
+        "predicted": 5094.314229537824
+      },
+      {
+        "day": 5,
+        "actual": 4529.757894736842,
+        "predicted": 5351.92283653962
+      },
+      {
+        "day": 6,
+        "actual": 4499.611111111111,
+        "predicted": 5658.698219906034
+      },
+      {
+        "day": 7,
+        "actual": 5312.526315789473,
+        "predicted": 6436.259762605422
+      },
+      {
+        "day": 8,
+        "actual": 5147.042105263158,
+        "predicted": 6511.514794207211
+      },
+      {
+        "day": 9,
+        "actual": 5194.244680851064,
+        "predicted": 6012.226940770679
+      },
+      {
+        "day": 10,
+        "actual": 4960.852631578948,
+        "predicted": 5073.409748145137
+      },
+      {
+        "day": 11,
+        "actual": 5716.553191489362,
+        "predicted": 4190.275399425013
+      },
+      {
+        "day": 12,
+        "actual": 6257.085106382979,
+        "predicted": 3607.572158117494
+      },
+      {
+        "day": 13,
+        "actual": 6236.631578947368,
+        "predicted": 3087.169813733125
+      },
+      {
+        "day": 14,
+        "actual": 6030.2875,
+        "predicted": 2954.336137727723
+      }
+    ],
+    "Sacramento R at Emmaton": [
+      {
+        "day": 1,
+        "actual": 1221.28125,
+        "predicted": 1621.547728250971
+      },
+      {
+        "day": 2,
+        "actual": 697.6458333333334,
+        "predicted": 1229.6568759884487
+      },
+      {
+        "day": 3,
+        "actual": 587.7604166666666,
+        "predicted": 980.7486604811966
+      },
+      {
+        "day": 4,
+        "actual": 640.1354166666666,
+        "predicted": 931.1174698791815
+      },
+      {
+        "day": 5,
+        "actual": 746.7604166666666,
+        "predicted": 1085.856561570756
+      },
+      {
+        "day": 6,
+        "actual": 870.5104166666666,
+        "predicted": 1340.1356607137607
+      },
+      {
+        "day": 7,
+        "actual": 1063.9493670886077,
+        "predicted": 1813.8401897240594
+      },
+      {
+        "day": 9,
+        "actual": 1366.7586206896551,
+        "predicted": 1379.2428098914165
+      },
+      {
+        "day": 10,
+        "actual": 1073.8936170212767,
+        "predicted": 901.0313787148712
+      },
+      {
+        "day": 11,
+        "actual": 1405.1739130434783,
+        "predicted": 634.8021401654731
+      },
+      {
+        "day": 12,
+        "actual": 1453.9893617021276,
+        "predicted": 510.6056630249223
+      },
+      {
+        "day": 13,
+        "actual": 1271.9574468085107,
+        "predicted": 435.97090919383504
+      },
+      {
+        "day": 14,
+        "actual": 1053.474358974359,
+        "predicted": 427.5659855090124
+      }
+    ],
+    "San Joaquin R at Antioch": [
+      {
+        "day": 1,
+        "actual": 4045.8478260869565,
+        "predicted": 4177.759200339011
+      },
+      {
+        "day": 2,
+        "actual": 3108.3125,
+        "predicted": 3786.900259074179
+      },
+      {
+        "day": 3,
+        "actual": 2713.7708333333335,
+        "predicted": 3717.290293974818
+      },
+      {
+        "day": 4,
+        "actual": 2725.1875,
+        "predicted": 3766.895654757038
+      },
+      {
+        "day": 5,
+        "actual": 2781.09375,
+        "predicted": 3937.195407073212
+      },
+      {
+        "day": 6,
+        "actual": 2957.9583333333335,
+        "predicted": 4200.053632434157
+      },
+      {
+        "day": 7,
+        "actual": 3678.3544303797466,
+        "predicted": 4977.473338978434
+      },
+      {
+        "day": 12,
+        "actual": 4170.623188405797,
+        "predicted": 2728.570271835357
+      },
+      {
+        "day": 13,
+        "actual": 3913.9014084507044,
+        "predicted": 2344.893651647893
+      },
+      {
+        "day": 14,
+        "actual": 3687.1846153846154,
+        "predicted": 2227.934754497413
+      }
+    ],
+    "San Joaquin R at Jersey Point": [
+      {
+        "day": 1,
+        "actual": 852.4895833333334,
+        "predicted": 1088.0165800797092
+      },
+      {
+        "day": 2,
+        "actual": 690.5416666666666,
+        "predicted": 980.7776523371939
+      },
+      {
+        "day": 3,
+        "actual": 675.3854166666666,
+        "predicted": 966.4538022191606
+      },
+      {
+        "day": 4,
+        "actual": 724.8229166666666,
+        "predicted": 1002.2511453873466
+      },
+      {
+        "day": 5,
+        "actual": 787.5208333333334,
+        "predicted": 1086.5777596170526
+      },
+      {
+        "day": 6,
+        "actual": 914.3020833333334,
+        "predicted": 1190.589462466771
+      },
+      {
+        "day": 7,
+        "actual": 1060.1354166666667,
+        "predicted": 1274.7684618593362
+      },
+      {
+        "day": 8,
+        "actual": 1112.6770833333333,
+        "predicted": 1293.8239792659226
+      },
+      {
+        "day": 9,
+        "actual": 1139.4895833333333,
+        "predicted": 1207.3706957354345
+      },
+      {
+        "day": 10,
+        "actual": 1115.6979166666667,
+        "predicted": 1047.8711839896498
+      },
+      {
+        "day": 11,
+        "actual": 1334.625,
+        "predicted": 896.792228700443
+      },
+      {
+        "day": 12,
+        "actual": 1284.21875,
+        "predicted": 787.4917867928028
+      },
+      {
+        "day": 13,
+        "actual": 1250.875,
+        "predicted": 714.4782102473254
+      },
+      {
+        "day": 14,
+        "actual": 1212.4,
+        "predicted": 683.8980506713478
+      }
+    ]
+  },
+  "water": {
+    "flow": "b6bdf786e16c06a1dd09d9b5d58c4855d7abb6f440dc1e1e648b0a05443335c2",
+    "volume": "8e6dad49a92c020d2dc850ab48e0e200bd02bad13944f29cf6893b138948119d",
+    "pool_volume": "956262f9867080384574002d4b2fcfedfadccf3c56ea4e5386147e22f95414b4",
+    "opening_flow": "3eee1e1202ea06ae1df92637a321d3cbf70afb3bb59fad47c7b9d5dd5275c82e",
+    "qext": "f78d229ae909242877fa55431f44e569910177a1e30b90f102cd03c4d2ef6ed3",
+    "basin_volume": [
+      "7f65900b9dc37ada3a2ef6aa1c2b9070159081e8183af15fc44f9ce2d6a81ed4",
+      "f01b3113f0801dbb45803825d949764914889ce1fa6f139ab07023d8b7602e01"
+    ],
+    "basin_flow": [
+      "5c6d334556b6d7fda27c27919dc869f714b5293c3c3c05ca93f0a9ddabcbd460",
+      "ca578b92aca61eeeb942ecae28fb0053929037e544a87027a7ccc4ebe0d8dbee"
+    ]
+  },
+  "sources": {
+    "solve.py": "e47cb6f256536f3444e5f1bed1535d12e734004d94bda547f07d49be4ad87a34",
+    "initialize.py": "62e4772e861dd2d692f6cbd3300cac075b3cabd5f663a2841231630544d5dc5d",
+    "dsm2.toml": "9850a61d3d2b61e9e993e49e75c38d76dc80adedb0008c2f56bdc6ce688cf234",
+    "provisional.npz": "105090e08a51fdbc5819d7daf0a85e765d8643139b50f5f567dab81a8124e353",
+    "rushgauge.npz": "1d71de06493d4afb017c09d6b1c4e441d41503a11a1c0c927e5f508ba3011a78",
+    "november.json": "9de14b5484b262b3d0b6618b5f436b6e86f6ab9a44857bdd2219ce5f3b888474",
+    "branchsalt-nov19.json": "8421c1ab111505d6a16bfeb4934353338a69342e01476de70489e19dc3b9707a",
+    "forecast_origin.py": "e631cb5d35d28eea3bec73d253975c876cd83a28bdc916235cd43d725ece711a",
+    "salt_restart.py": "00abd8008ad7660eb3d0d5433435b9dc06991a68b8ca040fc19452e553528858",
+    "salt_approach.py": "ca6cf63efc5ae62b1304cd1c5924359ff9fc2c9cd73003c1259cf71ab0cf5d82",
+    "tidal_return.py": "8d3ad2aa8239ccd44fa414f0b2bd7db595506e696e49bdf372ae0b5903bd275f",
+    "qual_driver.py": "506543c22aedea5569c7bacd7370fb7e1104a2c251ef4a9d8fcbf71aa89bf6ce",
+    "supply-nov19-short.npz": "4d8a13e4f69056512ebcd744b166d1ae7af2a0400f2c30d384d08472257475a7",
+    "path_start.py": "e3c9bcf0ed85956f0e42293955d664b8b31c42af0b581d72a2fd92612c6b241a",
+    "wetstart-nov19-double.json": "dce00efe10fd3a7a676ed99cae6cbe6f4b4262ec1b5bd1ef643a80a627c16bf5"
+  },
+  "arm": "short"
+}

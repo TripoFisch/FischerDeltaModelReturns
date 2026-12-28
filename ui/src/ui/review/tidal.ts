@@ -3,8 +3,20 @@ import stations from "./stations.json" with { type: "json" };
 export const descriptions: Record<string, { provider: string; text: string }> = stations.tidal;
 export const tidalRegions = new Set(Object.keys(descriptions));
 export type Lead = "short" | "medium" | "long" | "next_day" | "recovered";
+export interface TidalDay {
+  day: number;
+  partial: boolean;
+  first_issue: number;
+  last_issue: number;
+  first_target: number;
+  last_target: number;
+  n: number;
+  bias: number;
+  rmse: number;
+}
 export interface TidalBand {
   n: number;
+  daily?: TidalDay[];
   days: number;
   rmse: number;
   versions: {
@@ -38,6 +50,24 @@ export interface TidalReport {
   stations: Station[];
 }
 
+function validDays(b: TidalBand, key: Lead, now: number): boolean {
+  const days = b.daily;
+  if (days === undefined) return true; // Earlier reports only saved the total.
+  if (!Array.isArray(days) || key === "recovered" || days.length !== b.days) return false;
+  let total = 0;
+  for (const [i, d] of days.entries()) {
+    if (!d || !Number.isInteger(d.n) || d.n <= 0 || d.day % 86400 !== 0 ||
+        (i > 0 && d.day >= days[i - 1].day) || typeof d.partial !== "boolean" ||
+        ![d.first_issue, d.last_issue, d.first_target, d.last_target, d.bias, d.rmse].every(Number.isFinite) ||
+        d.rmse < 0 || Math.abs(d.bias) > d.rmse + 0.001 || d.first_issue > d.last_issue ||
+        d.first_issue >= d.first_target || d.last_issue >= d.last_target ||
+        d.first_target < d.day || d.last_target >= d.day + 86400 ||
+        d.last_target > now || d.first_target > d.last_target) return false;
+    total += d.n;
+  }
+  return total === b.n;
+}
+
 export function validTidal(file: TidalReport | null, region: string): file is TidalReport {
   return !!file && file.schema === 1 && file.region === region && tidalRegions.has(region) && Number.isFinite(file.generated)
     && Array.isArray(file.stations) && file.stations.length > 0 && file.stations.every(s => s?.name && s.scores &&
@@ -47,6 +77,7 @@ export function validTidal(file: TidalReport | null, region: string): file is Ti
         const x = b?.latest;
         return b?.n > 0 && Array.isArray(b.versions) && b.versions.every(item=>item?.version && Number.isFinite(item.rmse) && Number.isFinite(item.first) && Number.isFinite(item.last)) && b.rmse >= 0 && Number.isFinite(b.rmse) && !!x &&
           [x.forecast,x.reading,x.published,x.target].every(Number.isFinite)
-          && x.published < x.target && x.target <= file.generated && (x.proof === "recovered") === (key === "recovered");
+          && x.published < x.target && x.target <= file.generated && validDays(b, key, file.generated)
+          && (key === "recovered" ? x.proof === "recovered" : x.proof === "receipt" || x.proof === "current");
       }));
 }

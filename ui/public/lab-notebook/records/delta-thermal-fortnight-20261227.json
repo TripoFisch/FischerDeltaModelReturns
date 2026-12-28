@@ -1,0 +1,103 @@
+{
+  "id": "delta-thermal-fortnight-20261227",
+  "title": "How long can the short temperature method help?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "summary": "The temperature change estimate beat both holds on both metrics through day seven at inputs and day ten inside. It lost to persistence at day 14 in both groups.",
+  "question": "Does the last-reading anchor with a daily and tidal change help on each of the next 14 days, and does a benefit survive at day 14?",
+  "physics": "Repeating cycles missed the longer cooling trend.",
+  "prediction": "The gain did not extend through the full two weeks.",
+  "decision": "Keep the day-by-day evidence. Do not set an operating horizon from three starts.",
+  "method": [
+    "Freeze all coefficients at issue. Apply the November phase method for the entire two weeks with no weather or later data. Do not restart each day. Compare signed, absolute and RMS error against both holds on the same raw observations."
+  ],
+  "measured": [
+    "Report every day. Require at least four sites in two of three events on the day and both scores better than both holds to flag a possible gain for that day. Report station deterioration and the last seven days separately. No choice of a new forecast length from isolated wins."
+  ],
+  "results": [
+    "The temperature change estimate beat both holds on both metrics through day seven at inputs and day ten inside. It lost to persistence at day 14 in both groups.",
+    "Day 14 absolute error was 1.236 °C at the inputs and 0.855 inside. Holding missed by 1.179 and 0.812."
+  ],
+  "limitations": [
+    "Overlapping historical estimates on three events. Measurement times do not prove receipt by issue. No same-issue external comparator."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_thermometers_20261227/delta-thermal-fortnight-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_thermometers_20261227/README.md"
+    },
+    {
+      "label": "Recover (py)",
+      "path": "tools/validation/bay_thermometers_20261227/recover.py"
+    },
+    {
+      "label": "Recovered (py)",
+      "path": "tools/validation/bay_thermometers_20261227/recovered.py"
+    },
+    {
+      "label": "Recovered (json)",
+      "path": "tools/validation/bay_thermometers_20261227/recovered.json"
+    },
+    {
+      "label": "Sweep (py)",
+      "path": "tools/validation/bay_thermometers_20261227/sweep.py"
+    },
+    {
+      "label": "Verify (py)",
+      "path": "tools/validation/bay_thermometers_20261227/verify.py"
+    },
+    {
+      "label": "Water Sep03 (json)",
+      "path": "tools/validation/bay_thermometers_20261227/water-sep03.json"
+    },
+    {
+      "label": "Water Sep03 (npz)",
+      "path": "tools/validation/bay_thermometers_20261227/water-sep03.npz"
+    },
+    {
+      "label": "Water Oct03 (json)",
+      "path": "tools/validation/bay_thermometers_20261227/water-oct03.json"
+    },
+    {
+      "label": "Water Oct03 (npz)",
+      "path": "tools/validation/bay_thermometers_20261227/water-oct03.npz"
+    },
+    {
+      "label": "Water Nov02 (json)",
+      "path": "tools/validation/bay_thermometers_20261227/water-nov02.json"
+    },
+    {
+      "label": "Water Nov02 (npz)",
+      "path": "tools/validation/bay_thermometers_20261227/water-nov02.npz"
+    },
+    {
+      "label": "Duration (py)",
+      "path": "tools/validation/bay_thermometers_20261227/duration.py"
+    },
+    {
+      "label": "Duration (json)",
+      "path": "tools/validation/bay_thermometers_20261227/duration.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep the day-by-day evidence. Do not set an operating horizon from three starts."
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "id": "emmaton-exposure-20261227",
+  "title": "Why does the habitat front pass Emmaton in the model?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "summary": "All 22 false inland crossings had complete days. Emmaton averaged 662 µS/cm below the threshold in the measurements and 158 above in Sturgeon.",
+  "question": "On the 22 previously identified false inland crossings, how much of the discrepancy is mean salt concentration versus tidal variation, and how does the error vary between Collinsville and Emmaton?",
+  "physics": "Excess salt extended from Mallard Island through Collinsville to Emmaton. The local oscillation alone cannot explain the daily error.",
+  "prediction": "Sturgeon missed by 1,569 µS/cm RMS on the 22 false days against 1,558 for DSM2 and 1,131 for holding the archived reading.",
+  "decision": "Test mean transport and excessive tidal excursion together. Do not shift the gauge clock.",
+  "method": [
+    "Use the exact hour support and spatial method of delta-habitat-hour. All qualifying December historical replays, common readings across CLL, MAL and EMM. Mark previously reported false inland days with the measured front in the CLL–EMM reach. Compare the same days to successful cases and DSM2. Check whether errors persist on unique measured hours with one vote per timestamp. Compute bias, day-mean, subdaily error, amplitude ratio and phase offset within ±3 hours. Test whether a missing peak or its timing can by itself explain the daily threshold error using same-day circular shifts on complete 24-hour windows only."
+  ],
+  "measured": [
+    "Report observed and modeled threshold margins, normalized tides, nearest lag, directions of the local salt gradients, paired comparisons with both models and persistence when present, separate forecast leads and first versus later groups. Diagnose the sign and spread at each site. No density or habitat recalibration."
+  ],
+  "results": [
+    "All 22 false inland crossings had complete days. Emmaton averaged 662 µS/cm below the threshold in the measurements and 158 above in Sturgeon.",
+    "The modeled swing was 2.67 times the observed one. Shifting complete days could not change their means. A prior reading beat both models even on the 58 days with the correct reach."
+  ],
+  "limitations": [
+    "The subset was selected by Sturgeon errors and has just 90 distinct reading times. Best timing was at the edge of the tested range. The front is a surface proxy."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_martinez_20261227/emmaton-exposure-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_martinez_20261227/README.md"
+    },
+    {
+      "label": "Causes (py)",
+      "path": "tools/validation/bay_martinez_20261227/causes.py"
+    },
+    {
+      "label": "Causes (json)",
+      "path": "tools/validation/bay_martinez_20261227/causes.json"
+    },
+    {
+      "label": "Verify (py)",
+      "path": "tools/validation/bay_martinez_20261227/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Test mean transport and excessive tidal excursion together. Do not shift the gauge clock."
+    }
+  ]
+}

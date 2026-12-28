@@ -1,0 +1,79 @@
+{
+  "id": "bridge-depth-prediction-20261227",
+  "title": "Can we predict the salt difference between the two bridge depths?",
+  "date": "2026-12-27",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "The tidal fit improved absolute error by only 10 µS/cm and increased RMS error from 2,089 to 2,190 on 1,328 pairs.",
+  "question": "Can the previous week predict the changing lower-minus-upper conductivity at the bridge itself?",
+  "physics": "The vertical contrast changed beyond the tidal pattern fitted before issue.",
+  "prediction": "The small absolute gain came with larger early errors and worse RMS.",
+  "decision": "Do not carry the fitted contrast through the forecast.",
+  "method": [
+    "Use USGS 11455780 simultaneous readings. Compare the M2 and K1 fit in the layered inlet test at its own sensor pair with the previous seven-day contrast mean and holding the last paired difference. Fit the intercept and tides once, bounded by the training range."
+  ],
+  "measured": [
+    "Measure prediction error in µS/cm and compare each lead group with the weekly mean. Do not interpret a positive result as validation of water transport."
+  ],
+  "results": [
+    "The tidal fit improved absolute error by only 10 µS/cm and increased RMS error from 2,089 to 2,190 on 1,328 pairs.",
+    "The measured difference fell from 3,972 to 2,942 on average. Persisting the last reading cost 2,441 in absolute error."
+  ],
+  "limitations": [
+    "Only one historical event, with revised observations, overlapping starts and no matched competing forecast. Availability by issue time is unverified."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_section_20261227/bridge-depth-prediction-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_section_20261227/README.md"
+    },
+    {
+      "label": "Habitat (py)",
+      "path": "tools/validation/bay_section_20261227/habitat.py"
+    },
+    {
+      "label": "Habitat (json)",
+      "path": "tools/validation/bay_section_20261227/habitat.json"
+    },
+    {
+      "label": "Section Inputs (json)",
+      "path": "tools/validation/bay_section_20261227/section-inputs.json"
+    },
+    {
+      "label": "Section Inputs (npz)",
+      "path": "tools/validation/bay_section_20261227/section-inputs.npz"
+    },
+    {
+      "label": "Sources (py)",
+      "path": "tools/validation/bay_section_20261227/sources.py"
+    },
+    {
+      "label": "Verify (py)",
+      "path": "tools/validation/bay_section_20261227/verify.py"
+    },
+    {
+      "label": "Section (py)",
+      "path": "tools/validation/bay_section_20261227/section.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Do not carry the fitted contrast through the forecast."
+    }
+  ]
+}

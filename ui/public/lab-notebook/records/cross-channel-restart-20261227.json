@@ -1,0 +1,87 @@
+{
+  "id": "cross-channel-restart-20261227",
+  "title": "Does keeping the gate open during slack avoid an artificial surge?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "Keeping the gate open through the preceding lull lowered early flow RMS error from 69.82 to 57.77 m³/s compared with reopening. Early level error rose from 12.38 to 12.66 cm.",
+  "question": "Do the first hours of the Delta Cross Channel flow and local water level improve when the model avoids closing the gate during initialization?",
+  "physics": "The initialization affects discharge, while the local stage still responds too strongly to opening.",
+  "prediction": "Both end flows improved in the longer test. The stage test failed.",
+  "decision": "Reject both opening prescriptions and preserve the controls.",
+  "method": [
+    "Compare A and B with the brief scenario and original control at DLC, including both flow endpoints, de-meaned stage and first change. Report results on the 21 large readings and the later quiet readings independently."
+  ],
+  "measured": [
+    "Require lower RMS and mean absolute error in the first eight hours at both flow and stage against both controls, with no supported band losing more than five percent RMS or five percentage points in direction accuracy. Keep both cases even on failure."
+  ],
+  "results": [
+    "Keeping the gate open through the preceding lull lowered early flow RMS error from 69.82 to 57.77 m³/s compared with reopening. Early level error rose from 12.38 to 12.66 cm.",
+    "The original archive had level error of 3.23 cm. Ending the opening eight hours after the last strong measurement cost much of the flow gain."
+  ],
+  "limitations": [
+    "A single historical event and a 98.5-hour gap cannot resolve the actual movement of the gate. The receipt clock is incomplete. The alternative runs use a different gate history from DSM2."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_gate_inertia_20261227/cross-channel-restart-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_gate_inertia_20261227/README.md"
+    },
+    {
+      "label": "Hydraulics",
+      "path": "tools/validation/bay_gate_inertia_20261227/solve.py"
+    },
+    {
+      "label": "Analysis",
+      "path": "tools/validation/bay_gate_inertia_20261227/inertia.py"
+    },
+    {
+      "label": "Matched results",
+      "path": "tools/validation/bay_gate_inertia_20261227/inertia.json"
+    },
+    {
+      "label": "Verification",
+      "path": "tools/validation/bay_gate_inertia_20261227/verify.py"
+    },
+    {
+      "label": "Earlier controls",
+      "path": "tools/validation/bay_gate_wave_20261227/opening.json"
+    },
+    {
+      "label": "Continuous water",
+      "path": "tools/validation/bay_gate_inertia_20261227/inertia-continuous.npz"
+    },
+    {
+      "label": "Continuous receipt",
+      "path": "tools/validation/bay_gate_inertia_20261227/inertia-continuous.json"
+    },
+    {
+      "label": "Expire water",
+      "path": "tools/validation/bay_gate_inertia_20261227/inertia-expire.npz"
+    },
+    {
+      "label": "Expire receipt",
+      "path": "tools/validation/bay_gate_inertia_20261227/inertia-expire.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject both opening prescriptions and preserve the controls."
+    }
+  ]
+}

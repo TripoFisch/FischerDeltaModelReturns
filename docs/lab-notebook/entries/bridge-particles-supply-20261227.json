@@ -1,0 +1,75 @@
+{
+  "id": "bridge-particles-supply-20261227",
+  "title": "Can the tide improve an estimate of suspended sediment at the bridge?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "Tidal sediment estimates missed by 12.22 mg/L on average, compared with 12.09 for the held mean and 12.11 for the latest pair.",
+  "question": "Does a tidal signal help forecast the two-depth sediment mean used at the sea entrance?",
+  "physics": "A rise from an initial estimate of 23.3 to an observed 35.2 mg/L dominated the error.",
+  "prediction": "RMS improved from 15.46 to 14.99 but average absolute error and the first two days worsened.",
+  "decision": "Reject the stand-alone tidal continuation.",
+  "method": [
+    "Test USGS 11455780 paired suspended sediment in mg/L. Use the configured two-sensor 25-hour mean as control and the last measured pair as persistence. Add M2, K1 and M4 to the held mean using an intercept and linear trend as nuisance terms over the prior seven days. The M4 term allows a resuspension pulse on both halves of the tidal cycle. Bound estimates by the training range."
+  ],
+  "measured": [
+    "Use mean concentration for selection. Report upper and lower results separately against their own baselines to check vertical consistency. No settling or transport inference."
+  ],
+  "results": [
+    "Tidal sediment estimates missed by 12.22 mg/L on average, compared with 12.09 for the held mean and 12.11 for the latest pair.",
+    "The lower sensor had more than twice the upper sensor’s mean absolute error."
+  ],
+  "limitations": [
+    "Only one historical event, with revised observations, overlapping starts and no matched competing forecast. Availability by issue time is unverified."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_section_20261227/bridge-particles-supply-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_section_20261227/README.md"
+    },
+    {
+      "label": "Habitat (py)",
+      "path": "tools/validation/bay_section_20261227/habitat.py"
+    },
+    {
+      "label": "Habitat (json)",
+      "path": "tools/validation/bay_section_20261227/habitat.json"
+    },
+    {
+      "label": "Section Inputs (json)",
+      "path": "tools/validation/bay_section_20261227/section-inputs.json"
+    },
+    {
+      "label": "Section Inputs (npz)",
+      "path": "tools/validation/bay_section_20261227/section-inputs.npz"
+    },
+    {
+      "label": "Sources (py)",
+      "path": "tools/validation/bay_section_20261227/sources.py"
+    },
+    {
+      "label": "Verify (py)",
+      "path": "tools/validation/bay_section_20261227/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject the stand-alone tidal continuation."
+    }
+  ]
+}

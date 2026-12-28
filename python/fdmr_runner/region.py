@@ -56,6 +56,9 @@ class Gauge:
     channel: dict | None = None
     catchment: dict | None = None
     also_sites: list[str] | None = None
+    # Use the mapped observation point for scoring when the channel survey
+    # and the live instrument occupy different sections of the same river.
+    flow_check_at_station: bool = False
 
     @property
     def place_site(self) -> str | None:

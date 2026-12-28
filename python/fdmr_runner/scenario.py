@@ -138,26 +138,10 @@ def carried_on(records: list, gauges: list, changes: list[Release], t0: int, ste
     from fdmr_plugins.river_routing import model
 
     n = len(records[0].flow)
-    # The wave's travel time to each gauge, and to the reach's end: a gauge there, flowing as the last.
-    gs = sorted(range(len(records)), key=lambda i: records[i].chainage)
-    last = records[gs[-1]]
-    ends = list(records)
-    if length > last.chainage + 1.0:
-        ends.append(model.GaugeRecord(length, last.shape, last.flow))
-    more = len(ends) - len(records)
-    ws = list(wave_scale) + [wave_scale[-1]] * more if wave_scale else None
-    wf = list(water_factor) + [water_factor[-1]] * more if water_factor else None
-    lag = model.travel_times(length, ends, wave_scale=ws, water_factor=wf)
-    lag_end = lag[-1] if more else lag[gs[-1]]
-    xs = sorted((r.chainage, t) for r, t in zip(ends, lag))
-
-    def lag_at(x: float) -> float:  # the travel time at a place along the reach, linear between gauges
-        if x <= xs[0][0]:
-            return xs[0][1]
-        for (x0, a), (x1, b) in zip(xs, xs[1:]):
-            if x <= x1:
-                return a + (b - a) * (x - x0) / (x1 - x0) if x1 > x0 else b
-        return xs[-1][1]
+    # Anchor releases, individual joins and the mouth on the field's clock.
+    lag_at = model.wave_clock(length, records, wave_scale=wave_scale, water_factor=water_factor)
+    lag = [lag_at(r.chainage) for r in records]
+    lag_end = lag_at(length)
 
     parts: list[tuple[float, float, list[float]]] = []  # (from chainage, its travel time, change there)
     if changes:

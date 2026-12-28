@@ -1,0 +1,106 @@
+{
+  "sources": {
+    "marsh_map.json": "70b7b24a82150bfee1aaa2490c15214a047c56f062b2256c49a6a525e3266e6e",
+    "subset.json": "c33b3ddaf4c5cf3c1b9b7f7301bacd5e31227a66c466b9444c08856d168a6a52"
+  },
+  "stations": {
+    "FFFC1": {
+      "channel": 489,
+      "length": 986.6376,
+      "xs": [
+        489.5392071882563,
+        0.0,
+        246.6594,
+        493.3188,
+        739.9782,
+        986.6376
+      ],
+      "nominal": false,
+      "up": 373,
+      "down": 398,
+      "cells": 5
+    },
+    "RYEC1": {
+      "channel": 490,
+      "length": 2168.0424000000003,
+      "xs": [
+        1850.7832601051834,
+        0.0,
+        542.0106000000001,
+        1084.0212000000001,
+        1626.0318000000002,
+        2168.0424000000003
+      ],
+      "nominal": true,
+      "up": 398,
+      "down": 399,
+      "cells": 11
+    },
+    "381142122015801": {
+      "channel": 489,
+      "length": 986.6376,
+      "xs": [
+        490.6081973285667,
+        0.0,
+        246.6594,
+        493.3188,
+        739.9782,
+        986.6376
+      ],
+      "nominal": false,
+      "up": 373,
+      "down": 398,
+      "cells": 5
+    }
+  },
+  "columns": [
+    "FFFC1-0",
+    "FFFC1-1",
+    "FFFC1-2",
+    "FFFC1-3",
+    "FFFC1-4",
+    "FFFC1-5",
+    "RYEC1-0",
+    "RYEC1-1",
+    "RYEC1-2",
+    "RYEC1-3",
+    "RYEC1-4",
+    "RYEC1-5",
+    "381142122015801-0",
+    "381142122015801-1",
+    "381142122015801-2",
+    "381142122015801-3",
+    "381142122015801-4",
+    "381142122015801-5"
+  ],
+  "sha256": {
+    "capture.py": "7be5d4dfb3530773cf19dd6e7a9a06c720ad5f0c8eabdca92d3aae333f699e11",
+    "nov02.json": "95ca3535f71ed65cec28894f6bf5bf731da015076eddca026b5e2039e4ea80a1",
+    "forecast_origin.py": "e631cb5d35d28eea3bec73d253975c876cd83a28bdc916235cd43d725ece711a",
+    "branchsalt-nov02.npz": "d036bb6a76cce669917f00876aa732192b04bd14aee4e133f9fd71d88e5532f2",
+    "assimilate.py": "9f30238249e4aef0d0e175d549db5ca89634d1dfd34546e29aafd60d70dc8201"
+  },
+  "control": {
+    "records": "c0b75b6d1fe40d6d72c5f174d93898141b8ccb7b7a89e1cb2553fad5a37bda15",
+    "free": "9bfe16c1bb8d46207e4ae20bf39f97e25c1e31afd67f0446bc8ed2a69eb02a7d",
+    "assimilated": "5c179164474bdf53614caa29b5d7af7d71a75a13bbe988d079715bebd6624b27"
+  },
+  "water": {
+    "flow": "749bd08b0527215cd529b00e9304b50b65e0dee7ecb3f845db90ae5161bfc5eb",
+    "volume": "ecd3ac6469b0871acc9bbe70830d07ff156049102b00401946f0fb714483a6ab",
+    "pool_volume": "2cd3de7db3ec35eb38caebd629f5f4912cdc22943f94874f857c184d2188cb91",
+    "opening_flow": "35382b6297b28dec67975215eaf59d10c42b3cb332d4f458c7c4ba9923a2fd86",
+    "qext": "f8f7b1e8392ebb6ef4889165b3c8522f18dbef295d15e483c2ac8394a33562c6",
+    "basin_volume": [
+      "7f65900b9dc37ada3a2ef6aa1c2b9070159081e8183af15fc44f9ce2d6a81ed4",
+      "f01b3113f0801dbb45803825d949764914889ce1fa6f139ab07023d8b7602e01"
+    ],
+    "basin_flow": [
+      "5c6d334556b6d7fda27c27919dc869f714b5293c3c3c05ca93f0a9ddabcbd460",
+      "ca578b92aca61eeeb942ecae28fb0053929037e544a87027a7ccc4ebe0d8dbee"
+    ]
+  },
+  "case": "nov02",
+  "origin": 1793606400,
+  "end": 1794816000
+}

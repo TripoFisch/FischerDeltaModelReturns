@@ -1,0 +1,117 @@
+{
+  "id": "holland-junction-stagger-20261228",
+  "title": "Where do the side arms actually enter Holland Cut?",
+  "date": "2026-12-28",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "summary": "The two east arms meet Holland Cut at different places. Separating the mixing points made all four Bacon results slightly worse.",
+  "question": "Does collapsing staggered arms into one mixed junction connect water across a ridge or at the wrong place?",
+  "method": [
+    "Inspect the 2 m DWR grid in the full corridor from the divided reach through 99 and 97. Test connected bed paths at multiple levels, compare their meeting places with the mapped centerlines. If the model merges paths early, replace complete mixing at the junction with only the separation supported by the real geometry. Keep component discharge sums fixed at every end and the background net water and starting salt unchanged. Account for both signs of flow and the uncertain mobility across a low berm. Compare the four starts at the original gauges and simple references in the Holland study."
+  ],
+  "measured": [
+    "No invented extra salt or off-river transfer. Withhold numerical testing if connectivity cannot be established. If a test is supported, require a neutral case within 1e-5, a positive inventory, full residual below 1 ppm, lower full-window Bacon RMSE on four starts without a station worse by over 1 percent, and robustness to uncertain exchanging water. Do not promote a local routing test without independent validation of the hydraulic split."
+  ],
+  "results": [
+    "The two arm centers near the entrance were 815 to 898 m apart north to south. The model puts both at 99.",
+    "Full separation gave Bacon errors of 44.64, 192.57, 123.74 and 171.22 µS/cm. No station degraded by 1%.",
+    "The neutral case reproduced every original prediction. The tracer residual stayed below 0.04 parts per million."
+  ],
+  "limitations": [
+    "The arm spacing is measured across the mapped openings. This is a mixing sensitivity with fixed discharge and no resolved water-level feedback.",
+    "Use only the pre-existing frozen controls. The early three calendar windows used observed boundary conditions. November 19 is sparse and runs to 332 h. Terrain is not a survey of current levee openings, barriers or water surface datum. No matched DSM2 salt series. Never alter live settings or open protected data."
+  ],
+  "reproduction": [
+    "Use the frozen plan and field report in tools/validation/bay_fork_pressure_20261228. The scores can be checked from the archived arrays with Python, NumPy and pytest. Mapping dependencies are in receipts.json. The full runs also require the private offline packages and matching compiled solver."
+  ],
+  "physics": "The arm order is consistent at all nine terrain cuts and water levels. The calculation passes excess water through a link with no added storage.",
+  "prediction": "The separated case increased full-window error by 0.009 to 0.024 µS/cm. Half that transfer also lost on all four starts.",
+  "decision": "Reject the routing change. Preserve the arm order for a future hydraulic test with travel time. Nothing was deployed.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before examining new results."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Completed on the research guest. Reject the routing change. Preserve the arm order for a future hydraulic test with travel time."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_fork_pressure_20261228/holland-junction-stagger-plan.md"
+    },
+    {
+      "label": "Field report, sources and reproduction guide",
+      "path": "tools/validation/bay_fork_pressure_20261228/README.md"
+    },
+    {
+      "label": "Inputs and numerical checks",
+      "path": "tools/validation/bay_fork_pressure_20261228/receipts.json"
+    },
+    {
+      "label": "test_fork_pressure.py",
+      "path": "tools/validation/bay_fork_pressure_20261228/test_fork_pressure.py"
+    },
+    {
+      "label": "transport_trials.py",
+      "path": "tools/validation/bay_fork_pressure_20261228/transport_trials.py"
+    },
+    {
+      "label": "terrain.py",
+      "path": "tools/validation/bay_fork_pressure_20261228/terrain.py"
+    },
+    {
+      "label": "make_fields.py",
+      "path": "tools/validation/bay_fork_pressure_20261228/make_fields.py"
+    },
+    {
+      "label": "check_forks.py",
+      "path": "tools/validation/bay_fork_pressure_20261228/check_forks.py"
+    },
+    {
+      "label": "station_table.py",
+      "path": "tools/validation/bay_fork_pressure_20261228/station_table.py"
+    },
+    {
+      "label": "stagger.py",
+      "path": "tools/validation/bay_fork_pressure_20261228/stagger.py"
+    },
+    {
+      "label": "arms.json",
+      "path": "tools/validation/bay_fork_pressure_20261228/arms.json"
+    },
+    {
+      "label": "stagger.json",
+      "path": "tools/validation/bay_fork_pressure_20261228/stagger.json"
+    },
+    {
+      "label": "Station errors by time ahead",
+      "path": "tools/validation/bay_fork_pressure_20261228/matched.md"
+    },
+    {
+      "label": "Holland Cut and the marsh bank masks",
+      "path": "tools/validation/bay_fork_pressure_20261228/salt-paths.png"
+    },
+    {
+      "label": "nov02-stagger.npz",
+      "path": "tools/validation/bay_fork_pressure_20261228/nov02-stagger.npz"
+    },
+    {
+      "label": "nov19-stagger.npz",
+      "path": "tools/validation/bay_fork_pressure_20261228/nov19-stagger.npz"
+    },
+    {
+      "label": "oct03-stagger.npz",
+      "path": "tools/validation/bay_fork_pressure_20261228/oct03-stagger.npz"
+    },
+    {
+      "label": "sep03-stagger.npz",
+      "path": "tools/validation/bay_fork_pressure_20261228/sep03-stagger.npz"
+    }
+  ]
+}

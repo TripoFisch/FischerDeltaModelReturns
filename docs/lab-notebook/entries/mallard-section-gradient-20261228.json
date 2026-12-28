@@ -1,0 +1,95 @@
+{
+  "id": "mallard-section-gradient-20261228",
+  "title": "Does the model preserve the measured salinity difference between branches?",
+  "date": "2026-12-28",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "In early November Second Mallard averaged 0.913 PSU fresher. The initialized control made it 0.674 PSU saltier.",
+  "question": "Do the two reserve sites and their model counterparts agree on which branch is fresher?",
+  "physics": "The cross-branch salt ordering fails independently of the shared fresh bias.",
+  "prediction": "The direction and RMS requirements failed.",
+  "decision": "Check both the shared salt supply and the contrast between branches before advancing a change.",
+  "method": [
+    "Compare simultaneous quarter hours, Second minus First, in PSU at projected points. Report signed means and medians, RMS and direction error on nonzero differences, agreement in changes on exact consecutive hours, and duration of the wrong sign. Test both branches and hold on identical sensor pairs at all leads. Keep measurement resolution and ambiguous zero differences explicit."
+  ],
+  "measured": [
+    "Require means in the same direction in both events, lower RMS than held differences and at least 75 percent agreement on nonzero signs. Do not infer salt flux from the concentration difference alone."
+  ],
+  "results": [
+    "In early November Second Mallard averaged 0.913 PSU fresher. The initialized control made it 0.674 PSU saltier.",
+    "The later replay got the mean direction right but only 64% of nonzero signs. Holding the difference was more accurate in both periods."
+  ],
+  "limitations": [
+    "The historical controls predate the branch restart work and use different boundary treatments. The first branch projection is uncertain. No matched DSM2 or historical delivery evidence."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_mallard_sections_20261228/mallard-section-gradient-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_mallard_sections_20261228/README.md"
+    },
+    {
+      "label": "Passive capture",
+      "path": "tools/validation/bay_mallard_sections_20261228/capture.py"
+    },
+    {
+      "label": "Position and lead scores",
+      "path": "tools/validation/bay_mallard_sections_20261228/sections.py"
+    },
+    {
+      "label": "Paired errors",
+      "path": "tools/validation/bay_mallard_sections_20261228/sections.json"
+    },
+    {
+      "label": "Checks",
+      "path": "tools/validation/bay_mallard_sections_20261228/test_sections.py"
+    },
+    {
+      "label": "Offline reproduction",
+      "path": "tools/validation/bay_mallard_sections_20261228/verify.py"
+    },
+    {
+      "label": "nov02 npz",
+      "path": "tools/validation/bay_mallard_sections_20261228/branchsalt-nov02.npz"
+    },
+    {
+      "label": "nov02 json",
+      "path": "tools/validation/bay_mallard_sections_20261228/branchsalt-nov02.json"
+    },
+    {
+      "label": "nov19 npz",
+      "path": "tools/validation/bay_mallard_sections_20261228/branchsalt-nov19.npz"
+    },
+    {
+      "label": "nov19 json",
+      "path": "tools/validation/bay_mallard_sections_20261228/branchsalt-nov19.json"
+    },
+    {
+      "label": "Branch comparison",
+      "path": "tools/validation/bay_mallard_sections_20261228/gradient.py"
+    },
+    {
+      "label": "Gradient scores",
+      "path": "tools/validation/bay_mallard_sections_20261228/gradient.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered on December 28 before testing this question."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Results checked on 28 December UTC. Check both the shared salt supply and the contrast between branches before advancing a change."
+    }
+  ]
+}

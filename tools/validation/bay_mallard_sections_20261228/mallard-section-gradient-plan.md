@@ -1,0 +1,14 @@
+# Does the model preserve the measured salinity difference between branches?
+
+Registered December 28, 2026 UTC before this local test on the dedicated research guest and workstation. Control is Sturgeon 2.1.2 at `511623e1969e0cfd3aa880995c5d1310c82f4379` plus the earlier local watershed repairs, including the local station check, one-issue reader corrected pool accounting, signed wave travel and the complete mean hold. Source and input hashes accompany the results.
+
+Do the two reserve sites and their model counterparts agree on which branch is fresher?
+
+Compare simultaneous quarter hours, Second minus First, in PSU at projected points. Report signed means and medians, RMS and direction error on nonzero differences, agreement in changes on exact consecutive hours, and duration of the wrong sign. Test both branches and hold on identical sensor pairs at all leads. Keep measurement resolution and ambiguous zero differences explicit.
+
+Require means in the same direction in both events, lower RMS than held differences and at least 75 percent agreement on nonzero signs. Do not infer salt flux from the concentration difference alone.
+
+Local historical development data only. Use November 2 and November 19 issues in frozen-20261204 and nov19-frozen, original 553-channel water and transport, unchanged free and initialized histories. The former has 336 hours, the latter 332. Adjacent October and earlier records lack even one week of reserve targets and are excluded. The two November cases differ in their boundary treatment and historical receipts cannot demonstrate as-of forecasts. Keep the eight held gauges and the unassimilated Mallard sites independent. Verify all input file hashes before and after, full original water and prediction digests and both original mass checks including unaccounted fractions <1 ppm. Extra samples must be entirely passive. No new salt input.
+Use 489 and 490 with projected distances from bay_mallard_sensors_20261228/marsh_map.json. Require matching directed endpoints and lengths. First Mallard's two sensors fall outside the nominal half width. Use these coordinates for tentative diagnosis only. Keep reserve salinity compared to model salinity from the existing project conductance conversion. Compare provisional USGS conductance only in µS/cm at its own projected location. Preserve flags, timing gaps, short last day and missing holds. No new competitors where the archives lack matching DSM2 predictions. No sign reversal or change of current defaults.
+
+No online edits, no change to issued predictions, no opening protected forward tests. Use existing published evidence and local copies only. Record failures and limits. Stop on a mismatch in source, units, timestamps or coverage. No production promotion from a diagnostic or a synthetic check.

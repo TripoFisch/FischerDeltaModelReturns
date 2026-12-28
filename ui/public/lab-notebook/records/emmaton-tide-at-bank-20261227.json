@@ -1,0 +1,61 @@
+{
+  "id": "emmaton-tide-at-bank-20261227",
+  "title": "Can the difference between the Emmaton gauge and reference position explain the early tide?",
+  "date": "2026-12-27",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "reject",
+  "summary": "The projected point removes less than twelve minutes of the tidal delay in each period. None clears the required halving of timing error.",
+  "question": "Does the exact projected location remove the phase and amplitude error or only part of the daily error?",
+  "physics": "Station geometry explains only part of the excessive oscillation. A simple storage response cannot reproduce all four amplitude and phase pairs.",
+  "prediction": "The fitted phases are descriptive. They use observations from the target days.",
+  "decision": "Reject the idea that the projected location alone fixes the tidal timing.",
+  "method": [
+    "On the frozen analysis, compare the original and projected locations at Emmaton, with Antioch and Port Chicago as controls. Use the same four-frequency regression as the earlier storage check, without any correction to time. Require ten supported days, 75 percent of timestamps, full rank and amplitude over 10 µS/cm."
+  ],
+  "measured": [
+    "Report signed measured lag and observed to model amplitude ratio. A geometric explanation of most of the timing problem needs at least half the absolute phase error removed with a smaller absolute amplitude error in three supported events. Check whether a single storage element becomes plausible under the earlier 0.20 tolerance at the projected point. Keep all eligible results."
+  ],
+  "results": [
+    "The projected point removes less than twelve minutes of the tidal delay in each period. None clears the required halving of timing error.",
+    "Measured lags in hours change from 0.94 to 0.85, 1.61 to 1.49, 2.35 to 2.17 and 2.62 to 2.55. Absolute M2 amplitude errors fall from 405 to 289, 493 to 268, 738 to 466 and 329 to 187 µS/cm. The one-volume response still misses September and the storm.",
+    "At Antioch the eligible lags at the new position are 0.55, 0.71 and 0.67 hours. Port Chicago leads by 0.01, 0.19 and 0.17 hours. Both controls lack enough storm coverage."
+  ],
+  "limitations": [
+    "These are reused development periods with revised readings and some known historical boundaries. They cannot establish issued forecast skill. There is no matched new two-week DSM2 comparison.",
+    "The short windows limit the separation of tidal frequencies."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_emmaton_20261227/emmaton-tide-at-bank-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_emmaton_20261227/README.md"
+    },
+    {
+      "label": "Scoring and harmonic checks",
+      "path": "tools/validation/bay_emmaton_20261227/exact.py"
+    },
+    {
+      "label": "Both trajectories and lead bands",
+      "path": "tools/validation/bay_emmaton_20261227/exact.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject the idea that the projected location alone fixes the tidal timing."
+    }
+  ]
+}

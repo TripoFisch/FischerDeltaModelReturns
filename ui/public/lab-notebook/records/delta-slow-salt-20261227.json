@@ -1,0 +1,61 @@
+{
+  "id": "delta-slow-salt-20261227",
+  "title": "Can a slower change in background salt keep the tidal swings?",
+  "date": "2026-12-27",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "Moving the average salt level halfway toward the last reading improved 21 of 25 stations, but four worsened by more than 5%. The candidate lost three comparisons it had won against DSM2.",
+  "question": "Where a recent reading is available, does reducing drift in the predicted background improve salt forecasts without flattening the tide?",
+  "physics": "Shifting the mean preserves the estimated tidal oscillation but cannot tell which phase the last reading represents.",
+  "prediction": "The matched replay shows local gains and large losses. It is a shorter, more selective test than the issued 14-day comparison.",
+  "decision": "Reject this change. Test whether the last reading lies outside the tidal range before shifting a forecast.",
+  "method": [
+    "Use the archived thirtyfirst comparison from hours 6–119. Keep every hourly anomaly, halve the difference between the model window mean and the captured last reading. No fit, no new gauge offsets. Test against unmodified promoted estimates, DSM2 and holding still."
+  ],
+  "measured": [
+    "Per station and start group compare paired RMSE in native units, mean bias, paired counts, floor hits and individual harms. Separate conductivity from salinity."
+  ],
+  "results": [
+    "Moving the average salt level halfway toward the last reading improved 21 of 25 stations, but four worsened by more than 5%. The candidate lost three comparisons it had won against DSM2.",
+    "The retrospective test kept 55,896 matched hours from hours 6 to 119. It excluded 8,920 hours in incomplete blocks and 13,632 with missing or inconsistent last readings. No negative result had to be set to zero. The small recent group had no qualifying blocks.",
+    "The candidate improved 18 of 25 sites in the first starts, 23 in the late starts, 21 in the gap starts and 18 in the evening starts. Pooled station wins over holding steady rose from 6 to 10. Wins over DSM2 fell from 25 to 22.",
+    "Error at Antioch rose from 1,235.73 to 1,527.37 µS/cm. FAL, GLC and Mossdale also broke the damage limit."
+  ],
+  "limitations": [
+    "These archived blocks were selected for complete matches. They do not constitute a fresh forecast trial. No measured target was used in the correction."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/watershed_20261227/delta-slow-salt-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/watershed_20261227/README.md"
+    },
+    {
+      "label": "Matched block comparison",
+      "path": "tools/validation/watershed_20261227/salt.csv"
+    },
+    {
+      "label": "Receipt and forecast logic",
+      "path": "tools/validation/watershed_20261227/salt.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject this change. Test whether the last reading lies outside the tidal range before shifting a forecast."
+    }
+  ]
+}

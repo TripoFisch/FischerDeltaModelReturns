@@ -1,0 +1,79 @@
+{
+  "id": "delta-salt-incoming-flow-20261227",
+  "title": "Can a better estimate of river discharge reduce salt errors at withheld gauges?",
+  "date": "2026-12-27",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "summary": "Carrying forward the final Verona and Fair Oaks change lowered withheld mean absolute error from 747.5 to 646.8 µS/cm and RMS from 1,064.9 to 831.1.",
+  "question": "Does changing the upstream Sacramento water after issue improve salt predictions at places left out of the starting analysis?",
+  "physics": "The freshwater timing affects downstream salinity for many days.",
+  "prediction": "All alternatives failed the middle lead groups.",
+  "decision": "Reject a default change and study the timing of freshwater arrival.",
+  "method": [
+    "Run full Sturgeon water and conservative paired conductivity transport for the three incoming alternatives. Use the original eight-gauge initialization at the original analysis time. Compare all reporting withheld stations against observations and holding steady. Check the free branch separately."
+  ],
+  "measured": [
+    "Require a reduction of aggregate mean absolute and RMS error against the original initialized solution and no loss over five percent in mean absolute error at a station or lead group with at least four station-days. Require at least three reporting sites to improve, and report any losses to holding."
+  ],
+  "results": [
+    "Carrying forward the final Verona and Fair Oaks change lowered withheld mean absolute error from 747.5 to 646.8 µS/cm and RMS from 1,064.9 to 831.1.",
+    "All five reporting stations improved. Holding gave 792.8 and 1,062.2. Mean absolute error worsened by 54.5% on days 3–5 and 32.6% on days 6–10. The final partial day improved from 1,496.7 to 584.3."
+  ],
+  "limitations": [
+    "One storm with revised historical measurements and incomplete station coverage. Day 14 has 20 hours. Changed river forcing cannot demonstrate a competitive win against DSM2."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_inlet_salt_20261227/delta-salt-incoming-flow-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_inlet_salt_20261227/README.md"
+    },
+    {
+      "label": "Transport trial",
+      "path": "tools/validation/bay_inlet_salt_20261227/transport.py"
+    },
+    {
+      "label": "Matched scoring",
+      "path": "tools/validation/bay_inlet_salt_20261227/budgets.py"
+    },
+    {
+      "label": "Full results",
+      "path": "tools/validation/bay_inlet_salt_20261227/budgets.json"
+    },
+    {
+      "label": "Offline checks",
+      "path": "tools/validation/bay_inlet_salt_20261227/verify.py"
+    },
+    {
+      "label": "Transport evidence saltwave-american",
+      "path": "tools/validation/bay_inlet_salt_20261227/saltwave-american.json"
+    },
+    {
+      "label": "Transport evidence saltwave-mean",
+      "path": "tools/validation/bay_inlet_salt_20261227/saltwave-mean.json"
+    },
+    {
+      "label": "Transport evidence saltwave-relay",
+      "path": "tools/validation/bay_inlet_salt_20261227/saltwave-relay.json"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject a default change and study the timing of freshwater arrival."
+    }
+  ]
+}

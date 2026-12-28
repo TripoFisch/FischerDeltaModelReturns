@@ -79,19 +79,21 @@ class TracerEvent:
 def running_mean(x: Sequence[float | None], w: int) -> list[float | None]:
     """Centred running mean over w samples; None where fewer than 80% are present."""
     out: list[float | None] = [None] * len(x)
+    if w < 1:
+        raise ValueError("running mean requires a positive window")
+    # Emit on the last sample of each full window. For even widths, store
+    # the result at the later of the two central samples, as before.
     h = w // 2
     s, c = 0.0, 0
-    # A plain sliding sum over the present values.
-    vals = [(v if v is not None else 0.0, v is not None) for v in x]
-    for i in range(min(len(x), w)):
-        s += vals[i][0]
-        c += vals[i][1]
-    for i in range(h, len(x) - (w - h)):
-        if c >= 0.8 * w:
-            out[i] = s / c
-        lo, hi = i - h, i - h + w
-        s += vals[hi][0] - vals[lo][0]
-        c += vals[hi][1] - vals[lo][1]
+    for i, value in enumerate(x):
+        if value is not None:
+            s += value
+            c += 1
+        if i >= w and (old := x[i - w]) is not None:
+            s -= old
+            c -= 1
+        if i >= w - 1 and c >= 0.8 * w:
+            out[i - w + 1 + h] = s / c
     return out
 
 

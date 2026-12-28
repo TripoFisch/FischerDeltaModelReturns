@@ -1,0 +1,71 @@
+{
+  "id": "gridley-stage-check-20261227",
+  "title": "Does the water level support the lowest Gridley flows?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "summary": "At 87 hourly matches Gridley reported about 5.53 m³/s while the upstream release averaged 36.19 m³/s.",
+  "question": "Are the exceptional drops in archived November discharge also present in measured stage, and do upstream releases support them?",
+  "physics": "The measured stage agrees with the low discharge. Both may be derived from one instrument.",
+  "prediction": "These are historical checks on the archive. No operational score changes.",
+  "decision": "Keep the observations and check the next gauge downstream.",
+  "method": [
+    "Use frozen November Gridley measurements and Thermálito releases from the earlier release study. Match stage and discharge without interpolation, compare against the release three hours earlier and the following three hours. Check abrupt isolated falls, repeated values and rating consistency. Treat these as conditional diagnostics only."
+  ],
+  "measured": [
+    "Count exact matches, flow and stage ranges, association, biggest changes, duration and return after each event, upstream response and matched error with and without the low subset."
+  ],
+  "results": [
+    "At 87 hourly matches Gridley reported about 5.53 m³/s while the upstream release averaged 36.19 m³/s.",
+    "The level moved through only 3 mm during those hours. Outside that subset the three-hour release comparison had an RMS difference of 1.79 m³/s, compared with 10.46 on all 767 matches."
+  ],
+  "limitations": [
+    "A level rating alone cannot tell whether water was diverted, bypassed the station or the instrument was wrong."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_marsh_20261227/gridley-stage-check-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_marsh_20261227/README.md"
+    },
+    {
+      "label": "Level extraction",
+      "path": "tools/validation/bay_marsh_20261227/stage_source.py"
+    },
+    {
+      "label": "Levels in metres",
+      "path": "tools/validation/bay_marsh_20261227/stage.csv"
+    },
+    {
+      "label": "Stage check",
+      "path": "tools/validation/bay_marsh_20261227/gridley.py"
+    },
+    {
+      "label": "Coverage and event rows",
+      "path": "tools/validation/bay_marsh_20261227/gridley.json"
+    },
+    {
+      "label": "Reproduction checks",
+      "path": "tools/validation/bay_marsh_20261227/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep the observations and check the next gauge downstream."
+    }
+  ]
+}

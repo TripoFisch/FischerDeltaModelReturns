@@ -1,0 +1,89 @@
+{
+  "id": "sacramento-fork-balance-20261227",
+  "title": "Would routing the Sutter correction through the Sacramento solve both branches?",
+  "date": "2026-12-27",
+  "phase": "River budgets and transport",
+  "status": "completed",
+  "physics_verdict": "limited",
+  "prediction_verdict": "regression",
+  "decision_verdict": "reject",
+  "summary": "Routing the entire Sutter adjustment back through the Sacramento spared Steamboat but increased error at both main river gauges.",
+  "question": "Can the main river absorb the missing Sutter transport instead of taking water from Steamboat?",
+  "physics": "The second path also balanced at every junction. Reallocating the same water cannot correct the simultaneous shortfall. The cross-gauge sum alone cannot establish a mass leak.",
+  "prediction": "Both monitored main river gauges exceeded the allowed regression. No new forecast skill was established.",
+  "decision": "Reject the second redistribution. Check common inflow, stage gradients and temporary storage at the upstream fork before changing the flow split.",
+  "method": [
+    "Use the frozen Sutter predictor and carry the full adjustment from 339 to 350 along Sutter and the common outlet. Subtract it along the Sacramento from 339 to 350. This leaves the Steamboat inlet unchanged. Check both branches and particularly channels 421 and 423."
+  ],
+  "measured": [
+    "Use the same issued cutoff and two diagnostic windows as the first split trial. Balance every node, reduce Sutter error, false reversals and absolute bias, and require no gauge over 5 percent worse in either period. Calculate the mean residual of the three upstream gauges on common times."
+  ],
+  "results": [
+    "Routing the entire Sutter adjustment back through the Sacramento spared Steamboat but increased error at both main river gauges.",
+    "At channel 421 the error rose from 35.65 to 71.46 and 49.39 to 83.65 m³/s. At channel 423 it rose from 44.88 to 80.47 and 56.66 to 93.98.",
+    "Summed Sutter, Steamboat and Sacramento errors averaged −32.79 and −25.83 m³/s across 560 and 955 shared times. These locations have different travel times and intervening storage."
+  ],
+  "limitations": [
+    "The two December hindcasts were already known. A historical lag uses an earlier timestamp without a telemetry delay. Neither provides an independent issued forecast.",
+    "The circulation tests preserve junction flow but have no stage or momentum response."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Later retrievals can differ."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/watershed_flow_20261227/sacramento-fork-balance-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/watershed_flow_20261227/README.md"
+    },
+    {
+      "label": "Sacramento return path",
+      "path": "tools/validation/watershed_flow_20261227/sacramento.json"
+    },
+    {
+      "label": "Station and channel results",
+      "path": "tools/validation/watershed_flow_20261227/sutter.json"
+    },
+    {
+      "label": "Fork replay",
+      "path": "tools/validation/watershed_flow_20261227/sutter.py"
+    },
+    {
+      "label": "Pre-issue flow and availability",
+      "path": "tools/validation/watershed_flow_20261227/prior.csv"
+    },
+    {
+      "label": "Discharge, stage and velocity in SI units",
+      "path": "tools/validation/watershed_flow_20261227/indicators.csv"
+    },
+    {
+      "label": "Channel connections",
+      "path": "tools/validation/watershed_flow_20261227/junctions.csv"
+    },
+    {
+      "label": "Input hashes",
+      "path": "tools/validation/watershed_flow_20261227/sources.json"
+    },
+    {
+      "label": "Historical extraction",
+      "path": "tools/validation/watershed_flow_20261227/extract.py"
+    },
+    {
+      "label": "Offline reproduction and benchmark checks",
+      "path": "tools/validation/watershed_flow_20261227/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Reject the second redistribution. Check common inflow, stage gradients and temporary storage at the upstream fork before changing the flow split."
+    }
+  ]
+}

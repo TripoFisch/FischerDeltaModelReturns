@@ -1,0 +1,79 @@
+{
+  "id": "delta-annual-drift-20261227",
+  "title": "Does seasonal heating and cooling improve the second week?",
+  "date": "2026-12-27",
+  "phase": "Biological sidecar and ecological modifiers",
+  "status": "completed",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "summary": "Adding the annual cycle to the daily and tidal changes reduced week-two mean absolute error from 0.832 to 0.645 °C at inflows and 1.055 to 0.464 °C inside the Delta.",
+  "question": "Can the annual water temperature cycle reduce the long-range errors without losing the useful first-day signal?",
+  "physics": "The autumn cooling signal spans many sites. Differences in inflow temperatures remain.",
+  "prediction": "Two stations lost accuracy and we lack other seasons.",
+  "decision": "Keep seasonal cooling in research pending independent seasons.",
+  "method": [
+    "Apply the annual increment to the existing intertidal and daily response with no decay. Include a control that adds only the annual increment to the last reading. Keep all estimates on common support."
+  ],
+  "measured": [
+    "Require lower week-two MAE and RMS in both groups than both the anchored periodic and held reading and no more than five percent day-one loss against the anchored estimate. Check all site screens."
+  ],
+  "results": [
+    "Adding the annual cycle to the daily and tidal changes reduced week-two mean absolute error from 0.832 to 0.645 °C at inflows and 1.055 to 0.464 °C inside the Delta.",
+    "On the same 77 and 70 station-days holding the latest reading gave 0.790 and 0.983 °C. Day 14 errors fell from 1.012 to 0.734 and from 1.112 to 0.409. Across all days RMS rose 28.3% at Vernalis and 9.7% at LIS against holding."
+  ],
+  "limitations": [
+    "Two November starts qualify. The historical measurement clock cannot prove when observers first had the data. There is no matched outside forecast."
+  ],
+  "reproduction": [
+    "Use the attached field report for commands, revision, data requirements and cutoffs. Check the archived summaries offline. Full extraction requires the original files. Use the preserved historical snapshots for exact comparisons."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_thermal_year_20261227/delta-annual-drift-plan.md"
+    },
+    {
+      "label": "Field report and reproduction",
+      "path": "tools/validation/bay_thermal_year_20261227/README.md"
+    },
+    {
+      "label": "Archive reader",
+      "path": "tools/validation/bay_thermal_year_20261227/thermometers.py"
+    },
+    {
+      "label": "Station series",
+      "path": "tools/validation/bay_thermal_year_20261227/annualheat.npz"
+    },
+    {
+      "label": "Archive receipt",
+      "path": "tools/validation/bay_thermal_year_20261227/annualheat.json"
+    },
+    {
+      "label": "Seasonal estimates",
+      "path": "tools/validation/bay_thermal_year_20261227/cycles.py"
+    },
+    {
+      "label": "Scoring",
+      "path": "tools/validation/bay_thermal_year_20261227/audit.py"
+    },
+    {
+      "label": "Paired results",
+      "path": "tools/validation/bay_thermal_year_20261227/thermalscore.json"
+    },
+    {
+      "label": "Offline verification",
+      "path": "tools/validation/bay_thermal_year_20261227/verify.py"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-27",
+      "note": "Registered on December 27 before testing this question."
+    },
+    {
+      "date": "2026-12-27",
+      "note": "Results checked on 27 December UTC. Keep seasonal cooling in research pending independent seasons."
+    }
+  ]
+}

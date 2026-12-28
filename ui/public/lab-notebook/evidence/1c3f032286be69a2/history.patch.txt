@@ -1,0 +1,358 @@
+diff --git a/python/fdmr_runner/tidal_scores.py b/python/fdmr_runner/tidal_scores.py
+index bdb51a94..7af6263b 100644
+--- a/python/fdmr_runner/tidal_scores.py
++++ b/python/fdmr_runner/tidal_scores.py
+@@ -168,6 +168,28 @@ def capture(db, data: Path, region: str, gauges, cdir: Path | None = None):
+     return True
+ 
+ 
++def backfill(db, data: Path, region: str, gauges, now: int) -> int:
++    """Recover skipped cycles only while both their fields and live receipt exist.
++
++    Capture current first. Never treat the discovery time of an old folder as
++    an issue time. A bad or rotating folder must not block the new score.
++    """
++    from .publish import CYCLE
++
++    recovered = 0
++    for folder in (data / "publish" / region).iterdir():
++        if not CYCLE.fullmatch(folder.name) or folder.is_symlink() or not folder.is_dir():
++            continue
++        try:
++            index = json.loads((folder / "index.json").read_bytes())
++            if ledger.stamp(index["now"]) < now - WINDOW - 2 * DAY:
++                continue
++            recovered += int(capture(db, data, region, gauges, folder))
++        except (OSError, KeyError, ValueError, TypeError, sqlite3.Error) as err:
++            print(f"{region}: skipping incomplete tidal cycle {folder.name}: {err}", file=sys.stderr)
++    return recovered
++
++
+ def refresh_radar(db, gauges, now, get=None):
+     from fdmr_adapters.ispra import quarter_hour_radar
+ 
+@@ -222,7 +244,31 @@ def pairs(g, values, obs, clock, start, now):
+         yield t, scale * p, scale * v
+ 
+ 
+-def summarize(rows):
++def daily(rows, now):
++    """Summarize the same deduplicated pairs by UTC target day, newest first."""
++    by_day = {}
++    for t, (forecast, observed, issue) in rows.items():
++        day = t // DAY * DAY
++        by_day.setdefault(day, []).append((issue["published"], t, forecast - observed))
++    result = []
++    for day, pairs_on_day in sorted(by_day.items(), reverse=True):
++        issued, targets, errors = zip(*pairs_on_day, strict=True)
++        n = len(errors)
++        result.append({
++            "day": day,
++            "partial": day < now - WINDOW or day + DAY > now,
++            "first_issue": min(issued),
++            "last_issue": max(issued),
++            "first_target": min(targets),
++            "last_target": max(targets),
++            "n": n,
++            "bias": round(math.fsum(errors) / n, 3),
++            "rmse": round(math.sqrt(math.fsum(e * e for e in errors) / n), 3),
++        })
++    return result
++
++
++def summarize(rows, now=None):
+     if not rows:
+         return None
+     # Split the same pairs by the issuing version. Different windows
+@@ -246,6 +292,7 @@ def summarize(rows):
+     p, v, issue = rows[t]
+     return {
+         "n": len(rows),
++        **({"daily": daily(rows, now)} if now is not None else {}),
+         "versions": list(groups.values()),
+         "days": len({t // DAY for t in rows}),
+         "rmse": round(math.sqrt(square / len(rows)), 3),
+@@ -273,6 +320,9 @@ def score(db, store, region, now, sites):
+         (start - 2 * DAY, now),
+     )
+     for cycle, published, clock, proof, version, raw in issues:
++        if proof not in {"current", "receipt", "recovered"} or published >= now:
++            continue
++        clock = max(published, clock)
+         issue = {
+             "cycle": cycle,
+             "published": published,
+@@ -308,7 +358,7 @@ def score(db, store, region, now, sites):
+             {
+                 **vars(g),
+                 "last_reading": max(obs[g.site], default=None),
+-                "scores": {k: summarize(v) for k, v in bands[g.site].items()},
++                "scores": {k: summarize(v, None if k == "recovered" else now) for k, v in bands[g.site].items()},
+             }
+             for g in sites
+         ],
+@@ -321,6 +371,7 @@ def update(data, region_dir):
+     with closing(archive(data, region)) as db:
+         capture(db, data, region, gauges)
+         now = int(time.time())
++        backfill(db, data, region, gauges, now)
+         with db:
+             db.execute("DELETE FROM issues WHERE clock<?", (now - WINDOW - 2 * DAY,))
+             db.execute("DELETE FROM radar WHERE t<?", (now - WINDOW - HOUR,))
+diff --git a/ui/src/ui/review/TidalScores.svelte b/ui/src/ui/review/TidalScores.svelte
+index a11e3f76..4da2fea2 100644
+--- a/ui/src/ui/review/TidalScores.svelte
++++ b/ui/src/ui/review/TidalScores.svelte
+@@ -11,6 +11,11 @@
+   const unit = $derived(flow ? "m³/s" : "cm");
+   const formatter = new Intl.DateTimeFormat("en-GB", {day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"UTC"});
+   const date = (t: number) => formatter.format(t*1000);
++  const day = (t: number) => new Date(t * 1000).toISOString().slice(0, 10);
++  const span = (a: number, b: number) => a === b ? date(a) : date(a) + " – " + date(b);
++  const days = $derived((report?.stations ?? []).flatMap(s =>
++    (s.scores[lead]?.daily ?? []).map(d => ({ station: s, ...d }))
++  ).sort((a,b) => b.day - a.day));
+   const amount = (x: number) => x.toLocaleString("en-US",{maximumFractionDigits:flow ? 0 : 2});
+ </script>
+ 
+@@ -35,6 +40,29 @@
+     {:else if lead === "next_day"}
+       <p>Only completed UTC days count. The forecast had to be public on the previous calendar day.</p>
+     {/if}
++    {#if days.length}
++      <details>
++        <summary>Daily errors by gauge · {new Set(days.map(d => d.day)).size} measured days</summary>
++        <p>Each row groups readings by the day they were measured in UTC. Smaller errors are better. A positive bias means the forecast was too high. Partial days touch the edge of the scoring window. Missing hours never count as matches.</p>
++        <div class="scroll">
++          <table aria-label="Daily forecast errors">
++            <thead><tr><th>Measured day</th><th>Gauge and role</th><th>Forecasts issued (UTC)</th><th>Readings (UTC)</th><th>Pairs</th><th>Error ({unit})</th><th>Bias ({unit})</th></tr></thead>
++            <tbody>
++              {#each days as d}
++                <tr>
++                  <td>{day(d.day)}{d.partial ? " · partial" : ""}</td>
++                  <td>{d.station.name}<br/><span>{d.station.role === "regional" ? "regional comparison" : d.station.role}{d.station.measure === "change" ? " · hourly change" : ""}</span></td>
++                  <td>{span(d.first_issue, d.last_issue)}</td><td>{span(d.first_target, d.last_target)}</td>
++                  <td>{d.n}</td><td>{amount(d.rmse)}</td><td>{amount(d.bias)}</td>
++                </tr>
++              {/each}
++            </tbody>
++          </table>
++        </div>
++      </details>
++    {:else if lead !== "recovered" && report.stations.some(s => s.scores[lead])}
++      <p class="muted">This saved report has totals only. Daily errors need the original forecasts and matching readings.</p>
++    {/if}
+     {#if report.stations.some(s => s.scores[lead])}
+       <div class="scroll">
+         <table>
+diff --git a/ui/src/ui/review/tidal.ts b/ui/src/ui/review/tidal.ts
+index ff488310..81a41f8b 100644
+--- a/ui/src/ui/review/tidal.ts
++++ b/ui/src/ui/review/tidal.ts
+@@ -3,8 +3,20 @@ import stations from "./stations.json" with { type: "json" };
+ export const descriptions: Record<string, { provider: string; text: string }> = stations.tidal;
+ export const tidalRegions = new Set(Object.keys(descriptions));
+ export type Lead = "short" | "medium" | "long" | "next_day" | "recovered";
++export interface TidalDay {
++  day: number;
++  partial: boolean;
++  first_issue: number;
++  last_issue: number;
++  first_target: number;
++  last_target: number;
++  n: number;
++  bias: number;
++  rmse: number;
++}
+ export interface TidalBand {
+   n: number;
++  daily?: TidalDay[];
+   days: number;
+   rmse: number;
+   versions: {
+@@ -38,6 +50,24 @@ export interface TidalReport {
+   stations: Station[];
+ }
+ 
++function validDays(b: TidalBand, key: Lead, now: number): boolean {
++  const days = b.daily;
++  if (days === undefined) return true; // Earlier reports only saved the total.
++  if (!Array.isArray(days) || key === "recovered" || days.length !== b.days) return false;
++  let total = 0;
++  for (const [i, d] of days.entries()) {
++    if (!d || !Number.isInteger(d.n) || d.n <= 0 || d.day % 86400 !== 0 ||
++        (i > 0 && d.day >= days[i - 1].day) || typeof d.partial !== "boolean" ||
++        ![d.first_issue, d.last_issue, d.first_target, d.last_target, d.bias, d.rmse].every(Number.isFinite) ||
++        d.rmse < 0 || Math.abs(d.bias) > d.rmse + 0.001 || d.first_issue > d.last_issue ||
++        d.first_issue >= d.first_target || d.last_issue >= d.last_target ||
++        d.first_target < d.day || d.last_target >= d.day + 86400 ||
++        d.last_target > now || d.first_target > d.last_target) return false;
++    total += d.n;
++  }
++  return total === b.n;
++}
++
+ export function validTidal(file: TidalReport | null, region: string): file is TidalReport {
+   return !!file && file.schema === 1 && file.region === region && tidalRegions.has(region) && Number.isFinite(file.generated)
+     && Array.isArray(file.stations) && file.stations.length > 0 && file.stations.every(s => s?.name && s.scores &&
+@@ -47,6 +77,7 @@ export function validTidal(file: TidalReport | null, region: string): file is Ti
+         const x = b?.latest;
+         return b?.n > 0 && Array.isArray(b.versions) && b.versions.every(item=>item?.version && Number.isFinite(item.rmse) && Number.isFinite(item.first) && Number.isFinite(item.last)) && b.rmse >= 0 && Number.isFinite(b.rmse) && !!x &&
+           [x.forecast,x.reading,x.published,x.target].every(Number.isFinite)
+-          && x.published < x.target && x.target <= file.generated && (x.proof === "recovered") === (key === "recovered");
++          && x.published < x.target && x.target <= file.generated && validDays(b, key, file.generated)
++          && (key === "recovered" ? x.proof === "recovered" : x.proof === "receipt" || x.proof === "current");
+       }));
+ }
+--- /dev/null
++++ b/python/tests/test_tidal_history.py
+@@ -0,0 +1,149 @@
++"""UTC daily scores share exactly the same pairs as the lead band totals."""
++
++import json
++import sqlite3
++
++import pytest
++from fdmr_runner import tidal_scores as ts
++
++D, H = ts.DAY, ts.HOUR
++
++
++def test_history_requires_actual_publication_and_preserves_totals(tmp_path):
++    (tmp_path / "store").mkdir()
++    g = ts.Gauge("x", "Gauge", "reach", "ioc", "regional")
++    db = ts.archive(tmp_path, "sample")
++    now = 40 * D + 3 * H
++    with db:
++        for h in (-1, 0, 1, 2, 3, 4):
++            db.execute("INSERT INTO radar VALUES ('x',?,2)", (40 * D + h * H,))
++        for i, (published, proof, forecast) in enumerate(
++            [
++                (-3, "receipt", 2.5),
++                (-2, "current", 2.25),
++                (0, "receipt", 1.5),
++                (1, "recovered", 10.0),
++                (2, "unverified", 60.0),
++            ]
++        ):
++            fields = {"x": [[40 * D + h * H, forecast] for h in range(-1, 5)]}
++            db.execute(
++                "INSERT INTO issues VALUES(?,?,?,?,?,?,?)",
++                (
++                    i,
++                    str(i),
++                    40 * D + published * H,
++                    40 * D - 4 * H,
++                    proof,
++                    "{}",
++                    json.dumps(fields),
++                ),
++            )
++    table = ts.score(db, None, "sample", now, [g])["stations"][0]["scores"]
++    db.close()
++    days = table["short"]["daily"]
++    assert [d["n"] for d in days] == [4, 1]
++    assert [d["partial"] for d in days] == [True, False]
++    assert [d["bias"] for d in days] == [-31.25, 25]
++    assert days[0]["rmse"] == pytest.approx(45.069, abs=0.001)
++    assert days[0]["first_issue"] == 40 * D - 2 * H
++    assert days[0]["last_issue"] == 40 * D
++    assert days[0]["last_target"] == now
++    assert sum(d["n"] for d in days) == table["short"]["n"]
++    assert "daily" not in table["recovered"]
++    assert table["next_day"] is None
++    # The first publication is exactly six hours before the last reading.
++    assert table["medium"]["n"] == 1
++    assert table["medium"]["daily"][0]["first_target"] == now
++
++
++def test_flow_history_checks_site_unit_and_age(tmp_path):
++    (tmp_path / "store").mkdir()
++    db = ts.archive(tmp_path, "sample")
++    g = ts.Gauge("one", "Flow", "reach", "usgs", "independent", "flow")
++    obs = sqlite3.connect(":memory:")
++    obs.executescript("""
++        CREATE TABLE series(id,site,source,parameter,unit,qualifier);
++        CREATE TABLE obs(series_id,t,value);
++        INSERT INTO series VALUES(1,'one','usgs','discharge','m3/s',NULL),
++                                 (2,'two','usgs','discharge','m3/s',NULL),
++                                 (3,'one','usgs','discharge','cfs',NULL);
++        INSERT INTO obs VALUES(1,3600,4.25),(2,7200,100),(3,10800,100);
++    """)
++    vals = {"one": [[h * H, 3.0] for h in [1, 2, 3]]}
++    db.execute(
++        "INSERT INTO issues VALUES(1,'run',0,0,'receipt','{}',?)", (json.dumps(vals),)
++    )
++    scores = ts.score(db, obs, "sample", 5 * H, [g])["stations"][0]["scores"]
++    assert scores["short"]["daily"][0]["bias"] == -1.25
++    assert scores["short"]["n"] == 1
++    assert (
++        ts.score(db, obs, "sample", 32 * D, [g])["stations"][0]["scores"]["short"]
++        is None
++    )
++    db.close()
++    obs.close()
++
++
++def test_backfill_scores_real_field_files_only_with_the_matching_live_token(tmp_path):
++    """Write actual binary field files for two simulated post-publication outages."""
++    import fdmr_py
++
++    (tmp_path / "store/ledger").mkdir(parents=True)
++    db = ts.archive(tmp_path, "sample")
++    ledger = sqlite3.connect(tmp_path / "store/ledger/sample.sqlite")
++    ledger.executescript("""
++        CREATE TABLE cycles(cycle,kind,made);
++        CREATE TABLE publication_receipts(cycle,kind,published);
++    """)
++    g = ts.Gauge("x", "One", "channel", "ioc", "boundary")
++    base = tmp_path / "publish/sample"
++    for day, token in [(1, "good"), (2, "wrong"), (3, "trial")]:
++        cycle = base / f"1970010{day + 1}T0000Z"
++        (cycle / "tidal").mkdir(parents=True)
++        (cycle / "geometry").mkdir()
++        start = day * D
++        entry = {"id": "tidal", "now": start, "time": {"days": ["out"]}}
++        index = {
++            "region": "sample",
++            "cycle": cycle.name,
++            "now": start,
++            "reaches": [entry],
++            "publication_token": token,
++        }
++        if day == 3:
++            index["trial"] = True
++        (cycle / "index.json").write_text(json.dumps(index))
++        (cycle / "geometry/tidal.json").write_text(
++            json.dumps({"elements": [{"name": "channel"}]})
++        )
++        fdmr_py.write_field_file(
++            str(cycle / "tidal/out.fdf"),
++            "tidal",
++            1,
++            1,
++            1,
++            4,
++            start,
++            900,
++            [("level", "m", False, [9.0, 2.0, 3.0, 4.0])],
++        )
++        made = json.dumps({"publication_token": "other" if day == 2 else token})
++        ledger.execute("INSERT INTO cycles VALUES(?,'live',?)", (start, made))
++        ledger.execute(
++            "INSERT INTO publication_receipts VALUES(?,'live',?)", (start, start + 900)
++        )
++        for step in (1, 2, 3):
++            db.execute("INSERT INTO radar VALUES('x',?,3.0)", (start + 900 * step,))
++    ledger.commit()
++    ledger.close()
++    (base / "19700105T0000Z").mkdir()  # incomplete snapshot must not block the others
++    assert ts.backfill(db, tmp_path, "sample", [g], 5 * D) == 1
++    assert ts.backfill(db, tmp_path, "sample", [g], 5 * D) == 0
++    score = ts.score(db, None, "sample", 5 * D, [g])["stations"][0]["scores"]["short"]
++    assert score["n"] == 2
++    assert score["daily"][0]["day"] == D
++    assert score["daily"][0]["first_target"] == D + 1800
++    assert score["daily"][0]["bias"] == 50
++    assert score["daily"][0]["rmse"] == 70.711
++    db.close()

@@ -1,0 +1,113 @@
+{
+  "id": "bacon-supply-ledger-20261228",
+  "title": "Which channels actually bring salt to Bacon Island and Holland Cut?",
+  "date": "2026-12-28",
+  "phase": "Delta salinity",
+  "status": "completed",
+  "summary": "Holland Cut supplies most of the conductivity reaching junction 97. Reversals can hide how little net water was delivered.",
+  "question": "If splitting the island itself changes very little, where is the incoming water and conductivity load coming from?",
+  "method": [
+    "Trace both directions of every channel entering junctions 99 and 97, both ends of 106 at Bacon Island and intermediate junctions, for all four frozen control replays. Capture flow times donor conductivity at actual transport substeps. Account for non-channel inputs separately and compare to the mixed node balance. Report direction, gross and net exchange, saltiest and largest contributors, and simultaneous routing into a downstream channel where a mixed junction supports it. Compare by start and 25-hour block. Inspect whether the same water can simply be returning after a reversal."
+  ],
+  "measured": [
+    "The extra observation must not change a single prediction or the original salt budget. Attribute only local, instantaneous shares. If there is an unmapped non-channel residual or separate split ports, disclose it and do not make a unique upstream origin claim. Never interpret a gross tidal load as fresh net salt import. A physical explanation must survive all four starts. No change to a forecast from a ledger alone."
+  ],
+  "results": [
+    "The gross tracer contribution of 117 to 115 was 88.5% to 90.0%. At junction 97, 115 supplied 73.0% to 73.6% of tracer delivered to 111.",
+    "In the November 2 run 218.8 million m³ entered 99 from 117 and 221.8 million went back. The net tracer delivery toward 99 was positive.",
+    "At the north end of the Bacon reach 107 and 108 together supplied more than 98% of the gross incoming tracer. The small remaining non-channel input is recorded separately."
+  ],
+  "limitations": [
+    "These are immediate donor shares with mixed junctions. They cannot identify the ultimate source of salt or prove its concentration was wrong.",
+    "Use the bay_tidal_flux_20261228 history and unchanged grouped control. September 3, October 3 and November 2 have measured future boundary conditions. November 19 has only 332 hours and sparse records. Conductivity times volume is a model tracer quantity. No source-specific measurements or matched DSM2 salt forecast. Keep held-out archives and production untouched."
+  ],
+  "reproduction": [
+    "Use the frozen plan and field report in tools/validation/bay_fork_pressure_20261228. The scores can be checked from the archived arrays with Python, NumPy and pytest. Mapping dependencies are in receipts.json. The full runs also require the private offline packages and matching compiled solver."
+  ],
+  "physics": "The signed water and conductivity budgets differ. Tidal water can return at another concentration.",
+  "prediction": "The four instrumented replays matched the original station predictions and budget exactly. They add no predictive skill.",
+  "decision": "Trace initial inventory, return flow and external supply above 117 before changing the split. Nothing was deployed.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-28",
+      "note": "Registered before examining new results."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "Completed on the research guest. Trace initial inventory, return flow and external supply above 117 before changing the split."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_fork_pressure_20261228/bacon-supply-ledger-plan.md"
+    },
+    {
+      "label": "Field report, sources and reproduction guide",
+      "path": "tools/validation/bay_fork_pressure_20261228/README.md"
+    },
+    {
+      "label": "Inputs and numerical checks",
+      "path": "tools/validation/bay_fork_pressure_20261228/receipts.json"
+    },
+    {
+      "label": "test_fork_pressure.py",
+      "path": "tools/validation/bay_fork_pressure_20261228/test_fork_pressure.py"
+    },
+    {
+      "label": "transport_trials.py",
+      "path": "tools/validation/bay_fork_pressure_20261228/transport_trials.py"
+    },
+    {
+      "label": "terrain.py",
+      "path": "tools/validation/bay_fork_pressure_20261228/terrain.py"
+    },
+    {
+      "label": "make_fields.py",
+      "path": "tools/validation/bay_fork_pressure_20261228/make_fields.py"
+    },
+    {
+      "label": "check_forks.py",
+      "path": "tools/validation/bay_fork_pressure_20261228/check_forks.py"
+    },
+    {
+      "label": "station_table.py",
+      "path": "tools/validation/bay_fork_pressure_20261228/station_table.py"
+    },
+    {
+      "label": "supply.py",
+      "path": "tools/validation/bay_fork_pressure_20261228/supply.py"
+    },
+    {
+      "label": "supply.json",
+      "path": "tools/validation/bay_fork_pressure_20261228/supply.json"
+    },
+    {
+      "label": "Station errors by time ahead",
+      "path": "tools/validation/bay_fork_pressure_20261228/matched.md"
+    },
+    {
+      "label": "transport.json",
+      "path": "tools/validation/bay_fork_pressure_20261228/transport.json"
+    },
+    {
+      "label": "nov02-supply.npz",
+      "path": "tools/validation/bay_fork_pressure_20261228/nov02-supply.npz"
+    },
+    {
+      "label": "nov19-supply.npz",
+      "path": "tools/validation/bay_fork_pressure_20261228/nov19-supply.npz"
+    },
+    {
+      "label": "oct03-supply.npz",
+      "path": "tools/validation/bay_fork_pressure_20261228/oct03-supply.npz"
+    },
+    {
+      "label": "sep03-supply.npz",
+      "path": "tools/validation/bay_fork_pressure_20261228/sep03-supply.npz"
+    }
+  ]
+}

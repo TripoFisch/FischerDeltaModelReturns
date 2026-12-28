@@ -18,6 +18,7 @@ wave scale on that travel time, and a water factor on the water velocity.
 
 from __future__ import annotations
 
+from bisect import bisect_right
 from collections.abc import Sequence
 from dataclasses import dataclass
 
@@ -101,32 +102,70 @@ def at(series: Sequence[float], x: float) -> float:
     return series[i] * (1 - f) + series[i + 1] * f
 
 
-def _waves(els: list[Element], gs: Sequence[GaugeRecord], flows: list[list[float]], ws: list[float], wf: list[float]):
-    """Which pair of gauges each element lies between, how far along, and its
-    channel shape there; the wave's travel time from each segment's upstream
-    gauge to each element, the sum over the elements on the way of length /
-    (1.5 x water velocity) at that segment's typical flow; each segment's
-    whole; and each element's time from the first gauge."""
-    place = []
-    for e in els:
-        k = max(0, min(len(gs) - 2, sum(1 for g in gs[1:-1] if g.chainage <= e.mid)))
+@dataclass(frozen=True)
+class WaveClock:
+    """Time coordinate in seconds, integrated along the river from its first gauge."""
+
+    positions: list[float]
+    seconds: list[float]
+
+    def __call__(self, x: float) -> float:
+        # Boundaries include every gauge, even a gauge beyond the drawn mouth.
+        j = max(0, min(bisect_right(self.positions, x) - 1, len(self.positions) - 2))
+        a, b = self.positions[j], self.positions[j + 1]
+        return self.seconds[j] + (self.seconds[j + 1] - self.seconds[j]) * ((x - a) / (b - a))
+
+
+def _wave_geometry(els: list[Element], gs: Sequence[GaugeRecord], flows: list[list[float]], ws: list[float], wf: list[float]):
+    """Use the same signed time coordinate for routing, scenarios and ensemble coverage."""
+    stations = [g.chainage for g in gs]
+    typical = [sorted(q)[len(q) // 2] for q in flows]
+
+    def section(x: float):
+        k = max(0, min(len(gs) - 2, bisect_right(stations, x) - 1))
         up, down = gs[k], gs[min(k + 1, len(gs) - 1)]
         span = down.chainage - up.chainage
-        f = 0.0 if span <= 0 else min(1.0, max(0.0, (e.mid - up.chainage) / span))
-        place.append((k, f, between(up.shape, down.shape, f)))
-    typical = [sorted(q)[len(q) // 2] for q in flows]
-    travel_to = [0.0] * len(els)
-    from_first = [0.0] * len(els)
-    seg_total: dict[int, float] = {}
-    for idx, (k, f, shape) in enumerate(place):
+        f = 0.0 if span <= 0 else min(1.0, max(0.0, (x - up.chainage) / span))
+        return k, f, between(up.shape, down.shape, f)
+
+    # Integrate inverse celerity over cells split at gauge positions. A short
+    # segment can fit entirely inside a single cell and still contributes time.
+    edges = sorted({els[0].start, *(el.end for el in els), *stations})
+    elapsed = [0.0]
+    for a, b in zip(edges[:-1], edges[1:], strict=True):
+        k, f, shape = section((a + b) / 2)
         q = max(MIN_WAVE_FLOW, typical[k] * (1 - f) + typical[min(k + 1, len(gs) - 1)] * f)
         c = WAVE_TO_WATER * shape.velocity(q) * wf[k]
-        dt = els[idx].length / c * ws[k]
-        prev = travel_to[idx - 1] if idx > 0 and place[idx - 1][0] == k else 0.0
-        travel_to[idx] = prev + dt
-        from_first[idx] = (from_first[idx - 1] if idx else 0.0) + dt
-        seg_total[k] = travel_to[idx]
-    return place, travel_to, seg_total, from_first
+        elapsed.append(elapsed[-1] + (b - a) * ws[k] / c)
+    origin = elapsed[edges.index(stations[0])]
+    clock = WaveClock(edges, [t - origin for t in elapsed])
+    place = [section(e.mid) for e in els]
+    travel = [clock(e.mid) - clock(stations[k]) for e, (k, _, _) in zip(els, place, strict=True)]
+    # Past the last gauge travel exceeds the gauge-to-gauge time. The
+    # downstream record then contributes its *earlier*, delayed value.
+    total = {k: clock(x) - clock(stations[k]) for k, x in enumerate(stations[1:])}
+    return place, travel, total or {0: 0.0}, clock
+
+
+def _waves(els: list[Element], gs: Sequence[GaugeRecord], flows: list[list[float]], ws: list[float], wf: list[float]):
+    """Legacy diagnostics interpolate the fourth result at cell ends from chainage zero."""
+    place, travel, total, clock = _wave_geometry(els, gs, flows, ws, wf)
+    start = clock(0.0)
+    return place, travel, total, [clock(el.end) - start for el in els]
+
+
+def wave_clock(
+    length: float,
+    gauges: Sequence[GaugeRecord],
+    element_m: float = 1000.0,
+    wave_scale: Sequence[float] | None = None,
+    water_factor: Sequence[float] | None = None,
+) -> WaveClock:
+    """The time coordinate used by build, including partial cells and tributary joins."""
+    gs = sorted(gauges, key=lambda g: g.chainage)
+    ws = list(wave_scale) if wave_scale else [1.0] * max(1, len(gs) - 1)
+    wf = list(water_factor) if water_factor else [1.0] * max(1, len(gs) - 1)
+    return _wave_geometry(elements_for(length, element_m), gs, [filled(g.flow) for g in gs], ws, wf)[3]
 
 
 def travel_times(
@@ -136,20 +175,9 @@ def travel_times(
     wave_scale: Sequence[float] | None = None,
     water_factor: Sequence[float] | None = None,
 ) -> list[float]:
-    """The wave's travel time, s, from the first gauge to each gauge (in the
-    order given), as `build` moves a change down the river: a change in the
-    release reaches a gauge this long after it leaves (a what-if's changed
-    release, #130)."""
-    gs = sorted(gauges, key=lambda g: g.chainage)
-    ws = list(wave_scale) if wave_scale else [1.0] * max(1, len(gs) - 1)
-    wf = list(water_factor) if water_factor else [1.0] * max(1, len(gs) - 1)
-    els = elements_for(length, element_m)
-    _, _, _, from_first = _waves(els, gs, [filled(g.flow) for g in gs], ws, wf)
-    out = []
-    for g in gauges:
-        past = [k for k, e in enumerate(els) if e.end <= g.chainage + 1e-6]
-        out.append(from_first[past[-1]] if past and g.chainage > gs[0].chainage else 0.0)
-    return out
+    """Travel time from the first gauge to each station in the original input order."""
+    clock = wave_clock(length, gauges, element_m, wave_scale, water_factor)
+    return [clock(g.chainage) for g in gauges]
 
 
 def build(
@@ -180,14 +208,14 @@ def build(
     n = len(flows[0])
     els = elements_for(length, element_m)
 
-    place, travel_to, seg_total, _ = _waves(els, gs, flows, ws, wf)
+    place, travel_to, seg_total, clock = _wave_geometry(els, gs, flows, ws, wf)
 
-    # Each inflow from its joining element down, delayed by the wave's travel from there.
+    # Time a tributary from its actual join, including the first partial cell.
     joined = []
     for x, series in inflows:
         ej = next((e for e, el in enumerate(els) if el.mid >= x), None)
         if ej is not None:
-            joined.append((ej, filled(series)))
+            joined.append((ej, clock(x), filled(series)))
 
     flow = [[0.0] * len(els) for _ in range(n)]
     area = [[0.0] * len(els) for _ in range(n)]
@@ -196,7 +224,7 @@ def build(
         up, down = flows[k], flows[min(k + 1, len(gs) - 1)]
         t_up = travel_to[e] / step
         t_down = (seg_total.get(k, 0.0) - travel_to[e]) / step
-        here = [(s, (travel_to[e] - travel_to[ej]) / step) for ej, s in joined if e >= ej]
+        here = [(s, (clock(els[e].mid) - start) / step) for ej, start, s in joined if e >= ej]
         for i in range(n):
             q = (1 - f) * at(up, i - t_up) + f * at(down, i + t_down) + sum(at(s, i - lag) for s, lag in here)
             q = max(q, 1e-3)
