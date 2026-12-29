@@ -1,0 +1,68 @@
+{
+  "id": "gate-transfer-storage-20261229",
+  "title": "Does changing canal storage explain the missed reversals?",
+  "date": "2026-12-29",
+  "phase": "Tidal gates and operations",
+  "status": "blocked",
+  "summary": "The stage inputs were collected. The proposed storage calculation remains untested.",
+  "question": "Can falling or rising water in Grant Line Canal explain the western meter better than repeating yesterday’s tide?",
+  "method": [
+    "Use stage at the west end, a separate downstream stage and the available eastern flow record. DWR’s mapped canal and Doughty Cut area provide a scale for a water balance."
+  ],
+  "measured": [
+    "Test MAE, signs, matched turns within 15 minutes, unmatched turns, and sensitivity to unqualified measurements and timing. Retain short runs in every comparison."
+  ],
+  "results": [
+    "Including edge days, the July and November requests returned 3,149 and 3,073 rows of USGS stage, and 9,506 and 9,219 rows across the GLE and GCT event requests. No storage or reversal scores were computed."
+  ],
+  "limitations": [
+    "The follow-up analysis could not be transferred for execution. No measurements were interpreted in this test.",
+    "Water level at the same instrument contributes to its velocity rating. Compare against a second stage source. Results are concurrent physical checks with shared inputs, not forecasts."
+  ],
+  "reproduction": [
+    "Use the paired study guide, the original observation identifiers and the frozen plan. Check the supplied hashes. See the guide for missing reproduction material."
+  ],
+  "physics": "Stage alone leaves both the moving volume and the direction of the canal response undetermined.",
+  "prediction": "Contemporaneous measurements make this a diagnostic, with no issued forecast score.",
+  "decision": "Keep the storage experiment pending without assigning a flow or timing benefit.",
+  "physics_verdict": "withheld",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before retrieving new time series."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Retrieved inputs. Analysis remains blocked."
+    }
+  ],
+  "evidence": [
+    {
+      "path": "tools/validation/bay_gate_transfer_20261229/storage-plan.md",
+      "label": "Frozen design"
+    },
+    {
+      "label": "README",
+      "path": "tools/validation/bay_gate_transfer_20261229/README.md"
+    },
+    {
+      "label": "recent data",
+      "path": "tools/validation/bay_gate_transfer_20261229/recent_data.py"
+    },
+    {
+      "label": "acquire",
+      "path": "tools/validation/bay_gate_transfer_20261229/acquire.py"
+    },
+    {
+      "label": "metadata",
+      "path": "tools/validation/bay_gate_transfer_20261229/metadata.py"
+    },
+    {
+      "label": "segments",
+      "path": "tools/validation/bay_gate_transfer_20261229/segments.py"
+    }
+  ],
+  "source_commit": "ff65dbf725efdc0de619ea33758be256a3dae82b"
+}

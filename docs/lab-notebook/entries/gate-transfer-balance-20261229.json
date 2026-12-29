@@ -1,0 +1,61 @@
+{
+  "id": "gate-transfer-balance-20261229",
+  "title": "Can two branches reconstruct flow into Clifton Court?",
+  "date": "2026-12-29",
+  "phase": "Tidal gates and operations",
+  "status": "completed",
+  "summary": "The assumed difference of the southern and northern approaches failed to identify the intake flow consistently across months.",
+  "question": "Does the measured difference in flows north and south of the intake recover daily inflow well enough to investigate subdaily pulses?",
+  "method": [
+    "Use the CDEC daily forebay input to audit the expected positive downstream direction and opposite branch roles. Check each possible sign combination independently in each study month before confronting canal flow."
+  ],
+  "measured": [
+    "Report complete days, errors in cfs, estimated net input, sign separation, and sensitivity to hour ending and hour beginning intervals. Follow up only if the anticipated signs are supported independently of canal flow."
+  ],
+  "results": [
+    "In July 2023 the 26 complete days had mean reported inflow of 6,428.58 ft³/s. The errors for south minus north, its reverse, the sum and the negative sum were 1,573.13, 11,284.02, 13,705.46 and 1,297.56 ft³/s.",
+    "In 23 complete February days, mean inflow was 3,650.65. The same errors were 799.12, 6,502.18, 8,147.77 and 1,625.61 ft³/s. Moving the daily label to the other end of the day did not restore the July ranking. A possible WCI reading of −9,997 was treated as missing."
+  ],
+  "limitations": [
+    "Only the summary, frozen plan and input and output identifiers are preserved here. The individual result files could not be transferred.",
+    "Daily mass balance cannot verify an individual gate operation, certify instrument orientation or recover changes in local channel storage. These dates were used in earlier canal work."
+  ],
+  "reproduction": [
+    "Use the paired study guide, the original observation identifiers and the frozen plan. Check the supplied hashes. See the guide for missing reproduction material."
+  ],
+  "physics": "The difference was within 25% of average inflow in both months. Another polarity did better in July, leaving the direction ambiguous.",
+  "prediction": "Contemporaneous measurements make this a diagnostic, with no issued forecast score.",
+  "decision": "Do not assign the pulses to Grant Line. The preregistered direction check failed, so the directional regression was skipped.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before retrieving new time series."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the observed results, limitations and decision. No production change."
+    }
+  ],
+  "evidence": [
+    {
+      "path": "tools/validation/bay_gate_transfer_20261229/balance-plan.md",
+      "label": "Frozen design"
+    },
+    {
+      "label": "README",
+      "path": "tools/validation/bay_gate_transfer_20261229/README.md"
+    },
+    {
+      "label": "segments",
+      "path": "tools/validation/bay_gate_transfer_20261229/segments.py"
+    },
+    {
+      "label": "acquire",
+      "path": "tools/validation/bay_gate_transfer_20261229/acquire.py"
+    }
+  ],
+  "source_commit": "ff65dbf725efdc0de619ea33758be256a3dae82b"
+}

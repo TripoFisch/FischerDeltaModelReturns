@@ -1,0 +1,68 @@
+{
+  "id": "gate-transfer-recent-20261229",
+  "title": "Are hourly records dependable in the recent canal cases?",
+  "date": "2026-12-29",
+  "phase": "Tidal gates and operations",
+  "status": "blocked",
+  "summary": "The July and November 2026 requests returned data. Their coverage and consistency remain unscored.",
+  "question": "Do July and November 2026 restore coverage and consistent daily totals for Banks and the two sides of Clifton Court?",
+  "method": [
+    "Repeat the unmodified Banks and intake checks in the 2026 periods with the most recent canal diagnostics. Keep the unsupported 2023 tests visible."
+  ],
+  "measured": [
+    "Check hourly coverage, daily total discrepancies, paired flow direction and matched lunar-day errors in both periods before judging the feasibility of a replay."
+  ],
+  "results": [
+    "Including edge days, the two monthly requests returned 793 and 769 hourly rows, 68 and 66 daily rows, and 12,676 and 12,292 event rows for the two branches. These are retrieval counts only."
+  ],
+  "limitations": [
+    "The follow-up analysis could not be transferred for execution. No measurements were interpreted in this test.",
+    "These are previously used canal periods. No new issue-time predictions. A meter marked provisional or a revised total may differ in the future."
+  ],
+  "reproduction": [
+    "Use the paired study guide, the original observation identifiers and the frozen plan. Check the supplied hashes. See the guide for missing reproduction material."
+  ],
+  "physics": "No hydraulic result follows from the row counts.",
+  "prediction": "Contemporaneous measurements make this a diagnostic, with no issued forecast score.",
+  "decision": "Leave the input choice open pending coverage and day-total checks.",
+  "physics_verdict": "withheld",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "research",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before retrieving new time series."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Retrieved inputs. Analysis remains blocked."
+    }
+  ],
+  "evidence": [
+    {
+      "path": "tools/validation/bay_gate_transfer_20261229/recent-plan.md",
+      "label": "Frozen design"
+    },
+    {
+      "label": "README",
+      "path": "tools/validation/bay_gate_transfer_20261229/README.md"
+    },
+    {
+      "label": "recent data",
+      "path": "tools/validation/bay_gate_transfer_20261229/recent_data.py"
+    },
+    {
+      "label": "acquire",
+      "path": "tools/validation/bay_gate_transfer_20261229/acquire.py"
+    },
+    {
+      "label": "metadata",
+      "path": "tools/validation/bay_gate_transfer_20261229/metadata.py"
+    },
+    {
+      "label": "segments",
+      "path": "tools/validation/bay_gate_transfer_20261229/segments.py"
+    }
+  ],
+  "source_commit": "ff65dbf725efdc0de619ea33758be256a3dae82b"
+}

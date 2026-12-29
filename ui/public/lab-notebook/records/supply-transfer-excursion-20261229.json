@@ -1,0 +1,121 @@
+{
+  "id": "supply-transfer-excursion-20261229",
+  "title": "How far does the tide actually move the water at each donor?",
+  "date": "2026-12-29",
+  "phase": "Delta salt supply",
+  "status": "completed",
+  "summary": "Allowing for the distance traveled during the preceding tide reduced some of the largest failures. It still transferred too much salt error to Liberty Island.",
+  "results": [
+    "Of 233 station periods, 66 changed and 45 improved. Regional mean error fell from 433.93 to 427.70 µS/cm and the median from 134.35 to 131.13. Wins over holding increased from 96 to 100 of 231.",
+    "At the six outside withheld gauges, seven of eleven changes improved the result. The mean across 36 periods fell from 1,067.03 to 1,054.52 µS/cm with an unchanged median. On aligned QUAL readings the mean fell from 853.08 to 834.56 µS/cm against 859.41 for QUAL, with 16 wins out of 21 instead of 14.",
+    "Twelve whole-period comparisons exceeded 5% harm. Across all leads there were 100 such regional comparisons and three on QUAL masks. The last-day mean fell from 434.73 to 430.25 µS/cm. At Liberty Island on November 2, last-day error rose from 10.49 to 66.91. The same test without the distance adjustment gave 130.54.",
+    "The older November travel estimate produced no December site loss over 5% and preserved competitor wins. Only two of 29 conductivity records changed. Mean error dropped between 1.02 and 1.09 µS/cm on the four sets of nominal hours 6–119, but two groups retained the earlier median."
+  ],
+  "physics": "Backtracking during a tide makes the range of integrated velocity shorter than the total distance traveled. This reduced some false transfers. A donor speed does not show which branch carried a parcel.",
+  "prediction": "The movement screen helped more sites than it hurt, but left serious individual failures. The December repeats cannot displace the broader test.",
+  "decision": "Reject automatic transfer by excursion length. Retain the separate evidence on overshoot and keep all operational estimates unchanged.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Completed all branch checks and the December comparison. The December group selector was corrected before the new group was read. All earlier December outputs reproduced exactly."
+    }
+  ],
+  "question": "How far does the tide actually move the water at each donor?",
+  "method": [
+    "The simple graph treats five kilometres the same at a quiet slough and a fast river. Use the original Gaussian reach approximation from prepare_cloud.py for each donor. Divide the along-channel distance by the prelaunch 25-hour range of integrated signed speed at that donor. Use zero if the range vanishes or the ratio exceeds three. Otherwise multiply the common correction by the smaller of the two exp(−ratio²/2) factors. This imposes the weaker link as a limit on the shared discrepancy. A tidal range gives a longitudinal scale that can be short when the previous tide reversed. There is no new tuning parameter."
+  ],
+  "measured": [
+    "Agreement between donor and receiving sites across all prior regional and independent-location screens and the published December support."
+  ],
+  "limitations": [
+    "This is a station correction diagnostic on reused histories. The prelaunch estimate uses gauge timestamps rather than receipt times. The December challenge carries older November metadata and has already been inspected."
+  ],
+  "reproduction": [
+    "Run python -B supply.py freeze and python -B supply.py neighbors first. Then python -B transit.py excursion, python -B supply.py excursion. Repeat the December transfer with python -B december.py motion."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_supply_transfer_20261229/excursion-plan.md"
+    },
+    {
+      "label": "Original pairing",
+      "path": "tools/validation/bay_supply_transfer_20261229/neighbors-plan.md"
+    },
+    {
+      "label": "Later challenge",
+      "path": "tools/validation/bay_supply_transfer_20261229/december-plan.md"
+    },
+    {
+      "label": "Prelaunch travel calculation",
+      "path": "tools/validation/bay_reaches_20261229/prepare_cloud.py"
+    },
+    {
+      "label": "Prelaunch measurement operator",
+      "path": "tools/validation/bay_reaches_20261229/water_weights.py"
+    },
+    {
+      "label": "Timing check",
+      "path": "tools/validation/bay_reaches_20261229/sample_cloud.py"
+    },
+    {
+      "label": "supply.py",
+      "path": "tools/validation/bay_supply_transfer_20261229/supply.py"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_supply_transfer_20261229/reproduce.md"
+    },
+    {
+      "label": "verify.py",
+      "path": "tools/validation/bay_supply_transfer_20261229/verify.py"
+    },
+    {
+      "label": "verification.json",
+      "path": "tools/validation/bay_supply_transfer_20261229/verification.json"
+    },
+    {
+      "label": "december.py",
+      "path": "tools/validation/bay_supply_transfer_20261229/december.py"
+    },
+    {
+      "label": "transit.py",
+      "path": "tools/validation/bay_supply_transfer_20261229/transit.py"
+    },
+    {
+      "label": "motion input.json",
+      "path": "tools/validation/bay_supply_transfer_20261229/motion-input.json"
+    },
+    {
+      "label": "motion report.json",
+      "path": "tools/validation/bay_supply_transfer_20261229/motion-report.json"
+    },
+    {
+      "label": "motion stations.json",
+      "path": "tools/validation/bay_supply_transfer_20261229/motion-stations.json"
+    },
+    {
+      "label": "neighbors frozen.json",
+      "path": "tools/validation/bay_supply_transfer_20261229/neighbors-frozen.json"
+    },
+    {
+      "label": "excursion frozen.json",
+      "path": "tools/validation/bay_supply_transfer_20261229/excursion-frozen.json"
+    },
+    {
+      "label": "excursion pairs.json",
+      "path": "tools/validation/bay_supply_transfer_20261229/excursion-pairs.json"
+    },
+    {
+      "label": "excursion summary.json",
+      "path": "tools/validation/bay_supply_transfer_20261229/excursion-summary.json"
+    }
+  ]
+}

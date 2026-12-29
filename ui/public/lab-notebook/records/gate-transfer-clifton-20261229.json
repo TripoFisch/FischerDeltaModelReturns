@@ -1,0 +1,65 @@
+{
+  "id": "gate-transfer-clifton-20261229",
+  "title": "Can we observe the intake pulses next to Grant Line Canal?",
+  "date": "2026-12-29",
+  "phase": "Tidal gates and operations",
+  "status": "completed",
+  "summary": "The catalogues identify subdaily measurements on each side of the intake. Actual gate opening times remain unverified.",
+  "question": "Which time-stamped records distinguish actual Clifton Court gate movements from intake flow estimated elsewhere?",
+  "method": [
+    "Audit DWR station links for West Canal and Old River, the historical model gate inputs and the two ends of Grant Line Canal. Separate a measured opening, a measured head, derived flow and daily accounting."
+  ],
+  "measured": [
+    "Check coverage, variable, units, clock, duplicate records, subdaily cadence and overlap with the existing western canal meter. Map missing support before inferring a pulse."
+  ],
+  "results": [
+    "Banks lists hourly pumping since April 29, 2021. Tracy pumping and Clifton Court inflow are daily in the records reviewed. WCI and ORI list event flow, velocity and stage. GCT, OAD and OBD list event stage.",
+    "The model uses daily pump inputs and holds five CHWST000 gates open at 7.02 ft. The 15-minute model timestep cannot add the missing operating times. The station trace index was inaccessible."
+  ],
+  "limitations": [
+    "Only the summary, frozen plan and input and output identifiers are preserved here. The individual result files could not be transferred.",
+    "An intake proxy and observed project operations have different meanings. An archived operating decision cannot be used as a forecast issued before that decision."
+  ],
+  "reproduction": [
+    "Use the paired study guide, the original observation identifiers and the frozen plan. Check the supplied hashes. See the guide for missing reproduction material."
+  ],
+  "physics": "Flow near an intake can reflect both the pumps and temporary storage in the forebay.",
+  "prediction": "Contemporaneous measurements make this a diagnostic, with no issued forecast score.",
+  "decision": "Keep the current forcing while testing the timestamps, sign and coverage of the branch measurements.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "not-evaluated",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before retrieving new time series."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Recorded the observed results, limitations and decision. No production change."
+    }
+  ],
+  "evidence": [
+    {
+      "path": "tools/validation/bay_gate_transfer_20261229/clifton-plan.md",
+      "label": "Frozen design"
+    },
+    {
+      "label": "README",
+      "path": "tools/validation/bay_gate_transfer_20261229/README.md"
+    },
+    {
+      "label": "acquire",
+      "path": "tools/validation/bay_gate_transfer_20261229/acquire.py"
+    },
+    {
+      "label": "metadata",
+      "path": "tools/validation/bay_gate_transfer_20261229/metadata.py"
+    },
+    {
+      "label": "catalog",
+      "path": "tools/validation/bay_gate_transfer_20261229/catalog.py"
+    }
+  ],
+  "source_commit": "ff65dbf725efdc0de619ea33758be256a3dae82b"
+}

@@ -1,0 +1,7 @@
+# Can two branches reconstruct flow into Clifton Court?
+
+Registered after the hourly listing and before viewing individual flow downloads. Both CDEC metadata records affirm the branches measure discharge. Neither explicitly states meter polarity. The southern station is upstream on Old River. A northward-positive convention leads to ORI minus WCI at Clifton Court. Test that prediction against other sign combinations without using canal flow.
+
+Take July then February 2023. Use CLC #76 daily inflow with at least ten complete paired ORI and WCI days in each month. Full 96-step quarter-hour means only for each branch. Compare day-start and day-end stamps without changing time zones between CDEC stations. Demand ORI minus WCI be the smallest MAE in both months and that MAE be below 25% of average absolute daily inflow for each. If blocked or failing, report the alternatives only and skip directional attribution to the canal. Keep any passing role as provisional, subject to operator confirmation.
+
+A pass permits the provisional branch predictor in the associated Banks study. For additional unfiltered channel checks at 15 minutes, contrast the sign and average canal flow change from the previous lunar day against a rise or fall of at least 1,000 cfs in the inferred intake over that same comparison. Group by the preceding lunar day's canal direction. Require both months and both summer-time conventions to agree before investigating a mechanism. No production use or issued forecast score.

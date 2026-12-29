@@ -1,0 +1,108 @@
+{
+  "id": "supply-transfer-neighbors-20261229",
+  "title": "Can two nearby salt gauges diagnose an error elsewhere in the Delta?",
+  "date": "2026-12-29",
+  "phase": "Delta salt supply",
+  "status": "completed",
+  "summary": "The two nearest gauges improved average error across the Delta, but the rule sometimes transferred salt across the wrong branch. At Liberty Island it multiplied the last-day error by twelve.",
+  "results": [
+    "Among 233 station periods, 70 changed and 45 improved. The mean station root mean square error fell from 433.93 to 427.01 µS/cm. The median stayed at 134.35. Sturgeon beat holding the last reading in 99 of 231 matches, up from 96.",
+    "The six withheld gauges outside the original Discovery Bay neighborhood supplied 36 periods. Eleven changed and seven improved. Their mean fell from 1,067.03 to 1,043.23 µS/cm and their median from 1,092.43 to 1,028.61. Collinsville worsened 15.0% on October 18. Within Discovery Bay’s five previously studied gauges, the mean fell from 75.77 to 67.10.",
+    "On 21 matched DSM2 QUAL comparisons, mean error fell from 853.08 to 815.23 µS/cm against 859.41 for QUAL. Wins rose from 14 to 16. These are historical comparisons on the qualifying locations and dates.",
+    "Eighteen whole station periods worsened by more than 5%. Across lead windows there were 147 such regional comparisons and three on the QUAL masks. Some repeat the same observations. On November 2 the final day at Liberty Island worsened from 10.49 to 130.54 µS/cm. The adjustment transferred a 121.29 µS/cm discrepancy from Rio Vista and Threemile Slough.",
+    "Last-day mean error fell from 434.73 to 427.89 µS/cm across 220 supported periods, but the median rose from 165.84 to 172.12. The December check likewise found improvements and a local failure."
+  ],
+  "physics": "Nearby branches can carry different mixtures of river water, tidal return and drainage. The disagreement at Liberty Island makes a channel-distance rule alone unreliable. The comparison cannot identify the original source of the salt.",
+  "prediction": "Larger average gains conceal individual reversals. The six earlier simulations used reconstructed boundary forcing. The rule cannot ensure that every adjusted instantaneous conductivity would remain positive.",
+  "decision": "Reject the blanket station correction. Test whether persistence over the tide and evidence for a through route can distinguish the physically connected gauges. No active settings changed.",
+  "physics_verdict": "diagnostic",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "reject",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered before inspecting the new numerical results."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Closed after the fixed graph, full regional comparison, December stress and original input checks. The subsequent movement and sign tests have separate records."
+    }
+  ],
+  "question": "Does the earlier agreement between Victoria Island and West Canal generalize with no handpicked neighborhoods?",
+  "method": [
+    "Use the two nearest eligible gauges by channel distance in the frozen August map. Exclude the target and all eight gauges withheld from initialization. Freeze each pairing before the remaining dates, including periods when a donor goes silent.",
+    "Use only the two immediately preceding completed periods, each ending at least 24 hours before launch. Require that both gauges and both periods agree on the direction of the discrepancy. Subtract the smallest common magnitude from the target report. Do not alter water or salt transport."
+  ],
+  "measured": [
+    "Mean and median station error, comparisons with holding the last reading and DSM2 QUAL, and each loss over 5% across seven lead periods."
+  ],
+  "limitations": [
+    "These reused historical comparisons do not prove prediction skill or identify a physical source. The adjustment sees no earlier reading from its target, but the control was already initialized at many locations."
+  ],
+  "reproduction": [
+    "Use the source folders listed in reproduce.md. Run python -B supply.py freeze and python -B supply.py neighbors. The frozen table lists both donors for every target, the start times, signed errors and fallback reasons.",
+    "Run python -B verify.py on a copy to rerun the full sequence. The checks reproduced all 27 earlier result files exactly. All 29 input hashes also matched the independent workspace copies."
+  ],
+  "evidence": [
+    {
+      "label": "Frozen plan",
+      "path": "tools/validation/bay_supply_transfer_20261229/neighbors-plan.md"
+    },
+    {
+      "label": "Earlier two-donor rule",
+      "path": "tools/validation/bay_discovery_followup_20261229/memory-plan.md"
+    },
+    {
+      "label": "Fixed paths",
+      "path": "tools/validation/bay_reaches_20261229/aligned-edges.csv"
+    },
+    {
+      "label": "Path construction",
+      "path": "tools/validation/bay_reaches_20261229/aligned_graph.py"
+    },
+    {
+      "label": "Station order",
+      "path": "tools/validation/bay_reaches_20261229/aligned-locations.csv"
+    },
+    {
+      "label": "Regional moments",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-transfer-regional.json"
+    },
+    {
+      "label": "QUAL moments",
+      "path": "tools/validation/bay_montezuma_20261229/discovery-transfer-competitor.json"
+    },
+    {
+      "label": "supply.py",
+      "path": "tools/validation/bay_supply_transfer_20261229/supply.py"
+    },
+    {
+      "label": "reproduce.md",
+      "path": "tools/validation/bay_supply_transfer_20261229/reproduce.md"
+    },
+    {
+      "label": "verify.py",
+      "path": "tools/validation/bay_supply_transfer_20261229/verify.py"
+    },
+    {
+      "label": "verification.json",
+      "path": "tools/validation/bay_supply_transfer_20261229/verification.json"
+    },
+    {
+      "label": "neighbors frozen.json",
+      "path": "tools/validation/bay_supply_transfer_20261229/neighbors-frozen.json"
+    },
+    {
+      "label": "neighbors pairs.json",
+      "path": "tools/validation/bay_supply_transfer_20261229/neighbors-pairs.json"
+    },
+    {
+      "label": "neighbors summary.json",
+      "path": "tools/validation/bay_supply_transfer_20261229/neighbors-summary.json"
+    },
+    {
+      "label": "december report.json",
+      "path": "tools/validation/bay_supply_transfer_20261229/december-report.json"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "id": "bed-observed-outlook-20261229",
+  "title": "Can tidal structure predict real upper and lower currents for fourteen days?",
+  "date": "2026-12-29",
+  "phase": "Observed tidal shear and flow reversals",
+  "status": "completed",
+  "summary": "Separate tidal curves for the upper and lower halves of the sampled column reduced fourteen-day velocity error at all twelve supported station periods. Some extra reversals went unmatched.",
+  "question": "Do prelaunch vertical structure and separate layer harmonics help a fortnight-ahead current prediction without any observed future depth mean?",
+  "method": [
+    "At each site predict the second fortnight from the first. Use signed along-channel currents at identical valid timestamps. Forecast both sampled half-depth velocities from the harmonic projection of their common mean with no shear, a fixed twenty-minute harmonic lead, a local residual shear law estimated in the first fortnight, and separate harmonic predictions for each half. Also include the last observed velocity per half and recurrence of the last two M2 cycles available at launch. Do not use any part of the second fortnight as a predictor.",
+    "Fit a fixed harmonic design with an intercept and M2, S2, K1, O1 and M4. Do not fit nodal corrections or a trend. The short training history cannot resolve every nearby astronomical frequency. Check that the independent half predictions reproduce the common harmonic mean. Fit the local linear residual, speed and acceleration only from the corresponding first fortnight. Evaluate the latter using the analytic derivative of the predicted column mean.",
+    "Set the USGS vertical selection using only pressure and wet-bin availability in the first fortnight. Use identical fixed bins in both periods. Require 80% coverage in both, keep unsupported rows, and do not treat observations at time of historical sampling as proof of operational availability. Use the first fortnight only to choose the training design and the common support indicators for scoring only."
+  ],
+  "measured": [
+    "Report signed bias, RMS layer velocity error, opposed flows and direction-specific slack errors plus unmatched events. Compare the model variants on identical times, keep recurrence on matched support where available, and retain separate daily and fortnightly results. Require lower 14-day layer error than the common tide, smaller mean matched slack errors in both directions and no additional missed paired events on each separate May site before retaining an operational research candidate. This is a historical forecast reconstruction, not an issued product."
+  ],
+  "results": [
+    "Only the preceding fourteen days of measured velocity entered each projection. In the May 2022 temporal test, CM24 layer RMSE fell from 0.2293 to 0.2157 m/s versus a shared curve. CM31 fell from 0.1759 to 0.1598 m/s.",
+    "At CM24 the independent layer estimate lost two ebb pairs compared with one for the common curve. At CM31 it lost seven flood pairs compared with three. The local shear alternative also failed the lost-turn condition at both stations.",
+    "Across the twelve station periods with full support, every independent-layer estimate improved the velocity metric. Daily scores, the last observation, recurrence and each clock mask are retained. Three initial periods were unsupported."
+  ],
+  "limitations": [
+    "The NOAA flood heading is deployment metadata prepared with hindsight. No contemporaneous forecast or competitor run is available here. A single current profile samples only part of the channel.",
+    "A station hindcast cannot authorize an operational change. No deployment."
+  ],
+  "reproduction": [
+    "Run quickcheck.py for the compact numerical audit, then use the linked replay guide for the complete computation. The input index records public sources and quality constraints. The guide distinguishes the commands that use public evidence alone."
+  ],
+  "physics": "The layer fits retain the same harmonic column mean because they share observations and frequencies. They resolve opposing directions that the common curve cannot represent.",
+  "prediction": "This is an archived as-of-sampling reconstruction. The flood heading came from deployment records. Availability at the historic launch and skill against another published forecast remain unknown.",
+  "decision": "Retain the independent-layer projection as the stronger internal control. Test unrepresented lunar and shallow-water timing before adopting any change.",
+  "physics_verdict": "limited",
+  "prediction_verdict": "mixed",
+  "decision_verdict": "followup",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "note": "Registered hypotheses, calendar and acceptance rules before the calculation."
+    },
+    {
+      "date": "2026-12-29",
+      "note": "Retain the independent-layer projection as the stronger internal control. Test unrepresented lunar and shallow-water timing before adopting any change."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Registered plan",
+      "path": "tools/validation/bay_bed_observed_20261229/bed-observed-outlook-plan.md"
+    },
+    {
+      "label": "Source histories and clocks",
+      "path": "tools/validation/bay_bed_observed_20261229/support.json"
+    },
+    {
+      "label": "First measured shear comparison",
+      "path": "tools/validation/bay_bed_observed_20261229/exchange.json"
+    },
+    {
+      "label": "What the study establishes",
+      "path": "tools/validation/bay_bed_observed_20261229/README.md"
+    },
+    {
+      "label": "Daily and fourteen-day results with both baselines",
+      "path": "tools/validation/bay_bed_observed_20261229/outlook.json"
+    },
+    {
+      "label": "Historical two-week projection",
+      "path": "tools/validation/bay_bed_observed_20261229/outlook.py"
+    },
+    {
+      "label": "Frozen fortnightly models",
+      "path": "tools/validation/bay_bed_observed_20261229/outlook.sha256"
+    },
+    {
+      "label": "Prelaunch bin selection and common scoring",
+      "path": "tools/validation/bay_bed_observed_20261229/windows.py"
+    },
+    {
+      "label": "Reversal detector, heading checks and synthetic controls",
+      "path": "tools/validation/bay_bed_observed_20261229/observed.py"
+    },
+    {
+      "label": "NOAA time, heading and velocity reader",
+      "path": "tools/validation/bay_bed_observed_20261229/observation.py"
+    },
+    {
+      "label": "Verified range and pressure support",
+      "path": "tools/validation/bay_bed_observed_20261229/usgs_read.py"
+    },
+    {
+      "label": "Offline validation script",
+      "path": "tools/validation/bay_bed_observed_20261229/quickcheck.py"
+    },
+    {
+      "label": "Reproduction and input access",
+      "path": "tools/validation/bay_bed_observed_20261229/reproduce.md"
+    },
+    {
+      "label": "Agency sources, rights and input identities",
+      "path": "tools/validation/bay_bed_observed_20261229/inputs.json"
+    },
+    {
+      "label": "Independent numerical checks",
+      "path": "tools/validation/bay_bed_observed_20261229/checks.txt"
+    }
+  ],
+  "source_commit": "ff65dbf725efdc0de619ea33758be256a3dae82b"
+}
